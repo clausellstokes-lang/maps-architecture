@@ -54,7 +54,7 @@ entry states that frame so M0-b-05a measures our cuts in the same frame.
 | `ng/medium/cut.sigma/plain` | 0.084 | 134 / 15 | 0.064–0.104 | area, street and square hoods |
 | `ng/medium/cut.sigma/ring` | 0.094 | 235 / 5 | 0.074–0.114 | ring hoods |
 | `ng/medium/cut.cornerMid/all` | 0.8828 | 211 of 239 / 20 | ≥ 0.80 | one-bend cuts with a rebuilt parent |
-| `ng/medium/cut.arrival85/all` | 0.9737 | 1 712 of 1 763 / 20 | ≥ 0.95 | every non-template street |
+| `ng/medium/cut.arrival85/all` | 0.9737 | 1 704 of 1 750 / 20 | ≥ 0.95 | every non-template street |
 | `ng/medium/cut.fillet/all` | 0.5376 | 393 of 731 / 20 | 0.4876–0.5876 | every one-bend non-template street |
 
 Each σ row holds one pooled fit (p10 = p50 = p90, estimator `single`). Per seed, σ is fitted only where a hood holds

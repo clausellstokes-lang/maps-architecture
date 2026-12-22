@@ -1,0 +1,225 @@
+{
+ "id": "crossing-verify",
+ "status": "landed",
+ "date": "2026-12-22",
+ "pass": 2,
+ "lane": "m1/crossing-verify-2",
+ "ledgerRow": "L-0872",
+ "seat": "second independent verifier, research-side (Opus 5.6); placed nothing; signed no CrossingRecord; no git",
+ "verdict": "The data that crossed is right. The crossing is not ready to commit: two of the thirteen files were corrected after they were countersigned, and nobody has signed the new bytes.",
+ "checks": [
+  {
+   "n": 1,
+   "check": "thirteen placed files against their sources",
+   "result": "twelve byte-identical to their sources; baselines.json differs from the candidate only in its crossings member (one entry, 491 added ids equal to the row ids in order, fileHash = first 32 hex digits of 784e2373b4da...). Entry 01 equals its source because the repair changed both alike; its count 1 704 of 1 750 equals the row note",
+   "pass": true
+  },
+  {
+   "n": 2,
+   "check": "corepack pnpm baselines:check",
+   "result": "ng-faces.json exit 0, denylist.json exit 0, both record pass; baselines.json exit 1: record stale (names 061953e819ba, file is ec7152364a28) and C4 fail",
+   "pass": false
+  },
+  {
+   "n": 3,
+   "check": "the CrossingRecords",
+   "result": "13 records, 13 files exist, every checkerSeat a section 2 row of the appending seat; 11 sha256s equal, 2 stale: docs/digest/01-ng-sigma-frame.md and baselines.json. D-0001 also names the old bytes of entry 01",
+   "pass": false
+  },
+  {
+   "n": 4,
+   "check": "planted-leak control, one plant at a time in a scratch copy",
+   "result": "3 074 hits unplanted, 3 075 with each: token at docs/digest/07-derived-graph-twin.md line 103, colour at bench/src/bentcut-ng/index.ts line 646, five-word list at docs/digest/INDEX.md line 37; none lost; no planted text shown (three of the five words are ordinary words already in the unplanted output, with the same count); copy deleted",
+   "pass": true
+  },
+  {
+   "n": 5,
+   "check": "diff -rq",
+   "result": "against /home/user/wt-cross-base the difference is the crossing and its records only. Against /home/user/maps-architecture the rest are landings made there since: M0-t-00 S2, M0-a-11 S8, J827",
+   "pass": true
+  },
+  {
+   "n": 6,
+   "check": "make_denylist.py scan of the ten changed files, both lists",
+   "result": "0 token, colour and file hits; exit 1 on 3-gram, list (11) and one identifier hit; every list and identifier hit stands on an old ledger row",
+   "pass": true
+  },
+  {
+   "n": 7,
+   "check": "the ledger",
+   "result": "860 old rows unchanged and in place, all ids unique in the file, all new rows dated. L-0869 and L-0870 stand before L-0866 (renumbered in place). L-0866 to L-0871 are also taken on the main tree, by other seats",
+   "pass": false
+  },
+  {
+   "n": 8,
+   "check": "corepack pnpm landed:verify -- flow-7",
+   "result": "exit 1: FAIL, 494 records, 2083 changed paths, 2081 attributed; both FAIL lines name crossing files (entry 01, baselines.json)",
+   "pass": false
+  },
+  {
+   "n": 9,
+   "check": "lint, build and the seven named test paths",
+   "result": "lint exit 0, build exit 0, tests exit 1: 2 failed, 294 passed; both fail alone here and pass on wt-cross-base. The main tree now holds a fix for both (its row L-0869, J827): with those two files in a scratch copy, 79 of 79 pass",
+   "pass": false
+  },
+  {
+   "n": 10,
+   "check": "exit clauses re-derived",
+   "result": "X1 (491 rows, 257 / 142 / 92, four provenance fields on all, 19 without a value, all descriptive, with reasons and in E19), X2 (rows.py --check SAME twice through W-19's wrapper, bands.py 12 of 12, 491 bands), X3 (22 records), X4 (28 slots bound, 0 failed, all nominal), X5 (0 hits in the ten files on both lists), ng-faces (20 hoods, 374 faces) and G-0001's counts: all as stated",
+   "pass": true
+  },
+  {
+   "n": 11,
+   "check": "the owner's okay",
+   "result": "the message is in the session's own record, origin human, 2026-12-22T16:37:15Z, text as quoted",
+   "pass": true
+  }
+ ],
+ "problems": [
+  {
+   "severity": "blocking",
+   "where": "plat/packages/testkit/baselines/crossings.json",
+   "what": "the records of baselines.json and 01-ng-sigma-frame.md name earlier bytes, and so does D-0001 for entry 01"
+  },
+  {
+   "severity": "blocking",
+   "where": "plat/packages/testkit/baselines/crossings.json, how it is signed again",
+   "what": "an appended record leaves plain baselines:check failing at C4 for good: it then asks for --previous with the 061953e819ba version, which was never committed and is kept only in the scratch folder. Tried in a copy: replacing the two records passes baselines:check and landed:verify; appending passes landed:verify only. C-0092 calls the file append-only, so the session has to rule"
+  },
+  {
+   "severity": "blocking",
+   "where": "plat/CLEAN-ROOM.md, L-0866 to L-0871",
+   "what": "the main tree has the same ids for other seats; the repair's join script handles it in a copy, but prints a wrong record id for this seat (the record is m1-crossing-verify)"
+  },
+  {
+   "severity": "blocking",
+   "where": "plat/tools/landed/landed.test.mjs line 658 and plat/bench/test/scan/scan.test.ts line 133",
+   "what": "both still fail on this tree; fixed on the main tree, so the join closes them"
+  },
+  {
+   "severity": "minor",
+   "where": "docs/calibration/M-1-exit.md",
+   "what": "the outcome line, X5 and the table of section 2 still say shown and countersigned for the two files; only section 6 takes it back"
+  }
+ ],
+ "notRun": [
+  "X6's re-fit and the checks that need captures/",
+  "cross_check.py --tv12-28 and --fixtures",
+  "corepack pnpm test beyond the named paths"
+ ],
+ "outputs": "/home/user/maps-scratch/m1c/verify2",
+ "firstPass": {
+  "id": "crossing-verify",
+  "status": "landed",
+  "date": "2026-12-22",
+  "lane": "m1/crossing-verify",
+  "seat": "independent verifier, research-side (Opus 5.6); placed nothing; no git",
+  "verdict": "The thirteen files, their records, the ledger and the exit figures hold. The crossing is not ready to commit as it stands: two tests that pass on the untouched tree fail with it.",
+  "checks": [
+   {
+    "n": 1,
+    "check": "thirteen placed files against their sources",
+    "result": "twelve byte-identical; baselines.json differs only in its crossings member, one entry; 491 added ids equal the 491 row ids in order; fileHash is the first 32 hex digits of the candidate's sha256 784e2373b4da...",
+    "pass": true
+   },
+   {
+    "n": 2,
+    "check": "corepack pnpm baselines:check on the three numbers-only files",
+    "result": "exit 0 on each, record pass. The command takes no digest file (exit 64, usage), so the ten were checked by record and scan",
+    "pass": true
+   },
+   {
+    "n": 3,
+    "check": "the CrossingRecords",
+    "result": "13 records, 13 files, all sha256s and row counts equal; checkerSeat L-0865 (ten) and L-0866 (three) are section 2 rows of the seats whose landed records claim them",
+    "pass": true
+   },
+   {
+    "n": 4,
+    "check": "planted-leak control under corepack pnpm scan",
+    "result": "3 074 hits without, 3 077 with: one token in docs/digest/03-r4-definition.md line 67, one colour in packages/testkit/src/scanner/types.ts line 51, one list hit in bench/src/scan/index.ts line 56; none lost; no planted text in the console or the report; copy deleted",
+    "pass": true
+   },
+   {
+    "n": 5,
+    "check": "diff -rq against /home/user/maps-architecture",
+    "result": "every difference in plat/ and docs/ belongs to the crossing's lanes; the one other is workflows/lane-prompts/session-seats/children/live.json, the session's. That was at 17:12Z; by 17:22Z the main tree had moved on with the session's M0-t-00 landing, none of it this crossing's",
+    "pass": true
+   },
+   {
+    "n": 6,
+    "check": "make_denylist.py scan of the eight changed files, both lists",
+    "result": "0 token, colour, phrase and file hits. The scan exits 1 on 3-gram, list and one identifier hit; the list and identifier hits all stand on old ledger rows",
+    "pass": true
+   },
+   {
+    "n": 7,
+    "check": "ledger rows",
+    "result": "L-0864 to L-0867 dated, in order, appended after L-0863; 860 old rows unchanged; all ids unique; the two placeholder rows of sections 3 and 4 replaced by D-0001 and G-0001",
+    "pass": true
+   },
+   {
+    "n": 8,
+    "check": "corepack pnpm landed:verify -- flow-7",
+    "result": "exit 0: landed:verify flow-7: ok - 492 records, 2081 changed paths, 2081 attributed; no line names a crossing file or a seat of this run; again exit 0 with this seat's own record: 493 records, 2082 of 2082",
+    "pass": true
+   },
+   {
+    "n": 9,
+    "check": "lint, build and the seven named test paths",
+    "result": "lint exit 0, build exit 0, tests exit 1: 2 failed, 294 passed. Both failures repeat alone here and pass on /home/user/wt-cross-base",
+    "pass": false
+   },
+   {
+    "n": 10,
+    "check": "exit clauses re-derived",
+    "result": "X1 rows (491: 257 / 142 / 92; provenance fields filled; 19 without a value, all descriptive, all in E19), X2 (rows.py --check SAME twice through W-19's wrapper, bands.py 12 of 12, 491 bands), X3 (22 records), X4 (28 slots bound, 0 failed, all nominal), X5 (0 hits in the ten files on both lists), and section 2's ng-faces row (20 hoods, 374 faces): all as stated",
+    "pass": true
+   },
+   {
+    "n": 11,
+    "check": "beyond the brief: the other test files that touch crossing paths",
+    "result": "1 failed, 448 passed; the failure (bench/test/site/summary.test.ts, the canary CITY record) is the same, with the same digest, on the untouched tree: not the crossing's",
+    "pass": true
+   }
+  ],
+  "problems": [
+   {
+    "severity": "blocking",
+    "where": "plat/tools/landed/landed.test.mjs line 658",
+    "what": "the test demands a placeholder row in CLEAN-ROOM.md sections 3 and 4; D-0001 and G-0001 replaced both rows, as their text and C-0120 foresee"
+   },
+   {
+    "severity": "blocking",
+    "where": "plat/bench/test/scan/scan.test.ts line 133",
+    "what": "with the real list present the whole-tree scan takes 6.8 s alone and passes the 5 s default limit; with a 60 s limit the file passes, 9 of 9"
+   },
+   {
+    "severity": "blocking",
+    "where": "plat/CLEAN-ROOM.md rows L-0864 and L-0865, against /home/user/maps-architecture at 17:23Z",
+    "what": "during this check another round signed L-0864 and L-0865 in the main tree, so both ids now name two seats; ten CrossingRecords cite L-0865 as checkerSeat. One side must be renumbered before the trees join, with the records, landed records, D-0001's references and E23 following"
+   },
+   {
+    "severity": "blocking",
+    "where": "plat/docs/digest/01-ng-sigma-frame.md line 57",
+    "what": "count 1 712 of 1 763; the baselines.json row says 1 704 of 1 750 (already carried by the earlier seats)"
+   },
+   {
+    "severity": "blocking",
+    "where": "plat/packages/testkit/baselines/baselines.json line 24581",
+    "what": "scanVersion is the number 1; volume 12 section 2.3, which R-18 names as the form, declares a string; no tool checks it"
+   },
+   {
+    "severity": "minor",
+    "where": "docs/calibration/M-1-exit.md",
+    "what": "'every exit clause is shown' stands beside X1's known-defects.json half, which does not exist yet; the record says so itself"
+   }
+  ],
+  "notRun": [
+   "the owner's message in the session's own record (W-20-place's claim) was not looked up",
+   "X6's re-fit and the checks that need captures/",
+   "cross_check.py --tv12-28 and --fixtures"
+  ],
+  "outputs": "/home/user/maps-scratch/m1c/verify"
+ }
+}

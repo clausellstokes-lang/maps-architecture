@@ -1,0 +1,27 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "m1-W-20-check",
+  "lane": "m1/W-20-check",
+  "lanes": ["m1/W-20-check"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T17:58:27.136Z",
+  "ownsSource": "declared",
+  "owns": [],
+  "counts": { "created": 0, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0876"],
+      "lines": ["920c10ed189696f5"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/packages/testkit/baselines/crossings.json",
+      "ids": ["packages/testkit/baselines/ng-faces.json@eb0be05983ef", "packages/testkit/baselines/denylist.json@7b3d79936f32"],
+      "lines": ["512f51179324da2d", "01105533cf3c4fb1"],
+      "removed": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "m1-W-18-check",
+  "lane": "m1/W-18-check",
+  "lanes": ["m1/W-18-check"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T17:58:26.592Z",
+  "ownsSource": "declared",
+  "owns": [],
+  "counts": { "created": 0, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0875", "D-0001"],
+      "lines": ["8886cca1013d21a7", "1497c15c2a1479ee"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/packages/testkit/baselines/crossings.json",
+      "ids": ["docs/digest/INDEX.md@293ee71d734f", "docs/digest/02-depth-rows-refit.md@8d97212fd68f", "docs/digest/03-r4-definition.md@383381c9675e", "docs/digest/04-hollow-block-definition.md@b9cc26d567cf", "docs/digest/05-junction-census.md@b46d7218722a", "docs/digest/06-deep-interior-shares.md@8064b73e6d9c", "docs/digest/07-derived-graph-twin.md@98481b1f2952", "docs/digest/08-ng-declared-scale.md@7031687c2cf5", "docs/digest/09-ftg-city-family.md@8219a11cf68d"],
+      "lines": ["6ebb6fa345071d40", "4a6daca076237c8a", "bbb0e0dbda7d17c6", "f5076ea28e842835", "40df289be8363892", "73f493ac94e5373d", "ddb106e341965dfc", "2f336ca3ed585640", "b861f3a29f2d4081"],
+      "removed": []
+    }
+  ]
+}

@@ -207,3 +207,41 @@ points) changed four crossing files, no other file of the folder (`diff` against
 Each touched file was scanned with no allow file against both lists and checked by `doc_checks.py` (section 4); five
 phrases of the first wording formed 3-gram runs on both lists and were reworded, so no allow row was added. Entry (2)
 quotes no σ and needed no change; the index's row for entry (6) still describes it.
+
+## 10 W-18 — the digest check (appended by lane `m1/W-19-exit`, 2026-12-22)
+
+W-18 is two halves (ruling F4 of J823). The research half ran the scanner's twin on the candidate in October. The
+implementer half read the placed files and ran M0's own scanner. The counts are in `results/W-18.json`.
+
+**Outcome: 0 code excerpts, 0 reference word lists, palettes or tables, 0 deny-list hits on the ten files.** The placed
+files are byte-equal to the candidates of section 1 (sha256, compared by this lane).
+
+| half | seat | what ran | result |
+|---|---|---|---|
+| research twin | `filler/w18-twin-half`, 2026-10-05 (`results/W-18-twin.json`) | the twin scan of the ten candidates, no hit left for review | 0 hits in every class on both lists, exit 0 on both |
+| research twin, re-run | `m1/W-19-exit`, 2026-12-22 | the same scan on the ten **placed** files, with no allow file | 0 hits in every class on both lists, exit 0 on both |
+| implementer | `m1/W-18-check`, 2026-12-22 (report D-0001, ledger row L-0875) | the ten files read whole; `corepack pnpm scan` with the real list | 0 / 0 / 0; the scan's exit is 1 because of hits elsewhere in the tree |
+| M0's scanner, re-run | `m1/W-19-exit`, 2026-12-22 | `corepack pnpm scan` | exit 1, 3 074 hits in the tree, 0 in the ten files; one in the folder, the scaffold's note, line 6 (3-gram) |
+
+**The planted-leak control.** A scratch copy of entry (3) with 21 lines of one findings file appended is caught by both
+lists: 10 token hits and one 3-gram hit on each, and 11 identifier hits on the research list. The October run and this
+lane's re-run give the same counts. For M0's scanner there are two controls. `m1/W-20-place` planted one listed token in a
+source file of a copy of `plat/`, and exactly that hit was added. `m1/W-18-check` ran a list of ordinary digest words, and
+it hit all ten files. No listed leak was planted in a digest file under M0's scanner.
+
+**What is not covered.** The plan's row asks for a Fable read; the reading seat was Opus 5.6, so no Fable read took place.
+`doc_checks.py` was not run again, because this clone lacks its corpus; section 4's October runs hold for the same bytes.
+
+**One wrong number, carried.** Entry (1), line 57, gives the arrival share's count as 1 712 of 1 763. That is E10 section
+9.4's earlier count (0.971). The `baselines.json` row says 1 704 of 1 750 junction ends, which gives the quoted 0.9737.
+Correcting it changes a crossing file, so it needs a new crossing with its own record; this lane changed nothing.
+
+## 11 The count corrected (appended by lane `m1/crossing-repair`, 2026-12-22)
+
+Entry (1), line 57, now reads 1 704 of 1 750, in the candidate and in the placed file, which are byte-equal. The source is
+`E10-ng-bentcut-faces.plan.json`, `rows/pooled/cut.arrival85/pooled/allCuts` (k 1 704, n 1 750). The sha256 moved from
+`7583e7f5b9470311…` to `6204b873baea3f0f…`; the hashes in the sections above are those of the earlier bytes. The twin scan of
+the new file gives 0 hits on both lists, and M0's scan gives none in it. **The digest checker has not read the new bytes:**
+D-0001 and the file's CrossingRecord name the old ones.
+
+The checker's ledger row is now L-0875 (it was L-0865, an id the main tree had also given).
