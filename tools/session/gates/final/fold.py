@@ -457,6 +457,7 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
             good, more = verify(kind, plan, pieces, tree, legacy)
             if bad or more:
                 raise lib.Refusal(bad + more)
+            stood = good
             if fresh:
                 good = splice(good, fresh, kind, tmp)
             all_e = [e for e, _ in good] + [e for e, _ in {d: (e, d) for e, d in fresh.values()}.values()]
@@ -491,7 +492,19 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
                    *([f"  - … and {len(r['reds']) - 200} more, all in report.json"] if len(r['reds']) > 200 else []), '', *r['lines'], '', *[f'- Note: {x}' for x in r['notes'][:40]], '']
         with open(os.path.join(out, 'section.md'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(section))
-        lib.write_json(os.path.join(out, 'report.json'), {'stamp': stamp, 'exit': code, 'reds': r['reds'], 'notes': r['notes'], 'cpuS': round(sum(cpu), 1), **(r['extra'] or {})})
+        # what receipts.py makes its table from: each container's share, and for single commands each command's
+        per = []
+        for n, d in runs:
+            root = os.path.realpath(d)
+            mine = [(e, p) for e, p in [*stood, *{d: (e, d) for e, d in fresh.values()}.values()] if os.path.realpath(p).startswith(root + os.sep)]
+            m = os.path.join(d, 'meta.json')
+            launches = lib.read_json(m)['launches'] if os.path.isfile(m) else []
+            for name, es in ([(e['spec']['command'], [e]) for e, _ in mine] if kind == 'cmd' else [(None, [e for e, _ in mine])]):
+                if es:
+                    per.append({'run': n, 'command': name, 'pieces': len(es), 'exits': sorted({e['exit'] for e in es}), 'cpuS': round(sum(e['cpuS'] or 0 for e in es), 1),
+                                'wallS': round(sum(e['wallS'] or 0 for e in es), 1), 'started': min((e['started'] or '' for e in es)), 'ended': max((e['ended'] or '' for e in es)), 'machine': es[0]['machine'],
+                                'calibrateBefore': [x['calibrateBefore'] for x in launches], 'calibrateAfter': [x['calibrateAfter'] for x in launches]})
+        lib.write_json(os.path.join(out, 'report.json'), {'kind': kind, 'args': args, 'whole': whole, 'containers': per, 'stamp': stamp, 'exit': code, 'reds': r['reds'], 'notes': r['notes'], 'cpuS': round(sum(cpu), 1), **(r['extra'] or {})})
         files = dict(r.get('files') or {})
         if r['summary'] is not None:
             lib.write_json(os.path.join(out, 'summary.json'), r['summary'])
