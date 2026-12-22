@@ -11,15 +11,18 @@
 // Pinned on hand-built arenas (the case and real trims beside it, field by field) and on the runs the closing check met:
 // the site fixture at 2 000 ha / 160 ha walled, seed 5 (stage 3, `way:65`, 33 m: the exit 2 cm short of the end, at
 // (41442, 61853), the cut on the end (41442, 61855)), and CITY's frame at seed 8 under `{ S5: 1 }` (stage 3, `way:82`).
+// The guard on the street's end row (queue row Q203 (a), N-s4c-2; hardening round S6) is DEFENSIVE: no step of the stage
+// makes a provisional street without its own one-armed `end` row (`prune.test.ts` holds that on the stage's runs), so its
+// refusal is pinned here on streets built by hand.
 import { describe, expect, it } from 'vitest';
-import type { LatticePoint } from '@plat/kernel';
+import { recomputeLevelDigest, type LatticePoint } from '@plat/kernel';
 import type { Id, Junction, Way } from '@plat/model';
 import { RIVER_BLUEPRINT } from '../../../src/index.js';
 import { generated } from '../../../src/enceinte/water.js';
 import { wayLines, type GrowthState } from '../../../src/growth/index.js';
-import type { GrownStreet, S5cRecord } from '../../../src/growth/proposals.js';
+import { growStreets, type GrownStreet, type S5cRecord } from '../../../src/growth/proposals.js';
 import { pruneAndTrim } from '../../../src/growth/prune.js';
-import { GROUND, lay, P, squareArena, tables } from './support.js';
+import { GROUND, handCase, lay, P, scripted, squareArena, tables } from './support.js';
 import { sized, throughS5 } from './through.js';
 
 const jn = (id: Id, arms: Id[], kind: Junction['kind']): Junction => ({ id, vertex: { role: 'junction', entity: id, ordinal: 0 }, arms, kind, lifecycle: generated(0) });
@@ -166,6 +169,65 @@ describe('the trim: a provisional street whose first exit, on the lattice, is it
     expect(second.provisional).toBe(false);
     expect(rec.junctions.map((j) => j.id)).toEqual(['junction:0', 'junction:1', 'junction:2', 'junction:4']);
     expect(state.junctions.map((j) => j.id)).toEqual(['junction:0', 'junction:1', 'junction:2', 'junction:4']);
+  });
+});
+
+// Queue row Q203 (a), the closing note N-s4c-2 (hardening round S6): the branch fires only for a street whose `to` is its
+// own `end` row, the street its one arm. S5c makes no other provisional street — a step is provisional only where it ends
+// at the boundary, its last point then takes a fresh `end` row with the street as its one arm (`prune.test.ts` holds both
+// on the stage's runs), and an `end` row is no junction a later step snaps to (the last case here), so none is re-armed —
+// so each shape below is built by hand. The cut lands on the end (the exit 2 cm short of
+// it) in every one: the trim keeps the typed refusal, the street stays provisional and nothing is written.
+describe('the trim\'s guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2)', () => {
+  const shapes: { what: string; to: Way['to']; row: Junction | null }[] = [
+    { what: 'its `to` names no row', to: { kind: 'junction', id: 'junction:1' }, row: null },
+    { what: 'its `to` is a bearing (an end the kernel would not mark)', to: { kind: 'bearing', bearingCdeg: 9_000 as never }, row: null },
+    { what: 'its end row holds a second arm', to: { kind: 'junction', id: 'junction:1' }, row: jn('junction:1', ['way:3', 'way:4'], 'end') },
+    { what: 'its end row is of another kind (a T)', to: { kind: 'junction', id: 'junction:1' }, row: jn('junction:1', ['way:3'], 'T') },
+    { what: "its end row is another street's", to: { kind: 'junction', id: 'junction:1' }, row: jn('junction:1', ['way:4'], 'end') },
+  ];
+  for (const c of shapes) {
+    it(`${c.what}: \`E_DEGENERATE\` counted, the street left provisional, nothing written`, () => {
+      const { state, rec, street, k } = ribbonCase(5_000, 4_998);
+      street.way.to = c.to;
+      for (const list of [rec.junctions, state.junctions]) list.splice(1, 1, ...(c.row === null ? [] : [c.row]));
+      const arena = (): unknown => ([0, 1, 2, 3, 4] as const).map((l) => recomputeLevelDigest(k.plat(GROUND), l));
+      const records = (): string => JSON.stringify([rec.streets, rec.junctions, state.ways, state.junctions]);
+      const [bits, held] = [arena(), records()];
+      const pr = pruneAndTrim({ state, k: 3, record: rec });
+      expect(pr.ok).toBe(true);
+      if (!pr.ok) return;
+      expect(pr.value).toEqual({ k: 3, trimmed: [], pruned: [], blockWidthCm: tables.table('regimes').pair('ribbon', 'blockDepthFloorM')[0] * 100, refused: { E_DEGENERATE: 1 } });
+      expect([street.provisional, street.way.provisional, street.ends]).toEqual([true, true, 'boundary']);
+      expect(records()).toBe(held);
+      expect(arena()).toEqual(bits);
+    });
+  }
+
+  // The stage's side of it: two streets of one step each, the first dead north of (0, 0), the second's step ending within
+  // the snap reach of that dead end and ahead of it. It is not drawn there: it joins the first street at its foot, short of
+  // the end, on a T of its own, and the `end` row keeps its one arm.
+  it('a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm', () => {
+    const { k, area } = handCase('ribbon');
+    const [lo, hi] = area.rules.stepCm('secondary');
+    const L = Math.round((lo + hi) / 2);
+    const still = scripted([0], [0.5]);
+    const seeds = [
+      { at: P(0, 0), way: 'way:0', along: { x: 1, y: 0 }, side: 1 as const },
+      { at: P(Math.round(0.8 * L), 0), way: 'way:0', along: { x: Math.SQRT1_2, y: Math.SQRT1_2 }, side: 1 as const },
+    ];
+    const r = growStreets(k, { ...area, seeds, maxSegments: 1 }, { heading: still, retry: still, curvature: still, branch: still });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const [a, b] = r.value.streets;
+    expect([a.points, a.ends]).toEqual([[P(0, 0), P(0, L)], 'dead']);
+    // The second step's own end, (0.8 − √½) L east and √½ L north: within 0.35 L of the dead end.
+    expect(Math.hypot((0.8 - Math.SQRT1_2) * L, (1 - Math.SQRT1_2) * L)).toBeLessThan(area.rules.legality.snapShare * L);
+    expect([b.ends, b.meets]).toEqual(['T', a.way.id]);
+    const at = b.points[b.points.length - 1];
+    expect(at.x).toBe(0);
+    expect(at.y).toBeLessThan(0.75 * L);
+    expect(r.value.junctions.filter((j) => j.kind === 'end').map((j) => [{ kind: 'junction', id: j.id }, j.arms])).toEqual([[a.way.to, [a.way.id]]]);
   });
 });
 
