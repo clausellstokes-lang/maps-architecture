@@ -4,11 +4,73 @@
  "silent_minutes": 90,
  "terminal_minutes": 45,
  "children": [
-  {"letter": "EG", "session": "session_01FE9mEt8idXAri8E83XVMSM", "branch": "wip/child-a05s16b", "created": "2026-12-22T15:46:15Z", "round": "M0-a-05 S16, the router round's closing check resumed (from child DV)", "lanes": ["build/M0-a-05-fix-s16", "check/M0-a-05-close-s16"]},
-  {"letter": "EH", "session": "session_01FE9mEuKxqRDPfemzh7agh4", "branch": "wip/child-c02s7b", "created": "2026-12-22T15:46:17Z", "round": "MERGED: M0-c-02 S7, M0-c-04 S7, M0-e-06 S5 (resumed from child EC)", "lanes": ["build/M0-c-02-fix-s7", "check/M0-c-02-close-s7", "build/M0-c-04-fix-s7", "check/M0-c-04-close-s7", "build/M0-e-06-fix-s5", "check/M0-e-06-close-s5"]},
-  {"letter": "EI", "session": "session_01FE9mEx8FhqZMGP1JXgyMt7", "branch": "wip/child-e02s5b", "created": "2026-12-22T15:46:20Z", "round": "MERGED: M0-e-02 S5, M0-c-05 S6, M0-t-00 S2, M0-e-04 S6 (resumed from child EF)", "lanes": ["build/M0-e-02-fix-s5", "check/M0-e-02-close-s5", "build/M0-c-05-fix-s6", "check/M0-c-05-close-s6", "build/M0-t-00-fix-s2", "check/M0-t-00-close-s2", "build/M0-e-04-fix-s6", "check/M0-e-04-close-s6"]},
-  {"letter": "EJ", "session": "session_01FE9mEtsKT4KTs86So55b9y", "branch": "wip/child-a02s4b", "created": "2026-12-22T15:46:23Z", "round": "MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED)", "lanes": ["build/M0-a-06-fix-s10", "check/M0-a-06-close-s10"]},
-  {"letter": "EK", "session": "session_01FE9mEvshL8fdNrdomoty2C", "branch": "wip/child-c01s6b", "created": "2026-12-22T15:46:25Z", "round": "M0-c-01 S6, its closing check resumed (from child DZ)", "lanes": ["build/M0-c-01-fix-s6", "check/M0-c-01-close-s6"]},
-  {"letter": "EL", "session": "session_01FE9mEth3oozCaFMNUeEXoq", "branch": "wip/child-a11s8b", "created": "2026-12-22T15:46:28Z", "round": "M0-a-11 S8, its closing check resumed (from child EE)", "lanes": ["build/M0-a-11-fix-s8", "check/M0-a-11-close-s8"]}
+  {
+   "letter": "EG",
+   "session": "session_01FE9mEt8idXAri8E83XVMSM",
+   "branch": "wip/child-a05s16b",
+   "created": "2026-12-22T15:46:15Z",
+   "round": "M0-a-05 S16, the router round's closing check resumed (from child DV)",
+   "lanes": [
+    "build/M0-a-05-fix-s16",
+    "check/M0-a-05-close-s16"
+   ]
+  },
+  {
+   "letter": "EH",
+   "session": "session_01FE9mEuKxqRDPfemzh7agh4",
+   "branch": "wip/child-c02s7b",
+   "created": "2026-12-22T15:46:17Z",
+   "round": "MERGED: M0-c-02 S7, M0-c-04 S7 (J820: leg M0-e-06 S5 moved to EP; resumed from child EC)",
+   "lanes": [
+    "build/M0-c-02-fix-s7",
+    "check/M0-c-02-close-s7",
+    "build/M0-c-04-fix-s7",
+    "check/M0-c-04-close-s7"
+   ]
+  },
+  {
+   "letter": "EI",
+   "session": "session_01FE9mEx8FhqZMGP1JXgyMt7",
+   "branch": "wip/child-e02s5b",
+   "created": "2026-12-22T15:46:20Z",
+   "round": "M0-e-02 S5 ALONE since 2026-12-22 16:07Z (J820: legs M0-c-05 S6, M0-t-00 S2 and M0-e-04 S6 moved to EM, EN, EO; resumed from child EF)",
+   "lanes": [
+    "build/M0-e-02-fix-s5",
+    "check/M0-e-02-close-s5"
+   ]
+  },
+  {
+   "letter": "EJ",
+   "session": "session_01FE9mEtsKT4KTs86So55b9y",
+   "branch": "wip/child-a02s4b",
+   "created": "2026-12-22T15:46:23Z",
+   "round": "MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED)",
+   "lanes": [
+    "build/M0-a-06-fix-s10",
+    "check/M0-a-06-close-s10"
+   ]
+  },
+  {
+   "letter": "EK",
+   "session": "session_01FE9mEvshL8fdNrdomoty2C",
+   "branch": "wip/child-c01s6b",
+   "created": "2026-12-22T15:46:25Z",
+   "round": "M0-c-01 S6, its closing check resumed (from child DZ)",
+   "lanes": [
+    "build/M0-c-01-fix-s6",
+    "check/M0-c-01-close-s6"
+   ]
+  },
+  {
+   "letter": "EL",
+   "session": "session_01FE9mEth3oozCaFMNUeEXoq",
+   "branch": "wip/child-a11s8b",
+   "created": "2026-12-22T15:46:28Z",
+   "round": "M0-a-11 S8, its closing check resumed (from child EE)",
+   "lanes": [
+    "build/M0-a-11-fix-s8",
+    "check/M0-a-11-close-s8"
+   ]
+  }
  ]
 }
