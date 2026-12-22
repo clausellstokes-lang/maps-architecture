@@ -26,25 +26,26 @@ says what each coming entry must hold beside its own text.**
 - **M0-a-09 S23** (round 2B, round B): L10 (ii) (fixed seeds for the four arr-bands properties of the testkit); the four exact-edge
   blocks of J836 (4) (fusion 24 and 63, integrated 11 and 110) as fixtures; the neck rule of J838 (2); Q110's other three parts (the ring
   way's first corner, the commit-time depth, draw 268), not only (c); Q152's six declared red tests; Q178 (a) and (d); Q204 (a), (c), (e); Q111 as moot;
-  the two counts of Q224. Then the session's 1 000-seed fusion run closes Q107, Q110 (c) and Q117. **All of it is read again against child EY's
+  the two counts of Q224; three notes of the item's tests (notes-audit.md: the oracle's box grown by the largest plant, the retracing networks kept for every bar but the oracle's, the tip rule). Then the session's 1 000-seed fusion run closes Q107, Q110 (c) and Q117. **All of it is read again against child EY's
   KEEP / MOOT list first (J824).**
 - **The plan-first round of S8** (child EY): Q220, Q117 (fusion 23), Q119, the thirteen drift blocks of J836 (4), the detail bar (J827).
-- **M0-c-02 S7's landing** (child EH): relief-60 seed 277, and 239 and 242 if they commit, as fixtures (Q173, Q187 (a)); Q202's seven pins stand on the branch, so
-  Q202 leaves the declared reds; cell 1918289972 derived once (Q190 (d)); KI-10 closes if its seeds 1 and 6 commit on the merged tree.
+- **M0-c-02 S7's landing** (child EH): relief-60 seed 277 as a fixture (239 and 242 still refuse on that tree: M0-c-02 S8, child FF) (Q173, Q187 (a)); Q202's seven pins stand on the branch, so
+  Q202 leaves the declared reds; cell 1918289972 derived once (Q190 (d)); KI-10 closes if its seeds 1 and 6 commit on the merged tree;
+  C-0505 gains the sentence of N-70 and N-66: "C-0474's test column: 8, not 9; its part (i) reads as measured (N-66, J750): the crossing pins lie inside the core; a line within the band but clear of the core is not excluded".
 - **M0-a-06 S10's landing** (child EJ): Q215 (b)'s header comments, Q183's document sentences, Q51 if it is still open, the count of roles in API.md.
-- **Child FE's rounds** (docs/validation/spec-a06-s12-2026-12-22/brief.md): Q182 (a), which is Q215 (a)'s first half; Q183's two messages; Q184 (a) and (b); Q194; Q223; and, only
+- **Child FE's rounds** (docs/validation/spec-a06-s12-2026-12-22/brief.md): Q182 (a), which is Q215 (a)'s first half; Q183's two messages; Q184 (a) and (b); Q194; Q223; M0-a-16's notes 21 and 22, M0-a-15's N-s2c-1, M0-d-06's row 11 (in M0-a-02 S5), M0-a-06's N-s9-1 and N-s9c-4 (notes-audit.md); and, only
   after RQ2's third leg, Q181's rule with Q195, Q196 and Q213 (a).
 - **M0-e-06's round at the end of the phase**: Q180 (c), (d), (e), Q188 (a), (b) and its own note 28 (the checker's mutant K8).
 - **The end-of-phase batch**: the final site summaries (Q180, Q188), M0-c-06's spine re-fold, the edge suite's 1 000-seed write (Q177 (a), Q49), **the 1 000-seed fusion run
   (Q107, Q110 (c), Q117)**, the full-strength sweep, the refusal census once more with R-29's U-shaped lake (L23), the re-read of what was built on the seed
-  branch (J820 (3)), one whole-suite run, the design sentences of §4.5 (Q217) and §17.1 (5) (Q218).
+  branch (J820 (3)), the work-limit re-fit (Q118, M0-f-03b S3), Q141's count and timing of the buffer rung, M0-x-06's pin s2c-1 (before the 1 000-seed write), one whole-suite run, the design sentences of §4.5 (Q217) and §17.1 (5) (Q218).
 - **Every entry bound from here on** carries the worker sentence of J819 (3); compose_entry.py holds it.
 
 ## 3. Carried to a later milestone, with the ruling that carries it
 
-Q85, Q172, Q175 (a), Q176 (a), Q177 (b), Q182 (b), Q189 (d), Q190 (d)'s refusal, Q193 (b), Q207, Q215 (a)'s second half, Q105, Q123 class B, Q150, Q154 to Q162, Q164 to Q169, Q174 (c),
+Q85, Q172, Q175 (a), Q176 (a), Q182 (b), Q189 (d), Q190 (d)'s refusal, Q193 (b), Q207, Q215 (a)'s second half, Q105, Q123 class B, Q150, Q154 to Q162, Q164 to Q169, Q174 (c),
 L1, L13, L15 N-5 (b), the 19 known-defects entries, the work law over both rungs and the district commit order: M1. Q121: M1 and M2a, its rows at M6-P. Q136: the
-milestones that set the values. Q176 (b), Q219: M4 or the siting's next round. M1's build spec (child FB) lists each; four of its rows sent M0's own work to M1 against the rulings (Q51, Q90, Q197 (a) and (d), Q215 (a)'s first half) and were given back.
+milestones that set the values. Q176 (b), Q177 (b) and Q219, once sent to M4, are done in M0 (J840). M1's build spec (child FB) lists each; four of its rows sent M0's own work to M1 against the rulings (Q51, Q90, Q197 (a) and (d), Q215 (a)'s first half) and were given back.
 
 ## 4. The owner's
 
@@ -84,5 +85,5 @@ The timing run and the browser legs on the Mac (Q128, Q170, Q171, M0-t-01, M0-t-
 
 ## 6. The closing notes written since November
 
-The map reads the queue, not the notes files. A second reading, of every closing note added to plat/docs/build/checks/ since the reading of
-2026-11-09, is filed here as `notes-audit.md` when it is done.
+Read whole (`notes-audit.md`, `notes-audit.json`): 44 notes asked for work nobody carried; each has a decision and a carrier. Three small edits wait for a running round's
+landing (the third batch, named there).

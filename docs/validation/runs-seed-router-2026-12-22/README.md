@@ -87,3 +87,16 @@ block (J824) cannot meet that class; they are its fixtures, and round 2B's (M0-a
 | EP-01/S8 zero-length, zero-area, self-touching, collinear, coincident | absorbed 566, 103, 436, 591, 567; laddered the rest |
 | EP-04/S5b, EP-04/S5c, EP-06/S6 both, EP-16/stop-test, cell/cliff×frame | defined 1 000 each |
 | EP-05/S5d, EP-20/M0, EP-23/M0 | laddered 1 000 each |
+
+## swa and swb: the property sweep, sixteen new seeds at 1 000 runs (16:21 – 19:33Z, 3 workers each): the 273 files that take a seed
+
+- **swa: 8 seeds, no red outside the declared ones.**
+- **swb: 8 seeds, one new red.** PLAT_FUZZ_SEED=1816164111: packages/kernel/test/insert/step3-5/bfuzz.test.ts, 'a mandatory random chain into an arena holding up to two
+  earlier chains' (both kernel projects, path 60). Read by the session: the router is right and the test's judge is not (Q226): two points of the input 25 cm apart end on one
+  vertex, and the judge measures the segment that leaves the second of them from the first. The same red stands on the design head, so the router's round did not bring it.
+- Seed 354940035 shows derived.test.ts's 'bent lanes and slits', the class of Q191 (known at 1972076273 and 1112323735).
+
+## SEEDS-239-242: the two refused towns read again on M0-c-02 S7's tree (wip/child-c02s7b @ e2df24b7, 18:58 – 19:20Z)
+
+Seeds 239 to 242, both reliefs, both configurations: 14 of 16 commit S1 to S6. Relief-60 coarse 239 and 242 refuse at S3 with the same two texts as on the router's tree, so S7 does not
+carry them. They are drafted as M0-c-02 S8 (child FF; docs/validation/spec-c02-s8-2026-12-22/: the brief, the run's log, its records).

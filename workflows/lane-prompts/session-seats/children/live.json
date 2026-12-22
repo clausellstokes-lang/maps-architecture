@@ -78,14 +78,15 @@
   {
    "letter": "EM",
    "session": "session_01FE9mEtupmaEbhAZDfD1Nfz",
-   "branch": "wip/child-c05s6",
-   "created": "2026-12-22T16:09:42Z",
-   "round": "M0-c-05 S6 (split from EI)",
+   "branch": "wip/child-c05s7",
+   "created": "2026-12-22T19:42:54Z",
+   "round": "M0-c-05 S7 → M0-f-03b S2 (its S6 is landed as 9b5e17cb, gate owed)",
    "lanes": [
-    "build/M0-c-05-fix-s6",
-    "check/M0-c-05-close-s6"
-   ],
-   "state": "landed 9b5e17cb (the ninety-seventh), waiting for its gate"
+    "build/M0-c-05-fix-s7",
+    "check/M0-c-05-close-s7",
+    "build/M0-f-03b-fix-s2",
+    "check/M0-f-03b-close-s2"
+   ]
   },
   {
    "letter": "EN",
@@ -274,12 +275,12 @@
   {
    "letter": "FD",
    "session": "session_01FE9mEwcGuNPGxVfz89qRyx",
-   "branch": "wip/child-d07s2",
-   "created": "2026-12-22T18:52:17Z",
-   "round": "M0-d-07 S2: the determinism lint, six lines (rows L14, L15; docs/validation/older-rows-2026-12-22/)",
+   "branch": "wip/child-d04s4",
+   "created": "2026-12-22T19:42:54Z",
+   "round": "M0-d-04 S4 (Q227; its M0-d-07 S2 is landed as fb305a4d, gate owed)",
    "lanes": [
-    "build/M0-d-07-fix-s2",
-    "check/M0-d-07-close-s2"
+    "build/M0-d-04-fix-s4",
+    "check/M0-d-04-close-s4"
    ]
   },
   {
@@ -306,13 +307,13 @@
    "name": "swa",
    "session": "session_01FE9mEtT6RkzV38JwBj6wig",
    "what": "property sweep, 1 000 runs, 8 seeds",
-   "state": "running"
+   "state": "done, archived; filed in docs/validation/runs-seed-router-2026-12-22/README.md"
   },
   {
    "name": "swb",
    "session": "session_01FE9mEwzTuRWLe2HrjbC6tj",
    "what": "property sweep, 1 000 runs, 8 seeds",
-   "state": "running"
+   "state": "done, archived; filed in docs/validation/runs-seed-router-2026-12-22/README.md"
   },
   {
    "name": "swf",
@@ -390,7 +391,7 @@
    "name": "edge-54",
    "session": "session_01FE9mEuq3ouqD36ojktCN7N",
    "what": "edge suite, fixtures 54-71, 1 000 seeds each",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "state": "running (unarchived 19:37Z)"
   }
  ]
 }

@@ -4538,6 +4538,39 @@ face below its class floor (§3.6) — checks again and rejects as `reject` does
 (tier 4) commits nothing and returns the code for the stage's ladder to take its simpler-primitive rung. An edit's
 batches use `reject`; their dry run reports the code (§7.1).
 
+**The savepoint and the dry run (O(change)).** Every store into an arena column passes one door, `arena/write.ts`: one
+typed setter per column, which records (column, slot, old value) in the arena's undo log while a batch is open on the
+arena. Every replacement of a column's array or of a table's object — a growth, a hash table's rehash, the hole pool's
+compaction — is one entry of that log holding the replaced array or object, which an undo puts back whole, so capacity
+returns to the mark's; the entries logged before it then undo into the array they were logged against. Every index
+write — a grid insert or delete, a tombstone added — is one entry of the batch's index log, an insert and a delete
+holding the grid entry it replaced or removed. At a **mark** the slot counters (top, free and live), `holesTop`, the
+version, the frame, the counts of the role-head, owner and handle tables, the index's partition list and each level's
+static and tombstone lists' lengths, and the index's work counts are saved by value, never logged; the journals, the
+chain journal and the log's lists are cut to their marked lengths, and the warnings and the log's owners, roles and
+removed keys are restored from copies taken at the mark, never cut by length (a warning counts by code in place). A
+**frame** is a mark: the batch's frame when the batch opens, an op's (`opSave` in the multi-cut partitioners and
+`splitFace`) and a dry run's (the kerb read's, through `opSave`) above it. **Undo to a mark** applies the log's entries
+from its end, cutting the log past each entry as soon as it is undone — so an undo a throw interrupts is resumed by an
+older frame's undo and never re-applies an entry — and puts the saved values back: it costs O(entries since the mark),
+what the op wrote, never the arena. An undo **discards** its frame and every frame opened after it; a frame its caller
+drops is committed into its parent (its entries stay, undone with the parent's or kept by the commit); an undo of a frame
+already undone or discarded, or from another batch, is a programming error that throws and changes nothing (the LIFO
+rule session round S7 states for images; C-0299 is the restore generation). The grid entries an undo puts back carry
+their partitions' grid shares with them, and a partition made inside a frame is truncated after the frame's writes are
+undone, so index freshness (§3.10) holds: an entry put back is the entry that was there, a tombstone removed is the one
+the frame added. An undo inside an open batch moves neither the version nor the restore generation; no reader holds a
+slot stamp across an undo (a stamp read inside a frame still reads current after the undo, although its slot may be
+dead: the kerb read's faces are returned as plain data). A rejected batch, a thrown one and one that wrote nothing undo
+to the batch's frame and close its index log: the arena at its version (§2.2 rule 8) — a rejected or thrown batch undoes
+every store that passed the door, and nothing else. The commit record reads the before-values from the batch's frame: a
+slot at or above the frame's saved counter is fresh; below it, a column's first logged old value, or its current value
+where no entry names it. The **stage image** the pipeline runner takes before a stage and puts back after
+(`takeSavepoint` / `restoreSavepoint`) stays an O(arena) image: taken once a stage, it is the oracle the frames are tested
+against, the only restore that moves the restore generation (C-0299, C-0313), and it is put back only between batches
+(refused while a batch is open on the arena). The frames are kernel-internal at M0 (`mark` / `undoTo` in `tx/`, by path;
+`opSave` / `rollback` keep their names and callers, and no `dryRun` is offered): exporting them is a later public-API row.
+
 * **One level per transaction.** A batch creates vertices, edges, owners and roles of its own level only, plus the
   Steiner vertices, promotions and demotions of §2.2 rule 3; it may clear finer content inside its faces (`clearFiner`,
   subject to kept content), and a `warp` batch moves vertices of every level ≥ its own (§3.6); anything else is
@@ -19067,7 +19100,9 @@ the floor.
   pre-decided coefficient fallback then applies and the sweep re-runs. **Index work** is fitted against commits × level
   size (§3.3). **Batch cost:** every commit record's `work` and its `edgesAdded`, `edgesRemoved`, `steinerAdded` and
   `steinerDissolved` counts stay within a constant × the batch's touched faces — §3.10's O(touched) claim (SCL-1) — and a
-  count that grows with the arena fails. The budgets these runs time, and their measurement rules, are §12's: the per-edit cost and validation
+  count that grows with the arena fails; so do the undo log's entries (§3.3, *The savepoint and the dry run*): at most
+  160 a touched face on the fuzz families, 190 on the wide ones, 280 with the tests' tiny tables (J765), the same at
+  every arena size. The budgets these runs time, and their measurement rules, are §12's: the per-edit cost and validation
   flatness across rungs (§12.6), the memory test per rung (§12.8), the first map by size (§12.5), the pan-and-zoom run
   during an A2 300-dpi export (§12.7), the model max clause judged on re-timed outliers (§12.3), the simulation module's
   occupancy test at M4b (§12.7), all taken in §12.1's timing phase.

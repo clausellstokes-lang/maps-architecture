@@ -37,7 +37,8 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2); Q191 and
   Q206 — seed-dependent, the same item's derived.test.ts ('straight lanes …', at some seeds 'bent lanes and slits …') and testkit's
   arr-bands/agreement-tilerings.test.ts; Q211 and Q212 — seed-dependent, kernel/test/arr/booleans-buffers/buffer.test.ts's
-  property over random chains and testkit's arr-booleans-buffers/agreement-buffer.test.ts's cap on insertChain's refusals; Q210 —
+  property over random chains and testkit's arr-booleans-buffers/agreement-buffer.test.ts's cap on insertChain's refusals; Q226 —
+  seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); Q210 —
   packages/site/test/terrain/range.test.ts's one-door scan (M0-e-02 S5 fixes it); J176 — bench/test/calibrate, host and
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
   or edits a summary); Q202 — the seven 'later rungs' cases of packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength

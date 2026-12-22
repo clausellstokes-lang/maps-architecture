@@ -6,20 +6,20 @@
 
 | file | sha256 (16) | lines |
 |---|---|---|
-| `docs/ARCHITECTURE.md` | f706512cb83a8344 | 24468 |
+| `docs/ARCHITECTURE.md` | a2fca21af69a2199 | 24875 |
 | `docs/volumes/INDEX.md` | f444e98f6f48e0e8 | 262 |
-| `docs/volumes/V01-neighbourhoods.md` | a59cfac9b27a8886 | 3765 |
-| `docs/volumes/V02-buildings.md` | 574577038e1de304 | 4232 |
+| `docs/volumes/V01-neighbourhoods.md` | 4e91e64b71cf8619 | 3772 |
+| `docs/volumes/V02-buildings.md` | 7590673fbde65607 | 4256 |
 | `docs/volumes/V03-interiors.md` | 3cb0d96c7ef309ea | 3307 |
 | `docs/volumes/V04-underground.md` | e88cc829c3840b46 | 3645 |
 | `docs/volumes/V05-sky.md` | 4517619dfe10fe5c | 3099 |
-| `docs/volumes/V06-evolution.md` | 9ccc6e8d24373f0d | 4670 |
-| `docs/volumes/V07-village.md` | 3976873133489cfc | 4137 |
-| `docs/volumes/V08-settlementforge.md` | 07cc895a585328b1 | 3744 |
+| `docs/volumes/V06-evolution.md` | e1fa20edca36f683 | 4695 |
+| `docs/volumes/V07-village.md` | 3fb0cb8e221421bc | 4142 |
+| `docs/volumes/V08-settlementforge.md` | 1e52dfcbf90fd57d | 3750 |
 | `docs/volumes/V09-application.md` | c5b3bcb79f1df100 | 5072 |
 | `docs/volumes/V10-clerk.md` | 1717fa2eb3dd375a | 3583 |
-| `docs/volumes/V11-content.md` | c698b45421163a1f | 5504 |
-| `docs/volumes/V12-calibration.md` | 1bcb54970016f797 | 3590 |
+| `docs/volumes/V11-content.md` | f07f7ce23191c39d | 5580 |
+| `docs/volumes/V12-calibration.md` | 4ac05be82a9f20f9 | 3593 |
 | `docs/volumes/V13-world.md` | 123aa2bb33bcead9 | 4839 |
 | `docs/volumes/V14-sites.md` | c020f1f3ee917373 | 3342 |
 
@@ -311,6 +311,8 @@
 # ARCHITECTURE — PLAT, the fused town/city generator (base), neighbourhood composition (stage 2), and the hooks the village product (volume 7) builds on
 
 > Fable-validated 2026-09-26 — the whole normative text of this document was consolidated by Opus stand-ins (the consistency pass of 2026-09-26: one canonical home per fact, history and rationale moved to `docs/ARCHITECTURE-RATIONALE.md`) and validated by Fable on 2026-09-26 (`docs/validation/consistency/validate.md`; closing record `docs/validation/consistency/SUMMARY.md`); the design decisions taken by Opus stand-ins during the fix rounds stay queued in `docs/FABLE-REVIEW-QUEUE.md` until `workflows/05-fable-review.js` has run.
+
+> **Scope — 2026-10-25 (the owner's word; `docs/AMENDMENTS-2026-10-25y.md` item 983):** this document is the base design at the settlement level; the engine it specifies is one engine tuned for all of SettlementForge's levels — the world level (volume 13) and the site level (volume 14) build on the same kernel and stages. No clause below is narrowed to the settlement level by its wording alone.
 
 > **Revision — 2026-10-17 (lane coherence/vtt-l-and-k11; file l, `docs/AMENDMENTS-2026-10-17l.md`, items 648–654 applied to §11.1's `.dd2vtt` profile: the version pin, the multi-floor sentence, `format`, the transient sight-blockers in both lists, `software` and `creator`, a deck as one more `Level`, `plat.stairs`, the Foundry 14 scene with `levels[]`; record `docs/validation/coherence/vtt-l.md`).** Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — applied as recorded; the held-set clause and six wording and evidence points corrected (lane retrovalidation/small; J392)
 
@@ -4846,6 +4848,39 @@ face below its class floor (§3.6) — checks again and rejects as `reject` does
 (tier 4) commits nothing and returns the code for the stage's ladder to take its simpler-primitive rung. An edit's
 batches use `reject`; their dry run reports the code (§7.1).
 
+**The savepoint and the dry run (O(change)).** Every store into an arena column passes one door, `arena/write.ts`: one
+typed setter per column, which records (column, slot, old value) in the arena's undo log while a batch is open on the
+arena. Every replacement of a column's array or of a table's object — a growth, a hash table's rehash, the hole pool's
+compaction — is one entry of that log holding the replaced array or object, which an undo puts back whole, so capacity
+returns to the mark's; the entries logged before it then undo into the array they were logged against. Every index
+write — a grid insert or delete, a tombstone added — is one entry of the batch's index log, an insert and a delete
+holding the grid entry it replaced or removed. At a **mark** the slot counters (top, free and live), `holesTop`, the
+version, the frame, the counts of the role-head, owner and handle tables, the index's partition list and each level's
+static and tombstone lists' lengths, and the index's work counts are saved by value, never logged; the journals, the
+chain journal and the log's lists are cut to their marked lengths, and the warnings and the log's owners, roles and
+removed keys are restored from copies taken at the mark, never cut by length (a warning counts by code in place). A
+**frame** is a mark: the batch's frame when the batch opens, an op's (`opSave` in the multi-cut partitioners and
+`splitFace`) and a dry run's (the kerb read's, through `opSave`) above it. **Undo to a mark** applies the log's entries
+from its end, cutting the log past each entry as soon as it is undone — so an undo a throw interrupts is resumed by an
+older frame's undo and never re-applies an entry — and puts the saved values back: it costs O(entries since the mark),
+what the op wrote, never the arena. An undo **discards** its frame and every frame opened after it; a frame its caller
+drops is committed into its parent (its entries stay, undone with the parent's or kept by the commit); an undo of a frame
+already undone or discarded, or from another batch, is a programming error that throws and changes nothing (the LIFO
+rule session round S7 states for images; C-0299 is the restore generation). The grid entries an undo puts back carry
+their partitions' grid shares with them, and a partition made inside a frame is truncated after the frame's writes are
+undone, so index freshness (§3.10) holds: an entry put back is the entry that was there, a tombstone removed is the one
+the frame added. An undo inside an open batch moves neither the version nor the restore generation; no reader holds a
+slot stamp across an undo (a stamp read inside a frame still reads current after the undo, although its slot may be
+dead: the kerb read's faces are returned as plain data). A rejected batch, a thrown one and one that wrote nothing undo
+to the batch's frame and close its index log: the arena at its version (§2.2 rule 8) — a rejected or thrown batch undoes
+every store that passed the door, and nothing else. The commit record reads the before-values from the batch's frame: a
+slot at or above the frame's saved counter is fresh; below it, a column's first logged old value, or its current value
+where no entry names it. The **stage image** the pipeline runner takes before a stage and puts back after
+(`takeSavepoint` / `restoreSavepoint`) stays an O(arena) image: taken once a stage, it is the oracle the frames are tested
+against, the only restore that moves the restore generation (C-0299, C-0313), and it is put back only between batches
+(refused while a batch is open on the arena). The frames are kernel-internal at M0 (`mark` / `undoTo` in `tx/`, by path;
+`opSave` / `rollback` keep their names and callers, and no `dryRun` is offered): exporting them is a later public-API row.
+
 * **One level per transaction.** A batch creates vertices, edges, owners and roles of its own level only, plus the
   Steiner vertices, promotions and demotions of §2.2 rule 3; it may clear finer content inside its faces (`clearFiner`,
   subject to kept content), and a `warp` batch moves vertices of every level ≥ its own (§3.6); anything else is
@@ -6753,6 +6788,8 @@ prefix records these placements as the generation run's own (§7.4). A dossier e
 `dossier` request on the current map (§4.7 S10b, §7.7), and one that arrives with an epoch's inputs a mutation at that
 epoch (§4.11).
 
+*Culture (§4.14):* S3's candidate scoring takes the culture's siting weights (§4.14 (2)) and lays the culture's core template as a claim (§4.14 (3)); the `field` grammar's precinct and terrace operator are §4.14 (6).
+
 ### 4.3 S4 Backbone — arterials routed between named destinations, built as one graph
 
 **Lattice and costs.** Built once at S3 (§4.2 S3 (3); they depend only on the frame, terrain, water and reservations) and
@@ -6918,6 +6955,8 @@ crossing rule — its preview draws a bridge there. The dry run returns the deri
 shape, stored resolved (§7.1), its pinned nodes the handles; no later derivation moves it (item 101 R13). A pair of
 points no route joins (both inside one reservation, or across a sealed barrier) is bent to the nearest routable pair,
 named in one line (item 101 R2).
+
+*Culture (§4.14):* S4's grammar weights (organic, radial, grid, causeway) and the way-class table it routes with are the culture's (§4.14 (4)–(5)); a causeway is a `through` way with `section: raised`.
 
 ### 4.4 S5 Growth stages — boundary and wall first, main roads, then FTG-shaped growth, then a capacity check
 
@@ -7120,6 +7159,8 @@ IMP-13).
 (12)): an off-centre market is a destination the routes already serve, and the stage boundaries and gates are the
 centre's (J-A24.41). A secondary market S7b claims in a later stage (§4.5 S7b (3)) seeds that stage's district typing and
 its prosperity kernel (§4.5), never its growth.
+
+*Culture (§4.14):* S5's growth mode (`ring`, `polyfocal`, `ward_fill`, `camp_ring`) is the culture's grammar's (§4.14 (4)); over epochs new ground takes the cells of the culture it is for (§4.14 (10)).
 
 ### 4.5 S6 Districts, quarters and fields · S7b Allocation and district claims
 
@@ -7576,6 +7617,8 @@ district above it, which §10.4 names as its underside.
    recomputation, renames and pressure run on the staged evolution engine's epochs (§4.11), whose step and records the base
    carries. The bars are §13.2's (item 72).
 
+*Culture (§4.14):* S6's district form (ring quarters, walled wards, plaza-group barrios, trade quarters, camp rings), its open-space kind and the market form are the culture's (§4.14 (3)–(4), (7)).
+
 ### 4.6 S8 Infill — the measured bent cut as a kernel transaction, per district, with the deep-interior rule
 
 S8 runs per district (one batch each, districts in lineage order in the generation worker) on every coarse face of the
@@ -7859,6 +7902,8 @@ basement-access probability (II.7.3's *Basement accesses* (2)) by `1 + crime.acc
 65's undercity demand (II.7.5's size law) by `1 + crime.undercityScale × crime` (default 1.0) — its three readers, each
 citing this statement; the row empty, every factor is 1 and nothing changes (our own rows, `extension`, 0 in the parity
 presets).
+
+*Culture (§4.14):* S8's cut mode (`bent`, `grid`, `courtyard_block`, `placement`) is the culture's grammar's (§4.14 (4)); `placement` lays platform footprints without cutting blocks.
 
 ### 4.7 S9 Corridors · S10a Block allocation · S10 Plots · S10b Placement · S11 Site plans and footprints — the plot model
 
@@ -8726,6 +8771,8 @@ the mix draws, the template row's band, a new building's condition, the occupant
 **Notice posts (item 82; J-A82.41).** The furniture step places a `notice` pin (§2.7) where §10.2's notice rule puts one —
 at the principal market and at each gate plaza by default, at the main entrance of each class tagged `notice`, and wherever
 a named-feature claim of the dossier names one (§7.7, item 82).
+
+*Culture (§4.14):* S9's corridor union reads the culture's way-class table (widths, sections) as data, S10's plot law takes the culture's aspect bands or its placement form, and S10b carries each household's culture for V06's mix by time (§4.14 (4)–(5), (10)).
 
 ### 4.8 S7 Fortification furniture (per enceinte) · the castle · water furniture
 
@@ -10114,6 +10161,213 @@ at VILLAGE and above (V07's village rows at village rungs).
 foot (the cliff × retaining-wall cell); a cliff-headland coast with the harbour-wall rows on (the cliff × deck-plot cell); a
 CITY viaduct at M3a with stage 2 unregistered — 0 plots and 0 footprints in its strip (the plots × raised-way cell).
 
+### 4.14 The culture layer — siting weights, the core template, the fill grammar, the way-class table, the exterior profile, the interior glyphs, and the mix by time (Q136; J660–J668)
+
+*In plain words.* A town's culture is not a skin. It is where its people put the centre pieces, how they compose them
+around open ground, how they fill the rest, what they call a street and how wide and straight they make it, what shape
+their houses take and what stands in their rooms. Choosing WHERE a town and its central institutions go is the same law
+for every culture. Everything after that is the culture's — but only through declared cells, rows and templates, never
+through a different law. The European town is one grammar among four, the built and calibrated one. A settlement is born
+of one culture; the people who come later layer theirs onto it through new buildings, new ground and renovation, never
+by redrawing the streets they found. Materials are not the culture's at all: they are what the ground gives.
+
+**Standing.** The owner's design words of 2026-10-30/31 (J660 the dominating culture of the outward appearance; J662
+shapes and layout over materials, born homogeneous and mixed by time; J664 the central pieces at the top and everything
+flowing down; J666 siting stays, the layout after it and the designation of the streets differ; J668 refine it
+exhaustively and integrate it), with the session's readings marked vetoable. The culture keys are V08 §2.6's `cultures`
+row: `germanic`, `latin` (alias `mediterranean`), `greek`, `celtic`, `norse`, `slavic`, `arabic`, `east_asian`,
+`south_asian`, `mesoamerican`, `steppe`, `mixed`. Q136 in `docs/M0-FIX-QUEUE.md` holds the conversation's record; this
+section is the design. Today the culture reaches the town in three places only — V11 §3.24.3's stepped specialisations
+(tiers for three cultures), DR43's festival decorations and V07 §2.4's `cultureForms` (village forms) — and the material
+rows' regional shift (V11 §3.19) is keyed by region, not culture, which stays so.
+
+1. **The subtlety law — laws are culture-blind; the culture is nothing but its cells, rows and templates.** No kernel
+   operation, no stage law, no ladder (§5), no invariant (§5.3) and no plot or count law reads the culture. The culture
+   speaks through (a) VALUES of cells the stages already declare (§7.6's rule tables, §4.12's `StageDecl` cells), (b) ROWS
+   of content tables (V11), and (c) TEMPLATES (town-scale compositions, V01 §3.4's machine). These are content rows, not
+   §7.8 user controls: the one user control is the existing culture key, and the control-surface budget is untouched.
+   *Bar (T-V11 culture 1, the cells-only bar):* a culture swap with every culture cell, row and template held at the other
+   culture's values changes no digest. *Bar (the envelope bars, §16's M1 dispersion form):* two cultures' towns of one
+   seed differ above a floor in layout and in buildings; two seeds of one culture stay inside the culture's envelope;
+   "subtly" means the envelopes overlap — a germanic and a slavic town share most of their fabric and differ in the tells.
+   And the envelope is WIDE (15): a culture is a distribution of towns, never one town repeated.
+2. **Siting is universal; the culture weights it** (`CultureSitingRow`, V11 §3.25b). S1–S3 run one algorithm for
+   every culture — terrain, water, demand, the site, the centre, the nuclei, the claims — and the culture gives S3's
+   candidate scoring WEIGHTS only: `water` (a river bank, a harbour, a lake shore, a well or cenote, a tank), `ground` (a
+   hilltop, a slope, a plain, an island), `citadel` (the fortified core at the centre, or at the high edge), `axis` (free;
+   cardinal — the precinct faces south; shore-parallel; river-parallel) and `nucleiSeparation` (a factor on §4.2 S3 (6)'s
+   floor). A weight never admits a candidate the law rejects (the slope, land and flood tests stand; F-SITE's ladder
+   stands); it orders the admitted ones.
+3. **The core template** (`CoreTemplateRow`, V11 §3.25b) — how the central pieces compose about their open space, the
+   biggest single lever of legibility. It generalises two things the pipeline has: §4.2 S3 (8)'s castle claim (a sited
+   footprint with compactness and overlap rules under F-CASTLE's ladder) and §4.8's civic core. A template names its
+   `kind` — `market_square`, `market_street`, `piazza_on_grid`, `agora`, `citadel_above_town`, `mosque_souk_citadel`,
+   `axial_precinct`, `temple_and_tank`, `precinct_of_plazas`, `great_tent`, `spine` — and gives: the OPEN SPACE's kind and
+   its area law by rung (a square, a green, a plaza, a maidan, a tank; §4.5's open-space kinds); the ANCHOR institutions
+   and their positions about it (head, flanks, edge, within) as class keys of V11 §3.5's ladder; the AXIS (none, or one
+   oriented by (2)); the ENCLOSURE (none, the town wall, a precinct wall, ward walls); the MARKET FORM (`open`, `covered`,
+   `hall`, `bazaar_street`, `ward_market`); and whether the TERRACE operator ((6)) levels the core. The template is laid
+   at S3 as a claim and composed at S7 (the furniture) and S11 (the buildings), under F-CASTLE's rungs: thinness bloat →
+   equalise → re-site (reported) → the template's reduced form (reported) — never a whole-map retry.
+4. **The fill grammar** (`CultureLayoutRow.grammar`, V11 §3.25b) — one of FOUR, fewer than the cultures, each culture
+   naming one with its own cell values: `street` (streets bound blocks; the market where they converge; §4.3–§4.7 as
+   they stand — the built and calibrated grammar and the reference), `grid` (an axis and a grid of wards: S4's grid
+   grammar weight at its top, S6's districts as walled wards, the market in its ward; canals through §4.2 S1's water
+   operator), `field` (a monumental core, straight raised causeways to secondary plaza groups, and a residential field of
+   patio groups on platforms in open ground with infields between — no continuous street net, no block cutting: V07's
+   dispersed and polyfocal forms raised to town scale, with (6)'s three pieces) and `camp` (rings about the great tent,
+   seasonal and demountable; the oasis town beside it is `street`). A grammar is a declared set of STAGE MODES and cells:
+   S4's grammar weights (organic, radial, grid, causeway); S5's growth mode (`ring` about the core, `polyfocal` about the
+   nuclei — V07 §2.4's form at town scale —, `ward_fill`, `camp_ring`); S6's district form (ring quarters, walled wards,
+   the plaza groups' barrios, trade quarters, camp rings); S8's cut mode (`bent` — the measured bent cut —, `grid`,
+   `courtyard_block` — the inward block behind a blank street wall —, `placement`); S10's plot law (aspect bands and
+   setbacks; in `placement` form — platform footprints placed along ways and about patios as V07 places farmsteads at
+   track ends, the infields the §4.5 fields). A stage keeps ONE code path with a mode switch where a mode is genuinely
+   another procedure (S8/S10 `placement`; S5 `polyfocal`, which V07 already has) and cells everywhere else.
+5. **The way-class table** (`WayClassRow` per culture × class, V11 §3.25b) — "the designation of the streets".
+   `WayClass` (§2.2) is unchanged: `through`, `primary`, `secondary`, `lane`, `alley`, `cul_de_sac`, `track`, `path`,
+   `quay`, `pier`, `bridge`, `ford`. The table gives each class, per culture, its PARAMETERS: `widthCm` band; `sinuosity`
+   cap (straightness); `section` — `level`, `raised` (a causeway, on §2.7's raised-way laws and V04's vaults), `sunken` (a
+   hollow way), `stair` (a stepped lane, a ghat: V02 §3.16's `stairFlight` on the way), `covered` (a gallery under L3
+   faces — the covered market — drawn as item 30's arch glyphs over a way, never a `passage`); `deadEnd` admissibility
+   (the Islamic city's gated cul-de-sacs; the Chinese lane; none in a grid of avenues); `gateRule` (none; a wall gate;
+   a `quarter_gate` on the way where a quarter street leaves a thoroughfare; a `ward_gate` in a ward wall); and the
+   HIERARCHY DEPTH (thoroughfare → quarter street → cul-de-sac; avenue → ward gate → lane; causeway → path; shore street →
+   plank lane). S4's router, S5's growth and S9's corridor union read the table as data — the kernel's corridor union
+   already takes widths as data, so this is a table, not an operation. `Way.section` is a deferred field of §2.2's `Way`
+   (default `level`; a DOCUMENT-SCHEMA seam settled before the first golden, J567's rule). A canal is water, through S1's
+   water operator, never a way class; the way beside it is a `quay`.
+6. **The three new pieces of the `field` grammar.** (a) THE PRECINCT — the `precinct_of_plazas` core template: an axis,
+   a sequence of plazas, platform footprints at the plaza edges, the head pyramid at the axis's end, palaces and a
+   ballcourt along the flanks, each platform a `stepped` composition (V02 §3.15; V11 §3.24.3's rows; V04's `layTiers`),
+   the precinct the town's highest ground and its tallest tiers. (b) THE TERRACE OPERATOR — a terrain write at S3 that
+   levels the precinct's plazas and terraces the slopes it stands on, cut and fill within `terrace.maxCutCm` and
+   `terrace.maxFillCm` per cell (the one place a grammar writes terrain; bounded like S1's river carve, §4.2 S1 (3)),
+   with its own failure class F-TERRACE (§5.2): level the whole → stepped terraces at `terrace.riseCm` → the natural
+   slope with V02 §3.15's stepped wings and skirts, reported; also the `greek` hill town's and the `south_asian` ghat's
+   terraces. (c) THE CAUSEWAYS — S4 arterials in the culture's `through` class with `section: raised` and a sinuosity cap
+   near zero, from the precinct's plaza edges to the nuclei and the water, under F-ROUTE's ladder (§5.2); their vaults
+   and the ground under them are V04's; V06 §3.19's `raisedWays` step carries them over epochs.
+7. **The small features, each on machinery that exists.** WARD WALLS — enceinte traces at district granularity (S6's
+   walled wards; §2.7's laws, F-WALL's ladder, `ward_gate`s) with the town wall outside them or none. QUARTER GATES — a
+   `gateRule` of (5), a gate face on a way at a quarter's mouth (S7's furniture). THE TANK — a water-filled open space of
+   the core template (`temple_and_tank`) laid by S1's water operator as a rectangular pond with stepped banks (`stair`
+   quays, the ghats). COVERED GALLERIES — `section: covered` ways under L3 faces (the souk; buildings bridging a way are
+   V02 §3.16's deck buildings). STEPPED LANES — `section: stair` on slopes above `skirtMaxCm`. THE TENT FAMILY IN RINGS —
+   V02's `tents` row placed by the `camp` grammar's `camp_ring` mode about the `great_tent` template, demountable (V06's
+   events). MARKET FORMS — the five of (3). THE SHORE-PARALLEL SPINE — the `spine` template with `axis: shore_parallel`.
+8. **The exterior profile** (`CultureExteriorRow`, V11 §3.25b; V02 §3.17b) — read by V02's composition chain AFTER class
+   and band, so footprints, counts and plot laws never change: (a) family weights — a multiplier on the class row's
+   massing-family weights within the class's family set (a courtyard culture raises `compound`, a timber culture raises
+   `row` with jetties), never a family outside the set, never a new footprint law; (b) roof rows — pitch band, form weights
+   (gable, hip, half-hip, flat with parapet, tiered, turf), eaves depth, gable orientation to the street; (c) facade rows —
+   the opening rhythm (window proportion and count per bay, the ground floor's blind share), jetties, oriels, loggias and
+   arcades, balconies and screens, external stairs, the street wall's blankness; (d) MATERIALS — none (J662): the
+   resources at hand decide, through V11 §3.19's era and region rows; a culture row carries only a finish PALETTE applied
+   to whatever the region gives (a limewash, a stain, a painted motif) — and the converse holds too (J669's addendum): the
+   region's material family CLIPS the culture's form bands, a stave roof only where the region gives timber, a flat parapet
+   roof only where it gives mud brick or stone — V11 §3.19's region row names the form families its materials carry, and a
+   culture band outside them is clipped to the nearest admitted form and reported in the composition's why; (e) permanent ornament — carved boards, brackets,
+   string courses, relief, tilework, finials and ridge beasts, painted motifs — as decoration instances on §8.10's pattern
+   (derived, unstored, drawn at the treads stop), keyed culture × class × band; (f) the signal buildings — each culture's
+   one or two unmistakable silhouettes on its worship and civic classes through V11 §3.24.3's specialisation table
+   widened to every culture (a dome, a stave roof, a tented spire, a minaret, a stepped platform, a tiered tower, a
+   loggia front). T-V2-25 stands (materials never massing) and gains its converse (a culture never selects a material).
+9. **The interior glyphs** (Q121 (14)–(15); Q136 (2) (h); V03's design round). The glyph rows gain a `cultures` column
+   and the catalogue gains CULTURE-SPECIFIC GLYPHS where a culture's object is its own and not a style of a shared one (a
+   sleeping platform, a floor-cushion seat, a low table, a brazier, a clay oven, a grinding stone, a prayer niche, a
+   screen, a bathing tub, a loom of another form), each a semantic row under Q121 (2)'s law; a room role's ESSENTIALS are
+   mapped per culture (the role 'sleeping' is a bed here and a platform or a mat there; 'seating' a chair, a bench or a
+   cushion; 'cooking' a hearth, a brazier or an oven), so Q121 (10)'s count laws keyed by culture choose the glyph as well
+   as the count, and shared glyphs take the culture's `style` at the renderer (Q121 (9)).
+10. **Born homogeneous, mixed by time** (J662; V06 §3.19b; V08 §2.6's `cultureShares`). A settlement is GENERATED in one
+    culture and every stage reads that one key. The MIX is V06's: each epoch the host gives the culture RATIO of the
+    population (`cultureShares`), and V06 integrates it through three channels and no other — (a) NEW BUILDING: a building
+    founded in the epoch (growth, infill, a rebuild on a ruin) draws its culture by the ratio of the households that fill
+    it (S10b's allocation carries the household's culture), so the new fabric carries the mix; (b) NEW GROUND: an
+    expansion ring, a new nucleus or a new quarter (V06 §3.6's growth, the `encroach` and `newNucleus` rows) is laid with
+    the LAYOUT CELLS of the culture whose households it is for, so a minority that clusters gets a quarter in its own
+    street form while the built streets persist as they stand; (c) RENOVATION: a standing building whose household
+    changes culture, or that reaches a renovation event of V06 §3.5's decay runs, re-derives its facade, ornament and
+    interior under the new culture's rows while its massing and plot stand until a rebuild — a facade is cheap, a
+    footprint is not; never a retrofit of a built street. Two thresholds (cells of the evolution table, V06 §2.2): below
+    `culture.quarterThreshold` a minority is dispersed households renovating; above it the epoch founds or converts a
+    quarter for it; above `culture.signalThreshold` its own worship or civic building appears (its culture's signal
+    building, (8) (f)). The town-level fabric — walls, gates, towers, bridges, the civic core, the market — stays the
+    founding culture's until a rebuild event of its own. So a town reads as its founders' with the layers of its later
+    people, never as a patchwork drawn at birth.
+11. **The twelve cultures — the first reading of the rows** (the session, vetoable; provenance `own`; every cell
+    calibratable at M-CAL against public-domain plans and measurements, clean-room: measurements, never drawings; the c14
+    era row's reading — the era row shifts it, a fantasy preset may re-weight it; the material words are illustrative of
+    what each region had at hand and are NOT rows). The village form column is V07 §2.4's `cultureForms` as it stands.
+
+    | culture | siting weights (2) | core template (3) | grammar (4) and modes | way classes (5) | exterior tells (8) | interior tells (9) | signal buildings (8 f) | village form (V07) |
+    |---|---|---|---|---|---|---|---|---|
+    | `germanic` | river bank or crossing; plain or gentle slope; citadel at the centre or none; axis free | `market_square` or `market_street`: church and hall on it; the town wall; market `open` or `hall` | `street`: ring growth within wall rings, suburbs at the gates; `bent` cuts; narrow deep plots | through → primary → secondary → lane → alley; wall gates; moderate sinuosity; no dead ends by rule | timber frame with jetties, steep gables to the street, oriels, dormers, carved boards, stepped brick gables in the north | bed, chest, bench and board, the tiled stove or hearth, the cupboard | the steep-spired church, the gabled hall | `green`, `row` (× 1.5) |
+    | `latin` | river or coast; plain, hill-flank or hilltop; citadel at the edge-high; axis cardinal where the grid trace lies | `piazza_on_grid`: cathedral and civic hall on the piazza; market `open`; a grid trace under the core | `street` with S4's grid weight raised: organic infill on the trace; `bent` and `grid` cuts; deep plots; tower-houses by class | the cardo and decumanus as `through`; arcaded `primary`; lanes; wall gates | rendered masonry, low pantile roofs, arcades and loggias, tower-houses, shuttered small windows, courtyards, cornices | bed with hangings, chest, trestle table, benches, the open hearth, the sideboard with plate | the campanile, the domed or basilican cathedral, the loggia front | `nucleated` (× 2) |
+    | `greek` | coast or spring; hill-flank or acropolis; citadel on the acropolis; axis free | `agora`: the temple above, the stoa and council house on the agora; market `open`; the terrace operator on the hill | `street`: grid on the flat, terraces on the hill (F-TERRACE); courtyard houses; `bent` cuts on the slope, `grid` on the flat | orthogonal `through` and `secondary` on the flat, `stair` lanes on the slope; wall gates | whitewashed stone, low tile or flat roofs, courtyards, external stairs, deep window recesses | couch (kline) and low table, chest, the hearth and brazier, the loom, the amphora store | the dome on worship, the temple colonnade | `nucleated` (× 2) |
+    | `celtic` | river crossing or church; gentle ground; tower house at the centre; axis free | `spine`: one planted market street with the church and the tower house; market `open` on the street | `street` in its planted form: one spine with burgage plots (narrow, very deep); `bent` cuts off the spine | one `through` spine, `lane`s and `alley`s behind the plots; a gate at each end | lime-washed rubble, thatch or slate on low hipped roofs with rounded ends, small windows, tower houses, crofts with byres | the box bed, the settle, the dresser, the peat hearth, the creel and churn | the round tower, the carved high cross | `dispersed` (× 2) |
+    | `norse` | sheltered shore or fjord head; shore terrace; no citadel (the hall); axis shore-parallel | `spine` with `axis: shore_parallel`: the thing-place and the hall, the quay; market `open` on the shore | `street`: plots along the shore street, longhouse axes to it; `bent` cuts to the water; plank lanes | the shore street as `through`, plank `lane`s to the quays; `quay`, `pier`; no wall (a palisade by era) | log and stave timber tarred or stained, steep shingle or turf roofs, longhouse axes, storehouses on posts, carved portals | the long hearth down the hall, sleeping benches along the walls, the high seat, chests, the loom | the stave church's tiers with ridge beasts, the great hall | `dispersed` (× 2) |
+    | `slavic` | river bank and confluence; a bluff for the core; citadel on the bluff above the open town; axis free | `citadel_above_town`: the fortified core (kremlin) with cathedral and hall, the open town below; market `open` below the gate | `street`: wide street towns, greens; `bent` cuts; broad plots | wide `through` and `primary` (the widest band), wooden paving as surface; the core's gates; greens on the streets | log houses with steep shingle roofs, carved window surrounds and gable boards, whitewash on masonry, timber enclosures | the stove (pech) as the room's anchor, the sleeping bench on it, the icon corner, the long table and benches | tented and onion roofs on worship, the gate tower | `street` (× 2), `green` (× 1.5) |
+    | `arabic` | river or oasis; plain with a high edge; citadel at the high edge; axis free | `mosque_souk_citadel`: the great mosque with the covered market, the baths and the fountain at the centre, the citadel at the edge; market `covered` | `street` in `courtyard_block` cut mode: dense, inward, blank street walls; dead-end galleries; quarter gates | thoroughfare → quarter street → gated `cul_de_sac`; `covered` galleries in the souk; narrow bands; quarter and wall gates | inward courtyard houses behind blank walls, flat roofs with parapets and rooftop life, lattice screens, pointed and horseshoe arches, tilework | the divan and cushions, the low table, the niche shelves, the brazier, the screen, the courtyard fountain, the bathing tub | domes and minarets, the vaulted souk, the citadel | `nucleated` (own reading) |
+    | `east_asian` | river plain; flat ground; the government precinct at the centre; axis cardinal (south-facing) | `axial_precinct`: the government precinct with drum and bell towers on the axis; market `ward_market`; ward walls | `grid`: walled wards (S6) on the axis, courtyard compounds down lanes, `ward_fill` growth; `grid` cuts; canals by the water operator where the water is | avenues as `through` on the grid, `ward_gate`s, lanes inside the wards; `quay`s on canals | post-and-beam timber on raised plinths, hip-and-gable tile roofs with deep upturned eaves, walled compounds with gates, symmetry, lattice screens | the heated sleeping platform or the raised floor and mat, the low table, the folding screen, the brazier, the ancestral altar, the lacquer chest | the tiered tower, the gate tower, the pagoda | `nucleated` (own reading) |
+    | `south_asian` | river or tank; plain or hill; the fort at the high edge or the temple at the centre; axis cardinal for the temple | `temple_and_tank` (or the fort, palace and congregational mosque by era): the temple with its tank at the heart; market `bazaar_street` | `street` in dense trade quarters: courtyard mansions, gated dead-end quarters; `courtyard_block` and `bent` cuts; stepwells | bazaar arteries as `through`, gated `cul_de_sac` quarters, `stair` ghats at the water; the fort's gates | lime-plastered stone and brick, flat roofs with rooftop pavilions, carved overhanging balconies and brackets, cusped arches, bright colour, verandas | the low bed (charpai), floor seating and bolsters, the low desk, the clay oven and grinding stone, the shrine niche, the water pots | the stepped temple tower, the gateway tower (gopuram), the domed tomb | `nucleated` (own reading) |
+    | `mesoamerican` | well or cenote, lake shore or bajo edge; a rise for the core; no citadel (the precinct); axis cardinal or to the sunrise | `precinct_of_plazas`: plazas on an axis, the head pyramid, palaces and the ballcourt on the flanks, platforms; the terrace operator; market `open` on a plaza | `field` (lowland): `polyfocal` growth about plaza groups, `placement` of patio groups on platforms along causeways, infields between; `grid` (highland): the avenue, apartment compounds, canals | `through` as raised straight causeways (section `raised`), `path`s; in the highland grid, avenues and `quay`s on canals | stone platforms and stepped pyramids in painted stucco, flat masonry for the elite, thatched pole houses on low platforms about patios | the sleeping mat and bench, the three-stone hearth, the grinding stone (metate), the storage jars, the household shrine | the stepped pyramid, the ballcourt, the palace platform | `dispersed` (own reading) |
+    | `steppe` | spring or river ford; open plain; the great tent at the centre; axis cardinal (the door to the south) | `great_tent`: the khan's tent with the shrine; market `open` beside the camp; the oasis town takes `mosque_souk_citadel` with caravanserais | `camp`: `camp_ring` placement of tents by rank about the great tent, seasonal and demountable; the oasis town `street` | `path`s and `track`s only in the camp; the oasis town's organic lanes and gates | round felt tents, a palisade where the camp stands long, mud brick with flat roofs and domed tombs in the oasis town | the felt floor and rugs, the low table, the chests along the wall, the central hearth, the shrine opposite the door | the great tent, the domed tomb, the caravanserai gate | `dispersed` (own reading) |
+    | `mixed` | the founders' | the founders' | the founders', with a later quarter or two in the newcomers' grammar on new ground ((10)) | the founders', the quarters' own | the founders' with the quarters' tells | by household | the founders', plus a minority's above `signalThreshold` | the founders' |
+
+12. **Bars and calibration.** The cells-only bar and the envelope bars of (1); T-V2-25 and its converse ((8) (d));
+    F-TERRACE's row and test (§5.2); the way-class table's compile bars (V11 §3.2's form: width bands ordered down the
+    hierarchy, a `deadEnd` class only below a non-dead-end class, a `covered` or `stair` section only on classes a
+    building may bridge or a slope may hold); V06 §3.19b's integration bars (a founded building's culture distributed as
+    the epoch's ratio within tolerance; new ground laid with the right culture's cells; no built street retrofitted; a
+    renovation changing facade, ornament and interior and never massing or plot; quarters and signal buildings only above
+    their thresholds); V12's per-culture calibration rows (V12 §3.11: the roof pitch band, the opening rhythm, the arcade
+    and jetty shares, the cul-de-sac share, the plot aspect, the block form shares, the core open space's area per rung,
+    the causeway sinuosity) against reference plans of the vernacular; V12 §3.14's known-city fixtures gain one per
+    grammar (a `grid`, a `field` and a `camp` fixture beside the `street` cities).
+13. **Milestones (§16).** M1–M2b build and calibrate the `street` grammar with the culture layer present but
+    single-valued (the `germanic` row and the western region as defaults; the rows exist so that no later milestone moves
+    the schema). M5 adds the grammars and the core templates as town-scale templates on V01 §3.4's machine, the way-class
+    table, the stage modes and the three `field` pieces. M6a adds the exterior profile rows (V02 §3.17b). M6-P adds the
+    culture glyph rows (V03; Q121 (14)–(15)). M6-E adds the mix by time (V06 §3.19b). M-CAL calibrates every row. The
+    order of cost: `street` is built; `grid` and `camp` are cells and one ring rule; `field` is the three pieces; the
+    way-class table and the core templates are two bounded generalisations that every grammar then shares.
+15. **Variation within a culture — bands and weighted rolls, never identical features** (THE OWNER, 2026-10-31,
+    J669: "make sure there's enough variation … I don't want every single germanic city looking the same, nor every
+    single Greek or Celtic or Mesoamerican. Random numbers and bands, and weighted rolls rather than identical obvious
+    features. They should recognise that this is Aztec, but they should not recognise the same Aztec temple or layout in
+    every city"). The pattern is Q121 (13)'s bands, applied to the town: (a) every numeric cell of (2)–(8)'s rows is a
+    BAND — a floor, a ceiling and authored weights between them — drawn ONCE per town from the town's stream (§6.1's
+    `culture` concern; deterministic by seed, re-rolled only by New random on the town), never a constant: the cul-de-sac
+    share, the plot aspect, the block depth, the grammar weights, the roof pitch, the opening rhythm, the arcade share, the
+    axis orientation within its allowed arc; (b) every core template is a WEIGHTED SET OF VARIANTS, not one composition —
+    the plaza sequence's length, the head anchor's position (at the axis's end, offset, on a rise), which flank takes the
+    palace and which the ballcourt, the open space's proportions, whether the market has its own square — each a draw
+    inside the template's bands, so no two towns of one culture carry the same precinct, agora or market square; (c) every
+    signal building is drawn from a WEIGHTED POOL with its own composition bands (a stepped temple's tier count, stair
+    placement and platform proportions; a dome's rise and drum; a spire's height class; a stave roof's tiers), so the
+    temple is recognisably the culture's and never the same temple; (d) the exterior profile's weights are per-town and
+    per-household draws (V02 §3.17b: the roof form drawn per building from the culture's weights, the facade rhythm
+    drawn per building inside the band), so a street of one culture is a family of houses, never a row of copies; (e) the
+    layout draws vary per quarter where the grammar allows it (a district's cut mode drawn among the culture's admitted
+    modes by weight; a ward's lane pattern), so one town is not uniform either. *Bars:* THE RECOGNITION BAR — a culture
+    classifier trained on the rows' tells (the renderer-independent features: grammar, core template kind, roof forms,
+    facade shares, signal buildings) names the culture of a held-out town above a floor; THE WITHIN-CULTURE DISPERSION
+    FLOOR (§16's M1 form, between seeds of one culture) — two towns of one culture differ above a floor in layout (the
+    core template variant, the drawn cells) and in buildings (the drawn forms), and no two towns of one culture share a
+    signal building's composition parameters or a core template variant's full draw within a fixture of 50 seeds; THE
+    WITHIN-TOWN DISPERSION FLOOR — two quarters of one town differ above a floor where (e) applies; and the envelope bar of
+    (1) stands as the ceiling of variation (a town never leaves its culture). *Rejected (vetoable):* fixed cells (a
+    constant per culture); one composition per template; one silhouette per signal class; a per-building re-roll that
+    ignores the town's draw (the town draws first, the buildings inside it, Q121 (13)'s rung-then-roll order).
+16. **Rejected (J660–J669, vetoable).** A pipeline per culture (twelve pipelines cannot be kept honest); culture-specific
+    kernel operations (the kernel stays blind); a siting law per culture (weights only); culture-keyed materials (the
+    resources decide); a mix drawn at creation (a town is born of one people); a culture per plot (a patchwork town);
+    culture-keyed footprint or count laws (the laws stay, the cells move); new massing families per culture (the class
+    rows' family sets suffice; tiers exist where a culture needs them); a retrofit of built streets; `WayClass` widened
+    (the table parameterises the classes that exist; `Way.section` is the one deferred field).
+
 ## §5 Failure handling — no whole-map discard-and-retry
 
 *In plain words.* When a step cannot produce a valid result — a lane that would leave a sliver block, a river with no
@@ -10123,6 +10377,13 @@ stream, use a simpler shape, substitute (an uncuttable block becomes a courtyard
 and finally leave the feature out and say so in the report. Nothing on the list touches anything outside the failing
 piece.
 
+One accounted exception stands outside the pipeline, on the public product path only (§5.5): when a public user's
+derivation ends in a fault no ladder ever reached — the worker crashed, hung, threw, or a bug abort left out something
+the user asked for — the host that runs the worker rebuilds the whole town from a fixed fallback key, at most twice,
+without a word to the user, and writes the fault down for us as a defect with everything needed to reproduce it. A
+parachute, never a second engine: it is off in every test, bench and golden run, every pull of it counts against a budget
+that may only fall, and nothing in the model packages knows it exists. Only we see that it fired; the user sees a town.
+
 ### 5.1 Principles and the seven tiers (G-P7)
 
 1. **The unit of failure is a kernel transaction (a batch), never the map.** The pipeline has no restart path
@@ -10131,7 +10392,9 @@ piece.
    restarts in 58 recorded attempts); VG 1.6.9 retries a failed build on the failed seed's next generator state — a
    deterministic step, not a random swap (4 of 27 attempts); NG 1.2.2 rebuilds the whole map from seed + 1 on any
    exception (no recorded map shows it firing). Here a failure stays inside its batch, and every retry is a rung of
-   that batch's ladder on its own keyed stream (tier 3; the keys are §6.1's).
+   that batch's ladder on its own keyed stream (tier 3; the keys are §6.1's). The accounted last resort of §5.5 is not a
+   restart path of the pipeline: it lives in `@plat/api`'s worker host like F-BUDGET-TIME, fires only on the faults §5.5
+   names, asks the pipeline for an ordinary derivation under a fallback seed, and records every firing as a defect.
 2. **Feasibility by construction before geometry** (tier 0): the hard constraints MFCG leaves to its restart tier hold
    before any fabric is cut, by §4.2 S1–S3's constructions.
 3. **Every stochastic step has a declared, bounded, deterministic ladder.** Every rung taken writes a report line with
@@ -10189,7 +10452,8 @@ piece.
 7. **Requested features are counted by delivery tier.** For every feature the request names the report records
    whether it was delivered at tier ≤ 3 (*full*), at tiers 4–5 (*degraded*) or dropped at tier 6 (*omitted*);
    acceptance counts a tier-6 omission of a requested feature as a failure, with the bars of §13.5's requested-feature
-   delivery row (§15.2). "No restart path" is a design property, not an acceptance number.
+   delivery row (§15.2). "No restart path" is a design property, not an acceptance number; the public path's last-resort
+   rate (§5.5 (4)) is an acceptance number, with a budget that may only fall.
 8. **A bug abort ends in a defined state.** Three ladders end in a bug rather than a rung: F-NUM on a mandatory
    chain's `E_OUT_OF_RANGE` (§3.1, §3.6), F-PLAN's refusal of a seed, passage or composer ring, and F-PLAN's count of
    units the rung must house (§5.2). A bug abort rolls its batch — or the rung's transient arena — back, so nothing it
@@ -10197,7 +10461,9 @@ piece.
    tier-6 outcome — the chain, feature or plan omitted for that entity and reported, the building flagged — while the
    stage continues with its other entities. Inside an edit's dry run the edit commits nothing and returns its conflict
    with the cause `bug` and the stream key (§7.1's outcome table). CI fails on any `bugs` entry (§13.1), so a bug abort is
-   never a shipped outcome, and never a crash, a hang, lost data or a whole-map retry either. *Test (§13.1's
+   never a shipped outcome in CI, and never a crash, a hang, lost data or a whole-map retry inside the model packages
+   either; on the public path every `bugs` entry is written down (§5.5 (3)) and one on a requested feature or a mandatory
+   chain is a trigger of §5.5's accounted last resort. *Test (§13.1's
    ladder-coverage fixtures):* a fault-injection hook forces each of the three aborts on B-CITY-lite; the batch rolls
    back, the report holds one `bugs` entry with a replayable key, the entity takes tier 6 and every other entity's leaf
    digest equals the run without the fault.
@@ -10249,6 +10515,7 @@ row marked † names in brackets the section that states how its rungs are compu
 | F-BUDGET-STAGE† capacity below demand [§4.2 S2, §4.4] | S5 | S5d's area test: the stage's grown area against its plot demand at the bands' plot areas | one bounded top-up before the next stage (widen the stage boundary by the shortfall at the stage's measured plot density, grow only the added ring, recompute the trace — an arc §2.7's laws give no lawful shape against a standing raised way kept as it stood, its shortfall moved on, §4.4 S5d) → accept and report the shortfall; the exact plot check after S10 feeds F-SITING | §13.2's B-CITY `wealthLevel` sweep |
 | F-WALL† bad trace / infeasible gate count [§4.2 S3, §4.4, §4.8; §3.6–§3.7] | S3 (stage 1), S5a, S7 | the trace self-intersects or crosses the core; a closed trace does not close; an open trace or stretch has an end anchored on none of §2.7's anchor kinds (`Enceinte.anchors[].on`: `shore`, `bank`, `cliff`, `gorge`, `marsh`, `sheer`, `enceinte`; item 106; J-VI.3); fewer arterial crossings than N; a non-gate way reaches the trace; a trace with no lawful crossing of a standing raised way, a fixed place the trace lays with no point in reach that §2.7's laws admit (a harbour-mouth chain S7 lays being not laid, `W_RAISED_MEETING`: §2.7's laws, law 2 (c); its worked example the fixed-place sentence), a held building's widened strip or a shape-locked raised way's `vault`-use span's strip it cannot keep clear, or an arterial or a carried way given no lawful gate and no re-route (§2.7's laws, law 2 (c), law 1 (6), (9), (10), law 2 *Carried way*; its worked examples the crossing table's (G3) and *beneath*) | **A raised-way meeting** (the detection's last clause), at generation, a regeneration and a village derivation — but on a top-up's arc, which §4.4 S5d keeps as it stood —, takes its own rung alone, none of the rungs below running on it: the boundary re-pulled once with the exclusions of §2.7's laws' law 1 impassable and its search band widened to `wall.barrierReachM` beyond the stage's boundary, so that it may pass round the raised way → that stage left unwalled, reported (`W_RAISED_MEETING`), reading then as §4.2 S3 (9) (a)'s unwalled stage (§2.7's laws, law 2 (c)); at an epoch it takes no rung of it: the epoch's circuit, contraction or stretch waits that epoch, counted `walls.waited` (V06 §2.10; V06 §3.7.1; §2.7's laws, law 2 (c)); a hand op that runs F-WALL — a hand `contractWall`, a terrain stroke's cliff re-anchor — takes no rung of it: it is refused `refuse.raised.meeting` once its own pull, within its own search band, finds no lawful shape, its band never widened and never a stage left unwalled (§2.7's laws, law 2 (a), (c)); every rung below, run for another detection, lays a trace that meets every standing raised way as the pull's does (§2.7's laws, law 1, law 2 (a); its worked example the crossing table's *beneath*), a rung whose trace would not do so passed over for the next; gates: two gate routes cross the stage-1 boundary at one point → re-draw the later gate pick (≤ 3) → drop it and report (§4.2 S3 (7)). Trace (fixed before growth, gates pinned — S3 for stage 1, S5a later): re-offset with a larger radius → topology-preserving union-simplify (`booleans`, §3.7) → anchor open ends by attraction onto the nearest barrier edge or enceinte (a shared stretch carrying `bank` and `wall`, §3.6; an open stretch is legal when both ends are anchored), adding water gates where the waterfront policy requires a quay wall → divert excess arterials to the nearest gate as lanes → add posterns and report when N cannot be met (the N = 0 case and a sealed circuit's harbour gate: §4.2 S3 (7)) → last rung: cut a way that reaches the wall at the setback band and prune the outer stub, reported | B-CITY: gates on arterials 100 %; main gates = N exactly; roads leaving each walled stage = its gate count (§5.3's S7 row); 0 non-gate crossings; every open stretch's ends anchored on a barrier or an enceinte (item 106 (h)); 100 % of quays reachable without crossing a wall except at a gate on coastal and river seeds; T110-2 (3)'s and (6)'s table-edit runs (the raised-way rung). MFCG baseline: sealed cities at 0 main gates, no fallback |
 | F-CASTLE† compactness / overlap [§4.2 S3, §4.8] | S3, S7 | compactness below §4.8's floor; the claim overlaps water or the plaza; no candidate §4.2 S3 (8)'s filter admits for a raised way (§2.7's laws, law 2 (c); its worked example the fixed-place sentence), entering at the re-site rung | at S3, when the bailey is sited and before the trace welds to it, inside the reservation, in MFCG 12710731's order (§4.8, item 45): thinness bloat → equalise toward the claim's `regularFit` target (§3.4) → re-site (reported) → keep without a bailey (reported); every step's constants are §4.8's | §4.8's castle acceptance; O8 (d) |
+| F-TERRACE† the terrace operator cannot level or terrace the core's ground [§4.14 (6) (b)] | S3 (the `precinct_of_plazas`, `agora` and `temple_and_tank` core templates; the `greek` hill terraces and the ghats) | the cut or fill a level plaza needs exceeds `terrace.maxCutCm` / `terrace.maxFillCm` in a cell; a terrace riser would exceed `terrace.riseCm`; the levelled area would cross water or the frame | level the whole precinct → stepped terraces at `terrace.riseCm` (each platform on its own terrace) → the natural slope with V02 §3.15's stepped wings and skirts, the precinct's plan unchanged, reported; never a change outside the claim's footprint and its one-ring, never a whole-map retry | §4.14 (12): a hill fixture per rung takes each rung in turn; the terrain outside the claim's one-ring byte-identical to the run without the operator; 0 aborts |
 | F-PLOT† unusable plot [§4.7, §4.6] | S10; the re-cuts of §7.1's plot `join` / `split` and of §4.11's ladder; S11's cluster packing (§4.7 S11, item 70) | frontage or wedge angle below §4.7's class-floor row (`E_BELOW_MIN_WIDTH`, `E_BELOW_MIN_AREA`, `E_BELOW_MIN_ANGLE`); landlocked; a cluster structure that can take no door on a footpath reaching one of its plot's access edges | per-frontage regions (§4.7; when the block's skeleton downgrades, a reflex pre-cut partition) → merge into the neighbour → insert an alley for access — or, where §4.6's rule allows it on a continuous frontage, a covered passage under the front building (item 30); the rung is skipped on the underground arena (II.7.3 U2) → typed residue (court / vacant). A cluster structure without a connected door is re-packed once at the packer's next free site, else dropped and reported — its households re-housed by §4.7's overflow pass, never omitted; a plot too narrow for a trunk and one structure depth takes the `hovel` arrangement instead, reported (§4.7 S11). A hidden plot passes with a chain of access edges through passage, alley and court faces to a public way (§5.3), never landlocked | every plot has ≥ 1 access edge (100 %) and every hidden plot its chain (§5.3); 0 landlocked buildings; the same after every plot re-cut; every cluster structure with its own door on a footpath that reaches an access edge (§5.3). NG 1.2.2 baseline: ≈ 42 % of plot leaves frontage-less — its courts, by construction rather than by error (item 42) |
 | F-SITING† roster item unplaced [§4.7 S10b] | S10a's band-range re-homing (§4.5's band range, item 72 (d‴)); S10b; S11's overflow pass (§4.7) | the eager allocation (§4.7) cannot place a class's demand in its affinity district; S10a's band-range re-homing finds no district whose capacity holds a household that fills no dossier's population (§4.5's band range, item 72 (d‴); J-A72.50); a post-build request (§7.7) finds no plot inside the hard rows; S11's overflow pass (§4.7, item 28 (f)) finds no residential building of the district with room for a household | reconcile inside the district's allocation (JOIN at block granularity → a whole block → the district edge; cross-district moves only in the allocation's own reconcile (S7b) and in S10a's band-range re-homing) → the item's soft rows to weight 0 → reduce the manifest, lowest-priority classes first and never a dossier-backed item (a dossier element that no plot satisfies takes its first closest option by §7.7's precedence, the hard rows it fails reported, never omitted), each `unplaced` item with its blocking hard rows and its closest options; a household S10a's re-homing or S11's overflow pass cannot house takes the last rung alone — the manifest reduced by it, reported with the capacities that refused it, no re-cut after S11 — never one of the households that fill a dossier's population (§7.7 item 2), whose housing §4.7 re-provides inside its district by the `dossier` request, which always places (J-A20.42) — decided eagerly, never by the order lazy districts are placed in, never silently (FTG V1 "would regularly give up") | O18 (f) (§15.2): 100 % of institutions on a plot meeting their requirement; §4.5 S7b (3)'s acceptance for claims larger than one block; the derived-complete digest across district orders (§6.5 (9)); every dossier-backed element placed on every map (§5.3); every household S2 demanded housed or reported unplaced, and every household that fills a dossier's population housed (§13.2 T19-4) |
 | F-SITEPLAN† footprint does not fit [§4.7 S11] | S11, the terrain operator (§7.3) | setbacks leave no rectangle ≥ the class minimum; after a terrain stroke a row footprint's fall exceeds `skirtMaxCm` | on slopes above `skirtMaxCm`, stepped wings first → lower the coverage one step → next arrangement (compound → detached → hovel → the `tents` row where the class allows) → vacant plot typed yard, reported | O17 (f) (§15.2); 0 renderer fallback rectangles |
@@ -10263,6 +10530,7 @@ row marked † names in brackets the section that states how its rungs are compu
 | F-LIGHT† the light pass cannot run as drawn [§8.4] (item 68) | the view — the tile worker and the compositor, outside the model packages | §8.4 (g)'s and §8.8's triggers | §8.4's fallback ladder down to the vector rung; each rung counted in the view telemetry, never an error and never a model change; exports, stills and goldens always take the CPU reference (§8.4) | §13.4's fallback run renders a frame on every rung; the CPU reference byte-identical across engines (§6.5 (9)) |
 | F-WORK operation count reached | any stage, ladder or kernel call | `E_WORK_LIMIT`: a declared count reached (candidates, proposals, kernel calls, skeleton events, recursion depth), each the stage's law over its batch scope (§5.1 (5)) | the stage's declared coarser rung, entered by the count, never by time (fewer candidates, larger cells, a shallower recursion) → `work_cut` with the count; the map is valid and identical on every machine | time dilation (§6.5 (9)): per-stage digests byte-identical; work-cut rate per stage reported on B-CITY; hit rate flat across each band (§5.1 (5)) |
 | F-BUDGET-TIME stage over its time budget — reporting and scheduling only | `@plat/api` worker host (outside model packages) | wall-clock watchdog | postpone or resume a lazy tier (cancel-and-resume only); `time_over` in telemetry; never a model change | a tier postponed and resumed hashes like the eager tier; per-stage timing against §12 in CI telemetry on reference hardware |
+| F-LAST† the derivation faults past every ladder — the public path's accounted last resort [§5.5] | `@plat/api` worker host (outside model packages; the public product path only — OFF in CI, tests, benches, goldens and the D-5 protocol) | §5.5 (1)'s five triggers: `crash` (a dead worker), `hang` (the host's watchdog), `exception` (a model package threw past every ladder), `invariant` (a stage-end or save invariant no ladder owns), `bug` (a `bugs` entry whose tier-6 outcome omitted a requested feature or a mandatory chain); never an edit, never a stored document, never a lawful tier-6 omission | §5.5 (2)'s two rungs: re-derive the unchanged recipe from the fallback seed s_k = H(seed ‖ "fallback" ‖ k), k = 1 … `lastResort.maxAttempts` (deterministic; k a field of the canonical recipe; silent and seamless to the user — J652) → refuse with the record's id; every firing writes a `LastResortRecord` (§5.5 (3)) and counts against `lastResort.budgetPer10k` (§5.5 (4)) | §5.5 (7)'s host fault-injection suite on B-CITY-lite: each trigger forced once → one record, a replayable key, s_1's town byte-identical across two runs and two hosts for the deterministic triggers, the refusal after the cap, no loop; the same faults with the flag OFF end red |
 | F-EDIT constraint conflict | S0, edits | every refusal and conflict cause of §7.1's dry-run outcome table | the outcome's catalogue key with its arguments (`ApplyResult.outcome`, a `MsgRef` whose address slots render per caller, V09 §4.9, §11.2) and the actions that table gives the cause (`ConflictAction`s, each with its own `MsgRef`; §7.1's *The returned kinds*), so a filtered result never carries a withheld name; decided by §7.7's precedence order; never silently resolved | B-EDIT sequences and conflict fixtures: 0 planarity violations, 0 lost faces, 0 silent re-binds |
 | F-REDERIVE coarse re-derivation invalidates finer content or crossings | §7.3's local operators (S1 water and terrain, S4, S5, S6, S7) | a plot, footprint or yard in new water, in a new corridor, across a moved wall band or outside its new cell; a way that new water ⊕ its bank setback will meet off a deck (found on the new water's data before it is inserted, §7.3 (b) 1–2); a deck span no longer over water; a crossing `site` whose bank vertices no longer stand on a shore of its reach; a stored reference §3.10's stored-references row finds unresolved after the re-derivation (`E_INVARIANT` naming the reference: a live entity's `FaceRef`, `ChainRef`, `EdgeSetRef` or `VertexRef` that finds no geometry, an indexed role without its one vertex or edge set per ordinal); a wall run that S1's water operator or a carve would re-trace (§4.11 *Other crossings*; §7.3 (b) 2–3) with no lawful crossing of a standing raised way, its water gate with no point within the run that §2.7's laws admit (law 1, read with its terms; chiefly (6)), or a held building's widened strip or a shape-locked raised way's `vault`-use span's strip it cannot keep clear (§2.7's laws, law 2 (c), law 1 (6), (9), (10); its worked examples the crossing table's (G3) and *beneath*), found on the new water's data before it is inserted | **Plots and buildings:** re-cut the plot along the new boundary (ids kept by the anchor rule, §6.3) → re-fit its site plan (F-SITEPLAN) → demolish what still conflicts, with a lifecycle event whose cause is the edit. **A way new water will meet off a deck** — decided before the water is inserted, in the L1 batch of S1's water operator (§7.3 (b) 3) or of a carve (§4.11 (1)), so the L0 insertion meets no finer edge except at the vertices that batch prepared (§3.3): a **kept way** — an arterial, the only connection of the streets beyond it to a gate or the plaza (§4.11's rule), or a way that crossed the changed water on a deck — is re-routed through a deck as §7.3 (b) 2 states, within the **detour bound** (the re-routed length between its nearest pinned nodes on either side of the water ≤ 1.4 × the old length); every other way is cut at the bank setback: the stretch inside the new water ⊕ bank setback is removed and each land part stays a way — the part keeping the old anchor (end junction, else larger overlap, §6.3) keeps the address, the other is a fresh way — and a land part shorter than the district's minimum block width that ends at the setback (a stub) is removed, leaving a dead end at the bank. **A deck over land** (its reach moved away, no site within the band, §7.3 (b) 2): the `Bridge` becomes a tombstone (`demolish`, cause the edit); its span stays in its way as an ordinary segment of the way's class — the higher class of the two ways it joins where the span was a separate `bridge` way — or leaves with the way if the way was removed; its `deck` and `deck_end` rows are removed (`removeEdges` on `ChainRef('deck', bridge)` and its two `VertexRef('deck_end', bridge, i)`), after which demotion takes its bank vertices to the way's level and clears their kernel pins (§2.2 rule 3). **A site over land** (no successor site matched it, §7.3 (b) 2): its `deck_end` rows are removed by `removeEdges` on their `VertexRef`s and its record becomes a tombstone (§2.7). **A stored reference that no longer resolves:** its entity is re-derived under its successor address (§6.3) → else tombstoned with a lifecycle event whose cause is the edit. Every re-cut, demolition, re-route, cut, pruned stub and tombstoned entity is listed in the fate report with its lifecycle event; a locked or pinned entity is never demolished, re-routed, cut or tombstoned — its conflict returns to the dry run as F-EDIT. **A wall run with no lawful shape at a raised way** (its rung alone runs on it; the run its own law re-traces never widened past the towers the new water leaves unaffected: §2.7's laws, law 1 (11), law 2 (c)) → by hand, `refuse.raised.meeting` (§7.1); at an epoch, the water op that would re-trace it (`shiftCourse`, an avulsion, `digCanal`) not made that epoch, waiting (`walls.waited`, V06 §2.10), the river, the run and the raised way unchanged — never a run across water without its water gate (§5.3) | the coarse-edit oracle, §7.3 item 7 (v); T110-2 (4)'s epoch `shiftCourse` beside a viaduct (the raised-way rung) |
 
@@ -10452,6 +10720,140 @@ model, or at an absorb no event, and so nothing in the report: the refusal is th
 entry. A derivation that meets missing or empty inputs still produces a whole report: an empty list is `[]`, never
 absent, and a document with no binding, no epoch or no creation prefix carries empty `dossier`, `dossierNotes`, `epochs`
 and `prefix` lists (the report's schema test, §13.2).
+
+### 5.5 The accounted last resort on the public path (F-LAST) — tier 7, outside the pipeline
+
+*In plain words.* §5.1–§5.4 make the pipeline never throw a town away: every failure stays inside its batch and climbs a
+short ladder. That law covers the failures we have named. It cannot cover the ones we have not — there is no list of
+unknown unknowns. So the product carries one parachute, and only the product: when a public user's derivation ends in a
+fault that no ladder reached, the host that runs the worker rebuilds the whole town from a fixed fallback key, at most
+twice, silently and seamlessly — the user sees a town, never the repair — and writes the fault down for us as a defect
+with everything needed to reproduce it. A parachute, never a second engine: it is off in every test, bench and golden
+run, so a fault there stays red; every pull of it is counted against a budget that may only fall; and nothing in the model
+packages knows it exists. Only we see that it broke; a user who finds something wrong says so through the report action
+the product already carries ((6)).
+
+**Standing.** The owner's design of 2026-10-30 (J650: "a regenerate everything feature when everything else fails when
+in use by public users … the absolute last option … it still has to include writing down an accounting for what the
+issue was for [us to fix] later … the absolute last thing we do after we close most of M0"; then "Add it to the
+architecture"; and J652, on the session's condition that the user be told: "it should just silently and seamlessly
+regenerate … Only we see that it breaks. If they have a complaint, they submit it through the appropriate house which
+we've already built"), with the session's reading of its shape (vetoable where it is not the owner's word). The rule is a product rule of `@plat/api`'s worker
+host — the host that owns F-BUDGET-TIME — never a model rule: §5.1 (1)'s "no restart path" stays literally true of every
+model package, and "regenerate everything" means the host asks the pipeline for a fresh derivation under a different root,
+never that the pipeline restarts itself.
+
+1. **Where it lives, and what may fire it.** The host runs a derivation of a recipe that carries no event log — the
+   first derivation of a request or of a permalink (§6.4), a preview, a New random of the whole town — and reads its
+   result. F-LAST fires on exactly five triggers, each named in the record: (a) `crash` — the worker died (out of memory,
+   a runtime fault); (b) `hang` — the host's watchdog expired with no result (F-BUDGET-TIME's clock; §5.1 (5)'s rule
+   that wall-clock never changes what the model computes stands — the exception this makes is (2)'s); (c) `exception` — a
+   model package threw past every ladder (an error that is not a typed `KernelResult`); (d) `invariant` — a stage-end or
+   save invariant failed (§5.3) and no ladder owns the failure, so the derivation did not end in §5.1 (8)'s defined state;
+   (e) `bug` — the derivation ended in a defined state but its report holds a `bugs` entry (§5.4) whose tier-6 outcome
+   omitted a requested feature (§5.1 (7)'s sense) or a mandatory chain (§3.6). What never fires it: a tier-6 omission with
+   no `bugs` entry (a lawful, reported outcome the user sees), a `bugs` entry on an optional entity (shipped flagged — and
+   still written down, (3)), a refusal of unlawful input (§7.1's outcome table, F-EDIT), a declared shift (§6.4), and
+   anything inside an edit or on a document that holds edits: an edit's fault is F-EDIT's `bug` outcome with its stream key
+   (§5.1 (8)), and a stored document is never replaced by a re-derivation — the host returns the refusal and the record.
+2. **The ladder: two rungs, bounded, deterministic, in the open.** *Rung 7a, re-derive:* the host derives the same
+   recipe, unchanged in every parameter the user chose, from the **fallback seed** s_k = H(seed ‖ "fallback" ‖ k) for
+   k = 1, then 2 — `lastResort.maxAttempts` (a cell of the base settings row, V11 §3.1; default 2); the pipeline sees an
+   ordinary derivation and §6.1's keys are untouched. The user's seed stays the town's name: the fallback ordinal k is a field of the
+   canonical recipe (§6.4; default 0, omitted at 0), so the link stays an ordinary link — the one-line form at k = 0, the
+   recipe form otherwise — a replay derives s_k directly and never re-runs the faulting derivation (J-DET-20's pattern),
+   and two hosts replaying the link derive the same town (§6.5). *Rung 7b, refuse:* when attempt `maxAttempts` faults
+   too, the host returns the product's plain refusal (a `MsgRef`, V09 §4.9: the town could not be built, with a reference
+   id) and the user keeps the seed — never a loop, never a silent default town. **Silent and seamless (J652, the owner's
+   word):** a rung-7a town reaches the user as any town does — no notice, no flag in the view, nothing in the link that
+   names a fault; the result envelope's `lastResort: { k, recordId }` is read by the host's telemetry and by our own
+   operator view only, never rendered to the user. Only we see that it broke; a user who finds something wrong says so
+   through the report action of (6), the product's one complaint channel. *The one exception to host identity:* trigger (b) is the only place liveness
+   outranks §6.5's identity — a slow host may trip where a fast one finishes — so a `hang` record marks its shipped town
+   `nondeterministicTrigger: true`, no golden or baseline is ever taken from one, and its defect row's fix is a work limit
+   (§5.1 (5), F-WORK) at the stage that hung, so the same cause never trips twice.
+3. **The accounting.** Every firing — and every `bugs` entry shipped on the public path, whether or not the net
+   re-derived — writes one `LastResortRecord`, kept by the host and offered to the user by id:
+
+   ```ts
+   type RecipeDelta = Uint8Array;                   // §6.4's canonical recipe delta (deflated CBOR)
+   interface LastResortRecord {
+     id: string;                                    // shown to the user; the key of the public defect queue
+     versions: { output: string; generator: string; schema: number };   // §6.4's axes: output is the replay key, generator the bug-report key
+     host: { engine: string; platform: string };    // §6.5's cross-host fields
+     recipe: { digest: string; delta?: RecipeDelta };   // the digest always; the recipe itself only with the user's consent (it may hold the user's words)
+     seed: number; rung: Rung;                    // §1.1's rung
+     trigger: 'crash' | 'hang' | 'exception' | 'invariant' | 'bug' | 'user';
+     stage?: StageId; code?: string;                // the KernelResult code or the invariant row id, when the model got that far
+     key?: string;                                  // §5.1 (3)'s replayable stream key, when there is one
+     bugs?: { cls: FailureClass; entity: Id; key: string; stage: StageId }[];   // §5.4's entries of the faulting derivation
+     stageDigests: string[];                        // the stage-end digests (§6.2) up to the fault: the faulting input pinned (the Q36 convenience)
+     attemptsTaken: number;                         // the k that shipped; 0 when none did
+     outcome: 'shipped' | 'rederived' | 'refused';  // shipped = a flagged town with the fault recorded and no re-derivation
+     nondeterministicTrigger: boolean;              // true only for `hang`
+     message?: MsgRef;                              // rung 7b only: the refusal the user was shown (V09 §4.9); a rung-7a town shows nothing
+     note?: string; view?: ViewState;               // trigger 'user' only ((6)): the user's words and where they were looking
+     consent: boolean;                              // whether the recipe left the device
+   }
+   ```
+
+   The reproduction key is (output version, recipe, seed, k): §6.2 makes the seed determine everything and §6.5 makes
+   every host agree, so the pinned digests are a triage convenience, not the proof. An **ingest tool** (the public-side
+   successor of `docs/M0-FIX-QUEUE.md`'s rows) folds records into one defect row per **signature** (trigger, stage, code,
+   invariant row) with a count and the first and last versions seen, so a repeat counts rather than multiplies, and a
+   row's fix carries its replay inputs. The user's content leaves the device only with consent; a record without consent
+   still holds the digest, the signature and the stage digests, which reproduce the fault on our side whenever the recipe
+   is a shipped default. Consent is the product's **standing telemetry preference** — given once at onboarding, changeable
+   in settings, read by the host at the moment of the record — never a per-event ask: the net is silent (J652), so there is
+   no moment at which to ask, and a question would itself betray the repair.
+4. **The budget and the ratchet.** The host counts firings per 10 000 public derivations, overall and per signature, as
+   telemetry rows beside §12's. `lastResort.budgetPer10k` (a base settings cell) is an acceptance number of every release
+   from the first public one: above it a release does not ship; between releases it may only fall (KI-1's ratchet; the
+   per-town budget KI-4 asked for, now with the real towns to measure it on). Its first value is measured on M1's first
+   towns, never guessed.
+5. **The guards.** (a) `lastResort.enabled` is a host flag read by `@plat/api` only; it is OFF in CI, in every test,
+   bench, golden and determinism run and in the D-5 protocol (§13.6), where every trigger stays a red — §5.1 (8)'s "CI
+   fails on any `bugs` entry" stands unchanged — and ON on the public product path only. (b) No model package imports,
+   reads or branches on it; the kernel-boundary lint (KI-8) names it among the host's words. (c) The pipeline has no
+   restart path: §5.1 (1) and the staged layers' "never a whole-map retry" are read literally, and §5.1 (7)'s property
+   stays a design property — the rate of (4) is the number. (d) A rung-7a town is a lawful town of its fallback seed,
+   meeting every bar a first derivation meets, indistinguishable to its user from a first derivation; the net never ships
+   a town that failed an invariant. (e) The
+   net never widens by a setting: a new trigger kind, a third attempt or a region-level rung is a declared shift of this
+   section with its own J-row.
+6. **The report-this-map action.** A net catches only loud faults, and (2) shows the user none of them. A town that
+   builds, passes every invariant and still looks wrong is found by the user, so the viewer carries one action — the
+   product's complaint channel, the only user-facing part of this section — that writes the same record with trigger
+   `user`, the user's note and the `ViewState` they were looking at, under the same consent rule, into the same ingest.
+   Because the model is deterministic, (output version, recipe, seed, k) reproduces exactly the town the user saw. The
+   two features ship together and share one dashboard; `user` rows are not counted against (4)'s budget but are its
+   leading indicator.
+7. **Test — the parachute as hard as the plane (§13.1's ladder-coverage pattern extended to the host).** A host-level
+   fault-injection suite forces each trigger once on B-CITY-lite: a mandatory chain's bug abort (`bug`), a stage-end
+   invariant failure past its ladders (`invariant`), a thrown error from a model package (`exception`), a worker that
+   never returns (`hang`, by a stub, never a slow run), a worker killed (`crash`). For each: the host writes exactly one
+   record with (3)'s fields filled and the stream key replayable where one exists; rung 7a derives s_1's town
+   byte-identical across two runs and across two hosts for `bug`, `invariant`, `exception` and `crash` (§6.5 (9)'s
+   pairs); the rendered view of s_1's town is byte-identical to a first derivation of s_1 (nothing of the fault reaches
+   the user); a fault forced on every attempt ends in rung 7b after `maxAttempts` with no loop and the plain refusal; the same suite with the flag OFF ends in the raw fault (red). A `user` report from a fixture town
+   reproduces that town from its record. The ingest test folds three records of one signature into one row with count 3.
+8. **When.** Specified here at M0's close (J650) so that M1's spec has it. The record and the result envelope are a seam
+   of the API (M3a's `@plat/api` surface) that settles with KI-3's consumer contract in M1's spec; the host feature is
+   built before M1's first public preview, with (7) green and the flag OFF everywhere but that path (§16's M1 row); the
+   budget's first number comes from M1's first towns (KI-4); the ingest tool with it. Nothing of this is M0's: the
+   hardening phase keeps its target (J264 — zero refusals of lawful input, the census, a make-it-succeed round per
+   class), and the net's existence is no argument in any census verdict: a class is fixed because it is a defect, never
+   accepted because a parachute exists. *The session's reading of "after we close most of M0" (vetoable):* the design
+   now, the build in M1, because the host and the public path do not exist before M1.
+
+**Rejected (J650, vetoable):** a random re-roll (it breaks the promise that a seed is a town and makes the fault
+irreproducible); region-level regeneration as the first rung (it preserves more of a good map but brings seam invariants of its own — it may be added later as a
+declared shift when (4)'s counts justify it, never as the first form); a tier inside the ladders (the pipeline would then
+have a restart path, and the host does not need one); enabling it in CI or on goldens (it would turn every unknown
+unknown into a known unknown nobody counts); counting a firing as a handled failure (every firing is a defect row until
+its fix lands). **Reversed (J652, the owner's word):** J650's condition that the user be told of a rung-7a rebuild — the
+owner ruled the net silent and seamless ("they want a working product and they want to trust the process"); the user's
+channel is the report action of (6), and the ratchet's witnesses are the internal record of (3) and the dashboard of (4).
 
 ## §6 Determinism
 
@@ -11175,6 +11577,9 @@ recycling case (a superseded, assigned building whose creation slot is reused) �
 **Permalinks.** A link carries the canonical recipe, never a pointer to machine state:
 * `?o=<output version>&s=<seed, base 36>&z=<rung>` when the recipe is the output version's defaults apart from seed and
   rung (watabou's one-line link kept);
+* the fallback ordinal k of §5.5 (2) is a field of the canonical recipe (default 0, omitted at 0): a town the last resort
+  shipped takes the recipe form, keeps the user's seed as its name and replays s_k directly, never the faulting
+  derivation (J-DET-20's pattern); nothing in a link names a fault (J652);
 * otherwise `&r=<base64url of the deflated CBOR recipe delta>` (params with preferences folded in, intent, the district
   intents (`districtIntent`), entry mode, the rerollable concerns' salts — keyed and schema-checked as `Recipe.salts`,
   §2.9 — and the table pins and packs that differ from the output version's shipped ones, packs by id, version and
@@ -19005,7 +19410,9 @@ the floor.
   pre-decided coefficient fallback then applies and the sweep re-runs. **Index work** is fitted against commits × level
   size (§3.3). **Batch cost:** every commit record's `work` and its `edgesAdded`, `edgesRemoved`, `steinerAdded` and
   `steinerDissolved` counts stay within a constant × the batch's touched faces — §3.10's O(touched) claim (SCL-1) — and a
-  count that grows with the arena fails. The budgets these runs time, and their measurement rules, are §12's: the per-edit cost and validation
+  count that grows with the arena fails; so do the undo log's entries (§3.3, *The savepoint and the dry run*): at most
+  160 a touched face on the fuzz families, 190 on the wide ones, 280 with the tests' tiny tables (J765), the same at
+  every arena size. The budgets these runs time, and their measurement rules, are §12's: the per-edit cost and validation
   flatness across rungs (§12.6), the memory test per rung (§12.8), the first map by size (§12.5), the pan-and-zoom run
   during an A2 300-dpi export (§12.7), the model max clause judged on re-timed outliers (§12.3), the simulation module's
   occupancy test at M4b (§12.7), all taken in §12.1's timing phase.
@@ -21999,14 +22406,14 @@ calibratable column exits with `plat calibrate register --check` green over it (
 |---|---|---|---|
 | **M-1 — calibration and the clean-room inputs** | `docs/CONFIDENCE.md` §6 **#5** FTG face recovery (block sizes inside rings, dividing-road position vs OBB, plot depth and frontage, FTG's plot share of land) and **#10** NG adjacent-footprint pairing; **#2** the NG size sweep; the NG baselines of `docs/IMPROVEMENTS.md` §7.2 (detour index, 4-way share, cycles per km², plot minimum-width distribution, streetwall gap per 100 m); NG's hollow-block frequency and MFCG's inner-lot removal; **the MFCG sweep at ten seeds per matched size by the capture plan's formula (V12 §3.2.1)** (40 / 80 / 130, plain options, plus a river-and-coast variant) with lot-orientation coherence, wall alignment, walled and ribbon shares, district areas, gates, towers, castle and plaza, and every ⟨M-1⟩ number of §13.5 — streetwall continuity on dense frontages, lots per block, T / Y share, intramural dead ends, blocks per ha, inner-lot removal and street-edge recoverability on its plain renders (the metric of §8.5, implemented research-side and cross-checked against the product's implementation on M1's golden renders within 0.01); **FTG captures in the owner's signed-in account, two programmes** — programme 1, six slots at BIG_TOWN and BIG_CITY, three of each (one with FTG's water options nearest to `none`, two nearest to `coast+river`; J159, J163), and programme 2, the premium month's 22 slots (J164: METROPOLIS 4, BIG_TOWN 7, BIG_CITY 7, CITY 2, TOWN 2), 28 in all — each capture's id (its folder name), `WaterSetting` and recorded population (the residents its decoded payload holds) recorded in its README for §13.6 (2)'s pairs, decoded with the existing tools; outline anisotropy and turning per 100 m after 10 m resampling on every FTG payload; NG block counts per template at `medium` from the vertex captures; the variety dispersions of MFCG and FTG; **`baselines.json`** generated research-side with `referenceBuild` on every row and committed into `plat/`; **the sanitised implementer digest**, written by one seat and checked by another; the hashed content deny-list; `CLEAN-ROOM.md`'s seat ledger (§17.1); the plot-depth rows and the regimes' block-depth minimums behind §4.6 step 1's per-face stop threshold re-fitted under that reading on NG's vertex captures and the MFCG sweep before any block band is signed (item 34; J-A34.01); volume 12's rig share (V12 §8) | every §13.5 baseline row present with its provenance — or, for an ⟨M-1⟩ number M-1 could not measure, the row made descriptive and entered in `known-defects.json` by §13.5's ⟨M-1⟩ rule — and every band computed by the band rule; a `docs/calibration/` record per experiment; every slot of both FTG programmes decoded or recorded failed, each decoded capture with its resident count or §13.6 (2)'s nominal fallback, marked; the digest checker's report shows 0 code excerpts, 0 reference word lists, palettes or tables and 0 deny-list hits; the re-fitted depth rows recorded with provenance "M-1 ⟨date⟩" | 2.5–4 pw |
 | **M0 — kernel, bent cut, fusion, determinism and site spikes** (risk retirement) | (a) `@plat/kernel`: lattice, predicates, one arena per layer with the levels as views, role and owner tables and reference resolution, attraction and contact semantics, batched transactions with stage-end index partitions, booleans / buffers / bands on the arrangement with the CI oracles, OBB / LIR, snap rounding, the straight skeleton with its validator and exact OBB roofs; (b) the **bent-cut transaction** with the hole slit — §4.6's restatement of NG 1.2.2's mechanism (items 34–40) — calibrated on NG's vertex captures after NG's signature is re-measured on curved, round-joined, triangular, C-shaped and holed faces: its comparison with NG's distributions on the same faces is the check of the adopted corner-first rule (the far-side fallback no longer exists), and `cut.flattenM` is calibrated there (J-A37.01); (c) the **fused-layout spike**: S4 routing + S5 growth + S8 infill on a flat synthetic site at CITY face counts; (d) the **determinism spike**: structured stream keys, lineage-hash minting, the Merkle digest, `dmath`, the time-dilation shim, the allowlist lint with its vendored scan; (e) the **site-and-fields spike**: S1 + S4 + S6 with §12.4's mechanisms; (f) the CI tiers timed on the runner (§13.8) | (a) B-FUZZ 0 crashes / hangs / invalid outputs on 10⁶ random inputs per primitive and on the whole constructive set (§13.1); insert + snap + attract + re-walk ≤ 8 µs per proposal, or §3.7's miss rule applied before M1; S11's geometry share ≤ 3 µs per plot median; §3.7's bars (i)–(ii) and §3.8's bar, with their pre-decided fallbacks applied before M1 if a bar fails; op-order determinism (§13.2); (b) σ — a measured output of step 2's position law, read in the frame NG's was measured in — within ± 0.02 of 0.084 (plain faces) and 0.094 (ring faces) on NG's formula seeds (M-1; 0.066 and 0.098 on the two fixture maps), corner within 0.10 of mid-course on ≥ 80 %, arrival ≥ 85° on ≥ 95 %, the fillet share within ± 0.05 of NG's (§13.5), block-area and cut-length KS by the band rule, and the item-34–41 bars §13.8's schedule gives M0 (b) — on curved, round-joined, triangular, C-shaped and holed faces; (c) **the fusion gate**: S4 + S5 + S8 ≤ 100 ms at CITY, block-area and junction-degree distributions inside the NG bands on the same district shapes and the MFCG street-signature rows of §13.5, no turn cliff, 0 whole-map restarts on 1 000 seeds — if it fails, §4.4's fallback applies before M1; (d) digests identical on Node x86 / arm64, Chromium, Firefox and WebKit, workers on and off, 100 seeds; every stream key distinct; ≤ 0.1 µs per structured key; digest maintenance ≤ 5 % of stage time and a full recompute ≤ 150 ms at CITY; (e) S1 + S4 + S6 ≤ 50 ms at CITY, or §12.4's coarsening fallback applied and re-measured; (f) each CI tier inside its budget, or §13.8's fallback applied | 9–12 pw |
-| **M1 — a viewable MFCG/FTG-class town** (the first product milestone) | S0–S11 with row / detached / hovel site plans and heights (compounds in M2b), at all three rungs (§1.1: METROPOLIS is in the goldens, B-CITY, the determinism tests and the diagnostic panel; M2b measures and tunes it); S3 reservations and gate sites; S5 with each trace before its stage's growth; S7 walls / gates / towers / castle; the eager allocation; S13a names with the quarter merge tree (quarter labels at the city band, district names at the district band); the `ink` preset at the city and district bands on the Canvas2D tile pyramid (its close-up and building bands at M2b); SVG / PNG export; **the `.plat` writer and reader for generated towns** (§2.9, §3.9) — the manifest, the content-addressed chunks with §3.9's geometry layout, gzip compression and an empty log, the root check of a document of the running output version with its corrupt-cache regeneration (§2.9 steps 3 and 5), and §2.9 step 2's frozen view of a document of another output version (its `frozenImport` rebase with M3a's rebases); the records digest joins the snapshot at M2a (§2.9 step 5); permalinks marked *preview* (§13.3); the report panel with delivery tiers; the B-CITY harness in the PR and nightly tiers; **the output-version stamp, the shift, cascade and milestone records in `plat/goldens/`, and the stage-isolated golden tooling with the per-stop placement digests (§13.3)**; `SeamContract` on every district; the derivation pool; the milestone-1 gate list of `docs/IMPROVEMENTS.md` §5.1 (O2, O6, O3, O11 schema + PNG / SVG, O1, O4, O5, O18 with a flat field, O17 basic, O8 basic, O12 ink, O16-core). **Named work items:** the M1 content, authored fresh — roster rows for the M1 classes, households, the naming grammar and word lists, the era table, the `ink` palette (≈ 3–4 pw of the estimate); the app shell — one click, basic panel, report, gazetteer and "features in view", the keymap, the accessibility contract, context-help skeleton (≈ 2–3 pw); the transient arena's open, read-back and release (§3.4), `RungProfile.layers` with `Features.sewers` resolved at S0 (§1.1, II.7.1), the emulation marker on every default cell and the parity presets `MFCG` / `FTG` (§7.6) (≈ 1 pw); `factTier` over the registry's dossier paths, the derivation table as an index and its totality bar (item 20 (h), §7.7); the geology flag's S0 draw and S1 resolution with the relief toggle's S0 pick (item 65; §4.2 S0, S1 (10); J-A65.49, J-A65.02), so `Terrain.geology` and the relief class are in the first golden, as `Features.sewers` is; the `ink` palette on the owner-opened corpus targets with its measurement code (item 69, §8.2); `@plat/port` in the tests only — the `DossierDigest`, one SettlementForge adapter for the line `fp-integration-2026-09-23` and the creation half, the binding table's shape and key law, the `tables/dossier/*` rows, the typed circumstance slices, `Institution.powers` and `Assignment.state` as schema, the one-way seed and the inert-export bar, the ignore-list, the refusal below 1 500 and above the cap — with the frozen dossier fixtures and B-DOSSIER-lite (items 73–86, §14, §7.7) (≈ 2.5–3 pw); the oasis and spring features at S0–S1 (item 111); §8.8's per-map zoom-out limit on the pyramid with §9.5's framing and the exports framed within it (item 116); §12's comfort-level timing at TOWN and CITY (item 119); volume 1's M1 schema — `Block.content`, `Block.overrides`, `HoodPlace`'s registry row, `DistrictContext`, `Recipe.product`, the three concerns' ids and the `S8.seed` stage id (file f item 345) — and the way-naming context's features in S13a with `hood.constants`' row (V01 §8.1; ≈ 0.5 pw inside the O9 line and the content line's naming grammar); volume 12's rig share — the metric registry and the calibration register with its lint (V12 §8; +1.75–2.25 pw) | the **D-5 protocol's first run** (diagnostic, §13.6) with its threshold panel; on B-CITY-lite (200 seeds × 4 water settings): 0 tier-6 omissions of requested features and degraded ≤ 5 %, plots with access 100 %, population ± 5 %; **the fusion gate re-run on B-CITY-lite's river, coast and relief configurations with the reordered stages** — pre-decided fallbacks: on time, §4.4's class-boundary move (growth stops at district-scale secondaries everywhere; lanes infill-only), then the CITY model budget re-declared at the measured p95 as a D-18 amendment for the owner's veto; on statistics, the infill band table gains a slope class (face mean slope < 5 %, 5–15 %, > 15 %) calibrated on NG's faces, and the gate re-runs; model within §12.3 at TOWN and CITY with the pool measurement (§12.3's pool rule and its pre-decided outcomes); the label-composition measurement (§8.9); the figure-ground metrics against MFCG's M-1 recoverability, contrast matrix, `ink` symbolisation census, label floors and counts and hairline fidelity (§8.3, §8.5, §9.4); B-ZOOM's role continuity across `ink`'s city → district switch; placement digests identical on Node x86 and in the nightly five-engine run; the walled share and extramural ribbon share in MFCG's band (§13.5); the between-seed dispersion against MFCG's and FTG's; the B-EDIT-lite identity fixtures (≥ 99.9 %); the document-size test (≤ 320 B per building at CITY) and the generated-town round trip — save → load → save byte-identical over the canonical form on B-CITY-lite's towns (§2.9); **a document saved by a test build labelled with an earlier output version opens as a frozen view with no mismatch message**; the control-continuity sweep; the parity report by the band rule; every district carries a complete `SeamContract`; the scripted tasks of §13.4 that M1 supports, keyboard-only included; the first-map, settle and re-raster runs at TOWN and CITY band bottom / default / top (§12.5); the model max clause at TOWN and CITY, judged on confirmed outliers (§12.3); the furniture and snap query round trip (§8.9); the sliced-raster census rows (§8.3); the pan-and-zoom run during an A2 export (§8.9, §12.7); the stamp-tile asset load (§8.10, §12.7); the stamp tiles' seam check (§8.3); the sliced-placement census row, and the export's placement stepped in class 4 during the pan-and-zoom export run (§8.3, §8.9); the pin-pass B-ZOOM fixture (§9.2); the harbour pick's measurement on B-CITY walled coastal seeds — p99 of harbour route ÷ the least-cost path with the wall ignored ≤ 1.5, and if it fails the detour guard becomes the default (§4.2 S3 (4), (7)); the SVG export's transient-list peak (§12.8); memory within §12.8's lines at TOWN and CITY on generated towns at pool sizes 0 and 3 (the load-verification case is M2a's); the font-feature test (§9.2); the SVG and PNG export budgets (§12.7); the bars §13.8's schedule gives M1, B-DOSSIER-lite green among them; the `ink` palette inside its corpus targets on the measurement render (§13.4, item 69) | 40.25–52.25 pw |
+| **M1 — a viewable MFCG/FTG-class town** (the first product milestone) | S0–S11 with row / detached / hovel site plans and heights (compounds in M2b), at all three rungs (§1.1: METROPOLIS is in the goldens, B-CITY, the determinism tests and the diagnostic panel; M2b measures and tunes it); S3 reservations and gate sites; S5 with each trace before its stage's growth; S7 walls / gates / towers / castle; the eager allocation; S13a names with the quarter merge tree (quarter labels at the city band, district names at the district band); the `ink` preset at the city and district bands on the Canvas2D tile pyramid (its close-up and building bands at M2b); SVG / PNG export; **the `.plat` writer and reader for generated towns** (§2.9, §3.9) — the manifest, the content-addressed chunks with §3.9's geometry layout, gzip compression and an empty log, the root check of a document of the running output version with its corrupt-cache regeneration (§2.9 steps 3 and 5), and §2.9 step 2's frozen view of a document of another output version (its `frozenImport` rebase with M3a's rebases); the records digest joins the snapshot at M2a (§2.9 step 5); permalinks marked *preview* (§13.3); the report panel with delivery tiers; the B-CITY harness in the PR and nightly tiers; **the output-version stamp, the shift, cascade and milestone records in `plat/goldens/`, and the stage-isolated golden tooling with the per-stop placement digests (§13.3)**; `SeamContract` on every district; the derivation pool; the milestone-1 gate list of `docs/IMPROVEMENTS.md` §5.1 (O2, O6, O3, O11 schema + PNG / SVG, O1, O4, O5, O18 with a flat field, O17 basic, O8 basic, O12 ink, O16-core). **Named work items:** the M1 content, authored fresh — roster rows for the M1 classes, households, the naming grammar and word lists, the era table, the `ink` palette (≈ 3–4 pw of the estimate); the app shell — one click, basic panel, report, gazetteer and "features in view", the keymap, the accessibility contract, context-help skeleton (≈ 2–3 pw); the transient arena's open, read-back and release (§3.4), `RungProfile.layers` with `Features.sewers` resolved at S0 (§1.1, II.7.1), the emulation marker on every default cell and the parity presets `MFCG` / `FTG` (§7.6) (≈ 1 pw); `factTier` over the registry's dossier paths, the derivation table as an index and its totality bar (item 20 (h), §7.7); the geology flag's S0 draw and S1 resolution with the relief toggle's S0 pick (item 65; §4.2 S0, S1 (10); J-A65.49, J-A65.02), so `Terrain.geology` and the relief class are in the first golden, as `Features.sewers` is; the `ink` palette on the owner-opened corpus targets with its measurement code (item 69, §8.2); `@plat/port` in the tests only — the `DossierDigest`, one SettlementForge adapter for the line `fp-integration-2026-09-23` and the creation half, the binding table's shape and key law, the `tables/dossier/*` rows, the typed circumstance slices, `Institution.powers` and `Assignment.state` as schema, the one-way seed and the inert-export bar, the ignore-list, the refusal below 1 500 and above the cap — with the frozen dossier fixtures and B-DOSSIER-lite (items 73–86, §14, §7.7) (≈ 2.5–3 pw); the oasis and spring features at S0–S1 (item 111); §8.8's per-map zoom-out limit on the pyramid with §9.5's framing and the exports framed within it (item 116); §12's comfort-level timing at TOWN and CITY (item 119); volume 1's M1 schema — `Block.content`, `Block.overrides`, `HoodPlace`'s registry row, `DistrictContext`, `Recipe.product`, the three concerns' ids and the `S8.seed` stage id (file f item 345) — and the way-naming context's features in S13a with `hood.constants`' row (V01 §8.1; ≈ 0.5 pw inside the O9 line and the content line's naming grammar); volume 12's rig share — the metric registry and the calibration register with its lint (V12 §8; +1.75–2.25 pw) | the **D-5 protocol's first run** (diagnostic, §13.6) with its threshold panel; on B-CITY-lite (200 seeds × 4 water settings): 0 tier-6 omissions of requested features and degraded ≤ 5 %, plots with access 100 %, population ± 5 %; **the fusion gate re-run on B-CITY-lite's river, coast and relief configurations with the reordered stages** — pre-decided fallbacks: on time, §4.4's class-boundary move (growth stops at district-scale secondaries everywhere; lanes infill-only), then the CITY model budget re-declared at the measured p95 as a D-18 amendment for the owner's veto; on statistics, the infill band table gains a slope class (face mean slope < 5 %, 5–15 %, > 15 %) calibrated on NG's faces, and the gate re-runs; model within §12.3 at TOWN and CITY with the pool measurement (§12.3's pool rule and its pre-decided outcomes); the label-composition measurement (§8.9); the figure-ground metrics against MFCG's M-1 recoverability, contrast matrix, `ink` symbolisation census, label floors and counts and hairline fidelity (§8.3, §8.5, §9.4); B-ZOOM's role continuity across `ink`'s city → district switch; placement digests identical on Node x86 and in the nightly five-engine run; the walled share and extramural ribbon share in MFCG's band (§13.5); the between-seed dispersion against MFCG's and FTG's; the B-EDIT-lite identity fixtures (≥ 99.9 %); the document-size test (≤ 320 B per building at CITY) and the generated-town round trip — save → load → save byte-identical over the canonical form on B-CITY-lite's towns (§2.9); **a document saved by a test build labelled with an earlier output version opens as a frozen view with no mismatch message**; the control-continuity sweep; the parity report by the band rule; every district carries a complete `SeamContract`; the scripted tasks of §13.4 that M1 supports, keyboard-only included; the first-map, settle and re-raster runs at TOWN and CITY band bottom / default / top (§12.5); the model max clause at TOWN and CITY, judged on confirmed outliers (§12.3); the furniture and snap query round trip (§8.9); the sliced-raster census rows (§8.3); the pan-and-zoom run during an A2 export (§8.9, §12.7); the stamp-tile asset load (§8.10, §12.7); the stamp tiles' seam check (§8.3); the sliced-placement census row, and the export's placement stepped in class 4 during the pan-and-zoom export run (§8.3, §8.9); the pin-pass B-ZOOM fixture (§9.2); the harbour pick's measurement on B-CITY walled coastal seeds — p99 of harbour route ÷ the least-cost path with the wall ignored ≤ 1.5, and if it fails the detour guard becomes the default (§4.2 S3 (4), (7)); the SVG export's transient-list peak (§12.8); memory within §12.8's lines at TOWN and CITY on generated towns at pool sizes 0 and 3 (the load-verification case is M2a's); the font-feature test (§9.2); the SVG and PNG export budgets (§12.7); the bars §13.8's schedule gives M1, B-DOSSIER-lite green among them; the `ink` palette inside its corpus targets on the measurement render (§13.4, item 69); §5.5's accounted last resort (F-LAST) built on `@plat/api`'s worker host before M1's first public preview — OFF in CI, its host fault-injection suite (§5.5 (7)) green, the record and result-envelope seam settled with KI-3's consumer contract in M1's spec, `lastResort.budgetPer10k`'s first value measured on M1's first towns (KI-4) | 40.25–52.25 pw |
 | **M2a — the editing core** (D-7: before the second preset) | the log and the one replay fold over M1's document format; locks and pins; scoped faithful regeneration; the named actions (Regenerate keep settings, Adjust with the fate report, New random, Same kind new seed); undo / redo as logged events with per-session stacks, the independence check and unshared truncation (§7.4); per-document sessions (§7.4); load verification over M1's reader with both mismatch choices (§2.9 steps 3–4) and, with the keep, §6.4's link rule (a rebased town offered as its `.plat` file); replay with S13a per event (§7.3); dry-run validation with conflicts returned as actions; `setAttr`, `delete`, `merge`, `split`, `join`; the app's selection, context panel, lock and the keymap's pointer idioms; B-EDIT at 10³ (PR) and 10⁴ (nightly) with the oracle once per sequence; item 101's T9 `shape` and T10 `hold` on the canvas with the dry-run report's ghost, count badge and variations (≈ 1–1.5 pw); item 126's layout — the wide and medium classes only, the medium layout held at its 600 × 480 minimum (§1.1; volume 9's AP2) | O9 (a), (b), (d); the oracle's (i)–(iii) green on 10⁴ sequences; a CITY district undo ≤ 30 ms; per-edit validation and fixed-scope edit cost flat within ± 20 % from TOWN to CITY (METROPOLIS joins at M2b, which measures it); "recover from a mistaken regenerate" in one undo; the verification reference mix within §12.6's V + 10 %; open-to-editable within T(B) at TOWN and CITY, and the corrupt-cache fixture — a snapshot with one moved footprint and an unchanged `model.digest` reported and loaded by replay, never verified (§2.9 step 3); the records-mismatch fixture and the §6.2 (iii) keep-and-save gating fixture (§13.2); **a `keptSnapshot`-rebased town's link refused, its `.plat` file offered (§6.4)**; on the reference 300-edit CITY document, an edit made 100 ms after the state becomes editable applies within its §12.6 cost + 10 ms with pool size ≥ 1 (§2.9 step 3); memory at CITY while that document is load-verified, with a district regeneration and a Re-derive from S3 applied during it, within §12.8's line at pool sizes 0 and 3 — or §12.8's fallbacks applied; the rebased-document size test — a CITY document rebased by keeping the saved town, after 20 edits, ≤ 1.25 × the unrebased document, or §2.9's block-group fallback applied; the pipeline session of item 101's first-five-minutes test (§13.4), recorded and not gating | 10–13.5 pw |
 | **M2b — the base at parity** | the prosperity field with drivers and the brush; the full granularity law with the rung modifiers (§1.1) — joins, splits, alleys, back lanes, the deep-interior shares; S10b placement from the roster; compound site plans with the packer; roofs; S12 hinterland presets, greenery rules, outskirts and the suburb regime; item 128's irrigation channels (stored `irrigation` water bodies feeding fields by `fedBy`, a town water mill's leat, their decay rows); harbour, bridges, canals; O13-core street names; O14-core; the bench statistics; **`lit` on Canvas2D at all four bands** with our procedural texture set (≈ 1 pw); **`ink`'s neighbourhood close-up and building band** with the roofs (§8.2); the relief tier; METROPOLIS measured and tuned, with the single-thread METROPOLIS measurement (§4.1), the compositor measurement (§8.9) and the projected-shadow budget measurement (§8.4). **Named work items:** the rest of the base content — the remaining roster classes, institutions, government and religion rows, the greenery and hinterland tables, the `lit` palette (≈ 4–6 pw); the designation templates with specialisation and the one placement solver at generation with its relation rules and supply edges (§4.7 S10b, S11), the generation fill (§4.7; J-A28.46) within §2.6's one household capacity, with the programme rows' `circulation` share and the `room` form's least area it reads at the poorest band (§10.2), the default band set with the shanty rule and its median-household band (§4.5), the entrance set and the basement decision (§2.6) with the entrance-tick rows (§8.2, §8.3), exposure, the hidden-share rows and passages with the arch-glyph rows (§4.6, §8.2, §8.3), the `states` rows (§8.2), N markets with the principal-market score (§4.2), FTG's hinterland order and modes with the fuel and wood rows (§4.9) (≈ 3–4 pw); a clandestine institution's front and hidden modes in the one solver, with the cover rows (item 63, §4.7); the day lighting model — the cursor sun, height-aware gradient shadows, the CPU reference light pass, its GPU accelerator and the fallback ladder — with `lit` (item 68, §8.4); informal clusters with derived tenure (item 70); the class mix inside a band (item 71); the district character, identities, the three dials and the band range with S12c, the step after S11 (item 72, §4.5); the dossier vocabulary's class rows beside the remaining base content (the port) (≈ 6–9.5 pw); the daylight driver (item 102), the siting rulebook's families, coverage and signature pairs (item 103), custom-content siting (item 104), the supply web (item 105), walls closed by natural barriers (item 106), balance and spacing (item 107) and the institution ladders' member counts (item 108), with their rows (volume 11's C2 file-g share for items 102, 103, 105 and 107, +1.0–2.0 pw, and C4a's wall rows for item 106, +0.5 pw; the ladders' rows are C4b's, with M-SF, V11 §8); the water pull, the prosperity water term and wells by yield (item 111); item 114's generation-time condition — §7.7's DR41 from the readiness and the wealth on `Enceinte.condition`'s runs with their materials (§2.7) — with §8.2's `worn` and `patched` state rows and their legend; item 115's rung ceiling in S10b's class mix with §10.2's ceiling table; §12's comfort-level timing at METROPOLIS and the cap with the budget register's check (item 119); volume 1's M2b pieces — `Way.slopeP95` with the way-surface rule (file f item 207), S7b's and S10a's hook points (item 323) and `squares.quota` (item 301) (V01 §8.1; ≈ 0.25 pw inside the content line); `R(s)` in *One capacity function* (V03 §8's PE, file f item 233; +0.25 pw); volume 12's rig share (+2–2.75 pw) | every must-have letter run on B-CITY (1 000 seeds) against its §13.5 or §13.7 band — no letter without a number; every §13.7 threshold due at M2b confirmed or its fallback applied, O19 (g) city-zoom greenery for `ink` and `lit` among them; per-edit validation and fixed-scope edit cost flat within ± 20 % from TOWN to METROPOLIS; B-ZOOM role continuity across every band switch of `ink` and `lit`; O17 / O18 / O19 runs; roster placed 100 %; site plans ≤ 5 µs per plot median; 300 dpi export; ≥ 60 fps at 40 k buildings; METROPOLIS first-map runs at 30 000 / 50 000 / 120 000 people (§12.5); the pool rule, the model max clause and the export-time peak at METROPOLIS (§12.3, §12.8); the query round trip at METROPOLIS (§8.9); open-to-editable within T(B) and memory within §12.8's line at METROPOLIS (§2.9 step 3, §12.8); the moving-sun step budget (§8.4); the daylight term's budget per rung on B-CITY-lite (§12.4; §12.10's row R12-29); the light passes and the crown bake of a `path` sun in `lit`, with §8.3's light-step row (§8.4, §12.7); the `lit` export beside a moving `path` sun (§12.7); the METROPOLIS SVG budget (§12.7); the rung-profile orderings of §1.1; **the D-5 protocol passes** against MFCG (`ink`) and FTG (`lit`) at TOWN and CITY (METROPOLIS per D-31), or the owner's acceptance is recorded — unrated: *provisional — not rated*, and "the base at parity" is not claimed; the bars §13.8's schedule gives M2b; §13.7's item-24, item-30 and item-71 thresholds confirmed or their fallbacks applied; S10b's scoring measured on B-CITY-lite and, if its pooled p50 exceeds 53 ms, restated with §12.3's p50 column (§12.4, J-A16.81) | 45.75–61 pw |
 | **M3a — full editing, migration and the API** | warp kernels with whole-step validation; drawn constraints and the "rebuild around my drawings" rebase; assignments and the placement solver; rule-table overrides, the preference layer and the tables editor; migration and upgrade as undoable events with their diff; rebase; **retention of output versions N−1 and N−2** (§6.4); the dependency audit with the locality oracle at full scale; B-EDIT 10⁵ in the milestone tier; the handle-based embedding API (§11.2); the host bridge and `DocResolver` (§11.3, §11.5); S1's water and terrain operators with re-sited crossings and exact re-basing (§7.3), the water operator in §4.11's order with course-knot edits (§7.3 (b)); point-anchored records under a warp (§7.4); the carve edit with §4.11's way rule and the kernel's clear regions (§3.3); the `packs` block and the pack and host-content link refusals (§2.9, §6.4); the naming-input re-draws on table, pack and upgrade edits (§6.3 case (4)) with their renames stored in the events and carried by `confirm`, the dormant naming record of a protected name and field slices; the version-pinned checks of a rebased base across an upgrade and of a frozen view; packs held by a saved redo stack and packs a new version stops shipping; GeoJSON; the app's drawing, warp, brush, assignment and tables-editor tools; assignments through the solver after generation, the designation mutator with its record and inverse, `Use` with hand relocation (§4.7, §4.11), the dossier contract — dossier-backed existence, rejection, positive placement, the disruption budget and report (§7.7) — the wealth-ladder edit kinds `relet`, `densify`, `thin` and fusion and splitting as least-disruption re-cuts (§7.1), `relet` reading the household capacity M2b builds, every edit that lowers a capacity re-homing its excess by §4.7's overflow pass inside the edit (§2.6), and a dossier household's housing re-provided in its district (§4.7), and the interior ladder's rows (§2.6), sealing and opening a passage and the terrain-water conversions applied by hand; the plan rung's base hooks — its records, its `elaborate` view key, its `plan.*` concerns, its events and rung re-rolls, the elaboration cache (§2.6 beside §2.8's record, §2.9's cache, §6.1's streams and §7.1's events); the knowledge filter, key and reader with the exports' withholding (§9.2, §11.1–§11.3), `report.changed` (§11.3) and `live.stale` (§8.2) (≈ 7–8 pw); a concealed use's parts filtered and withheld (item 63); the closure rule (§7.3 item 9) with its first base instance, a concealed front's missing concealed door (item 63); the "dossier-owned" refusal and item 20 (h)'s coherence rows; the port's absorb half — the diff against carried facts, `DossierChange`, the dating rungs, the receipt tables, re-binding on receipts, the epoch cadence, a host undo's convergence, `Assignment.state`'s behaviour, named-feature targets and the `notice` pin, bridge correlation, the SettlementForge iframe configuration, per-export display names and the audience table (item 85 (b), (d)–(f)), and item 88's staged records schema-complete and empty (§2.7) (items 74–88); item 101's T2 `ground` to T8 `fill` with the sugar events and the points forms, the skeleton file, the underlay and the clerk's tool API (≈ 4.5–7.5 pw); item 110's base parts — retaining walls, raised-way generation with its arena parts, stairs and ramps, deck plots and the revised deck invariant (items 110 (a)–(d); file f items 244–246, 290) — with volume 2's item-110 building part in the base outline builder: `massStepped` and the tier construction, `massOval`, stacked and solid wings, the building datum pass and deck buildings (V02 §8.5; 2–2.75 pw); the second known-city fixture (item 110 (e)); volume 3's eager plan facts — `Entrance.storey` and rule 4's non-derivation (file f item 241), the wall walk-out (file f item 242 (a)) and `basementDoor(b)` (0.5–0.75 pw); the oracle at depth (volume 10's C1: `WhyAnswer` with sections and the kinds' explainers, the solver's explanation with the placement order, the field's drivers, the `brief`, `entity`, `sites`, `measure`, `frame`, `rule` and `profile` reader kinds, filtered and multiple previews with their effects, created addresses, the raised-way outcome, and both known-city fixtures' scripted transcripts; 3.5–5.25 pw — C1 3.25–5 and the second transcript 0.25, item 531); item 110's rows (volume 11's C3b; 0.75–1.25 pw); volume 1's M3a pieces — `District.terrace` (file f item 211), `terraceState`, `stepProfile` (item 245), the bent cut's `levelledUnits` / `terracedEdges` declaration (item 506) and `hood.templates`' `stepped` row (V01 §8.1; ≈ 0.25 pw inside the O17 + O18 + O19 line's item-110 share); T2 `ground`'s spring flag (item 111); T3 `wall`'s repair with a material and `wearWall` (item 114); volume 12's rig share (1–1.75 pw) | O9 (c) faithfulness — Regenerate (keep settings) byte-identical, and §13.2's rank campaign for New random passing in the nightly tier (a failed campaign is re-run once with the next seed; a second failure is a regeneration defect, fixed before exit) — (e) and (f), the thirteen MFCG asks as scripted scenarios; §7.3 item 7 (v)'s coarse-edit assertions on B-EDIT's terrain and water sequences; the carve fixtures of §13.1–§13.2 (§3.3's clear regions), or §3.3's pre-decided fallback applied before exit; B-EDIT 0 planarity violations and 0 lost faces over 10⁵ sequences; O2 (c)'s carry-over rates, or §13.7's fallback; goldens replay under N−1 and N−2, each retained version ≤ 150 KB gzipped; the bridge convergence test (a host and three headless clients, 1 000 interleaved random events — undo and redo from every client and one owner undo through a chain among them, and one forced load mismatch settled by an owner's keep of the saved town while two editors edit on the replayed town — one digest, 0 lost accepted events; §11.3, §2.9 step 4); the naming-input fixtures of §13.2, in a fresh and in a rebased document (§6.3 case (4)); a link to a town with a non-shipped pack or host content is refused and its `.plat` file replays without them; a kept-and-rebased CITY document upgraded across a field-driver change opens editable and replays to the session's digest, and a frozen o(N−3) fixture shows no mismatch message; a document using a pack the new version stops shipping reopens after `from` leaves the window; GeoJSON loads in QGIS with districts; the GeoJSON with trees byte-identical on the five engines (§13.3); the warp cost measurement — a 150 m brush over a CITY core on B-CITY-lite seeds, Apply within §12.6's budget with §2.6's wing carry and check counted, or §12.6's pre-decided fallback (one check after the final step, F-REDERIVE for a failure) applied before exit; the bars §13.8's schedule gives M3a — item 101's elegance bars with both known-city fixtures authored three ways among them —; T-V10-8, T-V10-9, T-V10-10, T-V10-30, T-V10-36 and T-V10-41, and T101-6 (iii) on both fixtures; both four-task sessions of item 101's first-five-minutes test (§13.4), at the milestone's midpoint and its exit | 35.25–47.25 pw |
 | **M3b — exports, forms and the should-have tiers** | VTT (Foundry-class scene JSON and dd2vtt, one scene per layer); glTF / OBJ; CityJSON; the CBOR twin with its decoder; S0–S4 proxy thumbnails; O10 intent expansion and the forms catalogue with its classifier; O13 full (path labels, addresses, the annotation layer and legend sheet); O14 full (rings, presets, wildness, feasibility); O16 full (drafts, discoverable export, the responsive editor); O12 extras (the low tier); the `@plat/docs` guide and generated release notes; three candidate `house` style sheets (D-1); the ink-family variants `parchment`, `bw-print` and `night` at all four bands (the `night` sheet's occupancy-driven window lights arrive with the module at M4b); random styles with the bounded repair (§8.2); the night view in every family, the placed lights by their rule table and the exports' lights (item 68); item 101's T11 `name` leader-line switch and region groups and T12 `dress` furniture, with every export's declared, derived and clerk-proposed provenance (≈ 2–2.5 pw); the season and festival looks of items 117 and 118 — §2.9's year position with its "follow SettlementForge" flag and the festival display, §8.2's season rows (autumn's covers, ice and its leads, the fields and gardens through the year, snow by climate, the view sun by week) and decoration rows by tier and band with their keyed placement, §10.2's climate season columns and the decoration and staging-keyword tables, §7.7's DR42 and DR43, the exports drawing and naming them and §12.5's re-skin budget (≈ 1.5–2.5 pw: the season look 1–1.5, the festival look 0.5–1), their dossier readings — the calendar week, the climate and `traditions` — with M-SF (V08 §8's SF4); item 114's condition and material in every export; item 122's crisis looks — §2.9's `crises` key and the crisis framing, §10.2's crisis table and placement over item 118's decoration engine with volume 1's `campLand` (≈ 0.25 pw, V01 §8.1), §7.7's DR44, §8.2's look rows, §8.8's ring of massed marks and the exports drawing them (≈ 0.75–1.25 pw), the closed map's rows and the dossier's reading with M-SF — the `disaster` look's units (§10.2's `neighbourhoods`) with volume 1's `disasterSource` and `disasterDistricts` at M5 (W10) — at the village rungs volume 7's `villageDisasterUnits` and `villageUnitPlots`, V-M3 (V07 §5.6 (8)) —, its ruined exterior with M6 (V02 §8.6) and its plan damage with volume 3's P4, and until each lands that part draws nothing (§10.2 *Crisis looks*); item 124's weather effects — §2.9's switch and spell, §6.1's session-seeded stream, §8.2's marks, §8.4's dimming, scattering and night halos, §8.8's effects layer and §12.5's frame budget (≈ 0.75–1.25 pw) | VTT import with no manual steps; every format validator green; scripted intent tasks 10 / 10; the forms classifier ≥ 90 %; six thumbnails < 1 s at TOWN; every scripted task of §13.4; monotonicity sweeps green at every rung; documentation coverage 100 %; B-ZOOM role continuity across every band switch of the ink-family variants; the random-style shipped-palette fallback ≤ 2 % of 10 000 draws per family (§8.2); the anchored CityJSON file validated with PLAT's extension, or the sidecar fallback taken and reported (§11.1); the bars §13.8's schedule gives M3b; item 68's exports' lights | 21–28.5 pw |
 | **M4 — hardening and the incremental path** | the performance tiers and the low-end tier measured on the named device (§12.1); item 121's resolution adjuster — §8.8's Resolution ladder with its two steps below 1, the 4K live-view ceiling, the ultra tier with its calibration bar (§12.1), the live Auto loop and the composition that keeps labels, chrome and overlays at the device's pixel ratio, §8.4 (g)'s order and §12.8's memory per tier (≈ 0.75–1.25 pw); the table-provenance audit, every default cell's `ref:` source and every extension's `extension` marker included (§7.6, §17.1 (6); item 23); **the one incremental path: add a growth stage to an existing town** (surviving entities byte-identical, new entities on epoch components, wall → ring road as `retypeEdges`; §4.11, D-25); output version 1 fixed, ending the *preview* label; release notes naming known defects; **the whole-system hardening pass under the build's fail-safe rule** — a throw or crash on a valid input, a silently wrong committed result and nondeterminism are never deferred (each fixed when found, every failure on valid input failing loudly: a typed refusal or a bug abort, never a quiet wrong state), and a rare-case shortfall that already fails safely (a counted refusal under §13.1's caps, a result within its bars but short of ideal) is a known-issue row with its repro, drained here; M0's own known-issue rows are drained in M0's hardening phase before M1, so this pass takes those of M1 on (item 130 (a)); **the D-5 protocol's "mastered" run**, with the owner's pick among the three `house` sheets (§13.6 (8)); the staged engines' hooks — the decline table, the salvage ledger and the dwell lag, the regrowth-first siting order on the grow path, the tunnel and island conversion kinds with the underground tools `drawTunnel` and `placeAccess` (§7.1), S7b (5)'s island count draw and sky allocations under II.6's supply law, the terrain-water kinds, the due mark and the wealth ladder table, the floor's attributes with their migration, the lapse of a rejection at an epoch and the relocation of a dossier-backed use inside an epoch (§4.11's *Dossier content across epochs*, J-A20.43) — with their hook tests (§4.11, II.6 and II.7, with the migration of §7.5) (≈ 2–3 pw); the underground layer's hooks — basement accesses with their state and knowledge, the systems' records and parts, their links, the undercity's rung bound and `raiseGrade` (items 64, 65), `addUndergroundAccess` with its closure generators (the basement's requested-mode ladder of §2.6 the first) and its staged-layer refusal (item 66; §7.3 item 9 (d)) —, the Works record, `WorksTable`, the week and the stage drawing rows applied by hand (item 67), the character's recomputation, renames past the hysteresis and the pressure at an epoch (item 72), the lapse past the roster tolerance and the rung read at each epoch (items 76, 81) (≈ 3.5–4.5 pw); volume 12's rig share (0.5–0.75 pw) | nightly cross-platform goldens green for two weeks; the epoch test (0 re-rolled survivors); a document with interleaved edits and two epochs replays to the session digest; the conversion test; the 20-epoch heap and document budgets (§13.2); METROPOLIS first map within §12.5's law at 30 000, 50 000 and 120 000 people; "mastered" claimed only when the D-5 protocol passes, rated, at all three rungs (METROPOLIS per D-31) or the owner's acceptance is recorded — unrated: M4 closes with "mastered" *provisional — not rated* and the panel offered again at M4b, M5 and every release; every table value replaceable with provenance; the bars §13.8's schedule gives M4, item 81's frame growth (T81-1) and §8.3's hand-lantern row on the underground layer's hook fixture (§8.4 (f); J-A68.92) among them; the extreme-growth memory measurement that selects §3.2 (9)'s frame-growth path (a TOWN grown to the METROPOLIS cap in one epoch against §12.8's METROPOLIS line) | 17.75–25.5 pw |
 | **M4b — the content module `@plat/sim`** (after the relation store's schema, which is in the base from M1) | the relation store materialised (family units, relations, memberships); postings and re-matching; occupancy and schedules as a query; the calendar; factions with roles, goals and reconciliation; religions' meetings; events as templates; the economy and personality content of D-32 with its authored tables; the family-tree view | O7's module letters (§15.2); one hour for 50 000 people ≤ 50 ms (§12.7); a scoped regeneration changes 0 relations outside its scope; the family-tree view keyboard-operable and pins nothing | 8–14 pw |
-| **M5 — stage 2: neighbourhood composition** (V01 §8) | `@plat/hood` (V01 §8.2's work items): TemplateFabric over the four NG templates and the seven context templates; S7c's fabric selection with the template land in the allocation; S9b's block dispatch with its land accounting and pins; local places and openings; the standalone and sky unit runs; the refine and outline close-ups on any district and on an arbitrary boundary (sky context); the `NG` preset; the file-g neighbourhood reads; item 110's neighbourhood parts; the `hatched` family at all four bands (§8.2); the "same kind, new seed" per-district workflow with locks; item 120's Find — its base parts (§2.9's `find` key, §8.2's marks, §9.5's tool, §11.1's export, §11.2's match listing, §12.5's budget), volume 9's panel and `live.find`, volume 1's area and gap services `findAreas` and `gapUnits` (W10–W11); item 122's disaster districts — volume 1's `disasterSource` and `disasterDistricts` (W10; V01 §3.16) | every district of every B-CITY city opens as an NG-class close-up; portals connected 100 %; shared-edge geometry byte-equal across adjacent neighbourhoods (Hausdorff 0); per-district regeneration within §12.6's scoped law × its fabric's factor (≤ 30 ms for a `bent-cut` district of 450 buildings, ≤ 45 ms for a `ring` district; volume 1, J-V1.34) and opening a district within §12.5's neighbourhood band; footprint hash identical to city LOD; every stage-2 letter of §15.2 (S1–S6) run against its number, S4 (d)'s §13.7 band confirmed or its fallback applied; every T-V1 test at M5 (V01 §7) and the bars §13.8's schedule gives M5 (T120-1 – T120-6; the `disaster` look's district clauses of T122-2, T122-3, T122-5 and T122-6); B-ZOOM role continuity across every band switch of `hatched`; the stage-2 gate claimed only when **the D-5 protocol against NG** (twenty pairs over the four templates, §13.6 (2)) passes, rated, or the owner's acceptance is recorded — unrated: M5 closes *provisional — not rated* and the panel is offered with every release until it is rated | 27.5–36.75 pw |
+| **M5 — stage 2: neighbourhood composition** (V01 §8) | `@plat/hood` (V01 §8.2's work items): TemplateFabric over the four NG templates and the seven context templates; S7c's fabric selection with the template land in the allocation; S9b's block dispatch with its land accounting and pins; local places and openings; the standalone and sky unit runs; the refine and outline close-ups on any district and on an arbitrary boundary (sky context); the `NG` preset; the file-g neighbourhood reads; item 110's neighbourhood parts; the `hatched` family at all four bands (§8.2); the "same kind, new seed" per-district workflow with locks; item 120's Find — its base parts (§2.9's `find` key, §8.2's marks, §9.5's tool, §11.1's export, §11.2's match listing, §12.5's budget), volume 9's panel and `live.find`, volume 1's area and gap services `findAreas` and `gapUnits` (W10–W11); item 122's disaster districts — volume 1's `disasterSource` and `disasterDistricts` (W10; V01 §3.16) — and the CULTURE LAYER's grammars and core templates as town-scale templates on V01 §3.4's machine, the way-class table, the stage modes and the three `field` pieces (§4.14 (3)–(7), (13); Q136) | every district of every B-CITY city opens as an NG-class close-up; portals connected 100 %; shared-edge geometry byte-equal across adjacent neighbourhoods (Hausdorff 0); per-district regeneration within §12.6's scoped law × its fabric's factor (≤ 30 ms for a `bent-cut` district of 450 buildings, ≤ 45 ms for a `ring` district; volume 1, J-V1.34) and opening a district within §12.5's neighbourhood band; footprint hash identical to city LOD; every stage-2 letter of §15.2 (S1–S6) run against its number, S4 (d)'s §13.7 band confirmed or its fallback applied; every T-V1 test at M5 (V01 §7) and the bars §13.8's schedule gives M5 (T120-1 – T120-6; the `disaster` look's district clauses of T122-2, T122-3, T122-5 and T122-6); B-ZOOM role continuity across every band switch of `hatched`; the stage-2 gate claimed only when **the D-5 protocol against NG** (twenty pairs over the four templates, §13.6 (2)) passes, rated, or the owner's acceptance is recorded — unrated: M5 closes *provisional — not rated* and the panel is offered with every release until it is rated | 27.5–36.75 pw |
 | *carried in the rows' milestones outside their cells* | volume 9's application at build depth — AP1 (M1), AP2 (M2a), AP3 (M3a), AP4 (M3b), AP9 (M4b) and the host step AP5b built with M-SF, less the base's own shares, and AP11's base parts: the zoom-out stop (M1), the oasis toggle (M3a), Colour vision, the cue column, the progress view, the season control, the festival list, Show crises with the crisis preview and the weather switch (M3b), the resolution setting and its chip (M4), Find (M5) and the dossier's crisis numbers (with M-SF) (V09 §8.1); volume 11's C9, the rows of items 111, 113–119 and 122–124, each beside its item's base milestone, its item-113 and item-114 epoch rows with M6-E and item 123's with volume 3's P4 (V11 §8); volume 12's register share built at M6-U's U3–U5 (W6) and its W7 — the specs, pins and bench bars of items 114–126, the wait timer and the edge suite — at M1, M2a, M2b, M3b, M4, M5, volume 3's P4, M6-E, M6-U and M-SF (V12 §8.2) | their volumes' exits | 13.75–20.5 pw (7.5–11, 3.5–5, 1.25–2, 0.25–0.5 and 1.25–2) |
 
 **The staged milestones, in the owner's order** (J122: `docs/OWNER-DECISIONS-DELEGATED-2026-09-29.md`). Each is built at
@@ -22018,13 +22425,13 @@ outside the first total.
 | **V-M0 — the village's tracker spike** (V07 §8) | M0, on M0's kernel, M0 (b)'s tables and its own fixtures (no M2b input) | M1 | V07 §8's V-M0 | inside the village's line |
 | **M3c — the built-in clerk** (V10 §8: C0, C2–C5; V09's AP8) | M3a (C1 is inside M3a) | M3b | V10 §8's exits (C4's item-120 content — the find form and read — landing with M5's exit), the clerk session of §13.4 (T-V10-26) among them; its live-evaluation spend within the budget cap of J122 V10 Q5, spent in stages, the smallest tier first and the full suite at M3c's exit, each spend shown to the owner first | 11.25–15 pw |
 | **the village, V-M1 – V-M4** (V07 §8) | M4 | M5, M6-E, M6-P's first rungs | V07 §8; V-M3's epoch clauses exit with M6-E's E2–E4 (V07's dependency (14)); items 111, 113–120 and 122 at the village rungs | 30.5–43 pw with V-M0 and V-M2u |
-| **M6-E — the evolution engine** (V06 §8: E0–E9) | M4 | M5, the village | V06 §8; E4 after item 105's S10b changes land, E8 after V04's U5, E7 after E1–E6; E9, the history replay at generation (item 113), after E8, V04's `BuriedFormer.lay` and V11's `history.*` cells; item 114's transitions at E3, item 115's ceiling across a rung change, item 122's hand-over and item 123's decay level at E2; the replay's and `advance`'s comfort-level timing (item 119; V12 §6) | 31–44 pw |
-| **M6-P — the plan rung** (V03 §8: P0–P6) | P0, P1 and P3 after M4 on the base's buildings; P2 once volume 4's access records exist; the rest after M6 | M5, M6 | V03 §8's exits; item 123's damaged plan at P4 and its exports at P5, with §2.6 step 7's, §6.3's and §8.6's base parts; the owner's twenty-plan review | 18.25–25 pw |
-| **M6 — stage 3: building composition** (V02 §8: M6a the massing, M6b the composer, rooms rung, rendering and exports, M6c editing, parity and the gate) | M5 | M6-U | V02 §8.3's exits, item 123's exterior and item 122's ruined look among them (V02 §8.6); the stage-3 panel (V02 §7.5; §13.6) | 21–30.75 pw with 2.25 pw of spikes |
+| **M6-E — the evolution engine** (V06 §8: E0–E9) | M4 | M5, the village | V06 §8; E4 after item 105's S10b changes land, E8 after V04's U5, E7 after E1–E6; E9, the history replay at generation (item 113), after E8, V04's `BuriedFormer.lay` and V11's `history.*` cells; item 114's transitions at E3, item 115's ceiling across a rung change, item 122's hand-over and item 123's decay level at E2; the replay's and `advance`'s comfort-level timing (item 119; V12 §6) ; the mix by time of §4.14 (10) — the three integration channels and the two thresholds — with V06 §3.19b's bars | 31–44 pw |
+| **M6-P — the plan rung** (V03 §8: P0–P6) | P0, P1 and P3 after M4 on the base's buildings; P2 once volume 4's access records exist; the rest after M6 | M5, M6 | V03 §8's exits; item 123's damaged plan at P4 and its exports at P5, with §2.6 step 7's, §6.3's and §8.6's base parts; the owner's twenty-plan review ; the culture glyph rows of §4.14 (9) (Q121 (14)–(15)) | 18.25–25 pw |
+| **M6 — stage 3: building composition** (V02 §8: M6a the massing, M6b the composer, rooms rung, rendering and exports, M6c editing, parity and the gate) | M5 | M6-U | V02 §8.3's exits, item 123's exterior and item 122's ruined look among them (V02 §8.6); the stage-3 panel (V02 §7.5; §13.6) ; the culture exterior profile rows of §4.14 (8) (V02 §3.17b) with the cells-only and envelope bars (§4.14 (1)) | 21–30.75 pw with 2.25 pw of spikes |
 | **M6-U — the underground layer** (V04 §8) | M5 — or beside it with a second pair, its U3 distinctness and U4 undercity parent then waiting on volume 1's W15 | M6 | V04 §8's exits; U4 carries the crypt derivation; the buried former settlement of item 113; item 123's damage below ground at the later of U5 and V03's P4 (V04 §5.6 (6)) | 28.5–39.5 pw |
 | **V-M2u — the underground under a village** (V07 §8) | M6-U's tail | — | V07 §8 | inside the village's line |
 | **M6-sky — the sky layer** (V05 §8: P0–P6) | M6-U (its P0 spike may run beside M5) | — | V05 §8's exits | 18–24.75 pw |
-| **M-CAL — the corpus reconciliation** (V12 §8) | M6-sky; its inputs M4, M5, M6 and V-M4 | — | V12 §3.10's acceptance and the before-and-after sitting | 4.75–8 pw |
+| **M-CAL — the corpus reconciliation** (V12 §8) | M6-sky; its inputs M4, M5, M6 and V-M4 | — | V12 §3.10's acceptance and the before-and-after sitting ; §4.14 (12)'s per-culture calibration rows and the one known-city fixture per grammar | 4.75–8 pw |
 | **M-SF — the SettlementForge connection** (V08 §8: SF0–SF7; VH with the village) | M-CAL (SF0–SF3 may start earlier; VH when the village lands) | — | V08 §8's exits and release checklist, item 125's bars and item 122's map rows and crisis reading among them | 18.5–25.25 pw (map side) |
 | **M-W0h — the water state at the frame** (V13 §8.2, §8.3; SW-14) | M4; beside M5, before M6-U's U3b | M5 | T-V13-4, 6, 8, 9, 10, 20, 22, 25, 27, 29, 33–35; V04's readers switched, the shift reported | ≈ 4 pw (inside the world row's 37–45) |
 | **M-W0 – M-W5 — the world** (V13 §8.2: M-W0 spikes, M-W1 the world, M-W2 routes, polity and siting stage 2, M-W3 labels, exports and the adapter, M-W5 the lenses after M-W2, M-W4 hardening) | M-SF; M-W0's spikes after M0 closes | the host's parallel track (V13 §8.5) | V13 §8.2's gates per milestone; every T-V13 row green in the nightly tier at M-W4 | 37–45 pw (one staged row; M-W0h's ≈ 4 inside it; BCR-V13-37) |
@@ -26238,6 +26645,13 @@ the outer band end on the margin line, and a `bridgehead` or `crossroads` row is
 than four portals). In a sky unit run the landings' attach vertices and the deck ends of its laid crossing sites are its
 only portals — template portals of kind `landing` and `bridge` (V01 §3.10.3 (4)), never counted in
 `SeamReport.portalsTotal` (V01 §3.11 (6)).
+
+**The urban grammars as town-scale templates (§4.14 (4), (13); Q136; J668).** At M5 the template machine above also
+hosts the culture layer's grammars and core templates: a `CoreTemplateRow` (V11 §3.25b) is a town-scale template whose
+cells are the central pieces about their open space, laid at S3 as a claim; a `CultureLayoutRow`'s grammar (`street`,
+`grid`, `field`, `camp`) is a declared set of stage modes and cells the fabric selection reads before the district
+templates — the `field` grammar's placement mode and the `camp` grammar's rings are template-side procedures of this
+volume, the rest cell values. The four NG templates and the seven compositions stay the `street` grammar's.
 
 ### 3.5 S9b Block dispatch — ordinary, manor, square, green and yard blocks
 
@@ -31246,6 +31660,30 @@ supplies the one tier construction, so a ruin's tiers and a living temple's nest
   terraced wards and **its arena, an `ovalCourt`** (the `arena` family row, V02 §3.10.2, laid by `massOval` from M3a; T-V2-42) — its lighthouse islet's tower is
   an ordinary land building (V02 §3.16 (2)); the fixture's own bars are V12's (X25). Because the fixture stands at M3a, the tier construction
   and the deck buildings ship with the base outline builder there (V02 §8.5; item 229).
+
+### 3.17b The culture exterior profile — read after class and band (§4.14 (8); Q136; J668)
+
+A building's culture key is its household's or its institution's (§4.14 (10): the founding culture at generation, the
+household's after V06's mix), and V11 §3.25b's `CultureExteriorRow` for that key is read by §3.2's resolution chain
+AFTER the class row and the band, so the footprint, the storey count, the plot and every count law are what they were:
+(a) its `familyWeights` multiply the class row's massing-family weights within the class's family set (§3.3; never a
+family outside the set, never `stepped` except through §3.15's specialisations); (b) its `roof` row sets §5.2's
+roofscape — the pitch band, the form weights, the eaves depth and the gable's orientation to the street; (c) its
+`facade` row sets §3.7's bays — the bay ratio, the ground floor's blind share, the jetty, oriel, loggia, arcade, balcony,
+screen and external-stair shares; (d) it names NO material: the material row stays V11 §3.19's by era and region (the
+owner's rule of 2026-09-26, T-V2-25, and its converse — a culture never selects a material, J662); its `palette` is a
+finish on whatever the region gives, read by §5.3's style rows, and the region's material family clips the culture's
+form bands to the forms its materials carry (§4.14 (8) (d); V11 §3.19's region row), reported in the why; (e) its `ornament` keys are decoration instances on
+§8.10's pattern at the treads stop, derived and unstored (§2.9's size test holds); (f) its `signals` are §3.15's
+specialisations for the culture's worship and civic classes (V11 §3.24.3 widened). *Variation (§4.14 (15); J669):* the profile's
+cells are bands drawn once per town and its weights are drawn again per building from the building's stream, so a street
+of one culture is a family of houses and never a row of copies, and a culture's signal building is drawn from a weighted
+pool with its own composition bands — recognisably the culture's, never the same temple twice. *Renovation (§4.14 (10) (c)):* a
+household's change of culture re-derives (b), (c), (e) and the interior; the massing stands until a rebuild. *Bars:*
+T-V2-25 (materials never massing) and its converse; the cells-only bar (§4.14 (1)) at the building — two cultures' rows
+held equal give byte-identical buildings; the envelope bar — two cultures' buildings of one seed and class differ above
+a floor in (b)–(c), two seeds of one culture stay inside its envelope; V12 §3.11's per-culture rows calibrate the pitch
+band, the opening rhythm and the arcade and jetty shares against reference plans (measurements, never drawings).
 
 ### 3.18 Edges — every mechanism at its limits (principle (11))
 
@@ -43474,6 +43912,7 @@ the base hook it plugs into. Rendering, labels, exports and persistence are V06 
 | W92 | `frontierFor` — the growth frontier as a query (item 122 (a); V06 §3.22 (2)) | the model the view draws (the head, or a history frame, V06 §3.15.2); the roster's next ordinals (§10.2); the growth decision's rules and `growth.*` rows (V06 §3.6); S5a's boundary rule on `T` (§4.4); `overflow.tentBeltM` (V06 §2.2) | §10.2's refugee-camp placement, which ranks V01's `campLand` faces by their distance to the answer; T-V6-75 | §10.2 (the crisis look table's placement); §4.4 S5a |
 | W93 | the crisis hand-over — the aftermath through the next epoch and `crisisLookYields` (item 122 (a); V06 §3.22 (1), (3)) | the dossier's calamities (DR28: `EpochInputs.events`), population (the epoch's target) and conditions (`ConditionOverlay`, its `sinceWeek`; the `reconstruction` archetype's Works share, V08's archetype row); a building's Works and their weeks (`Building.works`, §2.6; the lifecycle once a record retires, §4.11 *Works* (9)) | the `hazards`, `siting`, `growth` and `works` phases (the model's real aftermath); §8.2's disaster look row, V02's ruined exterior and V03's look damage (the yield); T-V6-75 | §2.7 `ConditionOverlay`; §7.7 DR28, DR44; §4.11 *Works* (10) |
 | W94 | `decayLevel` and `decayPeak` — the decay level of a building lineage (item 123 (b); V06 §3.23) | the lineage's lifecycle events (§2.8) at the weeks their changes show — the start weeks of the Works they started (`Building.works`, §2.6; the lifecycle once a record retires, §4.11 *Works* (9)), else their effective weeks (V06 §2.11); each element's entry week into the plan (V03 §5.6's `since`); a restoring `repair` Works' progress (§4.11 *Works* (2)); `Building.material.walls` (§2.6); V11's decay rates by material and default age (item 123) | V03's damage layer — the plan, its drawing, its exports, the panel lines; V02's exterior; V04's cellars, crypts and underground buildings; §8.6's drawing and §11.1's battle maps; V09's and V10's lines; a ruined district's look, drawn at the higher of its `lookLevel` and this level (item 122 (d)); T-V6-76 | §2.6 step 7; §6.3's `plan.damage` thresholds |
+| W95 | the culture integration by epoch — `cultureShares` read, the three channels, the two thresholds, the `cultures` block of the epoch report (§4.14 (10); V06 §3.19b) | V08 §2.6's `cultureShares` per epoch; V11 §3.25b's rows | §3.6's growth, §3.8's regrowth, §3.9's moves, §3.5's decay runs; V02 §3.17b; the quarter identities (V11 §3.10) | §4.14 (10); Q136 (J668) |
 
 **The dossier trace** — every dossier fact the engine reads, with its field and derivation row (§7.7's table; the engine
 never writes one and never asks for one):
@@ -46235,6 +46674,30 @@ bound `conduit_house` the terminal — and never forces arches where no source i
 reported `aqueduct_no_source`); landmarks on high ground (DR35) and the era and culture rows are factors (the dossier
 trace, V06 §1b). The clearing never touches a dossier-listed building (impassable, (5)).
 
+### 3.19b Culture integration by epoch — born homogeneous, mixed by time (§4.14 (10); Q136; J668)
+
+A settlement is generated in one culture (`site.culture`) and every stage reads that key. Each epoch the host gives the
+population's culture ratio, `cultureShares` (V08 §2.6; the owner's host side), and the engine integrates it through
+three channels and no other, each in the phase that already does the work (§3.2's order): (a) NEW BUILDING — a building
+founded in the epoch (§3.6's fill, crowd and spread; §3.8's regrowth on a ruin) draws its culture by the ratio of the
+households that fill it (S10b's allocation carries the household's culture), so the new fabric carries the mix; (b) NEW
+GROUND — an expansion ring, a new nucleus or a new quarter (§3.6's spread, the `encroach` and `newNucleus` rows) is laid
+with the `CultureLayoutRow` cells of the culture whose households it is for (V11 §3.25b), so a minority that clusters
+gets a quarter in its own street form while the built streets persist as they stand (never a retrofit of a street);
+(c) RENOVATION — a standing building whose household changes culture (§3.9's moves, §3.14's succession), or that reaches
+a renovation event of §3.5's decay runs, re-derives its facade, ornament and interior under the new culture's rows (V02
+§3.17b) while its massing and plot stand until a rebuild. Two cells of the evolution table (§2.2): `culture.quarterThreshold`
+— below it a minority is dispersed households renovating, above it the epoch founds or converts a quarter for it (the
+quarter identity of V11 §3.10 keyed by the culture) — and `culture.signalThreshold`, above which its own worship or civic
+building is founded in its culture's signal form (V11 §3.25b `signals`). The town-level fabric — walls, gates, towers,
+bridges, the civic core, the market — stays the founding culture's until a rebuild event of its own (§3.7, §3.8).
+*Report:* the epoch report (§2.10) gains a `cultures` block — the ratio given, the ratio built, the quarters founded or
+converted, the renovations — and the chronicle names them. *Bars (T-V6 culture 1–5):* a founded building's culture is
+distributed as the epoch's ratio within tolerance over an epoch; new ground is laid with the right culture's cells and
+no built way changes class, width or section; a renovation changes facade, ornament and interior and never massing or
+plot; a quarter or a signal building appears only above its threshold; replay = session (§3.16) with the ratios in the
+history.
+
 ### 3.20 The history replay at generation (item 113)
 
 §4.11 *History-first generation* states the rule: a settlement with a known history is generated as its past and aged to
@@ -48282,6 +48745,11 @@ The `cultureForms` rows multiply the form weights by the dossier's culture profi
 2 on `dispersed`, `norse` × 2 on `dispersed`, `germanic` × 1.5 on `green` and `row`, `slavic` × 2 on `street` and × 1.5 on
 `green`, `latin` and `greek` × 2 on `nucleated`, others 1 — our own reading of regional village forms (own, calibrated at
 the corpus stage; J-V7.6).
+
+*The culture layer (§4.14; J668).* The `cultureForms` factors are the RURAL reading of §4.14 (4)'s four grammars: where
+V11 §3.25b's `CultureLayoutRow` exists for a culture, these factors are derived from it (`field` and `camp` cultures raise
+`dispersed`, `grid` and `street` cultures raise `nucleated`, `street` or `green` by their S5 and S6 cells), and until then the
+rows above stand; the village never reads the exterior profile's materials ((8) (d): the resources decide).
 
 ### 2.2a The rule cells — every other constant of V07 §3, typed (`VillageRungRow.rules`)
 
@@ -52234,6 +52702,7 @@ surfaces and the players' view (W80–W88), the plan and testing (W89–W94), Fi
 | W99 | the final local check's brief (item 125 (d); 3.16 (9)) | this volume | the program's final step — its table of matches, mismatches and fixes; SF0's census; release row R9 at a new line | — |
 | W100 | the frame's minimum size; no map on a phone (item 126; 3.1, 3.16 (10)) | `@plat/bridge-client`'s `mount` and `mountParty`; SettlementForge's own device rule | the frame and the party viewer at no less than 600 × 480 CSS px, the tab scrolling; V09's medium layout inside the frame; T-V8-62 | V09 §4.12; item 126 (a2) |
 | W101 | the host's view commands — `MapSession.setView` (`view.set { week }`, `view.set { select }`) and `MapSession.setLayer` (a logged `setLayer` by `doc.apply`, author `host`) (item 125 (c); 3.16 (4), (6) (g); the client, 2.2) | the host page, in an owner's or editor's frame | the frame's view — §2.9's `week` and the selection — and the document's style state, `LayerSpec.visible` through §7.1's `setLayer` (§8.4); T-V8-61 (b) | §11.3's view commands; §7.1 `setLayer` |
+| W102 | `cultureShares` — the population's culture ratio per epoch (§4.14 (10); §2.6) | the host's population data (the owner's side) | V06 §3.19b's three channels and two thresholds; never generation | §4.14 (10); Q136 (J668) |
 
 **The dossier trace.** Every SettlementForge path the port reads, the `DossierDigest` field it fills, the derivation
 row it feeds and the fallback it takes where the dossier lacks it — or `ignored` with §7.7 item 1's reason — is V08 §2.4's
@@ -52862,6 +53331,11 @@ T73-10's totality test; the declared fallback is the row marked "else". Every "e
 * **`cultures`** (`site.culture` → DR29's latitude, degrees north): `germanic` 51, `latin` 43 (`mediterranean` an alias),
   `celtic` 54, `arabic` 30, `norse` 62, `slavic` 54, `east_asian` 35, `mesoamerican` 19, `south_asian` 23, `steppe` 47,
   `greek` 38, `mixed` 50; else 50. Each culture's centre of gravity, rounded (J-V8.26).
+* **`cultureShares`** (`site.cultureShares`, per epoch; §4.14 (10); Q136; J668): the population's culture RATIO the host
+  holds — `{ [culture: CultureKey]: share }` summing to 1, the dominant first — read by V06 §3.19b at each epoch for its
+  three integration channels (new building, new ground, renovation) and never at generation: a settlement is generated in
+  `site.culture` alone (born homogeneous). A dossier without the row → the founding culture at 1 (no mix). The host writes
+  it from its own population data (the owner's side); a change is a staged record like the others (§2.5).
 * **`categories`** (SF grouping → the generic class family DR24 falls back to): `Adventuring` → adventuring; `Crafts` →
   craft; `Criminal` → criminal; `Defense` → garrison; `Economy` → trade; `Entertainment` → entertainment; `Exotic` →
   exotic; `Government` → civic-authority; `Infrastructure` → infrastructure; `Magic` → arcane; `Religious` → worship;
@@ -69077,6 +69551,82 @@ that cannot snow has no snow.
 * **Off** — no switch here: V09's **Weather effects** switch (device state; off by default on the low tier and under
   reduced motion) turns the layer off, and the parity presets draw no spell.
 
+### 3.25b The culture layer's rows — `CultureSitingRow`, `CoreTemplateRow`, `CultureLayoutRow`, `WayClassRow`, `CultureExteriorRow` (§4.14; Q136; J668)
+
+The culture layer of §4.14 speaks only through rows of this volume and the cells they value; no law reads the culture.
+One row of each kind per culture key of V08 §2.6's `cultures` row (`mixed` is a weighted blend of its `cultureShares`,
+§4.14 (10)); every cell carries provenance and the calibration register like §2.4's; the first reading of every row is
+§4.14 (11)'s table (provenance `own`, calibrated at M-CAL). Registry rows (§3.1): `culture.siting`, `culture.core`,
+`culture.layout`, `culture.ways`, `culture.exterior`; readers: S3 (siting, the core claim), S4–S10 (the layout row and
+the way-class table, as cells), V02's composition chain (the exterior row), V06 (the mix by time, V06 §3.19b), V07 §2.4
+(`cultureForms` is the rural reading of the same grammars), V10's why, V12's register.
+
+```ts
+type CultureKey = 'germanic'|'latin'|'greek'|'celtic'|'norse'|'slavic'|'arabic'|'east_asian'|'south_asian'|'mesoamerican'|'steppe'|'mixed';
+type Band = { floor: number; ceiling: number; weights?: number[] };   // §4.14 (15): every numeric cell below is a Band, drawn once per town from the town's stream (the `culture` concern); a bare number in a row is the band's centre with the default weights
+interface CultureSitingRow {            // §4.14 (2): weights on S3's admitted candidates, never a new admission
+  culture: CultureKey;
+  water: Partial<Record<'river_bank'|'crossing'|'harbour'|'lake_shore'|'spring'|'well_or_cenote'|'tank', number>>;
+  ground: Partial<Record<'plain'|'gentle_slope'|'hill_flank'|'hilltop'|'bluff'|'island'|'shore_terrace', number>>;
+  citadel: 'centre'|'edge_high'|'none';
+  axis: 'free'|'cardinal_south'|'cardinal_sunrise'|'shore_parallel'|'river_parallel';
+  nucleiSeparation: number;              // a factor on §4.2 S3 (6)'s floor
+}
+interface CoreTemplateRow {              // §4.14 (3): the central pieces about their open space; laid as a claim at S3
+  culture: CultureKey;
+  kind: 'market_square'|'market_street'|'piazza_on_grid'|'agora'|'citadel_above_town'|'mosque_souk_citadel'|'axial_precinct'|'temple_and_tank'|'precinct_of_plazas'|'great_tent'|'spine';
+  openSpace: { kind: 'square'|'green'|'plaza'|'maidan'|'tank'|'street'; areaLaw: PLaw /* by rung */ };
+  anchors: { classKey: string /* §3.5's ladder */; place: 'head'|'flank'|'edge'|'within'|'above' }[];
+  axis: boolean;                          // oriented by CultureSitingRow.axis
+  enclosure: 'none'|'town_wall'|'precinct_wall'|'ward_walls';
+  market: 'open'|'covered'|'hall'|'bazaar_street'|'ward_market';
+  terrace: boolean;                       // §4.14 (6) (b)'s operator levels the core (F-TERRACE)
+}
+interface CultureLayoutRow {             // §4.14 (4): a grammar and the stages' cell values; the laws untouched
+  culture: CultureKey;
+  grammar: 'street'|'grid'|'field'|'camp';
+  s4: { organic: number; radial: number; grid: number; causeway: number };          // S4's grammar weights
+  s5: { growth: 'ring'|'polyfocal'|'ward_fill'|'camp_ring'; blockDepthM: PLaw; culDeSacShare: number; compoundWallShare: number };
+  s6: { district: 'ring_quarters'|'walled_wards'|'plaza_barrios'|'trade_quarters'|'camp_rings' };
+  s8: { cut: 'bent'|'grid'|'courtyard_block'|'placement' };
+  s10: { aspect: [number, number]; setbackCm: Cm; placement?: { platformM: PLaw; patioM: PLaw; infieldShare: number } };
+}
+interface WayClassRow {                  // §4.14 (5): the designation of the streets; `WayClass` itself unchanged
+  culture: CultureKey; class: WayClass;
+  widthCm: [Cm, Cm]; sinuosity: number;  // the straightness cap
+  section: 'level'|'raised'|'sunken'|'stair'|'covered';
+  deadEnd: boolean; gateRule: 'none'|'wall_gate'|'quarter_gate'|'ward_gate';
+  depth: number;                          // the class's rank in the culture's hierarchy, 0 the thoroughfare
+}
+interface CultureExteriorRow {           // §4.14 (8): read by V02's chain after class and band (V02 §3.17b)
+  culture: CultureKey;
+  familyWeights: Partial<Record<MassingFamily, number>>;     // multipliers within the class's family set
+  roof: { pitchDeg: [number, number]; forms: Partial<Record<'gable'|'hip'|'half_hip'|'flat_parapet'|'tiered'|'turf', number>>; eavesCm: Cm; gableToStreet: number };
+  facade: { bayRatio: [number, number]; blindGroundShare: number; jetty: number; oriel: number; loggia: number; arcade: number; balcony: number; screen: number; externalStair: number };
+  palette: string;                        // a finish palette on the region's material — never a material (J662)
+  ornament: string[];                     // decoration-instance keys (§8.10), culture × class × band
+  signals: { classKey: string; specialisation: string }[];   // §3.24.3's table widened to every culture
+}
+```
+
+*Variation (§4.14 (15); J669).* The rows are DISTRIBUTIONS: every numeric cell is a `Band` drawn once per town from
+the town's stream (deterministic by seed; New random on the town re-rolls it); `CoreTemplateRow` is read as a weighted set
+of VARIANTS (a `variants[]` of weighted partial rows over the fields above — the plaza sequence, the head anchor's place, the
+flanks, the open space's proportions), one drawn per town; `CultureExteriorRow.signals[]` carries a `weight` per entry and
+its specialisation's composition cells are bands (tiers, stairs, proportions); `familyWeights`, `roof.forms` and the
+`facade` shares are drawn per building inside the town's draw (V02 §3.17b). The bars are §4.14 (15)'s: the recognition bar,
+the within-culture dispersion floor (no two towns of one culture share a signal building's parameters or a core variant's
+full draw in a 50-seed fixture), the within-town dispersion floor, and (1)'s envelope as the ceiling.
+
+*Compile bars (§3.2's form):* exactly one row of each kind per `CultureKey` but `mixed` (which has none and blends);
+`WayClassRow.widthCm` bands non-increasing with `depth`; a `deadEnd` class only at `depth ≥ 1`; `section: covered` only on
+classes a building may bridge (V02 §3.16), `section: stair` only where S1's slope allows; every `anchors[].classKey` a
+class of §3.5; `CultureLayoutRow.s8.cut === 'placement'` only with `s10.placement` present and only under `grammar: 'field'`
+or `'camp'`. *Compatibility:* the `cultureForms` factors of V07 §2.4 are derived from `CultureLayoutRow` where both
+exist (the village forms are the rural reading of the grammars); until then V07's rows stand. *Tests:* §4.14 (1)'s
+cells-only bar (T-V11 culture 1), the compile bars above (T-V11 culture 2), and §3.24.3's specialisation table widened
+to every culture with a row per `signals[]` entry (T-V11 culture 3; the European cultures keep their 0 for tiers).
+
 ### 3.26 Edges and combinations
 
 Every mechanism this volume owns has a defined outcome at the extremes of its inputs, a rung on §5's ladder (check, repair
@@ -72005,6 +72555,9 @@ and E7 as `V6-E2` and `V6-E7` — while the corpus evidence rules E1 – E5 are 
 | `under.openings` (row 58a) each kind's `chance` | V11 (V11 §3.23.7; V04 §2.3) | `measure` at `V4-U3b`, the step whose exit runs those bars (the bar map's 109 (j) (5) `trend` and `floor`: T-V4-49, T-V4-54), then `panel` (V4-U5) at `V4-U5` | `void.*` (accessible; deep voids sealed) | V12 §3.6b's default |
 | `under.openings` `coverM` | V04 (V04 §2.3) | as the line above | `void.*` | as the line above |
 | `under.dig` (row 58a): `cap`, `reachM`, `decayM`, `maxM`, `basementFactor`, every resolved `classRow` | V11 (V11 §3.23.7; V04 §2.3) | as the `under.openings` line | `void.*` (accessible; deep voids sealed) | V12 §3.6b's default, every move keeping T-V11-23's non-increasing depth factor |
+| `culture.layout`, `culture.ways`, `culture.core` (V11 §3.25b; §4.14 (2)–(7)): the cul-de-sac share, the plot aspect bands, the block form shares, the core open space's area per rung, the causeway sinuosity, the way-width bands per class | V11 (V11 §3.25b) | `measure` at M5 (the known-city fixture per grammar, V12 §3.14), then `panel` (realism) at M5's sitting, then `corpus` at M-CAL against public-domain plans of the vernacular (measurements, never drawings) | `layout.*` per grammar | V12 §3.6b's default; the European `street` rows first (the reference) |
+| `culture.exterior` (V11 §3.25b; §4.14 (8); V02 §3.17b): the roof pitch band, the opening rhythm, the arcade and jetty shares, the blind-ground share, per culture and class | V11 (V11 §3.25b); V02 §3.17b | `measure` at M6a (the cells-only and envelope bars, §4.14 (1)), then `panel` at M6a's sitting, then `corpus` at M-CAL | `facade.*`, `roof.*` per culture | the panel rule; T-V2-25 and its converse never moved |
+| `culture.quarterThreshold`, `culture.signalThreshold` (V06 §2.2; §4.14 (10)) | V06 (V06 §3.19b) | `measure` at M6-E (T-V6 culture 1–5), then `panel` (realism) at M6-E's sitting against historical quarter formation (a minority's share at which a quarter or its temple appears, from the corpus) | `cultures.*` of the epoch report | the panel rule |
 | `under.dig` `sealedFloor` — the floor the `voidSealedDeep` bar reads (item 109 (j) (5)) | V11 (V11 §3.23.7) | `panel` (V4-U5) at `V4-U5` | `void.*` (deep voids sealed) | none: moving it moves the bar's threshold, so a miss is `not-achieved` (`notAchieved: true`) |
 | `under.dig` `planReachM` | V04 (V04 §2.3) | as the `under.openings` line | `void.*` | V12 §3.6b's default |
 | `under.catacomb` (row 58a): `count` (`churchesPer`, `cap`), the `chance` cells, `rankCap`, `growthCapShare` (per year), `growthFloorM2`, `plagueNeedFactor`, `cryptJoin` (`own`, `other`), `charnelMaxM2`, and every other calibratable column — never the owner-stamped gates (the TOWN rung, the cemetery-only sources, the cathedral's `always`) | V11 (V11 §3.23.8, J-VI.6; V04 §2.3) | `panel` (V4-U5, `realism`; its framing holds the cathedral's crypt and the largest complex) at `V4-U5`, then `corpus` possibility (E4's crypt and catacomb checks) at M-CAL | `catacomb.count`, `catacomb.extentM2`, `catacomb.growthM2`, `crypt.joined` | the panel rule; the bar map's catacomb properties are exact conformance and move no cell |

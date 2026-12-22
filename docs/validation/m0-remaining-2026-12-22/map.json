@@ -45,10 +45,10 @@
    "q": "Q51",
    "part": "whole",
    "owed": "API.md's Appendix B is regenerated and the test's list AFTER_APPENDIX_B is emptied.",
-   "carrier": "NONE",
-   "carrier_state": "none",
+   "carrier": "session/appendix-b-1",
+   "carrier_state": "landed 73ec0e16",
    "proof": "plat api-surface.test.ts:49-51 still holds the list; API.md stands in no item's owns (M0-work.json); searched the bound entries, the drafts, the contracts drafts, HANDOFF and the ledger. FB's H-054 sends it to M1 without a ruling.",
-   "launchable_now": true,
+   "launchable_now": false,
    "proposal": "The session, with a scope on M0-a-01's api-surface.test.ts: regenerate Appendix B and empty the list; pin: the test green with an empty list and red when one name is dropped from the appendix. Size S. Join it with the API.md seam at EJ's landing if that comes first."
   },
   {
@@ -385,8 +385,8 @@
    "q": "Q118",
    "part": "whole",
    "owed": "The work limits are re-fitted.",
-   "carrier": "M0-f-03b S2",
-   "carrier_state": "waiting for a landing",
+   "carrier": "M0-f-03b S2 (the reader, child EM); M0-f-03b S3 (the re-fit, end-of-phase batch)",
+   "carrier_state": "bound (J840)",
    "proof": "Queue STATE J800: waits on M0-f-03b S2, after round 4 and the final site-summary re-run.",
    "launchable_now": false,
    "proposal": ""
@@ -635,8 +635,8 @@
    "q": "Q176",
    "part": "(b)",
    "owed": "The first-push order is asserted.",
-   "carrier": "M4 by J753",
-   "carrier_state": "later milestone",
+   "carrier": "M0-b-03 S9 LINE 6 (child ES)",
+   "carrier_state": "bound (J840)",
    "proof": "Queue row.",
    "launchable_now": false,
    "proposal": ""
@@ -655,8 +655,8 @@
    "q": "Q177",
    "part": "(b)",
    "owed": "The report names the six deferred classes.",
-   "carrier": "M1 by J760",
-   "carrier_state": "later milestone",
+   "carrier": "session/notes-rows-1, edit 8",
+   "carrier_state": "running",
    "proof": "Queue row.",
    "launchable_now": false,
    "proposal": ""
@@ -1035,30 +1035,30 @@
    "q": "Q203",
    "part": "(b)",
    "owed": "The wording of the top-up sentence.",
-   "carrier": "NONE",
-   "carrier_state": "none",
+   "carrier": "M0-c-05 S7 LINE 3 (child EM)",
+   "carrier_state": "bound (J840)",
    "proof": "No entry, draft or hand-off line names it; M0-c-05 S6 closed (a) only.",
-   "launchable_now": true,
+   "launchable_now": false,
    "proposal": "The session or M0-c-05 S7: correct the one sentence; pin: none, text only. Size S."
   },
   {
    "q": "Q203",
    "part": "N-s6c-1",
    "owed": "Standing end rows as snap targets are unpinned.",
-   "carrier": "NONE",
-   "carrier_state": "none",
+   "carrier": "M0-c-05 S7 LINE 1 (child EM)",
+   "carrier_state": "bound (J840)",
    "proof": "plat/docs/build/checks/M0-c-05-notes.md:840-842 (growth proposals.ts:397); no queue row or entry holds it.",
-   "launchable_now": true,
+   "launchable_now": false,
    "proposal": "M0-c-05 S7, tests only: a hand case through growthArea; pin: the mutant I-area red. Size S."
   },
   {
    "q": "Q203",
    "part": "N-s6c-2",
    "owed": "The rim door is never run by a test.",
-   "carrier": "NONE",
-   "carrier_state": "none",
+   "carrier": "M0-c-05 S7 LINE 2 (child EM)",
+   "carrier_state": "bound (J840)",
    "proof": "plat/docs/build/checks/M0-c-05-notes.md:840-842 (capacity.ts:359); no queue row or entry holds it.",
-   "launchable_now": true,
+   "launchable_now": false,
    "proposal": "M0-c-05 S7, tests only: a hand case with opts.demand that takes the rim door; pin: red when the door is removed. Size S."
   },
   {
@@ -1415,8 +1415,8 @@
    "q": "Q219",
    "part": "(a), (b)",
    "owed": "The two siting notes.",
-   "carrier": "M4 or the siting's next round, by J830",
-   "carrier_state": "later milestone",
+   "carrier": "session/notes-rows-1, edit 7",
+   "carrier_state": "running",
    "proof": "J830.",
    "launchable_now": false,
    "proposal": ""
@@ -1848,6 +1848,26 @@
    "carrier": "plan-first S8 (EY)",
    "carrier_state": "drafting",
    "proof": "J836 (4).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q226",
+   "part": "whole",
+   "owed": "The router's test judge measures a merged group from any of its members.",
+   "carrier": "M0-a-05 S18, one line (child EV)",
+   "carrier_state": "drafted; waits for S16",
+   "proof": "J840",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q227",
+   "part": "whole",
+   "owed": "A level digest read or attached while a batch is open refuses.",
+   "carrier": "M0-d-04 S4 (child FD)",
+   "carrier_state": "bound (J840)",
+   "proof": "J840",
    "launchable_now": false,
    "proposal": ""
   }
