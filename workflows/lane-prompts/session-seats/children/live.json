@@ -111,7 +111,8 @@
    "lanes": [
     "build/M0-e-04-fix-s6",
     "check/M0-e-04-close-s6"
-   ]
+   ],
+   "state": "landed J851 (the 107th landing, 111ffde6: Q209 closed), archived"
   },
   {
    "letter": "EP",
@@ -359,6 +360,14 @@
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
    ]
+  },
+  {
+   "letter": "FL",
+   "session": "session_01FE9mEt3XqR5YJ38AZAqaCS",
+   "branch": "wip/child-e03s7",
+   "created": "2026-12-22T22:40:56Z",
+   "round": "SPEC M0-e-03 S7 (four hill towns refused at a tight river bend, Q248; four rivers without a middle line, Q249; tributaries left out, N-s5c-4; base 3d9361aa, this seat's own branch)",
+   "lanes": []
   }
  ],
  "runs": [
