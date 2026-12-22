@@ -21,7 +21,7 @@ The fortieth, relief-60 default 203, validates through S4 and is lost from S5 on
 S1 alone is nearly the failing face, not quite: S3 adds a few bank vertices (689 → 695 on relief-60 coarse 202), and relief-60 coarse 203 fails
 only once they are there. So a census of S1's rings slightly undercounts the towns.
 
-The census of rivers alone: 2274 rivers, 173 lost on the head, 0 on the prototype (relief-3000 coarse 575 seeds, 12 lost; relief-3000 default 574 seeds, 12 lost; relief-60 coarse 550 seeds, 72 lost; relief-60 default 575 seeds, 76 lost). The seeds are in `evidence/rivers-lost-at-head.json`.
+The census of rivers alone: 3373 rivers, 256 lost on the head, 0 on the prototype (relief-3000 coarse 850 seeds, 15 lost; relief-3000 default 849 seeds, 15 lost; relief-60 coarse 825 seeds, 101 lost; relief-60 default 849 seeds, 125 lost). The seeds are in `evidence/rivers-lost-at-head.json`.
 
 ## 3. The mechanism of the rivers (`first.mjs`; ten towns traced, all ten the same)
 
@@ -54,11 +54,11 @@ A face is lost when a use it may run ends in a `validator` downgrade. "Moved" co
 
 | set | faces | lost on the head | lost on the prototype | validated results moved |
 |---|---|---|---|---|
-| rivers after S1, CITY, both reliefs and configurations | 2 274 | 173 | 1 | 0 |
+| rivers after S1, CITY, both reliefs and configurations | 3 373 | 256 | 0 | 0 |
 | rivers after S1, 900 ha, three sites, 200 seeds each | 600 | 34 | 0 | 0 |
 | perturbed rivers (bank points added or moved by centimetres) | 120 | 92 | 0 | 0 |
 | stress draws, corners in 1° – 5° (spine, regions) | 312 000 | 8 | 0 | 0 |
-| stress draws, 5.05° – 9° (roof, spine) | 182 000 | 5 | 0 | 0 |
+| stress draws, 5.05° – 9° (roof, spine) | 208 000 | 6 | 0 | 0 |
 | registered: corpus, §13.1 holed and squares × 3 seeds, face sets 6 000 and 24 000 (all uses) | 38 000 | 0 | 0 | 0 |
 | the refuter's `comb`, final form | 49 327 | 530 | 0 | 0 |
 | the refuter's `conv`, final form | 168 764 | 9135 | 3 | 0 |
