@@ -1,0 +1,78 @@
+{
+ "bands": {
+  "fusion comfortable": {
+   "deep": 3957,
+   "table": 0.537,
+   "drawn": 0.543,
+   "final": 0.79
+  },
+  "fusion modest": {
+   "deep": 2477,
+   "table": 0.401,
+   "drawn": 0.429,
+   "final": 0.606
+  },
+  "fusion poor": {
+   "deep": 224,
+   "table": 0.351,
+   "drawn": 0.339,
+   "final": 0.504
+  },
+  "fusion prosperous": {
+   "deep": 351,
+   "table": 0.642,
+   "drawn": 0.613,
+   "final": 0.758
+  },
+  "fusion squalid": {
+   "deep": 140,
+   "table": 0.35,
+   "drawn": 0.336,
+   "final": 0.457
+  },
+  "integrated comfortable": {
+   "deep": 4330,
+   "table": 0.519,
+   "drawn": 0.508,
+   "final": 0.772
+  },
+  "integrated modest": {
+   "deep": 2564,
+   "table": 0.492,
+   "drawn": 0.496,
+   "final": 0.8
+  },
+  "integrated prosperous": {
+   "deep": 4597,
+   "table": 0.565,
+   "drawn": 0.55,
+   "final": 0.792
+  },
+  "integrated rich": {
+   "deep": 109,
+   "table": 0.609,
+   "drawn": 0.642,
+   "final": 0.78
+  }
+ },
+ "spines": {
+  "back_lane: refused width": 2649,
+  "through_alley: cut": 1154,
+  "back_lane: cut": 1142,
+  "through_alley: refused width": 1019,
+  "back_lane: refused kerb-arrival": 277,
+  "back_lane: refused landing": 235,
+  "through_alley: refused kerb-arrival": 161,
+  "back_lane: refused none": 155,
+  "through_alley: refused none": 26,
+  "back_lane: refused contact": 19,
+  "through_alley: refused landing": 13,
+  "back_lane: refused needle": 9,
+  "through_alley: refused contact": 4,
+  "back_lane: refused crossing": 2,
+  "back_lane: refused angle": 1,
+  "through_alley: refused continuation-class": 1,
+  "through_alley: refused floor": 1,
+  "through_alley: refused E_NOT_TWO_CROSSINGS": 1
+ }
+}

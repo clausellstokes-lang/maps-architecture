@@ -16,7 +16,7 @@
 | EO | session_01FE9mEw6praSEvfdASsfQzN | `wip/child-e04s6` | M0-e-04 S6 (split from EI) |
 | EQ | session_01FE9mEvV81upUt7diwJ2kV6 | `wip/child-c03s5` | M0-c-03 S5 (Q187 (b), the street that crosses itself) |
 | ER | session_01FE9mEwGUHh7P3B2vyjcz89 | `wip/child-a08s6` | SPEC of M0-a-08 S6 on wip/seed-router, then the round |
-| ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | SPEC of M0-b-02 S3 and M0-b-03 S9, then the rounds |
+| ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | M0-x-04 S4 → M0-b-02 S3 (bound J832), then M0-b-03 S9 on the seat's word (after EY's keep / moot list) |
 | ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | SPEC of M0-a-03 S2 (profile first), then the round |
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05residual` | SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router |
 | EW | session_01FE9mEvcNppJfBYWHp2cuqY | `wip/child-a09s22` | M0-a-09 S22 (round 2B-A) on wip/seed-router |

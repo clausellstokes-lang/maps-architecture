@@ -1,0 +1,900 @@
+[
+ {
+  "run": "fusion-1",
+  "blocks": 1058,
+  "split": 172,
+  "needleReads": 286,
+  "needleRefused": 0,
+  "faceReads": 2080,
+  "faceRefused": 0,
+  "seedReads": 344,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:7q5gh087a73vm",
+    2.3
+   ],
+   [
+    "block:74zzmrav3b63g",
+    2.9
+   ],
+   [
+    "block:dzgnapact9k2x",
+    5.0
+   ]
+  ]
+ },
+ {
+  "run": "fusion-2",
+  "blocks": 1028,
+  "split": 192,
+  "needleReads": 282,
+  "needleRefused": 0,
+  "faceReads": 2026,
+  "faceRefused": 0,
+  "seedReads": 384,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:ddx3a4jjexzp9",
+    0.9
+   ],
+   [
+    "block:c4x11m4k3y9d5",
+    5.5
+   ],
+   [
+    "block:fx5a1s35hr8ep",
+    4.8
+   ],
+   [
+    "block:6xj6gs3d2tpdw",
+    0.7
+   ],
+   [
+    "block:03p50q7xw255b",
+    10.8
+   ],
+   [
+    "block:91912epry494b",
+    7.0
+   ]
+  ]
+ },
+ {
+  "run": "fusion-25",
+  "blocks": 1011,
+  "split": 170,
+  "needleReads": 287,
+  "needleRefused": 0,
+  "faceReads": 1982,
+  "faceRefused": 0,
+  "seedReads": 340,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 2,
+  "driftSeedless": 1,
+  "twoPartChildren": [
+   {
+    "served": [
+     334.5,
+     172.1
+    ],
+    "exact": [
+     509.3
+    ]
+   },
+   {
+    "served": [
+     47.1,
+     650.8
+    ],
+    "exact": [
+     46.9,
+     650.4
+    ]
+   }
+  ],
+  "unsplitExtraParts": [
+   [
+    "block:9dc5zy7bxkfzx",
+    670.4
+   ],
+   [
+    "block:49kmqr0xweph3",
+    5.5
+   ],
+   [
+    "block:22jpegsdwrwhz",
+    7.6
+   ]
+  ],
+  "prototype": {
+   "rootSame": true,
+   "lanes": [
+    1141,
+    1141
+   ],
+   "blocks": [
+    1011,
+    1011
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "fusion-3",
+  "blocks": 1057,
+  "split": 182,
+  "needleReads": 318,
+  "needleRefused": 0,
+  "faceReads": 2082,
+  "faceRefused": 0,
+  "seedReads": 364,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:az57hbb6m0dvx",
+    0.6
+   ],
+   [
+    "block:22qhygh7514c6",
+    12.4
+   ],
+   [
+    "block:6kvh0c3bxfwey",
+    4.1
+   ],
+   [
+    "block:bdwyk89tr6szp",
+    1103.2
+   ]
+  ]
+ },
+ {
+  "run": "fusion-4",
+  "blocks": 1048,
+  "split": 178,
+  "needleReads": 348,
+  "needleRefused": 0,
+  "faceReads": 2060,
+  "faceRefused": 0,
+  "seedReads": 356,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:bcbpd7bwtdrrq",
+    108.6
+   ],
+   [
+    "block:6th6q0vnnepda",
+    6.8
+   ],
+   [
+    "block:fsjkm83rn9v8a",
+    0.9
+   ],
+   [
+    "block:2p485xmqe3k6t",
+    1024.8
+   ],
+   [
+    "block:anjvtt2gb2pm0",
+    2.1
+   ]
+  ]
+ },
+ {
+  "run": "fusion-5",
+  "blocks": 1015,
+  "split": 174,
+  "needleReads": 289,
+  "needleRefused": 0,
+  "faceReads": 2001,
+  "faceRefused": 0,
+  "seedReads": 348,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:2xyh1xmrm98q1",
+    6.5
+   ],
+   [
+    "block:f89p37f1embqp",
+    4.1
+   ],
+   [
+    "block:6jwfk8rz2b8a9",
+    1.2
+   ],
+   [
+    "block:2g3y99vfx87kt",
+    7.2
+   ]
+  ]
+ },
+ {
+  "run": "fusion-6",
+  "blocks": 1031,
+  "split": 165,
+  "needleReads": 311,
+  "needleRefused": 0,
+  "faceReads": 2022,
+  "faceRefused": 0,
+  "seedReads": 330,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 1,
+  "twoPartChildren": [
+   {
+    "served": [
+     456.9,
+     29.5
+    ],
+    "exact": [
+     456.2,
+     29.2
+    ]
+   }
+  ],
+  "unsplitExtraParts": [
+   [
+    "block:3pp9c5k3x3m2k",
+    2.4
+   ],
+   [
+    "block:2ayz7f5x08jff",
+    0.4
+   ]
+  ]
+ },
+ {
+  "run": "integrated-1",
+  "blocks": 1299,
+  "split": 127,
+  "needleReads": 325,
+  "needleRefused": 0,
+  "faceReads": 2548,
+  "faceRefused": 0,
+  "seedReads": 254,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:fgdq5x034sfdz",
+    7.1
+   ],
+   [
+    "block:5582zwqs6fvjb",
+    2.9
+   ],
+   [
+    "block:69ryfn9pq94th",
+    20.8
+   ],
+   [
+    "block:ejpgcx0njet7x",
+    5.0
+   ],
+   [
+    "block:1tjh8471tb934",
+    25.0
+   ],
+   [
+    "block:9hg9bkwanc2mn",
+    192.4
+   ],
+   [
+    "block:fx4g0w8893155",
+    22.5
+   ],
+   [
+    "block:5phdj53w9sc1j",
+    21.7
+   ],
+   [
+    "block:1yv870wyzt9e9",
+    2.3
+   ]
+  ],
+  "prototype": {
+   "rootSame": false,
+   "lanes": [
+    1376,
+    1377
+   ],
+   "blocks": [
+    1299,
+    1298
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "integrated-2",
+  "blocks": 1332,
+  "split": 112,
+  "needleReads": 345,
+  "needleRefused": 0,
+  "faceReads": 2619,
+  "faceRefused": 0,
+  "seedReads": 224,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:bx5r8w6hvn1rb",
+    20.5
+   ],
+   [
+    "block:34xegcjw8tb0c",
+    15.2
+   ],
+   [
+    "block:0wxs2gnpndaff",
+    0.7
+   ],
+   [
+    "block:06pq63jf7cyh0",
+    7.0
+   ],
+   [
+    "block:97x2g04rb62h5",
+    17.5
+   ],
+   [
+    "block:9qs1g3y7w907x",
+    12.7
+   ],
+   [
+    "block:0gqnw64g8ahgf",
+    0.9
+   ],
+   [
+    "block:a4sqwk34q8f0e",
+    13.9
+   ],
+   [
+    "block:66gca8gap3vyh",
+    5.5
+   ],
+   [
+    "block:96t3vazjwa6k2",
+    24.0
+   ],
+   [
+    "block:68414d1xaff8w",
+    19.9
+   ],
+   [
+    "block:1h97qdmm2hve1",
+    12.2
+   ],
+   [
+    "block:e85vxbjwk0901",
+    10.8
+   ]
+  ],
+  "prototype": {
+   "rootSame": true,
+   "lanes": [
+    1399,
+    1399
+   ],
+   "blocks": [
+    1332,
+    1332
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "integrated-20",
+  "blocks": 1314,
+  "split": 128,
+  "needleReads": 294,
+  "needleRefused": 0,
+  "faceReads": 2582,
+  "faceRefused": 0,
+  "seedReads": 256,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:33ewww6b1x2a8",
+    4.6
+   ],
+   [
+    "block:b1aazhyts9prt",
+    2.1
+   ],
+   [
+    "block:d16qv254st3s1",
+    0.6
+   ],
+   [
+    "block:0xamjradttyva",
+    6.7
+   ],
+   [
+    "block:9hj4snqef47k1",
+    37.2
+   ],
+   [
+    "block:d06vj14bz9v6w",
+    28.7
+   ],
+   [
+    "block:cxf40j3r0dwgc",
+    3.3
+   ],
+   [
+    "block:1her0b5c1ybvg",
+    15.3
+   ],
+   [
+    "block:cwrht98gx2gd8",
+    19.5
+   ],
+   [
+    "block:9wy4qp6wh1ee0",
+    23.6
+   ],
+   [
+    "block:2m9xe2s5crdsz",
+    17.9
+   ]
+  ],
+  "prototype": {
+   "rootSame": false,
+   "lanes": [
+    1396,
+    1396
+   ],
+   "blocks": [
+    1314,
+    1314
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "integrated-23",
+  "blocks": 1324,
+  "split": 104,
+  "needleReads": 292,
+  "needleRefused": 0,
+  "faceReads": 2599,
+  "faceRefused": 0,
+  "seedReads": 208,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:2nrgweynmj8wa",
+    1.7
+   ],
+   [
+    "block:89nfdvtbtw071",
+    16.3
+   ],
+   [
+    "block:7zbpnp2spcfnf",
+    563.4
+   ],
+   [
+    "block:c5fhfqzwgmhgq",
+    23.2
+   ],
+   [
+    "block:97y1hyv7sv5ed",
+    12.1
+   ],
+   [
+    "block:b1d1k9stwgwfc",
+    2.1
+   ],
+   [
+    "block:dz1ypy9w5yxt2",
+    5.6
+   ],
+   [
+    "block:5hq0zjvz1n99s",
+    2.9
+   ],
+   [
+    "block:2ebm1m739nt13",
+    5.5
+   ]
+  ],
+  "prototype": {
+   "rootSame": true,
+   "lanes": [
+    1379,
+    1379
+   ],
+   "blocks": [
+    1324,
+    1324
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "integrated-3",
+  "blocks": 1300,
+  "split": 104,
+  "needleReads": 309,
+  "needleRefused": 0,
+  "faceReads": 2552,
+  "faceRefused": 0,
+  "seedReads": 208,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:15g1symh30kg8",
+    4.1
+   ],
+   [
+    "block:bqd9esmr9ds8y",
+    12.5
+   ],
+   [
+    "block:fbsnka6n511zc",
+    1325.6
+   ],
+   [
+    "block:5gbws74skg0w9",
+    0.1
+   ],
+   [
+    "block:4tchk0n0wxsgc",
+    13.9
+   ],
+   [
+    "block:008awxfqmk8r4",
+    12.6
+   ],
+   [
+    "block:2q4e3ccq2k3kc",
+    0.6
+   ],
+   [
+    "block:8gpftd5856z8z",
+    33.0
+   ],
+   [
+    "block:7bb6brftqacpf",
+    20.7
+   ],
+   [
+    "block:4j65bbzbzzdft",
+    1765.4
+   ],
+   [
+    "block:5mep003c62ne6",
+    195.8
+   ]
+  ],
+  "prototype": {
+   "rootSame": false,
+   "lanes": [
+    1356,
+    1356
+   ],
+   "blocks": [
+    1300,
+    1300
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "integrated-38",
+  "blocks": 1310,
+  "split": 122,
+  "needleReads": 354,
+  "needleRefused": 0,
+  "faceReads": 2569,
+  "faceRefused": 0,
+  "seedReads": 244,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 2,
+  "driftSeedless": 0,
+  "twoPartChildren": [
+   {
+    "served": [
+     200.0,
+     958.9
+    ],
+    "exact": [
+     1177.0
+    ]
+   }
+  ],
+  "unsplitExtraParts": [
+   [
+    "block:eqdfftdqfst15",
+    7.5
+   ],
+   [
+    "block:2gqr781bkz0xz",
+    17.8
+   ],
+   [
+    "block:a17n4kj61s1jk",
+    141.8
+   ],
+   [
+    "block:0xamjradttyva",
+    0.6
+   ],
+   [
+    "block:6v8bvpzshmmy7",
+    17.3
+   ],
+   [
+    "block:3v50t6vwchbqr",
+    12.7
+   ],
+   [
+    "block:5nz2hv6tr5rts",
+    3.5
+   ],
+   [
+    "block:ctnm4jag9p0jr",
+    9.3
+   ],
+   [
+    "block:62cqbbwd0xftj",
+    1.6
+   ],
+   [
+    "block:41js6pq5n38vm",
+    5.2
+   ],
+   [
+    "block:fjq34284c5scd",
+    16.8
+   ]
+  ],
+  "prototype": {
+   "rootSame": false,
+   "lanes": [
+    1381,
+    1379
+   ],
+   "blocks": [
+    1310,
+    1308
+   ],
+   "driftBeyond": 0,
+   "driftSeedless": 0,
+   "beyond": 0,
+   "refused": 0
+  }
+ },
+ {
+  "run": "integrated-4",
+  "blocks": 1310,
+  "split": 113,
+  "needleReads": 325,
+  "needleRefused": 0,
+  "faceReads": 2570,
+  "faceRefused": 0,
+  "seedReads": 226,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:a9qmfp1r72w5j",
+    14.2
+   ],
+   [
+    "block:ahbwtm8n09vzh",
+    45.2
+   ],
+   [
+    "block:90sm2qqssefs3",
+    0.9
+   ],
+   [
+    "block:df3d87jvs5xr0",
+    106.3
+   ],
+   [
+    "block:330wphjfkmpqn",
+    2.1
+   ],
+   [
+    "block:9zzrk33jp2z82",
+    5.6
+   ],
+   [
+    "block:05fmnq1mc9eem",
+    19.0
+   ],
+   [
+    "block:b0ep2prjxmpvz",
+    13.5
+   ],
+   [
+    "block:brek4wj2tntma",
+    1666.2
+   ],
+   [
+    "block:2cwf67ksrx06c",
+    6.8
+   ]
+  ]
+ },
+ {
+  "run": "integrated-5",
+  "blocks": 1329,
+  "split": 126,
+  "needleReads": 341,
+  "needleRefused": 0,
+  "faceReads": 2612,
+  "faceRefused": 0,
+  "seedReads": 252,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:44fxypd7gan7m",
+    25.1
+   ],
+   [
+    "block:15g1symh30kg8",
+    6.5
+   ],
+   [
+    "block:3zfw28h5k9rqx",
+    15.4
+   ],
+   [
+    "block:09gnfwx2v0a6e",
+    18.7
+   ],
+   [
+    "block:cxf4qjhykg3w3",
+    0.1
+   ],
+   [
+    "block:3vk18h1kpa7en",
+    22.5
+   ],
+   [
+    "block:efekq5mr72jyq",
+    1.2
+   ],
+   [
+    "block:3ax2qp0xyr3p7",
+    7.2
+   ],
+   [
+    "block:a5jzw1wme6t4p",
+    4.1
+   ],
+   [
+    "block:bc4wy0b29cjdg",
+    12.6
+   ],
+   [
+    "block:byfmx15ertas5",
+    16.0
+   ]
+  ]
+ },
+ {
+  "run": "integrated-6",
+  "blocks": 1318,
+  "split": 127,
+  "needleReads": 302,
+  "needleRefused": 0,
+  "faceReads": 2579,
+  "faceRefused": 0,
+  "seedReads": 254,
+  "seedRefused": 0,
+  "unresolved": 0,
+  "driftBeyond": 0,
+  "driftSeedless": 0,
+  "twoPartChildren": [],
+  "unsplitExtraParts": [
+   [
+    "block:az2kqc5h7dtw3",
+    0.4
+   ],
+   [
+    "block:a78fdz6zf21v3",
+    1.9
+   ],
+   [
+    "block:620m5qdm3987v",
+    17.9
+   ],
+   [
+    "block:1rjdqreh3fj4s",
+    20.4
+   ],
+   [
+    "block:bb17a0tj88hr8",
+    35.3
+   ],
+   [
+    "block:26c8fe9r34jpj",
+    30.2
+   ],
+   [
+    "block:5p5qvykfwpdv5",
+    20.6
+   ],
+   [
+    "block:4wqrtwqmej9ch",
+    12.6
+   ]
+  ]
+ }
+]

@@ -149,14 +149,15 @@
    "session": "session_01FE9mEv4USrqwS5SX4sh7mb",
    "branch": "wip/child-b03s9",
    "created": "2026-12-22T16:18:02Z",
-   "round": "SPEC of M0-b-02 S3 and M0-b-03 S9, then the rounds",
+   "round": "M0-x-04 S4 → M0-b-02 S3 (bound J832), then M0-b-03 S9 on the seat's word (after EY's keep / moot list)",
    "lanes": [
+    "build/M0-x-04-fix-s4",
+    "check/M0-x-04-close-s4",
     "build/M0-b-02-fix-s3",
     "check/M0-b-02-close-s3",
     "build/M0-b-03-fix-s9",
     "check/M0-b-03-close-s9"
-   ],
-   "silent_minutes": 240
+   ]
   },
   {
    "letter": "ET",

@@ -1,0 +1,227 @@
+diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
+index 61b8b35b..9ab15562 100644
+--- a/plat/packages/layout/src/infill/bentCutFabric.ts
++++ b/plat/packages/layout/src/infill/bentCutFabric.ts
+@@ -168,6 +168,7 @@ export interface FabricFaults {
+   readonly faceLost?: boolean;
+   /** The end rows of the n-th candidate (1-based, over the run) that reaches them fail: an 'end-rows' refusal (C-0243 (1)). */
+   readonly endRowsFailAt?: number;
++  readonly childReadFailsAt?: number;
+   /** The planner and the ladder read no portal on any spine, so only the insertion read sees them (C-0329 (2)(e)). */
+   readonly portalsUnread?: boolean;
+   /** A split child's seed is read against a parent part that holds none of its kerb (the child records no seed). */
+@@ -549,6 +550,7 @@ class Run {
+   /** The test-side faults (none in a stage's run) and the candidates that reached their end rows (endRowsFailAt). */
+   readonly faults: FabricFaults;
+   endRowsReached = 0;
++  childReads = 0;
+ 
+   constructor(
+     readonly o: Overlay,
+@@ -740,18 +742,30 @@ function withHoles(rings: readonly (readonly LatticePoint[])[], outer: readonly
+  * records no seed — never a wrong one (N-45 (a)).
+  */
+ export function kerbSeed(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint | null {
+-  const kr = kerb(o, face, spineWidthsOf(widths));
+-  if (!kr.ok) return null;
+-  if (parent === undefined) {
+-    const picked = kerbComponent(kr.value);
+-    return picked === null ? null : seedOf(picked);
+-  }
+-  if (parent.length === 0) return null;
+-  for (const r of outerRings(kr.value)) {
+-    const s = seedOf(withHoles(kr.value, r));
+-    if (s !== null && insidePart(parent, s)) return s;
++  return childSeeds(o, face, widths, parent)[0] ?? null;
++}
++
++/** The seeds of a split child from rings alone: the pole of each component of its kerb at least attractCm thick, inside `parent`, largest first. */
++export function seedsIn(kerbRings: readonly (readonly LatticePoint[])[], parent: readonly (readonly LatticePoint[])[]): LatticePoint[] {
++  const out: LatticePoint[] = [];
++  if (parent.length === 0) return out;
++  for (const r of outerRings(kerbRings)) {
++    const part = withHoles(kerbRings, r);
++    if (localThickness(part).thicknessCm < LATTICE.attractCm) continue;
++    const s = seedOf(part);
++    if (s !== null && insidePart(part, s) && insidePart(parent, s)) out.push(s);
+   }
+-  return null;
++  return out;
++}
++
++/** One child's kerb read, and its seeds inside `parent`. */
++export function childSeeds(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint[] {
++  const kr = kerb(o, face, spineWidthsOf(widths));
++  if (!kr.ok) return [];
++  if (parent !== undefined) return seedsIn(kr.value, parent);
++  const picked = kerbComponent(kr.value);
++  const s = picked === null ? null : seedOf(picked);
++  return s === null ? [] : [s];
+ }
+ 
+ /**
+@@ -936,7 +950,13 @@ function tryCandidate(run: Run, fv: FaceView, cand: Candidate, cell: number, fac
+     for (const c of children) {
+       if (!needleSuspect(canonicalRings(faceRings(run.p, 1, c)), cand.chain, width / 2 + run.widestHalfCm + 2 * LATTICE.attractCm)) continue;
+       const kc = kerb(run.o, c, spineWidthsOf(run.ctx.widths));
+-      if (!kc.ok || needleTips(kc.value, cand.chain, width / 2 + 2 * LATTICE.attractCm, run.floor.minAngleCdeg, run.needleArmCm).length === 0) continue;
++      run.childReads += 1;
++      if (!kc.ok || run.faults.childReadFailsAt === run.childReads) {
++        failed = true;
++        failWhy = 'child-kerb';
++        break;
++      }
++      if (needleTips(kc.value, cand.chain, width / 2 + 2 * LATTICE.attractCm, run.floor.minAngleCdeg, run.needleArmCm).length === 0) continue;
+       failed = true;
+       failWhy = 'needle';
+       break;
+@@ -1242,8 +1262,7 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+         // as the stop kerb reads it. A child with no such component records none — never a wrong seed (N-45 (a)).
+         seeds.length = 0;
+         for (const c of t.children) {
+-          const s = kerbSeed(run.o, c, run.ctx.widths, run.faults.noParentPart === true ? FAR_PART : kerbRings);
+-          if (s !== null) seeds.push(s);
++          seeds.push(...childSeeds(run.o, c, run.ctx.widths, run.faults.noParentPart === true ? FAR_PART : kerbRings));
+         }
+       }
+     }
+@@ -1669,6 +1688,12 @@ export function districtBatch(p: Plat, district: District, seams: readonly Seam[
+   return { spec, fn };
+ }
+ 
++/** The pipeline's batch door as S8 calls it (pipeline/registry.ts `PipelineContext.batch`, `BatchSpec`). */
++type DistrictDoor = (
++  spec: { key: PlatKey; level: 1; counter: string; counts: Readonly<Record<string, number>>; onFail: KernelTx['onFail']; batch: KernelTx['batch']; workLimit: number },
++  fn: (o: Overlay) => KernelResult<PartitionResult>,
++) => ReturnType<Kernel['tx']>;
++
+ /** A count map as a record in code order (one order for every insertion order). */
+ function sortedCounts(m: ReadonlyMap<string, number>): Readonly<Record<string, number>> {
+   const out: Record<string, number> = {};
+@@ -1685,7 +1710,10 @@ function partition(district: District, seam: readonly Seam[], ctx: DistrictConte
+   const b = districtBatch(k.plat(ctx.key), district, seam, ctx);
+   // The shared width map as it stood (notes N-19): a refused batch leaves the arena as it was, and the map with it.
+   const widthsBefore = [...ctx.widths];
+-  const r = k.tx(b.spec, b.fn);
++  const door = (sc as { readonly batch?: unknown } | undefined)?.batch;
++  const r = typeof door === 'function'
++    ? (door as DistrictDoor)({ key: b.spec.key as PlatKey, level: 1, counter: 'cut.kernelCalls', counts: {}, onFail: b.spec.onFail, batch: b.spec.batch, workLimit: b.spec.workLimit }, b.fn)
++    : k.tx(b.spec, b.fn);
+   if (!r.ok) {
+     ctx.widths.clear();
+     for (const [id, w] of widthsBefore) ctx.widths.set(id, w);
+diff --git a/plat/packages/layout/src/infill/ladder.ts b/plat/packages/layout/src/infill/ladder.ts
+index 0b764d2b..6ad8506c 100644
+--- a/plat/packages/layout/src/infill/ladder.ts
++++ b/plat/packages/layout/src/infill/ladder.ts
+@@ -24,7 +24,7 @@
+ // end is the slit of connectHole), cross no boundary, pass no boundary vertex within attractCm of its interior, and give
+ // two children whose outer rings' OBB minor extent and every new corner meet the class floor (`BlockFloor`).
+ import { dmath, LATTICE, obb, orient2d, ratio, snap, type LatticePoint } from '@plat/kernel';
+-import { arrivalDot2, arrivesSquare, RAD_PER_CDEG, TOUCH_CM, type CutCells, type EndPlan, type KerbFace, type StartPlan, type FarPlan, type XY } from './planner.js';
++import { arrivalDot2, arrivesSquare, portalReach, RAD_PER_CDEG, TOUCH_CM, type CutCells, type EndPlan, type KerbFace, type StartPlan, type FarPlan, type XY } from './planner.js';
+ import {
+   along,
+   cross,
+@@ -139,14 +139,14 @@ function slideEnd(face: KerbFace, rings: readonly (readonly LatticePoint[])[], e
+   const line = sp.points;
+   const total = lineLength(line);
+   const sE = lengthAt(line, end.point);
+-  const gaps = (sp.portals ?? []).map((p) => ({ s: lengthAt(line, p.at), gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)) }));
+-  const inGap = (s: number): boolean => gaps.some((g) => Math.abs(s - g.s) < g.gap);
++  const gaps = (sp.portals ?? []).map((p) => ({ s: lengthAt(line, p.at), gap: portalReach(cells, p, newLaneCm) }));
++  const inGap = (s: number, own = -1): boolean => gaps.some((g, i) => i !== own && Math.abs(s - g.s) < g.gap);
+   if (!inGap(sE)) return end;
+   const bound = arrivalDot2(cells);
+   const options: { s: number; slid: number }[] = [];
+-  for (const g of gaps) {
++  for (const [gi, g] of gaps.entries()) {
+     if (!(Math.abs(sE - g.s) < g.gap)) continue;
+-    for (const s of [g.s - g.gap, g.s + g.gap]) if (s >= 0 && s <= total && !inGap(s)) options.push({ s, slid: Math.abs(s - sE) });
++    for (const s of [g.s - g.gap, g.s + g.gap]) if (s >= 0 && s <= total && !inGap(s, gi)) options.push({ s, slid: Math.abs(s - sE) });
+   }
+   options.sort((a, b) => a.slid - b.slid || a.s - b.s);
+   for (const o of options) {
+@@ -477,7 +477,7 @@ export function tipInPortalGap(face: KerbFace, tip: XY, cells: CutCells, newLane
+     const sTip = a.x === tip.x && a.y === tip.y ? 0 : b.x === tip.x && b.y === tip.y ? lineLength(line) : null;
+     if (sTip === null) continue;
+     for (const p of sp.portals ?? []) {
+-      const gap = Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm));
++      const gap = portalReach(cells, p, newLaneCm);
+       if (Math.abs(lengthAt(line, p.at) - sTip) < gap) return true;
+     }
+   }
+diff --git a/plat/packages/layout/src/infill/planner.ts b/plat/packages/layout/src/infill/planner.ts
+index 825a93f8..0c7f8e8b 100644
+--- a/plat/packages/layout/src/infill/planner.ts
++++ b/plat/packages/layout/src/infill/planner.ts
+@@ -86,6 +86,14 @@ export interface KerbPortal {
+   readonly at: XY;
+   /** The width of the lane already ending there (cm). */
+   readonly laneWidthCm: number;
++  /** Portal of another chain through the spine's end vertex: how far past `at` it stands along that chain (cm). */
++  readonly pastCm?: number;
++}
++
++/** What a portal reserves from its vertex on the spine: the gap, less how far past the vertex it stands; never less than the landing's attraction. */
++export function portalReach(cells: Pick<CutCells, 'portalGapMinCm' | 'portalGapLaneFactor'>, p: KerbPortal, newLaneCm: number): number {
++  const gap = Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm));
++  return p.pastCm === undefined ? gap : Math.max(gap - p.pastCm, 2 * LATTICE.unitCm + LATTICE.attractCm);
+ }
+ 
+ /** A spine bounding the face: the way whose buffered corridor the kerb stops at (§3.7). */
+@@ -862,7 +870,7 @@ function slideEnd(face: KerbFace, sides: FaceSides, end: EndPlan, from: XY, cell
+   const sE = lengthAt(line, end.point);
+   const gaps = (sp.portals ?? []).map((p) => ({
+     s: lengthAt(line, p.at),
+-    gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)),
++    gap: portalReach(cells, p, newLaneCm),
+   }));
+   // Inside a gap other than `own`: a gap's edge is never inside its own gap, although (g.s ± gap) − g.s can round a
+   // hair under gap, so a candidate edge is tested against the other portals' gaps only (C-0406 (3)).
+diff --git a/plat/packages/layout/src/infill/portals.ts b/plat/packages/layout/src/infill/portals.ts
+index 8e2725a4..136ed807 100644
+--- a/plat/packages/layout/src/infill/portals.ts
++++ b/plat/packages/layout/src/infill/portals.ts
+@@ -158,8 +158,9 @@ export function spinePortals(
+       const { line } = chainLine(p, key, other);
+       const sv = lengthAt(line, q);
+       for (const kp of kerbPortals(p, key, seam, other, extra)) {
+-        if (!(Math.abs(lengthAt(line, kp.at) - sv) < reachCm(kp.laneWidthCm))) continue;
+-        portals.push({ at: q, laneWidthCm: kp.laneWidthCm });
++        const past = Math.abs(lengthAt(line, kp.at) - sv);
++        if (!(past < reachCm(kp.laneWidthCm))) continue;
++        portals.push({ at: q, laneWidthCm: kp.laneWidthCm, pastCm: past });
+         across += 1;
+       }
+     }
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index b1bc2c3f..9f0418ec 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -258,6 +258,16 @@ function watched(kernel: Kernel, cursor: Cursor, onBatch: ((b: BaseBatch) => voi
+   return Object.freeze({ ...kernel, tx }) as Kernel;
+ }
+ 
++function watchedDoor(ctx: PipelineContext, cursor: Cursor, onBatch: ((b: BaseBatch) => void) | undefined): PipelineContext {
++  if (onBatch === undefined) return ctx;
++  const batch: PipelineContext['batch'] = (spec, fn) => {
++    const r = ctx.batch(spec, fn);
++    onBatch({ stage: cursor.stage, sub: cursor.sub, k: cursor.k, form: fn === undefined ? 'declared' : 'callback', level: spec.level, txStage: cursor.stage, committed: r.ok && r.value.record !== null });
++    return r;
++  };
++  return { ...ctx, batch };
++}
++
+ // ---- the stages' records --------------------------------------------------------------------------------------------------
+ 
+ /** S1's record (data key `s1`): the L0 batch's output and the river stage's report (null for a strategy that gives none). */
+@@ -905,7 +915,7 @@ function stageS8(opts: BaseOptions): PipelineStage<S8In | null, Record<string, u
+       const bare = districtWithoutValue(input.s6.districts, input.fields);
+       if (bare !== null) return err('E_INVARIANT', `S8: the district ${bare.district} owns no face of pass 1's ${bare.field} field — no value to cut it by (C-0264 (6), C-0443 (3))`);
+       const k = watched(ctx.kernel, { stage: 'S8', sub: 'S8', k: 0 }, opts.onBatch);
+-      const r = item.run(item.inputsOf(baseS8Input(input, k, ctx), { kind: 'all' }), ctx as never);
++      const r = item.run(item.inputsOf(baseS8Input(input, k, ctx), { kind: 'all' }), watchedDoor(ctx, { stage: 'S8', sub: 'S8', k: 0 }, opts.onBatch) as never);
+       if (!r.ok) return refused(r);
+       return ok(r.value as Record<string, unknown>, r.warnings);
+     },

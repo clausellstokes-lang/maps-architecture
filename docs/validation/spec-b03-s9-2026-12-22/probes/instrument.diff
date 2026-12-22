@@ -1,0 +1,68 @@
+diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
+index 61b8b35b..b03ac8c3 100644
+--- a/plat/packages/layout/src/infill/bentCutFabric.ts
++++ b/plat/packages/layout/src/infill/bentCutFabric.ts
+@@ -309,6 +309,7 @@ export interface PartitionResult {
+ // ---------------------------------------------------------------------------------------------------------------------
+ 
+ const S8 = STAGES.S8;
++const ES = (): any => (globalThis as any).__es;
+ const S6 = STAGES.S6;
+ 
+ /** The faces' class the floor names (§4.7's class-floor row, read by the kernel's expect when its env injects floors). */
+@@ -665,6 +666,7 @@ class Run {
+   kerbFace(face: FaceId): { kf: KerbFace; rings1: LatticePoint[][]; spineIds: Id[]; empty: boolean } | { error: string } {
+     const rings1 = canonicalRings(faceRings(this.p, 1, face));
+     const kr = kerb(this.o, face, spineWidthsOf(this.ctx.widths));
++    ES()?.face?.(this, face, kr);
+     if (!kr.ok) return { error: `${kr.code} ${kr.detail}` };
+     const picked = kerbComponent(kr.value);
+     if (picked === null || rings1.length === 0) return { kf: { rings: [], spines: [] }, rings1, spineIds: [], empty: true };
+@@ -682,6 +684,7 @@ class Run {
+         // The gap reads every portal on the spine, whichever seam records it (C-0298), and the portals of every seam
+         // chain through the run's end vertices, at the vertex (N-57 (1)(a), C-0329).
+         const sp = spinePortals(this.p, this.ctx.key, this.seams, wayId, run, this.portalAt, reach);
++        ES()?.portals?.(this, face, wayId, run, sp);
+         spineIds.push(wayId);
+         spines.push({
+           points: run,
+@@ -741,6 +744,7 @@ function withHoles(rings: readonly (readonly LatticePoint[])[], outer: readonly
+  */
+ export function kerbSeed(o: Overlay, face: FaceId, widths: ReadonlyMap<Id, number>, parent?: readonly (readonly LatticePoint[])[]): LatticePoint | null {
+   const kr = kerb(o, face, spineWidthsOf(widths));
++  ES()?.seed?.(o, face, kr, widths, parent);
+   if (!kr.ok) return null;
+   if (parent === undefined) {
+     const picked = kerbComponent(kr.value);
+@@ -936,6 +940,7 @@ function tryCandidate(run: Run, fv: FaceView, cand: Candidate, cell: number, fac
+     for (const c of children) {
+       if (!needleSuspect(canonicalRings(faceRings(run.p, 1, c)), cand.chain, width / 2 + run.widestHalfCm + 2 * LATTICE.attractCm)) continue;
+       const kc = kerb(run.o, c, spineWidthsOf(run.ctx.widths));
++      ES()?.needle?.(run, c, kc, cand, width);
+       if (!kc.ok || needleTips(kc.value, cand.chain, width / 2 + 2 * LATTICE.attractCm, run.floor.minAngleCdeg, run.needleArmCm).length === 0) continue;
+       failed = true;
+       failWhy = 'needle';
+@@ -1264,6 +1269,7 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+     content: 'ordinary',
+     lifecycle: generatedLifecycle(run.ctx.epoch),
+   });
++  ES()?.block?.({ block: m.id, district: run.district.id, face: run.faceAddress(item.hash), drawn: d.interior, interior, depthClass: d.depthClass, u: d.uniforms, shares: run.interior.shares, prosperity: run.ctx.prosperity, how, thick: d.thicknessCm, plotDepth: run.plotDepthCm, holes: kerbRings.length - 1, area, seeds: seeds.length });
+   run.blockFaces.push({ block: m.id, seeds, kerb: kerbRings[0] ?? [], how, stop });
+   if (item.depth > run.work.recursionDepth) run.work.recursionDepth = item.depth;
+ }
+@@ -1447,6 +1453,7 @@ function ladderOn(run: Run, item: Pending): Pending[] {
+   // Step 1 and rung (a).
+   const streams = planStreams(run, item.hash);
+   const p0 = planCut(kf, run.planBase, streams);
++  ES()?.plan?.(faceAddr, 0, kf, p0);
+   if (!p0.ok && p0.partial === undefined) {
+     run.rungs.push({ face: faceAddr, rung: 'unresolved', attempt: 0, outcome: 'block', why: p0.code });
+     makeBlock(run, fv, item, 'unresolved', null);
+@@ -1476,6 +1483,7 @@ function ladderOn(run: Run, item: Pending): Pending[] {
+     let plan: CutPlan | null = plan0;
+     if (attempt > 0) {
+       const pk = planCut(kf, { ...run.planBase, attempt, stop: plan0.stop }, streams);
++      ES()?.plan?.(faceAddr, attempt, kf, pk);
+       plan = pk.ok ? pk.value : ((pk.partial as CutPlan | undefined) ?? null);
+     }
+     const tDraw = plan?.draws.find((x) => x.concern === 'cut.t');
