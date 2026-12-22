@@ -1,0 +1,14 @@
+{
+ "id": "M0-c-05",
+ "tag": "s7",
+ "rows": "on Q129 (the cost of S5d) after the measured trial of J831.",
+ "scan": "packages/layout/test",
+ "this": "WHAT THIS ROUND IS: one reading of growth/capacity.ts. NO-SHIFT. The item's round S6 has landed, so it waits for nothing. THE PROOF OF NO SHIFT that the closing check repeats: the stage roots, records and report of 38 towns (fusion 3 and integrated 4 at CITY; fusion 1 - 8, integrated 1 - 8, relief-60 1 - 10 and relief-3000 1 - 10 at the test size) equal before and after. THE PROTOTYPE of every line here is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch (child FA; the managing seat's own measurement, on the tree wip/seed-router @ 00a132cf); you may open it, and its figures are re-measured on YOUR base before they are quoted. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047): each line names the count that falls. ",
+ "lines": [
+  {
+   "line": "LINE 1 — S5d finds the face of 11 400 lattice cells by 11 400 point locations.",
+   "evidence": "growth/capacity.ts `capacityCheck`; `pointLocate` is 93 % of S5d (539 ms at CITY, 1 464 on relief-60 seed 1). With the change: 42 – 49 ms on three CITY towns, 214 on relief-60 seed 1.",
+   "required_change": "ONE LIST OF THE L1 FACES' EDGES IN ROWS OF HEIGHT (`faceLocator` in the patch's growth/cells.ts; the form is child EY's `locator`): the rings are walked once, a cell reads its own row and takes the nearest edge to its left, exact by `orient2d`; on an edge or a vertex it answers none and today's three neighbours are asked. WHERE TWO EDGES LEAVE ONE LOWER END the one further to the right is taken. PIN: the face of every cell equals `pointLocate`'s on the CITY fixture, on a face with a hole, on cells on a vertex, on a horizontal edge, level with an edge's upper end and just above two edges leaving one vertex; S5d makes no point location. MUTANTS: the edge's upper end counted; the tie at a common lower end turned; a hole's edges left out."
+  }
+ ]
+}

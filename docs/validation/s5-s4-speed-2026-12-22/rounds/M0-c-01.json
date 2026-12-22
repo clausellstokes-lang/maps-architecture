@@ -1,0 +1,24 @@
+{
+ "id": "M0-c-01",
+ "tag": "s7",
+ "rows": "on Q129 and Q130 (the cost of S5 and S4) after the measured trial of J831.",
+ "scan": "packages/layout/test",
+ "this": "WHAT THIS ROUND IS: siting's plane helpers and level set read less for the same answer. NO-SHIFT. THE PROTOTYPE of every line here is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch (child FA; the managing seat's own measurement, on the tree wip/seed-router @ 00a132cf); you may open it, and its figures are re-measured on YOUR base before they are quoted. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047): each line names the count that falls. ",
+ "lines": [
+  {
+   "line": "LINE 1 — `insideRing` takes an exact orientation for every side of a ring, `segmentsMeet` four for every pair, however far apart.",
+   "evidence": "siting/geom.ts. S5b on a flat CITY takes 21 million orientations.",
+   "required_change": "A side wholly above or below the point is passed over; two segments whose boxes lie apart do not meet. PIN: the truth table on all pairs of a 5 × 5 lattice (touching ends, collinear overlap, a point on a side, on a horizontal side, level with a vertex) against the present functions as oracles. MUTANTS: `>=` for `>` in either early out."
+  },
+  {
+   "line": "LINE 2 — a stage's level set is selected, marched and guarded again for every pin added to its outline.",
+   "evidence": "siting/levelset.ts `levelSet`; growth/boundary.ts `withPins`. S5b takes the same selection up to four times a stage: 183 ms before, 83 after.",
+   "required_change": "The selection, the marched rings and the guards of a field are kept (a WeakMap by field; the threshold and the clear rings compared) and read again for another pin set. `selected` is handed out as before: a test shows that no caller writes it (a frozen copy in the debug build). PIN: `withPins` over one boundary marches once; the level sets equal. MUTANT: the clear rings left out of the comparison."
+  },
+  {
+   "line": "LINE 3 — `stageThreshold` sorts 46 000 node numbers by a comparator to read one cost.",
+   "evidence": "siting/field.ts.",
+   "required_change": "The costs alone are sorted, as numbers. PIN: equal thresholds on ties and on a capped stage."
+  }
+ ]
+}

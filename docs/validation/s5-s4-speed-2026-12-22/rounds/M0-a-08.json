@@ -1,0 +1,19 @@
+{
+ "id": "M0-a-08",
+ "tag": "s7",
+ "rows": "on Q129 (the cost of S5's walls) after the measured trial of J831.",
+ "scan": "packages/kernel/test",
+ "this": "WHAT THIS ROUND IS: line 1 makes the overlay faster with the same output (NO-SHIFT); line 2 ADDS an operation beside it and changes none that stands. ITS PLACE: after the item's round S6 and the two rounds of M0-a-03 and M0-a-05 named in line 1. THE PROTOTYPE of every line here is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch (child FA; the managing seat's own measurement, on the tree wip/seed-router @ 00a132cf); you may open it, and its figures are re-measured on YOUR base before they are quoted. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047): each line names the count that falls. ",
+ "lines": [
+  {
+   "line": "LINE 1 — the overlay's faces are kept up to date through thousands of insertions and read once.",
+   "evidence": "arr/winding.ts `buildOverlay`, `windingLabels`. With M0-a-03's scratch grid and M0-a-05's line 3 the walls of fusion 3 (CITY) spend 306 ms in overlays instead of 1 245.",
+   "required_change": "`buildOverlay` puts the scratch grid on its arena; `windingLabels` reads the face left of each half-edge from the finished rotations: every counter-clockwise cycle a face, every other cycle a hole of the face across the nearest edge to the left of its leftmost vertex (exact, a tie decided in BigInt), or the outside. PIN: rings, warnings, `consistent` and refusals equal the present function's on the item's whole register and its fuzz families (the present labels kept in the test as the oracle); nested holes three deep; two components with one leftmost x; a hole whose left neighbour is another hole. MUTANTS: the nearest edge by its lower end's x; the hole given to the edge's far side."
+  },
+  {
+   "line": "LINE 2 — every buffer goes through a tree of arrangements, also where its rings are only the INPUT of a later insertion (the wall's setback lines, a way's corridor, the trace's repair), which applies the insertion rules again.",
+   "evidence": "arr/buffer.ts `unionParts`. The same parts cut in one exact pass: 23 ms for a town's walls against about 300 in the faster overlay and 1 245 today; relief-60 seed 2: S5a 28 s today, 0.84 s with the exact cut (2.6 s with line 1 alone). arr/kerbExact.ts's `exactRegion` states the definition; the patch's arr/plain.ts is it on flat arrays (child EY's region2.ts, its two all-pairs scans put on a grid), equal to EY's on 2 000 random regions.",
+   "required_change": "TWO NEW EXPORTS, `exactBuffer(chains, halfWidthCm, joins, ends)` and `exactUnionLess(keep, less)` (the names are the session's to settle: J263 Q1 is lifted for these two alone): the parts of `bufferParts` in one exact arrangement, each crossing rounded once, no attraction. `buffer`, `booleans`, `offsetFace` and `insetRing` are unchanged. PIN: equal to kerbExact's `exactRegion` on the item's families; every ring simple; every vertex an input vertex or the rounded crossing of two input segments; the area within the rounding bound of the overlay's region where no attraction fired. MUTANTS: the hot-pixel step left out; a crossing rounded toward zero; the pair skipped at a band's edge."
+  }
+ ]
+}
