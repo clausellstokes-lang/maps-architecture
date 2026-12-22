@@ -238,3 +238,56 @@ R11 equivalent. This closes N-15. The note below does not fail the item.
 | id | observation | suggested handling | milestone |
 |---|---|---|---|
 | N-16 | **`applyFallback` itself still reads its switch as truthy.** The function is exported (`bench/src/tiers/index.ts`'s barrel) and does `if (on && …)` and records `applied: on` raw, so a direct caller passing `1 as unknown as boolean` gets the cut and `applied: 1`. Through `runTier` this is unreachable since S4 (it hands over the boolean `fb`), and `runTier` is its only caller in the tree (grep). A deliberate-writer escape on a second door, not Q201's. | At the hardening pass: normalise inside `applyFallback` (`const fb = on === true`) so the record is a boolean for every caller, pinned by a direct call with `1` and `'yes'`; no export change. | M4 |
+
+## Hardening round S5 (lane `build/M0-f-02a-fix-s5`, 2026-12-22; J237 (2), J238, J567, J264, J290 / N-58, J263 Q1 / Q6, J443: leg 3 of the merged round M0-a-04 S8 → M0-d-08 S3 → M0-f-02a S5; the session's record J823, pass B)
+
+One row: **Q214 (b)** (`docs/M0-FIX-QUEUE.md`), this file's 'Closing check S4' **N-16**. Choices row C-0522. Two files
+changed, inside the owns: `bench/src/tiers/runner.ts`, `bench/test/tiers/runner.test.ts`. Round S4's reading in
+`runTier` (Q201) and round S3's refusal off `tier:pr` are not touched.
+
+| row | outcome | what changed | pin and its mutants |
+|---|---|---|---|
+| N-16 (Q214 (b)) | **FIXED and PINNED** | `applyFallback` reads its switch once, `const fb: boolean = on === true;`, first in the function; `fb` is the cut's condition and the record's `applied`. Its doc comment says that only the boolean `true` is on. Signature, exports and message texts unchanged. | `runner.test.ts` 'the fallback switch …' › `N-16: applyFallback called directly with a truthy non-boolean (1, "yes") is off: every size as declared, applied the boolean false`: sizes [10 000, 50, 10, 10, null] and the record exactly `{ applied: false, changed: [] }` for `1` and for `'yes'`. |
+
+Mutants, in the lane mirror, one at a time, each over `bench/test/tiers` (base 5 files 76 / 76) and then on the pin
+alone (`-t N-16`). They ran without `--bail`, so each count is of the whole folder:
+
+| id | mutant | folder | pin alone |
+|---|---|---|---|
+| MA1 | the old reading, `fb = on` | 1 failed, 75 passed: the pin | red |
+| MA2 | the raw value in the cut alone | 1 failed, 75 passed: the pin | red |
+| MA3 | the raw value in the record alone | 1 failed, 75 passed: the pin | red |
+| MA4 | `fb = Boolean(on)` | 1 failed, 75 passed: the pin | red |
+| MA5 | loose equality, `on == true` (`1` on, `'yes'` off) | 1 failed, 75 passed: the pin | red |
+| MA6 | `on === true` or `'yes'` | 1 failed, 75 passed: the pin | red |
+| MA7 (control) | `fb = false`, never on | 8 failed, 68 passed: the older tests of the switch | green, as it must be: the pin holds OFF, the older tests hold ON |
+
+MA5 and MA6 show that both values of the pin are needed: each is red through one of them only.
+
+**DECLARED SHIFT**, only for a value forced past the type. `1` and `'yes'`: cut, with `applied: 1` / `"yes"` → not cut,
+`applied: false`. `undefined`: never cut, `applied: undefined` → `false`. `true` and `false` unchanged. No caller in the
+tree passes anything else (grep: `runTier` hands over a boolean; the tests pass `true` or `false`), so no report, size,
+summary or digest moves.
+
+**Refusal census (J264, N-58)**, a probe in the mirror (deleted) over the three real manifests × {absent, `false`,
+`true`, `1`, `'yes'`}, a no-op executor and a probe answering true; "before" is MA1:
+
+* through `runTier`: 13 ran / 2 refused → 13 ran / 2 refused, every line identical. The two are S3's: `true` on nightly
+  and on milestone, UNLAWFUL input, verdict REFUSE, the alternative named in the message ("run it without the fallback").
+* through `applyFallback` directly: 15 ran / 0 refused → 15 ran / 0 refused; nine lines moved, the shift above on each of
+  the three manifests' job lists.
+* lawful-input refusals 0 → 0.
+
+`applyFallback` takes a job list and not a tier, so a direct call with `true` on the nightly's or the milestone's jobs
+still cuts them (3 sizes each), before and after. The rule that the switch is the PR tier's is `runTier`'s (C-0504); no
+caller in src/ reaches the function another way. Stated for the reader; not this row's and not changed.
+
+Gates, after the last edit (`tools/test_budget.py` printed 3 before each run): install --frozen-lockfile 0; lint 0 (eslint
+1 324 files, 0 errors, probe-red ok, 9 whole-tree checks); build 0; NEAR `bench/test/tiers` and
+`tools/scaffold/workspace.test.mjs`, 6 files 115 / 115 (the item's folder 76 / 76; S4 had 75, +1); RELATED@1000 over
+`bench/src/tiers/runner.ts` under PLAT_FUZZ_SEED=20261222, 15 files in two chunks, 194 / 194 + 45 / 45 = 239 / 239
+(`tier-jobs` 4 files, `tiers` 5, `timing-phase` 6); the scan tests of `bench/test/tiers` at PLAT_FUZZ_RUNS=1000 (`exec`,
+`manifest`, `runner`), 3 files 50 / 50. Totals from the JSON reports; every exit code 0; no declared red reached. Logs, exit
+codes and the mutant script: `/home/user/maps-scratch/waves/build-M0-f-02a-fix-s5/`. The lane mirror
+`/home/user/maps-scratch/waves/selfcheck-build-M0-f-02a-fix-s5` was a real copy (no link into the project; `@plat`
+dependencies resolved inside it) and is deleted.
