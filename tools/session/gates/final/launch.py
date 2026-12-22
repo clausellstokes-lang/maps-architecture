@@ -25,7 +25,7 @@ def runs_of(step, o):
                 ('Rx', 'cmd', {'jobs': ','.join(kinds.BEFORE_FREEZE)})]
     if step == '3':
         out = [('R3', 'edge', {}), ('R9', 'determinism', {'seeds': '1-100', 'pairs': '20', 'checks': '2'}),
-               ('Rx', 'cmd', {'jobs': ','.join(j for j in kinds.BEFORE_FREEZE if j not in ('fuzz-bar-whole', 'bentcut'))})]
+               ('Rx', 'cmd', {'jobs': ','.join(j for j in kinds.BEFORE_FREEZE if j not in ('fuzz-bar-whole', 'constructive-set', 'bentcut', 'bentcut-nightly', 'bentcut-fcut'))})]
         for p in o['rerun']:
             r = lib.read_json(p)
             if r['newTree']['commit'] != o['commit']:

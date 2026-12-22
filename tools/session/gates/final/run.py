@@ -111,11 +111,14 @@ class Run:
             die(f'the worktree is not the commit: {lib.some(d)}', self.sum)
 
     def calibrate(self):
-        """The container's calibrate score, taken while no job runs (D2: the receipts carry it before and after)."""
+        """The container's calibrate score with no job running (D2): the median of five runs of the bench's own calibrate, one of which
+        alone moves by a tenth on a shared machine. {score, scores, version, host, at}, or None."""
         with tempfile.TemporaryDirectory() as t:
-            r = subprocess.run(['corepack', 'pnpm', 'bench:calibrate'], cwd=self.plat, env=lib.clean_env({'PLAT_BENCH_OUT': t}), capture_output=True, text=True)
+            r = subprocess.run(['corepack', 'pnpm', 'bench:calibrate', '--', '--runs', '5'], cwd=self.plat, env=lib.clean_env({'PLAT_BENCH_OUT': t}), capture_output=True, text=True)
             try:
-                return round(lib.read_json(os.path.join(t, 'calibrate.json'))['runs'][0]['score'], 2)
+                runs = lib.read_json(os.path.join(t, 'calibrate.json'))['runs']
+                scores = [x['score'] for x in runs]
+                return {'score': round(sorted(scores)[len(scores) // 2], 4), 'scores': [round(x, 2) for x in scores], 'version': runs[0]['version'], 'host': runs[0]['host'], 'at': runs[0]['at']}
             except (OSError, KeyError, ValueError, IndexError):
                 self.say(f'calibrate gave no score (exit {r.returncode})')
                 return None
@@ -215,7 +218,7 @@ class Run:
         lib.write_json(self.meta_path, self.meta)
         todo = missing()
         self.say(f"run {self.name}: {self.kind} {json.dumps(self.args, sort_keys=True)} part {self.part or 'whole'}, tree {self.tree['commit'][:8]} (plat {self.tree['plat'][:8]}), "
-                 f"{len(jobs)} jobs, {len(todo)} to run on {self.workers} workers, about {sum(j['cost'] for j in todo) / self.workers / 3600:.2f} h; {launch['at']}, calibrate {launch['calibrateBefore']} ms")
+                 f"{len(jobs)} jobs, {len(todo)} to run on {self.workers} workers, about {sum(j['cost'] for j in todo) / self.workers / 3600:.2f} h; {launch['at']}, calibrate {lib.score(launch['calibrateBefore'])} ms")
         why = {}
         for attempt in (1, 2):   # a job that left no piece is run once more, after the others
             queue = sorted(missing(), key=lambda j: -j['cost'])
@@ -249,7 +252,7 @@ class Run:
         left = missing()
         got = [lib.read_json(os.path.join(self.pieces, j['id'], 'piece.json')) for j in jobs if j not in left]
         self.say(f"{len(got)} of {len(jobs)} pieces, {sum(e['cpuS'] for e in got) / 3600:.2f} core h, largest process {max([e['maxRssMb'] for e in got] or [0])} MB, longest {max([e['wallS'] for e in got] or [0]):.0f} s; "
-                 f"exits not 0: {lib.some([e['id'] for e in got if e['exit'] != 0]) or 'none'}; calibrate {launch['calibrateBefore']} -> {launch['calibrateAfter']} ms; {launch['ended']}")
+                 f"exits not 0: {lib.some([e['id'] for e in got if e['exit'] != 0]) or 'none'}; calibrate {lib.score(launch['calibrateBefore'])} -> {lib.score(launch['calibrateAfter'])} ms; {launch['ended']}")
         verdict = 'COMPLETE' if not left else f"INCOMPLETE: {len(left)} of {len(jobs)} jobs left no piece: " + lib.some([f"{j['id']} ({why.get(j['id'], 'not run')})" for j in left])
         self.say(verdict)
         if not self.push():

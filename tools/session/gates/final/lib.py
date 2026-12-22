@@ -164,3 +164,8 @@ def load_pieces(folders):
                 problems.append(f"piece {e['id']} ({d}): files its envelope does not name: {some(extra)}")
             pieces.append((e, d))
     return pieces, problems
+
+
+def score(c):
+    """A calibrate record's score (an early run kept the number alone), or None."""
+    return c.get('score') if isinstance(c, dict) else c

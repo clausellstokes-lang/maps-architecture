@@ -480,7 +480,7 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
         for n, d in runs:
             m = os.path.join(d, 'meta.json')
             if os.path.isfile(m):
-                cal += [f"{n} {x['calibrateBefore']} -> {x['calibrateAfter']}" for x in lib.read_json(m)['launches']]
+                cal += [f"{n} {lib.score(x['calibrateBefore'])} -> {lib.score(x['calibrateAfter'])}" for x in lib.read_json(m)['launches']]
         wide = ' '.join([kind] + [f'{k}={v}' for k, v in sorted(args.items())])
         section = [f"## {RUN[kind]} {kind}, tree {tree['commit'][:8]}, {time.strftime('%Y-%m-%d', time.gmtime())}: {'GREEN' if code == 0 else 'RED'}", '',
                    f"- Command: `run.py <name> {tree['commit'][:8]} 3 {wide} part=i/{len(runs)}`, folded by `fold.py {wide}`; {len(good)} pieces, each there once, from {lib.some([n for n, _ in runs], 40)}.",

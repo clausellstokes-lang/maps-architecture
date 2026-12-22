@@ -43,6 +43,10 @@ COMMANDS = {
     'skeleton': {'run': 'R6', 'argv': BENCH('skeleton', '--use', 'both'), 'writes': 'docs/build/summaries/M0-a-12.json', 'ok': [0, 1], 'cost': 120},
     'ladder-coverage': {'run': 'R7', 'argv': BENCH('ladder-coverage'), 'writes': 'docs/build/summaries/M0-x-05.json', 'ok': [0, 1], 'cost': 900},
     'ladder-again': {'run': 'R7', 'argv': BENCH('ladder-coverage'), 'writes': 'docs/build/summaries/M0-x-05.json', 'ok': [0, 1], 'cost': 900},   # the fold holds the two files byte for byte
+    # the manifest's own units, for the receipts of the two long tiers (D2): the whole runs above do more than the tier's jobs
+    'constructive-set': {'run': 'R13', 'argv': BENCH('fuzz-bar', '--runs', '1', '--constructive-seeds', '100', '--no-summary'), 'ok': [0, 1], 'cost': 2700},
+    'bentcut-nightly': {'run': 'R13', 'argv': BENCH('bentcut', '--only', 'residue,signature,t34'), 'ok': [0, 1], 'cost': 1500},
+    'bentcut-fcut': {'run': 'R13', 'argv': BENCH('bentcut', '--only', 'fcut', '--fcut', '100000'), 'ok': [0, 1], 'cost': 1500},
     'scan': {'run': 'R8', 'argv': ['corepack', 'pnpm', 'scan'], 'ok': [0, 1], 'cost': 10},
     'lint': {'run': 'R18', 'argv': ['corepack', 'pnpm', 'lint'], 'ok': [0, 1], 'cost': 100},
     'build': {'run': 'R18', 'argv': ['corepack', 'pnpm', 'build'], 'ok': [0, 1], 'cost': 60},
@@ -53,7 +57,7 @@ COMMANDS = {
     'worklimits': {'run': 'R14', 'argv': BENCH('worklimits'), 'ok': [0, 1], 'cost': 5},
     'world-sites-gate': {'run': 'R20', 'argv': ['corepack', 'pnpm', 'exec', 'vitest', 'run', '--project', 'kernel', '--maxWorkers=1', 'packages/kernel/test/gate'], 'ok': [0, 1], 'cost': 30},
 }
-BEFORE_FREEZE = ['fuzz-bar-whole', 'bentcut', 'skeleton', 'ladder-coverage', 'ladder-again', 'scan', 'lint', 'build', 'landed-verify', 'vendor-verify', 'notices-check', 'crosshost']
+BEFORE_FREEZE = ['fuzz-bar-whole', 'constructive-set', 'bentcut', 'bentcut-nightly', 'bentcut-fcut', 'skeleton', 'ladder-coverage', 'ladder-again', 'scan', 'lint', 'build', 'landed-verify', 'vendor-verify', 'notices-check', 'crosshost']
 
 KEYS = {'fusion': {'seeds', 'step', 'size'}, 'site': {'seeds', 'step', 'size'}, 'edge': {'fixtures', 'seeds', 'step'},
         'fuzz': {'prims', 'runs', 'slice'}, 'props': {'files', 'runs', 'seeds'}, 'agree': {'files', 'runs', 'seeds'},
