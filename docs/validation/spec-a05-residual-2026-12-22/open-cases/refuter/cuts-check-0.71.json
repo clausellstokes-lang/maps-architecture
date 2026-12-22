@@ -1,0 +1,2199 @@
+[
+ {
+  "key": "5101/random/6594/way:x",
+  "seg": [
+   [
+    2621,
+    2465
+   ],
+   [
+    2477,
+    933
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(2941,1537)-(251,2582) | (2634,1644)-(1834,1923) | (251,2582)-(2634,1644)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       218,
+       203
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       218,
+       204
+      ],
+      "joinable": true,
+      "join": [
+       28970,
+       [
+        [
+         2618.2746185852984,
+         1662.371012482663
+        ],
+        [
+         2477.6156250000004,
+         1705.55625
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       203,
+       204
+      ],
+      "joinable": true,
+      "join": [
+       8407,
+       [
+        [
+         2609.4137115839244,
+         1652.5744680851064
+        ],
+        [
+         2477.6156250000004,
+         1705.55625
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "5101/random/6594/way:x",
+  "seg": [
+   [
+    2477,
+    933
+   ],
+   [
+    2350,
+    2175
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(2941,1537)-(251,2582) | (2634,1644)-(1834,1923) | (251,2582)-(2634,1644)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": false,
+       "2": false,
+       "3": false
+      },
+      "band_seats": [
+       235,
+       231
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       235,
+       235
+      ],
+      "joinable": true,
+      "join": [
+       28970,
+       [
+        [
+         2618.2746185852984,
+         1662.371012482663
+        ],
+        [
+         2477.6156250000004,
+         1705.55625
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       231,
+       235
+      ],
+      "joinable": true,
+      "join": [
+       8407,
+       [
+        [
+         2609.4137115839244,
+         1652.5744680851064
+        ],
+        [
+         2477.6156250000004,
+         1705.55625
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": []
+   }
+  ]
+ },
+ {
+  "key": "5309/random/564/way:b1",
+  "seg": [
+   [
+    1261,
+    586
+   ],
+   [
+    1230,
+    3722
+   ]
+  ],
+  "run": 1,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m3": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(1094,672)-(3706,3042) | (1094,672)-(2652,1994) | (1094,672)-(2985,2327)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       281,
+       271
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       281,
+       274
+      ],
+      "joinable": true,
+      "join": [
+       196807,
+       [
+        [
+         1185.8570618264323,
+         755.3465683494044
+        ],
+        [
+         1206.9179936305732,
+         770.8256369426751
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       271,
+       274
+      ],
+      "joinable": true,
+      "join": [
+       251319,
+       [
+        [
+         1187.0832517140059,
+         750.9833496571988
+        ],
+        [
+         1205.4124203821657,
+         769.5079617834394
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "5501/random/9299/way:b1",
+  "seg": [
+   [
+    2028,
+    3532
+   ],
+   [
+    928,
+    3138
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(2212,2190)-(1259,3351) | (1259,3351)-(3314,453) | (1259,3351)-(3647,786)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       210,
+       203
+      ],
+      "joinable": true,
+      "join": [
+       14442,
+       [
+        [
+         2195.503328894807,
+         2210.0972037283623
+        ],
+        [
+         1884.9881756756758,
+         2468.2195945945946
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       210,
+       218
+      ],
+      "joinable": true,
+      "join": [
+       16753,
+       [
+        [
+         2195.503328894807,
+         2210.0972037283623
+        ],
+        [
+         2647.9109589041095,
+         1859.1421232876712
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": false,
+       "2": false,
+       "3": false
+      },
+      "band_seats": [
+       203,
+       218
+      ],
+      "joinable": true,
+      "join": [
+       101619,
+       [
+        [
+         1884.9881756756758,
+         2468.2195945945946
+        ],
+        [
+         2827.8287671232874,
+         1665.8886986301372
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": []
+   }
+  ]
+ },
+ {
+  "key": "8101/random/9365/way:b1",
+  "seg": [
+   [
+    3678,
+    1334
+   ],
+   [
+    2551,
+    3951
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 282,
+   "tightPairs": 0,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 282,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 282,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "cut",
+    "shadowed": 282,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 209,
+    "tightPairs": 0,
+    "triples": 0
+   }
+  },
+  "triples": []
+ },
+ {
+  "key": "8101/random/9365/way:b1",
+  "seg": [
+   [
+    2551,
+    3951
+   ],
+   [
+    3678,
+    1334
+   ]
+  ],
+  "run": 1,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 282,
+   "tightPairs": 0,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 282,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 282,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "cut",
+    "shadowed": 421,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "cut",
+    "shadowed": 282,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 209,
+    "tightPairs": 0,
+    "triples": 0
+   }
+  },
+  "triples": []
+ },
+ {
+  "key": "-6803/random/2874/way:b1",
+  "seg": [
+   [
+    275,
+    2730
+   ],
+   [
+    2029,
+    714
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(1412,1291)-(3744,175) | (1083,1448)-(3132,398) | (3132,398)-(1412,1291)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": false
+      },
+      "band_seats": [
+       524,
+       562
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       524,
+       571
+      ],
+      "joinable": true,
+      "join": [
+       41716,
+       [
+        [
+         1442.6842105263158,
+         1276.3157894736842
+        ],
+        [
+         1798.9556243550053,
+         1090.0980392156862
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       562,
+       571
+      ],
+      "joinable": true,
+      "join": [
+       44265,
+       [
+        [
+         1462.180712423979,
+         1253.690703735882
+        ],
+        [
+         1798.9556243550053,
+         1090.0980392156862
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "-6803/random/2874/way:b1",
+  "seg": [
+   [
+    2029,
+    714
+   ],
+   [
+    914,
+    2162
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(1412,1291)-(3744,175) | (1083,1448)-(3132,398) | (3132,398)-(1412,1291)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": false,
+       "2": false,
+       "3": false
+      },
+      "band_seats": [
+       463,
+       489
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       463,
+       495
+      ],
+      "joinable": true,
+      "join": [
+       41716,
+       [
+        [
+         1442.6842105263158,
+         1276.3157894736842
+        ],
+        [
+         1798.9556243550053,
+         1090.0980392156862
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       489,
+       495
+      ],
+      "joinable": true,
+      "join": [
+       44265,
+       [
+        [
+         1462.180712423979,
+         1253.690703735882
+        ],
+        [
+         1798.9556243550053,
+         1090.0980392156862
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": []
+   }
+  ]
+ },
+ {
+  "key": "-7207/mandatory/9589/way:b1",
+  "seg": [
+   [
+    1180,
+    3820
+   ],
+   [
+    859,
+    824
+   ]
+  ],
+  "run": 1,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(2907,3439)-(980,2744) | (3232,3472)-(980,2744) | (980,2744)-(2598,3408)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       215,
+       211
+      ],
+      "joinable": true,
+      "join": [
+       25218,
+       [
+        [
+         2882.5361328125,
+         3430.1767578125
+        ],
+        [
+         3003.56382079459,
+         3398.153846153846
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       215,
+       220
+      ],
+      "joinable": true,
+      "join": [
+       12821,
+       [
+        [
+         2882.5361328125,
+         3430.1767578125
+        ],
+        [
+         2523.949656750572,
+         3377.6109839816936
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       211,
+       220
+      ],
+      "joinable": false,
+      "join": null
+     }
+    ],
+    "hard_pair": [
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "-7411/random/7481/way:x",
+  "seg": [
+   [
+    2039,
+    3833
+   ],
+   [
+    3052,
+    1408
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(1261,569)-(3090,1759) | (3259,1869)-(1594,902) | (1594,902)-(3090,1759)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": false,
+       "3": false
+      },
+      "band_seats": [
+       211,
+       209
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       211,
+       209
+      ],
+      "joinable": true,
+      "join": [
+       10887,
+       [
+        [
+         2454.6278643446376,
+         1345.6086159486708
+        ],
+        [
+         2411.4199535962875,
+         1370.267981438515
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       209,
+       209
+      ],
+      "joinable": true,
+      "join": [
+       9184,
+       [
+        [
+         3001.1153846153848,
+         1719.2255717255716
+        ],
+        [
+         2878.2691415313225,
+         1637.707656612529
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": []
+   }
+  ]
+ },
+ {
+  "key": "-6007/mandatory/4201/way:b1",
+  "seg": [
+   [
+    3798,
+    2184
+   ],
+   [
+    780,
+    3311
+   ]
+  ],
+  "run": 2,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 2,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(921,1451)-(1910,3054) | (2022,3235)-(1066,1503) | (1066,1503)-(1910,3054)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": false
+      },
+      "band_seats": [
+       211,
+       210
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       211,
+       212
+      ],
+      "joinable": true,
+      "join": [
+       22046,
+       [
+        [
+         1468.575982996812,
+         2338.527098831031
+        ],
+        [
+         1512.8798185941043,
+         2324.221088435374
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       210,
+       212
+      ],
+      "joinable": true,
+      "join": [
+       17665,
+       [
+        [
+         1879.9049544994944,
+         2977.5642062689585
+        ],
+        [
+         1799.954648526077,
+         2851.7721088435374
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "-6803/random/6832/way:x",
+  "seg": [
+   [
+    3075,
+    660
+   ],
+   [
+    462,
+    2637
+   ]
+  ],
+  "run": 1,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m3": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(1887,1455)-(3023,2652) | (2980,2847)-(1887,1455) | (1887,1455)-(2992,2792)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       188,
+       188
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       188,
+       186
+      ],
+      "joinable": true,
+      "join": [
+       21999,
+       [
+        [
+         1904.9006060606062,
+         1473.861818181818
+        ],
+        [
+         1920.137254901961,
+         1495.0945790080739
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       188,
+       186
+      ],
+      "joinable": true,
+      "join": [
+       19952,
+       [
+        [
+         2779.6990950226245,
+         2591.9049773755655
+        ],
+        [
+         2715.4313725490197,
+         2457.3644752018454
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "-7817/constructive/9463/way:5",
+  "seg": [
+   [
+    1587,
+    3029
+   ],
+   [
+    2165,
+    1837
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 325,
+   "tightPairs": 0,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 325,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 325,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 473,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m1": {
+    "v": "cut",
+    "shadowed": 473,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m2": {
+    "v": "cut",
+    "shadowed": 473,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "v4m3": {
+    "v": "cut",
+    "shadowed": 473,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyShadow": {
+    "v": "cut",
+    "shadowed": 325,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 237,
+    "tightPairs": 0,
+    "triples": 0
+   }
+  },
+  "triples": []
+ },
+ {
+  "key": "5903/mandatory/8359/way:m",
+  "seg": [
+   [
+    483,
+    3748
+   ],
+   [
+    3957,
+    3446
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 4,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 4,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 4,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 4,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 4,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m3": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 4,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 4,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(2347,3899)-(414,1496) | (589,1857)-(2347,3899) | (2347,3899)-(763,2006)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       251,
+       256
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       251,
+       253
+      ],
+      "joinable": true,
+      "join": [
+       11430,
+       [
+        [
+         2166.369240752758,
+         3674.44970798183
+        ],
+        [
+         2145.4700162074555,
+         3658.1564019448947
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       256,
+       253
+      ],
+      "joinable": true,
+      "join": [
+       10447,
+       [
+        [
+         1404.7015590200444,
+         2804.4758723088344
+        ],
+        [
+         1512.640194489465,
+         2901.876823338736
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "key": "7703/mandatory/9354/way:m",
+  "seg": [
+   [
+    2771,
+    3961
+   ],
+   [
+    1559,
+    1320
+   ]
+  ],
+  "run": 0,
+  "cert": {
+   "base": "connected",
+   "v1": "cut",
+   "shadowed": 0,
+   "tightPairs": 3,
+   "v2same": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullWide": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v3fullBoth": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m1": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m2": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "v4m3": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "onlyShadow": {
+    "v": "connected",
+    "shadowed": 0,
+    "tightPairs": 0,
+    "triples": 0
+   },
+   "onlyTriples": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   },
+   "noH": {
+    "v": "cut",
+    "shadowed": 0,
+    "tightPairs": 3,
+    "triples": 1
+   }
+  },
+  "triples": [
+   {
+    "hosts": "(1134,1066)-(2401,2271) | (1470,1396)-(2371,2279) | (2401,2271)-(1470,1396)",
+    "pairs": [
+     {
+      "pair": [
+       0,
+       1
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       563,
+       584
+      ],
+      "joinable": false,
+      "join": null
+     },
+     {
+      "pair": [
+       0,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       563,
+       553
+      ],
+      "joinable": true,
+      "join": [
+       34276,
+       [
+        [
+         1342.75057208238,
+         1264.5354691075515
+        ],
+        [
+         1490.4294670846396,
+         1415.2006269592475
+        ]
+       ]
+      ]
+     },
+     {
+      "pair": [
+       1,
+       2
+      ],
+      "tight_by_margin": {
+       "0": true,
+       "1": true,
+       "2": true,
+       "3": true
+      },
+      "band_seats": [
+       584,
+       553
+      ],
+      "joinable": true,
+      "join": [
+       35579,
+       [
+        [
+         1548.6587301587301,
+         1473.0873015873017
+        ],
+        [
+         1828.974921630094,
+         1733.382445141066
+        ]
+       ]
+      ]
+     }
+    ],
+    "hard_pair": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ }
+]
