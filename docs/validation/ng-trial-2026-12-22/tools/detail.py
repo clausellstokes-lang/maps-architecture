@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """detail.py <towns dir> [prefixes,...] : section D's table, today against the cells, paired by town. Pure Python over fn-town.ts's dumps."""
 import json,glob,math,os,random,sys
-D=sys.argv[1]; ONLY=sys.argv[2].split(',') if len(sys.argv)>2 else None
+D=sys.argv[1] if len(sys.argv)>1 else ''; ONLY=sys.argv[2].split(',') if len(sys.argv)>2 else None
 def ln(p): return sum(math.dist((a['x'],a['y']),(b['x'],b['y'])) for a,b in zip(p,p[1:]))/100
 def area(r): return abs(sum(a['x']*b['y']-b['x']*a['y'] for a,b in zip(r,r[1:]+r[:1])))/2e4
 def hull(P):

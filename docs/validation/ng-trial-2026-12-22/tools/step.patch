@@ -1,0 +1,24 @@
+diff --git a/plat/packages/tables/src/loader/registry.ts b/plat/packages/tables/src/loader/registry.ts
+index 34ee9545..924efa84 100644
+--- a/plat/packages/tables/src/loader/registry.ts
++++ b/plat/packages/tables/src/loader/registry.ts
+@@ -53,7 +53,18 @@ const JSON_OF: Readonly<Record<M0TableId, unknown>> = {
+ };
+ 
+ /** Each table's raw JSON, unchecked, in TABLE_IDS' order; `loadTable` checks it before anything reads it. */
+-export const TABLE_SOURCES: ReadonlyMap<M0TableId, unknown> = new Map(TABLE_IDS.map((id) => [id, JSON_OF[id]]));
++// PROBE (child FN): FN_STEP in [0, 1] moves the re-fitted cells from the shipped value to the design's, linearly.
++import cellsA from '../../../../fn-cells/cells-M0-b-05a.json';
++import cellsB from '../../../../fn-cells/cells-M0-c-07a.json';
++const STEP = Number((globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_STEP']);
++if (!(STEP >= 0 && STEP <= 1)) throw new Error('FN_STEP is not set');
++const mixed = (id: string): unknown => {
++  const raw = JSON.parse(JSON.stringify(JSON_OF[id as M0TableId])) as { rows: Record<string, Record<string, { value: number | number[] }>> };
++  const mix = (a: number, b: number): number => a + (b - a) * STEP;
++  for (const t of [cellsA.tables, cellsB.tables] as unknown as Record<string, { row: string; cell: string; value: number | number[] }[]>[]) for (const e of t[id] ?? []) { const c = raw.rows[e.row][e.cell]; c.value = Array.isArray(c.value) ? c.value.map((v, i) => mix(v, (e.value as number[])[i])) : mix(c.value, e.value as number); }
++  return raw;
++};
++export const TABLE_SOURCES: ReadonlyMap<M0TableId, unknown> = new Map(TABLE_IDS.map((id) => [id, mixed(id)]));
+ 
+ /** Is `id` one of M0's tables? */
+ export function isTableId(id: string): id is M0TableId {

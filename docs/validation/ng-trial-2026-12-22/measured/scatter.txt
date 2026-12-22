@@ -1,0 +1,10 @@
+block area (leaves of the recorded faces) | all | hoods 18 | values 489 | halves KS p50 0.282 p90 0.36
+block area (leaves of the recorded faces) | area | hoods 5 | values 157 | halves KS p50 0.179 p90 0.291
+block area (leaves of the recorded faces) | ring | hoods 5 | values 284 | halves KS p50 0.454 p90 0.555
+block area (leaves of the recorded faces) | square | hoods 4 | values 29 | halves KS p50 0.26 p90 0.268
+block area (leaves of the recorded faces) | street | hoods 4 | values 19 | halves KS p50 0.533 p90 0.602
+cut length (one per recorded cut) | all | hoods 18 | values 1150 | halves KS p50 0.302 p90 0.373
+cut length (one per recorded cut) | area | hoods 5 | values 183 | halves KS p50 0.177 p90 0.228
+cut length (one per recorded cut) | ring | hoods 5 | values 929 | halves KS p50 0.387 p90 0.495
+cut length (one per recorded cut) | square | hoods 4 | values 24 | halves KS p50 0.489 p90 0.611
+cut length (one per recorded cut) | street | hoods 4 | values 14 | halves KS p50 0.714 p90 0.714
