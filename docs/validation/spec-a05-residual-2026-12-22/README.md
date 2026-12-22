@@ -250,3 +250,11 @@ Checked on S16's tree, no refuter pass (the parent's instruction). `measured/q22
   (A), every pair for (B)). The judge cannot know which member the op routed from, so this is the tightest reading
   that never calls a lawful commit a breach; the planted-breach pin and F-WIDE hold the other side.
 
+## 11 Rulings before the binding (J838 (3))
+
+- LINE 6 accepted as drafted; Q226 stays open until the round lands.
+- The ten form-(1′) rows stay OPEN, marked, not certified; LINE 3 gains no 'own path' row (C-0456 (3) is a conflict of
+  three design sentences, and eight of the ten have a route that keeps the corner). Read again on M1's first towns.
+- The two (ii*) rows stay undrafted and are listed with the open cases.
+- M0-a-08 S6 (the overlay starting again with the refused segment laid first) is known to the round and not its work:
+  the open cases are counted again after both rounds; no line is added for a case only the overlay hands over.
