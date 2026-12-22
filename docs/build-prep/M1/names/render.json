@@ -1,0 +1,332 @@
+{
+ "M1-ren-01": {
+  "creates": [
+   "@plat/render:buildDisplayList",
+   "@plat/render:displayListBuilder",
+   "@plat/render:DisplayListReport",
+   "@plat/render:createMarkWriter",
+   "@plat/render:MARK_ATTRS",
+   "@plat/render:displayListBytes",
+   "@plat/render:displayListDigest",
+   "@plat/render:baseEmitter"
+  ],
+  "commands": []
+ },
+ "M1-ren-02": {
+  "creates": [
+   "@plat/render:loadStyleSheet",
+   "@plat/render:parseStyleSheet",
+   "@plat/render:SheetResult",
+   "@plat/render:SheetIssue",
+   "@plat/render:EmittedPair",
+   "@plat/render:resolveSlots",
+   "@plat/render:SlotTable",
+   "@plat/render:CONTRAST_MATRIX",
+   "@plat/render:ContrastRow",
+   "@plat/render:checkContrast",
+   "@plat/render:deltaE2000",
+   "@plat/render:srgbToLab",
+   "@plat/render:symbolWidthPx"
+  ],
+  "commands": []
+ },
+ "M1-ren-03": {
+  "creates": [
+   "@plat/render:drawSequence",
+   "@plat/render:ProgramEnv",
+   "@plat/render:INK_PROGRAMS",
+   "@plat/render:Program",
+   "@plat/render:sequenceLog"
+  ],
+  "commands": []
+ },
+ "M1-ren-04": {
+  "creates": [
+   "@plat/render:canvasBackend",
+   "@plat/render:CanvasEnv",
+   "@plat/render:CanvasLike",
+   "@plat/render:Context2DLike",
+   "@plat/render:GlyphPainter",
+   "@plat/render:paintCall",
+   "@plat/render:rasterFrame",
+   "@plat/render:recordingContext"
+  ],
+  "commands": []
+ },
+ "M1-ren-05": {
+  "creates": [
+   "@plat/render:svgBackend",
+   "@plat/render:SvgEnv",
+   "@plat/render:SvgReport",
+   "@plat/render:escapeXml",
+   "@plat/render:SvgMetadata",
+   "@plat/render:readSvgMetadata",
+   "@plat/render:ProgramMasses"
+  ],
+  "commands": []
+ },
+ "M1-ren-06": {
+  "creates": [
+   "@plat/render:fortEmitter",
+   "@plat/render:shoreEmitter",
+   "@plat/render:shoreDistanceRaster",
+   "@plat/render:exposureOf",
+   "@plat/render:ShoreRun"
+  ],
+  "commands": []
+ },
+ "M1-ren-07": {
+  "creates": [
+   "@plat/render:builtEmitter",
+   "@plat/render:massesOf",
+   "@plat/render:BlockFootprints",
+   "@plat/render:BlockMasses",
+   "@plat/render:MassFace",
+   "@plat/render:underCopyRatio",
+   "@plat/render:underCopyOffsetPx"
+  ],
+  "commands": []
+ },
+ "M1-ren-11": {
+  "creates": [
+   "@plat/render:ZOOM_STOPS",
+   "@plat/render:bandAt",
+   "@plat/render:nearestStop",
+   "@plat/render:TILE_PX",
+   "@plat/render:tileBox",
+   "@plat/render:visibleTiles",
+   "@plat/render:tileKey",
+   "@plat/render:ViewBox",
+   "@plat/render:zoomOutLimit",
+   "@plat/render:ZoomOutLimit",
+   "@plat/render:clampStop",
+   "@plat/render:firstViewStop",
+   "@plat/render:limitStop",
+   "@plat/render:exportFrame",
+   "@plat/render:exportStop",
+   "@plat/render:ExportFrame"
+  ],
+  "commands": []
+ },
+ "M1-ren-15": {
+  "creates": [
+   "@plat/render:loadStampTiles",
+   "@plat/render:StampLoad",
+   "@plat/render:StampTileAsset",
+   "@plat/render:buildStampClass",
+   "@plat/render:StampClassTiles",
+   "@plat/render:seamProblems",
+   "@plat/render:stampInstances",
+   "@plat/render:StampRow",
+   "@plat/render:StampPoint"
+  ],
+  "commands": [
+   "corepack pnpm exec tsx --conditions=plat-source tools/stamptiles/build.mjs [--check]"
+  ]
+ },
+ "M1-app-01": {
+  "creates": [
+   "@plat/app:mountShell",
+   "@plat/app:Shell",
+   "@plat/app:ShellPart",
+   "@plat/app:ShellContext",
+   "@plat/app:ShellEvent",
+   "@plat/app:ShellConfig",
+   "@plat/app:InputCaps",
+   "@plat/app:AppPrefs",
+   "@plat/app:shellConfig",
+   "@plat/app:route",
+   "@plat/app:CHROME_TOKENS",
+   "@plat/app:ChromeToken",
+   "@plat/app:applyTheme",
+   "@plat/app:icon",
+   "@plat/app:IconName"
+  ],
+  "commands": [
+   "corepack pnpm app:dev",
+   "corepack pnpm app:build"
+  ]
+ },
+ "M1-app-02": {
+  "creates": [
+   "@plat/app:startPart",
+   "@plat/app:newTown",
+   "@plat/app:freshSeed",
+   "@plat/app:PanelSettings",
+   "@plat/app:StartContext",
+   "@plat/app:PROGRESS_SHOW_AFTER_MS",
+   "@plat/app:progressGroup",
+   "@plat/app:ProgressGroup",
+   "@plat/app:progressView"
+  ],
+  "commands": []
+ },
+ "M1-app-03": {
+  "creates": [
+   "@plat/app:panelPart",
+   "@plat/app:panelState",
+   "@plat/app:PanelState",
+   "@plat/app:PanelValues",
+   "@plat/app:panelBlueprint",
+   "@plat/app:resolvedValues"
+  ],
+  "commands": []
+ },
+ "M1-app-04": {
+  "creates": [
+   "@plat/app:reportView",
+   "@plat/app:ReportView",
+   "@plat/app:ReportSection",
+   "@plat/app:ReportLine",
+   "@plat/app:reportPart"
+  ],
+  "commands": []
+ },
+ "M1-app-05": {
+  "creates": [
+   "@plat/app:gazetteerPart",
+   "@plat/app:featuresPart",
+   "@plat/app:pagedRows",
+   "@plat/app:PagedRows",
+   "@plat/app:RowPage",
+   "@plat/app:ListRow",
+   "@plat/app:rowList"
+  ],
+  "commands": []
+ },
+ "M1-app-06": {
+  "creates": [
+   "@plat/app:loadKeymap",
+   "@plat/app:Keymap",
+   "@plat/app:KeyRow",
+   "@plat/app:KeymapCommand",
+   "@plat/app:KEYMAP_COMMANDS",
+   "@plat/app:bindKeymap",
+   "@plat/app:keymapOverlay",
+   "@plat/app:landmark",
+   "@plat/app:rovingTabs",
+   "@plat/app:focusOrder",
+   "@plat/app:focusTrapFree",
+   "@plat/app:announce",
+   "@plat/app:describeView",
+   "@plat/app:reducedMotion"
+  ],
+  "commands": []
+ },
+ "M1-app-07": {
+  "creates": [
+   "@plat/app:loadMessages",
+   "@plat/app:Catalogue",
+   "@plat/app:MessageArgs",
+   "@plat/app:MessageRow",
+   "@plat/app:readability",
+   "@plat/app:helpPart",
+   "@plat/app:helpFor",
+   "@plat/app:HelpEntry"
+  ],
+  "commands": []
+ },
+ "M1-exp-01": {
+  "creates": [
+   "@plat/export:svgExporter",
+   "@plat/export:SvgExportEnv",
+   "@plat/export:Clamped",
+   "@plat/export:svgEstimate"
+  ],
+  "commands": []
+ },
+ "M1-exp-02": {
+  "creates": [
+   "@plat/export:pngWriter",
+   "@plat/export:DeflateAdapter",
+   "@plat/export:pngJob",
+   "@plat/export:PngJob",
+   "@plat/export:NamedFile",
+   "@plat/export:pngExporter",
+   "@plat/export:PngEnv"
+  ],
+  "commands": []
+ },
+ "M1-pic-01": {
+  "creates": [
+   "@plat/bench:runPicture",
+   "@plat/bench:PictureRequest",
+   "@plat/bench:PictureResult",
+   "@plat/bench:rasterSvg",
+   "@plat/bench:pictureTown"
+  ],
+  "commands": [
+   "corepack pnpm bench -- picture --seed <n> --rung <TOWN|CITY|METROPOLIS> --water <none|coast|river|coast+river> [--band city|district] [--frame bounds|town] [--px 1600] [--out <dir>] [--set]"
+  ]
+ },
+ "M1-ren-10": {
+  "creates": [
+   "@plat/render:selectWays",
+   "@plat/render:accessShare",
+   "@plat/render:lodEmitter",
+   "@plat/render:bandAnswer",
+   "@plat/render:BAND_ANSWER_BYTES",
+   "@plat/render:bandProblems",
+   "@plat/render:UNPAINTED_AT_M1"
+  ],
+  "commands": []
+ },
+ "M1-ren-12": {
+  "creates": [
+   "@plat/render:tileQueue",
+   "@plat/render:TileQueue",
+   "@plat/render:StepJob",
+   "@plat/render:createTileWorker",
+   "@plat/render:MessagePortLike",
+   "@plat/render:ToTileWorker",
+   "@plat/render:FromTileWorker",
+   "@plat/render:TileWorkerEnv"
+  ],
+  "commands": []
+ },
+ "M1-ren-13": {
+  "creates": [
+   "@plat/render:createCompositor",
+   "@plat/render:Compositor",
+   "@plat/render:CompositorEnv",
+   "@plat/render:CompositorPort",
+   "@plat/render:DeviceTier",
+   "@plat/render:TIER_ROWS",
+   "@plat/render:deviceTier",
+   "@plat/render:canvasNeedMb",
+   "@plat/render:fitDpr",
+   "@plat/render:tierProbe",
+   "@plat/render:CanvasSurface"
+  ],
+  "commands": []
+ },
+ "M1-app-08": {
+  "creates": [
+   "@plat/app:filesPart",
+   "@plat/app:FilesEnv",
+   "@plat/app:openFile",
+   "@plat/app:openLink",
+   "@plat/app:OpenAnswer",
+   "@plat/app:linkAnswer",
+   "@plat/app:previewNotice"
+  ],
+  "commands": []
+ },
+ "M1-app-09": {
+  "creates": [
+   "@plat/app:mapPart",
+   "@plat/app:MapEnv",
+   "@plat/app:mapInput",
+   "@plat/app:MapCommands",
+   "@plat/app:zoomControl"
+  ],
+  "commands": []
+ },
+ "M1-app-10": {
+  "creates": [
+   "@plat/app:startApp",
+   "@plat/app:exportersFor"
+  ],
+  "commands": []
+ }
+}

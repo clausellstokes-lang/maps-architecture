@@ -1,0 +1,328 @@
+{
+ "findings": [
+  {
+   "id": "buildability-01",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-07, M1-con-08, M1-con-09, M1-con-10, M1-con-11; every item that \"fills\" a slot (M1-blu-01, M1-site-06, M1-ros-02, M1-dist-01, M1-dist-04, M1-net-07, M1-net-08, M1-sit-01 to M1-sit-07, M1-wall-06, M1-plot-10, M1-name-02) or a stub function (M1-cul-01, M1-ros-03, M1-site-06, M1-town-01)",
+   "problem": "There is no way to fill a slot or a stub. The contract items export s7Slot, s13aSlot, s10Slot, cultureOf, householdsOf, datumOf, generateTown and the rest from src/contract/, a folder the filling item does not own. If the filler exports the same name from its own folder, as M1-name-02, M1-plot-10, M1-cul-01, M1-site-06 and M1-town-01 say they do, the package barrel holds two `export *` of one name and tsc -b stops with TS2308. If it exports another name, nothing connects it to the slot and the stage stays absent for good. The rule that would solve it (M1.md section 3, rule 1: the contract item writes the stub index in each module folder and hands it over) is not carried by any owns or takesOver: the contract items own only contract/, and the scaffold writes `export {}`.",
+   "evidence": "docs/build-prep/M1/M1.md:102 (rule 1) against M1-index.json owns of M1-con-07 to M1-con-11 (contract/ folders only) and its five takesOver rows; work/plots.json M1-name-02 interfaces \"src/names/index.ts: s13aSlot // filled here\"; work/content.json M1-cul-01 \"src/culture/index.ts: cultureOf ..., the body of the contract's stub\"; plat/tools/scaffold/workspace.test.mjs:160-176 (the barrel is exactly one `export *` per module folder)",
+   "required": "State one mechanism and put it in the owns. For example: each stub (slot body or function) lives in the index.ts of the module folder that will own it, written by the contract item and listed as takesOver by the filler; contract/slot.ts imports the body from that folder under a fixed name given per slot (such as fort/index.ts: s7Body) and is the only file that exports the slot name; stub functions are exported from the module folder only, never from contract/. List the file and the body name for each of the 20 or so slots and stubs.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-02",
+   "severity": "blocker",
+   "where": "work/layout.json M1-lay-00 (wave 2) and M1-pic-01 (wave 3)",
+   "problem": "townViewOf cannot be imported from @plat/layout when the first picture is built. M1-lay-00 writes pipeline/view.ts, but pipeline/index.ts lists its exports by name and belongs to M1-lay-01, which is in wave 3 and is not a dependency of M1-pic-01. M1-lay-01's text does not say it exports townViewOf either.",
+   "evidence": "plat/packages/layout/src/pipeline/index.ts:6-44 (named exports, only base.js is starred); M1-index.json owns of M1-lay-00 and M1-lay-01; M1-pic-01 extends @plat/layout:townViewOf and depends on M1-lay-00",
+   "required": "Give plat/packages/layout/src/pipeline/index.ts to M1-lay-00 with takesOver by M1-lay-01, or let the scaffold add `export * from './view.js'` with an empty view.ts handed to M1-lay-00.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-03",
+   "severity": "blocker",
+   "where": "work/render.json M1-ren-02, work/content.json M1-ink-01 (first picture path)",
+   "problem": "loadStyleSheet(id) has no source to read. ink.city.json is a data file that no module of @plat/tables imports or exports: its loader folder belongs to M1-tab-02 (wave 3, not on the picture's path), and M1-ink-01 owns only the JSON and a test. The package exports only \".\", a model package reads no file system, and a relative import from render into packages/tables/data lies outside render's rootDir. M1-ren-02 also says a band file that does not exist yet is \"absent, never an error\", which a static import cannot do. So the harness has no sheet.",
+   "evidence": "plat/packages/tables/package.json exports; plat/packages/tables/src/loader/registry.ts:1-17 (each file is imported statically so the package needs no file system); M1-ren-02 builds and its test shipped-sheets; M1-index.json owns of M1-ink-01",
+   "required": "Add a module folder tables/src/styles with STYLE_SOURCES (id, band, raw JSON), created by the scaffold together with an empty ink.city.json and ink.district.json that M1-ink-01 and M1-ink-02 take over. Say that loadStyleSheet reads STYLE_SOURCES and that an empty file is an absent band.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-04",
+   "severity": "blocker",
+   "where": "work/content.json M1-tab-02 and the wave-3 items with a table of their own: M1-sit-01 to M1-sit-06, M1-dist-03, M1-net-02, M1-net-03, M1-wall-02, M1-wall-03; also M1-ros-01, M1-cul-01, M1-name-01, M1-plot-01, M1-plot-02, M1-plot-06, M1-plot-07, M1-plot-09, M1-town-01",
+   "problem": "The table loader and its files wait for each other inside wave 3. M1-tab-02 must import every file of M1_TABLE_IDS and refuses an id without its file, but eleven of those files are written by wave-3 items it does not depend on. Those items, and the other readers listed, read their rows through a TableView that only M1-tab-02 can serve, and none of them depends on it. Whichever lands first does not compile or cannot load its table. M1-town-01 binds townTables() and does not depend on M1-tab-02 either.",
+   "evidence": "M1-index.json: M1-tab-02 dependsOn [M1-con-06, M1-tab-01]; owns of the listed items (centre.json, reservations.json, gates.json, castle.json, moat.json, harbour.json, allocation.json, market.json, bandsSlope.json, towers.json, castleTemplates.json); M1-con-06 builds \"m1TableLoader is a stub that refuses by name\"; plat/packages/tables/src/loader/view.ts:45 (a table not in the view throws)",
+   "required": "Split off a wave-2 item, or extend M1-con-06, that creates every M1 data file as a valid empty source and the static import table over all ids; each row item takes its file over. Put M1-tab-02 in wave 2 behind it and add it to dependsOn of the wave-3 readers and of M1-town-01. The other way is to keep each layout table beside its code and register it in the view, as s6.json is today, and to say so in each item.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-05",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-01 (longest chain)",
+   "problem": "StageSlot, StageSlotStub, SlotId, DATA_KEYS_M1 and M1DataKey cannot leave the model package. They are written into stage/decl.ts and stage/vocab.ts, whose index lists its exports by name and is owned by no M1 item. M1-con-07 to M1-con-10, M1-lay-01 and M1-town-01 all import them.",
+   "evidence": "plat/packages/model/src/stage/index.ts:1-22; M1-index.json: no item owns plat/packages/model/src/stage/index.ts",
+   "required": "Add plat/packages/model/src/stage/index.ts to the owns of M1-con-01.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-06",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-01 and M1-con-02 (longest chain)",
+   "problem": "Runtime functions are placed in folders that can carry types only. waySection lies in records/network.ts, emptyRelationStore and builtFixture in records/relations.ts, groundFixture in types/ground-fixture.ts. records/index.ts and types/index.ts use `export type *`, so the functions are not exported at run time, and an M0 test fails on any runtime statement in either folder. That test is owned by nobody in M1. M1-sch-01, M1-inv-01 and M1-net-03 import these fixtures.",
+   "evidence": "plat/packages/model/src/records/index.ts:1-7; plat/packages/model/src/types/index.ts:4-7; plat/packages/model/test/types/types.test.ts:274-301",
+   "required": "Move the functions and fixtures to a new runtime folder (for example model/src/fixtures, one file for each contract item, created by the scaffold with its barrel line) and keep records/ and types/ free of values.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-07",
+   "severity": "blocker",
+   "where": "work/base.json M1-scaf-01 (zod and cbor-x)",
+   "problem": "The scaffold cannot vendor the two libraries inside its files. (a) The vendored scan runs the determinism rules over every code file of a vendored library. Any finding must become a patch in vendor/patches/ or a row of REVIEWED in tools/lint/vendor-scan.mjs, and neither is owned by any item. (b) tools/vendor/import.mjs does not remove optionalDependencies, so the native companion of cbor-x stays in its package.json; the tool is not owned. (c) tools/notices/notices.test.mjs pins the production closure to exactly five libraries and goes red; it is not owned.",
+   "evidence": "plat/tools/lint/vendor-scan.mjs:8-14 and :48; plat/tools/vendor/import.mjs:66-73; plat/tools/notices/notices.test.mjs:19-24; M1-index.json owns of M1-scaf-01 (only tools/notices/dev-exceptions.json, vendor.lock.json and the two library folders)",
+   "required": "Move the vendoring and the adapters into an item of their own (wave 1; the first readers are in wave 2) that owns tools/vendor/import.mjs, vendor/patches/, vendor/README.md, tools/lint/vendor-scan.mjs with its test, tools/notices/notices.test.mjs, the two library folders, vendor.lock.json, vendor-audit.json and model/src/adapters/. State how a finding in a file that is not reached is handled, for example by stripping unused builds on import.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-08",
+   "severity": "blocker",
+   "where": "work/base.json M1-scaf-01 with M1-scaf-02 (exit bar \"lint exits 0\")",
+   "problem": "Lint cannot be green when the scaffold lands. The direction rule reports every file of a package that is not in MAY_IMPORT, and the nine new packages enter that table only with M1-scaf-02 in wave 1.",
+   "evidence": "plat/tools/lint/rules/dependency-direction.mjs:26-34 and the Program check at the end of create(); M1-scaf-01 exitBars \"install, build, test and lint exit 0 on the tree with the 9 new packages\" and defers \"the lint graph for the new packages -> M1-scaf-02\"",
+   "required": "Let M1-scaf-01 own rules/dependency-direction.mjs and rules/shared.mjs for the MAY_IMPORT and MODEL_PACKAGES rows (handed over to M1-scaf-02), or move the lint bar to M1-scaf-02 and allow no other wave-1 landing before it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-09",
+   "severity": "blocker",
+   "where": "work/base.json M1-scaf-01, model/src/adapters/cbor.ts",
+   "problem": "The lint allows an adopted library in one file only, whose name is the library's name: packages/model/src/adapters/cbor-x.ts. The item, M1.md and the audit record all name cbor.ts, so the import is refused.",
+   "evidence": "plat/tools/lint/rules/dependency-direction.mjs:64 (adapterPath) and checkLibrary; docs/build-prep/M1/M1.md section 8, third-party table",
+   "required": "Name the file adapters/cbor-x.ts in M1-scaf-01, M1.md section 8 and the items that cite it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-10",
+   "severity": "blocker",
+   "where": "work/base.json M1-kern-05 (first picture path: M1-ren-01 depends on it)",
+   "problem": "The names the item must export contain two town nouns the kernel boundary check refuses: poissonBand, poissonTile, rankTile, PoissonTile, tileCm and bandCm. `band` and `tile` are both on the list, and each new use in packages/kernel/src needs an allowlist row. The allowlist belongs to M1-scaf-02 in the same wave and may only shrink without an owner-visible reason. M1-kern-03 has the same problem in a smaller form with blockFormat and blockVersionAnswer.",
+   "evidence": "plat/tools/lint/kernel-boundary.mjs:27-30; plat/tools/lint/kernel-boundary.allow.json $comment; M1-kern-05 interfaces",
+   "required": "Rename to town-free words (for example poissonEdge, poissonPatch, rankPatch, patchCm, edgeCm) in M1-kern-05 and M1-ren-15, and check the kernel names of M1-kern-03. Or give the allowlist rows with their reason and a choices row to M1-scaf-02 now.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-11",
+   "severity": "blocker",
+   "where": "M1.md section 7 and all items that change M0 code",
+   "problem": "M0 tests outside an item's owns will go red, and nothing says who may restate them. The owns cover new test folders. The existing suites under layout/test/pipeline, layout/test/backbone, layout/test/growth, layout/test/infill, testkit/test/layout/growth-s5cd and infill-fabric, testkit/test/runner, model/test/types, model/test/stage, model/test/records, most of kernel/test, bench/test/{site,fusion,profile,...} and all of tools/lint are owned by no item. An item that moves output or a pinned list there cannot finish inside its files. The sharpest cases are M1-net-04 and M1-net-05, which take over growth/ and backbone/ but none of their 40 test files.",
+   "evidence": "M1-index.json owns, listed against plat/**/test (62 folders, about 360 test files without an owner); no rule in M1.md section 7 or choices-M1.md speaks of an M0 test that goes red",
+   "required": "Add a rule to section 7: which item may restate an M0 test, with what evidence, and how two items of one wave share it. Add the test folders of growth/ and backbone/ to M1-net-04 and M1-net-05, and list for each other mover the M0 test files it is expected to restate.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-12",
+   "severity": "blocker",
+   "where": "work/plots.json M1-plot-10 (longest chain)",
+   "problem": "The item cannot be tested on what its dependencies have landed. Its own text says that without S7b the five slots stay absent, but the S7b stage is M1-dist-04, which is not among its dependencies. Its test \"access\" and its bars ask for 3 rungs and 9 whole towns, which also need S0 (M1-blu-01), S1 (M1-site-06), S3 at TOWN and METROPOLIS (M1-sit-07), S6 on the roster (M1-dist-01), the roster rows and M1-tab-02. None of these is a dependency, direct or indirect.",
+   "evidence": "M1-index.json dependsOn of M1-plot-10 and its closure (31 items, none of the eight named); work/plots.json M1-plot-10 builds \"A town without S9 or S7b records leaves the slots absent\" and tests \"access\", \"pool-0-3\"",
+   "required": "Add M1-dist-04, M1-dist-01, M1-blu-01, M1-site-06, M1-sit-07, M1-tab-02 and M1-cnt-01 to M1-cnt-05 with M1-cnt-12 to dependsOn. The wave stays 5.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-13",
+   "severity": "blocker",
+   "where": "work/doc.json M1-town-01 with work/layout.json M1-lay-01 (the M0 row for S3)",
+   "problem": "Until M1-sit-07 lands, S3 is the M0 row, and that row builds its site from flatFixture, which is fixed to CITY with 220 ha of land. A TOWN or METROPOLIS blueprint therefore gets a CITY frame and land in S3 with no refusal: a silently wrong town. M1-town-01 (wave 4, no dependency on M1-sit-07, M1-blu-01 or M1-site-06) has the bar \"15 of 15 towns, 5 seeds a rung\", and M1-blu-01 files pictures at three rungs in wave 3. The M0 rows also read BaseBlueprint (terrain, river as a request, walledHa), not the new Blueprint, and no item states the mapping.",
+   "evidence": "plat/packages/layout/src/fixtures/flat.ts:46; plat/packages/layout/src/pipeline/base.ts:432-446 (baseSite) and :383-400; M1-lay-01 builds \"an absent slot takes the M0 row of the base table instead\"",
+   "required": "In M1-lay-01 give the function that maps a Blueprint to the M0 rows' blueprint, and let the M0 row of S3 refuse any rung but CITY by name. Restrict the tests of M1-town-01 and the pictures of M1-blu-01 to CITY until M1-sit-07, or add M1-blu-01, M1-site-06 and M1-sit-07 to M1-town-01 and move it to wave 5.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-14",
+   "severity": "fix",
+   "where": "work/render.json M1-ren-01 with M1-ren-06, M1-ren-07, M1-ren-09, M1-ren-10",
+   "problem": "Nothing connects the later emitters to the builder. buildDisplayList walks EMITTER_SLOTS, but the contract gives that list as names, the emitter folders are empty when M1-ren-01 is built in the same wave, and no later item owns a file of displaylist/. M1-pic-01 promises that every later stage shows by itself.",
+   "evidence": "work/base.json M1-con-03 (\"EMITTER_SLOTS (base, fort, shore, built, labels, furniture, lod, in that order)\"); work/render.json M1-ren-01 (\"a slot that holds a stub is skipped\"); M1-index.json owns of render/src/emit*/ and render/src/displaylist/",
+   "required": "Use the mechanism chosen for finding 01: the stub index of each emitter folder exports its emitter name (fortEmitter, shoreEmitter, builtEmitter, labelEmitter, furnitureEmitter, lodEmitter) as a stub written by M1-con-03, and displaylist/build.ts imports the seven names.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-15",
+   "severity": "fix",
+   "where": "work/render.json M1-ren-01, M1-ren-05, M1-pic-01, M1-exp-01",
+   "problem": "No table leads from the entity number of a mark back to its address. MarkTable.entity is a session handle, TownView has keyOf, revisionOf and nameOf but no handle, and the report of buildDisplayList carries none. M1-ren-05 needs addressOf(entity: number), and its bar \"100 % of marks addressable from the metadata\" rests on it. Each seat would invent its own numbering.",
+   "evidence": "work/base.json M1-con-03 interfaces (town.ts, list.ts); work/render.json M1-ren-05 interfaces (SvgEnv.addressOf); docs/ARCHITECTURE.md:13625 (entity: interned handle)",
+   "required": "Add to the contract an entity table built with the list (entities: readonly Id[], the handle is the index, in address order) and say that addressOf, hit and featuresInView read it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-16",
+   "severity": "fix",
+   "where": "work/render.json M1-pic-01 (exit bar \"marks in 9 of 9 slots\") with M1-ink-01",
+   "problem": "The bar cannot be met on the two M0 towns. Slot 1 is the paper background and has no mark. Slot 2 is still water and sea, and the M0 site makes only rivers, which go to slot 7. The two pictures can show at most seven slots.",
+   "evidence": "docs/ARCHITECTURE.md:14642-14643 (slot 1 \"background\"); work/render.json M1-ren-01 (\"sea and still water as one fill, a river ... as a casing and a body\"); plat/packages/site/src/hydro/strategy.ts:449 (kinds river and tributary only); plat/packages/layout/src/pipeline/base.ts:152-162",
+   "required": "Change the bar and the test to the seven slots 3, 5, 6, 7, 14, 18 and 19 over the pair, with the paper rectangle checked by the pixel test; slot 2 is due with M1-site-06.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-17",
+   "severity": "fix",
+   "where": "work/layout.json M1-lay-02, M1-lay-03, M1-wall-05; work/base.json M1-kern-01, M1-kern-02, M1-reg-03",
+   "problem": "Names these items create cannot be exported, because the folder index lists names and belongs to another item or to nobody. pipeline/index.ts is M1-lay-01's (same wave): parseOutputVersion, StageBreach, StageStamp, rollbackUnitOf, DISTRICT_ORDER_RULE, requestedVsBuiltOf, REPORT_CODES. enceinte/index.ts is M1-wall-04's (a wave earlier): WALL_LADDER_M1, gateLawProblems, waterGateId. kernel arena/index.ts: isSimpleRingRole. kernel facade/index.ts: StubMilestone. model schema/index.ts: M1_KINDS. The last three have no owner. M1-gold-03, M1-town-04, M1-fail-01 and M1-hard-02 import some of them.",
+   "evidence": "plat/packages/layout/src/pipeline/index.ts:18-43; plat/packages/layout/src/enceinte/index.ts; plat/packages/kernel/src/arena/index.ts; plat/packages/kernel/src/facade/index.ts; plat/packages/model/src/schema/index.ts; M1-index.json owns",
+   "required": "Give arena/index.ts to M1-kern-01, facade/index.ts to M1-kern-02 (then M1-pool-02) and schema/index.ts to M1-reg-03. Let the scaffold turn pipeline/index.ts and enceinte/index.ts into `export *` lines per file, or give a takesOver chain.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-18",
+   "severity": "fix",
+   "where": "work/base.json M1-scaf-01 part (6), forward names",
+   "problem": "The forward names cannot be written where the text puts them, and three are missing. They go \"in the file that will own it\", but records/walls.ts, records/districts.ts, records/buildings.ts, people.ts, types/, view/, edit/ and doctypes/ are not in the owns of the scaffold, and its own bar forbids touching an existing module's source outside them. Missing are Document (M1-con-05, used by the Exporter of M1-con-03), RelationRule (M1-con-02, used by M1-con-06) and SeamRun (M1-con-01, used by M1-con-04).",
+   "evidence": "M1-index.json owns of M1-scaf-01; work/base.json M1-scaf-01 builds (6) and exit bar 3; M1-con-03 interfaces (Exporter.write(doc, ...)); M1-con-06 builds \"RelationRule comes from @plat/model\"; M1-con-04 interfaces (TypedBoundary { outer: SeamRun[] })",
+   "required": "Name each file with its forward names, add them to the owns with a takesOver row for the contract item, and add Document, RelationRule and SeamRun to the list.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-19",
+   "severity": "fix",
+   "where": "work/base.json M1-con-02 (RaisedWayRecord)",
+   "problem": "The item replaces the NotBuilt brand of types/staged.ts, but the types/ folder belongs to M1-con-01 in the same wave. With the brand still there, the barrel exports RaisedWayRecord from both types/ and records/ and does not compile.",
+   "evidence": "plat/packages/model/src/types/staged.ts:10; M1-index.json owns of M1-con-01 (plat/packages/model/src/types/); work/base.json M1-con-02 builds",
+   "required": "Let the scaffold remove the alias and place the forward name in records/buildings.ts, or make M1-con-02 depend on a con-01 that has moved it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-20",
+   "severity": "fix",
+   "where": "work/base.json M1-scaf-02",
+   "problem": "Two files the item must change are not in its owns. tools/lint/index.test.mjs pins the list of nine whole-tree checks and the empty digest closure, and goes red when units, port-keys and the labels and render seeds are added. The words lastResort, fallback seed and attemptsTaken belong in kernel-boundary.mjs, not in its allowlist, and that check matches single words in the kernel only. The allow file of the units check has no path either.",
+   "evidence": "plat/tools/lint/index.test.mjs:48-51 and the \"digest closure\" suite (closure.outside is []); plat/tools/lint/kernel-boundary.mjs:20-30; M1-index.json owns of M1-scaf-02",
+   "required": "Add tools/lint/index.test.mjs, kernel-boundary.mjs with its test, and units.allow.json to the owns, and say how a two-word phrase and the model package are checked.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-21",
+   "severity": "fix",
+   "where": "work/base.json M1-scaf-01 test \"workspace shape\"",
+   "problem": "The test reads the table of M1.md as data. M1.md lies in docs/build-prep, outside plat/, and the repository-path rule refuses every path in plat/ that leaves it.",
+   "evidence": "plat/tools/lint/paths.mjs:1-22 (no import specifier, fixture path or build input resolves outside plat/); M1-scaf-01 tests, first row",
+   "required": "Put the package and folder table into plat/tools/scaffold/m1-workspace.json, written by the scaffold seat from section 8, and let the test read that file.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-22",
+   "severity": "fix",
+   "where": "M1.md section 8, scripts/build.mjs; work/render.json M1-app-01, M1-app-10",
+   "problem": "corepack pnpm build would fail from the scaffold until wave 6. build.mjs also makes the app bundle and the CLI bundle, but index.html and vite.config.ts come with M1-app-01 (wave 4), the page loads /src/main.ts, which M1-app-10 writes in wave 6, and api/src/cli/main.ts comes in wave 3. For the same reason the \"bundle\" test and the 180 KB bar of M1-app-01 cannot run in wave 4.",
+   "evidence": "docs/build-prep/M1/M1.md:530; work/render.json M1-app-01 (\"index.html loads /src/main.ts, which M1-app-10 writes\")",
+   "required": "State that build.mjs skips a bundle whose entry file is missing and prints it. Let M1-app-01 own a first src/main.ts that mounts the bare frame, taken over by M1-app-10.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-23",
+   "severity": "fix",
+   "where": "work/exit.json M1-town-03 (longest chain) with M1-town-02",
+   "problem": "M1-town-03 imports the test helpers that M1-town-02 writes, but the two items stand in the same wave with no dependency between them.",
+   "evidence": "work/exit.json M1-town-03 builds \"The helpers of the CITY assembly are written there and imported here as test files; none is copied\"; M1-index.json dependsOn of M1-town-03 has no M1-town-02",
+   "required": "Add M1-town-02 to dependsOn (the chain grows by 7 hours), or move deepFreeze and strictView into a testkit/src folder made by an earlier item.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-24",
+   "severity": "fix",
+   "where": "work/exit.json M1-fail-01, M1-hard-04 (@plat/testkit) using @plat/bench",
+   "problem": "Code and tests of the test kit cannot import the bench: the bench depends on the test kit, and the lint and the project references allow only that direction. M1-fail-01 uses bcityPlan and BcityRow. M1-hard-04 uses bcityPlan, runBcity, touchedFacesBar and fworkFlatness.",
+   "evidence": "plat/tools/lint/rules/dependency-direction.mjs:32-33; plat/packages/testkit/test/tsconfig.json (no bench reference); extends lists of the two items",
+   "required": "Move the plan and the town source (bcity/plan.ts, bcity/source.ts) into testkit/src and let the bench import them, or place these tests under plat/bench/test/.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-25",
+   "severity": "fix",
+   "where": "work/doc.json M1-port-09",
+   "problem": "The item uses H32, H128, compareKeys and sortedKeys of @plat/kernel, but @plat/port may import model, tables and content only, and its package.json gets exactly those. The import does not resolve and the lint refuses it.",
+   "evidence": "docs/build-prep/M1/M1.md section 2, table row @plat/port; M1-port-09 extends list; plat/packages/model/src/index.ts re-exports no kernel function",
+   "required": "Add @plat/kernel to the port's row in section 2, the scaffold and M1-scaf-02's table (kernel lies below model in the design's order).",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-26",
+   "severity": "fix",
+   "where": "work/exit.json M1-city-01",
+   "problem": "The test EX-41 asks for 0 hard violations on 600 towns at three rungs and four water settings in wave 5. None of the whole-town stages (M1-blu-01, M1-site-06, M1-sit-07, M1-wall-06, M1-plot-10) is a dependency, and the first whole towns are assembled and repaired only in wave 6. The item cannot pass its own test.",
+   "evidence": "M1-index.json dependsOn closure of M1-city-01; work/exit.json M1-city-01 tests EX-41; M1-town-02 and M1-town-03 are in wave 6",
+   "required": "In M1-city-01 test the verdict on a stand-in TownSource and on a few CITY towns, and leave the 600-town run to M1-city-02.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-27",
+   "severity": "fix",
+   "where": "work/base.json M1-con-06, M1-con-07, M1-con-08, M1-con-09, M1-con-10 (stub tests)",
+   "problem": "Each contract has a test that its stubs still refuse (\"cultureOf throws notBuilt\", \"the 5 slots refuse with M1-plot-10\", \"m1TableLoader.load throws\"). It goes red on the day the owner lands, and the owner may not edit it.",
+   "evidence": "tests: testkit/test/tables/contract/loader.test.ts, testkit/test/content/contract/stubs.test.ts, site/test/contract/contract.test.ts, testkit/test/plots/contract/stubs.test.ts, testkit/test/labels/contract/stubs.test.ts",
+   "required": "Word these tests as \"a stub, if still a stub, names its owner\", or put one stub test file per owner and list it as takesOver.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-28",
+   "severity": "fix",
+   "where": "work/content.json M1-tab-02 test T-V11-1 (b)",
+   "problem": "The test runs one town of each rung with recordReads and compares the readers. In wave 3 there is no town at TOWN or METROPOLIS and most readers have not landed, so the check has no subject.",
+   "evidence": "M1-index.json dependsOn of M1-tab-02; plat/packages/layout/src/pipeline/base.ts:166 (runBase refuses every rung but CITY)",
+   "required": "Run it on the M0 CITY here and move the three-rung run to M1-town-03 or M1-city-02 as an \"after\" bar.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-29",
+   "severity": "fix",
+   "where": "work/base.json M1-scaf-01; M1.md section 7",
+   "problem": "The landing tools know only M0. snapshot and landed read docs/build/M0-work.json, so no M1 item can be attributed or verified, although section 7 keeps the landed record as the rule. No item owns tools/landed or an M1 work file inside plat/.",
+   "evidence": "plat/tools/landed/snapshot.mjs:20 (WORK_FILE); M1-index.json: no item owns plat/tools/landed/ or plat/docs/build/M1-work.json",
+   "required": "Give M1-scaf-01 (or a small wave-0 item) tools/landed/ and plat/docs/build/M1-work.json, generated from the index with its owns, waves and takesOver.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-30",
+   "severity": "fix",
+   "where": "M1.md section 8 row @plat/port; work/doc.json M1-port-02, M1-port-08",
+   "problem": "The folder port/src/adapters is not in the scaffold table, and the barrel rule leaves out any folder named adapters. SF_FP_INTEGRATION_2026_09_23 therefore never leaves the package, though M1-port-05 and M1-port-06 import it by package name.",
+   "evidence": "docs/build-prep/M1/M1.md section 8 (\"contract, digest, creation, binding\"); plat/tools/scaffold/workspace.test.mjs:166; extends lists of M1-port-05 and M1-port-06",
+   "required": "Add the folder with an index.ts owned by M1-port-02 and a barrel line, or rename it to lines/. State in section 8 how the barrel test treats adapters in model and port.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-31",
+   "severity": "fix",
+   "where": "M1-scaf-01 (8 h), M1-net-04 (8 h), M1-sit-07 (8 h), M1-plot-10 (7 h), M1-site-06 (8 h)",
+   "problem": "These items are more than one sitting. M1-scaf-01 makes nine packages, about 145 module folders, two vendored libraries with their scan, four adapters, 29 harness rows and rewritten workspace tests. M1-net-04 wires six changes into growth, two of them new algorithms (the pull cap, the re-traced top-up). M1-sit-07 rebuilds S3 in 13 steps with two ladders and six hard rows. M1-plot-10 wires nine parts into five stages with overlays and nine suites. M1-site-06 joins every water kind and must hold on ten site types.",
+   "evidence": "work/base.json, work/layout.json, work/plots.json, work/content.json: builds and tests of the five items",
+   "required": "Split each in two: scaf-01 as in finding 07; net-04 into (1) with (4) and (2) with (3); sit-07 into the construction and the ladders with the hard rows; plot-10 into the eager part and the district part; site-06 into the entry with its readers and the ten-site suite.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "buildability-32",
+   "severity": "fix",
+   "where": "M1.md section 8, tsconfig of @plat/testkit and @plat/bench",
+   "problem": "47 planned test files are browser tests that touch document, HTMLElement, canvas and MessageChannel in page functions, and bench/src/calibrate/canvas.ts paints on a canvas. Only render, export, api and app get the DOM library; the test kit and the bench stay on ES2022 with node types, so these files do not type-check.",
+   "evidence": "docs/build-prep/M1/M1.md section 8 (\"render, export and api add DOM; app adds DOM and DOM.Iterable\"); plat/tsconfig.base.json lib ES2022; plat/packages/testkit/src/crosshost/runner.ts:202 (M0 works around it with globalThis casts)",
+   "required": "Add DOM to the lib of testkit/test, bench and bench/test in the scaffold, and keep the lint that forbids DOM names in model packages.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "buildability-33",
+   "severity": "fix",
+   "where": "work/content.json M1-ink-01, M1-ink-02 (tests in packages/tables/test/rows)",
+   "problem": "The tests compute CIEDE2000 contrasts and type the file as StyleSheet, but @plat/tables sees neither @plat/render, where deltaE2000 and StyleSheet are made, nor the test kit. The seat would have to write a second copy of the colour formula.",
+   "evidence": "plat/tools/lint/rules/dependency-direction.mjs:29 (tables may import kernel, model and tables); M1-ink-01 extends list and tests; M1-ren-02 creates @plat/render:deltaE2000",
+   "required": "Move the contrast, chroma and type checks to packages/testkit/test/tables/styles/ and add that folder to the owns, with M1-ren-02 as the \"after\" item for the contrast row.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-34",
+   "severity": "note",
+   "where": "work/render.json M1-ren-11, M1-ren-12, M1-ren-15 (*.nightly.test.ts)",
+   "problem": "The vitest projects take every test/**/*.test.ts, so files named *.nightly.test.ts run in corepack pnpm test on every landing.",
+   "evidence": "plat/vitest.config.ts (pkg(): include test/**/*.test.ts)",
+   "required": "Let the scaffold exclude **/*.nightly.test.ts from the projects and let M1-tier-01 run them in the nightly tier.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-35",
+   "severity": "note",
+   "where": "work/content.json M1-tab-03 (agreed note)",
+   "problem": "The sweep edits the notes of all thirteen M0 data files, but the item owns only bands.json and lattice.json. The other files belong to later items or, like regimes.json and district.json, to nobody.",
+   "evidence": "M1-index.json owns of M1-tab-03 against its builds \"sweeps the thirteen M0 data files once\"",
+   "required": "Add the eleven files to its owns with takesOver rows for M1-blu-01, M1-site-04, M1-tab-04, M1-dist-02 and M1-wall-01.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "buildability-36",
+   "severity": "note",
+   "where": "work/render.json M1-app-01, M1-app-06, M1-app-07, M1-app-10",
+   "problem": "These work items carry their own wave and hours, which differ from the index (wave 3 against 4; M1-app-10 wave 5 and 7 h against wave 6 and 8 h). A seat reads the work item first.",
+   "evidence": "work/render.json fields wave and hours; M1-index.json",
+   "required": "Drop wave, hours, owns and package from the work items or refresh them from the index.",
+   "status": "CONFIRMED"
+  }
+ ]
+}

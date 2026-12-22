@@ -258,7 +258,8 @@
    "created": "2026-12-22T18:29:00Z",
    "round": "M1's BUILD SPEC, a draft (docs/build-prep/M1/; launch-FB.md; J834): the hand-downs, the refreshed inventory, the plan, the items, a validator, the check",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done: M1's build spec handed back @ 1febd5ba and taken over (J847), archived"
   },
   {
    "letter": "FC",

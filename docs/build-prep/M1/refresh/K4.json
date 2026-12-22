@@ -1,0 +1,802 @@
+{
+ "clauses": [
+  {
+   "n": 20,
+   "clause": "The B-CITY harness at all three rungs: B-CITY-lite (50 seeds per rung x 4 water settings) in PR and B-CITY (1 000 seeds x 4 x 3 rungs) nightly, on the bcity seed family with its collision rule, running the §5.3 invariant suite and the nightly max-clause screen, in place of the two M0 stand-in jobs",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.2 l.19046",
+    "ARCHITECTURE.md §13.8 l.21085",
+    "ARCHITECTURE.md §13.8 l.21086",
+    "V12-calibration.md §2.4 l.440"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "hard invariants: 0 per 1 000 cities; soft within band",
+    "T-V12-16: first 50 seeds of a setting = B-CITY-lite",
+    "PR tier <= 15 min on 8 cores; nightly <= 4 h on 16 cores"
+   ],
+   "group": "B-CITY harness"
+  },
+  {
+   "n": 49,
+   "clause": "§12's comfort-level timing at TOWN and CITY (item 119): T119-1's target report at each rung's bottom, default and top, and T119-2's wait timer on the waits M1 lands (a generate, an export), in §12.1's timing phase; V11 C9's `perf.qualitySpend` row shipped empty (its check is M2b's)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.1 l.18182",
+    "ARCHITECTURE.md §13.2 l.20409",
+    "ARCHITECTURE.md §13.2 l.20411",
+    "ARCHITECTURE.md §13.8 l.21144",
+    "ARCHITECTURE.md §12.10 l.18798",
+    "V12-calibration.md §3.15.9 l.2616"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T119-1: reported target met / target miss, gates nothing",
+    "T119-2 = R12-31: p95 <= 10 000 ms, five seeds per wait kind at the rung top",
+    "T-V12-50 (TOWN, CITY)"
+   ],
+   "group": "timing: comfort level"
+  },
+  {
+   "n": 52,
+   "clause": "Volume 12's rig share W2, product side: `@plat/testkit/metrics` with `METRICS` under V12's catalogue ids (M0's own street-curve ids replaced), `measureInputOf` with the enclosure profile, the MFCG shore split and the two derived features, `plat measure`, `plat baselines check / aggregate`, `plat parity` to V12 §3.5 with dashboard, CSV and `history.jsonl`; `@plat/testkit/seeds`; the panel engine (`PanelSpec` with `sitting`, `plat d5 seeds / render / verdict`, the widened `D5Record`); the register with §13.7's letters and the M1–M2b constants, `--check`, and `--defaults --milestone`",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §2.1 l.238",
+    "V12-calibration.md §2.4 l.440",
+    "V12-calibration.md §3.4 l.1101",
+    "V12-calibration.md §3.5 l.1277",
+    "V12-calibration.md §3.9 l.1803",
+    "V12-calibration.md §3.11 l.2038",
+    "V12-calibration.md §5.1 l.3022"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-1, T-V12-2, T-V12-4, T-V12-5, T-V12-7, T-V12-16, T-V12-17, T-V12-20 (see clause 95)"
+   ],
+   "group": "V12 rig (W2)"
+  },
+  {
+   "n": 53,
+   "clause": "The product side of V12 W2's M-1 metric rows: `street.detour`, `street.cyclesPerKm2`, `plot.minWidth`, `fg.streetwallGap100`, `bldg.pairing`, `ftg.ringBlock` (each with its rows in baselines.json), `draw.contrast` and `draw.hairline` (our floors, no reference row by design), and `fg.recoverability`; the research-side cross-check within 0.01 is clause K4-1's",
+   "sources": [
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §3.4 l.1237",
+    "V12-calibration.md §3.4 l.1242",
+    "ARCHITECTURE.md §8.5 l.15262"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-3: agreement within the metric tolerance; recoverability within 0.01"
+   ],
+   "group": "V12 rig: M-1 metric rows"
+  },
+  {
+   "n": 55,
+   "clause": "V12 W7 at M1: item 111's rate specs `T111d.water.river / .lake / .coast` and its pin `item111.water`; item 116's `view.limitStop`; the `--trial` entry; the edge suite's M1 rows (V12 §3.16)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §3.15.1 l.2488",
+    "V12-calibration.md §3.15.6 l.2570",
+    "V12-calibration.md §2.13 l.888",
+    "V12-calibration.md §2.14 l.957",
+    "V12-calibration.md §3.16.1 l.2866"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T111-3: exact binomial at 0.01 over >= 200 towns per kind and rung",
+    "T111-5: byte-identical",
+    "T116-1: 0 reachable stops beyond the limit"
+   ],
+   "group": "V12 rig (W7)"
+  },
+  {
+   "n": 62,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.6 l.20858",
+    "ARCHITECTURE.md §13.6 l.20875",
+    "ARCHITECTURE.md §13.6 l.20882",
+    "ARCHITECTURE.md §13.6 l.20958",
+    "V12-calibration.md §3.9 l.1812"
+   ],
+   "mark": "needs-crossing",
+   "why": "the seeds, PLAT renders, engine and record are buildable today, but the FTG side reads `ftg-captures.json`, which is not in plat/ (no plat/goldens/ exists), the MFCG and FTG images are assembled research-side, and the answers are the owner's; unrated after seven days it is recorded provisional - not rated and does not gate",
+   "m0": [],
+   "crossing": [
+    "plat/goldens/d5/M1/ftg-captures.json (9 FtgCapture rows: 3 per rung, id, water, population)",
+    "the research-side panel: MFCG renders by the d5-mfcg formula, the FTG captures, the sealed key",
+    "the owner's sitting (answers.json)"
+   ],
+   "tests": [
+    "30 MFCG pairs and 9 FTG pairs; O12(a) strip at 6 / 7 / 8 px; status diagnostic",
+    "T-RIG-3",
+    "T-V12-17, T-V12-18, T-V12-19, T-V12-51"
+   ],
+   "group": "D-5 first run"
+  },
+  {
+   "n": 63,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.7 l.21052",
+    "ARCHITECTURE.md §13.5 l.20811"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "tier-6 omissions of requested features: 0",
+    "degraded (tiers 4-5): <= 5 % of requested features; fallback 5 instead of 3 tier-3 attempts"
+   ],
+   "group": "B-CITY-lite exits"
+  },
+  {
+   "n": 64,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "plots with access: 100 %"
+   ],
+   "group": "B-CITY-lite exits"
+  },
+  {
+   "n": 65,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20808"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "requested population within +/- 5 % on >= 95 % of seeds"
+   ],
+   "group": "B-CITY-lite exits"
+  },
+  {
+   "n": 66,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.4 l.6805",
+    "ARCHITECTURE.md §13.5 l.20789",
+    "ARCHITECTURE.md §13.5 l.20790",
+    "ARCHITECTURE.md §13.5 l.20787"
+   ],
+   "mark": "when-m0-lands",
+   "why": "the reference rows and ng-faces.json have crossed; what still waits is M0's own gate: its two statistics runs on those files and its time verdict, whose fallbacks §16 applies before M1 and the re-run inherits",
+   "m0": [
+    "M0-c-07a",
+    "M0-c-07b",
+    "M0-t-01"
+   ],
+   "crossing": [],
+   "tests": [
+    "S4 + S5 + S8 <= 100 ms at CITY",
+    "block-area KS <= 1.25 x the seed-to-seed spread; 4-way share organic 0-15 %; MFCG street signature by the band rule",
+    "no turn cliff; 0 whole-map restarts on 1 000 seeds"
+   ],
+   "group": "fusion gate re-run"
+  },
+  {
+   "n": 67,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.3 l.18254",
+    "ARCHITECTURE.md §12.3 l.18292",
+    "ARCHITECTURE.md §12.10 l.18768",
+    "ARCHITECTURE.md §12.10 l.18769",
+    "ARCHITECTURE.md §12.1 l.18168"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-1: p95 of T/L(B) <= 1.10 at every size; TOWN 20 ms + 60 us x B, CITY 40 ms + 50 us x B",
+    "R12-2: pool p95 below single worker; identical digests at pool sizes 0-3",
+    "in-Chrome re-measure: the Chrome figure rules where it differs by more than +/- 15 %"
+   ],
+   "group": "timing: model budgets"
+  },
+  {
+   "n": 69,
+   "clause": "The figure-ground metrics against MFCG's crossed recoverability rows; the contrast matrix; the `ink` symbolisation census; label floors and counts (quarter labels against MFCG's crossed `quarter.count` rows); hairline fidelity",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §8.5 l.15262",
+    "ARCHITECTURE.md §13.5 l.20793",
+    "ARCHITECTURE.md §13.5 l.20802",
+    "ARCHITECTURE.md §9.4 l.16307",
+    "ARCHITECTURE.md §8.3 l.14767",
+    "ARCHITECTURE.md §8.3 l.14779"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "fg.recoverability >= MFCG - 0.03: 0.840 / 0.720 / 0.494 at sizes 40 / 80 / 130",
+    "casing width +/- 0.1 px",
+    "outline share <= 25 %; round joins >= 99.9 %",
+    "quarter labels: +/- 1 of 9 / 12 / 18 (§9.4) against crossed medians 8.5 / 12.5 / 16 (§13.5)",
+    "area-label cap height >= 7 px; glyph area inside its face >= 99 %"
+   ],
+   "group": "figure-ground and drawing checks"
+  },
+  {
+   "n": 72,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20801",
+    "ARCHITECTURE.md §13.5 l.20756"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "walled.share by the band rule from the crossed rows: 0.747-1 / 0.769-1 / 0.785-1 at sizes 40 / 80 / 130 (upper edge clamped to 1 by this reader)",
+    "ribbon.share: 0.502-0.910 / 0.496-0.777 / 0.395-0.615"
+   ],
+   "group": "parity exits"
+  },
+  {
+   "n": 73,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20815",
+    "V12-calibration.md §3.4 l.1197"
+   ],
+   "mark": "needs-crossing",
+   "why": "the six reference values have crossed, but V12 §3.4.2 standardises each of the eight signature components by the rung's pooled deviation over both references' vectors, and no row or note in baselines.json holds those deviations, so our value cannot be put on the same scale; the metric itself can be built now",
+   "m0": [],
+   "crossing": [
+    "the eight pooled component deviations per rung (TOWN, CITY, METROPOLIS) behind the variety.dispersion rows"
+   ],
+   "tests": [
+    "variety.dispersion >= the larger reference: 3.29 / 3.48 / 3.36 z at TOWN / CITY / METROPOLIS"
+   ],
+   "group": "parity exits"
+  },
+  {
+   "n": 79,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20756",
+    "V12-calibration.md §3.5.3 l.1291",
+    "V12-calibration.md §3.5.5 l.1304",
+    "V12-calibration.md §2.3 l.416",
+    "ARCHITECTURE.md §13.5 l.20736"
+   ],
+   "mark": "needs-crossing",
+   "why": "baselines.json has crossed (491 rows) and the report can be built on it today; two inputs of the band rule as the design states it are absent: the KS clause compares ours with each reference seed singly while a distribution row holds one pooled histogram, and the matched population reads the reference's median building count, which no row holds",
+   "m0": [],
+   "crossing": [
+    "per-seed histograms for the 17 target distribution rows (block.area 5, cut.length 7, plot.minWidth 5)",
+    "MFCG median building count over the ten-seed sweep at sizes 40 / 80 / 130 (§12.2 has the one-seed counts 1 475 / 5 242 / 13 091)",
+    "the variety deviations of clause 73"
+   ],
+   "tests": [
+    "target rows: ours inside the band of V12 §3.5.2",
+    "distribution rows: median KS <= 1.25 x the reference spread at p90",
+    "an M-1 cell without its row reads fail"
+   ],
+   "group": "parity report"
+  },
+  {
+   "n": 83,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.3 l.18312",
+    "ARCHITECTURE.md §12.10 l.18770"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-3: no confirmed outlier; median of three re-timed T/L(B) <= 1.25, the 20 highest re-timed"
+   ],
+   "group": "timing: max clause"
+  },
+  {
+   "n": 91,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.8 l.18641",
+    "ARCHITECTURE.md §12.10 l.18792"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-25: TOWN <= 40 MB, CITY <= 110 MB, all threads, at pool sizes 0 and 3; canvases within §8.8's tier ceilings"
+   ],
+   "group": "memory"
+  },
+  {
+   "n": 95,
+   "sources": [
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §7.1 l.3153",
+    "V12-calibration.md §7.1 l.3155",
+    "V12-calibration.md §7.1 l.3156",
+    "V12-calibration.md §7.1 l.3158",
+    "V12-calibration.md §7.1 l.3169",
+    "V12-calibration.md §7.1 l.3184"
+   ],
+   "mark": "needs-crossing",
+   "why": "most of the exit runs in plat/; T-V12-3, T-V12-6 and T-V12-32's five-export clause are research-side runs whose verdicts reach the exit record as output hashes, T-V12-17 to T-V12-19 need the panel's crossed files, and T-V12-4 reads back a metric GeoJSON export that §13.3 dates M3a",
+   "m0": [],
+   "crossing": [
+    "plat/goldens/d5/M1/ftg-captures.json",
+    "verdict hashes of the research-side checks T-V12-3 and T-V12-6 (with T-V12-32's MFCG clauses)",
+    "the sitting's answers.json, key.json and key.commit, or the provisional record"
+   ],
+   "tests": [
+    "T-V12-1 to T-V12-7",
+    "T-V12-16 to T-V12-20",
+    "T-V12-22",
+    "T-V12-32 (MFCG clauses)",
+    "T-V12-51"
+   ],
+   "group": "V12 rig exit (W2)"
+  },
+  {
+   "n": 96,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21103",
+    "ARCHITECTURE.md §13.2 l.19258",
+    "ARCHITECTURE.md §13.2 l.19275",
+    "ARCHITECTURE.md §13.2 l.19287",
+    "ARCHITECTURE.md §13.2 l.19322",
+    "ARCHITECTURE.md §13.2 l.19461",
+    "ARCHITECTURE.md §13.2 l.19472",
+    "ARCHITECTURE.md §13.2 l.19482",
+    "ARCHITECTURE.md §13.2 l.19484",
+    "ARCHITECTURE.md §13.2 l.20292",
+    "ARCHITECTURE.md §13.2 l.20294",
+    "ARCHITECTURE.md §13.2 l.20296"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T13-1: 0 sky allocations",
+    "T14-1: TOWN draw within +/- 3 s.e. over 1 000 seeds; sewers on 100 % of CITY and METROPOLIS",
+    "T16-4: detour factor within its band (default factor 1.3; the design gives the band no number)",
+    "T23-1: registry test",
+    "T43-1: receded share within +/- 0.05",
+    "T43-2: 0.71 cm",
+    "T43-3",
+    "T43-4: 4.8 m and 2 m",
+    "T43-5",
+    "T45-1: compactness >= 0.75",
+    "T54-1: 100 % of footprints",
+    "T55-1: trees of <= 64 leaves",
+    "T111-2",
+    "T111-3: exact binomial at 0.01",
+    "T111-5: byte-identical"
+   ],
+   "group": "scheduled bars"
+  },
+  {
+   "n": 97,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21104",
+    "ARCHITECTURE.md §13.2 l.19475",
+    "ARCHITECTURE.md §13.2 l.19477"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T46-1: main gates = the reduced N1 exactly",
+    "T47-1: seeded districts below the median area on >= 90 % of B-CITY seeds"
+   ],
+   "group": "scheduled bars"
+  },
+  {
+   "n": 101,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21108",
+    "ARCHITECTURE.md §13.2 l.19512"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T65-7: geology and relief shares within +/- 3 s.e. over 1 000 seeds per class"
+   ],
+   "group": "scheduled bars"
+  },
+  {
+   "n": 103,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21167",
+    "ARCHITECTURE.md §13.5 l.20848",
+    "ARCHITECTURE.md §13.5 l.20850",
+    "ARCHITECTURE.md §13.6 l.21013",
+    "ARCHITECTURE.md §13.7 l.21070",
+    "ARCHITECTURE.md §13.8 l.21186"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-RIG-1",
+    "T-RIG-2",
+    "T-RIG-3 (with the first panel)",
+    "T-RIG-4: skip share > 10 % enters known-defects",
+    "T-RIG-5"
+   ],
+   "group": "rig edges"
+  },
+  {
+   "n": 104,
+   "clause": "B-EDGE rows and T-ER rows whose mechanisms land at M1, EP-20's island, fjord and narrow-valley fixtures, EP-23's S5b / S5c part, the rung and preset sweeps, and the frame column's drawn clause; the deck-plot column of the combination table goes with item 110's deck plots at M3a (§16), although plat's coverage table still tags it M1",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21165",
+    "ARCHITECTURE.md §13.8 l.21166",
+    "ARCHITECTURE.md §4.13 l.9791",
+    "ARCHITECTURE.md §8.11 l.15984",
+    "ARCHITECTURE.md §9.7 l.16434",
+    "ARCHITECTURE.md §11.6 l.18122",
+    "ARCHITECTURE.md §16 l.22067"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "B-EDGE: the stated outcome, 0 per 1 000",
+    "T-ER-01: every band list within its figures + 25 %, 0 allocation failures",
+    "T-ER-08: 0 stops reachable beyond the limit"
+   ],
+   "group": "edge suites"
+  },
+  {
+   "n": 108,
+   "sources": [
+    "ARCHITECTURE.md §5.1 l.10082",
+    "ARCHITECTURE.md §13.2 l.19065"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "F-WORK hit rate at a band top <= its bottom + 1 per 1 000 batches; fallback perUnit = p99.9 x 1.5"
+   ],
+   "group": "cost model"
+  },
+  {
+   "n": 116,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21086",
+    "ARCHITECTURE.md §12.1 l.18173",
+    "ARCHITECTURE.md §13.2 l.19060"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the phase <= 20 min, batches <= 60 s, calibration scores within 5 %",
+    "at most 20 generations x 3 re-timed per rung"
+   ],
+   "group": "nightly timing phase"
+  },
+  {
+   "n": 117,
+   "clause": "The MFCG street-signature rows that measure lots, on real plots and buildings instead of M0's block-axis proxy: R4 within 60 / 120 / 250 m and wall alignment by distance band as gates, and lots per block",
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20789",
+    "V12-calibration.md §3.4 l.1162",
+    "V12-calibration.md §3.4 l.1167"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "bldg.r4.60 crossed medians 0.854 / 0.927 / 0.955, by the band rule",
+    "bldg.wallAlign 0-40 m crossed medians 4.37 / 3.48 / 3.00 deg",
+    "blockc.lotsPer crossed median 9 at every size"
+   ],
+   "group": "parity: lot-measured rows"
+  },
+  {
+   "n": 121,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21085",
+    "ARCHITECTURE.md §13.8 l.21089"
+   ],
+   "mark": "when-m0-lands",
+   "why": "denylist.json has crossed; the PR job stays pending until the scan has been run and its allow entries reviewed on that file",
+   "m0": [
+    "M0-k-07"
+   ],
+   "crossing": [],
+   "tests": [
+    "PR tier <= 15 min on 8 cores, + 10 % fails over budget; fallback B-CITY-lite at 25 seeds, fuzz at 5 x 10^3"
+   ],
+   "group": "tier budgets"
+  },
+  {
+   "n": 122,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21086",
+    "ARCHITECTURE.md §13.5 l.20827"
+   ],
+   "mark": "when-m0-lands",
+   "why": "baselines.json has crossed; the nightly job declares the two phase-a run items as its reviewers and stays pending until both have run on that file",
+   "m0": [
+    "M0-b-05a",
+    "M0-c-07a"
+   ],
+   "crossing": [],
+   "tests": [
+    "nightly tier <= 4 h on 16 cores, one B-REF run per parity preset inside it",
+    "V12 §6: B-REF nightly <= 20 CPU-min"
+   ],
+   "group": "tier budgets"
+  },
+  {
+   "n": 129,
+   "clause": "M0's spike-city bars re-run on B-CITY / B-CITY-lite (C-0015): the determinism spike's bars, the digest bars at §6.2's CITY counts, the matching routine on real anchors, the skeleton corpus on B-CITY-lite's footprints and faces; every M0 item behind them has landed",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19082",
+    "ARCHITECTURE.md §13.1 l.18946",
+    "ARCHITECTURE.md §13.3 l.20634",
+    "ARCHITECTURE.md §6.3 l.11208"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "digests identical on five engines, 100 seeds, workers on and off",
+    "digest maintenance <= 5 % of stage time; full recompute <= 150 ms at CITY",
+    "matching <= 2 us per point-anchored and <= 20 us per overlap-anchored entity",
+    "0 crashes on the skeleton corpus"
+   ],
+   "group": "M0 bars re-run on B-CITY"
+  },
+  {
+   "n": 130,
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20792",
+    "ARCHITECTURE.md §16 l.22063"
+   ],
+   "mark": "when-m0-lands",
+   "why": "baselines.json and ng-faces.json have crossed; the M0 runs that apply the re-fitted depth rows and calibrate `cut.flattenM` on them have not landed, and the B-CITY re-run reads their cells",
+   "m0": [
+    "M0-b-05a",
+    "M0-b-05b"
+   ],
+   "crossing": [],
+   "tests": [
+    "sigma within +/- 0.02 of 0.084 (plain) and 0.094 (ring)",
+    "corner within 0.10 of mid-course >= 80 %",
+    "arrivals >= 85 deg on >= 95 %",
+    "fillet share within +/- 0.05",
+    "cut-length KS <= 1.25 x the spread"
+   ],
+   "group": "bent-cut re-run"
+  },
+  {
+   "new": "K4-1",
+   "clause": "The research-side half of V12 W2: `build_sitting.py` with its storage fallback, the panel script that writes `ftg-captures.json` and prepares the MFCG and FTG sides, and the checks `check_t3.py` (every M-1 row, and recoverability on M1's golden renders) and `check_t6.py` (the recorded MFCG exports), each verdict entering the exit record as an output hash",
+   "sources": [
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §7.1 l.3155",
+    "V12-calibration.md §7.1 l.3158",
+    "V12-calibration.md §7.1 l.3171",
+    "ARCHITECTURE.md §13.6 l.20965"
+   ],
+   "mark": "research-side",
+   "why": "it reads captures and runs outside plat/; an implementer seat supplies only the released CLI, the golden renders and the PNGs",
+   "m0": [],
+   "crossing": [
+    "the output hashes of the two checks",
+    "plat/goldens/d5/M1/ftg-captures.json"
+   ],
+   "tests": [
+    "T-V12-3: within tolerance; recoverability within 0.01",
+    "T-V12-6: gross cover to three decimals, gates exactly, R4 within 0.02",
+    "T-V12-19"
+   ],
+   "group": "V12 rig: research side"
+  },
+  {
+   "new": "K4-2",
+   "clause": "V12 W7's exit at M1: the harness edge rows whose mechanisms land at M1, the parity-preset feature fixtures for M1's features, item 111's wiring, item 116's statistic and the TOWN and CITY wait timer (October's clause 95 holds W2's exit only)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §7.1 l.3194",
+    "V12-calibration.md §7.1 l.3195",
+    "V12-calibration.md §7.1 l.3196",
+    "V12-calibration.md §7.1 l.3200",
+    "V12-calibration.md §7.1 l.3202"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-42",
+    "T-V12-43 (M1 features)",
+    "T-V12-44 (T111-2, T111-3, T111-5)",
+    "T-V12-48 (item 116)",
+    "T-V12-50: a planted 11-second wait fails"
+   ],
+   "group": "V12 rig exit (W7)"
+  },
+  {
+   "new": "K4-3",
+   "clause": "The bar registrations M1's scheduled bars rest on: `NoOpPin` in its `offForm` kind for `item111.water` with its off-state set, `StatBarSpec` with the `rate` rule for `T111d.water.*`, and `BenchBarDef` for T16-4 and T119-2 — a part of engines whose build steps V12 §8.2 places at M3a (pins, W5) and M2b (statbar, W3)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §8.2 l.3247",
+    "V12-calibration.md §8.2 l.3246",
+    "V12-calibration.md §2.13 l.891",
+    "V12-calibration.md §2.1 l.301",
+    "ARCHITECTURE.md §13.2 l.19224",
+    "V11-content.md §8 l.5191"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T111-3",
+    "T111-5",
+    "T16-4",
+    "T119-2"
+   ],
+   "group": "bar engines, M1 part"
+  },
+  {
+   "new": "K4-4",
+   "clause": "V12 §6's harness budgets due at M1, measured and each with its pre-decided change",
+   "sources": [
+    "V12-calibration.md §6 l.3097",
+    "V12-calibration.md §7.1 l.3181"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "measureInputOf <= 15 ms at CITY, <= 45 ms at METROPOLIS",
+    "geo metrics of one town <= 300 ms / <= 900 ms",
+    "render metrics <= 1.5 s / <= 4 s",
+    "crossing check of 5 000 rows <= 30 s; register check <= 10 s",
+    "panel assembly <= 10 min",
+    "item 119 waits <= 30 min per milestone run"
+   ],
+   "group": "V12 rig budgets"
+  },
+  {
+   "new": "K4-5",
+   "clause": "The cost-model tests: every stage timed on nine sizes with five seeds each, its log-log slope against its declared work measure, the per-rung laws fitted on the same runs, and the batch cost bounded by the touched faces; METROPOLIS sizes reported at M1 and gating from M2b",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19060",
+    "ARCHITECTURE.md §13.2 l.19066",
+    "ARCHITECTURE.md §13.2 l.19068"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "slope <= 1.15 for a stage declared linear",
+    "slope <= 1.25 for one declared n log n",
+    "batch counts within a constant x the touched faces"
+   ],
+   "group": "cost model"
+  },
+  {
+   "new": "K4-6",
+   "clause": "The milestone tier's M1 contents: the parity report at 100 of our seeds per setting, METROPOLIS control sweeps, the D-5 renders, §12.3's pool comparison at TOWN and CITY, and memory and document-size tests at every rung",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21087",
+    "V12-calibration.md §3.5.5 l.1304"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "milestone tier <= 12 h on 16 cores",
+    "100 seeds per setting against the ten-seed references"
+   ],
+   "group": "milestone tier"
+  },
+  {
+   "new": "K4-7",
+   "clause": "Visual regression and the option-interaction matrix: the golden suite rendered per preset, band and backend against stored PNGs with a per-preset threshold, the no-fills and no-outlines renders legible, and every pair of toggles diffed (the design dates neither line; M1 is PLAUSIBLE, because the goldens' PNGs and `ink` start there)",
+   "sources": [
+    "ARCHITECTURE.md §13.4 l.20656",
+    "ARCHITECTURE.md §13.2 l.19214",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "per-preset SSIM / pixel threshold (no number in the design)",
+    "no option silently disables another"
+   ],
+   "group": "visual regression"
+  },
+  {
+   "new": "K4-8",
+   "clause": "The stage property suites of §13.2 for the stages M1 builds: coast and island outlines, plots on concave, notched and curved blocks, prefix-stable roster, the `ringed` fixture, the `wealthLevel` sweep, heights, 0 `E_KEPT` on the one-click path, strips and gates on their traces, decks, and the walled coastal harbour fixtures",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19095"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "10 000 outlines per intent: 0 self-intersections, 0 untyped loops",
+    "roster superset on 1 000 seeds",
+    "`ringed`: >= 3 closed rings, radius CV <= 10 %",
+    "heights on 100 %",
+    "trace within 40 m of its boundary",
+    "harbour route <= 1.5 x the least-cost path"
+   ],
+   "group": "stage property tests"
+  },
+  {
+   "new": "K4-9",
+   "clause": "The nightly cross-platform golden run on M1's towns: per-stage model digests and derived-complete digests beside the placement digests of clause 71, on five engines with workers on and off at pool sizes 0 and 3",
+   "sources": [
+    "ARCHITECTURE.md §13.3 l.20634",
+    "ARCHITECTURE.md §13.2 l.19082",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "identical digests on every engine; one differing digest fails the night"
+   ],
+   "group": "cross-engine goldens"
+  },
+  {
+   "new": "K4-10",
+   "clause": "§13.1's constructive cases whose mechanism is M1's: the pool, overlay and frozen-copy cases, and B-CITY-lite's irregular footprints and faces in the skeleton set (the transient arena's fixtures go with clause 38)",
+   "sources": [
+    "ARCHITECTURE.md §13.1 l.18932",
+    "ARCHITECTURE.md §13.1 l.18949"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "B-FUZZ: 0 crashes, 0 hangs, 0 invalid outputs; 10^4 per primitive in PR, 10^6 nightly"
+   ],
+   "group": "kernel fixtures"
+  }
+ ],
+ "notes": [
+  "CONFIRMED by a script over baselines.json: it holds rows for every metric id clauses 53, 66, 69, 72, 73, 117 and 130 name; draw.contrast and draw.hairline have no row and need none (V12 §3.4.2: our floors). plat/goldens/, plat/calibration/ and plat/tests/ do not exist yet.",
+  "Count change against October: of this share's needs-M-1 clauses, 53, 69, 72 and 117 are buildable now; 66, 121, 122 and 130 wait on unlanded M0 run items; 62, 73, 79 and 95 still miss a crossing. No clause of this share is struck.",
+  "C-0180 (3): M0's registry uses its own ids street.turnPer100m, street.headingChange50m, street.turnStep10m and growth.drift600m; the crossed rows are street.turn100, street.entropy50 and street.stepHist. No M0 metric reads those rows until the ids are aligned (clause 52).",
+  "18 time.* rows crossed with n = 0 (contended or unmeasured), MFCG's three time.model rows among them, so §13.5's generation-time clause against MFCG rests on the timings printed in §12.2, not on a baselines row; those rows read reported.",
+  "Clause 49, 67, 83, 91 and 116 are buildable now as harness work; their verdicts are runs on §12.1's reference machine. R12-7 (clause 82, another reader's) also names the low-end device, an i3-10110U class machine: an external input nobody has recorded as available.",
+  "NG rows at M1 are read on NG's own face shapes from ng-faces.json (V12 §3.4.4, l.1256); V12 §3.5.5 step 2's ng-counts.json is M5's file.",
+  "§4.14 (13) keeps the culture layer single-valued through M2b; its envelope, recognition and dispersion bars get no row in §13.8 and no M1 cell. PLAUSIBLE: no M1 bar in this share comes from the culture layer, although §4.14 (1) and (15) call their form '§16's M1 form'.",
+  "The open design finding G127-scope-01 says §13.2 lacks owner rule 127 (e)'s bars; nothing in §13.8 schedules them, so none is counted at M1.",
+  "M-W0h, M-ENC and the B-WORLD, B-SITE, B-CROP and B-25D benches start after M1 or later (§16's preamble); §13's opening names them in the PR tier without an M1 date. No M1 clause.",
+  "R12-32 (progress) is read with R12-31's waits, but §13.8 dates T119-3 at M3b with volume 9's progress view; bars.json leaves it out.",
+  "T-ER and EP milestones are PLAUSIBLE where §13.8 says only 'the milestone that lands each row's mechanism'; this reader took the rows whose mechanism §16's M1 cell names. EP-11 and EP-12 (S12) are left out because §16 puts S12 at M2b.",
+  "The volumes' own M1 bars outside V12 (T-V9-1, T-V9-15 and T-V9-21 of V09 AP1; V11 C1's exit) belong to other readers and are not in bars.json."
+ ]
+}

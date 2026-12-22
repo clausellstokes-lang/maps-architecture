@@ -1,0 +1,792 @@
+{
+ "clauses": [
+  {
+   "n": 12,
+   "clause": "The `ink` preset at the city and district bands on the Canvas2D tile pyramid, drawn without the light pass (the lighting model lands with `lit` at M2b); its close-up and building bands, the `states` rows, entrance ticks and the relief tier are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.2 l.14635",
+    "ARCHITECTURE.md §8.5 l.15203",
+    "ARCHITECTURE.md §8.8 l.15421",
+    "ARCHITECTURE.md §13.8 l.21113",
+    "ARCHITECTURE.md §16 M2b l.22066"
+   ],
+   "mark": "buildable-now",
+   "why": "Text changed: the light pass is M2b's (T68-1 to T68-4 first at M2b; R12-18 l.18785 'M2b, where the light pass ships with lit'), so M1's ink has the raised under-copy but no light pass; whether slot 10's vector shadows are drawn is a note. From M0's stages alone a city band can already draw paper, water, block ground, way casings and bodies, river, bridges, the curtain wall and gate gaps (S1, S3, S4, S5, S6, S8 at CITY, flat and river blueprints); masses, landmarks, towers, fields, woods and labels wait for S11, S7, S12 and S13a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "hairline fidelity: casing 2h +/- 0.1 px; 0.5-px ink coverage 50 % +/- 10 %",
+    "outline share of footprint pixels at the city band <= 25 %"
+   ],
+   "group": "ink render"
+  },
+  {
+   "n": 13,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §11.1 l.17230",
+    "ARCHITECTURE.md §11.1 l.17231",
+    "ARCHITECTURE.md §11.1 l.17334",
+    "ARCHITECTURE.md §8.8 l.15674",
+    "ARCHITECTURE.md §8.7 l.15409"
+   ],
+   "mark": "buildable-now",
+   "why": "What M1 owes: SVG at a declared band (city default, district on request) from the transient list; PNG band-streamed at any DPI, plain and per layer. Later parts: the five-tab dialog (V09 AP4, M3b), the knowledge withholding (M3a, l.22067), provenance shares in the metadata (M3b, l.22068). For an early PNG from M0's stages: the SVG writer over a city-band list needs no canvas; the tree has no Node canvas (@napi-rs/canvas and @resvg/resvg-js are not in any package.json), so the SVG is rastered by a browser through the pinned playwright-core.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T116-4: every export framed within the limit bounds",
+    "O12 (e): A2 at 300 dpi, no canvas larger than one tile band (~14 MB)",
+    "T-ER-07: an empty frame gives a valid file",
+    "T-ER-19: the SVG and PNG rows"
+   ],
+   "group": "exports"
+  },
+  {
+   "n": 34,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O12 l.22015",
+    "ARCHITECTURE.md §16 M2b l.22066"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the letter is read on (a), (c), (d), (e), (f), (g) at TOWN and CITY; (b)'s 40 000-building frame rates are an M2b exit (l.22066). From M0's stages: (a)'s identical footprint hash and (g)'s recoverability need S11's footprints; (f)'s road / ground, water and wall pairs can be read on the first PNG.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O12 (a): drawn feature >= 2 px; no feature pops more than once",
+    "O12 (b): <= 80 draw calls per tile; <= 4 uploads per frame in a gesture",
+    "O12 (g): recoverability >= MFCG - 0.03 (rows mfcg/40, 80, 130/plain/fg.recoverability/all are in baselines.json: p50 0.8702, 0.7495, 0.5236)"
+   ],
+   "group": "ink render"
+  },
+  {
+   "n": 37,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "volumes/V09-application.md §8.1 AP1 l.4696",
+    "ARCHITECTURE.md §14 l.21672",
+    "ARCHITECTURE.md §7.8 l.13525",
+    "volumes/V09-application.md §7.1 l.4403",
+    "volumes/V09-application.md §7.1 l.4417",
+    "volumes/V09-application.md §7.1 l.4423",
+    "ARCHITECTURE.md §13.4 l.20671"
+   ],
+   "mark": "buildable-now",
+   "why": "AP1's text at V09 l.4696 equals October's clause. T-V9-15 is written over every code of every volume; at M1 it can only run over the codes M1's packages emit (the row says 'M1 on'). axe-core is not in package.json yet (dev-only, allowed by §17.4 l.22399). From M0's stages: the shell can open on a first map of water, streets, walls and blocks, with no names in the gazetteer.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V9-1 (shell): first map within §12.5's law + 100 ms",
+    "T-V9-15: every emitted code has a row; rows <= 25 words, Flesch-Kincaid grade <= 8",
+    "T-V9-21 (shell): 0 serious or critical axe-core violations",
+    "basic panel: <= 12 controls",
+    "§13.4 input scheme: every binding fires on map focus, none in a text field"
+   ],
+   "group": "app shell"
+  },
+  {
+   "n": 44,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.2 Role values l.13908",
+    "ARCHITECTURE.md §8.2 Palette targets l.13975",
+    "ARCHITECTURE.md §8.2 l.13998",
+    "ARCHITECTURE.md §13.4 l.20686"
+   ],
+   "mark": "buildable-now",
+   "why": "The five target bands and our role values are figures printed in §8.2, so nothing has to cross; the hand-down page's 'still outside: the palette's corpus targets' is not a block for this clause (CONFIRMED l.13975-13988). From M0's stages: paper, road, ground, water, wall and ink are the roles a first PNG draws; building, green, tree and field wait for S11 and S12.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "contrast matrix: every pair at or above its floors, e.g. road / ground dE >= 6, dL >= 5",
+    "no ink role above CIELAB chroma 34"
+   ],
+   "group": "ink palette"
+  },
+  {
+   "n": 48,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.8 l.15421",
+    "ARCHITECTURE.md §9.5 Framing l.16395",
+    "ARCHITECTURE.md §8.7 l.15409",
+    "ARCHITECTURE.md §13.2 l.20374",
+    "ARCHITECTURE.md §16 carried row l.22072",
+    "volumes/V09-application.md §4.21.6 l.3419",
+    "volumes/V09-application.md §7.1 T-V9-76 l.4478",
+    "volumes/V11-content.md §3.1 row 92 l.1018",
+    "volumes/V12-calibration.md §8.2 W7 l.3250"
+   ],
+   "mark": "buildable-now",
+   "why": "From M0's stages: the framing circle needs the outer enceinte's radius (S5a has it) and the 95th percentile of footprint distances (S11's); an early PNG can be framed on the whole bounds or on the wall alone. The camp and crisis clauses are M3b's.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T116-1: whole bounds at the limit, 0 reachable stops beyond it",
+    "T116-2: the first view unchanged by the limit",
+    "T116-4: exports within the limit bounds",
+    "T-V9-76 but its edit, village and crisis clauses",
+    "T-V12-48's view.limitStop clause: 0",
+    "view.zoomOutMarginStops = 1"
+   ],
+   "group": "zoom-out limit"
+  },
+  {
+   "n": 60,
+   "sources": [
+    "ARCHITECTURE.md §8.9 Resumable rasters l.15756",
+    "ARCHITECTURE.md §8.9 queue l.15793",
+    "ARCHITECTURE.md §8.9 placement stepped l.15813",
+    "ARCHITECTURE.md §9.2 l.16166",
+    "ARCHITECTURE.md §16 M1 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "The light steps, crown bakes and ring blocks of class 3 are M2b's. An early PNG needs none of it: one whole-frame raster of the draw sequence is enough, and the later sliced run must equal it pixel for pixel.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "step(8): a query waits <= 8 ms plus one native call",
+    "no starvation: at most one export step in any 100 ms ahead of class 3"
+   ],
+   "group": "tile worker"
+  },
+  {
+   "n": 61,
+   "sources": [
+    "ARCHITECTURE.md §8.10 l.15847",
+    "ARCHITECTURE.md §8.10 l.15864",
+    "ARCHITECTURE.md §8.10 shipped asset l.15891",
+    "ARCHITECTURE.md §8.3 l.14788",
+    "ARCHITECTURE.md §8.3 l.14789",
+    "ARCHITECTURE.md §13.3 l.20607"
+   ],
+   "mark": "buildable-now",
+   "why": "Rests on M1's own Poisson sampler (clause 123): the kernel has no poisson module today, only the render.stampTiles concern (registry/ids.ts:72). Which stamped classes ship at M1 is open, since the greenery rules are M2b's (l.22066). The city band draws no instances (rank subset empty, §8.10), so an early PNG needs none.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "stamp-tile seams: 0 pairs closer than r0 = 400 cm over all 256 2 x 2 arrangements, every rank subset",
+    "stamp tiles: H128 as loaded equals the stored value; rebuilt byte-identical on the five engines (nightly)"
+   ],
+   "group": "stamp tiles"
+  },
+  {
+   "n": 68,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.9 Text l.15714",
+    "ARCHITECTURE.md §12.7 l.18543",
+    "ARCHITECTURE.md §12.10 R12-16 l.18783"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The harness is buildable now; the verdict waits. From M0's stages there is no text to compose: S13a's names and the font files come first.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-16: S13b <= 2 ms per stop; composition <= 3 ms per tile at <= 150 glyph runs; else whole words cached, step(4)"
+   ],
+   "group": "render timings"
+  },
+  {
+   "n": 70,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.2 l.14703",
+    "ARCHITECTURE.md §13.4 l.20659"
+   ],
+   "mark": "buildable-now",
+   "why": "The M1 row asks it for the one switch ink has at M1; §8.2 l.14703-14705 and §13.4 start the rule only when a family's four bands ship (ink at M2b). The M1 row is followed and the difference is a note. From M0's stages mean ground colour can be compared; mean roof colour needs S11.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "role continuity: mean roof and mean ground colour dE2000 < 2 across the city to district switch"
+   ],
+   "group": "B-ZOOM"
+  },
+  {
+   "n": 71,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.3 Placement digests l.20607",
+    "ARCHITECTURE.md §9.1 l.16068",
+    "ARCHITECTURE.md §9.2 l.16084",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "mark": "buildable-now",
+   "why": "Both M0 items it waited for in October (M0-d-06, M0-d-07) have landed. §13.3 also asks one golden CITY at the `secret` tier, but the knowledge filter is M3a's (l.22067): at M1 the digests are the `public` ones. From M0's stages: nothing to place until S13a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "placement digests bit-identical per stop over B-ZOOM's 27 stops: PR on Node x86, nightly on five engines, workers on and off"
+   ],
+   "group": "placement digests"
+  },
+  {
+   "n": 81,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.4 l.20667",
+    "ARCHITECTURE.md §13.7 O16 (c) l.21053"
+   ],
+   "mark": "buildable-now",
+   "why": "The tasks at M1 are link, layered SVG, coast side and five variants; undo is M2a's; the ruler and the gazetteer task are 'the rest', M3b's. 'Five variants of one kind' has no named M1 control: Same kind, new seed is a named action of M2a (l.22065) and the proxies are M3b's. The coast task needs S1's coast, which M0 does not build.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O16 (c): one UI action where a reference needs a detour; every response <= 1 s; keyboard-only too",
+    "fallback: a toolbar shortcut"
+   ],
+   "group": "app shell"
+  },
+  {
+   "n": 82,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.5 l.18375",
+    "ARCHITECTURE.md §12.10 R12-6 l.18773",
+    "ARCHITECTURE.md §12.10 R12-7 l.18774",
+    "ARCHITECTURE.md §12.1 l.18146"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). M0-d-06, October's wait, has landed. R12-7 also asks the low-end device. Early figure from M0's stages: the raster of a CITY's ways, blocks and water can be timed by itself, never as the first map.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase",
+    "the low-end device of §12.1 (Core i3-10110U class, or a machine scoring within +/- 15 % of it) for R12-7"
+   ],
+   "tests": [
+    "R12-6: every p95 within its law + 10 % (TOWN <= 40 ms + 70 us x B; CITY <= 60 ms + 60 us x B; first frame <= 20 ms + 10 us x B)",
+    "R12-7: settle <= 150 ms (CITY view)"
+   ],
+   "group": "render timings"
+  },
+  {
+   "n": 84,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.9 Queries l.15818",
+    "ARCHITECTURE.md §12.1 l.18146"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The query path (coverage and snap over the display list) is buildable now, although the ruler that shows a snap is M3b's (V09 AP4). From M0's stages the way centre-lines and face edges a snap reads already exist.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "query round trip p95 <= 16 ms during a settle; <= 4 ms of tile-worker time per query; else step(4)"
+   ],
+   "group": "render timings"
+  },
+  {
+   "n": 85,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.3 l.14775",
+    "ARCHITECTURE.md §8.9 l.15756"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the row runs on ink's city and district bands; its neighbourhood-band tiles join at M2b. It can run on a town of M0's stages as soon as the raster job exists.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "sliced rasters: step(Infinity), step(1) and step(1) interleaved are pixel-identical"
+   ],
+   "group": "tile worker"
+  },
+  {
+   "n": 86,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.3 l.14776",
+    "ARCHITECTURE.md §8.9 l.15793",
+    "ARCHITECTURE.md §12.7 l.18612",
+    "ARCHITECTURE.md §12.10 R12-20 l.18787"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The sliced-placement census row and the byte-identity half are buildable now; the settle bound during the export waits for the score.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-20: every settle <= 150 ms (CITY) during the A2 300-dpi export; its PNG byte-identical to the idle one; else step(4)",
+    "sliced placement: identical placement digests in the three runs"
+   ],
+   "group": "render timings"
+  },
+  {
+   "n": 87,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.7 l.18612",
+    "ARCHITECTURE.md §12.10 R12-21 l.18788",
+    "ARCHITECTURE.md §8.3 l.14789"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The seam check and the loaded-hash check are buildable now with clause 61; only the load time waits. No early PNG of the city band needs it.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-21: <= 5 ms per worker per session; else the hash check moves to CI and the release build",
+    "stamp-tile seams: 0 pairs closer than r0"
+   ],
+   "group": "stamp tiles"
+  },
+  {
+   "n": 88,
+   "clause": "The pin-pass B-ZOOM fixture on planted pin rows (LabelTable's pin columns): two pins 20 px apart brought to overlap, by position and by a longer text; the warp, rename and log-replay forms join with the edit log (M2a) and the warp (M3a)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §9.2 Pinned labels l.16200",
+    "ARCHITECTURE.md §8.1 l.13612",
+    "ARCHITECTURE.md §13.4 l.20659"
+   ],
+   "mark": "buildable-now",
+   "why": "Text changed: the design's fixture is two pins brought together by a warp (M3a's) and by a rename, with a replay of the log (M2a's). No event can set a pin at M1, so the M1 run plants LabelTable pin rows.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "pin pass: 0 collisions at every stop; the later pin reported hidden where the boxes meet",
+    "placement digests identical on a second run"
+   ],
+   "group": "B-ZOOM"
+  },
+  {
+   "n": 90,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.8 Export-time peak l.18690",
+    "ARCHITECTURE.md §12.10 R12-26 l.18793",
+    "ARCHITECTURE.md §8.1 item 6 l.13735"
+   ],
+   "mark": "buildable-now",
+   "why": "A memory figure, not a timing, so it does not wait for the reference score. A list built from M0's stages gives an early per-mark size, not the peak: footprints are most of the marks.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-26: within the stated figure + 25 % (~2.6 MB at the TOWN target, ~10 MB at CITY); else only the columns the sheet reads"
+   ],
+   "group": "exports"
+  },
+  {
+   "n": 92,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §9.2 Font features l.16075",
+    "ARCHITECTURE.md §17.2 l.22378"
+   ],
+   "mark": "needs-crossing",
+   "why": "No font file is in plat/ (no plat/assets folder at all). The test and the metrics reader can be written, but its subject is the shipped files. An early PNG without labels does not need it.",
+   "m0": [],
+   "crossing": [
+    "the OFL TrueType files under plat/assets: IM FELL Great Primer and its SC cut, EB Garamond, Cinzel, unmodified, with their licence texts"
+   ],
+   "tests": [
+    "font-feature test: cmap, hmtx and glyf present in each bundled face; smcp and onum reported and the path chosen by the test"
+   ],
+   "group": "label faces"
+  },
+  {
+   "n": 93,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.7 l.18593",
+    "ARCHITECTURE.md §12.10 R12-19 l.18786"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). Size and element counts can be judged as soon as the writers exist; the two time budgets wait. An SVG of M0's stages gives the first bytes-per-way and per-block figures.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-19: SVG <= 650 B per building plus text, <= 60 000 elements, <= 2 s (stated at METROPOLIS, read at M1 on TOWN and CITY)",
+    "R12-19: PNG A2 300 dpi of a CITY <= 10 s; else filter None, then zlib level 3 in Node"
+   ],
+   "group": "exports"
+  },
+  {
+   "n": 94,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.4 l.20686",
+    "ARCHITECTURE.md §8.2 l.13998",
+    "ARCHITECTURE.md §8.3 l.14807"
+   ],
+   "mark": "buildable-now",
+   "why": "The bands are in the design. The render is the golden TOWN and CITY framed by §9.5 at 300 dpi on A3 with labels and furniture on, so it runs late in M1. M1 measures an unlit ink; M2b measures again once ink is lit. From M0's stages only paper and ink could be read: plate chroma without masses, fields and woods is meaningless.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "paper luma 226-244 and warmth 36 +/- 2",
+    "darkest 0.5 %: luma <= 45, warmth 15-25",
+    "ink plate chroma 20-30"
+   ],
+   "group": "ink palette"
+  },
+  {
+   "n": 102,
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.20374",
+    "ARCHITECTURE.md §13.8 l.21137",
+    "ARCHITECTURE.md §8.8 l.15421"
+   ],
+   "mark": "buildable-now",
+   "why": "T116-3 is M2a's. T116-1 and T116-4 read only `bounds` and the viewport, so they can run on a town of M0's stages; T116-2 needs the first view's framing.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T116-1: 0 stops reachable beyond the limit at every rung",
+    "T116-2: the first view unchanged",
+    "T116-4: whole-bounds PNG and SVG frame the whole bounds"
+   ],
+   "group": "zoom-out limit"
+  },
+  {
+   "n": 105,
+   "sources": [
+    "ARCHITECTURE.md §13.7 l.21044",
+    "ARCHITECTURE.md §13.7 l.21045",
+    "ARCHITECTURE.md §13.7 l.21046",
+    "ARCHITECTURE.md §13.7 l.21050",
+    "ARCHITECTURE.md §13.7 l.21052",
+    "ARCHITECTURE.md §13.7 l.21053"
+   ],
+   "mark": "buildable-now",
+   "why": "The 6 / 7 / 8 px strip is shown to the owner; with no pick 7 px stands, so the clause does not block. O14 (e) can be read on a town of M0's stages (S6's perimeter against the frame), at CITY only.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O12 (a): feature >= 2 px; area-label cap height >= 7 px",
+    "O13 (a): spine turn <= 45 degrees over a label's length",
+    "O13 (c): feature within 250 m, 100 %",
+    "O14 (e): 0.06-0.25",
+    "requested features degraded <= 5 %",
+    "O16 (c): one action, <= 1 s"
+   ],
+   "group": "thresholds"
+  },
+  {
+   "n": 110,
+   "sources": [
+    "ARCHITECTURE.md §8.9 Text l.15714",
+    "ARCHITECTURE.md §12.7 l.18541",
+    "ARCHITECTURE.md §11.1 l.17230"
+   ],
+   "mark": "buildable-now",
+   "why": "The outlines come from the bundled face's glyf table, so it follows the font files (K3-4). An early SVG from M0's stages carries no text.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "text as outlines: <= 64 B per placed glyph, <= 0.5 KB per distinct glyph",
+    "embedded face: <= 0.5 MB of base64 per face"
+   ],
+   "group": "exports"
+  },
+  {
+   "n": 126,
+   "sources": [
+    "ARCHITECTURE.md §8.8 Band entry stops l.15421",
+    "ARCHITECTURE.md §13.4 l.20659",
+    "ARCHITECTURE.md §8.1 item 1 l.13673"
+   ],
+   "mark": "buildable-now",
+   "why": "The design runs the pops at all four entry stops at M1 although ink has only its city and district bands then: stops 20 and 24 show the district band. Footprints come from S11, so a town of M0's stages can only check that way, block and wall geometry is one across the two bands.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "no pop: footprint hash identical across bands at stops 0, 16, 20, 24; no feature pops more than once"
+   ],
+   "group": "B-ZOOM"
+  },
+  {
+   "new": "K3-1",
+   "clause": "S14's display list: the columnar mark, geometry, string, label, instance and light tables, the full build and the on-demand district-band answers, with every column a later milestone fills declared now (LabelTable's baseCm and topCm at M1's API pass; knownTo, concealed, worksStage, season; the surface tops)",
+   "sources": [
+    "ARCHITECTURE.md §8.1 l.13621",
+    "ARCHITECTURE.md §8.1 l.13650",
+    "ARCHITECTURE.md §8.1 l.13667",
+    "ARCHITECTURE.md §8.1 item 6 l.13735",
+    "ARCHITECTURE.md §8.9 What crosses l.15738",
+    "ARCHITECTURE.md §16 M1 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "October names S14 only inside clause 112's list of staged stages. It is the first piece of an early PNG: from M0's stages it can emit water, block ground, way casings and bodies, river, bridge, curtain and gate marks today (corridor faces are S9's, so ribbons are drawn from each way's spine and width). Extends DisplayListBuilder.update() at M2a, the first edit.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§8.1 item 6: ~10 MB city band at CITY (+ 25 % by T-ER-01)",
+    "S14 ~4 us per building at the city band (inside R12-6)",
+    "T-ER-02: degenerate artefacts left out and counted, 0 errors",
+    "render-time keys: tiles pixel-identical after save and reload"
+   ],
+   "group": "display list"
+  },
+  {
+   "new": "K3-2",
+   "clause": "The style sheet as data: the sheet schema and loader, the slot resolution that refuses an unresolved or tied pair, the contrast check at load, and both run in the PR tier over every shipped sheet",
+   "sources": [
+    "ARCHITECTURE.md §8.2 l.13780",
+    "ARCHITECTURE.md §8.2 Contrast matrix l.13864",
+    "ARCHITECTURE.md §8.2 Slot resolution l.14681",
+    "ARCHITECTURE.md §8.3 l.14778",
+    "ARCHITECTURE.md §13.8 PR tier l.21085"
+   ],
+   "mark": "buildable-now",
+   "why": "An early PNG needs one hand-held subset: ink's rows for paper, water, ground.block, way.*, river, wall.curtain, wall.gate and way.pier in slots 1, 2, 3, 5, 6, 7, 14, 18 and 19.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "slot resolution: 0 unresolved, 0 ambiguous; each derived kind in one slot per band",
+    "contrast matrix: every pair at or above its floors"
+   ],
+   "group": "ink render"
+  },
+  {
+   "new": "K3-3",
+   "clause": "The rest of §8.3's draw-style census for `ink` that October's clauses do not name: order parity, the (slot, pass) order of every tile's calls, round joins and caps, walls after buildings, casings in junction mouths, text against its halo, the under-copy by class, render keys across seeds",
+   "sources": [
+    "ARCHITECTURE.md §8.3 l.14767",
+    "ARCHITECTURE.md §8.3 l.14769",
+    "ARCHITECTURE.md §8.3 l.14773",
+    "ARCHITECTURE.md §8.3 l.14774",
+    "ARCHITECTURE.md §8.3 l.14780",
+    "ARCHITECTURE.md §8.3 l.14783",
+    "ARCHITECTURE.md §8.3 l.14787",
+    "ARCHITECTURE.md §8.3 l.14806",
+    "ARCHITECTURE.md §13.4 l.20656"
+   ],
+   "mark": "buildable-now",
+   "why": "Clauses 69 and 85 name only the symbol widths, hairlines and sliced rows. Rows for states, entrances, passages, light and Works follow their mechanisms (M2b and later). The matched-scale widths have crossed (mfcg/40/plain/draw.widthPx/all/{wall, tower, roadCore, pier}); no row exists for the gate block, whose 12 px stands in the design. Order, joins and casings can be read on an M0-stage town.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "draw order: non-decreasing (slot, pass) in every tile",
+    "round joins and caps >= 99.9 %",
+    "casing pixels inside junction mouths on district boundaries: 0",
+    "wall-symbol pixels inside plots: 0",
+    "render keys differ for every pair across two seeds per rung",
+    "under-copy offsets within +/- 0.1 px of base x ratio (1, 2, 0.6)"
+   ],
+   "group": "ink census"
+  },
+  {
+   "new": "K3-4",
+   "clause": "The label faces in the tree: the OFL files unmodified under plat/assets with licence texts and notices, the name-table check, and the rule that every asset names its script or its licence",
+   "sources": [
+    "ARCHITECTURE.md §17.2 l.22378",
+    "ARCHITECTURE.md §17.1 (5) l.22316",
+    "ARCHITECTURE.md §17.4 l.22399"
+   ],
+   "mark": "needs-crossing",
+   "why": "Nothing in October carries it (its skeleton lists the font tables as a gap). Third-party files, outside the clean-room rule, so any seat may fetch them. An early PNG can be drawn without labels.",
+   "m0": [],
+   "crossing": [
+    "IM FELL Great Primer (roman and SC), EB Garamond and Cinzel as unmodified TrueType files with their OFL texts"
+   ],
+   "tests": [
+    "a file in plat/assets with neither a script nor a licence fails the build",
+    "no face that declares a Reserved Font Name is subset"
+   ],
+   "group": "label faces"
+  },
+  {
+   "new": "K3-5",
+   "clause": "S13a's label geometry as model data: a LabelEntity per labelled thing with its candidates, and the spine rule (hole-aware skeleton, longest path of the clearance tree, horizontal spine first), for districts, quarters, water and gates",
+   "sources": [
+    "ARCHITECTURE.md §9.1 l.16021",
+    "ARCHITECTURE.md §9.3 l.16233",
+    "ARCHITECTURE.md §9.3 l.16235",
+    "ARCHITECTURE.md §16 M1 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "October's clause 11 names the names, not the geometry. The spines are inside the model digest, so they must stand before the first golden. M0's S6 builds the quarter tree with name '' and spine [] (districts/quarters.ts:72). Way labels: see the notes.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O13 (a): turn <= 45 degrees; area-label glyph area inside its face >= 99 %",
+    "0 labels crossing holes",
+    "T-ER-14: F-LABEL's rungs counted, 0 errors at every rung"
+   ],
+   "group": "label engine"
+  },
+  {
+   "new": "K3-6",
+   "clause": "S13b's placement engine in @plat/labels: the font-metrics reader, the candidate set per stop, the strict-order greedy with its memo, the F-LABEL ladder with quarter substitution and overflow, the halo by role, over the ObstacleSource and RoleIndex that @plat/render implements",
+   "sources": [
+    "ARCHITECTURE.md §9.2 l.16070",
+    "ARCHITECTURE.md §9.2 l.16084",
+    "ARCHITECTURE.md §9.2 l.16159",
+    "ARCHITECTURE.md §9.4 l.16269",
+    "ARCHITECTURE.md §9.4 l.16295",
+    "ARCHITECTURE.md §9.4 Acceptance l.16307",
+    "ARCHITECTURE.md §14 l.21537"
+   ],
+   "mark": "buildable-now",
+   "why": "October has only its resumable form (60), its digests (71) and its floors (69). At M1 every row is admitted as at the `public` tier's kinds: the knowledge filter, key and reader are M3a's (l.22067), the knownTo column stays. The addresses and street names are M2b's and M3b's.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 collisions and 0 protected overlaps at settled views and through a zoom sweep",
+    "every node of the city cut labelled at >= 7 px; else the framing percentile goes from 95 % to 85 %",
+    "S13b <= 2 ms per stop for <= 2 000 candidates (R12-16)",
+    "T-ER-13, T-ER-15 on their fixtures"
+   ],
+   "group": "label engine"
+  },
+  {
+   "new": "K3-7",
+   "clause": "The map furniture and framing: scale bar, grid, compass with its auto-placement, title, the legend that F-LABEL's last rung and the symbol key write to, and the first view's framing circle",
+   "sources": [
+    "ARCHITECTURE.md §9.5 l.16319",
+    "ARCHITECTURE.md §9.5 l.16321",
+    "ARCHITECTURE.md §9.5 l.16333",
+    "ARCHITECTURE.md §9.5 l.16337",
+    "ARCHITECTURE.md §9.5 l.16344",
+    "ARCHITECTURE.md §9.5 l.16395",
+    "ARCHITECTURE.md §15.2 O6 l.22004",
+    "ARCHITECTURE.md §9.4 l.16269"
+   ],
+   "mark": "buildable-now",
+   "why": "October has it only as one word of gate letter O6 (clause 25). The furniture tray, emblem controls, numbered markers and legend sheet are M3b's. A scale bar and a grid are the cheapest additions to an early PNG from M0's stages: they need the frame and the scale alone.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O6 (c): scale bar and grid within 0.5 %",
+    "T-ER-15: every furniture item placed on an empty site; framing radius >= 200 m",
+    "legend covers every visible semantic (O12 d)"
+   ],
+   "group": "furniture"
+  },
+  {
+   "new": "K3-8",
+   "clause": "The on-screen compositor: composed tiles delivered to the main thread, the pan and pinch gestures with the settle, the per-frame commit cap, the canvas need against the tier ceilings, and the tier picked by the Canvas2D part of bench/calibrate",
+   "sources": [
+    "ARCHITECTURE.md §8.8 Gestures l.15637",
+    "ARCHITECTURE.md §8.8 Canvas budget l.15551",
+    "ARCHITECTURE.md §8.9 What crosses l.15738",
+    "ARCHITECTURE.md §12.5 l.18421",
+    "ARCHITECTURE.md §12.10 R12-25 l.18792",
+    "ARCHITECTURE.md §12.1 l.18158"
+   ],
+   "mark": "buildable-now",
+   "why": "October's 12 and 60 name the pyramid and the queue, 91 the model memory; the canvases of R12-25 and calibrate's browser part (hand-down H-075) had no clause. The Resolution setting, the Auto loop, the split text layer and the ultra tier are M4's; the light layers M2b's. Not needed for an early PNG.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-25: canvases within 72 / 128 / 192 MB (low, mid, high); 3P + 7 MB",
+    "<= 4 new bitmaps per animation frame in a gesture; <= 80 x P draw calls per view",
+    "main-thread receive work <= 4 ms per delivery"
+   ],
+   "group": "tile worker"
+  },
+  {
+   "new": "K3-9",
+   "clause": "B-ZOOM and the visual regression as harnesses: the golden suite rendered per preset and band through Playwright, stored content-addressed, compared by SSIM and pixelmatch, with the no-fills and no-outlines renders and the scripted zoom sweep from each map's limit to 1:500",
+   "sources": [
+    "ARCHITECTURE.md §13.4 l.20656",
+    "ARCHITECTURE.md §13.4 l.20659",
+    "ARCHITECTURE.md §13.3 l.20554",
+    "ARCHITECTURE.md §13.8 nightly l.21086"
+   ],
+   "mark": "buildable-now",
+   "why": "Clauses 69, 70, 88, 94, 102 and 126 all run in B-ZOOM and none builds it. The runner can start on M0's landed cross-host harness (M0-d-06) and on the first PNG of a town of M0's stages; pixelmatch and ssim.js are not in package.json yet (dev, allowed by §17.4).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "one PNG per band and preset per golden seed, SSIM / pixelmatch within the preset's threshold",
+    "no-fills and no-outlines renders legible (R13)"
+   ],
+   "group": "B-ZOOM"
+  },
+  {
+   "new": "K3-10",
+   "clause": "The part of the @plat/api facade the M1 shell stands on: generate, open, view and setView, query for the gazetteer and features in view, hit and inView, report, export with progress, close, over the generation-worker host",
+   "sources": [
+    "ARCHITECTURE.md §11.2 l.17458",
+    "ARCHITECTURE.md §14 l.21372",
+    "volumes/V09-application.md §3.1 l.1023",
+    "volumes/V09-application.md §3.2 l.1045",
+    "ARCHITECTURE.md §16 M3a l.22067"
+   ],
+   "mark": "buildable-now",
+   "why": "The embedding API as a public surface is M3a's (l.22067), yet V09 §3.1 boots the M1 shell through the api's worker host and F-LAST is built on that host at M1. Which members M1 declares is PLAUSIBLE, read from the shell's flows, not stated by the design. A first PNG can call runBase directly instead.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O11 (f): headless digest = UI digest",
+    "hit within 1 ms (R12-34)"
+   ],
+   "group": "api facade"
+  },
+  {
+   "new": "K3-11",
+   "clause": "The shell's load budgets: bundle caps, chrome interactive warm and cold, first TOWN map on a cold load, set or re-declared by M1's first measurement",
+   "sources": [
+    "volumes/V09-application.md §6.2 l.4299",
+    "volumes/V09-application.md §6.2 l.4310"
+   ],
+   "mark": "when-m0-lands",
+   "why": "V09 states them as 'our own and calibrate-later at M1'. The size caps can be checked now; the times are read on the reference machine. bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The service worker and offline install are M3b's (AP4).",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "shell chunk <= 180 KB gz; lazy chunks <= 60 KB; generation worker <= 700 KB; tile worker <= 350 KB",
+    "chrome interactive <= 300 ms warm, <= 1.5 s cold; first TOWN map <= 3 s cold"
+   ],
+   "group": "app shell"
+  },
+  {
+   "new": "K3-12",
+   "clause": "The palette audit of M1's shipped sheets by the checker seat: no three colours within dE2000 2 of one reference palette",
+   "sources": [
+    "ARCHITECTURE.md §17.1 (5) l.22312",
+    "ARCHITECTURE.md §8.2 l.14007"
+   ],
+   "mark": "research-side",
+   "why": "Run research-side at every milestone on the product's palette file; the product owes only the sheet's role values in a readable file. A failing palette is redesigned here.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "palette audit: < 3 colours within dE2000 2 of any one reference palette"
+   ],
+   "group": "ink palette"
+  }
+ ],
+ "notes": [
+  "The first PNG, step by step, from today's tree (CONFIRMED in packages/layout/src/pipeline/base.ts: BASE_ORDER is S1, S3, S4, S5, S6, S8; CITY only; FLAT_BLUEPRINT and RIVER_BLUEPRINT): runBase; read water faces, S8's block faces, ways with spine and width, bridges, enceintes with trace and thicknessCm, gates; emit city-band marks (K3-1); resolve nine ink slots (K3-2); write SVG (13); raster it in a browser through playwright-core. It needs no font, no crossing, no M0 item and no later stage. It would show streets as paper between toned blocks, water, river, wall and gates.",
+  "What that picture lacks, by the stage that brings it: building masses and landmarks (S9-S11; the plaza is already S3's reservation and reads as paper), towers, gatehouses and castle (S7), fields, woods and greens (S12, whose milestone is itself in conflict, GAP-13), every name and label (S13a, S13b and the font files), coast and other rungs (S0, S1).",
+  "Light: §8.2's presets table describes ink with cast shadows on by default, §8.5 and §13.8 land the light pass at M2b. So M1's ink goldens and measurement render are unlit (CONFIRMED by the schedule) and would be signed again at M2b (PLAUSIBLE). Whether M1 draws the vector rung's projected shadows (slot 10) is not stated; its measurement is M2b's (l.15181).",
+  "Way names at the district band: §8.5 lists 'way names' in the district band and §9.3 places path labels there, S13a writes way names at M1, but §16 puts 'O13-core street names' at M2b and 'O13 full (path labels ...)' at M3b. K3-5 and K3-6 leave path labels out of M1.",
+  "Baselines looked up in baselines.json (491 rows): fg.recoverability, quarter.count, draw.casingLaw, draw.roundJoins, draw.roundCaps, draw.wallsAfterBuildings and draw.widthPx for wall, tower, roadCore and pier are present. Absent: any gate-block width. The design's figures differ a little from the crossed ones: labels 9 / 12 / 18 (§9.4 l.16307) against quarter.count p50 8.5 / 12.5 / 16; widths 6.2 / 12.4 / 6.5 / 3.9 px (§8.3 l.14770) against 6.34 / 12.68 / 6.67 / 4.00. That quarter.count measures the same thing as the drawn labels is PLAUSIBLE.",
+  "T-ER rows of my sections whose mechanisms land at M1 (they belong to clause 104): T-ER-01, 02, 05, 07, 08, 09 (zero-instance sets), 13, 14, 15, 16 (the generation half), 19 (the .plat, SVG and PNG rows). T-ER-03, 04, 10 are the light's (M2b); T-ER-06 waits for the close-up; T-ER-11, 12 and 22 to 29 for their features; T-ER-17 and 18 for region groups and M3a's admission.",
+  "Hostile names in every exporter are T85-1, already in clause 98; the SVG writer owes the escaping rule of §11.1 l.17304 from its first version. SVG's <metadata> map from subpath ranges to addresses is M1's; tier and clerk shares are M3b's.",
+  "The package set M1 adds from my sections: @plat/labels, @plat/render, @plat/export, @plat/api, @plat/app, @plat/docs (§14), with §6.5 (3)'s allowlist lint over labels and the renderer code that feeds S13b. Hand-downs H-071 and H-085 carry it, so no clause was added.",
+  "Hand-down H-073 (a hover outline of the plot and a plot-lines overlay) is a backlog wish; the design's nearest text is the `plotsOnly` view key (§8.5) with its census row, which names no milestone.",
+  "GeoJSON, VTT, 3-D, CSV and the skeleton are later milestones' (M3a, M3b); my share's exports at M1 are SVG, PNG and, by clause 14, .plat.",
+  "No clause of this share is struck. Not re-read: §8.4's light model beyond its first paragraphs, §8.2's season, festival, crisis and Find rows, §8.6 — all of later milestones by l.22066 to l.22068."
+ ]
+}

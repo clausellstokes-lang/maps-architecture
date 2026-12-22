@@ -1,0 +1,149 @@
+[
+ {
+  "item": "M1-lay-02",
+  "change": "other",
+  "value": "RunOptions.salts: Recipe['salts'], read by streamOpts of the runner",
+  "why": "the runner sets salt 0 on every stream (layout/src/pipeline/runner.ts line 328), so the canonical field Recipe.salts reaches no draw; M1-town-01 passes it and B-DOSSIER-lite (M1-port-06) needs four salts per birth"
+ },
+ {
+  "item": "M1-doc-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-kern-01",
+   "M1-kern-03"
+  ],
+  "why": "the manifest reads REGISTRY_VERSIONS and stageRankHash of M1-kern-01, and its version check is the one rule of M1-kern-03 (both wave 1); no wave moves. extends then gains @plat/kernel:REGISTRY_VERSIONS, @plat/kernel:stageRankTable, @plat/kernel:stageRankHash, @plat/kernel:StageRank, @plat/kernel:BlockVersions, @plat/kernel:BlockVersionAnswer, @plat/kernel:blockVersionAnswer"
+ },
+ {
+  "item": "M1-pack-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-05"
+  ],
+  "why": "the pack set is read from Recipe, PackData and Document.packs of the document contract (wave 1); no wave moves. extends then gains @plat/model:Recipe, @plat/model:PackData, @plat/model:HostContent, @plat/model:Document"
+ },
+ {
+  "item": "M1-rec-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-05",
+   "M1-con-04"
+  ],
+  "why": "folding the layers at creation makes the ParamDelta of the document contract, and the layers are the RowOp of the edit contract (both wave 1); no wave moves. extends then gains @plat/model:ParamDelta, @plat/model:RowOp"
+ },
+ {
+  "item": "M1-doc-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-reg-03"
+  ],
+  "why": "the root check recomputes the model digest over every M1 record kind; the M0 digest refuses kinds it does not know (M1-reg-03 is wave 2); no wave moves"
+ },
+ {
+  "item": "M1-town-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-lay-01"
+  ],
+  "why": "section 2 of M1.md and the written M1-lay-01 say that the town table calls layout's registerTown and adds its own rows; both stand in wave 3. New waves: M1-town-01 4, M1-city-01 5, M1-tier-01 and M1-time-02 6, M1-time-06 7, M1-time-08 8; nothing else moves, the first golden stays in wave 8. extends then gains @plat/layout:registerTown, @plat/layout:TOWN_ORDER, @plat/layout:TOWN_ABSENT, @plat/layout:townViewOf"
+ },
+ {
+  "item": "M1-cre-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-05"
+  ],
+  "why": "the fold returns the report's PrefixRow, which the document contract declares (wave 1); no wave moves. extends then gains @plat/model:PrefixRow"
+ },
+ {
+  "item": "M1-host-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-host-02",
+   "M1-host-04",
+   "M1-rec-01",
+   "M1-exp-01",
+   "M1-exp-02",
+   "M1-id-01",
+   "M1-con-01",
+   "M1-rec-02",
+   "M1-pack-01",
+   "M1-tab-02"
+  ],
+  "why": "the facade is made of the worker host, the view and query module, the recipe with the layers, packs and pins folded in, the document identity and the registered exporters; without it no item calls M1-rec-02 or M1-pack-01; all stand in wave 3 or earlier; no wave moves. extends then gains @plat/api:createGenerationHost, @plat/api:connectHost, @plat/api:HostClient, @plat/api:createViewQuery, @plat/api:ViewQuery, @plat/model:newDocumentIdentity, @plat/model:RecipeDefaults, @plat/model:createRecipe, @plat/tables:SHIPPED_PACKS, @plat/tables:resolvePackSet, @plat/tables:packSetOf, @plat/tables:OverrideLayer, @plat/tables:foldCreationLayers, @plat/tables:resolveTables, @plat/tables:tableManifest, @plat/tables:M1_TABLE_IDS, @plat/export:svgExporter, @plat/export:pngExporter"
+ },
+ {
+  "item": "M1-host-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rec-01"
+  ],
+  "why": "every derivation starts from derivationSeed(recipe) (wave 2); no wave moves. extends then gains @plat/model:derivationSeed"
+ },
+ {
+  "item": "M1-host-05",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-09"
+  ],
+  "why": "the units are the per-district plots slots and their fixture (wave 2); no wave moves. extends then gains @plat/plots:PLOTS_SLOTS, @plat/plots:plotsFixture"
+ },
+ {
+  "item": "M1-host-06",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rec-01"
+  ],
+  "why": "the net derives s_k with fallbackSeed and records recipeDigest (wave 2); no wave moves. extends then gains @plat/model:recipeDigest, @plat/model:recipeDeltaOf, @plat/model:fallbackSeed, @plat/model:derivationSeed"
+ },
+ {
+  "item": "M1-host-07",
+  "change": "addDependsOn",
+  "value": [
+   "M1-host-03"
+  ],
+  "why": "the public entry builds the facade over the guarded host, and the report action takes a document handle (wave 4); no wave moves. extends then gains @plat/api:createPlatApi, @plat/api:ApiHost, @plat/model:recipeDeltaOf, @plat/model:recipeDigest"
+ },
+ {
+  "item": "M1-host-07",
+  "change": "other",
+  "value": "M1-app-08 and M1-app-02 take the PlatApi and the report action as parameters of the shell context; one start file of the app (M1-app-01) calls createPublicApi",
+  "why": "no item owns the place where the net is switched on for the public path; today the app items rest on the contract alone and M1-app-08 names reportThisMap a second time in @plat/app"
+ },
+ {
+  "item": "M1-port-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-port-09",
+   "M1-port-04",
+   "M1-port-10",
+   "M1-con-01"
+  ],
+  "why": "creation needs the key law, the carried facts and the binding (M1-port-09, wave 4) and the kinds and word rows (wave 2). M1-port-03 moves to wave 5; its only reader is M1-port-05 in wave 6. extends then gains @plat/port:bindingKey, @plat/port:oneWaySeed, @plat/port:carriedFactsOf, @plat/port:factHash, @plat/port:bindingOf, @plat/port:ADAPTER_TOOLS, @plat/model:Blueprint"
+ },
+ {
+  "item": "M1-port-05",
+  "change": "addDependsOn",
+  "value": [
+   "M1-doc-03",
+   "M1-exp-02"
+  ],
+  "why": "hostile names go through every exporter: png and plat are missing from its chain (wave 3); no wave moves; through it M1-port-06 may name @plat/model:savePlat. extends then gains @plat/model:savePlat, @plat/model:openPlat, @plat/export:pngExporter"
+ },
+ {
+  "item": "M1-port-04",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/test/dossier/kinds/"
+  ],
+  "why": "the totality tests of the two files need a home; today the item owns data files only"
+ },
+ {
+  "item": "M1-port-10",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/test/dossier/words/"
+  ],
+  "why": "the same for the word rows"
+ }
+]
