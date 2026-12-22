@@ -92,3 +92,9 @@ stands). The parent's session id is in the prompt; the child reports to it by me
    plat/docs/build/checks/VERDICT; records <the landed/*.json names>; branch NEW @ <hash> (final snapshot <time>Z);
    notes: <anything the parent must know: a blocked seat, a machine-id mismatch, a verify FAIL>". Then stop — no further
    commands and no further messages until the parent writes.
+
+## A batch (J841)
+
+Many small, file-disjoint edits whose text is already written and refuted run as ONE build seat and ONE check on a session lane:
+workflows/lane-prompts/session-seats/children/launch-batch.md, with workflows/53-session-batch.js. The child makes no landed record; the parent
+lands with tools/session/land_batch.py, which renumbers the ids, makes the records and runs the whole landed:verify.
