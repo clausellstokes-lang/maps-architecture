@@ -10,7 +10,9 @@
 // K6-12): the strings that stand under the same brackets, array indexes and object keys left out (an array's items, a
 // dict's values, a field across records, the same place one level down or in a call), are one column, and the string
 // keys that stand under the same brackets are one. A function's or a statement's block inside a literal is no part of
-// it: a literal in there is a root of its own. An unclosed literal gives its columns as a closed one does. A line block
+// it: a literal in there is a root of its own. An unclosed literal gives its columns as a closed one does. The braces of
+// an enum and of an interface are a root literal's (N-s2-2: an enum's string members, an interface's literal types), and
+// the string members of a union type that follow one another (`'a' | 'b' | 'c'`) are a column. A line block
 // whose every cell is in one such column is that column already and is not reported twice. A `/` after the `)` that
 // closes an `if`, `while`, `for` or `with` head starts a regular expression, not a division (K6-2).
 
@@ -61,8 +63,10 @@ interface Frame {
   root: Columns | null;
   /** The kinds of the brackets from the root literal down to it. */
   path: string;
-  /** `{`: past the current property's `:` (a string before it is a key). */
+  /** `{`: past the current property's `:`, or an enum member's `=` (a string before it is a key). */
   value: boolean;
+  /** `{`: an enum's braces. */
+  members: boolean;
   /** `{}`: past a `case` or `default` whose `:` has not come. */
   label: boolean;
 }
@@ -126,22 +130,30 @@ export function readSource(src: string): SourceText {
   const frames: Frame[] = [];
   const roots: Columns[] = [];
   const top = (): Frame | undefined => frames[frames.length - 1];
-  const push = (kind: Frame['kind'], control = false): void => {
+  const push = (kind: Frame['kind'], control = false, members = false): void => {
     let root = kind === '{}' ? null : (top()?.root ?? null);
     const path = root === null ? kind : `${(top() as Frame).path}${kind}`;
     if (root === null && (kind === '[' || kind === '{')) {
       root = new Map();
       roots.push(root);
     }
-    frames.push({ kind, control, root, path, value: false, label: false });
+    frames.push({ kind, control, root, path, value: false, members, label: false });
   };
+  // the unions outside every literal: the string members of a union type, one after the other (N-s2-2)
+  const unions: Cell[][] = [];
+  let union: Cell[] | null = null; // the union the previous token ends, or the one `|` after it
   /** A finished string or template text part goes to the bracket it stands in. */
   const settle = (): void => {
     const c = cur;
     cur = null;
     if (c === null) return;
     const f = top();
-    if (f === undefined || f.root === null) return;
+    if (f === undefined || f.root === null) {
+      // outside every literal a union stands under no bracket of one: its members are its column (inside, the path's)
+      if (union !== null && prevChar === '|') union.push(c);
+      else unions.push((union = [c]));
+      return;
+    }
     const at = f.kind === '{' && !f.value ? `${f.path}:` : f.path;
     const cells = f.root.get(at);
     if (cells === undefined) f.root.set(at, [c]);
@@ -162,12 +174,18 @@ export function readSource(src: string): SourceText {
   let prevWord = '';
   let afterHead = false; // the previous token is the `)` closing an if / while / for / with head (K6-2)
   let afterArrow = false; // the previous token is `=>`
+  let declared: 'enum' | 'interface' | null = null; // an enum or interface whose name is read and whose braces are still to come (N-s2-2)
+  /** The token just read; `ch` is `a` for a word, `'` for a string (the one token besides a single `|` that keeps a union open). */
   const after = (ch: string, word = ''): void => {
+    if (ch !== "'" && (ch !== '|' || prevChar === '|')) union = null;
+    if (prevWord === 'enum' || prevWord === 'interface') declared = word === '' ? null : prevWord;
     prevChar = ch;
     prevWord = word;
     afterHead = false;
     afterArrow = false;
   };
+  /** Does a `{` here open the declared enum's or interface's braces, not a type literal in its generics? */
+  const opensDeclared = (): boolean => declared !== null && (prevWord === '' ? prevChar === '>' && !afterArrow : prevWord !== 'extends' && prevWord !== 'keyof');
   /** Does a `{` here open an object literal (or a type's or a pattern's braces), not a block? */
   const opensLiteral = (): boolean => {
     if (prevChar === '>') return !afterArrow && (top()?.root ?? null) !== null; // `<T>{ … }` inside a literal
@@ -321,13 +339,13 @@ export function readSource(src: string): SourceText {
     }
     if (c === "'" || c === '"') {
       readString(c);
-      after('a');
+      after("'");
       continue;
     }
     if (c === '`') {
       i += 1;
       readTemplate();
-      after('a');
+      after("'");
       continue;
     }
     if (c === '/' && regexAllowed()) {
@@ -361,7 +379,7 @@ export function readSource(src: string): SourceText {
       if (f?.kind === '${') {
         i += 1;
         readTemplate();
-        after('a');
+        after("'");
         continue;
       }
     }
@@ -383,12 +401,17 @@ export function readSource(src: string): SourceText {
     const f = top();
     if (c === '(') push('(', CONTROL_HEAD.has(prevWord));
     else if (c === '[') push('[');
-    else if (c === '{') push(opensLiteral() ? '{' : '{}');
+    else if (c === '{') {
+      if (opensDeclared()) {
+        push('{', false, declared === 'enum');
+        declared = null;
+      } else push(opensLiteral() ? '{' : '{}');
+    }
     else if (c === ')') head = close(['('])?.control ?? false;
     else if (c === ']') close(['[']);
     else if (f?.kind === '{') {
       if (c === ',' || c === ';') f.value = false;
-      else if (c === ':') f.value = true;
+      else if (c === ':' || (c === '=' && f.members)) f.value = true;
     } else if (f?.kind === '{}' && f.label && (c === ':' || c === ';')) {
       f.label = false;
       labelled = true; // `case x: {` opens a block
@@ -426,7 +449,7 @@ export function readSource(src: string): SourceText {
     const cs = columnOf.get(ids[0] as number);
     return cs !== undefined && ids.every((id) => columnOf.get(id) === cs);
   };
-  const columns = [...blocks.filter((b) => !inLiteral(b.ids)).map((b) => ({ line: b.line, cells: b.cells })), ...literal.map((cs) => ({ line: (cs[0] as Cell).line, cells: cs.map(cellText) }))];
+  const columns = [...blocks.filter((b) => !inLiteral(b.ids)).map((b) => ({ line: b.line, cells: b.cells })), ...literal.map((cs) => ({ line: (cs[0] as Cell).line, cells: cs.map(cellText) })), ...unions.filter((u) => u.length > 1).map((u) => ({ line: (u[0] as Cell).line, cells: u.map(cellText) }))];
   columns.sort((a, b) => a.line - b.line);
   return { lines, columns };
 }

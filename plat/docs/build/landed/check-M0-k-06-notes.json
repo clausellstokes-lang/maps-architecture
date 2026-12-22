@@ -5,12 +5,12 @@
   "lanes": ["check/M0-k-06-close-r1", "check/M0-k-06-close-s1", "check/M0-k-06-close-s2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T20:03:31.172Z",
+  "date": "2026-12-22T20:42:56.358Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-k-06-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-k-06-notes.md", "status": "created", "sha256": "4c8e3b5f6dc3086258772e0e9873546589cb957a08601a3bad5bd211b5efedc5", "size": 35797 }
+    { "path": "plat/docs/build/checks/M0-k-06-notes.md", "status": "created", "sha256": "ded10a162e89066843158059eb244e4dae3b7933f32cee7bad193db3d2f28e3f", "size": 40908 }
   ],
   "appends": [
     {

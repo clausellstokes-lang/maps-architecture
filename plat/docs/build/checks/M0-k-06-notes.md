@@ -266,3 +266,70 @@ code that is right: probes in the lane's own mirror gave the right result on eve
 |---|---|---|---|
 | K6-13 | **No test tells what "holds a letter" means for a mixed or a non-Latin token.** Two mutants of `HOLDS_LETTER` in `scan.ts` survive `packages/testkit/test/scanner` (69 / 69). L1k (`/^\p{L}+$/u`, letters only) would not count a token such as `2x`. L1j (`/[a-z]/`) would not count a Cyrillic word. Either one could miss a run in a source place. The code uses `/\p{L}/u` as LINE 1 asks. The scan of plat/ gives the same 117 hits under both. | Add two cases to pin (c): a run of eight tokens, three of them a letter with a digit, and a run of eight invented words in another script. One hit each, and none with seven. Do it when the test file is next open. | M4 |
 | K6-14 | **No test keeps an array's own strings apart from its nested arrays' strings.** Mutant L4k leaves a nested `[` out of the bracket path in `lexer.ts` and survives (69 / 69). It can only add hits. The same split for a call is pinned ('three plain, two in a call'). | Add the control 'three plain, two in nested arrays', without a line block that would be a column of its own. | M4 |
+
+## Loan to M0-k-07 F0 (lane `build/M0-k-07`, flow flow-7, 2026-12-22)
+
+M0-k-07 answers four open rows of this file before its first run, because each could add hits to its review. It changed
+`packages/testkit/src/scanner/json.ts`, `lexer.ts` and `packages/testkit/test/scanner/scanner.test.ts`. The choices row
+is C-0532. This item's record is re-landed under the lane `build/M0-k-07`.
+
+| row | outcome | the fix and its pin | mutants (table below) |
+|---|---|---|---|
+| N-s2-1, the JSON reader | **FIXED**, **PINNED** | `json.ts` takes C-0526 (3)'s rule, the document being the literal. The string values under the same brackets, array indexes and object keys left out, are one column, and the string keys under the same brackets are one; three cells or more. The two older shapes are cases of it. Pins: 'the columns of a JSON document …' — eight layouts and six controls, each in a data file, a crossing file and a source root's JSON, and the reader's columns. | J0 – J8 |
+| N-s2-2, lists in no literal | **FIXED**, **PINNED** | `lexer.ts` reads the braces of an enum and of an interface as a root literal's; an enum member's `=` starts its value as a `:` does. The string members of a union type that follow one another are a column. A member that is no string ends the run, and so does `\|\|`. A type literal's braces were a literal's already. The lexer tells these places by the token before, so nothing larger was needed. Pins: 'the columns of an enum, a union type and an interface …' — eleven layouts, three cells against two, and seven controls. | L0, E1 – E6, U1 – U4 |
+| K6-13, what holds a letter | **PINNED** | 'the 3-gram run by place', a second case (c): eight tokens, three of them a letter with a digit, and eight invented Cyrillic words are each one hit; seven of either give none. | L1j, L1k |
+| K6-14, nested arrays | **PINNED** | The control 'three plain, two in nested arrays' in 'two cells, strings under different brackets …'. | L4k |
+
+### The hits each change adds, measured on plat/ (2 630 files)
+
+| reader | list hits | all hits |
+|---|---|---|
+| before the loan | 59 | 118 |
+| with N-s2-1 | 61 | 120 |
+| with N-s2-2 as well | 61 | 120 |
+
+* **N-s2-1 adds 17 rows and takes 15 away**, because several columns of one document become one, reported at its first
+  cell. By file, rows added and rows gone: `packages/kernel/src/registry/concerns.json` 7 and 7,
+  `packages/kernel/test/rng/registry.snapshot.json` 1 and 0, `packages/testkit/baselines/baselines.json` 8 and 7,
+  `tools/lint/kernel-boundary.allow.json` 1 and 1. That is under the forty at which the narrower rule was to be taken.
+* **N-s2-2 adds no hit.**
+* **No column is lost.** The readers before and after ran over all 1 396 sources and 130 JSON files. The line texts and
+  the strings are identical, and every earlier column of three cells or more lies inside one of the new. In the sources
+  such columns go from 4 121 to 4 458. In JSON they go from 941 to 573, as columns merge.
+* **Random texts.** On 150 000 random lawful TypeScript texts none of 276 300 earlier columns is lost, and on 100 000
+  random JSON documents none of 6 518. On 200 000 strings of random tokens, almost none of them a program, 86 of 41 492
+  earlier columns were not kept. No reader threw.
+
+### Self-check: 24 faults in the lane's mirror, all killed
+
+Each fault ran `vitest run --maxWorkers=1 --bail=1 packages/testkit/test/scanner`; the unmutated folder ran 76 / 76.
+
+| id | fault | result |
+|---|---|---|
+| J0 | the pre-loan `json.ts` | KILLED |
+| J1, J1b | no key columns; no value columns | KILLED, KILLED |
+| J2 | keys and values in one column | KILLED |
+| J3 | every bracket a place of its own | KILLED |
+| J4 | a nested array left out of the path | KILLED |
+| J5 | objects and arrays not told apart | KILLED |
+| J6, J7 | two cells enough; four needed | KILLED, KILLED |
+| J8 | the columns not in line order | KILLED |
+| L0 | the pre-loan `lexer.ts` | KILLED |
+| E1, E2 | an enum's braces a block; an interface's | KILLED, KILLED |
+| E3 | an enum's values read as names | KILLED |
+| E4 | a type literal after `extends` taken for the interface's braces | KILLED |
+| E5 | the braces after a generic list's `>` missed | KILLED |
+| E6 | the next braces after an enum's read as an enum's | KILLED |
+| U1 | `\|\|` joins a union | KILLED |
+| U2 | another member does not end a union | KILLED |
+| U3 | four members needed | KILLED |
+| U4 | no union at all | KILLED |
+| L1j, L1k | "holds a letter" as `[a-z]`; as letters only | KILLED, KILLED |
+| L4k | a nested array left out of the bracket path | KILLED |
+
+**API and refusals.** No export, message text or report field changed, and `NORMALISATION_VERSION` stays 1. The tests go
+from 69 to 76; no case was removed and no assertion dropped. `ScanStop` sites are 21 before and 21 after (allow.ts 13,
+denylist.ts 7, scan.ts 1), every one UNLAWFUL input with the verdict REFUSE, naming the file to correct.
+
+**Open (fails safe).** Interface members written without semicolons stay in one column, a quoted key after the first
+member with its values. The tree writes the semicolons.
