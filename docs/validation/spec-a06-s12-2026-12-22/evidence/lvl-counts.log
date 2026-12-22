@@ -1,0 +1,4 @@
+lvl-flat-1.log {"fixture":"flat","config":"integrated","seed":1,"plat":"ground/0","rows":0,"vertices":16914,"holds":true,"problems":[],"ms":307016} {"commits":46,"keysRead":1919,"twoLevels":{},"removals":{"stage 5 L1":2,"stage 11 L1":1}}
+lvl-relief-60-1.log {"fixture":"relief-60","config":"default","seed":1,"plat":"ground/0","rows":0,"vertices":12009,"holds":true,"problems":[],"ms":662320} {"commits":18,"keysRead":401,"twoLevels":{},"removals":{"stage 5 L1":3}}
+lvl-relief-60-2.log {"fixture":"relief-60","config":"default","seed":2,"plat":"ground/0","rows":0,"vertices":7995,"holds":true,"problems":[],"ms":195027} {"commits":15,"keysRead":318,"twoLevels":{},"removals":{"stage 5 L1":2}}
+lvl-relief-60-3.log {"fixture":"relief-60","config":"default","seed":3,"plat":"ground/0","rows":0,"vertices":9244,"holds":true,"problems":[],"ms":381151} {"commits":15,"keysRead":405,"twoLevels":{},"removals":{"stage 5 L1":2}}

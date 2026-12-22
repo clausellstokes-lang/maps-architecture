@@ -89,6 +89,8 @@ with M0-a-13 S4; S11 needs S10 alone.
 **The guard reads the run's level or coarser** (`evidence/guard-level.txt`): with an L3 stranger beside the line, a guard that reads every
 level changes the L2 digest in 2 of 924 placings, the ruled one in none; those 2 removals are refused by the clearance row.
 
+**One chain, one level at CITY**: 94 commits, 3 043 readings of a (role, entity), none at two levels.
+
 **Can a real town reach the invalid arena? Not on the four derivations counted**: 94 commits, 10 that remove, none that demotes, none that
 removes or demotes under anything finer, no second record after any commit (integrated 1; relief-60 1, 2, 3).
 
