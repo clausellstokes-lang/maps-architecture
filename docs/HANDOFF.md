@@ -20,7 +20,7 @@
 | ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | SPEC of M0-a-03 S2 (profile first), then the round |
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05residual` | SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router |
 | EW | session_01FE9mEvcNppJfBYWHp2cuqY | `wip/child-a09s22` | M0-a-09 S22 (round 2B-A) on wip/seed-router |
-| EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04-districts` | SPEC of Q217 (the districts' count, the gate wards), then the round of M0-e-04 after S6 |
+| EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04-districts` | M0-e-04 S7 (Q217: the districts' count, the gate wards; bound J833), starting when EO's S6 is landed; the base half of its measurement runs now |
 | EY | session_01FE9mEvQLHaAtrKcaNTfCtN | `wip/child-s8-plan-first` | THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/) |
 | EZ | session_01FE9mEwtvH8Frsb9cUuFypy | `wip/child-k06s2` | M0-k-06 S2 (the content scan's phrase rule by place, Q218 + Q163), then on my word M0-k-07's first build (branch wip/child-k07f0) |
 | FA | session_01FE9mEvmiuoWgioek6iAAw1 | `wip/child-s5s4-plan-first` | THE SECOND SPEED TRIAL: S5 (walls, strips, growth) and S4 (main routes), Q129 and Q130 (docs/validation/s5-s4-speed-2026-12-22/) |

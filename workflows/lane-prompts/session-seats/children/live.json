@@ -215,8 +215,11 @@
    "session": "session_01FE9mEx98YjCxLdtnQPt98P",
    "branch": "wip/child-e04-districts",
    "created": "2026-12-22T16:46:05Z",
-   "round": "SPEC of Q217 (the districts' count, the gate wards), then the round of M0-e-04 after S6",
-   "lanes": [],
+   "round": "M0-e-04 S7 (Q217: the districts' count, the gate wards; bound J833), starting when EO's S6 is landed; the base half of its measurement runs now",
+   "lanes": [
+    "build/M0-e-04-fix-s7",
+    "check/M0-e-04-close-s7"
+   ],
    "silent_minutes": 240
   },
   {
