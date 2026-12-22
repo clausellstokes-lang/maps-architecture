@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# writes the two entries of this folder (spec-M0-e-03-S7.json, spec-M0-e-03-S8.json); the clause's fixed part is S6's own
+# writes the entry of this folder (spec-M0-e-03-S7.json); the clause's fixed part is S6's own
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(os.path.dirname(H)))
 S6 = json.load(open(R + '/docs/validation/a05-contracts-spec-2026-11-13/rebased-2026-12-22/spec-M0-e-03-S6.json'))['session']

@@ -1,1 +1,10 @@
-{"strips":"@@strips","falling":"@@","trib3":"@@trib3","tribfix":"@@tribfix","seg":"@@seg","worst":"@@worst"}
+{
+ "strips": "@@strips",
+ "falling": "@@",
+ "trib3": "@@trib3",
+ "tribfix": "@@tribfix",
+ "seg": "rivers that leave the fast ring for the kernel's 1 663 → 49; of the 2 337 fast rings that stand, 2 183 keep every byte and 154 move, 16 of them by more than 1 % of their area, at worst from 95 740 to 108 729 m² (relief-3000 `coarse` 947; its course times its width is 110 239); so 1 768 rivers move, 1 614 of them from the kernel's ring to a fast one. The 49 that stay slow (45 `near the edge`, 3 `near-touch`, 1 `not simple`) keep the kernel's ring they have.",
+ "worst": "relief-3000 `coarse` 947 (95 740 m² today):",
+ "judge": "@@judge",
+ "town": "@@town"
+}
