@@ -13,9 +13,9 @@ for (const d of dirs) {
     const q = independent(r); if (q !== '') { ind += 1; console.log('independent', f.id, q); }
     if (!sameApartFromUse(r, K.skeleton(f.rings, 'regions').value)) ne += 1;
     const p = K.prepareRings(f.rings, 'spine').value; law = Math.max(law, r.events / K.skeletonEventLimit(p.n, p.r));
-    const { clear } = await import(base + d + '/clear.ts');
+    const { uncross } = await import(base + d + '/uncross.ts');
     const x = readings(K, f.rings, 'spine', ['fine']).fine; if (x.ok) { bare += 1; continue; }
-    const raw = { nodes: x.run.nodes, arcs: x.run.arcs }; const g = K.coalesce(raw, x.n, x.L) ?? raw; const z = clear(g, x.n);
+    const raw = { nodes: x.run.nodes, arcs: x.run.arcs }; const g = K.coalesce(raw, x.n, x.L) ?? raw; const z = uncross(g, x.n, x.input.ringStart);
     if (z && K.validateSkeleton(x.graphOf(z)).ok) { viaMerged += 1; g.nodes.forEach((w, i) => { mv = Math.max(mv, Math.hypot(w.x - z.nodes[i].x, w.y - z.nodes[i].y)); }); }
   }
   console.log(d, 'faces', F.length, 'lost', lost.length, d === 'skeleton' ? `independent fails ${ind}, spine≠regions ${ne}, worst share of the law ${law.toFixed(2)}, bare ${bare}, cleared after coalescing ${viaMerged}, furthest move ${mv.toFixed(3)} cm` : '', '\n   ', lost.slice(0, 3).join('\n    '));
