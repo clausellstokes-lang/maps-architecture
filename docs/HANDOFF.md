@@ -1,23 +1,60 @@
 # HANDOFF — town-generator research program
 
-## RUNNING NOW — 2026-12-22 15:48Z (J819) — READ THIS BLOCK FIRST; THE STOPPED BLOCK BELOW STAYS THE TABLE OF WHAT EACH LANDING OWES, THE STANDING WORDS, THE DECLARED REDS AND THE PLAN
+## RUNNING NOW — 2026-12-22 16:35Z (J820) — READ THIS BLOCK FIRST; THE STOPPED BLOCK BELOW STAYS THE TABLE OF WHAT EACH OF ITS SIX ROUNDS OWES AT ITS LANDING, THE STANDING WORDS, THE DECLARED REDS AND THE PLAN
 
-**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The six stopped rounds are resumed; every one of them is a child session whose launch file is `workflows/lane-prompts/session-seats/children/launch-<letter>.md` and whose row is in `live.json` beside it:
+**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The owner's newest word (J820): "Create and optionally use as many child sessions as you can manage."
+
+**The round and spec children** (`live.json` beside the launch files is the live copy; EG, EH, EI, EJ, EK, EL have a launch file each, EM to EQ and EW read `launch-fresh.md`, ER to EV `launch-spec.md`):
 
 | child | session | branch | round |
 |---|---|---|---|
-| EG | session_01FE9mEt8idXAri8E83XVMSM | `wip/child-a05s16b` | M0-a-05 S16, the router's closing check (55 of its 82 steps were already finished in the stash) |
-| EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | M0-c-02 S7 → M0-c-04 S7 → M0-e-06 S5 |
-| EI | session_01FE9mEx8FhqZMGP1JXgyMt7 | `wip/child-e02s5b` | M0-e-02 S5 (fixes the red on main, Q210) → M0-c-05 S6 → M0-t-00 S2 → M0-e-04 S6 |
-| EJ | session_01FE9mEtsKT4KTs86So55b9y | `wip/child-a02s4b` | M0-a-06 S10, to be landed with M0-a-02 S4, which has passed |
-| EK | session_01FE9mEvshL8fdNrdomoty2C | `wip/child-c01s6b` | M0-c-01 S6's closing check |
-| EL | session_01FE9mEth3oozCaFMNUeEXoq | `wip/child-a11s8b` | M0-a-11 S8's closing check |
+| EG | session_01FE9mEt8idXAri8E83XVMSM | `wip/child-a05s16b` | M0-a-05 S16, the router round's closing check resumed (from child DV) |
+| EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | MERGED: M0-c-02 S7, M0-c-04 S7 (J820: leg M0-e-06 S5 moved to EP; resumed from child EC) |
+| EI | session_01FE9mEx8FhqZMGP1JXgyMt7 | `wip/child-e02s5b` | M0-e-02 S5 ALONE since 2026-12-22 16:07Z (J820: legs M0-c-05 S6, M0-t-00 S2 and M0-e-04 S6 moved to EM, EN, EO; resumed from child EF) |
+| EJ | session_01FE9mEtsKT4KTs86So55b9y | `wip/child-a02s4b` | MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED) |
+| EK | session_01FE9mEvshL8fdNrdomoty2C | `wip/child-c01s6b` | M0-c-01 S6, its closing check resumed (from child DZ) |
+| EL | session_01FE9mEth3oozCaFMNUeEXoq | `wip/child-a11s8b` | M0-a-11 S8, its closing check resumed (from child EE) |
+| EM | session_01FE9mEtupmaEbhAZDfD1Nfz | `wip/child-c05s6` | M0-c-05 S6 (split from EI) |
+| EN | session_01FE9mExMszoXdf9YbzMfkYp | `wip/child-t00s2` | M0-t-00 S2 (split from EI) |
+| EO | session_01FE9mEw6praSEvfdASsfQzN | `wip/child-e04s6` | M0-e-04 S6 (split from EI) |
+| EP | session_01FE9mExAgZbLopxaA3Un3UH | `wip/child-e06s5` | M0-e-06 S5 (split from EH) |
+| EQ | session_01FE9mEvV81upUt7diwJ2kV6 | `wip/child-c03s5` | M0-c-03 S5 (Q187 (b), the street that crosses itself) |
+| ER | session_01FE9mEwGUHh7P3B2vyjcz89 | `wip/child-a08s6` | SPEC of M0-a-08 S6 on wip/seed-router, then the round |
+| ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | SPEC of M0-b-02 S3 and M0-b-03 S9, then the rounds |
+| ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | SPEC of M0-a-03 S2 (profile first), then the round |
+| EU | session_01FE9mEx56DQY7T4p98qy7wZ | `wip/child-tests-a04d08f02a` | SPEC of M0-a-04 S8, M0-d-08 S3, M0-f-02a S5, then the rounds |
+| EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05residual` | SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router |
+| EW | session_01FE9mEvcNppJfBYWHp2cuqY | `wip/child-a09s22` | M0-a-09 S22 (round 2B-A) on wip/seed-router |
 
-**The watch:** the watch seat session_01FE9mEt6Ri36PocYFCKDNzL (hourly task trig_017DQypPSutkNfq8QhGJ4jcm at :43) and this seat's hourly heartbeat trig_013F31oN91cv5Skku1LyMTef at :47.
+**The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
-**What changed since the stop:** tests in a one-lane container run at three workers (tools/test_budget.py, J819), so any figure below that says a chain takes hours at one worker is out of date. Entries not yet bound (round 2B, the contracts round) take the same words at their binding in place of 'at W=1'.
+| run | session | what |
+|---|---|---|
+| swa | session_01FE9mEtT6RkzV38JwBj6wig | property sweep, 1 000 runs, 8 seeds |
+| swb | session_01FE9mEwzTuRWLe2HrjbC6tj | property sweep, 1 000 runs, 8 seeds |
+| swf | session_01FE9mEuZKzkkSEgMuoFsTSN | property sweep, full strength, 2 seeds |
+| site-201 | session_01FE9mEvq2Lmx1ZdduodmrKy | site bench, CITY, seeds 201-250 |
+| site-251 | session_01FE9mEszWWRhu9GjbXmmWJs | site bench, CITY, seeds 251-300 |
+| site-301 | session_01FE9mEtZ8KX2C3sah7Euccv | site bench, CITY, seeds 301-350 |
+| site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 |
+| fusion-001 | session_01FE9mEvMsxFqjqCR3KXY1ha | fusion bench, CITY, seeds 1-60 |
+| fusion-061 | session_01FE9mEw2NU28BK8XPvxtey1 | fusion bench, CITY, seeds 61-120 |
+| fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 |
+| fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 |
+| edge-00 | session_01FE9mEu1ekn2Hex9h46AcoY | edge suite, fixtures 0-17, 1 000 seeds each |
+| edge-18 | session_01FE9mEwdvPKNN69atsiYAK7 | edge suite, fixtures 18-35, 1 000 seeds each |
+| edge-36 | session_01FE9mEtK1zoKTrpMUwdFBaC | edge suite, fixtures 36-53, 1 000 seeds each |
+| edge-54 | session_01FE9mEuq3ouqD36ojktCN7N | edge suite, fixtures 54-71, 1 000 seeds each - created 16:23Z but REFUSED A START (the account's session limit): send it one message when a slot is free |
 
-**If this session is lost:** each child hands back to it by message; a new seat reads `python3 tools/session/watch_children.py`, lands what has a PASS, and resumes the rest from the branches in the table above (tools/session/takeover-settings.md).
+**The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
+
+**What a landing owes, beyond the STOPPED table:** EI lands alone and takes Q210 off the declared reds (also in tools/session/compose_entry.py and launch-spec.md); EM, EN, EO, EP, EQ are single rounds, each its own landing (EN and EO together take Q209 off); EW re-runs its NO-SHIFT comparison on the merged tree if the router's landed files differ from the seed's, and re-reads OpenTx's key list against M0-a-06 S10, whichever lands second. A SPEC child hands back a draft first: read its findings and its refuter's report, then answer "BOUND @ <commit>" (its entry appended to specs.json on the design branch) or say what is wrong; it runs the round itself.
+
+**The watch:** the watch seat session_01FE9mEt6Ri36PocYFCKDNzL (hourly task trig_017DQypPSutkNfq8QhGJ4jcm at :43) and this seat's hourly heartbeat trig_013F31oN91cv5Skku1LyMTef at :47. A child's message only queues while the seat is inside a long turn: call `ReadNotifications` yourself (tools/session/takeover-settings.md §4).
+
+**The limit:** about thirty-two sessions at once; past it a session is created and its start refused (edge-54 waits for one message when a place is free). Archive a child when its round is landed and gated, so that the next gate child has a place.
+
+**If this session is lost:** each child hands back to it by message; a new seat reads `python3 tools/session/watch_children.py`, lands what has a PASS, reads the drafts under docs/validation/spec-* on the spec children's branches, and resumes the rest from the branches in the table above (tools/session/takeover-settings.md).
 
 ## STOPPED — 2026-11-13 09:35Z (THE OWNER'S STOP FOR A CHANGE OF ACCOUNT, J813 – J818) — IF YOU ARE THE NEXT MANAGING SESSION, READ THIS BLOCK FIRST: IT IS THE STATE, AND IT REPLACES EVERY "RUNNING NOW" BLOCK BELOW
 
