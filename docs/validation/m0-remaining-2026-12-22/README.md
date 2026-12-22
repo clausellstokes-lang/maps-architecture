@@ -32,14 +32,14 @@ says what each coming entry must hold beside its own text.**
 - **M0-c-02 S7's landing** (child EH): relief-60 seed 277 as a fixture (239 and 242 still refuse on that tree: M0-c-02 S8, child FF) (Q173, Q187 (a)); Q202's seven pins stand on the branch, so
   Q202 leaves the declared reds; cell 1918289972 derived once (Q190 (d)); KI-10 closes if its seeds 1 and 6 commit on the merged tree;
   C-0505 gains the sentence of N-70 and N-66: "C-0474's test column: 8, not 9; its part (i) reads as measured (N-66, J750): the crossing pins lie inside the core; a line within the band but clear of the core is not excluded".
-- **M0-a-06 S10's landing** (child EJ): Q215 (b)'s header comments, Q183's document sentences, Q51 if it is still open, the count of roles in API.md.
+- **M0-a-06 S10's landing** (child EJ): Q215 (b)'s header comments, Q183's document sentences (amendment ab as exact replacements: docs/validation/m0-remaining-2026-12-22/amendment-ab-fragments.json, applied with tools/session/apply_fragments.py), Q51 if it is still open, the count of roles in API.md.
 - **Child FE's rounds** (docs/validation/spec-a06-s12-2026-12-22/brief.md): Q182 (a), which is Q215 (a)'s first half; Q183's two messages; Q184 (a) and (b); Q194; M0-a-16's notes 21 and 22, M0-a-15's N-s2c-1, M0-d-06's row 11 (in M0-a-02 S5), M0-a-06's N-s9-1 and N-s9c-4 (notes-audit.md); and, only
   after RQ2's third leg, Q181's rule with Q195, Q196 and Q213 (a). RE-CUT AT J843: the small rounds are ONE batch, session/shape-rows-1; the old M0-a-06 S12 is part of the merged M0-a-06 S11 (all of tx/'s
   writers: the contracts leg's four lines, Q194, Q232 to Q235, N-s9-1, N-s9c-4); M0-a-06 S13 keeps relevel.ts (Q181, Q228, Q230, Q231, the proof Q237 owes, both rings of Q236).
 - **M0-e-06's round at the end of the phase**: Q180 (c), (d), (e), Q188 (a), (b) and its own note 28 (the checker's mutant K8).
 - **The end-of-phase batch**: the final site summaries (Q180, Q188), M0-c-06's spine re-fold, the edge suite's 1 000-seed write (Q177 (a), Q49), **the 1 000-seed fusion run
-  (Q107, Q110 (c), Q117)**, the full-strength sweep, the refusal census once more with R-29's U-shaped lake (L23), the re-read of what was built on the seed
-  branch (J820 (3)), the work-limit re-fit (Q118, M0-f-03b S3), Q141's count and timing of the buffer rung, M0-x-06's pin s2c-1 (before the 1 000-seed write), one whole-suite run, the design sentences of §4.5 (Q217) and §17.1 (5) (Q218).
+  (Q107, Q110 (c), Q117)**, the full-strength sweep, the refusal census once more with R-29's U-shaped lake (L23), the work-limit re-fit (Q118, M0-f-03b S3), Q141's count and timing of the buffer rung, M0-x-06's pin s2c-1 (before the 1 000-seed write), one whole-suite run, the design sentence of §4.5 (Q217). (Struck at J844: the re-read of what was
+  built on the seed branch, J820 (3): the kernel's insert/ there and at the router's landing are identical; and §17.1 (5)'s sentence, written in.)
 - **Every entry bound from here on** carries the worker sentence of J819 (3); compose_entry.py holds it.
 
 ## 3. Carried to a later milestone, with the ruling that carries it

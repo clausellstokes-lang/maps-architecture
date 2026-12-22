@@ -20,8 +20,8 @@ tunnel, gallery and chamber a pale void cut into it, one depth level at a time.
 
 **The sewers come first** — sometimes in a town, always in a city. They follow medieval practice: the town's small
 streams are covered over and become the main drains, a few big sewers run under the principal streets, and everything
-falls downhill, never uphill, to an outlet just above the river or the shore below the harbour and the mills — or, where
-there is no water, to a cess field outside the walls. Each sewer is as big as the part of the town that drains into it,
+falls downhill, never uphill, to an outlet just above the river or the shore below the harbour and the water mills — or,
+where there is no water, to a cess field outside the walls. Each sewer is as big as the part of the town that drains into it,
 so the trunks near the river are large and the branches small. Most houses empty into the street or a pit; only the
 wealthier houses and the trades that need water are connected. Where a sewer passes under the town wall a grille closes
 it. In the realistic setting few sewers are big enough to walk in; the fantasy setting makes them large, vaulted and
@@ -3311,7 +3311,7 @@ keeps the reason.
 | J-V4.4 | chose the tree as a multi-source shortest-path search from the admitted outfalls over the way graph (D8 itself for `drainage-lines`) over a network optimisation, because it is deterministic, O(E log V), and reproduces the downhill-to-the-nearest-outlet shape |
 | J-V4.5 | chose tunnel selection by accumulated served area against per-preset thresholds, with the downstream closure, over per-street rules, because the served area is what sizes a sewer (II.7.2's law) and so one quantity decides existence and size |
 | J-V4.6 | chose one invert pass with a re-route, then truncate, ladder over lowering the terrain, because the owner's town never trenches and every run must fall |
-| J-V4.7 | *Amended by J-V4.129.* Chose outfalls from S1's drainage outlets, admitted downstream of the harbour and the mills, with the town moat and then a cess field as fallbacks, over a fixed river outfall, because a town may lie on the sea, a lake or dry ground and historically discharged to its ditch when it had nothing better |
+| J-V4.7 | *Amended by J-V4.129.* Chose outfalls from S1's drainage outlets, admitted downstream of the harbour and the water mills, with the town moat and then a cess field as fallbacks, over a fixed river outfall, because a town may lie on the sea, a lake or dry ground and historically discharged to its ditch when it had nothing better |
 | J-V4.8 | chose logical house connections (`serves`) over drawn house drains, and drains only for the priority institutions, because thousands of stub tunnels would cost arena edges and draw clutter for a fact the reader already gives |
 | J-V4.9 | chose sewer chambers as flagged junction wedges on part 0 over `chamber_wall` chains there, because U2 keeps part 0's L1 to tunnel chains only |
 | J-V4.10 | chose navigable-preset passages at the mains' closest approaches over random cross-links, because loops where mains nearly meet read as a planned fantasy network and stay deterministic |

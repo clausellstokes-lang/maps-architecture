@@ -6,19 +6,19 @@
 
 | file | sha256 (16) | lines |
 |---|---|---|
-| `docs/ARCHITECTURE.md` | a2fca21af69a2199 | 24875 |
+| `docs/ARCHITECTURE.md` | ac650639a28728fd | 24913 |
 | `docs/volumes/INDEX.md` | f444e98f6f48e0e8 | 262 |
 | `docs/volumes/V01-neighbourhoods.md` | 4e91e64b71cf8619 | 3772 |
-| `docs/volumes/V02-buildings.md` | 7590673fbde65607 | 4256 |
-| `docs/volumes/V03-interiors.md` | 3cb0d96c7ef309ea | 3307 |
-| `docs/volumes/V04-underground.md` | e88cc829c3840b46 | 3645 |
+| `docs/volumes/V02-buildings.md` | e55b173f223febdf | 4256 |
+| `docs/volumes/V03-interiors.md` | d8ed50ec9c6bf566 | 3308 |
+| `docs/volumes/V04-underground.md` | 5ce82439581020d0 | 3645 |
 | `docs/volumes/V05-sky.md` | 4517619dfe10fe5c | 3099 |
 | `docs/volumes/V06-evolution.md` | e1fa20edca36f683 | 4695 |
-| `docs/volumes/V07-village.md` | 3fb0cb8e221421bc | 4142 |
-| `docs/volumes/V08-settlementforge.md` | 1e52dfcbf90fd57d | 3750 |
-| `docs/volumes/V09-application.md` | c5b3bcb79f1df100 | 5072 |
+| `docs/volumes/V07-village.md` | fe4373444c42ea83 | 4162 |
+| `docs/volumes/V08-settlementforge.md` | e64ec8119e35a152 | 3752 |
+| `docs/volumes/V09-application.md` | 311a3630139b5a4f | 5072 |
 | `docs/volumes/V10-clerk.md` | 1717fa2eb3dd375a | 3583 |
-| `docs/volumes/V11-content.md` | f07f7ce23191c39d | 5580 |
+| `docs/volumes/V11-content.md` | a840dbb9b1f1f705 | 5622 |
 | `docs/volumes/V12-calibration.md` | 4ac05be82a9f20f9 | 3593 |
 | `docs/volumes/V13-world.md` | 123aa2bb33bcead9 | 4839 |
 | `docs/volumes/V14-sites.md` | c020f1f3ee917373 | 3342 |
@@ -1072,8 +1072,10 @@ Rules that make it the single spatial truth:
      shore stretch, left with its `way` row when a moved river takes the `shore` and `bank` rows, becomes L1, as does a
      wall on an old bank, so the L0 view stays land and water only (rule 1);
    * (b) *flags:* a `split` vertex keeps its flag only while a run it split survives the batch whole — a pair of its
-     incident edges of its lowest incident level that carried identical rows of that level before the batch still
-     exists after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
+     incident edges of its lowest incident level that it lies on (within the hot pixel, 0.71 cm, of a segment joining a
+     vertex of the run on one side of it to one on the other: the two edges of a chain's own corner are no such pair)
+     and that carried identical rows of that level before the batch (the rows the batch strips left out) still exists
+     after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
      flag is cleared (where a quay left the old shore stretch it shared, that point becomes a shape vertex of the quay; a
      quay that shared the whole stretch on both sides of a street end keeps that end restorable). A vertex from which
      the batch strips its last vertex role row other than knot rows loses its kernel `pinned` flag, since a pin guards
@@ -1371,8 +1373,8 @@ the water to each garden are drawn from those links (§8.2), never stored. *Writ
 climate row's chance, likelier with no other water (§4.2 S0 and S1), by a dossier's `oasis_water` (§7.7, its DR row
 citing DR1), and by T2 `ground`'s point-and-level form with its spring flag (§7.1), which adds or removes the water body
 with its grove and gardens in one event. *Read* as water by every rule that reads water — the water pull on the growth
-field (§4.2 S3, §4.4), the prosperity field's water term (§4.5), wells and fountains by ground yield (§4.7 S10b), mills,
-water trades, bathhouses, the aqueduct's supply, the island and underground rules — the pull weighted by `spring.flow`;
+field (§4.2 S3, §4.4), the prosperity field's water term (§4.5), wells and fountains by ground yield (§4.7 S10b), water
+mills, water trades, bathhouses, the aqueduct's supply, the island and underground rules — the pull weighted by `spring.flow`;
 volume 6's failing spring lowers `flow` over epochs (V06). *Persisted* as the fields; *regenerated* with the site by S1 (a hand-made or
 dossier-made oasis is re-applied from its event); *undone* by its event's undo record (§7.4's T2 row); *migrated*: absent
 `spring` is a body with no spring, absent `fedBy` a grove or garden fed by none. A sky island's water is volume 5's:
@@ -1699,7 +1701,7 @@ interface Building {
   composition?: Composition /* stage 3: lazily generated rung by rung (the elaboration record and cache, §2.8, §2.9), stored only when edited — the first composition or plan edit stores it (§7.1); its streams derive from the building's lineage with each rung's own reroll (§6.1) */;
   assignment?: AssignmentRef; drift?: DriftBounds; lifecycle: Lifecycle;   // no occupants list (J-A28.29): the housed are households (with a workplace's live-in dwelling), those who work there §10's Posting records
 }
-type BuildingClass = string;   // a row id of the roster's class table `roster.classes` — §10.2's BuildingClassRow.id, compiled by V11 §2.3 from V11 §3.5's town and city classes (hovel, row_house, cottage, house, town_house, manor, inn, workshop, warehouse, chapel, church, great_temple, castle, tower_house, watermill, farmstead, shack, tent, lean_to_shelter — item 70's cluster structures, named apart from the `lean_to` frontage treatment — …) and V07 §2.4's village classes, keyed `v.<id>` (V11 §2.9): the one vocabulary Building.class, BuildingInput.cls, ClassRules.pick, Use.cls (§2.7), §2.5's allocation rows' `cls`, §2.9's Find kind chips (`FindChip`), §4.7's Designation.cls, Designation.use and PlacementItem.cls, §4.11's build and rebuild and §7.1's RosterLine.cls name; a template family (hall, tower, mill …, V11's templateFamily) is never a class
+type BuildingClass = string;   // a row id of the roster's class table `roster.classes` — §10.2's BuildingClassRow.id, compiled by V11 §2.3 from V11 §3.5's town and city classes (hovel, row_house, cottage, house, town_house, manor, inn, workshop, warehouse, chapel, church, great_temple, castle, tower_house, watermill, windmill, horsemill, farmstead, shack, tent, lean_to_shelter — item 70's cluster structures, named apart from the `lean_to` frontage treatment — …) and V07 §2.4's village classes, keyed `v.<id>` (V11 §2.9): the one vocabulary Building.class, BuildingInput.cls, ClassRules.pick, Use.cls (§2.7), §2.5's allocation rows' `cls`, §2.9's Find kind chips (`FindChip`), §4.7's Designation.cls, Designation.use and PlacementItem.cls, §4.11's build and rebuild and §7.1's RosterLine.cls name; a template family (hall, tower, mill …, V11's templateFamily) is never a class
 type MassingFamilyId = 'single'|'L'|'T'|'H'|'U'|'cross'|'plotRing'|'towerHouse'|'regularCourt'|'starCourt'|'chordArc'|'rectCourt'|'gridWalk'|'row'|'template'|'axisLocked'|'baseOutline'|'shelter'|'drawn'|'stepped'|'ovalCourt';   // each family's meaning is V02 §2.1's; declared here because DriftBounds and MassingRef, which base rules read, use it
 interface MassingRef {   // the fields' writers and readers are V02 §2.1's; the base reads `entrance` (Entrances rule 1) and `family` (DriftBounds)
   family: MassingFamilyId; row: string /* the CompositionRow key the resolution chain reached (V02 §3.2 step 2) */; grammar: string /* the composition.json version it read */;
@@ -2664,7 +2666,7 @@ interface Greenery { id: Id; kind: 'park'|'garden'|'formal_garden'|'orchard'|'gr
   overrides?: InstanceOverride[]; lifecycle: Lifecycle }
   // tree instances are generated at render and never stored (§8.1, §8.10); overrides are `instance` events (§7.1) whose current positions `overrides` holds (§7.4)
 interface LandUse { id: Id; kind: 'arable'|'strip_field'|'meadow'|'pasture'|'commons'|'orchard'|'vineyard'|'coppice'|'wildwood'|'quarry'|'claypit'|'mine'|'lumber'|'fishery'|'saltpan'|'marsh'|'reserve'|'garden' /* item 111: an oasis's irrigated garden */;
-  face: FaceRef /* L3 faces — inside the hinterland's blocks: furlongs and woods (§4.9; the outside plots are Plot records) — and wherever a reclaim or a course shift leaves land, in the town too (§2.3) */; owner?: Id; furrowAxisCdeg?: number; crop?: string /* from the era / region crop table */; livestock?: string; rotation?: { scheme: string; slot: number };
+  face: FaceRef /* L3 faces — inside the hinterland's blocks: furlongs and woods (§4.9; the outside plots are Plot records) — and wherever a reclaim or a course shift leaves land, in the town too (§2.3) */; owner?: Id; furrowAxisCdeg?: number; crop?: string /* from the era / region crop table */; livestock?: string; workStock?: true /* item 993: the field keeps plough teams and draught animals — written by the land-use claim (V07 §3.9 (2)), derived, no edit of its own; absent: none */; rotation?: { scheme: string; slot: number };
   reclaimed?: { from: 'marsh'|'foreshore'; epoch: number } /* item 25: ground won from water by a reclaim conversion (§2.3, §4.11) — a trace the style sheet may draw */;
   source?: Id /* a `fallen_island` decoration whose rubble this `quarry` works (V05 §3.16): a surface rubble working that sources no underground quarry system, no mine–cavern breach and no dig-down draw (II.7.6) */;
   fedBy?: Id /* item 111: a garden's spring-fed WaterBody (§2.3); item 128: any irrigated field's or garden's feeding `irrigation` channel — irrigated land only where a channel reaches */; lifecycle: Lifecycle }
@@ -4611,7 +4613,7 @@ rules are checked, or rejected whole — which is what removes the whole-map ret
 | straight skeleton | **build** (§3.8; J-K5) | none adopted: no permissive, mature JS/TS skeleton that could be held to §3.8's numeric contract is known; CGAL's fails on licence (GPL, outside §17.4's permissive-only production closure), stack and one engine (a C++ library is not the TypeScript kernel every host runs, D-4, and its doubles could not be byte-identical to §3.8's construction) (J-A21.31) | §3.8 |
 | OBB, convex hull, largest inscribed rectangle | **build**: monotone chain + rotating calipers; LIR sampled deterministically over four candidate axes — OBB long axis, frontage normal, ± 45° (G-R13) | — | `obb` (§3.4) |
 | best-fit regular polygon | **build** `regularFit` (J-A45.31) | — | the regular fit (§3.4) |
-| Delaunay / Voronoi | **adopt** | `delaunator` (ISC), `d3-delaunay` (ISC) | duplicate points merged first; used only for site sampling, Lloyd relaxation, field seeds and medial axes — never as the street source (S4's routing lattice is `hexLattice`, §3.4); edges §3.11 |
+| Delaunay / Voronoi | **adopt + build** | `delaunator` (ISC); the Voronoi dual ours (§3.8) | duplicate points merged first; used only for site sampling, Lloyd relaxation, field seeds and medial axes — never as the street source (S4's routing lattice is `hexLattice`, §3.4); edges §3.11 |
 | Poisson-disc / blue noise | **build**: Bridson with **k = 50 candidates, all evaluated**, each drawn in §8.10's candidate annulus (`poisson.annulus`) about its active point, on a torus — the sampler of four builds as their code reads (MFCG 12710731, VG 1.6.9, NG 1.2.2, Dwellings itch 17195045; P14; k = 50 as `_critic.md` C2 measured; their "warp" is the tile's wrap-around; G-P17) — run at product build time to make §8.10's stamp tiles; per-instance placement: §8.10 | — | domain clipped to any polygon with holes; an empty domain returns empty; the sampler is never warped: a ragged wood edge thins the stamped points (§4.9, §8.10; COV-VG-WC3) |
 | noise (fBm, domain warp, ridged) | **adopt + build** | `simplex-noise` (MIT); seeding, fBm and warp ours | seeded from sub-streams (§6.1); octaves and lacunarity are table values (VG's 5-octave field, `_critic-vg-ng.md` V7) |
 | curves: Chaikin, centripetal Catmull-Rom → cubic, pinned-vertex Laplacian, Visvalingam–Whyatt, circular fillets | **build** | — | results re-enter through `insertChain`; smoothing committed geometry is a `warp` (§3.6); Visvalingam–Whyatt is the topology-preserving `simplify` (§3.4); a fillet is skipped when a leg is shorter than the chord |
@@ -5476,7 +5478,7 @@ parts, so a chain that doubles back near itself attracts onto itself as onto any
    `E_BELOW_MIN_EDGE`. A route never re-enters a vertex already on the chain's path: where a landing or an attraction
    would lead the segment back through such a vertex, the path is cut back to that vertex and routed on from it, so
    every committed run is a simple path or ring (§3.10's role consistency; §3.11). The cut is a function of the arena
-   and the input and moves nothing (item 130 (d)).
+   and the input and moves no existing vertex (item 130 (d)).
 5. *Re-walk.* Only faces incident to touched edges are re-walked; face records, owners, parents and stage ranks are
    updated — a kept face is re-parented into the new face that contains it (§3.3); the commit record lists them.
 
@@ -5509,7 +5511,8 @@ that standing distance but the index, whose route-edge boxes cover it (§3.3).
 
 **Existing geometry wins, and no edge shorter than `minEdge` can be created.** An incoming chain vertex moves at most √2
 · `attractCm` ≈ 36.8 cm (onto an edge's endpoint from beside the edge), or by the corner bound of step 4 at an acute tip
-(at most 2 · √2 · `attractCm`), and a crossing that the placement rule's endpoint fallback moves onto the crossed edge's
+or at a corner of any angle whose path step 4 cuts back to a vertex (at most 2 · √2 · `attractCm`),
+and a crossing that the placement rule's endpoint fallback moves onto the crossed edge's
 nearer endpoint is held by the fidelity bound below; no existing vertex moves; an existing edge moves only by its hot
 pixel (≤ 0.71 cm) where a vertex is placed on it. Every edge a batch creates is one of four kinds, each at least
 `minEdge` long: (a) a chain segment between consecutive chain vertices — decimation and the merge rule keep them
@@ -5813,9 +5816,12 @@ typed downgrade:
 **Numeric contract (GEO-8).** Exact rational event times are impossible — edges move at unit speed, so event times
 involve the lengths √(dx² + dy²) of lattice edges. Event times are therefore computed in doubles with + − × ÷ √ only
 (identical on every IEEE engine; no transcendental), on coordinates relative to the polygon's bounding-box corner. Input
-is pre-cleaned by merging collinear vertices and by dropping spurs — exact zero-width spurs, and inexact ones whose
-shorter arm's end lies within `attractCm` of the longer arm (the lattice's own coincidence band, §3.6): every tip of a
-round removed at once, to a fixpoint, so the clean is a function of the ring alone; holes are supported. After the clean
+is pre-cleaned by merging collinear vertices and by dropping spurs — exact zero-width spurs, and inexact
+ones (a corner sharper than 5° whose shorter arm's end lies within `attractCm` of the longer arm, the lattice's own
+coincidence band, §3.6): every tip of a round removed at once, to a fixpoint, so the clean is a function of the ring
+alone, the same for every use. A round that would leave a ring fewer than three vertices or no area drops none of its
+inexact tips, and the bound below judges the ring; a hole that cleans away is dropped as a spur is, and an outer ring
+that cleans away takes its reader's downgrade. Holes are supported. After the clean
 the input must have no hole touching the outer ring or another hole (faces may have both, §3.10), and no corner sharper
 than the use's bound — 5° on either side for `roof` (an interior angle below 5° or above 355°: a 1 cm edit never flips a
 ridge, GEO-8), 1° for `spine` and `regions` (the engine's fold threshold, below which two edges are one direction): a
@@ -5823,7 +5829,18 @@ ring set that breaks either takes its reader's downgrade without running, so no 
 lattice's coincidence. The 1° bound for `spine` and `regions` was ruled by the session 2026-10-14 (N-61 (7)), vetoable
 by the owner; the earlier 5° for every use stands as history (item 130 (f)). Events closer than 1 mm in offset time and
 1 cm in position are coalesced into one multi-edge event; ties are broken by the input vertex's index in the ring,
-canonicalised to start at its lowest-leftmost vertex. The event queue runs under a work limit of 4 · (n + r) + 64 events
+canonicalised to start at its lowest-leftmost vertex.
+The wavefront is read in turn, a later reading only where no graph of an earlier one passes the validator below, so it
+moves no output an earlier one gives. *Strict:* an event joins what coincides with it at the engine's coincidence scale
+(10⁻⁹ of the rings' extent, at least 10⁻⁵ cm) and the near misses within 1 mm, and the 1 cm is applied to the finished
+graph. *Tolerant:* besides, a vertex next to an event's vertices that stands within 1 cm of its point joins it, and
+where the angular order at a node does not alternate, two edges within 1° of one direction are swapped, the most nearly
+parallel pair first, if that makes it alternate. *Coalescing:* besides, both tolerances are read at the event itself —
+every edge collapse that close to the earliest event joins it, and a split whose point lies within 1 cm of an end of the
+edge it meets is that end vertex's event; a split is a candidate only up to the earliest event found so far plus that
+scale. A face no reading validates reports the first reading's failure, and all its readings share one work limit, each
+running under what the earlier ones left.
+The event queue runs under a work limit of 4 · (n + r) + 64 events
 for n vertices and r reflex vertices — a correct run needs at most about n + r — and exceeding it is `E_WORK_LIMIT`, a
 count and never a timeout. The law is the floor of the `skeleton.events` row at every version (§5.1 (5); item 130 (g)).
 
@@ -5853,7 +5870,8 @@ connected and has exactly h independent cycles for h holes (a tree only when the
 the four, `E_WORK_LIMIT`, or an input the numeric contract refuses takes the reader's downgrade, reported `W_DOWNGRADE`
 and handled as F-SKELETON (§5.2): a **plain roof** is the footprint drawn and exported without ridge or hip lines, its
 heights unchanged (MFCG's own behaviour when its gable pass fails); a **sampled medial axis** is a Voronoi of boundary
-samples at 1 m (`sampleBoundary`) via `d3-delaunay`, pruned by clearance. Never a crash, never a roof line outside its
+samples at 1 m (`sampleBoundary`), the dual of `delaunator`'s triangulation with circumcentres of
+our own (+ − × ÷ only), pruned by clearance. Never a crash, never a roof line outside its
 footprint and never unvalidated output.
 
 **Confirmation at M0 and the pre-decided fallback.** M0 (a) runs §13.1's skeleton fixtures and the B-CITY-lite corpus of
@@ -6248,7 +6266,7 @@ P(oasis) is the row's oasis chance, multiplied by its no-other-water factor when
 an oasis is likelier where there is no other water and still possible beside it); on every other climate row P(oasis)
 is 0. A dossier's `oasis_water` makes the oasis exist (item 20; §7.7's DR row for it cites DR1); the user adds or removes
 one with T2 `ground`'s lake point-and-level form and its spring flag (§7.1, §7.4). An oasis is water for every rule that
-reads water — mills where it falls, the water trades, bathhouses, wells, the aqueduct's supply (§4.3), the island and
+reads water — water mills where it falls, the water trades, bathhouses, wells, the aqueduct's supply (§4.3), the island and
 underground rules. A sky island's terrain draws no oasis and reads no water pull or climate cell (V05 keeps its own
 water).
 
@@ -6419,8 +6437,9 @@ reference has an underground); only II.7.6's cavern rule reads the flag, and qua
 — the dossier's population and circumstances when the map is bound to a dossier, the blueprint's own as the dossier's
 stand-in when there is none (§7.7's derivation table; item 20 (h)): households by wealth band (the band set of §4.5,
 whose default shares are FTG's captured lifestyle distribution; item 27); institutions (the markets — one principal and
-secondaries by size, below — temple, churches per capita, guild halls, inn, mill on water, tannery; the seats the
-`government` circumstance forces, §10.2, COV-FTG-B13); building demand per class from **our own** dependency tables run
+secondaries by size, below — temple, churches per capita, guild halls, inn, tannery, and the mills, each by its
+power source — water, wind or muscle, V11 §3.5.4's mills rule; the seats the `government` circumstance forces, §10.2,
+COV-FTG-B13); building demand per class from **our own** dependency tables run
 as §10.2's sequential, prefix-stable roster (FTG's idea, none of its values), with resource gates read from
 `SiteResources` ("no farmland → no farms, shops instead"). A host `ContentProvider` registered through door 4 (§11.4,
 §14) replaces the roster here (`roster`), the siting at S10b (`site`) and the people at §10.3 (`people`), its outputs
@@ -6979,7 +6998,15 @@ stage computes a new field (SCL-3). **Stage 1's boundary is S3's contour, and S5
 For k ≥ 2 the boundary is taken from `T` **as it stands when stage k begins**, before its own S5b: `t_k` is chosen so that
 the land of `{T ≤ t_k}` ∪ the enclosure of stage k − 1 equals the land of stages 1…k from S2 (lattice nodes sorted by `T`,
 their cell areas accumulated; exact to one cell) — the union keeps the stages nested even where a moat raised `T` just
-outside the previous wall — and the boundary is that region's outer contour, Chaikin-smoothed and resampled. `t_k` is
+outside the previous wall — and the boundary is that region's outer contour, Chaikin-smoothed and resampled.
+So the stages' regions nest. A stage's boundary holds the wall standing before it, which the pull (*Trace* (2)) may have
+carried beyond the region it was traced round, only where the stage is walled: where a walled stage's boundary so taken
+would cross that wall, it is taken again over the enclosure of stage k − 1 with every reachable dry node added that lies
+inside the wall, or nearer it than its outer strip and half a primary's width — the land as above, unless those nodes
+alone hold more: then `t_k` is 0 and the land theirs, reported. An unwalled stage's boundary may leave points of that
+wall outside at M0: it has no trace to carry across the wall, and its streets grow only outside it, so no land is left
+without a stage (the session's ruling of 2026-11-12, vetoable).
+`t_k` is
 capped as §4.2 S3 (6) caps `t_1` (the reachable land inside the frame; a frame arc open ground, inset as there): the
 shortfall is the stage's, reported and carried to S5d, and a stage whose capped boundary adds no land to stage k − 1's
 is folded into the last stage that holds land, its quota with it (reported), as `N = 0` folds the extramural stages into
@@ -7095,12 +7122,16 @@ arterial junction or gate plaza) grows nothing, and S5d prices its land as it st
 * **Branching** after `n` segments with a per-class probability, perpendicular ± jitter (FTG's `Continue`) or tangential to
   the centre (FTG's `Curve around origin`, the `ringed` preset's ring branch).
 * **Destination bias**, switchable per class and preset: a proposal that can reach an unserved destination or an existing
-  spine within ≈ 1.5 step lengths turns toward it (connecting the fabric, ending cul-de-sacs deliberately); off for suburb
-  offshoots and ring proposals.
+  spine within ≈ 1.5 step lengths turns toward it, by at most 30° in one step (connecting the fabric, ending cul-de-sacs
+  deliberately); off for suburb offshoots and ring proposals. A street's first step is laid as proposed — square to the
+  street it leaves, or at its branch's heading — with neither bias nor deflection, and is rejected where that is illegal.
 * **Legality (explicit, unlike FTG's unstated thresholds; GEO-37).** Minimum separation from parallel spines = the
   regime's separation, and the same clearance applies to shores, wall setback bands, reservations and the stage boundary:
   a proposal running within `max(minimum block depth of the regime, separation / 2) + half its corridor` of any of them
-  and within 30° of parallel is deflected or rejected, so no strip thinner than a plot depth is left; a proposal meeting a
+  and within 30° of parallel is deflected, by at most 30° in one step, or rejected, so no strip thinner than a plot depth
+  is left —
+  a street that left the same way on its other side is no such neighbour while that way lies between the two;
+  a proposal meeting a
   shore or a reservation at ≥ 30° ends there (a street arriving at the quay). A standing raised way is crossed only as
   §4.3 *Lattice and costs* states: a proposal meeting what that rule makes impassable, or meeting its under-deck strip anywhere else than where that rule admits a crossing, is deflected along the strip to the nearest crossing it admits, or ends at the strip as at a reservation (§2.7's laws, law 1 (1), (8); its worked example the way-and-channel table's row (a)). A wall is never crossed except at a gate: a
   proposal reaching the setback band stops there. Snap to a junction within `0.35 · step`. **Crossings follow the preset's
@@ -8135,7 +8166,8 @@ class places nothing; a request with no item returns an empty result.
   `frontageM`) read the template's size budget (S11): a hard capacity row a plot cannot meet is what a JOIN request answers
   (S10 (7)). Candidates are filled in descending score with capacity accounting, ties by plot id; households take
   residential plots of their band ± drift. The default rows are the references' own placement rules — noxious trades
-  downstream and extramural (`upstream` high, outside the enceinte), mills and water trades on water, inns and the market
+  downstream and extramural (`upstream` high, outside the enceinte), water mills and water trades on water (a windmill and a
+  muscle mill each by its own power source, item 992), inns and the market
   hall at tier-1 junctions or gates (the market squares themselves are S3's and S7b's, item 24), religious precincts and
   faction turf as attractors, warehouses at the harbour, frontage class and area fit — and the rows the references lack
   (the supply links, the upwind and high-ground rows, a trade clustering on one street, the siting families, coverage and
@@ -8339,7 +8371,7 @@ texture and colour only, is §2.6's (J-A19.42). The arrangement rows the templat
 | arrangement | geometry | boundary treatment (default rows) | where |
 |---|---|---|---|
 | row | one or more footprints end to end along the frontage; **footprint = plot ∩ the frontage band of the row depth** (a boolean intersection, GEO-26; J-P14), the band set back by the plot's front-line jitter `h` (below), so every party wall is the plot side line and, the block being one L4 batch, one shared edge even on bent or curved frontages; stored as one `quad` wing with its four corners recorded (`BaseWing.corners`; stepped quads on a slope, each with its own; J-P31, J-P39) and handed to `outline()` as fixed input (§2.6); depth from the coverage; rear yard | frontage none (the house is the frontage); rear wall (dense) or fence | dense and poor bands, shops, workshops (NG 0.987 attached on its formula seeds under V12's definition, 0.98–1.00 on the fixture maps and 95–99 % under the earlier script; FTG's warehouse rows) |
-| set-back compound | hall or house set back behind a forecourt; **2–5 disjoint outbuildings** (stables, workshop, chapel, barn, brewhouse) placed by a small greedy packer on the plot's OBB grid around a court — except a structure whose composition role key is attach-main (V02 §3.10.4: a mill's wheel or sails, a church's tower and porch, a court institution's ranges), which takes no slot of its own and is handed to the main slot's `outline()` with its drawn count (`BuildingInput.attached`), whose massing lays it as part of the main building (V02 §3.5 M8b) | **enclosure wall** (rich, prosperous; ours — NG 1.2.2 draws no enclosure — an `extension` the parity presets set to the fence, §7.6; J-A44.41) or fence, with a **gate on the access edge** | manors, inns, temples, guildhalls, farmsteads (FTG's farmstead with a driveway) |
+| set-back compound | hall or house set back behind a forecourt; **2–5 disjoint outbuildings** (stables, workshop, chapel, barn, brewhouse) placed by a small greedy packer on the plot's OBB grid around a court — except a structure whose composition role key is attach-main (V02 §3.10.4: a water mill's wheel, a windmill's sails, a church's tower and porch, a court institution's ranges), which takes no slot of its own and is handed to the main slot's `outline()` with its drawn count (`BuildingInput.attached`), whose massing lays it as part of the main building (V02 §3.5 M8b) | **enclosure wall** (rich, prosperous; ours — NG 1.2.2 draws no enclosure — an `extension` the parity presets set to the fence, §7.6; J-A44.41) or fence, with a **gate on the access edge** | manors, inns, temples, guildhalls, farmsteads (FTG's farmstead with a driveway) |
 | detached | one OBB-aligned footprint at the frontage with side yards and a path to the access edge | frontage fence, railing (rich) or hedge, with a gate; side hedges | prosperous / semi-rural bands, sparingly (R4/R5) |
 | hovel | one small footprint on the frontage of a plot that is mostly bare yard | none or a hedge | squalid bands, outskirts |
 | tents | 1–3 small round or rectangular footprints (6–15 m², class `tent`, roof `tent`) with a fire-pit pin, dirt surface | none | squalid and shanty districts after the first half of the stages (COV-FTG-E07) — FTG's row, which the parity presets keep; how the default preset shares these districts with the cluster row is item 70's (below) |
@@ -9010,10 +9042,11 @@ hinterland unit, hidden behind the pool (§12.4); the open-field **strips** insi
   S2 reads it before it demands the farm plots (§4.2 S2); the hinterland's derivation record carries it; the field-system
   preset lays the fields inside every mode.
 * **Count-driven outside plots (COV-FTG-I03, COV-FTG-B09).** The hinterland allocation (S7b) lists the outside classes —
-  farmsteads (under the `fill` mode), water and wind mills, quarries, mines, lumber yards, charcoal burners, fisheries,
+  farmsteads (under the `fill` mode), water, wind and muscle mills, quarries, mines, lumber yards, charcoal burners, fisheries,
   lodges — and the decorations below. Their sites are seeded by score on `SiteResources` — the outside classes' relation rows
   (§10.2), the same rows the placement solver reads (§4.7 S10b): quarries on stone, mines on ore, lumber at the woodland
-  edge, fisheries on the shore, water mills at a reach with fall, windmills on exposed high ground, farmsteads on fertile
+  edge, fisheries on the shore, water mills at a reach with fall, windmills on high or open ground exposed to the wind
+  (V11 §3.3.1), muscle mills at a holding with work stock (V07 §3.9 (2)), farmsteads on fertile
   land near a lane, a custom chain's resource node on its kind's feature (§4.7 S10b) — with a **clustering term** (a seed's
   score rises for each seed of its own kind within the cluster radius, so similar features sit together, FTG's rule); S12a
   fixes the seeds, and the hinterland unit's S10 divides the outside land into exactly that many plots by a weighted
@@ -9028,7 +9061,8 @@ hinterland unit, hidden behind the pool (§12.4); the open-field **strips** insi
   row plants the shore.
 * **Crops and livestock (COV-NG-VS27).** Every field face takes `crop` and `livestock` from the era / region crop table (our
   own rows) under a rotation scheme (three-field by default: winter grain, spring crop, fallow per furlong, each field's slot
-  from its furlong index, or per great field where a `VillageField` groups the furlongs); pastures take livestock. The `lit`
+  from its furlong index, or per great field where a `VillageField` groups the furlongs); pastures take livestock. The
+  arable and strip-field faces carry `workStock` by V07 §3.9 (2)'s rule, the same at every rung (item 993). The `lit`
   preset's field textures read these attributes.
 * **Hinterland decorations (COV-FTG-I12).** A decoration table — rows `{kind, count by rung and biome, placement score,
   trail: yes / no, keepClearCm}` — places ponds (small closed outlines from S1's routine, carved at S3, §4.2 S3 (10)),
@@ -13099,6 +13133,7 @@ and reloads with no mismatch report, while a divergence forced under the confirm
 | a way's `slopeP95`; a stored `flowToward` | —; dropped (the drainage direction is `wayFall`'s reading, §2.4) | `slopeP95` written by S9's rule from the terrain along the spine (§2.4) | V01; 12 |
 | a block's `content`; a stored square type `market` | `ordinary`; read `trading` (V01 §2.7) | — | V01 |
 | a water body's `spring`; a grove's or garden's `fedBy` | none: a body with no spring; fed by none (§2.3) | — | 111 |
+| a land use's `workStock` | absent: no work stock (§2.7) | — | 993 |
 | an enceinte's `condition` runs; each run's material and last-change epoch; an older `repairWall` event's `material` | each run keeps its value (`standing`, `breached` or `dismantled`, file f item 575); material robust; last change absent — an older document has no `patched` run, the one state whose order reads it; read `robust` | — | 114 |
 | the `Document.dossier` block | — | rebuilt from the log's dossier events (§7.7 item 12) | 74 |
 | an older event's `dossierChange`, `proposedBy`, `closure`, points form, `key`, `raised`, `walk`, `spring`, `flattenTo` mode; `dossierFacts` and `dossierRecord` events | none | — | 75, 101, 110, 111; V05, V07, V08 |
@@ -16854,12 +16889,12 @@ interface BuildingClassRow { id: string; use: string; perCapita: [number, number
   label: string; icon?: string /* a V09 §5.1 sprite id, compiled from the family */; synonyms: string[]; commonness: number /* the roster reader's tie-break (V11 §3.5.1) */ }
 interface RelationRule {   // one row of a class's or a neighbourhood kind's relation template; read by the placement solver (§4.7 S10a, S10b) and, for district kinds, by §4.5's typing scorer
   kind: 'adjacent'|'near'|'far'|'sameStreet'|'clustered'|'avoid'                                  // to another class, cluster tag or feature class
-      | 'upwind'|'downwind'|'upstream'|'downstream'|'nearWater'|'highGround'|'lowGround'|'dry'   // environmental: without a `to`, the plot's own ContextVector.upwind and upstream, terrainClass, dist.water (§2.5); with a `to`, relative to the nearest member of `to` (§4.7 S10b)
+      | 'upwind'|'downwind'|'upstream'|'downstream'|'nearWater'|'highGround'|'lowGround'|'dry'|'openWind' /* open to the wind: nothing taller upwind within beyondM, by V11 §3.3.1's rule (item 993) */   // environmental: without a `to`, the plot's own ContextVector.upwind and upstream, terrainClass, dist.water (§2.5); with a `to`, relative to the nearest member of `to` (§4.7 S10b)
       | 'frontage'|'nearGate'|'nearMarket'|'nearHarbour'|'nearCentre'|'extramural'|'intramural'  // access: roadClass, dist.* (the nearest of N markets, item 24)
       | 'plotArea'|'plotShape'|'frontageM'                                                        // capacity: areaM2, shape, frontageM, against the template's size budget
       | 'band'|'exposure'                                                                         // the prosperity band; Plot.exposure and knownTo (item 30)
       | 'coverage';                                                                               // item 103 (f): unit, per and target below
-  to?: string /* a class, a cluster tag, or a feature class of V11 §3.3.3 (emit:<n>:<L>, sens:<n>, align:*, #<tag>, landuse:<kind>, deposit:<family>, bridge, quay, wall, wallInner, open:square, open:green, gate, harbour, raised:terminal), whose distance rasters §4.7 S10b builds like its provider rasters */;
+  to?: string /* a class, a cluster tag, or a feature class of V11 §3.3.3 (emit:<n>:<L>, sens:<n>, align:*, #<tag>, landuse:<kind>, landuse:workstock, deposit:<family>, bridge, quay, wall, wallInner, open:square, open:green, gate, harbour, raised:terminal), whose distance rasters §4.7 S10b builds like its provider rasters */;
   withinM?: number; beyondM?: number; min?: number; max?: number; values?: string[]; falloff?: 'step'|'linear'|'smoothstep';
   strength: 'hard'|'soft'; weight: number /* soft rows: the score at full satisfaction; hard rows: 0 */; extension: boolean /* true: a row the references lack, scaled by placement.extensionWeight (§4.7 S10b) */;
   id: string /* V11 §2.4's row id forms (cls/, fam/, sig/, sup/, cov/, spc/, bal/, dk/, pc/, drv/, rw/, ter/, ret/, deck/, deckok/, slot/, spec/, cross/), reported by PlacementSolver.explain */;
@@ -16976,8 +17011,8 @@ solver's links are bound on; a neighbourhood kind's rows serve §4.5's typing sc
 (§7.7). Default rows are the references' placement rules where a reference has one and soft tendencies where it has none
 (item 23; `extension: true`, scaled by §4.7 S10b's `placement.extensionWeight`); the rows and their values are V11 §3.5's,
 by class (the tannery's, brewery's, maltings', bakery's, warehouse's, inn's, market hall's, a trade group's shops' and the
-mill's, its outside row §4.9's, among them). A row is hard only for a physical need (item 103 (c)), and in the parity preset
-whose reference has the rule (§7.6's per-preset values).
+mills', their outside rows §4.9's, among them). A row is hard only for a physical need (item 103 (c)), and in the parity
+preset whose reference has the rule (§7.6's per-preset values).
 The `template` rows are S11's (§4.7); the `useRules` are §4.11's use step's; the `produces` of the outside classes — grain,
 timber, fuel, stone, ore, fish — are the hinterland's food, fuel and timber rows (§4.9, item 26). No row of this table names
 a material: a material is a rendering attribute (§2.6), and §4.11's `WorksTable` alone reads it, for durations — time, never
@@ -22652,9 +22687,12 @@ licence, is pinned and is credited in a generated notices file, so the licence o
    scanner digests the same way every token of `@plat/tables`, assets, source string literals and comments and the
    digest, and the crossing files under `plat/packages/testkit/baselines/` by their string values and keys (a
    numbers-only file carries no word in its numbers), in the PR tier, and flags as a list hit any line, or any column of a table, that holds five or more distinct
-   words of one list's set; a hit fails the build unless an allow entry with a written reason is reviewed and added — an
-   authored roster that shares ordinary building or trade names with a reference list is such an entry, and the review
-   decides whether the selection was copied. At every milestone the checker seat also runs a research-side palette
+   words of one list's set. A 3-gram hit is a run of three or more adjacent listed 3-grams, as (2) (iii) reads it; in
+   our own source files (comments and literals, and the JSON beside them) the run must also hold eight or more tokens
+   with a letter, because our geometry prose shares shorter runs with the findings' prose (Q218), while the tables, the
+   digest, the assets and the crossing files keep the shorter run. A hit fails the build unless an allow entry with a
+   written reason is reviewed and added — an authored roster that shares ordinary building or trade names with a
+   reference list is such an entry, and the review decides whether the selection was copied. At every milestone the checker seat also runs a research-side palette
    audit: a shipped palette with three or more colours within ΔE2000 2 of one reference palette fails and is redesigned —
    reference palettes only: the corpus palette bands the owner released on 2026-09-27 (item 69) are targets our own
    values must land in (§8.2), never a palette to compare against or copy.
@@ -22675,7 +22713,7 @@ licence, is pinned and is credited in a generated notices file, so the licence o
    content this document holds before the calibration stage (§13.9); a role value tuned to them carries `corpus` with the
    evidence "owner-opened corpus palette exception, 2026-09-27 (item 69)" (§8.2; J-A69.05). A number that describes a
    behaviour is a fact; a list, grammar, palette or table is creative content and is never reused.
-7. **The record.** `plat/docs/CLEAN-ROOM.md` holds the rule, the seat ledger (which seat read which research file, from
+7. **The record.** `plat/CLEAN-ROOM.md` holds the rule, the seat ledger (which seat read which research file, from
    the lane logs), the digest checker's reports and the deny-list's generation record (date, sources, counts — never the
    tokens).
 8. **Sources of algorithms.** Published: Shewchuk predicates; snap rounding (Hobby; Guibas–Marimont; Hershberger);
@@ -22766,15 +22804,15 @@ for the owner, and no outside contribution without the owner's written assent.
 | Clipper2 (`clipper2-wasm` 0.4.0) | BSL-1.0 | CI oracle for booleans and buffers (§3.7) | dev (shipped only in §3.7's pre-decided fallback) |
 | `polygon-clipping` 0.15.7 | MIT | CI oracle | dev |
 | the model provider's SDK named by SettlementForge's AI setup (J121), pinned at volume 10's C2 | its licence as the checker reads it from the package's own metadata at adoption | the built-in clerk's model backend, in the lazily loaded chunk only (V10 §2.1) | production (optional chunk); a licence the checker refuses keeps the chunk unshipped, the clerk then reaching the model only through the host path (J122 V10 Q2) |
-| `delaunator`, `d3-delaunay` | ISC | site sampling, medial axes | adopt |
+| `delaunator` | ISC | site sampling, medial axes (the Voronoi dual ours, §3.8) | adopt |
 | `earcut` | ISC | triangulation (fields, glTF and CityJSON meshes) | adopt |
-| `flatbush`, `rbush` | ISC, MIT | spatial indices | adopt |
+| `flatbush` (with its own dependency `flatqueue`), `rbush` | ISC, ISC, MIT | spatial indices | adopt |
 | `simplex-noise` | MIT | noise base (our seeding, fBm, warp) | adopt; determinism checked by the vendored scan |
 | `d3-contour` | ISC | marching squares for render-tile contours | adopt |
 | `cbor-x` | MIT | the compact twin | adopt |
 | `zod` | MIT | schemas | adopt |
 | `@napi-rs/canvas` 1.0.9 | MIT | the Node CLI's PNG export | adopt (optional, CLI only) |
-| `fast-check`, `vitest`, Playwright, `pixelmatch`, `ssim.js`, Vite, `esbuild`, `tsx`, pnpm, TypeScript | MIT / MIT / Apache-2.0 / ISC / MIT / MIT / MIT / MIT / MIT / Apache-2.0 | tests and build | dev |
+| `fast-check`, `vitest`, Playwright, `pixelmatch`, `ssim.js`, Vite, `esbuild`, `tsx`, pnpm, TypeScript, `eslint`, `typescript-eslint`, `@types/node` | MIT / MIT / Apache-2.0 / ISC / MIT / MIT / MIT / MIT / MIT / Apache-2.0 / MIT / MIT / MIT | tests, build and the determinism lint | dev |
 | axe-core | MPL-2.0 | accessibility tests (§13.4) | dev, never shipped |
 | `@resvg/resvg-js` | MPL-2.0 (file-level copyleft) | headless SVG rendering in CI | dev, never shipped |
 | OFL fonts: IM FELL Great Primer (default), EB Garamond, Cinzel | SIL OFL 1.1 | label and title faces | style assets, unmodified (§17.2) |
@@ -30811,7 +30849,7 @@ preset. Every cell a row leaves out takes the shared value of V02 §3.10.9.
 | `tower` (detached; tower) | towerHouse 1 | 3.5–4.2 / 4–4.6 / 3.6–4.4 / 4.2–4.8 (the tower's side 1.2–2 w) | 0 / 0 / 5–7 / 7–10 (the attached range) | 0 · 0 (.1 / .15 / .2 / .3) — M5 lays its tower | 0 · 0 | 0 / 0 / .3 / .5 (on the range) | .5/.5/0/0/0 | tower rooms · 1 / 1–2 / 2 / 3 | towerShape square .5, round .4, octagon .1; towerFlat .3; with `fantasyShapes`: regularCourt .1 at pr and r |
 | `castle` (institution) | template 1 (the base's §4.2 S3 castle and bailey) | the template's | the template's | the template's | 0 · the template's | 0 | the template's | — · 0–2 | the palace override (V02 §3.10.3) |
 | `farm` (compound; farmhouse) | single 1 / single .8, L .2 / single .7, L .3 / single .5, L .35, T .15 | 4.2–5 / 4.5–5.5 / 5–6 / 5.5–6.5 | 6–7.5 / 7–9 / 8.5–11.5 / 10–13 | 0 · 0 (0) | .3 · .5 | 0 / .2 / .4 / .6 | .8/.2/0/0/0 · .7/.2/.1/0/0 · .6/.2/.2/0/0 · .4/.3/.3/0/0 | — · 1 / 1–2 / 2 / 2–3 | — |
-| `mill` (compound; mill house; `wheel or sails` attached) | single .9, L .1 | 5–6 / 5.5–6.5 / 6–7 / 6.5–7.5 | 7–9.5 / 8–11 / 9–12 / 10–13 | 0 · 0 (0) | .2 · .3 | .3 | .9/.1/0/0/0 | — · 1 | the class overrides `watermill` and `windmill` (V02 §3.10.3) |
+| `mill` (compound; mill house; `wheel or sails` attached, neither on a `horsemill`) | single .9, L .1 | 5–6 / 5.5–6.5 / 6–7 / 6.5–7.5 | 7–9.5 / 8–11 / 9–12 / 10–13 | 0 · 0 (0) | .2 · .3 | .3 | .9/.1/0/0/0 | — · 1 | the class overrides `watermill` and `windmill` (V02 §3.10.3) |
 | `extractive` (compound; works shed) | single 1 | 3–3.8 / 3.5–4.5 / 4–5 / 4.5–5.5 | 4–5.5 / 5–7 / 7–9 / 8.5–10.5 | 0 · 0 (0) | 0 · 0 | 0 | 1/0/0/0/0 | — · 0 | — |
 | `landing-yard` (compound; sheds) | single 1 / single 1 / single .85, L .15 / single .75, L .25 | 4–5 / 4.5–6 / 5.5–6.5 / 6–7.5 | 6–7.5 / 8.5–10.5 / 11–14 / 14–18 | 0 · 0 (0) | 0 · .1 | 0 | 1/0/0/0/0 | — · 0 | axis `water` |
 | `stable-yard` (compound; stable) | single .8, L .2 / single .7, L .3 / single .5, L .4, U .1 / single .3, L .45, U .25 | 5–6 / 5.5–6.5 / 6–7 / 6.5–7.5 | 7–10 / 9–12 / 11–14 / 13–16 | 0 · 0 (0) | 0 · .3 | .2 / .3 / .4 / .5 | .9/.1/0/0/0 · .8/.2/0/0/0 · .7/.3/0/0/0 · .6/.4/0/0/0 | — · 0 / 1 / 1 / 1 | dormer kinds hoist .4, dormer .6 |
@@ -30957,8 +30995,8 @@ entry. Role rows (a row states only what differs from `outbuilding`; `alias` rea
 | `court-institution` | `ranges` | `absorbed`, **attach `main`** (M8b) |
 | `church` | `tower` · `porch` | `westTower` · `churchPorch`, **attach `main`** |
 | `cathedral` | `towers` | `westTower`, **attach `main`** |
-| `mill` | `wheel or sails` | `sails` for the `windmill` class, else `wheel`, **attach `main`** |
-| `*` | `yard (open)`, `yard (parade)`, `yard`, `pits or vats (yard parts)`, `stacks (yard parts)`, `spoil (yard part)`, `slip or stage (yard part)` | `yardPart` (no building; S11's yard partition) |
+| `mill` | `wheel or sails` | `sails` for the `windmill` class, `wheel` for the `watermill`, **attach `main`**; the `horsemill` class lists none (V11 §3.6.1) |
+| `*` | `yard (open)`, `yard (parade)`, `yard`, `pits or vats (yard parts)`, `stacks (yard parts)`, `spoil (yard part)`, `slip or stage (yard part)`, `horse walk (yard part)` | `yardPart` (no building; S11's yard partition) |
 | `tavern-row` | `cellar store` | `basement` (the class's cellar row holds it) |
 | `burial-ground` | `mortuary chapel` · `charnel house` · `gatehouse or lychgate` | `burial-ground` (the family row) · `charnelHouse` · `lychgate` |
 | `fort` | `tower` (the second) · `gate` · `range (barracks)` | `tower` (the family row) · `gatehouse` · `barracks` (the family row) |
@@ -30984,7 +31022,7 @@ itself through its `templateFamily` (the chain's step 4). The rows are keyed by 
 | `v.longhouse` | `v.longhouse` (its own override row, V02 §3.10.3, which the chain's step 2 reads first) |
 | `v.farmstead` · `v.yeoman_house` · `v.manor_house` · `v.parsonage` · `v.reeve_house` | `farm` · `dwelling-compound` · `manor` · `dwelling-compound` · `dwelling-compound` |
 | `v.parish_church` · `v.tithe_barn` | `church` · `barn` |
-| `v.watermill` · `v.windmill` | `watermill` · `windmill` (the overrides) |
+| `v.watermill` · `v.windmill` · `v.horsemill` | `watermill` · `windmill` (the overrides) · `mill` |
 | `v.smithy` · `v.potter` · `v.tannery` | `workshop-yard` · `kiln-yard` · `works-noxious` |
 | `v.alehouse` · `v.shop` · `v.bakehouse` | `dwelling-detached` · `dwelling-detached` · `kitchen` |
 | `v.landing` · `v.wood_yard` · `v.charcoal_pit` | `landing-yard` · `yard` · `hovel` |
@@ -34258,8 +34296,9 @@ by the slot rows; `v.yeoman_house` — the `house` class row, its barn and dovec
 slot `hall`: hall × 1 (hard; area 40 / 80 / 250), kitchen × 1 (soft), the chamber block, kitchen, barn, stables and
 dovecote by the slot rows; `v.parish_church` — the `church` class row (its west tower a `part:tower` wing, BCR-V3-13);
 `v.parsonage` — the `house` class row; `v.tithe_barn` — barn floor × 1 (hard), store × 1 (soft); `v.watermill`,
-`v.windmill` — the `mill` named row; `v.smithy`, `v.alehouse`, `v.inn` — the town class-id rows `smithy`, `alehouse`,
-`inn`; `v.chapel` — the town `chapel` class row; `v.hovel`, `v.cottage` — the town `hovel` and `cottage` class rows;
+`v.windmill`, `v.horsemill` — the `mill` named row; `v.smithy`, `v.alehouse`, `v.inn` — the town class-id rows
+`smithy`, `alehouse`, `inn`; `v.chapel` — the town `chapel` class row; `v.hovel`, `v.cottage` — the town `hovel` and
+`cottage` class rows;
 `v.bakehouse` (the common oven) — bakehouse × 1 (hard), store × 1 (soft), nave 1 everywhere, by_entrance, ladder,
 trapdoor, 1/20, fill store (J-V3.112); `v.shop` (a general dealer with a stall front) — the `shopfront` family row
 (J-V3.112).
@@ -36811,8 +36850,8 @@ tunnel, gallery and chamber a pale void cut into it, one depth level at a time.
 
 **The sewers come first** — sometimes in a town, always in a city. They follow medieval practice: the town's small
 streams are covered over and become the main drains, a few big sewers run under the principal streets, and everything
-falls downhill, never uphill, to an outlet just above the river or the shore below the harbour and the mills — or, where
-there is no water, to a cess field outside the walls. Each sewer is as big as the part of the town that drains into it,
+falls downhill, never uphill, to an outlet just above the river or the shore below the harbour and the water mills — or,
+where there is no water, to a cess field outside the walls. Each sewer is as big as the part of the town that drains into it,
 so the trunks near the river are large and the branches small. Most houses empty into the street or a pit; only the
 wealthier houses and the trades that need water are connected. Where a sewer passes under the town wall a grille closes
 it. In the realistic setting few sewers are big enough to walk in; the fantasy setting makes them large, vaulted and
@@ -40102,7 +40141,7 @@ keeps the reason.
 | J-V4.4 | chose the tree as a multi-source shortest-path search from the admitted outfalls over the way graph (D8 itself for `drainage-lines`) over a network optimisation, because it is deterministic, O(E log V), and reproduces the downhill-to-the-nearest-outlet shape |
 | J-V4.5 | chose tunnel selection by accumulated served area against per-preset thresholds, with the downstream closure, over per-street rules, because the served area is what sizes a sewer (II.7.2's law) and so one quantity decides existence and size |
 | J-V4.6 | chose one invert pass with a re-route, then truncate, ladder over lowering the terrain, because the owner's town never trenches and every run must fall |
-| J-V4.7 | *Amended by J-V4.129.* Chose outfalls from S1's drainage outlets, admitted downstream of the harbour and the mills, with the town moat and then a cess field as fallbacks, over a fixed river outfall, because a town may lie on the sea, a lake or dry ground and historically discharged to its ditch when it had nothing better |
+| J-V4.7 | *Amended by J-V4.129.* Chose outfalls from S1's drainage outlets, admitted downstream of the harbour and the water mills, with the town moat and then a cess field as fallbacks, over a fixed river outfall, because a town may lie on the sea, a lake or dry ground and historically discharged to its ditch when it had nothing better |
 | J-V4.8 | chose logical house connections (`serves`) over drawn house drains, and drains only for the priority institutions, because thousands of stub tunnels would cost arena edges and draw clutter for a fact the reader already gives |
 | J-V4.9 | chose sewer chambers as flagged junction wedges on part 0 over `chamber_wall` chains there, because U2 keeps part 0's L1 to tunnel chains only |
 | J-V4.10 | chose navigable-preset passages at the mains' closest approaches over random cross-links, because loops where mains nearly meet read as a planned fantasy network and stay deterministic |
@@ -48266,8 +48305,9 @@ then roads grow like walkers over the land, bending along slopes, branching wher
 tracks where it is empty; a green (or, in VG's look, a small square) sits at the busiest spot; houses stand along the roads
 and around the green, each in its plot with a garden and a paddock behind; some villages have a palisade, built before the
 roads so the roads come through its gates. Our own rules add what a real medieval village had: a parish church with its
-churchyard, often beside the manor house; a mill where the stream falls, or a windmill on the rise; a smithy and an
-alehouse on the through road; wells and a pond on the green; outlying farms at the end of tracks; open fields in furlongs of
+churchyard, often beside the manor house; a mill where the stream falls, a windmill on open ground or a horse mill by the
+fields; a smithy and an alehouse on the through road;
+wells and a pond on the green; outlying farms at the end of tracks; open fields in furlongs of
 strips, meadow on the flood ground and woods on the poor or shaded slopes. Prosperity is a smooth gradient: the richer farms
 take the sunny, dry side, the cottagers the damp or shaded edge. Seven shapes are available — VG's grown look (the default),
 a street village, a green village, a nucleated cluster at a crossroads, a village of two or three knots joined by lanes, a
@@ -48497,7 +48537,7 @@ Every piece this volume adds, what feeds it, what it feeds, the base hook it plu
 | W53 | the VG request mapping and the request fields `orchards`, `forest`, `arableFactor`, `organic`, `district` (V07 §2.7) | the request; T1; the skeleton file; B-VG's baseline rows (item 495) | S0's draws (V07 §3.1), VS4's `turn`, V07 §3.9's VG fields and woods, the `VG` frame (V07 §3.15) | `Blueprint` (item 287) | — |
 | W54 | the painterly building, edge, tree and spotlight programs (V07 §5.1) | the style sheets (data) | the display list's paint; B-ZOOM (T-V7-25) | `PaintProgram` (§8.2) | — |
 | W55 | the title plate's qualifier and rounding (V07 §5.3) | the resolved water type; `plate.*` cells | S13a's `title` label | §9.5 (item 424) | `tier` (the dossier's word) |
-| W56 | the dossier's burial ground, parish burial grounds, external mill, parish church elsewhere, Wealthy and Common Residential and the east phrase readings (V07 §3.11) | V08's rows; V11's `cemetery`, `parish_burial_grounds` COUNT, `@absent:watermill+windmill` and `@absent:church` rows | the burial face (W48), S2's mill and church demand (the presence column), VS8's claimed end, the church's east term | §7.7 (DR5, DR9) | `burial_ground`, `graveyard`, `parish_burial_grounds`, `access_to_external_mill`, `access_to_parish_church`, the quarter names, the Religious Quarter's phrase |
+| W56 | the dossier's burial ground, parish burial grounds, external mill, parish church elsewhere, Wealthy and Common Residential and the east phrase readings (V07 §3.11) | V08's rows; V11's `cemetery`, `parish_burial_grounds` COUNT, `@absent:watermill+windmill+horsemill` and `@absent:church` rows | the burial face (W48), S2's mill and church demand (the presence column), VS8's claimed end, the church's east term | §7.7 (DR5, DR9) | `burial_ground`, `graveyard`, `parish_burial_grounds`, `access_to_external_mill`, `access_to_parish_church`, the quarter names, the Religious Quarter's phrase |
 | W57 | generated and drawn `RetainingWall`s at village rungs (V07 §3.8a) | S11's platform levelling (W58), T3 `wall` `retaining`, T2 `ground`'s terrace stroke; a shrunk town's standing walls | the `retaining_wall` role and `retaining.wall` program (W62); the GeoJSON mapping; the clerk (W74); V07 §3.12's decline and the `house_platform` scarp; V04's foundation reach (V04 §3.5.0); the ground datum (§2.6's `deriveBase`) | item 110 (a) (§2.7's record, its state profile §2.2 rule 5); item 506 | DR1 terrain `hills`, `mountain` → the relief whose slopes are levelled |
 | W58 | the house platform and `rules.terrace` (V07 §2.2a, V07 §3.8a) | S11's site plan (the footprints); the refined 2.5 m raster; `village.json` | the levelling and its walls (W57); the stair and ramp parts (W61); the ground datum (§2.6's `deriveBase`); V07 §3.12's regrowth repair | `FabricStrategy.levelledUnits` (item 506) | — |
 | W59 | the `raised` data key (§4.1's `RaisedRead`) and a raised way on a village map (V07 §2.7, V07 §3.5a) | the ground arena's parts from 1 through the declaration layer (a T4 `road` or skeleton declaration, or a way carried down from a CITY epoch) | VS3, VS4, VS5, VS6, S10, S12a, the hinterland unit, VS8; V04's arch-vault source at village rungs; render (W62); the clerk; V07 §3.12's hand-offs | item 110 (b) (§2.7's parts); item 290 | none: `aqueduct_or_water_system` is a tier-C record (V11), no small dossier declares a raised way, and a "Bridge" landmark string names a part-0 bridge (V08) |
@@ -48545,7 +48585,7 @@ ruined-landmark record, `magical_node`, the ley-line income rows and a `magical`
 W45's cavern rows; `cultureProfileKey` → DR1 → W63's tier chance; a toll-house or chapel record on a bridge → V11's `deckOk` →
 W60; no small-dossier fact makes a raised way (W59); the mining deposits (iron, precious metals, gemstones, coal, copper) →
 DR19 → W45's mine boost and W46's working breach; `burial_ground` and `graveyard` → DR9 → W48, W56; a crypt record → W48
-with chance 1; `access_to_external_mill` → V11's `@absent:watermill+windmill` → W56 (no mill, milling imported);
+with chance 1; `access_to_external_mill` → V11's `@absent:watermill+windmill+horsemill` → W56 (no mill, milling imported);
 `access_to_parish_church` → V11's `@absent:church` → W56 (no parish church, parsonage or tithe barn; a chapel of ease by its
 row); `parish_burial_grounds` → V11 §3.12's COUNT → W48 (one burial face per standing church's churchyard); Wealthy and
 Common Residential and the Religious Quarter's phrase → DR5 → W56; the church records and ranges → item 108 → the
@@ -48822,7 +48862,7 @@ interface VillageRuleCells {
 | `heart` | lattice 20 m over the frame's middle half (0.5); slope ≤ 0.1 (hard; F-V-HEART relaxes to 0.2); +0.6 within 150 m of a crossing site; +0.5 within 300 m of fresh water; `sun` +0.3 × (`D` − `D̄`); `wind` −0.3 × exposure; +0.2 × fertile share within 500 m; −0.5 within 300 m of the frame; `prominence` +0.2 × the relative height within 300 m; random share 0.15 |
 | `polyfocal` | extra-nucleus chance 0.35 (`k = 2 + (u < 0.35)`); spacing `max(250 m, 0.8 · R_s)` |
 | `settle` | settled share 0.5; street and row stretch 1.8 (major) and 0.55 (minor); the density box `max(1.6 · R_major, 150 m)` |
-| `mill` | fall ≥ 1 m within 300 m; 150–1 000 m from the heart; +0.5 downstream, +0.3 within 100 m of a crossing, +0.2 on the heart's side, random 0.1; leat ≤ 300 m (600 m on F-V-MILL's rung); take-off head 1 m; an `irrigated` field system's channels are item 128's (base §2.3), taken with V-M1 – V-M4 |
+| `mill` | the water mill's: fall ≥ 1 m within 300 m; 150–1 000 m from the heart; +0.5 downstream, +0.3 within 100 m of a crossing, +0.2 on the heart's side, random 0.1; leat ≤ 300 m (600 m on F-V-MILL's rung); take-off head 1 m; an `irrigated` field system's channels are item 128's (base §2.3), taken with V-M1 – V-M4 |
 | `grade` | through 10 %, road 14 %, track 20 %; turn at most 60° |
 | `branch` | sides left / both / right ⅓ each (VG); continuation 0.9 after one side, 0.1 after two (VG); shore steer 20 steps; retreat 3 steps; crossing search 3 × `bridgeSnapM` |
 | `formRules` | street side spacing × 3, back lane 0.5; nucleated crossroads 0.6, branch × 0.7 within 0.6 · `R_s`, crossroads weight × 2; row straightness 5, back lanes 0.8, jitter 0.05; dispersed branch × 1.5, track limit × 2, isolated weight × 2, dial above 1.4 → weight 0; `organicDialFrom` 0.75; `districtDensity` 1.5 |
@@ -48955,11 +48995,11 @@ so no class appears or vanishes at a rung boundary (J-V7.47) — then `perCapita
 `perOther` (`×1 v.parish_church`), `class mix` for the dwellings (S10b's generation fill, V07 §3.8) and the DR11 seats
 (V07 §3.11). *label · synonyms* are the row's display words (V11 §2.3's display cells, item 516; own, `calibratable:
 false`): the label in plain words for one member, the synonyms the other words a reader types for it, matched whole and
-case-folded by V09's roster reader (V09 §3.3), a word shared by two rows (`mill`, `cot`) settled by `commonness`; `icon` is
+case-folded by V09's roster reader (V09 §3.3), a word shared by several rows (`mill`, `cot`) settled by `commonness`; `icon` is
 absent (the palette shows the row's family glyph). `commonness` (the reader's tie-break) is not a column: each `v.` row's
 value is its **roster share at VILLAGE** — the row's expected member count at the VILLAGE default target (700 people: its
 presence laws' chances and per-capita rows there, and for the five dwelling rows their class-mix shares of the rung's 148
-dwellings, V07 §2.1) ÷ the sum of those counts over the 25 rows, rounded to 0.01 and never below 0.01 (J-V7.133) —
+dwellings, V07 §2.1) ÷ the sum of those counts over the 26 rows, rounded to 0.01 and never below 0.01 (J-V7.133) —
 computed by V11's compiler at step 5a like every compiled display cell (V11 §3.2.1) and checked by T-V7-56. Pin
 kinds take no row: their words are V08 §4.6's `host.pinKind.<kind>` rows. *powers · sectors* take weight 1 each (V11
 §3.15's keys; "—" none). *deckOk* is the compiled column (V11 §3.24.4) stated for every row — the village reading of V07
@@ -48981,7 +49021,8 @@ column not stated.
 | `v.parsonage` | parsonage · vicarage, rectory, priest's house | `housing` | the priest's house; `compound` | `dwelling-compound` | disp · 0.5 | `×1 v.parish_church`; forced by DR11 for an ecclesiastical government (its `villageSeat`) | religion · religion | [] | residential |
 | `v.tithe_barn` | tithe barn · great barn | `farming` | great barn; `institution` (one barn) | `yard` (its shed the barn) | sing · 2 | `with v.parish_church` : (200, 0) → (700, 0.5); `outside` no | religion · agriculture | [] | wholesale |
 | `v.watermill` | watermill · mill, water mill | `food` | mill; `compound` (mill house, wheel, the leat as a water carve of kind `canal`, `rules.mill`) | `mill` | disp · 2 | `site millSeat` : (70, 0) → (300, 1); `1/500` | lordship · agriculture | [] | heavy |
-| `v.windmill` | windmill · mill, post mill | `food` | post mill on a mound; `detached` | `mill` | sing · 1.5 | `noSite millSeat` : (40, 0) → (200, 0.3) → (700, 0.7) | lordship · agriculture | [] | heavy |
+| `v.windmill` | windmill · mill, post mill | `food` | post mill on a mound; `detached` | `mill` | sing · 1.5 | `site openWind` : (40, 0) → (200, 0.3) → (700, 0.7) | lordship · agriculture | [] | heavy |
+| `v.horsemill` | horse mill · mill, hand mill, ox mill | `food` | animal-worked mill, a hand mill on a small holding; `compound` (mill house, horse walk; V11 §3.6.1's `horsemill` override) | `mill` | disp · 1 | `site workStock` : (40, 0) → (200, 0.3) → (700, 0.7) | lordship · agriculture | [] | heavy |
 | `v.smithy` | smithy · forge, blacksmith, smith | `metalwork` | smith; `detached` (forge, open front, shoeing yard) | `workshop-yard` | disp · 1 | (40, 0.1) → (200, 0.5) → (700, 1); `1/600` | guild · crafts | [] | everyday |
 | `v.alehouse` | alehouse · ale house, tavern, pub | `lodging` | ale-seller's house; `detached` | `tavern-row` | disp · 0.5 | member 1 : (40, 0.1) → (200, 0.6) → (400, 1); member 2 : (600, 0) → (900, 0.5) | — · trade | [] | everyday |
 | `v.inn` | inn · hostelry, coaching inn | `lodging` | inn with stables; `compound` | `inn-compound` | disp · 1.5 | `road through, crossroads` : (40, 0) → (200, 0.4) → (700, 0.8) | — · trade | [] | specialist |
@@ -49021,11 +49062,12 @@ closest option, reported, as at a base rung without one (J-V7.111).
 | `v.parsonage` | `alignment sacred +` | `near` → `v.parish_church` within 250 **hard**; `near` → `v.parish_church` 100 soft 0.8 |
 | `v.tithe_barn` | `E= traffic 2; N− fields; alignment sacred +; K neutral` | `near` → `v.parish_church`, `v.parsonage` 150 soft 0.6 |
 | `v.watermill` | `E= noise 2, traffic 2; S —; N+ runningWater (hard); clientele townWide; alignment status +; K spread 600; V —` | — (its seat is VS1's mill seat, reserved before the network by `rules.mill`, V07 §3.2 (7); the reservation is its plot) |
-| `v.windmill` | `E= noise 1, traffic 1; S —; N+ highGround (hard); clientele townWide; alignment status +; K neutral; V settlement : 1` | `nearGate` 300 soft 0.5 (on the rise beside a road out) |
+| `v.windmill` | `E= noise 1, traffic 1; S —; N+ openWind (hard); clientele townWide; alignment status +; K neutral; V settlement : 1` | `nearGate` 300 soft 0.5 (on open ground beside a road out) |
+| `v.horsemill` | `E= noise 1, smell 1, traffic 1; S —; N+ workStock (hard); clientele townWide; K spread 300; V settlement : 1` | `near` → `v.farmstead`, `v.yeoman_house`, `v.manor_house` 150 soft 0.5 (at the yard of a holding that keeps the beasts) |
 | `v.smithy` | `clientele travellers; K spread 200` | `frontage` values `through`, `secondary` soft 0.8; `near` → `open:green`, `open:square` 150 or `nearGate` 150 soft 0.8 (near the green or an entry); `near` → `v.inn`, `v.alehouse` 100 soft 0.5 |
 | `v.alehouse` | `E= crowds 1, noise 1, disorder 1; S —; N road; clientele dailyLocal; alignment sacred 0; K spread 150; V households : 1 per 55` (250 people at the 4.5-person mean) | `near` → `open:green` 60 soft 0.8 (on the green: SettlementForge's "Alehouse & Common", V07 §3.11) |
 | `v.inn` | `E= crowds 2, traffic 2; S —; N through (hard); alignment sacred 0; K spread 400` | `nearGate` 150 soft 1.0 (at a through-road entry); `near` → `v.smithy` 100 soft 0.5 |
-| `v.bakehouse` | `E= smoke 1, fire 1; S —; K spread 200; V walk : 500 m` | `near` → `open:green`, `open:square` 60 soft 0.6; `near` → `v.watermill`, `v.windmill` 300 soft 0.3 (item 103 (b)'s bakery-by-mill) |
+| `v.bakehouse` | `E= smoke 1, fire 1; S —; K spread 200; V walk : 500 m` | `near` → `open:green`, `open:square` 60 soft 0.6; `near` → `v.watermill`, `v.windmill`, `v.horsemill` 300 soft 0.3 (item 103 (b)'s bakery-by-mill) |
 | `v.pound` | `E= smell 1, noise 1; N road; clientele dailyLocal; K neutral; V settlement : 1` | `near` → `landuse:commons` 200 soft 0.8 (toward the common); `far` → `open:green`, `open:square` 150 soft 0.3 (at the settlement's edge) |
 | `v.reeve_house` | `E —; S —; N road; alignment law 0; alignment status 0` | `near` → `open:green`, `open:square` 80 soft 0.5 (by the moot place, a `large_tree` or `cross` pin on the green that VS8 places with it) |
 | `v.shop` | `E= crowds 1; S —; N road; clientele dailyLocal; K spread 150` | `frontage` values `through` soft 0.5; `near` → `open:green`, `open:square` 150 soft 0.5 |
@@ -49052,6 +49094,8 @@ site and the dossier:
   `flowing` a brook, stream, river, confluence or estuary course (S0's water type); `millSeat` a point of the carved bed
   that falls at least `mill.fallM` within `mill.fallWithinM` downstream (the watermill's hard need; VS1 then sites the
   seat, F-V-MILL where its tests fail, V07 §3.2 (7)); `water` any water type but `none`, or an oasis (item 111 (a));
+  `openWind` ground that meets V11 §3.3.1's `openWind` need as bare terrain; `workStock` arable that carries work stock by
+  V07 §3.9 (2)'s rule, known from the farm demand before a face is laid;
 * `resource r ≥ v` — the site value S2's `requires` gate reads for `r` (§4.2 S2's reading of `SiteResources`) is at least `v`;
 * `road t, …` — S0's road topology (V07 §3.1 step 3) is one of them;
 * `defence ≥ v` — `Intent.defence` (V08's `threat` row) is at least `v`;
@@ -49060,7 +49104,7 @@ site and the dossier:
 ```ts
 interface PresenceWhen {   // a presence entry's condition (item 576 (a); §10.2's `presence`): every member stated must hold; the readings are the list above
   gov?: string[] /* GovernmentRow kinds */; with?: string; without?: string /* a class the roster holds, or lacks, drawn before this one */;
-  site?: 'flowing'|'millSeat'|'water'; noSite?: 'flowing'|'millSeat'|'water';
+  site?: 'flowing'|'millSeat'|'water'|'openWind'|'workStock'; noSite?: 'flowing'|'millSeat'|'water'|'openWind'|'workStock';
   resource?: { key: 'ore'|'stone'|'timber'|'fish'|'clay'|'fertile'; min: number }; road?: string[] /* the drawn road topology (V07 §3.1 step 3) */;
   defenceMin?: number /* `defence ≥ v`: Intent.defence */; threat?: boolean /* a key of PortValues.threats holds */ }
 ```
@@ -49138,7 +49182,7 @@ inside the one district), both in the tables above. "—" means no row. Links bi
 
 | class | consumes (good ← provider classes) | produces (good → consumers) | the village reading |
 |---|---|---|---|
-| `v.watermill`, `v.windmill` | grain ← `v.farmstead`, `v.yeoman_house`, the outlying farmsteads, `v.manor_house` (the demesne) | flour → `v.bakehouse`, every household | an **anchor**: its seat is fixed by its hard need (VS1's mill seat; the windmill's high ground), so its links pull its consumers and never move it |
+| `v.watermill`, `v.windmill`, `v.horsemill` | grain ← `v.farmstead`, `v.yeoman_house`, the outlying farmsteads, `v.manor_house` (the demesne) | flour → `v.bakehouse`, every household | an **anchor**: its seat is fixed by its hard need (VS1's mill seat; the windmill's open wind; the horse mill's fields with work stock), so its links pull its consumers and never move it |
 | `v.bakehouse` | flour ← the mills (imported when none, V07 §3.2 (3)) | bread → households | settles by the green; the mill pull (0.3) is weak |
 | `v.alehouse` | grain ← `v.farmstead` (the brewing barley) | beer → households | on the green or at an end lacking one; the ale-seller brews her own ale |
 | `v.inn` | grain ← `v.farmstead`; fodder ← the meadow faces (a resource anchor, S12a) | beer → travellers | at a through-road entry (its hard need); the carriers' store for imports and exports (V07 §3.11); its lodging is a service |
@@ -49164,7 +49208,7 @@ anchors in the hinterland.
 **Item 108 at village rungs — the ladder rows that reach the village's population.** V11 §3.12 types every SettlementForge
 ladder pair and subsumption (COUNT, QUARTER, GUILD, SIZE, REPLACEMENT), and every pair reaches a village rung by V11's
 reading, its member class played through V07 §3.11's resolution order (a member class with a village form by its `v.`
-row: `mills_2_5`'s watermills, `taverns_5_20`'s taverns as alehouses, `inn_multiple`'s inns). The table below lists **only
+row: `mills_2_5`'s mills, `taverns_5_20`'s taverns as alehouses, `inn_multiple`'s inns). The table below lists **only
 the readings that differ at village rungs**, for pairs whose greater can arrive in a dossier below 1 500 people (a small
 town is drawn on the VILLAGE rung, V07 §3.11). The member count is S2's per-capita count of the member class at the
 population, clamped into the record's numeric range, or — unnumbered — into the village rungs' rows of item 108 (b)'s
@@ -49545,8 +49589,8 @@ downstream of the heart, +0.3 within 100 m of a crossing site, +0.2 on the heart
 stands at least 1 m above the mill's, to the mill and back to the stream below it (the tail race), at most 300 m long,
 carved in VS1's L0 batch as `canal` water with one deck where the mill's approach crosses it (S1 (5)'s form), and the
 mill's plot is reserved (`Reservation.kind 'institution'`, owner the mill's institution) in VS1's L1 batch, so the network
-routes to it and around it. No site → F-V-MILL (V07 §3.13): a windmill, else an import. A dossier's
-`access_to_external_mill` suppresses both mills (V07 §3.11).
+routes to it and around it. No site → F-V-MILL (V07 §3.13): the village mills by wind or muscle as its ground and its
+fields allow, else it imports. A dossier's `access_to_external_mill` suppresses all three mills (V07 §3.11).
 
 **(8) S3's non-siting jobs, taken over by VS1** (J-V7.50). S3 is not in the village's set, so VS1 does its four jobs that
 the later stages read, with the base's constructions: (a) the **map border** chain on the frame rectangle (§3.2 (9), §2.2
@@ -50207,6 +50251,15 @@ follow `vg.forestMode` — `fill` (the remaining land wooded), `patches` (random
 `vg.clearHouseM` (7 m) of a house and `vg.clearWayM` (5 m) of a way; their crowns are drawn on the `render.instances` stream
 and re-rolled by T12 `dress`'s New trees (`rerollLayer('render.instances')`, town-wide and display only; §6.1, §7.1; V09 §4.5).
 
+**Work stock** (item 993; J-V7.147). Every `arable` and `strip_field` face the claim lays for the settlement's demand
+carries `LandUse.workStock` (§2.7): its holding — the farmstead whose fields they are, else at a village rung the
+`VillageField` and at a base rung the group of farm households the unit gives them to (§4.9) — keeps the plough teams
+and draught animals that work it. S2 reads it from the farm demand and S12a from the fields' sites it chooses, before a
+face is laid; a face retyped out of arable (V07 §4.2) loses it. No face carries it where the dossier marks the `Pastoral
+& livestock` chain absent (`PortValues.foodChain`, §4.9), nor under `VG`, whose fields are decorative. This is the
+rule's one statement, at every rung: a town's hinterland unit writes the flag by it (§4.9). Its reader is the muscle
+mill's `workStock` need (V11 §3.3.1).
+
 **(3) The field system** (S0's draw, V07 §3.1 (6), weighted by `rules.fields.factor`, V07 §2.2a). Inside the arable:
 * **`open_field`** (the default at VILLAGE): the arable is divided into `G` **great fields** — `fields.greatFields` (3), or
   `fields.twoFields` (2) when the era row or poor land says — as angular sectors around the heart bounded by the roads out,
@@ -50443,10 +50496,11 @@ rows is stated; the row sets are V08 §2.6's):
      `@absent:church` (`access_to_parish_church`, tiers T and H) zeroes `v.parish_church` — its presence entries and its
      members — and with it the classes keyed on a parish church, `v.parsonage` (its `×1 v.parish_church`) and `v.tithe_barn`
      (its `with v.parish_church`), while `v.chapel`'s `without v.parish_church` entry stands (a chapel of ease served a
-     parish whose church was a neighbour's); `@absent:watermill+windmill` zeroes `v.watermill` and `v.windmill` (J-V7.103) —
-     never to the fallback, so a `priest_resident` binds to the parish church and a `village_musician` stays a gazetteer
-     entry;
-  2. **a class with a `villageForm`** (V11 §3.22) is substituted by the `v.` class that plays it;
+     parish whose church was a neighbour's); `@absent:watermill+windmill+horsemill` zeroes `v.watermill`, `v.windmill` and
+     `v.horsemill` (J-V7.103) — never to the fallback, so a `priest_resident` binds to the parish church and a
+     `village_musician` stays a gazetteer entry;
+  2. **a class with a `villageForm`** (V11 §3.22) is substituted by the `v.` class that plays it — for the joined
+     mill classes, once V11 §3.5.4's mills rule has chosen each member's form;
   3. **a class with its own row** plays itself — allowed at any rung once a dossier names it (a `pawnshop`, a
      `smugglers_store`);
   4. **only a kind that fell to V11's `generic-<family>` class** takes the **tag fallback** (our rows); the port's one
@@ -50454,8 +50508,9 @@ rows is stated; the row sets are V08 §2.6's):
      `v.parish_church` from 400 people, else `v.chapel`; `market` → the open space's market (V07 §3.6 (4)); `lodging` →
      `v.inn` on a through road, else `v.alehouse`; `food` with a keyword `brewer`, `brewery` (family `food-works`), `tavern` or
      `alehouse` (family `lodging`) in the record's name (a drink) → `v.alehouse` (any other `food` record goes on down this
-     list); `metalwork` → `v.smithy`; a keyword of family `food` with the key `mill` in the name → `v.watermill`, else
-     `v.windmill`; `law_enforcement` or `defense` → `v.watchtower`; `civic` or `legal` → `v.reeve_house`; `healing` → V11's
+     list); `metalwork` → `v.smithy`; a keyword of family `food` with the key `mill` in the name → `v.watermill`,
+     `v.windmill` or `v.horsemill` by V11 §3.5.4's mills rule; `law_enforcement` or `defense` → `v.watchtower`;
+     `civic` or `legal` → `v.reeve_house`; `healing` → V11's
      `healer` class, playing itself on a toft slot (its `dwelling-row` template read as V07 §2.4's dwelling plot); `leather`
      with `industry` → `v.tannery`; `port`, or a keyword of family `port` in the name → `v.landing`; a keyword of family
      `timber-yard` in the name → `v.wood_yard`; a keyword of family `industry` with the key `kiln` in the name → `v.potter`;
@@ -50471,8 +50526,9 @@ rows is stated; the row sets are V08 §2.6's):
   every small SettlementForge town carries one) reads V11 §3.12's COUNT: one member per standing `v.parish_church`'s
   `churchyard` part, each bound `#k` and a burial face, none enlarged; a `cemetery` plot at the settlement's edge only where
   no church stands (J-V7.107).
-  **The external mill**: `access_to_external_mill` (`@absent:watermill+windmill`, V11 §3.11) suppresses S2's mill demand —
-  neither a watermill nor a windmill — and makes milling an import through the entry store (below), reported (J-V7.58).
+  **The external mill**: `access_to_external_mill` (`@absent:watermill+windmill+horsemill`, V11 §3.11) suppresses S2's
+  mill demand — no watermill, windmill or horse mill — and makes milling an import through the entry store (below),
+  reported (J-V7.58).
   A count range clamps the class's count; a singular record is placed once (DR9's bars). The housing record assigns nothing
   (DR7).
 * **DR11 seats.** `Feudal Stewardship` (seigneurial) → the `v.manor_house` as the seat; an elder, household or free elder
@@ -51017,7 +51073,7 @@ never do. Every village stage's ladder is below; each rung is bounded, each outc
 | F-V-OPEN the open space meets water, the mill or leaves the palisade | VS4 seeding 2 | shrink × `openShape.shrink` (0.8) up to `openShape.shrinkTries` (3) times → the next densest populated point → no open space, reported (the market to a flanking square) | T-V7-8 |
 | F-V-FAIR the fair field meets water, the mill reservation, a raised way's strip or support, or the frame's margin | VS5 (V07 §3.6 (4b)); at a village epoch `village.records` (a record) or step (m) (a roster member; V07 §3.12 (a)) | slid outward along its road one field length at a time, up to `R_s` → the other side of the road, slid likewise → the nearest dry hinterland face adjoining a road that holds its area → no reservation: the fair is held on the reservation that carries the market (the member bound to it), reported `W_FAIR_ON_GREEN` | T-V7-13 |
 | F-V-SLOT fewer slots than dwellings and institutions | VS6's capacity check (rungs 1–3); S10a and S10b (rungs 4–5) | slot widths to the band minimum → track frontage at full weight → up to `fail.slotTopUp` (3) top-up road trackers from the densest perimeter junctions, grown inward, VS6's second L1 batch → the doubled-household share to the templates' `households.max` → the unhoused households reported, never dropped (§5.2 F-PLAN's rule) | T-V7-9 |
-| F-V-MILL no mill seat | VS1 | the leat limit `mill.leatMaxM` 300 → `mill.leatFallbackM` 600 m → a `v.windmill` by its row → the milling imported, reported (the need propagation's substitution, §4.2 S2) | T-V7-10 |
+| F-V-MILL no mill seat | VS1 | the water mill's own step, the leat limit `mill.leatMaxM` 300 → `mill.leatFallbackM` 600 m; past it the member mills by wind or muscle — a `v.windmill` or a `v.horsemill`, whichever the ground and the fields allow, the mills rule (V11 §3.5.4) choosing where both do → the milling imported (a host's mill record excepted, the same rule), reported (the need propagation's substitution, §4.2 S2) | T-V7-10 |
 | F-V-FOOT a raised way's foot with no part-0 way vertex within `raised.endSnapM` | VS4 (V07 §3.5a (3)) | a stub `track` routed by S4's router (rung gate closed) from the foot to the nearest way, reported `W_RAMP_STUB` → the foot left unjoined, reported `W_RAMP_UNJOINED` (the way still reached by its other foot); never a moved foot, never a raised part laid | T-V7-48 |
 | F-V-TERRACE a platform wall between the door and the frontage whose drive or path cannot meet its grade inside the toft | S11 (V07 §3.8a (6)) | the ramp laid along the wall inside the toft yard → the platform's frontage edge dropped to the way's level (two levels, the wall moved back by the ramp's length) → a stair only, the drive omitted, reported `W_TERRACE_NO_CART`; never a gap in the wall, never a retry of the map | T-V7-47 |
 | F-V-FIELD arable short of its demand | S12a | wood and pasture faces re-claimed by suitability → the import share raised and reported (§4.9's rule) | T-V7-11 |
@@ -51150,7 +51206,8 @@ access and records it as an `AccessPoint` with its `cause`:
 * **(i) Dug from above** — V04 §3.5.7 (d)'s draw, at every village building, with **the village classes' rows** of
   `DigRule.classRow` (this volume's, in V04's table; own): `v.parish_church`, `v.chapel` 0.5 (a religious house); a mining
   class's pithead 0.5; `v.manor_house` 0.35 (a great house); `v.inn`, `v.alehouse` 0.3 (a cellar); `v.smithy`, `v.potter`,
-  `v.tannery`, `v.bakehouse`, `v.watermill`, `v.windmill`, `v.wood_yard`, `v.landing`, `v.shop` 0.15 (a workshop); `v.farmstead`,
+  `v.tannery`, `v.bakehouse`, `v.watermill`, `v.windmill`, `v.horsemill`, `v.wood_yard`, `v.landing`,
+  `v.shop` 0.15 (a workshop); `v.farmstead`,
   `v.yeoman_house`, `v.cottage`, `v.longhouse`, `v.parsonage`, `v.reeve_house`, `v.tithe_barn`, `v.watchtower` 0.12 (an ordinary
   house); `v.hovel` 0.03; `v.pound` and `v.charcoal_pit` 0 (no floor to dig from). The buildings V07 §3.12's (6v)–(9v) and the
   dossier's absorb add at epochs are village buildings like the rest.
@@ -51280,7 +51337,7 @@ structure and a raised way that §2.7's laws give no lawful shape among them, la
 | T3 `wall` | draw a palisade, a bank and ditch or a stone circuit; add a gate; let a river, cliff or marsh close it; repair a run robust or with a patch (item 114 (f)); draw a **retaining wall** (item 110 (a)) — held, never an enclosure | `drawWall` with `kind` ∈ `palisade`, `earthwork`, `inner`, or `retaining` (a `RetainingWall`, its high side picked by the drawing direction or the ground, the plots it crosses re-levelled; a way it crosses becomes a stair or ramp by V07 §3.8a (7)); its points form derives the village trace (VS3's smoothing and pull between the points, closing when the ends meet); a stretch's end snaps to a barrier within the reach and the barrier arcs show as part of the circuit (item 106 (g), V09's snapping); `placeGate`; `repairWall` with its material (robust, or one of the kind's patch rows, V07 §3.4 (8); V09's panel) | VS3's construction with steps 5–6; S7 |
 | T4 `road` | draw a road, lane or track between points — or **walk** one from a point in a direction, as the village's own roads grew; draw a **raised way** or an **aqueduct** (item 110 (b): the user may add one at any rung); retire, efface or reopen a way by its way chip | `drawWay` with its class and the `walk` parameter (§7.1; item 357; V07 §4.2); `raised: true`, or the aqueduct class, **by points only** — `walk` with `raised` is bent by its dry run to the points form (a walker follows the ground), with a one-line note (item 101 R2); the dry run shows the count badge (V07 §3.5a (10)); `convert` `retireWay`, `effaceWay`, `reopenWay` (item 268), its dry run keeping every live plot's access — a stretch that is some plot's only access stays in use with a one-line note | S4's router (points) or VS4's tracker (walk); a raised way by the base's raised-part commit, the village stages around it (V07 §3.5a) |
 | T5 `quarter` | at a village rung: **declare an end** by lassoing its houses (item 101 R4: areas are lassos), with its kind and name; the anchor defaults to the most significant entity inside (the church, the manor, the mill, the open space, else the lasso's centroid) or is picked (a point, a building or a pin) | the sugar `quarter` expands at village rungs to `declareEnd` with its `boundary` (§7.1; item 357); the dry run shows the count badge | VS8 (the lassoed plots join the declared end; the rest their nearest anchor; declared ends held, never merged or capped) |
-| T6 `place` | place the village's heart, the church, the mill, the manor, a well, the green's centrepiece; assign a use; place on a **deck face** (a pier head or a widened bridge): a store, a net shed, a boat shed, a toll house or a chapel (V07 §3.10a (4)); place or reshape a building grander than the rung's ceiling (item 115 (c): honoured, never refused; the clerk notes it exceeds the tier's usual) | `placeAt` (point form); the heart is `placeAt` of `VillagePlan.heart` (`heartSource: 'edit'`); `assign`, `build`; on a deck face, S10b's request path with V11's `deckOk` in the village reading (a dwelling there is bent to the nearest toft with a note); a works-and-shop split by `assign` with the new use's `branchOf` naming the works' use (item 310), held and merged back by its inverse | VS1 (the heart); S10b's solver (a class; a mill bent to the nearest mill seat, V07 §3.2 (7)) |
+| T6 `place` | place the village's heart, the church, the mill, the manor, a well, the green's centrepiece; assign a use; place on a **deck face** (a pier head or a widened bridge): a store, a net shed, a boat shed, a toll house or a chapel (V07 §3.10a (4)); place or reshape a building grander than the rung's ceiling (item 115 (c): honoured, never refused; the clerk notes it exceeds the tier's usual) | `placeAt` (point form); the heart is `placeAt` of `VillagePlan.heart` (`heartSource: 'edit'`); `assign`, `build`; on a deck face, S10b's request path with V11's `deckOk` in the village reading (a dwelling there is bent to the nearest toft with a note); a works-and-shop split by `assign` with the new use's `branchOf` naming the works' use (item 310), held and merged back by its inverse | VS1 (the heart); S10b's solver (a class; a watermill bent to the nearest mill seat, V07 §3.2 (7)) |
 | T7 `roster` | list what the village must hold ("a church, two alehouses, a smithy by the ford") | `roster`; with a dossier the author may only place (§7.1) | S10b claims-first |
 | T8 `fill` | brush "more houses here" or "fewer"; draw a green; brush the class mix | `setField(density)` on the village density field; `drawGreen` with `kind: 'green'` (a green `Reservation` and its `Greenery`) | S10a quotas and the slot race in the touched blocks (V07 §4.3) |
 | T9 `shape` | split or join tofts; build on a close; move a house; set a croft's depth; change a furlong's strips; widen a deck | `split`, `join`, `build` (a close becomes a toft), `moveFootprint`, `setAttr` (yard parts, `furrowAxisCdeg`, `rotation.slot`, a deck's width, a generated wall's material), `drawFootprint` | S10–S11 in the plot; the hinterland unit in the furlong |
@@ -51686,7 +51743,7 @@ scene leaves it off unless asked. Find is an interaction, not a one-time wait (i
 of a key and a chip's glow within about 100 ms of the click, its index rebuilt once per commit and, at a drawn week
 whose frame is not the head, re-derived from that frame at each change of the week, the chips re-evaluated within about
 100 ms of the frame being drawn, off the scrub's path (§11.2's *At a drawn week*; §12.5), and the base tiles never
-re-rendered (item 120 (j)) — at the VILLAGE top an index of about 540 footprints, 25 village classes with the dossier's
+re-rendered (item 120 (j)) — at the VILLAGE top an index of about 540 footprints, 26 village classes with the dossier's
 names, at most 6 ends and the field groups of a few hundred furlong faces.
 
 ### 5.6 Crisis looks at the village rungs (item 122, the village's part; J-V7.146)
@@ -51916,7 +51973,7 @@ stating that registration in one clause — and reads "off" as V11 §3.24.0's sw
 | T-V7-7 | network: one connected component; every through road reaches its entries; 0 self-intersections; every bridge within ± 10° of the channel normal; through-road length over its grade limit ≤ 5 % outside `VG` | C, O | V-M1 |
 | T-V7-8 | the open space lies inside the palisade and clear of water and the mill; its area grows with `√(P ÷ target)` within the scale clamp | C | V-M1 |
 | T-V7-9 | every built plot has an access edge on a way and every dwelling's main door faces it (the hidden share 0); every built plot's access edge reaches its main door on the ground, directly or by a `ramp` or `stair` yard part; every drive that crosses a platform wall is a ramp within `rules.grade.track`, or F-V-TERRACE's rung is reported | C | V-M1 |
-| T-V7-10 | every watermill stands on a reach with ≥ 1 m of fall and a leat within its limit, else F-V-MILL's outcome is reported | C | V-M2 |
+| T-V7-10 | every watermill stands on a reach with ≥ 1 m of fall and a leat within its limit, else F-V-MILL's outcome is reported; every windmill's plot meets V11 §3.3.1's `openWind` need and every horse mill's its `workStock` need, else the host record's closest option is reported; a village that imports its milling after F-V-MILL has neither open ground nor work stock in reach | C | V-M2 |
 | T-V7-11 | hinterland: arable per head within ± 20 % of its row outside `VG`; ≥ 80 % of meadow below the flood line; great fields within ± 25 % of each other; the furrow axis downslope on ≥ 90 % of furlongs steeper than 2 %; the territory's area per head equals the sum of the farm rows and moves with an `editTable` of one | C, O | V-M2 |
 | T-V7-12 | institutions: each V07 §2.4 presence row's rate within ± 5 % of its anchor law at the fixture's population over 1 000 seeds; the church within 200 m of the heart or on the green on ≥ 80 % | C | V-M2 |
 | T-V7-13 | dossiers: every small fixture is created; every institution record placed or bound by V07 §3.11's resolution order; every quarter on an end; walls exactly per record; the title word the dossier's; a `burial_ground` or `graveyard` record resolves to one burial face (the churchyard enlarged or its own `cemetery` plot) carrying its binding key; `access_to_external_mill` gives 0 mills and a reported milling import; Wealthy Residential claims the end of highest mean prosperity and biases only its plots, Common Residential claims nothing; the Religious Quarter's east phrase puts the church east of the heart more often than its random baseline (while §7.7 item 16's east row stands; the clause lapses with it, J80 Q5); a `Toll bridge` fixture on a dry `plains` site gets a brook its through road crosses by a bridge, and on `desert` without `oasis_water` its toll house stands at an entry with `toll_bridge_dry` reported (V08 §2.6b (3)); a coastal fixture whose `PortValues.threats` holds `naval` stands its watchtower at the wharf or chief landing and walls none of its water; an `access_to_parish_church` fixture at THORP and at HAMLET has no parish church, no parsonage and no tithe barn of its own (a chapel of ease by its row); a crown fixture and a merchant-oligarchy fixture each stand their `villageSeat` class; an `ecclesiastical` hamlet fixture with `Access to parish church` stands its `v.parsonage` with no parish church and no F-SITING report; a `fish_market` fixture puts the market on the open space and its hall's plot on the space's rim — the hall within 60 m of the market, no toft slot taken, the open ground left no smaller than the unhalled size; a port fixture with `Docks and port facilities` stands its harbour master within 60 m of the wharf's quay; an `annual_fair` fixture lays one secondary `market` reservation of `market.fairHa` outside the perimeter at the through road's crossing nearest the heart, claimed as common, with 0 pins on it, or reports F-V-FAIR's rung; a `monastery_or_friary` fixture seats its cloister on joined slots of `claimArea.cloister`'s area at its band; a `town_watch` fixture's `v.watchtower` lies nearer the green than its random baseline; a crown, a seigneurial, an ecclesiastical and a chartered-commune fixture at VILLAGE place no `palace`, `castle`, `cathedral`, `courthouse` or `guildhall` of the government row's and no `v.watchtower` beyond its presence row, each standing its `villageSeat` class; a coastal `slave_market` fixture seats its slave market on joined slots with no claim on the open space, its site nearer the wharf or an entry than its random baseline; a thorp fixture with a `Wayside shrine` record and no Roadside Shrine quarter stands exactly one `shrine` pin bound to that record, on every seed; a hamlet fixture with `Wayside shrine` and `Parish church` binds the shrine record to a `cross` pin inside the church's `churchyard` part, nearest its door, with no shrine pin at the settlement edge bound to it; a `Water source` thorp fixture binds its record to a well pin. **Its village-history clause** (run on M4's grow path at item 202's call points before M6-E and on V06's runner after): an `annual_fair` record arriving at an epoch lays its fair field outside the perimeter on `commons` faces, never inside the district, still extramural after an (8v) extension and standing as a secondary market after the hand-off up; a `fish_market` record arriving at an epoch cuts its hall's claim from the rim with the open space not grown and the encroached share within `epoch.encroachShareMax`, else its reported rung; a `monastery_or_friary` record arriving at an epoch opens on joined plots of `claimArea.cloister`'s area or an outside plot, else its reported rung; every record the port adds at a village epoch is placed or bound in that epoch's `dossier` step — by `village.records` for the market, claim-sized and pin records, by the base's placement for the rest — with 0 records left unplaced at the `epoch` event's check; the `fish_market` record's hall stands **built with its use open** (`openUse`, cause `dossier`) in the epoch the record arrives, its plot the rim claim or joined plots, and a `monastery_or_friary` record's cloister likewise, its outside plot cut from a hinterland face whose remnant keeps its land use; a roster `fair_ground` member with no standing field — the fixture's field held on the green at creation by F-V-FAIR's last rung — is laid by step (m) at the first epoch whose perimeter crossings offer a dry face, outside the perimeter on `commons` faces, each face gone from its `VillageField`'s `furlongs` in that batch; a `Wayside shrine` record added at an epoch stands its bound `shrine` pin at that epoch; an `annual_fair` record removed at a later epoch leaves its reservation tombstoned in that epoch and its faces `commons`, and a `Wayside shrine` record removed leaves its forced pin tombstoned, while one whose record had bound a chance shrine leaves that pin standing, unbound; a `weekly_market` record removed below the law's crossing clears the principal market rank in that batch, 0 stalls at the next village epoch and `dist.market` measured to the first nucleus's open space, and one removed above it keeps the market by the law, its stalls at count; a `Wayside shrine` hamlet fixture whose record is promoted to `Parish church` at a village epoch stands its church bound to the record's key and one churchyard `cross` laid for the record with no binding row, the roadside shrine standing unbound, a hamlet fixture whose next offer drops `Wayside shrine` and adds `Parish church` with no receipt binds the shrine's key to the churchyard `cross`, the church bound to its own key, and a `fish_market` record added at an epoch beside a standing fishmonger stands its hall on the market's rim with the fishmonger's shop keeping its use; and, at V-M2, an `annual_fair` and a `fish_market` record absorbed without an epoch lay the fair field and the built, open hall in that absorb's commit — the hall standing finished, with no Works — and S10b's `dossier` request receives neither (J-V7.128); two `fish_market` records absorbed in two weeks between the same pair of epochs stand two halls with two distinct use addresses, each minted from its own dossier event's `seq`, and a record carried by an epoch mints the addresses and draws the values the same dossier event mints and draws folded standalone at that `seq` (J-V7.129); the `Wayside shrine` promotion to `Parish church` absorbed without an epoch stands the church on the record's key and its churchyard `cross` with no binding row in that absorb's commit | C, O | V-M2 (its village-history clause at V-M3) |
@@ -51962,7 +52019,7 @@ stating that registration in one clause — and reads "off" as V11 §3.24.0's sw
 | T-V7-53 | renders: B-ZOOM's role continuity for §8.2's item-110 roles (the retaining wall, the raised way with its piers and channel, the stair and ramp intervals, the tier roles) drawn by the painterly programs (`retaining.wall`, `way.stair`, `way.ramp`, `raised.deck`, `raised.support`, `raised.ruin`, `aqueduct.channel`) and by `ink` at village rungs; every retaining wall draws its low-side shadow and every raised deck its shadow on the surface beneath | C | V-M3 |
 | T-V7-54 | editing: each item-110 row of V07 §4.1 (the terrace stroke, `retaining`, `raised` and the aqueduct class, a deck face, the removal) gives the same event from the canvas, the tool API and the skeleton file; a drawn wall, a declared raised way and a placed deck plot survive Regenerate (keep); `walk` with `raised` is bent to the points form with its note; each dry run returns the count badge | C | V-M3 |
 | T-V7-55 | performance: the platform levelling ≤ 1 ms at the VILLAGE top; VS4 with a declared raised way within its 4.5 ms; the item-110 edit budgets of V07 §6 | C | V-M3 |
-| T-V7-56 | the village rows compile: V11's compile checks T-V11-3, T-V11-4, T-V11-5, T-V11-7 and T-V11-25 pass over every `v.` row of V07 §2.4 (V11's T-V11-0 run over them); every row names one family of V11 §3.4, one template family of V11 §3.6.1 whose template compiles for every band, a `deckOk` list, a `distribution` of the base's enum and a significance; every presence entry names only `PresenceWhen` conditions and a `PLaw`, and the class order has no cycle; every authored row's `to` is a class id, a `#tag` or a feature class of V11 §3.3.3; every supply cell compiles to a `SupplyEdge` whose good is a V11 §3.7.1 id; with a dossier government, its `villageSeat` class stands with at least one member at THORP, HAMLET and VILLAGE on 100 % of fixtures; every `v.` row carries a `label` (T-V11-4's display-cell check), the 25 labels distinct, and each row's `commonness`, compiled by V11 at step 5a, equals its roster share at VILLAGE recomputed from the compiled rows within 0.01 (J-V7.133) | C | V-M2 |
+| T-V7-56 | the village rows compile: V11's compile checks T-V11-3, T-V11-4, T-V11-5, T-V11-7 and T-V11-25 pass over every `v.` row of V07 §2.4 (V11's T-V11-0 run over them); every row names one family of V11 §3.4, one template family of V11 §3.6.1 whose template compiles for every band, a `deckOk` list, a `distribution` of the base's enum and a significance; every presence entry names only `PresenceWhen` conditions and a `PLaw`, and the class order has no cycle; every authored row's `to` is a class id, a `#tag` or a feature class of V11 §3.3.3; every supply cell compiles to a `SupplyEdge` whose good is a V11 §3.7.1 id; with a dossier government, its `villageSeat` class stands with at least one member at THORP, HAMLET and VILLAGE on 100 % of fixtures; every `v.` row carries a `label` (T-V11-4's display-cell check), the 26 labels distinct, and each row's `commonness`, compiled by V11 at step 5a, equals its roster share at VILLAGE recomputed from the compiled rows within 0.01 (J-V7.133) | C | V-M2 |
 | T-V7-57 | the village's furniture (J-V7.118): across `B-VILLAGE` and the dossier fixtures at every village rung, 0 `statue`, `fountain`, `bandstand` and `monument` pins; every pin placed by a VS8 row (its row recorded in the pin's provenance), 0 by S11's furniture step (its trace); each open space carries at most one centrepiece and, where it carries the market, exactly VS8's stall count (V07 §3.10); 0 pins on a fair field; on the village-history fixture at every village epoch (run on M4's grow path at item 202's call points before M6-E and on V06's runner after): every housed household served by a well, pump or aqueduct delivery point within `pins.wellWithinM` under the coverage row's capacity, every market (a street market included) at VS8's stall count for the epoch's households and a closed market with 0 stalls, a new nucleus's open space with its centrepiece, 0 standing pins moved and 0 removed whose host stands — save step 2's stalls (the surplus as households fall, and a closed market's), an engine-placed centrepiece no one holds that a market cross replaced and a forced pin whose record the dossier removed — every pin whose host face an epoch tombstoned gone in that epoch (step 0), every housed household served after an epoch that took a well with its host or broke an aqueduct's delivery point, a `Roadside Shrine` quarter added at an epoch anchored on a shrine in that epoch and one added by an absorb anchored at the next village epoch, each new host's row pin (a cross, trough, maypole or centrepiece) the one a regeneration of the grown village places on that host; after the hand-off up the green made the market carries its stalls; after the hand-off down a shrunk town's standing statues, fountains and bandstands stand unchanged and no new one appears | C | V-M1 (the fair-field clause at V-M2; the village-history clause at V-M3) |
 | T-V7-58 | item 111 at village rungs (T111-1 – T111-5's village clauses): on the arid set the share of households within `pins.wellWithinM` of water exceeds the non-arid baseline; an oasis stands only on an arid site unless drawn (T2 `ground`) or given by `oasis_water`; arid sites still draw rivers, ponds and coasts at the arid row's re-weighted shares (a rate `StatBarSpec` per water kind); the richest band's mean distance to reliable water below the middle band's on arid seeds; the density's `wp` term leans the dwellings toward reliable water on arid seeds (their mean `pw` above the box's); an oasis village's heart, `site water` test and wells read the oasis as water, its spring never a well access, its shore a barrier the palisade never fences; with the oasis chance, `w_water` and the climate cell at their neutral values the output is byte-identical to the build before item 111 (a `NoOpPin` — the `item111.water` registration of the village goldens on V12 §3.7.8's engine (V12 §2.13), written by the V-M1 seat) | C, O | V-M1 (the dossier clause at V-M2) |
 | T-V7-59 | item 113 at village rungs (the village halves of T113-1 and T113-3, and T114-9's village clause; run on V06's replay engine): a CITY-to-VILLAGE history fixture shows walls and street lines beyond the village's fabric, hollow ways on the old streets, an oversized church and a kept market square, with a `VillagePlan` created at the replay's hand-off down epoch and the dossier's present population and institutions matched exactly; a symbolic-peak fixture (a village with a ruined "City walls and gates" record) sizes its remnants inside CITY's range at `history.symbolicQuantile`, each remnant fact `symbolic`, and a fixture with no evidence has no peak; a refounded-village fixture over a ruined town reuses the old roads (the share of new way length within `refound.traceReachM` of a ruined way trace above the same site's unrefounded baseline), rebuilds its ruined bridges where its trackers cross, crosses the ruined wall only at gate gaps and breaches save a through road's cut (the run set `dismantled` over its width, V07 §3.12a (4) (d)), with 0 violations of §5.3's wall-crossing row (T114-9), and races slots over ruined footprints above their random baseline; a former city buried past `history.burialYears` lies under the village as V04's buried former settlement in maintenance mode, a former hamlet's refounding lays none; the replay is byte-stable per seed and history on the five engines; with the replay off the output is byte-identical (a `NoOpPin` — the `item113.history` registration of the village goldens on V12 §3.7.8's engine (V12 §2.13), written by the V-M3 seat) | C, O | V-M3 (with M6-E) |
@@ -52133,7 +52190,7 @@ the governing row keeps the reason.
 | J-V7.30 | chose no works-and-shop split switch of the village's own, an author's declared split allowed and a standing pair never merged by a rung change — superseded by J-V7.115 (the one off switch V11's `siting.web.splitEnabled`; item 105 (h)'s threshold decides at village rungs as everywhere) | V07 §2.1, V07 §3.12, V07 §4.1 |
 | J-V7.31 | chose dwellings as link ends for binding and explanation but without placement pull, over two-way pulls on farmsteads, because the exact count and the density race decide the tofts (J-V7.8) and a farm's toft followed the village plan, not the mill | V07 §2.4 |
 | J-V7.32 | chose to rebuild a promoted town wall on the palisade's trace when at least `ladders.replaceShare` (80 %) of the dwellings stand inside it, else a new ring anchored on the barriers and the palisade, over always a new ring, because least disruption (item 22) and the historical pattern of stone walls on the older circuit's line; the 80 % cut is ours, calibratable | V07 §3.11 (absorb half) |
-| J-V7.33 | chose to site the mill seat and carve its leat at VS1, before the network, making the mill an anchor of the supply web, over placing the mill with the other institutions at S10b, because its hard water need decides its site, the leat is L0 water that must precede the network's L1 (§3.3's order) and the roads must reach it | V07 §3.2 (7), V07 §2.4 |
+| J-V7.33 | chose to site the mill seat and carve its leat at VS1, before the network, making the water mill an anchor of the supply web, over placing it with the other institutions at S10b, because its hard water need decides its site, the leat is L0 water that must precede the network's L1 (§3.3's order) and the roads must reach it | V07 §3.2 (7), V07 §2.4 |
 | J-V7.34 | chose item 102's village reading as terms in the heart score, the density and the field suitability (the sunny slope for the settlement, the shaded slopes for the woods), besides prosperity, with `heart.prominence` +0.2 beside the wind penalty −0.3 so a sheltered shoulder or the lee foot of a rise scores above both the exposed crest and the flat bottom, over prosperity alone, because a village chose its sunny slope before its rich side and often sat on or beside a rise; every term at 0 reproduces the build without it (T-V7-19) — amended by J-V7.134 (the climate cell multiplies each reading) | V07 §3.2 (4), V07 §3.3, V07 §3.9 (2) |
 | J-V7.35 | chose 2–3 great fields as angular sectors around the heart bounded by the roads out, rebalanced to ± 25 % and each the rotation unit, over §4.9's per-furlong rotation slot, because the open-field system rotated whole fields divided by the roads; the furrow runs downslope above 2 % | V07 §3.9 (3) |
 | J-V7.36 | chose, at the hand-off down, to derive a `VillagePlan` from the standing town (heart at the principal market, form nucleated, roads from the arterials, ends from the districts) and keep every district, over re-cutting the shrinking town as a village, because least disruption keeps the standing fabric and the village phases need only a plan to read | V07 §3.12 |
@@ -52158,7 +52215,7 @@ the governing row keeps the reason.
 | J-V7.55 | chose to trigger DR7's small-range rule on the household count, lowering the household size to at least 1.5 persons and building any surplus vacant, over the `2 · range.min` population trigger, because SettlementForge's 10-person thorps must meet a 4-dwelling minimum and a vacant house is the attested reading of decline | V07 §3.11 DR7 |
 | J-V7.56 | chose the resolution order pseudo-reader → village form → own row → fallback (only for `unmapped_kind`), over the fallback before the class's own row, because V11's pseudo-classes bind to readers and a named class must play itself | V07 §3.11 |
 | J-V7.57 | chose to seat a village's `cemetery` record as the churchyard enlarged (or an edge cemetery plot without a church), carrying the binding key as a burial face, over a second church or a town-sized cemetery class, because a village's graveyard was its churchyard and J111 puts catacombs only under burial grounds | V07 §3.11 |
-| J-V7.58 | chose `access_to_external_mill` to suppress both mills and import the milling, over keeping the roster's watermill, because the dossier says the settlement has no mill of its own | V07 §3.11 |
+| J-V7.58 | chose `access_to_external_mill` to suppress every mill — water, wind and muscle — and import the milling, over keeping the roster's mill, because the dossier says the settlement has no mill of its own | V07 §3.11 |
 | J-V7.59 | chose Wealthy Residential as a claimed end on the highest-prosperity plots with its bias there alone, and Common Residential as no end and no bias, over district-wide biases, because a village is one district and a whole-village bias would misstate its wealth | V07 §3.11 DR5 |
 | J-V7.60 | chose the daylight share as nine horizon sweeps over the grid, and `D` as the sunlit share with item 102's shade = 1 − D, over item 102's wording alone, because a producer was missing, the sweep is O(cells) per sun position and the sign must be pinned once | V07 §2.3, V07 §3.2 (4) |
 | J-V7.61 | chose coarse hydrology grids (16 / 24 / 32 m) and the frame-priced model law with its declared miss above ≈ 1 100 people against the 100 ms bar, over a law under the measured rate, because a village's rivers are vector and §12.4's rate prices the frame honestly | V07 §2.2, V07 §6 |
@@ -52233,7 +52290,7 @@ the governing row keeps the reason.
 | J-V7.130 | chose a `remove` member on the records placement, called after the base's removal of a record at an epoch or on an absorb, that tombstones the fair field's reservation (its faces kept `commons`), tombstones a pin the record forced with its binding and unbinds a pin it bound but did not force — keeping a forced well the coverage row counts, unbound, with the coverage row as its provenance — and clears a removed market record's principal rank unless another market record stands or the law's one draw passes at the population, the square kept as an open space; over keeping the fair field as the base keeps a closed market's square, leaving a forced pin to the next Regenerate, or keeping the rank, because the field is common grazing with no square to keep, a forced pin belongs to its record and would otherwise stand with a provenance naming a record the dossier no longer holds, a well the households still draw from would be placed again by `village.pins`' next coverage pass (least disruption, item 22), and a village market is a rank, not a use, so `closeUse` closes nothing, and keeping the rank would keep a market the dossier no longer holds and our law would not derive (items 20, 22); a hall or a cloister stays for item 17's re-use | V07 §2.1, V07 §3.11, V07 §3.12, W25, W70, V07 §2.6, T-V7-13, T-V7-57 |
 | J-V7.131 | chose that a REPLACEMENT greater whose lesser stands on the map and whose thing differs from the lesser's is placed new by `village.records` whenever it arrives — by a promotion receipt, beside its lesser, or as the lesser leaves the list — (item 4: the church by S10b's solver in that batch, then the shrine's churchyard cross, the old roadside shrine left standing, unbound; the fish market's rim hall, the fishmonger's shop keeping its use), a receipt's one key binding the greater placed new and a kept pin laid for the record with no binding row (V08 §3.5.1 (d), J-V8.114), and that the `town_walls` key binds the rebuilt enceinte, else the new ring, with the palisade's key its alias, over re-keying the lesser's thing as the greater's member #1, because a roadside pin cannot be a church, a fishmonger's shop is not a market hall and a superseded palisade is not the town wall; the placement issues the church's request itself so the cross follows it in one batch | V07 §2.4, V07 §3.10, V07 §3.11, V07 §3.12, W25, W70, T-V7-13 |
 | J-V7.132 | chose to land `ProductDecl.records`, its calls on both paths, the two phase overrides and the participants' run on `grow-by-stage` as hooks of the product's registration with item 202, on M4's grow path, item 317 carrying them into V06's phase interface at M6-E, over staging the village's records call and pins with V06's engine or accepting S10b's request for village records until then, because the village slots after M4 in parallel with M5, T-V7-13's absorb clause exits at V-M2, and S10b's request cannot lay a fair ground's reservation or a hall's claim — without the hooks the records placement's and the pins' failures return on the village's own milestones; the hooks are small wiring at item 202's call points, priced inside V-M2; V-M3's grow-path parts need no M6-E milestone, while its clauses that run V06's steps exit with M6-E's E2–E4, a village epoch before then taking risk (10)'s fallback | V07 §3.12, V07 §8, V07 §1 (13), W28 |
-| J-V7.133 | chose to give the 25 `v.` rows a label and synonyms in plain words as a column of V07 §2.4, and to derive `commonness` by one rule — each row's roster share at VILLAGE's default target, computed by V11's compiler at step 5a from the compiled rows and recomputed by T-V7-56 — over hand-set commonness numbers, because the tie-break's only job is to prefer the class a village holds more of, the rule stays true when a presence law is recalibrated, and a hand-set number would drift silently; the pin kinds take their words from V08 §4.6's `host.pinKind.<kind>` rows | V07 §2.4, W18, V07 §2.6, T-V7-56 |
+| J-V7.133 | chose to give the 26 `v.` rows a label and synonyms in plain words as a column of V07 §2.4, and to derive `commonness` by one rule — each row's roster share at VILLAGE's default target, computed by V11's compiler at step 5a from the compiled rows and recomputed by T-V7-56 — over hand-set commonness numbers, because the tie-break's only job is to prefer the class a village holds more of, the rule stays true when a presence law is recalibrated, and a hand-set number would drift silently; the pin kinds take their words from V08 §4.6's `host.pinKind.<kind>` rows | V07 §2.4, W18, V07 §2.6, T-V7-56 |
 | J-V7.134 | chose item 111's village reading — S0's water weights re-weighted on an arid climate row by the arid-to-temperate chance ratio of each water class with `none` taking the rest, the oasis drawn beside the water type by the base's rule and read as water by every village rule that reads water, and the crowding map's added water-pull term `w_water · pw(x)` beside its old water term, every sun reading × the climate row's sunlight cell — over replacing the density's water term or giving the village its own oasis rule, because the base's `q(x)` and weights are the one definition of reliable water and its pull (§4.2 S3 (6)), the old term keeps VG's draw to the water's edge, and with the weight 0 and the cell 1 the village is byte-identical to the build before item 111 | V07 §3.1 (1), V07 §3.2 (4), V07 §3.3, V07 §3.10 |
 | J-V7.135 | chose the palisade's condition and material per run on `Enceinte.condition` with the village kinds' rows of `walls.patchMaterials` (V11 §3.25.3: odd stakes, hurdles and brush on a palisade; brush and turf, and hurdles, on a bank; V11's masonry rows on a stone circuit), decay and recovery by V06 §3.7's need and means, the generation-time conditions by §7.7's DR41, a patch kept apart from a light stretch, over a village decay rule of its own or drawing a breached palisade whole, because item 114 makes the palisade one enceinte among the rest, a light stretch is a terrain grade while a patch is repaired damage, and the parity preset draws VG's whole palisade | V07 §3.4 (8), V07 §3.12, V07 §5.1 |
 | J-V7.136 | chose item 115's grandeur ceiling as a rung-stepped reading of V11's ceiling rows — at THORP and HAMLET no grand dwelling and no manor unless specified, at VILLAGE at most one manor and only with a lord or when specified, every other dwelling at most `L` or `T`, wealth moving a dwelling only along its capped row — with the manor's presence law under it (0 at THORP and HAMLET, its `gov seigneurial` law at VILLAGE, else 0) and "specified" read as V08 §3.16 (3) reads it, or the author's placement, over keeping the manor's small chance by population or capping by wealth, because the owner's rule is by tier and outranks the anchor law's smoothness, the dossier's government is its own fact (J-V7.113), and a hand edit is never refused (item 101 R2) | V07 §2.4, V07 §3.8, V07 §3.11 DR6, DR11 |
@@ -52247,6 +52304,8 @@ the governing row keeps the reason.
 | J-V7.144 | chose to read item 119 at the village rungs as V07 §6's laws kept as the targets and every one-time wait of the village — generate, regenerate, opening from SettlementForge, a dossier change applied, an epoch and the history replay, an export, a migration — within the ten-second comfort level on §12.1's machine, the VILLAGE row's miss above ≈ 1 100 people and the fallback's re-declared bar read as target misses inside it, a step slower than its target only with its `perf.qualitySpend` row, progress past one second by V09 §4.21.9 and the edit, frame and switch budgets untouched, over a village ceiling of its own or keeping the veto question, because item 119 (a) re-declares D-18's misses inside the comfort level, the village's laws sit about two orders of magnitude inside it, and interaction budgets are item 119 (d)'s; how an epoch run and the replay are timed against it is V06's part of the item | V07 §6, W82, T-V7-67 |
 | J-V7.145 | chose to read Find (item 120) at the village rungs with the ends as the area targets and Show gaps' units — the one `village` district being the whole settlement, offered as one area — the field groups (`VillageField`) as the hinterland's areas, V07 §5.3's label rows as the named places and every `v.` class with a member (the dwelling rows included) as a kind, and to keep a chip whose end or field an epoch, an edit or a hand-off removes at count 0 until removed or revived, over offering the one district as the only area or adding a village area kind, because a village's parts are its ends (V07 §3.10) and its fields, a viewer looking for "the mill end" or "the north field" means those, and a kept chip lets a viewer watch a place come and go across epochs as item 120 (f) asks of a closed smithy | V07 §5.5, W83, T-V7-68 |
 | J-V7.146 | chose to read item 122's crisis looks at the village rungs as §10.2's places read on the village's own records — the ends as a disaster's units in V01's `DisasterUnit` shape (the toft groups of a village with no end), the entries' ways as the approach roads with a main approach road chosen by the DR3 partner of greatest weight, the palisade's walled stretches as the walls and the edge, the hinterland's furlongs, meadow and commons as famine's fields, V01's `campLand` read at the perimeter and the fallow course, an end as the quarantine's affected quarter — with a war band's camp and no siege line at THORP and HAMLET, every share of a place's units counted as V01 §3.16 (5) counts the disaster's units, and the hand-over through the village's own epochs, over a separate village look table or the town's places scaled down, because item 122 routes "the village and smaller rungs" here and its (c) gives a hamlet a war band's camp and a city the siege line, a village's parts are its ends (J-V7.20) and its outskirts its hinterland, one count of a share serves every rung, and a look standing at a positive share must not round a small place's share to nothing | V07 §5.6, W84, T-V7-69 |
+| J-V7.147 | chose work stock as one flag, `LandUse.workStock`, on every arable face the claim lays for the settlement, absent only where the dossier marks its pastoral chain absent or the fields are `VG`'s decoration, over a count of teams or a holding record of its own, because a settlement that ploughs its land keeps the beasts that draw the plough, a field already carries its crop and livestock, and the one reader asks only whether a field keeps them (item 993; vetoable) | V07 §3.9 (2) |
+| J-V7.148 | chose to give the windmill and the horse mill one presence law, each read by its own condition and neither by the lack of a mill seat, over a law that thins one form where another stands, because item 995 sets no ladder among the three and a village of 700 that affords all of them then holds two or three mills, about one to 250–300 people, the density general history gives (`own`; vetoable) | V07 §2.4, F-V-MILL, T-V7-10 |
 
 ## 10 Base change requests
 
@@ -53362,14 +53421,15 @@ T73-10's totality test; the declared fallback is the row marked "else". Every "e
   flag); else no family, noted. The profile content of every family key (emits, sensitive-to, needs, clientele, supply,
   alignment, competition, coverage) is V11's.
 * **`kinds`** (catalogue kind → our class; DR24's first rung): one row per catalogue kind `{ kind: string /* the
-  catalogId, e.g. 'tannery' */; class: string /* a roster class, or a pseudo-class of V11 §3.11: '@housing' → DR7's range;
+  catalogId, e.g. 'tannery' */; class: string /* a roster class; or the mill classes joined by '+', one of them per
+  member by V11 §3.5.4's mills rule; or a pseudo-class of V11 §3.11: '@housing' → DR7's range;
   '@wall' → DR2's walls list; '@layer:sewer', '@layer:undercity' → II.7's existence (the sanitation and subterranean rows of
   V04 §2.3a); '@seat', '@office' → §10.2's government rows (a seat class, an office on its seat, no building of its own);
   '@landuse:<kind>' → DR19's land uses; '@pin:<kind>' → a §2.7 pin; '@absent:<class>[+<class>]' → S2: each named class's
   `min` and per-capita demand 0 at the settlement unless another record binds that class — a village using a neighbour's
   mill or parish church; at a village rung each named class is read through its `villageForm` by V07 §3.11 step 1; one
-  class string, several classes joined by '+', e.g. '@absent:watermill+windmill' (V11 §3.11); '@none' → no placement,
-  noted */; family?: string /* a tags family key that overrides the tags' default */; implies?: 'bridge' /* a feature the
+  class string, several classes joined by '+', e.g. '@absent:watermill+windmill+horsemill' (V11 §3.11); '@none' → no
+  placement, noted */; family?: string /* a tags family key that overrides the tags' default */; implies?: 'bridge' /* a feature the
   kind implies; V11 writes it, today for `toll_bridge` only; read by DR1 at creation (V08 §2.6b (3); item 399) */ }`. A
   pseudo-class is the ONE route for its record: housing and walls are decided by no other row or name list. Its SHAPE, its
   lookup chain (V08 §3.5 (5)) and its totality bar are this volume's; its rows — one per catalogue kind of the line, 280 at
@@ -53378,7 +53438,8 @@ T73-10's totality test; the declared fallback is the row marked "else". Every "e
   reported `unmapped_kind`.
 * **`archetypes`**, **`categorySynonyms`**, **`keywords`** (item 104 (a) (2), (3), (6); their SHAPES and lookups are this
   volume's, their ROWS V11's, J-V8.18): `archetypes` — one row per scene archetype `{ id: string /* e.g. 'agrarian-mill'
-  */; class: string /* a roster class */; family: string /* a tags family key */; village?: ArchetypeVillageCell /* typed
+  */; class: string /* a roster class, or the joined mill classes as in `kinds` */;
+  family: string /* a tags family key */; village?: ArchetypeVillageCell /* typed
   by V11 §2.8 (class and elseClass — v.<id> classes —, pin, delta, composition, ruin), its rows from V07 §2.4's
   substitutions: read at village rungs by item 104's resolver before V11 §3.22's villageForm */ }`, exactly the 17 ids the
   line's manifest lists (totality: T-V8-25); `categorySynonyms` — `{ text: string /* case-folded free text, ≤ 100 chars */;
@@ -55700,7 +55761,7 @@ dossier** — T-V8-61 (a)'s reduction made of a dossier at every rung (V12 §3.1
 | T-V8-43 | the sea threats: a coastal test-side mutation of `city-2` with a `wartime` stressor carries `naval` and DR2 reads it through V11's waterfront row; the same site at peace carries none (or `exposedPort` at 20 000 or more with a port); an inland site carries none; a change of the keys reaches DR2 at the next epoch, never mid-epoch | PR, SF4 |
 | T-V8-44 | the ladders (item 108 (f); takes T108-1 – T108-3's dossier clauses): the fourteen qualifier words parse to their steps; `(50-100+)` sets `openTop`; `(10,000+ only)` is a population floor, never a count; no double counting — each metropolis's two church ranges and `metropolis-3`'s two cathedral records merge; a `promotedFrom` receipt re-keys to `#1` and adds members where the greater's thing is the lesser's, and places a REPLACEMENT greater of a new thing new under the record's key, its row re-pointed and the lesser's former thing standing unbound (V08 §3.5.1 (d)); a `demotedFrom` keeps the member nearest its demand; the institution count parity of V08 §7.3 holds by step type on every fixture; a GUILD record beside a guild COUNT record of its family places no second hall — its hall is a COUNT member `#k`, noted `ladder_merged`; an unnumbered record at a village rung takes V07 §2.4's range row, else V11's range unscaled | nightly, SF4 |
 | T-V8-45 | the DM's history lines (a harness check): a raised way built at an absorb's epoch is listed as V09 §4.10's `epoch` row whose chronicle entry is V06's `raisedWay`, and its **Why here?** opens the `raised` section with `info.raised.built` and the DR34 or DR35 inputs as `facts` rows of tier `dossier`; a reason firing at a slot the DM closed is one line `info.raised.suppressed` with the removal's week as `{w}`, from one `EpochReport.raised.suppressedFired` entry (V06 §2.10; its producer held by T-V6-58); a way founded in a slot a cap increase opened is an ordinary founding entry, never the removed way's return; the check reads the lines' keys and args, never their words; the upgrade dialog names item 110's additions | nightly, SF6 |
-| T-V8-46 | the pseudo-class routes: every `kinds` row's class is a roster class or one of the pseudo-classes of V08 §2.6's `kinds` shape (a compile check over the rows); at a base rung, a test-side mutation of `town-1` with both `Access to external mill` (`@absent:watermill+windmill`) and `Access to parish church` (`@absent:church`) added and every record binding `watermill`, `windmill` or `church` removed places no watermill, windmill or church of its own; adding back one binding record restores that class; `@absent` records are counted by no building in the parity of V08 §7.3. **At VH** (with V07's rows): a hamlet fixture with `Access to external mill` places no `v.watermill` or `v.windmill` of its own, and one with `Access to parish church` no `v.parish_church`, `v.parsonage` or `v.tithe_barn` (V07 §3.11 step 1's `villageForm` reading); a hamlet fixture with `Wayside shrine` and `Parish church` binds the shrine record's key to one `cross` pin inside the church's `churchyard` part and aliases it on no building, while a test-side mutation of `town-1` holding both records (added where absent) aliases the shrine's key on the parish church's building (V08 §3.5.1 (c)); **over time:** a hamlet fixture with `Wayside shrine` whose record a `promotedFrom` receipt promotes to `Parish church` at an absorb that takes it to VILLAGE stands one `v.parish_church` bound to the record's key, one churchyard `cross` laid for it (keyed by the record's binding key, its provenance the record, no binding row of its own; J-V8.114) and the old roadside `shrine` standing, bound to nothing, with one `ladder_promoted` note; the same hamlet whose next offer drops `Wayside shrine` and adds `Parish church` with no receipt stands one `v.parish_church` bound to the church's key, binds the shrine's key to one churchyard `cross` and leaves the roadside shrine unbound; a village fixture with `Fishmonger` that gains `Fish market` binds the market's key to one hall on the market's rim, with the fishmonger's key as its alias and the fishmonger's shop keeping its use, unbound; a village fixture with `Palisade or earthworks` that gains `Town walls` binds the town walls' key to the one enceinte the fortification path yields — the palisade retyped when at least 80 % of the dwellings lie inside, else the new ring — with the palisade's key as its alias and no binding on a superseded palisade; and a test-side mutation of `town-1` whose `Hedge wizard` record a `promotedFrom` receipt promotes to `Wizard's tower` re-binds the standing house as the tower's member and places no second building (the first case of V08 §3.5.1 (c)); a hamlet fixture off any through road with an unmapped `lodging` kind writes one `unmapped_kind` note whose `class` is `v.alehouse`'s `label` cell — the class V07 §3.11 step 4 built — never the generic class, and T-V7-21's `mercantile-market` custom record at VILLAGE writes `custom_resolved` naming the market cross by its `host.pinKind.market_cross` words, the rendered sentence reading "… built like any market cross (…)", and an unmapped `lodging` kind at a hamlet off any through road renders "… so it is built like any alehouse." | PR, SF3; the hamlet and village clauses PR, VH |
+| T-V8-46 | the pseudo-class routes: every `kinds` row's class is a roster class, the joined mill classes or one of the pseudo-classes of V08 §2.6's `kinds` shape (a compile check over the rows); at a base rung, a test-side mutation of `town-1` with both `Access to external mill` (`@absent:watermill+windmill+horsemill`) and `Access to parish church` (`@absent:church`) added and every record binding `watermill`, `windmill`, `horsemill` or `church` removed places no watermill, windmill, horse mill or church of its own; adding back one binding record restores that class; `@absent` records are counted by no building in the parity of V08 §7.3. **At VH** (with V07's rows): a hamlet fixture with `Access to external mill` places no `v.watermill`, `v.windmill` or `v.horsemill` of its own, and one with `Access to parish church` no `v.parish_church`, `v.parsonage` or `v.tithe_barn` (V07 §3.11 step 1's `villageForm` reading); a hamlet fixture with `Wayside shrine` and `Parish church` binds the shrine record's key to one `cross` pin inside the church's `churchyard` part and aliases it on no building, while a test-side mutation of `town-1` holding both records (added where absent) aliases the shrine's key on the parish church's building (V08 §3.5.1 (c)); **over time:** a hamlet fixture with `Wayside shrine` whose record a `promotedFrom` receipt promotes to `Parish church` at an absorb that takes it to VILLAGE stands one `v.parish_church` bound to the record's key, one churchyard `cross` laid for it (keyed by the record's binding key, its provenance the record, no binding row of its own; J-V8.114) and the old roadside `shrine` standing, bound to nothing, with one `ladder_promoted` note; the same hamlet whose next offer drops `Wayside shrine` and adds `Parish church` with no receipt stands one `v.parish_church` bound to the church's key, binds the shrine's key to one churchyard `cross` and leaves the roadside shrine unbound; a village fixture with `Fishmonger` that gains `Fish market` binds the market's key to one hall on the market's rim, with the fishmonger's key as its alias and the fishmonger's shop keeping its use, unbound; a village fixture with `Palisade or earthworks` that gains `Town walls` binds the town walls' key to the one enceinte the fortification path yields — the palisade retyped when at least 80 % of the dwellings lie inside, else the new ring — with the palisade's key as its alias and no binding on a superseded palisade; and a test-side mutation of `town-1` whose `Hedge wizard` record a `promotedFrom` receipt promotes to `Wizard's tower` re-binds the standing house as the tower's member and places no second building (the first case of V08 §3.5.1 (c)); a hamlet fixture off any through road with an unmapped `lodging` kind writes one `unmapped_kind` note whose `class` is `v.alehouse`'s `label` cell — the class V07 §3.11 step 4 built — never the generic class, and T-V7-21's `mercantile-market` custom record at VILLAGE writes `custom_resolved` naming the market cross by its `host.pinKind.market_cross` words, the rendered sentence reading "… built like any market cross (…)", and an unmapped `lodging` kind at a hamlet off any through road renders "… so it is built like any alehouse." | PR, SF3; the hamlet and village clauses PR, VH |
 | T-V8-47 | the header's controls and the bridge to the shell (a host-harness check with the transport tap): in an owner's frame and an editor's, each control is offered exactly to the roles its V08 §4.2 row names, and a click on Refresh now, Restore previous map (after its dialog), Make a new map from the record (after its dialog), Reveal to the party and Hide from the party (with a selection of one dossier-bound and one map place), Hide again, Reveal again, the party's base knowledge and Assistant settings posts exactly one `host.action` with that row's `action` and `args` — binding keys for dossier-bound places, addresses otherwise — and nothing else, and the host's handler on `on('action')` runs the row's operation; a cancelled dialog posts nothing; with `backupDepth` 0 no Restore control is offered; Update the map engine posts its `doc.changed` (an `upgrade`) and no `host.action`, then the client sends `doc.snapshot`; the header carries no Keep-the-saved-town control, and V09 §3.14's load-mismatch keep commits a `rebase` through `doc.changed`, after which the client sends `doc.snapshot`; a frozen view's **Edit it with this version** (V09 §3.14 (b)) likewise commits its `frozenImport` `rebase` through `doc.changed`, after which the client sends `doc.snapshot`, and the frame's `banner` slot carries no frozen-view notice; the `upgrade-available` banner has no button; "See what the players see" posts nothing; a `host.action` whose row the role does not hold, injected by the tap, is dropped and reported; a `clerk.config` sets `ClerkMount.host.config()` and `HostSlots.clerkMode`, a host `preview { proposal }` arrives on `proposals`, and the harness's `needsToken`, `refused` and `answer` post `clerk.needsToken`, `clerk.config.refused` and `clerk.proposal`; `HostSlots.hostName` is `SettlementForge`, the population and tier word are locked with `host.locked`, and `fileMenu` is false; `HostSlots.historyLines` lists a reveal, a hide and a tier change made in this session as one `host.revealed`, `host.hidden` and `host.partyTier` line each with its targets, makes no line for the first `party` after a load, keeps one `host.picturesDrawn` line replaced at each `partyPicturesAt`, and is empty after `switchTo`; `HostSlots.newDocuments` is `'download'`, and Open a copy from here saves a `.plat` to the device and leaves the frame's document unchanged; with "See what the players see" on after a hide, `historyLines.list` called with the party key form returns the `host.hidden` line neither naming nor targeting a place that key omits, and not at all when it named only such places, and `list` called with the frame's key once the view is switched off returns it whole; a place whose binding row is gone is named by its key with no target; a `list` with a key the handler has not read yet returns only the lines that name no place, and `onChange` fires once the reads answer; a commit renaming a place a line names, and an applied tail that raises a named place's knowledge tier above the listed key, each fire `onChange`, and the next `list` names that place by its new name, or not at all; the handler registers no `onEffectiveKey` handler and exactly one `subscribe` on the loaded document — released at `switchTo`, a fresh one registered at the next `doc.load` — and every place read goes through `query`'s `entity` form with `admitAs` the listed key (the transport tap and a facade spy; J-V8.106, J-V8.109, J-V8.110) | PR, SF6 |
 | T-V8-48 | the export bundle (J122, V08 §11 Q3): `exportScenes({ formats: ['dd2vtt', 'foundry'] })` from an editor's session returns one `Blob` per format whose bytes equal the frame's own export of that format at the same key (a byte compare); the transport tap shows one `export.request { bundle: true }` per format and no other message; a `knowledge` key form lowers both files (a withheld place's name absent from both, a byte search); the client's code path from `export.ready` to the `Blob` holds no JSON parse and no text decode (a source scan, §14's lint); a request with `bundle` for `geojson`, and one for `dd2vtt` without `bundle`, are refused `E_HOST_FORMAT`; an empty `formats` list sends nothing and returns `[]`; a format the key rules refuse is `export.refused` while the other is returned | PR, SF6 |
 | T-V8-49 | the edge suite (V08 §3.17): one fixture per clause — (a) the record, messages, binding and digest additions at their data limits; (b) the row sets' `else`, reversed and zero ranges, the water words at every rung; (c) custom content none, one, degenerate and through save, load, undo, redo and migration; (d) the zero-size tab, a one-settlement campaign and an offer through every lifecycle step; (e) the refresh queue empty, one, long, with bad data, at every rung and across a visible edit, a restore and a reload; (f) the digest and the ladders degenerate, a population of 2 × 10⁷ refused `E_RUNG_UNAVAILABLE` naming the cap at a creation and at an absorb, and the no-seat case — a THORP dossier with 40 custom institutions absorbed at once places every one, none omitted, the report naming each edge plot (`W_DOSSIER_EDGE`); (g) epochs none, one, backwards (late changes at the last epoch's week, finished) and across a band; a calamity carried late — dated at or before the last epoch's week, its event in the absorb's first epoch at that epoch's first week, noted by the `lateCalamity` variant; a second absorb in the last epoch's own week carrying a calamity dated that week, its targets' records, a condition naming it and a population move past the tolerance — no epoch, none of the calamity, its targets' records or the condition carried (their carried facts unchanged), noted by `unreceipted_change`'s `lateDeferred` variant; the next absorb past `W₀` folding the crossing and carrying the calamity late, its strike at its first epoch's first week with its targets' F5 events, struck once in place, the condition with it, its deaths in that epoch's burial need; and on a copy, that next absorb carrying no year end, no crossing and no other calamity — an epoch folded at its week for the calamity, the same strike; a variant whose second absorb carries only the calamity, its targets' records and the condition — `unchanged`, no event, the `lateDeferred` note in the host's report only; in the first form that note standing once in the second absorb's `dossierFacts` notes, cleared by the absorb past `W₀` that carries it; and on a copy, an absorb whose dossier's latest tick lies before `W₀` (a clock turned back) carrying a calamity dated then — no epoch, none of it carried, `lateDeferred` noted; then the first absorb past `W₀` carrying it at `W₀` + 1; and a newly carried non-calamity change dated at or before the last epoch's week `W₀` in an absorb whose week is after it — folded at `W₀` + 1, applied finished, noted `late`, the document's current week after the absorb not before `W₀`; and on a copy, an absorb past `W₀` with no year end, crossing or calamity folding a standalone change at `W₀` + 3 that begins a Works, then an absorb carrying a non-calamity change dated at or before `W₀` — folded at `W₀` + 1, the document's current week still `W₀` + 3 and that Works drawn at its stage there; (h) persistence with depth 0, a quota below the snapshot, two failures at once; (i) the hand-off's data and lifecycle; (j) the players' view at a village rung and at the METROPOLIS tile cap; (k) edits and the clerk at their limits; (l) drawings, pictures and labels at their limits; (m) V08 §3.17 (b)'s feature rows at THORP, TOWN and METROPOLIS, among them a harbour record on a site with neither coast nor river, placed at its first closest option with no basin drawn and never omitted; each clause asserts its row's outcome, its rung and no whole-map retry | nightly, SF7 |
@@ -61017,7 +61078,7 @@ the damage lines 0.25 and the weather switch 0.25.
 | J-V9.122 | chose volume 6's bend over V09 §3.9's disabled control: below a rebase point every copy and re-run — the history and chronicle rows, the restore points and the drawer's `fork` and `rerun` — takes the earliest seq with V06 §3.15.5's line as `info.copy.condensed`, loaded from volume 6 like volume 10's families, and the app detects the bend from the new document's `forkedFrom.seq` exceeding the seq asked rather than from a new return field, because V06 §4.4 already records that header and a second channel would restate it (J-V6.98; the one-source rule) |
 | J-V9.123 | chose to withdraw two buttons found unwired rather than invent a source for each: `bend.capacity`'s "Show larger buildings nearby" (no query or preview field names buildings with room — file f item 463's `alternatives` are a placement's plots — so the row offers **Show me why**, whose why card shows the building's capacity) and `success.saved`'s "Show" (a page cannot reveal a saved file on the user's device); and, beside them, to give `refuse.stale` **Show me why** and put `refuse.undo.dossier`'s **Show me why** last, as the rule made data requires, and to read `bend.place.noSite`'s other sites as `PreviewResult.alternatives`, as file f item 582 bends them, not as `moveTo` actions |
 | J-V9.124 | chose to name tool modes by a rule — each mode's name in its row in lower camel case, T9 `shape`'s contextual modes by what is selected — with the ids the buttons open written out (T6 `place`'s `access`, T9's `tiers` and `massing`, T11 `name`'s `rename`), over a separate id table, because `toolkit.json`'s rows already carry the names; and to state the why page's id forms, `messages#<key>` for a row and `staged/<layerId>` for a staged layer (generated by `@plat/docs` from the base's staged table), because V10 §3.5 step 3's target rule and `refuse.staged`'s `page` need an address both cards open and T-V9-32 can walk |
-| J-V9.125 | chose to scope the roster reader and T6 `place`'s stamp palette to the classes the document's rung admits — the town-and-city, sky and generic rows at a base rung; the `v.` rows, the self-playing town-and-city rows and the generic rows at a village rung, a row with a `villageForm` answering through its `v.` row — with ties by `commonness` inside that set and a `v.` row first at a village rung, over one match across both namespaces with a tie on `commonness`, because volume 11 makes a label unique only within its namespace (45 words shared by script), the two `commonness` cells mean different shares (TOWN over about 180 rows, VILLAGE over 25), and a village class declared on a town map is a wrong declaration the user never asked for. |
+| J-V9.125 | chose to scope the roster reader and T6 `place`'s stamp palette to the classes the document's rung admits — the town-and-city, sky and generic rows at a base rung; the `v.` rows, the self-playing town-and-city rows and the generic rows at a village rung, a row with a `villageForm` answering through its `v.` row — with ties by `commonness` inside that set and a `v.` row first at a village rung, over one match across both namespaces with a tie on `commonness`, because volume 11 makes a label unique only within its namespace (45 words shared by script), the two `commonness` cells mean different shares (TOWN over about 180 rows, VILLAGE over 26), and a village class declared on a town map is a wrong declaration the user never asked for. |
 | J-V9.126 | chose an English-only argument form `{a slot}` for the indefinite article, its rule written once in V09 §2.9, with each locale writing its own grammar in its `text`, over an article in every template or a per-locale article table, because the article depends on the slot's first sound and only English's rule is ours to state; V08's templates carry no article |
 | J-V9.127 | chose to drop the untouched empty-state town when a creation proposal replaces it — no local record, no Recent entry — over writing it to Recent as a recipe-only record, because it holds no declaration of the user's (V09 §3.2) and one rule for every way the empty state is replaced (Enter, Surprise me, a proxy, T1 `intend`, the clerk) is simpler than two; V10 §4.2 (3) reads the same (a cross-part note) |
 | J-V9.128 | chose to put **Colour vision** in the view bar's Map group and in Settings' Accessibility section, the view key per viewer and a machine default `AppPrefs.cvdDefault` for towns that hold none, over a per-town setting only or a machine setting only, because a person's colour vision belongs to the person across towns while a shared town's viewers differ, and item 112 (a) asks for a view setting |
@@ -65160,7 +65221,7 @@ type Nuisance = 'smell'|'smoke'|'noise'|'fire'|'water'|'traffic'|'crowds'|'disor
   // water = fouls water (item 103 (a)'s "water pollution"); traffic = heavy traffic. Holiness is not a nuisance: holy places push the profane
   // through the alignment axis (`align:sacred+`, V11 §3.3.1), and the sacred are sensitive to disorder and noise
 type Lvl = 0|1|2|3
-type Need = 'runningWater'|'riverBank'|'shore'|'road'|'through'|'gate'|'harbour'|'market'|'space'|'security'|'secrecy'|'highGround'|'dryGround'|'woodEdge'|'fields'|'deposit'
+type Need = 'runningWater'|'riverBank'|'shore'|'road'|'through'|'gate'|'harbour'|'market'|'space'|'security'|'secrecy'|'highGround'|'dryGround'|'woodEdge'|'fields'|'deposit'|'openWind'|'workStock'
 type Clientele = 'dailyLocal'|'townWide'|'travellers'|'elite'|'clandestine'|'institution'|'residential'   // V06 §3.9.9's six plus residential (households, never a use's catchment)
 interface NeedSpec { need: Need; strength: 'hard'|'soft'; weight?: number /* soft: overrides the family row's default */ }
 interface CoverageSpec { unit: 'district'|'walk'|'households'|'settlement'|'parish';
@@ -65237,7 +65298,7 @@ model input, so the document hashes identically with Find on or off (item 120 (a
 * **A shared word names a set.** A whole word that two or more class rows of one namespace carry in their `label` or
   `synonyms` reaches each of them: Find offers every such row and one "all ⟨word⟩" chip (item 120 (c)), while the roster
   reader settles the same word by `commonness` (V09 §4.16 (3)). An author therefore writes a trade word a user types for
-  a family of kinds on each of its members — `mill` on the two mills (and the saw mill's and the fulling mill's words carry
+  a family of kinds on each of its members — `mill` on the three mills (and the saw mill's and the fulling mill's words carry
   it), `smith` on the smithy, the armourer's, the goldsmith's and the metalworkers' rows (the farrier's word pairs carry
   it; V11 §3.5.15).
 * **The groups.** `type FindGroup = 'crafts'|'trade'|'faith'|'rule'|'defence'|'learning'|'health'|'lodging'|'other'` —
@@ -65408,7 +65469,7 @@ interface InstitutionRow { id: string; classes: string[] /* the classes that hou
 interface GoodWordRow {   // table 'dossier.goodWords' (registry row 65), V11's own shape; its reader is V11 §3.13.5's matching rule, applied by V08's adapter
   words: string[] /* case-folded whole tokens or adjacent token pairs */; good: string /* a roster.resources id (V11 §3.7.1) */ }
 interface ArchetypeVillageCell {   // the optional `village` cell of a dossier.archetypes row (V08's shape carries it); read at village rungs BEFORE villageForm (V11 §3.13.2; V07 §2.4, J-V7.78)
-  class?: string /* a v.<id> class */; elseClass?: string /* the v.<id> class taken when class's hard need finds no site (the mill's and the inn's alternation) */;
+  class?: string /* a v.<id> class, or the three village mills joined by '+' (V11 §3.5.4's mills rule) */; elseClass?: string /* the v.<id> class taken when class's hard need finds no site (the inn's alternation) */;
   pin?: string /* '@pin:<kind>': a pin, no building */; delta?: string /* the reading V07 §2.4 names, in V11 §3.5.2's notation where it has one */;
   composition?: string /* a composition key replacing the class's (V02 §3.10.4) */; ruin?: true /* the ruin decoration and the ruin system's source (V07 §3.16) */ }
 interface ProfessionRow { id: string; family: string; workplaces: string[] /* class ids */; perWorkplace: { band: string; count: [number, number] }[] }   // table 'sim.professions' — @plat/sim's (M4b)
@@ -66015,6 +66076,8 @@ clerk shows (V10) for a row of the family.
 | need | dryGround | `dry` | — | 0.6 | "wants dry ground" |
 | need | woodEdge | `near` → `landuse:wildwood`, `landuse:coppice`, `landuse:reserve` (the nearest of the three), within 100, beyond 400 | — | 0.6 | "works at the wood's edge" |
 | need | fields | `near` → `landuse:arable` or `pasture`, within 100, beyond 500 | — | 0.6 | "works beside its fields" |
+| need | openWind | `openWind`, beyond 300, max 10 (the rule below) | — | 0.6 | "needs the open wind" |
+| need | workStock | `near` → `landuse:workstock`, within 100, beyond 500 | — | 0.6 | "works where the plough teams are kept" |
 | need | deposit | `near` → `deposit:<family>` (S12a's site), within 50, beyond 300 | — | 1.0 | "works its deposit" |
 | clientele | dailyLocal | `near` → `#housing`, within 0, beyond 150; `frontage` any street | — | 0.3 | "close to the homes it serves" |
 | clientele | townWide | `nearMarket` within 150, beyond 600; `frontage` `primary`, `secondary` | — | 0.4 | "on a street that feeds the market" |
@@ -66030,6 +66093,17 @@ clerk shows (V10) for a row of the family.
 | coverage | * | `coverage` (file f item 433): satisfaction `clamp(2 − n ÷ target, 0, 1)` over the plot's unit (V11 §2.3's units at a plot: district, walk disc, households disc, parish cell, settlement) | unit's | 0.6 | "this part of town lacked one" |
 | supply | * | the supply edge's pull (`sup/…`), with the goods table's `comfortM` plateau; the reverse pull `sup/…/rev` at `reverseShare` 0.5 (item 105 (b)) | goods | edge weight × 1.0 | "close to its supplier of …" / "close to the buyers of its …" |
 
+**The `openWind` need** (item 993; J-V11.121) is a plot's openness to the wind, not its `exposure` (item 30). It holds
+on a plot of `terrainClass` `high`; on any other plot it holds when nothing taller stands upwind within `beyondM` (300
+m): in the sector ± 45° about the windward bearing no ground rises more than `max` (10 m) above the plot's own, and no
+wood face and no other built block lies — both count as taller, since heights are not drawn when a plot is chosen. A
+reader that runs before a wood or a block is laid — S2's form test, F-V-MILL at VS1, S12a's seeds (§4.9) — reads the
+need without it, by the ground alone where neither is; an outside windmill is tested once, where S12a seeds it, and a
+wood the hinterland unit lays afterwards does not unseat it. The bearing is read through `windOf(doc)` (§2.3), so a
+placed frame takes its charter's wind; `ContextVector.upwind`, the plot's place along the wind, says nothing of what
+stands before it and is not read. With no wind (`strength` 0) the sector is the full circle. A soft row scores 1 where
+it holds, else 0.
+
 **3.3.2 Level arithmetic.** A derived nuisance row between a sensitive class at level `s` and an emitter level `L` has
 weight `w_family × (s / 3) × (L / 3)` and radius `radiusM[L − 1]`; so a house (smell 2) feels a tannery (smell 3) at
 `0.6 × 2/3 × 1 = 0.4` out to 300 m and a chandler (smell 2) at `0.6 × 2/3 × 2/3 ≈ 0.27` out to 150 m. The reciprocal row
@@ -66044,7 +66118,8 @@ unless it reads the context vector):
 * rasters: `emit:<n>:<L>` (members whose class emits `n` at level L or more — ONE multi-level raster per nuisance, the
   nearest distance at each level ≥ L computed in one pass, three channels), `sens:<n>` (sensitivity ≥ 2), `align:law+`,
   `align:law-`, `align:sacred+`, `align:status+`, `align:status-`, `#<tag>` (members whose class carries the tag),
-  `landuse:<kind>` (§2.7's `LandUse.kind`), `deposit:<family>`, `bridge`, `quay`, `open:square` (S7b's and S3's market
+  `landuse:<kind>` (§2.7's `LandUse.kind`), `landuse:workstock` (the faces whose `workStock` holds, V07 §3.9 (2)),
+  `deposit:<family>`, `bridge`, `quay`, `open:square` (S7b's and S3's market
   and square faces), `open:green` (S12b's greens) and `raised:terminal` (the terminal point of a generated or declared
   aqueduct, item 110 (b); read only by the one criteria row V11 §3.24.7 (1) writes — a town with no aqueduct builds no
   such raster);
@@ -66304,11 +66379,28 @@ reference has them, marked *ext* otherwise — and every class also receives its
 | `brewery` | `food-works` | brewhouse and taphouse | works-noxious | disp · 1.5 | 1/2 500 @2k | E smoke 2; N+ runningWater | heavy · mkt · split works-noxious+tavern-row (the brewhouse and the taphouse) | guild · crafts | supply `malt` 1 000 m street hard, `nearWater` soft; underground `allowed` (its cellar workshop, file f item 553) |
 | `maltings` | `food-works` | malt house and kiln | works-noxious | disp · 1 | ×0.4 brewery | E smoke 2, fire 2, water 0 | heavy · src | — · agriculture | supply `grain` 3 000 m road |
 | `granary` | `warehouse` | town grain store | warehouse | disp · 3 | 1/5 000, ≥1 | S+ fire 3, water 2; N+ dryGround (hard) | wholesale · bal | council · agriculture | `nearMarket` 300 soft *ext* |
-| `watermill` | `food` | corn mill on a leat | mill | disp · 2 | 1/1 500, req water | E= noise 2, traffic 2; N runningWater (hard) | heavy · src | lordship · agriculture | `nearWater` hard with a fall (its outside row §4.9) |
-| `windmill` | `food` | post mill | mill | disp · 1.5 | 1/1 500 where no watermill site, req farmland | E= noise 1, traffic 1; N highGround (hard) | heavy · src | lordship · agriculture | — (the hard `highGround` need: terrainClass `high`, V07's reading of an exposed site) |
+| `watermill` | `food` | corn mill on a leat | mill | disp · 2 | 1/1 500 (the mills' count, below), req water | E= noise 2, traffic 2; N runningWater (hard) | heavy · src | lordship · agriculture | `nearWater` hard with a fall (its outside row §4.9) |
+| `windmill` | `food` | post mill | mill | disp · 1.5 | the mills' count, req farmland | E= noise 1, traffic 1; N openWind (hard) | heavy · src | lordship · agriculture | — (the hard `openWind` need, V11 §3.3.1) |
+| `horsemill` | `food` | animal-worked mill, a hand mill on a small holding | mill | disp · 1 | the mills' count, req farmland | E= noise 1, smell 1, traffic 1; N workStock (hard) | heavy · src | lordship · agriculture | — (`outside` yes, its site §4.9's; the hard `workStock` need, V11 §3.3.1) |
 | `fishmonger` | `food-works` | fish stall and store | shopfront | disp · 0.5 | 1/2 000, req fish | clientele dailyLocal | everyday · mkt | — · fishing | supply `fish` 800 m street, `salt` 3 000 m road |
 | `vintner` | `trade` | wine merchant and cellar | shopfront | disp · 0.8 | 1/4 000 @3k | band prosperous | specialist · mkt | company · trade | underground `allowed` (its cellar, file f item 553) |
 | `grocer` | `trade` | spices, dried goods, general dealer | shopfront | disp · 0.5 | 1/800 | — | everyday · mkt; V walk : 500 m | — · trade | — |
+
+**The mills rule** (items 992 and 993; J-V11.122). A grain mill works by water, wind or muscle, and the place decides
+which. `watermill`, `windmill` and `horsemill` share one count — 1/1 500, or the host record's where it gives one —
+which the compiler writes on the `watermill` row alone, the other two taking `[0, 1]`; the three rows' `req` gates a
+form, never the count. Each member takes a form the place affords, read at S2 by V07 §2.4's `site` tests before any
+block or field is laid, over the frame's land at a base rung and within `presence.siteReachM` at a village rung: water
+where `millSeat` holds, wind where `openWind` does, muscle where `workStock` does. Where several are open the member's
+own draw (`roster/watermill/<ordinal>`) picks one with equal chance: there is no ladder among them, and a settlement may
+hold more than one form. The host's `river_mills` deposit stays the water mill's (V08 §2.6; V07 §3.11 DR19): with it the
+first member is a water mill wherever a mill seat exists. A mill the need propagation adds (§4.2 S2) takes its form the
+same way, and `commonness` gives each row a third of the count. A `class` cell that joins the three by `+` (V11 §3.11 –
+§3.13) stands for one of them per member by this rule. Where no form is open no mill is built and the flour is imported,
+reported; a host's mill record is then a `horsemill` at its closest option (§4.7 S10b), reported. At a village rung with
+no mill record the presence entries give the mills (V07 §2.4); a mill record gives the count there too, the entries
+adding none. This rule chooses the form for a record and for F-V-MILL. The fulling mill and the sawmill are not grain
+mills and keep their own rows.
 
 **3.5.5 Crafts — metal, leather, textile, wood, other:**
 
@@ -66543,7 +66635,7 @@ secret access's ground landing is fronted by item 63's `front` mode through a co
 the same rules — V11 §3.2.1 step 6 runs T-V11-3, -4, -5, -7 and -25 over them), keyed
 `v.<id>` (V11 §2.9); where a village class and a town class share a function the town class's `villageForm` names it
 (V11 §3.22). The compiler adds
-one `generic-<family>` class per non-alias profile family (V11 §3.13.3). Count: 181 authored town and city classes above (167 table rows, item 110's `fort` and `lighthouse` among them, the two further cluster structures and the twelve
+one `generic-<family>` class per non-alias profile family (V11 §3.13.3). Count: 182 authored town and city classes above (168 table rows, item 110's `fort` and `lighthouse` among them, the two further cluster structures and the twelve
 clandestine classes) + 45 generic classes (one per non-alias profile family) + V05's 2 + V07's village classes. Every
 class row names its family (the `family` column).
 
@@ -66551,7 +66643,7 @@ class row names its family (the `family` column).
 `label` and `synonyms` cells (V11 §2.3) of every authored town-and-city row and of V05's two sky rows, one row each
 (`own`, `calibratable: false`; general English; a synonym list is case-folded when compiled, "—" is `[]`). `icon` and
 `commonness` are compiled (V11 §3.5.1); the `v.` rows' words are V07 §2.4's and the generic rows' the compiler's (V11 §3.13.3). A row added afterwards — by a new version or a pack's `rosterPatch` (§10.4) — carries its own `label`, which T-V11-4
-requires. Two synonyms are shared, each settled by `commonness` for the roster reader: `mill` (the two mills) and `smith` (the
+requires. Two synonyms are shared, each settled by `commonness` for the roster reader: `mill` (the three mills) and `smith` (the
 smithy and the armourer's, goldsmith's and metalworkers' rows; Find's "all smiths", V11 §2.3's lexicon).
 
 | § | class | `label` | `synonyms` |
@@ -66578,6 +66670,7 @@ smithy and the armourer's, goldsmith's and metalworkers' rows; Find's "all smith
 | 3.5.4 | `granary` | granary | grain store, corn store |
 | 3.5.4 | `watermill` | watermill | water mill, mill, corn mill |
 | 3.5.4 | `windmill` | windmill | wind mill, mill, post mill |
+| 3.5.4 | `horsemill` | horse mill | horsemill, mill, hand mill, ox mill |
 | 3.5.4 | `fishmonger` | fishmonger's shop | fishmonger, fish shop, fish stall |
 | 3.5.4 | `vintner` | wine merchant | vintner, wine shop, wine cellar |
 | 3.5.4 | `grocer` | grocer's shop | grocer, grocery, spicer, general store |
@@ -66828,6 +66921,12 @@ hall* (main, share ≥ 0.6), kitchen 1, stable 1–2, store 1–3, chapel 0–1,
 around a court (court 0.4 of the open ground); the poor and modest rows are the `dwelling-compound` family's. The "giant
 manor to small hovel" range is then 16 m² to 650 m² of footprint (J-V11.39).
 
+**The `horsemill` override** (class `horsemill`, and `v.horsemill` with it; the `mill` family's other cells stand): mill
+house* 1, store 0–1 and one horse walk (yard part) — the circle, 8 m across, that the animals tread to turn the stone,
+laid beside the mill house on the side of the yard or the field — with neither wheel nor sails. Where the holding it
+serves — that of the nearest face with work stock (V07 §3.9 (2)) — has under 10 ha of arable it is a hand mill: no horse
+walk, the stone in the mill room turned by hand (`own`; J-V11.122).
+
 Every family's `underSize` is `compact` except `church`, `cathedral`, `cloister`, `castle`, `market-hall`, `fort` and
 `arena` (`refuse`: a claim that cannot be joined is reported, never squeezed); `programme` is the class id (V03's
 programme rows keyed by class and band); `heights` is the family key (V11 §3.6.4), except `fort`, which reads `tower`, and
@@ -66988,7 +67087,8 @@ reverse-pull target; no `yarn` good: spinning is household work and the weaver t
 pasture: livestock, wool, milk; meadow: fodder, herbs; garden: herbs;
 coppice: firewood, bark; wildwood: pelts, bark; marsh: reed;
 vineyard: wine; saltpan: salt): farmstead grain 0.6, livestock 0.2, wool 0.1,
-milk 0.1; lumber camp logs 0.9, bark 0.1; hunting lodge pelts 0.5, meat 0.5; bowyer arms; watermill and windmill flour;
+milk 0.1; lumber camp logs 0.9, bark 0.1; hunting lodge pelts 0.5, meat 0.5; bowyer arms; watermill,
+windmill and horsemill flour;
 maltings malt; brewery beer; bakery bread; butcher meat 0.7, hides 0.2, tallow 0.1 (the slaughterhouse's three outputs,
 item 105 (c)); shambles meat 0.6, hides 0.3, tallow 0.1; tannery leather; currier leather; chandler candles; sawmill and timber yard timber 0.5, planks 0.5; charcoal burner charcoal; coppice land (the hinterland's rows)
 firewood; quarry stone; lime kiln lime; claypit clay; brickworks bricks; potter pottery; glassworks glass; mine ore (and
@@ -66997,8 +67097,8 @@ landing fish; salt works salt; weaver cloth; fuller cloth; dyer cloth; ropewalk 
 herbs; scriptorium parchment, books; printing house books; mint coin; warehouse and merchant house import (as
 re-sellers); vineyard house wine; sheepfold wool; apiary candles 0.5 (wax), herbs 0.5. The supply edges are the class
 rows' (V11 §3.5; `perConsumers` 8 unless the class row states it; the reading rules of V11 §3.5.2: soft 0.6, `substitutes:
-['import']`), plus these edges the class tables leave to this list: `watermill` and `windmill` + `grain` 3 000
-m road; `shambles` + `livestock` 3 000 m road; `lime_kiln` + `stone` 2 000 m road; `potter` and `brickworks` + `clay`
+['import']`), plus these edges the class tables leave to this list: `watermill`, `windmill` and `horsemill` + `grain`
+3 000 m road; `shambles` + `livestock` 3 000 m road; `lime_kiln` + `stone` 2 000 m road; `potter` and `brickworks` + `clay`
 2 500 m road; `armourer` and `cutler` + `iron` 3 000 m road; `armoury` + `arms` 3 000 m street; `goldsmith` and `mint` +
 `silver` 3 000 m road; `vintner` + `wine` 4 000 m road; `shipyard` + `rope` 2 000 m street (the class rows carry the
 rest: tavern, alehouse and inn + beer; cookshop + meat and bread; butcher and fishmonger + salt; smithy + charcoal; mason
@@ -67065,7 +67165,7 @@ terms and stand, as declared rows stand under V11 §3.24.0's switches; the pins 
 
 | id | a | b | kind | distance m | weight | sym. | reason |
 |---|---|---|---|---|---|---|---|
-| `bakery-mill` | bakery | watermill, windmill, granary | near | within 300, beyond 1 200 | 0.4 | no | bakers stand near their flour |
+| `bakery-mill` | bakery | watermill, windmill, horsemill, granary | near | within 300, beyond 1 200 | 0.4 | no | bakers stand near their flour |
 | `tannery-shambles` | tannery | shambles, butcher | near | within 300, beyond 1 000 | 0.4 | no | hides come from the slaughter yard |
 | `tannery-homes` | tannery | `#housing` | downwind (relative, file f item 437) | beyond 150 | 0.6 | no | the smell is carried away from homes |
 | `dyer-tanner` | dyer | tannery | upstream (relative, file f item 437) | beyond 100 | 0.7 | yes (mirrored: tannery downstream of dyer) | dyers need clean water, tanners foul it |
@@ -67273,8 +67373,8 @@ ladder step, and the ladder step of a kind is V11 §3.12's row (single source). 
 | `luxury_goods_quarter` (Crafts) | C | `goldsmith` |
 | `maltster` (Crafts) | H | `maltings` |
 | `midwife` (Crafts) | V | `healer` |
-| `mill` (Crafts) | V | `watermill` |
-| `mills_2_5` (Crafts) | W | `watermill` |
+| `mill` (Crafts) | V | `watermill+windmill+horsemill` |
+| `mills_2_5` (Crafts) | W | `watermill+windmill+horsemill` |
 | `mine` (Crafts) | V | `mine` |
 | `mine_open_cast` (Crafts) | H | `mine` |
 | `mint` (Crafts) | W | `mint` |
@@ -67341,7 +67441,7 @@ ladder step, and the ladder step of a kind is V11 §3.12's row (single source). 
 | `town_walls` (Defense) | W | `@wall` |
 | `town_watch` (Defense) | W | `guard_post` |
 | `veteran_s_lodge` (Defense) | V | `mercenary_hall` |
-| `access_to_external_mill` (Economy) | T,H | `@absent:watermill+windmill` |
+| `access_to_external_mill` (Economy) | T,H | `@absent:watermill+windmill+horsemill` |
 | `ale_house` (Economy) | V | `alehouse` |
 | `alehouse` (Economy) | H | `alehouse` |
 | `annual_fair` (Economy) | W | `fair_ground` |
@@ -67551,7 +67651,7 @@ table fix reviewed with V08.
 | `bakers_5_15` | COUNT | — | bakery | (5–15) | — | inferred |
 | `butchers_3_8` | COUNT | — | butcher | (3–8) | — | inferred |
 | `tanners` | COUNT | tannery, tanner_established | tannery | 2–5 | — | inferred |
-| `mills_2_5` | COUNT | mill | watermill | (2–5) | — | inferred |
+| `mills_2_5` | COUNT | mill | watermill+windmill+horsemill | (2–5) | — | inferred |
 | `taverns_5_20` | COUNT | ale_house, alehouse | tavern | (5–20) | — | inferred |
 | `inn_multiple` | COUNT | travelers_inn, wayside_inn | inn | 2–6 | — | inferred |
 | `parish_church` | REPLACEMENT | wayside_shrine | church | the shrine's pin kept as the churchyard cross (at a village rung V07 §3.10's pin-record rule lays the cross — at generation, when either record arrives, or when the shrine is promoted, V07 §3.12 *Records at a village epoch* — and the shrine record's key binds it as V08 §3.5.1 (c)–(d) state: where two keys meet it binds the cross, while a promotion by receipt re-points the one key to the church placed new and lays the cross for the record unbound, J-V8.114; at a base rung the shrine record's key aliases the church, V08 §3.5.1 (c)) | — | ladder |
@@ -67706,7 +67806,7 @@ where the town class has no village form or another one (T-V7-21 reads it):
 | archetype | class | family | notes | village (V07 §2.4) |
 |---|---|---|---|---|
 | `agrarian-farmstead` | `farmstead` | farming | outside plot where the settlement has a hinterland unit; else the edge | class `v.farmstead` |
-| `agrarian-mill` | `watermill` (`windmill` without a watermill site) | food | running water hard for the watermill | class `v.watermill`, elseClass `v.windmill` |
+| `agrarian-mill` | `watermill+windmill+horsemill` | food | each form's own hard need: running water, open wind, work stock | class `v.watermill+v.windmill+v.horsemill` |
 | `civic-archive` | `archive` | civic-authority | centre, main street | class `v.reeve_house` |
 | `civic-hall` | `town_hall` | civic-authority | centre, main street | class `v.reeve_house` |
 | `domestic-house` | `house` | housing | residential | class `v.cottage` |
@@ -68323,7 +68423,7 @@ eager records):
 | `naming.villageEnd` | a village's ends (V07 §3.10 VS8) | the end's kind (`green`, `church`, `manor`, `mill`, `crossing`, `entry`, `wharf`, `nucleus`, `claim`, declared), its anchor's name, its bearing from the heart | by kind: `#anchor.short#` + `#end.word#` (a church end, a mill end); the town's end at an entry `#dest#` + `#end.word#`; a green side `#green.word#` + side; a nucleus `#place.root#` + `#wick.word#`; a claimed end its claim's name (item 82) |
 | `naming.field` | great fields, meadows, commons and woods (V07 §3.9, V07 §3.10) | the field kind (great field, meadow, common, wood, coppice), its bearing from the heart, its use | `#bearing#` + `#field.word#` (the north field); `#use.word#` + `#field.word#`; a common or wood `#place.root#` + its kind word |
 | `naming.place` | squares, greens, courts, yards (V01's `HoodPlace`) | kind, square type, centrepiece pin, adjacent landmark, dominant trade, identity, surname source | `#centrepiece#` + square word; `#landmark.name#` + close; `#person.surname#`'s court |
-| `naming.landmark` | churches, inns, halls, mills, bridges, gates | class, band, era, culture, the district's identity | church: `#dedication#`; inn and tavern: the sign `#sign.object#` or `#sign.colour# #sign.object#`; hall: `#guild.trade#` hall; mill: `#water.name#` or `#person.surname#` mill; bridge and gate: `#bearing#`, `#dest#` |
+| `naming.landmark` | churches, inns, halls, mills, bridges, gates | class, band, era, culture, the district's identity | church: `#dedication#`; inn and tavern: the sign `#sign.object#` or `#sign.colour# #sign.object#`; hall: `#guild.trade#` hall; mill: `#water.name#` (a watermill's) or `#person.surname#` mill; bridge and gate: `#bearing#`, `#dest#` |
 | `naming.landmark` (item 110's forms) | forts, lighthouses, moles | class, the harbour's name, the settlement's root | fort: `#bearing#`, `#place.root#` or the harbour's name + `#fort.word#`; lighthouse: `#place.root#` + `#light.word#`; a mole (its way's name): `#place.root#` + `#mole.word#` |
 | `naming.water` | rivers, streams, ponds, the harbour | size, flow, source terrain, the settlement's name | `#water.root#` (a river word), `#place.root#` brook, a mill pond by its mill |
 | `naming.island` | floating islands (V05 §3.14) | reason, the institution's kind, the echoed river's name, the ground district below, altitude class, culture | `#island.head#` from the institution or the district below + `#island.generic#`; the fallen form for a landfall |
@@ -68442,7 +68542,8 @@ Town classes played by a village class at village rungs (every target a `v.<id>`
 `row_house`, `cottage` → `v.cottage`; `town_house` → `v.yeoman_house`; `manor`, `tower_house` → `v.manor_house`; `hovel` →
 `v.hovel`; `church` → `v.parish_church`; `chapel` → `v.chapel`; `smithy`, `farrier` → `v.smithy`; `inn`, `coaching_inn` →
 `v.inn`; `tavern`, `alehouse` → `v.alehouse`; `bakery` → `v.bakehouse`; `watermill` → `v.watermill`; `windmill` →
-`v.windmill`; `farmstead` → `v.farmstead`; `tannery` → `v.tannery`; `potter` → `v.potter`; `timber_yard`, `lumber_camp`,
+`v.windmill`; `horsemill` → `v.horsemill`;
+`farmstead` → `v.farmstead`; `tannery` → `v.tannery`; `potter` → `v.potter`; `timber_yard`, `lumber_camp`,
 `sawmill` → `v.wood_yard`; `charcoal_burner` → `v.charcoal_pit`; `fish_landing`, `fishery` → `v.landing`; `watchtower` and
 `guard_post` → `v.watchtower` (a town watch's post at a village rung is V07 §2.4's watchtower row with a yard by the
 green); `town_hall` → `v.reeve_house`; `shop`, `grocer` → `v.shop`. `guildhall` has no village form and plays
@@ -69874,7 +69975,7 @@ writes a row):
 | T-V11-0 | the shipped sources compile: every invariant below holds on the rows as written in this volume, and T-V11-3, T-V11-4, T-V11-5, T-V11-7 and T-V11-25 hold on V07 §2.4's `v.` rows as on every class (V07's T-V7-56); the preset checks of V11 §3.2.1 step 4 hold under each registered preset whose file ships — `NG`'s among them from V01's M5: no `presets.NG` entry off `hood.constants`, and the named off forms at their off values under `NG` | 0 failures |
 | T-V11-1 | registry closure and readers: (a) every table any design document names has a registry entry — a scripted grep of the design and the volumes for table ids, `.json` names and the `tables/…` and `dossier/…` path forms (V04's `tables/dossier/sanitation` and `tables/dossier/subterranean` among them), the item-110 cells `terrace.slopeMin`, `terrace.stepMinCm`, `viaduct.minDropM`, `raisedWays.structure.stripMarginM` (§4.6 S8's strip), `raisedWays.structure.clearWidthM` and `.squareDeg` (§4.3's crossing rule) and the deck row, the application's and the clerk's tables `toolkit.json`, `messages/<locale>.json`, `clerk.ops` and `clerk.content`, V01's `way.surface` and `squares.quota`, the base settings cells `reroll.maxAdvance`, `crossing.searchBandM`, `index.gridCellM` and `view.zoomOutMarginStops`, the owner items' tables (`history`, `history.events`, `walls.condition`, `walls.patchMaterials`, `grandeur.ceiling`, `season.*`, `festival.*`, `perf.qualitySpend`, `crisis.looks`, `crisis.map`, `damage.elements`, `damage.materials`) and the prose keys of V11 §3.24.2's and V11 §3.24.1's name maps (the span rule's `raised.vaultShare`, `raised.vault.maxHeightCm`, `minHeadroomCm`, `maxFallCm`, `raised.vaultCap`, `raised.deckDepthCm`, `raised.supportFoundationCm`, file f item 244's slide bound and `retaining.stateSnapCm`, each resolving to a live calibratable column of row 80's `structure` or row 79's `settings`) — and every entry has its file; the catalogue count is read from `REGISTRY`; (b) readers complete: in the integration suite that loads every shipped package (the golden tooling's, §13.3), the loader hands each stage and each epoch phase a `TableView` tagged with the StageId of the stage function that reads (V11 §3.1's *Readers*), which records every table it reads; over the golden fixtures at every rung of both products, with three `'history'` epochs and one history replay, every recorded (stage, table) pair has the stage among that table's compiled `stageReaders` (the `S5` group expanded); a listed stage no run records is reported, never failed; and the source manifest's `stageIds` equals the stage registry's ids with every shipped package loaded | 0 missing; 0 unlisted stage readers |
 | T-V11-2 | totality: `dossier.kinds` covers the line's 280 catalogue kinds; `dossier.archetypes` the 17; every profile family named by V08's `tags` and `categories` rows exists; every band-keyed table has a row or interpolates for every band of `prosperity.bands`; every QUARTER kind names an identity row and every `definedBy` is a class id; every pair of `dossier.catalogue`'s `ladderPairs` is a `dossier.ladders` row or on the uncatalogued list; the burial kinds (`burial_ground`, `graveyard`, `parish_burial_grounds`, `burial_grounds_and_charnel_house`) form one ladder chain; `landuse` covers `LandUse.kind` (`garden` included); `history.events` covers V08's `historyEvents` keys and `none`; `grandeur.ceiling` the six rungs; `roster.government` every `GovernmentRow` kind; `season.leaf` every deciduous species of the climate rows' woods; `walls.patchMaterials` at least two rows admitted for every wall kind and culture; `festival.decorations` every rung and `SKY`; `festival.motifs` every culture of V11 §3.20.3 and the four seasons; `festival.staging`'s `fallback` the four festival kinds | 100 % |
-| T-V11-3 | identity: no key reused from the retired list; every `ref` column resolves; every `defaultRow` is a live key of its table; every class id referenced by any table (kinds, covers, pairs, identities, villageForm, government, specialisations, deckOk rows, landmark claimants, history-event `uses`) exists; every derived row's `to` lies in V11 §3.3.3's feature-class vocabulary; every V07 row is keyed `v.<id>` and every `villageForm`, `villageSeat` and archetype `village.class` / `elseClass` names a `v.` key and nothing else (V11 §2.9); every `split.works` and `split.shop` is a template-family key of V11 §3.6.1; a named row of the settings form (V11 §2.1) holds exactly the columns whose `row` names it, and a keyed row none of them; every key well-formed and unique within its table | 0 dangling |
+| T-V11-3 | identity: no key reused from the retired list; every `ref` column resolves; every `defaultRow` is a live key of its table; every class id referenced by any table (kinds, covers, pairs, identities, villageForm, government, specialisations, deckOk rows, landmark claimants, history-event `uses`) exists; every derived row's `to` lies in V11 §3.3.3's feature-class vocabulary; every V07 row is keyed `v.<id>` and every `villageForm`, `villageSeat` and archetype `village.class` / `elseClass` names a `v.` key — the mill archetype's the three village mills joined by `+` — and nothing else (V11 §2.9); every `split.works` and `split.shop` is a template-family key of V11 §3.6.1; a named row of the settings form (V11 §2.1) holds exactly the columns whose `row` names it, and a keyed row none of them; every key well-formed and unique within its table | 0 dangling |
 | T-V11-4 | coherence of a class row: every class row names its ONE family; the compiled `competition.mode` is `neutral` for a `singular` class and `cluster` for a `district-defining` one; a `district-defining` class has an identity row that names it; a hard family-derived row only for a `NeedSpec` marked hard; weights in `powers` and `sectors` sum to 1 ± 0.001; a coverage row's `per` and `target` inside their ranges (both > 0); the display cells: every class row — the `v.` rows and the generic rows included — has a non-empty `label`, unique within its namespace (V11 §2.3), no synonym equal to a label of its namespace or to its own, a `commonness` in [0, 1] — on a town-and-city or `v.` row compiled, never stated in its source, and equal to V11 §3.5.1's rule recomputed (V07's T-V7-56 recomputes the `v.` rows'), 0 on a generic row — and an `icon`, where compiled, that is a V09 §5.1 sprite id; every profile family, good, district kind, patch material, crisis look and shipped style sheet row has a non-empty `label`, the crisis looks' labels unique, the non-alias families' labels unique and, from the change that ships the glyphs, each with its `fam.<key>` icon; every non-alias profile family row one `findGroup`, each of `FindGroup`'s nine held by at least one family (V11 §2.3's lexicon) | 0 violations |
 | T-V11-5 | no compiled profile both emits a nuisance at level 2 or more and is sensitive to it at level 2 or more (V11 §3.3.2) | 0 |
 | T-V11-6 | derived rows per class ≤ 48; shadowed derived rows listed | bound holds |
@@ -69907,9 +70008,9 @@ are the rows' bars; V12 §3.6b runs the share, sweep and paired forms):
 | T-V11-19 | walls: item 106 (h)'s barrier fixtures with these rows — river-loop neck only; cliff-backed coast zero wall edges on sheer arcs; 100 % of quays reachable; a sea-threat dossier's quay wall with sea gates; an island's rim closed with no wall; every exported `closure` feature from a row that closes with wall `none` and carries that row's `arcKind`; a village palisade by a fordable brook closes that water arc with no wall; an open-plain control arcs `open` everywhere (a full ring); a one-arc boundary one closure feature; with `barrier` closure and the stretch profile off, item 106 (h)'s barrier fixtures byte-identical to the base — the `item106.barrier` registration of them on V12 §3.7.8's engine (V12 §2.13), written by the C4a seat (T106-5) | holds; identical |
 | T-V11-20 | cost: S10b's time with the derived rows ≤ 1.1 × without, at CITY and at METROPOLIS (§12.4's rows, file f item 477) | holds |
 | T-V11-21 | parity: with the `MFCG`, `FTG` and `VG` presets (each from the milestone its file ships, V11 §8; `VG` on the village-read tables, V11 §3.2.1 step 4) every family, pair, coverage, web and wall-profile extension is 0 or off, or at its off form's value (V11 §3.7.4: `bulkyWater`, `perishableShort` 1), every item-109 chance 0, and every switch and cell of V11 §3.24.0 at its off form; with `presets.FM` every `roster.specialisations` chance, every `deck.offer` and every `deck.landmarks` chance 0; V11 §3.7.4's web off form is exactly the set they resolve for its cells, and with it applied the placement is byte-identical to the base's without item 105 (item 105 (k)'s no-op pin) — the `item105.web` registration of B-CITY's 200 seeds per rung on V12 §3.7.8's engine (V12 §2.13), written by the C2 seat; B-REF's parity rows (§13.5) hold unchanged | holds |
-| T-V11-22 | emulation: the classes' authored `ref:` rows reproduce their references' behaviour in the parity presets (noxious trades downstream and extramural, mills on water, inns at gates, warehouses at the harbour) at §13.5's rates | within §13.5's tolerances |
+| T-V11-22 | emulation: the classes' authored `ref:` rows reproduce their references' behaviour in the parity presets (noxious trades downstream and extramural, water mills on water, inns at gates, warehouses at the harbour) at §13.5's rates | within §13.5's tolerances |
 | T-V11-24 | ancient-culture distinctness (M6-U, V04's U3): V12's `paired` measures at each culture row's centre values against B-CITY's fabric, 100 seeds per row | every row differs on ≥ 2 of the 3 measures in ≥ 90 % of seeds (V11 §3.23.4's fallback on a miss) |
-| T-V11-27 | relative siting kinds (unit, synthetic rivers and a fixed wind): `upstream` / `downstream` / `downwind` / `upwind` with a `to` score 1 on the right side, fall with the course or bearing, and score 0.5 where no member lies on the plot's network; a member at distance 0 scores the row's full value | exact on the fixtures |
+| T-V11-27 | relative siting kinds (unit, synthetic rivers and a fixed wind): `upstream` / `downstream` / `downwind` / `upwind` with a `to` score 1 on the right side, fall with the course or bearing, and score 0.5 where no member lies on the plot's network; a member at distance 0 scores the row's full value; `openWind` holds on a `high` plot and on open level ground, fails with a wood face, a built block or ground 11 m higher in the windward sector within 300 m, and holds with the same obstacle leeward or beyond 300 m | exact on the fixtures |
 | T-V11-29 | good words: on the 155 frozen dossiers at least 95 % of label occurrences (`outputs`, mapping.md row 44's lists) match a good; every unmatched label listed in the manifest | ≥ 95 % |
 | T-V11-30 | item 102's guard: `w_sun` 0.02 against 0 under common random numbers on B-CITY — the term alone moves no plot across two bands | 0 plots (the fallback of V11 §3.3.5 on a miss) |
 | T-V11-31 | item 110's no-op pin: 200 B-CITY seeds per rung, TOWN to METROPOLIS, with the six switches of V11 §3.24.0's item-110 rows off (V03's `exposureAllStoreys` among them), byte-identical to the pre-110 goldens — the `item110.raised`, `.terrace`, `.deck` and `.stepped` registration of B-CITY's 200 seeds per rung on V12 §3.7.8's engine (V12 §2.13), written by the C3b seat; with `raisedWays` alone on at TOWN, still identical (no row below CITY) | identical |
@@ -70073,7 +70174,7 @@ item-110 records and V02's M3a tier and deck construction; C8 on V04's U-SYS and
 | J-V11.5 | chose to mark every family, pair, coverage and web row `extension` and keep the references' rules as the classes' authored `ref:` rows, so the parity presets reproduce the references exactly (item 23) |
 | J-V11.6 | chose nine nuisances on a 0–3 scale with a reciprocal share, over a continuous scale, because authors can reason about four levels and the clerk can say them |
 | J-V11.7 | chose 45 profile families (V08's tag keys plus the category families, `other` and `food-works`, J-V11.38) with classes stating only deltas, over a full profile per class, so one family edit moves every class it governs and the SettlementForge tags land on the same rows |
-| J-V11.8 | chose 181 authored town and city classes (V11 §3.5.14's count; more than §16's first estimate) because the 280 catalogue kinds need distinct buildings for distinct siting; the extra authoring is priced by file f items 532 and 568 |
+| J-V11.8 | chose 182 authored town and city classes (V11 §3.5.14's count; more than §16's first estimate) because the 280 catalogue kinds need distinct buildings for distinct siting; the extra authoring is priced by file f items 532 and 568 |
 | J-V11.9 | chose three default clandestine rows (thieves' den, fence, smugglers' store; `extension`) over dossier-only criminal classes, so the owner's thieves'-guild-versus-garrison tension shows in a one-click town |
 | J-V11.10 | chose the four-row band authoring (poor, modest, prosperous, rich) for template families, matching the base's four-row tables, with squalid reading poor and comfortable interpolating |
 | J-V11.11 | chose pseudo-classes (`@wall`, `@layer:*`, `@seat`, `@office`, `@landuse:*`, `@pin:*`, `@housing`, `@none`) in the kind map over forcing every catalogue kind into a building, because 30 kinds are walls, layers, offices or land uses, and a building for them would double count |
@@ -70159,7 +70260,7 @@ item-110 records and V02's M3a tier and deck construction; C8 on V04's U-SYS and
 | J-V11.91 | chose that the loader resolve every table under `VG` by §7.6's order — a village-read table's `VG` entry, else 0 or off for an `extension` cell, else the default — with a categorical `option` cell of a table no village stage reads resolving to its `MFCG` entry, over resolving only the village-read tables under `VG`, because a village runs epochs (V07 §3.12; V06 §3.2 at a village rung) whose phases read V06's tables, whose cells V06 states "0 in the parity presets" (`decline.turnoverVacancy`, the splits, the fire-ordinance row), and those cells otherwise entered a `VG` view at their defaults; and over widening the village-read test to the fifteen `EVO_*` ids, which would break `productStages.village`'s equality with V07's declaration (T-V11-9) and require `VG` entries V07's list does not hold, for a case no table has today (V06 declares no `presetsRequired` column); the `MFCG` entry is the value V07 §3.15's rule gives a village-read cell for which `VG` has no behaviour of its own, so the two resolutions agree; the `VG` entry rule is unchanged (V11 §3.2.1 step 4); it amends J-V11.77 and file f item 581's text (V11 §2.1, V11 §2.2, V11 §3.2.1 step 4, V11 §3.2.2, T-V11-9) |
 | J-V11.92 | chose to list S5b beside S4 on every registry row that names S4 as the raised-way generator — rows 49, 71, 80 and 81 by name, rows 3 and 50 through `S5` — under one standing rule in V11 §3.1's *Readers*, over adding S5b to row 80 alone, because S5b runs S4's router with the same span pricing (§4.4; file f item 290 (1), (3)), so every table that route solve reads S5b reads too, and an unlisted reader fails T-V11-1 (b) while an over-listed one — row 71's culture factor, which a viaduct's `F = 1` never multiplies, listed for S5b as it already is for S4 — is only reported; chose to read the registry's `S5` (rows 2, 3, 50, 81) as a group the compiler expands to S5a–S5d, over rewriting those rows to per-step ids now, because §4.1 registers the growth stage as four `StageDecl`s (each with its own op form), so a bare `S5` would stop step 6's reader check, the base's own text names the growth stage "S5", and over-listing a step is only reported — amended by J-V11.109 (an epoch stage's S5b reads under `S5b`, never `EVO_GROWTH`) |
 | J-V11.93 | chose to write the display words as one table of their own (V11 §3.5.15: class, `label`, `synonyms`) over adding two columns to each of V11 §3.5's nine class tables, and to give icons to the 45 profile families only — each class compiling its family's glyph, the goods, district kinds and style sheets shipping none — over a glyph per class (≈ 250 with the `v.` and generic rows), because the class tables are already ten columns wide and the words are reviewed, spell-checked and scanned together, the class key joining them as the single source; the palette groups stamps by family, V07 §2.4 already reads "the palette's glyph for the row's family", and V09 §2.3's `iconCell` is optional, so a label-only card is the pre-decided fallback wherever no glyph exists. Labels are unique per namespace (town-and-city, `v.`, generic), so a town row and its village form may share their words; a synonym may be shared (`mill`) and `commonness` settles it |
-| J-V11.94 | chose `commonness` = the row's roster share at TOWN, derived by the compiler at step 5a from the compiled count cells (V11 §3.5.1), over hand-set numbers or a per-capita-rate proxy, because it has the same meaning as V07's village rule (J-V7.133) and the reader compares rows of the document's rung only, a village rung's tie going to the `v.` row (V09 §4.16 (3)), and a derived cell moves with every table version that moves a count (a calibration included) where a stored number would drift; rounded to 0.001, finer than V07's 0.01, since a town roster holds V11 §3.5.14's 181 classes against the village's 25 |
+| J-V11.94 | chose `commonness` = the row's roster share at TOWN, derived by the compiler at step 5a from the compiled count cells (V11 §3.5.1), over hand-set numbers or a per-capita-rate proxy, because it has the same meaning as V07's village rule (J-V7.133) and the reader compares rows of the document's rung only, a village rung's tie going to the `v.` row (V09 §4.16 (3)), and a derived cell moves with every table version that moves a count (a calibration included) where a stored number would drift; rounded to 0.001, finer than V07's 0.01, since a town roster holds V11 §3.5.14's 182 classes against the village's 26 |
 | J-V11.95 | chose that a `generic-<family>` class's `label` is its profile family's `label` cell (V11 §3.4), over the family's `trade.noun` corpus entry, because the corpus is authored at C5 (M2b and M3b) while the generic rows compile from the first compile that holds their family, a label must exist from then (T-V11-4), and `trade.noun` is a naming word list held to naming's bars and never calibrated nor read as a display cell; the corpus's authoring rule now reads the labels (V11 §3.20.5), so the two agree in words. The compiler writes the label, `synonyms` [] and `commonness` 0 |
 | J-V11.96 | chose to hold the span rule's constants (file f item 244) as `raisedWays.structure.span` and item 244's slide bound as `structure.slideMaxFactor`, and item 245's snap as the `retaining` table's named `settings` row, over a registry row of their own (`raised.span`), because the structure row already holds the heights the span rule reads beside them (clearance, pier heights and spacing), so one row set is one invalidation slice and one editor page; V11 keeping the name map — amended by J-V11.97 (the values are stated once in V11 §3.24.2). Chose also to define the settings form in V11 §2.1 (`ColumnSpec.row`), which V01's `hood.constants` and this finding cite and V11 §2.1 had not stated, and to list U-CITY, U-ACCESS and U-LINK among row 80's readers for `foundationObstacles` (over-listing is only reported by T-V11-1 (b), under-listing fails) |
 | J-V11.97 | chose to state the span rule's constants' values once in V11 §3.24.2 (`span.vaultShare` 0.6 / 0.7 / 0.15, `maxHeightCm` 900, `minHeadroomCm` 250, `maxFallCm` 150, `vaultCap` 10 / 40 / 120 / 240, `deckDepthCm` 150, `supportFoundationCm` 400, `slideMaxFactor` 1.5), over leaving them in V04's request and file f item 244, because a content-table value's one home is this volume (the canon's rule S2), the base names the cells without values (§2.7) and V04 §10 is a pointer table |
@@ -70186,6 +70287,8 @@ item-110 records and V02's M3a tier and deck construction; C8 on V04's U-SYS and
 | J-V11.118 | chose item 122's tables as twelve look rows keyed by look kind — the camp looks' scale by rung in m² of camped ground, each a headcount × 45 m² (a war band of 20–60 at a THORP to a siege army of 5 000–30 000 at the METROPOLIS cap), the other looks' as a share of their place's units —, one `settings` row holding item 122 (h)'s rates, display labels on the look rows, and a closed mapping of SettlementForge's own stressor, archetype and event words, over looks per condition instance or a per-rung table of looks, because item 122 (b) and (c) give one look per stressor type and archetype scaled by severity and tier, §10.2's shared shape fixes the rows' columns, V09's Show crises and Find name looks by their words, and a closed mapping lets nothing fall through (T122-4); `regional_migration_pressure` draws the refugee camp because item 122 (b) names it under mass immigration, the other `regional_*` pressures `none`; `war_pressure` the siege and `wartime` none; a calamity the `disaster` look through the condition linked to it (V08 §3.16 (7) (b), (d)), its pattern by its type; each look's marks are §8.2's, never a cell here (V11 §3.25.9) |
 | J-V11.119 | chose item 123's thresholds as one range of the decay level per plan element kind — inside the shares of the existence states whose look item 123 (c) gives it, the upper floor's across `decayed` and `ruined` (rotten patches and holes, then mostly floorless) — with the decay rate by walls material and the default age in tables of their own, over ranges by material or the rates as a column of V11 §3.18's decline rows, because item 123 (b) puts the rate on the material and item 123 (c) the order on the element, and the decline rows are read by model phases whose recorded slices an edit of a drawing-only cell would invalidate — a different lifecycle, so the two stay apart (V11 §3.25.10) |
 | J-V11.120 | chose item 124's weather cells as per-kind bands of weeks with spells an hour and a spell length, the kinds' lengths and live hours and four site factors in the climate table's `settings` row, and the two hard rules as compile checks with owner-stamped caps, over a chance per week or a 52-week table per kind, because item 124 (c) asks how often each kind comes and how long it lasts, bands written as transitions turn the weeks gradually while a zero stays zero (the arid dry months), the sites carry item 124 (c)'s regions no biome row is — coastal, riverside and lowland, hills and mountains, forest — and fog's cool mornings ride the view's hour (item 124 (d)); a site's factor never makes a kind a row lacks, so no hill town snows where its climate cannot (V11 §3.25.11) |
+| J-V11.121 | chose the `openWind` need — high ground, or nothing taller within 300 m upwind in a ± 45° sector, ground over 10 m higher, woods and built blocks counting as taller — over the terrain class alone or `ContextVector.upwind`, because a mill stands as well on an open plain as on a hill, the sector is the one §4.7 S10b's upwind rows already read, 300 m is some twenty-five times a house's height, past which its lee is spent, 10 m is about where a post mill's sails turn, and no building's height is drawn when the plot is chosen (item 993; `own`, calibratable; vetoable) |
+| J-V11.122 | chose one count of mills shared by three classes, each member taking by an equal draw a form the place affords, over three counts of their own or an order of preference, because item 995 sets no ladder and leaves the count to the host's institution; and the horse mill's cells — a walk 8 m across and a hand mill under 10 ha of arable, less than one plough team works — as general historical judgement; and a host's mill record on a site that affords no form built as a horse mill, the one form that needs neither fall nor wind (items 992 and 993; `own`, calibratable; vetoable) |
 
 ## 10 Base change requests
 
@@ -70305,7 +70408,7 @@ whose `knownTo` is `public` places the use openly (V11 §3.14.3); J-V11.107.
 
 **CONFIRMED** (checked against the texts or counted by script): every one of SettlementForge's 280 catalogue kinds maps to
 a class of V11 §3.5 or a pseudo-class of V11 §3.11 (none missing, none extra, every mapped class defined); the class
-ladder holds 181 town and city classes, 45 profile families and 35 template families; the registry holds 111 rows (1–110
+ladder holds 182 town and city classes, 45 profile families and 35 template families; the registry holds 111 rows (1–110
 and 58a); the closed crisis mapping holds a row for each of the fifteen stressor types and the twenty-two condition
 archetypes the port's research lists (`research/sf/dossier-model.md` §11, `research/sf/mapping.md` row 70) and
 `occupation`, which item 122's text and V08 §2.4's census name; every base
