@@ -74,7 +74,7 @@ TESTS outside the owns, both changes on, 89 files + the two bands folders at see
 - packages/layout/test/districts/q133.test.ts (M0-e-04): four cases — `:69`, `:73`, `:77` and the list at `:120`, which becomes `[751]`;
 - packages/kernel/test/arr/bands/vertexcontact.test.ts `:485`, `:523` (M0-a-09): both assert that the one overlay refuses;
 - nothing else but Q152's six. layout/test/enceinte/s5seeds.test.ts fails on the base as well at this strength ('No test found in suite …').
-  growth/s5ab/held.test.ts passed my 900 s limit under load (842 s alone on the base); re-run alone with the changes: @@HELD@@.
+  growth/s5ab/held.test.ts passed my 900 s limit under load (842 s alone on the base); re-run alone with the changes it passes, 7 of 7 (760 s).
 
 ## §3.7's text — proposed, the session writes it
 
