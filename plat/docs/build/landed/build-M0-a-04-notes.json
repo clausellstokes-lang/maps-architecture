@@ -1,28 +1,28 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-a-04-notes",
-  "lane": "build/M0-a-04-fix-s7",
-  "lanes": ["build/M0-a-04-consolidate-1", "build/M0-a-04-fix-s5", "build/M0-a-04-fix-s6", "build/M0-a-04-fix-s7"],
+  "lane": "build/M0-a-04-fix-s8",
+  "lanes": ["build/M0-a-04-consolidate-1", "build/M0-a-04-fix-s5", "build/M0-a-04-fix-s6", "build/M0-a-04-fix-s7", "build/M0-a-04-fix-s8"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-13T08:45:48.576Z",
+  "date": "2026-12-22T17:00:17.890Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-a-04-notes.md"],
   "counts": { "created": 0, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-a-04-notes.md", "status": "changed", "sha256": "0f6e7e73cc6904f5904ff8e326da11078d2ef8d8e0d4b2befa9b89e8c8affb19", "size": 57639 }
+    { "path": "plat/docs/build/checks/M0-a-04-notes.md", "status": "changed", "sha256": "378fd7c7d2a2d0fec35607330ef6361fe7950408911c2cd8a0f377423afd6ca5", "size": 62784 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0437", "L-0556", "L-0788", "L-0853"],
-      "lines": ["00d6305dc54c1c6e", "8ed97e3ea0475bab", "6fe8256223bbce08", "c4d13e7174ac14d4"],
+      "ids": ["L-0437", "L-0556", "L-0788", "L-0853", "L-0864"],
+      "lines": ["00d6305dc54c1c6e", "8ed97e3ea0475bab", "6fe8256223bbce08", "c4d13e7174ac14d4", "645370ebaa85d93a"],
       "removed": []
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0321", "C-0373", "C-0486", "C-0513"],
-      "lines": ["a6d13aa6add74413", "01af4f394b66157e", "5b91173c906c0351", "4bd790f684f516e0"],
+      "ids": ["C-0321", "C-0373", "C-0486", "C-0513", "C-0517"],
+      "lines": ["a6d13aa6add74413", "01af4f394b66157e", "5b91173c906c0351", "4bd790f684f516e0", "68ab1627b0f9c5e3"],
       "removed": []
     }
   ]
