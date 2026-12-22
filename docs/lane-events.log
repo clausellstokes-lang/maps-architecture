@@ -14552,3 +14552,6 @@
 2026-11-13 08:09 check/M0-a-11-close-s8 CHECKPOINT waiter: the chain in /home/user/maps-scratch/waves/check-M0-a-11/s8 is running (9 runs finished)
 2026-11-13 08:28 check/M0-a-11-close-s8 CHECKPOINT waiter: the chain in /home/user/maps-scratch/waves/check-M0-a-11/s8 is running (9 runs finished)
 2026-11-13 08:47 check/M0-a-11-close-s8 CHECKPOINT waiter: the chain in /home/user/maps-scratch/waves/check-M0-a-11/s8 is running (9 runs finished)
+2026-12-22 16:47 build/M0-a-04-fix-s8 CHECKPOINT machine id ok, budget 3; brief, N-c7-1, Q213, S7 verdict, placement.ts, support.ts and the N-6/N-c5-1/N-c6-1 cases read; next: the three-sub-edge case in placement.test.ts, mirror, mutants
+2026-12-22 16:50 build/M0-a-04-fix-s8 CHECKPOINT the case N-c7-1 stands in placement.test.ts (green); install, lint, build exit 0; mutant chain /home/user/maps-scratch/waves/build-M0-a-04-s8/mut-chain.sh running in the mirror (base 284/284 green); next: read mutants, NEAR, RELATED@1000, scan test, notes, C-0517, L-0864, landed
+2026-12-22 16:56 build/M0-a-04-fix-s8 CHECKPOINT self-check (fix): N-c7-1 pinned (IA, IB red on the new case alone, F1g on N-c5-1 + new, F1g2 on N-c6-1 + new; base 284 green; mirror deleted); gates chain /home/user/maps-scratch/waves/build-M0-a-04-s8/gates.sh (NEAR, changed file @1000, scan @1000) running; next: notes, C-0517, L-0864, landed
