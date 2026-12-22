@@ -1,22 +1,22 @@
 {
   "schema": "plat-landed-record/1",
   "item": "check-M0-t-00-notes",
-  "lane": "check/M0-t-00-close-s1",
-  "lanes": ["check/M0-t-00", "check/M0-t-00-close-s1"],
+  "lane": "check/M0-t-00-close-s2",
+  "lanes": ["check/M0-t-00", "check/M0-t-00-close-s1", "check/M0-t-00-close-s2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-10T04:21:05.786Z",
+  "date": "2026-12-22T17:21:57.987Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-t-00-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-t-00-notes.md", "status": "created", "sha256": "3adabd25a496f11fcdb5d9a05b1006fc7c25b25fd520146d7717f90aebcee058", "size": 13226 }
+    { "path": "plat/docs/build/checks/M0-t-00-notes.md", "status": "created", "sha256": "1ef9f088ce92b5b1e8284ea81eb8eb49d679515a87e3ec1a3755d5a2cee275e1", "size": 18613 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0684", "L-0762"],
-      "lines": ["2cd6db096576c2f0", "47f9cbfbe148438b"],
+      "ids": ["L-0684", "L-0762", "L-0865"],
+      "lines": ["2cd6db096576c2f0", "47f9cbfbe148438b", "4f12e26ebba028b0"],
       "removed": []
     }
   ]
