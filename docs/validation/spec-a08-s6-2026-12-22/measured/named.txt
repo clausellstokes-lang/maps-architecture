@@ -1,0 +1,40 @@
+integrated-195 base   wrong 3 (≥90%: 3) harm 0 misfit 47859 moves 0 flips 0 width≤0 rings 3 far ours→exact 592.4 exact→ours 43.5 sumRing true 0 ms of 6847 
+integrated-195 one    wrong 2 (≥90%: 0) harm 2 misfit 51746 moves 34 flips 5 width≤29 rings 1 far ours→exact 62.6 exact→ours 43.5 sumRing true 7.52 ms of 6847 
+integrated-195 area   wrong 2 (≥90%: 0) harm 2 misfit 51746 moves 5 flips 5 width≤29 rings 1 far ours→exact 62.6 exact→ours 43.5 sumRing true 10.16 ms of 6847 
+integrated-195 maj16  wrong 0 (≥90%: 0) harm 0 misfit 33985 moves 3 flips 3 width≤15.2 rings 1 far ours→exact 62.6 exact→ours 43.5 sumRing true 28.78 ms of 6847 [[1,1,0.6006,15.2,70392,-46394],[1,1,0.2866,14.2,105322,-7255],[1,1,0.5001,14.3,28961,82781]]
+integrated-195 q34    wrong 0 (≥90%: 0) harm 0 misfit 33985 moves 3 flips 3 width≤15.2 rings 1 far ours→exact 62.6 exact→ours 43.5 sumRing true 24.4 ms of 6847 
+integrated-195 all    wrong 0 (≥90%: 0) harm 0 misfit 33985 moves 3 flips 3 width≤15.2 rings 1 far ours→exact 62.6 exact→ours 43.5 sumRing true 9.55 ms of 6847 [[1,1,0.6006,15.2,70392,-46394],[1,1,0.2866,14.2,105322,-7255],[1,1,0.5001,14.3,28961,82781]]
+integrated-195 all4   wrong 0 (≥90%: 0) harm 0 misfit 33985 moves 3 flips 3 width≤15.2 rings 1 far ours→exact 62.6 exact→ours 43.5 sumRing true 8.62 ms of 6847 
+integrated-195 neigh  wrong 8 (≥90%: 5) harm 8 misfit 72947 moves 71 flips 11 width≤21.4 rings 2 far ours→exact 589.3 exact→ours 46.2 sumRing true 0.63 ms of 6847 
+integrated-253 base   wrong 3 (≥90%: 3) harm 0 misfit 28258 moves 0 flips 0 width≤0 rings 2 far ours→exact 139.0 exact→ours 43.0 sumRing false 0 ms of 6046 
+integrated-253 one    wrong 2 (≥90%: 0) harm 2 misfit 23137 moves 57 flips 5 width≤25.5 rings 1 far ours→exact 56.5 exact→ours 43.0 sumRing true 16.15 ms of 6046 
+integrated-253 area   wrong 2 (≥90%: 0) harm 2 misfit 23137 moves 5 flips 5 width≤25.5 rings 1 far ours→exact 56.5 exact→ours 43.0 sumRing true 11.57 ms of 6046 
+integrated-253 maj16  wrong 0 (≥90%: 0) harm 0 misfit 12626 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 56.5 exact→ours 43.0 sumRing true 21.36 ms of 6046 [[1,1,0.12,10,-96574,20625],[1,1,0.825,17.9,-88391,11319],[1,1,0.6181,13.8,8098,-91512]]
+integrated-253 q34    wrong 0 (≥90%: 0) harm 0 misfit 12626 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 56.5 exact→ours 43.0 sumRing true 14.92 ms of 6046 
+integrated-253 all    wrong 0 (≥90%: 0) harm 0 misfit 12626 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 56.5 exact→ours 43.0 sumRing true 8.75 ms of 6046 [[1,1,0.12,10,-96574,20625],[1,1,0.825,17.9,-88391,11319],[1,1,0.6181,13.8,8098,-91512]]
+integrated-253 all4   wrong 0 (≥90%: 0) harm 0 misfit 12626 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 56.5 exact→ours 43.0 sumRing true 7.25 ms of 6046 
+integrated-253 neigh  wrong 13 (≥90%: 10) harm 12 misfit 57893 moves 103 flips 14 width≤25.5 rings 1 far ours→exact 70.6 exact→ours 43.0 sumRing true 11.47 ms of 6046 
+edge-3009257304 base   wrong 1 (≥90%: 1) harm 0 misfit 5971 moves 0 flips 0 width≤0 rings 1 far ours→exact 116.4 exact→ours 41.7 sumRing false 0 ms of 380 
+edge-3009257304 one    wrong 0 (≥90%: 0) harm 0 misfit 423 moves 18 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.46 ms of 380 
+edge-3009257304 area   wrong 0 (≥90%: 0) harm 0 misfit 423 moves 1 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.49 ms of 380 
+edge-3009257304 maj16  wrong 0 (≥90%: 0) harm 0 misfit 423 moves 1 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.99 ms of 380 [[1,1,0.5548,15.4,18327,2776]]
+edge-3009257304 q34    wrong 0 (≥90%: 0) harm 0 misfit 423 moves 1 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.98 ms of 380 
+edge-3009257304 all    wrong 0 (≥90%: 0) harm 0 misfit 423 moves 1 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.41 ms of 380 [[1,1,0.5548,15.4,18327,2776]]
+edge-3009257304 all4   wrong 0 (≥90%: 0) harm 0 misfit 423 moves 1 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.51 ms of 380 
+edge-3009257304 neigh  wrong 0 (≥90%: 0) harm 0 misfit 423 moves 28 flips 1 width≤15.4 rings 1 far ours→exact 65.1 exact→ours 41.7 sumRing true 0.13 ms of 380 
+integrated-476 base   wrong 3 (≥90%: 3) harm 0 misfit 25267 moves 0 flips 0 width≤0 rings 2 far ours→exact 106.0 exact→ours 42.3 sumRing false 0 ms of 5941 
+integrated-476 one    wrong 1 (≥90%: 0) harm 1 misfit 16759 moves 54 flips 4 width≤34.5 rings 1 far ours→exact 44.3 exact→ours 37.7 sumRing true 14.87 ms of 5941 
+integrated-476 area   wrong 1 (≥90%: 0) harm 1 misfit 16759 moves 4 flips 4 width≤34.5 rings 1 far ours→exact 44.3 exact→ours 37.7 sumRing true 9.75 ms of 5941 
+integrated-476 maj16  wrong 0 (≥90%: 0) harm 0 misfit 9996 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 42.5 exact→ours 35.1 sumRing true 23.37 ms of 5941 [[1,1,0.4701,17,81704,-52536],[1,1,0.5902,17.9,87472,-27162],[1,1,0.4668,16.5,87554,-27188]]
+integrated-476 q34    wrong 0 (≥90%: 0) harm 0 misfit 9996 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 42.5 exact→ours 35.1 sumRing true 13.75 ms of 5941 
+integrated-476 all    wrong 0 (≥90%: 0) harm 0 misfit 9996 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 42.5 exact→ours 35.1 sumRing true 6.5 ms of 5941 [[1,1,0.4701,17,81704,-52536],[1,1,0.5902,17.9,87472,-27162],[1,1,0.4668,16.5,87554,-27188]]
+integrated-476 all4   wrong 0 (≥90%: 0) harm 0 misfit 9996 moves 3 flips 3 width≤17.9 rings 1 far ours→exact 42.5 exact→ours 35.1 sumRing true 5.93 ms of 5941 
+integrated-476 neigh  wrong 3 (≥90%: 3) harm 2 misfit 18919 moves 98 flips 4 width≤17.9 rings 1 far ours→exact 42.5 exact→ours 35.1 sumRing true 0.64 ms of 5941 
+site-relief-60-default-172 base   wrong 4 (≥90%: 4) harm 0 misfit 36929 moves 0 flips 0 width≤0 rings 3 far ours→exact 150.0 exact→ours 25.5 sumRing true 0 ms of 6230 
+site-relief-60-default-172 one    wrong 2 (≥90%: 0) harm 2 misfit 22480 moves 53 flips 6 width≤27.9 rings 1 far ours→exact 40.1 exact→ours 31.5 sumRing true 12.39 ms of 6230 
+site-relief-60-default-172 area   wrong 2 (≥90%: 0) harm 2 misfit 22480 moves 6 flips 6 width≤27.9 rings 1 far ours→exact 40.1 exact→ours 31.5 sumRing true 19.75 ms of 6230 
+site-relief-60-default-172 maj16  wrong 0 (≥90%: 0) harm 0 misfit 20264 moves 4 flips 4 width≤18.7 rings 1 far ours→exact 38.3 exact→ours 23.4 sumRing true 20.12 ms of 6230 [[1,1,0.2081,16,54115,78838],[1,1,0.0952,6.1,54005,78887],[1,1,0.6679,15.9,-64769,66637],[1,1,0.6954,18.7,-19031,-94563]]
+site-relief-60-default-172 q34    wrong 0 (≥90%: 0) harm 0 misfit 20264 moves 4 flips 4 width≤18.7 rings 1 far ours→exact 38.3 exact→ours 23.4 sumRing true 13.67 ms of 6230 
+site-relief-60-default-172 all    wrong 1 (≥90%: 0) harm 1 misfit 21381 moves 5 flips 5 width≤18.7 rings 1 far ours→exact 38.3 exact→ours 23.4 sumRing true 6.23 ms of 6230 [[1,1,0.2081,16,54115,78838],[1,1,0.0952,6.1,54005,78887],[1,1,0.6679,15.9,-64769,66637],[0,0.56,0.9313,15.5,-90079,10042],[1,1,0.6954,18.7,-19031,-94563]]
+site-relief-60-default-172 all4   wrong 0 (≥90%: 0) harm 0 misfit 20264 moves 4 flips 4 width≤18.7 rings 1 far ours→exact 38.3 exact→ours 23.4 sumRing true 7.45 ms of 6230 
+site-relief-60-default-172 neigh  wrong 7 (≥90%: 5) harm 6 misfit 30596 moves 86 flips 9 width≤19.5 rings 1 far ours→exact 38.3 exact→ours 23.4 sumRing true 0.69 ms of 6230 

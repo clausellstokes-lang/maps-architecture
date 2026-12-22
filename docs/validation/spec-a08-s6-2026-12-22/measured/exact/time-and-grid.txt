@@ -1,0 +1,3 @@
+buffers 500 regions 92961 segments, differ 0 sweep ms 745 grid ms 2234
+booleans 4000 regions 86160 segments, differ 0 sweep ms 215 grid ms 307
+13 perimeters + their buffers 26 regions 139598 segments, differ 0 sweep ms 591 grid ms 539

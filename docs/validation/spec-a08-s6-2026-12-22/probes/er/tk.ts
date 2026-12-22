@@ -1,0 +1,2 @@
+import { plainRegionsBy } from '../packages/kernel/src/arr/plainK.js'; import { plainRegionBy } from '../packages/kernel/src/arr/plain.js'; const R = (a: number, b: number, c: number, d: number): any => [{ x: a, y: b }, { x: c, y: b }, { x: c, y: d }, { x: a, y: d }];
+const rs = [R(0, 0, 100, 100), R(50, 50, 200, 200)]; console.log(JSON.stringify(plainRegionsBy(rs.map((r) => [r]), rs.map((_, i) => (w) => w.findIndex((x) => x !== 0) === i)))); console.log(JSON.stringify(plainRegionBy([[rs[1]], [rs[0]]], (w) => w[0] !== 0 && w[1] === 0)));
