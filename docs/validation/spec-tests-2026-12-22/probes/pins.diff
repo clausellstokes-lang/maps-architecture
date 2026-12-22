@@ -94,7 +94,7 @@ index 5ab0da2f..eca54c56 100644
      const b = indexed(lineWith([0, 0], [1000, 0]));
      expect(placePoint(insertTx(b.plat, 2, { workLimit: 2 }), b.he[4], { x: 24.4, y: 0 })).toEqual({ ok: false, code: 'E_WORK_LIMIT', detail: INSERT_PLACEMENT_CANDIDATES });
 diff --git a/plat/packages/testkit/test/determinism/dilation.test.ts b/plat/packages/testkit/test/determinism/dilation.test.ts
-index 4849ad03..724b3e2b 100644
+index 4849ad03..36e79839 100644
 --- a/plat/packages/testkit/test/determinism/dilation.test.ts
 +++ b/plat/packages/testkit/test/determinism/dilation.test.ts
 @@ -44,16 +44,19 @@ function realWait(ms: number): void {
@@ -104,7 +104,7 @@ index 4849ad03..724b3e2b 100644
 -/** A test-side base clock: `t` (ms) is what `performance.now` answers; each read then advances it by `step`. */
 +/**
 + * A test-side base clock: `t` (ms) is what `performance.now`, `Date.now` and `process.hrtime.bigint` (in ns) answer; each
-+ * `performance.now` read then advances it by `step` (the other two never do: the shim's install reads each clock once).
++ * `performance.now` read then advances it by `step` (the other two never do).
 + */
  interface BaseClock {
    t: number;
