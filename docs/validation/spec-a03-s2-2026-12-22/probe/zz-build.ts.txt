@@ -1,0 +1,8 @@
+import { readFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+import { pathToFileURL } from 'node:url';
+import { PLAT_ROOT } from './bundle.js';
+const HERE = PLAT_ROOT + '/bench/src/profile';
+const out = process.argv[2];
+await build({ stdin: { contents: "import { main } from './zz-all.ts';\nmain(process.argv.slice(2));\n", resolveDir: HERE, sourcefile: 'zz-entry.ts', loader: 'ts' }, outfile: out, bundle: true, format: 'esm', target: 'es2022', platform: 'node', conditions: ['plat-source'], external: ['playwright-core'], sourcemap: 'inline', define: { PLAT_DEBUG_BUILD: 'false' }, logLevel: 'error', absWorkingDir: PLAT_ROOT,
+ plugins: [{ name: 'u', setup(b) { b.onLoad({ filter: /\.(m?ts|m?js)$/ }, async (a) => { if (a.path.includes('/node_modules/')) return undefined; const t = await readFile(a.path, 'utf8'); if (!t.includes('import.meta.url')) return undefined; return { contents: t.replaceAll('import.meta.url', JSON.stringify(pathToFileURL(a.path).href)), loader: a.path.endsWith('js') ? 'js' : 'ts' }; }); } }] });

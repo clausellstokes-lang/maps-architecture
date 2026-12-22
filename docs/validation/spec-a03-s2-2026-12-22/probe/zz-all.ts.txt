@@ -1,0 +1,45 @@
+// scratch probe (never landed): one derivation, every stage profiled in its own window
+import inspector from 'node:inspector';
+import { writeFileSync } from 'node:fs';
+import { stageText } from '@plat/kernel';
+import { derive, type RunKind } from '../fusion/runs.js';
+export function main(argv: readonly string[]): void {
+  const [run, seedS, mode, out] = argv;
+  const s = new inspector.Session(); s.connect();
+  const post = (m: string, p: object = {}): any => { let r: any; let e: any = null; (s as any).post(m, p, (er: any, x: any) => { e = er; r = x; }); if (e) throw new Error(JSON.stringify(e)); return r; };
+  const scripts = new Map<string, string>();
+  s.on('Debugger.scriptParsed' as any, (m: any) => scripts.set(m.params.scriptId, m.params.url));
+  const ms: Record<string, number> = {}; const cpu: Record<string, any> = {}; const heap: Record<string, any> = {}; const cnt: Record<string, any> = {};
+  const G = globalThis as any; G.__ix = G.__ix ?? null;
+  const cu: Record<string, number> = {};
+  const d = derive(run as RunKind, Number(seedS), { plant(registry) {
+    const product = registry.products.get('base')!;
+    product.stages.forEach((st, i) => {
+      const name = stageText(st.id); const orig = st.run as any;
+      product.stages[i] = { ...st, run(input: unknown, ctx: unknown) {
+        if (mode === 'cpu') { post('Profiler.enable'); post('Profiler.setSamplingInterval', { interval: 500 }); post('Profiler.start'); }
+        if (mode === 'heap') post('HeapProfiler.startSampling', { samplingInterval: 65536, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+        if (mode === 'count') G.__ixReset(name);
+        const c0 = process.cpuUsage(); const t = process.hrtime.bigint();
+        const r = orig.call(st, input, ctx);
+        const u = process.hrtime.bigint(); const c1 = process.cpuUsage(c0);
+        if (mode === 'cpu') cpu[name] = post('Profiler.stop').profile;
+        if (mode === 'heap') heap[name] = post('HeapProfiler.stopSampling').profile;
+        if (mode === 'count') cnt[name] = G.__ixRead();
+        ms[name] = Number(u - t) / 1e6; cu[name] = c1.user / 1e3;
+        return r;
+      } } as any;
+    });
+  } });
+  const hex = (h: any): string => [...h].map((x: number) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  const roots: Record<string, string> = {}; for (const [k, v] of d.model.stageRoots) roots[String(k)] = hex(v);
+  const lanes = (d.model.data as any).get('lanes')?.length ?? null;
+  const rec = { run, seed: Number(seedS), mode, ms, cu, root: hex(d.model.root), roots, lanes, cnt, rssMb: process.resourceUsage().maxRSS / 1024 };
+  writeFileSync(out + '.json', JSON.stringify(rec, null, 1));
+  console.log(JSON.stringify({ run, seed: seedS, ms, root: rec.root, lanes }));
+  if (mode === 'cpu' || mode === 'heap') {
+    post('Debugger.enable'); let src = '';
+    for (const [id, url] of scripts) if (url.endsWith('.mjs') && url.startsWith('file')) { const x = post('Debugger.getScriptSource', { scriptId: id }).scriptSource; if (x.length > src.length) src = x; }
+    writeFileSync(out + '.' + mode, JSON.stringify({ prof: mode === 'cpu' ? cpu : heap, src }));
+  }
+}

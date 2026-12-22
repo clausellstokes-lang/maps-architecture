@@ -12,12 +12,11 @@
 | EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | MERGED: M0-c-02 S7, M0-c-04 S7 (J820: leg M0-e-06 S5 moved to EP; resumed from child EC) |
 | EI | session_01FE9mEx8FhqZMGP1JXgyMt7 | `wip/child-e02s5b` | M0-e-02 S5 ALONE since 2026-12-22 16:07Z (J820: legs M0-c-05 S6, M0-t-00 S2 and M0-e-04 S6 moved to EM, EN, EO; resumed from child EF) |
 | EJ | session_01FE9mEtsKT4KTs86So55b9y | `wip/child-a02s4b` | MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED) |
-| EM | session_01FE9mEtupmaEbhAZDfD1Nfz | `wip/child-c05s6` | M0-c-05 S6 (split from EI) |
 | EO | session_01FE9mEw6praSEvfdASsfQzN | `wip/child-e04s6` | M0-e-04 S6 (split from EI) |
 | EQ | session_01FE9mEvV81upUt7diwJ2kV6 | `wip/child-c03s5` | M0-c-03 S5 (Q187 (b), the street that crosses itself) |
 | ER | session_01FE9mEwGUHh7P3B2vyjcz89 | `wip/child-a08s6` | SPEC of M0-a-08 S6 on wip/seed-router, then the round |
 | ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | M0-x-04 S4 → M0-b-02 S3 (bound J832), then M0-b-03 S9 on the seat's word (after EY's keep / moot list) |
-| ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | SPEC of M0-a-03 S2 (profile first), then the round |
+| ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | M0-a-03 S2: the index allocates nothing per query (three lines; docs/validation/spec-a03-s2-2026-12-22/) |
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05residual` | SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router |
 | EW | session_01FE9mEvcNppJfBYWHp2cuqY | `wip/child-a09s22` | M0-a-09 S22 (round 2B-A) on wip/seed-router |
 | EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04-districts` | M0-e-04 S7 (Q217: the districts' count, the gate wards; bound J833), starting when EO's S6 is landed; the base half of its measurement runs now |
@@ -35,13 +34,11 @@
 | swa | session_01FE9mEtT6RkzV38JwBj6wig | property sweep, 1 000 runs, 8 seeds | running |
 | swb | session_01FE9mEwzTuRWLe2HrjbC6tj | property sweep, 1 000 runs, 8 seeds | running |
 | swf | session_01FE9mEuZKzkkSEgMuoFsTSN | property sweep, full strength, 2 seeds | archived 16:30Z: unarchive and message when a place is free |
-| site-201 | session_01FE9mEvq2Lmx1ZdduodmrKy | site bench, CITY, seeds 201-250 | running |
 | site-301 | session_01FE9mEtZ8KX2C3sah7Euccv | site bench, CITY, seeds 301-350 | archived 16:30Z: unarchive and message when a place is free |
 | site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
 | edge-18 | session_01FE9mEwdvPKNN69atsiYAK7 | edge suite, fixtures 18-35, 1 000 seeds each | running (unarchived 17:22Z) |
-| edge-36 | session_01FE9mEtK1zoKTrpMUwdFBaC | edge suite, fixtures 36-53, 1 000 seeds each | running (unarchived 18:12Z) |
 | edge-54 | session_01FE9mEuq3ouqD36ojktCN7N | edge suite, fixtures 54-71, 1 000 seeds each | archived 16:30Z: unarchive and message when a place is free |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.

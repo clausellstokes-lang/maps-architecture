@@ -42,8 +42,8 @@ the exact kerb; they are fixtures for both. The last row is the reading J833 res
 - **The refusal** is one town in both configurations: relief-60 seed 277, S5 `E_INVARIANT`, a wall that branches. It is the class of Q173 and Q187 (a)
   (the trace's pull draws a pinned gate's neighbour). On M0-c-02 S7's tree (`wip/child-c02s7b` @ e2df24b7) this seat derived the seed at CITY: all
   four runs reach S6 without a bug entry. The seed is a fixture for that landing, no new row.
-- **The rivers.** 23 of 198 here, and with the 36 seeds of site-201 that are in, 40 of 344 (31 `validator.faces`, 9 `validator.planarity`; relief-60
-  33 of 172, relief-3000 7 of 172): `river-spine-cases.json`. The committed summary counts the same class on seeds 1 to 200 before M0-a-11 S6 and S7
+- **The rivers.** 23 of 200 here and 25 of 200 in site-201: 48 of 400 (38 `validator.faces`, 10 `validator.planarity`; relief-60 40 of 200,
+  relief-3000 8 of 200), 43 towns: `river-spine-cases.json`. The committed summary counts the same class on seeds 1 to 200 before M0-a-11 S6 and S7
   (62 of 799), so those rounds did not reach it. A town has one river, so a count over all faces hid it (Q197's "one face in 40 107"): Q221.
 - The districts' count is Q217's (M0-e-04 S7 brings it to N_d); the district faces' causes are `contract.notSimple` (214) and `sharpCorner` (26), Q180 (c).
 
@@ -64,3 +64,26 @@ class of the exact kerb; THIRTEEN of the DRIFT, the block's outline when its cut
 25, 83, 87, 92, 118; integrated 38, 57). The drift is not small when it comes: 0.9 to 35 m, and in five of the eight places both halves of one
 cut carry the same figure, so a later street reached the pair after it was judged. A planner that knows a district's whole net before it judges a
 block (J824) cannot meet that class; they are its fixtures, and round 2B's (M0-a-09 S22, S23) for the four.
+
+## site-201: the site towns at CITY, seeds 201 to 250, both reliefs, both configurations (16:26 – 18:58Z, 3 workers): 200 runs
+
+| | relief-60 default | relief-60 coarse | relief-3000 default | relief-3000 coarse |
+|---|---|---|---|---|
+| derived to S6 | 50 of 50 | 48 of 50 | 50 of 50 | 50 of 50 |
+| districts, median (N_d 18) | 49.5 | 49 | 94 | 94 |
+| district faces without a spine | 9 of 3 871 | 9 of 3 616 | 91 of 5 431 | 92 of 5 441 |
+| rivers without a spine | 13 of 50 | 11 of 50 | 0 of 50 | 1 of 50 |
+
+- **Two refusals, both at S3 (the first wall), both relief-60 coarse.** Seed 239: `E_INVARIANT`, a gate that is not on the committed trace at its point,
+  the class of Q187 (a). Seed 242: `E_SELF_INTERSECT`, the trace touches itself after F-WALL's built rungs. Both are read on M0-c-02 S7's tree: see SEEDS-239-242 below.
+- The figures of this block and of site-251's come from `tools/session/gates/read_site_run.py`.
+
+## edge-36: fixtures 36 to 53 at CITY, 1 000 seeds each (18:13 – 19:07Z, 3 workers): 18 000 runs, none outside its class
+
+| fixture | outcome |
+|---|---|
+| EP-01/S6 zero-area | absorbed 4, refused-safe 996 |
+| EP-01/S6 self-touching, collinear, coincident | absorbed 1 000 each |
+| EP-01/S8 zero-length, zero-area, self-touching, collinear, coincident | absorbed 566, 103, 436, 591, 567; laddered the rest |
+| EP-04/S5b, EP-04/S5c, EP-06/S6 both, EP-16/stop-test, cell/cliff×frame | defined 1 000 each |
+| EP-05/S5d, EP-20/M0, EP-23/M0 | laddered 1 000 each |

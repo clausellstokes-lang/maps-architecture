@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { SourceMap, shortPath } from './sourcemap.js';
+const [f] = process.argv.slice(2);
+const kind = f.endsWith('.heap') ? 'heap' : 'cpu';
+const { prof, src } = JSON.parse(readFileSync(f, 'utf8'));
+const map = SourceMap.fromInline(src)!;
+const memo = new Map<string, [string, string]>();
+const key = (cf: any): [string, string] => { const k = cf.functionName + cf.lineNumber + ':' + cf.columnNumber; let r = memo.get(k); if (!r) { const o = cf.url.endsWith('.mjs') && cf.lineNumber >= 0 ? map.originalFor(cf.lineNumber + 1, cf.columnNumber) : null; const file = o ? shortPath(o.source) : (cf.url || cf.functionName); r = [cf.functionName + (o ? ' ' + file + ':' + o.line : ''), file]; memo.set(k, r); } return r; };
+const isIx = (file: string): boolean => /kernel\/(src\/)?index\//.test(file) || /flatbush/.test(file);
+for (const [stage, p] of Object.entries<any>(prof)) {
+  const self = new Map<string, number>(), incl = new Map<string, number>(); let tot = 0, ixIncl = 0, ixSelf = 0; let inSplit = 0, inSplitIx = 0;
+  const add = (m: Map<string, number>, k: string, v: number): void => { m.set(k, (m.get(k) ?? 0) + v); };
+  const walk = (n: any, st: string[], names: string[], ix: boolean, w: (n: any) => number, kids: (n: any) => any[]): void => {
+    const [k, file] = key(n.callFrame); const v = w(n); const me = isIx(file); const nm = n.callFrame.functionName.replace(/\d+$/, '');
+    const nst = st.includes(k) ? st : [...st, k]; const nn = [...names, nm]; const nix = ix || me;
+    if (v > 0) { tot += v; add(self, k, v); for (const x of nst) add(incl, x, v); if (nix) ixIncl += v; if (me) ixSelf += v; if (nn.includes('splitFace')) { const a = nn.indexOf('splitFace'); if (nn.slice(a).includes('insertChain')) { inSplit += v; if (nix) inSplitIx += v; } } }
+    for (const c of kids(n)) walk(c, nst, nn, nix, w, kids);
+  };
+  if (kind === 'cpu') { const by = new Map<number, any>(p.nodes.map((n: any) => [n.id, n])); const wt = new Map<number, number>(); p.samples.forEach((id: number, i: number) => wt.set(id, (wt.get(id) ?? 0) + (p.timeDeltas[i + 1] ?? 0) / 1000)); walk(p.nodes[0], [], [], false, (n) => wt.get(n.id) ?? 0, (n) => (n.children ?? []).map((c: number) => by.get(c))); }
+  else walk(p.head, [], [], false, (n) => n.selfSize / 1048576, (n) => n.children);
+  const u = kind === 'cpu' ? 'ms' : 'MB'; const pc = (v: number): string => `${v.toFixed(1)} ${u} ${(100 * v / tot).toFixed(2)}%`;
+  console.log(`\n=== ${stage} total ${tot.toFixed(0)} ${u}; INDEX incl ${pc(ixIncl)}; INDEX self ${pc(ixSelf)}; splitFace>insertChain ${pc(inSplit)}, its index part ${pc(inSplitIx)}`);
+  const top = [...self].sort((a, b) => b[1] - a[1]);
+  for (const [k, v] of top.slice(0, 14)) console.log('  self', pc(v), k);
+  for (const [k, v] of top.filter(([k]) => / .*index\/|flatbush/.test(k)).slice(0, 14)) console.log('  ix-self', pc(v), k, '| incl', pc(incl.get(k)!));
+  for (const n of ['readKerb', 'kerb', 'splitFace', 'insertChain', 'insertTx', 'reparent', 'rewalk', 'query', 'tryCandidate']) for (const [k, v] of incl) if (k.replace(/^(\w+?)\d* .*/, '$1') === n) console.log('  incl', pc(v), k);
+}

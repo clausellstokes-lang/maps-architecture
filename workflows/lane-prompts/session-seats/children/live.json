@@ -84,7 +84,8 @@
    "lanes": [
     "build/M0-c-05-fix-s6",
     "check/M0-c-05-close-s6"
-   ]
+   ],
+   "state": "landed 9b5e17cb (the ninety-seventh), waiting for its gate"
   },
   {
    "letter": "EN",
@@ -164,12 +165,12 @@
    "session": "session_01FE9mEtS1BjHpBtbwsKJugM",
    "branch": "wip/child-a03s2",
    "created": "2026-12-22T16:18:05Z",
-   "round": "SPEC of M0-a-03 S2 (profile first), then the round",
+   "round": "M0-a-03 S2: the index allocates nothing per query (three lines; docs/validation/spec-a03-s2-2026-12-22/)",
    "lanes": [
     "build/M0-a-03-fix-s2",
     "check/M0-a-03-close-s2"
    ],
-   "silent_minutes": 240
+   "state": "BOUND J838, running"
   },
   {
    "letter": "EU",
@@ -198,7 +199,7 @@
     "check/M0-a-05-close-s18"
    ],
    "silent_minutes": 240,
-   "state": "drafted; sorts the 49 retrace rows, then waits for the landing of M0-a-05 S16 (J837)"
+   "state": "ruled (J837, J838), waits for the landing of M0-a-05 S16"
   },
   {
    "letter": "EW",
@@ -305,7 +306,7 @@
    "name": "site-201",
    "session": "session_01FE9mEvq2Lmx1ZdduodmrKy",
    "what": "site bench, CITY, seeds 201-250",
-   "state": "running"
+   "state": "done, archived; filed in docs/validation/runs-seed-router-2026-12-22/README.md"
   },
   {
    "name": "site-251",
@@ -365,7 +366,7 @@
    "name": "edge-36",
    "session": "session_01FE9mEtK1zoKTrpMUwdFBaC",
    "what": "edge suite, fixtures 36-53, 1 000 seeds each",
-   "state": "running (unarchived 18:12Z)"
+   "state": "done, archived; filed in docs/validation/runs-seed-router-2026-12-22/README.md"
   },
   {
    "name": "edge-54",
