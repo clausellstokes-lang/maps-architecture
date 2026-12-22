@@ -31,7 +31,6 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('bench/test/timing/', '', 'J176 (reference machine)'),
     ('bench/test/site/summary.test.ts', '', 'J772 (7) (the canary)'),
     ('packages/layout/test/enceinte/s5seeds.test.ts', 'later rungs', 'Q202 (full strength only)'),
-    ('packages/layout/test/districts/perimeter.test.ts', 'buffer of the closed ring', 'Q209 (b) (load flake)'),
 ]
 
 

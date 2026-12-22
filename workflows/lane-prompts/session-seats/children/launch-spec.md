@@ -42,9 +42,7 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); J176 — bench/test/calibrate, host and
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
   or edits a summary); Q202 — the seven 'later rungs' cases of packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength
-  only (M0-c-02 S7 fixes them); Q209 (b)'s load flake —
-  packages/layout/test/districts/perimeter.test.ts's 'equals §3.4's buffer …' (M0-e-04 S6 fixes it; (a) is fixed, J825):
-  re-run alone before it is charged to a round; Q229 — two tests that stand at vitest's 5 000 ms default on a slow container, base and tree
+  only (M0-c-02 S7 fixes them); Q229 — two tests that stand at vitest's 5 000 ms default on a slow container, base and tree
   alike: packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and
   packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's next batch).
 

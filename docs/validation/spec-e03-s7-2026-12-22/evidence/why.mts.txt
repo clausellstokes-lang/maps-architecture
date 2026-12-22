@@ -1,0 +1,8 @@
+import { deriveSpike } from '/home/user/maps-architecture/plat/bench/src/site/compose.ts';
+import { fixtureNamed } from '/home/user/maps-architecture/plat/bench/src/site/fixtures.ts';
+import { appendFileSync } from 'node:fs';
+const [fixture, config, seed, out, size] = process.argv.slice(2);
+const f = fixtureNamed(fixture)!;
+const d = deriveSpike(f, Number(seed), config as 'default', (size ?? 'city') as 'city');
+const m = d.model as any;
+appendFileSync(out, JSON.stringify({ t: `${fixture} ${config} ${seed}`, refusals: [...m.refusals.entries()], stageMs: [...d.capture.stageMs.entries()].map(([k, v]) => [k, Math.round(v)]) }) + '\n');
