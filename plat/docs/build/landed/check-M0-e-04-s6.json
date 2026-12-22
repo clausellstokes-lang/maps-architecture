@@ -1,0 +1,23 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "check-M0-e-04-s6",
+  "lane": "check/M0-e-04-close-s6",
+  "lanes": ["check/M0-e-04-close-s6"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T22:36:33.310Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/M0-e-04-s6.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/M0-e-04-s6.md", "status": "created", "sha256": "b0d8a929f65a95d15837d28a5701bf1896599398df2406555d21e76125d5210b", "size": 8173 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0865"],
+      "lines": ["9fbfb0e3ae41f4d0"],
+      "removed": []
+    }
+  ]
+}
