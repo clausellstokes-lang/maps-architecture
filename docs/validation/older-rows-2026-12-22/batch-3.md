@@ -1,0 +1,13 @@
+# The session's third batch of small edits (lane `session/notes-rows-2`, 2026-12-22, J840): WAITS for three landings
+
+Three notes of the audit of 2026-12-22 (docs/validation/m0-remaining-2026-12-22/notes-audit.md) whose files a running round owned when it was read. One build seat makes the edits, one independent seat checks them. **Launch it when
+M0-x-04 S4 (child ES), M0-e-02 S5 (child EI) and M0-a-03 S2 (child ET) have landed**; read each named place again on that tree first. No stage output, digest, golden, exported folder index or refusal of the engine moves. "Red" means: the named mutant, tried
+in a mirror, makes the pin fail.
+
+| # | item, note | file | the edit | the pin | the mutants that must be red |
+|---|---|---|---|---|---|
+| 1 | M0-x-04, note 22 | packages/layout/test/pipeline/base/view.test.ts | tests only. Nothing sees which tables view the base hands to the first pass of the fields. A third wrapper beside the two that stand (`vi.mock` of `../../../src/fields/pass1.js`) records the third argument of `fieldsPass1` | with no view given: one call, whose view hash is the registered view's; with a view given: that very view | K16a: `tableView()` in place of `ctx.tables` at the call in src/pipeline/base.ts |
+| 2 | M0-e-01, N-s2-2 | packages/site/src/hydro/strategy.ts, src/water/faces.ts, src/terrain/heightfield.ts and the head comment of src/terrain/index.ts; test/terrain/strategy.test.ts | `generatedLifecycle` is imported from `@plat/model`, where it lives, by the two files that take it through terrain today; the re-export and its comment go. The test drops its path import and the identity assertion, and keeps the assertions on the epoch | a reading of the sources: no file of packages/site/src exports the name (a planted export makes it red) | the re-export put back |
+| 3 | M0-a-06, N-s9c-1 | packages/kernel/src/index/spatial.ts `rebuildPartition` (M0-a-03's file) | in the debug build it refuses while a batch is open on the arena, as `attachIndex` does: `index: rebuildPartition while a batch is open on the arena (rebuild between batches)`. `rebuildDirty` on a fresh index, which `attachIndex` calls, stays lawful. First show that every caller (stage ends, the testkit's constructive and determinism steps) runs between batches | packages/kernel/test/index/: the message verbatim, arena and index unchanged, the batch commits afterwards; nothing thrown with the assertions off | the assertion dropped |
+
+Provenance: one row in plat/CLEAN-ROOM.md for the lane; one choices row for edit 3. Landed records: M0-x-04, M0-e-01, M0-e-02 (its two files), M0-a-03, re-landed under the lane by the managing session.
