@@ -27,28 +27,44 @@ the vote on thin faces, 88594caf) with its README and review: superseded by J848
 
 A refusal of any overlay in a buffer's tree gives the WHOLE buffer by one pass. With the refused group alone cut exactly, the levels above still attract, and
 11 of the 98 results then fell on the attracted side. Cut whole, 140 of the 141 equal both oracles by the strict rule. The one that does not: buffer, seed 11,
-case 803, 30 rings to 29 — a neck under a centimetre closes to a point and leaves an island of its own; every larger ring agrees.
+case 803, 30 rings to 29 — a shard of 17 cm² with 188 cm of perimeter; every larger ring agrees.
 
 THE ENGINE ALONE, 84 000 cases of the trio (`measured/exact/*-plain.json`): 0 refusals, 0 area failures, no crossing, shared or zero-length edge; 18 058 results
-with a short edge; 1 359 face counts that differ. Of the 225 of these examined (seeds 8611 and 1186406395, union, xor, difference) every one is a case where
-today's overlay reports a move, and 214 agree once shards of mean width ≤ 2 cm are left out. To be explained by class for the round after this one.
+with a short edge; 1 359 face counts that differ. THE SHARD RULE: leave out, on both sides, every face of area ≤ √2 cm × its perimeter — what the
+rounding of both sides can close — and 1 348 of the 1 350 boolean ones agree; the last two are a neck under a centimetre that parts one large face in two.
 
-TIME: 26 regions of the captured S6 inputs (5 400 segments on average) 22 ms each; a trio boolean 0.05 ms, a buffer 1.3 ms. FA's gridded scans give the same bytes on
+TIME: an S6 perimeter 2 to 80 ms (`s6-rings.txt`: every ring holds the sum check at 5 cm, today's allowance is 104), a trio boolean 0.13 to 0.16 ms, a buffer 2 ms. FA's gridded scans give the same bytes on
 all 4 526 regions compared and are slower on the buffers (1.9 s against 0.65 s for 500), level on the perimeters: the sweep over x stays.
 
 ## What moves
 
-@@OUT@@
+THE BENCH'S 80 TOWNS (`measured/exact/towns-second-try.txt`): 61 meet no refusal of the overlay; 19 meet one. In 17 of the 19 the rescued call changes no root.
+In TWO, relief-3000 22 and 40, it is THE WALL'S REPAIR that is rescued, and the wall, which stands today, would move by up to 12.1 and 14.5 m
+(`walls.txt`). So the wall's repair says 'refuse' at its six calls (LINE 1 (2b)) and all 80 towns keep every root. No bug or warning changes.
+
+THE Q133 TOWNS' S6 perimeters go from the buffer rung to the overlay rung: integrated 73, 243, 310, 751, 999, relief-60 183 (both), relief-3000 77. Integrated 253, 476 and
+edge 3009257304 stay on the buffer rung (B2).
+
+TESTS with the second try on, seed 8611 × 1 000: @@TESTS@@
 
 ## Callers that read rings without inserting them
 
-In LINE 1's text, one by one. One of them reads a short edge: the wall's repair rungs (`selfTouches`), harmless here because a rung passed over is what a refusal
-gives today, and a line of the next round.
+In LINE 1's text, one by one. The one that would read a short edge, the wall's repair (`selfTouches`), declines the second try.
 
 ## Questions
 
-1. The new file `packages/kernel/src/arr/onePass.ts` must enter M0-a-08's owns (docs/build/M0-work.json), and vertexcontact.test.ts :485 / :523 as your scope loan.
+0. **The walls.** You wrote that where a rescued call belongs to the wall's repair there is no wall today. There is one, in both towns. I drafted for "no": an
+   optional argument at `booleans` and `buffer`, 'refuse' at rungs.ts's six calls. It needs your grant twice: the frozen API gains an optional argument, and rungs.ts is
+   M0-c-02's (a loan of six calls). It is also the "one door with an explicit choice at the call" you want for S7.
+1. The new file `packages/kernel/src/arr/onePass.ts` must enter M0-a-08's owns (docs/build/M0-work.json), and three scope loans: vertexcontact.test.ts :485 / :523 (M0-a-09), `outputProblems` in packages/testkit/src/invariants/primitives.ts (M0-k-04: the B-FUZZ runner
+   goes red on short edges, offsetFace 634 and buffer 815), rungs.ts's six calls (M0-c-02).
 2. C-0122 lets the oracle tests see the kernel only through @plat/kernel; the engine is no export. I recommend the one relative import the draft names: the oracles
    are the engine's best judge, and after the next round they reach it through `booleans` and the exception goes.
 3. S6 needs nothing of M0-a-09 S22 on the head: only that X(F) may read `cutRegion` later. The two should not both be called `exactRegion`.
 4. S6's text for §3.7 is yours; the wrong labels (Q133's B2) stay OPEN until the next round closes them as a class.
+
+## The review
+
+Two refuters. `overlay-draft/review.md` is the first draft's. `review.md` is this one's: 15 changes, all folded in (the B-FUZZ runner, the shard rule, the count of second tries
+by class, two equivalent mutants dropped, the bound of the vertexcontact tests, the two straight-vertex rules, the misrounding hand case, insetRing.ts, the evidence files). The
+choice at the call (2b) came after it and no refuter has read it.
