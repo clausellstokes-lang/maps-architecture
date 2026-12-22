@@ -750,8 +750,33 @@ Rules that make it the single spatial truth:
    vertex is created on an existing edge (a split foot, a crossing, every Steiner vertex) and cleared (a) by a promotion
    that makes it a coarse chain's own vertex — a prepared contact (§3.3 rule 3) or a stretch end (§3.4); (b) by a move
    of it, or of the nearest vertex beside it on a run it split, as §3.6's "split flag under moves" states; (c) by a
-   removal that breaks the run it split (demotion (b)). A promotion onto the route it already lies on (§3.6 candidate
-   (b)) keeps it. A chain's own shape vertices never carry it.
+   removal that breaks the run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,
+   below). A promotion onto the route it already lies on (§3.6 candidate (b)) keeps it. A chain's own shape vertices
+   never carry it.
+
+   **The `shape` row (item 997).** A vertex can be both: a chain's own point — the vertex one of its input points became
+   (§3.6), or one where its path bends by more than 0.71 cm off the line between its neighbouring own vertices — that
+   the chain passes through, standing on a split vertex where any other entity meets it, along both sides (§3.11's
+   collinear overlap), along one, or crossing there. It keeps the flag and carries a vertex row `(shape, entity)` naming
+   the chain's entity: the row holds the vertex while the chain passes through it (dissolution's "no vertex role"), and
+   when the chain is removed the row goes with it and the flag restores the other chain's edge exactly. `insertChain`
+   writes the row at the chain's commit, on every own point of the chain that carries the flag, where the entity's rows
+   stand on exactly two of the vertex's edges and another entity has a row on any of its edges, on the chain's two or
+   beside them — whatever the vertex's degree (a chain of several entities writes one row for each that meets this) —
+   when this insertion laid one of the two edges or gave it the entity's row: a chain given again is the run it already
+   has, and writes nothing (§3.6). A
+   batch settles the row between steps (b) and (c) of the demotion below (a `rekey` runs these steps too, for the rows
+   it moves between entities), and at its commit wherever it cleared the flag (a move included): it strips the row when
+   the entity's rows are left on fewer than two of the vertex's edges, or when the vertex has lost its flag; when the
+   vertex is left with exactly two edges and no other entity's row on either, it strips the row and clears the flag with
+   it — the vertex is then the chain's own shape vertex, as if the chain had been inserted alone; otherwise the row
+   stays (another chain still along a side, or meeting the vertex; or the chain's own second entity: the rows of a chain
+   of several entities, each another entity to the next, stay with the flag where the chain is left alone, and go as its
+   entities do). A row of level m is written and settled in the level-m view: only the vertex's edges of level m or
+   coarser, and their rows of level m or coarser, count, because a coarse level's digest may not depend on whether a
+   finer level was derived. So every `shape` row stands on a split vertex its entity passes, where a third edge or
+   another entity's row is (§3.10). The guard is stated for a chain inserted onto or across another chain's run and
+   removed whole or by a stretch through the point.
 
    **Levels follow the rows — demotion (J-K28).** A row is added at the adding batch's level and never at a level
    coarser than its edge or vertex (a coarser chain never shares a finer edge, §3.6; promotion is the only way a vertex
@@ -768,10 +793,12 @@ Rules that make it the single spatial truth:
      after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
      flag is cleared (where a quay left the old shore stretch it shared, that point becomes a shape vertex of the quay; a
      quay that shared the whole stretch on both sides of a street end keeps that end restorable). A vertex from which
-     the batch strips its last vertex role row other than knot rows loses its kernel `pinned` flag, since a pin guards
+     the batch strips its last vertex role row other than knot rows and `shape` rows loses its kernel `pinned` flag,
+     since a pin guards
      the feature its role names (a gate, a junction, a portal, a deck, gate, weld or anchor end; §3.4 `pinVertices`) —
      so the bank vertices of a deck F-REDERIVE removes become plain vertices of their way, keeping any knot row, and a
-     water gate's bank vertex left on an unchanged shore can dissolve;
+     water gate's bank vertex left on an unchanged shore can dissolve; a `shape` row names no feature: it neither keeps
+     a pin alive nor drops one. The `shape` rows are settled next (*The `shape` row*, above), before (c);
    * (c) *vertices,* in canonical order (y, then x), each reading the levels the earlier ones left: a vertex with no
      incident edge and no vertex role row of its level or coarser takes the lowest level among its incident edges and
      vertex role rows (with neither it is freed) — as an old shore stretch's L0 vertices do. A deck's bank vertex left
@@ -908,12 +935,14 @@ Rules that make it the single spatial truth:
 7. **Roles, not a single type.** Each edge pair and each vertex carries a small sorted set of `(role, entity, level,
    ordinal)` rows from the **role registry** (a versioned data table); an output that reads a set in order — a digest
    (§6.2), a contact name's entity (below) — reads it by the role's rank in the registry and then the entity's address
-   id, never by an interned handle, whose value depends on the order in which a session interned it.
+   id, never by an interned handle, whose value depends on the order in which a session interned it. The registry is
+   append-only: a later version appends rows at the next id and the next rank, so a later row reads after every earlier
+   one.
 
    | kind | roles (**structural** in bold; *indexed* — rows carry an ordinal — in italics) |
    |---|---|
    | edge | **`way`**, `kerb`, `corridor_split`, `band`, **`wall`**, **`wall_gate`**, **`shore`**, **`bank`**, **`border`**, **`margin`**, `field_bound`, `district_bound`, `plot_line`, `party_wall`, `frontage`, `access`, `yard_part`, `claim`, **`reserved`** (a reservation's boundary before growth, §4.2 S3), **`setback`** (the L1 line bounding a wall strip, §4.8), **`deck`** (below), `green_line` (hedgerows on L3 field boundaries; avenue and street-tree rows are `Greenery.along` records, not edges, §2.7), `treatment` (a plot edge's fence, hedge, wall or railing as an attribute row), *`gate_opening`* (the sub-edge of a treated plot edge left open for a gate, one ordinal per gate), **`tunnel`**, **`gallery`** (the centreline of an underground system's gallery or an undercity's walkway, rule 1; item 65), **`chamber_wall`** (a chamber's closed outline chain, rule 1; item 65), **`passage`** (structural, non-indexed, on `site` parts: the tunnel role's twin, its half-width answered by the site kernel's `SpineWidths` callback — `passage.widthCm[widthClass] ÷ 2 + wallCm`, V14 §1.1 — so `corridorUnion` reads a site's widths as the sewer's; `chamber_wall`, `access_point`, `link_end` and `margin` are reused on `site` parts; appended without digest change, K5, read only from M-SITE-A; file k item 602), **`rim`** (a sky island's rim, rule 1; volume 5), `invisible` |
-   | vertex | `junction`, `tower`, `gate`, *`entrance`* (one row per entrance of a building's entrance set, `('entrance', building id, i)`, §2.6, item 29), `portal`, *`attach`*, *`anchor`*, *`weld`*, *`deck_end`*, *`gate_end`*, *`composition`* (a stored stage-3 composition's boundary points, §2.6), `access_point` (an `AccessPoint`'s vertex on its underground element — a tunnel's or a gallery's kerb, a chamber's wall, a sewer dwelling's side or rear wall, II.7.4 — distinct from the `access` edge role), *`link_end`* (`('link_end', link id, 0 \| 1)`: an `UndergroundLink`'s end, one vertex in each of the two parts it joins, §2.7; item 65), *`raised_foot`* (`('raised_foot', way id, 0 \| 1)`: a raised way's foot i, one vertex on ground part 0 and one at its spine's end on the way's own part, as `link_end`, §2.7 `RaisedWayRecord.feet`; g item 110 (b)), `sky_access` (a `SkyAccess`'s vertex on its island, volume 5), and one knot role per profiled attribute, all *indexed*: *`width_knot`*, *`base_knot`*, *`invert_knot`*, *`bank_knot`*, *`shore_class_knot`*, *`retaining_state_knot`* (`RetainingWall.state`), *`wall_state_knot`* (`Enceinte.condition`), *`wall_material_knot`* (`Enceinte.conditionMaterial`), *`wall_epoch_knot`* (`Enceinte.conditionEpoch`), *`wall_class_knot`* (`Enceinte.stretchClass`, g item 106 (c)), *`wall_order_knot`* (`Enceinte.laidAt`), *`deck_order_knot`* (`RaisedWayRecord.courseAt`; both §2.7's laws' *Order*) |
+   | vertex | `junction`, `tower`, `gate`, *`entrance`* (one row per entrance of a building's entrance set, `('entrance', building id, i)`, §2.6, item 29), `portal`, *`attach`*, *`anchor`*, *`weld`*, *`deck_end`*, *`gate_end`*, *`composition`* (a stored stage-3 composition's boundary points, §2.6), `access_point` (an `AccessPoint`'s vertex on its underground element — a tunnel's or a gallery's kerb, a chamber's wall, a sewer dwelling's side or rear wall, II.7.4 — distinct from the `access` edge role), *`link_end`* (`('link_end', link id, 0 \| 1)`: an `UndergroundLink`'s end, one vertex in each of the two parts it joins, §2.7; item 65), *`raised_foot`* (`('raised_foot', way id, 0 \| 1)`: a raised way's foot i, one vertex on ground part 0 and one at its spine's end on the way's own part, as `link_end`, §2.7 `RaisedWayRecord.feet`; g item 110 (b)), `sky_access` (a `SkyAccess`'s vertex on its island, volume 5), and one knot role per profiled attribute, all *indexed*: *`width_knot`*, *`base_knot`*, *`invert_knot`*, *`bank_knot`*, *`shore_class_knot`*, *`retaining_state_knot`* (`RetainingWall.state`), *`wall_state_knot`* (`Enceinte.condition`), *`wall_material_knot`* (`Enceinte.conditionMaterial`), *`wall_epoch_knot`* (`Enceinte.conditionEpoch`), *`wall_class_knot`* (`Enceinte.stretchClass`, g item 106 (c)), *`wall_order_knot`* (`Enceinte.laidAt`), *`deck_order_knot`* (`RaisedWayRecord.courseAt`; both §2.7's laws' *Order*); and the kernel-internal `shape` (`('shape', entity, 0)`: a chain's own point on a split vertex it passes through once and another entity meets, rule 3; written by `insertChain` alone and kept or stripped by every batch — no stage, record or caller writes or names it; not indexed; registry version 2) |
 
    * **Structural and partition roles.** A structural edge role is never removed by a sliver absorption or a face merge
      (§3.6), and §5.3's crossing invariant finds deck edges by their role; every other edge role is a partition role. A
@@ -4517,7 +4546,7 @@ interface CommitRecord {                 // returned by every commit; kernel-int
   moved: VertexId[] /* vertices a warp or smoothing moved, Steiner re-seats included: their incident edges are §3.10's moved edges */;
   promoted: VertexId[] /* finer vertices whose birth level this batch lowered (§2.2 rule 3) — contacts, prepared vertices, stretch ends */;
   demoted: { vertices: VertexId[]; edges: HalfEdgeId[] /* one half-edge per pair */ } /* birth levels this batch raised (§2.2 rule 3) */;
-  unflagged: VertexId[] /* vertices whose split flag or kernel pin this batch cleared other than by moving them — a prepared contact's or a stretch end's promotion, a broken run, a pin released by §2.2 rule 3 (b), an unmoved vertex beside which a move displaced its run (§3.6) */;
+  unflagged: VertexId[] /* vertices whose split flag or kernel pin this batch cleared other than by moving them — a prepared contact's or a stretch end's promotion, a broken run, a pin released by §2.2 rule 3 (b), a vertex a `shape` row's settlement left to its own chain (rule 3), an unmoved vertex beside which a move displaced its run (§3.6) */;
   owners: Id[] /* entities whose faces changed */; roles: RoleKey[] /* (role, entity, ordinal) keys whose chains changed */;
   warnings: Warning[] }
 ```
@@ -4681,14 +4710,19 @@ against, the only restore that moves the restore generation (C-0299, C-0313), an
   that exceeds its declared `workLimit` returns `E_WORK_LIMIT`. Counts are identical on a slow and a fast machine, so a
   budget can select a ladder rung without changing what the seed produces.
 * **The commit record** is the input of the batch-local invariants (§3.10), of index maintenance (below), of the display
-  list's dirty set (`faces`, `owners`; §8.1) and of the digest update — at commit the kernel re-hashes the leaves the
+  list's dirty set (`owners`, and `faces`, which lists every record a batch created, changed or removed at each level ≥
+  its own, a record re-parented by the re-walk (§3.6 step 5) or by the re-levelling of `removeEdges`, `retypeEdges` and
+  `clearFiner` among the changed; §8.1) and of the digest update — at commit the kernel re-hashes the leaves the
   batch touched (the per-level plat digests; the entity leaves of `owners` and `roles`) and the nodes on their paths to
   the root (§6.2, whose budget this maintenance keeps). Its `work` and its four counts are the batch's size for §13.2's
   cost-model test that a batch costs O(touched) (§3.10). An edit's undo record (§7.4) keeps, for `promoted`, their
   lattice points, former levels and flags and the anchor contact names promotion stripped; for `demoted`, the former
   levels; for `unflagged`, the flags it restores. The record is never persisted, because it holds arena slots. Commit
   granularity is part of every stage's declaration (§4.1), so the ≈ 48 s cost of per-insertion commits, and its
-  per-batch twin, cannot arise.
+  per-batch twin, cannot arise. Between two ops of a batch each level's live face records own disjoint rings:
+  `insertChain`, `removeEdges`, `retypeEdges`' `rekey`, `clearFiner` and `setOwner` each return — committed op or
+  refused — with no ring claimed by two live records, so `faceNeighbours` called between them reads one record per
+  region.
 
 **The derivation pool's overlays (J-K16).** The per-district stages that run in the pool (S10, S10b, S11, S12b; §4.1)
 use these transactions on **district overlays**, in five steps:
@@ -4896,7 +4930,10 @@ as exact topology, below); `removeEdges` and `clearFiner` the only doors for rem
 an existing vertex of its chain among them (§2.2 rule 5; items 245 and 575), `splitThrough` landing on that
 vertex — with `retypeEdges`' `rekey`, which moves rows between entities; `removeEdges` on a `VertexRef` the door for
 stripping one (an S8 portal whose lane is removed, §4.6; a tower `wallToWay` removes, §4.11; a profile writer's dropped
-knot); and `warp` the only door for moving existing vertices (a `moveVertex` edit is a `warp` whose field displaces one
+knot); the kernel-internal `shape` row (§2.2 rule 3) has no caller's door — `insertChain` writes it at a chain's commit,
+and it is stripped only by the re-levelling of `removeEdges` (by `ChainRef` or `StretchRef`), `clearFiner` and
+`retypeEdges` (`remove`, `rekey`) and by the commit of a batch that clears a split flag where it stands;
+and `warp` the only door for moving existing vertices (a `moveVertex` edit is a `warp` whose field displaces one
 vertex, resolved by `resolveVertexAt`; smoothing committed geometry is a `warp` whose field the smoother computes from
 the chain's current vertices). Every other writer is built from these, which is why planarity, `minEdge`, clearance and
 the kept-content rule are properties of this list rather than of every stage (§3.10). Each op has documented
@@ -4938,7 +4975,8 @@ resolves the ref at the batch's current state: each end must be a vertex of the 
 its lattice point — and both must lie on one part of it, else `E_DEGENERATE` (detail `stretch`); an end finer than the
 chain is first promoted to the chain's level (`W_PROMOTED`, listed in the commit record; its `split` flag cleared),
 because it becomes an end of the remaining parts. `removeEdges` then gives each remaining part of a profiled chain a cut
-knot at the stretch's end on its side (§2.2 rule 5) before the stretch's rows and its interior knot rows leave, so every
+knot at the stretch's end on its side (§2.2 rule 5) before the stretch's rows and its interior knot rows leave (a
+`shape` row of the chain at the stretch's vertices is then kept or stripped by §2.2 rule 3), so every
 remaining sample is unchanged; `rekey` cuts at the two ends as at any cut vertex. A removal that would leave a linear
 entity in more parts than it declares fails role consistency at commit (§3.10), so an operator that cuts a way in two
 first hands the far part to a new entity with `rekey` on that part's `StretchRef`. A cut end that is not yet a vertex is
@@ -4951,7 +4989,10 @@ transient arena's `TransientKey`, below); `resolve`, `resolveVertexAt`, `signatu
 plat's role rows, a `PlatKey` — role references exist only on plats. The arenas share no topology (§2.2 rule 2), so an
 op handed a slot of another arena is a programming error: every slot a caller holds comes from a result stamped with its
 `ArenaKey` and arena version (`Resolved`, a query result, a commit record, `ChainInsert.placed`), valid until that
-arena's next commit (§2.2 rule 5), and a debug build carries each such slot as a handle stamped with both and asserts,
+arena's next commit (§2.2 rule 5) — a copy of an arena, compacted on save or loaded (§3.9), is another arena state, on
+which no slot or stamp read on the original is current (the copy takes a fresh, process-local restore generation
+compared by equality only; nothing is stored in the block) —
+and a debug build carries each such slot as a handle stamped with both and asserts,
 wherever the slot is passed, that its key is the arena the call acts on — the transaction's `key` for an op and for a
 service handed a slot alone (`kerb`, `offsetFace`, `insetRing`, `sideRuns`, `sampleBoundary`, which read the open
 transaction's arena and are called only inside one), the `key` argument otherwise — and that its version is current. A
@@ -5593,7 +5634,9 @@ seen by several levels — a kerb, a plot line, a shore — is written once:
 No per-level digest is stored (§2.9 step 3). The ordinal and stage-rank columns — 2 bytes per role row, 1 byte per face
 — are ≈ 0.45 MB raw at CITY, almost all of it zero ordinals and a handful of repeated ranks that the document's
 compression removes; §2.9's document-size test measures the result at M1. An arena that holds only its outer ring
-writes its level-≤ 1 chunk alone and loads to that one face.
+writes its level-≤ 1 chunk alone and loads to that one face. Each chunk names the role registry version it was written
+under; a load reads a chunk of that version or an earlier one (rows are append-only, §2.2 rule 7) — the byte format's
+reading, not a promise that an older cache's content is current — and refuses a later one as a corrupt cache.
 
 **Chunks.** The block is written as content-addressed chunks (§2.9). Per arena, the **level-≤ 1 routes** are one chunk:
 every vertex of birth level ≤ 1 and every L0–L1 edge as one (origin, destination, birth level) triple between its
@@ -5644,7 +5687,7 @@ the same block (§11.1).
 | prepared contacts: a clear-region batch met finer geometry only at its `KernelTx.prepared` vertices, promoted exactly those, stripped their `anchor` contact names, and shared no finer edge (§3.3, §3.6) | hard | batch-local | the commit record's `promoted` list against the resolved prepared set, and its new edges' birth levels |
 | kept content: no finer face made by a stage before the batch's `rederivesFrom` — nor, in a clear-region batch, any finer face outside the region — was cleared, crossed, split or re-owned (a move keeps nothing, §3.6) | hard | batch-local | the stage ranks and region test of the batch's removed and changed finer faces (§3.3) |
 | role consistency: every role the registry declares linear (`way`, `wall`, `shore`, `tunnel` …) forms, per entity, the connected simple chains or rings the entity declares; no structural role is lost by an absorption or merge | hard | batch-local | the commit record's role keys |
-| every stored reference resolves — each `FaceRef`, `ChainRef`, `EdgeSetRef`, `VertexRef` held by a live entity finds geometry, every indexed role of §2.2 rule 7's registry other than a knot role finds exactly one vertex or edge set per ordinal (a link's two `link_end` ordinals and a raised way's two feet each in the part its end names, §3.4), every `ChainProfile`'s knots lie on its chain in ordinal order with at least one knot per ring, and no geometry carries a dead entity | hard | stage end, save | the reverse indexes; a failure returns `E_INVARIANT` naming the reference — in generation a stage's bug (its property tests, §13.2), after an edit F-REDERIVE's (§5.2) |
+| every stored reference resolves — each `FaceRef`, `ChainRef`, `EdgeSetRef`, `VertexRef` held by a live entity finds geometry, every indexed role of §2.2 rule 7's registry other than a knot role finds exactly one vertex or edge set per ordinal (a link's two `link_end` ordinals and a raised way's two feet each in the part its end names, §3.4), every `ChainProfile`'s knots lie on its chain in ordinal order with at least one knot per ring, every `shape` row stands on a split vertex its entity passes, where a third edge or another entity's row is (§2.2 rule 3: its entity's rows on at least two of the vertex's edges, and not alone on a vertex of exactly two, read in the row's level view), and no geometry carries a dead entity | hard | stage end, save | the reverse indexes; a failure returns `E_INVARIANT` naming the reference — in generation a stage's bug (its property tests, §13.2), after an edit F-REDERIVE's (§5.2) |
 | frozen base complete: at every pool freeze, after the freeze has rebuilt each static partition whose grid or tombstone set was not empty (§3.3 pool step 1), every level's dynamic grid and every partition's tombstone set is empty — every item lives in a static partition the copy carries | hard | at the freeze, at every pool size | two counts per level, O(levels), after the rebuild |
 | index levels and freshness: a batch wrote no index of a level coarser than its own, except the promotions and demotions it made, and left no static item of what it deleted, re-levelled, changed or moved to another partition unfiltered — each is tombstoned in the partition its home entry named and its successor lives in the grid of its current level (§3.3) | hard | batch-local | the batch's index writes against its level and the commit record's `promoted` and `demoted` lists; each deleted, re-levelled, changed or re-partitioned item that had a static copy found in the tombstone set of the partition that held it (in a pool worker, the overlay's set for that partition) |
 | pool scope: no district overlay wrote outside its district's scope; no two overlays, and no concurrent eager write, touched one base record | hard | at the pool merge | the overlays' copied-record lists against each other and against the live arena's changes since the freeze (§3.3) |
