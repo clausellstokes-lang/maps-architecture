@@ -1,0 +1,12 @@
+relief-3000       25 towns 50 walls | moved over 35.6 cm in 24 towns | share of length over 35.6 cm 26.7 %, 1 m 13.7 %, 5 m 1.0 % | largest 16.7 m | length -0.25 % area -0.18 % vertices -0.2 % sharp 148 -> 150
+relief-60         25 towns 50 walls | moved over 35.6 cm in 10 towns | share of length over 35.6 cm 9.9 %, 1 m 6.0 %, 5 m 0.8 % | largest 19.3 m | length +0.05 % area -0.02 % vertices -0.3 % sharp 87 -> 89
+fusion            8 towns 16 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length +0.00 % area -0.00 % vertices +0.0 % sharp 10 -> 10
+fusion CITY       1 towns 2 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length +0.00 % area -0.00 % vertices +0.0 % sharp 4 -> 4
+integrated        8 towns 16 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length +0.00 % area -0.00 % vertices +0.0 % sharp 10 -> 10
+integrated CITY   1 towns 2 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length -0.00 % area -0.00 % vertices +0.0 % sharp 1 -> 1
+relief-3000       7 towns 14 walls | moved over 35.6 cm in 5 towns | share of length over 35.6 cm 17.4 %, 1 m 9.3 %, 5 m 1.0 % | largest 15.2 m | length -0.17 % area -0.19 % vertices +1.6 % sharp 40 -> 40
+relief-60         8 towns 16 walls | moved over 35.6 cm in 3 towns | share of length over 35.6 cm 8.1 %, 1 m 4.5 %, 5 m 0.3 % | largest 10.9 m | length +0.04 % area -0.05 % vertices +0.9 % sharp 26 -> 26
+relief-60 CITY    1 towns 2 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.3 m | length +0.00 % area +0.00 % vertices +0.0 % sharp 6 -> 6
+river             8 towns 16 walls | moved over 35.6 cm in 4 towns | share of length over 35.6 cm 9.3 %, 1 m 5.6 %, 5 m 0.9 % | largest 16.4 m | length -0.07 % area -0.09 % vertices +0.3 % sharp 29 -> 29
+fusion            40 towns 80 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length -0.00 % area +0.00 % vertices -0.0 % sharp 51 -> 51
+river             40 towns 80 walls | moved over 35.6 cm in 13 towns | share of length over 35.6 cm 6.5 %, 1 m 3.5 %, 5 m 0.2 % | largest 13.2 m | length +0.02 % area -0.03 % vertices +0.2 % sharp 143 -> 143

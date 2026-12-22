@@ -9,7 +9,8 @@
 ## 1. For the owner
 
 **Much faster, and most of it without changing the map at all.** These are the steps that draw the town walls, the main roads and the
-way the town grows outward. Times are on the test machine:
+way the town grows outward. Times are on the test machine, and for these steps alone (the town's other steps
+are not in them; the worst hill town needs about another half minute for those):
 
 | | today | faster, the same map | faster still, **another map**: waits for the owner's yes |
 |---|---|---|---|
@@ -28,12 +29,15 @@ not worse, only different. Gates stay where they are.
 And a few centimetres at a wall do not stay a few centimetres everywhere: the managing session measured that they make the cutting of the blocks lay out 43 % and 34 % of the back-street blocks differently in two small towns.
 The owner has since said yes to the back streets being laid out anew one time. That yes is not for walls.
 
-**What it costs.** Eight small pieces of work. The first six change nothing on the map and can be checked by that alone.
+**What it costs.** Two batches of small edits and up to four larger pieces of work. The first batch (five edits) is already being built.
 
-**What is not possible.** A tenth of a second. These steps still need about one second here, and I would guess a third to a half of a second on
+**What is not possible.** A tenth of a second. On flat land these steps still need more than one second here, and I would guess a third to a half of a second on
 a Mac. That last figure is an estimate; nobody has measured it.
 
-**What I advise.** Do the first step for all of it. Take the exact strips with the one change of the back streets, once their few far points are explained. Leave the wall's repair as it is.
+**What I advise.** Take the first step for all of it. Take the exact strips with the one change of the back streets. Leave the wall's repair as it is, unless you say that the walls of hill and river towns
+may be drawn anew one time too: `wall-question.md` shows what that would look like. A flat town's walls would not move.
+
+**A fault found on the way.** In 31 of the 172 towns tried, all of them small and very steep, the strip beside the wall ends in a wrong straight line, up to 279 m long. A repair of a few lines removed it in all of them (`corridor-repair.md`).
 
 ---
 
@@ -75,7 +79,7 @@ most), in **ms**. MEASURED on the cloud box, one-minute load 1.0 – 2.0, which 
 | | **S5 whole** | **128 854** (121 787 – 141 979) | **11 489** (11 225 – 12 184) | **11 331** (10 835 – 11 941) | **4 053** (4 004 – 4 425) |
 
 - **S5c is not faster.** A proposal costs 0.6 – 0.9 ms and none of the changes touches what it spends that on.
-- *Warm* (the fourth town in one process, fusion 3, one reading each): S5 0.81 s in N, 0.65 s in both exact forms; S4 0.09 – 0.10 s; S3's wall 0.36 / 0.17 / 0.16 s.
+- *Warm* (the fourth to sixth town in one process, fusion 3, the middle one; `measured/warm.txt`): S5 0.89 s in N and 0.69 s with the exact strips; S4 0.10 s in both; S3's wall 0.36 and 0.17 s.
 - The box drifts by 10 – 20 %: part A's own runs, two hours earlier, gave S5 3 370 where this set gives 3 406, and S5a of relief-60 seed 1 116 s where this gives 126 s. Compare along a row, not between sets.
 
 ## 3. What was changed, and where the gain comes from
@@ -99,7 +103,7 @@ most), in **ms**. MEASURED on the cloud box, one-minute load 1.0 – 2.0, which 
 **Form N is today's map.** Every stage root S1 – S5, the records and the run's report are equal on 38 towns: fusion 3 and integrated 4 at CITY,
 fusion 1 – 8 and integrated 1 – 8 and twenty site towns (relief-60, relief-3000, seeds 1 – 10) at the test size; also relief-60 seeds 1 and 2 at CITY, and S8's root on fusion 3 at CITY.
 
-**The exact forms are a declared shift.** Pooled against today's. `lc` / `1`, change in per cent:
+**The exact forms are a declared shift, and the repair is ruled OUT.** Counts of detail, pooled against form N (which is today's map). `lc` is the exact strips, `1` the strips and the repair. In per cent; `lc` / `1`:
 
 | row of detail | 50 further hill towns, S1 – S5 | 80 further flat and river towns, S1 – S5 | 39 towns, the whole pipeline |
 |---|---|---|---|
@@ -111,14 +115,14 @@ fusion 1 – 8 and integrated 1 – 8 and twenty site towns (relief-60, relief-3
 | districts | – | – | +1.36 / +2.61 |
 | blocks | – | – | −0.10 / −0.64 |
 | lanes, their vertices | – | – | +0.32, +0.20 / −0.69, −0.83 |
-| sharp lane bends | – | – | +10 of 588 / −17 of 588 (chance: ± 18, ± 27) |
+| sharp lane bends | – | – | +10 of 588 / −17 of 588 (root of the summed squares of the towns' own changes: ± 18, ± 27) |
 | *setback-line vertices* | *−3.58 / −4.49* | *−3.66 / −3.61* | *−3.90 / −3.94* |
 
-- **One row falls by more than 2 %: the points of the setback line.** J827's list does not name that row, so I read the bar as held; the ruling is the parent's (question 2).
-  The lines lie closer to their stated width than today's: the first percentile of a point's error is −2 cm, against −11 to −16 cm today; the median is 0 in both.
-- No CITY town is in the pooled detail set. The CITY runs show only the time and the roots of the exact forms, not their detail.
+- **One row falls by more than 2 %: the points of the setback line**, a row J827's list does not name. The points lost are the overlay's wobble: section 4a says where the lines lie.
+- The refuter's 52 further towns: `lc` moves no way, gate or junction; `1` loses a secondary in two towns, so over all 221 towns that row stands at 209 → 211.
+- **Two CITY towns through the whole pipeline** (fusion 3, integrated 4; `lc`, `measured/city-full-*.jsonl`): wall vertices, gates, ways, secondaries, junctions and districts 0; way vertices +0.06; blocks +0.46; lanes +0.40, their vertices +0.56; sharp lane bends 152 → 145; setback points −3.98; no failed check.
 - **Refusals (J264).** The 130 further towns: 0 refused in all three forms. Of the 40 towns of the whole pipeline today refuses one (relief-3000 seed 1: "(wall, enceinte:2) branches"), and so does every form.
-  On the way the exact form refused two towns; both are repaired by a ladder (section 5).
+  On the way the exact form refused two towns; a second try lays both (relief-3000 seeds 5 and 26: section 5). The refuter's 52 further towns: 0 refused, 0 failed checks in all three forms.
 - **Checks** on every town of these sets, all passed: the whole arena and its index, faces tiling the ground to the unit, walls closed and simple, gates on their wall.
 - No stage here uses workers, so the worker count does not enter.
 
@@ -126,12 +130,24 @@ fusion 1 – 8 and integrated 1 – 8 and twenty site towns (relief-60, relief-3
 report failure on the prototype and report the same on today's tree at this strength: `bfuzz`, `tx/oracle` (each counts a rare event that 100 runs do not reach) and `s5seeds` (its unreduced
 groups are empty). `index/fuzz` counts a random event against a floor of 128 and misses it now and then: on fresh seeds 0 of 6 runs on the prototype, 1 of 6 on today's tree. **Not run: the other kernel folders, the gate, the full property strength.**
 
-## 5. Two things the trial found
+## 4a. Where the exact strips lie
 
-1. **A lawful town can be refused because the insertion moves the wall** — latent today. The wall is traced to within a centimetre of its 40 m band, and the
-   insertion may then move a side by up to 73.5 cm. relief-3000 seed 26 is refused as soon as an older line lies a few centimetres elsewhere. Round M0-c-02 line 3 repairs it.
-2. **My first form of the faster re-walk was wrong, and 38 identical towns did not show it.** It asked the index for one edge of each stretch. The item's own test (round S16, line 7) went red.
-   The form now asks for sixteen edges at once and tests each. Identical towns alone are not enough evidence for the kernel rounds; their pins are.
+Measured after the refuter, with each road's corridor listed once (the repair of `corridor-repair.md`) in both forms, 172 towns.
+- **41 of about 130 000 points of today's lines lie farther than 35.6 cm from the exact lines**, the farthest 1.83 m; relief-3000 seed 26, whose second wall is another wall, is left out. Without the corridor repair it was 414 points on the hill set alone, up to 10.9 m.
+  By class (`measured/strips-far-classes.txt`): 18 at the edge of a road, both points at their width, where the line ends at a slightly other place of a slanting edge; 14 where today's line is 15 cm to 59 cm off its width and the exact one within 2 cm: a repair;
+  5 elsewhere with both at their width; 4 where neither is exact (relief-3000 seed 35, three points; relief-60 seed 31), the exact line 22 to 26 cm off. I did not look further into those four.
+- **No first wall moves.** Second walls are traced against the first one's lines and move by up to 0.3 m in eight towns, 0.4 m on relief-3000 seed 20, 0.6 m on seed 27, 6.8 m on seed 26.
+- Away from every road, 97 to 99 % of the exact points lie within 3 cm of the stated width, against 93 to 96 % today; the rest stand at water, the frame or another line (`measured/offroad.txt`).
+- The largest excess, 7.8 m today and 14.4 m in the exact form, is one fault of today's code: the straight chord of `corridor-repair.md`. With the repair the farthest point stands 0.2 m beyond its width on those two towns.
+
+## 5. What the trial found besides
+
+1. **Each main road is handed to the strips twice** (Q244): `corridor-repair.md`.
+2. **A lawful town can be refused because the insertion moves the wall** (Q239), latent today. The wall is traced to within a centimetre of its 40 m band, and the insertion may then move a side by up to 73.5 cm.
+   relief-3000 seed 26 is refused as soon as an older line lies a few centimetres elsewhere. A second trace in the band less 74 cm lays it. The prototype does this in form N too: it changes no town that today lays. S3's trace takes the same check and has no second try.
+3. **A centimetre at the repaired outline moves a hill town's wall by up to 17 m** (Q246), in today's code: `wall-question.md`. So whatever changes under `buffer` or `booleans` must leave `rungs.ts` on today's overlay, or the walls move.
+4. **My first form of the faster re-walk was wrong, and 38 identical towns did not show it.** The item's own test did (round S16, line 7). My clear-ground edit was wrong too, in the work it charges; the refuter's fuzz showed it. Equal towns are not enough for a kernel round; its pins are.
+5. No trim or prune was refused at its commit (`PruneRecord.refused` empty) in 54 CITY towns: fusion, integrated, river and relief-3000 seeds 1 to 12, relief-60 seeds 1 to 6.
 
 ## 6. The kernel's own share
 
@@ -153,10 +169,11 @@ The owners: **M0-a-08** (the overlay), with **M0-a-03** (its index) and **M0-a-0
 
 ## 7. The floor
 
-Best form (`1`), one thread, cold, flat towns: S4 + S5 = **1.22 / 1.17 s** (fusion 3 / integrated 4), today 3.74 / 3.80 s. In the same map (N) 1.51 / 1.44 s. Warm, fusion 3: about 0.75 s.
-With EY's S8 beside it (2.21 / 2.80 s cold, 1.72 / 2.23 s warm, its README): **about 3.4 / 4.0 s cold**, about 2.5 s warm on fusion 3. The two were measured apart, on different days' code paths; nobody has run them in one bundle.
+With the exact strips (`lc`), one thread, cold, flat towns: S4 + S5 = **1.28 / 1.19 s** (fusion 3 / integrated 4), today 3.74 / 3.80 s. In the same map (N) 1.51 / 1.44 s. Warm, fusion 3: 0.99 s in N, 0.79 s with the exact strips.
+In the hills: relief-60 seed 2 3.24 s (today 30.5), seed 1 11.8 s (today 129.6).
+With EY's S8 beside it (2.21 / 2.80 s cold, 1.72 / 2.23 s warm, its README): **about 3.5 / 4.0 s cold**, about 2.5 s warm on fusion 3. The two were measured apart; nobody has run them in one bundle.
 
-What stands before 100 ms, S5 in the exact form on fusion 3 (one profile run, 1 083 ms):
+What stands before 100 ms, S5 with the exact strips on fusion 3 (one profile run, 1 083 ms):
 
 | | share |
 |---|---|
@@ -167,21 +184,24 @@ What stands before 100 ms, S5 in the exact form on fusion 3 (one profile run, 1 
 
 No single cause is left. S5c alone (300 ms, 370 proposals) is three times the goal. **100 ms is out of reach by these means.**
 
-**Mac (ESTIMATED at the ledger's ≤ 3 ×, not measured):** S4 + S5 at best 0.41 s cold and 0.25 s warm; with EY's S8 at best 1.1 – 1.3 s cold.
+**Mac (ESTIMATED at the ledger's ≤ 3 ×, not measured):** S4 + S5 at best 0.43 s cold and 0.26 s warm; with EY's S8 at best 1.2 – 1.3 s cold.
 
-## 8. The rounds
+## 8. The rounds, as ruled
 
-| order | entry | map |
+| what | where | map |
 |---|---|---|
-| 1 | M0-a-13 s5, M0-c-01 s7, M0-c-05 s7 — wait for nothing, may run side by side | same |
-| 2 | M0-a-03 s3 → M0-a-05 s20 → M0-a-08 s7 line 1 — in this order | same |
-| 3 | M0-c-02 s8 lines 1 – 3 with M0-c-04 s9 | same |
-| 4 | M0-a-08 s7 line 2 → M0-c-02 s8 lines 4 and 5 | shift |
+| BATCH 4: M0-c-05, M0-a-13, M0-c-01 (three edits) | `batch-4.md`, `batch-4.patch`; in build. Proof on 932b63b9: S1 – S8 equal on 39 towns, three of them CITY | same |
+| BATCH 5: M0-c-02, M0-c-04 (four edits) | `batch-5.md`; waits for M0-c-02 S7 and S8, M0-c-04 S7 | same |
+| M0-a-05 S22: sixteen edges at once; clear ground | `spec-M0-a-05-S22.json`; after S18 | same |
+| M0-c-02 S9: the exact strips, one line in the dark, one the switch | `spec-M0-c-02-S9.json`; on M0-a-08's engine, after M0-c-02 S8 | the one change |
+| One corridor a road; the second trace | `corridor-repair.md`; M0-c-02 S8 (child FF) | a repair |
+| WAITING: the faster scratch overlay (M0-a-03 S3, M0-a-08 S7 line 1, M0-a-05's old line 3) | `spec-M0-a-03-S3.json`, `spec-M0-a-08-S7.json`, `held/`. The way for hill towns if their walls stay: S5 30.0 → 3.3 s and 128.9 → 11.5 s | same |
+| OUT: the exact repair (M0-c-02's old line 5) | `wall-question.md` | walls |
 
-Files `spec-<ID>-<TAG>.json`; the text of the design in `amendment-draft.md`; the prototype and a command for each figure in `proto/README.md`; `review.md` is the refuter's.
+M0-a-08 S7's line 2 is superseded: the exact engine is child ER's, one for the whole kernel. The first drafts of the lines now in the batches are in `rounds/superseded/`. The amendment draft's sentence (a) is ER's to settle with the engine: §3.7 says today that
+no second geometry engine ships, and that clause has to change with it.
 
-**Left out, and why.** Faster weights in the route solver (M0-c-03, in the patch, about 10 ms): too small for a round. S5c: no change found that keeps the map. A faster warp or a second thread
-in S5: not tried. How often the ladder's second try runs was not counted; without it 2 of the 169 towns were refused.
+**Left out, and why.** Faster weights in the route solver (M0-c-03, in the patch, about 10 ms): too small for a round. S5c: no change found that keeps the map. A second thread in S5: not tried.
 
 ## 9. What I decided
 
@@ -189,9 +209,14 @@ in S5: not tried. How often the ladder's second try runs was not counted; withou
 - The first aim was the same map; the exact forms are switches on top (`FA_PLAIN`), so each can be taken or left.
 - Both hill towns stand in the table beside the flat ones, because that is where the time was.
 
-## 10. Questions for the parent, each with my advice
+## 10. The refuter, and what is not shown
 
-1. **Take the same-map rounds (orders 1 – 3) first?** Advice: yes. They take 60 % off S4 + S5 on flat land and 90 % off it in the hills, and nothing needs re-judging.
-2. **Does J827's 2 % bar cover the points of the setback line (−3.6 to −4.5 %)?** Advice: no. The line is nearer its stated width than today's, and the list does not name it.
-3. **Take both exact cuts, or the strips alone?** Advice: both, in one re-judging together with EY's shift. The strips alone gain 0.25 s and nothing in the hills; the repair gains 1.4 s and 7 s there.
-4. **EY's union round or mine on M0-a-08?** Advice: mine for the rest of the overlay, one exact engine for both (EY's `region2` with the grids), and EY's wish to use it for every buffer judged apart.
+`review.md`: seven findings on batch 4 and twelve on the rest. Folded in: all of batch 4's; 1 (the entry of M0-a-05), 2 (warm runs made again), 3 (page one), 4 (section 4a), 5 (CITY rows; how the bands are taken), 6, 7 (section 5), 8 and 9 (batch 5), 10, 11, 12 (section 4).
+Not folded: that stage 1's trace has no second try is said in section 5 and left to M0-c-02 S8.
+
+Not shown: the exact form in the full property strength of the repository's tests; any figure on a Mac; the exact strips on ER's engine (these figures are on my own copy of EY's region cut); S9, which this tree does not have.
+
+## 11. The one question left, for the owner
+
+**May the walls of hill and river towns be drawn anew one time too?** My advice: yes, if a picture of the six towns looks as harmless as its figures (length and area within a quarter of one per cent, as many corners, the gates where they were), because the present course is
+no more right than the new one: a centimetre upstream already moves it. If no, the faster overlay gives the hills most of the gain with the same walls.
