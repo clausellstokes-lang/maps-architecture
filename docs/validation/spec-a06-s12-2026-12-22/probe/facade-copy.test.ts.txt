@@ -5,7 +5,7 @@ import { restoreGeneration, restoreSavepoint, takeSavepoint } from '../../src/tx
 import { insertChain } from '../../src/insert/index.js';
 import { assertStamped, stampNow, stampWith } from '../../src/facade/stamp.js';
 import { commit, framed, pt } from '../tx/support.js';
-const COPY = '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy)';
+const COPY = '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)';
 const RESTORED = '(a savepoint was put back across committed batches since)';
 const msg = (s: number, gs: number, v: number, g: number, why: string): string => `kernel: a stale slot: stamped at version ${s} in restore generation ${gs}, arena ground/0 is at version ${v} in restore generation ${g} ${why}`;
 const said = (p: Plat, from: ReturnType<typeof stampNow>): string => { try { assertStamped(p, stampWith(from, {})); } catch (e) { return (e as Error).message; } return ''; };
@@ -23,5 +23,9 @@ describe('Q183 façade', () => {
     const s0 = stampNow(p); const i0 = takeSavepoint(p); way(p, 1); restoreSavepoint(i0);
     expect(said(p, s0)).toBe(msg(s0.version, 0, p.version, 1, RESTORED));
     expect(said(q, stampNow(q))).toBe('');
+    // a refused batch's value (version -1, no generation) on the copy; generation 1 on a fresh twin of the key
+    expect(said(q, { key: q.key, version: -1 })).toBe(msg(-1, 0, q.version, restoreGeneration(q), COPY));
+    const twin = framed();
+    expect(said(twin, stampNow(p))).toBe(msg(p.version, 1, twin.version, 0, RESTORED));
   });
 });

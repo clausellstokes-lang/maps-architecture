@@ -1,12 +1,27 @@
+diff -ru ../spec-wt/plat/packages/kernel/src/arena/debug.ts plat/packages/kernel/src/arena/debug.ts
+--- ../spec-wt/plat/packages/kernel/src/arena/debug.ts	2026-12-22 19:19:52.330296558 +0000
++++ plat/packages/kernel/src/arena/debug.ts	2026-12-22 19:47:43.252241197 +0000
+@@ -5,7 +5,10 @@
+ // (vitest, the plat-source condition) is a debug build. An assertion is a programming error — it throws — never a
+ // KernelResult (§3.11: "a stale or foreign slot: a debug-build assertion, never a silent read").
+ 
+-let assertions = true;
++/** The build flag: a bundler's `define` replaces it; undefined in a source run (invariants/debug.ts reads the same). */
++declare const PLAT_DEBUG_BUILD: boolean | undefined;
++
++let assertions = typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false;
+ 
+ /** Turns the debug-build assertions on or off (M0-a-14's build flag sets it; tests flip it to see both builds). */
+ export function setDebugAssertions(on: boolean): void {
 diff -ru ../spec-wt/plat/packages/kernel/src/arena/resolve.ts plat/packages/kernel/src/arena/resolve.ts
 --- ../spec-wt/plat/packages/kernel/src/arena/resolve.ts	2026-12-22 19:19:52.330438000 +0000
-+++ plat/packages/kernel/src/arena/resolve.ts	2026-12-22 19:22:47.765175738 +0000
++++ plat/packages/kernel/src/arena/resolve.ts	2026-12-22 19:53:59.828722120 +0000
 @@ -82,9 +82,12 @@
    debugCheck(sameKey(stamp.key, p.key), `a slot stamped for arena ${keyName(stamp.key)} was passed to arena ${keyName(p.key)}`);
    if (!debugAssertions()) return;
    const g = restoreGeneration(p);
 +  const why = generationOf(stamp) < 0 || g < 0
-+    ? '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy)'
++    ? '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)'
 +    : '(a savepoint was put back across committed batches since)';
    debugCheck(
      generationOf(stamp) === g,
@@ -17,13 +32,13 @@ diff -ru ../spec-wt/plat/packages/kernel/src/arena/resolve.ts plat/packages/kern
  }
 diff -ru ../spec-wt/plat/packages/kernel/src/facade/stamp.ts plat/packages/kernel/src/facade/stamp.ts
 --- ../spec-wt/plat/packages/kernel/src/facade/stamp.ts	2026-12-22 19:19:52.334084740 +0000
-+++ plat/packages/kernel/src/facade/stamp.ts	2026-12-22 19:22:47.765791097 +0000
++++ plat/packages/kernel/src/facade/stamp.ts	2026-12-22 19:53:59.829169920 +0000
 @@ -87,8 +87,11 @@
    if (!sameKey(s.key, p.key)) throw new Error(`kernel: a slot stamped for arena ${keyName(s.key)} was passed to arena ${keyName(p.key)} (§3.4)`);
    const g = restoreGeneration(p);
    if (generationOf(s) !== g) {
 +    const why = generationOf(s) < 0 || g < 0
-+      ? '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy)'
++      ? '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)'
 +      : '(a savepoint was put back across committed batches since)';
      throw new Error(
 -      `kernel: a stale slot: stamped at version ${String(s.version)} in restore generation ${String(generationOf(s))}, arena ${keyName(p.key)} is at version ${String(p.version)} in restore generation ${String(g)} (a savepoint was put back across committed batches since)`,

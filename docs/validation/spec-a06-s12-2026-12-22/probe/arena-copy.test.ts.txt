@@ -11,11 +11,12 @@ import { faceAt } from '../faces/support.js';
 import { CELLS } from '../insert/step1-2/support.js';
 import { H128 } from '../../src/hash/index.js';
 import { ROLE_REGISTRY, isVertexLive, rowsOn } from '../../src/arena/index.js';
-const COPY = '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy)';
+const COPY = '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)';
 const RESTORED = '(a savepoint was put back across committed batches since)';
 const msg = (s: number, gs: number, v: number, g: number, why: string): string => `arena: a stale slot: stamped at version ${s} in restore generation ${gs}, arena ground/0 is at version ${v} in restore generation ${g} ${why}`;
 const said = (p: Plat, s: ReturnType<typeof stamp>): string => { try { assertStamp(p, s); } catch (e) { return (e as Error).message; } return ''; };
 const loaded = (p: Plat): Plat => { const r = decodeArena(encodeArena(p), p.key); if (!r.ok) throw new Error(r.detail); return r.value; };
+const g2 = (q: Plat): number => restoreGeneration(q);
 describe('Q183: the stale-slot message names a copy', () => {
   for (const [name, copy] of [['compacted', compactSlots], ['loaded', loaded]] as const) {
     it(name, () => {
@@ -30,6 +31,10 @@ describe('Q183: the stale-slot message names a copy', () => {
       const s0 = stamp(p); const im0 = takeSavepoint(p); commitVersion(p); restoreSavepoint(im0);
       expect(said(p, s0)).toBe(msg(s0.version, 0, p.version, 1, RESTORED));
       expect(said(q, stamp(q))).toBe('');
+      // a stamp without a generation, on the copy; and generation 1 on a fresh twin of the key
+      expect(said(q, { key: q.key, version: -1 })).toBe(msg(-1, 0, q.version, g2(q), COPY));
+      const twin = framed();
+      expect(said(twin, stamp(p))).toBe(msg(p.version, 1, twin.version, 0, RESTORED));
     });
   }
 });

@@ -16,9 +16,9 @@ No order among them, no shared file; all need M0-a-02 S4 and M0-a-06 S10 on the 
 
 | entry | rows | what it does | shift |
 |---|---|---|---|
-| M0-a-15 S3 | Q182 (a), Q215 (a) first half | `decode` refuses a chunk whose rows name a role newer than the registry version the chunk states | none |
-| M0-a-02 S5 | Q183 (arena), Q215 (b), (c) | the stale-slot message for a copy; the version field on a lifecycle arena; the four unpinned generator copies pinned | none (a debug text) |
-| M0-a-16 S5 | Q183 (façade) | the same message in facade/stamp.ts | none (a debug text) |
+| M0-a-15 S3 | Q182 (a), Q215 (a) first half; N-s2c-1 | `decode` refuses a chunk whose rows name a role newer than the registry version the chunk states; the refusal of a ring without a vertex of its level pinned | none |
+| M0-a-02 S5 | Q183 (arena), Q215 (b), (c) | the stale-slot message for a copy; the version field on a lifecycle arena; the four unpinned generator copies pinned; M0-d-06's row 11, the assertions' switch starts from the build define | none (a debug text; a production bundle's text) |
+| M0-a-16 S5 | Q183 (façade); notes 21, 22 | the same message in facade/stamp.ts; the stub table's cited ids pinned, the census reads import aliases first | none (a debug text) |
 | M0-a-14 S5 | Q184 (a) | a `shape` row that guards nothing is a problem of `references-resolve` | none |
 | M0-a-04 S9 | Q184 (b) | `splitThrough`'s `row` refuses `shape` | none |
 
@@ -42,7 +42,7 @@ head, so a count there is 0 by construction):
 **The clause stands in the whole-arena row, not in a batch row.** A batch-scope failure refuses a batch; `references` already walks
 every live role row. It is read at a stage end too (site/src/water/stage.ts refuses S3 on it), which is why the count matters.
 
-**The mutants**: 34, all red, the clean run green (`evidence/mutants.txt`; `mutants-rerun.txt` after two pins were changed).
+**The mutants**: 36, all red, the clean run green (`evidence/mutants.txt`), and 9 more for the lines the parent added (`mutants-additions.txt`).
 **The gates of the prototype** at 1 000 runs: kernel arena, io, facade, invariants, step1-2, savepoint, shape and testkit
 kernel/io, 909 of 909; site's readers of the row, testkit's judges and the roles gate, 54 of 54.
 
@@ -54,9 +54,46 @@ part 1 are written to survive it.
 **Left out.** The four support files that hold the generator's copies (other items' owns); a refusal of registry version 0
 (every row of such a chunk is refused by the new check already); the missing-row direction of Q184 (M0-a-05's oracle).
 
+### The review of part 1 (`review.md`): six changes, all folded
+
+1. The clause can report a lawful arena if the later write reads every level: the clause stays, the entry states the dependence, and
+   M0-a-05's round must read its write in the level's view (the parent's ruling on S10-1 says the same). My census never
+   inserted one entity twice, so it could not see it. 2. The rider's fixture says which way it leaves. 3. The stage named is S1's.
+4. The new message had two false cases; it gains 'or its stamp names no generation'. 5. The boundary mutant is named on both sides,
+   with a pin that kills the second. 6. Only three of the four copies call themselves u32.
+
+The reviewer's fuzzer also met 3 refusals of `decodeArena` ('two L# face rows claim one ring') on arenas just encoded, not from any
+of these changes. My own generator (2 200 sequences, every commit encoded and decoded) meets none. Not yet examined.
+
+**N-s2c-1's class, proposed:** an invalid arena; the plain throw is right (the reason and the 9 190 commits are in the entry).
+**Recorded bundle hashes** that row 11 would move: none in a test or a registered file.
+
 ### Open questions, each with a recommendation
 
-1. **M0-a-14's tag**: S5, for the reason above.
-2. **The design's sentence for Q184 (a)**: §3.10's stored-references row gains 'every shape row stands on a split vertex its entity
-   passes, where another chain is'. Recommended: the session adds it to amendment ab or the next amendments file; the round
-   does not wait for it.
+Ruled by the parent: M0-a-14's tag is S5; Q184 (a)'s design sentence goes into amendment ab. Open: N-s2c-1's class (above).
+
+## Part 2: M0-a-06 S12
+
+Five lines: Q194 (the ends of a cut count as route vertices), Q223 (the lay's view made in tx/), N-s9-1 (a refusal's first problem
+by lattice order), N-s9c-4 (a pin), and LINE 5, found by the review (a stretch that holds every knot gave both parts one constant).
+
+| what | the count |
+|---|---|
+| Q194, the Q181 fuzzer, 3 000 sequences, seed 11 | 136 throws on the head (70 removals, 66 rekeys), 0 with the fix; the other 2 864 arenas equal |
+| the 16 hand cases | 14 throw on the head, 0 with the fix |
+| a profiled cut that commits today | loses its cut knot: [400] for [400, 500] |
+| CITY, integrated 1 and relief-60 2 | 3 stretch removals each, none at a finer end, none profiled |
+| the prototype's gates at 1 000 runs | kernel tx, invariants and io, 624 of 624 (before LINES 3 and 5 were added) |
+
+**The shift.** The parent's header allows one, the detail of refusals. There are two more, both wrong profiles put right (LINES 1
+and 5), which no derivation reaches. **The scope loan** for Q223: arr/bandUnion.ts and test/arr/bands/lay.test.ts (M0-a-09's);
+one item can do both halves.
+
+**The review (`review-part2.md`)**: ten changes, all folded; change 3 became LINE 5, changes 4 and 5 are proposed queue rows.
+
+### Queue rows proposed (none is in a round)
+
+1. A rekey onto an entity that already runs on one of the edges throws ('the element already carries …'); onto a chain of another
+   level standing apart, too (`evidence/rekeyjoin.log`, J1 and J3). Recommended: part 3's ruling on a rekey that joins covers both.
+2. A stretch of a chain whose edges have more than one level throws. Same recommendation.
+3. A `step` profile reads the other knot's value on a part whose chain order turns round after a cut. Recommended: M0-a-06, its own line.

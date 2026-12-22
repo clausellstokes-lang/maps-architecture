@@ -69,7 +69,16 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/tx.ts plat/packages/kernel/src/t
    }
 diff -ru ../spec-wt/plat/packages/kernel/src/tx/writers.ts plat/packages/kernel/src/tx/writers.ts
 --- ../spec-wt/plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:19:52.342190073 +0000
-+++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:35:55.452402945 +0000
++++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:53:42.440630663 +0000
+@@ -239,7 +239,7 @@
+   const at = new Map<VertexId, ProfileValue[]>();
+   for (const [v, vals] of old) if (keepVertex(v)) at.set(v, vals.slice());
+   const scalars = lines.map((ln) => (ln.vertices.some((v) => at.has(v)) ? null : scalarOfPart(oldLines, kls, ln.vertices)));
+-  if (lines.length > 0 && scalars.every((s) => s !== null)) return { at: new Map(), scalar: scalars[0] };
++  if (lines.length > 0 && scalars.every((s) => s !== null && sameValue(s, scalars[0] as ProfileValue))) return { at: new Map(), scalar: scalars[0] };
+   for (const c of cuts) {
+     if (at.has(c) || !lines.some((ln) => ln.vertices.includes(c))) continue;
+     at.set(c, [sampleAtVertex(oldLines, kls, c)]);
 @@ -311,8 +311,9 @@
      check(profiles.some((x) => roleId(x.knotRole) === kr), `removeEdges on a profiled chain needs its ${roleInfo(kr).name} profile (C-0185 (9))`);
    }

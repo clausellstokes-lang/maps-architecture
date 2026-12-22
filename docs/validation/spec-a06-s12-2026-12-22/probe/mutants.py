@@ -16,7 +16,7 @@ M=[('CLEAN',None,'','',[io,ar,fa,sp,iv]),
 ('a02 COPY-DRIFT','test/medial/support.ts','t | 61','t | 63',[ar])]
 for n,f,g,t in (('a02',R,'generationOf(stamp) < 0 || g < 0',ar),('a16',S,'generationOf(s) < 0 || g < 0',fa)):
     a,b=g.split(' || ')
-    M+=[(n+' STAMP-SIDE',f,g,a,[t]),(n+' ARENA-SIDE',f,g,b,[t]),(n+' BOTH',f,g,a+' && '+b,[t]),(n+' ALWAYS',f,g,'true',[t]),(n+' NEVER',f,g,'g !== g',[t]),(n+' LE',f,g,a.replace('< 0','<= 0')+' || '+b,[t])]
+    M+=[(n+' STAMP-SIDE',f,g,a,[t]),(n+' ARENA-SIDE',f,g,b,[t]),(n+' BOTH',f,g,a+' && '+b,[t]),(n+' ALWAYS',f,g,'true',[t]),(n+' NEVER',f,g,'g !== g',[t]),(n+' LE-STAMP',f,g,a.replace('< 0','<= 0')+' || '+b,[t]),(n+' LE-ARENA',f,g,a+' || '+b.replace('< 0','<= 0'),[t])]
 ck="check(row.role !== 'shape',"
 M+=[('a04 OFF',P,ck,"check(true,",[sp]),('a04 NO-ORDINAL-ONLY',P,ck,"check(row.role !== 'shape' || row.ordinal !== undefined,",[sp]),('a04 KIND',P,ck,"check(info.knot || info.indexed,",[sp])]
 M+=[('a14 FLAG-OFF',V,"if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) return 'the vertex is not split';","",[iv]),

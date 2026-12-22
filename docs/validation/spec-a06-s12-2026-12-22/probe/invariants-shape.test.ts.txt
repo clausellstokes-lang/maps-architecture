@@ -30,7 +30,7 @@ describe('Q184 (a)', () => {
   it('alone at degree 2', () => { const p = framed(); put(p, C, 'base:C'); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C'); expect(said(p)).toEqual(text('base:C', 'no other chain is at the vertex')); });
   it('read in the row\'s level: a finer rider guards nothing for an L1 row; one side alone suffices at the row\'s level', () => {
     const p = framed(); put(p, C, 'base:C', 1); put(p, [A[0], V, [2300, 1000]], 'base:R', 2); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C', 1);
-    expect(said(p)).toEqual(text('base:C', 'no other chain is at the vertex', 1));
+    expect(outgoing(p, at(p)).length).toBe(3); expect(said(p)).toEqual(text('base:C', 'no other chain is at the vertex', 1));
     const q = framed(); put(q, A, 'base:A', 1); put(q, [A[0], V], 'base:S', 1); const w = both(1, 1); shape(w, 'base:C', 1); expect(said(w)).toEqual([]);
   });
   it('one side only', () => { const p = framed(); put(p, C, 'base:C'); put(p, [A[0], V], 'base:S'); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C'); expect(outgoing(p, at(p)).length).toBe(2); expect(said(p)).toEqual([]); });
