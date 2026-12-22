@@ -152,8 +152,11 @@ def main():
     rc, out = pnpm('landed:verify', '--', 'flow-7')
     lines = [l for l in out.strip().splitlines() if 'ELIFECYCLE' not in l and 'landed:verify note' not in l]
     print('verify WHOLE | exit', rc, '|', '\n'.join(l[:300] for l in lines[-1 if rc == 0 else -8:]))
+    rs, out = pnpm('scan')   # the content scan of the merged tree (J844): 0 unreviewed hits, or the batch's text is reworded
+    lines = [l for l in out.splitlines() if ' hits (' in l or 'unreviewed' in l]
+    print('content scan | exit', rs, '|', '\n'.join(l[:200] for l in lines[-12:]))
     print('NEXT: git diff --stat; read the MERGED files; commit')
-    sys.exit(rc)
+    sys.exit(rc or rs)
 
 
 if __name__ == '__main__':

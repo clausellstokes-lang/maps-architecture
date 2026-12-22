@@ -241,7 +241,8 @@
    "lanes": [
     "build/M0-k-07",
     "check/M0-k-07"
-   ]
+   ],
+   "state": "landed: M0-k-06 S2 as fc4536c0, M0-k-07 F0 as f4cc6580 (J844); its gate owed, then archive"
   },
   {
    "letter": "FA",

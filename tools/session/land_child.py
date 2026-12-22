@@ -284,6 +284,14 @@ def land(args):
         print('WARNING: the whole landed:verify FAILS on this tree — read it before the commit is pushed:')
         for l in lines[-6:]:
             print('   ', l[:300])
+    # the content scan of the merged tree (J844): the round's own base may be older than the reviewed list, so the landing reads it
+    rc, out = run('corepack pnpm scan', cwd=f'{R}/plat')
+    lines = [l for l in out.splitlines() if ' hits (' in l or ' unreviewed' in l]
+    print('content scan |', (lines[-1] if lines else out.strip()[-200:])[:200])
+    if rc != 0:
+        print('WARNING: the content scan has an unreviewed hit — reword the text or review the hit before the commit is pushed:')
+        for l in [l for l in out.splitlines() if l.startswith('UNREVIEWED') or 'unreviewed' in l][:12]:
+            print('   ', l[:200])
     # 5. busy, plan, stage
     busy = [x for x in open(args.busy_file).read().strip().split(',') if x and x != args.item]
     busy_s = ','.join(busy)

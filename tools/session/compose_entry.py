@@ -29,7 +29,8 @@ RULES = ("THE RULES OF A HARDENING ROUND: (1) inside the item's owns and nowhere
          "(re-reading the source note or queue row), re-kills every pin's mutant, re-measures the refusal census, and judges new findings by the blocker rule only; a row left REPORTED with a stated contract "
          "reason is not a failing line; (8) THE CLEAN ROOM (J676 (2), J825): a file under docs/validation/ that THIS ENTRY names is the managing seat's own diagnosis or measurement of plat/, handed to you by the brief: you may "
          "open that file, and your CLEAN-ROOM row says so; nothing else under docs/validation/, docs/calibration/, docs/design/ or docs/digest-candidate/ is opened, listed or searched. Each line is whole without "
-         "the file: a seat that leaves it closed is right too. ")
+         "the file: a seat that leaves it closed is right too; (9) THE CONTENT SCAN (J844): when the base holds plat/docs/build/summaries/M0-k-07.json, each seat runs `corepack pnpm scan` in plat/ before it lands (ten seconds) and rewords "
+         "what its OWN text adds until the scan ends with 0 unreviewed; it never edits packages/testkit/baselines/denylist-allow.json (a hit it holds to be ours is reported with its check, file and line, never with the matched text). On an older base the scan is not run: the managing seat reads the merged tree at the landing. ")
 
 REDS = ("THE HEAD'S DECLARED REDS (2026-12-22), should a run of yours reach them, notes never a failing line of yours: Q152 — six tests of packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, "
         "hardening-s15.test.ts, restage.test.ts ×2); Q191 and Q206 — SEED-DEPENDENT, the same item's derived.test.ts (its 'line 9': 'straight lanes …', at some seeds 'bent lanes and slits …') and testkit's "
