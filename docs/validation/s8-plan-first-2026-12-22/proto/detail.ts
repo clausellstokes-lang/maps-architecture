@@ -3,7 +3,7 @@ import { err, ok, type FaceId, type Overlay } from '@plat/kernel';
 import { exactRegionOfFace } from '../../../packages/kernel/src/arr/kerbExact.js';
 import { runS8, type S8Input, type S8Output } from '@plat/layout';
 import { streetGraph } from '@plat/testkit';
-import { metricDocOf } from '../fusion/measure.js';
+import { junctionRow, metricDocOf, turnRow } from '../fusion/measure.js';
 import { derive, type RunKind } from '../fusion/runs.js';
 import { geoNamed, nameOf } from './geo2.js';
 import { loader } from './load.js';
@@ -23,6 +23,8 @@ for (const run of get('--run', 'fusion').split(',') as RunKind[]) for (let s = N
   blocks.forEach((b, i) => { const k = inf.blockFaces[i].kerb; const a = k.length > 2 ? area(k) : 0; if (a < 600) add('under600'); if (a < 400) add('under400'); add(String(b.interior)); for (const t of turns(k, true)) add(t < 1 ? 'v<1' : t <= 15 ? 'v1-15' : 'v>15'); });
   const ln = new Set(lanes.map((l) => l.id)); const four: unknown[] = []; const dist = new Map<string, string>(); { let q = 0; const L = d.model.data.get('lanes') as { id: string }[]; for (const r of inf.report.districts) for (let i = 0; i < r.lanes; i += 1) dist.set(L[q++].id, r.district); }
   for (const n of streetGraph(doc).nodes) { if (n.degree === 1) add('deg1'); else if (n.degree === 3) add('deg3'); else if (n.degree === 4) add('deg4'); else if (n.degree > 4) add('deg5+'); if (n.degree < 4) continue; const at = { x: n.at.x * 100, y: n.at.y * 100 }; const near = (q: P): boolean => Math.hypot(q.x - at.x, q.y - at.y) <= 210; const E: { p: P; d: string }[] = []; for (const w of doc.ways) for (const q of [w.line[0], w.line[w.line.length - 1]]) if (near(q)) E.push({ p: q, d: ln.has(w.id) ? String(dist.get(w.id.split('#')[0])) : '' }); const el = E.filter((q) => q.d !== ''); const pts = new Set(E.map((q) => `${q.p.x},${q.p.y}`)).size; const kind = el.length === 0 ? 'streets only' : el.length === 1 ? 'one lane and a street end' : `${new Set(el.map((q) => q.d)).size > 1 ? 'two districts' : 'one district'}, ${pts > 1 ? 'two T near each other' : 'one vertex'}`; add(`4:${kind}`); four.push([at.x, at.y, kind]); }
+  { const q: P[] = []; for (const l of lanes) q.push(l.line[0], l.line[l.line.length - 1]); for (let i = 0; i < q.length; i += 1) for (let j = i + 1; j < q.length; j += 1) { const g = Math.hypot(q[i].x - q[j].x, q[i].y - q[j].y); if (g < 1) add('gap:00 same vertex'); else if (g < 1000) add(`gap:${String(Math.ceil(g / 50)).padStart(2, '0')} up to ${(Math.ceil(g / 50) * 0.5).toFixed(1)} m`); } }
+  R.cutM = Math.round(inf.report.districts.flatMap((r) => r.laneLengths).reduce((a, l) => a + l.lengthCm, 0) / 100); const steps: number[] = []; void steps;
   R.refused = inf.report.refused.length; R.unresolved = inf.blockFaces.filter((b) => b.how === 'unresolved').length; for (const r of inf.report.districts) for (const u of r.rungs) { if (u.outcome === 'refused' || u.outcome === 'none') { if (String(u.why).startsWith('portal') || u.why === 'landing' || String(u.why).includes('contin') || u.why === 'needle' || u.why === 'crossing' || u.why === 'angle') add(`ref:${u.rung}/${u.why}`); } else add(`rung:${u.rung}/${u.outcome}`); }
-  console.log(JSON.stringify({ mode, run, seed: s, R, ...(A.includes('--four') ? { four } : {}) }));
+  console.log(JSON.stringify({ mode, run, seed: s, R, ...(A.includes('--four') ? { four } : {}), ...(A.includes('--areas') ? { junction: { ...junctionRow(doc) }, turns: turnRow(doc).bins, areas: blocks.map((_, i) => { const k = inf.blockFaces[i].kerb; return k.length > 2 ? Math.round(area(k) * 10) / 10 : 0; }), cuts: inf.report.districts.flatMap((r) => r.laneLengths.map((l) => Math.round(l.lengthCm) / 100)) } : {}) }));
 }

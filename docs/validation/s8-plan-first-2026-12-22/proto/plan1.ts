@@ -12,6 +12,8 @@ import { cornerScale, cutCells, M_TO_CM, RAD_PER_CDEG, type CutCells, type CutPl
 import { portalGap } from '../../../packages/layout/src/infill/portals.js';
 import { canonicalRings, insideFace, lengthAt, lineLength } from '../../../packages/layout/src/infill/sides.js';
 import { cutClass, drawWidthExponent, widthCells, widthOf, type CutClass, type WidthCells } from '../../../packages/layout/src/infill/width.js';
+import { place } from './place.js';
+import { thickness } from './fast2.js';
 import { BASE_GEO, type Geo } from './geo1.js';
 import type { Line, World, WPortal } from './world.js';
 
@@ -29,9 +31,11 @@ export interface Ctx {
 export interface PlanLane { cell: number; index: number; pts: number[]; v: number[]; cls: CutClass; widthCm: number; lengthCm: number; slit: boolean; line: number; rows: { v: number; kind: 'junction' | 'portal'; index: number; spineLine: number; seam: number }[]; ends: [number, number]; jends: [number, number]; }
 export interface PlanBlock { cell: number; index: number; kerb: readonly LatticePoint[]; how: 'stop' | 'court' | 'work' | 'empty' | 'unresolved'; depthClass: string; interior: string; reach: string; seeds: LatticePoint[]; depth: number; face: number; faces: number[]; }
 export interface PlanJunction { cell: number; index: number; v: number; arms: number[]; kind: 'T' | 'X' | 'end' }
-export interface DistrictPlan { lanes: PlanLane[]; blocks: PlanBlock[]; junctions: PlanJunction[]; rungs: string[]; work: { kernelCalls: number; recursionDepth: number; candidates: number }; workCut: string[]; p: number; lRef: number; portalN: number; faces: number; warnings: Record<string, number>; residue: number; built: number; reads: { kerb: number; place: number }; /** every end tried: x, y, its way (−1 none), the lane's width */ tried: number[] }
+export interface DistrictPlan { /** per stopped block, its corners that stood before the plan and the streets at each in the finished plan */ stood: { b: number; vs: number[]; n: number[] }[]; lanes: PlanLane[]; blocks: PlanBlock[]; junctions: PlanJunction[]; rungs: string[]; work: { kernelCalls: number; recursionDepth: number; candidates: number }; workCut: string[]; p: number; lRef: number; portalN: number; faces: number; warnings: Record<string, number>; residue: number; built: number; reads: { kerb: number; place: number }; /** every end tried: x, y, its way (−1 none), the lane's width */ tried: number[] }
 
 const S8 = STAGES.S8; const S6 = STAGES.S6;
+/** L_ref: the district's long extent (the major side of its outlines' box), read once at the stage's entry. */
+export function extentOf(w: World): number { const pts: LatticePoint[] = []; for (const f of w.faces) pts.push(...(canonicalRings([w.pts(w.walk(f.outer))])[0] ?? [])); const b = obb(pts.length >= 3 ? hullOf(pts) : pts); return Math.max(1, b.ok ? b.value.majorCm : 0); }
 export const banKey = (q: readonly { x: number; y: number }[]): string => q.map((a) => `${a.x},${a.y}`).join(' ');
 const ATT = LATTICE.attractCm; const ATT2 = ATT * ATT; const MIN2 = LATTICE.minEdgeCm * LATTICE.minEdgeCm;
 
@@ -126,21 +130,21 @@ export class Planner {
   }
   // ---- the landing and the contact decision (faces/common.ts planCut, on the face's own rings) ---------------------
   land(fv: View, q: { x: number; y: number }): Land | null {
+    // the nearest vertex, else the nearest edge, of the whole district copy (the streets that leave its vertices included), as the insertion's
+    // attraction reads the arena; where that is not on this face's rings the end lands on another face and the cut is refused (§3.6 (1))
     const w = this.w; const X = w.vx; const Y = w.vy; const O = w.org; let best = -1; let bd = Infinity;
-    for (const ring of fv.walks) for (const h of ring) { const v = O[h]; const d = (X[v] - q.x) * (X[v] - q.x) + (Y[v] - q.y) * (Y[v] - q.y); if (d <= ATT2 && (d < bd || (d === bd && best >= 0 && (Y[v] < Y[best] || (Y[v] === Y[best] && X[v] < X[best]))))) { bd = d; best = v; } }
-    const atV = (v: number): Land => ({ kind: 'v', v, x: X[v], y: Y[v], rings: fv.walks.flatMap((ring, i) => (ring.some((h) => O[h] === v) ? [i] : [])) });
+    for (let v = 0; v < X.length; v += 1) { const dx = X[v] - q.x; if (dx > ATT || dx < -ATT) continue; const dy = Y[v] - q.y; const d = dx * dx + dy * dy; if (d <= ATT2 && (d < bd || (d === bd && (Y[v] < Y[best] || (Y[v] === Y[best] && X[v] < X[best]))))) { bd = d; best = v; } }
+    const atV = (v: number): Land | null => { const rings = fv.walks.flatMap((ring, i) => (ring.some((h) => O[h] === v) ? [i] : [])); return rings.length === 0 ? null : { kind: 'v', v, x: X[v], y: Y[v], rings }; };
     if (best >= 0) return atV(best);
-    let eh = -1; let ed = Infinity; let er = -1;
-    fv.walks.forEach((ring, ri) => { for (const h of ring) { const a = O[h]; const b = O[h ^ 1]; const ux = X[b] - X[a]; const uy = Y[b] - Y[a]; const l2 = ux * ux + uy * uy; const dt = (q.x - X[a]) * ux + (q.y - Y[a]) * uy; if (!(dt > 0 && dt < l2)) continue; const o = ux * (q.y - Y[a]) - uy * (q.x - X[a]); if (o * o > ATT2 * l2) continue; const d = o * o / l2; if (d < ed) { ed = d; eh = h; er = ri; } } });
-    if (eh < 0) return null;
+    let ep = -1; let ed = Infinity;
+    for (let h = 0; h < O.length; h += 2) { const a = O[h]; const b = O[h + 1]; const ax = X[a]; const bx = X[b]; if ((ax < bx ? ax : bx) > q.x + ATT || (ax > bx ? ax : bx) < q.x - ATT) continue; const ay = Y[a]; const by = Y[b]; if ((ay < by ? ay : by) > q.y + ATT || (ay > by ? ay : by) < q.y - ATT) continue; const ux = bx - ax; const uy = by - ay; const l2 = ux * ux + uy * uy; const dt = (q.x - ax) * ux + (q.y - ay) * uy; if (!(dt > 0 && dt < l2)) continue; const o = ux * (q.y - ay) - uy * (q.x - ax); if (o * o > ATT2 * l2) continue; const d = o * o / l2; if (d < ed) { ed = d; ep = h >> 1; } }
+    if (ep < 0) return null; let eh = -1; let er = -1; for (let i = 0; i < fv.walks.length && eh < 0; i += 1) for (const h of fv.walks[i]) if (h >> 1 === ep) { eh = h; er = i; break; } if (eh < 0) return null;
     // the canonical direction of the split: from the pair's even side, as its arena twin
     const s = O[eh]; const t = O[eh ^ 1]; const ux = X[t] - X[s]; const uy = Y[t] - Y[s]; const l2 = ux * ux + uy * uy; const k = ((q.x - X[s]) * ux + (q.y - Y[s]) * uy) / l2; const fx = X[s] + k * ux; const fy = Y[s] + k * uy;
     const da = (fx - X[s]) ** 2 + (fy - Y[s]) ** 2; const db = (fx - X[t]) ** 2 + (fy - Y[t]) ** 2;
     if (da <= ATT2 || db <= ATT2) return atV(da <= ATT2 && !(db <= ATT2 && db < da) ? s : t);
-    const n = nearestLattice(fx, fy); if ((globalThis as any).__dbg !== undefined && Math.abs(n.x - (globalThis as any).__dbg[0]) < 3 && Math.abs(n.y - (globalThis as any).__dbg[1]) < 3) console.log('LAND', q, 'foot', fx, fy, n, 'edge', X[s], Y[s], X[t], Y[t], w.pch[eh >> 1].map((c) => w.chains[c].key));
+    const pl = place(w, s, t, { x: fx, y: fy }); if ('vertex' in pl) { this.reads.place += 1; return atV(pl.vertex); } const n = pl.at;
     const rings = [er]; fv.walks.forEach((ring, i) => { if (i !== er && ring.includes(eh ^ 1)) rings.push(i); });
-    // clearance (iii): an edge of the face that is no neighbour of the split edge nearer than minEdge sends the end elsewhere
-    for (const ring of fv.walks) for (const h of ring) { const a = O[h]; const b = O[h ^ 1]; if (a === s || a === t || b === s || b === t) continue; if (segD2(n.x, n.y, X[a], Y[a], X[b], Y[b]) < MIN2) { this.reads.place += 1; return null; } }
     return { kind: 's', h: eh, x: n.x, y: n.y, rings };
   }
   contact(fv: View, chain: readonly LatticePoint[]): { from: Land; to: Land; pts: { x: number; y: number }[] } | null {
@@ -286,12 +290,20 @@ export class Planner {
       for (let i = 0; i < lines.length && !cut && this.stopped === null; i += 1) {
         const cand = this.spineCand(fv, lines[i], wd); if (cand === null) continue; const t = this.tryOn(fv, cand, it.cell, treat === 'back_lane' ? 'lane' : 'alley', false);
         if (!t.ok) { if (i === 0) why = t.why; if (i === 0 && t.why === 'slit') lines.push(...offsetSpines(rings, lines[0], wd / 2 + 2 * ATT)); continue; }
-        cut = true; this.rungs.push('deep/cut'); seeds = []; faces = t.children; for (const ch of t.children) { const f = this.w.faces[ch]; this.reads.kerb += 1; const kr = this.g.kerb(this.w, [this.w.walk(f.outer), ...f.holes.map((h) => this.w.walk(h))]); for (const r of outers(kr)) { const s = this.g.seed(withHoles(kr, r)); if (s !== null && insidePart(rings, s)) { seeds.push(s); break; } } }
+        cut = true; this.rungs.push('deep/cut'); seeds = []; faces = t.children; for (const ch of t.children) { const f = this.w.faces[ch]; this.reads.kerb += 1; const kr = this.g.kerb(this.w, [this.w.walk(f.outer), ...f.holes.map((h) => this.w.walk(h))]); for (const r of outers(kr)) { const part = withHoles(kr, r); if (thickness(part) < ATT) continue; const s = this.g.seed(part); if (s !== null && insidePart(rings, s)) seeds.push(s); } }
       }
       if (!cut) { this.warn('W_DEEP_SPINE_REFUSED'); interior = 'court'; this.rungs.push(`deep/refused/${why}`); }
     }
+    if (how === 'stop' && faces.length === 1) { const vs: number[] = []; for (const f of [this.w.faces[it.face]]) for (const h of [f.outer, ...f.holes]) for (const g of this.w.walk(h)) vs.push(this.w.org[g]); this.stood.push({ b: this.blocks.length, vs, n: vs.map((v) => this.w.vout[v].length) }); }
     this.blocks.push({ cell: it.cell, index: it.index, kerb: rings[0] ?? [], how, depthClass, interior, reach: interior === 'court' || interior === 'rear_plots' ? reach : 'open', seeds, depth: it.depth, face: it.face, faces });
     if (it.depth > this.work.recursionDepth) this.work.recursionDepth = it.depth;
+  }
+  /** The blocks that stopped, with the streets at each corner as they stood then. */
+  readonly stood: { b: number; vs: number[]; n: number[] }[] = []; reread = 0; moved = 0;
+  /** The district's net complete: a block at one of whose corners a street has ended since it stopped is read again (its road edge there may have changed: a cap gone, a wedge filled). */
+  settle(): void {
+    const w = this.w; for (const q of this.stood) { if (!q.vs.some((v, i) => w.vout[v].length !== q.n[i])) continue; this.reread += 1; const b = this.blocks[q.b]; const f = w.faces[b.face]; const now = component(this.g.kerb(w, [w.walk(f.outer), ...f.holes.map((h) => w.walk(h))])); if (now === null) continue;
+      if (now[0].length === b.kerb.length && now[0].every((p, i) => p.x === b.kerb[i].x && p.y === b.kerb[i].y)) continue; this.moved += 1; const s = this.g.seed(now); (b as { kerb: readonly LatticePoint[] }).kerb = now[0]; if (s !== null) b.seeds = [s]; }
   }
   spineCand(fv: View, sp: { origin: XY; dir: XY }, wd: number): Candidate | null {
     const rings = fv.kf.rings; const f = this.g.rayHit(rings, sp.origin, sp.dir, 0.5); const b = this.g.rayHit(rings, sp.origin, { x: -sp.dir.x, y: -sp.dir.y }, 0.5); if (f === null || b === null) return null;
@@ -330,18 +342,18 @@ export class Planner {
     this.rungs.push('unresolved/block/ladder'); this.makeBlock(fv, it, 'unresolved'); return [];
   }
   why = '';
+  /** the district's three work limits, from its area as the copy stands */
+  readLimits(): { kernelCalls: number; recursionDepth: number; candidates: number } { const w = this.w; const c = this.c; let area = 0; for (const f of w.faces) { const r = canonicalRings([w.pts(w.walk(f.outer))])[0] ?? []; if (r.length > 0) area += Math.abs(area2(r)) / 2; } const cn = counts(area, this.eLo); const scope = { kind: 'district' as const, id: c.district }; const wl = c.wl ?? loadWorkLimits(); return { kernelCalls: workLimitOf(wl.law('cut.kernelCalls'), scope, cn), recursionDepth: workLimitOf(wl.law('cut.recursionDepth'), scope, cn), candidates: workLimitOf(wl.law('cut.candidates'), scope, cn) }; }
   run(): DistrictPlan {
-    const w = this.w; const c = this.c; let area = 0; const pts: LatticePoint[] = [];
-    const n = w.faces.length; for (let i = 0; i < n; i += 1) { const r = canonicalRings([w.pts(w.walk(w.faces[i].outer))])[0] ?? []; if (r.length > 0) area += Math.abs(area2(r)) / 2; pts.push(...r); }
-    const cn = counts(area, this.eLo); const scope = { kind: 'district' as const, id: c.district }; const wl = c.wl ?? loadWorkLimits();
-    this.limits = c.limits ?? { kernelCalls: workLimitOf(wl.law('cut.kernelCalls'), scope, cn), recursionDepth: workLimitOf(wl.law('cut.recursionDepth'), scope, cn), candidates: workLimitOf(wl.law('cut.candidates'), scope, cn) };
-    this.p = drawWidthExponent(this.stream(entityKey(c.seedKey, c.lineage, c.key), 'cut.width'), this.wc).p; const bx = obb(pts.length >= 3 ? hullOf(pts) : pts); this.lRef = w.entryL ?? Math.max(1, bx.ok ? bx.value.majorCm : 0); w.entryL = this.lRef;
+    const w = this.w; const c = this.c; const n = w.faces.length; this.limits = c.limits ?? this.readLimits();
+    this.p = drawWidthExponent(this.stream(entityKey(c.seedKey, c.lineage, c.key), 'cut.width'), this.wc).p; this.lRef = w.entryL ?? extentOf(w); w.entryL = this.lRef;
     for (let ci = 0; ci < n; ci += 1) {
       this.cellHash.push(lineageHash({ arena: c.key, unit: c.lineage as LineageHash, stage: S6 as StageId, epoch: c.epoch, index: ci, reroll: c.reroll })); this.counters.push(1);
       const stack: Pending[] = [{ face: ci, hash: this.hashIn(this.cellHash[ci], 0), index: 0, depth: 0, cell: ci }];
       while (stack.length > 0) { const next = this.ladder(stack.pop() as Pending); for (let i = next.length - 1; i >= 0; i -= 1) stack.push(next[i]); }
     }
-    return { lanes: this.lanes, blocks: this.blocks, junctions: this.junctions, rungs: this.rungs, work: this.work, workCut: this.workCut, p: this.p, lRef: this.lRef, portalN: this.portalIndex, faces: w.faces.length, warnings: this.warnings, residue: this.residue, built: this.built, reads: this.reads, tried: this.tried };
+    this.settle(); this.warnings['settle: read again'] = this.reread; this.warnings['settle: moved'] = this.moved;
+    return { lanes: this.lanes, blocks: this.blocks, junctions: this.junctions, rungs: this.rungs, work: this.work, workCut: this.workCut, p: this.p, lRef: this.lRef, portalN: this.portalIndex, faces: w.faces.length, warnings: this.warnings, residue: this.residue, built: this.built, reads: this.reads, tried: this.tried, stood: this.stood.map((q) => { const vs = q.vs.filter((v) => w.av[v] >= 0); return { b: q.b, vs, n: vs.map((v) => w.vout[v].length) }; }).filter((q) => q.vs.length > 0) };
   }
 }
 export function splitEdge(w: World, h: number, x: number, y: number): number {

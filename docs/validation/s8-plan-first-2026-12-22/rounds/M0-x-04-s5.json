@@ -1,0 +1,14 @@
+{
+ "id": "M0-x-04",
+ "tag": "s5",
+ "scan": "packages/layout/test/pipeline",
+ "rows": "for the plan-first form of S8 (J824): districts of one group planned side by side.",
+ "this": "THIS ROUND: ONE LINE, the last of the set and OPTIONAL: on two real cores it takes S8 from 1.7 and 2.2 s to 1.3 and 1.7 s, warm, and gives nothing in a cold process. It DEPENDS on M0-b-03 S10. OWNS: plat/packages/layout/src/pipeline/base.ts and plat/packages/layout/test/pipeline/base/, and by this round a new file for the pool. NO SHIFT: one root whatever the pool.",
+ "lines": [
+  {
+   "line": "LINE 1 - A GROUP'S DISTRICTS ARE PLANNED ONE AFTER ANOTHER.",
+   "evidence": "docs/validation/s8-plan-first-2026-12-22/proto/pool.ts, README section 5: transfer 50 to 90 ms a city; the largest district of each group bounds the gain (about 90 and 130 ms on four perfect workers).",
+   "required_change": "SOURCE: a plan pool of 0 to 3 workers (section 4.1's derivation pool, no SharedArrayBuffer where the host has none), each job a district's copy and its context as plain data, WITH the three work limits as numbers and never the table (review.md finding 6: the table cannot be sent and the prototype hung), the largest district first, the writes on the generation worker in lineage order. A worker that throws or dies, or does not answer in time, fails the job with its reason, and the generation worker plans that district itself. PIN: one root for 0, 1, 2 and 3 workers on six towns; the same with a limit reached; a planted throw and a planted silent worker, both ending with the same root. MUTANTS: results taken in order of arrival; the failed job dropped."
+  }
+ ]
+}
