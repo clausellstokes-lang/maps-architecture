@@ -73,7 +73,7 @@ def main():
     stamp = time.strftime('%Y-%m-%d %H:%MZ', time.gmtime(now))
     for k in kids:
         letter, branch, lanes = k['letter'], k['branch'], k['lanes']
-        created = epoch(k['created'], '%Y-%m-%dT%H:%M:%SZ')
+        created = epoch(k['created'], '%Y-%m-%dT%H:%M:%SZ' if k['created'].count(':') == 2 else '%Y-%m-%dT%H:%MZ')
         if not a.no_fetch:
             git(a.repo, 'fetch', '-q', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}')
         rc, out, _ = git(a.repo, 'log', '-1', '--format=%ct', f'origin/{branch}')

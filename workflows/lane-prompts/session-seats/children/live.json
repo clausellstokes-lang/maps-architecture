@@ -255,7 +255,7 @@
    "letter": "FB",
    "session": "session_01FE9mEvoMtCr8jjygqZd5Fr",
    "branch": "wip/child-m1spec",
-   "created": "2026-12-22T18:29Z",
+   "created": "2026-12-22T18:29:00Z",
    "round": "M1's BUILD SPEC, a draft (docs/build-prep/M1/; launch-FB.md; J834): the hand-downs, the refreshed inventory, the plan, the items, a validator, the check",
    "lanes": [],
    "silent_minutes": 240
@@ -290,7 +290,7 @@
    "name": "site-251",
    "session": "session_01FE9mEszWWRhu9GjbXmmWJs",
    "what": "site bench, CITY, seeds 251-300",
-   "state": "running"
+   "state": "done 18:38Z: 200 towns, 2 refused (seed 277, a wall that branches: gone on M0-c-02 S7's tree), 23 of 198 rivers without a centre line (Q221); archived"
   },
   {
    "name": "site-301",

@@ -28,3 +28,6 @@ m26 none of the wards kept at N_d 1, 2 -> red: seat
 m27 the walk crosses water -> red: seat
 m28 the walk leaves the anchor's side -> red: seat
 m29 a scrap across a street and a setback line stays (both sites) -> red: pocket
+m30 the shortest edge first -> red: street
+m31 the district before the strip of the scrap's side -> red: pocket
+m32 a strip across a street refused -> red: pocket

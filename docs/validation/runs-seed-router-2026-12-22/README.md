@@ -29,3 +29,20 @@ Xeon(R):4cpu:16gib`. A lawful outcome is one of the edge packets' classes (absor
 
 No lawful input was refused. The eight blocks beyond the bound are the class round 2B (M0-a-09 S22, S23) and the plan-first rounds (J824) answer with
 the exact kerb; they are fixtures for both. The last row is the reading J833 rests on: the skeleton bar is met on the use a stage asks for.
+
+## site-251: the site towns at CITY, seeds 251 to 300, both reliefs, both configurations (16:26 – 18:38Z, 3 workers): 200 runs
+
+| | relief-60 default | relief-60 coarse | relief-3000 default | relief-3000 coarse |
+|---|---|---|---|---|
+| derived to S6 | 49 of 50 | 49 of 50 | 50 of 50 | 50 of 50 |
+| districts, median (N_d 18) | 49 | 48 | 93.5 | 93.5 |
+| district faces without a spine | 4 of 3 686 | 4 of 3 723 | 116 of 5 470 | 116 of 5 470 |
+| RIVERS WITHOUT A SPINE | 8 of 49 | 8 of 49 | 2 of 50 | 5 of 50 |
+
+- **The refusal** is one town in both configurations: relief-60 seed 277, S5 `E_INVARIANT`, a wall that branches. It is the class of Q173 and Q187 (a)
+  (the trace's pull draws a pinned gate's neighbour). On M0-c-02 S7's tree (`wip/child-c02s7b` @ e2df24b7) this seat derived the seed at CITY: all
+  four runs reach S6 without a bug entry. The seed is a fixture for that landing, no new row.
+- **The rivers.** 23 of 198 here, and with the 36 seeds of site-201 that are in, 40 of 344 (31 `validator.faces`, 9 `validator.planarity`; relief-60
+  33 of 172, relief-3000 7 of 172): `river-spine-cases.json`. The committed summary counts the same class on seeds 1 to 200 before M0-a-11 S6 and S7
+  (62 of 799), so those rounds did not reach it. A town has one river, so a count over all faces hid it (Q197's "one face in 40 107"): Q221.
+- The districts' count is Q217's (M0-e-04 S7 brings it to N_d); the district faces' causes are `contract.notSimple` (214) and `sharpCorner` (26), Q180 (c).
