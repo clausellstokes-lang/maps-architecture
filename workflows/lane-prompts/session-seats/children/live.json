@@ -284,9 +284,9 @@
   },
   {
    "letter": "FE",
-   "session": "",
+   "session": "session_01FE9mEvZc8wbPk23QmUiWYD",
    "branch": "wip/child-a06s12",
-   "created": "2026-12-22T19:20:00Z",
+   "created": "2026-12-22T19:18:23Z",
    "round": "SPEC: five small rounds after the role row (M0-a-15 S3, M0-a-02 S5, M0-a-16 S5, M0-a-14 S4, M0-a-04 S9), M0-a-06 S12 (Q194, Q223), M0-a-06 S13 with M0-a-13 S4 (Q181); docs/validation/spec-a06-s12-2026-12-22/brief.md",
    "lanes": [],
    "silent_minutes": 240
