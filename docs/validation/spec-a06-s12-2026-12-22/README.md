@@ -78,13 +78,13 @@ Ruled by the parent: M0-a-14's tag is S5; Q184 (a)'s design sentence goes into a
 
 | entry | what is in it | from |
 |---|---|---|
-| M0-a-06 S11 | all of tx/'s writers, ten lines: the contracts leg's four, then N-s9-1 with N-s9c-4, Q194, the stretch over every knot, and queue rows 3, 4, 1 with 2 below | `make-round-a06-s11.py` |
+| M0-a-06 S11 | all of tx/'s writers, eleven lines: the contracts leg's four, then N-s9-1 with N-s9c-4, Q194, the stretch over every knot, queue rows 3, 4, 1 with 2 below, and the row a rekey of one role takes from the whole entity | `make-round-a06-s11.py` |
 | M0-a-06 S13 | relevel.ts: Q181, Q228 with Q195's half, the invalid arena (queue row 5) with M0-a-14's loan | `make-rounds-part3.py` |
 | M0-a-13 S4 | Q196 and a pin, S13's second leg | `make-rounds-part3.py` |
 | M0-a-05 S21 | the third leg: insertChain writes the row, the bends too | `make-rounds-part3.py` |
 
 The tag S12 is gone; `round-a06-s12.json` stays as the text S11's generator reads. Q223 is M0-a-09 S23's. Order: S10, S18, S21, then S13
-with M0-a-13 S4; S11 needs S10 alone.
+with M0-a-13 S4; S11 needs S10 alone, AND NOW COMES BEFORE S21 (its LINE 11).
 
 **The guard reads the run's level or coarser** (`evidence/guard-level.txt`): with an L3 stranger beside the line, a guard that reads every
 level changes the L2 digest in 2 of 924 placings, the ruled one in none; those 2 removals are refused by the clearance row.
@@ -93,6 +93,20 @@ level changes the L2 digest in 2 of 924 placings, the ruled one in none; those 2
 
 **Can a real town reach the invalid arena? Not on the four derivations counted**: 94 commits, 10 that remove, none that demotes, none that
 removes or demotes under anything finer, no second record after any commit (integrated 1; relief-60 1, 2, 3).
+
+### The review of part 3 (`review-part3.md`, on the cut before J843): seventeen changes
+
+| change | what became of it |
+|---|---|
+| 1 | FOLDED, the serious one: the row alone straightened a chain that a join, a second role or a warp had bent (380.75 cm; an invalid arena once). S13 LINE 2 has a bound of 1.42 cm; the five cases are pins. Run again here: J, R, S unmoved, the recipe 0 of 700 random and 0 of 1 758 orders, the ring keeps its 295 points |
+| 2 | declared, not closed: a joined or warped bend of 0.71 to 1.42 cm. FOR THE PARENT TO RULE: letting rekey and warp write the row would close it and give up 'insertChain, and nothing else' |
+| 3, 4, 5, 6, 13, 14 | folded in S13 LINES 1 and 2, and S11 LINE 10 |
+| 7, 8, 10, 11 | folded in S21; its row counts are to be measured again |
+| 9 | folded as proposed (the re-insertion compared with the rows taken out). FOR THE PARENT TO RULE: it reads §13.1 as a sentence about geometry |
+| 12 | folded in S11 LINE 10 and built: on a shared stretch `to`'s profile holds |
+| 15 | folded in design-rule-3.md |
+| 16 | the logs are in `evidence/`, or the figure is gone |
+| 17 | S11 LINE 11, new |
 
 ### Queue row 7: who removes, what each does with a refusal, and why two strangers stay apart
 

@@ -1,0 +1,1 @@
+import {load,cfg,HEAD} from './lib.mts'; const k=await load('rev3'); const {WP,TX,T,A,IC}=k; const W=await import('/home/user/maps-scratch/rev3/plat/packages/kernel/test/warp/support.ts'); console.log(Object.keys(W).join(' '));
