@@ -45,16 +45,14 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
   for (const i of pinned) isPinned[closed && i === n ? 0 : i] = 1;
   const distinct = new Set(V.map((q) => `${q.x},${q.y}`)).size;
   if (n < 2 || distinct < 2) return err('E_DEGENERATE', 'empty');
-  // The obstacles' edges in a packed index, and their vertices.
+  // The obstacles' edges in a packed index; each of their vertices is one edge's first end.
   const oseg: number[] = [];
-  const opts: number[] = [];
   for (const ring of obstacles) {
     for (let i = 0; i < ring.length; i++) {
       const a = ring[i];
       const b = ring[(i + 1) % ring.length];
       check(Number.isInteger(a.x) && Number.isInteger(a.y), 'an obstacle is a ring of lattice points');
       oseg.push(a.x, a.y, b.x, b.y);
-      opts.push(a.x, a.y);
     }
   }
   const m = oseg.length / 4;
@@ -89,7 +87,6 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
   const removable = (i: number): boolean => {
     if (alive[i] === 0 || isPinned[i] === 1 || refused[i] === 1) return false;
     if (prev[i] < 0 || next[i] < 0) return false; // an open chain's ends
-    if (closed && count <= 3) return false;
     const a = prev[i];
     const c = next[i];
     return short(a, i) || short(i, c) || angleBelow(X(a), Y(a), X(i), Y(i), X(c), Y(c), cosFloor);
@@ -102,6 +99,18 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
     const ay = Y(a);
     const cx = X(c);
     const cy = Y(c);
+    const ix = X(i);
+    const iy = Y(i);
+    // The boxes of the new segment and of the triangle it cuts off: what lies wholly beside a box does not meet what is
+    // in it; what touches a box is tested exactly.
+    const x0 = Math.min(ax, cx);
+    const x1 = Math.max(ax, cx);
+    const y0 = Math.min(ay, cy);
+    const y1 = Math.max(ay, cy);
+    const tx0 = Math.min(x0, ix);
+    const tx1 = Math.max(x1, ix);
+    const ty0 = Math.min(y0, iy);
+    const ty1 = Math.max(y1, iy);
     // The chain's other segments.
     for (let j = 0; j < n; j++) {
       if (alive[j] === 0 || next[j] < 0 || j === i || next[j] === i) continue;
@@ -120,40 +129,54 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
         if (orient2d(sx, sy, X(o), Y(o), X(t), Y(t)) === 0 && (X(o) - sx) * (X(t) - sx) + (Y(o) - sy) * (Y(t) - sy) > 0) return false;
         continue;
       }
+      if ((jx < x0 && kx < x0) || (jx > x1 && kx > x1) || (jy < y0 && ky < y0) || (jy > y1 && ky > y1)) continue;
       if (segmentsMeet(ax, ay, cx, cy, jx, jy, kx, ky)) return false;
     }
     // The obstacles (through the index).
     if (tree !== null) {
-      for (const e of searchPacked(tree, Math.min(ax, cx), Math.min(ay, cy), Math.max(ax, cx), Math.max(ay, cy))) {
+      for (const e of searchPacked(tree, x0, y0, x1, y1)) {
         if (segmentsMeet(ax, ay, cx, cy, oseg[4 * e], oseg[4 * e + 1], oseg[4 * e + 2], oseg[4 * e + 3])) return false;
       }
     }
     // Nothing changes side: the cut-off triangle holds no other vertex.
-    const ix = X(i);
-    const iy = Y(i);
     for (let j = 0; j < n; j++) {
       if (alive[j] === 0 || j === i || j === a || j === c) continue;
-      if (inTriangle(X(j), Y(j), ax, ay, ix, iy, cx, cy)) return false;
+      const jx = X(j);
+      const jy = Y(j);
+      if (jx < tx0 || jx > tx1 || jy < ty0 || jy > ty1) continue;
+      if (inTriangle(jx, jy, ax, ay, ix, iy, cx, cy)) return false;
     }
-    for (let k = 0; k < opts.length; k += 2) if (inTriangle(opts[k], opts[k + 1], ax, ay, ix, iy, cx, cy)) return false;
+    // An obstacle's vertices are its edges' first ends: the edges whose boxes meet the triangle's hold every one inside it.
+    if (tree !== null) {
+      for (const e of searchPacked(tree, tx0, ty0, tx1, ty1)) {
+        const px = oseg[4 * e];
+        const py = oseg[4 * e + 1];
+        if (px >= tx0 && px <= tx1 && py >= ty0 && py <= ty1 && inTriangle(px, py, ax, ay, ix, iy, cx, cy)) return false;
+      }
+    }
     return true;
   };
+  // Each vertex's effective area, +∞ where it is not removable: a vertex's bounds and area read its two neighbours alone,
+  // so both are taken again only for the two neighbours of the vertex that went.
+  const areas = new Float64Array(n);
+  const weigh = (i: number): void => {
+    areas[i] = removable(i) ? Math.abs(orient2d(X(prev[i]), Y(prev[i]), X(i), Y(i), X(next[i]), Y(next[i]))) : Infinity;
+  };
+  for (let i = 0; i < n; i++) weigh(i);
   for (;;) {
+    if (closed && count <= 3) break; // a ring keeps three vertices
     let best = -1;
     let bestArea = Infinity;
     for (let i = 0; i < n; i++) {
-      if (!removable(i)) continue;
-      const a = prev[i];
-      const c = next[i];
-      const area = Math.abs(orient2d(X(a), Y(a), X(i), Y(i), X(c), Y(c)));
-      if (area < bestArea) {
-        bestArea = area;
+      if (areas[i] < bestArea) {
+        bestArea = areas[i];
         best = i;
       }
     }
     if (best < 0) break;
     if (!allowed(best)) {
       refused[best] = 1;
+      areas[best] = Infinity;
       continue;
     }
     const a = prev[best];
@@ -164,6 +187,9 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
     count--;
     refused[a] = 0;
     refused[c] = 0;
+    areas[best] = Infinity;
+    weigh(a);
+    weigh(c);
   }
   const out: Point[] = [];
   let start = 0;

@@ -17,7 +17,7 @@
 //     S5c grows the added rim (then its prune and trim); a walled stage's arc re-trace is M1's — its shortfall is
 //     accepted and reported (C-0254 (11)); a capped stage has no reachable land left, so it takes none. The remainder is
 //     reported, never a restart.
-import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, pointLocate, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
+import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, orient2d, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type Plat, type StageId } from '@plat/kernel';
 import type { Id, Rung, Scope, Stage, StageContext } from '@plat/model';
 import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
 import { bandOf, loadTable, type BandCuts } from '@plat/tables';
@@ -124,6 +124,89 @@ interface FaceInfo {
   readonly reserved: 'reservation' | 'strip' | null;
 }
 
+/** The rows of height `faceLocator` lists the faces' edges in. */
+const ROWS = 512;
+
+/**
+ * The L1 face holding a lattice point strictly inside it; null on an edge, on a vertex and outside every L1 face. S5d
+ * asks it for every cell of the grown land, so the rings are walked once, each edge entered in the rows of height it
+ * spans, and a point reads its own row: which edges lie to its left is exact by `orient2d`, and the nearest of them has
+ * the point's face on its right. The arena answers as it stood at the call: take a new locator after a commit. A vertex
+ * without an edge is not seen (`pointLocate` answers it; at S5d no vertex of the L1 view is bare).
+ */
+export function faceLocator(p: Plat): (x: number, y: number) => FaceId | null {
+  const X = p.vertices.x;
+  const Y = p.vertices.y;
+  const O = p.halfEdges.origin;
+  // The edges, each from its lower to its upper end, with the face on their side of growing x (−1 none).
+  const ax: number[] = [];
+  const ay: number[] = [];
+  const bx: number[] = [];
+  const by: number[] = [];
+  const right: number[] = [];
+  const at = new Map<number, number>();
+  let y0 = Infinity;
+  let y1 = -Infinity;
+  for (let f = 0; f < p.slots.face[1].top; f += 1) {
+    if (!isFaceLive(p, 1, f)) continue;
+    for (const ring of faceWalk(p, 1, f)) {
+      for (const h of ring) {
+        const a = O[h];
+        const b = O[h ^ 1];
+        let e = at.get(h >> 1);
+        if (e === undefined) {
+          e = ax.length;
+          at.set(h >> 1, e);
+          const up = Y[a] <= Y[b];
+          const lo = up ? a : b;
+          const hi = up ? b : a;
+          ax.push(X[lo]);
+          ay.push(Y[lo]);
+          bx.push(X[hi]);
+          by.push(Y[hi]);
+          right.push(-1);
+          y0 = Math.min(y0, Y[lo]);
+          y1 = Math.max(y1, Y[hi]);
+        }
+        // A half-edge running down has its own face, on its left, on the side of growing x.
+        if (Y[b] < Y[a]) right[e] = f;
+      }
+    }
+  }
+  const step = Math.max(1, Math.ceil((y1 - y0 + 1) / ROWS));
+  const rowOf = (y: number): number => Math.floor(quot(y - y0, step, 'length', 'locator row'));
+  const rows: number[][] = Array.from({ length: ROWS }, () => []);
+  for (let e = 0; e < ax.length; e += 1) {
+    const last = rowOf(by[e]);
+    for (let r = rowOf(ay[e]); r <= last; r += 1) rows[r].push(e);
+  }
+  return (x, y) => {
+    if (!(y >= y0 && y <= y1)) return null;
+    let best = -1;
+    let bestX = -Infinity;
+    for (const e of rows[rowOf(y)]) {
+      if (ay[e] > y || by[e] < y) continue;
+      if (ay[e] === by[e]) {
+        if (Math.min(ax[e], bx[e]) <= x && x <= Math.max(ax[e], bx[e])) return null;
+        continue;
+      }
+      const o = orient2d(ax[e], ay[e], bx[e], by[e], x, y);
+      if (o === 0) return null;
+      // To its right, or only its upper end at this height: an edge counts from its lower end up to below its upper one.
+      if (by[e] === y || o > 0) continue;
+      const w = bx[e] - ax[e];
+      const g = by[e] - ay[e];
+      const xs = ax[e] + quot(w * (y - ay[e]), g, 'length', 'edge at a height');
+      // Two edges leaving one lower end, at its own height: the one further to the right above it.
+      if (xs > bestX || (xs === bestX && w * (by[best] - ay[best]) > (bx[best] - ax[best]) * g)) {
+        bestX = xs;
+        best = e;
+      }
+    }
+    return best < 0 || right[best] < 0 ? null : right[best];
+  };
+}
+
 /**
  * The stage's faces priced (see the header) and compared with `demand` — or, without one, the stand-in of C-0016 (the
  * stage's quota at its own measured built share, spread over the bands as its built land is). `field` defaults to
@@ -145,10 +228,7 @@ export function capacityCheck(stage: StageRef, demand?: CapacityDemand, opts: { 
   // Cells → faces (a cell on a vertex or an edge read 1 cm off it, toward +x then +y).
   const cellsAll = new Map<FaceId, number>();
   const cellsK = new Map<FaceId, number>();
-  const at = (x: number, y: number): FaceId | null => {
-    const l = pointLocate(p, key, 1, { x, y } as LatticePoint);
-    return l.on === 'face' && l.level === 1 ? l.face : null;
-  };
+  const at = faceLocator(p);
   for (let i = 0; i < lattice.points.length; i += 1) {
     const s = stageOf[i];
     if (s === 0 || lattice.interior[i] !== 1 || lattice.water[i] !== 0) continue;

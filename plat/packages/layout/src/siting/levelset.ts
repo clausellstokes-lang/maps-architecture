@@ -330,23 +330,41 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
   return out;
 }
 
+/** A selection at a threshold, with what the outline reads of it whatever its pins. */
+interface Selection {
+  readonly t: number;
+  /** The rings kept clear it was taken with. */
+  readonly clear: readonly (readonly XY[])[];
+  readonly selected: Uint8Array;
+  readonly filled: number;
+  readonly landCm2: number;
+  /** How many rings the marching found, and the largest by area (null: none). */
+  readonly rings: number;
+  readonly best: { ring: LatticePoint[]; edges: [number, number][] } | null;
+  /** The contour's guard nodes by side, and each as the tiny obstacle the simplify keeps on its side. */
+  readonly g: { inside: Set<number>; outside: Set<number> };
+  readonly obstacles: Polygon[];
+}
+
 /**
- * The level set of `field` at `t` (C-0017): the selection, the exact contour (the largest ring by area when the
- * marching finds several; `rings` counts them) and its outline, simplified and Chaikin-smoothed with `pins` kept.
+ * The last selection taken of each field: a stage takes one boundary's outline again for every pin it adds (§4.4 S5b). By
+ * the field, never by its lattice, which every stage's field shares. It holds while nobody writes what it was read from
+ * (the field's T; the lattice's points, adjacency, water and interior; a clear ring's points) or what a level set hands
+ * out (`selected`, `contour`, `contourEdges`).
  */
-export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
+const LAST = new WeakMap<Field, Selection>();
+
+/** The selection of `field` at `t` with `clear` kept clear: the last one again where the threshold and the rings (by identity) are its own. */
+function selectionOf(field: Field, t: number, clear: readonly (readonly XY[])[]): Selection {
+  const had = LAST.get(field);
+  if (had !== undefined && had.t === t && had.clear.length === clear.length && had.clear.every((r, i) => r === clear[i])) return had;
   const { lattice } = field;
-  const clear = opts.keepClear ?? [];
   const { selected, filled } = selectNodes(field, t, clear);
   let count = 0;
   for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];
-  const land = count * lattice.cellAreaCm2;
   const rings = marchingRings(field, selected);
-  if (rings.length === 0) {
-    return { field, t, selected, filled, landCm2: land, contour: [], contourEdges: [], rings: 0, outline: [], smoothPasses: 0 };
-  }
-  let best = rings[0];
-  let bestA = area2Of(best.ring);
+  let best: Selection['best'] = null;
+  let bestA = -Infinity;
   for (const r of rings) {
     const a = area2Of(r.ring);
     if (a > bestA) {
@@ -354,16 +372,32 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
       bestA = a;
     }
   }
-  const contour = best.ring;
-  const g = guards(best.edges);
-  const pins = pinIndices(contour, opts.pins ?? []);
-
-  // Simplify: the topology-preserving Visvalingam of §3.4 with every guard node a tiny obstacle (no node changes side).
+  const g = guards(best === null ? [] : best.edges);
   const obstacles: Polygon[] = [];
   for (const i of [...g.inside, ...g.outside].sort((a, b) => a - b)) {
     const p = lattice.points[i];
     obstacles.push([p, latticeAt(p.x + 1, p.y), latticeAt(p.x, p.y + 1)]);
   }
+  const s: Selection = { t, clear: [...clear], selected, filled, landCm2: count * lattice.cellAreaCm2, rings: rings.length, best, g, obstacles };
+  LAST.set(field, s);
+  return s;
+}
+
+/**
+ * The level set of `field` at `t` (C-0017): the selection, the exact contour (the largest ring by area when the
+ * marching finds several; `rings` counts them) and its outline, simplified and Chaikin-smoothed with `pins` kept.
+ */
+export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
+  const { lattice } = field;
+  const clear = opts.keepClear ?? [];
+  const { selected, filled, landCm2, rings, best, g, obstacles } = selectionOf(field, t, clear);
+  if (best === null) {
+    return { field, t, selected, filled, landCm2, contour: [], contourEdges: [], rings: 0, outline: [], smoothPasses: 0 };
+  }
+  const contour = best.ring;
+  const pins = pinIndices(contour, opts.pins ?? []);
+
+  // Simplify: the topology-preserving Visvalingam of §3.4 with every guard node a tiny obstacle (no node changes side).
   const closed = [...contour, contour[0]];
   const simple = simplify(closed, lattice.spacingCm as Cm, 0, obstacles, pins);
   let simplified: LatticePoint[] = contour;
@@ -376,5 +410,5 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
   const smooth = smoothOutline(simplified, pinIndices(simplified, opts.pins ?? []), lattice.points, g, clear);
   const outline = smooth.outline;
   const passes = smooth.passes;
-  return { field, t, selected, filled, landCm2: land, contour, contourEdges: best.edges, rings: rings.length, outline, smoothPasses: passes };
+  return { field, t, selected, filled, landCm2, contour, contourEdges: best.edges, rings, outline, smoothPasses: passes };
 }
