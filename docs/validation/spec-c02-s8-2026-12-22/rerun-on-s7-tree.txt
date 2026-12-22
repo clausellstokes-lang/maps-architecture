@@ -1,0 +1,36 @@
+
+> plat-workspace@0.0.0 bench /home/user/wt-eh/plat
+> tsx --conditions=plat-source scripts/bench.mjs -- site --seeds 4 --first 239 --size city --workers 2
+
+site: 16 derivations (relief-60, relief-3000 × default, coarse × seeds 239–242, city) on 2 worker(s)
+site: 1 / 16
+site: 2 / 16
+site: 3 / 16
+site: 4 / 16
+site: 5 / 16
+site: 6 / 16
+site: 7 / 16
+site: 8 / 16
+site: 9 / 16
+site: 10 / 16
+site: 11 / 16
+site: 12 / 16
+site: 13 / 16
+site: 14 / 16
+site: 15 / 16
+site: 16 / 16
+site: relief-60 (default): 4 runs, S6 ok 4; refused none
+site: relief-60 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates pass, spans pass, containment pass, countLaw fail, gateWards fail, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (coarse): 4 runs, S6 ok 2; refused S3 E_INVARIANT ×1, S3 E_SELF_INTERSECT ×1
+site: relief-60 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans pass, containment pass, countLaw fail, gateWards fail, fieldBands pass, weightZero pass, corpus fail
+site: relief-3000 (default): 4 runs, S6 ok 4; refused none
+site: relief-3000 (default): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw fail, gateWards fail, fieldBands pass, weightZero pass, corpus fail
+site: relief-3000 (coarse): 4 runs, S6 ok 4; refused none
+site: relief-3000 (coarse): d8 pass, bedMonotone pass, carve pass, noClamp pass, reliefAsNamed pass, waterGates unobserved, spans unobserved, containment pass, countLaw fail, gateWards fail, fieldBands pass, weightZero pass, corpus fail
+site: relief-60 (default) times: S1 + S4 + S6 p50 24788.6 ms over 4 runs; informative (never judged unless authoritative)
+site: relief-60 (coarse) times: S1 + S4 + S6 p50 17409.5 ms over 4 runs; informative (never judged unless authoritative)
+site: relief-3000 (default) times: S1 + S4 + S6 p50 18872.9 ms over 4 runs; informative (never judged unless authoritative)
+site: relief-3000 (coarse) times: S1 + S4 + S6 p50 9702.6 ms over 4 runs; informative (never judged unless authoritative)
+site: FAIL — countLaw fail, gateWards fail, corpus fail; report /home/user/maps-scratch/s239/site-spike.json; times /home/user/maps-scratch/s239/site-spike-timing.json
+ ELIFECYCLE  Command failed with exit code 1.
+rc=1

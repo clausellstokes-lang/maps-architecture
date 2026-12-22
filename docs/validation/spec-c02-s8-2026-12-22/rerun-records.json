@@ -1,0 +1,572 @@
+[
+{
+"fixture": "relief-60",
+"config": "default",
+"seed": 239,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": true,
+"attempt": 0,
+"bedCells": 2181,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river full"
+],
+"relief": {
+"deepestCutCm": 400,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 4390,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-60",
+"config": "default",
+"seed": 240,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 1450,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 278,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 4792,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-60",
+"config": "default",
+"seed": 241,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 2,
+"bedCells": 815,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 400,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 4545,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-60",
+"config": "default",
+"seed": 242,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": true,
+"attempt": 0,
+"bedCells": 1928,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river full"
+],
+"relief": {
+"deepestCutCm": 400,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 3838,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-60",
+"config": "coarse",
+"seed": 239,
+"stages": {
+"S1": "ok",
+"S3": "refused E_INVARIANT",
+"S4": "not reached",
+"S5": "not reached",
+"S6": "not reached"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": true,
+"attempt": 0,
+"bedCells": 2132,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river full"
+],
+"relief": {
+"deepestCutCm": 347,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 4390,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {
+"S3": {
+"code": "E_INVARIANT",
+"detail": "trace: gate gate:2 is not on the committed trace at its point (§4.2 S3 (9))"
+}
+}
+},
+{
+"fixture": "relief-60",
+"config": "coarse",
+"seed": 240,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 1265,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 261,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 4792,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-60",
+"config": "coarse",
+"seed": 241,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 2,
+"bedCells": 804,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 400,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 4545,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-60",
+"config": "coarse",
+"seed": 242,
+"stages": {
+"S1": "ok",
+"S3": "refused E_SELF_INTERSECT",
+"S4": "not reached",
+"S5": "not reached",
+"S6": "not reached"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": true,
+"attempt": 0,
+"bedCells": 1978,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river full"
+],
+"relief": {
+"deepestCutCm": 399,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 3838,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {
+"S3": {
+"code": "E_SELF_INTERSECT",
+"detail": "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)"
+}
+}
+},
+{
+"fixture": "relief-3000",
+"config": "default",
+"seed": 239,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 2,
+"bedCells": 694,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 400,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 306274,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "default",
+"seed": 240,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": false,
+"outfall": "sink",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 2,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 0,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 312735,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "default",
+"seed": 241,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 746,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 318,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 309692,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "default",
+"seed": 242,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 970,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 400,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 309513,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "coarse",
+"seed": 239,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 1,
+"bedCells": 430,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 341,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 306274,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "coarse",
+"seed": 240,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": false,
+"outfall": "sink",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 3,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 0,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 312735,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "coarse",
+"seed": 241,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": true,
+"outfall": "frame",
+"reachesCore": false,
+"attempt": 1,
+"bedCells": 683,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 355,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 309692,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+},
+{
+"fixture": "relief-3000",
+"config": "coarse",
+"seed": 242,
+"stages": {
+"S1": "ok",
+"S3": "ok",
+"S4": "ok",
+"S5": "ok",
+"S6": "ok"
+},
+"rivers": [
+{
+"id": "water:river:0",
+"fits": false,
+"outfall": "sink",
+"reachesCore": false,
+"attempt": 0,
+"bedCells": 3,
+"bedMonotone": true
+}
+],
+"riverRequested": [
+"river degraded F-RIVER"
+],
+"relief": {
+"deepestCutCm": 220,
+"carveMaxCm": 400,
+"raised": 0,
+"reliefCm": 309513,
+"clampedCells": 0,
+"limitCm": 1000000
+},
+"refusals": {}
+}
+]
