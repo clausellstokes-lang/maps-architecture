@@ -1,0 +1,4 @@
+#!/bin/bash
+# roots.sh "<mode args>" ... : S8's digest root and the whole-arena checks per town and mode
+cd /home/user/maps-scratch/ey; Z="--test-size --frame-ha 900 --walled-ha 30"
+for m in "$@"; do printf '%s\n' "$m;integrated 4" "$m;fusion 3" "$m;fusion 1 $Z" "$m;integrated 1 $Z" "$m;fusion 2 $Z" "$m;integrated 2 $Z"; done | xargs -P 4 -d '\n' -I{} sh -c 'a="{}"; m="${a%%;*}"; t="${a#*;}"; set -- $t; r=$1; s=$2; shift 2; o=$(node run.mjs --s8 $m --run $r --seed $s "$@" --check --out /dev/null 2>&1); echo "$r $s | $m | S8 $(echo "$o" | sed -n "s/.*\"S8\":\"\([0-9a-f]*\)\".*/\1/p" | head -1) | $(echo "$o" | grep CHECK | cut -c1-90) | refused $(echo "$o" | grep -o "\"refused\":\[[^]]*\]" | head -1 | cut -c1-120) $(echo "$o" | grep -o "\"why\":{[^}]*},\|\"replans\":[0-9]*" | head -2 | tr "\n" " ")"' | sort

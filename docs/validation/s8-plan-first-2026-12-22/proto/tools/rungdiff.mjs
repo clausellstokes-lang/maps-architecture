@@ -1,0 +1,2 @@
+import fs from 'fs';const [a,b]=process.argv.slice(2).map(f=>JSON.parse(fs.readFileSync(f)));const k=new Set([...Object.keys(a.rungs),...Object.keys(b.rungs)]);const d=[...k].filter(x=>a.rungs[x]!==b.rungs[x]).map(x=>`${x}: ${a.rungs[x]} / ${b.rungs[x]}`);console.log('rung differences',d);
+let n=0;const m=new Map(b.lanes.map(l=>[l.id,l]));for(const l of a.lanes){const o=m.get(l.id);if(!o||JSON.stringify(o.pts)!==JSON.stringify(l.pts)||o.w!==l.w){if(n++<4)console.log('lane',l.id,l.w,JSON.stringify(l.pts),'|',o&&o.w,JSON.stringify(o&&o.pts))}}
