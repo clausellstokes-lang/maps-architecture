@@ -1,0 +1,21 @@
+install rc=0
+run: site 301..350 step 3 workers 3 size city tree 00a132cf start 2026-12-22T16:24:17Z
+chunk 301 FAILED (no report; /home/user/maps-scratch/run-site-301.out/301/log)
+chunk 304 FAILED (no report; /home/user/maps-scratch/run-site-301.out/304/log)
+chunk 307 FAILED (no report; /home/user/maps-scratch/run-site-301.out/307/log)
+chunk 310 FAILED (no report; /home/user/maps-scratch/run-site-301.out/310/log)
+chunk 313 FAILED (no report; /home/user/maps-scratch/run-site-301.out/313/log)
+chunk 316 FAILED (no report; /home/user/maps-scratch/run-site-301.out/316/log)
+chunk 319 FAILED (no report; /home/user/maps-scratch/run-site-301.out/319/log)
+chunk 322 FAILED (no report; /home/user/maps-scratch/run-site-301.out/322/log)
+chunk 325 FAILED (no report; /home/user/maps-scratch/run-site-301.out/325/log)
+chunk 328 FAILED (no report; /home/user/maps-scratch/run-site-301.out/328/log)
+chunk 331 FAILED (no report; /home/user/maps-scratch/run-site-301.out/331/log)
+chunk 334 FAILED (no report; /home/user/maps-scratch/run-site-301.out/334/log)
+chunk 337 FAILED (no report; /home/user/maps-scratch/run-site-301.out/337/log)
+chunk 340 FAILED (no report; /home/user/maps-scratch/run-site-301.out/340/log)
+chunk 343 FAILED (no report; /home/user/maps-scratch/run-site-301.out/343/log)
+chunk 346 FAILED (no report; /home/user/maps-scratch/run-site-301.out/346/log)
+chunk 349 FAILED (no report; /home/user/maps-scratch/run-site-301.out/349/log)
+site: 0 chunks, 0 runs, 0 with a refused stage or a bug entry
+end 2026-12-22T16:24:17Z
