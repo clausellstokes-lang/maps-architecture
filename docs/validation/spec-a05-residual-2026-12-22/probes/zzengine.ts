@@ -883,6 +883,8 @@ export interface RouteOpts {
   step?: number;
   /** Edges (as [x1, y1, x2, y2]) the start vertex still needs a route neighbour on: the first hop must stand on each. */
   startNeeds?: number[][];
+  /** The chain's own edges so far, as [x1, y1, x2, y2]: never shared again (no retrace of the chain's own path). */
+  ownEdges?: number[][];
   /** May the end be a seat with needs left open (the next segment's first hop then covers them)? */
   allowPending?: boolean;
 }
@@ -1013,9 +1015,12 @@ export function route(d: Dump, n: number, cls: 'mandatory' | 'optional', pa: [nu
   let arcTests = 0;
   const onHost = (nd: RN, e: number): boolean => (nd.kind === 1 && nd.ref === e) || (nd.kind === 2 && (E[e][0] === nd.ref || E[e][1] === nd.ref));
   const nbOf = (nd: RN): number[] => (nd.kind === 2 ? nbr[nd.ref] : nd.kind === 1 ? [E[nd.ref][0], E[nd.ref][1]] : []);
+  const own = new Set<string>();
+  for (const g of o.ownEdges ?? []) { own.add(`${g[0]},${g[1]},${g[2]},${g[3]}`); own.add(`${g[2]},${g[3]},${g[0]},${g[1]}`); }
   const existing = (u: RN, w: RN): boolean => {
     for (const e of le) {
       if (E[e][2] > n || !onHost(u, e) || !onHost(w, e)) continue;
+      if (own.has(`${V[E[e][0]][0]},${V[E[e][0]][1]},${V[E[e][1]][0]},${V[E[e][1]][1]}`)) return false;
       if (u.kind === 1 && w.kind === 1) return (u.x - w.x) ** 2 + (u.y - w.y) ** 2 >= MIN2;
       return true;
     }

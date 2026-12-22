@@ -11,7 +11,7 @@ import { rewalk } from '../../../src/insert/rewalk.js';
 import { clearanceProblem, linkEdge, share } from '../../../src/insert/snapRound.js';
 import { applyLanding, chainJournal, type ChainCtx } from '../../../src/insert/stretch.js';
 import type { Cm } from '../../../src/types/index.js';
-import { fidelityProblems } from './fidelity.js';
+import { chainEdges, fidelityProblems } from './fidelity.js';
 import { allProblems, dissolvableProblems, ins, tx, vertexAtPoint, wideArena } from './support.js';
 import { certify, F2, pathProblem, route, type Dump, type RouteNode } from './zzengine.js';
 import { dumpArena, dumpVE, replay, type Step } from './zzlib.js';
@@ -29,7 +29,7 @@ function optsOf(s: Step): { closed: boolean; pinned?: readonly number[] } {
   return { closed: s.closed, ...(s.pinned === undefined ? {} : { pinned: s.pinned }) };
 }
 
-interface Built { ok: boolean; why?: string; failSeg?: [P2, P2]; routes: { seg: [P2, P2]; path: RouteNode[]; tier: number }[]; placed?: VertexId[]; segs: number; ms: number }
+interface Built { retrace?: string[]; ok: boolean; why?: string; failSeg?: [P2, P2]; routes: { seg: [P2, P2]; path: RouteNode[]; tier: number }[]; placed?: VertexId[]; segs: number; ms: number }
 
 /** The chain built segment by segment on the arena (see the file comment). Throws nothing: a failure is reported. */
 export function buildChain(p: Plat, s: Step, faces: number[][][][]): Built {
@@ -122,7 +122,7 @@ export function buildChain(p: Plat, s: Step, faces: number[][][][]): Built {
         const fixed = new Set<string>();
         if (va !== undefined) fixed.add(`${PX(va)},${PY(va)}`);
         if (vb !== undefined) fixed.add(`${PX(vb)},${PY(vb)}`);
-        let r = route(arena, n, s.cls, pa, pb, { startFixed: va === undefined ? null : [PX(va), PY(va)], startR2: R2S, endFixed: vb === undefined ? null : [PX(vb), PY(vb)], endR2: R2S, ban, banHost, startNeeds: pendingOf.get(ia) ?? [], allowPending: vb === undefined && !lastOfOpen(run, k) });
+        let r = route(arena, n, s.cls, pa, pb, { startFixed: va === undefined ? null : [PX(va), PY(va)], startR2: R2S, endFixed: vb === undefined ? null : [PX(vb), PY(vb)], endR2: R2S, ban, banHost, startNeeds: pendingOf.get(ia) ?? [], allowPending: vb === undefined && !lastOfOpen(run, k), ownEdges: process.env.ZZ_NORETRACE === '1' ? chainEdges(p, s.entity) : [] });
         segs += 1;
         let tries = 0;
         let lastProb = '';
@@ -134,7 +134,7 @@ export function buildChain(p: Plat, s: Step, faces: number[][][][]): Built {
           if (prob.banHost !== undefined) banHost.push(prob.banHost);
           else if (prob.banNode !== undefined) ban.add(`${prob.banNode[0]},${prob.banNode[1]}`);
           else { r = { ...r, verdict: 'none', debug: `a path of fixed points alone breaks clearance: ${prob.text}` }; break; }
-          r = route(arena, n, s.cls, pa, pb, { startFixed: va === undefined ? null : [PX(va), PY(va)], startR2: R2S, endFixed: vb === undefined ? null : [PX(vb), PY(vb)], endR2: R2S, ban, banHost, startNeeds: pendingOf.get(ia) ?? [], allowPending: vb === undefined && !lastOfOpen(run, k) });
+          r = route(arena, n, s.cls, pa, pb, { startFixed: va === undefined ? null : [PX(va), PY(va)], startR2: R2S, endFixed: vb === undefined ? null : [PX(vb), PY(vb)], endR2: R2S, ban, banHost, startNeeds: pendingOf.get(ia) ?? [], allowPending: vb === undefined && !lastOfOpen(run, k), ownEdges: process.env.ZZ_NORETRACE === '1' ? chainEdges(p, s.entity) : [] });
         }
         if (r.verdict === 'path' && r.path !== undefined && tries >= 60) r = { ...r, verdict: 'none', debug: `60 paths tried, the last breaks clearance: ${lastProb}` };
         if (r.verdict !== 'path' || r.path === undefined) return fail(`no route found for a segment (nodes ${JSON.stringify(r.nodes)}; ${tries} paths refused, last: ${lastProb}) ${r.debug ?? ''}`, [pa, pb]);
@@ -158,7 +158,22 @@ export function buildChain(p: Plat, s: Step, faces: number[][][][]): Built {
     const prob = clearanceProblem(ctx, pairs, ends);
     if (opened) endIndexBatch(p);
     if (prob !== null) return { ok: false, why: `the kernel's clearance row: ${prob}`, routes, segs, ms: Date.now() - t0 };
-    return { ok: true, routes, placed: dec.of.map((i) => landed.get(i) as VertexId), segs, ms: Date.now() - t0 };
+    // THE RETRACE JUDGE: a chain walked with no edge of its own path twice leaves, in the graph of its edges, an odd degree
+    // exactly at the vertices where an odd number of open runs end.
+    const deg = new Map<string, number>();
+    for (const [x1, y1, x2, y2] of chainEdges(p, s.entity)) for (const k of [`${x1},${y1}`, `${x2},${y2}`]) deg.set(k, (deg.get(k) ?? 0) + 1);
+    const runEnds = new Map<string, number>();
+    for (const run of dec.runs) {
+      if (run.closed) continue;
+      for (const i of [run.vertices[0], run.vertices[run.vertices.length - 1]]) {
+        const v = landed.get(i) as VertexId;
+        const k = `${PX(v)},${PY(v)}`;
+        runEnds.set(k, (runEnds.get(k) ?? 0) + 1);
+      }
+    }
+    const retrace: string[] = [];
+    for (const k of new Set([...deg.keys(), ...runEnds.keys()])) if (((deg.get(k) ?? 0) % 2) !== ((runEnds.get(k) ?? 0) % 2)) retrace.push(k);
+    return { ok: true, routes, placed: dec.of.map((i) => landed.get(i) as VertexId), segs, ms: Date.now() - t0, retrace };
   } catch (e) {
     try { if (opened) endIndexBatch(p); } catch { /* nothing */ }
     return { ok: false, why: `throw: ${e instanceof Error ? e.message : String(e)}`, routes, segs, ms: Date.now() - t0 };
@@ -177,7 +192,7 @@ function analyse(p: Plat, s: Step, rec: { detail: string; seed: number; property
   let certMs = 0;
   let bandPoints = 0;
   const d0 = decimate(tx(p, s.level), orig.map(([x, y]) => ({ x, y })), s.cls, optsOf(s));
-  if (d0.ok) {
+  if (d0.ok && process.env.ZZ_NOCERT !== '1') {
     for (const run of d0.value.runs) {
       const vs = run.vertices;
       for (let k = 0; k + 1 < vs.length || (run.closed && k < vs.length); k++) {
@@ -203,8 +218,8 @@ function analyse(p: Plat, s: Step, rec: { detail: string; seed: number; property
       const fid = fidelityProblems(p, s.level, s.cls, orig, optsOf(s), built.placed, s.entity);
       const all = allProblems(p);
       const dis = dissolvableProblems(p);
-      judges = { fidelity: fid, all: all.slice(0, 5), dissolvable: dis.slice(0, 5) };
-      final = fid.length === 0 && all.length === 0 && dis.length === 0 ? 'YES' : 'BADBUILD';
+      judges = { fidelity: fid, all: all.slice(0, 5), dissolvable: dis.slice(0, 5), retrace: (built.retrace ?? []).slice(0, 8) };
+      final = fid.length === 0 && all.length === 0 && dis.length === 0 ? ((built.retrace ?? []).length === 0 ? 'YES' : 'RETRACE') : 'BADBUILD';
     }
   }
   return { seed: rec.seed, property: rec.property, case: rec.case, entity: s.entity, level: s.level, cls: s.cls, closed: s.closed, npts: orig.length, detail: rec.detail, refused: ev === undefined ? null : { seg: [ev.pa, ev.pb], landed: [ev.a, ev.b] }, final, segsCertified, certMs, bandPoints, cuts, built: built === null ? null : { ok: built.ok, why: built.why ?? null, failSeg: built.failSeg ?? null, segs: built.segs, ms: built.ms, routes: built.routes.slice(0, 40) }, judges };
@@ -221,6 +236,7 @@ describe('zz verify', () => {
       if (i++ % OF !== SH) continue;
       let out: Record<string, unknown> | null = null;
       let done = false;
+      let kernelCut: unknown = null;
       const t0 = Date.now();
       try {
         replay(rec.property, rec.seed, rec.case, (p, s) => {
@@ -230,6 +246,12 @@ describe('zz verify', () => {
             return;
           }
           done = true;
+          const cuts: unknown[] = [];
+          (globalThis as { __zzCut?: unknown[] }).__zzCut = cuts;
+          (globalThis as { __zzP5?: unknown }).__zzP5 = undefined;
+          ins(tx(p, s.level), s.points, [{ role: s.role, entity: s.entity }], s.cls, optsOf(s));
+          (globalThis as { __zzCut?: unknown[] }).__zzCut = undefined;
+          kernelCut = { p5: (globalThis as { __zzP5?: unknown }).__zzP5 ?? null, last: cuts.filter((c) => (c as { fifth?: boolean }).fifth === true).slice(-3) };
           try {
             out = analyse(p, s, rec);
           } catch (e) {
@@ -240,7 +262,7 @@ describe('zz verify', () => {
       } catch (e) {
         if (!done) throw e;
       }
-      appendFileSync(OUT, `${JSON.stringify({ ...(out ?? { final: 'NOTREACHED' }), key, totalMs: Date.now() - t0 })}\n`);
+      appendFileSync(OUT, `${JSON.stringify({ ...(out ?? { final: 'NOTREACHED' }), key, kernelCut, totalMs: Date.now() - t0 })}\n`);
     }
   }, 36_000_000);
 });

@@ -198,3 +198,35 @@ condition met by no commit in 20 000 cases; the closed points, the start and end
 
 Question D grows accordingly: the OPEN list is 92 + 4, and the chains whose only build retraces their own path
 (49) are the next thing to decide — whether a cut back of the chain's path belongs in the gate route.
+
+## 9 The parent's two follow-ups, and the second review (`review-2.md`; S1 – S6 stand and are folded)
+
+`measured/census-final.tsv` is the table to read; `measured/retrace-sorting.tsv` and `measured/set-retrace.tsv` the
+sorting as first made; `measured/refuter/ref2-*.jsonl` the second reader's walk of every claimed build.
+
+1. **The nine other builds** (integrated 310, 751; flat 3, 8, 10, 11, 16; Q211's chain; the trio's class-C case):
+   rebuilt with the chain's own edges closed to sharing; the second reader's walk judge finds each run a simple path or
+   ring. All nine stay routable and stay LINE 1's pins.
+2. **The 52 retrace rows** (49 whose first build retraced, 3 that ended at the chain-level retrace), rebuilt the same
+   way and the kernel's fifth pass read by a hook in `cutBack`:
+   - **(i) form (1′) by the kernel's measure — 10 rows** (the fifth pass ends in a cut back that finds no vertex of
+     the run's path, pprev apart, within the corner bound; pprev itself beyond it). NOT counted certified: C-0456 (3)
+     records a conflict between step 3's attraction, item 130 (d) and the bound plus a census cost, not that no route
+     exists — eight of the ten have a build that keeps the corner as a simple path, and in seven the segment the op
+     refuses does not touch that corner (S1, S2). They are OPEN, marked. Whether "kept with C-0456 (3)" is to count as
+     certified is the parent's ruling; my recommendation is no, and LINE 3's certificate gains no 'own path' row.
+   - **(ii) routable without re-entering, the fifth pass ending on a segment — 7 rows** (8 before S3: 5309 random
+     6041's build meets a vertex of its own path twice). They join LINE 1's reach. Two of the seven end in the
+     re-walk's E_LEVEL (S4: chain-level; untested whether it hides a retrace).
+   - **(ii\*) routable so, but the fifth pass ends at the chain-level retrace — 2 rows** (−7817 mandatory 4091;
+     −6803 random 2621, whose end was already landed: S5). The smallest change of WHERE the reading runs: where the
+     fifth pass's cut back routes no candidate, try the gate route on that segment with the chain's own path closed
+     to sharing — one more search per such chain, in pass 5 only. Two rows do not carry it: not drafted.
+   - **(iii) neither — 32 rows**: OPEN (17 a cut back with candidates within the bound none of which routes; the rest
+     pprev within the corner bound or no other path vertex).
+3. **S3 beyond the sorting:** the parity judge missed a vertex met twice in a run; one earlier YES row
+   (−7817 constructive 223) falls to OPEN. LINE 1's pins are now judged by a walk of each run.
+
+**The census, final:** certified 48 (17 outside L0, 31 walls); routable as LINE 1 reaches them 59 (32 mandatory, 27
+optional) and 2 more behind the chain-level retrace; OPEN 87 (10 form (1′), 34 more built only by re-entering their
+own path, 17 walls cut only when one segment is read alone, 26 neither).
