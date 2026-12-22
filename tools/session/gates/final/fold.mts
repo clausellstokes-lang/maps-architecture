@@ -63,7 +63,7 @@ if (kind === 'fusion') {
     lines.push(`verdicts ${JSON.stringify(report.verdicts)}; ${JSON.stringify(b.longRunOf(sizes))}`);
   }
 } else if (kind === 'site') {
-  const b = await load('bench/src/site/index.ts');
+  const b = { ...(await load('bench/src/site/index.ts')), ...(await load('bench/src/site/anchor.ts')) };
   const fixtures = b.SITE_FIXTURES.map((f: any) => f.name);
   const configs = ['default', 'coarse'];
   const by = new Map<string, any>();
@@ -93,7 +93,8 @@ if (kind === 'fusion') {
     const report = b.foldReport(inp.whole.size, seeds[0], seeds.length, fixtures, configs, results.map((x: any) => x.record));
     const timing = fixtures.flatMap((f: string) => configs.map((c) => b.foldTimes(f, c, results.filter((x: any) => x.record.fixture === f && x.record.config === c).map((x: any) => x.times), 'informative')));
     summary = b.summaryOf(report, timing, b.anchorOf(plat, report.records, inp.tree));
-    for (const g of report.groups) for (const [k, v] of Object.entries(g.bars as Record<string, any>)) if (v.verdict !== 'pass') reds.push(`${g.fixture} ${g.config}: the harness's bar ${k}: ${v.verdict}`);
+    for (const g of report.groups) for (const [k, v] of Object.entries(g.bars as Record<string, any>)) if (v.verdict !== 'pass') (v.verdict === 'fail' ? reds : notes).push(`${g.fixture} ${g.config}: the harness's bar ${k}: ${v.verdict}`);
+    for (const [k, v] of Object.entries(report.verdicts)) if (v !== 'pass') reds.push(`the harness's verdict ${k}: ${v}`);
     if (!report.pass && reds.length === 0) reds.push('the harness says FAIL');
     extra = { report, timing };
     lines.push(`${results.length} derivations, verdicts ${JSON.stringify(report.verdicts)}`);

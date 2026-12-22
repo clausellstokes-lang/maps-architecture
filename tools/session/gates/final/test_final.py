@@ -9,7 +9,9 @@ same     the folds of fusion, site and determinism against one run of the tree's
 limits   limits.py on planted cases
 resume   a run killed in the middle goes on with what is missing; a container that lost its disk takes the pieces from the branch; a name
          that holds another run is refused; a job that always fails leaves an INCOMPLETE run that says which
-Without a word: all five."""
+rerun    D3 (b) done whole on a table that one seed reaches
+receipts receipts.py on made-up folds
+Without a word: all seven."""
 import concurrent.futures as cf
 import contextlib
 import io
@@ -26,11 +28,13 @@ import fold
 import kinds
 import lib
 import limits
+import receipts
 
 ARGS = {'fusion': {'seeds': '1-3', 'size': 'test'}, 'site': {'seeds': '1-3', 'size': 'test'}, 'edge': {'fixtures': '50,57-61', 'seeds': '20', 'step': '10'},
         'fuzz': {'prims': 'snap,orient', 'runs': '2000', 'slice': '1000'}, 'props': {'files': 'num/exact.test.ts,geom/bfuzz.test.ts', 'runs': '1000', 'seeds': '1-2'},
         'agree': {'files': 'arr-bands/agreement-tilerings.test.ts,arr-booleans-buffers/agreement-booleans.test.ts', 'runs': '300', 'seeds': '1-2'},
         'determinism': {'seeds': '1-3', 'pairs': '1', 'checks': '1', 'size': 'test'}, 'cmd': {'jobs': 'scan,vendor-verify,skeleton,crosshost'}, 'suite': {'projects': 'tables,tools'}}
+ONLY = [k for k in os.environ.get('ONLY', '').split(',') if k]   # some kinds alone
 NAME = {'fusion': 'fus', 'site': 'sit', 'edge': 'edg', 'fuzz': 'fzs', 'props': 'pr', 'agree': 'ag', 'determinism': 'de', 'cmd': 'cm', 'suite': 'su'}
 
 
@@ -204,7 +208,7 @@ def cases_of(kind):
 
 
 def check(tree, plat):
-    todo = [(k, *c) for k in ARGS for c in cases_of(k)]
+    todo = [(k, *c) for k in (ONLY or ARGS) for c in cases_of(k)]
     bad = 0
     with cf.ThreadPoolExecutor(4) as ex:
         got = list(ex.map(lambda c: case(c[0], tree, plat, c[2]), todo))
@@ -284,8 +288,8 @@ def ask(argv):
     return code, b.getvalue()
 
 
-def planted_limits(tree):
-    """A table one seed's work is over, and the ways a list could be short."""
+def tight_candidates(tree):
+    """A coefficient of cut.candidates that lies between the largest seed's need and the next one's."""
     src = os.path.join(run_folder('fusion'), 'pieces')
     recs = [r for n in sorted(os.listdir(src)) for r in lib.read_json(os.path.join(src, n, 'data.json'))['records']]
     law = json.loads(lib.git('show', f'{tree}:{LIMITS}'))['rows']['cut.candidates']
@@ -297,6 +301,13 @@ def planted_limits(tree):
                 ratio[r['seed']] = max(ratio.get(r['seed'], 0), x['work'] / (1 + n))
     order = sorted(ratio, key=ratio.get)
     k = (ratio[order[-1]] + ratio[order[-2]]) / 2   # between the largest seed and the next
+    return k, ratio, order
+
+
+def planted_limits(tree):
+    """A table one seed's work is over, and the ways a list could be short."""
+    k, ratio, order = tight_candidates(tree)
+    src = os.path.join(run_folder('fusion'), 'pieces')
     tight = table_tree(tree, {LIMITS: set_law(cut__candidates=(k, k))})
     exact = table_tree(tree, {LIMITS: set_law(cut__candidates=(ratio[order[-1]], ratio[order[-1]]))})
     kernel = table_tree(tree, {LIMITS: set_law(insert__points=(0.01, 0.01), insert__attractQueries=(0.01, 0.01), insert__placementCandidates=(0.01, 0.01), insert__crossings=(0.01, 0.01), tx__facesWalked=(0.01, 0.01))})
@@ -358,6 +369,117 @@ def prepare(tree):
     return bad
 
 
+def rerun(tree):
+    """D3 (b) for once done whole: a table that one seed reaches; all three seeds derived again under it; the seeds limits.py leaves out are
+    the same to the byte, the list's seed is not; and the fold takes the list's seed from the new tree and no other."""
+    src = os.path.join(run_folder('fusion'), 'pieces')
+    k = tight_candidates(tree)[0]
+    new = table_tree(tree, {LIMITS: set_law(cut__candidates=(k, k))})
+    subprocess.run(['git', '-C', lib.REPO, 'push', '-q', lib.REMOTE, ':refs/heads/wip/run-fustight'], capture_output=True)
+    home = os.path.join(lib.SCRATCH, 'run-fustight')
+    subprocess.run(['git', '-C', lib.REPO, 'worktree', 'remove', '--force', os.path.join(home, 'wt')], capture_output=True)
+    shutil.rmtree(home, ignore_errors=True)
+    r = subprocess.run([sys.executable, os.path.join(lib.HERE, 'run.py'), 'fustight', new, '3', 'fusion', 'seeds=1-3', 'size=test'], capture_output=True, text=True)
+    bad = 0
+
+    def tell(name, ok, text=''):
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} rerun: {name}" + ('' if ok else ': ' + str(text)[-900:]))
+    tell('three seeds derived under the tight table', r.returncode == 0, r.stdout + r.stderr)
+    if r.returncode != 0:
+        return bad
+
+    def records(top, seed):
+        d = lib.read_json(os.path.join(top, f'fusion-{seed:05d}-001', 'data.json'))['records']
+        for x in d:   # what is a clock's, or the limit itself and the count read back from it
+            x.pop('stampsMs')
+            x['work'] = [[y['counter'], y['stage'], y['work']] for y in x['work']]
+        return d
+    with tempfile.TemporaryDirectory() as t:
+        out, plat = os.path.join(t, 'l.json'), os.path.join(home, 'wt', 'plat')
+        c, s = ask(['fusion', '--old', tree, '--new', new, '--out', out, 'seeds=1-3', 'size=test', src])
+        listed = lib.read_json(out)['seeds']
+        moved = [s for s in (1, 2, 3) if records(src, s) != records(os.path.join(home, 'pieces'), s)]
+        tell(f'the seeds that moved, {moved}, are on the list {listed}, and the list is not everything', moved and set(moved) <= set(listed) and len(listed) < 3, s)
+        only = os.path.join(t, 'new')
+        for s in listed:
+            shutil.copytree(os.path.join(home, 'pieces', f'fusion-{s:05d}-001'), os.path.join(only, f'fusion-{s:05d}-001'))
+
+        def go(*sources):
+            p = subprocess.run([sys.executable, os.path.join(lib.HERE, 'fold.py'), 'fusion', '--tree', tree, '--rerun', out, '--plat', plat, '--out', os.path.join(t, 'o'), 'seeds=1-3', 'size=test', *sources], capture_output=True, text=True)
+            return p.returncode, p.stdout + p.stderr
+        c, s = go(src, only)
+        x = lib.read_json(os.path.join(t, 'o', 'summary.json')) if c != 2 else {}
+        tell('the fold over both trees stands and names both', c in (0, 1) and x['stamp']['rerun']['seeds'] == listed and new[:8] in s, s)
+        c, s = go(src)
+        tell("without the list's seed it is refused", c == 2 and 'without a piece of the new tree' in s, s)
+        c, s = go(src, os.path.join(home, 'pieces'))
+        tell('a new piece the list does not ask for is refused', c == 2 and 'not on the re-run list' in s, s)
+    return bad
+
+
+def planted_receipts(tree, plat):
+    """The receipts on made-up folds of the bar's size: the pooled score worked out by hand, and what must be refused or said."""
+    t0 = lib.tree_of(tree)
+    host = {'cpu': 'made up', 'cores': 4}
+
+    def cal(x):
+        return None if x is None else {'score': x, 'scores': [x], 'version': 1, 'host': host, 'at': 'x'}
+
+    def made(kind, whole, containers, reds=()):
+        return {'kind': kind, 'args': {}, 'whole': whole, 'stamp': {'tree': t0['commit'], 'plat': t0['plat'], 'legacy': False}, 'reds': list(reds), 'notes': [], 'exit': 1 if reds else 0,
+                'containers': [{'run': f'run-{kind}{i}', 'command': c, 'pieces': 2, 'exits': e, 'cpuS': cpu, 'wallS': cpu, 'started': '2026-01-01T00:00:00Z', 'ended': '2026-01-01T01:00:00Z', 'machine': 'made up',
+                                'calibrateBefore': [cal(b)], 'calibrateAfter': [cal(a)]} for i, (c, e, cpu, b, a) in enumerate(containers)]}
+
+    def folds():
+        return {'fusion': made('fusion', {'seeds': list(range(1, 1001)), 'size': 'city'}, [(None, [0], 100.0, 20.0, 20.0), (None, [0], 300.0, 40.0, 40.0)]),
+                'site': made('site', {'seeds': list(range(1, 201)), 'size': 'city'}, [(None, [0], 50.0, 20.0, 22.0)]), 'edge': made('edge', {'seeds': 1000, 'complete': True}, [(None, [0], 50.0, 20.0, 20.0)]),
+                'fuzz': made('fuzz', {}, [(None, [0], 50.0, 20.0, 20.0)]),
+                'determinism': made('determinism', {'seeds': list(range(1, 101)), 'pairs': 20, 'checks': 2, 'size': 'city', 'legs': ['x']}, [(None, [0], 50.0, 20.0, 20.0)]),
+                'cmd': made('cmd', {}, [(c, [3] if c == 'crosshost' else [0], 10.0, 20.0, 20.0) for c in ('constructive-set', 'bentcut-nightly', 'bentcut-fcut', 'crosshost', 'ladder-coverage', 'ladder-again')])}
+
+    def go(edit):
+        d = folds()
+        edit(d)
+        with tempfile.TemporaryDirectory() as t:
+            for k, v in d.items():
+                os.makedirs(os.path.join(t, k))
+                lib.write_json(os.path.join(t, k, 'report.json'), v)
+            b, o = io.StringIO(), os.path.join(t, 'out')
+            with contextlib.redirect_stdout(b):
+                code = receipts.main(['--plat', plat, '--out', o, *[os.path.join(t, k) for k in d]])
+            p = os.path.join(o, 'sections.json')
+            return code, b.getvalue(), lib.read_json(p) if os.path.exists(p) else None
+    bad = 0
+
+    def tell(name, ok, text):
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} receipts: {name}" + ('' if ok else ': ' + str(text)[-800:]))
+
+    def job(s, tier, start):
+        return next(j for j in s[tier]['jobs'] if j['name'].startswith(start))
+    code, text, s = go(lambda d: None)
+    r = job(s, 'nightly', 'fusion')['run'] if s else None
+    # by hand: 100 s at 20 ms and 300 s at 40 ms are 5 + 7.5 = 12.5; 400 s / 12.5 = 32
+    tell('two containers pooled: 400 s over a score of 32', r and abs(r['calibrate']['before'] - 32) < 1e-9 and abs(r['calibrate']['after'] - 32) < 1e-9, r)
+    tell('the form of the contract', s and all(x['receipt'] == 'jobs' and x['run']['mode'] == 'jobs' and x['run']['tree'] == t0['commit'] and x['run']['manifestDigest'] and x['run']['reportSha256'] for x in s.values())
+         and set(r) >= {'at', 'host', 'calibrateVersion', 'calibrate'} and set(s['nightly']) >= {'verdict', 'endToEnd', 'counts', 'wallMs', 'cpuMs', 'elapsedMs', 'budget', 'authority', 'jobs', 'pending', 'notBuilt'}, s)
+    tell('one leg of five is no pass', s and all(job(s, 'nightly', n)['outcome'] == 'fail' and 'covers' in job(s, 'nightly', n)['run'] for n in ('cross-host', 'determinism')) and code == 1, s)
+    code, _, s = go(lambda d: d['fusion']['containers'][1].update(calibrateAfter=[None]))
+    r = job(s, 'nightly', 'fusion')['run'] if s else {}
+    tell('a score missing: unmeasured with its reason, no number', 'run-fusion1' in r.get('unmeasured', '') and r['calibrate'] == {'before': None, 'after': None}, r)
+    code, _, s = go(lambda d: d['edge'].update(reds=['EP-01 at seed 5: threw']))
+    tell('a red fold is a failed job', s and job(s, 'nightly', 'edge')['outcome'] == 'fail', s)
+    for name, edit, words in [('a job without evidence', lambda d: d.pop('site'), 'site spike'), ('a command without evidence', lambda d: d['cmd']['containers'].pop(2), 'F-CUT'),
+                              ('two trees', lambda d: d['edge']['stamp'].update(plat='b' * 40, tree='a' * 40), 'aaaaaaaa'), ('a D3 (b) fold', lambda d: d['fusion']['stamp'].update(rerun={'tree': 'c' * 40}), 'cccccccc'),
+                              ('999 seeds', lambda d: d['fusion']['whole']['seeds'].pop(), "not the bar's size"), ('legacy pieces', lambda d: d['edge']['stamp'].update(legacy=True), 'legacy')]:
+        code, text, s = go(edit)
+        tell(name + ' is refused', code == 2 and words in text and s is None, text)
+    return bad
+
+
 def resume(tree):
     argv = [sys.executable, os.path.join(lib.HERE, 'run.py'), 'kill', tree, '1', 'fuzz', 'prims=snap,orient', 'runs=3000', 'slice=1000']
     home = os.path.join(lib.SCRATCH, 'run-kill')
@@ -412,9 +534,9 @@ if __name__ == '__main__':
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
     commit, at = lib.tree_of(sys.argv[1])['commit'], os.path.abspath(sys.argv[2])
-    words = sys.argv[3:] or ['prepare', 'check', 'same', 'limits', 'resume']
+    words = sys.argv[3:] or ['prepare', 'check', 'same', 'limits', 'rerun', 'receipts', 'resume']
     n = 0
     for w in words:
-        n += {'prepare': lambda: prepare(commit), 'check': lambda: check(commit, at), 'same': lambda: same(commit, at), 'limits': lambda: planted_limits(commit), 'resume': lambda: resume(commit)}[w]()
+        n += {'prepare': lambda: prepare(commit), 'check': lambda: check(commit, at), 'same': lambda: same(commit, at), 'limits': lambda: planted_limits(commit), 'rerun': lambda: rerun(commit), 'receipts': lambda: planted_receipts(commit, at), 'resume': lambda: resume(commit)}[w]()
     print('all good' if n == 0 else f'{n} BAD')
     sys.exit(1 if n else 0)
