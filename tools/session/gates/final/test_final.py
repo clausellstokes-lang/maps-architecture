@@ -447,27 +447,28 @@ def rerun(tree):
 
 
 def planted_receipts(tree, plat):
-    """The receipts on made-up folds of the bar's size: the pooled score worked out by hand, and what must be refused or said."""
+    """The receipts on made-up folds of the bar's size: the form M0-t-00 S3 reads, the tiling, and what must be refused or said."""
     t0 = lib.tree_of(tree)
     host = {'cpu': 'made up', 'cores': 4}
 
     def cal(x):
-        return None if x is None else {'score': x, 'scores': [x], 'version': 1, 'host': host, 'at': 'x'}
+        return {'score': x, 'scores': [x], 'version': 1, 'host': host, 'at': 'x'}
+    names = ['constructive-set', 'bentcut-nightly', 'bentcut-fcut', 'crosshost', 'ladder-units']
 
-    def made(kind, whole, containers, reds=()):
-        return {'kind': kind, 'args': {}, 'whole': whole, 'stamp': {'tree': t0['commit'], 'plat': t0['plat'], 'legacy': False}, 'reds': list(reds), 'notes': [], 'exit': 1 if reds else 0,
-                'containers': [{'run': f'run-{kind}{i}', 'command': c, 'pieces': 2, 'exits': e, 'cpuS': cpu, 'wallS': cpu, 'started': '2026-01-01T00:00:00Z', 'ended': '2026-01-01T01:00:00Z', 'machine': 'made up',
-                                'calibrateBefore': [cal(b)], 'calibrateAfter': [cal(a)]} for i, (c, e, cpu, b, a) in enumerate(containers)]}
-
-    def folds():
-        return {'fusion': made('fusion', {'seeds': list(range(1, 1001)), 'size': 'city'}, [(None, [0], 100.0, 20.0, 20.0), (None, [0], 300.0, 40.0, 40.0)]),
-                'site': made('site', {'seeds': list(range(1, 201)), 'size': 'city'}, [(None, [0], 50.0, 20.0, 22.0)]), 'edge': made('edge', {'seeds': 1000, 'complete': True}, [(None, [0], 50.0, 20.0, 20.0)]),
-                'fuzz': made('fuzz', {}, [(None, [0], 50.0, 20.0, 20.0)]),
-                'determinism': made('determinism', {'seeds': list(range(1, 101)), 'pairs': 20, 'checks': 2, 'size': 'city', 'legs': ['x']}, [(None, [0], 50.0, 20.0, 20.0)]),
-                'cmd': made('cmd', {}, [(c, [3] if c == 'crosshost' else [0], 10.0, 20.0, 20.0) for c in ('constructive-set', 'bentcut-nightly', 'bentcut-fcut', 'crosshost', 'ladder-coverage', 'ladder-again')])}
+    def made(kind, args, whole):
+        """A fold over two containers, 20 -> 22 ms and 40 -> 44 ms; every piece ran 10 s."""
+        ps = [{'id': j['id'], 'spec': j['spec'], 'run': f'final-{kind}-{i % 2}', 'at': '2026-01-01T00:00:00Z', 'commit': t0['commit'], 'exit': 3 if j['spec'].get('command') == 'crosshost' else 0, 'cpuS': 10.0, 'wallS': 11.0,
+               'logSha256': 'e' * 64, 'before': cal(20.0 * (1 + i % 2)), 'after': cal(22.0 * (1 + i % 2))} for i, j in enumerate(kinds.plan(kind, args, plat))]
+        groups = [(p['run'], p['spec']['command'], [p]) for p in ps] if kind == 'cmd' else [(r, None, [p for p in ps if p['run'] == r]) for r in sorted({p['run'] for p in ps})]
+        return {'kind': kind, 'args': args, 'whole': whole, 'stamp': {'tree': t0['commit'], 'plat': t0['plat'], 'legacy': False}, 'reds': [], 'notes': [], 'exit': 0, 'pieces': ps,
+                'containers': [{'run': r, 'command': c, 'pieces': len(xs), 'exits': sorted({x['exit'] for x in xs}), 'cpuS': 10.0 * len(xs), 'wallS': 11.0 * len(xs), 'started': 'x', 'ended': 'x', 'machine': 'made up',
+                                'calibrateBefore': [xs[0]['before']], 'calibrateAfter': [xs[0]['after']]} for r, c, xs in groups]}
+    seeds = {'fusion': '1-1000', 'site': '1-200', 'determinism': '1-100'}
+    good = {k: made(k, {'seeds': v}, {'seeds': lib.parse_ints(v), 'size': 'city', **({'pairs': 20, 'checks': 2, 'legs': ['node-x64-rosetta']} if k == 'determinism' else {})}) for k, v in seeds.items()}
+    good.update(edge=made('edge', {}, {'seeds': 1000, 'complete': True}), fuzz=made('fuzz', {}, {}), cmd=made('cmd', {'jobs': ','.join(names)}, {}))
 
     def go(edit):
-        d = folds()
+        d = json.loads(json.dumps(good))
         edit(d)
         with tempfile.TemporaryDirectory() as t:
             for k, v in d.items():
@@ -483,25 +484,32 @@ def planted_receipts(tree, plat):
     def tell(name, ok, text):
         nonlocal bad
         bad += not ok
-        print(f"{'ok ' if ok else 'BAD'} receipts: {name}" + ('' if ok else ': ' + str(text)[-800:]))
+        print(f"{'ok ' if ok else 'BAD'} receipts: {name}" + ('' if ok else ': ' + str(text)[-900:]))
 
     def job(s, tier, start):
         return next(j for j in s[tier]['jobs'] if j['name'].startswith(start))
     code, text, s = go(lambda d: None)
-    r = job(s, 'nightly', 'fusion')['run'] if s else None
-    # by hand: 100 s at 20 ms and 300 s at 40 ms are 5 + 7.5 = 12.5; 400 s / 12.5 = 32
-    tell('two containers pooled: 400 s over a score of 32', r and abs(r['calibrate']['before'] - 32) < 1e-9 and abs(r['calibrate']['after'] - 32) < 1e-9, r)
-    tell('the form of the contract', s and all(x['receipt'] == 'jobs' and x['run']['mode'] == 'jobs' and x['run']['tree'] == t0['commit'] and x['run']['manifestDigest'] and x['run']['reportSha256'] for x in s.values())
-         and set(r) >= {'at', 'host', 'calibrateVersion', 'calibrate'} and set(s['nightly']) >= {'verdict', 'endToEnd', 'counts', 'wallMs', 'cpuMs', 'elapsedMs', 'budget', 'authority', 'jobs', 'pending', 'notBuilt'}, s)
-    tell('one leg of five is no pass', s and all(job(s, 'nightly', n)['outcome'] == 'fail' and 'covers' in job(s, 'nightly', n)['run'] for n in ('cross-host', 'determinism')) and code == 1, s)
-    code, _, s = go(lambda d: d['fusion']['containers'][1].update(calibrateAfter=[None]))
-    r = job(s, 'nightly', 'fusion')['run'] if s else {}
-    tell('a score missing: unmeasured with its reason, no number', 'run-fusion1' in r.get('unmeasured', '') and r['calibrate'] == {'before': None, 'after': None}, r)
-    code, _, s = go(lambda d: d['edge'].update(reds=['EP-01 at seed 5: threw']))
-    tell('a red fold is a failed job', s and job(s, 'nightly', 'edge')['outcome'] == 'fail', s)
-    for name, edit, words in [('a job without evidence', lambda d: d.pop('site'), 'site spike'), ('a command without evidence', lambda d: d['cmd']['containers'].pop(2), 'F-CUT'),
+    tell('the form of the contract, name for name', s and all(list(x) == ['receipt', 'manifestDigest', 'foldedAt', 'foldSha256', 'jobs'] and x['receipt'] == 'jobs' and all(x.values()) for x in s.values())
+         and all(list(j) == ['name', 'item', 'parts'] and j['parts'] and all(list(x) == ['part', 'size', 'pieces'] for x in j['parts'])
+                 and all(list(p) == ['first', 'count', 'run', 'at', 'host', 'commit', 'exit', 'missing', 'calibrateVersion', 'calibrate', 'cpuMs', 'wallMs', 'logSha256'] for x in j['parts'] for p in x['pieces']) for t in s.values() for j in t['jobs']), text)
+    if not s:
+        return bad
+    sizes = {n: {x['part']: x['size'] for x in job(s, 'milestone', n)['parts']} for n in ('fusion', 'site', 'determinism', 'edge', 'B-FUZZ', 'F-CUT')}
+    tell('parts and sizes', list(sizes['fusion'].values()) == [1000] and list(sizes['site'].values()) == [200] and list(sizes['determinism'].values()) == [100] and list(sizes['edge'].values()) == [72000]
+         and len(sizes['B-FUZZ']) == 25 and sizes['B-FUZZ']['constructive set'] == 1 and sizes['B-FUZZ']['kerb'] == 1_000_000 and list(sizes['F-CUT'].values()) == [1], sizes)
+    p = job(s, 'nightly', 'fusion')['parts'][0]['pieces']
+    tell('each piece keeps its own two scores', p[0]['first'] == 0 and p[0]['calibrate'] == {'before': 20.0, 'after': 22.0} and p[1]['calibrate'] == {'before': 40.0, 'after': 44.0} and p[0]['cpuMs'] == 10000, p[:2])
+    tell('the legs that did not run are named', all(q['missing'] == receipts.OTHER_LEGS for n in ('cross-host', 'determinism') for x in job(s, 'nightly', n)['parts'] for q in x['pieces']) and 'cross-host run incomplete' in text, text)
+    code, _, s = go(lambda d: d['fusion']['pieces'][1].update(after=None))
+    q = job(s, 'nightly', 'fusion')['parts'][0]['pieces'][1] if s else {}
+    tell('a score that is missing is null, not a guess', q.get('calibrate') == {'before': 40.0, 'after': None}, q)
+    code, text, s = go(lambda d: d['edge'].update(reds=['EP-01 at seed 5: threw']))
+    tell('a red fold is red in the table', code == 1 and 'edge-suite (1 000 seeds) red (1)' in text, text)
+    for name, edit, words in [('a job without evidence', lambda d: d.pop('site'), 'site spike'), ('a command without evidence', lambda d: [d['cmd'][k].pop(2) for k in ('containers', 'pieces')], 'F-CUT'),
                               ('two trees', lambda d: d['edge']['stamp'].update(plat='b' * 40, tree='a' * 40), 'aaaaaaaa'), ('a D3 (b) fold', lambda d: d['fusion']['stamp'].update(rerun={'tree': 'c' * 40}), 'cccccccc'),
-                              ('999 seeds', lambda d: d['fusion']['whole']['seeds'].pop(), "not the bar's size"), ('legacy pieces', lambda d: d['edge']['stamp'].update(legacy=True), 'legacy')]:
+                              ('999 seeds', lambda d: d['fusion']['whole']['seeds'].pop(), "not the bar's size"), ('legacy pieces', lambda d: d['edge']['stamp'].update(legacy=True), 'legacy'),
+                              ('a gap', lambda d: d['fusion']['pieces'].pop(7), 'nothing from 7 to 8'), ('an overlap', lambda d: d['fuzz']['pieces'].append(d['fuzz']['pieces'][0]), 'twice'),
+                              ('a primitive too few', lambda d: d['fuzz'].update(pieces=[p for p in d['fuzz']['pieces'] if p['spec']['primitive'] != 'kerb']), 'kerb')]:
         code, text, s = go(edit)
         tell(name + ' is refused', code == 2 and words in text and s is None, text)
     return bad

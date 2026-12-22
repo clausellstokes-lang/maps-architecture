@@ -47,6 +47,7 @@ COMMANDS = {
     'constructive-set': {'run': 'R13', 'argv': BENCH('fuzz-bar', '--runs', '1', '--constructive-seeds', '100', '--no-summary'), 'ok': [0, 1], 'cost': 2700},
     'bentcut-nightly': {'run': 'R13', 'argv': BENCH('bentcut', '--only', 'residue,signature,t34'), 'ok': [0, 1], 'cost': 1500},
     'bentcut-fcut': {'run': 'R13', 'argv': BENCH('bentcut', '--only', 'fcut', '--fcut', '100000'), 'ok': [0, 1], 'cost': 1500},
+    'ladder-units': {'run': 'R13', 'argv': ['bash', '-c', ' '.join(CLI) + ' harness ladder-coverage; a=$?; ' + ' '.join(CLI) + ' same-summary M0-x-05 && exit $a'], 'ok': [0, 1], 'cost': 900},
     'scan': {'run': 'R8', 'argv': ['corepack', 'pnpm', 'scan'], 'ok': [0, 1], 'cost': 10},
     'lint': {'run': 'R18', 'argv': ['corepack', 'pnpm', 'lint'], 'ok': [0, 1], 'cost': 100},
     'build': {'run': 'R18', 'argv': ['corepack', 'pnpm', 'build'], 'ok': [0, 1], 'cost': 60},
@@ -57,7 +58,7 @@ COMMANDS = {
     'worklimits': {'run': 'R14', 'argv': BENCH('worklimits'), 'ok': [0, 1], 'cost': 5},
     'world-sites-gate': {'run': 'R20', 'argv': ['corepack', 'pnpm', 'exec', 'vitest', 'run', '--project', 'kernel', '--maxWorkers=1', 'packages/kernel/test/gate'], 'ok': [0, 1], 'cost': 30},
 }
-BEFORE_FREEZE = ['fuzz-bar-whole', 'constructive-set', 'bentcut', 'bentcut-nightly', 'bentcut-fcut', 'skeleton', 'ladder-coverage', 'ladder-again', 'scan', 'lint', 'build', 'landed-verify', 'vendor-verify', 'notices-check', 'crosshost']
+BEFORE_FREEZE = ['fuzz-bar-whole', 'constructive-set', 'bentcut', 'bentcut-nightly', 'bentcut-fcut', 'skeleton', 'ladder-coverage', 'ladder-again', 'ladder-units', 'scan', 'lint', 'build', 'landed-verify', 'vendor-verify', 'notices-check', 'crosshost']
 
 KEYS = {'fusion': {'seeds', 'step', 'size'}, 'site': {'seeds', 'step', 'size'}, 'edge': {'fixtures', 'seeds', 'step'},
         'fuzz': {'prims', 'runs', 'slice'}, 'props': {'files', 'runs', 'seeds'}, 'agree': {'files', 'runs', 'seeds'},
@@ -229,7 +230,7 @@ def command(kind, job, plat, out):
     """(argv, the PLAT_ variables, the exits that are an answer) of one job; its files go to the folder `out`."""
     s = job['spec']
     if kind in ('fusion', 'site', 'edge', 'determinism'):
-        return TSX + [os.path.join(lib.HERE, 'piece.mts'), kind, plat, os.path.join(out, 'data.json'), json.dumps(s)], {}, [0]
+        return TSX + [os.path.join(lib.HERE, 'piece.mts'), kind, plat, os.path.join(out, 'data.json'), json.dumps(s)], {}, [0, 1]
     if kind == 'fuzz':
         return BENCH('fuzz-bar', '--primitive', s['primitive'], '--first', str(s['first']), '--runs', str(s['runs']), '--no-summary', '--no-ladders', '--no-s11'), {}, [0, 1]
     if kind in ('props', 'agree'):

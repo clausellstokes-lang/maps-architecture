@@ -11,13 +11,17 @@ import { pathToFileURL } from 'node:url';
 const [kind, plat, inPath, outPath] = process.argv.slice(2);
 const inp = JSON.parse(readFileSync(inPath, 'utf8'));
 const load = (p: string): Promise<any> => import(pathToFileURL(join(plat, p)).href);
-const data = inp.files.map((f: any) => ({ id: f.id, spec: f.spec, d: JSON.parse(readFileSync(f.path, 'utf8')) }));
+const data = inp.files.map((f: any) => ({ id: f.id, spec: f.spec, exit: f.exit, d: JSON.parse(readFileSync(f.path, 'utf8')) }));
 const problems: string[] = [];
 const reds: string[] = [];
 const notes: string[] = [];
 const lines: string[] = [];
 let summary: any = null;
 let extra: any = {};
+// a piece's exit and its data must agree: 0 with a failure in it is a red in a green file
+const agree = (p: any, red: boolean): void => {
+  if (p.exit !== null && (p.exit === 0) === red) problems.push(`piece ${p.id}: exit ${p.exit}, and it holds ${red ? 'a failure' : 'none'}`);
+};
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 const sorted = (o: any): unknown => (o === undefined ? null : Object.entries(o).sort());
 
@@ -29,6 +33,7 @@ if (kind === 'fusion') {
     const got = p.d.records.map((r: any) => `${r.seed} ${r.run}`);
     if (!same(want, got)) problems.push(`piece ${p.id}: holds the runs [${got.join(', ')}], its order was [${want.join(', ')}]`);
     records.push(...p.d.records);
+    agree(p, p.d.records.some((r: any) => r.bugs.length > 0 || r.restarts > 0 || r.hausdorff.beyond > 0 || r.faces.s8Refused > 0 || r.hausdorff.s9Refused > 0 || r.hausdorff.kerbReads > 0));
   }
   for (const r of records) {
     const at = `seed ${r.seed} ${r.run}`;
@@ -75,6 +80,7 @@ if (kind === 'fusion') {
     const want = p.spec.seeds.flatMap((s: number) => fixtures.flatMap((f: string) => configs.map((c) => `${f} ${c} ${s}`)));
     const got = p.d.results.map((x: any) => `${x.record.fixture} ${x.record.config} ${x.record.seed}`);
     if (!same(want, got)) problems.push(`piece ${p.id}: holds [${got.join(', ')}], its order was [${want.join(', ')}]`);
+    agree(p, p.d.results.some((x: any) => Object.keys(x.record.refusals).length > 0 || x.record.bugs.length > 0));
     for (const x of p.d.results) by.set(`${x.record.fixture} ${x.record.config} ${x.record.seed}`, x);
   }
   for (const [at, { record: r, times }] of by) {
@@ -114,6 +120,7 @@ if (kind === 'fusion') {
     if (bad !== d.failures.length) problems.push(`piece ${p.id}: counts ${bad} failures and lists ${d.failures.length}: ${d.failures[0] ?? ''}`);
     if (good + bad !== d.seeds) problems.push(`piece ${p.id}: ${good + bad} outcomes for ${d.seeds} seeds`);
     if (c.lawfulRefusals !== d.lawful.length) problems.push(`piece ${p.id}: counts ${c.lawfulRefusals} lawful refusals and lists ${d.lawful.length}: ${d.lawful[0] ?? ''}`);
+    agree(p, d.failures.length > 0 || d.lawful.length > 0);
     reds.push(...d.failures.map((x: string) => x.slice(0, 260)), ...d.lawful.map((x: string) => `lawful refusal: ${x.slice(0, 260)}`));
     const m = per.get(d.index) ?? { id: d.id, seeds: 0, counts: Object.fromEntries(Object.keys(c).map((k) => [k, 0])), failures: [], rungs: {}, lawful: [] };
     m.seeds += d.seeds;

@@ -386,7 +386,7 @@ def whole_of(kind, args, plan):
 def by_harness(kind, pieces, whole, plat, tree, stamp):
     with tempfile.TemporaryDirectory() as t:
         a, b = os.path.join(t, 'in.json'), os.path.join(t, 'out.json')
-        lib.write_json(a, {'files': [{'id': e['id'], 'spec': e['spec'], 'path': os.path.join(d, 'data.json')} for e, d in pieces], 'whole': whole, 'tree': tree['commit'], 'stamp': stamp})
+        lib.write_json(a, {'files': [{'id': e['id'], 'spec': e['spec'], 'exit': None if e.get('legacy') else e['exit'], 'path': os.path.join(d, 'data.json')} for e, d in pieces], 'whole': whole, 'tree': tree['commit'], 'stamp': stamp})
         p = subprocess.run(kinds.TSX + [os.path.join(lib.HERE, 'fold.mts'), kind, plat, a, b], cwd=plat, env=lib.clean_env({'NODE_OPTIONS': '--max-old-space-size=12000'}), capture_output=True, text=True)
         if p.returncode != 0 or not os.path.exists(b):
             raise lib.Refusal([f'the harness could not read the pieces: {(p.stderr or p.stdout).strip()[-600:]}'])
@@ -424,6 +424,16 @@ def split_rerun(pieces, plan, kind, rerun, tree):
     if problems:
         raise lib.Refusal(problems)
     return old, fresh
+
+
+def scores(launches, at):
+    """The calibrate records that stand around a piece in its own run: the last taken before it began and the first taken after it;
+    where the container was restarted under it, the next launch's first one is the first after it."""
+    k = max((i for i, x in enumerate(launches) if at and x['at'] <= at), default=None)
+    if k is None:
+        return {'before': None, 'after': None}
+    later = [launches[k]['calibrateAfter']] + [v for x in launches[k + 1:] for v in (x['calibrateBefore'], x['calibrateAfter'])]
+    return {'before': launches[k]['calibrateBefore'], 'after': next((v for v in later if v), None)}
 
 
 def splice(pieces, fresh, kind, tmp):
@@ -530,7 +540,15 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
                     per.append({'run': n, 'command': name, 'pieces': len(es), 'exits': sorted({e['exit'] for e in es}), 'cpuS': round(sum(e['cpuS'] or 0 for e in es), 1),
                                 'wallS': round(sum(e['wallS'] or 0 for e in es), 1), 'started': min((e['started'] or '' for e in es)), 'ended': max((e['ended'] or '' for e in es)), 'machine': es[0]['machine'],
                                 'calibrateBefore': [x['calibrateBefore'] for x in launches], 'calibrateAfter': [x['calibrateAfter'] for x in launches]})
-        lib.write_json(os.path.join(out, 'report.json'), {'kind': kind, 'args': args, 'whole': whole, 'containers': per, 'stamp': stamp, 'exit': code, 'reds': r['reds'], 'notes': r['notes'], 'moved': r.get('moved', []), 'cpuS': round(sum(cpu), 1), **(r['extra'] or {})})
+        metas = {n: lib.read_json(os.path.join(d, 'meta.json'))['launches'] if os.path.isfile(os.path.join(d, 'meta.json')) else [] for n, d in runs}
+        listed = []
+        for n, d in runs:
+            root = os.path.realpath(d)
+            for e, p in stood:
+                if os.path.realpath(p).startswith(root + os.sep):
+                    listed.append({'id': e['id'], 'spec': e['spec'], 'run': e['run'], 'at': e['started'], 'commit': e['tree']['commit'], 'exit': e['exit'], 'cpuS': e['cpuS'], 'wallS': e['wallS'],
+                                   'logSha256': e['files'].get('log.txt'), **scores(metas[n], e['started'])})
+        lib.write_json(os.path.join(out, 'report.json'), {'pieces': listed, 'kind': kind, 'args': args, 'whole': whole, 'containers': per, 'stamp': stamp, 'exit': code, 'reds': r['reds'], 'notes': r['notes'], 'moved': r.get('moved', []), 'cpuS': round(sum(cpu), 1), **(r['extra'] or {})})
         files = dict(r.get('files') or {})
         if r['summary'] is not None:
             lib.write_json(os.path.join(out, 'summary.json'), r['summary'])

@@ -158,7 +158,7 @@ class Run:
             lib.git('checkout', '-q', '--', 'plat/' + writes, cwd=self.wt)
         if self.kind == 'fuzz' and os.path.exists(os.path.join(bench, 'fuzz-bar', 'report.json')):
             shutil.copy(os.path.join(bench, 'fuzz-bar', 'report.json'), os.path.join(work, 'report.json'))
-        if self.kind in ('props', 'agree', 'cmd'):
+        if os.path.exists(log):   # the receipts name every piece's log by its sha256
             shutil.copy(log, os.path.join(work, 'log.txt'))
         if late:
             why = f'stopped after {limit:.0f} s'

@@ -14,6 +14,8 @@ const [kind, plat, out, specText] = process.argv.slice(2);
 if (specText === undefined) throw new Error('usage: piece.mts <kind> <plat> <out.json> <spec json>');
 const spec = JSON.parse(specText);
 const load = (p: string): Promise<any> => import(pathToFileURL(join(plat, p)).href);
+// exit 1: the piece holds a failure of its own (it is written all the same; the fold judges the whole)
+let red = false;
 const done = (value: unknown): void => {
   writeFileSync(`${out}.tmp`, JSON.stringify(value));
   renameSync(`${out}.tmp`, out);
@@ -54,6 +56,8 @@ if (kind === 'fusion') {
       // pool.ts's runTask, with the hook
       records.push(measure(derive(run, seed, { ...size, watch: true, plant })));
       s8.push({ seed, run, batches });
+      const r: any = records[records.length - 1];
+      red ||= r.bugs.length > 0 || r.restarts > 0 || r.hausdorff.beyond > 0 || r.faces.s8Refused > 0 || r.hausdorff.s9Refused > 0 || r.hausdorff.kerbReads > 0;
     }
   }
   done({ records, s8 });
@@ -62,6 +66,7 @@ if (kind === 'fusion') {
   const a = { seeds: 1, fixtures: SITE_FIXTURES.map((f: any) => f.name), configs: ['default', 'coarse'], size: small ? 'test' : 'city' };
   const results: unknown[] = [];
   for (const seed of spec.seeds) results.push(...(await runSpikeTasks(spikeTasks({ ...a, first: seed }), 1)));
+  red = results.some((x: any) => Object.keys(x.record.refusals).length > 0 || x.record.bugs.length > 0);
   done({ results });
 } else if (kind === 'edge') {
   const { EDGE_FIXTURES, edgeSeed } = await load('packages/testkit/src/edge/index.ts');
@@ -71,12 +76,16 @@ if (kind === 'fusion') {
   if (f === undefined) throw new Error(`no fixture ${spec.index}: ${built.length} are built`);
   const t0 = performance.now();
   const run = runFixture(f, spec.n, Array.from({ length: spec.n }, (_, k) => edgeSeed(f.id, spec.from + k)));
+  red = run.failures.length > 0 || run.lawful.length > 0;
   done({ index: spec.index, built: built.length, from: spec.from, ms: Math.round(performance.now() - t0), ...run });
 } else if (kind === 'determinism') {
   const d = await load('bench/src/determinism/index.ts');
   const cfg = { ...d.defaultConfig(), seeds: [spec.seed], pairs: spec.pair ? 1 : 0, checks: spec.check ? 1 : 0, legs: spec.legs, size: spec.size, jobs: 1, timing: false };
   const crosshost = await d.runCrossHostSharded(cfg);
   const seeds = await d.runSeedTasks(cfg);
-  done({ cfg, crosshost, seeds, report: d.buildReport(cfg, crosshost, seeds) });
+  const report = d.buildReport(cfg, crosshost, seeds);
+  // one pair alone that re-drew nothing fails a clause that is the whole run's (C-0280): no failure of the piece
+  red = report.failures.some((f: string) => !/^matching: 0 duplicate ids, 0 silent re-binds, 0 standing entities missing, 0 pair\(s\) whose standing stages moved, no pair re-drew a stage$/.test(f));
+  done({ cfg, crosshost, seeds, report });
 } else throw new Error(`no kind ${kind}`);
-process.exit(0);
+process.exit(red ? 1 : 0);

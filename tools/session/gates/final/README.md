@@ -62,8 +62,12 @@ M0-c-06.json and M0-d-09.json gain one key, `stamp` (tool, tree, plat hash, piec
 The harness's records do not hold the work of S8's district batches, although their limit comes from the table. `run.py` notes it beside the record, through the harness's own `plant` hook, and changes no
 record. So a pass made with longrun.sh cannot use D3 (b): limits.py calls it blind.
 
-## The receipts' columns (a contract with M0-t-00 S3)
+## The receipts (a contract with M0-t-00 S3)
 
-`tier, job, item, status, evidence, run, tree, pieces, exit, result, cpu_s, wall_s, cal_before_ms, cal_after_ms, machine, shared`: one row a job and container; meanings in receipts.py's header. A new column
-goes to the end. `shared` names the jobs that rest on the same run: count its seconds once. Two notes for S3: the seconds are those of pieces run one seed or one slice a process, so each carries its own
-start (2 to 4 s); and three pieces ran side by side on four cores, while a single command ran alone.
+`receipts.py --plat <worktree of T1>/plat --out <folder> --write <the folds' output folders>` writes the nightly's and the milestone's sections of M0-f-02b.json as lists of PIECES: the form stands in the
+script's header, word for word M0-t-00 S3's. It takes one tree only, so it is run on the folds of the full pass on T1, before D3 (b) mixes trees. `receipts.md` is the readable table, a row a job and container.
+
+- **After the fold nobody runs `cli.ts receipt` or `cli.ts summary` for these two tiers without `--summary <another file>`:** both replace a section without looking (bench/src/tier-jobs/cli.ts,
+  `writeSection`). The fold writes last.
+- The seconds are those of pieces run one seed or one slice a process, so each carries its own start (2 to 4 s); three run side by side on four cores, a single command alone.
+- The tier's own units that R4b, R5 and R7 do not match (`constructive-set`, `bentcut-nightly`, `bentcut-fcut`, `ladder-units`) run apart, as single commands of step 1.
