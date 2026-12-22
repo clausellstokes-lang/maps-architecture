@@ -2,7 +2,8 @@
 // text with its line, decoded, and the text's tables. A number, boolean or null forms no text. A table column is one
 // key's string values across three or more objects of one array (a JSON table, §17.1 (5)'s "a column of a table"), or
 // an array holding three or more strings (a list, which a one-item-per-line layout would otherwise hide from the line
-// rule). Returns null for a text that is not JSON.
+// rule). `\n`, `\r\n` and a lone `\r` each end a line, as in the source and whole-text readers (K6-7). Returns null for a
+// text that is not JSON.
 
 /** One string of a JSON text: its decoded text and the line it starts on. */
 export interface JsonString {
@@ -33,7 +34,7 @@ export function readJson(src: string): JsonText | null {
   const ws = (): void => {
     while (i < n) {
       const c = src[i];
-      if (c === '\n') line += 1;
+      if (c === '\n' || (c === '\r' && src[i + 1] !== '\n')) line += 1;
       else if (c !== ' ' && c !== '\t' && c !== '\r') break;
       i += 1;
     }
@@ -49,7 +50,7 @@ export function readJson(src: string): JsonText | null {
         i += 1;
         break;
       }
-      if (c === '\n') throw new JsonError();
+      if (c === '\n' || c === '\r') throw new JsonError();
       if (c === '\\') {
         const e = src[i + 1];
         if (e === 'u') {
