@@ -1,0 +1,22 @@
+install rc=0
+run: edge 0..17 step 100 workers 3 size city tree 00a132cf start 2026-12-22T16:26:43Z
+edge: 180 chunks, 18 fixtures, 18000 runs
+  [0] EP-01/S1/zero-length: 1000 seeds; refused-safe 1000; 52 ms a run
+  [1] EP-01/S1/zero-area: 1000 seeds; refused-safe 1000; 52 ms a run
+  [2] EP-01/S1/self-touching: 1000 seeds; laddered 996 refused-safe 4; 209 ms a run
+  [3] EP-01/S1/collinear: 1000 seeds; refused-safe 1000; 60 ms a run
+  [4] EP-01/S1/coincident: 1000 seeds; absorbed 1000; 53 ms a run
+  [5] EP-01/S3/zero-length: 1000 seeds; refused-safe 1000; 374 ms a run
+  [6] EP-01/S3/zero-area: 1000 seeds; refused-safe 1000; 364 ms a run
+  [7] EP-01/S3/self-touching: 1000 seeds; refused-safe 1000; 327 ms a run
+  [8] EP-01/S3/collinear: 1000 seeds; refused-safe 1000; 340 ms a run
+  [9] EP-01/S3/coincident: 1000 seeds; absorbed 1000; 332 ms a run
+  [10] EP-01/S4/zero-length: 1000 seeds; laddered 1000; 355 ms a run
+  [11] EP-01/S4/zero-area: 1000 seeds; absorbed 1000; 361 ms a run
+  [12] EP-01/S4/self-touching: 1000 seeds; laddered 1000; 357 ms a run
+  [13] EP-01/S4/collinear: 1000 seeds; absorbed 1000; 378 ms a run
+  [14] EP-01/S4/coincident: 1000 seeds; absorbed 1000; 405 ms a run
+  [15] EP-01/S5a/zero-length: 1000 seeds; refused-safe 1000; 1208 ms a run
+  [16] EP-01/S5a/zero-area: 1000 seeds; refused-safe 1000; 1243 ms a run
+  [17] EP-01/S5a/self-touching: 1000 seeds; refused-safe 1000; 1255 ms a run
+end 2026-12-22T17:19:14Z
