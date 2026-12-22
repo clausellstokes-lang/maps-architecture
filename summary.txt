@@ -1,0 +1,20 @@
+install rc=0
+run: fusion 61..120 step 3 workers 3 size city tree 00a132cf start 2026-12-22T16:26:40Z
+fusion: 20 chunks, 120 runs
+  fusion: 60 seeds; S8 median 94 s, largest 114 s; restarts 0; blocks 61827; exact share 0.9864
+    bugs: 0 on 0 seeds
+    s8 refused faces: 0 on 0 seeds
+    beyond the bound: 1 on 1 seeds: 63(1)
+    s9 refused: 0 on 0 seeds
+    kerb reads refused: 0 on 0 seeds
+    drift beyond: 6 on 4 seeds: 83(1) 87(2) 92(1) 118(2)
+    commit differs: 988 on 60 seeds: 61(22) 62(16) 63(18) 64(12) 65(13) 66(15) 67(18) 68(17) 69(15) 70(16) 71(18) 72(14) 73(15) 74(19) 75(14) 76(14) 77(8) 78(10) 79(19) 80(19) 81(13) 82(14) 83(18) 84(19) 85(16) 86(17) 87(17) 88(13) 89(18) 90(20) 91(19) 92(12) 93(13) 94(19) 95(15) 96(16) 97(13) 98(19) 99(13) 100(11) …
+  integrated: 60 seeds; S8 median 105 s, largest 126 s; restarts 0; blocks 78907; exact share 0.9859
+    bugs: 0 on 0 seeds
+    s8 refused faces: 0 on 0 seeds
+    beyond the bound: 1 on 1 seeds: 110(1)
+    s9 refused: 0 on 0 seeds
+    kerb reads refused: 0 on 0 seeds
+    drift beyond: 0 on 0 seeds
+    commit differs: 1202 on 60 seeds: 61(23) 62(22) 63(19) 64(16) 65(25) 66(18) 67(18) 68(12) 69(20) 70(24) 71(24) 72(18) 73(20) 74(16) 75(20) 76(22) 77(18) 78(15) 79(21) 80(19) 81(27) 82(26) 83(22) 84(14) 85(10) 86(17) 87(15) 88(20) 89(22) 90(16) 91(11) 92(21) 93(20) 94(24) 95(16) 96(19) 97(25) 98(25) 99(22) 100(19) …
+end 2026-12-22T18:27:54Z
