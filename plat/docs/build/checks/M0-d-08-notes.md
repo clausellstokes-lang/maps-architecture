@@ -179,3 +179,54 @@ the round.
 | N-20 | Nesting is pinned on `performance.now` alone. `Date` and hrtime nest by the same capture-what-you-find code, but if either nested shim scaled the outermost base clock (its factor replacing the outer's), nothing would fail. The builder declared this in its S2 section; this row records the mutants. | N-NEST-DATE and N-NEST-HR: `SURVIVED rc 0` (folder 55 / 55, main's old test 5 / 5). N-NEST (performance.now) is KILLED by the round's nest assertion. | M4: give `withBaseClock` a `Date.now` and an `hrtime.bigint` stub too (both are writable statics the shim captures), and assert the 200 / 20 / 30 nest on each clock. |
 | N-21 | `process.hrtime(prev)`'s nanosecond borrow is pinned only by chance. The × factor test's `hrtime` reading borrows only when the end read's nanosecond field is below the start's: about 40 % of runs at × 10 (400 dilated ms), about 0.4 % at × 0.1. Dropping the borrow is caught only in those runs. | HRPREV (the `ns += 1_000_000_000` dropped): KILLED in this checker's run (`hrtime × 10: expected -599.27961 to be greater than or equal to 400.312398`). The kill depends on where the run's nanosecond fields fall (PLAUSIBLE by the arithmetic). | M4: one deterministic test on a stubbed `hrtime.bigint` base, with a `prev` whose ns field exceeds the current one's, asserting `[s, ns]` exactly. |
 | N-22 | The dilated `Date.now` is floored to an integer ms, as the host's own is, but no test asserts that it is an integer. If the floor were dropped, a fractional `Date.now()` would pass every bracket. | FLOOR: `SURVIVED rc 0` (also on main's old test). | M4: `expect(Number.isInteger(Date.now()))` under both factors, in the × factor test. |
+
+## Hardening round S3 (lane `build/M0-d-08-fix-s3`, 2026-12-22; J237 (2), J238, J567, J263 Q1, J264, N-45, N-58; leg 2 of the merged round M0-a-04 S8 → M0-d-08 S3 → M0-f-02a S5, J443) — the builder's row-by-row outcome
+
+Four rows, **N-19 – N-22** (queue row Q214 (a)). **Tests only, no shift:** the one file edited is
+`packages/testkit/test/determinism/dilation.test.ts`. No file of `src/determinism/` was written, so no export, output or
+digest moves. From the comment `/** The bar's fixtures` to its end (the bar and the negative control) the test file is
+byte-identical to the round's base.
+
+| row | outcome | the pin (in `dilation.test.ts`) | mutants, each red on it |
+|---|---|---|---|
+| N-19 | PINNED | 'a dated Date is untouched; the clocks start near the true time': the first dilated `performance.now()` and `process.hrtime.bigint()` under × 10 lie in [r0, r1 + 9 (r1 − r0)], r0 and r1 the true clocks read before the install and after the dilated reads. performance.now carries the × factor test's 2^-18 ms (its premise, below 2^31 ms, asserted on the bracket's upper end); hrtime is compared in bigint with no tolerance. | A-PERF, A-HR |
+| N-20 | PINNED | 'restores every clock …; nests': `withBaseClock` now answers `performance.now`, `Date.now` (ms) and `process.hrtime.bigint` (ns) from one base clock and puts all three back in its `finally`; the nest reads 200 / 0 / 20 / 30 on each clock. `step` advances on `performance.now` reads alone, so the negative control's clock is the one it had. | N-NEST-DATE, N-NEST-HR, N-NEST |
+| N-21 | PINNED | new test 'process.hrtime(prev) borrows a second exactly when …': base 2 500 ms, + 10 ms under × 10, reading [2, 600 000 000]; the differences from [1, 900 000 000], [1, 600 000 000] and [1, 100 000 000] are [0, 700 000 000], [1, 0] and [1, 500 000 000]. | HRPREV, HRNS, HRSEC, HRLE |
+| N-22 | PINNED, not in the note's form | new test 'the dilated Date.now is floored to a whole millisecond …': base 1 000 ms; + 7 ms × 10, + 7 ms × 0.1, + 13 ms × 0.1 read 1 070, 1 000, 1 001. The note's `Number.isInteger(Date.now())` in the × factor test would pin by chance: that test reads the true clock, whose whole readings stay whole × 10 without the floor, and × 0.1 whenever the elapsed time is a multiple of 10 ms. | FLOOR, ROUND |
+
+**Mutants** (lane mirror, isolation proved: no symlink into the tree, `@plat/*` resolving inside the mirror; W=1). Each
+ran three ways: the folder with `--bail=1`; the pinning test alone (`-t`); and the pre-round test file, rebuilt from this
+round's edits and equal in sha256 (1cef636d…) to S2's landed record. `dilation.ts` was copied back and `cmp`-checked
+after each. Unmutated, the folder is 57 / 57 and the pre-round file green.
+
+| id | fault in `src/determinism/dilation.ts` | folder | pinning test alone | pre-round file |
+|---|---|---|---|---|
+| A-PERF | `scale(0)` for performance.now | red | red, `performance.now: expected 51755.12087 to be less than or equal to 5188.155821814702` | green |
+| A-HR | `b0 = 0n` | red | red, `hrtime.bigint: expected 22573057286170 to be less than or equal to 2257314396662` | green |
+| N-NEST | a nested shim scales the outermost base `performance.now` | red | red, `p` 20 for 200, the other two clocks right | red |
+| N-NEST-DATE | the same for `Date` | red | red, `d` 20 for 200, the other two right | green |
+| N-NEST-HR | the same for hrtime | red | red, `h` 20000000n for 200000000n, the other two right | green |
+| HRPREV | the whole borrow dropped | red | red, `[ 1, -300000000 ]` for `[ +0, 700000000 ]` | green in this run (by chance, N-21) |
+| HRNS | `ns += 1_000_000_000` dropped | red | red, `[ +0, -300000000 ]` for `[ +0, 700000000 ]` | red in this run (by chance) |
+| HRSEC | `s -= 1` dropped | red (first at the × factor test, by chance) | red, `[ 1, 700000000 ]` for `[ +0, 700000000 ]` | red in this run (by chance) |
+| HRLE | `ns <= 0` for `ns < 0` | red | red, `[ +0, 1000000000 ]` for `[ 1, +0 ]` | green |
+| FLOOR | no floor | red | red, `[ 1070, 1000.7, 1001.3 ]` for `[ 1070, 1000, 1001 ]` | green |
+| ROUND | `Math.round` for `Math.floor` | red | red, `[ 1070, 1001, 1001 ]` for `[ 1070, 1000, 1001 ]` | green |
+
+**No race (Q153's rule).** A mirror copy with a true-time busy wait before and after the reads this round added or changed
+(the start test, the nest, the borrow, the floor) is green at 0, 60 and 150 ms, 11 / 11 each. The two clock `describe`s
+repeated 200 times beside four busy loops on the 4-cpu machine: `Tests 2000 passed | 1 skipped (2001)`.
+
+**Refusals (J264, N-58).** The item registers no refusal census for the shim; `withDilation`'s one refusal (a factor not
+finite and > 0: UNLAWFUL input, REFUSE, typed; a test harness no user reaches) is unchanged. The constructive census was not
+re-run: no file it reads changed.
+
+**Gates** (the tree): install --frozen-lockfile 0; lint 0 (`eslint 1324 files, 0 errors, 0 warnings`, `lint: probe-red
+ok`); build 0; NEAR `packages/testkit/test/determinism` at W=3: 6 files, 57 / 57 (seed -200769905). RELATED@1000: no
+source file changed, so the set is the changed test file, which selects itself alone: 11 / 11 (seed 1214090822, W=3).
+SCAN: the grep for tests of the folder that read sources from disk is empty, so nothing was run under that name.
+
+**For the closing checker.** The brief names the session's trial of these pins under `docs/validation/`. The same brief's
+clean-room rule bars an implementer seat from that folder, so this seat did not open it; the pins and mutants above are
+its own, from the notes, the shim and the brief's text. S2's KI on the wall clock stepping backwards (NTP) stands for the
+`Date` bracket.
