@@ -99,9 +99,9 @@ removes or demotes under anything finer, no second record after any commit (inte
 | change | what became of it |
 |---|---|
 | 1 | FOLDED, the serious one: the row alone straightened a chain that a join, a second role or a warp had bent (380.75 cm; an invalid arena once). S13 LINE 2 has a bound of 1.42 cm; the five cases are pins. Run again here: J, R, S unmoved, the recipe 0 of 700 random and 0 of 1 758 orders, the ring keeps its 295 points |
-| 2 | declared, not closed: a joined or warped bend of 0.71 to 1.42 cm. RULED: accepted, insertChain and nothing else writes the row; the count at CITY is in S13's header |
+| 2 | declared, not closed: a joined or warped bend of 0.71 to 1.42 cm. RULED: accepted, insertChain and nothing else writes the row; the count at CITY: one vertex on integrated 1 (0.75 cm), none on relief-60 1, 2, 3 |
 | 3, 4, 5, 6, 13, 14 | folded in S13 LINES 1 and 2, and S11 LINE 10 |
-| 7, 8, 10, 11 | folded in S21; its row counts are to be measured again |
+| 7, 8, 10, 11 | folded in S21; its rows counted again with the final write: 55 on integrated 1; 139, 63, 86 on relief-60 1, 2, 3 |
 | 9 | RULED THE OTHER WAY: the write changes, not the test (§3.6, item 130 (e)). S21 writes a row only where the insertion laid an edge or gave it the entity's row; `probe/seam.mts`, and snapRound.test.ts green as it stands |
 | 12 | folded in S11 LINE 10 and built: on a shared stretch `to`'s profile holds |
 | 15 | folded in design-rule-3.md |
