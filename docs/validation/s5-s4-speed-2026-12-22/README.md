@@ -16,8 +16,8 @@ edges into it one at a time, and after each one it walked round everything again
 did this thousands of times. Now it looks once, at the end.
 
 **What changes in the map.** In the first step, nothing: 38 test towns came out exactly the same. In the second step the line of
-the open strip beside the wall sits closer to its proper distance than today. Gates, main roads and the number of wall towers stay as they are,
-within one part in a hundred over 169 small towns. A few towns get one extra side road.
+the open strip beside the wall sits closer to its proper distance than today. The gates stay as they are. The corners of the walls and the main roads stay
+within one part in a hundred, over 169 small towns. Two of those towns get one or two extra side roads.
 
 **What it costs.** Eight small pieces of work. The first six change nothing on the map and can be checked by that alone.
 
@@ -94,7 +94,7 @@ fusion 1 – 8 and integrated 1 – 8 and twenty site towns (relief-60, relief-3
 
 | row of detail | 50 further hill towns, S1 – S5 | 80 further flat and river towns, S1 – S5 | 39 towns, the whole pipeline |
 |---|---|---|---|
-| wall vertices | +0.08 / −0.12 | −0.05 / +0.11 | +0.13 / +0.63 |
+| wall vertices (no tower is built on this tree) | +0.08 / −0.12 | −0.05 / +0.11 | +0.13 / +0.63 |
 | gates | 0 / 0 | 0 / 0 | 0 / 0 |
 | main ways, secondaries | 0 / +1 way in one town | 0 / 0 | +1 way in one town / +3 ways in two towns |
 | way vertices | +0.03 / 0.00 | 0.00 / +0.02 | +0.07 / +0.12 |
@@ -115,7 +115,7 @@ fusion 1 – 8 and integrated 1 – 8 and twenty site towns (relief-60, relief-3
 
 **The repository's own tests on the prototype tree (form N), property runs set to 100**: insert step 3 – 5, warp, arr's booleans and buffers, index, siting, backbone, enceinte and growth pass. Three files
 report failure on the prototype and report the same on today's tree at this strength: `bfuzz`, `tx/oracle` (each counts a rare event that 100 runs do not reach) and `s5seeds` (its unreduced
-groups are empty). `index/fuzz` failed once and passed on the next run; it passes 3 of 3 on today's tree; I have not found the cause. **Not run: the other kernel folders, the gate, the full property strength.**
+groups are empty). `index/fuzz` counts a random event against a floor of 128 and misses it now and then: on fresh seeds 0 of 6 runs on the prototype, 1 of 6 on today's tree. **Not run: the other kernel folders, the gate, the full property strength.**
 
 ## 5. Two things the trial found
 
@@ -172,7 +172,7 @@ No single cause is left. S5c alone (300 ms, 370 proposals) is three times the go
 Files `spec-<ID>-<TAG>.json`; the text of the design in `amendment-draft.md`; the prototype and a command for each figure in `proto/README.md`; `review.md` is the refuter's.
 
 **Left out, and why.** Faster weights in the route solver (M0-c-03, in the patch, about 10 ms): too small for a round. S5c: no change found that keeps the map. A faster warp or a second thread
-in S5: not tried. The prototype's timings of the ladder's second try: it ran on 2 of 169 towns.
+in S5: not tried. How often the ladder's second try runs was not counted; without it 2 of the 169 towns were refused.
 
 ## 9. What I decided
 
@@ -182,7 +182,7 @@ in S5: not tried. The prototype's timings of the ladder's second try: it ran on 
 
 ## 10. Questions for the parent, each with my advice
 
-1. **Take the same-map rounds (orders 1 – 3) first?** Advice: yes. They carry 60 % of the gain on flat land and 90 % in the hills, and nothing needs re-judging.
+1. **Take the same-map rounds (orders 1 – 3) first?** Advice: yes. They take 60 % off S4 + S5 on flat land and 90 % off it in the hills, and nothing needs re-judging.
 2. **Does J827's 2 % bar cover the points of the setback line (−3.6 to −4.5 %)?** Advice: no. The line is nearer its stated width than today's, and the list does not name it.
 3. **Take both exact cuts, or the strips alone?** Advice: both, in one re-judging together with EY's shift. The strips alone gain 0.25 s and nothing in the hills; the repair gains 1.4 s and 7 s there.
 4. **EY's union round or mine on M0-a-08?** Advice: mine for the rest of the overlay, one exact engine for both (EY's `region2` with the grids), and EY's wish to use it for every buffer judged apart.
