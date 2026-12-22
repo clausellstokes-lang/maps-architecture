@@ -1,0 +1,4 @@
+import { run, baseArena } from '../packages/layout/src/index.ts'; import { stageText } from '../packages/kernel/src/index.ts'; import { spikeRegistry } from '../bench/src/site/compose.ts'; import { fixtureNamed, sized } from '../bench/src/site/fixtures.ts';
+const [fx, c, seed] = process.argv.slice(2); const cap = { preHeights: null, terrainWarnings: [], river: null, stageMs: new Map(), batches: [], s6Faces: 0, commits: new Map() };
+const b0 = sized(fixtureNamed(fx).blueprint, 'city'); const bp = c === 'coarse' ? { ...b0, river: 'coarse' } : b0; const reg = spikeRegistry({ config: c }, cap); const st = reg.products.get('base').stages; st.splice(0, st.length, ...st.filter((s) => stageText(s.id) === 'S1'));
+const d = run(reg, { ...bp, seed: +seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)] }); console.log(fx, c, seed, JSON.stringify(d.report.bugs).slice(0, 420));

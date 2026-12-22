@@ -16,12 +16,12 @@ nothing that validates today moves: the new reading runs only on a would-be down
 ## 2. Is the row still real? Yes
 
 The 40 known towns were derived through S3 on the head. 39 still lose their river (30 `faces`, 9 `planarity`); the prototype validates all 40.
-The fortieth, relief-60 default 203, validates through S4 and is lost from S5 on, which adds bank vertices too (1 630 → more); the prototype validates it at every stage.
+The fortieth, relief-60 default 203, validates through S4 and is lost from S5 on, which adds bank vertices too; the prototype validates it at every stage.
 
 S1 alone is nearly the failing face, not quite: S3 adds a few bank vertices (689 → 695 on relief-60 coarse 202), and relief-60 coarse 203 fails
 only once they are there. So a census of S1's rings slightly undercounts the towns.
 
-The census of rivers alone: 3373 rivers, 256 lost on the head, 0 on the prototype (relief-3000 coarse 850 seeds, 15 lost; relief-3000 default 849 seeds, 15 lost; relief-60 coarse 825 seeds, 101 lost; relief-60 default 849 seeds, 125 lost). The seeds are in `evidence/rivers-lost-at-head.json`.
+The census of rivers alone: 3996 rivers, 302 lost on the head, 0 on the prototype (relief-3000 coarse 1000 seeds, 16 lost; relief-3000 default 998 seeds, 17 lost; relief-60 coarse 999 seeds, 125 lost; relief-60 default 999 seeds, 144 lost). The seeds are in `evidence/rivers-lost-at-head.json`.
 
 ## 3. The mechanism of the rivers (`first.mjs`; ten towns traced, all ten the same)
 
@@ -54,7 +54,7 @@ A face is lost when a use it may run ends in a `validator` downgrade. "Moved" co
 
 | set | faces | lost on the head | lost on the prototype | validated results moved |
 |---|---|---|---|---|
-| rivers after S1, CITY, both reliefs and configurations | 3 373 | 256 | 0 | 0 |
+| rivers after S1, CITY, both reliefs and configurations | 3 996 | 302 | 0 | 0 |
 | rivers after S1, 900 ha, three sites, 200 seeds each | 600 | 34 | 0 | 0 |
 | perturbed rivers (bank points added or moved by centimetres) | 120 | 92 | 0 | 0 |
 | stress draws, corners in 1° – 5° (spine, regions) | 312 000 | 8 | 0 | 0 |
@@ -77,11 +77,11 @@ A face is lost when a use it may run ends in a `validator` downgrade. "Moved" co
 | the refuter's `taper` | 5 242 | 184 | 0 | 0 |
 | the refuter's `tee` | 263 479 | 3 | 0 | 0 |
 
-- The refuter's families are counted on fresh seeds on the final form (the rows so marked) or on its second form (the rest; every face rescued there was run again on the final form). Every face still lost is
+- The refuter's families are counted on fresh seeds on the final form (the rows so marked) or on its second form (the rest; every face rescued there was run again on the final form). Both were counted before the law's share was added, which can only touch a face whose middle reading loops; the rivers, the stress draws and the registered families were counted, or counted again, on the complete prototype. Every face still lost is
   a ring whose own vertex passes 0.4 to 1.0 mm from another of its edges: the limit of §7.
 - `contract.*` refusals are equal before and after everywhere; no `E_WORK_LIMIT`; the worst share of the law over four readings 0.65, and 0.92 on the river whose coalescing reading loops (`share.mjs`).
 - The last reading ALONE, with no earlier one before it, loses 0 of 60 597 faces (stress 49 471, corpus 2 000, §13.1's 2 000, face set
-  5 999, 1 086 exactly symmetric shapes from 10 m to 70 km, S7's 41). What reaches it is one river in twelve and one stress draw in 37 000.
+  5 999, 1 086 exactly symmetric shapes from 10 m to 70 km, S7's 41). What reaches it is one river in thirteen and one stress draw in 37 000.
 - RIGHT, not only valid: 12 161 rescued faces of the final form against the refuter's own 60-digit skeleton: 0 differ by more than 3 cm in the arcs common to any pair of
   faces (worst 1.41 cm, the size coalescing makes); 4 617 more on the second form, 0 (`evidence/compared-60-digit.log`).
 - A few validated graphs still show two arcs crossing up to about 1 cm from their ends in plain doubles (the refuter: 9 of 4 484 on the second form), mostly made by the 1 cm coalescing: Q197 (d)'s class, the
@@ -124,8 +124,10 @@ Two survive: `eps` = 1e-5 cm for 1e-7 (taken as nearer the rounding), and droppi
 - The other test trees were searched for pins on a validator failure (none), not run.
 - LIMIT: a ring whose own parts pass within about a millimetre leaves a corridor the millimetre grid cannot hold. §3.6 keeps an arena's vertices at least
   `attractCm` (26 cm) from other edges, so no arena face is one; a hand-made ring keeps its typed downgrade. That nothing ELSE
-  is ever lost is measured, not proved: 689 000 of the 693 626 fresh faces have corners and clearances of every size, and the only 4 lost are of this kind.
-- One river of the census is refused by the contract (`sharpCorner`), on the head and the prototype alike: not this class, not this round's.
+  is ever lost is measured, not proved: of 693 626 fresh faces the only 4 lost are of this kind.
+- Four rivers of the census are refused by the contract (`sharpCorner`), on the head and the prototype alike: relief-60 coarse 412 and 708, default 126 and 708, each at the arena's edge (x = −400 000), where a bank meets
+  the frame under 1°. Not this class, not this round's.
+- MET, ANOTHER ITEM'S: 4 of the 4 000 towns have no river at all: S1 ends in an `E_INVARIANT` bug entry (relief-60 coarse 411, default 719; relief-3000 default 317, 980). Not traced here.
 - Tried and left out: merging the arcs of a sliver (cannot cure multi-2#9); pushing every near node off every near arc (the first form; lost 271 `conv` faces); the step on the 1 cm and
   engine graphs with 8 sweeps and a touch rule of its own (the second form; lost 7 stars); on the 5 mm graph alone (10 of 604 000).
   Double-double, sub-skeletons, wider clusters and tolerances along a vertex's travel were not needed and not tried.
