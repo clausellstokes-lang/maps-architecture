@@ -5,7 +5,7 @@
   "lanes": ["build/M0-a-04-fix-s1", "build/M0-a-04-fix-s2", "build/M0-a-04-fix-s3", "build/M0-a-04-fix-s4", "build/M0-a-04-consolidate-1", "build/M0-a-04-fix-s5", "session/a06-s8-lenders-1", "build/M0-a-04-fix-s6", "build/M0-a-04-fix-s7"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-13T08:45:47.881Z",
+  "date": "2026-11-12T12:02:22.681Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/insert/decimate.ts", "plat/packages/kernel/src/insert/attractVertex.ts", "plat/packages/kernel/src/insert/placement.ts", "plat/packages/kernel/src/insert/splitThrough.ts", "plat/packages/kernel/src/insert/classes.ts", "plat/packages/kernel/test/insert/step1-2/"],
   "counts": { "created": 2, "changed": 12, "unchanged": 1, "deleted": 0 },
@@ -29,14 +29,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0347", "L-0359", "L-0375", "L-0381", "L-0437", "L-0556", "L-0788", "L-0853"],
-      "lines": ["e96ee0cf80d544ac", "121f29960fdc7f88", "2c20ba8701201760", "550bffde91df4b71", "00d6305dc54c1c6e", "8ed97e3ea0475bab", "6fe8256223bbce08", "c4d13e7174ac14d4"],
+      "ids": ["L-0347", "L-0359", "L-0375", "L-0381", "L-0437", "L-0556", "L-0788", "L-0820"],
+      "lines": ["e96ee0cf80d544ac", "121f29960fdc7f88", "2c20ba8701201760", "550bffde91df4b71", "00d6305dc54c1c6e", "8ed97e3ea0475bab", "6fe8256223bbce08", "55196ac98a4f0c74"],
       "removed": []
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0279", "C-0284", "C-0294", "C-0296", "C-0321", "C-0373", "C-0486", "C-0513"],
-      "lines": ["94a743b9024ad97f", "4e9a3f04fe4d4136", "07657d6b807fecb2", "dd7259a18063eec5", "a6d13aa6add74413", "01af4f394b66157e", "5b91173c906c0351", "4bd790f684f516e0"],
+      "ids": ["C-0279", "C-0284", "C-0294", "C-0296", "C-0321", "C-0373", "C-0486", "C-0498"],
+      "lines": ["94a743b9024ad97f", "4e9a3f04fe4d4136", "07657d6b807fecb2", "dd7259a18063eec5", "a6d13aa6add74413", "01af4f394b66157e", "5b91173c906c0351", "72ed3d1db7cc6ead"],
       "removed": []
     }
   ]

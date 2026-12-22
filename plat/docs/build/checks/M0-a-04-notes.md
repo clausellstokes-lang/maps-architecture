@@ -229,7 +229,7 @@ J176 bench file, nor bench fusion/hausdorff or ladder-coverage/entry, nor testki
 The session opened this round as M0-a-04's hardening round S7 (J237 (2), J238, J567; queue row Q179 (a), J764) on the one
 row the closing check of S6 wrote above: N-c6-1 (this file, the section "Closing check of S6", read whole). It is leg 1 of
 a merged round (J443; then M0-a-13 S3 and M0-c-01 S6 on the same tree; the three items share no file). The row is a pin
-only; its choices row is C-0513. **No source line changes**: the five `src/insert/` files of the item are byte-identical
+only; its choices row is C-0498. **No source line changes**: the five `src/insert/` files of the item are byte-identical
 to the S6 record `landed/M0-a-04.json` (SHA-256 compared for each, all equal), so no output moves, no golden or digest
 moves, and no export of a folder index or the barrel is added, removed or renamed (J263 Q1). `support.ts` (a test helper
 of the item's folder, no index) gains the fixture `WEDGE_M`.

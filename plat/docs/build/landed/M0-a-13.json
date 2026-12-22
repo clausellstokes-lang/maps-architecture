@@ -5,7 +5,7 @@
   "lanes": ["build/M0-a-13", "build/M0-a-13-fix1", "build/M0-a-13-consolidate-1", "build/M0-a-13-fix-s1", "session/a06-s8-lenders-1", "build/M0-a-13-fix-s2", "build/M0-a-13-fix-s3"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-13T08:46:23.368Z",
+  "date": "2026-11-12T20:52:22.811Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/warp/", "plat/packages/kernel/test/warp/"],
   "counts": { "created": 13, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -28,14 +28,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0147", "L-0157", "L-0473", "L-0535", "L-0791", "L-0856"],
-      "lines": ["70e6b65ba74e1439", "052d80672a2adf26", "cdc3cc980fb1de52", "2e0dba0b37e2e1cd", "1d14ee0c61592c5c", "21e0b2541bde2a76"],
+      "ids": ["L-0147", "L-0157", "L-0473", "L-0535", "L-0791", "L-0823"],
+      "lines": ["70e6b65ba74e1439", "052d80672a2adf26", "cdc3cc980fb1de52", "2e0dba0b37e2e1cd", "1d14ee0c61592c5c", "83c316242a57b853"],
       "removed": []
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0193", "C-0197", "C-0338", "C-0364", "C-0487", "C-0514"],
-      "lines": ["dc7c7fe653322b0e", "beac0380d21cd18c", "5b75a95ad18df447", "cb37a5cc37a17160", "1f07b44096546e66", "90226e64981fb9fd"],
+      "ids": ["C-0193", "C-0197", "C-0338", "C-0364", "C-0487", "C-0499"],
+      "lines": ["dc7c7fe653322b0e", "beac0380d21cd18c", "5b75a95ad18df447", "cb37a5cc37a17160", "1f07b44096546e66", "63e7b6097685aa7c"],
       "removed": []
     }
   ]

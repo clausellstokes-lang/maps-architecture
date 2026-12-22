@@ -270,7 +270,7 @@ with the pins' direct helper asserts deleted (red through the warp's door alone)
 ## Hardening round S3 (build/M0-a-13-fix-s3, 2026-11-12) — the builder's outcomes, mutants and census
 
 The round takes queue row Q179 (b) (J764): the S2 closing check's note N-s2c-2 (leg 2 of the merged round M0-a-04 S7 →
-M0-a-13 S3 → M0-c-01 S6, J443) and closes it with a pin (choices C-0514). A pin only: no source file changes, no output
+M0-a-13 S3 → M0-c-01 S6, J443) and closes it with a pin (choices C-0499). A pin only: no source file changes, no output
 moves, no export changes (`warp/index.ts` and the barrel untouched). N-s2c-1 is a record (the builder's table of S2
 understated W4e's reach) and needs nothing; this round's table reads every pin without `--bail` for that reason. The
 probe gives the designed result on the code: on a steep route the band's rows of y keep the off-axis point exactly
