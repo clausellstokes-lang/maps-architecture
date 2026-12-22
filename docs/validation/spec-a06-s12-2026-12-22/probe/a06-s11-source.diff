@@ -1,6 +1,6 @@
 diff -ru ../spec-wt/plat/packages/kernel/src/tx/chains.ts plat/packages/kernel/src/tx/chains.ts
 --- ../spec-wt/plat/packages/kernel/src/tx/chains.ts	2026-12-22 19:19:52.341561726 +0000
-+++ plat/packages/kernel/src/tx/chains.ts	2026-12-22 19:35:55.450538776 +0000
++++ plat/packages/kernel/src/tx/chains.ts	2026-12-22 20:31:15.864519097 +0000
 @@ -40,7 +40,7 @@
   * from the run's first route vertex (cumulative √ of integer squared lengths), a ring's length closing back to its start.
   * A ring starts at its first route vertex in run order, so the start never depends on a slot. `routeLines` reads it.
@@ -69,17 +69,31 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/tx.ts plat/packages/kernel/src/t
    }
 diff -ru ../spec-wt/plat/packages/kernel/src/tx/writers.ts plat/packages/kernel/src/tx/writers.ts
 --- ../spec-wt/plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:19:52.342190073 +0000
-+++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:53:42.440630663 +0000
-@@ -239,7 +239,7 @@
++++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 20:33:00.679694221 +0000
+@@ -239,7 +239,21 @@
    const at = new Map<VertexId, ProfileValue[]>();
    for (const [v, vals] of old) if (keepVertex(v)) at.set(v, vals.slice());
    const scalars = lines.map((ln) => (ln.vertices.some((v) => at.has(v)) ? null : scalarOfPart(oldLines, kls, ln.vertices)));
 -  if (lines.length > 0 && scalars.every((s) => s !== null)) return { at: new Map(), scalar: scalars[0] };
 +  if (lines.length > 0 && scalars.every((s) => s !== null && sameValue(s, scalars[0] as ProfileValue))) return { at: new Map(), scalar: scalars[0] };
++  if (kls.some((k) => k.interp === 'step')) {
++    // a step value holds to the NEXT knot in chain order: on a part whose order turned round, each knot takes the value that
++    // held before it in the old order, and the part's first vertex the value that held beside it
++    lines.forEach((ln) => {
++      if (ln.closed) return;
++      const i = oldLines.findIndex((o) => ln.vertices.every((v) => o.vertices.includes(v)));
++      if (i < 0 || oldLines[i].closed) return;
++      const pos = ln.vertices.map((v) => oldLines[i].pos[oldLines[i].vertices.indexOf(v)]);
++      if (pos.length < 2 || pos[0] < pos[pos.length - 1]) return;
++      const ks = kls[i].knots;
++      const before = (s: number): ProfileValue => { let x = ks[0].value; for (const k of ks) if (k.pos < s) x = k.value; return x; };
++      ln.vertices.forEach((v, j) => { if (at.has(v) || j === 0) at.set(v, [before(pos[j])]); });
++    });
++  }
    for (const c of cuts) {
      if (at.has(c) || !lines.some((ln) => ln.vertices.includes(c))) continue;
      at.set(c, [sampleAtVertex(oldLines, kls, c)]);
-@@ -311,8 +311,9 @@
+@@ -311,8 +325,9 @@
      check(profiles.some((x) => roleId(x.knotRole) === kr), `removeEdges on a profiled chain needs its ${roleInfo(kr).name} profile (C-0185 (9))`);
    }
    const restPairs = oldPairs.filter((e) => !stretchPairs.has(e));
@@ -91,7 +105,26 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/writers.ts plat/packages/kernel/
    const keptVs = verticesOf(p, restPairs);
    const add: AddRow[] = [];
    const result: { knotRole: RoleName; value?: ProfileOut }[] = [];
-@@ -460,12 +461,13 @@
+@@ -426,6 +441,10 @@
+     for (const e of pairs) check(fromPairs.includes(e), 'every edge rekey moves carries the ref\'s (role, from) row');
+     const hTo = handleOf(p, rekey.to);
+     const toPairs = hTo < 0 ? [] : [...new Set(rowsOfKey(p, role, hTo, 0).map((r) => rowElement(p, r)))];
++    if (toPairs.length > 0) {
++      const m = chainLevel(p, { role: chain.role, entity: rekey.to });
++      if (m !== n) return err('E_LEVEL', `a rekey joins chains of one level: (${chain.role}, ${rekey.from}) is L${n}, (${chain.role}, ${rekey.to}) L${m} (§3.4)`);
++    }
+     const restPairs = fromPairs.filter((e) => !pairSet.has(e));
+     const movedVs = verticesOf(p, pairs);
+     const restVs = verticesOf(p, restPairs);
+@@ -436,6 +455,7 @@
+     for (const r of fromRows) {
+       if (!pairSet.has(rowElement(p, r))) continue;
+       strip.add(r);
++      if (toPairs.includes(rowElement(p, r))) continue; // the two chains share the edge: one row stands for both
+       adds.push({ element: 2 * rowElement(p, r), role, entity: rekey.to, ordinal: 0, level: R.level[r] as Level });
+     }
+     // Vertex roles of `from` on the moved part's vertices other than the cut vertices (knot rows go by the profiles).
+@@ -460,12 +480,13 @@
      for (const kr of [...knotRolesOn(p, verticesOf(p, fromPairs), hFrom), ...knotRolesOn(p, toVs, hTo)]) {
        check(given.includes(kr), `rekey across a profiled chain needs its ${roleInfo(kr).name} profiles (§3.4)`);
      }
@@ -100,12 +133,36 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/writers.ts plat/packages/kernel/
 +    const fromLines = routeLines(p, chain, t.key, ends);
      const toLines = toPairs.length === 0 ? [] : routeLines(p, { role: chain.role, entity: rekey.to }, t.key);
 -    const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n);
-+    const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n, ends);
-     const newToRuns = runsOfPairs(p, [...toPairs, ...pairs]);
+-    const newToRuns = runsOfPairs(p, [...toPairs, ...pairs]);
 -    const newToLines = linesOfRuns(p, newToRuns, n);
 -    const movedLines = linesOfRuns(p, runsOfPairs(p, pairs), n);
++    const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n, ends);
++    const newToRuns = runsOfPairs(p, [...new Set([...toPairs, ...pairs])]);
 +    const newToLines = linesOfRuns(p, newToRuns, n, ends);
 +    const movedLines = linesOfRuns(p, runsOfPairs(p, pairs), n, ends);
      // At a join vertex the side whose edge enters it along the new `to` chain comes first in chain order.
      const enteredByMoved = (v: VertexId): boolean => {
        for (const run of newToRuns) {
+@@ -487,7 +508,21 @@
+       const moved = fromKls === null ? null : planPart(movedLines, fromLines, fromKls, (v) => movedVs.has(v), cuts);
+       // The `to` chain after the move: its own knots and the moved part's, both at a join vertex.
+       const toAt = toKls === null ? new Map<VertexId, ProfileValue[]>() : knotsByVertex(toKls);
+-      const movedAt = moved === null ? new Map<VertexId, ProfileValue[]>() : moved.at;
++      const movedAt = moved === null ? new Map<VertexId, ProfileValue[]>() : new Map(moved.at);
++      // At a join each side brings its own sample where it has no knot there: a constant before a side's first knot or after
++      // its last one ends at the join, not at the other side's next knot. The join rule drops what changes nothing.
++      const knotted = (kl: readonly KnotLine[] | null): boolean => kl !== null && kl.some((k) => k.knots.length > 0);
++      const toHas = knotted(toKls);
++      for (const v of joins) {
++        if (!movedAt.has(v)) {
++          const x = moved !== null && moved.scalar !== null ? moved.scalar : knotted(fromKls) ? sampleAtVertex(fromLines, fromKls as KnotLine[], v) : null;
++          if (x !== null && (toHas || movedAt.size > 0)) movedAt.set(v, [x]);
++        }
++        if (!toAt.has(v)) {
++          const x = toHas ? sampleAtVertex(toLines, toKls as KnotLine[], v) : constantOf(pr.to);
++          if (x !== null && (movedAt.size > 0)) toAt.set(v, [x]);
++        }
++      }
+       const newToAt = new Map<VertexId, ProfileValue[]>();
+       for (const v of new Set<VertexId>([...toAt.keys(), ...movedAt.keys()])) {
+         const a = toAt.get(v) ?? [];

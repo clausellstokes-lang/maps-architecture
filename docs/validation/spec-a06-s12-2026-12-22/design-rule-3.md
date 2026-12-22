@@ -1,7 +1,7 @@
 # §2.2 rule 3 as it reads when M0-a-05 S21, M0-a-06 S13 and M0-a-13 S4 are built (a draft for the parent; child FE, 2026-12-22)
 
-It replaces *The `split` flag* and demotion (b) *flags*, and takes over amendment ab's items 997 and 998. Not built yet; the bends in the
-second paragraph wait for the parent's confirmation.
+It replaces *The `split` flag* and demotion (b) *flags*, and takes over amendment ab's items 997 and 998. Not built yet. The bends in the
+second paragraph and the level read in the last one are the parent's rulings (J843).
 
 > **The `split` flag and the `shape` row.** Two marks say what a vertex on a chain is. The *flag* says that the vertex stands on an edge
 > that was there before it: it was made by splitting that edge, or a chain's point landed on it. The *row* `(shape, entity)` says that the
@@ -31,8 +31,9 @@ second paragraph wait for the parent's confirmation.
 >
 > **Dissolution** removes a vertex of degree 2 that carries the flag, no vertex role row and no pin, whose two edges have one level and
 > identical rows, on a run it split. Where the vertex has drifted from the restored edge by more than the hot pixel, because the piece it
-> split was itself dissolved earlier, it goes only if that edge comes within `minEdge` of no vertex but its own ends; otherwise it stays
-> with its flag until a later batch asks again.
+> split was itself dissolved earlier, it goes only if that edge comes within `minEdge` of no vertex of the run's level or coarser but its
+> own ends; otherwise it stays with its flag until a later batch asks again. A finer vertex in the way is not asked, for a coarse level's
+> digest may not depend on it: the clearance row refuses that removal, as it refuses any that would leave a vertex too near an edge.
 
 **What this does not give.** A chain's own point that stood first, with another chain laid along it later, stays on that chain when the
 first one goes (it never carried the flag). A coarse run whose one side was demoted is not restored. Both are the order-dependent forms of N-13.

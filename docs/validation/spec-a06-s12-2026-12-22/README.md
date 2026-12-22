@@ -74,7 +74,47 @@ of these changes. My own generator (2 200 sequences, every commit encoded and de
 
 Ruled by the parent: M0-a-14's tag is S5; Q184 (a)'s design sentence goes into amendment ab. Open: N-s2c-1's class (above).
 
-## Part 2: M0-a-06 S12
+## The cut of parts 2 and 3, as ruled (J843)
+
+| entry | what is in it | from |
+|---|---|---|
+| M0-a-06 S11 | all of tx/'s writers, ten lines: the contracts leg's four, then N-s9-1 with N-s9c-4, Q194, the stretch over every knot, and queue rows 3, 4, 1 with 2 below | `make-round-a06-s11.py` |
+| M0-a-06 S13 | relevel.ts: Q181, Q228 with Q195's half, the invalid arena (queue row 5) with M0-a-14's loan | `make-rounds-part3.py` |
+| M0-a-13 S4 | Q196 and a pin, S13's second leg | `make-rounds-part3.py` |
+| M0-a-05 S21 | the third leg: insertChain writes the row, the bends too | `make-rounds-part3.py` |
+
+The tag S12 is gone; `round-a06-s12.json` stays as the text S11's generator reads. Q223 is M0-a-09 S23's. Order: S10, S18, S21, then S13
+with M0-a-13 S4; S11 needs S10 alone.
+
+**The guard reads the run's level or coarser** (`evidence/guard-level.txt`): with an L3 stranger beside the line, a guard that reads every
+level changes the L2 digest in 2 of 924 placings, the ruled one in none; those 2 removals are refused by the clearance row.
+
+**Can a real town reach the invalid arena? Not on the four derivations counted**: 94 commits, 10 that remove, none that demotes, none that
+removes or demotes under anything finer, no second record after any commit (integrated 1; relief-60 1, 2, 3).
+
+### Queue row 7: who removes, what each does with a refusal, and why two strangers stay apart
+
+A removal is refused at the COMMIT, never by `removeEdges` itself, where a vertex and an edge stand closer than 25 cm and were exempt only
+because a removed edge joined them. **The general argument:** before a chain S is laid, everything standing keeps the 25 cm, or is joined
+by something other than S. So taking S out again can be refused only for the sake of something laid AFTER S that leans on S's edges, or of
+a vertex the removal itself makes.
+
+| caller | can something lean on it? | a refusal |
+|---|---|---|
+| layout/infill/bentCutFabric.ts, `takeOut` | no: the same batch that laid the lane, with only its end rows between | the run is abandoned, E_INVARIANT |
+| layout/infill/portals.ts, `removeLane` | no caller in M0 but tests | returned to the caller |
+| layout/growth/prune.ts, the prune | no: it takes only a street no junction of another way meets. A later street that touches it is recorded as a junction; one that passes its dead end within 25 cm takes the tip as its own vertex, and leans on it only by running along it, which the legality refuses under 30° | the batch writes nothing, the records are put back, `refused['batch:E_INVARIANT']` |
+| **layout/growth/prune.ts, the trim** | **yes**: it cuts a street at the stage boundary and removes the rest, whatever met that rest. The cut makes a new vertex; a street that joins beyond it at a sharp angle (30°, the least allowed, to about 74°) passes within 25 cm of a cut made 26 to 50 cm before the junction | the same: the WHOLE stage's trim and prune are lost, silently but for the count |
+| kernel, faces/merge.ts and arr/ (through `rewriteRows`) | their own item's rows, in one batch | the batch is refused |
+
+`clearFiner` has no caller in site, layout or model. **The trim is a line** (M0-c-05): `probe/trimcut.mts` runs its two calls on the bare
+kernel, and the commit is refused at 30° with the cut 30, 40 and 49 cm before the junction, and at 45° with 30 (`evidence/trimcut.log`);
+at 26 cm and nearer the cut lands on the junction, and at 60° and more nothing is refused. Its second half: the street that met the removed part is
+left joined to nothing. Not counted at CITY: the four runs have no refused batch in the commit count, which cannot show one.
+Proposed text: *the trim reads the ways that meet the part it removes; where the cut lies within 50 cm of such a junction it cuts AT the
+junction, and a street that would be left joined to nothing goes with the part or keeps it.*
+
+## Part 2: M0-a-06 S12 (the draft; its lines are now in S11)
 
 Five lines: Q194 (the ends of a cut count as route vertices), Q223 (the lay's view made in tx/), N-s9-1 (a refusal's first problem
 by lattice order), N-s9c-4 (a pin), and LINE 5, found by the review (a stretch that holds every knot gave both parts one constant).
@@ -93,7 +133,7 @@ one item can do both halves.
 
 **The review (`review-part2.md`)**: ten changes, all folded; change 3 became LINE 5, changes 4 and 5 are proposed queue rows.
 
-### Queue rows proposed (none is in a round)
+### Queue rows proposed (as found; rows 1 to 4 are now in S11, 5 and 6 in S13, 7 is answered above)
 
 1. A rekey onto an entity that already runs on one of the edges throws ('the element already carries …'); onto a chain of another
    level standing apart, too (`evidence/rekeyjoin.log`, J1 and J3). Recommended: part 3's ruling on a rekey that joins covers both.
