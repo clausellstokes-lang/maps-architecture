@@ -1,0 +1,5 @@
+install rc=0
+run: edge 0..0 step 3 workers 1 size city tree 00a132cf start 2026-12-22T16:25:12Z
+edge: 1 chunks, 1 fixtures, 3 runs
+  [0] EP-01/S1/zero-length: 3 seeds; refused-safe 3; 196 ms a run
+end 2026-12-22T16:25:17Z
