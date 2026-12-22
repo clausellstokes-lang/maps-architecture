@@ -1,18 +1,18 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-15",
-  "lane": "build/M0-a-15-fix-s2",
-  "lanes": ["build/M0-a-15", "build/M0-a-15-fix1", "build/M0-a-15-consolidate-1", "build/M0-a-15-fix-s1", "build/M0-a-15-fix-s2"],
+  "lane": "session/a06s10-scope-1",
+  "lanes": ["build/M0-a-15", "build/M0-a-15-fix1", "build/M0-a-15-consolidate-1", "build/M0-a-15-fix-s1", "build/M0-a-15-fix-s2", "session/a06s10-scope-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-11T21:41:26.302Z",
+  "date": "2026-12-22T21:41:31.338Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/io/", "plat/packages/kernel/test/io/", "plat/packages/testkit/test/kernel/io/ (the round trip over M0-k-02's constructive arenas and M0-k-01's fuzz arenas, and the renumbering property through M0-d-08's harness; C-0122)"],
   "counts": { "created": 18, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/packages/kernel/src/io/bytes.ts", "status": "created", "sha256": "9d99fa7c4a1b74a7f4f1b5de0a24f14c4d3fa67b28de1f183021d3c8a17ee17a", "size": 5720 },
-    { "path": "plat/packages/kernel/src/io/compact.ts", "status": "created", "sha256": "b9ced4949ca53235f998717d87d2f053e5b24875b8f25920ff000d727e8212f9", "size": 7711 },
-    { "path": "plat/packages/kernel/src/io/decode.ts", "status": "created", "sha256": "dec9fdceb217c6c312bad82cd33bf4d154de130da1115101b4d8dd3a768d080e", "size": 28244 },
+    { "path": "plat/packages/kernel/src/io/compact.ts", "status": "created", "sha256": "ec671fa1131ac2c0257b8d0ee98c681ef365e4bf4395b8a54cc2e1029f6dc471", "size": 7795 },
+    { "path": "plat/packages/kernel/src/io/decode.ts", "status": "created", "sha256": "355ad0aff3749e1c366545d376670445f4f031d1e4aa38df1c7aad5854186d5c", "size": 28328 },
     { "path": "plat/packages/kernel/src/io/encode.ts", "status": "created", "sha256": "a99b39642396c946b1e4eb2ff68e91881572cc3f54bee0a5dd36a9ccf5553b35", "size": 18096 },
     { "path": "plat/packages/kernel/src/io/format.ts", "status": "created", "sha256": "7b0b0f761851870b98d83a03aebf3968780d1d287829d3ee99c927b52cac2f07", "size": 4250 },
     { "path": "plat/packages/kernel/src/io/index.ts", "status": "changed", "sha256": "a8e92c4aa065540086ba42f5107c5bbcf43b6bd11d683d228eadbe6acc1d6269", "size": 810 },
@@ -35,7 +35,7 @@
       "file": "plat/CLEAN-ROOM.md",
       "ids": ["L-0182", "L-0186", "L-0508", "L-0542", "L-0800"],
       "lines": ["6a5bb2841739b649", "bdcf9dd156fe9af4", "39471e320977b407", "b5784e85dfdddcdb", "1be07e93b3f3b90c"],
-      "removed": []
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",

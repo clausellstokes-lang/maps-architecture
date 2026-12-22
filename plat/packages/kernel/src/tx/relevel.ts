@@ -4,10 +4,11 @@
 // `removeEdges`, `clearFiner` and `retypeEdges` (§3.4) all end the same way: rows are added and stripped, edges left
 // with no row are deleted, and then — rule 3 — (a) an edge whose remaining rows are all above its birth level takes the
 // lowest of them; (b) a `split` vertex keeps its flag only while a run it split survives the batch whole, and a vertex
-// stripped of its last vertex role row other than knot rows loses its kernel pin; (c) in canonical order (y, then x), a
-// vertex with no incident edge and no vertex row of its level or coarser takes the lowest level among its edges and rows
-// (with neither it is freed); then the dissolution rule; then split restoration. `rewriteRows` is that sequence, with the
-// face records and the index kept as §2.2 rule 2 and §3.3 state:
+// stripped of its last vertex role row other than knot and `shape` rows loses its kernel pin; then the vertices' `shape`
+// rows are settled (`settleShapeRows`); (c) in canonical order (y, then x), a vertex with no incident edge and no vertex
+// row of its level or coarser takes the lowest level among its edges and rows (with neither it is freed); then the
+// dissolution rule; then split restoration. `rewriteRows` is that sequence, with the face records and the index kept as
+// §2.2 rule 2 and §3.3 state:
 //
 // * the faces a deleted or demoted edge no longer bounds are re-walked at each level it vanished from: the old records
 //   beside it (found before any write) give the new cycles; a cycle of positive exact area is a face's outer ring, every
@@ -227,14 +228,95 @@ function nearSegment(p: Plat, v: VertexId, a: VertexId, b: VertexId): boolean {
   return o * o <= HOT_PIXEL_SQ * l2;
 }
 
+/** Is a vertex role the kernel-internal `shape` (§2.2 rule 3; registry version 2)? */
+function isShape(role: number): boolean {
+  return roleInfo(role).name === 'shape';
+}
+
+/** Does a vertex row name a feature (§2.2 rule 3 (b)'s pin rule): every vertex role but the knot roles and `shape`? */
+function namesFeature(role: number): boolean {
+  return !roleInfo(role).knot && !isShape(role);
+}
+
+/** v's incident edges in the level-m view (§2.2: level m or coarser), each as the entities of its rows of that view. */
+function entitiesRound(p: Plat, v: VertexId, m: number): number[][] {
+  const R = p.roles;
+  return outgoing(p, v)
+    .filter((h) => p.halfEdges.level[h >> 1] <= m)
+    .map((h) => rowsOn(p, 'edge', h).filter((r) => R.level[r] <= m).map((r) => R.entity[r]));
+}
+
+/** Rule M1 of `settleShapeRows` for the `shape` row r on v: its entity's edge rows lie on fewer than two of v's edges. */
+function passesNoMore(p: Plat, v: VertexId, r: number): boolean {
+  const e = p.roles.entity[r];
+  return entitiesRound(p, v, p.roles.level[r]).filter((es) => es.includes(e)).length < 2;
+}
+
 /**
- * Could the dissolution remove u — a `split` vertex with no vertex row and no pin whose two edges carry one level and
- * identical rows (§2.2 rule 3's conditions, its flag as it stands and the on-run test aside)?
+ * Settles v's `shape` rows — a chain's own point on another chain's run it passes through (§2.2 rule 3; amendment ab item
+ * 997) — by the one rule of every writer (hardening round S10, C-0538). An entity e's row, read on the arena as it stands
+ * after the flags' step, one decision for all of v's rows:
+ *   (M1) e's edge rows on fewer than two of v's edges (e ends here or is gone) — stripped;
+ *   (M2) else v without the split flag — stripped;
+ *   (M3) else v of degree 2 with no other entity's row on either edge — stripped AND the flag cleared: v is e's own
+ *        shape vertex, as if e had been inserted alone;
+ *   (M4) else kept: another entity still along a side, or another chain meeting v, or e on a third edge.
+ * A row of level m is read in the level-m view — v's edges and their rows of level m or coarser: what a finer level put
+ * there decides nothing, so a level's content never depends on whether a finer one was derived, and a finer batch never
+ * settles a coarser row (§3.3: no finer batch moves a coarser level's digest). Returns whether it stripped a row.
+ */
+export function settleShapeRows(t: OpenTx, v: VertexId): boolean {
+  const p = t.plat;
+  const R = p.roles;
+  const rows = rowsOn(p, 'vertex', v).filter((r) => isShape(R.kind[r]));
+  if (rows.length === 0) return false;
+  const split = (p.vertices.flags[v] & VERTEX_SPLIT) !== 0;
+  const strip: number[] = [];
+  let own = false;
+  for (const r of rows) {
+    if (passesNoMore(p, v, r) || !split) {
+      strip.push(r);
+      continue;
+    }
+    const round = entitiesRound(p, v, R.level[r]);
+    if (round.length !== 2 || round.some((es) => es.some((x) => x !== R.entity[r]))) continue;
+    strip.push(r);
+    own = true;
+  }
+  for (const r of strip) {
+    noteRow(t, R.kind[r], R.entity[r], R.ordinal[r]);
+    removeRoleRow(p, r);
+  }
+  if (own) {
+    setVerticesFlags(p, v, p.vertices.flags[v] & ~VERTEX_SPLIT);
+    t.log.unflagged.push(v);
+  }
+  return strip.length > 0;
+}
+
+/**
+ * The commit's settlement: every vertex whose split flag the batch cleared, by any writer — the log's `unflagged`, and its
+ * `moved` where the flag is gone (a warp step clears a moved free vertex's flag and lists it there alone) — has its
+ * `shape` rows settled. A vertex a rewrite settled already holds nothing more to strip.
+ */
+export function settleUnflagged(t: OpenTx): void {
+  const p = t.plat;
+  const vs = new Set<VertexId>(t.log.unflagged);
+  for (const v of t.log.moved) if (isVertexLive(p, v) && (p.vertices.flags[v] & VERTEX_SPLIT) === 0) vs.add(v);
+  const live = [...vs].filter((v) => isVertexLive(p, v)).sort((a, b) => compareVertices(p, a, b));
+  for (const v of live) if (settleShapeRows(t, v)) t.log.vertices.push(v);
+}
+
+/**
+ * Could the dissolution remove u — a `split` vertex with no vertex row that stays and no pin whose two edges carry one
+ * level and identical rows (§2.2 rule 3's conditions, its flag as it stands and the on-run test aside)? A `shape` row of
+ * an entity on fewer than two of u's edges does not stay (`settleShapeRows`' M1): it leaves before the dissolution.
  */
 function dissolvable(p: Plat, u: VertexId): boolean {
   if (!isVertexLive(p, u)) return false;
   const flags = p.vertices.flags[u];
-  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0 || p.roles.vertexFirst[u] !== -1) return false;
+  if ((flags & VERTEX_SPLIT) === 0 || (flags & VERTEX_PINNED) !== 0) return false;
+  if (rowsOn(p, 'vertex', u).some((r) => !isShape(p.roles.kind[r]) || !passesNoMore(p, u, r))) return false;
   const inc = outgoing(p, u);
   if (inc.length !== 2 || inc[0] >> 1 === inc[1] >> 1) return false;
   const T = p.halfEdges;
@@ -576,9 +658,9 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
   for (const list of aroundV.values()) for (const a of list) noteHome(a.level, a.f);
   if (t.work.total > t.workLimit) return false;
 
-  // Which vertices lose a vertex row other than a knot row (read before the strip, which frees the rows).
-  const nonKnotLost = new Map<VertexId, boolean>();
-  for (const [v, lost] of vertexRowsLost) nonKnotLost.set(v, lost.some((r) => !roleInfo(R.kind[r]).knot));
+  // Which vertices lose a vertex row that names a feature (read before the strip, which frees the rows).
+  const featureLost = new Map<VertexId, boolean>();
+  for (const [v, lost] of vertexRowsLost) featureLost.set(v, lost.some((r) => namesFeature(R.kind[r])));
 
   // ---- writes: rows ----
   for (const a of w.add) {
@@ -589,12 +671,13 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
     noteRow(t, R.kind[r], R.entity[r], R.ordinal[r]);
     removeRoleRow(p, r);
   }
-  // (b), the pin: a vertex from which the batch strips its last vertex row other than knot rows loses its kernel pin — a
-  // non-knot row stripped and none left; stripping only knot rows keeps it (C-0189 (3)).
-  for (const [v, lostNonKnot] of nonKnotLost) {
+  // (b), the pin: a vertex from which the batch strips its last vertex row other than knot rows and `shape` rows loses its
+  // kernel pin — a row that names a feature stripped and none left; stripping only knot or `shape` rows keeps it, and a
+  // `shape` row left keeps none alive (C-0189 (3); amendment ab item 998).
+  for (const [v, lostFeature] of featureLost) {
     if ((p.vertices.flags[v] & VERTEX_PINNED) === 0) continue;
-    const left = rowsOn(p, 'vertex', v).some((r) => !roleInfo(R.kind[r]).knot);
-    if (lostNonKnot && !left) {
+    const left = rowsOn(p, 'vertex', v).some((r) => namesFeature(R.kind[r]));
+    if (lostFeature && !left) {
       setVerticesFlags(p, v, p.vertices.flags[v] & ~VERTEX_PINNED);
       t.log.unflagged.push(v);
     }
@@ -657,6 +740,8 @@ export function rewriteRows(t: OpenTx, w: Rewrite): boolean {
       t.log.unflagged.push(v);
     }
   }
+  // The `shape` rows, on the flags as (b) left them and before (c), which keeps a vertex live while a row is on it.
+  for (const v of canonical(vstar)) settleShapeRows(t, v);
   // (c) vertices, in canonical order.
   for (const v of canonical(vstar)) {
     const lv = L[v];
@@ -1022,7 +1107,11 @@ function facePass(
         if (sv !== null && l < 4) {
           const up = (l + 1) as Level;
           const Fu = p.faces[up];
-          for (const c of r.children) if (isFaceLive(p, up, c) && Fu.parent[c] === r.f) setFacesParent(p, up, c, sv.f);
+          for (const c of r.children) {
+            if (!isFaceLive(p, up, c) || Fu.parent[c] !== r.f) continue;
+            setFacesParent(p, up, c, sv.f);
+            t.log.faces[up].changed.push(c); // listed as the insertion's re-walk lists its own (§3.6 step 5)
+          }
         }
         t.log.removedKeys.set(`${l}:${r.f}`, r.key);
         freeFace(p, l, r.f);

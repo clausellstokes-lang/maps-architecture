@@ -18,7 +18,6 @@ export interface Live {
   next: number;
 }
 
-/** One random batch; returns its level and the callback. */
 /** The batch mix: the share of way insertions, and of way plus lane insertions (the rest removals, re-owns, clears). */
 export interface Mix {
   readonly way: number;
@@ -36,7 +35,11 @@ export const DEFAULT_MIX: Mix = { way: 0.3, lane: 0.45 };
 /** A mix with finer chains along the ways (F-1's case reached by B-FUZZ): ways, lanes, alongs, then the rest. */
 export const ALONG_MIX: Mix = { way: 0.25, lane: 0.35, along: 0.15 };
 
-export function randomBatch(p: Plat, live: Live, r: () => number, mix: Mix = DEFAULT_MIX): { level: Level; kind: string; fn: (o: Overlay) => KernelResult<null> } {
+/**
+ * One random batch; returns its level and the callback. Every batch issues one op but 'stretch (rekeyed)', which issues
+ * two: `between` runs after its first (an oracle that reads the arena after every op).
+ */
+export function randomBatch(p: Plat, live: Live, r: () => number, mix: Mix = DEFAULT_MIX, between: () => void = () => undefined): { level: Level; kind: string; fn: (o: Overlay) => KernelResult<null> } {
   const at = (): number => Math.floor(r() * 4001);
   const inner = (): number => 200 + Math.floor(r() * 3601);
   const k = r();
@@ -99,6 +102,7 @@ export function randomBatch(p: Plat, live: Live, r: () => number, mix: Mix = DEF
           const x = retypeEdges(o, { chain: { role: 'way', entity: id }, from: res[j], to: res[res.length - 1] }, [], [], { from: id, to: fresh });
           if (!x.ok) return fail(x);
           live.ways.push(fresh);
+          between();
         }
         const y = removeEdges(o, { chain: { role: 'way', entity: id }, from: res[i], to: res[j] });
         return y.ok ? done() : fail(y);

@@ -8,7 +8,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import * as kernel from '../../src/index.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { setDebugAssertions, setFaceHoles, type Plat } from '../../src/arena/index.js';
+import { setTinyTables } from '../../src/arena/debug.js';
+import { assertStamp, isCurrent, setDebugAssertions, setFaceHoles, type Plat } from '../../src/arena/index.js';
+import { stamp } from '../../src/arena/resolve.js';
 import { entryCounts, forEachEntry, hasRecorder, markArena, ROLE_HEAD_BASE, setUndoFaultHook } from '../../src/arena/write.js';
 import { attachIndex, beginIndexBatch, indexChange, indexOf, ITEM_FACE } from '../../src/index/index.js';
 import { keyKind, keySlot } from '../../src/index/items.js';
@@ -18,16 +20,18 @@ import { TINY_TABLES } from '../arena/tiny.js';
 import { SCENARIOS } from './s9scenarios.js';
 import { buildOverlay } from '../../src/arr/index.js';
 import { kerb } from '../../src/arr/kerb.js';
-import { attachLevelDigests, levelDigest, recomputeLevelDigest, updateLevelDigests } from '../../src/digest/index.js';
+import { attachLevelDigests, levelDigest, levelDigestBuilds, recomputeLevelDigest, updateLevelDigests } from '../../src/digest/index.js';
 import { opSave, rollback } from '../../src/faces/common.js';
 import { splitFace } from '../../src/faces/index.js';
 import { insertChain } from '../../src/insert/index.js';
+import { compactSlots as compact, decodeArena, encodeArena } from '../../src/io/index.js';
 import { err, type KernelResult } from '../../src/num/index.js';
 import { opInsertChain, removeEdges, restoreGeneration, restoreSavepoint, setOwner, takeSavepoint, tx, type Overlay, type TxEnv } from '../../src/tx/index.js';
 import type { OpenTx } from '../../src/tx/state.js';
 import type { Cm, Level } from '../../src/types/index.js';
 import { warp } from '../../src/warp/index.js';
 import { faceAt } from '../faces/support.js';
+import { CELLS } from '../insert/step3-5/support.js';
 import { rng } from './fuzzgen.js';
 import { bits, churn, commit, contentPrint, declared, frameStats, framed, healthy, installFrameObserver, lin, pt, resetFrameStats, spec, state, uninstallFrameObserver, type FrameKind } from './support.js';
 
@@ -218,6 +222,115 @@ describe('N-56 (5): the restore generation (restoreGeneration, C-0299)', () => {
     restoreSavepoint(image);
     expect(restoreGeneration(p)).toBe(1);
     expect(restoreGeneration(q)).toBe(0);
+  });
+});
+
+describe('S10 line 3 (Q76, J757 R10, J776 R12): a copy of an arena — compactSlots\' or a decoded one — is another arena state: nothing read on the original reads current on it', () => {
+  const env: TxEnv = { onCommit: (q, dirty, record) => updateLevelDigests(q, dirty, record) };
+  /** The copy at its own table sizes: compactSlots writes its columns by index into tables it sized, never growing them. */
+  const compactSlots = (p: Plat): Plat => {
+    setTinyTables(false);
+    try {
+      return compact(p);
+    } finally {
+      setTinyTables(TINY_TABLES);
+    }
+  };
+  const way = (p: Plat, x: number, name: string, e: TxEnv = {}): void => {
+    commit(p, 1, (o) => insertChain(o, [pt(x, 0), pt(x + 50, 4000)], [{ role: 'way', entity: name }], 'mandatory'), {}, e);
+  };
+  const decoded = (p: Plat, digests = false): Plat => {
+    const r = decodeArena(encodeArena(p), p.key, { index: { gridCellCm: CELLS }, digests });
+    if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
+    return r.value;
+  };
+  /** A restore on `p` across one committed batch: the content and the version as before it. */
+  const restoredOnce = (p: Plat): void => {
+    const image = takeSavepoint(p);
+    way(p, 3300, 'way:back');
+    restoreSavepoint(image);
+  };
+
+  it('P16: a stamp of the original is not current on its compacted copy (version 0, a later version, once restored) nor on its decoded one at version 0; the copy\'s own stamp is', () => {
+    const at0 = framed();
+    const at1 = framed();
+    way(at1, 1000, 'way:1');
+    const back = framed();
+    way(back, 1000, 'way:1');
+    restoredOnce(back);
+    expect([at0.version, at1.version, back.version, restoreGeneration(back)]).toEqual([0, 1, 1, 1]);
+    for (const p of [at0, at1, back]) {
+      const q = compactSlots(p);
+      expect(q.version).toBe(p.version);
+      expect(isCurrent(q, stamp(p))).toBe(false);
+      expect(isCurrent(p, stamp(q))).toBe(false);
+      expect(isCurrent(q, stamp(q))).toBe(true);
+      expect(isCurrent(p, stamp(p))).toBe(true);
+    }
+    const q = decoded(at0);
+    expect(q.version).toBe(0);
+    expect(isCurrent(q, stamp(at0))).toBe(false);
+    expect(isCurrent(at0, stamp(q))).toBe(false);
+    expect(isCurrent(q, stamp(q))).toBe(true);
+  });
+
+  it('two copies of one arena are never current on each other, nor after a restore on each: every generation a copy takes is its own', () => {
+    const p = framed();
+    const copies = [compactSlots(p), compactSlots(p), decoded(p), decoded(p)];
+    const seen = [stamp(p), ...copies.map((q) => stamp(q))];
+    copies.forEach((q, i) => expect(seen.map((s) => isCurrent(q, s))).toEqual(seen.map((_, j) => j === i + 1)));
+    // Each restored once: at its old version again, and current for none of the stamps read so far — its own included.
+    copies.forEach((q, i) => {
+      restoredOnce(q);
+      expect(q.version).toBe(0);
+      expect(seen.map((s) => isCurrent(q, s)), `copy ${i}`).toEqual(seen.map(() => false));
+      seen.push(stamp(q));
+      expect(isCurrent(q, stamp(q))).toBe(true);
+    });
+  });
+
+  it('the collision a count would give: p copied at version v, restored to an image before it, committed back up to v — p\'s stamp is not current on the copy', () => {
+    const p = framed();
+    const image = takeSavepoint(p);
+    way(p, 1000, 'way:1');
+    const q = compactSlots(p);
+    const loaded = framed();
+    const first = takeSavepoint(loaded);
+    const fromBlock = decoded(loaded);
+    way(loaded, 1000, 'way:1');
+    restoreSavepoint(first);
+    restoreSavepoint(image);
+    way(p, 3000, 'way:other');
+    expect(p.version).toBe(q.version);
+    expect(contentPrint(p)).not.toBe(contentPrint(q));
+    expect(isCurrent(q, stamp(p))).toBe(false);
+    expect(isCurrent(p, stamp(q))).toBe(false);
+    // The load's twin: the original restored once, back at version 0, where a block decodes to.
+    expect([loaded.version, fromBlock.version, restoreGeneration(loaded)]).toEqual([0, 0, 1]);
+    expect(isCurrent(fromBlock, stamp(loaded))).toBe(false);
+  });
+
+  it('a copy\'s maintained level digests are built once, on the generation it starts with: neither the first read nor its first commit rebuilds them', () => {
+    const p = framed();
+    attachLevelDigests(p);
+    way(p, 1000, 'way:1', env);
+    for (const q of [compactSlots(p), decoded(p, true)]) {
+      const read = (): void => {
+        for (const l of LEVELS) expect(hex(levelDigest(q, l)), `L${l}`).toBe(hex(recomputeLevelDigest(q, l)));
+        expect(levelDigestBuilds(q)).toBe(1);
+      };
+      read();
+      way(q, 2500, 'way:2', env);
+      read();
+    }
+  });
+
+  it('the debug build\'s assertion names both generations and refuses the original\'s stamp on the copy', () => {
+    const p = framed();
+    const q = compactSlots(p);
+    expect(() => assertStamp(q, stamp(p))).toThrow(/^arena: a stale slot: stamped at version 0 in restore generation 0, arena ground\/0 is at version 0 in restore generation -\d+ /);
+    expect(() => assertStamp(p, stamp(q))).toThrow(/^arena: a stale slot: stamped at version 0 in restore generation -\d+, /);
+    expect(() => assertStamp(q, stamp(q))).not.toThrow();
   });
 });
 

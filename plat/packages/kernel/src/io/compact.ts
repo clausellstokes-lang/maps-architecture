@@ -31,6 +31,7 @@ import {
 } from '../arena/index.js';
 import { attachLevelDigests, hasLevelDigests } from '../digest/index.js';
 import { attachIndex } from '../index/index.js';
+import { startCopyGeneration } from '../tx/savepoint.js';
 import { roomFor } from './format.js';
 
 function fail(message: string): never {
@@ -100,6 +101,7 @@ export function compactSlots(plat: Plat): Plat {
     idUnits: 1,
     holes: 16,
   });
+  startCopyGeneration(q);
 
   // Vertices.
   verts.forEach((v, i) => {
