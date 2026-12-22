@@ -1,0 +1,24 @@
+install rc=0
+run: fusion 181..240 step 3 workers 3 size city tree 00a132cf start 2026-12-22T16:24:15Z
+chunk 181 FAILED (/home/user/maps-scratch/run-fusion-181.out/181.log)
+chunk 184 FAILED (/home/user/maps-scratch/run-fusion-181.out/184.log)
+chunk 187 FAILED (/home/user/maps-scratch/run-fusion-181.out/187.log)
+chunk 190 FAILED (/home/user/maps-scratch/run-fusion-181.out/190.log)
+chunk 193 FAILED (/home/user/maps-scratch/run-fusion-181.out/193.log)
+chunk 196 FAILED (/home/user/maps-scratch/run-fusion-181.out/196.log)
+chunk 199 FAILED (/home/user/maps-scratch/run-fusion-181.out/199.log)
+chunk 202 FAILED (/home/user/maps-scratch/run-fusion-181.out/202.log)
+chunk 205 FAILED (/home/user/maps-scratch/run-fusion-181.out/205.log)
+chunk 208 FAILED (/home/user/maps-scratch/run-fusion-181.out/208.log)
+chunk 211 FAILED (/home/user/maps-scratch/run-fusion-181.out/211.log)
+chunk 214 FAILED (/home/user/maps-scratch/run-fusion-181.out/214.log)
+chunk 217 FAILED (/home/user/maps-scratch/run-fusion-181.out/217.log)
+chunk 220 FAILED (/home/user/maps-scratch/run-fusion-181.out/220.log)
+chunk 223 FAILED (/home/user/maps-scratch/run-fusion-181.out/223.log)
+chunk 226 FAILED (/home/user/maps-scratch/run-fusion-181.out/226.log)
+chunk 229 FAILED (/home/user/maps-scratch/run-fusion-181.out/229.log)
+chunk 232 FAILED (/home/user/maps-scratch/run-fusion-181.out/232.log)
+chunk 235 FAILED (/home/user/maps-scratch/run-fusion-181.out/235.log)
+chunk 238 FAILED (/home/user/maps-scratch/run-fusion-181.out/238.log)
+fusion: 0 chunks, 0 runs
+end 2026-12-22T16:24:15Z
