@@ -14,7 +14,7 @@ N=$1; C=$2; W=$3; K=$4; FROM=$5; TO=$6; STEP=${7:-}
 R=/home/user/maps-architecture
 G=/home/user/maps-scratch/run-$N
 [ -f $G.done ] && { cat $G.sum; exit 0; }
-mkdir -p $G.res $G.out; touch $G.sum; echo $$ > $G.pid
+mkdir -p $G.res $G.logs || { echo "cannot make $G.logs" >> $G.sum; exit 1; }; touch $G.sum; echo $$ > $G.pid
 has() { grep -q "^$1" $G.sum; }
 case "$K" in site|fusion) STEP=${STEP:-3};; edge) STEP=${STEP:-100};; *) echo "kind must be site, fusion or edge, got: $K" >> $G.sum; exit 1;; esac
 cd $R && git worktree prune
@@ -37,7 +37,7 @@ push() { # the results so far as one file on wip/run-<name>
 n=0
 if [ $K = edge ]; then
   export TSX G; export EDGE_SEEDS=${EDGE_SEEDS:-1000}
-  one() { local f=$1 s=$2 n=$3 o; o=$(printf '%s/edge-%03d-%05d.json' $G.res $f $s); [ -f $o ] && return 0; $TSX longrun-edge.mts $f $s $n $o > $G.out/edge-$f-$s.log 2>&1; }
+  one() { local f=$1 s=$2 n=$3 o; o=$(printf '%s/edge-%03d-%05d.json' $G.res $f $s); [ -f $o ] && return 0; $TSX longrun-edge.mts $f $s $n $o > $G.logs/edge-$f-$s.log 2>&1; }
   export -f one
   for f in $(seq $FROM $TO); do
     seq 0 $STEP $((EDGE_SEEDS - 1)) | xargs -P $W -I{} bash -c "one $f {} $STEP"
@@ -49,11 +49,11 @@ else
     o=$(printf '%s/%s-%05d-%03d.json' $G.res $K $s $k)
     [ -f $o ] && continue
     if [ $K = site ]; then
-      B=$G.out/$s; mkdir -p $B
+      B=$G.logs/$s; mkdir -p $B
       PLAT_BENCH_OUT=$B corepack pnpm bench -- site --seeds $k --first $s --size ${LONGRUN_SIZE:-city} --workers $W > $B/log 2>&1   # exit 1 = a bar judged on few seeds
       f=$(find $B -name site-spike.json | head -1); [ -n "$f" ] && mv $f $o || { echo "chunk $s FAILED (no report; $B/log)" >> $G.sum; continue; }
     else
-      $TSX longrun-fusion.mts $s $k $W $o ${LONGRUN_SIZE:-city} > $G.out/$s.log 2>&1 || { echo "chunk $s FAILED ($G.out/$s.log)" >> $G.sum; continue; }
+      $TSX longrun-fusion.mts $s $k $W $o ${LONGRUN_SIZE:-city} > $G.logs/$s.log 2>&1 || { echo "chunk $s FAILED ($G.logs/$s.log)" >> $G.sum; continue; }
     fi
     n=$((n + 1)); [ $((n % 4)) = 0 ] && push
   done

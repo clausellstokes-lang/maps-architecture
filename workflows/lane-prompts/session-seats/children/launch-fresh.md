@@ -22,7 +22,8 @@ then the lane lines the log lacks appended as the recipe says, then `git -C $R r
 another item's: read them, never edit them, and never name them as yours in a record.
 
 **Steps 2 – 4** as the recipe says (Node 24.12.0; the install; `corepack pnpm landed:verify -- flow-7 --item <ID>` must
-print ok — for an item that has no landed record yet, say so and go on; the briefs rendered from the design branch's
+print ok — for an item that has no landed record yet, say so and go on; a FAIL that names ONLY files this round's own unfinished build
+has changed in the overlaid tree is EXPECTED: note it and go on; the briefs rendered from the design branch's
 specs.json as cloned, scratch = /home/user/maps-scratch/waves). LEGS: when the prompt lists several legs, step 4 renders
 every leg's brief at once; then ONE LEG AT A TIME, in the prompt's order, step 5 with that leg's ID, TAG and CHECKER; a
 leg launches when the one before it has ENDED, passed or not, unless the prompt says a leg depends on the one before.
@@ -44,6 +45,10 @@ round (a fix round after a failed check): do NOT relaunch that leg — one snaps
 CHECKPOINT lines of the highest round, and meanwhile launch the NEXT leg if one is left and the legs are independent.
 
 **A usage limit** ("You've hit your session limit"): one snapshot if you can, then wait — the parent messages the resume.
+
+**A question to the parent is answered with a delay** (its messages queue while it works). Send ONE message with the question
+AND the reading you propose, start one background `sleep 600` as your alarm, and if no answer has come when it ends, act on
+that reading when it is reversible and loses no work; say it in the hand-back. Only what cannot be undone waits longer.
 
 **Never yours to edit:** any file outside the round's owns; the other children's rounds in flight are the `children` of
 workflows/lane-prompts/session-seats/children/live.json on the design branch. A landing may reach the design branch while

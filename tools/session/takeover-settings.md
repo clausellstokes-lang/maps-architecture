@@ -151,6 +151,13 @@ J781: BOTH HOURLY):
              record and end the turn at once with one short line of status — quiet heartbeats leave no ledger row.
              Disable this task and the watch task only when nothing is in flight and the HANDOFF says so."
 
+**READ YOUR MESSAGES YOURSELF (J820).** While you are inside a long turn a child's message only queues: nothing shows it. Call
+`ReadNotifications` after every launch, after every landing step and at least every ten tool calls, and look at
+`list_sessions` with `children: true` for a row whose status_bucket is BLOCKED (two children once waited 36 minutes for a
+yes). THE ACCOUNT HAS A LIMIT of about thirty-two sessions at once: past it `create_session` still returns a session but
+its start is refused (the answer says so); a refused session starts when you send it one message after another has ended.
+Keep a slot for the gate child of the next landing: archive a child once its round is landed and gated.
+
 ## 5. A spec, review or triage seat
 
 An `Agent` call (general-purpose, opus, effort high) with a self-contained brief; it writes OUTSIDE the repository or in

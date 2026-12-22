@@ -24,8 +24,10 @@ WORKERS is 3. R = /home/user/maps-architecture, cloned at the design branch clau
    /home/user/maps-scratch/gates/$f; done; chmod +x /home/user/maps-scratch/gates/*.sh; bash -n /home/user/maps-scratch/gates/longrun.sh && bash
    -n /home/user/maps-scratch/gates/sweep.sh && echo ok`.
 4. **Start it DETACHED** — a long run: `(setsid nohup /home/user/maps-scratch/gates/longrun.sh NAME COMMIT 3 KIND FROM TO >
-   /home/user/maps-scratch/run-NAME.out 2>&1 & disown)`; a seed sweep: `(setsid nohup /home/user/maps-scratch/gates/sweep.sh NAME COMMIT 3
-   STRENGTH SEEDS > /home/user/maps-scratch/run-NAME.out 2>&1 & disown)` (SEEDS is one argument, joined by commas).
+   /home/user/maps-scratch/start-NAME.log 2>&1 & disown)`; a seed sweep: `(setsid nohup /home/user/maps-scratch/gates/sweep.sh NAME COMMIT 3
+   STRENGTH SEEDS > /home/user/maps-scratch/start-NAME.log 2>&1 & disown)` (SEEDS is one argument, joined by commas).
+   Look once, twenty seconds later: B.sum (step 5 says what B is) must show `install rc=0` or no line yet, and no line with FAILED. If chunks
+   fail at once, that is a fault of the setup: send the parent B.sum and the newest log's last 30 lines, and stop.
 5. **Start ONE background waiter** (Bash with run_in_background, timeout 7200000). B is /home/user/maps-scratch/run-NAME for a long run and
    /home/user/maps-scratch/sweep-NAME for a sweep: `sleep 20; until [ -f B.done ] || ! kill -0 $(cat B.pid 2>/dev/null) 2>/dev/null; do sleep
    30; done; date -u +%H:%MZ; cat B.sum`. Then end your turn: the waiter's end wakes you.

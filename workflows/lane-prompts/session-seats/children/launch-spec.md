@@ -65,3 +65,7 @@ workflows/lane-prompts/session-seats/children/launch-fresh.md from its step "The
 is written. Commit and push FOLDER to NEW at each finished part, so that nothing is lost. Never touch main, the design branch or a
 pull request; force-push only NEW. Split slow commands into parts that run side by side (four cores; at most three heavy processes at once),
 write their logs under /home/user/maps-scratch, and wait in the background, not by polling.
+
+**A question to the parent is answered with a delay** (its messages queue while it works). Send ONE message with the question
+AND the reading you propose, start one background `sleep 600` as your alarm, and if no answer has come when it ends, act on
+that reading when it is reversible and loses no work; say it in the hand-back. Only what cannot be undone waits longer.
