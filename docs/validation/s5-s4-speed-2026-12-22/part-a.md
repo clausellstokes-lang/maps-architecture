@@ -12,7 +12,7 @@ are 10 – 30 % above the plain runs. The counts are exact (V8 precise coverage)
 | relief-60 1 | 1 944 | 680 | 119 657 | 116 474 | 1 391 | 303 | 1 464 | 1.06 – 1.06 |
 | relief-60 2 | 17 470 (17 192 – 17 965) | 438 (420 – 453) | 25 205 (25 138 – 26 617) | 23 269 (23 220 – 24 684) | 784 (781 – 787) | 248 (235 – 249) | 894 (887 – 895) | 1.04 – 1.29 |
 
-relief-60 seed 1 is one plain run: it takes three minutes.
+relief-60 seed 1 is one plain run: it takes three minutes. The load is the one-minute figure read as each run ends: the run itself, and nothing beside it.
 
 ## 2. The split (ms, profile run)
 
@@ -59,7 +59,7 @@ the profile's row "other" with the driver, so it has no row here.
 
 * **"The overlay carries a third of S5"**: more. It is 56 – 58 % of S5a and 60 – 65 % of S3's wall on a flat town, 81 – 85 % where the 40 m
   re-offset repair of the wall (F-WALL's first rung) runs — in S5a on both relief-60 seeds, and in nearly every one of the twenty small site towns measured (their
-  S5a takes 5 – 8 s against 0.3 s on a flat town of that size). A WRONG GROWTH LAW: one segment is one insertion, and
+  S5a takes 2.9 – 8.2 s, one 28 s, against 0.3 – 1.2 s on the sixteen flat towns of that size). A WRONG GROWTH LAW: one segment is one insertion, and
   every insertion walks the whole ring of the face it touches again, so an overlay costs segments × ring.
 * **"The departure check runs over samples × ring"**: true: 2 200 – 2 900 side checks, 20 – 30 million foot computations, 0.25 – 0.4 s
   a wall. A wrong growth law too.
