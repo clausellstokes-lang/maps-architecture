@@ -108,6 +108,13 @@ removes or demotes under anything finer, no second record after any commit (inte
 | 16 | the logs are in `evidence/`, or the figure is gone |
 | 17 | S11 LINE 11, new |
 
+### The review of the new cut (`review-recut.md`): twelve changes, all folded
+
+The two that mattered: S13 LINE 3's first prototype still committed arenas that do not load, where islands nest (now a rule, two pins, and
+a fixed prototype); S11 LINE 8 was wrong for cut rings and for two knots at one vertex, and its prototype did not turn `to` (the prototype
+in `probe/a06-s11-source.diff` is now the reviewer's, 0 changed samples in 2 642 operations). LINE 11 was read, not refuted: its three runs are ours.
+One idle `shape` row in 5 753 commits on the emulated write was not traced; the likely cause is the write's missing level view.
+
 ### Queue row 7: who removes, what each does with a refusal, and why two strangers stay apart
 
 A removal is refused at the COMMIT, never by `removeEdges` itself, where a vertex and an edge stand closer than 25 cm and were exempt only
@@ -123,7 +130,7 @@ a vertex the removal itself makes.
 | **layout/growth/prune.ts, the trim** | **yes**: it cuts a street at the stage boundary and removes the rest, whatever met that rest. The cut makes a new vertex; a street that joins beyond it at a sharp angle (30°, the least allowed, to about 74°) passes within 25 cm of a cut made 26 to 50 cm before the junction | the same: the WHOLE stage's trim and prune are lost, silently but for the count |
 | kernel, faces/merge.ts and arr/ (through `rewriteRows`) | their own item's rows, in one batch | the batch is refused |
 
-`clearFiner` has no caller in site, layout or model. **The trim is a line** (M0-c-05): `probe/trimcut.mts` runs its two calls on the bare
+`clearFiner` has no caller in site, layout or model; layout/enceinte/trace.ts and site/water/faces.ts call `retypeEdges` to add rows only. **The trim is a line** (M0-c-05): `probe/trimcut.mts` runs its two calls on the bare
 kernel, and the commit is refused at 30° with the cut 30, 40 and 49 cm before the junction, and at 45° with 30 (`evidence/trimcut.log`);
 at 26 cm and nearer the cut lands on the junction, and at 60° and more nothing is refused. Its second half: the street that met the removed part is
 left joined to nothing. Not counted at CITY: the four runs have no refused batch in the commit count, which cannot show one.

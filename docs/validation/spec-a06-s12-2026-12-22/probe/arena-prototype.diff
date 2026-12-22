@@ -1,6 +1,6 @@
-diff -ru spec-wt/plat/packages/kernel/src/invariants/rows.ts p5/plat/packages/kernel/src/invariants/rows.ts
+diff -ru spec-wt/plat/packages/kernel/src/invariants/rows.ts rev4/plat/packages/kernel/src/invariants/rows.ts
 --- spec-wt/plat/packages/kernel/src/invariants/rows.ts	2026-12-22 19:19:52.339008871 +0000
-+++ p5/plat/packages/kernel/src/invariants/rows.ts	2026-12-22 20:55:04.059756476 +0000
++++ rev4/plat/packages/kernel/src/invariants/rows.ts	2026-12-22 20:55:04.059756476 +0000
 @@ -25,6 +25,7 @@
    row('kept-content', 'batch', 'hard', 'batch-local', 'no finer face made by a stage before rederivesFrom was cleared, crossed, split or re-owned'),
    row('role-consistency', 'batch', 'hard', 'batch-local', 'every linear role forms its declared simple chains or rings; no structural role lost by an absorption or merge'),
@@ -9,9 +9,9 @@ diff -ru spec-wt/plat/packages/kernel/src/invariants/rows.ts p5/plat/packages/ke
    row('frozen-base', 'stage', 'hard', 'at the freeze, at every pool size', 'every level\'s dynamic grid and every partition\'s tombstone set empty after the freeze\'s rebuild', 'M1'),
    row('index-freshness', 'batch', 'hard', 'batch-local', 'no index coarser than the batch written but its promotions and demotions; every changed static item tombstoned, its successor in its level\'s grid'),
    row('pool-scope', 'stage', 'hard', 'at the pool merge', 'no overlay wrote outside its scope; no two overlays, and no concurrent eager write, touched one base record', 'M1'),
-diff -ru spec-wt/plat/packages/kernel/src/invariants/whole.ts p5/plat/packages/kernel/src/invariants/whole.ts
+diff -ru spec-wt/plat/packages/kernel/src/invariants/whole.ts rev4/plat/packages/kernel/src/invariants/whole.ts
 --- spec-wt/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 19:19:52.339008871 +0000
-+++ p5/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 20:56:06.505413008 +0000
++++ rev4/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 20:56:06.505413008 +0000
 @@ -4,6 +4,7 @@
  // every batch-local row over the whole arena and the index against the arena (the B-FUZZ property check, §13.1).
  // M0-a-14. Readings: C-0200.
@@ -89,9 +89,9 @@ diff -ru spec-wt/plat/packages/kernel/src/invariants/whole.ts p5/plat/packages/k
 -  return [euler(plat), references(plat, ctx), ...batch];
 +  return [euler(plat), references(plat, ctx), oneRecord(plat), ...batch];
  }
-diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p5/plat/packages/kernel/src/tx/relevel.ts
+diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts rev4/plat/packages/kernel/src/tx/relevel.ts
 --- spec-wt/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 19:19:52.342190073 +0000
-+++ p5/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 20:45:08.959759501 +0000
++++ rev4/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 21:06:03.304462680 +0000
 @@ -602,11 +602,8 @@
    for (const [e, nl] of demoted) {
      for (const h of [2 * e, 2 * e + 1]) {
@@ -230,3 +230,20 @@ diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p5/plat/packages/kernel/
        if (seen.has(h0) || !isHalfEdgeLive(p, h0) || T.level[h0 >> 1] > lv) continue;
        const c = walkRing(p, lv, h0);
        for (const g of c) seen.add(g);
+@@ -1273,6 +1268,16 @@
+       }
+       if (best === outer) holes.push(i);
+     }
++    // A cycle inside another hole of this face lies in no region of it: that hole's own content (a coarser island inside a
++    // demoted ring, or a second demoted island nested in the first) belongs to a record further in, not to this one.
++    const own = holes.filter((i) => !holes.some((k) => {
++      if (k === i) return false;
++      const on = new Set<VertexId>(cycles[k].map((h) => T.origin[h]));
++      const v = cycles[i].map((h) => T.origin[h]).find((x) => !on.has(x));
++      return v !== undefined && insideDoubledRing(pts[k], 2 * p.vertices.x[v], 2 * p.vertices.y[v]);
++    }));
++    holes.length = 0;
++    holes.push(...own);
+     if ([outer, ...holes].some((i) => cycles[i].some((g) => recordOn(lv, g) !== undefined))) continue;
+     const f = allocFace(p, lv, { outer: lowestHalf(p, cycles[outer]), kind, owner, stage, parent });
+     if (holes.length > 0) setFaceHoles(p, lv, f, holes.map((i) => lowestHalf(p, cycles[i])));

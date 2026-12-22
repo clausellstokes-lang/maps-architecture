@@ -1,0 +1,7 @@
+// hand10 <tree>: a rekey onto an entity that shares edges: `to`'s own knots inside the shared stretch
+const W=`/home/user/maps-scratch/${process.argv[2]}/plat/packages/kernel`;
+const TX=await import(`${W}/src/tx/index.ts`),IC=await import(`${W}/src/insert/insertChain.ts`),T=await import(`${W}/test/tx/support.ts`),PF=await import(`${W}/src/tx/profile.ts`);
+const Q={rederivesFrom:0}; const put=(p:any,e:string,pts:number[][],at:number[],closed=false)=>{const x=TX.tx(p,T.spec(1,Q),(o:any)=>IC.insertChain(o,pts.map(([a,b])=>T.pt(a,b)),[{role:'way',entity:e}],'mandatory',{closed,knots:at.map((index,ordinal)=>({index,role:'width_knot',entity:e,ordinal}))}));if(!x.ok)console.log(x.detail);};
+for(const [it,vals] of [['step',[200,200,400]],['linear',[200,200,400]],['step',[200,200,200]]] as any) for(const cut of [3,2]){const p=T.framed(); const pts=[[500,2000],[1500,2000],[2500,2000],[3500,2000]]; put(p,'w:b',pts,[1,2,3]); put(p,'w:a',pts.slice(1,1+cut),[0]); const a={knotRole:'width_knot',interp:it,values:[700]},b={knotRole:'width_knot',interp:it,values:vals};
+ let s='';try{const r=TX.tx(p,T.spec(1,Q),(o:any)=>TX.retypeEdges(o,{role:'way',entity:'w:a'},[],[],{from:'w:a',to:'w:b',profiles:[{from:a,to:b}]})); s=r.ok?JSON.stringify(r.value.value.profiles[0].to):r.detail;}catch(e:any){s='THROW '+e.message} console.log(process.argv[2],it,'to',vals,'at 1500,2500,3500; from (700) over',cut-1,'shared edges →',s);}
+// closing rings and rows

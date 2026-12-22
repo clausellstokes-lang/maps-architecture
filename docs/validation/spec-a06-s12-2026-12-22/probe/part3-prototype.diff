@@ -149,7 +149,7 @@ diff -ru spec-wt/plat/packages/kernel/src/invariants/whole.ts p7/plat/packages/k
        const e = keys.get(k);
 diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p7/plat/packages/kernel/src/tx/relevel.ts
 --- spec-wt/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 19:19:52.342190073 +0000
-+++ p7/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 21:05:07.028175166 +0000
++++ p7/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 21:25:50.712838810 +0000
 @@ -80,7 +80,7 @@
  } from '../index/index.js';
  import { setHome } from '../index/items.js';
@@ -366,7 +366,7 @@ diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p7/plat/packages/kernel/
      const Fb = p.faces[from];
      const kind = Fb.kind[base];
      const owner = Fb.owner[base];
-@@ -1218,25 +1256,23 @@
+@@ -1218,25 +1256,33 @@
      let parent = base;
      for (let m = from + 1; m < plan.level; m++) {
        const lm = m as Level;
@@ -390,6 +390,16 @@ diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p7/plat/packages/kernel/
      const cycles: HalfEdgeId[][] = [];
 -    for (const h0 of [plan.h, ...baseRings]) {
 +    // Every other side of this level the same face holds: two islands demoted together are both holes of its record.
++    // A cycle inside another hole of this face lies in no region of it: that hole's own content (a coarser island inside a
++    // demoted ring, or a second demoted island nested in the first) belongs to a record further in, not to this one.
++    const own = holes.filter((i) => !holes.some((k) => {
++      if (k === i) return false;
++      const on = new Set<VertexId>(cycles[k].map((h) => T.origin[h]));
++      const v = cycles[i].map((h) => T.origin[h]).find((x) => !on.has(x));
++      return v !== undefined && insideDoubledRing(pts[k], 2 * p.vertices.x[v], 2 * p.vertices.y[v]);
++    }));
++    holes.length = 0;
++    holes.push(...own);
 +    const beside = order.filter((q) => q !== plan && q.level === lv && isHalfEdgeLive(p, q.h) && T.level[q.h >> 1] === lv).filter((q) => {
 +      const b = baseOf(q);
 +      return b !== undefined && b.f === parent && b.level === lv - 1;
@@ -398,7 +408,7 @@ diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p7/plat/packages/kernel/
        if (seen.has(h0) || !isHalfEdgeLive(p, h0) || T.level[h0 >> 1] > lv) continue;
        const c = walkRing(p, lv, h0);
        for (const g of c) seen.add(g);
-@@ -1320,6 +1356,19 @@
+@@ -1320,6 +1366,19 @@
    const ub = dest(p, hb);
    if (ua === ub) return;
    for (const h of outgoing(p, ua)) if (dest(p, h) === ub) return; // the restored edge would double an existing one
