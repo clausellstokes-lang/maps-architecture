@@ -315,10 +315,10 @@
    "state": "done, archived; filed in docs/validation/runs-seed-router-2026-12-22/README.md"
   },
   {
-   "name": "swf",
+   "name": "swg",
    "session": "session_01FE9mEuZKzkkSEgMuoFsTSN",
-   "what": "property sweep, full strength, 2 seeds",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "what": "property sweep, full strength, 2 seeds (743920581, 1290557316), on my branch @ 3606a8e8 (the router, the siting round and the first batch landed)",
+   "state": "running since 20:2xZ 2026-12-22"
   },
   {
    "name": "site-201",

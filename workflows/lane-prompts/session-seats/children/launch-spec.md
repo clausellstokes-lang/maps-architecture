@@ -35,8 +35,8 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
 - the smallest round that closes the rows: no line for a style wish, none for a row a round in flight will make moot — say which.
 - THE HEAD'S DECLARED REDS (2026-12-22), to be copied into the clause as notes, never a failing line: Q152 — six tests of
   packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2); Q191 and
-  Q206 — seed-dependent, the same item's derived.test.ts ('straight lanes …', at some seeds 'bent lanes and slits …', at 20261113
-  'line 9 …') and testkit's
+  Q206 — seed-dependent, the same item's derived.test.ts (its 'line 9': 'straight lanes …', at some seeds
+  'bent lanes and slits …') and testkit's
   arr-bands/agreement-tilerings.test.ts; Q211 and Q212 — seed-dependent, kernel/test/arr/booleans-buffers/buffer.test.ts's
   property over random chains and testkit's arr-booleans-buffers/agreement-buffer.test.ts's cap on insertChain's refusals; Q226 —
   seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); Q210 —
