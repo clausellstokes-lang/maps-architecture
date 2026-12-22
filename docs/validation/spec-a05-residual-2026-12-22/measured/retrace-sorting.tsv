@@ -1,0 +1,53 @@
+seed/property/case/way	chain class	class	verdict after the review	sorting	evidence
+-5623/mandatory/6738/way:m	mandatory	S	OPEN	i	fifth pass: cut back at the corner (970, 3136); path vertices besides pprev 14, the nearest 81.5 cm off; pprev 3919.1 cm off — a §3.10-clean build with no retrace exists
+-5623/random/4863/way:b0	mandatory	S	YES*	i	fifth pass: cut back at the corner (1021, 2956); path vertices besides pprev 4, the nearest 251.9 cm off; pprev 933.2 cm off — a §3.10-clean build with no retrace exists
+-7001/random/617/way:x	mandatory	S	YES*	i	fifth pass: cut back at the corner (860, 47); path vertices besides pprev 3, the nearest 942.4 cm off; pprev 3442.4 cm off — a §3.10-clean build with no retrace exists
+-8009/random/8868/way:b2	optional	V	OPEN	i	fifth pass: cut back at the corner (473, 1347); path vertices besides pprev 6, the nearest 577.0 cm off; pprev 1971.6 cm off — a §3.10-clean build with no retrace exists
+20261013/mandatory/7785/way:b1	mandatory	P	OPEN	i	fifth pass: cut back at the corner (3021, 956); path vertices besides pprev 5, the nearest 1041.8 cm off; pprev 3128.6 cm off — a §3.10-clean build with no retrace exists
+20261013/random/764/way:b2	optional	S	OPEN	i	fifth pass: cut back at the corner (557, 3502); path vertices besides pprev 1, the nearest 1019.7 cm off; pprev 2916.0 cm off — a §3.10-clean build with no retrace exists
+5101/mandatory/1293/way:m	mandatory	S	OPEN	i	fifth pass: cut back at the corner (2453, 1063); path vertices besides pprev 2, the nearest 123.7 cm off; pprev 3091.5 cm off — a §3.10-clean build with no retrace exists
+6301/mandatory/4014/way:b1	optional	P	OPEN	i	fifth pass: cut back at the corner (1830, 1724); path vertices besides pprev 7, the nearest 135.6 cm off; pprev 1948.6 cm off — a §3.10-clean build with no retrace exists
+6521/mandatory/2178/way:m	mandatory	D	OPEN	i	fifth pass: cut back at the corner (151, 2979); path vertices besides pprev 3, the nearest 1150.7 cm off; pprev 3887.3 cm off — a §3.10-clean build with no retrace exists
+7307/mandatory/5928/way:m	mandatory	D	OPEN	i	fifth pass: cut back at the corner (41, 2137); path vertices besides pprev 6, the nearest 818.2 cm off; pprev 3639.2 cm off — a §3.10-clean build with no retrace exists
+-5203/random/3817/way:b2	mandatory	D	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_LEVEL a new edge of an L1 batch lies outside every L0 face: no paren
+-7411/mandatory/1905/way:m	mandatory	S	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_INVARIANT insert: no route from (127, 2221) to (3715, 3615) keeps cl
+20261013/constructive/2232/way:5	optional	S	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (180.
+5309/random/6041/way:b1	mandatory	S	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_LEVEL a new edge of an L2 batch lies outside every L0 face: no paren
+6301/random/978/way:b2	optional	D	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (32.6
+7507/constructive/6368/way:0	mandatory	E	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_INVARIANT insert: no route from (2069, 3810) to (1921, 3168) keeps c
+7507/random/646/way:x	optional	V	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (1065
+8101/random/942/way:b1	optional	E	OPEN	ii	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (100.
+-6803/random/2621/way:b1	mandatory	V	OPEN	ii*	builds with no retrace; the fifth pass ends at the chain-level retrace (the run's first segment: no vertex before the corner)
+-7817/mandatory/4091/way:b1	mandatory	D	YES*	ii*	builds with no retrace; the fifth pass ends at the chain-level retrace (cut back at (1427, 2715), 2 candidates within the bound, none routed)
+-5203/random/731/way:b1	optional	E	OPEN	iii	fifth pass: cut back at the corner (130, 76); path vertices besides pprev 2, the nearest 84.6 cm off; pprev 50.8 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+-5407/random/4610/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (848, 2863), 1 candidates within the corner bound, none routed
+-6007/random/1315/way:b1	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (3645, 1487), 2 candidates within the corner bound, none routed
+-6203/random/2105/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (1363, 863), 3 candidates within the corner bound, none routed
+-6607/random/6114/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (147, 3466), 1 candidates within the corner bound, none routed
+-6607/random/7516/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (30.7
+-7001/random/2335/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (2179, 2121), 1 candidates within the corner bound, none routed
+-7001/random/468/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (30, 3554); path vertices besides pprev 0, the nearest none off; pprev 41.2 cm off — no vertex of the path but pprev: not form (1')
+-7001/random/6762/way:b2	optional	E	OPEN	iii	fifth pass: cut back at the corner (3367, 2816); path vertices besides pprev 5, the nearest 118.2 cm off; pprev 61.3 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+-7207/random/4449/way:b1	optional	E	OPEN	iii	fifth pass: cut back at the corner (96, 779); path vertices besides pprev 1, the nearest 120.9 cm off; pprev 51.0 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+-7411/random/9470/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (962, 3916); path vertices besides pprev 0, the nearest none off; pprev 72.8 cm off — no vertex of the path but pprev: not form (1')
+-7603/random/4254/way:b1	mandatory	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (1508, 2879), 2 candidates within the corner bound, none routed
+-8009/random/4473/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (3251, 978); path vertices besides pprev 0, the nearest none off; pprev 72.7 cm off — no vertex of the path but pprev: not form (1')
+-8009/random/9434/way:b1	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (3407, 753), 1 candidates within the corner bound, none routed
+20261013/random/5257/way:x	optional	V	OPEN	iii	fifth pass: cut back at the corner (3970, 2587); path vertices besides pprev 1, the nearest 95.5 cm off; pprev 51.0 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+5101/random/151/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (1789, 3710), 1 candidates within the corner bound, none routed
+5101/random/3845/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (1488, 222), 1 candidates within the corner bound, none routed
+5101/random/5022/way:b1	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (830, 2846), 1 candidates within the corner bound, none routed
+5101/random/7936/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (3970, 2351); path vertices besides pprev 1, the nearest 89.0 cm off; pprev 42.2 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+5309/random/4428/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (85, 48); path vertices besides pprev 0, the nearest none off; pprev 49.4 cm off — no vertex of the path but pprev: not form (1')
+5501/random/7096/way:b2	optional	E	OPEN	iii	fifth pass: cut back at the corner (1286, 2426); path vertices besides pprev 8, the nearest 83.5 cm off; pprev 54.4 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+5903/random/7029/way:b2	optional	E	OPEN	iii	fifth pass: cut back at the corner (271, 1850); path vertices besides pprev 1, the nearest 94.3 cm off; pprev 53.2 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+6301/random/5662/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (61, 1178); path vertices besides pprev 0, the nearest none off; pprev 28.6 cm off — no vertex of the path but pprev: not form (1')
+6907/random/1709/way:b2	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (142, 3798), 2 candidates within the corner bound, none routed
+6907/random/2503/way:x	mandatory	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (2069, 1016), 3 candidates within the corner bound, none routed
+6907/random/4637/way:b2	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (313, 987), 1 candidates within the corner bound, none routed
+7103/random/2832/way:x	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (537, 3169), 1 candidates within the corner bound, none routed
+7307/random/2020/way:b1	mandatory	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (2031, 719), 1 candidates within the corner bound, none routed
+7307/random/2812/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (3202, 3481); path vertices besides pprev 1, the nearest 74.3 cm off; pprev 35.1 cm off — pprev within the corner bound (form (2)'s shape, yet refused)
+7703/random/561/way:b1	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (1420, 2513), 3 candidates within the corner bound, none routed
+7901/random/36/way:b1	optional	E	OPEN	iii	no build without a retrace; fifth pass: cut back at (1589, 903), 1 candidates within the corner bound, none routed
+8101/random/6829/way:x	optional	E	OPEN	iii	fifth pass: cut back at the corner (2121, 43); path vertices besides pprev 0, the nearest none off; pprev 42.0 cm off — no vertex of the path but pprev: not form (1')
