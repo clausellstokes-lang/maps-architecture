@@ -293,9 +293,9 @@
   },
   {
    "letter": "FF",
-   "session": "PENDING",
+   "session": "session_01FE9mEwvvpZW8HJwQkM5J5T",
    "branch": "wip/child-c02s8",
-   "created": "PENDING",
+   "created": "2026-12-22T19:29:07Z",
    "round": "SPEC M0-c-02 S8: the first wall of relief-60 coarse 239 and 242, four test gaps, the strength switch; docs/validation/spec-c02-s8-2026-12-22/brief.md",
    "lanes": [],
    "silent_minutes": 240
