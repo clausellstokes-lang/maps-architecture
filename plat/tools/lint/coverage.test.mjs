@@ -57,6 +57,7 @@ function brief(p) {
   if (/^a second ESLint configuration/.test(rest)) return `${rel} second configuration`;
   if (/neither code the tree lint reads nor JSON data/.test(rest)) return `${rel} unjudged`;
   if (/cannot be computed/.test(rest)) return `${rel} no configuration`;
+  if (/reached through a symbolic link to a folder/.test(rest)) return `${rel} through a link`;
   return `${rel} ?? ${rest}`;
 }
 
@@ -143,6 +144,68 @@ describe('the whole-tree check model-coverage', () => {
       `packages/layout/src/nest/b.mjs without ${ALL}`,
       `packages/layout/src/nest/eslint.config.js without ${ALL}`,
       'packages/site/src/weak/a.mjs without plat/math-allowlist, plat/no-nondeterminism',
+    ]);
+    expect(r).toMatchObject({ ok: false, counts: { files: 4, linted: 1, vendored: 0 } });
+  }, LINT_TIMEOUT);
+
+  // Hardening round S2 (L15, note N2): a second configuration is found where ESLint's lookup finds it, whatever the
+  // folder's name; before the round only the tree walk looked, and it skips coverage/, dist/ and node_modules/.
+  it('refuses a second configuration in a folder the tree walk skips, naming it, and counts no file under it as linted', async () => {
+    const carriesTheModelRules = `import { MODEL_RULES, rules } from ${url('tools/lint/rules/index.mjs')};\nexport default [{ files: ['**/*.{js,mjs}'], plugins: { plat: { rules } }, rules: { ...MODEL_RULES } }];\n`;
+    const root = tree({
+      'eslint.config.js': treeConfig(),
+      'packages/kernel/zz/coverage/eslint.config.mjs': carriesTheModelRules,
+      'packages/kernel/zz/coverage/n.mjs': 'export const n = Math.sin(1) + 2 ** 0.5;\n',
+      'packages/kernel/zz/plain/p.mjs': 'export const p = 1;\n',
+      'packages/kernel/src/zz.ts': "export { n } from '../zz/coverage/n.mjs';\nexport { p } from '../zz/plain/p.mjs';\n",
+      // the same one folder further up, in a dist/ the walk skips
+      'packages/model/dist/eslint.config.cjs': `module.exports = (async () => (await import(${url('tools/lint/zz-none.mjs')})).default)();\n`,
+      'packages/model/dist/deep/m.mjs': 'export const m = 1;\n',
+      'packages/model/src/zz.ts': "export { m } from '../dist/deep/m.mjs';\n",
+    });
+    // What the check exists to catch: under the nested configuration the file is not ignored and carries every model
+    // rule, yet the tree lint never enters its folder.
+    const eslint = new ESLint({ cwd: root });
+    const n = join(root, 'packages/kernel/zz/coverage/n.mjs');
+    expect(await eslint.isPathIgnored(n)).toBe(false);
+    expect(missingModelRules(await eslint.calculateConfigForFile(n))).toEqual([]);
+    const results = await eslint.lintFiles(['packages/kernel']);
+    expect(results.map((x) => x.filePath.slice(root.length + 1)).sort()).toEqual(['packages/kernel/src/zz.ts', 'packages/kernel/zz/plain/p.mjs']);
+    expect(results.flatMap((x) => x.messages)).toEqual([]);
+
+    const r = await checkModelCoverage(root);
+    expect(r.problems.map(brief)).toEqual([
+      'packages/kernel/zz/coverage/eslint.config.mjs second configuration',
+      'packages/model/dist/eslint.config.cjs second configuration',
+      'packages/model/dist/deep/m.mjs no configuration',
+    ]);
+    expect(r).toMatchObject({ ok: false, counts: { files: 5, linted: 3, vendored: 0 } }); // the two sources and p.mjs
+  }, LINT_TIMEOUT);
+
+  it('refuses a second configuration that is a symbolic link, and a closure file reached through a linked folder', async () => {
+    const root = tree({
+      'eslint.config.js': treeConfig(),
+      'tools/zz/other.mjs': 'export default [{}];\n',
+      'tools/zz/real/n.mjs': 'export const n = Math.sin(1);\n',
+      'packages/kernel/src/zz.ts': "export { n } from '../zz-link/n.mjs';\n",
+      'packages/site/src/nest/b.mjs': 'export const b = 1;\n',
+      'bench/zz/c.mjs': 'export const c = 1;\n', // no model code: the tree walk's own finding
+    });
+    symlinkSync('../../tools/zz/other.mjs', join(root, 'bench/zz/eslint.config.js'));
+    symlinkSync('../../tools/zz/real', join(root, 'packages/kernel/zz-link'));
+    symlinkSync('../../../../tools/zz/other.mjs', join(root, 'packages/site/src/nest/eslint.config.mjs'));
+    // The tree lint reads the folder at its real path only, where no model rule applies.
+    const results = await new ESLint({ cwd: root }).lintFiles(['packages/kernel', 'tools']);
+    expect(results.map((x) => x.filePath.slice(root.length + 1)).sort()).toEqual(['packages/kernel/src/zz.ts', 'tools/zz/other.mjs', 'tools/zz/real/n.mjs']);
+    expect(results.flatMap((x) => x.messages)).toEqual([]);
+
+    const r = await checkModelCoverage(root);
+    expect(r.problems.map(brief)).toEqual([
+      'bench/zz/eslint.config.js second configuration',
+      'packages/site/src/nest/eslint.config.mjs second configuration',
+      'packages/kernel/zz-link/n.mjs through a link',
+      `packages/site/src/nest/b.mjs without ${ALL}`,
+      `packages/site/src/nest/eslint.config.mjs without ${ALL}`, // a model source itself, by its place
     ]);
     expect(r).toMatchObject({ ok: false, counts: { files: 4, linted: 1, vendored: 0 } });
   }, LINT_TIMEOUT);
@@ -302,6 +365,68 @@ describe('the whole-tree check model-coverage', () => {
     const d = checkInlineDirectives(root);
     expect(d.problems.map((p) => p.replace(/ \(No matching configuration found.*$/, ''))).toEqual(unread.map((f) => `${f}:0: cannot be read`));
   }, LINT_TIMEOUT);
+
+  // Hardening round S2 (L15, note N6): the closure takes a vendored library's file for the library's only when the
+  // vendored scan reads it (isScannedFile); before the round it asked neither by the bare name nor by the path.
+  describe('a vendored library\'s file the scan does not read', () => {
+    const LIB = {
+      'eslint.config.js': treeConfig(),
+      'vendor/zz-lib@1.0.0/package.json': '{ "name": "zz-lib", "version": "1.0.0", "main": "index.js" }\n',
+      'vendor/zz-lib@1.0.0/index.js': 'export default 1;\n',
+      'vendor/zz-lib@1.0.0/zz.jsx': 'export const v = Math.sin(1) + 2 ** 0.5;\n',
+      'packages/kernel/package.json': '{ "name": "@plat/kernel", "dependencies": { "zz-lib": "workspace:*" } }\n',
+    };
+    const linked = (files) => {
+      const root = tree({ ...LIB, ...files });
+      mkdirSync(join(root, 'packages/kernel/node_modules'), { recursive: true });
+      symlinkSync('../../../vendor/zz-lib@1.0.0', join(root, 'packages/kernel/node_modules/zz-lib'));
+      return root;
+    };
+    const adapter = (spec) => linked({ 'packages/kernel/src/adapters/zz-lib.ts': `export * from '${spec}';\n` });
+
+    for (const [how, spec] of [['its bare name', 'zz-lib/zz.jsx'], ['its bare name without the extension', 'zz-lib/zz'], ['a path into node_modules', '../../node_modules/zz-lib/zz.jsx']]) {
+      it(`is refused when model code reaches it by ${how}`, async () => {
+        const root = adapter(spec);
+        expect(digestClosure(root)).toMatchObject({ vendored: [], unjudged: ['vendor/zz-lib@1.0.0/zz.jsx'], external: [], unresolved: [] });
+        const r = await check.run(root);
+        expect(r.problems).toEqual(["vendor/zz-lib@1.0.0/zz.jsx: a file model code (the digest closure) reaches that is neither code the tree lint reads nor JSON data (a WebAssembly module, a native addon, an asset, a vendored library's file the scan does not read), so no model rule can judge it (§6.5 (3), C-0131)"]);
+      }, LINT_TIMEOUT);
+    }
+
+    it('leaves the library\'s own entry and its scanned files accepted, by both spellings, and its JSON as data', async () => {
+      for (const spec of ['zz-lib', 'zz-lib/index.js', '../../node_modules/zz-lib/index.js']) {
+        const root = adapter(spec);
+        expect(digestClosure(root), spec).toMatchObject({ vendored: ['zz-lib'], unjudged: [], data: [], unresolved: [] });
+        expect(await check.run(root), spec).toMatchObject({ ok: true, problems: [] });
+      }
+      for (const spec of ['zz-lib/package.json', '../../node_modules/zz-lib/package.json']) {
+        expect(digestClosure(adapter(spec)), spec).toMatchObject({ vendored: [], unjudged: [], data: ['vendor/zz-lib@1.0.0/package.json'] });
+      }
+    }, LINT_TIMEOUT);
+
+    it('judges every file the library\'s manifest gives the bare name, and fails closed on a name that gives none', () => {
+      const reach = (manifest, spec) => {
+        const c = digestClosure(linked({
+          'vendor/zz-lib@1.0.0/zz.d.ts': 'export {};\n',
+          'vendor/zz-lib@1.0.0/package.json': JSON.stringify({ name: 'zz-lib', version: '1.0.0', ...manifest }),
+          'packages/kernel/src/adapters/zz-lib.ts': `import '${spec}';\n`,
+        }));
+        return [...c.vendored, ...c.unjudged];
+      };
+      const jsx = 'vendor/zz-lib@1.0.0/zz.jsx';
+      expect(reach({}, 'zz-lib')).toEqual(['zz-lib']); // index.js, with no entry named
+      expect(reach({ main: 'zz.jsx' }, 'zz-lib')).toEqual([jsx]);
+      expect(reach({ module: 'zz.jsx', main: 'index.js' }, 'zz-lib')).toEqual(['zz-lib', jsx]);
+      expect(reach({ main: 'zz.jsx', exports: './index.js' }, 'zz-lib')).toEqual(['zz-lib']); // exports hides main
+      expect(reach({ exports: { types: './zz.d.ts', import: './zz.jsx', require: './index.js' } }, 'zz-lib')).toEqual(['zz-lib', jsx]);
+      expect(reach({ exports: { '.': './index.js', './view': { default: './zz.jsx' } } }, 'zz-lib/view')).toEqual([jsx]);
+      expect(reach({ exports: { '.': './index.js', './view': { default: './zz.jsx' } } }, 'zz-lib')).toEqual(['zz-lib']);
+      expect(reach({ main: 'gone.js' }, 'zz-lib')).toEqual(['vendor/zz-lib@1.0.0 (zz-lib)']);
+      expect(reach({}, 'zz-lib/gone')).toEqual(['vendor/zz-lib@1.0.0 (zz-lib/gone)']);
+      expect(reach({}, 'zz-lib/gone.js')).toEqual(['vendor/zz-lib@1.0.0 (zz-lib/gone.js)']);
+      expect(reach({}, 'zz-lib/../../eslint.config.js')).toEqual(['vendor/zz-lib@1.0.0 (zz-lib/../../eslint.config.js)']);
+    }, LINT_TIMEOUT);
+  });
 
   it('reads ESLint\'s settings and the configuration files\' names', () => {
     expect(normalizedSetting('error')).toEqual([2]);

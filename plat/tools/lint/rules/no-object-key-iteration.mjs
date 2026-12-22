@@ -7,12 +7,17 @@
 // or `Reflect` that binds an enumeration (or binds by a computed key or a rest element) is refused, and so is `Object`
 // or `Reflect` used as a value — aliased, passed, returned, cast, spread — other than as a member's object with a
 // static name, as the right side of `instanceof`, as a callee (`Object(x)`) or in a type (`typeof Object.keys`).
-import { globalAccesses, inTypePosition, staticMemberName } from './shared.mjs';
+// The same enumerations read, destructured or named by a computed key through a value's `.constructor`
+// (`({}).constructor.keys(o)`) are refused, since a plain object's constructor is `Object` (hardening round S2); any
+// other use of `.constructor` (`x.constructor.name`, `x.constructor === C`) is lawful.
+import { globalAccesses, inTypePosition, staticMemberName, unwrap } from './shared.mjs';
 
 const ENUMERATIONS = {
   Object: new Set(['keys', 'values', 'entries', 'getOwnPropertyNames', 'getOwnPropertySymbols']),
   Reflect: new Set(['ownKeys']),
 };
+/** What may not be read through a value's `.constructor`: every enumeration above. */
+const ANY_ENUMERATION = new Set(Object.values(ENUMERATIONS).flatMap((names) => [...names]));
 
 /** The static key of a destructuring property (`{ keys }`, `{ 'keys': k }`), or null when computed. */
 function propertyKey(prop) {
@@ -55,33 +60,47 @@ export default {
   },
   create(context) {
     const sourceCode = context.sourceCode;
+    /** Judges a member read of an owner: a computed name, or one of `names`. */
+    const judgeMember = (owner, names, member) => {
+      const name = staticMemberName(member);
+      if (name === null) context.report({ node: member, messageId: 'computedMember', data: { owner } });
+      else if (names.has(name)) context.report({ node: member, messageId: 'keyEnumeration', data: { owner, name } });
+    };
+    /** Judges the properties an owner is destructured into: a rest element, a computed key, or one of `names`. */
+    const judgePattern = (owner, names, pattern) => {
+      for (const prop of pattern.properties) {
+        if (prop.type === 'RestElement') {
+          context.report({ node: prop, messageId: 'ownerAsValue', data: { owner } });
+          continue;
+        }
+        const name = propertyKey(prop);
+        if (name === null) context.report({ node: prop.key, messageId: 'computedMember', data: { owner } });
+        else if (names.has(name)) context.report({ node: prop.key, messageId: 'keyEnumeration', data: { owner, name } });
+      }
+    };
     return {
       ForInStatement(node) {
         context.report({ node, messageId: 'forIn' });
+      },
+      MemberExpression(node) {
+        const object = unwrap(node.object);
+        if (object.type === 'MemberExpression' && staticMemberName(object) === 'constructor') judgeMember('constructor', ANY_ENUMERATION, node);
+        if (staticMemberName(node) !== 'constructor') return;
+        let value = node; // with its casts: `const { keys } = x.constructor as ObjectConstructor`
+        while (value.parent && unwrap(value.parent) === node) value = value.parent;
+        const pattern = patternOf(value);
+        if (pattern !== null) judgePattern('constructor', ANY_ENUMERATION, pattern);
       },
       'Program:exit'() {
         for (const { name: owner, node } of globalAccesses(sourceCode, new Set(Object.keys(ENUMERATIONS)))) {
           const parent = node.parent;
           if (parent && parent.type === 'MemberExpression' && parent.object === node) {
-            const name = staticMemberName(parent);
-            if (name === null) context.report({ node: parent, messageId: 'computedMember', data: { owner } });
-            else if (ENUMERATIONS[owner].has(name)) context.report({ node: parent, messageId: 'keyEnumeration', data: { owner, name } });
+            judgeMember(owner, ENUMERATIONS[owner], parent);
             continue;
           }
           const pattern = patternOf(node);
-          if (pattern !== null) {
-            for (const prop of pattern.properties) {
-              if (prop.type === 'RestElement') {
-                context.report({ node: prop, messageId: 'ownerAsValue', data: { owner } });
-                continue;
-              }
-              const name = propertyKey(prop);
-              if (name === null) context.report({ node: prop.key, messageId: 'computedMember', data: { owner } });
-              else if (ENUMERATIONS[owner].has(name)) context.report({ node: prop.key, messageId: 'keyEnumeration', data: { owner, name } });
-            }
-            continue;
-          }
-          if (!harmlessUse(node)) context.report({ node, messageId: 'ownerAsValue', data: { owner } });
+          if (pattern !== null) judgePattern(owner, ENUMERATIONS[owner], pattern);
+          else if (!harmlessUse(node)) context.report({ node, messageId: 'ownerAsValue', data: { owner } });
         }
       },
     };

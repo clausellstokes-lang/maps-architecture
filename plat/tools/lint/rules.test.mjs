@@ -85,6 +85,30 @@ for (const rule of RULES) {
   }
 }
 
+// Hardening round S2 (L15, note N5): the fixtures name each planted line's messageId; the texts of the new names and
+// forms are pinned here, one line per form, since four of them share one messageId and differ in their reason.
+describe('the messages of the forms the hardening round S2 refuses', () => {
+  const forbidden = (name, why) => `\`${name}\` is forbidden in model code (§6.5 (3)): ${why}.`;
+  const code = 'runs code from a string, which no rule of this lint reads';
+  const made = 'makes code from a string, which no rule of this lint reads';
+  const collected = "shows the garbage collector's timing, which is the host's";
+  const noComparator = '`.sort()` without a comparator sorts by string conversion (§6.5 (3), (5)); pass a total-order comparator with an id tie-break.';
+  for (const [rule, source, message] of [
+    ['no-nondeterminism', "export const x = eval('Math.sin(1)');", forbidden('eval', code)],
+    ['no-nondeterminism', "export const x = new Function('return 1');", forbidden('Function', made)],
+    ['no-nondeterminism', 'export const x = new WeakRef({});', forbidden('WeakRef', collected)],
+    ['no-nondeterminism', 'export const x = new FinalizationRegistry(() => {});', forbidden('FinalizationRegistry', collected)],
+    ['no-object-key-iteration', 'export const x = ({}).constructor.keys({ b: 1 });', 'constructor.keys enumerates object keys in an order model code may not depend on (§6.5 (3), C-0009); use sortedKeys() or a Map.'],
+    ['sort-with-comparator', 'export const x = [3, 1].sort(void 0);', noComparator],
+    ['no-bare-pnpm', "spawnSync('sh', ['-c', 'pnpm test']);", 'spawnSync runs a bare pnpm; run `corepack pnpm …` (C-0030, C-0093).'],
+  ]) {
+    it(`${rule}: ${source}`, () => {
+      const messages = new Linter().verify(source, [{ plugins: { plat: { rules } }, rules: { [`plat/${rule}`]: 'error' } }]);
+      expect(messages.map((m) => m.message)).toEqual([message]);
+    });
+  }
+});
+
 // ratio-division with type information: an imported const of a non-zero literal type is a literal divisor.
 const typedDir = join(FIXTURES, 'ratio-division', 'typed');
 const typed = new RuleTester({

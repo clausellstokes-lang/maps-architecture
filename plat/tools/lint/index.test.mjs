@@ -187,6 +187,7 @@ describe('the digest closure', () => {
       'shared/deeper.ts': 'export const deeper = 2;\n',
       'tools/unrelated.ts': 'export const u = 3;\n',
       'vendor/flatbush@4.6.2/package.json': '{}\n',
+      'vendor/flatbush@4.6.2/index.js': 'export default 1;\n',
       // every code extension seeds the walk and is followed (C-0128): TypeScript's `.js` spelling names a `.tsx`
       'packages/site/src/extra.mts': "export { t } from '../../../shared/view.js';\n",
       'shared/view.tsx': "export { c } from './legacy.cjs';\nexport const t = 4;\n",
@@ -198,6 +199,7 @@ describe('the digest closure', () => {
     expect(c.files).toContain('packages/kernel/src/num/index.ts');
     expect(c.files).not.toContain('tools/unrelated.ts');
     expect(c.vendored).toEqual(['flatbush']);
+    expect(c.unjudged).toEqual([]);
     expect(c.external).toEqual(['left-pad']);
   }, LINT_TIMEOUT);
 
