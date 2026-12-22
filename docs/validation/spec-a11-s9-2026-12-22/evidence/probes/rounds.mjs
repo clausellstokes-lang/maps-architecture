@@ -1,4 +1,0 @@
-import { kernelAt, readings, facesOf } from './lib.mjs';
-const b = process.cwd() + '/packages/kernel/src/skeleton'; const K = await kernelAt(b); const U = [(await import(b + '/uncross.ts')).uncross, (await import(b + '-r1/uncross.ts')).uncross, (await import(b + '-unscaled/uncross.ts')).uncross];
-for (const f of facesOf(['probe-rf/conv26.lost.jsonl'])) { const q = readings(K, f.rings, 'spine', ['fine']).fine; const raw = { nodes: q.run.nodes, arcs: q.run.arcs }, m = K.coalesce(raw, q.n, q.L);
-  const ok = U.map((u) => [m, raw].map((g) => { const z = g && u(g, q.n, q.input.ringStart); return z ? K.validateSkeleton(q.graphOf(z)).ok : null; })); if (JSON.stringify(ok[0]) !== JSON.stringify(ok[1]) || JSON.stringify(ok[0]) !== JSON.stringify(ok[2])) console.log(f.id, 'n', q.n, '[coalesced, engine] 8 rounds', ok[0], '1 round', ok[1], 'unscaled', ok[2]); }

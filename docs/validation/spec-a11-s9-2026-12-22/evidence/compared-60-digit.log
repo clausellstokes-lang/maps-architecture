@@ -1,0 +1,44 @@
+first families: channel-41 compared 1 hpfail 0 differ 0 worst 0.966485436381303 s 0
+first families: channel-42 compared 8 hpfail 0 differ 0 worst 0.9777295076799575 s 1
+first families: close-41 compared 10 hpfail 0 differ 0 worst 0.9800051839964596 s 0
+first families: close-42 compared 8 hpfail 0 differ 0 worst 0.9567084029675029 s 0
+first families: comb-41 compared 172 hpfail 0 differ 0 worst 0.9991463247304212 s 1
+first families: comb-42 compared 218 hpfail 0 differ 0 worst 0.9991169522403169 s 2
+first families: conv-41 compared 1715 hpfail 0 differ 0 worst 1.429529705997993 s 6
+first families: conv-42 compared 1974 hpfail 0 differ 0 worst 1.6097929066037264 s 7
+first families: grid-41 compared 0 hpfail 0 differ 0 worst 0 s 0
+first families: grid-42 compared 0 hpfail 0 differ 0 worst 0 s 0
+first families: islands-41 compared 6 hpfail 0 differ 0 worst 0.8923238408865113 s 0
+first families: islands-42 compared 8 hpfail 0 differ 0 worst 0.9873836128262902 s 0
+first families: multi2-41 compared 84 hpfail 0 differ 0 worst 0.94791469278648 s 0
+first families: multi2-42 compared 83 hpfail 0 differ 0 worst 0.9994576650879131 s 0
+first families: opp-41 compared 1 hpfail 0 differ 0 worst 0.07428138991963351 s 0
+first families: opp-42 compared 1 hpfail 0 differ 0 worst 0.07868597516630871 s 0
+first families: square-41 compared 0 hpfail 0 differ 0 worst 0 s 0
+first families: square-42 compared 2 hpfail 0 differ 0 worst 0.7874688503219321 s 0
+first families: straight-41 compared 48 hpfail 0 differ 0 worst 1.1161150945885012 s 1
+first families: straight-42 compared 46 hpfail 0 differ 0 worst 1.2758434419926914 s 1
+first families: taper-41 compared 69 hpfail 0 differ 0 worst 1.0364921889213292 s 7
+first families: taper-42 compared 106 hpfail 0 differ 0 worst 1.0292998089194043 s 9
+first families: tee-41 compared 3 hpfail 0 differ 0 worst 0.07330041746280358 s 0
+first families: tee-42 compared 0 hpfail 0 differ 0 worst 0 s 0
+first families: wide-41 compared 22 hpfail 0 differ 0 worst 1.1011786896317965 s 0
+first families: wide-42 compared 32 hpfail 0 differ 0 worst 1.3824468434945418 s 0
+fresh: comb-15525 compared 251 hpfail 0 differ 0 worst 0.9972028229183774 s 2
+fresh: comb-1903 compared 279 hpfail 0 differ 0 worst 0.9792087930851409 s 2
+fresh: conv-17152 compared 1663 hpfail 0 differ 0 worst 1.1826735374634154 s 6
+fresh: conv-20995 compared 1634 hpfail 0 differ 0 worst 1.1077943102336576 s 6
+fresh: conv-23725 compared 1639 hpfail 0 differ 0 worst 1.4105191340814338 s 6
+fresh: conv-30405 compared 1691 hpfail 0 differ 0 worst 1.2019014424622652 s 6
+fresh: conv20-17677 compared 630 hpfail 0 differ 0 worst 0.9609833120630356 s 6
+fresh: conv20-26486 compared 630 hpfail 0 differ 0 worst 1.2009321807669697 s 6
+fresh: convisl-1045 compared 373 hpfail 0 differ 0 worst 1.0391434453208603 s 1
+fresh: convisl-21488 compared 378 hpfail 0 differ 0 worst 1.1970208279840335 s 1
+fresh: multi2-31347 compared 111 hpfail 0 differ 0 worst 0.49943114319473725 s 0
+fresh: multi2-5885 compared 118 hpfail 0 differ 0 worst 0.8221728879162097 s 0
+fresh: regstar-16222 compared 664 hpfail 0 differ 0 worst 1.052685921392504 s 6
+fresh: regstar-25251 compared 664 hpfail 0 differ 0 worst 1.0911681427998803 s 6
+fresh: regstar-2535 compared 669 hpfail 0 differ 0 worst 1.1413925902881492 s 6
+fresh: regstar-30513 compared 682 hpfail 0 differ 0 worst 1.2760514831683698 s 6
+fresh: wide-11193 compared 39 hpfail 0 differ 0 worst 1.2357055510780268 s 0
+fresh: wide-19223 compared 46 hpfail 0 differ 0 worst 1.1782379375937437 s 0

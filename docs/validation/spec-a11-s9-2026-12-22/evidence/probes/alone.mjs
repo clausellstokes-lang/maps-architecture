@@ -18,8 +18,8 @@ for (const f of src) {
   t.n += 1;
   const q = r.fine; if (q.ok) { t.bare += 1; continue; }
   if (q.status === 'ok') {
-    const raw = { nodes: q.run.nodes, arcs: q.run.arcs }; const m = B.coalesce(raw, q.n, q.L);
-    if ((m === null ? [raw] : [m, raw]).some((g) => { const z = uncross(g, q.n, q.input.ringStart); return z !== null && B.validateSkeleton(q.graphOf(z)).ok; })) { t.cleared += 1; continue; }
+    const raw = { nodes: q.run.nodes, arcs: q.run.arcs };
+    if ([B.coalesce(raw, q.n, q.L, 0.5) ?? raw, B.coalesce(raw, q.n, q.L) ?? raw, raw].some((h) => B.validateSkeleton(q.graphOf(uncross(h, q.n, q.input.ringStart) ?? h)).ok)) { t.cleared += 1; continue; }
   }
   const k = `${q.status} ${(q.check ?? '').split(':')[0]}`; t.bad[k] = (t.bad[k] ?? 0) + 1; ids.push(`${f.id} ${q.status} ${q.check}`);
 }
