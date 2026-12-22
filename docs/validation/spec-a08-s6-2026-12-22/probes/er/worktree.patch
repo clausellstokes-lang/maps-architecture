@@ -1,0 +1,42 @@
+diff --git a/plat/packages/kernel/src/arr/buffer.ts b/plat/packages/kernel/src/arr/buffer.ts
+index 3e391322..479dbb05 100644
+--- a/plat/packages/kernel/src/arr/buffer.ts
++++ b/plat/packages/kernel/src/arr/buffer.ts
+@@ -363,6 +363,11 @@ export const UNION_FAN_IN = 8;
+  * of every overlay are folded by code. The grouping is fixed by the input order alone.
+  */
+ export function unionParts(parts: readonly Ring[]): KernelResult<Ring[]> {
++  const G = (globalThis as any).__b2; const r = unionParts0(parts);
++  if (r.ok || !G?.retry || G.shape === 'base') return r;
++  const s = G.shape; G.shape = 'base'; const q = unionParts0(parts); G.shape = s; G.retries = (G.retries ?? 0) + 1; if (q.ok) G.rescued = (G.rescued ?? 0) + 1; return q.ok ? q : r;
++}
++function unionParts0(parts: readonly Ring[]): KernelResult<Ring[]> {
+   const warnings: Warning[] = [];
+   let level: Ring[][] = parts.map((p) => [p]);
+   // every part enters an overlay at the first level — a raw part never reaches the result without the insertion rules;
+diff --git a/plat/packages/kernel/src/arr/winding.ts b/plat/packages/kernel/src/arr/winding.ts
+index 82aa2a83..11716f94 100644
+--- a/plat/packages/kernel/src/arr/winding.ts
++++ b/plat/packages/kernel/src/arr/winding.ts
+@@ -44,6 +44,7 @@ import { area2, degenerate, err, LATTICE, ok, orient2d, type KernelResult, type
+ import type { Cm, LatticePoint, PlatKey, Polygon } from '../types/index.js';
+ import { distinctRing, offLattice } from '../geom/common.js';
+ import { BinaryHeap } from '../geom/heap.js';
++import { relabel } from './b2probe.js';
+ 
+ /** One ring (§2.8's `Polygon`): lattice points, the closing vertex not repeated; outer rings counter-clockwise, holes clockwise. */
+ export type Ring = Polygon;
+@@ -707,9 +708,12 @@ export function overlayRegion(
+   operands: readonly (readonly (readonly LatticePoint[])[])[],
+   keep: (w: readonly number[]) => boolean,
+ ): KernelResult<Ring[]> {
++  const G = (globalThis as any).__b2;
++  if (G?.cap) G.cap(operands, keep);
+   const ov = buildOverlay(operands);
+   if (!ov.ok) return err(ov.code, ov.detail);
+-  const labels = windingLabels(ov.value);
++  let labels = windingLabels(ov.value);
++  if (G && labels.consistent) labels = relabel(ov.value, labels, operands, keep, (l) => traceKept(ov.value, l, keep));
+   if (!labels.consistent) return { ...err<Ring[]>('E_INVARIANT', 'winding'), warnings: ov.value.warnings.map((w) => ({ ...w })) } as KernelResult<Ring[]>;
+   const traced = traceKept(ov.value, labels, keep);
+   if (!traced.ok) return { ...traced, warnings: ov.value.warnings.map((w) => ({ ...w })) } as KernelResult<Ring[]>;

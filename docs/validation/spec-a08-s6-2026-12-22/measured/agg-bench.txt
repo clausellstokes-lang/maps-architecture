@@ -1,0 +1,20 @@
+80 towns
+== S6 overlays 26 moved 26
+base   wrong 68 (≥90%: 46) harm 0 misfit 48.2 m² moves 0 flips 0 in 0 ov, width≤0.0, rings 0->0, holed 0 noear 0 ms/ov 0.00 traceFail 0
+one    wrong 13 (≥90%: 0) harm 11 misfit 28.1 m² moves 906 flips 77 in 20 ov, width≤28.6, rings 48->20, holed 0 noear 0 ms/ov 5.23 traceFail 0
+area   wrong 13 (≥90%: 0) harm 11 misfit 28.1 m² moves 77 flips 77 in 20 ov, width≤28.6, rings 48->20, holed 0 noear 0 ms/ov 6.27 traceFail 0
+maj16  wrong 4 (≥90%: 0) harm 1 misfit 23.2 m² moves 66 flips 66 in 19 ov, width≤28.6, rings 47->19, holed 0 noear 0 ms/ov 12.75 traceFail 0
+q34    wrong 17 (≥90%: 0) harm 0 misfit 24.8 m² moves 51 flips 51 in 17 ov, width≤28.6, rings 45->17, holed 0 noear 0 ms/ov 12.57 traceFail 0
+all    wrong 5 (≥90%: 0) harm 0 misfit 23.6 m² moves 63 flips 63 in 18 ov, width≤28.6, rings 46->18, holed 0 noear 0 ms/ov 6.64 traceFail 0
+all4   wrong 20 (≥90%: 1) harm 0 misfit 26.1 m² moves 48 flips 48 in 17 ov, width≤28.6, rings 45->17, holed 0 noear 0 ms/ov 6.76 traceFail 0
+neigh  wrong 130 (≥90%: 97) harm 118 misfit 72.6 m² moves 2073 flips 174 in 24 ov, width≤25.9, rings 54->29, holed 0 noear 0 ms/ov 0.60 traceFail 0
+== other stages overlays 121480 moved 111319
+base   wrong 1617 (≥90%: 754) harm 0 misfit 5890.4 m² moves 0 flips 0 in 0 ov, width≤0.0, rings 0->0, holed 0 noear 0 ms/ov 0.00 traceFail 0
+one    wrong 271 (≥90%: 0) harm 201 misfit 3490.3 m² moves 10754 flips 1756 in 1690 ov, width≤91.5, rings 2365->1838, holed 0 noear 0 ms/ov 0.04 traceFail 0
+area   wrong 262 (≥90%: 0) harm 192 misfit 3476.7 m² moves 1747 flips 1747 in 1681 ov, width≤91.5, rings 2356->1829, holed 0 noear 0 ms/ov 0.04 traceFail 0
+maj16  wrong 103 (≥90%: 0) harm 14 misfit 3400.1 m² moves 1547 flips 1547 in 1488 ov, width≤53.0, rings 2156->1630, holed 0 noear 0 ms/ov 0.12 traceFail 0
+q34    wrong 599 (≥90%: 0) harm 0 misfit 3507.5 m² moves 1018 flips 1018 in 989 ov, width≤53.0, rings 1500->1048, holed 0 noear 0 ms/ov 0.12 traceFail 0
+all    wrong 160 (≥90%: 0) harm 56 misfit 3406.7 m² moves 1577 flips 1577 in 1514 ov, width≤53.0, rings 2172->1646, holed 0 noear 0 ms/ov 0.03 traceFail 0
+all4   wrong 802 (≥90%: 0) harm 0 misfit 3583.6 m² moves 815 flips 815 in 792 ov, width≤33.3, rings 1287->840, holed 0 noear 0 ms/ov 0.05 traceFail 0
+neigh  wrong 26219 (≥90%: 24780) harm 26093 misfit 53597.8 m² moves 101839 flips 27598 in 20792 ov, width≤26.0, rings 25583->22070, holed 0 noear 0 ms/ov 0.02 traceFail 0
+flips in unmoved overlays 0 []
