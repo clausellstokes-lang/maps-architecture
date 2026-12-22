@@ -1,0 +1,23 @@
+# The refuter's report and what was done (2026-12-22)
+
+A fresh agent (model and effort as the brief asks) got the claim, the prototype and today's code, and none of my conclusions beyond the README of that hour. Its verdict: **"The claim is broken in part."** It was right. The
+prototype was changed, and every figure in the README is from the changed form unless marked. Nothing was argued away.
+
+| # | finding | stands? | what was done |
+|---|---|---|---|
+| 1 | A stress district (seed 13, curved 57) the planner accepts and both writers refuse; with the loader the district was left uncut | **yes** | The kernel's placement rule falls back to a street's nearer end where a split would leave a corner too tight; the plan split anyway. The rule is ported (`proto/place.ts`). The face now equals the ladder's. The commit rung now works for the loader and for groups (`proto/check.ts` `guarded`, `stage.ts` `handle`) |
+| 2 | `driftBeyond` fails on 8 blocks of 60 new small towns (today 2): my neck rule left parts of 3.4 – 3.9 m² joined | **yes** | The rule is widened (`proto/pinch.ts`). Fusion 61 had another cause, a later group's lane at a block's corner: the second reading at the stage's end (`proto/par.ts`). Now 0 on 80 small towns (seeds 31 – 70, both kinds) |
+| 3 | Fusion river 23: the plan is not the ladder's; it takes a cut the ladder refuses because its end lies nearest another face's street | **yes** | The landing now searches the district's whole copy. River seeds 1 – 40, both kinds: all equal |
+| 4 | The four-arm share falls in fusion towns (64 small towns, p ≈ 0.01) | **not on a larger sample** | 240 CITY towns, 20 124 against 20 138 such junctions, share −0.3 % [−2.1, 1.4]. On 240 small towns it still reads −7 %. README section 3 shows both |
+| 5 | The loader writes lane steps of 25 – 26 cm that `insertChain` refuses, and the proof cannot see it; the proof never ran in the proposed form | **yes** | Both tests added to the proof (lane steps, clearance); the proof runs before every write of the timed form. With the 26 cm rule off, the loader's town now ends with the ladder's digest |
+| 6 | Workers hang or throw when a work-limits table is handed in | **yes** | The three limits go as numbers; a worker's failure or a minute's silence is an error. Not tested here with a table on the workers: it is a pin of `rounds/M0-x-04-s5.json` |
+| 7 | "Today" was timed in a slower hour than the prototype | **yes** | All timings taken again, today's code and the prototype in turn: 59.6 / 68.6 s today, not 75.0 / 84.6 |
+| 8 | Sentences that say more than the prototype does: the reference length at the entry, "the outline still stands", the commit rung, the block-floor expectation and work limit of the batch | **yes** | The reference length is now read at the entry. The other three are marked "not in the prototype" in the draft, or are lines of the rounds |
+
+**Its suspicion, left open.** `LeftFaces` in the prototype's loader changes before a batch can fail. Forced roll-backs of its and of mine came out right, but this was not proved. In the built loader the reading belongs to the transaction.
+
+**What it attacked and could not break:** one root for 10 towns in 7 variants of workers and process history; the write order reversed inside a group; a forced roll-back of a group's batch, 12 of 12; loader against `insertChain` on 1 499 of 1 500 stress districts; the three work limits on whole towns.
+
+**Not reached by either of us:** a final face with a hole inside a real town (none met); the Mac; the S5 prototypes beyond four towns.
+
+The changed form has not been given to a second refuter.
