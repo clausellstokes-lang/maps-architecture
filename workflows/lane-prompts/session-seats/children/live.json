@@ -50,7 +50,8 @@
    "lanes": [
     "build/M0-a-06-fix-s10",
     "check/M0-a-06-close-s10"
-   ]
+   ],
+   "state": "landed J849 (landings 103 and 104, the seams 3505949f), archived; their gates G8 and G9 run"
   },
   {
    "letter": "EK",
@@ -138,7 +139,7 @@
    "session": "session_01FE9mEwGUHh7P3B2vyjcz89",
    "branch": "wip/child-a08s6",
    "created": "2026-12-22T16:17:59Z",
-   "round": "M0-a-08 S6: the exact one-pass engine as the second try (re-cut J848; the old draft @ 88594caf without its LINE 2); then S7, the switch, a draft for the one change",
+   "round": "M0-a-08 S6: the exact one-pass engine as the second try (re-cut J848); then S7, the switch, caller by caller with a proof that no wall moves, a draft for the one change",
    "lanes": [
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
@@ -247,7 +248,7 @@
    "session": "session_01FE9mEvmiuoWgioek6iAAw1",
    "branch": "wip/child-s5s4-plan-first",
    "created": "2026-12-22T18:15:14Z",
-   "round": "S5 and S4: the exact strips' entries for the one change (exact repair out unless the wall stays), batch-5.md, the profile of Q240",
+   "round": "S5 and S4: the exact strips' entries for the one change (the exact repair is OUT, J849), Q244's evidence for FF, one steadier smoothing (Q246), the evidence for the owner's question on walls, batch-5.md, the profile of Q240",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -288,14 +289,15 @@
    "created": "2026-12-22T19:18:23Z",
    "round": "PART 1 = the batch session/shape-rows-1, ten rows over M0-a-15, M0-a-02, M0-a-16, M0-a-14, M0-a-04 (bound J843 @ 21c0d34f, its own branch wip/child-shape-rows-1, fable check); SPEC of the re-cut rounds M0-a-06 S11 (merged), M0-a-06 S13 with M0-a-13 S4, M0-a-05 S21; docs/validation/spec-a06-s12-2026-12-22/",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done: the batch session/shape-rows-1 landed (38818d11, J849), the drafts taken over (docs/validation/spec-a06-s12-2026-12-22/), archived"
   },
   {
    "letter": "FF",
    "session": "session_01FE9mEwvvpZW8HJwQkM5J5T",
    "branch": "wip/child-c02s8",
    "created": "2026-12-22T19:29:07Z",
-   "round": "SPEC M0-c-01 S7 → M0-c-02 S8: four lawful walls refused today, a fifth line for Q239, four test gaps, the strength switch",
+   "round": "SPEC M0-c-01 S7 → M0-c-02 S8: four lawful walls refused today, Q239, Q244 (one corridor a road), four test gaps, the strength switch",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -309,6 +311,17 @@
     "session/s5-speed-1"
    ],
    "silent_minutes": 120
+  },
+  {
+   "letter": "FH",
+   "session": "session_01FE9mEvikZyZc3tPjuPvta7",
+   "branch": "wip/child-a06s11",
+   "created": "2026-12-22T22:00:43Z",
+   "round": "M0-a-06 S11 (the refusal names its chain, the dry run, the writers' profiles; twelve lines; bound J849 @ 601f404c, this seat's own branch; three files lent by M0-a-16; fable check)",
+   "lanes": [
+    "build/M0-a-06-fix-s11",
+    "check/M0-a-06-close-s11"
+   ]
   }
  ],
  "runs": [
@@ -401,6 +414,36 @@
    "session": "session_01FE9mEuq3ouqD36ojktCN7N",
    "what": "edge suite, fixtures 54-71, 1 000 seeds each",
    "state": "done 20:04Z (18 000 runs, none outside its class), archived"
+  },
+  {
+   "name": "G5",
+   "session": "archived",
+   "what": "gate c01s6 of a2210560 (M0-c-01 S6)",
+   "state": "done: GREEN 21:49Z, only declared reds; archived"
+  },
+  {
+   "name": "G6",
+   "session": "session_01FE9mEuGGaSkgZ52bbGqRBF",
+   "what": "gate of b9601328 (landings 97 to 100, the appendix seam, batch 1)",
+   "state": "running since 20:34Z 2026-12-22"
+  },
+  {
+   "name": "G7",
+   "session": "session_01FE9mEvJaWXtz7S8y7xajjh",
+   "what": "gate notes2-c05s7 of 6f628d35 (M0-c-05 S7, batch 2)",
+   "state": "running since 21:22Z 2026-12-22"
+  },
+  {
+   "name": "G8",
+   "session": "session_01FE9mEvP2u2XcFFfMnzdhLr",
+   "what": "gate role2-p1of2 of 38818d11 (landings 103, 104, their seams, batch shape-rows-1)",
+   "state": "running since 21:57Z 2026-12-22"
+  },
+  {
+   "name": "G9",
+   "session": "session_01FE9mEvd32YmBQXtbykiaoJ",
+   "what": "gate role2-p2of2 of 38818d11",
+   "state": "running since 21:57Z 2026-12-22"
   }
  ]
 }
