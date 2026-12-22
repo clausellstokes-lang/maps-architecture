@@ -58,6 +58,7 @@ const OTHER_ROWS: readonly string[] = [
   'S7\'s wall strips, band, towers, gatehouses, gate plazas (§4.8)',
   'S2 roster and need propagation (§4.2 S2)',
   'S3 (1), (2), (8), (10), (11), (12)\'s market score, (13)\'s typed destinations beyond plaza and gates; polycentric forms; F-SITE\'s nuclei rungs',
+  'the skeleton\'s downgrades as the default paths (§3.8)',
   'S1 (2) coast, (4) islands, (6) harbour, (7) bank classes, the oasis, the geology flag, `Terrain.mining`',
   'the deck strip\'s geometry (S9\'s band on a span), the extra-bridge rung and the rest of F-ROUTE',
   '`plat calibrate register --check` over M0\'s calibratable cells (§16\'s preamble; V12 §3.11)',
