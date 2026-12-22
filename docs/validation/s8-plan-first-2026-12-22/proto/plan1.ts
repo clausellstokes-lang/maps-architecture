@@ -31,6 +31,7 @@ export interface PlanJunction { cell: number; index: number; v: number; arms: nu
 export interface DistrictPlan { lanes: PlanLane[]; blocks: PlanBlock[]; junctions: PlanJunction[]; rungs: string[]; work: { kernelCalls: number; recursionDepth: number; candidates: number }; workCut: string[]; p: number; lRef: number; portalN: number; faces: number; warnings: Record<string, number>; residue: number; built: number; reads: { kerb: number; place: number }; /** every end tried: x, y, its way (−1 none), the lane's width */ tried: number[] }
 
 const S8 = STAGES.S8; const S6 = STAGES.S6;
+export const banKey = (q: readonly { x: number; y: number }[]): string => q.map((a) => `${a.x},${a.y}`).join(' ');
 const ATT = LATTICE.attractCm; const ATT2 = ATT * ATT; const MIN2 = LATTICE.minEdgeCm * LATTICE.minEdgeCm;
 
 interface Pending { face: number; hash: LineageHash; index: number; depth: number; cell: number }
@@ -45,6 +46,8 @@ export class Planner {
   readonly cells: CutCells; readonly wc: WidthCells; readonly floor: BlockFloor; readonly base: PlanContext;
   readonly eLo: number; readonly eHi: number; readonly plotDepth: number; readonly interior: InteriorRow; readonly substMax: number; readonly contCos: number; readonly needleArm: number; readonly widestHalf: number;
   limits = { kernelCalls: 0, recursionDepth: 0, candidates: 0 };
+  /** harness only: leave the two-points-within-the-attraction rule out, so that the writer refuses (the handling's test) */ static no26 = false;
+  /** lanes the writer refused: never offered again in this district */ ban: Set<string> | null = null;
   readonly work = { kernelCalls: 0, recursionDepth: 0, candidates: 0 };
   stopped: string | null = null; workCut: string[] = [];
   counters: number[] = []; cellHash: LineageHash[] = []; portalIndex = 0; p = 1; lRef = 1;
@@ -146,7 +149,8 @@ export class Planner {
     q.push({ x: to.x, y: to.y });
     if (q.length === 2 && from.kind === 's' && to.kind === 's' && from.h >> 1 === to.h >> 1) return null;
     // two chain points within attractCm: the insertion draws the later onto the earlier and splitFace refuses the bent cut (C-0214)
-    for (let i = 0; i + 1 < q.length; i += 1) if ((q[i + 1].x - q[i].x) ** 2 + (q[i + 1].y - q[i].y) ** 2 <= ATT2) return null;
+    for (let i = 0; i + 1 < q.length; i += 1) if (!Planner.no26 && (q[i + 1].x - q[i].x) ** 2 + (q[i + 1].y - q[i].y) ** 2 <= ATT2) return null;
+    if (this.ban !== null && this.ban.has(banKey(q))) return null;
     return this.g.contact(this.w, fv.walks, q, from, to) ? { from, to, pts: q } : null;
   }
   // ---- one lane into the world ------------------------------------------------------------------------------------
@@ -245,7 +249,7 @@ export class Planner {
       if (!this.g.needleSuspect(canonicalRings(walks.map((x) => w.pts(x))), cand.chain, width / 2 + this.widestHalf + 2 * ATT)) continue;
       this.reads.kerb += 1; if (this.g.needleTips(this.g.kerb(w, walks), cand.chain, width / 2 + 2 * ATT, this.floor.minAngleCdeg, this.needleArm).length === 0) continue; fail = 'needle'; break;
     }
-    if (fail !== null) { for (const a of armed) { a.j.arms.pop(); a.j.kind = a.kind; } for (const [v, o] of touched) w.vj[v] = o; this.junctions.length = jn0; this.counters[cell] = laneIndex; this.charge('kernelCalls'); if (!slit) w.faces.pop(); return refuse(fail); }
+    if (fail !== null) { for (const a of armed) { a.j.arms.pop(); a.j.kind = a.kind; } for (const [v, o] of touched) w.vj[v] = o; this.junctions.length = jn0; this.counters[cell] = laneIndex; if (!slit) w.faces.pop(); return refuse(fail); }
     for (const q of pend) { const wp: WPortal = { x: q.x, y: q.y, w: q.w, id: w.portalN }; w.portalN += 1; w.seams[q.seam].portals.push(wp); this.ownPortals.push({ q: wp, line: q.line }); }
     this.lanes.push({ cell, index: laneIndex, pts: c.pts.flatMap((q) => [q.x, q.y]), v: vs, cls, widthCm: width, lengthCm: L, slit, line: li, rows, ends: [vs[0], vs[vs.length - 1]], jends: [jends[0], jends[1]] });
     return { ok: true, children, slit };

@@ -15,6 +15,7 @@ import { GROUND } from './dump.js';
 import { FAST, FAST_X } from './geo2.js';
 import { loader } from './load.js';
 import { inWaves, parallelOneThread } from './par.js';
+import { Planner } from './plan1.js';
 import { newTimes, serial } from './stage.js';
 import { writeChains } from './write1.js';
 const A = process.argv.slice(2); const get = (n: string, d: string): string => { const i = A.indexOf(n); return i < 0 ? d : A[i + 1]; };

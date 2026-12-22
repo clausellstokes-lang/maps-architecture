@@ -7,6 +7,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..', '..');
 const must = (t, a, b, f) => { if (!t.includes(a)) throw new Error(`patch: ${f} lacks ${a}`); return t.replace(a, b); };
 const [entry, out] = process.argv.slice(2);
+// --split: the bundle that splits S3-S6 into pure geometry / inside a batch / kernel writes / refused writes / overlay unions (split.ts reads it)
+const SPLIT = process.argv.includes('--split');
+const WRAP = { 'arr/winding.ts': { overlayRegion: 'overlay', buildOverlay: 'overlay' }, 'arr/buffer.ts': { buffer: 'overlay', unionParts: 'overlay' }, 'insert/insertChain.ts': { insertChain: 'write' }, 'insert/splitThrough.ts': { splitThrough: 'write' }, 'tx/writers.ts': { removeEdges: 'write', retypeEdges: 'write', setOwner: 'write', clearFiner: 'write' }, 'tx/tx.ts': { tx: 'tx' } };
+const wrap = (t, names, f) => { for (const [n, cat] of Object.entries(names)) { const re = new RegExp(`export function ${n}(?=[(<])`); if (!re.test(t)) throw new Error(`wrap: ${f} lacks ${n}`); t = t.replace(re, () => `export function ${n}(...a: any[]): any { return (globalThis as any).__sp === undefined ? (${n}__0 as any)(...a) : (globalThis as any).__sp('${cat}', ${n}__0, a); }\nfunction ${n}__0`); } return t; };
 const plug = { name: 'ey', setup(b) {
   b.onLoad({ filter: /\.(m?ts|m?js)$/ }, async (args) => {
     if (args.path.includes('/node_modules/')) return undefined;
@@ -16,6 +20,13 @@ const plug = { name: 'ey', setup(b) {
     if (f.endsWith('fusion/runs.ts')) t = must(t, 'const r = runS8(s8in, ctx as never);', 'const r = ((globalThis as any).__eyS8 ?? runS8)(s8in, ctx as never) as ReturnType<typeof runS8>;', f);
     // the oracle's kerb: the ladder reads through a hook, today's kernel kerb where none is set
     if (f.endsWith('infill/bentCutFabric.ts')) { t = t.replaceAll('= kerb(', '= ((globalThis as any).__eyKerb ?? kerb)('); }
+    // S3 / S5's two prototypes (s5.ts), each behind a hook that is empty unless a run asks for it
+    if (f.endsWith('kernel/src/arr/buffer.ts')) t = must(t, 'export function unionParts(parts: readonly Ring[]): KernelResult<Ring[]> {', 'export function unionParts(parts: readonly Ring[]): KernelResult<Ring[]> {\n  if ((globalThis as any).__eyUnion !== undefined && (globalThis as any).__eyIn !== true) return ok((globalThis as any).__eyUnion(parts, () => { (globalThis as any).__eyIn = true; try { return unionParts(parts); } finally { (globalThis as any).__eyIn = false; } }), []);', f);
+    if (f.endsWith('growth/capacity.ts')) { t = must(t, 'const at = (x: number, y: number): FaceId | null => {', 'const __loc = (globalThis as any).__eyLocate?.(p); const at = (x: number, y: number): FaceId | null => {\n    if (__loc !== undefined) return __loc(x, y, () => { const l = pointLocate(p, key, 1, { x, y } as LatticePoint); return l.on === "face" && l.level === 1 ? l.face : null; });', f); }
+    if (SPLIT) {
+      for (const [k, v] of Object.entries(WRAP)) if (f.endsWith(`kernel/src/${k}`)) t = wrap(t, v, f);
+      if (f.endsWith('pipeline/base.ts')) { t = must(t, 'cursor.sub = sub;', "cursor.sub = sub; (globalThis as any).__mark?.(sub);", f); t = must(t, "const enceintes = [input.commit.enceinte, ...state", "(globalThis as any).__mark?.('S5 end');\n      const enceintes = [input.commit.enceinte, ...state", f); t = must(t, "{ stage: 'S4', sub: 'S4', k: 0 }, opts.onBatch);", "{ stage: 'S4', sub: 'S4', k: 0 }, opts.onBatch); (globalThis as any).__mark?.('S4');", f); t = must(t, 'const s4: S4Output = r.value;', "(globalThis as any).__mark?.('S4 end'); const s4: S4Output = r.value;", f); t = must(t, "const cursor: Cursor = { stage: 'S3', sub: 'S3', k: 0 };", "const cursor: Cursor = { stage: 'S3', sub: 'S3', k: 0 }; (globalThis as any).__mark?.('S3');", f); t = must(t, 'const c = commit.value;', "const c = commit.value; (globalThis as any).__mark?.('S3 end');", f); }
+    }
     return t === t0 ? undefined : { contents: t, loader: f.endsWith('js') ? 'js' : 'ts' };
   });
 } };
