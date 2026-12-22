@@ -1,0 +1,70 @@
+diff -ru ../spec-wt/plat/packages/kernel/src/tx/chains.ts plat/packages/kernel/src/tx/chains.ts
+--- ../spec-wt/plat/packages/kernel/src/tx/chains.ts	2026-12-22 19:19:52.341561726 +0000
++++ plat/packages/kernel/src/tx/chains.ts	2026-12-22 19:35:55.450538776 +0000
+@@ -40,7 +40,7 @@
+  * from the run's first route vertex (cumulative √ of integer squared lengths), a ring's length closing back to its start.
+  * A ring starts at its first route vertex in run order, so the start never depends on a slot. `routeLines` reads it.
+  */
+-export function linesOfRuns(p: Plat, runs: readonly HalfEdgeId[][], level: Level): RouteLine[] {
++export function linesOfRuns(p: Plat, runs: readonly HalfEdgeId[][], level: Level, ends: readonly VertexId[] = []): RouteLine[] {
+   const O = p.halfEdges.origin;
+   const X = p.vertices.x;
+   const Y = p.vertices.y;
+@@ -49,7 +49,7 @@
+     const all: VertexId[] = [O[run[0]], ...run.map((h) => O[h ^ 1])];
+     const closed = all[0] === all[all.length - 1];
+     const seq = closed ? all.slice(0, -1) : all;
+-    const vs = seq.filter((v) => L[v] <= level);
++    const vs = seq.filter((v) => L[v] <= level || ends.includes(v));
+     check(vs.length >= (closed ? 1 : 2), 'a run has route vertices at its own level');
+     const pos: number[] = [0];
+     for (let i = 1; i < vs.length; i++) {
+diff -ru ../spec-wt/plat/packages/kernel/src/tx/profile.ts plat/packages/kernel/src/tx/profile.ts
+--- ../spec-wt/plat/packages/kernel/src/tx/profile.ts	2026-12-22 19:19:52.342190073 +0000
++++ plat/packages/kernel/src/tx/profile.ts	2026-12-22 19:35:55.451036114 +0000
+@@ -151,10 +151,10 @@
+  * counter-clockwise; C-0146 (5)): `linesOfRuns` at the chain's level — each run's vertices of level ≤ it with their arc
+  * lengths from the run's first route vertex. [] for a chain that resolves to no edge.
+  */
+-export function routeLines(p: Plat, chain: ChainRef, key: PlatKey): RouteLine[] {
++export function routeLines(p: Plat, chain: ChainRef, key: PlatKey, ends: readonly VertexId[] = []): RouteLine[] {
+   const r = resolve(p, chain, key);
+   if (r.view !== 'edges' || r.runs.length === 0) return [];
+-  return linesOfRuns(p, r.runs, chainLevel(p, chain));
++  return linesOfRuns(p, r.runs, chainLevel(p, chain), ends);
+ }
+ 
+ /** The vertex carrying (knotRole, entity, ordinal), or −1. */
+diff -ru ../spec-wt/plat/packages/kernel/src/tx/writers.ts plat/packages/kernel/src/tx/writers.ts
+--- ../spec-wt/plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:19:52.342190073 +0000
++++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:35:55.452402945 +0000
+@@ -311,8 +311,9 @@
+     check(profiles.some((x) => roleId(x.knotRole) === kr), `removeEdges on a profiled chain needs its ${roleInfo(kr).name} profile (C-0185 (9))`);
+   }
+   const restPairs = oldPairs.filter((e) => !stretchPairs.has(e));
+-  const oldLines = routeLines(p, ref.chain, t.key);
+-  const newLines = linesOfRuns(p, runsOfPairs(p, restPairs), n);
++  const ends = [span.from, span.to];
++  const oldLines = routeLines(p, ref.chain, t.key, ends);
++  const newLines = linesOfRuns(p, runsOfPairs(p, restPairs), n, ends);
+   const keptVs = verticesOf(p, restPairs);
+   const add: AddRow[] = [];
+   const result: { knotRole: RoleName; value?: ProfileOut }[] = [];
+@@ -460,12 +461,13 @@
+     for (const kr of [...knotRolesOn(p, verticesOf(p, fromPairs), hFrom), ...knotRolesOn(p, toVs, hTo)]) {
+       check(given.includes(kr), `rekey across a profiled chain needs its ${roleInfo(kr).name} profiles (§3.4)`);
+     }
+-    const fromLines = routeLines(p, chain, t.key);
++    const ends = span === null ? [] : [span.from, span.to];
++    const fromLines = routeLines(p, chain, t.key, ends);
+     const toLines = toPairs.length === 0 ? [] : routeLines(p, { role: chain.role, entity: rekey.to }, t.key);
+-    const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n);
++    const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n, ends);
+     const newToRuns = runsOfPairs(p, [...toPairs, ...pairs]);
+-    const newToLines = linesOfRuns(p, newToRuns, n);
+-    const movedLines = linesOfRuns(p, runsOfPairs(p, pairs), n);
++    const newToLines = linesOfRuns(p, newToRuns, n, ends);
++    const movedLines = linesOfRuns(p, runsOfPairs(p, pairs), n, ends);
+     // At a join vertex the side whose edge enters it along the new `to` chain comes first in chain order.
+     const enteredByMoved = (v: VertexId): boolean => {
+       for (const run of newToRuns) {

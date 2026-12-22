@@ -1,0 +1,2 @@
+{"fixture":"flat","config":"integrated","seed":1,"plat":"ground/0","writes":0,"rows":0,"vertices":16914,"holds":true,"problems":[],"ms":214039} {"remove finer=false profiled=false":3}
+{"fixture":"relief-60","config":"default","seed":2,"plat":"ground/0","writes":0,"rows":0,"vertices":7995,"holds":true,"problems":[],"ms":162909} {"remove finer=false profiled=false":3}
