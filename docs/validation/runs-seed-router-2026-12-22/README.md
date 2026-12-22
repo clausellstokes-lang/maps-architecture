@@ -46,3 +46,21 @@ the exact kerb; they are fixtures for both. The last row is the reading J833 res
   33 of 172, relief-3000 7 of 172): `river-spine-cases.json`. The committed summary counts the same class on seeds 1 to 200 before M0-a-11 S6 and S7
   (62 of 799), so those rounds did not reach it. A town has one river, so a count over all faces hid it (Q197's "one face in 40 107"): Q221.
 - The districts' count is Q217's (M0-e-04 S7 brings it to N_d); the district faces' causes are `contract.notSimple` (214) and `sharpCorner` (26), Q180 (c).
+
+## fusion-001: the fusion towns at CITY, seeds 1 to 60, both towns of each seed (16:26 – 18:47Z, 3 workers): 120 runs
+
+| | fusion towns | integrated towns |
+|---|---|---|
+| bugs, restarts, refused faces, refused S9 faces, refused kerb reads | 0 | 0 |
+| blocks (median a town) | 62 099 (1 035) | 78 948 (1 315) |
+| S4 + S5 + S8, median | 116.2 s | 126.5 s |
+| blocks further than the bound (73.5 cm) from the kerb S9 lays | 1 (seed 24, 87.3 cm) | 1 (seed 11, 139.1 cm) |
+| drift beyond the bound | 3, seeds 23, 25 (2) | 4, seeds 38 (2), 57 (2) |
+| district faces whose skeleton is downgraded: as a roof, as a spine | 4, 0 of 1 916 | 4, 0 of 2 013 |
+
+**Both fusion runs together (seeds 1 to 120, 240 towns, 281 781 blocks).** No refusal of any kind. 17 blocks stand beyond the bound, listed with their
+causes in `fusion-beyond-the-bound.json`: FOUR where S9 lays the kerb 82 to 139 cm from the working block (fusion 24, 63; integrated 11, 110), the
+class of the exact kerb; THIRTEEN of the DRIFT, the block's outline when its cutting stopped against its outline at the end, on eight places (fusion 23,
+25, 83, 87, 92, 118; integrated 38, 57). The drift is not small when it comes: 0.9 to 35 m, and in five of the eight places both halves of one
+cut carry the same figure, so a later street reached the pair after it was judged. A planner that knows a district's whole net before it judges a
+block (J824) cannot meet that class; they are its fixtures, and round 2B's (M0-a-09 S22, S23) for the four.

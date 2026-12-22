@@ -25,6 +25,8 @@
 | EZ | session_01FE9mEwtvH8Frsb9cUuFypy | `wip/child-k06s2` | M0-k-06 S2 (the content scan's phrase rule by place, Q218 + Q163), then on my word M0-k-07's first build (branch wip/child-k07f0) |
 | FA | session_01FE9mEvmiuoWgioek6iAAw1 | `wip/child-s5s4-plan-first` | THE SECOND SPEED TRIAL: S5 (walls, strips, growth) and S4 (main routes), Q129 and Q130 (docs/validation/s5-s4-speed-2026-12-22/) |
 | FB | session_01FE9mEvoMtCr8jjygqZd5Fr | `wip/child-m1spec` | M1's BUILD SPEC, a draft (docs/build-prep/M1/; launch-FB.md; J834): the hand-downs, the refreshed inventory, the plan, the items, a validator, the check |
+| FC | session_01FE9mEtVH99jsMDzYhYR84w | `wip/child-a11s9` | SPEC M0-a-11 S9: the medial line of a long narrow water face (Q221, Q197 (a), (d)); docs/validation/spec-a11-s9-2026-12-22/BRIEF.md |
+| FD | PENDING | `wip/child-d07s2` | M0-d-07 S2: the determinism lint, six lines (rows L14, L15; docs/validation/older-rows-2026-12-22/) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
@@ -34,10 +36,8 @@
 | swb | session_01FE9mEwzTuRWLe2HrjbC6tj | property sweep, 1 000 runs, 8 seeds | running |
 | swf | session_01FE9mEuZKzkkSEgMuoFsTSN | property sweep, full strength, 2 seeds | archived 16:30Z: unarchive and message when a place is free |
 | site-201 | session_01FE9mEvq2Lmx1ZdduodmrKy | site bench, CITY, seeds 201-250 | running |
-| site-251 | session_01FE9mEszWWRhu9GjbXmmWJs | site bench, CITY, seeds 251-300 | running |
 | site-301 | session_01FE9mEtZ8KX2C3sah7Euccv | site bench, CITY, seeds 301-350 | archived 16:30Z: unarchive and message when a place is free |
 | site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 | archived 16:30Z: unarchive and message when a place is free |
-| fusion-001 | session_01FE9mEvMsxFqjqCR3KXY1ha | fusion bench, CITY, seeds 1-60 | running |
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
 | edge-18 | session_01FE9mEwdvPKNN69atsiYAK7 | edge suite, fixtures 18-35, 1 000 seeds each | running (unarchived 17:22Z) |

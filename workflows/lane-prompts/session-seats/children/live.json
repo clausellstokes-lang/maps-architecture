@@ -262,12 +262,23 @@
   },
   {
    "letter": "FC",
-   "session": "PENDING",
+   "session": "session_01FE9mEtVH99jsMDzYhYR84w",
    "branch": "wip/child-a11s9",
-   "created": "2026-12-22T19:05:00Z",
+   "created": "2026-12-22T18:47:48Z",
    "round": "SPEC M0-a-11 S9: the medial line of a long narrow water face (Q221, Q197 (a), (d)); docs/validation/spec-a11-s9-2026-12-22/BRIEF.md",
    "lanes": [],
    "silent_minutes": 240
+  },
+  {
+   "letter": "FD",
+   "session": "PENDING",
+   "branch": "wip/child-d07s2",
+   "created": "2026-12-22T18:55:00Z",
+   "round": "M0-d-07 S2: the determinism lint, six lines (rows L14, L15; docs/validation/older-rows-2026-12-22/)",
+   "lanes": [
+    "build/M0-d-07-fix-s2",
+    "check/M0-d-07-close-s2"
+   ]
   }
  ],
  "runs": [
@@ -317,7 +328,7 @@
    "name": "fusion-001",
    "session": "session_01FE9mEvMsxFqjqCR3KXY1ha",
    "what": "fusion bench, CITY, seeds 1-60",
-   "state": "running"
+   "state": "done 18:47Z: 120 towns, 0 bugs, 0 refusals; 9 blocks beyond the bound (fixtures); archived"
   },
   {
    "name": "fusion-061",
