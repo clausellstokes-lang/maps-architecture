@@ -1,0 +1,21 @@
+install rc=0
+run: site 351..400 step 3 workers 3 size city tree 00a132cf start 2026-12-22T16:24:22Z
+chunk 351 FAILED (no report; /home/user/maps-scratch/run-site-351.out/351/log)
+chunk 354 FAILED (no report; /home/user/maps-scratch/run-site-351.out/354/log)
+chunk 357 FAILED (no report; /home/user/maps-scratch/run-site-351.out/357/log)
+chunk 360 FAILED (no report; /home/user/maps-scratch/run-site-351.out/360/log)
+chunk 363 FAILED (no report; /home/user/maps-scratch/run-site-351.out/363/log)
+chunk 366 FAILED (no report; /home/user/maps-scratch/run-site-351.out/366/log)
+chunk 369 FAILED (no report; /home/user/maps-scratch/run-site-351.out/369/log)
+chunk 372 FAILED (no report; /home/user/maps-scratch/run-site-351.out/372/log)
+chunk 375 FAILED (no report; /home/user/maps-scratch/run-site-351.out/375/log)
+chunk 378 FAILED (no report; /home/user/maps-scratch/run-site-351.out/378/log)
+chunk 381 FAILED (no report; /home/user/maps-scratch/run-site-351.out/381/log)
+chunk 384 FAILED (no report; /home/user/maps-scratch/run-site-351.out/384/log)
+chunk 387 FAILED (no report; /home/user/maps-scratch/run-site-351.out/387/log)
+chunk 390 FAILED (no report; /home/user/maps-scratch/run-site-351.out/390/log)
+chunk 393 FAILED (no report; /home/user/maps-scratch/run-site-351.out/393/log)
+chunk 396 FAILED (no report; /home/user/maps-scratch/run-site-351.out/396/log)
+chunk 399 FAILED (no report; /home/user/maps-scratch/run-site-351.out/399/log)
+site: 0 chunks, 0 runs, 0 with a refused stage or a bug entry
+end 2026-12-22T16:24:22Z
