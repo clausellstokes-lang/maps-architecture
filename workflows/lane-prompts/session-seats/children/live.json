@@ -39,7 +39,8 @@
    "lanes": [
     "build/M0-e-02-fix-s5",
     "check/M0-e-02-close-s5"
-   ]
+   ],
+   "state": "landed J850 (the 105th landing, 2706a59e: Q210 closed), archived"
   },
   {
    "letter": "EJ",
@@ -86,7 +87,8 @@
    "lanes": [
     "build/M0-f-03b-fix-s2",
     "check/M0-f-03b-close-s2"
-   ]
+   ],
+   "state": "landed J850 (the 106th landing, 8c4d5e66; M0-c-05 S6 and S7 before it), archived"
   },
   {
    "letter": "EN",
@@ -139,7 +141,7 @@
    "session": "session_01FE9mEwGUHh7P3B2vyjcz89",
    "branch": "wip/child-a08s6",
    "created": "2026-12-22T16:17:59Z",
-   "round": "M0-a-08 S6: the exact one-pass engine as the second try (re-cut J848); then S7, the switch, caller by caller with a proof that no wall moves, a draft for the one change",
+   "round": "M0-a-08 S7, the switch: region operations through the exact engine, caller by caller, only where back streets are laid (S6 is bound: child FK); a draft for the one change",
    "lanes": [
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
@@ -250,7 +252,8 @@
    "created": "2026-12-22T18:15:14Z",
    "round": "S5 and S4: the exact strips' entries for the one change (the exact repair is OUT, J849), Q244's evidence for FF, one steadier smoothing (Q246), the evidence for the owner's question on walls, batch-5.md, the profile of Q240",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done: the speed study is taken over whole (docs/validation/s5-s4-speed-2026-12-22/ @ 3149582e): M0-c-02 S9, M0-a-05 S22, batch-5.md, the evidence for the question on walls; archived"
   },
   {
    "letter": "FB",
@@ -269,7 +272,8 @@
    "created": "2026-12-22T18:47:48Z",
    "round": "SPEC M0-a-11 S9: the medial line of a long narrow water face (Q221, Q197 (a), (d)); docs/validation/spec-a11-s9-2026-12-22/BRIEF.md",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done: the draft is bound as M0-a-11 S9 (0222a6f4, child FI); its folder is taken over whole (docs/validation/spec-a11-s9-2026-12-22/), archived"
   },
   {
    "letter": "FD",
@@ -299,7 +303,8 @@
    "created": "2026-12-22T19:29:07Z",
    "round": "SPEC M0-c-01 S7 → M0-c-02 S8: four lawful walls refused today, Q239, Q244 (one corridor a road), four test gaps, the strength switch",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done: M0-c-01 S7 and M0-c-02 S8 drafted and refuted (docs/validation/spec-c02-s8-2026-12-22/, taken over J850), to be bound as one merged round when M0-c-02 S7 and the two speed batches on M0-c-01 have landed; archived"
   },
   {
    "letter": "FG",
@@ -321,6 +326,38 @@
    "lanes": [
     "build/M0-a-06-fix-s11",
     "check/M0-a-06-close-s11"
+   ]
+  },
+  {
+   "letter": "FI",
+   "session": "session_01FE9mEscwEqVegcjee6tx8G",
+   "branch": "wip/child-a11s9b",
+   "created": "2026-12-22T22:17:43Z",
+   "round": "M0-a-11 S9 (the medial line of every river-shaped water face: a fourth, last reading and the step on the validator's grid; three lines; bound J850 @ 0222a6f4, this seat's own branch; fable check)",
+   "lanes": [
+    "build/M0-a-11-fix-s9",
+    "check/M0-a-11-close-s9"
+   ]
+  },
+  {
+   "letter": "FJ",
+   "session": "session_01FE9mEvyseRCYyDdea91P32",
+   "branch": "wip/child-s1-speed-1",
+   "created": "2026-12-22T22:22:05Z",
+   "round": "BATCH session/s1-speed-1: towns by the water read by rows, the same map (Q240; docs/validation/s1-s3-speed-2026-12-22/batch-6.md; base 51d88e14; M0-x-04, M0-c-01, M0-e-03; fable check)",
+   "lanes": [
+    "session/s1-speed-1"
+   ]
+  },
+  {
+   "letter": "FK",
+   "session": "session_01FE9mEuHvo9a1FbvJre1XiJ",
+   "branch": "wip/child-a08s6b",
+   "created": "2026-12-22T22:27:32Z",
+   "round": "M0-a-08 S6 (the exact pass where the overlay refuses; the engine named at the call; five lines; bound J850 @ e732fc78, this seat's own branch; lent: rungs.ts's six calls, vertexcontact.test.ts, `outputProblems`; fable check)",
+   "lanes": [
+    "build/M0-a-08-fix-s6",
+    "check/M0-a-08-close-s6"
    ]
   }
  ],
@@ -444,6 +481,24 @@
    "session": "session_01FE9mEvd32YmBQXtbykiaoJ",
    "what": "gate role2-p2of2 of 38818d11",
    "state": "running since 21:57Z 2026-12-22"
+  },
+  {
+   "name": "k07",
+   "session": "archived",
+   "what": "gate k07 of da175cc6 (M0-k-07 F0, the content scan), run in this container",
+   "state": "done: read 22:06Z, only declared reds and stubs.test.ts, repaired at 0b2666e3"
+  },
+  {
+   "name": "G10",
+   "session": "session_01FE9mEwiEak6f6hEk2AAa1o",
+   "what": "gate rivers-p1of2 of e732fc78 (landings 105 and 106, session/stub-rows-1)",
+   "state": "running since 22:27Z 2026-12-22"
+  },
+  {
+   "name": "G11",
+   "session": "session_01FE9mEwbgSAuWqGCMJz7Dk3",
+   "what": "gate rivers-p2of2 of e732fc78",
+   "state": "running since 22:27Z 2026-12-22"
   }
  ]
 }

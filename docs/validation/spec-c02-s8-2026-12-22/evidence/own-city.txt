@@ -1,0 +1,11 @@
+relief-3000:1 city default today S1:ok S3:ok  chords m 12,9,8,15,22,23,15,91,19,18,60,15 longest setback side m 91 digest 26897:1413358401
+relief-3000:1 city default one corridor S1:ok S3:ok  chords m none longest setback side m 70 digest 22520:-452708751
+relief-3000:5 city default today S1:ok S3:ok  chords m 9,40,327,31,15,377,33,19,164,24 longest setback side m 377 digest 30392:1287154197
+relief-3000:5 city default one corridor S1:ok S3:ok  chords m none longest setback side m 66 digest 23418:999967707
+relief-3000:13 city default today S1:ok S3:ok  chords m 14,8,12,22,27,64,25,15 longest setback side m 64 digest 34631:176330398
+relief-3000:13 city default one corridor S1:ok S3:ok  chords m none longest setback side m 57 digest 26042:738768767
+relief-3000:26 city default today S1:ok S3:ok  chords m 21,9,33,17,20,19,15,23,19 longest setback side m 55 digest 33934:-1753227980
+relief-3000:26 city default one corridor S1:ok S3:ok  chords m none longest setback side m 55 digest 25057:-1552993103
+relief-3000:33 city default today S1:ok S3:ok  chords m 25,8,17,11,9,253,18,36,30,15,15,17,52,41 longest setback side m 253 digest 28967:836852945
+relief-3000:33 city default one corridor S1:ok S3:ok  chords m none longest setback side m 58 digest 23155:801263256
+relief-3000:201 city default today S1:ok S3:ok  chords m 15,14,15,31,24,31,28,168,30,50,32,72,17,32,191,26 longest setback side m 191 digest 32817:-752765935

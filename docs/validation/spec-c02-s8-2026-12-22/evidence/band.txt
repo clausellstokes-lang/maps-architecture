@@ -1,0 +1,3 @@
+{"best":3988.8409091405556,"l":1740.53124074232,"dep":3990.0955581707512}
+{"off":15,"b":"band: the inserted trace departs from its boundary by more than 4000 cm from 4156,25671 (§4.2 S3 (9); C-0232) [band: moved by the insertion]","c":"ok","d26":"ok"}
+{"off":20,"b":"band: the inserted trace departs from its boundary by more than 4000 cm from 4155,25666 (§4.2 S3 (9); C-0232) [band: moved by the insertion]","c":"ok","d26":"ok"}

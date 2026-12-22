@@ -1,0 +1,22 @@
+import { readFileSync } from 'node:fs';
+import { deserialize } from 'node:v8';
+import { zstdDecompressSync } from 'node:zlib';
+import { attachIndex, createKernel, decodeArena } from '@plat/kernel';
+import * as A from '../packages/layout/src/enceinte/water.js';
+import { touchPairs, ccw, openRing, lat, distToRing, dist, segD2 } from '../packages/layout/src/enceinte/plane.js';
+import { placePins } from '../packages/layout/src/enceinte/rungs.js';
+import { wetSides } from '../packages/layout/src/enceinte/wet.js';
+import * as B from '../../../fix/plat/packages/layout/src/enceinte/water.js';
+for (const f of process.argv.slice(2)) {
+  const o: any = deserialize(zstdDecompressSync(readFileSync(f)));
+  const p: any = decodeArena(o.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(c.bytes) })), o.key); attachIndex(p.value, { gridCellCm: 5000 });
+  const k = createKernel(new Map([[o.key, p.value]]) as any, { spineWidths: () => null, env: { rankOf: (s: any) => Number(s) } } as any);
+  const key = (q: any) => `${q.x},${q.y}`;
+  const [boundary, sites, , , water] = o.a; const ring0 = ccw(openRing(boundary.map((q: any) => lat(q))));
+  const pins = sites.map((g: any) => lat(g.at)); const g = placePins(ring0 as any, pins)!; const gk = new Set<string>(pins.map(key)); const w = A.waterRings(water, k, o.key);
+  const a = A.crossWater(g, gk, w, A.arenaVertices(k, o.key), { ring: ring0, bandCm: 4000 }); const b = B.crossWater(g as any, gk, w as any, B.arenaVertices(k, o.key), { ring: ring0, bandCm: 4000 });
+  const W = wetSides(w.map((q) => q.ring), w.length, a.crossings.map((c) => c.course)); const n = a.ring.length;
+  const gs = pins.map((q: any) => Math.min(Infinity, ...w.flatMap((x) => [x.ring, ...(x.holes ?? [])].map((r) => distToRing(q, r)))));
+  const near = pins.filter((q: any) => a.ring.some((v) => key(v) !== key(q) && dist(v, q) < 52)).length;
+  console.log(JSON.stringify({ f: f.split('/').pop()!.replace('.bin', ''), same: a.ring.map(key).join(';') === b.ring.map(key).join(';') && JSON.stringify(a.crossings) === JSON.stringify(b.crossings), wet: a.ring.filter((q, i) => W.over(q, a.ring[(i + 1) % n])).length, wetB: (() => { const X = wetSides(w.map((q) => q.ring), w.length, b.crossings.map((c) => c.course)); return b.ring.filter((q, i) => X.over(q, b.ring[(i + 1) % b.ring.length])).length; })(), dup: n - new Set(a.ring.map(key)).size, dupB: b.ring.length - new Set(b.ring.map(key)).size, cross: a.crossings.length, routed: a.crossings.filter((c) => c.routed).length, touch: touchPairs(a.ring).length, touchB: touchPairs(b.ring as any).length, gshore: Math.round(Math.min(Infinity, ...gs) * 10) / 10, gnear: near }));
+}

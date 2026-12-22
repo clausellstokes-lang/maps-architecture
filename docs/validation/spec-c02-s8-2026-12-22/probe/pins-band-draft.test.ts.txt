@@ -1,0 +1,31 @@
+import { appendFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { STAGES, type KernelTx, type StageId } from '@plat/kernel';
+import type { GateSite } from '@plat/model';
+import { commitOuterRing, siteContext, traceBase, type CostField } from '../../src/index.js';
+import { densify, GROUND, kernelFor, maxDeparture, P, smallSite } from './support.js';
+const S4 = { key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId, workLimit: 1_000_000 } as KernelTx;
+const R = 30000;
+const circle = Array.from({ length: 188 }, (_, i) => P(Math.round(R * Math.cos((2 * Math.PI * i) / 188)), Math.round(R * Math.sin((2 * Math.PI * i) / 188))));
+const inward: CostField = (q) => Math.hypot(q.x, q.y) / 100;
+const gates: GateSite[] = [{ ordinal: 0, at: circle[0], bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }];
+const lay = (line: ReturnType<typeof P>[] | null, slack?: number) => {
+  const site = smallSite(2); const { k, plat } = kernelFor(site); commitOuterRing(site, k);
+  if (line !== null) expect(k.tx(S4, (o) => k.geom.insertChain(o, line, [{ role: 'way', entity: 'way:x' }], 'mandatory', {})).ok).toBe(true);
+  return traceBase(circle, gates, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { costField: inward, ...(slack === undefined ? {} : { bandSlackCm: slack }) } as never);
+};
+it('band', () => {
+  const log = (x: unknown) => appendFileSync('/home/user/maps-scratch/band.txt', JSON.stringify(x) + '\n');
+  const a = lay(null); if (!a.ok) { log(a.detail); throw new Error(a.detail); }
+  const L = a.value.traced.line; const n = L.length;
+  let best = -1; let at = 0;
+  for (let i = 0; i < n; i++) { const p = L[i], q = L[(i + 1) % n]; const d = R - Math.hypot((p.x + q.x) / 2, (p.y + q.y) / 2); if (d > best && Math.hypot(q.x - p.x, q.y - p.y) > 1500) { best = d; at = i; } }
+  const p = L[at], q = L[(at + 1) % n]; const l = Math.hypot(q.x - p.x, q.y - p.y); const nx = -(q.y - p.y) / l, ny = (q.x - p.x) / l;
+  log({ best, l, dep: maxDeparture(L, circle) });
+  for (const off of [15, 20, 24]) {
+    const pt = (t: number) => P(Math.round(p.x + t * (q.x - p.x) + off * nx), Math.round(p.y + t * (q.y - p.y) + off * ny));
+    const line = [pt(0.1), pt(0.9)];
+    const b = lay(line); const c = lay(line, 74); const d = lay(line, 26);
+    log({ off, b: b.ok ? 'ok' : b.detail, c: c.ok ? 'ok' : c.detail, d26: d.ok ? 'ok' : d.detail });
+  }
+}, 100_000);

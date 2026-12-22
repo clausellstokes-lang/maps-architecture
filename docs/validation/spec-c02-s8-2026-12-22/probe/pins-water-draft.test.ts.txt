@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import type { LatticePoint } from '@plat/kernel';
+import { crossWater, wetSides, selfTouches } from '../../src/index.js';
+import { mergedNear } from '../../src/enceinte/trace.js';
+import { P } from './support.js';
+const k = (q: { x: number; y: number }): string => `${String(q.x)},${String(q.y)}`;
+/** The ring turned over: y mirrored at mid-river, order reversed (still counter-clockwise): entry and exit change places. */
+const turn = (l: LatticePoint[]): LatticePoint[] => l.map((q) => P(q.x, 10000 - q.y)).reverse();
+const made = (ring: LatticePoint[], river: LatticePoint[], band = 4000) => {
+  const r = crossWater(ring, new Set(), [{ body: 'river:1', ring: river }], undefined, { ring, bandCm: band });
+  return { ...r, over: wetSides([river], 1, r.crossings.map((c) => c.course)).firstOver(r.ring) };
+};
+// A spit of the entry's own bank, its tip 7 cm off the chord and nearer the exit.
+const SPIT = [P(-20000, 0), P(-200, 0), P(4000, 0), P(6500, 6490), P(7500, 0), P(40000, 0), P(40000, 10000), P(10200, 10000), P(-20000, 10000)];
+const LINE = [P(-10000, -10000), P(20000, 20000), P(-30000, 20000), P(-30000, -10000)];
+// A graze along the bank, a step ashore, then a crossing whose only clear chord starts back on the grazed bank.
+const BACK = [P(-40000, 0), P(-4000, 0), P(-2000, 0), P(600, 0), P(1100, 0), P(1200, 0), P(2500, 0), P(4000, 5000), P(4500, 0), P(40000, 0), P(40000, 10000), P(-40000, 10000)];
+const GRAZE = [P(-6000, -3000), P(-5000, 50), P(1100, 50), P(1150, -50), P(1300, -300), P(2000, 0), P(2000, 6000), P(7000, 10000), P(7000, 14000), P(-50000, 14000), P(-50000, -3000)];
+describe('S8 drafts', () => {
+  for (const [name, f] of [['as drawn', (l: LatticePoint[]) => l], ['turned over', turn]] as const) {
+    it(`P1 ${name}: a chord past the tip of a spit nearer the far bank crosses from the near bank to the far one, no side over the water`, () => {
+      const r = made(f(LINE), f(SPIT));
+      expect(r.over).toBe(-1);
+      expect(r.crossings).toHaveLength(1);
+      expect(r.crossings[0].clear).toBe(true);
+      expect([r.crossings[0].entry.y, r.crossings[0].exit.y].sort((a, b) => a - b)).toEqual([0, 10000]);
+      expect(r.ring).toHaveLength(6);
+      expect([...r.keep].sort()).toEqual([k(r.crossings[0].entry), k(r.crossings[0].exit)].sort());
+    });
+    it(`P1b ${name}: no route in a 1 m band: the crossing is not clear`, () => {
+      const r = made(f(LINE), f(SPIT), 100);
+      expect(r.crossings).toHaveLength(1);
+      expect(r.crossings[0].clear).toBe(false);
+    });
+    it(`P2 ${name}: a walk back along the bank the trace already follows is cut back`, () => {
+      const r = made(f(GRAZE), f(BACK));
+      expect(new Set(r.ring.map(k)).size).toBe(r.ring.length);
+      expect(selfTouches(r.ring)).toBe(false);
+      expect(r.over).toBe(-1);
+      const ys = f([P(600, 0)])[0];
+      expect(r.ring.map(k)).toContain(k(ys));
+      for (const q of r.keep) expect(r.ring.map(k)).toContain(q);
+    });
+  }
+});

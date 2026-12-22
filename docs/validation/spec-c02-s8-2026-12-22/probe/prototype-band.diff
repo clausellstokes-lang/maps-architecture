@@ -1,0 +1,144 @@
+diff -ru /home/user/maps-scratch/fix/plat/packages/layout/src/enceinte/commit.ts /home/user/maps-scratch/fix2/plat/packages/layout/src/enceinte/commit.ts
+--- /home/user/maps-scratch/fix/plat/packages/layout/src/enceinte/commit.ts	2026-12-22 19:29:41.421033607 +0000
++++ /home/user/maps-scratch/fix2/plat/packages/layout/src/enceinte/commit.ts	2026-12-22 21:01:44.059665437 +0000
+@@ -17,7 +17,7 @@
+ import type { S3Slice, Site } from '../siting/types.js';
+ import { lat, unitOf } from './plane.js';
+ import { layStrips, toFrame } from './strips.js';
+-import { baseEnceinte } from './trace.js';
++import { BAND_SLACK_CM, bandMoved, baseEnceinte } from './trace.js';
+ import type { CostField, EnceinteContext, StripsLaid, StripStop, Traced, WaterGate, XY } from './types.js';
+ import { GROUND, generated, waterRings } from './water.js';
+ 
+@@ -167,7 +167,7 @@
+ ): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid }> {
+   const site = slice.site;
+   const ctx = siteContext(site);
+-  const traced = baseEnceinte.trace(
++  const lay = (slack: Record<string, number>) => baseEnceinte.trace(
+     slice.levelSet.outline,
+     slice.gateSites,
+     [plaza],
+@@ -176,8 +176,11 @@
+     { waterfront: 'open', placement: 'aroundAll' },
+     ctx,
+     k,
+-    { key: arena, ...(costField === undefined ? {} : { costField }) },
++    { key: arena, ...slack, ...(costField === undefined ? {} : { costField }) },
+   );
++  const first = lay({});
++  const second = bandMoved(first) ? lay({ bandSlackCm: BAND_SLACK_CM }) : first;
++  const traced = second.ok ? second : first;
+   if (!traced.ok) return err(traced.code, traced.detail);
+   const t = traced.value.traced;
+   // The stops: each main gate's way along its route's lattice edge at the gate, each water gate's water.
+diff -ru /home/user/maps-scratch/fix/plat/packages/layout/src/enceinte/trace.ts /home/user/maps-scratch/fix2/plat/packages/layout/src/enceinte/trace.ts
+--- /home/user/maps-scratch/fix/plat/packages/layout/src/enceinte/trace.ts	2026-12-22 20:10:12.075069581 +0000
++++ /home/user/maps-scratch/fix2/plat/packages/layout/src/enceinte/trace.ts	2026-12-22 21:01:44.059542383 +0000
+@@ -45,6 +45,11 @@
+  * The stable tag of the refusal of a water gate whose committed wall_gate run is not its one chord (`looseGate`; C-0300
+  * (3)): the refusal's detail ends with it in brackets, so a reader matches the tag, never the coordinates (N-19).
+  */
++export const BAND_MOVED_TAG = 'band: moved by the insertion';
++/** The insertion's fidelity bound, 2·√2·attractCm (73.54 cm), in whole centimetres up. */
++export const BAND_SLACK_CM = 74;
++export const bandMoved = (r: { ok: boolean; detail?: string }): boolean => !r.ok && r.detail?.endsWith(`[${BAND_MOVED_TAG}]`) === true;
++
+ export const LOOSE_GATE_TAG = 'water: loose-gate';
+ 
+ /** walls.json's trace row and era row as the strategy reads them (cm, count, cdeg). */
+@@ -140,7 +145,8 @@
+   const stage = opts.stage ?? 1;
+   const encId: Id = opts.enceinteId ?? `enceinte:${String(stage)}`;
+   const cells = wallCells(ctx);
+-  const band = cells.bandCm;
++  const proof = cells.bandCm;
++  const band = proof - (opts.bandSlackCm ?? 0);
+   const epoch = ctx.epoch;
+ 
+   // (1) Barrier closure: every arc open at M0 (the barrier table's rows are V11's).
+@@ -285,10 +291,10 @@
+   }
+   // §4.2 S3 (9)'s band, proved on every side of the line before it is committed (C-0232 (2)): a trace that leaves it is
+   // refused, never committed (the smoothing and the simplify hold it; this is the last word).
+-  const limit = bandLimit(band);
++  const limit = bandLimit(proof);
+   const over = bandBreaches(line, ring0, limit);
+   if (over.length > 0) {
+-    return { ok: false, code: 'E_INVARIANT', detail: `band: the trace departs from its boundary by more than ${String(band)} cm on ${String(over.length)} side(s), first from ${key(line[over[0]])} (§4.2 S3 (9); C-0232)` };
++    return { ok: false, code: 'E_INVARIANT', detail: `band: the trace departs from its boundary by more than ${String(proof)} cm on ${String(over.length)} side(s), first from ${key(line[over[0]])} (§4.2 S3 (9); C-0232)` };
+   }
+   // The water and the reservations, proved on every side before the commit (N-54 (1)): a side over either that is no
+   // side of a water gate's course refuses the trace, nothing written.
+@@ -348,9 +354,9 @@
+     const run = wallRun.view === 'edges' && wallRun.runs.length === 1 ? wallRun.runs[0].map((h) => ({ x: pl.vertices.x[pl.halfEdges.origin[h]], y: pl.vertices.y[pl.halfEdges.origin[h]] })) : [];
+     const placed = run.length >= 3 ? run : ins.value.placed.map((v) => ({ x: pl.vertices.x[v], y: pl.vertices.y[v] }));
+     const outAt = run.length >= 3
+-      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, band) > band)
+-      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, band));
+-    if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(band)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232)`);
++      ? placed.findIndex((q, i) => sideDeparture(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proof) > proof)
++      : placed.findIndex((q, i) => !sideHolds(q, placed[i + 1 === placed.length ? 0 : i + 1], ring0, proof));
++    if (outAt >= 0) return err('E_INVARIANT', `band: the inserted trace departs from its boundary by more than ${String(proof)} cm from ${key(placed[outAt])} (§4.2 S3 (9); C-0232) [${BAND_MOVED_TAG}]`);
+     for (const w of wgs) {
+       const banks = w.banks as [VertexRef, VertexRef];
+       const r = k.geom.retypeEdges(o, { chain, from: banks[0], to: banks[1] }, [{ role: 'wall_gate', entity: w.id }], []);
+diff -ru /home/user/maps-scratch/fix/plat/packages/layout/src/enceinte/types.ts /home/user/maps-scratch/fix2/plat/packages/layout/src/enceinte/types.ts
+--- /home/user/maps-scratch/fix/plat/packages/layout/src/enceinte/types.ts	2026-12-22 19:29:41.421033607 +0000
++++ /home/user/maps-scratch/fix2/plat/packages/layout/src/enceinte/types.ts	2026-12-22 21:01:44.059119415 +0000
+@@ -55,6 +55,8 @@
+    * C-0226 (2)).
+    */
+   readonly batchStage?: number;
++  /** The trace made in the band less this much, its proof against the whole band (the second try; default 0). */
++  readonly bandSlackCm?: number;
+ }
+ 
+ /** F-WALL's trace rungs as they ran (§5.2; C-0085): each reported with what triggered it and whether it held. */
+diff -ru /home/user/maps-scratch/fix/plat/packages/layout/src/growth/boundary.ts /home/user/maps-scratch/fix2/plat/packages/layout/src/growth/boundary.ts
+--- /home/user/maps-scratch/fix/plat/packages/layout/src/growth/boundary.ts	2026-12-22 19:29:41.422991130 +0000
++++ /home/user/maps-scratch/fix2/plat/packages/layout/src/growth/boundary.ts	2026-12-22 21:01:44.059952417 +0000
+@@ -1,3 +1,4 @@
++import { BAND_SLACK_CM, bandMoved } from '../enceinte/trace.js';
+ // S5a for every growth stage k (M0-c-04; §4.4 S5a *Boundary* and *Trace*, §4.2 S3 (6), (7), (9), §4.1's S5 batch row;
+ // C-0017, C-0032, C-0033, C-0087; readings C-0244):
+ // * the boundary of stage k is a level set of the one field T as it stands when stage k begins: t_k by accumulated cell
+@@ -549,7 +550,7 @@
+     forced: false,
+   }));
+   const spans = standingSpans(kernel, arena, water);
+-  const host = withinTraceBatch(kernel, (o) => {
++  const arm = (): Seam => withinTraceBatch(kernel, (o) => {
+     const again = placeGateVertices(kernel, arena, o, crossings, outline, wet);
+     if (!again.ok) return err(again.code, `S5a: the gate vertices could not be put on their ways: ${again.detail}`);
+     const moved = again.value.placed.findIndex((q, i) => q.x !== placed[i].x || q.y !== placed[i].y);
+@@ -557,7 +558,7 @@
+     return ok(null);
+   }, () => brokenSpan(kernel, arena, spans), 'S5a: the trace');
+   const ctx = siteContext(site);
+-  const traced = baseEnceinte.trace(
++  const lay = (host: Seam, slack: Record<string, number>) => baseEnceinte.trace(
+     boundary,
+     sites,
+     [plaza],
+@@ -572,9 +573,20 @@
+       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
+       core: [previousLine],
+       batchStage: STAGES.S5,
++      ...slack,
+       ...(opts.costField === undefined ? {} : { costField: opts.costField }),
+     },
+   );
++  let host = arm();
++  let traced = lay(host, {});
++  if (bandMoved(traced)) {
++    const h2 = arm();
++    const again = lay(h2, { bandSlackCm: BAND_SLACK_CM });
++    if (again.ok) {
++      host = h2;
++      traced = again;
++    }
++  }
+   if (!traced.ok) return err(traced.code, traced.detail);
+   // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
+   if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
