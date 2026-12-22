@@ -45,6 +45,11 @@ function committed(seed: number, steps: number): Plat {
   return p;
 }
 
+/** Commits the removal of a whole chain. */
+function drop(p: Plat, level: Level, role: string, entity: string): void {
+  commit(p, level, (o) => removeEdges(o, { role, entity }), ANY);
+}
+
 /**
  * An arena through a whole lifecycle, each step a committed batch, on the 4 000 cm frame: an L1 way with a `width_knot` at
  * each of its four points, a second L1 way crossing it, two L1 faces owned, an L2 kerb in each, an L3 and an L4 line in the
@@ -58,9 +63,6 @@ function lived(): Plat {
       knots: knots ? points.map((_, index) => ({ index, role: 'width_knot', entity, ordinal: index })) : [],
     }), ANY);
   };
-  const drop = (level: Level, role: string, entity: string): void => {
-    commit(p, level, (o) => removeEdges(o, { role, entity }), ANY);
-  };
   put(1, 'way', 'way:h', [[0, 2000], [1300, 2000], [2700, 2000], [4000, 2000]], true);
   put(1, 'way', 'way:v', [[2000, 0], [2000, 4000]]);
   commit(p, 1, (o) => setOwner(o, [faceAt(p, 1, 1000, 1000)], 'block:sw'));
@@ -71,7 +73,7 @@ function lived(): Plat {
   put(4, 'yard_part', 'yard:1', [[0, 500], [1000, 500]]);
   commit(p, 1, (o) => retypeEdges(o, { chain: { role: 'way', entity: 'way:v' }, from: pt(2000, 2000), to: pt(2000, 4000) }, [], [], { from: 'way:v', to: 'way:w' }), ANY);
   const image = takeSavepoint(p);
-  drop(2, 'kerb', 'kerb:ne');
+  drop(p, 2, 'kerb', 'kerb:ne');
   restoreSavepoint(image);
   expect(restoreGeneration(p)).toBe(1);
   const l2 = p.slots.face[2].live;

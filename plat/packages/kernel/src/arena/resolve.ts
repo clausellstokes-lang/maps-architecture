@@ -76,9 +76,9 @@ export function isCurrent(p: Plat, stamp: Stamp): boolean {
 }
 
 /**
- * Why two restore generations differ, as the stale-slot message says it. Neither negative: a savepoint was put back on
- * this arena. Either one negative: a copy is concerned, and the numbers do not tell which of the cases named holds — a
- * stamp that names no generation reads 0.
+ * Why two restore generations differ, as the stale-slot message says it. Neither negative: a savepoint was put back.
+ * Either one negative: a copy is concerned, and the numbers do not tell which of the cases named holds — a stamp that
+ * names no generation reads 0.
  */
 function generationCause(stamped: number, now: number): string {
   return stamped < 0 || now < 0

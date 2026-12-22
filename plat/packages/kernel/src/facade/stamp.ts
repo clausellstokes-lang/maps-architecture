@@ -77,7 +77,7 @@ export function stampOf(value: unknown): Stamp | undefined {
 
 /**
  * Why two restore generations differ, as the stale-slot message says it (the arena's own text, `arena/resolve.ts`).
- * Neither negative: a savepoint was put back on this arena. Either one negative: a copy is concerned, and the numbers do
+ * Neither negative: a savepoint was put back. Either one negative: a copy is concerned, and the numbers do
  * not tell which of the cases named holds — a refused batch's value names no generation and reads 0.
  */
 function generationCause(stamped: number, now: number): string {
