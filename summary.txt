@@ -1,0 +1,22 @@
+install rc=0
+run: edge 36..53 step 100 workers 3 size city tree 00a132cf start 2026-12-22T18:13:21Z
+edge: 180 chunks, 18 fixtures, 18000 runs
+  [36] EP-01/S6/zero-area: 1000 seeds; absorbed 4 refused-safe 996; 1707 ms a run
+  [37] EP-01/S6/self-touching: 1000 seeds; absorbed 1000; 996 ms a run
+  [38] EP-01/S6/collinear: 1000 seeds; absorbed 1000; 723 ms a run
+  [39] EP-01/S6/coincident: 1000 seeds; absorbed 1000; 941 ms a run
+  [40] EP-01/S8/zero-length: 1000 seeds; absorbed 566 laddered 434; 63 ms a run
+  [41] EP-01/S8/zero-area: 1000 seeds; absorbed 103 laddered 897; 107 ms a run
+  [42] EP-01/S8/self-touching: 1000 seeds; absorbed 436 laddered 564; 117 ms a run
+  [43] EP-01/S8/collinear: 1000 seeds; absorbed 591 laddered 409; 68 ms a run
+  [44] EP-01/S8/coincident: 1000 seeds; absorbed 567 laddered 433; 55 ms a run
+  [45] EP-04/S5b: 1000 seeds; defined 1000; 638 ms a run
+  [46] EP-04/S5c: 1000 seeds; defined 1000; 733 ms a run
+  [47] EP-05/S5d: 1000 seeds; laddered 1000; 956 ms a run
+  [48] EP-06/S6/single-face: 1000 seeds; defined 1000; 41 ms a run
+  [49] EP-06/S6/degenerate-face: 1000 seeds; defined 1000; 112 ms a run
+  [50] EP-16/stop-test: 1000 seeds; defined 1000; 1 ms a run
+  [51] EP-20/M0: 1000 seeds; laddered 1000; 696 ms a run
+  [52] EP-23/M0: 1000 seeds; laddered 1000; 25 ms a run
+  [53] cell/cliff×frame: 1000 seeds; defined 1000; 58 ms a run
+end 2026-12-22T19:07:52Z
