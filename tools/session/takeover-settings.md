@@ -154,9 +154,12 @@ J781: BOTH HOURLY):
 **READ YOUR MESSAGES YOURSELF (J820).** While you are inside a long turn a child's message only queues: nothing shows it. Call
 `ReadNotifications` after every launch, after every landing step and at least every ten tool calls, and look at
 `list_sessions` with `children: true` for a row whose status_bucket is BLOCKED (two children once waited 36 minutes for a
-yes). THE ACCOUNT HAS A LIMIT of about thirty-two sessions at once: past it `create_session` still returns a session but
-its start is refused (the answer says so); a refused session starts when you send it one message after another has ended.
-Keep a slot for the gate child of the next landing: archive a child once its round is landed and gated.
+yes). THE ACCOUNT HAS A LIMIT of about thirty-two containers at
+once (J821): past it `create_session` still returns a session but its start is refused, and an idle child does not wake
+when you write to it (its log says "Too many tasks at once", org_container_limit) until a place is free and a second
+message comes. Keep six places free: the watch seat's hourly wake, the next gate child, children whose container
+restarts. Compute children give way first (`archive_session`; `unarchive_session` and one message start them again).
+Archive a round child once its round is landed and gated.
 
 ## 5. A spec, review or triage seat
 

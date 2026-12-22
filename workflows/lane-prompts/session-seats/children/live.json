@@ -24,20 +24,20 @@
   {"letter": "EW", "session": "session_01FE9mEvcNppJfBYWHp2cuqY", "branch": "wip/child-a09s22", "created": "2026-12-22T16:21:16Z", "round": "M0-a-09 S22 (round 2B-A) on wip/seed-router", "lanes": ["build/M0-a-09-fix-s22", "check/M0-a-09-close-s22"]}
  ],
  "runs": [
-  {"name": "swa", "session": "session_01FE9mEtT6RkzV38JwBj6wig", "what": "property sweep, 1 000 runs, 8 seeds"},
-  {"name": "swb", "session": "session_01FE9mEwzTuRWLe2HrjbC6tj", "what": "property sweep, 1 000 runs, 8 seeds"},
-  {"name": "swf", "session": "session_01FE9mEuZKzkkSEgMuoFsTSN", "what": "property sweep, full strength, 2 seeds"},
-  {"name": "site-201", "session": "session_01FE9mEvq2Lmx1ZdduodmrKy", "what": "site bench, CITY, seeds 201-250"},
-  {"name": "site-251", "session": "session_01FE9mEszWWRhu9GjbXmmWJs", "what": "site bench, CITY, seeds 251-300"},
-  {"name": "site-301", "session": "session_01FE9mEtZ8KX2C3sah7Euccv", "what": "site bench, CITY, seeds 301-350"},
-  {"name": "site-351", "session": "session_01FE9mEugW6ufzyniTMbPTEo", "what": "site bench, CITY, seeds 351-400"},
-  {"name": "fusion-001", "session": "session_01FE9mEvMsxFqjqCR3KXY1ha", "what": "fusion bench, CITY, seeds 1-60"},
-  {"name": "fusion-061", "session": "session_01FE9mEw2NU28BK8XPvxtey1", "what": "fusion bench, CITY, seeds 61-120"},
-  {"name": "fusion-121", "session": "session_01FE9mEsbvDV4f3TcktTCrf6", "what": "fusion bench, CITY, seeds 121-180"},
-  {"name": "fusion-181", "session": "session_01FE9mEttA4RgUS7GobDpvMh", "what": "fusion bench, CITY, seeds 181-240"},
-  {"name": "edge-00", "session": "session_01FE9mEu1ekn2Hex9h46AcoY", "what": "edge suite, fixtures 0-17, 1 000 seeds each"},
-  {"name": "edge-18", "session": "session_01FE9mEwdvPKNN69atsiYAK7", "what": "edge suite, fixtures 18-35, 1 000 seeds each"},
-  {"name": "edge-36", "session": "session_01FE9mEtK1zoKTrpMUwdFBaC", "what": "edge suite, fixtures 36-53, 1 000 seeds each"},
-  {"name": "edge-54", "session": "session_01FE9mEuq3ouqD36ojktCN7N", "what": "edge suite, fixtures 54-71, 1 000 seeds each - created 16:23Z but REFUSED A START (the account's session limit): send it one message when a slot is free"}
+  {"name": "swa", "session": "session_01FE9mEtT6RkzV38JwBj6wig", "what": "property sweep, 1 000 runs, 8 seeds", "state": "running"},
+  {"name": "swb", "session": "session_01FE9mEwzTuRWLe2HrjbC6tj", "what": "property sweep, 1 000 runs, 8 seeds", "state": "running"},
+  {"name": "swf", "session": "session_01FE9mEuZKzkkSEgMuoFsTSN", "what": "property sweep, full strength, 2 seeds", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"},
+  {"name": "site-201", "session": "session_01FE9mEvq2Lmx1ZdduodmrKy", "what": "site bench, CITY, seeds 201-250", "state": "running"},
+  {"name": "site-251", "session": "session_01FE9mEszWWRhu9GjbXmmWJs", "what": "site bench, CITY, seeds 251-300", "state": "running"},
+  {"name": "site-301", "session": "session_01FE9mEtZ8KX2C3sah7Euccv", "what": "site bench, CITY, seeds 301-350", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"},
+  {"name": "site-351", "session": "session_01FE9mEugW6ufzyniTMbPTEo", "what": "site bench, CITY, seeds 351-400", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"},
+  {"name": "fusion-001", "session": "session_01FE9mEvMsxFqjqCR3KXY1ha", "what": "fusion bench, CITY, seeds 1-60", "state": "running"},
+  {"name": "fusion-061", "session": "session_01FE9mEw2NU28BK8XPvxtey1", "what": "fusion bench, CITY, seeds 61-120", "state": "running"},
+  {"name": "fusion-121", "session": "session_01FE9mEsbvDV4f3TcktTCrf6", "what": "fusion bench, CITY, seeds 121-180", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"},
+  {"name": "fusion-181", "session": "session_01FE9mEttA4RgUS7GobDpvMh", "what": "fusion bench, CITY, seeds 181-240", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"},
+  {"name": "edge-00", "session": "session_01FE9mEu1ekn2Hex9h46AcoY", "what": "edge suite, fixtures 0-17, 1 000 seeds each", "state": "running"},
+  {"name": "edge-18", "session": "session_01FE9mEwdvPKNN69atsiYAK7", "what": "edge suite, fixtures 18-35, 1 000 seeds each", "state": "running"},
+  {"name": "edge-36", "session": "session_01FE9mEtK1zoKTrpMUwdFBaC", "what": "edge suite, fixtures 36-53, 1 000 seeds each", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"},
+  {"name": "edge-54", "session": "session_01FE9mEuq3ouqD36ojktCN7N", "what": "edge suite, fixtures 54-71, 1 000 seeds each", "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"}
  ]
 }

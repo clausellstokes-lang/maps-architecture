@@ -52,7 +52,7 @@
 
 **The watch:** the watch seat session_01FE9mEt6Ri36PocYFCKDNzL (hourly task trig_017DQypPSutkNfq8QhGJ4jcm at :43) and this seat's hourly heartbeat trig_013F31oN91cv5Skku1LyMTef at :47. A child's message only queues while the seat is inside a long turn: call `ReadNotifications` yourself (tools/session/takeover-settings.md §4).
 
-**The limit:** about thirty-two sessions at once; past it a session is created and its start refused (edge-54 waits for one message when a place is free). Archive a child when its round is landed and gated, so that the next gate child has a place.
+**The limit (J821):** the account runs about thirty-two CONTAINERS at once ("Too many tasks at once", org_container_limit). Past it a new session is created but not started, AND AN IDLE CHILD CANNOT WAKE: a message to it is delivered and nothing happens until a place is free and a second message comes. So never fill the account: keep SIX places free (the watch seat's hourly wake, the next gate child, children whose container restarts). The compute children give way first: seven were archived at 16:30Z (`live.json`, `runs`, `state`) and are started again, by `unarchive_session` and one message, when rounds have landed. Archive a round child when its round is landed and gated.
 
 **If this session is lost:** each child hands back to it by message; a new seat reads `python3 tools/session/watch_children.py`, lands what has a PASS, reads the drafts under docs/validation/spec-* on the spec children's branches, and resumes the rest from the branches in the table above (tools/session/takeover-settings.md).
 
