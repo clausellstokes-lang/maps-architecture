@@ -1,13 +1,13 @@
 // Shared fixtures of the worklimits tests (M0-f-03b): the four summaries the fit reads, twice — FROZEN byte copies
 // (fixtures/summaries/<item>.json, copied from docs/build/summaries/ at session round S1's base and pinned by sha256 in
 // FIXTURE_SHA256: every test that pins a number the fit makes reads them, so another item's landing never moves a pin;
-// a re-freeze is a declared change of FIXTURE_SHA256 and the pins together, Q134) and the LIVE committed files (read only
-// by live.test.ts, which asserts invariants and prints a report, never a pinned count); the version-2 placeholder file the
-// hand-over starts from (fixtures/workLimits.v2.json: the bytes M0-f-03a shipped, sha256 = table.test.ts's PIN); the
-// hand-over the fit made of it at F0 (fixtures/workLimits.v3.json: version 3, the bytes F0's `--write` writes, recorded
-// with summaries/M0-f-03b.json — both F0's record, kept byte-unchanged by S1); the shipped workLimits.json — still
-// version 2 while the hand-over waits on the session's ruling (C-0445), the v3 bytes once it is applied — and helpers
-// for the mutation cases.
+// a re-freeze is a declared change of FIXTURE_SHA256 and the pins together, Q134) and the LIVE committed files (read by
+// live.test.ts, which asserts invariants and prints a report, never a pinned count, and by entry.test.ts's file-open log
+// and record check); the version-2 placeholder file the hand-over starts from (fixtures/workLimits.v2.json: the bytes
+// M0-f-03a shipped, sha256 = table.test.ts's PIN); the hand-over the fit made of it at F0 (fixtures/workLimits.v3.json:
+// version 3, the bytes F0's `--write` writes, kept byte-unchanged since; the committed record summaries/M0-f-03b.json is
+// round S2's, entry.test.ts); the shipped workLimits.json — still version 2 while the hand-over waits on the session's
+// ruling (C-0445), the v3 bytes once it is applied — and helpers for the mutation cases.
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

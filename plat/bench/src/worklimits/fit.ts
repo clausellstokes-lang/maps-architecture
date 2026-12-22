@@ -19,6 +19,11 @@
 // every counter the stage CHARGES (`STAGE_CHARGES`: the base stages' declared work-limit laws and the charges made
 // outside a declaration). A charged counter with no block of n > 0 there is UNBOUNDED: the row's `after` is null, never
 // 0, and while any row is unbounded the report does not pass (the entry exits 1 and writes no table).
+//
+// Two forms of block (session round S2, Q118): a group of M0-e-06 or a run of M0-c-06 that carries `stageWork[stage]
+// [counter]` = { stage, unit, units, unitsTotal, perUnit, charged } gives its blocks from there, every stage and counter it
+// names, and its older `work` — one stage per counter — gives none (no counter is read twice); one without `stageWork`
+// is read from `work` as before. The rows' batch and hit counts never come from `stageWork`.
 import type { Rung } from '@plat/model';
 import { fWorkReport, WORK_LIMIT_COUNTERS, type FWorkBatch, type FWorkReport, type TableWorkLimitLaw, type WorkLimitsTable } from '@plat/tables';
 
@@ -116,7 +121,8 @@ export interface StageGroup {
   readonly rung: Rung | null;
   /**
    * The batches the stage ran: the count the summary states for the stage (M0-e-06's `batches` row, committed +
-   * refused; M0-c-06's and M0-b-04's per block), else the largest sample of its blocks; null where neither exists.
+   * refused; M0-c-06's `work[counter].batches`, M0-b-04's `districts`), or the largest sample of its blocks where that
+   * is larger or no count is stated; null where neither exists.
    */
   readonly batches: number | null;
   /** The counters the stage charges (STAGE_CHARGES' row and every counter its blocks name), in the counter list's order. */
@@ -233,9 +239,40 @@ function countingKeys(table: WorkLimitsTable, work: Json, where: string): string
 }
 
 /**
- * M0-c-06: runs[i].work[counter] = { stage, batches, units, unitsTotal, perUnit, limitHits } (C-0091); a row per stage
- * the run drives (C06_RUN_STAGES), its blocks those the run records at the stage (none at S1, S3, S4 today) — a stage
- * without a block records no batch count and no hit count (`batches` and `before` null).
+ * The per-stage blocks of a group or a run (Q118; bench/src/site/report.ts and bench/src/fusion/report.ts `stageWorkOf`):
+ * stageWork[stage][counter] = { stage, unit, units, unitsTotal, perUnit, charged }, each block's `stage` its key. Every
+ * stage `stageWork` names has an entry, one without a counter an empty one (the caller holds the stages to its stage
+ * table). Null where the holder carries no `stageWork`: the caller then reads the older `work`.
+ *
+ * Of the S5 samples of the kernel counters, one per walled stage is S5a's planning batch, refused by design and never a
+ * work-limit hit; it is a sample like the others until M0-c-04's next round plans without a batch
+ * (checks/M0-c-06-notes.md, S1-c1).
+ */
+function stageWorkBlocks(table: WorkLimitsTable, summary: SummaryId, at: string, holder: Json, path: string): Map<string, WorkBlock[]> | null {
+  if (holder['stageWork'] === undefined) return null;
+  const stageWork = obj(holder['stageWork'], `${path}/stageWork`);
+  const byStage = new Map<string, WorkBlock[]>();
+  for (const stage of keysOf(stageWork)) {
+    const row = obj(stageWork[stage], `${path}/stageWork/${stage}`);
+    const blocks: WorkBlock[] = [];
+    for (const c of countingKeys(table, row, `${path}/stageWork/${stage}`)) {
+      const where = `${path}/stageWork/${stage}/${c}`;
+      const w = obj(row[c], where);
+      const named = str(w['stage'], `${where}/stage`);
+      if (named !== stage) throw new FitError(`${where}/stage: the block names stage '${named}', its key is '${stage}'`);
+      sameUnit(lawFor(table, c, where), w['unit'], w['log2'], where);
+      blocks.push(Object.freeze({ summary, at, stage, counter: c, perUnit: quantilesAt(w['perUnit'], `${where}/perUnit`), units: quantilesAt(w['units'], `${where}/units`) }));
+    }
+    byStage.set(stage, blocks);
+  }
+  return byStage;
+}
+
+/**
+ * M0-c-06: a row per stage the run drives (C06_RUN_STAGES). Its blocks are runs[i].stageWork's where the run carries them
+ * (stageWorkBlocks), else those of runs[i].work[counter] = { stage, batches, units, unitsTotal, perUnit, limitHits }
+ * (C-0091) at the counter's one stage. Its batches and hits are `work`'s either way: a stage `work` has no counter at
+ * states neither (`before` null; `batches` its blocks' largest sample, null without a block).
  */
 function c06Groups(table: WorkLimitsTable, charges: StageCharges, s: Json): StageGroup[] {
   const out: StageGroup[] = [];
@@ -255,6 +292,10 @@ function c06Groups(table: WorkLimitsTable, charges: StageCharges, s: Json): Stag
         if (stamps[st] !== null && !stages.includes(st)) throw new FitError(`M0-c-06/timing/${key}/${st}: the ${name} run stamped stage ${st}, which C06_RUN_STAGES does not give it`);
       }
     }
+    const staged = stageWorkBlocks(table, 'M0-c-06', at, run, `M0-c-06/runs/${i}`);
+    for (const stage of staged === null ? [] : staged.keys()) {
+      if (!stages.includes(stage)) throw new FitError(`M0-c-06/runs/${i}/stageWork/${stage}: the ${name} run carries work blocks at ${stage}, which C06_RUN_STAGES does not give it`);
+    }
     const work = obj(run['work'], `M0-c-06/runs/${i}/work`);
     const byStage = new Map<string, { batches: number; hits: number; blocks: WorkBlock[] }>();
     for (const c of countingKeys(table, work, `M0-c-06/runs/${i}/work`)) {
@@ -266,12 +307,12 @@ function c06Groups(table: WorkLimitsTable, charges: StageCharges, s: Json): Stag
       const g = byStage.get(stage) ?? { batches: 0, hits: 0, blocks: [] };
       g.batches = Math.max(g.batches, count(w['batches'], `${where}/batches`));
       g.hits += count(w['limitHits'], `${where}/limitHits`);
-      g.blocks.push(Object.freeze({ summary: 'M0-c-06', at, stage, counter: c, perUnit: quantilesAt(w['perUnit'], `${where}/perUnit`), units: quantilesAt(w['units'], `${where}/units`) }));
+      if (staged === null) g.blocks.push(Object.freeze({ summary: 'M0-c-06', at, stage, counter: c, perUnit: quantilesAt(w['perUnit'], `${where}/perUnit`), units: quantilesAt(w['units'], `${where}/units`) }));
       byStage.set(stage, g);
     }
     for (const stage of [...stages].sort()) {
       const g = byStage.get(stage);
-      const blocks = g === undefined ? [] : g.blocks;
+      const blocks = staged === null ? (g?.blocks ?? []) : (staged.get(stage) ?? []);
       const d: Draft = g === undefined ? { at, stage, rung: 'CITY', before: null, blocks } : { at, stage, rung: 'CITY', before: g.hits, batches: g.batches, blocks };
       out.push(group('M0-c-06', d, chargedAt(charges, 'M0-c-06', at, stage, blocks)));
     }
@@ -279,10 +320,27 @@ function c06Groups(table: WorkLimitsTable, charges: StageCharges, s: Json): Stag
   return out;
 }
 
+/** M0-e-06's older blocks: groups[i].work[counter] = { stage, unit, units, unitsTotal, perUnit }, one stage per counter. */
+function e06WorkBlocks(table: WorkLimitsTable, at: string, g: Json, path: string): Map<string, WorkBlock[]> {
+  const work = obj(g['work'], `${path}/work`);
+  const byStage = new Map<string, WorkBlock[]>();
+  for (const c of countingKeys(table, work, `${path}/work`)) {
+    const where = `${path}/work/${c}`;
+    const w = obj(work[c], where);
+    sameUnit(lawFor(table, c, where), w['unit'], w['log2'], where);
+    const stage = str(w['stage'], `${where}/stage`);
+    const list = byStage.get(stage) ?? [];
+    list.push(Object.freeze({ summary: 'M0-e-06', at, stage, counter: c, perUnit: quantilesAt(w['perUnit'], `${where}/perUnit`), units: quantilesAt(w['units'], `${where}/units`) }));
+    byStage.set(stage, list);
+  }
+  return byStage;
+}
+
 /**
- * M0-e-06: groups[i].work[counter] = { stage, unit, units, unitsTotal, perUnit }; its stages' outcomes by code
+ * M0-e-06: groups[i]'s blocks (`stageWork`'s where the group carries them, else `work`'s), its stages' outcomes by code
  * (`stages[S]`: ok, refused, notReached) and batches (`batches[S]`: committed, refused). A row per stage that ran (an
- * outcome ok or refused, or a block), its batches the committed and refused ones.
+ * outcome ok or refused, or a block), its batches the committed and refused ones, its hits the E_WORK_LIMIT refusals. A
+ * stage a block form names and `stages` lacks is refused.
  */
 function e06Groups(table: WorkLimitsTable, charges: StageCharges, s: Json): StageGroup[] {
   if (s['size'] !== 'city') throw new FitError(`M0-e-06/size: '${String(s['size'])}' — the spike's work blocks are read at CITY`);
@@ -291,19 +349,9 @@ function e06Groups(table: WorkLimitsTable, charges: StageCharges, s: Json): Stag
   groups.forEach((gr, i) => {
     const g = obj(gr, `M0-e-06/groups/${i}`);
     const at = `groups/${i} (${str(g['fixture'], `M0-e-06/groups/${i}/fixture`)}/${str(g['config'], `M0-e-06/groups/${i}/config`)})`;
-    const work = obj(g['work'], `M0-e-06/groups/${i}/work`);
     const stages = obj(g['stages'], `M0-e-06/groups/${i}/stages`);
     const batchRows = obj(g['batches'], `M0-e-06/groups/${i}/batches`);
-    const byStage = new Map<string, WorkBlock[]>();
-    for (const c of countingKeys(table, work, `M0-e-06/groups/${i}/work`)) {
-      const where = `M0-e-06/groups/${i}/work/${c}`;
-      const w = obj(work[c], where);
-      sameUnit(lawFor(table, c, where), w['unit'], w['log2'], where);
-      const stage = str(w['stage'], `${where}/stage`);
-      const list = byStage.get(stage) ?? [];
-      list.push(Object.freeze({ summary: 'M0-e-06', at, stage, counter: c, perUnit: quantilesAt(w['perUnit'], `${where}/perUnit`), units: quantilesAt(w['units'], `${where}/units`) }));
-      byStage.set(stage, list);
-    }
+    const byStage = stageWorkBlocks(table, 'M0-e-06', at, g, `M0-e-06/groups/${i}`) ?? e06WorkBlocks(table, at, g, `M0-e-06/groups/${i}`);
     for (const stage of [...new Set([...keysOf(stages), ...byStage.keys()])].sort()) {
       const sw = `M0-e-06/groups/${i}/stages/${stage}`;
       const st = obj(stages[stage], sw);
