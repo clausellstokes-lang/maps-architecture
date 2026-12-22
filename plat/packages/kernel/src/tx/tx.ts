@@ -62,6 +62,7 @@ import type { Cm, Id, LatticePoint, Level, RoleKey, StageId } from '../types/ind
 import { pairsOfKey } from './chains.js';
 import { COL_ROLES_ENTITY, COL_ROLES_KIND, COL_ROLES_LEVEL, COL_ROLES_ORDINAL } from '../arena/write.js';
 import { beforeView, endBatch, markBatch, observeCommit, undoBatch } from './frames.js';
+import { settleUnflagged } from './relevel.js';
 import { check, emptyLog, markOpen, notBuilt, noteRow, roleKeyText, type OpenTx } from './state.js';
 import { OP_KINDS, type ClassFloor, type CommitRecord, type DirtySet, type KernelOp, type KernelTx, type LevelDirt, type Overlay, type TxEnv } from './types.js';
 
@@ -602,6 +603,7 @@ function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefin
   }
   t.op = 'commit';
   if (overWork(t)) return reject(t, 'E_WORK_LIMIT', workDetail(t, 'the batch exceeded its work limit'));
+  settleUnflagged(t);
   sweepVertexRows(t);
   if (!wroteAnything(t)) {
     // A batch with no op commits nothing and keeps the version (§3.3).
