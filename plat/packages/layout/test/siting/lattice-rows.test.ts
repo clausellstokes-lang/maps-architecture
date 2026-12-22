@@ -34,7 +34,7 @@ vi.mock('../../src/siting/geom.js', async (importOriginal) => {
 const { stageText } = await import('@plat/kernel');
 const { terrainSampler } = await import('@plat/site');
 const { baseArena, buildLattice, createRegistry, registerBase, RIVER_BLUEPRINT, run, siteCosts } = await import('../../src/index.js');
-const { distToSegment, insideRing, segmentMeetsRing } = await import('../../src/siting/geom.js');
+const { distToSegment, insideRing, quot, segmentMeetsRing } = await import('../../src/siting/geom.js');
 const { boxOf, COS30 } = await import('../../src/siting/lattice.js');
 const { P, sliceOf, smallSite } = await import('./support.js');
 type Costs = import('../../src/index.js').Costs;
@@ -58,21 +58,26 @@ function alongDeck(costs: Costs, a: XY, b: XY, spacingCm: number): boolean {
     const ey = b.y - a.y;
     const dx = d.b.x - d.a.x;
     const dy = d.b.y - d.a.y;
-    if (Math.abs(ex * dx + ey * dy) >= COS30 * Math.sqrt(ex * ex + ey * ey) * Math.sqrt(dx * dx + dy * dy)) return true;
+    const dot = Math.abs(ex * dx + ey * dy);
+    if (dot >= COS30 * Math.sqrt(ex * ex + ey * ey) * Math.sqrt(dx * dx + dy * dy)) return true;
   }
   return false;
 }
 
 /** §4.3's edge cost, each ring read side by side behind its box. */
-function presentCost(costs: Costs, a: XY, b: XY, ha: number, hb: number, spacingCm: number, boxes: { water: number[][]; reserved: number[][] }): number {
+function presentCost(costs: Costs, a: XY, b: XY, ha: number, hb: number, spacingCm: number, boxes?: { water: number[][]; reserved: number[][] }): number {
   const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
-  const slope = Math.abs(hb - ha) / len;
+  const slope = quot(Math.abs(hb - ha), len, 'length', 'edge slope');
   let cost = len * (1 + costs.kSlope * slope * slope);
   for (let r = 0; r < costs.reservations.length; r += 1) {
-    if (boxMeets(boxes.reserved[r], a, b) && segmentMeetsRing(costs.reservations[r].ring, a, b)) return Infinity;
+    if (boxes !== undefined && !boxMeets(boxes.reserved[r], a, b)) continue;
+    if (segmentMeetsRing(costs.reservations[r].ring, a, b)) return Infinity;
   }
   let wet = false;
-  for (let w = 0; w < costs.water.faces.length && !wet; w += 1) wet = boxMeets(boxes.water[w], a, b) && segmentMeetsRing(costs.water.faces[w], a, b);
+  for (let w = 0; w < costs.water.faces.length && !wet; w += 1) {
+    if (boxes !== undefined && !boxMeets(boxes.water[w], a, b)) continue;
+    if (segmentMeetsRing(costs.water.faces[w], a, b)) wet = true;
+  }
   if (wet) {
     if (!alongDeck(costs, a, b, spacingCm)) return Infinity;
     cost *= costs.deckPenalty;
@@ -95,7 +100,7 @@ function present(site: Site, L: Lattice): Edges {
   const heights = points.map((p) => sampler.heightAt(p));
   const boxes = { water: costs.water.faces.map(boxOf), reserved: costs.reservations.map((r) => boxOf(r.ring)) };
   const out: Edges = { weights: [], lengths: [], passable: points.map(() => 0), attachNodes: [], minCostPerCm: 0 };
-  let least = Infinity;
+  let minCostPerCm = Infinity;
   for (let i = 0; i < points.length; i += 1) {
     for (let d = 0; d < 6; d += 1) {
       const j = L.adjacency[6 * i + d];
@@ -108,11 +113,12 @@ function present(site: Site, L: Lattice): Edges {
       out.lengths.push(len);
       if (w < Infinity) {
         out.passable[i] = 1;
-        least = Math.min(least, w / len);
+        const per = quot(w, len, 'length', 'cost per cm');
+        if (per < minCostPerCm) minCostPerCm = per;
       }
     }
   }
-  out.minCostPerCm = least < Infinity ? least : 0;
+  out.minCostPerCm = minCostPerCm < Infinity ? minCostPerCm : 0;
   // each attach point's node: the nearest passable one off the reservation, ties by index
   out.attachNodes = costs.reservations.map((r) =>
     r.attach.map((q) => {
