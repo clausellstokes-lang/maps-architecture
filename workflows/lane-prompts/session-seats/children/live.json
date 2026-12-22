@@ -182,7 +182,8 @@
     "check/M0-d-08-close-s3",
     "build/M0-f-02a-fix-s5",
     "check/M0-f-02a-close-s5"
-   ]
+   ],
+   "state": "landed J829 (the ninety-third to ninety-fifth landings), archived"
   },
   {
    "letter": "EV",
@@ -224,6 +225,17 @@
    "round": "THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/)",
    "lanes": [],
    "silent_minutes": 240
+  },
+  {
+   "letter": "EZ",
+   "session": "session_01FE9mEwtvH8Frsb9cUuFypy",
+   "branch": "wip/child-k06s2",
+   "created": "2026-12-22T18:04:10Z",
+   "round": "M0-k-06 S2 (the content scan's phrase rule by place, Q218 + Q163), then on my word M0-k-07's first build (branch wip/child-k07f0)",
+   "lanes": [
+    "build/M0-k-06-fix-s2",
+    "check/M0-k-06-close-s2"
+   ]
   }
  ],
  "runs": [
@@ -309,7 +321,7 @@
    "name": "edge-36",
    "session": "session_01FE9mEtK1zoKTrpMUwdFBaC",
    "what": "edge suite, fixtures 36-53, 1 000 seeds each",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "state": "running (unarchived 18:12Z)"
   },
   {
    "name": "edge-54",

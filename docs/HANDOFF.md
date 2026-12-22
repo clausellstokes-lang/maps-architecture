@@ -19,11 +19,11 @@
 | ER | session_01FE9mEwGUHh7P3B2vyjcz89 | `wip/child-a08s6` | SPEC of M0-a-08 S6 on wip/seed-router, then the round |
 | ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | SPEC of M0-b-02 S3 and M0-b-03 S9, then the rounds |
 | ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | SPEC of M0-a-03 S2 (profile first), then the round |
-| EU | session_01FE9mEx56DQY7T4p98qy7wZ | `wip/child-a04s8-d08s3-f02as5` | M0-a-04 S8 → M0-d-08 S3 → M0-f-02a S5 (bound @ 40680244) |
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05residual` | SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router |
 | EW | session_01FE9mEvcNppJfBYWHp2cuqY | `wip/child-a09s22` | M0-a-09 S22 (round 2B-A) on wip/seed-router |
 | EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04-districts` | SPEC of Q217 (the districts' count, the gate wards), then the round of M0-e-04 after S6 |
 | EY | session_01FE9mEvQLHaAtrKcaNTfCtN | `wip/child-s8-plan-first` | THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/) |
+| EZ | session_01FE9mEwtvH8Frsb9cUuFypy | `wip/child-k06s2` | M0-k-06 S2 (the content scan's phrase rule by place, Q218 + Q163), then on my word M0-k-07's first build (branch wip/child-k07f0) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
@@ -41,7 +41,7 @@
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
 | edge-18 | session_01FE9mEwdvPKNN69atsiYAK7 | edge suite, fixtures 18-35, 1 000 seeds each | running (unarchived 17:22Z) |
-| edge-36 | session_01FE9mEtK1zoKTrpMUwdFBaC | edge suite, fixtures 36-53, 1 000 seeds each | archived 16:30Z: unarchive and message when a place is free |
+| edge-36 | session_01FE9mEtK1zoKTrpMUwdFBaC | edge suite, fixtures 36-53, 1 000 seeds each | running (unarchived 18:12Z) |
 | edge-54 | session_01FE9mEuq3ouqD36ojktCN7N | edge suite, fixtures 54-71, 1 000 seeds each | archived 16:30Z: unarchive and message when a place is free |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
