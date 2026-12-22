@@ -215,14 +215,13 @@
   {
    "letter": "EX",
    "session": "session_01FE9mEx98YjCxLdtnQPt98P",
-   "branch": "wip/child-e04-districts",
+   "branch": "wip/child-e04s7",
    "created": "2026-12-22T16:46:05Z",
-   "round": "M0-e-04 S7 (Q217: the districts' count, the gate wards; bound J833), starting when EO's S6 is landed; the base half of its measurement runs now",
+   "round": "M0-e-04 S7 (Q217: the districts' count, the gate wards; bound J835), RUNNING since 20:30Z on its own base a55c9050 = 0dc914fa with S6's two test files (J843); its spec folder and the base half of the measurement stay on wip/child-e04-districts",
    "lanes": [
     "build/M0-e-04-fix-s7",
     "check/M0-e-04-close-s7"
-   ],
-   "silent_minutes": 240
+   ]
   },
   {
    "letter": "EY",
@@ -287,7 +286,7 @@
    "session": "session_01FE9mEvZc8wbPk23QmUiWYD",
    "branch": "wip/child-a06s12",
    "created": "2026-12-22T19:18:23Z",
-   "round": "SPEC: five small rounds after the role row (M0-a-15 S3, M0-a-02 S5, M0-a-16 S5, M0-a-14 S4, M0-a-04 S9), M0-a-06 S12 (Q194, Q223), M0-a-06 S13 with M0-a-13 S4 (Q181); docs/validation/spec-a06-s12-2026-12-22/brief.md",
+   "round": "PART 1 = the batch session/shape-rows-1, ten rows over M0-a-15, M0-a-02, M0-a-16, M0-a-14, M0-a-04 (bound J843 @ 21c0d34f, its own branch wip/child-shape-rows-1, fable check); SPEC of the re-cut rounds M0-a-06 S11 (merged), M0-a-06 S13 with M0-a-13 S4, M0-a-05 S21; docs/validation/spec-a06-s12-2026-12-22/",
    "lanes": [],
    "silent_minutes": 240
   },

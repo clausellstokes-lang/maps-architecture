@@ -18,7 +18,7 @@ decision and a carrier here (vetoable, J840). `notes-audit.json` holds the note'
 | M0-a-09 | row 245 | grow the oracle's box by the largest plant | M0-a-09 S23 |
 | M0-a-09 | row 181, the half about retracing chains | keep the retracing networks for every bar but the oracle's | M0-a-09 S23 |
 | M0-a-09 | rows 178 and 197 (the tightening itself) | rule or tighten the tip rule of the test relation | M0-a-09 S23 |
-| M0-a-15 | N-s2c-1 (the no-endpoint ring: unpinned, class undecided) | pin the refusal; FE proposes its class, the session rules | M0-a-15 S3 (child FE, part 1) |
+| M0-a-15 | N-s2c-1 (the no-endpoint ring: unpinned, class undecided) | pin the refusal; FE proposes its class, the session rules | ruled at J843: an invalid arena, the plain throw stays; pinned by child FE's batch session/shape-rows-1 |
 | M0-f-01 | N-s1c-1 (K13: the launch chain in the pin holds only node-NAMED ancestors) | a chain with Linux's real process names | the second batch, edit 1 |
 | M0-f-01 | N-s1c-2 (Linux's ps gives 'MainThread', so the node kind is blind there) | known issue KI-14, due before a Linux timing leg can gate | docs/KNOWN-ISSUES.md |
 | M0-d-08 | KI of hardening round S2, 'For the hardening pass (KI, not a fail)': R2's and R3's Date … | fix the clock in the test | the second batch, edit 5 |
@@ -32,11 +32,11 @@ decision and a carrier here (vetoable, J840). `notes-audit.json` holds the note'
 | M0-c-02 | N-68 (closing check S6): two guards no test reaches (XD1, XN1) | a hand case for each guard | M0-c-02 S8 (child FF) |
 | M0-c-02 | N-70 with N-66's text half (closing check S6): C-0474 miscounts, and RL2's proof part (i) … | C-0505 gains the sentence on C-0474's count and on the proof as measured | M0-c-02 S7's landing (the session) |
 | M0-c-02 | N-72 session (cost): s3seeds.test.ts at full strength is hours | RULED: the full lists run under a switch of their own, reduced cells by default | M0-c-02 S8, part C (child FF) |
-| M0-a-06 | N-s9-1: a refusal's detail can depend on slot order | sort the sweep's pushes by lattice point, role rank, entity and ordinal; a declared shift of refusal details | M0-a-06 S12 (child FE, part 2) |
+| M0-a-06 | N-s9-1: a refusal's detail can depend on slot order | sort the sweep's pushes by lattice point, role rank, entity and ordinal; a declared shift of refusal details | M0-a-06 S11, merged at J843 (child FE, part 2) |
 | M0-a-06 | N-s9-4 (with N-s9c-5 (a)): bar (1)'s 0.2 ms target missed; the two named levers have no … | RULED: the target is accepted as missed (J765); both levers are closed and read again only if the re-profile shows the savepoint above its share | the re-profile (Q69 (a), (d)) |
 | M0-a-06 | N-s9-5: a dry run's growths are put back, so the next read grows again | RULED: an undo puts the table's capacity back (J627) | the re-profile (Q69 (a), (d)); whoever builds the skipping of fresh tables pins mutant C50 |
 | M0-a-06 | N-s9c-1 (with N-s9c-5 (c)): an index rebuild inside an open batch is not undone by the … | the same assertion on the rebuild | the third batch, after M0-a-03 S2 has landed |
-| M0-a-06 | N-s9c-4: the commit record's before-owner read is unpinned (mutant C41 survives) | pin the before-owner read | M0-a-06 S12 (child FE, part 2) |
+| M0-a-06 | N-s9c-4: the commit record's before-owner read is unpinned (mutant C41 survives) | pin the before-owner read | M0-a-06 S11, merged at J843 (child FE, part 2) |
 | M0-a-06 | The section 3.3 paragraph 'The savepoint and the dry run (O(change))' and bar (6)'s three … | inserted into docs/ARCHITECTURE.md with this row; bar (6)'s constants in §13.2 | DONE with J840 (the session) |
 | M0-x-06 | s2c-1: the Q148 pin holds the record's lawful figure and shape, not every handling count … | the plain run's counts equal the record's entry | the end-of-phase batch, after the last stage round and before the 1 000-seed write |
 | M0-f-02a | N-14 (closing check S2): the USAGE line still offers [--fallback] on every tier | the usage text names the one tier | the second batch, edit 4 |

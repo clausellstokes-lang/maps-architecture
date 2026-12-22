@@ -14,16 +14,16 @@ says what each coming entry must hold beside its own text.**
 | Q178 (d), the rows 182, 184 and 196 | one home for the line test, one hand literal, three equivalents recorded | M0-a-09 S23, added at its binding (section 2) |
 | Q190 (d), the reading owed with Q173 | cell 1918289972 derived again | the session, at M0-c-02 S7's landing (section 2) |
 | Q204 (a), (c), (e) | three guards of the observer without a pin; a class of the undecided column; a sharper oracle | M0-a-09 S23, added at its binding (section 2) |
-| Q215 (c) | the version pin on a richer arena | M0-a-02 S5, one of child FE's small rounds |
+| Q215 (c) | the version pin on a richer arena | child FE's batch session/shape-rows-1 (J843) |
 | Q216, the open cases (87 of the census, 4 of the set) | a route or a proof for each | a round of M0-a-05 after BOTH the residual round and M0-a-08 S6: the overlay that starts again with the refused segment first (Q222) takes most of the overlay's cases out of the set, so they are counted again first |
 | Q216, the trio's other 85 refusals | sorted by class | the same round's first step: on twelve seeds M0-a-08 S6 takes them from 98 to 11 and from 43 to 2 |
-| the read-only view's constructor (M0-a-09 S22's ruling (d)) | made in tx/, not in arr/ | Q223: M0-a-06 S12, child FE, after S22 has landed |
+| the read-only view's constructor (M0-a-09 S22's ruling (d)) | made in tx/, not in arr/ | Q223: M0-a-09 S23 (J843): it moves the constructor or deletes it with the lay |
 | the counts of second-rung commits (round 2B's binding) | the layout's S9 receipt and the fusion summary carry them | Q224: M0-a-09 S23 names the seams, the session does them at its landing |
 | the deny-list's second version and the wording in the two number files (J828 (3)) | full digests, further classes, two small texts | Q225: carried, with its reason, to the next version of those files |
 
 ## 2. What each coming binding or landing must hold beside its own text
 
-- **M0-a-09 S23** (round 2B, round B): L10 (ii) (fixed seeds for the four arr-bands properties of the testkit); the four exact-edge
+- **M0-a-09 S23** (round 2B, round B): Q223 (the view's constructor, J843); L10 (ii) (fixed seeds for the four arr-bands properties of the testkit); the four exact-edge
   blocks of J836 (4) (fusion 24 and 63, integrated 11 and 110) as fixtures; the neck rule of J838 (2); Q110's other three parts (the ring
   way's first corner, the commit-time depth, draw 268), not only (c); Q152's six declared red tests; Q178 (a) and (d); Q204 (a), (c), (e); Q111 as moot;
   the two counts of Q224; three notes of the item's tests (notes-audit.md: the oracle's box grown by the largest plant, the retracing networks kept for every bar but the oracle's, the tip rule). Then the session's 1 000-seed fusion run closes Q107, Q110 (c) and Q117. **All of it is read again against child EY's
@@ -33,8 +33,9 @@ says what each coming entry must hold beside its own text.**
   Q202 leaves the declared reds; cell 1918289972 derived once (Q190 (d)); KI-10 closes if its seeds 1 and 6 commit on the merged tree;
   C-0505 gains the sentence of N-70 and N-66: "C-0474's test column: 8, not 9; its part (i) reads as measured (N-66, J750): the crossing pins lie inside the core; a line within the band but clear of the core is not excluded".
 - **M0-a-06 S10's landing** (child EJ): Q215 (b)'s header comments, Q183's document sentences, Q51 if it is still open, the count of roles in API.md.
-- **Child FE's rounds** (docs/validation/spec-a06-s12-2026-12-22/brief.md): Q182 (a), which is Q215 (a)'s first half; Q183's two messages; Q184 (a) and (b); Q194; Q223; M0-a-16's notes 21 and 22, M0-a-15's N-s2c-1, M0-d-06's row 11 (in M0-a-02 S5), M0-a-06's N-s9-1 and N-s9c-4 (notes-audit.md); and, only
-  after RQ2's third leg, Q181's rule with Q195, Q196 and Q213 (a).
+- **Child FE's rounds** (docs/validation/spec-a06-s12-2026-12-22/brief.md): Q182 (a), which is Q215 (a)'s first half; Q183's two messages; Q184 (a) and (b); Q194; M0-a-16's notes 21 and 22, M0-a-15's N-s2c-1, M0-d-06's row 11 (in M0-a-02 S5), M0-a-06's N-s9-1 and N-s9c-4 (notes-audit.md); and, only
+  after RQ2's third leg, Q181's rule with Q195, Q196 and Q213 (a). RE-CUT AT J843: the small rounds are ONE batch, session/shape-rows-1; the old M0-a-06 S12 is part of the merged M0-a-06 S11 (all of tx/'s
+  writers: the contracts leg's four lines, Q194, Q232 to Q235, N-s9-1, N-s9c-4); M0-a-06 S13 keeps relevel.ts (Q181, Q228, Q230, Q231, the proof Q237 owes, both rings of Q236).
 - **M0-e-06's round at the end of the phase**: Q180 (c), (d), (e), Q188 (a), (b) and its own note 28 (the checker's mutant K8).
 - **The end-of-phase batch**: the final site summaries (Q180, Q188), M0-c-06's spine re-fold, the edge suite's 1 000-seed write (Q177 (a), Q49), **the 1 000-seed fusion run
   (Q107, Q110 (c), Q117)**, the full-strength sweep, the refusal census once more with R-29's U-shaped lake (L23), the re-read of what was built on the seed
