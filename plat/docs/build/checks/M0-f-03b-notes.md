@@ -109,3 +109,180 @@ That is 15 runs. Of the 14 mutants aimed at a red, 10 were killed. The 4 survivo
 | N-12 | **(S1) On the summaries at S1's base, the narrowed report fails too (not only the unbounded rows).** M0-c-06's integrated S8 cut.candidates max is 28.33, at or over its threshold 20.3359, across 33 569 batches. hitBound counts ⌈33 569 / 1 000⌉ = 34, which is 1.0128 per 1 000. This follows from the law: any block whose max reaches its threshold gives a row of ⌈n / 1 000⌉ / n per batch, which is over 1 per 1 000 unless n is a multiple of 1 000. (CONFIRMED by the dry run and fit.test.) | For Q118's re-fit (f-03b S2). The law's margin per row, N-9 and N-11, belong there too. | f-03b S2 |
 | N-13 | **(S1) F0's hand-over `fixtures/workLimits.v3.json` is no longer the fit of the committed summaries.** The fit of S1's base differs in four rows: growth.proposals, growth.candidates, route.nodes and grower.turns. That fit text has sha256 `82663a6f…`. `summaries/M0-f-03b.json` still names F0's inputs. (CONFIRMED: entry.test.) | The session's C-0445 ruling should apply a re-fit from S2, not the F0 bytes. S2 re-freezes the fixtures as a declared change. | f-03b S2 |
 | N-14 | **(close-s1) `live.test.ts`'s pass invariant alone cannot catch a pass that ignores unbounded rows while the live worst is over the target.** The closing checker's mutant K16 made `pass` count an unbounded row (`perThousand` null) as passing. live.test's 'pass ⇔ (none unbounded ∧ worst ≤ 1)' stayed green on the live summaries, because their worst row (c-06's integrated S8, 1.013) already makes both sides false. entry.test's fixture runs kill K16 (2 tests), so the promise is held. K03 (c-06 S8 `perUnit.max` 28.33 → 40.5) is equivalent on the frozen inputs: `hitBound` reads `max` only as `max < t`. | No action now. If a hardening pass wants live.test to hold the pass formula on its own, add a constructed row (an unbounded row with every bounded row within the target) to its invariants. | M4 |
+
+## Hardening round S2
+
+Builder `build/M0-f-03b-fix-s2`, 2026-12-22. A session round on queue row Q118, the reader's half (J840). The re-fit is
+round S3's: no table was written. The choices row is C-0546.
+
+| row | outcome | what changed | pins (`bench/test/worklimits/`) | mutants (red) |
+|---|---|---|---|---|
+| LINE 1 (Q118: the fit does not read the per-stage blocks) | **FIXED** | `fit.ts`: `stageWorkBlocks` reads `stageWork[stage][counter]` of a c-06 run or an e-06 group. Every stage it names, every counter of the stage; the block's `stage` must equal its key; unit, log2 form and quantiles are checked as in the older read. The older `work` then gives no block. Without `stageWork` the older read stands. The S5a planning batch (S1-c1) is stated in the function's comment. | P1: `live.test.ts`, three tests. P2, P3, P4: `stagework.test.ts` (new, 22 tests) | S01 – S17 |
+| LINE 2 (the dry run and the committed summary say what is bounded) | **FIXED** | The dry run lists 9 unbounded rows, was 29. `summaries/M0-f-03b.json` re-written by the entry's own `--summary`. | `entry.test.ts`: the record by its bytes, inputs, coefficients and nine unbounded rows; F0's v3 fixture by its bytes | S01, S18 |
+
+**Where the counts come from.** A row's hits are `stages[S].refused.E_WORK_LIMIT` (e-06) and the sum of `work[c].limitHits` at the
+stage (c-06), null where `work` has no counter there. Its batches are `batches[S]` (e-06) and `work[c].batches` (c-06), under
+the rule C-0446 (1) already had: the largest block sample where that is more, or where no count is stated. That rule had to
+stay: with `batches` null a bounded row's `after` would read min(0, bound) = 0, a false zero. On the committed summaries every
+row's batches and hits are the same before and after. When c-06's next summary lands, its S5 row will count the kernel's
+batches (about nine a derivation in M0-e-06) and not `work`'s 3 000 growth records.
+
+### The dry run, before and after
+
+`PLAT_BENCH_OUT=<scratch> corepack pnpm bench -- worklimits --date 2026-10-27`, on the same committed summaries. Exit 1 both times.
+The totals, verbatim but for the report's path:
+
+```
+before: worklimits: 123366 batches; E_WORK_LIMIT before 0 (8 row(s) unrecorded), after ≤ 52 on the bounded rows; worst 1.013 per 1 000 (target ≤ 1); 29 row(s) unbounded
+after:  worklimits: 123366 batches; E_WORK_LIMIT before 0 (8 row(s) unrecorded), after ≤ 52 on the bounded rows; worst 1.013 per 1 000 (target ≤ 1); 9 row(s) unbounded
+```
+
+The twenty rows that left the list, all M0-e-06's. The kernel five are insert.points, insert.attractQueries,
+insert.placementCandidates, insert.crossings and tx.facesWalked. The last column is the counter nearest its limit: its largest
+work per unit over the fitted threshold.
+
+| row | batches | before: UNBOUNDED, no block for | after: counters bounded | after: cuts | nearest |
+|---|---|---|---|---|---|
+| groups/0 (relief-60/default) S1 | 400 | the kernel five | 6 | ≤ 0 (none can reach the limit) | hydro.cells 0.667 |
+| groups/0 (relief-60/default) S3 | 600 | the kernel five, route.nodes | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.093 |
+| groups/0 (relief-60/default) S4 | 200 | the kernel five | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.036 |
+| groups/0 (relief-60/default) S5 | 1804 | the kernel five, growth.proposals, growth.candidates, route.nodes | 8 | ≤ 0 (none can reach the limit) | route.nodes 0.201 |
+| groups/0 (relief-60/default) S6 | 199 | the kernel five | 7 | ≤ 0 (none can reach the limit) | grower.turns 0.672 |
+| groups/1 (relief-60/coarse) S1 | 400 | the kernel five | 6 | ≤ 0 (none can reach the limit) | hydro.cells 0.667 |
+| groups/1 (relief-60/coarse) S3 | 600 | the kernel five, route.nodes | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.094 |
+| groups/1 (relief-60/coarse) S4 | 200 | the kernel five | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.040 |
+| groups/1 (relief-60/coarse) S5 | 1790 | the kernel five, growth.proposals, growth.candidates, route.nodes | 8 | ≤ 0 (none can reach the limit) | growth.candidates 0.697 |
+| groups/1 (relief-60/coarse) S6 | 198 | the kernel five | 7 | ≤ 0 (none can reach the limit) | grower.turns 0.672 |
+| groups/2 (relief-3000/default) S1 | 399 | the kernel five | 6 | ≤ 0 (none can reach the limit) | hydro.cells 0.667 |
+| groups/2 (relief-3000/default) S3 | 597 | the kernel five, route.nodes | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.179 |
+| groups/2 (relief-3000/default) S4 | 201 | the kernel five | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.069 |
+| groups/2 (relief-3000/default) S5 | 1725 | the kernel five, growth.proposals, growth.candidates, route.nodes | 8 | ≤ 0 (none can reach the limit) | route.nodes 0.693 |
+| groups/2 (relief-3000/default) S6 | 195 | the kernel five | 7 | ≤ 0 (none can reach the limit) | field.cells 0.667 |
+| groups/3 (relief-3000/coarse) S1 | 401 | the kernel five | 6 | ≤ 0 (none can reach the limit) | hydro.cells 0.667 |
+| groups/3 (relief-3000/coarse) S3 | 600 | the kernel five, route.nodes | 6 | ≤ 0 (none can reach the limit) | route.nodes 0.179 |
+| groups/3 (relief-3000/coarse) S4 | 202 | the kernel five | 6 | ≤ 0 (none can reach the limit) | insert.attractQueries 0.036 |
+| groups/3 (relief-3000/coarse) S5 | 1733 | the kernel five, growth.proposals, growth.candidates, route.nodes | 8 | ≤ 0 (none can reach the limit) | route.nodes 0.693 |
+| groups/3 (relief-3000/coarse) S6 | 196 | the kernel five | 7 | ≤ 0 (none can reach the limit) | field.cells 0.667 |
+
+**Still unbounded: nine rows, all owed by `summaries/M0-c-06.json`** (sha256 `f3829f10…`, older than its harness, no `stageWork`):
+
+- `runs/0 (fusion)` and `runs/1 (integrated)`, each at S1 (the kernel five, hydro.cells), S3, S4 and S5 (the kernel five, route.nodes)
+- `runs/1 (integrated)` at S6 (the kernel five, grower.turns, field.cells)
+
+The other lines that moved are the coefficients the dry run would propose (nothing is written):
+
+| counter | p999 before (blocks) | p999 after (blocks) |
+|---|---|---|
+| growth.candidates | 2.800390656233632 (2) | 160.67301993619617 (6) |
+| growth.proposals | 2.8003833825294517 (2) | 160.6594469941277 (6) |
+| route.nodes | 2.0512203673791443 (4) | 19.97302693169387 (12) |
+| insert.points, insert.attractQueries, insert.placementCandidates, tx.facesWalked | unchanged (3) | unchanged (23) |
+| insert.crossings | unchanged (2) | unchanged (22) |
+
+### The committed summary
+
+`corepack pnpm bench -- worklimits --summary --date 2026-12-22` writes it from the four committed summaries in seconds, so it was
+re-written: `fd55e1f9…` → `39321cfe…`, exit 1 (the record of a failing report). It was F0's record; F0 had read M0-c-06
+`b2fd94b4e96782626be80797b31aab0fe89d47680cb98e9df26d2631d9ba7991` and M0-e-06
+`2fe14f762167ae9b475ee24e902840287059ec66d986ab8d8a1bc0d1afc565e1`, kept here because no file names them any more. It now names
+c-06 `f3829f10…`, e-06 `fe78d514…`, b-04 `05ae6332…` and k-04 `67322e4e…`.
+
+**Declared test changes.** `entry.test.ts`: the test that tied F0's record to the v3 fixture cell by cell now pins the new record, and
+the v3 fixture has a sha256 pin of its own. The hit-rate test's figures for the committed record: unbounded 29 → 9, `after` 18 →
+52, worst 1 → 1.0128 (N-12's row, which F0's older c-06 input did not have). The frozen copies were not re-frozen, and no pin on
+them moved. **Unchanged:** `workLimits.json` `8c5b12b4…`, `fixtures/workLimits.v3.json` `1b00cfbd…`, every other item's file.
+
+### Self-check (J183)
+
+One mirror, isolated, deleted at the end. Each mutant ran the folder `bench/test/worklimits` at one worker with `--bail=1`. The
+unmutated control is green. 18 of 18 red. S01 was also run on `live.test.ts` alone: its three P1 tests are red.
+
+| mutant | change | result |
+|---|---|---|
+| S01 | site read back on `work` alone | KILLED |
+| S02 | fusion read back on `work` alone | KILLED |
+| S03, S04 | both blocks read (site; fusion) | KILLED, KILLED |
+| S05, S06 | the key's stage taken without the check; the block's own stage taken | KILLED, KILLED |
+| S07, S08 | the fall-back dropped (site; fusion) | KILLED, KILLED |
+| S09 | a fusion stage the run does not drive let through | KILLED |
+| S10 | a stage without a counter gets no entry, so it is not held to the stage table | KILLED |
+| S11 | units unchecked in `stageWork` | KILLED |
+| S12 | a null `stageWork` read as absent | KILLED |
+| S13 | the fixed row not dropped | KILLED |
+| S14, S15 | hits null, or `work`'s batch count left out, once `stageWork` is read | KILLED, KILLED |
+| S16 | only a stage's first counter read | KILLED |
+| S17 | the units' quantiles read as the work per unit | KILLED |
+| S18 | the committed record edited (`beforeUnrecorded` 8 → 7) | KILLED |
+
+### Gates and refusal census
+
+`install --frozen-lockfile` 0. `lint` 0 (eslint 1328 files, probe-red ok, 9 whole-tree checks). `build` 0. Three workers.
+
+- **NEAR**, full strength, `bench/test/worklimits`, `packages/tables/test` and `bench/test/site/summary.test.ts`: 382 of 383, seed -1560485815.
+- **RELATED@1000** over `bench/src/worklimits/fit.ts`: 6 files, 117 of 118, seed -2137274960.
+- The one red in each is `bench/test/site/summary.test.ts`'s canary, on the head's declared list (J772 (7)). It re-derives a
+  town of the site harness, which does not import this folder.
+- **Scan tests** of `packages/tables/test` at 1 000 runs: 4 files, 101 of 101, seed -701622949.
+- `bench/test/worklimits` alone after the last comment edit: 99 of 99.
+
+Refusal census (the fit's refusals of the committed summaries): 0 before, 0 after. The new refusals meet malformed summaries
+only (UNLAWFUL; verdict REFUSE: the summary's owner re-runs its harness; no user reaches them).
+
+### Notes for the session
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-15 | **(S2) The dry run will still exit 1 after M0-c-06's next summary if its integrated S8 keeps its cut.candidates maximum.** That row is over the target now (N-12: 34 of 33 569, 1.013 per 1 000) and per-stage blocks do not change it. (CONFIRMED for today's summary: the entry prints both reasons.) | The margin law of N-9 and N-12, in the re-fit. | f-03b S3 |
+| N-16 | **(S2) The per-stage blocks bring thin samples with large tails into the fit.** growth.* takes its p999 (about 160.7) from relief-60 coarse alone, 594 samples; the other five blocks lie between 2.5 and 3.4. route.nodes takes 19.97 from relief-3000's S5, 195 samples. Both blocks are under J566's 1 000, while the counters' totals (8 364 and 2 384) are over it. (CONFIRMED by the record.) | N-5's open question, sample per block or per counter, decides both rows. Settle it before the re-fit. | f-03b S3 |
+
+### Closing check S2
+
+Lane `check/M0-f-03b-close-s2`, 2026-12-22. The verdict is `checks/M0-f-03b-s2.md`. This note does not fail the item.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-17 | **(close-s2) The committed summary's `sources` do not name a block's stage.** `text.ts` `summaryOf` writes { summary, at, n, p999, max }. Since the per-stage blocks are read, one group gives a counter several blocks: route.nodes has three rows per M0-e-06 group (S3, S4, S5) with the same `at`. A reader of `summaries/M0-f-03b.json` cannot tell which stage set the coefficient; the full report under PLAT_BENCH_OUT does name it. (CONFIRMED by read) | Add `stage` to the row when the summary is next re-written. | f-03b S3 |
+
+### Hardening round S2, second fix round
+
+Builder `build/M0-f-03b-fix-s3`, 2026-12-22, on the one failing line of `checks/M0-f-03b-s2.md`. (The re-fit, which this file calls
+"round S3" or "f-03b S3", is a later round and not this one.) The choices row is C-0547.
+
+| row | outcome | what changed | pins | mutants (red) |
+|---|---|---|---|---|
+| LINE 1 (Q118: once `stageWork` is there, the older `work` is not read for blocks) | **PINNED** | Tests only. `fit.ts` is unchanged (`baa48554…`). | `stagework.test.ts`, five new cases of 'what stageWork lacks is unbounded, never taken from the older work' | T17, T19, T26, T27, T28 |
+
+Each case starts from the planted summaries, checks that the older `work` still has a block for the counters at that stage, and
+takes something out of `stageWork`. The stage's row must then list exactly the missing charged counters with `after` null. The
+holder's other rows must stay bounded.
+
+| holder | taken out | listed as unbounded |
+|---|---|---|
+| M0-c-06 runs/0 | S8 deleted; S8 set to `{}` | cut.kernelCalls, cut.recursionDepth, cut.candidates |
+| M0-e-06 groups/0 | S6 deleted; S6 set to `{}` | the kernel five, grower.turns, field.cells |
+| M0-e-06 groups/0 | field.cells deleted at S6 | field.cells |
+
+**Mutants.** The closing checker's own texts (`check-M0-f-03b/s2/mut.py`), run on the folder `bench/test/worklimits` in one isolated
+mirror, since deleted. The unmutated control is green, 104 of 104.
+
+| mutant | a block is taken from the older `work` for | red tests |
+|---|---|---|
+| T17 | a missing stage, fusion | 1: M0-c-06, the stage missing |
+| T27 | a stage named `{}`, fusion | 1: M0-c-06, the stage named without a counter |
+| T19 | a missing stage, site | 1: M0-e-06, the stage missing |
+| T28 | a stage named `{}`, site | 1: M0-e-06, the stage named without a counter |
+| T26 | a missing counter, site | 3: the three M0-e-06 cases |
+| T18 (killed before this round too) | a missing counter, fusion | 3: the two M0-c-06 cases and the older test |
+
+**Gates.** `install --frozen-lockfile` 0. `lint` 0 (eslint 1328 files, probe-red ok, 9 whole-tree checks). `build` 0. Three workers,
+seed 20261222.
+
+- **NEAR**, full strength, `bench/test/worklimits`, `packages/tables/test` and `bench/test/site/summary.test.ts`: 387 of 388.
+- **RELATED@1000** over `bench/src/worklimits/fit.ts`: 6 files, 122 of 123.
+- The one red in each is `site/summary.test.ts`'s canary, on the head's declared list (J772 (7)), with the same two digests as in
+  the closing check's logs.
+- **Scan tests** of `packages/tables/test` at 1 000 runs: 4 files, 101 of 101.
+- The dry run still ends with 9 unbounded rows and exit 1. `summaries/M0-f-03b.json` `39321cfe…`, `workLimits.json` `8c5b12b4…` and
+  `fixtures/workLimits.v3.json` `1b00cfbd…` are unchanged.
+
+Refusal census (the fit on the committed summaries): 0 before, 0 after. N-15, N-16 and N-17 stand for the re-fit.
