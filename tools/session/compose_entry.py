@@ -27,15 +27,17 @@ RULES = ("THE RULES OF A HARDENING ROUND: (1) inside the item's owns and nowhere
          "tools/test_budget.py prints before each run (J819: 3 in a container that runs one lane; it replaces 'W=1'); (7) the item's notes file gains a section 'Hardening round {TAG}' with the row-by-row "
          "outcome (fixed / pinned / reported, each with its evidence and mutant), and the round's choices row names every row it closes. The CLOSING CHECKER confirms every row's outcome with its own evidence "
          "(re-reading the source note or queue row), re-kills every pin's mutant, re-measures the refusal census, and judges new findings by the blocker rule only; a row left REPORTED with a stated contract "
-         "reason is not a failing line. ")
+         "reason is not a failing line; (8) THE CLEAN ROOM (J676 (2), J825): a file under docs/validation/ that THIS ENTRY names is the managing seat's own diagnosis or measurement of plat/, handed to you by the brief: you may "
+         "open that file, and your CLEAN-ROOM row says so; nothing else under docs/validation/, docs/calibration/, docs/design/ or docs/digest-candidate/ is opened, listed or searched. Each line is whole without "
+         "the file: a seat that leaves it closed is right too. ")
 
 REDS = ("THE HEAD'S DECLARED REDS (2026-12-22), should a run of yours reach them, notes never a failing line of yours: Q152 — six tests of packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, "
         "hardening-s15.test.ts, restage.test.ts ×2); Q191 and Q206 — SEED-DEPENDENT, the same item's derived.test.ts ('straight lanes …', at some seeds 'bent lanes and slits …') and testkit's "
         "arr-bands/agreement-tilerings.test.ts; Q211 and Q212 — SEED-DEPENDENT, kernel/test/arr/booleans-buffers/buffer.test.ts's property over random chains and testkit's "
         "arr-booleans-buffers/agreement-buffer.test.ts's cap on insertChain's refusals; Q210 — packages/site/test/terrain/range.test.ts's one-door scan (M0-e-02 S5, in flight, is its fix); J176 — the "
         "reference-machine tests of bench/test/calibrate, host and timing; bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs or edits a summary); Q202 — the seven 'later rungs' cases of "
-        "packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength only (M0-c-02 S7, in flight, is their fix); and Q209's two LOAD FLAKES — bench/test/timing-phase/script.test.ts's real-detector case and "
-        "packages/layout/test/districts/perimeter.test.ts's 'equals §3.4's buffer …' (M0-t-00 S2 and M0-e-04 S6, in flight, are their fixes): a red of either is re-run alone before it is charged. A red "
+        "packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength only (M0-c-02 S7, in flight, is their fix); and Q209 (b)'s LOAD FLAKE — "
+        "packages/layout/test/districts/perimeter.test.ts's 'equals §3.4's buffer …' (M0-e-04 S6, in flight, is its fix; (a), the timing script's real-detector case, is FIXED on the head, J825): re-run alone before it is charged. A red "
         "outside this list is re-run alone at its seed, and on the round's base in a mirror, before it is charged to the round. ")
 
 SCAN = ("THE SCAN TESTS (J812): `vitest related` cannot see a test that READS sources from disk (a type-checked scan, a census of a package's files) — so, besides NEAR and RELATED@1000, every seat of this "

@@ -41,9 +41,9 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   packages/site/test/terrain/range.test.ts's one-door scan (M0-e-02 S5 fixes it); J176 — bench/test/calibrate, host and
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
   or edits a summary); Q202 — the seven 'later rungs' cases of packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength
-  only (M0-c-02 S7 fixes them); Q209's two load flakes — bench/test/timing-phase/script.test.ts's real-detector case and
-  packages/layout/test/districts/perimeter.test.ts's 'equals §3.4's buffer …' (M0-t-00 S2 and M0-e-04 S6 fix them): re-run
-  alone before it is charged to a round.
+  only (M0-c-02 S7 fixes them); Q209 (b)'s load flake —
+  packages/layout/test/districts/perimeter.test.ts's 'equals §3.4's buffer …' (M0-e-04 S6 fixes it; (a) is fixed, J825):
+  re-run alone before it is charged to a round.
 
 **E. The refuter.** One fresh Agent (general-purpose, model opus) that gets the draft, not your conclusions: it tries to REFUTE each line on the
 tree — a cite that is not there, a pin that is green without the fix, a mutant that is equivalent, a fix shape that refuses or moves
