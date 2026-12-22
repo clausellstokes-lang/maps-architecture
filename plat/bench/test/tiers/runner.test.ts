@@ -2,8 +2,8 @@
 // normalised figure more than 10 % over fails over budget: 11 % fails, 9 % and exactly 10 % pass — for a job and for
 // the tier), the projection (the 16-core tiers judged on CPU time ÷ 16 and marked projected; the PR tier on wall-clock),
 // the fallback switch (fuzz and seeds reduced, the constructive set never cut; refused by runTier itself outside
-// tier:pr, Q175 (d); one reading of the switch, only `true` on, Q201), the verdict, the not-built and refused cases
-// and the manifest's structural problems.
+// tier:pr, Q175 (d); one reading of the switch, only `true` on, in runTier, Q201, and in applyFallback, N-16), the
+// verdict, the not-built and refused cases and the manifest's structural problems.
 import { readdirSync } from 'node:fs';
 import { afterAll, describe, expect, it } from 'vitest';
 import { applyFallback, budgetGates, FALLBACK_SIZES, judgeBudget, logName, manifestProblems, OVER_BUDGET_TOLERANCE, PROJECTION_CORES, runTier } from '../../src/tiers/runner.js';
@@ -182,6 +182,16 @@ describe('the fallback switch (§13.8: B-CITY-lite 25 seeds, random fuzz 5 × 10
     const off = applyFallback(jobs(), false);
     expect([...off.sizes.values()]).toEqual([10_000, 50, 10, 10, null]);
     expect(off.record).toEqual({ applied: false, changed: [] });
+  });
+
+  // N-16 (Q214 (b)): applyFallback is exported through the barrel, so it reads its own switch as `on === true`: a
+  // non-boolean a direct caller forced past the type is OFF — no size cut, and `applied` the boolean false, never the raw
+  // value. runTier's reading (Q201, below) cannot show this: it hands over a boolean.
+  it('N-16: applyFallback called directly with a truthy non-boolean (1, "yes") is off: every size as declared, applied the boolean false', () => {
+    for (const forced of [1, 'yes'] as unknown as boolean[]) {
+      const { sizes, record } = applyFallback(jobs(), forced);
+      expect([[...sizes.values()], record], JSON.stringify(forced)).toEqual([[10_000, 50, 10, 10, null], { applied: false, changed: [] }]);
+    }
   });
 
   it('a run with the switch hands each job its reduced size, the constructive job its own, and reports it applied', async () => {
