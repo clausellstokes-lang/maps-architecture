@@ -26,7 +26,7 @@
 | FA | session_01FE9mEvmiuoWgioek6iAAw1 | `wip/child-s5s4-plan-first` | THE SECOND SPEED TRIAL: S5 (walls, strips, growth) and S4 (main routes), Q129 and Q130 (docs/validation/s5-s4-speed-2026-12-22/) |
 | FB | session_01FE9mEvoMtCr8jjygqZd5Fr | `wip/child-m1spec` | M1's BUILD SPEC, a draft (docs/build-prep/M1/; launch-FB.md; J834): the hand-downs, the refreshed inventory, the plan, the items, a validator, the check |
 | FC | session_01FE9mEtVH99jsMDzYhYR84w | `wip/child-a11s9` | SPEC M0-a-11 S9: the medial line of a long narrow water face (Q221, Q197 (a), (d)); docs/validation/spec-a11-s9-2026-12-22/BRIEF.md |
-| FD | PENDING | `wip/child-d07s2` | M0-d-07 S2: the determinism lint, six lines (rows L14, L15; docs/validation/older-rows-2026-12-22/) |
+| FD | session_01FE9mEwcGuNPGxVfz89qRyx | `wip/child-d07s2` | M0-d-07 S2: the determinism lint, six lines (rows L14, L15; docs/validation/older-rows-2026-12-22/) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

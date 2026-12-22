@@ -197,7 +197,8 @@
     "build/M0-a-05-fix-s18",
     "check/M0-a-05-close-s18"
    ],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "drafted; sorts the 49 retrace rows, then waits for the landing of M0-a-05 S16 (J837)"
   },
   {
    "letter": "EW",
@@ -271,9 +272,9 @@
   },
   {
    "letter": "FD",
-   "session": "PENDING",
+   "session": "session_01FE9mEwcGuNPGxVfz89qRyx",
    "branch": "wip/child-d07s2",
-   "created": "2026-12-22T18:55:00Z",
+   "created": "2026-12-22T18:52:17Z",
    "round": "M0-d-07 S2: the determinism lint, six lines (rows L14, L15; docs/validation/older-rows-2026-12-22/)",
    "lanes": [
     "build/M0-d-07-fix-s2",
