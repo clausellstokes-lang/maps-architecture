@@ -165,3 +165,36 @@ this: refused → committed) — whichever lands second re-records on the other'
   landing with RQ2's leg 3 is the parent's.
 - **F — the number.** RQ2's leg 3 is drafted as 'M0-a-05 S15', a tag the router round used; this draft is s18
   (provisional).
+
+## 8 After the refuter (`review.md`; every numbered change stands and is folded)
+
+`measured/census-after-review.tsv` restates each census case; `measured/refuter/` and `probes/refuter/` hold the
+refuter's runs and probes. Sections 3 – 5 above are the measure BEFORE the review; where they differ, this section is
+the claim.
+
+- **R1 (certificate, a thin gap between two edges that share no vertex) — stands.** §3.10's one-ring lets two edges
+  with a common neighbour stand nearer than minEdge; `certify` joined a seat-to-seat arc only for hosts sharing a vertex.
+  Constructed arena T1 is cut by the prototype and commits today. All 48 wall cuts survive the fix (the refuter's
+  re-run). The prototype in `probes/` is left as measured; LINE 3 builds the certificate with the arc joined.
+- **R2 (certificate, one segment read alone) — stands.** Another segment of the same chain can restore an exemption
+  (T2 commits today). With every segment's gates admitted, 31 of the 48 wall rows stay cut and 17 do not
+  (`measured/refuter/ref-keys17.txt`, all eight conflict rows among them): those 17 are OPEN, not shown routable. The
+  three CITY cuts are one-segment chains and stand. §1 (A)'s sentence "one cut segment and the chain has no lawful
+  commit" is withdrawn in that form: the chain must be certified jointly.
+- **R3 (the routable count) — stands.** The build's judges had no row for a retrace of the chain's own path: 48 of
+  the 104 gate-only builds walk an edge of it twice, and in 43 cases the fifth pass ends at the chain-level retrace,
+  where a per-segment reading has nothing to run on. Claimed now: 53 (30 mandatory, 23 optional) built, judged, no
+  retrace, the fifth pass ending on a segment; 3 more (mandatory) without a retrace but ending at the chain-level one.
+- **R4 (LINE 2's place) — stands.** Before the first pass the test would override other refusals (73 + 163 on seed
+  5309); it is drafted now only where the sequence has ended in a refusal for the bound.
+- **R5 – R8 — stand** and are in the lines (the optional wording; the hot pixel on the run's route; the soundness
+  property as a chain step; router.test.ts's NOSEAT_S).
+
+**The census after the review:** provably not 48 (17 outside L0 + 31 walls); routable as this round reaches them 53
+(+ 3); OPEN 92 (49 built only with a retrace, 17 unproven walls, 26 neither). The router set, Q211 and the trio's
+class-C case are as in §3 (the seven set builds and the two others were not re-judged for a retrace by the refuter:
+LINE 1's pins require it). What held under attack: 0 cuts on 14 967 segments of the kernel's own commits; LINE 2's
+condition met by no commit in 20 000 cases; the closed points, the start and end sets, the counts and the cites.
+
+Question D grows accordingly: the OPEN list is 92 + 4, and the chains whose only build retraces their own path
+(49) are the next thing to decide — whether a cut back of the chain's path belongs in the gate route.
