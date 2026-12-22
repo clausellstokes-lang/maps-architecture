@@ -5,9 +5,9 @@
 // only at its attach points. The wall, existing-fabric and land-value factors are 1 at S3 at epoch 0 (no wall, no
 // fabric yet; the land value's rows are M1's), and the water pull multiplies the field T only, never a route (§4.3).
 // Choices: C-0201.
-import { CONCERNS, hexLattice, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
+import { CONCERNS, hexLattice, orient2d, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
 import { terrainSampler } from '@plat/site';
-import { distToSegment, insideRing, quot, segmentMeetsRing, type XY } from './geom.js';
+import { distToSegment, insideRing, quot, segmentMeetsRing, segmentsMeet, type XY } from './geom.js';
 import type { Costs, Lattice, PlannedReservation, Site } from './types.js';
 
 /** cos 30°: a deck edge runs within 30° of its deck's direction (C-0201 (4)). */
@@ -64,21 +64,88 @@ function boxMeets(box: readonly number[], a: XY, b: XY): boolean {
 }
 
 /**
- * §4.3's edge cost of ab (cm-weighted): length × (1 + k_slope · slope²) × the water factor × the reservation factor,
- * +∞ where impassable. `slope` is the rise over the run between the two ends' heights.
+ * A ring with its sides listed by rows of height: `sides[k]` holds, in ring order, the index of every side whose closed
+ * span of heights reaches the row `rowOf` numbers k. `rowOf` never falls as y rises, so a side stands in the row of
+ * every height it spans. The ring is not edited while its listing is read.
  */
-export function edgeCost(costs: Costs, a: XY, b: XY, ha: number, hb: number, spacingCm: number, boxes?: { water: number[][]; reserved: number[][] }): number {
+interface RingRows {
+  readonly ring: readonly XY[];
+  readonly box: readonly number[];
+  readonly sides: readonly (readonly number[])[];
+  readonly rowOf: (y: number) => number;
+}
+
+/** The rings `buildLattice` tests its edges against, each with its rows: the water faces and the reservations. */
+interface PreparedRings {
+  readonly water: readonly RingRows[];
+  readonly reserved: readonly RingRows[];
+}
+
+/** Lists a ring's sides by rows `rowCm` high from its lowest vertex. */
+function rowsOf(ring: readonly XY[], rowCm: number): RingRows {
+  const box = boxOf(ring);
+  const rowOf = (y: number): number => Math.floor(quot(y - box[1], rowCm, 'length', 'side row'));
+  const sides: number[][] = [];
+  for (let i = 0; i < ring.length; i += 1) {
+    const a = ring[i];
+    const b = ring[i + 1 === ring.length ? 0 : i + 1];
+    const top = rowOf(Math.max(a.y, b.y));
+    while (sides.length <= top) sides.push([]);
+    for (let k = rowOf(Math.min(a.y, b.y)); k <= top; k += 1) sides[k].push(i);
+  }
+  return { ring, box, sides, rowOf };
+}
+
+/**
+ * `insideRing(ring, q, true)` read from q's own row: a side that does not span q's height neither holds q nor counts in
+ * the parity, so leaving it out changes nothing.
+ */
+function insideRows(r: RingRows, q: XY): boolean {
+  const { ring } = r;
+  let inside = false;
+  for (const i of r.sides[r.rowOf(q.y)] ?? []) {
+    const a = ring[i];
+    const b = ring[i + 1 === ring.length ? 0 : i + 1];
+    if (Math.min(a.y, b.y) > q.y || Math.max(a.y, b.y) < q.y) continue;
+    const o = orient2d(a.x, a.y, b.x, b.y, q.x, q.y);
+    if (o === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x)) return true;
+    if (a.y > q.y !== b.y > q.y && (b.y > a.y ? o > 0 : o < 0)) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * `segmentMeetsRing(ring, a, b)` read from the edge's own rows: a side that meets ab shares a height with it, so it
+ * stands in one of the rows from ab's lower end to its upper one.
+ */
+function segmentMeetsRows(r: RingRows, a: XY, b: XY): boolean {
+  if (insideRows(r, a) || insideRows(r, b)) return true;
+  const { ring } = r;
+  const first = Math.max(0, r.rowOf(Math.min(a.y, b.y)));
+  const last = Math.min(r.sides.length - 1, r.rowOf(Math.max(a.y, b.y)));
+  for (let k = first; k <= last; k += 1) {
+    for (const i of r.sides[k]) {
+      if (segmentsMeet(a, b, ring[i], ring[i + 1 === ring.length ? 0 : i + 1])) return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * §4.3's edge cost of ab (cm-weighted): length × (1 + k_slope · slope²) × the water factor × the reservation factor,
+ * +∞ where impassable. `slope` is the rise over the run between the two ends' heights. `rings` are `costs`' own rings
+ * with their rows: the same answer from fewer sides; without them every side of every ring is read.
+ */
+export function edgeCost(costs: Costs, a: XY, b: XY, ha: number, hb: number, spacingCm: number, rings?: PreparedRings): number {
   const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
   const slope = quot(Math.abs(hb - ha), len, 'length', 'edge slope');
   let cost = len * (1 + costs.kSlope * slope * slope);
   for (let r = 0; r < costs.reservations.length; r += 1) {
-    if (boxes !== undefined && !boxMeets(boxes.reserved[r], a, b)) continue;
-    if (segmentMeetsRing(costs.reservations[r].ring, a, b)) return Infinity;
+    if (rings === undefined ? segmentMeetsRing(costs.reservations[r].ring, a, b) : boxMeets(rings.reserved[r].box, a, b) && segmentMeetsRows(rings.reserved[r], a, b)) return Infinity;
   }
   let wet = false;
   for (let w = 0; w < costs.water.faces.length && !wet; w += 1) {
-    if (boxes !== undefined && !boxMeets(boxes.water[w], a, b)) continue;
-    if (segmentMeetsRing(costs.water.faces[w], a, b)) wet = true;
+    if (rings === undefined ? segmentMeetsRing(costs.water.faces[w], a, b) : boxMeets(rings.water[w].box, a, b) && segmentMeetsRows(rings.water[w], a, b)) wet = true;
   }
   if (wet) {
     if (!alongDeck(costs, a, b, spacingCm)) return Infinity;
@@ -142,7 +209,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
     heights[i] = sampler.heightAt(points[i]);
     slope[i] = sampler.slopeAt(points[i]);
   }
-  const boxes = { water: costs.water.faces.map(boxOf), reserved: costs.reservations.map((r) => boxOf(r.ring)) };
+  const rings: PreparedRings = { water: costs.water.faces.map((f) => rowsOf(f, spacingCm)), reserved: costs.reservations.map((r) => rowsOf(r.ring, spacingCm)) };
 
   const interior = new Uint8Array(n);
   const rim = new Uint8Array(n);
@@ -162,7 +229,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
       degree += 1;
       const a = points[i];
       const b = points[j];
-      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes);
+      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, rings);
       const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
       slot[6 * i + d] = targets.length;
       targets.push(j);
@@ -220,7 +287,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
 
   const water = new Uint8Array(n);
   for (let w = 0; w < costs.water.faces.length; w += 1) {
-    const box = boxes.water[w];
+    const box = rings.water[w].box;
     for (let i = 0; i < n; i += 1) {
       const p = points[i];
       if (p.x < box[0] || p.x > box[2] || p.y < box[1] || p.y > box[3]) continue;

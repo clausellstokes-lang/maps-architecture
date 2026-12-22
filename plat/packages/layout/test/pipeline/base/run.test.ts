@@ -44,6 +44,7 @@ import {
   type S3Commit,
   type S3Slice,
 } from '../../../src/index.js';
+import { maskByLocate } from './support.js';
 
 const SIZE = { areaHa: 900, walledHa: 30 } as const;
 /**
@@ -582,6 +583,8 @@ describe('S1 (10) runs in the registered S1, after the water (C-0165 (5); C-0264
     const mask = waterMask(river.model.kernel, river.model.data.get('terrain') as Terrain, terrainParams(tableView(), 'CITY'), river.model.data.get('water') as WaterSet);
     expect(mask).toBeDefined();
     if (mask === undefined) return;
+    // on the finished town, whose shores carry the finer levels' vertices too, the mask is the definition's
+    expect(mask).toEqual(maskByLocate(river.model.kernel, river.model.data.get('terrain') as Terrain, terrainParams(tableView(), 'CITY'), river.model.data.get('water') as WaterSet));
     const wet = [...mask.keys()].filter((c) => mask[c] === WATER_CELL);
     expect(wet.length).toBeGreaterThan(0);
     for (const c of wet) expect([rr.wellYield[c], rr.timber[c], rr.fertile[c], rr.fish[c]]).toEqual([0, 0, 0, 0]);
