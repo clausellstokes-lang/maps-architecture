@@ -1,23 +1,23 @@
 {
   "schema": "plat-landed-record/1",
   "item": "check-M0-e-02-notes",
-  "lane": "check/M0-e-02-close-s3",
-  "lanes": ["check/M0-e-02-consolidate-close-1", "check/M0-e-02-close-s1", "check/M0-e-02-close-s2", "check/M0-e-02-close-s3"],
+  "lane": "check/M0-e-02-close-s5",
+  "lanes": ["check/M0-e-02-consolidate-close-1", "check/M0-e-02-close-s1", "check/M0-e-02-close-s2", "check/M0-e-02-close-s3", "check/M0-e-02-close-s5"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-13T03:33:33.608Z",
+  "date": "2026-12-22T22:10:40.688Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-e-02-notes.md"],
   "counts": { "created": 0, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-e-02-notes.md", "status": "changed", "sha256": "e56d630e88aefdf5494c99e913697c84a5c19f774466ac26f59d8236c5eb6769", "size": 105012 }
+    { "path": "plat/docs/build/checks/M0-e-02-notes.md", "status": "changed", "sha256": "19f2fddfdeb1048324924b5e52cd8556981eeca0b1c86ac75de085c0bc5a85a3", "size": 136940 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0476", "L-0580", "L-0821", "L-0822", "L-0848"],
-      "lines": ["051600c909ff1a6c", "5ba2ac64f47d17bf", "0bee94a742a59538", "c220a9208dc0bf4b", "85f9908bc4ced6f1"],
-      "removed": []
+      "ids": ["L-0476", "L-0580", "L-0821", "L-0822", "L-0848", "L-0919"],
+      "lines": ["051600c909ff1a6c", "5ba2ac64f47d17bf", "0bee94a742a59538", "c220a9208dc0bf4b", "85f9908bc4ced6f1", "0203740f87937ddc"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     }
   ]
 }
