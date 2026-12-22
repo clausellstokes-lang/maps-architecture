@@ -99,10 +99,10 @@ removes or demotes under anything finer, no second record after any commit (inte
 | change | what became of it |
 |---|---|
 | 1 | FOLDED, the serious one: the row alone straightened a chain that a join, a second role or a warp had bent (380.75 cm; an invalid arena once). S13 LINE 2 has a bound of 1.42 cm; the five cases are pins. Run again here: J, R, S unmoved, the recipe 0 of 700 random and 0 of 1 758 orders, the ring keeps its 295 points |
-| 2 | declared, not closed: a joined or warped bend of 0.71 to 1.42 cm. FOR THE PARENT TO RULE: letting rekey and warp write the row would close it and give up 'insertChain, and nothing else' |
+| 2 | declared, not closed: a joined or warped bend of 0.71 to 1.42 cm. RULED: accepted, insertChain and nothing else writes the row; the count at CITY is in S13's header |
 | 3, 4, 5, 6, 13, 14 | folded in S13 LINES 1 and 2, and S11 LINE 10 |
 | 7, 8, 10, 11 | folded in S21; its row counts are to be measured again |
-| 9 | folded as proposed (the re-insertion compared with the rows taken out). FOR THE PARENT TO RULE: it reads §13.1 as a sentence about geometry |
+| 9 | RULED THE OTHER WAY: the write changes, not the test (§3.6, item 130 (e)). S21 writes a row only where the insertion laid an edge or gave it the entity's row; `probe/seam.mts`, and snapRound.test.ts green as it stands |
 | 12 | folded in S11 LINE 10 and built: on a shared stretch `to`'s profile holds |
 | 15 | folded in design-rule-3.md |
 | 16 | the logs are in `evidence/`, or the figure is gone |
@@ -130,12 +130,10 @@ a vertex the removal itself makes.
 | **layout/growth/prune.ts, the trim** | **yes**: it cuts a street at the stage boundary and removes the rest, whatever met that rest. The cut makes a new vertex; a street that joins beyond it at a sharp angle (30°, the least allowed, to about 74°) passes within 25 cm of a cut made 26 to 50 cm before the junction | the same: the WHOLE stage's trim and prune are lost, silently but for the count |
 | kernel, faces/merge.ts and arr/ (through `rewriteRows`) | their own item's rows, in one batch | the batch is refused |
 
-`clearFiner` has no caller in site, layout or model; layout/enceinte/trace.ts and site/water/faces.ts call `retypeEdges` to add rows only. **The trim is a line** (M0-c-05): `probe/trimcut.mts` runs its two calls on the bare
+`clearFiner` has no caller in site, layout or model; layout/enceinte/trace.ts and site/water/faces.ts call `retypeEdges` to add rows only. **The trim is a round of its own, `spec-M0-c-05-S8.json`** (round S6's census met no refusal in 774 trims of 404 runs, so the class is latent): `probe/trimcut.mts` runs its two calls on the bare
 kernel, and the commit is refused at 30° with the cut 30, 40 and 49 cm before the junction, and at 45° with 30 (`evidence/trimcut.log`);
 at 26 cm and nearer the cut lands on the junction, and at 60° and more nothing is refused. Its second half: the street that met the removed part is
 left joined to nothing. Not counted at CITY: the four runs have no refused batch in the commit count, which cannot show one.
-Proposed text: *the trim reads the ways that meet the part it removes; where the cut lies within 50 cm of such a junction it cuts AT the
-junction, and a street that would be left joined to nothing goes with the part or keeps it.*
 
 ## Part 2: M0-a-06 S12 (the draft; its lines are now in S11)
 

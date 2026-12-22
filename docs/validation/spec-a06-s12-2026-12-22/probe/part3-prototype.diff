@@ -1,16 +1,18 @@
 diff -ru spec-wt/plat/packages/kernel/src/insert/insertChain.ts p7/plat/packages/kernel/src/insert/insertChain.ts
 --- spec-wt/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 19:19:52.337025632 +0000
-+++ p7/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 20:05:14.528224415 +0000
-@@ -68,6 +68,8 @@
++++ p7/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 21:31:48.170720013 +0000
+@@ -68,6 +68,10 @@
    pointOf,
    roleIdOf,
    roleInfo,
++  rowElement,
++  rowsOfKey,
 +  rowsOn,
 +  VERTEX_SPLIT,
    type HalfEdgeId,
    type Plat,
    type RoleRow,
-@@ -113,6 +115,8 @@
+@@ -113,6 +117,8 @@
  import { chainCorner, wedgeOutcome } from './wedge.js';
  import { setVerticesOut } from '../arena/write.js';
  
@@ -19,7 +21,34 @@ diff -ru spec-wt/plat/packages/kernel/src/insert/insertChain.ts p7/plat/packages
  const ATTRACT = LATTICE.attractCm;
  const ATTRACT_SQ = LATTICE.attractCm * LATTICE.attractCm;
  /** The kernel's three assertion prefixes (insert's `check`, the arena's, the index's): a throw carrying one inside the op becomes E_INVARIANT, C-0215. */
-@@ -1583,6 +1587,72 @@
+@@ -1218,6 +1224,26 @@
+   // becomes the op's E_INVARIANT refusal with the check's message, everything undone (C-0215); any other throw (a staged
+   // branch's notBuilt, a programming error) is not caught.
+   const run = (): KernelResult<ChainInsert> => {
++    // EMULATION: the runs the chain's (role, entity) rows stand on before this insertion, as segments (a split keeps them)
++    const oldRuns = new Map<string, number[][]>();
++    for (const r of roles) {
++      const h = handleOf(p, r.entity);
++      if (h < 0 || roleInfo(roleIdOf(r.role)).indexed) continue;
++      oldRuns.set(`${r.role}|${r.entity}`, rowsOfKey(p, roleIdOf(r.role), h, 0).map((q) => {
++        const e = 2 * rowElement(p, q), O = p.halfEdges.origin, X = p.vertices.x, Y = p.vertices.y;
++        return [X[O[e]], Y[O[e]], X[O[e ^ 1]], Y[O[e ^ 1]]];
++      }));
++    }
++    const laid = (v: VertexId, e: number): boolean => outgoing(p, v).some((h) => p.halfEdges.level[h >> 1] <= n && rowsOn(p, 'edge', h).some((x) => {
++      if (p.roles.entity[x] !== e || p.roles.level[x] > n) return false;
++      const name = roleInfo(p.roles.kind[x]).name;
++      if (!roles.some((y) => y.role === name && handleOf(p, y.entity) === e)) return false;
++      const a = p.halfEdges.origin[h], b = p.halfEdges.origin[h ^ 1], mx = (p.vertices.x[a] + p.vertices.x[b]) / 2, my = (p.vertices.y[a] + p.vertices.y[b]) / 2;
++      return !(oldRuns.get(`${name}|${roles.find((y) => handleOf(p, y.entity) === e)?.entity ?? ''}`) ?? []).some(([ax, ay, bx, by]) => {
++        const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l === 0 ? 0 : Math.max(0, Math.min(1, ((mx - ax) * dx + (my - ay) * dy) / l));
++        return Math.hypot(mx - ax - t * dx, my - ay - t * dy) <= 1;
++      });
++    }));
+     /**
+      * The re-landing (C-0209): the segment from `a` (input index `aIdx`) to the vertex of input index `bIdx` keeps clearance on no route,
+      * and an end of it is a free vertex this op just placed (its mark before that landing given): that end is re-landed
+@@ -1583,6 +1609,73 @@
        if (h >= 0 && carriesRow(p, v, roleIdOf(kn.role), h, kn.ordinal)) continue;
        addRole(p, v, { role: kn.role, entity, ordinal: kn.ordinal }, n);
      }
@@ -68,7 +97,7 @@ diff -ru spec-wt/plat/packages/kernel/src/insert/insertChain.ts p7/plat/packages
 +      }
 +      for (const v of new Set([...placed, ...bent])) {
 +        if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
-+        const es = outgoing(p, v).map((h) => rowsOn(p, 'edge', h).map((x) => p.roles.entity[x]));
++        const es = outgoing(p, v).filter((h) => p.halfEdges.level[h >> 1] <= n).map((h) => rowsOn(p, 'edge', h).filter((x) => p.roles.level[x] <= n).map((x) => p.roles.entity[x]));
 +        for (const ent of ents) {
 +          const e = handleOf(p, ent);
 +          const on = es.filter((x) => x.includes(e));
@@ -84,6 +113,7 @@ diff -ru spec-wt/plat/packages/kernel/src/insert/insertChain.ts p7/plat/packages
 +          }
 +          if (e < 0 || on.length !== 2 || (WIDE ? !es.some((x) => x.some((f) => f !== e)) : !on[0].some((f) => f !== e && on[1].includes(f)))) continue;
 +          if (carriesRow(p, v, roleIdOf('shape' as never), e, 0)) continue;
++          if ((globalThis as any).process?.env?.OLDRUN !== '1' && !laid(v, e)) continue;
 +          addRole(p, v, { role: 'shape' as never, entity: ent }, n);
 +          (globalThis as any).__shapeWrites = ((globalThis as any).__shapeWrites ?? 0) + 1;
 +        }

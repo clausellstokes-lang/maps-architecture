@@ -11,7 +11,8 @@ second paragraph and the level read in the last one are the parent's rulings (J8
 >
 > **Who writes the row.** `insertChain`, and nothing else: no stage, record or caller writes or names it. At the chain's commit it writes
 > one row, at the batch's level, for each entity of the chain, on each flagged vertex that is the chain's own, where the chain lies on
-> exactly two of the vertex's edges and another entity meets it. A vertex is the chain's own when one of the chain's points landed there,
+> exactly two of the vertex's edges and another entity meets it, if this insertion laid one of the two or gave it the entity's row: a chain
+> given again is the run it already has, and writes nothing (§3.6). A vertex is the chain's own when one of the chain's points landed there,
 > or when the chain's path bends there: it leaves the segment between the chain's neighbouring own vertices by more than the hot pixel
 > (0.71 cm). Where the path stays within the hot pixel the chain was split, and no row is written.
 >
