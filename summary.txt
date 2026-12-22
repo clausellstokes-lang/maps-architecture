@@ -1,0 +1,22 @@
+install rc=0
+run: edge 18..35 step 100 workers 3 size city tree 00a132cf start 2026-12-22T17:22:34Z
+edge: 180 chunks, 18 fixtures, 18000 runs
+  [18] EP-01/S5a/collinear: 1000 seeds; refused-safe 1000; 925 ms a run
+  [19] EP-01/S5a/coincident: 1000 seeds; absorbed 1000; 601 ms a run
+  [20] EP-01/S5b/zero-length: 1000 seeds; refused-safe 1000; 1858 ms a run
+  [21] EP-01/S5b/zero-area: 1000 seeds; absorbed 1000; 1038 ms a run
+  [22] EP-01/S5b/self-touching: 1000 seeds; refused-safe 1000; 2013 ms a run
+  [23] EP-01/S5b/collinear: 1000 seeds; absorbed 1000; 978 ms a run
+  [24] EP-01/S5b/coincident: 1000 seeds; absorbed 1000; 969 ms a run
+  [25] EP-01/S5c/zero-length: 1000 seeds; laddered 1000; 861 ms a run
+  [26] EP-01/S5c/zero-area: 1000 seeds; absorbed 1000; 925 ms a run
+  [27] EP-01/S5c/self-touching: 1000 seeds; left-out 1000; 817 ms a run
+  [28] EP-01/S5c/collinear: 1000 seeds; absorbed 1000; 870 ms a run
+  [29] EP-01/S5c/coincident: 1000 seeds; absorbed 1000; 898 ms a run
+  [30] EP-01/S5d/zero-length: 1000 seeds; laddered 1000; 2256 ms a run
+  [31] EP-01/S5d/zero-area: 1000 seeds; absorbed 1000; 2512 ms a run
+  [32] EP-01/S5d/self-touching: 1000 seeds; laddered 3 left-out 997; 2337 ms a run
+  [33] EP-01/S5d/collinear: 1000 seeds; absorbed 1000; 2142 ms a run
+  [34] EP-01/S5d/coincident: 1000 seeds; absorbed 1000; 2090 ms a run
+  [35] EP-01/S6/zero-length: 1000 seeds; absorbed 1000; 704 ms a run
+end 2026-12-22T20:07:47Z
