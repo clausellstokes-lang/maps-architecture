@@ -5,7 +5,7 @@
   "lanes": ["build/M0-f-02a", "build/M0-f-02a-fix1", "build/M0-f-02a-fix-s1", "session/n24-givers-1", "session/f02a-seam-1", "build/M0-f-02a-fix-s2", "session/f02a-seam-2", "build/M0-f-02a-fix-s3", "build/M0-f-02a-fix-s4"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-13T09:05:21.474Z",
+  "date": "2026-11-13T02:04:19.291Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/tiers/", "plat/bench/test/tiers/", "plat/bench/src/tier-jobs/ (the job lists: the PR list filled here; the nightly and milestone lists declared with `not built` entries, handed over)"],
   "counts": { "created": 10, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -25,14 +25,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0263", "L-0271", "L-0629", "L-0728", "L-0767", "L-0771", "L-0834", "L-0862"],
-      "lines": ["3899ecdb25cee38a", "f228641c7b0c9445", "b7168e7a0de32497", "65ed37e9e2d2ed5f", "2499c597dfebf29c", "523354ee4e5278b6", "dac13d461b1edf31", "5d167358f233e964"],
+      "ids": ["L-0263", "L-0271", "L-0629", "L-0728", "L-0767", "L-0771", "L-0834", "L-0839"],
+      "lines": ["3899ecdb25cee38a", "f228641c7b0c9445", "b7168e7a0de32497", "65ed37e9e2d2ed5f", "2499c597dfebf29c", "523354ee4e5278b6", "dac13d461b1edf31", "ba56b685e225f82d"],
       "removed": []
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0241", "C-0411", "C-0476", "C-0504", "C-0516"],
-      "lines": ["9593d9d713248335", "7414b6a63f1e97e4", "d282dbef7b2c74c6", "383692f07c0a72cd", "1cf3e139e707eb07"],
+      "ids": ["C-0241", "C-0411", "C-0476", "C-0504", "C-0506"],
+      "lines": ["9593d9d713248335", "7414b6a63f1e97e4", "d282dbef7b2c74c6", "383692f07c0a72cd", "84e21493c8a263d9"],
       "removed": []
     }
   ]

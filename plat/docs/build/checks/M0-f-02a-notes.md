@@ -200,7 +200,7 @@ the item.
 ## Hardening round S4 (lane `build/M0-f-02a-fix-s4`, 2026-11-13; J237 (2), J186, J192, J238, J264, J290 / N-58, J263 Q1 / Q6, J443: leg 2 of the merged round M0-d-08 S2 → M0-f-02a S4 → M0-a-11 S8; the session's record J800, pass B)
 
 One row, read whole by its own grep: **Q201** (`docs/M0-FIX-QUEUE.md`; this file's 'Closing check S3' N-15 and
-`checks/M0-f-02a-s3.md` (3)). Choices row C-0516. Inside the owns only: `bench/src/tiers/runner.ts`,
+`checks/M0-f-02a-s3.md` (3)). Choices row C-0506. Inside the owns only: `bench/src/tiers/runner.ts`,
 `bench/test/tiers/runner.test.ts`. Round S3's refusal of `fallback: true` off `tier:pr` and its message stand
 unchanged (its pins green); the relabelled `tier: 'pr'` manifest carrying nightly jobs stays REPORTED by S3 (the
 manifest's own lie, not this line's).

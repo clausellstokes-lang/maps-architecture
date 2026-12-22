@@ -5,7 +5,7 @@
   "lanes": ["build/M0-d-08", "build/M0-d-08-fix1", "build/M0-d-08-fix-s1", "build/M0-d-08-fix-s2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-13T09:04:51.793Z",
+  "date": "2026-11-13T01:37:51.482Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/testkit/src/determinism/", "plat/packages/testkit/test/determinism/"],
   "counts": { "created": 15, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -30,14 +30,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0164", "L-0170", "L-0589", "L-0860"],
-      "lines": ["410420fb7951e0bf", "83d35cbfffc53ce3", "c503d3b8ea93393a", "7f9f8ed8be1145c6"],
+      "ids": ["L-0164", "L-0170", "L-0589", "L-0837"],
+      "lines": ["410420fb7951e0bf", "83d35cbfffc53ce3", "c503d3b8ea93393a", "9ff46e2c66ce47a5"],
       "removed": []
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0199", "C-0203", "C-0391", "C-0515"],
-      "lines": ["57417f05f6b4c370", "06549c509cebbdf4", "82e24a364d02cb17", "193ac9b746a565ef"],
+      "ids": ["C-0199", "C-0203", "C-0391", "C-0505"],
+      "lines": ["57417f05f6b4c370", "06549c509cebbdf4", "82e24a364d02cb17", "051873465a9a3a34"],
       "removed": []
     }
   ]
