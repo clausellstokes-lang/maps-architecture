@@ -1,0 +1,8 @@
+install rc=0
+run: site 201..250 step 3 workers 3 size city tree 00a132cf start 2026-12-22T16:26:39Z
+site: 17 chunks, 200 runs, 2 with a refused stage or a bug entry
+  S3 E_INVARIANT x1: trace: gate gate:# is not on the committed trace at its point (§# S# (#))
+      relief-60 coarse 239
+  S3 E_SELF_INTERSECT x1: F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBui
+      relief-60 coarse 242
+end 2026-12-22T18:58:49Z
