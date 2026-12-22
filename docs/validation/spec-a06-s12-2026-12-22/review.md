@@ -66,3 +66,63 @@ Refuter's review of the five drafts, on mut3 (prototype source and the current p
 - Owns: every file named by the five lines lies inside its item's owns in M0-work.json.
 
 Not run: tsc and lint, the CITY derivations, insert/step3-5 whole (it passed my time limit), the arr suites, RELATED@1000. I did not re-run the listed mutants beyond those above; evidence/mutants.txt and mutants-rerun.txt show them red.
+
+# Second pass: the added lines
+
+Runs against `spec-wt` are on the unmodified source, read only; "with the changes" means mut3 carrying a06-s12-source.diff, the arena/debug.ts line and facade-stubs.diff. The scripts named stand in /home/user/maps-scratch/mut3/plat/fz/ (run from mut3/plat: `node_modules/.bin/tsx --conditions=plat-source fz/<script> spec-wt …`).
+
+**Verdicts.** M0-a-16 S5 LINE 2 and M0-a-06 S12 LINE 4 survive. M0-a-02 S5 LINE 4 survives but for one cite. M0-a-15 S3 LINE 2's argument is false (change 7). M0-a-06 S12 LINE 3 claims more than it does (change 10); LINE 5 leaves out a rekey case (change 11).
+
+**7. M0-a-15 S3, LINE 2: "no dissolution can take" a ring's corners is false. A lawful removal makes the ring. CONFIRMED.**
+- The on-run test is not collinearity. It has a 0.71 cm tolerance, so on a finely drawn curve every corner passes. Own points that landed on crossing chains carry the split flag. When the crossing chains leave, the ring's own points dissolve.
+- Run: `SMIN=30 TOL=0.2 … fz/ring.mts spec-wt 0 1800 one 3`. Steps, all L1 but the riders: 351 short radial lines, all `invisible` of one entity; a closed `way` through a point on each (radius 18 m, points 30 to 66 cm apart); three L2 kerbs ending on the ring between its points; then `removeEdges` of the radial entity. The removal THROWS: `tx 8/L1/callback/removeEdges: index: the L1 run through half-edge 1782 has no endpoint of its level`. Every L1 vertex of the ring had dissolved.
+- What stays true: I found no COMMITTED arena of this class. The index refuses it inside the batch and the batch is rolled back. checkCI and allProblems were clean before the removal.
+- A neighbouring state does commit. With `WIN=0.7072 TOL=0.12 SMIN=30 … fz/ring.mts spec-wt 0 1500 one 3` (287 points, radius 15 m) the ring kept 2 L1 vertices. checkCI and allProblems report nothing, and encodeArena throws `two level-1 route edges join vertices 864 and 578`. That is the LENS of roundtrip.test.ts, made by lawful operations.
+- The cause is a defect of M0-a-06's dissolution, not of the encoder: a chain loses its own shape. An open curved way crossed by 29 lines of one entity (`fz/arc.mts`) goes from 31 route vertices to 16 when the lines leave. The `shape` row does not guard it: its write asks for another chain on BOTH edges. With leg3-emulation.diff applied the 351-point ring throws the same way.
+- Change asked:
+  (a) strike "a ring has at least three corners that no dissolution can take, because none lies on the line of its neighbours" from the evidence and from the choices row the line dictates;
+  (b) say instead: "an invalid arena: no committed arena is known to hold one, because the index refuses the ring inside the batch that would make it (`has no endpoint of its level`)";
+  (c) the pin and mutant A8 stay as they are, both sound;
+  (d) say that census-ring.mts does not draw this class (short edges on a curve, crossed at each point by one entity);
+  (e) a queue row for M0-a-06: own points at crossings dissolve inside the tolerance and the error adds up over a chain; it causes a throw on lawful input, and an arena that cannot be saved. It belongs beside Q181.
+
+**8. M0-a-02 S5, LINE 4: one cite. CONFIRMED by reading.**
+- The evidence names `probe/arena-flag.test.ts`; the file is `probe/arena-flag.test.ts.txt`.
+- The bundle-hash claim holds as far as I searched: no 64-digit hash of a bundle in a test, in bench, packages or tools, or in a registered JSON file; the bundle names that carry one are source files in the landed records and the vendored d3 fixtures. production.test.ts builds its before image from the same tree.
+
+**9. M0-a-02 S5, LINE 4: a consequence to state. REASONED.**
+- After it, `if (!DEBUG_BUILD) setDebugAssertions(false)` in invariants/debug.ts does nothing, so a mutant that drops it becomes equivalent. debug.test.ts's "turns the arena's switch off" then passes through the arena's own line. The comment above that line goes stale.
+- Change asked: one sentence saying so, and a note to M0-a-14 (not a row).
+
+**10. M0-a-06 S12, LINE 3: the sweep is free of slots, but refusals are not. CONFIRMED.**
+- For the sweep's rows the claim holds: position, rank, entity, ordinal is total on live vertex rows, and the index query it feeds sorts by position.
+- Twin test (`fz/slot.mts`: each operation on the arena and on its compactSlots copy, details compared). Among E_INVARIANT refusals other than the index-freshness one: 8 seen, 0 differ. That is a thin sample.
+- The index-freshness refusal prints slot numbers, and which write it names first differs too: `an L4 batch wrote the L1 index (delete of vertex 7 (L1)) …` against `… (tombstone of vertex 5 (L1)) …` on the copy. In the seed-5 run 271 of 291 E_INVARIANT refusals differed with LINE 3 applied, 270 of 290 without. Those I read are of this kind, a finer batch asked to rewrite a coarser chain. The text comes from `checkIndexBatch` in src/index/, not this item's file.
+- Change asked: title and evidence say "the problem the SWEEP's rows make a refusal name"; add "the index-freshness detail names slots and is M0-a-03's: a note". Do not let the choices row say that a refusal's detail no longer depends on slots.
+- No test I ran pins a detail that moves. The recorded `r2` text names (500, 500) and stays.
+
+**11. M0-a-06 S12, LINE 5: the rekey side loses a constant in a second way. CONFIRMED.**
+- `retypeEdges` reads `moved.at` and uses `moved.scalar` only when the `to` chain ends with no knot at all. When `to` has knots, a moved part that lies before the first or after the last knot loses its constant.
+- Run (`fz/rekey.mts`): `a` through x = 500 … 3700, knots 400 at 2600 and 800 at 3000; `b` through 100, 300, 500, knots 600 at 100 and 700 at 500. Rekey a's 500 – 1600 to b. The result for b is [600, 700]: the moved part read 400 and now reads 700. §3.4 says every remaining sample is unchanged. The same with `step`. The LINE 5 change does not touch it: identical before and after.
+- Change asked: either LINE 5 takes it (where `to` keeps knots, the moved part places its constant as cut knots at its ends; pin the case above, sampled on both sides of x = 500), or the session names it as a fourth neighbouring defect with its own queue row. It must not go unnamed.
+- The rest of LINE 5 holds. The rekey whose middle holds every knot gives the remaining parts [400, 800] with the change, where it gave the scalar 400. I found no lawful cut whose result gets worse: a part that has a constant and no knot was cut, so it has a cut vertex to take a knot (REASONED).
+
+## The decode refusals: a defect of the removal, not of the decoder. CONFIRMED on the unmodified source.
+
+- Reproduce: `fz/dec.mts spec-wt 1 0 100000` finds three in 9 026 sequences of seed 1 (sequences 3375, 8213, 9025), each cut to FOUR operations. `fz/dec.mts spec-wt replay fz/dec-1-8213.json f` prints every step. The generator is a rewritten one, so its sequence numbers are not those of the first pass.
+- The smallest, on `framed()`, rederivesFrom 0:
+  1. L1 `district_bound` c:0 (1900,400) – (3200,500);
+  2. L2 `district_bound` c:1 (1100,1000) – (903,1223);
+  3. L3 `kerb` c:3 (1900,400) – (3200,500), along c:0;
+  4. L1 `removeEdges` of c:0.
+- After steps 1 – 3: round trip ok, checkCI none, allProblems []. After step 4, which COMMITS: decodeArena(encodeArena(p)) refuses with `corrupt-cache: two L2 face rows claim one ring`.
+- Is the arena valid? NO. checkCI reports nothing, but allProblems says: `two L2 records share one view face`; `L2 face 1's holes are not its view face's (0 recorded, 1 in the view)`; `L3 face 0's holes are not its view face's (1 recorded, 2 in the view)`.
+- What happens: L2 already has its own record of the outer face. The removal demotes c:0's edge to L3, and a second L2 record of the same face appears; the L3 record becomes a child of the L1 one. That points at the materialisation in tx/relevel.ts (`materialise` with the face pass) (REASONED; not traced). It also happens with a06-s12-source.diff applied, so the new round does not mend it.
+- Two consequences: a town saved in this state cannot be loaded, and §3.10's suite is silent on it. Asked: a queue row for M0-a-06 with the four steps as its pin, and one for M0-a-14 (checkCI does not see two records on one view face). I did not look at whether a CITY derivation reaches it.
+
+## Tried and not broken (second pass)
+
+- With the changes: tx source, savepoint, clauses, expect, record, records, removals, hardening, profiles, write-door, the LINE 3 and LINE 4 pins, the arena flag pin and invariants/debug, 263 of 263; tx forms, order, chains and shape, 80 of 80. crosshost/production, timing-phase bundle and groups, tools/lint/rules, 78 of 78. eslint on arena/debug.ts, tx/tx.ts and tx/writers.ts: clean.
+- M0-a-16 LINE 2: the list equals the table as it stands; every cited id exists in choices.md; facade/stubs.test.ts green, 12 of 12, the late alias included.
+- M0-a-15 LINE 2's pin: green, 2 of 2, with the text as given.
+- Not finished: tx fixtures, oracle, readable, restore, door and io/roundtrip (killed at my time limit, no result). The added mutants were not re-run; evidence/mutants-additions.txt is the authors'.

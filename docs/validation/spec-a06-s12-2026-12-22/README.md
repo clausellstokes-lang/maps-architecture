@@ -63,7 +63,9 @@ part 1 are written to survive it.
    with a pin that kills the second. 6. Only three of the four copies call themselves u32.
 
 The reviewer's fuzzer also met 3 refusals of `decodeArena` ('two L# face rows claim one ring') on arenas just encoded, not from any
-of these changes. My own generator (2 200 sequences, every commit encoded and decoded) meets none. Not yet examined.
+of these changes. My own generator (2 200 sequences, every commit encoded and decoded) meets none. EXAMINED in the second pass: a defect of the head, not of these edits (queue row 5 below).
+
+**The second pass** (the lines the parent added): five changes, 7 to 11, all folded; change 11 became a queue row.
 
 **N-s2c-1's class, proposed:** an invalid arena; the plain throw is right (the reason and the 9 190 commits are in the entry).
 **Recorded bundle hashes** that row 11 would move: none in a test or a registered file.
@@ -97,3 +99,12 @@ one item can do both halves.
    level standing apart, too (`evidence/rekeyjoin.log`, J1 and J3). Recommended: part 3's ruling on a rekey that joins covers both.
 2. A stretch of a chain whose edges have more than one level throws. Same recommendation.
 3. A `step` profile reads the other knot's value on a part whose chain order turns round after a cut. Recommended: M0-a-06, its own line.
+4. A rekey whose moved part holds only a constant loses it where `to` keeps knots (review.md, change 11).
+5. **A LAWFUL REMOVAL COMMITS AN INVALID ARENA.** Four operations (`probe/rowsring.mts`, `evidence/rowsring.log`): an L1 `district_bound`
+   chain, an L2 one apart from it, an L3 `kerb` along the first, the first removed. `allProblems` then reports 3 problems (two L2
+   records share one view face), the encoded arena does not load, and `checkCI` reports nothing. Two rows: M0-a-06 (the likely
+   place is relevel.ts's face pass and `materialise`), and M0-a-14 (the suite does not see it).
+6. A finely drawn ring crossed at every point: removing the crossings throws in the index (351 points), or commits a ring of two
+   vertices that `encodeArena` refuses (287). M0-a-06, beside Q181 (review.md, change 7).
+7. A lawful removal is refused by the clearance row where two strangers stood closer than 25 cm and were exempt only while the
+   removed chain joined them (`probe/bend.mts`: 103 of 4 000 sequences on the head).
