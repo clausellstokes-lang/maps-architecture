@@ -1,0 +1,88 @@
+{
+ "schema": "plat.table-cells/1",
+ "provenance": "M-1 2026-10-04",
+ "tables": {
+  "interior": [
+   {
+    "row": "poor",
+    "cell": "shares.court",
+    "value": 0.355
+   },
+   {
+    "row": "poor",
+    "cell": "shares.backLane",
+    "value": 0.248
+   },
+   {
+    "row": "poor",
+    "cell": "shares.throughAlley",
+    "value": 0.298
+   },
+   {
+    "row": "poor",
+    "cell": "shares.rearPlots",
+    "value": 0.099
+   },
+   {
+    "row": "modest",
+    "cell": "shares.court",
+    "value": 0.457
+   },
+   {
+    "row": "modest",
+    "cell": "shares.backLane",
+    "value": 0.296
+   },
+   {
+    "row": "modest",
+    "cell": "shares.throughAlley",
+    "value": 0.148
+   },
+   {
+    "row": "modest",
+    "cell": "shares.rearPlots",
+    "value": 0.099
+   },
+   {
+    "row": "prosperous",
+    "cell": "shares.court",
+    "value": 0.659
+   },
+   {
+    "row": "prosperous",
+    "cell": "shares.backLane",
+    "value": 0.146
+   },
+   {
+    "row": "prosperous",
+    "cell": "shares.throughAlley",
+    "value": 0.049
+   },
+   {
+    "row": "prosperous",
+    "cell": "shares.rearPlots",
+    "value": 0.146
+   },
+   {
+    "row": "rich",
+    "cell": "shares.court",
+    "value": 0.761
+   },
+   {
+    "row": "rich",
+    "cell": "shares.backLane",
+    "value": 0.096
+   },
+   {
+    "row": "rich",
+    "cell": "shares.throughAlley",
+    "value": 0
+   },
+   {
+    "row": "rich",
+    "cell": "shares.rearPlots",
+    "value": 0.143
+   }
+  ]
+ }
+}
