@@ -12,7 +12,6 @@
 | EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | MERGED: M0-c-02 S7, M0-c-04 S7 (J820: leg M0-e-06 S5 moved to EP; resumed from child EC) |
 | EI | session_01FE9mEx8FhqZMGP1JXgyMt7 | `wip/child-e02s5b` | M0-e-02 S5 ALONE since 2026-12-22 16:07Z (J820: legs M0-c-05 S6, M0-t-00 S2 and M0-e-04 S6 moved to EM, EN, EO; resumed from child EF) |
 | EJ | session_01FE9mEtsKT4KTs86So55b9y | `wip/child-a02s4b` | MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED) |
-| EK | session_01FE9mEvshL8fdNrdomoty2C | `wip/child-c01s6b` | M0-c-01 S6, its closing check resumed (from child DZ) |
 | EM | session_01FE9mEtupmaEbhAZDfD1Nfz | `wip/child-c05s6` | M0-c-05 S6 (split from EI) |
 | EO | session_01FE9mEw6praSEvfdASsfQzN | `wip/child-e04s6` | M0-e-04 S6 (split from EI) |
 | EQ | session_01FE9mEvV81upUt7diwJ2kV6 | `wip/child-c03s5` | M0-c-03 S5 (Q187 (b), the street that crosses itself) |
