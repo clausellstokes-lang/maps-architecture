@@ -648,13 +648,14 @@ describe('M-1\'s crossings (C-0120)', () => {
     );
   });
 
-  it('the committed CLEAN-ROOM.md holds §3 and §4 as tables with a seat column and a placeholder row', () => {
+  it('the committed CLEAN-ROOM.md holds §3 and §4 as tables with a seat column and a placeholder row or their first D- / G- row', () => {
     const lines = read(PLAT_ROOT, 'CLEAN-ROOM.md').split('\n');
-    for (const heading of ['## 3 ', '## 4 ']) {
+    // the placeholder stands until the first crossing's report (D-nnnn) or generation record (G-nnnn) replaces it
+    for (const [heading, first] of [['## 3 ', /^\|\s*(?:\(none yet\b|D-\d{4}\s*\|)/], ['## 4 ', /^\|\s*(?:\(none yet\b|G-\d{4}\s*\|)/]]) {
       const h = lines.findIndex((l) => l.startsWith(heading));
       expect(h, heading).toBeGreaterThan(0);
       const next = lines.findIndex((l, i) => i > h && l.startsWith('## '));
-      const row = lines.findIndex((l, i) => i > h && i < next && /^\|\s*\(none yet\b/.test(l));
+      const row = lines.findIndex((l, i) => i > h && i < next && first.test(l));
       expect(row, heading).toBeGreaterThan(h);
       expect(seatColumn(lines, row), heading).toBeGreaterThan(0);
       expect(splitCells(lines[row - 2])?.[0], heading).toBe('#');
