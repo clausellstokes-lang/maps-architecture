@@ -511,6 +511,18 @@ describe('the 3-gram run by place (hardening round S2, Q218): a source place nee
     expect(hits({ 'docs/digest/n.md': `${seven.join(' ')}\n` }, { trigrams: windowsOf(seven) })).toEqual([['docs/digest/n.md', 1, 'trigram']]);
   });
 
+  it('(c) what holds a letter is a word, whatever else it holds and in any script: eight tokens, three of them a letter with a digit, and eight words in another script are each one hit, seven of either none (K6-13)', () => {
+    const rel = 'packages/kernel/src/n.ts';
+    const mixed = ['orbel', '2x', 'qendra', 'k7', 'tumvik', '3b', 'vaxholt', 'pidrel'];
+    const script = ['орбел', 'кендра', 'тумвик', 'ваксол', 'пидрел', 'ломвар', 'хескид', 'вунтрел'];
+    for (const run of [mixed, script]) {
+      const spec = { trigrams: windowsOf(run) };
+      expect(hits({ [rel]: `// ${run.join(' ')}\n` }, spec)).toEqual([[rel, 1, 'trigram']]);
+      expect(hits({ [rel]: `// ${run.slice(0, 7).join(' ')}\n` }, spec)).toEqual([]);
+      expect(hits({ [rel]: `// ${run.slice(1).join(' ')}\n` }, spec)).toEqual([]);
+    }
+  });
+
   it('(d) the place is the path, not the mode: a .json of a source root that is not JSON is read whole and follows the source rule', () => {
     const rel = 'packages/layout/src/broken.json';
     expect(hits({ [rel]: `{ "a": ${words(7)}\n` })).toEqual([]);
@@ -674,6 +686,7 @@ describe('the columns of a root literal (hardening round S2: N-s1-1, K6-11, K6-1
     const none: [string, string][] = [
       ['two cells', `export const D = {\n  a: '${w[0]} ${w[1]} ${w[2]}',\n  b: '${w[3]} ${w[4]}',\n};\n`],
       ['three plain, two in a call', `export const D = [\n  '${w[0]}', 1,\n  '${w[1]}', 1,\n  '${w[2]}', 1,\n  f('${w[3]}'),\n  f('${w[4]}'),\n];\n`],
+      ['three plain, two in nested arrays', `export const D = [\n  '${w[0]}', 1,\n  '${w[1]}', 1,\n  '${w[2]}', 1,\n  ['${w[3]}', 1],\n  ['${w[4]}', 1],\n];\n`],
       ['three keys, two values', `export const D = {\n  '${w[0]}': 1,\n  '${w[1]}': 1,\n  '${w[2]}': 1,\n  a: '${w[3]}',\n  b: '${w[4]}',\n};\n`],
       ['two literals', `f({\n  a: '${w[0]}',\n  b: '${w[1]}',\n  c: '${w[2]}',\n}, {\n  a: '${w[3]}',\n  b: '${w[4]}',\n});\n`],
       ["a function's statements", `function g() {\n${w.map((x) => `  f('${x}');`).join('\n')}\n}\n`],
@@ -688,6 +701,103 @@ describe('the columns of a root literal (hardening round S2: N-s1-1, K6-11, K6-1
     expect(readSource(nested).columns).toEqual([{ line: 3, cells: w }]);
     const mixed = `export const D = [\n  '${w[0]}',\n  '${w[1]}',\n  '${w[2]}',\n  ['${w[3]}'],\n  ['${w[4]}'],\n];\n`;
     expect(hits(mixed)).toEqual(column(2));
+  });
+});
+
+// the loan to M0-k-07 (N-s2-2): lists that stand in no array or object literal, and (N-s2-1) the same rule in JSON
+describe('the columns of an enum, a union type and an interface (N-s2-2)', () => {
+  const w = WORDS.slice(0, 5) as [string, string, string, string, string];
+  const REL = 'packages/layout/src/a.ts';
+  const hits = (body: string): (string | number)[][] => at(scan(tree({ [REL]: body }, syntheticList(SPEC))));
+  const column = (line: number): (string | number)[][] => [[REL, line, 'list', 41, 'column']];
+  const rows = (open: string, row: (x: string, k: number) => string, close: string): string => `${open}\n${w.map((x, k) => `  ${row(x, k)}`).join('\n')}\n${close}\n`;
+
+  it('one word per line, in every layout, is one column hit', () => {
+    const layouts: [string, string][] = [
+      ["an enum's string members", rows('export enum E {', (x, k) => `M${k} = '${x}',`, '}')],
+      ["a const enum's, a number between them", rows('declare const enum E {', (x, k) => `M${k} = '${x}', N${k} = ${k},`, '}')],
+      ["an enum's string names", rows('enum E {', (x, k) => `'${x}' = ${k},`, '}')],
+      ["a union type's members", rows('export type T =', (x) => `| '${x}'`, ';')],
+      ['the bars at the line ends', rows('export type T = (', (x, k) => `'${x}'${k < 4 ? ' |' : ''} // m${k}`, ');')],
+      ['a union as a type argument', rows('const m = new Map<', (x, k) => `${k > 0 ? '| ' : ''}'${x}'`, ', number>();')],
+      ["an interface's literal types", rows('export interface I {', (x, k) => `m${k}: '${x}';`, '}')],
+      ['an interface with parents and generics', rows("export interface I<T extends { a: 1 }, U = { b: 2 }> extends A<T>, B {", (x, k) => `readonly m${k}?: '${x}';`, '}')],
+      ['a generic interface', rows('interface I<T> {', (x, k) => `m${k}: '${x}' | T;`, '}')],
+      ["a type literal's literal types", rows('type T = {', (x, k) => `m${k}: '${x}';`, '};')],
+      ["an enum in a function", `function g() {\n  enum E {\n${w.map((x, k) => `    M${k} = '${x}',`).join('\n')}\n  }\n}\n`],
+    ];
+    for (const [name, body] of layouts) expect([name, hits(body)]).toEqual([name, column(name.endsWith('in a function') ? 3 : 2)]);
+  });
+
+  it('three cells make such a column, two do not', () => {
+    const cells = (c: string[], row: (x: string) => string): string => c.map(row).join('\n');
+    const three = [`${w[0]} ${w[1]}`, `${w[2]} ${w[3]}`, w[4]];
+    const two = [`${w[0]} ${w[1]} ${w[2]}`, `${w[3]} ${w[4]}`];
+    const forms: ((c: string[]) => string)[] = [
+      (c) => `enum E {\n${cells(c, (x) => `  M${x.length} = '${x}',`)}\n}\n`,
+      (c) => `type T =\n${cells(c, (x) => `  | '${x}'`)};\n`,
+      (c) => `interface I {\n${cells(c, (x) => `  m${x.length}: '${x}';`)}\n}\n`,
+    ];
+    for (const f of forms) {
+      expect(hits(f(three))).toEqual(column(2));
+      expect(hits(f(two))).toEqual([]);
+    }
+  });
+
+  it("two unions, a union broken by another member, strings joined by ||, an enum's names beside its values, two enums and a class's fields, after an enum or an interface too, are no column", () => {
+    const none: [string, string][] = [
+      ['two unions', `type A =\n  | '${w[0]}'\n  | '${w[1]}'\n  | '${w[2]}';\ntype B =\n  | '${w[3]}'\n  | '${w[4]}';\n`],
+      ['a member between', `type A =\n  | '${w[0]}'\n  | '${w[1]}'\n  | '${w[2]}'\n  | number\n  | '${w[3]}'\n  | '${w[4]}';\n`],
+      ['strings joined by ||', `const a =\n${w.map((x) => `  '${x}'`).join(' ||\n')};\n`],
+      ['three names, two values', `enum E {\n  '${w[0]}' = 1,\n  '${w[1]}' = 1,\n  '${w[2]}' = 1,\n  A = '${w[3]}',\n  B = '${w[4]}',\n}\n`],
+      ['two enums', `enum E {\n  A = '${w[0]}',\n  B = '${w[1]}',\n  C = '${w[2]}',\n}\nenum F {\n  A = '${w[3]}',\n  B = '${w[4]}',\n}\n`],
+      ["a class's fields", rows('class C {', (x, k) => `m${k} = '${x}';`, '}')],
+      ["a class's fields after an enum", rows('enum E { A = 1 }\nclass C {', (x, k) => `m${k} = '${x}';`, '}')],
+      ["a class's fields after an interface", rows('interface I { a: 1 }\nclass C {', (x, k) => `m${k} = '${x}';`, '}')],
+    ];
+    for (const [name, body] of none) expect([name, hits(body)]).toEqual([name, []]);
+  });
+});
+
+describe("the columns of a JSON document: the source literal's rule, the document being the literal (N-s2-1)", () => {
+  const w = WORDS.slice(0, 5) as [string, string, string, string, string];
+  /** A crossing file, a data file and a source root's JSON: the read modes that read JSON. */
+  const places = ['packages/tables/data/a.json', 'packages/testkit/baselines/baselines.json', 'packages/layout/src/a.json'];
+  const rows = (open: string, row: (x: string, k: number) => string, close: string): string => `${open}\n${w.map((x, k) => `  ${row(x, k)}`).join(',\n')}\n${close}\n`;
+
+  it('one word per line, in every layout, is one column hit', () => {
+    const layouts: [string, string][] = [
+      ["an object's values", rows('{', (x, k) => `"k${k}": "${x}"`, '}')],
+      ["an object's keys", rows('{', (x, k) => `"${x}": ${k}`, '}')],
+      ['pairs', rows('[', (x, k) => `["${x}", ${k}]`, ']')],
+      ['string keys across records', rows('[', (x, k) => `{ "${x}": ${k} }`, ']')],
+      ['one field across records under different keys', rows('{', (x, k) => `"r${k}": { "name": "${x}" }`, '}')],
+      ['a value one level down', rows('[', (x) => `{ "a": { "name": "${x}" } }`, ']')],
+      ['lists one item long', rows('{', (x, k) => `"r${k}": ["${x}"]`, '}')],
+      ['a list of strings', rows('[', (x) => `"${x}"`, ']')],
+    ];
+    for (const rel of places) for (const [name, body] of layouts) expect([rel, name, at(scan(tree({ [rel]: body }, syntheticList(SPEC))))]).toEqual([rel, name, [[rel, 2, 'list', 41, 'column']]]);
+  });
+
+  it('two cells, strings under different brackets and keys beside values are no column', () => {
+    const none: [string, string][] = [
+      ['two cells', `{\n  "a": "${w[0]} ${w[1]} ${w[2]}",\n  "b": "${w[3]} ${w[4]}"\n}\n`],
+      ['three plain, two in nested arrays', `[\n  "${w[0]}",\n  "${w[1]}",\n  "${w[2]}",\n  ["${w[3]}"],\n  ["${w[4]}"]\n]\n`],
+      ['three plain, two in nested objects', `[\n  "${w[0]}",\n  "${w[1]}",\n  "${w[2]}",\n  { "a": "${w[3]}" },\n  { "a": "${w[4]}" }\n]\n`],
+      ['three in nested arrays, two in nested objects', `[\n  ["${w[0]}"],\n  ["${w[1]}"],\n  ["${w[2]}"],\n  { "a": "${w[3]}" },\n  { "a": "${w[4]}" }\n]\n`],
+      ['three keys, two values', `{\n  "${w[0]}": 1,\n  "${w[1]}": 1,\n  "${w[2]}": 1,\n  "a": "${w[3]}",\n  "b": "${w[4]}"\n}\n`],
+      ['three keys, two one level down', `{\n  "${w[0]}": 1,\n  "${w[1]}": 1,\n  "${w[2]}": 1,\n  "a": { "${w[3]}": 1, "b": 2 },\n  "c": {\n    "${w[4]}": 1 }\n}\n`],
+    ];
+    for (const rel of places) for (const [name, body] of none) expect([rel, name, at(scan(tree({ [rel]: body }, syntheticList(SPEC))))]).toEqual([rel, name, []]);
+  });
+
+  it("the reader's columns in line order, each with its first cell's line and three cells or more; the values and the keys of one path apart", () => {
+    const j = readJson('{\n  "a": ["p", ["q"]],\n  "b": ["r", ["s"]],\n  "c": ["t"],\n  "d": "u",\n  "e": "v",\n  "f": "w"\n}\n');
+    expect(j?.columns).toEqual([
+      { line: 2, cells: ['a', 'b', 'c', 'd', 'e', 'f'] },
+      { line: 2, cells: ['p', 'r', 't'] },
+      { line: 5, cells: ['u', 'v', 'w'] },
+    ]);
   });
 });
 

@@ -1,0 +1,30 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "M0-k-07",
+  "lane": "build/M0-k-07",
+  "lanes": ["build/M0-k-07"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-22T20:26:32.471Z",
+  "ownsSource": "docs/build/M0-work.json",
+  "owns": ["plat/packages/testkit/baselines/denylist-allow.json (handed over from M0-k-06; the reviewed entries, each with its written reason)", "plat/docs/build/summaries/M0-k-07.json"],
+  "counts": { "created": 2, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/summaries/M0-k-07.json", "status": "created", "sha256": "8a75f8df28fdddf91421402cd1d4c9a8593cd6d4eb646f2daf4451a2003e80c5", "size": 4604 },
+    { "path": "plat/packages/testkit/baselines/denylist-allow.json", "status": "created", "sha256": "661e2ac100d63f5e43036588d18dbd2342ecffd2f55bb6a9c396542543975753", "size": 50339 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0895"],
+      "lines": ["cf773790f2335628"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0527"],
+      "lines": ["a6c3a0d19350fc82"],
+      "removed": []
+    }
+  ]
+}
