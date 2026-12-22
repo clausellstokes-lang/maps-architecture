@@ -20,7 +20,7 @@ district again without that lane solved it.
 
 **What is not possible.** The original goal was a tenth of a second for the three steps. This machine will not reach it, and I do not expect a
 Mac to. Thinking out the lanes alone takes more than a second here, before anything is written.
-A realistic hope after more work is one to two seconds here and roughly half a second on a Mac. That is an estimate, not a measurement.
+A realistic hope after all the work is about two seconds here and a little under one second on a Mac. That is an estimate, not a measurement.
 
 ---
 
@@ -150,7 +150,7 @@ What S8's time is made of (a profile, a separate run, three towns; shares of the
 | reading the outlines, the stage's end | 4 % | 7 % |
 | the rest | 11 % | 12 % |
 
-- About three districts' worth of work out of four is geometry that must be done once per face: ≈ 2 900 faces a city, each with 30 – 60 edges.
+- More than half is geometry done at least once per face: 2 746 / 3 086 road-edge readings a city.
 - The digest is the largest single thing that is not geometry. It is the first to go after (round 6).
 - **After every round (ESTIMATED):** S8 ≈ 1 – 1.3 s, S5 ≈ 0.6 – 0.8 s, S4 ≈ 0.15 – 0.2 s: **≈ 2 s here, ≈ 0.6 – 0.8 s on a Mac**.
 
