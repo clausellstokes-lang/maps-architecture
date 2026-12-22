@@ -3,7 +3,7 @@
 // forms run the same ladder and are held equal.
 import { area2, CONCERNS, compareKeys, createRng, entityKey, LATTICE, obb, STAGES, dmath, type Hash128, type LatticePoint, type LineageHash, type PlatKey, type Rng, type Id, type Stream, type StageId } from '@plat/kernel';
 import { addressOf, lineageHash } from '@plat/model';
-import { loadTable, loadWorkLimits, workLimitOf, type PresetId, type Row } from '@plat/tables';
+import { loadTable, loadWorkLimits, workLimitOf, type PresetId, type Row, type WorkLimitsTable } from '@plat/tables';
 import { bandPlotDepth, blockDepthRange, minFrontage, type GranularityBands } from '../../../packages/layout/src/infill/granularityBands.js';
 import { interiorRow, type InteriorRow } from '../../../packages/layout/src/infill/deepInterior.js';
 import { continuationVerdict, div, hullOf, snapChain, type BlockFloor, type Candidate } from '../../../packages/layout/src/infill/ladder.js';
@@ -20,6 +20,9 @@ export interface Ctx {
   readonly walled: boolean; readonly laneLengthM?: readonly [number, number]; readonly preset?: PresetId; readonly district: Id;
   /** the widest way width the caller's map holds (the needle pre-test's reach) */
   readonly widestCm: number;
+  /** the block-depth range (m), where the caller has read it already */
+  readonly wl?: WorkLimitsTable;
+  readonly depth?: readonly [number, number];
   readonly limits?: { kernelCalls: number; recursionDepth: number; candidates: number };
 }
 export interface PlanLane { cell: number; index: number; pts: number[]; v: number[]; cls: CutClass; widthCm: number; lengthCm: number; slit: boolean; line: number; rows: { v: number; kind: 'junction' | 'portal'; index: number; spineLine: number; seam: number }[]; ends: [number, number]; jends: [number, number]; }
@@ -53,7 +56,7 @@ export class Planner {
   constructor(w: World, c: Ctx, g: Geo = BASE_GEO) {
     this.w = w; this.c = c; this.g = g;
     const cutT = loadTable('cut'); this.cells = cutCells(cutT, c.preset); this.wc = widthCells(c.rung, cutT, loadTable('ways'));
-    const [lo, hi] = blockDepthRange(c.bands, c.regime); this.eLo = lo * M_TO_CM; this.eHi = hi * M_TO_CM; this.plotDepth = bandPlotDepth(c.bands) * M_TO_CM;
+    const [lo, hi] = c.depth ?? blockDepthRange(c.bands, c.regime); this.eLo = lo * M_TO_CM; this.eHi = hi * M_TO_CM; this.plotDepth = bandPlotDepth(c.bands) * M_TO_CM;
     const faces = loadTable('faces'); this.floor = { minWidthCm: c.bands.depthM[0] * M_TO_CM, minAngleCdeg: faces.cell('plot', 'minInteriorAnglePlotCdeg').value as number };
     this.needleArm = (faces.cell('plot', 'minPlotWidthM').value as number) * M_TO_CM;
     this.base = { depthRangeM: [lo, hi], minFrontageM: minFrontage(c.bands), cutKind: 'way', table: cutT, ...(c.preset === undefined ? {} : { preset: c.preset }) };
@@ -321,7 +324,7 @@ export class Planner {
   run(): DistrictPlan {
     const w = this.w; const c = this.c; let area = 0; const pts: LatticePoint[] = [];
     const n = w.faces.length; for (let i = 0; i < n; i += 1) { const r = canonicalRings([w.pts(w.walk(w.faces[i].outer))])[0] ?? []; if (r.length > 0) area += Math.abs(area2(r)) / 2; pts.push(...r); }
-    const cn = counts(area, this.eLo); const scope = { kind: 'district' as const, id: c.district }; const wl = loadWorkLimits();
+    const cn = counts(area, this.eLo); const scope = { kind: 'district' as const, id: c.district }; const wl = c.wl ?? loadWorkLimits();
     this.limits = c.limits ?? { kernelCalls: workLimitOf(wl.law('cut.kernelCalls'), scope, cn), recursionDepth: workLimitOf(wl.law('cut.recursionDepth'), scope, cn), candidates: workLimitOf(wl.law('cut.candidates'), scope, cn) };
     this.p = drawWidthExponent(this.stream(entityKey(c.seedKey, c.lineage, c.key), 'cut.width'), this.wc).p; const bx = obb(pts.length >= 3 ? hullOf(pts) : pts); this.lRef = w.entryL ?? Math.max(1, bx.ok ? bx.value.majorCm : 0); w.entryL = this.lRef;
     for (let ci = 0; ci < n; ci += 1) {

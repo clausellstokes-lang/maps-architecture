@@ -14,10 +14,17 @@ import { batchSpec, type Ids, type WriteResult } from './write1.js';
 /** Which L1 face lies left of each half-edge: read once at the stage's start, kept as districts are loaded. */
 export class LeftFaces { f: number[] = []; set(h: number, f: number): void { while (this.f.length <= h) this.f.push(-1); this.f[h] = f; } constructor(p: Plat) { for (let f = 0; f < p.slots.face[1].top; f += 1) if (isFaceLive(p, 1, f)) this.walk(p, f); } walk(p: Plat, f: number): void { for (const r of faceWalk(p, 1, f)) for (const h of r) { while (this.f.length <= h) this.f.push(-1); this.f[h] = f; } } }
 
+export interface Load { w: World; plan: DistrictPlan; ids: Ids }
+/** One district's loader, or — `.many` — several districts that do not touch, in one batch. */
 export function loader(left: { map: LeftFaces | null }) {
-  return (k: Kernel, key: PlatKey, district: Id, w: World, plan: DistrictPlan, ids: Ids): WriteResult => {
-    const t0 = performance.now(); if (plan.lanes.length === 0) return { ok: true, ms: performance.now() - t0 }; const lf = (left.map ??= new LeftFaces(k.plat(key))); 
-    const r = k.tx(batchSpec(key, district, 1e12), (o: Overlay): KernelResult<number> => {
+  const many = (k: Kernel, key: PlatKey, name: Id, items: readonly Load[]): WriteResult => {
+    const t0 = performance.now(); const todo = items.filter((x) => x.plan.lanes.length > 0); if (todo.length === 0) return { ok: true, ms: performance.now() - t0 }; const lf = (left.map ??= new LeftFaces(k.plat(key)));
+    const r = k.tx(batchSpec(key, name, 1e12), (o: Overlay): KernelResult<number> => { for (const x of todo) { const z = loadInto(o, lf, x.w, x.plan, x.ids); if (!z.ok) return z; } return ok(todo.length); });
+    if (!r.ok) return { ok: false, refused: { lane: -1, code: r.code, detail: r.detail }, ms: performance.now() - t0 }; return { ok: true, ms: performance.now() - t0 };
+  };
+  return Object.assign((k: Kernel, key: PlatKey, district: Id, w: World, plan: DistrictPlan, ids: Ids): WriteResult => many(k, key, district, [{ w, plan, ids }]), { many });
+}
+function loadInto(o: Overlay, lf: LeftFaces, w: World, plan: DistrictPlan, ids: Ids): KernelResult<number> {
       const { t, refused } = enterWriter<number>(o); if (refused !== null) return refused; const p = o.plat; const C = chainJournal(t); const J = t.journal;
       const sync = groupsOf(w, p); if (typeof sync === 'string') return err('E_INVARIANT', sync); // each arena edge the district's rings hold now, with the plan's pieces of it
       const nP = w.org.length >> 1; const nV = w.vx.length; const slot = new Int32Array(nP).fill(-1); const root = new Int32Array(nP).fill(-1); const newV: number[] = []; const splitV = new Set<number>(); const subs = new Map<number, number[]>(); const G = new Map<number, number>();
@@ -65,9 +72,6 @@ export function loader(left: { map: LeftFaces | null }) {
       for (let i = 0; i < rec.length; i += 1) if (i < own) { indexChange(p, { kind: ITEM_FACE, level: 1, slot: rec[i] }); C.faces[1].changed.push(rec[i]); } else { indexAdd(p, { kind: ITEM_FACE, level: 1, slot: rec[i] }); C.faces[1].created.push(rec[i]); }
       for (const f of farFaces) { const item = { kind: ITEM_FACE, level: 1, slot: f } as const; J.changed.push({ item, homeBefore: homeOf(p, item), successor: item }); indexChange(p, item); }
       return ok(plan.lanes.length);
-    });
-    if (!r.ok) return { ok: false, refused: { lane: -1, code: r.code, detail: r.detail }, ms: performance.now() - t0 }; return { ok: true, ms: performance.now() - t0 };
-  };
 }
 /**
  * Every arena edge on the district's rings (or at a spoke) with the plan's pieces of it, in order from its even end. A shared edge a district

@@ -1,6 +1,6 @@
 // The planner's inner functions on scalars and flat arrays: the package's statements in the package's order of operations, so every answer is
 // the same to the last bit (checked: `bothGeo` runs each beside the original and counts differences).
-import { dmath, LATTICE, type LatticePoint } from '@plat/kernel';
+import { createRng, dmath, LATTICE, type LatticePoint } from '@plat/kernel';
 import { deepInterior, pickWeighted, DEEP_TREATMENTS, REACHES, localThickness, type InteriorRow } from '../../../packages/layout/src/infill/deepInterior.js';
 import { BASE_GEO, type Geo } from './geo1.js';
 import { orient } from './fastkerb.js';
@@ -21,24 +21,34 @@ function sdist(px: number, py: number): number {
   }
   const d = Math.sqrt(d2); return inside ? d : -d;
 }
-const HC = 4096; const cxs = new Float64Array(HC); const cys = new Float64Array(HC); const chs = new Float64Array(HC); const cds = new Float64Array(HC); const cms = new Float64Array(HC); const heap = new Int32Array(HC); let hn = 0;
+const HC = 4100; const cxs = new Float64Array(HC); const cys = new Float64Array(HC); const chs = new Float64Array(HC); const cds = new Float64Array(HC); const cms = new Float64Array(HC); const heap = new Int32Array(HC); let hn = 0;
+/** each cell's edges that can still be nearest: a stretch of the pool (−1: all of them) */
+const ls = new Int32Array(HC); const le = new Int32Array(HC); let pool = new Int32Array(1 << 16); let pn = 0; let dtmp = new Float64Array(1024);
 const before = (a: number, b: number): boolean => cms[a] > cms[b] || (cms[a] === cms[b] && a < b);
 function hpush(c: number): void { let i = hn; hn += 1; while (i > 0) { const p = (i - 1) >> 1; if (!before(c, heap[p])) break; heap[i] = heap[p]; i = p; } heap[i] = c; }
 function hpop(): number { const top = heap[0]; hn -= 1; const c = heap[hn]; let i = 0; for (;;) { let k = 2 * i + 1; if (k >= hn) break; if (k + 1 < hn && before(heap[k + 1], heap[k])) k += 1; if (!before(heap[k], c)) break; heap[i] = heap[k]; i = k; } heap[i] = c; return top; }
 const SQRT2 = 1.4142135623730951;
 export let TX = 0; export let TY = 0; export let cellsN = 0;
+function edgeD2(i: number, px: number, py: number): number { const ax = EX[i]; const ay = EY[i]; const dx = ED[i]; const dy = EE[i]; const l = EL[i]; let t = 0; if (l >= 1) { t = ((px - ax) * dx + (py - ay) * dy) / l; t = t < 0 ? 0 : t > 1 ? 1 : t; } const ex = px - (ax + dx * t); const ey = py - (ay + dy * t); return ex * ex + ey * ey; }
 export function thickness(rings: readonly (readonly LatticePoint[])[]): number {
   TX = 0; TY = 0; const outer = rings[0]; if (outer === undefined || outer.length < 3) return 0; let x0 = Infinity; let y0 = Infinity; let x1 = -Infinity; let y1 = -Infinity;
   for (const p of outer) { if (p.x < x0) x0 = p.x; if (p.y < y0) y0 = p.y; if (p.x > x1) x1 = p.x; if (p.y > y1) y1 = p.y; }
   const w = x1 - x0; const h = y1 - y0; const size = w < h ? w : h; if (!(size > 0)) { TX = x0; TY = y0; return 0; }
-  load(rings); let n = 0; hn = 0; const push = (x: number, y: number, f: number): void => { if (n >= HC) return; const d = sdist(x, y); cxs[n] = x; cys[n] = y; chs[n] = f; cds[n] = d; cms[n] = d + f * SQRT2; hpush(n); n += 1; };
-  const f0 = size / 2; for (let x = x0; x < x1; x += size) for (let y = y0; y < y1; y += size) push(x + f0, y + f0, f0);
+  load(rings); if (EN > dtmp.length) dtmp = new Float64Array(2 * EN); let n = 0; hn = 0; pn = 0;
+  const put = (x: number, y: number, f: number, d: number, s: number, e: number): void => { cxs[n] = x; cys[n] = y; chs[n] = f; cds[n] = d; cms[n] = d + f * SQRT2; ls[n] = s; le[n] = e; hpush(n); n += 1; };
+  const f0 = size / 2; for (let x = x0; x < x1; x += size) for (let y = y0; y < y1; y += size) if (n < HC) put(x + f0, y + f0, f0, sdist(x + f0, y + f0), -1, 0);
   let bx = (x0 + x1) / 2; let by = (y0 + y1) / 2; let bd = sdist(bx, by);
-  while (hn > 0 && n < 4000) { const i = hpop(); if (cds[i] > bd) { bd = cds[i]; bx = cxs[i]; by = cys[i]; } if (cms[i] - bd <= 5) continue; const q = chs[i] / 2; const x = cxs[i]; const y = cys[i]; push(x - q, y - q, q); push(x + q, y - q, q); push(x - q, y + q, q); push(x + q, y + q, q); }
+  while (hn > 0 && n < 4000) {
+    const i = hpop(); const d = cds[i]; if (d > bd) { bd = d; bx = cxs[i]; by = cys[i]; } if (cms[i] - bd <= 5) continue; const q = chs[i] / 2; const x = cxs[i]; const y = cys[i];
+    // the edges any point of the cell can have nearest: within |d| + twice the cell's half-diagonal (4 steps, and a hair) of its centre
+    const st = q * SQRT2; const lim = Math.abs(d) + 4 * st + 1e-3; const lim2 = lim * lim; const s = ls[i]; const e = s < 0 ? EN : le[i]; const ps = pn; if (pn + (s < 0 ? EN : e - s) > pool.length) { const z = new Int32Array(2 * pool.length + EN); z.set(pool); pool = z; }
+    for (let k = s < 0 ? 0 : s; k < e; k += 1) { const c = s < 0 ? k : pool[k]; if (edgeD2(c, x, y) <= lim2) { pool[pn] = c; pn += 1; } } const pe = pn; const same = Math.abs(d) > st + 1e-3;
+    for (let c = 0; c < 4; c += 1) { const cx = c & 1 ? x + q : x - q; const cy = c & 2 ? y + q : y - q; let v: number; if (same) { let d2 = Infinity; for (let k = ps; k < pe; k += 1) { const z = edgeD2(pool[k], cx, cy); if (z < d2) d2 = z; } v = Math.sqrt(d2); if (d < 0) v = -v; } else v = sdist(cx, cy); put(cx, cy, q, v, ps, pe); }
+  }
   cellsN += n; TX = bx; TY = by; return bd > 0 ? 2 * bd : 0;
 }
 // ---- the smallest box (hull and calipers) -------------------------------------------------------------------------------
-let HX = new Float64Array(512); let HY = new Float64Array(512); let SX = new Float64Array(512); let SY = new Float64Array(512); let KY = new Float64Array(512);
+export let HX = new Float64Array(512); export let HY = new Float64Array(512); let SX = new Float64Array(512); let SY = new Float64Array(512); let KY = new Float64Array(512);
 /** The hull of a ring's points in HX, HY from its lowest-leftmost corner; its size, 0 for a flat one. */
 export function hullOfRing(r: readonly { x: number; y: number }[]): number {
   const n = r.length; if (n < 3) return 0; if (2 * n + 2 > HX.length) { HX = new Float64Array(4 * n); HY = new Float64Array(4 * n); SX = new Float64Array(4 * n); SY = new Float64Array(4 * n); KY = new Float64Array(4 * n); }
@@ -119,5 +129,5 @@ export const deep2: Geo['deep'] = (block, row: InteriorRow, stream) => {
 export const seed2: Geo['seed'] = (r) => { if (r.length === 0) return null; const t = thickness(r); return t > 0 ? ({ x: Math.round(TX), y: Math.round(TY) } as LatticePoint) : null; };
 export const bothStats: Record<string, [number, number]> = {};
 /** Every function of `f` beside the reference's, the answers compared as text. */
-export function bothGeo(f: Geo, ref: Geo = BASE_GEO): Geo { const out: Record<string, unknown> = {}; for (const k of Object.keys(ref) as (keyof Geo)[]) { const a = f[k] as (...x: unknown[]) => unknown; const b = ref[k] as (...x: unknown[]) => unknown; if (a === b || k === 'kerb' || k === 'deep') { out[k] = a; continue; } out[k] = (...x: unknown[]): unknown => { const p = a(...x); const q = b(...x); const s = (bothStats[k] ??= [0, 0]); if (JSON.stringify(p) === JSON.stringify(q)) s[0] += 1; else { s[1] += 1; if (s[1] < 3) console.log('GEO', k, JSON.stringify(p)?.slice(0, 300), JSON.stringify(q)?.slice(0, 300)); } return q; }; } return out as unknown as Geo; }
+export function bothGeo(f: Geo, ref: Geo = BASE_GEO): Geo { const out: Record<string, unknown> = {}; for (const k of Object.keys(ref) as (keyof Geo)[]) { const a = f[k] as (...x: unknown[]) => unknown; const b = ref[k] as (...x: unknown[]) => unknown; if (a === b || k === 'kerb' || k === 'deep') { out[k] = a; continue; } out[k] = (...x: unknown[]): unknown => { const own = (z: unknown[]): unknown[] => (k === 'planCut' ? [z[0], z[1], { ...(z[2] as object), rng: createRng() }, z[3]] : z); const p = a(...own(x)); const q = b(...own(x)); const s = (bothStats[k] ??= [0, 0]); if (JSON.stringify(p) === JSON.stringify(q)) s[0] += 1; else { s[1] += 1; if (s[1] < 3) console.log('GEO', k, JSON.stringify(p)?.slice(0, 300), JSON.stringify(q)?.slice(0, 300)); } return q; }; } return out as unknown as Geo; }
 void localThickness; void deepInterior;
