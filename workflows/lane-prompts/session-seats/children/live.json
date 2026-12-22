@@ -376,6 +376,22 @@
    "created": "2026-12-22T22:46:09Z",
    "round": "SPEC M0-x-04 S5 (the check on stored references at every stage's end, Q242, with the junction row, Q247's lesson; base 4bd4efca, this seat's own branch)",
    "lanes": []
+  },
+  {
+   "letter": "FN",
+   "session": "session_01FE9mEwo7XF8Vnh1d8hRHQE",
+   "branch": "wip/child-ng-trial",
+   "created": "2026-12-22T23:02:17Z",
+   "round": "SPEC: the two comparisons with the reference data tried now, on today's tables and with the design's plot depths (Q250; docs/validation/ng-trial-2026-12-22/brief.md; base f6669d51, this seat's own branch)",
+   "lanes": []
+  },
+  {
+   "letter": "FO",
+   "session": "session_01FE9mEuSJaYakn3dUGAiuew",
+   "branch": "wip/child-final-tools",
+   "created": "2026-12-22T23:02:20Z",
+   "round": "THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51)",
+   "lanes": []
   }
  ],
  "runs": [

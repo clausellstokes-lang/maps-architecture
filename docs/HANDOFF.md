@@ -25,6 +25,8 @@
 | FK | session_01FE9mEuHvo9a1FbvJre1XiJ | `wip/child-a08s6b` | M0-a-08 S6 (the exact pass where the overlay refuses; the engine named at the call; five lines; bound J850 @ e732fc78, this seat's own branch; lent: rungs.ts's six calls, vertexcontact.test.ts, `outputProblems`; fable check) |
 | FL | session_01FE9mEt3XqR5YJ38AZAqaCS | `wip/child-e03s7` | SPEC M0-e-03 S7 (four hill towns refused at a tight river bend, Q248; four rivers without a middle line, Q249; tributaries left out, N-s5c-4; base 3d9361aa, this seat's own branch) |
 | FM | session_01FE9mEtV2W3zkCJCyykQTZf | `wip/child-x04s5` | SPEC M0-x-04 S5 (the check on stored references at every stage's end, Q242, with the junction row, Q247's lesson; base 4bd4efca, this seat's own branch) |
+| FN | session_01FE9mEwo7XF8Vnh1d8hRHQE | `wip/child-ng-trial` | SPEC: the two comparisons with the reference data tried now, on today's tables and with the design's plot depths (Q250; docs/validation/ng-trial-2026-12-22/brief.md; base f6669d51, this seat's own branch) |
+| FO | session_01FE9mEuSJaYakn3dUGAiuew | `wip/child-final-tools` | THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
