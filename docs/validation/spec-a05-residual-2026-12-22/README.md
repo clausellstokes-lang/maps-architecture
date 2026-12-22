@@ -230,3 +230,23 @@ sorting as first made; `measured/refuter/ref2-*.jsonl` the second reader's walk 
 **The census, final:** certified 48 (17 outside L0, 31 walls); routable as LINE 1 reaches them 59 (32 mandatory, 27
 optional) and 2 more behind the chain-level retrace; OPEN 87 (10 form (1′), 34 more built only by re-entering their
 own path, 17 walls cut only when one segment is read alone, 26 neither).
+
+## 10 The parent's added line: the fidelity judge and merged groups (LINE 6, tests only; Q226)
+
+Checked on S16's tree, no refuter pass (the parent's instruction). `measured/q226-judge.json` holds the numbers,
+`probes/fidelity-groups.diff` the prototype (the old judge kept beside the new one, both run on every call).
+
+- The case (bfuzz, mandatory family, seed 1816164111 × 1000, path 60) replays red exactly as reported. The parent's
+  reading holds: A is attracted onto B's vertex, `routedSegments` (fidelity.ts :61) keeps the group's first point, and
+  the judged segments are A – C and C – A; B – C, 65.4 cm from the route vertex, is never judged.
+- With groups the case is green. Reduced to the first member it is red again; with the bound widened by attractCm a
+  planted breach (A and B moved 10 cm in −x against the same committed arena) turns green, and is red otherwise.
+- Nothing else moves: 130 070 commits judged by the seven reader files at their defaults (1 883 with a merged group),
+  0 red before and after; at the seed 7 088 judged (193 with a group), one verdict changed — this case.
+- The same shortcut stands nowhere else: `fidelityProblems` is `routedSegments`' only reader; `chainMove`
+  (router.test.ts) and the kernel's `inFidelity` take the segment they are handed; the testkit's insertChain oracle
+  has no fidelity measure.
+- One thing the line leaves as it is: the groups make (A) and (B) a little weaker on merged chains (any pair for
+  (A), every pair for (B)). The judge cannot know which member the op routed from, so this is the tightest reading
+  that never calls a lawful commit a breach; the planted-breach pin and F-WIDE hold the other side.
+

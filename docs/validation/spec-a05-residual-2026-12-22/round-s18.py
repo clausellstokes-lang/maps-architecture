@@ -10,7 +10,7 @@ this = ("THIS ROUND IS THE RESIDUAL ROUND. WHAT THE SEARCH FOUND AND THE REFUTER
         "than the bound; 31 meet a run of level ≤ n that spans the band and cannot be split, whichever of the chain's segments lends its gates); 87 are OPEN (10 of them form (1′) by the kernel's own cut back, 34 more built only by re-entering the chain's own path, 17 cut "
         "only when one segment is read alone, 26 neither). Of the router set 7 are routable (integrated 310, 751; flat 3, 8, 10, 11, 16), 3 provably not (integrated 999; relief-60 183 default and coarse — one-segment "
         "chains), 4 open (integrated 73, 243; relief-3000 77; flat 9); Q211's chain and the trio's class-C case are routable. THE PROTOTYPE'S CERTIFICATE HAS TWO KNOWN HOLES the refuter showed by construction "
-        "(review.md R1, R2) — LINE 3 builds it without them. FIVE rows: LINE 1 is the one router change (a DECLARED shift: refused → committed); LINE 2 is one refusal's ORDER (E_LEVEL first), built only as the session ruled at the binding; LINE 3 is the "
+        "(review.md R1, R2) — LINE 3 builds it without them. SIX rows (LINE 6, the parent's, tests only: the fidelity judge's merged groups, Q226): LINE 1 is the one router change (a DECLARED shift: refused → committed); LINE 2 is one refusal's ORDER (E_LEVEL first), built only as the session ruled at the binding; LINE 3 is the "
         "certificate, test-side; LINE 4 the measures and the declared shift; LINE 5 the seven surviving mutants. The owns are the item's eight entries (plat/docs/build/M0-work.json: insert/{stretch,crossings,snapRound,wedge,"
         "rewalk,insertChain,index}.ts and test/insert/step3-5/); placement.ts, decimate.ts, attractVertex.ts and splitThrough.ts are M0-a-04's — read, never edited: a change one of them needs is a seam REPORTED. THE SPEC "
         "SEAT'S PROBES (" + D + "/probes/: zzengine.ts `certify`, `route`, `pathProblem`; zzverify.test.ts `buildChain`; zzlib.ts; zzdump.test.ts; insertChain-hooks.diff) are a PROTOTYPE written test-side against §3.6 / "
@@ -120,5 +120,27 @@ lines.append({
           "the argument that pass 5's readings cannot recurse past 512; FAR2 — an arrangement with three far-tier vertices of the path (√2 · attractCm < d ≤ 2 · √2 · attractCm) the nearest two of which "
           "route nothing and the third routes (FAR1's two cases show the first two; add one vertex boxed by a neighbour within minEdge), committed a simple path under `invisible` and through tx under a "
           "`way` key. The round's mutant table lists all seven with the pin that kills each or the argument's place.")})
+lines.append({
+ 'line': ("LINE 6 — THE FIDELITY JUDGE READS A MERGED GROUP BY ITS FIRST POINT (tests only; Q226, found by the property sweep; NO-SHIFT: no source of the kernel changes). bfuzz.test.ts 'a mandatory random chain "
+          "into an arena holding up to two earlier chains' (:449) at PLAT_FUZZ_SEED=1816164111 PLAT_FUZZ_RUNS=1000, path 60, is red: '(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment "
+          "of way:m'. The commit is in bound; the judge is wrong. The chain is closed, level 2: A (2933, 2422), B (2951, 2404), C (2409, 3950.25) twice; A is attracted onto B's vertex (2951, 2404), so A and B "
+          "are one vertex and the op routed B – C and C – A; the route vertex stands 65.4 cm from B – C. `routedSegments` skips a point whose vertex equals the previous one's and so keeps the group's FIRST "
+          "point: it judges A – C twice and never B – C."),
+ 'evidence': ("packages/kernel/test/insert/step3-5/fidelity.ts: the file comment (:11 – :12 'a point whose vertex equals the previous one's skipped'), `routedSegments` (:46; the skip :61, the closing segment :66), "
+          "its one reader `fidelityProblems` (:126; (A) :137, (B) :141), read by bfuzz, fidelity, lifecycle, promote, q104, register and router tests of the folder. Measured on S16's tree (wip/seed-router @ "
+          "00a132cf; docs/validation/spec-a05-residual-2026-12-22/measured/q226-judge.json, probes/fidelity-groups.diff, probes/zzq226*.test.ts): the case replays red with the text above (the judged segments "
+          "[A, C] and [C, A]; the chain's edges (2951, 2404) – (2947, 2613) – (2868, 2809) – (2409, 3950) – (2819, 2781) – (2890, 2577) – (2880, 2554) – (2951, 2404)); with groups it is green; the seven "
+          "reader files at their defaults judge 130 070 commits, 1 883 of them with a merged group, 0 red before and after, no verdict changed (199 tests green); bfuzz at the seed × 1 000 judges 7 088, 193 "
+          "with a group, and the one verdict that changes is this case (15 tests green). NO OTHER JUDGE HAS THE SHORTCUT: `routedSegments` has no reader but `fidelityProblems`; router.test.ts `chainMove` (:85) "
+          "and the kernel's `inFidelity` (insertChain.ts :914) take the segment they are handed; the testkit's insertChain oracle (packages/testkit/src/invariants/primitives.ts :299) has no fidelity measure "
+          "at all (ciProblems, remove ∘ insert, the sampled determinism harnesses)."),
+ 'required_change': ("fidelity.ts ONLY (and its file comment, which states the rule): consecutive points of a run whose vertices are equal are a GROUP (a closed run's last group joined to its first when they "
+          "are one vertex); the op's steps are the consecutive group pairs, and a closed run's last → first when the run has more than one group. (A) a route vertex is in bound when it is within the bound of "
+          "a segment between ANY member of one group and ANY member of the next (exact, as today); (B) a step is judged by its member pairs and is a breach only if EVERY pair's segment is (the least-far pair "
+          "named in the text). A chain with no merged group is judged exactly as today. PINS (register or a test of the folder, by literal points, the arena built by the case's own three chains): (1) the "
+          "case above green; (2) A PLANTED BREACH STILL RED — the same committed arena judged against the input with A and B moved 10 cm in −x (measured: (A) red at (2947, 2613) with groups, the vertex then "
+          "beyond the bound of every pair and within bound + attractCm of one); (3) the count: the seven reader files' judged commits and their verdicts unchanged at the defaults (130 070 / 0 red here — "
+          "re-measure on your base and say the number), the seed's run with exactly one verdict changed. MUTANTS: F-FIRST (a group reduced to its first member — pin (1) red); F-WIDE (the bound widened by "
+          "attractCm in (A) and (B) — pin (2) green, so red). Q226 closes on this line, by the parent, with the seed's run green.")})
 r = {'id': 'M0-a-05', 'tag': 's18', 'rows': rows, 'this': this, 'scan': 'packages/kernel/test', 'lines': lines}
 json.dump(r, open('/home/user/maps-architecture/docs/validation/spec-a05-residual-2026-12-22/round-s18.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
