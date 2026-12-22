@@ -21,3 +21,20 @@ The parent gives: LANE (session/<name>-<n>), BRIEF, BASE (branch and commit), NE
 4. **The hand-back.** On a pass commit plat/ whole and push; make NO landed record and touch no ledger under docs/. One message to
    PARENT: NEW @ <commit>, BASE, the verdict, the files changed, the ids of the new rows, what the checker noted, what was left undone
    and why. The parent lands with tools/session/land_batch.py and gates the merged tree.
+
+## When a container is started for this batch alone (J846)
+
+Your creation prompt names PARENT, LETTER, LANE, BRIEF, BASE, NEW, NEAR, CHECKER and WORKERS, and this file is your binding prompt. First read
+R/tools/session/child-recipe.md (its Rules and Setup) and R/tools/session/child-resume-2026-10-20.md whole; where they differ from this file, this file
+rules. Then:
+
+1. Setup steps 2 and 3 of the recipe (Node 24.12.0; the install; the build). The tree is BASE itself (step 2 above), not main; nothing is
+   rendered (the recipe's step 4) and its step 5 is step 3 above. Your prompt is the explicit go-ahead to run the workflow.
+2. Read the brief whole. Check once that every file it names exists on BASE and that the text it calls wrong still stands there; an edit whose
+   place has changed is reported to PARENT with the reading you propose, and the others go on.
+3. Backups: a background loop that every thirty minutes commits plat/ and the brief's folder to NEW as WIP and pushes it (`git add plat docs`, a
+   normal push; you are authorised to create NEW and to push to no other branch).
+4. A RESTART of the container (they come every two to eight hours; /home/user survives, every process dies): check Node and the install, start the
+   backup loop again, then step 3's sentence on restarts. No message to PARENT is needed; say it in the hand-back.
+5. A question to PARENT is answered with a delay: send it once, with the reading you propose, and act on that reading after ten minutes when it can be undone.
+6. After the hand-back you stop until PARENT writes. Keep your own turns few: no polling, no large reads.
