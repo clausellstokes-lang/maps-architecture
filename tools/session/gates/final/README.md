@@ -49,8 +49,8 @@ What it cannot see: a piece whose envelope AND contents were forged to agree. Th
 
 ## The stamp (G11)
 
-M0-c-06.json gains one key, `stamp` (tool, tree, plat hash, pieces, runs, machines, re-run seeds). M0-e-06.json has its anchor. M0-x-06.json and M0-d-09.json get none, because their readers hold the exact
-shape; their tree stands in the section the fold prints for session-runs.md. The commands' own summaries (M0-k-04, M0-b-04, M0-a-12, M0-x-05) are stamped the same way: by the section.
+M0-c-06.json and M0-d-09.json gain one key, `stamp` (tool, tree, plat hash, pieces, runs, machines, re-run seeds). M0-e-06.json has its anchor. M0-x-06.json gets none, because its test
+(edge/control.test.ts) holds the file equal to its own merge; its tree stands in the section the fold prints for session-runs.md. The commands' own summaries (M0-k-04, M0-b-04, M0-a-12, M0-x-05) are stamped the same way: by the section.
 
 ## D3 (b): one full pass, and the few runs a new table touches
 

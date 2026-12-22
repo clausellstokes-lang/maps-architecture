@@ -154,7 +154,7 @@ if (kind === 'fusion') {
     const runs = cfg.legs.flatMap((leg: string) => cfg.workers.map((w: string) => b.joinRuns(data.map((p: any) => p.d.crosshost.runs.find((r: any) => r.leg === leg && r.workers === w)))));
     const crosshost = compareCrossHostRuns({ fixture: f.id, source: f.source, seeds: f.seeds, stages: f.stages, timing: false }, runs);
     const report = b.buildReport(cfg, crosshost, data.flatMap((p: any) => p.d.seeds));
-    summary = b.summaryOf(report);
+    summary = { ...b.summaryOf(report), stamp: inp.stamp };
     if (report.verdict === 'fail') reds.push(...report.failures);
     if (report.verdict === 'incomplete') notes.push('verdict incomplete: this machine has one of the five legs (C-0268 (11)); never a pass, the Mac completes it');
     extra = { report };
