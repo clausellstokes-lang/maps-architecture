@@ -35,6 +35,38 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/profile.ts plat/packages/kernel/
  }
  
  /** The vertex carrying (knotRole, entity, ordinal), or −1. */
+diff -ru ../spec-wt/plat/packages/kernel/src/tx/tx.ts plat/packages/kernel/src/tx/tx.ts
+--- ../spec-wt/plat/packages/kernel/src/tx/tx.ts	2026-12-22 19:19:52.342190073 +0000
++++ plat/packages/kernel/src/tx/tx.ts	2026-12-22 19:47:51.648796802 +0000
+@@ -185,9 +185,6 @@
+     || L.owners.size + L.roles.size > 0;
+ }
+ 
+-/** The role-row order the sweep visits rows in (slot order — the order its whole-table loop visited them before S9). */
+-const byRoleRowOrder = (a: number, b: number): number => a - b;
+-
+ /**
+  * Vertex role rows a writer added without journaling their vertex — splitThrough landing on an existing vertex, which
+  * takes its row (M0-a-04's `applySplitPlan`) — found against the batch frame's before-values: their keys are noted and
+@@ -203,11 +200,16 @@
+   const topBefore = before.roleTop;
+   const rows = new Set<number>(before.rolesLogged);
+   for (let r = topBefore; r < p.slots.role.top; r++) rows.add(r);
+-  const list = [...rows].sort(byRoleRowOrder);
+-  for (const r of list) {
++  const list: number[] = [];
++  for (const r of rows) {
+     if (r >= p.slots.role.top) continue;
+     if (R.kind[r] === FREE_KIND || roleInfo(R.kind[r]).kind !== 'vertex') continue;
+     if (r < topBefore && before.role(COL_ROLES_KIND, r) === R.kind[r] && before.role(COL_ROLES_ENTITY, r) === R.entity[r] && before.role(COL_ROLES_ORDINAL, r) === R.ordinal[r] && before.role(COL_ROLES_LEVEL, r) === R.level[r]) continue;
++    list.push(r);
++  }
++  const rank = (r: number): number => roleInfo(R.kind[r]).rank;
++  list.sort((a, b) => compareVertices(p, rowElement(p, a), rowElement(p, b)) || rank(a) - rank(b) || compareKeys(idOf(p, R.entity[a]), idOf(p, R.entity[b])) || R.ordinal[a] - R.ordinal[b]);
++  for (const r of list) {
+     t.log.vertices.push(rowElement(p, r));
+     noteRow(t, R.kind[r], R.entity[r], R.ordinal[r]);
+   }
 diff -ru ../spec-wt/plat/packages/kernel/src/tx/writers.ts plat/packages/kernel/src/tx/writers.ts
 --- ../spec-wt/plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:19:52.342190073 +0000
 +++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:35:55.452402945 +0000
