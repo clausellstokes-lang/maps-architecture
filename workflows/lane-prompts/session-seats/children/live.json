@@ -71,7 +71,8 @@
    "lanes": [
     "build/M0-a-11-fix-s8",
     "check/M0-a-11-close-s8"
-   ]
+   ],
+   "state": "landed J826 (the ninety-first landing), archived"
   },
   {
    "letter": "EM",

@@ -53,7 +53,8 @@ RESTARTS = ("THE RESTARTS (J810; a fact of this platform: a container restarts e
             "never whole. ")
 
 NAMES = ("Notes section 'Hardening round {TAG}' in plat/docs/build/checks/{id}-notes.md; verdict plat/docs/build/checks/{id}-{tag}.md; lanes build/{id}-fix-{tag} / check/{id}-close-{tag}; ledger ids the "
-         "next free at build time.")
+         "next free at build time. A NOTES RECORD (build-{id}-notes, check-{id}-notes) is re-landed with EVERY path the record of that name already owns — read its `owns` first —, never the notes file alone "
+         "(J826: three such records own evidence files beside the notes, and a re-landing with the notes file alone leaves them unattributed).")
 
 
 def entry(r):

@@ -13,7 +13,6 @@
 | EI | session_01FE9mEx8FhqZMGP1JXgyMt7 | `wip/child-e02s5b` | M0-e-02 S5 ALONE since 2026-12-22 16:07Z (J820: legs M0-c-05 S6, M0-t-00 S2 and M0-e-04 S6 moved to EM, EN, EO; resumed from child EF) |
 | EJ | session_01FE9mEtsKT4KTs86So55b9y | `wip/child-a02s4b` | MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED) |
 | EK | session_01FE9mEvshL8fdNrdomoty2C | `wip/child-c01s6b` | M0-c-01 S6, its closing check resumed (from child DZ) |
-| EL | session_01FE9mEth3oozCaFMNUeEXoq | `wip/child-a11s8b` | M0-a-11 S8, its closing check resumed (from child EE) |
 | EM | session_01FE9mEtupmaEbhAZDfD1Nfz | `wip/child-c05s6` | M0-c-05 S6 (split from EI) |
 | EO | session_01FE9mEw6praSEvfdASsfQzN | `wip/child-e04s6` | M0-e-04 S6 (split from EI) |
 | EP | session_01FE9mExAgZbLopxaA3Un3UH | `wip/child-e06s5` | M0-e-06 S5 (split from EH) |
