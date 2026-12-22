@@ -1,0 +1,417 @@
+{
+ "clauses": [
+  {
+   "n": 133,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 154 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 134,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 154 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 135,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 156 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 138,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 193, 194 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 139,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 195, 196, 197 state the same obligation and carry it at M1. The records transaction form and the world and site products are M-W0h's and M-W1's work (V13 §8.3 l.4015).",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 146,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 192 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 147,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 201 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 148,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 199 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 149,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 202 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 150,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 195 states the same obligation and carries it at M1. Its `site` and `world.*` concern rows are not M1's: §6.1 l.10634 gives a volume's concern rows the next ids when their stage lands, V01's alone reserved at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 151,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 198 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 152,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 193, 194, 196, 197, 200 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 153,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 199 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 169,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 136, 137 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 179,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 166 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 183,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 55, 49 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 205,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 185 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 206,
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 182 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": []
+  },
+  {
+   "n": 154,
+   "mark": "buildable-now",
+   "why": "Due before M1's first public preview; rests on the worker host and the public path, both M1 work.",
+   "clause": "The accounted last resort on @plat/api's worker host with its host fault-injection suite: five triggers (crash, hang, exception, invariant, bug), only on a derivation without an event log; re-derive from the fallback seed for k = 1, 2, else the plain refusal; each firing writes one record, silent to the user; off in CI, tests, benches, goldens and D-5; named in the kernel-boundary lint.",
+   "tests": [
+    "§5.5 (7): each trigger forced once on B-CITY-lite gives exactly 1 record; s_1's town byte-identical across two runs and two hosts for bug, invariant, exception and crash (a hang is not deterministic); its rendered view byte-identical to a first derivation of s_1; a fault on every attempt ends after `maxAttempts` (2) in the refusal; with the flag off the raw fault",
+    "§5.5 (5): no model package reads the flag"
+   ]
+  },
+  {
+   "n": 136,
+   "mark": "buildable-now",
+   "why": "The other grammars, core templates, way-class table and stage modes are M5's (§16 l.22071). §13.8 schedules no culture bar at M1.",
+   "tests": [
+    "T-V11 culture 1: swapping the key with values held changes no digest",
+    "T-V11 culture 2: the compile bars one row can meet; its 'exactly one row of each kind per CultureKey but mixed' (V11 §3.25b l.4837) cannot hold while the layer is single-valued (design question)"
+   ]
+  },
+  {
+   "n": 166,
+   "mark": "buildable-now",
+   "why": "The app, the pool, F-LAST and the CLI all stand on it. The embedding API as a public surface is M3a's (l.22067); which members of §11.2 are M1's is PLAUSIBLE: the design marks only the later ones.",
+   "clause": "@plat/api as M1 needs it: the generation worker host that owns the clock and the registrations, and the handle facade the shell stands on - generate, open, view and setView, query for the gazetteer and features in view, hit and inView, report, export with progress, subscribe and close, with progress posted per stage.",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21372",
+    "ARCHITECTURE.md §11.2 l.17458",
+    "ARCHITECTURE.md §5.5 l.10403",
+    "V09-application.md §3.1 l.1023",
+    "V09-application.md §3.2 l.1045",
+    "ARCHITECTURE.md §16 M3a l.22067"
+   ],
+   "tests": [
+    "O11 (f): headless digest = UI digest",
+    "hit within 1 ms (§11.2)"
+   ]
+  },
+  {
+   "n": 55,
+   "mark": "buildable-now",
+   "why": "",
+   "clause": "V12 W7 at M1 with its exit: item 111's rate specs `T111d.water.river / .lake / .coast` and its pin `item111.water`; item 116's `view.limitStop`; the `--trial` entry; the edge suite's M1 rows (V12 §3.16.1); and M1's features under the parity presets (V12 §3.16.2)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §3.15.1 l.2488",
+    "V12-calibration.md §3.15.6 l.2570",
+    "V12-calibration.md §2.13 l.888",
+    "V12-calibration.md §2.14 l.957",
+    "V12-calibration.md §3.16.1 l.2866",
+    "V12-calibration.md §7.1 l.3194",
+    "V12-calibration.md §7.1 l.3195",
+    "V12-calibration.md §7.1 l.3196",
+    "V12-calibration.md §7.1 l.3200"
+   ],
+   "tests": [
+    "T111-3: exact binomial at 0.01 over >= 200 towns per kind and rung",
+    "T111-5: byte-identical",
+    "T116-1: 0 reachable stops beyond the limit",
+    "T-V12-42",
+    "T-V12-43 (M1 features)",
+    "T-V12-44 (T111-2, T111-3, T111-5)",
+    "T-V12-48 (item 116)"
+   ]
+  },
+  {
+   "n": 182,
+   "mark": "research-side",
+   "why": "it reads captures and runs outside plat/; an implementer seat supplies only the released CLI, the golden renders and the PNGs",
+   "clause": "The research-side half of V12 W2: `build_sitting.py` with its storage fallback, the panel script that writes `ftg-captures.json` and prepares the MFCG and FTG sides, the checks `check_t3.py` (every M-1 row, and recoverability on M1's golden renders) and `check_t6.py` (the recorded MFCG exports), each verdict entering the exit record as an output hash, and superseding baseline rows where the product's measure replaces an M-1 row",
+   "crossing": [
+    "the output hashes of the two checks",
+    "plat/goldens/d5/M1/ftg-captures.json",
+    "the sitting page's output (answers.json, key.json after the reveal)"
+   ],
+   "tests": [
+    "T-V12-3: within tolerance; recoverability within 0.01",
+    "T-V12-6: gross cover to three decimals, gates exactly, R4 within 0.02",
+    "T-V12-18",
+    "T-V12-19: axe-core 0 serious or critical"
+   ]
+  },
+  {
+   "n": 49,
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ]
+  },
+  {
+   "n": 67,
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ]
+  },
+  {
+   "n": 83,
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ]
+  },
+  {
+   "n": 118,
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ]
+  },
+  {
+   "n": 185,
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "clause": "V12 §6's harness budgets due at M1, measured for the first time, each with its pre-decided change, and each metric's `costMs` written from that measurement",
+   "sources": [
+    "V12-calibration.md §6 l.3097",
+    "V12-calibration.md §7.1 l.3181",
+    "V12-calibration.md §3.4 l.1140"
+   ],
+   "tests": [
+    "measureInputOf <= 15 ms at CITY, <= 45 ms at METROPOLIS",
+    "geo metrics of one town <= 300 ms / <= 900 ms",
+    "render metrics <= 1.5 s / <= 4 s",
+    "crossing check of 5 000 rows <= 30 s; register check <= 10 s",
+    "panel assembly <= 10 min",
+    "item 119 waits <= 30 min per milestone run",
+    "B-REF nightly <= 20 CPU-min",
+    "T-V12-29 (M1 rows)"
+   ]
+  },
+  {
+   "n": 78,
+   "mark": "buildable-now",
+   "why": "",
+   "clause": "The control-continuity sweep over the continuous controls of clause 144's registry that M1's stages read, with its pre-decided fallback (a smoothstep over the failing interval, then the control declared discrete)",
+   "tests": [
+    "21 steps x 50 seeds at TOWN and CITY nightly, METROPOLIS in the milestone tier (§13.8 l.21087; §7.8 l.13560 says nightly): reversal <= 2 standard errors; step <= max(3 standard errors, 3 x median change); <= 10 % of seeds jump > 5 x the median step"
+   ]
+  },
+  {
+   "n": 144,
+   "mark": "buildable-now",
+   "why": "",
+   "tests": [
+    "basic panel <= 12 controls",
+    "registry test: 100 % of parameters documented; a disabled state without a reason fails"
+   ]
+  },
+  {
+   "n": 145,
+   "mark": "buildable-now",
+   "why": "",
+   "clause": "Every M1 stage declares its §5.3 invariant rows with scope and class, and the suite runs them by scope (batch, stage end, save / load, CI only); the stage property suites are clause 189's"
+  },
+  {
+   "n": 188,
+   "mark": "buildable-now",
+   "why": "",
+   "clause": "The option-interaction matrix: every pair of toggles rendered and diffed, no option silently disabling another (the nightly tier lists it with no first milestone; M1 is PLAUSIBLE, because the goldens' PNGs and `ink` start there); visual regression itself is clause 178's",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19214",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "tests": [
+    "O12 (c): no option silently disables another"
+   ],
+   "group": "option matrix"
+  },
+  {
+   "n": 207,
+   "mark": "buildable-now",
+   "why": "",
+   "clause": "The shell ships toolkit.json's rows for the tools that exist at M1, in its first chunk; the size caps and load times are clause 180's",
+   "sources": [
+    "V11 §8 l.5251-5252",
+    "V09 §6 l.4301"
+   ],
+   "tests": [
+    "toolkit.json inside the shell chunk's 180 KB gzipped"
+   ]
+  },
+  {
+   "n": 180,
+   "mark": "when-m0-lands",
+   "why": "V09 states them as 'our own and calibrate-later at M1'. The size caps can be checked now; the times are read on the reference machine. bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The service worker and offline install are M3b's (AP4).",
+   "tests": [
+    "shell chunk <= 180 KB gz; lazy chunks <= 60 KB; generation worker <= 700 KB; tile worker <= 350 KB",
+    "chrome interactive <= 300 ms warm, <= 1.5 s cold; first TOWN map <= 3 s cold",
+    "stamp tiles <= 1.5 MB in total, fetched after the first map"
+   ]
+  },
+  {
+   "n": 168,
+   "mark": "buildable-now",
+   "why": "plat/vendor holds none of these today; the licence and notices checks have landed.",
+   "clause": "M1's third-party packages (`zod`, `cbor-x`, and axe-core, pixelmatch and ssim.js as dev tools): exact pins, vendored where they ship at run time and scanned, one adapter file each, notices in every bundle; the fonts are clause 173's"
+  },
+  {
+   "n": 174,
+   "mark": "buildable-now",
+   "why": "October's clause 11 names the names, not the geometry. The spines are inside the model digest, so they must stand before the first golden. M0's S6 builds the quarter tree with name '' and spine [] (districts/quarters.ts:72). Way labels: see the notes.",
+   "clause": "S13a's label geometry as model data: a LabelEntity per labelled thing with its candidates, and the spine rule (hole-aware skeleton, longest path of the clearance tree, horizontal spine first), for districts, quarters, water, major landmarks and gates",
+   "sources": [
+    "ARCHITECTURE.md §9.1 l.16021",
+    "ARCHITECTURE.md §9.3 l.16233",
+    "ARCHITECTURE.md §9.3 l.16235",
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.5 Bands l.15203"
+   ]
+  },
+  {
+   "n": 196,
+   "mark": "buildable-now",
+   "why": "",
+   "clause": "The document and recipe schemas reserve the world's and the parts' slots before the first saved file: worldRef, charter, hood, world and lensPlates optional and absent, the product union with hood, world and site, and the four part counters (underground, sky, ground, site) at 1",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3864-3869, l.3898-3899",
+    "docs/volumes/INDEX.md §1",
+    "plat/docs/build/M0-world-sites-gate.md rows M5, M6",
+    "V13 §2.2 l.774 (FrameCharter)",
+    "ARCHITECTURE.md §2.9 l.3885"
+   ]
+  },
+  {
+   "n": 200,
+   "mark": "buildable-now",
+   "why": "",
+   "tests": [
+    "with projection flat 0 golden digests, logs or exports move; the pin `item141.flat` (T-V14-21) is an exit of M-25D (§16 l.22096)"
+   ]
+  },
+  {
+   "n": 63,
+   "mark": "buildable-now",
+   "why": "§16 writes B-CITY-lite as 200 seeds x 4 water settings; §13.2 (l.19049) and §13.8 (l.21085) define it as 50 seeds per rung and water setting, 200 generations per size. Clause 20 builds the second; the exit runs on it (design question)."
+  },
+  {
+   "n": 38,
+   "mark": "struck",
+   "why": "§3.4 l.4969 now says \"The transient arena's form is built by M-ENC's SE0 (V14 §8, the first crop), M6-P its second reader\"; V14 §8 l.3006 builds open, readBack and release there. §16's M1 row still names it, so the owner's seat should confirm. docs/volumes/INDEX.md §1 agrees: gate row K9 is reserved at M1's API pass, its mechanism staged with its milestone."
+  },
+  {
+   "n": 107,
+   "mark": "struck",
+   "why": "October misread the line: the base weights are §4.6's hidden-plot reach weights, not district weights. §16's M2b row (l.22066) builds \"exposure, the hidden-share rows and passages\", and T30-2 is M2b's (l.21110), so nothing can be fitted earlier. l.7502 still says \"fitted at M1\". §13.7 l.21057 confirms the shares and holds the fit's fallback at M2b."
+  },
+  {
+   "n": 25,
+   "mark": "buildable-now",
+   "why": "The unit list is in @plat/tables (`UNITS`, `isUnit`); the field lint is what M0 staged here.",
+   "tests": [
+    "O6 (a): 100 % of length fields carry a unit (lint)",
+    "O6 (b): house footprint median 60-160 m2, p95 < 400 m2",
+    "O6 (c): scale bar within 0.5 %",
+    "O6 (d): core statistics on 100 % of generations",
+    "the core record within 4 ms at CITY (§13.2 l.19052)"
+   ]
+  }
+ ],
+ "notes": [
+  "Refuter's pass, 2026-12-22. Read whole: §16 (preamble, tables, effort), §13.3 to §13.8, §12.10; §13.1 and §13.2 by their M1 bars. Every §13.8 row and every §12.10 row that names M1 has a clause and a bar row.",
+  "18 clauses are struck as duplicates between readers, not as cuts; each `why` names the clause that carries the obligation. Two are struck as moved: 38 (M-ENC's SE0) and 107 (M2b).",
+  "One rule for timing: a clause that is a timing verdict waits for M0-t-01, a clause that only builds the harness (116, 186) is buildable now.",
+  "T119-3 and R12-32 (progress within 1 000 ms) stay out of M1: §13.8's schedule gives T119-3 M3b.",
+  "EP-18 and EP-22 in bars.json are PLAUSIBLE at M1: plat's coverage table tags them M4b and M3a, but M1 builds the table compiler, the pack and the inner moat."
+ ]
+}

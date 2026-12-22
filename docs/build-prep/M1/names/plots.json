@@ -1,0 +1,270 @@
+{
+ "M1-label-01": {
+  "creates": [
+   "@plat/labels:labelEntities",
+   "@plat/labels:LabelGeometryInput",
+   "@plat/labels:areaCandidates",
+   "@plat/labels:SpineRung",
+   "@plat/labels:clearanceTree",
+   "@plat/labels:ClearanceTree",
+   "@plat/labels:horizontalSpine",
+   "@plat/labels:longestPath",
+   "@plat/labels:maxTurnCdeg",
+   "@plat/labels:pointAnchors"
+  ],
+  "commands": []
+ },
+ "M1-label-02": {
+  "creates": [
+   "@plat/labels:readFontMetrics",
+   "@plat/labels:FontReadResult",
+   "@plat/labels:FontFeatureReport",
+   "@plat/labels:measureText",
+   "@plat/labels:MeasuredText",
+   "@plat/labels:glyphOutline",
+   "@plat/labels:GlyphOutline"
+  ],
+  "commands": []
+ },
+ "M1-label-03": {
+  "creates": [
+   "@plat/labels:candidateSet",
+   "@plat/labels:admit",
+   "@plat/labels:compareCandidates",
+   "@plat/labels:LabelCandidate",
+   "@plat/labels:Alternate",
+   "@plat/labels:AlternateSource",
+   "@plat/labels:plainAlternates",
+   "@plat/labels:StopContext",
+   "@plat/labels:decideStop",
+   "@plat/labels:decideOne",
+   "@plat/labels:PlacedLabel",
+   "@plat/labels:createPlacementMemo",
+   "@plat/labels:dropMemo"
+  ],
+  "commands": []
+ },
+ "M1-label-05": {
+  "creates": [
+   "@plat/labels:scaleBar",
+   "@plat/labels:ScaleBar",
+   "@plat/labels:mapGrid",
+   "@plat/labels:MapGrid",
+   "@plat/labels:compassRose",
+   "@plat/labels:CompassRose",
+   "@plat/labels:placeCompass",
+   "@plat/labels:placeTitle",
+   "@plat/labels:titleLines",
+   "@plat/labels:legendRows",
+   "@plat/labels:LegendRow",
+   "@plat/labels:framingCircle",
+   "@plat/labels:placeFurniture",
+   "@plat/labels:FurniturePlan",
+   "@plat/labels:ViewBox",
+   "@plat/labels:BoxPx"
+  ],
+  "commands": []
+ },
+ "M1-name-01": {
+  "creates": [
+   "@plat/content:namingEngine",
+   "@plat/content:DrawnName",
+   "@plat/content:NameScope",
+   "@plat/content:createNameScope",
+   "@plat/content:checkGrammar"
+  ],
+  "commands": []
+ },
+ "M1-name-02": {
+  "creates": [
+   "@plat/labels:nameTown",
+   "@plat/labels:NameTownInput",
+   "@plat/labels:NameTownResult",
+   "@plat/labels:WayFacts",
+   "@plat/labels:Landmark",
+   "@plat/labels:wayNamingContexts"
+  ],
+  "commands": []
+ },
+ "M1-plot-01": {
+  "creates": [
+   "@plat/plots:eagerBands",
+   "@plat/plots:EagerBandsInput",
+   "@plat/plots:EagerBandsResult",
+   "@plat/plots:marginBands"
+  ],
+  "commands": []
+ },
+ "M1-plot-02": {
+  "creates": [
+   "@plat/plots:granularityLaw",
+   "@plat/plots:GRANULARITY_LAW_ID",
+   "@plat/plots:plotFloors",
+   "@plat/plots:PlotFloors"
+  ],
+  "commands": []
+ },
+ "M1-plot-03": {
+  "creates": [
+   "@plat/plots:frontagePlots",
+   "@plat/plots:PLOT_STRATEGY_ID",
+   "@plat/plots:frontageRegions",
+   "@plat/plots:FrontageRegion",
+   "@plat/plots:FrontageRun",
+   "@plat/plots:RegionBuilder",
+   "@plat/plots:cutRegion",
+   "@plat/plots:contextVectorOf",
+   "@plat/plots:PlotFacts"
+  ],
+  "commands": []
+ },
+ "M1-plot-04": {
+  "creates": [
+   "@plat/plots:shapedRegions",
+   "@plat/plots:RegionPart",
+   "@plat/plots:RunInput",
+   "@plat/plots:vacantRuns",
+   "@plat/plots:boundaryTreatments",
+   "@plat/plots:joinLeftover"
+  ],
+  "commands": []
+ },
+ "M1-plot-05": {
+  "creates": [
+   "@plat/content:allocateBlocks",
+   "@plat/content:BlockAllocationInput",
+   "@plat/content:BlockAllocationResult",
+   "@plat/content:BlockOffer",
+   "@plat/content:DriverPlacement"
+  ],
+  "commands": []
+ },
+ "M1-plot-06": {
+  "creates": [
+   "@plat/plots:plainPlacement",
+   "@plat/plots:PLACEMENT_SOLVER_ID",
+   "@plat/plots:PlacementDeps",
+   "@plat/plots:distanceRaster",
+   "@plat/plots:rasterDistanceCm",
+   "@plat/plots:streetDistanceCm",
+   "@plat/plots:detourFactorOf"
+  ],
+  "commands": []
+ },
+ "M1-plot-07": {
+  "creates": [
+   "@plat/plots:sitePlans",
+   "@plat/plots:SITE_PLAN_STRATEGY_ID",
+   "@plat/plots:slotPlansOf",
+   "@plat/plots:PlannedSlot",
+   "@plat/plots:frontJitterCm",
+   "@plat/plots:expectedReceded",
+   "@plat/plots:rowFootprint",
+   "@plat/plots:templateRowOf",
+   "@plat/plots:checkJitterCells"
+  ],
+  "commands": []
+ },
+ "M1-plot-08": {
+  "creates": [
+   "@plat/plots:OutlineBuildingGenerator",
+   "@plat/plots:CarriedShapes",
+   "@plat/plots:carryWings",
+   "@plat/plots:pairingOf",
+   "@plat/plots:wingUnionEquals",
+   "@plat/plots:wingKeys",
+   "@plat/plots:mainEntranceOf"
+  ],
+  "commands": []
+ },
+ "M1-plot-09": {
+  "creates": [
+   "@plat/plots:wingHeights",
+   "@plat/plots:deriveBase",
+   "@plat/plots:fallUnder",
+   "@plat/plots:heightsMissing"
+  ],
+  "commands": []
+ },
+ "M1-ren-09": {
+  "creates": [
+   "@plat/render:labelEmitter",
+   "@plat/render:furnitureEmitter",
+   "@plat/render:createStringTable",
+   "@plat/render:obstacleSource",
+   "@plat/render:roleIndex",
+   "@plat/render:markGrid",
+   "@plat/render:MarkGrid",
+   "@plat/render:FurnitureMarks"
+  ],
+  "commands": []
+ },
+ "M1-exp-03": {
+  "creates": [
+   "@plat/export:outlineText",
+   "@plat/export:embeddedText",
+   "@plat/export:OutlineTextInput",
+   "@plat/export:glyphPath",
+   "@plat/export:textStats"
+  ],
+  "commands": []
+ },
+ "M1-fonts-01": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-label-04": {
+  "creates": [
+   "@plat/labels:ladderAlternates",
+   "@plat/labels:quarterSubstitution",
+   "@plat/labels:pinPass",
+   "@plat/labels:LadderReport",
+   "@plat/labels:createLadderReport",
+   "@plat/labels:framingFallback"
+  ],
+  "commands": []
+ },
+ "M1-label-06": {
+  "creates": [
+   "@plat/labels:labelPlacer",
+   "@plat/labels:notifyDelta",
+   "@plat/labels:placementDigest",
+   "@plat/labels:placementCensus"
+  ],
+  "commands": []
+ },
+ "M1-plot-10": {
+  "creates": [
+   "@plat/plots:derivePlotsDistrict",
+   "@plat/plots:PlotsDistrictInput",
+   "@plat/plots:PlotsDistrictResult",
+   "@plat/plots:runBlockAllocation",
+   "@plat/plots:runBands",
+   "@plat/plots:PLOTS_COUNTERS"
+  ],
+  "commands": []
+ },
+ "M1-prop-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-zoom-04": {
+  "creates": [],
+  "commands": [
+   "corepack pnpm bench -- bzoom-labels"
+  ]
+ },
+ "M1-fit-01": {
+  "creates": [],
+  "commands": [
+   "corepack pnpm bench -- plotshare",
+   "corepack pnpm bench -- footprints"
+  ]
+ },
+ "M1-fit-03": {
+  "creates": [],
+  "commands": [
+   "corepack pnpm bench -- detour"
+  ]
+ }
+}

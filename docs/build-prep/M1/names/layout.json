@@ -1,0 +1,324 @@
+{
+ "M1-net-06": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-lay-00": {
+  "creates": [
+   "@plat/layout:townViewOf"
+  ],
+  "commands": []
+ },
+ "M1-dist-01": {
+  "creates": [
+   "@plat/layout:sitedSeeds",
+   "@plat/layout:SitedRecords",
+   "@plat/layout:rosterTyping",
+   "@plat/layout:districtRelations"
+  ],
+  "commands": []
+ },
+ "M1-dist-02": {
+  "creates": [
+   "@plat/layout:FieldsPass2",
+   "@plat/layout:fieldsPass2",
+   "@plat/layout:PlacedDriver",
+   "@plat/layout:fieldsFlat"
+  ],
+  "commands": []
+ },
+ "M1-dist-03": {
+  "creates": [
+   "@plat/content:allocateTown",
+   "@plat/content:DistrictOffer",
+   "@plat/content:AllocationReport",
+   "@plat/content:reconcileAllocation",
+   "@plat/content:allocateSubDistricts"
+  ],
+  "commands": []
+ },
+ "M1-lay-01": {
+  "creates": [
+   "@plat/layout:registerTown",
+   "@plat/layout:runLayout",
+   "@plat/layout:LayoutRunOptions",
+   "@plat/layout:TOWN_ORDER",
+   "@plat/layout:TOWN_ABSENT",
+   "@plat/layout:TOWN_OP_FORMS"
+  ],
+  "commands": []
+ },
+ "M1-lay-02": {
+  "creates": [
+   "@plat/layout:StageBreach",
+   "@plat/layout:RollbackUnit",
+   "@plat/layout:rollbackUnitOf",
+   "@plat/layout:StageStamp",
+   "@plat/layout:OUTPUT_VERSION_FORM",
+   "@plat/layout:parseOutputVersion",
+   "@plat/layout:DISTRICT_ORDER_RULE"
+  ],
+  "commands": []
+ },
+ "M1-lay-03": {
+  "creates": [
+   "@plat/layout:STAGE_WARNING_CODES",
+   "@plat/layout:REPORT_CODES",
+   "@plat/layout:RequestedFeature",
+   "@plat/layout:requestedVsBuiltOf"
+  ],
+  "commands": []
+ },
+ "M1-net-01": {
+  "creates": [
+   "@plat/layout:crossingSites",
+   "@plat/layout:BridgeUse",
+   "@plat/layout:bridgesAfterUse",
+   "@plat/layout:DeckStrip",
+   "@plat/layout:deckStrip",
+   "@plat/layout:bridgeProblems"
+  ],
+  "commands": []
+ },
+ "M1-net-02": {
+  "creates": [
+   "@plat/layout:TradeSlice",
+   "@plat/layout:TradeFlowInput",
+   "@plat/layout:tradeFlowGates",
+   "@plat/layout:tradeFlowWays",
+   "@plat/layout:portDemandFraction",
+   "@plat/layout:portRefMedian",
+   "@plat/layout:portRefDifference"
+  ],
+  "commands": [
+   "corepack pnpm vitest run --project testkit packages/testkit/test/layout/market/portref.pass.test.ts"
+  ]
+ },
+ "M1-net-03": {
+  "creates": [
+   "@plat/layout:GrowthTerms",
+   "@plat/layout:growthTerms",
+   "@plat/layout:SlopeClass",
+   "@plat/layout:slopeClassOf",
+   "@plat/layout:slopeLimitOf",
+   "@plat/layout:SeedSource",
+   "@plat/layout:seedSources",
+   "@plat/layout:BridgeProposal",
+   "@plat/layout:bridgeProposal",
+   "@plat/layout:keepOffSpan",
+   "@plat/layout:stepInward"
+  ],
+  "commands": []
+ },
+ "M1-net-07": {
+  "creates": [
+   "@plat/layout:commitCorridors",
+   "@plat/layout:corridorId",
+   "@plat/layout:junctionCorridorId",
+   "@plat/layout:builtBlocks",
+   "@plat/layout:S9_COUNTERS"
+  ],
+  "commands": []
+ },
+ "M1-net-08": {
+  "creates": [
+   "@plat/layout:frontagesOf",
+   "@plat/layout:FrontageResult",
+   "@plat/layout:FrontageRefusal",
+   "@plat/layout:waySlopeP95"
+  ],
+  "commands": []
+ },
+ "M1-seam-01": {
+  "creates": [
+   "@plat/layout:seamContractOf",
+   "@plat/layout:SeamContractInput",
+   "@plat/layout:seamContractProblems",
+   "@plat/layout:SeamContractProblem",
+   "@plat/layout:seamAmendmentsOf",
+   "@plat/layout:boundarySamplesOf"
+  ],
+  "commands": []
+ },
+ "M1-sit-01": {
+  "creates": [
+   "@plat/layout:scoreCentres",
+   "@plat/layout:CentreCandidate",
+   "@plat/layout:separationFloorCm",
+   "@plat/layout:tipFactor",
+   "@plat/layout:siteNuclei",
+   "@plat/layout:NucleusSite",
+   "@plat/layout:crossWallLine"
+  ],
+  "commands": []
+ },
+ "M1-sit-02": {
+  "creates": [
+   "@plat/layout:mainPlazas",
+   "@plat/layout:precinctSite",
+   "@plat/layout:PrecinctSite",
+   "@plat/layout:ReservationRow",
+   "@plat/layout:reservationRow",
+   "@plat/layout:landReservations",
+   "@plat/layout:LandReservation"
+  ],
+  "commands": []
+ },
+ "M1-sit-03": {
+  "creates": [
+   "@plat/layout:waterfrontShareOf",
+   "@plat/layout:GateReduction",
+   "@plat/layout:reducedGateCount",
+   "@plat/layout:nucleusPicks",
+   "@plat/layout:typedDestinations",
+   "@plat/layout:DestinationKind"
+  ],
+  "commands": []
+ },
+ "M1-sit-04": {
+  "creates": [
+   "@plat/layout:castleCandidates",
+   "@plat/layout:CastleCandidate",
+   "@plat/layout:siteCastle",
+   "@plat/layout:CastleSiting",
+   "@plat/layout:repairClaim",
+   "@plat/layout:ClaimRepair",
+   "@plat/layout:townSideGate",
+   "@plat/layout:castleWeldArc"
+  ],
+  "commands": []
+ },
+ "M1-sit-05": {
+  "creates": [
+   "@plat/layout:MoatPlan",
+   "@plat/layout:MoatStretch",
+   "@plat/layout:planMoat",
+   "@plat/layout:carveMoat",
+   "@plat/layout:MoatCarve",
+   "@plat/layout:moatSource",
+   "@plat/layout:refuseOuterMoat"
+  ],
+  "commands": []
+ },
+ "M1-sit-06": {
+  "creates": [
+   "@plat/layout:harbourBasin",
+   "@plat/layout:HarbourPlan",
+   "@plat/layout:forcedHarbourPick",
+   "@plat/layout:harbourGateSite",
+   "@plat/layout:harbourRoute",
+   "@plat/layout:HarbourRouteResult"
+  ],
+  "commands": []
+ },
+ "M1-wall-01": {
+  "creates": [
+   "@plat/layout:WallEraRow",
+   "@plat/layout:wallEraRow",
+   "@plat/layout:WallStrips",
+   "@plat/layout:cutWallStrips",
+   "@plat/layout:intervallumWay",
+   "@plat/layout:enceinteSectionCm"
+  ],
+  "commands": []
+ },
+ "M1-wall-02": {
+  "creates": [
+   "@plat/layout:TowerRow",
+   "@plat/layout:TowerSpec",
+   "@plat/layout:placeTowers",
+   "@plat/layout:GatehouseSpec",
+   "@plat/layout:placeGatehouses",
+   "@plat/layout:GatePlaza",
+   "@plat/layout:gatePlazas"
+  ],
+  "commands": []
+ },
+ "M1-wall-03": {
+  "creates": [
+   "@plat/layout:CastleTemplateRow",
+   "@plat/layout:castleTemplateOf",
+   "@plat/layout:CastleParts",
+   "@plat/layout:castleParts",
+   "@plat/layout:keepRing",
+   "@plat/layout:innerWardRing"
+  ],
+  "commands": []
+ },
+ "M1-wall-04": {
+  "creates": [
+   "@plat/layout:planTrace",
+   "@plat/layout:PlannedTrace",
+   "@plat/layout:commitTrace",
+   "@plat/layout:ShoreAnchor",
+   "@plat/layout:openChain",
+   "@plat/layout:OpenChain",
+   "@plat/layout:aroundStageChain",
+   "@plat/layout:refuseClosingArc"
+  ],
+  "commands": []
+ },
+ "M1-dist-04": {
+  "creates": [
+   "@plat/layout:districtOffersOf",
+   "@plat/layout:ClaimRequest",
+   "@plat/layout:claimRequestsOf",
+   "@plat/layout:claimOrder",
+   "@plat/layout:placeDistrictClaims",
+   "@plat/layout:PendingClaim"
+  ],
+  "commands": []
+ },
+ "M1-net-04": {
+  "creates": [
+   "@plat/layout:capPull",
+   "@plat/layout:PullCap",
+   "@plat/layout:retraceTopUp",
+   "@plat/layout:TopUpTrace",
+   "@plat/layout:regionRings",
+   "@plat/layout:heldOnUnwalled"
+  ],
+  "commands": []
+ },
+ "M1-net-05": {
+  "creates": [
+   "@plat/layout:extraBridge",
+   "@plat/layout:ExtraBridge",
+   "@plat/layout:PointRoute",
+   "@plat/layout:routeBetweenPoints"
+  ],
+  "commands": []
+ },
+ "M1-sit-07": {
+  "creates": [
+   "@plat/layout:runS3",
+   "@plat/layout:S3Construction",
+   "@plat/layout:S3_PARTS_ORDER",
+   "@plat/layout:S3_HARD_ROWS",
+   "@plat/layout:nucleiLadder",
+   "@plat/layout:riverSitingLadder"
+  ],
+  "commands": []
+ },
+ "M1-wall-05": {
+  "creates": [
+   "@plat/layout:WALL_LADDER_M1",
+   "@plat/layout:divertToGate",
+   "@plat/layout:posternRung",
+   "@plat/layout:setbackCut",
+   "@plat/layout:GateLawProblem",
+   "@plat/layout:gateLawProblems",
+   "@plat/layout:waterGateId"
+  ],
+  "commands": []
+ },
+ "M1-wall-06": {
+  "creates": [
+   "@plat/layout:buildFort",
+   "@plat/layout:FORT_COUNTERS",
+   "@plat/layout:FORT_ROWS",
+   "@plat/layout:enceinteRecordOf"
+  ],
+  "commands": []
+ }
+}

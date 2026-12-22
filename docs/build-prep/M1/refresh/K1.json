@@ -1,0 +1,968 @@
+{
+ "clauses": [
+  {
+   "n": 4,
+   "clause": "The registered stages S0-S11, then S13a and S14, run on the one pipeline at TOWN, CITY and METROPOLIS with each batch, level, op form and failure class of the transaction table; a stage whose content is a later milestone's (S7c, S9b, SKY, S12c, the tail) is absent and leaves its neighbours unchanged",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §1.1 l.334",
+    "ARCHITECTURE.md §4.1 l.5677",
+    "ARCHITECTURE.md §4.1 l.5765"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.2 stage contract tests: identical digests at pool sizes 0-3",
+    "§13.2: 0 E_KEPT on the one-click path over B-CITY",
+    "O3 (b): hard invariant violations 0 per 1 000 cities"
+   ],
+   "group": "pipeline order"
+  },
+  {
+   "n": 5,
+   "clause": "S11 site plans for the row, detached and hovel arrangements and the vacant run, with the front-line jitter of item 43, the boundary treatments, and heights and ground datum on every wing; compounds with the packer are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.7 S11 l.7968",
+    "ARCHITECTURE.md §4.7 S11 l.8011",
+    "ARCHITECTURE.md §4.7 S11 l.8038"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T43-1: share of receded slots within ± 0.05 of the law",
+    "T43-2 (0.71 cm)",
+    "T43-3",
+    "T43-4 (4.8 m and 2 m under MFCG)",
+    "T43-5",
+    "§13.2: heights on 100 % of buildings, wings, towers and wall runs"
+   ],
+   "group": "site plans"
+  },
+  {
+   "n": 6,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §1.1 l.334",
+    "ARCHITECTURE.md §13.2 l.19050",
+    "ARCHITECTURE.md §13.2 l.19062"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "cost-model slope <= 1.15 linear, <= 1.25 n log n (METROPOLIS reported from M1, gating from M2b)"
+   ],
+   "group": "three rungs"
+  },
+  {
+   "n": 7,
+   "clause": "S3 whole but its M2b parts: (1) centre scoring and the polycentric forms with the separation floor and cross wall, (2) main plaza and precinct, (4) gate picks with the waterfront reduction, (6)-(9) boundary, gates, castle site and trace, (10) moats with their decks, (11) the harbour route, (12) the land reservations with the principal market on the main plaza, (13) typed destinations; F-SITE's nuclei rungs. The trade-convergence market score and item 106's closed arcs are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.2 S3 (4) l.6218",
+    "ARCHITECTURE.md §4.2 S3 (8) l.6305",
+    "ARCHITECTURE.md §4.2 S3 (10) l.6346",
+    "ARCHITECTURE.md §4.2 S3 (12) l.6388",
+    "ARCHITECTURE.md §13.8 l.21110",
+    "ARCHITECTURE.md §13.8 l.21117",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T46-1: main gates equal the reduced N1 exactly; exactly wall.smoothPasses passes",
+    "plaza.area, gate.count: band rule against baselines.json",
+    "every gate and weld vertex on its trace; trace within 40 m of its boundary",
+    "EP-20, EP-22, EP-25"
+   ],
+   "group": "siting"
+  },
+  {
+   "n": 8,
+   "clause": "S5 on M1 towns: each stage's boundary and trace before its growth, S5b's primaries, S5c with gate plazas as seeds, the slope limit per class and proposals that build a bridge at a crossing site, S5d's one top-up with its arc re-traced; the suburb regime is M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.4 S5a l.6623",
+    "ARCHITECTURE.md §4.4 S5b l.6718",
+    "ARCHITECTURE.md §4.4 S5c l.6732",
+    "ARCHITECTURE.md §4.4 S5c l.6757",
+    "ARCHITECTURE.md §4.4 S5d l.6783"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "growth drift row of §13.5",
+    "EP-04",
+    "EP-05",
+    "EP-23 (S5b, S5c part)",
+    "S5d shortfall tolerance 5 %"
+   ],
+   "group": "growth"
+  },
+  {
+   "n": 9,
+   "clause": "S7 on every walled stage: wall strips with setback and glacis lines, intervallum, band, towers, gatehouses, gate plazas, and the castle with curtain, keep, inner ward, surround and town side; S10 step (0) builds their L3 parts. The run condition (item 114), the stretch grades and barrier closure (item 106) and the harbour mouth are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.8 l.8440",
+    "ARCHITECTURE.md §4.8 Towers l.8490",
+    "ARCHITECTURE.md §4.8 The castle l.8503",
+    "ARCHITECTURE.md §4.8 Condition l.8467",
+    "ARCHITECTURE.md §4.7 S10 (0) l.7610",
+    "ARCHITECTURE.md §13.8 l.21117",
+    "ARCHITECTURE.md §13.8 l.21133"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T45-1: repaired compactness >= 0.75",
+    "castle area and compactness in band on >= 99 % of seeds",
+    "wall.towerSpacing: band rule (FTG medians 34.9 / 33.4 / 32.7 m)",
+    "footprints ∩ (band ⊕ setback) = 0",
+    "NF-P5: 0 violations"
+   ],
+   "group": "walls and castle"
+  },
+  {
+   "n": 10,
+   "clause": "S7b's eager allocation: (1) town to districts and the hinterland with its bounded reconcile, (2) sub-districts, (3) district claims by claimSubFace's score form; the edge-green draw (4) and secondary markets wait for M2b, the sky, underground and undercity steps (5)-(7) for their layers",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.5 S7b l.7027",
+    "ARCHITECTURE.md §4.5 S7b (3) l.7065",
+    "plat/packages/kernel/src/faces/claim.ts l.124"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O18 (f): institutions and parks larger than one block placed 100 %",
+    "0 S7b claims meeting a wall strip",
+    "O7 (e): reconciliation <= 3 rounds",
+    "EP-07"
+   ],
+   "group": "allocation"
+  },
+  {
+   "n": 11,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.10 l.8780",
+    "ARCHITECTURE.md §4.5 Quarters l.6862",
+    "ARCHITECTURE.md §9.6 l.16407"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "quarter.count: MFCG 8.5 / 12.5 / 16 districts, band rule",
+    "names unique within their kind (stage-end, S13a)",
+    "O13 (c): named feature within 250 m",
+    "EP-13"
+   ],
+   "group": "names"
+  },
+  {
+   "n": 22,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.12 l.9750",
+    "ARCHITECTURE.md II.1 l.22450",
+    "ARCHITECTURE.md §15.2 S1 l.22031"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the check is schema completeness only: the field is flat until M2b, so its samples are constants.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§15.2 S1: 100 % of districts carry a complete contract"
+   ],
+   "group": "seams"
+  },
+  {
+   "n": 23,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §3.3 l.4658",
+    "ARCHITECTURE.md §4.1 l.5799",
+    "ARCHITECTURE.md §12.3 l.18292",
+    "plat/packages/kernel/src/facade/kernel.ts l.366"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "identical model digests at pool sizes 0-3 on 200 seeds",
+    "0 E_SCOPE at any merge",
+    "pool primary only when its p95 is below the single worker's"
+   ],
+   "group": "derivation pool"
+  },
+  {
+   "n": 28,
+   "clause": "Gate letter O1, S1 whole: coast by the closed-outline routine, lakes from sinks, river islands, delta distributaries, harbour candidates on coast, river and lake, bank classes with the shore setback, resources and Terrain.mining, contours that never cross a shore",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.2 S1 l.5919",
+    "ARCHITECTURE.md §15.2 O1 l.22007",
+    "ARCHITECTURE.md §5.2 F-OUTLINE l.10167",
+    "plat/docs/build/M0.md §4b (C-0048)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O1 (a): tier-6 omissions 0, degraded <= 5 %",
+    "O1 (c): 10 / 10 configurations on 100 seeds each",
+    "O1 (e): <= 5 ms at a 128²-cell equivalent",
+    "O1 (f): site classifier >= 90 %",
+    "10 000 outlines per intent: 0 self-intersections, 0 untyped loops",
+    "water.step <= 25 m; water.channelWidth band by class",
+    "EP-25"
+   ],
+   "group": "site"
+  },
+  {
+   "n": 29,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O4 l.22008",
+    "ARCHITECTURE.md §4.3 l.6450",
+    "ARCHITECTURE.md §4.4 l.6618",
+    "ARCHITECTURE.md §4.6 l.7279"
+   ],
+   "mark": "buildable-now",
+   "why": "The network can be built now. Its infill constants (cut.json, bands.json, interior.json) may still move when M0-b-05b, M0-c-07a and M0-c-07b land, so letter (f) is judged after them; the re-run itself is clause 66.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O4 (a): bearings ± 10°",
+    "O4 (b): detour <= 1.4, junction p5 >= 30°, organic 4-way share 0-15 %",
+    "O4 (e): 0 edges below minEdge",
+    "O4 (f): network + infill <= 100 ms at CITY",
+    "O4 (g): N external connections exactly"
+   ],
+   "group": "streets"
+  },
+  {
+   "n": 30,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O5 l.22009",
+    "ARCHITECTURE.md §4.7 S10 l.7609"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O5 (a): access edge 100 %",
+    "O5 (b): 0 plots < 3 m, wedges < 0.5 %",
+    "O5 (c): side walls ± 5° on >= 90 %",
+    "O5 (d): discard <= 0.05",
+    "O5 (g): streetwall gap <= 1 m",
+    "plot.minWidth: band rule"
+   ],
+   "group": "plots"
+  },
+  {
+   "n": 31,
+   "clause": "Gate letter O18 with a flat field: S10 reads the granularity table's frontage and depth bands through the one GranularityLaw, with the class floors; the full law - joins and splits by band, vacancy shares, alleys, back lanes, the deep-interior shares - and the rung modifiers' confirmation are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.7 class floors l.7627",
+    "ARCHITECTURE.md §4.7 S10 (2) l.7645",
+    "ARCHITECTURE.md §15.2 O18 l.22010",
+    "ARCHITECTURE.md §15.2 S1 l.22031",
+    "ARCHITECTURE.md §1.1 l.386",
+    "plat/packages/tables/data/granularity.json"
+   ],
+   "mark": "when-m0-lands",
+   "why": "granularity.json still holds the depth rows from before the re-fit (poor 12-20 m, where §4.7 now has 16-32 m), and interior.json the shares from before it (modest court 0.45, now 0.457). M0-b-05a applies the first and M0-c-07a the second. The code can start; the first golden cannot be pinned before them.",
+   "m0": [
+    "M0-b-05a",
+    "M0-c-07a"
+   ],
+   "crossing": [],
+   "tests": [
+    "class floors: minPlotWidth 2.5 m, minInteriorAnglePlot 12°",
+    "O18 (e): access 100 %"
+   ],
+   "group": "granularity"
+  },
+  {
+   "n": 32,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O17 l.22011",
+    "ARCHITECTURE.md §4.7 S11 l.7968"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O17 (a): coverage within the table",
+    "O17 (e): yards owned 100 %",
+    "O17 (f): footprints fit 100 %",
+    "O17 (g): heights on 100 %",
+    "O17 (h): <= 5 µs per plot median",
+    "O17 (i): footprint hash identical across LOD",
+    "O5 (f): exactly one main entrance per building"
+   ],
+   "group": "plots"
+  },
+  {
+   "n": 33,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O8 l.22014",
+    "ARCHITECTURE.md §4.8 l.8434"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O8 (a): gates at 100 % of arterial crossings, count exact",
+    "O8 (b): 0 buildings in the setback band",
+    "O8 (d): castle >= p80 among candidates",
+    "O8 (f): 4 / 4 circuit configurations",
+    "walled.share: MFCG 0.905 / 0.905 / 0.924, band rule"
+   ],
+   "group": "walls and castle"
+  },
+  {
+   "n": 38,
+   "sources": [
+    "ARCHITECTURE.md §3.4 l.4969",
+    "ARCHITECTURE.md §16 l.22064",
+    "V14 §8 l.3006",
+    "plat/packages/kernel/src/facade/kernel.ts l.268"
+   ],
+   "mark": "struck",
+   "why": "§3.4 l.4969 now says \"The transient arena's form is built by M-ENC's SE0 (V14 §8, the first crop), M6-P its second reader\"; V14 §8 l.3006 builds open, readBack and release there. §16's M1 row still names it, so the owner's seat should confirm.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "transient arena"
+  },
+  {
+   "n": 39,
+   "clause": "S0 resolves Features.sewers from RungProfile.layers: the TOWN draw by II.7.1's law, true at CITY and METROPOLIS, none below TOWN, each recorded in autoResolved or requestedVsBuilt (the layers rows are already in ladder.json)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §1.1 l.343",
+    "ARCHITECTURE.md §4.2 S0 l.5867",
+    "ARCHITECTURE.md §13.2 l.19275"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T14-1 but its hidden-render clause: TOWN draw within ± 3 s.e. over 1 000 seeds, 100 % at CITY and METROPOLIS",
+    "EP-03"
+   ],
+   "group": "blueprint"
+  },
+  {
+   "n": 40,
+   "clause": "The extension marker on every cell M1 ships, beside its provenance (the cell schema and its check landed with M0-s-02)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §7.6 l.12848",
+    "plat/packages/tables/src/cell/cell.ts l.48"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T23-1's registry test: every cell has provenance.source and, where it extends a reference, its marker"
+   ],
+   "group": "tables"
+  },
+  {
+   "n": 41,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §7.6 l.12849",
+    "ARCHITECTURE.md §13.8 l.21110"
+   ],
+   "mark": "buildable-now",
+   "why": "The presets are M1's; T23-1's clause that B-REF's parity rows hold under them is M2b's (§13.8 l.21110).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T43-4 under the MFCG preset",
+    "T65-7: parity-preset runs read ordinary"
+   ],
+   "group": "tables"
+  },
+  {
+   "n": 43,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.2 S0 l.5867",
+    "ARCHITECTURE.md §4.2 S1 (10) l.6058"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T65-7: shares within ± 3 s.e. over 1 000 seeds per class, but its sky-island clause"
+   ],
+   "group": "site"
+  },
+  {
+   "n": 47,
+   "clause": "The oasis and spring as water at S0-S1: the arid row's chances, the pond with its spring point, read as water by every rule; the water pull, the prosperity water term and wells by yield are M2b's, as are the grove and gardens S12 lays",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §2.3 l.1057",
+    "ARCHITECTURE.md §4.2 S0 l.5902"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T111-2 (conformance)",
+    "T111-3 (rate spec per water kind)",
+    "T111-5 (no-op pin)"
+   ],
+   "group": "site"
+  },
+  {
+   "n": 58,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22148",
+    "ARCHITECTURE.md §2.6 l.1520",
+    "ARCHITECTURE.md §5.3 l.10266"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "every carried wing union equals its footprint face (integer equality)"
+   ],
+   "group": "plots"
+  },
+  {
+   "n": 59,
+   "clause": "Crossing sites as Bridge records in state site, on M1's towns: a way that uses one builds it, an unused one stays a site with no span, furniture, name or mark (the record and the siting landed with M0-e-03)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22150",
+    "ARCHITECTURE.md §4.2 S1 (5) l.5991",
+    "ARCHITECTURE.md §13.2 l.19117"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 site furniture and 0 site marks",
+    "every built bridge within ± 10° of the channel normal",
+    "minimum spacing 40 m"
+   ],
+   "group": "crossings"
+  },
+  {
+   "n": 80,
+   "clause": "At exit every district's SeamContract view resolves completely: each boundary run in one Seam, each edge typed, each portal vertex resolved, each baseLane portal matched to one lane end; the New random half of II.5 waits for M2a",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md II.5 l.22684",
+    "ARCHITECTURE.md II.1 l.22450",
+    "ARCHITECTURE.md §16 l.22065"
+   ],
+   "mark": "buildable-now",
+   "why": "II.5 also asks a New random on 20 districts per city at M1's exit, but the named action is built at M2a (§16 l.22065).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "II.5: 100 % on every B-CITY city"
+   ],
+   "group": "seams"
+  },
+  {
+   "n": 89,
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.2 S3 (4) l.6255",
+    "ARCHITECTURE.md §4.2 S3 (7) l.6301",
+    "ARCHITECTURE.md §13.2 l.19112"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "p99 of harbour route ÷ least-cost path <= 1.5, else the detour guard is the default",
+    "walled coastal harbour fixtures: ratio <= 1.5 on each"
+   ],
+   "group": "siting"
+  },
+  {
+   "n": 106,
+   "sources": [
+    "ARCHITECTURE.md §4.2 S3 (12) l.6404",
+    "ARCHITECTURE.md §13.2 l.19088"
+   ],
+   "mark": "buildable-now",
+   "why": "S0-S2 alone on B-CITY's harbour seeds gives it. Its reader, the trade-convergence score, is M2b's.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "portRef equals the recomputed median exactly (0.12 until the M1 receipt)"
+   ],
+   "group": "siting"
+  },
+  {
+   "n": 107,
+   "clause": "The hidden-share reach weights fitted on B-CITY so that every rung's districts meet their scaled targets",
+   "sources": [
+    "ARCHITECTURE.md §4.6 l.7502",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §13.7 l.21057",
+    "ARCHITECTURE.md §13.8 l.21110"
+   ],
+   "mark": "struck",
+   "why": "October misread the line: the base weights are §4.6's hidden-plot reach weights, not district weights. §16's M2b row (l.22066) builds \"exposure, the hidden-share rows and passages\", and T30-2 is M2b's (l.21110), so nothing can be fitted earlier. l.7502 still says \"fitted at M1\".",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "hidden plots"
+  },
+  {
+   "n": 109,
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3759",
+    "ARCHITECTURE.md §2.2 l.952",
+    "ARCHITECTURE.md §3.3 l.4684",
+    "ARCHITECTURE.md §12.8 l.18637"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "registry <= 64 B per entity at CITY",
+    "arena with index ≈ 19.5-21 MB at CITY",
+    "pool copy ≈ 2.2-3.3 MB of partitions"
+   ],
+   "group": "memory"
+  },
+  {
+   "n": 111,
+   "clause": "S2's roster from the population: household bands, institutions and building demand by the prefix-stable run with resource gates, need propagation over the M1 classes' hard supply edges, outside classes, plot counts per class, band and stage, and the stage rows' walled shares; one principal market, the N-markets rule being M2b's",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S2 l.6075",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §10.2 l.16473",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "manifest(P2) ⊇ manifest(P1) on 1 000 seeds",
+    "population ± 5 % on >= 95 % of seeds",
+    "T88-1: staged rows empty change nothing"
+   ],
+   "group": "roster"
+  },
+  {
+   "n": 112,
+   "clause": "S9 corridors with frontages and slopeP95; S10a's block allocation and field pass 2; S10 step (0) and the plots; an S10b that places the allocated classes on plots by hard rows and capacity; S11; S14's city and district lists. S12a, S12b and S12c are not M1's",
+   "sources": [
+    "ARCHITECTURE.md §4.7 S9 l.7567",
+    "ARCHITECTURE.md §4.7 S10a l.7578",
+    "ARCHITECTURE.md §4.7 S10 l.7609",
+    "ARCHITECTURE.md §4.7 S10b l.7770",
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "why": "§16 gives M2b S10b's placement from the roster, the solver with relation rules and supply edges, S12's presets and greenery, and S12c. T16-4 at M1 still needs a placement and its distance raster. This M1 share of S10b is PLAUSIBLE.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T16-4: block-raster distance against the way graph within the detour factor (default 1.3)",
+    "S8's working block equals S9's block (Hausdorff 0)",
+    "plots with access 100 %",
+    "EP-08",
+    "EP-09"
+   ],
+   "group": "plots"
+  },
+  {
+   "n": 113,
+   "clause": "The deck strip's geometry on a span, F-ROUTE's extra bridge, F-RIVER's centre and no-crossing rungs, and every §5.2 ladder of an M1 stage with its degenerate fixtures; F-WALL's barrier-anchored rungs follow item 106 to M2b and its raised-way rung goes to M3a",
+   "sources": [
+    "ARCHITECTURE.md §5.2 F-ROUTE l.10171",
+    "ARCHITECTURE.md §5.2 F-RIVER l.10168",
+    "ARCHITECTURE.md §5.2 F-WALL l.10173",
+    "ARCHITECTURE.md §4.2 S1 (5) l.6016",
+    "ARCHITECTURE.md §13.1 l.19000",
+    "ARCHITECTURE.md §16 l.22067",
+    "plat/docs/build/M0.md §4b (C-0076, C-0085)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.1 ladder coverage: every rung reachable by a fixture, one degenerate input of each kind per class",
+    "F-RIVER: river in the core when requested = 100 % on 1 000 seeds per setting and rung",
+    "ladder use: tier >= 2 on <= 2 % of transactions, p99 <= 3 attempts"
+   ],
+   "group": "ladders"
+  },
+  {
+   "n": 114,
+   "clause": "The open waterfront at M1: a coast or river town's trace is an open chain anchored on the shore, rivers keep their water gates, and a harbour outside the stage-1 region gets its harbour gate; quay-wall and sea-wall gates at quay accesses follow the quays",
+   "sources": [
+    "ARCHITECTURE.md §4.4 S5a l.6687",
+    "ARCHITECTURE.md §4.2 S3 (7) l.6296",
+    "ARCHITECTURE.md §4.8 l.8544",
+    "ARCHITECTURE.md §16 l.22066",
+    "plat/docs/build/M0.md §4b (C-0087)"
+   ],
+   "mark": "buildable-now",
+   "why": "The quays and the harbour are M2b's, and item 106 (d) derives the waterfront there too; until then no quay access needs a gate. M0.md stages these gates to M1. PLAUSIBLE.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T46-1: shore vertices unmoved by smoothing",
+    "every quay reachable without crossing a wall except at a gate"
+   ],
+   "group": "walls and castle"
+  },
+  {
+   "n": 115,
+   "clause": "TradeFlow derived at S3 (7) and after S4, and the ringed and american presets with their crossing matrices and junction bands",
+   "sources": [
+    "ARCHITECTURE.md §4.3 l.6582",
+    "ARCHITECTURE.md §4.4 l.6757",
+    "ARCHITECTURE.md §13.2 l.19099",
+    "ARCHITECTURE.md §13.8 l.21105",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "why": "§16 names neither for M1; M0.md stages both there. TradeFlow's weight clauses (T77-1) are M2b's, so its M1 readers are few.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "ringed fixture: >= 3 closed rings, radius CV <= 10 %",
+    "4-way share: ringed 20-45 %, american 40-80 %"
+   ],
+   "group": "streets"
+  },
+  {
+   "n": 118,
+   "sources": [
+    "ARCHITECTURE.md §3.7 l.5419",
+    "ARCHITECTURE.md §12.4 l.18321",
+    "ARCHITECTURE.md §16 l.22063",
+    "plat/docs/build/M0.md §4b (C-0107)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "S11's geometry share <= 3 µs per plot median",
+    "S11 <= 5 µs per plot median"
+   ],
+   "group": "site plans"
+  },
+  {
+   "n": 123,
+   "sources": [
+    "ARCHITECTURE.md §3.1 l.4305",
+    "ARCHITECTURE.md §8.10 l.15866",
+    "plat/docs/build/choices.md C-0182"
+   ],
+   "mark": "buildable-now",
+   "why": "Its M1 reader is the stamp-tile build tool.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "Poisson minimum distance >= r",
+    "each point within [r0, 1.1 r0] of its parent"
+   ],
+   "group": "kernel"
+  },
+  {
+   "n": 128,
+   "clause": "The fault-injection hook on B-CITY-lite for the bug abort M1 can reach, F-NUM on a mandatory chain: the batch rolls back, one bugs entry with a replayable key, tier 6 for the entity, every other leaf digest unchanged; F-PLAN's two aborts come with the plan rung",
+   "sources": [
+    "ARCHITECTURE.md §5.1 (8) l.10114",
+    "ARCHITECTURE.md §13.1 l.19004",
+    "ARCHITECTURE.md §5.2 F-PLAN l.10181",
+    "ARCHITECTURE.md §16 l.22084"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "every other entity's leaf digest equals the run without the fault",
+    "any other bugs entry fails CI"
+   ],
+   "group": "failure"
+  },
+  {
+   "new": "K1-1",
+   "clause": "The accounted last resort in the public path's worker host: the five triggers, re-derivation from the fallback seed at most lastResort.maxAttempts times (2), then a plain refusal, each firing writing one LastResortRecord, silent to the user; the record and result envelope settle with KI-3's consumer contract",
+   "sources": [
+    "ARCHITECTURE.md §5.5 (1) l.10381",
+    "ARCHITECTURE.md §5.5 (2) l.10416",
+    "ARCHITECTURE.md §5.5 (3) l.10432",
+    "ARCHITECTURE.md §5.5 (5) l.10471",
+    "ARCHITECTURE.md §5.5 (8) l.10497",
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §5.2 F-LAST l.10190"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§5.5 (5): off in CI, tests, benches, goldens and D-5; no model package reads the flag"
+   ],
+   "group": "last resort"
+  },
+  {
+   "new": "K1-2",
+   "clause": "The host fault-injection suite: each trigger forced once on B-CITY-lite gives one record and the fallback town, a fault on every attempt ends in the refusal, and with the flag off the raw fault shows",
+   "sources": [
+    "ARCHITECTURE.md §5.5 (7) l.10488",
+    "ARCHITECTURE.md §16 l.22064"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "s1's town byte-identical across two runs and two hosts",
+    "rendered view byte-identical to a first derivation of s1",
+    "three records of one signature fold into one row, count 3"
+   ],
+   "group": "last resort"
+  },
+  {
+   "new": "K1-3",
+   "clause": "The ingest tool that folds records into defect rows by signature, the report-this-map action that writes the same record, and lastResort.budgetPer10k's first value measured on M1's first towns",
+   "sources": [
+    "ARCHITECTURE.md §5.5 (3) l.10458",
+    "ARCHITECTURE.md §5.5 (4) l.10466",
+    "ARCHITECTURE.md §5.5 (6) l.10481",
+    "ARCHITECTURE.md §16 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "The action and the net ship together (§5.5 (6)). The budget is measured, never guessed, and may only fall.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "lastResort.budgetPer10k: value set by M1's measurement"
+   ],
+   "group": "last resort"
+  },
+  {
+   "new": "K1-4",
+   "clause": "The culture layer present and single-valued: the five V11 §3.25b tables with the germanic row and western region as defaults, every stage reading that one key, so no later milestone moves the schema",
+   "sources": [
+    "ARCHITECTURE.md §4.14 (13) l.9986",
+    "ARCHITECTURE.md §4.14 (1) l.9841",
+    "ARCHITECTURE.md §4.2 S3 l.6448",
+    "V11-content.md §3.25b l.4770"
+   ],
+   "mark": "buildable-now",
+   "why": "The other grammars, core templates, way-class table and stage modes are M5's (§16 l.22071). §13.8 schedules no culture bar at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11 culture 1: swapping the key with values held changes no digest",
+    "T-V11 culture 2: compile bars"
+   ],
+   "group": "culture"
+  },
+  {
+   "new": "K1-5",
+   "clause": "The two culture seams fixed before the first golden: the deferred Way.section field (default level) and the culture stream concern that draws each town's bands",
+   "sources": [
+    "ARCHITECTURE.md §4.14 (5) l.9894",
+    "ARCHITECTURE.md §4.14 (15) l.9999",
+    "ARCHITECTURE.md §2.4 l.1097",
+    "ARCHITECTURE.md §6.1 l.10672"
+   ],
+   "mark": "buildable-now",
+   "why": "§2.4's Way does not list section, and neither §6.1's concern table nor plat's concerns.json has a culture row.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "culture"
+  },
+  {
+   "new": "K1-6",
+   "clause": "Terrain's water-state fields declared at M1's API pass and read as absent until M-W0h - surfaces, carveDeltaCm, groundwater - with datum, wind and water table each read through one function",
+   "sources": [
+    "ARCHITECTURE.md §2.3 l.973",
+    "ARCHITECTURE.md §2.3 l.975",
+    "ARCHITECTURE.md §16 l.22091"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the registry's path test covers each field"
+   ],
+   "group": "records"
+  },
+  {
+   "new": "K1-7",
+   "clause": "The world's and sites' reservations at M1's API pass: SiteAnchor and WorldSite schema-complete and empty, verticalEnds over the base's kinds, the W, G, E and R stage ids appended, and the records op form with the world and site products in registration",
+   "sources": [
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md §6.1 l.10553",
+    "ARCHITECTURE.md §4.12 l.9720",
+    "ARCHITECTURE.md §1.1 l.391"
+   ],
+   "mark": "buildable-now",
+   "why": "Overlaps the identity and registry readers' share (namespace segment, ZDecl, reason record).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "stage ids append-only"
+   ],
+   "group": "records"
+  },
+  {
+   "new": "K1-8",
+   "clause": "S0 whole: the rung and frame from the population or a named rung, the clamps at the ladder's ends through LadderRouter, aspect 0.5-2, and every auto feature drawn once from blueprint.features and reported",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S0 l.5867",
+    "ARCHITECTURE.md §1.1 l.332",
+    "ARCHITECTURE.md §1.1 l.391",
+    "plat/packages/layout/src/pipeline/base.ts l.166"
+   ],
+   "mark": "buildable-now",
+   "why": "The base pipeline refuses a population, another aspect and the TOWN and METROPOLIS rungs today.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.1 ladder coverage at every rung's floor, target and top",
+    "EP-02",
+    "O14 (e): built / map area 0.06-0.25"
+   ],
+   "group": "blueprint"
+  },
+  {
+   "new": "K1-9",
+   "clause": "S6 on M1's inputs: seeds from the sited features, castle, precinct, harbour, gates and bridgeheads among them, and typing by the roster's remaining demand and the kinds' relation rows, in place of the synthetic demand",
+   "sources": [
+    "ARCHITECTURE.md §4.5 Grower l.6836",
+    "ARCHITECTURE.md §4.5 Typing l.6874",
+    "ARCHITECTURE.md §13.8 l.21104",
+    "plat/docs/build/M0.md §5 (C-0035)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T47-1: gate, castle and bridgehead districts below the median area on >= 90 % of seeds",
+    "district.area: band rule",
+    "EP-06"
+   ],
+   "group": "districts"
+  },
+  {
+   "new": "K1-10",
+   "clause": "B-CITY's own plot share of land per regime measured, with the plotShare rows refitted by one scripted pass if S5d's top-up fires too often",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S2 l.6123",
+    "ARCHITECTURE.md §4.2 S2 l.6125"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "top-up fires on <= 10 % of B-CITY seeds at a rung, else refit (0.62 / 0.55 / 0.45 today)"
+   ],
+   "group": "roster"
+  },
+  {
+   "new": "K1-11",
+   "clause": "The work-limit laws of every stage M1 builds, each coefficient the 99.9th percentile of measured work per unit on B-CITY-lite × 1.5, refitted when the stage's code changes",
+   "sources": [
+    "ARCHITECTURE.md §5.1 (5) l.10060",
+    "ARCHITECTURE.md §5.1 (5) l.10078"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "clause 108: hit rate at a band's top at most 1 per 1 000 batches above its bottom"
+   ],
+   "group": "failure"
+  },
+  {
+   "new": "K1-12",
+   "clause": "The control registry: each control's output metric, range, consuming stage, locality class, continuity class and documentation anchor, a disabled control always with its reason, and the basic panel within its budget",
+   "sources": [
+    "ARCHITECTURE.md §7.8 l.13527",
+    "ARCHITECTURE.md §7.8 l.13564",
+    "ARCHITECTURE.md §15.2 O16-core l.22017"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "basic panel <= 12 controls",
+    "registry test: 100 % of parameters documented; a disabled state without a reason fails",
+    "sweep: reversal <= 2 s.e.; <= 10 % of seeds jump by more than 5 × the median step"
+   ],
+   "group": "controls"
+  },
+  {
+   "new": "K1-13",
+   "clause": "Every M1 stage declares its §5.3 rows with scope and class, and its §13.2 stage property tests run on B-CITY-lite",
+   "sources": [
+    "ARCHITECTURE.md §5.3 l.10208",
+    "ARCHITECTURE.md §4.12 l.9720",
+    "ARCHITECTURE.md §13.2 l.19095"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "hard = 0 per 1 000 cities",
+    "containment 100 %",
+    "water ∩ footprints = 0",
+    "decks on 100 % of way-water crossings"
+   ],
+   "group": "invariants"
+  }
+ ],
+ "notes": [
+  "S12a, S12b, S12c: none is M1's. §16 l.22066 puts S12's hinterland presets, greenery rules and outskirts, and S12c, at M2b; T26, T57 and T72 are M2b's (l.21110). M0.md §4b still says M1. CONFIRMED.",
+  "S10b: §16 l.22066 puts 'S10b placement from the roster' and the one solver with its relation rules and supply edges at M2b, yet §16's M1 row runs S0-S11 and T16-4 (stage S10b) is M1's (l.21103). M1 needs a plain placement of the allocated classes. PLAUSIBLE.",
+  "Roofs: M2b (l.22066). M1 owes heights only, but RoofSpec is a required field of Building and of a base wing (l.1363, l.1382), so M1 writes the class row's kind and draws no roof construction. PLAUSIBLE.",
+  "Harbour: M1 has S1 (6)'s candidates, S3's basin in L0 with its decks, the forced harbour pick, the harbour gate and the harbour route (l.22064's exit measures it). S7's moles, quays, piers and harbour mouth are M2b's. The line between them is PLAUSIBLE; §16 only says 'harbour' at M2b.",
+  "Bridges: M1 has crossing sites, built decks on routes, moat decks and the deck strip; S7's bridge furniture and deck plots are M2b or later. PLAUSIBLE.",
+  "Canals: M2b (l.22066). S0's Blueprint has no canal toggle, so nothing at M1 asks for one. PLAUSIBLE.",
+  "Full granularity law with the rung modifiers: M2b (l.22066). M1 has the bands at a flat field and the class floors. M0's S8 already chooses deep interiors and reach from interior.json, which §16 lists at M2b. CONFIRMED in the tree.",
+  "Culture layer: M1-M2b have the rows present and single-valued; M5 the grammars, core templates, way-class table, stage modes and field pieces; M6 the exterior; M6-P the glyphs; M6-E the mix; M-CAL the calibration (§4.14 (13) l.9986). CONFIRMED.",
+  "Raised ways and retaining walls are generated from M3a (l.22067), so §2.7's laws hold vacuously at M1; only their records and the no-op path are M1's.",
+  "The outer moats of moat 'all' need prepared contacts and clear regions, which §3.3 l.4621 and §16 l.22067 give to M3a. M1 carves the innermost moat at S3.",
+  "The run condition at generation is M2b's (l.22066, T114-8's generation clause l.21133); the handdown H-005 lists it for M1. plat's staged.ts already says M2b.",
+  "Item 106's closed arcs are M2b's (l.21117), while plat's closure.ts and staged.ts tag them M1.",
+  "Baseline rows checked in baselines.json, all present and measured: castle.area, castle.compact, plaza.area, gate.count, wall.towerSpacing, walled.share, ribbon.share, district.area, quarter.count, bldg.r4.*, bldg.wallAlign.median, sgd.tShare, sgd.deadEnds, blockc.perHa, blockc.lotsPer, block.courtShare, bldg.partyShare, bldg.attached, bldg.area, plot.minWidth, street.detour, junction.share4, water.step, water.channelWidth. time.worst has 6 rows, all with n = 0. No clause here waits for a crossing.",
+  "October's 'M0-dependent' reasons are gone: every M0 item those clauses named has landed.",
+  "Pin's furniture vocabulary is in the registry from M1 (l.2370); §16 gives S11's furniture step no milestone.",
+  "I read §1.1, §4.1-§4.5, §4.13-§4.14, §5.1, §5.2, §5.5, §7.8, II.1 and II.5 in place, and §2.3-§2.7, §3.3-§3.4, §4.6-§4.12, §5.3-§5.4 by their milestone statements and the passages cited."
+ ]
+}

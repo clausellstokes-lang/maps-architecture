@@ -1,0 +1,382 @@
+{
+ "findings": [
+  {
+   "id": "consistency-01",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-08; work/doc.json M1-town-01",
+   "problem": "Both items make 'two writers of one data key' an error. The M0 stages they wrap already share keys: S3 and S5 both write enceintes and gates; S4 writes ways, junctions, bridges and gates; S5 writes ways, junctions, enceintes and gates. The slot test of con-08 would fail on its own wrapped slots, and the town table would refuse every town. S7 (M1-wall-06) also completes enceintes, gates, ways and reservations, so the rule cannot hold later either.",
+   "evidence": "plat/packages/layout/src/pipeline/base.ts:454, backbone/stage.ts:419, growth/mainRoads.ts:1211 and 1240; pipeline/order.ts:4-7 states that several writers of one key are lawful; M1-con-08 tests 'slots' and exitBars[1]; M1-town-01 builds and test 'errors'.",
+   "required": "Drop the rule from con-08 (builds, test 'slots', exit bar 2) and town-01 (builds, test 'errors'). State M0's rule instead: a key may have several writers, a reader waits for all of them. Refuse only two rows of one stage id and a cycle. Name in con-08 which existing keys S7, S9 and S10a rewrite.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-02",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-07, M1-con-08, M1-con-09, M1-con-10, M1-con-11, M1-con-06; every item that fills a slot or stub",
+   "problem": "The stub has no agreed home. M1.md section 3 rule 1 puts it in the module folder's index, which then passes to the module's owner. The contract items put it in their own contract files (contract/slot.ts, contract/slots.ts, contract/culture.ts, contract/readers.ts, contract/worker.ts, contract/loader.ts), own only the contract folders and list no hand-over. The fillers export the same names from their own folders (names/index.ts s13aSlot, stage/index.ts s10aSlot..., culture/index.ts cultureOf, sone/readers.ts datumOf, town/index.ts generateTown, loader m1TableLoader). So a filler cannot fill the object the tables walk (LAYOUT_SLOTS, PLOTS_SLOTS) without editing the contract item's file, the barrel gets two exports of one name, and M1-town-04's search for M1 stubs never reaches 0.",
+   "evidence": "M1.md section 3 rule 1 against M1-con-08 interfaces (layout/src/contract/slot.ts, site/src/contract/readers.ts) and OWNS; M1-con-10 'labels/src/contract/slot.ts: s13aSlot' against M1-name-02 'src/names/index.ts: s13aSlot // filled here'; M1-con-09 'plots/src/contract/slots.ts' against M1-plot-10 'src/stage/index.ts'; M1-town-04 test 'standins'.",
+   "required": "One mechanism in all of them: the stub object stands in src/<module>/index.ts, written by the contract item; contract/slot(s).ts imports it from there and builds the lists; the contract folder does not declare the name itself. Add these index files to the contract items' owns and a takesOver entry { path, from } to each filler (centre, reservations, gatepicks, castlesite, moat, harbour, siting, districts, fort, claims, corridors, frontages, blueprint, sone, demand, culture, households, stage, names, job, town, loader). Say in the contract tests that they check the stub only until the filler lands.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-03",
+   "severity": "blocker",
+   "where": "work/doc.json M1-host-02, M1-host-03, M1-rec-01, M1-link-01; work/base.json M1-con-11",
+   "problem": "No item turns a Recipe into a Blueprint. The facade takes a Blueprint and builds a Recipe; the host takes the Recipe and must hand a Blueprint to generateTown(blueprint, seed). A Recipe has seed, rung, params, intent, district intents and salts, and no population, site request, toggles or circumstances as such. No item says how those fields enter the parameter delta, and none names the inverse. Links, regeneration of a damaged file, the last resort and the recipe-only file all start from the recipe alone.",
+   "evidence": "docs/ARCHITECTURE.md:3895-3907 (Recipe); M1-host-02 builds 'the host takes the recipe ... hands seed, blueprint, prefix and salts to generateTown'; M1-rec-01 interface RecipeRequest; a search of all work files finds blueprintOfDigest and panelBlueprint only.",
+   "required": "Give M1-rec-01 the pair recipeRequestOf(blueprint) and blueprintOfRecipe(recipe, defaults), with the parameter path of every Blueprint field listed, and the round-trip bar (2 000 blueprints equal). Add M1-con-01 to its dependsOn. Name the pair in the extends of M1-host-02, M1-host-03 and M1-link-01's test.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-04",
+   "severity": "blocker",
+   "where": "work/content.json M1-tab-02 (wave 3); work/layout.json M1-dist-03, M1-net-02, M1-net-03, M1-sit-01 to M1-sit-06, M1-wall-02, M1-wall-03 (wave 3)",
+   "problem": "The registry and the loader import every table file. The files of the eleven layout tables (centre, reservations, gates, castle, castleTemplates, moat, harbour, towers, market, allocation, bandsSlope) are written in the same wave by eleven other items, and M1-tab-02 depends on none of them. Its test 'every row its files' and tsc cannot pass until all have landed; those items in turn have no loader that knows their table id. The same fault was found and mended for workLimits.fit.json only.",
+   "evidence": "M1-index.json: owns of the eleven items, all wave 3, against M1-tab-02 dependsOn [M1-con-06, M1-tab-01]; M1-con-06 builds 'the eleven tables of the layout stages'; the agreed note of M1-wl-00 describes the same compile fault.",
+   "required": "Let one wave-2 item (M1-tab-01) create the eleven files with their $table head and an empty rows list, registry rows mayEmpty until their owner lands, and hand each over (takesOver from M1-tab-01 plus the dependency in the eleven items). Say in each of the eleven items that its own test reads the table through expandSource from its file, not through townTables().",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-05",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-06; work/content.json M1-tab-02 and the M1-cnt items",
+   "problem": "M1_TABLE_IDS names five tables that no item writes: roster.resources, roster.institutions, landuse, ancestry and way.classes. M1-tab-02 must show 0 ids without a file (T-V11-1), and M1-rec-01 must pin every registered table, so neither bar can be met.",
+   "evidence": "M1-con-06 builds (the id list); docs/volumes/V11-content.md:944, 945, 969 and 997 (roster/resources.json, roster/institutions.json, landuse.json, naming/ancestry.json); a search of the owns and interfaces of all 234 items finds no such file.",
+   "required": "Either take the five ids out of M1_TABLE_IDS with the milestone that brings each, or give each a file and an owner: roster/resources.json and roster/institutions.json to M1-cnt-12 or M1-cnt-03 (S2 reads the goods), the other three as empty mayEmpty tables. Correct the test 'ids' to the same list.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-06",
+   "severity": "blocker",
+   "where": "work/render.json M1-app-02, M1-app-03, M1-app-04, M1-app-05 (wave 3); M1-app-07, M1-app-08, M1-app-09 (wave 4)",
+   "problem": "Seven app parts return or mount a ShellPart with a ShellContext. Both types are declared by M1-app-01 in wave 4, in app/src/shell/context.ts, and none of the seven depends on it. Four of them stand a wave earlier. They cannot compile, and seven seats would each invent the shell's contract.",
+   "evidence": "M1-app-01 interfaces 'src/shell/context.ts: interface ShellPart ...; interface ShellContext'; M1-app-02 'startPart: ShellPart', M1-app-03 'panelPart(...): ShellPart', likewise 04, 05, 07, 08, 09; their dependsOn lists hold M1-con-11 and no M1-app-01.",
+   "required": "Move ShellPart, ShellContext, ShellEvent and AppPrefs to a contract file landed by M1-con-11 (wave 2), app/src/contract/shell.ts, with a fixture context; M1-app-01 implements it. Add the file to M1-con-11's owns. The alternative is a dependency of all seven on M1-app-01, which moves four items to wave 5.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-07",
+   "severity": "blocker",
+   "where": "work/exit.json M1-hard-02 (wave 7) against work/base.json M1-int-01 (wave 8)",
+   "problem": "M1-hard-02's CM-10 attack requires '0 fields staged and written' and its exit bar is PASS 'here'. The staged list still holds every field an M1 stage writes until M1-int-01 strikes them, one wave later, in a file only M1-int-01 may edit. M1-hard-02 cannot finish.",
+   "evidence": "M1-hard-02 builds 'CM-10, the staged fields: a field the schema stages and a stage writes is a fault' and test CM-10; M1-int-01 builds '(1) STAGED. A field leaves the list when a stage of the closed town table writes it', takesOver schema/staged.ts, wave 8; M1-con-01 lands the list with those fields.",
+   "required": "Add M1-int-01 to M1-hard-02's dependsOn; it moves to wave 9 and M1-gold-03 to wave 10, and the later waves shift by one.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-08",
+   "severity": "blocker",
+   "where": "work/doc.json M1-cre-01, M1-town-01; work/content.json M1-ros-02; work/layout.json M1-dist-04; work/plots.json M1-plot-10; work/doc.json M1-port-06",
+   "problem": "Nothing connects the creation prefix to a town. M1-cre-01 gives prefixAssignments for S2, prefixClaims for S7b and S10b, and foldCreationPrefix for after the run. S2 lists its reads as blueprint, features, resources and culture. M1-dist-04 and M1-plot-10 name no claim from a prefix. M1-town-01 says the prefix goes in 'under its key', but no such key is in DATA_KEYS_M1, and it calls no fold. Nobody fills AllocationRequest.fixed, and nobody hands the reserved quarter names to nameTown. A naming claim (Assignment.claim) is not handled by M1-cre-01 at all. The bars T73-1 to T73-7 of M1-port-06 rest on all of this.",
+   "evidence": "M1-cre-01 interfaces; M1-con-01 builds (the list of DATA_KEYS_M1); M1-ros-02 builds 's2Slot reads blueprint, features, resources and culture'; extends of M1-ros-02, M1-dist-04, M1-plot-10 and M1-town-01 hold no name of M1-cre-01; docs/ARCHITECTURE.md:13011 (naming claim).",
+   "required": "Add the key 'creation' to DATA_KEYS_M1. State the reader in four items: M1-ros-02 reads prefixAssignments; M1-dist-04 fills AllocationRequest.fixed and takes the neighbourhood claims; M1-plot-10 gives the placed claims to the solver first; M1-name-02 takes the naming claims as reserved names. M1-town-01 calls foldCreationPrefix after the run and writes the prefix rows. Add M1-cre-01 to the dependsOn of the five items and the naming claim to prefixClaims.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-09",
+   "severity": "blocker",
+   "where": "work/doc.json M1-host-05; work/plots.json M1-plot-10; work/doc.json M1-town-01",
+   "problem": "The derivation pool is never used by a town, and as written it cannot be. DerivationPool.derive answers a Promise, while PipelineStage.run, the runner and generateTown are synchronous. M1-plot-10 calls the kernel's runPoolUnit itself and does not name the pool; M1-town-01 has an option pool { size } and depends on no pool item. The pool also returns only a MergeReport, and its 'overlay' message carries buffers only, so a unit's plots, buildings and households are lost. Every bar 'identical digests at pool sizes 0 to 3' on whole towns would pass without a worker having run.",
+   "evidence": "M1-host-05 interfaces (derive(...): Promise<MergeReport>; PoolWorkerMessage 'overlay' { lineage, buffers }); M1-plot-10 builds and extends; M1-con-11 'generateTown(...): GeneratedTown'; plat/packages/layout/src/pipeline/registry.ts:117 and runner.ts:394 (stage.run is synchronous).",
+   "required": "Decide one form and write it in con-11, town-01, plot-10 and host-05. Proposal: generateTown splits at the freeze, the per-district part is a function (units, base) => results given in TownTableOptions, the in-place one by default; a second entry generateTownPooled returns a Promise and is what the host calls. The 'overlay' message and derive carry the unit's value (PlotsDistrictResult) beside the delta. Name the item that wires it (M1-host-05, after M1-plot-10) and the test that counts units run per worker.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-10",
+   "severity": "blocker",
+   "where": "work/doc.json M1-host-03, M1-host-04, M1-host-02; work/render.json M1-ren-12, M1-ren-13, M1-app-10",
+   "problem": "The display list has no way from the generation worker to the screen, and a hit has no data. The list is built where the town is. WorkerReply is done, failed, progress or event; ApiHost holds a client and exporters and no tile worker port; so nobody can send the tile worker its 'list' message. createViewQuery wants the TownView, the full list and the label rows in one place, while M1-ren-12 holds the only full copy and M1-ren-13 lets no model data reach the main thread. The design answers a hit on the main thread from slices sent with each tile; the 'tile' message carries none. Both M1-host-04 (setView) and the compositor also post views to the tile worker, and no message kind fits a ViewState patch.",
+   "evidence": "docs/ARCHITECTURE.md:15747 (per-tile hit-test slices to main), 17619 (HitAnswer computed on the main thread) and 13738-13744 (who keeps the list); M1-con-11 WorkerReply; M1-host-03 interface ApiHost; M1-ren-12 messages.ts; M1-host-04 createViewQuery.",
+   "required": "Fix the path once in M1-con-11 and M1-con-03: a reply kind that transfers the display list, a tiles port in ApiHost, and the thread of each query kind. Give the 'tile' message a hit slice (boxes, entity handles, draw order), and let hitAt read the slices. Let one side post views (the compositor); setView then sends only sheet and switch changes, with a message kind of its own.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-11",
+   "severity": "blocker",
+   "where": "work/doc.json M1-host-03, M1-doc-03, M1-doc-04; work/render.json M1-app-10; work/doc.json M1-doc-06",
+   "problem": "Two conversions between the saved form and the running town have no owner. savePlat and encodeSnapshot take a SnapshotState, openPlat and openFrozen give one; the run gives a PipelineModel, and every reader wants a TownView. No item builds a SnapshotState from a model, and none a TownView from a SnapshotState (townViewOf takes a PipelineModel; M1-doc-04 says 'gives a TownView source' but its interface has only the state). The plat exporter has two half homes: M1-host-03 expects it registered, M1-app-10 builds it inside the app, where the CLI and the harnesses cannot import it; Exporter.write gets a Document and a list, not a state.",
+   "evidence": "M1-doc-02 SnapshotState; M1-doc-03 savePlat(doc, state, opts); M1-lay-00 townViewOf(model: PipelineModel); M1-app-10 'exportersFor(env): svg, png and plat'; M1-cli-01 export --format plat; M1-con-03 Exporter.write(doc, list, opts); TownSource (M1-con-12) returns no state, though M1-doc-06 saves each town.",
+   "required": "Give M1-lay-00 a second function townViewOfState(state) and snapshotOf(model, partitionOf), or a new small item in @plat/api after M1-doc-02 and M1-lay-00. Put platExporter in api/src/facade (M1-host-03) with the state reached through the host; M1-app-10 registers svg and png only. Let M1-con-12's town source return the state or saved bytes for M1-doc-06.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-12",
+   "severity": "blocker",
+   "where": "work/base.json M1-con-11 against work/doc.json M1-town-01; work/rig.json M1-gold-01, M1-det-02",
+   "problem": "GeneratedTown differs between its declaration and its writer. The contract has view, report, absent, doc and lastResort. M1-town-01 says the result also holds the pipeline model and the display list builder. M1-det-02 reads stage and digest in running order from a GeneratedTown and M1-gold-01 reads stage digests and frozen upstream outputs from generateTown; the declared type offers neither. M1-town-01 may not edit the contract file. The options differ as well (tables, observe and pool are missing in the contract).",
+   "evidence": "M1-con-11 interfaces, api/src/contract/worker.ts; M1-town-01 builds 'The result holds the TownView, the report, the pipeline model, the display list builder over the view and the absent list' and TownTableOptions; M1-det-02 townDigestOf(town: GeneratedTown).",
+   "required": "Declare in M1-con-11: GeneratedTown gains model: PipelineModel (type import from @plat/layout, never posted) and list(band): DisplayList; the options type is TownTableOptions, whole. M1-town-01 then implements that type.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-13",
+   "severity": "fix",
+   "where": "work/exit.json M1-wl-01, M1-fit-01, M1-fit-03, M1-harb-01, M1-city-05, M1-thr-01 (all wave 8), M1-town-04 (wave 7)",
+   "problem": "Six items that may change the output stand side by side in wave 8 and none waits for another. M1-wl-01 fits the work limits 'just before the golden', but the plot shares, the footprint budgets, the harbour guard, the slope cells and the frame side may still change after its fit. The harbour ratio and the detour factor have the same trouble. M1-town-04's 36 pictures are called the pictures of the town the first golden freezes, one wave before those changes.",
+   "evidence": "M1-index.json: dependsOn of M1-wl-01 is [M1-town-04, M1-city-01, M1-wl-00, M1-wl-02]; M1-thr-01 'one cell of the ladder table for each rung: a fix round, before the golden'; M1-town-04 builds 'These are the pictures of the town the first golden freezes'.",
+   "required": "Order the refits: M1-thr-01's frame side first, then M1-fit-01, then M1-fit-03, M1-harb-01 and M1-city-05, then M1-wl-01 last (add those five to its dependsOn). Let M1-gold-03 redraw the 36 pictures and re-run the wave-7 bars when any cell moved; correct the sentence in M1-town-04.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-14",
+   "severity": "fix",
+   "where": "work/layout.json M1-net-02",
+   "problem": "The one pass that writes market.siting/portRef has no one to run it. The item stands in wave 3, before S2 is whole (M1-ros-02, wave 4) and before the B-CITY family exists (M1-city-01, wave 5); the cell keeps its guess of 0.12, so EX-35 is red from its first nightly. A write after the first golden moves the table hash in every recipe.",
+   "evidence": "M1-net-02 builds 'The scripted pass runs S0 to S2 on every harbour seed of B-CITY ... Until the first pass the cell holds 0.12'; bar EX-35 is carried by M1-net-02 alone; no other item names portRef.",
+   "required": "Name the run: a step of M1-harb-01 (it already makes the harbour seeds) that calls the pass with the write flag and lands the cell as a fix round on market.json before M1-gold-03; move EX-35's 'when' to after M1-harb-01.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-15",
+   "severity": "fix",
+   "where": "work/doc.json M1-host-07",
+   "problem": "The first measured value of lastResort.budgetPer10k goes into base.settings, a pinned table, and M1-host-07 is no ancestor of the first golden. Landed after it, the value moves the table hash of every recipe and document, against M1-city-06's statement that it is the one item that may move the output after the golden. The item also does not say that the cell's file belongs to M1-cnt-10.",
+   "evidence": "M1-host-07 builds 'The first value goes into the settings cell by the calibration record'; M1-cnt-10 owns data/settings/ (budgetPer10k 0 'fixed until measured'); M1-fit-03 builds says a cell change 'moves the table hash and with it the records digest, which is why it is done before the golden'; M1-gold-03 dependsOn.",
+   "required": "Add M1-host-07 to M1-gold-03's dependsOn and say 'one fix round on M1-cnt-10's settings/base.json, before the golden'. Or keep the measured value in the calibration register only and leave the cell alone.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-16",
+   "severity": "fix",
+   "where": "work/layout.json M1-lay-03 against work/plots.json M1-plot-09 and M1-name-01",
+   "problem": "The report refuses any stage warning outside STAGE_WARNING_CODES. That list has four codes. M1-plot-09 writes W_SKIRT_LIMIT and M1-name-01 (with M1-name-02) reports name_plain; neither is on it nor among the ten report codes, so the first steep plot or plain name makes the sink throw.",
+   "evidence": "M1-lay-03 builds 'W_WALLED_BY_BARRIERS, W_MOAT_DRY, W_LAND_UNCLAIMED, W_DOSSIER_EDGE; a code not in the list and not a kernel code is refused'; M1-plot-09 builds '(W_SKIRT_LIMIT)'; plat/packages/layout/src/pipeline/report.ts:35 (the ten codes).",
+   "required": "Add W_SKIRT_LIMIT (S11) and a naming code such as W_NAME_PLAIN (S13a) to the list in M1-lay-03, use that spelling in M1-name-01, and add both codes to the message rows of M1-cnt-11.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-17",
+   "severity": "fix",
+   "where": "work/layout.json M1-net-05 against work/content.json M1-site-04 and M1-cnt-10",
+   "problem": "One cell, two values. M1-net-05 lays candidate decks 'inside the search band (300 m)'. M1-site-04 sets crossing.searchBandM from 300 to 120 one wave earlier, and M1-cnt-10 fixes it at 120 in the base settings. The cell also stands in two tables, and S4 reads the terrain one.",
+   "evidence": "M1-net-05 builds (1); M1-site-04 exitBars '1 value changed (crossing.searchBandM 300 to 120)'; M1-cnt-10 test T-V11-44; plat/packages/layout/src/backbone/stage.ts:228 reads terrain/crossing/searchBandM; docs/ARCHITECTURE.md:5993 gives its home as the base settings row.",
+   "required": "In M1-net-05 write 'inside the band the cell crossing.searchBandM gives (120 m)'. Make terrain.json's cell a reference cell to base.settings, so one value stands.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-18",
+   "severity": "fix",
+   "where": "work/content.json M1-cnt-10 (builds and agreed); work/plots.json M1-plot-09",
+   "problem": "The two heights S11 reads have two names in one item: the text writes ground.plinthCm and ground.skirtMaxCm, the agreed note heights.plinthCm and heights.skirtMaxCm. M1-plot-09 names neither, only 'the plinth cell' and 'the skirt limit cell'.",
+   "evidence": "M1-cnt-10 builds 'ground.plinthCm 30 and ground.skirtMaxCm 300, the two heights S11 reads' against its agreed list 'heights.plinthCm 30, heights.skirtMaxCm 300'; docs/ARCHITECTURE.md:1725 and 1743.",
+   "required": "Keep ground.plinthCm and ground.skirtMaxCm in base.settings ('heights' is also a table id), strike the two names from the agreed note, and name the cells in M1-plot-09.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-19",
+   "severity": "fix",
+   "where": "work/content.json M1-cnt-07, M1-cnt-10; work/plots.json M1-name-01, M1-name-02",
+   "problem": "The 250 m guard radius has two homes: a cell radiusM in each grammar slice's settings row, and naming.featureRadiusM in the base settings (agreed note). M1-name-01 reads 'the radius cell' and M1-name-02 'the guard radius' without saying which. The design's fallback for O13 (c) changes this very number, so a fix round would change one and not the other.",
+   "evidence": "M1-cnt-07 builds '<slice>.settings with start, features, radiusM 250'; M1-cnt-10 agreed 'naming.featureRadiusM 250'; docs/ARCHITECTURE.md O13 (c) row of section 13.7 (the radius shrinks to 200 m).",
+   "required": "Keep the slice cell radiusM and strike naming.featureRadiusM from M1-cnt-10's agreed note. In M1-name-01 and M1-name-02 write 'the slice's settings/radiusM'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-20",
+   "severity": "fix",
+   "where": "work/layout.json M1-wall-01 and M1-sit-05",
+   "problem": "The berm between wall and moat is two cells: walls.json era.default bermM 3 and moat.json bermM 3. S3 plans the moat by the second, S7 cuts the outer strip by the first. If one is refitted the strip ends inside the channel or short of it.",
+   "evidence": "M1-wall-01 interfaces 'walls.json: era.default gains bermM 3'; M1-sit-05 interfaces 'moat.json: waterReachM 400, maxFallCm 400, bermM 3'; docs/ARCHITECTURE.md:2274 (the outer strip is the band and the berm up to a moat).",
+   "required": "One home: walls.json era.default/bermM. moat.json loses the cell or holds a reference cell to it; M1-sit-05 reads wallEraRow's cell by name.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-21",
+   "severity": "fix",
+   "where": "work/exit.json M1-fit-03 against work/rig.json M1-rig-10",
+   "problem": "T16-4 is built twice with two statistics. M1-rig-10 ships detourBar: the median over all sampled pairs, inside 1.3 plus or minus 0.10. M1-fit-03 writes its own T16_4 BenchBarDef: the median of the per-town medians, with the band read from the settings cell, and it does not use detourBar. registerBenchBar keeps one bar per id, so the second registration is refused or replaces the first.",
+   "evidence": "M1-rig-10 builds (1) and testkit/src/bars/m1.ts detourBar; M1-fit-03 interfaces 'src/detour/bar.ts: T16_4: BenchBarDef'; M1-fit-03 extends has no detourBar.",
+   "required": "Keep detourBar as the one bar: give it the reading and the band centre as arguments (median of per-town medians, centre from detourFactorOf). M1-fit-03 registers detourBar(pairsOf, centre) and drops its own bar.ts.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-22",
+   "severity": "fix",
+   "where": "work/exit.json M1-city-02 and M1-thr-01; work/content.json M1-blu-01",
+   "problem": "O14 (e) is measured twice by two definitions. M1-city-02 prints 'built area over frame area per town', and M1-blu-01's bar says the same. M1-thr-01 and the design read the settlement perimeter's area over the frame area without its margin. The two differ by more than the band allows.",
+   "evidence": "docs/ARCHITECTURE.md:21050 'settlement-perimeter area / frame area (without margin) within 0.06-0.25'; M1-city-02 builds (5); M1-blu-01 exitBars; M1-thr-01 builds and areaRatio.",
+   "required": "Strike row (5) and 'O14(e)' from M1-city-02, or have it call M1-thr-01's areaRatio. Reword M1-blu-01's bar to the perimeter ratio and point it to M1-thr-01.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-23",
+   "severity": "fix",
+   "where": "work/exit.json M1-thr-01, M1-dfive-01; work/plots.json M1-zoom-04; work/rig.json M1-zoom-02",
+   "problem": "The cap-height strip of 6, 7 and 8 px is made by three items: M1-thr-01 (--strip, three pictures of one frame), M1-zoom-04 ('the sheet of the 6, 7 and 8 px strips for the owner') and M1-dfive-01 (its render step). M1-zoom-02 says the thresholds item makes it. The owner could be shown a strip that is not the one the record names.",
+   "evidence": "M1-thr-01 builds and test 'strip'; M1-zoom-04 builds, last lines; M1-dfive-01 builds (2); M1-zoom-02 builds (4).",
+   "required": "M1-thr-01 makes it, into a named folder. Strike it from M1-zoom-04. M1-dfive-01 reads M1-thr-01's three files and their hashes and depends on M1-thr-01.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-24",
+   "severity": "fix",
+   "where": "work/exit.json M1-city-05 against work/layout.json M1-net-03 and choices row M1-C-0037",
+   "problem": "The slope fallback cannot act and contradicts the gate. Faces steeper than 5 % are reported and never gated, yet a 'failing middle slope row' is to print three band multipliers and become a declared shift. bandsSlope.json has no multiplier columns (maxSlope and inherits only), and no S8 file reads it, so the change would move nothing. The class words differ too: flat, mid, steep against gentle, middle, steep.",
+   "evidence": "M1-city-05 builds and tests 'EX-04' ('a steep face never enters a gated clause') and 'fallback'; M1-net-03 'no file S8 reads changes' and the row form { maxSlope, inherits }; M1-C-0037 'No file S8 reads is changed'.",
+   "required": "Make M1-city-05's fallback a report: it prints the measured multipliers for M-CAL, moves no cell and is no shift. Use the class words of slopeClassOf. Set movesOutput to false in the index.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-25",
+   "severity": "fix",
+   "where": "work/rig.json M1-gold-01 against work/exit.json M1-gold-03 and choices row M1-C-0033",
+   "problem": "The golden entry has no place for work counts. The choice makes them part of a run's identity, 'counts recorded per stage in the golden store', and the golden act writes 'the work counts per counter'. GoldenStage has digest, isolated, upstream and entity counts only, so checkGolden cannot see a changed work count.",
+   "evidence": "M1-gold-01 interface GoldenStage { stage; digest; isolated; upstream; counts }, counts being the entity counts; M1-gold-03 builds; M1-C-0033.",
+   "required": "Add work: Readonly<Record<string, number>> (per counter) to GoldenStage and to GoldenTown.stages, compare it in checkGolden, and add a test in which one count moves and no digest does.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-26",
+   "severity": "fix",
+   "where": "work/rig.json M1-gold-01, M1-zoom-01; work/exit.json M1-gold-03, M1-exit-02",
+   "problem": "A golden picture has three path forms and two writers. M1-gold-01 stores goldens/png/<first two digits>/<hash>.png through pngStorePath. M1-gold-03 writes goldens/png/<hash>.png. M1-zoom-01 has storePng, which keeps a picture 'under its H128 in goldens/png/'. The visual regression would look for the stored partner in the wrong place and read every picture as new.",
+   "evidence": "M1-gold-01 builds and interface pngStorePath; M1-gold-03 interfaces; M1-zoom-01 builds and bench/src/bzoom/png.ts storePng; M1-exit-02 bar '288 of 288'.",
+   "required": "One form, pngStorePath of M1-gold-01 (two-digit folders). M1-zoom-01's storePng takes the path from it: move pngStorePath to M1-con-12, since M1-zoom-01 stands a wave before M1-gold-01. Correct the path in M1-gold-03.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-27",
+   "severity": "fix",
+   "where": "work/exit.json M1-city-06; work/layout.json M1-lay-02; work/rig.json M1-gold-01",
+   "problem": "After a declared shift the version has no owner. M1-city-06 creates o0.2, but OUTPUT_VERSION is a constant in M1-lay-02's runner.ts, and M1-lay-02's own test fails when a shift was recorded without moving it. M1-city-06 names no fix round there. M1-gold-01 does not say whether a re-sign writes a new folder store/o0.2 or rewrites o0.1; the test compares the constant with the newest folder.",
+   "evidence": "M1-lay-02 builds (1); M1-city-06 builds step (3) 'output version o0.2'; M1-gold-01 'resignGolden rewrites only the stages the given shift and cascade records name', goldenPathOf uses outputVersion.",
+   "required": "Say in M1-gold-01 that a re-sign copies the entries to store/<new version>/ and rewrites the named stages there. Add to M1-city-06 step (3): one fix round on M1-lay-02 sets OUTPUT_VERSION to o0.2 in the same landing.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-28",
+   "severity": "fix",
+   "where": "work/base.json M1-con-11 against work/doc.json M1-doc-03 and M1-host-06",
+   "problem": "schemaVersion is a number in the api's version member and a string in the document and the reader. The design declares a string.",
+   "evidence": "docs/ARCHITECTURE.md:3859 'schemaVersion: string'; M1-con-11 'ApiVersion { readonly api: number; readonly outputVersion: string; readonly schemaVersion: number }'; M1-doc-03 OpenEnv.schemaVersion: string; M1-host-06 'the schema number is the number of schemaVersion'.",
+   "required": "ApiVersion.schemaVersion: string, taken from the model's constant. Name that constant once (M1-con-05) and let M1-doc-03, M1-host-03 and M1-con-11 read it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-29",
+   "severity": "fix",
+   "where": "work/base.json M1-con-08; work/layout.json M1-sit-07, M1-lay-01; work/doc.json M1-town-01",
+   "problem": "Two slots the tables need have no name. LAYOUT_SLOTS is to hold S3 as one stage beside the six data parts, but con-08 exports s0Slot, s4Slot to s9FrontageSlot and the six part slots, and no s3Slot; M1-sit-07 exports runS3 and fills no named slot. S14 is to have exactly one row of type StageSlot in the town table, and neither M1-con-03 nor M1-ren-01 exports a slot for it.",
+   "evidence": "M1-con-08 creates list (no s3Slot) and test 'slots' ('10 layout slots, 6 S3 parts'); M1-sit-07 extends s3Slots only; M1-town-01 test 'table' and TownRow { slot: StageSlot }; M1-ren-01 creates.",
+   "required": "Add s3Slot to M1-con-08 (stub of M1-sit-07) and name it in M1-sit-07 as filled there. For S14, let M1-con-03 export s14Slot with a stub of M1-ren-01, or say that the town table holds S14 as a view step outside the stage rows and correct the tests of M1-town-01 and M1-town-02.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-30",
+   "severity": "fix",
+   "where": "work/base.json M1-con-03 against work/render.json M1-ren-02 and M1-ren-10",
+   "problem": "The emitter contract differs between its text and its interface. The text has Emitter { slot, emits, emit(view, band, writer) }; the interface line leaves out emits. The sheet loader resolves the pairs 'the emitters say they emit', and M1-ren-10's bandProblems loads the emitted pairs of every built emitter. Built from the interface line, no sheet can be checked.",
+   "evidence": "M1-con-03 builds 'Emitter { slot, emits, emit(view, band, writer) }' against interfaces 'Emitter { slot: EmitterSlot; emit(...) }'; M1-ren-02 builds '(the emits list of the Emitter contract)'.",
+   "required": "Interface line: Emitter { slot: EmitterSlot; emits(band: LodBand): readonly EmittedPair[]; emit(...) }, with EmittedPair { semantic; pass } declared in render/src/contract/list.ts. M1-ren-02 imports it and stops creating it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-31",
+   "severity": "fix",
+   "where": "work/doc.json M1-host-02 and M1-host-04",
+   "problem": "Two texts do not match the worker contract. M1-host-02 answers start, generate, open, query, export, close and stop, and leaves out report, a message kind of the contract on which M1-host-03's report(h) rests. M1-host-04's text still posts the canvas or its offscreen form to the tile worker, which its own agreed note forbids.",
+   "evidence": "M1-con-11 'WorkerMessage (start ..., generate, open, query, report, export, stop, close)'; M1-host-02 builds, first paragraph; M1-host-04 builds against its agreed note 1.",
+   "required": "Add report to M1-host-02's list and to its protocol test. Rewrite M1-host-04's sentence: view(target) keeps the canvas on the main thread for the compositor and posts no canvas. Fold plotRings into the list of query kinds ('answers five kinds').",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-32",
+   "severity": "fix",
+   "where": "work/render.json M1-app-02 and M1-app-03",
+   "problem": "The panel's settings cannot become a town. newTown takes a settings record and calls api.generate, which wants a Blueprint. StartContext offers api, show, fail and now, and no converter. panelBlueprint exists in M1-app-03 but takes the PanelState, while the panel hands on only its values, and the seed is in neither signature.",
+   "evidence": "M1-app-02 interfaces newTown(ctx, settings: PanelSettings, seed?) and StartContext; M1-app-03 panelPart(run: (settings: PanelValues) => void) and panelBlueprint(s: PanelState): Blueprint; M1-host-03 generate(bp: Blueprint, opts?).",
+   "required": "panelBlueprint(values: PanelValues, moved: ReadonlySet<string>, seed: Seed): Blueprint; panelPart's callback hands both; StartContext gains blueprintOf(settings, seed): Blueprint, given by M1-app-10's main.ts.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-33",
+   "severity": "fix",
+   "where": "work/base.json M1-kern-02 against work/base.json M1-con-09",
+   "problem": "compose is to refuse 'naming M6', and the widened Milestone type has M6-P and M6-U but no M6. notBuilt('M6', ...) does not compile, and the type's file belongs to M1-kern-02.",
+   "evidence": "M1-kern-02 interfaces, type Milestone; M1-con-09 builds and test 'refusals by name' ('compose refuses with M6'); plat/packages/kernel/src/facade/notBuilt.ts:19 (M extends Milestone).",
+   "required": "Add to Milestone every milestone name an M1 text refuses by: 'M6', and 'M6-sky', 'M6-E' and 'M-CAL' where TOWN_ABSENT and the defer lists use them.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-34",
+   "severity": "fix",
+   "where": "work/content.json M1-tab-03",
+   "problem": "The item sweeps all thirteen M0 data files but owns two. The other files belong to later items (ladder to M1-blu-01, terrain to M1-site-04, ways to M1-tab-04, fields to M1-dist-02, walls to M1-wall-01) or to no M1 item (regimes, cut, district, faces, granularity, interior). The agreed note allows the edit, but the index shows no hand-over, and the version step each file takes must be known to its next owner.",
+   "evidence": "M1-tab-03 owns (bands.json, lattice.json) against builds 'sweeps the thirteen M0 data files once ... each touched file takes one version step' and its agreed note.",
+   "required": "List the eleven files in M1-tab-03's owns and add takesOver { path, from: M1-tab-03 } with the dependency to M1-blu-01, M1-site-04, M1-tab-04, M1-dist-02 and M1-wall-01.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-35",
+   "severity": "fix",
+   "where": "work/exit.json M1-city-06; work/rig.json M1-gold-02",
+   "problem": "The fusion fallback has no file owner. It changes 'one cell of the regimes table, through a fix round on that table's owner', but since M1-fit-01 gave the file up no M1 item owns plat/packages/tables/data/regimes.json, and S5 is being rebuilt by M0.",
+   "evidence": "M1-city-06 builds step (3); the agreed note of M1-fit-01 ('regimes.json leaves the item's owns'); no owns entry in M1-index.json names regimes.json.",
+   "required": "Name M1-net-04 (the S5 seam) as owner of regimes.json after M0's round and write that id and the cell's name in M1-city-06 and in the PREDECIDED_FALLBACKS row of M1-gold-02.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-36",
+   "severity": "fix",
+   "where": "work/rig.json M1-gold-02 against work/exit.json M1-fit-01, M1-city-02, M1-city-05 and choices row M1-C-0042",
+   "problem": "The table of pre-decided fallbacks is not the list the items carry. It has six and its bar is '6 of 6'. Missing are the plot-share patch and the footprint scale (M1-fit-01), five tier-3 attempts in place of three (M1-city-02) and the guard radius of 200 m (O13 (c)). M1-C-0042 asks a shift record for each applied fallback, while M1-gold-03 writes o0.1 with an empty shift list and names them in fallbacksBefore.",
+   "evidence": "M1-gold-02 builds and last exit bar; M1-fit-01 builds (a) and (b); M1-city-02 builds; docs/ARCHITECTURE.md section 13.7, rows O13 (c) and 'requested features'; M1-gold-03 interfaces.",
+   "required": "Extend PREDECIDED_FALLBACKS to every fallback that moves output and correct the bar's count. Add to M1-C-0042: applied before the first golden it is named in fallbacksBefore by its id; from the golden on it is a shift record.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-37",
+   "severity": "fix",
+   "where": "work/content.json M1-ros-02; work/base.json M1-con-07; work/plots.json M1-plot-10",
+   "problem": "The plot quota has no data key. S2 writes 'roster and demand, the quota beside the demand', but the value under demand is typed Demand { rows } with no quota, and DATA_KEYS_M1 lists no quota. M1-plot-10 compares the plots with the quota and S5's top-up reads it, each guessing where it lies.",
+   "evidence": "M1-con-07 interfaces Demand, PlotQuota and builds 'write (roster, demand)'; M1-con-01 DATA_KEYS_M1 list; M1-ros-02 builds; M1-plot-10 builds 'compares plots per class and band with the quota'.",
+   "required": "Add the key 'quota' (PlotQuota) to DATA_KEYS_M1 and to s2Slot's outputs, and name it in M1-plot-10's inputs.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-38",
+   "severity": "fix",
+   "where": "work/layout.json M1-dist-04; work/base.json M1-con-08",
+   "problem": "The pending claims have a writer and no reader. S8's substitution rung is to take the largest pending claim, and a seated claim leaves the list. ClaimData in the contract holds claims only, no data key carries pending rows, and no M1 item changes S8. The test 'a seated one leaves the list' has nothing to run against.",
+   "evidence": "M1-con-08 'ClaimData { claims: ... }'; M1-dist-04 placeDistrictClaims returns { data; pending } and test 'substitution'; choices row M1-C-0015 (M1 owns none of S8's files).",
+   "required": "Add pending: readonly PendingClaim[] to ClaimData in the contract, and say in M1-dist-04 that at M1 S8 does not read it: pending rows go to unplaced, and the substitution test runs on a stand-in reader until M0's S8 takes the record.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "consistency-39",
+   "severity": "fix",
+   "where": "work/layout.json M1-net-03 and M1-wall-02",
+   "problem": "The gate plaza's place is computed twice. seedSources works out where the plaza will end 'from the gate record and the plaza row'; gatePlazas lays it later, in the setback zone, and drops it when strip or castle leaves too little room. The two stand in one wave, share no function and no test, and the plaza row belongs to M1-wall-02's towers.json, which M1-net-03 does not name.",
+   "evidence": "M1-net-03 builds 'S7 lays the plaza later, so its place is computed here from the gate record and the plaza row'; M1-wall-02 builds 'It stands where the growth terms put their seeds'; neither depends on the other.",
+   "required": "Give one function, gatePlazaPlace(gate, inward, stripDepthCm, row), to M1-con-08 with a vector on stageFixture. Both items call it, and M1-wall-06 gets the bar '0 gate seeds inside or behind a plaza on 200 seeds'.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "consistency-40",
+   "severity": "note",
+   "where": "work/doc.json M1-host-07 (agreed) against work/render.json M1-app-02, M1-app-08 (agreed) and M1-app-10",
+   "problem": "The agreed notes name two start files. M1-host-07 says 'one start file of the app (M1-app-01) calls createPublicApi'; the other two and the written M1-app-10 say src/main.ts of M1-app-10. M1-app-01 confirms the second.",
+   "evidence": "The agreed lists of the three items; M1-app-01 builds 'index.html loads /src/main.ts, which M1-app-10 writes'.",
+   "required": "Correct the id in M1-host-07's note to M1-app-10 when the notes are folded in.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-41",
+   "severity": "note",
+   "where": "M1.md sections 5, 6 and 8",
+   "problem": "The hand-written parts lag behind the index. Section 5 lands M1-town-01 within wave 3 and M1-plot-10 within wave 4 (the index has 4 and 5). Section 6 gives M1-plot-10 wave 4, M1-town-02 and M1-town-03 wave 5 and M1-town-04 wave 6 (5, 6 and 7), and M1-name-02 wave 3 (4). Section 8's command list leaves out 'golden re-sign' and 'calibrate --trial', which M1-rig-07 registers and M1-city-06 uses.",
+   "evidence": "M1.md 'Order inside a wave' and the two tables of section 6; M1-index.json waves; M1-rig-07 builds, RIG_COMMANDS.",
+   "required": "Print the wave columns of section 6 from the index, correct the landing order, and complete the command list.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "consistency-42",
+   "severity": "note",
+   "where": "work/exit.json M1-city-01 and M1-wl-02",
+   "problem": "createTownSource takes strict?, but the closed table is switched by the constant STRICT_TOWN in api/src/town/strict.ts, and generateTown has no option for it. The option does nothing.",
+   "evidence": "M1-city-01 interface createTownSource(o?: { tables?; strict? }); M1-town-01 TownTableOptions; M1-town-04 strict.ts.",
+   "required": "Drop strict from createTownSource, or add it to TownTableOptions in the contract.",
+   "status": "CONFIRMED"
+  }
+ ]
+}

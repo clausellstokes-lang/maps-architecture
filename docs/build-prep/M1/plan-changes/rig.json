@@ -1,0 +1,161 @@
+[
+ {
+  "item": "M1-gold-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-town-01",
+   "M1-doc-02"
+  ],
+  "why": "goldenSource() makes real towns with generateTown and stores each stage's frozen upstream outputs as chunks; no other M1 item owns that code, and M1-gold-03 owns only folders of plat/goldens. The wave goes from 3 to 4; its users stand in wave 6 or later. Then add @plat/api:TownTableOptions, @plat/model:encodeSnapshot and @plat/model:decodeSnapshot to its extends. If M1-town-01 itself moves to wave 4 (the row of plan-changes/doc.json), M1-gold-01 stands in wave 5, still before every user."
+ },
+ {
+  "item": "M1-ink-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-02"
+  ],
+  "why": "The palette measure and the sheet loader must use one sRGB to Lab conversion. The wave stays 3. Then add @plat/render:srgbToLab to its extends."
+ },
+ {
+  "item": "M1-rig-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-02"
+  ],
+  "why": "Contrast and the road test need CIEDE2000 and the contrast matrix of the sheet loader; a second copy could disagree. The wave stays 3. Then add @plat/render:deltaE2000, srgbToLab and CONTRAST_MATRIX to its extends."
+ },
+ {
+  "item": "M1-rig-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-05"
+  ],
+  "why": "The registry's sign and absFloor come from METRIC_BANDS, which M1-rig-05 (wave 1) lands. The wave stays 3. Then add @plat/testkit:METRIC_BANDS to its extends."
+ },
+ {
+  "item": "M1-rig-01",
+  "change": "other",
+  "value": "M1-rig-05 moves test/parity/metrics.test.ts to test/metrics/ in its sitting; from then the file is M1-rig-01's, by its folder",
+  "why": "The test pins the list of METRICS and the four M0 street-curve ids that M1-rig-01 replaces, but it lies in the folder of M1-rig-05. Without the move M1-rig-01 leaves a red test it does not own."
+ },
+ {
+  "item": "M1-rig-08",
+  "change": "addOwns",
+  "value": [
+   "plat/calibration/register/thresholds.json",
+   "plat/calibration/register/m0-tables.json"
+  ],
+  "why": "The letters of section 13.7 (owner base) and the calibratable columns of the thirteen M0 tables (H-081) need entries, and no item owns a file for them. Every other register file is written by the item that authors its table."
+ },
+ {
+  "item": "M1-rig-10",
+  "change": "addOwns",
+  "value": [
+   "plat/goldens/noop/"
+  ],
+  "why": "The pin item111.water keeps its off-state digests in plat/goldens/noop/<id>/o<k>/ (V12 section 2.13); no item owns the folder."
+ },
+ {
+  "item": "M1-rig-10",
+  "change": "hours",
+  "value": 8,
+  "why": "It also holds the bar table every timing and memory item reads by name (timing-bars.json). M0's table is M0-work.json's timingBars and has only the M0 rows; no M1 item had the M1 rows."
+ },
+ {
+  "item": "M1-time-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-10"
+  ],
+  "why": "It reads its laws from the bar table by name. The wave stays 5. Then add @plat/testkit:timingBar and lawMsOf to its extends."
+ },
+ {
+  "item": "M1-time-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-10",
+   "M1-city-01",
+   "M1-host-02",
+   "M1-host-03"
+  ],
+  "why": "It reads budgets from the bar table, needs generated TOWN and CITY towns (createTownSource) and drives a first map through the facade on the worker host. All stand in wave 4 or earlier; the wave stays 5, or goes to 6 with M1-city-01 if M1-town-01 moves to wave 4 (plan-changes/doc.json); its users stand in waves 7 and 9. Then add @plat/testkit:timingBar, @plat/bench:createTownSource, @plat/api:createPlatApi and @plat/api:spawnHost to its extends."
+ },
+ {
+  "item": "M1-time-04",
+  "change": "addDependsOn",
+  "value": [
+   "M1-host-02"
+  ],
+  "why": "The waits run on the real worker host; the facade item rests on the host's contract only. The wave stays 5. Then add @plat/api:spawnHost to its extends."
+ },
+ {
+  "item": "M1-time-05",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-07",
+   "M1-rig-10"
+  ],
+  "why": "It takes the bcity seeds and reads the memory lines from the bar table. The wave stays 6. Then add @plat/testkit:TownRequest, seedsOf and timingBar to its extends."
+ },
+ {
+  "item": "M1-time-06",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-02",
+   "M1-rig-03",
+   "M1-rig-04",
+   "M1-rig-05",
+   "M1-rig-06",
+   "M1-rig-08",
+   "M1-rig-09",
+   "M1-rig-10"
+  ],
+  "why": "Volume 12's budget rows due at M1 time these eight: geo and render metrics, the crossing check, a B-REF night, the register check, panel assembly; and the bar table. All stand in wave 4 or earlier; the wave stays 6. Then add their entry points to its extends."
+ },
+ {
+  "item": "M1-zoom-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-07",
+   "M1-ren-11"
+  ],
+  "why": "The golden suite's towns are named by the golden seed family, and the sweep starts at each map's zoom-out limit. Both stand in wave 3 or earlier; the wave stays 4. Then add @plat/testkit:seedsOf, @plat/render:limitStop and @plat/render:ZOOM_STOPS to its extends."
+ },
+ {
+  "item": "M1-zoom-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-label-05",
+   "M1-label-06"
+  ],
+  "why": "The measurement render has labels and furniture on, and the area-label cap height is read on placed labels. Both stand before wave 6; the wave stays 6. Then add @plat/labels:labelPlacer and @plat/labels:placeFurniture to its extends."
+ },
+ {
+  "item": "M1-det-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-07",
+   "M1-host-02",
+   "M1-host-05"
+  ],
+  "why": "It names towns by the golden and bcity families, compares the facade on the real worker host with the headless run, and hands the districts to the pool in shuffled orders. All stand in wave 3; the wave stays 6. Then add @plat/testkit:seedsOf, @plat/api:spawnHost and @plat/api:createDerivationPool to its extends."
+ },
+ {
+  "item": "M1-det-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-07",
+   "M1-label-02"
+  ],
+  "why": "It names towns by the golden family and reads the face files with the metrics reader. Both stand before wave 6; the wave stays 6. Then add @plat/testkit:seedsOf and @plat/labels:readFontMetrics to its extends."
+ },
+ {
+  "item": "M1-time-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-time-02",
+   "M1-time-03"
+  ],
+  "why": "The nightly's in-Chrome re-measure, the re-timing and the first-map runs are the functions of these two harnesses (wave 5, or 6 after the row of plan-changes/doc.json). The wave stays 7. Then add @plat/bench:modelLaws, confirmOutliers and firstMapRun to its extends."
+ }
+]

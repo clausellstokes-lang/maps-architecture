@@ -1,0 +1,265 @@
+{
+ "findings": [
+  {
+   "id": "coverage-01",
+   "severity": "blocker",
+   "where": "work/plots.json M1-label-05, M1-ren-09; work/render.json M1-app-09, M1-app-10, M1-exp-01, M1-exp-02",
+   "problem": "The map furniture is computed and never drawn (clauses 25 and 176, gate letter O6). M1-label-05 gives pure functions and says the marks are drawn 'by M1-ren-09 and the app'. M1-ren-09's furnitureEmitter draws the marks 'it is given' and without them writes the title row only. No item calls placeFurniture, no item gives the emitter its FurnitureMarks, no app item names a scale bar, compass, grid, legend or title, and both exporters draw 'the list's own furniture marks', which are then only a title. The first town would show no scale bar, compass or legend on screen, in SVG or in PNG, while every bar of label-05 passes on its own fixtures.",
+   "evidence": "ARCHITECTURE.md l.16317 (section 9.5) and l.15735 (screen-space furniture on the main thread, placement asked of the tile worker); a search of the 234 items: placeFurniture, FurniturePlan, furnitureEmitter and FurnitureMarks occur only in label-05 and ren-09; M1-app-09 and M1-app-10 have no dependency path to M1-label-05",
+   "required": "Name the two callers. (1) M1-app-09: add label-05 to dependsOn and to builds: draw title, compass, scale bar, grid and legend as a screen overlay from placeFurniture, with the coverage read through the worker's class 1 query; test: all placed on one TOWN and one CITY, 0 overlaps. (2) Exports: the item that makes the exporters' env (see coverage-06) calls placeFurniture at the export stop and hands the marks to furnitureEmitter; test: an SVG and a PNG of one CITY hold scale bar, compass, title and legend.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-02",
+   "severity": "blocker",
+   "where": "work/exit.json M1-tier-01; 40 items outside bench/ with 48 nightly exit bars (among them M1-pool-02, M1-reg-03, M1-site-06, M1-sit-07, M1-prop-01, M1-prop-02, M1-ren-12, M1-rig-01, M1-rig-10, M1-hard-01, M1-hard-03)",
+   "problem": "No nightly job runs the nightly sizes of the package tests. M1-tier-01's nightly list is closed at 15 named jobs, all bench harnesses plus the edge sweeps; its own test pins the number. The 40 items own only test folders under packages/, and the tier runner's vitest job runs in the PR tier with the tier sizes cleared. Each item invents its own switch or none: M1-prop-01 reads PLAT_PROP_TIER, six render tests are named *.nightly.test.ts (which the PR project's include pattern picks up on every change), the rest say only 'nightly'. barScheduleGaps does not see it, because a row that names an existing test file passes. So EX-24, EX-25, T-V12-4, T-V12-5, T-V12-7, T-V12-43, T-ER-08, T-V11-10, T-V11-38 (b) and the 10 000-case property bars would never run at their size, and M1-exit-01 has no evidence for them.",
+   "evidence": "plat/bench/src/tier-jobs/index.ts:107-116 (vitest per project, sizes cleared, PR list) and :284-389 (the nightly list: only the edge suite is a vitest job, through PLAT_EDGE_SEEDS); plat/vitest.config.ts:17 (include test/**/*.test.ts); M1-tier-01 builds and its test 'lists' (10, 15 and 6 entries); M1-prop-01 interfaces (sizes.ts)",
+   "required": "One rule and one job. M1.md section 7: a test with a nightly size reads PLAT_TIER=nightly through one helper in @plat/testkit (name its owner, M1-rig-07 or M1-scaf-01). M1-tier-01: add the nightly job 'package suites at nightly size' (one unit per vitest project, the browser tests and the two-host comparisons T-V11-10 and T-V12-7 as units of their own), correct the counts in the test, and let barScheduleGaps fail a nightly bar whose row names a test file without that switch. Replace PLAT_PROP_TIER and the .nightly file names by it.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-03",
+   "severity": "blocker",
+   "where": "work/rig.json M1-time-08 (wave 8, dependsOn time-06 only)",
+   "problem": "M1-time-08 cannot finish where it stands. Its step (2) stops when any job of the PR or nightly tier is pending or not built, and its bar is '0 jobs pending or not built in either run'. The lists it runs hold jobs of items it does not wait for: the nightly timing contents (M1-time-01, wave 8), the golden check against a store that exists only after M1-gold-03 (wave 9), the harbour, detour, fusion, rerun and bent-cut harnesses, the option matrix, B-DOSSIER-lite, the control sweeps. It would also time a tier that lacks them.",
+   "evidence": "M1-tier-01 builds (the PR and nightly lists); M1-time-08 builds step (2) and its third exit bar; ancestors of M1-time-08 computed from the index: time-01, gold-03, port-06, doc-06, zoom-05, city-03, city-04, edge-01, edge-02, harb-01, fit-03, ctl-02, app-10 are all absent",
+   "required": "dependsOn of M1-time-08: add gold-03, time-01, doc-06, zoom-05, city-03, city-04, edge-01, edge-02, harb-01, fit-03, city-05, draws-01, ctl-02 (wave 10; M1-exit-01 stays in 11). State that a job waiting on an outside crossing (B-DOSSIER-lite, the bent-cut row) is timed on its made-up input and named, and does not stop the item.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-04",
+   "severity": "blocker",
+   "where": "work/exit.json M1-town-03 and M1-town-02 (both wave 6)",
+   "problem": "M1-town-03 says the helpers of the CITY assembly 'are written there and imported here as test files; none is copied', and there is M1-town-02, which stands in the same wave and is no dependency of it. Built by two sessions at once, town-03 has no chain, frozen-record or strict-view helper to import and may not write one.",
+   "evidence": "M1-town-03 builds, third sentence; index: town-03.dependsOn has no town-02 and town-02 is not among its ancestors",
+   "required": "Either move the shared helpers into an item both depend on (M1-inv-01 or M1-town-01's testkit folder, with their names in its interfaces), or let town-03 depend on town-02 and shift the later waves. The first keeps the waves.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-05",
+   "severity": "fix",
+   "where": "work/layout.json, plots.json, base.json, content.json: 20 exit bars timed \"after M1-city-01\"; work/exit.json M1-city-01, M1-city-02; M1.md section 7",
+   "problem": "136 exit bars are put off to a later item, and no rule says who runs them then. The 20 handed to M1-city-01 are not in its text: its row holds seed, root, invariant counts, ladders, cuts, tiers, population, buildings and time, and M1-city-02 adds five rows. With no id they are not in the bar schedule either, so M1-exit-01 will not ask for them. Lost this way: castle area and compactness in band on at least 99 % of seeds (section 13.5's own bar), 0 plots under 2.5 m or 12 degrees, the pre-cut rung on at most 2 % of blocks, 0 E_KEPT on the 600 lite towns (M1-prop-02 runs 60), 0 faces under their class floors, SeamContract on 100 % of B-CITY-lite districts ('the PR tier runs it', says M1-seam-01).",
+   "evidence": "ARCHITECTURE.md l.20802 (MFCG anchors row: castle in band on at least 99 % of seeds); exit bars of M1-sit-04, wall-03, plot-02, plot-04, lay-01, net-07, seam-01; M1-city-01 interface BcityRow; M1.md section 7 has no rule for it",
+   "required": "M1.md section 7, rule 10: a bar timed 'after <item>' is run by that item's seat, which lists it, and enters M1_BAR_SCHEDULE under an id. M1-city-01: BcityRow gains a readings map filled by functions the stage items export (castle, class floors, pre-cut share, E_KEPT, seam contracts, wing union, spacing); M1-city-02 judges each with its number. Write the 20 bars into the text of city-02.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-06",
+   "severity": "fix",
+   "where": "work/doc.json M1-cli-01, M1-host-03, M1-port-05; work/render.json M1-app-10, M1-exp-01",
+   "problem": "Labels in an export are wired in the app only. M1-exp-01 writes no label group unless env.place and env.text are given; the function that fills them, exportersFor, is M1-app-10's in @plat/app, above @plat/api. M1-host-03 hands a town to 'the registered exporter' and depends on neither exp-03 nor label-06, and M1-cli-01 names no exporter set. So `plat export --format svg` gives a town without names, and M1-port-05's T85-1 (200 hostile names through every exporter) tests SVG and PNG files that never hold a name.",
+   "evidence": "M1-exp-01 builds: 'with neither the file has no label group and its metadata says labels: none'; M1-app-10 interfaces src/exports.ts; ApiHost.exporters in M1-host-03; ancestors of host-03 and port-05 hold none of exp-03, label-06, fonts-01; ARCHITECTURE.md l.14676 (labels are composed over the picture, exports included)",
+   "required": "Move exportersFor(env) into @plat/api (a file of M1-host-03 or a small item after exp-03, label-05 and label-06) and let app-10, cli-01 and the harnesses take it from there. Add exp-03 and label-06 to the dependsOn of that item and of M1-port-05, and to T85-1: 'each hostile name stands in the SVG as escaped text'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-07",
+   "severity": "fix",
+   "where": "work/layout.json M1-sit-03 (T46-1), M1-dist-01 (T47-1); work/exit.json M1-tier-01 (clause 97)",
+   "problem": "T46-1 and T47-1 are nightly bars on walled B-CITY seeds. M1-sit-03 and M1-dist-01 run them on 40 and 200 made fixtures and say the B-CITY run is nightly; M1-tier-01 carries clause 97 and never names either bar or a job for them; M1-city-01's rows hold neither gate counts against the reduced N, smoothing passes, nor district areas by seed kind.",
+   "evidence": "ARCHITECTURE.md l.19475-19477 (the bars) and l.21104 (schedule: nightly, walled B-CITY seeds, M1); 'T46-1' occurs in sit-03, sit-07 and wall-04 only, 'T47-1' in dist-01 only",
+   "required": "Give both a harness: two readings in M1-city-01's row (gates built, reduced N and the rule that ran, passes; median district area by seed kind over the town median) judged in the nightly run, or a named job of M1-tier-01. Name T46-1 and T47-1 with 100 % and 90 % in the text of the item that judges them.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-08",
+   "severity": "fix",
+   "where": "work/layout.json M1-net-02 (clause 106, EX-35)",
+   "problem": "Nobody runs the scripted pass that sets market.siting's portRef. M1-net-02 stands in wave 3, before S2 exists, and leaves the run to 'a callback it is given'; no other item mentions portRef, the callback or the pass, and M1-gold-03's list of written refits leaves it out. The cell keeps its placeholder 0.12 and EX-35 has no runner.",
+   "evidence": "ARCHITECTURE.md l.6400-6406 ('a scripted pass sets it at M1 and re-runs whenever a shipped roster row changes') and l.19088; a search for portRef over all items finds M1-net-02 alone",
+   "required": "Name the run: M1-fit-01 (wave 8, closed table) or M1-harb-01, which already reads the full family of harbour towns, runs S0 to S2 on every B-CITY harbour seed, writes the cell through a fix round on market.json and runs portRefDifference (0). Add 'portRef' to the refits M1-gold-03 checks and EX-35 to the nightly list.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-09",
+   "severity": "fix",
+   "where": "work/exit.json M1-gold-03 (dependsOn and the gate list)",
+   "problem": "Bars whose miss is mended by moving the output are judged with no order against the first golden. M1-par-01 (EX-12, EX-19: 'a failing row names its stage owner'), M1-prop-01, M1-prop-02, M1-edge-01, M1-edge-02, M1-city-03, M1-city-04 and M1-draws-01 all stand in waves 4 to 7 and none is before M1-gold-03. A parity row that fails after the act costs a declared shift, a cascade and a new set of 144 towns, while M1-city-06 is called the one item that may move the output after the golden.",
+   "evidence": "index ancestors of M1-gold-03 (the eight are absent); M1-par-01 builds; M1-city-06 builds, last sentence; M1.md section 7 rule 7",
+   "required": "Add prop-01, prop-02, edge-01, edge-02, city-03 and draws-01 to gold-03's dependsOn (no wave changes). For par-01 and city-04, which wait for a crossing or an M0 round, add a gate line instead: the rows that can run today (EX-12, the band-rule rows of EX-19) are green or have a declared fallback before the act.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-10",
+   "severity": "fix",
+   "where": "work/exit.json M1-hard-03 (CM-17)",
+   "problem": "The closing attack on CM-17 needs what M1-city-05 makes. Hard-03 must show that a street moved between S5c and S8 'is seen by the pinned labour figures'; those pins are M1-city-05's, which stands in the same wave 8 and is no dependency. The bar '9 of 9 CM pieces closed' cannot be met. M1-city-05's own hardening pass has no slot before the golden either.",
+   "evidence": "M1-hard-03 builds and test CM-17; M1-city-05 test 'CM-17 both sides'; index: city-05 is not an ancestor of hard-03",
+   "required": "Take CM-17 out of M1-hard-03 (8 of 8) and give the closing attack to an independent seat on M1-city-05 under M1.md section 7 rule 2, with its PASS in gold-03's gate list; or let hard-03 depend on city-05 and move the golden to wave 10.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-11",
+   "severity": "fix",
+   "where": "work/exit.json M1-hard-02 (CM-11), M1-hard-04 (CM-24)",
+   "problem": "Two closing passes attack pieces that need not be there. M1-hard-02 names an SVG and a PNG 'by the same export identity' and depends on neither exp-01 nor exp-02. M1-hard-04 mutates 'a metric, a panel record' and does not depend on M1-rig-01 or M1-rig-09, which carry CM-24. M1-rig-09 is moreover not before the golden at all, though rule 2 makes the first golden wait for the hardening PASS of every CM item.",
+   "evidence": "index ancestors of hard-02 and hard-04; M1.md section 7 rule 2; M1-hard-04 builds, CM-24",
+   "required": "hard-02.dependsOn: add exp-01, exp-02. hard-04.dependsOn: add rig-01, rig-09, tab-04. All stand in waves 3 or 4, so no wave moves and rig-09 comes before the golden.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-12",
+   "severity": "fix",
+   "where": "work/doc.json M1-host-07 (EX-32) and work/content.json M1-cnt-10",
+   "problem": "The first value of lastResort.budgetPer10k is written into the base settings table, and M1-host-07 is not before the golden. M1-fit-03 states the rule the plan follows for such a cell: a refit moves the table hash 'which is why it is done before the golden'. M1-cnt-10 ships the cell as 0 'until M1-host-07 writes the first measured value'.",
+   "evidence": "M1-host-07 builds, last paragraph; M1-cnt-10 builds; M1-fit-03 builds; index: host-07 (wave 7) is not an ancestor of gold-03",
+   "required": "Add host-07 to gold-03's dependsOn (no wave changes) and the budget cell to the refits the gate checks; say in host-07 that the write is one fix round on M1-cnt-10.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "coverage-13",
+   "severity": "fix",
+   "where": "work/exit.json M1-draws-01 (T65-7)",
+   "problem": "The T65-7 harness draws the geology shares by the wrong class and leaves out three clauses. The bar sets each RELIEF class by the toggle and compares soluble and volcanic with the geology row at that class; the item draws '1 000 seeds per climate class and rung'. Missing: a digest whose site.terrain is given takes the class DR1 maps it to; every run under the parity presets reads ordinary; each resolution is in autoResolved. No other item holds the first two.",
+   "evidence": "ARCHITECTURE.md l.19512-19518; M1-draws-01 builds, group (2); 'ordinary' as a geology value occurs in site-04 alone, DR1 in port-04 alone",
+   "required": "Rewrite group (2): geology auto, relief set to plain, rolling, hilly and mountainous in turn, 1 000 seeds per relief class; relief auto, 1 000 seeds per rung. Add: 100 seeds under MFCG and FTG all ordinary; a digest with each site.terrain word gives DR1's class (or hand this clause to M1-port-05 by name); 100 % recorded in autoResolved.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-14",
+   "severity": "fix",
+   "where": "work/rig.json M1-time-03, M1-rig-01, M1-rig-06; work/exit.json M1-par-01 (clause 26, gate letter O3 (g))",
+   "problem": "Two rows of section 13.5 have no item. 'MFCG-worst configurations': p95 per delivered town at most 1.0 s at METROPOLIS with river, coast, walls and castle, ladder costs included; clause 26 lists it and its three items never mention it. 'Generation time': the model at most 2.5 x MFCG at TOWN and CITY, first map at least 10 x sooner than FTG. Volume 12's time.model, time.firstMap and time.worst are in no metric list.",
+   "evidence": "ARCHITECTURE.md l.20809, l.20810 and l.22005 (O3 (g)); V12-calibration.md l.1192; the words 'delivered town', 'time.worst' and '2.5 x' occur in no item",
+   "required": "M1-time-02: add the reading time.worst (METROPOLIS, coast+river, walls, castle, 20 seeds, wall time with the ladders; 1.0 s; reported at M1 and gating with METROPOLIS at M2b, as a choices row) and the two ratios against the crossed rows; a row each in timing-bars.json and in M1-time-07. If it is all put off to M2b, say so in the defers of M1-fail-01 and strike it from clause 26.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-15",
+   "severity": "fix",
+   "where": "work/doc.json M1-host-06 (EX-31), M1-host-07; work/render.json M1-app-10 (clause 154)",
+   "problem": "The last resort is not shown working where the design wants it. Section 5.5 (7) forces each trigger on B-CITY-lite; M1-host-06 does it on 3 fixture towns and leaves B-CITY-lite 'after M1-town-03', which no later item takes up. And M1-app-10 (wave 6) calls createPublicApi 'when those exports exist', from M1-host-07 (wave 7): no test after host-07 checks that the built app really has the net on. The agreed note on host-07 still gives the call to M1-app-01, against app-02, app-08 and app-10.",
+   "evidence": "ARCHITECTURE.md l.10488-10496 and l.10471 (ON on the public path only); M1-host-06 third exit bar; M1-app-10 builds; agreed notes of host-07, app-02 and app-08",
+   "required": "M1-host-07 (it depends on town-03): add the bar 'each of the 5 triggers forced once on B-CITY-lite towns: 1 record, the fallback town of s_1, 5 of 5' and the test 'the built app started from main.ts runs with lastResort true and the CLI and harnesses with false'. Correct its agreed note: the start file is M1-app-10's src/main.ts.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-16",
+   "severity": "fix",
+   "where": "work/content.json M1-cnt-11; work/render.json M1-app-01, M1-app-03, M1-app-06, M1-app-09 (the keymap)",
+   "problem": "Three of the 17 key bindings act on switches nobody builds: L labels, B buildings, D grid. M1-app-06 refuses a row 'with no menu or button twin' and binds the commands to parts; no app item makes a labels, buildings or grid switch (M1-app-11 makes 'plot lines' and M1-app-09 zoom and Fit). A command whose part is not mounted shows as not available, so the bindings are dead, and M1-app-06's bar of 100 % holds on stand-ins only.",
+   "evidence": "ARCHITECTURE.md l.20675 (every binding of the default keymap fires its action); M1-app-06 builds; M1-cnt-11 builds; 'grid' occurs in app-06 alone among the app items",
+   "required": "M1-app-09: add the three view switches to the view bar, each a setView patch of a named view key, with zoom-05's toggle rows as readers; M1-app-10: the test 'each of the 17 bindings changes the page it names'. Or strike L, B and D from keymap.json until M2b.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-17",
+   "severity": "fix",
+   "where": "work/exit.json M1-edge-01 (EP-02, EP-03, EP-07, EP-09, EP-13, EP-18, EP-22, EP-25, EP-26)",
+   "problem": "The schedule runs every EP row on the rung and preset sweep nightly. M1-edge-01 sweeps 'every EP fixture of M0 and of this item' and for the nine rows other items hold it only names the test file (EP-18 is not named at all). Of these ten, M1-plot-05 alone (EP-08) states a nightly sweep, so the other nine run at PR size and no more.",
+   "evidence": "ARCHITECTURE.md l.21165 (B-EDGE: PR on its fixtures; the rung and preset sweep nightly); exit bars of blu-01, dist-03, plot-06, name-02, sit-05, sit-06, pack-01, tab-01: 'pr' only",
+   "required": "M1-edge-01: edgeSweep takes the held rows' fixtures too (each holding item exports its fixture under one name) over 3 rungs and 3 presets at 1 000 seeds, with the exit bar '0 per 1 000 off over every M1 EP row'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-18",
+   "severity": "fix",
+   "where": "work/rig.json M1-rig-10 (T111-5) and work/exit.json M1-gold-03",
+   "problem": "The off-state set of the pin item111.water is never recorded. M1-rig-10 compares with 'the stored off-state set' and fails when it is absent after the switch-on; the set is due with the suites' first goldens; rig-10 stands in wave 3 and owns goldens/noop/, and M1-gold-03 does not mention it. T111-5's bar 'after M1-gold-03' has no runner and would fail on a missing file.",
+   "evidence": "V12-calibration.md section 3.7.8 (3) (l.1754: recorded when the pin registers for an item that lands with its suites' first goldens; two PR seeds per change, suites nightly); M1-gold-03 builds",
+   "required": "M1-gold-03: after the take, run runOffForm(item111.water) with record on and store goldens/noop/item111.water/o0.1/; own the folder by a takesOver from rig-10. M1-tier-01: the pin on the two PR golden seeds and nightly on its suites.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-19",
+   "severity": "fix",
+   "where": "work/layout.json M1-dist-04 (clause 10)",
+   "problem": "Dropped claims are kept for a reader that does not exist. M1-dist-04 leaves PendingClaim for 'S8's substitution rung', which takes the largest pending claim for a block it cannot cut. M0's S8 reads no claim, no M1 item owns a file of S8, and no defers line or crossing asks the M0 round for it. The list would be written and never read, and the item says otherwise.",
+   "evidence": "ARCHITECTURE.md l.7435 (F-CUT rung (d)); plat/packages/layout/src/infill: 0 files name a claim; M1-C-0015; 'PendingClaim' occurs in dist-04 alone",
+   "required": "Either ask the M0 round on S8 for the reader (a crossing in dist-04's waitsFor or a row in needs-from-M-1.md), or state in dist-04's defers that substitution by a pending claim comes with M2b and that at M1 a dropped claim is only reported.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "coverage-20",
+   "severity": "fix",
+   "where": "work/content.json M1-site-06 (clause 28, gate letter O1 (c) and (f))",
+   "problem": "The ten configurations are not the design's ten, and the site classifier bar has no home. O1 (c) lists coast, estuary, confluence, river island, lake shore, delta, moat, island city, hill town, cliff or ravine; the item replaces moat by oasis and reports '10 of 10'. O1 (f), site classifier at least 90 %, stands among clause 28's tests and in no item.",
+   "evidence": "ARCHITECTURE.md l.22007; M1-site-06 test 'ten sites'; the words 'site classifier' occur in no item and nowhere in plat/packages/*/src",
+   "required": "site-06: call the oasis an eleventh site and hand the moat configuration to M1-sit-05 or M1-prop-01 by name (100 seeds complete). For O1 (f) add a small reader (the committed records name the configuration asked on at least 90 % of the seeds), or a choices row that puts it off with a milestone.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-21",
+   "severity": "fix",
+   "where": "work/plots.json M1-plot-03, M1-plot-04 (clause 30, gate letter O5 (g))",
+   "problem": "O5 (g), the streetwall gap of at most 1 m, stands in clause 30 and in no item. M1-rig-02 measures gaps longer than 2 m per 100 m and M1-rig-01 a streetwall share; neither is the bar, and no plot or site-plan item states it. Rows with a front jitter and separate plots may leave slivers between party walls unseen.",
+   "evidence": "ARCHITECTURE.md l.22009 (O5 (g)); 'streetwall' occurs in rig-01 and rig-02 only",
+   "required": "M1-plot-07: add the test O5 (g): between neighbouring row plots of one run the gap of the two footprints along the frontage is at most 1 m, on 5 000 rows; same bar in M1-plot-10 on whole towns.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-22",
+   "severity": "note",
+   "where": "work/rig.json M1-time-04 (R12-31, T119-2)",
+   "problem": "The export wait is timed as 'one of PNG' with no size, and .plat is left out. The bar asks every offered format at every preset size up to A2 at 300 dpi. A small PNG would pass.",
+   "evidence": "ARCHITECTURE.md l.18798; M1-time-04 builds",
+   "required": "Write the kinds out: svg at city and district band, png at A2 300 dpi, plat; at the top of TOWN and CITY, 5 seeds each.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-23",
+   "severity": "note",
+   "where": "work/rig.json M1-time-04 (R12-32)",
+   "problem": "R12-32 (first progress within 1 000 ms, no empty frame) is measured 'with R12-31's waits', that is at M1; the item records the time 'reported only' and defers T119-3 to M3b as the schedule does. Two readings, no choices row, and R12-32 is absent from bars.json.",
+   "evidence": "ARCHITECTURE.md l.18799 against the schedule row T119-3 (M3b)",
+   "required": "One choices row: R12-32 is reported at M1 and gates with T119-3 at M3b.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-24",
+   "severity": "note",
+   "where": "work/exit.json M1-city-02 (EX-03, requested-features)",
+   "problem": "The text reports METROPOLIS for population and requested features and defers the gate to M2b, while the exit bars read 'over 2 400 towns' and 'per rung'. A seat may fail the item on METROPOLIS or pass it silently.",
+   "evidence": "M1-city-02 builds, last lines, against its first and third exit bar; ARCHITECTURE.md l.22064 (M2b measures and tunes METROPOLIS)",
+   "required": "Exit bars: 'at TOWN and CITY, 1 600 towns; METROPOLIS printed'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-25",
+   "severity": "note",
+   "where": "work/rig.json M1-zoom-04, M1-zoom-02; work/exit.json M1-thr-01, M1-dfive-01",
+   "problem": "The strip at 6, 7 and 8 px is made three times: zoom-04 writes a sheet for the owner, thr-01 writes three pictures for the sitting, dfive-01 draws its own. zoom-02 says thr-01 makes it.",
+   "evidence": "builds of the four items",
+   "required": "Keep it in M1-thr-01; zoom-04 drops it and dfive-01 reads the files.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-26",
+   "severity": "note",
+   "where": "work/doc.json M1-port-06 (T20-7, T73-4 to T73-6)",
+   "problem": "T20-7, T73-4, T73-5 and T73-6 stand in a test line and in no exit bar of their own (T73-3 to T73-7 share one line without an id); T20-7 has none at all. M1-exit-01 takes its criteria by bar id.",
+   "evidence": "M1-port-06 exitBars",
+   "required": "One exit bar with its id for each of the five, and one for T20-7 (0 derived facts against a dossier fact).",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-27",
+   "severity": "note",
+   "where": "work/base.json M1-kern-01 (V01-M1-02)",
+   "problem": "The share asks that fabric.select, hood.dispatch, hood.template and S8.seed stay reserved; the item never names them. All four are in the registries today, and the test that version 1's rows stay first holds them.",
+   "evidence": "plat/packages/kernel/src/registry/concerns.json and stages.json; M1-kern-01 test T-V14-32",
+   "required": "Add the four names to the test's text.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-28",
+   "severity": "note",
+   "where": "work/base.json M1-scaf-01 (CM-24)",
+   "problem": "The one CM item before the golden with neither a contract test by that name nor an attack list. Its piece is the package chain, which M1-scaf-02's lint attacks.",
+   "evidence": "M1-scaf-01 tests",
+   "required": "Say in the item that its hardening is M1-scaf-02's planted imports, or add the list.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "coverage-29",
+   "severity": "note",
+   "where": "work/rig.json M1-gold-02 (PREDECIDED_FALLBACKS)",
+   "problem": "The list of six leaves out pre-decided changes that also move output: 5 attempts for a feature ladder (section 13.7), the feature guard from 250 to 200 m, the control smoothstep, the plotShare refit, the family scaled once, the slope class of the bands. All are meant to run before the golden, but their bars run nightly after it.",
+   "evidence": "ARCHITECTURE.md l.21045-21055; M1-gold-02 builds; GAP-21",
+   "required": "Add the six rows, or a line that any later one needs a hand-written shift record.",
+   "status": "CONFIRMED"
+  }
+ ]
+}

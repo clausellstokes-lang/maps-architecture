@@ -1,0 +1,325 @@
+{
+ "clauses": [
+  {
+   "new": "K5-01",
+   "clause": "Document.namespace is minted at creation (8 base-32 characters of the first 40 bits of H128(docId)), kept on clone and save-as, read from docId on an older document, and the address grammar reads and writes the whole form with the leading segment while a document's own addresses stay bare",
+   "sources": [
+    "ARCHITECTURE.md §6.3 l.10954",
+    "ARCHITECTURE.md §2.9 l.3866",
+    "V13 §2.5 l.1286-1300",
+    "plat/docs/build/M0-world-sites-gate.md row M1"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row M1: addresses of two documents never collide"
+   ],
+   "group": "api-pass: identity"
+  },
+  {
+   "new": "K5-02",
+   "clause": "Terrain declares carveDeltaCm, surfaces and groundwater with the forms WaterSurface and GroundwaterField, read as absent until M-W0h, and the river carve keeps what it cut so the pre-carve heightfield is recoverable",
+   "sources": [
+    "ARCHITECTURE.md §2.3 l.973-975",
+    "V13 §2.2 l.744-773",
+    "plat/docs/build/M0-world-sites-gate.md row M2"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row M2: pre-carve height recovered at every carved cell"
+   ],
+   "group": "api-pass: water state"
+  },
+  {
+   "new": "K5-03",
+   "clause": "The terrain datum, the wind and the water table are each read through one function (datumOf, windOf, waterTableAt with the nearest-body rule as its body until M-W0h) and S1's terrain and water parameters are one input record with one entry",
+   "sources": [
+    "ARCHITECTURE.md §2.3 l.966, l.972",
+    "ARCHITECTURE.md §2.6 l.1920",
+    "plat/docs/build/M0-world-sites-gate.md rows M3, M4, M5"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate rows M3, M4, M5: one reader each"
+   ],
+   "group": "api-pass: water state"
+  },
+  {
+   "new": "K5-04",
+   "clause": "The kernel's registries take the world's and the sites' names by append only: the layer value site, the edge role passage, the stage ids W0-W9 with their lettered halves, WORLD_PLACE, WORLD_CASCADE, G1-G8, E1-E4 and R1-R4, with every golden digest unmoved",
+   "sources": [
+    "ARCHITECTURE.md §2.1 l.558-563",
+    "ARCHITECTURE.md §2.2 l.913",
+    "ARCHITECTURE.md §6.1 l.10553",
+    "docs/volumes/INDEX.md §1",
+    "plat/docs/build/M0-world-sites-gate.md rows K1, K5, K6"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-32: appended, never inserted; goldens byte-identical"
+   ],
+   "group": "api-pass: registries"
+  },
+  {
+   "new": "K5-05",
+   "clause": "The document and recipe schemas reserve the world's and the parts' slots before the first saved file: worldRef and charter optional and absent, the product union with world and site, and the four part counters (underground, sky, ground, site) at 1",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3864-3869, l.3898-3899",
+    "docs/volumes/INDEX.md §1",
+    "plat/docs/build/M0-world-sites-gate.md rows M5, M6",
+    "V13 §2.2 l.774 (FrameCharter)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row M6: no arena digest moves when a placement is set"
+   ],
+   "group": "api-pass: document"
+  },
+  {
+   "new": "K5-06",
+   "clause": "The staged records SiteAnchor and WorldSite have schemas and registry rows and stay empty, AccessPoint.under admits the SiteReach form, and verticalEnds(id) is declared over the base's vertical links with an elevation at both ends",
+   "sources": [
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md II.7.4 l.23202",
+    "V14 §10 BCR-V14-1, -2, -6",
+    "plat/docs/build/M0-world-sites-gate.md rows M7, M10"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-16: verticalEnds returns both ends (its base clause)"
+   ],
+   "group": "api-pass: records"
+  },
+  {
+   "new": "K5-07",
+   "clause": "Every drawable kind's registry row carries its vertical declaration (base and top, a surface, or flat with a reason) from V14's table, a CI test fails on a kind without one, and the display list reserves baseCm and topCm at 0",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3782",
+    "ARCHITECTURE.md §8.1 l.13650",
+    "V14 §5.4 l.2685-2730",
+    "plat/docs/build/M0-world-sites-gate.md row M9"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-16: 0 drawable kinds without a row"
+   ],
+   "group": "api-pass: records"
+  },
+  {
+   "new": "K5-08",
+   "clause": "The reason record has its slot in the records digest, outside the model digest, and the kernel's commit record carries the stage, the batch and the references the stage read, so a reason can name them later",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3550",
+    "V13 §2.2 l.844",
+    "plat/docs/build/M0-world-sites-gate.md rows K12, M8"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K12: stage, batch and reads on every commit record"
+   ],
+   "group": "api-pass: records"
+  },
+  {
+   "new": "K5-09",
+   "clause": "The edit schema carries EditBase.verb (absent reads alwaysSo) and the author value world, and the view state carries the per-viewer key projection, flat by default and outside every digest, log and export",
+   "sources": [
+    "ARCHITECTURE.md §7.1 l.11433-11434",
+    "ARCHITECTURE.md §2.9 l.4204",
+    "plat/docs/build/M0-world-sites-gate.md row M11"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-21: item141.flat byte-identical"
+   ],
+   "group": "api-pass: edits and view"
+  },
+  {
+   "new": "K5-10",
+   "clause": "The .plat manifest names every version its blocks depend on: the engine, the block format, the role, stage and concern registries and the stage rank table, and the decoder's version rule reads them",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md rows K7, K10",
+    "V13 §2.7 l.1375"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K10: every persisted dependency named"
+   ],
+   "group": "api-pass: document"
+  },
+  {
+   "new": "K5-11",
+   "clause": "An arena block decodes under a caller-named PlatKey with an entity-id map, and prints and digests equal to the same content built under the new key",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K14",
+    "V14 §3.9 (e)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K14: print and digests equal on a two-part arena"
+   ],
+   "group": "api-pass: document"
+  },
+  {
+   "new": "K5-12",
+   "clause": "M1's building and wall records carry the fields the volumes asked of the base: BaseWing.role and key with Building.nextWingKey written by the base outline builder, and Building.massing, Enceinte.pathway and Enceinte.underuseSince declared and absent",
+   "sources": [
+    "V02 §10 l.4062-4063",
+    "V02 §2.5 l.588, l.605",
+    "ARCHITECTURE.md §2.6 l.1364-1374",
+    "ARCHITECTURE.md §2.7 l.2281-2282",
+    "plat/packages/model/src/schema/staged.ts"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "volume fields on M1 records"
+  },
+  {
+   "new": "K5-13",
+   "clause": "The M1 template families' footprint and plot budgets and the role table's footprintShare are measured at M1's gate against §13.5's footprint rows and the granularity table's plot areas fitted to them, one family scaled once by the ratio of medians on a miss, a second miss not-achieved",
+   "sources": [
+    "V11 §8 l.5207",
+    "V11 §3.6.1 l.2053",
+    "ARCHITECTURE.md §13.5 l.20794"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "bldg.area: FTG medians 96 / 99 / 91 m2, p95 163 / 161 / 164 m2 (target)",
+    "bldg.quadSide: 10.24 / 10.33 / 9.95 m (target)",
+    "plot.area: ours only, no reference row in baselines.json"
+   ],
+   "group": "content calibration"
+  },
+  {
+   "new": "K5-14",
+   "clause": "Volume 12's harness budgets are measured for the first time at M1, each with its pre-decided change, and each metric's costMs is written from that measurement",
+   "sources": [
+    "V12 §6 l.3105-3109, l.3135-3137",
+    "V12 §3.4 l.1140"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "measureInputOf <= 15 ms CITY, <= 45 ms METROPOLIS",
+    "geo metrics <= 300 ms CITY, <= 900 ms METROPOLIS",
+    "render metrics <= 1.5 s CITY, <= 4 s METROPOLIS",
+    "B-REF nightly <= 20 CPU-min",
+    "crossing check <= 30 s on 5 000 rows",
+    "register check and --trial <= 10 s each",
+    "panel assembly <= 10 min"
+   ],
+   "group": "rig budgets"
+  },
+  {
+   "new": "K5-15",
+   "clause": "The research side supplies W2's half that reads captures: the sitting page build_sitting.py with its storage fallback, check_t3.py and check_t6.py run on the released CLI, and superseding baseline rows where the product's measure replaces an M-1 row",
+   "sources": [
+    "V12 §8.2 l.3245",
+    "V12 §3.2.3 l.1056-1062",
+    "V12 §7 l.3155, l.3158, l.3170, l.3171"
+   ],
+   "mark": "research-side",
+   "why": "V12 §3.2.3 calls T-V12-3 and T-V12-6 research-side checks and T-V12-19 a research-side harness; an implementer seat neither writes nor reads them, only their verdict and output hash reach the exit record",
+   "m0": [],
+   "crossing": [
+    "the sitting page's output (answers.json, key.json after the reveal)",
+    "the check_t3 and check_t6 verdict strings with their output hashes"
+   ],
+   "tests": [
+    "T-V12-3: each metric within its tolerance, recoverability within 0.01",
+    "T-V12-6: V12 §7's stated figures",
+    "T-V12-18",
+    "T-V12-19: 0 serious or critical axe-core violations"
+   ],
+   "group": "research-side rig"
+  },
+  {
+   "new": "K5-16",
+   "clause": "The shell ships toolkit.json's rows for the tools that exist, and its size caps and load times are measured on the first build and re-signed at M1",
+   "sources": [
+    "V09 §6 l.4301-4310",
+    "V11 §8 l.5251-5252"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "shell chunk <= 180 KB gzipped, lazy chunk <= 60 KB",
+    "generation worker <= 700 KB, tile worker <= 350 KB, stamp tiles <= 1.5 MB",
+    "chrome interactive <= 300 ms warm, <= 1.5 s cold; first TOWN map <= 3 s cold"
+   ],
+   "group": "app shell"
+  },
+  {
+   "new": "K5-17",
+   "clause": "Gate rows M12 and M13 get their evidence at M1: a hinterland access face can begin at a point on a reservation's boundary, and S4 admits a way between two given points whose end at the frame ring keeps its external bearing; the smallest addition is made where one cannot",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md rows M12, M13",
+    "ARCHITECTURE.md §4.9 l.8695",
+    "plat/docs/build/M0-work.json (M0-c-03 defers two-point roads to M3a)"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate rows M12, M13"
+   ],
+   "group": "api-pass: evidence"
+  },
+  {
+   "new": "K5-18",
+   "clause": "M1 keeps its own known-issue rows under the fail-safe rule: a throw, a silently wrong result or nondeterminism is fixed when found, and a shortfall that already fails safely is recorded with its repro for M4's hardening pass",
+   "sources": [
+    "ARCHITECTURE.md §16 M4 l.22069"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "process"
+  }
+ ],
+ "notes": [
+  "No October clause is this reader's to mark; every entry is new and every one was read in place (CONFIRMED) unless its share says PLAUSIBLE.",
+  "K5-01 to K5-11 and K5-17 are the pieces of 'M1's API pass'. No line of docs/ARCHITECTURE.md §16's M1 row and no October clause names that pass; it is stated only at the fields (§2.1, §2.3, §2.7, §2.8, §2.9, §6.1, §6.3, §7.1, §8.1, II.7.4), in INDEX §1 and in the gate file. They touch the address form, the document schema and the registries, so they come before the first golden and the first saved file. The hand-down rows H-044 to H-050 and H-058 name the same duties.",
+  "M-ENC starts right after M1. From M1 it reads B-CITY-lite, the register check, the view state, the pipeline and the transient arena or its slot; everything else of V14 §8's SE0-SE2 it builds itself.",
+  "V02's tokens M0 to M14 are massing steps, V13's and V14's 'item 140 M1' to M13 are gate rows; only V13 l.4432 and V14 l.2993, 3105, 3197 name the milestone there.",
+  "V08, which October's seat did not read, holds two M1 lines (104 and 1001); both are clause 45's.",
+  "V03, V05 and V10 name M1 nowhere.",
+  "plat's kernel registries hold the three V01 concerns and S8.seed already, and none of the world's or the site's stage ids; roles.json holds no passage; Layer has three values (read in plat/packages/kernel/src).",
+  "baselines.json holds bldg.area and bldg.quadSide for FTG and MFCG; it holds no plot.area row, which V12 §3.4 l.1178 lists with no reference, so K5-13 needs no crossing.",
+  "DESIGN QUESTION: which milestone builds the transient arena? §16's M1 row (l.22064) names its open, read-back and release as M1 work; §3.4 (l.4969) and V14 §8 (l.3006) say M-ENC's SE0 builds the form; plat's stubs say M6-P.",
+  "DESIGN QUESTION: M-ENC's SE2 adds a crop scope to the VTT export, whose base writer §16 puts at M3b (l.22068), yet M-ENC starts right after M1: does SE2 build the base writer or wait for M3b?",
+  "DESIGN QUESTION: does M1 write the carve delta or only declare it? §2.3 (l.975) reads carveDeltaCm as absent until M-W0h and V13 §8.3 (l.4015-4020) puts the delta map in M-W0h's steps, while the gate carried 'the pre-carve heightfield recoverable' (row M2) to M1.",
+  "DESIGN QUESTION: are the world's and the site's concern ids appended at M1's API pass? INDEX §1 lists gate row K6 as reserved there; §6.1 (l.10634) says a volume's rows take the next ids when their stage lands, V01's alone reserved at M1.",
+  "DESIGN QUESTION: BCR-V13-8 lists the stage ids W8a and W8b; §6.1 (l.10553) names lettered halves only for W6 and W7. Ids are append-only, so the list should be settled before the append.",
+  "DESIGN QUESTION: §8.1 reserves baseCm and topCm on LabelTable only (l.13650), while V14 §10 BCR-V14-5 asks for them on the display-list item, for every drawable kind; MarkTable has baseCm as an optional named column and no topCm.",
+  "DESIGN QUESTION: §2.9's worldRef, charter and the counters, and §4.12's products and txForm 'records', name no milestone; INDEX §1 implies M1's API pass for the gate rows only (M5, M6, K1).",
+  "DESIGN QUESTION: V09 §6 (l.4310) says its size caps and load times are calibrated at M1 by V09 §8, but V09 §8's AP1 row and its T-V9 exits name no such measurement."
+ ]
+}

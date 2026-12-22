@@ -1,0 +1,249 @@
+{
+ "M1-tab-03": {
+  "creates": [
+   "@plat/tables:CellRule",
+   "@plat/tables:isProse",
+   "@plat/tables:extensionProblem"
+  ],
+  "commands": []
+ },
+ "M1-tab-01": {
+  "creates": [
+   "@plat/tables:expandSource",
+   "@plat/tables:ExpandedRows",
+   "@plat/tables:compileTable",
+   "@plat/tables:compileTables",
+   "@plat/tables:resolveReferences",
+   "@plat/tables:CompileIssue",
+   "@plat/tables:CompiledSet",
+   "@plat/tables:TableBuild"
+  ],
+  "commands": [
+   "corepack pnpm plat tables compile"
+  ]
+ },
+ "M1-tab-02": {
+  "creates": [
+   "@plat/tables:REGISTRY",
+   "@plat/tables:registryRow",
+   "@plat/tables:readersOf",
+   "@plat/tables:townTables",
+   "@plat/tables:readSlice",
+   "@plat/tables:recordReads",
+   "@plat/tables:tableManifest",
+   "@plat/tables:evidenceRows"
+  ],
+  "commands": [
+   "corepack pnpm plat tables compile"
+  ]
+ },
+ "M1-tab-04": {
+  "creates": [
+   "@plat/tables:resolvePresetCell",
+   "@plat/tables:resolvePresetTable",
+   "@plat/tables:presetView",
+   "@plat/tables:PARITY_PRESETS",
+   "@plat/tables:stepBlend",
+   "@plat/tables:StreetForm",
+   "@plat/tables:CrossingRow",
+   "@plat/tables:crossingMatrixRow",
+   "@plat/tables:junctionBandRow"
+  ],
+  "commands": []
+ },
+ "M1-cnt-01": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-03": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-04": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-05": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-06": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-07": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-08": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-09": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-10": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-11": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-12": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-cnt-13": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-ink-01": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-ink-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-site-01": {
+  "creates": [
+   "@plat/site:closedOutline",
+   "@plat/site:OutlineSpec",
+   "@plat/site:OutlineResult",
+   "@plat/site:OutlineTemplateId",
+   "@plat/site:coastPlan",
+   "@plat/site:CoastPlan",
+   "@plat/site:islandPlans",
+   "@plat/site:IslandPlan",
+   "@plat/site:coupleCoast",
+   "@plat/site:CoastCoupling"
+  ],
+  "commands": []
+ },
+ "M1-site-02": {
+  "creates": [
+   "@plat/site:lakePlans",
+   "@plat/site:LakePlan",
+   "@plat/site:sinkToLake",
+   "@plat/site:riverIslands",
+   "@plat/site:RiverIslandPlan",
+   "@plat/site:deltaPlan",
+   "@plat/site:DeltaPlan",
+   "@plat/site:CarveCut"
+  ],
+  "commands": []
+ },
+ "M1-site-03": {
+  "creates": [
+   "@plat/site:shoreClasses",
+   "@plat/site:ShoreClassRun",
+   "@plat/site:bankKinds",
+   "@plat/site:BankKindRun",
+   "@plat/site:bankClassesOf",
+   "@plat/site:BankRuns",
+   "@plat/site:shoreSetbackCm",
+   "@plat/site:harbourCandidates",
+   "@plat/site:HarbourInput",
+   "@plat/site:HarbourSite"
+  ],
+  "commands": []
+ },
+ "M1-site-04": {
+  "creates": [
+   "@plat/site:SpurPrimitive",
+   "@plat/site:RavinePrimitive",
+   "@plat/site:HollowPrimitive",
+   "@plat/site:reliefPrimitives",
+   "@plat/site:resolveGeology",
+   "@plat/site:resolveMining",
+   "@plat/site:MiningInput",
+   "@plat/site:gateShare"
+  ],
+  "commands": []
+ },
+ "M1-site-05": {
+  "creates": [
+   "@plat/site:oasisPlan",
+   "@plat/site:OasisPlan",
+   "@plat/site:contourSet",
+   "@plat/site:ContourSet",
+   "@plat/site:ContourChain",
+   "@plat/site:ContourOptions"
+  ],
+  "commands": []
+ },
+ "M1-site-06": {
+  "creates": [
+   "@plat/site:s1",
+   "@plat/site:SiteInput",
+   "@plat/site:S1Built",
+   "@plat/site:preCarveHeightAt",
+   "@plat/site:LandWedge",
+   "@plat/site:landWedges"
+  ],
+  "commands": []
+ },
+ "M1-blu-01": {
+  "creates": [
+   "@plat/layout:LadderRouter",
+   "@plat/layout:routeRequest",
+   "@plat/layout:RoutedRequest",
+   "@plat/layout:FEATURE_DRAW_ORDER",
+   "@plat/layout:autoFeatures",
+   "@plat/layout:FeatureDraws",
+   "@plat/layout:sewerChance",
+   "@plat/layout:expandBlueprint",
+   "@plat/layout:ExpandedBlueprint"
+  ],
+  "commands": []
+ },
+ "M1-cul-01": {
+  "creates": [
+   "@plat/content:resolveCulture",
+   "@plat/content:cultureBands",
+   "@plat/content:CultureBands",
+   "@plat/content:cultureCells",
+   "@plat/content:CultureCells"
+  ],
+  "commands": []
+ },
+ "M1-ros-01": {
+  "creates": [
+   "@plat/content:runRoster",
+   "@plat/content:RosterRunInput",
+   "@plat/content:RosterRun",
+   "@plat/content:RosterMember",
+   "@plat/content:classTargets",
+   "@plat/content:manifestAt"
+  ],
+  "commands": []
+ },
+ "M1-ros-02": {
+  "creates": [
+   "@plat/content:propagateNeeds",
+   "@plat/content:PropagationReport",
+   "@plat/content:plotQuotas",
+   "@plat/content:stageLandM2",
+   "@plat/content:demandOf",
+   "@plat/content:runProgramme"
+  ],
+  "commands": []
+ },
+ "M1-ros-03": {
+  "creates": [
+   "@plat/content:householdsInBuilding",
+   "@plat/content:HouseholdFillInput",
+   "@plat/content:HouseholdFill",
+   "@plat/content:householdCapacity",
+   "@plat/content:builtPopulation",
+   "@plat/content:PopulationReading"
+  ],
+  "commands": []
+ }
+}

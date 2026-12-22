@@ -1,0 +1,45 @@
+{
+ "answers": {
+  "CL-01": "closed: (a) dev-exceptions.json and closure.mjs are M1-scaf-01's; (b) the two fixtures, rules.test.mjs and index.test.mjs are its own and pass to M1-scaf-02, which depends on it; (c) the alias stays in types/staged.ts until M1-con-02, its owner, re-exports the real record; (d) API.md and api-surface.test.ts are its own, with the three folders. The rest of the trial's red tests are owned or in restates. The trial left out axe-core and the libraries; its exception row was judged by reading.",
+  "CL-02": "closed: (a) one excuse file per item, the test and API.md pass to M1-kern-07; (b) M1-scaf-04 part (2) opens the site equality, the score-form case (refusal only while no file names the row, claim cast) and the floor (the table's sites less the built ones), and its test 'built rows' proves the file with both rows named and ScoreRaster a real type.",
+  "CL-03": "closed: both tests stand in restates of M1-scaf-03 and part (5) names seven libraries and the patches as they then stand; the dev-exception test is gone with the file. notices.test.mjs is owned. No other test found pins the five.",
+  "buildability-07": "closed: as CL-03.",
+  "buildability-08": "closed: as CL-01.",
+  "buildability-11": "closed: with CL-02 (b). The one unlisted red test found since is CF-05, of M1-pool-02.",
+  "buildability-19": "closed: the scaffold leaves types/staged.ts alone, so records/network.ts compiles after wave 0; M1-con-02 owns the file, restates types.test.ts, and re-exports one binding, so the barrel holds one name.",
+  "cleanroom-21": "closed: scope.md carries the superseded line and M1.md points at neither October file. No current file gives a closed document as a source: docs/IMPROVEMENTS.md stands only in scope.md, scope.json and the check record. CLEAN-ROOM-rows.md names a docs/validation folder as provenance, and tells no seat to open it.",
+  "CF-01": "closed as written: M1-pool-02 takes over tx/tx.ts and test/tx/forms.test.ts from M1-kern-02, on which it depends, and changes the refusal, its pin and the row together; M1-kern-02 part (5) builds TxEnv.scope with E_SCOPE, a test over the 17 op kinds and a bar, inside its own folder. The facade's refusal of the same key has one more pin: CF-05.",
+  "CF-02": "closed: names still excused go to after-appendix-b/M0.json, owned by M1-scaf-01 and taken over by M1-kern-07.",
+  "CF-03": "closed: a missing folder reads as no file.",
+  "CF-04": "closed: the validator reports a copy that differs. M1-scaf-03 has no restates copy at all, which it skips; show_item.py prints the index row."
+ },
+ "newBlockers": [
+  {
+   "id": "CF-05",
+   "where": "M1-pool-02 (wave 2)",
+   "origin": "older than the edits; missed in the first pass of this check",
+   "problem": "The transient key takes the milestone M-ENC. The facade refuses the same key in facade/kernel.ts:118, a file of this item, with notBuilt('M6-P'), and plat/packages/testkit/test/edge/coverage.test.ts:148 pins that text word for word. The test is under M1-edge-01's folder (wave 7), stands in no restates of M1-pool-02, and --restated refuses an owned path. Leaving the facade at M6-P keeps the test green but gives one key two milestones, against the item's own text.",
+   "required": "Add plat/packages/testkit/test/edge/coverage.test.ts to the restates of M1-pool-02, and name facade/kernel.ts's refusal and this pin beside tx/tx.ts in part (5)."
+  }
+ ],
+ "notes": [
+  {
+   "id": "CF-06",
+   "severity": "note",
+   "where": "M1-kern-07",
+   "text": "The builds say seven excuse files are deleted; with M0.json there may be eight. The takesOver row covers it."
+  },
+  {
+   "id": "CF-07",
+   "severity": "note",
+   "where": "M1-kern-02 (5), M1-pool-02 (1)",
+   "text": "TxEnv.scope calls a role record 'row', UnitScope.allows calls it 'role'; one word is better."
+  }
+ ],
+ "verdict": "FIX",
+ "sessionAnswer": {
+  "CF-05": "folded word for word: coverage.test.ts is in M1-pool-02's restates and its part (5) names facade/kernel.ts and that pin. A search of plat/ for the old milestone name found no further test: the others lie in files M1-pool-02 owns, takes over or restates, or tag the constructive set, which does not move. Not re-read by the checker.",
+  "CF-06": "fixed",
+  "CF-07": "fixed: the hook says role"
+ }
+}

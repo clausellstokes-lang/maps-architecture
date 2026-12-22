@@ -1,0 +1,1173 @@
+{
+ "clauses": [
+  {
+   "n": 1,
+   "clause": "M1 ends on executed evidence and writes `plat/goldens/milestones/M1.json`, a `MilestoneRecord` (output versions created, shifts, cascades, the parity report, every D-5 panel with its status, known defects opened and closed, every exit criterion with its evidence); an undeclared shift fails the exit.",
+   "sources": [
+    "ARCHITECTURE.md §16 preamble l.22053",
+    "ARCHITECTURE.md §13.3 l.20586",
+    "ARCHITECTURE.md §13.3 l.20625"
+   ],
+   "mark": "buildable-now",
+   "why": "§13.3 now declares MilestoneRecord whole, so the clause no longer waits for M0-x-01's record shape.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "M1 exit: every exitCriteria entry has a result and evidence; 0 undeclared shifts"
+   ],
+   "group": "milestone records"
+  },
+  {
+   "n": 2,
+   "sources": [
+    "ARCHITECTURE.md §16 preamble l.22053",
+    "ARCHITECTURE.md §13.8 l.21105",
+    "ARCHITECTURE.md §13.8 l.21106",
+    "ARCHITECTURE.md §13.8 l.21107"
+   ],
+   "mark": "buildable-now",
+   "why": "The tier runner (M0-f-02a, M0-f-02b) has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the M1 rows of the bar schedule"
+   ],
+   "group": "bar schedule"
+  },
+  {
+   "n": 3,
+   "sources": [
+    "ARCHITECTURE.md §16 preamble l.22053",
+    "V12 §3.11 l.2038",
+    "V11 §8 l.5166",
+    "V01 §8.1 l.3422"
+   ],
+   "mark": "buildable-now",
+   "why": "M0's census of calibratable cells (`calibratableCensus`, @plat/tables) has landed; the register itself is volume 12's W2, M1 work.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-20: `plat calibrate register --check` green (PR tier from M1)"
+   ],
+   "group": "calibration register"
+  },
+  {
+   "n": 14,
+   "clause": "The `.plat` writer and reader for generated towns: a JSON manifest (docId, schemaVersion, outputVersion, nextSeq, the part counters, base recipe, log, packs, host content, dossier when present, style, chunk lists) over content-addressed binary chunks with §3.9's geometry layout (loop routes included), entity columns per partition, the archive, the lifecycle history and the field rasters, gzip compression; the app and the API always write `model`, only the CLI's `--recipe-only` leaves it out.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.3857",
+    "ARCHITECTURE.md §2.9 l.4131",
+    "ARCHITECTURE.md §2.9 l.4156",
+    "ARCHITECTURE.md §2.9 l.4162",
+    "ARCHITECTURE.md §3.9 l.5547"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 (encodeArena, decodeArena, compactSlots) has landed. Two pieces it leaves are inside this clause: a route that is a loop off one vertex is refused today (`notBuilt('M1')`, io/encode.ts), and `Snapshot.recordsDigest` stays out until M2a (clause 17).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "round trip (clause 76)",
+    "document size (clause 75)"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "n": 15,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.4006",
+    "ARCHITECTURE.md §2.9 l.4009",
+    "ARCHITECTURE.md §2.9 l.4016",
+    "ARCHITECTURE.md §2.9 l.4111",
+    "ARCHITECTURE.md §3.9 l.5569"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 and M0-d-04 have landed: `decodeArena` answers `corruptCache`, `ModelDigest` and `levelDigests` recompute the root.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§2.9 step 3: a root, chunk hash or lattice reference that differs is a corrupt cache and loads by replay",
+    "load recomputation <= 150 ms at CITY (§6.2)"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "n": 16,
+   "clause": "§2.9 step 2's frozen view of a document of another output version: view and export only, chunks checked by content hash alone, never against the recorded root, labelled with its version beside the CLI command; it draws the prosperity, density and greenery fields from the snapshot's 32 m Uint8 copies, which M1's writer therefore stores (its `frozenImport` rebase arrives with M3a's rebases).",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.3986",
+    "ARCHITECTURE.md §2.9 l.4117"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "clause 77"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "n": 17,
+   "clause": "Boundary: the records digest joins the snapshot at M2a, not M1; M1's writer stores no `recordsDigest`, its schema version says so, and an M1-format document of the running version is regenerated from its recipe when the digest arrives.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.4111",
+    "ARCHITECTURE.md §6.2 l.10861"
+   ],
+   "mark": "buildable-now",
+   "why": "Still the design's words. `RecordsDigest` already exists in @plat/model from M0, so only the snapshot field is held back.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": ".plat document"
+  },
+  {
+   "n": 18,
+   "clause": "Permalinks: `?o=&s=&z=` for a default recipe, `&r=` (base64url of the deflated CBOR recipe delta) otherwise, the refusal sentence and the `.plat` offer when a link cannot rebuild the town or passes 2 000 characters; every link and document made before output version 1 carries the preview flag (`&pv=1`, `preview: true`) and its `o=`, and the app shows the preview notice.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.3 l.20625",
+    "ARCHITECTURE.md §6.4 l.11223",
+    "ARCHITECTURE.md §6.4 l.11234",
+    "ARCHITECTURE.md §6.4 l.11247",
+    "ARCHITECTURE.md §6.4 l.11258"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§6.4 CI: link -> recipe -> link identity; digest from a link = the session digest (one-line link, a link at the 2 000-character limit)",
+    "§6.4 refusal cases that exist at M1: a non-shipped pack, a host-provider output"
+   ],
+   "group": "permalinks"
+  },
+  {
+   "n": 19,
+   "clause": "The report panel: the recipe line, each requested feature with its delivery tier, the auto-resolved values, the unserved and unplaced lists and the report codes in plain words; the report is a derived cache, saved outside the canonical form and every digest.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §5.4 l.10303",
+    "ARCHITECTURE.md §5.4 l.10335",
+    "ARCHITECTURE.md §5.4 l.10354"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-x-02 has landed: `GenerationReport` stands in its M0 form in @plat/layout (`pipeline/report.ts`).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§15.2 O16-core (a): report 100 %, every requested feature's delivery tier shown"
+   ],
+   "group": "generation report"
+  },
+  {
+   "n": 21,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.3 l.20549",
+    "ARCHITECTURE.md §13.3 l.20574",
+    "ARCHITECTURE.md §13.3 l.20595",
+    "ARCHITECTURE.md §13.3 l.20607",
+    "ARCHITECTURE.md §13.3 l.20625",
+    "ARCHITECTURE.md §6.4 l.11217"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-x-02, M0-d-02 and M0-d-04 have landed; §13.3 declares the three record types whole, so M0-x-01 is no longer waited for. Today's stamp is the constant `'plat@M0'` (layout `pipeline/runner.ts`), not §6.4's `o<k>`.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "golden suite: 12 seeds x 3 rungs x 4 water settings; an undeclared move fails CI",
+    "§13.3: placement digests at each of 27 zoom stops"
+   ],
+   "group": "goldens"
+  },
+  {
+   "n": 24,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O2 l.22003",
+    "ARCHITECTURE.md §6.1 l.10527",
+    "ARCHITECTURE.md §6.3 l.10950",
+    "ARCHITECTURE.md §6.5 l.11331"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-d-06, M0-d-08 and M0-d-09 have landed. O2 (c) and (d) are measured at M3a and M2a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O2 (a): identical model digest on two machines and three browsers, 100 %",
+    "O2 (e): only declared stages move"
+   ],
+   "group": "gate letters"
+  },
+  {
+   "n": 25,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O6 l.22004",
+    "ARCHITECTURE.md §2.1 l.544",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "The unit list is in @plat/tables (`UNITS`, `isUnit`); the field lint is what M0 staged here.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O6 (a): 100 % of length fields carry a unit (lint)",
+    "O6 (b): house footprint median 60-160 m2, p95 < 400 m2",
+    "O6 (c): scale bar within 0.5 %",
+    "O6 (d): core statistics on 100 % of generations"
+   ],
+   "group": "gate letters"
+  },
+  {
+   "n": 26,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O3 l.22005"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-k-04, M0-x-05 and M0-a-14 have landed. O3 (c) is B-EDIT, from M2a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O3 (a): 0 crash, hang or invalid output",
+    "O3 (b): hard violations 0 / 1 000 cities",
+    "O3 (f): ladder uses <= 2 % of transactions, p99 <= 3 attempts",
+    "O3 (g): p95 <= 1.0 s per delivered town"
+   ],
+   "group": "gate letters"
+  },
+  {
+   "n": 27,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O11 l.22006",
+    "ARCHITECTURE.md §2.8 l.3767",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-m-01 and M0-a-15 have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O11 (a): registry round trip 100 %",
+    "O11 (b): containment 100 %",
+    "O11 (c): export -> import -> export identical",
+    "O11 (e): 0 dangling references"
+   ],
+   "group": "gate letters"
+  },
+  {
+   "n": 35,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O16-core l.22017",
+    "ARCHITECTURE.md §5.4 l.10303",
+    "ARCHITECTURE.md §7.8 l.13557"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-x-02 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O16 (a): report 100 %",
+    "O16 (b): auto-resolved values reported 100 %",
+    "O16 (d): hidden couplings 0",
+    "O16 (f): every numeric control monotone and continuous",
+    "O16 (h): seed -> map identity 100 %"
+   ],
+   "group": "gate letters"
+  },
+  {
+   "n": 36,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §10.2 l.16473",
+    "ARCHITECTURE.md §10.4 l.17136",
+    "ARCHITECTURE.md §10.4 l.17183",
+    "V11 §8 C1 l.5167"
+   ],
+   "mark": "buildable-now",
+   "why": "The deny-list has crossed (`denylist.json`) and the scanner has landed (M0-k-06), so `corepack pnpm scan` can judge the rows as they are written; the scan's PR job and its reviewed allow entries are M0-k-07's, a milestone order and no wait for the authoring.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11-0: the shipped sources compile, 0 failures",
+    "T-V11-11: 0 unreviewed scan hits"
+   ],
+   "group": "content"
+  },
+  {
+   "n": 42,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.8 l.3618",
+    "ARCHITECTURE.md §2.8 l.3831",
+    "ARCHITECTURE.md §7.7 l.13046",
+    "ARCHITECTURE.md §7.7 l.13293"
+   ],
+   "mark": "buildable-now",
+   "why": "Rests on the entity registry (clause 124); the rows' index form is `DerivationRow` in `tables/dossier/derivation`.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T20-13: `factTier` reads each tier on exactly its paths",
+    "T20-10: every map-fact family covered by a row, every chance a §6.1 concern or none"
+   ],
+   "group": "fact tiers and derivation"
+  },
+  {
+   "n": 45,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §14 l.21365",
+    "ARCHITECTURE.md §14 l.21574",
+    "ARCHITECTURE.md §14 l.21579",
+    "ARCHITECTURE.md §14 l.21592",
+    "ARCHITECTURE.md §14 l.21632",
+    "ARCHITECTURE.md §7.7 l.13029",
+    "ARCHITECTURE.md §7.7 l.13048",
+    "ARCHITECTURE.md §7.7 l.13258",
+    "V08 §2.4 l.574",
+    "V08 §2.6 l.808"
+   ],
+   "mark": "buildable-now",
+   "why": "The adapter can be written now against volume 8's key sets and field table for the pinned line; only its runs on real dossiers wait for the fixtures (clauses 46, 98). `Institution.powers`, `Assignment.state`, `DossierBinding` and `CarriedFacts` are not in @plat/model today (`DossierRef` is, and `digestLeaf` refuses it).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the bars of clause 98"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "n": 46,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.2 l.19635",
+    "ARCHITECTURE.md §13.2 l.19643"
+   ],
+   "mark": "needs-crossing",
+   "why": "No dossier file is in plat/; the fixtures are an external input the build copies at M1. The manifest's type and the bench around it can be written before them.",
+   "m0": [],
+   "crossing": [
+    "plat/tests/fixtures/dossier/ (absent today): the nine at-rung births, the three refusal births with their after-ticks forms, the twelve culture towns, metropolis-1 and metropolis-3, cut from SettlementForge line fp/integration-2026-09-23 at commit 5d699cc68, with manifest.json"
+   ],
+   "tests": [
+    "B-DOSSIER-lite: nine births x 5 seeds, about 45 generations"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "n": 50,
+   "clause": "Volume 1's M1 schema: `Block.content` written `ordinary` and `Block.overrides`, `HoodPlace` with its registry row and no producer, V01 §2.3's `DistrictContext` and `WayNamingContext` in @plat/model, `Recipe.product` (`town`).",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.7 l.2371",
+    "ARCHITECTURE.md §6.1 l.10547",
+    "ARCHITECTURE.md §6.1 l.10694",
+    "V01 §8.1 l.3395"
+   ],
+   "mark": "buildable-now",
+   "why": "Part has landed at M0: `S8.seed`, `fabric.select`, `hood.dispatch` and `hood.template` hold their ids in the registries, and `Block` carries `content` and `overrides`. `DistrictContext` today is S8's own reading inside @plat/layout.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "volume 1 schema"
+  },
+  {
+   "n": 51,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §10.4 l.17136",
+    "V01 §8.1 l.3395",
+    "V01 §3.14 l.2141",
+    "V01 §2.3 l.555"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-20 over every calibratable `hood.constants` column"
+   ],
+   "group": "names"
+  },
+  {
+   "n": 54,
+   "clause": "V12's forms of the band rule (sign-indefinite metrics, metric floors), checks C8 to C10 in `plat baselines check`, and one full `CrossingRecord`: the baselines file already carries V12's form in its own `crossings`, while `crossings.json` holds M0's minimal form.",
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20756",
+    "ARCHITECTURE.md §17.1 l.22283",
+    "V12 §2.3 l.426",
+    "V12 §3.3 l.1088",
+    "plat/docs/build/M0.md §4b l.858"
+   ],
+   "mark": "buildable-now",
+   "why": "Five crossed rows need the sign-indefinite form now: `ng/medium/plot.moran/*` read below zero, so today's rule answers *not applicable*. C8 has no live subject before M-CAL's `frames.json`; it is built on a fixture.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "C8, C9, C10 run by `plat baselines check`; C10: 0 scan hits"
+   ],
+   "group": "parity rig"
+  },
+  {
+   "n": 56,
+   "sources": [
+    "V11 §8 C0 l.5166",
+    "V11 §8 C1 l.5167",
+    "V11 §8 l.5194",
+    "V11 §8 l.5206",
+    "ARCHITECTURE.md §4.7 l.7818",
+    "ARCHITECTURE.md §13.2 T16-4 l.19287"
+   ],
+   "mark": "buildable-now",
+   "why": "The compiler that the exit names is not in plat/ (new clause on the table compiler). The design gives T16-4's factor, 1.3, and no number for its band.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11-10: two compiles on two hosts byte-identical",
+    "T16-4: block-raster distance against the way-graph Dijkstra within the factor's band on B-CITY; `detourFactor` default 1.3, fallback a per-rung refit",
+    "T-V12-20"
+   ],
+   "group": "tables compiler"
+  },
+  {
+   "n": 57,
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3595",
+    "ARCHITECTURE.md §2.8 l.3744",
+    "ARCHITECTURE.md §6.3 l.10950"
+   ],
+   "mark": "buildable-now",
+   "why": "`NamingRecord` is declared in @plat/model and `RECORDS_SCHEMA_ORDER` hashes it; no writer exists.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§2.8: about 20-40 B raw per name, inside the 320 B per building"
+   ],
+   "group": "names"
+  },
+  {
+   "n": 74,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §6.3 l.11118",
+    "ARCHITECTURE.md §6.3 l.11120"
+   ],
+   "mark": "buildable-now",
+   "why": "`match`, `M0_ANCHORS`, `rebind` and `mint` have landed; the building row of the anchor table is M1's to add.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "B-EDIT-lite: >= 99.9 % of addresses kept under 1 cm perturbation; fallback radii 1 m with IoU >= 0.5",
+    "matching <= 2 us per point-anchored entity, <= 20 us per overlap-anchored, median"
+   ],
+   "group": "identity"
+  },
+  {
+   "n": 75,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §2.9 l.4140",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "CITY: <= 320 B per building",
+    "TOWN <= 0.6 MB, CITY <= 3 MB, METROPOLIS <= 8 MB, gzipped; fallback second-order delta coding"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "n": 76,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §2.9 l.4162",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "save -> load -> save byte-identical over the canonical form on B-CITY-lite"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "n": 77,
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §2.9 l.3986",
+    "ARCHITECTURE.md §6.5 l.11331"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "a document labelled with an earlier output version: 0 mismatch messages"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "n": 78,
+   "clause": "The control registry (output metric, range, consuming stage, locality and continuity class, reason rows, help anchor) over the controls M1's stages read, and its continuity sweep with the smoothstep fallback.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §7.8 l.13557",
+    "ARCHITECTURE.md §7.8 l.13566"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "21 steps x 50 seeds at TOWN and CITY, METROPOLIS nightly: reversal <= 2 standard errors; step <= max(3 standard errors, 3 x median change); <= 10 % of seeds jump > 5 x the median step"
+   ],
+   "group": "controls"
+  },
+  {
+   "n": 98,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21105",
+    "ARCHITECTURE.md §13.2 l.19604",
+    "ARCHITECTURE.md §13.2 l.19645",
+    "ARCHITECTURE.md §13.2 l.19660",
+    "ARCHITECTURE.md §13.2 l.19686"
+   ],
+   "mark": "needs-crossing",
+   "why": "Every bar here runs on the frozen fixtures; the arms that run on a blueprint or a made-up digest are a clause of their own (the standalone arm).",
+   "m0": [],
+   "crossing": [
+    "plat/tests/fixtures/dossier/ (absent today): the nine at-rung births, the three refusal births with their after-ticks forms, the twelve culture towns, metropolis-1 and metropolis-3, cut from SettlementForge line fp/integration-2026-09-23 at commit 5d699cc68, with manifest.json"
+   ],
+   "tests": [
+    "T73-1: 0 tier-6 omissions",
+    "T73-2: population +- 5 %",
+    "T73-3",
+    "T73-4",
+    "T73-5",
+    "T73-6",
+    "T73-7: mean band within one band",
+    "T73-8: one digest on five engines",
+    "T73-9: three refusals `E_RUNG_UNAVAILABLE`",
+    "T20-7",
+    "T20-11",
+    "T20-12",
+    "T20-13",
+    "T77-1 (slice clause)",
+    "T81-2 (creation clause): 150 000 refused",
+    "T85-1",
+    "T85-2: 0 occurrences of the host seed"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "n": 99,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21106",
+    "ARCHITECTURE.md §13.2 l.19677"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the readers are those of S2, S6 typing and dials, and S8's crime term; the hinterland, underground and catacomb readers join with their stages.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T88-1: on the golden suite the digest equals the one with each staged reader replaced by its base value"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "n": 100,
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21107",
+    "ARCHITECTURE.md §13.2 l.19608",
+    "ARCHITECTURE.md §13.2 l.19645"
+   ],
+   "mark": "needs-crossing",
+   "why": "The nightly run reads the totality files and the culture towns. T20-10's registry half needs none of them and stands in the standalone arm.",
+   "m0": [],
+   "crossing": [
+    "plat/tests/fixtures/dossier/ (absent today): the nine at-rung births, the three refusal births with their after-ticks forms, the twelve culture towns, metropolis-1 and metropolis-3, cut from SettlementForge line fp/integration-2026-09-23 at commit 5d699cc68, with manifest.json"
+   ],
+   "tests": [
+    "T73-10: 0 `unmapped_word` notes; `unmapped_kind` notes = the listed M1 class gap",
+    "T20-10"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "n": 119,
+   "clause": "The `plat` command, @plat/api's headless CLI, over `parity`, `baselines check` and `scan` and the commands M1 adds (`measure`, `calibrate register`, `tables compile`, `d5 seeds`, the golden commands, a recipe-only export).",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21372",
+    "plat/docs/build/M0.md §4b l.873"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-k-05 and M0-k-06 have landed; `parity`, `baselines:check` and `scan` run as root scripts over the bench dispatcher.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "the plat command"
+  },
+  {
+   "n": 120,
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20768",
+    "ARCHITECTURE.md §14 l.21389",
+    "ARCHITECTURE.md §13.3 l.20595",
+    "plat/docs/build/M0.md §4b l.875"
+   ],
+   "mark": "buildable-now",
+   "why": "M-1's statement has crossed: 19 rows of `baselines.json` are descriptive with `values.n` 0 and their reasons (18 time rows, `ng/medium/cut.sigma/class-holed`). M0-x-03's addendum, still open, is a cross-check on them, not their source.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "one entry per descriptive row with `values.n` 0: 19 in the crossed file"
+   ],
+   "group": "known defects"
+  },
+  {
+   "n": 124,
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3767",
+    "ARCHITECTURE.md §13.2 l.19074",
+    "plat/docs/build/M0-work.json M0-m-01 defers"
+   ],
+   "mark": "buildable-now",
+   "why": "@plat/model has 15 record kinds (`M0_KINDS`), their digest order and the staged-field list; no registry row exists.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.2: the path test fails a type missing from generation, digest, render, export, persistence, edit, undo or migration; label, help and explainer included"
+   ],
+   "group": "entity registry"
+  },
+  {
+   "n": 125,
+   "sources": [
+    "ARCHITECTURE.md §8.1 l.13719",
+    "plat/docs/build/M0-work.json M0-d-02 defers"
+   ],
+   "mark": "buildable-now",
+   "why": "`fmix32`, `H32` and `H128` have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "render hash"
+  },
+  {
+   "n": 127,
+   "sources": [
+    "ARCHITECTURE.md §10.1 l.16454",
+    "ARCHITECTURE.md §10.3 l.17098",
+    "ARCHITECTURE.md §16 M4b l.22070"
+   ],
+   "mark": "buildable-now",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "content schema"
+  },
+  {
+   "n": 131,
+   "sources": [
+    "ARCHITECTURE.md §6.5 l.11313",
+    "ARCHITECTURE.md §14 l.21409",
+    "V08 §2.4 l.574"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-k-06 and M0-d-07 have landed; the key list is the read rows of the adapter's field table, so the scan follows the adapter (clause 45).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 modules of plat/ outside the adapter folders name a key of an adapter's key list"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "n": 132,
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3588",
+    "ARCHITECTURE.md §2.8 l.3721",
+    "ARCHITECTURE.md §6.3 l.10987"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-d-05a and M0-d-05b have landed; `Tombstone` is declared and `mint` reads tombstones it is handed, but nothing stores them. The archive also holds the lifecycle event block's closed entries.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§6.3: 0 duplicate ids, 0 silent re-binds"
+   ],
+   "group": "archive"
+  },
+  {
+   "new": "K2-1",
+   "clause": "The address namespace segment: `Document.namespace`, eight base-32 characters of H128(docId), minted at creation and kept on clone and save-as; `parseAddress` and `addressOf` admit the leading segment; a document's own references stay bare, so no digest moves.",
+   "sources": [
+    "ARCHITECTURE.md §6.3 l.10954",
+    "ARCHITECTURE.md §2.9 l.3866",
+    "V13 §2.5 l.1286",
+    "plat/docs/build/M0-world-sites-gate.md row M1"
+   ],
+   "mark": "buildable-now",
+   "why": "`ADDRESS` in model/src/identity/address.ts admits only `under<n>/` and `sky<n>/` today.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "V13 Part E bar 7: two merged documents collide on 0 addresses"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-2",
+   "clause": "The document manifest names every version its blocks depend on: the engine, the arena block format, the role registry, the stage registry with the rank table, the concern registry; the loader has a stated answer for each one that is older or newer.",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K10",
+    "plat/docs/build/checks/M0-world-sites-gate.md rows K7, K10",
+    "ARCHITECTURE.md §2.9 l.4156",
+    "ARCHITECTURE.md §3.9 l.5524"
+   ],
+   "mark": "buildable-now",
+   "why": "A chunk header names its format and role-registry version only; the stage rank persisted per face rests on a table no block names.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K10"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-3",
+   "clause": "The kernel's commit record carries the stage, the batch scope and the references the batch read, so a reason record can be rebuilt for every kernel stage.",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K12",
+    "plat/docs/build/checks/M0-world-sites-gate.md row K12",
+    "V13 §1b l.370"
+   ],
+   "mark": "buildable-now",
+   "why": "`CommitRecord` has none of the three today.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K12"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-4",
+   "clause": "An arena block loads under a caller-named arena key with an entity-id map, printing and digesting equal to the same content built under that key.",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K14"
+   ],
+   "mark": "buildable-now",
+   "why": "`DecodeOptions` has only `index` and `digests`; its first reader is M-SITE-F.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K14: a two-part arena re-keyed, digests equal"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-5",
+   "clause": "The append-only registry reservations: the `Layer` value `site` with `site<n>/` addresses, the edge role `passage`, the world and site stage ids (W0 to W9 with W6a, W6b, W7a, W7b, WORLD_PLACE, WORLD_CASCADE, G1 to G8, E1 to E4, R1 to R4), and the `site` and `world.*` concern rows.",
+   "sources": [
+    "ARCHITECTURE.md §2.1 l.557",
+    "ARCHITECTURE.md §2.2 l.913",
+    "ARCHITECTURE.md §6.1 l.10547",
+    "ARCHITECTURE.md §6.1 l.10704",
+    "V14 §7 T-V14-32 l.2977"
+   ],
+   "mark": "buildable-now",
+   "why": "The registries hold 25 stages and 93 concerns, none of these among them; the layer list is closed at three in four kernel files.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-32: every golden byte-identical before and after the additions"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-6",
+   "clause": "The drawable registry rows declare their vertical extent (`ZDecl`: base and top, a surface, or flat with a reason), `verticalEnds(id)` is declared for the base's own kinds, and the display list reserves its `baseCm` and `topCm` columns at 0.",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3782",
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md §8.1 l.13650",
+    "V14 §7 T-V14-16 l.2961"
+   ],
+   "mark": "buildable-now",
+   "why": "The gate's gap list names walls, gates, bridges and plot bounds.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-16: 0 drawable kinds without a row"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-7",
+   "clause": "The world's and the site's fields declared empty in the base schema: `Recipe.world`, `hood` and `charter`, `Document.worldRef`, `nextSitePart` and `lensPlates`, `SiteAnchor`, `WorldSite`, the `SiteReach` form of an access point, Terrain's carve delta, `WaterSurface` and `GroundwaterField` with the readings `datumOf` and `waterTableAt`, `EditBase.verb`, and the `projection` view key.",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3857",
+    "ARCHITECTURE.md §2.9 l.3895",
+    "ARCHITECTURE.md §2.3 l.975",
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md §7.1 l.11434",
+    "ARCHITECTURE.md §2.9 l.4204",
+    "ARCHITECTURE.md II.7.4 l.23202",
+    "plat/docs/build/M0-world-sites-gate.md rows M2 to M7, M11"
+   ],
+   "mark": "buildable-now",
+   "why": "The site package's half (the carve keeping its delta, one datum reading, one water-table reading) belongs with the S1 clauses.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "every field absent or inert: 0 goldens moved"
+   ],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-8",
+   "clause": "The reason record reserved: one persisted record per generated fact (rule row, inputs, numbers, a message key), outside the model digest and inside the records digest, with no base writer before M-W0h.",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3550",
+    "V13 §2.2 l.844",
+    "plat/docs/build/M0-world-sites-gate.md row M8"
+   ],
+   "mark": "buildable-now",
+   "why": "The records tree has the place for it (`RECORDS_SCHEMA_ORDER`).",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "API pass"
+  },
+  {
+   "new": "K2-9",
+   "clause": "The accounted last resort on @plat/api's worker host: five triggers (crash, hang, exception, invariant, bug), only on a derivation without an event log; re-derive from the fallback seed for k = 1, 2, else the plain refusal; silent to the user; off in CI, tests, benches, goldens and D-5; named in the kernel-boundary lint.",
+   "sources": [
+    "ARCHITECTURE.md §5.5 l.10403",
+    "ARCHITECTURE.md §5.5 l.10416",
+    "ARCHITECTURE.md §5.5 l.10471",
+    "ARCHITECTURE.md §5.5 l.10488",
+    "ARCHITECTURE.md §5.5 l.10497",
+    "ARCHITECTURE.md §5.2 l.10190",
+    "ARCHITECTURE.md §16 M1 exit l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "Due before M1's first public preview; rests on the worker host and the public path, both M1 work.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§5.5 (7): each trigger forced once on B-CITY-lite gives exactly 1 record; s_1's town byte-identical across two runs and two hosts; a fault on every attempt ends after `maxAttempts` (2) in the refusal; with the flag off the raw fault"
+   ],
+   "group": "F-LAST"
+  },
+  {
+   "new": "K2-10",
+   "clause": "The API seam settled in M1's spec: `LastResortRecord`, the result envelope's `lastResort: { k, recordId }`, the fallback ordinal k in the canonical recipe and in links, and the consumer contract for a refused mandatory chain (KI-3).",
+   "sources": [
+    "ARCHITECTURE.md §5.5 l.10432",
+    "ARCHITECTURE.md §5.5 l.10497",
+    "ARCHITECTURE.md §6.4 l.11237",
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "plat/docs/build/checks/hardening-inventory.md l.93"
+   ],
+   "mark": "buildable-now",
+   "why": "A spec decision first; the first link and the first saved document freeze k's place in the recipe.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "a rung-7a town's link replays s_k directly and never the faulting derivation"
+   ],
+   "group": "F-LAST"
+  },
+  {
+   "new": "K2-11",
+   "clause": "The report-this-map action (trigger `user`, a note and the view state), the ingest that folds records into one defect row per signature, the standing consent preference, and the firing budget: `lastResort.maxAttempts` and `lastResort.budgetPer10k` as base settings cells, the budget's first value measured on M1's first towns (KI-4).",
+   "sources": [
+    "ARCHITECTURE.md §5.5 l.10466",
+    "ARCHITECTURE.md §5.5 l.10481",
+    "ARCHITECTURE.md §5.5 l.10488",
+    "ARCHITECTURE.md §16 M1 exit l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "The two features ship together (§5.5 (6)).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§5.5 (7): three records of one signature fold into one row with count 3; a `user` report reproduces its town"
+   ],
+   "group": "F-LAST"
+  },
+  {
+   "new": "K2-12",
+   "clause": "The report's lists with an M1 writer filled (`requestedVsBuilt`, `prefix`, `dossier`, `dossierNotes`, `autoResolved`, `unplaced`), the base's stage warning codes and report codes, and the schema test that a derivation with missing or empty inputs still gives a whole report.",
+   "sources": [
+    "ARCHITECTURE.md §5.4 l.10303",
+    "ARCHITECTURE.md §5.4 l.10335",
+    "ARCHITECTURE.md §5.4 l.10379",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "Every M0 derivation writes the first four lists empty (layout `pipeline/report.ts`).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.2 schema test: every list `[]`, never absent"
+   ],
+   "group": "generation report"
+  },
+  {
+   "new": "K2-13",
+   "clause": "The recipe schema and the override layer: the whole effective delta over pinned defaults (packs, preset, user-wide preferences and document overrides folded in at creation), a pin for every registered table, salts for the rerollable concerns only, row operations with orphans, and a `TableView` that resolves the chain.",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3895",
+    "ARCHITECTURE.md §2.9 l.3907",
+    "ARCHITECTURE.md §7.6 l.12774",
+    "ARCHITECTURE.md §7.6 l.12783",
+    "ARCHITECTURE.md §7.6 l.12807",
+    "V11 §3.2.2 l.1152"
+   ],
+   "mark": "buildable-now",
+   "why": "`tableView` resolves every row to the shipped table; no Recipe type exists in plat/.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O10 (h): the default path byte-identical to the shipped defaults"
+   ],
+   "group": "recipe and overrides"
+  },
+  {
+   "new": "K2-14",
+   "clause": "The table compiler and registry of volume 11's C0: source files with the provenance block, inheritance, reference cells, declared readers and slice kinds (row, weights, bracket, thresholds, match), the pinning hash without provenance, the manifest and `evidence.json`.",
+   "sources": [
+    "V11 §8 C0 l.5166",
+    "V11 §3.2.1 l.1077",
+    "ARCHITECTURE.md §7.6 l.12807",
+    "ARCHITECTURE.md §7.6 l.12903"
+   ],
+   "mark": "buildable-now",
+   "why": "The design slots C0 at M0 (b); M0 built a direct JSON loader of 13 tables instead (`loadTable`, C-0012, C-0153). The M1 exit of clause 56 needs the compiler.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11-0: 0 failures",
+    "T-V11-1: registry closure and readers",
+    "T-V11-3: 0 dangling",
+    "T-V11-9: 100 %",
+    "T-V11-10: identical",
+    "compile <= 8 s in CI"
+   ],
+   "group": "tables compiler"
+  },
+  {
+   "new": "K2-15",
+   "clause": "The one shipped setting pack, the original English-fantasy set, in `SettingPack` form, and the pack-set rule at load: every pack resolved by content hash, a missing one opening the document read-only with its name, pack and host content capped at 2 MB gzipped.",
+   "sources": [
+    "ARCHITECTURE.md §10.4 l.17161",
+    "ARCHITECTURE.md §10.4 l.17183",
+    "ARCHITECTURE.md §2.9 l.3956"
+   ],
+   "mark": "buildable-now",
+   "why": "Selecting a user corpus is an `adjust`, so it waits for the edit milestones.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 replays with other content than the recorded hash"
+   ],
+   "group": "setting pack"
+  },
+  {
+   "new": "K2-16",
+   "clause": "The document schemas and the load's read-only answers: `zod` schemas over the recipe, the document and the records with NaN refused; a newer schema version, a canonical form that fails its schema, or a missing pack opens for view and export with a message naming the field.",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3983",
+    "ARCHITECTURE.md §2.1 l.544",
+    "ARCHITECTURE.md §17.4 l.22430",
+    "plat/docs/build/M0.md §4b l.844"
+   ],
+   "mark": "buildable-now",
+   "why": "M0 staged `zod` here (C-0012, C-0044); it is not installed in plat/ today.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§2.9 step 1: never replayed"
+   ],
+   "group": ".plat document"
+  },
+  {
+   "new": "K2-17",
+   "clause": "The persisted derivation records of plots, blocks and buildings (context and parameter digests, field samples, band, slices, placement order), the lifecycle event block, and the rebuilt provenance columns with their slice and dependency pools.",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3579",
+    "ARCHITECTURE.md §2.8 l.3589",
+    "ARCHITECTURE.md §2.8 l.3729",
+    "ARCHITECTURE.md §2.8 l.3759"
+   ],
+   "mark": "buildable-now",
+   "why": "The types stand in @plat/model; no stage writes them.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "provenance <= 64 B per entity at CITY; fallback `deps` per derivation unit"
+   ],
+   "group": "derivation records"
+  },
+  {
+   "new": "K2-18",
+   "clause": "The creation prefix at generation: the log's first events, flagged `creation`, read ahead by S2 (its `assign` events) and by S10b claims-first, folded afterwards without placing anything twice, and never an undo target.",
+   "sources": [
+    "ARCHITECTURE.md §7.4 l.12398",
+    "ARCHITECTURE.md §14 l.21592",
+    "ARCHITECTURE.md §11.2 l.17461"
+   ],
+   "mark": "buildable-now",
+   "why": "The port's creation half hands its elements over in this form, so B-DOSSIER-lite rests on it although editing starts at M2a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T73-1",
+    "T20-12"
+   ],
+   "group": "creation prefix"
+  },
+  {
+   "new": "K2-19",
+   "clause": "The determinism tests §6.5 (9) can first run on whole towns: the derived-complete digest, time dilation over the golden suite, headless = UI, session-history independence, and the distinct-key test over a B-CITY city.",
+   "sources": [
+    "ARCHITECTURE.md §6.5 l.11331",
+    "ARCHITECTURE.md §6.5 l.11337",
+    "ARCHITECTURE.md §6.5 l.11377",
+    "ARCHITECTURE.md §6.1 l.10722",
+    "ARCHITECTURE.md §13.3 l.20641"
+   ],
+   "mark": "buildable-now",
+   "why": "The harnesses of M0-d-06, M0-d-08 and M0-d-09 and the key census (`KeyCensus`) have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "50 METROPOLIS seeds in three orders at pool sizes 0-3: identical digests",
+    "20 seeds, each after 50 other maps: identical digests",
+    "every stream key and lineage hash of a city distinct"
+   ],
+   "group": "determinism"
+  },
+  {
+   "new": "K2-20",
+   "clause": "The port's standalone arm, needing no fixture: the derivation rows and `factTier` on blueprints, the totality test over the registry, the optional-door schema test, the 150 000 refusal on a made-up digest, a partner's bearing on its own key, and hostile names through every exporter.",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19604",
+    "ARCHITECTURE.md §13.2 l.19608",
+    "ARCHITECTURE.md §13.2 l.19660",
+    "ARCHITECTURE.md §13.2 l.19677",
+    "ARCHITECTURE.md §13.2 l.19686",
+    "ARCHITECTURE.md §11.1 l.17308",
+    "ARCHITECTURE.md §7.7 l.13293"
+   ],
+   "mark": "buildable-now",
+   "why": "Lets the port and `factTier` be judged before the fixtures arrive. T81-2 as written edits the town-1 digest; the made-up digest is only the early run.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T20-7, T20-10, T20-12 and T20-13 on a blueprint",
+    "T20-11",
+    "T77-1 (slice clause)",
+    "T85-1: every output well-formed and inert"
+   ],
+   "group": "dossier port"
+  },
+  {
+   "new": "K2-21",
+   "clause": "@plat/api as M1 needs it: the generation worker host that owns the clock and the registrations, and the handle facade for generate, open, view, query, export, report, subscribe and close, with progress posted per stage.",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21372",
+    "ARCHITECTURE.md §11.2 l.17458",
+    "ARCHITECTURE.md §5.5 l.10403"
+   ],
+   "mark": "buildable-now",
+   "why": "The app, the pool, F-LAST and the CLI all stand on it. Which members of §11.2 are M1's is PLAUSIBLE: the design marks only the later ones.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O11 (f): headless digest = UI digest"
+   ],
+   "group": "API and packages"
+  },
+  {
+   "new": "K2-22",
+   "clause": "The packages M1 creates (@plat/content, plots, labels, render, export, port, api, app, docs) under §14's one-way dependency rule, with the allowlist lint walking the labels, renderer and exporter code that feeds a digest.",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21409",
+    "ARCHITECTURE.md §6.5 l.11291"
+   ],
+   "mark": "buildable-now",
+   "why": "Six packages exist (kernel, model, tables, site, layout, testkit). @plat/world and the rest come with their milestones.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "lint: 0 imports against the dependency direction; 0 model packages importing host code"
+   ],
+   "group": "API and packages"
+  },
+  {
+   "new": "K2-23",
+   "clause": "M1's third-party adoptions (`zod`, `cbor-x`, the fonts, axe-core as a dev tool): exact pins, vendored where they ship at run time and scanned, one adapter file each, notices in every bundle.",
+   "sources": [
+    "ARCHITECTURE.md §17.4 l.22399",
+    "ARCHITECTURE.md §17.4 l.22429",
+    "ARCHITECTURE.md §17.4 l.22430"
+   ],
+   "mark": "buildable-now",
+   "why": "plat/vendor holds none of these today; the licence and notices checks have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "PR tier: licence allowlist over the transitive production closure of library, embed, app and CLI"
+   ],
+   "group": "dependencies"
+  },
+  {
+   "new": "K2-24",
+   "clause": "The culture layer present but single-valued: the five culture row kinds in the schema with the `germanic` row and the western region as defaults, and the `culture` concern reserved, so that no later milestone moves the schema.",
+   "sources": [
+    "ARCHITECTURE.md §4.14 l.9986",
+    "ARCHITECTURE.md §4.14 l.9841",
+    "V11 §3.25b l.4770"
+   ],
+   "mark": "buildable-now",
+   "why": "The rows are content data no law reads. The dispersion and recognition floors have no number in the design.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11 culture 1: a culture swap with every cell held changes no digest",
+    "T-V11 culture 2: the compile bars"
+   ],
+   "group": "culture layer"
+  }
+ ],
+ "notes": [
+  "What exists today and is extended. KERNEL: io (`encodeArena`, `decodeArena`, `compactSlots`, `ARENA_BLOCK_FORMAT`) by the document clauses, K10 and K14; digest (`levelDigests`, `updateLevelDigests`) by the root check; registry and rng (`CONCERNS`, `STAGES`, `STAGE_VIEW`, `KeyCensus`, `seedKey`) by the reservations and the determinism tests; tx (`CommitRecord`, `TxEnv.rankOf`) by K12; hash (`fmix32`, `H32`, `H128`) by RH32 and the one-way seed; facade (`STUB_TABLE`, `ENGINE_VERSION`) by the manifest and the pool.",
+  "MODEL: records and schema (`M0_KINDS`, `SCHEMA_ORDER`, `STAGED`, `DIGEST_EXCLUDED`) by the entity registry, the unit lint and volume 1's schema; identity (`addressOf`, `parseAddress`, `mint`, `TOWN_ROOT`) by the namespace and the archive; match (`match`, `M0_ANCHORS`, `rebind`) by B-EDIT-lite; digest (`ModelDigest`, `RecordsDigest`, `canonicalText`) by the root check, the goldens and the reason record. No Document, Recipe, GenerationReport or registry type is in the model; the report type sits in @plat/layout.",
+  "TABLES: cell (`checkCell`, `UNITS`, `provenanceForm`, the `extension` and `presets` markers) and loader (`tableView`, `loadTable`, `calibratableCensus`, `rungProfile`) by the compiler, the override chain and the register; 13 tables plus workLimits.json are shipped, no roster, naming, era, culture or dossier table.",
+  "M-1 rows checked in baselines.json (491 rows): plot.moran (5 rows, all below zero), 19 descriptive rows with n = 0, and every metric id named above. No clause of this share waits for a row; the only external input still missing is the dossier fixture set (`find plat -ipath \"*dossier*\"` gives nothing outside node_modules).",
+  "None of these clauses waits for an unlanded M0 item. The item each October entry named has landed, or, for M0-x-01, the design now states the record whole. M0-k-07 (the deny-list PR job) and M0-x-03 (the addendum) are named in the reasons of clauses 36 and 120 as later cross-checks.",
+  "Nothing in this share is struck. Clause 17 is a boundary, kept because it fixes a field M1's writer must leave out.",
+  "Same obligation in another reader's file, for the merge to keep once: K2-1 = K5-01; K2-2 = K5-10; K2-3 and K2-8 = K5-08; K2-4 = K5-11; K2-5 = K5-04, K1-7; K2-6 = K5-07; K2-7 = K5-02, K5-03, K5-05, K5-06, K5-09, K1-6, K1-7; K2-9 = K1-1, K1-2; K2-11 = K1-3; K2-19 in part K4-9; K2-21 in part K3-10; K2-24 = K1-4, K1-5; the registry half of clause 78 = K1-12.",
+  "Overlap for the merge: clause 38 (another reader) holds the transient arena, which §16's M1 row places at M1 while `STUB_TABLE` stages it to M6-P; the gate rows M2, M3 and M4 have an S1 half; the label and shell parts of the F-LAST report action touch AP1.",
+  "Design conflict: §2.9 (l.4162) lists three part counters in the canonical form and leaves out `nextSitePart` and `namespace`, while the Document interface (l.3857 on) calls `nextSitePart` the canonical form's fourth counter.",
+  "Design conflict: §16 gives M1's document an empty log, but a dossier-bound town or a blueprint with assignments has a creation prefix in its log (§7.4 l.12398), and T85-2 reads such a document's snapshot and links.",
+  "Design gap: §5.5 and §6.4 put the fallback ordinal k in the canonical recipe; the Recipe interface (l.3895) has no such field, and s_k = H(seed, \"fallback\", k) names no hash.",
+  "Design gap: §4.14 (15) and V11 §3.25b draw on a `culture` concern of §6.1; §6.1's table and concerns.json have none.",
+  "Design gap: the M1 round trip is byte-identical over the canonical form, but nothing says whether the gzip bytes, or a link's deflate bytes, must agree between Node and the browsers. A link's text is compared in CI.",
+  "Read in place unless marked: every line cited here is CONFIRMED against the working copy of 2026-12-22. PLAUSIBLE: the M1 subset of the API facade; the reading that the world and site concern rows are reserved with the stage ids (§6.1 dates the stage ids to M1's API pass and each volume's concern rows to its own stage, T-V14-32 counts the `site` concern among the additions)."
+ ]
+}
