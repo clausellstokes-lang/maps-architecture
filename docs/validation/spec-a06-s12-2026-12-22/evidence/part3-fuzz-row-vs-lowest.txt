@@ -1,0 +1,1 @@
+fuzz N=1500 seed=11 rq2=off {"sequences":1423,"ops":5124,"refusedBoth":0,"refusedSplit":0,"throws":77,"oldEqNew":1250,"differ":173,"newEqFresh_oldNot":94,"oldEqFresh_newNot":1,"neitherEqFresh":78,"newFurther":1,"newCloser":153,"newLacksOwned":0,"newFurtherVertices":0,"newCloserVertices":5,"oldLacksOwned":0,"problemsNew":0,"problemsOld":0}

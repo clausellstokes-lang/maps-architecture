@@ -1,0 +1,19 @@
+--- ../q194/plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:53:42.440630663 +0000
++++ plat/packages/kernel/src/tx/writers.ts	2026-12-22 19:59:12.188941716 +0000
+@@ -437,6 +437,7 @@
+     for (const r of fromRows) {
+       if (!pairSet.has(rowElement(p, r))) continue;
+       strip.add(r);
++      if (toPairs.includes(rowElement(p, r))) continue; // the two chains share the edge: one row stands for both
+       adds.push({ element: 2 * rowElement(p, r), role, entity: rekey.to, ordinal: 0, level: R.level[r] as Level });
+     }
+     // Vertex roles of `from` on the moved part's vertices other than the cut vertices (knot rows go by the profiles).
+@@ -465,7 +466,7 @@
+     const fromLines = routeLines(p, chain, t.key, ends);
+     const toLines = toPairs.length === 0 ? [] : routeLines(p, { role: chain.role, entity: rekey.to }, t.key);
+     const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n, ends);
+-    const newToRuns = runsOfPairs(p, [...toPairs, ...pairs]);
++    const newToRuns = runsOfPairs(p, [...new Set([...toPairs, ...pairs])]);
+     const newToLines = linesOfRuns(p, newToRuns, n, ends);
+     const movedLines = linesOfRuns(p, runsOfPairs(p, pairs), n, ends);
+     // At a join vertex the side whose edge enters it along the new `to` chain comes first in chain order.
