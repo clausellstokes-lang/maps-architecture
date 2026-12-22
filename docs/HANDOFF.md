@@ -23,6 +23,7 @@
 | EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04-districts` | SPEC of Q217 (the districts' count, the gate wards), then the round of M0-e-04 after S6 |
 | EY | session_01FE9mEvQLHaAtrKcaNTfCtN | `wip/child-s8-plan-first` | THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/) |
 | EZ | session_01FE9mEwtvH8Frsb9cUuFypy | `wip/child-k06s2` | M0-k-06 S2 (the content scan's phrase rule by place, Q218 + Q163), then on my word M0-k-07's first build (branch wip/child-k07f0) |
+| FA | session_01FE9mEvmiuoWgioek6iAAw1 | `wip/child-s5s4-plan-first` | THE SECOND SPEED TRIAL: S5 (walls, strips, growth) and S4 (main routes), Q129 and Q130 (docs/validation/s5-s4-speed-2026-12-22/) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

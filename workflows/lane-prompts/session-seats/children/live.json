@@ -237,6 +237,15 @@
     "build/M0-k-06-fix-s2",
     "check/M0-k-06-close-s2"
    ]
+  },
+  {
+   "letter": "FA",
+   "session": "session_01FE9mEvmiuoWgioek6iAAw1",
+   "branch": "wip/child-s5s4-plan-first",
+   "created": "2026-12-22T18:15:14Z",
+   "round": "THE SECOND SPEED TRIAL: S5 (walls, strips, growth) and S4 (main routes), Q129 and Q130 (docs/validation/s5-s4-speed-2026-12-22/)",
+   "lanes": [],
+   "silent_minutes": 240
   }
  ],
  "runs": [
