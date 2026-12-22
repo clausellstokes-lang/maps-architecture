@@ -36,6 +36,7 @@ import { attachLevelDigests } from '../digest/index.js';
 import { H128 } from '../hash/index.js';
 import { attachIndex } from '../index/index.js';
 import { area2Big, ok, orient2d, type Frame, type KernelResult } from '../num/index.js';
+import { startCopyGeneration } from '../tx/savepoint.js';
 import type { Cm, LatticePoint, Level, PlatKey } from '../types/index.js';
 import { ByteReader, ChunkFormatError, need } from './bytes.js';
 import { FORMAT_VERSION, inRange, KIND_PARTITION, KIND_ROUTES, layerOfCode, MAGIC, MAX_ID_UNITS, pointKey, ringKey, roomFor } from './format.js';
@@ -311,6 +312,7 @@ function rebuild(parsed: readonly Parsed[], key: PlatKey, opts: DecodeOptions): 
     idUnits: roomFor(units),
     holes: 64,
   });
+  startCopyGeneration(p);
   // Handles in address-id order (they are not output; this only makes the load's tables one function of the chunks).
   for (let i = 0; i < ids.length; i++) if (i === 0 || ids[i] !== ids[i - 1]) internId(p.handles, ids[i]);
 

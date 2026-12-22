@@ -341,7 +341,9 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
     // checks/M0-a-06-notes.md N-s6c-2 (mutants N12: the bound dropped; N8: the bound read before the ending chain lowers
     // it): the ending fixture with L2 records round the junction (kerbs at x = 1000 south and x = 3000 north) — the
     // junction leaves L1's route only, so only L1 faces round it change; the L2 face south-east of it, whose L2 ring still
-    // passes the junction, is not listed (nor any L3 face).
+    // passes the junction, is not listed (nor any L3 face). The L2 face north-east of the junction is listed for another
+    // reason: the lane's removal merges the two L1 faces beside it, and that face's parent record was the freed one (the
+    // commit record lists what a batch re-parents; hardening round S10, Q95).
     const p = spined();
     commit(p, 1, (o) => insertChain(o, [pt(2000, 2000), pt(2000, 4000)], [{ role: 'way', entity: 'lane:1' }], 'mandatory'));
     commit(p, 2, (o) => insertChain(o, [pt(2000, 2000), pt(4000, 2000)], [{ role: 'kerb', entity: 'kerb:1' }], 'mandatory'));
@@ -357,7 +359,7 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
       return `(${p.vertices.x[k[0]]},${p.vertices.y[k[0]]})-(${p.vertices.x[k[1]]},${p.vertices.y[k[1]]})`;
     };
     const changed = (c.record?.faces ?? []).map((d) => `L${d.level} ${d.changed.map((f) => keyText(d.level, f)).join(' ')}`);
-    expect(changed).toEqual(['L1 (0,0)-(4000,0) (0,2000)-(4000,2000)', 'L2 (0,2000)-(1000,2000)', 'L3 ', 'L4 ']);
+    expect(changed).toEqual(['L1 (0,0)-(4000,0) (0,2000)-(4000,2000)', 'L2 (0,2000)-(1000,2000) (3000,2000)-(4000,2000)', 'L3 ', 'L4 ']);
   });
 
   it('split restoration with a finer chain running THROUGH the vertex along the run (an L2 kerb on both sides, an L3 plot line at it): L3', () => {
