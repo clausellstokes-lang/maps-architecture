@@ -368,6 +368,14 @@
    "created": "2026-12-22T22:40:56Z",
    "round": "SPEC M0-e-03 S7 (four hill towns refused at a tight river bend, Q248; four rivers without a middle line, Q249; tributaries left out, N-s5c-4; base 3d9361aa, this seat's own branch)",
    "lanes": []
+  },
+  {
+   "letter": "FM",
+   "session": "session_01FE9mEtV2W3zkCJCyykQTZf",
+   "branch": "wip/child-x04s5",
+   "created": "2026-12-22T22:46:09Z",
+   "round": "SPEC M0-x-04 S5 (the check on stored references at every stage's end, Q242, with the junction row, Q247's lesson; base 4bd4efca, this seat's own branch)",
+   "lanes": []
   }
  ],
  "runs": [
@@ -477,7 +485,7 @@
    "name": "G7",
    "session": "session_01FE9mEvJaWXtz7S8y7xajjh",
    "what": "gate notes2-c05s7 of 6f628d35 (M0-c-05 S7, batch 2)",
-   "state": "running since 21:22Z 2026-12-22"
+   "state": "done: read 22:49Z, only declared reds, range.test.ts (repaired 2706a59e) and stubs.test.ts (repaired 0b2666e3); archived"
   },
   {
    "name": "G8",

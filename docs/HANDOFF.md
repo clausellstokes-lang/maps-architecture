@@ -24,6 +24,7 @@
 | FJ | session_01FE9mEvyseRCYyDdea91P32 | `wip/child-s1-speed-1` | BATCH session/s1-speed-1: towns by the water read by rows, the same map (Q240; docs/validation/s1-s3-speed-2026-12-22/batch-6.md; base 51d88e14; M0-x-04, M0-c-01, M0-e-03; fable check) |
 | FK | session_01FE9mEuHvo9a1FbvJre1XiJ | `wip/child-a08s6b` | M0-a-08 S6 (the exact pass where the overlay refuses; the engine named at the call; five lines; bound J850 @ e732fc78, this seat's own branch; lent: rungs.ts's six calls, vertexcontact.test.ts, `outputProblems`; fable check) |
 | FL | session_01FE9mEt3XqR5YJ38AZAqaCS | `wip/child-e03s7` | SPEC M0-e-03 S7 (four hill towns refused at a tight river bend, Q248; four rivers without a middle line, Q249; tributaries left out, N-s5c-4; base 3d9361aa, this seat's own branch) |
+| FM | session_01FE9mEtV2W3zkCJCyykQTZf | `wip/child-x04s5` | SPEC M0-x-04 S5 (the check on stored references at every stage's end, Q242, with the junction row, Q247's lesson; base 4bd4efca, this seat's own branch) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
@@ -35,7 +36,6 @@
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
 | G6 | session_01FE9mEuGGaSkgZ52bbGqRBF | gate of b9601328 (landings 97 to 100, the appendix seam, batch 1) | running since 20:34Z 2026-12-22 |
-| G7 | session_01FE9mEvJaWXtz7S8y7xajjh | gate notes2-c05s7 of 6f628d35 (M0-c-05 S7, batch 2) | running since 21:22Z 2026-12-22 |
 | G8 | session_01FE9mEvP2u2XcFFfMnzdhLr | gate role2-p1of2 of 38818d11 (landings 103, 104, their seams, batch shape-rows-1) | running since 21:57Z 2026-12-22 |
 | G9 | session_01FE9mEvd32YmBQXtbykiaoJ | gate role2-p2of2 of 38818d11 | running since 21:57Z 2026-12-22 |
 | G10 | session_01FE9mEwiEak6f6hEk2AAa1o | gate rivers-p1of2 of e732fc78 (landings 105 and 106, session/stub-rows-1) | running since 22:27Z 2026-12-22 |
