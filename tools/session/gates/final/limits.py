@@ -2,7 +2,7 @@
 """limits.py <fusion|site> --old <commit> --new <commit> --out <list.json> [--legacy] [key=value ...] <run folders or branches...>
 
 G12, for J852's D3: from the records of a pass on the old tree and the new tree's workLimits.json, (1) the runs with a batch at or
-above a new limit, by seed, (2) the share of batches the new table cuts. A run none of whose batches reaches a new limit never sees
+above a new limit, or cut by the old one, by seed, (2) the share of batches the new table cuts. A run none of whose batches reaches a new limit never sees
 the table, so under D3 (b) its record stands. --new may be the old commit itself: then this is the final hit rate at the table in force.
 
   exit 0  the list is whole; D3 (a) holds (no stage of a run above 1 cut in 1 000 batches). The list may hold seeds.
@@ -78,6 +78,11 @@ class Table:
             return at_count(n, max(0.0, (limit - o['floor']) / o['perUnit']))
         return at_count(n, ceil_log2(units) if n['log2'] else units)
 
+    def was(self, counter, units):
+        """The old law at a plain count."""
+        o = self.old[counter]
+        return at_count(o, 0 if o['unit'] == 'fixed' else ceil_log2(units) if o['log2'] else units)
+
     def kernel(self, limit, growth):
         """(new limit, is it exact) of a kernel batch with this old limit; growth: the stage's (proposals, candidates) old limits."""
         for f in FIXED:
@@ -115,8 +120,7 @@ def batches_of(kind, r, s8, t, blind):
             u = five[0]['units']
             # the count is kept as max(1, count): a 1 may be anything below it, so it is read as none
             limit = t.fo + (u if u > 1 else 0) * (t.vo + t.wo)
-            kern = (five[0]['stage'], sum(x['work'] for x in five), limit)
-            out.append(kern)
+            out.append((five[0]['stage'], sum(x['work'] for x in five), limit, False))
         single += [(x['stage'], x['counter'], x['work'], None, x['units']) for x in rows if x['counter'] not in KERNEL]
         growth = list(zip([x['limit'] for x in grown if x['counter'] == 'growth.proposals'], [x['limit'] for x in grown if x['counter'] == 'growth.candidates']))
     else:
@@ -124,7 +128,7 @@ def batches_of(kind, r, s8, t, blind):
         for b in r['kernelBatches']:
             if not b['committed'] and b['code'] is None:
                 continue
-            out.append((b['stage'], sum(b['counts'].values()), b['limit']))
+            out.append((b['stage'], sum(b['counts'].values()), b['limit'], b['code'] == 'E_WORK_LIMIT'))
         single = [('S1', 'hydro.cells', r['work']['hydro.cells']['work'], None, r['work']['hydro.cells']['units'])] if 'hydro.cells' in r['work'] else []
         for s, cs in r['stageRows'].items():
             for c, xs in cs.items():
@@ -138,23 +142,26 @@ def batches_of(kind, r, s8, t, blind):
         growth = [(t.old['growth.proposals']['floor'] + t.old['growth.proposals']['perUnit'] * a['units'], t.old['growth.candidates']['floor'] + t.old['growth.candidates']['perUnit'] * b['units'])
                   for a, b in zip(g.get('growth.proposals', []), g.get('growth.candidates', []))]
     done = []
-    for stage, work, limit in out:
+    for stage, work, limit, cut in out:
         held[stage] |= set(KERNEL)
         new, exact = t.kernel(limit, growth if stage == 'S5' else [])
-        done.append((stage, 'kernel batch', work, new, exact))
+        done.append((stage, 'kernel batch', work, new, exact, cut or work >= limit))
     for stage, c, work, limit, units in single:
         held[stage].add(c)
-        done.append((stage, c, work, t.one(c, limit=limit, units=units), True))
+        done.append((stage, c, work, t.one(c, limit=limit, units=units), True, work >= (limit if limit is not None else t.was(c, units))))
     if 'S8' in ran:
         if s8 is None:
             blind.add("S8's district batches: these records hold no work for them (longrun.sh's do not; run.py's do)")
         else:
             held['S8'].add('kernel batch')
+            asked = sum(x[1] == 'cut.kernelCalls' and x[0] == 'S8' for x in single)
+            if len(s8) < asked:
+                blind.add(f"S8's district batches: {len(s8)} recorded for {asked} districts ({at})")
             for b in s8:
                 if b['work'] is None:   # a refused batch: its work is not known
-                    done.append(('S8', 'kernel batch', math.inf, t.s8(b['limit']), False))
+                    done.append(('S8', 'kernel batch', math.inf, t.s8(b['limit']), False, b['code'] == 'E_WORK_LIMIT'))
                 else:
-                    done.append(('S8', 'kernel batch', b['work'], t.s8(b['limit']), True))
+                    done.append(('S8', 'kernel batch', b['work'], t.s8(b['limit']), True, b['code'] == 'E_WORK_LIMIT' or b['work'] >= b['limit']))
     for s in ran:
         gone = [c for c in HOLDS.get(s, []) if c not in held[s]]
         if gone and not (s == 'S8' and s8 is None and gone == ['kernel batch']):
@@ -192,7 +199,7 @@ def main(argv):
         pieces, bad = lib.load_pieces([d for _, d in runs])
         good, more = fold.verify(kind, plan, pieces, old, legacy)
         problems = bad + more
-        moved = [x for x in lib.git('diff', '--name-only', old['commit'], new['commit'], '--', 'plat').split('\n') if x and not ALLOWED.match(x)]
+        moved = [x for x in lib.git('diff', '--no-renames', '--name-only', old['commit'], new['commit'], '--', 'plat').split('\n') if x and not ALLOWED.match(x)]
         if moved:
             problems.append(f'the new tree changes more than the table, tests and documents, so no old record stands: {lib.some(moved)}')
         t = Table(*(laws(lib.git('show', f"{x['commit']}:plat/packages/tables/data/workLimits.json")) for x in (old, new)))
@@ -213,13 +220,17 @@ def main(argv):
             for r in recs:
                 who = r['run'] if kind == 'fusion' else f"{r['fixture']} {r['config']}"
                 at, batches = batches_of(kind, r, s8.get((r['seed'], r.get('run'))) if 's8' in data else None, t, blind)
-                for stage, c, work, limit, exact in batches:
+                for stage, c, work, limit, exact, cut in batches:
                     g = groups[(who, stage, c)]
                     g[0] += 1
                     share = work / limit if limit > 0 else math.inf
                     if share > closest.get((stage, c), (0, ''))[0]:
                         closest[(stage, c)] = (share, at)
-                    if work >= limit:
+                    if cut and work < limit:   # the old table cut it: its work stopped there and says nothing about a higher limit
+                        g[2] += 1
+                        seeds.add(r['seed'])
+                        hits.append({'at': at, 'seed': r['seed'], 'stage': stage, 'counter': c, 'work': work, 'newLimit': round(limit, 3), 'certain': False, 'cutByTheOldTable': True})
+                    elif work >= limit:
                         g[1 if exact else 2] += 1
                         seeds.add(r['seed'])
                         hits.append({'at': at, 'seed': r['seed'], 'stage': stage, 'counter': c, 'work': work if work != math.inf else None, 'newLimit': round(limit, 3), 'certain': exact})
@@ -248,4 +259,4 @@ def main(argv):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(lib.guarded(main, sys.argv[1:]))

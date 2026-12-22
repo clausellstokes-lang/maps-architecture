@@ -132,6 +132,7 @@ if (kind === 'fusion') {
   }
 } else if (kind === 'determinism') {
   const b = await load('bench/src/determinism/index.ts');
+  const ofSeeds: string[] = [];
   const { compareCrossHostRuns } = await load('packages/testkit/src/index.ts');
   const cfg = { ...b.defaultConfig(), seeds: inp.whole.seeds, pairs: inp.whole.pairs, checks: inp.whole.checks, legs: inp.whole.legs, size: inp.whole.size, jobs: 1, timing: false };
   for (const p of data) {
@@ -140,7 +141,10 @@ if (kind === 'fusion') {
     if (!same(d.crosshost.seeds, [p.spec.seed]) || !same(d.seeds.map((s: any) => s.seed), asked)) problems.push(`piece ${p.id}: holds cross-host seeds [${d.crosshost.seeds}] and in-process seeds [${d.seeds.map((s: any) => s.seed)}], its order was seed ${p.spec.seed}`);
     if (d.seeds.length > 0 && ((d.seeds[0].pairs !== null && d.seeds[0].pairs !== undefined && d.seeds[0].pairs.length > 0) !== p.spec.pair || (d.seeds[0].checks !== null) !== p.spec.check)) problems.push(`piece ${p.id}: its pair or check runs are not the ones ordered`);
     for (const r of d.crosshost.runs) {
-      if (r.status !== 'ran') continue;
+      if (r.status !== 'ran') {
+        problems.push(`piece ${p.id}: the run ${r.leg}/${r.workers} was ordered and is '${r.status}': ${r.reason ?? ''}`);
+        continue;
+      }
       if (!r.cells?.length || r.cells.some((c: any) => c.seed !== p.spec.seed) || r.cells.length !== d.crosshost.cellsPerRun) problems.push(`piece ${p.id}: the run ${r.leg}/${r.workers} has ${r.cells?.length ?? 0} cells of ${d.crosshost.cellsPerRun}`);
     }
     // judged again from its own cells and counts: a piece whose stored verdict is another one was edited or cut
@@ -148,17 +152,24 @@ if (kind === 'fusion') {
     const c = compareCrossHostRuns({ fixture: d.crosshost.fixture, source: d.crosshost.source, seeds: d.crosshost.seeds, stages: d.crosshost.stages, timing: false }, d.crosshost.runs);
     const again = b.buildReport(one, c, d.seeds);
     if (again.verdict !== d.report.verdict || !same(again.failures, d.report.failures)) problems.push(`piece ${p.id}: says ${d.report.verdict}, its own cells say ${again.verdict} (${again.failures.join('; ') || 'nothing failed'})`);
-    for (const f of again.failures) reds.push(`seed ${p.spec.seed}: ${f}`);
+    // one seed alone can fail a clause that is the whole run's (every pair unmoved, C-0280): named, and red only with the whole
+    for (const f of again.failures) ofSeeds.push(`seed ${p.spec.seed}: ${f}`);
   }
   if (problems.length === 0) {
     const f = b.fixtureOf(cfg);
     const runs = cfg.legs.flatMap((leg: string) => cfg.workers.map((w: string) => b.joinRuns(data.map((p: any) => p.d.crosshost.runs.find((r: any) => r.leg === leg && r.workers === w)))));
     const crosshost = compareCrossHostRuns({ fixture: f.id, source: f.source, seeds: f.seeds, stages: f.stages, timing: false }, runs);
-    const report = b.buildReport(cfg, crosshost, data.flatMap((p: any) => p.d.seeds));
+    const seeds = data.flatMap((p: any) => p.d.seeds);
+    const asRun = b.buildReport(cfg, crosshost, seeds);
+    // the bar is five legs: those not ordered here stand in the record as blocked, so that one leg alone never reads 'pass'
+    const all = b.defaultConfig().legs.flatMap((leg: string) => cfg.workers.map((workers: string) => runs.find((r: any) => r.leg === leg && r.workers === workers) ?? { leg, workers, status: 'blocked', reason: 'not ordered on this machine' }));
+    const five = compareCrossHostRuns({ fixture: f.id, source: f.source, seeds: f.seeds, stages: f.stages, timing: false }, all);
+    const report = b.buildReport({ ...cfg, legs: b.defaultConfig().legs }, five, seeds);
     summary = { ...b.summaryOf(report), stamp: inp.stamp };
+    (report.verdict === 'fail' ? reds : notes).push(...ofSeeds);
     if (report.verdict === 'fail') reds.push(...report.failures);
     if (report.verdict === 'incomplete') notes.push('verdict incomplete: this machine has one of the five legs (C-0268 (11)); never a pass, the Mac completes it');
-    extra = { report };
+    extra = { report, asRun };
     lines.push(...b.reportLines(report));
   }
 } else throw new Error(`no fold for ${kind}`);

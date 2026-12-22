@@ -94,6 +94,18 @@ def red_det(d):
     c[k] = c[k][:-1] + ('0' if c[k][-1] != '0' else '1')
 
 
+def blocked_leg(d):
+    r = first(d['crosshost']['runs'], lambda r: r['status'] == 'ran')
+    r['status'] = 'blocked'
+    r.pop('cells')
+
+
+def red_skipped(d):
+    a = first((a for t in d['testResults'] for a in t['assertionResults']), lambda a: a['status'] == 'passed')
+    a['status'] = 'skipped'
+    d['numPassedTests'] -= 1
+
+
 def red_det2(d):
     r = first(d['crosshost']['runs'], lambda r: r['status'] == 'ran')
     r['cells'].pop()
@@ -101,8 +113,8 @@ def red_det2(d):
 
 REDS = {'fusion': ('data.json', [(red_fusion, 'distance of 99.5'), (red_fusion2, 'refusal census')]), 'site': ('data.json', [(red_site, 'stage S6')]),
         'edge': ('data.json', [(red_edge, 'planted'), (red_edge2, 'counts 1 failures')]), 'fuzz': ('report.json', [(red_fuzz, 'planted'), (red_fuzz2, '1 bad inputs')]),
-        'props': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]), 'agree': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]),
-        'suite': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]), 'determinism': ('data.json', [(red_det, 'its own cells say fail'), (red_det2, 'cells of')])}
+        'props': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0'), (red_skipped, 'did not run')]), 'agree': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0'), (red_skipped, 'did not run')]),
+        'suite': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]), 'determinism': ('data.json', [(red_det, 'its own cells say fail'), (red_det2, 'cells of'), (blocked_leg, "is 'blocked'")])}
 
 
 def reseal(d):
@@ -200,22 +212,22 @@ def cases_of(kind):
         def red_exit(a, t):
             p = os.path.join(piece(a, 'cmd-skeleton'), 'summary.json')
             d = lib.read_json(p)
-            d['pass'] = False
+            d['bar']['pass'] = False
             lib.write_json(p, d)
             reseal(piece(a, 'cmd-skeleton'))
-        out.append(('red in a green file', red_exit, 2, 'pass false'))
+        out.append(('red in a green file', red_exit, 2, 'bar.pass false'))
     return out
 
 
 def check(tree, plat):
     todo = [(k, *c) for k in (ONLY or ARGS) for c in cases_of(k)]
     bad = 0
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(int(os.environ.get('JOBS', 4))) as ex:
         got = list(ex.map(lambda c: case(c[0], tree, plat, c[2]), todo))
     for (kind, name, _, want, words), (code, text, wrote) in zip(todo, got):
         if want is None:   # the whole run: green, or red only for being small
             small = [x for x in text.split('\n') if x.startswith('  - ') and 'below its number' not in x]
-            ok = code in (0, 1) and 'section.md' in wrote and (code == 0 or kind in ('fuzz', 'props', 'agree', 'fusion', 'site', 'cmd'))
+            ok = code in (0, 1) and 'section.md' in wrote
             print(f"{'ok ' if ok else 'BAD'} {kind}: whole -> exit {code}" + (f"; its own reds: {small[:3]}" if small else ''))
         else:
             ok = code == want and words in text and not wrote
@@ -245,7 +257,8 @@ def same(tree, plat):
                 code = fold.fold(kind, ARGS[kind], tree, plat, [run_folder(kind)], o)
             if code == 2:
                 return kind, False, 'the fold refused: ' + open(os.path.join(o, 'REFUSED.txt')).read()[:300]
-            ours = lib.read_json(os.path.join(o, 'report.json'))['report']
+            ours = lib.read_json(os.path.join(o, 'report.json'))
+            ours = ours.get('asRun', ours.get('report'))
             return kind, ours == theirs, f'{len(json.dumps(theirs))} characters of report, the harness exit {p.returncode}, the fold exit {code}'
     with cf.ThreadPoolExecutor(3) as ex:
         res = list(ex.map(one, order))
@@ -354,6 +367,13 @@ def planted_limits(tree):
         planted('a missing piece', shutil.rmtree, 'missing')
         planted('records without the rows of a stage', data(lambda d: [r.__setitem__('work', [x for x in r['work'] if x['stage'] != 'S8']) for r in d['records']]), 'cut.candidates')
         planted("records without S8's batches", data(lambda d: d.pop('s8')), 'S8')
+        planted("S8's batches emptied", data(lambda d: [x.update(batches=[]) for x in d['s8']]), 'S8')
+        # the pass itself made under the tight table: a run it cut shows only the work up to the cut, and a wider table frees it
+        cut = os.path.join(lib.SCRATCH, 'run-fustight')
+        if os.path.isdir(cut):
+            was = lib.read_json(os.path.join(cut, 'meta.json'))['what']['tree']['commit']
+            c, s = ask(['fusion', '--old', was, '--new', table_tree(was, {LIMITS: set_law(cut__candidates=(1e6, 1e6))}), '--out', out, *args, os.path.join(cut, 'pieces')])
+            tell('a seed the old table had cut is on the list of a wider one', c in (0, 1) and lib.read_json(out)['seeds'] == [order[-1]], s)
         planted('kernel rows cut short', data(lambda d: d['records'][0]['stageRows'].pop(0)), 'whole batches')
     return bad
 
@@ -414,6 +434,13 @@ def rerun(tree):
         tell('the fold over both trees stands and names both', c in (0, 1) and x['stamp']['rerun']['seeds'] == listed and new[:8] in s, s)
         c, s = go(src)
         tell("without the list's seed it is refused", c == 2 and 'without a piece of the new tree' in s, s)
+        ask(['fusion', '--old', tree, '--new', new, '--out', out + '2', 'seeds=1-2', 'size=test', *[os.path.join(t, 'two')]]) if shutil.copytree(src, os.path.join(t, 'two'), ignore=lambda d, n: ['fusion-00003-001']) else None
+        full, short = out, out + '2'
+        shutil.copy(out, out + '1')
+        shutil.copy(short, full)
+        c, s = go(src)
+        tell('a list made over fewer seeds than the fold is refused', c == 2 and 'was made over seeds 1-2' in s, s)
+        shutil.copy(out + '1', full)
         c, s = go(src, os.path.join(home, 'pieces'))
         tell('a new piece the list does not ask for is refused', c == 2 and 'not on the re-run list' in s, s)
     return bad

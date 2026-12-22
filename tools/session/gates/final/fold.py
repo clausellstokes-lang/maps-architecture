@@ -178,6 +178,12 @@ def read_vitest(e, d, r, filtered=False):
     return out
 
 
+def none_skipped(e, tests, r):
+    out = [f'{f} > {n[:120]} ({st})' for f, n, st in tests if st not in ('passed', 'failed')]
+    if out:
+        r['problems'].append(f"piece {e['id']}: {len(out)} tests did not run: {lib.some(out, 5)}")
+
+
 COUNTED = re.compile(r'^(?:B-FUZZ|fidelity property|mandatory chains|chains refused|arr/|arr-bands/)')
 NUMBER = re.compile(r'(?<![\w.^⁰-⁹])\d+(?:\.\d+)?')
 
@@ -195,7 +201,9 @@ def fold_props(pieces, whole, plat):
         s = e['spec']
         if e['env'].get('PLAT_FUZZ_RUNS') != str(s['runs']) or e['env'].get('PLAT_FUZZ_SEED') != str(s['seed']):
             r['problems'].append(f"piece {e['id']}: ran with {e['env']}")
-        tests = [(n, st) for f, n, st in read_vitest(e, d, r) if f.endswith(s['file'])]
+        every = read_vitest(e, d, r)
+        none_skipped(e, every, r)
+        tests = [(n, st) for f, n, st in every if f.endswith(s['file'])]
         ran = sorted(n for n, st in tests if st in ('passed', 'failed'))
         if not ran:
             r['problems'].append(f"piece {e['id']}: no test of {s['file']} ran")
@@ -208,13 +216,16 @@ def fold_props(pieces, whole, plat):
         m['cpuS'] += e['cpuS']
         m['wall'] = max(m['wall'], e['wallS'])
         for line in printed(d):
-            m.setdefault('printed', collections.Counter())[NUMBER.sub('#', line)[:90]] += 1
+            head = re.match(r'([^:]+): (\d+) (?:of \d+ )?([a-z]+)', line)   # the family and the number it says it drew
+            if head:
+                m.setdefault('printed', collections.Counter())[f'{head[1]}: {head[3]}'] += int(head[2])
     r['lines'] += ['| file | seeds | cases a property (its own size aside) | tests | core h | longest piece, s |', '|---|---|---|---|---|---|']
     for f in kinds.PROPS:
         m = per.get(f)
         if m is None or m['runs'] < REACHED['props']:
             r['reds'].append(f"{f}: {m['runs'] if m else 0} cases a property, below its number {REACHED['props']}")
         if m:
+            r['notes'] += [f'{f} printed over all seeds: {k} {v}' + (f', BELOW {REACHED["props"]}' if v < REACHED['props'] else '') for k, v in m.get('printed', {}).items()]
             r['lines'].append(f"| {f} | {lib.some(m['seeds'], 30)} | {m['runs']} | {m['tests']} | {m['cpuS'] / 3600:.2f} | {m['wall']:.0f} |")
     r['notes'].append("a property that passes a size of its own (numRuns in its test: a replay, a fifth, a tenth) runs that size at each seed, not the number above; the printed counts say which")
     return r
@@ -230,7 +241,7 @@ def fold_agree(pieces, whole, plat):
         s = e['spec']
         if e['env'].get('PLAT_FUZZ_RUNS') != str(s['runs']) or e['env'].get('PLAT_FUZZ_SEED') != str(s['seed']):
             r['problems'].append(f"piece {e['id']}: ran with {e['env']}")
-        read_vitest(e, d, r)
+        none_skipped(e, read_vitest(e, d, r), r)
         got = collections.Counter()
         for line in printed(d):
             m = OP.match(line)
@@ -320,6 +331,7 @@ def fold_cmd(pieces, whole, plat):
     r = result()
     r['lines'] += ['| command | run | exit | core s | wall s | last line |', '|---|---|---|---|---|---|']
     held = {}
+    r['moved'] = []
     for e, d in pieces:
         c = kinds.COMMANDS[e['spec']['command']]
         text = re.sub(r'\x1b\[[0-9;]*m', '', open(os.path.join(d, 'log.txt'), encoding='utf-8', errors='replace').read())
@@ -335,14 +347,22 @@ def fold_cmd(pieces, whole, plat):
                 r['problems'].append(f"piece {e['id']}: wrote no {c['writes']}")
                 continue
             s = lib.read_json(p)
-            if s.get('pass') is False and e['exit'] == 0:
-                r['problems'].append(f"piece {e['id']}: exit 0, and its summary says pass false")
+            for path in c['green']:
+                v = s
+                for k in path.split('.'):
+                    v = v.get(k) if isinstance(v, dict) else None
+                if v is not True:
+                    (r['problems'] if e['exit'] == 0 else r['reds']).append(f"piece {e['id']}: exit {e['exit']}, and its summary says {path} {json.dumps(v)}")
+            if lib.sha_file(p) != lib.sha_file(os.path.join(plat, c['writes'])):
+                r['moved'].append(f"{c['writes']} differs from the committed one: it is to be landed")
             held.setdefault(c['writes'], []).append((e['spec']['command'], p))
     r['files'] = {}
     for w, xs in held.items():
         if len({lib.sha_file(p) for _, p in xs}) > 1:
             r['reds'].append(f"{w}: {' and '.join(n for n, _ in xs)} wrote different bytes")
         r['files'][w] = xs[0][1]
+    r['moved'] = sorted(set(r['moved']))
+    r['notes'] += r['moved']
     return r
 
 
@@ -381,6 +401,9 @@ def split_rerun(pieces, plan, kind, rerun, tree):
     if rerun.get('blind'):
         raise lib.Refusal(['the re-run list has blind spots, so the old records cannot stand: ' + '; '.join(rerun['blind'])])
     old, fresh, problems = [], {}, []
+    looked = sorted(s for j in kinds.plan(kind, rerun['args'], None) for s in j['spec']['seeds'])
+    if looked != sorted(s for j in plan for s in j['spec']['seeds']) or rerun['args'].get('size', 'city') != plan[0]['spec']['size']:
+        problems.append(f"the re-run list was made over seeds {lib.short_ints(looked)} ({rerun['args'].get('size', 'city')}), not over the seeds of this fold")
     for e, d in pieces:
         if e['tree'].get('plat') != new['plat']:
             old.append((e, d))
@@ -463,11 +486,14 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
             all_e = [e for e, _ in good] + [e for e, _ in {d: (e, d) for e, d in fresh.values()}.values()]
             stamp = {'tool': 'tools/session/gates/final/fold.py', 'tools': lib.tools_sha(), 'tree': tree['commit'], 'plat': tree['plat'], 'pieces': len(good),
                      'runs': sorted({e['run'] for e in all_e}), 'machines': sorted({e['machine'] for e in all_e}), 'legacy': legacy}
-            if fresh:
+            if rerun:
                 stamp['rerun'] = {'tree': code_tree['commit'], 'plat': code_tree['plat'], 'seeds': sorted(fresh)}
             r = FOLDS[kind](good, whole, plat) if kind in FOLDS else by_harness(kind, good, whole, plat, code_tree, stamp)
             if r['problems']:
                 raise lib.Refusal(r['problems'])
+            small = kind in kinds.BAR and not kinds.BAR[kind](whole)
+            if small:
+                r['reds'].append('the run is smaller than its bar: a trial, below its number')
         except lib.Refusal as x:
             text = f'REFUSED: {len(x.problems)} problem(s); nothing is folded.\n' + '\n'.join('- ' + p for p in x.problems) + '\n'
             with open(os.path.join(out, 'REFUSED.txt'), 'w', encoding='utf-8') as f:
@@ -482,10 +508,10 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
             if os.path.isfile(m):
                 cal += [f"{n} {lib.score(x['calibrateBefore'])} -> {lib.score(x['calibrateAfter'])}" for x in lib.read_json(m)['launches']]
         wide = ' '.join([kind] + [f'{k}={v}' for k, v in sorted(args.items())])
-        section = [f"## {RUN[kind]} {kind}, tree {tree['commit'][:8]}, {time.strftime('%Y-%m-%d', time.gmtime())}: {'GREEN' if code == 0 else 'RED'}", '',
+        section = [f"## {RUN[kind]} {kind}, tree {tree['commit'][:8]}, {time.strftime('%Y-%m-%d', time.gmtime())}: {'RED' if code else 'GREEN ON ONE LEG OF FIVE, verdict incomplete' if kind == 'determinism' and r['summary']['verdict'] == 'incomplete' else 'GREEN'}", '',
                    f"- Command: `run.py <name> {tree['commit'][:8]} 3 {wide} part=i/{len(runs)}`, folded by `fold.py {wide}`; {len(good)} pieces, each there once, from {lib.some([n for n, _ in runs], 40)}.",
                    f"- Tree: commit {tree['commit']}, plat/ {tree['plat']}." + (' LEGACY pieces: the tree is the old run\'s own word, no file carries it.' if legacy else ''),
-                   *([f"- Seeds {lib.short_ints(fresh)} run again on {code_tree['commit']} (plat/ {code_tree['plat']}) by the list {os.path.basename(rerun)}; all others stand from the tree above (D3 (b))."] if fresh else []),
+                   *([f"- Seeds {lib.short_ints(fresh) or '(none)'} run again on {code_tree['commit']} (plat/ {code_tree['plat']}) by the list {os.path.basename(rerun)}; all others stand from the tree above (D3 (b))."] if rerun else []),
                    f"- Machine: {', '.join(stamp['machines'])}; {sum(cpu) / 3600:.2f} core hours; calibrate, ms: {'; '.join(cal) or 'not recorded'}.",
                    f"- Exit {code}; pieces with an exit other than 0: {lib.some([e['id'] for e in all_e if e['exit'] != 0], 30) or 'none'}.",
                    f"- Reds: {len(r['reds']) or 'none'}" + ('.' if not r['reds'] else ':'), *[f'  - {x}' for x in r['reds'][:200]],
@@ -504,7 +530,7 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
                     per.append({'run': n, 'command': name, 'pieces': len(es), 'exits': sorted({e['exit'] for e in es}), 'cpuS': round(sum(e['cpuS'] or 0 for e in es), 1),
                                 'wallS': round(sum(e['wallS'] or 0 for e in es), 1), 'started': min((e['started'] or '' for e in es)), 'ended': max((e['ended'] or '' for e in es)), 'machine': es[0]['machine'],
                                 'calibrateBefore': [x['calibrateBefore'] for x in launches], 'calibrateAfter': [x['calibrateAfter'] for x in launches]})
-        lib.write_json(os.path.join(out, 'report.json'), {'kind': kind, 'args': args, 'whole': whole, 'containers': per, 'stamp': stamp, 'exit': code, 'reds': r['reds'], 'notes': r['notes'], 'cpuS': round(sum(cpu), 1), **(r['extra'] or {})})
+        lib.write_json(os.path.join(out, 'report.json'), {'kind': kind, 'args': args, 'whole': whole, 'containers': per, 'stamp': stamp, 'exit': code, 'reds': r['reds'], 'notes': r['notes'], 'moved': r.get('moved', []), 'cpuS': round(sum(cpu), 1), **(r['extra'] or {})})
         files = dict(r.get('files') or {})
         if r['summary'] is not None:
             lib.write_json(os.path.join(out, 'summary.json'), r['summary'])
@@ -517,8 +543,8 @@ def fold(kind, args, tree, plat, sources, out, legacy=False, rerun=None, write=F
                 shutil.copy(p, os.path.join(out, os.path.basename(w)))
         print('\n'.join(section[:7 + min(len(r['reds']), 40)] + [''] + r['lines'][:60]))
         if write and (code == 0 or write_red):
-            if kind in SUMMARY and (args.get('size') == 'test' or (kind == 'determinism' and len(plan) < 100)):
-                print('not written: a partial or test-size run never writes the committed summary')
+            if small:
+                print('not written: a run below its bar\'s size never writes the committed summary')
                 return code
             for w, p in files.items():
                 shutil.copy(p, os.path.join(plat, w))
@@ -558,4 +584,4 @@ def main(argv):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(lib.guarded(main, sys.argv[1:]))

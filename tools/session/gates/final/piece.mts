@@ -37,8 +37,13 @@ if (kind === 'fusion') {
             ...s,
             run(input: unknown, ctx: any) {
               const tx = (t: any, fn?: any): any => {
-                const r = fn === undefined ? ctx.kernel.tx(t) : ctx.kernel.tx(t, fn);
-                batches.push({ level: t.level, limit: t.workLimit, work: r.ok ? (r.value.record?.work ?? 0) : null, code: r.ok ? null : r.code });
+                let seen: any = null;
+                const r = fn === undefined ? ctx.kernel.tx(t) : ctx.kernel.tx(t, (o: any) => {
+                  seen = o;
+                  return fn(o);
+                });
+                // the overlay keeps what was charged even where nothing was committed; null: not known
+                batches.push({ level: t.level, limit: t.workLimit, work: seen?.work.total ?? (r.ok ? r.value.record?.work : undefined) ?? (t.ops.length === 0 && fn === undefined ? 0 : null), code: r.ok ? null : r.code });
                 return r;
               };
               return s.run(input, { ...ctx, kernel: Object.freeze({ ...ctx.kernel, tx }) });

@@ -169,3 +169,14 @@ def load_pieces(folders):
 def score(c):
     """A calibrate record's score (an early run kept the number alone), or None."""
     return c.get('score') if isinstance(c, dict) else c
+
+
+def guarded(main, argv):
+    """main's exit code; a fault of the tool itself is a refusal (exit 2), never the exit 1 of a red result."""
+    try:
+        return main(argv)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        print('REFUSED: the tool itself failed; nothing is folded.')
+        return 2

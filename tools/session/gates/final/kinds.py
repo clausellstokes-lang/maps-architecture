@@ -11,7 +11,7 @@ import lib
 COSTS = lib.read_json(os.path.join(lib.HERE, 'costs.json'))
 
 # The kernel files that hold a nightly bar the fuzz runner does not draw (R4c; J852, D8), under packages/kernel/test/.
-PROPS = ['num/exact.test.ts', 'num/equivalence.test.ts', 'insert/step1-2/bfuzz.test.ts', 'insert/step1-2/decimate.test.ts',
+PROPS = ['num/bfuzz.test.ts', 'num/exact.test.ts', 'num/equivalence.test.ts', 'insert/step1-2/bfuzz.test.ts', 'insert/step1-2/decimate.test.ts',
          'insert/step3-5/bfuzz.test.ts', 'insert/step3-5/fidelity.test.ts', 'faces/bfuzz.test.ts', 'geom/bfuzz.test.ts', 'arr/bands/bfuzz.test.ts']
 # The agreement tests with the outside oracles (R4d; D9), under packages/testkit/test/kernel/, and the operations each prints.
 AGREE = {'arr-booleans-buffers/agreement-booleans.test.ts': ['union', 'intersection', 'difference', 'xor'],
@@ -36,13 +36,13 @@ def BENCH(*a):
 
 
 # The runs that are one command each. writes: the summary the command writes into the tree; the driver keeps it as a file of the
-# piece and puts the tree back. ok: the exits that are the command's own answer (any other is a job that did not end).
+# piece and puts the tree back. green: the fields of that summary that must be true. ok: the exits that are the command's own answer (any other is a job that did not end).
 COMMANDS = {
-    'fuzz-bar-whole': {'run': 'R4b', 'argv': BENCH('fuzz-bar', '--runs', '10000', '--constructive-seeds', '100'), 'writes': 'docs/build/summaries/M0-k-04.json', 'ok': [0, 1], 'cost': 4200},
-    'bentcut': {'run': 'R5', 'argv': BENCH('bentcut', '--workers', '3', '--summary'), 'writes': 'docs/build/summaries/M0-b-04.json', 'ok': [0, 1], 'cost': 1500},
-    'skeleton': {'run': 'R6', 'argv': BENCH('skeleton', '--use', 'both'), 'writes': 'docs/build/summaries/M0-a-12.json', 'ok': [0, 1], 'cost': 120},
-    'ladder-coverage': {'run': 'R7', 'argv': BENCH('ladder-coverage'), 'writes': 'docs/build/summaries/M0-x-05.json', 'ok': [0, 1], 'cost': 900},
-    'ladder-again': {'run': 'R7', 'argv': BENCH('ladder-coverage'), 'writes': 'docs/build/summaries/M0-x-05.json', 'ok': [0, 1], 'cost': 900},   # the fold holds the two files byte for byte
+    'fuzz-bar-whole': {'run': 'R4b', 'argv': BENCH('fuzz-bar', '--runs', '10000', '--constructive-seeds', '100'), 'writes': 'docs/build/summaries/M0-k-04.json', 'green': ['pass'], 'ok': [0, 1], 'cost': 4200},
+    'bentcut': {'run': 'R5', 'argv': BENCH('bentcut', '--workers', '3', '--summary'), 'writes': 'docs/build/summaries/M0-b-04.json', 'green': ['pass'], 'ok': [0, 1], 'cost': 1500},
+    'skeleton': {'run': 'R6', 'argv': BENCH('skeleton', '--use', 'both'), 'writes': 'docs/build/summaries/M0-a-12.json', 'green': ['bar.pass', 'roof.pass', 'spine.pass'], 'ok': [0, 1], 'cost': 120},
+    'ladder-coverage': {'run': 'R7', 'argv': BENCH('ladder-coverage'), 'writes': 'docs/build/summaries/M0-x-05.json', 'green': ['covered', 'kernelCovered', 'stageCovered'], 'ok': [0, 1], 'cost': 900},
+    'ladder-again': {'run': 'R7', 'argv': BENCH('ladder-coverage'), 'writes': 'docs/build/summaries/M0-x-05.json', 'green': ['covered', 'kernelCovered', 'stageCovered'], 'ok': [0, 1], 'cost': 900},   # the fold holds the two files byte for byte
     # the manifest's own units, for the receipts of the two long tiers (D2): the whole runs above do more than the tier's jobs
     'constructive-set': {'run': 'R13', 'argv': BENCH('fuzz-bar', '--runs', '1', '--constructive-seeds', '100', '--no-summary'), 'ok': [0, 1], 'cost': 2700},
     'bentcut-nightly': {'run': 'R13', 'argv': BENCH('bentcut', '--only', 'residue,signature,t34'), 'ok': [0, 1], 'cost': 1500},
@@ -62,6 +62,12 @@ BEFORE_FREEZE = ['fuzz-bar-whole', 'constructive-set', 'bentcut', 'bentcut-night
 KEYS = {'fusion': {'seeds', 'step', 'size'}, 'site': {'seeds', 'step', 'size'}, 'edge': {'fixtures', 'seeds', 'step'},
         'fuzz': {'prims', 'runs', 'slice'}, 'props': {'files', 'runs', 'seeds'}, 'agree': {'files', 'runs', 'seeds'},
         'determinism': {'seeds', 'pairs', 'checks', 'size', 'legs'}, 'suite': {'projects'}, 'cmd': {'jobs'}}
+
+
+# the size a run's bar asks for: below it a result is red, is written nowhere, and is no receipt
+BAR = {'fusion': lambda w: w == {'seeds': list(range(1, 1001)), 'size': 'city'}, 'site': lambda w: w == {'seeds': list(range(1, 201)), 'size': 'city'},
+       'edge': lambda w: w == {'seeds': 1000, 'complete': True}, 'determinism': lambda w: w['seeds'] == list(range(1, 101)) and w['size'] == 'city' and w['pairs'] >= 20 and w['checks'] >= 2,
+       'fuzz': lambda w: w.get('prims', 'all') == 'all' and int(w.get('runs', 1_000_000)) >= 1_000_000}
 
 
 def chunks(xs, n):
@@ -163,6 +169,9 @@ def plan(kind, args, plat):
     elif kind == 'suite':
         listed = suite_files(plat)
         if 'projects' in args:
+            unknown = set(args['projects'].split(',')) - {x[0] for x in listed}
+            if unknown:
+                raise SystemExit(f"no vitest project {', '.join(sorted(unknown))}")
             listed = [x for x in listed if x[0] in args['projects'].split(',')]
         by = {}
         for project, f in listed:

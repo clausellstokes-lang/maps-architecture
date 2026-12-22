@@ -115,4 +115,4 @@ def main(argv):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(lib.guarded(main, sys.argv[1:]))

@@ -32,9 +32,6 @@ EVIDENCE = {'B-FUZZ (10⁶ per primitive)': [('fuzz', None), ('cmd', 'constructi
             'ladder-coverage bench': [('cmd', 'ladder-coverage')], 'F-CUT (10⁵ faces)': [('cmd', 'bentcut-fcut')]}
 ALSO = {'ladder-coverage bench': ('cmd', 'ladder-again')}   # must be there (the second process's same bytes); its time is no part of the job
 COVERS = {'cross-host run': ONE_LEG, 'determinism spike': ONE_LEG}
-BAR = {'fusion': lambda w: w == {'seeds': list(range(1, 1001)), 'size': 'city'}, 'site': lambda w: w == {'seeds': list(range(1, 201)), 'size': 'city'},
-       'edge': lambda w: w == {'seeds': 1000, 'complete': True}, 'determinism': lambda w: w['seeds'] == list(range(1, 101)) and w['size'] == 'city' and w['pairs'] >= 20 and w['checks'] >= 2,
-       'fuzz': lambda w: w.get('prims', 'all') == 'all' and int(w.get('runs', 1_000_000)) >= 1_000_000}
 
 
 def statuses(plat, tier):
@@ -90,6 +87,9 @@ def build(plat, folds):
             problems.append(f"{d}: folded from tree {x['stamp']['tree'][:8]}" + (f" and {x['stamp']['rerun']['tree'][:8]}" if 'rerun' in x['stamp'] else '') + f", not from {tree['commit'][:8]} alone")
         if x['stamp'].get('legacy'):
             problems.append(f'{d}: legacy pieces are no receipt')
+        for c in x['containers']:
+            if any((c['run'], c['command']) == (o['run'], o['command']) for y in reports.get(x['kind'], []) for o in y['containers']):
+                problems.append(f"{d}: the run {c['run']}{' ' + c['command'] if c['command'] else ''} is in another fold too")
         reports.setdefault(x['kind'], []).append(x)
     found = manifests(plat)
 
@@ -98,7 +98,7 @@ def build(plat, folds):
         if not got:
             problems.append(f"{tier}: '{job}' has no evidence: no fold of {kind}{' ' + command if command else ''}")
         for x in {id(x): x for x, _ in got}.values():
-            if kind in BAR and not BAR[kind](x['whole']):
+            if kind in kinds.BAR and not kinds.BAR[kind](x['whole']):
                 problems.append(f"{tier}: '{job}': the fold of {kind} is not the bar's size ({x['args']})")
         return got
     for tier, m in found.items():
@@ -117,7 +117,7 @@ def build(plat, folds):
                 continue
             if name in ALSO:
                 for x, c in evidence(tier, name, *ALSO[name]):
-                    if c['exits'] != [0] or any(r.startswith('docs/build/summaries/M0-x-05.json') for r in x['reds']):
+                    if c['exits'] != [0] or any(r.startswith('docs/build/summaries/M0-x-05.json') for r in x['reds'] + x.get('moved', [])):
                         row['failedUnits'].append({'unit': 'the summary reproduced byte for byte in a second process', 'code': 1})
             mine = []
             for kind, command in EVIDENCE[name]:
@@ -199,4 +199,4 @@ def main(argv):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(lib.guarded(main, sys.argv[1:]))

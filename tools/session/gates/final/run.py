@@ -106,6 +106,9 @@ class Run:
                     if subprocess.run(s, cwd=self.plat, env=lib.clean_env({'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD': '1'}), stdout=log, stderr=log).returncode != 0:
                         die(f'setup FAILED: {" ".join(s)} ({self.logs}/prepare.log)', self.sum)
             open(mark, 'w').close()
+        for c in kinds.COMMANDS.values():   # what a killed command took away or wrote
+            if c.get('writes'):
+                lib.git('checkout', '-q', '--', 'plat/' + c['writes'], cwd=self.wt)
         d = lib.dirty(self.wt)
         if d:
             die(f'the worktree is not the commit: {lib.some(d)}', self.sum)
@@ -129,6 +132,9 @@ class Run:
         work = tempfile.mkdtemp(prefix=f'.{i}.', dir=self.g)
         bench = tempfile.mkdtemp(prefix='bench-out-')
         argv, env, ok = kinds.command(self.kind, job, self.plat, work)
+        writes = kinds.COMMANDS[job['spec']['command']].get('writes') if self.kind == 'cmd' else None
+        if writes and os.path.exists(os.path.join(self.plat, writes)):
+            os.remove(os.path.join(self.plat, writes))   # so that the file found afterwards is the command's own, not the commit's
         log = os.path.join(self.logs, i + '.log')
         started, t0 = now(), time.time()
         with open(log, 'wb') as f:
@@ -146,9 +152,9 @@ class Run:
             p.returncode = code = os.waitstatus_to_exitcode(status)
         wall = time.time() - t0
         why = None
-        writes = kinds.COMMANDS[job['spec']['command']].get('writes') if self.kind == 'cmd' else None
-        if writes and os.path.exists(os.path.join(self.plat, writes)):
-            shutil.copy(os.path.join(self.plat, writes), os.path.join(work, 'summary.json'))
+        if writes:
+            if os.path.exists(os.path.join(self.plat, writes)):
+                shutil.copy(os.path.join(self.plat, writes), os.path.join(work, 'summary.json'))
             lib.git('checkout', '-q', '--', 'plat/' + writes, cwd=self.wt)
         if self.kind == 'fuzz' and os.path.exists(os.path.join(bench, 'fuzz-bar', 'report.json')):
             shutil.copy(os.path.join(bench, 'fuzz-bar', 'report.json'), os.path.join(work, 'report.json'))
@@ -160,6 +166,8 @@ class Run:
             why = f'exit {code}'
         elif not os.path.exists(os.path.join(work, kinds.product(self.kind))):
             why = f'exit {code}, but no {kinds.product(self.kind)}'
+        elif writes and not os.path.exists(os.path.join(work, 'summary.json')):
+            why = f'exit {code}, but it wrote no {writes}'
         if why is None:
             d = lib.dirty(self.wt)
             for _ in range(20):   # another job's scratch file may stand in the tree for a moment
