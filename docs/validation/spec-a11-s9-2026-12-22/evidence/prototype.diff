@@ -1,0 +1,155 @@
+diff --git a/plat/packages/kernel/src/skeleton/clear.ts b/plat/packages/kernel/src/skeleton/clear.ts
+new file mode 100644
+index 00000000..27f8a5e6
+--- /dev/null
++++ b/plat/packages/kernel/src/skeleton/clear.ts
+@@ -0,0 +1,52 @@
++// The fine reading's last step (M0-a-11, hardening round S9): the validator reads planarity on nodes rounded to the
++// millimetre (§3.8 (1)), so a node standing a fraction of a millimetre from an arc it does not end can round to the
++// arc's other side, and the arcs that meet at it then cross the arc on that grid though the skeleton is planar. Two
++// roundings move a node and an arc against each other by at most √2 · 1 mm; here every such node is moved to 1.5 mm from
++// the arc, square to it, on the side its own arcs come from. No node, arc or face label is added, removed or joined, and
++// §3.8 (3)'s 1 cm still judges the moved node's height.
++import { ratio } from '../num/index.js';
++import type { RawGraph } from './coalesce.js';
++
++/** More than √2 · 1 mm: at this distance the millimetre grid cannot change a node's side of an arc. */
++export const CLEAR_CM = 0.15;
++
++/**
++ * The graph with every interior node that stands within CLEAR_CM of an arc it does not end (its foot strictly between
++ * the arc's ends) moved to CLEAR_CM from that arc; null when no node does. The side is the one a neighbour of the node
++ * stands on, beyond CLEAR_CM itself (a coalesced node can lie a hair across the arc), else the node's own. One pass, in
++ * the arcs' order, then the nodes'. Nodes 0 … n − 1 (the input vertices) never move.
++ */
++export function clear(g: RawGraph, n: number): RawGraph | null {
++  const nodes = g.nodes.map((q) => ({ ...q }));
++  const beside: number[][] = nodes.map(() => []);
++  for (const e of g.arcs) {
++    beside[e.a].push(e.b);
++    beside[e.b].push(e.a);
++  }
++  let moved = false;
++  for (const e of g.arcs) {
++    const p = nodes[e.a];
++    const ux = nodes[e.b].x - p.x;
++    const uy = nodes[e.b].y - p.y;
++    const uu = ux * ux + uy * uy;
++    const w = CLEAR_CM * Math.sqrt(uu);
++    /** |arc| times the signed distance of node v from the arc's line. */
++    const off = (v: number): number => ux * (nodes[v].y - p.y) - uy * (nodes[v].x - p.x);
++    for (let c = n; c < nodes.length; c += 1) {
++      if (c === e.a || c === e.b) continue;
++      const o = off(c);
++      if (o >= w || o <= -w) continue;
++      const along = ux * (nodes[c].x - p.x) + uy * (nodes[c].y - p.y);
++      if (!(along > 0 && along < uu)) continue;
++      const far = beside[c].find((v) => v !== e.a && v !== e.b && Math.abs(off(v)) >= w);
++      const side = far === undefined ? o : off(far);
++      if (side === 0) continue;
++      const f = ratio((side > 0 ? w : -w) - o, uu, 'area');
++      if (!f.ok) continue;
++      nodes[c].x -= uy * f.value;
++      nodes[c].y += ux * f.value;
++      moved = true;
++    }
++  }
++  return moved ? { nodes, arcs: g.arcs } : null;
++}
+diff --git a/plat/packages/kernel/src/skeleton/engine.ts b/plat/packages/kernel/src/skeleton/engine.ts
+index 8b1a9a56..e29c25c7 100644
+--- a/plat/packages/kernel/src/skeleton/engine.ts
++++ b/plat/packages/kernel/src/skeleton/engine.ts
+@@ -64,6 +64,8 @@ const SCALE = 1_099_511_627_776;
+ /** The coincidence scale: 10⁻⁹ of the rings' extent, at least 10⁻⁵ cm — far above rounding, far below 1 mm. */
+ const EPS_REL = 1e-9;
+ const EPS_MIN = 1e-5;
++/** The fine reading's: some fifty units in the last place of the lattice's largest coordinate, whatever the extent. */
++const EPS_FINE = 1e-7;
+ 
+ /** The millimetre rules' 1 mm (C-0168 (4)): in position, and in offset time for the near miss's moment. */
+ const NEAR_CM = 0.1;
+@@ -252,14 +254,15 @@ function turnK(L: Lines, a: number, b: number): number {
+  * joins a neighbouring vertex within 1 cm of an event and reads an order within 1° by alternation; `coalescing`, taken
+  * only after both give none, is the tolerant reading with §3.8's 1 mm / 1 cm coalescing of events applied at the event.
+  */
+-export type EngineReading = 'strict' | 'tolerant' | 'coalescing';
++export type EngineReading = 'strict' | 'tolerant' | 'coalescing' | 'fine';
+ 
+ /**
+  * Runs the wavefront to its end. `limit` is the event law (the caller passes §3.8's 4 · (n + r) + 64, or a larger
+  * table law, less what an earlier reading of the same rings spent); the result is complete only with status `ok`.
+  */
+ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks = {}, reading: EngineReading = 'strict'): EngineResult {
+-  const tolerant = reading !== 'strict';
++  const tolerant = reading === 'tolerant' || reading === 'coalescing';
++  const fine = reading === 'fine';
+   const coalescing = reading === 'coalescing';
+   const L = buildLines(inp);
+   const n = inp.xs.length;
+@@ -268,7 +271,7 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks =
+     if (inp.xs[i] > extent) extent = inp.xs[i];
+     if (inp.ys[i] > extent) extent = inp.ys[i];
+   }
+-  const eps = extent * EPS_REL > EPS_MIN ? extent * EPS_REL : EPS_MIN;
++  const eps = fine ? EPS_FINE : extent * EPS_REL > EPS_MIN ? extent * EPS_REL : EPS_MIN;
+   const nodes: RawNode[] = [];
+   const arcs: RawArc[] = [];
+   for (let i = 0; i < n; i += 1) nodes.push({ x: inp.xs[i], y: inp.ys[i], t: 0 });
+@@ -631,7 +634,7 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks =
+       const dp = Math.sqrt((ppx - x.x0) * (ppx - x.x0) + (ppy - x.y0) * (ppy - x.y0));
+       const dq = Math.sqrt((qpx - x.x0) * (qpx - x.x0) + (qpy - x.y0) * (qpy - x.y0));
+       let ok: boolean;
+-      if (Math.abs(dp - dq) <= eps || (Math.abs(dp - dq) <= NEAR_CM && !crack(p.a, q.b))) ok = resolve(T, (ppx + qpx) * 0.5, (ppy + qpy) * 0.5, [x, p, q], []);
++      if (Math.abs(dp - dq) <= eps || (!fine && Math.abs(dp - dq) <= NEAR_CM && !crack(p.a, q.b))) ok = resolve(T, (ppx + qpx) * 0.5, (ppy + qpy) * 0.5, [x, p, q], []);
+       else if (dp < dq) ok = resolve(T, ppx, ppy, [x, p], []);
+       else ok = resolve(T, qpx, qpy, [x, q], []);
+       if (!ok) return result('pairing');
+@@ -675,7 +678,8 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks =
+             hit = u;
+             break;
+           }
+-          // just past an end: a near miss of the end vertex, kept aside
++          // just past an end: a near miss of the end vertex, kept aside (the fine reading joins only what coincides)
++          if (fine) continue;
+           if (sq < sa && sq >= sa - NEAR_CM) near.push({ t: te, x: c.qx, y: c.qy, u: v, v: null, target: u });
+           else if (sq > sb && sq <= sb + NEAR_CM) near.push({ t: te, x: c.qx, y: c.qy, u: v, v: null, target: u.next });
+         }
+diff --git a/plat/packages/kernel/src/skeleton/skeleton.ts b/plat/packages/kernel/src/skeleton/skeleton.ts
+index 9d419d83..753c2246 100644
+--- a/plat/packages/kernel/src/skeleton/skeleton.ts
++++ b/plat/packages/kernel/src/skeleton/skeleton.ts
+@@ -11,6 +11,7 @@
+ import { offLattice } from '../geom/common.js';
+ import { ok, type KernelResult } from '../num/index.js';
+ import type { Cm, Polygon } from '../types/index.js';
++import { clear } from './clear.js';
+ import { coalesce, type RawGraph } from './coalesce.js';
+ import { buildLines, runEngine, skeletonEventLimit, type EngineHooks, type EngineReading } from './engine.js';
+ import { prepareRings } from './prepare.js';
+@@ -92,7 +93,7 @@ export function runSkeleton<A = unknown>(
+   const lines = buildLines(input);
+   let first: SkeletonFailure | null = null;
+   let spent = 0;
+-  for (const reading of ['strict', 'tolerant', 'coalescing'] as readonly EngineReading[]) {
++  for (const reading of ['strict', 'tolerant', 'coalescing', 'fine'] as readonly EngineReading[]) {
+     // one law for every reading of the rings: a later reading runs under what the earlier ones left
+     const run = runEngine(input, limit - spent, hooks, reading);
+     spent += run.events;
+@@ -113,7 +114,15 @@ export function runSkeleton<A = unknown>(
+     // §3.8's coalescing first (C-0168 (4)); the engine's own graph when the coalesced one does not validate
+     const raw: RawGraph = { nodes: run.nodes, arcs: run.arcs };
+     const merged = run.status === 'ok' ? coalesce(raw, n, lines) : null;
+-    for (const g of merged === null ? [raw] : [merged, raw]) {
++    const graphs: RawGraph[] = merged === null ? [raw] : [merged, raw];
++    if (reading === 'fine' && run.status === 'ok') {
++      // the same graphs with every node an arc passes within the validator's grid moved off it
++      for (const g of [...graphs]) {
++        const c = clear(g, n);
++        if (c !== null) graphs.push(c);
++      }
++    }
++    for (const g of graphs) {
+       const graph = graphOf(g);
+       const verdict = validateSkeleton(graph);
+       if (!verdict.ok) {
