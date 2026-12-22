@@ -7,7 +7,8 @@ import { checkIndexState } from 'PLAT/packages/kernel/src/index/fresh.ts';
 import { checkCI } from 'PLAT/packages/kernel/src/invariants/whole.ts';
 import { distToRing, selfTouches, inside } from 'PLAT/packages/layout/src/enceinte/plane.ts';
 import { ringIsSimple } from 'PLAT/packages/layout/src/siting/geom.ts';
-let WHY = '';
+import { writeFileSync } from 'node:fs';
+let WHY = ''; const DUMP = process.env.SETDUMP; // a folder: each town's wall and setback lines, for setcmp.py
 const A = process.argv.slice(2); const FULL = A[0] === '--full' ? (A.shift(), true) : false;
 for (const spec of A) {
   const [kind, seedS, size = 'city'] = spec.split(':'); const t = size === 'test';
@@ -43,9 +44,10 @@ for (const spec of A) {
     for (let f = 0; f < p.slots.face[1].top; f += 1) if (isFaceLive(p, 1, f) && p.faces[1].owner[f] >= 0 && idOf(p, p.faces[1].owner[f]).startsWith(`wall_strip:${e.id.slice(e.id.indexOf(':') + 1)}-`)) stripA += Number(area(1, f)) / 2e4;
   }
   off.sort((a, b) => a - b); const qn = (x: number): number => Math.round((off[Math.min(off.length - 1, Math.floor(x * off.length))] ?? 0) * 10) / 10;
+  if (DUMP !== undefined) writeFileSync(`${DUMP}/${spec.replaceAll(':', '-')}.json`, JSON.stringify({ town: spec, w, encs: encs.map((e) => ({ id: e.id, wall: lines('wall', e.id), setback: lines('setback', e.id) })), ways: (model.data.get('ways') as any[]).map((y) => ({ id: y.id, width: y.width, lines: lines('way', y.id) })), waters: [] }));
   const ways = model.data.get('ways') as any[]; let wv = 0; let km = 0; for (const y of ways) for (const l of lines('way', y.id)) { wv += l.length; for (let i = 1; i < l.length; i += 1) km += Math.hypot(l[i].x - l[i - 1].x, l[i].y - l[i - 1].y) / 1e5; }
   const J = model.data.get('junctions') as any[];
-  Object.assign(out, { town: spec, back: (globalThis as any).__faBack ?? 0, faces: nf, wallV, gates: gatesN, setV, stripM2: Math.round(stripA), offWidth: [qn(0), qn(0.01), qn(0.5), qn(0.99), qn(1)], ways: ways.length, sec: ways.filter((y) => y.class === 'secondary' || y.class === 'lane').length, wayV: wv, wayKm: Math.round(km * 1000) / 1000, junctions: J.length, bad });
+  Object.assign(out, { town: spec, back: ((b) => { (globalThis as any).__faBack = 0; return b; })((globalThis as any).__faBack ?? 0), faces: nf, wallV, gates: gatesN, setV, stripM2: Math.round(stripA), offWidth: [qn(0), qn(0.01), qn(0.5), qn(0.99), qn(1)], ways: ways.length, sec: ways.filter((y) => y.class === 'secondary' || y.class === 'lane').length, wayV: wv, wayKm: Math.round(km * 1000) / 1000, junctions: J.length, bad });
   if (FULL) { const bl = model.data.get('blocks') as any[] ?? []; const la = model.data.get('lanes') as any[] ?? []; let lv = 0; let lkm = 0; let bent = 0; for (const y of la) for (const l of lines('way', y.id)) { lv += l.length; for (let i = 1; i < l.length; i += 1) { lkm += Math.hypot(l[i].x - l[i - 1].x, l[i].y - l[i - 1].y) / 1e5; if (i + 1 < l.length) { const ux = l[i].x - l[i - 1].x; const uy = l[i].y - l[i - 1].y; const vx = l[i + 1].x - l[i].x; const vy = l[i + 1].y - l[i].y; if (Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) > 0.7) bent += 1; } } }
     out.districts = (model.data.get('districts') ?? []).length; out.blocks = bl.length; out.lanes = la.length; out.laneV = lv; out.laneKm = Math.round(lkm * 1000) / 1000; out.sharp = bent; }
   console.log(JSON.stringify(out));

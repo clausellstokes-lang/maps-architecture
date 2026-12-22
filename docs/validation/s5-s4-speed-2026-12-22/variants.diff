@@ -1,0 +1,72 @@
+33184c33184
+< function reoffset(line, radiusCm, pins, core) {
+---
+> function reoffset__0(line, radiusCm, pins, core) {
+33213a33214,33222
+> 
+> function reoffset(line, radiusCm, pins, core2) {
+>   if (process.env.FA_REOFF === "jit") { const v = reoffset__0(line, radiusCm, pins, core2); if (!v.ok) return v; let h = Number(process.env.FA_SEED ?? 1) * 7919; const J = () => { h = (h * 1103515245 + 12345) % 2147483648; return (h >> 16) % 3 - 1; }; return { ...v, value: v.value.map((p) => pins.some((q) => q.x === p.x && q.y === p.y) ? p : { x: p.x + J(), y: p.y + J() }) }; }
+>   if (process.env.FA_REOFF !== "1") return reoffset__0(line, radiusCm, pins, core2);
+>   const was = PLAIN.rungs; PLAIN.rungs = false; const a = reoffset__0(line, radiusCm, pins, core2); PLAIN.rungs = true; const b = reoffset__0(line, radiusCm, pins, core2); PLAIN.rungs = was;
+>   const far = (P, Q) => { let m = 0, at = null; for (const p of P) { const d = distToRing(p, Q); if (d > m) { m = d; at = p; } } return [Math.round(m * 10) / 10, at && at.x, at && at.y]; };
+>   console.log("REOFF", a.ok, b.ok, a.ok ? a.value.length : a.detail, b.ok ? b.value.length : b.detail, "input", line.length, a.ok && b.ok ? JSON.stringify([far(a.value, b.value), far(b.value, a.value)]) : "");
+>   return was ? b : a;
+> }
+33690c33699,33700
+<     const re = reoffset(l, band2, on, core);
+---
+>     let re = reoffset(l, band2, on, core);
+>     if (process.env.FA_CLEAN === "1" && re.ok) { const W = 100; const isP = (q) => on.some((p) => p.x === q.x && p.y === q.y); const o = []; for (const q of re.value) { const l = o[o.length - 1]; if (l !== undefined && Math.hypot(l.x - q.x, l.y - q.y) < W) { if (!isP(q)) continue; if (!isP(l)) { o[o.length - 1] = q; continue; } } o.push(q); } while (o.length > 3 && !isP(o[o.length - 1]) && Math.hypot(o[0].x - o[o.length - 1].x, o[0].y - o[o.length - 1].y) < W) o.pop(); re = { ...re, value: o }; }
+33691a33702
+>     console.log("RUNG", reWhy);
+33744c33755
+<   const simp = simplifyInBand(line, ring0, band2, cells, barred, pins);
+---
+>   const simp = rungs.some((r) => r.held) && process.env.FA_STEADY ? steady(line, ring0, band2, cells, barred, pins) : simplifyInBand(line, ring0, band2, cells, barred, pins);
+33865a33877,33900
+> function steady(line, ring0, band, cells, barred, pins) {
+>   const form = process.env.FA_STEADY; const DD = (a, b) => Math.hypot(a.x - b.x, a.y - b.y); const K = (p) => `${p.x},${p.y}`; const n0 = line.length;
+>   // the line from a fixed corner: its first pin in the order of position, else its leftmost point
+>   const start = (L) => { let b = -1; for (let i = 0; i < L.length; i++) { const pi = pins.has(K(L[i])), pb = b >= 0 && pins.has(K(L[b])); if (b < 0 || (pi && !pb) || (pi === pb && (L[i].x < L[b].x || (L[i].x === L[b].x && L[i].y < L[b].y)))) b = i; } return [...L.slice(b), ...L.slice(0, b)]; };
+>   const say = (what, r) => { console.log("STEADY", form, what, n0, "->", r === null ? null : r.length); return r; };
+>   if (form === "1") {
+>     const L = start(line); const n = L.length; const held = L.map((p) => pins.has(K(p))); const prev = L.map((_, i) => (i + n - 1) % n), next = L.map((_, i) => (i + 1) % n), alive = L.map(() => true); let left = n; const no = new Set(); const from = L.map(() => []);
+>     const D = (a, b) => Math.hypot(L[a].x - L[b].x, L[a].y - L[b].y); const limit = bandLimit(band);
+>     const cosA = Math.cos(cells.minAngleCdeg / 18000 * Math.PI);
+>     for (;;) { let best = -1, bk = Infinity; for (let i = 0; i < n; i++) { if (!alive[i] || held[i] || no.has(i) || left <= 3) continue; const a = prev[i], c = next[i]; const la = D(a, i), lc = D(i, c); const sharp = ((L[a].x - L[i].x) * (L[c].x - L[i].x) + (L[a].y - L[i].y) * (L[c].y - L[i].y)) / (la * lc || 1) > cosA; if (!(la < cells.minSegmentCm - 100 || lc < cells.minSegmentCm - 100 || sharp)) continue; const ar = Math.abs(orient2d(L[a].x, L[a].y, L[i].x, L[i].y, L[c].x, L[c].y)); const k = Math.round(ar / 4e4 / 4); if (k < bk) { bk = k; best = i; } }
+>       if (best < 0) break; const a = prev[best], c = next[best]; if (!sideHolds(L[a], L[c], ring0, limit)) { no.add(best); continue; } next[a] = c; prev[c] = a; alive[best] = false; left--; no.delete(a); no.delete(c); }
+>     const out = L.filter((_, i) => alive[i]); return say("areas in steps", simplifyInBand(out, ring0, band, cells, barred, pins));
+>   }
+>   // form 2: the feet of marks every 25 m of the boundary as given, in the line's order; the pins kept
+>   const at = []; const n = line.length; const cum = [0]; for (let i = 0; i < n; i++) cum.push(cum[i] + DD(line[i], line[(i + 1) % n]));
+>   const foot = (q) => { let b = Infinity, t = 0, P = null; for (let i = 0; i < n; i++) { const a = line[i], c = line[(i + 1) % n]; const f = footOn2(q, a, c); if (f.d2 < b) { b = f.d2; const ux = c.x - a.x, uy = c.y - a.y, l2 = ux * ux + uy * uy; const u = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((q.x - a.x) * ux + (q.y - a.y) * uy) / l2)); P = { x: Math.round(a.x + u * ux), y: Math.round(a.y + u * uy) }; t = cum[i] + u * Math.sqrt(l2); } } return { t, P }; };
+>   const pitch = Number(process.env.FA_PITCH ?? 2500); const marks = []; const R = start(ring0); let carry = 0; for (let i = 0; i < R.length; i++) { const a = R[i], c = R[(i + 1) % R.length]; const l = DD(a, c); for (let s = carry === 0 ? 0 : pitch - carry; s < l; s += pitch) marks.push({ x: a.x + (c.x - a.x) * s / l, y: a.y + (c.y - a.y) * s / l }); carry = (carry + l) % pitch; }
+>   const pinned = line.map((p, i) => ({ t: cum[i], P: p, pin: pins.has(K(p)) })).filter((q) => q.pin);
+>   for (const m of marks) { const f = foot(m); if (!pinned.some((q) => DD(q.P, f.P) < 1000)) at.push(f); }
+>   const all = [...pinned, ...at].sort((p, q) => p.t - q.t || (p.pin ? -1 : 1)).map((q) => q.P); const pts = all.filter((p, i) => i === 0 || K(p) !== K(all[i - 1])); if (pts.length > 1 && K(pts[0]) === K(pts[pts.length - 1])) pts.pop();
+>   // a side that leaves the band takes the line's own farthest point back
+>   for (let g = 0; g < 200; g++) { const j = pts.findIndex((p, i) => !sideHolds(p, pts[(i + 1) % pts.length], ring0, bandLimit(band))); if (j < 0) break; const a = pts[j], c = pts[(j + 1) % pts.length]; const ta = foot(a).t, tc = foot(c).t; let w = -1, wd = 1; for (let i = 0; i < n; i++) { const inn = ta < tc ? cum[i] > ta && cum[i] < tc : cum[i] > ta || cum[i] < tc; if (!inn) continue; const d = footOn2(line[i], a, c).d2; if (d > wd) { wd = d; w = i; } } if (w < 0) break; pts.splice(j + 1, 0, line[w]); }
+>   return say("feet " + pts.length, simplifyInBand(pts, ring0, band, cells, barred, pins));
+> }
+34245a34281,34282
+>     const own = process.env.FA_ONE === "1" ? [...corridors].find(([, c0]) => c0.stop.gate === x.gate && stops.includes(c0.stop)) : void 0;
+>     if (own !== void 0) { regions[own[0]] = c.value; corridors.set(own[0], { stop: { ...own[1].stop, path: x.path }, rings: c.value }); continue; }
+34325a34363
+>     if (w === null && T !== null) console.log("CHORD", Math.round(Math.sqrt(d2(T, end))), side);
+34753c34791
+<     globalThis.__faBack = (globalThis.__faBack ?? 0) + 1;
+---
+>     console.log("BACK", strips.code, strips.detail), globalThis.__faBack = (globalThis.__faBack ?? 0) + 1;
+36920c36958
+<   if (!traced.ok && traced.detail.startsWith(CARRIED_OVER)) {
+---
+>   if (!traced.ok && traced.detail.startsWith(CARRIED_OVER)) { console.log("BAND", traced.detail);
+36941c36979
+<     globalThis.__faBack = (globalThis.__faBack ?? 0) + 1;
+---
+>     console.log("BACK", strips.code, strips.detail), globalThis.__faBack = (globalThis.__faBack ?? 0) + 1;
+46602c46640
+<  */
+---
+>  */
+\ No newline at end of file

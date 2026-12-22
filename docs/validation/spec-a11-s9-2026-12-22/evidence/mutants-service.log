@@ -1,0 +1,98 @@
+hs.jsonl skeleton faces 14 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.45, bare 0, through the step 14, furthest move 0.147 cm       
+stars9.jsonl skeleton faces 9 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.42, bare 0, through the step 9, furthest move 0.414 cm       
+conv26.lost.jsonl skeleton faces 271 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.47, bare 0, through the step 271, furthest move 0.704 cm       
+stars11.jsonl skeleton faces 11 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.50, bare 0, through the step 11, furthest move 0.796 cm       
+h12.jsonl skeleton faces 2 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.35, bare 2, through the step 0, furthest move 0.000 cm       
+reported.jsonl skeleton faces 4 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.54, bare 1, through the step 3, furthest move 0.137 cm       
+hs.jsonl skeleton-eps faces 14 lost 0        
+stars9.jsonl skeleton-eps faces 9 lost 0        
+conv26.lost.jsonl skeleton-eps faces 271 lost 0        
+stars11.jsonl skeleton-eps faces 11 lost 0        
+h12.jsonl skeleton-eps faces 2 lost 1       relief-3000/coarse/285/S3#0~1.29#0: face 0 is open at node 1 
+reported.jsonl skeleton-eps faces 4 lost 0        
+hs.jsonl skeleton-near faces 14 lost 0        
+stars9.jsonl skeleton-near faces 9 lost 0        
+conv26.lost.jsonl skeleton-near faces 271 lost 6       conv-2#4008#0: arc 5 crosses arc 8     conv-2#10234#0: face 0 is open at node 1     conv-2#13823#0: arc 5 crosses arc 7 
+stars11.jsonl skeleton-near faces 11 lost 0        
+h12.jsonl skeleton-near faces 2 lost 1       relief-3000/coarse/285/S3#0~1.29#0: face 0 is open at node 1 
+reported.jsonl skeleton-near faces 4 lost 0        
+hs.jsonl skeleton-nostep faces 14 lost 14       above/multi-13#231#0: arc 7 crosses arc 11     above/multi-13#1800#0: arc 0 crosses arc 15     above/multi-2#257#0: arc 4 crosses arc 6 
+stars9.jsonl skeleton-nostep faces 9 lost 9       regstar-1#521#0: arc 12 crosses arc 13     regstar-1#2456#0: arc 13 crosses arc 21     regstar-2#8420#0: arc 8 crosses arc 18 
+conv26.lost.jsonl skeleton-nostep faces 271 lost 271       conv-2#3#0: arc 1 crosses arc 6     conv-2#4#0: arc 2 crosses arc 4     conv-2#314#0: arc 1 crosses arc 6 
+stars11.jsonl skeleton-nostep faces 11 lost 11       conv-16051#37927#0: arc 0 crosses arc 8     conv20-13545#2364#0: arc 3 crosses arc 18     conv20-13545#9171#0: arc 1 crosses arc 16 
+h12.jsonl skeleton-nostep faces 2 lost 0        
+reported.jsonl skeleton-nostep faces 4 lost 3       multi-1#1383#0: arc 4 crosses arc 18     multi-2#9#0: arc 3 crosses arc 4     multi-2#257#0: arc 4 crosses arc 6 
+hs.jsonl skeleton-no5mm faces 14 lost 0        
+stars9.jsonl skeleton-no5mm faces 9 lost 1       regstar-1#2456#0: arc 13 crosses arc 21 
+conv26.lost.jsonl skeleton-no5mm faces 271 lost 1       conv-2#19642#0: arc 4 crosses arc 6 
+stars11.jsonl skeleton-no5mm faces 11 lost 0        
+h12.jsonl skeleton-no5mm faces 2 lost 0        
+reported.jsonl skeleton-no5mm faces 4 lost 0        
+hs.jsonl skeleton-no1cm faces 14 lost 0        
+stars9.jsonl skeleton-no1cm faces 9 lost 0        
+conv26.lost.jsonl skeleton-no1cm faces 271 lost 0        
+stars11.jsonl skeleton-no1cm faces 11 lost 1       regstar-16920#8774#0: arc 17 crosses arc 32 
+h12.jsonl skeleton-no1cm faces 2 lost 0        
+reported.jsonl skeleton-no1cm faces 4 lost 0        
+hs.jsonl skeleton-noraw faces 14 lost 0        
+stars9.jsonl skeleton-noraw faces 9 lost 0        
+conv26.lost.jsonl skeleton-noraw faces 271 lost 0        
+stars11.jsonl skeleton-noraw faces 11 lost 0        
+h12.jsonl skeleton-noraw faces 2 lost 0        
+reported.jsonl skeleton-noraw faces 4 lost 0        
+hs.jsonl skeleton-nullout faces 14 lost 0        
+stars9.jsonl skeleton-nullout faces 9 lost 0        
+conv26.lost.jsonl skeleton-nullout faces 271 lost 0        
+stars11.jsonl skeleton-nullout faces 11 lost 0        
+h12.jsonl skeleton-nullout faces 2 lost 0        
+reported.jsonl skeleton-nullout faces 4 lost 0        
+hs.jsonl skeleton-fold faces 14 lost 0        
+stars9.jsonl skeleton-fold faces 9 lost 0        
+conv26.lost.jsonl skeleton-fold faces 271 lost 0        
+stars11.jsonl skeleton-fold faces 11 lost 0        
+h12.jsonl skeleton-fold faces 2 lost 0        
+reported.jsonl skeleton-fold faces 4 lost 0        
+hs.jsonl skeleton-d05 faces 14 lost 3       above/multi-13#231#0: arc 7 crosses arc 11     band/multi-1#1383#0: arc 4 crosses arc 18     band/multi-6#52#0: arc 0 crosses arc 9 
+stars9.jsonl skeleton-d05 faces 9 lost 1       regstar-101#250#0: arc 18 crosses arc 31 
+conv26.lost.jsonl skeleton-d05 faces 271 lost 11       conv-2#1752#0: arc 1 crosses arc 5     conv-2#3386#0: arc 0 crosses arc 8     conv-2#16085#0: arc 2 crosses arc 4 
+stars11.jsonl skeleton-d05 faces 11 lost 2       conv-16051#37927#0: arc 0 crosses arc 8     conv20-13545#9171#0: arc 1 crosses arc 16 
+h12.jsonl skeleton-d05 faces 2 lost 0        
+reported.jsonl skeleton-d05 faces 4 lost 1       multi-1#1383#0: arc 4 crosses arc 18 
+hs.jsonl skeleton-rounds1 faces 14 lost 0        
+stars9.jsonl skeleton-rounds1 faces 9 lost 2       regstar-2#12287#0: arc 18 crosses arc 30     regstar-9#25323#0: arc 10 crosses arc 27 
+conv26.lost.jsonl skeleton-rounds1 faces 271 lost 0        
+stars11.jsonl skeleton-rounds1 faces 11 lost 1       conv20-24210#4962#0: arc 7 crosses arc 14 
+h12.jsonl skeleton-rounds1 faces 2 lost 0        
+reported.jsonl skeleton-rounds1 faces 4 lost 0        
+hs.jsonl skeleton-rounds8 faces 14 lost 0        
+stars9.jsonl skeleton-rounds8 faces 9 lost 0        
+conv26.lost.jsonl skeleton-rounds8 faces 271 lost 0        
+stars11.jsonl skeleton-rounds8 faces 11 lost 0        
+h12.jsonl skeleton-rounds8 faces 2 lost 0        
+reported.jsonl skeleton-rounds8 faces 4 lost 0        
+hs.jsonl skeleton-unscaled faces 14 lost 0        
+stars9.jsonl skeleton-unscaled faces 9 lost 0        
+conv26.lost.jsonl skeleton-unscaled faces 271 lost 0        
+stars11.jsonl skeleton-unscaled faces 11 lost 0        
+h12.jsonl skeleton-unscaled faces 2 lost 0        
+reported.jsonl skeleton-unscaled faces 4 lost 0        
+hs.jsonl skeleton-ownside faces 14 lost 0        
+stars9.jsonl skeleton-ownside faces 9 lost 6       regstar-1#2456#0: arc 13 crosses arc 21     regstar-2#8420#0: arc 8 crosses arc 18     regstar-2#16448#0: arc 4 crosses arc 34 
+conv26.lost.jsonl skeleton-ownside faces 271 lost 112       conv-2#3#0: arc 1 crosses arc 6     conv-2#314#0: arc 1 crosses arc 6     conv-2#1752#0: arc 1 crosses arc 5 
+stars11.jsonl skeleton-ownside faces 11 lost 4       conv20-13545#9171#0: arc 1 crosses arc 16     conv20-13545#9853#0: arc 2 crosses arc 7     convisl-30644#17821#0: arc 0 crosses arc 6 
+h12.jsonl skeleton-ownside faces 2 lost 0        
+reported.jsonl skeleton-ownside faces 4 lost 0        
+hs.jsonl skeleton-far faces 14 lost 14       above/multi-13#231#0: arc 7 crosses arc 11     above/multi-13#1800#0: arc 0 crosses arc 15     above/multi-2#257#0: arc 4 crosses arc 6 
+stars9.jsonl skeleton-far faces 9 lost 5       regstar-1#2456#0: arc 13 crosses arc 21     regstar-2#12287#0: arc 18 crosses arc 30     regstar-2#39013#0: arc 0 crosses arc 39 
+conv26.lost.jsonl skeleton-far faces 271 lost 142       conv-2#3#0: arc 1 crosses arc 6     conv-2#314#0: arc 1 crosses arc 6     conv-2#1752#0: arc 1 crosses arc 5 
+stars11.jsonl skeleton-far faces 11 lost 6       conv20-13545#2364#0: arc 3 crosses arc 18     conv20-13545#9171#0: arc 1 crosses arc 16     conv20-13545#9853#0: arc 2 crosses arc 7 
+h12.jsonl skeleton-far faces 2 lost 0        
+reported.jsonl skeleton-far faces 4 lost 3       multi-1#1383#0: arc 4 crosses arc 18     multi-2#9#0: arc 3 crosses arc 4     multi-2#257#0: arc 4 crosses arc 6 
+hs.jsonl skeleton-notouch faces 14 lost 0        
+stars9.jsonl skeleton-notouch faces 9 lost 0        
+conv26.lost.jsonl skeleton-notouch faces 271 lost 0        
+stars11.jsonl skeleton-notouch faces 11 lost 1       multi2-12120#1880#0: edge 8 crosses arc 0 
+h12.jsonl skeleton-notouch faces 2 lost 0        
+reported.jsonl skeleton-notouch faces 4 lost 0        
+hr.jsonl skeleton faces 93 lost 0 independent fails 0, spine≠regions 0, worst share of the law 0.65, bare 93, through the step 0, furthest move 0.000 cm       
+hr.jsonl skeleton-eps faces 93 lost 80       relief-3000/coarse/273/S3#0~11.0#0: face 166 is open at node 167     relief-3000/coarse/273/S3#0~11.1#0: face 166 is open at node 167     relief-3000/coarse/273/S3#0~11.2#0: face 168 is open at node 169 

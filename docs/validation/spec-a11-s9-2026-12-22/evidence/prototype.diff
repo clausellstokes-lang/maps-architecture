@@ -1,0 +1,267 @@
+diff --git a/plat/packages/kernel/src/skeleton/coalesce.ts b/plat/packages/kernel/src/skeleton/coalesce.ts
+index 369e801a..27a378c8 100644
+--- a/plat/packages/kernel/src/skeleton/coalesce.ts
++++ b/plat/packages/kernel/src/skeleton/coalesce.ts
+@@ -61,8 +61,8 @@ function fit(L: Lines, lines: readonly number[], px: number, py: number, pt: num
+   return [px + qx.value, py + qy.value, pt + qt.value];
+ }
+ 
+-/** Does (x, y, t) lie within the height tolerance of every line, and within 1 cm of every node it replaces? */
+-function holds(L: Lines, lines: readonly number[], nodes: readonly RawNode[], members: readonly number[], x: number, y: number, t: number): boolean {
++/** Does (x, y, t) lie within the height tolerance of every line, and within the coalescing radius of every node it replaces? */
++function holds(L: Lines, lines: readonly number[], nodes: readonly RawNode[], members: readonly number[], radius: number, x: number, y: number, t: number): boolean {
+   if (!(t > 0)) return false;
+   for (const g of lines) {
+     const h = L.nx[g] * x + L.ny[g] * y - L.c[g] - t;
+@@ -70,21 +70,22 @@ function holds(L: Lines, lines: readonly number[], nodes: readonly RawNode[], me
+   }
+   for (const m of members) {
+     const q = nodes[m];
+-    if (!((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) <= COALESCE_CM * COALESCE_CM)) return false;
++    if (!((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) <= radius * radius)) return false;
+   }
+   return true;
+ }
+ 
+ /**
+  * The coalesced graph, or null when nothing merges (or a merge would join two arcs). Nodes 0 … n − 1 (the input
+- * vertices) keep their indices; the other nodes are renumbered in their first order.
++ * vertices) keep their indices; the other nodes are renumbered in their first order. `radius` is §3.8's 1 cm; the fine
++ * reading's last step asks for less (skeleton.ts).
+  */
+-export function coalesce(g: RawGraph, n: number, L: Lines): RawGraph | null {
++export function coalesce(g: RawGraph, n: number, L: Lines, radius: number = COALESCE_CM): RawGraph | null {
+   const { nodes, arcs } = g;
+   const near = (a: number, b: number): boolean => {
+     const dx = nodes[a].x - nodes[b].x;
+     const dy = nodes[a].y - nodes[b].y;
+-    return dx * dx + dy * dy <= COALESCE_CM * COALESCE_CM;
++    return dx * dx + dy * dy <= radius * radius;
+   };
+   const short: number[] = [];
+   for (let k = 0; k < arcs.length; k += 1) {
+@@ -153,8 +154,8 @@ export function coalesce(g: RawGraph, n: number, L: Lines): RawGraph | null {
+     my *= w;
+     mt *= w;
+     const f = fit(L, facesOf[r], mx, my, mt);
+-    if (f !== null && holds(L, facesOf[r], nodes, ms, f[0], f[1], f[2])) merged.set(r, { x: f[0], y: f[1], t: f[2] });
+-    else if (holds(L, facesOf[r], nodes, ms, mx, my, mt)) merged.set(r, { x: mx, y: my, t: mt });
++    if (f !== null && holds(L, facesOf[r], nodes, ms, radius, f[0], f[1], f[2])) merged.set(r, { x: f[0], y: f[1], t: f[2] });
++    else if (holds(L, facesOf[r], nodes, ms, radius, mx, my, mt)) merged.set(r, { x: mx, y: my, t: mt });
+   }
+   if (merged.size === 0) return null;
+   // renumber: the input vertices first, then each kept node or merged cluster at its first member
+diff --git a/plat/packages/kernel/src/skeleton/engine.ts b/plat/packages/kernel/src/skeleton/engine.ts
+index 8b1a9a56..ae1f1286 100644
+--- a/plat/packages/kernel/src/skeleton/engine.ts
++++ b/plat/packages/kernel/src/skeleton/engine.ts
+@@ -64,6 +64,8 @@ const SCALE = 1_099_511_627_776;
+ /** The coincidence scale: 10⁻⁹ of the rings' extent, at least 10⁻⁵ cm — far above rounding, far below 1 mm. */
+ const EPS_REL = 1e-9;
+ const EPS_MIN = 1e-5;
++/** The fine reading's: some 27 units in the last place of 2²⁴, the largest coordinate a face relative to its own corner has, whatever the extent. */
++const EPS_FINE = 1e-7;
+ 
+ /** The millimetre rules' 1 mm (C-0168 (4)): in position, and in offset time for the near miss's moment. */
+ const NEAR_CM = 0.1;
+@@ -252,14 +254,15 @@ function turnK(L: Lines, a: number, b: number): number {
+  * joins a neighbouring vertex within 1 cm of an event and reads an order within 1° by alternation; `coalescing`, taken
+  * only after both give none, is the tolerant reading with §3.8's 1 mm / 1 cm coalescing of events applied at the event.
+  */
+-export type EngineReading = 'strict' | 'tolerant' | 'coalescing';
++export type EngineReading = 'strict' | 'tolerant' | 'coalescing' | 'fine';
+ 
+ /**
+  * Runs the wavefront to its end. `limit` is the event law (the caller passes §3.8's 4 · (n + r) + 64, or a larger
+  * table law, less what an earlier reading of the same rings spent); the result is complete only with status `ok`.
+  */
+ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks = {}, reading: EngineReading = 'strict'): EngineResult {
+-  const tolerant = reading !== 'strict';
++  const tolerant = reading === 'tolerant' || reading === 'coalescing';
++  const fine = reading === 'fine';
+   const coalescing = reading === 'coalescing';
+   const L = buildLines(inp);
+   const n = inp.xs.length;
+@@ -268,7 +271,7 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks =
+     if (inp.xs[i] > extent) extent = inp.xs[i];
+     if (inp.ys[i] > extent) extent = inp.ys[i];
+   }
+-  const eps = extent * EPS_REL > EPS_MIN ? extent * EPS_REL : EPS_MIN;
++  const eps = fine ? EPS_FINE : extent * EPS_REL > EPS_MIN ? extent * EPS_REL : EPS_MIN;
+   const nodes: RawNode[] = [];
+   const arcs: RawArc[] = [];
+   for (let i = 0; i < n; i += 1) nodes.push({ x: inp.xs[i], y: inp.ys[i], t: 0 });
+@@ -631,7 +634,7 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks =
+       const dp = Math.sqrt((ppx - x.x0) * (ppx - x.x0) + (ppy - x.y0) * (ppy - x.y0));
+       const dq = Math.sqrt((qpx - x.x0) * (qpx - x.x0) + (qpy - x.y0) * (qpy - x.y0));
+       let ok: boolean;
+-      if (Math.abs(dp - dq) <= eps || (Math.abs(dp - dq) <= NEAR_CM && !crack(p.a, q.b))) ok = resolve(T, (ppx + qpx) * 0.5, (ppy + qpy) * 0.5, [x, p, q], []);
++      if (Math.abs(dp - dq) <= eps || (!fine && Math.abs(dp - dq) <= NEAR_CM && !crack(p.a, q.b))) ok = resolve(T, (ppx + qpx) * 0.5, (ppy + qpy) * 0.5, [x, p, q], []);
+       else if (dp < dq) ok = resolve(T, ppx, ppy, [x, p], []);
+       else ok = resolve(T, qpx, qpy, [x, q], []);
+       if (!ok) return result('pairing');
+@@ -675,7 +678,8 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks =
+             hit = u;
+             break;
+           }
+-          // just past an end: a near miss of the end vertex, kept aside
++          // just past an end: a near miss of the end vertex, kept aside (the fine reading joins only what coincides)
++          if (fine) continue;
+           if (sq < sa && sq >= sa - NEAR_CM) near.push({ t: te, x: c.qx, y: c.qy, u: v, v: null, target: u });
+           else if (sq > sb && sq <= sb + NEAR_CM) near.push({ t: te, x: c.qx, y: c.qy, u: v, v: null, target: u.next });
+         }
+diff --git a/plat/packages/kernel/src/skeleton/skeleton.ts b/plat/packages/kernel/src/skeleton/skeleton.ts
+index 9d419d83..227b7148 100644
+--- a/plat/packages/kernel/src/skeleton/skeleton.ts
++++ b/plat/packages/kernel/src/skeleton/skeleton.ts
+@@ -23,8 +23,12 @@ import type {
+   SkeletonOptions,
+   SkeletonUse,
+ } from './types.js';
++import { uncross } from './uncross.js';
+ import { validateSkeleton } from './validate.js';
+ 
++/** Half of §3.8's 1 cm: contracting less keeps a merged node on its own side of the arcs beside it (the fine reading). */
++const UNCROSS_CM = 0.5;
++
+ /** Each reader's downgrade (§3.8). */
+ export const DOWNGRADE_OF: Readonly<Record<SkeletonUse, DowngradePath>> = Object.freeze({
+   roof: 'plainRoof',
+@@ -92,13 +96,17 @@ export function runSkeleton<A = unknown>(
+   const lines = buildLines(input);
+   let first: SkeletonFailure | null = null;
+   let spent = 0;
+-  for (const reading of ['strict', 'tolerant', 'coalescing'] as readonly EngineReading[]) {
+-    // one law for every reading of the rings: a later reading runs under what the earlier ones left
+-    const run = runEngine(input, limit - spent, hooks, reading);
++  for (const reading of ['strict', 'tolerant', 'coalescing', 'fine'] as readonly EngineReading[]) {
++    // one law for every reading of the rings: a later reading runs under what the earlier ones left, and the two middle
++    // ones leave the last a quarter of the law's floor, more than a run that ends needs — a middle reading that does not
++    // end (its joins can undo one another) would otherwise spend the law and the last reading never run
++    const law = (reading === 'tolerant' || reading === 'coalescing' ? limit - floor / 4 : limit) - spent;
++    if (law <= 0) continue;
++    const run = runEngine(input, law, hooks, reading);
+     spent += run.events;
+     if (run.status === 'workLimit') {
+       if (first === null) return downgrade(rings, use, { code: 'E_WORK_LIMIT', count: spent, limit }, spent, opts);
+-      break;
++      continue;
+     }
+     const graphOf = (g: RawGraph): SkeletonGraph => ({
+       kind: 'skeleton',
+@@ -113,7 +121,13 @@ export function runSkeleton<A = unknown>(
+     // §3.8's coalescing first (C-0168 (4)); the engine's own graph when the coalesced one does not validate
+     const raw: RawGraph = { nodes: run.nodes, arcs: run.arcs };
+     const merged = run.status === 'ok' ? coalesce(raw, n, lines) : null;
+-    for (const g of merged === null ? [raw] : [merged, raw]) {
++    const graphs: RawGraph[] = merged === null ? [raw] : [merged, raw];
++    if (reading === 'fine' && run.status === 'ok') {
++      // the crossings that only the validator's millimetre grid shows undone: on the graph coalesced
++      // within UNCROSS_CM, then within §3.8's 1 cm, then on the engine's own
++      for (const g of [coalesce(raw, n, lines, UNCROSS_CM) ?? raw, merged ?? raw, raw]) graphs.push(uncross(g, n, ringStart) ?? g);
++    }
++    for (const g of graphs) {
+       const graph = graphOf(g);
+       const verdict = validateSkeleton(graph);
+       if (!verdict.ok) {
+diff --git a/plat/packages/kernel/src/skeleton/uncross.ts b/plat/packages/kernel/src/skeleton/uncross.ts
+new file mode 100644
+index 00000000..8e57b0b1
+--- /dev/null
++++ b/plat/packages/kernel/src/skeleton/uncross.ts
+@@ -0,0 +1,82 @@
++// The fine reading's last step (M0-a-11, hardening round S9). The validator reads planarity on nodes rounded to the
++// millimetre (§3.8 (1)), so a node standing a fraction of a millimetre from an arc it does not end can round to the
++// arc's other side, and the two arcs then cross on that grid though the skeleton is planar. Here every pair of segments
++// that crosses or touches on the grid away from a shared end is undone: of the pair's four ends, the interior node that
++// has least to travel is put 1.5 mm from the other segment, on the side where its own segment comes from. No node, arc
++// or face label is added, removed or joined; the validator, unchanged, judges the graph that comes out.
++import { ratio } from '../num/index.js';
++import type { RawGraph } from './coalesce.js';
++import { orientI } from './validate.js';
++
++/** More than √2 · 1 mm, the most two roundings to the millimetre grid move a node and a segment against each other. */
++const CLEAR_CM = 0.15;
++/** Undoing one crossing can make another; the validator judges what is left after this many rounds. */
++const ROUNDS = 64;
++/** 2⁴⁰: squared lengths of sub-centimetre arcs are scaled by it so ratio()'s floor of 1 reads them (exact). */
++const SCALE = 1_099_511_627_776;
++
++/**
++ * The graph with the crossings of the validator's grid undone, or null when the grid shows none. `ringStart` is the
++ * engine input's; nodes 0 … n − 1, the input vertices, never move. The order is the segments' own: arcs, then input edges.
++ */
++export function uncross(g: RawGraph, n: number, ringStart: Int32Array): RawGraph | null {
++  const nodes = g.nodes.map((q) => ({ ...q }));
++  const X = nodes.map((q) => Math.round(q.x * 10));
++  const Y = nodes.map((q) => Math.round(q.y * 10));
++  const segs: [number, number][] = g.arcs.map((e) => [e.a, e.b]);
++  for (let k = 0; k + 1 < ringStart.length; k += 1) {
++    for (let i = ringStart[k]; i < ringStart[k + 1]; i += 1) segs.push([i, i + 1 < ringStart[k + 1] ? i + 1 : ringStart[k]]);
++  }
++  const point = (a: number, b: number): boolean => X[a] === X[b] && Y[a] === Y[b];
++  /** Do the segments' boxes on the grid stay apart along one axis? */
++  const apart = (V: readonly number[], a: number, b: number, c: number, d: number): boolean =>
++    (V[a] > V[b] ? V[a] : V[b]) < (V[c] < V[d] ? V[c] : V[d]) || (V[c] > V[d] ? V[c] : V[d]) < (V[a] < V[b] ? V[a] : V[b]);
++  const orient = (a: number, b: number, c: number): number => orientI(X[a], Y[a], X[b], Y[b], X[c], Y[c]);
++  /** How far to move node p (its segment's other end q) along the normal of u → v, as a multiple of v − u turned left; null when undecided. */
++  const travel = (p: number, q: number, u: number, v: number): { f: number; d2: number } | null => {
++    if (p < n) return null;
++    const ux = nodes[v].x - nodes[u].x;
++    const uy = nodes[v].y - nodes[u].y;
++    const uu = ux * ux + uy * uy;
++    const off = (z: number): number => ux * (nodes[z].y - nodes[u].y) - uy * (nodes[z].x - nodes[u].x);
++    const side = off(q) !== 0 ? off(q) : off(p);
++    if (side === 0) return null;
++    const w = CLEAR_CM * Math.sqrt(uu);
++    const f = ratio(((side > 0 ? w : -w) - off(p)) * SCALE, uu * SCALE, 'count');
++    return f.ok ? { f: f.value, d2: f.value * f.value * uu } : null;
++  };
++  let any = false;
++  for (let round = 0; round < ROUNDS; round += 1) {
++    let moved = false;
++    for (let s = 0; s < g.arcs.length; s += 1) {
++      const [a, b] = segs[s];
++      for (let r = s + 1; r < segs.length; r += 1) {
++        const [c, d] = segs[r];
++        if (a === c || a === d || b === c || b === d) continue;
++        if (apart(X, a, b, c, d) || apart(Y, a, b, c, d) || point(a, b) || point(c, d)) continue;
++        const ab = orient(a, b, c) * orient(a, b, d);
++        const cd = orient(c, d, a) * orient(c, d, b);
++        if (ab > 0 || cd > 0) continue;
++        // the validator's exemption: a touch, not a crossing, of two segments with ends on one grid point
++        if (!(ab < 0 && cd < 0) && (point(a, c) || point(a, d) || point(b, c) || point(b, d))) continue;
++        let best: { p: number; u: number; v: number; f: number; d2: number } | null = null;
++        for (const [p, q, u, v] of [[c, d, a, b], [d, c, a, b], [a, b, c, d], [b, a, c, d]]) {
++          const t = travel(p, q, u, v);
++          if (t !== null && (best === null || t.d2 < best.d2)) best = { p, u, v, ...t };
++        }
++        if (best === null) continue;
++        const { p, u, v, f } = best;
++        const ux = nodes[v].x - nodes[u].x;
++        const uy = nodes[v].y - nodes[u].y;
++        nodes[p].x -= uy * f;
++        nodes[p].y += ux * f;
++        X[p] = Math.round(nodes[p].x * 10);
++        Y[p] = Math.round(nodes[p].y * 10);
++        moved = true;
++      }
++    }
++    if (!moved) break;
++    any = true;
++  }
++  return any ? { nodes, arcs: g.arcs } : null;
++}
+diff --git a/plat/packages/kernel/src/skeleton/validate.ts b/plat/packages/kernel/src/skeleton/validate.ts
+index 77a3976d..400a6316 100644
+--- a/plat/packages/kernel/src/skeleton/validate.ts
++++ b/plat/packages/kernel/src/skeleton/validate.ts
+@@ -34,7 +34,7 @@ function fail(check: ValidatorCheck, detail: string): SkeletonVerdict {
+ }
+ 
+ /** The sign of the orientation of three integer points, exact (doubles below 2²⁶ per difference, else BigInt). */
+-function orientI(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
++export function orientI(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): number {
+   const ux = bx - ax;
+   const uy = by - ay;
+   const vx = cx - ax;
