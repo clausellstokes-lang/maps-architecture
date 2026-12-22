@@ -1,5 +1,24 @@
 # HANDOFF — town-generator research program
 
+## RUNNING NOW — 2026-12-22 15:48Z (J819) — READ THIS BLOCK FIRST; THE STOPPED BLOCK BELOW STAYS THE TABLE OF WHAT EACH LANDING OWES, THE STANDING WORDS, THE DECLARED REDS AND THE PLAN
+
+**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The six stopped rounds are resumed; every one of them is a child session whose launch file is `workflows/lane-prompts/session-seats/children/launch-<letter>.md` and whose row is in `live.json` beside it:
+
+| child | session | branch | round |
+|---|---|---|---|
+| EG | session_01FE9mEt8idXAri8E83XVMSM | `wip/child-a05s16b` | M0-a-05 S16, the router's closing check (55 of its 82 steps were already finished in the stash) |
+| EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | M0-c-02 S7 → M0-c-04 S7 → M0-e-06 S5 |
+| EI | session_01FE9mEx8FhqZMGP1JXgyMt7 | `wip/child-e02s5b` | M0-e-02 S5 (fixes the red on main, Q210) → M0-c-05 S6 → M0-t-00 S2 → M0-e-04 S6 |
+| EJ | session_01FE9mEtsKT4KTs86So55b9y | `wip/child-a02s4b` | M0-a-06 S10, to be landed with M0-a-02 S4, which has passed |
+| EK | session_01FE9mEvshL8fdNrdomoty2C | `wip/child-c01s6b` | M0-c-01 S6's closing check |
+| EL | session_01FE9mEth3oozCaFMNUeEXoq | `wip/child-a11s8b` | M0-a-11 S8's closing check |
+
+**The watch:** the watch seat session_01FE9mEt6Ri36PocYFCKDNzL (hourly task trig_017DQypPSutkNfq8QhGJ4jcm at :43) and this seat's hourly heartbeat trig_013F31oN91cv5Skku1LyMTef at :47.
+
+**What changed since the stop:** tests in a one-lane container run at three workers (tools/test_budget.py, J819), so any figure below that says a chain takes hours at one worker is out of date. Entries not yet bound (round 2B, the contracts round) take the same words at their binding in place of 'at W=1'.
+
+**If this session is lost:** each child hands back to it by message; a new seat reads `python3 tools/session/watch_children.py`, lands what has a PASS, and resumes the rest from the branches in the table above (tools/session/takeover-settings.md).
+
 ## STOPPED — 2026-11-13 09:35Z (THE OWNER'S STOP FOR A CHANGE OF ACCOUNT, J813 – J818) — IF YOU ARE THE NEXT MANAGING SESSION, READ THIS BLOCK FIRST: IT IS THE STATE, AND IT REPLACES EVERY "RUNNING NOW" BLOCK BELOW
 
 **What happened.** The owner said, in the managing session at 08:36Z on 2026-11-13: *"Find a good stopping point for everything. Assume I'm going to pick this up in a different account lose nothing for seemless resume. When you have found a good stopping point, end that agent and task."* Everything this account ran has been ended: every round child, gate child and sweep child and the watch seat is ARCHIVED, both scheduled tasks are DISABLED (they never fire again), no agent seat is running, and the managing seat (session_01FE9mEtLt7vrTK6rqujyvUK, account 3) wrote this block as its last act. **Nothing is running anywhere.** You cannot see any of those sessions, containers, scheduled tasks or scratch folders, and you do not need to: the repository holds everything.

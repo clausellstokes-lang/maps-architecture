@@ -1,57 +1,14 @@
 {
- "parent": "PARENT — the next managing seat writes its own session id here (the seat of account 3, session_01FE9mEtLt7vrTK6rqujyvUK, stopped on 2026-11-13)",
+ "parent": "session_01FE9mEvMuSm9X13Ukybgpbt",
  "design_branch": "claude/great-galileo-b4mzbq",
  "silent_minutes": 90,
  "terminal_minutes": 45,
- "children": [],
- "stopped_2026_11_13": [
-  {
-   "create": "EG",
-   "resumes": "DV",
-   "branch": "wip/child-a05s14",
-   "snapshot": "c52082af",
-   "new_branch": "wip/child-a05s16b",
-   "launch_file": "launch-EG.md"
-  },
-  {
-   "create": "EH",
-   "resumes": "EC",
-   "branch": "wip/child-c02s7",
-   "snapshot": "855f25dd",
-   "new_branch": "wip/child-c02s7b",
-   "launch_file": "launch-EH.md"
-  },
-  {
-   "create": "EI",
-   "resumes": "EF",
-   "branch": "wip/child-e02s5",
-   "snapshot": "69329c7e",
-   "new_branch": "wip/child-e02s5b",
-   "launch_file": "launch-EI.md"
-  },
-  {
-   "create": "EJ",
-   "resumes": "ED",
-   "branch": "wip/child-a02s4",
-   "snapshot": "ccbf8696",
-   "new_branch": "wip/child-a02s4b",
-   "launch_file": "launch-EJ.md"
-  },
-  {
-   "create": "EK",
-   "resumes": "DZ",
-   "branch": "wip/child-a04s7",
-   "snapshot": "65274dad",
-   "new_branch": "wip/child-c01s6b",
-   "launch_file": "launch-EK.md"
-  },
-  {
-   "create": "EL",
-   "resumes": "EE",
-   "branch": "wip/child-d08s2",
-   "snapshot": "e679a412",
-   "new_branch": "wip/child-a11s8b",
-   "launch_file": "launch-EL.md"
-  }
+ "children": [
+  {"letter": "EG", "session": "session_01FE9mEt8idXAri8E83XVMSM", "branch": "wip/child-a05s16b", "created": "2026-12-22T15:46:15Z", "round": "M0-a-05 S16, the router round's closing check resumed (from child DV)", "lanes": ["build/M0-a-05-fix-s16", "check/M0-a-05-close-s16"]},
+  {"letter": "EH", "session": "session_01FE9mEuKxqRDPfemzh7agh4", "branch": "wip/child-c02s7b", "created": "2026-12-22T15:46:17Z", "round": "MERGED: M0-c-02 S7, M0-c-04 S7, M0-e-06 S5 (resumed from child EC)", "lanes": ["build/M0-c-02-fix-s7", "check/M0-c-02-close-s7", "build/M0-c-04-fix-s7", "check/M0-c-04-close-s7", "build/M0-e-06-fix-s5", "check/M0-e-06-close-s5"]},
+  {"letter": "EI", "session": "session_01FE9mEx8FhqZMGP1JXgyMt7", "branch": "wip/child-e02s5b", "created": "2026-12-22T15:46:20Z", "round": "MERGED: M0-e-02 S5, M0-c-05 S6, M0-t-00 S2, M0-e-04 S6 (resumed from child EF)", "lanes": ["build/M0-e-02-fix-s5", "check/M0-e-02-close-s5", "build/M0-c-05-fix-s6", "check/M0-c-05-close-s6", "build/M0-t-00-fix-s2", "check/M0-t-00-close-s2", "build/M0-e-04-fix-s6", "check/M0-e-04-close-s6"]},
+  {"letter": "EJ", "session": "session_01FE9mEtsKT4KTs86So55b9y", "branch": "wip/child-a02s4b", "created": "2026-12-22T15:46:23Z", "round": "MERGED: M0-a-02 S4 (passed on 2026-11-13), M0-a-06 S10 (resumed from child ED)", "lanes": ["build/M0-a-06-fix-s10", "check/M0-a-06-close-s10"]},
+  {"letter": "EK", "session": "session_01FE9mEvshL8fdNrdomoty2C", "branch": "wip/child-c01s6b", "created": "2026-12-22T15:46:25Z", "round": "M0-c-01 S6, its closing check resumed (from child DZ)", "lanes": ["build/M0-c-01-fix-s6", "check/M0-c-01-close-s6"]},
+  {"letter": "EL", "session": "session_01FE9mEth3oozCaFMNUeEXoq", "branch": "wip/child-a11s8b", "created": "2026-12-22T15:46:28Z", "round": "M0-a-11 S8, its closing check resumed (from child EE)", "lanes": ["build/M0-a-11-fix-s8", "check/M0-a-11-close-s8"]}
  ]
 }
