@@ -1,0 +1,14 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import * as B from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/polygons.ts';
+import * as F from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+const reach = { x: 80000, y: 80000 }; const S: any = [['t.jsonl', 719, 25795, -1770], ['t-relief-60-coarse.jsonl', 411, -57417, -175694], ['t-relief-3000-default.jsonl', 317, -201870, 303221], ['t-relief-3000-default.jsonl', 980, -339498, 202391]];
+const why = (p: any) => p.ok ? `dropped ${JSON.stringify(p.value.dropped)} why ${p.value.fallbacks.map((f: any) => f.why).join()} rings ${p.value.reaches.flatMap((q: any) => q.parts.map((z: any) => z.rings.map((g: any) => g.length))).join('/')}` : p.detail; const save: any = {};
+for (const [f, seed, x, y] of S) { const r = readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((q) => q.s === seed); const c = r.bodies[0].course, w = r.bodies[0].widthProfile; let k = 0, bd = 1e18; c.forEach((q: any, i: number) => { const d = (q.x - x) ** 2 + (q.y - y) ** 2; if (d < bd) { bd = d; k = i; } });
+  for (const N of [6, 12, 25, 50]) { const a = Math.max(1, k - N), b = Math.min(c.length - 1, k + N); const course = c.slice(a, b).map((q: any) => ({ x: q.x - c[k].x, y: q.y - c[k].y })); if (course.some((q: any) => Math.abs(q.x) > 70000 || Math.abs(q.y) > 70000)) { console.log(seed, N, 'too wide'); continue; }
+    const body = () => ({ ...r.bodies[0], controls: undefined, course, widthProfile: Int32Array.from(w.slice(a, b)) }); const t = Date.now(); const pb: any = B.waterPolygons([body()] as any, reach, { slowOnly: true }); const ms = Date.now() - t; const pf: any = F.waterPolygons([body()] as any, reach, { slowOnly: true });
+    console.log(r.f, r.c, seed, 'N', N, 'pts', course.length, ms, 'ms | base', why(pb), '| fix', why(pf)); if (pb.ok && pb.value.dropped.length && !save[seed]) save[seed] = { course: course.map((q: any) => [q.x, q.y]), widths: w.slice(a, b) }; } }
+writeFileSync('slices.json', JSON.stringify(save)); console.log(Object.keys(save));
+// a jog by hand beside the square
+const sq = [{ x: -5000, y: -5000 }, { x: 5000, y: -5000 }, { x: 5000, y: 0 }, { x: 5040, y: 0 }, { x: 5040, y: 40 }, { x: 5000, y: 5000 }, { x: -5000, y: 5000 }] as any;
+const jog = [{ x: -5000, y: -5000 }, { x: 5000, y: -5000 }, { x: 5000, y: 0 }, { x: 5042, y: 8 }, { x: 5050, y: 46 }, { x: 9000, y: 3000 }, { x: -5000, y: 5000 }] as any;
+for (const g of [sq, jog]) { console.log('hand base', JSON.stringify(B.provedRings([g], reach, [])), 'fix', JSON.stringify(F.provedRings([g], reach, []))); }

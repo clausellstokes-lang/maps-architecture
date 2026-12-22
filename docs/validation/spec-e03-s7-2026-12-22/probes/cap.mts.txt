@@ -1,0 +1,17 @@
+// captures the river's bodies (course, widths) of a census town, S1's (1) and (3) only
+import { spikeRegistry } from '/home/user/maps-scratch/spec-wt/plat/bench/src/site/compose.ts';
+import { fixtureNamed, sized } from '/home/user/maps-scratch/spec-wt/plat/bench/src/site/fixtures.ts';
+import { run, baseArena } from '/home/user/maps-scratch/spec-wt/plat/packages/layout/src/index.ts';
+import { appendFileSync } from 'node:fs';
+const [fixture, config, a, b, step, out] = process.argv.slice(2);
+const bp0 = sized(fixtureNamed(fixture)!.blueprint, 'city');
+for (let seed = Number(a); seed < Number(b); seed += Number(step)) {
+  const t0 = Date.now();
+  const cap: any = { stageMs: new Map(), batches: [], commits: new Map(), terrainWarnings: [], river: null };
+  const reg = spikeRegistry({ config: config as any }, cap);
+  let water: any = null; let why = '';
+  for (const [name, s] of [...(reg.river as any).entries()]) (reg.river as any).set(name, { rivers(...x: any[]) { const r = s.rivers(...x); if (r.ok) water = r.value; else why = r.detail; throw new Error('STOP'); } });
+  const bp: any = config === 'coarse' ? { ...bp0, river: 'coarse' } : bp0;
+  try { run(reg, { ...bp, seed } as any, { kind: 'all' } as any, { arenas: () => [baseArena(bp)] } as any); } catch (e) { if (!String(e).includes('STOP')) why = String(e); }
+  appendFileSync(out, JSON.stringify({ f: fixture, c: config, s: seed, ms: Date.now() - t0, why, bodies: water?.bodies?.map((x: any) => ({ ...x, widthProfile: Array.from(x.widthProfile ?? []) })) ?? null, hydroMouth: water?.mouth }) + '\n');
+}

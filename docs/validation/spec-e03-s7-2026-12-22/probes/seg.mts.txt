@@ -1,0 +1,10 @@
+// the fast ring on every river, base vs the parallel test corrected (env SEGFIX read per call)
+import { readFileSync, appendFileSync } from 'node:fs';
+import { chainOf, simplifyChain, fastRings } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { area2 } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+const [file, out] = process.argv.slice(2); const reach = { x: 400000, y: 400000 };
+for (const l of readFileSync(file, 'utf8').trim().split('\n')) { const r = JSON.parse(l); const b = r.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile);
+  const chain = chainOf(b, reach, [])!; const s = simplifyChain(chain.pts, chain.half); const res: any = { id: `${r.f} ${r.c} ${r.s}` };
+  let nominal = 0; for (let i = 0; i + 1 < s.pts.length; i++) nominal += Math.hypot(s.pts[i + 1].x - s.pts[i].x, s.pts[i + 1].y - s.pts[i].y) * (s.half[i] + s.half[i + 1]); res.nominal = Math.round(nominal / 1e4);
+  const j: string[] = []; for (const m of ['0', '1']) { process.env.SEGFIX = m; const t = performance.now(); const f = fastRings(b, s, chain, [b], reach, []); res['ms' + m] = Math.round(performance.now() - t); j.push(JSON.stringify(f)); res['r' + m] = typeof f === 'string' ? f : { a: Math.round(f.reduce((q, g) => q + area2(g), 0) / 2e4), rings: f.length }; }
+  res.same = j[0] === j[1]; appendFileSync(out, JSON.stringify(res) + '\n'); }
