@@ -724,3 +724,119 @@ canary, N-s4c-4); the one test file added imports only inside its package. A tim
 **Refusal census.** Unchanged (no source change): the 44 registered runs 0 → 0, round S3's 360 sweep runs as round S4
 left them (prune `E_DEGENERATE` 0). Nothing reported; no contract changed. N-s4c-2 (the end-row guard's pin) stays the
 hardening row the closing check wrote; N-s4c-3 and N-s4c-4 are notes.
+
+## Hardening round S6 (lane `build/M0-c-05-fix-s6`, 2026-12-22): Q203 (a), N-s4c-2
+
+The session opened this round as M0-c-05's hardening round S6 (J237 (2), J238, J808, J820) on one line: round S4's
+branch in `prune.ts` ("nothing to trim": the cut vertex the kernel committed is the street's own end) carries a guard on
+the street's end row, and no test held it (the closing check S4's mutant M11). The session's choice turned on one fact:
+can the stage itself make the guarded shape? **It cannot (outcome (i)): the guard is DEFENSIVE, and it is now pinned.**
+TESTS AND TEXT ONLY, NO-SHIFT. Files changed: `packages/layout/test/growth/s5cd/trim.test.ts` and
+`packages/layout/test/growth/s5cd/prune.test.ts`. No source, record, export or message text moved; the six owned growth
+sources hash as rounds S4 and S5 left them (`prune.ts` `df11390d…`, `proposals.ts` `e98c7926…`, `legality.ts`
+`806db60f…`, `capacity.ts` `30c60abe…`, `heading.ts` `a7151d06…`, `index.ts` `3cef1142…`). No git.
+
+| row | outcome | change | pin (test) | mutant → result |
+|---|---|---|---|---|
+| Q203 (a) / N-s4c-2 | **PINNED, the guard named defensive** (outcome (i); tests and text, NO-SHIFT) | none in the source | `trim.test.ts` *the trim's guard on the end row …* (six tests: five shapes built by hand, each `E_DEGENERATE` counted, the street left provisional, records and arena unmoved; and the stage's side, an `end` row is no snap target); `prune.test.ts`'s three CITY seeds: every provisional street as the trim receives it | M11 → **red** on the five shapes and nothing else; each condition dropped alone → red on its own shape (table below) |
+
+**The fact, read from the code.** The guard asks three things of the row the street's `to` names: kind `end`, one arm,
+that arm the street. Every place that writes what it reads, before the trim runs (lines as of this round):
+
+| writer | what it writes | can it give a provisional street another shape? |
+|---|---|---|
+| `legality.ts:629 – 636` (the boundary hit) | the only `provisional = true`. It sets `ends = 'boundary'` with it and leaves the loop, `meets` still null | No. `ends` is set, so the bias, snap and near-miss endings below (`:663`, `:668`, `:674`) are not entered: a provisional step ends at the boundary, never on a way or a junction |
+| `proposals.ts:792 – 795` | the only place the stage sets a street's (and its way's) `provisional` true, from that verdict | No other source; `:750`, `:763` and M0-c-04's `mainRoads.ts:955` start false, and S5b's roads are no streets of an S5c record |
+| `proposals.ts:656 – 660` (`tryInsert`) | the knots of the step's points. A step with `ends` 'boundary' takes, at its last point, the knot `{ kind: 'end', arms: [wayId] }` | No. `willEnd` is true and `ends` is not 'snap', so the last knot is always set; `meets` is null, so it is the `end` knot. A crossing at the same lattice point takes no knot there (`i < points.length - 1`), and the start's knot is index 0 of at least two points |
+| `proposals.ts:773 – 777`, `:797 – 806` | the junction rows of those knots (`newJunction`, a fresh id), then `to` = the last knot's row | No. The `?? ''` (a `to` that names no row) is never taken: the last knot exists |
+| `proposals.ts:630 – 642` (`deadEnd`) | an `end` row, or a BEARING where the kernel will not mark the vertex (`W_END_UNMARKED`) | No. It returns at once where `ends` is set (`:632`), and a provisional street's `ends` is set in the step that made it provisional; the closing sweep (`:831`) asks the same |
+| `proposals.ts:877 – 882` (`snapArm`), `:934 – 943` (`joinState`) | a further arm on the junction a street snapped to | No. The snap targets are T, X and Y rows only: the standing ones by `:397`, the batch's own by `:603` (an `end` row is never offered). A street that MEETS a provisional street, even at its very end, takes a T row of its own (a new id) and leaves the `end` row alone |
+| `prune.ts` (the trim's own batch, earlier streets) | drops the `end` row of the street it trims; new ids above every standing one | No. It drops only the row its own `to` names; the prune of short streets runs after the whole trim |
+| the callers: `capacity.ts:452` (`runS5`), `pipeline/base.ts:586`, `capacity.ts:359` (S5d's rim) | nothing between the growth and its trim | No. Each hands the trim the record `growthStep` has just returned, once |
+
+So the invariant: **a street S5c marks provisional ended at the boundary in that same step, on a fresh `end` row whose one
+arm is the street, and nothing re-arms, drops or renames that row before the trim reads it.** A `to` that names no row,
+a bearing, a second arm, another kind, another street's row: no door of the stage makes any of them. The typed refusal
+stands as the answer to a record built another way (a later milestone's, or a defect), and it is REFUSE by J290's rule
+only for that reason: no user and no stage reaches it. If a later change opens a door, `prune.test.ts`'s invariant pin
+goes red and the shape becomes a lawful-input fix row.
+
+**The pins.**
+- `trim.test.ts`, five shapes on `ribbonCase(5_000, 4_998)` (the exit 2 cm short of the end, so the cut lands on it): a
+  `to` that names no row; a bearing; an `end` row with a second arm; a T row with the street alone; an `end` row whose
+  one arm is another street. Each: the whole prune record equal to `{ trimmed [], pruned [], refused { E_DEGENERATE: 1 }
+  }`; the street and its way provisional, `ends` 'boundary'; the record's and the state's streets, ways and junctions
+  equal, serialised, before and after; the arena's five level digests, recomputed from nothing, equal before and after
+  (the vertex row the trim tried is taken back). `PruneRecord` holds the code only, so the code is what is pinned.
+- `trim.test.ts`, the stage's side: a street whose step ends within the snap reach of a dead end joins the first street at
+  its foot, short of the end; the `end` row keeps its one arm.
+- `prune.test.ts`, the CITY town's three seeds: each provisional street S5c hands the trim ended at the 'boundary', and the
+  row its `to` names, in the record and in the state, is `end` with the street its one arm.
+
+**Mutant table** (the lane's mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-c-05-fix-s6/plat`, a `cp -a` of
+`plat/`; isolation proved first: no link into the tree, `@plat/kernel` resolving inside the mirror; one worker each; each
+mutated file copied back from the tree and `cmp -s` before the next). 'hand' is `trim.test.ts` without its two run pins;
+'invariant' is `prune.test.ts`'s CITY town.
+
+| mutant | where | run | result |
+|---|---|---|---|
+| ctl | none | hand | green 12 / 12 |
+| M11 | the three end-row conditions dropped | hand | **red** 5 failed / 7 passed: the five shapes and nothing else |
+| M11 | the same | the folder `packages/layout/test/growth/s5cd/`, `--bail=1` | **red**: *its `to` names no row …* (1 failed, 68 passed of 75 run before the bail) |
+| M11-kind | `kind === 'end'` alone dropped | hand | **red** 1: the T row |
+| M11-len | `arms.length === 1` alone dropped | hand | **red** 1: the second arm |
+| M11-own | `arms[0] === st.way.id` alone dropped | hand | **red** 1: another street's row |
+| G-row | the refused path leaves the new vertex row on the end | hand | **red** 5: the level digests |
+| G-flag | the refused path clears `st.provisional` | hand | **red** 5: *expected [ false, true, 'boundary' ] to deeply equal [ true, true, 'boundary' ]* |
+| M8 | `jN += 1` in the branch (round S5's) | hand | **red** 1, round S5's two-street case alone: *expected { kind: 'junction', id: 'junction:5' } to deeply equal { kind: 'junction', id: 'junction:4' }* |
+| I-knot | a boundary ending takes no `end` knot (`to` names no row) | invariant | **red** 3 / 3 seeds |
+| I-arm | the boundary ending's `end` row takes the origin way as a second arm | invariant | **red** 3 / 3 seeds |
+| I-snap | `end` rows offered as snap targets (`proposals.ts:603`) | the folder before the sixth pin: green 131 / 131; hand with it | survived the folder, so the sixth pin was written: **red** 1, *expected 3250 to be less than 2437.5* |
+
+The control, M11, M8 and I-snap ran on the final test file; the single-condition, G and I-knot / I-arm mutants ran before
+the sixth pin was added, on the same five shapes and the same invariant pin.
+
+**The refusal census and the sweep** (a probe in the mirror, the trim's entry and its cut instrumented; logs in the
+lane's scratch). No source changed, so before equals after by construction; the 404 runs were also derived once on this
+tree:
+
+| family | runs | stage refusals | S5c batch / growth refusals, S5d's rim | prune refusals | provisional streets the trim received | … of another shape | cuts that landed on the end | streets left provisional |
+|---|---|---|---|---|---|---|---|---|
+| the 44 registered runs (plain 1 – 24, 900 ha 1 – 10, 400 / 60 1 – 10) | 44 | 0 → 0 | 0 → 0 | 0 → 0 | 78 (all trimmed) | **0** | 0 | 0 |
+| round S3's sweep (river 8 frames, flat 7 frames, seeds 1 – 12, reroll 0 and `{ S5: 1 }`) | 360 | 0 → 0 | 0 → 0 | 0 → 0 | 696 (693 trimmed, 3 whole) | **0** | 3 | 0 |
+
+'Of another shape' asks, at the trim's entry, of the record's rows and of the state's: exactly one row under the `to`'s
+id, kind `end`, one arm, the street; and `ends` 'boundary', `meets` null. All 774 streets hold it. The three cuts on an
+end are round S4's three streets and no other, each run at the S5 root rounds S4 and S5's checks gave: river 2 000 / 160
+seed 5 `way:65` `89f45edf09968b337de070c362f45678`; CITY seed 4 `{ S5: 1 }` `way:98` `87317a1a1e26bd0567e9eb7f1c2358ff`;
+CITY seed 8 `{ S5: 1 }` `way:82` `73779461c698d3efba38c0f6afd20241`. The registered runs' 78 trims and 164 prunes are
+round S4's figures. The other runs' roots were not written down by an earlier round, so they were not compared; no
+source of the item moved. `W_END_UNMARKED` (the bearing ending) is met 4 times in the registered runs and 14 in the
+sweep, never on a provisional street.
+
+**Gates (in the tree).** install --frozen-lockfile 0; lint 0 (eslint 1324 files, 0 errors, 0 warnings; `lint: probe-red
+ok`, every planted line reported; 9 whole-tree checks); build 0. NEAR at full strength (the item's two test folders,
+`PLAT_FUZZ_RUNS` unset): **18 files, 178 tests, all green**, exit 0, on the final tests (W = 1; fast-check seed -1365164662; round S5's 172 plus the six new; an earlier run before the sixth pin 177 / 177, W = 3, seed 1967618809). RELATED@1000 is not run: the round changed no file under `packages/*/src/`, so its
+file list is empty (as round S5). No timing taken.
+
+**Notes for the session.** Nothing reported, no contract changed; Q203 (b) (N-s4c-3, wording) is untouched and stays
+open as J794 left it.
+
+## Closing check S6 (lane `check/M0-c-05-close-s6`, 2026-12-22): hardening round S6
+
+Verdict PASS (`checks/M0-c-05-s6.md`). The round's one row, Q203 (a) / N-s4c-2, is confirmed pinned as outcome (i):
+no door of the stage makes the shape and the guard is defensive. The fact was read from the code before the builder's
+section was opened, and then measured: of the 774 provisional streets the 44 registered runs and the 360 sweep runs
+hand the trim, every one ended 'boundary' on its own one-armed `end` row, 0 of another shape; under a mutant that
+breaks the invariant (I-kind) the same probe reports the other shape, so the reading is not a blind spot. M11 is red
+on the five guard shapes and on nothing else, by hand and over NEAR whole (173 passed / 5 failed of 178); each
+condition dropped alone is red on its own shape; M8 and M1 are red on their pins; I-snap, I-knot and I-kind are red.
+The refusal census is 0 → 0 (stage, S5c, rim, prune); no source changed (the six owned sources hash as rounds S4 and
+S5 left them). Gates: install, lint (probe-red), build, `landed:verify` exit 0; NEAR 18 files, 178 / 178. None of the
+rows below is a blocker. The mutant and log names are the verdict file's.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | **The standing half of "an `end` row is no snap target" has no pin** (`proposals.ts:397`, `growthArea`'s list of standing junctions: T, X and Y only). The round's sixth pin holds the batch's own half (`:603`; mutant I-snap red). With `end` added to the kinds `:397` lets through (mutant I-area) NEAR whole stays green, 178 / 178. Against the trim's guard the mutant is equivalent: every caller trims a record right after the `growthStep` that returned it and the trim reads that record's streets only, so a provisional street's `to` is the fresh row its own batch made, never a standing one; and a street that snaps ends 'snap', not provisional. The invariant of C-0517 rests on `:603`, not on `:397`. What is unpinned is the older behaviour itself (a step is not drawn to a dead end an earlier batch left), which no run of NEAR meets. | One hand case through `growthArea`: a standing `end` row inside the region is not in `area.junctions` (and, with it, a step ending within the snap reach of that dead end joins at a foot or dead-ends). A further hardening test, not a defect. | M4 |
+| N-s6c-2 | **The rim's door is read, not run.** The invariant's run pin (`prune.test.ts`, three CITY seeds) and the 404-run census see S5c's trims only: S5d's top-up grows its rim in 2 of the 360 sweep runs (site 400 / 12, seed 11, both rerolls) and lays 0 streets there, so `capacity.ts:359`'s call of the trim on a rim record handed it no provisional street in any run (2 rim calls of 1 214, 0 streets at their door). The rim's streets come from the same `growthStep` and the same writers, so the invariant holds for them by the code. | When a frame or a demand first makes S5d's rim lay streets (M1's demand, or a hand case with `opts.demand`), add the rim record to the invariant line of `prune.test.ts`. | M1 / M4 |
+| N-s6c-3 | **Q203 (a) can close; Q203 (b) stands.** N-s4c-3's wording ("ran once" for one seed and stage under both rerolls) was not touched by the round, as J794 left it. | The session's queue. | session |
