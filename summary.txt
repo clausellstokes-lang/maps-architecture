@@ -1,0 +1,20 @@
+install rc=0
+run: fusion 1..1 step 1 workers 2 size test tree 00a132cf start 2026-12-22T16:18:54Z
+fusion: 1 chunks, 2 runs
+  fusion: 1 seeds; S8 median 12 s, largest 12 s; restarts 0; blocks 103; exact share 0.9643
+    bugs: 0 on 0 seeds
+    s8 refused faces: 0 on 0 seeds
+    beyond the bound: 0 on 0 seeds
+    s9 refused: 0 on 0 seeds
+    kerb reads refused: 0 on 0 seeds
+    drift beyond: 0 on 0 seeds
+    commit differs: 4 on 1 seeds: 1(4)
+  integrated: 1 seeds; S8 median 16 s, largest 16 s; restarts 0; blocks 176; exact share 0.9613
+    bugs: 0 on 0 seeds
+    s8 refused faces: 0 on 0 seeds
+    beyond the bound: 0 on 0 seeds
+    s9 refused: 0 on 0 seeds
+    kerb reads refused: 0 on 0 seeds
+    drift beyond: 0 on 0 seeds
+    commit differs: 7 on 1 seeds: 1(7)
+end 2026-12-22T16:19:30Z
