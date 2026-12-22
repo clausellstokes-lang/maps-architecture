@@ -17,8 +17,9 @@
 // (`arena/resolve.ts`'s `stamp`, C-0313 (1)): the key, the version and the arena's `restoreGeneration(p)`, written only
 // when it is not 0 and an absent one reading 0, so every stamp of an arena never restored across commits keeps one
 // shape; `assertStamped` asserts the key, then the generation, then the version. A value read inside commits a restore
-// later rolled back is then never current again, however many commits follow — never a silent stale read. Stamp
-// messages name an arena as the arena's own do (`keyName`: `layer/part`).
+// later rolled back is then never current again, however many commits follow — never a silent stale read. A copy of an
+// arena, compacted or loaded, has a negative generation of its own, so nothing read on another arena is current on it.
+// Stamp messages name an arena as the arena's own do (`keyName`: `layer/part`).
 import { sameKey, type Plat, type Stamp } from '../arena/index.js';
 import { keyName, stamp as arenaStamp } from '../arena/resolve.js';
 import { debugMode } from '../invariants/index.js';
@@ -75,6 +76,17 @@ export function stampOf(value: unknown): Stamp | undefined {
 }
 
 /**
+ * Why two restore generations differ, as the stale-slot message says it (the arena's own text, `arena/resolve.ts`).
+ * Neither negative: a savepoint was put back. Either one negative: a copy is concerned, and the numbers do
+ * not tell which of the cases named holds — a refused batch's value names no generation and reads 0.
+ */
+function generationCause(stamped: number, now: number): string {
+  return stamped < 0 || now < 0
+    ? '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)'
+    : '(a savepoint was put back across committed batches since)';
+}
+
+/**
  * The debug build's check that a stamped value is current on arena `p`: its key is `p`'s (a foreign slot asserts), its
  * restore generation is `p`'s (a value read before a savepoint was put back across committed batches asserts, the
  * arena's message form, C-0313 (1)) and its version is `p`'s (a stale slot asserts). An unstamped value asserts too —
@@ -88,7 +100,7 @@ export function assertStamped(p: Plat, value: unknown): void {
   const g = restoreGeneration(p);
   if (generationOf(s) !== g) {
     throw new Error(
-      `kernel: a stale slot: stamped at version ${String(s.version)} in restore generation ${String(generationOf(s))}, arena ${keyName(p.key)} is at version ${String(p.version)} in restore generation ${String(g)} (a savepoint was put back across committed batches since)`,
+      `kernel: a stale slot: stamped at version ${String(s.version)} in restore generation ${String(generationOf(s))}, arena ${keyName(p.key)} is at version ${String(p.version)} in restore generation ${String(g)} ${generationCause(generationOf(s), g)}`,
     );
   }
   if (s.version !== p.version) throw new Error(`kernel: a stale slot: stamped at version ${String(s.version)}, arena ${keyName(p.key)} is at version ${String(p.version)} (§3.4)`);

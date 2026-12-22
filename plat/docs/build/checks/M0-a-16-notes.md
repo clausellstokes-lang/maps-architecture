@@ -436,3 +436,12 @@ restored from the tree with a `cmp -s` check, and the mirror was deleted after.
     this today (every kernel import stands at the head of its file), and it takes a deliberate writer, so this is a
     contrived escape, not a fail.
     * **Suggested handling (M4):** collect the import aliases of a file in a first pass, then walk the calls.
+
+## Lane `session/shape-rows-1`, batch 1 (the build seat, 2026-12-22)
+
+* **Edit 7 (closes Q183, the façade's half; C-0541).** `assertStamped`'s generation message says what a negative one is, in
+  the arena's words; the header has the sentence on copies. Pins in `test/facade/stamps.test.ts`, which also hold the two
+  texts equal. Mutants, all red: the seven of `checks/M0-a-02-notes.md`, edit 3, on this file.
+* **Edit 8 (closes notes 21 and 22).** (a) `test/facade/stubs.test.ts` compares the whole stub table, member to cited ids.
+  Red: QI, QI2, QI3. (b) `refusalSites` collects the import aliases before it walks the calls, and the planted census has
+  a source whose aliased import stands below its call. Red: QLlate.

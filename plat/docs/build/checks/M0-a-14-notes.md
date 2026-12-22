@@ -320,3 +320,19 @@ the round decides nothing; C-0370 names the row and its test.
 
 Routed items of S3 (tx (c) `single` every-level and N-s6c-3's fixture, `recordLeftOf`'s box → M0-a-06) stand as
 written; nothing new routed.
+
+## Lane `session/shape-rows-1`, batch 1 (the build seat, 2026-12-22)
+
+* **Edit 9 (closes Q184 (a); C-0543).** `references-resolve` reports a `shape` row that guards nothing, and its clause says
+  so. Pins in `test/invariants/fixtures.test.ts`, each through `checkStageEnd`, `checkSave` and `checkCI`. Mutants, all red:
+  the flag's test dropped; `< 1` for `< 2`; `!== 2` for `< 2`; the third test dropped; its degree dropped; one side enough
+  for it; the edges' level view dropped; the rows' level view dropped; the call dropped; and the liveness test dropped
+  (two problems on a dead vertex).
+* **The census that must not rise.** On this head no source writes a `shape` row, so the clause has no subject outside the
+  fixtures: `fuzz.test.ts` and site's `stage.test.ts` and `references-row.test.ts` at 1 000 runs evaluated the row 288
+  times and read 0 such rows. For arenas that do hold rows, the session's count (its own run, quoted, not repeated here):
+  2 901 commits with rows, 5 120 rows read, 0 problems; CITY derivations with the write emulated, 44, 48, 46 and 68 rows,
+  0 problems.
+* **A note (from edit 6, C-0542; `src/invariants/debug.ts` was not touched).** Its line `if (!DEBUG_BUILD)
+  setDebugAssertions(false)` changes nothing now that the arena reads the flag itself: a mutant that drops it is
+  equivalent (`debug.test.ts` 7 of 7 green). The comment above it, and the header's, are this item's to bring up to date.

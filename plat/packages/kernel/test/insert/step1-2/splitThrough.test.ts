@@ -5,12 +5,12 @@
 // issue order and the slots; the declared form that sorts the ops is M0-a-06's (C-0169 (5)). The split at a table's
 // doubling is growth.test.ts's, its own-ends clearance (C-0284) placement.test.ts's, a closed transaction closed.test.ts's.
 import { describe, expect, it } from 'vitest';
-import { faceWalk, handleOf, outgoing, roleIdOf, rowElement, rowKey, rowsOfKey, rowsOn, VERTEX_SPLIT, VERTEX_STEINER, type Plat, type VertexId } from '../../../src/arena/index.js';
+import { faceWalk, handleOf, outgoing, roleIdOf, rowElement, rowKey, rowsOfKey, rowsOn, VERTEX_SPLIT, VERTEX_STEINER, type Plat, type RoleRow, type VertexId } from '../../../src/arena/index.js';
 import { beginIndexBatch, checkIndexBatch, endIndexBatch, routeRun } from '../../../src/index/index.js';
 import { INSERT_POINTS, insertTx, type InsertTx } from '../../../src/insert/classes.js';
 import { addressKind, allocateAnchor, carriesRow, firstAnchorOrdinal, footOnSegment, nearerVertex, splitThrough } from '../../../src/insert/splitThrough.js';
 import { footOnSegment as stretchFoot, nearerVertex as stretchNearer } from '../../../src/insert/stretch.js';
-import type { Level } from '../../../src/types/index.js';
+import type { LatticePoint, Level } from '../../../src/types/index.js';
 import { dressQuarters, edgeNear, fingerprint, generator, indexed, intIn, liveVertices, permutation, pos, problems, pt, QUARTERS, rowsText, SLANT, type ArenaSpec } from './support.js';
 
 /** Runs a writer inside an index batch log of `level` and checks §3.10's freshness row on it (M0-a-03's check). */
@@ -268,6 +268,38 @@ describe('rows and the anchor allocation (§3.4 splitThrough’s row; §3.3 rule
     expect(fingerprint(b.plat)).toBe(before);
     const ok = splitThrough(t, b.he[11], pt(510, 300), { role: 'junction', entity: 'junction:9' });
     expect(ok.ok && rowsOn(b.plat, 'vertex', ok.value).map((q) => rowKey(b.plat, q))).toEqual([{ role: 'junction', entity: 'junction:9', ordinal: 0 }]);
+  });
+  it('refuses a `shape` row, the kernel-internal role — onto a new vertex and an existing one, its ordinal given or not, nothing written (Q184 (b))', () => {
+    const TEXT = 'insert: splitThrough writes no shape row: the role is kernel-internal (§2.2 rule 3)';
+    const b = dressQuarters(indexed(QUARTERS));
+    const before = fingerprint(b.plat);
+    const t = insertTx(b.plat, 2);
+    const journal = JSON.stringify(t.journal);
+    const warnings = JSON.stringify(t.warnings);
+    const messageOf = (at: LatticePoint, row: RoleRow): string => {
+      try {
+        splitThrough(t, b.he[11], at, row);
+      } catch (e) {
+        return (e as Error).message;
+      }
+      return '';
+    };
+    // (510, 300): a new vertex on the edge (500, 0)–(500, 500); (510, 20): its foot is within attractCm of (500, 0)
+    for (const at of [pt(510, 300), pt(510, 20)]) {
+      expect(messageOf(at, { role: 'shape', entity: 'base:C' })).toBe(TEXT);
+      expect(messageOf(at, { role: 'shape', entity: 'base:C', ordinal: 0 })).toBe(TEXT);
+    }
+    expect(fingerprint(b.plat)).toBe(before);
+    expect(JSON.stringify(t.journal)).toBe(journal);
+    expect(JSON.stringify(t.warnings)).toBe(warnings);
+    // a row of another role that is neither indexed nor a knot passes at both points
+    const onto = splitThrough(t, b.he[11], pt(510, 20), { role: 'junction', entity: 'junction:9' });
+    expect(onto.ok && onto.value).toBe(b.v[4]);
+    const made = splitThrough(t, b.he[11], pt(510, 300), { role: 'junction', entity: 'junction:8', ordinal: 0 });
+    expect(made.ok && pos(b.plat, made.value)).toEqual([500, 300]);
+    for (const [r, entity] of [[onto, 'junction:9'], [made, 'junction:8']] as const) {
+      expect(r.ok && rowsOn(b.plat, 'vertex', r.value).map((q) => rowKey(b.plat, q))).toContainEqual({ role: 'junction', entity, ordinal: 0 });
+    }
   });
   it('N-c2-3: two anchor rows of one entity with distinct explicit ordinals onto one existing vertex — both added; only a repeated ordinal throws, nothing written', () => {
     // pt(510, 490) on (500, 0)–(500, 500): its foot lies 10 cm from (500, 500), so every op lands on that vertex

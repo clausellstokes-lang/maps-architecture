@@ -24,7 +24,7 @@ export const KERNEL_ROWS: readonly RowDecl[] = Object.freeze([
   row('prepared-contacts', 'batch', 'hard', 'batch-local', 'a clear-region batch met finer geometry only at its prepared vertices, promoted exactly those and stripped their anchor names', 'M3a'),
   row('kept-content', 'batch', 'hard', 'batch-local', 'no finer face made by a stage before rederivesFrom was cleared, crossed, split or re-owned'),
   row('role-consistency', 'batch', 'hard', 'batch-local', 'every linear role forms its declared simple chains or rings; no structural role lost by an absorption or merge'),
-  row('references-resolve', 'stage', 'hard', 'stage end, save', 'every stored reference resolves; every indexed role finds one vertex or edge set per ordinal; profiles\' knots on their chains in order; no geometry carries a dead entity'),
+  row('references-resolve', 'stage', 'hard', 'stage end, save', 'every stored reference resolves; every indexed role finds one vertex or edge set per ordinal; profiles\' knots on their chains in order; no geometry carries a dead entity; every shape row stands on a split vertex its entity passes, where another chain is'),
   row('frozen-base', 'stage', 'hard', 'at the freeze, at every pool size', 'every level\'s dynamic grid and every partition\'s tombstone set empty after the freeze\'s rebuild', 'M1'),
   row('index-freshness', 'batch', 'hard', 'batch-local', 'no index coarser than the batch written but its promotions and demotions; every changed static item tombstoned, its successor in its level\'s grid'),
   row('pool-scope', 'stage', 'hard', 'at the pool merge', 'no overlay wrote outside its scope; no two overlays, and no concurrent eager write, touched one base record', 'M1'),

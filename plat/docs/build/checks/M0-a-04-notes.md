@@ -305,3 +305,10 @@ a time; `placement.ts` copied back from the tree and `cmp -s`-checked after each
 other file imports it and no source changed): 0, `Tests 54 passed (54)` (seed -542698494); the scan test (J812), the
 folder's one file that reads sources from disk, `source.test.ts`, at PLAT_FUZZ_RUNS=1000: 0, `Tests 18 passed (18)`. Logs,
 JSON reports and exit codes in `/home/user/maps-scratch/waves/build-M0-a-04-s8/`.
+
+## Lane `session/shape-rows-1`, batch 1 (the build seat, 2026-12-22)
+
+* **Edit 10 (closes Q184 (b); C-0544).** `splitThrough` refuses a `row` of the kernel-internal role `shape`, before anything
+  is written. Pin in `test/insert/step1-2/splitThrough.test.ts`, the rows describe. Mutants, all red: the assertion
+  dropped; made only when no ordinal is given; widened to every role that is neither indexed nor a knot. The refusal
+  census does not move: no stage, record or caller names the role.

@@ -349,3 +349,18 @@ corrects a comment, the second is a further hardening test.
 |---|---|---|---|
 | N-s4c-1 (comment correction; T-support-1; LINE 3's own reading) | Round S4's new headers of `test/arena/support.ts` (:12-13) and `test/arena/support.test.ts` (:6-7) say the generators of `geom/`, `medial/`, `num/` and `skeleton/support.ts` "draw u32 words, not [0, 1) doubles: they are other generators, not copies of this one". The round's brief asked for that wording, and N-s3c-1 above says the same. The code shows it wrong. Each of the four `generator` functions is text-identical to `rng`, down to its last line `return ((t ^ (t >>> 14)) >>> 0) / 4294967296;`. Only their doc comments say "u32 generator". Executed (`probe/gens.cjs` in the lane's scratch): for seeds 0, 1, 0x530004, 4242 and −1, 4 096 draws of each equal `rng`'s, every draw lies in [0, 1) and none is an integer. So the tree holds FIVE copies of the generator outside `arena/support.ts`: `insert/step1-2` (pinned by `support.test.ts`) and these four (not pinned). Nothing runs differently; the two headers' clause is wrong, and T-support-1's "one generator" is further from met than the headers say. | Comment only: both headers say the four folders hold verbatim, unpinned copies (their own doc comments call them "u32"). With the R14 adoptions, import `rng` there or pin the four in `support.test.ts` as `step1-2`'s is. | the next round that edits `test/arena/` (or a session seam at the merged round's landing); else R14 / M4 |
 | N-s4c-2 (hardening test; J776 R17) | `registry-version.test.ts` pins the version field's reading on one arena: `committed(40 961, 60)`, which ends with 8 vertices, 7 edges and no vertex row, in 2 chunks (one routes, one partition). Both chunk kinds are held, and the mutants DEC-EQ, DEC-NONE, DEC-PLUS1 and ENC-1 are each red on it. This check's probe read the same three facts (version-1 header decodes; one byte at offset 6; same length) on 37 chunks of 17 arenas (the 14 lifecycle-register cases and three generator arenas), so the code keeps the claim more widely than the pin holds it. | Run the pin over a second, richer arena (one with vertex rows and partition chunks of several levels, e.g. a lifecycle-register case). | M4 |
+
+## Lane `session/shape-rows-1`, batch 1 (the build seat, 2026-12-22)
+
+* **Edit 3 (closes Q183, the arena's half; C-0541).** The stale-slot message says what a negative restore generation is. The
+  docs of `Stamp` and `isCurrent` did not say it yet and now do. Pins in `test/arena/resolve.test.ts`. Mutants, all red:
+  the stamp's side alone; the arena's side alone; both sides required; always the new text; never the new text; `<= 0` on
+  the stamp's side; `<= 0` on the arena's.
+* **Edit 4 (closes N-s4c-2, Q215 (c)).** `test/arena/registry-version.test.ts` reads the same three facts on a second arena
+  taken through a whole lifecycle (four chunks: the routes, L2, L3, L4; four vertex rows), and each arena first asserts
+  that it holds version-1 roles only. Mutants red on the new arena alone: DEC-EQ, DEC-NONE, DEC-PLUS1, ENC-1.
+* **Edit 5 (closes N-s4c-1, Q215 (b)).** Both headers say that geom/, medial/, num/ and skeleton/ hold copies of `rng`, and
+  `support.test.ts` pins the four and the three `intIn`s. Red: `t | 61` made `t | 63` in each of the four; the `+ 1`
+  dropped in each `intIn`. **A note, not a row:** importing `rng` there is those folders' own next touch.
+* **Edit 6 (closes M0-d-06's row 11; C-0542).** The assertion switch starts from `PLAT_DEBUG_BUILD`. Pin:
+  `test/arena/debug-flag.test.ts`. Red: `let assertions = true;`; an absent flag read as production.
