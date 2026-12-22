@@ -104,7 +104,9 @@
   "skeleton": 1.05,
   "snap": 0.15,
   "splitFace": 5.5,
-  "warp": 5.85
+  "warp": 5.85,
+  "buffer": 49.2,
+  "tileRings": 7.4
  },
  "propsMs": {},
  "agreeMs": {},

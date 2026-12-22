@@ -1,0 +1,420 @@
+#!/usr/bin/env python3
+"""test_final.py <commit> <worktree>/plat [prepare|check|same|limits ...]    the final runs' tools, shown to refuse.
+
+prepare  makes one small run of each kind with run.py (about ten minutes on three workers), under $FINAL_SCRATCH, pushed to $FINAL_REMOTE,
+         which must be a throwaway bare repository, never origin
+check    each small run folds; then the four green lies in every kind, each to end in a refusal that names it: a piece missing, a piece
+         twice, a piece of another tree, a red inside a green file (edited after sealing; edited and sealed again)
+same     the folds of fusion, site and determinism against one run of the tree's own harness over the same seeds: equal but for times
+limits   limits.py on planted cases
+resume   a run killed in the middle goes on with what is missing; a container that lost its disk takes the pieces from the branch; a name
+         that holds another run is refused; a job that always fails leaves an INCOMPLETE run that says which
+Without a word: all five."""
+import concurrent.futures as cf
+import contextlib
+import io
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+import fold
+import kinds
+import lib
+import limits
+
+ARGS = {'fusion': {'seeds': '1-3', 'size': 'test'}, 'site': {'seeds': '1-3', 'size': 'test'}, 'edge': {'fixtures': '50,57-61', 'seeds': '20', 'step': '10'},
+        'fuzz': {'prims': 'snap,orient', 'runs': '2000', 'slice': '1000'}, 'props': {'files': 'num/exact.test.ts,geom/bfuzz.test.ts', 'runs': '1000', 'seeds': '1-2'},
+        'agree': {'files': 'arr-bands/agreement-tilerings.test.ts,arr-booleans-buffers/agreement-booleans.test.ts', 'runs': '300', 'seeds': '1-2'},
+        'determinism': {'seeds': '1-3', 'pairs': '1', 'checks': '1', 'size': 'test'}, 'cmd': {'jobs': 'scan,vendor-verify,skeleton,crosshost'}, 'suite': {'projects': 'tables,tools'}}
+NAME = {'fusion': 'fus', 'site': 'sit', 'edge': 'edg', 'fuzz': 'fzs', 'props': 'pr', 'agree': 'ag', 'determinism': 'de', 'cmd': 'cm', 'suite': 'su'}
+
+
+def run_folder(kind):
+    return os.path.join(lib.SCRATCH, 'run-' + NAME[kind])
+
+
+# ---- a red put into a green piece, by kind: (what, edit of the parsed file, words the refusal must hold) ----------------------------
+
+def first(xs, f):
+    return next(x for x in xs if f(x))
+
+
+def red_fusion(d):
+    d['records'][0]['hausdorff']['missCm'].append(99.5)   # a block 99.5 cm off, its count left at 0
+
+
+def red_fusion2(d):
+    d['records'][1]['refusals']['s8'] = 2
+
+
+def red_site(d):
+    r = d['results'][0]['record']
+    r['stages']['S6'] = 'refused E_INVARIANT'
+
+
+def red_edge(d):
+    d['failures'].append('EP-00/planted at seed 7: threw planted')
+
+
+def red_edge2(d):
+    d['counts']['crash'] = 1
+
+
+def red_fuzz(d):
+    d['primitives'][0]['failures'].append({'primitive': 'x', 'index': 5, 'kind': 'invalid', 'reason': 'planted'})
+
+
+def red_fuzz2(d):
+    d['primitives'][0]['invalid'] = 1
+
+
+def red_vitest(d):
+    a = first((a for t in d['testResults'] for a in t['assertionResults']), lambda a: a['status'] == 'passed')
+    a['status'] = 'failed'
+    a['failureMessages'] = ['planted']
+
+
+def red_vitest2(d):
+    d['testResults'][0]['status'] = 'failed'
+
+
+def red_det(d):
+    r = first(d['crosshost']['runs'], lambda r: r['status'] == 'ran' and r['workers'] == 'on')
+    c = r['cells'][0]
+    k = first(c, lambda k: isinstance(c[k], str) and len(c[k]) >= 16)
+    c[k] = c[k][:-1] + ('0' if c[k][-1] != '0' else '1')
+
+
+def red_det2(d):
+    r = first(d['crosshost']['runs'], lambda r: r['status'] == 'ran')
+    r['cells'].pop()
+
+
+REDS = {'fusion': ('data.json', [(red_fusion, 'distance of 99.5'), (red_fusion2, 'refusal census')]), 'site': ('data.json', [(red_site, 'stage S6')]),
+        'edge': ('data.json', [(red_edge, 'planted'), (red_edge2, 'counts 1 failures')]), 'fuzz': ('report.json', [(red_fuzz, 'planted'), (red_fuzz2, '1 bad inputs')]),
+        'props': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]), 'agree': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]),
+        'suite': ('report.json', [(red_vitest, 'failed'), (red_vitest2, 'exit 0')]), 'determinism': ('data.json', [(red_det, 'its own cells say fail'), (red_det2, 'cells of')])}
+
+
+def reseal(d):
+    e = lib.read_json(os.path.join(d, 'piece.json'))
+    e.pop('files')
+    e.pop('schema')
+    lib.seal(d, e)
+
+
+def case(kind, tree, plat, plant):
+    """Copies the run, plants, folds: (exit code, all that was printed)."""
+    t = tempfile.mkdtemp(prefix='case-')
+    try:
+        a = os.path.join(t, 'a')
+        shutil.copytree(os.path.join(run_folder(kind), 'pieces'), os.path.join(a, 'pieces'))
+        shutil.copy(os.path.join(run_folder(kind), 'meta.json'), a)
+        more = plant(a, t) or []
+        p = subprocess.run([sys.executable, os.path.join(lib.HERE, 'fold.py'), kind, '--tree', tree, '--plat', plat, '--out', os.path.join(t, 'out'), *[f'{k}={v}' for k, v in ARGS[kind].items()], a, *more], capture_output=True, text=True)
+        wrote = [n for n in ('summary.json', 'section.md', 'report.json') if os.path.exists(os.path.join(t, 'out', n))]
+        return p.returncode, p.stdout + p.stderr, wrote
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
+def cases_of(kind):
+    """(name, plant, the exit asked for, words the output must hold)."""
+    ids = sorted(os.listdir(os.path.join(run_folder(kind), 'pieces')))
+    x = ids[len(ids) // 2]
+
+    def piece(a, i=x):
+        return os.path.join(a, 'pieces', i)
+
+    def missing(a, t):
+        shutil.rmtree(piece(a))
+
+    def twice(a, t):
+        shutil.copytree(piece(a), os.path.join(t, 'b', 'pieces', x))
+        return [os.path.join(t, 'b')]
+
+    def twice_renamed(a, t):
+        shutil.copytree(piece(a), piece(a, 'zz-copy'))
+
+    def swapped(a, t):
+        # another piece's files under this piece's order: nothing missing, one twice, by the envelopes all well
+        y = first(ids, lambda i: i != x)
+        for n in os.listdir(piece(a)):
+            if n != 'piece.json':
+                os.remove(os.path.join(piece(a), n))
+        for n in os.listdir(piece(a, y)):
+            if n != 'piece.json':
+                shutil.copy(os.path.join(piece(a, y), n), piece(a))
+        reseal(piece(a))
+
+    def edit_envelope(f):
+        def go(a, t):
+            p = os.path.join(piece(a), 'piece.json')
+            e = lib.read_json(p)
+            f(e)
+            lib.write_json(p, e)
+        return go
+
+    def other_tree(e):
+        e['tree'] = {'commit': 'a' * 40, 'plat': 'b' * 40}
+
+    def was_dirty(e):
+        e['dirty'] = [' M plat/packages/kernel/src/index.ts']
+
+    def unsealed(a, t):
+        os.remove(os.path.join(piece(a), 'piece.json'))
+    out = [('whole', lambda a, t: None, None, ''), ('missing', missing, 2, x), ('twice', twice, 2, x + ' is there 2 times'), ('twice, renamed', twice_renamed, 2, x + ' is there 2 times'),
+           ('other tree', edit_envelope(other_tree), 2, 'of another tree, aaaaaaaa'), ('changed tree', edit_envelope(was_dirty), 2, 'run on a changed tree'), ('never ended', unsealed, 2, 'without an envelope')]
+    if kind not in ('cmd',):
+        out.append(('files of another piece', swapped, 2, x))
+    if kind in REDS:
+        name, plants = REDS[kind]
+        for i, (f, words) in enumerate(plants):
+            # a piece that holds what the plant needs
+            def go(a, t, f=f, seal=True):
+                for k in ids:
+                    p = os.path.join(piece(a, k), name)
+                    d = lib.read_json(p)
+                    try:
+                        f(d)
+                    except (StopIteration, KeyError, IndexError):
+                        continue
+                    lib.write_json(p, d)
+                    if seal:
+                        reseal(piece(a, k))
+                    return
+                raise SystemExit(f'{kind}: nowhere to plant {f.__name__}')
+            out.append((f'red in a green file ({f.__name__})', go, 2, words))
+            if i == 0:
+                out.append(('the same, not sealed again', lambda a, t, go=go: go(a, t, seal=False), 2, 'not the one it was sealed with'))
+    if kind == 'cmd':
+        def red_exit(a, t):
+            p = os.path.join(piece(a, 'cmd-skeleton'), 'summary.json')
+            d = lib.read_json(p)
+            d['pass'] = False
+            lib.write_json(p, d)
+            reseal(piece(a, 'cmd-skeleton'))
+        out.append(('red in a green file', red_exit, 2, 'pass false'))
+    return out
+
+
+def check(tree, plat):
+    todo = [(k, *c) for k in ARGS for c in cases_of(k)]
+    bad = 0
+    with cf.ThreadPoolExecutor(4) as ex:
+        got = list(ex.map(lambda c: case(c[0], tree, plat, c[2]), todo))
+    for (kind, name, _, want, words), (code, text, wrote) in zip(todo, got):
+        if want is None:   # the whole run: green, or red only for being small
+            small = [x for x in text.split('\n') if x.startswith('  - ') and 'below its number' not in x]
+            ok = code in (0, 1) and 'section.md' in wrote and (code == 0 or kind in ('fuzz', 'props', 'agree', 'fusion', 'site', 'cmd'))
+            print(f"{'ok ' if ok else 'BAD'} {kind}: whole -> exit {code}" + (f"; its own reds: {small[:3]}" if small else ''))
+        else:
+            ok = code == want and words in text and not wrote
+            print(f"{'ok ' if ok else 'BAD'} {kind}: {name} -> exit {code}" + ('' if ok else f'; wanted {want} and {words!r}, wrote {wrote}: {text[-700:]}'))
+        bad += not ok
+    print(f'{len(todo)} cases, {bad} bad')
+    return bad
+
+
+def same(tree, plat):
+    """One run of the tree's own harness over the same seeds, against the fold of the pieces."""
+    cli = kinds.CLI + ['harness']
+    order = {'fusion': (cli + ['fusion', '--seeds', '3', '--frame-ha', '900', '--walled-ha', '30', '--workers', '1'], 'fusion/report.json'),
+             'site': (cli + ['site', '--seeds', '3', '--size', 'test', '--workers', '1'], 'site-spike.json'),
+             'determinism': (cli + ['determinism', '--seeds', '1..3', '--pairs', '1', '--checks', '1', '--size', 'test', '--legs', 'node-x64-rosetta', '--no-timing', '--jobs', '1'], 'determinism-spike.json')}
+
+    def one(kind):
+        argv, name = order[kind]
+        with tempfile.TemporaryDirectory() as t:
+            p = subprocess.run(argv, cwd=plat, env=lib.clean_env({'PLAT_BENCH_OUT': t}), capture_output=True, text=True)
+            f = [os.path.join(a, x) for a, _, fs in os.walk(t) for x in fs if os.path.join(a, x).endswith(name)]
+            if not f:
+                return kind, False, f'the harness left no {name}: exit {p.returncode} {(p.stdout + p.stderr)[-300:]}'
+            theirs = lib.read_json(f[0])
+            o = os.path.join(t, 'out')
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = fold.fold(kind, ARGS[kind], tree, plat, [run_folder(kind)], o)
+            if code == 2:
+                return kind, False, 'the fold refused: ' + open(os.path.join(o, 'REFUSED.txt')).read()[:300]
+            ours = lib.read_json(os.path.join(o, 'report.json'))['report']
+            return kind, ours == theirs, f'{len(json.dumps(theirs))} characters of report, the harness exit {p.returncode}, the fold exit {code}'
+    with cf.ThreadPoolExecutor(3) as ex:
+        res = list(ex.map(one, order))
+    for kind, ok, say in res:
+        print(f"{'ok ' if ok else 'BAD'} {kind}: the fold of 3 pieces is the one run's report, value for value ({say})")
+    return sum(not ok for _, ok, _ in res)
+
+
+def table_tree(tree, change):
+    """A throwaway commit on `tree` whose workLimits.json is changed (and, with it, any other file); no branch holds it."""
+    with tempfile.TemporaryDirectory() as t:
+        env = {**os.environ, 'GIT_INDEX_FILE': os.path.join(t, 'idx'), 'GIT_AUTHOR_NAME': 'trial', 'GIT_AUTHOR_EMAIL': 'trial@localhost', 'GIT_COMMITTER_NAME': 'trial', 'GIT_COMMITTER_EMAIL': 'trial@localhost'}
+
+        def g(*a, inp=None):
+            return subprocess.run(['git', '-C', lib.REPO, *a], env=env, input=inp, capture_output=True, text=True, check=True).stdout.strip()
+        g('read-tree', tree)
+        for path, f in change.items():
+            b = g('hash-object', '-w', '--stdin', inp=f(lib.git('show', f'{tree}:{path}')))
+            g('update-index', '--cacheinfo', f'100644,{b},{path}')
+        return g('commit-tree', g('write-tree'), '-p', tree, '-m', 'trial: a changed table')
+
+
+LIMITS = 'plat/packages/tables/data/workLimits.json'
+
+
+def set_law(**laws):
+    def f(text):
+        d = json.loads(text)
+        for c, (per, floor) in laws.items():
+            r = d['rows'][c.replace('__', '.')]
+            r['perUnit']['value'], r['floor']['value'] = per, floor
+        return json.dumps(d, indent=2)
+    return f
+
+
+def ask(argv):
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b):
+        code = limits.main(argv)
+    return code, b.getvalue()
+
+
+def planted_limits(tree):
+    """A table one seed's work is over, and the ways a list could be short."""
+    src = os.path.join(run_folder('fusion'), 'pieces')
+    recs = [r for n in sorted(os.listdir(src)) for r in lib.read_json(os.path.join(src, n, 'data.json'))['records']]
+    law = json.loads(lib.git('show', f'{tree}:{LIMITS}'))['rows']['cut.candidates']
+    ratio = {}
+    for r in recs:
+        for x in r['work']:
+            if x['counter'] == 'cut.candidates':
+                n = (x['limit'] - law['floor']['value']) / law['perUnit']['value']
+                ratio[r['seed']] = max(ratio.get(r['seed'], 0), x['work'] / (1 + n))
+    order = sorted(ratio, key=ratio.get)
+    k = (ratio[order[-1]] + ratio[order[-2]]) / 2   # between the largest seed and the next
+    tight = table_tree(tree, {LIMITS: set_law(cut__candidates=(k, k))})
+    exact = table_tree(tree, {LIMITS: set_law(cut__candidates=(ratio[order[-1]], ratio[order[-1]]))})
+    kernel = table_tree(tree, {LIMITS: set_law(insert__points=(0.01, 0.01), insert__attractQueries=(0.01, 0.01), insert__placementCandidates=(0.01, 0.01), insert__crossings=(0.01, 0.01), tx__facesWalked=(0.01, 0.01))})
+    skeleton = table_tree(tree, {LIMITS: set_law(skeleton__events=(9, 65))})
+    source = table_tree(tree, {LIMITS: set_law(cut__candidates=(k, k)), 'plat/packages/layout/src/index.ts': lambda s: s + '\n// changed\n'})
+    bad = 0
+    base = ['fusion', '--old', tree]
+    args = ['seeds=1-3', 'size=test']
+    with tempfile.TemporaryDirectory() as t:
+        out = os.path.join(t, 'l.json')
+
+        def tell(name, ok, text):
+            nonlocal bad
+            bad += not ok
+            print(f"{'ok ' if ok else 'BAD'} limits: {name}" + ('' if ok else ': ' + text[-900:]))
+        c, s = ask([*base, '--new', tight, '--out', out, *args, src])
+        tell(f'a table between two seeds lists seed {order[-1]} alone', c in (0, 1) and lib.read_json(out)['seeds'] == [order[-1]], s)
+        c, s = ask([*base, '--new', exact, '--out', out, *args, src])
+        tell('a batch exactly at its new limit is on the list', c in (0, 1) and order[-1] in lib.read_json(out)['seeds'], s)
+        c, s = ask([*base, '--new', kernel, '--out', out, *args, src])
+        x = lib.read_json(out) if c != 2 else {'hits': [], 'seeds': []}
+        tell('kernel limits cut to nothing hit every seed, in S8 too', x['seeds'] == [1, 2, 3] and any(h['stage'] == 'S8' and h['counter'] == 'kernel batch' for h in x['hits']) and c == 1, s)
+        c, s = ask([*base, '--new', skeleton, '--out', out, *args, src])
+        tell('a changed row no record speaks of is refused by name', c == 2 and 'skeleton.events' in s and not os.path.exists(out), s)
+        c, s = ask([*base, '--new', source, '--out', out, *args, src])
+        tell('a new tree with a changed source is refused by name', c == 2 and 'packages/layout/src/index.ts' in s and not os.path.exists(out), s)
+
+        def planted(name, edit, words):
+            a = os.path.join(t, name.replace(' ', '-'))
+            shutil.copytree(src, a)
+            p = os.path.join(a, sorted(os.listdir(a))[1])
+            edit(p)
+            c, s = ask([*base, '--new', tight, '--out', out, *args, a])
+            tell(name, c == 2 and words in s and not os.path.exists(out), s)
+
+        def data(f):
+            def go(p):
+                q = os.path.join(p, 'data.json')
+                d = lib.read_json(q)
+                f(d)
+                lib.write_json(q, d)
+                reseal(p)
+            return go
+        planted('a missing piece', shutil.rmtree, 'missing')
+        planted('records without the rows of a stage', data(lambda d: [r.__setitem__('work', [x for x in r['work'] if x['stage'] != 'S8']) for r in d['records']]), 'cut.candidates')
+        planted("records without S8's batches", data(lambda d: d.pop('s8')), 'S8')
+        planted('kernel rows cut short', data(lambda d: d['records'][0]['stageRows'].pop(0)), 'whole batches')
+    return bad
+
+
+def prepare(tree):
+    if 'github' in lib.git('remote', 'get-url', lib.REMOTE, check=False) or lib.REMOTE == 'origin':
+        raise SystemExit('set FINAL_REMOTE to a throwaway bare repository first')
+    bad = 0
+    for kind, name in NAME.items():
+        p = subprocess.run([sys.executable, os.path.join(lib.HERE, 'run.py'), name, tree, '3', kind, *[f'{k}={v}' for k, v in ARGS[kind].items()]], capture_output=True, text=True)
+        print(f"{'ok ' if p.returncode == 0 else 'BAD'} run {name} ({kind}): exit {p.returncode}")
+        bad += p.returncode != 0
+    return bad
+
+
+def resume(tree):
+    argv = [sys.executable, os.path.join(lib.HERE, 'run.py'), 'kill', tree, '1', 'fuzz', 'prims=snap,orient', 'runs=3000', 'slice=1000']
+    home = os.path.join(lib.SCRATCH, 'run-kill')
+    bad = 0
+
+    def tell(name, ok, text=''):
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} resume: {name}" + ('' if ok else ': ' + text[-700:]))
+
+    def sealed():
+        d = os.path.join(home, 'pieces')
+        return {n: os.path.getmtime(os.path.join(d, n, 'piece.json')) for n in os.listdir(d)} if os.path.isdir(d) else {}
+
+    def forget():
+        subprocess.run(['git', '-C', lib.REPO, 'worktree', 'remove', '--force', os.path.join(home, 'wt')], capture_output=True)
+        shutil.rmtree(home, ignore_errors=True)
+    forget()
+    subprocess.run(['git', '-C', lib.REPO, 'push', '-q', lib.REMOTE, ':refs/heads/wip/run-kill'], capture_output=True)
+    p = subprocess.Popen(argv, stdout=subprocess.DEVNULL, start_new_session=True)
+    while len(sealed()) < 2 and p.poll() is None:
+        time.sleep(0.2)
+    os.killpg(p.pid, signal.SIGKILL)   # the driver; its job runs in a session of its own, as after a real kill it is gone with the machine
+    p.wait()
+    before = sealed()
+    r = subprocess.run(argv, capture_output=True, text=True)
+    after = sealed()
+    tell(f'killed after {len(before)} of 6 pieces, it runs the others and no piece twice', 2 <= len(before) < 6 and r.returncode == 0 and len(after) == 6 and all(after[n] == t for n, t in before.items()) and 'COMPLETE' in r.stdout, r.stdout + r.stderr)
+    forget()
+    r = subprocess.run(argv, capture_output=True, text=True)
+    tell('with its disk lost, it takes all six from the branch and runs none', r.returncode == 0 and 'taken up from' in r.stdout and '6 jobs, 0 to run' in r.stdout, r.stdout + r.stderr)
+    forget()
+    r = subprocess.run([*argv[:-2], 'runs=4000', 'slice=1000'], capture_output=True, text=True)
+    tell('the same name with other arguments is refused', r.returncode == 1 and 'is taken' in r.stdout, r.stdout + r.stderr)
+    forget()
+    c = lib.git('commit-tree', lib.git('rev-parse', tree + '^{tree}'), '-m', 'a result of another tool')
+    lib.git('push', '-q', '--force', lib.REMOTE, f'{c}:refs/heads/wip/run-kill')
+    r = subprocess.run(argv, capture_output=True, text=True)
+    tell('a branch of another tool is refused, not overwritten', r.returncode == 1 and 'another tool' in r.stdout and lib.git('ls-remote', lib.REMOTE, 'refs/heads/wip/run-kill').startswith(c), r.stdout + r.stderr)
+    lib.git('push', '-q', lib.REMOTE, ':refs/heads/wip/run-kill')
+    forget()
+    argv[6:] = ['fixtures=61,999', 'seeds=5', 'step=5']
+    argv[5] = 'edge'
+    r = subprocess.run(argv, capture_output=True, text=True)
+    tell('a job that cannot run leaves an INCOMPLETE run that names it', r.returncode == 1 and 'INCOMPLETE: 1 of 2' in r.stdout and 'edge-999-00000 (exit 1)' in r.stdout, r.stdout + r.stderr)
+    lib.git('push', '-q', lib.REMOTE, ':refs/heads/wip/run-kill')
+    forget()
+    return bad
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        raise SystemExit(__doc__)
+    commit, at = lib.tree_of(sys.argv[1])['commit'], os.path.abspath(sys.argv[2])
+    words = sys.argv[3:] or ['prepare', 'check', 'same', 'limits', 'resume']
+    n = 0
+    for w in words:
+        n += {'prepare': lambda: prepare(commit), 'check': lambda: check(commit, at), 'same': lambda: same(commit, at), 'limits': lambda: planted_limits(commit), 'resume': lambda: resume(commit)}[w]()
+    print('all good' if n == 0 else f'{n} BAD')
+    sys.exit(1 if n else 0)
