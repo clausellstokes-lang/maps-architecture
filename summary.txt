@@ -1,0 +1,6 @@
+install rc=0
+run: site 251..300 step 3 workers 3 size city tree 00a132cf start 2026-12-22T16:26:39Z
+site: 17 chunks, 200 runs, 2 with a refused stage or a bug entry
+  S5 E_INVARIANT x2: (wall, enceinte:#) branches: a linear role forms simple chains or rings (§# role consistency)
+      relief-60 default 277; relief-60 coarse 277
+end 2026-12-22T18:38:07Z
