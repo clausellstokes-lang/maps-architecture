@@ -1,0 +1,88 @@
+# What is left of M0, and who carries it (2026-12-22, ledger row J839)
+
+Made by two readers and one refuter over every open row of docs/M0-FIX-QUEUE.md (178 parts read, 185 after the refuter),
+the ledger's open points, the bound entries, the drafts and the children's branches. `map.json` holds every part with its
+owed work, its carrier, the carrier's state and the words that prove it. **Read this file before every binding: section 2
+says what each coming entry must hold beside its own text.**
+
+## 1. The parts nobody carried, and what was done with each
+
+| part | what is owed | decision (J839, vetoable) |
+|---|---|---|
+| Q51 | the kernel's API document, Appendix B, is four names behind | a session seam of its own, landed with the next batch |
+| Q203 (b), notes N-s6c-1 and N-s6c-2 of M0-c-05 | one sentence; two hand cases for growth paths no test runs | M0-c-05 S7, tests and text only, child EM |
+| Q178 (d), the rows 182, 184 and 196 | one home for the line test, one hand literal, three equivalents recorded | M0-a-09 S23, added at its binding (section 2) |
+| Q190 (d), the reading owed with Q173 | cell 1918289972 derived again | the session, at M0-c-02 S7's landing (section 2) |
+| Q204 (a), (c), (e) | three guards of the observer without a pin; a class of the undecided column; a sharper oracle | M0-a-09 S23, added at its binding (section 2) |
+| Q215 (c) | the version pin on a richer arena | M0-a-02 S5, one of child FE's small rounds |
+| Q216, the open cases (87 of the census, 4 of the set) | a route or a proof for each | a round of M0-a-05 after BOTH the residual round and M0-a-08 S6: the overlay that starts again with the refused segment first (Q222) takes most of the overlay's cases out of the set, so they are counted again first |
+| Q216, the trio's other 85 refusals | sorted by class | the same round's first step: on twelve seeds M0-a-08 S6 takes them from 98 to 11 and from 43 to 2 |
+| the read-only view's constructor (M0-a-09 S22's ruling (d)) | made in tx/, not in arr/ | Q223: M0-a-06 S12, child FE, after S22 has landed |
+| the counts of second-rung commits (round 2B's binding) | the layout's S9 receipt and the fusion summary carry them | Q224: M0-a-09 S23 names the seams, the session does them at its landing |
+| the deny-list's second version and the wording in the two number files (J828 (3)) | full digests, further classes, two small texts | Q225: carried, with its reason, to the next version of those files |
+
+## 2. What each coming binding or landing must hold beside its own text
+
+- **M0-a-09 S23** (round 2B, round B): L10 (ii) (fixed seeds for the four arr-bands properties of the testkit); the four exact-edge
+  blocks of J836 (4) (fusion 24 and 63, integrated 11 and 110) as fixtures; the neck rule of J838 (2); Q110's other three parts (the ring
+  way's first corner, the commit-time depth, draw 268), not only (c); Q152's six declared red tests; Q178 (a) and (d); Q204 (a), (c), (e); Q111 as moot;
+  the two counts of Q224. Then the session's 1 000-seed fusion run closes Q107, Q110 (c) and Q117. **All of it is read again against child EY's
+  KEEP / MOOT list first (J824).**
+- **The plan-first round of S8** (child EY): Q220, Q117 (fusion 23), Q119, the thirteen drift blocks of J836 (4), the detail bar (J827).
+- **M0-c-02 S7's landing** (child EH): relief-60 seed 277, and 239 and 242 if they commit, as fixtures (Q173, Q187 (a)); Q202's seven pins stand on the branch, so
+  Q202 leaves the declared reds; cell 1918289972 derived once (Q190 (d)); KI-10 closes if its seeds 1 and 6 commit on the merged tree.
+- **M0-a-06 S10's landing** (child EJ): Q215 (b)'s header comments, Q183's document sentences, Q51 if it is still open, the count of roles in API.md.
+- **Child FE's rounds** (docs/validation/spec-a06-s12-2026-12-22/brief.md): Q182 (a), which is Q215 (a)'s first half; Q183's two messages; Q184 (a) and (b); Q194; Q223; and, only
+  after RQ2's third leg, Q181's rule with Q195, Q196 and Q213 (a).
+- **M0-e-06's round at the end of the phase**: Q180 (c), (d), (e), Q188 (a), (b) and its own note 28 (the checker's mutant K8).
+- **The end-of-phase batch**: the final site summaries (Q180, Q188), M0-c-06's spine re-fold, the edge suite's 1 000-seed write (Q177 (a), Q49), **the 1 000-seed fusion run
+  (Q107, Q110 (c), Q117)**, the full-strength sweep, the refusal census once more with R-29's U-shaped lake (L23), the re-read of what was built on the seed
+  branch (J820 (3)), one whole-suite run, the design sentences of §4.5 (Q217) and §17.1 (5) (Q218).
+- **Every entry bound from here on** carries the worker sentence of J819 (3); compose_entry.py holds it.
+
+## 3. Carried to a later milestone, with the ruling that carries it
+
+Q85, Q172, Q175 (a), Q176 (a), Q177 (b), Q182 (b), Q189 (d), Q190 (d)'s refusal, Q193 (b), Q207, Q215 (a)'s second half, Q105, Q123 class B, Q150, Q154 to Q162, Q164 to Q169, Q174 (c),
+L1, L13, L15 N-5 (b), the 19 known-defects entries, the work law over both rungs and the district commit order: M1. Q121: M1 and M2a, its rows at M6-P. Q136: the
+milestones that set the values. Q176 (b), Q219: M4 or the siting's next round. M1's build spec (child FB) lists each; four of its rows sent M0's own work to M1 against the rulings (Q51, Q90, Q197 (a) and (d), Q215 (a)'s first half) and were given back.
+
+## 4. The owner's
+
+The timing run and the browser legs on the Mac (Q128, Q170, Q171, M0-t-01, M0-t-02, M0-x-01), the held rows of the kernel's interface (Q145), W-21.
+
+## 5. Closed on this reading
+
+- Q29 the chord pin: J800: the pin called owed is delivered (M0-e-06 note 15). Tail read: 'Nothing is owed'.
+- Q46 whole: 4d490aa7 made the S3 class commit; F-WALL's later rungs are carried to M1 with proof (RL2); closed at J800. Tail read.
+- Q72 whole: DONE ce009e91 (M0-t-00 S1), J800. Tail read.
+- Q88 whole: The re-read at M0-e-06 S4's summary re-run is done (J782); closed at J800. Tail read.
+- Q92 (b): STATE J836: the sweep is taken with L28; no test the floor turns away would have been a hit.
+- Q141 whole: ADDED. Its last STATE still says IN FLIGHT, but its status cell says DONE daccc648 (J747, M0-e-04 S5).
+- Q143 whole: ADDED. Same as Q141: DONE daccc648 (J747).
+- Q148 s1c-1, s1c-2, s1c-5: Closed at J800; the notes are carried by Q158 (J735). Tail read.
+- Q153 whole: M0-d-08 S2 (f7756771), closed J817. Tail read.
+- Q178 (c): Closed with M0-a-09 S20 and S21 (J795).
+- Q179 (a): M0-a-04 S7 (a780303a), closed J815. Tail read.
+- Q179 (b): M0-a-13 S3 (5db3bdea), closed J815. Tail read.
+- Q187 (e): M0-e-06 S5 (473f3b2b, J827).
+- Q189 (a)-(c): a6b04f90 (J794); the tail says only (d) stays, for M1.
+- Q190 (a)-(c): M0-c-01 S6 (a2210560, J830). Its gate G5 was still running at my reading.
+- Q192 (a)-(e): ab6af015 (J805); its three notes became Q208. Tail read.
+- Q193 (a): M0-e-03 S5 (af32063e, J805); (c) is accepted. Tail read.
+- Q197 (b), (c), (e): M0-a-11 S8 (9eb3e4f0, J826).
+- Q201 whole: M0-f-02a S4 (22c5a5d9), closed J817. Tail read.
+- Q203 (a): M0-c-05 S6 (9b5e17cb, the ninety-seventh landing). It stands on the tree whose gate G5 was still running.
+- Q204 (f), (g): The row itself says nothing is owed for them.
+- Q209 (a): ADDED. M0-t-00 S2 (501280c7, J825) restated the live test and added a supplied-table test.
+- Q213 (b): ADDED. M0-a-04 S8 (c4e6b9f2, J829); the row says DONE.
+- Q214 (a): ADDED. M0-d-08 S3 (e2aad9be, J829).
+- Q214 (b): ADDED. M0-f-02a S5 (41340881, J829).
+- L17 whole: STATE J836: DONE by M0-a-06 S7 (C-0372), pinned at savepoint.test.ts:274 and :319. Tail read.
+- L18 whole: STATE J836: DONE, both halves (M0-k-03 S1, M0-a-08 S5). Tail read.
+- L21 whole: STATE J836: the measurement on fusion 30 is taken and the row closes; exact 0 is KI-13's, round 2B's. Tail read.
+- L22 whole: STATE J836: DONE by M0-s-02 S1, all three. Tail read.
+
+## 6. The closing notes written since November
+
+The map reads the queue, not the notes files. A second reading, of every closing note added to plat/docs/build/checks/ since the reading of
+2026-11-09, is filed here as `notes-audit.md` when it is done.
