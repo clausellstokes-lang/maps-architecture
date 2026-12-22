@@ -50,7 +50,9 @@ describe('the perimeter: the boundary offset outward by 50 m and rounded (§4.5)
     for (const q of r.value) expect(Math.abs(ringDist(SQUARE, q) - 2000)).toBeLessThanOrEqual(1);
   });
 
-  it('equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries)', () => {
+  // The timeout covers the two towns' §3.4 buffer forms and overlays (a town's build itself is under 0.1 s): 1.5 – 2.3 s
+  // alone, at most 4.7 s in 53 three-worker runs beside three busy loops; 120 s is twenty-five times that (Q209; the folder's figure).
+  it('equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries)', { timeout: 120_000 }, () => {
     for (const seed of [1, 2]) {
       const t = town(seed, { noGrid: true });
       const a = settlementPerimeter(t.boundary, t.k, { frame: t.frame });
@@ -401,7 +403,9 @@ describe('the frame clip keeps the largest piece; the others’ land lies outsid
 });
 
 describe('the overlay’s ring is held to simplicity before the sum check (note 15)', () => {
-  it('an overlay handing back a ring that retraces an edge is never returned: the buffer rung stands, or with its ring retraced too the perimeter is refused E_INVARIANT', () => {
+  // The timeout covers its three perimeters, two of them asking the buffer rung: at most 2.1 s in 53 three-worker runs
+  // beside three busy loops (Q209).
+  it('an overlay handing back a ring that retraces an edge is never returned: the buffer rung stands, or with its ring retraced too the perimeter is refused E_INVARIANT', { timeout: 120_000 }, () => {
     const k = kernel();
     let unions = 0;
     let retrace = 0;
@@ -483,7 +487,9 @@ function refusingOverlay(k: Kernel, shrinkCm = 0): { kernel: Kernel; calls: stri
 }
 
 describe('the buffer rung: where the overlay of the full convolution fails, §3.4’s buffer form stands, checked (Q133; C-0458)', () => {
-  it('the overlay refused (Q133 A): the buffer’s ring of the boundary united with it stands — the sum by its check, the reference form’s region', () => {
+  // The timeout covers two perimeters on the buffer rung and the reference form of the C: at most 2.5 s in 53
+  // three-worker runs beside three busy loops (Q209).
+  it('the overlay refused (Q133 A): the buffer’s ring of the boundary united with it stands — the sum by its check, the reference form’s region', { timeout: 120_000 }, () => {
     const k = kernel();
     const w = refusingOverlay(k);
     const r = settlementPerimeterRung(C_SHAPE, w.kernel);
@@ -510,7 +516,9 @@ describe('the buffer rung: where the overlay of the full convolution fails, §3.
     expect(r.detail).toBe("settlementPerimeter: the union: insert: no route from (1, 2) to (3, 4) keeps clearance (§3.10) within the fidelity bound (N-43); the buffer rung: the buffer's outer ring is not the boundary's offset (the sum check failed)");
   });
 
-  it('a boundary with a vertex given twice (the same region) takes the rung; one that touches itself keeps the overlay’s refusal, no buffer built', () => {
+  // The timeout covers its two perimeters, one of them on the buffer rung: at most 0.9 s in 53 three-worker runs
+  // beside three busy loops (Q209).
+  it('a boundary with a vertex given twice (the same region) takes the rung; one that touches itself keeps the overlay’s refusal, no buffer built', { timeout: 120_000 }, () => {
     const k = kernel();
     const twice = [...C_SHAPE.slice(0, 2), C_SHAPE[1], ...C_SHAPE.slice(2)];
     expect(simpleCcw(twice)).toBe(false);
@@ -533,7 +541,9 @@ describe('the buffer rung: where the overlay of the full convolution fails, §3.
     }
   });
 
-  it('a boundary pinched at a vertex it visits twice into counter-clockwise lobes (x-06’s self-touching plant) takes the rung, read as the lobes’ union; an antenna or a clockwise lobe keeps the overlay’s refusal', () => {
+  // The timeout covers its perimeters on the buffer rung and the refused ones: at most 1.2 s in 53 three-worker runs
+  // beside three busy loops (Q209).
+  it('a boundary pinched at a vertex it visits twice into counter-clockwise lobes (x-06’s self-touching plant) takes the rung, read as the lobes’ union; an antenna or a clockwise lobe keeps the overlay’s refusal', { timeout: 120_000 }, () => {
     const k = kernel();
     // the C (whose fast rings fail) with a 100 m square lobe at its corner (600 m, 600 m), the ring visiting that corner
     // twice: both lobes counter-clockwise
@@ -710,7 +720,9 @@ describe('the sum check’s halving is bounded: a piece budget per ring edge, a 
   const SPLIT = ringWith(Array.from({ length: L / 5000 + 1 }, (_, i) => P(i * 5000, -5103)));
   const TEXT = "the sum check's halving of one ring edge spent its budget of 4096 pieces";
 
-  it('the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it', () => {
+  // The timeout covers the metre-by-metre sampling of a 7.2 km side and two simplicity checks: at most 1.5 s in 53
+  // three-worker runs beside three busy loops (Q209).
+  it('the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it', { timeout: 120_000 }, () => {
     expect(mergeCollinear(RIDGE).length).toBe(RIDGE.length);
     expect(simpleCcw(LONG)).toBe(true);
     expect(simpleCcw(SPLIT)).toBe(true);
