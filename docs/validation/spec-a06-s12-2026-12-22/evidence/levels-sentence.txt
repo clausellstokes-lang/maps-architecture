@@ -1,0 +1,1 @@
+NO M0 STAGE WRITES ONE (ROLE, ENTITY) AT TWO LEVELS, counted after every commit of four derivations at CITY (integrated seed 1; relief-60 seeds 1, 2 and 3): 94 commits, 3 043 readings of a (role, entity), none at two levels.

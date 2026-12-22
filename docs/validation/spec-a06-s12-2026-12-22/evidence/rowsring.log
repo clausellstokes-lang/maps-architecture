@@ -1,0 +1,4 @@
+L1 c:0 true | allProblems 0  | checkCI 0 | decode ok
+L2 c:1 true | allProblems 0  | checkCI 0 | decode ok
+L3 c:3 true | allProblems 0  | checkCI 0 | decode ok
+remove c:0 true | allProblems 3 two L2 records share one view face | checkCI 0 | decode corrupt-cache: two L2 face rows claim one ring

@@ -1,0 +1,15 @@
+p3e row {"seqs":9000,"bent":8519,"bentDissolved":7730,"maxMove":35.61890638613236,"moves":{"<=1.42":215,">15":3325,"<=15":2927,"<=5":924,"<=0.71":339},"refused":{"clearance: the vertex (#, #) stands within minEdge of the edge (#, #)–(#, #) (§#.#)":476,"clearance: the edge (#, #)–(#, #) stands within minEdge of the vertex (#, #) (§#.#)":285},"throws":{},"invalid":0,"vStays":28,"freshEqual":0,"freshOf":0}
+seed 27 v 1886,1987 dist 14.98
+  put A [[200,2000],[3800,1972]] true
+  put C [[1934,3500],[1886,1987]] true
+  put s:0 [[1826,1970],[1733,1778]] true
+  put e [[2600,1525],[1705,2082]] true
+  drop C ok
+  drop A E_INVARIANT clearance: the vertex (1826, 1987) stands within minEdge of the edge (2600, 1525)–(1705, 2082) (§3.10)
+seed 56 v 1874,2126 dist 13.08
+  put A [[200,2000],[3800,2271]] true
+  put C [[1921,500],[1874,2126]] true
+  put s:0 [[1836,2098],[1723,2047]] true
+  put e [[2127,1776],[1454,2650]] true
+  drop C ok
+  drop A E_INVARIANT clearance: the vertex (1834, 2123) stands within minEdge of the edge (2127, 1776)–(1454, 2650) (§3.10)

@@ -1,0 +1,19 @@
+{
+ "id": "M0-a-13",
+ "tag": "s4",
+ "scan": "packages/kernel/test",
+ "rows": "on row Q196 (R3 of the Q181 review, J786) and row Q213 (a) (N-s3c-1 of this item's S3 closing check).",
+ "this": "THIS IS ONE OF TWO LEGS OF ONE MERGED ROUND, M0-a-06 S13 THEN M0-a-13 S4, LANDED TOGETHER: between them the kernel reads a run in two ways. IT NEEDS ON THE HEAD: M0-a-06 S10, and the third leg of RQ2 (M0-a-05 S21, which makes insertChain write the `shape` row) WITH ITS WIDER WRITE: a row for every own point of a chain that stands on a split vertex where any other entity meets it, AND for every vertex where the chain's path bends more than 0.71 cm off its line, read in the row's level view (M0-a-05 S21). LINE 2 of M0-a-06 S13 RESTS ON THAT WRITE: without it a chain's own point at a crossing, or a bend, would be straightened. A bend that no writer marked is held by LINE 2's bound. If the head's write is narrower, the round stops and says so before it builds. WHAT THIS LEG IS: one comparison in packages/kernel/src/warp/warp.ts (LINE 1) and one pin (LINE 2, tests only). Its owns are packages/kernel/src/warp/ and packages/kernel/test/warp/. THE DECLARED SHIFT: a warp step may clear and list one flag more; no position, digest of the geometry or refusal moves. ",
+ "lines": [
+  {
+   "line": "LINE 1 — Q196: WARP KNOWS A RUN ONLY BY IDENTICAL ROWS. §3.6 promises that a vertex beside a moved one loses its split flag, so that no later removal straightens a warped line; `sameRun` finds the run only where the two edges carry identical rows, so beside a rider the flag stays, and the rider's later removal dissolves the vertex and straightens the warped line.",
+   "evidence": "packages/kernel/src/warp/warp.ts, `sameRun`, `unflaggedBy`, `commitStep`; the Q181 review's R3 and its probe S2 (docs/validation/q181-ruling-2026-11-12/review/). THE RUNS, on a tree with the real rows: a T-junction and a rider beside a dragged spine vertex, 1 cm: rider first, the line is straightened on the head's rule already; T first, once M0-a-06 S13 is in. With the change the junction is kept in both orders at 1 cm and at 30 cm.",
+   "required_change": "`sameRun` answers that the two edges are of one level and carry a row of that level IN COMMON, the reading of rule 3 (b) as M0-a-06 S13 builds it. Nothing else of the step changes. PINS: the two orders of S2, each at a drag of 1 cm and of 30 cm: the junction's flag cleared and listed in `unflagged`, and after the rider's removal the junction stands and the spine keeps its warped route; two edges with no row in common are no run. MUTANTS THAT MUST DIE: identical rows again; any two edges of one level."
+  },
+  {
+   "line": "LINE 2 — Q213 (a), N-s3c-1 (tests only): ON A VERTICAL ROUTE NOTHING HOLDS THE HOT-PIXEL BAND'S STEEP BRANCH: the mutant `const shallow = true` survives the item's whole folder.",
+   "evidence": "plat/docs/build/checks/M0-a-13-notes.md, row N-s3c-1, read whole (the case and its coordinates); packages/kernel/src/warp/, `hotPixelCandidates`; the horizontal case of round S2 (N-s1c-2) in test/warp/.",
+   "required_change": "The row's case as the pin: shore (2000, 0) – (2000, 4000), way:1's junction dragged by (0, −1990), an unlocked foot at (2000, 27): `W_PLACED` at (2000, 52), 53 candidates, no halving. MUTANTS THAT MUST DIE: `shallow` always true; the test inverted. No file under src/ changes for this line."
+  }
+ ]
+}

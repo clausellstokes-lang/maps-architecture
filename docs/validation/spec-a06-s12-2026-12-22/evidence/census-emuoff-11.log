@@ -1,0 +1,99 @@
+{
+ "sequences": 1000,
+ "commits": 6039,
+ "refused": 1257,
+ "throws": {
+  "tx #/L#/callback/retypeEdges: tx: a run has route vertices at its own level": 13,
+  "tx #/L#/callback/retypeEdges: arena: the element already carries (invisible, c:#, #)": 21,
+  "tx #/L#/callback/removeEdges: tx: a run has route vertices at its own level": 1
+ },
+ "writes": 586,
+ "commitsWithRows": 1332,
+ "rowReadings": 2737,
+ "problems": {
+  "stretch: the vertex is not split": 102,
+  "remove: the vertex is not split": 155,
+  "remove: its chain is on 0 of the vertex's edges": 168,
+  "insert: the vertex is not split": 68,
+  "insert: its chain is on 0 of the vertex's edges": 53,
+  "remove: no other chain is at the vertex": 86,
+  "warp: the vertex is not split": 77,
+  "warp: no other chain is at the vertex": 15,
+  "role: its chain is on 0 of the vertex's edges": 20,
+  "role: the vertex is not split": 36,
+  "rekey: the vertex is not split": 89,
+  "stretch: no other chain is at the vertex": 16,
+  "rekey: no other chain is at the vertex": 13,
+  "stretch: its chain is on 1 of the vertex's edges": 17,
+  "stretch: its chain is on 0 of the vertex's edges": 43,
+  "rekey: its chain is on 1 of the vertex's edges": 6,
+  "rekey: its chain is on 0 of the vertex's edges": 42,
+  "warp: its chain is on 0 of the vertex's edges": 25,
+  "insert: no other chain is at the vertex": 4,
+  "role: no other chain is at the vertex": 8,
+  "remove: its chain is on 1 of the vertex's edges": 2,
+  "role: its chain is on 1 of the vertex's edges": 5,
+  "insert: its chain is on 1 of the vertex's edges": 1,
+  "warp: its chain is on 1 of the vertex's edges": 3
+ },
+ "plainOnly": 0,
+ "ops": {
+  "insert": 2889,
+  "stretch": 479,
+  "warp": 589,
+  "rekey": 576,
+  "remove": 1185,
+  "role": 321
+ }
+}
+1 stretch references-resolve: the shape row of c:2 at (2456, 2000) (L2) guards nothing: the vertex is not split
+   insert c:0 L2 [[1114,2000],[3211,1999],[3300,2000]]
+   insert c:1 L2 [[2007,2276],[2067,2000],[2507,2000]]
+   insert c:2 L2 [[2307,2000],[2456,2001],[3067,2001],[3414,2000]]
+   insert c:3 L2 [[2200,2000],[1913,2001],[1909,2001],[1829,2000],[1707,2000]]
+   rekey c:2>c:3 3211,1999 3414,2000
+   stretch c:1 2456,2000 2507,2000
+1 remove references-resolve: the shape row of c:2 at (2456, 2000) (L2) guards nothing: the vertex is not split
+   insert c:0 L2 [[1114,2000],[3211,1999],[3300,2000]]
+   insert c:1 L2 [[2007,2276],[2067,2000],[2507,2000]]
+   insert c:2 L2 [[2307,2000],[2456,2001],[3067,2001],[3414,2000]]
+   insert c:3 L2 [[2200,2000],[1913,2001],[1909,2001],[1829,2000],[1707,2000]]
+   rekey c:2>c:3 3211,1999 3414,2000
+   stretch c:1 2456,2000 2507,2000
+   remove c:2
+1 remove references-resolve: the shape row of c:2 at (3067, 1999) (L2) guards nothing: its chain is on 0 of the vertex's edges
+   insert c:0 L2 [[1114,2000],[3211,1999],[3300,2000]]
+   insert c:1 L2 [[2007,2276],[2067,2000],[2507,2000]]
+   insert c:2 L2 [[2307,2000],[2456,2001],[3067,2001],[3414,2000]]
+   insert c:3 L2 [[2200,2000],[1913,2001],[1909,2001],[1829,2000],[1707,2000]]
+   rekey c:2>c:3 3211,1999 3414,2000
+   stretch c:1 2456,2000 2507,2000
+   remove c:2
+1 insert references-resolve: the shape row of c:2 at (2456, 2000) (L2) guards nothing: the vertex is not split
+   insert c:0 L2 [[1114,2000],[3211,1999],[3300,2000]]
+   insert c:1 L2 [[2007,2276],[2067,2000],[2507,2000]]
+   insert c:2 L2 [[2307,2000],[2456,2001],[3067,2001],[3414,2000]]
+   insert c:3 L2 [[2200,2000],[1913,2001],[1909,2001],[1829,2000],[1707,2000]]
+   rekey c:2>c:3 3211,1999 3414,2000
+   stretch c:1 2456,2000 2507,2000
+   remove c:2
+   insert c:4 L2 [[3214,2000],[2960,2000],[2900,2720]]
+1 insert references-resolve: the shape row of c:2 at (3067, 1999) (L2) guards nothing: its chain is on 0 of the vertex's edges
+   insert c:0 L2 [[1114,2000],[3211,1999],[3300,2000]]
+   insert c:1 L2 [[2007,2276],[2067,2000],[2507,2000]]
+   insert c:2 L2 [[2307,2000],[2456,2001],[3067,2001],[3414,2000]]
+   insert c:3 L2 [[2200,2000],[1913,2001],[1909,2001],[1829,2000],[1707,2000]]
+   rekey c:2>c:3 3211,1999 3414,2000
+   stretch c:1 2456,2000 2507,2000
+   remove c:2
+   insert c:4 L2 [[3214,2000],[2960,2000],[2900,2720]]
+1 remove references-resolve: the shape row of c:2 at (2456, 2000) (L2) guards nothing: the vertex is not split
+   insert c:0 L2 [[1114,2000],[3211,1999],[3300,2000]]
+   insert c:1 L2 [[2007,2276],[2067,2000],[2507,2000]]
+   insert c:2 L2 [[2307,2000],[2456,2001],[3067,2001],[3414,2000]]
+   insert c:3 L2 [[2200,2000],[1913,2001],[1909,2001],[1829,2000],[1707,2000]]
+   rekey c:2>c:3 3211,1999 3414,2000
+   stretch c:1 2456,2000 2507,2000
+   remove c:2
+   insert c:4 L2 [[3214,2000],[2960,2000],[2900,2720]]
+   remove c:0

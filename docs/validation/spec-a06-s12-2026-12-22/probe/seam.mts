@@ -1,0 +1,10 @@
+const W=`/home/user/maps-scratch/${process.argv[2]}/plat/packages/kernel`;
+const TX=await import(`${W}/src/tx/index.ts`),IC=await import(`${W}/src/insert/insertChain.ts`),T=await import(`${W}/test/tx/support.ts`),A=await import(`${W}/src/arena/index.ts`);
+const put=(p:any,pts:number[][],e:string,l=2,role='invisible')=>TX.tx(p,T.spec(l,{rederivesFrom:0}),(o:any)=>IC.insertChain(o,pts.map(([x,y])=>T.pt(x,y)),[{role,entity:e}],'mandatory')).ok;
+const drop=(p:any,e:string)=>TX.tx(p,T.spec(2,{rederivesFrom:0}),(o:any)=>TX.removeEdges(o,{role:'invisible',entity:e})).ok;
+const rows=(p:any)=>{const o:string[]=[];for(let v=0;v<p.slots.vertex.top;v++)if(A.isVertexLive(p,v))for(const r of A.rowsOn(p,'vertex',v))if(A.roleInfo(p.roles.kind[r]).name==='shape')o.push(`${A.idOf(p,p.roles.entity[r])}@${p.vertices.x[v]},${p.vertices.y[v]}/L${p.roles.level[r]}`);return o.join(' ')||'none';};
+const xs=(p:any)=>T.contentPrint(p).split('\n').filter((l:string)=>l.startsWith('v ')).map((l:string)=>l.split(' ').slice(1,4).join(' ')).filter((l:string)=>/2000/.test(l)).join(' ; ');
+let p=T.framed(); put(p,[[200,2000],[3000,2000]],'e'); for(const x of [1000,1600]) put(p,[[x,500],[x,3500]],`x${x}`); const b=T.contentPrint(p); console.log('e then two crossings:',rows(p)); put(p,[[200,2000],[1000,2000],[1600,2000],[3000,2000]],'e'); console.log('e given again by its rounded points:',rows(p),'unchanged',T.contentPrint(p)===b);
+drop(p,'x1000'); drop(p,'x1600'); const f=T.framed(); put(f,[[200,2000],[3000,2000]],'e'); console.log('crossings gone, e as inserted alone:',T.contentPrint(p)===T.contentPrint(f));
+p=T.framed(); put(p,[[1800,500],[1800,3500]],'c'); put(p,[[200,2000],[1800,2000]],'e'); console.log('e ends on c:',rows(p)); put(p,[[1000,2000],[1800,2000],[2600,2600]],'e'); console.log('e extended at its seam:',rows(p),'probs',T.allProblems(p).length);
+p=T.framed(); put(p,[[200,2000],[1800,2000]],'e'); put(p,[[1000,500],[1000,3500]],'x'); put(p,[[1800,500],[1800,3500]],'c'); put(p,[[200,2000],[1000,2000],[1800,2000],[2600,2000]],'e'); console.log('extended over its old run, crossing x at an old point, seam at c:',rows(p),'probs',T.allProblems(p).length);

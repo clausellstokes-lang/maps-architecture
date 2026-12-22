@@ -1,0 +1,4 @@
+J1 same level, sharing 1500-3000: THROW tx 8/L2/callback/retypeEdges: arena: the element already carries (invisible, c:2, 0)
+J2 same level, end to end: ok, problems 0
+J3 L1 onto an L2 chain apart: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level
+J4 L1 onto an L2 chain, end to end: ok, problems 0

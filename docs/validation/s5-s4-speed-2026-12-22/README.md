@@ -1,11 +1,17 @@
 # How fast can the walls, the main roads and the street growth be made? (child FA, 2026-12-22)
 
+> **Correction, 2026-12-22, 21:30 (UTC).** The first version of this page said that in the faster-still form "the wall's edges move by centimetres". **That was false.** I had compared counts and widths, not places.
+> - With only the *strips* cut exactly, the wall itself moves by at most a centimetre or so. The strip's edge moves by under 36 cm in most places, but in the steepest small towns 1.9 % of its points move farther, up to 10.9 m.
+> - With the wall's *repair* cut exactly too, **the wall itself moves in most hill and river towns, by up to 17 m.** That form is taken out of the proposal.
+>
+> The "same map" column is not touched by this: that map is identical.
+
 ## 1. For the owner
 
 **Much faster, and most of it without changing the map at all.** These are the steps that draw the town walls, the main roads and the
 way the town grows outward. Times are on the test machine:
 
-| | today | faster, the same map | faster still, the wall's edges move by centimetres |
+| | today | faster, the same map | faster still, **another map**: waits for the owner's yes |
 |---|---|---|---|
 | a town on flat land | 3.7 seconds | **1.5 seconds** | **1.2 seconds** |
 | a town in the hills | 30 seconds | **3.5 seconds** | **1.9 seconds** |
@@ -15,16 +21,19 @@ way the town grows outward. Times are on the test machine:
 edges into it one at a time, and after each one it walked round everything again. In the hills the wall often needs a repair, and the repair
 did this thousands of times. Now it looks once, at the end.
 
-**What changes in the map.** In the first step, nothing: 38 test towns came out exactly the same. In the second step the line of
-the open strip beside the wall sits closer to its proper distance than today. The gates stay as they are. The corners of the walls and the main roads stay
-within one part in a hundred, over 169 small towns. Two of those towns get one or two extra side roads.
+**What changes in the map.** In the first step, nothing: 38 test towns came out exactly the same. The last column is another map: the walls of hill towns run up to 17 m elsewhere, and are
+not worse, only different. Gates stay where they are.
+
+**The rule for such changes** is the owner's, in their words: "This level of difference is fine as long as it remains close to this small unless you have guarantee you can match the difference without adding more time to draw speed".
+And a few centimetres at a wall do not stay a few centimetres everywhere: the managing session measured that they make the cutting of the blocks lay out 43 % and 34 % of the back-street blocks differently in two small towns.
+The owner has since said yes to the back streets being laid out anew one time. That yes is not for walls.
 
 **What it costs.** Eight small pieces of work. The first six change nothing on the map and can be checked by that alone.
 
 **What is not possible.** A tenth of a second. These steps still need about one second here, and I would guess a third to a half of a second on
 a Mac. That last figure is an estimate; nobody has measured it.
 
-**What I advise.** Do the first step for all of it. Then take the second step for the wall's repair and the strips together, because the hill towns gain most.
+**What I advise.** Do the first step for all of it. Take the exact strips with the one change of the back streets, once their few far points are explained. Leave the wall's repair as it is.
 
 ---
 

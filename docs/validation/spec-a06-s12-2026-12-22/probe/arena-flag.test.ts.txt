@@ -1,0 +1,15 @@
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { describe, expect, it } from 'vitest';
+describe('row 11', () => {
+  it('a bundle that reaches the arena alone reads the define', async () => {
+    const run = async (define: Record<string, string>): Promise<[boolean, boolean]> => {
+      const out = await build({ entryPoints: [fileURLToPath(new URL('../../src/arena/debug.ts', import.meta.url))], bundle: true, format: 'esm', platform: 'neutral', write: false, define, logLevel: 'silent', metafile: true, mainFields: ['module', 'main'] });
+      const mod = (await import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`)) as { debugAssertions(): boolean };
+      return [Object.keys(out.metafile.inputs).some((f) => f.endsWith('invariants/debug.ts')), mod.debugAssertions()];
+    };
+    expect(await run({ PLAT_DEBUG_BUILD: 'false' })).toEqual([false, false]);
+    expect(await run({ PLAT_DEBUG_BUILD: 'true' })).toEqual([false, true]);
+    expect(await run({})).toEqual([false, true]);
+  });
+});

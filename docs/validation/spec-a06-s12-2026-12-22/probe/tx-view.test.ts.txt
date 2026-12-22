@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { insertChain } from '../../src/insert/index.js';
+import { opSave, rollback } from '../../src/faces/common.js';
+import { err, ok } from '../../src/num/index.js';
+import { tx } from '../../src/tx/index.js';
+import { isOpenTx, layView, openTx, VIEW_OWN, VIEW_SHARED, type OpenTx } from '../../src/tx/state.js';
+import { frameStats, framed, installFrameObserver, pt, resetFrameStats, spec, uninstallFrameObserver } from './support.js';
+describe('Q223', () => {
+  it('field by field, never minted', () => {
+    const p = framed();
+    tx(p, spec(1), (o) => {
+      const t = openTx(o);
+      const v = layView({ ...t, planted: 1 } as OpenTx, 'lay', 77) as unknown as Record<string, unknown>;
+      expect(Object.keys(v).sort()).toEqual([...VIEW_SHARED, ...VIEW_OWN].filter((k) => k !== 'prepared').sort());
+      const T = t as unknown as Record<string, unknown>;
+      for (const k of VIEW_SHARED) if (k !== 'workLimit' && k !== 'prepared') expect(v[k], k).toBe(T[k]);
+      for (const k of ['work', 'warnings', 'journal', 'log']) expect(v[k], k).not.toBe(T[k]);
+      expect([v.workLimit, v.level, v.op, v.closed, v.failed, isOpenTx(v)]).toEqual([77, 2, 'lay', false, null, false]);
+      expect(layView(t, 'lay').workLimit).toBe(t.workLimit);
+      return ok(null);
+    });
+    tx(p, spec(3), (o) => { expect(layView(openTx(o), 'lay').level).toBe(3); return ok(null); });
+  });
+  it('the frame classifier reads the tag', () => {
+    installFrameObserver();
+    resetFrameStats();
+    try {
+      const p = framed();
+      tx(p, spec(1), (o) => {
+        const v = layView(openTx(o), 'lay'); const s = opSave(v);
+        insertChain(v, [pt(0, 2000), pt(4000, 2000)], [{ role: 'kerb', entity: 'k:1' }], 'mandatory');
+        rollback(v, s, err('E_INVARIANT', 'x'));
+        const s2 = opSave(openTx(o)); rollback(openTx(o), s2, err('E_INVARIANT', 'x'));
+        return ok(null);
+      });
+      expect(frameStats().compared).toMatchObject({ lay: 1, op: 1, 'dry-run': 0 }); expect(frameStats().failures).toEqual([]);
+    } finally { uninstallFrameObserver(); }
+  });
+});

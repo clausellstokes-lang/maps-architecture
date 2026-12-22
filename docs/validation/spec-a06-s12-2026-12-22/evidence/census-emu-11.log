@@ -1,0 +1,23 @@
+{
+ "sequences": 3500,
+ "commits": 21114,
+ "refused": 4389,
+ "throws": {
+  "tx #/L#/callback/retypeEdges: tx: a run has route vertices at its own level": 45,
+  "tx #/L#/callback/retypeEdges: arena: the element already carries (invisible, c:#, #)": 95,
+  "tx #/L#/callback/removeEdges: tx: a run has route vertices at its own level": 4
+ },
+ "writes": 1828,
+ "commitsWithRows": 2901,
+ "rowReadings": 5120,
+ "problems": {},
+ "plainOnly": 0,
+ "ops": {
+  "insert": 10175,
+  "stretch": 1665,
+  "warp": 2031,
+  "rekey": 1938,
+  "remove": 4157,
+  "role": 1148
+ }
+}
