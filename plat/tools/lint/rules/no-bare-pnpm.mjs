@@ -1,9 +1,10 @@
 // plat/no-bare-pnpm (C-0030, C-0093): pnpm runs only as `corepack pnpm …` — never a bare `pnpm`. C-0093's scope:
 //   (a) every `scripts` value of a package.json in plat/ outside vendor/ — each command of it (split at `&&`, `||`,
 //       `;`, `|` and new lines, its leading VAR=value assignments skipped) whose first word is `pnpm`;
-//   (b) in scripts/**/*.mjs and tools/**/*.{mjs,ts}, a `pnpm` command passed to spawn, spawnSync, exec, execSync,
-//       execFile or execFileSync — as the file of spawn / execFile, as the first word of exec's shell command, or
-//       in the command string of a shell that spawn / execFile starts (`sh -c`, `cmd /c`; hardening round S2);
+//   (b) in the code files of scripts/, tools/ and bench/ (bench/ by J840: a bench starts processes on the same machines,
+//       with no pnpm on their path), a `pnpm` command passed to spawn, spawnSync, exec, execSync, execFile or
+//       execFileSync — as the file of spawn / execFile, as the first word of exec's shell command, or in the command
+//       string of a shell that spawn / execFile starts (`sh -c`, `cmd /c`; hardening round S2);
 //   (c) in the Markdown files outside the records, a line of a fenced code block or an inline code span whose first
 //       word (after a `$ ` prompt and VAR=value assignments) is `pnpm`.
 // Never scanned or flagged: plat/docs/build/** and plat/CLEAN-ROOM.md (append-only records), a vendored library's own

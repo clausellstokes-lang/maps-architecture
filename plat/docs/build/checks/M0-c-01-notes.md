@@ -647,7 +647,7 @@ under `/home/user/maps-scratch/waves/build-M0-c-01-s6/evidence/`.
   and names C-0017 and C-0496 as the sentences it refines. The ledgers are append-only; no old row is edited.
 * **As measured here** (selection-based: the stage-1 selection less T's own at t₁): the 30 ha / 6 ha frame, seeds
   1 – 4 000: 17 seeds add one node, one seed (2643) adds two (its land 1.718 cells over the stage-1 share, T's own
-  0.718), the rest none; the 400 ha / 30 ha site 1 – 500 and flat CITY 1 – 40: none; `cell/bridge×frame` 0 – 399:
+  0.282 cells under it), the rest none; the 400 ha / 30 ha site 1 – 500 and flat CITY 1 – 40: none; `cell/bridge×frame` 0 – 399:
   indices 39, 59, 72, 157 and 333 (= 1918289972) add one node, index 256 (3745180060) adds two (1.718 cells over the share), the rest none. No selection lost a node of T's. The closing check's own sweep (31 494 slices) found never more than two.
   No pin of its own (LINE 2's case on 2643 holds the figure).
 

@@ -1,6 +1,8 @@
 // The lifecycle stamp a stage writes on a record it generates (§2.8): existence `generated`, no flag set, `since` —
 // the event that last changed `existence` — the generating epoch at sequence 0, the stamp every M0 record writer
-// spells (the digest's leaf reads `since`). One builder for every writer, in the package that declares `Lifecycle`.
+// spells. The digest's leaf reads `existence` and the flags, not `since`: the event that set it is in the identity
+// layer's event block (digest/leaf.ts; C-0194 (3)). One builder for every writer, in the package that declares
+// `Lifecycle`.
 import type { Lifecycle } from '../types/index.js';
 
 /**

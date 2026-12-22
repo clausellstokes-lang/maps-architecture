@@ -103,6 +103,30 @@ describe('bench-boundary', () => {
     ]);
   });
 
+  // `require` is read through the call expression: before, only a `(` standing directly behind the word made it a call.
+  it('fails a KERNEL bench that calls require in any spelling: optional, parenthesised, a member, last of a sequence, asserted, an import assignment', () => {
+    const r = checkBenchBoundary(tree({
+      ...CLEAN,
+      'bench/src/kk/a-optional.cjs': "\nmodule.exports = require?.('@plat/layout');\n",
+      'bench/src/kk/b-parens.cjs': "module.exports = (require)('@plat/site');\n",
+      'bench/src/kk/c-member.cjs': "module.exports = [\n  module.require('@plat/model'),\n  module?.['require']?.(`@plat/tables`),\n  (0, require)('@plat/layout'),\n  new require('@plat/site'),\n];\n",
+      'bench/src/kk/d-typed.cts': "import m = require('@plat/model');\nexport const x = [m, require!('@plat/site' as string)];\n",
+    }, MANIFEST));
+    expect(r.problems).toEqual([
+      'bench/src/kk/a-optional.cjs:2: a KERNEL bench (bench/src/kk) reaches @plat/layout',
+      'bench/src/kk/b-parens.cjs:1: a KERNEL bench (bench/src/kk) reaches @plat/site',
+      'bench/src/kk/c-member.cjs:2: a KERNEL bench (bench/src/kk) reaches @plat/model',
+      'bench/src/kk/c-member.cjs:3: a KERNEL bench (bench/src/kk) reaches @plat/tables',
+      'bench/src/kk/c-member.cjs:4: a KERNEL bench (bench/src/kk) reaches @plat/layout',
+      'bench/src/kk/c-member.cjs:5: a KERNEL bench (bench/src/kk) reaches @plat/site',
+      'bench/src/kk/d-typed.cts:1: a KERNEL bench (bench/src/kk) reaches @plat/model',
+      'bench/src/kk/d-typed.cts:2: a KERNEL bench (bench/src/kk) reaches @plat/site',
+    ]);
+    // require handed on or asked about, and a call of another name, load nothing
+    const other = { 'bench/src/kk/e-other.cjs': "module.exports = [typeof require, String(require), required('@plat/layout'), require.resolve];\n" };
+    expect(checkBenchBoundary(tree({ ...CLEAN, ...other }, MANIFEST))).toEqual({ ok: true, problems: [] });
+  });
+
   it('reports a town import, a require and a createRequire of a shared helper once for the folder, however many files reach it', () => {
     const r = checkBenchBoundary(tree({
       ...CLEAN,

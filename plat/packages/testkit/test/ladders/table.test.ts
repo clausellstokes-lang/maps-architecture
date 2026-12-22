@@ -3,10 +3,10 @@
 // M0 builds is a built row with its fixture; every later rung and every ladder of a stage M0 does not build carries the
 // milestone the item's brief gives it; the kernel ladders are M0-k-04's (merged, never re-listed). Hardening round S1
 // (notes row 1): every rung a registered stage declares (registerBase's StageDecl `ladder`) is a table row or a declared
-// extra, and a stage that declares a rung the table lacks fails the check. Hardening round S3 (Q116, J552): `DESIGN_5_2`
-// is §5.2 as the design reads now — the classes it gained after the list M0 builds against (`SECTION_5_2`) held here
-// as DEFERRED rows by name with their milestones (`DEFERRED_BY_NAME`; the staged layers' second F-SITE by the
-// repeated-id rule `F-SITE†V14`), never source rows of the table, so the test and the design agree on what is not built.
+// extra, and a stage that declares a rung the table lacks fails the check. `DESIGN_5_2` is §5.2 as the design reads now;
+// the classes it gained after M0's list was drawn are deferred rows of the table with their milestones
+// (`DEFERRED_BY_NAME`, J840; the staged layers' second F-SITE by the repeated-id rule `F-SITE†V14`), so the coverage
+// report and its summary name them.
 import { describe, expect, it } from 'vitest';
 import { checkLadderTable, KERNEL_LADDERS, LADDER_CONTROLS, LADDER_FIXTURES, ladderLeafOf, SECTION_5_2, STAGE_LADDERS, type LadderRung } from '@plat/testkit';
 import { DECLARED_RUNGS, declaredRungProblems, registeredRungs } from '../../src/ladders/declared.js';
@@ -28,12 +28,10 @@ const DESIGN_5_2 = [
 ];
 
 /**
- * The §5.2 classes M0's table defers BY NAME (Q116, J552; hardening round S3): the rows the design gained after the list
- * M0 builds against (`SECTION_5_2`, 40 classes), each with its milestone (or its volume, the staged layers' form) — held
- * here, in the test, never as source rows of the table: the three V13 classes and the V14 F-SITE (J552's four), and the
- * two main-table rows added since the ruling's reading (F-TERRACE, §4.14 (6) (b) — the `field` grammar's terrace
- * operator, §16 M5's culture layer; F-LAST, §5.5 — the public path's last resort, built on `@plat/api`'s worker host
- * in M1's row).
+ * The §5.2 classes the design gained after M0's list was drawn (Q116, J552; J840), each with the milestone (or the
+ * volume, the staged layers' form) its one row of the table carries: the three V13 classes and the V14 F-SITE, and two
+ * main-table rows (F-TERRACE, §4.14 (6) (b) — the `field` grammar's terrace operator, §16 M5's culture layer; F-LAST,
+ * §5.5 — the public path's last resort, built on `@plat/api`'s worker host in M1's row).
  */
 const DEFERRED_BY_NAME: Readonly<Record<string, string>> = {
   'F-TERRACE': 'M5',
@@ -130,12 +128,10 @@ const LATER_RUNGS: readonly [string, string, string][] = [
 ];
 
 describe('§5.2 in the table (C-0085, C-0109)', () => {
-  it('SECTION_5_2 is §5.2’s two tables in the design’s order, each class once, less the classes deferred by name', () => {
+  it('SECTION_5_2 is §5.2’s two tables in the design’s order, each class once', () => {
     expect(DESIGN_5_2.length).toBe(46);
     expect(new Set(DESIGN_5_2).size).toBe(DESIGN_5_2.length);
-    expect([...SECTION_5_2]).toEqual(DESIGN_5_2.filter((c) => !(c in DEFERRED_BY_NAME)));
-    expect(SECTION_5_2.length).toBe(40);
-    expect(new Set(SECTION_5_2).size).toBe(SECTION_5_2.length);
+    expect([...SECTION_5_2]).toEqual(DESIGN_5_2);
     expect([...KERNEL_LADDERS]).toEqual(['F-NUM', 'F-SKELETON']);
   });
 
@@ -177,9 +173,8 @@ describe('§5.2 in the table (C-0085, C-0109)', () => {
   });
 });
 
-describe('the classes §5.2 gained after M0’s list, deferred by name (Q116, J552; hardening round S3)', () => {
-  it('each is a row of the design’s §5.2 with a milestone, outside M0’s list, and no row of the table names it', () => {
-    expect(Object.keys(DEFERRED_BY_NAME)).toEqual(DESIGN_5_2.filter((c) => !SECTION_5_2.includes(c)));
+describe('the classes §5.2 gained after M0’s list was drawn, deferred rows of the table (Q116, J552; J840)', () => {
+  it('each is one deferred row of the table with its milestone, in the design’s order, and no built row', () => {
     expect(Object.entries(DEFERRED_BY_NAME)).toEqual([
       ['F-TERRACE', 'M5'],
       ['F-LAST', 'M1'],
@@ -188,39 +183,25 @@ describe('the classes §5.2 gained after M0’s list, deferred by name (Q116, J5
       ['F-PLACE', 'V13'],
       ['F-SITE†V14', 'V14'],
     ]);
-    for (const [c, milestone] of Object.entries(DEFERRED_BY_NAME)) {
-      expect([c, DESIGN_5_2.includes(c), SECTION_5_2.includes(c), milestone.trim().length > 0]).toEqual([c, true, false, true]);
-      expect([c, STAGE_LADDERS.filter((r) => r.ladder === c).length]).toEqual([c, 0]);
-    }
-    // The design's every class is accounted for: built in part, deferred in the table, the kernel's, or deferred by name.
-    const builtLadders = new Set(STAGE_LADDERS.filter((r) => r.milestone === undefined).map((r) => r.ladder));
-    const tableDeferred = new Set(STAGE_LADDERS.filter((r) => r.milestone !== undefined).map((r) => r.ladder));
-    for (const c of DESIGN_5_2) {
-      const ways = [builtLadders.has(c) || tableDeferred.has(c) || KERNEL_LADDERS.includes(c), c in DEFERRED_BY_NAME];
-      expect([c, ways.filter(Boolean).length]).toEqual([c, 1]);
-    }
+    expect(Object.keys(DEFERRED_BY_NAME)).toEqual(DESIGN_5_2.filter((c) => c in DEFERRED_BY_NAME));
+    expect(STAGE_LADDERS.filter((r) => r.ladder in DEFERRED_BY_NAME).map((r) => [r.ladder, r.milestone])).toEqual(Object.entries(DEFERRED_BY_NAME));
+    // V13 and V14 are the milestones of these rows alone.
+    expect(STAGE_LADDERS.filter((r) => r.milestone === 'V13' || r.milestone === 'V14').map((r) => r.ladder)).toEqual(['F-WORLD', 'F-GW', 'F-PLACE', 'F-SITE†V14']);
   });
 
-  it('the repeated id: the table’s F-SITE is the main table’s (S3, M1); the V14 F-SITE is `F-SITE†V14`, at none of its places', () => {
+  it('the repeated id: the table’s F-SITE is the main table’s (S3, M1); the V14 F-SITE is `F-SITE†V14`, which alone stands at that row’s places', () => {
     expect(DESIGN_5_2.filter((c) => c === 'F-SITE' || c.startsWith('F-SITE†'))).toEqual(['F-SITE', 'F-SITE†V14']);
     const site = STAGE_LADDERS.filter((r) => r.ladder === 'F-SITE' || r.ladder.startsWith('F-SITE†'));
-    expect(site.length).toBeGreaterThan(0);
-    for (const r of site) expect([r.ladder, r.stage, r.milestone]).toEqual(['F-SITE', 'S3', 'M1']);
-    for (const r of STAGE_LADDERS) for (const g of V14_SITE_PLACES) expect([r.ladder, r.stage, new RegExp(`\\b${g}\\b`).test(r.stage)]).toEqual([r.ladder, r.stage, false]);
-    expect(STAGE_LADDERS.some((r) => r.milestone === 'V13' || r.milestone === 'V14')).toBe(false);
+    expect(site.map((r) => [r.ladder, r.stage, r.milestone])).toEqual([
+      ['F-SITE', 'S3', 'M1'],
+      ['F-SITE†V14', 'G1–G8, E1–E4, R2, R4', 'V14'],
+    ]);
+    for (const r of STAGE_LADDERS) for (const g of V14_SITE_PLACES) if (r.ladder !== 'F-SITE†V14') expect([r.ladder, r.stage, new RegExp(`\\b${g}\\b`).test(r.stage)]).toEqual([r.ladder, r.stage, false]);
   });
 
-  it('a row naming a class deferred by name is no ladder of M0’s list — built or with its milestone — until the list holds it', () => {
-    const one = STAGE_LADDERS[0];
-    for (const [c, milestone] of Object.entries(DEFERRED_BY_NAME)) {
-      const built = { ...one, ladder: c, rung: `${c}'s first rung`, code: `${c}:planted` };
-      const later = { ...built, fixture: 'its volume', milestone };
-      for (const row of [built, later]) expect([c, checkLadderTable([...STAGE_LADDERS, row], SECTION_5_2, KERNEL_LADDERS, FIXTURE_IDS)]).toEqual([c, [`'${c}' is no §5.2 ladder`]]);
-      // Against the design's whole list, the deferred-by-name class is then a missing class of the table: why it stays
-      // the test's (deferred) and not a source row until its milestone builds it.
-      expect(checkLadderTable(STAGE_LADDERS, DESIGN_5_2, KERNEL_LADDERS, FIXTURE_IDS)).toContain(`§5.2's ${c} is missing from the table`);
-    }
-    expect(checkLadderTable(STAGE_LADDERS, DESIGN_5_2, KERNEL_LADDERS, FIXTURE_IDS)).toEqual(Object.keys(DEFERRED_BY_NAME).map((c) => `§5.2's ${c} is missing from the table`));
+  it('the V14 row filed under plain F-SITE leaves its class missing, named', () => {
+    const refiled = STAGE_LADDERS.map((r) => (r.ladder === 'F-SITE†V14' ? { ...r, ladder: 'F-SITE' } : r));
+    expect(checkLadderTable(refiled, SECTION_5_2, KERNEL_LADDERS, FIXTURE_IDS)).toEqual(["§5.2's F-SITE†V14 is missing from the table"]);
   });
 });
 
@@ -255,12 +236,12 @@ describe('the deferred rows (§4b; the item’s defers)', () => {
       expect(rows.length, ladder).toBeGreaterThan(0);
       for (const r of rows) expect([ladder, r.milestone]).toEqual([ladder, milestone]);
     }
-    // Every ladder is either deferred whole, built in part, or the kernel's: the three sets cover §5.2.
+    // Every ladder is deferred whole (by the brief, or since its list was drawn), built in part, or the kernel's.
     const builtLadders = new Set(STAGE_LADDERS.filter((r) => r.milestone === undefined).map((r) => r.ladder));
-    for (const c of SECTION_5_2) expect([c, c in DEFERRED_LADDERS || builtLadders.has(c) || KERNEL_LADDERS.includes(c)]).toEqual([c, true]);
-    // The brief's deferred ladders and the classes deferred by name never overlap (Q116).
+    for (const c of SECTION_5_2) expect([c, c in DEFERRED_LADDERS || c in DEFERRED_BY_NAME || builtLadders.has(c) || KERNEL_LADDERS.includes(c)]).toEqual([c, true]);
+    // The brief's deferred ladders and the later classes never overlap (Q116).
     for (const c of Object.keys(DEFERRED_BY_NAME)) expect(c in DEFERRED_LADDERS, c).toBe(false);
-    for (const c of builtLadders) expect(c in DEFERRED_LADDERS, c).toBe(false);
+    for (const c of builtLadders) expect(c in DEFERRED_LADDERS || c in DEFERRED_BY_NAME, c).toBe(false);
   });
 
   it('the later rungs of F-ROUTE, F-RIVER, F-WALL and F-BUDGET-STAGE carry M1 / M3a', () => {

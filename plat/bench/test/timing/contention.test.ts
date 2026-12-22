@@ -303,12 +303,25 @@ describe('judgeContention on built readings (each clause alone)', () => {
   it('the launch chain\'s loader: an esbuild child of this process or of an ancestor (the tsx launcher) is exempt from the kind clause only; any other esbuild is named (hardening round S1)', () => {
     // The timing phase measures in a production child of a tsx launcher: the launcher (pid 300, an ancestor) holds the
     // loader service (esbuild --service), which is then this process's SIBLING. (a) an idle loader child of the launcher
-    // — and of a farther ancestor — is not refused by the kind clause; the bare Linux comm and the macOS path alike.
+    // — and of a farther ancestor, the shell among them — is not refused by the kind clause; the bare Linux comm and the
+    // macOS path alike. The rule reads the parent's place in the launch chain, never its name: Linux's ps names every
+    // node process `MainThread`, so the same rows stand under a chain of that name too.
     const launcherLoader: ProcessRow = { pid: 310, ppid: 300, pcpu: 0, comm: '/x/node_modules/@esbuild/linux-x64/bin/esbuild' };
-    const a = judgeContention(base([launcherLoader, { pid: 311, ppid: 300, pcpu: 0.4, comm: 'esbuild' }, { pid: 312, ppid: 200, pcpu: 0, comm: 'esbuild' }]), ok);
-    expect(a.reasons).toEqual([]);
-    expect(a.offenders).toEqual([]);
-    expect(a.authority).toBe('authoritative');
+    const loaders: ProcessRow[] = [
+      launcherLoader,
+      { pid: 311, ppid: 300, pcpu: 0.4, comm: 'esbuild' },
+      { pid: 312, ppid: 200, pcpu: 0, comm: 'esbuild' },
+      { pid: 313, ppid: 100, pcpu: 0, comm: 'esbuild' }, // the shell's child
+    ];
+    const mac = base(loaders);
+    const linux = { ...mac, processes: mac.processes.map((r) => (r.comm.endsWith('node') ? { ...r, comm: 'MainThread' } : r)) };
+    expect(linux.processes.filter((r) => r.comm === 'MainThread').map((r) => r.pid)).toEqual([200, 300, SELF]);
+    for (const [chain, m] of [['node', mac], ['MainThread', linux]] as const) {
+      const a = judgeContention(m, ok);
+      expect(a.reasons, chain).toEqual([]);
+      expect(a.offenders, chain).toEqual([]);
+      expect(a.authority, chain).toBe('authoritative');
+    }
     // (b) the same loader over the CPU threshold IS refused, by the CPU clause (C-0138: a loader that burns CPU contends)
     const b = judgeContention(base([{ ...launcherLoader, pcpu: 76.4 }]), ok);
     expect(b.reasons).toEqual(['process: esbuild (pid 310) at ≥ 10 % CPU']);

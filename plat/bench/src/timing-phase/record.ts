@@ -7,6 +7,7 @@
 // Hardening round S1 (RL10; Q7, J725): ADDITIVE fields only, the schema tag unchanged (no record exists before M0-t-01's
 // run, and no field is removed or renamed) — the run's `build` block (the full record's and each `rerun` block's), a
 // cross-engine figure's `legBuilds`, a figure's `scope` and `excluded` list (protocol.ts), the census's `barExclusions`.
+// Additive too: the two legs' call counts in the ± 15 % rule's record (`crossEngine.nNode`, `nChromium`; protocol.ts).
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { HostRecord } from '../host/index.js';

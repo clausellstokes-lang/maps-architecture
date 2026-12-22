@@ -61,6 +61,22 @@ describe('kernel-boundary', () => {
     expect(r.problems.filter((p) => !p.startsWith(`${PROBE}:`))).toEqual([]);
   });
 
+  it('reports a town noun behind an escape of a string or a template at its line, the escape no part of a word', () => {
+    const text = [
+      "export const a = '\\nstreet';",
+      'export const b = (n: number): string => `\\twalls ${n}\\u{a}gate\\x20`;',
+      "export const c = '\\u0020town';",
+      "export const d = '\\street \\\\river';", // `\s` escapes nothing; an escaped backslash, then a word
+      "export const e = '\\nring \\band \\tile';", // `ring`, `and` and `ile` behind their escapes: no town noun
+      '',
+    ].join('\n');
+    expect(scanText(PROBE, text).map((h) => `${h.line} ${h.kind} ${h.noun}`)).toEqual(['1 string street', '2 string wall', '2 string gate', '3 string town', '4 string street', '4 string river']);
+    const r = checkKernelBoundary(PLAT, { allow: ALLOW, extra: [{ rel: PROBE, text }] });
+    expect(r.ok).toBe(false);
+    expect(linesOf(r.problems, PROBE)).toEqual([1, 2, 2, 3, 4, 4]);
+    expect(r.problems.filter((p) => !p.startsWith(`${PROBE}:`))).toEqual([]);
+  });
+
   it('fails one more use of an allowed noun in an allowed file', () => {
     const rel = `${KERNEL_SRC}/arr/kerb.ts`;
     const text = `${readFileSync(join(PLAT, rel), 'utf8')}\nexport const kerbExtra = 0;\n`;

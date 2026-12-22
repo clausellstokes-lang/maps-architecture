@@ -281,15 +281,29 @@ export interface CrossEngine {
   /** |Chromium − Node| ÷ Node of the derivation call both legs time. */
   readonly gap: number;
   readonly checked: 'node' | typeof CHROMIUM;
+  /**
+   * The samples each leg's call median stands on. A leg excludes a seed on its own (Q4), and a pooled sample carries no
+   * seed (a batch hands over plain numbers), so the gap cannot be taken over the seeds both legs kept: the record states
+   * the two counts, and `rule` prints them when they differ. Equal counts may still be of different seeds, one excluded
+   * on each leg: the figure's `excluded` names every seed with its leg.
+   */
+  readonly nNode: number;
+  readonly nChromium: number;
   readonly rule: string;
 }
 
 /**
  * §12.1's rule on a figure measured in Node and in Chromium's worker: more than ± 15 % apart, the Chromium figure is
  * checked; both are reported. The Chromium gate figure is the Node gate figure scaled by the two legs' ratio on the same
- * derivation call (C-0440 (3)).
+ * derivation call (C-0440 (3)). `n` is the samples behind each call (default one each: two single readings).
  */
-export function crossEngine(nodeGate: number, nodeCall: number, chromiumCall: number, tolerance: number = CROSS_ENGINE_TOLERANCE): CrossEngine {
+export function crossEngine(
+  nodeGate: number,
+  nodeCall: number,
+  chromiumCall: number,
+  tolerance: number = CROSS_ENGINE_TOLERANCE,
+  n: { readonly node: number; readonly chromium: number } = { node: 1, chromium: 1 },
+): CrossEngine {
   const ratio = chromiumCall / nodeCall;
   const chromium = nodeGate * ratio;
   const gap = Math.abs(chromiumCall - nodeCall) / nodeCall;
@@ -299,7 +313,9 @@ export function crossEngine(nodeGate: number, nodeCall: number, chromiumCall: nu
     chromium,
     gap,
     checked,
-    rule: `the two legs differ by ${(gap * 100).toFixed(1)} % (${gap > tolerance ? 'more than' : 'within'} ± ${String(tolerance * 100)} %): the ${checked === 'node' ? 'Node' : 'Chromium-worker'} figure is checked, both reported (§12.1; C-0082)`,
+    nNode: n.node,
+    nChromium: n.chromium,
+    rule: `the two legs differ by ${(gap * 100).toFixed(1)} % (${gap > tolerance ? 'more than' : 'within'} ± ${String(tolerance * 100)} %): the ${checked === 'node' ? 'Node' : 'Chromium-worker'} figure is checked, both reported (§12.1; C-0082)${n.node === n.chromium ? '' : `; the legs' call medians stand on different seeds: Node n ${String(n.node)}, Chromium worker n ${String(n.chromium)}`}`,
   };
 }
 
@@ -372,8 +388,10 @@ export function foldFigure(spec: FigureSpec, pools: ReadonlyMap<string, readonly
   const node = quantile(xs, q);
   if (spec.crossEngine === undefined) return judgeFigure(spec, node, xs.length, { ...(xs.length === 0 ? { why: 'no sample' } : {}), ...withEx });
   const legBuilds = { node: [...new Set(fold.builds?.get('node') ?? [])], chromium: [...new Set(fold.builds?.get(CHROMIUM) ?? [])] };
-  const nodeCall = quantile(values(pools.get(spec.crossEngine.call), spec.normalise), 0.5);
-  const chromiumCall = quantile(values(pools.get(`${spec.crossEngine.call}@${CHROMIUM}`), spec.normalise), 0.5);
+  const nodeCalls = values(pools.get(spec.crossEngine.call), spec.normalise);
+  const chromiumCalls = values(pools.get(`${spec.crossEngine.call}@${CHROMIUM}`), spec.normalise);
+  const nodeCall = quantile(nodeCalls, 0.5);
+  const chromiumCall = quantile(chromiumCalls, 0.5);
   if (node === null || nodeCall === null || chromiumCall === null || !(nodeCall > 0)) {
     return judgeFigure(spec, null, xs.length, { why: `the ±15 % rule needs both legs: Node ${nodeCall === null ? 'missing' : 'present'}, Chromium worker ${chromiumCall === null ? 'missing' : 'present'} (C-0082)`, legBuilds, ...withEx });
   }
@@ -382,7 +400,7 @@ export function foldFigure(spec: FigureSpec, pools: ReadonlyMap<string, readonly
     const show = (b: readonly string[]): string => (b.length === 0 ? 'unknown' : b.join(' + '));
     return judgeFigure(spec, null, xs.length, { why: `${DIFFERENT_BUILDS}: Node ${show(legBuilds.node)}, Chromium worker ${show(legBuilds.chromium)} — judged on neither (§12.1's ± 15 % rule compares one build, C-0082)`, legBuilds, ...withEx });
   }
-  const ce = crossEngine(node, nodeCall, chromiumCall);
+  const ce = crossEngine(node, nodeCall, chromiumCall, CROSS_ENGINE_TOLERANCE, { node: nodeCalls.length, chromium: chromiumCalls.length });
   return judgeFigure(spec, ce.checked === 'node' ? ce.node : ce.chromium, xs.length, { crossEngine: ce, legBuilds, ...withEx });
 }
 

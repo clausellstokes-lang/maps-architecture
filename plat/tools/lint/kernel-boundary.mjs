@@ -5,9 +5,10 @@
 //        (MAY_IMPORT.kernel, fixture fail-kernel-imports-up.ts); this check pins that table entry and the kernel's
 //        manifest, so loosening either (a one-word edit) turns the lint red instead of passing silently.
 //   (ii) vocabulary — no town noun in an identifier, a string literal (template parts included), a regular expression
-//        (counted as a string; hardening round S2) or a JSON data value under packages/kernel/src, beyond
-//        kernel-boundary.allow.json. Comments are exempt (prose may cite the design). Outside the check by design: a
-//        noun built by concatenation (`'str' + 'eet'`) and a noun outside the owner's list (TOWN_NOUNS).
+//        (counted as a string; hardening round S2) — each read with its escapes blanked — or a JSON data value under
+//        packages/kernel/src, beyond kernel-boundary.allow.json. Comments are exempt (prose may cite the design).
+//        Outside the check by design: a noun built by concatenation (`'str' + 'eet'`) or with a coded letter inside it
+//        (`'str\u0065et'`), and a noun outside the owner's list (TOWN_NOUNS).
 //        Each allowlist row names a file, a noun, a token kind, a reason and the class the audit gave it, and caps the
 //        hit count there (`max`): a row's count may shrink (the check reports the slack, so it is tightened) but never
 //        grow. A new file, a new noun, or one more use in an allowed file is a failure that names the line. The
@@ -56,6 +57,18 @@ export function nounsIn(text) {
  * `\u{…}`, `\uXXXX`, `\xXX` or `\cX` whole, else the backslash and the one character after it.
  */
 const withoutEscapes = (source) => source.replace(/\\(?:u\{[^}]*\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|c[A-Za-z]|[^])/g, ' ');
+/**
+ * A string's or a template's text with its escapes blanked, so that `'\nstreet'` names `street`, not `nstreet`: the
+ * same coded forms, and the letters of `\b`, `\f`, `\n`, `\r`, `\t` and `\v`. A backslash before any other letter
+ * escapes nothing in a string (`'\street'` is the word), so the letter stays.
+ */
+const withoutStringEscapes = (source) => source.replace(/\\(?:u\{[^}]*\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[bfnrtv\\])?/g, ' ');
+
+/** The text of a token whose words are read, its escapes no part of a word. */
+function readable({ type, value }) {
+  if (type === 'RegularExpression') return withoutEscapes(value);
+  return type === 'String' || type === 'Template' ? withoutStringEscapes(value) : value;
+}
 
 /** Hits in one source text: [{ line, kind: 'ident'|'string'|'data', noun, text }]. Comments are never read. */
 export function scanText(rel, text) {
@@ -79,8 +92,7 @@ export function scanText(rel, text) {
         ? 'string'
         : null;
     if (kind === null) continue;
-    const words = t.type === 'RegularExpression' ? withoutEscapes(t.value) : t.value;
-    for (const noun of nounsIn(words)) hits.push({ line: t.loc.start.line, kind, noun, text: t.value.slice(0, 80) });
+    for (const noun of nounsIn(readable(t))) hits.push({ line: t.loc.start.line, kind, noun, text: t.value.slice(0, 80) });
   }
   return hits;
 }

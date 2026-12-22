@@ -6,17 +6,21 @@
 // into packages/<town>/ — fails, naming file:line. `@plat/testkit` is allowed in a KERNEL folder (its fuzz, crosshost,
 // constructive and oracles parts import only @plat/kernel); its barrel still loads metrics/parity (model, tables) at run
 // time, which a `@plat/testkit/kernel` subpath export would end (owner-gated: a public-API addition).
-// A file is read as the parser's tokens, as kernel-boundary reads the kernel's (hardening round S2; it was read as
-// text): `from '…'`, `import '…'`, `import('…')` and `require('…')`, each with a literal specifier, are imports; a
-// comment, or a string that only mentions the words, is not code. `createRequire` in a file a KERNEL folder holds or
-// reaches is refused by itself, once for the file, since the function it returns may bear any name. Not read: a
-// computed specifier (`import(name)`), a `require` or `createRequire` under another name than its own, and code handed
-// to another process as a string. Each problem line is printed once.
+// A file is read as the parser gives it (hardening round S2; it was read as text): `from '…'`, `import '…'` and
+// `import('…')` by their tokens, as kernel-boundary reads the kernel's; `require` by the call expression, so that what
+// stands between the name and its argument does not hide it (`require('…')`, `require?.('…')`, `(require)('…')`,
+// `module.require('…')`, `import x = require('…')`). Each with a literal specifier is an import; a comment, or a string
+// that only mentions the words, is not code. `createRequire` in a file a KERNEL folder holds or reaches is refused by
+// itself, once for the file, since the function it returns may bear any name. Not read: a specifier of `import` or `from`
+// in parentheses, behind a prefix cast or with a coded letter (`import(('…'))`), a computed specifier (`import(name)`,
+// `require((0, '…'))`, `require(...['…'])`), a callee chosen at run time (`(a ? require : b)('…')`), `require.call(…)` and
+// its like, a `require` or `createRequire` under another name than its own, and code handed to another process as a
+// string. Each problem line is printed once.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import tseslint from 'typescript-eslint';
 import { moduleCandidates } from './resolve.mjs';
-import { CODE_FILE, DECLARATION_FILE, byCodeUnit, relPath } from './rules/shared.mjs';
+import { CODE_FILE, DECLARATION_FILE, byCodeUnit, relPath, staticMemberName, stringValue, unwrap } from './rules/shared.mjs';
 
 /** The town packages a KERNEL bench may not reach: the boundary's notion, not the allowlist's MODEL_PACKAGES. */
 export const TOWN = Object.freeze(['layout', 'site', 'model', 'tables']);
@@ -49,24 +53,45 @@ function literalOf(token) {
   return token?.type === 'Template' && token.value.endsWith('`') && token.value.startsWith('`') ? token.value.slice(1, -1) : null;
 }
 
+/** The node that names `require` where `callee` is it — by itself, as a member, or last of a `(0, require)` — else null. */
+function requireNode(callee) {
+  const n = unwrap(callee);
+  if (n.type === 'SequenceExpression') return requireNode(n.expressions.at(-1));
+  if (n.type === 'Identifier') return n.name === 'require' ? n : null;
+  return staticMemberName(n) === 'require' ? n.property : null;
+}
+
+/** Every `require` of a literal specifier under `node`, `{ at, line, spec }`: a call (after `new` too), or an `import x = require('…')`. */
+function requiresOf(node, visitorKeys, out = []) {
+  let name = null;
+  let arg;
+  if (node.type === 'CallExpression' || node.type === 'NewExpression') [name, arg] = [requireNode(node.callee), node.arguments[0]];
+  else if (node.type === 'TSExternalModuleReference') [name, arg] = [node, node.expression];
+  const spec = name === null ? null : stringValue(unwrap(arg));
+  if (spec !== null) out.push({ at: name.range[0], line: name.loc.start.line, spec });
+  for (const key of visitorKeys[node.type] ?? []) for (const child of [node[key]].flat()) if (child) requiresOf(child, visitorKeys, out);
+  return out;
+}
+
 /**
- * What one source text loads, read from its tokens in source order: `{ line, spec }` for each import form with a
- * literal specifier (the line of its first word), `{ line, fault }` for the first `createRequire`.
+ * What one source text loads, in source order: `{ line, spec }` for each import form with a literal specifier (the line
+ * of its first word; of `require`, the line of that name), `{ line, fault }` for the first `createRequire`.
  */
 function loadsOf(rel, text) {
-  const { tokens } = tseslint.parser.parseForESLint(text, { range: true, loc: true, tokens: true, comment: true, filePath: rel }).ast;
-  const out = [];
+  const { ast, visitorKeys } = tseslint.parser.parseForESLint(text, { range: true, loc: true, tokens: true, comment: true, filePath: rel });
+  const { tokens } = ast;
+  const out = requiresOf(ast, visitorKeys);
   const created = tokens.find((t) => t.type === 'Identifier' && t.value === 'createRequire');
   tokens.forEach((t, i) => {
-    const line = t.loc.start.line;
-    if (t === created) out.push({ line, fault: CREATE_REQUIRE });
-    if (!['from', 'import', 'require'].includes(t.value)) return; // a string token's value keeps its quotes
+    const [at, line] = [t.range[0], t.loc.start.line];
+    if (t === created) out.push({ at, line, fault: CREATE_REQUIRE });
+    if (t.value !== 'from' && t.value !== 'import') return; // a string token's value keeps its quotes
     const called = tokens[i + 1]?.value === '(';
-    if (called ? t.value === 'from' : t.value === 'require') return; // Array.from('…'); a bare `require`
+    if (called && t.value === 'from') return; // Array.from('…')
     const spec = literalOf(tokens[i + (called ? 2 : 1)]);
-    if (spec !== null) out.push({ line, spec });
+    if (spec !== null) out.push({ at, line, spec });
   });
-  return out;
+  return out.sort((a, b) => a.at - b.at);
 }
 
 /** A file's loads (loadsOf), or its one fault when it does not parse, so an unread file fails the check. */

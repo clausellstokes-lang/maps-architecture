@@ -8,6 +8,8 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 import { afterAll, describe, expect, it } from 'vitest';
 import { REFERENCE_SCORE_PATH } from '../../src/host/index.js';
 import { ancestors, baseName, sampleMachine, type MachineSample, type ProcessRow } from '../../src/timing/contention.js';
@@ -61,6 +63,73 @@ const REAL_TEST_MS = 30_000;
 /** The two lawful forms of a named process's reason (C-0103), each capturing the pid: a listed kind, the CPU clause. */
 const KIND_REASON = /^process: (?:chrome|chromium|edge|brave|arc|opera|vivaldi|firefox|safari|webkit|node|python3?|bench|tsc|vitest|esbuild) \(.+, pid (\d+)\)$/;
 const CPU_REASON = /^process: .+ \(pid (\d+)\) at ≥ 10 % CPU$/;
+
+/** One process name per kind `processKind` can return, by its kind: the kinds `KIND_REASON` has to name. */
+const KIND_ROWS: Readonly<Record<string, string>> = {
+  chrome: '/opt/google/chrome/chrome',
+  chromium: '/usr/bin/chromium-browser',
+  edge: '/opt/microsoft/msedge/msedge',
+  brave: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+  arc: '/Applications/Arc.app/Contents/MacOS/Arc',
+  opera: '/Applications/Opera.app/Contents/MacOS/Opera',
+  vivaldi: '/Applications/Vivaldi.app/Contents/MacOS/Vivaldi',
+  firefox: '/usr/lib/firefox/firefox',
+  safari: '/Applications/Safari.app/Contents/MacOS/Safari',
+  webkit: '/usr/libexec/webkit2gtk-4.1/WebKitWebProcess',
+  node: '/usr/local/bin/node',
+  python3: '/usr/bin/python3.12',
+  python: '/usr/bin/python2.7',
+  bench: 'bench',
+  tsc: 'tsc',
+  vitest: 'vitest',
+  esbuild: '/x/node_modules/@esbuild/linux-x64/bin/esbuild',
+};
+
+const CONTENTION_SRC = fileURLToPath(new URL('../../src/timing/contention.ts', import.meta.url));
+
+/**
+ * The kinds the text of contention.ts lets `processKind` return, sorted, each once: a returned literal; `kind`, the
+ * second member of each BROWSER_BUNDLES row; `base` where its `if` compares it with literals. A return of any other
+ * form throws: a kind this reading cannot see would make the list incomplete.
+ */
+function kindsReturned(text: string): string[] {
+  const sf = ts.createSourceFile('contention.ts', text, ts.ScriptTarget.ES2022, true);
+  const bundles: string[] = [];
+  let fn: ts.FunctionDeclaration | undefined;
+  for (const s of sf.statements) {
+    if (ts.isFunctionDeclaration(s) && s.name?.text === 'processKind') fn = s;
+    if (!ts.isVariableStatement(s)) continue;
+    for (const d of s.declarationList.declarations) {
+      if (d.name.getText(sf) !== 'BROWSER_BUNDLES' || d.initializer === undefined || !ts.isArrayLiteralExpression(d.initializer)) continue;
+      for (const row of d.initializer.elements) {
+        const kind = ts.isArrayLiteralExpression(row) ? row.elements[1] : undefined;
+        if (kind === undefined || !ts.isStringLiteral(kind)) throw new Error(`a BROWSER_BUNDLES row of no literal kind: ${row.getText(sf)}`);
+        bundles.push(kind.text);
+      }
+    }
+  }
+  if (fn?.body === undefined || bundles.length === 0) throw new Error('contention.ts holds no processKind, or no BROWSER_BUNDLES rows');
+  /** The literals `base` is compared with in a condition of `base === '…'` joined by `||`. */
+  const compared = (e: ts.Expression): string[] => {
+    if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.BarBarToken) return [...compared(e.left), ...compared(e.right)];
+    if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && e.left.getText(sf) === 'base' && ts.isStringLiteral(e.right)) return [e.right.text];
+    throw new Error(`processKind returns \`base\` under a condition of another form: ${e.getText(sf)}`);
+  };
+  const kinds = new Set<string>();
+  const visit = (n: ts.Node): void => {
+    if (ts.isReturnStatement(n)) {
+      const e = n.expression;
+      const over = ts.findAncestor(n, ts.isForOfStatement);
+      if (e !== undefined && ts.isStringLiteral(e)) kinds.add(e.text);
+      else if (e?.getText(sf) === 'kind' && over?.expression.getText(sf) === 'BROWSER_BUNDLES') for (const k of bundles) kinds.add(k);
+      else if (e?.getText(sf) === 'base' && ts.isIfStatement(n.parent)) for (const k of compared(n.parent.expression)) kinds.add(k);
+      else if (e?.kind !== ts.SyntaxKind.NullKeyword) throw new Error(`processKind returns a kind this reading does not know: ${n.getText(sf)}`);
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(fn.body);
+  return [...kinds].sort();
+}
 
 const COMMITTED_SCORE = sha256(REFERENCE_SCORE_PATH);
 afterAll(() => {
@@ -233,6 +302,34 @@ describe('the detector (C-0103): the script refuses while another process of the
     expect(quiet.reasons).toEqual([itself]);
     expect(quiet.message).toContain('names 1 other process(es)');
     expect((await table(37.8)).reasons).toEqual([itself, `process: MainThread (pid ${String(stranger.pid)}) at ≥ 10 % CPU`]);
+  });
+
+  it('KIND_REASON names every kind processKind can return: a supplied process of each kind, its reason read by the kind form', () => {
+    let pid = 4_000_100;
+    for (const [kind, comm] of Object.entries(KIND_ROWS)) {
+      pid += 1;
+      const r = detector(() => machine([{ pid, ppid: 1, pcpu: 0, comm }]))({ ownPids: [], checkLoad: false });
+      const named = r.reasons.filter((x) => x.startsWith('process: '));
+      expect(named).toEqual([`process: ${kind} (${baseName(comm)}, pid ${String(pid)})`]);
+      expect(KIND_REASON.exec(named[0])?.[1], `${kind}: KIND_REASON does not name it`).toBe(String(pid));
+    }
+  });
+
+  it("the supplied kinds are contention.ts's own: the kinds its source lets processKind return, BROWSER_BUNDLES' among them, so a kind added there is red on every machine", () => {
+    const source = readFileSync(CONTENTION_SRC, 'utf8');
+    expect(kindsReturned(source)).toEqual(Object.keys(KIND_ROWS).sort());
+    // planted kinds, one per form the reading knows, and a form it does not
+    const plant = (at: string, text: string): string => {
+      expect(source.split(at), at).toHaveLength(2);
+      return source.replace(at, () => text);
+    };
+    const last = "|| base === 'esbuild') return base;";
+    const added = (text: string): string[] => kindsReturned(text).filter((k) => !(k in KIND_ROWS));
+    expect(added(plant(last, `${last}\n  if (base === 'deno') return 'deno';`))).toEqual(['deno']);
+    expect(added(plant(last, "|| base === 'esbuild' || base === 'bun') return base;"))).toEqual(['bun']);
+    expect(added(plant("  [/\\/arc\\.app\\//, 'arc'],", "  [/\\/arc\\.app\\//, 'arc'],\n  [/\\/orion\\.app\\//, 'orion'],"))).toEqual(['orion']);
+    expect(() => kindsReturned(plant(last, `${last}\n  if (base.startsWith('ruby')) return base;`))).toThrow(/a condition of another form/);
+    expect(() => kindsReturned(plant(last, `${last}\n  if (base === 'x') return path;`))).toThrow(/a kind this reading does not know/);
   });
 
   it('a real python3 child of this test, outside ownPids, read by the REAL detector (ps over every process): REFUSE naming it once, by the kind clause; never this process, its launch chain by the CPU clause only; any other named process is listed, never judged for who it is (Q209)', async () => {
