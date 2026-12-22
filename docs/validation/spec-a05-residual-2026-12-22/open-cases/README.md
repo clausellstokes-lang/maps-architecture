@@ -32,15 +32,19 @@ closed, its own edges closed to sharing and splitting, every earlier run plain e
 cross at a seat, pass through at a vertex or SHARE AN EDGE with — 29 of the 34 have a route, and so have all ten
 form-(1′) rows. Every run of every ROUTE is a simple path or ring, no vertex met twice.
 
-**The design text does not settle the reading, and the count depends on it.** §3.6: *"A chain is inserted run by run,
-and the part already inserted counts as existing geometry for its later parts"*; step 4: *"A route never re-enters a
-vertex already on the chain's path … so every committed run is a simple path or ring"* — the subject is the chain, the
-stated purpose the run; rulings-hardening-1 §1: *"A chain's committed rows never retrace an edge"*. If no edge of the
-chain's rows may be walked twice, 33 of the 48 routes fall (28 of the 29 of class (1), 2 of the ten (1′), 3 of the 8
-of class (3)) and 15 stand; `table.tsv` says which for every row. The kernel's own commits would fall by the same
-reading (30 of 46), so this is a question for the design, not a defect of these routes: **it goes to the parent with
-§6's.** `buildChain`'s chain-level retrace judge is non-empty on those 33; `jointCase` computes it and does not count
-it (it is in `refuter/routes-check.json`, column `retrace`).
+**The design text did not settle the reading; it is now RULED (J853, the managing seat): the run is the unit of step
+4.** "On the chain's path" reads "on its run's path"; runs come from the input only (`simpleRuns`); an edge two runs
+share carries the chain's row once; whether the key allows the branch that leaves is role consistency's to say at the
+commit (under a linear key a chain whose runs meet is refused there, an unlawful input, not a router gap);
+rulings-hardening-1 §1's "a chain's committed rows never retrace an edge" reads "a run's". (Under the other reading —
+no edge of the chain walked twice — 15 of the 48 would stand, review-3 T5; `table.tsv` keeps the column.)
+
+**Sorted by the runs of the input** (`table.tsv`'s column, as the ruling asks): of the 48 routes TWO are one-run inputs,
+lawful under every key (−7817 constructive 223 way:2, 6301 constructive 9792 way:5), and 46 several-run inputs, which
+matter for keys that allow a branch. Of the 10 cuts 2 are one-run inputs; of the 33 OPEN 8 (the four set inputs and
+−5203 constructive 7689 way:6, −5801 constructive 5498 way:5, −6803 constructive 1466 way:5, 5101 constructive 528
+way:6). `buildChain`'s chain-level retrace judge is non-empty on 33 routes; `jointCase` does not count it, and the
+draft makes it a run-level judge.
 
 ## 2 The joint search (`probes/zzjoint.ts`, `probes/zzjoint.test.ts`)
 
@@ -170,8 +174,9 @@ segments that cross it. That is the next instrument, not built here.
 All ten have a route under §1's reading (0 steps back each). Eight of the ten walk no edge twice. Two — 6521
 mandatory 2178 way:m and 6301 mandatory 4014 way:b1 — are an input that goes out and back over one point: their route
 lays five edges and walks the same five back, a dead end and a branch in the chain's rows, the very shape
-rulings-hardening-1 §1 calls unlawful for chains; they wait for the ruling whatever reading is chosen (T7). The design question stands apart from that, and is the
-parent's (J838 (3)): C-0456 (3) keeps form (1′) — the fifth pass's cut back finds no vertex of the run's path within
+rulings-hardening-1 §1 calls unlawful for chains; they wait for the ruling whatever reading is chosen (T7). **Ruled (J853 (4)): reading B**; the two spurs are
+lawful under a key that allows a branch and refused by role consistency under a linear key; C-0456 (3)'s mark falls
+for all ten when S24 lands. What was put to the parent (J838 (3)): C-0456 (3) keeps form (1′) — the fifth pass's cut back finds no vertex of the run's path within
 the corner bound — as a lawful refusal.
 
 - **Reading A — form (1′) is a refusal of the INPUT.** Then the design must say that a chain whose attraction (step

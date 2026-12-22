@@ -28,7 +28,8 @@
     "apexOff": null
    }
   ],
-  "failDebug": "40 paths refused (vertex (2931, 2423) within minEdge of edge (2204, 1313)\u2013(3021, 2599)); fan of 3: seats [212,211,211], 0 tuples (visited 6649455); last:  "
+  "failDebug": "40 paths refused (vertex (2931, 2423) within minEdge of edge (2204, 1313)\u2013(3021, 2599)); fan of 3: seats [212,211,211], 0 tuples (visited 6649455); last:  ",
+  "runsOfInput": 1
  },
  {
   "key": "-5203/random/731/way:b1",
@@ -50,7 +51,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "0 paths refused (); reached 1/1918; front 0,311,v,t=-0.982,needs=0; unreached from 29,294,s,t=-0.538,needs=0 | 24,291,s,t=-0.538,needs=0 | 56,310,s,t=-0.537,needs=0 | 51,307,s,t=-0.537,needs=0 | 28,293,s,t=-0.533,needs=0 | 23,290,s,t=-0.533,needs=0"
+  "failDebug": "0 paths refused (); reached 1/1918; front 0,311,v,t=-0.982,needs=0; unreached from 29,294,s,t=-0.538,needs=0 | 24,291,s,t=-0.538,needs=0 | 56,310,s,t=-0.537,needs=0 | 51,307,s,t=-0.537,needs=0 | 28,293,s,t=-0.533,needs=0 | 23,290,s,t=-0.533,needs=0",
+  "runsOfInput": 37
  },
  {
   "key": "-5407/mandatory/4984/way:m",
@@ -81,7 +83,8 @@
     "apexOff": null
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [200,201,204], 0 tuples (visited 5646932); last:  reached 324/4483; front 1240,1529,s,t=0.013,needs=2 | 1241,1530,s,t=0.012,needs=2 | 1244,1532,s,t=0.012,needs=2 | 1239,1529,s,t=0.012,needs=2 | 1242,1531,s,t=0.011,needs=2 | 1245,1533,s,t=0.011,needs=2; unreached from 1355,1605,s,t=0.003,needs=2 | 1352,1603,s,t=0.003,needs=2 | 1357,1606,s,t=0.004,needs=2 | 1349,1"
+  "failDebug": "0 paths refused (); fan of 3: seats [200,201,204], 0 tuples (visited 5646932); last:  reached 324/4483; front 1240,1529,s,t=0.013,needs=2 | 1241,1530,s,t=0.012,needs=2 | 1244,1532,s,t=0.012,needs=2 | 1239,1529,s,t=0.012,needs=2 | 1242,1531,s,t=0.011,needs=2 | 1245,1533,s,t=0.011,needs=2; unreached from 1355,1605,s,t=0.003,needs=2 | 1352,1603,s,t=0.003,needs=2 | 1357,1606,s,t=0.004,needs=2 | 1349,1",
+  "runsOfInput": 2
  },
  {
   "key": "-5407/random/4610/way:x",
@@ -100,7 +103,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (35 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 35
+  "sharedEdgesBetweenRuns": 35,
+  "runsOfInput": 41
  },
  {
   "key": "-5407/random/5143/way:x",
@@ -123,7 +127,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (33 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 33
+  "sharedEdgesBetweenRuns": 33,
+  "runsOfInput": 36
  },
  {
   "key": "-5623/mandatory/6738/way:m",
@@ -137,7 +142,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 4
  },
  {
   "key": "-5623/random/4863/way:b0",
@@ -151,7 +157,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 3
  },
  {
   "key": "-5801/constructive/5498/way:5",
@@ -181,7 +188,8 @@
     "apexOff": 74.3
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [173,167], 24 tuples (visited 91); last: vertex (420, 2607) within minEdge of edge (1486, 2987)\u2013(326, 2597) reached 1098/3026; front 281,2581,s,t=0.435,needs=1 | 284,2582,s,t=0.434,needs=1 | 287,2583,s,t=0.434,needs=1 | 280,2581,s,t=0.434,needs=1 | 290,2584,s,t=0.434,needs=1 | 283,2582,s,t=0.433,needs=1; unreached from 296,2553,f,t=0.542,needs=0 | 320,2560,f,t=0"
+  "failDebug": "0 paths refused (); fan of 2: seats [173,167], 24 tuples (visited 91); last: vertex (420, 2607) within minEdge of edge (1486, 2987)\u2013(326, 2597) reached 1098/3026; front 281,2581,s,t=0.435,needs=1 | 284,2582,s,t=0.434,needs=1 | 287,2583,s,t=0.434,needs=1 | 280,2581,s,t=0.434,needs=1 | 290,2584,s,t=0.434,needs=1 | 283,2582,s,t=0.433,needs=1; unreached from 296,2553,f,t=0.542,needs=0 | 320,2560,f,t=0",
+  "runsOfInput": 1
  },
  {
   "key": "-5801/random/7792/way:b1",
@@ -203,7 +211,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "0 paths refused (); reached 27/1650; front 1735,2059,f,t=-0.479,needs=0 | 1736,2060,f,t=-0.484,needs=0 | 1739,2062,f,t=-0.486,needs=0 | 1740,2063,f,t=-0.491,needs=0 | 1742,2065,f,t=-0.502,needs=0 | 1738,2063,f,t=-0.509,needs=0; unreached from 1803,2068,s,t=-0.020,needs=0 | 1802,2067,s,t=-0.015,needs=0 | 1799,2065,s,t=-0.013,needs=0 | 1804,2068,s,t=-0.012,needs=0 | 1798,2064,s,t=-0.008,needs=0 | 18"
+  "failDebug": "0 paths refused (); reached 27/1650; front 1735,2059,f,t=-0.479,needs=0 | 1736,2060,f,t=-0.484,needs=0 | 1739,2062,f,t=-0.486,needs=0 | 1740,2063,f,t=-0.491,needs=0 | 1742,2065,f,t=-0.502,needs=0 | 1738,2063,f,t=-0.509,needs=0; unreached from 1803,2068,s,t=-0.020,needs=0 | 1802,2067,s,t=-0.015,needs=0 | 1799,2065,s,t=-0.013,needs=0 | 1804,2068,s,t=-0.012,needs=0 | 1798,2064,s,t=-0.008,needs=0 | 18",
+  "runsOfInput": 31
  },
  {
   "key": "-6007/mandatory/4201/way:b1",
@@ -230,7 +239,8 @@
    "(208,2356)-(2022,3235) L1",
    "(1781,3325)-(208,2356) L1",
    "(1781,3325)-(150,3312) L1"
-  ]
+  ],
+  "runsOfInput": 3
  },
  {
   "key": "-6007/random/1315/way:b1",
@@ -252,7 +262,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "40 paths refused (vertex (3438, 1166) within minEdge of edge (2630, 1648)\u2013(3498, 1121)); fan of 2: seats [41,30], 24 tuples (visited 1153); last: vertex (3438, 1166) within minEdge of edge (2630, 1648)\u2013(3499, 1121) "
+  "failDebug": "40 paths refused (vertex (3438, 1166) within minEdge of edge (2630, 1648)\u2013(3498, 1121)); fan of 2: seats [41,30], 24 tuples (visited 1153); last: vertex (3438, 1166) within minEdge of edge (2630, 1648)\u2013(3499, 1121) ",
+  "runsOfInput": 35
  },
  {
   "key": "-6007/random/4912/way:x",
@@ -289,7 +300,8 @@
     "apexOff": 250.2
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [95,129], 24 tuples (visited 51); last: no way on from the last seat reached 2193/6237; front 1842,3026,s,t=0.427,needs=1 | 1843,3027,s,t=0.426,needs=1 | 1843,3028,s,t=0.426,needs=1 | 1844,3028,s,t=0.426,needs=1 | 1844,3029,s,t=0.426,needs=1 | 1845,3029,s,t=0.425,needs=1; unreached from 1909,3198,f,t=0.382,needs=0 | 1899,3196,f,t=0.386,needs=0 | 1902,3186,f,t=0."
+  "failDebug": "0 paths refused (); fan of 2: seats [95,129], 24 tuples (visited 51); last: no way on from the last seat reached 2193/6237; front 1842,3026,s,t=0.427,needs=1 | 1843,3027,s,t=0.426,needs=1 | 1843,3028,s,t=0.426,needs=1 | 1844,3028,s,t=0.426,needs=1 | 1844,3029,s,t=0.426,needs=1 | 1845,3029,s,t=0.425,needs=1; unreached from 1909,3198,f,t=0.382,needs=0 | 1899,3196,f,t=0.386,needs=0 | 1902,3186,f,t=0.",
+  "runsOfInput": 3
  },
  {
   "key": "-6203/mandatory/3206/way:m",
@@ -303,7 +315,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 3
  },
  {
   "key": "-6203/random/2105/way:x",
@@ -330,7 +343,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (43 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 43
+  "sharedEdgesBetweenRuns": 43,
+  "runsOfInput": 37
  },
  {
   "key": "-6203/random/348/way:x",
@@ -361,7 +375,8 @@
     "apexOff": 90.2
    }
   ],
-  "failDebug": "40 paths refused (vertex (460, 217) within minEdge of edge (398, 165)\u2013(1898, 1736)); fan of 3: seats [201,204,171], 0 tuples (visited 4808685); last:  "
+  "failDebug": "40 paths refused (vertex (460, 217) within minEdge of edge (398, 165)\u2013(1898, 1736)); fan of 3: seats [201,204,171], 0 tuples (visited 4808685); last:  ",
+  "runsOfInput": 36
  },
  {
   "key": "-6421/mandatory/6680/way:b1",
@@ -392,7 +407,8 @@
     "apexOff": 202
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [318,337,339], 0 tuples (visited 30178140); last:  reached 1732/6474; front 2854,2540,s,t=0.338,needs=2 | 2855,2540,s,t=0.338,needs=2 | 2855,2541,s,t=0.338,needs=2 | 2856,2541,s,t=0.338,needs=2 | 2856,2542,s,t=0.338,needs=2 | 2857,2542,s,t=0.337,needs=2; unreached from 3003,2693,s,t=0.293,needs=2 | 3002,2693,s,t=0.294,needs=2 | 3002,2692,s,t=0.294,needs=2 | 3001"
+  "failDebug": "0 paths refused (); fan of 3: seats [318,337,339], 0 tuples (visited 30178140); last:  reached 1732/6474; front 2854,2540,s,t=0.338,needs=2 | 2855,2540,s,t=0.338,needs=2 | 2855,2541,s,t=0.338,needs=2 | 2856,2541,s,t=0.338,needs=2 | 2856,2542,s,t=0.338,needs=2 | 2857,2542,s,t=0.337,needs=2; unreached from 3003,2693,s,t=0.293,needs=2 | 3002,2693,s,t=0.294,needs=2 | 3002,2692,s,t=0.294,needs=2 | 3001",
+  "runsOfInput": 3
  },
  {
   "key": "-6421/random/1795/way:x",
@@ -423,7 +439,8 @@
     "apexOff": 314.4
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [491,467,441], 0 tuples (visited 60000792); last:  reached 3667/5803; front 232,481,s,t=1.018,needs=2 | 233,481,s,t=1.017,needs=2 | 233,482,s,t=1.017,needs=2 | 234,482,s,t=1.016,needs=2 | 234,483,s,t=1.016,needs=2 | 235,483,s,t=1.015,needs=2; unreached from 414,750,s,t=0.807,needs=2 | 413,749,s,t=0.808,needs=2 | 413,748,s,t=0.809,needs=2 | 412,748,s,t=0.809,need"
+  "failDebug": "0 paths refused (); fan of 3: seats [491,467,441], 0 tuples (visited 60000792); last:  reached 3667/5803; front 232,481,s,t=1.018,needs=2 | 233,481,s,t=1.017,needs=2 | 233,482,s,t=1.017,needs=2 | 234,482,s,t=1.016,needs=2 | 234,483,s,t=1.016,needs=2 | 235,483,s,t=1.015,needs=2; unreached from 414,750,s,t=0.807,needs=2 | 413,749,s,t=0.808,needs=2 | 413,748,s,t=0.809,needs=2 | 412,748,s,t=0.809,need",
+  "runsOfInput": 3
  },
  {
   "key": "-6607/random/6114/way:x",
@@ -446,7 +463,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (58 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 58
+  "sharedEdgesBetweenRuns": 58,
+  "runsOfInput": 44
  },
  {
   "key": "-6607/random/6565/way:b1",
@@ -483,7 +501,8 @@
     "apexOff": 8
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [31,108], 24 tuples (visited 25); last: no way to the first seat reached 0/5487; front ; unreached from 3975,0,s,t=0.009,needs=0 | 3974,0,s,t=0.009,needs=0 | 3973,0,s,t=0.009,needs=0 | 3972,0,s,t=0.010,needs=0 | 3971,0,s,t=0.010,needs=0 | 3970,0,s,t=0.010,needs=0"
+  "failDebug": "0 paths refused (); fan of 2: seats [31,108], 24 tuples (visited 25); last: no way to the first seat reached 0/5487; front ; unreached from 3975,0,s,t=0.009,needs=0 | 3974,0,s,t=0.009,needs=0 | 3973,0,s,t=0.009,needs=0 | 3972,0,s,t=0.010,needs=0 | 3971,0,s,t=0.010,needs=0 | 3970,0,s,t=0.010,needs=0",
+  "runsOfInput": 3
  },
  {
   "key": "-6607/random/7516/way:x",
@@ -502,7 +521,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (30 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 30
+  "sharedEdgesBetweenRuns": 30,
+  "runsOfInput": 37
  },
  {
   "key": "-6803/constructive/1466/way:5",
@@ -524,7 +544,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "40 paths refused (vertex (1150, 2257) within minEdge of edge (1302, 2596)\u2013(1012, 2024)); "
+  "failDebug": "40 paths refused (vertex (1150, 2257) within minEdge of edge (1302, 2596)\u2013(1012, 2024)); ",
+  "runsOfInput": 1
  },
  {
   "key": "-6803/random/1707/way:b1",
@@ -543,7 +564,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (32 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 32
+  "sharedEdgesBetweenRuns": 32,
+  "runsOfInput": 39
  },
  {
   "key": "-6803/random/2874/way:b1",
@@ -568,7 +590,8 @@
    "(1083,1448)-(3132,398) L0",
    "(3132,398)-(1412,1291) L0",
    "(1412,1291)-(3744,175) L0"
-  ]
+  ],
+  "runsOfInput": 3
  },
  {
   "key": "-6803/random/6832/way:x",
@@ -593,7 +616,8 @@
    "(1887,1455)-(3023,2652) L1",
    "(1887,1455)-(2992,2792) L1",
    "(2980,2847)-(1887,1455) L1"
-  ]
+  ],
+  "runsOfInput": 3
  },
  {
   "key": "-7001/mandatory/160/way:m",
@@ -624,7 +648,8 @@
     "apexOff": null
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [214,210,209], 0 tuples (visited 6636596); last:  reached 1876/4327; front 2994,2296,s,t=0.615,needs=2 | 2993,2295,s,t=0.615,needs=2 | 2992,2294,s,t=0.615,needs=2 | 2991,2293,s,t=0.615,needs=2 | 2994,2297,s,t=0.614,needs=2 | 2993,2296,s,t=0.614,needs=2; unreached from 2887,2196,s,t=0.588,needs=2 | 2888,2197,s,t=0.588,needs=2 | 2888,2196,s,t=0.589,needs=2 | 2889,"
+  "failDebug": "0 paths refused (); fan of 3: seats [214,210,209], 0 tuples (visited 6636596); last:  reached 1876/4327; front 2994,2296,s,t=0.615,needs=2 | 2993,2295,s,t=0.615,needs=2 | 2992,2294,s,t=0.615,needs=2 | 2991,2293,s,t=0.615,needs=2 | 2994,2297,s,t=0.614,needs=2 | 2993,2296,s,t=0.614,needs=2; unreached from 2887,2196,s,t=0.588,needs=2 | 2888,2197,s,t=0.588,needs=2 | 2888,2196,s,t=0.589,needs=2 | 2889,",
+  "runsOfInput": 3
  },
  {
   "key": "-7001/random/2335/way:x",
@@ -638,7 +663,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (33 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 33
+  "sharedEdgesBetweenRuns": 33,
+  "runsOfInput": 33
  },
  {
   "key": "-7001/random/468/way:x",
@@ -665,7 +691,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (19 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 19
+  "sharedEdgesBetweenRuns": 19,
+  "runsOfInput": 34
  },
  {
   "key": "-7001/random/617/way:x",
@@ -679,7 +706,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 4
  },
  {
   "key": "-7001/random/6762/way:b2",
@@ -698,7 +726,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (36 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 36
+  "sharedEdgesBetweenRuns": 36,
+  "runsOfInput": 31
  },
  {
   "key": "-7207/mandatory/2126/way:b1",
@@ -712,7 +741,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 2
  },
  {
   "key": "-7207/mandatory/9589/way:b1",
@@ -739,7 +769,8 @@
    "(2907,3439)-(980,2744) L1",
    "(3232,3472)-(980,2744) L1",
    "(435,3191)-(2598,3408) L1"
-  ]
+  ],
+  "runsOfInput": 2
  },
  {
   "key": "-7207/random/4449/way:b1",
@@ -753,7 +784,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (47 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 47
+  "sharedEdgesBetweenRuns": 47,
+  "runsOfInput": 45
  },
  {
   "key": "-7207/random/7053/way:b1",
@@ -783,7 +815,8 @@
     "apexOff": 346.7
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [220,219], 24 tuples (visited 96); last: vertex (3691, 3070) within minEdge of edge (3059, 1047)\u2013(3833, 3435) reached 3517/5275; front 3022,1037,f,t=0.871,needs=0 | 3028,1046,f,t=0.870,needs=0 | 3015,1029,f,t=0.870,needs=0 | 3013,1044,f,t=0.866,needs=0 | 3032,1071,f,t=0.866,needs=0 | 3019,1053,f,t=0.866,needs=0; unreached from 3092,1150,s,t=0.867,needs=1 | 3093,"
+  "failDebug": "0 paths refused (); fan of 2: seats [220,219], 24 tuples (visited 96); last: vertex (3691, 3070) within minEdge of edge (3059, 1047)\u2013(3833, 3435) reached 3517/5275; front 3022,1037,f,t=0.871,needs=0 | 3028,1046,f,t=0.870,needs=0 | 3015,1029,f,t=0.870,needs=0 | 3013,1044,f,t=0.866,needs=0 | 3032,1071,f,t=0.866,needs=0 | 3019,1053,f,t=0.866,needs=0; unreached from 3092,1150,s,t=0.867,needs=1 | 3093,",
+  "runsOfInput": 2
  },
  {
   "key": "-7411/random/14/way:b1",
@@ -797,7 +830,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 2
  },
  {
   "key": "-7411/random/7481/way:x",
@@ -825,7 +859,8 @@
    "(995,1149)-(2791,2304) L0",
    "(2791,2304)-(2126,2470) L0",
    "(2898,2373)-(2126,2470) L0"
-  ]
+  ],
+  "runsOfInput": 2
  },
  {
   "key": "-7411/random/9470/way:x",
@@ -852,7 +887,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (19 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 19
+  "sharedEdgesBetweenRuns": 19,
+  "runsOfInput": 33
  },
  {
   "key": "-7603/random/4254/way:b1",
@@ -866,7 +902,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (16 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 16
+  "sharedEdgesBetweenRuns": 16,
+  "runsOfInput": 33
  },
  {
   "key": "-7817/constructive/223/way:2",
@@ -880,7 +917,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 1
  },
  {
   "key": "-7817/constructive/9463/way:5",
@@ -902,7 +940,8 @@
   "walls": [
    "(2350,2260)-(1825,2362) L1 no seat",
    "(1825,2362)-(3011,2105) L2 no seat"
-  ]
+  ],
+  "runsOfInput": 1
  },
  {
   "key": "-8009/random/4473/way:x",
@@ -916,7 +955,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (22 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 22
+  "sharedEdgesBetweenRuns": 22,
+  "runsOfInput": 38
  },
  {
   "key": "-8009/random/8868/way:b2",
@@ -935,7 +975,8 @@
   ],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 2
  },
  {
   "key": "-8009/random/9434/way:b1",
@@ -962,7 +1003,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (37 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 37
+  "sharedEdgesBetweenRuns": 37,
+  "runsOfInput": 40
  },
  {
   "key": "20261013/mandatory/7785/way:b1",
@@ -976,7 +1018,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 3
  },
  {
   "key": "20261013/random/5257/way:x",
@@ -995,7 +1038,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (27 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 27
+  "sharedEdgesBetweenRuns": 27,
+  "runsOfInput": 39
  },
  {
   "key": "20261013/random/764/way:b2",
@@ -1009,7 +1053,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 4
  },
  {
   "key": "5101/constructive/528/way:6",
@@ -1031,7 +1076,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "40 paths refused (vertex (145, 78) within minEdge of edge (100, 51)\u2013(2839, 898)); "
+  "failDebug": "40 paths refused (vertex (145, 78) within minEdge of edge (100, 51)\u2013(2839, 898)); ",
+  "runsOfInput": 1
  },
  {
   "key": "5101/mandatory/1293/way:m",
@@ -1045,7 +1091,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 3
  },
  {
   "key": "5101/random/151/way:x",
@@ -1059,7 +1106,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (44 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 44
+  "sharedEdgesBetweenRuns": 44,
+  "runsOfInput": 34
  },
  {
   "key": "5101/random/3845/way:x",
@@ -1082,7 +1130,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (38 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 38
+  "sharedEdgesBetweenRuns": 38,
+  "runsOfInput": 33
  },
  {
   "key": "5101/random/5022/way:b1",
@@ -1104,7 +1153,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "0 paths refused (); reached 1/88; front 707,2847,v,t=0.463,needs=0; unreached from 666,2928,f,t=-2.177,needs=0 | 668,2928,f,t=-2.130,needs=0 | 663,2922,f,t=-2.124,needs=0 | 665,2924,f,t=-2.118,needs=0 | 666,2925,f,t=-2.115,needs=0 | 672,2931,f,t=-2.097,needs=0"
+  "failDebug": "0 paths refused (); reached 1/88; front 707,2847,v,t=0.463,needs=0; unreached from 666,2928,f,t=-2.177,needs=0 | 668,2928,f,t=-2.130,needs=0 | 663,2922,f,t=-2.124,needs=0 | 665,2924,f,t=-2.118,needs=0 | 666,2925,f,t=-2.115,needs=0 | 672,2931,f,t=-2.097,needs=0",
+  "runsOfInput": 35
  },
  {
   "key": "5101/random/6594/way:x",
@@ -1130,7 +1180,8 @@
    "(251,2582)-(2634,1644) L1",
    "(2999,1606)-(584,2915) L1",
    "(584,2915)-(3253,1911) L1"
-  ]
+  ],
+  "runsOfInput": 2
  },
  {
   "key": "5101/random/7936/way:x",
@@ -1149,7 +1200,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (34 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 34
+  "sharedEdgesBetweenRuns": 34,
+  "runsOfInput": 31
  },
  {
   "key": "5101/random/8292/way:x",
@@ -1179,7 +1231,8 @@
     "apexOff": 106.2
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [243,251], 24 tuples (visited 93); last: vertex (673, 2033) within minEdge of edge (1110, 1926)\u2013(510, 2096) reached 2238/6045; front 593,2072,s,t=0.350,needs=1 | 592,2073,s,t=0.349,needs=1 | 591,2073,s,t=0.349,needs=1 | 590,2073,s,t=0.349,needs=1 | 590,2074,s,t=0.348,needs=1 | 589,2074,s,t=0.348,needs=1; unreached from 443,2064,s,t=0.333,needs=0 | 471,2071,f,t=0"
+  "failDebug": "0 paths refused (); fan of 2: seats [243,251], 24 tuples (visited 93); last: vertex (673, 2033) within minEdge of edge (1110, 1926)\u2013(510, 2096) reached 2238/6045; front 593,2072,s,t=0.350,needs=1 | 592,2073,s,t=0.349,needs=1 | 591,2073,s,t=0.349,needs=1 | 590,2073,s,t=0.349,needs=1 | 590,2074,s,t=0.348,needs=1 | 589,2074,s,t=0.348,needs=1; unreached from 443,2064,s,t=0.333,needs=0 | 471,2071,f,t=0",
+  "runsOfInput": 2
  },
  {
   "key": "5309/constructive/6910/way:3",
@@ -1209,7 +1262,8 @@
     "apexOff": 445.9
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [213,209], 24 tuples (visited 90); last: vertex (2607, 2497) within minEdge of edge (2542, 2473)\u2013(2965, 2756) reached 1193/4689; front 3014,2750,f,t=0.283,needs=0 | 3008,2746,f,t=0.282,needs=0 | 3011,2740,f,t=0.277,needs=0 | 3005,2736,f,t=0.277,needs=0 | 2998,2732,f,t=0.277,needs=0 | 2991,2728,f,t=0.277,needs=0; unreached from 2879,2698,s,t=0.299,needs=1 | 2882,"
+  "failDebug": "0 paths refused (); fan of 2: seats [213,209], 24 tuples (visited 90); last: vertex (2607, 2497) within minEdge of edge (2542, 2473)\u2013(2965, 2756) reached 1193/4689; front 3014,2750,f,t=0.283,needs=0 | 3008,2746,f,t=0.282,needs=0 | 3011,2740,f,t=0.277,needs=0 | 3005,2736,f,t=0.277,needs=0 | 2998,2732,f,t=0.277,needs=0 | 2991,2728,f,t=0.277,needs=0; unreached from 2879,2698,s,t=0.299,needs=1 | 2882,",
+  "runsOfInput": 2
  },
  {
   "key": "5309/random/4428/way:x",
@@ -1244,7 +1298,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (18 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 18
+  "sharedEdgesBetweenRuns": 18,
+  "runsOfInput": 28
  },
  {
   "key": "5309/random/564/way:b1",
@@ -1269,7 +1324,8 @@
    "(1094,672)-(2652,1994) L2",
    "(1094,672)-(3706,3042) L2",
    "(927,813)-(3706,3042) L2"
-  ]
+  ],
+  "runsOfInput": 2
  },
  {
   "key": "5309/random/564/way:x",
@@ -1300,7 +1356,8 @@
     "apexOff": 479.5
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [268,261,260], 0 tuples (visited 14029096); last:  reached 992/3142; front 1469,991,s,t=0.464,needs=2 | 1470,991,s,t=0.461,needs=2 | 1471,992,s,t=0.459,needs=2 | 1471,991,s,t=0.458,needs=2 | 1472,993,s,t=0.456,needs=2 | 1472,992,s,t=0.456,needs=2; unreached from 1599,1114,s,t=0.143,needs=2 | 1598,1113,s,t=0.145,needs=2 | 1598,1114,s,t=0.146,needs=2 | 1597,1112,s"
+  "failDebug": "0 paths refused (); fan of 3: seats [268,261,260], 0 tuples (visited 14029096); last:  reached 992/3142; front 1469,991,s,t=0.464,needs=2 | 1470,991,s,t=0.461,needs=2 | 1471,992,s,t=0.459,needs=2 | 1471,991,s,t=0.458,needs=2 | 1472,993,s,t=0.456,needs=2 | 1472,992,s,t=0.456,needs=2; unreached from 1599,1114,s,t=0.143,needs=2 | 1598,1113,s,t=0.145,needs=2 | 1598,1114,s,t=0.146,needs=2 | 1597,1112,s",
+  "runsOfInput": 2
  },
  {
   "key": "5309/random/6041/way:b1",
@@ -1322,7 +1379,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "0 paths refused (); fan of 2: seats [161,286], 24 tuples (visited 93); last: vertex (1586, 3350) within minEdge of edge (1585, 3419)\u2013(1482, 1613) reached 971/4447; front 1626,3327,f,t=0.194,needs=0 | 1621,3341,f,t=0.192,needs=0 | 1628,3336,f,t=0.191,needs=0 | 1626,3339,f,t=0.190,needs=0 | 1616,3351,f,t=0.190,needs=0 | 1622,3344,f,t=0.190,needs=0; unreached from 1590,3488,s,t=0.162,needs=1 | 1590,3"
+  "failDebug": "0 paths refused (); fan of 2: seats [161,286], 24 tuples (visited 93); last: vertex (1586, 3350) within minEdge of edge (1585, 3419)\u2013(1482, 1613) reached 971/4447; front 1626,3327,f,t=0.194,needs=0 | 1621,3341,f,t=0.192,needs=0 | 1628,3336,f,t=0.191,needs=0 | 1626,3339,f,t=0.190,needs=0 | 1616,3351,f,t=0.190,needs=0 | 1622,3344,f,t=0.190,needs=0; unreached from 1590,3488,s,t=0.162,needs=1 | 1590,3",
+  "runsOfInput": 3
  },
  {
   "key": "5501/random/7096/way:b2",
@@ -1345,7 +1403,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (38 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 38
+  "sharedEdgesBetweenRuns": 38,
+  "runsOfInput": 42
  },
  {
   "key": "5501/random/9299/way:b1",
@@ -1369,7 +1428,8 @@
   "walls": [
    "(1259,3351)-(3314,453) L0",
    "(1259,3351)-(3647,786) L0"
-  ]
+  ],
+  "runsOfInput": 3
  },
  {
   "key": "5903/mandatory/8359/way:m",
@@ -1395,7 +1455,8 @@
    "(2347,3899)-(414,1496) L2",
    "(589,1857)-(2347,3899) L2",
    "(1430,2921)-(2347,3899) L2"
-  ]
+  ],
+  "runsOfInput": 2
  },
  {
   "key": "5903/random/3659/way:b2",
@@ -1417,7 +1478,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "0 paths refused (); reached 1/1128; front 2288,1445,v,t=-0.869,needs=0; unreached from 2303,1404,s,t=-0.649,needs=0 | 2302,1405,s,t=-0.648,needs=0 | 2301,1404,s,t=-0.630,needs=0 | 2300,1405,s,t=-0.630,needs=0 | 2298,1405,s,t=-0.611,needs=0 | 2297,1406,s,t=-0.611,needs=0"
+  "failDebug": "0 paths refused (); reached 1/1128; front 2288,1445,v,t=-0.869,needs=0; unreached from 2303,1404,s,t=-0.649,needs=0 | 2302,1405,s,t=-0.648,needs=0 | 2301,1404,s,t=-0.630,needs=0 | 2300,1405,s,t=-0.630,needs=0 | 2298,1405,s,t=-0.611,needs=0 | 2297,1406,s,t=-0.611,needs=0",
+  "runsOfInput": 30
  },
  {
   "key": "5903/random/7029/way:b2",
@@ -1431,7 +1493,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (44 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 44
+  "sharedEdgesBetweenRuns": 44,
+  "runsOfInput": 42
  },
  {
   "key": "6301/constructive/9792/way:5",
@@ -1445,7 +1508,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 1
  },
  {
   "key": "6301/mandatory/4014/way:b1",
@@ -1459,7 +1523,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "falls (5 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 5
+  "sharedEdgesBetweenRuns": 5,
+  "runsOfInput": 3
  },
  {
   "key": "6301/mandatory/7848/way:m",
@@ -1490,7 +1555,8 @@
     "apexOff": 223.2
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [209,210,212], 0 tuples (visited 6480419); last:  reached 1330/4963; front 1637,468,s,t=0.208,needs=2 | 1636,467,s,t=0.208,needs=2 | 1635,466,s,t=0.208,needs=2 | 1634,465,s,t=0.208,needs=2 | 1633,464,s,t=0.208,needs=2 | 1632,463,s,t=0.208,needs=2; unreached from 1539,360,s,t=0.204,needs=2 | 1540,361,s,t=0.204,needs=2 | 1539,361,s,t=0.205,needs=2 | 1540,362,s,t=0"
+  "failDebug": "0 paths refused (); fan of 3: seats [209,210,212], 0 tuples (visited 6480419); last:  reached 1330/4963; front 1637,468,s,t=0.208,needs=2 | 1636,467,s,t=0.208,needs=2 | 1635,466,s,t=0.208,needs=2 | 1634,465,s,t=0.208,needs=2 | 1633,464,s,t=0.208,needs=2 | 1632,463,s,t=0.208,needs=2; unreached from 1539,360,s,t=0.204,needs=2 | 1540,361,s,t=0.204,needs=2 | 1539,361,s,t=0.205,needs=2 | 1540,362,s,t=0",
+  "runsOfInput": 2
  },
  {
   "key": "6301/random/5662/way:x",
@@ -1521,7 +1587,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (56 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 56
+  "sharedEdgesBetweenRuns": 56,
+  "runsOfInput": 37
  },
  {
   "key": "6301/random/9016/way:x",
@@ -1551,7 +1618,8 @@
     "apexOff": 460.7
    }
   ],
-  "failDebug": "0 paths refused (); fan of 2: seats [205,201], 24 tuples (visited 89); last: vertex (268, 1410) within minEdge of edge (250, 1287)\u2013(247, 1655) reached 79/1517; front 292,1249,f,t=0.153,needs=0 | 292,1250,f,t=0.150,needs=0 | 290,1261,f,t=0.141,needs=0 | 290,1264,f,t=0.132,needs=0 | 294,1254,f,t=0.110,needs=0 | 293,1259,f,t=0.108,needs=0; unreached from 250,1388,s,t=0.269,needs=1 | 250,1387,s,t=0.27"
+  "failDebug": "0 paths refused (); fan of 2: seats [205,201], 24 tuples (visited 89); last: vertex (268, 1410) within minEdge of edge (250, 1287)\u2013(247, 1655) reached 79/1517; front 292,1249,f,t=0.153,needs=0 | 292,1250,f,t=0.150,needs=0 | 290,1261,f,t=0.141,needs=0 | 290,1264,f,t=0.132,needs=0 | 294,1254,f,t=0.110,needs=0 | 293,1259,f,t=0.108,needs=0; unreached from 250,1388,s,t=0.269,needs=1 | 250,1387,s,t=0.27",
+  "runsOfInput": 36
  },
  {
   "key": "6521/mandatory/2178/way:m",
@@ -1565,7 +1633,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "falls (5 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 5
+  "sharedEdgesBetweenRuns": 5,
+  "runsOfInput": 4
  },
  {
   "key": "6703/random/1372/way:b1",
@@ -1595,7 +1664,8 @@
     "apexOff": 174.1
    }
   ],
-  "failDebug": "40 paths refused (vertex (739, 2610) within minEdge of edge (2611, 3654)\u2013(604, 2524)); fan of 2: seats [212,211], 24 tuples (visited 94); last: vertex (784, 2626) within minEdge of edge (708, 2590)\u2013(2951, 4000) "
+  "failDebug": "40 paths refused (vertex (739, 2610) within minEdge of edge (2611, 3654)\u2013(604, 2524)); fan of 2: seats [212,211], 24 tuples (visited 94); last: vertex (784, 2626) within minEdge of edge (708, 2590)\u2013(2951, 4000) ",
+  "runsOfInput": 38
  },
  {
   "key": "6907/random/1709/way:b2",
@@ -1609,7 +1679,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (21 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 21
+  "sharedEdgesBetweenRuns": 21,
+  "runsOfInput": 37
  },
  {
   "key": "6907/random/2503/way:x",
@@ -1628,7 +1699,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (38 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 38
+  "sharedEdgesBetweenRuns": 38,
+  "runsOfInput": 37
  },
  {
   "key": "6907/random/4637/way:b2",
@@ -1647,7 +1719,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (45 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 45
+  "sharedEdgesBetweenRuns": 45,
+  "runsOfInput": 35
  },
  {
   "key": "6907/random/6795/way:b2",
@@ -1670,7 +1743,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (19 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 19
+  "sharedEdgesBetweenRuns": 19,
+  "runsOfInput": 31
  },
  {
   "key": "7103/random/2832/way:x",
@@ -1697,7 +1771,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (47 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 47
+  "sharedEdgesBetweenRuns": 47,
+  "runsOfInput": 38
  },
  {
   "key": "7103/random/4398/way:x",
@@ -1727,7 +1802,8 @@
     "apexOff": 188.8
    }
   ],
-  "failDebug": "0 paths refused (); fan of 3: seats [208,139,213], 0 tuples (visited 4504463); last:  reached 852/5342; front 1978,598,s,t=0.168,needs=2 | 1977,598,s,t=0.168,needs=2 | 1976,598,s,t=0.168,needs=2 | 1975,598,s,t=0.167,needs=2 | 1974,598,s,t=0.167,needs=2 | 1973,598,s,t=0.167,needs=2; unreached from 1885,598,s,t=0.156,needs=2 | 1886,598,s,t=0.156,needs=2 | 1887,598,s,t=0.157,needs=2 | 1885,599,s,t=0."
+  "failDebug": "0 paths refused (); fan of 3: seats [208,139,213], 0 tuples (visited 4504463); last:  reached 852/5342; front 1978,598,s,t=0.168,needs=2 | 1977,598,s,t=0.168,needs=2 | 1976,598,s,t=0.168,needs=2 | 1975,598,s,t=0.167,needs=2 | 1974,598,s,t=0.167,needs=2 | 1973,598,s,t=0.167,needs=2; unreached from 1885,598,s,t=0.156,needs=2 | 1886,598,s,t=0.156,needs=2 | 1887,598,s,t=0.157,needs=2 | 1885,599,s,t=0.",
+  "runsOfInput": 2
  },
  {
   "key": "7103/random/7701/way:x",
@@ -1741,7 +1817,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 3
  },
  {
   "key": "7307/mandatory/5928/way:m",
@@ -1755,7 +1832,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 2
  },
  {
   "key": "7307/random/2020/way:b1",
@@ -1777,7 +1855,8 @@
    ]
   ],
   "groups": [],
-  "failDebug": "0 paths refused (); reached 1/1217; front 1326,717,v,t=-1.851,needs=0; unreached from 1276,734,s,t=-2.092,needs=0 | 1277,735,s,t=-2.051,needs=0 | 1278,736,s,t=-2.009,needs=0 | 1279,737,s,t=-1.968,needs=0 | 1280,737,s,t=-1.954,needs=0 | 1281,739,s,t=-1.886,needs=0"
+  "failDebug": "0 paths refused (); reached 1/1217; front 1326,717,v,t=-1.851,needs=0; unreached from 1276,734,s,t=-2.092,needs=0 | 1277,735,s,t=-2.051,needs=0 | 1278,736,s,t=-2.009,needs=0 | 1279,737,s,t=-1.968,needs=0 | 1280,737,s,t=-1.954,needs=0 | 1281,739,s,t=-1.886,needs=0",
+  "runsOfInput": 37
  },
  {
   "key": "7307/random/2812/way:x",
@@ -1791,7 +1870,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (26 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 26
+  "sharedEdgesBetweenRuns": 26,
+  "runsOfInput": 31
  },
  {
   "key": "7703/mandatory/9354/way:m",
@@ -1819,7 +1899,8 @@
    "(2020,2290)-(875,1075) L1",
    "(891,2578)-(3819,3620) L1",
    "(4000,4000)-(0,4000) L0"
-  ]
+  ],
+  "runsOfInput": 1
  },
  {
   "key": "7703/random/561/way:b1",
@@ -1833,7 +1914,8 @@
   "altsUsed": [],
   "ladder3": false,
   "chainReading": "falls (33 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 33
+  "sharedEdgesBetweenRuns": 33,
+  "runsOfInput": 40
  },
  {
   "key": "7901/random/3102/way:b1",
@@ -1847,7 +1929,8 @@
   "altsUsed": [],
   "ladder3": true,
   "chainReading": "holds (no edge of an earlier run walked)",
-  "sharedEdgesBetweenRuns": 0
+  "sharedEdgesBetweenRuns": 0,
+  "runsOfInput": 2
  },
  {
   "key": "7901/random/36/way:b1",
@@ -1882,7 +1965,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (31 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 31
+  "sharedEdgesBetweenRuns": 31,
+  "runsOfInput": 34
  },
  {
   "key": "8101/mandatory/3470/way:m",
@@ -1914,7 +1998,8 @@
     "apexOff": 159.8
    }
   ],
-  "failDebug": "0 paths refused (); fan of 4: seats [231,223,221,215], 0 tuples (visited 8335929); last:  reached 3260/4972; front 1322,891,s,t=0.890,needs=2 | 1323,892,s,t=0.890,needs=2 | 1324,893,s,t=0.890,needs=2 | 1325,894,s,t=0.890,needs=2 | 1326,895,s,t=0.889,needs=2 | 1327,896,s,t=0.889,needs=2; unreached from 1403,971,s,t=0.871,needs=2 | 1402,970,s,t=0.871,needs=2 | 1403,972,s,t=0.871,needs=2 | 1402,971,s"
+  "failDebug": "0 paths refused (); fan of 4: seats [231,223,221,215], 0 tuples (visited 8335929); last:  reached 3260/4972; front 1322,891,s,t=0.890,needs=2 | 1323,892,s,t=0.890,needs=2 | 1324,893,s,t=0.890,needs=2 | 1325,894,s,t=0.890,needs=2 | 1326,895,s,t=0.889,needs=2 | 1327,896,s,t=0.889,needs=2; unreached from 1403,971,s,t=0.871,needs=2 | 1402,970,s,t=0.871,needs=2 | 1403,972,s,t=0.871,needs=2 | 1402,971,s",
+  "runsOfInput": 2
  },
  {
   "key": "8101/random/6829/way:x",
@@ -1933,7 +2018,8 @@
   ],
   "ladder3": false,
   "chainReading": "falls (56 edges of an earlier run walked again)",
-  "sharedEdgesBetweenRuns": 56
+  "sharedEdgesBetweenRuns": 56,
+  "runsOfInput": 44
  },
  {
   "key": "8101/random/9365/way:b1",
@@ -1954,7 +2040,8 @@
   "tightPairs": 0,
   "walls": [
    "(2983,2057)-(3416,2201) L0 no seat"
-  ]
+  ],
+  "runsOfInput": 2
  },
  {
   "key": "integrated-73",
@@ -1989,7 +2076,8 @@
    "fan": "connected",
    "shadowed": 0,
    "tightPairs": 2
-  }
+  },
+  "runsOfInput": 1
  },
  {
   "key": "integrated-243",
@@ -2021,7 +2109,8 @@
    "fan": "connected",
    "shadowed": 283,
    "tightPairs": 0
-  }
+  },
+  "runsOfInput": 1
  },
  {
   "key": "site-relief-3000-default-77",
@@ -2055,7 +2144,8 @@
    "fan": "connected",
    "shadowed": 34,
    "tightPairs": 1
-  }
+  },
+  "runsOfInput": 1
  },
  {
   "key": "flat-9",
@@ -2095,6 +2185,7 @@
    "fan": "connected",
    "shadowed": 296,
    "tightPairs": 0
-  }
+  },
+  "runsOfInput": 1
  }
 ]
