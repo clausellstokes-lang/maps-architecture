@@ -1,0 +1,4 @@
+{
+ "K": "the sub-edge after, on interior sub-edges only — `Tests 2 failed | 282 passed (284)`, the two reds the new case in `kernel` and `kernel-tiny` (`vertex: 7` for `vertex: 6`); the sub-edge before, on interior ones only — 2 failed, 282 passed, the same two (`vertex: 6` for `vertex: 7`). So both survived every other test of the folder.",
+ "F": "with the fix 76 / 76; the old reading restored, the raw value in the cut alone and the raw value in the record alone — each 1 failed, 75 passed, the pin alone (sizes [5000, 25, 10, 10, null]; `applied: 1`); test/tier-jobs/units.test.ts 14 / 14 with the fix."
+}
