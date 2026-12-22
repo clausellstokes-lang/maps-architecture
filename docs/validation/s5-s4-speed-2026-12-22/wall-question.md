@@ -38,7 +38,7 @@ fusion            40 towns 80 walls | moved over 35.6 cm in 0 towns | share of l
 river             40 towns 80 walls | moved over 35.6 cm in 13 towns | share of length over 35.6 cm 6.5 %, 1 m 3.5 %, 5 m 0.2 % | largest 13.2 m | length +0.02 % area -0.03 % vertices +0.2 % sharp 143 -> 143
 ```
 
-So the walls of flat towns do not move. In hill towns a tenth to a quarter of the wall's length moves by more than 35.6 cm and about one hundredth by more than 5 m. Length, enclosed area, number of corners and sharp corners stay within
+So the walls of flat towns do not move. Neither do those of the one hill town measured at CITY (relief-60 seed 2, 0.3 m at most); seed 1 at CITY was not compared. In hill towns a tenth to a quarter of the wall's length moves by more than 35.6 cm and about one hundredth by more than 5 m. Length, enclosed area, number of corners and sharp corners stay within
 a quarter of one per cent, 1.6 % for the corners. Gates stand where they stood in the six towns below.
 
 **What it would save at CITY** (S3's wall and S5a together, against the form with the exact strips; medians of README's table): fusion 3 0.05 s, integrated 4 none measurable, relief-60 seed 2 3.18 s, relief-60 seed 1 7.15 s.
