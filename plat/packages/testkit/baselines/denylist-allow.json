@@ -301,12 +301,6 @@
   },
   {
     "check": "trigram",
-    "file": "packages/testkit/test/ladders/table.test.ts",
-    "text": "each is a row of the design’s",
-    "reason": "The title of the case on the deferred ladders: each one named is found in §5.2's table and has a milestone."
-  },
-  {
-    "check": "trigram",
     "file": "tools/lint/fixtures/no-nondeterminism/pass-unread-code-neighbours.ts",
     "text": "a member of the same name, and the",
     "reason": "The header of the no-nondeterminism rule's passing fixture: a banned name used only as a type, a local binding or a member's name must be accepted."
