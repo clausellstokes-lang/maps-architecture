@@ -26,7 +26,7 @@ import {
   type PolygonCm,
 } from '@plat/kernel';
 import { districtCells, districtCounts, granularityBands, blockDepthRange, spineWidthsOf, type GranularityBands, type S8District, type S8Input } from '@plat/layout';
-import { mint, type District, type Id, type LiveEntry } from '@plat/model';
+import { generatedLifecycle, mint, type District, type Id, type LiveEntry } from '@plat/model';
 import { rungProfile, type WorkLimitsTable } from '@plat/tables';
 
 /** The ground arena (§2.2). */
@@ -45,11 +45,6 @@ function P(x: number, y: number): LatticePoint {
 
 function spec(level: 0 | 1, stage: number): KernelTx {
   return { key: GROUND, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: stage as never }, stage: stage as never, rederivesFrom: stage as never, workLimit: 100_000_000 };
-}
-
-/** The generated lifecycle (§2.8). */
-function generated(): District['lifecycle'] {
-  return { existence: 'generated', flags: { locked: false, pinned: false, edited: false, assigned: false }, since: { epoch: 0, seq: 0 } };
 }
 
 /** A built one-face district: its arena, kernel, width map, S8 input, the district's id and its scope counts. */
@@ -123,7 +118,7 @@ export function faceDistrict(polygon: PolygonCm, seed: number, opts: FaceDistric
   const live: LiveEntry[] = [];
   const m = mint([{ kind: 'district', key: { arena: GROUND, unit: null, stage: STAGES.S6, epoch: 0, index: 0, reroll: 0 } }], live, [], sk)[0];
   live.push({ id: m.identity.id, lineage: m.identity.lineage });
-  const district: District = { id: m.identity.id, kind: 'craft', quarter: 'quarter:q', faces: { owner: m.identity.id, level: 1 }, seams: [], growthStage: 1, fabric: 'bent-cut', fabricParams: {}, lifecycle: generated() };
+  const district: District = { id: m.identity.id, kind: 'craft', quarter: 'quarter:q', faces: { owner: m.identity.id, level: 1 }, seams: [], growthStage: 1, fabric: 'bent-cut', fabricParams: {}, lifecycle: generatedLifecycle(0) };
   const r2 = k.tx(spec(1, STAGES.S6), (o) => {
     for (let i = 0; i < holes.length; i += 1) {
       const r = k.geom.setOwner(o, [holes[i]], `reservation:h${String(i + 1)}`);

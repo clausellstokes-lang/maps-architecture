@@ -1,23 +1,29 @@
 {
   "schema": "plat-landed-record/1",
   "item": "amendments-1",
-  "lane": "session/amendments-2",
-  "lanes": ["session/amendments-1", "session/amendments-2"],
+  "lane": "session/older-rows-1",
+  "lanes": ["session/amendments-1", "session/amendments-2", "session/older-rows-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-11T21:47:27.792Z",
+  "date": "2026-12-22T20:14:29.358Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/amendments-1.md", "plat/docs/build/M0.md"],
   "counts": { "created": 1, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/M0.md", "status": "changed", "sha256": "c814db0f1d3667d6130f3b057969e41a1f38cfbdcb1bda03a7657aa28c32a49a", "size": 147931 },
+    { "path": "plat/docs/build/M0.md", "status": "changed", "sha256": "c92e91240b4a0426a825145b580f787135f13373324299363ce05760826b66ac", "size": 148266 },
     { "path": "plat/docs/build/checks/amendments-1.md", "status": "created", "sha256": "07a19fab422aa4a9a1bba36afa7da7c4052c06455849e592306d28ae5eba4d62", "size": 21282 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0529", "L-0807"],
-      "lines": ["f4a4b4dc28f4acb2", "492ca255e026faeb"],
+      "ids": ["L-0529", "L-0807", "L-0903"],
+      "lines": ["f4a4b4dc28f4acb2", "492ca255e026faeb", "cd8db05f2ef3279d"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0530", "C-0531"],
+      "lines": ["2f64b9ab374aba59", "915d6474be93485f"],
       "removed": []
     }
   ]

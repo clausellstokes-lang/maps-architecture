@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-t-00",
-  "lane": "build/M0-t-00-fix-s2",
-  "lanes": ["build/M0-t-00", "build/M0-t-00-fix1", "build/M0-t-00-fix-s1", "build/M0-t-00-fix-s2"],
+  "lane": "session/older-rows-1",
+  "lanes": ["build/M0-t-00", "build/M0-t-00-fix1", "build/M0-t-00-fix-s1", "build/M0-t-00-fix-s2", "session/older-rows-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T17:21:55.805Z",
+  "date": "2026-12-22T20:14:15.846Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/timing-phase/", "plat/bench/test/timing-phase/"],
   "counts": { "created": 15, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -22,7 +22,7 @@
     { "path": "plat/bench/test/timing-phase/bundle.test.ts", "status": "created", "sha256": "35e395a73fe01bc7786206ed1b385746066c109c5f4df2926b7d615e26d5e2df", "size": 17910 },
     { "path": "plat/bench/test/timing-phase/fixtures.ts", "status": "created", "sha256": "dab5f68a59b88f9140003d3d3eac4c82b74f449ed2a1ba0ad3a0370a9ac21294", "size": 16229 },
     { "path": "plat/bench/test/timing-phase/groups.test.ts", "status": "created", "sha256": "188a64d875b7e6e8debec41abf0aec5949d797f8c5092b82e9c4d07486af3781", "size": 18255 },
-    { "path": "plat/bench/test/timing-phase/rules.test.ts", "status": "created", "sha256": "f804b5cee6681a72446d5af03c70bdbdc838ee0bb1a0a2280474c9ba62054484", "size": 19830 },
+    { "path": "plat/bench/test/timing-phase/rules.test.ts", "status": "created", "sha256": "c128997d5aa8eefc115bf4ea332369faf380111e2d6001211072519e80b4a803", "size": 19806 },
     { "path": "plat/bench/test/timing-phase/script.test.ts", "status": "created", "sha256": "131f767526b9935586be6b871ed9ace913dbd70ae6c47fd2a9aeb0a3412a0ec3", "size": 27819 },
     { "path": "plat/bench/test/timing-phase/tiers.test.ts", "status": "created", "sha256": "01c64c95b5ef44a7715d52b4200564ddce7c66e1774831b3d3fe5adb3bfe0e2d", "size": 17265 },
     { "path": "plat/bench/test/timing-phase/wiring.test.ts", "status": "created", "sha256": "7b59da8ad48030d0092877bbcf20b1bce44d13061e49bd8e4bd309e294fe6e8c", "size": 6913 }
@@ -30,14 +30,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0683", "L-0685", "L-0761", "L-0864"],
-      "lines": ["a8ecf38353daa241", "8fbf744119431ddd", "f0f1821614351cf3", "dcd0d87d7e448448"],
-      "removed": []
+      "ids": ["L-0683", "L-0685", "L-0761", "L-0864", "L-0903"],
+      "lines": ["a8ecf38353daa241", "8fbf744119431ddd", "f0f1821614351cf3", "dcd0d87d7e448448", "cd8db05f2ef3279d"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0440", "C-0441", "C-0473", "C-0517"],
-      "lines": ["2cbe973aaa5cde44", "e395a7b01a5cab96", "06bbc655c910a025", "0209855ff8e1b0b6"],
+      "ids": ["C-0440", "C-0441", "C-0473", "C-0517", "C-0530", "C-0531"],
+      "lines": ["2cbe973aaa5cde44", "e395a7b01a5cab96", "06bbc655c910a025", "0209855ff8e1b0b6", "2f64b9ab374aba59", "915d6474be93485f"],
       "removed": []
     }
   ]

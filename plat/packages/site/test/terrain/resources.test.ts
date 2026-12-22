@@ -203,10 +203,11 @@ describe('the ground classes (S1 (10))', { timeout: 60_000 }, () => {
 
   it('measure low ground from the lowest LAND, never from water or a dry bed lying below it (C-0165 (4))', () => {
     // A flat TOWN raster at 300 cm; one resource row lowered to 0 cm and masked as water (a river bed below its banks, as
-    // S1 (3)'s carve leaves it, M0-e-02); another lowered to 50 cm and masked as a dry bed; one raised to 600 cm. The
-    // lowest land is 300 cm, so the low band ends at 300 cm + LOW_BAND_M: the 300 cm land away from the water is low
-    // although it stands more than LOW_BAND_M above the water and the dry bed (a band measured from either would end at
-    // 200 or 250 cm and leave it ordinary); the 600 cm ridge is ordinary; the land beside the water is alluvial.
+    // S1 (3)'s carve leaves it, M0-e-02); another lowered to 50 cm and masked as a dry bed; one raised to 600 cm, one
+    // to exactly 300 cm + LOW_BAND_M. The lowest land is 300 cm, so the low band ends at 300 cm + LOW_BAND_M: the
+    // 300 cm land away from the water is low although it stands more than LOW_BAND_M above the water and the dry bed (a
+    // band measured from either would end at 200 or 250 cm and leave it ordinary); the row at the band's top is low, the
+    // edge being inclusive; the 600 cm ridge is ordinary; the land beside the water is alluvial.
     const made = flatTerrain({ id: 'terrain:bed', key: GROUND_KEY, frame: frame(1.2), params: TOWN, epoch: 0 }, 300);
     if (!made.ok) throw new Error(made.detail);
     const t = made.value;
@@ -214,15 +215,17 @@ describe('the ground classes (S1 (10))', { timeout: 60_000 }, () => {
     const bed = g.rows >> 1;
     const ridge = bed - 6;
     const dry = bed + 8;
-    const heightOf = (row: number): number => (row === bed ? 0 : row === dry ? 50 : row === ridge ? 600 : 300);
+    const edge = bed - 10;
+    expect(edge).toBeGreaterThanOrEqual(0);
+    const heightOf = (row: number): number => (row === bed ? 0 : row === dry ? 50 : row === ridge ? 600 : row === edge ? 300 + LOW_BAND_M * 100 : 300);
     // The raster rewritten through the range check (the one door): every height cell whose centre lies in the bed's,
-    // the dry bed's or the ridge's resource row; the sampler at a resource centre reads only height cells within one
-    // height cell of it, all inside its own 32 m row.
+    // the dry bed's, the ridge's or the band edge's resource row; the sampler at a resource centre reads only height
+    // cells within one height cell of it, all inside its own 32 m row.
     const hg = rasterGrid(t);
     const w = heightWriter(t.heightCm, TOWN.reliefLimitCm);
     for (let j = 0; j < t.rows; j += 1) {
       const row = Math.floor((centreY(hg, j) - g.originY) / g.cellCm);
-      if (row !== bed && row !== dry && row !== ridge) continue;
+      if (row !== bed && row !== dry && row !== ridge && row !== edge) continue;
       for (let i = 0; i < t.cols; i += 1) w.write(j * t.cols + i, heightOf(row));
     }
     expect(w.clamped).toBe(0);

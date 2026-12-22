@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-k-04",
-  "lane": "build/M0-k-04-fix-s1",
-  "lanes": ["build/M0-k-04", "build/M0-k-04-fix1", "build/M0-k-04-fix-s1"],
+  "lane": "session/older-rows-1",
+  "lanes": ["build/M0-k-04", "build/M0-k-04-fix1", "build/M0-k-04-fix-s1", "session/older-rows-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-10-20T20:20:31.268Z",
+  "date": "2026-12-22T20:14:18.963Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/testkit/src/invariants/", "plat/bench/src/fuzz-bar/", "plat/packages/testkit/test/runner/", "plat/docs/build/summaries/M0-k-04.json", "plat/bench/src/fuzz-bar/s11Workload.ts (the synthetic per-plot S11 workload, C-0107 — inside the owned folder, named for the checker)", "plat/bench/test/fuzz-bar/"],
   "counts": { "created": 20, "changed": 2, "unchanged": 0, "deleted": 0 },
@@ -24,7 +24,7 @@
     { "path": "plat/packages/testkit/src/invariants/report.ts", "status": "created", "sha256": "b03ae2a76ae0d68122a37559821d70a6f4adc560aa0e8f0a7f30d178f236dddb", "size": 5483 },
     { "path": "plat/packages/testkit/src/invariants/runFuzz.ts", "status": "created", "sha256": "9158b456c607457cc557b0fa7a4b48ba0a65dd513571a8331a7839cd11461733", "size": 7373 },
     { "path": "plat/packages/testkit/src/invariants/support.ts", "status": "created", "sha256": "aee58abf457b1051818dd12b5817be99cc1be308120213b3b8012e0bf8c6ae3b", "size": 10160 },
-    { "path": "plat/packages/testkit/src/invariants/types.ts", "status": "created", "sha256": "5dc0ad17563ad973ecc9ad239ba132c28b17ec9e147fd97b21c754d7868d5a25", "size": 7813 },
+    { "path": "plat/packages/testkit/src/invariants/types.ts", "status": "created", "sha256": "7a576de63c13380a50cdcdb89c20796bb75cb2f8c9e0755a055d7943bdaeb3ab", "size": 8089 },
     { "path": "plat/packages/testkit/test/runner/constructive.test.ts", "status": "created", "sha256": "5c431bbba9540c7639d12e320f49dc319877dba7699bb14e9c40dbe88ca669b8", "size": 21040 },
     { "path": "plat/packages/testkit/test/runner/deferred.test.ts", "status": "created", "sha256": "de1eedac22aba07c9e75c3664a8b0db893e085d34e83e51e9378cd2dfd029034", "size": 9520 },
     { "path": "plat/packages/testkit/test/runner/judges.test.ts", "status": "created", "sha256": "345c381a105e2ad6062b9de7eaf1dc56dd6301613dccda8d840c65b0a19f1e56", "size": 21015 },
@@ -36,14 +36,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0233", "L-0258", "L-0581"],
-      "lines": ["acc816f008ad286c", "b01582fd66f78ebe", "423b49ef8aeaab65"],
-      "removed": []
+      "ids": ["L-0233", "L-0258", "L-0581", "L-0903"],
+      "lines": ["acc816f008ad286c", "b01582fd66f78ebe", "423b49ef8aeaab65", "cd8db05f2ef3279d"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0227", "C-0240", "C-0387"],
-      "lines": ["ef12aa0a805f558a", "58a7af8ad3a61721", "c175a7ee00c8e6c4"],
+      "ids": ["C-0227", "C-0240", "C-0387", "C-0530", "C-0531"],
+      "lines": ["ef12aa0a805f558a", "58a7af8ad3a61721", "c175a7ee00c8e6c4", "2f64b9ab374aba59", "915d6474be93485f"],
       "removed": []
     }
   ]

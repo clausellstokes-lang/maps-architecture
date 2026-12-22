@@ -18,7 +18,7 @@
 // depth class, interior), its warnings and the report's census fields — so the folds read the records in task order.
 import { area2, compareFaces, CONCERNS, faceRings, isFaceLive, STAGES, type Cm, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type PlatKey, type Seed } from '@plat/kernel';
 import { baseArena, createRegistry, register, registerBase, run, runS8, s8Stage, wayLines, type PipelineContext, type PipelineStage, type S8District, type S8Input, type S8Output } from '@plat/layout';
-import { lineageHash, mint, TOWN_ROOT as TOWN_ROOT_KEY, type Block, type District, type LiveEntry } from '@plat/model';
+import { generatedLifecycle, lineageHash, mint, TOWN_ROOT as TOWN_ROOT_KEY, type Block, type District, type LiveEntry } from '@plat/model';
 import { TOWN_ROOT } from '@plat/site';
 import type { Table } from '@plat/tables';
 import { seedFamily, type NgHood, type NgTemplate } from '@plat/testkit';
@@ -102,10 +102,6 @@ export function placedOutline(hood: NgHood, halfSideCm: number): LatticePoint[] 
   return r.slice(0, r.length - 1).map(([x, y]) => ({ x: (x - dx) as Cm, y: (y - dy) as Cm }));
 }
 
-function generated(): District['lifecycle'] {
-  return { existence: 'generated', flags: { locked: false, pinned: false, edited: false, assigned: false }, since: { epoch: 0, seq: 0 } };
-}
-
 /** The live L1 face the outline bounds: the largest one that is not the frame's own (whose outer ring is the largest). */
 function outlineFace(k: Kernel): number {
   const p = k.plat(GROUND);
@@ -163,7 +159,7 @@ export function hoodStage(outline: readonly LatticePoint[], hood: number, cut: T
       live.push({ id: m.identity.id, lineage: m.identity.lineage });
       const own = k.tx(spec, (o) => k.geom.setOwner(o, [face], m.identity.id));
       if (!own.ok) return { ok: false, code: own.code, detail: `hood ${String(hood)}: the district's owner: ${own.detail}` };
-      const district: District = { id: m.identity.id, kind: 'craft', quarter: 'quarter:hoods', faces: { owner: m.identity.id, level: 1 }, seams: [], growthStage: 1, fabric: 'bent-cut', fabricParams: {}, lifecycle: generated() };
+      const district: District = { id: m.identity.id, kind: 'craft', quarter: 'quarter:hoods', faces: { owner: m.identity.id, level: 1 }, seams: [], growthStage: 1, fabric: 'bent-cut', fabricParams: {}, lifecycle: generatedLifecycle(0) };
       const sd: S8District = { district, lineage: [m.identity.lineage[0], m.identity.lineage[1]] as never, reroll: ctx.streamOpts(CONCERNS['cut.stop'], TOWN_ROOT).reroll, prosperity: PROSPERITY, density: DENSITY };
       const s8in: S8Input = { kernel: k, key: GROUND, seedKey: ctx.seedKey, epoch: 0, rung: 'CITY', districts: [sd], ways: [], seams: [], widths: new Map(), live, ...(cut === undefined ? {} : { tables: { cut } }) };
       const r = runS8(s8in, ctx as never);

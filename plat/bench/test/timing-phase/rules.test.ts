@@ -170,8 +170,9 @@ describe("C-0098: every kernel bar's miss row names the ladder's next step", () 
       expect(x?.ladder?.next).toMatch(/^one optimisation pass — a T-fix round of the owning item, re-measured in T2 \(C-0080\); then /);
       expect(x?.ladder?.next).toMatch(branch);
       expect(x?.ladder?.steps[2]).toMatch(third);
-      // the row's own miss rule (the skeleton's is §3.8's repair pass and downgrades; C-0440 (7)) beside C-0098's ladder
-      expect(x?.fallback).toMatch(id === 'skeleton' ? /^one repair pass, then the downgrades become the defaults \(§3\.8\)/ : /^C-0098's ladder/);
+      // the row's own miss rule is the ladder on every kernel bar: §3.8's downgrades as the default paths answer a miss
+      // of the corpus rates, never of the skeleton's median (C-0530)
+      expect(x?.fallback).toMatch(/^C-0098's ladder/);
       expect(x?.appliedBy).toBe(x?.code);
     };
     check('insert', 2, /≤ 2×: the measured cost carried into its §12\.4 row/, /D-18/);
