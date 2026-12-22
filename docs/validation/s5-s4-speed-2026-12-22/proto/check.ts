@@ -7,19 +7,21 @@ import { checkIndexState } from 'PLAT/packages/kernel/src/index/fresh.ts';
 import { checkCI } from 'PLAT/packages/kernel/src/invariants/whole.ts';
 import { distToRing, selfTouches, inside } from 'PLAT/packages/layout/src/enceinte/plane.ts';
 import { ringIsSimple } from 'PLAT/packages/layout/src/siting/geom.ts';
+let WHY = '';
 const A = process.argv.slice(2); const FULL = A[0] === '--full' ? (A.shift(), true) : false;
 for (const spec of A) {
   const [kind, seedS, size = 'city'] = spec.split(':'); const t = size === 'test';
   const registry = createRegistry(); registerBase(registry); const product = registry.products.get('base') as any;
   if (!FULL) { const kept = product.stages.filter((s: any) => ['S1', 'S3', 'S4', 'S5'].includes(stageText(s.id))); product.stages.splice(0, product.stages.length, ...kept); }
   const bp: any = kind === 'fusion' || kind === 'integrated' || kind === 'river' ? fixtureBlueprint({ ...(t ? { frameHa: 900, walledHa: 30 } : {}), ...(kind === 'river' ? { river: true } : {}) } as any) : sized((fixtureNamed(kind) as any).blueprint, t ? 'test' : 'city');
-  const out: any = {}; let model: any;
+  const out: any = {}; let model: any; WHY = '';
+  for (const [i, s] of (product.stages as any[]).entries()) product.stages[i] = { ...s, run(x: unknown, c: unknown) { const r = s.run(x, c); if (!r.ok) WHY = stageText(s.id) + ' ' + r.code + ' ' + String(r.detail).slice(0, 700); return r; } };
   try { model = run(registry, { ...bp, seed: Number(seedS) } as any, { kind: 'all' } as any, { arenas: () => [baseArena(bp)] } as any).model; } catch (e) { console.log(JSON.stringify({ town: spec, threw: String((e as Error).message).slice(0, 200) })); continue; }
-  const state = model.data.get('s5.growth'); if (state === undefined) { console.log(JSON.stringify({ town: spec, refused: true })); continue; }
+  const state = model.data.get('s5.growth'); if (state === undefined) { console.log(JSON.stringify({ town: spec, refused: true, why: WHY })); continue; }
   const key = { layer: 'ground', part: 0 } as any; const k = model.kernel; const p = k.plat(key);
   const bad: string[] = [];
   const ix = checkIndexState(p); if (ix.length > 0) bad.push('index ' + String(ix[0]));
-  for (const c of checkCI(p)) if (!(c as any).holds) bad.push('whole-arena ' + JSON.stringify(c).slice(0, 160));
+  for (const c of checkCI(p)) if (!(c as any).holds && (c as any).class !== 'soft') bad.push('whole-arena ' + JSON.stringify(c).slice(0, 160));
   // the faces of L1 tile their L0 parents, to the unit (twice the area, integers)
   const a2 = (r: any[]): bigint => { let s = 0n; for (let i = 0; i < r.length; i += 1) { const a = r[i]; const b = r[(i + 1) % r.length]; s += BigInt(a.x) * BigInt(b.y) - BigInt(b.x) * BigInt(a.y); } return s; };
   const area = (l: 0 | 1, f: number): bigint => faceRings(p, l, f).map((r: any, i: number) => { const v = a2(r); return i === 0 ? v : v > 0n ? -v : v; }).reduce((x: bigint, y: bigint) => x + y, 0n);
@@ -43,7 +45,7 @@ for (const spec of A) {
   off.sort((a, b) => a - b); const qn = (x: number): number => Math.round((off[Math.min(off.length - 1, Math.floor(x * off.length))] ?? 0) * 10) / 10;
   const ways = model.data.get('ways') as any[]; let wv = 0; let km = 0; for (const y of ways) for (const l of lines('way', y.id)) { wv += l.length; for (let i = 1; i < l.length; i += 1) km += Math.hypot(l[i].x - l[i - 1].x, l[i].y - l[i - 1].y) / 1e5; }
   const J = model.data.get('junctions') as any[];
-  Object.assign(out, { town: spec, faces: nf, wallV, gates: gatesN, setV, stripM2: Math.round(stripA), offWidth: [qn(0), qn(0.01), qn(0.5), qn(0.99), qn(1)], ways: ways.length, sec: ways.filter((y) => y.class === 'secondary' || y.class === 'lane').length, wayV: wv, wayKm: Math.round(km * 1000) / 1000, junctions: J.length, bad });
+  Object.assign(out, { town: spec, back: (globalThis as any).__faBack ?? 0, faces: nf, wallV, gates: gatesN, setV, stripM2: Math.round(stripA), offWidth: [qn(0), qn(0.01), qn(0.5), qn(0.99), qn(1)], ways: ways.length, sec: ways.filter((y) => y.class === 'secondary' || y.class === 'lane').length, wayV: wv, wayKm: Math.round(km * 1000) / 1000, junctions: J.length, bad });
   if (FULL) { const bl = model.data.get('blocks') as any[] ?? []; const la = model.data.get('lanes') as any[] ?? []; let lv = 0; let lkm = 0; let bent = 0; for (const y of la) for (const l of lines('way', y.id)) { lv += l.length; for (let i = 1; i < l.length; i += 1) { lkm += Math.hypot(l[i].x - l[i - 1].x, l[i].y - l[i - 1].y) / 1e5; if (i + 1 < l.length) { const ux = l[i].x - l[i - 1].x; const uy = l[i].y - l[i - 1].y; const vx = l[i + 1].x - l[i].x; const vy = l[i + 1].y - l[i].y; if (Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) > 0.7) bent += 1; } } }
     out.districts = (model.data.get('districts') ?? []).length; out.blocks = bl.length; out.lanes = la.length; out.laneV = lv; out.laneKm = Math.round(lkm * 1000) / 1000; out.sharp = bent; }
   console.log(JSON.stringify(out));

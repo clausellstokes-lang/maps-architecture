@@ -1,0 +1,14 @@
+{
+ "id": "M0-a-13",
+ "tag": "s5",
+ "rows": "on Q129 (the cost of S5's walls) after the measured trial of J831.",
+ "scan": "packages/kernel/test",
+ "this": "WHAT THIS ROUND IS: warp/simplify.ts reads less for the same answer. NO-SHIFT: every output byte-identical. It waits for nothing. THE PROTOTYPE of every line here is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch (child FA; the managing seat's own measurement, on the tree wip/seed-router @ 00a132cf); you may open it, and its figures are re-measured on YOUR base before they are quoted. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047): each line names the count that falls. ",
+ "lines": [
+  {
+   "line": "LINE 1 — `simplify` weighs every vertex again after every removal, and tests every obstacle vertex of the town for each candidate.",
+   "evidence": "warp/simplify.ts, the `for (;;)` loop and `allowed`'s last two loops. relief-60 seed 1 (CITY), S5a: 1.5 s of the 12 left after the overlay's change; S5b on a flat CITY: 124 ms before, 61 after.",
+   "required_change": "Each vertex's effective area is kept and taken again only for the two neighbours of a removed vertex; a chain segment, a chain vertex and an obstacle are tested exactly only where their boxes meet the new segment's or the cut-off triangle's; the obstacles' vertices come from the packed index that already holds their edges. PIN: byte-equal outputs to the present function (kept in the test as the oracle) on the item's families, on a 2 000-vertex ring with 5 000 obstacle vertices, and on ties of area (the lower index still goes first). The count: exact triangle tests on that ring fall by ten times or more. MUTANTS: a neighbour not weighed again; the `refused` flag not reset; the closed ring's floor of three vertices lost."
+  }
+ ]
+}
