@@ -81,10 +81,8 @@
    "session": "session_01FE9mEtupmaEbhAZDfD1Nfz",
    "branch": "wip/child-c05s7",
    "created": "2026-12-22T19:42:54Z",
-   "round": "M0-c-05 S7 → M0-f-03b S2 (its S6 is landed as 9b5e17cb, gate owed)",
+   "round": "M0-f-03b S2 (its S6 and S7 of M0-c-05 are landed: 9b5e17cb, 932b63b9)",
    "lanes": [
-    "build/M0-c-05-fix-s7",
-    "check/M0-c-05-close-s7",
     "build/M0-f-03b-fix-s2",
     "check/M0-f-03b-close-s2"
    ]
@@ -140,7 +138,7 @@
    "session": "session_01FE9mEwGUHh7P3B2vyjcz89",
    "branch": "wip/child-a08s6",
    "created": "2026-12-22T16:17:59Z",
-   "round": "SPEC of M0-a-08 S6 on wip/seed-router, then the round",
+   "round": "M0-a-08 S6: drafted @ 88594caf, NOT BOUND; measures the exact one-pass region as the one engine of every region operation (J845)",
    "lanes": [
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
@@ -249,7 +247,7 @@
    "session": "session_01FE9mEvmiuoWgioek6iAAw1",
    "branch": "wip/child-s5s4-plan-first",
    "created": "2026-12-22T18:15:14Z",
-   "round": "THE SECOND SPEED TRIAL: S5 (walls, strips, growth) and S4 (main routes), Q129 and Q130 (docs/validation/s5-s4-speed-2026-12-22/)",
+   "round": "THE SECOND SPEED TRIAL: S5 and S4, measured (J845); writes the briefs of the batches session/s5-speed-1 and -2",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -296,7 +294,7 @@
    "session": "session_01FE9mEwvvpZW8HJwQkM5J5T",
    "branch": "wip/child-c02s8",
    "created": "2026-12-22T19:29:07Z",
-   "round": "SPEC M0-c-02 S8: the first wall of relief-60 coarse 239 and 242, four test gaps, the strength switch; docs/validation/spec-c02-s8-2026-12-22/brief.md",
+   "round": "SPEC M0-c-01 S7 → M0-c-02 S8: four lawful walls refused today, a fifth line for Q239, four test gaps, the strength switch",
    "lanes": [],
    "silent_minutes": 240
   }
