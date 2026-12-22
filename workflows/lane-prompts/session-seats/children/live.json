@@ -213,7 +213,7 @@
    "session": "session_01FE9mEvQLHaAtrKcaNTfCtN",
    "branch": "wip/child-s8-plan-first",
    "created": "2026-12-22T16:46:02Z",
-   "round": "SPEC + PROTOTYPE: the layout's speed, a district planned first and written once (J823)",
+   "round": "THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/)",
    "lanes": []
   }
  ],
@@ -234,7 +234,7 @@
    "name": "swf",
    "session": "session_01FE9mEuZKzkkSEgMuoFsTSN",
    "what": "property sweep, full strength, 2 seeds",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   },
   {
    "name": "site-201",
@@ -252,13 +252,13 @@
    "name": "site-301",
    "session": "session_01FE9mEtZ8KX2C3sah7Euccv",
    "what": "site bench, CITY, seeds 301-350",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   },
   {
    "name": "site-351",
    "session": "session_01FE9mEugW6ufzyniTMbPTEo",
    "what": "site bench, CITY, seeds 351-400",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   },
   {
    "name": "fusion-001",
@@ -276,37 +276,37 @@
    "name": "fusion-121",
    "session": "session_01FE9mEsbvDV4f3TcktTCrf6",
    "what": "fusion bench, CITY, seeds 121-180",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   },
   {
    "name": "fusion-181",
    "session": "session_01FE9mEttA4RgUS7GobDpvMh",
    "what": "fusion bench, CITY, seeds 181-240",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   },
   {
    "name": "edge-00",
    "session": "session_01FE9mEu1ekn2Hex9h46AcoY",
    "what": "edge suite, fixtures 0-17, 1 000 seeds each",
-   "state": "running"
+   "state": "done 17:19Z (18 000 runs, none outside its class), archived"
   },
   {
    "name": "edge-18",
    "session": "session_01FE9mEwdvPKNN69atsiYAK7",
    "what": "edge suite, fixtures 18-35, 1 000 seeds each",
-   "state": "archived 16:46Z (a place for EY); unarchive and message when places are free"
+   "state": "running (unarchived 17:22Z)"
   },
   {
    "name": "edge-36",
    "session": "session_01FE9mEtK1zoKTrpMUwdFBaC",
    "what": "edge suite, fixtures 36-53, 1 000 seeds each",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   },
   {
    "name": "edge-54",
    "session": "session_01FE9mEuq3ouqD36ojktCN7N",
    "what": "edge suite, fixtures 54-71, 1 000 seeds each",
-   "state": "ARCHIVED 16:30Z to free its container (J821): unarchive it and send one message to start it again"
+   "state": "archived 16:30Z: unarchive and message when a place is free"
   }
  ]
 }

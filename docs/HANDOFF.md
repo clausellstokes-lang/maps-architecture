@@ -2,7 +2,7 @@
 
 ## RUNNING NOW — 2026-12-22 16:35Z (J820) — READ THIS BLOCK FIRST; THE STOPPED BLOCK BELOW STAYS THE TABLE OF WHAT EACH OF ITS SIX ROUNDS OWES AT ITS LANDING, THE STANDING WORDS, THE DECLARED REDS AND THE PLAN
 
-**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The owner's newest word (J820): "Create and optionally use as many child sessions as you can manage."
+**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The owner's words of the day: (J820): "Create and optionally use as many child sessions as you can manage." (J823) the okay for M-1's reference data. (J824) on the cutting method, "Go with whoever one you prefer overall more and that would make the best product": THE SEAT CHOSE PLAN FIRST (S8 plans a district on plain geometry and commits it once), on the condition that it holds every bar today's S8 holds; child EY measures it and drafts its rounds, and says first which of EW's, ET's and round 2B-B's work it keeps.
 
 **The round and spec children** (`live.json` beside the launch files is the live copy; EG, EH, EI, EJ, EK, EL have a launch file each, EM to EQ and EW read `launch-fresh.md`, ER to EV `launch-spec.md`):
 
@@ -22,29 +22,30 @@
 | ER | session_01FE9mEwGUHh7P3B2vyjcz89 | `wip/child-a08s6` | SPEC of M0-a-08 S6 on wip/seed-router, then the round |
 | ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | SPEC of M0-b-02 S3 and M0-b-03 S9, then the rounds |
 | ET | session_01FE9mEtS1BjHpBtbwsKJugM | `wip/child-a03s2` | SPEC of M0-a-03 S2 (profile first), then the round |
-| EU | session_01FE9mEx56DQY7T4p98qy7wZ | `wip/child-tests-a04d08f02a` | SPEC of M0-a-04 S8, M0-d-08 S3, M0-f-02a S5, then the rounds |
+| EU | session_01FE9mEx56DQY7T4p98qy7wZ | `wip/child-a04s8-d08s3-f02as5` | M0-a-04 S8 → M0-d-08 S3 → M0-f-02a S5 (bound @ 40680244) |
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05residual` | SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router |
 | EW | session_01FE9mEvcNppJfBYWHp2cuqY | `wip/child-a09s22` | M0-a-09 S22 (round 2B-A) on wip/seed-router |
+| EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04-districts` | SPEC of Q217 (the districts' count, the gate wards), then the round of M0-e-04 after S6 |
+| EY | session_01FE9mEvQLHaAtrKcaNTfCtN | `wip/child-s8-plan-first` | THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
-| run | session | what |
-|---|---|---|
-| swa | session_01FE9mEtT6RkzV38JwBj6wig | property sweep, 1 000 runs, 8 seeds |
-| swb | session_01FE9mEwzTuRWLe2HrjbC6tj | property sweep, 1 000 runs, 8 seeds |
-| swf | session_01FE9mEuZKzkkSEgMuoFsTSN | property sweep, full strength, 2 seeds |
-| site-201 | session_01FE9mEvq2Lmx1ZdduodmrKy | site bench, CITY, seeds 201-250 |
-| site-251 | session_01FE9mEszWWRhu9GjbXmmWJs | site bench, CITY, seeds 251-300 |
-| site-301 | session_01FE9mEtZ8KX2C3sah7Euccv | site bench, CITY, seeds 301-350 |
-| site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 |
-| fusion-001 | session_01FE9mEvMsxFqjqCR3KXY1ha | fusion bench, CITY, seeds 1-60 |
-| fusion-061 | session_01FE9mEw2NU28BK8XPvxtey1 | fusion bench, CITY, seeds 61-120 |
-| fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 |
-| fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 |
-| edge-00 | session_01FE9mEu1ekn2Hex9h46AcoY | edge suite, fixtures 0-17, 1 000 seeds each |
-| edge-18 | session_01FE9mEwdvPKNN69atsiYAK7 | edge suite, fixtures 18-35, 1 000 seeds each |
-| edge-36 | session_01FE9mEtK1zoKTrpMUwdFBaC | edge suite, fixtures 36-53, 1 000 seeds each |
-| edge-54 | session_01FE9mEuq3ouqD36ojktCN7N | edge suite, fixtures 54-71, 1 000 seeds each - created 16:23Z but REFUSED A START (the account's session limit): send it one message when a slot is free |
+| run | session | what | state |
+|---|---|---|---|
+| swa | session_01FE9mEtT6RkzV38JwBj6wig | property sweep, 1 000 runs, 8 seeds | running |
+| swb | session_01FE9mEwzTuRWLe2HrjbC6tj | property sweep, 1 000 runs, 8 seeds | running |
+| swf | session_01FE9mEuZKzkkSEgMuoFsTSN | property sweep, full strength, 2 seeds | archived 16:30Z: unarchive and message when a place is free |
+| site-201 | session_01FE9mEvq2Lmx1ZdduodmrKy | site bench, CITY, seeds 201-250 | running |
+| site-251 | session_01FE9mEszWWRhu9GjbXmmWJs | site bench, CITY, seeds 251-300 | running |
+| site-301 | session_01FE9mEtZ8KX2C3sah7Euccv | site bench, CITY, seeds 301-350 | archived 16:30Z: unarchive and message when a place is free |
+| site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 | archived 16:30Z: unarchive and message when a place is free |
+| fusion-001 | session_01FE9mEvMsxFqjqCR3KXY1ha | fusion bench, CITY, seeds 1-60 | running |
+| fusion-061 | session_01FE9mEw2NU28BK8XPvxtey1 | fusion bench, CITY, seeds 61-120 | running |
+| fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
+| fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
+| edge-18 | session_01FE9mEwdvPKNN69atsiYAK7 | edge suite, fixtures 18-35, 1 000 seeds each | running (unarchived 17:22Z) |
+| edge-36 | session_01FE9mEtK1zoKTrpMUwdFBaC | edge suite, fixtures 36-53, 1 000 seeds each | archived 16:30Z: unarchive and message when a place is free |
+| edge-54 | session_01FE9mEuq3ouqD36ojktCN7N | edge suite, fixtures 54-71, 1 000 seeds each | archived 16:30Z: unarchive and message when a place is free |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
 

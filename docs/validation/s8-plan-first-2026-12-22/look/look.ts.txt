@@ -1,0 +1,22 @@
+// scratch probe (never committed): one run's finished map as JSON
+import { writeFileSync } from 'node:fs';
+import { faceRings, pointLocate, type LatticePoint } from '@plat/kernel';
+import type { S8Output } from '@plat/layout';
+import { derive, GROUND } from './runs.js';
+import { metricDocOf, s8s9 } from './measure.js';
+const [kind, seedText, size, out] = process.argv.slice(2);
+const opts = size === 'test' ? { frameHa: 900, walledHa: 30 } : {};
+const t0 = performance.now();
+const d = derive(kind as 'fusion' | 'integrated', Number(seedText), opts);
+const t1 = performance.now();
+const doc = metricDocOf(d);
+const rec = s8s9(d);
+const p = d.model.kernel.plat(GROUND);
+const infill = d.model.data.get('infill') as S8Output['infill'];
+const blocks: { id: string; rings: LatticePoint[][]; level: number }[] = [];
+for (const b of infill.blockFaces) b.seeds.forEach((s, i) => {
+  const at = pointLocate(p, GROUND, 2, s);
+  if (at.on === 'face') blocks.push({ id: `${b.block}#${String(i)}`, level: at.level, rings: faceRings(p, at.level, at.face).map((r) => r.slice()) });
+});
+writeFileSync(out as string, JSON.stringify({ kind, seed: Number(seedText), size, ms: Math.round(t1 - t0), stamps: [...d.ins.stamps], rec: { ...rec, misses: rec.misses }, blocks, ways: doc.ways.map((w) => ({ id: w.id, class: w.class, line: w.line })), wall: doc.wall ?? null, districts: d.ins.districtFaces }));
+console.log(kind, seedText, size, 'ms', Math.round(t1 - t0), 'blocks', blocks.length, 'ways', doc.ways.length, 'exact', rec.zero, '/', rec.compared, 'beyond', rec.beyond, 'max cm', rec.maxCm.toFixed(1));
