@@ -100,3 +100,33 @@ block (J824) cannot meet that class; they are its fixtures, and round 2B's (M0-a
 
 Seeds 239 to 242, both reliefs, both configurations: 14 of 16 commit S1 to S6. Relief-60 coarse 239 and 242 refuse at S3 with the same two texts as on the router's tree, so S7 does not
 carry them. They are drafted as M0-c-02 S8 (child FF; docs/validation/spec-c02-s8-2026-12-22/: the brief, the run's log, its records).
+
+## edge-18: fixtures 18 to 35 at CITY, 1 000 seeds each (17:22 – 20:07Z, 3 workers, 3 launches): 18 000 runs, none outside its class
+
+| fixture | outcome |
+|---|---|
+| EP-01/S5a collinear | refused-safe 1 000 |
+| EP-01/S5a coincident | absorbed 1 000 |
+| EP-01/S5b zero-length, self-touching | refused-safe 1 000 each |
+| EP-01/S5b zero-area, collinear, coincident | absorbed 1 000 each |
+| EP-01/S5c zero-length | laddered 1 000 |
+| EP-01/S5c self-touching | left-out 1 000 |
+| EP-01/S5c zero-area, collinear, coincident | absorbed 1 000 each |
+| EP-01/S5d zero-length | laddered 1 000 |
+| EP-01/S5d self-touching | laddered 3, left-out 997 |
+| EP-01/S5d zero-area, collinear, coincident | absorbed 1 000 each |
+| EP-01/S6 zero-length | absorbed 1 000 |
+
+## edge-54: fixtures 54 to 71 at CITY, 1 000 seeds each (19:40 – 20:04Z, 3 workers): 18 000 runs, none outside its class
+
+| fixture | outcome |
+|---|---|
+| cell/river×frame, cell/bridge×frame, cell/wall×frame | defined 1 000 each |
+| class/F-NUM zero-length, zero-area, collinear | laddered 1 000 each |
+| class/F-NUM self-touching, coincident | absorbed 1 000 each |
+| class/F-SKELETON zero-length, collinear | absorbed 1 000 each |
+| class/F-SKELETON zero-area, self-touching, coincident | laddered 1 000 each |
+| class/F-WORK zero-length, zero-area, self-touching, collinear, coincident | laddered 1 000 each |
+
+**All four edge parts together: 72 fixtures, 72 000 runs, none outside its class.** The committed summary of the edge suite is re-made at the end of the phase
+(Q177 (a), Q49): the rounds landed until then move some of these towns.

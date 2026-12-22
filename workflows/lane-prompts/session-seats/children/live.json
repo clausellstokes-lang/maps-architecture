@@ -14,7 +14,8 @@
    "lanes": [
     "build/M0-a-05-fix-s16",
     "check/M0-a-05-close-s16"
-   ]
+   ],
+   "state": "landed J842 (the hundredth landing), its gate G6 owed"
   },
   {
    "letter": "EH",
@@ -151,7 +152,7 @@
    "session": "session_01FE9mEv4USrqwS5SX4sh7mb",
    "branch": "wip/child-b03s9",
    "created": "2026-12-22T16:18:02Z",
-   "round": "M0-x-04 S4 → M0-b-02 S3 (bound J832), then M0-b-03 S9 on the seat's word (after EY's keep / moot list)",
+   "round": "M0-x-04 S4 → M0-b-02 S3 → M0-b-03 S9 (all three released J842; legs 2 and 3 share one RELATED run)",
    "lanes": [
     "build/M0-x-04-fix-s4",
     "check/M0-x-04-close-s4",
@@ -192,15 +193,13 @@
   {
    "letter": "EV",
    "session": "session_01FE9mEtNsRPqemtUcj6TeeC",
-   "branch": "wip/child-a05residual",
+   "branch": "wip/child-a05s18",
    "created": "2026-12-22T16:18:11Z",
-   "round": "SPEC of the router's residual (M0-a-05 S18, provisional) on wip/seed-router",
+   "round": "M0-a-05 S18, the router's residual, seven lines (bound J842 @ 822cfd93); beside it the study of the 91 open cases (M0-a-05 S24) on wip/child-a05residual",
    "lanes": [
     "build/M0-a-05-fix-s18",
     "check/M0-a-05-close-s18"
-   ],
-   "silent_minutes": 240,
-   "state": "ruled (J837, J838), waits for the landing of M0-a-05 S16"
+   ]
   },
   {
    "letter": "EW",
@@ -237,12 +236,12 @@
   {
    "letter": "EZ",
    "session": "session_01FE9mEwtvH8Frsb9cUuFypy",
-   "branch": "wip/child-k06s2",
+   "branch": "wip/child-k07f0",
    "created": "2026-12-22T18:04:10Z",
-   "round": "M0-k-06 S2 (the content scan's phrase rule by place, Q218 + Q163), then on my word M0-k-07's first build (branch wip/child-k07f0)",
+   "round": "M0-k-07 F0: the review of the scan's 117 hits, with the reader's three leftovers first (its M0-k-06 S2 is landed as fc4536c0, gate owed)",
    "lanes": [
-    "build/M0-k-06-fix-s2",
-    "check/M0-k-06-close-s2"
+    "build/M0-k-07",
+    "check/M0-k-07"
    ]
   },
   {
@@ -379,7 +378,7 @@
    "name": "edge-18",
    "session": "session_01FE9mEwdvPKNN69atsiYAK7",
    "what": "edge suite, fixtures 18-35, 1 000 seeds each",
-   "state": "running (unarchived 17:22Z)"
+   "state": "done 20:07Z (18 000 runs, none outside its class), archived"
   },
   {
    "name": "edge-36",
@@ -391,7 +390,7 @@
    "name": "edge-54",
    "session": "session_01FE9mEuq3ouqD36ojktCN7N",
    "what": "edge suite, fixtures 54-71, 1 000 seeds each",
-   "state": "running (unarchived 19:37Z)"
+   "state": "done 20:04Z (18 000 runs, none outside its class), archived"
   }
  ]
 }
