@@ -15,7 +15,7 @@
     "build/M0-a-05-fix-s16",
     "check/M0-a-05-close-s16"
    ],
-   "state": "landed J842 (the hundredth landing), its gate G6 owed"
+   "state": "landed J842 (the hundredth landing), archived; its gate G6 runs"
   },
   {
    "letter": "EH",
@@ -62,7 +62,7 @@
     "build/M0-c-01-fix-s6",
     "check/M0-c-01-close-s6"
    ],
-   "state": "landed J830 (the ninety-sixth landing), its gate G5 running"
+   "state": "landed J830 (the ninety-sixth landing), archived; its gate G5 runs"
   },
   {
    "letter": "EL",
@@ -138,7 +138,7 @@
    "session": "session_01FE9mEwGUHh7P3B2vyjcz89",
    "branch": "wip/child-a08s6",
    "created": "2026-12-22T16:17:59Z",
-   "round": "M0-a-08 S6: drafted @ 88594caf, NOT BOUND; measures the exact one-pass region as the one engine of every region operation (J845)",
+   "round": "M0-a-08 S6: the exact one-pass engine as the second try (re-cut J848; the old draft @ 88594caf without its LINE 2); then S7, the switch, a draft for the one change",
    "lanes": [
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
@@ -226,7 +226,7 @@
    "session": "session_01FE9mEvQLHaAtrKcaNTfCtN",
    "branch": "wip/child-s8-plan-first",
    "created": "2026-12-22T16:46:02Z",
-   "round": "THE SPEED TRIAL and, since J824, the drafts of the plan-first rounds (docs/validation/s8-plan-first-2026-12-22/)",
+   "round": "THE PLAN-FIRST ROUNDS of S8 (docs/validation/s8-plan-first-2026-12-22/), bound to come since the owner's yes (J848): rounds 3, 4 and 6 cut to be built in the dark; then a steadier cutting (Q241)",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -240,14 +240,14 @@
     "build/M0-k-07",
     "check/M0-k-07"
    ],
-   "state": "landed: M0-k-06 S2 as fc4536c0, M0-k-07 F0 as f4cc6580 (J844); its gate owed, then archive"
+   "state": "landed J842, J844 (the ninety-ninth and the 101st landing), archived; the gate k07 runs in the managing container"
   },
   {
    "letter": "FA",
    "session": "session_01FE9mEvmiuoWgioek6iAAw1",
    "branch": "wip/child-s5s4-plan-first",
    "created": "2026-12-22T18:15:14Z",
-   "round": "THE SECOND SPEED TRIAL: S5 and S4, measured (J845); writes the briefs of the batches session/s5-speed-1 and -2",
+   "round": "S5 and S4: the exact strips' entries for the one change (exact repair out unless the wall stays), batch-5.md, the profile of Q240",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -298,6 +298,17 @@
    "round": "SPEC M0-c-01 S7 → M0-c-02 S8: four lawful walls refused today, a fifth line for Q239, four test gaps, the strength switch",
    "lanes": [],
    "silent_minutes": 240
+  },
+  {
+   "letter": "FG",
+   "session": "session_01FE9mEsbm37CrTmoSpnp7Re",
+   "branch": "wip/child-s5-speed-1",
+   "created": "2026-12-22T21:32:11Z",
+   "round": "BATCH session/s5-speed-1: five S5 readings made cheaper, the same map (docs/validation/s5-s4-speed-2026-12-22/batch-4.md; base 976c675c; fable check)",
+   "lanes": [
+    "session/s5-speed-1"
+   ],
+   "silent_minutes": 120
   }
  ],
  "runs": [
