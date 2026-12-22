@@ -307,4 +307,19 @@ describe('what the block does not write at M0 (C-0207 (3))', () => {
     expect([built.v[4], built.v[5]]).toEqual([4, 5]);
     expect(thrown(() => encodeArena(built.plat))).toBe('encodeArena: two level-1 route edges join vertices 4 and 5');
   });
+
+  it('a route ring with no vertex of its level stays a plain programming-error throw, not a staged branch', () => {
+    // An invalid arena, not a second loop form for M1's writer: a chain's own points take its level at the insertion, and
+    // a vertex keeps a level while an edge as coarse stands at it, so no committed arena holds such a ring. The index
+    // refuses the same arena (test/index/items.test.ts, the RING).
+    const RING: ArenaSpec = {
+      vertices: [[0, 0, 2], [100, 0, 2], [100, 100, 2], [0, 100, 2], [-100, -100, 0], [200, -100, 0], [200, 200, 0], [-100, 200, 0]],
+      edges: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 0, 1], [4, 5, 0], [5, 6, 0], [6, 7, 0], [7, 4, 0]],
+    };
+    const built = buildArena(RING);
+    // pair 0, which the message names, is the ring's first edge
+    expect([built.he[0], built.plat.halfEdges.origin[0], built.plat.halfEdges.origin[1]]).toEqual([0, built.v[0], built.v[1]]);
+    expect(built.plat.halfEdges.level[0]).toBe(1);
+    expect(thrown(() => encodeArena(built.plat))).toBe('encodeArena: a level-1 route through pair 0 has no endpoint of level ≤ 1');
+  });
 });

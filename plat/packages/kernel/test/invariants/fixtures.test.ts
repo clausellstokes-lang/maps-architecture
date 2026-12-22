@@ -6,12 +6,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   addRole,
+  edgeLevel,
   faceHoles,
+  idOf,
   isFaceLive,
   outgoing,
+  roleInfo,
   rowsOn,
   setFaceHoles,
   VERTEX_FREE,
+  VERTEX_SPLIT,
   walkRing,
   type FaceId,
   type HalfEdgeId,
@@ -834,6 +838,157 @@ describe('references-resolve: stored profiles\' knots', () => {
     holds(checkStageEnd(p, { profiles: [ringProfile(1)] }), 'references-resolve');
     const res = fails(checkStageEnd(p, { profiles: [ringProfile(0)] }), 'references-resolve');
     expect(res.problems.some((x) => x.includes('carries no knot'))).toBe(true);
+  });
+});
+
+describe('references-resolve: every `shape` row guards its vertex (§2.2 rule 3, Q184 (a))', () => {
+  type XY = readonly [number, number];
+  const P: XY = [3142, 2862];
+  const V: XY = [1800, 2915];
+  const Q: XY = [499, 2966];
+  /** A's straight run; V lies 0.19 cm off its line, so C's own point there lands on A's edge. */
+  const A: readonly XY[] = [P, Q];
+  const C: readonly XY[] = [P, V, Q];
+  const AWAY: readonly XY[] = [V, [2300, 1000]];
+  const GUARDS = 'references-resolve: the shape row of';
+
+  function put(p: Plat, level: Level, entity: string, points: readonly XY[]): void {
+    commit(p, level, (o) => insertChain(o, points.map(([x, y]) => pt(x, y)), [{ role: 'invisible', entity }], 'mandatory'), { rederivesFrom: 0 as StageId });
+  }
+  /** Plants (shape, entity) of `level` at V unless V carries it. */
+  function plant(p: Plat, entity: string, level: Level): void {
+    const w = v(p, ...V);
+    const carried = rowsOn(p, 'vertex', w).some((r) => roleInfo(p.roles.kind[r]).name === 'shape' && idOf(p, p.roles.entity[r]) === entity && p.roles.level[r] === level);
+    if (!carried) addRole(p, w, { role: 'shape', entity }, level);
+  }
+  function setSplit(p: Plat, on: boolean): void {
+    const w = v(p, ...V);
+    p.vertices.flags[w] = on ? p.vertices.flags[w] | VERTEX_SPLIT : p.vertices.flags[w] & ~VERTEX_SPLIT;
+  }
+  /** V as the fixture means it: its split flag, and per edge its level and the entities of its rows, sorted. */
+  function at(p: Plat): { split: boolean; edges: string[] } {
+    const w = v(p, ...V);
+    const edges = outgoing(p, w).map((h) => `L${edgeLevel(p, h)} ${rowsOn(p, 'edge', h).map((r) => `${idOf(p, p.roles.entity[r])}@${p.roles.level[r]}`).join('+')}`);
+    return { split: (p.vertices.flags[w] & VERTEX_SPLIT) !== 0, edges: edges.sort() };
+  }
+  /** The row's problems, the same at stage end, at the save and in the CI sweep. */
+  function read(p: Plat): readonly string[] {
+    const [stage, save, ci] = [checkStageEnd(p), checkSave(p), checkCI(p)].map((r) => rowOf(r, 'references-resolve'));
+    for (const r of [stage, save, ci]) expect(r.holds).toBe(r.problems.length === 0);
+    expect(save.problems).toEqual(stage.problems);
+    expect(ci.problems).toEqual(stage.problems);
+    return stage.problems;
+  }
+
+  it('the row\'s clause states it', () => {
+    const clause = KERNEL_ROWS.find((r) => r.name === 'references-resolve')?.clause ?? '';
+    expect(clause.endsWith('; every shape row stands on a split vertex its entity passes, where another chain is')).toBe(true);
+  });
+
+  it('C\'s own point on A\'s run holds; with the split flag cleared by hand it fails', () => {
+    const p = framed();
+    put(p, 2, 'base:A', A);
+    put(p, 2, 'base:C', C);
+    plant(p, 'base:C', 2);
+    expect(at(p)).toEqual({ split: true, edges: ['L2 base:A@2+base:C@2', 'L2 base:A@2+base:C@2'] });
+    expect(read(p)).toEqual([]);
+    setSplit(p, false);
+    expect(read(p)).toEqual([`${GUARDS} base:C at (1800, 2915) (L2) guards nothing: the vertex is not split`]);
+  });
+
+  it('C crossing D at the point (four edges, no shared one) holds', () => {
+    const p = framed();
+    put(p, 2, 'base:D', [[1800, 1500], [1800, 3600]]);
+    put(p, 2, 'base:C', C);
+    plant(p, 'base:C', 2);
+    expect(at(p)).toEqual({ split: true, edges: ['L2 base:C@2', 'L2 base:C@2', 'L2 base:D@2', 'L2 base:D@2'] });
+    expect(read(p)).toEqual([]);
+  });
+
+  it('a later chain of C on a third edge keeps the row: with A beside it, and alone', () => {
+    const p = framed();
+    put(p, 2, 'base:A', A);
+    put(p, 2, 'base:C', C);
+    plant(p, 'base:C', 2);
+    put(p, 2, 'base:C', AWAY);
+    expect(at(p)).toEqual({ split: true, edges: ['L2 base:A@2+base:C@2', 'L2 base:A@2+base:C@2', 'L2 base:C@2'] });
+    expect(read(p)).toEqual([]);
+    commit(p, 2, (o) => removeEdges(o, { role: 'invisible', entity: 'base:A' }), { rederivesFrom: 0 as StageId });
+    plant(p, 'base:C', 2);
+    setSplit(p, true);
+    expect(at(p)).toEqual({ split: true, edges: ['L2 base:C@2', 'L2 base:C@2', 'L2 base:C@2'] });
+    expect(read(p)).toEqual([]);
+  });
+
+  it('another chain along one side only holds', () => {
+    const p = framed();
+    put(p, 2, 'base:A', A);
+    put(p, 2, 'base:C', C);
+    plant(p, 'base:C', 2);
+    commit(p, 2, (o) => removeEdges(o, { chain: { role: 'invisible', entity: 'base:A' }, from: pt(...V), to: pt(...Q) }), { rederivesFrom: 0 as StageId });
+    plant(p, 'base:C', 2);
+    setSplit(p, true);
+    expect(at(p)).toEqual({ split: true, edges: ['L2 base:A@2+base:C@2', 'L2 base:C@2'] });
+    expect(read(p)).toEqual([]);
+  });
+
+  it('an entity on none of the vertex\'s edges, and a chain that ends there, fail with the count of its edges', () => {
+    const none = framed();
+    put(none, 2, 'base:A', A);
+    put(none, 2, 'base:C', C);
+    plant(none, 'base:Z', 2);
+    expect(read(none)).toEqual([`${GUARDS} base:Z at (1800, 2915) (L2) guards nothing: its chain is on 0 of the vertex's edges`]);
+    const one = framed();
+    put(one, 2, 'base:A', A);
+    put(one, 2, 'base:C', [P, V]);
+    plant(one, 'base:C', 2);
+    expect(at(one)).toEqual({ split: true, edges: ['L2 base:A@2', 'L2 base:A@2+base:C@2'] });
+    expect(read(one)).toEqual([`${GUARDS} base:C at (1800, 2915) (L2) guards nothing: its chain is on 1 of the vertex's edges`]);
+  });
+
+  it('C alone at its own point, two edges, fails: no other chain is there', () => {
+    const p = framed();
+    put(p, 2, 'base:C', C);
+    plant(p, 'base:C', 2);
+    setSplit(p, true);
+    expect(at(p)).toEqual({ split: true, edges: ['L2 base:C@2', 'L2 base:C@2'] });
+    expect(read(p)).toEqual([`${GUARDS} base:C at (1800, 2915) (L2) guards nothing: no other chain is at the vertex`]);
+  });
+
+  it('an L1 row reads the L1 view: an L2 chain that rides one side and leaves at the point on its own edge is no other chain', () => {
+    const p = framed();
+    put(p, 1, 'base:C', C);
+    put(p, 2, 'base:R', [P, V, AWAY[1]]);
+    plant(p, 'base:C', 1);
+    setSplit(p, true);
+    expect(at(p)).toEqual({ split: true, edges: ['L1 base:C@1', 'L1 base:C@1+base:R@2', 'L2 base:R@2'] });
+    expect(read(p)).toEqual([`${GUARDS} base:C at (1800, 2915) (L1) guards nothing: no other chain is at the vertex`]);
+    // the same rider at L1 is one: the third edge is of the row's view
+    const q = framed();
+    put(q, 1, 'base:C', C);
+    put(q, 1, 'base:R', [P, V, AWAY[1]]);
+    plant(q, 'base:C', 1);
+    setSplit(q, true);
+    expect(read(q)).toEqual([]);
+  });
+
+  it('an L1 row whose entity\'s edges there are L2 fails: the L1 view holds none of them', () => {
+    const p = framed();
+    put(p, 1, 'base:A', C);
+    put(p, 2, 'base:D', [[1800, 1500], V, [1800, 3600]]);
+    plant(p, 'base:D', 1);
+    setSplit(p, true);
+    expect(at(p)).toEqual({ split: true, edges: ['L1 base:A@1', 'L1 base:A@1', 'L2 base:D@2', 'L2 base:D@2'] });
+    expect(read(p)).toEqual([`${GUARDS} base:D at (1800, 2915) (L1) guards nothing: its chain is on 0 of the vertex's edges`]);
+  });
+
+  it('a row on a dead vertex keeps the dead slot\'s problem alone', () => {
+    const p = framed();
+    put(p, 2, 'base:A', A);
+    const w = p.slots.vertex.top - 1;
+    addRole(p, w, { role: 'shape', entity: 'base:A' }, 2);
+    p.vertices.flags[w] = VERTEX_FREE;
+    expect(rowOf(checkStageEnd(p), 'references-resolve').problems).toEqual([`references-resolve: a shape row names a dead vertex slot ${w}`]);
   });
 });
 

@@ -7,10 +7,11 @@
 // exact areas, a crossing-number containment test — are written here too, never with the code under test. It is also
 // the home of the kernel tests' one seeded generator (`rng`, mulberry32, and `intIn`; T-support-1). Two folders import
 // it from here: tx/fuzzgen.ts re-exports `rng`, and index/support.ts imports `rng` and `intIn` (exporting `rng` as its
-// `generator`). The one copy still held elsewhere, insert/step1-2/support.ts's `generator` and `intIn`, is pinned to
+// `generator`). The copy insert/step1-2/support.ts holds, its `generator` and `intIn`, is pinned to
 // draw the same words (support.test.ts) until its own round imports this one; support.test.ts's tx comparison now
-// compares this generator with itself. The u32 mulberry32 variants in geom/, medial/, num/ and skeleton/support.ts
-// draw u32 words, not [0, 1) doubles: they are other generators, not copies of this one, and are not pinned here.
+// compares this generator with itself. geom/, medial/, num/ and skeleton/support.ts hold copies of `rng` too, under the
+// name `generator` (geom, num and skeleton of `intIn` as well; geom, num and skeleton call theirs a u32 generator, but
+// each divides by 2³² as this one does): support.test.ts pins those four in the same way.
 import { area2, orient2d, type Frame } from '../../src/num/index.js';
 import type { Cm, LatticePoint, Level, PlatKey } from '../../src/types/index.js';
 import {

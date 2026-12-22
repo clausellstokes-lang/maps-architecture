@@ -13,6 +13,7 @@
 // `anchor` row given without an ordinal takes its entity's smallest free `anchor` ordinal, from 2 on an enceinte, whose
 // 0 and 1 name an open trace's ends (§3.3 rule 2, the allocation rule) — read at the op, so a batch applying its ops in
 // canonical order (M0-a-06) allocates by that order; any other indexed row carries its ordinal (an assertion otherwise).
+// The kernel-internal role `shape` is no caller's to name (§2.2 rule 3): a row of it is an assertion.
 //
 // The op is a plan, then a write: `planSplitThrough` reads (charging `insert.points` for p, and the placement's query and
 // candidates) and decides every refusal — E_OUT_OF_RANGE, E_LEVEL (a finer edge; a landing on a vertex finer than the
@@ -131,6 +132,7 @@ function planRow(p: Plat, row: RoleRow): PlannedRow {
   check(id >= 0, `no role named ${row.role}`);
   const info = roleInfo(id);
   check(info.kind === 'vertex', `${row.role} is an edge role: splitThrough's row is a vertex role row (§3.4)`);
+  check(row.role !== 'shape', 'splitThrough writes no shape row: the role is kernel-internal (§2.2 rule 3)');
   check(typeof row.entity === 'string' && row.entity.length > 0, 'a row names its entity by a non-empty address id');
   if (row.ordinal !== undefined) {
     check(Number.isInteger(row.ordinal) && row.ordinal >= 0 && row.ordinal <= MAX_ORDINAL, 'an ordinal is a u16');
