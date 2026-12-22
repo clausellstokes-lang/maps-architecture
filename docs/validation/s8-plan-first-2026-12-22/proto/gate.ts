@@ -10,10 +10,12 @@ import { derive, type RunKind } from '../fusion/runs.js';
 import { geoNamed, nameOf } from './geo2.js';
 import { loader } from './load.js';
 import { inWaves } from './par.js';
+import { plantS5 } from './s5.js';
 import { newTimes, serial } from './stage.js';
 const G = globalThis as any; const A = process.argv.slice(2); const get = (n: string, d: string): string => { const i = A.indexOf(n); return i < 0 ? d : A[i + 1]; }; const mode = get('--s8', 'base');
 if (mode === 'x') G.__eyKerb = (o: Overlay, f: FaceId, w: never) => { const r = exactRegionOfFace(o.plat, f, w); return r.ok ? ok(r.value.region) : err(r.code, r.detail); };
 G.__eyS8 = (input: S8Input, ctx: never) => (mode === 'base' || mode === 'x' ? runS8(input, ctx) : mode.startsWith('wave') ? inWaves(input, ctx, newTimes(), geoNamed(nameOf(mode)), loader({ map: null }), null, true) : serial(input, ctx, newTimes(), geoNamed(nameOf(mode)), loader({ map: null })));
+plantS5(A.includes('--union'), A.includes('--locate'), false);
 const d = derive(get('--run', 'fusion') as RunKind, Number(get('--seed', '3')), A.includes('--test-size') ? { frameHa: 900, walledHa: 30 } : {}); if (A.includes('--why')) { // for given points: the exact road edge against the kernel's construction, on the finished arena
   const p = d.model.kernel.plat(GROUND); const W = spineWidthsOf(widthMap(d)); const ar = (r: readonly { x: number; y: number }[]): number => { let a = 0; for (let i = 0; i < r.length; i += 1) { const q = r[(i + 1) % r.length]; a += r[i].x * q.y - q.x * r[i].y; } return a / 20000; };
   for (const xy of get('--why', '').split(';')) { const [x, y] = xy.split(',').map(Number); const at = pointLocate(p, GROUND, 1, { x, y } as LatticePoint); if (at.on !== 'face') { console.log(xy, at.on); continue; } const e = exactRegionOfFace(p, at.face, W);
