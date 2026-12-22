@@ -1,3 +1,4 @@
+import { lengthAtKept } from './sides2.js';
 // The district planned on plain outlines: bentCutFabric.ts's recursion, ladder and judge, statement for statement, on a World
 // instead of the arena. Geometry services come in through `Geo`, so the plain port (the package's own functions) and the fast
 // forms run the same ladder and are held equal.
@@ -74,7 +75,9 @@ export class Planner {
   warn(k: string, n = 1): void { this.warnings[k] = (this.warnings[k] ?? 0) + n; }
 
   // ---- the face as the planner reads it --------------------------------------------------------------------------
-  lineRun(l: Line, r: number): LatticePoint[] { const X = this.w.vx; const Y = this.w.vy; return l.runs[r].map((v) => ({ x: X[v], y: Y[v] }) as LatticePoint); }
+  readonly runsKept = new Map<Line, { ver: number; pts: (LatticePoint[] | undefined)[] }>();
+  lineRun(l: Line, r: number): LatticePoint[] { let c = this.runsKept.get(l); if (c === undefined || c.ver !== l.ver) { c = { ver: l.ver, pts: [] }; this.runsKept.set(l, c); } return (c.pts[r] ??= this.lineRunNew(l, r)); }
+  lineRunNew(l: Line, r: number): LatticePoint[] { const X = this.w.vx; const Y = this.w.vy; return l.runs[r].map((v) => ({ x: X[v], y: Y[v] }) as LatticePoint); }
   view(face: number): View {
     const w = this.w; const f = w.faces[face];
     const walks = [w.walk(f.outer), ...f.holes.map((h) => w.walk(h))];
@@ -97,12 +100,13 @@ export class Planner {
     return out;
   }
   linesAt(v: number, except: number): number[] { const w = this.w; const s = new Set<number>(); for (const h of w.vout[v]) for (const c of w.pch[h >> 1]) { const l = w.chains[c].line; if (l >= 0 && l !== except) s.add(l); } return s.size > 1 ? [...s].sort((a, b) => compareKeys(w.lines[a].id, w.lines[b].id)) : [...s]; }
-  wholeLine(l: Line): LatticePoint[] { return l.runs.length === 1 ? this.lineRun(l, 0) : l.runs.flatMap((_, r) => this.lineRun(l, r)); }
+  readonly wholes = new Map<Line, { ver: number; pts: LatticePoint[] }>();
+  wholeLine(l: Line): LatticePoint[] { if (l.runs.length === 1) return this.lineRun(l, 0); const c = this.wholes.get(l); if (c !== undefined && c.ver === l.ver) return c.pts; const pts = l.runs.flatMap((_, r) => this.lineRun(l, r)); this.wholes.set(l, { ver: l.ver, pts }); return pts; }
   spinePortals(li: number, r: number, pts: readonly LatticePoint[]): { portals: KerbPortal[]; bounding: boolean } {
     const w = this.w; if (w.seams.length === 0) return { portals: [], bounding: false };
     const l = w.lines[li]; const own = l.seams.length > 0; const portals = own ? this.linePortals(li) : []; let across = 0;
     const run = l.runs[r]; const a = run[0]; const b = run[run.length - 1]; const newLane = this.wc.bands.lane[1];
-    for (const v of a === b ? [a] : [a, b]) for (const o of this.linesAt(v, li)) { const ol = w.lines[o]; if (ol.seams.length === 0) continue; const line = this.wholeLine(ol); const q = { x: w.vx[v], y: w.vy[v] }; const sv = lengthAt(line, q); for (const kp of this.linePortals(o)) { if (!(Math.abs(lengthAt(line, kp.at) - sv) < portalGap(this.cells, kp.laneWidthCm, newLane))) continue; portals.push({ at: q, laneWidthCm: kp.laneWidthCm }); across += 1; } }
+    for (const v of a === b ? [a] : [a, b]) for (const o of this.linesAt(v, li)) { const ol = w.lines[o]; if (ol.seams.length === 0) continue; const line = this.wholeLine(ol); const q = { x: w.vx[v], y: w.vy[v] }; const sv = lengthAtKept(line, q); for (const kp of this.linePortals(o)) { if (!(Math.abs(lengthAtKept(line, kp.at) - sv) < portalGap(this.cells, kp.laneWidthCm, newLane))) continue; portals.push({ at: q, laneWidthCm: kp.laneWidthCm }); across += 1; } }
     void pts; return { portals, bounding: own || across > 0 };
   }
   boundsAt(v: number): boolean { return this.linesAt(v, -1).some((l) => this.w.lines[l].seams.some((s) => this.w.seams[s].mine)); }
@@ -115,7 +119,7 @@ export class Planner {
     const w = this.w; const x = w.vx[v]; const y = w.vy[v];
     if (pending.some((q) => q.x === x && q.y === y)) return 'two-portals';
     for (const s of w.seams) for (const q of s.portals) if (q.x === x && q.y === y) return 'two-portals';
-    for (const li of w.seams[si].lines) { const l = w.lines[li]; if (!this.onLine(l, x, y)) continue; const line = this.wholeLine(l); const sv = lengthAt(line, { x, y }); const near = (q: { x: number; y: number; w: number }): boolean => Math.abs(lengthAt(line, q) - sv) < portalGap(this.cells, q.w, widthCm) - 2 * LATTICE.unitCm; const seen = new Set<number>();
+    for (const li of w.seams[si].lines) { const l = w.lines[li]; if (!this.onLine(l, x, y)) continue; const line = this.wholeLine(l); const sv = lengthAtKept(line, { x, y }); const near = (q: { x: number; y: number; w: number }): boolean => Math.abs(lengthAtKept(line, q) - sv) < portalGap(this.cells, q.w, widthCm) - 2 * LATTICE.unitCm; const seen = new Set<number>();
       for (const s of l.seams) for (const q of w.seams[s].portals) { if (seen.has(q.id)) continue; seen.add(q.id); if (this.onLine(l, q.x, q.y) && near(q)) return 'gap'; }
       for (const q of pending) if (l.seams.includes(q.seam) && this.onLine(l, q.x, q.y) && near(q)) return 'gap'; }
     return null;
@@ -205,6 +209,7 @@ export class Planner {
   // ---- one candidate ------------------------------------------------------------------------------------------------
   tryOn(fv: View, cand: Candidate, cell: number, laneClass?: CutClass, slitAllowed = true): { ok: true; children: number[]; slit: boolean } | { ok: false; why: string } {
     if (!this.charge('candidates')) return { ok: false, why: 'work_cut' };
+    if ((globalThis as any).__eyLog === true) console.log('TRY', cand.rung, JSON.stringify(cand.chain.map((q) => [q.x, q.y])), JSON.stringify(fv.kf.rings.map((q) => q.map((z) => [z.x, z.y]))), JSON.stringify(fv.rings1.map((q) => q.map((z) => [z.x, z.y]))));
     const w = this.w; for (let e = 0; e < 2; e += 1) { const z = cand.ends[e]; const q = cand.chain[e === 0 ? 0 : cand.chain.length - 1]; this.tried.push(q.x, q.y, z.kind === 'spine' && z.index >= 0 ? (fv.spineLines[z.index] ?? -1) : -1, 0); } const j = this.g.judge(fv.rings1, cand.chain, this.floor, 2);
     if (!j.ok) return { ok: false, why: j.why };
     if (j.kind === 'slit' && !slitAllowed) return { ok: false, why: 'slit' };
@@ -281,7 +286,7 @@ export class Planner {
       for (let i = 0; i < lines.length && !cut && this.stopped === null; i += 1) {
         const cand = this.spineCand(fv, lines[i], wd); if (cand === null) continue; const t = this.tryOn(fv, cand, it.cell, treat === 'back_lane' ? 'lane' : 'alley', false);
         if (!t.ok) { if (i === 0) why = t.why; if (i === 0 && t.why === 'slit') lines.push(...offsetSpines(rings, lines[0], wd / 2 + 2 * ATT)); continue; }
-        cut = true; seeds = []; faces = t.children; for (const ch of t.children) { const f = this.w.faces[ch]; this.reads.kerb += 1; const kr = this.g.kerb(this.w, [this.w.walk(f.outer), ...f.holes.map((h) => this.w.walk(h))]); for (const r of outers(kr)) { const s = this.g.seed(withHoles(kr, r)); if (s !== null && insidePart(rings, s)) { seeds.push(s); break; } } }
+        cut = true; this.rungs.push('deep/cut'); seeds = []; faces = t.children; for (const ch of t.children) { const f = this.w.faces[ch]; this.reads.kerb += 1; const kr = this.g.kerb(this.w, [this.w.walk(f.outer), ...f.holes.map((h) => this.w.walk(h))]); for (const r of outers(kr)) { const s = this.g.seed(withHoles(kr, r)); if (s !== null && insidePart(rings, s)) { seeds.push(s); break; } } }
       }
       if (!cut) { this.warn('W_DEEP_SPINE_REFUSED'); interior = 'court'; this.rungs.push(`deep/refused/${why}`); }
     }

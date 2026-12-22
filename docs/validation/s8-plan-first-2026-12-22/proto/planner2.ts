@@ -1,3 +1,4 @@
+import { lengthAtKept } from './sides2.js';
 // A working copy of packages/layout/src/infill/planner.ts (M0-b-02) for the trial: the sides handed in, the primitives sides2.ts's.
 // The bent-cut planner, steps 1–7 of §4.6's recipe (M0-b-02; §4.6, §6.1's cut.* rows, §3.4's obb / sideRuns, §3.7's
 // kerb; §13.2's T34-1 τ formula, T36-1, T37-1 and T38-1's shape clauses). A pure function of a face's kerb rings, the
@@ -803,7 +804,7 @@ function slideEnd(face: KerbFace, sides: FaceSides, end: EndPlan, from: XY, cell
   const total = lineLength(line);
   const sE = lengthAt(line, end.point);
   const gaps = (sp.portals ?? []).map((p) => ({
-    s: lengthAt(line, p.at),
+    s: lengthAtKept(line, p.at),
     gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)),
   }));
   // Inside a gap other than `own`: a gap's edge is never inside its own gap, although (g.s ± gap) − g.s can round a

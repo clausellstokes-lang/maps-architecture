@@ -1,3 +1,4 @@
+import { lengthAtKept } from './sides2.js';
 // A working copy of packages/layout/src/infill/ladder.ts (M0-b-03) for the trial, over sides2.ts and planner2.ts.
 // Step 8 of §4.6's recipe — the ladder's geometry (GEO-23; M0-b-03): the candidate cuts of the reflex pre-cut and the
 // antenna split, of rungs (a)–(c), the ends of a straight candidate (step 7, as the planner extends its own), and the
@@ -143,7 +144,7 @@ function slideEnd(face: KerbFace, rings: readonly (readonly LatticePoint[])[], e
   const line = sp.points;
   const total = lineLength(line);
   const sE = lengthAt(line, end.point);
-  const gaps = (sp.portals ?? []).map((p) => ({ s: lengthAt(line, p.at), gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)) }));
+  const gaps = (sp.portals ?? []).map((p) => ({ s: lengthAtKept(line, p.at), gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)) }));
   const inGap = (s: number): boolean => gaps.some((g) => Math.abs(s - g.s) < g.gap);
   if (!inGap(sE)) return end;
   const bound = arrivalDot2(cells);
@@ -482,7 +483,7 @@ export function tipInPortalGap(face: KerbFace, tip: XY, cells: CutCells, newLane
     if (sTip === null) continue;
     for (const p of sp.portals ?? []) {
       const gap = Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm));
-      if (Math.abs(lengthAt(line, p.at) - sTip) < gap) return true;
+      if (Math.abs(lengthAtKept(line, p.at) - sTip) < gap) return true;
     }
   }
   return false;

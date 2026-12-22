@@ -49,3 +49,7 @@ export function footOn(s: S.FaceSides, ri: number, K: XY): { foot: XY; dir: XY }
   return best === Infinity ? null : { foot: { x: bx, y: by }, dir: { x: bdx, y: bdy } };
 }
 void ratio;
+
+/** `lengthAt`, kept per line: where a portal sits along a street does not change while the street's points stand (a split makes a new array). */
+const kept = new WeakMap<readonly XY[], Map<number, number>>();
+export function lengthAtKept(line: readonly XY[], q: XY): number { let m = kept.get(line); if (m === undefined) { m = new Map(); kept.set(line, m); } if (!Number.isInteger(q.x) || !Number.isInteger(q.y)) return lengthAt(line, q); const k = (q.x + 8388608) * 16777216 + (q.y + 8388608); let s = m.get(k); if (s === undefined) { s = lengthAt(line, q); m.set(k, s); } return s; }

@@ -1,0 +1,3 @@
+#!/bin/bash
+# one.sh "<args>" : one run's times on one line, with the S8 root and the checks
+cd /home/user/maps-scratch/ey; f=$(mktemp); node run.mjs $1 --out /dev/null > $f 2>&1; node -e 'const l=require("fs").readFileSync(process.argv[1],"utf8");const L=l.split("\n");const j=JSON.parse(L[0].slice(0,L[0].indexOf("} {")+1));const r=/"S8":"([0-9a-f]{8})/.exec(l);const c=/CHECK.*/.exec(l);console.log(process.argv[2],"|",Object.entries(j).filter(([k,v])=>typeof v==="number").map(([k,v])=>k+" "+v.toFixed(0)).join(" "),"|",j.waves||"",JSON.stringify(j.plans||""),JSON.stringify(j.why||{}),"refused",j.refused.length,"root",r&&r[1],c?c[0].slice(0,70):"")' $f "$1"; rm $f
