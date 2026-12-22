@@ -1,0 +1,27 @@
+start 23:05:23
+
+> plat-workspace@0.0.0 bench /home/user/maps-scratch/wt-cells/plat
+> tsx --conditions=plat-source scripts/bench.mjs -- bentcut-ng --phase a --frame recorded --attempts 3 --cells fn-cells/cells-M0-b-05a.json --workers 1
+
+bentcut-ng: phase a; frame recorded, attempts 0 – 2; seed 1; 100 faces per kind; 1 worker(s)
+bentcut-ng: gate run: pass; ours 2488 — 500 faces: 0 not built (generated faces the kernel refuses are not S8 inputs), 0 refused by S8; 2488 cuts measured
+bentcut-ng: gate replay: pass; ours 0, reference 0 — 500 districts measured: 0 not replayed (S8's own run stood, its cuts unmeasured); 0 of 2488 planner cuts missed by the replay (the bound 0)
+bentcut-ng: beside cut.sigma/all: pass; ours 0.08402837477845018, reference 0.09 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/plain: pass; ours 0.08484206027645495, reference 0.084 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: gate cut.sigma/ring: fail; ours 0.07037658464550198, reference 0.094 — σ within ± 0.02 of the row (§13.5 bent-cut row; §16 M0 (b))
+bentcut-ng: beside cut.cornerMid/all: reported; ours 0.9701249321021184, reference 0.8828 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/plain: reported; ours 0.9801053247513165, reference 0.9412 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.cornerMid/ring: reported; ours 0.8409090909090909, reference 0.867 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/all: reported; ours 0.9991961414790996, reference 0.9737 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/plain: reported; ours 1, reference 0.9774 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.arrival85/ring: reported; ours 0.9866666666666667, reference 0.9696 — the row reported beside ours; the clause is absolute on ours (C-0073, C-0081)
+bentcut-ng: beside cut.fillet/all: fail; ours 0.7235198261814232, reference 0.5376 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/plain: fail; ours 0.722059684025746, reference 0.5842 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside cut.fillet/ring: fail; ours 0.7424242424242424, reference 0.4872 — fillet share within ± 0.05 of the row (§13.5 bent-cut row)
+bentcut-ng: beside corner: pass; ours 0.9701249321021184, reference 0.8 — absolute on ours over 1841 cuts (C-0073, C-0081); the row beside: 0.8828
+bentcut-ng: beside arrival: pass; ours 0.9991961414790996, reference 0.95 — absolute on ours over 2488 cuts (C-0073, C-0081); the row beside: 0.9737
+bentcut-ng: proposed granularity.json version 2 → 3, 4 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: proposed regimes.json version 2 → 3, 1 cells, provenance M-1 2026-10-04; the run fails (exit 1) — read the verdict before committing the table
+bentcut-ng: failing: cut.sigma/ring; report /home/user/maps-scratch/out/cells/bentcut-ng/report-a.json (224 s CONTENDED, never judged)
+ ELIFECYCLE  Command failed with exit code 1.
+exit 1 23:09:08
