@@ -5206,10 +5206,13 @@ parts, so a chain that doubles back near itself attracts onto itself as onto any
    turn by the placement rule — the second at least `minEdge` from the first under (ii), a step across the sliver — or
    by the rule's endpoint fallback, and a corner below `minFaceAngle` this leaves on a mandatory chain commits with
    `W_ACUTE_CORNER` (item 130 (a)). An optional chain that would move more than `attractCm` this way is rejected with
-   `E_BELOW_MIN_EDGE`. A route never re-enters a vertex already on the chain's path: where a landing or an attraction
+   `E_BELOW_MIN_EDGE`. A route never re-enters a vertex already on its run's path: where a landing or an attraction
    would lead the segment back through such a vertex, the path is cut back to that vertex and routed on from it, so
    every committed run is a simple path or ring (§3.10's role consistency; §3.11). The cut is a function of the arena
-   and the input and moves no existing vertex (item 130 (d)).
+   and the input and moves no existing vertex (item 130 (d)). The chain's earlier runs are existing geometry to a later
+   one: it may cross them, pass through their vertices and share their edges, and an edge two runs share carries the
+   chain's row once (item 130 (e)). Runs come from the input alone (step 1), never from the router. Whether the key
+   allows the branch that runs which meet leave behind is role consistency's to judge, at the commit.
 5. *Re-walk.* Only faces incident to touched edges are re-walked; face records, owners, parents and stage ranks are
    updated — a kept face is re-parented into the new face that contains it (§3.3); the commit record lists them.
 
