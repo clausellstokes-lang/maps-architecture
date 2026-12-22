@@ -2,7 +2,7 @@
 
 ## RUNNING NOW — 2026-12-22 16:35Z (J820) — READ THIS BLOCK FIRST; THE STOPPED BLOCK BELOW STAYS THE TABLE OF WHAT EACH OF ITS SIX ROUNDS OWES AT ITS LANDING, THE STANDING WORDS, THE DECLARED REDS AND THE PLAN
 
-**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The owner's words of the day: (J820): "Create and optionally use as many child sessions as you can manage." (J823) the okay for M-1's reference data. (J824) on the cutting method, "Go with whoever one you prefer overall more and that would make the best product": THE SEAT CHOSE PLAN FIRST (S8 plans a district on plain geometry and commits it once), on the condition that it holds every bar today's S8 holds; child EY measures it and drafts its rounds, and says first which of EW's, ET's and round 2B-B's work it keeps.
+**The seat:** session_01FE9mEvMuSm9X13Ukybgpbt (own branch `claude/youthful-rubin-nvkvm0`, mirrored on the design branch `claude/great-galileo-b4mzbq`). The owner's words of the day: (J820): "Create and optionally use as many child sessions as you can manage." (J823) the okay for M-1's reference data. (J824) on the cutting method, "Go with whoever one you prefer overall more and that would make the best product": THE SEAT CHOSE PLAN FIRST (S8 plans a district on plain geometry and commits it once), on the condition that it holds every bar today's S8 holds; child EY measures it and drafts its rounds, and says first which of EW's, ET's and round 2B-B's work it keeps. (J827) after the picture page: "One thing I may have observed is that the faster version provides less detail. Can that be retained? I could be wrong in that." — measured (partly right: the same number of blocks, 1 971 → 1 966 lanes over five places, 222 → 236 sharp bends) and made a BAR of the plan-first round: over a pooled set of towns no row of detail falls by more than 2 % against today's and sharp bends do not rise by more than chance, otherwise it does not land.
 
 **The round and spec children** (`live.json` beside the launch files is the live copy; EG, EH, EI, EJ, EK, EL have a launch file each, EM to EQ and EW read `launch-fresh.md`, ER to EV `launch-spec.md`):
 
@@ -15,7 +15,6 @@
 | EK | session_01FE9mEvshL8fdNrdomoty2C | `wip/child-c01s6b` | M0-c-01 S6, its closing check resumed (from child DZ) |
 | EM | session_01FE9mEtupmaEbhAZDfD1Nfz | `wip/child-c05s6` | M0-c-05 S6 (split from EI) |
 | EO | session_01FE9mEw6praSEvfdASsfQzN | `wip/child-e04s6` | M0-e-04 S6 (split from EI) |
-| EP | session_01FE9mExAgZbLopxaA3Un3UH | `wip/child-e06s5` | M0-e-06 S5 (split from EH) |
 | EQ | session_01FE9mEvV81upUt7diwJ2kV6 | `wip/child-c03s5` | M0-c-03 S5 (Q187 (b), the street that crosses itself) |
 | ER | session_01FE9mEwGUHh7P3B2vyjcz89 | `wip/child-a08s6` | SPEC of M0-a-08 S6 on wip/seed-router, then the round |
 | ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | SPEC of M0-b-02 S3 and M0-b-03 S9, then the rounds |

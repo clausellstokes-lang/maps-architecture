@@ -29,3 +29,24 @@ Today's trial drawing, counted on integrated 1 at the test size (`count.diff`, t
 Reproduce: `look.ts.txt` as `bench/src/fusion/zz-look.ts` in a worktree of each tree (P′'s sets the mode before `derive`), run
 `tsx --conditions=plat-source bench/src/fusion/zz-look.ts integrated <seed> test|city <out.json>`, then `prep.py`, `main.py`,
 `stats.py` and `second.py` on the outputs. The owner's private page is built from them by `build.py` and `play.py`.
+
+## Is there less detail? (the owner's second look, 2026-12-22: "One thing I may have observed is that the faster version provides less detail. Can that be retained?")
+
+`detail.py` and `curves.py` on the same dumps, today → P′:
+
+| | integrated 4, CITY | all five places |
+|---|---|---|
+| blocks | 1 423 → 1 423 | 2 132 → 2 132 |
+| lanes | 1 320 → 1 314 | 1 971 → 1 966 |
+| curved lanes (three or more turns of 1° to 15°) | 530 → 535 | 782 → 785 |
+| sharp bends in lanes (over 30°) | 134 → 141 | 222 → 236 |
+| block outline vertices | 26 335 → 25 234 | |
+| … turning less than 1° (invisible) | 5 859 → 4 867 | |
+| … 1° to 15° | 13 859 → 13 800 | |
+| … over 15° | 6 617 → 6 567 | |
+
+Partly right: single places look plainer (integrated 1: 181 → 178 blocks, a curve that became a sharp bend), others richer
+(integrated 3: 178 → 182 blocks, 165 → 170 lanes). The 4 % fewer outline vertices are nine in ten on straight edges: today's trial
+insertions leave split vertices there. Sharp bends rise in four of the five places, too few places to call it real. It is a
+condition of the plan-first round since (J827): no detail row falls by more than 2 % over a pooled set of towns, and sharp bends do
+not rise by more than chance.
