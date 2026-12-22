@@ -63,7 +63,18 @@ one in all five named towns (integrated 253: 139.0 → 56.5 cm).
 
 ## What moves outside the item
 
-@@OUT@@
+TOWNS (`measured/roots-both.txt`): of the site bench's 80 towns 51 move their root and 29 keep every root. The first stage that moves: S1 23 (water
+polygons), S3 15 (the wall trace), S5 6, S6 7 (relief-60 1, 4, 24, 25, 32, 34; relief-3000 8). No bug or warning gained or lost; the 22
+overlay refusals met there all commit (21 after one restart, one after two). With LINE 2 alone 49 move (`roots-vote-only.txt`).
+
+THE NAMED TOWNS' RUNGS: integrated 73, 243, 253, 310, 476, 999, relief-60 183 (both configurations), relief-3000 77 and edge 3009257304 go
+from the buffer rung to the overlay rung; only integrated 751 stays on the buffer rung.
+
+TESTS outside the owns, both changes on, 89 files + the two bands folders at seed 8611 × 1 000 (`measured/outside/`):
+- packages/layout/test/districts/q133.test.ts (M0-e-04): four cases — `:69`, `:73`, `:77` and the list at `:120`, which becomes `[751]`;
+- packages/kernel/test/arr/bands/vertexcontact.test.ts `:485`, `:523` (M0-a-09): both assert that the one overlay refuses;
+- nothing else but Q152's six. layout/test/enceinte/s5seeds.test.ts fails on the base as well at this strength ('No test found in suite …').
+  growth/s5ab/held.test.ts passed my 900 s limit under load (842 s alone on the base); re-run alone with the changes: @@HELD@@.
 
 ## §3.7's text — proposed, the session writes it
 
