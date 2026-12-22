@@ -259,6 +259,15 @@
    "round": "M1's BUILD SPEC, a draft (docs/build-prep/M1/; launch-FB.md; J834): the hand-downs, the refreshed inventory, the plan, the items, a validator, the check",
    "lanes": [],
    "silent_minutes": 240
+  },
+  {
+   "letter": "FC",
+   "session": "PENDING",
+   "branch": "wip/child-a11s9",
+   "created": "2026-12-22T19:05:00Z",
+   "round": "SPEC M0-a-11 S9: the medial line of a long narrow water face (Q221, Q197 (a), (d)); docs/validation/spec-a11-s9-2026-12-22/BRIEF.md",
+   "lanes": [],
+   "silent_minutes": 240
   }
  ],
  "runs": [
