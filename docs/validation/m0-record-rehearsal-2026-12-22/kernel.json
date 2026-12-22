@@ -1,0 +1,509 @@
+{
+ "file": "/home/user/maps-scratch/rehearsal/kernel.json",
+ "rows": [
+  {
+   "item": "M0-s-01",
+   "bar": "corepack pnpm install --frozen-lockfile, build, test, lint run green on the empty tree (CONFIRMED 2026-10-03 by the checker; re-confirmed after the fix round)",
+   "clauses": [
+    {
+     "clause": "install --frozen-lockfile, build, test and lint green on the empty tree",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01.md:13-17 (2026-10-03, the checker's run on the Mac): install, build, test and lint each exit 0; test 10 files, 49 tests; lint 92 files, 0 errors, 0 warnings."
+    },
+    {
+     "clause": "re-confirmed after the fix round",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01-r1.md:13-16, M0-s-01-r2.md:13-16 and M0-s-01-r3.md:15-18 (2026-10-03): the four commands exit 0 each time; last count 11 files, 83 tests, lint 100 files. The bar speaks of the empty tree. On the grown tree install, lint and build exit 0 on 2026-12-22 (M0-c-05-s7.md:117-123); the whole test suite last ran on 2026-11-09/10 at 1 000 runs per property: 8 103 tests, 8 084 passed, 19 failed, all declared (whole-suite-flow-7.md:8-12); one more whole run is in the end-of-phase batch."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-s-01",
+   "bar": "vendor:verify green; the two C-0011 patches present and recorded (CONFIRMED)",
+   "clauses": [
+    {
+     "clause": "vendor:verify green",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01-s4.md:95 (2026-10-19): 'vendor:verify ok', 49 files match vendor.lock.json; earlier M0-s-01.md:18 and M0-s-01-r3.md:19 (2026-10-03). Newest: my own run of the verify script on f00dcfe4 (2026-12-22 21:31Z), the same line, exit 0; no report file holds that run."
+    },
+    {
+     "clause": "the two C-0011 patches present and recorded",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/vendor/vendor.lock.json:27-28 (delaunator@5.1.0, patch sha256 8f3ce1a4) and :149-150 (simplex-noise@4.0.3, 52320d0f); /home/user/maps-architecture/plat/packages/kernel/vendor-audit.json names C-0011 for them (read 2026-12-22). A third patch came later with C-0152: flatbush@4.6.2 (:54-55 of the lock; /home/user/maps-architecture/plat/docs/build/checks/vendor-flatbush.md, 2026-10-04). The record should say three patches, two of them C-0011's."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-s-01",
+   "bar": "no bare `pnpm` in any script (C-0030) (CONFIRMED)",
+   "clauses": [
+    {
+     "clause": "no bare pnpm in any script (C-0030)",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01-s4.md:90-92 (2026-10-19): lint exit 0, 'no-bare-pnpm ok'; M0-c-05-s7.md:119-122 (2026-12-22): lint exit 0 with its 9 whole-tree checks. Since 6f628d35 (2026-12-22, C-0536) the rule also covers bench/; I called that one check on f00dcfe4 (2026-12-22 21:31Z): 0 problems."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-s-01",
+   "bar": "the three cached browsers launch under the pinned playwright-core 1.60.0 (C-0051) (CONFIRMED)",
+   "clauses": [
+    {
+     "clause": "the three cached browsers launch under the pinned playwright-core 1.60.0 (C-0051)",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01-r3.md:21 (2026-10-03, the reference Mac): browsers:check exit 0, chromium 148.0.7778.96, firefox 150.0.2, webkit 26.4 from the cache, all three launched; the same in M0-s-01.md:20, M0-s-01-r1.md:19 and M0-s-01-r2.md:19. The pin is still 1.60.0 (/home/user/maps-architecture/plat/package.json:39, /home/user/maps-architecture/plat/packages/testkit/package.json:29). It cannot be repeated in the cloud, whose cache holds chromium 1194, not the pinned 1223 (/home/user/maps-architecture/plat/docs/build/checks/M0-d-06-notes.md:104). If a newer line is wanted, one 'corepack pnpm browsers:check' in the Mac stage gives it."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-s-01",
+   "bar": "the fix round's six changes landed and the scaffold's own tests updated: the dependency table of §17.4 as amended by C-0062 holds (the licence checker's closure",
+   "clauses": [
+    {
+     "clause": "the fix round's six changes landed and the scaffold's own tests updated",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/CLEAN-ROOM.md:57 (L-0008, the fix round, 2026-10-03); /home/user/maps-architecture/plat/docs/build/checks/M0-s-01-r2.md:3 and :15 (PASS, 62 tests) and M0-s-01-r3.md:3 and :17 (PASS, 11 files, 83 tests), both 2026-10-03."
+    },
+    {
+     "clause": "§17.4's dependency table as amended by C-0062 holds; the licence checker's closure equals it",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01-s4.md:90-96 (2026-10-19): licences ok, 10 production packages, 3 dev exceptions. Newest: my call of the licence check on f00dcfe4 (2026-12-22): 0 problems, closure delaunator 5.1.0, flatbush 4.6.2, flatqueue 3.1.0, robust-predicates 3.0.3, simplex-noise 4.0.3. The table (/home/user/maps-architecture/docs/ARCHITECTURE.md:22488-22508) now names C-0062's additions itself. One dev exception is new since the move to Linux: lightningcss-linux-x64-gnu (J174)."
+    },
+    {
+     "clause": "no shipped package lists a dev-only library",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-01-r3.md:26-28 (2026-10-03): checked by script over all manifests; testkit's oracles and tools are devDependencies. My own script on db09b102 (2026-12-22) over the six packages, bench and the vendored members: dependencies hold only @plat/* and vendored members."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-s-02",
+   "bar": "every table cell carries unit, provenance and calibratable; the loader refuses the counter-examples",
+   "clauses": [
+    {
+     "clause": "every table cell carries unit, provenance and calibratable",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-02.md:86 (2026-10-04): 399 cells, missing fields 0. Newest: my own count on db09b102 (2026-12-22): 451 cells in the 14 tables of /home/user/maps-architecture/plat/packages/tables/data, none without the three fields; the layout package's two tables (26 and 31 cells) likewise. Count once more after the work-limit re-fit (Q118, end-of-phase batch), which rewrites cells."
+    },
+    {
+     "clause": "the loader refuses the counter-examples",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-s-02-s1.md:102-104 (2026-10-21): 1 602 of 1 602 unlawful tables refused, each as a typed TableError; :73-74: the item's 11 files, 271 of 271. The files have today the hashes of that landing. Earlier: M0-s-02-c1.md:159 (396 of 396), M0-s-02.md:86 (3 192 of 3 192)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-m-01",
+   "bar": "tsc -b strict passes; no DOM types; every M0 record present under its design name",
+   "clauses": [
+    {
+     "clause": "tsc -b strict passes",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-c-05-s7.md:123 (2026-12-22): build exit 0, 'tsc -b ok'; the item's own last round M0-m-01-s2.md:97 (2026-11-11). dom.test.ts asserts that strict is on (M0-m-01.md:155)."
+    },
+    {
+     "clause": "no DOM types",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-m-01-s2.md:99 (2026-11-11): the item's 5 test files, 44 of 44, dom.test.ts among them; M0-m-01-c1.md:183 (lib ES2022 only); the probe and its control in M0-m-01.md:156."
+    },
+    {
+     "clause": "every M0 record present under its design name",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-m-01-c1.md:183 (2026-10-12): records.test.ts green, exports unchanged; M0-m-01.md:413-415 (2026-10-03): the export census finds every name; M0-m-01-s2.md:99 (2026-11-11). Since then only a comment changed in the item's sources (packages/model/src/stage/lifecycle.ts, 6f628d35). I read the later design commits 06647c38 and da175cc6: they add no M0 record."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-a-01",
+   "bar": "B-FUZZ 10⁴ (PR) / 10⁶ (nightly) random inputs per primitive, 0 crashes / hangs / invalid outputs (§13.1)",
+   "clauses": [
+    {
+     "clause": "10^4 random inputs per primitive (PR): 0 crashes, hangs, invalid outputs",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-07-s1.md:106 (2026-10-20, 10^4): test/num whole beside test/faces, 25 files, 257 of 257; M0-a-01-s1.md:100 (2026-10-14, 10^4): 14 files, 119 of 119. /home/user/maps-architecture/plat/docs/build/summaries/M0-k-04.json (2026-10-19): snap, orient, area2 with 10 000 inputs each, 0/0/0. The item's sources are unchanged since 2026-10-14 (landed hashes compared)."
+    },
+    {
+     "clause": "10^6 random inputs per primitive (nightly): 0 crashes, hangs, invalid outputs",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-01.md:56 (2026-10-03, PLAT_FUZZ_RUNS=1000000 over orient.test.ts and bfuzz.test.ts, all eight properties of the item): 2 files, 16 of 16, longest test 36 s. orient alone again at 10^6 with 0 failures on 2026-10-06 (/home/user/maps-architecture/docs/PROGRESS.md:277, J218). The sources changed after it, on 2026-10-11 to 2026-10-14. The nightly job runs the runner's 24 primitives, of this item only snap, orient and area2 (/home/user/maps-architecture/plat/bench/src/tier-jobs/index.ts:285-293); no tier job starts the item's own test files at 10^6 (the size is cleared before every job, /home/user/maps-architecture/plat/bench/src/tiers/exec.ts:13)."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "10^6 on the final sources for the five properties outside the runner (the ratio comparison, unitVec with cdeg and the distances, incircle, frameOf, the ring orientation): NOBODY; looked in the queue and in docs/validation/m0-remaining-2026-12-22/. One run of packages/kernel/test/num/orient.test.ts and bfuzz.test.ts with PLAT_FUZZ_RUNS=1000000 closes it (16 tests in all, the longest took 36 s). snap, orient and area2: Q49, end-of-phase batch."
+  },
+  {
+   "item": "M0-a-02",
+   "bar": "the arena's hard invariants hold on the hand-built fixtures; typed-array tables only (no Map/Set reachable from a Plat — the frozen-copy property §13.1 names)",
+   "clauses": [
+    {
+     "clause": "the arena's hard invariants hold on the hand-built fixtures",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-06-s8.md:325 (2026-11-09, on today's arena sources, last changed by that round, 7a1fbaa6): every test file that imports the changed sources, arena/ among them, 541 files, 7 301 of 7 313 tests passed; the 12 red ones are named and none is in test/arena. The item's own: M0-a-02.md:87 (2026-10-04), fixtures.test.ts 2 of 2 with negative controls; M0-a-02-s3.md:38 and :143 (2026-10-14), 117 of 117. The fixtures do not depend on the fuzz size."
+    },
+    {
+     "clause": "typed-array tables only: no Map or Set reachable from a Plat",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-02.md:88 (2026-10-04): frozen.test.ts 3 of 3 (census of reachable objects, a planted Map as control, V8 serialisation); on today's sources in the run of M0-a-06-s8.md:325 (2026-11-09)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing is missing on today's tree. Coming rounds change arena/: M0-a-02 S4 (passed on 2026-11-13, lands with M0-a-06 S10, child EJ, running) and session/shape-rows-1 (child FE, running). The closing check of the later one is the run to quote."
+  },
+  {
+   "item": "M0-a-03",
+   "bar": "the freshness and levels row of §3.10 holds on every fuzz batch; rebuild work never grows with the number of commits (§13.2's cost-model claim, measured on the ",
+   "clauses": [
+    {
+     "clause": "the freshness and levels row of §3.10 holds on every fuzz batch",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-03-s1.md:147-149 (2026-10-14): 10 files, 69 of 69 at the full size, 200 arenas of 40 batches (arenas = runs / 50, C-0160); M0-a-03-c1.md:102-104 (2026-10-13): 6 892 batches on 200 arenas. index/ changed on 2026-11-09 and 2026-11-11. On today's index sources only 1 000 runs, that is 20 arenas: M0-a-06-s9.md:490 (2026-11-11), 547 files, no red in test/index."
+    },
+    {
+     "clause": "rebuild work never grows with the number of commits, measured on the fixtures",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-03-c1.md:105-106 (2026-10-13): 1, 8, 60 and 240 commits each end with 9 rebuilds and 409 items; an editing session of 1 000 commits has 1 rebuild (2.00 items a commit), of 4 000 commits 7 (3.50). Control: a rebuild per commit gives 502 rebuilds and 17 913 items at 240 commits (M0-a-03.md:72-75). rebuild.test.ts does not depend on the fuzz size; green on today's index sources in M0-a-06-s9.md:490 (2026-11-11)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "One full-size run of packages/kernel/test/index on the final sources. Carrier: the closing check of M0-a-03 S2 (child ET, running), which changes this folder. For today's tree the full-strength sweep swg (two seeds at 10^4 on 3606a8e8, whose kernel is today's) is running; no result is recorded yet."
+  },
+  {
+   "item": "M0-a-04",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs on 10⁴ (PR) and 10⁶ (nightly) random chains per primitive, plus §13.1's attraction and quantisation classes",
+   "clauses": [
+    {
+     "clause": "10^4 random chains per primitive (PR): 0 crashes, hangs, invalid outputs",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-04-s8.md:94 (2026-12-22, 10^4, seed 209324791): packages/kernel/test/insert/step1-2, 18 files, 284 of 284; the same at two earlier rounds in M0-a-04-s7.md:113 and M0-a-04-s6.md:99."
+    },
+    {
+     "clause": "10^6 (nightly): attractVertex",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-04.md:53 (2026-10-04, 10^6, seed 7): 954 097 written cases, 4 fallbacks, 307.9 s. The hardening rounds of 2026-10-08 to 2026-10-14 (placement.ts, splitThrough.ts) and the write door of 2026-11-09 changed the sources after it."
+    },
+    {
+     "clause": "10^6 (nightly): decimate, splitThrough and the near-frame batches",
+     "status": "not shown",
+     "evidence": "No run above 10^4 found: looked in the item's checks, /home/user/maps-architecture/plat/docs/build/summaries/, /home/user/maps-architecture/docs/validation/ and the ledger. They are not among the runner's 24 primitives (/home/user/maps-architecture/plat/packages/testkit/src/invariants/primitives.ts), and no tier job starts the item's bfuzz.test.ts at 10^6, though its head says 10^6 nightly."
+    },
+    {
+     "clause": "§13.1's attraction and quantisation classes",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-04-s8.md:95 (2026-12-22): 100 000 crossings at 25.0 cm: 0 short, 0 off the hot pixel, 0 fallbacks, largest displacement 0.8456 cm; the folder's classes.test.ts is in the run of :94. The runner's constructive set: M0-k-04-s1.md:73-74 (2026-10-19), 134 cases judged over 20 323 draws, 133 green, 1 known finding, 0 failing."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "10^6 on the final sources for attractVertex, decimate, splitThrough and the near-frame batches: NOBODY. One run of packages/kernel/test/insert/step1-2/bfuzz.test.ts with PLAT_FUZZ_RUNS=1000000 would show it; otherwise a choices row that reads the nightly half on the runner's insertChain, which uses these steps (Q49)."
+  },
+  {
+   "item": "M0-a-05",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs per primitive, random and constructive (§13.1)",
+   "clauses": [
+    {
+     "clause": "10^4 random inputs (PR): 0 crashes, hangs, invalid outputs",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:220-221 (2026-11-13; today's insertion, landed 2026-12-22 as 3f2a2050): test/insert/step3-5 at 10^4, 14 files, 402 of 402, the same in the kernel-tiny project; :235-241: 32 seeds in both projects at 10^4, 64 runs, all exit 0, 196 and 1 counted refusals."
+    },
+    {
+     "clause": "constructive inputs",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:235-241: the constructive family is part of the same 64 runs (41 of the 196 counted refusals). The runner's constructive set last ran on older insertion code: M0-k-04-s1.md:73-74 (2026-10-19), 133 of 134 green, 1 known finding; green again on 2026-11-01 (M0-f-02b.md:315)."
+    },
+    {
+     "clause": "the bar's own test green at every seed",
+     "status": "waits for a running round",
+     "evidence": "/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:240 (Q226): bfuzz.test.ts is red at PLAT_FUZZ_SEED=1816164111 with 1 000 runs, the one new red of the sixteen seeds of the sweeps swa and swb (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-96, 2026-12-22). The session's reading: the router is inside its bound, the test's judge measures from the wrong point. M0-a-05 S18 (child EV, running) carries it."
+    },
+    {
+     "clause": "10^6 (nightly, §13.1)",
+     "status": "shown at less strength than the bar asks",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/choices.md:188 (C-0177, 2026-10-04): one property ran at 10^6, on the first version of the code: 1 000 000 mandatory chains, 717 615 committed, 0 precision refusals. The runner's insertChain at 10^6 was stopped at its time cap on 2026-10-30 (/home/user/maps-architecture/plat/docs/build/checks/M0-f-02b.md:185). No whole 10^6 run exists."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "The judge's line: M0-a-05 S18 (child EV, running). S21, S22 and S24 change the insertion after it, so the closing check of the last one at 10^4 is the run to quote. 10^6: Q49, end-of-phase batch. The inputs the router still refuses (Q216) are typed and counted; §13.1 does not count them as failures of this bar."
+  },
+  {
+   "item": "M0-a-06",
+   "bar": "op-order determinism of the declared form (the op-permutation test, this item's own harness over its fixtures; §13.1) and the batch cost O(touched): every commi",
+   "clauses": [
+    {
+     "clause": "op-order determinism of the declared form",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-06.md:111 (2026-10-04): 6 crowded fixtures under 6 permutations, one arena and one record each; a control shows that order matters without the rule, and the mutant that keeps issue order fails 11 tests. On today's transaction code: M0-a-06-s9.md:489 (2026-11-10, 10^4, both kernel projects), 38 files, 659 passed, 1 skipped. With today's insertion: M0-a-05-s16.md:222 (2026-12-22), no red in test/tx."
+    },
+    {
+     "clause": "batch cost O(touched): each commit record's work and four counts within a constant x touched faces on the fuzz runs",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/packages/kernel/test/tx/cost.test.ts:220-248 asserts work and each count at most 160 a touched face for every commit of 24 fuzz runs, :272-300 at most 200 and 10 on the wide families. Green on today's code: /home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222 (2026-12-22), 6 of 6. Worst undo-log entries a touched face: 124.0 of 160 over 249 commits, 183.0 of 190 on the wide families (M0-a-06-s9.md:489, 2026-11-10)."
+    },
+    {
+     "clause": "callback-form issue order and slot renumbering (M0-d-08's bar over this item's fixtures)",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-d-08-s3.md:84 (2026-12-22): packages/testkit/test/determinism, 6 files, 57 of 57; its issue.test.ts runs every batch fixture of this item under three renumbering seeds. With today's insertion the folder had no red in M0-a-05-s16.md:222 (2026-12-22). The bar gives this clause to M0-d-08's row."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing is missing on today's tree. M0-a-06 S10 (child EJ, running), then S11 and S13 change tx/; the closing check of the last one is the run to quote."
+  },
+  {
+   "item": "M0-a-07",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs on 10⁶ random concave and holed faces (nightly) per partitioner",
+   "clauses": [
+    {
+     "clause": "10^4 random concave and holed faces per partitioner (PR size)",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-06-s9.md:491 and :394-398 (2026-11-10, on today's faces/ sources; size unset, so 10^4, inferred): both kernel projects, 105 files with test/faces, 1 845 passed, 6 failed, all in the bands folder. Per operation: M0-a-07-c1.md:67 (2026-10-14), 10 000 faces built; commits: absorb 10 000, pin 10 000, claim 9 691, merge 8 966, hole 5 403, split 4 280, radial 1 424, band 646. The insertion these operations call changed on 2026-12-22; since then only 1 000 runs, no red: M0-a-05-s16.md:222 and the sweeps swa and swb (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-97)."
+    },
+    {
+     "clause": "10^6 (nightly): splitFace with mergeFaces",
+     "status": "not shown",
+     "evidence": "The runner draws the two as one primitive (/home/user/maps-architecture/plat/packages/testkit/src/invariants/primitives.ts:442); no 10^6 run of it is recorded. Its nightly job is Q49 (/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:63, open)."
+    },
+    {
+     "clause": "10^6 (nightly): connectHole, absorbSliver, radialSplit, ringBand, claimSubFace, pinVertices",
+     "status": "not shown",
+     "evidence": "Not among the runner's 24 primitives. /home/user/maps-architecture/plat/packages/kernel/test/faces/bfuzz.test.ts:1-3 draws them and says 10^6 nightly, but no tier job starts it at that size. Looked in the item's checks, /home/user/maps-architecture/plat/docs/build/summaries/, /home/user/maps-architecture/docs/validation/ and the queue: no run above 10^4."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "10^6 for the six partitioners of the last clause: NOBODY. One run of packages/kernel/test/faces/bfuzz.test.ts with PLAT_FUZZ_RUNS=1000000 would show all eight operations. splitFace with mergeFaces: Q49. 10^4 on today's sources: the full-strength sweep swg (two seeds on 3606a8e8, whose kernel is today's; running, no result recorded); on the final sources the end-of-phase sweep."
+  },
+  {
+   "item": "M0-a-08",
+   "bar": "§3.7 (i): differential correctness on 10⁶ fuzzed and constructive inputs per operation (nightly; 10⁴ PR) — 0 crashes, 0 invalid outputs, the split oracle agreem",
+   "clauses": [
+    {
+     "clause": "10^4 per operation (PR): 0 crashes, 0 invalid outputs, the split oracle agreement",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-08-s5.md:69-71 (2026-11-01, 10^4, the families' own seeds): 12 files, 217 of 217, 4 041 s. The item's sources are unchanged since; the insertion under them changed on 2026-12-22, and with it only 1 000 runs at one seed exist: M0-a-05-s16.md:228 (5 files, 96 of 96, 83 counted refusals). The split at 1 000 an operation, unattracted and attracted: union 570/430, intersection 593/407, difference 599/401, xor 598/402, buffer 271/729, offsetFace 234/765, insetRing 930/4 (M0-a-08.md:238, 2026-10-05)."
+    },
+    {
+     "clause": "the same tests at other seeds",
+     "status": "fails today",
+     "evidence": "/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:225 (Q211): buffer.test.ts is red at PLAT_FUZZ_SEED=1368891952 with 1 000 runs, a chain the router refuses. :226 (Q212): agreement-buffer.test.ts is red at 1186406395, 21 refusals against its cap of 17. Both still so on the router round's tree (J820, 2026-12-22)."
+    },
+    {
+     "clause": "constructive inputs",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-08-s5.md:69-71 (2026-11-01): the agreement families hold the constructive cases. The runner's constructive set: M0-k-04-s1.md:73-74 (2026-10-19), 133 of 134 green, 1 known finding; green again on 2026-11-01 (M0-f-02b.md:315)."
+    },
+    {
+     "clause": "10^6 per operation (nightly) with the oracle agreement",
+     "status": "not shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-08.md:192 (2026-10-05): not run, about 50 h on that machine, left to M0-k-04's nightly job. That job draws the four booleans as ONE primitive (/home/user/maps-architecture/plat/packages/testkit/src/invariants/primitives.ts:1054), so 10^6 inputs give about 2.5 x 10^5 an operation (inferred), and it has no oracle for offsetFace and insetRing. No 10^6 run is recorded for any of the seven."
+    },
+    {
+     "clause": "no wrong output on thin faces",
+     "status": "fails today",
+     "evidence": "/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:236 (Q222, J845) and :97 (Q83): a very thin face of an overlay can get the wrong in or out label without a refusal: 1 685 faces over 80 bench towns and 2 801 over the agreement families on today's code. The agreement tests do not see it."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "(1) 10^6 for each single operation with the oracle agreement: NOBODY as the bar words it; Q49's job gives less. It needs the runs, or a choices row that says what the nightly half means. (2) The two red seeds: M0-a-08 S6 (child ER, not landed; J848 (3)) with M0-a-05 S18. (3) The wrong labels: M0-a-08 S7, the switch to the exact engine, part of the one change of J848. The 10^4 clause on today's tree: the full-strength sweep swg, running. After S7 another engine serves these operations, so every number of this row must be made again."
+  },
+  {
+   "item": "M0-a-09",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs on the band operations (§13.1); the oracle agreement for tileRings and corridorUnion — the oracle agreement run from ",
+   "clauses": [
+    {
+     "clause": "B-FUZZ on the band operations at 10^4, the item's own test",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:230 (2026-12-22, today's sources): bands/bfuzz.test.ts at six seeds, each exit 0, 3 of 3: 10^4 networks (kerb on every face, corridorUnion, bandUnion), 2 000 widened networks, 10^4 tileRings lists."
+    },
+    {
+     "clause": "B-FUZZ at 10^4 in the tier's runner",
+     "status": "fails today",
+     "evidence": "kerb goes over the time limit of 10 000 ms at its draw 275, a ring of 12 points with half-width 38 cm. Known since 2026-10-28 as another item's: /home/user/maps-architecture/plat/docs/build/checks/M0-f-02b.md:202 and :315. My replay of that draw on db09b102 (2026-12-22 21:20Z, no report file): over the limit again; without the limit it ends without a fault after 14 800 ms (15 957 ms of processor time). The limit is wall time, so a faster machine may pass (inferred). So 'corepack pnpm bench -- fuzz-bar' exits 1 today (inferred, I did not run it whole); on 2026-10-19 all 24 primitives were 0/0/0 (M0-k-04-s1.md:72-76)."
+    },
+    {
+     "clause": "the oracle agreement for corridorUnion",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/docs/PROGRESS.md:852 (J795, 2026-11-13, 10^4): the bands and agreement folders, 28 files, 264 of 270, the six red are Q152's. /home/user/maps-architecture/plat/docs/build/checks/M0-a-09-s17.md:160 (2026-10-27): 24 files, 202 of 202. The counts: M0-a-09.md:80 (2026-10-06), 9 652 drawn, 2 195 unattracted and 7 457 attracted, all passed. The insertion changed on 2026-12-22; since then only 1 000 runs (M0-a-05-s16.md:222)."
+    },
+    {
+     "clause": "the oracle agreement for tileRings",
+     "status": "waits for a running round",
+     "evidence": "Red at one seed: /home/user/maps-architecture/docs/M0-FIX-QUEUE.md:220 (Q206): PLAT_FUZZ_SEED=279049297 at 10^4, one case of 10 000 is refused 'overlap' where the judge allows none (/home/user/maps-architecture/docs/validation/j801-seed279-2026-11-13/README.md). At the family's own seed it holds: /home/user/maps-architecture/plat/docs/build/checks/M0-a-09.md:79 (2026-10-06), 28 413 drawn, 21 703 and 6 710 passed. M0-a-09 S22, line 9 (child EW, running) judges the case."
+    },
+    {
+     "clause": "the pinned cases of the item's test folder",
+     "status": "fails today",
+     "evidence": "/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:166 (Q152): six tests of packages/kernel/test/arr/bands are red on main: /home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:229 (221 of 227 passed), M0-a-09-s21.md:99-103 (2026-11-12, 241 of 247)."
+    },
+    {
+     "clause": "10^6 (nightly, §13.1)",
+     "status": "not shown",
+     "evidence": "No run above 10^4 found for any band operation. kerb, corridorUnion and tileRings are in the nightly job (/home/user/maps-architecture/plat/packages/testkit/src/invariants/primitives.ts:597, :617 and :1119; Q49, /home/user/maps-architecture/docs/M0-FIX-QUEUE.md:63); bandUnion is in no runner, and no tier job starts the item's bfuzz.test.ts at 10^6, though its head says so (/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/bfuzz.test.ts:1-3)."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "(1) The kerb draw over the time limit: NOBODY. It stands in no queue row, known issue or map entry, and it keeps fuzz-bar, and so Q49's nightly, at exit 1; at 10^6 more such draws must be expected (inferred). M0-a-09 S23 replaces this kerb read, but nobody has measured that the new one clears the draw. (2) 10^6 for bandUnion: NOBODY; for the other three Q49. (3) Q206: M0-a-09 S22 (child EW, running). (4) Q152's six tests: M0-a-09 S23, part of the one change of J848. After S23 every number of this row must be made again."
+  },
+  {
+   "item": "M0-a-10",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs per service on 10⁶ random inputs (nightly) and §13.1's constructive classes (regular n-gons, snapped rotated squares,",
+   "clauses": [
+    {
+     "clause": "10^4 random inputs per service (PR size)",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-10-s2.md:117-118 (2026-10-14, 10^4): packages/kernel/test/geom, 11 files, 88 of 88; the item's sources are unchanged since, and the folder was green at 1 000 runs after the arena under it changed (M0-a-06-s8.md:325, 2026-11-09). /home/user/maps-architecture/plat/docs/build/summaries/M0-k-04.json (2026-10-19): hull, obb, lir, regularFit, sideRuns, hexLattice with 10 000 inputs each, 0/0/0."
+    },
+    {
+     "clause": "§13.1's constructive classes: regular n-gons, snapped rotated squares, star rings",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-10-s2.md:147-149 (2026-10-14): 300 of each class through hull, obb, lir, regularFit and sideRuns, 4 500 calls, 0 refusals, 0 throws; hexLattice on 900 regions, 0 throws; faceNeighbours 630 of 630."
+    },
+    {
+     "clause": "10^6 (nightly): hull",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-k-04.md:118 (2026-10-06): 1 000 000 inputs, 0 crashes, 0 hangs, 0 invalid, 23 924 typed E_DEGENERATE, 283.8 s. The item's sources changed on 2026-10-13 and 2026-10-14."
+    },
+    {
+     "clause": "10^6 (nightly): obb, lir, regularFit, sideRuns with sampleBoundary, hexLattice",
+     "status": "not shown",
+     "evidence": "No 10^6 run recorded. They are among the 24 primitives of the nightly job (/home/user/maps-architecture/plat/bench/src/tier-jobs/index.ts:285-293); Q49 (/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:63) is open."
+    },
+    {
+     "clause": "10^6 (nightly): the curves, the heap and the searches, faceNeighbours",
+     "status": "not shown",
+     "evidence": "Not among the runner's 24 primitives. /home/user/maps-architecture/plat/packages/kernel/test/geom/bfuzz.test.ts:228, :274 and :315 draw them; no tier job starts the file at 10^6. Looked in the item's checks, /home/user/maps-architecture/plat/docs/build/summaries/, /home/user/maps-architecture/docs/validation/ and the queue: no run above 10^4."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "10^6 for the curves, the heap and the searches, and faceNeighbours: NOBODY. One run of packages/kernel/test/geom/bfuzz.test.ts with PLAT_FUZZ_RUNS=1000000 would show every service. The runner's services, hull again among them: Q49, end-of-phase batch."
+  },
+  {
+   "item": "M0-a-11",
+   "bar": "§3.8's fixture bar: 0 crashes, 0 validator failures on the fixtures (§16 M0 (a))",
+   "clauses": [
+    {
+     "clause": "0 crashes and 0 validator failures on §3.8's fixtures",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-11-s8.md:71 (2026-11-13, landed 2026-12-22, today's engine): 14 files, 184 of 184; 1 000 holed polygons at seed 1: 0 crashes, 0 validator failures. M0-a-11-s7.md:171-172 (2026-11-12): 17 files, 181 of 181, and 3 x 1 000 holed polygons at seeds 1, 2 and 3, again 0 and 0. The other families by number: M0-a-11.md:69-80 (2026-10-04): 18 002 squares and rectangles, 744 regular polygons, 750 strips, 1 053 L, T and U shapes, 848 notched shapes, 3 000 snapped squares, each 0 crashes and 0 validator failures; they stand in the same test file, fixtures.test.ts."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing is missing on today's tree. M0-a-11 S9 (child FC, in draft: Q221, Q197 (a) and (d)) changes the engine; its closing check, with the holed polygons at seeds 1, 2 and 3 (PLAT_SKELETON_SEED), is the run to quote."
+  },
+  {
+   "item": "M0-a-12",
+   "bar": "the corpus bar on the stand-in corpus (C-0015): downgrades ≤ 0.5 %, work-limit hits ≤ 0.1 % — on the synthetic footprints here; re-run on the spikes' district a",
+   "clauses": [
+    {
+     "clause": "downgrades at most 0.5 %, work-limit hits at most 0.1 % on the synthetic footprints",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-11-s8.md:43 (2026-11-13, today's engine): 2 000 faces, 0 downgrades on the roof, spine and regions uses. /home/user/maps-architecture/plat/bench/test/skeleton/runner.test.ts:174-192 asserts both limits on the same 2 000 faces; green in /home/user/maps-architecture/plat/docs/build/checks/M0-a-11-s7.md:171 (2026-11-12)."
+    },
+    {
+     "clause": "the bar's command and its report file",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/summaries/M0-a-12.json still holds the run of 2026-10-04 ('corepack pnpm bench -- skeleton'): 1 998 validated, 2 downgrades (0.10 %), 0 work-limit hits on each use, pass (/home/user/maps-architecture/plat/docs/build/checks/M0-a-12.md:77-78, M0-a-12-c1.md:150). The engine changed in October and November; the same corpus has 0 downgrades today, so the file's numbers are old."
+    },
+    {
+     "clause": "re-run on the spikes' district and water faces (M0-c-06's and M0-e-06's bars carry it); B-CITY-lite at M1",
+     "status": "fails today",
+     "evidence": "Fusion passes: /home/user/maps-architecture/plat/docs/build/summaries/M0-c-06.json, 82 of 31 781 (0.26 %) and 99 of 48 092 (0.21 %). The site fails: /home/user/maps-architecture/plat/docs/build/summaries/M0-e-06.json (2026-11-12), verdict fail in all four groups, relief-60: 441 of 15 446 district faces on the roof use, 29 of 200 water faces. That file is known to be old (Q180 (d)); newest count: 48 of 400 CITY derivations lose the water face's medial line (Q221, /home/user/maps-architecture/docs/M0-FIX-QUEUE.md:235). J833 proposes to read the district and water faces on the uses a stage asks for."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "The report file: one 'corepack pnpm bench -- skeleton' after M0-a-11 S9; no row and no batch names this command: NOBODY. The bar on the synthetic footprints itself is met. The site's faces, which are M0-e-06's bar: M0-a-11 S9 (child FC, in draft) and the final site summaries (Q180, end-of-phase batch)."
+  },
+  {
+   "item": "M0-a-13",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs on random fields over random arrangements (§13.1); every committed step passes the hard invariants; ≤ 8 halvings then",
+   "clauses": [
+    {
+     "clause": "random fields over random arrangements at 10^4: 0 crashes, hangs, invalid outputs; every committed step passes the hard invariants",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-13-s3.md:143 and :126-128 (2026-11-12, 10^4): 5 files, 82 of 82; 10 000 cases, 0 refused, 0 no-ops, 7 393 committed, 256 of them after a halving. /home/user/maps-architecture/plat/packages/kernel/test/warp/bfuzz.test.ts:169 checks the hard invariants on every case. The insertion that builds the arrangements changed on 2026-12-22; since then only 1 000 runs, no red in test/warp (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222)."
+    },
+    {
+     "clause": "at most 8 halvings, then a reported no-op",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-13.md:29 (2026-10-05): the strengths tried run from 1 to 2^-8, eight halvings, then a reported no-op; the mutants with one halving fewer and one more are killed. fixtures.test.ts:73-90 and bfuzz.test.ts:127 assert it; green in M0-a-13-s3.md:143 (2026-11-12) and M0-a-05-s16.md:222 (2026-12-22)."
+    },
+    {
+     "clause": "10^6 (nightly, §13.1)",
+     "status": "not shown",
+     "evidence": "No run above 10^4 found (the item's checks, /home/user/maps-architecture/plat/docs/build/summaries/, /home/user/maps-architecture/docs/validation/, the ledger). warp is among the 24 primitives of the nightly job (/home/user/maps-architecture/plat/packages/testkit/src/invariants/primitives.ts:498); Q49 (/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:63) is open."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "10^4 on today's tree: the full-strength sweep swg (two seeds on 3606a8e8, running). On the final sources: the closing check of session/s5-speed-1 (child FG, running, J848 (4)) or of M0-a-13 S4, which follows with M0-a-06 S13. 10^6: Q49, end-of-phase batch."
+  },
+  {
+   "item": "M0-a-14",
+   "bar": "every §3.10 row implemented at its scope with its positive and negative fixtures; batch validation O(touched) on the fuzz runs",
+   "clauses": [
+    {
+     "clause": "every §3.10 row implemented at its scope with its positive and negative fixtures",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-14.md:20 (2026-10-05, the closing check: PASS, the five missing negatives added) and :154-159: 21 entries for the design's 20 rows (the corner row is two), a test pins the list; rows of later milestones hold with 0 subjects and name their milestone. M0-a-14-s4.md:31-33 (2026-10-14, 10^4): 4 files, 135 of 135. The item's sources are unchanged since; green with today's insertion in M0-a-05-s16.md:222 (2026-12-22)."
+    },
+    {
+     "clause": "batch validation O(touched) on the fuzz runs",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/packages/kernel/test/invariants/fuzz.test.ts:48-64 asserts at most 12 faces read per touched face on every batch of 12 fuzz runs; it does not depend on the run count. Green in /home/user/maps-architecture/plat/docs/build/checks/M0-a-14-s4.md:31-33 (2026-10-14) and, with today's insertion, in M0-a-05-s16.md:222 (2026-12-22)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing is missing on today's tree. Q184 (a) in session/shape-rows-1 (child FE, running) and Q231's new clause in M0-a-06 S13 change invariants/, and §3.10 gains a sentence at S13's landing (J848 (5)), so the design's rows must be counted again then. The later closing check is the run to quote."
+  },
+  {
+   "item": "M0-a-15",
+   "bar": "save → load → save byte-identical on the arena block over the constructive set and the fuzz arenas (§13.1; §16 M0 (a)) — run from plat/packages/testkit/test/ker",
+   "clauses": [
+    {
+     "clause": "save, load, save byte-identical on the arena block over the constructive set",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222 (2026-12-22, today's insertion): no red in packages/testkit/test/kernel/io. constructive.test.ts:20 draws at most 4 seeds a case whatever the run count, so 1 000 runs are its full size. The item's own round: M0-a-15-s2.md:71 (2026-11-10), 10 files, 134 of 134."
+    },
+    {
+     "clause": "the same over the fuzz arenas at 10^4",
+     "status": "shown on older code",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-15-s2.md:71 (2026-11-10, 10^4): 134 of 134. /home/user/maps-architecture/plat/docs/build/summaries/M0-k-04.json (2026-10-19): encodeArena with 10 000 inputs, 0/0/0. The transaction code changed on 2026-11-11 and the insertion on 2026-12-22; since then only 1 000 runs, no red: /home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222 and the sweeps swa and swb, 16 seeds (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-97)."
+    },
+    {
+     "clause": "10^6 (nightly, §13.1)",
+     "status": "not shown",
+     "evidence": "No run above 10^4 found. encodeArena is among the 24 primitives of the nightly job (/home/user/maps-architecture/plat/packages/testkit/src/invariants/primitives.ts:677); Q49 (/home/user/maps-architecture/docs/M0-FIX-QUEUE.md:63) is open."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "10^4 on the final sources: the closing check of session/shape-rows-1 (child FE, running: Q182 (a)) or the end-of-phase sweep; for today's tree the full-strength sweep swg (3606a8e8) is running. 10^6: Q49, end-of-phase batch. Beside the bar: a lawful four-step removal can leave an arena that does not load again (Q230, carried by M0-a-06 S13); neither input set reaches it."
+  },
+  {
+   "item": "M0-a-16",
+   "bar": "the façade exposes §3.4's complete list by name; the stub table equals M0.md §4b's kernel entries",
+   "clauses": [
+    {
+     "clause": "the façade exposes §3.4's complete list by name",
+     "status": "shown",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/checks/M0-a-16-s4.md:96 (2026-11-10): 5 files, 106 of 106; :98 (2026-11-11): 377 files, 4 910 of 4 910 at 1 000 runs. /home/user/maps-architecture/plat/packages/kernel/test/facade/reflection.test.ts:28-36 holds the façade to 44 names (17 writers, 24 services, 3 transient); I found all 44 in §3.4 of today's design (2026-12-22)."
+    },
+    {
+     "clause": "the stub table equals M0.md §4b's kernel entries",
+     "status": "fails today",
+     "evidence": "/home/user/maps-architecture/plat/docs/build/M0.md:865: commit 3606a8e8 (2026-12-22 20:14Z) added a row to §4b, 'the skeleton's downgrades as the default paths'. /home/user/maps-architecture/plat/packages/kernel/test/facade/stubs.test.ts:254-262 demands every §4b row in one of its two lists; the table now has 41 rows, the lists hold 9 and 31, and the new row is in neither (compared by script on f00dcfe4; I did not run the test, so the red is inferred). The nine kernel entries themselves still equal the table. Last green: /home/user/maps-architecture/plat/docs/build/checks/M0-a-16-s4.md:96 (2026-11-10)."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "One line in OTHER_ROWS of packages/kernel/test/facade/stubs.test.ts for the new §4b row: NOBODY. No queue row, declared red or batch names it. Gate G6 stands on a tree with the new row (b9601328) and should show it red. Nearest carriers: session/shape-rows-1 (child FE, running, it holds M0-a-16) or the session's third batch."
+  }
+ ]
+}

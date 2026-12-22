@@ -1,0 +1,444 @@
+{
+ "rows": [
+  {
+   "item": "M0-e-01",
+   "bar": "the 3 000 m relief fixture stores without a clamp; the range check never wraps (§13.1; §16 M0 (e))",
+   "clauses": [
+    {
+     "clause": "the 3 000 m relief fixture stores without a clamp",
+     "status": "shown",
+     "evidence": "plat/packages/site/test/terrain/relief-bar.test.ts:31 (CITY) and :68 (TOWN, METROPOLIS), green in NEAR of plat/docs/build/checks/M0-e-01-s2.md:115 (9 files, 87/87) and RELATED@1000 :116 (280 files, 3 523/3 523); verdict PASS :14, 2026-11-10; terrain sources unchanged since 2992248a. On whole towns summaries/M0-e-06.json, bar noClamp: 0 clamped cells on 399 relief-3000 derivations (relief 3 026.5 to 3 177.7 m), 2026-11-12, tree 3a5d75b0. Newest: 0 clamped cells on 200 relief-3000 derivations among the 400 CITY derivations of seeds 201 to 300 (2 reliefs x 2 configurations) on tree 00a132cf, 2026-12-22, folded by me from the result files; they lie on origin/wip/run-site-201 and -251 and in docs/validation/runs-seed-router-2026-12-22/README.md, so the record cannot cite them as they stand (C-0067)."
+    },
+    {
+     "clause": "the range check never wraps",
+     "status": "shown",
+     "evidence": "plat/packages/site/test/terrain/range.test.ts:39 (40 000 m, 2^31 cm and infinity clamp and are counted) and relief-bar.test.ts:42 (40 000 m clamps with its cell count); green in the same NEAR and RELATED (M0-e-01-s2.md:115, :116, 2026-11-10)."
+    },
+    {
+     "clause": "not in the bar's words, but in the item's test file: no other source writes the stored heights (one door)",
+     "status": "waits for a running round",
+     "evidence": "range.test.ts:97 is a declared red of the head (Q210, docs/M0-FIX-QUEUE.md:224; J845; read, not run by me); the cause is corridorOwner, an index map in packages/site/src/hydro/strategy.ts. Repaired on origin/wip/child-e02s5b @ 74cb2e12, whose closing check is a draft with RELATED@1000 pending."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing in the bar's own words is missing. The item's own test file range.test.ts is red today on its scan of the one door (Q210, docs/M0-FIX-QUEUE.md; an index map in hydro/strategy.ts, no wrong output). Carrier: running round M0-e-02 S5, LINE 4 (child EI). One run of the item's tests after that landing is the evidence."
+  },
+  {
+   "item": "M0-e-02",
+   "bar": "D8 defined on 100 % of land cells over frame and margin on 60 m and 3 000 m relief; the river's bed monotone to its outfall; carve ≤ carveMaxCm (§13.1; §16 M0 (",
+   "clauses": [
+    {
+     "clause": "D8 defined on 100 % of land cells over frame and margin on 60 m and 3 000 m relief",
+     "status": "shown",
+     "evidence": "plat/packages/site/test/hydro/relief-bar.test.ts:143 to :200; plat/docs/build/checks/M0-e-02-s4.md:3 PASS, :52 NEAR 5 files 77/77, 2026-11-12, sources unchanged since ab6af015. summaries/M0-e-06.json, bar d8: land cells = defined cells on 799 derivations (20 446 550; 12 479 864; 20 373 707; 12 498 657), 2026-11-12. Newest: 32 948 427 of 32 948 427 land cells on 400 CITY derivations of seeds 201 to 300 (2 reliefs x 2 configurations) on tree 00a132cf, 2026-12-22, folded by me from the result files; they lie on origin/wip/run-site-201 and -251 and in docs/validation/runs-seed-router-2026-12-22/README.md, so the record cannot cite them as they stand (C-0067)."
+    },
+    {
+     "clause": "the river's bed monotone to its outfall",
+     "status": "shown",
+     "evidence": "checks/M0-e-02-s3.md:67, census of 3 328 runs: runs with a rising bed 201 before, 0 after; summaries/M0-e-06.json, bar bedMonotone: 679 of 679 fitting rivers monotone, and the 120 delivered degraded are monotone too (55 and 63 of them on relief-3000: Q123 class B, carried to M1 by J786). Newest: every river of the 400 fresh derivations monotone, 2026-12-22."
+    },
+    {
+     "clause": "carve <= carveMaxCm",
+     "status": "shown",
+     "evidence": "checks/M0-e-02-s3.md:68: runs with a cell cut past 400 cm 10 before, 0 after (deepest 446, then 400 cm); summaries/M0-e-06.json, bar carve: deepest cut 400, cap 400 in all four groups; the same on the 400 fresh derivations. RELATED@1000 of the round: 290 files, 288 passed, two declared reds (M0-e-02-s4.md:55 to :58)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing new to build. Running round M0-e-02 S5 (child EI) changes hydro/strategy.ts; its closing check (RELATED@1000 is the one pending row) gives the evidence on the final sources, and the final 200-seed site summary (Q180 (d), end-of-phase batch) the numbers on whole towns."
+  },
+  {
+   "item": "M0-e-03",
+   "bar": "S1's L0 batch commits on 100 river seeds with every hard invariant; every deck_end resolves; sites spaced ≥ 40 m (§4.2 S1 (5), (8), (9); §16 M0 (e))",
+   "clauses": [
+    {
+     "clause": "S1's L0 batch commits on 100 river seeds with every hard invariant",
+     "status": "shown",
+     "evidence": "plat/packages/site/test/water/exit-bar.test.ts:106 (100 seeds, CITY rung, 100 ha frame) and :136 (three full CITY frames); plat/docs/build/checks/M0-e-03-s5.md:64 PASS (one vetoable judgment, K8), :107 NEAR 11 files 91/91, :108 RELATED@1000 286 files, 3 561 of 3 562, the one red the declared canary (J772 (7)); 2026-11-12/13; sources unchanged since af32063e. The kernel below it changed with the router (3f2a2050, 2026-12-22): S1 is ok on 400 of 400 CITY derivations on the router's tree. I infer, and could not read from a list, that the 495-file run of checks/M0-a-05-s16.md:222 held this test too."
+    },
+    {
+     "clause": "every deck_end resolves",
+     "status": "shown",
+     "evidence": "the same test, same runs: every deck_end reference resolves to one pinned vertex."
+    },
+    {
+     "clause": "sites spaced >= 40 m",
+     "status": "shown",
+     "evidence": "the same test, same runs: every pair of deck positions at least 4 000 cm apart."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing is missing today. The stage changes once more in a queued round (M0-e-03 S6, in the merged contracts round after M0-a-06 S10 and M0-c-04 S7), so the bar's test is run again at that round's closing check."
+  },
+  {
+   "item": "M0-e-04",
+   "bar": "containment 100 %; the count law within ± 1; gate wards' median area below the town's on ≥ 90 % of seeds (§16 M0 (e); §4.5)",
+   "clauses": [
+    {
+     "clause": "containment 100 %",
+     "status": "shown",
+     "evidence": "plat/packages/layout/test/districts/bars.test.ts:11 (100 synthetic seeds), green in plat/docs/build/checks/M0-e-04-s5.md:64 (15 files, 141/141) and :65 (RELATED@1000, 259 files, 3 316/3 316), PASS :39, 2026-11-10. Whole towns: summaries/M0-e-06.json, bar containment: 898 222 of 898 222 samples on 788 derivations, unowned 0. Newest: 450 148 of 450 148 samples on 396 derivations, 2026-12-22 (tree 00a132cf)."
+    },
+    {
+     "clause": "the count law within +-1 (J833: the count is the sum of the wards)",
+     "status": "fails today",
+     "evidence": "0 of 788 derivations in summaries/M0-e-06.json (median N_d 18; median districts 51, 51, 97, 97; off by 16 to 126), 2026-11-12; 0 of 396 on 2026-12-22 (medians 49, 49, 94, 94). Green only on the item's synthetic town: seeds 1 to 100 in bars.test.ts, 99 of 100 on seeds 101 to 200 (checks/M0-e-04-notes.md, note 7)."
+    },
+    {
+     "clause": "gate wards' median area below the town's on >= 90 % of seeds",
+     "status": "fails today",
+     "evidence": "summaries/M0-e-06.json, bar gateWards: share 0, 0, 0.103, 0.102 against 0.9; 2026-12-22: 0 of 99, 0 of 97, 16 of 100, 16 of 100. On the synthetic town 96 of 100 (checks/M0-e-04.md:357) and 97 of 100 on seeds 101 to 200."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "Two of the three clauses fail on every whole town today. Carrier: Q217 (docs/M0-FIX-QUEUE.md:231), running round M0-e-04 S7 (child EX); KI-11 closes with it. Its prototype has been read on 31 towns only (count within +-1 on 31, wards below on 30), so the bar is shown only by the final 200-seed site summary (Q180 (d), end-of-phase batch). Section 4.5's new sentence is in the same batch."
+  },
+  {
+   "item": "M0-e-05",
+   "bar": "FieldBands cuts give the shares' land within one cell; soft terms at weight 0 byte-identical (C-0049; §16 M0 (e))",
+   "clauses": [
+    {
+     "clause": "FieldBands cuts give the shares' land within one cell",
+     "status": "shown",
+     "evidence": "plat/packages/layout/test/fields/pass1.test.ts:16, cuts.test.ts:30, city.test.ts:9; plat/docs/build/checks/M0-e-05-s1.md:3 PASS, :69 NEAR 8 files 59/59, :72 RELATED@1000 210 files 2 630/2 630, 2026-10-20; sources unchanged since ad7a1a80 (2026-10-30, where the history begins). summaries/M0-e-06.json, bar fieldBands: 788 derivations, largest error 0.997 of a cell. Newest: 396 of 396, largest 0.997, 2026-12-22 (tree 00a132cf)."
+    },
+    {
+     "clause": "soft terms at weight 0 byte-identical (C-0049)",
+     "status": "shown",
+     "evidence": "pass1.test.ts:63 and :80, the same runs; summaries/M0-e-06.json, bar weightZero: 788 of 788 identical; 396 of 396 on 2026-12-22."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing is missing today. M0-e-04 S7 (child EX, running) moves the districts whose land the cuts are taken over; the final 200-seed site summary (Q180 (d), end-of-phase batch) reads both clauses again."
+  },
+  {
+   "item": "M0-e-06",
+   "bar": "D8 100 % on both relief fixtures; the river's bed monotone; carve ≤ carveMaxCm; the 3 000 m fixture stores without a clamp; containment 100 %; the count law wit",
+   "clauses": [
+    {
+     "clause": "D8 100 % on both relief fixtures; the river's bed monotone; carve <= carveMaxCm; the 3 000 m fixture stores without a clamp",
+     "status": "shown on older code",
+     "evidence": "summaries/M0-e-06.json (2026-11-12, tree 3a5d75b0, seeds 1 to 200 x 2 reliefs x 2 configurations, 800 runs, 12 refused): verdicts d8, bedMonotone, carve, noClamp pass; figures in the rows of M0-e-01 and M0-e-02. Stage sources changed since (ab6af015, af32063e, 3f2a2050). They hold again on 400 CITY derivations of seeds 201 to 300 (2 reliefs x 2 configurations) on tree 00a132cf, 2026-12-22, folded by me from the result files; they lie on origin/wip/run-site-201 and -251 and in docs/validation/runs-seed-router-2026-12-22/README.md, so the record cannot cite them as they stand (C-0067). checks/M0-e-06-s5.md:3 PASS, 2026-12-22."
+    },
+    {
+     "clause": "containment 100 %",
+     "status": "shown on older code",
+     "evidence": "the same summary: 898 222 of 898 222 samples; 450 148 of 450 148 on the fresh derivations."
+    },
+    {
+     "clause": "the count law within +-1",
+     "status": "fails today",
+     "evidence": "the same summary, `pass: false`: 0 of 788; 0 of 396 on 2026-12-22."
+    },
+    {
+     "clause": "gate wards' median below the town's on >= 90 %",
+     "status": "fails today",
+     "evidence": "the same summary: 0, 0, 0.103, 0.102; 0 of 99, 0 of 97, 16 of 100, 16 of 100 on 2026-12-22."
+    },
+    {
+     "clause": "FieldBands cuts within one cell; weight-0 byte-identical",
+     "status": "shown on older code",
+     "evidence": "the same summary: largest error 0.997 of a cell, 788 of 788 identical; 396 of 396 on 2026-12-22."
+    },
+    {
+     "clause": "the skeleton corpus bar re-run on the exported district and water faces (limit 0.5 % downgrades)",
+     "status": "fails today",
+     "evidence": "summaries/M0-e-06.json: district faces downgraded as roofs 441 of 15 446, 447 of 15 284, 1 288 of 21 710, 1 294 of 21 842. 2026-12-22, share as roof / as spine: 2.94/0.17, 2.97/0.18, 5.73/1.90, 5.71/1.91 %; water faces 23/21, 19/19, 3/2, 6/6 of 100. J833 (ledger line 891): no district is asked for the roof's corner bound. Read as spines, relief-60 districts pass, relief-3000 districts and all water faces still fail."
+    },
+    {
+     "clause": "not in the bar's words, but a listed test of the item and a condition of the harness's `pass`: a built bridge has its span, unused sites stay clear (bar `spans`)",
+     "status": "fails today",
+     "evidence": "pass in summaries/M0-e-06.json (136 built, 136 with a span), but failing on two of the 400 fresh derivations, read by me from the result files: relief-60 coarse seed 290 (44 sites, 1 built, 42 clear where 43 are due) and seed 297 (2 built, 1 with its span, 2 way pieces over water off a span). The rule: plat/bench/src/site/report.ts, bar `spans`."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "Three clauses fail on every tree so far, and the committed summary is stale on purpose (its canary is red, J772 (7)). Carriers: count law and wards: Q217, M0-e-04 S7 (child EX, running). Corpus: water faces Q221, M0-a-11 S9 (child FC, a draft); district faces Q180 (c), M0-e-06's round at the end of the phase, not yet written. Final run and re-write of the summary: Q180 (d), (e), Q188, end-of-phase batch. Refused towns: relief-60 seed 277 (S5) goes to M0-c-02 S7, the coarse seeds 239 and 242 (S3) to M0-c-02 S8. CARRIED BY NOBODY: the two towns whose bridge receipt fails (relief-60 coarse seeds 290 and 297); searched in docs/M0-FIX-QUEUE.md (Q8 is a closed precedent), docs/KNOWN-ISSUES.md, docs/validation/m0-remaining-2026-12-22/ and the run's README. The harness's own `pass` needs that receipt, and the final run's seeds 1 to 200 do not hold these two towns."
+  },
+  {
+   "item": "M0-k-01",
+   "bar": "the generators cover every random input class of §13.1 (a coverage table in the test output)",
+   "clauses": [
+    {
+     "clause": "the generators cover every random input class of section 13.1, a coverage table in the test output",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-k-01.md:107 to :130 quotes the table: nine classes as polygon and as chain, 200 drawn each, 17 rows pass (shares 0.740 to 1.000), holed chain n/a with its reason; PASS :10, :101 141 tests, 2026-10-04. Test: plat/packages/testkit/test/fuzz/coverage.test.ts:30, :37, :64; sources unchanged since ad7a1a80, and section 13.1's text is the same (my diff ad7a1a80 to HEAD, empty). Newest: coverage.test.ts green at 16 seeds x 1 000 runs, 2026-12-22, tree 00a132cf."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-k-02",
+   "bar": "the whole constructive set enumerated with milestone tags and each case's expected outcome as data; the numeric-core cases green here; every other M0 case run b",
+   "clauses": [
+    {
+     "clause": "the whole constructive set enumerated with milestone tags and each case's expected outcome as data",
+     "status": "shown",
+     "evidence": "185 cases, 134 at M0: plat/packages/testkit/test/constructive/cases.test.ts:41, coverage.test.ts:27 to :80, deferred.test.ts:114; plat/docs/build/checks/M0-k-02-s2.md:20 PASS, :51 NEAR 8 files 584/584, :53 to :55 RELATED@1000 118 files 1 950/1 950, 2026-10-20. One case was re-cut on 2026-11-11 (55042d29, the skeleton's 1 degree bound) and judged by M0-a-11 S6's check (527 of 527)."
+    },
+    {
+     "clause": "the numeric-core cases green here",
+     "status": "shown",
+     "evidence": "plat/packages/testkit/test/constructive/numeric.test.ts, green in every sweep; newest 16 seeds x 1 000 runs, 2026-12-22, tree 00a132cf."
+    },
+    {
+     "clause": "every other M0 case run by M0-k-04, green there",
+     "status": "shown on older code",
+     "evidence": "checks/M0-k-02-s2.md:57 to :59: 1 299 of 1 299 draws green, known list empty, 2026-10-20. The kernel these cases run changed since (the skeleton 55042d29, 2026-11-11; the router 3f2a2050, 2026-12-22)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing new to build. The third clause is shown by the final whole run of `bench -- fuzz-bar` that M0-k-04 owes (see that row: its re-write is carried by nobody); a light form (4 draws a case) is in chunk 004 of the running gate k07."
+  },
+  {
+   "item": "M0-k-03",
+   "bar": "the oracles run in Node and agree with each other; the comparison harness reports both shares and the draw count",
+   "clauses": [
+    {
+     "clause": "the oracles run in Node and agree with each other",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-k-03-s2.md:59 to :64: booleans 10 000 of 10 000 cases agree, worst difference 0.1065 cm per cm of perimeter; buffers 10 000 of 10 000, worst 0.3860; :75 NEAR 12 files 122/122; :77 RELATED@1000 127 files 1 982/1 982; PASS :3, 2026-10-21; sources unchanged since. The size is fixed in the test, so the 16 sweeps of 2026-12-22 ran it whole."
+    },
+    {
+     "clause": "the comparison harness reports both shares and the draw count",
+     "status": "shown",
+     "evidence": "plat/packages/testkit/test/oracles/report.test.ts:51 to :156 (the guard of 10^5 unattracted draws is reported, met at exactly that count); in the same runs."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-k-04",
+   "bar": "B-FUZZ 0 crashes / hangs / invalid outputs on 10⁶ random inputs per primitive (nightly; 10⁴ PR) and on M0's constructive set — every M0 case of M0-k-02's set gr",
+   "clauses": [
+    {
+     "clause": "0 crashes, hangs and invalid outputs at the PR size, 10^4 inputs per primitive",
+     "status": "fails today",
+     "evidence": "Newest, my probe of one input on HEAD db09b102, 2026-12-22 21:11Z: runFuzz('kerb', 1, {first: 275}) at the bar's 10 000 ms limit gives 1 hang (10 055 ms wall, 8 099 ms CPU); with a 60 s limit it ends ok after 16.6 s of CPU, 19.7 s wall. The machine was loaded (7 to 8 on 4 cores) and the limit is wall clock, so a faster idle machine may pass. Neighbours 274 and 276 take 163 and 26 ms. Earlier: summaries/M0-f-02b.json, the whole PR tier of 2026-10-28: job B-FUZZ fail, 25 units run, failed unit kerb; plat/docs/build/checks/M0-f-02b.md:184 and :202. Older and green: summaries/M0-k-04.json, 24 primitives x 10 000, 0/0/0, reproduced in checks/M0-k-04-s1.md:72 to :75 (October)."
+    },
+    {
+     "clause": "the same on 10^6 inputs per primitive (nightly)",
+     "status": "shown at less strength than the bar asks",
+     "evidence": "In the bar's harness only hull (plat/docs/build/checks/M0-k-04.md:118: 1 000 000 inputs, 0/0/0, 283.8 s) and orient (J218), both October 2026; in the kernel's own files also the num properties (checks/M0-a-01.md:553) and attractVertex (checks/M0-a-04.md:53). insertChain stopped at the cap (checks/M0-f-02b.md:185). No whole nightly is on record: the nightly and milestone sections of summaries/M0-f-02b.json are null."
+    },
+    {
+     "clause": "M0's constructive set: every M0 case green (C-0110)",
+     "status": "shown on older code",
+     "evidence": "1 299 of 1 299 draws, checks/M0-k-02-s2.md:57 to :59, 2026-10-20; the kernel changed since (55042d29, 3f2a2050). The file summaries/M0-k-04.json still reads 133 green and 1 known finding, which M0-k-02 S2 removed."
+    },
+    {
+     "clause": "every M0 kernel ladder rung and downgrade exercised",
+     "status": "shown",
+     "evidence": "16 rows, covered true: checks/M0-k-04-s1.md:74; again in checks/M0-x-05-s3.md:5 (2026-11-10) and in summaries/M0-x-05.json as committed on 2026-12-22 (6f628d35: kernelRows 16, kernelCovered true)."
+    },
+    {
+     "clause": "the S11 workload built and its call list tested (C-0107)",
+     "status": "shown",
+     "evidence": "50 plots, call lists as listed: checks/M0-k-04-s1.md:75; plat/bench/test/fuzz-bar/s11.test.ts green on da175cc6, 2026-12-22 (gate k07, chunk 001, 12 files, 94/94)."
+    },
+    {
+     "clause": "bugs empty",
+     "status": "shown on older code",
+     "evidence": "0 bugs in 24 x 10 000 inputs: checks/M0-k-04-s1.md:75, October 2026; no whole run since."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "(1) At 10^4 the bar would exit 1 today on this machine class: input 275 of the kerb family runs past the bar's limit of 10 s per input. Carrier NOBODY: seen on 2026-10-28 and 2026-10-30, called foreign both times, no row in docs/M0-FIX-QUEUE.md, docs/KNOWN-ISSUES.md or docs/validation/m0-remaining-2026-12-22/. The running round M0-a-09 S22 builds the exact kerb beside the served one and leaves `kerb()` as it is (its entry says so); S23 would serve it, and since J846 (3) (b) S23 waits for the owner's yes. That S23 would cure the input is my inference; no text names it. (2) 10^6 per primitive: Q49 (docs/M0-FIX-QUEUE.md:63), the nightly receipt run whole, about 7 h by its projection; the end-of-phase list names Q49 only beside the edge suite, so the run should be named there. (3) summaries/M0-k-04.json is of 2026-10-18 and must be written again by one whole run without --primitive (the nightly passes --no-summary): carrier NOBODY; C-0402 and J450 left it to M0-k-04's next touch, and no round of M0-k-04 is planned."
+  },
+  {
+   "item": "M0-k-05",
+   "bar": "T-RIG-1 (a missing file stops the CLI) and T-RIG-2; every M0 metric unit-tested with metricVersion; the CLI reads baselines.json only (§13.5; §17.1 (4)); the ⟨M",
+   "clauses": [
+    {
+     "clause": "T-RIG-1 (a missing file stops the CLI) and T-RIG-2",
+     "status": "shown",
+     "evidence": "T-RIG-1: plat/packages/testkit/test/parity/parity.test.ts:42 to :110 and plat/bench/test/parity/parity.test.ts:114; T-RIG-2: the same two files, :204 and :96; plat/docs/build/checks/M0-k-05-s1.md:3 PASS, :65 NEAR 6 files 104/104, :16 RELATED@1000 91 files 1 601/1 601, 2026-10-20; the code is unchanged since. The bench entries are green again on da175cc6, 2026-12-22 (gate k07, chunks 000 and 001)."
+    },
+    {
+     "clause": "every M0 metric unit-tested with metricVersion",
+     "status": "shown",
+     "evidence": "plat/packages/testkit/test/parity/metrics.test.ts:54 to :108: 20 ids, metricVersion 1.0.0; in the same runs."
+    },
+    {
+     "clause": "the CLI reads baselines.json only",
+     "status": "shown",
+     "evidence": "plat/bench/test/parity/parity.test.ts:76 (only the two files are read) and :174 (the one default place); in the same runs."
+    },
+    {
+     "clause": "the M-1 cells marked in METRICS and judged by section 13.5's rule: a metric without a row fails, a descriptive row is reported (C-0116)",
+     "status": "shown",
+     "evidence": "parity.test.ts:228 to :262 and metrics.test.ts:54 to :108; in the same runs."
+    },
+    {
+     "clause": "the two entries run through corepack pnpm parity and baselines:check (C-0113)",
+     "status": "shown",
+     "evidence": "plat/package.json:24 and :25; plat/bench/test/parity/parity.test.ts:75 and plat/bench/test/baselines-check/check.test.ts:61 to :146. The real commands were run by the checkers (checks/M0-k-05.md:50 to :61, M0-k-05-s1.md:50, :52), and baselines:check on the three real files exits 0, record pass (J828 (4), 2026-12-22)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-k-06",
+   "bar": "the scanner's tests pass on the synthetic deny-list (every hit kind found and named; an allow entry silences exactly its hit; a missing file and a version misma",
+   "clauses": [
+    {
+     "clause": "the scanner's tests pass on the synthetic deny-list: every hit kind found and named; an allow entry silences exactly its hit; a missing file and a version mismatch stop the scan naming them",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-k-06-s2.md:3 PASS, :72 NEAR 2 files 78/78, :74 RELATED@1000 124 files 2 065 of 2 066 (the one red the declared canary), 38 of 41 mutants killed, 2026-12-22. After M0-k-07 borrowed json.ts and lexer.ts: 12 files 301/301 (checks/M0-k-07.md:20) and 11 files 231/231 on da175cc6 (gate k07). RELATED over the two borrowed files is running in gate k07: chunks 000 and 001 pass, the rest was open at 21:23Z."
+    },
+    {
+     "clause": "the PR manifest's deny-list job reads after-M-1 until the file exists and is reviewed by M0-k-07",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-k-07.md, section on the job's states (one changed digit of the reviewed sha256 gives 'review pending' and the job does not run, :62); plat/bench/src/tiers/status.ts:79 to :86; bench/test/tiers green on da175cc6, 2026-12-22."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-k-07",
+   "bar": "the scanner runs over plat/ with M-1's deny-list in the PR tier: 0 unreviewed hits (§17.1 (5), §13.8); every allow entry carries a written reason",
+   "clauses": [
+    {
+     "clause": "the scanner runs over plat/ with M-1's deny-list in the PR tier: 0 unreviewed hits (the item's only bar; its `when` is after-M-1, and it ran before the record as C-0121 allows)",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-k-07.md:3, :21 PASS, 2026-12-22: 120 hits (token 8, phrase 51, colour 0, file 0, list 61), 120 allowed, 0 unreviewed, exit 0. Two seats read all 120, the checker before the author's reasons, and both judged every one our own words; summaries/M0-k-07.json: own 120, copied 0, undecided 0. What is compared is our files against 1 274 849 fingerprints of the reference, so the scan finds what that list holds. Repeated on da175cc6 the same day (gate k07: the same counts). The list's sha256 7b3d7993... I recomputed: equal to the reviewed one."
+    },
+    {
+     "clause": "every allow entry carries a written reason",
+     "status": "shown",
+     "evidence": "plat/packages/testkit/baselines/denylist-allow.json: 77 of 77 entries have one (my count; the shortest 86 characters), 0 unused. Q238 holds small leftovers, among them four reasons that cite the design loosely; none is a wrong judgment (J844)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-x-01",
+   "bar": "every bar of §16 M0 (a)–(f) carried with executed evidence or its AFTER-M-1 pending row; no undeclared shortcut, deviation or missing test across every item's c",
+   "clauses": [
+    {
+     "clause": "every bar of section 16 M0 (a) to (f) carried with executed evidence or its AFTER-M-1 pending row",
+     "status": "waits for the record",
+     "evidence": "plat/docs/build/M0-record.md and .json do not exist. M0-work.json holds 103 bars: 72 here, 22 timing-phase, 9 after-M-1. Eight items are not landed (M0-t-01, M0-t-02, M0-x-01, M0-x-03, M0-b-05a, M0-b-05b, M0-c-07a, M0-c-07b)."
+    },
+    {
+     "clause": "no undeclared shortcut, deviation or missing test across every item's check verdict (72 items)",
+     "status": "waits for the record",
+     "evidence": "Read by script and by hand today: the newest check of each of the 64 landed items is a PASS (for example M0-a-05-s16.md:11, M0-a-16-s4.md 'Verdict'). The other 8 have none yet."
+    },
+    {
+     "clause": "the item's test: M0-record.json validates against section 13.3's MilestoneRecord (a schema test in testkit)",
+     "status": "not shown",
+     "evidence": "No such test: the only .ts file in plat/ that names MilestoneRecord is packages/kernel/test/facade/stubs.test.ts:73. The field list stands in docs/ARCHITECTURE.md:20656 to :20662."
+    },
+    {
+     "clause": "the item's test: every exitCriteria id maps to a bar of M0-work.json",
+     "status": "not shown",
+     "evidence": "No bar in M0-work.json has an id field (my script over 103 bars); no rule for ids in M0.md or choices.md (grep exitCriteria)."
+    },
+    {
+     "clause": "the item's test: every evidence string names a file under plat/docs/build/ (C-0067)",
+     "status": "not shown",
+     "evidence": "No test yet. Of my 17 items these cannot be cited as they stand: the 72 000 edge runs, the 400 site derivations (docs/validation/ and wip/run-* branches), the gates and ledger rows."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "The record itself waits for the Mac (M0-t-01, M0-t-02) and for the last landings. Three things can be settled today and are carried by NOBODY (queue, KNOWN-ISSUES and m0-remaining searched): (1) the schema test 'in testkit' does not exist, and the item owns only docs/build/M0-record.md and .json, so its builder may not add a file there without a choices row (M0.md, the owns rule of section 3); (2) the bars of M0-work.json have no ids and no text says how an exitCriteria id is formed, so 'every id maps to a bar' cannot be tested; (3) the item asks for the evidence 'AFTER-M-1' on pending rows and, in its third test, that every evidence string names a file under plat/docs/build/: one of the two needs a ruling. The test itself is buildable today: the shape is written (docs/ARCHITECTURE.md:20656 to :20662). The item's parity entry is out of date since 4d924a3b (baselines.json is in the tree)."
+  },
+  {
+   "item": "M0-x-02",
+   "bar": "the registry, order and runner work over fixture stages with their declared op forms; the report schema test; no restart path (§4.1, §5.4)",
+   "clauses": [
+    {
+     "clause": "the registry, order and runner work over fixture stages with their declared op forms",
+     "status": "shown",
+     "evidence": "plat/packages/layout/test/pipeline/core/order.test.ts:23, :108, registry.test.ts:55, runner.test.ts:78, :142 to :169; plat/docs/build/checks/M0-x-02-s4.md:29 PASS, :122 NEAR 5 files 92/92, :125 RELATED@1000 259 files 3 316/3 316, 17 of 18 mutants killed, 2026-11-10. Since then one comment changed (3606a8e8, 2026-12-22)."
+    },
+    {
+     "clause": "the report schema test",
+     "status": "shown",
+     "evidence": "runner.test.ts:682 to :714; the same runs."
+    },
+    {
+     "clause": "no restart path (sections 4.1, 5.4)",
+     "status": "shown",
+     "evidence": "runner.test.ts:803 to :829; the same runs."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-x-04",
+   "bar": "the registered M0 stages run in §4.1's order through the façade with their declared op forms (§4.1; M0.md §5 item 25)",
+   "clauses": [
+    {
+     "clause": "the registered M0 stages run in section 4.1's order through the facade",
+     "status": "shown on older code",
+     "evidence": "plat/packages/layout/test/pipeline/base/run.test.ts:121 and :126, order.test.ts:43, table.test.ts:78, :86; plat/docs/build/checks/M0-x-04-s3.md:3 PASS, :72 NEAR 5 files 49/49, :73 RELATED@1000 259 files 3 316/3 316, 2026-11-10/11; census :56, 18 runs, all in the order S1, S3, S4, S5, S6, S8. Two of them end in a refused S5 (river 0, seeds 1 and 6: KI-10, closing with M0-c-02 S7). The item's own sources are unchanged; stages it runs changed on 2026-12-22 (3f2a2050)."
+    },
+    {
+     "clause": "with their declared op forms",
+     "status": "shown on older code",
+     "evidence": "table.test.ts:123, :128 and run.test.ts:126; the same runs."
+    },
+    {
+     "clause": "the item's test: two runs at one seed give identical model digests",
+     "status": "shown on older code",
+     "evidence": "run.test.ts:173, :178, :195; the same runs."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing new to build. The final run is plat/packages/layout/test/pipeline/base: at the closing check of M0-x-04 S4 (child ES, running, one line, no shift) and again at the landing of M0-e-04 S7 (child EX), which restates two cases of run.test.ts (J833)."
+  },
+  {
+   "item": "M0-x-05",
+   "bar": "every rung of every §5.2 ladder M0 builds exercised by a fixture on the real stages, each leaving its report code; every other ladder and later rung listed with",
+   "clauses": [
+    {
+     "clause": "every rung of every ladder M0 builds exercised by a fixture on the real stages, each leaving its report code",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-x-05-s3.md:3 PASS, :5 and :6: covered true, summary byte-identical (a5ddf0e1...), NEAR 11 files 84/84, RELATED@1000 126 files 2 037/2 037, 2026-11-10. summaries/M0-x-05.json, written again on 2026-12-22 (6f628d35): 28 of 28 built stage rungs reached, 16 kernel rows, covered true. The run behind it (19:44Z, on 391054c8 with the batch's edits) is before the router (3f2a2050), whose kernel these fixtures run."
+    },
+    {
+     "clause": "every other ladder and later rung listed with its milestone",
+     "status": "shown",
+     "evidence": "summaries/M0-x-05.json as committed at 21:22Z on 2026-12-22 (6f628d35, C-0535; Q177 (b)): 46 ladders, 79 stage rows, 28 built, 51 deferred with their milestones, 0 table problems, covered true. The six classes section 5.2 had gained (F-TERRACE, F-LAST, F-WORLD, F-GW, F-PLACE, F-SITE dagger V14) are now rows of plat/packages/testkit/src/ladders/table.ts (:29 to :63, :128 to :160). The file was written by a run of 19:44Z on a tree before the router."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Nothing new to build. First clause: one more writing run of `bench -- ladder-coverage` after M0-e-04 S7, whose landing needs a new seed for the fixture that forces `cut/slide` (J833). Carrier: the managing session, as a seam at that landing (docs/validation/spec-e04-districts-2026-12-22/spec-M0-e-04-S7.json, seam (ii): the round reports the seed, 'its coverage summary waits for that'). The last write of summaries/M0-x-05.json does not stand in the end-of-phase list of docs/validation/m0-remaining-2026-12-22/README.md; it should be added there."
+  },
+  {
+   "item": "M0-x-06",
+   "bar": "B-EDGE's M0 rows — EP-01 on every M0 stage, EP-04, EP-05, EP-06, EP-16's stop-test end, EP-20's and EP-23's M0 parts, the frame cells for cliff (its M0 part, C-",
+   "clauses": [
+    {
+     "clause": "B-EDGE's M0 rows (EP-01 on every M0 stage, EP-04, EP-05, EP-06, the M0 parts of EP-16, EP-20, EP-23, the frame cells) each give the home's stated outcome",
+     "status": "shown",
+     "evidence": "summaries/M0-x-06.json (C-0480, 2026-11-10): 72 fixtures x 10 seeds, 0 off the stated outcome, 0 crashes, 0 hangs, 0 lawful refusals; plat/docs/build/checks/M0-x-06-s2.md:3 PASS, :91 NEAR 18 files 171/171. Newest: the 72 000 runs of the third clause."
+    },
+    {
+     "clause": "section 13.1's per-class degenerate inputs (five kinds x eight classes) each give the home's stated outcome",
+     "status": "shown",
+     "evidence": "among the same 72 fixtures (plat/packages/testkit/test/edge/classes.test.ts:17); the same runs."
+    },
+    {
+     "clause": "hard, 0 per 1 000 (nightly; the PR size per PR run)",
+     "status": "shown",
+     "evidence": "72 fixtures x 1 000 seeds = 72 000 runs on tree 00a132cf, 2026-12-22 (docs/validation/runs-seed-router-2026-12-22/README.md:131). I summed the 720 result files: absorbed 25 267, laddered 21 736, left out 1 997, refused safe 14 000, defined 9 000; off 0, crash 0, hang 0, lawful refusals 0, failures 0. The edge sources are unchanged since. The committed summary holds 10 seeds a fixture, not 1 000."
+    },
+    {
+     "clause": "every other row, cell, rung and preset listed with its milestone",
+     "status": "shown",
+     "evidence": "plat/packages/testkit/test/edge/coverage.test.ts:18, :26, :40, :120: 153 rows, 96 built, 57 deferred, 0 problems; the 27 EP ids of the design today are the same (my comparison)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "The full strength has been run, but the record can cite only plat/docs/build/, and the summary there is at 10 seeds. Owed: the 1 000-seed write of summaries/M0-x-06.json, Q177 (a) with Q49, end-of-phase batch, with the pin s2c-1 made before it. The fear of note s2c-2 (lawful refusals at 1 000 seeds) was not met."
+  }
+ ],
+ "file": "/home/user/maps-scratch/rehearsal/site-tests.json"
+}
