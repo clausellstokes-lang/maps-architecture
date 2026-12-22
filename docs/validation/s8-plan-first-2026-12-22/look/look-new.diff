@@ -1,0 +1,23 @@
+--- proto/run.ts (child EY)
++++ proto/run.ts with --look <file>: the finished map as JSON
+@@ -1,5 +1,8 @@
+ // node run.mjs --run fusion|integrated --seed N --s8 base|x --out file [--test-size]
+ import { writeFileSync } from 'node:fs';
++import { faceRings as frLook, pointLocate as plLook } from '@plat/kernel';
++import { GROUND as gLook } from '../fusion/runs.js';
++import { metricDocOf as mdLook, s8s9 as ssLook } from '../fusion/measure.js';
+ import { err, ok, type Overlay, type FaceId } from '@plat/kernel';
+ import { exactRegionOfFace } from '../../../packages/kernel/src/arr/kerbExact.js';
+ import { runS8, type S8Input } from '@plat/layout';
+@@ -40,6 +43,11 @@
+ const d = derive(get('--run') as RunKind, Number(get('--seed')), size);
+ const hex = (h: Iterable<number> | undefined): string => (h === undefined ? '' : [...h].map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('')); const roots: Record<string, string> = {}; for (const [k2, v2] of d.model.stageRoots) roots[String(k2)] = hex(v2 as Iterable<number>); console.log('ROOTS', JSON.stringify(roots));
+ if (A.includes('--check')) { const pl = d.model.kernel.plat({ layer: 'ground', part: 0 } as never); const a = checkIndexState(pl); const b = checkCI(pl).filter((q) => !(q as { holds: boolean }).holds); console.log('CHECK index problems', a.length, a.slice(0, 3), 'whole-arena failures', b.length, JSON.stringify(b).slice(0, 600)); }
++if (A.includes('--look')) {
++  const doc = mdLook(d); const rc = ssLook(d) as any; const p = d.model.kernel.plat(gLook); const infill = d.model.data.get('infill') as any; const bl: any[] = [];
++  for (const b of infill.blockFaces) b.seeds.forEach((s: any, i: number) => { const at = plLook(p, gLook, 2, s) as any; if (at.on === 'face') bl.push({ id: `${b.block}#${String(i)}`, level: at.level, rings: frLook(p, at.level, at.face).map((r: any) => r.slice()) }); });
++  writeFileSync(get('--look'), JSON.stringify({ kind: get('--run'), seed: Number(get('--seed')), ms: Math.round(ms), stamps: [...d.ins.stamps], rec: { zero: rc.zero, compared: rc.compared, beyond: rc.beyond, maxCm: rc.maxCm }, blocks: bl, ways: doc.ways.map((w: any) => ({ id: w.id, class: w.class, line: w.line })), wall: (doc as any).wall ?? null, districts: d.ins.districtFaces }));
++}
+ const st = Object.fromEntries(d.ins.stamps);
+ if (G.__corner !== undefined) for (const [k, v] of Object.entries(G.__corner as Record<string, number>).sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(v, k);
+ writeFileSync(get('--out'), JSON.stringify({ mode, ms, stamps: st, ...rec }));

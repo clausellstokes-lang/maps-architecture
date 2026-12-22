@@ -50,3 +50,27 @@ Partly right: single places look plainer (integrated 1: 181 → 178 blocks, a cu
 insertions leave split vertices there. Sharp bends rise in four of the five places, too few places to call it real. It is a
 condition of the plan-first round since (J827): no detail row falls by more than 2 % over a pooled set of towns, and sharp bends do
 not rise by more than chance.
+
+## The working prototype against today's map (2026-12-22, evening; the owner's rule: "This level of difference is fine as long as it remains close to this small unless you have guarantee you can match the difference without adding more time to draw speed")
+
+The first page compared today's code with the November prototype P′. Child EY's working prototype changes more. A block counts as different
+when its best partner shares less than nine tenths of its ground (`differ.py`; seed tree 00a132cf; test size 900 / 30 ha).
+
+| place | blocks, today → new | full new form | today's S8, only the exact wall strips | today's S8, only the exact road edge | P′ |
+|---|---|---|---|---|---|
+| integrated 1 | 181 → 178 | 115 (64 %) | 77 (43 %) | 79 (44 %) | 42 (23 %) |
+| integrated 2 | 178 → 175 | 114 (64 %) | 77 (43 %) | 112 (63 %) | 67 (38 %) |
+| integrated 3 | 178 → 188 | 126 (71 %) | 61 (34 %) | 113 (63 %) | 58 (33 %) |
+| integrated 4 | 172 → 171 | 90 (52 %) | 58 (34 %) | 45 (26 %) | 7 (4 %) |
+| integrated 4, CITY | 1 423 → 1 432 | 1 072 (75 %) | not run | not run | 558 (39 %) |
+
+- The wall's line is the same in all five; a main street moves by at most 1.0 cm in the four towns and 11.3 cm in the CITY (`main.py`).
+- **The cutting is not steady.** The wall strips' edges move by at most 35.6 cm (EY's four towns), and today's own cutting then lays out
+  a third to two fifths of the blocks in another way: one choice tips, and the rest of its district follows.
+- How far the lanes move (`shift.py`, S8's own lanes, today → the full new form): eight fusion towns at the test size: 43 % of today's lane
+  length has a new lane within 36 cm, 72 % within 5 m; median 0.66 m, a quarter beyond 6.2 m, a tenth beyond 12.3 m. CITY fusion 3: 47 %, 73 %,
+  0.53 m, 5.5 m, 10.9 m. CITY integrated 4: 33 %, 64 %, 2.43 m, 7.8 m, 13.2 m. Blocks and lane length in the pool: +1.4 % and −0.4 %.
+
+Reproduce: EY's `proto/` with `look-new.diff` on `run.ts`, built as its README says; then `node run.mjs --run integrated --seed <n> --test-size
+--frame-ha 900 --walled-ha 30 --out <a.json> --look <b.json>` with `--s8 wavep --load --one --union --locate` (the full new form), `--s8 base --union
+--locate` (only the strips) or `--s8 x` (only the road edge); `differ.py today.json,<b.json>`. The owner's page is made of the same dumps.
