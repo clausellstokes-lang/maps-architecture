@@ -642,3 +642,66 @@ None of these fails the round (the blocker rule; N-45). Verdict: `checks/M0-e-06
 |---|---|---|---|---|
 | 26 | **The summary's content past the canary is held by its own consistency only: a consistent edit of a class survives `summary.test.ts`.** The checker's mutant KRb folds relief-3000 default S5 `E_INVARIANT`'s three texts (32 and 188 the gate-on-trace texts, 81 the branches text) back to one text with `messages` 1 — exactly note 25's fault, written into the committed file with every count kept consistent — and `summary.test.ts` (every test but the canary's) stays green: the harness digest pins the code, the canary pins one ok record, the census test pins the file's internal laws, and nothing re-derives a refused record. Only a re-fold of the store (this check's `refold.mts`: byte-equal) or a re-derivation of a class's seed sees it. A deliberate-writer escape (the summary is written by `bench -- site --summary`, never by hand), C-0453's stated trade-off. A hardening: a second canary drawn from the refusal classes (the lowest seed of the largest class, its record digest recorded beside the ok canary's), at one more CITY derivation per run of the test. | `mut/KRb.log` (12 passed, 1 skipped, exit 0); `mut/summ.py` | M4 (C-0453's anchor scope; the session's ruling) | CONFIRMED |
 | 27 | **`LEDGER_ID_TOKEN`'s `\bN-\d+\b` also matches code: an identifier `N` minus a literal (`a[N-1]`) is normalised, so an edit `N-1` → `N-2` would keep the harness digest.** No such expression is in `bench/src/site` today (grep of every non-comment line: the only ledger-shaped tokens outside comments are citations inside message strings, N-s4-1's case), so no edit of today's code escapes; a contrived future escape, and with N-s4-1 the same tightening covers both: normalise the tokens only inside comments (and, if the session wants, string literals), or require a citation context (`(`, `;`, a space or `§` before the token). | own grep of `bench/src/site/*.ts`; `q137/probe.mts` (every listed edit moves or keeps the digest as stated) | M4 (with N-s4-1) | CONFIRMED (the regex) / PLAUSIBLE (no escape today) |
+
+## Hardening round S5 (lane `build/M0-e-06-fix-s5`, 2026-12-22; the session's round J789 on the queue row Q187 (e), run alone since J820; J237 (2), J238, J567, J264 / N-58, J263 Q1 / Q6, N-45; choices C-0519). The builder's row-by-row outcome
+
+TESTS ONLY, one line. No source of the harness changed: the nine files of `bench/src/site/` are byte-identical to the S4
+record, so no output, digest, golden, summary, export or message text moves. The committed summary was neither re-run
+nor edited; its canary (`summary.test.ts`) stays red as the session declared (J772 (7)). Leg 1 (M0-c-02 S7) is not on this
+tree (J820) and nothing here depends on it.
+
+### Row-by-row outcome
+
+| row | outcome | what changed | the pin (test) | mutants (red on it) |
+|---|---|---|---|---|
+| Q187 (e), `compose.test.ts`' refused record | **FIXED (moved to a planted refusal)** | The refused run is relief-60 default seed 1 at the test size — a seed the same file holds as committing S1 – S6 — with S5 refusing `E_SELF_INTERSECT` and a stated detail text at its end. The expectations are now the planted literals, not the runner's values read back: the runner's `refusals`, the record's `refusals`, and the class (count 1, seed 1, one message, one text). Added: the roots of S1, S3 and S4 equal the unplanted run's, S5 committed batches before it refused, and its root equals S4's (rolled back whole). | "a refusal planted at S5's end (relief-60 default seed 1, test size, which otherwise commits whole): the record names S5 with the runner's code and its detail text, and the class carries it once" | MA1, MA2 |
+| Q187 (e), `spike.test.ts`' containment arena | **FIXED (moved to a planted refusal)** | The same plant and seed; S6 not reached, S5's root equal to S4's. The perimeter at the frame reads 3 481 samples in a face: `land:0` 3 007, `land:1` 436, faces S6 would not claim 38. The old bound `r.samples > land` is now an equality (`r.samples` = every sample the test's own reader finds in a face), with two land faces met, so a reading that drops any one land face is red whatever its size. | "a refusal planted at S5's end (relief-60, seed 1, test size; S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar" | MB1, MB2, MB3 |
+
+**The seam.** `bench/test/site/planted.ts` (new, a test helper): the harness's exported `spikeRegistry` returns the registry
+`deriveSpike` runs, and its base product's `stages` is a plain array; the helper replaces ONE stage of it by the same
+declaration whose run calls the stage's own run and then returns `err(code, detail)`, and runs the registry as
+`deriveSpike` does (`run`, the blueprint sized, `baseArena`). The package's fusion tests wrap a stage the same way
+(`test/fusion/stagework.test.ts`, a reader planted inside S6). `deriveSpike` itself offers no hook for a plant, so the
+helper repeats its few lines; the compose test holds the copy to it (the roots of S1, S3, S4). Whatever the stage's own
+run returns is discarded, so a stage fix cannot turn the refusal into a commit.
+
+What the two tests still stand on: relief-60 seed 1 committing S1 – S4 (both) and every stage (the compose test, which
+says so in its title and asserts it on the derivation the file's other tests already read). A stage change that made this
+seed REFUSE would turn them red, with the file's own whole-derivation tests.
+
+### The refusal census (J264 (4), N-58)
+
+Before = after by construction: no source changed. The harness's own failures 0 → 0; the stages' refusals as S4 measured
+them (12 of 800 CITY derivations; not re-counted, the brief's rule). The planted refusal is no derivation of a family.
+One probe derivation on this tree (without leg 1): relief-3000 default seed 1 at the test size still refuses S5 `E_INVARIANT` "(wall, enceinte:2) branches: a linear role forms simple chains or rings (§3.10 role consistency)" — the live refusal the two tests
+stood on until now (OUR OWN INTERMEDIATE, MAKE-IT-SUCCEED, Q173's owner M0-c-02 S7); no test of this item reads it any more as a refusal.
+
+### The round's mutant table (J169, J183)
+
+Lane mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-e-06-fix-s5/plat` (`cp -a` of the tree; no link into the tree;
+`bench/node_modules/@plat/kernel` resolves inside the mirror; deleted at the end). Each mutated file restored from the tree and
+`cmp`-equal. "Pin": `vitest run --maxWorkers=1 compose.test.ts spike.test.ts -t planted` (unmutated: 2 passed).
+
+| id | mutation (`bench/src/site/receipts.ts`) | pin form | folder form (`--bail=1 bench/test/site`) |
+|---|---|---|---|
+| MA1 | `runRecord` writes the refusal's detail as `''` | red: the compose pin only | red: first red the compose pin (1 failed, 76 passed) |
+| MA2 | `runRecord` drops the detail field | red: the compose pin only | — |
+| MB1 | `districtReceipt` skips the samples of ONE land face (`land:1`) | red: the spike pin only (3 045 for 3 481) | red: first red the spike pin (1 failed, 21 passed) |
+| MB2 | `districtReceipt` skips the samples of every land face | red: the spike pin only (38 for 3 481) | — |
+| MB3 | `districtReceipt` counts a land face as held | red: the spike pin only (3 481 for 38) | — |
+
+### Gates (the tree; `tools/test_budget.py` printed 3 before NEAR and before RELATED)
+
+* `corepack pnpm install --frozen-lockfile`: exit 0. `corepack pnpm lint`: exit 0 (probe-red ok, 9 whole-tree checks).
+  `corepack pnpm build`: exit 0.
+* NEAR (each file of `bench/test/site` its own run at one worker, three at a time, PLAT_FUZZ_RUNS unset): compose 12 / 12, entry 5 / 5, fold 56 / 56, hand 4 / 4, spike 10 / 10, timing 2 / 2, each exit 0; summary 12 / 13, exit 1 — the one red is the declared canary ("relief-60 coarse seed 46 moved: re-run the summary (Q36)", J772 (7)). 101 of 102.
+* RELATED@1000: no source under a package's `src/` or `bench/src/` changed, so the run is over the three changed test
+  files (`vitest related --run`, PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=1): exit 0, 2 files, 22 / 22.
+
+## Closing check of hardening round S5 (lane `check/M0-e-06-close-s5`, 2026-12-22): note 28
+
+It does not fail the round (the blocker rule; N-45). Verdict: `checks/M0-e-06-s5.md`.
+
+| # | note | evidence | route | label |
+|---|---|---|---|---|
+| 28 | **No test holds that the containment receipt counts a sample in an UNOWNED face against the bar.** `districtReceipt`'s comment promises a sample "never in an unowned face, an S1 land component's face or the hinterland"; the checker's mutant K8 (an unowned face, `owner === null`, read as held) stays green over `compose`, `spike`, `hand` and `fold` whole, because no arena these tests sample has a sample in an unowned face (the planted arena: 3 481 samples, `land:<n>` 3 443, held 38, unowned 0). The bar reads unowned faces a second way (`unownedByStage`, S6's own count, pinned in `fold.test.ts`), so a stage that reported its unowned faces would still fail it. The gap predates S5. A hardening: one hand arena with an unowned face inside the perimeter, its samples counted and not held. | `/home/user/maps-scratch/waves/check-M0-e-06/logs/K8.log`, `K8whole.log` (82 passed) | M4 (this item's next round if one opens) | CONFIRMED |
