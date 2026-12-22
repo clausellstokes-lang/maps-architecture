@@ -1,0 +1,22 @@
+install rc=0
+run: edge 54..71 step 100 workers 3 size city tree 00a132cf start 2026-12-22T19:40:41Z
+edge: 180 chunks, 18 fixtures, 18000 runs
+  [54] cell/river×frame: 1000 seeds; defined 1000; 46 ms a run
+  [55] cell/bridge×frame: 1000 seeds; defined 1000; 2197 ms a run
+  [56] cell/wall×frame: 1000 seeds; defined 1000; 759 ms a run
+  [57] class/F-NUM/zero-length: 1000 seeds; laddered 1000; 6 ms a run
+  [58] class/F-NUM/zero-area: 1000 seeds; laddered 1000; 8 ms a run
+  [59] class/F-NUM/self-touching: 1000 seeds; absorbed 1000; 11 ms a run
+  [60] class/F-NUM/collinear: 1000 seeds; laddered 1000; 8 ms a run
+  [61] class/F-NUM/coincident: 1000 seeds; absorbed 1000; 10 ms a run
+  [62] class/F-SKELETON/zero-length: 1000 seeds; absorbed 1000; 6 ms a run
+  [63] class/F-SKELETON/zero-area: 1000 seeds; laddered 1000; 5 ms a run
+  [64] class/F-SKELETON/self-touching: 1000 seeds; laddered 1000; 5 ms a run
+  [65] class/F-SKELETON/collinear: 1000 seeds; absorbed 1000; 5 ms a run
+  [66] class/F-SKELETON/coincident: 1000 seeds; laddered 1000; 5 ms a run
+  [67] class/F-WORK/zero-length: 1000 seeds; laddered 1000; 59 ms a run
+  [68] class/F-WORK/zero-area: 1000 seeds; laddered 1000; 68 ms a run
+  [69] class/F-WORK/self-touching: 1000 seeds; laddered 1000; 89 ms a run
+  [70] class/F-WORK/collinear: 1000 seeds; laddered 1000; 65 ms a run
+  [71] class/F-WORK/coincident: 1000 seeds; laddered 1000; 59 ms a run
+end 2026-12-22T20:04:39Z
