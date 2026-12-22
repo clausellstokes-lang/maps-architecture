@@ -1,1 +1,1 @@
-PENDING
+integrated seed 1 and relief-60 default seeds 2 and 3, base against the emulated write with LINES 1 and 2: the content prints are equal but for the flag's bit and the `shape` rows, no vertex lost or gained; the flag kept on 0, 6 and 4 vertices more; the rows 51 to 62, 47 to 64 and 70 to 88. Fusion, integrated seed 4 and relief-60 seed 1 are not counted

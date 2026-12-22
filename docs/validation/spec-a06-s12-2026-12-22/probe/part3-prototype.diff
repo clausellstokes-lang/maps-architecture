@@ -1,7 +1,16 @@
 diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/src/tx/relevel.ts
 --- ../spec-wt/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 19:19:52.342190073 +0000
-+++ plat/packages/kernel/src/tx/relevel.ts	2026-12-22 19:57:04.321736537 +0000
-@@ -198,7 +198,17 @@
++++ plat/packages/kernel/src/tx/relevel.ts	2026-12-22 20:11:27.547796382 +0000
+@@ -80,7 +80,7 @@
+ } from '../index/index.js';
+ import { setHome } from '../index/items.js';
+ import { TX_FACES_WALKED } from '../insert/index.js';
+-import { HOT_PIXEL_SQ } from '../insert/placement.js';
++import { HOT_PIXEL_SQ, segmentCloserThan } from '../insert/placement.js';
+ import { WALK_REACH_CM } from '../insert/rewalk.js';
+ import { comparePoints, insideDoubledRing } from '../num/exact.js';
+ import { area2, orient2d } from '../num/index.js';
+@@ -198,7 +198,24 @@
   * landing on another's edge) has two edges with identical rows but splits no run of its own; this is what tells the
   * two apart (C-0185 (4)). Exact: integer orientation and dot products against 0.71².
   */
@@ -15,11 +24,18 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/
 +  return ents(ha).some((e) => B.includes(e) && !own.has(e) && outgoing(p, v).filter((h) => rowsOn(p, 'edge', h).some((r) => R.entity[r] === e)).length === 2);
 +}
  function onRun(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
-+  if (Q228 === 'row' && splitOf(p, v, ha, hb)) return true;
++  if (Q228 === 'row' && splitOf(p, v, ha, hb)) {
++    if (!onRunGeo(p, v, ha, hb)) ROWONLY.add(v);
++    return true;
++  }
++  return onRunGeo(p, v, ha, hb);
++}
++const ROWONLY = new Set<number>();
++function onRunGeo(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
    const X = p.vertices.x;
    const Y = p.vertices.y;
    let a: VertexId;
-@@ -228,6 +238,8 @@
+@@ -228,6 +245,8 @@
    return o * o <= HOT_PIXEL_SQ * l2;
  }
  
@@ -28,7 +44,7 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/
  /** Is a vertex role the kernel-internal `shape` (§2.2 rule 3; registry version 2)? */
  function isShape(role: number): boolean {
    return roleInfo(role).name === 'shape';
-@@ -337,6 +349,8 @@
+@@ -337,6 +356,8 @@
   */
  function onStretch(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
    const T = p.halfEdges;
@@ -37,7 +53,7 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/
    const side = (h0: HalfEdgeId): VertexId[] | null => {
      const out: VertexId[] = [];
      let h = h0;
-@@ -345,9 +359,17 @@
+@@ -345,9 +366,17 @@
        const u = dest(p, h);
        if (u === v) return null;
        out.push(u);
@@ -58,7 +74,15 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/
      }
    };
    const as = side(ha);
-@@ -502,7 +524,9 @@
+@@ -483,6 +512,7 @@
+   // (followed through the batch's earlier merges), never the geometry after a merge: dissolving one crossing of a run
+   // moves the far end of the next, which was placed within the hot pixel of the piece it split, not of the restored edge
+   // (C-0223).
++  ROWONLY.clear();
+   const onRunBefore = new Map<VertexId, [number, number][]>();
+   // (b): each split vertex's run candidates — pairs of its incident edges of its lowest incident level with identical rows
+   // there; a pair is one of its runs when it is also on onRunBefore's list.
+@@ -502,7 +532,9 @@
      for (const h of inc) m0 = Math.min(m0, T.level[h >> 1]);
      const at = inc.filter((h) => T.level[h >> 1] === m0);
      const pairs: [number, number][] = [];
@@ -69,7 +93,7 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/
        for (let j = i + 1; j < at.length; j++) {
          // Identical rows before the batch are read with the batch's stripped rows left out, C-0287: a run a removed chain
          // shared at the run's own level carried that chain's row on the shared side only, yet the run it split survives
-@@ -734,7 +758,7 @@
+@@ -734,7 +766,7 @@
      if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
      const before = runsBefore.get(v) ?? [];
      const survives = before.some(([x, y]) => isHalfEdgeLive(p, 2 * x) && isHalfEdgeLive(p, 2 * y) && T.level[x] === T.level[y]
@@ -78,6 +102,22 @@ diff -ru ../spec-wt/plat/packages/kernel/src/tx/relevel.ts plat/packages/kernel/
      if (!survives) {
        setVerticesFlags(p, v, p.vertices.flags[v] & ~VERTEX_SPLIT);
        t.log.unflagged.push(v);
+@@ -1320,6 +1352,15 @@
+   const ub = dest(p, hb);
+   if (ua === ub) return;
+   for (const h of outgoing(p, ua)) if (dest(p, h) === ub) return; // the restored edge would double an existing one
++  if ((globalThis as any).process?.env?.GUARD === '1' && ROWONLY.has(v)) {
++    // the free strip: a stranger the restored edge would come within minEdge of keeps the vertex (its flag too)
++    const near1 = new Set([ua, ub, v]);
++    const Xg = p.vertices.x, Yg = p.vertices.y, r0 = p.lattice.minEdgeCm;
++    for (let w = 0; w < p.slots.vertex.top; w++) {
++      if (near1.has(w) || !isVertexLive(p, w) || p.vertices.out[w] === -1) continue;
++      if (segmentCloserThan(Xg[w], Yg[w], Xg[ua], Yg[ua], Xg[ub], Yg[ub], r0)) { (globalThis as any).__guard = ((globalThis as any).__guard ?? 0) + 1; return; }
++    }
++  }
+   const m = T.level[ea] as Level;
+   const lv = p.vertices.level[v];
+   let keepA: boolean;
 diff -ru ../spec-wt/plat/packages/kernel/src/warp/warp.ts plat/packages/kernel/src/warp/warp.ts
 --- ../spec-wt/plat/packages/kernel/src/warp/warp.ts	2026-12-22 19:19:52.343786066 +0000
 +++ plat/packages/kernel/src/warp/warp.ts	2026-12-22 19:43:41.440295514 +0000
@@ -90,7 +130,7 @@ diff -ru ../spec-wt/plat/packages/kernel/src/warp/warp.ts plat/packages/kernel/s
  }
  
 --- ../spec-wt/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 19:19:52.337025632 +0000
-+++ plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 19:57:04.320972642 +0000
++++ plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 20:05:14.528224415 +0000
 @@ -68,6 +68,8 @@
    pointOf,
    roleIdOf,
@@ -100,22 +140,63 @@ diff -ru ../spec-wt/plat/packages/kernel/src/warp/warp.ts plat/packages/kernel/s
    type HalfEdgeId,
    type Plat,
    type RoleRow,
-@@ -113,6 +115,7 @@
+@@ -113,6 +115,8 @@
  import { chainCorner, wedgeOutcome } from './wedge.js';
  import { setVerticesOut } from '../arena/write.js';
  
++const BEND: boolean = (globalThis as any).process?.env?.BEND === '1';
 +const WIDE: boolean = (globalThis as any).process?.env?.WIDE === '1';
  const ATTRACT = LATTICE.attractCm;
  const ATTRACT_SQ = LATTICE.attractCm * LATTICE.attractCm;
  /** The kernel's three assertion prefixes (insert's `check`, the arena's, the index's): a throw carrying one inside the op becomes E_INVARIANT, C-0215. */
-@@ -1583,6 +1586,32 @@
+@@ -1583,6 +1587,72 @@
        if (h >= 0 && carriesRow(p, v, roleIdOf(kn.role), h, kn.ordinal)) continue;
        addRole(p, v, { role: kn.role, entity, ordinal: kn.ordinal }, n);
      }
 +    // EMULATION of leg 3's W (J776 R2)
 +    {
 +      const ents = [...new Set(roles.filter((r) => !roleInfo(roleIdOf(r.role)).indexed).map((r) => r.entity))];
-+      for (const v of new Set(placed)) {
++      const mine = new Set(placed);
++      const bent = new Set<VertexId>();
++      if (BEND) {
++        // the bends: a vertex the chain's path runs through off the line between the points it keeps (beyond the hot pixel)
++        const Xv = p.vertices.x, Yv = p.vertices.y;
++        for (const ent of ents) {
++          const e = handleOf(p, ent);
++          if (e < 0) continue;
++          const eds = (v: VertexId): HalfEdgeId[] => outgoing(p, v).filter((h) => p.halfEdges.level[h >> 1] <= n && rowsOn(p, 'edge', h).some((x) => p.roles.entity[x] === e && p.roles.level[x] <= n));
++          for (const v0 of new Set(placed)) for (const h0 of eds(v0)) {
++            const path: VertexId[] = [v0];
++            let h = h0;
++            for (let g = 0; g < 100000; g++) {
++              const w = p.halfEdges.origin[h ^ 1];
++              path.push(w);
++              if (mine.has(w)) break;
++              const nx = eds(w).filter((x) => x !== (h ^ 1));
++              if (nx.length !== 1) break;
++              h = nx[0];
++            }
++            const mark = (i: number, j: number): void => {
++              const ax = Xv[path[i]], ay = Yv[path[i]], dx = Xv[path[j]] - ax, dy = Yv[path[j]] - ay, l2 = dx * dx + dy * dy;
++              let best = -1, bd = 0;
++              for (let k = i + 1; k < j; k++) {
++                const px = Xv[path[k]] - ax, py = Yv[path[k]] - ay;
++                const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, (px * dx + py * dy) / l2));
++                const q = (px - t * dx) ** 2 + (py - t * dy) ** 2;
++                if (q > bd) { bd = q; best = k; }
++              }
++              if (best < 0 || bd <= 0.5041) return;
++              bends.add(path[best]);
++              mark(i, best);
++              mark(best, j);
++            };
++            const bends = new Set<VertexId>();
++            mark(0, path.length - 1);
++            for (const b of bends) bent.add(b);
++          }
++        }
++      }
++      for (const v of new Set([...placed, ...bent])) {
 +        if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
 +        const es = outgoing(p, v).map((h) => rowsOn(p, 'edge', h).map((x) => p.roles.entity[x]));
 +        for (const ent of ents) {
