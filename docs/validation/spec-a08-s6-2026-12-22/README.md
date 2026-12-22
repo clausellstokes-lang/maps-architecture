@@ -40,26 +40,26 @@ all 4 526 regions compared and are slower on the buffers (1.9 s against 0.65 s f
 
 THE BENCH'S 80 TOWNS (`measured/exact/towns-second-try.txt`): 61 meet no refusal of the overlay; 19 meet one. In 17 of the 19 the rescued call changes no root.
 In TWO, relief-3000 22 and 40, it is THE WALL'S REPAIR that is rescued, and the wall, which stands today, would move by up to 12.1 and 14.5 m
-(`walls.txt`). So the wall's repair says 'refuse' at its six calls (LINE 1 (2b)) and all 80 towns keep every root. No bug or warning changes.
+(`walls.txt`). So the wall's repair asks for 'overlay' at its six calls (LINE 1 (2b)) and all 80 towns keep every root. No bug or warning changes.
 
 THE Q133 TOWNS' S6 perimeters go from the buffer rung to the overlay rung: integrated 73, 243, 310, 751, 999, relief-60 183 (both), relief-3000 77. Integrated 253, 476 and
 edge 3009257304 stay on the buffer rung (B2).
 
-TESTS with the second try on, seed 8611 × 1 000: @@TESTS@@
+TESTS with the second try on, seed 8611 × 1 000: the refuter ran the item's kernel folder, vertexcontact and part of the testkit folder (green but for the two named vertexcontact tests). The rungs of
+q133.test.ts are measured one by one, so its three reds are certain. A run of the whole bands, districts, enceinte, water and testkit folders was still going at the hand-back.
 
 ## Callers that read rings without inserting them
 
-In LINE 1's text, one by one. The one that would read a short edge, the wall's repair (`selfTouches`), declines the second try.
+In LINE 1's text, one by one. The one that would read a short edge, the wall's repair (`selfTouches`), stays on the overlay.
 
 ## Questions
 
-0. **The walls.** You wrote that where a rescued call belongs to the wall's repair there is no wall today. There is one, in both towns. I drafted for "no": an
-   optional argument at `booleans` and `buffer`, 'refuse' at rungs.ts's six calls. It needs your grant twice: the frozen API gains an optional argument, and rungs.ts is
-   M0-c-02's (a loan of six calls). It is also the "one door with an explicit choice at the call" you want for S7.
+0. **The walls.** You wrote that where a rescued call belongs to the wall's repair there is no wall today. There is one, in both towns. I drafted for "no".
+   THE DOOR, for S7 and for M0-c-02 S9 to quote: `buffer(chains, halfWidthCm, joins, ends, { by: 'exact' })`, `booleans(op, a, b, fill, { by: 'exact' })`; `by` is 'overlay' |
+   'repair' | 'exact', absent = 'repair'. rungs.ts says 'overlay'. It needs your grant twice: the frozen API gains an optional argument, and rungs.ts is M0-c-02's (six calls).
 1. The new file `packages/kernel/src/arr/onePass.ts` must enter M0-a-08's owns (docs/build/M0-work.json), and three scope loans: vertexcontact.test.ts :485 / :523 (M0-a-09), `outputProblems` in packages/testkit/src/invariants/primitives.ts (M0-k-04: the B-FUZZ runner
    goes red on short edges, offsetFace 634 and buffer 815), rungs.ts's six calls (M0-c-02).
-2. C-0122 lets the oracle tests see the kernel only through @plat/kernel; the engine is no export. I recommend the one relative import the draft names: the oracles
-   are the engine's best judge, and after the next round they reach it through `booleans` and the exception goes.
+2. (Gone: the oracles reach the engine by `by: 'exact'`, through @plat/kernel.)
 3. S6 needs nothing of M0-a-09 S22 on the head: only that X(F) may read `cutRegion` later. The two should not both be called `exactRegion`.
 4. S6's text for §3.7 is yours; the wrong labels (Q133's B2) stay OPEN until the next round closes them as a class.
 
