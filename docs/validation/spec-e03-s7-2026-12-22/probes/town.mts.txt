@@ -1,0 +1,15 @@
+// a town S1..S6: the river's ring, wall lines, main roads and gates as committed (SEGFIX by env)
+import { deriveSpike } from '/home/user/maps-scratch/fix-wt/plat/bench/src/site/compose.ts';
+import { fixtureNamed } from '/home/user/maps-scratch/fix-wt/plat/bench/src/site/fixtures.ts';
+import { appendFileSync } from 'node:fs';
+const [fx, cfg, seed, size, out] = process.argv.slice(2);
+const d = deriveSpike(fixtureNamed(fx)!, Number(seed), cfg as any, size as any); const m = d.model as any; const g = (k: string) => m.data.get(k);
+const K = g('s5.growth')?.kernel; const key = { layer: 'ground', part: 0 }; const rec: any = { id: `${fx} ${cfg} ${seed} ${size}`, fix: process.env.SEGFIX ?? '0', ms: [...d.capture.stageMs].map(([k, v]) => [k, Math.round(v)]), refusals: [...m.refusals] };
+if (K) { const p = K.plat(key); const pt = (v: number) => [p.vertices.x[v], p.vertices.y[v]]; const O = p.halfEdges.origin;
+  const lines = (ref: any) => { const r = K.resolve(ref, key); return r.view === 'edges' ? r.runs.map((run: number[]) => [...run.map((h) => pt(O[h])), pt(O[run[run.length - 1] ^ 1])]) : r.view === 'vertices' ? r.vertices.map((v: number) => [pt(v)]) : 'none:' + r.view; };
+  rec.river = lines({ role: 'shore', entity: 'water:river:0' });
+  rec.walls = (g('enceintes') ?? []).map((e: any) => ({ stage: e.stage, id: e.id, line: lines(e.trace) }));
+  const s4 = new Set((g('s4')?.network.ways ?? []).map((w: any) => w.id)); rec.roads = (g('ways') ?? []).filter((w: any) => s4.has(w.id)).map((w: any) => ({ id: w.id, cls: w.class, line: lines(w.spine) }));
+  const J = new Map((g('junctions') ?? []).map((j: any) => [j.id, j])); rec.gates = (g('gates') ?? []).map((q: any) => ({ e: q.enceinte, id: q.id, kind: q.kind, at: lines({ role: 'gate', entity: q.id, ordinal: 0 }) }));
+}
+appendFileSync(out, JSON.stringify(rec) + '\n');

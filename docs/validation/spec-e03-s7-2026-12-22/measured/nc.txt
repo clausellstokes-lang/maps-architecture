@@ -1,0 +1,81 @@
+half 500 skew 0 w 22 |  near-touch [[["46:44608","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refuse
+half 500 skew 0 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refuse
+half 500 skew 0 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refuse
+half 500 skew 0 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refuse
+half 500 skew 0 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refuse
+half 500 skew 0 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refuse
+half 500 skew 0 w 64 |   [[["66:22151"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 70 |   [[["66:22149"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 22 |  near-touch [[["45:44715","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 700 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 700 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 700 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 700 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 700 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 700 w 64 |   [[["66:22156"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 70 |   [[["66:22155"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 22 |  near-touch [[["45:44588","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 333 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 333 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 333 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 333 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 333 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refu
+half 500 skew 333 w 64 |  near-touch [[["77:22189"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 70 |  near-touch [[["77:22187"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 22 |  near-touch [[["58:71383","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 1200 skew 0 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 1200 skew 0 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 1200 skew 0 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 1200 skew 0 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 1200 skew 0 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 1200 skew 0 w 64 |   [[["66:52534"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 70 |   [[["66:52530"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 22 |  near-touch [[["58:71400","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 700 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 700 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 700 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 700 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 700 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 700 w 64 |   [[["66:52545"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 70 |   [[["66:52542"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 22 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 28 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 34 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 333 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 333 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 333 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 1200 skew 333 w 64 |  near-touch [[["95:52437"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 70 |  near-touch [[["94:52434"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 22 |  near-touch [[["77:116551","34:-13664"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 2400 skew 0 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 2400 skew 0 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 2400 skew 0 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 2400 skew 0 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 2400 skew 0 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refus
+half 2400 skew 0 w 64 |   [[["66:103042"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 70 |   [[["66:103039"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 22 |  near-touch [[["76:116581","34:-13664"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 2400 skew 700 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 2400 skew 700 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 2400 skew 700 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 2400 skew 700 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was ref
+half 2400 skew 700 w 58 |  near-touch [[["115:102905"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 64 |   [[["65:103060"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 70 |   [[["65:103057"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 22 |   [[["40:116642","24:-13568"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 28 |   [[["40:116643","24:-13569"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 34 |   [[["40:116641","24:-13569"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 40 |   [[["40:116637","24:-13570"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 46 |   [[["40:116636","24:-13571"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 52 |   [[["40:116636","24:-13572"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 58 |  near-touch [[["116:102866"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 64 |  near-touch [[["114:102858"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 70 |  near-touch [[["115:102856"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid

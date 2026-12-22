@@ -1,0 +1,36 @@
+relief-3000 coarse 10 test m: river 0.33 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 4060->1982
+relief-3000 coarse 17 test m: river 0.73 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,7,7 S1 ms 2089->1100
+relief-3000 coarse 19 test m: river 3.81 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3316->3224
+relief-3000 coarse 21 test m: river 11.54 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 1584->1491
+relief-3000 coarse 25 test m: river 0.44 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3828->1905
+relief-3000 coarse 28 test m: river 0.42 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 8452->2678
+relief-3000 coarse 4 test m: river 0.99 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 4378->2169
+relief-3000 coarse 6 test m: river 0.77 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 2717->1427
+relief-3000 coarse 8 test m: river 0.41 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3169->1650
+relief-3000 coarse 9 test m: river 0.30 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 2912->1628
+relief-3000 default 13 test m: river 0.56 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 9812->3530
+relief-3000 default 15 test m: river 0.44 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3651->1849
+relief-3000 default 18 test m: river 0.27 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3083->1661
+relief-3000 default 2 test m: river 0.58 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,7,7 S1 ms 3584->1727
+relief-3000 default 20 test m: river 0.31 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,7,7 S1 ms 6914->2817
+relief-3000 default 26 test m: river 22.95 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 2189->2602
+relief-3000 default 28 test m: river 0.63 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3138->1695
+relief-3000 default 33 test m: river 0.53 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 7836->2970
+relief-3000 default 36 test m: river 0.47 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 2453->1308
+relief-3000 default 6 test m: river 1.22 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 5692->2322
+relief-3000 default 9 test m: river 0.52 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 4245->2139
+relief-60 coarse 11 test m: river 0.87 wall 56.19 roads 109.21 gates 78.00 n 7,7,2,2,6,6 S1 ms 12700->5122
+relief-60 coarse 22 test m: river 0.52 wall 3.97 roads 354.69 gates 0.00 n 9,9,2,2,5,5 S1 ms 5275->2356
+relief-60 coarse 26 test m: river 9.69 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 1459->1493
+relief-60 coarse 9 test m: river 0.30 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3003->1715
+relief-60 default 18 test m: river 7.72 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 1742->1794
+relief-60 default 2 test m: river 1.17 wall 22.85 roads 0.00 gates 0.00 n 9,9,2,2,5,5 S1 ms 5489->2483
+relief-60 default 30 test m: river 1.03 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 9447->3409
+relief-60 default 32 test m: river 0.54 wall 0.00 roads 0.00 gates 0.00 n 6,6,2,2,6,6 S1 ms 5478->2419
+relief-60 default 9 test m: river 0.45 wall 0.00 roads 0.00 gates 0.00 n 7,7,2,2,6,6 S1 ms 3844->1691
+TOWNS 30
+river same bytes-like(0) 0 >35.6cm 25 of 30 among those m: median 0.63 largest 22.95
+wall same bytes-like(0) 0 >35.6cm 3 of 30 among those m: median 22.85 largest 56.19
+roads same bytes-like(0) 0 >35.6cm 2 of 30 among those m: median 354.69 largest 354.69
+gates same bytes-like(0) 29 >35.6cm 1 of 30 among those m: median 78.00 largest 78.00
+any of wall/roads/gates >35.6cm: 3
