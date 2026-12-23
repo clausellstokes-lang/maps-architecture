@@ -801,6 +801,54 @@ index 82aa2a83..320860eb 100644
    const ov = buildOverlay(operands);
    if (!ov.ok) return err(ov.code, ov.detail);
    const labels = windingLabels(ov.value);
+diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
+index 7d82e973..0e131b44 100644
+--- a/plat/packages/kernel/src/registry/concerns.json
++++ b/plat/packages/kernel/src/registry/concerns.json
+@@ -1195,6 +1195,30 @@
+       ],
+       "keyedBy": "view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export",
+       "reservedUntil": "M3b"
++    },
++    {
++      "id": 93,
++      "name": "site.land",
++      "row": 66,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S4"
++      ],
++      "keyedBy": "trial: the grain and the quality of the land, once a town"
++    },
++    {
++      "id": 94,
++      "name": "stages.walls",
++      "row": 67,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S2"
++      ],
++      "keyedBy": "trial: one wall or two, and the growth between them, once a town"
+     }
+   ]
+ }
+diff --git a/plat/packages/kernel/src/registry/ids.ts b/plat/packages/kernel/src/registry/ids.ts
+index 996d9a34..9d8e1a28 100644
+--- a/plat/packages/kernel/src/registry/ids.ts
++++ b/plat/packages/kernel/src/registry/ids.ts
+@@ -100,6 +100,8 @@ export const CONCERNS = Object.freeze({
+   'walls.condition': 90 as ConcernId,
+   'plan.damage': 91 as ConcernId,
+   'view.weather': 92 as ConcernId,
++  'site.land': 93 as ConcernId,
++  'stages.walls': 94 as ConcernId,
+ });
+ 
+ /** A registered concern's name. */
 diff --git a/plat/packages/kernel/test/arr/bands/vertexcontact.test.ts b/plat/packages/kernel/test/arr/bands/vertexcontact.test.ts
 index 5949a7a7..170223d9 100644
 --- a/plat/packages/kernel/test/arr/bands/vertexcontact.test.ts
@@ -3333,6 +3381,77 @@ index fca9f927..9c223d0e 100644
  }
  
  /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */
+diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
+index a1d01b89..b4e2cb34 100644
+--- a/plat/packages/layout/src/fixtures/flat.ts
++++ b/plat/packages/layout/src/fixtures/flat.ts
+@@ -6,7 +6,7 @@
+ // fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage id. Its tables view is, by
+ // default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
+ // `tableView(TABLE_IDS, [s6Table()])` (Q99, RL8; C-0496) — so a bare fixture and a run read one view.
+-import { createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type LatticePoint, type Stream } from '@plat/kernel';
++import { CONCERNS, createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type LatticePoint, type Stream } from '@plat/kernel';
+ import { flatTerrain, GROUND_KEY, siteFrame, terrainParams, TERRAIN_ID } from '@plat/site';
+ import { rungProfile, TABLE_IDS, tableView, type BaseRung, type TableView } from '@plat/tables';
+ import { s6Table } from '../districts/table.js';
+@@ -24,6 +24,8 @@ export interface FlatFixtureOptions {
+   frameAreaHa?: number;
+   /** The walled area the stage shares split (ha); default §12.2's 220. */
+   walledHa?: number;
++  /** The town's walls in place of the draw (Q293): one, or two with the walled land grown by the factor `growth` between them. */
++  rings?: { walls: 1 } | { walls: 2; growth: number };
+   /** Planned water and crossing sites (default none: the flat fixture has no water). */
+   water?: WaterPlan;
+   /** The terrain's constant height (cm above datum); default 0. */
+@@ -60,9 +62,29 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+   const whole = ratio(walledHa * 10_000, Math.round(walledShare * 10_000), 'count');
+   if (!whole.ok) throw new RangeError('flatFixture: the walled shares sum below one basis point');
+   const totalHa = whole.value;
++  const ribbonHa = hectares(rows.ribbonShare * totalHa);
++  // Q293: one CITY of three has one wall; else the walled land has grown by g, uniform in [2, 5], from the first wall to the second.
++  const G = globalThis as { __RINGS?: number };
++  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
++  let rings = opts.rings;
++  if (rings === undefined && G.__RINGS === 1) {
++    const rng = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.walls'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
++    const u1 = rng.float01();
++    const u2 = rng.float01();
++    rings = u1 < 1 / 3 ? { walls: 1 } : { walls: 2, growth: 2 + 3 * u2 };
++  } else if (rings === undefined && G.__RINGS !== undefined) rings = G.__RINGS === 0 ? { walls: 1 } : { walls: 2, growth: G.__RINGS };
+   const stagesHa: number[] = [];
+-  for (const s of rows.walledShares) stagesHa.push(hectares(s * totalHa));
+-  stagesHa.push(hectares(rows.ribbonShare * totalHa));
++  const regimes = [...rows.regimes];
++  if (rings === undefined) for (const s of rows.walledShares) stagesHa.push(hectares(s * totalHa));
++  else if (rings.walls === 1) {
++    stagesHa.push(walledHa);
++    regimes.splice(1, regimes.length - 2);
++  } else {
++    const first = ratio(walledHa * 1_000_000, Math.round(rings.growth * 1_000_000), 'count');
++    if (!first.ok) throw new RangeError('flatFixture: the growth is below one');
++    stagesHa.push(hectares(first.value), hectares(walledHa - hectares(first.value)));
++  }
++  stagesHa.push(ribbonHa);
+ 
+   const w = frame.value.widthCm;
+   const h = frame.value.heightCm;
+@@ -72,7 +94,6 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+   const x1 = x0 + w;
+   const y1 = y0 + h;
+   const frameRing = [pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)];
+-  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
+   return {
+     seed,
+     rung,
+@@ -83,7 +104,7 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+     terrain: made.value,
+     water: opts.water ?? { faces: [], decks: [] },
+     centre: pt(0, 0),
+-    land: { walledHa, stagesHa, regimes: [...rows.regimes] },
++    land: { walledHa, stagesHa, regimes },
+     townKey,
+     stream(concern: ConcernId, attempt = 0): Stream {
+       // A fresh derivation per call: the same concern asked twice starts its stream afresh, so each S3 step is a
 diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
 index 31f3a312..26fb0d6f 100644
 --- a/plat/packages/layout/src/growth/boundary.ts
@@ -4106,6 +4225,106 @@ index e55c716f..e2f53b74 100644
 +  const k = Math.round((heading - t) / (PI / 2));
 +  return wrapAngle(t + (k * PI) / 2);
 +}
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index ff070a22..952c41f5 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -26,7 +26,7 @@
+ // the base registered, the ground arena over the blueprint's frame, M0-x-02's `run`. M0 builds the flat fixture and its
+ // river variant at CITY (`FLAT_BLUEPRINT`, `RIVER_BLUEPRINT`); S0's expansion — any other rung, population or aspect — is
+ // M1's and refused by name.
+-import { attachIndex, CONCERNS, createPlat, err, faceRings, handleOf, idOf, isFaceLive, compareFaces, ok, pointLocate, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
++import { attachIndex, CONCERNS, createPlat, err, faceRings, faceWalk, handleOf, idOf, isFaceLive, compareFaces, ok, orient2d, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
+ import { mintTownRoot, type Bridge, type DataKey, type District, type Gate, type Id, type Invariant, type Ladder, type Rung, type Scope, type StageContext, type Terrain, type WaterSet, type Way, type WorkLimitLaw } from '@plat/model';
+ import { baseTerrain, cellCount, centreX, centreY, flatTerrain, GROUND_KEY, hydroGridOver, hydroParams, LAND_CELL, rasterGeom, resourceGrid, riverStrategy, s1Stage, siteFrame, siteResources, terrainParams, terrainSampler, TERRAIN_ID, TOWN_ROOT, WATER_CELL, type RiverReport, type SiteResources, type TerrainParams, type RiverRequest, type RiverStrategy, type S1Output, type SiteRequest, type TerrainBlueprint, type TerrainStrategy } from '@plat/site';
+ import { loadWorkLimits, rungProfile, TABLE_IDS, tableView, workLimitOf, type BaseRung, type TableView, type WorkLimitsTable } from '@plat/tables';
+@@ -365,6 +365,62 @@ export function waterPlanOf(k: Kernel, water: WaterSet): KernelResult<WaterPlan>
+   return ok({ faces, decks });
+ }
+ 
++/**
++ * Writes WATER_CELL into `out` for each cell of `g` whose centre (rounded to the lattice) lies strictly inside an L0
++ * face one of `owners` owns. The centres of a row share one y, so an edge can bear on a row only where its closed span
++ * of heights holds that y: each face is walked once, its edges listed by the rows they span, and a centre reads its own
++ * row's list. A centre on a listed edge or vertex is on a shore and stays as it is; elsewhere the parity of the edges to
++ * one side of it decides, half-open in y, so a vertex level with the centre counts once where the ring passes through
++ * that height. The faces share one parity: they have no inner point in common, and an edge two of them share is listed
++ * twice and cancels. As in the level-0 view, a face's ring is its walk's vertices of level 0. Every test is exact.
++ */
++function markWaterCells(p: Plat, owners: ReadonlySet<number>, g: ReturnType<typeof resourceGrid>, out: Uint8Array): void {
++  const { x: X, y: Y, level } = p.vertices;
++  const O = p.halfEdges.origin;
++  const ys = Array.from({ length: g.rows }, (_, j) => Math.round(centreY(g, j)));
++  /** Per row, the listed edges' ends: a0, b0, a1, b1, … (vertices). */
++  const rows: number[][] = ys.map(() => []);
++  const list = (a: number, b: number): void => {
++    const top = Math.max(Y[a], Y[b]);
++    const bottom = Math.min(Y[a], Y[b]);
++    // the first row at or above the edge's lower end (`ys` ascends)
++    let j = 0;
++    for (let end = g.rows; j < end; ) {
++      const mid = (j + end) >> 1;
++      if (ys[mid] < bottom) j = mid + 1;
++      else end = mid;
++    }
++    for (; j < g.rows && ys[j] <= top; j += 1) rows[j].push(a, b);
++  };
++  for (let f = 0; f < p.slots.face[0].top; f += 1) {
++    if (!isFaceLive(p, 0, f) || !owners.has(p.faces[0].owner[f])) continue;
++    for (const walk of faceWalk(p, 0, f)) {
++      const ring = walk.map((h) => O[h]).filter((v) => level[v] === 0);
++      for (let i = 0; i < ring.length; i += 1) list(ring[i], ring[i + 1 === ring.length ? 0 : i + 1]);
++    }
++  }
++  for (let j = 0; j < g.rows; j += 1) {
++    const row = rows[j];
++    if (row.length === 0) continue;
++    const y = ys[j];
++    for (let i = 0; i < g.cols; i += 1) {
++      const x = Math.round(centreX(g, i));
++      let inside = false;
++      for (let e = 0; e < row.length; e += 2) {
++        const a = row[e];
++        const b = row[e + 1];
++        const o = orient2d(X[a], Y[a], X[b], Y[b], x, y);
++        if (o === 0 && Math.min(X[a], X[b]) <= x && x <= Math.max(X[a], X[b])) {
++          inside = false;
++          break;
++        }
++        if (Y[a] > y !== Y[b] > y && (Y[b] > Y[a] ? o > 0 : o < 0)) inside = !inside;
++      }
++      if (inside) out[j * g.cols + i] = WATER_CELL;
++    }
++  }
++}
++
+ /**
+  * S1 (10)'s water mask (C-0165 (5)): per resource cell, WATER_CELL where its centre lies in an L0 face a water body of
+  * `water` owns, LAND_CELL elsewhere (a centre on a shore edge or vertex is land); undefined with no water (every cell
+@@ -380,13 +436,7 @@ export function waterMask(k: Kernel, terrain: Terrain, params: TerrainParams, wa
+   }
+   const g = resourceGrid(terrain, params);
+   const out = new Uint8Array(g.cols * g.rows).fill(LAND_CELL);
+-  for (let j = 0; j < g.rows; j += 1) {
+-    const y = Math.round(centreY(g, j));
+-    for (let i = 0; i < g.cols; i += 1) {
+-      const loc = pointLocate(p, GROUND, 0, { x: Math.round(centreX(g, i)), y } as LatticePoint);
+-      if (loc.on === 'face' && bodies.has(p.faces[loc.level].owner[loc.face])) out[j * g.cols + i] = WATER_CELL;
+-    }
+-  }
++  markWaterCells(p, bodies, g, out);
+   return out;
+ }
+ 
+@@ -476,7 +526,7 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
+     version: '1',
+     inputs: ['blueprint', 'terrain', 'water', 's1'],
+     outputs: ['s3', 's3.slice', 's3.commit', 'reservations', 'enceintes', 'gates'],
+-    streamKeys: ['reserve.plaza', 'route', 'gate.pick'],
++    streamKeys: ['reserve.plaza', 'route', 'gate.pick', 'site.land'],
+     invariants: [] as Invariant[],
+     ladder: [
+       { failureClass: 'F-WALL', rungs: ['redraw', 'drop', 'reroute', 'reoffset', 'union_simplify'] },
 diff --git a/plat/packages/layout/src/siting/course.ts b/plat/packages/layout/src/siting/course.ts
 new file mode 100644
 index 00000000..19763bd3
@@ -4597,43 +4816,155 @@ index dfee8434..2e4cd582 100644
            routeIndex: k - 1,
            bearingCdeg: r.bearingCdeg,
 diff --git a/plat/packages/layout/src/siting/lattice.ts b/plat/packages/layout/src/siting/lattice.ts
-index 653b7318..49f01700 100644
+index 653b7318..8a0f4a4b 100644
 --- a/plat/packages/layout/src/siting/lattice.ts
 +++ b/plat/packages/layout/src/siting/lattice.ts
-@@ -5,6 +5,7 @@
+@@ -5,9 +5,10 @@
  // only at its attach points. The wall, existing-fabric and land-value factors are 1 at S3 at epoch 0 (no wall, no
  // fabric yet; the land value's rows are M1's), and the water pull multiplies the field T only, never a route (§4.3).
  // Choices: C-0201.
+-import { CONCERNS, hexLattice, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
 +import { buildWide, wideOn } from './wide.js';
- import { CONCERNS, hexLattice, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
++import { CONCERNS, dmath, hexLattice, orient2d, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
  import { terrainSampler } from '@plat/site';
- import { distToSegment, insideRing, quot, segmentMeetsRing, type XY } from './geom.js';
-@@ -142,6 +143,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+-import { distToSegment, insideRing, quot, segmentMeetsRing, type XY } from './geom.js';
++import { distToSegment, insideRing, quot, segmentMeetsRing, segmentsMeet, type XY } from './geom.js';
+ import type { Costs, Lattice, PlannedReservation, Site } from './types.js';
+ 
+ /** cos 30°: a deck edge runs within 30° of its deck's direction (C-0201 (4)). */
+@@ -63,22 +64,89 @@ function boxMeets(box: readonly number[], a: XY, b: XY): boolean {
+   return !(Math.max(a.x, b.x) < box[0] || Math.min(a.x, b.x) > box[2] || Math.max(a.y, b.y) < box[1] || Math.min(a.y, b.y) > box[3]);
+ }
+ 
++/**
++ * A ring with its sides listed by rows of height: `sides[k]` holds, in ring order, the index of every side whose closed
++ * span of heights reaches the row `rowOf` numbers k. `rowOf` never falls as y rises, so a side stands in the row of
++ * every height it spans. The ring is not edited while its listing is read.
++ */
++interface RingRows {
++  readonly ring: readonly XY[];
++  readonly box: readonly number[];
++  readonly sides: readonly (readonly number[])[];
++  readonly rowOf: (y: number) => number;
++}
++
++/** The rings `buildLattice` tests its edges against, each with its rows: the water faces and the reservations. */
++interface PreparedRings {
++  readonly water: readonly RingRows[];
++  readonly reserved: readonly RingRows[];
++}
++
++/** Lists a ring's sides by rows `rowCm` high from its lowest vertex. */
++function rowsOf(ring: readonly XY[], rowCm: number): RingRows {
++  const box = boxOf(ring);
++  const rowOf = (y: number): number => Math.floor(quot(y - box[1], rowCm, 'length', 'side row'));
++  const sides: number[][] = [];
++  for (let i = 0; i < ring.length; i += 1) {
++    const a = ring[i];
++    const b = ring[i + 1 === ring.length ? 0 : i + 1];
++    const top = rowOf(Math.max(a.y, b.y));
++    while (sides.length <= top) sides.push([]);
++    for (let k = rowOf(Math.min(a.y, b.y)); k <= top; k += 1) sides[k].push(i);
++  }
++  return { ring, box, sides, rowOf };
++}
++
++/**
++ * `insideRing(ring, q, true)` read from q's own row: a side that does not span q's height neither holds q nor counts in
++ * the parity, so leaving it out changes nothing.
++ */
++function insideRows(r: RingRows, q: XY): boolean {
++  const { ring } = r;
++  let inside = false;
++  for (const i of r.sides[r.rowOf(q.y)] ?? []) {
++    const a = ring[i];
++    const b = ring[i + 1 === ring.length ? 0 : i + 1];
++    if (Math.min(a.y, b.y) > q.y || Math.max(a.y, b.y) < q.y) continue;
++    const o = orient2d(a.x, a.y, b.x, b.y, q.x, q.y);
++    if (o === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x)) return true;
++    if (a.y > q.y !== b.y > q.y && (b.y > a.y ? o > 0 : o < 0)) inside = !inside;
++  }
++  return inside;
++}
++
++/**
++ * `segmentMeetsRing(ring, a, b)` read from the edge's own rows: a side that meets ab shares a height with it, so it
++ * stands in one of the rows from ab's lower end to its upper one.
++ */
++function segmentMeetsRows(r: RingRows, a: XY, b: XY): boolean {
++  if (insideRows(r, a) || insideRows(r, b)) return true;
++  const { ring } = r;
++  const first = Math.max(0, r.rowOf(Math.min(a.y, b.y)));
++  const last = Math.min(r.sides.length - 1, r.rowOf(Math.max(a.y, b.y)));
++  for (let k = first; k <= last; k += 1) {
++    for (const i of r.sides[k]) {
++      if (segmentsMeet(a, b, ring[i], ring[i + 1 === ring.length ? 0 : i + 1])) return true;
++    }
++  }
++  return false;
++}
++
+ /**
+  * §4.3's edge cost of ab (cm-weighted): length × (1 + k_slope · slope²) × the water factor × the reservation factor,
+- * +∞ where impassable. `slope` is the rise over the run between the two ends' heights.
++ * +∞ where impassable. `slope` is the rise over the run between the two ends' heights. `rings` are `costs`' own rings
++ * with their rows: the same answer from fewer sides; without them every side of every ring is read.
+  */
+-export function edgeCost(costs: Costs, a: XY, b: XY, ha: number, hb: number, spacingCm: number, boxes?: { water: number[][]; reserved: number[][] }): number {
++export function edgeCost(costs: Costs, a: XY, b: XY, ha: number, hb: number, spacingCm: number, rings?: PreparedRings): number {
+   const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+   const slope = quot(Math.abs(hb - ha), len, 'length', 'edge slope');
+   let cost = len * (1 + costs.kSlope * slope * slope);
+   for (let r = 0; r < costs.reservations.length; r += 1) {
+-    if (boxes !== undefined && !boxMeets(boxes.reserved[r], a, b)) continue;
+-    if (segmentMeetsRing(costs.reservations[r].ring, a, b)) return Infinity;
++    if (rings === undefined ? segmentMeetsRing(costs.reservations[r].ring, a, b) : boxMeets(rings.reserved[r].box, a, b) && segmentMeetsRows(rings.reserved[r], a, b)) return Infinity;
+   }
+   let wet = false;
+   for (let w = 0; w < costs.water.faces.length && !wet; w += 1) {
+-    if (boxes !== undefined && !boxMeets(boxes.water[w], a, b)) continue;
+-    if (segmentMeetsRing(costs.water.faces[w], a, b)) wet = true;
++    if (rings === undefined ? segmentMeetsRing(costs.water.faces[w], a, b) : boxMeets(rings.water[w].box, a, b) && segmentMeetsRows(rings.water[w], a, b)) wet = true;
+   }
+   if (wet) {
+     if (!alongDeck(costs, a, b, spacingCm)) return Infinity;
+@@ -142,7 +210,8 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
      heights[i] = sampler.heightAt(points[i]);
      slope[i] = sampler.slopeAt(points[i]);
    }
-+  const land = landFactor(points);
-   const boxes = { water: costs.water.faces.map(boxOf), reserved: costs.reservations.map((r) => boxOf(r.ring)) };
+-  const boxes = { water: costs.water.faces.map(boxOf), reserved: costs.reservations.map((r) => boxOf(r.ring)) };
++  const land = landFactor(site);
++  const rings: PreparedRings = { water: costs.water.faces.map((f) => rowsOf(f, spacingCm)), reserved: costs.reservations.map((r) => rowsOf(r.ring, spacingCm)) };
  
    const interior = new Uint8Array(n);
-@@ -162,7 +164,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+   const rim = new Uint8Array(n);
+@@ -162,7 +231,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
        degree += 1;
        const a = points[i];
        const b = points[j];
 -      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes);
-+      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes) * land(a, b);
++      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, rings) * land(a, b);
        const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
        slot[6 * i + d] = targets.length;
        targets.push(j);
-@@ -237,6 +239,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+@@ -220,7 +289,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+ 
+   const water = new Uint8Array(n);
+   for (let w = 0; w < costs.water.faces.length; w += 1) {
+-    const box = boxes.water[w];
++    const box = rings.water[w].box;
+     for (let i = 0; i < n; i += 1) {
+       const p = points[i];
+       if (p.x < box[0] || p.x > box[2] || p.y < box[1] || p.y > box[3]) continue;
+@@ -237,6 +306,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
      }
    }
    const attachNodes = costs.reservations.map((r) => attachNodesOf(points, passable, r, near));
-+  const wide = wideOn() === 0 ? undefined : buildWide(points, adjacency, slot, weights, (u, v) => edgeCost(costs, points[u], points[v], heights[u], heights[v], spacingCm, boxes) * land(points[u], points[v]), (u, v) => costs.water.decks.length === 0 || !alongDeck(costs, points[u], points[v], spacingCm));
++  const wide = wideOn() === 0 ? undefined : buildWide(points, adjacency, slot, weights, (u, v) => edgeCost(costs, points[u], points[v], heights[u], heights[v], spacingCm, rings) * land(points[u], points[v]), (u, v) => costs.water.decks.length === 0 || !alongDeck(costs, points[u], points[v], spacingCm));
    return {
      spacingCm,
      jitterCm,
-@@ -256,6 +259,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+@@ -256,6 +326,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
      reservedNodes,
      attachNodes,
      costs,
@@ -4641,76 +4972,94 @@ index 653b7318..49f01700 100644
    };
  }
  
-@@ -285,3 +289,70 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
+@@ -285,3 +356,88 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
    for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * i + d] === j) return lattice.slot[6 * i + d];
    return -1;
  }
 +
 +/**
-+ * Trial (subject F): what the land adds to the cost of an edge. LANDF = 1: a smooth random factor (wavelength LANDW metres);
-+ * LANDF = 2: the grain of the land, furlongs of LANDW metres, each with a direction that turns slowly from one to the next, an edge
-+ * along it at its bare cost and one across it at (1 + strength). LANDS is the strength in hundredths; absent, the factor is 1.
++ * Trial (subject F): what the land adds to the cost of an edge: the grain of the land (furlongs of 250 m, each with one direction that
++ * turns slowly from one to the next) and its quality (cells of 1 500 m), all numbers drawn once from 'site.land' before the first edge.
 + */
-+function landFactor(points: readonly LatticePoint[]): (a: LatticePoint, b: LatticePoint) => number {
-+  const G = globalThis as { __LANDF?: number; __LANDS?: number; __LANDW?: number; __LANDL?: number };
-+  const slow = ((G as { __LANDG?: number }).__LANDG ?? 0) * 0.01;
-+  if ((G.__LANDF === undefined || !G.__LANDS) && slow === 0) return () => 1;
++function landFactor(site: Site): (a: LatticePoint, b: LatticePoint) => number {
++  const G = globalThis as { __LANDF?: number; __LANDS?: number; __LANDG?: number };
++  if (G.__LANDF === undefined) return () => 1;
 +  const s = (G.__LANDS ?? 0) * 0.01;
-+  const w = (G.__LANDW ?? 250) * 100;
-+  let h0 = 2166136261;
-+  for (let i = 0; i < 40; i += 1) h0 = Math.imul(h0 ^ (points[i * 7].x * 31 + points[i * 7].y), 16777619) >>> 0;
-+  const rnd = (ix: number, iy: number, k: number): number => {
-+    let h = Math.imul(h0 ^ Math.imul(ix + 5000, 374761393) ^ Math.imul(iy + 5000, 668265263) ^ Math.imul(k + 1, 2147483647), 1274126177) >>> 0;
-+    h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
-+    h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0;
-+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-+  };
-+  // Smooth value noise in [-1, 1] at cell size c, layer k.
-+  const noise = (x: number, y: number, c: number, k: number): number => {
-+    const gx = Math.floor(x / c);
-+    const gy = Math.floor(y / c);
++  const slow = (G.__LANDG ?? 0) * 0.01;
++  if (s === 0 && slow === 0) return () => 1;
++  const rng = site.stream(CONCERNS['site.land']);
++  const [w, big, far, off] = [25_000, 120_000, 150_000, 40_000];
++  const xs = site.frameRing.map((p) => p.x);
++  const ys = site.frameRing.map((p) => p.y);
++  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
++  const uniform = (): number => rng.float01();
++  // The furlongs: every square that touches the frame, and one more on every side.
++  const [gx0, gx1, gy0, gy1] = [Math.floor(x0 / w) - 1, Math.floor(x1 / w) + 1, Math.floor(y0 / w) - 1, Math.floor(y1 / w) + 1];
++  const nx = gx1 - gx0 + 1;
++  const px: number[] = [];
++  const py: number[] = [];
++  const pu: number[] = [];
++  for (let j = gy0; j <= gy1; j += 1) for (let i = gx0; i <= gx1; i += 1) {
++    px.push((i + 0.15 + 0.7 * uniform()) * w);
++    py.push((j + 0.15 + 0.7 * uniform()) * w);
++    pu.push(2 * uniform() - 1);
++  }
++  const smooth = (c: number, lx: number, hx: number, ly: number, hy: number): ((x: number, y: number) => number) => {
++    const [ax, bx, ay, by] = [Math.floor(lx / c), Math.floor(hx / c) + 1, Math.floor(ly / c), Math.floor(hy / c) + 1];
++    const m = bx - ax + 1;
++    const v: number[] = [];
++    for (let j = ay; j <= by; j += 1) for (let i = ax; i <= bx; i += 1) v.push(2 * uniform() - 1);
 +    const q = (t: number): number => t * t * t * (t * (t * 6 - 15) + 10);
-+    const u = q(x / c - gx);
-+    const v = q(y / c - gy);
-+    const at = (i: number, j: number): number => 2 * rnd(gx + i, gy + j, k) - 1;
-+    return (at(0, 0) * (1 - u) + at(1, 0) * u) * (1 - v) + (at(0, 1) * (1 - u) + at(1, 1) * u) * v;
++    return (x, y) => {
++      const ix = Math.floor(x / c);
++      const iy = Math.floor(y / c);
++      const a = q(x / c - ix);
++      const b = q(y / c - iy);
++      const k = (iy - ay) * m + ix - ax;
++      return (v[k] * (1 - a) + v[k + 1] * a) * (1 - b) + (v[k + m] * (1 - a) + v[k + m + 1] * a) * b;
++    };
 +  };
-+  // Measurement only: a slow change of the land's quality across the whole town (cells of 1 500 m).
-+  const far = slow === 0 ? () => 1 : (a: LatticePoint, b: LatticePoint): number => Math.exp(slow * 2 * noise((a.x + b.x) / 2 + 40_000, (a.y + b.y) / 2 + 40_000, 150_000, 7));
-+  if (G.__LANDF === undefined) return far;
-+  if (G.__LANDF === 1) return (a, b) => far(a, b) * Math.exp(s * 2 * noise((a.x + b.x) / 2, (a.y + b.y) / 2, w / 2, 0));
-+  // The furlong a point lies in: the nearest of the jittered cell centres; its direction, read at that centre.
-+  const big = (G.__LANDL ?? 1200) * 100;
-+  const memo = new Map<number, number>();
-+  const dirAt = (x: number, y: number): number => {
-+    const gx = Math.floor(x / w);
-+    const gy = Math.floor(y / w);
++  const turn = smooth(big, gx0 * w, (gx1 + 1) * w, gy0 * w, (gy1 + 1) * w);
++  const good = smooth(far, x0 + off - w, x1 + off + w, y0 + off - w, y1 + off + w);
++  const sn = px.map((_, k) => dmath.sin(Math.PI * (1.6 * turn(px[k], py[k]) + 0.12 * pu[k])));
++  const cs = px.map((_, k) => dmath.cos(Math.PI * (1.6 * turn(px[k], py[k]) + 0.12 * pu[k])));
++  (globalThis as { __LDIR?: unknown }).__LDIR = (x: number, y: number): number => Math.atan2(sn[at(x, y)], cs[at(x, y)]);
++  const at = (x: number, y: number): number => {
++    const [i0, j0] = [Math.floor(x / w), Math.floor(y / w)];
 +    let best = Infinity;
-+    let th = 0;
-+    for (let j = -1; j <= 1; j += 1) for (let i = -1; i <= 1; i += 1) {
-+      const cx = (gx + i + 0.15 + 0.7 * rnd(gx + i, gy + j, 1)) * w;
-+      const cy = (gy + j + 0.15 + 0.7 * rnd(gx + i, gy + j, 2)) * w;
-+      const d = (cx - x) * (cx - x) + (cy - y) * (cy - y);
-+      if (d >= best) continue;
-+      best = d;
-+      const key = (gx + i + 5000) * 10000 + gy + j + 5000;
-+      let t = memo.get(key);
-+      if (t === undefined) {
-+        t = Math.PI * (1.6 * noise(cx, cy, big, 3) + 0.12 * (2 * rnd(gx + i, gy + j, 4) - 1));
-+        memo.set(key, t);
-+      }
-+      th = t;
++    let k = 0;
++    for (let j = j0 - 1; j <= j0 + 1; j += 1) for (let i = i0 - 1; i <= i0 + 1; i += 1) {
++      if (i < gx0 || i > gx1 || j < gy0 || j > gy1) continue;
++      const q = (j - gy0) * nx + i - gx0;
++      const d = (px[q] - x) * (px[q] - x) + (py[q] - y) * (py[q] - y);
++      if (d < best) [best, k] = [d, q];
 +    }
-+    return th;
++    return k;
 +  };
-+  (globalThis as { __LDIR?: unknown }).__LDIR = dirAt;
 +  return (a, b) => {
-+    const t = dirAt((a.x + b.x) / 2, (a.y + b.y) / 2);
-+    const dx = b.x - a.x;
-+    const dy = b.y - a.y;
-+    const across = -Math.sin(t) * dx + Math.cos(t) * dy;
-+    return far(a, b) * (1 + (s * across * across) / (dx * dx + dy * dy));
++    const [mx, my] = [(a.x + b.x) / 2, (a.y + b.y) / 2];
++    const k = at(mx, my);
++    const [dx, dy] = [b.x - a.x, b.y - a.y];
++    const across = -sn[k] * dx + cs[k] * dy;
++    return dmath.exp(2 * slow * good(mx + off, my + off)) * (1 + (s * across * across) / (dx * dx + dy * dy));
 +  };
++}
++
++/** Trial: after the middle nodes moved, every edge's length at its points, and the bounds lowered to the least weight over it. */
++export function remeasure(lattice: Lattice): void {
++  const { points: P, adjacency: A, slot } = lattice;
++  const L = (u: number, v: number): number => Math.sqrt((P[u].x - P[v].x) ** 2 + (P[u].y - P[v].y) ** 2);
++  for (let u = 0; u < P.length; u += 1) {
++    for (let d = 0; d < 6; d += 1) {
++      const e = slot[6 * u + d];
++      if (e === -1) continue;
++      lattice.length[e] = L(u, A[6 * u + d]);
++      const w = lattice.graph.weights[e];
++      if (w < Infinity) lattice.minCostPerCm = Math.min(lattice.minCostPerCm, w / lattice.length[e]);
++    }
++    const W = lattice.wide;
++    if (W !== undefined) for (let k = 12 * u + 6; k < 12 * u + 12; k += 1) if (W.to[k] !== -1) (W as { min: number }).min = Math.min(W.min, W.w[k] / L(u, W.to[k]));
++  }
 +}
 diff --git a/plat/packages/layout/src/siting/levelset.ts b/plat/packages/layout/src/siting/levelset.ts
 index 21ce7445..c42bd4d0 100644
@@ -5091,7 +5440,7 @@ index 00000000..3a3dff9c
 +  return { selected: best.sel, share: value, level: best.level, rimAt: opts.first === true ? CROSS_MIN : 0.5, filled: best.filled };
 +}
 diff --git a/plat/packages/layout/src/siting/routes.ts b/plat/packages/layout/src/siting/routes.ts
-index c434004f..324a7aea 100644
+index c434004f..8a22df24 100644
 --- a/plat/packages/layout/src/siting/routes.ts
 +++ b/plat/packages/layout/src/siting/routes.ts
 @@ -8,6 +8,7 @@
@@ -5190,14 +5539,14 @@ index c434004f..324a7aea 100644
 +        const low = lattice.wide.min;
 +        const straight = wideCourse(lattice, { sources: [{ node: pick.node, cost: 0 }], target: to, open, ...apart });
 +        const cheap = wideCourse(lattice, { sources: [{ node: pick.node, cost: 0 }], target: side, open, ...apart, bound: (u) => low * Math.max(0, toFrame(lattice, lattice.points[u].x, lattice.points[u].y) - lattice.rimInsetCm) });
-+        if (straight !== null && (cheap === null || straight.cost * far(cheap.nodes[cheap.nodes.length - 1]) <= 1.5 * cheap.cost * far(to))) outward = straight.nodes;
++        if (straight !== null && (cheap === null || straight.cost * far(cheap.nodes[cheap.nodes.length - 1]) <= (((globalThis as { __KEEP?: number }).__KEEP ?? 250) * 0.01) * cheap.cost * far(to))) outward = straight.nodes;
 +        else if (cheap !== null) outward = cheap.nodes;
 +        else if (rad !== null && rad.ok) outward = rad.value.nodes;
 +      } else {
 +      const w = lattice.wide === undefined ? null : wideCourse(lattice, { sources: [{ node: pick.node, cost: 0 }], target: to, open: (u) => blocked[u] === 0 || u === pick.node, ...apart });
 +      const radNodes = w !== null ? w.nodes : rad !== null && rad.ok ? rad.value.nodes : null;
 +      const radCost = w !== null ? w.cost : rad !== null && rad.ok ? rad.value.cost : Infinity;
-+      if (radNodes !== null && radCost * far(outward[outward.length - 1]) <= 1.5 * out.value.cost * far(to)) outward = radNodes;
++      if (radNodes !== null && radCost * far(outward[outward.length - 1]) <= (((globalThis as { __KEEP?: number }).__KEEP ?? 250) * 0.01) * out.value.cost * far(to)) outward = radNodes;
 +      }
 +    }
      const end = lattice.points[outward[outward.length - 1]];
@@ -5240,10 +5589,10 @@ index c434004f..324a7aea 100644
    return { routes: solved.routes, unserved: solved.unserved, charged: tree.settled + solved.charged };
  }
 diff --git a/plat/packages/layout/src/siting/slice.ts b/plat/packages/layout/src/siting/slice.ts
-index ac5652ee..2f13466d 100644
+index ac5652ee..107a8f4d 100644
 --- a/plat/packages/layout/src/siting/slice.ts
 +++ b/plat/packages/layout/src/siting/slice.ts
-@@ -20,12 +20,14 @@
+@@ -20,13 +20,15 @@
  // the attraction distance of the reservation are selected whole, so the boundary S3's trace pins never crosses the core
  // it must enclose (§4.2 S3 (9), F-WALL) — where T alone already holds them (every flat CITY seed), nothing moves. The
  // gates and the committed outline read that set from one derivation (`stageOneSet`; round S6, N-s4c-1).
@@ -5256,10 +5605,12 @@ index ac5652ee..2f13466d 100644
  import { fieldT, stageThreshold, type FieldOptions } from './field.js';
  import { gateCount, gatePicks, gatesOnBoundary } from './gates.js';
 -import { bearingCdeg, HA_CM2, quot } from './geom.js';
+-import { buildLattice, inWater, siteCosts } from './lattice.js';
 +import { bearingCdeg, distToSegment2, HA_CM2, latticeAt, quot } from './geom.js';
- import { buildLattice, inWater, siteCosts } from './lattice.js';
++import { buildLattice, remeasure, inWater, siteCosts } from './lattice.js';
  import { levelSet } from './levelset.js';
  import { plaza as drawPlaza } from './plaza.js';
+ import { gateRoutes, plazaTree, rerouteOutside, resolveOffDecks } from './routes.js';
 @@ -69,7 +71,13 @@ function reservedRings(lattice: Lattice): LatticePoint[][] {
   * two always carry the rings kept clear (`reservedRings`) and never read two selections. No pins is the pins absent.
   */
@@ -5309,7 +5660,7 @@ index ac5652ee..2f13466d 100644
          work += again.charged;
          unserved.push(...again.unserved);
          if (again.routes.length === 1) {
-@@ -235,9 +255,35 @@ function finish(
+@@ -235,9 +255,37 @@ function finish(
  ): S3Slice {
    // The gates (a route that never leaves the selection gives none: reported with the unserved).
    const gates: Gate[] = [];
@@ -5342,11 +5693,13 @@ index ac5652ee..2f13466d 100644
 +    const hold = Uint8Array.from(near);
 +    for (let u = 0; u < near.length; u += 1) if (near[u] === 1) for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] !== -1) hold[lattice.adjacency[6 * u + d]] = 1;
 +    (globalThis as { __MOVED?: number }).__MOVED = straighten(lattice, routes.map((q) => q.nodes), (u) => hold[u] === 1);
++    remeasure(lattice);
++    if (b.field.lattice !== lattice) throw new Error('two lattices');
 +  }
    const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
    const destinations: Destination[] = [];
    thePlaza.ring.forEach((p: LatticePoint, i: number) => destinations.push({ id: `plaza:0/attach:${String(i)}`, kind: 'plaza_attach', at: p }));
-@@ -266,3 +312,24 @@ function finish(
+@@ -266,3 +314,24 @@ function finish(
      },
    };
  }
@@ -6039,6 +6392,94 @@ index 273224e9..69d46bf5 100644
          prev = cur;
          cur = nx;
        }
+diff --git a/plat/packages/site/src/water/outfalls.ts b/plat/packages/site/src/water/outfalls.ts
+index e7256cfc..d99a3a0c 100644
+--- a/plat/packages/site/src/water/outfalls.ts
++++ b/plat/packages/site/src/water/outfalls.ts
+@@ -17,8 +17,8 @@
+ import type { Outfall, OutfallInto, PointCm, Terrain, WaterBody } from '@plat/model';
+ import { cellIndexAt, rasterise, type XY } from '../hydro/course.js';
+ import { D8_DX, D8_DY } from '../hydro/field.js';
+-import { centreX, centreY } from '../terrain/grid.js';
+-import { footOn, insideRings, lineOf, lp, nearestOnLine, quot, type Reach } from './geometry.js';
++import { centreX, centreY, type CellGrid } from '../terrain/grid.js';
++import { footOn, lineOf, lp, nearestOnLine, quot, type Reach } from './geometry.js';
+ import type { WaterReach } from './types.js';
+ 
+ /** What `outfalls` reads besides the terrain and the water: the arena and the stretch length (cm). */
+@@ -85,6 +85,53 @@ function bankSegments(r: WaterReach, reach: Reach): [XY, XY][] {
+   return out;
+ }
+ 
++/**
++ * Writes `ri` into `bodyOf` for each cell of `g` that has no body yet and whose centre lies inside the ring set by the
++ * even-odd rule, a centre on a ring outside: `insideRings` for every such cell. The centres of a row share one y, and a
++ * side that does not span it neither holds a centre of the row nor counts in its parity: the sides are listed once by
++ * the rows their closed spans of heights hold, and a centre reads its own row's, with `insideRings`' expressions.
++ */
++function claimCells(g: CellGrid, rings: readonly (readonly XY[])[], ri: number, bodyOf: number[]): void {
++  const ys = Array.from({ length: g.rows }, (_, j) => centreY(g, j));
++  const rows: [XY, XY][][] = ys.map(() => []);
++  for (const ring of rings) {
++    const n = ring.length;
++    for (let i = 0; i < n; i += 1) {
++      const a = ring[i];
++      const b = ring[i + 1 === n ? 0 : i + 1];
++      const bottom = Math.min(a.y, b.y);
++      const top = Math.max(a.y, b.y);
++      // the first row at or above the side's lower end (`ys` ascends)
++      let j = 0;
++      for (let end = g.rows; j < end; ) {
++        const mid = (j + end) >> 1;
++        if (ys[mid] < bottom) j = mid + 1;
++        else end = mid;
++      }
++      for (; j < g.rows && ys[j] <= top; j += 1) rows[j].push([a, b]);
++    }
++  }
++  for (let j = 0; j < g.rows; j += 1) {
++    if (rows[j].length === 0) continue;
++    const y = ys[j];
++    for (let i = 0; i < g.cols; i += 1) {
++      const c = j * g.cols + i;
++      if (bodyOf[c] >= 0) continue;
++      const x = centreX(g, i);
++      let inside = false;
++      for (const [a, b] of rows[j]) {
++        const o = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
++        if (o === 0 && Math.min(a.x, b.x) <= x && x <= Math.max(a.x, b.x)) {
++          inside = false;
++          break;
++        }
++        if (a.y > y !== b.y > y && (b.y > a.y ? o > 0 : o < 0)) inside = !inside;
++      }
++      if (inside) bodyOf[c] = ri;
++    }
++  }
++}
++
+ /** S1 (9)'s `outfalls(terrain, bodies)` (see the header): the terrain's outfalls for the reaches. */
+ export function outfalls(terrain: Terrain, bodies: readonly WaterReach[], opts: OutfallOptions): Outfall[] {
+   const g = terrain.hydro;
+@@ -95,17 +142,7 @@ export function outfalls(terrain: Terrain, bodies: readonly WaterReach[], opts:
+   // array, never an Int32Array: terrain/range.ts is @plat/site's one door for Int32Array cell writes (M0-e-01,
+   // test/terrain/range.test.ts; held here by test/water/one-door.test.ts)
+   const bodyOf: number[] = Array.from({ length: n }, () => -1);
+-  for (let ri = 0; ri < bodies.length; ri += 1) {
+-    const rings = bodies[ri].parts.flatMap((p) => p.rings);
+-    for (let j = 0; j < g.rows; j += 1) {
+-      const y = centreY(g, j);
+-      for (let i = 0; i < g.cols; i += 1) {
+-        const c = j * g.cols + i;
+-        if (bodyOf[c] >= 0) continue;
+-        if (insideRings(rings, { x: centreX(g, i), y })) bodyOf[c] = ri;
+-      }
+-    }
+-  }
++  for (let ri = 0; ri < bodies.length; ri += 1) claimCells(g, bodies[ri].parts.flatMap((p) => p.rings), ri, bodyOf);
+   for (let ri = 0; ri < bodies.length; ri += 1) {
+     const course = bodies[ri].body.course ?? [];
+     if (course.length === 0) continue;
 diff --git a/plat/tools/vitest/fast-check.setup.mjs b/plat/tools/vitest/fast-check.setup.mjs
 index b5343714..2089c3a4 100644
 --- a/plat/tools/vitest/fast-check.setup.mjs
