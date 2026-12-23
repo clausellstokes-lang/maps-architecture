@@ -50,6 +50,20 @@ def run(cmd, cwd=R):
     return r.returncode, (r.stdout + r.stderr)
 
 
+def owns_kept(name, given):
+    """The owns a record is re-landed with: those given, and every path the HEAD's record of that name owns that still stands
+    (J874: at the hundred and twenty-fifth landing a notes record given its notes path alone lost five evidence files, and no
+    record claimed them any more). No owns given = the item's own, from M0-work.json: nothing to add."""
+    if not given:
+        return []
+    old = git('show', f'HEAD:plat/docs/build/landed/{name}.json', check=False)
+    paths = [o.split(' ')[0] for o in json.loads(old).get('owns', [])] if old else []
+    more = [p for p in paths if p not in given and os.path.exists(f'{R}/{p}')]
+    if more:
+        print(f'  owns of {name} kept from the HEAD\'s record:', ', '.join(more))
+    return list(given) + more
+
+
 def ledger_rows(text, prefix):
     return [l for l in text.splitlines(keepends=True) if l.startswith(f'| {prefix}-')]
 
@@ -266,7 +280,7 @@ def land(args):
     for rec in list(args.pre_records) + list(args.records):
         parts = rec.split('=')
         name, lane = parts[0], parts[1]
-        owns = ''.join(f' --owns {o}' for o in parts[2].split(',')) if len(parts) > 2 else ''
+        owns = ''.join(f' --owns {o}' for o in owns_kept(name, parts[2].split(',') if len(parts) > 2 else []))
         fp = f'{R}/plat/docs/build/landed/{name}.json'
         have = json.load(open(fp, encoding='utf-8')).get('lanes', []) if os.path.isfile(fp) else []
         for carried in [x for x in head_lanes.get(name, []) if x not in have and x != lane]:
@@ -286,11 +300,14 @@ def land(args):
         print('verify', name, '|', (lines[-1] if lines else '')[:160])
         if rc != 0:
             sys.exit(f'verify failed for {name}')
-    # the WHOLE verify too (J789): a row or a path that no record claims fails only this one
+    # the WHOLE verify too (J789): a row or a path that no record claims fails only this one. A failure of it, or of the scan, is
+    # said again in the last line and ends the tool with an error (J874: it stood in the middle of the log and was pushed unread)
+    bad = []
     rc, out = run('corepack pnpm landed:verify -- flow-7', cwd=f'{R}/plat')
     lines = [l for l in out.strip().splitlines() if 'ELIFECYCLE' not in l and 'landed:verify note' not in l]
     print('verify WHOLE |', (lines[-1] if lines else '')[:200])
     if rc != 0:
+        bad.append('the whole landed:verify FAILS')
         print('WARNING: the whole landed:verify FAILS on this tree — read it before the commit is pushed:')
         for l in lines[-6:]:
             print('   ', l[:300])
@@ -299,6 +316,7 @@ def land(args):
     lines = [l for l in out.splitlines() if ' hits (' in l or ' unreviewed' in l]
     print('content scan |', (lines[-1] if lines else out.strip()[-200:])[:200])
     if rc != 0:
+        bad.append('the content scan has an unreviewed hit')
         print('WARNING: the content scan has an unreviewed hit — reword the text or review the hit before the commit is pushed:')
         for l in [l for l in out.splitlines() if l.startswith('UNREVIEWED') or 'unreviewed' in l][:12]:
             print('   ', l[:200])
@@ -337,6 +355,8 @@ def land(args):
     # 6. commit
     git('commit', '-q', '-F', args.msg)
     print('landing commit', git('rev-parse', '--short', 'HEAD').strip())
+    if bad:
+        sys.exit('NOT CLEAN, DO NOT PUSH YET: ' + '; '.join(bad) + ' (see the WARNING above)')
 
 
 def main():
