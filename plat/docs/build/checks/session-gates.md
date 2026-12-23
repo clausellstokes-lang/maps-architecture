@@ -9,6 +9,15 @@ Steps: install, lint, the content scan, build, the whole `landed:verify`; NEAR =
 every test that reaches a changed source, at 1 000 cases and one seed; SCANS = the tests that read sources from disk, which RELATED cannot
 see; FULL-ONLY = the strength-gated cells RELATED reached, at full strength.
 
+## Four gates from before this file, in short (read from the gate containers' reports, 2026-12-23)
+
+| gate | commit | covers | steps | reds, every one covered |
+|---|---|---|---|---|
+| c01s6 | a2210560 | M0-c-01 S6 | lint, build, verify 0 (502 records); NEAR 132 of 132; RELATED 3 500 of 3 501; SCANS 362 of 368 | the canary; J176 five; `site/test/terrain/range.test.ts` (repaired at 2706a59e); FULL-ONLY: Q202's seven |
+| router-lints | b9601328 | M0-c-05 S6, M0-d-07 S2, M0-k-06 S2, M0-a-05 S14 to S16, session/appendix-b-1, session/older-rows-1 | lint, build, verify 0 (510 records); NEAR 1 684 of 1 684; RELATED 7 847 of 7 857 (1 skipped); SCANS 171 of 176 | the canary; Q152's six; `kernel/test/facade/stubs.test.ts` (3606a8e8's own, repaired at 0b2666e3); range.test.ts; J176 five; FULL-ONLY: Q202's seven |
+| k07, two halves | da175cc6 | M0-k-07 F0 | lint, build, verify 0 (514 records); scan 120 hits, 0 unreviewed; NEAR 231 of 231; RELATED 1 113 of 1 114 and 961 of 961; SCANS 197 of 204 and 255 of 255 | the canary; stubs.test.ts; range.test.ts; J176 five |
+| notes2-c05s7 | 6f628d35 | M0-c-05 S7, session/notes-rows-1 | lint, scan, build, verify 0 (515 records); NEAR 1 058 of 1 067; RELATED 2 368 of 2 369; SCANS 454 of 461 | J176's thirteen; the canary; stubs.test.ts (twice); range.test.ts |
+
 ## role2 @ 38818d11: M0-a-02 S4, M0-a-06 S10, their seams, session/shape-rows-1 (2026-12-22 to 23, two halves)
 
 | step | half 1 (seed 1797977127, `linux:Intel(R) Xeon(R) Processor @ 2.80GHz:4cpu:16gib`) | half 2 (seed 1797976715, `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`) |
@@ -42,6 +51,11 @@ tests (J176: calibrate 3, host 2); (g) Q202. **Read: no red is the landings'.**
 
 | commit | what | tests | outcome |
 |---|---|---|---|
+| 501280c7 | M0-t-00 S2 | 94 tests | green |
+| 9eb3e4f0 | M0-a-11 S8 | 238 tests | green |
+| 473f3b2b | M0-e-06 S5 with session/crossing-tests-1 | 180 of 181 tests | the canary alone |
+| 4d924a3b | M-1's reference data | 796 tests, `baselines:check` | green; the content scan's hits were read at f4cc6580 (Q218) |
+| 41340881 | M0-a-04 S8, M0-d-08 S3, M0-f-02a S5 | 566 tests | green |
 | 111ffde6 | M0-e-04 S6 (tests' time limits) | the round's own files | green |
 | bc1ed39e | M0-x-04 S4 (the base's report) | the round's own files and the runner's | green |
 | 0375227b | session/s1-speed-1 with M0-b-02 S3 (8ae54c8b) | 46 files, 528 tests | green; its RELATED runs with the next pair |
