@@ -1,0 +1,81 @@
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { streamFromKey } from '@plat/kernel';
+import { rungProfile } from '@plat/tables';
+import fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+import { arcLengths, rasterGeom, rasterise, runRivers, widthCm, type XY } from '../../src/hydro/index.js';
+import { carveJoint, JointBed } from '../../src/hydro/carve.js';
+import { easeWidths } from '../../src/hydro/strategy.js';
+import { buildTerrain, GROUND_KEY, siteFrame, terrainParams } from '../../src/terrain/index.js';
+import * as F from './fixtures.js';
+import { CITY, courseOf, heightsOf, riverBp, siteContext, TABLES, terrainFrom } from './support.js';
+const G = globalThis as any;
+const OUT = '/home/user/maps-scratch/readers/e02s6/pins.jsonl';
+writeFileSync(OUT, '');
+const line = (d: number[]): number[] => d.reduce((a, s) => [...a, a[a.length - 1] + s], [0]);
+const PINS: Record<string, () => void> = {
+  a_one: () => expect(easeWidths([1000, 1000, 1000, 1000, 1000, 2000, 2000], line([1000, 1000, 1000, 1000, 1000, 1000]))).toEqual([1000, 1000, 1250, 1500, 1750, 2000, 2000]),
+  a_two: () => expect(easeWidths([1000, 1000, 1600, 1600, 1600, 2000, 2000], line([1000, 1000, 1000, 1000, 1000, 1000]))).toEqual([1100, 1350, 1600, 1600, 1750, 2000, 2000]),
+  a_two_noTail: () => expect(easeWidths([1000, 1000, 1600, 1600, 1600, 2000], line([1000, 1000, 1000, 1000, 1000]))).toEqual([1100, 1350, 1600, 1600, 1750, 2000]),
+  a_uneven: () => expect(easeWidths([1000, 1000, 1000, 2000], line([400, 1200, 2000]))).toEqual([1100, 1200, 1500, 2000]),
+  a_none: () => { const w = [1000, 1010, 1100, 1100]; expect(easeWidths(w, line([1000, 1000, 1000]))).toEqual([1000, 1010, 1100, 1100]); },
+  a_short: () => { expect(easeWidths([700], [0])).toEqual([700]); expect(easeWidths([700, 1700], [0, 1000])).toEqual([1450, 1700]); },
+  a_tie: () => expect(easeWidths([1000, 1000, 1000], [0, 2, 4])).toEqual([1000, 1000, 1000]),
+  a_round: () => expect(easeWidths([1000, 2000], [0, 1002])).toEqual([1750, 2000]),
+  b: () => fc.assert(fc.property(fc.array(fc.record({ g: fc.oneof(fc.constant(0), fc.integer({ min: 0, max: 30 }), fc.integer({ min: 0, max: 3000 })), dx: fc.integer({ min: -1500, max: 1500 }), dy: fc.integer({ min: -1500, max: 1500 }) }), { minLength: 1, maxLength: 40 }), (ps) => {
+    const c: XY[] = []; const w: number[] = []; let x = 0; let y = 0; let v = 300;
+    for (const p of ps) { x += p.dx; y += p.dy; v += p.g; c.push({ x, y }); w.push(v); }
+    const arcs = arcLengths(c); const e = easeWidths(w, arcs); const n = w.length;
+    expect(e[n - 1]).toBe(w[n - 1]);
+    for (let i = 0; i < n; i += 1) {
+      expect(e[i]).toBeGreaterThanOrEqual(w[i]);
+      if (i + 1 < n) {
+        expect(e[i + 1]).toBeGreaterThanOrEqual(e[i]);
+        const lim = (arcs[i + 1] - arcs[i]) / 4 + 0.5;
+        expect(e[i + 1] - e[i]).toBeLessThanOrEqual(lim);
+        if (e[i] > w[i]) expect(e[i + 1] - (e[i] - 1)).toBeGreaterThanOrEqual(lim - 1e-9);
+      }
+      let max = -Infinity; for (let k = i; k < n; k += 1) max = Math.max(max, w[k] - (arcs[k] - arcs[i]) / 4);
+      expect(Math.abs(e[i] - max)).toBeLessThanOrEqual((n - 1 - i) / 2 + 1e-6);
+    }
+  })),
+};
+/** The law's profile, the test's own reading of the final record. */
+function law(t: any, course: XY[], stop: Set<number> | null, band: readonly [number, number], cellCm: number): number[] {
+  const g = t.hydro; const cells = rasterise(g, course, true).cells; const cut = stop === null ? cells : cells.slice(0, Math.max(0, cells.findIndex((c) => stop.has(c)) < 0 ? cells.length : cells.findIndex((c) => stop.has(c))));
+  const at = new Map(cut.map((c, k) => [c, k])); let acc = 1; let last = -1; const out: number[] = [];
+  for (const p of course) { const c = Math.floor((p.y - g.originY) / g.cellCm) * g.cols + Math.floor((p.x - g.originX) / g.cellCm); const cc = Math.min(g.rows - 1, Math.floor((p.y - g.originY) / g.cellCm)) * g.cols + Math.min(g.cols - 1, Math.floor((p.x - g.originX) / g.cellCm)); void c; const k = at.get(cc); if (k !== undefined && k >= last) { last = k; acc = Math.max(acc, t.flowAccum[cc]); } out.push(widthCm(CITY, acc, cellCm, band)); }
+  return out;
+}
+const R3: any = { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }] };
+const ff = siteFrame({}, rungProfile('CITY'), TABLES);
+const big = new Map<string, any>();
+function relief(coarse: boolean, mouth?: string): any {
+  const k = JSON.stringify([coarse, mouth, G.MUT]); if (big.has(k)) return big.get(k);
+  if (!ff.ok) throw new Error('f');
+  const b = buildTerrain({ id: 'terrain:relief', key: GROUND_KEY, frame: ff.value, params: terrainParams(TABLES, 'CITY'), epoch: 0 }, R3, streamFromKey([3000, 0, 0, 0])); if (!b.ok) throw new Error('t');
+  const t: any = b.value; const before = Int32Array.from(t.heightCm); G.LAW = [];
+  const r: any = runRivers({ size: {}, site: { river: mouth ? { mouth } : {} } } as any, t, { bodies: [], bridges: [] }, siteContext(3000), { hydroCoarsen: coarse }); if (!r.ok) throw new Error('r');
+  const v = { t, before, body: r.value.water.bodies[0], LAW: G.LAW }; big.set(k, v); return v;
+}
+const ownEase = (w: number[], arcs: Float64Array): number[] => { const o = [...w]; for (let v = o.length - 2; v >= 0; v -= 1) o[v] = Math.max(o[v], Math.round(o[v + 1] - (arcs[v + 1] - arcs[v]) / 4)); return o; };
+for (const coarse of [false, true]) {
+  PINS[`c_law_ease_${coarse}`] = () => { const r = relief(coarse); const c = courseOf(r.body); const l = law(r.t, c, null, CITY.riverBandCm, coarse ? CITY.hydroCoarseCellCm : CITY.hydroCellCm); expect(l).toEqual(r.LAW[0]); expect(Math.max(...l.slice(1).map((w, i) => w / l[i]))).toBeGreaterThan(1.6); expect([...r.body.widthProfile]).toEqual(ownEase(l, arcLengths(c))); };
+  PINS[`c_carve_${coarse}`] = () => { const r = relief(coarse); const c = courseOf(r.body); const t2 = { ...r.t, heightCm: Int32Array.from(r.before) }; const j = new JointBed(r.before, CITY.carveMaxCm); j.add(rasterise(rasterGeom(r.t), c, true).cells); carveJoint(t2, r.before, j, [{ course: c, halfWidthCm: [...r.body.widthProfile].map((w: number) => w / 2) }], CITY.carveMaxCm); expect(Buffer.from(t2.heightCm.buffer).equals(Buffer.from(r.t.heightCm.buffer))).toBe(true); };
+  PINS[`c_estuary_last_${coarse}`] = () => { const p = relief(coarse); const m = relief(coarse, 'estuary'); const a = [...p.body.widthProfile] as number[]; const b = [...m.body.widthProfile] as number[]; expect(b[b.length - 1]).toBe(Math.round(p.LAW[0][a.length - 1] * 2.5)); };
+  PINS[`c_estuary_all_${coarse}`] = () => { const p = relief(coarse); const m = relief(coarse, 'estuary'); const a = [...p.body.widthProfile] as number[]; const b = [...m.body.widthProfile] as number[]; const arcs = arcLengths(courseOf(p.body)); const T = arcs[arcs.length - 1]; expect(b).toEqual(a.map((w, v) => Math.round(w * (1 + 1.5 * Math.max(0, (arcs[v] - (T - 40000)) / 40000))))); };
+}
+function small(h: any, river: any, seed: number, coarse: boolean): any { const t = terrainFrom(F.SMALL, h); G.LAW = []; const before = heightsOf(t); const r: any = runRivers(riverBp(F.SMALL, river), t, { bodies: [], bridges: [] }, siteContext(seed), { hydroCoarsen: coarse }); if (!r.ok) throw new Error('r'); return { t, before, bodies: r.value.water.bodies, LAW: G.LAW, rivers: r.value.report.rivers }; }
+PINS.c_trib = () => { const r = small(F.basin, { inflowBearingCdeg: 32000, tributaries: [{ inflowBearingCdeg: 5000 }] }, 1, false); const [m, tr] = r.bodies; const stop = new Set(rasterise(r.t.hydro, courseOf(m), true).cells); const l = law(r.t, courseOf(tr), stop, CITY.tributaryBandCm, 2500); expect(l).toEqual(r.LAW[1]); expect(r.rivers[1].outfall).toBe('join'); expect([...tr.widthProfile]).toEqual(ownEase(l, arcLengths(courseOf(tr)))); expect([...tr.widthProfile]).not.toEqual(l); };
+const viol = (w: number[], arcs: Float64Array): number => { let n = 0; for (let i = 1; i < w.length; i += 1) if (w[i] - w[i - 1] > (arcs[i] - arcs[i - 1]) / 4 + 0.5 + 1e-6) n += 1; return n; };
+PINS.d_old = () => { for (const c of [false, true]) { const r = relief(c); const w = [...r.body.widthProfile] as number[]; const arcs = arcLengths(courseOf(r.body)); for (let a = 0; a < w.length; a += 1) for (let b = a + 1; b < w.length && arcs[b] - arcs[a] <= w[a] / 2; b += 1) expect(w[b]).toBeLessThanOrEqual(1.3 * w[a]); } };
+PINS.d_rule = () => { let bodies = 0; let bad = 0; let v = 0; let after = 0; const names = new Set<string>(); for (const [name, h] of Object.entries({ valley: F.valley, sink: F.valleyWithSink, crater: F.valleyWithCrater, ridge: F.valleyWithRidge, fallEast: F.valleyFallingEast, eastward: F.eastward, side: F.valleyWithSide, gully: F.gully, basin: F.basin, wgully: F.valleyWithGully })) for (const coarse of [false, true]) for (const b of [0, 9000, 20000]) { const r = small(h, { inflowBearingCdeg: b, tributaries: [{ inflowBearingCdeg: (b + 9000) % 36000 }] }, 1, coarse); r.bodies.forEach((x: any, k: number) => { const arcs = arcLengths(courseOf(x)); bodies += 1; const n = viol(r.LAW[k], arcs); if (n > 0) { bad += 1; v += n; names.add(name + '/' + x.kind); } after += viol([...x.widthProfile], arcs); }); } if (G.MUT === '') appendFileSync(OUT, JSON.stringify({ bodies, bad, v, after, names: [...names] }) + '\n'); expect(after).toBe(0); };
+describe('pins', () => {
+  it('matrix', () => {
+    for (const m of ['', 'none', 'eighth', 'down', 'after', 'stop', 'stopeq', 'carvelaw', 'notrib']) {
+      G.MUT = m; const red: string[] = [];
+      for (const [k, f] of Object.entries(PINS)) { try { f(); } catch (e) { red.push(k); if (m === '') appendFileSync(OUT, k + ' ' + String(e).slice(0, 600) + '\n'); } }
+      appendFileSync(OUT, `MUT ${m || '(none)'}: red ${red.join(' ')}\n`);
+    }
+  }, 580000);
+});
