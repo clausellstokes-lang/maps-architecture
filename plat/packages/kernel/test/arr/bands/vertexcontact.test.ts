@@ -24,7 +24,7 @@
 // the reach test reads a segment's LARGER end half-width, so a profile band reaching kerb(F) only by its wider end is
 // subtracted (B-FUZZ seed 1012 draw 4102 face 0).
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Plat } from '../../../src/arena/index.js';
 import { insertChain } from '../../../src/insert/index.js';
 import { clearOf, DRY_MOVE_CM, kerb, kerbParts, readFace, readKerb, UNLAID_DEEP, type KerbRead, type Spine } from '../../../src/arr/kerb.js';
@@ -38,6 +38,19 @@ import type { LatticePoint } from '../../../src/types/index.js';
 import { ins, tx as shell, emptyArena } from '../../insert/step3-5/support.js';
 import { setOwner, tx as txn } from '../../../src/tx/index.js';
 import { AT_S9, commit, framed, hausdorffCm, healthy, network, normals, own, profile, pt, readIn, ringsOf, spec, state, tilesExactly, way, widthsOf, type Chord, shifted } from './support.js';
+
+/** The exact pass's calls (M0-a-08's round S6): it is asked for a region exactly where the scratch overlay refuses it. */
+const engine = vi.hoisted(() => ({ calls: 0 }));
+vi.mock('../../../src/arr/onePass.js', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../../src/arr/onePass.js')>();
+  return {
+    ...real,
+    cutRegion: (...args: Parameters<typeof real.cutRegion>): ReturnType<typeof real.cutRegion> => {
+      engine.calls += 1;
+      return real.cutRegion(...args);
+    },
+  };
+});
 
 type XY = { readonly x: number; readonly y: number };
 
@@ -89,14 +102,16 @@ function kerbIn(p: Plat, face: number, widths: ReturnType<typeof widthsOf>): Lat
  * kerb(F) as the scratch overlay read it before round S9 (F's route rings one operand, every part of `spines` the other,
  * on a fresh arrangement: M0-a-08's `overlayRegion`, kept where F is inside and no part is) — the one overlay these pins
  * name as history (C-0381); kerb.ts reads the dry-run on the real arena now (C-0417), so this is the test's own replay.
+ * Since M0-a-08's round S6 a region the overlay refuses is given by one exact pass: a refusal shows in the count of that
+ * engine's calls (`engine`), and its text under `by: 'overlay'`.
  */
-function scratchKerb(rings: LatticePoint[][], spines: ReadonlyMap<string, Spine>): KernelResult<Ring[]> {
+function scratchKerb(rings: LatticePoint[][], spines: ReadonlyMap<string, Spine>, by?: 'overlay'): KernelResult<Ring[]> {
   const own = (): KernelResult<Ring[]> => ok([canonicalRing(rings[0]), ...rings.slice(1).map(canonicalRing).sort(compareRings)]);
   if (spines.size === 0) return own();
   const pr = kerbParts(rings, spines);
   if (!pr.ok) return pr;
   if (pr.value.length === 0) return own();
-  return overlayRegion([rings, pr.value], (w) => w[0] !== 0 && w[1] === 0);
+  return overlayRegion([rings, pr.value], (w) => w[0] !== 0 && w[1] === 0, by);
 }
 
 /** The read (in an L1 batch) and the census's staged parts: the edge spines' kerb (`base`) and the vertex-only spines it added. */
@@ -452,7 +467,12 @@ function distToRings(rings: readonly (readonly XY[])[], q: XY): number {
   return Math.min(...rings.flatMap((r) => r.map((a, i) => distToLine(q, [a, r[(i + 1) % r.length]]))));
 }
 
-/** The farthest an overlay moves a boundary point (§3.7's attracted cases: √2 · attractCm), plus the chords (kerb.ts). */
+/**
+ * The farthest an overlay moves a boundary point (§3.7's attracted cases: √2 · attractCm), plus the chords (kerb.ts). Also
+ * how far the exact region of a refused overlay stands from the staged read, both ways, for the staged read is an
+ * attracted one: 32.06 and 8.41 cm on the first fixture's two faces and 13.34 cm on the second's one — so over the 27 cm
+ * (attractCm + 1) that the committed blocks are held to below.
+ */
 const MOVE_CM = Math.sqrt(2) * LATTICE.attractCm + SAGITTA_CM;
 
 describe('J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts', () => {
@@ -465,14 +485,20 @@ describe('J264 (C-0381): where the one overlay finds no route, kerb(F) is read i
       const read = readFace(p, f, ws);
       const st = stagedRead(p, f, ws);
       // the scratch's one overlay of F's rings and every spine's parts (the edge spines' and the reaching vertex-only ones)
-      const one = scratchKerb(read.rings, new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]));
+      const spines = new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]);
+      engine.calls = 0;
+      const one = scratchKerb(read.rings, spines);
+      const refused = engine.calls > 0;
       const k = kerbIn(p, f, ws);
       kerbs.push(...k);
       // the one function: kerb(F) is the read's kerb
       expect(normals(k)).toEqual(normals(st.read.kerb));
-      if (one.ok) continue;
+      if (!refused) continue;
       // the staged path: the one overlay's refusal is insertChain's, the edge spines' kerb read, a vertex-only spine reaching it
-      expect(one.ok ? '' : one.detail).toMatch(/^insert: no route from/);
+      const alone = scratchKerb(read.rings, spines, 'overlay');
+      expect(alone.ok ? '' : alone.detail).toMatch(/^insert: no route from/);
+      expect(engine.calls).toBe(1);
+      expect(one.ok && hausdorffCm(one.value, k)).toBeLessThanOrEqual(MOVE_CM);
       expect(st.through.map((s) => s.key)).toContain('way:way:2');
       staged += 1;
       // the region F − (E ∪ V) reached as (F − E) − V: within the edge spines' kerb (to the hot pixel), clear of the
@@ -503,12 +529,18 @@ describe('J264 (C-0381): where the one overlay finds no route, kerb(F) is read i
     for (const f of faces) {
       const read = readFace(p, f, ws);
       const st = stagedRead(p, f, ws);
-      const one = scratchKerb(read.rings, new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]));
+      const spines = new Map([...read.spines, ...st.through.map((s) => [s.key, s] as const)]);
+      engine.calls = 0;
+      const one = scratchKerb(read.rings, spines);
+      const refused = engine.calls > 0;
       const k = kerbIn(p, f, ws);
       kerbs.push(...k);
       expect(normals(k)).toEqual(normals(st.read.kerb));
-      if (one.ok) continue;
-      expect(one.ok ? '' : one.detail).toMatch(/^insert: no route from/);
+      if (!refused) continue;
+      const alone = scratchKerb(read.rings, spines, 'overlay');
+      expect(alone.ok ? '' : alone.detail).toMatch(/^insert: no route from/);
+      expect(engine.calls).toBe(1);
+      expect(one.ok && hausdorffCm(one.value, k)).toBeLessThanOrEqual(MOVE_CM);
       expect(st.through.map((s) => s.key)).toEqual(['way:way:0']);
       staged += 1;
       // way:0's 37 cm band and way:1's 26 cm band leave the corner 0.29° apart: the overlays attract them together, so a
