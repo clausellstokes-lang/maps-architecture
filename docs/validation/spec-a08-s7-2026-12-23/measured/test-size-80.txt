@@ -1,0 +1,7 @@
+x_t_none -> x_t_all towns 80 first stage that moves {'S1': 26, 'S3': 54} refusals changed [('relief-3000-26.json', [], "[['S5', {'code': 'E_INVARIANT', 'detail': 'band: the inserted trace departs from its boundary by more than 4000 cm from -12061,-25207 (§4.2 S3 (9); C-0232)'}]]")]
+   water lines moved 26 in towns 26 median m 0.3 max m 0.38 gone 0
+   wall 1 lines moved 57 in towns 57 median m 5.29 max m 39.54 gone 0
+   main ways lines moved 28 in towns 12 median m 566.62 max m 1000000000.0 gone 6
+   wall 2+ lines moved 54 in towns 54 median m 5.44 max m 1000000000.0 gone 1
+   S6 perimeter lines moved 8 in towns 8 median m 22.96 max m 1000000000.0 gone 1
+   ms {'unionOuter': [3670, 143], 'other': [68049, 86699], 'reoffset': [894920, 36606], 'lines': [79062, 1019], 'slowRings': [79164, 1434], 'corridorRings': [111266, 1199], 'overlayRing': [4848, 19]} stages {'S1': [238187, 183956], 'S3': [692058, 277712], 'S4': [20403, 25749], 'S5': [771567, 191868], 'S6': [40138, 38936]}

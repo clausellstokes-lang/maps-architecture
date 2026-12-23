@@ -7,7 +7,7 @@ form). Not measured: S7 to S9 of any town, the wall's steadier line (M0-c-02 S9)
 
 | caller | stage, file, item | what it does with the result | seconds, 80 towns: today → exact | wrong labels today | when it says exact |
 |---|---|---|---|---|---|
-| `slowRings` | S1, site/water/polygons.ts, M0-e-02 | cleaned, proved, then the water's edge | 244 → 2.3 | 72 in 25 towns | S1 moves in 33 towns, 0.3 m in the median; one bend 86 m (relief-3000 35) |
+| `slowRings` | S1, site/water/polygons.ts, M0-e-02 | cleaned, proved, then the water's edge | 244 → 2.3 | 72 in 25 towns | S1 moves in 33 towns, 0.52 m at most, but relief-3000 35's mouth (86 m, a repair) |
 | `reoffset` | S3, S5, enceinte/rungs.ts, M0-c-02 | the wall's 40 m repair: judged, smoothed, inserted | 2 999 → 57 | 1 520 in 79 | alone, with `unionOuter`: walls of 63 towns move, 1.3 m in the median, 49 m at most |
 | `unionOuter` | the same | the second repair | 17 → 0.2 | 2 in 2 | with the above |
 | `lines` | S3, S5, enceinte/strips.ts, M0-c-02 | the setback lines: cut, inserted | 226 → 1.4 | 22 in 18 | FA's trial: no first wall moves |
@@ -23,7 +23,11 @@ The first two rows together answer "S1 first in 31, S3 first in 46" (now 33 and 
 ## What the change does to the maps
 
 Points every 5 m: first walls 16.3 % by more than 35.6 cm, 2.7 % by more than 5 m; later walls 12.5 % and 4.0 %; main ways 3.7 % and 3.3 %.
-**Four towns become other towns**: relief-60 9, 12, 15, 25 (`measured/main-ways-by-town.txt`). The water moves by centimetres and a later choice tips. It is the class of Q241 one stage earlier.
+**Four towns become other towns**: relief-60 9, 12, 15, 25 (`measured/main-ways-by-town.txt`, `what-tips.txt`). The water moves by 0.45 m at most and a later choice tips: in 12 and 15 the number of
+candidates changes and gates.ts:69 draws one number per candidate, so all seven gates are drawn anew; in 9 one gate stands 63 m further; in 25 picks and gates hold and S4's spines differ.
+It is the class of Q241 one stage earlier. The round takes this list again with M0-e-03 S7 in the tree.
+**The new outline is the definition's** (577 of 593 sampled points where the two differ). relief-3000 35: today's ring stands 14 cm outside the arena's edge, the clean drops its corner, the river lacks a corner of its mouth.
+**Test size, 80 towns** (`measured/test-size-80.txt`): relief-3000 26 is the only new refusal (Q239); relief-3000 1 is refused before and after.
 
 ## What is deleted, and what stays
 
@@ -39,12 +43,10 @@ Points every 5 m: first walls 16.3 % by more than 35.6 cm, 2.7 % by more than 5 
 
 ## For M0-c-02 S9 (the wall's own line)
 
-All six calls of enceinte/rungs.ts switch. What their caller must do: a result holds edges shorter than the touch distance, and `defectOf` reads the two sides beside such an edge as touching.
+All six calls of enceinte/rungs.ts switch, in that round. What their caller must do: a result holds edges shorter than the touch distance, and `defectOf` reads the two sides beside such an edge as touching.
 So points nearer than that are merged before the test (FA's first form). `unionOuter` hands on the crossing points of the line itself, rounded once. Nothing else is asked.
 
-## Questions
+## Ruled by the managing session (2026-12-23)
 
-1. **The four towns.** The leave was for lines that move by metres. These get other main roads. My recommendation: switch the water with the rest — it is the last caller, and keeping it keeps 600 lines and 3 s a town —
-   but name the four towns in the one judgement. The other way: hold `slowRings` back on the overlay until S3's choice is steady; then LINE 2 waits too.
-2. kerb.ts's section and tileRings.ts as loans here (LINES 3 and 4), or as M0-a-09's own round after this one? Here: they are the same change and move no map.
-3. Is `buildOverlay` leaving the barrel yours to grant (J263)? LINE 2 asks for it.
+The four towns are covered by the owner's one move (J854) and named in the one judgement; the water switches with the rest. Order: M0-e-03 S7 LINE 1 and M0-c-02 S9 first; this round only checks that rungs.ts has no call left.
+kerb.ts and tileRings.ts are loans here. The five names leave the barrel, API.md with them. Nothing is owed on the withdrawn entries.
