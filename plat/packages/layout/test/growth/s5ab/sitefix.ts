@@ -5,10 +5,11 @@
 // its boundary (C-0475 (2)). The `coarse` configuration is R12-5's switch as the spike registers it: the RiverStrategy
 // with `hydroCoarsen`, its work limit `hydroCellsLimit`'s. A CITY derivation costs about 1 – 3.5 min on the cloud
 // machine.
-import { stageText, type Cm, type Seed } from '@plat/kernel';
+import { ok, stageText, type Cm, type Seed } from '@plat/kernel';
+import type { WaterSet } from '@plat/model';
 import { riverStrategy, type RiverStrategy } from '@plat/site';
 import { loadWorkLimits } from '@plat/tables';
-import { baseArena, createRegistry, hydroCellsLimit, registerBase, RIVER_BLUEPRINT, run, type BaseBlueprint, type GrowthState } from '../../../src/index.js';
+import { baseArena, createRegistry, growthStart, hydroCellsLimit, registerBase, RIVER_BLUEPRINT, run, type BaseBlueprint, type GrowthState, type S3Commit, type S3Slice, type S4Output } from '../../../src/index.js';
 
 /** M0-e-06's relief-60 fixture at CITY: RIVER_BLUEPRINT's river on S0's rolling relief (amplitude 60 m). */
 export const RELIEF_60: BaseBlueprint = {
@@ -52,6 +53,29 @@ export function deriveThroughS5(fixture: BaseBlueprint, seed: number, config: 'd
   const bp: BaseBlueprint = config === 'coarse' ? { ...fixture, river: 'coarse' } : fixture;
   const out = run(registry, { ...bp, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
   return { bugs: out.report.bugs.map((b) => `${b.stage} ${b.cls}`), growth: out.model.data.get('s5.growth') as GrowthState | undefined };
+}
+
+/**
+ * The growth state as S5 begins (`growthStart`: stage 1 S3's) over the base registration's S1, S3 and S4 at `seed`, under
+ * the configuration. S5 is kept in the order (its rank, §4.1) with a run that writes nothing, so the stage steps a test
+ * runs on the state stand on S5's rank, as the registered S5 runs them. Throws when a stage before S5 refuses.
+ */
+export function deriveToS5(fixture: BaseBlueprint, seed: number, config: 'default' | 'coarse'): GrowthState {
+  const registry = createRegistry();
+  registerBase(registry);
+  if (config === 'coarse') registry.river.set('coarse', coarseRivers());
+  const product = registry.products.get('base');
+  if (product === undefined) throw new Error('sitefix: the registry holds no base product');
+  const kept = product.stages
+    .filter((s) => ['S1', 'S3', 'S4', 'S5'].includes(stageText(s.id)))
+    .map((s) => (stageText(s.id) === 'S5' ? Object.freeze({ ...s, run: () => ok({}) }) : s));
+  product.stages.splice(0, product.stages.length, ...kept);
+  const bp: BaseBlueprint = config === 'coarse' ? { ...fixture, river: 'coarse' } : fixture;
+  const out = run(registry, { ...bp, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
+  const bugs = out.report.bugs.filter((b) => b.stage !== 'S5').map((b) => `${b.stage} ${b.cls}`);
+  if (bugs.length > 0) throw new Error(`sitefix: a stage before S5 refused: ${bugs.join('; ')}`);
+  const data = out.model.data;
+  return growthStart({ slice: data.get('s3.slice') as S3Slice, commit: data.get('s3.commit') as S3Commit, s4: data.get('s4') as S4Output, kernel: out.model.kernel, water: data.get('water') as WaterSet });
 }
 
 /** Does `q` lie inside `ring` (even-odd)? */
