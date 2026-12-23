@@ -15,9 +15,13 @@
 // isolated vertex-role points — `entrance` knots of removed chains, as mergeFaces, absorbSliver and claimSubFace leave
 // them — drawn on or within 40 cm of the split's cut, of a radial ray, or anywhere in the star: also 0 crashes, and no
 // committed cut, slit, fan or band takes a point onto its edges (each stays isolated).
+// A share of the first family's cases also draws two narrow places (hardening round S4, Q283): an edge from a corner's tip, 10°
+// to 20° beside one of its arms, and a face 30 to 40 cm wide. A cut across either has its ends so near each other that,
+// once the first stands on its edge, the second may find no clear place on its own: refused, never answered ok with
+// nothing cut, never a throw.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { faceWalk, type FaceId, type Plat } from '../../src/arena/index.js';
+import { faceWalk, isFaceLive, type FaceId, type Plat } from '../../src/arena/index.js';
 import {
   absorbSliver,
   claimSubFace,
@@ -28,12 +32,14 @@ import {
   ringBand,
   splitFace,
 } from '../../src/faces/index.js';
+import { compareFaceKeys } from '../../src/faces/common.js';
 import { insertChain } from '../../src/insert/index.js';
 import type { KernelResult } from '../../src/num/index.js';
 import { restoreSavepoint, takeSavepoint } from '../../src/tx/savepoint.js';
-import { tx, type Overlay } from '../../src/tx/index.js';
+import { removeEdges, tx, type Overlay } from '../../src/tx/index.js';
 import { dmath } from '../../src/dmath/index.js';
 import { TIMEOUT } from '../insert/step3-5/support.js';
+import { evenPrint } from './netSupport.js';
 import { commit, faceAt, halves, healthy, isolate, isolatedAt, parentOf, pt, spec, state, tileDefect, type Parent } from './support.js';
 
 const DB = [{ role: 'district_bound', entity: 'd:9' }];
@@ -111,6 +117,28 @@ function isoPoint(b: NonNullable<ReturnType<typeof build>>, c: Case, d: IsoDraw)
   }
   return polar(c.phase + d.t * 36, d.rad);
 }
+
+/** The narrow places' draw: the star's corner, the edge from its tip (degrees off the arm, length), a thin quadrilateral, and a cut across each. */
+interface Narrow {
+  readonly at: number;
+  readonly deg: number;
+  readonly length: number;
+  /** Where the cut's ends stand from the tip, along the arm and along the edge from it (cm). */
+  readonly ends: readonly [number, number];
+  /** The quadrilateral: direction, length, width, its far side's two ends slid along it. */
+  readonly thin: readonly [number, number, number, number, number];
+  /** Where the cut's ends stand from its corner, along its two long sides (cm). */
+  readonly across: readonly [number, number];
+}
+
+const arbNarrow: fc.Arbitrary<Narrow | null> = fc.option(fc.record({
+  at: fc.nat(),
+  deg: fc.integer({ min: 10, max: 20 }),
+  length: fc.integer({ min: 120, max: 250 }),
+  ends: fc.tuple(fc.integer({ min: 30, max: 160 }), fc.integer({ min: 30, max: 110 })),
+  thin: fc.tuple(fc.integer({ min: 0, max: 35_999 }), fc.integer({ min: 100, max: 500 }), fc.integer({ min: 30, max: 40 }), fc.integer({ min: -60, max: 60 }), fc.integer({ min: -60, max: 60 })),
+  across: fc.tuple(fc.integer({ min: 0, max: 120 }), fc.integer({ min: 0, max: 120 })),
+}), { nil: null, freq: 2 });
 
 /** A point at `cdeg`, distance r from the centre, rounded (dmath). */
 function polar(cdeg: number, r: number): [number, number] {
@@ -231,6 +259,50 @@ function runCase(b: NonNullable<ReturnType<typeof build>>, c: Case, count: (k: s
   trial(p, 'pinVertices', [], (o) => pinVertices(o, [{ role: 'junction', entity: 'star:1' }]), () => count('pin'));
 }
 
+/** Cuts across the two narrow places of a draw, on the case's arena after everything else has run on it. */
+function runNarrow(b: NonNullable<ReturnType<typeof build>>, d: Narrow, count: (k: string) => void): void {
+  const { p, star } = b;
+  const across = (name: string, f: FaceId, cut: readonly (readonly [number, number])[]): void => {
+    if (f < 0) return;
+    count(name);
+    const parent = evenPrint(state(p).replace(/#v\d+$/, ''));
+    const before = parentOf(p, 1, f);
+    const stood = new Set<FaceId>();
+    for (let g = 0; g < p.slots.face[1].top; g++) if (isFaceLive(p, 1, g)) stood.add(g);
+    // E_DEGENERATE: two ends the insertion draws into one point, a chain of one vertex to it.
+    trial(p, `splitFace ${name}`, [...CUT, 'E_DEGENERATE'], (o) => splitFace(o, f, cut.map(([x, y]) => pt(x, y)), { rows: DB }), ([l, r]) => {
+      count(`${name} cut`);
+      expect([l, r].filter((g) => stood.has(g)), 'a part is a face that stood beside the cut one').toEqual([f]);
+      expect(tiles(p, l, r, before), 'the children do not tile the parent').toBe(true);
+      expect(compareFaceKeys(p, 1, f, l === f ? r : l), 'C-0192: the larger key kept the record').toBeLessThan(0);
+      // The cut taken out by its key (the two parts may share the edge from the tip, which no merge deletes): the arena and the id.
+      expect(tx(p, spec(1), (o) => removeEdges(o, { role: 'district_bound', entity: 'd:9' })).ok).toBe(true);
+      expect([isFaceLive(p, 1, f), isFaceLive(p, 1, l === f ? r : l)]).toEqual([true, false]);
+      expect(evenPrint(state(p).replace(/#v\d+$/, ''))).toBe(parent);
+    });
+  };
+  // The edge from the tip, into the star: its interior lies left of the arm.
+  const [tx0, ty0] = star[d.at % star.length];
+  const [ax, ay] = star[(d.at + 1) % star.length];
+  const arm = Math.hypot(ax - tx0, ay - ty0);
+  const turn = (d.deg * 3.141592653589793) / 180;
+  const [ux, uy] = [(ax - tx0) / arm, (ay - ty0) / arm];
+  const [vx, vy] = [ux * dmath.cos(turn) - uy * dmath.sin(turn), uy * dmath.cos(turn) + ux * dmath.sin(turn)];
+  const from = (r: number, x: number, y: number): [number, number] => [Math.round(tx0 + r * x), Math.round(ty0 + r * y)];
+  if (tx(p, spec(1), (o) => insertChain(o, [[tx0, ty0] as const, from(d.length, vx, vy)].map(([x, y]) => pt(x, y)), [{ role: 'way', entity: 'tip:1' }], 'mandatory')).ok) {
+    across('tip', faceAt(p, 1, CX + 300, CY), [from(d.ends[0], ux, uy), from(d.ends[1], vx, vy)]);
+  }
+  // The thin face, in the half the star is not in.
+  const [cdeg, length, width, near, far] = d.thin;
+  const phi = (cdeg * 3.141592653589793) / 18_000;
+  const on = (s: number, w: number): [number, number] => [Math.round(CX + s * dmath.cos(phi) - w * dmath.sin(phi)), Math.round(CY + 2000 + s * dmath.sin(phi) + w * dmath.cos(phi))];
+  const ring = [on(0, 0), on(length, 0), on(length + far, width), on(near, width)];
+  if (tx(p, spec(1), (o) => insertChain(o, ring.map(([x, y]) => pt(x, y)), [{ role: 'district_bound', entity: 'thin:1' }], 'mandatory', { closed: true })).ok) {
+    const [mx, my] = on((length + near + far) / 2, width / 2);
+    across('thin', faceAt(p, 1, mx, my), [on(d.across[0], 0), on(near + d.across[1], width)]);
+  }
+}
+
 describe('B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces', () => {
   it('0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch', () => {
     let built = 0;
@@ -239,18 +311,19 @@ describe('B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave an
       done.set(k, (done.get(k) ?? 0) + 1);
     };
     fc.assert(
-      fc.property(arbCase, (c) => {
+      fc.property(arbCase, arbNarrow, (c, narrow) => {
         const b = build(c);
         if (b === null) return;
         built++;
         runCase(b, c, count);
+        if (narrow !== null) runNarrow(b, narrow, count);
       }),
     );
     // The families were exercised (the commits counted; refusals are the rest). Informative only.
     console.log(`B-FUZZ faces: ${built} built of ${RUNS}; commits ${JSON.stringify([...done].sort((x, y) => (x[0] < y[0] ? -1 : 1)))}`);
     expect(built).toBeGreaterThan(RUNS / 2);
     for (const k of ['split', 'merge', 'absorb', 'claim', 'pin']) expect(done.get(k) ?? 0, k).toBeGreaterThan(0);
-    if (RUNS >= 1000) for (const k of ['hole', 'radial', 'band']) expect(done.get(k) ?? 0, k).toBeGreaterThan(0);
+    if (RUNS >= 1000) for (const k of ['hole', 'radial', 'band', 'tip', 'tip cut', 'thin', 'thin cut']) expect(done.get(k) ?? 0, k).toBeGreaterThan(0);
   }, HARD);
 
   it('with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated', () => {
