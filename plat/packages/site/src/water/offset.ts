@@ -11,7 +11,7 @@
 import { dmath, type LatticePoint } from '@plat/kernel';
 import type { XY } from '../hydro/course.js';
 import { PI } from '../terrain/primitives.js';
-import { area2, insideRings, lp, quot, segDist2, type Reach } from './geometry.js';
+import { area2, footOn, insideRings, lp, quot, segDist2, type Reach } from './geometry.js';
 
 /** A round cap's chords per half-turn. */
 const CAP_STEPS = 12;
@@ -27,7 +27,14 @@ export function unitOf(v: XY): XY | null {
   return { x: quot(v.x, len), y: quot(v.y, len) };
 }
 
-/** The crossing of segments ab and cd (proper or touching), as the parameter along ab and the point, or null. */
+/**
+ * The crossing of segments ab and cd (proper or touching), as the parameter along ab and the point, or null. Two segments
+ * parallel up to rounding — the determinant of their directions, scaled, below `ratio`'s floor of 1 — have no crossing, as
+ * `rayHit` (geometry.ts) reads them (hardening round S7, Q248): the offset lines of two parallel stretches of a course are
+ * parallel only up to rounding, their determinant some 1e-7 and never 0, and `quot` would give 0 for both parameters — a
+ * crossing at a, however far apart the two lie. So a line that folds back on itself, or runs twice along one line, has no
+ * crossing here either; `fastRings`' hole test or `isSimple` refuses its ring.
+ */
 export function segCross(a: XY, b: XY, c: XY, d: XY): { t: number; at: XY } | null {
   const rx = b.x - a.x;
   const ry = b.y - a.y;
@@ -36,10 +43,12 @@ export function segCross(a: XY, b: XY, c: XY, d: XY): { t: number; at: XY } | nu
   const den = rx * sy - ry * sx;
   const qx = c.x - a.x;
   const qy = c.y - a.y;
-  if (den === 0) return null;
-  // scaled so the divisor clears ratio's floor whatever the segments' lengths
-  const t = quot((qx * sy - qy * sx) * 1024, den * 1024);
-  const u = quot((qx * ry - qy * rx) * 1024, den * 1024);
+  // the divisor scaled by 1024, so that a short pair at a small angle still clears ratio's floor; what stays below it is
+  // parallel, and is read so before either quotient is taken
+  const scaled = den * 1024;
+  if (!(Math.abs(scaled) >= 1)) return null;
+  const t = quot((qx * sy - qy * sx) * 1024, scaled);
+  const u = quot((qx * ry - qy * rx) * 1024, scaled);
   if (t < 0 || t > 1 || u < 0 || u > 1) return null;
   return { t, at: { x: a.x + rx * t, y: a.y + ry * t } };
 }
@@ -434,8 +443,8 @@ export function mouthRing(pts: readonly XY[], half: readonly number[], startCap:
 /** The ring's own tolerance (cm): a vertex within it of the chord around it is dropped (Douglas–Peucker on the ring). */
 export const RING_TOL_CM = 20;
 
-/** cos 30°: a ring vertex whose two edges meet at a sharper angle is a needle (cleanRing drops it). */
-const NEEDLE_COS = 0.8660254037844386;
+/** cos 30°: a ring vertex whose two edges meet at a sharper angle is a needle (cleanRing drops it; polygons.ts's `dropFolds` too). */
+export const NEEDLE_COS = 0.8660254037844386;
 
 /** The least clearance (cm) between a vertex of a fast ring and any segment of it not incident to the vertex. */
 export const RING_CLEAR_CM = 60;
@@ -551,6 +560,25 @@ export function clearRing(ring: readonly XY[]): boolean {
     }
   }
   return true;
+}
+
+/**
+ * The ring's near pairs as `clearRing` measures them: per vertex and segment outside its one-ring that lie under
+ * RING_CLEAR_CM apart, the middle point between the vertex and its nearest point on the segment.
+ */
+export function nearMiddles(ring: readonly XY[]): XY[] {
+  const n = ring.length;
+  const c2 = RING_CLEAR_CM * RING_CLEAR_CM;
+  const out: XY[] = [];
+  for (let v = 0; v < n; v += 1) {
+    const q = ring[v];
+    for (let s = 0; s < n; s += 1) {
+      if (s === v || (s + 1) % n === v || s === (v + 1) % n || (s + 2) % n === v) continue;
+      const f = footOn(q, ring[s], ring[(s + 1) % n]);
+      if ((f.x - q.x) * (f.x - q.x) + (f.y - q.y) * (f.y - q.y) < c2) out.push({ x: (f.x + q.x) * 0.5, y: (f.y + q.y) * 0.5 });
+    }
+  }
+  return out;
 }
 
 /** Do two rings keep RING_CLEAR_CM between every vertex of one and every segment of the other (and never meet)? */
