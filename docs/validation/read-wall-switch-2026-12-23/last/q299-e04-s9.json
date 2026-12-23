@@ -1,0 +1,44 @@
+[
+ {
+  "place": "lines[0].required_change",
+  "old": "A of `countLaw` is the claimable land whose face lies inside the last wall's line;",
+  "new": "A of `countLaw` is the claimable land whose face lies inside the last wall's line (the last of `walls`, which the base gives in stage order; `faceInRing`, as the seeds read a side);",
+  "why": "'The last' of a list whose order the type does not state, and a second way to ask a face's side is not wanted."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "all come from it. A district whose seed face",
+  "new": "all come from it; `placeSeeds` stays as it is, so a compartment outside that is above the floor may take one of the `N_d` remainder seeds, as in the trial. A district whose seed face",
+  "why": "The trial leaves it so and was measured so (no town more than one off the law); a builder may 'mend' it and lay another town."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "an apart district below the floor merges with an apart neighbour as any small one (the floor's rule), never across the wall (as today).",
+  "new": "an apart district below the floor merges with an apart neighbour as any small one, as long as the floor's merge has not stopped (the stop, read off the inside districts, holds for all, as in the trial), never across the wall (as today).",
+  "why": "`stopped` in grow.ts ends the walk for every small district that is no scrap. The text reads as if the strips went on."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "THE RECORD: `S6Report` gains `apart`, their count, and `landHa`,",
+  "new": "THE RECORD: `S6Report` gains `apart`, the seed orders of the apart districts that stand, ascending (empty where none is; their count is its length), and `landHa`,",
+  "why": "The bar of the next sentence compares the wards with the districts INSIDE: from a count nobody can tell which those are. bench's receipt reads `grow.grown`, whose key is the seed's order."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "`countLaw` reads `districts - apart` against `nd`;",
+  "new": "`countLaw` reads the districts less the apart ones against `nd`;",
+  "why": "`apart` is a list now."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "PINS: on flat and relief-60 CITY 41 to 80, seeds nobody fitted on,",
+  "new": "TESTS OF THIS FOLDER THAT CHANGE: q133.test.ts (its eight CITY towns run the base: `districts` against `nd` takes the apart ones off, and `landHa` above 200 is now the land inside, about 195). MEASURED ONCE BY THE BUILDER AND REPORTED, no test (80 whole towns take hours): on flat and relief-60 CITY 41 to 80, seeds nobody fitted on,",
+  "why": "As a pin it would sit in the folder that every seat runs at full strength. And q133.test.ts goes red by this very line."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "19.2 against 20.9), and flat CITY 3 has 16 districts inside its last wall, give or take one, and 8 strips; the districts inside are within one of the law on every town of the lists; no district lies on two sides of a wall; none under 1 000 m2;",
+  "new": "19.2 against 20.9), and the districts inside are within one of the law on every town of the lists. PINS, with `rings: 'drawn'`: flat CITY 3 has 16 districts inside its last wall, give or take one, and one to three apart ones at each gate road that has land outside; no district lies on two sides of a wall; no APART district is under 1 000 m2 (M0-e-04 S8's scraps);",
+  "why": "'None under 1 000 m2' is false on the entry's own evidence: H/README names a quarter of 133 m2 beside the market on relief-60 64, inside the wall, and today has such ones. And '8 strips' was counted without S8's scrap rule."
+ }
+]
