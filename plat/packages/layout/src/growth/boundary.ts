@@ -627,7 +627,8 @@ function decksAt(p: Plat, v: number): Id[] {
  * gate); else, on a bridge's span (the way's edge between the bridge's two `deck_end` vertices), the deck end inside
  * the stage's outline — the bridgehead on the stage's side, no vertex added to the span; else a vertex split onto the
  * way's nearest half-edge. Refused (E_INVARIANT): a crossing off its way, a span with no single deck end inside the
- * outline, a crossing in the water off every span, two gates at one bridgehead. Each gate keeps its way's direction.
+ * outline (the trace beneath a deck, the raised ways' `notBuilt('M3a')`; its text names it, C-0475 (3)), a crossing in
+ * the water off every span, two gates at one bridgehead. Each gate keeps its way's direction.
  * The way-vertex snap comes first: a crossing within twice the attraction distance of a deck end — on the span or off
  * it — is that deck end, the way's own vertex, even when it lies just outside the outline as given (the outline moves
  * at most 2 · TOUCH_CM to it; the span stays whole, the gate on land; C-0452 (13)).
@@ -681,7 +682,7 @@ function placeGateVertices(kernel: Kernel, arena: PlatKey, o: Overlay, crossings
     const bridge = decksAt(p, ia).find((d) => atB.includes(d));
     if (bridge !== undefined) {
       const ends = [ia, ib].filter((v) => insideRing(outline, { x: p.vertices.x[v], y: p.vertices.y[v] }));
-      if (ends.length !== 1) return err('E_INVARIANT', `S5a: the stage boundary crosses ${bridge}'s span at (${String(c.at.x)}, ${String(c.at.y)}) with ${String(ends.length)} of its deck ends on the stage's side; its gate is the bridgehead on that side (N-54 (3))`);
+      if (ends.length !== 1) return err('E_INVARIANT', `S5a: the stage boundary crosses ${bridge}'s span at (${String(c.at.x)}, ${String(c.at.y)}) with ${String(ends.length)} of its deck ends on the stage's side; its gate is the bridgehead on that side (N-54 (3)); the trace beneath a deck is notBuilt('M3a') (the raised ways, §4b; C-0475 (3))`);
       const head = { x: p.vertices.x[ends[0]], y: p.vertices.y[ends[0]] } as LatticePoint;
       if (placed.some((q) => q.x === head.x && q.y === head.y)) return err('E_INVARIANT', `S5a: two gates at ${bridge}'s bridgehead (${String(head.x)}, ${String(head.y)}) (N-54 (3))`);
       placed.push(head);

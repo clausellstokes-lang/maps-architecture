@@ -1,28 +1,30 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-c-02-notes",
-  "lane": "build/M0-c-02-fix-s6",
-  "lanes": ["build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6"],
+  "lane": "build/M0-c-02-fix-s7",
+  "lanes": ["build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-10T04:31:00.585Z",
+  "date": "2026-12-22T18:36:11.327Z",
   "ownsSource": "declared",
-  "owns": ["plat/docs/build/checks/M0-c-02-notes.md"],
-  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "owns": ["plat/docs/build/checks/M0-c-02-notes.md", "plat/docs/build/checks/M0-c-02-s7-evidence/census-fold.txt", "plat/docs/build/checks/M0-c-02-s7-evidence/related-reds.txt"],
+  "counts": { "created": 3, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-02-notes.md", "status": "created", "sha256": "f5deb5c0ade7eb34318b4a9b05402be34f7e249bee818025a037731636e6c776", "size": 132702 }
+    { "path": "plat/docs/build/checks/M0-c-02-notes.md", "status": "created", "sha256": "54faf20a0af0d8776578e619992c72a0b5658f6b854a30bff287b9f9221fb981", "size": 154211 },
+    { "path": "plat/docs/build/checks/M0-c-02-s7-evidence/census-fold.txt", "status": "created", "sha256": "97eb4ca65a0c8348527730275ab71209c8fef2d898e5470f159f4ff2f67f21a1", "size": 102938 },
+    { "path": "plat/docs/build/checks/M0-c-02-s7-evidence/related-reds.txt", "status": "created", "sha256": "4bae3c4bffabadd023d2c195aed15680f66c64e4785b8d48ddd09bf2de83e36f", "size": 7111 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0478", "L-0700", "L-0763"],
-      "lines": ["c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e"],
+      "ids": ["L-0478", "L-0700", "L-0763", "L-0837"],
+      "lines": ["c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "20e2c5c3cdd6ad13"],
       "removed": []
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0340", "C-0448", "C-0474"],
-      "lines": ["ea36c59d9424d15b", "8e9ea49de17255bc", "cb5352e13b2a670f"],
+      "ids": ["C-0340", "C-0448", "C-0474", "C-0505"],
+      "lines": ["ea36c59d9424d15b", "8e9ea49de17255bc", "cb5352e13b2a670f", "6ed4e364a03cd4b4"],
       "removed": []
     }
   ]

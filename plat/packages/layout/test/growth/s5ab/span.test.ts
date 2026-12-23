@@ -211,6 +211,11 @@ function slanted(x0: number): LatticePoint[] {
   return densify([P(-40_000, -40_000), P(x0 - 40_000, -40_000), P(x0 + 40_000, 40_000), P(-40_000, 40_000)]);
 }
 
+/** The refusal, verbatim, of a boundary crossing bridge:1's span first at (50600, 0), `ends` of its deck ends inside (C-0475 (3)). */
+function spanRefusal(ends: number): string {
+  return `S5a: the gate vertices could not be put on their ways: S5a: the stage boundary crosses bridge:1's span at (50600, 0) with ${String(ends)} of its deck ends on the stage's side; its gate is the bridgehead on that side (N-54 (3)); the trace beneath a deck is notBuilt('M3a') (the raised ways, §4b; C-0475 (3))`;
+}
+
 describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
   it('the gate is the bridgehead on the stage\'s side, the span stays one edge between its deck ends', { timeout: 120_000 }, () => {
     const f = fixture();
@@ -263,7 +268,8 @@ describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
     expect(t.ok).toBe(false);
     if (t.ok) return;
     expect(t.code).toBe('E_INVARIANT');
-    expect(t.detail).toMatch(/bridge:1's span .* 2 of its deck ends on the stage's side/);
+    // Verbatim, its milestone named as the finger's is (below; Q187 (d)).
+    expect(t.detail).toBe(spanRefusal(2));
     expect(f.plat.version).toBe(version);
     expect(spanOf(f.plat)).toEqual({ joined: true, between: 0 });
   });
@@ -280,7 +286,8 @@ describe('S5a: a stage boundary crossing a bridge\'s span (N-54 (3))', () => {
     expect(t.ok).toBe(false);
     if (t.ok) return;
     expect(t.code).toBe('E_INVARIANT');
-    expect(t.detail).toMatch(/^S5a: the gate vertices could not be put on their ways: S5a: the stage boundary crosses bridge:1's span at \((50600|51400), 0\) with 0 of its deck ends on the stage's side; its gate is the bridgehead on that side \(N-54 \(3\)\)$/);
+    // Verbatim (J263 Q6): the refusal names the milestone that builds the trace beneath a deck (Q187 (d); J290).
+    expect(t.detail).toBe(spanRefusal(0));
     expect(f.plat.version).toBe(version);
     expect(spanOf(f.plat)).toEqual({ joined: true, between: 0 });
   });

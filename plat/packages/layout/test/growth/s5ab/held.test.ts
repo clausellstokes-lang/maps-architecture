@@ -16,73 +16,43 @@
 //   the plain boundary leaves the wall outside on that tree (nine points up to 5.4 m; seeds 13, 22, 38, 58 and 68 likewise).
 // * The seeds whose S5 now commits (M0-e-06 S3's relief-60 default S5 E_SELF_INTERSECT seeds 13, 84, 156, 162: the trace
 //   handed a boundary through stage 1's wall): each derived through S5 at CITY (about 1 – 3.5 min each; ≈ 5 – 14 min).
-// * C-0475 (2)'s narrowing as it stands (N-47; M0-c-04 hardening round S6, its line 3 REPORTED for the session's ruling:
-//   the held enclosure on every stage k ≥ 2 met t_k = 0 and a level set split by the river on the measured seeds, see
-//   the round's notes): an unwalled stage reads the selection. On relief-60 default seed 13 stage 3's t_3, its outline and
-//   the points of stage 2's wall left outside it are pinned (mutant M6, the held set on an unwalled stage too, moves all
-//   three).
+// * C-0475 (2)'s narrowing (N-47; it STANDS at M0 by the session's ruling on Q174 (c), J789): an unwalled stage reads the
+//   selection, never the held enclosure. On relief-60 default seed 13 stage 3's committed boundary is the plain level set
+//   over stage 2's selection, both computed here from the state as stage 3 begins, and not the one over the held
+//   enclosure (mutant M6, the held set on an unwalled stage too, turns it red). Stated against the plain reading since
+//   hardening round S7 (L-0830: three literals of the whole derivation, which every upstream shift moved).
 // The coarse configuration's seeds are held-coarse.test.ts's.
-import { ok, stageText, type Cm, type Seed } from '@plat/kernel';
-import type { WaterSet } from '@plat/model';
+import type { Cm } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import {
-  baseArena,
-  createRegistry,
-  defectOf,
-  growthStart,
-  landOf,
-  mainRoadsStep,
-  mainRoadStream,
-  registerBase,
-  RIVER_BLUEPRINT,
-  run,
-  stageBoundary,
-  type BaseBlueprint,
-  type S3Commit,
-  type S3Slice,
-  type S4Output,
-} from '../../../src/index.js';
-import { deriveThroughS5, insideOf, RELIEF_60, roundBreaks, testSized } from './sitefix.js';
+import { defectOf, landOf, mainRoadsStep, mainRoadStream, RIVER_BLUEPRINT, stageBoundary, wallClearance, type BaseBlueprint, type Field, type GrowthState } from '../../../src/index.js';
+import { deriveThroughS5, deriveToS5, insideOf, RELIEF_60, roundBreaks, testSized } from './sitefix.js';
 
 /** Stage 2's S5a / S5b over the base registration's S1, S3 and S4 at `seed`: stage 1's wall and stage 2's record. */
-function stage2(bp: BaseBlueprint, seed: number): { line: readonly { x: Cm; y: Cm }[]; selection: Uint8Array; state: ReturnType<typeof growthStart>; plain: ReturnType<typeof stageBoundary>; m: ReturnType<typeof mainRoadsStep> } {
-  const registry = createRegistry();
-  registerBase(registry);
-  const product = registry.products.get('base');
-  if (product === undefined) throw new Error('held.test: the registry holds no base product');
-  // S1, S3 and S4 as registered; S5 kept in the order (its rank, §4.1) with a run that writes nothing, so stage 2's
-  // S5a / S5b run below on S5's rank, as the registered S5 runs them, and stop before its trace.
-  const kept = product.stages
-    .filter((s) => ['S1', 'S3', 'S4', 'S5'].includes(stageText(s.id)))
-    .map((s) => (stageText(s.id) === 'S5' ? Object.freeze({ ...s, run: () => ok({}) }) : s));
-  product.stages.splice(0, product.stages.length, ...kept);
-  const out = run(registry, { ...bp, seed: seed as Seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
-  expect(out.report.bugs.filter((x) => x.stage !== 'S5')).toEqual([]);
-  const data = out.model.data;
-  const slice = data.get('s3.slice') as S3Slice;
-  const commit = data.get('s3.commit') as S3Commit;
-  const s4 = data.get('s4') as S4Output;
-  const water = data.get('water') as WaterSet;
-  const state = growthStart({ slice, commit, s4, kernel: out.model.kernel, water });
+function stage2(bp: BaseBlueprint, seed: number): { line: readonly { x: Cm; y: Cm }[]; selection: Uint8Array; state: GrowthState; plain: ReturnType<typeof stageBoundary>; m: ReturnType<typeof mainRoadsStep> } {
+  const state = deriveToS5(bp, seed, 'default');
   const wall = state.stages[0].wall;
   expect(wall).not.toBeNull();
   const selection = state.enclosure;
   expect(selection).not.toBeNull();
   // Stage 2's boundary over stage 1's selection alone, read before the step re-settles T.
-  const plain = stageBoundary(state.field, 2, slice.site.land, { enclosure: selection });
-  const m = mainRoadsStep(state, 2, mainRoadStream(slice));
+  const plain = stageBoundary(state.field, 2, state.slice.site.land, { enclosure: selection });
+  const m = mainRoadsStep(state, 2, mainRoadStream(state.slice));
   return { line: wall as readonly { x: Cm; y: Cm }[], selection: selection as Uint8Array, state, plain, m };
 }
 
-/**
- * relief-60 default seed 13 at CITY, stage 3 (unwalled) on the selection: its t_3 (cm), outline points, stage 2's wall points outside.
- * RE-RECORDED by the session's seam at the round's landing (J789): the round measured them on a base before M0-e-02 S2
- * (C-0498), which gives this seed another river — there they read 82 753.025 155 004 19, 218 and 26. Any stage or site fix
- * that moves this derivation moves them again: a declared shift re-records them and checks that M6 still moves all three.
- */
-const T3_SEED13 = 82824.21830212144;
-const OUTLINE3_SEED13 = 700;
-const WALL2_OUTSIDE_SEED13 = 6;
+/** The held enclosure as C-0475 (2) states it, written here: `sel` and every reachable dry interior node not clear of the last wall. */
+function heldSet(growth: GrowthState, field: Field, sel: Uint8Array): Uint8Array {
+  const { points, interior, water } = field.lattice;
+  const clearOf = wallClearance(growth);
+  return sel.map((s, u) => (s === 1 || (interior[u] === 1 && water[u] === 0 && field.T[u] < Infinity && !clearOf(points[u])) ? 1 : 0));
+}
+
+/** The nodes two selections differ at. */
+function differing(a: Uint8Array, b: Uint8Array): number {
+  let n = a.length === b.length ? 0 : Infinity;
+  for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) n += 1;
+  return n;
+}
 
 describe('the enclosure of stage k − 1 is held with the standing wall (C-0475 (2))', () => {
   const handed: readonly [string, BaseBlueprint, number, string][] = [
@@ -138,19 +108,28 @@ describe('the enclosure of stage k − 1 is held with the standing wall (C-0475 
       expect(d.growth.stages[1].walled).toBe(true);
       expect(roundBreaks(d.growth)).toEqual([]);
       if (seed === 13) {
-        // C-0475 (2)'s narrowing as it stands (N-47; the S6 round's line 3, REPORTED for the session's ruling): an
-        // unwalled stage reads the selection, never the held enclosure — stage 3 (the ribbon) takes the plain level set
-        // over stage 2's selection, so its t_3 and its outline are the plain ones, and stage 2's pulled wall stands partly
-        // outside it (N-48's measure, pinned here as it is). Held on the unwalled stage too (mutant M6), t_3 falls to
-        // 820.2 m, the outline holds 898 points and none of the wall stands outside (the merged tree's reading, J789).
+        // C-0475 (2)'s narrowing (N-47): stage 3 (the ribbon, unwalled) takes the plain level set over stage 2's
+        // selection. The state as stage 3 begins, rebuilt from the record at no cost: T as it stood is the boundary's
+        // `source`, the enclosure stage 2's selection (`traceStep`; a walled stage's is never topped up, C-0254 (11)),
+        // the standing wall stage 2's (`wallClearance` on the final state: stage 3 lays none).
         const s3 = d.growth.stages[2];
+        const b2 = d.growth.stages[1].boundary;
         expect(s3.walled).toBe(false);
-        expect(s3.boundary).not.toBeNull();
-        if (s3.boundary === null) return;
-        expect(s3.boundary.threshold.t).toBe(T3_SEED13);
-        expect(s3.boundary.set.outline.length).toBe(OUTLINE3_SEED13);
+        expect(s3.wall).toBeNull();
+        if (s3.boundary === null || b2 === null) throw new Error('held.test: stage 2 or stage 3 has no boundary');
+        const land = d.growth.slice.site.land;
+        const T = s3.boundary.source;
+        const plain = stageBoundary(T, 3, land, { enclosure: b2.set.selected });
+        expect(s3.boundary.askedCm2).toBe(plain.askedCm2); // S5d topped nothing up: the boundary is S5a's own
+        expect(s3.boundary.threshold.t).toBe(plain.threshold.t);
+        expect(differing(s3.boundary.set.selected, plain.set.selected)).toBe(0);
+        // Not vacuous on this seed: stage 2's pulled wall stands partly outside the plain boundary (N-48), so the
+        // repair's trigger holds, and the boundary over the held enclosure is another one, by its t and its nodes.
         const wall2 = d.growth.stages[1].wall ?? [];
-        expect(wall2.filter((p) => !insideOf(s3.boundary?.set.outline ?? [], p)).length).toBe(WALL2_OUTSIDE_SEED13);
+        expect(wall2.filter((p) => !insideOf(plain.set.outline, p)).length).toBeGreaterThan(0);
+        const held = stageBoundary(T, 3, land, { enclosure: heldSet(d.growth, T, b2.set.selected) });
+        expect(held.threshold.t).not.toBe(plain.threshold.t);
+        expect(differing(held.set.selected, plain.set.selected)).toBeGreaterThan(0);
       }
     });
   }

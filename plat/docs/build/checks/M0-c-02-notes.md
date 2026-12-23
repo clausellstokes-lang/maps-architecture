@@ -1234,3 +1234,271 @@ session.
     tiers are timed on the reference machine. Suggested: the session decides whether the 122 derivations stay in the
     PR-size suite or move to a tier-sized list (a reduced cell per class already exists). **CONFIRMED** (the lines of
     2026-10-31 09:08 and 2026-11-02 04:43).
+
+## Hardening round S7 (lane `build/M0-c-02-fix-s7`, 2026-11-12) — the builder's rows
+
+The session's hardening round S7 of the item (J789; leg 1 of the merged round M0-c-02 S7 → M0-c-04 S7 → M0-e-06 S5,
+J443; J237 (2), J238, J264 / N-58, J290, J263 Q1 / Q6) on Q173 with Q187 (a) (LINE 1, the source change, measured
+first) and Q185 (LINE 2, tests only). Choices row C-0505. Sources read whole: the queue rows Q173, Q187, Q185, Q202; J789;
+checks/M0-c-04-notes.md N-54, N-57, N-58, N-61, N-63; checks/M0-c-04-s6-evidence/q173-diagnosis.txt and census-before.txt;
+packages/layout/test/growth/s5ab/q173.test.ts (read, not edited); §4.4 S5a *Trace* (2), (3); this file's N-71.
+Scratch: the lane folder `/home/user/maps-scratch/waves/build-M0-c-02-fix-s7/` (census mirrors `base/` — the tree before
+the round — and `after/`, each with behaviour-neutral probe hooks in `enceinte/trace.ts` and `bench/probe7/derive.ts`;
+the driver `census/drive.py`, the fold `census/fold.py`), the self-check mirror
+`/home/user/maps-scratch/waves/selfcheck-build-M0-c-02-fix-s7/` (isolation proved: no link out of it, `@plat/kernel`'s
+realpath inside it).
+
+73. **N-73 LINE 1 — Q173 with Q187 (a): MEASURED, then FIXED (MAKE-IT-SUCCEED), PINNED; a DECLARED SHIFT.**
+    * **The measure (the census; the whole fold in `checks/M0-c-02-s7-evidence/census-fold.txt`).** The site family at CITY — e-06's four
+      groups, seeds 1 – 100 of each (a stated sample: 100 per group, the whole 800 not carried at one worker's budget on
+      this machine) plus 118, 151 and 188 of each, plus relief-3000 default seed 1 at the test size and the pipeline's
+      river from 0 cdeg (900 ha, 30 ha walled) seeds 1 and 6 — 415 derivations, one per process, the spike's registration
+      through S1, S3, S4, S5 (S6 dropped). For every pinned gate of every trace the strategy hands the kernel (stage 1's
+      and stage 2's alike): the unsigned angle at the gate on the line handed to `insertChain` (and on the pulled line),
+      and each leg's distance from the gate's nearest arena neighbour (its way's vertex). BEFORE (the tree before the
+      round), all 415 derivations: 828 traces handed to the kernel, 6 171 pinned gates measured, 3 563 of them under 100°;
+      **808 traces carry an angle under 100° at a pin (404 of stage 1, 404 of stage 2), 803 of them committed today**; by
+      the trace's minimum angle at a pin:
+
+      | min angle at a pin | traces | committed today |
+      |---|---|---|
+      | [0°, 10°) | 19 | 18 |
+      | [10°, 20°) | 73 | 71 |
+      | [20°, 30°) | 118 | 116 |
+      | [30°, 40°) | 120 | 120 |
+      | [40°, 50°) | 147 | 147 |
+      | [50°, 60°) | 159 | 159 |
+      | [60°, 70°) | 103 | 103 |
+      | [70°, 80°) | 46 | 46 |
+      | [80°, 90°) | 16 | 16 |
+      | [90°, 100°) | 7 | 7 |
+
+      Of the 1 741 stage-2+ gates under 100° with a way vertex beside them, 11 had both legs within the attraction
+      distance (26 cm) of that vertex — the gates of the nine V refusals (the eight runs and relief-3000 default seed 1 at
+      the test size; 118 carries two). The V is therefore not rare as a shape (98 % of traces carry one); it refuses only where a way's
+      vertex sits within the attraction distance of both legs. 812 traces are BITTEN (a gate under its floor on the
+      pulled or the final line — 4 more than the 808, the handed angle being the floor there).
+    * **The mechanism, re-read on the tree.** The boundary handed clean and square (C-0244 (8)); the pull draws the
+      gate's two 15 m neighbours inward (118 gate:8: pulled 72°), the smoothing pulls them further, and the simplify drops
+      them — their sides are shorter than its 20 m minimum segment, and only the gate itself is pinned — so the leg runs
+      from the gate to a vertex 25 – 30 m inward: the V (118 gate:8 31°, gate:10 26°; relief-3000 test-size seed 1
+      gate:3 2°). A pinned gate was exempt from the simplify's 100°, its neighbours were not: that is the gap.
+    * **The fix (route: the pull and the smoothing keep the gate's crossing; C-0505).** Each main gate holds a floor —
+      100° (walls.json `trace/simplifyMinAngleCdeg`; the unsigned angle, as the kernel's simplify reads it), or the handed
+      boundary's own angle there where that is sharper (`pinFloors`). The pull's DP searches only the paths keeping every
+      floor (a gate's states carry the vertex before it, so the pair of sides is bound; the cycle's start, if a gate whose
+      floor the free solve breaks, re-solved with the vertex after it fixed); the smoothing's passes and rounding put a
+      gate's moved neighbours back where they would break its floor; `simplifyInBand` pins a removed vertex beside a gate
+      whose angle the removal took under its floor; F-WALL's rung verdict refuses a rung line breaking a floor
+      (`pin_lost`; the rungs' order and their typed refusals unchanged). The other route (the pin moved along its arterial,
+      law 2 (a)) was not taken: it is for a pin §2.7's laws bar, which these are not, and the way's split is the growth
+      stage's and the kernel's (outside the owns). No new rung, no looser attraction; every line still passes its own
+      validator and read-back. Where no gate's angle goes under its floor the pull and the smoothing are as before, path
+      for path (pinned by fast-check, below).
+    * **The pins.** (a) `q173sites.test.ts`: the eight runs — relief-60 118, relief-3000 32, 81, 188, default and coarse —
+      derive stage 2's trace on the committed tree (the harness of q173.test.ts's `stage2Trace`, rebuilt here) and
+      commit it: every gate on the committed wall chain at its point and on the line, the wall one closed chain (no
+      vertex of degree 3), every gate's angle ≥ 100°. Full strength 8 / 8 (1 138 s at one worker beside the census);
+      reduced strength runs relief-60 default 118 only (the cost named in the file). (b) `gatefloor.test.ts`: a hand
+      boundary cut from 118's stage-2 boundary around gate:8 (squared, its neighbours 15 m off), a way laid through the
+      gate with its vertex 55 cm inside, a cost surface drawing inward — the free pull draws a spike (< 100°), the floored
+      pull and smoothing keep 100°, and through the strategy the trace commits with gate:8 on it, the wall one closed
+      chain, the angle ≥ 100° on the line and ≥ 99° on the committed run; a gate at a 53.13° spike keeps that as its floor
+      and the pull still pulls. With the fix removed (M1) the strategy case is refused `E_INVARIANT trace: gate gate:8 is
+      not on the committed trace at its point (§4.2 S3 (9))` — the V's own refusal. (c) `gatefloor.test.ts`: the small flat
+      site's seeds 1 – 12 traced flat and under a pit field: every gate at or above its floor on the committed line (with
+      the fix removed 35 gates short, e.g. seed 3 gate:0 16.41° < 64.60°); fast-check (100 runs): where the free pull and
+      smoothing keep every floor, the floored pull's offsets and the floored smoothing's points are the same.
+    * **Mutants (self-check mirror; each on `gatefloor.test.ts` + `q173sites.test.ts` at PLAT_FUZZ_RUNS=1000, W=1; the
+      whole folder at full strength is two hours a mutant, so the pins' files were run — a stated deviation).**
+
+      | mutant | change | result |
+      |---|---|---|
+      | M1 | the fix removed at the strategy (`trace.ts` as before the round) | RED 3 / 7: (a) 118, (b) strategy (gate:8 off the trace), (c) pit (35 gates short) |
+      | M2 | the pull's floor ignored | RED 4: (b) unit and strategy, (c) pit, (a) 118 |
+      | M3 | the smoothing's guard removed | RED 4: (b) unit and strategy, (c) pit, (a) 118 |
+      | M4 | the simplify's guard removed | RED 3: (b) strategy, (c) pit, (a) 118 |
+      | M5 | the rung verdict's floor check removed | RED 1: (c) pit (seed 3 gate:0 62.69° < 64.60°: a re-offset line) |
+      | M6 | the floor loosened by 10° (90°) | RED: (b) unit; (c) pit on small-site seed 1 gate:2 98.65° < 100° (24 gates) |
+      | M7 | the start gate's re-solve removed | RED 3: (b) unit and strategy (the window's one pin is the cycle's start) |
+      | M8 | LINE 2 reverted (`FULL ? LATER_RUNGS : []`) | RED: PLAT_FUZZ_RUNS=1 'No test found in suite …', Test Files 1 failed |
+      | MQ1 | (Q202; on `s5seeds.test.ts`, in a fresh mirror) M0-c-04's held enclosure off (`growth/mainRoads.ts`: the stage's boundary always the plain one, C-0475 (2)) | RED 2 / 2 on `-t 'RIVER from the north'`: seeds 1 and 6 refuse again, `E_SELF_INTERSECT`, with round S6's two messages (seed 1 'crosses the core', seed 6 'touches itself') — so C-0475 (2) is the cause Q202 names |
+      | MQ2 | (Q202) the later rungs' message without `notBuilt('M1')` (`trace.ts`) | RED 1 / 1 on `-t 'later rungs'`: relief-60 default 42's verbatim pin |
+      | MQ3 | (Q185 on the re-pinned file) M8 again | RED: PLAT_FUZZ_RUNS=1 'No test found in suite …', Test Files 1 failed |
+      | M9 | the handed-angle floor dropped (100° everywhere) | survived the first sweep; killed by the spike pin added ('a gate the boundary already crosses at a spike…': floor ≠ cos 53.13°) |
+
+      Every mirror file restored and `cmp`-equal to the tree after each mutant.
+    * **The declared shift (rule (3); every moved trace with its before and after digests in
+      `checks/M0-c-02-s7-evidence/census-fold.txt`, section 'moved traces').** Per trace (stage 1's `enceinte:1`, stage
+      2's `enceinte:2`), the digest of the line handed to `insertChain` and of the committed wall run, BEFORE (the base
+      mirror) and AFTER (the after mirror), seed for seed: **812 traces moved, every one of them bitten (moved and not
+      bitten: 0); every bitten trace moved.** By group: relief-3000 coarse 103 + 103, relief-3000 default 103 + 103,
+      relief-60 coarse 97 + 101, relief-60 default 98 + 100, relief-3000 default at the test size 1 + 1, the river 1 + 1
+      (stage 1 + stage 2). The UNBITTEN controls, unchanged digest for digest: relief-60 coarse 7, relief-60 default 7,
+      the river 2 — the brief's 'five per group' is met on the relief-60 groups; the relief-3000 groups have NO unbitten
+      trace in the sample (every one of their 412 traces carries a pinned gate under 100°: the squared crossing pulled on
+      a steep field), so there the no-shift law is held by the property instead — `gatefloor.test.ts` (c)'s fast-check
+      (100 runs): where the free pull and smoothing keep every floor, the floored ones give the same offsets and points,
+      path for path — and by the 16 census controls. AFTER: committed traces with a gate under its floor: **0**.
+      The item's own tests the shift moved (NEAR's first reading, chain 1; each re-run on the base mirror, green there,
+      so the round's): `sides.test.ts` 'the relief-60 CITY seed 9 stage-2 replay …' — the golden `REPLAY_PULL.pull.moved`
+      151 → 149 (the floored pull leaves two vertices beside a gate on the line), RE-RECORDED; `corridor.test.ts` 'seed
+      957349493: the stage-2 strip whose trace spikes at a gate is laid …' — 645 corridor points of stage 2 in a strip
+      face, an ORACLE artefact, not an overlap: on the base its gate:2 was the V itself (the wall ran from the gate along
+      way:1's own edge to the way's vertex (8324, -15408), 65°), after the fix it crosses at 111° between its own
+      neighbours (7301, -15269) and (8893, -15548); a strip's setback line now ends ON the trace vertex (8893, -15548),
+      and `support.ts` `stopPaths` walked past every wall vertex ending a setback line, so its stand-in's normal came
+      from (7301, -15269) – (9467, -12606), 108° off the corridor `stageStops` gives (the trace's own neighbours of the
+      gate, before the strips). Measured with that corridor: 0 points (the probe `probe2/zz-probe.test.ts` in the lane
+      folder). FIXED in the oracle: a capped vertex is walked past only where it splits a trace side (within 2 cm of the
+      line between its wall neighbours — every cap of the base's walk does); the file 32 / 32 on the base with the new
+      oracle, 32 / 32 in the tree.
+    * **The refusal census (J264 (4), N-58), BEFORE → AFTER: 11 → 2 S5 refusals over the 415 derivations (it falls).**
+      BEFORE: relief-60 default 118 and coarse 118 (`branches`); relief-3000 default and coarse 32 (`gate:7` off the
+      trace), 81 (`branches`), 188 (`gate:9` off the trace); relief-3000 default seed 1 at the test size (`branches`) —
+      nine, every one the V (LAWFUL input, OUR OWN INTERMEDIATE: the strategy's own pulled line; MAKE-IT-SUCCEED, done);
+      relief-60 coarse 151 (`S5a: the gate vertices could not be put on their ways: … bridge:24's span …` — LAWFUL,
+      REFUSE as C-0475 (3) rules it, notBuilt M3a, the growth stage's, not the V); relief-60 default 42
+      (`E_SELF_INTERSECT F-WALL: the trace touches itself after the re-offset and union-simplify rungs …` — F-WALL's
+      later rungs, M1's, C-0085 / C-0474). AFTER: the nine commit S5; 151 and 42 keep their typed refusals verbatim. The
+      eight runs leave the census; the river's seeds 1 and 6 commit before and after.
+    * **Read with it.** relief-3000 default seed 1 at the TEST size (Q187 (e); bench compose.test.ts 'relief-3000 default
+      seed 1 (test size) refuses at S5 …' and spike.test.ts 'relief-3000, seed 1 (S5 refused, S6 not reached) …'): its S5
+      `branches` IS the V — on the head its stage-2 gate:3 is squared (180°), pulled to 69° and closed to 2°, both legs
+      21 and 19 cm from the way's vertex 72 cm beside it; after the fix it COMMITS S5 (the census's AFTER row: `branches`
+      → ok) — so the bench's two pins of its refusal (leg 3's, Q187 (e)) move with this round, the same mechanism. The
+      pipeline's river fixture, river from 0 cdeg at 900 ha / 30 ha walled, seeds 1 and 6 (M0-x-04 notes row 18): on the
+      head, through S1, S3, S4, S5, both COMMIT S5 already before this round (the census's BEFORE rows; the angles at their
+      stage-2 gates 100° – 175°), so the V is not their cause on this tree, and `s5seeds.test.ts`'s two `RIVER_N` later-rung
+      pins ('RIVER from the north 900 ha, seed 1 / 6 …: S5 refused E_SELF_INTERSECT …') are RED ON THE BASE TOO (the tree
+      before the round, `-t 'RIVER from the north'`: `expected null to deeply equal { code: 'E_SELF_INTERSECT', … }` for
+      both, 2 failed | 13 skipped, the same in the tree): they commit since a change of another item in the tree after
+      the S6 check of 2026-11-10 (whose re-derivation had all seven later-rung seeds refuse verbatim) — a pin another
+      item's change moved, for the session, not this round's. The five relief-60 later-rung pins of the same describe
+      (default 1, 31; coarse 20, 44, 67), red in the tree in NEAR: RED ON THE BASE TOO (chain 2's base replay,
+      `-t 'relief-60 site spike, (default|coarse), seed'`: 5 failed | 10 skipped, each `expected null to deeply equal {
+      code: 'E_SELF_INTERSECT', … }`); the census agrees (relief-60 default 1 and 31 commit S5 BEFORE and AFTER). So all
+      seven later-rung pins commit on the head before this round — another item's change, for the session (the
+      describe's pins are not this round's shift). RE-PINNED in this round all the same, by the queue row Q202 (J793):
+      N-74.
+
+74. **N-74 LINE 2 — Q185: FIXED, tests only, PINNED; NO-SHIFT. With it Q202 (1): the file's seven stale pins RE-PINNED.**
+    * **Q185.** `s5seeds.test.ts`'s second describe is `describe.runIf(FULL)` over `LATER_RUNGS` (was `describe(…)` over
+      `FULL ? LATER_RUNGS : []`): at reduced strength the describe is skipped as a unit and still registers its cases (each
+      skipped), so the file is never an empty suite under `passWithNoTests: false`. Not a placeholder case: that would add
+      a test that is none of the file's. THE PIN: `PLAT_FUZZ_RUNS=1 corepack pnpm exec vitest run --maxWorkers=1
+      packages/layout/test/enceinte/s5seeds.test.ts` → exit 0, `Test Files  1 passed (1)`, `Tests  3 passed | 1 skipped
+      (4)` (before the re-pin below: `3 passed | 7 skipped (10)`); reverted (M8, MQ3) → `Error: No test found in suite
+      F-WALL's later rungs (M1): …`, `Test Files  1 failed (1)`.
+    * **Q202 (1) — found by the round's fifth seat; the brief does not carry it.** In NEAR at full strength the describe's
+      seven cases were red (7 failed | 8 passed), in the tree AND on the base (N-73 'Read with it'). The queue row Q202
+      (J793) names the cause — M0-c-04 S5's held enclosure (C-0475 (2)), landed an hour after round S6, no longer hands
+      the trace a boundary through stage 1's wall — and routes the re-pin to THIS round. The earlier seats had read the
+      seven as the session's and left NEAR red on the item's own file. Done, tests only: relief-60 default 1 and 31,
+      coarse 20, 44 and 67 and RIVER from the north 900 ha 1 and 6 are cases of the commits describe (S1 – S5 commit, no
+      bug, both strips closed); the later-rung describe keeps one case, relief-60 default 42 — the one F-WALL refusal of
+      the census's 415 derivations, before and after, of C-0474 (i)'s own list — its message verbatim. RL2's later-rung
+      class has lost the seven (C-0505 (8)). Cases at full strength: 16 (was 15) — a stated deviation from LINE 2's 'the
+      same number of tests'. The cases' timeout is 1 800 s (was 900 s): seed 44 took 855 s and seed 42 790 s beside two
+      other runs.
+    * **The file at full strength, by cell (J810 (4)):** 16 of 16 green — the eight commits of round S6 (RIVER
+      900 ha 8, 12, 14; RIVER_BLUEPRINT 3, 4, 5; relief-60 default 2, coarse 1), the seven re-pinned, the one refusal; six
+      cells, each exit 0. With it NEAR has no red left: its other 17 files were green in chain 2 (356 passed with this
+      file's 8 commits) and no source or test file but this one changed since.
+
+75. **N-75 For the session: RELATED@1000, and the pins of other items the shift moves (rule (3)).** `vitest related`'s own
+    list over `pull.ts`, `trace.ts`, `types.ts`: 280 files, run in 24 chunks of 12 at PLAT_FUZZ_RUNS=1000,
+    PLAT_FUZZ_SEED=20261112 (J810 (3)): **3 503 tests — 3 479 passed, 14 skipped (the full-strength cells of
+    `q173sites` 7 and `s5seeds` 7), 10 failed in 9 files.** Each red file was replayed on the base mirror (the tree
+    before the round) at the same runs and seed, and the four files the brief does not name were run again alone in the
+    tree at one worker: the same assertions. The reds, their messages and the replays:
+    `checks/M0-c-02-s7-evidence/related-reds.txt`.
+
+    | file | the red assertion (tree) | on the base | reading |
+    |---|---|---|---|
+    | `packages/layout/test/growth/s5ab/q173.test.ts` | both cases, `:73`: 'ok' where today's refusal is pinned (relief-60 default 118, relief-3000 default 32) | green 2 / 2 | the brief's (i): leg 2's declared move |
+    | `bench/test/site/compose.test.ts` | 'relief-3000 default seed 1 (test size) refuses at S5 …', `:270`: 0 to be 1 | green 12 / 12 | the brief's (ii): leg 3's; the V (N-73 'Read with it') |
+    | `bench/test/site/spike.test.ts` | 'relief-3000, seed 1 (S5 refused, S6 not reached) …', `:555`: a record where undefined is pinned | green 10 / 10 | the brief's (ii): leg 3's; the V |
+    | `packages/layout/test/growth/s5ab/held.test.ts` | 'relief-60 default seed 13 at CITY …', `:151`: stage 3's outline 695 points, `OUTLINE3_SEED13` = 700 (`T3_SEED13` holds; `WALL2_OUTSIDE_SEED13`, after it, not reached) | green 7 / 7 | MOVED PIN, M0-c-04's: the wall's new line changes stage 3's outline; S5 still commits |
+    | `packages/layout/test/backbone/spines.test.ts` | 'small river 36: a way laid along the wall against its direction …', `:200`: `alongWall` [] where ['gate:0/in'] is pinned | green 12 / 12 | MOVED PIN, M0-c-03's: the inward way no longer runs along the moved wall; the sibling case, EP-20 121, still holds the arena read |
+    | `packages/testkit/test/ladders/rungs-s8.test.ts` | 'cut/slide — the small flat town (seed 2) …', `:133`: {} where `W_CUT_SLID` 30, `a@attempt>=1` 1, `d` 1, `pre` 1 are pinned | green 11 / 11 | MOVED PIN, M0-x-05's: the district (`SLID_DISTRICT`) still exists (`chain.test.ts` green), its faces take no F-CUT rung any more |
+    | `packages/testkit/test/ladders/coverage.test.ts` | 'every built stage rung is reached by its fixture …', `:33`: 'S8 F-CUT W_CUT_SLID' not reached | green 17 / 17 | the same fixture, `cut/slide` (`testkit/src/ladders/fixtures.ts`): **the ladder-coverage bar of §16 M0 (a) is red until M0-x-05's fixture gets a new seed or district** |
+    | `bench/test/site/summary.test.ts` | the canary, relief-60 coarse seed 46 | RED too (another digest: the round moves it as well) | declared, J772 (7) |
+    | `packages/testkit/test/runner/constructive.test.ts` | '… from testkit's dist/index.js …', `:305`: no `packages/testkit/dist` | — | the container's: its restore had dropped the ignored `dist` folders; after `pnpm build` 154 / 154 in the tree |
+
+    No red file under `packages/layout/test/enceinte/`. None of the head's other declared reds showed (Q152, J176, Q153),
+    nor the two timing tests of Q198. The base replays of the chain itself (17:25Z) had run no test — the same restore
+    had dropped the mirror's `vendor/simplex-noise@4.0.3/dist` — and were thrown away; the table reads the second replay.
+
+## Closing check of hardening round S7 (`check/M0-c-02-close-s7`, 2026-12-22 – 12-23)
+
+Both lines of the round are confirmed (`M0-c-02-s7.md`: PASS). These notes come from this lane's own mutants, census and
+probes in its mirrors under `/home/user/maps-scratch/waves/check-M0-c-02/s7/` (passive hooks in the census mirrors'
+`enceinte/trace.ts` and, for one probe, in `m-after`'s `pull.ts`; restored, `cmp`-equal). Under the blocker rule the KI
+rows are test-gap notes on code the probes and the reading confirm correct, not blockers; N-78, N-79 and N-80 are for
+the session — N-78 and N-79 before legs 2 and 3 re-pin on this wall line.
+
+76. **N-76 KI (test gap; M4): the pull's closing check of a gate in the ring's last slot is unpinned.** Mutant M9
+    (`pull.ts:276`, the line `if (n >= 3 && slot[n - 1] === 1 && !keeps(n - 1, …)) continue;` removed) passes the round's
+    pins and the enceinte's fast files (82 passed, 7 skipped). The clause binds only a ring whose gates stand on
+    ring-adjacent vertices across the cycle's start (vertex n − 1 and the start both floored gates); a passive counter
+    on 16 site derivations (32 traces) reached it 0 times — the growth stage hands each gate two neighbours 15 m off.
+    `gatefloor.test.ts`'s fast-check can draw such rings (a gate every 3rd vertex of 16) but asserts only the identity
+    where the free pull keeps every floor. Suggested: one unit case — a hand ring with gates at indices n − 1 and 0
+    under the pit field, the floored pull keeping the floor at vertex n − 1. **CONFIRMED** (`chain/mut-M9.log`,
+    `chain5/cnt-*.json`).
+77. **N-77 KI (test gap; M4): the rounding's floor guard is unpinned.** Mutant M10 (`pull.ts:433`, the second
+    `floorBroken`, off) passes the same files. The guard acts where the lattice's rounding (at most 0.71 cm a point)
+    tips an angle the passes left within a hair of its floor; on the same 16 derivations it fired 0 times while the
+    passes' guard (mutant M3, killed) fired 554 times. Where no rung runs, nothing after the smoothing refuses a line
+    under its floor (`breaksFloor` is F-WALL's verdict only), so the guard is the last word there — by a hair's angle, failing safe.
+    Suggested: a unit case with short legs at a gate (a few lattice units), where the rounding moves the angle by
+    degrees. **CONFIRMED** (`chain/mut-M10.log`, `chain5/cnt-*.json`).
+78. **N-78 session (the claim's reach; before legs 2 and 3 re-pin): the floor binds the gate's two immediate sides, and
+    behind F-WALL's re-offset rung those sides are stubs.** Own measure on 14 derivations after the round (192 main
+    gates; the line handed to the kernel read at its immediate neighbours and at 5 / 15 / 30 m of arc either side of
+    the gate): 16 gates on a trace no rung touched, 78 on a trace the re-offset rung repaired, 98 on one the
+    union-simplify rung repaired; 31 gates have a leg under 2 m, all 31 on re-offset traces; under their floor by more
+    than 1° at 5 m of arc 25 gates, at 15 m 48 (28 with a leg under 2 m, 20 with both legs 2 m or more), at 30 m 80.
+    Worst: relief-3000 default test-size seed 1, `enceinte:2` gate:3 — 112.3° at the gate over legs of 34 cm and 30 cm,
+    33.9° at 5 m, 30.6° at 15 m; relief-3000 default 81 gate:11 — 102.6° over 38 cm and 89 cm, 47.3° / 41.1°;
+    relief-60 default 102 gate:12 — 109.3° over 1.36 m and 1.25 m, 50.6° / 37.0°. The pull itself shows the same reach:
+    at that gate:3 the pulled line keeps 103.2° at the gate over legs of 17.0 m and 12.0 m and folds to 8.7° at the
+    gate's own neighbour — the spike stands one vertex along (the trace is one whose self-touch the re-offset rung
+    repairs). The round's
+    bars read the interior angle AT the pinned gate, as the kernel's simplify reads it, and are met; every run commits;
+    the refusals are gone (11 → 2, none new in 96 derivations outside the builder's sample). Not compared with the
+    base rung for rung (the builder's store holds no rung record). Suggested: the session rules whether §4.4 S5a
+    *Trace* (2)'s 'crosses each arterial as the picked boundary did' asks more than the pair of sides — if so, the
+    brief's other shape (the gate and the two points `squareGates` placed held as one pinned piece through the rungs
+    too, `placePins` putting all three back) is the next round's; else M4. **CONFIRMED** (`fold/fold_arc.out`,
+    `chain4/arc-*.json`).
+79. **N-79 session (line or chain): on the committed wall chain 12 of 2 216 gates read more than 1° under their floor,
+    where the line handed to the kernel reads none.** Own census after the round (152 derivations, 300 traces): the
+    line 0 of 2 216; the chain 12 — relief-3000 default test-size 1 gate:3 65.4° (line 112.3°), relief-3000 81 gate:11
+    75.5° in both configurations (line 102.6°; one of the round's eight runs), relief-3000 125 gate:11 84.4° in both
+    (line 111.9°), relief-60 default 114 gate:12 87.9° (line 105.2°), relief-3000 77 gate:9 92.6° in both, relief-60 122
+    gate:9 98.3° in both, relief-3000 111 gate:7 98.7° in both (before the round, on the base sample: 147 of 371). The
+    insertion routes ONE leg through a vertex already standing beside the gate (seed 1: the way's vertex (16159,
+    −29972), 72 cm from the gate, N-73's; seed 125: (−46593, 74848), 53 cm; seed 114: (−96712, 15272), 87 cm — the last two stand in the base's
+    chain as well; M0-c-04's N-61 is the context: `placeGateVertices` snaps a crossing to a way's vertex only within
+    52 cm) — where that vertex is the way's own, the wall's edge and the way's are one for that length. With one leg the chain is simple and commits; the
+    refusals took both. `gatefloor.test.ts` (b) reads the committed run on its hand state (≥ 99°); `q173sites.test.ts`
+    and (c) read the line. Suggested: the session rules which the bar reads; if the chain, a leg's clearance from the
+    way's vertex beside the gate needs a rule (in the trace, or the 52 cm snap of M0-c-04 widened) and (a) / (c) read the
+    chain too. **CONFIRMED** (`census/after/`, `chain3/nb-*.json`).
+80. **N-80 session (the gate script): `-t 'later rungs'` no longer names one cell of `s5seeds.test.ts`.** The seven
+    Q202 cases of the commits describe carry "later rungs, until C-0475 (2)" in their names, so J810 (4)'s filter
+    selects eight cases; the later-rung describe alone is `-t 'later rungs .M1.'` (1 case, relief-60 default 42). This
+    lane ran the file by eight finer cells (3 + 1 + 3 + 2 + 1 + 1 + 3 + 2 = 16). Suggested: the session's cell list for
+    the file names the cells by the describes' own words. **CONFIRMED** (`chain/s5-*.log`).
+81. **N-81 KI (M4; with M0-c-04's next touch): two reaches of the round stated, not measured further.** (i) A stage ≥ 2
+    gate the growth stage hands UNSQUARED holds its handed angle as its floor: in the builder's store after the round
+    218 stage-2 gates are handed under 179°, 20 of them under 40° (C-0244 (8)'s 'kept as it was where that would leave
+    it non-simple'); none refuses in the 415, and the crossing at such a spike is the handed boundary's own. (ii) The
+    corridor oracle's new walk in `test/enceinte/support.ts` (`stopPaths` stops at a wall vertex that turns the wall)
+    is forced by the shift — the old oracle on the tree gives 645 corridor points in a strip face on SMALL_FLAT seed
+    957349493, the new one over the base source is 32 / 32 — but that the new stand-in is the product's corridor is read
+    from the code, not measured by a second oracle. Suggested: (i) with the growth stage's squaring; (ii) a second,
+    geometric reading of the corridor at that seed's gate:2. **CONFIRMED** (i: `fold/fold_store.py`; ii:
+    `chain6/O1.log`, `O2.log`).
