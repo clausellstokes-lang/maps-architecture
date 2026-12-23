@@ -5,6 +5,8 @@
 // and S5d's rim; `growth.mainroad`, S5b's, is M0-c-04's and is not counted), the S5 record and S5's stage root read back.
 import { CONCERNS, ok, stageText, Stream, type ConcernId, type Hash128 } from '@plat/kernel';
 import { baseArena, checkBaseBlueprint, createRegistry, registerBase, run, type BaseBlueprint, type PipelineContext, type PipelineModel, type PipelineStage, type S5Record } from '../../../src/index.js';
+import type { GrowthState } from '../../../src/growth/index.js';
+import { noStrayArm } from './support.js';
 
 /** The growth stage's own concerns (§6.1): S5c draws them, and S5d's top-up grows its rim from them. */
 export const GROWTH_CONCERNS: ReadonlySet<number> = new Set([CONCERNS['growth.heading'], CONCERNS['growth.curvature'], CONCERNS['growth.branch']]);
@@ -77,5 +79,7 @@ export function throughS5(bp: BaseBlueprint, seed: number, opts: { rerolls?: Rea
   const { model } = run(registry, { ...bp, seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)], ...(opts.rerolls === undefined ? {} : { rerolls: opts.rerolls }) });
   const root = model.stageRoots.get('S5');
   if (root === undefined) throw new Error('throughS5: S5 left no stage root');
+  const state = model.data.get('s5.growth' as never) as GrowthState | undefined;
+  if (state !== undefined) noStrayArm(state);
   return { model, draws: tally.n, s5: model.data.get('s5' as never) as S5Record | undefined, root: hex(root) };
 }
