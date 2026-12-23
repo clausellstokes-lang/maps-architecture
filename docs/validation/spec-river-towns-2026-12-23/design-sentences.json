@@ -65,7 +65,7 @@
   {
    "place": "§4.3 Lattice and costs, the land",
    "old": "class, so growth reuses streets) × landValue (×",
-   "new": "class, so growth reuses streets) × landValue × the land (1 + `grainAcross` · sin² of the edge's angle to its furlong's\ndirection, times the ground's quality, exp of a slow smooth field: the older field lines and the good and poor building\nground that bend roads and lengthen towns where the ground is flat; both drawn once from the concern `site.land` of S3\nunder the town's key (§6.1), strengths 0 for none) (×",
+   "new": "class, so growth reuses streets) × landValue × the land (1 + `grainAcross` · sin² of the edge's angle to its furlong's\ndirection, times the ground's quality, exp of a slow smooth field: the older field lines and the good and poor building\nground that bend roads and lengthen towns where the ground is flat; both drawn once from the concern `site.land` of S3\nunder the town's key (§6.1), strengths 0 for none; `grainAcross` at most 1, for above it the price is no longer convex in\ndirection and a road across the furlongs would be cheaper as a zigzag) (×",
    "lands_with": "M0-c-01 S11"
   },
   {
