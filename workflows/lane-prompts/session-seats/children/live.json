@@ -513,11 +513,13 @@
   {
    "letter": "FY",
    "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
-   "branch": "wip/child-e03s7b",
+   "branch": "wip/child-e02s6",
    "created": "2026-12-23T02:40Z",
-   "round": "M0-e-03 S7 PASSED (270529a8); lands with the one change. Leg 2 to come on its tree: M0-e-02 S6 (the river's width eased; its order lies with a fresh reader); a further round is s7",
-   "lanes": [],
-   "state": "rests until its second leg is bound"
+   "round": "leg 2: M0-e-02 S6 (a river's width grows gently where a larger arm drains in; one line; bound 83ae43dd on the tree of its own M0-e-03 S7; checker fable; a further round is s7); leg 1, M0-e-03 S7, PASSED (270529a8 on wip/child-e03s7b); both land with the one change",
+   "lanes": [
+    "build/M0-e-02-fix-s6",
+    "check/M0-e-02-close-s6"
+   ]
   },
   {
    "letter": "FZ",
