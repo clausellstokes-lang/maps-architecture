@@ -194,8 +194,9 @@ files the JSON output is byte-identical (sha256 `be2d0a43ad845d3a…`; P2's 30 r
 
 **Refusals (J264 (5), N-58), before = after.** 0 of 44 runs refused (no `runS5` error, no S5c batch refused whole, no
 prune or rim refusal). Inside the runs the same six reported refusals stand before and after, each the item's own visible
-outcome on our own intermediate geometry: `W_END_UNMARKED` ×4 (plain seeds 9, 17, 20, 23: the kernel declined the
-`splitThrough` that marks a dead end's `end` junction, so the street's `to` is a bearing, counted in `refused`) and
+outcome on our own intermediate geometry: `W_END_UNMARKED` ×4 (plain seeds 9, 17, 20, 23: no vertex of the way stands at
+the dead end's RECORDED last point, which the insertion moved, so no `end` junction is marked — `splitThrough` is never
+asked, the kernel declined nothing (corrected by round S8; queue row Q276) — and the street's `to` is a bearing, counted in `refused`) and
 F-NUM `reject` ×2 (plain seeds 20, 23: an optional chain refused by a precision code twice, re-proposed then rejected
 with its report line, §5.2). Class: OUR OWN INTERMEDIATE; verdict under N-58: MAKE-IT-SUCCEED belongs to a fix round, not
 to this zero-change pass, so they are routed to the session with their seeds (finding R10-1 below) and left as they are.
@@ -938,3 +939,174 @@ files, 183 / 183; the scan tests at 1000, 13 files, 164 / 164. No blocker and no
 | id | observation | suggested handling | milestone |
 |---|---|---|---|
 | N-s7c-1 | **Q203 can close.** Its part (a) was closed by round S6 and its part (b) by this round (the notes' sentence, and C-0533 (3) for C-0505 (3)); N-s6c-1 and N-s6c-2 are pinned. | The session's queue. | session |
+
+## Hardening round S8 (lane `build/M0-c-05-fix-s8`, 2026-12-23): Q243, Q247 — the between-stage trim
+
+The session opened this round as M0-c-05's hardening round S8 (J237 (2), J238, J567) on two lines, both in the trim of
+`growth/prune.ts`: what else stands on the part it removes (LINE 1, queue row Q243) and which half of the street it keeps
+(LINE 2, queue row Q247). ONE SOURCE FILE changes, `packages/layout/src/growth/prune.ts`; the tests are
+`packages/layout/test/growth/s5cd/trim.test.ts`, `rim.test.ts`, `support.ts`, `through.ts` and `prune.test.ts`; one sentence
+of this file (the consolidation round's section) is corrected. LINE 1 is NO-SHIFT, LINE 2 declares its shift below. No export,
+message text, record field or contract moved; no line needed another item's file. No git.
+
+| row | outcome | change | pin (test) | mutant → result |
+|---|---|---|---|---|
+| Q243 (LINE 1) | **FIXED, PINNED**, NO-SHIFT | where another chain stands on the part to go within 2 · `attractCm` (52 cm) of the exit, the street ends on the nearest vertex such a chain stands on; elsewhere the cut is as before, to the byte | `trim.test.ts` *the trim asks what else stands on the part it removes …* (fifteen rows) | question not asked → **red** 10; seven more, all red |
+| Q247 (LINE 2) | **FIXED, PINNED**, a declared shift | the run is read from the end that stands on the vertex of the street's `from` junction; neither end: `E_RUNS`; the record's points are the arena's chain, each vertex once; a street cut on its own T goes whole, whatever its class | `trim.test.ts` *the trim reads a street from the vertex its `from` junction stands on* (twelve rows) and *… on a town …* (flat CITY 2); `rim.test.ts` *a street of several steps …* (two rims); `strayArms` asked of every town the folder derives | the equality restored → **red** 7 + the town + both rims; ten more, all red |
+
+**LINE 1, what the trim now asks.** S5c accepts a step whole at its boundary hit and judges no later hit, so a provisional
+end may run across an arterial, or across another provisional end, and no junction names the place. The question is put to
+the ARENA: the vertices of the street's run beyond the exit and within the reach, the first at which more half-edges leave
+than the street's own (two; one at its end). `splitThrough` lands on that vertex; where it is the street's own last vertex,
+round S4's branch makes the street final as it stands. WHY 52 cm: S5c refuses a step that runs within its clearance of a
+way at under 30°, over the whole step, the part beyond the boundary included, so a chain met farther than 25 cm / sin 30° =
+50 cm from the cut keeps `minEdge` from it; the rest is lattice rounding. What can still refuse the batch: `E_WORK_LIMIT`,
+and two or more other chains on the same metre of one tail (26 of 3 000 random states of the session's reading; growth has
+laid none). A refused batch keeps its handling and its count.
+
+**The doors by which another chain can stand on a tail** (the session's reading, checked against the code):
+(i) a way that STARTS beyond the boundary: CLOSED but for a hole of S5c's own (Q264) — seeds are laid inside the region
+(`growthArea`), a street that ended at the boundary draws no branch, and the next stage's arterials come after this stage's
+trim (`pipeline/base.ts`); (ii) an arterial across a provisional end: OPEN, and no junction names it; (iii) a later step that
+meets the street beyond the boundary: with a junction CLOSED, since that step stops being judged at its own boundary hit;
+without one OPEN, as two provisional ends that cross or stop on each other; (iv) a bay of the boundary narrower than one
+step: the tail comes back inside and a later street can meet it there WITH a junction: OPEN in S5c (Q264). S5d's rim opens
+nothing more: the same growth step, the same trim. A cut that lands on another way's standing junction INSIDE the boundary
+stays as it was: the street takes an `end` row of its own on that vertex, the other way keeps its junction. A cut on the
+street's OWN T leaves nothing of it and LINE 2 takes it whole; it is never handed that junction as its `to`, since the prune
+leaves a street's `to` out when it asks who meets it.
+
+**LINE 2, why the vertex and not the nearer end.** The record keeps the point a street ASKED for. The insertion sets it down
+elsewhere where a bend of the main road stands within `attractCm`, or where the road runs oblique and the T's vertex falls
+on the lattice point beside. The old equality was then false at both ends and the run always turned: right by luck where the
+arena lists it from the far end. The first step lays the `from` junction's row on its first point, so the row stands where
+the point went. Nearness is no answer: an insertion may move an end by 36.8 cm, or 73.5 cm at a corner (§3.6), and nothing
+keeps the two ends of a street of several steps apart (the row *a street that comes back beside its own T*).
+
+**The same mistake elsewhere, counted by the session, not to be searched again.** (i) `proposals.ts` `deadEnd` asks `mark`
+for a vertex at the RECORDED last point; where the insertion moved it none is found, the dead end gets no `end` row and
+`W_END_UNMARKED` is counted: one each in 16 of the 150 integrated flat towns below, and plain seeds 9, 17, 20, 23. The kernel declined nothing —
+`splitThrough` is never asked; the consolidation round's section said otherwise and is corrected in place. Its repair moves
+S5's root: queue row Q276. (ii) The metric's readers (`bench/src/fusion/measure.ts`, `testkit/test/layout/growth-s5cd/
+support.ts`, `drift-grown.test.ts`) measure a street whose first point was moved from its far end: queue row Q277. (iii)
+Every other comparison of `packages/layout/src` and `packages/site/src` compares asked with asked, arena with arena, or a
+nearest vertex read back.
+
+**The post-condition.** `support.ts` `strayArms`: each arm of a junction is a way of the list, and an edge at the junction's
+vertex carries that way's own spine (the words of the stage-end row `junction-arms`, M0-x-04 S5). `noStrayArm` asks it
+inside the folder's three derivers — `grownRun`, `throughS5` and `prune.test.ts`'s `stepwise` — so every town a test derives,
+now or later, is asked and a stray arm throws. It was green on all of them before the round but flat CITY 2, which the round
+adds. It sees the outer part that stays; it does not see a street that is lost, or a wrong record: the rims and the hand
+states hold those.
+
+**The shift, base against the finished tree.** One comparison shows both lines: a probe in two copies of `plat/` under
+`/home/user/maps-scratch/waves/c05s8/` (`base/`, the round's start; `tree/`) ran each town through S5 and kept the stage
+roots, the S5 records, every street's points and `strayArms`' reading; the towns whose root moved were run again through S6
+and S8. 266 runs a side.
+
+| family | runs | root moves | record alone | as before |
+|---|---|---|---|---|
+| flat CITY, integrated | seeds 1 – 150 | 2, 38, 63, 138 | 11, 26, 33, 56, 57, 67, 78, 106, 140 | 137 |
+| river CITY, integrated | seeds 1 – 12 | 1, 5, 9 | 3, 10, 12 | 6 |
+| plain fixture (the bar's seeds) | 1 – 24 | — | 2, 16, 21 | 21 |
+| 900 ha; small (400 / 60) | 1 – 10 each | — | — | 20 |
+| S5d's rim (small, stage 3 at four times its land) | 1 – 60 | 18, 28, 37, 54 gain a street | 15, 21, 43, 49 | 52 |
+
+The runs that differ are those the brief names, each in the street it names, and one more: rim seed 21, which nobody had
+counted. Read: `way:21` is cut on a vertex of its own, and its record held that vertex twice (`… 57600,-15005 57600,-15005`);
+it holds it once now, LINE 2's *each vertex once*. Its cut, `removedCm`, ways and junctions stand.
+
+| town | street | S5 root before → after | ways | junctions | what moved |
+|---|---|---|---|---|---|
+| flat 2 | `way:83` | `078d0f5a…` → `4b84bb50…` | 83 → 82 | 159 → 157 | removed 922.61 → 3 013.81 cm; the 9.2 m left pruned |
+| flat 38 | `way:82` | `4b39a1b7…` → `6c53d288…` | 79 → 78 | 156 → 154 | 325.35 → 3 412.43 cm; 3.3 m pruned |
+| flat 63 | `way:88` | `8f801193…` → `2a4b4de6…` | 85 → 84 | 167 → 165 | 198.57 → 3 043.82 cm; 2.0 m pruned |
+| flat 138 | `way:95` | `f6d112a0…` → `8a884d05…` | 88 → 87 | 169 → 167 | 391.01 → 3 317.90 cm; 3.9 m pruned |
+| river 1 | `way:81` | `9f4d58d1…` → `c7f6113f…` | 82 → 81 | 159 → 157 | 420.61 → 3 060.76 cm; 4.2 m pruned |
+| river 5 | `way:87` | `bd382630…` → `9e0bb1fa…` | 84 | 162 | 3 257.07 → 3 024.14 cm; it hangs on its road again, 32.6 m; `way:82`'s record alone |
+| river 9 | `way:96` | `52119f52…` → `8456f5fc…` | 88 → 89 | 175 → 177 | 4 046.92 → 1 994.86 cm; 40.5 m, back on the map |
+
+S6 and S8 commit in all seven, before and after, with no refusal. Of the warnings of the whole run,
+through S8, one count a town moves and no other: `W_DEEP_SPINE_REFUSED` in flat 2 (318 → 314), 38 (329 → 330) and 138
+(327 → 330) and river 1 (363 → 350) and 5 (350 → 352). ONE TOWN DIFFERS FROM THE BRIEF, which expects that count alone to
+move: flat 63 keeps it (339) and has one `W_STRETCH_SHARED` fewer (4 218 → 4 217; run twice a side, the same figures). River
+9 moves none. `W_DEEP_SPINE_REFUSED` is S8's fallback (a block whose deep spine finds no place keeps its court, C-0237 (8)),
+not a refusal of a stage; it falls in two towns and rises in three, 2 396 → 2 385 over the seven (S8 runs on another S5
+root there; which blocks changed was not traced).
+`strayArms` over the 266 runs: before, one stray arm in six towns (flat 2, 38, 63, 138, river 1, 5: the T the street came
+from); after, none. No golden or digest in the item's owns moves.
+
+**Refusals (J264, N-58), before = after.** Over the 266 runs: stage refusals 0 → 0, S5c and rim `refused` 0 → 0, trim and
+prune 0 → 0 (trims, S5c's and the rim's: flat 382, river 149, plain 54, 900 ha 23, small 1, rim 272, on both sides); `W_END_UNMARKED` (an
+intermediate, never a refusal) 16, 2, 4, 0, 0, 1 on both sides; no way left provisional. The 44 registered runs are among
+them. LINE 1's class was latent, so no counted refusal could fall; on its hand states the refused batch
+(`batch:E_INVARIANT`) and the cut metres away are gone. Class: LAWFUL input, OUR OWN INTERMEDIATE; verdict MAKE-IT-SUCCEED,
+done. `E_RUNS` for a street whose `from` row stands on neither end keeps a typed count: no door of the stage makes it.
+
+**Mutant table** (the lane's mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-c-05-fix-s8/plat`, a `cp -a` of
+`plat/`; isolation proved first: no link into the tree, `@plat/kernel` resolving inside the mirror; one worker; `prune.ts`
+copied back from the tree and compared after each). Reds of the 27 hand rows (15 of LINE 1, 12 of LINE 2):
+
+| mutant | reds | where |
+|---|---|---|
+| ctl | 0 / 27 | |
+| q-none: the question not asked | **10** | five arterial rows, the three crossing ends, the way ending on the end vertex, the way within reach of the T |
+| q-records: asked of the junction records (two arms or more) | **10** | the same ten |
+| q-reach1: the reach 1 · `attractCm` | **10** | the same ten |
+| q-noreach: no reach | **2** | the two far controls (6 m at 45°, 60 cm at 90°) |
+| q-cross4: only a full crossing counted (more than 3) | **6** | the rows where the chain ends on, or passes, the end vertex; the far T |
+| q-end2: more than 2 asked for at the end vertex too | **1** | the way that ends on the end vertex |
+| q-kept: the kept part asked too | **6** | the arterial 40 cm inside, the rows whose exit lies beside the T |
+| q-seg: the segment taken one too far | **2** | the two rows on the end vertex |
+| v-order: the vertices left as the arena lists them | **2** | |
+| h-order: the half-edges left | **8** | |
+| p-order: the points left | **9** | |
+| o-equality: the equality with the recorded point restored | **7** | the LINE 2 rows that move today |
+| o-nearer: the nearer end taken | **2** | the street that comes back; the row on neither end |
+| o-farther: the farther end | **25** | |
+| o-never: the run never turned | **10** | |
+| o-always: always turned | **24** | |
+| o-norefuse: the refusal taken out | **1** | the row on neither end |
+| l-kept: a lane with nothing left kept | **2** | the two lanes |
+| c-twice: the cut vertex written twice into the record | **1** | the lane with its own junction |
+| o-equality on the towns | **3** | flat CITY 2 (`junction arms: junction:159 (T) names way:83, which does not pass its vertex`); `rim.test.ts` seeds 28 and 54 |
+
+(The session's prototype counted reds over other row sets — twelve a line — so its numbers differ; every mutant it names
+is here and red.)
+
+**Gates (in the tree).** install --frozen-lockfile 0; lint 0 (`lint: probe-red ok`; 9 whole-tree checks); build 0; content
+scan 0 (0 unreviewed). NEAR at full strength (the item's two test folders, `PLAT_FUZZ_RUNS` unset; `tools/session/near.sh`):
+**20 files, 213 tests, all green** (seed 922530926; round S7's 183 plus the thirty new). The scan tests (J812): no test file
+of `s5cd/` reads sources from disk; of the fourteen under `packages/layout/test` that do, twelve are in RELATED's list and the
+other two (`siting/one-selection.test.ts`, `infill/bands/shipped.test.ts`) ran at `PLAT_FUZZ_RUNS=1000`, exit 0. RELATED@1000
+(`prune.ts`; 285 files in 24 chunks, seed 413237322): **3 605 of 3 606 green, 284 of 285 files**; the one red is the head's declared canary of
+`bench/test/site/summary.test.ts` (*relief-60 coarse seed 46*, J772 (7)), run again alone on the round's base: red there too,
+with the same digest (`4c9647bf…` for the summary's `eb2046dd…`), so the round does not move it. No timing taken.
+
+**Notes for the session.** Q243 and Q247 can close. Nothing reported; no contract changed. Left where the brief routes them:
+Q264 and Q276 (M0-c-05's next round), Q277.
+
+## Closing check S8 (lane `check/M0-c-05-close-s8`, 2026-12-23): hardening round S8
+
+Verdict PASS (`checks/M0-c-05-s8.md`). Q243 (LINE 1) and Q247 (LINE 2) are confirmed fixed and pinned. Every mutant the
+two lines name is red on the hand pins of `trim.test.ts` (19, one shared by both lines), and four of the seat's eight
+own (the other four are N-s8c-1, N-s8c-4 and N-s8c-5); the equality restored is
+red on flat CITY 2 and on both rims of `rim.test.ts`. The seat's own sweeps of S5c's batch (1 872 states with an arterial
+or a second provisional end beyond the boundary) and of 900 hand streets: 0 refusals, 0 faults on the tree, red with the
+question taken out and with the equality restored. The seat's own census, 281 runs a side (flat CITY 1 – 165, river CITY
+1 – 12, the 44 registered runs, 60 rims): the base leaves 6 junctions on a way that does not pass them and loses 5
+streets; the tree 0 and 0. The runs that differ are those LINE 2 names, each in its street, and rim seed 21 (the record
+alone). Refusals 0 → 0; `W_END_UNMARKED` 24 → 24. Gates exit 0; NEAR 20 files, 213 / 213; the scan tests 14 files,
+166 / 166; RELATED@1000 285 files, 3 605 of 3 606, the one red the head's declared canary of
+`bench/test/site/summary.test.ts`, red on the round's base with the same digest. No blocker.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8c-1 | **A test gap: the *nearest* vertex is not pinned.** With the farthest standing vertex taken (`findLastIndex`) the 39 hand tests of `trim.test.ts` stay green. The two differ only where two or more vertices of one tail carry another chain within 52 cm of the exit: the class round S8 leaves open (two chains on one metre of a tail, never laid by growth; 0 in 281 census runs, 0 in 1 872 states of S5c's own batch). | A hand state as a pin: `way:20` north to (0, 6 500), the boundary at 5 000, two chains across the tail 20 and 50 cm beyond: the cut on the nearer. The seat's state of that shape is red under the mutant. | M4 |
+| N-s8c-2 | **The place of a cut can depend on the order of the record.** Two provisional ends cross beyond the boundary, and only one of the two exits lies within 52 cm of the shared vertex. That street, first in the record, ends on the shared vertex (up to 52 cm beyond the boundary); second, the other tail is gone by then and it is cut at its own exit. 34 of 90 pairs that growth laid alike in both orders. Nothing is refused either way, the clearances hold, and the order is the record's own, so the result is determined. Latent, as LINE 1's class. | A sentence at the statement, or the question asked of the arena as it stood before the first cut; decide with Q264. | M4 |
+| N-s8c-3 | A street made final whole (round S4's branch, since round S8 also where a chain stands on its end vertex) keeps the LAST point it asked for; on an oblique arterial the arena's vertex stands on the lattice point beside, 1 cm off (4 of 1 512 states). The record's rule, not the trim's. | With Q277 (the readers of a moved point). | Q277 |
+| N-s8c-4 | **A test gap older than the round: *secondaries alone are pruned for their length* is not pinned.** With the prune's class filter taken out (`if (false) continue;`) `trim.test.ts`'s hand pins, `rim.test.ts`, `prune.test.ts`, `capacity.test.ts`, `city.test.ts`, `growth.test.ts` and `seeds.test.ts` stay green. Not equivalent: on `rim.test.ts`'s own set-up the mutant prunes a lane at seed 24 (`way:29`, 198 cm; 24 → 23 ways) and at seed 39 (`way:36`, 406 cm; 34 → 33 ways). The tree keeps both, as §4.4 says (*prune dangling `secondary` chains*). No registered run and no CITY town of the census holds a lane, so none can tell. The round's own half of the line (a lane with nothing left goes) is pinned. | Rim seed 24 as a third row of `rim.test.ts`'s describe: `way:29` stays, a lane of 198 cm. Beside it, for the session: whether a lane stub of 2 m beyond a rim should stand is §4.4's question. | M4 |
+| N-s8c-5 | Equivalent, no test owed: the `from` row looked up in the state's junctions only, or in the record's only. A street's `from` junction is pushed to the record by `newJunction`, and `growthStep` joins the record's rows to the state (`joinState`) before any of the trim's three callers runs. | None. | — |
+| S-1 | **For the session: the brief's list of S5d's rims is short by one.** Rim seed 21 moves its record alone: `way:21` is cut on a vertex of its own, which the base wrote twice and the tree once (LINE 2's *each vertex once*). Declared by the builder and by C-0555; no fault of the repair. | The session's records of the round's shift. | session |
+| S-2 | **For the session: flat CITY 63 moves another warning than the brief expects.** Through S8 it keeps `W_DEEP_SPINE_REFUSED` and has one `W_STRETCH_SHARED` fewer (4 218 → 4 217); the other six towns as the brief says (river 9 none). No refusal, no `bugs` entry in any of the fourteen runs. | The session's records of the round's shift. | session |
+| N-s8c-6 | **Q243 and Q247 can close.** | The session's queue. | session |

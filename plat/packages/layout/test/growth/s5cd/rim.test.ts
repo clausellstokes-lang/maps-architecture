@@ -123,3 +123,32 @@ describe('S5d\'s rim hands the trim provisional streets (the small fixture, seed
     ]);
   });
 });
+
+// The rim's streets have several steps, so one read from its far end loses the long part on its main road, and the prune
+// then takes the short part outside: the street is gone, its T with it (queue row Q247, hardening round S8).
+describe("S5d's rim: a street of several steps keeps the part on its main road (Q247)", () => {
+  it.each([
+    [28, 'way:23', 3, [59_826, 9_609], 910.724, 7_749.8],
+    [54, 'way:24', 2, [-55_600, 19_040], 1_532.006, 5_916.8],
+  ] as const)('seed %i: %s', { timeout: 240_000 }, (seed, id, steps, cut, removed, kept) => {
+    const bandsCm2 = fixtureGrown(seed, SMALL).run.capacity[2].check.landByBand.map((l) => l * 4);
+    const g = grownRun(flatFixture(seed, SMALL), { demandOf: (k) => (k === 3 ? { bandsCm2 } : undefined) });
+    const d = g.run.capacity[2];
+    const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    expect.soft(d.rimPrune?.refused).toEqual({});
+    expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(false);
+    const st = d.rim?.streets.find((s) => s.way.id === id);
+    if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+    expect.soft([st.points.length - 1, st.provisional, st.ends]).toEqual([steps, false, 'dead']);
+    expect.soft(polyLength(st.points)).toBeCloseTo(kept, 0);
+    // Its record is the arena's chain, and its T stands on its first point.
+    const text = (l: readonly { x: number; y: number }[]): string => l.map((q) => `${String(q.x)},${String(q.y)}`).join(' ');
+    const line = wayLines(g.k, [id], GROUND)[0].runs[0].points;
+    expect.soft([text(line), text(line.slice().reverse())]).toContain(text(st.points));
+    const from = st.way.from.kind === 'junction' ? g.k.resolve({ role: 'junction', entity: st.way.from.id, ordinal: 0 }, GROUND) : null;
+    const v = from !== null && from.view === 'vertices' ? from.vertices[0] : -1;
+    expect.soft([g.k.plat(GROUND).vertices.x[v], g.k.plat(GROUND).vertices.y[v]]).toEqual([st.points[0].x, st.points[0].y]);
+  });
+});

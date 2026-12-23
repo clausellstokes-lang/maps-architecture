@@ -1,7 +1,7 @@
 // M0-c-05's test support: the shipped tables' one view, hand-built arenas and growth areas for S5c's unit tests (an
 // arterial across an empty frame, walled or unwalled), the S3 → S4 → S5 run on the flat fixture (cached per seed and
 // options), readers of the arena's own tables (never through the code under test) and plane helpers written here.
-import { attachIndex, createKernel, createPlat, dest, isHalfEdgeLive, rowKey, rowsOn, type Kernel, type LatticePoint, type Plat, type PlatKey, type Stream } from '@plat/kernel';
+import { attachIndex, createKernel, createPlat, dest, isHalfEdgeLive, outgoing, rowKey, rowsOn, type Kernel, type LatticePoint, type Plat, type PlatKey, type Stream } from '@plat/kernel';
 import { tableView, type TableView } from '@plat/tables';
 import { commitS3Slice, flatFixture, runS4, s3Slice, type FlatFixtureOptions, type S3Commit, type S3Slice, type S4Output, type Site } from '../../../src/index.js';
 import type { Id } from '@plat/model';
@@ -183,6 +183,7 @@ export function grownRun(site: Site, opts: S5Options = {}): Grown {
   const b = baseRun(site);
   const g = runS5({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k }, opts);
   if (!g.ok) throw new Error(`support: S5 was refused: ${g.code} ${g.detail}`);
+  noStrayArm(g.value.state);
   return { ...b, run: g.value };
 }
 
@@ -250,6 +251,37 @@ export function roleEdges(p: Plat, role: string): Map<string, [LatticePoint, Lat
     }
   }
   return out;
+}
+
+/**
+ * The arms of the state's junctions that are none, one line each (empty: every one stands): each arm of a junction is a
+ * way of the list, and an edge at the junction's vertex carries that way's own spine. It sees the outer part of a street
+ * that the trim leaves joined to nothing (Q247, hardening round S8); it does not see a street that is lost.
+ */
+export function strayArms(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | 'junctions'>): string[] {
+  const p = state.kernel.plat(state.key);
+  const spine = new Map(state.ways.map((w) => [w.id, w.spine]));
+  const out: string[] = [];
+  for (const j of state.junctions) {
+    const r = state.kernel.resolve(j.vertex, state.key);
+    if (r.view !== 'vertices' || r.vertices.length !== 1) {
+      out.push(`${j.id} (${j.kind}) stands on no single vertex`);
+      continue;
+    }
+    const rows = outgoing(p, r.vertices[0]).flatMap((h) => rowsOn(p, 'edge', h).map((x) => rowKey(p, x)));
+    for (const arm of j.arms) {
+      const s = spine.get(arm);
+      if (s === undefined) out.push(`${j.id} (${j.kind}) names ${arm}, no way of the list`);
+      else if (!rows.some((x) => x.role === s.role && x.entity === s.entity)) out.push(`${j.id} (${j.kind}) names ${arm}, which does not pass its vertex`);
+    }
+  }
+  return out;
+}
+
+/** `strayArms`, asked of every town this folder's tests derive (here, in `through.ts` and in `prune.test.ts`): a stray arm throws. */
+export function noStrayArm(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' | 'junctions'>): void {
+  const stray = strayArms(state);
+  if (stray.length > 0) throw new Error(`junction arms: ${stray.join('; ')}`);
 }
 
 // ---- plane helpers (written here) ----------------------------------------------------------------------------------------
