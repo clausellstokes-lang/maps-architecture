@@ -405,7 +405,13 @@ export class ModelDigest {
     this.syncGenerations();
     if (this.depth > 0) return;
     if (!this.switches.deferLeaves) this.rehashPending();
-    this.settleNodes();
+    this.settleNodes(this.batchOpen());
+  }
+
+  /** Is a batch open on a registered arena? Its maintained level digests are refused until it ends (levelDigest.ts, Q227). */
+  private batchOpen(): boolean {
+    for (const plat of this.arenas.values()) if (plat.index !== undefined && plat.index.log !== null) return true;
+    return false;
   }
 
   private nodeOf(id: Id, guard = 0): Hash128 {
@@ -431,9 +437,14 @@ export class ModelDigest {
     return out.sort(compareKeys);
   }
 
-  private settleNodes(): void {
+  /**
+   * Computes every layer node not standing. With `plats` to wait — the maintenance of a commit nested in another
+   * registered arena's open batch (a lawful transaction of its own) — that node, which reads every arena's level digests,
+   * is left for the next maintenance or read; a read (`layer`, `flush`, `finaliseRoot`) never waits: it computes, or refuses.
+   */
+  private settleNodes(platsWait = false): void {
     for (const layer of DIGEST_LAYERS) {
-      if (this.layers.has(layer)) continue;
+      if (this.layers.has(layer) || (platsWait && layer === 'plats')) continue;
       this.layers.set(layer, this.computeLayer(layer));
     }
   }

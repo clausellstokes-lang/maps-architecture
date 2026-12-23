@@ -34,7 +34,13 @@
 // * **The state's key (N-56 (5), C-0299, C-0305).** A state is keyed on the arena's (restore generation, version), never
 //   the version alone: `restoreSavepoint` across committed batches sets the version back and bumps the generation, so
 //   a state that saw the rolled-back commits is foreign to the restored arena — its listener skips every later commit
-//   and the next read rebuilds it, whatever the version has come back to. (generation, version) names one arena state.
+//   and the next read rebuilds it, whatever the version has come back to. (generation, version) names one arena state
+//   between batches only: an open batch writes the arena in place and has moved neither yet. So every door that keeps a
+//   state or serves a kept one — `attachLevelDigests`, `levelDigest`, `levelDigests` and the view it gives — refuses, by a
+//   plain throw in every build, while a batch is open on the arena (the index's batch log is open): a state built there
+//   would hold the half-made content under the version a refused batch leaves standing, and a kept one tells the content
+//   before the batch as if it were the present one (Q227). The listener runs after the commit closed the log. A fresh
+//   reading (`recomputeLevelDigest`, `freshLevelDigests`) keeps nothing and is lawful at any time.
 // * **Doubles.** None enters: every value is an integer lane (lattice coordinates, kinds, levels, ordinals) or UTF-8.
 import {
   faceWalk,
@@ -612,10 +618,20 @@ function build(p: Plat): State {
 // ---- the public surface -----------------------------------------------------------------------------------------------
 
 /**
+ * Refuses while a batch is open on `p` (in every build, as io/encode.ts and tx/savepoint.ts do): a kept state's key names
+ * an arena state between batches only (the module comment, *The state's key*). An arena without an index has no batch.
+ */
+function betweenBatches(p: Plat): void {
+  check(p.index === undefined || p.index.log === null, 'the level digests are read or attached while a batch is open on the arena (between batches only; a fresh reading keeps nothing)');
+}
+
+/**
  * Attaches the maintained level digests to `p` (a full read of the arena, once): from then on every commit whose
- * TxEnv.onCommit calls `updateLevelDigests` maintains them. Re-attaching rebuilds.
+ * TxEnv.onCommit calls `updateLevelDigests` maintains them. Re-attaching rebuilds. Between batches only: throws while a
+ * batch is open on `p`.
  */
 export function attachLevelDigests(p: Plat): void {
+  betweenBatches(p);
   STATES.set(p, build(p));
 }
 
@@ -632,8 +648,10 @@ function isCurrent(p: Plat, st: State): boolean {
 /**
  * The attached state, current with the arena: a state that missed a commit (no listener ran), or one of another
  * restore generation (a savepoint was put back across committed batches since it was built), is rebuilt, and counted.
+ * Throws while a batch is open on `p`: a state would be kept, or served, under a key that names no content there.
  */
 function current(p: Plat): State {
+  betweenBatches(p);
   let st = STATES.get(p);
   if (st === undefined) {
     st = build(p);
@@ -797,12 +815,18 @@ function levelOf(st: State, p: Plat, n: Level): Hash128 {
   return W.digest();
 }
 
-/** The maintained level-n digest of arena `p` (§6.2), finalised on read: only the buckets a commit marked are re-hashed. */
+/**
+ * The maintained level-n digest of arena `p` (§6.2), finalised on read: only the buckets a commit marked are re-hashed.
+ * Between batches only: throws while a batch is open on `p` (`recomputeLevelDigest` reads there).
+ */
 export function levelDigest(p: Plat, level: Level): Hash128 {
   return levelOf(current(p), p, level);
 }
 
-/** The level-n digest of `p` computed from nothing (every item read afresh): the CI oracle's kernel half (§5.3). */
+/**
+ * The level-n digest of `p` computed from nothing (every item read afresh): the CI oracle's kernel half (§5.3). It keeps
+ * nothing, so it is lawful inside an open batch too: there it reads the overlay as it stands.
+ */
 export function recomputeLevelDigest(p: Plat, level: Level): Hash128 {
   return levelOf(build(p), p, level);
 }
@@ -822,12 +846,29 @@ function viewOf(p: Plat, st: State): LevelDigestView {
   };
 }
 
-/** The maintained view of `p` (rebuilt first if it missed a commit). */
+/**
+ * The maintained view of `p` (rebuilt first if it missed a commit). Between batches only, the view's own reads too: a view
+ * taken before a batch and read inside it throws — its `level` would tell the content before the batch, and its `ref`
+ * would resolve the reference on the half-made arena and hash the items of the content before it, an answer true of neither.
+ */
 export function levelDigests(p: Plat): LevelDigestView {
-  return viewOf(p, current(p));
+  const v = viewOf(p, current(p));
+  return {
+    level: (n) => {
+      betweenBatches(p);
+      return v.level(n);
+    },
+    ref: (ref) => {
+      betweenBatches(p);
+      return v.ref(ref);
+    },
+  };
 }
 
-/** A fresh view of `p`, read from nothing and attached to nothing (the oracle's). */
+/**
+ * A fresh view of `p`, read from nothing and attached to nothing (the oracle's). It keeps nothing, so it is lawful inside
+ * an open batch too: it holds the overlay's items as they stood when it was taken (read it before the next write).
+ */
 export function freshLevelDigests(p: Plat): LevelDigestView {
   return viewOf(p, build(p));
 }
