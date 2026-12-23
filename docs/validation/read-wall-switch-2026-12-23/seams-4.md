@@ -19,7 +19,7 @@ Base 5a0b6558; `seams-4a.diff` also applies on seams-1.
 
 **No map moves.** Three small flat and three small river towns, S1 to S6: equal arena digests before and after. `tables.hash` moves.
 
-## (b) the switch: `seams-4b.diff`, base c35e6d36
+## (b) the switch: `seams-4b.diff`, base 2d9b3dad
 
 `rings` absent now reads 'drawn'. `{ walls: 2, growth: 1.6 }` gives the land of the old row to the last bit at every size a test uses (3, 6, 12, 20, 30, 40, 50, 60, 90, 160, 220 ha), so a test that asks for it keeps its old town.
 
@@ -41,10 +41,22 @@ Base 5a0b6558; `seams-4a.diff` also applies on seams-1.
 - the command lines of bench (`--frame-ha`, `--walled-ha`: fusion, fusion-ng, profile): they take the drawn rings, as a town does. A probe on the old land needs a new flag.
 - the edge matrix and the ladders no longer see a drawn town, by the choice above; runBase on the plain blueprints does.
 
-**One rule that is wrong with a small first wall, not mended.** S5d's stand-in prosperity (C-0034: 1 - d / R, R the reach of stage 1's edge; `stageOneReach`) is 0 beyond R. With a growth of 2 to 5 most of stage 2 has the value 0, so its cut points do not split it by the household shares (flat 1, growth 2.08: 48 ha of built land off, where one face, 17 ha, is allowed). bench/src/fusion/runs.ts reads the same reach for S8's bands. Cure: R the reach of the last stage's edge. Inside the first wall the order of the values stays, so its bands stay. It touches C-0034 and moves the bench, so it is not in this patch.
+**The reach of the stand-in ramp (ruled 12:08Z), in the patch.** `stageReach(state, k)` takes the place of `stageOneReach` (choices row C-0576, its number is yours): S5d reads it at its own stage, bench's fusion S8 at the last walled stage.
+- S5d's half moves no arena: S5's root is equal on flat 1, 2, 3, 4, 5 and 7 (no top-up on any). It holds because M0's demand is the stand-in, spread over the bands as the land is. With a demand BY BAND from a caller the shortfall is counted band by band and would move.
+- bench's fusion S8, bands before and after:
+
+| town | walls | faces | at value 0 before, after | moved |
+|---|---|---|---|---|
+| flat 2, 4, 5 | one | 36, 37, 37 | none | none |
+| flat 1 | two | 29 | 12, 0 | stage 1: 4 comfortable to prosperous, 1 modest to comfortable; stage 2: 6 squalid to modest, 6 squalid to comfortable, 4 modest to comfortable |
+| flat 3 | two | 32 | 21, 0 | stage 1: 4 comfortable to prosperous; stage 2: 16 squalid to comfortable, 6 squalid to modest, 1 modest to comfortable |
+| flat 7 | two | 32 | 19, 0 | stage 1: 5 comfortable to prosperous; stage 2: 14 squalid to comfortable, 5 squalid to modest, 1 poor and 2 modest to comfortable |
+
+- What it costs: no face of the six is squalid or poor any more, where C-0034 wanted the infill tried at EVERY band. In towns with one wall it was so before too.
+- Outside the last wall the ramp says little: a face there runs on to the frame and its centroid with it.
 
 **Runs, with the rings drawn.** Layout: siting, growth, enceinte, backbone, districts, pipeline, but for the files below. Testkit: ladders rungs (four files), layout, edge/repins. Bench: site, fusion, fusion-ng, determinism, plan-first, ladder-coverage. The last run: 366 of 373 green; one of the seven was mended after it (stagework, 6 of 6), the other six are on the list of named towns. Types, lint and the word scan are clean.
 **Not run on this patch.** layout: held, held-coarse, site, q173 (growth/s5ab), q173sites, s5seeds, s3seeds (enceinte): they ask for the old split and get the old land to the last bit. growth/s5ab/bar-1 (flat CITY with the drawn rings): stopped unfinished, so NOBODY HAS SEEN IT. testkit: the edge matrix whole, crosshost, constructive, oracles, ladders/coverage, lifecycle and chain. testkit kernel/dmath.kat ran into its 5 s limit twice on the busy machine and was not run alone.
 **bench/test/site/summary.test.ts** is red as after every shift: the stored summary wants a new run.
 
-**Laying it.** It applies on c35e6d36 and on a708164b (the head at 12:05Z). On M0-c-01 S9's tree (a1205096) one file does not: test/siting/levelset.test.ts, where that round wrote the same lines. The change there is one of sense: the land of stage 1 is `s.site.land.stagesHa[0]`, not 137.5 ha.
+**Laying it.** It is written on 2d9b3dad. On M0-c-01 S9's tree (a1205096) one file does not: test/siting/levelset.test.ts, where that round wrote the same lines. The change there is one of sense: the land of stage 1 is `s.site.land.stagesHa[0]`, not 137.5 ha.
