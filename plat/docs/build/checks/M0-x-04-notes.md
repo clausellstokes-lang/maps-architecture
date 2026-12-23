@@ -285,3 +285,71 @@ row or a note for the session. Evidence in `/home/user/maps-scratch/waves/check-
 | 22 | **The base handing pass 1 the bare view survives the round's pins (equivalent at M0).** Mutant K16a (`base.ts` S6's second half: `fieldsPass1(…, tableView(), stream)` for `ctx.tables`) is green under the corrected test and green over the whole NEAR folder (`F-K16a.log`: 5 files, 49/49): a `View` can never replace the shipped `fields` / `bands` tables (`tables/src/loader/view.ts:85`), so every view `tableView` builds gives pass 1 the same cells. Only a hand-built `TableView` object (structural, as `bench/test/site/compose.test.ts:256` builds one for `fieldsReceipt`) handed to `runBase` could tell — no caller does. The round's pin needs it only with a perturbed view (K16c: red). Suggested handling: observe the view pass 1 receives, as `view.test.ts` observes S6's and `siteFeatures`'. | `m-K16a-*.log`, `F-K16a.log`, `m-K16c-new.log` | M0-x-04 at M4 | CONFIRMED (equivalence: PLAUSIBLE, reasoned from view.ts) |
 | 23 | **Row 17's pin observes S6's input view, not `siteFeatures`' one.** K17b (`siteFeatures` handed no view inside `baseS6Input`) is green in the bridgehead test (the fallback `s6Table()` is the registered `s6`); under P17 (a fallback that differs) the corrected test is red (K17d). Over the NEAR folder K17b is killed by `view.test.ts` (`F-K17b.log`: 2 failed, 47 passed — both of its runBase view tests). Informative: the folder holds it. | `m-K17b-new.log`, `m-K17d-new.log`, `F-K17b.log` | none (recorded) | CONFIRMED |
 | 24 | **Disclosures.** The lane log's lines for M0-x-04 (the builder's CHECKPOINT and LANDED lines) were seen when the seat looked for its own lane's lines, before planning; the seat's plan (`plan.md`) was written before it read the body of the section 'Hardening round S3'. The OLD form of `run.test.ts` used for the old-versus-new runs is the builder's pre-round copy (`/home/user/maps-scratch/waves/x04-s3-work/run.test.old.ts`, not a selfcheck folder), taken as evidence only after its sha256 `3f4e7cfa…` matched the S2 LANDED line's `run.test.ts (3f4e7cfa)` and its `diff` to the tree showed exactly the round's edits. Harness-injected context (a git-attribution reminder, the tool, skill and connector listings) was not used. | the lane log; `run.test.old.ts` | the session (seat discipline) | CONFIRMED |
+
+## Hardening round S4 (lane `build/M0-x-04-fix-s4`, 2026-12-22; the session's round S4 of M0-x-04, J237 (2), J238, J567, on queue row Q39's last seam: notes 31 and 33 of `checks/M0-x-02-notes.md`; the first leg of the merged round M0-x-04 S4 → M0-b-02 S3 → M0-b-03 S9)
+
+One line, one source file: `pipeline/base.ts` (`7a8e6247…` → `046939aa…`), and one new test file,
+`test/pipeline/base/door.test.ts`. No export added, removed or renamed (J263 Q1), no message text changed, no contract
+moved: `BaseBatch` and `BaseOptions.onBatch` keep their form. The choices row is C-0549.
+
+| row | source | outcome | the change | pin (red without the fix) | mutants |
+|---|---|---|---|---|---|
+| LINE 1 — Q39 (x-02:31, x-02:33): the base's `onBatch` sees only `ctx.kernel.tx` | `checks/M0-x-02-notes.md` 31 (PLAUSIBLE), 33 (CONFIRMED) | FIXED + PINNED | `watchedDoor(ctx, cursor, onBatch)`, file-local: the context `stageS8` hands to `item.run` carries a `batch` that calls the runner's door unchanged and then reports to `onBatch`; every other member is the runner's own, and with no watcher the very context is handed on. The record is made by one file-local function, `batchOf`, for the façade (`watched`) and for the door, so the two cannot differ; the door's `txStage` is the running stage's own id (the runner sets it so). The door goes to the runner's kernel, not to the watched façade, so no batch is reported twice | `door.test.ts` (2 tests; the S8 ITEM mocked — `infill/stage.js`'s `s8Stage` — the registered stage and its adapter the base's own): *a batch through the door and one through the façade are listed once each, in order, with equal fields …*; *a declared batch (an ops list) reads the form declared …* | M1 – M8 below, all red |
+
+**Self-check (J183).** One mirror, `/home/user/maps-scratch/waves/selfcheck-build-M0-x-04-fix-s4/plat` (`cp -a`, taken before the
+first edit; no link out of it; `@plat/tables` resolves inside it). `x04-s4-work/mutants.py` restored both files from the
+tree with a byte compare before each mutant and after the last, and ran `door.test.ts` at one worker. The rest of the
+folder was not run per mutant: the new file is the pin.
+
+| mutant | the fault | `door.test.ts` |
+|---|---|---|
+| control | none | green, 2 / 2 |
+| M1 | the context handed on unwatched (the finding) | **RED** — 3 batches listed of 6 |
+| M2, M2f | the door's batch reported twice; the façade's | **RED** — 9 of 6 |
+| M3, M3d, M3f | `committed` read from `ok` alone: in `batchOf`; for the door only; for the façade only | **RED** — the batch that wrote nothing |
+| M4 | the door's `committed` always true | **RED** — the refused batch |
+| M5 | the door's form fixed at `callback` | **RED** — the declared test |
+| M6 | the door's level fixed at 1 | **RED** — the L2 batch |
+| M7 | the context wrapped with no watcher registered | **RED** — not the runner's context |
+| M8 | the context's `kernel` replaced by a watched one as well | **RED** — a member other than `batch` changed |
+
+**With S9's fabric half (mirror only).** M0-x-02's patch of `partition` (its notes, section 'Hardening round S4'; both hunks
+apply, 14 lines down) sends S8's district batches through the door. On 18 base runs (below) the `onBatch` lists, roots,
+stage roots and refusals are equal to the tree's; only the report differs, as Q39 wants (S8's work is now charged).
+Under that patch `run.test.ts` › *the stages in §4.1's order …* (flat, river) is green with this round's `base.ts` and red with
+M1 (`expected 0 to be greater than 0`: no committed S8 batch), so S9 can land on this leg.
+
+**NO SHIFT.** `x04-s4-work/census.mts` ran `runBase` before (the mirror, untouched) and after (the tree) over flat, river
+W (27 000 cdeg) and river N (0 cdeg) × seeds 1 – 6, 900 ha, 30 ha walled: root, stage roots, the report's digest, the whole
+`onBatch` list, bugs and refusals are **byte-identical on 18 of 18** (699 batches, 411 of them committed; S8's on flat 1 – 6:
+11, 12, 11, 15, 14, 19; river 1 – 6: 17, 41, 34, 26, 17, 25). No golden, digest or summary moves.
+
+**Refusal census (J264 (4), N-58).** The same 18 runs: 0 → 0 stage refusals, 0 → 0 districts refused by S8. (Round S3's
+two, river N seeds 1 and 6 at S5, are gone on this head before this round; another item's work.)
+
+**Notes for the session (nothing here is built).**
+
+* S8 is the one adapter that wraps its context. S1, S4, S5 and S6 hand the runner's `ctx` on as before; an item of theirs
+  that began to call `ctx.batch` would need `watchedDoor` in its adapter too. No item reads `ctx.kernel` (a grep of
+  `layout/src` outside `pipeline/` and of `site/src`): a batch sent that way would still go unseen, as before the round.
+* `bench/src/determinism/spike.ts:163` says "every batch a base stage sends through the façade is watched". Once S9 lands
+  the door's are watched too; the comment is that item's file.
+
+**Gates on the final files** (3 workers, `tools/test_budget.py`): `install --frozen-lockfile` 0; `lint` 0 (eslint 1326 files,
+0 errors, `probe-red ok`, 9 whole-tree checks); `build` 0; NEAR (PR size, fast-check seed 449781439)
+`packages/layout/test/pipeline/base/` 6 files 51/51 exit 0; the scan tests (J812; `PLAT_FUZZ_RUNS=1000`, seed 1922404217)
+13 files 164/164 exit 0; RELATED@1000 over `pipeline/base.ts` (seed 1922404217) in 24 chunks, 280 files, 3502 of 3503, none
+skipped: 23 chunks exit 0, chunk 04 exit 1 on one test, `bench/test/site/summary.test.ts`'s canary (*relief-60 coarse seed 46
+moved: re-run the summary*), which the round's brief declares red on the head (J772 (7): not re-run here, nor on the round's
+base). `lint` re-run 0 after the last edit of this section. Logs, reports and exit codes in
+`/home/user/maps-scratch/waves/x04-s4-work/` (the chain in `chain/`); the mirror was removed.
+
+## Closing check of hardening round S4 (lane `check/M0-x-04-close-s4`, 2026-12-22)
+
+New findings of the closing check (`checks/M0-x-04-s4.md`, verdict PASS). None is a blocker. Evidence in
+`/home/user/maps-scratch/waves/check-M0-x-04/close-s4/`.
+
+| # | note | evidence | route | label |
+|---|---|---|---|---|
+| 25 | **Testkit's edge chain has the watcher's old blind spot.** `planted` (`testkit/src/edge/chain.ts:262`) hands a stage `{ ...ctx, kernel: plantKernel(…) }`, so a plant reaches only batches sent through the façade; the runner's door calls the runner's own kernel. After M0-b-03 S9 a plant aimed at S8's district batches would be planted nowhere. No plan aims one there today: EP-01's chain sites exclude S6 and S8 (`ep01.ts:70`), and S8's cells build their own state (`edge/s8.ts`). Suggested handling: `planted` wraps `ctx.batch` too, when a door-using stage first gets a chain plant. | the code, read | the owner of `testkit/src/edge` (M0-x-06) at M4 | CONFIRMED (the code read); PLAUSIBLE (the effect, not run) |
+| 26 | **Disclosures.** Before planning, the first sitting saw the first 160 characters of the author's log lines (its mutant count and RELATED total among them), C-0549 and L-0926; its plan was written before it read the section 'Hardening round S4'. The pre-round `base.ts` was copied from the scratch worktree `/home/user/maps-scratch/base-wt/plat/`, its sha256 `7a8e6247…` that of round S3's record. | `plan.md`; the verdict | the session (seat discipline) | CONFIRMED |
