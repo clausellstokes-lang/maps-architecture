@@ -1,0 +1,115 @@
+B flat 31
+B flat 34
+B flat 32
+B flat 33
+B flat 35
+B flat 36
+B flat 38
+B flat 37
+B flat 39
+B flat 40
+B flat 42
+B flat 41
+B flat 44
+B flat 43
+B flat 46
+B flat 45
+B flat 47
+B flat 48
+B flat 49
+B flat 50
+B flat 52
+B flat 51
+B flat 53
+B flat 54
+B flat 55
+B flat 57
+B flat 58
+B flat 56
+B flat 59
+B flat 61
+B flat 60
+B flat 62
+B flat 65
+B flat 63
+B flat 64
+B flat 66
+B flat 67
+B flat 68
+B flat 69
+B flat 72
+B flat 71
+B flat 73
+B flat 70
+B flat 75
+B flat 74
+B flat 76
+B flat 77
+B flat 78
+B flat 80
+B river 11
+B flat 79
+B river 12
+B river 13
+B river 14
+B river 15
+B river 17
+B river 18
+B river 19
+B river 16
+B river 21
+B river 22
+B river 20
+B river 23
+B river 24
+B river 26
+B river 25
+B river 27
+B river 28
+B river 29
+B river 30
+B river 31
+B river 32
+B river 33
+B river 34
+B river 35
+B river 36
+B river 37
+B river 39
+B river 38
+B hill100 1
+B river 40
+B hill100 3
+B hill100 2
+B hill100 4
+B hill100 5
+B hill200 1
+B hill200 4
+B hill200 2
+B hill200 3
+B hill200 5
+B hill400 1
+B hill400 2
+S flat 1 --ha 40 --frame 240
+B hill400 4
+S flat 2 --ha 40 --frame 240
+S flat 3 --ha 40 --frame 240
+B hill400 5
+B hill400 3
+S flat 4 --ha 40 --frame 240
+S flat 5 --ha 40 --frame 240
+S flat 6 --ha 40 --frame 240
+S flat 7 --ha 40 --frame 240
+S flat 8 --ha 40 --frame 240
+S flat 10 --ha 40 --frame 240
+S flat 9 --ha 40 --frame 240
+S river 2 --ha 40 --frame 240
+S river 1 --ha 40 --frame 240
+S river 4 --ha 40 --frame 240
+S river 3 --ha 40 --frame 240
+S river 5 --ha 40 --frame 240
+S river 6 --ha 40 --frame 240
+S river 7 --ha 40 --frame 240
+S river 8 --ha 40 --frame 240
+S river 9 --ha 40 --frame 240
+S river 10 --ha 40 --frame 240
