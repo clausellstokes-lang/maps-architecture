@@ -66,7 +66,7 @@ Draws and ids move together: with the draws alone moved, 27.8 % of the unchanged
 
 **(d4) §4.6, a block with two pieces of land (Q220).** New sentence:
 
-> Every part of a face's land at least the band's lower block area is land of its own: it is judged, cut and stopped like a block, and the block's record names its seed and its stop edge beside the largest part's.
+> Every part of a face's land at least the square of the band's lower block depth is land of its own: it is judged, cut and stopped like a block, and the block's record names its seed and its stop edge beside the largest part's.
 
 The prototype does not do this; its effect on the map is not measured.
 

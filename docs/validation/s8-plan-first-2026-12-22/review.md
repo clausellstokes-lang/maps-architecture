@@ -61,3 +61,5 @@ The corrected rounds have not been refuted again.
 
 S4 did not stand (its pin lay out of its folder's reach, it had no old form to compare with, one mutant had no place in the code); S5 and S10 stood with wordings. All eleven findings are taken over. S10's pin was false as worded: a neighbour's lane splits a shared street, so the copy is now compared district by district, at the district's turn.
 **It also found a gap in the bound M0-a-07 S2:** the record had no vertex rows, so junctions and portals would have gone back through `splitThrough`. The prototype's loader writes them. Added to S2 and S3.
+
+**Its second reading, S11 to S13 (at 1f344544):** S11 line 6 and one fixture of line 3 did not stand, nor S13 until four loans were named; the rest stood with wordings. All eleven findings are taken over. The ones that mattered: line 6 did not say what becomes of the other piece of land when one is cut; the supposed cause in line 3 was the reverse of the kernel's rule; the commit rung's two test means could not force it; S13 would have turned M0-b-02 S4's own test red; S10's test hook does not exist (corrected before S10 is bound).
