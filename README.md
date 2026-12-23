@@ -24,7 +24,6 @@ milestone, is in its hardening phase). The engine was first framed as "the settl
 | Research findings (our own analysis) and the SettlementForge survey | `research/findings/`, `research/sf/`, `research/ux/` |
 | Workflow scripts and their arguments | `workflows/`, `workflows/lane-prompts/` |
 | Tools (progress log, lane tracker, bundler, backups, checks) | `tools/` |
-| A copy of the agent's working memory | `session-state/` |
 
 **Kept local only** (see `.gitignore` for the reasons): the recorded sessions of the reference generators and their program
 code (`captures/`), third-party source repositories (`reference/`), copied third-party archives and copyrighted study images
