@@ -1,0 +1,19 @@
+
+today: deep blocks 12857; the harness reads 0.786 now, 0.529 with the rule (limit 0.266 to 0.596)
+  modest       deep  2802  court 0.802 -> 0.502  with a lane or alley 0.094  spines refused 841
+  comfortable  deep  4907  court 0.774 -> 0.515  with a lane or alley 0.097  spines refused 1271
+  prosperous   deep  5067  court 0.795 -> 0.567  with a lane or alley 0.077  spines refused 1153
+  rich         deep    81  court 0.765 -> 0.580  with a lane or alley 0.086  spines refused 15
+
+0.75k: deep blocks 8470; the harness reads 0.802 now, 0.538 with the rule (limit 0.266 to 0.596)
+  modest       deep  1881  court 0.819 -> 0.497  with a lane or alley 0.073  spines refused 606
+  comfortable  deep  3361  court 0.812 -> 0.539  with a lane or alley 0.070  spines refused 917
+  prosperous   deep  3179  court 0.780 -> 0.568  with a lane or alley 0.088  spines refused 672
+  rich         deep    49  court 0.755 -> 0.612  with a lane or alley 0.143  spines refused 7
+
+3/4, integrated 1 to 4: deep blocks standing without a lane; share where a spine would leave both halves at the floor
+band | blocks | floor m | major axis (back lane), circle centre | minor axis (alley), circle centre | either | also the box centre | block minor / major p50
+modest | 670 | 24.5 | 0.066 | 0.333 | 0.337 | 0.754 | 41.2 / 65.0
+comfortable | 1232 | 25.3 | 0.060 | 0.298 | 0.302 | 0.726 | 41.8 / 66.6
+prosperous | 1191 | 27.4 | 0.062 | 0.329 | 0.333 | 0.724 | 46.2 / 71.8
+all | 3093 | 25.6 | 0.062 | 0.317 | 0.322 | 0.731 | 43.4 / 68.6

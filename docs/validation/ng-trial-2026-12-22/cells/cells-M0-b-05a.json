@@ -1,0 +1,50 @@
+{
+ "schema": "plat.table-cells/1",
+ "provenance": "M-1 2026-10-04",
+ "tables": {
+  "granularity": [
+   {
+    "row": "poor",
+    "cell": "depthM",
+    "value": [
+     16,
+     32
+    ]
+   },
+   {
+    "row": "modest",
+    "cell": "depthM",
+    "value": [
+     24,
+     48
+    ]
+   },
+   {
+    "row": "prosperous",
+    "cell": "depthM",
+    "value": [
+     33,
+     64
+    ]
+   },
+   {
+    "row": "rich",
+    "cell": "depthM",
+    "value": [
+     40,
+     96
+    ]
+   }
+  ],
+  "regimes": [
+   {
+    "row": "dense_core",
+    "cell": "blockDepthFloorM",
+    "value": [
+     37,
+     45
+    ]
+   }
+  ]
+ }
+}

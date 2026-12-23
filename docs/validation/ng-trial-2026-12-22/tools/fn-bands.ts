@@ -1,0 +1,4 @@
+// tsx fn-bands.ts <seeds...> : the integrated run up to S6: the town's cuts, the field over the land, the districts' values
+import { derive } from './src/fusion/index.js';
+import { districtValue, type FieldsPass1 } from '@plat/layout';
+for (const s of process.argv.slice(2).map(Number)) { const d = derive('integrated', s, { plant: (r) => { const p = r.products.get('base') as { stages: { id: unknown }[] }; const k = p.stages.slice(0, 5); p.stages.length = 0; p.stages.push(...k); } }); const f = d.model.data.get('fields') as FieldsPass1; const D = (d.model.data.get('districts') as { id: never; growthStage: number }[]); const v = D.map((x) => districtValue(f.prosperity, x.id)).sort((a, b) => a - b); console.log(JSON.stringify({ seed: s, cuts: f.prosperity.bands.cuts.map((c: number) => +c.toFixed(3)), values: v.map((x) => +x.toFixed(3)) })); }
