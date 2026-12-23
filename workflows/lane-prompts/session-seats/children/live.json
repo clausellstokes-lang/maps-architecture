@@ -406,7 +406,7 @@
    "session": "session_01FE9mEwZhsmqYDaCcjA21ic",
    "branch": "wip/child-c02s9",
    "created": "2026-12-22T23:59:17Z",
-   "round": "SPEC M0-c-02 S9 re-cut: the wall laid on the rounded edge, exact and steady (Q246, Q268, Q265; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94); the pull is ruled (weighed against the turn, J865); four leftovers, the entry, the drawings, one refuter",
+   "round": "SPEC M0-c-02: the wall laid on the rounded edge by one function (Q246, Q268, Q265); drafted and read (docs/validation/spec-c02-s9-2026-12-22/); now cuts the entry in two (S9 dark, S10 the switch), builds the way back where the strips refuse, traces the sixteen gates still outward",
    "lanes": []
   },
   {
@@ -414,7 +414,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC: the edge a wall stands on, rounded (Q268, the owner's word; Q265, Q266), and later main roads that leave in one bundle (Q267); M0-c-01, M0-c-04; docs/validation/spec-river-towns-2026-12-23/brief.md; base 0164e91a",
+   "round": "SPEC: the edge rounded and the roads spread (Q268, Q266, Q267): handed back and accepted (4b067dc1; docs/validation/spec-river-towns-2026-12-23/); now the courses of main streets (Q285, M0-c-03 S7)",
    "lanes": []
   },
   {
@@ -450,7 +450,8 @@
    "lanes": [
     "build/M0-a-09-fix-s24",
     "check/M0-a-09-close-s24"
-   ]
+   ],
+   "state": "landed af7fced5 (the 118th landing); archived"
   },
   {
    "letter": "FW",

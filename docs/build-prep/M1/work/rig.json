@@ -138,6 +138,10 @@
    "restates": [
     "plat/bench/test/parity/",
     "plat/bench/test/baselines-check/"
+   ],
+   "owns": [
+    "plat/packages/testkit/src/parity/",
+    "plat/packages/testkit/test/parity/"
    ]
   },
   {
@@ -148,7 +152,7 @@
     "ARCHITECTURE.md §8.8 l.15419 (the hardware tier read at app start)",
     "ARCHITECTURE.md §12.10 l.18792 (which rows read a tier)"
    ],
-   "builds": "Adds the browser half of the calibration. The Canvas2D part draws 32 fixed tiles of 512 x 512 device pixels: a fixed list of filled rings, stroked polylines with round joins and dashed lines, made from one integer generator with a constant seed that lives in the file. It reads no town. canvasTiles() returns that list, so the page and a test see the same input, and each tile is read back to a checksum, so a browser that skips work is caught. calibrateInBrowser(name) starts the installed browser through playwright-core from its cache (never a download), runs the four frozen kernels of the Node benchmark and the canvas part in a dedicated worker, warm-up first, and returns the medians. A browser that is not installed gives status blocked with its name and exit code 3, never a pass. The Node score and its version stay byte for byte what they are, so the reference score keeps its meaning; the browser result has its own version number and its own file. HostRecord.browser becomes null or a record of name, version, cores and device memory read from the user-agent hints, null where the browser hides them. record.ts stays free of relative imports, as its header demands. The command prints one line per browser and writes calibrate-browser.json to the bench output folder, each result with the authority stamp of the existing detector. The compositor of M1-ren-13 compares its own start-up probe with the same tile list's time; this item states the list, not the tier rows. No stream of a town is used and no output of the product moves.",
+   "builds": "Adds the browser half of the calibration. The Canvas2D part draws 32 fixed tiles of 512 x 512 device pixels: a fixed list of filled rings, stroked polylines with round joins and dashed lines, made from one integer generator with a constant seed that lives in the file. It reads no town. canvasTiles() returns that list, so the page and a test see the same input, and each tile is read back to a checksum, so a browser that skips work is caught. calibrateInBrowser(name) starts Chromium through openChromium of M1-pic-00, which lands first in this wave, and the other two through playwright-core from its cache (never a download), runs the four frozen kernels of the Node benchmark and the canvas part in a dedicated worker, warm-up first, and returns the medians. A browser that is not installed gives status blocked with its name and exit code 3, never a pass. The Node score and its version stay byte for byte what they are, so the reference score keeps its meaning; the browser result has its own version number and its own file. HostRecord.browser becomes null or a record of name, version, cores and device memory read from the user-agent hints, null where the browser hides them. record.ts stays free of relative imports, as its header demands. The command prints one line per browser and writes calibrate-browser.json to the bench output folder, each result with the authority stamp of the existing detector. The compositor of M1-ren-13 compares its own start-up probe with the same tile list's time; this item states the list, not the tier rows. No stream of a town is used and no output of the product moves.",
    "interfaces": [
     "bench/src/host/record.ts: interface BrowserHostField { name: 'chromium' | 'firefox' | 'webkit'; version: string; cores: number | null; deviceMemoryGb: number | null }; HostRecord.browser: BrowserHostField | null",
     "bench/src/calibrate/canvas.ts: canvasTiles(): readonly CanvasTile[] (32); interface CanvasTile { rings: Float64Array[]; lines: { xy: Float64Array; widthPx: number; dash?: readonly number[] }[] }; paintTile(ctx, tile): void",
@@ -191,11 +195,11 @@
    "exitBars": [
     {
      "bar": "the four kernel checksums identical in Node and in every installed browser",
-     "when": "here"
+     "when": "after M1-pic-00"
     },
     {
      "bar": "32 of 32 tile checksums identical over two runs in one browser",
-     "when": "here"
+     "when": "after M1-pic-00"
     },
     {
      "bar": "two canvas scores of one idle run within 5 %",
@@ -211,7 +215,13 @@
    ],
    "waitsFor": [],
    "choices": [],
-   "checker": "Run the command with a browser name that is not installed and read exit code 3. Diff kernels.ts: it must be unchanged. Check that no file of the host folder but record.ts was touched."
+   "checker": "Run the command with a browser name that is not installed and read exit code 3. Diff kernels.ts: it must be unchanged. Check that no file of the host folder but record.ts was touched.",
+   "owns": [
+    "plat/bench/src/calibrate/",
+    "plat/bench/test/calibrate/",
+    "plat/bench/src/host/record.ts",
+    "plat/bench/test/host/record-m1/"
+   ]
   },
   {
    "id": "M1-gold-01",
@@ -221,13 +231,13 @@
     "ARCHITECTURE.md §6.4 l.11281 (stage-isolated goldens)",
     "ARCHITECTURE.md §13.8 l.21085 (what the PR tier compares)"
    ],
-   "builds": "The tool that takes, checks and re-signs goldens. It is written against GoldenSource, so its tests run on a small made-up town; goldenSource() is the real one on generateTown. One GoldenEntry per seed, rung and water holds, per stage in running order: the end-to-end digest, the isolated digest, the entity counts, the work counts per counter and the hash of the stage's frozen upstream outputs; then the statistics record, the 27 placement digests per shipped label style and the PNG hashes per band. goldenText writes an entry as sorted-key JSON, one line per stage, integers as integers and doubles as 16 hex digits of their bits, so a diff reads as text. Upstream outputs are stored as chunks named by their hash under store/o<k>/chunks; a partition no stage touched has the same hash, so it is kept once. Isolation: replayRegistry puts, for every stage before s, a stand-in with the same id and data keys that puts back the frozen values and arenas and runs no batch, then the real stage s. Its digest is the isolated one; so only a stage whose own code or tables changed can differ. takeGolden refuses a version folder that already holds the entry. checkGolden recomputes and lists each difference, a work count included, as a DeclaredMove candidate: seed, stage, isolated or end to end, before, after; exit 1 on any difference no record names. resignGolden copies the entries of the version before to store/<the new version>/ and rewrites there only the stages the given shift and cascade records name; it refuses a record with a missing field, and never edits an older folder. PNGs go to pngStorePath. A missing store, a chunk with a wrong hash and an entry of another output version are refused by name. The three commands answer through runGolden. Order: rung in ladder order, water in the order of WATER_SETTINGS, then index. No stream is drawn.",
+   "builds": "The tool that takes, checks and re-signs goldens. It is written against GoldenSource, so its tests run on a small made-up town; goldenSource() is the real one on generateTown. One GoldenEntry per seed, rung and water holds, per stage in running order: the end-to-end digest, the isolated digest, the entity counts, the work counts per counter and the hash of the stage's frozen upstream outputs; then the statistics record, the 27 placement digests per shipped label style and the PNG hashes per band. goldenText writes an entry as sorted-key JSON, one line per stage, integers as integers and doubles as 16 hex digits of their bits, so a diff reads as text. Upstream outputs are stored as chunks named by their hash in one folder for all versions, store/chunks/<hash>; a partition no stage touched has the same hash, so it is kept once. takeGolden measures the bytes of one real entry with its chunks and prints the sum for 144. Isolation: replayRegistry puts, for every stage before s, a stand-in with the same id and data keys that puts back the frozen values and arenas and runs no batch, then the real stage s. Its digest is the isolated one; so only a stage whose own code or tables changed can differ. takeGolden refuses a version folder that already holds the entry. checkGolden recomputes and lists each difference, a work count included, as a DeclaredMove candidate: seed, stage, isolated or end to end, before, after; exit 1 on any difference no record names. resignGolden copies the entries of the version before to store/<the new version>/, but no chunk, and rewrites there only the stages the given shift and cascade records name; it refuses a record with a missing field, and never edits an older folder. PNGs go to pngStorePath, and the entry names the browser's version beside their hashes. The golden check leaves pictures to M1-zoom-01's comparison (SSIM 0.995), never to the hash. A missing store, a chunk with a wrong hash and an entry of another output version are refused by name. The three commands answer through runGolden. Order: rung in ladder order, water in the order of WATER_SETTINGS, then index. No stream is drawn.",
    "interfaces": [
-    "testkit/src/goldens/types.ts: interface GoldenStage { stage: string; digest: string; isolated: string; upstream: string; counts: Readonly<Record<string, number>>; work: Readonly<Record<string, number>> }; interface GoldenEntry { schema: 'plat.golden/1'; outputVersion: string; seed: string; rung: Rung; water: WaterSetting; index: number; stages: readonly GoldenStage[]; stats: StatisticsRecord; placement: Readonly<Record<string, readonly string[]>>; png: Readonly<Record<string, string>> }",
-    "testkit/src/goldens/types.ts: interface GoldenSource { town(r: TownRequest): Promise<GoldenTown>; isolated(stage: string, r: TownRequest, upstream: ReadonlyMap<string, Uint8Array>): Promise<Hash128> }; interface GoldenTown { stages: readonly { stage: string; digest: Hash128; counts: Record<string, number>; work: Record<string, number>; upstream: ReadonlyMap<string, Uint8Array> }[]; stats: StatisticsRecord; placement?: Record<string, readonly Hash128[]>; png?: Record<string, Uint8Array> }",
+    "testkit/src/goldens/types.ts: interface GoldenStage { stage: string; digest: string; isolated: string; upstream: string; counts: Readonly<Record<string, number>>; work: Readonly<Record<string, number>> }; interface GoldenEntry { schema: 'plat.golden/1'; outputVersion: string; seed: string; rung: Rung; water: WaterSetting; index: number; stages: readonly GoldenStage[]; stats: StatisticsRecord; placement: Readonly<Record<string, readonly string[]>>; png: Readonly<Record<string, string>>; browser?: string /* the version that drew the PNGs; absent without a PNG */ }",
+    "testkit/src/goldens/types.ts: interface GoldenSource { town(r: TownRequest): Promise<GoldenTown>; isolated(stage: string, r: TownRequest, upstream: ReadonlyMap<string, Uint8Array>): Promise<Hash128> }; interface GoldenTown { stages: readonly { stage: string; digest: Hash128; counts: Record<string, number>; work: Record<string, number>; upstream: ReadonlyMap<string, Uint8Array> }[]; stats: StatisticsRecord; placement?: Record<string, readonly Hash128[]>; png?: Record<string, Uint8Array>; browser?: string }",
     "testkit/src/goldens/text.ts: goldenText(e: GoldenEntry): string; parseGolden(text: string, file: string): GoldenEntry",
     "testkit/src/goldens/store.ts: GOLDEN_STORE_ROOT; goldenPathOf(e: Pick<GoldenEntry, 'outputVersion' | 'rung' | 'water' | 'index'>): string",
-    "testkit/src/goldens/run.ts: takeGolden(source, seeds, o): Promise<GoldenReport>; checkGolden(source, seeds, o): Promise<GoldenReport>; resignGolden(source, records, o): Promise<GoldenReport>; interface GoldenReport { taken: number; same: number; moved: readonly GoldenMove[] }",
+    "testkit/src/goldens/run.ts: takeGolden(source, seeds, o): Promise<GoldenReport>; checkGolden(source, seeds, o): Promise<GoldenReport>; resignGolden(source, records, o): Promise<GoldenReport>; interface GoldenReport { taken: number; same: number; moved: readonly GoldenMove[]; bytesPerEntry: number }",
     "testkit/src/goldens/source.ts: goldenSource(o?: { derive?: PooledDerive }): GoldenSource; replayRegistry(stage: string, upstream): registry of stand-ins and the one real stage",
     "testkit/src/goldens/cli.ts: runGolden(args: readonly string[], io: { out(l: string): void; err(l: string): void; platRoot: string }): Promise<number>; GOLDEN_USAGE"
    ],
@@ -288,7 +298,7 @@
     },
     {
      "id": "replay on a real town",
-     "what": "one TOWN: for every present stage the isolated digest equals the end-to-end digest when nothing changed",
+     "what": "one TOWN: for every present stage the isolated digest equals the end-to-end digest when nothing changed; the bytes of its entry and the sum for 144 are printed",
      "file": "plat/packages/testkit/test/goldens/town.test.ts"
     },
     {
@@ -328,15 +338,21 @@
    "dependsOn": [
     "M1-con-12",
     "M1-town-01",
-    "M1-doc-02"
+    "M1-doc-02",
+    "M1-gold-02"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0018",
     "M1-C-0019",
-    "M1-C-0033"
+    "M1-C-0033",
+    "M1-C-0102"
    ],
-   "checker": "Plant an extra vertex in one stage of the real town and read that only that stage moves isolated. Open one stored entry in an editor: it must read as text, one line a stage. Delete one chunk and see the check name it."
+   "checker": "Plant an extra vertex in one stage of the real town and read that only that stage moves isolated. Open one stored entry in an editor: it must read as text, one line a stage. Delete one chunk and see the check name it.",
+   "owns": [
+    "plat/packages/testkit/src/goldens/",
+    "plat/packages/testkit/test/goldens/"
+   ]
   },
   {
    "id": "M1-gold-02",
@@ -345,7 +361,7 @@
     "ARCHITECTURE.md §13.3 l.20560 (shift and cascade), l.20574 (ShiftRecord), l.20582 (CascadeRecord), l.20586 (MilestoneRecord), l.20599 (where they lie and what is refused)",
     "ARCHITECTURE.md §6.4 l.11217 (version axes)"
    ],
-   "builds": "The rules of the three record types, as pure functions over their JSON, and the reader and writer of their files. shiftProblems, cascadeProblems and milestoneProblems list every fault: a missing or unknown member, a seed not written as a decimal string, a digest not of 32 hex digits, an outputVersion null on a model stage or not null on S13b, a cause outside the seven kinds, a version not of the form o0.<n> before version 1. undeclaredMoves(moves, shifts, cascades) is the gate: an isolated move needs a ShiftRecord naming its stage, seed and both digests; an end-to-end move needs that or a CascadeRecord whose upstream shift exists and whose stage did not move isolated. It returns the moves nobody declared; any one fails the check. A statistic that moved against its declared direction is a fault until the record's note states why. Up means after > before, down the reverse, none means equal, any means no claim. PREDECIDED_FALLBACKS lists the fallbacks the design already decided that move output or format: the class-boundary move of the fusion gate, the harbour detour guard, the per-rung detour factor refit, the work-limit coefficient refit, the frame side rescaled for the built share, the provenance columns moved to the on-demand block when CITY passes its memory line, the plot shares refitted, one template family's footprint rows scaled once, five attempts in place of three at tier 3 of one feature ladder, the feature guard from 250 to 200 m, and the smoothstep of a control that misses its monotone test; each with its item, its stages and its cause kind. The class-boundary row names M1-net-04 and the cell settings/lanesInfillOnly of regimes.json. One applied before the first golden is named by its id in fallbacksBefore and is no shift (M1-C-0081); from the golden on fallbackShift(id, evidence) builds the ShiftRecord for one of them, so an applied fallback is always written the same way (GAP-21). readShifts walks shifts/ in version order; a gap in the versions, or a record whose release repeats, is refused. writeRecord is canonical JSON with sorted keys, writes a new file or appends to its list, and never changes an existing record. Order is by version, then stage rank, then id. No clock is read: the caller gives the date.",
+   "builds": "The rules of the three record types, as pure functions over their JSON, and the reader and writer of their files. shiftProblems, cascadeProblems and milestoneProblems list every fault: a missing or unknown member, a seed not written as a decimal string, a digest not of 32 hex digits, an outputVersion null on a model stage or not null on S13b, a cause outside the seven kinds, a version not of the form o0.<n> before version 1. undeclaredMoves(moves, shifts, cascades) is the gate: an isolated move needs a ShiftRecord naming its stage, seed and both digests; an end-to-end move needs that or a CascadeRecord whose upstream shift exists and whose stage did not move isolated. It returns the moves nobody declared; any one fails the check. A statistic that moved against its declared direction is a fault until the record's note states why. Up means after > before, down the reverse, none means equal, any means no claim. PREDECIDED_FALLBACKS lists the fallbacks the design already decided that move output or format: the class-boundary move of the fusion gate, the harbour detour guard, the per-rung detour factor refit, the work-limit coefficient refit, the frame side rescaled for the built share, the provenance columns moved to the on-demand block when CITY passes its memory line, the plot shares refitted, one template family's footprint rows scaled once, five attempts in place of three at tier 3 of one feature ladder, the feature guard from 250 to 200 m, and the smoothstep of a control that misses its monotone test; each with its item, its stages and its cause kind. The class-boundary row names M1-net-04 and the cell settings/lanesInfillOnly of regimes.json. It is applied only on a new yes of the owner. A fallback applied before the first golden is named by its id in fallbacksBefore and is no shift (M1-C-0081); from the golden on fallbackShift(id, evidence) builds the ShiftRecord for one of them, so an applied fallback is always written the same way (GAP-21). A registry version that adds rows to standing towns moves the output version. readShifts walks shifts/ in version order; a gap in the versions, or a record whose release repeats, is refused. writeRecord is canonical JSON with sorted keys, writes a new file or appends to its list, and never changes an existing record. Order is by version, then stage rank, then id. No clock is read: the caller gives the date.",
    "interfaces": [
     "testkit/src/records/check.ts: interface RecordProblem { file: string; id?: string; member: string; detail: string }; shiftProblems(v: unknown, file: string): RecordProblem[]; cascadeProblems(v, file); milestoneProblems(v, file)",
     "testkit/src/records/moves.ts: interface DeclaredMove { seed: string; rung: Rung; water: WaterSetting; stage: string; kind: 'isolated' | 'endToEnd' | 'placement'; before: string; after: string }; undeclaredMoves(moves: readonly DeclaredMove[], shifts: readonly ShiftRecord[], cascades: readonly CascadeRecord[]): readonly DeclaredMove[]",
@@ -437,7 +453,11 @@
     "M1-C-0042",
     "M1-C-0081"
    ],
-   "checker": "Remove the isolated test in undeclaredMoves: the hidden-regression test must die. Compare each record type with §13.3 member by member. See that writeRecord refuses to overwrite."
+   "checker": "Remove the isolated test in undeclaredMoves: the hidden-regression test must die. Compare each record type with §13.3 member by member. See that writeRecord refuses to overwrite.",
+   "owns": [
+    "plat/packages/testkit/src/records/",
+    "plat/packages/testkit/test/records/"
+   ]
   },
   {
    "id": "M1-ink-03",
@@ -519,7 +539,11 @@
    ],
    "waitsFor": [],
    "choices": [],
-   "checker": "Swap R and B: the warmth tests must die. Compare the five definitions with §8.2 l.13975 word by word. Check that the folder reads no image file from disk."
+   "checker": "Swap R and B: the warmth tests must die. Compare the five definitions with §8.2 l.13975 word by word. Check that the folder reads no image file from disk.",
+   "owns": [
+    "plat/packages/testkit/src/palette/",
+    "plat/packages/testkit/test/palette/"
+   ]
   },
   {
    "id": "M1-inv-01",
@@ -530,13 +554,13 @@
     "ARCHITECTURE.md §13.2 l.19095 (the suite on B-CITY)",
     "ARCHITECTURE.md §5.1 l.10044 (what a breach does)"
    ],
-   "builds": "One table of the town's invariant rows and one runner that evaluates them from outside, by scope. TOWN_INVARIANTS holds a row for every line of section 5.3 whose subject exists at M1: name, scope (batch, stage, save, load, ci), class (hard or soft), kind, stage, the check and its evidence key inv.<stage>.<name>. The rows: class floors; no footprint overlap; containment building in plot in block in district; every plot with an access edge; one main entrance per building on the side its rule gives; no way centreline across a footprint; a part-0 way crosses a trace only at a gate; a way crosses water only on a deck and a deck lies only over water; no lane across a wall strip; footprints clear of wall band and setback; water and footprints disjoint; built bridges within 10 degrees of the normal; exclusive land uses disjoint; every reference live; addresses and lineage keys distinct; every stored geometry reference resolves; gates joined to network and plaza with roads leaving equal to the gate count; gate and weld vertices on their trace; base-lane portals matched one to one; no branch rejoining its parent within k segments; no sealed enclosure undeclared; contours never crossing a shore; names unique in their scope; every requested feature reported with a tier; the digest recomputation. runInvariantScope(scope, town) evaluates each row of that scope over the finished town, reading only records, view and report, and returns per row the evaluations, the failures and the first three evidence rows (entity, place, detail). A row with no subject in this town holds with count 0 and says so. invariantCoverage compares the table with what the registered slots declare: a declared row missing here, a scope or class that differs, or a hard row nobody declares is a problem; an absent slot's rows are listed as not judged. Save and load rows run on bytes given by the caller. A check never throws: an error inside one is a failure of that row. Rows run in table order; entities in id order. The helpers every assembly test shares stand here, in the folder townchecks, so that M1-town-02, M1-town-03 and M1-hard-03 import them and copy nothing: frozenRun freezes every data value as its stage ends, so a later write throws; strictView refuses a key its reader did not declare; crossStageFacts checks the eight facts between stages; dealtRunner(n) deals the district units to n copies of the frozen base in one process and hands them back in a shuffled order.",
+   "builds": "One table of the town's invariant rows and one runner that evaluates them from outside, by scope. TOWN_INVARIANTS holds a row for every line of section 5.3 whose subject exists at M1, but the six that M1-inv-02 builds: name, scope (batch, stage, save, load, ci), class (hard or soft), kind, stage, the check and its evidence key inv.<stage>.<name>. The rows: class floors; no footprint overlap; containment building in plot in block in district; every plot with an access edge; one main entrance per building on the side its rule gives; no way centreline across a footprint; a part-0 way crosses a trace only at a gate (judged on river towns from M1-net-10 on); a way crosses water only on a deck and a deck lies only over water; no lane across a wall strip; footprints clear of wall band and setback; water and footprints disjoint (a tower on a bank and the arches of a water gate stand over the water and are left out); built bridges within 10 degrees of the normal; exclusive land uses disjoint; every reference live; addresses and lineage keys distinct; every stored geometry reference resolves; gates joined to network and plaza with roads leaving equal to the gate count; gate and weld vertices on their trace; base-lane portals matched one to one; no branch rejoining its parent within k segments; no sealed enclosure undeclared; contours never crossing a shore; names unique in their scope; every requested feature reported with a tier; the digest recomputation; and three rows of the kernel: frozen-base and pool-scope, which report what the freeze and the merge of this run found (M1-pool-02), and one-record-per-face (M0-a-06 S13). The six of M1-inv-02, with their scope: no way crosses a reservation (batch); the households of a building within its capacity (batch, and the end of S11); the wing rings of a building pass wing rule 4 (batch); the first stage's trace within its distance of the boundary (stage, S5); the saved document passes its schema and its digests (save); the loaded document passes the load checks (load). Until that item lands they stand in the list of rows not judged. runInvariantScope(scope, town) evaluates each row of that scope over the finished town, reading only records, view and report, and the model where a row judges the arenas or the digest, and returns per row the evaluations, the failures and the first three evidence rows (entity, place, detail). A row with no subject in this town holds with count 0 and says so. invariantCoverage compares the table with what the registered slots declare: a declared row missing here, a scope or class that differs, or a hard row of a stage that no slot declares is a problem; a row of the kernel, the digest or the document belongs to no slot and is left out of this comparison; an absent slot's rows are listed as not judged. Save and load rows run on bytes given by the caller. A check never throws: an error inside one is a failure of that row. Rows run in table order; entities in id order. The helpers every assembly test shares stand here, in the folder townchecks, so that M1-town-02, M1-town-03 and M1-hard-03 import them and copy nothing: frozenRun freezes every data value as its stage ends, so a later write throws; strictView refuses a key its reader did not declare; crossStageFacts checks the eight facts between stages, leaving out a fact that needs a stage named in absent: every gate on a way; every main road through its gate; every square, market and park reservation empty of plots and every castle, precinct and institution reservation with exactly one plot and one building, or with the plot alone where the report names the ground as vacant (M1-plot-12); every plot with a kerb edge; every building in one plot; every named entity committed; every label row of a committed entity; no mark without an entity; dealtRunner(n) deals the district units to n copies of the frozen base in one process and hands them back in a shuffled order.",
    "interfaces": [
     "testkit/src/invariants/town.ts: interface TownInvariantRow { name: string; stage: string; scope: Invariant['scope']; class: Invariant['class']; kind: Invariant['kind']; key: string; subject: string; check(t: InvariantTown): { evaluations: number; failures: readonly { entity: string; at?: { x: number; y: number }; detail: string }[] } }",
-    "testkit/src/invariants/town.ts: type InvariantScope = Invariant['scope']; interface InvariantTown { view: TownView; report: GenerationReport; doc?: Document; bytes?: Uint8Array }; TOWN_INVARIANTS: readonly TownInvariantRow[]",
-    "testkit/src/invariants/scope.ts: runInvariantScope(scope: InvariantScope, town: InvariantTown, o?: { only?: readonly string[] }): InvariantScopeReport; interface InvariantScopeReport { scope: InvariantScope; rows: readonly { key: string; class: 'hard' | 'soft'; evaluations: number; failures: number; first: readonly { entity: string; detail: string }[] }[]; hard: number; soft: number }",
+    "testkit/src/invariants/town.ts: type InvariantScope = Invariant['scope']; interface InvariantTown { view: TownView; report: GenerationReport; model?: PipelineModel /* the arenas and the digest */; doc?: Document; bytes?: Uint8Array /* the saved file */ }; TOWN_INVARIANTS: readonly TownInvariantRow[]",
+    "testkit/src/invariants/scope.ts: runInvariantScope(scope: InvariantScope, town: InvariantTown, o?: { only?: readonly string[]; rows?: readonly TownInvariantRow[] /* TOWN_INVARIANTS */ }): InvariantScopeReport; interface InvariantScopeReport { scope: InvariantScope; rows: readonly { key: string; class: 'hard' | 'soft'; evaluations: number; failures: number; first: readonly { entity: string; detail: string }[] }[]; hard: number; soft: number }",
     "testkit/src/invariants/declared.ts: declaredRowsOf(slots: readonly StageSlot[]): readonly { stage: string; name: string; scope: InvariantScope; class: string }[]; invariantCoverage(slots, rows?): { problems: readonly string[]; notJudged: readonly string[] }",
-    "testkit/src/townchecks/index.ts: frozenRun(model: PipelineModel): { touched(): readonly string[] }; strictView(model: PipelineModel, declared: ReadonlySet<string>): ModelView; crossStageFacts(t: InvariantTown): readonly string[]; dealtRunner(n: 1 | 2 | 3, seed: number): DistrictRunner<FrozenBase, OverlayDelta>"
+    "testkit/src/townchecks/index.ts: frozenRun(model: PipelineModel): { touched(): readonly string[] }; strictView(model: PipelineModel, declared: ReadonlySet<string>): ModelView; crossStageFacts(t: InvariantTown, absent?: readonly string[] /* stages */): readonly string[]; dealtRunner(n: 1 | 2 | 3, seed: number): DistrictRunner<FrozenBase, OverlayDelta>"
    ],
    "extends": [
     "@plat/model:Invariant",
@@ -622,18 +646,178 @@
    ],
    "defers": [
     "compounds, stage 3, epochs, dossier coherence and lights -> their milestones",
-    "validation cost flat across rungs -> M2a"
+    "validation cost flat across rungs -> M2a",
+    "the six rows named above, one level for each role and entity, and the digest against the data keys -> M1-inv-02"
    ],
    "dependsOn": [
     "M1-con-08",
     "M1-con-09",
-    "M1-pool-02"
+    "M1-pool-02",
+    "M1-con-03",
+    "M1-con-05"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0046"
    ],
-   "checker": "Pick five rows at random, plant the breach by hand and see the row named. Compare the table with §5.3 line by line and ask for a reason for each line left out. Delete the deck row: the coverage test must fail."
+   "checker": "Pick five rows at random, plant the breach by hand and see the row named. Compare the table with §5.3 line by line and ask for a reason for each line left out; for six lines the reason is M1-inv-02. Delete the deck row: the coverage test must fail.",
+   "owns": [
+    "plat/packages/testkit/src/invariants/",
+    "plat/packages/testkit/test/invariants/",
+    "plat/packages/testkit/src/townchecks/",
+    "plat/packages/testkit/test/townchecks/"
+   ]
+  },
+  {
+   "id": "M1-inv-02",
+   "title": "The town check: whole towns held against the facts between stages",
+   "sections": [
+    "ARCHITECTURE.md §5.3 l.10208 (the scopes and the Invariant entry), l.10246 (capacity), l.10260 (no way crosses a reservation), l.10266 (wing rule 4), l.10274 (stored references resolve, at the stage's end and at save), l.10276 (the first trace within its distance), l.10286 and l.10287 (the saved and the loaded document), l.10291 (0 hard violations)",
+    "ARCHITECTURE.md §4.1 l.5765 (one level per batch)",
+    "ARCHITECTURE.md §2.6 l.1623 (wing rule 4: simple rings whose union is the footprint)",
+    "ARCHITECTURE.md §2.9 l.4009 (decode and check)",
+    "ARCHITECTURE.md §6.2 l.10809 (what the model digest holds)",
+    "ARCHITECTURE.md §13.2 l.19105 (the first trace within 40 m of its boundary) and l.19082 (stage contract tests)",
+    "ARCHITECTURE.md §1.1 l.334 (the three sizes)"
+   ],
+   "builds": "The town check, `corepack pnpm bench -- towncheck`. It makes whole towns and holds them against what the stages promise one another. It counts; it repairs nothing and moves no output. From here on every item that fills a slot of the town table files its output beside its pictures (section 7, rule 4). (1) The towns. --set makes six: seeds 101, 202 and 303 at CITY, without water and with a river, each from the rung's default blueprint with walls, castle, plaza and precinct asked for. --seed, --rung and --water make one town of choice. The stages come from the one table of M1-town-01 and from nowhere else. Each town is made twice. The plain run is generateTown, as every caller runs it. The watched run fills a registry with registerTownStages and changes each stage in it in one point: its inputsOf is handed the model through strictView, with the inputs its slot declares in townTable(), so another key is refused. It goes through openRun with runTo, one stage at a time; after each stage frozenRun freezes what stands, so a later write throws. Such a throw is one failure, under late-write or undeclared-read, with the stage and the key. The two runs must end with one model root; else the town has one failure under two-runs. (2) The count. Over the plain town the harness runs crossStageFacts with the list of absent stages, its answers counted under one row, facts, and runInvariantScope for each scope over TOWN_INVARIANTS and TOWNCHECK_ROWS together. invariantCoverage over the table's slots names the rows of a stage that is absent; they are listed as not judged and never as 0. For each row it prints the evaluations, the failures and the first three places. The same goes to towncheck.json, towns in the order made, rows in table order. No time stands in that file, so two runs give the same bytes. (3) The comparison. --against <file> reads the towncheck.json of the tree before. A row whose failures are above the ones before, in the same town, is a failing line with both numbers. So is a row that was judged before and is not judged now. A row that was not judged before counts from 0. A town that stands in one of the two files alone is named and not compared. One failing line, or a town that throws, gives exit code 1. Without --against the counts alone give no failure. A bad option gives 64. (4) The cost. --cost makes one town of each size, TOWN, CITY and METROPOLIS, seed 101 without water, each alone in a fresh process. It prints the time of generateTown and the largest memory the process held, and writes both to cost.json. It is the first time a whole METROPOLIS is made. Until M1-sit-07 has landed S3 knows the frame of CITY alone; the other two sizes are then refused by name, and the command prints the refusal. The figures carry no verdict; M1-time-08 and M1-time-05 judge. (5) The eight rows that did not fit into M1-inv-01, all hard, in the form of its table. records-in-digest (ci): for each kind the records in the digest equal the records in the data keys; recordDifferences of M1-lay-04 answers an empty list. one-level (stage): one pair of role and entity stands on one level; in every arena all edges and faces that carry the pair lie on the same level. way-off-reservation (batch): no way crosses a reservation; a castle's own paths and ways that end at the reservation are left out. household-capacity (batch): a building with a residential slot, a live-in workplace among them, holds from 1 household up to householdCapacity of its class, band and floor area, read with townTables(); a vacant one and a building without such a slot hold 0. wings-make-footprint (batch): wing rule 4 of section 2.6; every wing ring is simple and counter-clockwise, and the union of a building's wings is its footprint. When every directed edge of the rings is an edge of the footprint or the reverse of one edge of another wing, that is enough; else the union is made with the kernel's booleans and compared. The row works this out itself and does not call the check of the item that writes the wings. first-trace-distance (stage, S5): the trace of stage 1 as it stands after S5 lies within its distance of the boundary of stage 1, with the bound and the exception of M1-sit-08's row (40 m, but not along the arc that an on_enceinte castle shares). saved-document (save): the file savePlat writes holds a document that passes its schema, and the root in its manifest is the root of the model. loaded-document (load): openPlat answers ready for these bytes, and rootCheck over the state it gives finds the stored root. The bytes of a whole town come from savePlat: the document is documentFixture() with the recipe of the town, the state comes from snapshotOf and partitionOf of M1-host-08. The planted breaches of these two rows run on a small state made from the contract fixtures. (6) The dead references. For each record kind that holds a geometry reference a test takes one record of a finished town, points its reference at a place that holds nothing, and calls checkStageEnd and checkSave with what leafRefs answers for it. Both must fail, and savePlat must refuse E_INVARIANT with the kernel's text, which names the row, and write no byte. The references come from the one walker of the digest, so no second list of fields stands anywhere. A check that throws is a failure of its row. Rows run in table order, entities in id order. Nothing is drawn at random.",
+   "interfaces": [
+    "bench/src/towncheck/index.ts: run(args: string[], ctx: { out: string }): Promise<number>; --set | --seed <n> --rung <..> --water <..> | --cost; --against <file>; exit 0, 1 or 64",
+    "bench/src/towncheck/rows.ts: TOWNCHECK_ROWS: readonly TownInvariantRow[]",
+    "bench/src/towncheck/town.ts: interface TowncheckRequest { seed: number; rung: Rung; water: WaterSetting }; interface CheckedTown extends InvariantTown { model: PipelineModel; absent: readonly string[]; watched: readonly { row: 'late-write' | 'undeclared-read' | 'two-runs'; stage: string; detail: string }[] }; makeCheckedTown(r: TowncheckRequest): Promise<CheckedTown>",
+    "bench/src/towncheck/report.ts: interface TowncheckCount { row: string; class: 'hard' | 'soft' | 'fact'; evaluations: number; failures: number; first: readonly { entity: string; detail: string }[] }; interface TowncheckReport { schema: 'plat.towncheck/1'; towns: readonly { seed: number; rung: Rung; water: WaterSetting; root: string; rows: readonly TowncheckCount[]; notJudged: readonly string[]; absent: readonly string[] }[] }; countTown(t: CheckedTown): TowncheckReport['towns'][number]; worseThan(now: TowncheckReport, before: TowncheckReport): readonly string[]",
+    "bench/src/towncheck/cost.ts: townCost(rung: Rung): Promise<{ rung: Rung; ms: number; peakMb: number; buildings: number }>"
+   ],
+   "extends": [
+    "@plat/testkit:TOWN_INVARIANTS",
+    "@plat/testkit:TownInvariantRow",
+    "@plat/testkit:InvariantTown",
+    "@plat/testkit:runInvariantScope",
+    "@plat/testkit:InvariantScopeReport",
+    "@plat/testkit:invariantCoverage",
+    "@plat/testkit:frozenRun",
+    "@plat/testkit:strictView",
+    "@plat/testkit:crossStageFacts",
+    "@plat/testkit:WaterSetting",
+    "@plat/api:generateTown",
+    "@plat/api:GeneratedTown",
+    "@plat/api:townTable",
+    "@plat/api:registerTownStages",
+    "@plat/layout:openRun",
+    "@plat/layout:createRegistry",
+    "@plat/layout:PipelineModel",
+    "@plat/layout:recordDifferences",
+    "@plat/layout:S3_HARD_ROWS",
+    "@plat/layout:stageFixture",
+    "@plat/plots:plotsFixture",
+    "@plat/content:householdCapacity",
+    "@plat/tables:townTables",
+    "@plat/model:savePlat",
+    "@plat/model:openPlat",
+    "@plat/model:rootCheck",
+    "@plat/model:parseDocument",
+    "@plat/model:documentFixture",
+    "@plat/model:leafRefs",
+    "@plat/model:M1_KINDS",
+    "@plat/model:Rung",
+    "@plat/kernel:checkStageEnd",
+    "@plat/kernel:checkSave",
+    "@plat/kernel:booleans",
+    "@plat/api:snapshotOf",
+    "@plat/api:partitionOf"
+   ],
+   "creates": [
+    "@plat/bench:TOWNCHECK_ROWS",
+    "@plat/bench:TowncheckRequest",
+    "@plat/bench:CheckedTown",
+    "@plat/bench:makeCheckedTown",
+    "@plat/bench:TowncheckCount",
+    "@plat/bench:TowncheckReport",
+    "@plat/bench:countTown",
+    "@plat/bench:worseThan",
+    "@plat/bench:townCost"
+   ],
+   "tests": [
+    {
+     "id": "one planted breach per row",
+     "what": "for each of the eight rows a fixture town with one breach: that row fails with its entity, the other seven hold; the breach of one-level names the role, the entity and both levels; that of saved-document is a sound file of another state, that of loaded-document a damaged chunk",
+     "file": "plat/bench/test/towncheck/rows.test.ts"
+    },
+    {
+     "id": "dead references",
+     "what": "one dead reference for each record kind that holds one: caught at the stage's end and at save, and savePlat refuses E_INVARIANT with the text that names the row and writes no byte; the kinds come from leafRefs over M1_KINDS, and a kind without a reference is named",
+     "file": "plat/bench/test/towncheck/refs.test.ts"
+    },
+    {
+     "id": "the watched run",
+     "what": "a flat CITY made twice gives one root; a stand-in stage that writes into a frozen value and one that reads an undeclared key are each counted once, with stage and key",
+     "file": "plat/bench/test/towncheck/town.test.ts"
+    },
+    {
+     "id": "not judged",
+     "what": "one slot replaced by its stub: its rows stand under notJudged and in no count; all other counts are unmoved",
+     "file": "plat/bench/test/towncheck/counts.test.ts"
+    },
+    {
+     "id": "against",
+     "what": "a file with one failure fewer in one row gives 1 failing line with both numbers; an equal file 0; a row judged before and not now 1; a row new in this tree counts from 0",
+     "file": "plat/bench/test/towncheck/against.test.ts"
+    },
+    {
+     "id": "the command",
+     "what": "seed 101 at CITY without water: exit code 0 and towncheck.json, a second run gives the same bytes; a bad option gives 64; --cost prints for CITY a time and a memory above 0",
+     "file": "plat/bench/test/towncheck/command.test.ts"
+    },
+    {
+     "id": "hardening CM-23",
+     "what": "attack list for the independent seat: a row listed twice; two rows with one evidence key; a check that throws; a row whose subject the town lacks, which holds with count 0 and says so; records in reversed order, ids renumbered; a stage that is present and writes nothing; a town without a wall, one without a building; two wings that overlap, a wing ring turned round; a file for --against cut short, of another schema, or with a town this run does not make",
+     "file": "plat/bench/test/towncheck/hardening.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "8 of 8 rows fail on their own planted breach and on no other",
+     "when": "here"
+    },
+    {
+     "bar": "0 dead references missed, at the stage's end and at save, over every record kind that holds one",
+     "when": "here"
+    },
+    {
+     "bar": "6 of 6 towns of --set counted: 0 throws, and every row either counted or listed as not judged",
+     "when": "here"
+    },
+    {
+     "bar": "time and memory printed for 3 of 3 sizes, METROPOLIS among them",
+     "when": "after M1-sit-07"
+    },
+    {
+     "bar": "0 hard failures on the 6 towns of --set",
+     "when": "after M1-town-04"
+    }
+   ],
+   "defers": [
+    "0 hard violations per 1 000 cities -> M1-city-02",
+    "the budgets for time and memory -> M1-time-08 and M1-time-05",
+    "pool sizes on workers -> M1-host-10",
+    "the same rows after an edit -> M2a"
+   ],
+   "dependsOn": [
+    "M1-town-01",
+    "M1-inv-01",
+    "M1-lay-04",
+    "M1-ros-03",
+    "M1-sit-08",
+    "M1-doc-03",
+    "M1-host-08"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Run --set on the tree before and on this one, the second with --against: no line may fail. In a copied town turn one wing's ring round: wings-make-footprint must fail and no other row. Leave one kind out of the digest in a copy: records-in-digest must name it. Take a stage out of the table: its rows stand under not judged, none of them at 0. Look for createRegistry in the folder: only registerTownStages fills it.",
+   "owns": [
+    "plat/bench/src/towncheck/",
+    "plat/bench/test/towncheck/"
+   ]
   },
   {
    "id": "M1-lad-01",
@@ -644,7 +828,7 @@
     "ARCHITECTURE.md §5.4 l.10331 (the codes a rung writes)",
     "ARCHITECTURE.md §4.2 S1 (5) l.6016 (the bank road when no crossing exists)"
    ],
-   "builds": "Extends M0's stage-rung registry to every ladder an M1 stage has. The rows M0 marked M1 become built rows, and new ones join, in section 5.2's order: F-CUT's plot re-cuts at S10; F-CORRIDOR's absorb, narrow, invisible at S9; F-OUTLINE's clamp, repair, typed loop and F-CONTOUR's clip at S1; F-RIVER's centre moved to the bank and no_crossing at S3 and the island not built at S1; F-SITE's relaxed slope, centroid band, nuclei re-sited and merged; F-ROUTE's extra bridge; F-WALL's divert, postern and setback cut; F-CASTLE's bloat, equalise, re-site, keep alone; F-PLOT's regions, merge, alley, residue; F-SITING's reconcile, soft rows off, manifest reduced; F-SITEPLAN's stepped, lower coverage, next arrangement, vacant yard; F-LABEL's rungs by their counts; F-LAST's two rungs; F-WORK's coarser rung of each M1 stage; F-BUDGET-STAGE's plot check. Each row names the stage, the report code it leaves and a fixture. M1_LADDER_FIXTURES gives per ladder one plain fixture per rung and the degenerate kinds of section 13.1 that its input can take (zero-length, zero-area, touching ring, collinear, empty). A fixture runs the real stage through its slot on the contract's data; while the slot holds a stub, the row reads not built with the item's name and does not fail. The kernel rows and the M0 fixtures stay unchanged. DEFERRED_LADDERS names every other class with its milestone: F-WALL's barrier anchoring M2b, raised-way rung M3a, F-EDIT M2a, F-REDERIVE M3a, F-LIGHT M2b, and the staged layers by volume. townLadderCoverage runs the table and answers per row fixture count, control count and bugs entries; it is covered when every built row is reached by its fixture, on no control, with no bug. The bench command writes the table as text. Keys are ladder, stage and code, as the report keys them, so the use rate of a ladder can be read from any report.",
+   "builds": "Extends M0's stage-rung registry to every ladder an M1 stage has. The rows M0 marked M1 become built rows, and new ones join, in section 5.2's order: F-CUT's plot re-cuts at S10; F-CORRIDOR's absorb, narrow, invisible at S9; F-OUTLINE's clamp, repair, typed loop and F-CONTOUR's clip at S1; F-RIVER's centre moved to the bank and no_crossing at S3 and the island not built at S1; F-SITE's relaxed slope, centroid band, nuclei re-sited and merged; F-ROUTE's extra bridge; F-WALL's divert, postern and setback cut; F-CASTLE's bloat, equalise, re-site, keep alone; F-PLOT's regions, merge, alley, residue; F-SITING's reconcile, soft rows off, manifest reduced; F-SITEPLAN's lower coverage, next arrangement, vacant yard; F-LABEL's rungs by their counts; F-LAST's two rungs; F-WORK's coarser rung of each M1 stage; F-BUDGET-STAGE's plot check. Each row names the stage, the report code it leaves and a fixture. M1_LADDER_FIXTURES gives per ladder one plain fixture per rung and the degenerate kinds of section 13.1 that its input can take (zero-length, zero-area, touching ring, collinear, empty). A fixture runs the real stage through its slot on the contract's data; while the slot holds a stub, the row reads not built with the item's name and does not fail. The kernel rows and the M0 fixtures stay unchanged, and so do the row and the fixture that M0's one change lands with for its new rung (Q257). DEFERRED_LADDERS names every other class with its milestone: F-WALL's barrier anchoring M2b, F-SITEPLAN's stepped rung M2b, raised-way rung M3a, F-EDIT M2a, F-REDERIVE M3a, F-LIGHT M2b, and the staged layers by volume. townLadderCoverage runs the table and answers per row fixture count, control count and bugs entries; it is covered when every built row is reached by its fixture, on no control, with no bug. The bench command writes the table as text. Keys are ladder, stage and code, as the report keys them, so the use rate of a ladder can be read from any report.",
    "interfaces": [
     "testkit/src/ladders/town.ts: M1_STAGE_LADDERS: readonly LadderRung[]; STAGE_LADDERS (M0's export) becomes the M0 rows followed by these",
     "testkit/src/ladders/town-fixtures.ts: interface LadderFixtureM1 { id: string; ladder: string; stage: string; kind: 'rung' | 'degenerate'; degenerate?: 'zeroLength' | 'zeroArea' | 'touching' | 'collinear' | 'empty'; run(): Leaves | { notBuilt: string } }; M1_LADDER_FIXTURES: readonly LadderFixtureM1[]",
@@ -683,7 +867,7 @@
    "tests": [
     {
      "id": "the table is whole",
-     "what": "every class of section 5.2 stands once: with rows, or in DEFERRED_LADDERS with a milestone; 0 rungs twice",
+     "what": "every class of section 5.2 is named, and each of its rungs stands once: as a row, or in DEFERRED_LADDERS with a milestone; 0 rungs twice",
      "file": "plat/packages/testkit/test/ladders/town/table.test.ts"
     },
     {
@@ -733,7 +917,8 @@
    "defers": [
     "F-WALL's barrier-anchored rungs -> M2b",
     "the raised-way rung -> M3a",
-    "F-EDIT and F-REDERIVE -> M2a and M3a"
+    "F-EDIT and F-REDERIVE -> M2a and M3a",
+    "F-SITEPLAN's stepped rung -> M2b"
    ],
    "dependsOn": [
     "M1-con-08",
@@ -742,9 +927,16 @@
    "waitsFor": [],
    "choices": [
     "M1-C-0013",
-    "M1-C-0054"
+    "M1-C-0054",
+    "M1-C-0093"
    ],
-   "checker": "Take three ladders and read their rungs against §5.2 in order. Comment out one rung in a stage: its row must read missed. Read the printed table: no row may say M1 any more once the town is closed."
+   "checker": "Take three ladders and read their rungs against §5.2 in order. Comment out one rung in a stage: its row must read missed. Read the printed table: no row may say M1 any more once the town is closed.",
+   "owns": [
+    "plat/packages/testkit/src/ladders/",
+    "plat/packages/testkit/test/ladders/",
+    "plat/bench/src/ladder-coverage/",
+    "plat/bench/test/ladder-coverage/"
+   ]
   },
   {
    "id": "M1-rig-01",
@@ -756,7 +948,7 @@
     "V12 §3.13 l.2379 (determinism, sampling streams)",
     "V12 §7.1 l.3156 (T-V12-4) and l.3157 (T-V12-5)"
    ],
-   "builds": "Three things. (1) METRICS under volume 12's ids. MetricDef takes the contract's whole row and keeps M0's fields metricVersion, unit, form, refs and measure, so the parity folder and the M0 benches compile unchanged. Four M0 ids are replaced: street.turnPer100m by street.turn100, street.headingChange50m by street.entropy50 (entropy in bits, 5 degree bins), street.turnStep10m by street.stepHist, growth.drift600m by street.drift600. METRIC_ALIASES keeps the four old names readable by metricById for the M0 benches; no report and no new code writes them. sign and absFloor come from the parity folder's bands. New geo rows built here: street.runs per class, bldg.area, bldg.quadSide, bldg.worstCorner, bldg.partyShare, bldg.attached, fg.coverWalled, fg.streetwall, walled.share, ribbon.share, the MFCG anchors, outline.r90cv, outline.roadRatio, wall.towerSpacing, wall.ungated, gate.count, wall.nodeSpacing, wall.barrierShare, water.step, market.secondary, market.adjacent. (2) measureInputOf(town) builds the neutral profile from the view: metres, one way-class mapping, features in kind then id order, opaque file-local ids, no name and no colour. The enclosure is the closed circuit of the outer enceinte; walls are built stretches only; splitShoreRing cuts a reference ring at its shore by the same rule. clusterBlocks (gap 1.0 m, closing 3 m) and derivedStreetGraph (skeleton of the complement, spurs under 8 m pruned, nodes within 2 m merged) come from footprints alone. (3) The metric file: a JSON feature list with the header in a sidecar, coordinates to the centimetre; reading drops every undeclared property. plat measure reads a .plat, a golden seed or such a file and prints or writes per-seed values. A metric that lacks a kind answers notApplicable with the kind's name, never 0. A sampling metric draws from the named test stream bldg.r4/<seed>. Every value uses dmath, so bits agree between hosts. It takes test/parity/metrics.test.ts over from M1-rig-05 and moves it into its own folder test/metrics/, where it restates the list of METRICS it replaces. A test with a nightly size takes it from tierSize.",
+   "builds": "Three things. (1) METRICS under volume 12's ids. MetricDef takes the contract's whole row and keeps M0's fields metricVersion, unit, form, refs and measure, so the parity folder and the M0 benches compile unchanged. Four M0 ids are replaced: street.turnPer100m by street.turn100, street.headingChange50m by street.entropy50 (entropy in bits, 5 degree bins), street.turnStep10m by street.stepHist, growth.drift600m by street.drift600. METRIC_ALIASES keeps the four old names readable by metricById for the M0 benches; no report and no new code writes them. sign and absFloor come from the parity folder's bands. New geo rows built here: street.runs per class, bldg.area, bldg.quadSide, bldg.worstCorner, bldg.partyShare, bldg.attached, fg.coverWalled, fg.streetwall, walled.share, ribbon.share, the MFCG anchors castle.area, castle.compact and district.area, outline.r90cv, outline.roadRatio, wall.towerSpacing, wall.ungated, gate.count, wall.nodeSpacing, wall.barrierShare, water.step, market.secondary, market.adjacent. (2) measureInputOf(town) builds the neutral profile from the view: metres, one way-class mapping, features in kind then id order, opaque file-local ids, no name and no colour. The enclosure is the closed circuit of the outer enceinte; walls are built stretches only; splitShoreRing cuts a reference ring at its shore by the same rule. clusterBlocks (gap 1.0 m, closing 3 m) and derivedStreetGraph (skeleton of the complement, spurs under 8 m pruned, nodes within 2 m merged) come from footprints alone. (3) The metric file: a JSON feature list with the header in a sidecar, coordinates to the centimetre; reading drops every undeclared property. plat measure reads a .plat, a golden seed or such a file and prints or writes per-seed values. A metric that lacks a kind answers notApplicable with the kind's name, never 0. A sampling metric draws from the named test stream bldg.r4/<seed>. Every value uses dmath, so bits agree between hosts. It takes test/parity/metrics.test.ts over from M1-rig-05 and moves it into its own folder test/metrics/, where it restates the list of METRICS it replaces. A test with a nightly size takes it from tierSize.",
    "interfaces": [
     "testkit/src/metrics/registry.ts: type MetricDef = MetricDefV12 & { metricVersion: string; unit: Unit; form: MetricForm; fields?; refs: readonly MetricRef[]; m1: boolean; proxy?; weakness?; measure(doc: MetricDoc): Measured }; METRICS; METRIC_ALIASES: ReadonlyMap<string, string>; metricById(id)",
     "testkit/src/metrics/input.ts: measureInputOf(town: { view: TownView; stats?: StatisticsRecord }, o?: MeasureOptions): MeasureInput; interface MeasureOptions { seedLabel?: string; water?: WaterSetting; district?: string /* one district's part only */ }",
@@ -881,6 +1073,16 @@
     "plat/bench/test/fusion/",
     "plat/bench/test/parity/",
     "plat/packages/testkit/test/layout/growth-s5cd/"
+   ],
+   "owns": [
+    "plat/packages/testkit/src/metrics/",
+    "plat/packages/testkit/test/metrics/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/testkit/test/parity/metrics.test.ts",
+     "from": "M1-rig-05"
+    }
    ]
   },
   {
@@ -977,24 +1179,29 @@
    ],
    "waitsFor": [],
    "choices": [],
-   "checker": "Change the 200 pairs to pairs without the 100 m floor: the grid test must die. Work one gap by hand on a drawing. Check that ftg.ringBlock reads ways only: delete all buildings from the input, the value must stay."
+   "checker": "Change the 200 pairs to pairs without the 100 m floor: the grid test must die. Work one gap by hand on a drawing. Check that ftg.ringBlock reads ways only: delete all buildings from the input, the value must stay.",
+   "owns": [
+    "plat/packages/testkit/src/metricsgeo/",
+    "plat/packages/testkit/test/metricsgeo/"
+   ]
   },
   {
    "id": "M1-rig-03",
    "title": "The drawing metrics: contrast, hairline and street-edge recoverability",
    "sections": [
     "ARCHITECTURE.md §8.5 l.15262 (street-edge recoverability)",
-    "ARCHITECTURE.md §8.3 l.14767 (casing width), l.14768 (hairline coverage), l.14779 (the contrast check on a render)",
+    "ARCHITECTURE.md §8.3 l.14767 (casing width), l.14768 (hairline coverage), l.14769 (round joins), l.14770 (drawn widths), l.14772 (walls after buildings), l.14779 (the contrast check on a render)",
     "ARCHITECTURE.md §8.2 l.13862 (the contrast matrix and how a role's colour is read)",
-    "V12 §3.4.2 l.1173 (fg.recoverability) and l.1242 (draw.contrast, draw.hairline)"
+    "V12 §3.4.2 l.1173 (fg.recoverability), l.1196 (draw.casingLaw, draw.roundJoins, draw.wallsAfterBuildings, draw.widthPx) and l.1242 (draw.contrast, draw.hairline)"
    ],
-   "builds": "Three measures on a picture. The input is RenderInput: an RGBA image, its pick image (the role code of each pixel's top mark), pixels per metre, the place of its corner, and the drawn corridors as centrelines with half-widths in metres. recoverability: each corridor inside the outer enclosure is sampled every 2 px along its centreline; at a sample, pixels are read along the normal on both sides from the centre out to half-width + 1 px at quarter-pixel steps; the sample counts when on both sides a change from road to not-road is met in that range. A pixel is road when, of all role colours of the sheet, the road colour is the nearest by CIEDE2000; the pick image is not used, so the same code can read a picture that has none. The value is the share of counted samples; samples whose normal leaves the image or crosses a junction mouth are skipped and counted. drawContrast: per pair of the contrast matrix whose roles both appear on at least 25 pixels, the CIEDE2000 and L* distance of the two roles' mean Lab colours, read over the pixels the pick image gives them; a pair with an absent role is listed absent, never passed. drawHairline: the drawn casing's extra width over the core on every ribbon, measured across the normal by summing ink coverage, against 2h; and the coverage of a 0.5 px line at one pixel per CSS pixel. DRAW_METRICS holds the three catalogue rows, input render; draw.contrast and draw.hairline carry no reference by design. The floors themselves are the sheet loader's matrix, passed in, never copied. The research side reads the recoverability output of this code on the golden renders and compares within 0.01, so per-corridor counts are written beside the share. Pixels are read in row order; nothing is drawn at random; no value depends on the host's canvas, only on the image given.",
+   "builds": "Three measures on a picture, and four on the record of what was drawn. The input is RenderInput: an RGBA image, its pick image (the role code of each pixel's top mark), pixels per metre, the place of its corner, and the drawn corridors as centrelines with half-widths in metres. recoverability: each corridor inside the outer enclosure is sampled every 2 px along its centreline; at a sample, pixels are read along the normal on both sides from the centre out to half-width + 1 px at quarter-pixel steps; the sample counts when on both sides a change from road to not-road is met in that range. A pixel is road when, of all role colours of the sheet, the road colour is the nearest by CIEDE2000; the pick image is not used, so the same code can read a picture that has none. The value is the share of counted samples; samples whose normal leaves the image or crosses a junction mouth are skipped and counted. drawContrast: per pair of the contrast matrix whose roles both appear on at least 25 pixels, the CIEDE2000 and L* distance of the two roles' mean Lab colours, read over the pixels the pick image gives them; a pair with an absent role is listed absent, never passed. drawHairline: the drawn casing's extra width over the core on every ribbon, measured across the normal by summing ink coverage, against 2h; and the coverage of a 0.5 px line at one pixel per CSS pixel. The other four read a DrawRecord, which M1-zoom-03 fills from its log, the display list and the sheet; none of them reads a pixel. draw.casingLaw: of the ribbons drawn with a casing, the share whose casing is the core plus 2h, within 0.1 px. draw.roundJoins: round joins over all joins. draw.wallsAfterBuildings: 1 when the first wall stroke comes after the last roof fill, else 0. draw.widthPx: the drawn width of wall, tower, road core and pier in pixels at the matched scale of 0.816 px per metre; a part the town lacks is left out of the vector. A record without a casing, a join, a wall or a building answers notApplicable for its row. The crossed target medians are 1.0, 0.9999 and 1.0, and 6.34, 12.68, 6.67 and 4.00 px. DRAW_METRICS holds the seven catalogue rows, input render; draw.contrast and draw.hairline carry no reference by design. The floors themselves are the sheet loader's matrix, passed in, never copied. The research side reads the recoverability output of this code on the golden renders and compares within 0.01, so per-corridor counts are written beside the share. Pixels are read in row order; nothing is drawn at random; no value depends on the host's canvas, only on the image given.",
    "interfaces": [
     "testkit/src/metricsdraw/input.ts: interface RenderInput { width: number; height: number; data: Uint8Array; pick?: { role: Uint8Array; roles: readonly string[] }; pxPerM: number; originM: [number, number]; palette: Readonly<Record<string, string>>; corridors: readonly { id: string; line: readonly [number, number][]; halfWidthM: number; casingPx?: number; corePx?: number; intramural: boolean }[] }",
     "testkit/src/metricsdraw/recover.ts: recoverability(r: RenderInput): RecoverabilityReading; interface RecoverabilityReading { share: number; samples: number; skipped: number; perCorridor: readonly { id: string; hit: number; of: number }[] }",
     "testkit/src/metricsdraw/contrast.ts: drawContrast(r: RenderInput, pairs: readonly ContrastPair[]): readonly ContrastReading[]; interface ContrastPair { a: string; b: string; minDeltaE: number; minDeltaL?: number }; interface ContrastReading extends ContrastPair { deltaE: number | null; deltaL: number | null; status: 'pass' | 'fail' | 'absent' }",
     "testkit/src/metricsdraw/hairline.ts: drawHairline(r: RenderInput): HairlineReading; interface HairlineReading { ribbons: number; worstErrorPx: number; over: readonly { id: string; errorPx: number }[]; halfPixelCoverage: number | null }",
-    "testkit/src/metricsdraw/index.ts: DRAW_METRICS: readonly MetricDefV12[]"
+    "testkit/src/metricsdraw/index.ts: DRAW_METRICS: readonly MetricDefV12[] (fg.recoverability, draw.contrast, draw.hairline, draw.casingLaw, draw.roundJoins, draw.wallsAfterBuildings, draw.widthPx)",
+    "testkit/src/metricsdraw/drawn.ts: interface DrawRecord { ribbons: readonly { id: string; corePx: number; casingPx: number; hairlinePx: number }[]; joins: { round: number; all: number }; order: readonly string[] /* the semantic of each call, in drawn order */; widthsPx: Readonly<Partial<Record<'wall' | 'tower' | 'roadCore' | 'pier', number>>> }; type DrawnReading = { value: number } | { notApplicable: string }; casingLaw(d: DrawRecord): DrawnReading; roundJoins(d: DrawRecord): DrawnReading; wallsAfterBuildings(d: DrawRecord): DrawnReading; drawnWidths(d: DrawRecord): DrawRecord['widthsPx']"
    ],
    "extends": [
     "@plat/testkit:MetricDefV12",
@@ -1013,7 +1220,13 @@
     "@plat/testkit:drawHairline",
     "@plat/testkit:HairlineReading",
     "@plat/testkit:recoverability",
-    "@plat/testkit:RecoverabilityReading"
+    "@plat/testkit:RecoverabilityReading",
+    "@plat/testkit:DrawRecord",
+    "@plat/testkit:DrawnReading",
+    "@plat/testkit:casingLaw",
+    "@plat/testkit:roundJoins",
+    "@plat/testkit:wallsAfterBuildings",
+    "@plat/testkit:drawnWidths"
    ],
    "tests": [
     {
@@ -1040,6 +1253,11 @@
      "id": "limits",
      "what": "an empty image, no corridor, a corridor outside, a corridor narrower than 1 px, one role only",
      "file": "plat/packages/testkit/test/metricsdraw/limits.test.ts"
+    },
+    {
+     "id": "the record by hand",
+     "what": "a record of 4 ribbons, 10 joins, 1 wall and 3 roofs: 1.0, 1.0 and 1.0; one casing 0.2 px too wide gives 0.75, one mitre join 0.9, a wall stroke before the last roof 0; a town without a wall reads notApplicable; the ids and units of the four rows equal their rows in baselines.json",
+     "file": "plat/packages/testkit/test/metricsdraw/drawn.test.ts"
     }
    ],
    "exitBars": [
@@ -1059,7 +1277,8 @@
    ],
    "defers": [
     "the bars on golden towns -> M1-zoom-02",
-    "the kerb hairline fallback of the ink city band -> M1-zoom-02's record, applied by M1-ink-01"
+    "the kerb hairline fallback of the ink city band -> M1-zoom-02's record, applied by M1-ink-01",
+    "filling the DrawRecord from a town, and the census that judges it -> M1-zoom-03"
    ],
    "dependsOn": [
     "M1-con-12",
@@ -1067,7 +1286,11 @@
    ],
    "waitsFor": [],
    "choices": [],
-   "checker": "Shift the image by half a pixel: the share must stay within 0.01. Make the road colour equal the ground colour: the share must fall to 0. Open the per-corridor list for one town and look at the worst street on the picture."
+   "checker": "Shift the image by half a pixel: the share must stay within 0.01. Make the road colour equal the ground colour: the share must fall to 0. Open the per-corridor list for one town and look at the worst street on the picture.",
+   "owns": [
+    "plat/packages/testkit/src/metricsdraw/",
+    "plat/packages/testkit/test/metricsdraw/"
+   ]
   },
   {
    "id": "M1-rig-04",
@@ -1075,15 +1298,17 @@
    "sections": [
     "V12 §3.4.2 l.1162 (bldg.r4.60, .120, .250), l.1163 (bldg.wallAlign), l.1167 (blockc.lotsPer)",
     "V12 §3.4.1 l.1103 (cluster blocks)",
-    "ARCHITECTURE.md §13.5 l.20789 (the MFCG street signature row)"
+    "ARCHITECTURE.md §13.5 l.20789 (the MFCG street signature row)",
+    "V12 §3.4.2 l.1189 (water.channelWidth, the median river width)"
    ],
-   "builds": "Replaces M0's block-axis stand-in by the measure the crossed rows use, on real buildings. A building's axis is the direction of its ring's longest edge; equal lengths are settled by the lower vertex index after the ring is turned to start at its lowest, then leftmost vertex. bldg.r4.<r>: z = e^(4 i theta) per building; for a sample of 1 500 buildings drawn by the metric's test stream bldg.r4/<seed> (all when there are fewer), R4 is the length of the mean z over the buildings whose centroids lie within r metres of the sample's; a sample with fewer than 5 such buildings is left out; the value is the median over samples, for r = 60, 120 and 250. bldg.wallAlign: for buildings inside the outer enclosure, by distance of the centroid to the nearest built wall segment in the bands 0 to 40, 40 to 100 and 100 to 200 m, the angle between axis and that segment folded into 0 to 45 degrees; two vector rows, the median and the share at most 15 degrees. blockc.lotsPer: footprints per cluster block, the seed's median; clusters join footprints within 1.0 m. A closure edge is never a wall. Centroids are area centroids. An unwalled town answers notApplicable for the wall rows; an empty band leaves its field out. The five ids already exist in M0's registry as proxies that are reported and never gated. LOT_METRICS holds the same ids without the proxy mark, version 1.0.0, so when the lists are joined these rows win and the band rule judges them. The clustering here is a small grid search over footprint edges, so it does not wait for the metric registry item; a test holds the two equal once both exist. Neighbours are found in a grid of cell size r, visited in cell order, so the sums are bit-identical in every run.",
+   "builds": "Replaces M0's block-axis stand-in by the measure the crossed rows use, on real buildings. A building's axis is the direction of its ring's longest edge; equal lengths are settled by the lower vertex index after the ring is turned to start at its lowest, then leftmost vertex. bldg.r4.<r>: z = e^(4 i theta) per building; for a sample of 1 500 buildings drawn by the metric's test stream bldg.r4/<seed> (all when there are fewer), R4 is the length of the mean z over the buildings whose centroids lie within r metres of the sample's; a sample with fewer than 5 such buildings is left out; the value is the median over samples, for r = 60, 120 and 250. bldg.wallAlign: for buildings inside the outer enclosure, by distance of the centroid to the nearest built wall segment in the bands 0 to 40, 40 to 100 and 100 to 200 m, the angle between axis and that segment folded into 0 to 45 degrees; two vector rows, the median and the share at most 15 degrees. blockc.lotsPer: footprints per cluster block, the seed's median; clusters join footprints within 1.0 m. water.channelWidth: the median width of the river in metres, over one sample for the town. A river given as a line gives its widthM once for every 10 m of its length. A river given as a face is read from its outline: from a point every 10 m along each ring a ray goes into the water at a right angle, and its length to the first edge it meets is one reading, so an island parts the river into two arms. The few readings that run along the river from its two cut ends do not move a median. A sea or a lake is not read, and a town without a river answers notApplicable. The crossed target medians are 44.0 m at TOWN, 46.1 m at CITY and 29.8 m at METROPOLIS. A closure edge is never a wall. Centroids are area centroids. An unwalled town answers notApplicable for the wall rows; an empty band leaves its field out. The ids of the lot measures already exist in M0's registry as proxies that are reported and never gated; water.channelWidth is new. LOT_METRICS holds them all without the proxy mark, version 1.0.0, so when the lists are joined these rows win and the band rule judges them. The clustering here is a small grid search over footprint edges, so it does not wait for the metric registry item; a test holds the two equal once both exist. Neighbours are found in a grid of cell size r, visited in cell order, so the sums are bit-identical in every run.",
    "interfaces": [
     "testkit/src/metricslots/axis.ts: longestEdgeAxis(ring: readonly [number, number][]): number /* radians in [0, pi/2) */",
     "testkit/src/metricslots/r4.ts: buildingR4(m: MeasureInput, radiusM: 60 | 120 | 250, seed: string): { value: number; samples: number } | { notApplicable: string }",
     "testkit/src/metricslots/align.ts: buildingWallAlign(m: MeasureInput): { median: Record<string, number>; share15: Record<string, number>; counts: Record<string, number> } | { notApplicable: string } /* fields b0_40, b40_100, b100_200 */",
     "testkit/src/metricslots/lots.ts: clusterLots(m: MeasureInput, gapM?: number): { value: number; clusters: number } | { notApplicable: string }",
-    "testkit/src/metricslots/index.ts: LOT_METRICS: readonly (MetricDefV12 & { read(m: MeasureInput, seed: string): unknown })[] (bldg.r4.60, .120, .250, bldg.wallAlign.median, bldg.wallAlign.share15, blockc.lotsPer)"
+    "testkit/src/metricslots/index.ts: LOT_METRICS: readonly (MetricDefV12 & { read(m: MeasureInput, seed: string): unknown })[] (bldg.r4.60, .120, .250, bldg.wallAlign.median, bldg.wallAlign.share15, blockc.lotsPer, water.channelWidth)",
+    "testkit/src/metricslots/river.ts: channelWidth(m: MeasureInput, stepM?: number /* 10 */): { value: number; readings: number } | { notApplicable: string }"
    ],
    "extends": [
     "@plat/testkit:MetricDefV12",
@@ -1101,7 +1326,8 @@
     "@plat/testkit:longestEdgeAxis",
     "@plat/testkit:buildingR4",
     "@plat/testkit:buildingWallAlign",
-    "@plat/testkit:clusterLots"
+    "@plat/testkit:clusterLots",
+    "@plat/testkit:channelWidth"
    ],
    "tests": [
     {
@@ -1121,22 +1347,27 @@
     },
     {
      "id": "the crossed rows",
-     "what": "30 live rows carry these ids and fields; the band rule answers pass or fail for each, never reported as a proxy",
+     "what": "30 live rows carry the ids and fields of the lot measures, and the rows of water.channelWidth carry its id and unit; the band rule answers pass or fail for each, never reported as a proxy",
      "file": "plat/packages/testkit/test/metricslots/baselines.test.ts"
     },
     {
      "id": "limits",
      "what": "4 houses, no wall, a wall with a shore closure, equal longest edges, rings open and closed, features shuffled",
      "file": "plat/packages/testkit/test/metricslots/limits.test.ts"
+    },
+    {
+     "id": "a river by hand",
+     "what": "a straight river face 40 m wide and 600 m long reads 40 m within 0.01, bent through 60 degrees within 1 m, and with an island 60 m long still 40 m; a line with widthM 31 reads 31; a sea and a lake alone read notApplicable",
+     "file": "plat/packages/testkit/test/metricslots/river.test.ts"
     }
    ],
    "exitBars": [
     {
-     "bar": "hand values met to 1e-6 on the three drawn towns",
+     "bar": "hand values met to 1e-6 on the three drawn towns, and the 40 m river read within 0.01 m",
      "when": "here"
     },
     {
-     "bar": "0 of the 6 ids reported as a proxy",
+     "bar": "0 of the 7 ids reported as a proxy",
      "when": "here"
     },
     {
@@ -1156,7 +1387,11 @@
    ],
    "waitsFor": [],
    "choices": [],
-   "checker": "Swap the longest edge for the box axis: an L-shaped house in the test must fail. Look at one CITY picture beside its worst R4 district. Count that the closure edge gives no aligned house."
+   "checker": "Swap the longest edge for the box axis: an L-shaped house in the test must fail. Look at one CITY picture beside its worst R4 district. Count that the closure edge gives no aligned house.",
+   "owns": [
+    "plat/packages/testkit/src/metricslots/",
+    "plat/packages/testkit/test/metricslots/"
+   ]
   },
   {
    "id": "M1-rig-06",
@@ -1168,12 +1403,12 @@
     "ARCHITECTURE.md §13.5 l.20827 (one run per parity preset nightly) and l.20844 (edges)",
     "ARCHITECTURE.md §13.7 l.21066 (skipped units and the 10 % rule)"
    ],
-   "builds": "The parity run of volume 12 on top of the band rule. It takes its towns from a TownSource, its metric rows and its seed function as arguments, so it depends on no harness. parityPlan reads the live rows and lists the settings: MFCG rows at the matched size of each rung with water none, FTG rows per rung at none and coast+river, NG rows on one district's part; per setting the preset arms its rows need (the reference's own preset for parity rows, default for the others). Seeds are the family bref/<ref>/<rung>/<water>, 20 nightly, 100 at a milestone. matchedPopulation solves the population whose count of buildings equals the reference's median, round(3.4 x count / (1 - h)); while no row holds that count it uses the rung's target and the report says so. Per town the metrics run once; per row the per-seed values give ours, the band rule with ks 'pairs' gives the verdict. Verdicts are five words; notApplicable and missingBaseline are counted beside pass, fail and reported. A unit whose population is empty (a district under its minimum, a face of no area) is skipped and counted per metric; a skip share above 10 % is listed in skippedOver, in the form known-defects takes, and the landing seat adds it. A row with no unit left reads notApplicable, never pass. The report is canonical: rows sorted by reference, metric, rung in ladder order, preset; keys sorted; numbers with six significant digits by our own formatter, half to even on the decimal string; so two hosts give equal bytes, and an empty report is its header alone. parityDashboard writes one page with inline SVG and no outside request; verdicts are a word and an icon. parityCsv writes a flat table. appendHistory adds one line per row to history.jsonl and prunes it to 60 nights; a line that does not parse is skipped and counted. The command writes under goldens/parity/ at a milestone and to the bench output folder nightly. A test with a nightly size takes it from tierSize.",
+   "builds": "The parity run of volume 12 on top of the band rule. It takes its towns from a TownSource, its metric rows and its seed function as arguments, so it depends on no harness. parityPlan reads the live rows and lists the settings: MFCG rows at the matched size of each rung with water none, FTG rows per rung at none and coast+river, NG rows on one district's part; per setting the preset arms its rows need (the reference's own preset for parity rows, default for the others). PARITY_UNREAD_LATER names the rows that no measure of M1 reads, each with its reason, and the report lists them as \"unread, later\": plot.moran and plot.cvDistrict (they say nothing on an even field), pop.perBuilding, draw.capSquare, draw.hatchPerWing, draw.shadowQuadsPerWing, tree.* and wealth.* (what they measure is drawn or built after M1). Any other target row that no metric of the run reads is a fault: the report names it in unmeasured, and the command ends with exit code 1. Seeds are the family bref/<ref>/<rung>/<water>, 20 nightly, 100 at a milestone. matchedPopulation solves the population whose count of buildings equals the reference's median, round(3.4 x count / (1 - h)); while no row holds that count it uses the rung's target and the report says so. Per town the metrics run once; per row the per-seed values give ours, the band rule with ks 'pairs' gives the verdict. Verdicts are five words; notApplicable and missingBaseline are counted beside pass, fail and reported. A unit whose population is empty (a district under its minimum, a face of no area) is skipped and counted per metric; a skip share above 10 % is listed in skippedOver, in the form known-defects takes, and the landing seat adds it. A row with no unit left reads notApplicable, never pass. The report is canonical: rows sorted by reference, metric, rung in ladder order, preset; keys sorted; numbers with six significant digits by our own formatter, half to even on the decimal string; so two hosts give equal bytes, and an empty report is its header alone. parityDashboard writes one page with inline SVG and no outside request; verdicts are a word and an icon. parityCsv writes a flat table. appendHistory adds one line per row to history.jsonl and prunes it to 60 nights; a line that does not parse is skipped and counted. The command writes under goldens/parity/ at a milestone and to the bench output folder nightly. A test with a nightly size takes it from tierSize.",
    "interfaces": [
-    "testkit/src/parityreport/plan.ts: interface ParityPlanSetting { reference: string; rung: Rung; water: WaterSetting; preset: PresetArm; family: readonly string[]; population: MatchedPopulation; rows: readonly string[] }; parityPlan(rows: readonly Baseline[], tier: 'nightly' | 'milestone'): ParityPlan; interface ParityPlan { tier: 'nightly' | 'milestone'; settings: readonly ParityPlanSetting[]; unread: readonly ParityUnread[] }",
+    "testkit/src/parityreport/plan.ts: interface ParityPlanSetting { reference: string; rung: Rung; water: WaterSetting; preset: PresetArm; family: readonly string[]; population: MatchedPopulation; rows: readonly string[] }; parityPlan(rows: readonly Baseline[], tier: 'nightly' | 'milestone'): ParityPlan; interface ParityPlan { tier: 'nightly' | 'milestone'; settings: readonly ParityPlanSetting[]; unread: readonly ParityUnread[] }; PARITY_UNREAD_LATER: readonly { metric: string; reason: string }[]",
     "testkit/src/parityreport/plan.ts: interface MatchedPopulation { population: number; from: 'count' | 'rung target' }; matchedPopulation(rung: Rung, count: number | null, hinterlandShare: number): MatchedPopulation",
     "testkit/src/parityreport/run.ts: parityRunReport(i: { plan: ParityPlan; rows; source: TownSource; metrics: readonly ParityMetric[]; seeds(family: readonly string[], n: number): readonly Seed[]; n: number; date: string }): Promise<ParityReportV12>; interface ParityMetric { def: MetricDefV12; read(town, seed: string): { value?: number; sample?: readonly number[]; notApplicable?: string; units?: number; skipped?: number } }",
-    "testkit/src/parityreport/report.ts: interface ParityReportV12 extends ParityReport { schema: 'plat.parity/2'; tier: string; counts: Record<ParityVerdict, number>; skipped: readonly SkippedUnits[]; skippedOver: readonly SkippedUnits[] }; interface SkippedUnits { metric: string; setting: string; skipped: number; of: number }; parityBytes(r: ParityReportV12): string",
+    "testkit/src/parityreport/report.ts: interface ParityReportV12 extends ParityReport { schema: 'plat.parity/2'; tier: string; counts: Record<ParityVerdict, number>; skipped: readonly SkippedUnits[]; skippedOver: readonly SkippedUnits[]; unmeasured: readonly string[] }; interface SkippedUnits { metric: string; setting: string; skipped: number; of: number }; parityBytes(r: ParityReportV12): string",
     "testkit/src/parityreport/html.ts: parityDashboard(r: ParityReportV12, history: readonly HistoryLine[]): string; csv.ts: parityCsv(r): string",
     "testkit/src/parityreport/history.ts: interface HistoryLine { date: string; row: string; ours: number | null; verdict: ParityVerdict }; appendHistory(text: string, r: ParityReportV12): { text: string; dropped: number; bad: number }",
     "testkit/src/parityreport/cli.ts: runParityReport(args: readonly string[], io: { out; err; platRoot }): Promise<number>; PARITY_REPORT_USAGE; PARITY_REPORT_ROOT"
@@ -1216,7 +1451,8 @@
     "@plat/testkit:HistoryLine",
     "@plat/testkit:appendHistory",
     "@plat/testkit:runParityReport",
-    "@plat/testkit:PARITY_REPORT_USAGE"
+    "@plat/testkit:PARITY_REPORT_USAGE",
+    "@plat/testkit:PARITY_UNREAD_LATER"
    ],
    "tests": [
     {
@@ -1241,7 +1477,7 @@
     },
     {
      "id": "the plan",
-     "what": "on the 491 crossed rows: each live row of a known metric stands in exactly one setting; the unread rows are listed with a reason",
+     "what": "on the 491 crossed rows: each live row of a known metric stands in exactly one setting; the unread rows are listed with a reason; with the measure of one target metric taken out of the run, its rows stand in unmeasured by id and the command exits 1",
      "file": "plat/packages/testkit/test/parityreport/plan.test.ts"
     },
     {
@@ -1262,7 +1498,7 @@
      "when": "pr"
     },
     {
-     "bar": "byte-identical reports on Node x86 and arm64",
+     "bar": "byte-identical reports on Node x86 and arm64, the second host taken from M1-det-02's run",
      "id": "T-V12-7",
      "when": "nightly"
     },
@@ -1291,7 +1527,11 @@
    ],
    "waitsFor": [],
    "choices": [],
-   "checker": "Sort nothing: the shuffled-source test must die. Open the dashboard in a browser with the network off. Take one fail row and work its band by hand from baselines.json."
+   "checker": "Sort nothing: the shuffled-source test must die. Open the dashboard in a browser with the network off. Take one fail row and work its band by hand from baselines.json.",
+   "owns": [
+    "plat/packages/testkit/src/parityreport/",
+    "plat/packages/testkit/test/parityreport/"
+   ]
   },
   {
    "id": "M1-rig-07",
@@ -1411,7 +1651,13 @@
     "M1-C-0018",
     "M1-C-0017"
    ],
-   "checker": "Change one letter of a label: vectors must die. Make the collision step depend on the tier's count: the prefix test must die. Run each command once in the finished wave and note which still say not built."
+   "checker": "Change one letter of a label: vectors must die. Make the collision step depend on the tier's count: the prefix test must die. Run each command once in the finished wave and note which still say not built.",
+   "owns": [
+    "plat/packages/testkit/src/seeds/",
+    "plat/packages/testkit/test/seeds/",
+    "plat/packages/testkit/src/commands/",
+    "plat/packages/testkit/test/commands/"
+   ]
   },
   {
    "id": "M1-rig-08",
@@ -1533,7 +1779,13 @@
     "M1-C-0053",
     "M1-C-0034"
    ],
-   "checker": "Mark one non-calibratable cell calibratable in a copy: the check must name it. Edit a value in a copied table: the moved-value rule must fire. Compare thresholds.json with §13.7 row by row."
+   "checker": "Mark one non-calibratable cell calibratable in a copy: the check must name it. Edit a value in a copied table: the moved-value rule must fire. Compare thresholds.json with §13.7 row by row.",
+   "owns": [
+    "plat/packages/testkit/src/register/",
+    "plat/packages/testkit/test/register/",
+    "plat/calibration/register/thresholds.json",
+    "plat/calibration/register/m0-tables.json"
+   ]
   },
   {
    "id": "M1-rig-10",
@@ -1548,7 +1800,7 @@
     "ARCHITECTURE.md §13.2 l.19287 (T16-4), l.20294 (T111-3), l.20296 (T111-5)",
     "ARCHITECTURE.md §12.10 l.18759 (the budget register)"
    ],
-   "builds": "The parts of three bar engines that M1's bars use, and the bar table of the timing items. (1) Bench bars. registerBenchBar keeps one BenchBarDef per id; runBenchBar runs it over towns. detourBar makes T16-4's, the one bar of that id: the median of the per-town medians of way distance over raster distance, pass inside the band centre plus or minus 0.10 per rung; the pairs and the centre come from the caller. waitBar makes T119-2's: p95 of each wait at most 10 000 ms. (2) The rate rule. runStatBar serves the rule 'rate' with exact tolerance only: two-sided exact binomial at 0.01 against the chance the cell holds, at least 200 towns per kind and rung, drawn in steps of 50; fewer reads insufficient, which gates as a fail; a first fail reads suspect and is run once more on a fresh family. STAT_BARS holds T111d.water.river, .lake and .coast at the arid row, stopped after S1; an absent arid cell reads the feature table's chance. Any other rule refuses by M2b. (3) The off-form pin. OFF_FORMS holds item111.water with the six dry cells at their off values. runOffForm generates each suite town under the overlay and compares per-stage digests with the stored off-state set; an absent set after the switch-on fails; on a temperate row the default town must equal the off form at once. An empty overlay or a value outside its range is refused at registration. (4) timing-bars.json, the bar table: a row per timed or memory bar, time.worst and the two generation-time ratios of section 13.5 among them, with law or budget, unit, comparator, source and the change on a miss. timingBar(name) reads it; the fusion and S11 rows are read out of M0's timingBars, so a budget re-declared there reaches M1 unchanged. (5) The --trial entry checks one named spec on 50 seeds and gates nothing. (6) HARNESS_EDGE_ROWS and PARITY_FEATURE_FIXTURES list volume 12's edge rows and preset features that exist at M1. The metric view.limitStop is a pure reading of a limit, its reachable stops and the bounds. A test with a nightly size takes it from tierSize.",
+   "builds": "The parts of three bar engines that M1's bars use, and the bar table of the timing items. (1) Bench bars. registerBenchBar keeps one BenchBarDef per id; runBenchBar runs it over towns. detourBar makes T16-4's, the one bar of that id: the median of the per-town medians of way distance over raster distance, pass inside the band centre plus or minus 0.10 per rung; the pairs and the centre come from the caller. waitBar makes T119-2's: p95 of each wait at most 10 000 ms. (2) The rate rule. runStatBar serves the rule 'rate' with exact tolerance only: two-sided exact binomial at 0.01 against the chance the cell holds, at least 200 towns per kind and rung, drawn in steps of 50; fewer reads insufficient, which gates as a fail; a first fail reads suspect and is run once more on a fresh family. STAT_BARS holds T111d.water.river, .lake and .coast at the arid row, stopped after S1; an absent arid cell reads the feature table's chance. Any other rule refuses by M2b. (3) The off-form pin. OFF_FORMS holds item111.water with the six dry cells at their off values. runOffForm generates each suite town under the overlay and compares per-stage digests with the stored off-state set; an absent set after the switch-on fails; on a temperate row the default town must equal the off form at once. An empty overlay or a value outside its range is refused at registration. (4) timing-bars.json, the bar table: a row per timed or memory bar, time.worst, stats.core.CITY (4 ms, read by M1-ctl-01) and the two generation-time ratios of section 13.5 among them, with law or budget, unit, comparator, source and the change on a miss. timingBar(name) reads it; the fusion and S11 rows are read out of M0's timingBars, so a budget re-declared there reaches M1 unchanged. (5) The --trial entry checks one named spec on 50 seeds and gates nothing. (6) HARNESS_EDGE_ROWS and PARITY_FEATURE_FIXTURES list volume 12's edge rows and preset features that exist at M1. The metric view.limitStop is a pure reading of a limit, its reachable stops and the bounds. A test with a nightly size takes it from tierSize.",
    "interfaces": [
     "testkit/src/bars/bench.ts: registerBenchBar(def: BenchBarDef): void; benchBar(id: string): BenchBarDef; BAR_IDS(): readonly string[]; runBenchBar(id, towns): BenchBarResult; interface BenchBarResult { id: string; statistic: number | readonly number[]; verdict: 'pass' | 'fail' | 'notApplicable'; towns: number }",
     "testkit/src/bars/m1.ts: detourBar(pairsOf: (doc: Document) => readonly { rasterCm: number; wayCm: number }[], centre: (rung: Rung) => number): BenchBarDef; waitBar(waitsOf: (doc: Document) => readonly { kind: string; ms: number }[]): BenchBarDef",
@@ -1692,7 +1944,7 @@
     {
      "bar": "the detour factor inside 1.3 plus or minus 0.10 per rung",
      "id": "T16-4",
-     "when": "after M1-fit-03"
+     "when": "after M1-refit-01"
     },
     {
      "bar": "0 reachable stops beyond the limit at every rung",
@@ -1714,7 +1966,16 @@
     "M1-C-0034",
     "M1-C-0007"
    ],
-   "checker": "Make the binomial one-sided: the table test must die. Read timing-bars.json beside §12.10 and §12.8 row by row, the numbers must match. Check that a refused rule names M2b."
+   "checker": "Make the binomial one-sided: the table test must die. Read timing-bars.json beside §12.10 and §12.8 row by row, the numbers must match. Check that a refused rule names M2b.",
+   "owns": [
+    "plat/packages/testkit/src/bars/",
+    "plat/packages/testkit/test/bars/",
+    "plat/packages/testkit/src/noop/",
+    "plat/packages/testkit/test/noop/",
+    "plat/packages/testkit/src/statbar/",
+    "plat/packages/testkit/test/statbar/",
+    "plat/goldens/noop/"
+   ]
   },
   {
    "id": "M1-rig-09",
@@ -1845,7 +2106,11 @@
    "choices": [
     "M1-C-0006"
    ],
-   "checker": "Change ceil to floor: 19 of 29 must be caught. Read a stored record: it must hold no word of a note. Unpack one rendered PNG and list its chunks."
+   "checker": "Change ceil to floor: 19 of 29 must be caught. Read a stored record: it must hold no word of a note. Unpack one rendered PNG and list its chunks.",
+   "owns": [
+    "plat/packages/testkit/src/panel/",
+    "plat/packages/testkit/test/panel/"
+   ]
   },
   {
    "id": "M1-zoom-01",
@@ -1856,15 +2121,15 @@
     "ARCHITECTURE.md §8.8 l.15421 (the 27 stops, band entries, the limit)",
     "ARCHITECTURE.md §8.2 l.13998 (the measurement render)"
    ],
-   "builds": "The harness that draws towns for every render bar and for visual regression. It judges little itself: it makes pictures, keeps them and compares them. renderShot draws one BzoomShot: a town, band, stop or scale, sheet, variant and frame. It builds the display list, writes the SVG and rasters it in the installed Chromium through the picture harness's rasterSvg. Variants: full; noFills (outlines only); noOutlines (fills only); pick (each role painted a flat code colour, no smoothing, so the role of a pixel's top mark can be read back). bzoomShots lists the golden suite's shots: ink, city and district band, default view, per seed. measurementRender frames a golden TOWN or CITY by the default framing at 300 dots per inch on A3 (4 961 x 3 508 px), furniture and labels on when the caller gives label rows. sweepStops walks from the town's own limit stop to stop 26 (1:500) and names the band of each. storePng keeps a picture at pngStorePath of its H128 or, before the golden, in the bench output folder; compareShots decodes both and gives ssim and the share of differing pixels, by one adapter each over ssim.js and pixelmatch. THRESHOLDS holds per preset SSIM at least 0.995 and differing pixels at most 0.1 %; the numbers are ours, the design gives none. A first picture with no stored partner reads new, never same. legibleWithout judges the two variants: without outlines the road, ground, building and water pairs keep their contrast floors; without fills every building of the district band keeps an outline at least 1 px wide. A browser that is not installed ends the run with exit code 3 and the word blocked. Shots run in list order; each result carries town, stop, scale, sheet version and picture hash. Every later render bar reads BzoomView and never drives a browser.",
+   "builds": "The harness that draws towns for every render bar and for visual regression. It judges little itself: it makes pictures, keeps them and compares them. renderShot draws one BzoomShot: a town, band, stop or scale, sheet, variant and frame. It builds the display list, writes the SVG and rasters it through the picture harness's rasterSvg, in the browser that openChromium of M1-pic-00 gives. Variants: full; noFills (outlines only); noOutlines (fills only); pick (each role painted a flat code colour, no smoothing, so the role of a pixel's top mark can be read back). bzoomShots lists the golden suite's shots: ink, city and district band, default view, per seed. measurementRender frames a golden TOWN or CITY by the default framing at 300 dots per inch on A3 (4 961 x 3 508 px), furniture and labels on when the caller gives label rows. sweepStops walks from the town's own limit stop to stop 26 (1:500) and names the band of each. storePng keeps a picture at pngStorePath of its H128 or, before the golden, in the bench output folder; compareShots decodes both and gives ssim and the share of differing pixels, by one adapter each over ssim.js and pixelmatch. THRESHOLDS holds per preset SSIM at least 0.995 and differing pixels at most 0.1 %; the numbers are ours, the design gives none. This is the one comparison for the golden pictures. Each shot names the browser's version, and pixels are compared only within one version: a picture stored by another version reads new. A first picture with no stored partner reads new, never same. legibleWithout judges the two variants: without outlines the road, ground, building and water pairs keep their contrast floors; without fills every building of the district band keeps an outline at least 1 px wide. A browser that is not installed ends the run with exit code 3 and the word blocked. Shots run in list order; each result carries town, stop, scale, sheet version and picture hash. Every later render bar reads BzoomView and never drives a browser.",
    "interfaces": [
-    "bench/src/bzoom/types.ts: type BzoomVariant = 'full' | 'noFills' | 'noOutlines' | 'pick'; interface BzoomRequest { rung: Rung; water: WaterSetting; index: number; band: LodBand; stop?: number; pxPerM?: number; sheet: string; variant: BzoomVariant; frame?: Box; cssPx?: [number, number] }; interface BzoomShot { request: BzoomRequest; png: Uint8Array; hash: string; sheetVersion: string }",
+    "bench/src/bzoom/types.ts: type BzoomVariant = 'full' | 'noFills' | 'noOutlines' | 'pick'; interface BzoomRequest { rung: Rung; water: WaterSetting; index: number; band: LodBand; stop?: number; pxPerM?: number; sheet: string; variant: BzoomVariant; frame?: Box; cssPx?: [number, number] }; interface BzoomShot { request: BzoomRequest; png: Uint8Array; hash: string; sheetVersion: string; browser: string }",
     "bench/src/bzoom/types.ts: interface BzoomSource { view(rung: Rung, water: WaterSetting, index: number): Promise<TownView>; labels?(view: TownView, stop: number): unknown }; interface BzoomView { image: RgbaPixels; pick: { role: Uint8Array; roles: readonly string[] }; pxPerM: number; originCm: [number, number]; list: DisplayList }",
     "bench/src/bzoom/shots.ts: bzoomShots(o: { rungs; waters; indices }): readonly BzoomRequest[]; sweepStops(limitStop: number): readonly { stop: number; band: LodBand; mPerPx: number }[]",
     "bench/src/bzoom/render.ts: renderShot(r: BzoomRequest, source: BzoomSource): Promise<BzoomShot>; viewShot(r, source): Promise<BzoomView>; measurementRender(rung: 'TOWN' | 'CITY', index: number, source): Promise<BzoomView>",
     "bench/src/bzoom/png.ts: decodePng(bytes: Uint8Array): RgbaPixels; interface RgbaPixels { width: number; height: number; data: Uint8Array }; storePng(bytes: Uint8Array, root: string): PngRef; interface PngRef { hash: string; path: string }",
     "bench/src/bzoom/ssim.ts: ssimOf(a: RgbaPixels, b: RgbaPixels): number; bench/src/bzoom/pixels.ts: pixelDiffOf(a, b): { differing: number; share: number }",
-    "bench/src/bzoom/compare.ts: compareShots(shot: BzoomShot, stored: Uint8Array | null): ShotComparison; interface ShotComparison { status: 'same' | 'moved' | 'new'; ssim: number | null; share: number | null }; BZOOM_THRESHOLDS; legibleWithout(v: BzoomView, variant: 'noFills' | 'noOutlines'): readonly string[]; bench/src/bzoom/index.ts: run(args, ctx); runBzoom(o): Promise<BzoomReport>"
+    "bench/src/bzoom/compare.ts: compareShots(shot: BzoomShot, stored: { png: Uint8Array; browser: string } | null): ShotComparison; interface ShotComparison { status: 'same' | 'moved' | 'new'; ssim: number | null; share: number | null }; BZOOM_THRESHOLDS; legibleWithout(v: BzoomView, variant: 'noFills' | 'noOutlines'): readonly string[]; bench/src/bzoom/index.ts: run(args, ctx); runBzoom(o): Promise<BzoomReport>"
    ],
    "extends": [
     "@plat/bench:runPicture",
@@ -1886,7 +2151,9 @@
     "@plat/testkit:seedsOf",
     "@plat/render:limitStop",
     "@plat/render:ZOOM_STOPS",
-    "@plat/testkit:pngStorePath"
+    "@plat/testkit:pngStorePath",
+    "@plat/bench:rasterSvg",
+    "@plat/testkit:openChromium"
    ],
    "creates": [
     "@plat/bench:BzoomVariant",
@@ -1919,7 +2186,7 @@
     },
     {
      "id": "the two adapters",
-     "what": "equal images: ssim 1, share 0; one square of 10 x 10 moved: share 200 / area within 1e-9",
+     "what": "equal images: ssim 1, share 0; one square of 10 x 10 moved: share 200 / area within 1e-9; a stored picture of another browser version reads new",
      "file": "plat/bench/test/bzoom/compare.test.ts"
     },
     {
@@ -1975,7 +2242,8 @@
     "M1-pic-01",
     "M1-con-12",
     "M1-rig-07",
-    "M1-ren-11"
+    "M1-ren-11",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "choices": [
@@ -1983,7 +2251,11 @@
     "M1-C-0003",
     "M1-C-0076"
    ],
-   "checker": "Move one wall by 1 m in a copied view: the comparison must read moved. Open the noFills and noOutlines pictures and say what can still be read. Check that ssim.js and pixelmatch are imported by one file each."
+   "checker": "Move one wall by 1 m in a copied view: the comparison must read moved. Open the noFills and noOutlines pictures and say what can still be read. Check that ssim.js and pixelmatch are imported by one file each.",
+   "owns": [
+    "plat/bench/src/bzoom/",
+    "plat/bench/test/bzoom/"
+   ]
   },
   {
    "id": "M1-time-02",
@@ -1994,7 +2266,7 @@
     "ARCHITECTURE.md §12.10 l.18768 to l.18770 (R12-1, R12-2, R12-3)",
     "ARCHITECTURE.md §12.4 l.18341 (the S11 row) with §3.7 l.5419 (its geometry share)"
    ],
-   "builds": "The timing harness of the model. It measures; it never gates on a contended stamp. Sizes: the bottom, target and top of each rung, 1 500, 5 000 and 9 900 people at TOWN, 10 000, 20 000 and 29 900 at CITY. (1) The laws: five seeds a size, each generation timed from the call of generateTown to its return, with calibration before and after through M0's timeBatch; the ratio T / L(B) uses the building count the town really has; the row is the p95 of the ratios. (2) The pool rule: the same towns, paired by seed and water, 50 seeds x 4 waters a size, at pool sizes 3 and 0. poolCompare gives per size the two p95 values and the law's verdict, compares the model digests of 200 golden-family seeds at sizes 0 to 3, and returns the design's outcome: pool, single worker, or a switch at the midpoint in buildings between two sizes whose winners differ. (3) The max clause: the screen's flagged rows come from the city harness; the 20 highest per rung are timed three times at their recorded pool size; confirmed when the median ratio is above 1.25. (4) S11's geometry: on real plots, the share of S11 spent in the frontage-band intersection or box fit, the setback, the yard splits and the footprint insert, as a median per plot, against 3 us, and S11 whole against 5 us. The timers sit around kernel calls through an observer, outside the measured product build. (5) time.worst: METROPOLIS with coast and river, walls and castle, 20 seeds, wall time per delivered town with every ladder in it, against 1.0 s; and the two ratios of section 13.5, model time over the crossed MFCG row at TOWN and CITY (at most 2.5) and FTG's crossed time over our first map (at least 10; the first map is M1-time-03's). All three are printed as reported at M1 (M1-C-0079). Every budget and law is read by name from the bar table; the record names the row it read. The production bundle recipe of M0's timing phase is used. Each figure can also run in Chromium's worker; where the two differ by more than 15 %, the Chrome figure is the one judged and both are printed. The command writes timing-model.json; a contended or unscored run prints its figures and says verdict pending, exit code 3. Pool sizes above 0 run through pooledGenerate of M1-host-10.",
+   "builds": "The timing harness of the model. It measures; it never gates on a contended stamp. Sizes: the bottom, target and top of each rung, 1 500, 5 000 and 9 900 people at TOWN, 10 000, 20 000 and 29 900 at CITY. (1) The laws: five seeds a size, each generation timed from the call of generateTown to its return, with calibration before and after through M0's timeBatch; the ratio T / L(B) uses the building count the town really has; the row is the p95 of the ratios. (2) The pool rule: the same towns, paired by seed and water, 50 seeds x 4 waters a size, at pool sizes 3 and 0. poolCompare gives per size the two p95 values and the law's verdict, compares the model digests of 200 golden-family seeds at sizes 0 to 3, and returns the design's outcome: pool, single worker, or a switch at the midpoint in buildings between two sizes whose winners differ. (3) The max clause: the screen's flagged rows come from the city harness; the 20 highest per rung are timed three times at their recorded pool size; confirmed when the median ratio is above 1.25. (4) S11's geometry: on real plots, the share of S11 spent in the frontage-band intersection or box fit, the setback, the yard splits and the footprint insert, as a median per plot, against 3 us, and S11 whole against 5 us. The timers sit around kernel calls through an observer, outside the measured product build. (5) time.worst: METROPOLIS with coast and river, walls and castle, 20 seeds, wall time per delivered town with every ladder in it, against 1.0 s; and the two ratios of section 13.5, model time over the crossed MFCG row at TOWN and CITY (at most 2.5) and FTG's crossed time over our first map (at least 10; the first map is read with firstMapRun of M1-time-03). All three are printed as reported at M1 (M1-C-0079). Every budget and law is read by name from the bar table; the record names the row it read. The production bundle recipe of M0's timing phase is used. Each figure can also run in Chromium's worker; where the two differ by more than 15 %, the Chrome figure is the one judged and both are printed. The command writes timing-model.json; a contended or unscored run prints its figures and says verdict pending, exit code 3. Pool sizes above 0 run through pooledGenerate of M1-host-10. Machine time: the pool rule alone is 2 400 towns. The long runs are made in one sitting of the reference machine with M1-time-07 and M1-city-06; the first figure for that sitting is that of M0's own timing phase, 4.5 to 7 idle hours, at most 8 to 12.",
    "interfaces": [
     "bench/src/timing-model/laws.ts: interface ModelTimingRow { rung: Rung; people: number; n: number; p50Ms: number; p95Ms: number; p95OverLaw: number; bar: string; verdict: 'pass' | 'miss' | 'pending' }; modelLaws(o: { rungs; seeds: number; pool: 0 | 3 }): Promise<readonly ModelTimingRow[]>",
     "bench/src/timing-model/pool.ts: interface PoolComparison { rung: Rung; sizes: readonly { people: number; poolP95: number; singleP95: number; winner: 'pool' | 'single' }[]; digestsEqual: boolean; outcome: 'pool' | 'single' | { switchAtBuildings: number } | 'law re-declared' }; poolCompare(rows, digests): PoolComparison",
@@ -2015,7 +2287,8 @@
     "@plat/testkit:timingBar",
     "@plat/testkit:lawMsOf",
     "@plat/api:pooledGenerate",
-    "@plat/testkit:readBaselines"
+    "@plat/testkit:readBaselines",
+    "@plat/bench:firstMapRun"
    ],
    "creates": [
     "@plat/bench:ModelTimingRow",
@@ -2098,14 +2371,21 @@
     "M1-city-01",
     "M1-host-05",
     "M1-rig-10",
-    "M1-host-10"
+    "M1-host-10",
+    "M1-time-03"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0007",
-    "M1-C-0079"
+    "M1-C-0079",
+    "M1-C-0005"
    ],
-   "checker": "Search the folder for 60, 50, 71 and 69: no law may stand in code. Plant a contended stamp and read pending. Check that the timed call is generateTown and that nothing is logged inside it."
+   "checker": "Search the folder for 60, 50, 71 and 69: no law may stand in code. Plant a contended stamp and read pending. Check that the timed call is generateTown and that nothing is logged inside it.",
+   "owns": [
+    "plat/bench/src/timing-model/",
+    "plat/bench/test/timing-model/",
+    "plat/docs/build/summaries/M1-time-02.json"
+   ]
   },
   {
    "id": "M1-time-03",
@@ -2117,7 +2397,7 @@
     "ARCHITECTURE.md §12.10 l.18773 (R12-6), l.18774 (R12-7), l.18783 (R12-16), l.18786 to l.18788 (R12-19 to R12-21)",
     "ARCHITECTURE.md §8.3 l.14789 (stamp-tile seams)"
    ],
-   "builds": "The timing harness of everything between the model and the screen. One page, served from a local file by the harness, holds the api host, the tile worker and the compositor at the reference viewport, 1 440 x 900 CSS px at ratio 2; Playwright drives it in Chromium with the GPU on. Seven runs, each a function that returns rows with raw samples: (1) first map: click to the compositor's settled event of the whole city band, at the bottom, default and top of TOWN and CITY, five seeds; model part and first frame reported apart and both terms fitted. (2) settle and re-raster: a scripted pan and zoom; time from the end of the gesture to settled; the district band's raster per 1 000 buildings. (3) labels: the placement job per stop at up to 2 000 candidates, and one tile's composition at up to 150 glyph runs, read from the worker's own log. (4) queries: 200 snap and coverage queries during a settle; round trip and worker time. (5) export beside the view: the scripted pan and zoom during an A2 300 dpi PNG of a CITY; each settle, and the PNG's bytes against those of an idle export. (6) export alone: SVG and PNG on TOWN and CITY seeds: bytes per building, elements, seconds. (7) stamp tiles: worker start to asset ready, per worker, and the seam check. Byte and count rows are verdicts at once, since they need no reference score; time rows need an authoritative stamp and read pending without it. Each row names its bar table row; no figure stands in code. A lost browser gives blocked, exit code 3. The low-end device is a flag that names the machine in the record; without one the clause reads not run: no device. The sliced placement census compares digests of the three stepping modes. Runs are in list order, one page at a time.",
+   "builds": "The timing harness of everything between the model and the screen. One page, served from a local file by the harness, holds the api host, the tile worker and the compositor at the reference viewport, 1 440 x 900 CSS px at ratio 2; the browser is opened through openChromium of M1-pic-00 with the GPU on, and Playwright drives it. Seven runs, each a function that returns rows with raw samples: (1) first map: click to the compositor's settled event of the whole city band, at the bottom, default and top of TOWN and CITY, five seeds; model part and first frame reported apart and both terms fitted. (2) settle and re-raster: a scripted pan and zoom; time from the end of the gesture to settled; the district band's raster per 1 000 buildings. (3) labels: the placement job per stop at up to 2 000 candidates, and one tile's composition at up to 150 glyph runs, read from the worker's own log. (4) queries: 200 snap and coverage queries during a settle; round trip and worker time. (5) export beside the view: the scripted pan and zoom during an A2 300 dpi PNG of a CITY; each settle, and the PNG's bytes against those of an idle export. (6) export alone: SVG and PNG on TOWN and CITY seeds: bytes per building, elements, seconds. (7) stamp tiles: worker start to asset ready, per worker, and the seam check. Byte and count rows are verdicts at once, since they need no reference score; time rows need an authoritative stamp and read pending without it. Each row names its bar table row; no figure stands in code. A lost browser gives blocked, exit code 3. The low-end device is a flag that names the machine in the record; without one the clause reads not run: no device. The sliced placement census compares digests of the three stepping modes. Runs are in list order, one page at a time.",
    "interfaces": [
     "bench/src/timing-render/page.ts: the page's entry; openPage(o: { cssPx?: [number, number]; dpr?: number }): Promise<TimingPage>; interface TimingPage { firstMap(r: TownRequest): Promise<{ modelMs: number; frameMs: number; buildings: number }>; gesture(script: readonly GestureStep[]): Promise<SettleRun>; close(): Promise<void> }",
     "bench/src/timing-render/runs.ts: interface SettleRun { settles: readonly { ms: number; tiles: number; buildings: number }[] }; interface QueryRoundTrip { n: number; p95Ms: number; workerP95Ms: number }; interface ExportRun { format: 'svg' | 'png'; bytes: number; elements?: number; buildings: number; ms: number; hash: string }",
@@ -2140,7 +2420,8 @@
     "@plat/testkit:timingBar",
     "@plat/bench:createTownSource",
     "@plat/api:createPlatApi",
-    "@plat/api:spawnHost"
+    "@plat/api:spawnHost",
+    "@plat/testkit:openChromium"
    ],
    "creates": [
     "@plat/bench:RenderTimingRow",
@@ -2255,14 +2536,20 @@
     "M1-rig-10",
     "M1-city-01",
     "M1-host-02",
-    "M1-host-03"
+    "M1-host-03",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0005",
     "M1-C-0007"
    ],
-   "checker": "Slow the worker by 20 ms per step in a copy: settle and query rows must move, the PNG bytes must not. Read one row's samples and work its p95 by hand. See that a missing browser is reported blocked."
+   "checker": "Slow the worker by 20 ms per step in a copy: settle and query rows must move, the PNG bytes must not. Read one row's samples and work its p95 by hand. See that a missing browser is reported blocked.",
+   "owns": [
+    "plat/bench/src/timing-render/",
+    "plat/bench/test/timing-render/",
+    "plat/docs/build/summaries/M1-time-03.json"
+   ]
   },
   {
    "id": "M1-time-04",
@@ -2274,9 +2561,9 @@
     "ARCHITECTURE.md §12.10 l.18798 (R12-31)",
     "V12 §7.1 l.3202 (T-V12-50)"
    ],
-   "builds": "Two readings of waiting time. comfortReport takes the model and first-map rows of the timing harnesses as files and prints, per rung and size (bottom, default, top), target met or target miss with both numbers; it gates nothing and its exit code never depends on a miss. waitTimer times every one-time wait M1 lands from the call to the complete result: a generate, from the request to a town whose first map can be drawn; an export, from the request to the written bytes: SVG at the city and at the district band, PNG at A2 300 dpi, and .plat, each at the top of TOWN and of CITY. WAIT_KINDS is the table of the kinds the design names, eight in all, each with the milestone that lands it; the kinds not landed answer notApplicable with that milestone, so a later milestone adds a function and no row. Five seeds per kind at the top of TOWN and of CITY, taken from the bcity family; the p95 over five is their largest. The verdict comes from the bench bar T119-2, built with waitBar: every p95 at most 10 000 ms; a miss names wait and rung. The whole run stays under 30 minutes of wall time: it stops when that is used up and names the kinds it did not reach, which is a fail, not a pass. Timing uses M0's batches: 30 s idle, calibration on both sides, authority stamp; a contended run reads pending. The generate is timed through the handle facade on the worker host with the last resort off. Progress: each wait over 1 000 ms also records the time to the first progress message, reported only. The register row perf.qualitySpend ships empty and is not read here. Order: kind in table order, rung, seed. No draw of the product is touched. R12-32, the time to the first progress message, is that report; it gates at M3b (M1-C-0084).",
+   "builds": "Two readings of waiting time. comfortReport takes the model and first-map rows of the timing harnesses as files and prints, per rung and size (bottom, default, top), target met or target miss with both numbers; it gates nothing and its exit code never depends on a miss. waitTimer times every one-time wait M1 lands from the call to the complete result: a generate, from the click to the settled picture, read from run (1) of M1-time-03 at the top of TOWN and of CITY, with the worker's own figure as a part of it; an export, from the request to the written bytes: SVG at the city and at the district band, PNG at A2 300 dpi, and .plat, each at the top of TOWN and of CITY. WAIT_KINDS is the table of the kinds the design names, eight in all, each with the milestone that lands it; the kinds not landed answer notApplicable with that milestone, so a later milestone adds a function and no row. Five seeds per kind at the top of TOWN and of CITY, taken from the bcity family; the p95 over five is their largest. The verdict comes from the bench bar T119-2, built with waitBar: every p95 at most 10 000 ms; a miss names wait and rung. The whole run stays under 30 minutes of wall time: it stops when that is used up and names the kinds it did not reach, which is a fail, not a pass. Timing uses M0's batches: 30 s idle, calibration on both sides, authority stamp; a contended run reads pending. The worker's own figure is timed through the handle facade on the worker host with the last resort off. Progress: each wait over 1 000 ms also records the time to the first progress message, reported only. The register row perf.qualitySpend ships empty and is not read here. Order: kind in table order, rung, seed. No draw of the product is touched. R12-32, the time to the first progress message, is that report; it gates at M3b (M1-C-0084).",
    "interfaces": [
-    "bench/src/comfort/kinds.ts: type WaitKind = 'generate' | 'regenerate' | 'openFromSF' | 'dossierChange' | 'advanceTime' | 'historyReplay' | 'export' | 'migrate'; WAIT_KINDS: readonly { kind: WaitKind; lands: string; run?: (o: WaitInput) => Promise<{ ms: number; firstProgressMs?: number }> }[]; interface WaitInput { rung: Rung; seed: Seed; format?: 'svg' | 'png' | 'plat' }",
+    "bench/src/comfort/kinds.ts: type WaitKind = 'generate' | 'regenerate' | 'openFromSF' | 'dossierChange' | 'advanceTime' | 'historyReplay' | 'export' | 'migrate'; WAIT_KINDS: readonly { kind: WaitKind; lands: string; run?: (o: WaitInput) => Promise<{ ms: number; workerMs?: number; firstProgressMs?: number }> }[]; interface WaitInput { rung: Rung; seed: Seed; format?: 'svg' | 'png' | 'plat' }",
     "bench/src/comfort/timer.ts: interface WaitResult { kind: WaitKind; rung: Rung; n: number; p95Ms: number | null; status: 'pass' | 'fail' | 'pending' | 'notApplicable' | 'not reached'; firstProgressMs?: number }; waitTimer(o: { kinds?; rungs?; seeds?: number; wallMs?: number; now?(): number }): Promise<readonly WaitResult[]>",
     "bench/src/comfort/report.ts: interface ComfortRow { rung: Rung; at: 'bottom' | 'default' | 'top'; metric: 'time.model' | 'time.firstMap'; ms: number; lawMs: number; verdict: 'target met' | 'target miss' | 'pending' }; comfortReport(rows: readonly { bar: string; rung: Rung; at?: string; value: number }[]): readonly ComfortRow[]",
     "bench/src/comfort/index.ts: comfortHarness(args: string[], ctx: { out: string }): Promise<number>, exported as run"
@@ -2290,7 +2577,9 @@
     "@plat/api:createPlatApi",
     "@plat/model:Rung",
     "@plat/model:Seed",
-    "@plat/api:spawnHost"
+    "@plat/api:spawnHost",
+    "@plat/bench:firstMapRun",
+    "@plat/bench:RenderTimingRow"
    ],
    "creates": [
     "@plat/bench:WaitKind",
@@ -2320,7 +2609,7 @@
     },
     {
      "id": "a real wait",
-     "what": "one generate and one SVG export of a small TOWN through the facade: both give a time and a complete result",
+     "what": "one generate of a small TOWN, read from firstMapRun, and one SVG export through the facade: both give a time and a complete result; the worker's own figure is below the whole wait",
      "file": "plat/bench/test/comfort/real.test.ts"
     }
    ],
@@ -2354,14 +2643,20 @@
    "dependsOn": [
     "M1-host-03",
     "M1-rig-10",
-    "M1-host-02"
+    "M1-host-02",
+    "M1-time-03"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0038",
     "M1-C-0084"
    ],
-   "checker": "Check that the clock starts at the request and stops at the complete result, not at the first tile. Plant 11 s in the export: only the export row fails. Read the list of eight kinds beside §12.1."
+   "checker": "Check that the clock of a generate starts at the click and stops at the settled picture, not at the first tile, and that the clock of an export stops at the last written byte. Plant 11 s in the export: only the export row fails. Read the list of eight kinds beside §12.1.",
+   "owns": [
+    "plat/bench/src/comfort/",
+    "plat/bench/test/comfort/",
+    "plat/docs/build/summaries/M1-time-04.json"
+   ]
   },
   {
    "id": "M1-det-01",
@@ -2373,7 +2668,7 @@
     "ARCHITECTURE.md §13.8 l.21086 (when they run)",
     "ARCHITECTURE.md §13.2 l.19050 (METROPOLIS is in them)"
    ],
-   "builds": "Runs section 6.5's tests on whole towns at TOWN, CITY and METROPOLIS, on M0's harness parts. (1) derivedCompleteDigest: H128 over the per-stage digests of S10, S10b and S11 of every district in lineage order and of the town stages after the merge; the hinterland part joins when its stage lands and reads absent now. townOrders derives one seed with its districts handed to the pool in the given order and in two shuffled ones, at pool sizes 0 to 3, and requires one digest: 50 METROPOLIS seeds nightly, 2 seeds a rung in the PR tier. (2) Time dilation: a town made under a clock scaled by 10 and by 0.1 gives the same per-stage digests; both the global clocks and the clock handed to the host are scaled. (3) Headless equals the app: the same recipe through generateTown and through the handle facade on a worker gives one model digest. (4) Session history: for 20 seeds the digest in a fresh process equals the digest after 50 other towns, view switches and zoom stops in one process. (5) Distinct keys: over one B-CITY town per rung every stream key and every lineage key is distinct; keyCensusOf counts them and names the first pair that is not. (6) The closed set of inputs: the model reads the recipe, the tables pinned in it and the creation prefix, nothing else; modelInputs lists what a run read (environment, locale, clock, file) through guards that record a touch, and any touch fails. Each check names its first difference by seed, order, stage and district. M0's spike runner keeps its command; --towns selects this set and --rung, --seeds and --checks narrow it. A town that refuses is reported by code and is a fail of the run, never left out in silence. Shuffles come from the harness's own generator keyed by the seed. Pool sizes above 0 run through pooledGenerate of M1-host-10. The nightly counts of these tests come from tierSize.",
+   "builds": "Runs section 6.5's tests on whole towns at TOWN, CITY and METROPOLIS, on M0's harness parts. (1) derivedCompleteDigest: H128 over the per-stage digests of S10, S10b and S11 of every district in lineage order and of the town stages after the merge; the hinterland part joins when its stage lands and reads absent now. townOrders derives one seed with its districts handed to the pool in the given order and in two shuffled ones, at pool sizes 0 to 3, and requires one digest: 50 METROPOLIS seeds nightly, 2 seeds a rung in the PR tier. (2) Time dilation: a town made under a clock scaled by 10 and by 0.1 gives the same per-stage digests; both the global clocks and the clock handed to the host are scaled. (3) Headless equals the app: the same recipe through generateTown and through the handle facade on a worker gives one model digest. (4) Session history: for 20 seeds the digest in a fresh process equals the digest after 50 other towns, view switches and zoom stops in one process. (5) Distinct keys: over one B-CITY town per rung every stream key and every lineage key is distinct; keyCensusOf counts them and names the first pair that is not. (6) The closed set of inputs: the model reads the recipe, the tables pinned in it and the creation prefix, nothing else; modelInputs lists what a run read (environment, locale, clock, file) through guards that record a touch, and any touch fails. Each check names its first difference by seed, order, stage and district. M0's spike runner keeps its command; --towns selects this set and --rung, --seeds and --checks narrow it. A town that refuses is reported by code and is a fail of the run, never left out in silence. Shuffles come from the harness's own generator keyed by the seed. Pool sizes above 0 run through pooledGenerate of M1-host-10. The nightly counts of these tests come from tierSize. It lands on its harness, its planted breaks and a few towns; its bars on whole towns are read once, after the last refit, by the seat of M1-wl-01.",
    "interfaces": [
     "testkit/src/determinism/town.ts: interface DerivedParts { districts: readonly { lineage: string; stages: readonly { stage: string; digest: Hash128 }[] }[]; town: readonly { stage: string; digest: Hash128 }[]; absent: readonly string[] }; derivedCompleteDigest(p: DerivedParts): Hash128",
     "testkit/src/determinism/orders.ts: townOrders(seed: Seed, rung: Rung, o: { pools: readonly (0 | 1 | 2 | 3)[]; shuffles: number }): Promise<TownOrderReport>; interface TownOrderReport { seed: string; runs: number; digests: number; first?: { pool: number; order: number; stage: string; district?: string } }",
@@ -2458,19 +2753,19 @@
    "exitBars": [
     {
      "bar": "50 METROPOLIS seeds in 3 orders at pool sizes 0 to 3: identical derived-complete digests",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "20 seeds, each after 50 other towns: identical model digests",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "the golden suite's 144 towns under x 10 and x 0.1: identical per-stage digests",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "0 equal stream keys and 0 equal lineage keys in a town, one per rung",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "0 inputs read outside the recipe, tables and prefix",
@@ -2495,7 +2790,14 @@
    "choices": [
     "M1-C-0033"
    ],
-   "checker": "Plant a Set iterated in insertion order in one district stage of a copy: the order test must die. Read the count of stream keys of a CITY: it must be above 0 for every stage that draws. Confirm that M0's spike command still ends with 0."
+   "checker": "Plant a Set iterated in insertion order in one district stage of a copy: the order test must die. Read the count of stream keys of a CITY: it must be above 0 for every stage that draws. Confirm that M0's spike command still ends with 0.",
+   "owns": [
+    "plat/packages/testkit/src/determinism/",
+    "plat/packages/testkit/test/determinism/",
+    "plat/bench/src/determinism/",
+    "plat/bench/test/determinism/",
+    "plat/docs/build/summaries/M1-det-01.json"
+   ]
   },
   {
    "id": "M1-det-02",
@@ -2507,7 +2809,7 @@
     "ARCHITECTURE.md §13.2 l.19082 (stage contract tests)",
     "ARCHITECTURE.md §13.8 l.21086 (the nightly tier)"
    ],
-   "builds": "Puts whole towns on M0's five-leg harness: Node arm64, Node x86-64, Chromium, Firefox, WebKit, each with workers off and on. CROSSHOST_TOWN_STAGES is a stage table in M0's form: one row per town stage that returns that stage's end-to-end digest, one row for the derived-complete digest, one for the model root and one per zoom stop for the placement digest, all from one generated town carried in the seed's map. The town runs at the pool size the job names, 0 and 3; with workers off only 0 runs, and the report says so. townDigestOf(town) lists stage and digest in running order. placementDigestsOf(view, style) places every label row at the public tier at rotation 0 at each of the 27 stops, whole and by one unit a step, and gives both digests; they must be equal. The label metrics come from the face files given as the fixture's inputs; without the shipped faces the test face is used and the report says provisional face. A leg that cannot run on the machine is blocked and the run is incomplete, exit code 3; it is never a pass. The PR tier runs Node x86 alone on 2 golden towns and compares with the store once one exists; the nightly runs all legs over 12 towns, one per rung and water, and the 144 towns at a milestone. The first differing row is named by leg, workers, pool, seed, stage or stop, and both digests. A placement digest that moves while the model digests hold is reported as a view shift, not as a model move. At M1 the digests are those of the public tier only. Bundles come from M0's builder; each entry is one file, so a leg reads no path. No timing is judged. Seeds and stages keep the fixture's order. Pool sizes above 0 run through pooledGenerate of M1-host-10. The nightly counts of these tests come from tierSize.",
+   "builds": "Puts whole towns on M0's five-leg harness: Node arm64, Node x86-64, Chromium, Firefox, WebKit, each with workers off and on. CROSSHOST_TOWN_STAGES is a stage table in M0's form: one row per town stage that returns that stage's end-to-end digest, one row for the derived-complete digest, one for the model root and one per zoom stop for the placement digest, all from one generated town carried in the seed's map. The town runs at the pool size the job names, 0 and 3; with workers off only 0 runs, and the report says so. townDigestOf(town) lists stage and digest in running order. placementDigestsOf(view, style) places every label row at the public tier at rotation 0 at each of the 27 stops, whole and by one unit a step, and gives both digests; they must be equal. The label metrics come from the face files given as the fixture's inputs; without the shipped faces the test face is used and the report says provisional face. A leg that cannot run on the machine is blocked and the run is incomplete, exit code 3; it is never a pass. The PR tier runs Node x86 alone on 2 golden towns and compares with the store once one exists; the nightly runs all legs over 12 towns, one per rung and water, and the 144 towns at a milestone. The first differing row is named by leg, workers, pool, seed, stage or stop, and both digests. A placement digest that moves while the model digests hold is reported as a view shift, not as a model move. At M1 the digests are those of the public tier only. The same run gives five other items their other hosts: M1-label-06 (the placement digests above), M1-ren-15 (the rebuilt stamp tiles), M1-port-06 (one digest for each dossier town), M1-rig-06 (the bytes of a parity report) and M1-tab-02 (a compile of the tables). The last four each get one row in the stage table that returns the digest their own test compares; a row whose item has not landed is listed as absent. The legs this container cannot run are run on the owner's Mac or on a rented arm64 runner. Bundles come from M0's builder; each entry is one file, so a leg reads no path. No timing is judged. Seeds and stages keep the fixture's order. Pool sizes above 0 run through pooledGenerate of M1-host-10. The nightly counts of these tests come from tierSize. It lands on its harness, its planted breaks and a few towns; its bars on whole towns are read once, after the last refit, by the seat of M1-wl-01.",
    "interfaces": [
     "testkit/src/crosshost/town-stages.ts: CROSSHOST_TOWN_STAGES: readonly CrossHostStage[]; crosshostStages (the entry export the fixture file names)",
     "testkit/src/crosshost/town-digests.ts: interface CrossHostTownDigest { stages: readonly { stage: string; digest: CrossHostHex }[]; derived: CrossHostHex; root: CrossHostHex }; townDigestOf(town: GeneratedTown): CrossHostTownDigest",
@@ -2562,7 +2864,7 @@
     },
     {
      "id": "contract, both sides",
-     "what": "the town table satisfies M0's stage contract; M0's kernel fixture still passes unchanged",
+     "what": "the town table satisfies M0's stage contract; M0's kernel fixture still passes unchanged; each of the four rows of other items returns that item's digest or reads absent",
      "file": "plat/packages/testkit/test/crosshost/town/table.test.ts"
     },
     {
@@ -2580,12 +2882,12 @@
     {
      "bar": "placement digests identical on five engines",
      "id": "EX-11",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "per-stage model digests and derived-complete digests identical on five engines, workers on and off, pool sizes 0 and 3",
      "id": "EX-36",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "0 legs counted as passed that did not run",
@@ -2604,14 +2906,26 @@
     "M1-host-05",
     "M1-rig-07",
     "M1-label-02",
-    "M1-host-10"
+    "M1-host-10",
+    "M1-ren-15",
+    "M1-rig-06"
    ],
-   "waitsFor": [],
+   "waitsFor": [
+    "crossing: a machine with Node arm64, Firefox and WebKit"
+   ],
    "choices": [
     "M1-C-0049",
-    "M1-C-0058"
+    "M1-C-0058",
+    "M1-C-0005"
    ],
-   "checker": "On a machine that lacks one browser, read incomplete and exit code 3. Replace dmath's sine by the host's in one stage of a copy: at least one leg must differ. Check that the fixture names the face files it used."
+   "checker": "On a machine that lacks one browser, read incomplete and exit code 3. Replace dmath's sine by the host's in one stage of a copy: at least one leg must differ. Check that the fixture names the face files it used.",
+   "owns": [
+    "plat/packages/testkit/src/crosshost/",
+    "plat/packages/testkit/test/crosshost/",
+    "plat/bench/src/crosshost/",
+    "plat/bench/test/crosshost/",
+    "plat/docs/build/summaries/M1-det-02.json"
+   ]
   },
   {
    "id": "M1-time-05",
@@ -2623,7 +2937,7 @@
     "ARCHITECTURE.md §2.8 l.3759 (64 B per entity)",
     "ARCHITECTURE.md §8.8 l.15551 (canvas ceilings per tier)"
    ],
-   "builds": "Measures memory on generated towns. A memory figure is judged without the reference score. modelPeak makes a town in a fresh child process with the collector exposed, at pool sizes 0 and 3, and reads after a forced collection at three moments: after S9 with the frozen copies held, after the merge, and at rest with the display list built. Counted are the heap, external and array-buffer bytes of every thread, less the same reading of an idle process with the code loaded; canvases are counted apart. The largest of the three is the town's figure; the rung's is the largest over 10 seeds at the band's top. exportPeakOf runs one SVG and one PNG export and gives the peak over the reading at rest, as the transient list's bytes and the rest. arenaSizesOf lists for a CITY the arena image by typed array, the spatial index, the static partitions of one pool copy and the copy as sent, so the design's plausible figures get their measured ones. registryBytes divides the entity registry's bytes by its entities. Canvases: the compositor's need function at the tier's viewports against the tier ceilings, and one read-out of a real scripted view when a browser is there. Each row names its row in the bar table. The pre-decided change of a miss is printed, not applied: provenance and history columns to the on-demand block, then a lazier frozen copy, then one pool worker less; for the export peak, only the columns the sheet reads. The command writes memory.json and a text table; exit code 1 on a miss. The sizes go to the record's plausible-figures list so that the design's numbers can be restated. Seeds are the bcity family's first ten; order rung, pool, seed. A child that dies is a fail that names its seed.",
+   "builds": "Measures memory on generated towns. A memory figure is judged without the reference score. modelPeak makes a town in a fresh child process with the collector exposed, at pool sizes 0 and 3, and reads after a forced collection at three moments: after S9 with the frozen copies held, after the merge, and at rest with the display list built. Counted are the heap, external and array-buffer bytes of every thread, less the same reading of an idle process with the code loaded; canvases are counted apart. The largest of the three is the town's figure; the rung's is the largest over 10 seeds at the band's top. exportPeakOf runs one SVG and one PNG export and gives the peak over the reading at rest, as the transient list's bytes and the rest. arenaSizesOf lists for a CITY the arena image by typed array, the spatial index, the static partitions of one pool copy and the copy as sent, so the design's plausible figures get their measured ones. registryBytes divides the entity registry's bytes by its entities. Canvases: the compositor's need function at the tier's viewports against the tier ceilings, and one read-out of a real scripted view when a browser is there. Each row names its row in the bar table. The pre-decided change of a miss is printed, not applied: provenance and history columns to the on-demand block, then a lazier frozen copy, then one pool worker less; for the export peak, only the columns the sheet reads. The command writes memory.json and a text table; exit code 1 on a miss. The sizes go to the record's plausible-figures list so that the design's numbers can be restated. Seeds are the bcity family's first ten; order rung, pool, seed. A child that dies is a fail that names its seed. It lands on its harness, its planted breaks and a few towns; its bars on whole towns are read once, after the last refit, by the seat of M1-wl-01.",
    "interfaces": [
     "bench/src/memory/model.ts: interface MemoryPeak { heap: number; external: number; buffers: number; total: number; at: 'frozen' | 'merged' | 'rest' }; modelPeak(r: TownRequest, pool: 0 | 3): Promise<readonly MemoryPeak[]>",
     "bench/src/memory/export.ts: exportPeakOf(r: TownRequest, format: 'svg' | 'png'): Promise<{ list: number; other: number; total: number; buildings: number }>",
@@ -2686,12 +3000,12 @@
     {
      "bar": "at most 40 MB at TOWN and 110 MB at CITY, all threads, at pool sizes 0 and 3",
      "id": "R12-25",
-     "when": "milestone"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "export peak within 2.6 MB at TOWN and 10 MB at CITY plus 25 %",
      "id": "R12-26",
-     "when": "milestone"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "the entity registry at most 64 B per entity at CITY",
@@ -2699,7 +3013,7 @@
     },
     {
      "bar": "canvases within the tier ceiling at every tier's viewport, 0 over",
-     "when": "milestone"
+     "when": "after M1-wl-01"
     }
    ],
    "defers": [
@@ -2721,7 +3035,12 @@
    "choices": [
     "M1-C-0050"
    ],
-   "checker": "Hold a reference to the frozen copies after the merge in a copy of the harness: the figure must rise. Compare the printed arena parts with §2.2's estimate and write both. See that the idle reading was taken with the same code loaded."
+   "checker": "Hold a reference to the frozen copies after the merge in a copy of the harness: the figure must rise. Compare the printed arena parts with §2.2's estimate and write both. See that the idle reading was taken with the same code loaded.",
+   "owns": [
+    "plat/bench/src/memory/",
+    "plat/bench/test/memory/",
+    "plat/docs/build/summaries/M1-time-05.json"
+   ]
   },
   {
    "id": "M1-time-06",
@@ -2732,7 +3051,7 @@
     "ARCHITECTURE.md §13.8 l.21085 to l.21093 (the three tiers, over budget by 10 %)",
     "V12 §7.1 l.3181 (T-V12-29)"
    ],
-   "builds": "Four budget readings behind one command. (1) Sizes: bundleSizes builds the app and the worker bundles and gives the gzipped bytes of each chunk; BUNDLE_CAPS holds the shell at 180 KB, every lazy chunk 60 KB, the generation worker 700 KB, the tile worker 350 KB, the stamp tiles 1.5 MB. A size is judged at once and is the same on every machine: compression runs through Node's zlib at a fixed level. A chunk with no cap fails by name. (2) Load times: shellLoad opens the built app in Chromium, warm and cold, cold over a link held at 10 Mbit/s and 50 ms; it reads navigation to the first accepted input and to the first TOWN map; five runs, the median. Without an authoritative stamp the row reads pending. (3) The rig's own work: measureInputOf on a CITY and a METROPOLIS, the geo metrics of one town, the render metrics of one town, a B-REF night counted in CPU time, a crossing check over a made-up file of 5 000 rows, the register check, the assembly of the M1 panel. writeCosts turns the per-metric times into costMs values and prints them as a patch for the metric rows; it changes no file of the test kit. (4) Tiers: tierBudget reads the tier runner's own record: the PR tier with the deny-list scan inside, the nightly with the parity report inside and its timing phase apart, the milestone tier; normalised wall time over the budget by more than 10 % is a fail. A job still pending keeps the row pending and names it. Every budget is read by name from the bar table and every row carries the pre-decided change of its miss: tier misses drop B-CITY-lite to 25 seeds and fuzz to 5 000, never the constructive set. The command writes budgets.json and a table; exit 1 on a miss, 3 when only pending rows are left.",
+   "builds": "Four budget readings behind one command. (1) Sizes: bundleSizes builds the app and the worker bundles and gives the gzipped bytes of each chunk; BUNDLE_CAPS holds the shell at 180 KB, every lazy chunk 60 KB, the generation worker 700 KB, the tile worker 350 KB, the stamp tiles 1.5 MB. A size is judged at once and is the same on every machine: compression runs through Node's zlib at a fixed level. A chunk with no cap fails by name. (2) Load times: shellLoad opens the built app in Chromium, through openChromium of M1-pic-00, warm and cold, cold over a link held at 10 Mbit/s and 50 ms; it reads navigation to the first accepted input and to the first TOWN map; five runs, the median. Without an authoritative stamp the row reads pending. (3) The rig's own work: measureInputOf on a CITY and a METROPOLIS, the geo metrics of one town, the render metrics of one town, a B-REF night counted in CPU time, a crossing check over a made-up file of 5 000 rows, the register check, the assembly of the M1 panel. writeCosts turns the per-metric times into costMs values and prints them as a patch for the metric rows; it changes no file of the test kit. (4) Tiers: tierBudget reads the tier runner's own record: the PR tier with the deny-list scan inside, the nightly with the parity report inside and its timing phase apart, the milestone tier; normalised wall time over the budget by more than 10 % is a fail. A job still pending keeps the row pending and names it. Every budget is read by name from the bar table and every row carries the pre-decided change of its miss: tier misses drop B-CITY-lite to 25 seeds and fuzz to 5 000, never the constructive set. The command writes budgets.json and a table; exit 1 on a miss, 3 when only pending rows are left.",
    "interfaces": [
     "bench/src/budgets/row.ts: interface BudgetRow { bar: string; what: string; value: number | null; unit: string; budget: number; verdict: 'pass' | 'miss' | 'pending'; why?: string; onMiss: string }",
     "bench/src/budgets/bundles.ts: interface BundleCap { chunk: RegExp; name: string; bytes: number }; BUNDLE_CAPS: readonly BundleCap[]; bundleSizes(dist: string): readonly { chunk: string; gz: number; cap: BundleCap | null }[]",
@@ -2750,7 +3069,8 @@
     "@plat/testkit:allMetrics",
     "@plat/testkit:seedsOf",
     "@plat/testkit:baselinesCheck",
-    "@plat/app:mountShell"
+    "@plat/app:mountShell",
+    "@plat/testkit:openChromium"
    ],
    "creates": [
     "@plat/bench:BudgetRow",
@@ -2793,7 +3113,7 @@
     },
     {
      "id": "load",
-     "what": "one warm run in the installed browser gives an interactive time and a stamp",
+     "what": "one warm run in the browser openChromium gives has an interactive time and a stamp",
      "file": "plat/bench/test/budgets/load.test.ts"
     }
    ],
@@ -2843,13 +3163,19 @@
     "M1-rig-06",
     "M1-rig-08",
     "M1-rig-09",
-    "M1-rig-10"
+    "M1-rig-10",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0007"
    ],
-   "checker": "Compare BUNDLE_CAPS and the rig rows with V09 §6.2 and V12 §6 number by number. Add a heavy import to a lazy panel in a copy: its chunk must fail. Read that a pending job never becomes a pass."
+   "checker": "Compare BUNDLE_CAPS and the rig rows with V09 §6.2 and V12 §6 number by number. Add a heavy import to a lazy panel in a copy: its chunk must fail. Read that a pending job never becomes a pass.",
+   "owns": [
+    "plat/bench/src/budgets/",
+    "plat/bench/test/budgets/",
+    "plat/docs/build/summaries/M1-time-06.json"
+   ]
   },
   {
    "id": "M1-zoom-02",
@@ -2863,7 +3189,7 @@
     "ARCHITECTURE.md §9.4 l.16262 (sizes and floors)",
     "ARCHITECTURE.md §13.5 l.20793 (the crossed rows)"
    ],
-   "builds": "Judges ink on rendered towns, with the measures of the test kit and the pictures of B-ZOOM. Five bars. (1) Figure-ground: at the city band, default view, drawn at the reference's matched scale per rung, recoverability over the intramural corridors; ours is the median of the seeds, the floor is the crossed row's median less 0.03, read from baselines.json: 0.840, 0.720 and 0.494 at sizes 40, 80 and 130; gross cover inside the walls is printed beside it and gates nothing. The way ids are the drawn ways. (2) Contrast: every pair of the matrix whose roles appear, on the pick render, at its floors; a pair absent from every seed is listed. Text against its halo reads the label floor of 40 and 50 on the glyph pixels when the picture has labels, else the row reads not drawn. (3) Hairline: the worst casing error over all ribbons of every settled stop, at most 0.1 px, and the half-pixel line's coverage of 50 % plus or minus 10. (4) Legibility: at each stop of the sweep the least drawn width or short side of a feature on screen is at least 2 px, or the feature is not drawn; the cap height of area labels at least 7 px; the strip at 6, 7 and 8 px is made by the thresholds item. (5) Palette: the A3 300 dpi render of the golden TOWN and CITY, unlit, against the five bands; outside a band the chroma sweep runs and its values are printed for the sheet's owner, and the render is judged again after the re-signing. The pre-decided changes are printed, not applied: kerb hairlines of 0.25 px for a recoverability miss. Rows are one per bar, rung and seed, with the picture's hash, so the worst picture can be opened. The nightly takes 12 seeds a rung, the PR tier none. Order: bar, rung, seed.",
+   "builds": "Judges ink on rendered towns, with the measures of the test kit and the pictures of B-ZOOM. Five bars. (1) Figure-ground: at the city band, default view, drawn at the reference's matched scale per rung, recoverability over the intramural corridors; ours is the median of the seeds, the floor is the crossed row's median less 0.03, read from baselines.json: 0.840, 0.720 and 0.494 at sizes 40, 80 and 130; gross cover inside the walls is printed beside it and gates nothing. The way ids are the drawn ways. (2) Contrast: every pair of the matrix whose roles appear, on the pick render, at its floors; a pair absent from every seed is listed. Text against its halo reads the label floor of 40 and 50 on the glyph pixels when the picture has labels, else the row reads not drawn. (3) Hairline: the worst casing error over all ribbons of every settled stop, at most 0.1 px, and the half-pixel line's coverage of 50 % plus or minus 10. (4) Legibility: at each stop of the sweep the least drawn width or short side of a feature on screen is at least 2 px, or the feature is not drawn; the cap height of area labels at least 7 px; the strip at 6, 7 and 8 px is made by M1-look-01. (5) Palette: the A3 300 dpi render of the golden TOWN and CITY, unlit, against the five bands; outside a band the chroma sweep runs and its values are printed for the sheet's owner, and the render is judged again after the re-signing. The pre-decided changes are printed, not applied: kerb hairlines of 0.25 px for a recoverability miss. Rows are one per bar, rung and seed, with the picture's hash, so the worst picture can be opened. The nightly takes 12 seeds a rung, the PR tier none. Order: bar, rung, seed. It lands on its harness, its planted breaks and a few towns; its bars on whole towns are read once, after the last refit, by the seat of M1-wl-01.",
    "interfaces": [
     "bench/src/bzoom-ink/row.ts: interface InkBarRow { bar: string; rung: Rung; seed: string; value: number; floor?: number; ceiling?: number; verdict: 'pass' | 'fail' | 'not drawn'; picture: string; note?: string }",
     "bench/src/bzoom-ink/figure.ts: figureGround(v: BzoomView, view: TownView): InkBarRow[]; matchedPxPerM(rung: Rung): number",
@@ -2942,27 +3268,27 @@
     {
      "bar": "recoverability at least 0.840, 0.720 and 0.494 at the matched sizes",
      "id": "EX-05",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "every drawn pair of the contrast matrix at its floor, label floor 40 and 50",
      "id": "EX-06",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "casing error at most 0.1 px at every settled stop",
      "id": "EX-09",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "paper luma 226 to 244 and warmth 36 plus or minus 2, ink luma at most 45 and warmth 15 to 25, plate chroma 20 to 30",
      "id": "EX-30",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "drawn feature at least 2 px, area-label cap height at least 7 px",
      "id": "O12(a)",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     }
    ],
    "defers": [
@@ -2983,7 +3309,12 @@
     "M1-C-0003",
     "M1-C-0006"
    ],
-   "checker": "Open the picture of the lowest recoverability row and name the street that failed. Compare the three floors with baselines.json. Change one role in a copied sheet and see exactly the pairs that hold it fail."
+   "checker": "Open the picture of the lowest recoverability row and name the street that failed. Compare the three floors with baselines.json. Change one role in a copied sheet and see exactly the pairs that hold it fail.",
+   "owns": [
+    "plat/bench/src/bzoom-ink/",
+    "plat/bench/test/bzoom-ink/",
+    "plat/docs/build/summaries/M1-zoom-02.json"
+   ]
   },
   {
    "id": "M1-zoom-03",
@@ -2996,10 +3327,10 @@
     "ARCHITECTURE.md §8.1 l.13673 (one footprint in every band)",
     "ARCHITECTURE.md §13.4 l.20659 (no pop, role continuity)"
    ],
-   "builds": "The census of ink and the two continuity checks, on rendered towns and on the logged draw sequence. The log comes from the program sequence itself: slot, pass, z and key of every call of every tile. Rows: draw order non-decreasing in slot, then pass, in every tile; round joins and caps on at least 99.9 % of strokes; drawn wall, tower, road-core and pier widths at 0.816 px per metre within 15 % of the crossed medians and the gate block within 15 % of 12 px, the gate gap within half a pixel of its rule; outline share of footprint pixels at the city band at most 25 % at every rung; walls after buildings, 0 wall pixels inside plots; order parity: the recorded order is a subsequence of ours and each extra semantic stands at a slot with a reason; 0 casing pixels inside junction mouths on district boundaries; the under-copy's offset at 1, 2 and 0.6 times the base for house, landmark and farm building, within 0.1 px; render keys that differ for every pair of entities of equal lineage in two seeds per rung; the same tile rastered at once, in steps of 1 ms, and in steps with another tile, a query and a band answer between, pixel-identical with one log. Role continuity: over the switch from city to district band at stop 16, the mean Lab colour of roof pixels and of ground pixels, read by the pick image over the same ground, differs by less than 2 in CIEDE2000. No pop: footprintHash, the H128 of every building's ring in id order as the band's marks carry it, is one at stops 0, 16, 20 and 24, and over the whole sweep no building goes from drawn to not drawn and back. Stops 20 and 24 show the district band at M1; the report says so. Rows for programs that do not exist yet are listed as absent with their milestone. The PR tier runs order, joins and slices on one town, the nightly 12 seeds a rung.",
+   "builds": "The census of ink and the two continuity checks, on rendered towns and on the logged draw sequence. The log comes from the program sequence itself: slot, pass, z and key of every call of every tile. Rows: draw order non-decreasing in slot, then pass, in every tile; round joins and caps on at least 99.9 % of strokes; drawn wall, tower, road-core and pier widths at 0.816 px per metre within 15 % of the crossed medians and the gate block within 15 % of 12 px, the gate gap within half a pixel of its rule; outline share of footprint pixels at the city band at most 25 % at every rung; walls after buildings, 0 wall pixels inside plots; order parity: the recorded order is a subsequence of ours and each extra semantic stands at a slot with a reason; 0 casing pixels inside junction mouths on district boundaries; the under-copy's offset at 1, 2 and 0.6 times the base for house, landmark and farm building, within 0.1 px; render keys that differ for every pair of entities of equal lineage in two seeds per rung; the same tile rastered at once, in steps of 1 ms, and in steps with another tile, a query and a band answer between, pixel-identical with one log. Casing law, joins, walls after buildings and drawn widths are read with the four measures of M1-rig-03: drawRecordOf makes their DrawRecord from the log, the list and the sheet, and the harness writes the four readings of each town, under their metric ids, to draw.json for the parity report of M1-par-01. Role continuity: over the switch from city to district band at stop 16, the mean Lab colour of roof pixels and of ground pixels, read by the pick image over the same ground, differs by less than 2 in CIEDE2000. No pop: footprintHash, the H128 of every building's ring in id order as the band's marks carry it, is one at stops 0, 16, 20 and 24, and over the whole sweep no building goes from drawn to not drawn and back. Stops 20 and 24 show the district band at M1; the report says so. Rows for programs that do not exist yet are listed as absent with their milestone. The PR tier runs order, joins and slices on one town, the nightly 12 seeds a rung. It lands on its harness, its planted breaks and a few towns; its bars on whole towns are read once, after the last refit, by the seat of M1-wl-01.",
    "interfaces": [
     "bench/src/bzoom-census/row.ts: interface CensusRow { check: string; rung: Rung; seed: string; value: number; limit: number; verdict: 'pass' | 'fail' | 'absent'; first?: string }",
-    "bench/src/bzoom-census/order.ts: orderRows(logs: readonly (readonly string[])[], sheet: StyleSheet): CensusRow[]; joinRows(list, sheet): CensusRow[]; ORDER_REFERENCE: readonly string[]",
+    "bench/src/bzoom-census/order.ts: orderRows(logs: readonly (readonly string[])[], sheet: StyleSheet): CensusRow[]; joinRows(list, sheet): CensusRow[]; ORDER_REFERENCE: readonly string[]; drawRecordOf(logs: readonly (readonly string[])[], list: DisplayList, sheet: StyleSheet, pxPerM: number): DrawRecord",
     "bench/src/bzoom-census/widths.ts: widthRows(v: BzoomView, sheet): CensusRow[]; outlineShare(v: BzoomView): number; mouthRows(v, view): CensusRow[]; underCopyRows(v, list): CensusRow[]",
     "bench/src/bzoom-census/slices.ts: slicedRaster(tile: TileAddress, list: DisplayList, sheet: StyleSheet): Promise<{ pixels: 1 | 2 | 3; logs: 1 | 2 | 3 }>",
     "bench/src/bzoom-census/continuity.ts: footprintHash(list: DisplayList): string; roleContinuity(city: BzoomView, district: BzoomView): { roof: number | null; ground: number }; popRows(source, r): Promise<CensusRow[]>",
@@ -3021,7 +3352,12 @@
     "@plat/render:StyleSheet",
     "@plat/render:DisplayList",
     "@plat/render:TileAddress",
-    "@plat/kernel:H128"
+    "@plat/kernel:H128",
+    "@plat/testkit:DrawRecord",
+    "@plat/testkit:casingLaw",
+    "@plat/testkit:roundJoins",
+    "@plat/testkit:wallsAfterBuildings",
+    "@plat/testkit:drawnWidths"
    ],
    "creates": [
     "@plat/bench:CensusRow",
@@ -3037,12 +3373,13 @@
     "@plat/bench:roleContinuity",
     "@plat/bench:popRows",
     "@plat/bench:keyRows",
-    "@plat/bench:bzoomCensusHarness"
+    "@plat/bench:bzoomCensusHarness",
+    "@plat/bench:drawRecordOf"
    ],
    "tests": [
     {
      "id": "EX-07",
-     "what": "one CITY: outline share, joins and widths inside their limits; an outline drawn 3 px wide, a mitre join and a wall at 1.3 times each fail their own row only",
+     "what": "one CITY: outline share, joins and widths inside their limits; an outline drawn 3 px wide, a mitre join and a wall at 1.3 times each fail their own row only; draw.json holds the same casing, join, order and width figures under the four metric ids",
      "file": "plat/bench/test/bzoom-census/widths.test.ts"
     },
     {
@@ -3075,16 +3412,16 @@
     {
      "bar": "outline share at most 25 %, round joins at least 99.9 %, widths within 15 %",
      "id": "EX-07",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "mean roof and mean ground CIEDE2000 below 2 across the city to district switch",
      "id": "EX-10",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "one footprint hash at stops 0, 16, 20 and 24, on every seed",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "0 calls out of (slot, pass) order in every tile",
@@ -3096,7 +3433,7 @@
     },
     {
      "bar": "0 wall pixels in plots and 0 casing pixels in junction mouths",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     }
    ],
    "defers": [
@@ -3107,14 +3444,20 @@
     "M1-zoom-01",
     "M1-ren-10",
     "M1-ren-12",
-    "M1-town-02"
+    "M1-town-02",
+    "M1-rig-03"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0003",
     "M1-C-0057"
    ],
-   "checker": "Take the list of census rows and strike each line of §8.3's table: every line not covered must carry a milestone. Open the two pictures of the switch side by side. Swap two slots in a copied sheet: the order row must die."
+   "checker": "Take the list of census rows and strike each line of §8.3's table: every line not covered must carry a milestone. Open the two pictures of the switch side by side. Swap two slots in a copied sheet: the order row must die.",
+   "owns": [
+    "plat/bench/src/bzoom-census/",
+    "plat/bench/test/bzoom-census/",
+    "plat/docs/build/summaries/M1-zoom-03.json"
+   ]
   },
   {
    "id": "M1-zoom-05",
@@ -3125,7 +3468,7 @@
     "ARCHITECTURE.md §15.2 l.22015 (O12 (c))",
     "ARCHITECTURE.md §8.4 l.14836 (layers)"
    ],
-   "builds": "Shows that no option silently switches another off. M1_TOGGLES is the table of every switch M1 ships that changes a picture, taken from the view state and the export options: area labels, gate and landmark labels, water names, scale bar, grid, compass, title, legend, the north arrow's place, the paper background of an export, the band, and the plot-lines overlay if the owner's choice brings it in. Each row has its off and on value, the drawing layer or marks it must change, and what it may never change. A test compares the table with the keys of ViewState and ExportOpts, so a switch added later without a row fails. For every pair (A, B), in table order, four pictures of one town are made: neither, A, B, both. With d(x, y) the set of differing pixels, the pair holds when d(neither, A) and d(B, both) are both non-empty, and outside the area B itself changes they are the same set; and the same with the roles exchanged. A pair whose two switches draw on the same place (title and legend may) is compared by the marks of the display list and label set instead: A's marks are present in 'both'. A pair that fails is reported with the two pictures' hashes and the first pixel. The three switches with values and not on and off (band, sheet, scale) are run at each value against every switch. A switch with no visible effect on this town is retried on the two other fixed towns; still without effect it fails as a dead option. One town a rung is enough at M1: TOWN with a river, CITY plain. The model digest is read before and after each run and must be the same: a view switch never touches the town. Runs are nightly; the PR tier runs the table test only. A browser that is missing gives blocked, exit code 3. The switches labels, buildings and grid are those of M1-app-12, by their keys in VIEW_KEYS.",
+   "builds": "Shows that no option silently switches another off. M1_TOGGLES is the table of every switch M1 ships that changes a picture, taken from the view state and the export options: area labels, gate and landmark labels, water names, scale bar, grid, compass, title, legend, the north arrow's place, the paper background of an export, the band, and the plot-lines overlay if the owner's choice brings it in. Each row has its off and on value, the drawing layer or marks it must change, and what it may never change. A test compares the table with the keys of ViewState and ExportOpts, so a switch added later without a row fails. For every pair (A, B), in table order, four pictures of one town are made: neither, A, B, both. With d(x, y) the set of differing pixels, the pair holds when d(neither, A) and d(B, both) are both non-empty, and outside the area B itself changes they are the same set; and the same with the roles exchanged. A pair whose two switches draw on the same place (title and legend may) is compared by the marks of the display list and label set instead: A's marks are present in 'both'. A pair that fails is reported with the two pictures' hashes and the first pixel. The three switches with values and not on and off (band, sheet, scale) are run at each value against every switch. A switch with no visible effect on this town is retried on the two other fixed towns; still without effect it fails as a dead option. One town a rung is enough at M1: TOWN with a river, CITY plain. The model digest is read before and after each run and must be the same: a view switch never touches the town. Runs are nightly; the PR tier runs the table test only. A browser that is missing gives blocked, exit code 3. The switches labels, buildings and grid are those of M1-app-12, by their keys in VIEW_KEYS. It lands on its harness, its planted breaks and a few towns; its bars on whole towns are read once, after the last refit, by the seat of M1-wl-01.",
    "interfaces": [
     "bench/src/options/toggles.ts: interface Toggle { id: string; from: 'view' | 'export'; key: string; off: unknown; on: unknown; touches: readonly string[] }; M1_TOGGLES: readonly Toggle[]; toggleGaps(viewKeys: readonly string[], exportKeys: readonly string[]): readonly string[]",
     "bench/src/options/pairs.ts: optionPairs(t: readonly Toggle[]): readonly [Toggle, Toggle][]; interface OptionPairRow { a: string; b: string; verdict: 'independent' | 'a hides b' | 'b hides a' | 'dead option'; first?: [number, number]; pictures: readonly string[] }",
@@ -3176,11 +3519,11 @@
    "exitBars": [
     {
      "bar": "0 pairs in which one option hides another, over every pair of the table",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "0 dead options",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     },
     {
      "bar": "0 switches without a row",
@@ -3188,7 +3531,7 @@
     },
     {
      "bar": "the model digest identical after every switch",
-     "when": "nightly"
+     "when": "after M1-wl-01"
     }
    ],
    "defers": [
@@ -3204,7 +3547,12 @@
    "choices": [
     "M1-C-0060"
    ],
-   "checker": "Add a fake key to the view state in a copy: the table test must fail. Open the four pictures of the pair grid and labels. Count the pairs: n (n - 1) / 2 rows must be printed."
+   "checker": "Add a fake key to the view state in a copy: the table test must fail. Open the four pictures of the pair grid and labels. Count the pairs: n (n - 1) / 2 rows must be printed.",
+   "owns": [
+    "plat/bench/src/options/",
+    "plat/bench/test/options/",
+    "plat/docs/build/summaries/M1-zoom-05.json"
+   ]
   },
   {
    "id": "M1-time-01",
@@ -3305,6 +3653,10 @@
    "checker": "Run it once on a busy machine: every row must read contended and none a verdict. Read the plan's sum of expected times against the real ones. Check that the reference score file is not written by --nightly.",
    "restates": [
     "plat/bench/test/timing/"
+   ],
+   "owns": [
+    "plat/bench/src/timing-phase/",
+    "plat/bench/test/timing-phase/"
    ]
   },
   {
@@ -3315,7 +3667,7 @@
     "ARCHITECTURE.md §13.5 l.20827 (one run per parity preset inside the nightly)",
     "ARCHITECTURE.md §17.1 l.22316 (the content scan; read with §13.8)"
    ],
-   "builds": "A record, no code. After the four M0 items it waits for have landed, it runs the two tiers whole and writes the verdicts. Steps: (1) check that the deny-list scan ran on the crossed file and that its allow entries are reviewed, and that the nightly parity job's two reviewers have run, by reading the summaries M0-k-07, M0-b-05a and M0-c-07a wrote; if one names another file hash than the tree's, stop and say which. (2) Read the bench command's job status: every job of both tiers must be built; a job that is not built, or pending on anything but an outside crossing, stops the item, since a tier timed without it proves nothing. (3) Run the PR tier on 8 cores and the nightly tier on 16, each alone on the runner, with calibration before and after. (4) Hand the two tier records to the budget harness and copy its rows. The verdict is on normalised wall time: at most 15 minutes and 4 hours; more than 10 % over is a fail. The nightly's timing phase is read apart: at most 20 minutes. (5) On a PR miss the pre-decided change is applied by the tier list's owner in a fix round and named here: B-CITY-lite at 25 seeds a setting and fuzz at 5 000 inputs, the constructive set untouched; then the tier runs again and both runs stand in the record. A nightly miss is answered by splitting a job, never by a higher budget. The record is pr.json, nightly.json and a page README.md: host record, commit named by the landed list, jobs with their times, the ten longest, normalisation, verdict, the bar table row read. A contended run is stored as contended and is no verdict. If the runner has fewer cores than stated the projected form of the tier runner is used, and the record says projected. A job that waits for an outside crossing (B-DOSSIER-lite, the bent-cut row) is timed on its made-up input, named in the record as such, and does not stop the item.",
+   "builds": "A record, no code. It runs the two tiers whole and writes the verdicts. Steps: (1) check that the deny-list scan ran on the crossed file and that its allow entries are reviewed, and that the nightly parity job's two reviewers have run, by reading the summaries M0-k-07, M0-b-05a and M0-c-07a wrote; if one names another file hash than the tree's, stop and say which. (2) Read the bench command's job status: every job of both tiers must be built; a job that is not built, or pending on anything but an outside crossing, stops the item, since a tier timed without it proves nothing. (3) Run the PR tier on 8 cores and the nightly tier on 16, each alone on the runner, with calibration before and after. (4) Hand the two tier records to the budget harness and copy its rows. The verdict is on normalised wall time: at most 15 minutes and 4 hours; more than 10 % over is a fail. The nightly's timing phase is read apart: at most 20 minutes. (5) On a PR miss the pre-decided change is applied by the tier list's owner in a fix round and named here: B-CITY-lite at 25 seeds a setting and fuzz at 5 000 inputs, the constructive set untouched; then the tier runs again and both runs stand in the record. A nightly miss is answered by splitting a job, never by a higher budget. The record is pr.json, nightly.json and a page README.md: host record, commit named by the landed list, jobs with their times, the ten longest, normalisation, verdict, the bar table row read. A contended run is stored as contended and is no verdict. If the runner has fewer cores than stated the projected form of the tier runner is used, and the record says projected. A job that waits for an outside crossing (B-DOSSIER-lite, the bent-cut row) is timed on its made-up input, named in the record as such, and does not stop the item.",
    "interfaces": [
     "plat/docs/build/timings/tiers/pr.json and nightly.json: { schema: 'plat.tier-verdict/1'; tier; host; normalisation: number; wallMs: number; budgetMs: number; overBy: number; jobs: { name: string; ms: number }[]; timingPhaseMs?: number; authority: string; mode: 'measured' | 'projected'; verdict: 'pass' | 'fail' | 'contended'; bar: string }",
     "plat/docs/build/timings/tiers/README.md: one table, the ten longest jobs per tier, and what was changed after a miss",
@@ -3378,14 +3730,13 @@
     "M1-app-10",
     "M1-port-06"
    ],
-   "waitsFor": [
-    "M0-k-07",
-    "M0-b-05a",
-    "M0-c-07a",
-    "M0-t-01"
-   ],
+   "waitsFor": [],
    "choices": [],
-   "checker": "Add the job times yourself and compare with the wall time and the core count. Look for the scan and the parity job in the list by name. Check the host record against the machine."
+   "checker": "Add the job times yourself and compare with the wall time and the core count. Look for the scan and the parity job in the list by name. Check the host record against the machine.",
+   "owns": [
+    "plat/docs/build/timings/tiers/",
+    "plat/docs/build/summaries/M1-time-08.json"
+   ]
   },
   {
    "id": "M1-city-06",
@@ -3395,21 +3746,18 @@
     "ARCHITECTURE.md §12.3 l.18254 (the CITY law) with §12.4 l.18330 to l.18338 (the stages' rows)",
     "ARCHITECTURE.md §13.5 l.20787 to l.20790 (the statistics beside it)",
     "ARCHITECTURE.md §12.1 l.18146 (what is a verdict)",
-    "ARCHITECTURE.md §13.3 l.20560 (a fallback that moves output is a declared shift)"
+    "ARCHITECTURE.md §13.3 l.20560 (why the lane switch would be a declared shift; it is not applied here)"
    ],
-   "builds": "The last word on the fusion gate, on whole towns: S4 + S5 + S8 at CITY on three configurations: river, coast, and relief, water none on the mountainous class. It runs after the reference score exists. Steps: (1) run the fusion harness of M1-city-05 in its timing form, alone on the reference machine, 20 seeds a configuration through M0's batches; the three stage stamps are summed per town; the figure is the p95 per configuration and the median beside it. S8 is timed as the stage it is, through its records; nothing of its inside is read. (2) Read the budget by name from the bar table: 100 ms, or what the reference-machine run re-declared. (3) Judge. Pass: write the record and stop; the golden stands. Miss: apply the first pre-decided change, outside the last wall growth stops at the class secondary, the cell settings/lanesInfillOnly of regimes.json, through a fix round on M1-net-04, which owns that table; run the statistics harness and the gate again; if it holds, the change is a declared shift: fallbackShift builds the ShiftRecord, the golden is re-signed for S5 and the cascade into store/o0.2, and in the same landing one fix round on M1-lay-02 sets OUTPUT_VERSION to o0.2. Still a miss: keep the change only if the time fell by more than its error, and re-declare the CITY model budget at the measured p95 as an amendment of D-18, for the owner's veto; the bar table's row gets the new number and its date. (4) The statistics verdict of M1-city-05 is quoted, not repeated, unless step 3 changed a cell. The record fusion-city.json holds the budget row and value read, the samples, the three verdicts, the change applied or none, the shift record's id, and the sentence for the owner if a budget moved. A contended run is stored and is not a verdict. This is the one item that may move the output after the first golden.",
+   "builds": "The last word on the fusion gate, on whole towns: S4 + S5 + S8 at CITY on three configurations: river, coast, and relief, water none on the mountainous class. It runs after the reference score exists. Steps: (1) run the fusion harness of M1-city-05 in its timing form, alone on the reference machine, 20 seeds a configuration through M0's batches; the three stage stamps are summed per town; the figure is the p95 per configuration and the median beside it. S8 is timed as the stage it is, through its records; nothing of its inside is read. (2) Read the budget by name from the bar table: 100 ms, or what the reference-machine run re-declared. (3) Judge. Pass: write the record and stop. Miss: re-declare the CITY model budget at the measured p95, inside ten seconds, decided by the seat under J618 (d) and told to the owner in one line; the bar table's row gets the new number and its date. The lane switch (settings/lanesInfillOnly) is measured on three towns and shown as a before-and-after pair; it is applied only on a new yes of the owner. (4) The statistics verdict of M1-city-05 is quoted, not repeated. The record fusion-city.json holds the budget row and value read, the samples, the three verdicts, what was shown or re-declared, and the sentence for the owner if a budget moved. A contended run is stored and is not a verdict. The golden stands in every case: no cell changes here, so no output moves. Machine time: 60 towns at CITY, in one sitting of the reference machine with M1-time-07 and the long runs of M1-time-02. The first figure for the whole sitting is that of M0's own timing phase, 4.5 to 7 idle hours, at most 8 to 12; the record says how long it took.",
    "interfaces": [
-    "plat/docs/build/timings/fusion-city/fusion-city.json: { schema: 'plat.fusion-city/1'; bar: string; budgetMs: number; budgetFrom: string; host; normalisation: number; configurations: { name: 'river' | 'coast' | 'relief'; n: number; p50Ms: number; p95Ms: number; stages: Record<'S4' | 'S5' | 'S8', number>; verdict: 'pass' | 'miss' | 'contended' }[]; fallback: 'none' | 'class boundary' | 'budget re-declared'; shift?: string; ownerLine?: string }",
-    "plat/docs/build/timings/fusion-city/README.md: the table, one picture pair before and after when the class boundary moved",
-    "commands used: corepack pnpm bench -- fusion-city --timing; corepack pnpm plat golden re-sign --shift <file>"
+    "plat/docs/build/timings/fusion-city/fusion-city.json: { schema: 'plat.fusion-city/1'; bar: string; budgetMs: number; budgetFrom: string; host; normalisation: number; configurations: { name: 'river' | 'coast' | 'relief'; n: number; p50Ms: number; p95Ms: number; stages: Record<'S4' | 'S5' | 'S8', number>; verdict: 'pass' | 'miss' | 'contended' }[]; fallback: readonly ('class boundary shown' | 'budget re-declared')[] /* empty on a pass, both on a miss */; ownerLine?: string }",
+    "plat/docs/build/timings/fusion-city/README.md: the table, and the before-and-after pair of the lane switch when it was shown",
+    "commands used: corepack pnpm bench -- fusion-city --timing; corepack pnpm picture (the pair)"
    ],
    "extends": [
     "@plat/bench:fusionCityHarness",
     "@plat/bench:FusionCityReport",
-    "@plat/testkit:timingBar",
-    "@plat/testkit:fallbackShift",
-    "@plat/testkit:resignGolden",
-    "@plat/testkit:ShiftRecord"
+    "@plat/testkit:timingBar"
    ],
    "creates": [],
    "tests": [
@@ -3419,8 +3767,8 @@
      "file": "plat/docs/build/timings/fusion-city/fusion-city.json"
     },
     {
-     "id": "declared",
-     "what": "if a cell moved: the golden check gives 0 undeclared moves and the shift record names S5; if none moved: 0 moves",
+     "id": "no moves",
+     "what": "the golden check gives 0 moves",
      "file": "plat/docs/build/timings/fusion-city/fusion-city.json"
     }
    ],
@@ -3435,7 +3783,7 @@
      "when": "here"
     },
     {
-     "bar": "the statistics verdict green again after any changed cell, 3 of 3 configurations",
+     "bar": "the statistics verdict of M1-city-05 quoted for 3 of 3 configurations",
      "id": "EX-04",
      "when": "here"
     }
@@ -3448,15 +3796,18 @@
     "M1-city-05",
     "M1-gold-03"
    ],
-   "waitsFor": [
-    "M0-t-01"
-   ],
+   "waitsFor": [],
    "choices": [
     "M1-C-0007",
     "M1-C-0037",
-    "M1-C-0042"
+    "M1-C-0042",
+    "M1-C-0005"
    ],
-   "checker": "Work one p95 from the 20 samples. Read the budget's row and date in the bar table. If a shift was made, open the before and after pictures and say in one line what changed at the edge of the town."
+   "checker": "Work one p95 from the 20 samples. Read the budget's row and date in the bar table. If the budget was missed, open the before-and-after pair of the lane switch and say in one line what it would change at the edge of the town; then see that no cell of regimes.json moved.",
+   "owns": [
+    "plat/docs/build/timings/fusion-city/",
+    "plat/docs/build/summaries/M1-city-06.json"
+   ]
   },
   {
    "id": "M1-rig-12",
@@ -3559,7 +3910,10 @@
     "M1-C-0006",
     "M1-C-0036"
    ],
-   "checker": "Pick three product rows and run them again. Check each research hash against its crossing record. Read the panel's row: it may not say passed when nobody sat."
+   "checker": "Pick three product rows and run them again. Check each research hash against its crossing record. Read the panel's row: it may not say passed when nobody sat.",
+   "owns": [
+    "plat/docs/build/rig-exit/M1/"
+   ]
   },
   {
    "id": "M1-time-07",
@@ -3571,7 +3925,7 @@
     "V09 §6.2 l.4299 and §7.1 l.4403 (T-V9-1)",
     "V12 §6 l.3097 (the rig's rows; read with §3.15.9 l.2616)"
    ],
-   "builds": "The timing verdicts of M1, a record and no code. When the reference score is written and the machine is free, one seat runs every timing harness alone, in this order: model, render, comfort, budgets. Before each it checks that no other process works; each harness brings its own idle time and calibration. For every bar one row: the bar's name, the budget and the row it was read from with its date, the machine, the samples' count, the figure, the verdict. The budget is what the table says that day; it may have been re-declared after the reference-machine run, and the row says so. A contended result, a drift over 5 % or a missing score is stored under not a verdict and the run is repeated. A miss takes the change its row of the design names, once, through a fix round of the item that owns the code, and is run again; both runs stand. For the laws the change is the law re-declared at the measured p95, a target miss, reported to the owner; a wait over ten seconds is no target miss and fails. T-V9-1's timing clause: from the empty state one press gives the first map within the first-map law + 100 ms. The low-end device: if one is lent, the settle runs on it; if none is, the clause reads not run: no device, and nothing else waits for it. The in-Chrome figures stand beside the Node ones, and the Chrome figure is the one judged where they differ by more than 15 %. The costs per metric that the budget harness prints are handed to the metric rows' owner. Output: verdicts.json, one raw file per harness, and README.md with one line a bar in plain words, misses first. Nothing here moves the model's output; the pool rule's outcome is written as configuration for the worker host.",
+   "builds": "The timing verdicts of M1, a record and no code. When the reference score is written and the machine is free, one seat runs every timing harness alone, in this order: model, render, comfort, budgets. Before each it checks that no other process works; each harness brings its own idle time and calibration. For every bar one row: the bar's name, the budget and the row it was read from with its date, the machine, the samples' count, the figure, the verdict. The budget is what the table says that day; it may have been re-declared after the reference-machine run, and the row says so. A contended result, a drift over 5 % or a missing score is stored under not a verdict and the run is repeated. A miss takes the change its row of the design names, once, through a fix round of the item that owns the code, and is run again; both runs stand. For the laws the change is the law re-declared at the measured p95, a target miss, reported to the owner; a wait over ten seconds is no target miss and fails. T-V9-1's timing clause: from the empty state one press gives the first map within the first-map law + 100 ms. The low-end device: if one is lent, the settle runs on it; if none is, the clause reads not run: no device, and nothing else waits for it. The in-Chrome figures stand beside the Node ones, and the Chrome figure is the one judged where they differ by more than 15 %. The costs per metric that the budget harness prints are handed to the metric rows' owner. Output: verdicts.json, one raw file per harness, and README.md with one line a bar in plain words, misses first. At M1 the step from ratio 2 to 1.5 softens the labels too, because the separate text layer comes with M4; the record files one picture at each ratio. Machine time: this item, M1-city-06 and the long runs of M1-time-02 share one sitting of the reference machine. The first figure is that of M0's own timing phase, 4.5 to 7 idle hours, at most 8 to 12; README.md says how long it took. Nothing here moves the model's output; the pool rule's outcome is written as configuration for the worker host.",
    "interfaces": [
     "plat/docs/build/timings/M1/verdicts.json: { schema: 'plat.timing-verdicts/1'; host; referenceScore: { score: number; writtenBy: string }; rows: { bar: string; clause?: string; budget: number; unit: string; budgetFrom: string; value: number | null; n: number; engine: 'node' | 'chrome'; verdict: 'pass' | 'miss' | 'target miss' | 'reported' | 'not run'; change?: string; raw: string }[]; pool: { rung: string; outcome: string }[] }",
     "plat/docs/build/timings/M1/raw/<harness>.json: the harness's own output, unedited",
@@ -3703,7 +4057,6 @@
     "M1-gold-03"
    ],
    "waitsFor": [
-    "M0-t-01",
     "crossing: the reference machine free for the timing phase",
     "crossing: a low-end device of the i3-10110U class for R12-7"
    ],
@@ -3712,7 +4065,11 @@
     "M1-C-0007",
     "M1-C-0078"
    ],
-   "checker": "Take three rows and work the verdict from the raw file. Check the host record and the reference score's writer. Read every budget's source and date: a figure typed into the record by hand is a fail."
+   "checker": "Take three rows and work the verdict from the raw file. Check the host record and the reference score's writer. Read every budget's source and date: a figure typed into the record by hand is a fail.",
+   "owns": [
+    "plat/docs/build/timings/M1/",
+    "plat/docs/build/summaries/M1-time-07.json"
+   ]
   }
  ]
 }

@@ -10,6 +10,8 @@ R = {r['id']: r for k in ('handdowns', 'compounding', 'gaps') for r in h[k]}
 R.update({s['id']: s for s in L('refresh/shares.json')['shares']})
 B = {b['id']: b for b in L('refresh/bars.json')['bars']}
 ch = [l for l in open(F + '/choices-M1.md') if l.startswith('| M1-C')]
+DESIGN = '6789ae51'  # the commit whose line numbers the plan uses; at M0's close the commit M1 is bound on takes its place
+if sys.argv[1:]: print(f'Line numbers l.<n> are those of the design at commit {DESIGN}: git show {DESIGN}:docs/ARCHITECTURE.md (or the volume that is named)')
 for a in sys.argv[1:]:
     i = ix[a]
     print(f"\n=== {a} {i['title']}"); print(json.dumps({k: v for k, v in i.items() if k not in ('id', 'title')}, ensure_ascii=False))

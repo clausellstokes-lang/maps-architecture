@@ -66,7 +66,7 @@ Each family: the clauses it owns (number, short name, mark), what it builds on f
 - **Builds on (M0):** M0-a-16 (façade stubs `transientArena` / `readBack` / `release`, `notBuilt('M6-P')`, C-0041; not landed); M0-a-07 (landed; defers the transient arena's writers to M6-P); M0-a-09 (tileRings; not landed); M0-a-02, M0-a-06 (landed; arena, overlay); M0-a-10 (landed; defers Poisson, C-0182); M0-d-02 (H128 / H32, landed).
 - **M-1 needs:** none.
 - **Cross-refs:** 125's consumer is F16 (§8.1's render hash); 123's consumer is F16 (stamp tiles, §8.10; ledger W11); 109's pool half is F18.
-- **Carries:** the **transient-arena discrepancy** (clause 38; §16 names it M1, `M0.md` §4b / M0-a-07 / M0-a-16 stage it to M6-P; building it at M1 re-tags M0-a-16's stubs and needs a choices row). Ledger gap K56 (C-0177, roles.json version 2 naming the simple-ring roles) has no clause; it is kernel-shaped and is parked here for the build spec to place.
+- **Carries:** the **transient-arena discrepancy** (clause 38; §16 names it M1, `M0.md` §4b / M0-a-07 / M0-a-16 stage it to M6-P; building it at M1 re-tags M0-a-16's stubs and needs a choices row). Ledger gap K56 (C-0177, roles.json, the next version naming the simple-ring roles) has no clause; it is kernel-shaped and is parked here for the build spec to place.
 
 ### F02 Model schema and registry — `@plat/model`
 
@@ -301,7 +301,7 @@ Every row is already in `scope.json`'s *discrepancies* or `m0-deferrals.md` §4 
 | the hinterland unit (M0-e-04 → M1; M0-x-02 splits M1 / M6-U; §14: `@plat/layout`) | ledger gap W64 | F08 / F12 | its M1 part, if any |
 | calibrate's browser parts and the host record's `browser` field (M0-f-01, split M1 / M4) | ledger gaps W69, K18, K38 | F18 / F26 | its M1 part |
 | `plat/assets`' files and the fonts' name tables (M0-k-06) | ledger gap W93 | F15 / F16 | which family ships the assets |
-| roles.json version 2 naming the simple-ring roles (M0-a-05, C-0177) | ledger gap K56 | F01 | whether M1 |
+| roles.json, the next version naming the simple-ring roles (M0-a-05, C-0177) | ledger gap K56 | F01 | whether M1 |
 | C-0156's §12.10 budget register | K43 note | F05 | whether M1 |
 | `build_sitting.py`, `check_t3.py`, `check_t6.py` (W2 names them; research-side) | volume-shares.md note | F24 | location and author under the clean room |
 | V08's M1 items, if any | volume-shares.md "V08 not read" | — | an owner read, or a seat whose milestone builds V08 |
