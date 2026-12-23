@@ -27,7 +27,7 @@ if __name__=='__main__':
             key='all' if t=='all' else 'template-'+t
             L=[a/1e4 for h,s in leaf.items() if t in('all',TPL[h]) for a in s]
             print(f"| reference | – | {fm([refq(t,p) for p in(.1,.5,.9)])} | {D.get(t,'not in the files')} | – | {1e4*len(L)/sum(L):.2f} (leaves of the recorded faces) | {next(r['values']['p50'] for r in b if r['id']=='ng/medium/junction.share4/'+key):.3f} | {next((r['values']['p50'] for r in b if r['id']=='ng/medium/block.countTemplate/'+key),'–')} | {ROW[key]['values']['n']} | – |")
-            for s,f in(('0','today'),('0.25','0.25'),('0.5','0.5'),('0.75','0.75'),('1','cells')):
+            for s,f in(('0','today'),('0.25','0.25'),('0.5','0.5'),('0.6667','0.6667'),('0.75','0.75'),('1','cells')):
                 p=f'{W}/hoods/{f}-{pr}.json'
                 if not os.path.exists(p+'.judge'): continue
                 R=json.load(open(p)); S=collections.defaultdict(list); X=[]; bad=0; J=json.load(open(p+'.judge'))
