@@ -1,0 +1,33 @@
+control -> GREEN
+m1 no merge across a street -> red: count, scrap, street
+m2 a feature's district merges across a street -> red: street
+m3 the merge crosses every barrier -> red: pocket, street
+m4 no pocket -> red: pocket, scrap
+m5 every partnerless district a pocket -> red: pocket, scrap
+m6 the seat may be a speck -> red: seat
+m7 the largest seat -> red: seat
+m8 no limit -> red: cap
+m9 the limit in seed order -> red: cap
+m10 no count step -> red: count
+m11 the count step to N_d -> red: count, street
+m12 the stop dropped -> red: count, scrap
+m13 the largest union -> red: count
+m14 blind to the band's top -> red: count
+m15 blind to wards -> red: count
+m16 a pocket joins across the wall line -> red: pocket
+m17 the stop counts the scraps -> red: scrap
+m18 a strip across the wall first -> red: pocket
+m19 the count step crosses every barrier -> red: count
+m20 the count step makes a hole -> red: count
+m21 the lower seed order survives -> red: count
+m22 no reach -> red: seat
+m23 the walk crosses the wall line -> red: seat
+m24 the market's face not kept -> red: seat
+m25 two wards a seat -> red: seat
+m26 none of the wards kept at N_d 1, 2 -> red: seat
+m27 the walk crosses water -> red: seat
+m28 the walk leaves the anchor's side -> red: seat
+m29 a scrap across a street and a setback line stays (both sites) -> red: pocket
+m30 the shortest edge first -> red: street
+m31 the district before the strip of the scrap's side -> red: pocket
+m32 a strip across a street refused -> red: pocket

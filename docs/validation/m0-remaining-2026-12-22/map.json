@@ -1,0 +1,2022 @@
+{
+ "taken": "2026-12-22 19:10Z",
+ "rows": [
+  {
+   "q": "Q39",
+   "part": "fabric half",
+   "owed": "S8's district batches go through the runner's batch door so the report counts them.",
+   "carrier": "M0-b-03 S9 LINE 1, after M0-x-04 S4 LINE 1 (child ES)",
+   "carrier_state": "bound",
+   "proof": "Both entries' LINE 1 read; queue STATE J832 'the fabric half BOUND - M0-b-03 S9 LINE 1'. S9 waits for the seat's word.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q44",
+   "part": "router class (fifth pass)",
+   "owed": "The fifth pass passes its closing check and lands.",
+   "carrier": "M0-a-05 S16 (EG)",
+   "carrier_state": "running",
+   "proof": "specs.json M0-a-05 S16 'LINE 1 (the fifth pass)'; the closing check's lane is running.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q44",
+   "part": "census residual with a route or a proof",
+   "owed": "The routable refusals commit, the rest that can be proved keep a certificate, the seven mutants are pinned.",
+   "carrier": "M0-a-05's residual round S18 (child EV, Q216)",
+   "carrier_state": "waiting for a landing",
+   "proof": "Q216 STATE J837; round-s18.py LINES 1, 3 and 5 on wip/child-a05residual @ 290317a5; waits for S16's landing.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q49",
+   "part": "whole",
+   "owed": "The nightly and milestone receipts are run whole.",
+   "carrier": "end-of-phase batch",
+   "carrier_state": "end of phase",
+   "proof": "Queue STATE J800.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q51",
+   "part": "whole",
+   "owed": "API.md's Appendix B is regenerated and the test's list AFTER_APPENDIX_B is emptied.",
+   "carrier": "session/appendix-b-1",
+   "carrier_state": "landed 73ec0e16",
+   "proof": "plat api-surface.test.ts:49-51 still holds the list; API.md stands in no item's owns (M0-work.json); searched the bound entries, the drafts, the contracts drafts, HANDOFF and the ledger. FB's H-054 sends it to M1 without a ruling.",
+   "launchable_now": false,
+   "proposal": "The session, with a scope on M0-a-01's api-surface.test.ts: regenerate Appendix B and empty the list; pin: the test green with an empty list and red when one name is dropped from the appendix. Size S. Join it with the API.md seam at EJ's landing if that comes first."
+  },
+  {
+   "q": "Q62",
+   "part": "R-12",
+   "owed": "R-12 lands with the router round.",
+   "carrier": "M0-a-05 S16 (EG)",
+   "carrier_state": "running",
+   "proof": "S16's entry, 'LINE 8 (R-12)' named confirmed.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q64",
+   "part": "B2 sliver (integrated 253, 476)",
+   "owed": "A thin face is labelled from the operands' exact winding, not from the walk.",
+   "carrier": "M0-a-08 S6 (ER), LINE 1",
+   "carrier_state": "drafting",
+   "proof": "wip/child-a08s6 docs/validation/spec-a08-s6-2026-12-22/round.py LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q64",
+   "part": "routable inputs (integrated 310, 751; flat 3, 8, 10, 11, 16)",
+   "owed": "They commit by the gate route.",
+   "carrier": "M0-a-05's residual round S18 (EV), LINE 1",
+   "carrier_state": "waiting for a landing",
+   "proof": "EV README sections 3 and 9 (1): all stay routable and stay LINE 1's pins.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q64",
+   "part": "no-route inputs (integrated 999; relief-60 183 in both configurations)",
+   "owed": "The overlay lays no wedge that nobody can cross.",
+   "carrier": "M0-a-08 S6 (ER) or its next round, by Q222",
+   "carrier_state": "drafting",
+   "proof": "Queue row Q222 routes it; ER's round.py has no line for Q222 yet.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q69",
+   "part": "(a) reparent's early return",
+   "owed": "reparent returns at once when no live finer record exists.",
+   "carrier": "the re-profile, then a round of M0-a-05",
+   "carrier_state": "waiting for a landing",
+   "proof": "docs/HANDOFF.md:106; J800 (6).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q69",
+   "part": "(d) one neighbour set per vertex",
+   "owed": "clearanceProblem and twinOf build one neighbour set per vertex.",
+   "carrier": "the re-profile, then a round of M0-a-05",
+   "carrier_state": "waiting for a landing",
+   "proof": "docs/HANDOFF.md:106; J800 (6).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q69",
+   "part": "(b) faces-only query",
+   "owed": "A faces-only query reads one level and every query skips empty levels.",
+   "carrier": "M0-a-03 S2 LINE 2 (ET)",
+   "carrier_state": "drafting",
+   "proof": "ET's round draft, LINE 2.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q69",
+   "part": "(c) gridCandidates",
+   "owed": "gridCandidates runs without a Set and a cell array per call.",
+   "carrier": "M0-a-03 S2 LINE 1 (ET)",
+   "carrier_state": "drafting",
+   "proof": "ET's round draft, LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q74",
+   "part": "RQ2 shape role (= Q79)",
+   "owed": "The shape role lands.",
+   "carrier": "M0-a-02 S4 with M0-a-06 S10 (EJ)",
+   "carrier_state": "running",
+   "proof": "M0-a-02 S4 LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q76",
+   "part": "whole",
+   "owed": "The row's fix passes its check and lands.",
+   "carrier": "M0-a-06 S10 LINE 3 (EJ)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 3 read; closing check running.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q77",
+   "part": "whole, with the mutants MK and ML",
+   "owed": "The router line and its two mutants land.",
+   "carrier": "M0-a-05 S16 LINE 3 (LINE 6 confirmed)",
+   "carrier_state": "running",
+   "proof": "S16's entry names MK and ML.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q78",
+   "part": "whole",
+   "owed": "The oracle test in tx and the scoped design sentence land.",
+   "carrier": "M0-a-06 S10 LINE 4 (EJ)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 4; rulings-final.md R14.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q79",
+   "part": "registry row",
+   "owed": "The role's registry row lands.",
+   "carrier": "M0-a-02 S4 (EJ), passed but not landed",
+   "carrier_state": "running",
+   "proof": "M0-a-02 S4 LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q79",
+   "part": "tx maintenance and strip",
+   "owed": "tx keeps and strips the shape row.",
+   "carrier": "M0-a-06 S10 LINES 1, 2 and 6 (EJ)",
+   "carrier_state": "running",
+   "proof": "Entry read; closing check started 18:48Z.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q79",
+   "part": "the write (leg 3)",
+   "owed": "insertChain writes the shape row.",
+   "carrier": "RQ2's third leg, a round of M0-a-05",
+   "carrier_state": "waiting for a landing",
+   "proof": "docs/validation split-2026-11-13/README.md; drafted by EV after the residual.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q83",
+   "part": "router class",
+   "owed": "The router's refusals on the row's set land as commits.",
+   "carrier": "M0-a-05 S16 LINE 4 (e) (EG)",
+   "carrier_state": "running",
+   "proof": "S16's entry.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q83",
+   "part": "residual and the trio's class-C case",
+   "owed": "The routable rest commits.",
+   "carrier": "M0-a-05's residual round S18 LINE 1 (EV)",
+   "carrier_state": "waiting for a landing",
+   "proof": "round-s18.py: 'Q211's chain and the trio's class-C case are routable'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q83",
+   "part": "B2 (integrated 253, 476)",
+   "owed": "The thin face takes its exact label.",
+   "carrier": "M0-a-08 S6 LINE 1 (ER)",
+   "carrier_state": "drafting",
+   "proof": "Queue row J820; round.py LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q85",
+   "part": "conditional move of the narration guard",
+   "owed": "The guard moves only if a second one is added.",
+   "carrier": "M1 by J800",
+   "carrier_state": "later milestone",
+   "proof": "J800: 'closed for M0: ruled and conditional on a second guard that M0 does not add'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q90",
+   "part": "whole (the KEPT_DEEP count)",
+   "owed": "The class is counted at the B-FUZZ and CITY seeds; zero closes the row.",
+   "carrier": "M0-a-09 S22 LINE 6 (EW); a non-zero count is a fix line of S23",
+   "carrier_state": "running",
+   "proof": "Queue STATE J811; S22 LINE 6 read.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q92",
+   "part": "(a)",
+   "owed": "The tests that show the star faces end cut, slit or court.",
+   "carrier": "M0-b-03 S9 LINE 5 (ES)",
+   "carrier_state": "bound",
+   "proof": "S9's entry names Q92 (a); STATE J832.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q95",
+   "part": "whole",
+   "owed": "The row's fix passes its check and lands.",
+   "carrier": "M0-a-06 S10 LINE 5 (EJ)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 5.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q102",
+   "part": "whole",
+   "owed": "The fabric fix of RL6.",
+   "carrier": "M0-b-03 S9 LINE 4 (ES)",
+   "carrier_state": "bound",
+   "proof": "S9's entry names it with Q109 and Q117 (i).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q107",
+   "part": "whole",
+   "owed": "Re-measured on the shifted tree, then closed or routed on.",
+   "carrier": "M0-a-09 S23, then the session's 1 000-seed fusion run",
+   "carrier_state": "waiting for a landing",
+   "proof": "S23 draft's session clause: 're-measured by the session's 1 000-seed run and closed or re-routed on it'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q108",
+   "part": "planner half",
+   "owed": "The planner's half of RL7.",
+   "carrier": "M0-b-02 S3 LINE 1 (ES, leg 2)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q108",
+   "part": "fabric half",
+   "owed": "The fabric's half of RL7.",
+   "carrier": "M0-b-03 S9 LINE 2 (ES)",
+   "carrier_state": "bound",
+   "proof": "Entry's LINE 2.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q109",
+   "part": "whole",
+   "owed": "The fabric fix with Q102.",
+   "carrier": "M0-b-03 S9 LINE 4 (ES)",
+   "carrier_state": "bound",
+   "proof": "Entry's LINE 4.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q110",
+   "part": "(c) bend tip",
+   "owed": "Re-measured on the shifted tree.",
+   "carrier": "M0-a-09 S23, then the session's 1 000-seed fusion run",
+   "carrier_state": "waiting for a landing",
+   "proof": "S23 draft's session clause.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q110",
+   "part": "the ring way's first corner, commit-time depth, draw 268",
+   "owed": "Three cases re-measured.",
+   "carrier": "M0-a-09 S23, at its binding",
+   "carrier_state": "waiting for a landing",
+   "proof": "J800 (5); rulings-after-measurement 'Owed at the bindings'. S23's draft itself names only part (c).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q111",
+   "part": "whole",
+   "owed": "Closes as moot when S23 lands.",
+   "carrier": "M0-a-09 S23",
+   "carrier_state": "waiting for a landing",
+   "proof": "S23 draft: 'Q111 ... and Q178 (a) close as moot at the landing'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q117",
+   "part": "acute tip (fusion 24) and band needles (integrated 11, 36)",
+   "owed": "Re-measured on the shifted tree.",
+   "carrier": "M0-a-09 S23, then the session's 1 000-seed fusion run",
+   "carrier_state": "waiting for a landing",
+   "proof": "S23 draft: 'Q117's tip and band-needle classes are re-measured'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q117",
+   "part": "fusion 23",
+   "owed": "The case is settled in the plan-first form.",
+   "carrier": "plan-first S8 (EY)",
+   "carrier_state": "drafting",
+   "proof": "J837 (5) gives it to EY; EY's folder does not name Q117 yet.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q117",
+   "part": "(i) fusion 25, integrated 38",
+   "owed": "The two fabric cases.",
+   "carrier": "M0-b-03 S9 LINE 4 (ES)",
+   "carrier_state": "bound",
+   "proof": "Entry: 'Q102 with Q117's two (i) cases (RL6) and Q109'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q118",
+   "part": "whole",
+   "owed": "The work limits are re-fitted.",
+   "carrier": "M0-f-03b S2 (the reader, child EM); M0-f-03b S3 (the re-fit, end-of-phase batch)",
+   "carrier_state": "bound (J840)",
+   "proof": "Queue STATE J800: waits on M0-f-03b S2, after round 4 and the final site-summary re-run.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q119",
+   "part": "whole",
+   "owed": "A ruling on what a refused lane leaves.",
+   "carrier": "M0-b-03's round after the plan-first form",
+   "carrier_state": "waiting for a landing",
+   "proof": "J832; S9's entry says 'NOT this round's: Q119'. Only the queue row holds it; EY's folder does not name it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q121",
+   "part": "whole",
+   "owed": "The record shape before the first golden; the catalogue rows later.",
+   "carrier": "M1 / M2a, rows at M6-P, by J592",
+   "carrier_state": "later milestone",
+   "proof": "Queue row: 'the shape before M2a; the rows at M6-P'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q126",
+   "part": "round A",
+   "owed": "The derived kerb behind its switch lands.",
+   "carrier": "M0-a-09 S22 LINES 1-4 and 7 (EW)",
+   "carrier_state": "running",
+   "proof": "Entry read; the lane's last chain is running.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q126",
+   "part": "round B",
+   "owed": "The derived kerb becomes the served one, a declared shift.",
+   "carrier": "M0-a-09 S23 LINE 1",
+   "carrier_state": "waiting for a landing",
+   "proof": "S23 draft LINE 1; J824: EY's keep / moot list decides what is left of it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q127",
+   "part": "seen marks and faces-only query",
+   "owed": "The two index lines.",
+   "carrier": "M0-a-03 S2 LINES 1 and 2 (ET)",
+   "carrier_state": "drafting",
+   "proof": "ET's round draft.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q127",
+   "part": "the coarse grid, the rebuild and item 987 (d)'s bars",
+   "owed": "Built or ruled out on the draft's figures.",
+   "carrier": "M0-a-03 S2's draft and choices row; the session rules at the binding (ET)",
+   "carrier_state": "drafting",
+   "proof": "ET's round draft.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q128",
+   "part": "round 4",
+   "owed": "S8 reaches its exit figure.",
+   "carrier": "round 4 (M0-b-03 S10, M0-b-02 S4, M0-a-10 S3) or the plan-first form (EY)",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue row, J823; J824.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q128",
+   "part": "the numbers",
+   "owed": "The measured p95 figures and the re-declaration.",
+   "carrier": "owner (Mac), then the re-budget",
+   "carrier_state": "owner",
+   "proof": "Queue row: 'the NUMBERS on the Mac's p95s'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q129",
+   "part": "whole",
+   "owed": "S5's cost comes down.",
+   "carrier": "the plan-first S5 / S4 trial (FA)",
+   "carrier_state": "drafting",
+   "proof": "Queue STATE J831.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q130",
+   "part": "whole",
+   "owed": "S4's cost comes down.",
+   "carrier": "the plan-first S5 / S4 trial (FA)",
+   "carrier_state": "drafting",
+   "proof": "Queue STATE J831.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q135",
+   "part": "the kernel's dry run",
+   "owed": "A plan that commits nothing replaces the batch the kernel always rejects.",
+   "carrier": "M0-a-06 S11 LINE 2 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "S11's text; J803: bound when M0-a-06 S10 has landed.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q135",
+   "part": "the consumer",
+   "owed": "traceStage uses the dry run.",
+   "carrier": "M0-c-04 S8 LINE 1 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "S8's text, LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q136",
+   "part": "values",
+   "owed": "The values are set by the later milestones.",
+   "carrier": "M5 / M6a / M6-P / M6-E / M-CAL, by J668",
+   "carrier_state": "later milestone",
+   "proof": "J668.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q142",
+   "part": "whole",
+   "owed": "The far tier's breadth is pinned (FAR1).",
+   "carrier": "M0-a-05 S16 LINE 9 (EG)",
+   "carrier_state": "running",
+   "proof": "S16's entry names Q142 / FAR1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q145",
+   "part": "whole",
+   "owed": "refuseNotBuilt is exported and Milestone widened, or the stub is ruled lawful.",
+   "carrier": "M0-a-16's held API rows, after the owner's Mac steps",
+   "carrier_state": "owner",
+   "proof": "Queue STATE J722 (5).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q152",
+   "part": "whole",
+   "owed": "The six declared red bands tests are each judged again on the shifted tree.",
+   "carrier": "M0-a-09 S23 LINE 4",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue STATE J795; S23 draft LINE 4.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q163",
+   "part": "whole, with K6-3, K6-7 and K6-10",
+   "owed": "The scan item's lines land.",
+   "carrier": "M0-k-06 S2 LINES 3, 4 and 5 (EZ)",
+   "carrier_state": "running",
+   "proof": "Queue STATE J828: 'BOUND - M0-k-06 S2 LINES 3 and 4 ... as LINE 5'; entry read. ADDED: the map missed it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q170",
+   "part": "whole",
+   "owed": "The split stamp is built only if the re-budget asks for a sub-stage figure.",
+   "carrier": "owner (Mac), then the timing phase's own pass",
+   "carrier_state": "owner",
+   "proof": "Queue STATE J800.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q171",
+   "part": "whole",
+   "owed": "Decided with the re-budget.",
+   "carrier": "owner (Mac), then the re-budget",
+   "carrier_state": "owner",
+   "proof": "Q170's STATE: 'with Q171 and Q128's numbers'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q172",
+   "part": "whole",
+   "owed": "Carried.",
+   "carrier": "M1 by J749",
+   "carrier_state": "later milestone",
+   "proof": "J749.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q173",
+   "part": "the enceinte's fix",
+   "owed": "The trace's fix passes its closing check and lands; the relief-60 seed 277 fixture is kept.",
+   "carrier": "M0-c-02 S7 LINE 1 (EH)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 1; closing check started 18:38Z. The seed 277 fixture stands only in the queue row (J835), not in the entry.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q173",
+   "part": "the growth reproduction",
+   "owed": "q173.test.ts is moved from refusal to commit.",
+   "carrier": "M0-c-04 S7 LINE 1 (EH)",
+   "carrier_state": "running",
+   "proof": "Entry: 'LINE 1 - the DECLARED MOVE of test/growth/s5ab/q173.test.ts'. It starts when the first leg is done.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q175",
+   "part": "(a)",
+   "owed": "The in-run start marker.",
+   "carrier": "M1 by J800",
+   "carrier_state": "later milestone",
+   "proof": "Queue STATE J800: CARRIED to M1 with Q158; closed for M0.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q176",
+   "part": "(a)",
+   "owed": "May a lawful archive hold a live id?",
+   "carrier": "M1 by J753",
+   "carrier_state": "later milestone",
+   "proof": "Queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q176",
+   "part": "(b)",
+   "owed": "The first-push order is asserted.",
+   "carrier": "M0-b-03 S9 LINE 6 (child ES)",
+   "carrier_state": "bound (J840)",
+   "proof": "Queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q177",
+   "part": "(a)",
+   "owed": "The 1 000-seed edge record is written.",
+   "carrier": "end-of-phase batch (Q49's)",
+   "carrier_state": "end of phase",
+   "proof": "Queue row: 'required before M0's exit as a receipt'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q177",
+   "part": "(b)",
+   "owed": "The report names the six deferred classes.",
+   "carrier": "session/notes-rows-1, edit 8",
+   "carrier_state": "running",
+   "proof": "Queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q178",
+   "part": "(a)",
+   "owed": "Closes as moot when S23 lands.",
+   "carrier": "M0-a-09 S23",
+   "carrier_state": "waiting for a landing",
+   "proof": "S23 draft's session clause.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q178",
+   "part": "(b)",
+   "owed": "The row's pin.",
+   "carrier": "M0-a-09 S22 LINE 5 (EW)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 5.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q178",
+   "part": "(d) rows 178 and 197 (the tip rule's bound)",
+   "owed": "The bound is pinned by hand.",
+   "carrier": "M0-a-09 S22 LINE 8 (6) (EW)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 8 (6); Q191's STATE.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q178",
+   "part": "(d) rows 184, 182 and 196",
+   "owed": "The on-vertex literal, one home for the line test, and three equivalent mutants recorded.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "0 hits for exactStraightOn, PX0 and on-vertex in S22 and the S23 draft; on wip/child-a09s22 exactStraightOn still stands alone at arr/kerb.ts:3454.",
+   "launchable_now": false,
+   "proposal": "M0-a-09, one line in S23 beside L10 (ii): one home for the line test and a hand literal for the on-vertex row; pin: red when that row is dropped, the three equivalents recorded. Size S."
+  },
+  {
+   "q": "Q180",
+   "part": "(c) the readers' X(F) line",
+   "owed": "The readers hand the skeleton the served exact region, one graph per connected piece.",
+   "carrier": "end-of-phase batch (M0-e-06's round after S5, M0-c-06's corpusSpine re-fold)",
+   "carrier_state": "end of phase",
+   "proof": "Queue STATE J800; HANDOFF:106; J833 adds the proposal on corpus uses.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q180",
+   "part": "(d) the final summary re-run",
+   "owed": "The final summaries are run again.",
+   "carrier": "end-of-phase batch",
+   "carrier_state": "end of phase",
+   "proof": "Queue row: '(d) STANDS'; J800.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q180",
+   "part": "(e)",
+   "owed": "The row's last part, with the final summaries.",
+   "carrier": "end-of-phase batch",
+   "carrier_state": "end of phase",
+   "proof": "HANDOFF:106; J800.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q181",
+   "part": "main",
+   "owed": "Rule 3 (b) reads a run as a row in common.",
+   "carrier": "Q181's round (M0-a-06 S12, M0-a-13 S4)",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF:105; J786; after the RQ2 round.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q181",
+   "part": "N-13's kin",
+   "owed": "Measured at that round's spec.",
+   "carrier": "Q181's round, at its spec",
+   "carrier_state": "waiting for a landing",
+   "proof": "J800: 'Q181's kin - measured at that round's spec'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q182",
+   "part": "(a), the same duty as Q215 (a) R17 (a)",
+   "owed": "decode refuses a row whose role is newer than its chunk's registry version, pinned.",
+   "carrier": "Q181's round (HANDOFF:105), as an added leg of M0-a-15",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF:105 puts Q182 (a) there. Thin: io/decode.ts is M0-a-15's and neither named leg owns it; name the leg at the binding.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q182",
+   "part": "(b)",
+   "owed": "Carried.",
+   "carrier": "M1 by J776",
+   "carrier_state": "later milestone",
+   "proof": "J776.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q183",
+   "part": "docs",
+   "owed": "The document sentences.",
+   "carrier": "session seams at M0-a-06 S10's landing",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF's seam list for EJ.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q183",
+   "part": "the two messages",
+   "owed": "Two message texts are corrected.",
+   "carrier": "Q181's round, added legs of M0-a-02 and M0-a-16",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF:105; the legs are not yet named.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q184",
+   "part": "(a)",
+   "owed": "The row's first part.",
+   "carrier": "Q181's round, added leg of M0-a-14",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF:105; the leg is not yet named.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q184",
+   "part": "(b)",
+   "owed": "The row's second part.",
+   "carrier": "Q181's round, added leg of M0-a-04",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF:105; the leg is not yet named.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q185",
+   "part": "whole",
+   "owed": "The seeds file passes at reduced strength.",
+   "carrier": "M0-c-02 S7 LINE 2 (EH)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 2; describe.runIf(FULL) stands on wip/child-c02s7b.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q187",
+   "part": "(a)",
+   "owed": "With Q173's fix.",
+   "carrier": "M0-c-02 S7 LINE 1 (EH)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q187",
+   "part": "(b)",
+   "owed": "The row's fix lands.",
+   "carrier": "M0-c-03 S5 LINE 1 (EQ)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 1; its chain is running.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q187",
+   "part": "(d)",
+   "owed": "The growth line.",
+   "carrier": "M0-c-04 S7 LINE 2 (EH)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 2.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q188",
+   "part": "(a)",
+   "owed": "A reader line of M0-e-06.",
+   "carrier": "end-of-phase batch (M0-e-06's round after S5)",
+   "carrier_state": "end of phase",
+   "proof": "HANDOFF:106. The round is still to be written; put note 28 of M0-e-06-notes.md (mutant K8, a sample in an unowned face) in it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q188",
+   "part": "(b)",
+   "owed": "A reader line of M0-e-06.",
+   "carrier": "end-of-phase batch (M0-e-06's round after S5)",
+   "carrier_state": "end of phase",
+   "proof": "HANDOFF:106.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q189",
+   "part": "(d)",
+   "owed": "Carried with Q150.",
+   "carrier": "M1 by J783",
+   "carrier_state": "later milestone",
+   "proof": "Queue row: '(d) stays M1's, with Q150'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q190",
+   "part": "(d) the refusal",
+   "owed": "The later-rung refusal.",
+   "carrier": "M1 by RL2 / J784",
+   "carrier_state": "later milestone",
+   "proof": "J784.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q190",
+   "part": "(d) the reading owed with Q173",
+   "owed": "Cell 1918289972 is derived again on M0-c-02 S7's tree.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "The cell stands in the ledger only at J611, J615, J750 and J784, in no spec but M0-c-01 S6, and only in older note sections on wip/child-c02s7b.",
+   "launchable_now": false,
+   "proposal": "The session, at M0-c-02 S7's landing: derive the cell once; pin the commit, or record the later-rung text beside J784's ruling. Size S."
+  },
+  {
+   "q": "Q191",
+   "part": "whole",
+   "owed": "The control and the floors are restated and the three seeds fixed.",
+   "carrier": "M0-a-09 S22 LINE 8 (EW)",
+   "carrier_state": "running",
+   "proof": "Queue STATE J814; entry's LINE 8.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q193",
+   "part": "(b)",
+   "owed": "What the land wedge beside a grazing river is.",
+   "carrier": "M1 by J800",
+   "carrier_state": "later milestone",
+   "proof": "Queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q193",
+   "part": "the closing check's two surviving mutants (K8, K9)",
+   "owed": "The sliver boundary and the winding are pinned.",
+   "carrier": "M0-e-03 S6 LINE 2 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue STATE J805; S6's text, LINE 2.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q194",
+   "part": "whole",
+   "owed": "removeEdges and rekey no longer throw on a stretch ending at a finer vertex.",
+   "carrier": "M0-a-06 S12 (Q181's round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue row: 'bound with Q181's round'. The row still says S11; the number moved to S12.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q195",
+   "part": "whole",
+   "owed": "A count at CITY decides between a row and a note.",
+   "carrier": "Q181's round, on a count",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q196",
+   "part": "whole",
+   "owed": "sameRun reads the same run notion as the amended rule.",
+   "carrier": "M0-a-13 S4 (Q181's round, leg 2)",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q197",
+   "part": "(a) with N-s8c-1's wording",
+   "owed": "The medial line validates on the river faces; one wrong word in engine.ts's header.",
+   "carrier": "M0-a-11 S9 (FC)",
+   "carrier_state": "drafting",
+   "proof": "Queue STATE J835; docs/validation/spec-a11-s9-2026-12-22/BRIEF.md.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q197",
+   "part": "(d)",
+   "owed": "The validated graph with two crossing arcs.",
+   "carrier": "M0-a-11 S9 (FC)",
+   "carrier_state": "drafting",
+   "proof": "BRIEF.md, 'What to do' point 6.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q199",
+   "part": "whole",
+   "owed": "A refused child read refuses the cut.",
+   "carrier": "M0-b-03 S9 LINE 3 (ES)",
+   "carrier_state": "bound",
+   "proof": "Queue STATE J832; entry's LINE 3.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q200",
+   "part": "(a)",
+   "owed": "The four seeds are turned to commits.",
+   "carrier": "M0-c-04 S7 LINE 1 (EH)",
+   "carrier_state": "running",
+   "proof": "Queue row; entry's LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q200",
+   "part": "(c)",
+   "owed": "The row's third part.",
+   "carrier": "M0-c-04 S7 LINE 3 (EH)",
+   "carrier_state": "running",
+   "proof": "Queue row; entry's LINE 3.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q200",
+   "part": "(g)",
+   "owed": "The pin is stated against the reading the test computes itself.",
+   "carrier": "M0-c-04 S7 LINE 4 (EH)",
+   "carrier_state": "running",
+   "proof": "Queue row; entry's LINE 4.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q202",
+   "part": "(1) the seven pins",
+   "owed": "The re-pinned seeds land.",
+   "carrier": "M0-c-02 S7 (EH), by message, not in the entry",
+   "carrier_state": "running",
+   "proof": "Read on wip/child-c02s7b: s5seeds.test.ts holds seeds 1, 31; 20, 44, 67; RIVER_N 1, 6 as commits, each cell naming Q202.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q203",
+   "part": "(b)",
+   "owed": "The wording of the top-up sentence.",
+   "carrier": "M0-c-05 S7 LINE 3 (child EM)",
+   "carrier_state": "bound (J840)",
+   "proof": "No entry, draft or hand-off line names it; M0-c-05 S6 closed (a) only.",
+   "launchable_now": false,
+   "proposal": "The session or M0-c-05 S7: correct the one sentence; pin: none, text only. Size S."
+  },
+  {
+   "q": "Q203",
+   "part": "N-s6c-1",
+   "owed": "Standing end rows as snap targets are unpinned.",
+   "carrier": "M0-c-05 S7 LINE 1 (child EM)",
+   "carrier_state": "bound (J840)",
+   "proof": "plat/docs/build/checks/M0-c-05-notes.md:840-842 (growth proposals.ts:397); no queue row or entry holds it.",
+   "launchable_now": false,
+   "proposal": "M0-c-05 S7, tests only: a hand case through growthArea; pin: the mutant I-area red. Size S."
+  },
+  {
+   "q": "Q203",
+   "part": "N-s6c-2",
+   "owed": "The rim door is never run by a test.",
+   "carrier": "M0-c-05 S7 LINE 2 (child EM)",
+   "carrier_state": "bound (J840)",
+   "proof": "plat/docs/build/checks/M0-c-05-notes.md:840-842 (capacity.ts:359); no queue row or entry holds it.",
+   "launchable_now": false,
+   "proposal": "M0-c-05 S7, tests only: a hand case with opts.demand that takes the rim door; pin: red when the door is removed. Size S."
+  },
+  {
+   "q": "Q204",
+   "part": "(a)",
+   "owed": "Three guards of the observer have no pin.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "S22's entry has 0 hits for Q204, localXWrong or k1; on wip/child-a09s22 only the unplanted zero counters are read (observer.test.ts:578).",
+   "launchable_now": false,
+   "proposal": "M0-a-09, one tests-only line in S23 or a word to EW: plant one fault per guard; pin: OB4, LA6 and LA8 red. Size S."
+  },
+  {
+   "q": "Q204",
+   "part": "(b)",
+   "owed": "The row's second part.",
+   "carrier": "M0-a-09 S22 LINE 5 (EW)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 5.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q204",
+   "part": "(c)",
+   "owed": "The class UNDECIDED, if its condition is met.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "0 hits in S22 and in the S23 draft.",
+   "launchable_now": false,
+   "proposal": "M0-a-09, decided at S23's binding on S22's counts: a line if the class occurs, else a closing sentence in the row. Size S."
+  },
+  {
+   "q": "Q204",
+   "part": "(d)",
+   "owed": "setExactShadow goes.",
+   "carrier": "M0-a-09 S22 LINE 1 (EW)",
+   "carrier_state": "running",
+   "proof": "LINE 1 deletes setExactShadow.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q204",
+   "part": "(e)",
+   "owed": "A sharper oracle that samples along the normals.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "0 hits for 'normals' and 'sliver between' in S22 and the S23 draft.",
+   "launchable_now": false,
+   "proposal": "M0-a-09, tests only, in S23 or its next round: sample along the edge normals; pin: the committed F1_COUNTEREXAMPLE red without it. Size M."
+  },
+  {
+   "q": "Q205",
+   "part": "the kernel's field (with L26)",
+   "owed": "A refusal names the refused chain in a structured field.",
+   "carrier": "M0-a-06 S11 LINE 1 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "S11's text; queue STATE J803.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q205",
+   "part": "the reader",
+   "owed": "The water stage reads the field, not the message.",
+   "carrier": "M0-e-03 S6 LINE 1 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "S6's text, LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q205",
+   "part": "the session's seams (R7)",
+   "owed": "API.md and the facade member.",
+   "carrier": "the contracts round's landing",
+   "carrier_state": "waiting for a landing",
+   "proof": "docs/validation/a05-contracts-spec-2026-11-13/rulings-final.md R7.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q206",
+   "part": "whole",
+   "owed": "The judge's allowance covers the attracted input, if the diagnosis holds.",
+   "carrier": "M0-a-09 S22 LINE 9 (EW); a kernel cause becomes a line of S23",
+   "carrier_state": "running",
+   "proof": "Queue STATE J811; attracted-input.test.ts and q206-rings.json stand on the branch.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q207",
+   "part": "whole",
+   "owed": "A structured row on the expect refusal.",
+   "carrier": "M1 by J803",
+   "carrier_state": "later milestone",
+   "proof": "Queue row: 'CARRIED to M1 (J803)'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q208",
+   "part": "(a)",
+   "owed": "The first note is fixed or pinned.",
+   "carrier": "M0-e-02 S5 LINE 1 (EI)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 1.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q208",
+   "part": "(b)",
+   "owed": "The second note is fixed or pinned.",
+   "carrier": "M0-e-02 S5 LINE 2 (EI)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 2.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q208",
+   "part": "(c) pin and census",
+   "owed": "The joined-bed rule is pinned and counted.",
+   "carrier": "M0-e-02 S5 LINE 3 (EI)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 3.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q208",
+   "part": "(c) the ruling read again",
+   "owed": "The session reads its ruling again on the census (up to 246 cm).",
+   "carrier": "the landing of M0-e-02 S5",
+   "carrier_state": "waiting for a landing",
+   "proof": "HANDOFF's table row for EI.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q209",
+   "part": "(b)",
+   "owed": "The row's second part.",
+   "carrier": "M0-e-04 S6 LINE 1 (EO)",
+   "carrier_state": "running",
+   "proof": "Entry's LINE 1; its chain is running.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q210",
+   "part": "whole",
+   "owed": "The declared red scan test turns green.",
+   "carrier": "M0-e-02 S5 LINE 4 (EI)",
+   "carrier_state": "running",
+   "proof": "Queue row; entry's LINE 4.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q211",
+   "part": "the property",
+   "owed": "The buffer property sets a router refusal aside and counts it.",
+   "carrier": "M0-a-08 S6 LINE 3 (ER)",
+   "carrier_state": "drafting",
+   "proof": "round.py LINE 3.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q211",
+   "part": "the refusal",
+   "owed": "The shrunk chain commits.",
+   "carrier": "M0-a-05's residual round S18 LINE 1 (EV)",
+   "carrier_state": "waiting for a landing",
+   "proof": "round-s18.py: Q211's chain is routable.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q212",
+   "part": "whole",
+   "owed": "The cap holds only on the draw it was measured on.",
+   "carrier": "M0-a-08 S6 LINE 4 (ER)",
+   "carrier_state": "drafting",
+   "proof": "round.py LINE 4.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q213",
+   "part": "(a)",
+   "owed": "The steep branch is pinned on a vertical route.",
+   "carrier": "M0-a-13 S4 (Q181's round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue STATE J829: '(a) stays with M0-a-13 S4'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q215",
+   "part": "(a) R17 (b)",
+   "owed": "The loader's half.",
+   "carrier": "M1 (its loader)",
+   "carrier_state": "later milestone",
+   "proof": "J816; queue row.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q215",
+   "part": "(b)",
+   "owed": "The header comments are corrected and the four copies pinned or replaced.",
+   "carrier": "a session seam at EJ's landing, by the row's own words",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue row: 'a session seam at the merged round's landing'. HANDOFF's seam list for EJ does not name it: add it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q215",
+   "part": "(c)",
+   "owed": "The version pin stands on a richer arena.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "The row says 'at M0-a-02's next touch'; no entry, draft or hand-off line names it.",
+   "launchable_now": false,
+   "proposal": "M0-a-02, tests only, with its Q183 leg in Q181's round: a lifecycle-register arena; pin: the mutants DEC-EQ, DEC-NONE, DEC-PLUS1 and ENC-1 red. Size S."
+  },
+  {
+   "q": "Q216",
+   "part": "routable cases (59 census rows and the nine other builds)",
+   "owed": "They commit by the gate route.",
+   "carrier": "M0-a-05's residual round S18 LINE 1 (EV)",
+   "carrier_state": "waiting for a landing",
+   "proof": "EV README section 9: '59 (32 mandatory, 27 optional)'; J837 A.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q216",
+   "part": "certified refusals (48) and E_LEVEL in place of the bound's refusal",
+   "owed": "Each keeps a sound certificate; E_LEVEL only if the binding says yes.",
+   "carrier": "M0-a-05's residual round S18 LINES 2 and 3 (EV)",
+   "carrier_state": "waiting for a landing",
+   "proof": "round-s18.py LINES 2 and 3.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q216",
+   "part": "the seven surviving mutants",
+   "owed": "Each is pinned or shown equivalent.",
+   "carrier": "M0-a-05's residual round S18 LINE 5 (EV)",
+   "carrier_state": "waiting for a landing",
+   "proof": "round-s18.py LINE 5.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q216",
+   "part": "the open cases: 87 census rows, integrated 73 and 243, relief-3000 77, flat 9 (also Q44's, Q64's and Q83's rest)",
+   "owed": "Each case gets a route or a proof.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "round-s18.py: 'NOT THIS ROUND'S: the 87 + 4 OPEN cases (listed by LINE 3, the round's stated residual - not failing lines)'. No later round is named in the ledger, the hand-off or a draft. Ten of the 87 ask the session's ruling on form (1').",
+   "launchable_now": false,
+   "proposal": "M0-a-05, a round after the residual, a spec first: 34 rows are built only by re-entering their own path, 17 walls are cut only when one segment is read alone, 26 have neither, 10 are form (1'); pin: LINE 3's list with every case committed or certified and none open. Size L."
+  },
+  {
+   "q": "Q216",
+   "part": "the trio's other 85 refusals",
+   "owed": "They are sorted by class.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "round-s18.py: 'the trio's other refusals (re-measured by LINE 4, not analysed)'.",
+   "launchable_now": false,
+   "proposal": "M0-a-05 with M0-a-08, after both rounds have landed: run LINE 3's certificate over the refused lines; pin: a register with the count per class. Size M."
+  },
+  {
+   "q": "Q217",
+   "part": "the count law and the gate wards",
+   "owed": "The district rule is built, a declared shift.",
+   "carrier": "M0-e-04 S7 (EX), after M0-e-04 S6 lands",
+   "carrier_state": "bound",
+   "proof": "Entry's LINES 1-4; queue STATE J835.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q217",
+   "part": "the section 4.5 sentences",
+   "owed": "The design takes the sentences the round reads into it.",
+   "carrier": "end-of-phase batch (the design's own round)",
+   "carrier_state": "end of phase",
+   "proof": "Queue row: 'AT THE END OF THE PHASE section 4.5 gets the sentences'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q217",
+   "part": "KI-11",
+   "owed": "The known issue is closed.",
+   "carrier": "the landing of M0-e-04 S7",
+   "carrier_state": "waiting for a landing",
+   "proof": "Queue row: 'KI-11 closes with it'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q217",
+   "part": "corpus",
+   "owed": "The corpus uses, with Q180 (c).",
+   "carrier": "end-of-phase batch",
+   "carrier_state": "end of phase",
+   "proof": "Queue row: '`corpus` stays with Q180'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q218",
+   "part": "the scan's rule",
+   "owed": "The new rule lands.",
+   "carrier": "M0-k-06 S2 LINES 1 and 2 (EZ)",
+   "carrier_state": "running",
+   "proof": "Entry read; 40 of 40 mutants red, the last chain running.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q218",
+   "part": "the review of what is left",
+   "owed": "What the scan still names is reviewed.",
+   "carrier": "M0-k-07 F0 (EZ)",
+   "carrier_state": "bound",
+   "proof": "Entry read.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q218",
+   "part": "the design note to section 17.1 (5)",
+   "owed": "The design sentence is written.",
+   "carrier": "end-of-phase batch",
+   "carrier_state": "end of phase",
+   "proof": "Named in this task's own end-of-phase list. ADDED: the map had no row for it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q219",
+   "part": "(a), (b)",
+   "owed": "The two siting notes.",
+   "carrier": "session/notes-rows-1, edit 7",
+   "carrier_state": "running",
+   "proof": "J830.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q220",
+   "part": "whole",
+   "owed": "The row's case is settled in the plan-first form.",
+   "carrier": "plan-first S8 (EY)",
+   "carrier_state": "drafting",
+   "proof": "The ledger gives it to EY, but EY's folder has 0 hits for Q220 at the head I read: tell EY.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q221",
+   "part": "whole",
+   "owed": "The medial line succeeds on every river-shaped water face.",
+   "carrier": "M0-a-11 S9 (FC)",
+   "carrier_state": "drafting",
+   "proof": "docs/validation/spec-a11-s9-2026-12-22/BRIEF.md.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q222",
+   "part": "whole",
+   "owed": "The overlay lays no wedge that nobody can cross.",
+   "carrier": "M0-a-08 S6 (ER) or its own round",
+   "carrier_state": "drafting",
+   "proof": "J837; ER's round.py does not name Q222 yet.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q105",
+   "part": "forms (1') and (2)",
+   "owed": "Re-check at M1's first towns.",
+   "carrier": "M1, kept with C-0456 (3)'s reason (FB's H-066)",
+   "carrier_state": "later milestone",
+   "proof": "Last STATE read. ADDED. EV's second review says C-0456 (3) is no proof that no route exists: a ruling is asked.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q123",
+   "part": "class B",
+   "owed": "Carried.",
+   "carrier": "M1 by J786 (H-009)",
+   "carrier_state": "later milestone",
+   "proof": "Last STATE read. ADDED.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q150",
+   "part": "whole",
+   "owed": "Carried.",
+   "carrier": "M1 by J783 (H-012)",
+   "carrier_state": "later milestone",
+   "proof": "Last STATE read. ADDED.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q154-Q162, Q164-Q169",
+   "part": "whole (fifteen rows)",
+   "owed": "Carried together.",
+   "carrier": "M1 by J735 (H-077, H-079)",
+   "carrier_state": "later milestone",
+   "proof": "Each last STATE read. ADDED as one line.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q174",
+   "part": "(c)",
+   "owed": "Carried.",
+   "carrier": "M1 by J789 (H-014)",
+   "carrier_state": "later milestone",
+   "proof": "Last STATE read. ADDED.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "2B-A binding (no queue row)",
+   "part": "the lay view's constructor moves into tx/",
+   "owed": "The one declared exception to 'transactions are made only in tx/' is removed.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "docs/validation/2b-spec-2026-11-12/v4/amendment-draft.md section 5 (1) and S22's ruling (d) owe a queue row at the binding; the queue has 0 hits. ADDED.",
+   "launchable_now": false,
+   "proposal": "M0-a-06, a line of S12 (Q181's round) or the round after it, NO-SHIFT: the constructor in tx/state.ts from an explicit field list; pin: the compiled key-list pin moves with it. Open the queue row now. Size S/M."
+  },
+  {
+   "q": "2B-B binding (no queue row)",
+   "part": "S9's receipt counts second-rung commits; the fusion summary carries the rung counts",
+   "owed": "Two queue rows are opened and routed.",
+   "carrier": "M0-a-09 S23, at its binding",
+   "carrier_state": "waiting for a landing",
+   "proof": "amendment-draft.md section 5 (2) and (3); the queue has 0 hits for 'second-rung'. ADDED.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "2B binding (no queue row)",
+   "part": "a work law over both rungs; the district commit order",
+   "owed": "Two queue rows for M1 are opened.",
+   "carrier": "M1 by amendment-draft.md section 5 (4) and (5)",
+   "carrier_state": "later milestone",
+   "proof": "Section 5 marks both 'M1'; not in the queue and not in FB's hand-downs. ADDED.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L1",
+   "part": "whole",
+   "owed": "Carried.",
+   "carrier": "M1 by J372",
+   "carrier_state": "later milestone",
+   "proof": "J372; J836.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L5",
+   "part": "whole",
+   "owed": "The batch's edits 1, 2 and 7.",
+   "carrier": "session/older-rows-1",
+   "carrier_state": "running",
+   "proof": "batch.md edits 1, 2 and 7; the edits stand uncommitted in /home/user/wt-batch.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L9",
+   "part": "whole",
+   "owed": "The batch's edit 3.",
+   "carrier": "session/older-rows-1",
+   "carrier_state": "running",
+   "proof": "batch.md edit 3.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L10",
+   "part": "(i) the tx folder's dead seed pin",
+   "owed": "The pin replays its seed again.",
+   "carrier": "M0-a-06 S11 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "The committed draft has no line for it; the seat's new draft of today, /home/user/maps-scratch/contracts/spec-M0-a-06-S11.json (19:07Z), names 'L10's rest (i) (a dead seed pin)'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L10",
+   "part": "(ii)",
+   "owed": "The bands half of the row.",
+   "carrier": "M0-a-09 S23 (to be added at its binding)",
+   "carrier_state": "waiting for a landing",
+   "proof": "J836 routes it; the S23 draft has 0 hits for L10.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L13",
+   "part": "whole",
+   "owed": "Carried.",
+   "carrier": "M1 by J268",
+   "carrier_state": "later milestone",
+   "proof": "J268; J836.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L14",
+   "part": "N-2, N-3",
+   "owed": "The lint rules' gaps are closed.",
+   "carrier": "M0-d-07 S2 (FD)",
+   "carrier_state": "running",
+   "proof": "Entry's LINES 1-6.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L14",
+   "part": "S-3",
+   "owed": "The batch's edit 4.",
+   "carrier": "session/older-rows-1",
+   "carrier_state": "running",
+   "proof": "batch.md edit 4.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L15",
+   "part": "N-4, N-5 (a), N2, N6, N5",
+   "owed": "The lint rules' gaps are closed.",
+   "carrier": "M0-d-07 S2 (FD)",
+   "carrier_state": "running",
+   "proof": "Entry's LINES 1-6.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L15",
+   "part": "N-5 (b)",
+   "owed": "Carried.",
+   "carrier": "M1 by J836",
+   "carrier_state": "later milestone",
+   "proof": "J836.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L16",
+   "part": "whole",
+   "owed": "Lands with the tx round.",
+   "carrier": "M0-a-06 S10 (EJ)",
+   "carrier_state": "running",
+   "proof": "Queue STATE J836.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L19",
+   "part": "whole",
+   "owed": "Lands with the router round.",
+   "carrier": "M0-a-05 S16 (EG)",
+   "carrier_state": "running",
+   "proof": "Queue STATE J836.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L23",
+   "part": "the census re-run and R-29's U-shaped lake",
+   "owed": "The refusal census is run once more on the final tree.",
+   "carrier": "end-of-phase batch",
+   "carrier_state": "end of phase",
+   "proof": "Queue STATE J836.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L25",
+   "part": "whole",
+   "owed": "Lands with Q108.",
+   "carrier": "M0-b-02 S3 LINE 1 and M0-b-03 S9 LINE 2 (ES)",
+   "carrier_state": "bound",
+   "proof": "Both entries.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L26",
+   "part": "whole",
+   "owed": "Lands with Q205's field.",
+   "carrier": "M0-a-06 S11, then M0-e-03 S6 (contracts round)",
+   "carrier_state": "waiting for a landing",
+   "proof": "S11's text: 'rows Q205 with L26'.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L27",
+   "part": "(d)",
+   "owed": "The batch's edit 5.",
+   "carrier": "session/older-rows-1",
+   "carrier_state": "running",
+   "proof": "batch.md edit 5.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "L30",
+   "part": "whole",
+   "owed": "The batch's edit 6.",
+   "carrier": "session/older-rows-1",
+   "carrier_state": "running",
+   "proof": "batch.md edit 6.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J819 (3)",
+   "part": "the worker sentence in entries",
+   "owed": "The sentence stands in every entry bound from here on.",
+   "carrier": "the bindings of the contracts round and of M0-a-09 S23",
+   "carrier_state": "waiting for a landing",
+   "proof": "The three new contracts drafts in /home/user/maps-scratch/contracts each hold a sentence on workers; S23's draft is still to be read for it.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J820 (3)",
+   "part": "re-read what was built on the seed branch",
+   "owed": "The rounds built on the seed are read again on the landed tree.",
+   "carrier": "the landings of M0-a-05 S16 and M0-a-09 S22",
+   "carrier_state": "waiting for a landing",
+   "proof": "J820 (3).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J821",
+   "part": "the shelved runs",
+   "owed": "swf, site-301, site-351, fusion-121, fusion-181 and edge-54 are run or dropped.",
+   "carrier": "the managing seat",
+   "carrier_state": "waiting for a landing",
+   "proof": "J821.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J824 (3)",
+   "part": "the design text and the roots",
+   "owed": "The plan-first form's design text and its declared roots.",
+   "carrier": "plan-first S8 (EY)",
+   "carrier_state": "drafting",
+   "proof": "J824 (3).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J827 (3)",
+   "part": "the detail bar",
+   "owed": "Both plan-first trials are judged under the bar.",
+   "carrier": "EY and FA",
+   "carrier_state": "drafting",
+   "proof": "J827; J831.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J828 (3)",
+   "part": "deny-list version 2",
+   "owed": "The list's next version is made and countersigned.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "No queue row, entry or draft holds it; by M0-work.json the deny-list is in the owns of M0-k-06 and M0-k-07, not of M0-k-05.",
+   "launchable_now": false,
+   "proposal": "M0-k-06 or M0-k-07, with a new crossing and its countersignature: open a queue row and rule whether it is M0's; pin: the list's version and digest. Size M."
+  },
+  {
+   "q": "J828 (3)",
+   "part": "the wording in the two number files",
+   "owed": "Two files' text is corrected at their next version.",
+   "carrier": "NONE",
+   "carrier_state": "none",
+   "proof": "Only J828 (3) names it.",
+   "launchable_now": false,
+   "proposal": "M0-k-05, at the files' next version: text only; pin: the version stamp. Size S."
+  },
+  {
+   "q": "J828 (6)",
+   "part": "the scan in every round",
+   "owed": "The scan becomes a step of each round.",
+   "carrier": "the landing of M0-k-07 F0",
+   "carrier_state": "waiting for a landing",
+   "proof": "J828 (6).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J828 (7)",
+   "part": "W-21",
+   "owed": "The owner's word.",
+   "carrier": "owner",
+   "carrier_state": "owner",
+   "proof": "J828 (7).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J828 (7)",
+   "part": "the 19 known-defects entries",
+   "owed": "Carried.",
+   "carrier": "M1 by J828 (7)",
+   "carrier_state": "later milestone",
+   "proof": "J828 (7).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J830 (2)",
+   "part": "gate G5",
+   "owed": "The gate of the ninety-sixth landing finishes green; the ninety-seventh stands on it.",
+   "carrier": "the gate child and the managing seat",
+   "carrier_state": "running",
+   "proof": "J830 (2).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J832 (4)",
+   "part": "the drift fixture",
+   "owed": "The fixture is recorded again.",
+   "carrier": "the landing of M0-b-03 S9",
+   "carrier_state": "waiting for a landing",
+   "proof": "J832 (4).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J833",
+   "part": "seams",
+   "owed": "The seams of the district round.",
+   "carrier": "M0-e-04 S7 (EX)",
+   "carrier_state": "bound",
+   "proof": "J833.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J836 (4)",
+   "part": "four exact-kerb blocks (fusion 24, 63; integrated 11, 110)",
+   "owed": "Read again under the served exact kerb.",
+   "carrier": "M0-a-09 S23",
+   "carrier_state": "waiting for a landing",
+   "proof": "J836 (4). The S23 draft has 0 hits for fusion 63 and integrated 110: add them at the binding.",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "J836 (4)",
+   "part": "thirteen drift blocks",
+   "owed": "The plan-first form settles them.",
+   "carrier": "plan-first S8 (EY)",
+   "carrier_state": "drafting",
+   "proof": "J836 (4).",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q226",
+   "part": "whole",
+   "owed": "The router's test judge measures a merged group from any of its members.",
+   "carrier": "M0-a-05 S18, one line (child EV)",
+   "carrier_state": "drafted; waits for S16",
+   "proof": "J840",
+   "launchable_now": false,
+   "proposal": ""
+  },
+  {
+   "q": "Q227",
+   "part": "whole",
+   "owed": "A level digest read or attached while a batch is open refuses.",
+   "carrier": "M0-d-04 S4 (child FD)",
+   "carrier_state": "bound (J840)",
+   "proof": "J840",
+   "launchable_now": false,
+   "proposal": ""
+  }
+ ],
+ "closed_now": [
+  {
+   "q": "Q29",
+   "part": "the chord pin",
+   "why": "J800: the pin called owed is delivered (M0-e-06 note 15). Tail read: 'Nothing is owed'."
+  },
+  {
+   "q": "Q46",
+   "part": "whole",
+   "why": "4d490aa7 made the S3 class commit; F-WALL's later rungs are carried to M1 with proof (RL2); closed at J800. Tail read."
+  },
+  {
+   "q": "Q72",
+   "part": "whole",
+   "why": "DONE ce009e91 (M0-t-00 S1), J800. Tail read."
+  },
+  {
+   "q": "Q88",
+   "part": "whole",
+   "why": "The re-read at M0-e-06 S4's summary re-run is done (J782); closed at J800. Tail read."
+  },
+  {
+   "q": "Q92",
+   "part": "(b)",
+   "why": "STATE J836: the sweep is taken with L28; no test the floor turns away would have been a hit."
+  },
+  {
+   "q": "Q141",
+   "part": "whole",
+   "why": "ADDED. Its last STATE still says IN FLIGHT, but its status cell says DONE daccc648 (J747, M0-e-04 S5)."
+  },
+  {
+   "q": "Q143",
+   "part": "whole",
+   "why": "ADDED. Same as Q141: DONE daccc648 (J747)."
+  },
+  {
+   "q": "Q148",
+   "part": "s1c-1, s1c-2, s1c-5",
+   "why": "Closed at J800; the notes are carried by Q158 (J735). Tail read."
+  },
+  {
+   "q": "Q153",
+   "part": "whole",
+   "why": "M0-d-08 S2 (f7756771), closed J817. Tail read."
+  },
+  {
+   "q": "Q178",
+   "part": "(c)",
+   "why": "Closed with M0-a-09 S20 and S21 (J795)."
+  },
+  {
+   "q": "Q179",
+   "part": "(a)",
+   "why": "M0-a-04 S7 (a780303a), closed J815. Tail read."
+  },
+  {
+   "q": "Q179",
+   "part": "(b)",
+   "why": "M0-a-13 S3 (5db3bdea), closed J815. Tail read."
+  },
+  {
+   "q": "Q187",
+   "part": "(e)",
+   "why": "M0-e-06 S5 (473f3b2b, J827)."
+  },
+  {
+   "q": "Q189",
+   "part": "(a)-(c)",
+   "why": "a6b04f90 (J794); the tail says only (d) stays, for M1."
+  },
+  {
+   "q": "Q190",
+   "part": "(a)-(c)",
+   "why": "M0-c-01 S6 (a2210560, J830). Its gate G5 was still running at my reading."
+  },
+  {
+   "q": "Q192",
+   "part": "(a)-(e)",
+   "why": "ab6af015 (J805); its three notes became Q208. Tail read."
+  },
+  {
+   "q": "Q193",
+   "part": "(a)",
+   "why": "M0-e-03 S5 (af32063e, J805); (c) is accepted. Tail read."
+  },
+  {
+   "q": "Q197",
+   "part": "(b), (c), (e)",
+   "why": "M0-a-11 S8 (9eb3e4f0, J826)."
+  },
+  {
+   "q": "Q201",
+   "part": "whole",
+   "why": "M0-f-02a S4 (22c5a5d9), closed J817. Tail read."
+  },
+  {
+   "q": "Q203",
+   "part": "(a)",
+   "why": "M0-c-05 S6 (9b5e17cb, the ninety-seventh landing). It stands on the tree whose gate G5 was still running."
+  },
+  {
+   "q": "Q204",
+   "part": "(f), (g)",
+   "why": "The row itself says nothing is owed for them."
+  },
+  {
+   "q": "Q209",
+   "part": "(a)",
+   "why": "ADDED. M0-t-00 S2 (501280c7, J825) restated the live test and added a supplied-table test."
+  },
+  {
+   "q": "Q213",
+   "part": "(b)",
+   "why": "ADDED. M0-a-04 S8 (c4e6b9f2, J829); the row says DONE."
+  },
+  {
+   "q": "Q214",
+   "part": "(a)",
+   "why": "ADDED. M0-d-08 S3 (e2aad9be, J829)."
+  },
+  {
+   "q": "Q214",
+   "part": "(b)",
+   "why": "ADDED. M0-f-02a S5 (41340881, J829)."
+  },
+  {
+   "q": "L17",
+   "part": "whole",
+   "why": "STATE J836: DONE by M0-a-06 S7 (C-0372), pinned at savepoint.test.ts:274 and :319. Tail read."
+  },
+  {
+   "q": "L18",
+   "part": "whole",
+   "why": "STATE J836: DONE, both halves (M0-k-03 S1, M0-a-08 S5). Tail read."
+  },
+  {
+   "q": "L21",
+   "part": "whole",
+   "why": "STATE J836: the measurement on fusion 30 is taken and the row closes; exact 0 is KI-13's, round 2B's. Tail read."
+  },
+  {
+   "q": "L22",
+   "part": "whole",
+   "why": "STATE J836: DONE by M0-s-02 S1, all three. Tail read."
+  }
+ ]
+}

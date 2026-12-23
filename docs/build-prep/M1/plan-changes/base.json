@@ -1,0 +1,84 @@
+[
+ {
+  "item": "M1-id-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-kern-01"
+  ],
+  "why": "The address grammar reads the layer prefix site<n>/, and Layer gains the value site only in M1-kern-01. M1-id-01 moves to wave 2; its users M1-town-04 and M1-hard-01 are in wave 6."
+ },
+ {
+  "item": "M1-con-07",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-01"
+  ],
+  "why": "s2Slot is a StageSlot and cultureOf reads the Blueprint, both declared by M1-con-01 in wave 1. The wave stays 2."
+ },
+ {
+  "item": "M1-con-10",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-01"
+  ],
+  "why": "s13aSlot is a StageSlot, declared by M1-con-01 in wave 1. The wave stays 2."
+ },
+ {
+  "item": "M1-con-11",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-01"
+  ],
+  "why": "PlatApi.generate, generateTown and DossierPort.creation take or give the Blueprint, declared by M1-con-01. The wave stays 2."
+ },
+ {
+  "item": "M1-con-01",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/model/src/schema/staged.ts (hand-over to M1-int-01)",
+   "plat/packages/model/test/schema/schema.test.ts"
+  ],
+  "why": "Declaring a field moves it from 'not on the record' to 'declared, writer not landed'. The staged list and the schema test that ties it to the record types must change in the same item, or the tree is red from wave 1 to wave 7. M1-int-01 takes the file over in wave 7."
+ },
+ {
+  "item": "M1-kern-01",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/kernel/src/rng/layer.ts",
+   "plat/packages/kernel/src/rng/text.ts",
+   "plat/packages/kernel/src/arena/plat.ts",
+   "plat/packages/kernel/src/insert/insertChain.ts",
+   "plat/packages/kernel/test/rng/",
+   "plat/packages/kernel/test/arena/roles.test.ts",
+   "plat/packages/kernel/test/gate/"
+  ],
+  "why": "The layer value site is read by the key mixer and by the test of a well-formed key; the simple-ring flag is read by insertChain; the registry pins live in the named tests. No other M1 item owns these files."
+ },
+ {
+  "item": "M1-kern-04",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/kernel/src/faces/index.ts",
+   "plat/packages/kernel/src/insert/index.ts",
+   "plat/packages/kernel/src/insert/stretch.ts"
+  ],
+  "why": "The raster type and the counter are exported by the two indexes, and placeAcross in stretch.ts is replaced by the exempt form of placePoint."
+ },
+ {
+  "item": "M1-pool-02",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/kernel/src/facade/types.ts (after M1-kern-02)",
+   "plat/packages/kernel/test/facade/"
+  ],
+  "why": "Kernel.pool changes its type from a stub to PoolOps, and the facade tests hold the stub table against the source."
+ },
+ {
+  "item": "M1-kern-02",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/kernel/src/num/result.ts"
+  ],
+  "why": "The name of a failed expect entry becomes a field of the refusal (H-056, asked for by M1-lay-02); the refusal's type lives in this file, which no M1 item owns."
+ }
+]

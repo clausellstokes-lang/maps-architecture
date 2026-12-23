@@ -10,7 +10,10 @@
 // by `stageLadderCoverage()` (C-0109) — so F-SKELETON has no row here and F-NUM only its stage rungs.
 import type { LadderRung } from './types.js';
 
-/** Every failure class of §5.2: the main table, then the staged layers' table, in the design's order. */
+/**
+ * Every failure class of §5.2: the main table, then the staged layers' table, in the design's order. The design gives
+ * the id F-SITE to a row of each table; the staged one (V14 §3.14) is named `F-SITE†V14` here, so each name is one class.
+ */
 export const SECTION_5_2: readonly string[] = Object.freeze([
   'F-NUM',
   'F-CUT',
@@ -23,6 +26,7 @@ export const SECTION_5_2: readonly string[] = Object.freeze([
   'F-BUDGET-STAGE',
   'F-WALL',
   'F-CASTLE',
+  'F-TERRACE',
   'F-PLOT',
   'F-SITING',
   'F-SITEPLAN',
@@ -37,6 +41,7 @@ export const SECTION_5_2: readonly string[] = Object.freeze([
   'F-LIGHT',
   'F-WORK',
   'F-BUDGET-TIME',
+  'F-LAST',
   'F-EDIT',
   'F-REDERIVE',
   'F-TEMPLATE',
@@ -52,6 +57,10 @@ export const SECTION_5_2: readonly string[] = Object.freeze([
   'F-SKY-SHADE',
   'F-SKY-LANDFALL',
   'F-SKY-HANDOVER',
+  'F-WORLD',
+  'F-GW',
+  'F-PLACE',
+  'F-SITE†V14',
 ]);
 
 /** The ladders whose rungs are the kernel's (M0-k-04's `ladderCoverage()` rows; C-0085, C-0109). */
@@ -116,6 +125,7 @@ export const STAGE_LADDERS: readonly LadderRung[] = Object.freeze([
   later('F-CONTOUR', 'S1', 'clip every contour to the land faces', 'clipped', 'S1’s coast and the contours (§8.2)', 'M1'),
   later('F-SITE', 'S3', 'relax the slope threshold → the land component’s centroid band → report; the nuclei rungs', 'reported', 'S3 (6) (§4.2 S3; §4b)', 'M1'),
   later('F-CASTLE', 'S3, S7', 'thinness bloat → equalise → re-site → keep without a bailey', 'reported', 'S3 (8), S7 (§4.8)', 'M1'),
+  later('F-TERRACE', 'S3', 'level the whole → stepped terraces at `terrace.riseCm` → the natural slope with stepped wings and skirts', 'reported', 'the terrace operator (§4.14 (6) (b)) of M5’s culture layer', 'M5'),
   later('F-PLOT', 'S10', 'per-frontage regions → merge → an alley or passage → typed residue', 'residue', 'S10 (§4.7)', 'M1'),
   later('F-SITING', 'S10a, S10b, S11', 'reconcile → soft rows to 0 → reduce the manifest', 'unplaced', 'S10b (§4.7)', 'M1'),
   later('F-SITEPLAN', 'S11', 'stepped wings → lower coverage → next arrangement → vacant yard', 'reported', 'S11 (§4.7)', 'M1'),
@@ -128,6 +138,7 @@ export const STAGE_LADDERS: readonly LadderRung[] = Object.freeze([
   later('F-LABEL', 'S13b', '§9.4’s rungs', 'counted', 'the view (§9.4; B-ZOOM)', 'M1'),
   later('F-LIGHT', 'the view', '§8.4’s fallback ladder', 'counted', 'the light pass (§8.4; item 68)', 'M4'),
   later('F-BUDGET-TIME', '@plat/api worker host', 'postpone or resume a lazy tier', 'time_over', 'the worker host (§6.5)', 'M1'),
+  later('F-LAST', '@plat/api worker host', 're-derive the recipe from the fallback seed s_k → refuse with the record’s id', 'LastResortRecord', 'the worker host’s last resort (§5.5)', 'M1'),
   later('F-EDIT', 'S0, edits', '§7.1’s outcome table', 'outcome', 'the edit log and dry run (§7.1)', 'M2a'),
   later('F-REDERIVE', '§7.3’s operators', 're-cut → re-fit → demolish; the way, deck and site rules', 'fate report', 'S1’s water and terrain operators (§7.3)', 'M3a'),
   later('F-TEMPLATE', 'S8 seeds', 'V01 §3.13’s', 'reported', 'V01 §3.13', 'V01'),
@@ -143,6 +154,10 @@ export const STAGE_LADDERS: readonly LadderRung[] = Object.freeze([
   later('F-SKY-SHADE', 'field pass 2', 'V05 §3.17’s', 'reported', 'V05 §3.17', 'V05'),
   later('F-SKY-LANDFALL', 'fallIsland', 'V05 §3.17’s', 'reported', 'V05 §3.17', 'V05'),
   later('F-SKY-HANDOVER', 'SKY', 'V05 §3.17’s', 'reported', 'V05 §3.17', 'V05'),
+  later('F-WORLD', 'W0–W9', 'V13 §3.16’s', 'reported', 'V13 §3.16', 'V13'),
+  later('F-GW', 'the groundwater step', 'V13 §3.16’s', 'reported', 'V13 §3.16', 'V13'),
+  later('F-PLACE', 'P1–P5', 'V13 §3.16’s', 'reported', 'V13 §3.16', 'V13'),
+  later('F-SITE†V14', 'G1–G8, E1–E4, R2, R4', 'V14 §3.14’s', 'reported', 'V14 §3.14', 'V14'),
 ]);
 
 /**

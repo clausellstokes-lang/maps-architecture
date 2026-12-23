@@ -1,0 +1,4647 @@
+{
+ "date": "2026-12-22",
+ "base": "scope.json (2026-10-05)",
+ "counts": {
+  "buildable-now": 161,
+  "when-m0-lands": 17,
+  "struck": 20,
+  "needs-crossing": 9,
+  "research-side": 2
+ },
+ "clauses": [
+  {
+   "n": 1,
+   "kind": "preamble",
+   "clause": "M1 ends on executed evidence and writes `plat/goldens/milestones/M1.json`, a `MilestoneRecord` (output versions created, shifts, cascades, the parity report, every D-5 panel with its status, known defects opened and closed, every exit criterion with its evidence); an undeclared shift fails the exit.",
+   "sources": [
+    "ARCHITECTURE.md §16 preamble l.22053",
+    "ARCHITECTURE.md §13.3 l.20586",
+    "ARCHITECTURE.md §13.3 l.20625"
+   ],
+   "mark": "buildable-now",
+   "why": "§13.3 now declares MilestoneRecord whole, so the clause no longer waits for M0-x-01's record shape.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "M1 exit: every exitCriteria entry has a result and evidence; 0 undeclared shifts"
+   ],
+   "group": "milestone records",
+   "reader": "K2"
+  },
+  {
+   "n": 2,
+   "kind": "preamble",
+   "clause": "M1's bars are those §13.8's schedule gives M1; its volumes' bars are their §7's at the steps their §8 names (V01 §8.1, V09 AP1, V11 C0/C1/C9, V12 W2/W7)",
+   "sources": [
+    "ARCHITECTURE.md §16 preamble l.22053",
+    "ARCHITECTURE.md §13.8 l.21105",
+    "ARCHITECTURE.md §13.8 l.21106",
+    "ARCHITECTURE.md §13.8 l.21107"
+   ],
+   "mark": "buildable-now",
+   "why": "The tier runner (M0-f-02a, M0-f-02b) has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the M1 rows of the bar schedule"
+   ],
+   "group": "bar schedule",
+   "reader": "K2"
+  },
+  {
+   "n": 3,
+   "kind": "preamble",
+   "clause": "A milestone that lands a calibratable column exits with `plat calibrate register --check` green over it",
+   "sources": [
+    "ARCHITECTURE.md §16 preamble l.22053",
+    "V12 §3.11 l.2038",
+    "V11 §8 l.5166",
+    "V01 §8.1 l.3422"
+   ],
+   "mark": "buildable-now",
+   "why": "M0's census of calibratable cells (`calibratableCensus`, @plat/tables) has landed; the register itself is volume 12's W2, M1 work.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-20: `plat calibrate register --check` green (PR tier from M1)"
+   ],
+   "group": "calibration register",
+   "reader": "K2"
+  },
+  {
+   "n": 4,
+   "kind": "content",
+   "clause": "The registered stages S0-S11, then S13a and S14, run on the one pipeline at TOWN, CITY and METROPOLIS with each batch, level, op form and failure class of the transaction table; a stage whose content is a later milestone's (S7c, S9b, SKY, S12c, the tail) is absent and leaves its neighbours unchanged",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §1.1 l.334",
+    "ARCHITECTURE.md §4.1 l.5677",
+    "ARCHITECTURE.md §4.1 l.5765"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.2 stage contract tests: identical digests at pool sizes 0-3",
+    "§13.2: 0 E_KEPT on the one-click path over B-CITY",
+    "O3 (b): hard invariant violations 0 per 1 000 cities"
+   ],
+   "group": "pipeline order",
+   "reader": "K1"
+  },
+  {
+   "n": 5,
+   "kind": "content",
+   "clause": "S11 site plans for the row, detached and hovel arrangements and the vacant run, with the front-line jitter of item 43, the boundary treatments, and heights and ground datum on every wing; compounds with the packer are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.7 S11 l.7968",
+    "ARCHITECTURE.md §4.7 S11 l.8011",
+    "ARCHITECTURE.md §4.7 S11 l.8038"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T43-1: share of receded slots within ± 0.05 of the law",
+    "T43-2 (0.71 cm)",
+    "T43-3",
+    "T43-4 (4.8 m and 2 m under MFCG)",
+    "T43-5",
+    "§13.2: heights on 100 % of buildings, wings, towers and wall runs"
+   ],
+   "group": "site plans",
+   "reader": "K1"
+  },
+  {
+   "n": 6,
+   "kind": "content",
+   "clause": "METROPOLIS is in the goldens, B-CITY, the determinism tests and the diagnostic panel; M2b measures and tunes it (its core statistics reported from M1, gating from M2b)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §1.1 l.334",
+    "ARCHITECTURE.md §13.2 l.19050",
+    "ARCHITECTURE.md §13.2 l.19062"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "cost-model slope <= 1.15 linear, <= 1.25 n log n (METROPOLIS reported from M1, gating from M2b)"
+   ],
+   "group": "three rungs",
+   "reader": "K1"
+  },
+  {
+   "n": 7,
+   "kind": "content",
+   "clause": "S3 whole but its M2b parts: (1) centre scoring and the polycentric forms with the separation floor and cross wall, (2) main plaza and precinct, (4) gate picks with the waterfront reduction, (6)-(9) boundary, gates, castle site and trace, (10) moats with their decks, (11) the harbour route, (12) the land reservations with the principal market on the main plaza, (13) typed destinations; F-SITE's nuclei rungs. The trade-convergence market score and item 106's closed arcs are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.2 S3 (4) l.6218",
+    "ARCHITECTURE.md §4.2 S3 (8) l.6305",
+    "ARCHITECTURE.md §4.2 S3 (10) l.6346",
+    "ARCHITECTURE.md §4.2 S3 (12) l.6388",
+    "ARCHITECTURE.md §13.8 l.21110",
+    "ARCHITECTURE.md §13.8 l.21117",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T46-1: main gates equal the reduced N1 exactly; exactly wall.smoothPasses passes",
+    "plaza.area, gate.count: band rule against baselines.json",
+    "every gate and weld vertex on its trace; trace within 40 m of its boundary",
+    "EP-20, EP-22, EP-25"
+   ],
+   "group": "siting",
+   "reader": "K1"
+  },
+  {
+   "n": 8,
+   "kind": "content",
+   "clause": "S5 on M1 towns: each stage's boundary and trace before its growth, S5b's primaries, S5c with gate plazas as seeds, the slope limit per class and proposals that build a bridge at a crossing site, S5d's one top-up with its arc re-traced; the suburb regime is M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.4 S5a l.6623",
+    "ARCHITECTURE.md §4.4 S5b l.6718",
+    "ARCHITECTURE.md §4.4 S5c l.6732",
+    "ARCHITECTURE.md §4.4 S5c l.6757",
+    "ARCHITECTURE.md §4.4 S5d l.6783"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "growth drift row of §13.5",
+    "EP-04",
+    "EP-05",
+    "EP-23 (S5b, S5c part)",
+    "S5d shortfall tolerance 5 %"
+   ],
+   "group": "growth",
+   "reader": "K1"
+  },
+  {
+   "n": 9,
+   "kind": "content",
+   "clause": "S7 on every walled stage: wall strips with setback and glacis lines, intervallum, band, towers, gatehouses, gate plazas, and the castle with curtain, keep, inner ward, surround and town side; S10 step (0) builds their L3 parts. The run condition (item 114), the stretch grades and barrier closure (item 106) and the harbour mouth are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.8 l.8440",
+    "ARCHITECTURE.md §4.8 Towers l.8490",
+    "ARCHITECTURE.md §4.8 The castle l.8503",
+    "ARCHITECTURE.md §4.8 Condition l.8467",
+    "ARCHITECTURE.md §4.7 S10 (0) l.7610",
+    "ARCHITECTURE.md §13.8 l.21117",
+    "ARCHITECTURE.md §13.8 l.21133"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T45-1: repaired compactness >= 0.75",
+    "castle area and compactness in band on >= 99 % of seeds",
+    "wall.towerSpacing: band rule (FTG medians 34.9 / 33.4 / 32.7 m)",
+    "footprints ∩ (band ⊕ setback) = 0",
+    "NF-P5: 0 violations"
+   ],
+   "group": "walls and castle",
+   "reader": "K1"
+  },
+  {
+   "n": 10,
+   "kind": "content",
+   "clause": "S7b's eager allocation: (1) town to districts and the hinterland with its bounded reconcile, (2) sub-districts, (3) district claims by claimSubFace's score form; the edge-green draw (4) and secondary markets wait for M2b, the sky, underground and undercity steps (5)-(7) for their layers",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.5 S7b l.7027",
+    "ARCHITECTURE.md §4.5 S7b (3) l.7065",
+    "plat/packages/kernel/src/faces/claim.ts l.124"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O18 (f): institutions and parks larger than one block placed 100 %",
+    "0 S7b claims meeting a wall strip",
+    "O7 (e): reconciliation <= 3 rounds",
+    "EP-07"
+   ],
+   "group": "allocation",
+   "reader": "K1"
+  },
+  {
+   "n": 11,
+   "kind": "content",
+   "clause": "S13a names with the quarter merge tree: quarter labels at the city band, district names at the district band",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.10 l.8780",
+    "ARCHITECTURE.md §4.5 Quarters l.6862",
+    "ARCHITECTURE.md §9.6 l.16407"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "quarter.count: MFCG 8.5 / 12.5 / 16 districts, band rule",
+    "names unique within their kind (stage-end, S13a)",
+    "O13 (c): named feature within 250 m",
+    "EP-13"
+   ],
+   "group": "names",
+   "reader": "K1"
+  },
+  {
+   "n": 12,
+   "kind": "content",
+   "clause": "The `ink` preset at the city and district bands on the Canvas2D tile pyramid, drawn without the light pass (the lighting model lands with `lit` at M2b); its close-up and building bands, the `states` rows, entrance ticks and the relief tier are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.2 l.14635",
+    "ARCHITECTURE.md §8.5 l.15203",
+    "ARCHITECTURE.md §8.8 l.15421",
+    "ARCHITECTURE.md §13.8 l.21113",
+    "ARCHITECTURE.md §16 M2b l.22066"
+   ],
+   "mark": "buildable-now",
+   "why": "Text changed: the light pass is M2b's (T68-1 to T68-4 first at M2b; R12-18 l.18785 'M2b, where the light pass ships with lit'), so M1's ink has the raised under-copy but no light pass; whether slot 10's vector shadows are drawn is a note. From M0's stages alone a city band can already draw paper, water, block ground, way casings and bodies, river, bridges, the curtain wall and gate gaps (S1, S3, S4, S5, S6, S8 at CITY, flat and river blueprints); masses, landmarks, towers, fields, woods and labels wait for S11, S7, S12 and S13a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "hairline fidelity: casing 2h +/- 0.1 px; 0.5-px ink coverage 50 % +/- 10 %",
+    "outline share of footprint pixels at the city band <= 25 %"
+   ],
+   "group": "ink render",
+   "reader": "K3"
+  },
+  {
+   "n": 13,
+   "kind": "content",
+   "clause": "SVG and PNG export",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §11.1 l.17230",
+    "ARCHITECTURE.md §11.1 l.17231",
+    "ARCHITECTURE.md §11.1 l.17334",
+    "ARCHITECTURE.md §8.8 l.15674",
+    "ARCHITECTURE.md §8.7 l.15409"
+   ],
+   "mark": "buildable-now",
+   "why": "What M1 owes: SVG at a declared band (city default, district on request) from the transient list; PNG band-streamed at any DPI, plain and per layer. Later parts: the five-tab dialog (V09 AP4, M3b), the knowledge withholding (M3a, l.22067), provenance shares in the metadata (M3b, l.22068). For an early PNG from M0's stages: the SVG writer over a city-band list needs no canvas; the tree has no Node canvas (@napi-rs/canvas and @resvg/resvg-js are not in any package.json), so the SVG is rastered by a browser through the pinned playwright-core.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T116-4: every export framed within the limit bounds",
+    "O12 (e): A2 at 300 dpi, no canvas larger than one tile band (~14 MB)",
+    "T-ER-07: an empty frame gives a valid file",
+    "T-ER-19: the SVG and PNG rows"
+   ],
+   "group": "exports",
+   "reader": "K3"
+  },
+  {
+   "n": 14,
+   "kind": "content",
+   "clause": "The `.plat` writer and reader for generated towns: a JSON manifest (docId, schemaVersion, outputVersion, nextSeq, the part counters, base recipe, log, packs, host content, dossier when present, style, chunk lists) over content-addressed binary chunks with §3.9's geometry layout (loop routes included), entity columns per partition, the archive, the lifecycle history and the field rasters, gzip compression; the app and the API always write `model`, only the CLI's `--recipe-only` leaves it out.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.3857",
+    "ARCHITECTURE.md §2.9 l.4131",
+    "ARCHITECTURE.md §2.9 l.4156",
+    "ARCHITECTURE.md §2.9 l.4162",
+    "ARCHITECTURE.md §3.9 l.5547"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 (encodeArena, decodeArena, compactSlots) has landed. Two pieces it leaves are inside this clause: a route that is a loop off one vertex is refused today (`notBuilt('M1')`, io/encode.ts), and `Snapshot.recordsDigest` stays out until M2a (clause 17).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "round trip (clause 76)",
+    "document size (clause 75)"
+   ],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 15,
+   "kind": "content",
+   "clause": "The root check of a document of the running output version, with its corrupt-cache regeneration",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.4006",
+    "ARCHITECTURE.md §2.9 l.4009",
+    "ARCHITECTURE.md §2.9 l.4016",
+    "ARCHITECTURE.md §2.9 l.4111",
+    "ARCHITECTURE.md §3.9 l.5569"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 and M0-d-04 have landed: `decodeArena` answers `corruptCache`, `ModelDigest` and `levelDigests` recompute the root.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§2.9 step 3: a root, chunk hash or lattice reference that differs is a corrupt cache and loads by replay",
+    "load recomputation <= 150 ms at CITY (§6.2)"
+   ],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 16,
+   "kind": "content",
+   "clause": "§2.9 step 2's frozen view of a document of another output version: view and export only, chunks checked by content hash alone, never against the recorded root, labelled with its version beside the CLI command; it draws the prosperity, density and greenery fields from the snapshot's 32 m Uint8 copies, which M1's writer therefore stores (its `frozenImport` rebase arrives with M3a's rebases).",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.3986",
+    "ARCHITECTURE.md §2.9 l.4117"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "clause 77"
+   ],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 17,
+   "kind": "boundary",
+   "clause": "Boundary: the records digest joins the snapshot at M2a, not M1; M1's writer stores no `recordsDigest`, its schema version says so, and an M1-format document of the running version is regenerated from its recipe when the digest arrives.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.9 l.4111",
+    "ARCHITECTURE.md §6.2 l.10861"
+   ],
+   "mark": "buildable-now",
+   "why": "Still the design's words. `RecordsDigest` already exists in @plat/model from M0, so only the snapshot field is held back.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 18,
+   "kind": "content",
+   "clause": "Permalinks: `?o=&s=&z=` for a default recipe, `&r=` (base64url of the deflated CBOR recipe delta) otherwise, the refusal sentence and the `.plat` offer when a link cannot rebuild the town or passes 2 000 characters; every link and document made before output version 1 carries the preview flag (`&pv=1`, `preview: true`) and its `o=`, and the app shows the preview notice.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.3 l.20625",
+    "ARCHITECTURE.md §6.4 l.11223",
+    "ARCHITECTURE.md §6.4 l.11234",
+    "ARCHITECTURE.md §6.4 l.11247",
+    "ARCHITECTURE.md §6.4 l.11258"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§6.4 CI: link -> recipe -> link identity; digest from a link = the session digest (one-line link, a link at the 2 000-character limit)",
+    "§6.4 refusal cases that exist at M1: a non-shipped pack, a host-provider output"
+   ],
+   "group": "permalinks",
+   "reader": "K2"
+  },
+  {
+   "n": 19,
+   "kind": "content",
+   "clause": "The report panel: the recipe line, each requested feature with its delivery tier, the auto-resolved values, the unserved and unplaced lists and the report codes in plain words; the report is a derived cache, saved outside the canonical form and every digest.",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §5.4 l.10303",
+    "ARCHITECTURE.md §5.4 l.10335",
+    "ARCHITECTURE.md §5.4 l.10354"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-x-02 has landed: `GenerationReport` stands in its M0 form in @plat/layout (`pipeline/report.ts`).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§15.2 O16-core (a): report 100 %, every requested feature's delivery tier shown"
+   ],
+   "group": "generation report",
+   "reader": "K2"
+  },
+  {
+   "n": 20,
+   "kind": "content",
+   "clause": "The B-CITY harness at all three rungs: B-CITY-lite (50 seeds per rung x 4 water settings) in PR and B-CITY (1 000 seeds x 4 x 3 rungs) nightly, on the bcity seed family with its collision rule, running the §5.3 invariant suite and the nightly max-clause screen, in place of the two M0 stand-in jobs",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.2 l.19046",
+    "ARCHITECTURE.md §13.8 l.21085",
+    "ARCHITECTURE.md §13.8 l.21086",
+    "V12-calibration.md §2.4 l.440"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "hard invariants: 0 per 1 000 cities; soft within band",
+    "T-V12-16: first 50 seeds of a setting = B-CITY-lite",
+    "PR tier <= 15 min on 8 cores; nightly <= 4 h on 16 cores"
+   ],
+   "group": "B-CITY harness",
+   "reader": "K4"
+  },
+  {
+   "n": 21,
+   "kind": "content",
+   "clause": "The output-version stamp; shift, cascade and milestone records in `plat/goldens/`; the stage-isolated golden tooling with per-stop placement digests; golden suite 12 seeds × 3 rungs × 4 water settings",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.3 l.20549",
+    "ARCHITECTURE.md §13.3 l.20574",
+    "ARCHITECTURE.md §13.3 l.20595",
+    "ARCHITECTURE.md §13.3 l.20607",
+    "ARCHITECTURE.md §13.3 l.20625",
+    "ARCHITECTURE.md §6.4 l.11217"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-x-02, M0-d-02 and M0-d-04 have landed; §13.3 declares the three record types whole, so M0-x-01 is no longer waited for. Today's stamp is the constant `'plat@M0'` (layout `pipeline/runner.ts`), not §6.4's `o<k>`.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "golden suite: 12 seeds x 3 rungs x 4 water settings; an undeclared move fails CI",
+    "§13.3: placement digests at each of 27 zoom stops"
+   ],
+   "group": "goldens",
+   "reader": "K2"
+  },
+  {
+   "n": 22,
+   "kind": "content",
+   "clause": "`SeamContract` on every district",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.12 l.9750",
+    "ARCHITECTURE.md II.1 l.22450",
+    "ARCHITECTURE.md §15.2 S1 l.22031"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the check is schema completeness only: the field is flat until M2b, so its samples are constants.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§15.2 S1: 100 % of districts carry a complete contract"
+   ],
+   "group": "seams",
+   "reader": "K1"
+  },
+  {
+   "n": 23,
+   "kind": "content",
+   "clause": "The derivation pool (overlays and merge; pool sizes 1–3 in the contract tests)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §3.3 l.4658",
+    "ARCHITECTURE.md §4.1 l.5799",
+    "ARCHITECTURE.md §12.3 l.18292",
+    "plat/packages/kernel/src/facade/kernel.ts l.366"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "identical model digests at pool sizes 0-3 on 200 seeds",
+    "0 E_SCOPE at any merge",
+    "pool primary only when its p95 is below the single worker's"
+   ],
+   "group": "derivation pool",
+   "reader": "K1"
+  },
+  {
+   "n": 24,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O2 deterministic recipe",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O2 l.22003",
+    "ARCHITECTURE.md §6.1 l.10527",
+    "ARCHITECTURE.md §6.3 l.10950",
+    "ARCHITECTURE.md §6.5 l.11331"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-d-06, M0-d-08 and M0-d-09 have landed. O2 (c) and (d) are measured at M3a and M2a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O2 (a): identical model digest on two machines and three browsers, 100 %",
+    "O2 (e): only declared stages move"
+   ],
+   "group": "gate letters",
+   "reader": "K2"
+  },
+  {
+   "n": 25,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O6 metric units, furniture, statistics (unit lint at M1, core statistics record)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O6 l.22004",
+    "ARCHITECTURE.md §2.1 l.544",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "The unit list is in @plat/tables (`UNITS`, `isUnit`); the field lint is what M0 staged here.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O6 (a): 100 % of length fields carry a unit (lint)",
+    "O6 (b): house footprint median 60-160 m2, p95 < 400 m2",
+    "O6 (c): scale bar within 0.5 %",
+    "O6 (d): core statistics on 100 % of generations",
+    "the core record within 4 ms at CITY (§13.2 l.19052)"
+   ],
+   "group": "gate letters",
+   "reader": "R"
+  },
+  {
+   "n": 26,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O3 robust kernel, typed ladders, report",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O3 l.22005"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-k-04, M0-x-05 and M0-a-14 have landed. O3 (c) is B-EDIT, from M2a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O3 (a): 0 crash, hang or invalid output",
+    "O3 (b): hard violations 0 / 1 000 cities",
+    "O3 (f): ladder uses <= 2 % of transactions, p99 <= 3 attempts",
+    "O3 (g): p95 <= 1.0 s per delivered town"
+   ],
+   "group": "gate letters",
+   "reader": "K2"
+  },
+  {
+   "n": 27,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O11 schema (registry round trip, containment) + PNG / SVG",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O11 l.22006",
+    "ARCHITECTURE.md §2.8 l.3767",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-m-01 and M0-a-15 have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O11 (a): registry round trip 100 %",
+    "O11 (b): containment 100 %",
+    "O11 (c): export -> import -> export identical",
+    "O11 (e): 0 dangling references"
+   ],
+   "group": "gate letters",
+   "reader": "K2"
+  },
+  {
+   "n": 28,
+   "kind": "gate-list",
+   "clause": "Gate letter O1, S1 whole: coast by the closed-outline routine, lakes from sinks, river islands, delta distributaries, harbour candidates on coast, river and lake, bank classes with the shore setback, resources and Terrain.mining, contours that never cross a shore",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.2 S1 l.5919",
+    "ARCHITECTURE.md §15.2 O1 l.22007",
+    "ARCHITECTURE.md §5.2 F-OUTLINE l.10167",
+    "plat/docs/build/M0.md §4b (C-0048)"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O1 (a): tier-6 omissions 0, degraded <= 5 %",
+    "O1 (c): 10 / 10 configurations on 100 seeds each",
+    "O1 (e): <= 5 ms at a 128²-cell equivalent",
+    "O1 (f): site classifier >= 90 %",
+    "10 000 outlines per intent: 0 self-intersections, 0 untyped loops",
+    "water.step <= 25 m; water.channelWidth band by class",
+    "EP-25"
+   ],
+   "group": "site",
+   "reader": "K1"
+  },
+  {
+   "n": 29,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O4 two-tier street network",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O4 l.22008",
+    "ARCHITECTURE.md §4.3 l.6450",
+    "ARCHITECTURE.md §4.4 l.6618",
+    "ARCHITECTURE.md §4.6 l.7279"
+   ],
+   "mark": "buildable-now",
+   "why": "The network can be built now. Its infill constants (cut.json, bands.json, interior.json) may still move when M0-b-05b, M0-c-07a and M0-c-07b land, so letter (f) is judged after them; the re-run itself is clause 66.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O4 (a): bearings ± 10°",
+    "O4 (b): detour <= 1.4, junction p5 >= 30°, organic 4-way share 0-15 %",
+    "O4 (e): 0 edges below minEdge",
+    "O4 (f): network + infill <= 100 ms at CITY",
+    "O4 (g): N external connections exactly"
+   ],
+   "group": "streets",
+   "reader": "K1"
+  },
+  {
+   "n": 30,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O5 frontage-first plots",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O5 l.22009",
+    "ARCHITECTURE.md §4.7 S10 l.7609"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O5 (a): access edge 100 %",
+    "O5 (b): 0 plots < 3 m, wedges < 0.5 %",
+    "O5 (c): side walls ± 5° on >= 90 %",
+    "O5 (d): discard <= 0.05",
+    "O5 (g): streetwall gap <= 1 m",
+    "plot.minWidth: band rule"
+   ],
+   "group": "plots",
+   "reader": "K1"
+  },
+  {
+   "n": 31,
+   "kind": "gate-list",
+   "clause": "Gate letter O18 with a flat field: S10 reads the granularity table's frontage and depth bands through the one GranularityLaw, with the class floors; the full law - joins and splits by band, vacancy shares, alleys, back lanes, the deep-interior shares - and the rung modifiers' confirmation are M2b's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §4.7 class floors l.7627",
+    "ARCHITECTURE.md §4.7 S10 (2) l.7645",
+    "ARCHITECTURE.md §15.2 O18 l.22010",
+    "ARCHITECTURE.md §15.2 S1 l.22031",
+    "ARCHITECTURE.md §1.1 l.386",
+    "plat/packages/tables/data/granularity.json"
+   ],
+   "mark": "when-m0-lands",
+   "why": "granularity.json still holds the depth rows from before the re-fit (poor 12-20 m, where §4.7 now has 16-32 m), and interior.json the shares from before it (modest court 0.45, now 0.457). M0-b-05a applies the first and M0-c-07a the second. The code can start; the first golden cannot be pinned before them.",
+   "m0": [
+    "M0-b-05a",
+    "M0-c-07a"
+   ],
+   "crossing": [],
+   "tests": [
+    "class floors: minPlotWidth 2.5 m, minInteriorAnglePlot 12°",
+    "O18 (e): access 100 %"
+   ],
+   "group": "granularity",
+   "reader": "K1"
+  },
+  {
+   "n": 32,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O17 basic (plot model, site plans, heights)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O17 l.22011",
+    "ARCHITECTURE.md §4.7 S11 l.7968"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O17 (a): coverage within the table",
+    "O17 (e): yards owned 100 %",
+    "O17 (f): footprints fit 100 %",
+    "O17 (g): heights on 100 %",
+    "O17 (h): <= 5 µs per plot median",
+    "O17 (i): footprint hash identical across LOD",
+    "O5 (f): exactly one main entrance per building"
+   ],
+   "group": "plots",
+   "reader": "K1"
+  },
+  {
+   "n": 33,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O8 basic (fortification network)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §15.2 O8 l.22014",
+    "ARCHITECTURE.md §4.8 l.8434"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O8 (a): gates at 100 % of arterial crossings, count exact",
+    "O8 (b): 0 buildings in the setback band",
+    "O8 (d): castle >= p80 among candidates",
+    "O8 (f): 4 / 4 circuit configurations",
+    "walled.share: MFCG 0.905 / 0.905 / 0.924, band rule"
+   ],
+   "group": "walls and castle",
+   "reader": "K1"
+  },
+  {
+   "n": 34,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O12 `ink`",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O12 l.22015",
+    "ARCHITECTURE.md §16 M2b l.22066"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the letter is read on (a), (c), (d), (e), (f), (g) at TOWN and CITY; (b)'s 40 000-building frame rates are an M2b exit (l.22066). From M0's stages: (a)'s identical footprint hash and (g)'s recoverability need S11's footprints; (f)'s road / ground, water and wall pairs can be read on the first PNG.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O12 (a): drawn feature >= 2 px; no feature pops more than once",
+    "O12 (b): <= 80 draw calls per tile; <= 4 uploads per frame in a gesture",
+    "O12 (g): recoverability >= MFCG - 0.03 (rows mfcg/40, 80, 130/plain/fg.recoverability/all are in baselines.json: p50 0.8702, 0.7495, 0.5236)"
+   ],
+   "group": "ink render",
+   "reader": "K3"
+  },
+  {
+   "n": 35,
+   "kind": "gate-list",
+   "clause": "Milestone-1 gate letter O16-core report and honest controls",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §15.2 O16-core l.22017",
+    "ARCHITECTURE.md §5.4 l.10303",
+    "ARCHITECTURE.md §7.8 l.13557"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-x-02 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O16 (a): report 100 %",
+    "O16 (b): auto-resolved values reported 100 %",
+    "O16 (d): hidden couplings 0",
+    "O16 (f): every numeric control monotone and continuous",
+    "O16 (h): seed -> map identity 100 %"
+   ],
+   "group": "gate letters",
+   "reader": "K2"
+  },
+  {
+   "n": 36,
+   "kind": "named-work",
+   "clause": "M1 content authored fresh: roster rows for the M1 classes, households, the naming grammar and word lists, the era table, the `ink` palette (≈ 3–4 pw); V11 C1's rows (housing, food, crafts, trade, lodging, civic, worship, outside classes; district kinds; greenery and climate; era and materials)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §10.2 l.16473",
+    "ARCHITECTURE.md §10.4 l.17136",
+    "ARCHITECTURE.md §10.4 l.17183",
+    "V11 §8 C1 l.5167"
+   ],
+   "mark": "buildable-now",
+   "why": "The deny-list has crossed (`denylist.json`) and the scanner has landed (M0-k-06), so `corepack pnpm scan` can judge the rows as they are written; the scan's PR job and its reviewed allow entries are M0-k-07's, a milestone order and no wait for the authoring.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11-0: the shipped sources compile, 0 failures",
+    "T-V11-11: 0 unreviewed scan hits"
+   ],
+   "group": "content",
+   "reader": "K2"
+  },
+  {
+   "n": 37,
+   "kind": "named-work",
+   "clause": "The app shell (V09 AP1): one click, basic panel, report, gazetteer and \"features in view\", the keymap, the accessibility contract, context-help skeleton, chrome tokens and themes, the empty-state card, the message catalogue's first rows and coverage test, open and download of generated towns; exits T-V9-1 (shell), T-V9-15, T-V9-21 (shell)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "volumes/V09-application.md §8.1 AP1 l.4696",
+    "ARCHITECTURE.md §14 l.21672",
+    "ARCHITECTURE.md §7.8 l.13525",
+    "volumes/V09-application.md §7.1 l.4403",
+    "volumes/V09-application.md §7.1 l.4417",
+    "volumes/V09-application.md §7.1 l.4423",
+    "ARCHITECTURE.md §13.4 l.20671"
+   ],
+   "mark": "buildable-now",
+   "why": "AP1's text at V09 l.4696 equals October's clause. T-V9-15 is written over every code of every volume; at M1 it can only run over the codes M1's packages emit (the row says 'M1 on'). axe-core is not in package.json yet (dev-only, allowed by §17.4 l.22399). From M0's stages: the shell can open on a first map of water, streets, walls and blocks, with no names in the gazetteer.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V9-1 (shell): first map within §12.5's law + 100 ms",
+    "T-V9-15: every emitted code has a row; rows <= 25 words, Flesch-Kincaid grade <= 8",
+    "T-V9-21 (shell): 0 serious or critical axe-core violations",
+    "basic panel: <= 12 controls",
+    "§13.4 input scheme: every binding fires on map focus, none in a text field"
+   ],
+   "group": "app shell",
+   "reader": "K3"
+  },
+  {
+   "n": 38,
+   "kind": "named-work",
+   "clause": "The transient arena's open, read-back and release",
+   "sources": [
+    "ARCHITECTURE.md §3.4 l.4969",
+    "ARCHITECTURE.md §16 l.22064",
+    "V14 §8 l.3006",
+    "plat/packages/kernel/src/facade/kernel.ts l.268"
+   ],
+   "mark": "struck",
+   "why": "§3.4 l.4969 now says \"The transient arena's form is built by M-ENC's SE0 (V14 §8, the first crop), M6-P its second reader\"; V14 §8 l.3006 builds open, readBack and release there. §16's M1 row still names it, so the owner's seat should confirm. docs/volumes/INDEX.md §1 agrees: gate row K9 is reserved at M1's API pass, its mechanism staged with its milestone.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "transient arena",
+   "reader": "R"
+  },
+  {
+   "n": 39,
+   "kind": "named-work",
+   "clause": "S0 resolves Features.sewers from RungProfile.layers: the TOWN draw by II.7.1's law, true at CITY and METROPOLIS, none below TOWN, each recorded in autoResolved or requestedVsBuilt (the layers rows are already in ladder.json)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §1.1 l.343",
+    "ARCHITECTURE.md §4.2 S0 l.5867",
+    "ARCHITECTURE.md §13.2 l.19275"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T14-1 but its hidden-render clause: TOWN draw within ± 3 s.e. over 1 000 seeds, 100 % at CITY and METROPOLIS",
+    "EP-03"
+   ],
+   "group": "blueprint",
+   "reader": "K1"
+  },
+  {
+   "n": 40,
+   "kind": "named-work",
+   "clause": "The extension marker on every cell M1 ships, beside its provenance (the cell schema and its check landed with M0-s-02)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §7.6 l.12848",
+    "plat/packages/tables/src/cell/cell.ts l.48"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T23-1's registry test: every cell has provenance.source and, where it extends a reference, its marker"
+   ],
+   "group": "tables",
+   "reader": "K1"
+  },
+  {
+   "n": 41,
+   "kind": "named-work",
+   "clause": "The parity presets `MFCG` / `FTG`",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §7.6 l.12849",
+    "ARCHITECTURE.md §13.8 l.21110"
+   ],
+   "mark": "buildable-now",
+   "why": "The presets are M1's; T23-1's clause that B-REF's parity rows hold under them is M2b's (§13.8 l.21110).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T43-4 under the MFCG preset",
+    "T65-7: parity-preset runs read ordinary"
+   ],
+   "group": "tables",
+   "reader": "K1"
+  },
+  {
+   "n": 42,
+   "kind": "named-work",
+   "clause": "`factTier` over the registry's dossier paths; the derivation table as an index and its totality bar",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.8 l.3618",
+    "ARCHITECTURE.md §2.8 l.3831",
+    "ARCHITECTURE.md §7.7 l.13046",
+    "ARCHITECTURE.md §7.7 l.13293"
+   ],
+   "mark": "buildable-now",
+   "why": "Rests on the entity registry (clause 124); the rows' index form is `DerivationRow` in `tables/dossier/derivation`.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T20-13: `factTier` reads each tier on exactly its paths",
+    "T20-10: every map-fact family covered by a row, every chance a §6.1 concern or none"
+   ],
+   "group": "fact tiers and derivation",
+   "reader": "K2"
+  },
+  {
+   "n": 43,
+   "kind": "named-work",
+   "clause": "The geology flag's S0 draw and S1 resolution with the relief toggle's S0 pick, so `Terrain.geology` and the relief class are in the first golden",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.2 S0 l.5867",
+    "ARCHITECTURE.md §4.2 S1 (10) l.6058"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T65-7: shares within ± 3 s.e. over 1 000 seeds per class, but its sky-island clause"
+   ],
+   "group": "site",
+   "reader": "K1"
+  },
+  {
+   "n": 44,
+   "kind": "named-work",
+   "clause": "The `ink` palette on the owner-opened corpus targets with its measurement code (the bands are figures inside the design; no corpus file is read)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.2 Role values l.13908",
+    "ARCHITECTURE.md §8.2 Palette targets l.13975",
+    "ARCHITECTURE.md §8.2 l.13998",
+    "ARCHITECTURE.md §13.4 l.20686"
+   ],
+   "mark": "buildable-now",
+   "why": "The five target bands and our role values are figures printed in §8.2, so nothing has to cross; the hand-down page's 'still outside: the palette's corpus targets' is not a block for this clause (CONFIRMED l.13975-13988). From M0's stages: paper, road, ground, water, wall and ink are the roles a first PNG draws; building, green, tree and field wait for S11 and S12.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "contrast matrix: every pair at or above its floors, e.g. road / ground dE >= 6, dL >= 5",
+    "no ink role above CIELAB chroma 34"
+   ],
+   "group": "ink palette",
+   "reader": "K3"
+  },
+  {
+   "n": 45,
+   "kind": "named-work",
+   "clause": "`@plat/port` in the tests only: `DossierDigest`, one SettlementForge adapter for `fp-integration-2026-09-23` and the creation half, the binding table's shape and key law, `tables/dossier/*` rows, the typed circumstance slices, `Institution.powers` and `Assignment.state` as schema, the one-way seed, the inert-export bar, the ignore-list, the refusal below 1 500 and above the cap (≈ 2.5–3 pw)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §14 l.21365",
+    "ARCHITECTURE.md §14 l.21574",
+    "ARCHITECTURE.md §14 l.21579",
+    "ARCHITECTURE.md §14 l.21592",
+    "ARCHITECTURE.md §14 l.21632",
+    "ARCHITECTURE.md §7.7 l.13029",
+    "ARCHITECTURE.md §7.7 l.13048",
+    "ARCHITECTURE.md §7.7 l.13258",
+    "V08 §2.4 l.574",
+    "V08 §2.6 l.808"
+   ],
+   "mark": "buildable-now",
+   "why": "The adapter can be written now against volume 8's key sets and field table for the pinned line; only its runs on real dossiers wait for the fixtures (clauses 46, 98). `Institution.powers`, `Assignment.state`, `DossierBinding` and `CarriedFacts` are not in @plat/model today (`DossierRef` is, and `digestLeaf` refuses it).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the bars of clause 98"
+   ],
+   "group": "dossier port",
+   "reader": "K2"
+  },
+  {
+   "n": 46,
+   "kind": "named-work",
+   "clause": "The frozen dossier fixtures copied into `plat/tests/fixtures/dossier/` with their manifest, and B-DOSSIER-lite",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.2 l.19635",
+    "ARCHITECTURE.md §13.2 l.19643"
+   ],
+   "mark": "needs-crossing",
+   "why": "No dossier file is in plat/; the fixtures are an external input the build copies at M1. The manifest's type and the bench around it can be written before them.",
+   "m0": [],
+   "crossing": [
+    "plat/tests/fixtures/dossier/ (absent today): the nine at-rung births, the three refusal births with their after-ticks forms, the twelve culture towns, metropolis-1 and metropolis-3, cut from SettlementForge line fp/integration-2026-09-23 at commit 5d699cc68, with manifest.json"
+   ],
+   "tests": [
+    "B-DOSSIER-lite: nine births x 5 seeds, about 45 generations"
+   ],
+   "group": "dossier port",
+   "reader": "K2"
+  },
+  {
+   "n": 47,
+   "kind": "named-work",
+   "clause": "The oasis and spring as water at S0-S1: the arid row's chances, the pond with its spring point, read as water by every rule; the water pull, the prosperity water term and wells by yield are M2b's, as are the grove and gardens S12 lays",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §2.3 l.1057",
+    "ARCHITECTURE.md §4.2 S0 l.5902"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T111-2 (conformance)",
+    "T111-3 (rate spec per water kind)",
+    "T111-5 (no-op pin)"
+   ],
+   "group": "site",
+   "reader": "K1"
+  },
+  {
+   "n": 48,
+   "kind": "named-work",
+   "clause": "§8.8's per-map zoom-out limit on the pyramid with §9.5's framing, and the exports framed within it; V11 C9's item-116 margin cell; V12 W7's `view.limitStop`; V09 AP11's zoom-out stop on screen (AP11's base part at M1)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.8 l.15421",
+    "ARCHITECTURE.md §9.5 Framing l.16395",
+    "ARCHITECTURE.md §8.7 l.15409",
+    "ARCHITECTURE.md §13.2 l.20374",
+    "ARCHITECTURE.md §16 carried row l.22072",
+    "volumes/V09-application.md §4.21.6 l.3419",
+    "volumes/V09-application.md §7.1 T-V9-76 l.4478",
+    "volumes/V11-content.md §3.1 row 92 l.1018",
+    "volumes/V12-calibration.md §8.2 W7 l.3250"
+   ],
+   "mark": "buildable-now",
+   "why": "From M0's stages: the framing circle needs the outer enceinte's radius (S5a has it) and the 95th percentile of footprint distances (S11's); an early PNG can be framed on the whole bounds or on the wall alone. The camp and crisis clauses are M3b's.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T116-1: whole bounds at the limit, 0 reachable stops beyond it",
+    "T116-2: the first view unchanged by the limit",
+    "T116-4: exports within the limit bounds",
+    "T-V9-76 but its edit, village and crisis clauses",
+    "T-V12-48's view.limitStop clause: 0",
+    "view.zoomOutMarginStops = 1"
+   ],
+   "group": "zoom-out limit",
+   "reader": "K3"
+  },
+  {
+   "n": 49,
+   "kind": "named-work",
+   "clause": "§12's comfort-level timing at TOWN and CITY (item 119): T119-1's target report at each rung's bottom, default and top, and T119-2's wait timer on the waits M1 lands (a generate, an export), in §12.1's timing phase; V11 C9's `perf.qualitySpend` row shipped empty (its check is M2b's)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.1 l.18182",
+    "ARCHITECTURE.md §13.2 l.20409",
+    "ARCHITECTURE.md §13.2 l.20411",
+    "ARCHITECTURE.md §13.8 l.21144",
+    "ARCHITECTURE.md §12.10 l.18798",
+    "V12-calibration.md §3.15.9 l.2616"
+   ],
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "T119-1: reported target met / target miss, gates nothing",
+    "T119-2 = R12-31: p95 <= 10 000 ms, five seeds per wait kind at the rung top",
+    "T-V12-50 (TOWN, CITY)"
+   ],
+   "group": "timing: comfort level",
+   "reader": "R"
+  },
+  {
+   "n": 50,
+   "kind": "named-work",
+   "clause": "Volume 1's M1 schema: `Block.content` written `ordinary` and `Block.overrides`, `HoodPlace` with its registry row and no producer, V01 §2.3's `DistrictContext` and `WayNamingContext` in @plat/model, `Recipe.product` (`town`).",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §2.7 l.2371",
+    "ARCHITECTURE.md §6.1 l.10547",
+    "ARCHITECTURE.md §6.1 l.10694",
+    "V01 §8.1 l.3395"
+   ],
+   "mark": "buildable-now",
+   "why": "Part has landed at M0: `S8.seed`, `fabric.select`, `hood.dispatch` and `hood.template` hold their ids in the registries, and `Block` carries `content` and `overrides`. `DistrictContext` today is S8's own reading inside @plat/layout.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "volume 1 schema",
+   "reader": "K2"
+  },
+  {
+   "n": 51,
+   "kind": "named-work",
+   "clause": "The way-naming context's features in S13a with the M1 grammar; `hood.constants`' one settings row shipped whole (four naming columns read; every calibratable column takes its register entry here)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §10.4 l.17136",
+    "V01 §8.1 l.3395",
+    "V01 §3.14 l.2141",
+    "V01 §2.3 l.555"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-20 over every calibratable `hood.constants` column"
+   ],
+   "group": "names",
+   "reader": "K2"
+  },
+  {
+   "n": 52,
+   "kind": "named-work",
+   "clause": "Volume 12's rig share W2, product side: `@plat/testkit/metrics` with `METRICS` under V12's catalogue ids (M0's own street-curve ids replaced), `measureInputOf` with the enclosure profile, the MFCG shore split and the two derived features, `plat measure`, `plat baselines check / aggregate`, `plat parity` to V12 §3.5 with dashboard, CSV and `history.jsonl`; `@plat/testkit/seeds`; the panel engine (`PanelSpec` with `sitting`, `plat d5 seeds / render / verdict`, the widened `D5Record`); the register with §13.7's letters and the M1–M2b constants, `--check`, and `--defaults --milestone`",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §2.1 l.238",
+    "V12-calibration.md §2.4 l.440",
+    "V12-calibration.md §3.4 l.1101",
+    "V12-calibration.md §3.5 l.1277",
+    "V12-calibration.md §3.9 l.1803",
+    "V12-calibration.md §3.11 l.2038",
+    "V12-calibration.md §5.1 l.3022"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-1, T-V12-2, T-V12-4, T-V12-5, T-V12-7, T-V12-16, T-V12-17, T-V12-20 (see clause 95)"
+   ],
+   "group": "V12 rig (W2)",
+   "reader": "K4"
+  },
+  {
+   "n": 53,
+   "kind": "named-work",
+   "clause": "The product side of V12 W2's M-1 metric rows: `street.detour`, `street.cyclesPerKm2`, `plot.minWidth`, `fg.streetwallGap100`, `bldg.pairing`, `ftg.ringBlock` (each with its rows in baselines.json), `draw.contrast` and `draw.hairline` (our floors, no reference row by design), and `fg.recoverability`; the research-side cross-check within 0.01 is clause K4-1's",
+   "sources": [
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §3.4 l.1237",
+    "V12-calibration.md §3.4 l.1242",
+    "ARCHITECTURE.md §8.5 l.15262"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-3: agreement within the metric tolerance; recoverability within 0.01"
+   ],
+   "group": "V12 rig: M-1 metric rows",
+   "reader": "K4"
+  },
+  {
+   "n": 54,
+   "kind": "named-work",
+   "clause": "V12's forms of the band rule (sign-indefinite metrics, metric floors), checks C8 to C10 in `plat baselines check`, and one full `CrossingRecord`: the baselines file already carries V12's form in its own `crossings`, while `crossings.json` holds M0's minimal form.",
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20756",
+    "ARCHITECTURE.md §17.1 l.22283",
+    "V12 §2.3 l.426",
+    "V12 §3.3 l.1088",
+    "plat/docs/build/M0.md §4b l.858"
+   ],
+   "mark": "buildable-now",
+   "why": "Five crossed rows need the sign-indefinite form now: `ng/medium/plot.moran/*` read below zero, so today's rule answers *not applicable*. C8 has no live subject before M-CAL's `frames.json`; it is built on a fixture.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "C8, C9, C10 run by `plat baselines check`; C10: 0 scan hits"
+   ],
+   "group": "parity rig",
+   "reader": "K2"
+  },
+  {
+   "n": 55,
+   "kind": "named-work",
+   "clause": "V12 W7 at M1 with its exit: item 111's rate specs `T111d.water.river / .lake / .coast` and its pin `item111.water`; item 116's `view.limitStop`; the `--trial` entry; the edge suite's M1 rows (V12 §3.16.1); and M1's features under the parity presets (V12 §3.16.2)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §3.15.1 l.2488",
+    "V12-calibration.md §3.15.6 l.2570",
+    "V12-calibration.md §2.13 l.888",
+    "V12-calibration.md §2.14 l.957",
+    "V12-calibration.md §3.16.1 l.2866",
+    "V12-calibration.md §7.1 l.3194",
+    "V12-calibration.md §7.1 l.3195",
+    "V12-calibration.md §7.1 l.3196",
+    "V12-calibration.md §7.1 l.3200"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T111-3: exact binomial at 0.01 over >= 200 towns per kind and rung",
+    "T111-5: byte-identical",
+    "T116-1: 0 reachable stops beyond the limit",
+    "T-V12-42",
+    "T-V12-43 (M1 features)",
+    "T-V12-44 (T111-2, T111-3, T111-5)",
+    "T-V12-48 (item 116)"
+   ],
+   "group": "V12 rig (W7)",
+   "reader": "R"
+  },
+  {
+   "n": 56,
+   "kind": "named-work",
+   "clause": "V11 C0/C1 exits: a compile of the M1 tables byte-identical on two hosts; register green over the C1 rows; the seat landing C1 registers T16-4 with the `detourFactor` entry (measured at M1 against the way-graph Dijkstra on B-CITY)",
+   "sources": [
+    "V11 §8 C0 l.5166",
+    "V11 §8 C1 l.5167",
+    "V11 §8 l.5194",
+    "V11 §8 l.5206",
+    "ARCHITECTURE.md §4.7 l.7818",
+    "ARCHITECTURE.md §13.2 T16-4 l.19287"
+   ],
+   "mark": "buildable-now",
+   "why": "The compiler that the exit names is not in plat/ (new clause on the table compiler). The design gives T16-4's factor, 1.3, and no number for its band.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11-10: two compiles on two hosts byte-identical",
+    "T16-4: block-raster distance against the way-graph Dijkstra within the factor's band on B-CITY; `detourFactor` default 1.3, fallback a per-rung refit",
+    "T-V12-20"
+   ],
+   "group": "tables compiler",
+   "reader": "K2"
+  },
+  {
+   "n": 57,
+   "kind": "named-work",
+   "clause": "Per-name naming records (M1 writes them; renames stored at M3a)",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3595",
+    "ARCHITECTURE.md §2.8 l.3744",
+    "ARCHITECTURE.md §6.3 l.10950"
+   ],
+   "mark": "buildable-now",
+   "why": "`NamingRecord` is declared in @plat/model and `RECORDS_SCHEMA_ORDER` hashes it; no writer exists.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§2.8: about 20-40 B raw per name, inside the 320 B per building"
+   ],
+   "group": "names",
+   "reader": "K2"
+  },
+  {
+   "n": 58,
+   "kind": "named-work",
+   "clause": "`carryWings` and the wing check decided by pairing, in generation",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22148",
+    "ARCHITECTURE.md §2.6 l.1520",
+    "ARCHITECTURE.md §5.3 l.10266"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "every carried wing union equals its footprint face (integer equality)"
+   ],
+   "group": "plots",
+   "reader": "K1"
+  },
+  {
+   "n": 59,
+   "kind": "named-work",
+   "clause": "Crossing sites as Bridge records in state site, on M1's towns: a way that uses one builds it, an unused one stays a site with no span, furniture, name or mark (the record and the siting landed with M0-e-03)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22150",
+    "ARCHITECTURE.md §4.2 S1 (5) l.5991",
+    "ARCHITECTURE.md §13.2 l.19117"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 site furniture and 0 site marks",
+    "every built bridge within ± 10° of the channel normal",
+    "minimum spacing 40 m"
+   ],
+   "group": "crossings",
+   "reader": "K1"
+  },
+  {
+   "n": 60,
+   "kind": "named-work",
+   "clause": "Resumable raster jobs, S13b as a resumable placement job, the tile worker's four-class queue",
+   "sources": [
+    "ARCHITECTURE.md §8.9 Resumable rasters l.15756",
+    "ARCHITECTURE.md §8.9 queue l.15793",
+    "ARCHITECTURE.md §8.9 placement stepped l.15813",
+    "ARCHITECTURE.md §9.2 l.16166",
+    "ARCHITECTURE.md §16 M1 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "The light steps, crown bakes and ring blocks of class 3 are M2b's. An early PNG needs none of it: one whole-frame raster of the draw sequence is enough, and the later sliced run must equal it pixel for pixel.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "step(8): a query waits <= 8 ms plus one native call",
+    "no starvation: at most one export step in any 100 ms ahead of class 3"
+   ],
+   "group": "tile worker",
+   "reader": "K3"
+  },
+  {
+   "n": 61,
+   "kind": "named-work",
+   "clause": "The shipped stamp-tile asset with its shared seam band, and its build tool `plat/tools/stamptiles/`",
+   "sources": [
+    "ARCHITECTURE.md §8.10 l.15847",
+    "ARCHITECTURE.md §8.10 l.15864",
+    "ARCHITECTURE.md §8.10 shipped asset l.15891",
+    "ARCHITECTURE.md §8.3 l.14788",
+    "ARCHITECTURE.md §8.3 l.14789",
+    "ARCHITECTURE.md §13.3 l.20607"
+   ],
+   "mark": "buildable-now",
+   "why": "Rests on M1's own Poisson sampler (clause 123): the kernel has no poisson module today, only the render.stampTiles concern (registry/ids.ts:72). Which stamped classes ship at M1 is open, since the greenery rules are M2b's (l.22066). The city band draws no instances (rank subset empty, §8.10), so an early PNG needs none.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "stamp-tile seams: 0 pairs closer than r0 = 400 cm over all 256 2 x 2 arrangements, every rank subset",
+    "stamp tiles: H128 as loaded equals the stored value; rebuilt byte-identical on the five engines (nightly)"
+   ],
+   "group": "stamp tiles",
+   "reader": "K3"
+  },
+  {
+   "n": 62,
+   "kind": "exit",
+   "clause": "The D-5 protocol's first run (diagnostic, recorded, not gating; all three rungs) with its threshold panel; MFCG pairs by formula, FTG pairs one per panel capture",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.6 l.20858",
+    "ARCHITECTURE.md §13.6 l.20875",
+    "ARCHITECTURE.md §13.6 l.20882",
+    "ARCHITECTURE.md §13.6 l.20958",
+    "V12-calibration.md §3.9 l.1812"
+   ],
+   "mark": "needs-crossing",
+   "why": "the seeds, PLAT renders, engine and record are buildable today, but the FTG side reads `ftg-captures.json`, which is not in plat/ (no plat/goldens/ exists), the MFCG and FTG images are assembled research-side, and the answers are the owner's; unrated after seven days it is recorded provisional - not rated and does not gate",
+   "m0": [],
+   "crossing": [
+    "plat/goldens/d5/M1/ftg-captures.json (9 FtgCapture rows: 3 per rung, id, water, population)",
+    "the research-side panel: MFCG renders by the d5-mfcg formula, the FTG captures, the sealed key",
+    "the owner's sitting (answers.json)"
+   ],
+   "tests": [
+    "30 MFCG pairs and 9 FTG pairs; O12(a) strip at 6 / 7 / 8 px; status diagnostic",
+    "T-RIG-3",
+    "T-V12-17, T-V12-18, T-V12-19, T-V12-51"
+   ],
+   "group": "D-5 first run",
+   "reader": "K4"
+  },
+  {
+   "n": 63,
+   "kind": "exit",
+   "clause": "B-CITY-lite (200 seeds × 4 water settings): 0 tier-6 omissions of requested features and degraded ≤ 5 %",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.7 l.21052",
+    "ARCHITECTURE.md §13.5 l.20811"
+   ],
+   "mark": "buildable-now",
+   "why": "§16 writes B-CITY-lite as 200 seeds x 4 water settings; §13.2 (l.19049) and §13.8 (l.21085) define it as 50 seeds per rung and water setting, 200 generations per size. Clause 20 builds the second; the exit runs on it (design question).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "tier-6 omissions of requested features: 0",
+    "degraded (tiers 4-5): <= 5 % of requested features; fallback 5 instead of 3 tier-3 attempts"
+   ],
+   "group": "B-CITY-lite exits",
+   "reader": "R"
+  },
+  {
+   "n": 64,
+   "kind": "exit",
+   "clause": "B-CITY-lite: plots with access 100 %",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "plots with access: 100 %"
+   ],
+   "group": "B-CITY-lite exits",
+   "reader": "K4"
+  },
+  {
+   "n": 65,
+   "kind": "exit",
+   "clause": "B-CITY-lite: population ± 5 %",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20808"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "requested population within +/- 5 % on >= 95 % of seeds"
+   ],
+   "group": "B-CITY-lite exits",
+   "reader": "K4"
+  },
+  {
+   "n": 66,
+   "kind": "exit",
+   "clause": "The fusion gate re-run on B-CITY-lite's river, coast and relief configurations with the reordered stages, with pre-decided fallbacks (time: §4.4's class-boundary move, then the CITY model budget re-declared at the measured p95 as a D-18 amendment for the owner's veto; statistics: the infill band table gains a slope class calibrated on NG's faces)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.4 l.6805",
+    "ARCHITECTURE.md §13.5 l.20789",
+    "ARCHITECTURE.md §13.5 l.20790",
+    "ARCHITECTURE.md §13.5 l.20787"
+   ],
+   "mark": "when-m0-lands",
+   "why": "the reference rows and ng-faces.json have crossed; what still waits is M0's own gate: its two statistics runs on those files and its time verdict, whose fallbacks §16 applies before M1 and the re-run inherits",
+   "m0": [
+    "M0-c-07a",
+    "M0-c-07b",
+    "M0-t-01"
+   ],
+   "crossing": [],
+   "tests": [
+    "S4 + S5 + S8 <= 100 ms at CITY",
+    "block-area KS <= 1.25 x the seed-to-seed spread; 4-way share organic 0-15 %; MFCG street signature by the band rule",
+    "no turn cliff; 0 whole-map restarts on 1 000 seeds"
+   ],
+   "group": "fusion gate re-run",
+   "reader": "K4"
+  },
+  {
+   "n": 67,
+   "kind": "exit",
+   "clause": "Model within §12.3 at TOWN and CITY with the pool measurement (§12.3's pool rule and its pre-decided outcomes); the in-Chrome re-measure (nightly)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.3 l.18254",
+    "ARCHITECTURE.md §12.3 l.18292",
+    "ARCHITECTURE.md §12.10 l.18768",
+    "ARCHITECTURE.md §12.10 l.18769",
+    "ARCHITECTURE.md §12.1 l.18168"
+   ],
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-1: p95 of T/L(B) <= 1.10 at every size; TOWN 20 ms + 60 us x B, CITY 40 ms + 50 us x B",
+    "R12-2: pool p95 below single worker; identical digests at pool sizes 0-3",
+    "in-Chrome re-measure: the Chrome figure rules where it differs by more than +/- 15 %"
+   ],
+   "group": "timing: model budgets",
+   "reader": "R"
+  },
+  {
+   "n": 68,
+   "kind": "exit",
+   "clause": "The label-composition measurement",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.9 Text l.15714",
+    "ARCHITECTURE.md §12.7 l.18543",
+    "ARCHITECTURE.md §12.10 R12-16 l.18783"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The harness is buildable now; the verdict waits. From M0's stages there is no text to compose: S13a's names and the font files come first.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-16: S13b <= 2 ms per stop; composition <= 3 ms per tile at <= 150 glyph runs; else whole words cached, step(4)"
+   ],
+   "group": "render timings",
+   "reader": "K3"
+  },
+  {
+   "n": 69,
+   "kind": "exit",
+   "clause": "The figure-ground metrics against MFCG's crossed recoverability rows; the contrast matrix; the `ink` symbolisation census; label floors and counts (quarter labels against MFCG's crossed `quarter.count` rows); hairline fidelity",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §8.5 l.15262",
+    "ARCHITECTURE.md §13.5 l.20793",
+    "ARCHITECTURE.md §13.5 l.20802",
+    "ARCHITECTURE.md §9.4 l.16307",
+    "ARCHITECTURE.md §8.3 l.14767",
+    "ARCHITECTURE.md §8.3 l.14779"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "fg.recoverability >= MFCG - 0.03: 0.840 / 0.720 / 0.494 at sizes 40 / 80 / 130",
+    "casing width +/- 0.1 px",
+    "outline share <= 25 %; round joins >= 99.9 %",
+    "quarter labels: +/- 1 of 9 / 12 / 18 (§9.4) against crossed medians 8.5 / 12.5 / 16 (§13.5)",
+    "area-label cap height >= 7 px; glyph area inside its face >= 99 %"
+   ],
+   "group": "figure-ground and drawing checks",
+   "reader": "K4"
+  },
+  {
+   "n": 70,
+   "kind": "exit",
+   "clause": "B-ZOOM's role continuity across `ink`'s city → district switch",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.2 l.14703",
+    "ARCHITECTURE.md §13.4 l.20659"
+   ],
+   "mark": "buildable-now",
+   "why": "The M1 row asks it for the one switch ink has at M1; §8.2 l.14703-14705 and §13.4 start the rule only when a family's four bands ship (ink at M2b). The M1 row is followed and the difference is a note. From M0's stages mean ground colour can be compared; mean roof colour needs S11.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "role continuity: mean roof and mean ground colour dE2000 < 2 across the city to district switch"
+   ],
+   "group": "B-ZOOM",
+   "reader": "K3"
+  },
+  {
+   "n": 71,
+   "kind": "exit",
+   "clause": "Placement digests identical on Node x86 and in the nightly five-engine run",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.3 Placement digests l.20607",
+    "ARCHITECTURE.md §9.1 l.16068",
+    "ARCHITECTURE.md §9.2 l.16084",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "mark": "buildable-now",
+   "why": "Both M0 items it waited for in October (M0-d-06, M0-d-07) have landed. §13.3 also asks one golden CITY at the `secret` tier, but the knowledge filter is M3a's (l.22067): at M1 the digests are the `public` ones. From M0's stages: nothing to place until S13a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "placement digests bit-identical per stop over B-ZOOM's 27 stops: PR on Node x86, nightly on five engines, workers on and off"
+   ],
+   "group": "placement digests",
+   "reader": "K3"
+  },
+  {
+   "n": 72,
+   "kind": "exit",
+   "clause": "The walled share and extramural ribbon share in MFCG's band",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20801",
+    "ARCHITECTURE.md §13.5 l.20756"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "walled.share by the band rule from the crossed rows: 0.747-1 / 0.769-1 / 0.785-1 at sizes 40 / 80 / 130 (upper edge clamped to 1 by this reader)",
+    "ribbon.share: 0.502-0.910 / 0.496-0.777 / 0.395-0.615"
+   ],
+   "group": "parity exits",
+   "reader": "K4"
+  },
+  {
+   "n": 73,
+   "kind": "exit",
+   "clause": "The between-seed dispersion against MFCG's and FTG's",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20815",
+    "V12-calibration.md §3.4 l.1197"
+   ],
+   "mark": "needs-crossing",
+   "why": "the six reference values have crossed, but V12 §3.4.2 standardises each of the eight signature components by the rung's pooled deviation over both references' vectors, and no row or note in baselines.json holds those deviations, so our value cannot be put on the same scale; the metric itself can be built now",
+   "m0": [],
+   "crossing": [
+    "the eight pooled component deviations per rung (TOWN, CITY, METROPOLIS) behind the variety.dispersion rows"
+   ],
+   "tests": [
+    "variety.dispersion >= the larger reference: 3.29 / 3.48 / 3.36 z at TOWN / CITY / METROPOLIS"
+   ],
+   "group": "parity exits",
+   "reader": "K4"
+  },
+  {
+   "n": 74,
+   "kind": "exit",
+   "clause": "The B-EDIT-lite identity fixtures ≥ 99.9 % (1 cm perturbations keep addresses); the matching routine on real anchors",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §6.3 l.11118",
+    "ARCHITECTURE.md §6.3 l.11120"
+   ],
+   "mark": "buildable-now",
+   "why": "`match`, `M0_ANCHORS`, `rebind` and `mint` have landed; the building row of the anchor table is M1's to add.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "B-EDIT-lite: >= 99.9 % of addresses kept under 1 cm perturbation; fallback radii 1 m with IoU >= 0.5",
+    "matching <= 2 us per point-anchored entity, <= 20 us per overlap-anchored, median"
+   ],
+   "group": "identity",
+   "reader": "K2"
+  },
+  {
+   "n": 75,
+   "kind": "exit",
+   "clause": "The document-size test: ≤ 320 B per building at CITY (per rung in B-CITY-lite)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §2.9 l.4140",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "CITY: <= 320 B per building",
+    "TOWN <= 0.6 MB, CITY <= 3 MB, METROPOLIS <= 8 MB, gzipped; fallback second-order delta coding"
+   ],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 76,
+   "kind": "exit",
+   "clause": "The generated-town round trip: save → load → save byte-identical over the canonical form on B-CITY-lite's towns",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §2.9 l.4162",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "save -> load -> save byte-identical over the canonical form on B-CITY-lite"
+   ],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 77,
+   "kind": "exit",
+   "clause": "A document saved by a test build labelled with an earlier output version opens as a frozen view with no mismatch message",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §2.9 l.3986",
+    "ARCHITECTURE.md §6.5 l.11331"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-a-15 has landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "a document labelled with an earlier output version: 0 mismatch messages"
+   ],
+   "group": ".plat document",
+   "reader": "K2"
+  },
+  {
+   "n": 78,
+   "kind": "exit",
+   "clause": "The control-continuity sweep over the continuous controls of clause 144's registry that M1's stages read, with its pre-decided fallback (a smoothstep over the failing interval, then the control declared discrete)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "ARCHITECTURE.md §7.8 l.13557",
+    "ARCHITECTURE.md §7.8 l.13566"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "21 steps x 50 seeds at TOWN and CITY nightly, METROPOLIS in the milestone tier (§13.8 l.21087; §7.8 l.13560 says nightly): reversal <= 2 standard errors; step <= max(3 standard errors, 3 x median change); <= 10 % of seeds jump > 5 x the median step"
+   ],
+   "group": "controls",
+   "reader": "R"
+  },
+  {
+   "n": 79,
+   "kind": "exit",
+   "clause": "The parity report by the band rule (ParityReport at plat/goldens/parity/M1.json)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §13.5 l.20756",
+    "V12-calibration.md §3.5.3 l.1291",
+    "V12-calibration.md §3.5.5 l.1304",
+    "V12-calibration.md §2.3 l.416",
+    "ARCHITECTURE.md §13.5 l.20736"
+   ],
+   "mark": "needs-crossing",
+   "why": "baselines.json has crossed (491 rows) and the report can be built on it today; two inputs of the band rule as the design states it are absent: the KS clause compares ours with each reference seed singly while a distribution row holds one pooled histogram, and the matched population reads the reference's median building count, which no row holds",
+   "m0": [],
+   "crossing": [
+    "per-seed histograms for the 17 target distribution rows (block.area 5, cut.length 7, plot.minWidth 5)",
+    "MFCG median building count over the ten-seed sweep at sizes 40 / 80 / 130 (§12.2 has the one-seed counts 1 475 / 5 242 / 13 091)",
+    "the variety deviations of clause 73"
+   ],
+   "tests": [
+    "target rows: ours inside the band of V12 §3.5.2",
+    "distribution rows: median KS <= 1.25 x the reference spread at p90",
+    "an M-1 cell without its row reads fail"
+   ],
+   "group": "parity report",
+   "reader": "K4"
+  },
+  {
+   "n": 80,
+   "kind": "exit",
+   "clause": "At exit every district's SeamContract view resolves completely: each boundary run in one Seam, each edge typed, each portal vertex resolved, each baseLane portal matched to one lane end; the New random half of II.5 waits for M2a",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md II.5 l.22684",
+    "ARCHITECTURE.md II.1 l.22450",
+    "ARCHITECTURE.md §16 l.22065"
+   ],
+   "mark": "buildable-now",
+   "why": "II.5 also asks a New random on 20 districts per city at M1's exit, but the named action is built at M2a (§16 l.22065).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "II.5: 100 % on every B-CITY city"
+   ],
+   "group": "seams",
+   "reader": "K1"
+  },
+  {
+   "n": 81,
+   "kind": "exit",
+   "clause": "The scripted tasks of §13.4 that M1 supports, keyboard-only included (§13.7 O16 (c) at M1: link, SVG, coast side, variants)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.4 l.20667",
+    "ARCHITECTURE.md §13.7 O16 (c) l.21053"
+   ],
+   "mark": "buildable-now",
+   "why": "The tasks at M1 are link, layered SVG, coast side and five variants; undo is M2a's; the ruler and the gazetteer task are 'the rest', M3b's. 'Five variants of one kind' has no named M1 control: Same kind, new seed is a named action of M2a (l.22065) and the proxies are M3b's. The coast task needs S1's coast, which M0 does not build.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O16 (c): one UI action where a reference needs a detour; every response <= 1 s; keyboard-only too",
+    "fallback: a toolbar shortcut"
+   ],
+   "group": "app shell",
+   "reader": "K3"
+  },
+  {
+   "n": 82,
+   "kind": "exit",
+   "clause": "First-map, settle and re-raster runs at TOWN and CITY band bottom / default / top",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.5 l.18375",
+    "ARCHITECTURE.md §12.10 R12-6 l.18773",
+    "ARCHITECTURE.md §12.10 R12-7 l.18774",
+    "ARCHITECTURE.md §12.1 l.18146"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). M0-d-06, October's wait, has landed. R12-7 also asks the low-end device. Early figure from M0's stages: the raster of a CITY's ways, blocks and water can be timed by itself, never as the first map.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase",
+    "the low-end device of §12.1 (Core i3-10110U class, or a machine scoring within +/- 15 % of it) for R12-7"
+   ],
+   "tests": [
+    "R12-6: every p95 within its law + 10 % (TOWN <= 40 ms + 70 us x B; CITY <= 60 ms + 60 us x B; first frame <= 20 ms + 10 us x B)",
+    "R12-7: settle <= 150 ms (CITY view)"
+   ],
+   "group": "render timings",
+   "reader": "K3"
+  },
+  {
+   "n": 83,
+   "kind": "exit",
+   "clause": "The model max clause at TOWN and CITY, judged on confirmed outliers",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.3 l.18312",
+    "ARCHITECTURE.md §12.10 l.18770"
+   ],
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-3: no confirmed outlier; median of three re-timed T/L(B) <= 1.25, the 20 highest re-timed"
+   ],
+   "group": "timing: max clause",
+   "reader": "R"
+  },
+  {
+   "n": 84,
+   "kind": "exit",
+   "clause": "The furniture and snap query round trip (p95 ≤ 16 ms during a settle)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.9 Queries l.15818",
+    "ARCHITECTURE.md §12.1 l.18146"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The query path (coverage and snap over the display list) is buildable now, although the ruler that shows a snap is M3b's (V09 AP4). From M0's stages the way centre-lines and face edges a snap reads already exist.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "query round trip p95 <= 16 ms during a settle; <= 4 ms of tile-worker time per query; else step(4)"
+   ],
+   "group": "render timings",
+   "reader": "K3"
+  },
+  {
+   "n": 85,
+   "kind": "exit",
+   "clause": "The sliced-raster census rows",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.3 l.14775",
+    "ARCHITECTURE.md §8.9 l.15756"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the row runs on ink's city and district bands; its neighbourhood-band tiles join at M2b. It can run on a town of M0's stages as soon as the raster job exists.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "sliced rasters: step(Infinity), step(1) and step(1) interleaved are pixel-identical"
+   ],
+   "group": "tile worker",
+   "reader": "K3"
+  },
+  {
+   "n": 86,
+   "kind": "exit",
+   "clause": "The pan-and-zoom run during an A2 300-dpi CITY export; the sliced-placement census row and the export's placement stepped in class 4 during it",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.3 l.14776",
+    "ARCHITECTURE.md §8.9 l.15793",
+    "ARCHITECTURE.md §12.7 l.18612",
+    "ARCHITECTURE.md §12.10 R12-20 l.18787"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The sliced-placement census row and the byte-identity half are buildable now; the settle bound during the export waits for the score.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-20: every settle <= 150 ms (CITY) during the A2 300-dpi export; its PNG byte-identical to the idle one; else step(4)",
+    "sliced placement: identical placement digests in the three runs"
+   ],
+   "group": "render timings",
+   "reader": "K3"
+  },
+  {
+   "n": 87,
+   "kind": "exit",
+   "clause": "The stamp-tile asset load (≤ 5 ms per worker per session) and the stamp tiles' seam check",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.7 l.18612",
+    "ARCHITECTURE.md §12.10 R12-21 l.18788",
+    "ARCHITECTURE.md §8.3 l.14789"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The seam check and the loaded-hash check are buildable now with clause 61; only the load time waits. No early PNG of the city band needs it.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-21: <= 5 ms per worker per session; else the hash check moves to CI and the release build",
+    "stamp-tile seams: 0 pairs closer than r0"
+   ],
+   "group": "stamp tiles",
+   "reader": "K3"
+  },
+  {
+   "n": 88,
+   "kind": "exit",
+   "clause": "The pin-pass B-ZOOM fixture on planted pin rows (LabelTable's pin columns): two pins 20 px apart brought to overlap, by position and by a longer text; the warp, rename and log-replay forms join with the edit log (M2a) and the warp (M3a)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §9.2 Pinned labels l.16200",
+    "ARCHITECTURE.md §8.1 l.13612",
+    "ARCHITECTURE.md §13.4 l.20659"
+   ],
+   "mark": "buildable-now",
+   "why": "Text changed: the design's fixture is two pins brought together by a warp (M3a's) and by a rename, with a replay of the log (M2a's). No event can set a pin at M1, so the M1 run plants LabelTable pin rows.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "pin pass: 0 collisions at every stop; the later pin reported hidden where the boxes meet",
+    "placement digests identical on a second run"
+   ],
+   "group": "B-ZOOM",
+   "reader": "K3"
+  },
+  {
+   "n": 89,
+   "kind": "exit",
+   "clause": "The harbour pick's measurement on B-CITY walled coastal seeds: p99 of harbour route ÷ least-cost path (wall ignored) ≤ 1.5, else the detour guard becomes the default",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §4.2 S3 (4) l.6255",
+    "ARCHITECTURE.md §4.2 S3 (7) l.6301",
+    "ARCHITECTURE.md §13.2 l.19112"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "p99 of harbour route ÷ least-cost path <= 1.5, else the detour guard is the default",
+    "walled coastal harbour fixtures: ratio <= 1.5 on each"
+   ],
+   "group": "siting",
+   "reader": "K1"
+  },
+  {
+   "n": 90,
+   "kind": "exit",
+   "clause": "The SVG export's transient-list peak; the export-time peak at TOWN and CITY",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.8 Export-time peak l.18690",
+    "ARCHITECTURE.md §12.10 R12-26 l.18793",
+    "ARCHITECTURE.md §8.1 item 6 l.13735"
+   ],
+   "mark": "buildable-now",
+   "why": "A memory figure, not a timing, so it does not wait for the reference score. A list built from M0's stages gives an early per-mark size, not the peak: footprints are most of the marks.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-26: within the stated figure + 25 % (~2.6 MB at the TOWN target, ~10 MB at CITY); else only the columns the sheet reads"
+   ],
+   "group": "exports",
+   "reader": "K3"
+  },
+  {
+   "n": 91,
+   "kind": "exit",
+   "clause": "Memory within §12.8's lines at TOWN and CITY on generated towns at pool sizes 0 and 3 (load verification is M2a's)",
+   "sources": [
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §12.8 l.18641",
+    "ARCHITECTURE.md §12.10 l.18792"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-25: TOWN <= 40 MB, CITY <= 110 MB, all threads, at pool sizes 0 and 3; canvases within §8.8's tier ceilings"
+   ],
+   "group": "memory",
+   "reader": "K4"
+  },
+  {
+   "n": 92,
+   "kind": "exit",
+   "clause": "The font-feature test (PR tier, each bundled label face)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §9.2 Font features l.16075",
+    "ARCHITECTURE.md §17.2 l.22378"
+   ],
+   "mark": "needs-crossing",
+   "why": "No font file is in plat/ (no plat/assets folder at all). The test and the metrics reader can be written, but its subject is the shipped files. An early PNG without labels does not need it.",
+   "m0": [],
+   "crossing": [
+    "the OFL TrueType files under plat/assets: IM FELL Great Primer and its SC cut, EB Garamond, Cinzel, unmodified, with their licence texts"
+   ],
+   "tests": [
+    "font-feature test: cmap, hmtx and glyf present in each bundled face; smcp and onum reported and the path chosen by the test"
+   ],
+   "group": "label faces",
+   "reader": "K3"
+  },
+  {
+   "n": 93,
+   "kind": "exit",
+   "clause": "The SVG and PNG export budgets (size, element and time) on B-CITY-lite's TOWN and CITY seeds",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §12.7 l.18593",
+    "ARCHITECTURE.md §12.10 R12-19 l.18786"
+   ],
+   "mark": "when-m0-lands",
+   "why": "bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). Size and element counts can be judged as soon as the writers exist; the two time budgets wait. An SVG of M0's stages gives the first bytes-per-way and per-block figures.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "R12-19: SVG <= 650 B per building plus text, <= 60 000 elements, <= 2 s (stated at METROPOLIS, read at M1 on TOWN and CITY)",
+    "R12-19: PNG A2 300 dpi of a CITY <= 10 s; else filter None, then zlib level 3 in Node"
+   ],
+   "group": "exports",
+   "reader": "K3"
+  },
+  {
+   "n": 94,
+   "kind": "exit",
+   "clause": "The `ink` palette inside its corpus targets on the measurement render (the scripted chroma-scale sweep re-signs the values)",
+   "sources": [
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §13.4 l.20686",
+    "ARCHITECTURE.md §8.2 l.13998",
+    "ARCHITECTURE.md §8.3 l.14807"
+   ],
+   "mark": "buildable-now",
+   "why": "The bands are in the design. The render is the golden TOWN and CITY framed by §9.5 at 300 dpi on A3 with labels and furniture on, so it runs late in M1. M1 measures an unlit ink; M2b measures again once ink is lit. From M0's stages only paper and ink could be read: plate chroma without masses, fields and woods is meaningless.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "paper luma 226-244 and warmth 36 +/- 2",
+    "darkest 0.5 %: luma <= 45, warmth 15-25",
+    "ink plate chroma 20-30"
+   ],
+   "group": "ink palette",
+   "reader": "K3"
+  },
+  {
+   "n": 95,
+   "kind": "exit",
+   "clause": "V12 W2's exit: T-V12-1 – T-V12-7, T-V12-16 – T-V12-20, T-V12-22, T-V12-32's MFCG clauses, T-V12-51; the M1 panel sat or *provisional — not rated*",
+   "sources": [
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §7.1 l.3153",
+    "V12-calibration.md §7.1 l.3155",
+    "V12-calibration.md §7.1 l.3156",
+    "V12-calibration.md §7.1 l.3158",
+    "V12-calibration.md §7.1 l.3169",
+    "V12-calibration.md §7.1 l.3184"
+   ],
+   "mark": "needs-crossing",
+   "why": "most of the exit runs in plat/; T-V12-3, T-V12-6 and T-V12-32's five-export clause are research-side runs whose verdicts reach the exit record as output hashes, T-V12-17 to T-V12-19 need the panel's crossed files, and T-V12-4 reads back a metric GeoJSON export that §13.3 dates M3a",
+   "m0": [],
+   "crossing": [
+    "plat/goldens/d5/M1/ftg-captures.json",
+    "verdict hashes of the research-side checks T-V12-3 and T-V12-6 (with T-V12-32's MFCG clauses)",
+    "the sitting's answers.json, key.json and key.commit, or the provisional record"
+   ],
+   "tests": [
+    "T-V12-1 to T-V12-7",
+    "T-V12-16 to T-V12-20",
+    "T-V12-22",
+    "T-V12-32 (MFCG clauses)",
+    "T-V12-51"
+   ],
+   "group": "V12 rig exit (W2)",
+   "reader": "K4"
+  },
+  {
+   "n": 96,
+   "kind": "bar",
+   "clause": "T13-1; T14-1 but its hidden-render clause; T16-4; T23-1's registry test; T43-1 – T43-5; T45-1; T54-1; T55-1; T111-2, T111-3, T111-5 (PR; T14-1's S0 draws, T16-4, T111-3 nightly)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21103",
+    "ARCHITECTURE.md §13.2 l.19258",
+    "ARCHITECTURE.md §13.2 l.19275",
+    "ARCHITECTURE.md §13.2 l.19287",
+    "ARCHITECTURE.md §13.2 l.19322",
+    "ARCHITECTURE.md §13.2 l.19461",
+    "ARCHITECTURE.md §13.2 l.19472",
+    "ARCHITECTURE.md §13.2 l.19482",
+    "ARCHITECTURE.md §13.2 l.19484",
+    "ARCHITECTURE.md §13.2 l.20292",
+    "ARCHITECTURE.md §13.2 l.20294",
+    "ARCHITECTURE.md §13.2 l.20296"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T13-1: 0 sky allocations",
+    "T14-1: TOWN draw within +/- 3 s.e. over 1 000 seeds; sewers on 100 % of CITY and METROPOLIS",
+    "T16-4: detour factor within its band (default factor 1.3; the design gives the band no number)",
+    "T23-1: registry test",
+    "T43-1: receded share within +/- 0.05",
+    "T43-2: 0.71 cm",
+    "T43-3",
+    "T43-4: 4.8 m and 2 m",
+    "T43-5",
+    "T45-1: compactness >= 0.75",
+    "T54-1: 100 % of footprints",
+    "T55-1: trees of <= 64 leaves",
+    "T111-2",
+    "T111-3: exact binomial at 0.01",
+    "T111-5: byte-identical"
+   ],
+   "group": "scheduled bars",
+   "reader": "K4"
+  },
+  {
+   "n": 97,
+   "kind": "bar",
+   "clause": "T46-1, T47-1 (nightly, walled B-CITY seeds)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21104",
+    "ARCHITECTURE.md §13.2 l.19475",
+    "ARCHITECTURE.md §13.2 l.19477"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T46-1: main gates = the reduced N1 exactly",
+    "T47-1: seeded districts below the median area on >= 90 % of B-CITY seeds"
+   ],
+   "group": "scheduled bars",
+   "reader": "K4"
+  },
+  {
+   "n": 98,
+   "kind": "bar",
+   "clause": "T20-7, T20-11, T20-12, T20-13; T73-1 – T73-9; T77-1's slice clause; T81-2's creation clause; T85-1, T85-2 (PR on B-DOSSIER-lite; T73-8 nightly five-engine)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21105",
+    "ARCHITECTURE.md §13.2 l.19604",
+    "ARCHITECTURE.md §13.2 l.19645",
+    "ARCHITECTURE.md §13.2 l.19660",
+    "ARCHITECTURE.md §13.2 l.19686"
+   ],
+   "mark": "needs-crossing",
+   "why": "Every bar here runs on the frozen fixtures; the arms that run on a blueprint or a made-up digest are a clause of their own (the standalone arm).",
+   "m0": [],
+   "crossing": [
+    "plat/tests/fixtures/dossier/ (absent today): the nine at-rung births, the three refusal births with their after-ticks forms, the twelve culture towns, metropolis-1 and metropolis-3, cut from SettlementForge line fp/integration-2026-09-23 at commit 5d699cc68, with manifest.json"
+   ],
+   "tests": [
+    "T73-1: 0 tier-6 omissions",
+    "T73-2: population +- 5 %",
+    "T73-3",
+    "T73-4",
+    "T73-5",
+    "T73-6",
+    "T73-7: mean band within one band",
+    "T73-8: one digest on five engines",
+    "T73-9: three refusals `E_RUNG_UNAVAILABLE`",
+    "T20-7",
+    "T20-11",
+    "T20-12",
+    "T20-13",
+    "T77-1 (slice clause)",
+    "T81-2 (creation clause): 150 000 refused",
+    "T85-1",
+    "T85-2: 0 occurrences of the host seed"
+   ],
+   "group": "dossier port",
+   "reader": "K2"
+  },
+  {
+   "n": 99,
+   "kind": "bar",
+   "clause": "T88-1, each reader from the milestone that lands its stage (PR on the golden suite)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21106",
+    "ARCHITECTURE.md §13.2 l.19677"
+   ],
+   "mark": "buildable-now",
+   "why": "At M1 the readers are those of S2, S6 typing and dials, and S8's crime term; the hinterland, underground and catacomb readers join with their stages.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T88-1: on the golden suite the digest equals the one with each staged reader replaced by its base value"
+   ],
+   "group": "dossier port",
+   "reader": "K2"
+  },
+  {
+   "n": 100,
+   "kind": "bar",
+   "clause": "T20-10, T73-10 (nightly: the totality files and the culture towns)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21107",
+    "ARCHITECTURE.md §13.2 l.19608",
+    "ARCHITECTURE.md §13.2 l.19645"
+   ],
+   "mark": "needs-crossing",
+   "why": "The nightly run reads the totality files and the culture towns. T20-10's registry half needs none of them and stands in the standalone arm.",
+   "m0": [],
+   "crossing": [
+    "plat/tests/fixtures/dossier/ (absent today): the nine at-rung births, the three refusal births with their after-ticks forms, the twelve culture towns, metropolis-1 and metropolis-3, cut from SettlementForge line fp/integration-2026-09-23 at commit 5d699cc68, with manifest.json"
+   ],
+   "tests": [
+    "T73-10: 0 `unmapped_word` notes; `unmapped_kind` notes = the listed M1 class gap",
+    "T20-10"
+   ],
+   "group": "dossier port",
+   "reader": "K2"
+  },
+  {
+   "n": 101,
+   "kind": "bar",
+   "clause": "T65-7 but its sky-island clause (nightly relief-class sweeps)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21108",
+    "ARCHITECTURE.md §13.2 l.19512"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T65-7: geology and relief shares within +/- 3 s.e. over 1 000 seeds per class"
+   ],
+   "group": "scheduled bars",
+   "reader": "K4"
+  },
+  {
+   "n": 102,
+   "kind": "bar",
+   "clause": "T116-1, T116-2, T116-4 (PR on golden fixtures; T116-1's sweep nightly in B-ZOOM; village fixtures with volume 7)",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.20374",
+    "ARCHITECTURE.md §13.8 l.21137",
+    "ARCHITECTURE.md §8.8 l.15421"
+   ],
+   "mark": "buildable-now",
+   "why": "T116-3 is M2a's. T116-1 and T116-4 read only `bounds` and the viewport, so they can run on a town of M0's stages; T116-2 needs the first view's framing.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T116-1: 0 stops reachable beyond the limit at every rung",
+    "T116-2: the first view unchanged",
+    "T116-4: whole-bounds PNG and SVG frame the whole bounds"
+   ],
+   "group": "zoom-out limit",
+   "reader": "K3"
+  },
+  {
+   "n": 103,
+   "kind": "bar",
+   "clause": "T-RIG-1 – T-RIG-5 (PR; T-RIG-3 with M1's first panel; T-RIG-6 is M-CAL's)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21167",
+    "ARCHITECTURE.md §13.5 l.20848",
+    "ARCHITECTURE.md §13.5 l.20850",
+    "ARCHITECTURE.md §13.6 l.21013",
+    "ARCHITECTURE.md §13.7 l.21070",
+    "ARCHITECTURE.md §13.8 l.21186"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-RIG-1",
+    "T-RIG-2",
+    "T-RIG-3 (with the first panel)",
+    "T-RIG-4: skip share > 10 % enters known-defects",
+    "T-RIG-5"
+   ],
+   "group": "rig edges",
+   "reader": "K4"
+  },
+  {
+   "n": 104,
+   "kind": "bar",
+   "clause": "B-EDGE rows and T-ER rows whose mechanisms land at M1, EP-20's island, fjord and narrow-valley fixtures, EP-23's S5b / S5c part, the rung and preset sweeps, and the frame column's drawn clause; the deck-plot column of the combination table goes with item 110's deck plots at M3a (§16), although plat's coverage table still tags it M1",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21165",
+    "ARCHITECTURE.md §13.8 l.21166",
+    "ARCHITECTURE.md §4.13 l.9791",
+    "ARCHITECTURE.md §8.11 l.15984",
+    "ARCHITECTURE.md §9.7 l.16434",
+    "ARCHITECTURE.md §11.6 l.18122",
+    "ARCHITECTURE.md §16 l.22067"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "B-EDGE: the stated outcome, 0 per 1 000",
+    "T-ER-01: every band list within its figures + 25 %, 0 allocation failures",
+    "T-ER-08: 0 stops reachable beyond the limit"
+   ],
+   "group": "edge suites",
+   "reader": "K4"
+  },
+  {
+   "n": 105,
+   "kind": "bar",
+   "clause": "§13.7 thresholds due at M1: O12 (a) legibility floors with the 6 / 7 / 8 px strip; O13 (a) label curvature; O13 (c) name–feature consistency within 250 m; O14 (e) built / map area 0.06–0.25; requested features degraded ≤ 5 %; O16 (c) M1 tasks — each with its pre-decided fallback",
+   "sources": [
+    "ARCHITECTURE.md §13.7 l.21044",
+    "ARCHITECTURE.md §13.7 l.21045",
+    "ARCHITECTURE.md §13.7 l.21046",
+    "ARCHITECTURE.md §13.7 l.21050",
+    "ARCHITECTURE.md §13.7 l.21052",
+    "ARCHITECTURE.md §13.7 l.21053"
+   ],
+   "mark": "buildable-now",
+   "why": "The 6 / 7 / 8 px strip is shown to the owner; with no pick 7 px stands, so the clause does not block. O14 (e) can be read on a town of M0's stages (S6's perimeter against the frame), at CITY only.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O12 (a): feature >= 2 px; area-label cap height >= 7 px",
+    "O13 (a): spine turn <= 45 degrees over a label's length",
+    "O13 (c): feature within 250 m, 100 %",
+    "O14 (e): 0.06-0.25",
+    "requested features degraded <= 5 %",
+    "O16 (c): one action, <= 1 s"
+   ],
+   "group": "thresholds",
+   "reader": "K3"
+  },
+  {
+   "n": 106,
+   "kind": "cited-measurement",
+   "clause": "The stored `market.siting` cell `portRef` set by a scripted pass at M1 and checked against S0–S2 on every B-CITY harbour seed",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S3 (12) l.6404",
+    "ARCHITECTURE.md §13.2 l.19088"
+   ],
+   "mark": "buildable-now",
+   "why": "S0-S2 alone on B-CITY's harbour seeds gives it. Its reader, the trade-convergence score, is M2b's.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "portRef equals the recomputed median exactly (0.12 until the M1 receipt)"
+   ],
+   "group": "siting",
+   "reader": "K1"
+  },
+  {
+   "n": 107,
+   "kind": "cited-measurement",
+   "clause": "The hidden-share reach weights fitted on B-CITY so that every rung's districts meet their scaled targets",
+   "sources": [
+    "ARCHITECTURE.md §4.6 l.7502",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §13.7 l.21057",
+    "ARCHITECTURE.md §13.8 l.21110"
+   ],
+   "mark": "struck",
+   "why": "October misread the line: the base weights are §4.6's hidden-plot reach weights, not district weights. §16's M2b row (l.22066) builds \"exposure, the hidden-share rows and passages\", and T30-2 is M2b's (l.21110), so nothing can be fitted earlier. l.7502 still says \"fitted at M1\". §13.7 l.21057 confirms the shares and holds the fit's fallback at M2b.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "hidden plots",
+   "reader": "R"
+  },
+  {
+   "n": 108,
+   "kind": "cited-measurement",
+   "clause": "Confirmation of the F-WORK hit rate per stage, flat across each rung (M1, then every nightly cost-model run)",
+   "sources": [
+    "ARCHITECTURE.md §5.1 l.10082",
+    "ARCHITECTURE.md §13.2 l.19065"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "F-WORK hit rate at a band top <= its bottom + 1 per 1 000 batches; fallback perUnit = p99.9 x 1.5"
+   ],
+   "group": "cost model",
+   "reader": "K4"
+  },
+  {
+   "n": 109,
+   "kind": "cited-measurement",
+   "clause": "Entity registry ≤ 64 B per entity at CITY, and the arena and pool-copy sizes (PLAUSIBLE until M1) measured, with §2.2's pre-decided fallback",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3759",
+    "ARCHITECTURE.md §2.2 l.952",
+    "ARCHITECTURE.md §3.3 l.4684",
+    "ARCHITECTURE.md §12.8 l.18637"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "registry <= 64 B per entity at CITY",
+    "arena with index ≈ 19.5-21 MB at CITY",
+    "pool copy ≈ 2.2-3.3 MB of partitions"
+   ],
+   "group": "memory",
+   "reader": "K1"
+  },
+  {
+   "n": 110,
+   "kind": "cited-measurement",
+   "clause": "Text in SVG as outlines by default, measured at M1 against §12.7",
+   "sources": [
+    "ARCHITECTURE.md §8.9 Text l.15714",
+    "ARCHITECTURE.md §12.7 l.18541",
+    "ARCHITECTURE.md §11.1 l.17230"
+   ],
+   "mark": "buildable-now",
+   "why": "The outlines come from the bundled face's glyf table, so it follows the font files (K3-4). An early SVG from M0's stages carries no text.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "text as outlines: <= 64 B per placed glyph, <= 0.5 KB per distinct glyph",
+    "embedded face: <= 0.5 MB of base64 per face"
+   ],
+   "group": "exports",
+   "reader": "K3"
+  },
+  {
+   "n": 111,
+   "kind": "staged-from-M0",
+   "clause": "S2's roster from the population: household bands, institutions and building demand by the prefix-stable run with resource gates, need propagation over the M1 classes' hard supply edges, outside classes, plot counts per class, band and stage, and the stage rows' walled shares; one principal market, the N-markets rule being M2b's",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S2 l.6075",
+    "ARCHITECTURE.md §16 l.22066",
+    "ARCHITECTURE.md §10.2 l.16473",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "manifest(P2) ⊇ manifest(P1) on 1 000 seeds",
+    "population ± 5 % on >= 95 % of seeds",
+    "T88-1: staged rows empty change nothing"
+   ],
+   "group": "roster",
+   "reader": "K1"
+  },
+  {
+   "n": 112,
+   "kind": "staged-from-M0",
+   "clause": "S9 corridors with frontages and slopeP95; S10a's block allocation and field pass 2; S10 step (0) and the plots; an S10b that places the allocated classes on plots by hard rows and capacity; S11; S14's city and district lists. S12a, S12b and S12c are not M1's",
+   "sources": [
+    "ARCHITECTURE.md §4.7 S9 l.7567",
+    "ARCHITECTURE.md §4.7 S10a l.7578",
+    "ARCHITECTURE.md §4.7 S10 l.7609",
+    "ARCHITECTURE.md §4.7 S10b l.7770",
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §16 l.22066",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "why": "§16 gives M2b S10b's placement from the roster, the solver with relation rules and supply edges, S12's presets and greenery, and S12c. T16-4 at M1 still needs a placement and its distance raster. This M1 share of S10b is PLAUSIBLE.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T16-4: block-raster distance against the way graph within the detour factor (default 1.3)",
+    "S8's working block equals S9's block (Hausdorff 0)",
+    "plots with access 100 %",
+    "EP-08",
+    "EP-09"
+   ],
+   "group": "plots",
+   "reader": "K1"
+  },
+  {
+   "n": 113,
+   "kind": "staged-from-M0",
+   "clause": "The deck strip's geometry on a span, F-ROUTE's extra bridge, F-RIVER's centre and no-crossing rungs, and every §5.2 ladder of an M1 stage with its degenerate fixtures; F-WALL's barrier-anchored rungs follow item 106 to M2b and its raised-way rung goes to M3a",
+   "sources": [
+    "ARCHITECTURE.md §5.2 F-ROUTE l.10171",
+    "ARCHITECTURE.md §5.2 F-RIVER l.10168",
+    "ARCHITECTURE.md §5.2 F-WALL l.10173",
+    "ARCHITECTURE.md §4.2 S1 (5) l.6016",
+    "ARCHITECTURE.md §13.1 l.19000",
+    "ARCHITECTURE.md §16 l.22067",
+    "plat/docs/build/M0.md §4b (C-0076, C-0085)"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.1 ladder coverage: every rung reachable by a fixture, one degenerate input of each kind per class",
+    "F-RIVER: river in the core when requested = 100 % on 1 000 seeds per setting and rung",
+    "ladder use: tier >= 2 on <= 2 % of transactions, p99 <= 3 attempts"
+   ],
+   "group": "ladders",
+   "reader": "K1"
+  },
+  {
+   "n": 114,
+   "kind": "staged-from-M0",
+   "clause": "The open waterfront at M1: a coast or river town's trace is an open chain anchored on the shore, rivers keep their water gates, and a harbour outside the stage-1 region gets its harbour gate; quay-wall and sea-wall gates at quay accesses follow the quays",
+   "sources": [
+    "ARCHITECTURE.md §4.4 S5a l.6687",
+    "ARCHITECTURE.md §4.2 S3 (7) l.6296",
+    "ARCHITECTURE.md §4.8 l.8544",
+    "ARCHITECTURE.md §16 l.22066",
+    "plat/docs/build/M0.md §4b (C-0087)"
+   ],
+   "mark": "buildable-now",
+   "why": "The quays and the harbour are M2b's, and item 106 (d) derives the waterfront there too; until then no quay access needs a gate. M0.md stages these gates to M1. PLAUSIBLE.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T46-1: shore vertices unmoved by smoothing",
+    "every quay reachable without crossing a wall except at a gate"
+   ],
+   "group": "walls and castle",
+   "reader": "K1"
+  },
+  {
+   "n": 115,
+   "kind": "staged-from-M0",
+   "clause": "TradeFlow derived at S3 (7) and after S4, and the ringed and american presets with their crossing matrices and junction bands",
+   "sources": [
+    "ARCHITECTURE.md §4.3 l.6582",
+    "ARCHITECTURE.md §4.4 l.6757",
+    "ARCHITECTURE.md §13.2 l.19099",
+    "ARCHITECTURE.md §13.8 l.21105",
+    "plat/docs/build/M0.md §4b"
+   ],
+   "mark": "buildable-now",
+   "why": "§16 names neither for M1; M0.md stages both there. TradeFlow's weight clauses (T77-1) are M2b's, so its M1 readers are few.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "ringed fixture: >= 3 closed rings, radius CV <= 10 %",
+    "4-way share: ringed 20-45 %, american 40-80 %"
+   ],
+   "group": "streets",
+   "reader": "K1"
+  },
+  {
+   "n": 116,
+   "kind": "staged-from-M0",
+   "clause": "§13.8's nightly timing-phase contents (cost-model sweeps with the F-WORK flatness check, first-map runs, in-Chrome re-measure, flagged re-timing)",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21086",
+    "ARCHITECTURE.md §12.1 l.18173",
+    "ARCHITECTURE.md §13.2 l.19060"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the phase <= 20 min, batches <= 60 s, calibration scores within 5 %",
+    "at most 20 generations x 3 re-timed per rung"
+   ],
+   "group": "nightly timing phase",
+   "reader": "K4"
+  },
+  {
+   "n": 117,
+   "kind": "staged-from-M0",
+   "clause": "The MFCG street-signature rows that measure lots, on real plots and buildings instead of M0's block-axis proxy: R4 within 60 / 120 / 250 m and wall alignment by distance band as gates, and lots per block",
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20789",
+    "V12-calibration.md §3.4 l.1162",
+    "V12-calibration.md §3.4 l.1167"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "bldg.r4.60 crossed medians 0.854 / 0.927 / 0.955, by the band rule",
+    "bldg.wallAlign 0-40 m crossed medians 4.37 / 3.48 / 3.00 deg",
+    "blockc.lotsPer crossed median 9 at every size"
+   ],
+   "group": "parity: lot-measured rows",
+   "reader": "K4"
+  },
+  {
+   "n": 118,
+   "kind": "staged-from-M0",
+   "clause": "The S11 geometry bar's frontage-band intersection, re-measured on B-CITY-lite's S11",
+   "sources": [
+    "ARCHITECTURE.md §3.7 l.5419",
+    "ARCHITECTURE.md §12.4 l.18321",
+    "ARCHITECTURE.md §16 l.22063",
+    "plat/docs/build/M0.md §4b (C-0107)"
+   ],
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "S11's geometry share <= 3 µs per plot median",
+    "S11 <= 5 µs per plot median"
+   ],
+   "group": "site plans",
+   "reader": "R"
+  },
+  {
+   "n": 119,
+   "kind": "staged-from-M0",
+   "clause": "The `plat` command, @plat/api's headless CLI, over `parity`, `baselines check` and `scan` and the commands M1 adds (`measure`, `calibrate register`, `tables compile`, `d5 seeds`, the golden commands, a recipe-only export).",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21372",
+    "plat/docs/build/M0.md §4b l.873"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-k-05 and M0-k-06 have landed; `parity`, `baselines:check` and `scan` run as root scripts over the bench dispatcher.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "the plat command",
+   "reader": "K2"
+  },
+  {
+   "n": 120,
+   "kind": "staged-from-M0",
+   "clause": "`known-defects.json` for the descriptive ⟨M-1⟩ cells (`@plat/docs`)",
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20768",
+    "ARCHITECTURE.md §14 l.21389",
+    "ARCHITECTURE.md §13.3 l.20595",
+    "plat/docs/build/M0.md §4b l.875"
+   ],
+   "mark": "buildable-now",
+   "why": "M-1's statement has crossed: 19 rows of `baselines.json` are descriptive with `values.n` 0 and their reasons (18 time rows, `ng/medium/cut.sigma/class-holed`). M0-x-03's addendum, still open, is a cross-check on them, not their source.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "one entry per descriptive row with `values.n` 0: 19 in the crossed file"
+   ],
+   "group": "known defects",
+   "reader": "K2"
+  },
+  {
+   "n": 121,
+   "kind": "staged-from-M0",
+   "clause": "The PR tier's budget with the deny-list scan inside it, first timed at M1",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21085",
+    "ARCHITECTURE.md §13.8 l.21089"
+   ],
+   "mark": "when-m0-lands",
+   "why": "denylist.json has crossed; the PR job stays pending until the scan has been run and its allow entries reviewed on that file",
+   "m0": [
+    "M0-k-07"
+   ],
+   "crossing": [],
+   "tests": [
+    "PR tier <= 15 min on 8 cores, + 10 % fails over budget; fallback B-CITY-lite at 25 seeds, fuzz at 5 x 10^3"
+   ],
+   "group": "tier budgets",
+   "reader": "K4"
+  },
+  {
+   "n": 122,
+   "kind": "staged-from-M0",
+   "clause": "The nightly parity report inside a timed `tier:nightly`",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21086",
+    "ARCHITECTURE.md §13.5 l.20827"
+   ],
+   "mark": "when-m0-lands",
+   "why": "baselines.json has crossed; the nightly job declares the two phase-a run items as its reviewers and stays pending until both have run on that file",
+   "m0": [
+    "M0-b-05a",
+    "M0-c-07a"
+   ],
+   "crossing": [],
+   "tests": [
+    "nightly tier <= 4 h on 16 cores, one B-REF run per parity preset inside it",
+    "V12 §6: B-REF nightly <= 20 CPU-min"
+   ],
+   "group": "tier budgets",
+   "reader": "K4"
+  },
+  {
+   "n": 123,
+   "kind": "staged-from-M0",
+   "clause": "The Poisson sampler deferred by M0-a-10",
+   "sources": [
+    "ARCHITECTURE.md §3.1 l.4305",
+    "ARCHITECTURE.md §8.10 l.15866",
+    "plat/docs/build/choices.md C-0182"
+   ],
+   "mark": "buildable-now",
+   "why": "Its M1 reader is the stamp-tile build tool.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "Poisson minimum distance >= r",
+    "each point within [r0, 1.1 r0] of its parent"
+   ],
+   "group": "kernel",
+   "reader": "K1"
+  },
+  {
+   "n": 124,
+   "kind": "staged-from-M0",
+   "clause": "The entity registry (§2.8) with §13.2's path-completeness test, and the §2.5–§2.7 records M0 does not read (Building, Passage, Castle, RaisedWayRecord, …)",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3767",
+    "ARCHITECTURE.md §13.2 l.19074",
+    "plat/docs/build/M0-work.json M0-m-01 defers"
+   ],
+   "mark": "buildable-now",
+   "why": "@plat/model has 15 record kinds (`M0_KINDS`), their digest order and the staged-field list; no registry row exists.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.2: the path test fails a type missing from generation, digest, render, export, persistence, edit, undo or migration; label, help and explainer included"
+   ],
+   "group": "entity registry",
+   "reader": "K2"
+  },
+  {
+   "n": 125,
+   "kind": "staged-from-M0",
+   "clause": "`RH32(tag, key, salt[, ordinal or cell][, style id])`, §8.1's render hash, over M0-d-02's H32/H128",
+   "sources": [
+    "ARCHITECTURE.md §8.1 l.13719",
+    "plat/docs/build/M0-work.json M0-d-02 defers"
+   ],
+   "mark": "buildable-now",
+   "why": "`fmix32`, `H32` and `H128` have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "render hash",
+   "reader": "K2"
+  },
+  {
+   "n": 126,
+   "kind": "exit",
+   "clause": "B-ZOOM's no-pop check (footprint hash identical across bands) at the band entry stops 0, 16, 20 and 24 on `ink`'s city and district bands",
+   "sources": [
+    "ARCHITECTURE.md §8.8 Band entry stops l.15421",
+    "ARCHITECTURE.md §13.4 l.20659",
+    "ARCHITECTURE.md §8.1 item 1 l.13673"
+   ],
+   "mark": "buildable-now",
+   "why": "The design runs the pops at all four entry stops at M1 although ink has only its city and district bands then: stops 20 and 24 show the district band. Footprints come from S11, so a town of M0's stages can only check that way, block and wall geometry is one across the two bands.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "no pop: footprint hash identical across bands at stops 0, 16, 20, 24; no feature pops more than once"
+   ],
+   "group": "B-ZOOM",
+   "reader": "K3"
+  },
+  {
+   "n": 127,
+   "kind": "named-work",
+   "clause": "The relation store's schema (family units, relations, memberships, postings), facilities, factions, religions and offices as base schema, and D-32's economy / personality / stat-block schema stubs in the base registry, empty until M4b",
+   "sources": [
+    "ARCHITECTURE.md §10.1 l.16454",
+    "ARCHITECTURE.md §10.3 l.17098",
+    "ARCHITECTURE.md §16 M4b l.22070"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "content schema",
+   "reader": "K2"
+  },
+  {
+   "n": 128,
+   "kind": "staged-from-M0",
+   "clause": "The fault-injection hook on B-CITY-lite for the bug abort M1 can reach, F-NUM on a mandatory chain: the batch rolls back, one bugs entry with a replayable key, tier 6 for the entity, every other leaf digest unchanged; F-PLAN's two aborts come with the plan rung",
+   "sources": [
+    "ARCHITECTURE.md §5.1 (8) l.10114",
+    "ARCHITECTURE.md §13.1 l.19004",
+    "ARCHITECTURE.md §5.2 F-PLAN l.10181",
+    "ARCHITECTURE.md §16 l.22084"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "every other entity's leaf digest equals the run without the fault",
+    "any other bugs entry fails CI"
+   ],
+   "group": "failure",
+   "reader": "K1"
+  },
+  {
+   "n": 129,
+   "kind": "exit",
+   "clause": "M0's spike-city bars re-run on B-CITY / B-CITY-lite (C-0015): the determinism spike's bars, the digest bars at §6.2's CITY counts, the matching routine on real anchors, the skeleton corpus on B-CITY-lite's footprints and faces; every M0 item behind them has landed",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19082",
+    "ARCHITECTURE.md §13.1 l.18946",
+    "ARCHITECTURE.md §13.3 l.20634",
+    "ARCHITECTURE.md §6.3 l.11208"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "digests identical on five engines, 100 seeds, workers on and off",
+    "digest maintenance <= 5 % of stage time; full recompute <= 150 ms at CITY",
+    "matching <= 2 us per point-anchored and <= 20 us per overlap-anchored entity",
+    "0 crashes on the skeleton corpus"
+   ],
+   "group": "M0 bars re-run on B-CITY",
+   "reader": "K4"
+  },
+  {
+   "n": 130,
+   "kind": "exit",
+   "clause": "The bent-cut signature bars re-run on B-CITY's districts (M0-b-04, M0-b-05, M0-b-05a/b)",
+   "sources": [
+    "ARCHITECTURE.md §13.5 l.20792",
+    "ARCHITECTURE.md §16 l.22063"
+   ],
+   "mark": "when-m0-lands",
+   "why": "baselines.json and ng-faces.json have crossed; the M0 runs that apply the re-fitted depth rows and calibrate `cut.flattenM` on them have not landed, and the B-CITY re-run reads their cells",
+   "m0": [
+    "M0-b-05a",
+    "M0-b-05b"
+   ],
+   "crossing": [],
+   "tests": [
+    "sigma within +/- 0.02 of 0.084 (plain) and 0.094 (ring)",
+    "corner within 0.10 of mid-course >= 80 %",
+    "arrivals >= 85 deg on >= 95 %",
+    "fillet share within +/- 0.05",
+    "cut-length KS <= 1.25 x the spread"
+   ],
+   "group": "bent-cut re-run",
+   "reader": "K4"
+  },
+  {
+   "n": 131,
+   "kind": "named-work",
+   "clause": "The dossier port's adapter-boundary key scan over `@plat/port`",
+   "sources": [
+    "ARCHITECTURE.md §6.5 l.11313",
+    "ARCHITECTURE.md §14 l.21409",
+    "V08 §2.4 l.574"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-k-06 and M0-d-07 have landed; the key list is the read rows of the adapter's field table, so the scan follows the adapter (clause 45).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 modules of plat/ outside the adapter folders name a key of an adapter's key list"
+   ],
+   "group": "dossier port",
+   "reader": "K2"
+  },
+  {
+   "n": 132,
+   "kind": "named-work",
+   "clause": "The §2.8 archive and tombstone store (staged from M0): the store M1's matching routine on real anchors (clause 74) writes tombstones into, carried by the `.plat` document (clause 14) as its archive chunk",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3588",
+    "ARCHITECTURE.md §2.8 l.3721",
+    "ARCHITECTURE.md §6.3 l.10987"
+   ],
+   "mark": "buildable-now",
+   "why": "M0-d-05a and M0-d-05b have landed; `Tombstone` is declared and `mint` reads tombstones it is handed, but nothing stores them. The archive also holds the lifecycle event block's closed entries.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§6.3: 0 duplicate ids, 0 silent re-binds"
+   ],
+   "group": "archive",
+   "reader": "K2"
+  },
+  {
+   "n": 133,
+   "kind": "new-2026-12",
+   "clause": "The accounted last resort in the public path's worker host: the five triggers, re-derivation from the fallback seed at most lastResort.maxAttempts times (2), then a plain refusal, each firing writing one LastResortRecord, silent to the user; the record and result envelope settle with KI-3's consumer contract",
+   "sources": [
+    "ARCHITECTURE.md §5.5 (1) l.10381",
+    "ARCHITECTURE.md §5.5 (2) l.10416",
+    "ARCHITECTURE.md §5.5 (3) l.10432",
+    "ARCHITECTURE.md §5.5 (5) l.10471",
+    "ARCHITECTURE.md §5.5 (8) l.10497",
+    "ARCHITECTURE.md §16 l.22064",
+    "ARCHITECTURE.md §5.2 F-LAST l.10190"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 154 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§5.5 (5): off in CI, tests, benches, goldens and D-5; no model package reads the flag"
+   ],
+   "group": "last resort",
+   "reader": "R"
+  },
+  {
+   "n": 134,
+   "kind": "new-2026-12",
+   "clause": "The host fault-injection suite: each trigger forced once on B-CITY-lite gives one record and the fallback town, a fault on every attempt ends in the refusal, and with the flag off the raw fault shows",
+   "sources": [
+    "ARCHITECTURE.md §5.5 (7) l.10488",
+    "ARCHITECTURE.md §16 l.22064"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 154 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "s1's town byte-identical across two runs and two hosts",
+    "rendered view byte-identical to a first derivation of s1",
+    "three records of one signature fold into one row, count 3"
+   ],
+   "group": "last resort",
+   "reader": "R"
+  },
+  {
+   "n": 135,
+   "kind": "new-2026-12",
+   "clause": "The ingest tool that folds records into defect rows by signature, the report-this-map action that writes the same record, and lastResort.budgetPer10k's first value measured on M1's first towns",
+   "sources": [
+    "ARCHITECTURE.md §5.5 (3) l.10458",
+    "ARCHITECTURE.md §5.5 (4) l.10466",
+    "ARCHITECTURE.md §5.5 (6) l.10481",
+    "ARCHITECTURE.md §16 l.22064"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 156 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "lastResort.budgetPer10k: value set by M1's measurement"
+   ],
+   "group": "last resort",
+   "reader": "R"
+  },
+  {
+   "n": 136,
+   "kind": "new-2026-12",
+   "clause": "The culture layer present and single-valued: the five V11 §3.25b tables with the germanic row and western region as defaults, every stage reading that one key, so no later milestone moves the schema",
+   "sources": [
+    "ARCHITECTURE.md §4.14 (13) l.9986",
+    "ARCHITECTURE.md §4.14 (1) l.9841",
+    "ARCHITECTURE.md §4.2 S3 l.6448",
+    "V11-content.md §3.25b l.4770"
+   ],
+   "mark": "buildable-now",
+   "why": "The other grammars, core templates, way-class table and stage modes are M5's (§16 l.22071). §13.8 schedules no culture bar at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11 culture 1: swapping the key with values held changes no digest",
+    "T-V11 culture 2: the compile bars one row can meet; its 'exactly one row of each kind per CultureKey but mixed' (V11 §3.25b l.4837) cannot hold while the layer is single-valued (design question)"
+   ],
+   "group": "culture",
+   "reader": "R"
+  },
+  {
+   "n": 137,
+   "kind": "new-2026-12",
+   "clause": "The two culture seams fixed before the first golden: the deferred Way.section field (default level) and the culture stream concern that draws each town's bands",
+   "sources": [
+    "ARCHITECTURE.md §4.14 (5) l.9894",
+    "ARCHITECTURE.md §4.14 (15) l.9999",
+    "ARCHITECTURE.md §2.4 l.1097",
+    "ARCHITECTURE.md §6.1 l.10672"
+   ],
+   "mark": "buildable-now",
+   "why": "§2.4's Way does not list section, and neither §6.1's concern table nor plat's concerns.json has a culture row.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "culture",
+   "reader": "K1",
+   "temp": "K1-5"
+  },
+  {
+   "n": 138,
+   "kind": "new-2026-12",
+   "clause": "Terrain's water-state fields declared at M1's API pass and read as absent until M-W0h - surfaces, carveDeltaCm, groundwater - with datum, wind and water table each read through one function",
+   "sources": [
+    "ARCHITECTURE.md §2.3 l.973",
+    "ARCHITECTURE.md §2.3 l.975",
+    "ARCHITECTURE.md §16 l.22091"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 193, 194 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "the registry's path test covers each field"
+   ],
+   "group": "records",
+   "reader": "R"
+  },
+  {
+   "n": 139,
+   "kind": "new-2026-12",
+   "clause": "The world's and sites' reservations at M1's API pass: SiteAnchor and WorldSite schema-complete and empty, verticalEnds over the base's kinds, the W, G, E and R stage ids appended, and the records op form with the world and site products in registration",
+   "sources": [
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md §6.1 l.10553",
+    "ARCHITECTURE.md §4.12 l.9720",
+    "ARCHITECTURE.md §1.1 l.391"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 195, 196, 197 state the same obligation and carry it at M1. The records transaction form and the world and site products are M-W0h's and M-W1's work (V13 §8.3 l.4015).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "stage ids append-only"
+   ],
+   "group": "records",
+   "reader": "R"
+  },
+  {
+   "n": 140,
+   "kind": "new-2026-12",
+   "clause": "S0 whole: the rung and frame from the population or a named rung, the clamps at the ladder's ends through LadderRouter, aspect 0.5-2, and every auto feature drawn once from blueprint.features and reported",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S0 l.5867",
+    "ARCHITECTURE.md §1.1 l.332",
+    "ARCHITECTURE.md §1.1 l.391",
+    "plat/packages/layout/src/pipeline/base.ts l.166"
+   ],
+   "mark": "buildable-now",
+   "why": "The base pipeline refuses a population, another aspect and the TOWN and METROPOLIS rungs today.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.1 ladder coverage at every rung's floor, target and top",
+    "EP-02",
+    "O14 (e): built / map area 0.06-0.25"
+   ],
+   "group": "blueprint",
+   "reader": "K1",
+   "temp": "K1-8"
+  },
+  {
+   "n": 141,
+   "kind": "new-2026-12",
+   "clause": "S6 on M1's inputs: seeds from the sited features, castle, precinct, harbour, gates and bridgeheads among them, and typing by the roster's remaining demand and the kinds' relation rows, in place of the synthetic demand",
+   "sources": [
+    "ARCHITECTURE.md §4.5 Grower l.6836",
+    "ARCHITECTURE.md §4.5 Typing l.6874",
+    "ARCHITECTURE.md §13.8 l.21104",
+    "plat/docs/build/M0.md §5 (C-0035)"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T47-1: gate, castle and bridgehead districts below the median area on >= 90 % of seeds",
+    "district.area: band rule",
+    "EP-06"
+   ],
+   "group": "districts",
+   "reader": "K1",
+   "temp": "K1-9"
+  },
+  {
+   "n": 142,
+   "kind": "new-2026-12",
+   "clause": "B-CITY's own plot share of land per regime measured, with the plotShare rows refitted by one scripted pass if S5d's top-up fires too often",
+   "sources": [
+    "ARCHITECTURE.md §4.2 S2 l.6123",
+    "ARCHITECTURE.md §4.2 S2 l.6125"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "top-up fires on <= 10 % of B-CITY seeds at a rung, else refit (0.62 / 0.55 / 0.45 today)"
+   ],
+   "group": "roster",
+   "reader": "K1",
+   "temp": "K1-10"
+  },
+  {
+   "n": 143,
+   "kind": "new-2026-12",
+   "clause": "The work-limit laws of every stage M1 builds, each coefficient the 99.9th percentile of measured work per unit on B-CITY-lite × 1.5, refitted when the stage's code changes",
+   "sources": [
+    "ARCHITECTURE.md §5.1 (5) l.10060",
+    "ARCHITECTURE.md §5.1 (5) l.10078"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "clause 108: hit rate at a band's top at most 1 per 1 000 batches above its bottom"
+   ],
+   "group": "failure",
+   "reader": "K1",
+   "temp": "K1-11"
+  },
+  {
+   "n": 144,
+   "kind": "new-2026-12",
+   "clause": "The control registry: each control's output metric, range, consuming stage, locality class, continuity class and documentation anchor, a disabled control always with its reason, and the basic panel within its budget",
+   "sources": [
+    "ARCHITECTURE.md §7.8 l.13527",
+    "ARCHITECTURE.md §7.8 l.13564",
+    "ARCHITECTURE.md §15.2 O16-core l.22017"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "basic panel <= 12 controls",
+    "registry test: 100 % of parameters documented; a disabled state without a reason fails"
+   ],
+   "group": "controls",
+   "reader": "R"
+  },
+  {
+   "n": 145,
+   "kind": "new-2026-12",
+   "clause": "Every M1 stage declares its §5.3 invariant rows with scope and class, and the suite runs them by scope (batch, stage end, save / load, CI only); the stage property suites are clause 189's",
+   "sources": [
+    "ARCHITECTURE.md §5.3 l.10208",
+    "ARCHITECTURE.md §4.12 l.9720",
+    "ARCHITECTURE.md §13.2 l.19095"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "hard = 0 per 1 000 cities",
+    "containment 100 %",
+    "water ∩ footprints = 0",
+    "decks on 100 % of way-water crossings"
+   ],
+   "group": "invariants",
+   "reader": "R"
+  },
+  {
+   "n": 146,
+   "kind": "new-2026-12",
+   "clause": "The address namespace segment: `Document.namespace`, eight base-32 characters of H128(docId), minted at creation and kept on clone and save-as; `parseAddress` and `addressOf` admit the leading segment; a document's own references stay bare, so no digest moves.",
+   "sources": [
+    "ARCHITECTURE.md §6.3 l.10954",
+    "ARCHITECTURE.md §2.9 l.3866",
+    "V13 §2.5 l.1286",
+    "plat/docs/build/M0-world-sites-gate.md row M1"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 192 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "V13 Part E bar 7: two merged documents collide on 0 addresses"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 147,
+   "kind": "new-2026-12",
+   "clause": "The document manifest names every version its blocks depend on: the engine, the arena block format, the role registry, the stage registry with the rank table, the concern registry; the loader has a stated answer for each one that is older or newer.",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K10",
+    "plat/docs/build/checks/M0-world-sites-gate.md rows K7, K10",
+    "ARCHITECTURE.md §2.9 l.4156",
+    "ARCHITECTURE.md §3.9 l.5524"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 201 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K10"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 148,
+   "kind": "new-2026-12",
+   "clause": "The kernel's commit record carries the stage, the batch scope and the references the batch read, so a reason record can be rebuilt for every kernel stage.",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K12",
+    "plat/docs/build/checks/M0-world-sites-gate.md row K12",
+    "V13 §1b l.370"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 199 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K12"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 149,
+   "kind": "new-2026-12",
+   "clause": "An arena block loads under a caller-named arena key with an entity-id map, printing and digesting equal to the same content built under that key.",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K14"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 202 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K14: a two-part arena re-keyed, digests equal"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 150,
+   "kind": "new-2026-12",
+   "clause": "The append-only registry reservations: the `Layer` value `site` with `site<n>/` addresses, the edge role `passage`, the world and site stage ids (W0 to W9 with W6a, W6b, W7a, W7b, WORLD_PLACE, WORLD_CASCADE, G1 to G8, E1 to E4, R1 to R4), and the `site` and `world.*` concern rows.",
+   "sources": [
+    "ARCHITECTURE.md §2.1 l.557",
+    "ARCHITECTURE.md §2.2 l.913",
+    "ARCHITECTURE.md §6.1 l.10547",
+    "ARCHITECTURE.md §6.1 l.10704",
+    "V14 §7 T-V14-32 l.2977"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 195 states the same obligation and carries it at M1. Its `site` and `world.*` concern rows are not M1's: §6.1 l.10634 gives a volume's concern rows the next ids when their stage lands, V01's alone reserved at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-32: every golden byte-identical before and after the additions"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 151,
+   "kind": "new-2026-12",
+   "clause": "The drawable registry rows declare their vertical extent (`ZDecl`: base and top, a surface, or flat with a reason), `verticalEnds(id)` is declared for the base's own kinds, and the display list reserves its `baseCm` and `topCm` columns at 0.",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3782",
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md §8.1 l.13650",
+    "V14 §7 T-V14-16 l.2961"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 198 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-16: 0 drawable kinds without a row"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 152,
+   "kind": "new-2026-12",
+   "clause": "The world's and the site's fields declared empty in the base schema: `Recipe.world`, `hood` and `charter`, `Document.worldRef`, `nextSitePart` and `lensPlates`, `SiteAnchor`, `WorldSite`, the `SiteReach` form of an access point, Terrain's carve delta, `WaterSurface` and `GroundwaterField` with the readings `datumOf` and `waterTableAt`, `EditBase.verb`, and the `projection` view key.",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3857",
+    "ARCHITECTURE.md §2.9 l.3895",
+    "ARCHITECTURE.md §2.3 l.975",
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md §7.1 l.11434",
+    "ARCHITECTURE.md §2.9 l.4204",
+    "ARCHITECTURE.md II.7.4 l.23202",
+    "plat/docs/build/M0-world-sites-gate.md rows M2 to M7, M11"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 193, 194, 196, 197, 200 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "every field absent or inert: 0 goldens moved"
+   ],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 153,
+   "kind": "new-2026-12",
+   "clause": "The reason record reserved: one persisted record per generated fact (rule row, inputs, numbers, a message key), outside the model digest and inside the records digest, with no base writer before M-W0h.",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3550",
+    "V13 §2.2 l.844",
+    "plat/docs/build/M0-world-sites-gate.md row M8"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 199 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "API pass",
+   "reader": "R"
+  },
+  {
+   "n": 154,
+   "kind": "new-2026-12",
+   "clause": "The accounted last resort on @plat/api's worker host with its host fault-injection suite: five triggers (crash, hang, exception, invariant, bug), only on a derivation without an event log; re-derive from the fallback seed for k = 1, 2, else the plain refusal; each firing writes one record, silent to the user; off in CI, tests, benches, goldens and D-5; named in the kernel-boundary lint.",
+   "sources": [
+    "ARCHITECTURE.md §5.5 l.10403",
+    "ARCHITECTURE.md §5.5 l.10416",
+    "ARCHITECTURE.md §5.5 l.10471",
+    "ARCHITECTURE.md §5.5 l.10488",
+    "ARCHITECTURE.md §5.5 l.10497",
+    "ARCHITECTURE.md §5.2 l.10190",
+    "ARCHITECTURE.md §16 M1 exit l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "Due before M1's first public preview; rests on the worker host and the public path, both M1 work.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§5.5 (7): each trigger forced once on B-CITY-lite gives exactly 1 record; s_1's town byte-identical across two runs and two hosts for bug, invariant, exception and crash (a hang is not deterministic); its rendered view byte-identical to a first derivation of s_1; a fault on every attempt ends after `maxAttempts` (2) in the refusal; with the flag off the raw fault",
+    "§5.5 (5): no model package reads the flag"
+   ],
+   "group": "F-LAST",
+   "reader": "R"
+  },
+  {
+   "n": 155,
+   "kind": "new-2026-12",
+   "clause": "The API seam settled in M1's spec: `LastResortRecord`, the result envelope's `lastResort: { k, recordId }`, the fallback ordinal k in the canonical recipe and in links, and the consumer contract for a refused mandatory chain (KI-3).",
+   "sources": [
+    "ARCHITECTURE.md §5.5 l.10432",
+    "ARCHITECTURE.md §5.5 l.10497",
+    "ARCHITECTURE.md §6.4 l.11237",
+    "ARCHITECTURE.md §16 M1 exit l.22064",
+    "plat/docs/build/checks/hardening-inventory.md l.93"
+   ],
+   "mark": "buildable-now",
+   "why": "A spec decision first; the first link and the first saved document freeze k's place in the recipe.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "a rung-7a town's link replays s_k directly and never the faulting derivation"
+   ],
+   "group": "F-LAST",
+   "reader": "K2",
+   "temp": "K2-10"
+  },
+  {
+   "n": 156,
+   "kind": "new-2026-12",
+   "clause": "The report-this-map action (trigger `user`, a note and the view state), the ingest that folds records into one defect row per signature, the standing consent preference, and the firing budget: `lastResort.maxAttempts` and `lastResort.budgetPer10k` as base settings cells, the budget's first value measured on M1's first towns (KI-4).",
+   "sources": [
+    "ARCHITECTURE.md §5.5 l.10466",
+    "ARCHITECTURE.md §5.5 l.10481",
+    "ARCHITECTURE.md §5.5 l.10488",
+    "ARCHITECTURE.md §16 M1 exit l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "The two features ship together (§5.5 (6)).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§5.5 (7): three records of one signature fold into one row with count 3; a `user` report reproduces its town"
+   ],
+   "group": "F-LAST",
+   "reader": "K2",
+   "temp": "K2-11"
+  },
+  {
+   "n": 157,
+   "kind": "new-2026-12",
+   "clause": "The report's lists with an M1 writer filled (`requestedVsBuilt`, `prefix`, `dossier`, `dossierNotes`, `autoResolved`, `unplaced`), the base's stage warning codes and report codes, and the schema test that a derivation with missing or empty inputs still gives a whole report.",
+   "sources": [
+    "ARCHITECTURE.md §5.4 l.10303",
+    "ARCHITECTURE.md §5.4 l.10335",
+    "ARCHITECTURE.md §5.4 l.10379",
+    "ARCHITECTURE.md §13.2 l.19074"
+   ],
+   "mark": "buildable-now",
+   "why": "Every M0 derivation writes the first four lists empty (layout `pipeline/report.ts`).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§13.2 schema test: every list `[]`, never absent"
+   ],
+   "group": "generation report",
+   "reader": "K2",
+   "temp": "K2-12"
+  },
+  {
+   "n": 158,
+   "kind": "new-2026-12",
+   "clause": "The recipe schema and the override layer: the whole effective delta over pinned defaults (packs, preset, user-wide preferences and document overrides folded in at creation), a pin for every registered table, salts for the rerollable concerns only, row operations with orphans, and a `TableView` that resolves the chain.",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3895",
+    "ARCHITECTURE.md §2.9 l.3907",
+    "ARCHITECTURE.md §7.6 l.12774",
+    "ARCHITECTURE.md §7.6 l.12783",
+    "ARCHITECTURE.md §7.6 l.12807",
+    "V11 §3.2.2 l.1152"
+   ],
+   "mark": "buildable-now",
+   "why": "`tableView` resolves every row to the shipped table; no Recipe type exists in plat/.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O10 (h): the default path byte-identical to the shipped defaults"
+   ],
+   "group": "recipe and overrides",
+   "reader": "K2",
+   "temp": "K2-13"
+  },
+  {
+   "n": 159,
+   "kind": "new-2026-12",
+   "clause": "The table compiler and registry of volume 11's C0: source files with the provenance block, inheritance, reference cells, declared readers and slice kinds (row, weights, bracket, thresholds, match), the pinning hash without provenance, the manifest and `evidence.json`.",
+   "sources": [
+    "V11 §8 C0 l.5166",
+    "V11 §3.2.1 l.1077",
+    "ARCHITECTURE.md §7.6 l.12807",
+    "ARCHITECTURE.md §7.6 l.12903"
+   ],
+   "mark": "buildable-now",
+   "why": "The design slots C0 at M0 (b); M0 built a direct JSON loader of 13 tables instead (`loadTable`, C-0012, C-0153). The M1 exit of clause 56 needs the compiler.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11-0: 0 failures",
+    "T-V11-1: registry closure and readers",
+    "T-V11-3: 0 dangling",
+    "T-V11-9: 100 %",
+    "T-V11-10: identical",
+    "compile <= 8 s in CI"
+   ],
+   "group": "tables compiler",
+   "reader": "K2",
+   "temp": "K2-14"
+  },
+  {
+   "n": 160,
+   "kind": "new-2026-12",
+   "clause": "The one shipped setting pack, the original English-fantasy set, in `SettingPack` form, and the pack-set rule at load: every pack resolved by content hash, a missing one opening the document read-only with its name, pack and host content capped at 2 MB gzipped.",
+   "sources": [
+    "ARCHITECTURE.md §10.4 l.17161",
+    "ARCHITECTURE.md §10.4 l.17183",
+    "ARCHITECTURE.md §2.9 l.3956"
+   ],
+   "mark": "buildable-now",
+   "why": "Selecting a user corpus is an `adjust`, so it waits for the edit milestones.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 replays with other content than the recorded hash"
+   ],
+   "group": "setting pack",
+   "reader": "K2",
+   "temp": "K2-15"
+  },
+  {
+   "n": 161,
+   "kind": "new-2026-12",
+   "clause": "The document schemas and the load's read-only answers: `zod` schemas over the recipe, the document and the records with NaN refused; a newer schema version, a canonical form that fails its schema, or a missing pack opens for view and export with a message naming the field.",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3983",
+    "ARCHITECTURE.md §2.1 l.544",
+    "ARCHITECTURE.md §17.4 l.22430",
+    "plat/docs/build/M0.md §4b l.844"
+   ],
+   "mark": "buildable-now",
+   "why": "M0 staged `zod` here (C-0012, C-0044); it is not installed in plat/ today.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§2.9 step 1: never replayed"
+   ],
+   "group": ".plat document",
+   "reader": "K2",
+   "temp": "K2-16"
+  },
+  {
+   "n": 162,
+   "kind": "new-2026-12",
+   "clause": "The persisted derivation records of plots, blocks and buildings (context and parameter digests, field samples, band, slices, placement order), the lifecycle event block, and the rebuilt provenance columns with their slice and dependency pools.",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3579",
+    "ARCHITECTURE.md §2.8 l.3589",
+    "ARCHITECTURE.md §2.8 l.3729",
+    "ARCHITECTURE.md §2.8 l.3759"
+   ],
+   "mark": "buildable-now",
+   "why": "The types stand in @plat/model; no stage writes them.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "provenance <= 64 B per entity at CITY; fallback `deps` per derivation unit"
+   ],
+   "group": "derivation records",
+   "reader": "K2",
+   "temp": "K2-17"
+  },
+  {
+   "n": 163,
+   "kind": "new-2026-12",
+   "clause": "The creation prefix at generation: the log's first events, flagged `creation`, read ahead by S2 (its `assign` events) and by S10b claims-first, folded afterwards without placing anything twice, and never an undo target.",
+   "sources": [
+    "ARCHITECTURE.md §7.4 l.12398",
+    "ARCHITECTURE.md §14 l.21592",
+    "ARCHITECTURE.md §11.2 l.17461"
+   ],
+   "mark": "buildable-now",
+   "why": "The port's creation half hands its elements over in this form, so B-DOSSIER-lite rests on it although editing starts at M2a.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T73-1",
+    "T20-12"
+   ],
+   "group": "creation prefix",
+   "reader": "K2",
+   "temp": "K2-18"
+  },
+  {
+   "n": 164,
+   "kind": "new-2026-12",
+   "clause": "The determinism tests §6.5 (9) can first run on whole towns: the derived-complete digest, time dilation over the golden suite, headless = UI, session-history independence, and the distinct-key test over a B-CITY city.",
+   "sources": [
+    "ARCHITECTURE.md §6.5 l.11331",
+    "ARCHITECTURE.md §6.5 l.11337",
+    "ARCHITECTURE.md §6.5 l.11377",
+    "ARCHITECTURE.md §6.1 l.10722",
+    "ARCHITECTURE.md §13.3 l.20641"
+   ],
+   "mark": "buildable-now",
+   "why": "The harnesses of M0-d-06, M0-d-08 and M0-d-09 and the key census (`KeyCensus`) have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "50 METROPOLIS seeds in three orders at pool sizes 0-3: identical digests",
+    "20 seeds, each after 50 other maps: identical digests",
+    "every stream key and lineage hash of a city distinct"
+   ],
+   "group": "determinism",
+   "reader": "K2",
+   "temp": "K2-19"
+  },
+  {
+   "n": 165,
+   "kind": "new-2026-12",
+   "clause": "The port's standalone arm, needing no fixture: the derivation rows and `factTier` on blueprints, the totality test over the registry, the optional-door schema test, the 150 000 refusal on a made-up digest, a partner's bearing on its own key, and hostile names through every exporter.",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19604",
+    "ARCHITECTURE.md §13.2 l.19608",
+    "ARCHITECTURE.md §13.2 l.19660",
+    "ARCHITECTURE.md §13.2 l.19677",
+    "ARCHITECTURE.md §13.2 l.19686",
+    "ARCHITECTURE.md §11.1 l.17308",
+    "ARCHITECTURE.md §7.7 l.13293"
+   ],
+   "mark": "buildable-now",
+   "why": "Lets the port and `factTier` be judged before the fixtures arrive. T81-2 as written edits the town-1 digest; the made-up digest is only the early run.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T20-7, T20-10, T20-12 and T20-13 on a blueprint",
+    "T20-11",
+    "T77-1 (slice clause)",
+    "T85-1: every output well-formed and inert"
+   ],
+   "group": "dossier port",
+   "reader": "K2",
+   "temp": "K2-20"
+  },
+  {
+   "n": 166,
+   "kind": "new-2026-12",
+   "clause": "@plat/api as M1 needs it: the generation worker host that owns the clock and the registrations, and the handle facade the shell stands on - generate, open, view and setView, query for the gazetteer and features in view, hit and inView, report, export with progress, subscribe and close, with progress posted per stage.",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21372",
+    "ARCHITECTURE.md §11.2 l.17458",
+    "ARCHITECTURE.md §5.5 l.10403",
+    "V09-application.md §3.1 l.1023",
+    "V09-application.md §3.2 l.1045",
+    "ARCHITECTURE.md §16 M3a l.22067"
+   ],
+   "mark": "buildable-now",
+   "why": "The app, the pool, F-LAST and the CLI all stand on it. The embedding API as a public surface is M3a's (l.22067); which members of §11.2 are M1's is PLAUSIBLE: the design marks only the later ones.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O11 (f): headless digest = UI digest",
+    "hit within 1 ms (§11.2)"
+   ],
+   "group": "API and packages",
+   "reader": "R"
+  },
+  {
+   "n": 167,
+   "kind": "new-2026-12",
+   "clause": "The packages M1 creates (@plat/content, plots, labels, render, export, port, api, app, docs) under §14's one-way dependency rule, with the allowlist lint walking the labels, renderer and exporter code that feeds a digest.",
+   "sources": [
+    "ARCHITECTURE.md §14 l.21409",
+    "ARCHITECTURE.md §6.5 l.11291"
+   ],
+   "mark": "buildable-now",
+   "why": "Six packages exist (kernel, model, tables, site, layout, testkit). @plat/world and the rest come with their milestones.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "lint: 0 imports against the dependency direction; 0 model packages importing host code"
+   ],
+   "group": "API and packages",
+   "reader": "K2",
+   "temp": "K2-22"
+  },
+  {
+   "n": 168,
+   "kind": "new-2026-12",
+   "clause": "M1's third-party packages (`zod`, `cbor-x`, and axe-core, pixelmatch and ssim.js as dev tools): exact pins, vendored where they ship at run time and scanned, one adapter file each, notices in every bundle; the fonts are clause 173's",
+   "sources": [
+    "ARCHITECTURE.md §17.4 l.22399",
+    "ARCHITECTURE.md §17.4 l.22429",
+    "ARCHITECTURE.md §17.4 l.22430"
+   ],
+   "mark": "buildable-now",
+   "why": "plat/vendor holds none of these today; the licence and notices checks have landed.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "PR tier: licence allowlist over the transitive production closure of library, embed, app and CLI"
+   ],
+   "group": "dependencies",
+   "reader": "R"
+  },
+  {
+   "n": 169,
+   "kind": "new-2026-12",
+   "clause": "The culture layer present but single-valued: the five culture row kinds in the schema with the `germanic` row and the western region as defaults, and the `culture` concern reserved, so that no later milestone moves the schema.",
+   "sources": [
+    "ARCHITECTURE.md §4.14 l.9986",
+    "ARCHITECTURE.md §4.14 l.9841",
+    "V11 §3.25b l.4770"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 136, 137 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V11 culture 1: a culture swap with every cell held changes no digest",
+    "T-V11 culture 2: the compile bars"
+   ],
+   "group": "culture layer",
+   "reader": "R"
+  },
+  {
+   "n": 170,
+   "kind": "new-2026-12",
+   "clause": "S14's display list: the columnar mark, geometry, string, label, instance and light tables, the full build and the on-demand district-band answers, with every column a later milestone fills declared now (LabelTable's baseCm and topCm at M1's API pass; knownTo, concealed, worksStage, season; the surface tops)",
+   "sources": [
+    "ARCHITECTURE.md §8.1 l.13621",
+    "ARCHITECTURE.md §8.1 l.13650",
+    "ARCHITECTURE.md §8.1 l.13667",
+    "ARCHITECTURE.md §8.1 item 6 l.13735",
+    "ARCHITECTURE.md §8.9 What crosses l.15738",
+    "ARCHITECTURE.md §16 M1 l.22064"
+   ],
+   "mark": "buildable-now",
+   "why": "October names S14 only inside clause 112's list of staged stages. It is the first piece of an early PNG: from M0's stages it can emit water, block ground, way casings and bodies, river, bridge, curtain and gate marks today (corridor faces are S9's, so ribbons are drawn from each way's spine and width). Extends DisplayListBuilder.update() at M2a, the first edit.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "§8.1 item 6: ~10 MB city band at CITY (+ 25 % by T-ER-01)",
+    "S14 ~4 us per building at the city band (inside R12-6)",
+    "T-ER-02: degenerate artefacts left out and counted, 0 errors",
+    "render-time keys: tiles pixel-identical after save and reload"
+   ],
+   "group": "display list",
+   "reader": "K3",
+   "temp": "K3-1"
+  },
+  {
+   "n": 171,
+   "kind": "new-2026-12",
+   "clause": "The style sheet as data: the sheet schema and loader, the slot resolution that refuses an unresolved or tied pair, the contrast check at load, and both run in the PR tier over every shipped sheet",
+   "sources": [
+    "ARCHITECTURE.md §8.2 l.13780",
+    "ARCHITECTURE.md §8.2 Contrast matrix l.13864",
+    "ARCHITECTURE.md §8.2 Slot resolution l.14681",
+    "ARCHITECTURE.md §8.3 l.14778",
+    "ARCHITECTURE.md §13.8 PR tier l.21085"
+   ],
+   "mark": "buildable-now",
+   "why": "An early PNG needs one hand-held subset: ink's rows for paper, water, ground.block, way.*, river, wall.curtain, wall.gate and way.pier in slots 1, 2, 3, 5, 6, 7, 14, 18 and 19.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "slot resolution: 0 unresolved, 0 ambiguous; each derived kind in one slot per band",
+    "contrast matrix: every pair at or above its floors"
+   ],
+   "group": "ink render",
+   "reader": "K3",
+   "temp": "K3-2"
+  },
+  {
+   "n": 172,
+   "kind": "new-2026-12",
+   "clause": "The rest of §8.3's draw-style census for `ink` that October's clauses do not name: order parity, the (slot, pass) order of every tile's calls, round joins and caps, walls after buildings, casings in junction mouths, text against its halo, the under-copy by class, render keys across seeds",
+   "sources": [
+    "ARCHITECTURE.md §8.3 l.14767",
+    "ARCHITECTURE.md §8.3 l.14769",
+    "ARCHITECTURE.md §8.3 l.14773",
+    "ARCHITECTURE.md §8.3 l.14774",
+    "ARCHITECTURE.md §8.3 l.14780",
+    "ARCHITECTURE.md §8.3 l.14783",
+    "ARCHITECTURE.md §8.3 l.14787",
+    "ARCHITECTURE.md §8.3 l.14806",
+    "ARCHITECTURE.md §13.4 l.20656"
+   ],
+   "mark": "buildable-now",
+   "why": "Clauses 69 and 85 name only the symbol widths, hairlines and sliced rows. Rows for states, entrances, passages, light and Works follow their mechanisms (M2b and later). The matched-scale widths have crossed (mfcg/40/plain/draw.widthPx/all/{wall, tower, roadCore, pier}); no row exists for the gate block, whose 12 px stands in the design. Order, joins and casings can be read on an M0-stage town.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "draw order: non-decreasing (slot, pass) in every tile",
+    "round joins and caps >= 99.9 %",
+    "casing pixels inside junction mouths on district boundaries: 0",
+    "wall-symbol pixels inside plots: 0",
+    "render keys differ for every pair across two seeds per rung",
+    "under-copy offsets within +/- 0.1 px of base x ratio (1, 2, 0.6)"
+   ],
+   "group": "ink census",
+   "reader": "K3",
+   "temp": "K3-3"
+  },
+  {
+   "n": 173,
+   "kind": "new-2026-12",
+   "clause": "The label faces in the tree: the OFL files unmodified under plat/assets with licence texts and notices, the name-table check, and the rule that every asset names its script or its licence",
+   "sources": [
+    "ARCHITECTURE.md §17.2 l.22378",
+    "ARCHITECTURE.md §17.1 (5) l.22316",
+    "ARCHITECTURE.md §17.4 l.22399"
+   ],
+   "mark": "needs-crossing",
+   "why": "Nothing in October carries it (its skeleton lists the font tables as a gap). Third-party files, outside the clean-room rule, so any seat may fetch them. An early PNG can be drawn without labels.",
+   "m0": [],
+   "crossing": [
+    "IM FELL Great Primer (roman and SC), EB Garamond and Cinzel as unmodified TrueType files with their OFL texts"
+   ],
+   "tests": [
+    "a file in plat/assets with neither a script nor a licence fails the build",
+    "no face that declares a Reserved Font Name is subset"
+   ],
+   "group": "label faces",
+   "reader": "K3",
+   "temp": "K3-4"
+  },
+  {
+   "n": 174,
+   "kind": "new-2026-12",
+   "clause": "S13a's label geometry as model data: a LabelEntity per labelled thing with its candidates, and the spine rule (hole-aware skeleton, longest path of the clearance tree, horizontal spine first), for districts, quarters, water, major landmarks and gates",
+   "sources": [
+    "ARCHITECTURE.md §9.1 l.16021",
+    "ARCHITECTURE.md §9.3 l.16233",
+    "ARCHITECTURE.md §9.3 l.16235",
+    "ARCHITECTURE.md §16 M1 l.22064",
+    "ARCHITECTURE.md §8.5 Bands l.15203"
+   ],
+   "mark": "buildable-now",
+   "why": "October's clause 11 names the names, not the geometry. The spines are inside the model digest, so they must stand before the first golden. M0's S6 builds the quarter tree with name '' and spine [] (districts/quarters.ts:72). Way labels: see the notes.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O13 (a): turn <= 45 degrees; area-label glyph area inside its face >= 99 %",
+    "0 labels crossing holes",
+    "T-ER-14: F-LABEL's rungs counted, 0 errors at every rung"
+   ],
+   "group": "label engine",
+   "reader": "R"
+  },
+  {
+   "n": 175,
+   "kind": "new-2026-12",
+   "clause": "S13b's placement engine in @plat/labels: the font-metrics reader, the candidate set per stop, the strict-order greedy with its memo, the F-LABEL ladder with quarter substitution and overflow, the halo by role, over the ObstacleSource and RoleIndex that @plat/render implements",
+   "sources": [
+    "ARCHITECTURE.md §9.2 l.16070",
+    "ARCHITECTURE.md §9.2 l.16084",
+    "ARCHITECTURE.md §9.2 l.16159",
+    "ARCHITECTURE.md §9.4 l.16269",
+    "ARCHITECTURE.md §9.4 l.16295",
+    "ARCHITECTURE.md §9.4 Acceptance l.16307",
+    "ARCHITECTURE.md §14 l.21537"
+   ],
+   "mark": "buildable-now",
+   "why": "October has only its resumable form (60), its digests (71) and its floors (69). At M1 every row is admitted as at the `public` tier's kinds: the knowledge filter, key and reader are M3a's (l.22067), the knownTo column stays. The addresses and street names are M2b's and M3b's.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "0 collisions and 0 protected overlaps at settled views and through a zoom sweep",
+    "every node of the city cut labelled at >= 7 px; else the framing percentile goes from 95 % to 85 %",
+    "S13b <= 2 ms per stop for <= 2 000 candidates (R12-16)",
+    "T-ER-13, T-ER-15 on their fixtures"
+   ],
+   "group": "label engine",
+   "reader": "K3",
+   "temp": "K3-6"
+  },
+  {
+   "n": 176,
+   "kind": "new-2026-12",
+   "clause": "The map furniture and framing: scale bar, grid, compass with its auto-placement, title, the legend that F-LABEL's last rung and the symbol key write to, and the first view's framing circle",
+   "sources": [
+    "ARCHITECTURE.md §9.5 l.16319",
+    "ARCHITECTURE.md §9.5 l.16321",
+    "ARCHITECTURE.md §9.5 l.16333",
+    "ARCHITECTURE.md §9.5 l.16337",
+    "ARCHITECTURE.md §9.5 l.16344",
+    "ARCHITECTURE.md §9.5 l.16395",
+    "ARCHITECTURE.md §15.2 O6 l.22004",
+    "ARCHITECTURE.md §9.4 l.16269"
+   ],
+   "mark": "buildable-now",
+   "why": "October has it only as one word of gate letter O6 (clause 25). The furniture tray, emblem controls, numbered markers and legend sheet are M3b's. A scale bar and a grid are the cheapest additions to an early PNG from M0's stages: they need the frame and the scale alone.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O6 (c): scale bar and grid within 0.5 %",
+    "T-ER-15: every furniture item placed on an empty site; framing radius >= 200 m",
+    "legend covers every visible semantic (O12 d)"
+   ],
+   "group": "furniture",
+   "reader": "K3",
+   "temp": "K3-7"
+  },
+  {
+   "n": 177,
+   "kind": "new-2026-12",
+   "clause": "The on-screen compositor: composed tiles delivered to the main thread, the pan and pinch gestures with the settle, the per-frame commit cap, the canvas need against the tier ceilings, and the tier picked by the Canvas2D part of bench/calibrate",
+   "sources": [
+    "ARCHITECTURE.md §8.8 Gestures l.15637",
+    "ARCHITECTURE.md §8.8 Canvas budget l.15551",
+    "ARCHITECTURE.md §8.9 What crosses l.15738",
+    "ARCHITECTURE.md §12.5 l.18421",
+    "ARCHITECTURE.md §12.10 R12-25 l.18792",
+    "ARCHITECTURE.md §12.1 l.18158"
+   ],
+   "mark": "buildable-now",
+   "why": "October's 12 and 60 name the pyramid and the queue, 91 the model memory; the canvases of R12-25 and calibrate's browser part (hand-down H-075) had no clause. The Resolution setting, the Auto loop, the split text layer and the ultra tier are M4's; the light layers M2b's. Not needed for an early PNG.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "R12-25: canvases within 72 / 128 / 192 MB (low, mid, high); 3P + 7 MB",
+    "<= 4 new bitmaps per animation frame in a gesture; <= 80 x P draw calls per view",
+    "main-thread receive work <= 4 ms per delivery"
+   ],
+   "group": "tile worker",
+   "reader": "K3",
+   "temp": "K3-8"
+  },
+  {
+   "n": 178,
+   "kind": "new-2026-12",
+   "clause": "B-ZOOM and the visual regression as harnesses: the golden suite rendered per preset and band through Playwright, stored content-addressed, compared by SSIM and pixelmatch, with the no-fills and no-outlines renders and the scripted zoom sweep from each map's limit to 1:500",
+   "sources": [
+    "ARCHITECTURE.md §13.4 l.20656",
+    "ARCHITECTURE.md §13.4 l.20659",
+    "ARCHITECTURE.md §13.3 l.20554",
+    "ARCHITECTURE.md §13.8 nightly l.21086"
+   ],
+   "mark": "buildable-now",
+   "why": "Clauses 69, 70, 88, 94, 102 and 126 all run in B-ZOOM and none builds it. The runner can start on M0's landed cross-host harness (M0-d-06) and on the first PNG of a town of M0's stages; pixelmatch and ssim.js are not in package.json yet (dev, allowed by §17.4).",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "one PNG per band and preset per golden seed, SSIM / pixelmatch within the preset's threshold",
+    "no-fills and no-outlines renders legible (R13)"
+   ],
+   "group": "B-ZOOM",
+   "reader": "K3",
+   "temp": "K3-9"
+  },
+  {
+   "n": 179,
+   "kind": "new-2026-12",
+   "clause": "The part of the @plat/api facade the M1 shell stands on: generate, open, view and setView, query for the gazetteer and features in view, hit and inView, report, export with progress, close, over the generation-worker host",
+   "sources": [
+    "ARCHITECTURE.md §11.2 l.17458",
+    "ARCHITECTURE.md §14 l.21372",
+    "volumes/V09-application.md §3.1 l.1023",
+    "volumes/V09-application.md §3.2 l.1045",
+    "ARCHITECTURE.md §16 M3a l.22067"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 166 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O11 (f): headless digest = UI digest",
+    "hit within 1 ms (R12-34)"
+   ],
+   "group": "api facade",
+   "reader": "R"
+  },
+  {
+   "n": 180,
+   "kind": "new-2026-12",
+   "clause": "The shell's load budgets: bundle caps, chrome interactive warm and cold, first TOWN map on a cold load, set or re-declared by M1's first measurement",
+   "sources": [
+    "volumes/V09-application.md §6.2 l.4299",
+    "volumes/V09-application.md §6.2 l.4310"
+   ],
+   "mark": "when-m0-lands",
+   "why": "V09 states them as 'our own and calibrate-later at M1'. The size caps can be checked now; the times are read on the reference machine. bench/src/host/reference-score.json holds score null, so every timing reads normalisation null, authority 'contended', until M0-t-01's run writes it (C-0050, C-0075). The service worker and offline install are M3b's (AP4).",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "shell chunk <= 180 KB gz; lazy chunks <= 60 KB; generation worker <= 700 KB; tile worker <= 350 KB",
+    "chrome interactive <= 300 ms warm, <= 1.5 s cold; first TOWN map <= 3 s cold",
+    "stamp tiles <= 1.5 MB in total, fetched after the first map"
+   ],
+   "group": "app shell",
+   "reader": "R"
+  },
+  {
+   "n": 181,
+   "kind": "new-2026-12",
+   "clause": "The palette audit of M1's shipped sheets by the checker seat: no three colours within dE2000 2 of one reference palette",
+   "sources": [
+    "ARCHITECTURE.md §17.1 (5) l.22312",
+    "ARCHITECTURE.md §8.2 l.14007"
+   ],
+   "mark": "research-side",
+   "why": "Run research-side at every milestone on the product's palette file; the product owes only the sheet's role values in a readable file. A failing palette is redesigned here.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "palette audit: < 3 colours within dE2000 2 of any one reference palette"
+   ],
+   "group": "ink palette",
+   "reader": "K3",
+   "temp": "K3-12"
+  },
+  {
+   "n": 182,
+   "kind": "new-2026-12",
+   "clause": "The research-side half of V12 W2: `build_sitting.py` with its storage fallback, the panel script that writes `ftg-captures.json` and prepares the MFCG and FTG sides, the checks `check_t3.py` (every M-1 row, and recoverability on M1's golden renders) and `check_t6.py` (the recorded MFCG exports), each verdict entering the exit record as an output hash, and superseding baseline rows where the product's measure replaces an M-1 row",
+   "sources": [
+    "V12-calibration.md §8.2 l.3245",
+    "V12-calibration.md §7.1 l.3155",
+    "V12-calibration.md §7.1 l.3158",
+    "V12-calibration.md §7.1 l.3171",
+    "ARCHITECTURE.md §13.6 l.20965"
+   ],
+   "mark": "research-side",
+   "why": "it reads captures and runs outside plat/; an implementer seat supplies only the released CLI, the golden renders and the PNGs",
+   "m0": [],
+   "crossing": [
+    "the output hashes of the two checks",
+    "plat/goldens/d5/M1/ftg-captures.json",
+    "the sitting page's output (answers.json, key.json after the reveal)"
+   ],
+   "tests": [
+    "T-V12-3: within tolerance; recoverability within 0.01",
+    "T-V12-6: gross cover to three decimals, gates exactly, R4 within 0.02",
+    "T-V12-18",
+    "T-V12-19: axe-core 0 serious or critical"
+   ],
+   "group": "V12 rig: research side",
+   "reader": "R"
+  },
+  {
+   "n": 183,
+   "kind": "new-2026-12",
+   "clause": "V12 W7's exit at M1: the harness edge rows whose mechanisms land at M1, the parity-preset feature fixtures for M1's features, item 111's wiring, item 116's statistic and the TOWN and CITY wait timer (October's clause 95 holds W2's exit only)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §7.1 l.3194",
+    "V12-calibration.md §7.1 l.3195",
+    "V12-calibration.md §7.1 l.3196",
+    "V12-calibration.md §7.1 l.3200",
+    "V12-calibration.md §7.1 l.3202"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clauses 55, 49 state the same obligation and carry it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-42",
+    "T-V12-43 (M1 features)",
+    "T-V12-44 (T111-2, T111-3, T111-5)",
+    "T-V12-48 (item 116)",
+    "T-V12-50: a planted 11-second wait fails"
+   ],
+   "group": "V12 rig exit (W7)",
+   "reader": "R"
+  },
+  {
+   "n": 184,
+   "kind": "new-2026-12",
+   "clause": "The bar registrations M1's scheduled bars rest on: `NoOpPin` in its `offForm` kind for `item111.water` with its off-state set, `StatBarSpec` with the `rate` rule for `T111d.water.*`, and `BenchBarDef` for T16-4 and T119-2 — a part of engines whose build steps V12 §8.2 places at M3a (pins, W5) and M2b (statbar, W3)",
+   "sources": [
+    "V12-calibration.md §8.2 l.3250",
+    "V12-calibration.md §8.2 l.3247",
+    "V12-calibration.md §8.2 l.3246",
+    "V12-calibration.md §2.13 l.891",
+    "V12-calibration.md §2.1 l.301",
+    "ARCHITECTURE.md §13.2 l.19224",
+    "V11-content.md §8 l.5191"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T111-3",
+    "T111-5",
+    "T16-4",
+    "T119-2"
+   ],
+   "group": "bar engines, M1 part",
+   "reader": "K4",
+   "temp": "K4-3"
+  },
+  {
+   "n": 185,
+   "kind": "new-2026-12",
+   "clause": "V12 §6's harness budgets due at M1, measured for the first time, each with its pre-decided change, and each metric's `costMs` written from that measurement",
+   "sources": [
+    "V12-calibration.md §6 l.3097",
+    "V12-calibration.md §7.1 l.3181",
+    "V12-calibration.md §3.4 l.1140"
+   ],
+   "mark": "when-m0-lands",
+   "why": "The harness is buildable now; the clause is a timing verdict, and bench/src/host/reference-score.json holds score null, so every timing reads authority 'contended' until M0-t-01's run writes it (C-0050, C-0075). Same rule as clauses 68, 82, 84, 86, 87, 93 and 180.",
+   "m0": [
+    "M0-t-01"
+   ],
+   "crossing": [
+    "the reference machine itself (Apple M1 MacBook Air, Chrome stable; §12.1 l.18148) free for M1's timing phase"
+   ],
+   "tests": [
+    "measureInputOf <= 15 ms at CITY, <= 45 ms at METROPOLIS",
+    "geo metrics of one town <= 300 ms / <= 900 ms",
+    "render metrics <= 1.5 s / <= 4 s",
+    "crossing check of 5 000 rows <= 30 s; register check <= 10 s",
+    "panel assembly <= 10 min",
+    "item 119 waits <= 30 min per milestone run",
+    "B-REF nightly <= 20 CPU-min",
+    "T-V12-29 (M1 rows)"
+   ],
+   "group": "V12 rig budgets",
+   "reader": "R"
+  },
+  {
+   "n": 186,
+   "kind": "new-2026-12",
+   "clause": "The cost-model tests: every stage timed on nine sizes with five seeds each, its log-log slope against its declared work measure, the per-rung laws fitted on the same runs, and the batch cost bounded by the touched faces; METROPOLIS sizes reported at M1 and gating from M2b",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19060",
+    "ARCHITECTURE.md §13.2 l.19066",
+    "ARCHITECTURE.md §13.2 l.19068"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "slope <= 1.15 for a stage declared linear",
+    "slope <= 1.25 for one declared n log n",
+    "batch counts within a constant x the touched faces"
+   ],
+   "group": "cost model",
+   "reader": "K4",
+   "temp": "K4-5"
+  },
+  {
+   "n": 187,
+   "kind": "new-2026-12",
+   "clause": "The milestone tier's M1 contents: the parity report at 100 of our seeds per setting, METROPOLIS control sweeps, the D-5 renders, §12.3's pool comparison at TOWN and CITY, and memory and document-size tests at every rung",
+   "sources": [
+    "ARCHITECTURE.md §13.8 l.21087",
+    "V12-calibration.md §3.5.5 l.1304"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "milestone tier <= 12 h on 16 cores",
+    "100 seeds per setting against the ten-seed references"
+   ],
+   "group": "milestone tier",
+   "reader": "K4",
+   "temp": "K4-6"
+  },
+  {
+   "n": 188,
+   "kind": "new-2026-12",
+   "clause": "The option-interaction matrix: every pair of toggles rendered and diffed, no option silently disabling another (the nightly tier lists it with no first milestone; M1 is PLAUSIBLE, because the goldens' PNGs and `ink` start there); visual regression itself is clause 178's",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19214",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "O12 (c): no option silently disables another"
+   ],
+   "group": "option matrix",
+   "reader": "R"
+  },
+  {
+   "n": 189,
+   "kind": "new-2026-12",
+   "clause": "The stage property suites of §13.2 for the stages M1 builds: coast and island outlines, plots on concave, notched and curved blocks, prefix-stable roster, the `ringed` fixture, the `wealthLevel` sweep, heights, 0 `E_KEPT` on the one-click path, strips and gates on their traces, decks, and the walled coastal harbour fixtures",
+   "sources": [
+    "ARCHITECTURE.md §13.2 l.19095"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "10 000 outlines per intent: 0 self-intersections, 0 untyped loops",
+    "roster superset on 1 000 seeds",
+    "`ringed`: >= 3 closed rings, radius CV <= 10 %",
+    "heights on 100 %",
+    "trace within 40 m of its boundary",
+    "harbour route <= 1.5 x the least-cost path"
+   ],
+   "group": "stage property tests",
+   "reader": "K4",
+   "temp": "K4-8"
+  },
+  {
+   "n": 190,
+   "kind": "new-2026-12",
+   "clause": "The nightly cross-platform golden run on M1's towns: per-stage model digests and derived-complete digests beside the placement digests of clause 71, on five engines with workers on and off at pool sizes 0 and 3",
+   "sources": [
+    "ARCHITECTURE.md §13.3 l.20634",
+    "ARCHITECTURE.md §13.2 l.19082",
+    "ARCHITECTURE.md §13.8 l.21086"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "identical digests on every engine; one differing digest fails the night"
+   ],
+   "group": "cross-engine goldens",
+   "reader": "K4",
+   "temp": "K4-9"
+  },
+  {
+   "n": 191,
+   "kind": "new-2026-12",
+   "clause": "§13.1's constructive cases whose mechanism is M1's: the pool, overlay and frozen-copy cases, and B-CITY-lite's irregular footprints and faces in the skeleton set (the transient arena's fixtures go with clause 38)",
+   "sources": [
+    "ARCHITECTURE.md §13.1 l.18932",
+    "ARCHITECTURE.md §13.1 l.18949"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "B-FUZZ: 0 crashes, 0 hangs, 0 invalid outputs; 10^4 per primitive in PR, 10^6 nightly"
+   ],
+   "group": "kernel fixtures",
+   "reader": "K4",
+   "temp": "K4-10"
+  },
+  {
+   "n": 192,
+   "kind": "new-2026-12",
+   "clause": "Document.namespace is minted at creation (8 base-32 characters of the first 40 bits of H128(docId)), kept on clone and save-as, read from docId on an older document, and the address grammar reads and writes the whole form with the leading segment while a document's own addresses stay bare",
+   "sources": [
+    "ARCHITECTURE.md §6.3 l.10954",
+    "ARCHITECTURE.md §2.9 l.3866",
+    "V13 §2.5 l.1286-1300",
+    "plat/docs/build/M0-world-sites-gate.md row M1"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row M1: addresses of two documents never collide"
+   ],
+   "group": "api-pass: identity",
+   "reader": "K5",
+   "temp": "K5-01"
+  },
+  {
+   "n": 193,
+   "kind": "new-2026-12",
+   "clause": "Terrain declares carveDeltaCm, surfaces and groundwater with the forms WaterSurface and GroundwaterField, read as absent until M-W0h, and the river carve keeps what it cut so the pre-carve heightfield is recoverable",
+   "sources": [
+    "ARCHITECTURE.md §2.3 l.973-975",
+    "V13 §2.2 l.744-773",
+    "plat/docs/build/M0-world-sites-gate.md row M2"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row M2: pre-carve height recovered at every carved cell"
+   ],
+   "group": "api-pass: water state",
+   "reader": "K5",
+   "temp": "K5-02"
+  },
+  {
+   "n": 194,
+   "kind": "new-2026-12",
+   "clause": "The terrain datum, the wind and the water table are each read through one function (datumOf, windOf, waterTableAt with the nearest-body rule as its body until M-W0h) and S1's terrain and water parameters are one input record with one entry",
+   "sources": [
+    "ARCHITECTURE.md §2.3 l.966, l.972",
+    "ARCHITECTURE.md §2.6 l.1920",
+    "plat/docs/build/M0-world-sites-gate.md rows M3, M4, M5"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate rows M3, M4, M5: one reader each"
+   ],
+   "group": "api-pass: water state",
+   "reader": "K5",
+   "temp": "K5-03"
+  },
+  {
+   "n": 195,
+   "kind": "new-2026-12",
+   "clause": "The kernel's registries take the world's and the sites' names by append only: the layer value site, the edge role passage, the stage ids W0-W9 with their lettered halves, WORLD_PLACE, WORLD_CASCADE, G1-G8, E1-E4 and R1-R4, with every golden digest unmoved",
+   "sources": [
+    "ARCHITECTURE.md §2.1 l.558-563",
+    "ARCHITECTURE.md §2.2 l.913",
+    "ARCHITECTURE.md §6.1 l.10553",
+    "docs/volumes/INDEX.md §1",
+    "plat/docs/build/M0-world-sites-gate.md rows K1, K5, K6"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-32: appended, never inserted; goldens byte-identical"
+   ],
+   "group": "api-pass: registries",
+   "reader": "K5",
+   "temp": "K5-04"
+  },
+  {
+   "n": 196,
+   "kind": "new-2026-12",
+   "clause": "The document and recipe schemas reserve the world's and the parts' slots before the first saved file: worldRef, charter, hood, world and lensPlates optional and absent, the product union with hood, world and site, and the four part counters (underground, sky, ground, site) at 1",
+   "sources": [
+    "ARCHITECTURE.md §2.9 l.3864-3869, l.3898-3899",
+    "docs/volumes/INDEX.md §1",
+    "plat/docs/build/M0-world-sites-gate.md rows M5, M6",
+    "V13 §2.2 l.774 (FrameCharter)",
+    "ARCHITECTURE.md §2.9 l.3885"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row M6: no arena digest moves when a placement is set"
+   ],
+   "group": "api-pass: document",
+   "reader": "R"
+  },
+  {
+   "n": 197,
+   "kind": "new-2026-12",
+   "clause": "The staged records SiteAnchor and WorldSite have schemas and registry rows and stay empty, AccessPoint.under admits the SiteReach form, and verticalEnds(id) is declared over the base's vertical links with an elevation at both ends",
+   "sources": [
+    "ARCHITECTURE.md §2.7 l.3541",
+    "ARCHITECTURE.md II.7.4 l.23202",
+    "V14 §10 BCR-V14-1, -2, -6",
+    "plat/docs/build/M0-world-sites-gate.md rows M7, M10"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-16: verticalEnds returns both ends (its base clause)"
+   ],
+   "group": "api-pass: records",
+   "reader": "K5",
+   "temp": "K5-06"
+  },
+  {
+   "n": 198,
+   "kind": "new-2026-12",
+   "clause": "Every drawable kind's registry row carries its vertical declaration (base and top, a surface, or flat with a reason) from V14's table, a CI test fails on a kind without one, and the display list reserves baseCm and topCm at 0",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3782",
+    "ARCHITECTURE.md §8.1 l.13650",
+    "V14 §5.4 l.2685-2730",
+    "plat/docs/build/M0-world-sites-gate.md row M9"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V14-16: 0 drawable kinds without a row"
+   ],
+   "group": "api-pass: records",
+   "reader": "K5",
+   "temp": "K5-07"
+  },
+  {
+   "n": 199,
+   "kind": "new-2026-12",
+   "clause": "The reason record has its slot in the records digest, outside the model digest, and the kernel's commit record carries the stage, the batch and the references the stage read, so a reason can name them later",
+   "sources": [
+    "ARCHITECTURE.md §2.8 l.3550",
+    "V13 §2.2 l.844",
+    "plat/docs/build/M0-world-sites-gate.md rows K12, M8"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K12: stage, batch and reads on every commit record"
+   ],
+   "group": "api-pass: records",
+   "reader": "K5",
+   "temp": "K5-08"
+  },
+  {
+   "n": 200,
+   "kind": "new-2026-12",
+   "clause": "The edit schema carries EditBase.verb (absent reads alwaysSo) and the author value world, and the view state carries the per-viewer key projection, flat by default and outside every digest, log and export",
+   "sources": [
+    "ARCHITECTURE.md §7.1 l.11433-11434",
+    "ARCHITECTURE.md §2.9 l.4204",
+    "plat/docs/build/M0-world-sites-gate.md row M11"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "with projection flat 0 golden digests, logs or exports move; the pin `item141.flat` (T-V14-21) is an exit of M-25D (§16 l.22096)"
+   ],
+   "group": "api-pass: edits and view",
+   "reader": "R"
+  },
+  {
+   "n": 201,
+   "kind": "new-2026-12",
+   "clause": "The .plat manifest names every version its blocks depend on: the engine, the block format, the role, stage and concern registries and the stage rank table, and the decoder's version rule reads them",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md rows K7, K10",
+    "V13 §2.7 l.1375"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K10: every persisted dependency named"
+   ],
+   "group": "api-pass: document",
+   "reader": "K5",
+   "temp": "K5-10"
+  },
+  {
+   "n": 202,
+   "kind": "new-2026-12",
+   "clause": "An arena block decodes under a caller-named PlatKey with an entity-id map, and prints and digests equal to the same content built under the new key",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md row K14",
+    "V14 §3.9 (e)"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate row K14: print and digests equal on a two-part arena"
+   ],
+   "group": "api-pass: document",
+   "reader": "K5",
+   "temp": "K5-11"
+  },
+  {
+   "n": 203,
+   "kind": "new-2026-12",
+   "clause": "M1's building and wall records carry the fields the volumes asked of the base: BaseWing.role and key with Building.nextWingKey written by the base outline builder, and Building.massing, Enceinte.pathway and Enceinte.underuseSince declared and absent",
+   "sources": [
+    "V02 §10 l.4062-4063",
+    "V02 §2.5 l.588, l.605",
+    "ARCHITECTURE.md §2.6 l.1364-1374",
+    "ARCHITECTURE.md §2.7 l.2281-2282",
+    "plat/packages/model/src/schema/staged.ts"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "volume fields on M1 records",
+   "reader": "K5",
+   "temp": "K5-12"
+  },
+  {
+   "n": 204,
+   "kind": "new-2026-12",
+   "clause": "The M1 template families' footprint and plot budgets and the role table's footprintShare are measured at M1's gate against §13.5's footprint rows and the granularity table's plot areas fitted to them, one family scaled once by the ratio of medians on a miss, a second miss not-achieved",
+   "sources": [
+    "V11 §8 l.5207",
+    "V11 §3.6.1 l.2053",
+    "ARCHITECTURE.md §13.5 l.20794"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "bldg.area: FTG medians 96 / 99 / 91 m2, p95 163 / 161 / 164 m2 (target)",
+    "bldg.quadSide: 10.24 / 10.33 / 9.95 m (target)",
+    "plot.area: ours only, no reference row in baselines.json"
+   ],
+   "group": "content calibration",
+   "reader": "K5",
+   "temp": "K5-13"
+  },
+  {
+   "n": 205,
+   "kind": "new-2026-12",
+   "clause": "Volume 12's harness budgets are measured for the first time at M1, each with its pre-decided change, and each metric's costMs is written from that measurement",
+   "sources": [
+    "V12 §6 l.3105-3109, l.3135-3137",
+    "V12 §3.4 l.1140"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 185 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "measureInputOf <= 15 ms CITY, <= 45 ms METROPOLIS",
+    "geo metrics <= 300 ms CITY, <= 900 ms METROPOLIS",
+    "render metrics <= 1.5 s CITY, <= 4 s METROPOLIS",
+    "B-REF nightly <= 20 CPU-min",
+    "crossing check <= 30 s on 5 000 rows",
+    "register check and --trial <= 10 s each",
+    "panel assembly <= 10 min"
+   ],
+   "group": "rig budgets",
+   "reader": "R"
+  },
+  {
+   "n": 206,
+   "kind": "new-2026-12",
+   "clause": "The research side supplies W2's half that reads captures: the sitting page build_sitting.py with its storage fallback, check_t3.py and check_t6.py run on the released CLI, and superseding baseline rows where the product's measure replaces an M-1 row",
+   "sources": [
+    "V12 §8.2 l.3245",
+    "V12 §3.2.3 l.1056-1062",
+    "V12 §7 l.3155, l.3158, l.3170, l.3171"
+   ],
+   "mark": "struck",
+   "why": "Duplicate, not a cut: clause 182 states the same obligation and carries it at M1.",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "T-V12-3: each metric within its tolerance, recoverability within 0.01",
+    "T-V12-6: V12 §7's stated figures",
+    "T-V12-18",
+    "T-V12-19: 0 serious or critical axe-core violations"
+   ],
+   "group": "research-side rig",
+   "reader": "R"
+  },
+  {
+   "n": 207,
+   "kind": "new-2026-12",
+   "clause": "The shell ships toolkit.json's rows for the tools that exist at M1, in its first chunk; the size caps and load times are clause 180's",
+   "sources": [
+    "V11 §8 l.5251-5252",
+    "V09 §6 l.4301"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "toolkit.json inside the shell chunk's 180 KB gzipped"
+   ],
+   "group": "app shell",
+   "reader": "R"
+  },
+  {
+   "n": 208,
+   "kind": "new-2026-12",
+   "clause": "Gate rows M12 and M13 get their evidence at M1: a hinterland access face can begin at a point on a reservation's boundary, and S4 admits a way between two given points whose end at the frame ring keeps its external bearing; the smallest addition is made where one cannot",
+   "sources": [
+    "plat/docs/build/M0-world-sites-gate.md rows M12, M13",
+    "ARCHITECTURE.md §4.9 l.8695",
+    "plat/docs/build/M0-work.json (M0-c-03 defers two-point roads to M3a)"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [
+    "gate rows M12, M13"
+   ],
+   "group": "api-pass: evidence",
+   "reader": "K5",
+   "temp": "K5-17"
+  },
+  {
+   "n": 209,
+   "kind": "new-2026-12",
+   "clause": "M1 keeps its own known-issue rows under the fail-safe rule: a throw, a silently wrong result or nondeterminism is fixed when found, and a shortfall that already fails safely is recorded with its repro for M4's hardening pass",
+   "sources": [
+    "ARCHITECTURE.md §16 M4 l.22069"
+   ],
+   "mark": "buildable-now",
+   "why": "",
+   "m0": [],
+   "crossing": [],
+   "tests": [],
+   "group": "process",
+   "reader": "K5",
+   "temp": "K5-18"
+  }
+ ]
+}

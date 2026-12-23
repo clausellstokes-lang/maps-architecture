@@ -1,0 +1,434 @@
+{
+ "rows": [
+  {
+   "item": "M0-d-01",
+   "bar": "known-answer tests pass on both architectures; the registries freeze at M0's exit (C-0020)",
+   "clauses": [
+    {
+     "clause": "known-answer tests pass on Node arm64",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-01.md:60 (closing round r3, 2026-10-04, the owner's Mac): `node packages/kernel/test/rng/kat-hosts.mjs` exit 0, \"ok on Node arm64 and Node x64 under Rosetta 2\", 4 232/4 232 and 8/8 per vector set and architecture. :61 both vector sets regenerate bit-identical from the C source. :57 the rng folder 99/99. git diff 57102629..HEAD over src/rng, src/registry, src/hash and the vectors: no source and no vector changed; only gen-registry.ts and registry.test.ts did (3606a8e8, 2026-12-22)."
+    },
+    {
+     "clause": "known-answer tests pass on x64",
+     "status": "shown",
+     "evidence": "The same run of 2026-10-04 on the x64 half of Node under Rosetta 2 (plat/docs/build/checks/M0-d-01.md:60). Again on native x64 on 2026-11-10: plat/docs/build/checks/whole-suite-flow-7.md:8-9, 8 084 of 8 103 tests green, none of the 19 reds in this item."
+    },
+    {
+     "clause": "the registries freeze at M0's exit (C-0020)",
+     "status": "waits for the record",
+     "evidence": "Read today: plat/packages/kernel/src/registry/concerns.json version 1, 93 rows, sha256 cbc419de050e93e4...; stages.json version 1, 25 rows, sha256 ea6a832e291e247c.... A renumbered, renamed or removed row is red already: plat/packages/kernel/test/rng/registry.test.ts:138, :147, :152 against registry.snapshot.json. C-0020 (plat/docs/build/choices.md:31) sets the freeze. I looked for who states it in M0-x-01's entry, M0.md, the queue, KNOWN-ISSUES, HANDOFF and the remaining-work README: nothing."
+    }
+   ],
+   "verdict": "waits for the Mac or the record",
+   "gap": "Only the freeze is open, and no text names its act (NOBODY; M0-x-01 carries it only because it must carry every bar). Cure: one line in M0-x-01's work that states both files' version, row count and sha256. The same line should say that seven names of the design's table (docs/ARCHITECTURE.md:10771-10775: world.recipe, world.climate, world.resources, world.siting, world.polity, place.search, site) are not registered at M0 and may later only be appended, never inserted (the append rule is docs/ARCHITECTURE.md:10614)."
+  },
+  {
+   "item": "M0-d-02",
+   "bar": "the known-answer tests of MurmurHash3 and the §13.6 (2) check vectors pass (§16 M0 (d))",
+   "clauses": [
+    {
+     "clause": "the known-answer tests of MurmurHash3 pass",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-02.md:5 and :58 (2026-10-03, the Mac): SMHasher's verification value 0xB3ECE62A as expected; :33 30/30 with the lane property at 10^5 runs; :7-9 a 3 000-case differential against the checker's own implementation; :74 the same values on arm64, :75 on x64 under Rosetta. src/hash and its tests equal the landed record of 2026-10-03T23:00Z (compared today, 0 files differ). Green again on native x64 on 2026-11-10 (plat/docs/build/checks/whole-suite-flow-7.md:8-9)."
+    },
+    {
+     "clause": "the check vectors of section 13.6 (2) pass",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-02.md:60-61 H32 check values 1221236157 and 3998735106 as expected; :7 all six values and the 14 committed lane vectors. Same sources as above."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-d-03",
+   "bar": "known-answer tests pass on Node arm64 and under Rosetta (C-0029; §16 M0 (d))",
+   "clauses": [
+    {
+     "clause": "known-answer tests pass on Node arm64",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-03.md:48 (2026-10-03, the Mac): `node packages/kernel/test/dmath/kat-hosts.mjs` exit 0, both vector sets identical, pow 12 381/12 381 to atan 10 139/10 139; :41 the dmath folder 39/39; :15-16 and :178 the checker's own 602 954 fresh cases on both architectures and 5 242 880 near n*pi/2, 0 misses. Later change is comment-only: git diff fd293043..HEAD over src/dmath touches 8 files, `/*` to `/*!` on line 1 (C-0259); plat/docs/build/checks/M0-s-01-s1.md:43 confirms it, :57 407/407 with the dmath tests (2026-10-07)."
+    },
+    {
+     "clause": "known-answer tests pass under Rosetta",
+     "status": "shown",
+     "evidence": "The same line plat/docs/build/checks/M0-d-03.md:48: the x64 half of Node v24.12.0 under Rosetta 2, every set complete. Green again on native x64 on 2026-11-10 (whole-suite-flow-7.md:8-9)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-d-04",
+   "bar": "a full root recomputation equals the maintained root after every batch (§6.2's CI oracle; §16 M0 (d))",
+   "clauses": [
+    {
+     "clause": "a full root recomputation equals the maintained root after every batch, on the fuzz sequences",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-04-s3.md:78 (PASS, 2026-10-21) 138/138 at full strength; :61-63 and :104 the checker's own 5 001 sequences, 0 mismatches; M0-d-04-notes.md:324-325 the builder's 10 000 sequences with 272 000 level reads, 0 mismatches. The item's files equal that landed record (compared today). Green again on 2026-11-10 (whole-suite-flow-7.md:8-9). On today's insertion code only at 1 000 runs: the router round's related run (M0-a-05-s16.md:222, finished 2026-12-22, 495 files, 7 433 tests, 13 reds all named, none here; an import walk of mine finds levelDigest.test.ts and the model digest tests among the files it selects)."
+    },
+    {
+     "clause": "the same after every batch of the spike runs",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-09.md:263 (2026-10-07): 1 619 batches over 20 seeds at CITY, 0 mismatches. The committed summary holds 104 batches of 1 seed, 0 mismatches (plat/docs/build/summaries/M0-d-09.json, oracle). The kernel and the stages changed since, last by 3f2a2050 and a2210560 (2026-12-22)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Second clause: M0-d-09's final run gives it (owner's Mac step, J558). First clause: M0-d-04 S4 (child FD, bound by J840) changes this code for Q227 (docs/M0-FIX-QUEUE.md:241: a digest read while a batch is open must refuse; no caller does it today; outside the bar's words); quote S4's own check when it lands. No other work."
+  },
+  {
+   "item": "M0-d-05a",
+   "bar": "every stream key and lineage hash distinct in the spike city (run by M0-d-09); 0 duplicate ids on the minting fixtures",
+   "clauses": [
+    {
+     "clause": "every stream key and lineage hash distinct in the spike city (run by M0-d-09)",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-09.md:262 (2026-10-07, x64, CITY, 20 seeds): 293 783 stream keys and 248 229 lineage hashes, collisions 0 / 0; :269 174 930 entities, 0 duplicates. The committed summary is 1 seed: 19 103 keys, 15 512 hashes, 0 / 0 (plat/docs/build/summaries/M0-d-09.json). The stages and the kernel changed since."
+    },
+    {
+     "clause": "0 duplicate ids on the minting fixtures",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-05a.md:63 and :256: city.test.ts mints 101 643 entities, 0 duplicate ids, and the permutation property at 10^4 runs. plat/docs/build/checks/M0-d-05a-s3.md:38 207/207, :44 related run at 1 000 runs, 325 files, 4 151/4 151 (PASS, 2026-11-10). The item's files equal that landed record. Green again at 1 000 runs in the router round's related run of 2026-12-22 (M0-a-05-s16.md:222, no red here)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "First clause: M0-d-09's final run (owner's Mac step, J558) gives it; 20 seeds is the harness's default for these checks (plat/bench/src/determinism/runner.ts:45, :202-203) and the bar names no number. No new work."
+  },
+  {
+   "item": "M0-d-05b",
+   "bar": "the routine's outcomes on the fixtures; 0 duplicate ids, 0 silent re-binds (§6.3's measurement list, the M0 d part)",
+   "clauses": [
+    {
+     "clause": "the routine's outcomes on the fixtures",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-05b.md:329: district succeed 433, tombstone 17, fresh 17; city succeed 28 494, tombstone 1 506; the unrelated pair and the metropolis printed beside them. plat/docs/build/checks/M0-d-05b-s1.md:47-48 (PASS, 2026-10-20) related run at 1 000 runs, 272 files, 3 375/3 375. Green again on 2026-11-10 (whole-suite-flow-7.md:8-9) and at 1 000 runs in the router round's related run of 2026-12-22 (M0-a-05-s16.md:222, no red here). The item's files equal the landed record of 2026-10-20 (compared today); by their imports carry.test.ts and synthetic.test.ts call none of the kernel files changed since."
+    },
+    {
+     "clause": "0 duplicate ids",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-05b.md:329: carry.test.ts, 200 random re-derivations through the mint, the live ids all distinct."
+    },
+    {
+     "clause": "0 silent re-binds",
+     "status": "shown",
+     "evidence": "The same test and line: every reference is kept at its successor or reported. On real town pairs the count is M0-d-09's: plat/docs/build/checks/M0-d-09.md:264, 40 pairs, duplicate ids 0, silent re-binds 0 (2026-10-07, older code; taken again by its final run)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-d-06",
+   "bar": "digests identical on Node arm64, Node x64 (Rosetta), Chromium, Firefox and WebKit, workers on and off, on the kernel fixtures now and on 100 seeds of the spike ",
+   "clauses": [
+    {
+     "clause": "digests identical on the kernel fixtures: Node x64, workers on and off",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/summaries/M0-d-06.json (written 2026-10-20): 16 seeds, 9 stages, 99 cells a run, 0 differences; ran 2 of 10 runs (node-x64-rosetta workers off and on, kind native-x64, Node v24.12.0), blocked 8, verdict incomplete. The kernel changed since (3f2a2050, 2026-12-22). The harness itself is checked: M0-d-06-s1.md:51 83/83 with 34 of 34 mutants killed (:193), M0-d-06-s2.md:3 related 1 980/1 980 (2026-11-10)."
+    },
+    {
+     "clause": "... on Node x64 under Rosetta",
+     "status": "waits for the Mac",
+     "evidence": "Only native x64 has run (WSL PC and cloud). No run under Rosetta for this item: plat/docs/build/checks/M0-d-06.md:24 and :204."
+    },
+    {
+     "clause": "... on Node arm64, workers on and off",
+     "status": "waits for the Mac",
+     "evidence": "Blocked in every run since the item was built: plat/docs/build/summaries/M0-d-06.json, node-arm64/off and /on blocked; plat/docs/build/checks/M0-d-06.md:192."
+    },
+    {
+     "clause": "... on Chromium, Firefox and WebKit, workers on and off",
+     "status": "waits for the Mac",
+     "evidence": "Six runs, all blocked, never run: plat/docs/build/summaries/M0-d-06.json; plat/docs/build/checks/M0-d-06.md:194 (the pinned builds of playwright-core 1.60.0 are not in the cache here and are never downloaded)."
+    },
+    {
+     "clause": "... on 100 seeds of the spike city, run by M0-d-09",
+     "status": "waits for the Mac",
+     "evidence": "x64 only: plat/docs/build/checks/M0-d-09.md:284 (2026-10-07) 1 700 cells, 0 differences between workers off and on, native x64. The four other engines never ran."
+    }
+   ],
+   "verdict": "waits for the Mac or the record",
+   "gap": "On the Mac, after the last landing that moves kernel output: `corepack pnpm bench -- crosshost run kernel` must exit 0 with all ten runs, which rewrites plat/docs/build/summaries/M0-d-06.json (C-0228 (6)); only the full five-leg run writes it (plat/bench/src/crosshost/index.ts), the nightly job does not. Carried by the owner's Mac steps (J558, docs/PROGRESS.md:615; docs/HANDOFF.md:1294; remaining-work README section 4). Two orders nobody has written down: (a) first `corepack pnpm browsers:check`, since the three pinned builds must be in the cache (C-0051); (b) take this run BEFORE the timing run: four test files demand every leg on the Mac (testkit/test/crosshost/legs.test.ts:82, carried.test.ts:43, workers.test.ts:25, timing.test.ts:18), have never run there, and are part of tier:pr, so one differing leg also stops the tier's timing."
+  },
+  {
+   "item": "M0-d-07",
+   "bar": "the lint runs green over plat/ in the PR tier; every rule has red fixtures; the vendored scan passes with the audit record (§6.5 (3)–(4); §16 M0 (d)); the `prob",
+   "clauses": [
+    {
+     "clause": "the lint runs green over plat/ in the PR tier",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-07-s2.md:20 (2026-12-22): `corepack pnpm lint` exit 0, 1 325 files, 0 errors, 0 warnings, nine whole-tree checks ok; again M0-k-06-s2.md:70 the same day. As a job of tier:pr: plat/docs/build/summaries/M0-f-02b.json tiers.pr, lint pass, 77 929 ms (2026-10-28). Files under plat/ and four files of the lint itself changed since, last by 6f628d35 (2026-12-22 21:22Z; its check ran the lint green on 1 327 files, receipt outside plat/)."
+    },
+    {
+     "clause": "every rule has red fixtures",
+     "status": "shown",
+     "evidence": "plat/tools/lint/rules.test.mjs:59, :69 over the nine rule folders of tools/lint/fixtures. plat/docs/build/checks/M0-d-07-s2.md:38 tools/lint 182/182. The three rules tightened by 6f628d35 have planted red cases of their own (C-0536, choices.md:545; the check PASS, J847 (1), docs/PROGRESS.md:905)."
+    },
+    {
+     "clause": "the vendored scan passes with the audit record",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-07-s2.md:20 vendor-scan ok, :65 5 libraries, 25 files, 0 findings; :19 vendor:verify 49 files match. plat/packages/kernel/vendor-audit.json (sha256 b05e3dd0e076...) lists the 5 libraries, and the scan fails if it is not byte-equal."
+    },
+    {
+     "clause": "probe-red proves the probe fixture red on every `corepack pnpm lint`",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-k-06-s2.md:70: the ten planted lines of tools/lint/fixtures/probe/zz-probe.ts reported, \"probe-red ok\", in the same command (2026-12-22)."
+    },
+    {
+     "clause": "no model-package code lands before this bar holds",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-d-07.md closing round r4 PASS on 2026-10-03; plat/docs/build/landed/check-M0-d-07.json 2026-10-03T22:43:19Z (wave 1); the first kernel item landed after it, landed/M0-d-02.json 2026-10-03T23:00:14Z (wave 2)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Quote the last lint of the final tree: the end-of-phase batch's whole-suite run (remaining-work README section 2) takes it, and tier:pr on the Mac runs it as a job. No new work."
+  },
+  {
+   "item": "M0-d-08",
+   "bar": "op-order determinism and slot-renumbering identity over the constructive set (§13.2; §16 M0 (a)); time dilation byte-identical (§16 M0 (d))",
+   "clauses": [
+    {
+     "clause": "op-order determinism over the constructive set",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-08-s3.md:3 PASS (2026-12-22), :84 57/57 at full strength; :95-96 callback form 166 sequences, 492 batches (467 commit, 25 refused), declared form 399 batches (374 commit, 25 refused). Tests: plat/packages/testkit/test/determinism/permute.test.ts:73 to :140, the reversed order and 8 random orders, 24 on crowded batches. The check landed at 18:05Z (e2aad9be); the router's fifth pass changed the insertion code at 20:05Z (3f2a2050). On that code the folder is green at 1 000 runs (M0-a-05-s16.md:222, no red here), but the counts were not taken again."
+    },
+    {
+     "clause": "slot-renumbering identity over the constructive set",
+     "status": "shown on older code",
+     "evidence": "renumber.test.ts:290 and :310 in the same run. plat/docs/build/checks/M0-d-08.md:156: 166 sequences = 83 cases x 2 draws; of 134 M0 cases 83 yield a sequence and 51 insert no chain (C-0199 (3), C-0391 (3))."
+    },
+    {
+     "clause": "time dilation byte-identical",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-08.md:154: x 10 and x 0.1 over 95 sequences, identical digests, clock reads [0, 0] (October). The test is dilation.test.ts:285, green in M0-d-08-s3.md:84 and in the router round's related run (8/8 named there); 6f628d35 (2026-12-22) changed two clock tests of the same file, tests only, checked PASS (J847 (1)). The spike city's part is M0-d-09's third bar."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "One run of packages/testkit/test/determinism at full strength on the final kernel, with the printed counts of sequences and batches. Carried: the end-of-phase batch's whole-suite run (remaining-work README section 2). No new work."
+  },
+  {
+   "item": "M0-d-09",
+   "bar": "digests identical on Node arm64, Node x64 (Rosetta), Chromium, Firefox and WebKit, workers on and off, 100 seeds (§16 M0 (d))",
+   "clauses": [
+    {
+     "clause": "digests identical on Node x64, workers on and off, 100 seeds",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-09.md:279, :282, :284 (2026-10-07, WSL PC, native x64): seeds 1 to 100 at CITY in three shards, 1 700 cells, 0 differences between workers off and on, exit 3 (incomplete). The committed summary is the builder's 2 seeds, 34 cells a run, verdict incomplete (plat/docs/build/summaries/M0-d-09.json; C-0272, choices.md:280). Nearly every stage changed since."
+    },
+    {
+     "clause": "... on Node x64 under Rosetta",
+     "status": "waits for the Mac",
+     "evidence": "Never ran: the x64 leg ran as native-x64 only (plat/docs/build/checks/M0-d-09.md:282, :286)."
+    },
+    {
+     "clause": "... on Node arm64, workers on and off, 100 seeds",
+     "status": "waits for the Mac",
+     "evidence": "Blocked in every run (plat/docs/build/checks/M0-d-09.md:280, :286; plat/docs/build/summaries/M0-d-09.json)."
+    },
+    {
+     "clause": "... on Chromium, Firefox and WebKit, workers on and off, 100 seeds",
+     "status": "waits for the Mac",
+     "evidence": "Blocked in every run, never ran (same lines)."
+    }
+   ],
+   "verdict": "waits for the Mac or the record",
+   "gap": "On the Mac: `corepack pnpm bench -- determinism --jobs <n>` at its defaults (100 seeds, five legs, workers off and on) must exit 0 and rewrites plat/docs/build/summaries/M0-d-09.json (C-0268 (11), choices.md:277). Carried by the owner's Mac steps (J558), not named in the remaining-work README section 2; the nightly job runs the same but writes no summary. Cost by C-0268 (11): 10 runs x 100 seeds x about 10 min of CPU, that is about 167 CPU-hours at October's speed (my product). So it belongs after the last landing that moves output: the speed landing that waits for the owner's yes (J846 (3)) and the work-limit table (M0-f-03b S3); an earlier run would have to be repeated. No text states this order."
+  },
+  {
+   "item": "M0-d-09",
+   "bar": "every stream key and lineage hash distinct in the spike city (§6.1)",
+   "clauses": [
+    {
+     "clause": "every stream key and lineage hash distinct in the spike city",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-09.md:262, :269 (2026-10-07, x64, CITY, 20 seeds): 293 783 stream keys, 248 229 lineage hashes, collisions 0 / 0; 174 930 entities, 0 duplicates. Committed summary: 1 seed, 19 103 and 15 512, 0 / 0."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "The same Mac run as the first bar gives it (20 seeds by default; the bar names no number). No new work."
+  },
+  {
+   "item": "M0-d-09",
+   "bar": "time dilation byte-identical; a full root recomputation equals the maintained root after every batch",
+   "clauses": [
+    {
+     "clause": "time dilation byte-identical",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-09.md:263 (2026-10-07): 4 runs on 2 seeds at CITY, 0 differ, 0 clock reads. Committed summary: 2 runs on 1 seed, 0 differ."
+    },
+    {
+     "clause": "a full root recomputation equals the maintained root after every batch",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-d-09.md:263: 1 619 batches over 20 seeds, 0 mismatches. Committed summary: 104 batches of 1 seed, 0 mismatches. The harness was checked twice after: M0-d-09-s1.md:33 and :75-78 57/57; M0-d-09-s2.md:28, :75 60/60 and :126-127 related 118/118 (2026-10-30)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "The same Mac run as the first bar gives both. No new work."
+  },
+  {
+   "item": "M0-f-01",
+   "bar": "the detector's tests pass over every process on the machine, not only the build's (C-0103); the authority stamp is measured, never declared (C-0025, C-0047); re",
+   "clauses": [
+    {
+     "clause": "the detector's tests pass over every process on the machine: the tests that run on any machine",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-f-01-s1.md:18 PASS (2026-11-10, cloud), :89 62 of 75 green, the other 13 being the Mac-only tests below. 6f628d35 (2026-12-22) changed contention.test.ts, tests only; its check PASS (J847 (1)), receipt outside plat/."
+    },
+    {
+     "clause": "the detector's tests pass over every process on the machine: the 13 tests that need the reference Mac",
+     "status": "waits for the Mac",
+     "evidence": "Last green on the Mac on 2026-10-03: plat/docs/build/checks/M0-f-01.md:47 74/74; :72-74 two idle calibrate scores 0.12 % apart; :79 520 processes read. The 13 are listed in plat/docs/build/checks/whole-suite-flow-7.md:90-102 (calibrate 3, host 2, contention 3, harness 3, sampler 2). bench/src/timing/contention.ts changed since (2026-11-10)."
+    },
+    {
+     "clause": "the authority stamp is measured, never declared",
+     "status": "shown",
+     "evidence": "plat/bench/src/host/reference.ts refuses a stamp built from injected readings, and harness.test.ts:356 never judges one; plat/docs/build/checks/M0-f-01.md:107 105 mutants of the item, six survivors judged."
+    },
+    {
+     "clause": "reference-score.json exists at null",
+     "status": "shown",
+     "evidence": "Read today: plat/bench/src/host/reference-score.json, score null, sha256 3b7e61cfd05e...; host.test.ts:74 pins it."
+    },
+    {
+     "clause": "the harness calls no result authoritative until M0-t-01 writes the score",
+     "status": "shown",
+     "evidence": "contention.test.ts:273 and harness.test.ts:135 (score null: contended, normalisation null), green in the same runs; harness.test.ts:312 with the real clock is one of the 13 Mac-only tests."
+    },
+    {
+     "clause": "the item's tests once M0-t-01 has written the score (needed by tier:pr and by the record's checker, who re-runs bars)",
+     "status": "not shown",
+     "evidence": "By reading, not run: 15 tests in 6 files expect the committed file at null and turn red when it holds a score: bench/test/host/host.test.ts:74, :92, :114, :129; bench/test/timing/contention.test.ts:432; bench/test/timing/harness.test.ts:312, :390, :437; bench/test/calibrate/calibrate.test.ts:154, :213; bench/test/timing-phase/script.test.ts:448, :473, :484, :534; bench/test/timing-phase/tiers.test.ts:177. harness.test.ts:403 too if the Mac is quiet at that moment. writeReferenceScore refuses \"already written\" before every other refusal (reference.ts:80-83), so the copies of the committed file break as well."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "(1) NOBODY: the timing run's first act writes the score (bench/src/timing-phase/index.ts:381); the same run then times tier:pr (:403), whose job 'unit and contract tests' runs these 15 tests (bench/src/tier-jobs/index.ts:108-115); a failed job leaves the PR tier's gating figure unmeasured (index.ts:229); the score is never rewritten, so each re-run meets the same reds; M0-t-01 and M0-t-02 may write no code (C-0115). Cure: one small tests-only round before the timing run, in which these tests take a null score of their own in place of the committed file. (2) NOBODY: no list of Mac steps names the 13 Mac-only tests (J176, docs/PROGRESS.md:235, only says they run green again on the Mac). Run `corepack pnpm exec vitest run --project bench bench/test/calibrate bench/test/host bench/test/timing` there BEFORE the first act. (3) NOBODY: host.test.ts:34-37, :46 and calibrate.test.ts:227 pin macOS 14.7.8 (23H730) and Node v24.12.0; if the Mac was updated since October, three tests are red and tier:pr cannot be timed. Check the version first. I searched the queue, KNOWN-ISSUES, HANDOFF, the remaining-work README, map.json and the notes audit for all three."
+  },
+  {
+   "item": "M0-f-02a",
+   "bar": "the runner's tests over the fixture manifest pass (status derivation, the budget rule, the projection, the fallback switch, the two timing modes); the checker's",
+   "clauses": [
+    {
+     "clause": "the runner's tests over the fixture manifest: status derivation, the budget rule, the projection, the fallback switch, the two timing modes",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-f-02a-s5.md:3 PASS (2026-12-22), :39 bench/test/tiers 76/76 at full strength, :91 related 239/239. Where each stands: status.test.ts:20-161, runner.test.ts:18-108 (budget), :125-150 (projection), :165-250 (fallback), modes.test.ts:31-206. 6f628d35 (2026-12-22) changed only the usage text and its line in exec.test.ts:82; its check PASS (J847 (1))."
+    },
+    {
+     "clause": "the checker's receipt: tier:pr runs end to end over M0's built jobs on this tree",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/checks/M0-f-02a.md:143, :190-192 (2026-10-06): 2:20:59, exit 1, FAIL, the 7 jobs built then, \"not end to end\". plat/docs/build/summaries/M0-f-02b.json tiers.pr: the BUILDER's whole run of 2026-10-28, 9 of 10 jobs built and run, 5 passed, 4 failed, 32 185 827 ms (8.9 h) wall. A checker's whole run never finished: plat/docs/build/checks/M0-f-02b.md:184, :315 (PARTIAL, 2026-11-02). plat/docs/build/checks/M0-f-02a-s5.md:95: not re-run. Since then the job list's digest changed (c1caf951 to 6f375d35) and the deny-list scan became a tenth built job on 2026-12-22 (my reading of status.ts)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "One whole tier:pr on the final tree, run by a checker. Q49 (docs/M0-FIX-QUEUE.md:63) sends the whole receipts to the end-of-phase batch, but map.json names only nightly and milestone, and the README's list of that batch names none of the three tier runs: add them. The timing run on the Mac also runs tier:pr whole. Off the Mac about 12 h at October's speed (plat/docs/build/checks/M0-f-02b-notes.md:24), and its test job stays red by the 13 Mac-only tests and by the declared reds until their rounds land: Q152 (M0-a-09 S23, held), Q202 (M0-c-02 S7), Q210 (M0-e-02 S5). The bar asks for a complete run, not for a green one."
+  },
+  {
+   "item": "M0-f-02b",
+   "bar": "the three manifests complete for M0 with every job's derived status; the pending jobs named with their files; the checker's receipts: tier:nightly and tier:mile",
+   "clauses": [
+    {
+     "clause": "the three manifests complete for M0 with every job's derived status",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-f-02b-s2.md:66-68 (2026-11-12): PR 10 jobs, 63 units (digest 6f375d35); nightly 10 jobs, 170 units (c98da9a6); milestone 10 jobs, 171 units (e121c793). M0-f-02b-s3.md:3 PASS, :47 70/70, :54 the digests unmoved. The table against section 13.8 is bench/test/tier-jobs/lists.test.ts:120-215. The item's files equal the landed record of 2026-11-12."
+    },
+    {
+     "clause": "the pending jobs named with their files",
+     "status": "shown on older code",
+     "evidence": "The naming is tested (same runs). The statuses moved on 2026-12-22, when denylist.json and baselines.json came in (4d924a3b): by reading status.ts the deny-list scan is now built (denylist.json sha256 7b3d7993... equals the `reviewed` entry of plat/docs/build/summaries/M0-k-07.json) and the parity report is \"after-M-1: baselines.json (review pending: M0-b-05a, M0-c-07a)\". `--list` was not run today."
+    },
+    {
+     "clause": "the checker's receipt: tier:nightly runs end to end over M0's built jobs",
+     "status": "shown at less strength than the bar asks",
+     "evidence": "plat/docs/build/summaries/M0-f-02b.json: nightly null. plat/docs/build/checks/M0-f-02b.md:313: one unit of each job under a 2-minute cap, exit 1, PARTIAL (report f3d230b4, 2026-11-02)."
+    },
+    {
+     "clause": "the checker's receipt: tier:milestone runs end to end over M0's built jobs",
+     "status": "shown at less strength than the bar asks",
+     "evidence": "plat/docs/build/summaries/M0-f-02b.json: milestone null. plat/docs/build/checks/M0-f-02b.md:314: the same samples, exit 1, PARTIAL (report c2dbe4fb, 2026-11-02)."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Both whole receipts, by a checker, on the final tree: Q49 (docs/M0-FIX-QUEUE.md:63), carrier the end-of-phase batch by map.json; the README's list of that batch cites Q49 only beside the edge suite's write, so the two runs should be written in. Q49's estimates: B-FUZZ at 10^6 about 7 h, the fusion harness at 1 000 seeds about 50 h, the edge suite about 6 h, all at October's speed. Off the Mac the cross-host and the determinism job end as incomplete (exit 3). Take `--list` of the three tiers again for the statuses. The runner exists; no code is missing."
+  },
+  {
+   "item": "M0-f-03a",
+   "bar": "one row per counter; the law evaluation's unit tests",
+   "clauses": [
+    {
+     "clause": "one row per counter",
+     "status": "shown",
+     "evidence": "Compared today: the 17 counters of M0-work.json and the 17 rows of plat/packages/tables/data/workLimits.json (version 2, sha256 8c5b12b4a9be...): none missing, none extra. Tests: packages/tables/test/workLimits/table.test.ts:53, :63, :83, :94. plat/docs/build/checks/M0-f-03a.md:74."
+    },
+    {
+     "clause": "the law evaluation's unit tests",
+     "status": "shown",
+     "evidence": "packages/tables/test/workLimits/law.test.ts:26-134. plat/docs/build/checks/M0-f-03a-s4.md:30 PASS (2026-10-21) and :60 related run at 1 000 runs, 3 242/3 242. plat/docs/build/checks/whole-suite-flow-7.md:71 the tables project 271 tests, 0 failed (2026-11-10). The item's files equal the landed record of 2026-10-21. Green again in the router round's related run of 2026-12-22 (M0-a-05-s16.md:222, no red here)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-f-03b",
+   "bar": "the coefficient report and the F-WORK hit-rate report written; workLimits.json rewritten with measured coefficients (C-0021)",
+   "clauses": [
+    {
+     "clause": "the coefficient report written",
+     "status": "shown on older code",
+     "evidence": "plat/docs/build/summaries/M0-f-03b.json (date 2026-10-27): 17 counters, 14 measured, skeleton.events floored by its law, warp.halvings fixed, index.rebuilds unmeasured. Two of its four inputs changed since: M0-c-06.json (b2fd94b4 to f3829f10) and M0-e-06.json (2fe14f76 to fe78d514). plat/docs/build/checks/M0-f-03b.md:288 PASS (2026-10-28), M0-f-03b-s1.md:33 PASS (2026-10-30)."
+    },
+    {
+     "clause": "the F-WORK hit-rate report written",
+     "status": "shown on older code",
+     "evidence": "The same file, hitRate: written, and its own verdict is pass false: 43 388 batches, at most 18 hits after the fit, worst 1.000 per 1 000 (target at most 1), 29 of 36 rows without a bound. The newest dry run, plat/docs/build/checks/M0-f-03b-s1.md:114 (2026-10-30): 121 321 batches, worst 1.013 per 1 000, 29 rows without a bound, exit 1."
+    },
+    {
+     "clause": "workLimits.json rewritten with measured coefficients (C-0021)",
+     "status": "not shown",
+     "evidence": "The shipped plat/packages/tables/data/workLimits.json is still version 2 (sha256 8c5b12b4a9be...). Version 3 is only staged as a test fixture (bench/test/worklimits/fixtures/workLimits.v3.json, 1b00cfbdc62d...). Ruling J566 (docs/PROGRESS.md:623; C-0445, C-0446, choices.md:454-455): not applied, because it would refuse lawful input in six other items (fits from 24 and 5 samples); no coefficient may be tightened from fewer than 1 000 samples; the clause reads PENDING-LONG-RUN."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "Work left, all of it carried: M0-f-03b S2 (child EM, bound by J840, running) teaches the reader the per-stage work blocks, which bounds 20 of the 29 rows; M0-c-06's next summary bounds the other nine (end-of-phase batch); M0-f-03b S3 re-fits and rewrites the table (end-of-phase batch, Q118, docs/M0-FIX-QUEUE.md:132) and has no round text yet; the pins it moves in other items must be recorded again there. Order, stated nowhere: S3 before the last whole-suite run and before the Mac's runs, because a changed table moves output."
+  },
+  {
+   "item": "M0-t-00",
+   "bar": "the script's tests pass on fixture bars and a fixture manifest (the token refusal, every timingBars row once, the first act written once, --only, the ± 15 % rul",
+   "clauses": [
+    {
+     "clause": "the script's tests pass on fixture bars and a fixture manifest: the token refusal, every timingBars row once, --only",
+     "status": "shown",
+     "evidence": "plat/docs/build/checks/M0-t-00-s2.md:3 PASS (2026-12-22), :69 bench/test/timing-phase 94/94 at full strength, :70 related 85/85; M0-t-00-s1.md:63-64 the real command without a token exits 3, `--list` gives 13 ids. Tests today: script.test.ts:144, :164, :173 (token), :400, :414 (13 rows, each once), :509, :534, :545 (--only). Two small landings of the same day (3606a8e8, 6f628d35) changed script.test.ts, rules.test.ts, protocol.ts and record.ts; the second was checked PASS (J847 (1)), for the first the ledger names the landing only (J843 (6)); neither has counts under plat/."
+    },
+    {
+     "clause": "the first act written once",
+     "status": "shown",
+     "evidence": "script.test.ts:448, :473, :484, green in the same runs, on a copy of the committed file at null; M0-t-00-s1.md:111 the committed file unchanged by the tests."
+    },
+    {
+     "clause": "the +-15 % rule and the rows of R12-4",
+     "status": "shown",
+     "evidence": "rules.test.ts:45, :66, :73, :83, :121 and :134, :162, :195. 6f628d35 adds the two legs' sample counts to the record (C-0534, choices.md:543), verdict and tolerance unchanged. The landed rules.test.ts joins the lines of both small landings; I found no run of it in that form. Gate G7, running on 6f628d35 (J847 (2)), should be the first."
+    },
+    {
+     "clause": "the PR batched and whole records, the projected tiers' bounded repeat, the detector's samples",
+     "status": "shown",
+     "evidence": "tiers.test.ts:36, :68 (PR), :91 to :170 (at most two runs, throttled when both drift), :177, :191 (30 s samples), green in the same runs."
+    },
+    {
+     "clause": "checked and LANDED before wave T opens (C-0115)",
+     "status": "shown",
+     "evidence": "plat/docs/build/landed/M0-t-00.json, 2026-12-22T21:21:08Z, equal to the tree. docs/lane-events.log holds no opening line of the timing phase (only two landing texts of 2026-10-03 quote the words, lines 3974 and 4347); plat/docs/build/M0-timings.json does not exist."
+    },
+    {
+     "clause": "the same tests once the first act has written the committed score",
+     "status": "not shown",
+     "evidence": "By reading, not run: script.test.ts:448, :473, :484, :534 copy the committed file (fixtures.ts:62 scoreCopy) and tiers.test.ts:177 reads it; all five expect null and turn red after the first act."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "The one gap is row M0-f-01's (1), NOBODY: the first act turns five tests of this item and ten of M0-f-01's red inside the same timing run, and the PR tier then cannot be judged. Cure here: scoreCopy (bench/test/timing-phase/fixtures.ts:62) writes a null score of its own, and tiers.test.ts passes one. It must be landed and checked before the timing run opens, because M0-t-01 may write no code; then one last run of the folder gives counts under plat/."
+  }
+ ],
+ "file": "/home/user/maps-scratch/rehearsal/determinism.json"
+}

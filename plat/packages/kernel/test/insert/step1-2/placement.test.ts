@@ -514,6 +514,48 @@ describe('the rule, test by test', () => {
     }
   });
 
+  it('N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE one — nearer its first end or nearer its second, the fallback is that end of the middle sub-edge, not an end of the sub-edge before it or after it', () => {
+    // The L0 frame [0, 4 000]², an L1 chord y = 2 000 and two L2 Steiner vertices on it, S = (1 500, 2 000) and
+    // T = (2 060, 2 000): the run (0, 2 000)–S–T–(4 000, 2 000). An L2 spoke S–Q, Q = (1 980, 2 008), one degree off the
+    // chord: a point of S–T joined to T would leave Q within 10 cm of the new vertex or of its edge to T, so (iii) refuses
+    // every candidate near either position below, though the ends S and T can clear each other's edges once split.
+    const spec: ArenaSpec = {
+      vertices: [
+        [0, 0, 0], [4000, 0, 0], [4000, 4000, 0], [0, 4000, 0], // 0 – 3
+        [0, 2000, 1], [4000, 2000, 1], // 4, 5: the chord's ends
+        [1500, 2000, 2, VERTEX_STEINER | VERTEX_SPLIT], [2060, 2000, 2, VERTEX_STEINER | VERTEX_SPLIT], // 6: S, 7: T
+        [1980, 2008, 2], // 8: Q
+      ],
+      edges: [
+        [0, 1, 0], [1, 5, 0], [5, 2, 0], [2, 3, 0], [3, 4, 0], [4, 0, 0],
+        [4, 6, 1], [6, 7, 1], [7, 5, 1], [6, 8, 2],
+      ],
+    };
+    const b = indexed(spec);
+    const p = b.plat;
+    expect(problems(p)).toEqual([]);
+    const [S, T] = [b.v[6], b.v[7]];
+    const named = [6, 7, 8].flatMap((e) => [b.he[e], b.he[e] ^ 1]);
+    // S–T is the middle of the run's three sub-edges, whichever half-edge names the run and whichever end its handle is
+    // on: the position's sub-edge has a real neighbour on each side, so no clamp hides a wrong index
+    for (const h of named) {
+      const run = routeRun(p, h).halfEdges;
+      expect(run).toHaveLength(3);
+      expect([p.halfEdges.origin[run[1]], p.halfEdges.origin[run[1] ^ 1]].sort((u, w) => u - w)).toEqual([S, T].sort((u, w) => u - w));
+    }
+    // Two positions, each 100 cm from one end of S–T and 460 cm from the other. Both are needed: near S the neighbour
+    // (0, 2 000)–S answers S as well, so only an answer read off T–(4 000, 2 000) — T — shows; near T the reverse.
+    for (const [x, vertex, at] of [[1600, S, { x: 1500, y: 2000 }], [1960, T, { x: 2060, y: 2000 }]] as const) {
+      for (const h of named) {
+        const r = placePoint(insertTx(p, 2), h, { x, y: 2000 });
+        expect(r.ok && r.value).toMatchObject({ kind: 'endpoint', vertex });
+        expect(r.ok && r.warnings).toEqual([{ code: 'W_PLACED', count: 1, at }]);
+        // the candidates were tried and every one refused: the search's fallback, not the exit for an unsplittable sub-edge
+        expect(r.ok && r.value.tried).toBeGreaterThan(40);
+      }
+    }
+  });
+
   it('charges each candidate; at the work limit E_WORK_LIMIT', () => {
     const b = indexed(lineWith([0, 0], [1000, 0]));
     expect(placePoint(insertTx(b.plat, 2, { workLimit: 2 }), b.he[4], { x: 24.4, y: 0 })).toEqual({ ok: false, code: 'E_WORK_LIMIT', detail: INSERT_PLACEMENT_CANDIDATES });

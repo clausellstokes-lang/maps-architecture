@@ -47,7 +47,7 @@ import {
   type S8Input,
   type StrategyRegistry,
 } from '@plat/layout';
-import { lineageHash, mint, TOWN_ROOT as TOWN_ROOT_KEY, type District, type Id, type LiveEntry, type Seed } from '@plat/model';
+import { generatedLifecycle, lineageHash, mint, TOWN_ROOT as TOWN_ROOT_KEY, type District, type Id, type LiveEntry, type Seed } from '@plat/model';
 import { TOWN_ROOT } from '@plat/site';
 import { bandOf, defaultBandCuts, type BandCuts } from '@plat/tables';
 import { DENSITY } from '../bentcut/district.js';
@@ -266,10 +266,6 @@ export function faceInside(outer: readonly { x: number; y: number }[], ring: rea
 
 // ---- the fusion run's stand-in step and S8 ---------------------------------------------------------------------------------
 
-function generated(): District['lifecycle'] {
-  return { existence: 'generated', flags: { locked: false, pinned: false, edited: false, assigned: false }, since: { epoch: 0, seq: 0 } };
-}
-
 /** A stand-in district's lineage key (§6.3's S6 keying: the town, S6, its canonical ordinal; C-0270 (3)). */
 function standInLineage(index: number): LineageHash {
   return lineageHash({ arena: GROUND, unit: lineageHash(TOWN_ROOT_KEY), stage: STAGES.S6 as StageId, epoch: 0, index, reroll: 0 });
@@ -357,7 +353,7 @@ export function fusionS8Stage(ins: Instruments): PipelineStage<{ state: GrowthSt
       if (!owned.ok) return { ok: false, code: owned.code, detail: `fusion: the stand-in districts' owners: ${owned.detail}` };
       const districts: S8District[] = plan.map((x, i) => {
         const gs = state.stages[x.k - 1];
-        const district: District = { id: x.id, kind: 'craft', quarter: 'quarter:fusion', faces: { owner: x.id, level: 1 }, seams: [], growthStage: x.k, fabric: 'bent-cut', fabricParams: {}, lifecycle: generated() };
+        const district: District = { id: x.id, kind: 'craft', quarter: 'quarter:fusion', faces: { owner: x.id, level: 1 }, seams: [], growthStage: x.k, fabric: 'bent-cut', fabricParams: {}, lifecycle: generatedLifecycle(0) };
         ins.bandOf.set(x.id, x.ramp.band);
         ins.standIns.push({ id: x.id, k: x.k, value: x.ramp.value, band: x.ramp.band, centroid: x.ramp.centroid });
         return { district, lineage: [plan[i].lineage[0], plan[i].lineage[1]] as LineageHash, reroll: ctx.streamOpts(CONCERNS['cut.stop'], TOWN_ROOT).reroll, prosperity: x.ramp.value, density: DENSITY, regime: regimes.row(gs.regime), walled: gs.walled };

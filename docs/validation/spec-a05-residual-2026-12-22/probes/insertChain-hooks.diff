@@ -1,0 +1,108 @@
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index 602fba1d..855575f2 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -1202,6 +1202,32 @@ function retraced(r: KernelResult<null>): boolean {
+   return !r.ok && r.code === 'E_INVARIANT' && r.detail.startsWith(RETRACE_DETAIL);
+ }
+ 
++
++/** PROBE HOOK (spec child's worktree only): with ZZ_CAPTURE set, logs every call per arena and writes the log at a refusal for the bound. */
++const ZZ_LOGS = new WeakMap<Plat, unknown[]>();
++function zzCapture(tx: InsertTx, points: readonly { readonly x: number; readonly y: number }[], roles: readonly RoleRow[], cls: ChainClass, opts: InsertChainOpts, result: KernelResult<ChainInsert>): void {
++  const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
++  const file = env.ZZ_CAPTURE ?? '';
++  if (file === '') return;
++  let log = ZZ_LOGS.get(tx.plat);
++  if (log === undefined) ZZ_LOGS.set(tx.plat, (log = []));
++  log.push({ level: tx.level, cls, closed: opts.closed === true, points: points.map((q) => [q.x, q.y]), role: roles[0]?.role ?? '', entity: roles[0]?.entity ?? '', ok: result.ok, code: result.ok ? 'ok' : result.code });
++  if (result.ok || !boundRefusal(result)) return;
++  const match = env.ZZ_CAPTURE_MATCH ?? '';
++  if (match !== '' && !result.detail.includes(match)) return;
++  // eslint-disable-next-line @typescript-eslint/no-require-imports
++  const fs = (globalThis as { __zzFs?: { appendFileSync: (f: string, s: string) => void } }).__zzFs ?? (globalThis as unknown as { process: { getBuiltinModule: (m: string) => { appendFileSync: (f: string, s: string) => void } } }).process.getBuiltinModule('node:fs');
++  if (fs !== undefined) fs.appendFileSync(file, `${JSON.stringify({ detail: `${result.code} ${result.detail}`, frame: [tx.plat.frame.widthCm, tx.plat.frame.heightCm], log })}\n`);
++}
++
++/** PROBE HOOK (spec child's worktree only, never in the tree): logs a segment's final refusal for the bound. */
++function zzRefusal(ctx: ChainCtx, a: VertexId, b: VertexId, pa: LatticePoint, pb: LatticePoint, code: string): void {
++  const sink = (globalThis as { __zzRef?: unknown[] }).__zzRef;
++  if (sink === undefined) return;
++  const X = ctx.p.vertices.x;
++  const Y = ctx.p.vertices.y;
++  sink.push({ pa: [pa.x, pa.y], pb: [pb.x, pb.y], a: [X[a], Y[a]], b: [X[b], Y[b]], code, fifth: ctx.fifth != null, strip: ctx.strip?.variant ?? null, ext: ctx.extended === true, cp: ctx.chainPath ?? null });
++}
+ /** `routeOne`'s readings in order (see there). */
+ function readings(ctx: ChainCtx, log: IndexLog, a: VertexId, b: VertexId, pa: LatticePoint, pb: LatticePoint): KernelResult<null> {
+   const m = markOf(ctx, log);
+@@ -1317,8 +1343,10 @@ function readings(ctx: ChainCtx, log: IndexLog, a: VertexId, b: VertexId, pa: La
+     // An optional chain's route beyond the bound is a precision refusal, as a wedge route beyond attractCm (§3.6
+     // *Chain classes*, C-0221); a mandatory chain's is E_INVARIANT, counted (C-0215). Both detail texts are pinned.
+     const o = classOutcome(ctx.cls, 'wedgeBeyondAttract');
++    if ('refuse' in o) zzRefusal(ctx, a, b, pa, pb, 'E_BELOW_MIN_EDGE');
+     if ('refuse' in o) return err('E_BELOW_MIN_EDGE', `every route from (${X[a]}, ${Y[a]}) to (${X[b]}, ${Y[b]}) keeping clearance ${BOUND_DETAIL}; ${cause}`);
+   }
++  zzRefusal(ctx, a, b, pa, pb, 'E_INVARIANT');
+   return err('E_INVARIANT', `insert: no route from (${X[a]}, ${Y[a]}) to (${X[b]}, ${Y[b]}) keeps clearance (§3.10) within the fidelity bound (N-43); ${cause}`);
+ }
+ 
+@@ -1541,6 +1569,20 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+         if (x !== pp && d <= FIDELITY_SQ) found.push({ x, d });
+       }
+       found.sort((u, w) => u.d - w.d || Y[u.x] - Y[w.x] || X[u.x] - X[w.x]);
++      { // PROBE HOOK (worktree only): the cut back's corner and how near the path's vertices stand to it
++        const sink = (globalThis as { __zzCut?: unknown[] }).__zzCut;
++        if (sink !== undefined) {
++          let best = Infinity;
++          let n = 0;
++          for (const x of priorPath(ctx, prev, -1)) {
++            if (x === pp) continue;
++            n += 1;
++            const d = (X[x] - at.x) * (X[x] - at.x) + (Y[x] - at.y) * (Y[x] - at.y);
++            if (d < best) best = d;
++          }
++          sink.push({ at: [at.x, at.y], prev: [X[prev], Y[prev]], pp: [X[pp], Y[pp]], ppDist: Math.sqrt((X[pp] - at.x) * (X[pp] - at.x) + (Y[pp] - at.y) * (Y[pp] - at.y)), within: found.length, path: n, nearest: Math.sqrt(best), fifth: ctx.fifth != null });
++        }
++      }
+       // Each candidate's position, read before the undo: a vertex the chain's own earlier segment placed there (a crossing
+       // or wedge vertex) is removed by it, and is landed again at that position (form (5) of notBuilt #3, round S12).
+       // The candidates within √2 · attractCm first; then those within the corner bound 2 · √2 · attractCm (§3.6
+@@ -1753,7 +1795,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+             // Item 130 (d) on the chain's path: the segment's route retraced an edge of the run's path before it. The path
+             // is cut back to a vertex of it near prev's input point and routed on from there (`cutBack`); where none
+             // routes, the pass refuses and insertChain routes the chain as before (notBuilt #3).
+-            if (!landedNow || prevLand === null || pprev < 0) return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL });
++            if (!landedNow || prevLand === null || pprev < 0) { (globalThis as { __zzCut?: unknown[] }).__zzCut?.push({ early: true, landedNow, noPrevLand: prevLand === null, first: pprev < 0, fifth: ctx.fifth != null }); return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL }); }
+             // The run's points that became prev (prev's own and those merged into it) follow it onto x.
+             const onPrev = vs.slice(vs.indexOf(prevIdx), j).filter((i) => landed[i] === prev);
+             const cb = cutBack(prev, pprev, pprevIdx, prevIdx, prevLand, idx, nextPt, { code: 'E_INVARIANT', detail: REENTRY_DETAIL });
+@@ -1810,7 +1852,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+         });
+         w = walk([...vs.slice(n0 - turn), ...vs.slice(0, n0 - turn)], true);
+       }
+-      if (w === SEAM) return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL });
++      if (w === SEAM) { (globalThis as { __zzCut?: unknown[] }).__zzCut?.push({ seam: true, fifth: ctx.fifth != null }); return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL }); }
+       if (w !== null) return w;
+     }
+     ctx.runStart = null;
+@@ -1830,7 +1872,7 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     if (!rw.ok) return refuse(rw);
+     // A chain whose route retraced its own path (item 130 (d) on the chain's path) and was not cut back is not committed
+     // by a watching pass: insertChain reads the refusal and routes it again with the cut back, or as before (`passes`).
+-    if (ctx.chainPath != null && ctx.reentry === true) return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL });
++    if (ctx.chainPath != null && ctx.reentry === true) { (globalThis as { __zzCut?: unknown[] }).__zzCut?.push({ atEnd: true, fifth: ctx.fifth != null }); return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL }); }
+     if (ctx.maxPass > 3) warn(tx, ctx.warnings, 'W_SNAP_PASSES', pointOf(p, placed[0]));
+     // The knot rows onto the vertices their points became (carried by attraction, §3.4).
+     const own = roles.length > 0 ? roles[0].entity : '';
+@@ -1950,9 +1992,11 @@ export function insertChain(tx: InsertTx, points: readonly { readonly x: number;
+     const fifth = attempt(true, null, true);
+     ctx.fifth = null;
+     ctx.chainPath = null;
++    { const g = globalThis as { __zzP5?: unknown }; g.__zzP5 = fifth.ok ? 'commit' : `${fifth.code} ${fifth.detail}`; }
+     if (fifth.ok) result = fifth;
+   }
+   ctx.chainPath = null;
+   if (openedLog) endIndexBatch(p);
++  zzCapture(tx, points, roles, cls, opts, result);
+   return result;
+ }

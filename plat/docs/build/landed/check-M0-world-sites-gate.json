@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "check-M0-world-sites-gate",
-  "lane": "check/M0-world-sites-gate",
-  "lanes": ["check/M0-world-sites-gate"],
+  "lane": "session/a06s10-seams-1",
+  "lanes": ["check/M0-world-sites-gate", "session/a06s10-seams-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-10-18T20:50:47.997Z",
+  "date": "2026-12-22T21:43:13.706Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-world-sites-gate.md", "plat/packages/kernel/test/gate/layers.test.ts", "plat/packages/kernel/test/gate/no-elevation.test.ts", "plat/packages/kernel/test/gate/parts.test.ts", "plat/packages/kernel/test/gate/registries.test.ts", "plat/packages/kernel/test/gate/roles.test.ts", "plat/packages/kernel/test/gate/support.ts"],
   "counts": { "created": 7, "changed": 0, "unchanged": 0, "deleted": 0 },
@@ -15,15 +15,15 @@
     { "path": "plat/packages/kernel/test/gate/no-elevation.test.ts", "status": "created", "sha256": "96be830134b0e2c1367ab33a59cd355e0e95769d25776d1c651a985fde9a02ea", "size": 5212 },
     { "path": "plat/packages/kernel/test/gate/parts.test.ts", "status": "created", "sha256": "b84742ed8bc82cca5b9a4cd9d3ab39aac2ef5c5976f30cc1e9b556ee0d66f0fb", "size": 8691 },
     { "path": "plat/packages/kernel/test/gate/registries.test.ts", "status": "created", "sha256": "14fe2a65d4e8545b908178e3af140afbde3581da5d23471060b7fca5c68e2af0", "size": 5962 },
-    { "path": "plat/packages/kernel/test/gate/roles.test.ts", "status": "created", "sha256": "1deea173b6792827bb4c1480bda1b261835ac4b14e777298f2d2f3014d96a886", "size": 6089 },
+    { "path": "plat/packages/kernel/test/gate/roles.test.ts", "status": "created", "sha256": "f96323fbaf74ab8525ff3abe0ddfa02c014a274de5ea051910c4677079aded97", "size": 6266 },
     { "path": "plat/packages/kernel/test/gate/support.ts", "status": "created", "sha256": "b9cd95d9485fb73cfdbb7092d2e7abc4a857f1ad4e2d0e8098e376f4504fabe0", "size": 3655 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0558"],
-      "lines": ["ab19d11e5cf2c9ec"],
-      "removed": []
+      "ids": ["L-0558", "L-0915"],
+      "lines": ["ab19d11e5cf2c9ec", "d3c3a20c6d2ab3ed"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     }
   ]
 }

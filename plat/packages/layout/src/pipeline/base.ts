@@ -107,7 +107,10 @@ export function baseTable(): readonly BaseRow[] {
   ] as BaseRow[]);
 }
 
-/** One batch a base stage sent through the façade, as observed: its sub-stage, op form, level and `KernelTx.stage`. */
+/**
+ * One batch a base stage sent, as observed — through the façade's `tx` or through the runner's batch door
+ * (`PipelineContext.batch`), two ways to one kernel: its sub-stage, op form, level and `KernelTx.stage`.
+ */
 export interface BaseBatch {
   /** The registered stage that was running. */
   readonly stage: string;
@@ -232,9 +235,9 @@ function registerStrategies(registry: StrategyRegistry, opts: BaseOptions, river
   registry.fabric.set(BENT_CUT, BentCutFabric);
 }
 
-// ---- the façade watch -----------------------------------------------------------------------------------------------------
+// ---- the batch watch -----------------------------------------------------------------------------------------------------
 
-/** The sub-stage a stage is in, read by the façade watch at each batch. */
+/** The sub-stage a stage is in, read by the batch watch at each batch. */
 interface Cursor {
   stage: string;
   sub: BaseSubStage;
@@ -242,20 +245,41 @@ interface Cursor {
 }
 
 /**
- * The runner's façade with its `tx` observed: each batch's op form (callback when a function is passed, else declared),
- * its level, its `KernelTx.stage` and its outcome, attributed to the cursor's sub-stage — a batch at S5's id inside S3 is
- * S5a's at k = 1 (§4.1's S5 row). Every other member is the façade's own.
+ * The record of one batch a stage sent, the same for both ways to the kernel: its op form (callback when a function is
+ * passed, else declared), its level, its `KernelTx.stage` and its outcome (committed: ok with a record), attributed to
+ * the cursor's sub-stage — a batch at S5's id inside S3 is S5a's at k = 1 (§4.1's S5 row).
  */
+function batchOf(cursor: Cursor, txStage: string, level: number, fn: unknown, r: KernelResult<Committed<unknown>>): BaseBatch {
+  const traced = cursor.stage === 'S3' && txStage === 'S5';
+  return { stage: cursor.stage, sub: traced ? 'S5a' : cursor.sub, k: traced ? 1 : cursor.k, form: fn === undefined ? 'declared' : 'callback', level, txStage, committed: r.ok && r.value.record !== null };
+}
+
+/** The runner's façade with its `tx` observed (`batchOf`). Every other member is the façade's own. */
 function watched(kernel: Kernel, cursor: Cursor, onBatch: ((b: BaseBatch) => void) | undefined): Kernel {
   if (onBatch === undefined) return kernel;
   const tx = <T>(spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<Committed<T | KernelResult<unknown>[]>> => {
     const r = kernel.tx(spec, fn);
-    const txStage = stageText(spec.stage);
-    const sub: BaseSubStage = cursor.stage === 'S3' && txStage === 'S5' ? 'S5a' : cursor.sub;
-    onBatch({ stage: cursor.stage, sub, k: cursor.stage === 'S3' && txStage === 'S5' ? 1 : cursor.k, form: fn === undefined ? 'declared' : 'callback', level: spec.level, txStage, committed: r.ok && r.value.record !== null });
+    onBatch(batchOf(cursor, stageText(spec.stage), spec.level, fn, r));
     return r;
   };
   return Object.freeze({ ...kernel, tx }) as Kernel;
+}
+
+/**
+ * The runner's context with its batch door observed (queue row Q39; x-04 S4), for an item that may send its batches
+ * through `ctx.batch` (S8's district batches): the runner's door called unchanged — its row verdicts, ranks, work and
+ * hits stay the runner's — and then the batch reported as `watched` reports the façade's (`batchOf`; the door's
+ * `KernelTx.stage` is the running stage's own id). The door goes to the runner's own kernel, never to the watched façade,
+ * so a batch is reported once. Every other member is the context's own; with no watcher the context is handed on as it is.
+ */
+function watchedDoor(ctx: PipelineContext, cursor: Cursor, onBatch: ((b: BaseBatch) => void) | undefined): PipelineContext {
+  if (onBatch === undefined) return ctx;
+  const batch: PipelineContext['batch'] = (spec, fn) => {
+    const r = ctx.batch(spec, fn);
+    onBatch(batchOf(cursor, cursor.stage, spec.level, fn, r));
+    return r;
+  };
+  return { ...ctx, batch };
 }
 
 // ---- the stages' records --------------------------------------------------------------------------------------------------
@@ -904,8 +928,9 @@ function stageS8(opts: BaseOptions): PipelineStage<S8In | null, Record<string, u
       // Detect and refuse (x-04 note 6; C-0443 (3)): a district with no face of a field has no pass-1 value to cut by.
       const bare = districtWithoutValue(input.s6.districts, input.fields);
       if (bare !== null) return err('E_INVARIANT', `S8: the district ${bare.district} owns no face of pass 1's ${bare.field} field — no value to cut it by (C-0264 (6), C-0443 (3))`);
-      const k = watched(ctx.kernel, { stage: 'S8', sub: 'S8', k: 0 }, opts.onBatch);
-      const r = item.run(item.inputsOf(baseS8Input(input, k, ctx), { kind: 'all' }), ctx as never);
+      const cursor: Cursor = { stage: 'S8', sub: 'S8', k: 0 };
+      const k = watched(ctx.kernel, cursor, opts.onBatch);
+      const r = item.run(item.inputsOf(baseS8Input(input, k, ctx), { kind: 'all' }), watchedDoor(ctx, cursor, opts.onBatch) as never);
       if (!r.ok) return refused(r);
       return ok(r.value as Record<string, unknown>, r.warnings);
     },

@@ -1,0 +1,247 @@
+{
+ "findings": [
+  {
+   "id": "cleanroom-01",
+   "severity": "blocker",
+   "where": "work/plots.json M1-plot-06 (with M1-plot-02, M1-plot-05); work/layout.json M1-dist-03, M1-dist-04; choices-M1.md M1-C-0014",
+   "problem": "The flat field gives every plot one band (comfortable), but the roster's households keep six bands, and allocation and placement match household band to plot band. An offer counts capacity per band, so every band but one has capacity 0; the solver gives a housing row a plot of its own band 'then of the next band down'. Squalid, poor and modest households (0.011 + 0.011 + 0.217 = 24 % by the default shares) can only go down, where there is no plot; rich ones find none until demoted. Read as written, about a quarter of the houses are unplaced, their plots are typed vacant, and the population bar (within 5 % on 95 % of seeds) fails. No item and no row says how bands meet a flat field.",
+   "evidence": "M1-plot-02 builds: 'With the flat field every plot reads the same value'; M1-plot-06 builds: 'Housing rows take plots of their band, then of the next band down'; M1-dist-04 builds: 'built land per band over the band's plot area'; plat/packages/tables/data/bands.json rows squalid to rich, cells share; EX-03 in M1-city-02",
+   "required": "One decision in M1-C-0014 and in M1-dist-03, M1-dist-04, M1-plot-05 and M1-plot-06: while fields.flat is true, capacity is counted in plots of the one band and a housing row of any band may take any plot (the household keeps its own band); the band match is switched on with the drivers at M2b. Add a test: flat field, default shares, 0 housing rows unplaced while plots are free.",
+   "status": "PLAUSIBLE"
+  },
+  {
+   "id": "cleanroom-02",
+   "severity": "fix",
+   "where": "work/content.json M1-blu-01; choices-M1.md; M1.md section 10",
+   "problem": "The chances that decide what a one-click town IS are this plan's own numbers and have no choices row: coast 0.25/0.30/0.35, river 0.60/0.70/0.80, lake 0.08, castle 0.40/0.60/0.80, castle on the wall 0.50, temple 0.60/0.90/1, harbour 0.70/0.85/0.95, shanty 0.10, greens 0.50, moat 0.20/0.35/0.50. The design names the table and gives none of these values. They are the most visible picks of M1 (four towns in ten at CITY have no castle). The item's choices are only M1-C-0011 and M1-C-0002, and M1.md never shows the numbers to the owner.",
+   "evidence": "docs/ARCHITECTURE.md:5893-5896 (P(coast), P(river), P(castle) ... named, no value); M1-blu-01 interfaces, data/ladder.json features.*",
+   "required": "Add a choices row marked OWNER (visible) with the full table per rung, a recommendation and the test that reads it; list it in M1.md section 10; name it in M1-blu-01's choices.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-03",
+   "severity": "fix",
+   "where": "M1.md section 12 (the estimate) and section 5 (rounds)",
+   "problem": "The estimate prices one closing check at a quarter of a sitting and all fix and hardening rounds at 'a further fifth', and says M0's record 'should replace them'. That record is in the tree today and contradicts the figure: 63 M0 items have 305 check files, median 4 an item, 51 of 63 with three or more, one with 21. M1 also asks 79 items for hardening rounds 'until one finds nothing'. The 19 rounds of the calendar count one sitting, one check and one landing per item and no fix round. The totals 55.8 and 59.6 person-weeks and the 19 rounds are therefore stated firmer, and lower, than the evidence allows.",
+   "evidence": "plat/docs/build/checks/ (names M0-<item>.md, -s<n>.md, -c<n>.md counted); M1.md section 12 table and 'Calendar'; M1.md section 7 rule 2",
+   "required": "Re-price the check and round lines from the M0 count (state the count), give a range, and say in section 5 that 19 is the floor with no fix round; move the four totals under PLAUSIBLE in section 13 by name.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-04",
+   "severity": "fix",
+   "where": "M1.md section 12, first paragraph after the table",
+   "problem": "'M0 ran 72 items against 9 to 12 person-weeks, about the same ratio of items to weeks as here' is not true: M0 is 6 to 8 items a week, this plan 4.5 to 5.8 against section 16's range and 3.9 against its own 59.6 weeks. The 9 to 12 weeks are M0's estimate, not what M0 took, so 'ran against' reads as a measurement.",
+   "evidence": "docs/ARCHITECTURE.md M0 row of section 16 (9-12 pw); plat/docs/build/M0-work.json (72 items); M1.md section 12 (234 items)",
+   "required": "Strike the comparison, or give both ratios and say that M0's weeks are the design's estimate and M0's real time is not recorded here.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-05",
+   "severity": "fix",
+   "where": "M1.md section 6, table of visible items; M1-index.json M1-site-04 field visible",
+   "problem": "The owner is told he will see 'relief classes: spurs, ravines and hollows' when M1-site-04 lands. He will not: relief drawing, contours, hachures and hillshade are M2b in every item that could draw them, and the district band lists rasters and contours as unpainted. A hilly or mountainous M1 town looks flat on the picture; only streets, water and the castle's place react to the ground.",
+   "evidence": "M1-index.json M1-site-04 'visible'; M1-site-04 defers 'relief drawing -> M2b'; M1-site-05 defers 'contour, hachure and grass marks are drawn -> M2b'; M1-ren-06 defers 'foam, water ramps and hillshade'; M1-ren-10 UNPAINTED_AT_M1",
+   "required": "Set visible to empty for M1-site-04 (or 'nothing drawn: relief bends streets and water, its picture is M2b'), correct the table and the count of 34 visible items, and add relief to the list of what the picture never shows.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-06",
+   "severity": "fix",
+   "where": "M1.md section 6 'What M1's picture never shows', section 9 M2b row, section 10",
+   "problem": "The list of what the owner will not see is short of what the items themselves put off: relief and contours; every tree and planted green inside the walls (C-0002 speaks only of the ground outside the built edge); farms, mills, quarries and the other outside classes, which are counted and never sited; a second market; moats round later walls; canals; doors and entrance ticks; and trades placed by capacity only, so a tannery may stand beside the main plaza. Two of the twelve basic controls (wealth and greenery) are drawn disabled. Section 9's M2b row also omits relief drawing, the siting of outside classes, the water pull and wells, entrances and basements.",
+   "evidence": "M1-plot-10 defers greenery (S12b) -> M2b; M1-ros-02 'No M1 stage sites them; the report says how many stand unsited'; M1-plot-06 'No relation, supply, coverage or field term is scored'; M1-ctl-01 'wealth and greenery are disabled'; M1.md line of section 6 'What M1's picture never shows'",
+   "required": "Complete the list in section 6 and the M2b row in section 9 with these entries, and widen M1-C-0002 (OWNER) to 'no trees or planting anywhere, and no farms or mills outside'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-07",
+   "severity": "fix",
+   "where": "work/layout.json M1-net-05; work/content.json M1-site-04, M1-cnt-10",
+   "problem": "M1-net-05 lets the extra-bridge rung search 'inside the search band (300 m)'. The band is the cell crossing.searchBandM, which M1-site-04 lowers from 300 to 120 and M1-cnt-10 states at 120 with a checker line that the M0 value 300 is gone. A seat building S4's rung from its item writes the old number, and the rung then places decks where S1 and the design would not.",
+   "evidence": "M1-net-05 builds (1); M1-site-04 builds (last lines) and checker; docs/volumes/V11-content.md:1018 (crossing.searchBandM 120)",
+   "required": "In M1-net-05 replace '(300 m)' by 'the base settings cell crossing.searchBandM, 120 m', and add a test that changes the cell and sees the candidates follow.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-08",
+   "severity": "fix",
+   "where": "work/exit.json M1-exit-01",
+   "problem": "The exit can close green with a missed bar. The item fails the exit on an undeclared shift, a red register, a bugs entry, an open throw or a criterion without evidence, but not on a criterion whose result is 'fail'. The waiting rows and the low-end clause are to carry 'their own word' or 'not run: no device', and the record type admits seven words, none of which means waiting or not run, so the item's own check (milestoneProblems) would refuse them or the seat would pick a nearer-sounding word.",
+   "evidence": "M1-exit-01 builds ('The exit fails on ...', 'that row carries its own word', 'not run: no device'); docs/ARCHITECTURE.md:20592 (the seven result values)",
+   "required": "State that a row with result fail stops the exit until it is fixed or its prepared fallback is applied; name the one lawful word for a waiting row and for the low-end clause (provisional-not-rated with the missing thing in evidence, or a contract round on M1-con-12 with a choices row), and use the same word in M1-C-0005.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-09",
+   "severity": "fix",
+   "where": "work/exit.json M1-city-02",
+   "problem": "The item contradicts its own bar and the milestone's exit. Its bar reads 'population within 5 % on at least 95 % of seeds, per rung' and requested features 'over 2 400 towns'; its text says METROPOLIS only gates plot access and hard rows and is 'reported' for population and requested features. Section 16 puts both bars on B-CITY-lite, which holds all three rungs. Easing a bar for one rung has no choices row and M1.md does not say it.",
+   "evidence": "M1-city-02 builds, last lines, against its exitBars requested-features and EX-03; docs/ARCHITECTURE.md:22064 (exit column); docs/ARCHITECTURE.md:20808",
+   "required": "Either gate METROPOLIS like the other rungs, or write a choices row (OWNER) that METROPOLIS is reported until M2b tunes it, put the exception into both bar texts, and say it in M1.md section 9.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-10",
+   "severity": "fix",
+   "where": "work/layout.json M1-wall-01, M1-wall-02, M1-sit-05, M1-wall-03; work/content.json M1-cnt-05",
+   "problem": "The look of the walls is picked twice and the pick is not recorded. M1-cnt-05 writes the era table whole (default era: towers 0.6 round, 0.3 square, 0.1 octagonal; spacing 35-50 m; moat 8-16 m; intervallum as a chance of 0.5), and no M1 item reads those columns. The wall items write their own cells instead: only round towers, spacing fixed at 35 m, a lane behind every CITY and METROPOLIS wall, a 12 m moat. The keep is square at TOWN, a rectangle at CITY and an octagon at METROPOLIS, where the design keys it by era and rank. The first golden freezes all of it, and there is no choices row.",
+   "evidence": "docs/volumes/V11-content.md:3486-3492; docs/ARCHITECTURE.md:8443-8445, 8490-8492, 8505-8508; M1-wall-02 builds; M1-wall-03 builds (3)",
+   "required": "One choices row (OWNER, visible): which table governs at M1, that the era's shares and chances are not drawn, and the keep's shape by rung; name the era columns that stay unread and the milestone that reads them; cite the row in the four items.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-11",
+   "severity": "fix",
+   "where": "work/layout.json M1-sit-01, M1-sit-02, M1-sit-04, M1-sit-05, M1-sit-06, M1-dist-03",
+   "problem": "Six items create new tables whose numbers they do not state: the weights of the town centre (centre.json weights.*, slopeMax, riverCoreM), the precinct's area bands, the weights of the castle site (castle.json score.*), the moat width at TOWN and METROPOLIS, the harbour basin's area per rung, and the allocation's large size, random share, load weight and cluster threshold. The design names these and gives no value. A seat will pick them unseen, they decide where the plaza, castle and trades stand, and the first golden freezes them; the items' choices lists are empty or about other things.",
+   "evidence": "the interfaces lines 'tables/data/...' of the six items; docs/ARCHITECTURE.md:6181-6185 (scored by a rule table, no weights)",
+   "required": "Give each cell its starting value in the item with 'our own pick', or require in the item that the seat lands a choices row listing cell, value and reason; M1-gold-03 must check that every own-pick cell of a new table has its row before the act.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-12",
+   "severity": "fix",
+   "where": "M1.md section 7 (the nine rules); work/exit.json M1-gold-03",
+   "problem": "No rule of M1 says that a picked number needs a choices row. The register entry is required, the row is not, and M1-gold-03's gate list does not ask for it. So the picks above can be frozen with nothing but a note in a table cell, which the owner never reads.",
+   "evidence": "M1.md section 7 rules 1 to 9; M1-gold-03 builds ('Before the act the seat checks the gate: ...'); M1-cnt-04 checker is the only item that asks ('Confirm that every number of our own has its choices row')",
+   "required": "Add rule 10: a number or rule the design does not give is one choices row (grouped by table), marked OWNER when it changes the picture; the checker lists the own cells and their rows; add 'every own-pick cell that moves output has a row' to M1-gold-03's gate.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-13",
+   "severity": "fix",
+   "where": "work/content.json M1-site-01, M1-site-02, M1-site-03, M1-site-04",
+   "problem": "The shapes of coast, islands, lakes, deltas, shores and hills are our own numbers with no choices row: coast amplitudes 60/140/300 m and the detail rows, the coast at 0.12-0.28 of the frame from the centre, 1 to 3 islands of 0.5-4 ha, lakes from 4 000 m2, islet chance 0.15, the bank-kind weights, the bay and headland radius of 400 m, and the spur, ravine and hollow sizes. The design says 'our own values, calibratable' and leaves them open. Three of the four items have no row about them (M1-site-01 has no choices at all).",
+   "evidence": "M1-site-01 and M1-site-04 interfaces ('our own picks, calibratable, metres'); docs/ARCHITECTURE.md:5931-5935 (shape and detail rows, no figures); docs/ARCHITECTURE.md:6042 (weights: our own)",
+   "required": "One choices row for S1's site shapes naming the table rows and the pictures the owner judges them by; cite it in the four items.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-14",
+   "severity": "fix",
+   "where": "work/content.json M1-cnt-04, M1-cnt-12",
+   "problem": "Four picks of the programme are announced as choices and have no row: workforceShare 0.45, the roster's coverage weight 0 where volume 11 gives 0.5, one house class per wealth band, and one farmstead per 60 people. The checker of M1-cnt-04 asks for the rows; choices-M1.md holds none and the item's choices list does not name one.",
+   "evidence": "M1-cnt-04 builds ('Choices the seat records: ...') and checker; docs/volumes/V11-content.md:1454 (coverage.rosterWeight 0.5); choices-M1.md rows M1-C-0001 to M1-C-0063",
+   "required": "Add the rows now (one for M1-cnt-04, one for the farmstead) or state in both items that landing without them fails the check.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-15",
+   "severity": "fix",
+   "where": "M1.md section 11; M1-index.json M1-net-04, M1-net-05 (waitsFor)",
+   "problem": "What these two items wait for is named by M0 items that already have a landed record: M0-c-04 and M0-c-05 for S5, M0-c-03 for S4. The thing awaited is the rebuild of S5 and S4, not those landings. A managing seat that tests waitsFor against the landed folder starts them on the code that is about to be replaced. Section 11 also calls S5 and S4 'on trial' for a rebuild, while the plan's standing instruction is that S4, S5 and S8 are being rebuilt.",
+   "evidence": "plat/docs/build/landed/M0-c-03.json, M0-c-04.json, M0-c-05.json exist; M1.md section 11, first paragraph and rows M1-net-04, M1-net-05",
+   "required": "Name the rebuild rounds themselves in waitsFor (or a note 'the landed record of the S5 rebuild round, dated after 2026-12-22'), and correct the sentence to 'S4, S5 and S8 are being rebuilt inside'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-16",
+   "severity": "fix",
+   "where": "work/content.json M1-tab-03, M1-cnt-10",
+   "problem": "M1-tab-03 refuses every table note that names a build lane, a seat or an item id. M1-cnt-10 ships the note 'fixed until measured: M1-host-07 writes the first measured value'. The base settings row is therefore refused by the check that landed one wave earlier.",
+   "evidence": "M1-tab-03 builds (3) and test lane-note; M1-cnt-10 builds (lastResort.budgetPer10k)",
+   "required": "Change the note to 'fixed until measured: the last-resort budget run writes the first measured value'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-17",
+   "severity": "fix",
+   "where": "tools/snapshot.sh:12",
+   "problem": "The commit line in this file names an AI model and carries a session address. It is the only place in the folder that does, but the folder is meant to move into plat/docs/build.",
+   "evidence": "docs/build-prep/M1/tools/snapshot.sh line 12",
+   "required": "Read the trailer from an environment variable, or leave the file out of the folder that is handed on.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-18",
+   "severity": "fix",
+   "where": "M1.md section 5 (longest chain; order in wave 4) and section 6 (second table)",
+   "problem": "The prose about the critical path is out of date. The longest chain is described as ground records, layout slots, S3 and its join; the validator's chain runs through the built records, the content contract, the roster, need propagation, the plots stage, assembly B and the work limits. Section 6's table still places M1-plot-10 in wave 4, M1-town-02 and M1-town-03 in wave 5 and M1-town-04 in wave 6; the index has 5, 6, 6 and 7, as the table right below it says. Section 5 tells the managing seat to land M1-plot-10 first within wave 4.",
+   "evidence": "tools/validate.py --full, line 'longest chain'; M1.md section 5 last paragraphs; M1.md section 6 'what appears' table against M1-index.json waves",
+   "required": "Print the chain sentence and the wave column from the index like the other tables, and move M1-plot-10 to the wave 5 order.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-19",
+   "severity": "fix",
+   "where": "M1-index.json M1-net-09, M1-net-04, M1-tab-04; choices-M1.md",
+   "problem": "The ringed and american street presets are built at M1 (M1-net-09 five hours, parts of M1-tab-04 and M1-net-04, bars on 50 seeds each). The scope file itself says section 16 names them neither for M1 nor elsewhere in the row, and rests on M0.md section 4b. The same M0.md section is overruled for S12, roofs and New random by M1-C-0048, so it is followed here and set aside there with no row that says why. M1.md's scope section does not mention the presets.",
+   "evidence": "scope-2026-12-22.json clause 115, field why; docs/ARCHITECTURE.md:22064; choices row M1-C-0048",
+   "required": "Write a choices row: keep both presets at M1 because they touch the S5 seam before the golden, or move them to M2b; if kept, name them in M1.md section 1 and say whether a user can ask for them.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-20",
+   "severity": "fix",
+   "where": "work/rig.json M1-zoom-01; work/render.json M1-ren-13",
+   "problem": "Two constants the texts themselves call ours have no choices row and one of them gates: the picture comparison passes at SSIM 0.995 and 0.1 % differing pixels ('the numbers are ours, the design gives none'), a nightly bar over every golden picture; and the device tier is decided at 40 and 80 ms ('two times are ours'), which sets the sharpness the owner sees on his screen.",
+   "evidence": "M1-zoom-01 builds, THRESHOLDS, and its third exit bar; M1-ren-13 builds, TIER_ROWS; docs/ARCHITECTURE.md:20656 (no threshold)",
+   "required": "One choices row for each, cited by the item; keep the two tier times in a table cell with a register entry, not in a frozen code table.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-21",
+   "severity": "fix",
+   "where": "scope.md, scope.json",
+   "problem": "The superseded inventory of 2026-10-05 still lies beside the current one and points thirteen clauses at a document a build seat may not open, as the source of the milestone's gate list. A seat told to read the M1 folder meets the pointer.",
+   "evidence": "scope.md lines 9, 29 and 77-88; scope.json lines 26 to 676 (field sources)",
+   "required": "Delete both files, or head them 'superseded by scope-2026-12-22, do not use' and replace the pointers by the M1 row of section 16 and section 15.2.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-22",
+   "severity": "note",
+   "where": "M1.md section 7; choices-M1.md M1-C-0060, M1-C-0063; work/exit.json M1-hard-04",
+   "problem": "Two choices rows and one checker cite papers that are not in a build seat's reading list: the compounding map and the owner's backlog. The checker of M1-hard-04 is told to 'check the gap list against the compounding file'.",
+   "evidence": "choices-M1.md rows M1-C-0060 and M1-C-0063 (column design section); M1-hard-04 checker",
+   "required": "Point to handdowns-2026-12-22.json (lists compounding, gaps, H-073) instead.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-23",
+   "severity": "note",
+   "where": "choices-M1.md M1-C-0014 (OWNER)",
+   "problem": "The row tells the owner that towns are 'more uniform than M0 pictures'. It does not say how: one plot width and depth band, one house size class by value, and so no rich and no poor quarter anywhere until M2b.",
+   "evidence": "M1-plot-02 test law-flat ('one identical band pair'); M1-plot-07 (template columns interpolated along the plot's value)",
+   "required": "Say it in those words in the row and in M1.md section 6.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-24",
+   "severity": "note",
+   "where": "M1.md section 13",
+   "problem": "Good practice, with two gaps: the claim that S10b's M1 share is a reading ('PLAUSIBLE' in the scope file) and the claim that M1 can pass the population bar on a flat field are not in the PLAUSIBLE list, though both carry exit bars.",
+   "evidence": "scope-2026-12-22.json clause 112, field why ('This M1 share of S10b is PLAUSIBLE'); M1.md section 13",
+   "required": "Add both lines.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-25",
+   "severity": "note",
+   "where": "work/render.json M1-app-09",
+   "problem": "A defer says 'the hover outline of one plot: the owner picks (M1-C-0060)', while M1-app-11 builds it at M1 on the recommended answer.",
+   "evidence": "M1-app-09 defers; M1-index.json M1-app-11",
+   "required": "Change to 'the hover outline and the plot lines -> M1-app-11, in this milestone'.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-26",
+   "severity": "note",
+   "where": "work/exit.json M1-draws-01",
+   "problem": "The sky-island class of T65-7 is deferred to M4; M1.md section 9 and the design place the sky layer in M6.",
+   "evidence": "M1-draws-01 defers; docs/ARCHITECTURE.md:22088",
+   "required": "Change M4 to M6-sky.",
+   "status": "CONFIRMED"
+  },
+  {
+   "id": "cleanroom-27",
+   "severity": "note",
+   "where": "the whole folder (clean-room scan)",
+   "problem": "The scan shows 0 token, 0 colour and 0 file hits. It also counts 152 three-gram and 81 list hits, printed as a count and judged by nobody: M1-index.json 64 (lines 30, 152, 153 among the list hits), scope-2026-12-22.json 124, scope.json 30, handdowns-2026-12-22.json 12, exports.json 3. The lines met are ordinary English prose. The work files, M1.md and choices-M1.md have none. Outside the superseded scope files no text rests on or quotes a forbidden place; reference products are named only where the design names them (parity presets, baselines, the panel, the dossier line).",
+   "evidence": "tools/scan_folder.mts run on 2026-12-22, and the same scan listed by file and line",
+   "required": "None; state the two unjudged counts in M1.md section 13 so that '0 hits' is not read as covering them.",
+   "status": "CONFIRMED"
+  }
+ ]
+}

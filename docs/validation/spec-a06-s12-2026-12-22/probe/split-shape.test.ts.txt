@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest';
+import { insertTx } from '../../../src/insert/classes.js';
+import { splitThrough } from '../../../src/insert/splitThrough.js';
+import { dressQuarters, fingerprint, indexed, pt, QUARTERS } from './support.js';
+const TEXT = 'insert: splitThrough writes no shape row: the role is kernel-internal (§2.2 rule 3)';
+describe('Q184 (b)', () => {
+  it('refuses shape, new vertex or existing, ordinal given or not, nothing written; another vertex role passes', () => {
+    for (const row of [{ role: 'shape', entity: 'base:C' }, { role: 'shape', entity: 'base:C', ordinal: 0 }] as const) for (const at of [pt(510, 300), pt(510, 20)]) {
+      const b = dressQuarters(indexed(QUARTERS)); const before = fingerprint(b.plat); const t = insertTx(b.plat, 2);
+      expect(() => splitThrough(t, b.he[11], at, row as never)).toThrow(TEXT);
+      expect(fingerprint(b.plat)).toBe(before); expect(t.journal.vertices).toEqual([]); expect(t.warnings).toEqual([]);
+    }
+    const b = dressQuarters(indexed(QUARTERS));
+    expect(splitThrough(insertTx(b.plat, 2), b.he[11], pt(510, 300), { role: 'junction', entity: 'j:9' }).ok).toBe(true);
+  });
+});

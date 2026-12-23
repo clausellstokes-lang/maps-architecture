@@ -1,7 +1,8 @@
 // THE STAGE IMAGE: a before-image of the arena and its index, taken between batches and put back between batches — the
 // pipeline runner's (layout/src/pipeline/runner.ts: taken once a stage, put back when the stage's run is rolled back),
 // the only restore that moves the arena's restore generation (C-0299, C-0313), and the oracle the frames' undo is tested
-// against. M0-a-06.
+// against. The generation is kept here for every arena: a restore moves it, and a COPY of an arena (io's compactSlots, a
+// decoded block) takes one of its own (`startCopyGeneration`; hardening round S10). M0-a-06.
 //
 // A batch keeps NO image since hardening round S9 (amendment z item 985, J627): a batch, an op savepoint and a dry run
 // undo through the batch's undo log (frames.ts), at O(what they wrote). The image here copies every table (O(arena)
@@ -204,22 +205,48 @@ function image(p: Plat): Savepoint {
 }
 
 /**
- * Each arena's restore generation (C-0299): how many times a before-image was put back across committed batches. Kept
- * beside the arena, never on it and never persisted (the chunk format stores no version either), so a state keyed on
- * (generation, version) — a maintained level digest, a stamp (C-0313) — tells a version reached again after a restore
- * from the one it saw.
+ * Each arena's restore generation (C-0299): moved each time a before-image is put back across committed batches, and set
+ * when the arena is made as a copy of another. Kept beside the arena, never on it and never persisted (the chunk format
+ * stores no version either), so a state keyed on (generation, version) — a maintained level digest, a stamp (C-0313) —
+ * tells a version reached again after a restore, or carried over to a copy, from the one it saw.
  */
 const RESTORES = new WeakMap<Plat, number>();
 
+/** The last token of the process-wide sequence the copies' generations come from: −1, −2, …, each handed out once. */
+let lastCopyToken = 0;
+
 /**
- * The arena's restore generation: 0 until a before-image is put back across a committed batch, then one more per such
- * restore. A rejected or thrown batch undoes through its log (frames.ts) and never moves it. Keyed with `version`, it names
- * one arena state: (generation, version) is never reached twice with different content — within one generation the
- * version only rises, and every restore that discards a committed span moves the generation; a dead image (one that
- * could land on a version the generation already reached, with other content) is refused (session round S7).
+ * The arena's restore generation: an opaque, process-local value, compared by equality only — it appears in stamps and in
+ * the debug build's assertion texts, never in a record, a print, a digest, a persisted value or a golden (hardening round
+ * S10, J776 R12). An arena made fresh (`createPlat`) reads 0 until a before-image is put back across a committed batch,
+ * then one more per such restore. A COPY — `compactSlots`' arena, a decoded one — starts at a negative token no other
+ * arena of the process ever had, and each such restore on it takes the next one: every slot of a copy is renumbered, so
+ * nothing read on the original (or on another copy) reads current on it, whatever versions the two reach. A rejected or
+ * thrown batch undoes through its log (frames.ts) and never moves it. Keyed with `version`, it names one arena state:
+ * (generation, version) is never reached twice with different content — within one generation the version only rises,
+ * and every restore that discards a committed span moves the generation; a dead image (one that could land on a version
+ * the generation already reached, with other content) is refused (session round S7).
  */
 export function restoreGeneration(p: Plat): number {
   return RESTORES.get(p) ?? 0;
+}
+
+/**
+ * Gives `p`, an arena just made as a copy of another (io/compact.ts `compactSlots`, io/decode.ts `rebuild`), a restore
+ * generation of its own: the next token of the process-wide negative sequence. Called once, right after its `createPlat`
+ * — before any state keyed on the generation (the maintained level digests) is attached. Kernel-internal: imported by
+ * path, in no index or barrel.
+ */
+export function startCopyGeneration(p: Plat): void {
+  lastCopyToken -= 1;
+  RESTORES.set(p, lastCopyToken);
+}
+
+/** Moves `p`'s generation for a restore across committed batches: one more, or on a copy the sequence's next token. */
+function moveGeneration(p: Plat): void {
+  const g = restoreGeneration(p);
+  if (g < 0) startCopyGeneration(p);
+  else RESTORES.set(p, g + 1);
 }
 
 /**
@@ -229,7 +256,7 @@ export function restoreGeneration(p: Plat): number {
  * never while a batch is open on the arena, whether the image was taken before the batch or inside it (hardening round
  * S9: a batch's frames undo through its log, which a put-back inside the batch would leave replaying over the image's
  * arrays). Each misuse throws (a programming error) and changes nothing. Putting it back across committed batches (the
- * version moved since the image) bumps the arena's restore generation.
+ * version moved since the image) moves the arena's restore generation.
  */
 export function restoreSavepoint(s: Savepoint): void {
   const p = s.plat;
@@ -250,7 +277,7 @@ function putBack(s: Savepoint): void {
   if (isDead(t, n)) throw new Error('tx: a savepoint is put back after an image taken before it (images are put back last-taken first)');
   USED.add(s);
   killAfter(t, n);
-  if (p.version !== s.version) RESTORES.set(p, restoreGeneration(p) + 1);
+  if (p.version !== s.version) moveGeneration(p);
   p.version = s.version;
   p.vertices = s.vertices;
   p.halfEdges = s.halfEdges;

@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { assertStamp, commitVersion, type Plat } from '../../src/arena/index.js';
+import { stamp } from '../../src/arena/resolve.js';
+import { compactSlots, decodeArena, encodeArena } from '../../src/io/index.js';
+import { restoreGeneration, restoreSavepoint, takeSavepoint } from '../../src/tx/index.js';
+import { framed } from '../tx/support.js';
+import { insertChain } from '../../src/insert/index.js';
+import { clearFiner, removeEdges, retypeEdges, setOwner } from '../../src/tx/index.js';
+import { commit, pt } from '../tx/support.js';
+import { faceAt } from '../faces/support.js';
+import { CELLS } from '../insert/step1-2/support.js';
+import { H128 } from '../../src/hash/index.js';
+import { ROLE_REGISTRY, isVertexLive, rowsOn } from '../../src/arena/index.js';
+const COPY = '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)';
+const RESTORED = '(a savepoint was put back across committed batches since)';
+const msg = (s: number, gs: number, v: number, g: number, why: string): string => `arena: a stale slot: stamped at version ${s} in restore generation ${gs}, arena ground/0 is at version ${v} in restore generation ${g} ${why}`;
+const said = (p: Plat, s: ReturnType<typeof stamp>): string => { try { assertStamp(p, s); } catch (e) { return (e as Error).message; } return ''; };
+const loaded = (p: Plat): Plat => { const r = decodeArena(encodeArena(p), p.key); if (!r.ok) throw new Error(r.detail); return r.value; };
+const g2 = (q: Plat): number => restoreGeneration(q);
+describe('Q183: the stale-slot message names a copy', () => {
+  for (const [name, copy] of [['compacted', compactSlots], ['loaded', loaded]] as const) {
+    it(name, () => {
+      const p = framed(); const q = copy(p); const r = copy(p);
+      const [g, h] = [restoreGeneration(q), restoreGeneration(r)];
+      expect(g < 0 && h < 0 && g !== h).toBe(true);
+      expect(said(q, stamp(p))).toBe(msg(p.version, 0, q.version, g, COPY));
+      expect(said(p, stamp(q))).toBe(msg(q.version, g, p.version, 0, COPY));
+      expect(said(q, stamp(r))).toBe(msg(r.version, h, q.version, g, COPY));
+      const s = stamp(q); const im = takeSavepoint(q); commitVersion(q); restoreSavepoint(im);
+      expect(said(q, s)).toBe(msg(s.version, g, q.version, restoreGeneration(q), COPY));
+      const s0 = stamp(p); const im0 = takeSavepoint(p); commitVersion(p); restoreSavepoint(im0);
+      expect(said(p, s0)).toBe(msg(s0.version, 0, p.version, 1, RESTORED));
+      expect(said(q, stamp(q))).toBe('');
+      // a stamp without a generation, on the copy; and generation 1 on a fresh twin of the key
+      expect(said(q, { key: q.key, version: -1 })).toBe(msg(-1, 0, q.version, g2(q), COPY));
+      const twin = framed();
+      expect(said(twin, stamp(p))).toBe(msg(p.version, 1, twin.version, 0, RESTORED));
+    });
+  }
+});
+describe('Q215 (c): the version field on a lifecycle arena', () => {
+  it('build', async () => {
+    const p = framed();
+    const put = (level: 1 | 2 | 3 | 4, pts: [number, number][], role: string, entity: string, knots?: number[]) => commit(p, level, (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role, entity }], 'mandatory', knots === undefined ? {} : { knots: knots.map((index, ordinal) => ({ index, role: 'width_knot', entity, ordinal })) }), { rederivesFrom: 0 as never });
+    put(1, [[0, 2000], [1300, 2000], [2700, 2000], [4000, 2000]], 'way', 'way:h', [0, 1, 2, 3]);
+    put(1, [[2000, 0], [2000, 4000]], 'way', 'way:v');
+    commit(p, 1, (o) => setOwner(o, [faceAt(p, 1, 1000, 1000)], 'block:sw'));
+    commit(p, 1, (o) => setOwner(o, [faceAt(p, 1, 3000, 3000)], 'block:ne'));
+    put(2, [[0, 1000], [2000, 1000]], 'kerb', 'kerb:1');
+    put(2, [[2000, 3000], [4000, 3000]], 'kerb', 'kerb:2');
+    put(3, [[1000, 0], [1000, 1000]], 'plot_line', 'plot:1');
+    put(4, [[0, 500], [1000, 500]], 'plot_line', 'plot:2');
+    commit(p, 1, (o) => retypeEdges(o, { chain: { role: 'way', entity: 'way:v' }, from: pt(2000, 2000), to: pt(2000, 4000) } as never, [], [], { from: 'way:v', to: 'way:n' }));
+    const im = takeSavepoint(p);
+    commit(p, 2, (o) => removeEdges(o, { role: 'kerb', entity: 'kerb:2' }), { rederivesFrom: 0 as never });
+    restoreSavepoint(im);
+    commit(p, 1, (o) => clearFiner(o, { owner: 'block:ne', level: 1 }, 1), { rederivesFrom: 0 as never });
+    const q = compactSlots(p);
+    const block = encodeArena(q);
+    let vrows = 0; for (let v = 0; v < q.slots.vertex.top; v++) if (isVertexLive(q, v)) vrows += rowsOn(q, 'vertex', v).length;
+    const levels = block.map((c) => (c.bytes[5] === block[0].bytes[5] ? 'routes' : `L${c.bytes[9]}`));
+    (await import('node:fs')).writeFileSync('/home/user/maps-scratch/logs/lifecycle.txt', ['LIFECYCLE', block.length, levels.join(' '), 'vertex rows', vrows, 'generations', restoreGeneration(p), restoreGeneration(q), 'v', q.version].join(' '));
+    const patch = (c: typeof block[0], v: number) => { const bytes = c.bytes.slice(); bytes[6] = v; return { ref: H128(bytes), bytes }; };
+    for (const c of block) expect(c.bytes[6]).toBe(2);
+    for (let r = 0; r < q.slots.role.top; r++) if (q.roles.kind[r] !== 0xffff) expect(ROLE_REGISTRY[q.roles.kind[r]].since).toBe(1);
+    block.forEach((_, i) => {
+      const one = decodeArena(block.map((c, k) => (k === i ? patch(c, 1) : c)), q.key, { index: { gridCellCm: CELLS } });
+      expect(one.ok).toBe(true);
+      if (one.ok) expect(encodeArena(one.value)).toEqual(block);
+      const three = decodeArena(block.map((c, k) => (k === i ? patch(c, 3) : c)), q.key, { index: { gridCellCm: CELLS } });
+      expect(three.ok).toBe(false);
+    });
+  });
+});
+describe('Q215 (b): the four copies', () => {
+  it('draw the words of rng', async () => {
+    const { rng, intIn } = await import('./support.js');
+    const S = { geom: await import('../geom/support.js'), medial: await import('../medial/support.js'), num: await import('../num/support.js'), skeleton: await import('../skeleton/support.js') } as Record<string, any>;
+    for (const [n, m] of Object.entries(S)) {
+      for (const seed of [0, 1, 0x530004, 4242]) { const a = m.generator(seed), b = rng(seed); for (let i = 0; i < 256; i++) expect(a(), n).toBe(b()); }
+      if (m.intIn) { const a = m.generator(7), b = rng(7); for (let i = 0; i < 64; i++) expect(m.intIn(a, -5, 5)).toBe(intIn(b, -5, 5)); }
+      console.log('COPY', n, typeof m.intIn);
+    }
+  });
+});

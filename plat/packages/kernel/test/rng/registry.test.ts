@@ -2,7 +2,11 @@
 // append-only against the committed snapshot, the stage ids in §4.1's order, every §6.1 concern row with its cap, the
 // retired ids reserved with no reader, J-DET-22's "rerollable concern without a reader" test with reserved rows skipped
 // until their milestone, and the generated constants up to date.
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   attemptCap,
@@ -297,6 +301,19 @@ describe('the generated constants (ids.ts) are up to date with the registries', 
     const committed = readFileSync(new URL('ids.ts', REGISTRY_DIR), 'utf8');
     expect(committed).toBe(generated(REGISTRY_DIR));
   });
+
+  it('gen-registry --check runs when it is started through a symbolic link: it says so and exits 0', () => {
+    // The exit code alone tells nothing: a script that takes itself for an import does nothing and exits 0 too.
+    const dir = mkdtempSync(join(tmpdir(), 'plat-gen-registry-'));
+    try {
+      const link = join(dir, 'gen-registry.ts');
+      symlinkSync(fileURLToPath(new URL('./gen-registry.ts', import.meta.url)), link);
+      const r = spawnSync(process.execPath, [link, '--check'], { cwd: dir, encoding: 'utf8', timeout: 60_000 });
+      expect([r.stdout, r.status], r.stderr).toEqual(['gen-registry --check: src/registry/ids.ts is up to date\n', 0]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 90_000);
 
   it('would change with the registry (the check can fail)', () => {
     const concerns = readRegistry('concerns', REGISTRY_DIR);

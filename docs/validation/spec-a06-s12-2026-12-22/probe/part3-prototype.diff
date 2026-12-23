@@ -1,0 +1,479 @@
+diff -ru spec-wt/plat/packages/kernel/src/insert/insertChain.ts p7/plat/packages/kernel/src/insert/insertChain.ts
+--- spec-wt/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 19:19:52.337025632 +0000
++++ p7/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 21:31:48.170720013 +0000
+@@ -68,6 +68,10 @@
+   pointOf,
+   roleIdOf,
+   roleInfo,
++  rowElement,
++  rowsOfKey,
++  rowsOn,
++  VERTEX_SPLIT,
+   type HalfEdgeId,
+   type Plat,
+   type RoleRow,
+@@ -113,6 +117,8 @@
+ import { chainCorner, wedgeOutcome } from './wedge.js';
+ import { setVerticesOut } from '../arena/write.js';
+ 
++const BEND: boolean = (globalThis as any).process?.env?.BEND === '1';
++const WIDE: boolean = (globalThis as any).process?.env?.WIDE === '1';
+ const ATTRACT = LATTICE.attractCm;
+ const ATTRACT_SQ = LATTICE.attractCm * LATTICE.attractCm;
+ /** The kernel's three assertion prefixes (insert's `check`, the arena's, the index's): a throw carrying one inside the op becomes E_INVARIANT, C-0215. */
+@@ -1218,6 +1224,26 @@
+   // becomes the op's E_INVARIANT refusal with the check's message, everything undone (C-0215); any other throw (a staged
+   // branch's notBuilt, a programming error) is not caught.
+   const run = (): KernelResult<ChainInsert> => {
++    // EMULATION: the runs the chain's (role, entity) rows stand on before this insertion, as segments (a split keeps them)
++    const oldRuns = new Map<string, number[][]>();
++    for (const r of roles) {
++      const h = handleOf(p, r.entity);
++      if (h < 0 || roleInfo(roleIdOf(r.role)).indexed) continue;
++      oldRuns.set(`${r.role}|${r.entity}`, rowsOfKey(p, roleIdOf(r.role), h, 0).map((q) => {
++        const e = 2 * rowElement(p, q), O = p.halfEdges.origin, X = p.vertices.x, Y = p.vertices.y;
++        return [X[O[e]], Y[O[e]], X[O[e ^ 1]], Y[O[e ^ 1]]];
++      }));
++    }
++    const laid = (v: VertexId, e: number): boolean => outgoing(p, v).some((h) => p.halfEdges.level[h >> 1] <= n && rowsOn(p, 'edge', h).some((x) => {
++      if (p.roles.entity[x] !== e || p.roles.level[x] > n) return false;
++      const name = roleInfo(p.roles.kind[x]).name;
++      if (!roles.some((y) => y.role === name && handleOf(p, y.entity) === e)) return false;
++      const a = p.halfEdges.origin[h], b = p.halfEdges.origin[h ^ 1], mx = (p.vertices.x[a] + p.vertices.x[b]) / 2, my = (p.vertices.y[a] + p.vertices.y[b]) / 2;
++      return !(oldRuns.get(`${name}|${roles.find((y) => handleOf(p, y.entity) === e)?.entity ?? ''}`) ?? []).some(([ax, ay, bx, by]) => {
++        const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l === 0 ? 0 : Math.max(0, Math.min(1, ((mx - ax) * dx + (my - ay) * dy) / l));
++        return Math.hypot(mx - ax - t * dx, my - ay - t * dy) <= 1;
++      });
++    }));
+     /**
+      * The re-landing (C-0209): the segment from `a` (input index `aIdx`) to the vertex of input index `bIdx` keeps clearance on no route,
+      * and an end of it is a free vertex this op just placed (its mark before that landing given): that end is re-landed
+@@ -1583,6 +1609,73 @@
+       if (h >= 0 && carriesRow(p, v, roleIdOf(kn.role), h, kn.ordinal)) continue;
+       addRole(p, v, { role: kn.role, entity, ordinal: kn.ordinal }, n);
+     }
++    // EMULATION of leg 3's W (J776 R2)
++    {
++      const ents = [...new Set(roles.filter((r) => !roleInfo(roleIdOf(r.role)).indexed).map((r) => r.entity))];
++      const mine = new Set(placed);
++      const bent = new Set<VertexId>();
++      if (BEND) {
++        // the bends: a vertex the chain's path runs through off the line between the points it keeps (beyond the hot pixel)
++        const Xv = p.vertices.x, Yv = p.vertices.y;
++        for (const ent of ents) {
++          const e = handleOf(p, ent);
++          if (e < 0) continue;
++          const eds = (v: VertexId): HalfEdgeId[] => outgoing(p, v).filter((h) => p.halfEdges.level[h >> 1] <= n && rowsOn(p, 'edge', h).some((x) => p.roles.entity[x] === e && p.roles.level[x] <= n));
++          for (const v0 of new Set(placed)) for (const h0 of eds(v0)) {
++            const path: VertexId[] = [v0];
++            let h = h0;
++            for (let g = 0; g < 100000; g++) {
++              const w = p.halfEdges.origin[h ^ 1];
++              path.push(w);
++              if (mine.has(w)) break;
++              const nx = eds(w).filter((x) => x !== (h ^ 1));
++              if (nx.length !== 1) break;
++              h = nx[0];
++            }
++            const mark = (i: number, j: number): void => {
++              const ax = Xv[path[i]], ay = Yv[path[i]], dx = Xv[path[j]] - ax, dy = Yv[path[j]] - ay, l2 = dx * dx + dy * dy;
++              let best = -1, bd = 0;
++              for (let k = i + 1; k < j; k++) {
++                const px = Xv[path[k]] - ax, py = Yv[path[k]] - ay;
++                const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, (px * dx + py * dy) / l2));
++                const q = (px - t * dx) ** 2 + (py - t * dy) ** 2;
++                if (q > bd) { bd = q; best = k; }
++              }
++              if (best < 0 || bd <= 0.5041) return;
++              bends.add(path[best]);
++              mark(i, best);
++              mark(best, j);
++            };
++            const bends = new Set<VertexId>();
++            mark(0, path.length - 1);
++            for (const b of bends) bent.add(b);
++          }
++        }
++      }
++      for (const v of new Set([...placed, ...bent])) {
++        if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
++        const es = outgoing(p, v).filter((h) => p.halfEdges.level[h >> 1] <= n).map((h) => rowsOn(p, 'edge', h).filter((x) => p.roles.level[x] <= n).map((x) => p.roles.entity[x]));
++        for (const ent of ents) {
++          const e = handleOf(p, ent);
++          const on = es.filter((x) => x.includes(e));
++          if (e >= 0 && on.length === 2 && !on[0].some((f) => f !== e && on[1].includes(f))) {
++            // Q195's class: an own point of e landed (split) on another entity's edge that passes through v
++            const others = new Set(es.flat().filter((f) => f !== e));
++            const through = [...others].filter((f) => es.filter((x) => x.includes(f)).length === 2).length;
++            const hs = outgoing(p, v).filter((h) => rowsOn(p, 'edge', h).some((x) => p.roles.entity[x] === e));
++            const q = hs.map((h) => pointOf(p, p.halfEdges.origin[h ^ 1])); const c = pointOf(p, v);
++            const dx = q[1].x - q[0].x, dy = q[1].y - q[0].y; const o = dx * (c.y - q[0].y) - dy * (c.x - q[0].x);
++            const straight = o * o <= 0.5041 * (dx * dx + dy * dy) && (c.x - q[0].x) * dx + (c.y - q[0].y) * dy > 0;
++            const L = ((globalThis as any).__own ??= new Map()); L.set(`${c.x},${c.y}/${ent}`, { x: c.x, y: c.y, ent, level: n, through, straight });
++          }
++          if (e < 0 || on.length !== 2 || (WIDE ? !es.some((x) => x.some((f) => f !== e)) : !on[0].some((f) => f !== e && on[1].includes(f)))) continue;
++          if (carriesRow(p, v, roleIdOf('shape' as never), e, 0)) continue;
++          if ((globalThis as any).process?.env?.OLDRUN !== '1' && !laid(v, e)) continue;
++          addRole(p, v, { role: 'shape' as never, entity: ent }, n);
++          (globalThis as any).__shapeWrites = ((globalThis as any).__shapeWrites ?? 0) + 1;
++        }
++      }
++    }
+     return ok({ placed }, ctx.warnings);
+   };
+   // One pass of the op from its start: step 1's merges go on with the chain (C-0170 (2)), then `run`.
+diff -ru spec-wt/plat/packages/kernel/src/invariants/whole.ts p7/plat/packages/kernel/src/invariants/whole.ts
+--- spec-wt/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 19:19:52.339008871 +0000
++++ p7/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 19:22:47.760703197 +0000
+@@ -11,12 +11,15 @@
+   isHalfEdgeLive,
+   isVertexLive,
+   LEVELS,
++  outgoing,
+   pointOf,
+   resolve,
+   roleIdOf,
+   roleInfo,
+   rowElement,
+   rowsOfKey,
++  rowsOn,
++  VERTEX_SPLIT,
+   walkRing,
+   type HalfEdgeId,
+   type Plat,
+@@ -171,6 +174,24 @@
+ }
+ 
+ /**
++ * What makes the `shape` row r on the live vertex v idle, or null: a `(shape, e)` row stands only on a split vertex
++ * through which e passes, and never where nothing else is left at v — read in the row's own level view (v's edges and
++ * their rows of the row's level or coarser), as tx/relevel.ts settles it (§2.2 rule 3; Q184 (a)).
++ */
++function shapeProblem(p: Plat, v: VertexId, r: number): string | null {
++  const R = p.roles;
++  const m = R.level[r];
++  if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) return 'the vertex is not split';
++  const around = outgoing(p, v)
++    .filter((h) => p.halfEdges.level[h >> 1] <= m)
++    .map((h) => rowsOn(p, 'edge', h).filter((x) => R.level[x] <= m).map((x) => R.entity[x]));
++  const own = around.filter((es) => es.includes(R.entity[r])).length;
++  if (own < 2) return `its chain is on ${own} of the vertex's edges`;
++  if (around.length === 2 && around.every((es) => es.every((x) => x === R.entity[r]))) return 'no other chain is at the vertex';
++  return null;
++}
++
++/**
+  * Every stored reference resolves (§3.10; §5.3's stage-end and save row): the role table's reverse index (every live
+  * row on a live edge or vertex); every indexed role other than a knot role finds exactly one vertex per ordinal (a
+  * vertex role) and a non-empty edge set (an edge role); the context's references each find geometry; its profiles'
+@@ -192,6 +213,10 @@
+       if (info.kind === 'vertex' ? !isVertexLive(p, el) : !isHalfEdgeLive(p, 2 * el)) out.push(`a ${info.name} row names a dead ${info.kind} slot ${el}`);
+       if (info.kind === 'vertex') m.vertex(el);
+       else m.edge(el);
++      if (info.name === 'shape' && isVertexLive(p, el)) {
++        const why = shapeProblem(p, el, r);
++        if (why !== null) out.push(`the shape row of ${idOf(p, R.entity[r])} at (${p.vertices.x[el]}, ${p.vertices.y[el]}) (L${R.level[r]}) guards nothing: ${why}`);
++      }
+       if (!info.indexed || info.knot) continue;
+       const k = `${R.kind[r]}:${R.entity[r]}:${R.ordinal[r]}`;
+       const e = keys.get(k);
+diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts p7/plat/packages/kernel/src/tx/relevel.ts
+--- spec-wt/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 19:19:52.342190073 +0000
++++ p7/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 21:26:06.066247224 +0000
+@@ -80,7 +80,7 @@
+ } from '../index/index.js';
+ import { setHome } from '../index/items.js';
+ import { TX_FACES_WALKED } from '../insert/index.js';
+-import { HOT_PIXEL_SQ } from '../insert/placement.js';
++import { HOT_PIXEL_SQ, segmentCloserThan } from '../insert/placement.js';
+ import { WALK_REACH_CM } from '../insert/rewalk.js';
+ import { comparePoints, insideDoubledRing } from '../num/exact.js';
+ import { area2, orient2d } from '../num/index.js';
+@@ -198,7 +198,33 @@
+  * landing on another's edge) has two edges with identical rows but splits no run of its own; this is what tells the
+  * two apart (C-0185 (4)). Exact: integer orientation and dot products against 0.71².
+  */
++function splitOf(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
++  const R = p.roles;
++  const m = p.halfEdges.level[ha >> 1];
++  if (p.halfEdges.level[hb >> 1] !== m) return false;
++  const ents = (h: HalfEdgeId): number[] => rowsOn(p, 'edge', h).filter((r) => R.level[r] === m).map((r) => R.entity[r]);
++  const B = ents(hb);
++  const own = new Set(rowsOn(p, 'vertex', v).filter((r) => isShape(R.kind[r])).map((r) => R.entity[r]));
++  return ents(ha).some((e) => B.includes(e) && !own.has(e) && outgoing(p, v).filter((h) => rowsOn(p, 'edge', h).some((r) => R.entity[r] === e)).length === 2);
++}
+ function onRun(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
++  if (Q228 === 'row' && splitOf(p, v, ha, hb) && nearRun(p, v, dest(p, ha), dest(p, hb))) {
++    if (!onRunGeo(p, v, ha, hb)) ROWONLY.add(v);
++    return true;
++  }
++  return onRunGeo(p, v, ha, hb);
++}
++const ROWONLY = new Set<number>();
++/** Within twice the hot pixel of the segment ab, its foot on the segment: how far a chain of splits can leave a vertex. */
++function nearRun(p: Plat, v: VertexId, a: VertexId, b: VertexId): boolean {
++  const X = p.vertices.x, Y = p.vertices.y;
++  const dx = X[b] - X[a], dy = Y[b] - Y[a], ex = X[v] - X[a], ey = Y[v] - Y[a];
++  const l2 = dx * dx + dy * dy, dot = ex * dx + ey * dy;
++  if (dot < 0 || dot > l2) return false;
++  const o = dx * ey - dy * ex;
++  return o * o <= 4 * HOT_PIXEL_SQ * l2;
++}
++function onRunGeo(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
+   const X = p.vertices.x;
+   const Y = p.vertices.y;
+   let a: VertexId;
+@@ -228,6 +254,8 @@
+   return o * o <= HOT_PIXEL_SQ * l2;
+ }
+ 
++const RULE: string = 'every';
++const Q228: string = (globalThis as any).process?.env?.Q228 ?? 'off';
+ /** Is a vertex role the kernel-internal `shape` (§2.2 rule 3; registry version 2)? */
+ function isShape(role: number): boolean {
+   return roleInfo(role).name === 'shape';
+@@ -337,6 +365,8 @@
+  */
+ function onStretch(p: Plat, v: VertexId, ha: HalfEdgeId, hb: HalfEdgeId): boolean {
+   const T = p.halfEdges;
++  const M: string = (globalThis as any).process?.env?.Q228 ?? 'off';
++  const run = levelRows(p, ha, T.level[ha >> 1]).filter((r) => levelRows(p, hb, T.level[hb >> 1]).includes(r));
+   const side = (h0: HalfEdgeId): VertexId[] | null => {
+     const out: VertexId[] = [];
+     let h = h0;
+@@ -345,9 +375,17 @@
+       const u = dest(p, h);
+       if (u === v) return null;
+       out.push(u);
+-      if (!dissolvable(p, u)) return out;
+-      const [g1, g2] = outgoing(p, u);
+-      h = g1 === (h ^ 1) ? g2 : g1;
++      if (M === 'off' || run.length === 0) {
++        if (!dissolvable(p, u)) return out;
++        const [g1, g2] = outgoing(p, u);
++        h = g1 === (h ^ 1) ? g2 : g1;
++        continue;
++      }
++      // past a vertex that split this run, whatever still stands on it
++      if ((p.vertices.flags[u] & VERTEX_SPLIT) === 0) return out;
++      const on = outgoing(p, u).filter((g) => g !== (h ^ 1) && T.level[g >> 1] === T.level[h >> 1] && levelRows(p, g, T.level[g >> 1]).some((r) => run.includes(r)));
++      if (on.length !== 1) return out;
++      h = on[0];
+     }
+   };
+   const as = side(ha);
+@@ -483,6 +521,7 @@
+   // (followed through the batch's earlier merges), never the geometry after a merge: dissolving one crossing of a run
+   // moves the far end of the next, which was placed within the hot pixel of the piece it split, not of the restored edge
+   // (C-0223).
++  ROWONLY.clear();
+   const onRunBefore = new Map<VertexId, [number, number][]>();
+   // (b): each split vertex's run candidates — pairs of its incident edges of its lowest incident level with identical rows
+   // there; a pair is one of its runs when it is also on onRunBefore's list.
+@@ -502,7 +541,9 @@
+     for (const h of inc) m0 = Math.min(m0, T.level[h >> 1]);
+     const at = inc.filter((h) => T.level[h >> 1] === m0);
+     const pairs: [number, number][] = [];
+-    for (let i = 0; i < at.length; i++) {
++    if (RULE === 'every') { for (let i = 0; i < inc.length; i++) for (let j = i + 1; j < inc.length; j++) if (T.level[inc[i] >> 1] === T.level[inc[j] >> 1]) pairs.push([inc[i] >> 1, inc[j] >> 1]); }
++    else if (RULE === 'lowest') { for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) pairs.push([at[i] >> 1, at[j] >> 1]); }
++    else for (let i = 0; i < at.length; i++) {
+       for (let j = i + 1; j < at.length; j++) {
+         // Identical rows before the batch are read with the batch's stripped rows left out, C-0287: a run a removed chain
+         // shared at the run's own level carried that chain's row on the shared side only, yet the run it split survives
+@@ -602,11 +643,8 @@
+   for (const [e, nl] of demoted) {
+     for (const h of [2 * e, 2 * e + 1]) {
+       if (recordLeftOf(t, nl, h) >= 0) continue;
+-      // The side's ring at each level the edge leaves (finest first; the face pass re-walks them all), then the record
+-      // holding it at the edge's old level and that record's ancestors (rule 2's parents), which no re-walk touches.
+-      const probes: { level: Level; ring: HalfEdgeId[] }[] = [];
+-      for (let m = nl - 1; m >= T.level[e]; m--) probes.push({ level: m as Level, ring: walkRing(p, m as Level, h) });
+-      chargeTx(t, TX_FACES_WALKED, probes.length);
++      // The record holding the side at the edge's old level and that record's ancestors (rule 2's parents), which no
++      // re-walk touches; the levels the edge leaves are read after the face pass (materialise).
+       const bases: { level: Level; f: FaceId }[] = [];
+       const m0 = T.level[e] as Level;
+       const f0 = recordLeftOf(t, m0, h);
+@@ -622,7 +660,7 @@
+           break;
+         }
+       }
+-      materialisePlan.push({ h, level: nl, probes, bases });
++      materialisePlan.push({ h, level: nl, old: m0, bases });
+     }
+   }
+   // The own-child ancestors of every saved record (rule 2, C-0185 (3)'s keep rule, C-0219): a record coarser than the
+@@ -734,7 +772,7 @@
+     if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
+     const before = runsBefore.get(v) ?? [];
+     const survives = before.some(([x, y]) => isHalfEdgeLive(p, 2 * x) && isHalfEdgeLive(p, 2 * y) && T.level[x] === T.level[y]
+-      && sameList(levelRows(p, 2 * x, T.level[x]), levelRows(p, 2 * y, T.level[y])) && isOn(v, x, y));
++      && (RULE !== 'off' ? isOn(v, x, y) && levelRows(p, 2 * x, T.level[x]).some((r) => levelRows(p, 2 * y, T.level[y]).includes(r)) : sameList(levelRows(p, 2 * x, T.level[x]), levelRows(p, 2 * y, T.level[y])) && isOn(v, x, y)));
+     if (!survives) {
+       setVerticesFlags(p, v, p.vertices.flags[v] & ~VERTEX_SPLIT);
+       t.log.unflagged.push(v);
+@@ -1150,8 +1188,8 @@
+ interface MaterialisePlan {
+   readonly h: HalfEdgeId;
+   readonly level: Level;
+-  /** The side's ring before the rewrite at each level from the new one's coarser neighbour down to the edge's old level. */
+-  readonly probes: readonly { readonly level: Level; readonly ring: readonly HalfEdgeId[] }[];
++  /** The edge's old level: from it up to `level`, exclusive, the edge has left the level's view. */
++  readonly old: Level;
+   /** The record holding the side at the edge's old level (read through its successor), then the records below it, finest first. */
+   readonly bases: readonly { readonly level: Level; readonly f: FaceId }[];
+ }
+@@ -1174,7 +1212,32 @@
+   // Per level: the half-edges on a materialised record's rings → it (as the face pass's coveredBy for its kept records).
+   const madeBy: Map<HalfEdgeId, FaceId>[] = LV.map(() => new Map());
+   const recordOn = (l: Level, g: HalfEdgeId): FaceId | undefined => coveredBy[l].get(g) ?? madeBy[l].get(g);
+-  const ownChild = new Map<string, FaceId>(); // `${level}:${base level}:${base}` → the own child made at that level
++  // The record whose face, at a level finer edges only are left of here, holds the side: by containment, for the edge is on
++  // no ring of that level (an island there leaves no half-edge to meet). Every region the rewrite joined is re-walked, so
++  // a record of it is among the face pass's kept ones or the ones made here.
++  const holding = (l: Level, h: HalfEdgeId): FaceId | undefined => {
++    const x2 = p.vertices.x[O[h]] + p.vertices.x[O[h ^ 1]];
++    const y2 = p.vertices.y[O[h]] + p.vertices.y[O[h ^ 1]];
++    for (const f of new Set([...coveredBy[l].values(), ...madeBy[l].values()])) {
++      const rings = faceWalk(p, l, f);
++      chargeTx(t, TX_FACES_WALKED, rings.length);
++      const [outer, ...holes] = rings.map((ring) => pointsOf(p, ring));
++      if (insideDoubledRing(outer, x2, y2) && !holes.some((ring) => insideDoubledRing(ring, x2, y2))) return f;
++    }
++    return undefined;
++  };
++  // The finest record coarser than the side's new level whose face holds it.
++  const baseOf = (plan: MaterialisePlan): { level: Level; f: FaceId } | undefined => {
++    for (let m = plan.level - 1; m >= plan.old; m--) {
++      const f = holding(m as Level, plan.h);
++      if (f !== undefined) return { level: m as Level, f };
++    }
++    for (const c of plan.bases) {
++      const s = successor.get(`${c.level}:${c.f}`) ?? c.f;
++      if (s >= 0 && isFaceLive(p, c.level, s)) return { level: c.level, f: s };
++    }
++    return undefined;
++  };
+   // Coarser targets first, so a finer plan finds the records a coarser one made; then by the edge's ends and direction
+   // (lattice positions, never a slot).
+   const order = plans.slice().sort((a, b) => a.level - b.level
+@@ -1182,34 +1245,9 @@
+   for (const plan of order) {
+     // A side the face pass has since given a record (its region merged into one that has a record at the level) needs none.
+     if (!isHalfEdgeLive(p, plan.h) || T.level[plan.h >> 1] !== plan.level || recordOn(plan.level, plan.h) !== undefined) continue;
+-    // The base: the finest level whose face holding the side now keeps a record — found on the re-walked rings the face
+-    // pass kept (a region that merged into a recorded face, or a record that survived), else a record below the levels
+-    // the edge left.
+-    let from: Level = 0;
+-    let base: FaceId = -1;
+-    for (const pr of plan.probes) {
+-      for (const g of pr.ring) {
+-        if (!isHalfEdgeLive(p, g) || T.level[g >> 1] > pr.level) continue;
+-        const rec = recordOn(pr.level, g);
+-        if (rec !== undefined) {
+-          from = pr.level;
+-          base = rec;
+-          break;
+-        }
+-      }
+-      if (base >= 0) break;
+-    }
+-    if (base < 0) {
+-      for (const c of plan.bases) {
+-        const s = successor.get(`${c.level}:${c.f}`) ?? c.f;
+-        if (s >= 0 && isFaceLive(p, c.level, s)) {
+-          from = c.level;
+-          base = s;
+-          break;
+-        }
+-      }
+-    }
+-    if (base < 0) continue;
++    const found = baseOf(plan);
++    if (found === undefined) continue;
++    const { level: from, f: base } = found;
+     const Fb = p.faces[from];
+     const kind = Fb.kind[base];
+     const owner = Fb.owner[base];
+@@ -1218,25 +1256,23 @@
+     let parent = base;
+     for (let m = from + 1; m < plan.level; m++) {
+       const lm = m as Level;
+-      const k = `${lm}:${from}:${base}`;
+-      const had = ownChild.get(k);
+-      if (had !== undefined) {
+-        parent = had;
+-        continue;
+-      }
+       const f = allocFace(p, lm, { outer: baseRings[0], kind, owner, stage, parent });
+       if (baseRings.length > 1) setFaceHoles(p, lm, f, baseRings.slice(1));
+       for (const b of baseRings) for (const g of walkRing(p, lm, b)) madeBy[lm].set(g, f);
+       t.log.faces[lm].created.push(f);
+       out.push({ level: lm, f, keep: true });
+-      ownChild.set(k, f);
+       parent = f;
+     }
+     // At the new level: the cycles of the base's region with the edge in it, and the face holding the side.
+     const lv = plan.level;
+     const seen = new Set<HalfEdgeId>();
+     const cycles: HalfEdgeId[][] = [];
+-    for (const h0 of [plan.h, ...baseRings]) {
++    // Every other side of this level the same face holds: two islands demoted together are both holes of its record.
++    const beside = order.filter((q) => q !== plan && q.level === lv && isHalfEdgeLive(p, q.h) && T.level[q.h >> 1] === lv).filter((q) => {
++      const b = baseOf(q);
++      return b !== undefined && b.f === parent && b.level === lv - 1;
++    }).map((q) => q.h);
++    for (const h0 of [plan.h, ...baseRings, ...beside]) {
+       if (seen.has(h0) || !isHalfEdgeLive(p, h0) || T.level[h0 >> 1] > lv) continue;
+       const c = walkRing(p, lv, h0);
+       for (const g of c) seen.add(g);
+@@ -1273,6 +1309,16 @@
+       }
+       if (best === outer) holes.push(i);
+     }
++    // A cycle inside another hole of this face lies in no region of it: that hole's own content (a coarser island inside a
++    // demoted ring, or a second demoted island nested in the first) belongs to a record further in, not to this one.
++    const own = holes.filter((i) => !holes.some((k) => {
++      if (k === i) return false;
++      const on = new Set<VertexId>(cycles[k].map((h) => T.origin[h]));
++      const v = cycles[i].map((h) => T.origin[h]).find((x) => !on.has(x));
++      return v !== undefined && insideDoubledRing(pts[k], 2 * p.vertices.x[v], 2 * p.vertices.y[v]);
++    }));
++    holes.length = 0;
++    holes.push(...own);
+     if ([outer, ...holes].some((i) => cycles[i].some((g) => recordOn(lv, g) !== undefined))) continue;
+     const f = allocFace(p, lv, { outer: lowestHalf(p, cycles[outer]), kind, owner, stage, parent });
+     if (holes.length > 0) setFaceHoles(p, lv, f, holes.map((i) => lowestHalf(p, cycles[i])));
+@@ -1320,6 +1366,19 @@
+   const ub = dest(p, hb);
+   if (ua === ub) return;
+   for (const h of outgoing(p, ua)) if (dest(p, h) === ub) return; // the restored edge would double an existing one
++  if (ROWONLY.has(v) && !nearRun(p, v, ua, ub)) return;
++  if ((globalThis as any).process?.env?.GUARD === '1' && ROWONLY.has(v)) {
++    (globalThis as any).__asked = ((globalThis as any).__asked ?? 0) + 1;
++    // the free strip: a stranger the restored edge would come within minEdge of keeps the vertex (its flag too)
++    const near1 = new Set([ua, ub, v]);
++    const Xg = p.vertices.x, Yg = p.vertices.y, r0 = p.lattice.minEdgeCm;
++    const G=globalThis as any; const view = G.process?.env?.VIEW === 'all' ? 9 : T.level[ea]; if (p.vertices.level[v] > T.level[ea]) G.__finerV = (G.__finerV ?? 0) + 1;
++    for (let w = 0; w < p.slots.vertex.top; w++) {
++      if (p.vertices.level[w] > view) continue;
++      if (near1.has(w) || !isVertexLive(p, w) || p.vertices.out[w] === -1) continue;
++      if (segmentCloserThan(Xg[w], Yg[w], Xg[ua], Yg[ua], Xg[ub], Yg[ub], r0)) { (globalThis as any).__guard = ((globalThis as any).__guard ?? 0) + 1; return; }
++    }
++  }
+   const m = T.level[ea] as Level;
+   const lv = p.vertices.level[v];
+   let keepA: boolean;
+Only in p7/plat/packages/kernel/src/tx: relevel.ts.orig
+diff -ru spec-wt/plat/packages/kernel/src/warp/warp.ts p7/plat/packages/kernel/src/warp/warp.ts
+--- spec-wt/plat/packages/kernel/src/warp/warp.ts	2026-12-22 19:19:52.343786066 +0000
++++ p7/plat/packages/kernel/src/warp/warp.ts	2026-12-22 19:43:41.440295514 +0000
+@@ -286,6 +286,7 @@
+   const m = T.level[g >> 1];
+   const R = p.roles;
+   const text = (e: HalfEdgeId): string => rowsOn(p, 'edge', e).filter((r) => R.level[r] === m).map((r) => `${R.kind[r]}/${R.entity[r]}/${R.ordinal[r]}`).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(';');
++  if ((globalThis as any).process?.env?.Q196 === '1') { const S = new Set(text(g).split(';').filter((x) => x !== '')); return text(h).split(';').some((x) => S.has(x)); }
+   return text(g) === text(h);
+ }
+ 

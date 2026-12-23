@@ -1,0 +1,19 @@
+export async function load(tree:string){ for(const y of Object.getOwnPropertySymbols(globalThis)) if(/jest|expect/i.test(String(y))) delete (globalThis as any)[y]; const W=`/home/user/maps-scratch/${tree}/plat/packages/kernel`;
+const TX=await import(`${W}/src/tx/index.ts`),IC=await import(`${W}/src/insert/insertChain.ts`),T=await import(`${W}/test/tx/support.ts`),A=await import(`${W}/src/arena/index.ts`),I=await import(`${W}/src/invariants/index.ts`),WP=await import(`${W}/src/warp/index.ts`);
+const wrap=(f:()=>any)=>{try{const r=f(); return r.ok?'ok':`REF ${r.code} ${r.detail}`;}catch(e:any){return 'THROW '+String(e.message).split('\n')[0];}};
+const k:any={tree,TX,IC,T,A,I,WP,new:()=>T.framed(),
+ put:(p:any,l:number,pts:number[][],e:string,role='invisible',cls='mandatory',extra:any[]=[])=>{k.placed=[];return wrap(()=>TX.tx(p,T.spec(l,+(process.env.RD??8)===8?{}:{rederivesFrom:0}),(o:any)=>{const x=IC.insertChain(o,pts.map(([x,y])=>T.pt(Math.round(x),Math.round(y))),[{role,entity:e},...extra],cls);if(x.ok)k.placed=x.value.placed.map((v:number)=>[p.vertices.x[v],p.vertices.y[v]]);return x;}));},
+ drop:(p:any,l:number,e:string,role='invisible')=>wrap(()=>TX.tx(p,T.spec(l,+(process.env.RD??8)===8?{}:{rederivesFrom:0}),(o:any)=>TX.removeEdges(o,{role,entity:e}))),
+ stretch:(p:any,l:number,e:string,a:number[],b:number[],role='invisible')=>wrap(()=>TX.tx(p,T.spec(l,+(process.env.RD??8)===8?{}:{rederivesFrom:0}),(o:any)=>TX.removeEdges(o,{chain:{role,entity:e},from:T.pt(a[0],a[1]),to:T.pt(b[0],b[1])}))),
+ rekey:(p:any,l:number,e:string,to:string,a?:number[],b?:number[],role='invisible')=>wrap(()=>TX.tx(p,T.spec(l,+(process.env.RD??8)===8?{}:{rederivesFrom:0}),(o:any)=>TX.retypeEdges(o,a?{chain:{role,entity:e},from:T.pt(a[0],a[1]),to:T.pt(b![0],b![1])}:{role,entity:e},[],[],{from:e,to}))),
+ warp:(p:any,l:number,d:number[],c:number[],h:number)=>wrap(()=>TX.tx(p,T.spec(l,+(process.env.RD??8)===8?{}:{rederivesFrom:0}),(o:any)=>WP.warp(o,{displacement:()=>({x:d[0],y:d[1]})},l,[T.pt(c[0]-h,c[1]-h),T.pt(c[0]+h,c[1]-h),T.pt(c[0]+h,c[1]+h),T.pt(c[0]-h,c[1]+h)]))),
+ probs:(p:any)=>[...T.allProblems(p),...I.hardProblems(I.checkCI(p)).map((x:any)=>typeof x==='string'?x:JSON.stringify(x))],
+ // edges of an entity as segments
+ segs:(p:any,e:string,role?:string)=>{const out:number[][]=[];const O=p.halfEdges.origin,X=p.vertices.x,Y=p.vertices.y;for(let q=0;q<p.slots.pair.top;q++)if(A.isHalfEdgeLive(p,2*q)&&A.rowsOn(p,'edge',2*q).some((r:number)=>A.idOf(p,p.roles.entity[r])===e&&(!role||A.roleInfo(p.roles.kind[r]).name===role)))out.push([X[O[2*q]],Y[O[2*q]],X[O[2*q+1]],Y[O[2*q+1]]]);return out;},
+ at:(p:any,x:number,y:number)=>{const v=T.vertexAtPoint(p,x,y);if(v<0)return 'gone';const R=p.roles;const tx=(r:number)=>`${A.idOf(p,R.entity[r])}/L${R.level[r]}`;return `L${p.vertices.level[v]} ${(p.vertices.flags[v]&A.VERTEX_SPLIT)?'SPLIT':'-'} rows[${A.rowsOn(p,'vertex',v).map((r:number)=>A.roleInfo(R.kind[r]).name+' '+tx(r))}] edges ${A.outgoing(p,v).map((h:number)=>`L${p.halfEdges.level[h>>1]}{${A.rowsOn(p,'edge',h).map(tx)}}`).join(' ')}`;},
+}; return k;}
+export const dseg=(x:number,y:number,s:number[])=>{const dx=s[2]-s[0],dy=s[3]-s[1],l=dx*dx+dy*dy;const t=l?Math.max(0,Math.min(1,((x-s[0])*dx+(y-s[1])*dy)/l)):0;return Math.hypot(x-s[0]-t*dx,y-s[1]-t*dy);};
+export const dist=(a:number[][],b:number[][])=>{let m=0;for(const s of a)for(const f of [0,.25,.5,.75,1]){const x=s[0]+(s[2]-s[0])*f,y=s[1]+(s[3]-s[1])*f;let d=Infinity;for(const q of b)d=Math.min(d,dseg(x,y,q));m=Math.max(m,d);}return m;};
+export const HEAD={WIDE:false,BEND:false,Q228:'off',GUARD:false,Q196:false,VIEW:false,RULE:'off',EMU:false,CAP:0};
+export const DRAFT={WIDE:true,BEND:true,Q228:'row',GUARD:true,Q196:true,VIEW:process.env.VIEW==='1',RULE:process.env.RULE??'every',EMU:true,OWN:process.env.OWN??'',CAP:+(process.env.CAP??0)};
+export const cfg=(c:any)=>Object.assign((globalThis as any).__cfg,c);

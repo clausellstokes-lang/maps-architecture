@@ -1,0 +1,27 @@
+diff --git a/plat/packages/kernel/src/arr/kerb.ts b/plat/packages/kernel/src/arr/kerb.ts
+index fa3babb3..8979c474 100644
+--- a/plat/packages/kernel/src/arr/kerb.ts
++++ b/plat/packages/kernel/src/arr/kerb.ts
+@@ -2254,7 +2254,10 @@ export function splitsOn(p: Plat, edges: readonly RouteEdge[][], spines: Readonl
+  * Read-only, on the open transaction's arena (the dry-run); the warnings are its insertions' (§3.7's split reads them).
+  */
+ export function kerb(tx: Overlay, face: FaceId, widths: SpineWidths): KernelResult<Ring[]> {
++  const G = globalThis as unknown as { __c?: Record<string, number> };
++  if (G.__c !== undefined) { G.__c.reads = (G.__c.reads ?? 0) + 1; G.__c.depth = (G.__c.depth ?? 0) + 1; }
+   const r = readKerb(tx, face, widths);
++  if (G.__c !== undefined) { G.__c.depth -= 1; const E = (globalThis as unknown as { __e?: unknown[] }).__e; if (E !== undefined) E.push([G.__c.trial ?? 0, r.ok ? r.value.kerb[0] : null]); }
+   if (!r.ok) return err(r.code, r.detail);
+   return ok(r.value.kerb, r.value.warnings);
+ }
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index 602fba1d..16c518bc 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -1367,6 +1367,7 @@ function refusalClass(ctx: ChainCtx, m: Pick<Mark, 'newPairs' | 'shared'>, a: Ve
+  * new and shared edge gaining each at the batch's level; `opts.knots` its vertex rows.
+  */
+ export function insertChain(tx: InsertTx, points: readonly { readonly x: number; readonly y: number }[], roles: readonly RoleRow[], cls: ChainClass, opts: InsertChainOpts = {}): KernelResult<ChainInsert> {
++  { const G = globalThis as unknown as { __c?: Record<string, number> }; if (G.__c !== undefined) { const k = (G.__c.depth ?? 0) > 0 ? 'trial' : 'own'; G.__c[k] = (G.__c[k] ?? 0) + 1; } }
+   // A stale overlay (its batch committed, rejected or rolled back by a throw) is a programming error: thrown here, before
+   // anything is read, charged or written — never a silent write outside a transaction (C-0294 (1), C-0302).
+   check(tx.closed !== true, 'the transaction is closed (committed or rejected)');

@@ -73,7 +73,9 @@ describe('mergeCollinear: the boundary as a region (N-56 (2))', () => {
 });
 
 describe('the perimeter is invariant under collinear splitting (N-56 (2); Q21)', () => {
-  it('seed 1165799859: the outline with its collinear vertices (31 → 42 points, simple, CCW) gives the clean outline’s perimeter byte for byte — the committed one', () => {
+  // The timeout covers two perimeters and one more overlay of the 31-point outline: at most 3.6 s in 53 three-worker runs
+  // beside three busy loops (Q209).
+  it('seed 1165799859: the outline with its collinear vertices (31 → 42 points, simple, CCW) gives the clean outline’s perimeter byte for byte — the committed one', { timeout: 120_000 }, () => {
     const k = kernel();
     const deg = collinear(OUTLINE_1165799859);
     expect([OUTLINE_1165799859.length, deg.length]).toEqual([31, 42]);

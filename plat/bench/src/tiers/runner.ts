@@ -104,8 +104,13 @@ export function nestedTierCall(unit: Unit): boolean {
   return unit.argv.some((a) => NESTED.test(a));
 }
 
-/** The effective size of each job under the switch, and the switch's record (§13.8's pre-decided fallback). */
+/**
+ * The effective size of each job under the switch, and the switch's record (§13.8's pre-decided fallback). Only the
+ * boolean `true` is on, for every caller: the switch is read once, and any other value (`false`, or a non-boolean forced
+ * past the type, such as `1` or `'yes'`) is OFF — every size as declared, `applied` the boolean false (N-16).
+ */
 export function applyFallback(jobs: readonly Job[], on: boolean): { sizes: Map<string, number | null>; record: FallbackRecord } {
+  const fb: boolean = on === true;
   const sizes = new Map<string, number | null>();
   const changed: FallbackRecord['changed'] = [];
   for (const j of jobs) {
@@ -115,13 +120,13 @@ export function applyFallback(jobs: readonly Job[], on: boolean): { sizes: Map<s
       continue;
     }
     let n = s.n;
-    if (on && (s.kind === 'fuzz' || s.kind === 'seeds')) {
+    if (fb && (s.kind === 'fuzz' || s.kind === 'seeds')) {
       n = Math.min(s.n, FALLBACK_SIZES[s.kind]); // never raised: a job already below the fallback keeps its size
       if (n !== s.n) changed.push({ job: j.name, kind: s.kind, from: s.n, to: n });
     }
     sizes.set(j.name, n);
   }
-  return { sizes, record: { applied: on, changed } };
+  return { sizes, record: { applied: fb, changed } };
 }
 
 /** §13.8's budget rule on one normalised figure: more than 10 % over its budget is over budget; exactly 10 % passes. */

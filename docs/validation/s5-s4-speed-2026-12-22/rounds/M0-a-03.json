@@ -1,0 +1,14 @@
+{
+ "id": "M0-a-03",
+ "tag": "s3",
+ "rows": "on Q129 (the cost of S5's walls) after the measured trial of J831.",
+ "scan": "packages/kernel/test",
+ "this": "WHAT THIS ROUND IS: one new file of the index folder, for scratch arenas alone. NO-SHIFT. ITS PLACE: after the item's round S2 (the index of the real arena), which it does not touch. THE PROTOTYPE of every line here is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch (child FA; the managing seat's own measurement, on the tree wip/seed-router @ 00a132cf); you may open it, and its figures are re-measured on YOUR base before they are quoted. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047): each line names the count that falls. ",
+ "lines": [
+  {
+   "line": "LINE 1 — a scratch overlay pays for an index built for a living document: levels, partitions, tombstones, home entries and a batch log, for an arena of one level that is thrown away.",
+   "evidence": "arr/winding.ts attaches `attachIndex` to each overlay; index reads and writes are 45 % of an overlay's time (the October profile), about a fifth with the grid in the patch (index/light.ts).",
+   "required_change": "A one-level grid over a scratch arena's vertices and edges, APPENDED TO AND NEVER EDITED: an entry is a hint, and a query reads the arena itself (slot live, point in the box, segment meeting it), each item once, in `query`'s canonical order. `query`, `indexAdd`, `indexChange` and `indexDelete` go to it where the arena carries one; a faces query on it answers empty and is an assertion in a debug build. PIN: on the overlay families every answer equals `query` over the dynamic grid, after splits, rollbacks and reused slots (a planted free and re-use of a slot among them). MUTANTS: the liveness test dropped; the stamp dropped; a long segment entered by its two end cells only. The export is by path, not in the folder's index."
+  }
+ ]
+}

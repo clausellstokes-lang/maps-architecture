@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { addRole, allocVertex, handleOfId, internId, isFaceLive, setFaceOwner } from '../../src/arena/index.js';
+import { ok } from '../../src/num/index.js';
+import { setOwner, tx } from '../../src/tx/index.js';
+import { openTx } from '../../src/tx/state.js';
+import { commit, framed, pt, spec } from './support.js';
+describe('N-s9-1', () => {
+  it('the detail names the lower point whichever row slot is lower', () => {
+    const said = (order: readonly [number, number][]): string => {
+      const p = framed();
+      const r = tx(p, spec(2), () => { for (const [x, y] of order) addRole(p, allocVertex(p, pt(x, y), 1), { role: 'junction', entity: `j:${x}` }, 2); return ok(null); });
+      return r.ok ? 'ok' : `${r.code}: ${r.detail}`;
+    };
+    const want = 'E_INVARIANT: a vertex at (500, 500) is coarser than every edge and row at it';
+    expect(said([[500, 500], [3500, 3500]])).toBe(want);
+    expect(said([[3500, 3500], [500, 500]])).toBe(want);
+  });
+});
+describe('N-s9c-4', () => {
+  it('a face re-owned with no log of its old owner: the record lists both', () => {
+    const p = framed();
+    let f = 0; while (!isFaceLive(p, 0, f)) f++;
+    commit(p, 0, (o) => setOwner(o, [f], 'terrain:old'));
+    const c = commit(p, 0, (o) => { setFaceOwner(p, 0, f, internId(p.handles, 'terrain:new')); openTx(o).log.faces[0].changed.push(f); return ok(null); });
+    expect(c.record?.owners).toEqual(['terrain:new', 'terrain:old']);
+    void handleOfId;
+  });
+});

@@ -1,0 +1,3022 @@
+{
+ "group": "plots",
+ "items": [
+  {
+   "id": "M1-label-01",
+   "title": "Label geometry: a LabelEntity per labelled thing, candidates and the spine rule",
+   "sections": [
+    "ARCHITECTURE.md §9.1 l.16021 to l.16068 (LabelEntity, QuarterNode, what is model and what is view)",
+    "ARCHITECTURE.md §9.3 Area labels l.16235 to l.16252 (simplify, hole-aware skeleton, clearance tree, longest path, the candidates in order)",
+    "ARCHITECTURE.md §9.3 Point labels l.16255",
+    "ARCHITECTURE.md §9.4 l.16264 (cap heights: the simplification length)",
+    "ARCHITECTURE.md §13.7 O13 (a) l.21045 (45 degrees; the smoothing step doubles)",
+    "ARCHITECTURE.md §5.2 F-SKELETON l.10185",
+    "ARCHITECTURE.md §9.7 T-ER-13 and T-ER-14 l.16434",
+    "ARCHITECTURE.md §13.2 T55-1 l.19484",
+    "ARCHITECTURE.md §8.5 Bands l.15203 (which kinds draw in which band)"
+   ],
+   "builds": "Builds the label geometry of S13a as model data: one LabelEntity for each district, quarter node, water body, major landmark and gate, and the title. It depends on the model only: no font, no zoom, no view rotation. Area labels: the entity's face rings (a node's from the union of its districts' faces) are simplified with the kernel's topology-preserving simplify to half the label's cap height at the coarsest stop of its band. The skeleton with use 'spine' and its validator give a graph; each edge's clearance is the lesser event time of its ends; a maximum spanning tree by clearance (ties by edge index) drops the narrow side of every hole. Candidates, in order: (1) the horizontal spine: over every pair of leaves of a tree of at most 64 leaves, the path with the largest length + horizontal extent; not offered above 64 leaves; (2) the longest path of the tree, by two passes; (3) that path cut to its central 80 %; (4) the straight line on the OBB axis; (5) the OBB arc. Each spine is smoothed (simplify, then centripetal Catmull-Rom, sampled at a fixed step) and tested: over any window of the label's length it turns at most 45 degrees; a miss doubles the smoothing step, three times at most, then the candidate is dropped. A failed skeleton takes the kernel's medial axis and is reported. Point labels get eight anchor offsets in a fixed order from east, counter-clockwise. Positions are rounded to centimetres. Priority is the kind's rank of the design, areaM2 the face area; lod bits are quarter nodes of the cut at the city band and districts at the district band, water, landmarks and gates from the city band. QuarterNode.spine is the first candidate. No face, an empty name or a zero-length spine gives no candidate and one report line. Skeleton events are charged to skeleton.events.",
+   "interfaces": [
+    "src/spines/index.ts: labelEntities(input: LabelGeometryInput): { entities: LabelEntity[]; quarterSpines: ReadonlyMap<Id, Polyline>; rungs: Record<SpineRung, number>; dropped: { id: Id; why: string }[] }",
+    "src/spines/area.ts: areaCandidates(rings: readonly PolygonCm[], opts: { capCm: Cm; labelLengthCm: Cm; maxLeaves: number }): { spines: Polyline[]; rung: SpineRung }; type SpineRung = 'skeleton' | 'medialAxis' | 'obbOnly' | 'none'",
+    "src/spines/tree.ts: clearanceTree(sk: SkeletonGraph): ClearanceTree; horizontalSpine(tree: ClearanceTree, maxLeaves: number): Polyline | null; longestPath(tree: ClearanceTree): Polyline",
+    "src/spines/turn.ts: maxTurnCdeg(line: Polyline, windowCm: Cm): Cdeg",
+    "src/spines/anchors.ts: pointAnchors(at: PointCm, halfCm: Cm): { p: PointCm; dirCdeg?: Cdeg }[]",
+    "src/spines/index.ts: interface LabelGeometryInput { districts: { id: Id; rings: PolygonCm[] }[]; quarters: readonly QuarterNode[]; water: { id: Id; rings: PolygonCm[] }[]; landmarks: { id: Id; at: PointCm; halfCm: Cm }[]; gates: { id: Id; at: PointCm; halfCm: Cm }[]; names: ReadonlyMap<Id, { name: NameRef; shortName?: NameRef }>; bandStopM: Record<LodBand, number> }"
+   ],
+   "extends": [
+    "@plat/model:LabelEntity",
+    "@plat/model:LabelKind",
+    "@plat/model:QuarterNode",
+    "@plat/model:LodBand",
+    "@plat/model:Polyline",
+    "@plat/model:PolygonCm",
+    "@plat/model:NameRef",
+    "@plat/kernel:simplify",
+    "@plat/kernel:skeleton",
+    "@plat/kernel:validateSkeleton",
+    "@plat/kernel:SkeletonGraph",
+    "@plat/kernel:medialAxis",
+    "@plat/kernel:catmullRom",
+    "@plat/kernel:sampleCubics",
+    "@plat/kernel:obb",
+    "@plat/kernel:booleans",
+    "@plat/kernel:dmath",
+    "@plat/labels:labelsFixture"
+   ],
+   "creates": [
+    "@plat/labels:labelEntities",
+    "@plat/labels:LabelGeometryInput",
+    "@plat/labels:areaCandidates",
+    "@plat/labels:SpineRung",
+    "@plat/labels:clearanceTree",
+    "@plat/labels:ClearanceTree",
+    "@plat/labels:horizontalSpine",
+    "@plat/labels:longestPath",
+    "@plat/labels:maxTurnCdeg",
+    "@plat/labels:pointAnchors"
+   ],
+   "tests": [
+    {
+     "id": "T55-1",
+     "what": "the first candidate is the horizontal spine on every face whose tree has at most 64 leaves, 2 000 faces; candidates byte-equal under four view rotations and 27 stops (no view input exists)",
+     "file": "plat/packages/testkit/test/labels/spines/horizontal.test.ts"
+    },
+    {
+     "id": "T-ER-13",
+     "what": "no entity, one item, an empty name, an unresolved name, a spine of length 0: nothing placed, reported, digests equal on two runs",
+     "file": "plat/packages/labels/test/spines/degenerate.test.ts"
+    },
+    {
+     "id": "T-ER-14",
+     "what": "a face below one glyph, a forced skeleton failure, a star of 200 leaves: each rung reached is counted, 0 errors",
+     "file": "plat/packages/labels/test/spines/rungs.test.ts"
+    },
+    {
+     "id": "spine-holes",
+     "what": "2 000 faces with 1 to 4 holes: 0 spines cross a hole; the spine passes on the wide side of each hole",
+     "file": "plat/packages/testkit/test/labels/spines/holes.property.test.ts"
+    },
+    {
+     "id": "O13 (a) unit",
+     "what": "every kept spine turns at most 45 degrees over any window of its label length, 2 000 faces",
+     "file": "plat/packages/testkit/test/labels/spines/turn.property.test.ts"
+    },
+    {
+     "id": "spine-inside",
+     "what": "at least 99 % of the band of cap height along each first candidate lies inside its face",
+     "file": "plat/packages/testkit/test/labels/spines/inside.property.test.ts"
+    },
+    {
+     "id": "spine-order",
+     "what": "rings given from another start vertex, or districts of a node in another order: byte-identical candidates",
+     "file": "plat/packages/labels/test/spines/order.test.ts"
+    },
+    {
+     "id": "CM-11 attack list",
+     "what": "hardening: a node of two disjoint parts; a face of 5 000 vertices; two leaves with equal score; coordinates at 8 388 607; the five engines on one CITY; a field of LabelEntity set by hand (pinned, hidden) must survive a re-derivation of another entity",
+     "file": "plat/packages/testkit/test/labels/spines/attacks.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "horizontal spine first on 100 % of trees of at most 64 leaves; candidates independent of the view",
+     "when": "pr",
+     "id": "T55-1"
+    },
+    {
+     "bar": "degenerate label entities: digests stable, 0 errors",
+     "when": "pr",
+     "id": "T-ER-13"
+    },
+    {
+     "bar": "every spine rung counted, 0 errors",
+     "when": "pr",
+     "id": "T-ER-14"
+    },
+    {
+     "bar": "0 spines across a hole, 2 000 faces",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "label entities of ways and addresses -> M2b",
+    "region groups, places, woods -> M3a",
+    "the save, load and migration clauses of T-ER-14 -> M2a"
+   ],
+   "dependsOn": [
+    "M1-con-10"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0023"
+   ],
+   "checker": "Order the tree edges by length instead of clearance: spine-holes must fail. Offer the horizontal spine above 64 leaves: T55-1 must fail. Look at the sheet of thirty districts with their five candidates drawn: the first must read left to right."
+  },
+  {
+   "id": "M1-label-02",
+   "title": "The font-metrics reader",
+   "sections": [
+    "ARCHITECTURE.md §9.2 Metrics l.16070 to l.16074 (the tables read; no contextual shaping; ligatures off)",
+    "ARCHITECTURE.md §9.2 Font features l.16075 to l.16083 (what is reported per face and the path it chooses)",
+    "ARCHITECTURE.md §11.1 SVG l.17230 (outlines from glyf)",
+    "ARCHITECTURE.md §17.2 l.22378 (TrueType-flavoured, unmodified files)",
+    "ARCHITECTURE.md §9.2 with the package line of section 14 l.21350 (the font-metrics reader is in labels)"
+   ],
+   "builds": "Reads a TrueType file from its bytes and answers what placement and the outline text need. Tables read: head, hhea, maxp, cmap (formats 4 and 12), hmtx, OS/2 for the cap height, kern format 0, GPOS pair adjustment formats 1 and 2 (class pairs, Latin script, default language), GSUB single substitution for smcp and onum, name, loca and glyf (simple and composite glyphs, nesting at most 5). FontMetrics gives, in font units: unitsPerEm, cap height, ascent and descent, the advance of a glyph, the kerning of a pair (GPOS first, kern only when GPOS has no pair lookup), the glyph of a code point, and the substituted glyph for small caps or old-style figures. featureReport says whether cmap, hmtx and glyf are present and whether smcp and onum exist, and names the path for small caps: the face's own lookup, the family's cut given as a second file, or capitals scaled to 0.75; and for figures: onum or the default ones. measureText turns a string, a size and a letter space into glyph ids with their positions as doubles; the sums are taken left to right, so every engine gives the same bits. No shaping, no ligature, no hinting. glyphOutline returns the closed contours with their quadratic points, in font units, composite glyphs resolved. A missing code point takes glyph 0 and is reported once per text. A file with a wrong magic word, a table outside the file, CFF outlines or a composite cycle is refused by the name of the table. All reads are bounds-checked. The tests build their own small face in code, so no font file is needed and nothing waits for M1-fonts-01.",
+   "interfaces": [
+    "src/metrics/index.ts: readFontMetrics(bytes: Uint8Array, opts?: { smallCapsCut?: Uint8Array }): FontReadResult",
+    "src/metrics/index.ts: type FontReadResult = { ok: true; metrics: FontMetrics; features: FontFeatureReport } | { ok: false; table: string; reason: string }",
+    "src/metrics/features.ts: interface FontFeatureReport { family: string; reservedName: string | null; cmap: boolean; hmtx: boolean; glyf: boolean; smcp: boolean; onum: boolean; smallCapsPath: 'smcp' | 'cut' | 'synthesised'; figuresPath: 'onum' | 'default' }",
+    "src/metrics/measure.ts: measureText(m: FontMetrics, text: string, opts: { sizeCm: number; letterSpaceEm: number; smallCaps: boolean; oldFigures: boolean }): MeasuredText; interface MeasuredText { glyphs: Uint16Array; xCm: Float64Array; widthCm: number; missing: number }",
+    "src/metrics/outline.ts: glyphOutline(m: FontMetrics, glyph: number): GlyphOutline; interface GlyphOutline { unitsPerEm: number; contours: { x: Int32Array; y: Int32Array; onCurve: Uint8Array }[] }",
+    "test/metrics/testface.ts: buildTestFace(spec): Uint8Array   // a face made in code: 12 glyphs, one kern pair, one class pair, smcp for a and b, one composite"
+   ],
+   "extends": [
+    "@plat/labels:FontMetrics"
+   ],
+   "creates": [
+    "@plat/labels:readFontMetrics",
+    "@plat/labels:FontReadResult",
+    "@plat/labels:FontFeatureReport",
+    "@plat/labels:measureText",
+    "@plat/labels:MeasuredText",
+    "@plat/labels:glyphOutline",
+    "@plat/labels:GlyphOutline"
+   ],
+   "tests": [
+    {
+     "id": "metrics-exact",
+     "what": "every advance, kern pair and cap height of the test face equals the number it was built with, 100 %",
+     "file": "plat/packages/labels/test/metrics/exact.test.ts"
+    },
+    {
+     "id": "metrics-cmap",
+     "what": "formats 4 and 12, a code point above 65 535, a missing one: glyph ids exact, the missing one is glyph 0 and counted",
+     "file": "plat/packages/labels/test/metrics/cmap.test.ts"
+    },
+    {
+     "id": "metrics-gpos",
+     "what": "a pair in both GPOS and kern takes GPOS; a class pair applies to every member",
+     "file": "plat/packages/labels/test/metrics/kerning.test.ts"
+    },
+    {
+     "id": "metrics-features",
+     "what": "the three small-caps paths and the two figure paths, each chosen by the file and never by a flag",
+     "file": "plat/packages/labels/test/metrics/features.test.ts"
+    },
+    {
+     "id": "metrics-outline",
+     "what": "simple and composite glyph contours equal the source points; a cycle is refused",
+     "file": "plat/packages/labels/test/metrics/outline.test.ts"
+    },
+    {
+     "id": "metrics-fuzz",
+     "what": "20 000 mutated files (bit flips, cut files, offsets past the end): a refusal or a reading, 0 throws, 0 hangs",
+     "file": "plat/packages/testkit/test/labels/metrics/fuzz.test.ts"
+    },
+    {
+     "id": "metrics-bits",
+     "what": "measureText of 500 strings gives equal doubles on two runs and in a worker",
+     "file": "plat/packages/testkit/test/labels/metrics/bits.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 differences to the built face on every advance, pair and outline point",
+     "when": "here"
+    },
+    {
+     "bar": "20 000 mutated files: 0 throws and 0 hangs",
+     "when": "here"
+    },
+    {
+     "bar": "the same reader over the 4 shipped files: cmap, hmtx and glyf present in 4 of 4",
+     "when": "after M1-fonts-01",
+     "id": "EX-29"
+    }
+   ],
+   "defers": [
+    "user faces -> M2b",
+    "scripts other than Latin -> M4"
+   ],
+   "dependsOn": [
+    "M1-con-10"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Let kern win over GPOS: metrics-gpos must fail. Remove one bounds check: the fuzz must find it. Confirm that no font file was added to the tree and that no library parses the face."
+  },
+  {
+   "id": "M1-label-03",
+   "title": "S13b: the placement engine",
+   "sections": [
+    "ARCHITECTURE.md §9.2 Zoom stops l.16084 to l.16093 (boxes at a stop; protected extents; which stop holds between stops)",
+    "ARCHITECTURE.md §9.2 The candidate set l.16094 to l.16101",
+    "ARCHITECTURE.md §9.2 The greedy l.16159 to l.16165 (the strict order, local evaluation, the memo)",
+    "ARCHITECTURE.md §9.2 the admission table l.16119 (public tier only at M1)",
+    "ARCHITECTURE.md §9.4 Legibility floors l.16264 and Halo l.16295",
+    "ARCHITECTURE.md §9.7 T-ER-18 l.16439",
+    "ARCHITECTURE.md §12.7 Labels l.18543",
+    "ARCHITECTURE.md §6.5 (3) l.11294 (the allowlist lint that covers labels)"
+   ],
+   "builds": "The decision engine of S13b for one zoom stop, as pure functions over LabelRows. candidateSet: every label row whose lodMask has the stop's band, not hidden, admitted. admit(knownTo, band) reads the reserved column; at M1 every row holds public, so every row is admitted; another value is an assertion (M1-C-0049). The strict order is priority descending, then areaM2 descending, then label id. A candidate has alternates, a list given by an AlternateSource: here the plain source (its stored spines in order, each at the size law, or its anchors); M1-label-04 registers the ladder in the same slot. Size law: cap height in px proportional to the square root of the area inside the band, never below the floor (7 px area, 6 px point) nor above 14 px. An alternate becomes one box per glyph: glyphs with their advances and kerning from the FontMetrics interface, at the size in world units (px x metres per px of the stop), set along the spine at the arc length, rotated by the chord direction, with the kernel's dmath. A candidate takes its first alternate that meets no placed higher candidate, no box of ObstacleSource.protectedExtents and no fixed pin; else it yields. decideStop evaluates locally: to decide c it first decides every higher candidate whose alternate boxes meet c's, on an explicit stack, and stores each result in the PlacementMemo keyed by (stop, label id, revision). The result does not depend on which root is asked first. The halo of a placed glyph takes RoleIndex.roleAt under the glyph's centre when the text colour passes the label floor on that role, else ground; the floor test is a function given by the caller. Glyph box tests use a uniform grid. A glyph count above 64 per label is cut to the short form, reported.",
+   "interfaces": [
+    "src/placement/candidates.ts: candidateSet(rows: LabelRows, stop: ZoomStop): LabelCandidate[]; admit(knownTo: number, band: LodBand): boolean; compareCandidates(a, b): number",
+    "src/placement/candidates.ts: interface LabelCandidate { row: number; id: string; priority: number; areaM2: number; revision: number; kind: number; from: 'row' | 'quarter' }",
+    "src/placement/alternates.ts: interface Alternate { rung: number; sizePx: number; glyphs: Uint16Array; at: Float64Array /* x, y, angle per glyph */; boxes: Float64Array }; type AlternateSource = (c: LabelCandidate, at: StopContext) => Iterable<Alternate>; plainAlternates: AlternateSource",
+    "src/placement/engine.ts: interface StopContext { stop: ZoomStop; rows: LabelRows; obstacles: ObstacleSource; roles: RoleIndex; fonts: FontMetrics; memo: PlacementMemo; alternates: AlternateSource; fixedPins: readonly Alternate[] }; decideStop(ctx: StopContext, roots?: readonly number[]): PlacedLabel[]; decideOne(ctx: StopContext, stack: number[]): boolean   // one unit; the job of M1-label-06 calls it",
+    "src/placement/engine.ts: interface PlacedLabel { id: string; alternate: number | 'yielded'; rung: number; sizePx: number; glyphs: Uint16Array; at: Float64Array; halo: Role[] }",
+    "src/placement/memo.ts: createPlacementMemo(): PlacementMemo; dropMemo(memo: PlacementMemo, boxes: readonly Box[], stop: ZoomStop): number"
+   ],
+   "extends": [
+    "@plat/labels:ObstacleSource",
+    "@plat/labels:RoleIndex",
+    "@plat/labels:FontMetrics",
+    "@plat/labels:PlacementMemo",
+    "@plat/labels:labelsFixture",
+    "@plat/model:LabelRows",
+    "@plat/model:LabelTable",
+    "@plat/model:ZoomStop",
+    "@plat/model:LodBand",
+    "@plat/model:Box",
+    "@plat/model:Role",
+    "@plat/kernel:dmath",
+    "@plat/kernel:createGrid",
+    "@plat/kernel:gridCandidates",
+    "@plat/kernel:gridInsert"
+   ],
+   "creates": [
+    "@plat/labels:candidateSet",
+    "@plat/labels:admit",
+    "@plat/labels:compareCandidates",
+    "@plat/labels:LabelCandidate",
+    "@plat/labels:Alternate",
+    "@plat/labels:AlternateSource",
+    "@plat/labels:plainAlternates",
+    "@plat/labels:StopContext",
+    "@plat/labels:decideStop",
+    "@plat/labels:decideOne",
+    "@plat/labels:PlacedLabel",
+    "@plat/labels:createPlacementMemo",
+    "@plat/labels:dropMemo"
+   ],
+   "tests": [
+    {
+     "id": "T-ER-18",
+     "what": "a fixture row of each kind: landmark admitted at its band and ordered by the priority list; the kinds of later milestones are refused by name in the rows check",
+     "file": "plat/packages/labels/test/placement/kinds.test.ts"
+    },
+    {
+     "id": "greedy-free",
+     "what": "2 000 random label sets of up to 300 rows: 0 collisions, 0 overlaps with a protected extent",
+     "file": "plat/packages/testkit/test/labels/placement/free.property.test.ts"
+    },
+    {
+     "id": "greedy-local",
+     "what": "each label asked first in turn, 200 sets: byte-identical placement for every root order",
+     "file": "plat/packages/testkit/test/labels/placement/local.property.test.ts"
+    },
+    {
+     "id": "greedy-reference",
+     "what": "equal to a plain whole-list greedy written in the test, 2 000 sets",
+     "file": "plat/packages/testkit/test/labels/placement/reference.test.ts"
+    },
+    {
+     "id": "stop-monotone",
+     "what": "a placement of stop k has 0 collisions when read at every scale down to stop k + 1",
+     "file": "plat/packages/labels/test/placement/between.test.ts"
+    },
+    {
+     "id": "memo",
+     "what": "a second decision with the memo makes 0 box tests; dropMemo on one box re-decides only labels it can touch",
+     "file": "plat/packages/labels/test/placement/memo.test.ts"
+    },
+    {
+     "id": "floors",
+     "what": "no placed area label under 7 px cap height and none above 14 px; no point label under 6 px",
+     "file": "plat/packages/labels/test/placement/floors.test.ts"
+    },
+    {
+     "id": "halo",
+     "what": "over a role the text fails on, the halo is ground",
+     "file": "plat/packages/labels/test/placement/halo.test.ts"
+    },
+    {
+     "id": "labels-reader",
+     "what": "runs on labelsFixture with stub obstacles and roles; nothing of @plat/render is imported",
+     "file": "plat/packages/labels/test/placement/contract.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "label kinds admitted and ordered as stated, 0 differences",
+     "when": "pr",
+     "id": "T-ER-18"
+    },
+    {
+     "bar": "0 collisions and 0 protected overlaps on 2 000 sets",
+     "when": "here"
+    },
+    {
+     "bar": "one stop within the budget the bar table names for R12-16 (2 ms for 2 000 candidates)",
+     "when": "timing-phase",
+     "id": "R12-16"
+    }
+   ],
+   "defers": [
+    "the knowledge filter, its key and its reader -> M3a",
+    "addresses and way labels -> M2b",
+    "rotated views -> M2a"
+   ],
+   "dependsOn": [
+    "M1-con-10"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0049"
+   ],
+   "checker": "Swap area and id in the order: greedy-reference must fail. Use Math.cos for the glyph angle: the lint must refuse it. Open the drawn fixture sheet and check that no name covers a gate."
+  },
+  {
+   "id": "M1-label-05",
+   "title": "Map furniture and the first view framing",
+   "sections": [
+    "ARCHITECTURE.md §9.5 Scale bar l.16319",
+    "ARCHITECTURE.md §9.5 Compass l.16321 to l.16332 (the draw, the eight places, the score, the tie order)",
+    "ARCHITECTURE.md §9.5 Grid l.16333",
+    "ARCHITECTURE.md §9.5 Title l.16337",
+    "ARCHITECTURE.md §9.5 Legend l.16344",
+    "ARCHITECTURE.md §9.5 Framing l.16395 to l.16405 (the circle, the 95th percentile, the limit)",
+    "ARCHITECTURE.md §8.8 the zoom-out limit l.15421",
+    "ARCHITECTURE.md §8.2 LabelStyle l.13805",
+    "ARCHITECTURE.md §15.2 O6 l.22004",
+    "ARCHITECTURE.md §9.7 T-ER-15 l.16436",
+    "ARCHITECTURE.md §6.1 style.compass l.10679"
+   ],
+   "builds": "Pure functions that describe the map furniture; the marks are drawn by M1-ren-09 and the app. Each takes the view in metres per CSS px and the viewport in px, and returns positions in px with shapes as polylines and texts, so a screen and an SVG draw the same thing. lengthBar: the longest length of the 1-2-5 sequence that fits 160 px, in metres or feet, major and minor ticks, its px length exactly length / metres per px. mapGrid: none, square, hex or mesh; the default cell is the round length nearest a tenth of the view's short side; it fades out below 12 px a cell; the skip-water flag is passed on for the emitter to clip. compassRose: eight rays with an ink and a paper half, proportions drawn on style.compass, keyed by the town root's entity key with that concern's salt; north is up in the model. placeCompass scores the four corners and four edge midpoints, 24 px inside, from the coverage record of each box (labels x 3, protected x 3, buildings x 1, ways x 1, water x 0.2) plus 0.5 x nearness to the view's centre; the least wins, ties in the order NE, NW, SE, SW, N, E, S, W. placeTitle takes the emptiest free corner by the same record; its text is the title label entity, its size word the rung's; the population is rounded by the plate cell. legendRows joins the ladder's numbered rows and the symbol key of the kinds drawn, and stands in the emptiest corner left. framingCircle: the centre of the settlement, radius = 1.08 x the larger of the outer enceinte's radius and the 95th percentile of footprint distances, at least 200 m; a limit given by the caller caps the scale. With no coverage answer (an empty list) every score is the nearness term, so the places are still defined. The weights and px sizes are cells of the style sheet's label and plate rows. Nothing here enters a digest.",
+   "interfaces": [
+    "src/furniture/scale.ts: lengthBar(mPerPx: number, units: 'm' | 'ft', maxPx: number): LengthBar; interface LengthBar { lengthM: number; px: number; major: number[]; minor: number[]; labels: string[] }",
+    "src/furniture/grid.ts: mapGrid(view: ViewBox, opts: { kind: 'none' | 'square' | 'hex' | 'mesh'; cellM?: number; skipWater: boolean }): MapGrid",
+    "src/furniture/compass.ts: compassRose(stream: Stream): CompassRose; placeCompass(cover: (box: BoxPx) => Coverage, view: ViewBox, sizePx: number): CompassPlace",
+    "src/furniture/title.ts: placeTitle(cover, view: ViewBox, sizePx: { w: number; h: number }, taken: readonly BoxPx[]): BoxPx; titleLines(title: string, rung: Rung, population: number, roundTo: number): string[]",
+    "src/furniture/legend.ts: legendRows(ladder: readonly { number: number; text: string }[], kinds: readonly { semantic: string; words: string }[]): LegendRow[]",
+    "src/furniture/framing.ts: framingCircle(input: { centre: PointCm; enceinteRadiusCm: Cm | null; footprintDistancesCm: readonly Cm[]; percentile?: 0.95 | 0.85; limitRadiusCm?: Cm }): { centre: PointCm; radiusCm: Cm }",
+    "src/furniture/index.ts: placeFurniture(input): FurniturePlan   // title, compass, scale bar, legend, in this order, 0 overlaps"
+   ],
+   "extends": [
+    "@plat/labels:ObstacleSource",
+    "@plat/model:LabelEntity",
+    "@plat/model:Rung",
+    "@plat/model:PointCm",
+    "@plat/model:TOWN_ROOT",
+    "@plat/model:ViewState",
+    "@plat/kernel:Stream",
+    "@plat/kernel:CONCERNS",
+    "@plat/kernel:dmath"
+   ],
+   "creates": [
+    "@plat/labels:lengthBar",
+    "@plat/labels:LengthBar",
+    "@plat/labels:mapGrid",
+    "@plat/labels:MapGrid",
+    "@plat/labels:compassRose",
+    "@plat/labels:CompassRose",
+    "@plat/labels:placeCompass",
+    "@plat/labels:placeTitle",
+    "@plat/labels:titleLines",
+    "@plat/labels:legendRows",
+    "@plat/labels:LegendRow",
+    "@plat/labels:framingCircle",
+    "@plat/labels:placeFurniture",
+    "@plat/labels:FurniturePlan",
+    "@plat/labels:ViewBox",
+    "@plat/labels:BoxPx"
+   ],
+   "tests": [
+    {
+     "id": "T-ER-15",
+     "what": "a one-district town, a town of 3 buildings, no building at all, no enceinte: title, compass and scale bar placed 100 %, radius at least 200 m, the one district named in the plan",
+     "file": "plat/packages/labels/test/furniture/empty.test.ts"
+    },
+    {
+     "id": "O6 (c)",
+     "what": "scale bar and grid within 0.5 % of true length at 27 stops, metres and feet",
+     "file": "plat/packages/labels/test/furniture/scale.test.ts"
+    },
+    {
+     "id": "compass-place",
+     "what": "each of the eight places wins on a fixture made for it; equal scores follow the stated order",
+     "file": "plat/packages/labels/test/furniture/compass.test.ts"
+    },
+    {
+     "id": "compass-seed",
+     "what": "the same town gives the same rose after save and reload of its keys; another salt changes it; 0 model digests move",
+     "file": "plat/packages/labels/test/furniture/rose.test.ts"
+    },
+    {
+     "id": "no-overlap",
+     "what": "title, compass, scale bar and legend never overlap at 6 viewport sizes from 360 x 640 to 2560 x 1440 px",
+     "file": "plat/packages/labels/test/furniture/overlap.test.ts"
+    },
+    {
+     "id": "framing",
+     "what": "the circle holds at least 95 % of footprints; a limit radius caps it; the 85 % form is smaller",
+     "file": "plat/packages/labels/test/furniture/framing.test.ts"
+    },
+    {
+     "id": "legend",
+     "what": "the legend covers every drawn semantic of a fixture list (O12 (d)), 0 missing",
+     "file": "plat/packages/labels/test/furniture/legend.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "one-district and few-building maps keep title and furniture, 100 %",
+     "when": "pr",
+     "id": "T-ER-15"
+    },
+    {
+     "bar": "a 100 m bar within 0.5 % at every stop",
+     "when": "here",
+     "id": "O6 (c)"
+    },
+    {
+     "bar": "the first view inside the zoom-out limit on 3 rungs x 4 water settings, 0 outside",
+     "when": "after M1-ren-11"
+    }
+   ],
+   "defers": [
+    "the emblem, the ruler, numbered markers and the furniture tray -> M3b",
+    "dragging and pinning the compass, thematic legend rows -> M2b",
+    "the camp and crisis framing -> M3b"
+   ],
+   "dependsOn": [
+    "M1-con-10"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Take the ties in list order from SW: compass-place must fail. Drop the 200 m floor: T-ER-15 must fail. Open the SVG sheet of the furniture on an empty and on a full map, and the town picture when M1-pic-01 is in the tree."
+  },
+  {
+   "id": "M1-name-01",
+   "title": "The naming engine and the per-name naming records",
+   "sections": [
+    "ARCHITECTURE.md §10.4 The naming engine l.17130 to l.17136 (rules with modifiers, feature guards, weighted decks, article agreement)",
+    "ARCHITECTURE.md §9.6 Uniqueness l.16407 to l.16418 (id order, eight attempts, then a suffix)",
+    "ARCHITECTURE.md §2.8 NamingRecord l.3595 and l.3744 (slices, salt, epoch)",
+    "ARCHITECTURE.md §6.1 naming, naming.quarter l.10672 (the streams and the cap of 8)",
+    "ARCHITECTURE.md §6.3 l.10950 (a name is drawn only in its cases)",
+    "ARCHITECTURE.md §9.7 T-ER-16 l.16437",
+    "ARCHITECTURE.md §13.7 O13 (c) l.21046 (the guard radius)",
+    "V11 §3.20.1 l.3536 to l.3544 (the slices)"
+   ],
+   "builds": "Implements the NamingEngine of the content contract: name(input, draw) draws one name and its record; draw(attempt) is the caller's stream, so the engine never builds one. A grammar slice is a set of weighted rules; a rule has a guard over the input's features, a pattern of symbols and modifiers (capital, article, plural, possessive) and a list of corpora. Evaluation: collect the rules whose guard holds, in row-key order; draw one by weight; expand its symbols left to right, each symbol one draw from its list; apply the modifiers in written order. The caller's stream is on the naming concern (naming.quarter for quarter nodes), keyed by the entity's lineage. A guard on a feature type admits the rule only when the feature lies within the slice's cell settings/radiusM (250 m). A rule set with no candidate gives the kind's plain word and the report line W_NAME_PLAIN; a kind without a row does the same. Uniqueness is per scope: districts, quarters and water bodies in the town, tier-1 ways in the town, other ways in their district. The caller names entities in id order; a repeated name is drawn again with attempt 1 to 8, then takes the suffix of the grammar's suffix row. A reserved name (from the creation prefix) is entered before any draw and is never changed; the generated one gives way. The short form comes from the rule's short pattern, else it is absent. The NamingRecord lists every slice read (rule row, weights, one slice per corpus field), the salt used and the epoch. A name text is at most 64 UTF-8 bytes; a longer expansion counts as a repeat. The engine has no arena, no kernel batch, no work counter: its loops are bounded by the rule length and by 8 attempts. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "interfaces": [
+    "src/naming/index.ts: namingEngine(tables: TableView, culture: CultureKey, scope: NameScope, opts?: { salt?: number; epoch?: number }): NamingEngine",
+    "src/naming/engine.ts: NamingEngine.name(input: NamingInput, draw: (attempt: number) => Stream): DrawnName; interface DrawnName { text: string; shortText?: string; record: NamingRecord; attempt: number; plain: boolean }   // the result type of the contract",
+    "src/naming/unique.ts: createNameScope(reserved: Iterable<{ scope: string; text: string }>): NameScope; interface NameScope { taken(scope: string, text: string): boolean; take(scope: string, text: string): void }",
+    "src/naming/grammar.ts: checkGrammar(tables: TableView): string[]   // unknown symbol, unreachable rule, missing plain word, a guard on an unknown feature"
+   ],
+   "extends": [
+    "@plat/content:NamingEngine",
+    "@plat/content:NamingInput",
+    "@plat/content:CultureKey",
+    "@plat/content:contentFixture",
+    "@plat/tables:TableView",
+    "@plat/tables:SettingPack",
+    "@plat/model:NamingRecord",
+    "@plat/model:NameRef",
+    "@plat/model:SliceRef",
+    "@plat/model:LineageHash",
+    "@plat/kernel:Stream",
+    "@plat/kernel:CONCERNS",
+    "@plat/kernel:attemptCap",
+    "@plat/tables:sourceView"
+   ],
+   "creates": [
+    "@plat/content:namingEngine",
+    "@plat/content:DrawnName",
+    "@plat/content:NameScope",
+    "@plat/content:createNameScope",
+    "@plat/content:checkGrammar"
+   ],
+   "tests": [
+    {
+     "id": "T-ER-16",
+     "what": "a feature with no word row takes the plain word and one report line; a reserved name equal to a generated one is kept and the generated one is drawn again, 200 of 200",
+     "file": "plat/packages/content/test/naming/edges.test.ts"
+    },
+    {
+     "id": "unique",
+     "what": "5 000 entities in one scope over a small grammar: 0 repeats; no entity uses more than 8 attempts and 1 suffix",
+     "file": "plat/packages/content/test/naming/unique.test.ts"
+    },
+    {
+     "id": "guards",
+     "what": "a rule on a gate is never chosen with the gate at 251 m and can be at 249 m, 10 000 draws",
+     "file": "plat/packages/content/test/naming/guards.test.ts"
+    },
+    {
+     "id": "record",
+     "what": "the record names every slice read: a changed cell in a listed slice can change the name, a changed cell in any other slice never does (all cells of a fixture grammar)",
+     "file": "plat/packages/content/test/naming/record.test.ts"
+    },
+    {
+     "id": "size",
+     "what": "records average at most 40 bytes a name encoded, 5 000 names",
+     "file": "plat/packages/content/test/naming/size.test.ts"
+    },
+    {
+     "id": "independent",
+     "what": "adding, dropping or renaming one entity outside a scope moves 0 names in it",
+     "file": "plat/packages/content/test/naming/independent.test.ts"
+    },
+    {
+     "id": "grammar-check",
+     "what": "each fault of checkGrammar planted once: each found; the shipped grammar has 0",
+     "file": "plat/packages/content/test/naming/grammar.test.ts"
+    },
+    {
+     "id": "CM-11 attack list",
+     "what": "hardening: requests given out of id order (refused or sorted, stated); a grammar with a cycle (refused at load); a name of 65 bytes; combining marks and a right-to-left word in a user list; two hosts byte-equal",
+     "file": "plat/packages/testkit/test/content/naming/attacks.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "plain word and kept name as stated, 0 failures",
+     "when": "pr",
+     "id": "T-ER-16"
+    },
+    {
+     "bar": "0 repeated names in any scope over 5 000 entities",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "renames, rerolls and carried names -> M2a",
+    "epoch renames and name history -> M6-E",
+    "syllable and Markov generators from user lists -> M3a",
+    "descriptions of buildings and districts, persons' names -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-07",
+    "M1-tab-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0016"
+   ],
+   "checker": "Key the draw by the entity address instead of its lineage: independent or the renumbering case must fail. Leave one corpus slice out of the record: the record test must fail. Read forty names of one town aloud: none may be a word list row with a missing symbol."
+  },
+  {
+   "id": "M1-name-02",
+   "title": "S13a: names for every node of the quarter tree, districts, ways, water, landmarks and gates",
+   "sections": [
+    "ARCHITECTURE.md §4.10 l.8780 to l.8800 (S13a names every node, district, way, landmark, water; a town with no feature; the one-district town)",
+    "ARCHITECTURE.md §4.5 Quarters l.6862 to l.6874 (the tree and its cut)",
+    "ARCHITECTURE.md §9.6 l.16407 to l.16430 (names, order, uniqueness)",
+    "ARCHITECTURE.md §10.4 l.17136 (local names; the way context from M1)",
+    "ARCHITECTURE.md §4.13 EP-13 l.9784",
+    "V01 §2.3 l.555 (WayNamingContext)",
+    "V01 §3.7.2 l.1515 to l.1535 (how each feature is read)",
+    "V01 §3.14 l.2201 and l.2202 (the four naming columns)",
+    "V01 §8.1 l.3395"
+   ],
+   "builds": "Fills the S13a slot: it runs nameTown, then labelEntities of M1-label-01 with the names, and hands names, label entities and the quarter spines to the model's records. nameTown reads the committed records and writes a NameRef and a NamingRecord for the settlement (slice settlement, only when the recipe gives no name) and for each water body, castle, precinct and other landmark, gate, district, quarter node and way, in this order, so a later name can use an earlier one; inside a kind the order is id order. The engine is content's; this item gives it the streams (naming, and naming.quarter for quarter nodes) keyed by lineage. Contexts: a district reads its kind, its naming feature, the features within the slice's settings/radiusM, its band; a quarter node reads the head of its largest member (area, ties by id) and the members' kinds; a leaf node whose quarter is one district takes the district's name, once, with no second draw. For each way wayNamingContexts builds the WayNamingContext: shape from the course (ring, curved when an arc spans at least name.curvedShare of the length, bent when a corner of at least name.bentDeg is kept, else straight); to from Way.from and Way.to; landmark = a reservation within name.landmarkM of its frontage; trade = the class family with at least name.tradeShare of the uses fronting it; band = the most common fronting band; water, slopePct (slopeP95), and the district's identity left absent at M1. placeOnIt and terraceIndex stay absent until M5. Every way gets a name and a record; none gets a label entity (M1-C-0023). Names from the creation prefix are reserved first: s13aSlot reads the key creation, takes the naming list of prefixClaims and hands it to nameTown as reserved. Outcomes at the limits: a kind with no entity names nothing and writes no line; a way with no feature takes a proper name; one district gives one name for the district and its root node; a grammar rule set that is empty gives the plain word, reported. The output goes to the records digest through the records writer. No geometry is read beyond lengths and distances, and none is written.",
+   "interfaces": [
+    "src/names/index.ts: s13aSlot   // filled here: nameTown, then labelEntities of src/spines",
+    "src/names/town.ts: nameTown(input: NameTownInput, engine: NamingEngine, draw: (entity: Id, quarter: boolean, attempt: number) => Stream): NameTownResult",
+    "src/names/town.ts: interface NameTownInput { town: { id: Id; given?: string }; water: readonly WaterBody[]; landmarks: readonly Landmark[]; gates: readonly Gate[]; districts: readonly District[]; quarters: readonly QuarterNode[]; ways: readonly WayFacts[]; reserved: readonly { scope: string; text: string }[]; constants: { landmarkM: number; tradeShare: number; curvedShare: number; bentCdeg: Cdeg } }",
+    "src/names/town.ts: interface NameTownResult { names: ReadonlyMap<Id, { name: NameRef; shortName?: NameRef; record: NamingRecord }>; plain: Id[]; suffixed: Id[] }",
+    "src/names/ways.ts: interface WayFacts { way: Way; course: readonly PointCm[]; arcs: { fromCm: Cm; toCm: Cm }[]; frontingUses: { family: string; weight: number }[]; frontingBands: string[]; nearReservations: { id: Id; cls: string; distanceCm: Cm }[]; water: boolean; slopeP95: number }; wayNamingContexts(ways: readonly WayFacts[], constants): ReadonlyMap<Id, WayNamingContext>"
+   ],
+   "extends": [
+    "@plat/labels:s13aSlot",
+    "@plat/labels:labelEntities",
+    "@plat/content:NamingEngine",
+    "@plat/content:NamingInput",
+    "@plat/content:namingEngine",
+    "@plat/content:createNameScope",
+    "@plat/content:contentFixture",
+    "@plat/model:WayNamingContext",
+    "@plat/model:QuarterNode",
+    "@plat/model:District",
+    "@plat/model:Way",
+    "@plat/model:Gate",
+    "@plat/model:WaterBody",
+    "@plat/model:NamingRecord",
+    "@plat/model:NameRef",
+    "@plat/tables:TableView",
+    "@plat/content:prefixClaims"
+   ],
+   "creates": [
+    "@plat/labels:nameTown",
+    "@plat/labels:NameTownInput",
+    "@plat/labels:NameTownResult",
+    "@plat/labels:WayFacts",
+    "@plat/labels:Landmark",
+    "@plat/labels:wayNamingContexts"
+   ],
+   "tests": [
+    {
+     "id": "EP-13",
+     "what": "no water, no gate, no landmark; one district; a way with no feature; at the three rungs: the stated outcome each time, 0 failures",
+     "file": "plat/packages/labels/test/names/limits.test.ts"
+    },
+    {
+     "id": "every-way",
+     "what": "every way, district, quarter node, water body, landmark and gate has a name and a NamingRecord, 100 %; the label rows contain 0 way rows",
+     "file": "plat/packages/testkit/test/labels/names/total.test.ts"
+    },
+    {
+     "id": "O13 (c) unit",
+     "what": "a name that names a gate, a bridge or a temple has one within 250 m, 100 % of 20 fixture towns",
+     "file": "plat/packages/testkit/test/labels/names/feature.test.ts"
+    },
+    {
+     "id": "way-context",
+     "what": "one fixture way per feature value of the context: each read as V01 states, 14 of 14",
+     "file": "plat/packages/labels/test/names/context.test.ts"
+    },
+    {
+     "id": "unique",
+     "what": "0 repeats among districts, quarters and water in a town, tier-1 ways in a town, other ways in a district",
+     "file": "plat/packages/labels/test/names/unique.test.ts"
+    },
+    {
+     "id": "one-draw",
+     "what": "a one-district town: 1 draw for the district and its root node",
+     "file": "plat/packages/labels/test/names/one.test.ts"
+    },
+    {
+     "id": "order",
+     "what": "the input lists shuffled: the same names, 100 of 100",
+     "file": "plat/packages/labels/test/names/order.test.ts"
+    },
+    {
+     "id": "reader-contract",
+     "what": "runs on labelsFixture and contentFixture with a stub engine: no import of the engine's code",
+     "file": "plat/packages/labels/test/names/contract.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "S13a with no nameable feature or one district: the stated outcome, 0 per 1 000",
+     "when": "pr",
+     "id": "EP-13"
+    },
+    {
+     "bar": "100 % of ways with a naming record, 0 way label rows",
+     "when": "here"
+    },
+    {
+     "bar": "S13a within the budget the bar table names (12 ms at CITY, with M1-label-01)",
+     "when": "timing-phase"
+    }
+   ],
+   "defers": [
+    "path labels of ways -> M2b",
+    "names from a district's identity and character -> M2b",
+    "names of squares, yards and greens -> M5",
+    "address numbers and descriptions -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-10",
+    "M1-con-07",
+    "M1-con-04",
+    "M1-name-01",
+    "M1-label-01",
+    "M1-cre-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0023"
+   ],
+   "checker": "Name ways before gates: a street to a gate can no longer read its name, so O13 (c) unit or the way-context test must fail. Give the leaf node its own draw: one-draw must fail. Print the names of one CITY and one one-district TOWN and read them."
+  },
+  {
+   "id": "M1-plot-01",
+   "title": "S10 step (0): the shared-edge bands",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S10 (step 0) l.7609 to l.7626 (what is built, for whom, one eager step, the closing rebuild of the L3 partitions)",
+    "ARCHITECTURE.md §4.5 The margin band l.6828 (2 m on each side of the perimeter and of a shared reservation boundary)",
+    "ARCHITECTURE.md §4.8 Wall strips l.8440 to l.8465 (the band half, the inner setback, the outer setback and glacis; both sides unbuildable)",
+    "ARCHITECTURE.md §4.8 Towers l.8490 (a footprint built per side of the wall by this step)",
+    "ARCHITECTURE.md §3.7 Insets l.5367 (bandUnion with the band role; a band never straddles its L1 edge)",
+    "ARCHITECTURE.md §3.3 pool step 1 and 3 l.4670 to l.4712 (why this is before the freeze)",
+    "ARCHITECTURE.md §12.4 row S10 (0) l.18340 (5 ms at CITY)"
+   ],
+   "builds": "Builds the L3 faces that two districts share, once, before the pool's freeze. Input: every wall trace with its thickness and its strip faces, the tower and gatehouse footprint plans of S7, a castle's curtain in the same form, and the chains that need a margin band (the settlement perimeter, and a reservation boundary two districts share without a way). Output: one callback L3 batch and the face references by owner. Order inside the batch: traces in enceinte lineage order, then margin chains in chain lineage order. Per trace: (1) bandUnion over the trace with half-width = thickness / 2 and role band on both sides at once, so each side holds its own half; (2) the rest of the inner strip is retyped residue setback; the rest of the outer strip is residue glacis, or ditch or berm where the trace input marks the stretch so; (3) each tower and gatehouse, in ordinal order, is claimed ring by ring on each side with claimSubFace, owner the tower or the gate. Per margin chain: bandUnion with the half-width of district.json marginBandHalfM, typed residue, backland inside and headland outside. The step ends with the rebuild of the dirty L3 partitions. No draw is made. No L1 or L2 edge changes: a kernel answer that would change one is refused and reported. Work is charged to the step's counter (its law is in workLimits.json) per face handled; at the limit the remaining tower parts are left out and reported work_cut, never a band or a margin. A tower part the kernel refuses (E_DEGENERATE, E_BELOW_MIN_EDGE) is left out and reported with its tower id. A band that is refused is a bugs entry and its strip stays residue setback, so nothing is built on it. An unwalled town gives margin bands only; no input gives an empty batch. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "interfaces": [
+    "src/bands/index.ts: eagerBands(o: Overlay, input: EagerBandsInput, opts?: { workLimit?: number }): KernelResult<EagerBandsResult>",
+    "src/bands/types.ts: interface EagerBandsInput { traces: { enceinte: Id; chain: ChainRef; thicknessCm: Cm; inner: readonly FaceId[]; outer: readonly FaceId[]; outerKind: 'glacis' | 'ditch' | 'berm'; parts: { owner: Id; kind: 'tower' | 'gatehouse'; ring: PolygonCm }[] }[]; margins: { owner: Id; chain: ChainRef; faces: readonly FaceId[] }[]; marginHalfCm: Cm }",
+    "src/bands/types.ts: interface EagerBandsResult { bands: ReadonlyMap<Id, FaceRef>; glacis: ReadonlyMap<Id, FaceRef>; footprints: ReadonlyMap<Id, FaceRef>; margins: ReadonlyMap<Id, FaceRef>; leftOut: { owner: Id; why: string }[]; faces: number }",
+    "src/bands/margins.ts: marginBands(o: Overlay, margins: EagerBandsInput[\"margins\"], halfCm: Cm): KernelResult<ReadonlyMap<Id, FaceRef>>"
+   ],
+   "extends": [
+    "@plat/kernel:bandUnion",
+    "@plat/kernel:claimSubFace",
+    "@plat/kernel:setFaceOwner",
+    "@plat/kernel:retypeEdges",
+    "@plat/kernel:rebuildDirty",
+    "@plat/kernel:charge",
+    "@plat/kernel:tx",
+    "@plat/kernel:faceNeighbours",
+    "@plat/kernel:FACE_KIND_RESIDUE",
+    "@plat/model:Enceinte",
+    "@plat/model:Tower",
+    "@plat/model:FaceRef",
+    "@plat/model:ChainRef",
+    "@plat/plots:s10BandsSlot",
+    "@plat/tables:loadTable",
+    "@plat/tables:sourceView"
+   ],
+   "creates": [
+    "@plat/plots:eagerBands",
+    "@plat/plots:EagerBandsInput",
+    "@plat/plots:EagerBandsResult",
+    "@plat/plots:marginBands"
+   ],
+   "tests": [
+    {
+     "id": "bands-both-sides",
+     "what": "a straight and a curved trace between two districts: each side has its own half-band; the two halves tile the band; 0 faces straddle the trace",
+     "file": "plat/packages/plots/test/bands/both-sides.test.ts"
+    },
+    {
+     "id": "bands-tiling",
+     "what": "on 200 random traces the band, setback, glacis and tower parts of a strip tile the strip face exactly (sum of areas equal in integer cm2 after commit)",
+     "file": "plat/packages/plots/test/bands/tiling.test.ts"
+    },
+    {
+     "id": "bands-towers",
+     "what": "a tower on a trace vertex: the union of its two side parts equals its plan ring after snapping; a tower smaller than minEdge is left out and named in leftOut",
+     "file": "plat/packages/plots/test/bands/towers.test.ts"
+    },
+    {
+     "id": "bands-margin",
+     "what": "perimeter ring and a shared reservation boundary: 2 m each side, 0 margin parts on a stretch that carries a way",
+     "file": "plat/packages/plots/test/bands/margin.test.ts"
+    },
+    {
+     "id": "bands-gate-open",
+     "what": "a strip that ends at a gate corridor: 0 band or gatehouse parts meet the corridor face",
+     "file": "plat/packages/plots/test/bands/gate.test.ts"
+    },
+    {
+     "id": "bands-nothing-coarser",
+     "what": "digests of L0, L1 and L2 are equal before and after the step on all fixtures",
+     "file": "plat/packages/plots/test/bands/coarser.test.ts"
+    },
+    {
+     "id": "bands-renumber",
+     "what": "the step on a slot-renumbered arena gives the same L3 digest, 50 of 50",
+     "file": "plat/packages/testkit/test/plots/bands/renumber.test.ts"
+    },
+    {
+     "id": "CM-15 attack list",
+     "what": "hardening: traces given in shuffled order; a trace that touches the frame; two enceintes sharing a stretch; a zero-length margin chain; the step run twice on one arena (refused, not doubled); a dirty L3 partition left behind (checkFreeze must fail)",
+     "file": "plat/packages/testkit/test/plots/bands/attacks.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 footprint-forbidden strips without their band or setback face; 0 changes at L0, L1 and L2 on 200 of 200 fixtures",
+     "when": "here"
+    },
+    {
+     "bar": "step (0) within the budget the bar table names for S10 (0) (5 ms at CITY, section 12.4)",
+     "when": "timing-phase"
+    },
+    {
+     "bar": "0 E_SCOPE at the merge on B-CITY-lite, 600 towns",
+     "when": "after M1-city-02",
+     "id": "scope.count"
+    }
+   ],
+   "defers": [
+    "the stretch grades of the wall profile and a harbour mouth -> M2b",
+    "one-sided re-run for an edit scope -> M2a",
+    "ditch parts of an outer moat -> M3a"
+   ],
+   "dependsOn": [
+    "M1-con-09",
+    "M1-tab-01"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Swap the two sides in one bandUnion call: bands-both-sides must fail. Remove the closing partition rebuild: checkFreeze must fail in the attack list. Open src/bands and confirm that no width is a number in code (thickness comes with the trace, the margin from district.json)."
+  },
+  {
+   "id": "M1-plot-02",
+   "title": "The granularity law, basic: frontage and depth bands with the class floors",
+   "sections": [
+    "ARCHITECTURE.md §4.7 class floors l.7627 to l.7632 (2.5 m, 12 degrees, minCorridor by class)",
+    "ARCHITECTURE.md §4.7 S10 (2) l.7633 to l.7653 (the table by band, interpolation along the prosperity value, the rung scales)",
+    "ARCHITECTURE.md §4.7 with the interface GranularityLaw of section 14 l.21459",
+    "ARCHITECTURE.md §4.5 l.7003 to l.7025 (FieldBands and the middle band)",
+    "ARCHITECTURE.md §15.2 O18 l.22010 (gate letter with a flat field)",
+    "ARCHITECTURE.md §1.1 l.386 (RungProfile.granularity)"
+   ],
+   "builds": "The one GranularityLaw of the base, in its M1 form. bands(ctx, rung) reads the prosperity value of the plot context and the rung profile and returns the target bands: frontageM and depthM come from layout's granularityBands with the town's band set, so S8 and S10 read the same numbers from the same function; areaM2 is [frontage low x depth low, frontage high x depth high]; joinMax is 1 and vacancyRunShare is 0, the neutral values, because joins and vacancy shares are M2b's (M1-C-0015). With the flat field every plot reads the same value, the prosperity constant, but the law keeps the full interpolation, so M2b changes data and not code. The band set is given at construction: the town's FieldBands, or the default cuts. A value outside [0, 1], a missing row and a range with low above high are refused by name, as granularityBands already does. With no epoch the manifested band is the field band, so no second band is read; the parameter for it is not invented here. plotFloors() returns the class floors: least plot width and least interior angle from faces.json row plot, and the least corridor per way class from minCorridorM. The least plot area is least width x the depth low of the poorest row. Each number carries its slice reference, so a derivation record can cite it. No draw, no arena, no kernel batch and no work counter: the law is a pure function called about once per block. It writes nothing in the report. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "interfaces": [
+    "src/granularity/index.ts: const GRANULARITY_LAW_ID = 'base'",
+    "src/granularity/law.ts: granularityLaw(opts?: { set?: BandCuts; table?: Table }): GranularityLaw   // bands(ctx: ContextVector, rung: RungProfile): { frontageM; depthM; areaM2; joinMax; vacancyRunShare }",
+    "src/granularity/floors.ts: plotFloors(tables: TableView): PlotFloors",
+    "src/granularity/floors.ts: interface PlotFloors { minWidthCm: Cm; minAngleCdeg: Cdeg; minAreaM2: number; minCorridorCm(cls: WayClass): Cm; slices: SliceRef[] }"
+   ],
+   "extends": [
+    "@plat/plots:GranularityLaw",
+    "@plat/layout:granularityBands",
+    "@plat/layout:GranularityBands",
+    "@plat/tables:BandCuts",
+    "@plat/tables:Table",
+    "@plat/tables:TableView",
+    "@plat/tables:RungProfile",
+    "@plat/tables:minCorridorM",
+    "@plat/tables:defaultBandCuts",
+    "@plat/tables:loadTable",
+    "@plat/model:ContextVector",
+    "@plat/model:FieldBands",
+    "@plat/model:SliceRef",
+    "@plat/model:WayClass",
+    "@plat/tables:sourceView"
+   ],
+   "creates": [
+    "@plat/plots:granularityLaw",
+    "@plat/plots:GRANULARITY_LAW_ID",
+    "@plat/plots:plotFloors",
+    "@plat/plots:PlotFloors"
+   ],
+   "tests": [
+    {
+     "id": "law-same-as-s8",
+     "what": "on 1 001 values x 3 rungs the law's frontage and depth equal granularityBands bit for bit",
+     "file": "plat/packages/plots/test/granularity/same.test.ts"
+    },
+    {
+     "id": "law-monotone",
+     "what": "frontage low, frontage high, depth low and depth high never fall as the value rises, 1 001 steps, every rung",
+     "file": "plat/packages/plots/test/granularity/monotone.test.ts"
+    },
+    {
+     "id": "law-flat",
+     "what": "with FieldBands from the flat field every sample of a town returns one identical band pair",
+     "file": "plat/packages/plots/test/granularity/flat.test.ts"
+    },
+    {
+     "id": "law-neutral",
+     "what": "joinMax = 1 and vacancyRunShare = 0 at every value; the table cells stay in the file unread, and the test names M2b",
+     "file": "plat/packages/plots/test/granularity/neutral.test.ts"
+    },
+    {
+     "id": "floors",
+     "what": "2.5 m, 12 degrees and one corridor floor per way class; a changed fixture cell changes the answer (no number in code)",
+     "file": "plat/packages/plots/test/granularity/floors.test.ts"
+    },
+    {
+     "id": "law-refusals",
+     "what": "value -0.01, 1.01, NaN; a row with low above high; a set without a rowed band: each refused naming the cell",
+     "file": "plat/packages/plots/test/granularity/refuse.test.ts"
+    },
+    {
+     "id": "CM-20 attack list",
+     "what": "hardening: a second registered law under another id is used by S10 without an edit; band ids permuted; a band set of 1 and of 6 bands; the cut values themselves as inputs; the same call on two hosts byte-equal",
+     "file": "plat/packages/testkit/test/plots/granularity/attacks.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 differences to the bands S8 reads on 3 003 samples",
+     "when": "here"
+    },
+    {
+     "bar": "0 plots below 2.5 m width or 12 degrees on B-CITY-lite, 600 towns",
+     "when": "after M1-city-02",
+     "id": "plot.floors"
+    }
+   ],
+   "defers": [
+    "joins, splits, vacancy shares, alleys, back lanes, deep-interior shares, the log-normal width row of the poor band -> M2b",
+    "the manifested band under an epoch -> M6-E",
+    "the fields drivers -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-09",
+    "M1-tab-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0015"
+   ],
+   "checker": "Replace the call to granularityBands by a copied formula: law-same-as-s8 must be the test that would catch a drift, so confirm it calls both. Set joinMax to the cell value: law-neutral must fail. Confirm that no M1 file under layout/src/infill was touched.",
+   "scopeNotes": {
+    "interior": "the angle floor at a plot's corner and S8's deep-block shares, no room of a building"
+   }
+  },
+  {
+   "id": "M1-plot-03",
+   "title": "S10: plots by frontage on straight and convex blocks",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S10 (1), (2) l.7633 (frontages by way class, the bands)",
+    "ARCHITECTURE.md §4.7 S10 (3) l.7653 (claims first)",
+    "ARCHITECTURE.md §4.7 S10 (4) l.7660 to l.7669 (per-frontage regions, strips perpendicular to the frontage)",
+    "ARCHITECTURE.md §4.7 S10 (5), (6) l.7669 to l.7672 (corners, wedges, typed residue)",
+    "ARCHITECTURE.md §4.7 S10 (10) l.7688 (context vector, derivation record, access edges)",
+    "ARCHITECTURE.md §2.5 Plot l.1207 to l.1223 (the record)",
+    "ARCHITECTURE.md §4.7 with the interface PlotStrategy of section 14 l.21457",
+    "ARCHITECTURE.md §5.2 F-PLOT l.10176 (the ladder)",
+    "ARCHITECTURE.md §15.2 O5 l.22009 (the letters)",
+    "ARCHITECTURE.md §4.1 l.5683 (callback op form)"
+   ],
+   "builds": "The PlotStrategy 'frontage' for one built block, inside the block's callback L3 batch. (1) Kerb edges are grouped into frontage runs from Block.frontages, a run ending at every corner (sideRuns with the turn tolerance of cut.json); runs are ranked by way class, then length, then frontage id. (2) The bands come from the GranularityLaw. (3) Claims are cut first, in claim id order, with claimSubFace. (4) Regions: one per run. This item builds them for blocks whose ring has no reflex corner, from the skeleton with use 'regions'; for every other block it calls the region builder passed in options (M1-plot-04's). Region depth = min(band depth high, skeleton height). (5) Cut: along each run widths are drawn uniformly in the frontage band from plot.width, keyed by the block's lineage, one draw per strip in run order; strips are added until the run is full, the count is rounded to the nearer total, and all widths are scaled to the run's length; a strip that would fall below 3 m drops the count by one; a run shorter than one band width is one plot or goes to the corner. Side lines stand square to the kerb and end on the region's rear line, with at most one bend, on the region's edge. The corner plot takes the higher class and the shorter frontage's depth. A wedge that meets the class floors becomes a corner plot, else joins its neighbour. (6) The rest is residue: S8's court, yard when under 1.5 times the adjacent plot, else green or vacant. Every plot keeps a kerb edge, so access holds by construction. Edges get the frontage, access and party_wall rows. The context vector joins the plot's own shape with facts the stage hands in for its centroid. Records are minted under the block with stage S10, creation index = run rank, then ordinal. A missed floor follows F-PLOT: merge into the neighbour, then typed residue, reported. Strips are charged to the stage's counter; at the limit the run's remainder is one vacant plot, reported work_cut.",
+   "interfaces": [
+    "src/plots/index.ts: const PLOT_STRATEGY_ID = 'frontage'; frontagePlots(opts: { regions?: RegionBuilder; law: GranularityLaw; facts: (at: PointCm) => PlotFacts; workLimit: number }): PlotStrategy",
+    "src/plots/strategy.ts: PlotStrategy.subdivide(block: Block, ctx: BlockContext, claims: Claim[], sc: StageContext, k: Kernel): KernelResult<{ plots: Plot[]; alleys: Way[]; residue: Residue[] }>   // alleys is [] at M1",
+    "src/plots/regions.ts: interface FrontageRegion { run: number; frontage: Id; class: WayClass; kerb: readonly LatticePoint[]; rear: readonly LatticePoint[]; ring: readonly LatticePoint[]; depthCm: Cm; source: 'skeleton' | 'precut' }",
+    "src/plots/regions.ts: type RegionBuilder = (ring: readonly (readonly LatticePoint[])[], runs: readonly FrontageRun[], depthCm: Cm) => KernelResult<FrontageRegion[]>; frontageRegions: RegionBuilder",
+    "src/plots/cut.ts: cutRegion(o: Overlay, region: FrontageRegion, widthsCm: readonly Cm[]): KernelResult<FaceId[]>",
+    "src/plots/context.ts: contextVectorOf(o: Overlay, face: FaceId, ctx: BlockContext, frontageCm: Cm, facts: PlotFacts): ContextVector; type PlotFacts = Pick<ContextVector, \"districtKind\" | \"quarter\" | \"venueMix\" | \"dist\" | \"upstream\" | \"upwind\" | \"slope\" | \"aspect\" | \"baseCm\" | \"terrainClass\" | \"growthStage\" | \"epoch\" | \"buildingScale\" | \"arena\">   // read by the stage from records and rasters"
+   ],
+   "extends": [
+    "@plat/kernel:sideRuns",
+    "@plat/kernel:skeleton",
+    "@plat/kernel:validateSkeleton",
+    "@plat/kernel:splitFace",
+    "@plat/kernel:insertChain",
+    "@plat/kernel:claimSubFace",
+    "@plat/kernel:obb",
+    "@plat/kernel:faceRings",
+    "@plat/kernel:area2",
+    "@plat/kernel:charge",
+    "@plat/kernel:CONCERNS",
+    "@plat/model:Plot",
+    "@plat/model:Block",
+    "@plat/model:Frontage",
+    "@plat/model:SitePlan",
+    "@plat/model:ContextVector",
+    "@plat/model:DerivationRecord",
+    "@plat/model:mint",
+    "@plat/plots:PlotStrategy",
+    "@plat/plots:GranularityLaw",
+    "@plat/plots:BlockContext",
+    "@plat/plots:Claim",
+    "@plat/plots:Residue",
+    "@plat/plots:plotsFixture"
+   ],
+   "creates": [
+    "@plat/plots:frontagePlots",
+    "@plat/plots:PLOT_STRATEGY_ID",
+    "@plat/plots:frontageRegions",
+    "@plat/plots:FrontageRegion",
+    "@plat/plots:FrontageRun",
+    "@plat/plots:RegionBuilder",
+    "@plat/plots:cutRegion",
+    "@plat/plots:contextVectorOf",
+    "@plat/plots:PlotFacts"
+   ],
+   "tests": [
+    {
+     "id": "O5 (a)",
+     "what": "access edge on 100 % of plots, 2 000 random convex blocks",
+     "file": "plat/packages/plots/test/plots/access.test.ts"
+    },
+    {
+     "id": "O5 (b)",
+     "what": "0 plots under 3 m of frontage; wedge area under 0.5 % of plot area over the 2 000 blocks",
+     "file": "plat/packages/plots/test/plots/widths.test.ts"
+    },
+    {
+     "id": "O5 (c)",
+     "what": "side walls within 5 degrees of the frontage normal on at least 90 % of plots",
+     "file": "plat/packages/plots/test/plots/sides.test.ts"
+    },
+    {
+     "id": "O5 (d)",
+     "what": "plots, claims and typed residue tile the block exactly; residue share at most 0.05 on blocks S8 marked plots",
+     "file": "plat/packages/plots/test/plots/tiling.test.ts"
+    },
+    {
+     "id": "plots-corner",
+     "what": "a corner between a primary and a lane fronts the primary; swapping the classes swaps the frontage",
+     "file": "plat/packages/plots/test/plots/corner.test.ts"
+    },
+    {
+     "id": "plots-claims",
+     "what": "a claim in the middle of a run: the claim face is untouched and both sides are plotted",
+     "file": "plat/packages/plots/test/plots/claims.test.ts"
+    },
+    {
+     "id": "plots-degenerate",
+     "what": "a block of one kerb edge, a 4 m sliver, a triangle of 10 degrees, a block with no frontage record: each gives a plot or typed residue and a report line, never a throw",
+     "file": "plat/packages/plots/test/plots/degenerate.test.ts"
+    },
+    {
+     "id": "plots-streams",
+     "what": "a second block added to the district changes 0 plots of the first; the same block at another slot numbering gives equal digests",
+     "file": "plat/packages/testkit/test/plots/plots/streams.test.ts"
+    },
+    {
+     "id": "plots-contract",
+     "what": "the output of the strategy on plotsFixture satisfies the contract checks of M1-con-09",
+     "file": "plat/packages/plots/test/plots/contract.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "plots with access 100 %, 0 plots under 3 m of frontage, wedges under 0.5 %, side walls within 5 degrees on at least 90 %, discard at most 0.05 on 2 000 convex blocks",
+     "when": "here",
+     "id": "O5 (a) to (d)"
+    },
+    {
+     "bar": "plot.minWidth inside the band rule against baselines.json, 0 rows outside",
+     "when": "after M1-city-02",
+     "id": "plot.minWidth"
+    },
+    {
+     "bar": "S10 geometry within the budget the bar table names for S10 (10 us a plot at CITY)",
+     "when": "timing-phase"
+    }
+   ],
+   "defers": [
+    "joins, splits, vacancy shares and alleys -> M2b",
+    "passages and hidden plots -> M2b",
+    "levelled platforms and retaining walls -> M3a",
+    "the re-cut with fixed neighbours -> M2a"
+   ],
+   "dependsOn": [
+    "M1-con-09"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Drop the rescale of widths: O5 (d) or the tiling test must fail. Key the draws by the block address instead of its lineage: plots-streams must fail on renumbering. Open one picture of a cut convex block and see each plot touch the kerb."
+  },
+  {
+   "id": "M1-plot-04",
+   "title": "S10: concave, notched and curved blocks, the vacant run, the boundary treatments",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S10 (4) l.7660 to l.7669 (skeleton regions, the reflex pre-cut when it is downgraded, no hourglass plots)",
+    "ARCHITECTURE.md §3.8 Readers and their downgrades l.5458 to l.5468 (use regions)",
+    "ARCHITECTURE.md §5.2 F-PLOT l.10176 and F-SKELETON l.10185",
+    "ARCHITECTURE.md §4.7 S10 (6), (9) l.7671 to l.7688 (typed residue; slivers)",
+    "ARCHITECTURE.md §4.7 S11 table l.8005 (the vacant run row) and l.8007 (treatments as PlotBound records)",
+    "ARCHITECTURE.md §2.5 PlotBound l.1225 (sides, treatment, gates, one owner)",
+    "ARCHITECTURE.md §13.2 stage property tests l.19095 (concave, notched and curved blocks)",
+    "ARCHITECTURE.md §13.8 with the M1 exit of section 16 l.22064 (plots with access 100 %)"
+   ],
+   "builds": "Three functions S10 and S11 call. (a) shapedRegions: the region builder for a block with reflex corners, notches, holes or curved kerbs. It runs the skeleton with use 'regions' on the block's rings, arcs kept as their vertices, checks it with validateSkeleton, and reads one region per frontage run with its rear line. When the skeleton fails or is downgraded, it uses the reflex pre-cut: from every reflex vertex, in ring order, one cut square to the longer adjacent side, stopped at the first edge it meets; each part belongs to the run it touches longest, ties by run rank. The rung used is reported. A part that touches no kerb is a leftover: it joins the neighbour with the longest shared edge (ties by plot id), and is typed court or vacant only when no neighbour can take it, so no plot is ever left without access. (b) vacantRuns: after placement, maximal runs of adjacent plots without a use on one frontage, in frontage order. They keep arrangement none. No frontage is held back for vacancy, because the vacancy share is M2b's (M1-C-0015). (c) boundaryTreatments: the PlotBound records of a plot from its template row: treatment kind by side and arrangement (row: none at the frontage, wall or fence at the rear; detached: a fence, railing or hedge with a gate; hovel: none or hedge; vacant: wall in dense bands, else fence). A shared edge has one owner, the plot of lower lineage. Every treated access edge gets one gate opening made with splitThrough at the gate ends; the gate stands at the middle of the edge. Which of two allowed kinds is taken is one draw on plot.bounds keyed by the plot. Heights and gate widths are settings cells. An edge too short for its gate keeps no treatment. Skeleton events are charged to the kernel's skeleton.events counter.",
+   "interfaces": [
+    "src/plotshapes/regions.ts: shapedRegions(rings: readonly (readonly LatticePoint[])[], runs: readonly RunInput[], depthCm: Cm): KernelResult<RegionPart[]>   // the shape of RegionBuilder in src/plots/regions.ts, field for field",
+    "src/plotshapes/regions.ts: interface RegionPart { run: number; frontage: Id; class: WayClass; kerb; rear; ring: readonly LatticePoint[]; depthCm: Cm; source: 'skeleton' | 'precut' }; interface RunInput { run: number; frontage: Id; class: WayClass; kerb: readonly LatticePoint[] }",
+    "src/plotshapes/vacant.ts: vacantRuns(plots: readonly Plot[]): { frontage: Id; plots: Id[]; lengthCm: Cm }[]",
+    "src/plotshapes/bounds.ts: boundaryTreatments(o: Overlay, plot: Plot, row: DesignationTemplateRow, neighbours: readonly Plot[], stream: Stream): KernelResult<PlotBound[]>",
+    "src/plotshapes/leftover.ts: joinLeftover(o: Overlay, face: FaceId, plots: readonly Plot[]): KernelResult<{ into: Id } | { residue: Residue }>"
+   ],
+   "extends": [
+    "@plat/kernel:skeleton",
+    "@plat/kernel:validateSkeleton",
+    "@plat/kernel:sideRuns",
+    "@plat/kernel:splitFace",
+    "@plat/kernel:splitThrough",
+    "@plat/kernel:mergeFaces",
+    "@plat/kernel:orient2d",
+    "@plat/kernel:faceNeighbours",
+    "@plat/kernel:Stream",
+    "@plat/model:Plot",
+    "@plat/model:PlotBound",
+    "@plat/plots:Residue",
+    "@plat/plots:plotsFixture",
+    "@plat/tables:DesignationTemplateRow"
+   ],
+   "creates": [
+    "@plat/plots:shapedRegions",
+    "@plat/plots:RegionPart",
+    "@plat/plots:RunInput",
+    "@plat/plots:vacantRuns",
+    "@plat/plots:boundaryTreatments",
+    "@plat/plots:joinLeftover"
+   ],
+   "tests": [
+    {
+     "id": "shapes-10k",
+     "what": "10 000 concave, notched and curved blocks: 0 overlapping and 0 self-intersecting regions before any fallback; the regions tile the block",
+     "file": "plat/packages/testkit/test/plots/plotshapes/regions.property.test.ts"
+    },
+    {
+     "id": "shapes-access",
+     "what": "the same 10 000 blocks cut to plots with a test cutter: 100 % of plots have a kerb edge",
+     "file": "plat/packages/testkit/test/plots/plotshapes/access.property.test.ts"
+    },
+    {
+     "id": "shapes-precut",
+     "what": "a forced skeleton failure (fault option): the pre-cut answers, source says precut, and access stays 100 %",
+     "file": "plat/packages/plots/test/plotshapes/precut.test.ts"
+    },
+    {
+     "id": "shapes-arcs",
+     "what": "an arc kerb of 30, 60 and 200 m radius: the regions keep every arc vertex, 0 vertices added on the kerb",
+     "file": "plat/packages/plots/test/plotshapes/arcs.test.ts"
+    },
+    {
+     "id": "leftover",
+     "what": "a pocket behind a notch joins its longest neighbour; with no legal neighbour it is typed and reported",
+     "file": "plat/packages/plots/test/plotshapes/leftover.test.ts"
+    },
+    {
+     "id": "vacant-run",
+     "what": "no use on 0, 1, 3 and all plots of a frontage: 0, 1, 1 and 1 runs, lengths exact",
+     "file": "plat/packages/plots/test/plotshapes/vacant.test.ts"
+    },
+    {
+     "id": "bounds",
+     "what": "every non-party edge has exactly 1 owner; every treated access edge has at least 1 gate; both neighbours read the same bound",
+     "file": "plat/packages/plots/test/plotshapes/bounds.test.ts"
+    },
+    {
+     "id": "bounds-short",
+     "what": "an access edge shorter than its gate: treatment none, no throw",
+     "file": "plat/packages/plots/test/plotshapes/bounds-short.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 overlapping or self-intersecting plots on 10 000 concave, notched and curved blocks",
+     "when": "here"
+    },
+    {
+     "bar": "plots with access 100 % on B-CITY-lite, 600 towns",
+     "when": "after M1-city-02",
+     "id": "EX-02"
+    },
+    {
+     "bar": "the pre-cut rung on at most 2 % of blocks of B-CITY-lite, reported per rung",
+     "when": "after M1-city-02",
+     "id": "precut.share"
+    }
+   ],
+   "defers": [
+    "vacancy runs by the share of the band -> M2b",
+    "alleys and passages -> M2b",
+    "the wall treatment of a set-back compound -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-09"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0015"
+   ],
+   "checker": "Return the region parts without the leftover join: shapes-access must fail. Give both neighbours of a shared edge a bound: the bounds test must fail. Look at the drawn sheet of twenty shaped blocks (notch, crescent, comb, arc) and confirm that no plot is an hourglass."
+  },
+  {
+   "id": "M1-plot-05",
+   "title": "S10a: the block allocation",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S10a l.7578 to l.7608 (the three steps, blocks by score then id, the capacity rules, the block Allocation, the outcomes at the limits)",
+    "ARCHITECTURE.md §2.5 Allocation l.1181 and SubDistrict l.1170 (the records)",
+    "ARCHITECTURE.md §4.13 EP-08 l.9779",
+    "ARCHITECTURE.md §6.1 alloc.block l.10652",
+    "ARCHITECTURE.md §4.5 pass 2 l.7003 (the kernels of the field-driving classes)"
+   ],
+   "builds": "A pure function, eager and town-wide, that spreads each district's Allocation over its blocks. Districts run in lineage order. Input: the district rows (class, band, count), its sub-districts, and per block the area, the frontage classes, the content kind and the block's context. Capacity of a block in a band = floor(plotted area / plot area at the band centre). A block of content square, green or yard, of interior wall_strip, or held by a reservation has capacity 0. Step (i): the field-driving classes (rows flagged noxious, and institutions below a block) in roster order; hard relation rows filter blocks; the rest are ordered by the soft rows that need only the block itself (upstream, downwind, extramural, frontage class), then by address. Step (ii): the caller's afterDrivers function is run with the placed drivers and returns the pass 2 value per block; content never imports layout, so the stage passes fieldsPass2 in. At the flat field the values equal the constant. Step (iii): the other classes in roster order, households last by band, each onto blocks by best frontage class for shops and by band fit, then free capacity, then address; the blocks of a cluster row are taken as one contiguous group and written to SubDistrict.blocks and District.subDistricts. An exact tie in score is broken by one draw on alloc.block keyed by the district, then address. Output: one block-level Allocation per block, and an overflow list for S10b's reconcile. Nothing is lost: block rows plus overflow equal the district rows. Outcomes at the limits: an empty allocation writes an empty row list for every block and one report line; a district of one block puts all it can hold there and the rest in overflow; a district with no block returns everything as overflow. Each block considered is charged to the stage's counter; at the limit the rest goes by address order, reported work_cut. While fields.flat is true a block has one capacity, in plots of the one band, and every class and household band draws on it; the match by band is switched on with the drivers at M2b (M1-C-0069). A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "src/blockalloc/index.ts: allocateBlocks(input: BlockAllocationInput): BlockAllocationResult",
+    "src/blockalloc/types.ts: interface BlockAllocationInput { districts: { district: District; rows: Allocation['rows']; subDistricts: SubDistrict[]; blocks: BlockOffer[] }[]; classes: ReadonlyMap<string, BuildingClassRow>; plotAreaM2(band: string): number; afterDrivers(placed: DriverPlacement[]): ReadonlyMap<Id, number>; stream(district: Id): Stream; workLimit: number }",
+    "src/blockalloc/types.ts: interface BlockOffer { block: Id; plottedM2: number; frontages: { class: WayClass; lengthCm: Cm }[]; content: BlockKind; closed: boolean; neighbours: Id[]; context: { upstream: number; upwind: number; extramural: boolean; band: string } }; interface DriverPlacement { block: Id; cls: string; count: number }",
+    "src/blockalloc/types.ts: interface BlockAllocationResult { blocks: Allocation[]; subDistricts: SubDistrict[]; overflow: { district: Id; row: number; count: number }[]; outcomes: { district: Id; code: 'empty' | 'one_block' | 'no_block' | 'overflow' }[]; work: number }"
+   ],
+   "extends": [
+    "@plat/model:Allocation",
+    "@plat/model:SubDistrict",
+    "@plat/model:District",
+    "@plat/model:BlockKind",
+    "@plat/model:WayClass",
+    "@plat/model:compareLineage",
+    "@plat/tables:BuildingClassRow",
+    "@plat/model:RelationRule",
+    "@plat/content:AllocationRequest",
+    "@plat/content:PlotQuota",
+    "@plat/content:contentFixture",
+    "@plat/kernel:Stream",
+    "@plat/kernel:CONCERNS"
+   ],
+   "creates": [
+    "@plat/content:allocateBlocks",
+    "@plat/content:BlockAllocationInput",
+    "@plat/content:BlockAllocationResult",
+    "@plat/content:BlockOffer",
+    "@plat/content:DriverPlacement"
+   ],
+   "tests": [
+    {
+     "id": "EP-08",
+     "what": "an empty allocation, one block, no block, and a capacity of 0 everywhere, at the three rungs: the stated outcome each time, 0 failures",
+     "file": "plat/packages/content/test/blockalloc/limits.test.ts"
+    },
+    {
+     "id": "conserve",
+     "what": "1 000 random districts: per class and band, block rows + overflow = district rows, 0 differences",
+     "file": "plat/packages/content/test/blockalloc/conserve.test.ts"
+    },
+    {
+     "id": "hard-rows",
+     "what": "a class whose hard row needs water is on 0 dry blocks; with no wet block it is all overflow with the row named",
+     "file": "plat/packages/content/test/blockalloc/hard.test.ts"
+    },
+    {
+     "id": "contiguous",
+     "what": "every sub-district's blocks form 1 connected group in the block adjacency, 500 random districts",
+     "file": "plat/packages/content/test/blockalloc/groups.test.ts"
+    },
+    {
+     "id": "flat-pass2",
+     "what": "afterDrivers returning one constant gives the same result as a map of that constant with driver kernels at weight 0",
+     "file": "plat/packages/content/test/blockalloc/flat.test.ts"
+    },
+    {
+     "id": "order-free",
+     "what": "districts and blocks given in shuffled order: byte-identical result, 200 of 200",
+     "file": "plat/packages/testkit/test/content/blockalloc/order.test.ts"
+    },
+    {
+     "id": "no-layout-import",
+     "what": "the module imports kernel, model and tables only (read from the import list)",
+     "file": "plat/packages/content/test/blockalloc/imports.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "S10a with an empty allocation or one block: the stated outcome, 0 per 1 000",
+     "when": "pr",
+     "id": "EP-08"
+    },
+    {
+     "bar": "0 rows lost on 1 000 random districts",
+     "when": "here"
+    },
+    {
+     "bar": "the rung and preset sweep of EP-08: 0 per 1 000",
+     "when": "nightly",
+     "id": "EP-08"
+    }
+   ],
+   "defers": [
+    "the order of the supply web, supply distances and the relaxation pass -> M2b",
+    "the way-surface rule at the end of S10a -> M2b",
+    "block dispatch kinds (manor, square, green, yard) -> M5"
+   ],
+   "dependsOn": [
+    "M1-con-07",
+    "M1-con-09"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0014",
+    "M1-C-0069"
+   ],
+   "checker": "Drop the overflow of a one-block district: conserve and EP-08 must both fail. Sort blocks by slot instead of address: order-free must fail. Confirm that the result is written to District.subDistricts by the stage and not mutated in place here.",
+   "scopeNotes": {
+    "interior": "Block.interior, S8's treatment of a block's middle, no room of a building"
+   }
+  },
+  {
+   "id": "M1-plot-06",
+   "title": "S10b at M1: a plain deterministic placement of the allocated classes, with the distance raster",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S10b l.7770 to l.7786 (hard rows filter; capacity; ties by plot id)",
+    "ARCHITECTURE.md §4.7 S10b Reconcile and infeasibility l.7913 to l.7930 (three rounds, closest options, no silent relaxation)",
+    "ARCHITECTURE.md §4.7 S10b Mechanism l.7948 (16 m rasters, one linear transform per class)",
+    "ARCHITECTURE.md §4.7 PlacementRequest, PlacementResult, PlacementSolver l.7955 to l.7966",
+    "ARCHITECTURE.md §4.7 street distance and detour factor l.7818",
+    "ARCHITECTURE.md §4.13 EP-09 l.9780 and EP-26 l.9797",
+    "ARCHITECTURE.md §13.2 T16-4 l.19287",
+    "ARCHITECTURE.md §2.8 PlacementOrder l.3595",
+    "V11 §3.5.1 roster.settings l.1451 (detourFactor 1.3)"
+   ],
+   "builds": "The M1 implementation of the PlacementSolver slot: plain and deterministic (M1-C-0009). place(req) takes one block's or one district's items. Order of items: pinned items and creation claims first, in log position order; then the allocated classes in roster order; then the housing classes by band. For each item the candidates are the free plots in the request scope, less locked and rejected ones. A hard relation row or a hard capacity row (plotArea, frontageM, plotShape) of the class removes a plot. Among the rest the item takes the plot with the least area above its template's low budget; ties by plot address. No relation, supply, coverage or field term is scored; the result's score is 0. While fields.flat is true a housing row of any band takes any plot and keeps its own band; with the drivers of M2b a row takes plots of its band, then of the next band down (M1-C-0069). One building a plot; who lives in it is filled after S11 by content's household fill. Reconcile, at most 3 rounds inside the district: retry overflow items on free plots of the district; demote an ordinary class one band; type surplus plots vacant. What is left is unplaced: the result names the hard rows that failed and at least one closest option (fewest rows failed, then address). For a dossier element with no seat: first the closest option not held by a dossier-backed use, its present ordinary use moved once; if none, it is unplaced under the code W_DOSSIER_EDGE with its closest options, because the outside plot that the design gives it is cut by the hinterland unit, which is M2b's. A block with no class returns an empty result; a request with no item returns an empty result. Each placed plot gets a PlacementOrder (seq 0, k its index, pass 1). distanceRaster builds, once per feature class, a 16 m grid of land distance by one linear transform; street distance = raster distance x the rung's detour factor (roster settings detourFactor, or its per-rung cell when present). explain refuses by name until M2b. Candidate tests are charged to the stage's counter; at the limit the rest is unplaced, work_cut. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "interfaces": [
+    "src/placement/index.ts: const PLACEMENT_SOLVER_ID = 'plain'; plainPlacement(deps: PlacementDeps): PlacementSolver",
+    "src/placement/solver.ts: interface PlacementDeps { plots: ReadonlyMap<Id, Plot>; classes: ReadonlyMap<string, BuildingClassRow>; dossierBacked(use: Id): boolean; workLimit: number }",
+    "src/placement/solver.ts: PlacementSolver.place(req: PlacementRequest, ctx: StageContext, k: Kernel): KernelResult<PlacementResult>",
+    "src/placement/raster.ts: distanceRaster(sources: readonly PointCm[], frame: { originX: Cm; originY: Cm; widthCm: Cm; heightCm: Cm }, cellCm: Cm): DistanceRaster",
+    "src/placement/raster.ts: rasterDistanceCm(r: DistanceRaster, p: PointCm): Cm; streetDistanceCm(r: DistanceRaster, p: PointCm, rung: Rung, tables: TableView): Cm; detourFactorOf(rung: Rung, tables: TableView): number"
+   ],
+   "extends": [
+    "@plat/plots:PlacementSolver",
+    "@plat/plots:PlacementRequest",
+    "@plat/plots:PlacementItem",
+    "@plat/plots:PlacementResult",
+    "@plat/plots:DistanceRaster",
+    "@plat/plots:Designation",
+    "@plat/layout:distanceTransform",
+    "@plat/model:Plot",
+    "@plat/model:PlacementOrder",
+    "@plat/model:Rung",
+    "@plat/model:PointCm",
+    "@plat/tables:BuildingClassRow",
+    "@plat/model:RelationRule",
+    "@plat/tables:RosterSettings",
+    "@plat/tables:TableView",
+    "@plat/tables:sourceView"
+   ],
+   "creates": [
+    "@plat/plots:plainPlacement",
+    "@plat/plots:PLACEMENT_SOLVER_ID",
+    "@plat/plots:PlacementDeps",
+    "@plat/plots:distanceRaster",
+    "@plat/plots:rasterDistanceCm",
+    "@plat/plots:streetDistanceCm",
+    "@plat/plots:detourFactorOf"
+   ],
+   "tests": [
+    {
+     "id": "EP-09",
+     "what": "a block with no class, a request with no item, a scope with no plot: an empty result each, 0 report errors, at the three rungs",
+     "file": "plat/packages/plots/test/placement/limits.test.ts"
+    },
+    {
+     "id": "EP-26",
+     "what": "60 dossier elements on a block of 10 plots: 10 seated, 50 unplaced, each with code W_DOSSIER_EDGE, its failed rows and at least 1 closest option; 0 missing from the result",
+     "file": "plat/packages/plots/test/placement/dossier.test.ts"
+    },
+    {
+     "id": "order-stable",
+     "what": "items of one class permuted and plots given in shuffled order: the same plots are taken, 500 of 500",
+     "file": "plat/packages/plots/test/placement/order.test.ts"
+    },
+    {
+     "id": "hard-rows",
+     "what": "2 000 random requests: 0 items on a plot that fails a hard row; every unplaced item names at least 1 row or no free plot",
+     "file": "plat/packages/plots/test/placement/hard.test.ts"
+    },
+    {
+     "id": "capacity",
+     "what": "no plot takes two items; housing rows placed + unplaced = housing rows asked; every plot left over is typed vacant",
+     "file": "plat/packages/plots/test/placement/capacity.test.ts"
+    },
+    {
+     "id": "T16-4 raster",
+     "what": "unit half of T16-4: raster distance against the exact distance to the nearest source within one cell diagonal (22.7 m) on 10 000 points; the factor read from the table",
+     "file": "plat/packages/plots/test/placement/raster.test.ts"
+    },
+    {
+     "id": "CM-20 attack list",
+     "what": "hardening: a second solver registered under another id replaces this one with no edit in the stage; a result with an extra optional field; an unknown request kind (refused by name); a pinned plot also listed as rejected; a scope of kind epoch (refused); 0 classes in the table",
+     "file": "plat/packages/testkit/test/plots/placement/attacks.test.ts"
+    },
+    {
+     "id": "flat field",
+     "what": "the default band shares on a flat field with as many plots as households: 0 housing rows unplaced; with one plot fewer: 1",
+     "file": "plat/packages/plots/test/placement/capacity.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "S10b with no class or no item: the stated outcome, 0 per 1 000",
+     "when": "pr",
+     "id": "EP-09"
+    },
+    {
+     "bar": "no seat for a dossier element: the stated outcome, 0 per 1 000",
+     "when": "pr",
+     "id": "EP-26"
+    },
+    {
+     "bar": "the raster detour factor against the way-graph Dijkstra inside 1.3 +/- 0.10 per rung on B-CITY",
+     "when": "after M1-fit-03",
+     "id": "T16-4"
+    }
+   ],
+   "defers": [
+    "relation, supply, coverage and balance scores, explain, live-in and the class mix -> M2b",
+    "the outside plot of a dossier element -> M2b",
+    "requests after the town is built and the order of least disruption -> M2a",
+    "concealed institutions -> M5"
+   ],
+   "dependsOn": [
+    "M1-con-09",
+    "M1-tab-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0009",
+    "M1-C-0069"
+   ],
+   "checker": "Take plots in slot order: order-stable must fail. Return the unplaced list without closest options: EP-26 must fail. Confirm that the stage finds the solver through its registered id and that no file outside src/placement imports solver.ts."
+  },
+  {
+   "id": "M1-plot-07",
+   "title": "S11: row, detached and hovel site plans with the front-line jitter",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S11 l.7968 to l.7996 (one rule evaluation per plot; the template row; no search)",
+    "ARCHITECTURE.md §4.7 S11 table l.7998, l.8000, l.8001, l.8005 (row, detached, hovel, vacant run)",
+    "ARCHITECTURE.md §4.7 Front-line jitter l.8011 to l.8036 (the law, its construction, its floor, the parity cells)",
+    "ARCHITECTURE.md §4.7 Footprints and heights l.8038 (the boolean of the row)",
+    "ARCHITECTURE.md §4.7 with the interface SitePlanStrategy of section 14 l.21458",
+    "ARCHITECTURE.md §2.5 SitePlan l.1231 and SlotPlan l.1241",
+    "ARCHITECTURE.md §5.2 F-SITEPLAN l.10178",
+    "ARCHITECTURE.md §13.2 T43-1 to T43-5 l.19461 to l.19471",
+    "ARCHITECTURE.md §15.2 O17 l.22011"
+   ],
+   "builds": "The SitePlanStrategy 'basic': one plan per plot, no search. The template row is the class row's band row, continuous columns interpolated along the plot's value, discrete columns by the discrete-cell rule. M1 admits three arrangements and none: row, detached, hovel. A compound or institution row takes detached with one main wing; a tents or cluster row takes hovel; both are counted in the report (M1-C-0004). A plot without a use gets arrangement none, no slot. First draw of the plot's siteplan stream: u, for the recession h = u x min(sqrt(plot area) / 3, jitter max), kept only when h is at least jitter min, else 0, rounded to the centimetre. Row: the footprint is the plot between two offsets of its frontage, h and h + depth, made with offsetFace on the frontage edges only and one boolean difference, so the party walls are the plot's side lines and the front stays parallel to a curved kerb. Depth = coverage x plot area x building scale over the frontage width, inside the row's footprint budget and the plot's depth. The four corners are recorded. Detached and hovel: a rectangle on the plot's OBB axes, its front at the template setback plus h, side yards from the coverage. When the plot cannot hold h before a footprint that meets the class floors, h falls to the largest value that fits, and to 0 below jitter min. When no footprint fits, F-SITEPLAN: one coverage step lower, then the next arrangement (detached, then hovel), then a vacant plot typed yard; each rung reported. The open ground is typed: forecourt before the front, and the rest by the largest yard row of the template. The main slot names the access edges as its entrance side. A jitter minimum below attractCm + 1 cm is refused at table load, naming the bound. Coverage, budgets, setbacks and jitter are template cells. Kernel calls are charged to the stage's counter. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02. Rows close the street wall: two footprints of neighbouring row plots in one run leave at most 1 m between them along the frontage (O5 (g)).",
+   "interfaces": [
+    "src/siteplan/index.ts: const SITE_PLAN_STRATEGY_ID = 'basic'; sitePlans(): SitePlanStrategy",
+    "src/siteplan/plan.ts: SitePlanStrategy.plan(plot: Plot, ctx: ContextVector, tables: TableView, rng: Stream, k: Kernel): KernelResult<SitePlan>",
+    "src/siteplan/plan.ts: slotPlansOf(o: Overlay, plot: Plot, plan: SitePlan, row: DesignationTemplateRow): KernelResult<PlannedSlot[]>; interface PlannedSlot { slot: BuildingSlot; hint: PolygonCm; fixed?: { ring: PolygonCm; corners: [number, number, number, number] } }   // working shapes, never stored",
+    "src/siteplan/jitter.ts: frontJitterCm(u: number, plotAreaM2: number, maxM: number, minM: number): Cm; expectedReceded(plotAreaM2: number, maxM: number, minM: number): number",
+    "src/siteplan/rowband.ts: rowFootprint(o: Overlay, plot: FaceId, frontage: readonly HalfEdgeId[], hCm: Cm, depthCm: Cm): KernelResult<{ ring: PolygonCm; corners: [number, number, number, number] }>",
+    "src/siteplan/template.ts: templateRowOf(cls: BuildingClassRow, band: string, value: number): DesignationTemplateRow; checkJitterCells(rows, attractCm: Cm): string[]"
+   ],
+   "extends": [
+    "@plat/plots:SitePlanStrategy",
+    "@plat/plots:BuildingInput",
+    "@plat/plots:plotsFixture",
+    "@plat/kernel:offsetFace",
+    "@plat/kernel:booleans",
+    "@plat/kernel:obb",
+    "@plat/kernel:lir",
+    "@plat/kernel:convexNearRectangle",
+    "@plat/kernel:Stream",
+    "@plat/kernel:CONCERNS",
+    "@plat/kernel:LATTICE",
+    "@plat/model:Plot",
+    "@plat/model:SitePlan",
+    "@plat/model:BuildingSlot",
+    "@plat/model:YardPart",
+    "@plat/model:ContextVector",
+    "@plat/tables:BuildingClassRow",
+    "@plat/tables:DesignationTemplateRow",
+    "@plat/tables:discreteCell",
+    "@plat/tables:bandInterpolate",
+    "@plat/tables:TableView",
+    "@plat/tables:sourceView"
+   ],
+   "creates": [
+    "@plat/plots:sitePlans",
+    "@plat/plots:SITE_PLAN_STRATEGY_ID",
+    "@plat/plots:slotPlansOf",
+    "@plat/plots:PlannedSlot",
+    "@plat/plots:frontJitterCm",
+    "@plat/plots:expectedReceded",
+    "@plat/plots:rowFootprint",
+    "@plat/plots:templateRowOf",
+    "@plat/plots:checkJitterCells"
+   ],
+   "tests": [
+    {
+     "id": "T43-1",
+     "what": "20 000 plots per band row: every stored value is 0 or in [min, min(sqrt(area)/3, max)]; the receded share is within 0.05 of expectedReceded",
+     "file": "plat/packages/plots/test/siteplan/jitter-law.test.ts"
+    },
+    {
+     "id": "T43-2",
+     "what": "straight, bent and arc frontages: every point of a row front lies at h from the frontage within 0.71 cm; every party wall is the plot side line, same edges",
+     "file": "plat/packages/plots/test/siteplan/jitter-row.test.ts"
+    },
+    {
+     "id": "T43-3",
+     "what": "0 recessions in (0, attractCm + 1 cm) on 20 000 plots; a table with a lower minimum is refused naming the bound",
+     "file": "plat/packages/plots/test/siteplan/jitter-floor.test.ts"
+    },
+    {
+     "id": "T43-4",
+     "what": "the MFCG values as a fixture row (4.8 m and 2 m): recessions follow them; institution, tents and cluster rows draw none",
+     "file": "plat/packages/plots/test/siteplan/jitter-parity.test.ts"
+    },
+    {
+     "id": "T43-5",
+     "what": "generation half: a plan re-derived from the same plot, and a plan whose class changed but kept its main slot, keep frontJitterCm byte for byte",
+     "file": "plat/packages/plots/test/siteplan/jitter-keep.test.ts"
+    },
+    {
+     "id": "O17 (a)",
+     "what": "coverage of each arrangement inside the template column on 100 % of 5 000 plots, reported per rung of the ladder",
+     "file": "plat/packages/plots/test/siteplan/coverage.test.ts"
+    },
+    {
+     "id": "O17 (e)",
+     "what": "every point of the plot outside the footprint is in exactly 1 yard part, 100 %",
+     "file": "plat/packages/plots/test/siteplan/yards.test.ts"
+    },
+    {
+     "id": "O17 (f)",
+     "what": "every footprint inside its plot, 100 % of 5 000; a 3 m x 5 m plot ends as hovel or typed yard, never a throw",
+     "file": "plat/packages/plots/test/siteplan/fits.test.ts"
+    },
+    {
+     "id": "arrangements",
+     "what": "the arrangement is row, detached, hovel or none on 100 % of plots over every roster row",
+     "file": "plat/packages/testkit/test/plots/siteplan/arrangements.test.ts"
+    },
+    {
+     "id": "O5(g)",
+     "what": "between neighbouring row plots of one run the gap of the two footprints along the frontage is at most 1 m, 5 000 rows",
+     "file": "plat/packages/plots/test/siteplan/fits.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "every frontJitterCm 0 or in range; receded share within 0.05 of the law",
+     "when": "pr",
+     "id": "T43-1"
+    },
+    {
+     "bar": "row front chains at h along the normal within 0.71 cm",
+     "when": "pr",
+     "id": "T43-2"
+    },
+    {
+     "bar": "0 recessions in (0, attractCm + 1 cm); a lower minimum refused",
+     "when": "pr",
+     "id": "T43-3"
+    },
+    {
+     "bar": "recessions of 4.8 m and 2 m under the MFCG values; the resolved preset re-run in the PR tier",
+     "when": "after M1-tab-04",
+     "id": "T43-4"
+    },
+    {
+     "bar": "every front reproduced, 0 changed",
+     "when": "pr",
+     "id": "T43-5"
+    },
+    {
+     "bar": "site plans within the per-plot budget the bar table names for O17 (h) (5 us median)",
+     "when": "timing-phase",
+     "id": "O17 (h)"
+    }
+   ],
+   "defers": [
+    "compounds with their packer, institution plans, tents and clusters -> M2b",
+    "the designation mutator -> M2a",
+    "the share split of the yard, light and furniture pins -> M2b",
+    "the mutation clause of T43-5 -> M2a"
+   ],
+   "dependsOn": [
+    "M1-con-09",
+    "M1-tab-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0004"
+   ],
+   "checker": "Clip the row band with a buffer of the whole ring instead of the frontage edges: T43-2 must fail on the side walls. Take the jitter draw after another draw: T43-5 must fail. Read the sheet of forty plans (straight, bent, arc) and see fronts parallel to the kerb."
+  },
+  {
+   "id": "M1-plot-08",
+   "title": "S11: the base outline builder, wings and the wing check",
+   "sections": [
+    "ARCHITECTURE.md §2.6 The base outline builder l.1526 (rectangle, L and T of 2 to 3 wings, fixed wings passed through)",
+    "ARCHITECTURE.md §2.6 BaseWing l.1337 to l.1371 and Building l.1372 (role, key, corners, nextWingKey, massing)",
+    "ARCHITECTURE.md §2.6 Row footprints are quads l.1558",
+    "ARCHITECTURE.md §2.6 The wing-carrying rule l.1574 to l.1619 (rules 1 to 3)",
+    "ARCHITECTURE.md §2.6 Check l.1623 (rule 4, decided by pairing)",
+    "ARCHITECTURE.md §2.6 BuildingGenerator l.1509 and carryWings l.1520",
+    "ARCHITECTURE.md §4.7 S11 Footprints and heights l.8038 (the first carry after the batch)",
+    "V02 §2.5 l.588 and l.605 (role and key)",
+    "V02 §8.3 l.3873 and §10 BCR-V2-01 l.4062 (keys 0 to n-1 in wing order)",
+    "ARCHITECTURE.md §15.2 O5 (f) l.22009 and O17 (i) l.22011"
+   ],
+   "builds": "Two pure parts. (a) OutlineBuildingGenerator, the base BuildingGenerator. outline(input) returns the wings of one slot. With fixedWings it returns them as they are, one quad per row house with its four corners, and never re-fits them. Else it fits a shape inside the slot's hint: a rectangle; an L or a T of two or three rectangles only when the template row lists a range structure and the hint holds it at the class floors. The choice between shapes that both fit is one draw on siteplan.template keyed by the building. Churches, civic buildings and the keep are one main rectangle (M1-C-0004). Wings are in the canonical order: main, then ranges by area, ties by first ring vertex. Roles are main and range; keys are 0 to n-1 in that order and nextWingKey is n. Every wing has roof kind plain and its ridge axis along its long side. massing stays absent. compose and plan refuse by their milestone's name. (b) carryWings keeps wings equal to their footprint face after any batch that changed the face: boundary runs are re-read from the new rings by vertex identity; every other wing vertex takes its mean-value coordinates in the old rings, applied to the new ones with + - x / and sqrt, and is rounded; a rectangle that is no longer a near rectangle becomes a quad with its ridge axis swapped. The check is decided by pairing: one-wing buildings need no union, tiled wings need simple counter-clockwise rings, overlapping wings are compared with the face by the exact union. A failed check returns E_INVARIANT; the caller re-derives the plot (F-REDERIVE, reported). S11 inserts a footprint, commits, then runs the first carry. An outline that finds no shape above the class floor returns the refusal that F-SITEPLAN reads.",
+   "interfaces": [
+    "src/outline/index.ts: class OutlineBuildingGenerator implements BuildingGenerator { outline(input: BuildingInput, k: Kernel): KernelResult<{ wings: BaseWing[] }> }",
+    "src/outline/carry.ts: interface CarriedShapes { wings: BaseWing[] }; carryWings(shapes: CarriedShapes, before: PolygonCm[], after: PolygonCm[], moved: (p: LatticePoint) => LatticePoint | null, pairing?: 'tiled' | 'overlapping'): KernelResult<CarriedShapes>",
+    "src/outline/check.ts: pairingOf(wings: readonly BaseWing[], rings: readonly PolygonCm[]): 'whole' | 'tiled' | 'overlapping'; wingUnionEquals(wings: readonly BaseWing[], rings: readonly PolygonCm[]): boolean",
+    "src/outline/keys.ts: wingKeys(wings: readonly BaseWing[]): { wings: BaseWing[]; nextWingKey: number }",
+    "src/outline/entrance.ts: mainEntranceOf(wings: readonly BaseWing[], access: readonly [PointCm, PointCm][]): Entrance   // exactly one, on the side that faces the access edge"
+   ],
+   "extends": [
+    "@plat/plots:BuildingGenerator",
+    "@plat/plots:BuildingInput",
+    "@plat/plots:plotsFixture",
+    "@plat/model:Building",
+    "@plat/model:BaseWing",
+    "@plat/model:RoofSpec",
+    "@plat/model:WingRole",
+    "@plat/model:Entrance",
+    "@plat/model:PolygonCm",
+    "@plat/model:PointCm",
+    "@plat/model:LatticePoint",
+    "@plat/kernel:booleans",
+    "@plat/kernel:lir",
+    "@plat/kernel:obb",
+    "@plat/kernel:convexNearRectangle",
+    "@plat/kernel:orient2d",
+    "@plat/kernel:CommitRecord",
+    "@plat/kernel:Stream"
+   ],
+   "creates": [
+    "@plat/plots:OutlineBuildingGenerator",
+    "@plat/plots:CarriedShapes",
+    "@plat/plots:carryWings",
+    "@plat/plots:pairingOf",
+    "@plat/plots:wingUnionEquals",
+    "@plat/plots:wingKeys",
+    "@plat/plots:mainEntranceOf"
+   ],
+   "tests": [
+    {
+     "id": "wing-union",
+     "what": "10 000 random slots (rectangle, L, T, quad): the union of the wings equals the committed footprint face, integer equality, 100 %",
+     "file": "plat/packages/testkit/test/plots/outline/union.property.test.ts"
+    },
+    {
+     "id": "V02-M1-01",
+     "what": "keys are 0 to n-1 in wing order, nextWingKey = n, role in {main, range}, 100 % of buildings; massing absent on 100 %",
+     "file": "plat/packages/plots/test/outline/keys.test.ts"
+    },
+    {
+     "id": "roof-plain",
+     "what": "roof.kind is plain on 100 % of wings",
+     "file": "plat/packages/plots/test/outline/roof.test.ts"
+    },
+    {
+     "id": "carry",
+     "what": "a neighbour adds a vertex on a party wall, takes it out, and moves a corner by 1 to 30 cm: the wings follow and the check holds, 5 000 cases",
+     "file": "plat/packages/plots/test/outline/carry.test.ts"
+    },
+    {
+     "id": "carry-fail",
+     "what": "a change that folds the footprint: E_INVARIANT, the input wings unchanged",
+     "file": "plat/packages/plots/test/outline/carry-fail.test.ts"
+    },
+    {
+     "id": "pairing",
+     "what": "the pairing verdict agrees with the exact union on 10 000 tiled and overlapping compositions",
+     "file": "plat/packages/testkit/test/plots/outline/pairing.property.test.ts"
+    },
+    {
+     "id": "O5 (f)",
+     "what": "0 self-intersecting and 0 duplicate footprints; exactly 1 main entrance per building, on the access side",
+     "file": "plat/packages/plots/test/outline/entrance.test.ts"
+    },
+    {
+     "id": "O17 (i)",
+     "what": "the footprint hash of a building is the same with its wings listed in any split of the same shape",
+     "file": "plat/packages/plots/test/outline/hash.test.ts"
+    },
+    {
+     "id": "outline-floor",
+     "what": "a hint of 2 m x 2 m: a refusal that names the class floor, no wing",
+     "file": "plat/packages/plots/test/outline/floor.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "every carried wing union equals its footprint face, 0 of 10 000 differ",
+     "when": "here"
+    },
+    {
+     "bar": "0 buildings whose wings differ from the footprint on B-CITY-lite, 600 towns",
+     "when": "after M1-city-02",
+     "id": "wings.union"
+    },
+    {
+     "bar": "exactly 1 main entrance per building, 100 %",
+     "when": "here",
+     "id": "O5 (f)"
+    }
+   ],
+   "defers": [
+    "footprint templates, the axis-locked composer and roof kinds other than plain -> M2b",
+    "stepped, oval and deck constructions -> M3a",
+    "the carry of a stored composition -> M6",
+    "side, rear and yard doors and basements -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-09"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0004"
+   ],
+   "checker": "Turn the ridge axis swap off for a carried rectangle: the carry test must fail. Give keys by area order after the sort was changed: V02-M1-01 must fail. Open one L-shaped building in the picture and confirm that the shared joint is a vertex of both rings."
+  },
+  {
+   "id": "M1-plot-09",
+   "title": "S11: heights and the ground datum on every wing",
+   "sections": [
+    "ARCHITECTURE.md §2.6 Heights and the ground datum l.1714 to l.1727 (deriveBase: the largest sample plus the plinth)",
+    "ARCHITECTURE.md §2.6 Heights l.1335 (baseCm, floors, eaveCm, ridgeCm, towerCm)",
+    "ARCHITECTURE.md §4.7 S11 Heights l.8056 (floors x storey height + roof rise by pitch)",
+    "ARCHITECTURE.md §2.6 the fall under a wing l.1742 (the skirt and its limit)",
+    "ARCHITECTURE.md §15.2 O17 (g) l.22011",
+    "V11 §3.6.4 l.2087 (the heights rows) and V11 §2.8 l.609 (HeightsRow)",
+    "ARCHITECTURE.md §6.1 l.10664 (the concern heights)"
+   ],
+   "builds": "Fills Heights on every wing, and gives the one function for the ground datum. wingHeights reads the class row's heights row and the era: floors is drawn once per building on the heights concern, keyed by the building, uniform in the template's floors range interpolated along the plot's value, and rounded; a range wing takes the main wing's floors or one fewer, never below one. eaveCm = ground storey + (floors - 1) x upper storey. The roof rise is the row's pitch x half the wing's short side, so ridgeCm = eaveCm + rise; it is stored although a plain roof draws no ridge, so M2b changes no height when it adds roof kinds. towerCm is set only for a class whose row has tower storeys. floorsBelow is absent. deriveBase(entity, sampler) = the largest terrain sample at the wing's vertices and centroid, plus the plinth cell, ground.plinthCm of base.settings. The sampler is given by the caller, as a ground reader over the unlevelled raster; M3a's levelled ground is another sampler behind the same parameter. Nothing in this item reads the raster itself. A gate, a tower and a wall run keep the heights S7 wrote; the item exports the check that counts any building, wing, tower, gate or wall run without them. When the fall under a footprint is above the cell ground.skirtMaxCm of base.settings, the building stays, and the fall is reported with its building id (W_SKIRT_LIMIT), because stepped quads come with M2b. A missing heights row is refused at table load by the name of the class. A sample outside the raster is an assertion, since every plot lies inside the frame. No kernel batch, no work counter: the cost is the wing's vertices. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "interfaces": [
+    "src/heights/index.ts: wingHeights(input: { cls: BuildingClassRow; band: string; value: number; era: string; wings: readonly BaseWing[]; stream: Stream; tables: TableView }): Heights[]",
+    "src/heights/base.ts: deriveBase(entity: { rings: readonly PolygonCm[] }, sampler: Pick<TerrainSampler, 'heightAt'>, plinthCm: Cm): Cm; fallUnder(rings: readonly PolygonCm[], sampler): Cm",
+    "src/heights/check.ts: heightsMissing(built: { buildings: readonly Building[]; towers: readonly Tower[]; gates: readonly { id: Id; heights?: Heights }[] }): Id[]"
+   ],
+   "extends": [
+    "@plat/model:Heights",
+    "@plat/model:BaseWing",
+    "@plat/model:Building",
+    "@plat/model:Tower",
+    "@plat/model:TerrainSampler",
+    "@plat/model:PolygonCm",
+    "@plat/tables:BuildingClassRow",
+    "@plat/tables:TableView",
+    "@plat/tables:discreteCell",
+    "@plat/tables:bandInterpolate",
+    "@plat/kernel:Stream",
+    "@plat/kernel:CONCERNS",
+    "@plat/plots:plotsFixture",
+    "@plat/tables:sourceView"
+   ],
+   "creates": [
+    "@plat/plots:wingHeights",
+    "@plat/plots:deriveBase",
+    "@plat/plots:fallUnder",
+    "@plat/plots:heightsMissing"
+   ],
+   "tests": [
+    {
+     "id": "O17 (g)",
+     "what": "heights on 100 % of buildings and wings over every roster row, band and era; heightsMissing is empty",
+     "file": "plat/packages/testkit/test/plots/heights/all-rows.test.ts"
+    },
+    {
+     "id": "heights-order",
+     "what": "baseCm integer; 0 < eaveCm <= ridgeCm; floors >= 1 on every wing, 20 000 wings",
+     "file": "plat/packages/plots/test/heights/order.test.ts"
+    },
+    {
+     "id": "base",
+     "what": "flat ground: base = height + plinth; a ramp: base = the highest vertex + plinth; a hollow under the centroid: no floor below any sample, 5 000 random rings",
+     "file": "plat/packages/plots/test/heights/base.test.ts"
+    },
+    {
+     "id": "base-sampler",
+     "what": "a second sampler that returns a platform height changes the base with no edit here",
+     "file": "plat/packages/plots/test/heights/sampler.test.ts"
+    },
+    {
+     "id": "skirt",
+     "what": "a fall 1 cm above the limit is reported once with its building; 1 cm below is not",
+     "file": "plat/packages/plots/test/heights/skirt.test.ts"
+    },
+    {
+     "id": "heights-stream",
+     "what": "one draw per building; adding a wing to another building moves 0 heights",
+     "file": "plat/packages/plots/test/heights/stream.test.ts"
+    },
+    {
+     "id": "CM-08 attack list",
+     "what": "hardening: heights at the raster corner; a raster at the relief limit of 10 km; a wing of 40 vertices; a class row with floors [1, 1]; era unknown (refused by name); two hosts byte-equal",
+     "file": "plat/packages/testkit/test/plots/heights/attacks.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "heights on 100 % of buildings, wings, towers and gates",
+     "when": "here",
+     "id": "O17 (g)"
+    },
+    {
+     "bar": "0 floors below the ground sample under them, 5 000 random rings and slopes",
+     "when": "here"
+    },
+    {
+     "bar": "the same on B-CITY-lite, 600 towns: 0 missing",
+     "when": "after M1-city-02",
+     "id": "heights.missing"
+    }
+   ],
+   "defers": [
+    "stepped quads on a slope, roof kinds and gables -> M2b",
+    "levelled ground, platforms, deck datum -> M3a",
+    "cellars -> M2b",
+    "wings that stand on wings -> M3a"
+   ],
+   "dependsOn": [
+    "M1-con-09",
+    "M1-tab-01"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Take the mean sample instead of the largest: the base test must fail. Delete the heights of one tower in the fixture: O17 (g) must name it. Confirm that plinth and skirt limit are read from the settings table and appear nowhere as numbers."
+  },
+  {
+   "id": "M1-ren-09",
+   "title": "Label rows and furniture marks; ObstacleSource and RoleIndex",
+   "sections": [
+    "ARCHITECTURE.md §8.1 StringTable and LabelTable l.13639 to l.13650 (every column)",
+    "ARCHITECTURE.md §8.1 item 2 l.13683 (one row per text mark)",
+    "ARCHITECTURE.md §9.2 with the interfaces ObstacleSource and RoleIndex of section 14 l.21538 to l.21545",
+    "ARCHITECTURE.md §9.2 Zoom stops l.16084 (what is protected)",
+    "ARCHITECTURE.md §9.5 l.16321 and l.16337 (coverage for furniture)",
+    "ARCHITECTURE.md §9.4 Halo l.16295 (the role under a glyph)",
+    "ARCHITECTURE.md §8.5 Bands l.15203",
+    "ARCHITECTURE.md §2.8 l.3782 (vertical declarations; baseCm and topCm at 0)"
+   ],
+   "builds": "Two emitters and two readers. The label emitter fills slot 'labels': per LabelEntity whose lod holds the band, one text mark and one LabelTable row: kind, lodMask, priority, areaM2, text and short text as StringTable rows, spines and anchors as GeomTable ranges in stored order, breakAt, parent = the row of the parent quarter node's label (the node index is built first; ~0 at the root), the pin columns from pinned (pinStop -1 when absent), knownTo 0, hidden, revision, baseCm and topCm 0. Rows are in label id order. An entity with no name or no candidate is left out and counted. The furniture emitter fills slot 'furniture': the title's text row and the furniture marks it is given (rose, bar, grid, legend plate, as polylines and texts in px at one stop: the shape M1-label-05's plan has); without them it writes the title row only, which is plainFurniture of the contract; M1-host-09 passes the marks of placeFurniture for an export, and the screen draws its furniture over the tiles (M1-app-12). The obstacle source answers protectedExtents(stop, box) from the list: the symbol boxes of gates, castle, plaza, bridges and walls at that stop, world extent = mark box grown by half the symbol width in px x metres per px; symbol widths come by a function argument from the sheet. A rotated symbol uses the kernel's dmath. coverage(stop, box) counts the marks that meet the box by group: labels, protected, buildings, ways, water. The role index answers roleAt(p, band): the role of the top area mark under the point, by slot order, else ground; and snap(p, radiusPx, stop, roles) the nearest way line, face edge or vertex. Both read one index over the marks' boxes, a uniform grid built once per list and version, results in mark order. All of it is under the allowlist lint, because placement digests read it. @plat/labels is imported for the interface types only.",
+   "interfaces": [
+    "src/emitlabels/index.ts: labelEmitter: Emitter   // slot labels; furnitureEmitter(marks?: FurnitureMarks): Emitter; interface FurnitureMarks { stop: ZoomStop; lines: { semantic: string; px: Float64Array }[]; texts: { px: [number, number]; text: string }[] }   // slot furniture",
+    "src/emitlabels/strings.ts: createStringTable(): { add(s: string): number; done(): StringTable }",
+    "src/obstacles/index.ts: obstacleSource(list: DisplayList, widthPx: (semantic: string, stop: ZoomStop) => number): ObstacleSource",
+    "src/obstacles/index.ts: roleIndex(list: DisplayList, roleOf: (semantic: string) => Role): RoleIndex",
+    "src/obstacles/markgrid.ts: markGrid(list: DisplayList): MarkGrid; interface MarkGrid { marksIn(box: Box): Uint32Array }"
+   ],
+   "extends": [
+    "@plat/render:Emitter",
+    "@plat/render:EMITTER_SLOTS",
+    "@plat/render:DisplayList",
+    "@plat/render:MarkTable",
+    "@plat/render:emptyDisplayList",
+    "@plat/labels:ObstacleSource",
+    "@plat/labels:RoleIndex",
+    "@plat/labels:labelsFixture",
+    "@plat/model:TownView",
+    "@plat/model:viewFixture",
+    "@plat/model:LabelEntity",
+    "@plat/model:LabelTable",
+    "@plat/model:StringTable",
+    "@plat/model:GeomTable",
+    "@plat/model:LodBand",
+    "@plat/model:Role",
+    "@plat/model:ZoomStop",
+    "@plat/model:Box",
+    "@plat/kernel:dmath",
+    "@plat/render:labelEmitter",
+    "@plat/render:plainFurniture"
+   ],
+   "creates": [
+    "@plat/render:furnitureEmitter",
+    "@plat/render:createStringTable",
+    "@plat/render:obstacleSource",
+    "@plat/render:roleIndex",
+    "@plat/render:markGrid",
+    "@plat/render:MarkGrid",
+    "@plat/render:FurnitureMarks"
+   ],
+   "tests": [
+    {
+     "id": "rows-total",
+     "what": "viewFixture: one row per entity of the band; every column has the length of count; every index stays inside its table",
+     "file": "plat/packages/testkit/test/render/emitlabels/rows.test.ts"
+    },
+    {
+     "id": "rows-columns",
+     "what": "baseCm, topCm and knownTo are 0 on every row; pinStop is -1 without a pin and round-trips with one",
+     "file": "plat/packages/render/test/emitlabels/columns.test.ts"
+    },
+    {
+     "id": "rows-parent",
+     "what": "every row of a member points at its node, the root at ~0, 0 cycles",
+     "file": "plat/packages/render/test/emitlabels/parent.test.ts"
+    },
+    {
+     "id": "T-ER-02 share",
+     "what": "an empty name, no spine and no anchor: left out and counted, 0 errors",
+     "file": "plat/packages/render/test/emitlabels/degenerate.test.ts"
+    },
+    {
+     "id": "extents",
+     "what": "a gate symbol of 12 px at stops 0, 13 and 26: the world box equals px x metres per px within 1 cm; a rotated tower is covered",
+     "file": "plat/packages/render/test/obstacles/extents.test.ts"
+    },
+    {
+     "id": "grid-equals-scan",
+     "what": "protectedExtents, coverage, roleAt and snap equal a plain scan of all marks, 5 000 random queries",
+     "file": "plat/packages/testkit/test/render/obstacles/scan.test.ts"
+    },
+    {
+     "id": "labels-contract",
+     "what": "the contract test of ObstacleSource and RoleIndex from M1-con-10 passes on this implementation",
+     "file": "plat/packages/render/test/obstacles/contract.test.ts"
+    },
+    {
+     "id": "row-size",
+     "what": "at most 97 bytes a row without geometry and text",
+     "file": "plat/packages/render/test/emitlabels/size.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 label rows with an index outside its table; 0 differences to the full scan on 5 000 queries",
+     "when": "here"
+    },
+    {
+     "bar": "0 protected overlaps in the placed labels of 12 CITY towns",
+     "when": "after M1-town-02",
+     "id": "T-ER-11"
+    }
+   ],
+   "defers": [
+    "room labels as obstacles -> M6-P",
+    "the knownTo values and concealed marks -> M3a",
+    "projected tops -> M-25D",
+    "display-list deltas -> M2a"
+   ],
+   "dependsOn": [
+    "M1-con-03",
+    "M1-con-10"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0049"
+   ],
+   "checker": "Grow the gate box in centimetres instead of px: extents must fail at stop 0. Return marks in grid-cell order: grid-equals-scan must fail. Draw the fixture with its protected boxes outlined and see every gate, tower and bridge inside one. The town picture follows when M1-pic-01 and M1-name-02 are in the tree."
+  },
+  {
+   "id": "M1-exp-03",
+   "title": "Text in SVG as outlines",
+   "sections": [
+    "ARCHITECTURE.md §11.1 SVG l.17230 (outlines by default: each glyph once in defs, each placed glyph a use; the text in aria-label and title; halo as paint order)",
+    "ARCHITECTURE.md §8.9 Text l.15714 (the same per-glyph positions as the screen)",
+    "ARCHITECTURE.md §12.7 l.18541 to l.18560 (the byte budget of outline text)",
+    "ARCHITECTURE.md §9.4 Halo l.16295",
+    "ARCHITECTURE.md §17.2 l.22378 (no subset of a reserved face)"
+   ],
+   "builds": "Turns placed labels into SVG text. outlineText takes the PlacementSet of the export's stop, the font metrics, the labels' strings and the colours, and returns two strings: the defs part and the group part. Defs: every distinct glyph used, once, as one path from the face's glyf contours in font units, quadratic segments as Q, contours closed with Z, integer coordinates, relative commands; ids are g followed by the glyph number, in ascending order. Group: one g element per label with aria-label and a title child holding the text, both escaped; inside it one use element per glyph with a transform that scales font units to world centimetres, turns by the glyph's angle and moves to its position. Numbers are written with at most two decimals of a centimetre, by one fixed routine, so two hosts give the same bytes. Glyphs that share a halo colour form one inner g with stroke, stroke-width and paint-order stroke; the fill is the text role's colour. A label that yielded writes nothing. A glyph without contours (a space) writes no use. embeddedText is the second mode: editable text elements with explicit x positions for a straight label, one per glyph for a curved one, and the face as an @font-face data URI, the file unmodified; it is written only when asked, and refused above 0.5 MB of base64 per face. textStats reports the bytes per placed glyph and per distinct glyph, so the budget is measured and not guessed. An empty placement returns two empty strings. The SVG exporter calls this module through its text hook; the module knows nothing of layers or frames. No model data is read or written.",
+   "interfaces": [
+    "src/outlines/index.ts: outlineText(input: OutlineTextInput): { defs: string; body: string }; embeddedText(input: OutlineTextInput, face: { family: string; bytes: Uint8Array }): { defs: string; body: string }",
+    "src/outlines/index.ts: interface OutlineTextInput { placed: PlacementSet; text(id: string): string; fonts: FontMetrics; fill: string; haloColour(role: Role): string; haloPx: number; stop: ZoomStop }",
+    "src/outlines/path.ts: glyphPath(o: GlyphOutline): string",
+    "src/outlines/stats.ts: textStats(out: { defs: string; body: string }, placed: PlacementSet): { bytesPerPlaced: number; bytesPerDistinct: number }"
+   ],
+   "extends": [
+    "@plat/labels:glyphOutline",
+    "@plat/labels:GlyphOutline",
+    "@plat/labels:readFontMetrics",
+    "@plat/labels:FontMetrics",
+    "@plat/labels:PlacementSet",
+    "@plat/model:Role",
+    "@plat/model:ZoomStop",
+    "@plat/export:ExportOpts"
+   ],
+   "creates": [
+    "@plat/export:outlineText",
+    "@plat/export:embeddedText",
+    "@plat/export:OutlineTextInput",
+    "@plat/export:glyphPath",
+    "@plat/export:textStats"
+   ],
+   "tests": [
+    {
+     "id": "outline-equal",
+     "what": "the path of every glyph of the test face, read back by a small path parser in the test, equals its contours, 100 %",
+     "file": "plat/packages/export/test/outlines/path.test.ts"
+    },
+    {
+     "id": "outline-pixels",
+     "what": "the SVG of a curved and a straight label drawn in the installed browser: the ink box of each glyph lies within 1 px of its placed box",
+     "file": "plat/packages/testkit/test/export/outlines/browser.test.ts"
+    },
+    {
+     "id": "outline-once",
+     "what": "a text with 40 glyphs of 9 kinds: 9 paths and 40 use elements",
+     "file": "plat/packages/export/test/outlines/once.test.ts"
+    },
+    {
+     "id": "outline-bytes",
+     "what": "the same input on two runs and with labels in another order of the input map: byte-identical",
+     "file": "plat/packages/export/test/outlines/bytes.test.ts"
+    },
+    {
+     "id": "outline-escape",
+     "what": "names with & < > quotes and control characters: the file parses as XML and the title reads back exactly",
+     "file": "plat/packages/export/test/outlines/escape.test.ts"
+    },
+    {
+     "id": "outline-budget",
+     "what": "500 placed glyphs: at most 64 B per placed glyph and 0.5 KB per distinct glyph on the test face",
+     "file": "plat/packages/export/test/outlines/budget.test.ts"
+    },
+    {
+     "id": "embedded",
+     "what": "the data URI decodes to the file byte for byte; a face above the bound is refused by its size",
+     "file": "plat/packages/export/test/outlines/embedded.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "at most 64 B per placed glyph and 0.5 KB per distinct glyph on the test face",
+     "when": "here"
+    },
+    {
+     "bar": "at most 64 B per placed glyph and 0.5 KB per distinct glyph on the shipped faces over one CITY",
+     "when": "after M1-fonts-01"
+    },
+    {
+     "bar": "0 files that fail to parse as XML over 200 random names",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "the text option in the export dialog -> M3b",
+    "text on night palettes -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-03",
+    "M1-label-02"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0058"
+   ],
+   "checker": "Write absolute coordinates instead of relative ones: outline-budget must fail or the figure must be quoted. Leave the escape out of aria-label: outline-escape must fail. Open the exported file in the browser and select a label: its title must show the name."
+  },
+  {
+   "id": "M1-fonts-01",
+   "title": "The label faces in the tree",
+   "sections": [
+    "ARCHITECTURE.md §17.2 l.22378 to l.22388 (the faces, unmodified; reserved names never subset; the licence text in the notices)",
+    "ARCHITECTURE.md §17.1 (5) l.22316 (every asset names its script or its licence)",
+    "ARCHITECTURE.md §9.2 Font features l.16075 (the test per bundled face)",
+    "ARCHITECTURE.md §17.4 l.22399 (OFL on the allowlist for fonts)"
+   ],
+   "builds": "Puts the label faces in the tree and proves they can be used. The seat downloads from the font projects' own release pages, or from the open font catalogue that hosts them, the unmodified OFL TrueType files: IM FELL Great Primer roman and its SC cut, EB Garamond regular, Cinzel regular. When a project ships a variable file only, the static file of the same project is taken. Each family gets a folder with the files, the OFL text as shipped, and one source.json: family, file names, origin address, retrieval date, version string from the name table, reserved font names, SHA-256 of each file, licence id. fonts.json at the root lists the faces in the order of the style sheets, the default first, with the small-caps cut of each. No file is converted, subset or renamed. Three checks run in the PR tier: (1) the font-feature test over every face: cmap, hmtx and glyf present, smcp and onum reported, the small-caps path chosen by the reader; for IM FELL the SC cut is the expected path; (2) the licence test: every file under plat/assets has a script named in its folder or a licence entry, the hashes match, and a planted file with neither fails; (3) the reserved-name test: a face whose name table declares a Reserved Font Name is on the never-subset list. When a face lacks TrueType outlines it is not bundled: the next face of the list is the default, and the report says so. After landing, the seat re-runs the placement digests of the label fixtures with the real faces and files the pictures: names were in a browser face until now. The notices file is regenerated by the scaffold's notices command from source.json and the licence texts.",
+   "interfaces": [
+    "plat/assets/fonts/fonts.json: { faces: { id: string; family: string; file: string; smallCapsCut?: string; default?: true }[] }",
+    "plat/assets/fonts/<family>/source.json: { family; files: { name; sha256 }[]; origin; retrieved; version; reservedNames: string[]; licence: \"OFL-1.1\" }",
+    "plat/assets/fonts/<family>/OFL.txt and the .ttf files, unmodified",
+    "plat/packages/testkit/test/labels/fonts/*.test.ts: the three checks, read through readFontMetrics"
+   ],
+   "extends": [
+    "@plat/labels:readFontMetrics",
+    "@plat/labels:FontFeatureReport",
+    "@plat/labels:measureText"
+   ],
+   "creates": [],
+   "tests": [
+    {
+     "id": "EX-29",
+     "what": "every bundled face: cmap, hmtx and glyf present; smcp and onum reported; the small-caps and figure paths named, 4 of 4 files",
+     "file": "plat/packages/testkit/test/labels/fonts/features.test.ts"
+    },
+    {
+     "id": "assets-licence",
+     "what": "every file in plat/assets names a script or a licence; hashes equal; a planted file with neither fails the test",
+     "file": "plat/packages/testkit/test/labels/fonts/licence.test.ts"
+    },
+    {
+     "id": "reserved-names",
+     "what": "every face with a reserved name is listed; 0 subset files in the tree",
+     "file": "plat/packages/testkit/test/labels/fonts/names.test.ts"
+    },
+    {
+     "id": "glyph-cover",
+     "what": "every character of the shipped word lists and message rows for map text has a glyph in the default face, 0 missing",
+     "file": "plat/packages/testkit/test/labels/fonts/cover.test.ts"
+    },
+    {
+     "id": "metrics-pin",
+     "what": "the width of 20 fixed words in each face equals the stored value on Node x86",
+     "file": "plat/packages/testkit/test/labels/fonts/widths.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "the font-feature test green on every bundled face, 0 missing tables",
+     "when": "pr",
+     "id": "EX-29"
+    },
+    {
+     "bar": "0 files in plat/assets without a script or a licence",
+     "when": "pr"
+    },
+    {
+     "bar": "pictures of 3 fixed seeds with names in the shipped face, 3 of 3 filed",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "the choice of the user's own face -> M2b"
+   ],
+   "dependsOn": [
+    "M1-scaf-01",
+    "M1-label-02"
+   ],
+   "waitsFor": [
+    "crossing: plat/assets/fonts/ (IM FELL Great Primer roman and SC, EB Garamond, Cinzel as unmodified OFL TrueType files with their licence texts; third-party files any seat may fetch)"
+   ],
+   "choices": [
+    "M1-C-0058"
+   ],
+   "checker": "Compare the SHA-256 of each file with the one at its origin address. Plant an unnamed file: the licence test must fail. Open the old and the new picture side by side: only the letters may differ in kind, and some labels may have moved."
+  },
+  {
+   "id": "M1-label-04",
+   "title": "The F-LABEL ladder and the pin pass",
+   "sections": [
+    "ARCHITECTURE.md §9.4 The F-LABEL ladder l.16269 to l.16283 (the seven rungs)",
+    "ARCHITECTURE.md §9.4 Quarters l.16284 to l.16294",
+    "ARCHITECTURE.md §9.2 Pinned labels l.16200 to l.16225 (the pin pass and what is reported)",
+    "ARCHITECTURE.md §5.2 F-LABEL l.10186 (view data; each rung counted)",
+    "ARCHITECTURE.md §9.4 Acceptance l.16307 and its fallback (95 % to 85 %)",
+    "ARCHITECTURE.md §8.1 LabelTable pin columns l.13645 to l.13648",
+    "ARCHITECTURE.md §9.2 with the M1 exit of section 16 l.22064 (the pin fixture)"
+   ],
+   "builds": "Two pieces over the engine. (a) ladderAlternates, the AlternateSource of the shipped maps. For a row in order: (1) the stored spines at the size law, down to the floor; (2) the same with the short name; (3) one straight line on the OBB axis, then two lines broken at a breakAt position; (4) the OBB arc; (6) overflow: the best of these with at most 20 % of the glyph area outside the face, never over a protected obstacle or another label; (7) a legend entry: a numbered disc on the face and a row for the legend, numbers in id order. Rung (5) is decided before the greedy, from geometry alone: quarterSubstitution tests each district or quarter row; when none of rungs (1) to (4) fits its own face at the floor at this stop, the row leaves the candidate set and its smallest ancestor (LabelTable.parent) whose spine fits its own name at the floor enters it once, with the highest priority of its yielding members, the node's area and the node's label id. The yielding rows are reported by stop range. (b) pinPass, run before the greedy: the pins in their bands whose own stop is this stop or coarser, in order of pinSeq then label id; each whose box meets no fixed pin becomes fixed, an obstacle for every candidate; one that meets a fixed pin is hidden at that stop and reported. At a coarser stop than its own a pin enters the greedy with its one placement as its only alternate. Every rung reached, every substitution, overflow, legend row and hidden pin is counted in the placement report. framingFallback states the pre-decided answer when a rung labels fewer than its city cut: the framing percentile 85 % instead of 95 %; the harness applies it. No draw. View data only: no model byte changes.",
+   "interfaces": [
+    "src/ladder/index.ts: ladderAlternates: AlternateSource",
+    "src/ladder/quarters.ts: quarterSubstitution(rows: LabelRows, stop: ZoomStop, fonts: FontMetrics): { candidates: LabelCandidate[]; yielded: { row: number; to: number }[] }",
+    "src/ladder/pins.ts: pinPass(rows: LabelRows, stop: ZoomStop, fonts: FontMetrics): { fixed: Alternate[]; hidden: { row: number; by: number }[]; asCandidates: number[] }",
+    "src/ladder/report.ts: interface LadderReport { rungs: number[]; substituted: number; overflow: number; legend: { number: number; row: number }[]; hiddenPins: number[] }; createLadderReport(): LadderReport",
+    "src/ladder/framing.ts: framingFallback(labelled: number, cityCut: number): 0.95 | 0.85"
+   ],
+   "extends": [
+    "@plat/labels:AlternateSource",
+    "@plat/labels:Alternate",
+    "@plat/labels:LabelCandidate",
+    "@plat/labels:StopContext",
+    "@plat/labels:decideStop",
+    "@plat/labels:createPlacementMemo",
+    "@plat/labels:plainAlternates",
+    "@plat/labels:FontMetrics",
+    "@plat/labels:labelsFixture",
+    "@plat/model:LabelRows",
+    "@plat/model:ZoomStop"
+   ],
+   "creates": [
+    "@plat/labels:ladderAlternates",
+    "@plat/labels:quarterSubstitution",
+    "@plat/labels:pinPass",
+    "@plat/labels:LadderReport",
+    "@plat/labels:createLadderReport",
+    "@plat/labels:framingFallback"
+   ],
+   "tests": [
+    {
+     "id": "EX-27",
+     "what": "two pin rows 20 px apart, brought together (a) by position and (b) by a longer text in the earlier pin: 0 collisions at each of 27 stops; the later pin is reported hidden at the stops where the boxes meet and is back at the finer ones; digests equal on a second run",
+     "file": "plat/packages/testkit/test/labels/ladder/pins.test.ts"
+    },
+    {
+     "id": "rungs",
+     "what": "one face made for each rung 1 to 7: the rung reached is the expected one, each counted, 7 of 7",
+     "file": "plat/packages/labels/test/ladder/rungs.test.ts"
+    },
+    {
+     "id": "substitution",
+     "what": "three small districts under one node: 1 quarter label, 3 reported yields; a node already in the cut is not added twice",
+     "file": "plat/packages/labels/test/ladder/quarters.test.ts"
+    },
+    {
+     "id": "overflow",
+     "what": "at most 20 % of glyph area outside, 0 over a protected extent, 2 000 faces",
+     "file": "plat/packages/testkit/test/labels/ladder/overflow.property.test.ts"
+    },
+    {
+     "id": "legend",
+     "what": "legend numbers are 1 to n in id order and the disc lies on its face",
+     "file": "plat/packages/labels/test/ladder/legend.test.ts"
+    },
+    {
+     "id": "ladder-free",
+     "what": "greedy with the ladder on 2 000 sets: 0 collisions, 0 protected overlaps",
+     "file": "plat/packages/testkit/test/labels/ladder/free.property.test.ts"
+    },
+    {
+     "id": "ladder-local",
+     "what": "the root order does not change the result with rung 5 and pins present, 200 sets",
+     "file": "plat/packages/testkit/test/labels/ladder/local.property.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "the pin fixture: 0 collisions at 27 stops, the later pin reported hidden",
+     "when": "here",
+     "id": "EX-27"
+    },
+    {
+     "bar": "every rung reached counted, 0 uncounted on 2 000 faces",
+     "when": "here"
+    },
+    {
+     "bar": "every node of the city cut labelled at 7 px or more on the default view, or by the 85 % framing",
+     "when": "after M1-zoom-04"
+    }
+   ],
+   "defers": [
+    "pins set by an event, the rename form and the log replay -> M2a",
+    "the warp form -> M3a",
+    "region groups -> M3a"
+   ],
+   "dependsOn": [
+    "M1-label-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0022"
+   ],
+   "checker": "Run rung (5) after the greedy: ladder-local must fail. Order pins by label id only: EX-27 must hide the wrong pin and fail. Open the fixture picture at three stops and see which pin is drawn."
+  },
+  {
+   "id": "M1-label-06",
+   "title": "S13b as a resumable placement job with per-stop placement digests",
+   "sections": [
+    "ARCHITECTURE.md §9.2 Resumable placement l.16166 to l.16199 (LabelPlacer, PlacementJob, the unit, what a delta does)",
+    "ARCHITECTURE.md §8.9 placement stepped l.15813",
+    "ARCHITECTURE.md §13.3 Placement digests l.20607 to l.20627 (what is hashed, in which order)",
+    "ARCHITECTURE.md §9.1 Consequences l.16063"
+   ],
+   "builds": "Wraps the engine in the LabelPlacer of the contract. begin(stop, rows, obstacles, roles, fonts, memo) returns a PlacementJob and does no work. The job has four phases of units, taken in this order: the rung (5) test of one row; one pin of the pin pass; one step of the local evaluation on an explicit stack (push the highest undecided candidate in the way, or decide the top, write the memo and pop), roots in the strict order; the glyph layout of one placed label. step(deadlineMs) runs units until the first one that ends at or after the deadline, and returns true when the stop is complete. The clock is read between units only and never enters a decision, so where the steps fall cannot change a result. result() before completion is refused by name. cancel() drops the job and keeps the memo entries it wrote. place(...) is begin, then step(Infinity). notifyDelta(boxes, rowsChanged) drops the memo entries the boxes can touch; when a label row or an obstacle of the job's stop changed, the job starts again with the memo entries that are still valid. placementDigest hashes a finished PlacementSet: per candidate in label id order the id, the chosen alternate or yielded, the rung, the size and every glyph's position and angle as the 8 bytes of its double, little-endian, through the kernel's Murmur128. The digest is per (stop, knowledge key, rotation); at M1 the key is public with no places and the rotation 0. placementCensus gives counts per rung for the sliced-run comparison. spentMs adds the time of the units and is reported only. A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "src/job/index.ts: labelPlacer(opts?: { alternates?: AlternateSource; now?: () => number }): LabelPlacer   // begin, place, digest",
+    "src/job/job.ts: PlacementJob { step(deadlineMs: number): boolean; result(): PlacementSet; cancel(): void; readonly spentMs: number }; notifyDelta(job: PlacementJob, boxes: readonly Box[], rowsChanged: boolean): void",
+    "src/job/digest.ts: placementDigest(p: PlacementSet): Hash128; placementCensus(p: PlacementSet): Record<string, number>"
+   ],
+   "extends": [
+    "@plat/labels:LabelPlacer",
+    "@plat/labels:PlacementJob",
+    "@plat/labels:PlacementMemo",
+    "@plat/labels:PlacementSet",
+    "@plat/labels:AlternateSource",
+    "@plat/labels:StopContext",
+    "@plat/labels:decideOne",
+    "@plat/labels:candidateSet",
+    "@plat/labels:plainAlternates",
+    "@plat/labels:createPlacementMemo",
+    "@plat/labels:dropMemo",
+    "@plat/labels:labelsFixture",
+    "@plat/model:LabelRows",
+    "@plat/model:ZoomStop",
+    "@plat/model:Box",
+    "@plat/kernel:Murmur128",
+    "@plat/kernel:Hash128",
+    "@plat/labels:labelPlacer"
+   ],
+   "creates": [
+    "@plat/labels:notifyDelta",
+    "@plat/labels:placementDigest",
+    "@plat/labels:placementCensus"
+   ],
+   "tests": [
+    {
+     "id": "EX-25",
+     "what": "unit half: a stop placed whole and placed one unit per step give identical digests and censuses, 27 stops x 20 fixtures; steps of 1, 8 and 100 ms too",
+     "file": "plat/packages/testkit/test/labels/job/sliced.test.ts"
+    },
+    {
+     "id": "EX-11",
+     "what": "digests of 20 fixtures x 27 stops equal the stored values on Node x86; the browser legs run through the cross-engine item",
+     "file": "plat/packages/testkit/test/labels/job/engines.test.ts"
+    },
+    {
+     "id": "job-deadline",
+     "what": "with a fake clock a step ends after the first unit that passes the deadline: never 0 units, never 2 past it",
+     "file": "plat/packages/labels/test/job/deadline.test.ts"
+    },
+    {
+     "id": "job-cancel",
+     "what": "cancel after n units, then a new job with the same memo: the same digest, fewer decisions",
+     "file": "plat/packages/labels/test/job/cancel.test.ts"
+    },
+    {
+     "id": "job-delta",
+     "what": "a changed obstacle between two steps restarts the stop; a change outside every box drops 0 entries",
+     "file": "plat/packages/labels/test/job/delta.test.ts"
+    },
+    {
+     "id": "job-refuse",
+     "what": "result() before the end is refused by name; a step after the end does nothing",
+     "file": "plat/packages/labels/test/job/refuse.test.ts"
+    },
+    {
+     "id": "digest-bits",
+     "what": "one glyph moved by the least double step changes the digest; label rows in another order do not",
+     "file": "plat/packages/labels/test/job/digest.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "placement digests identical on Node x86 and five engines, 0 differences",
+     "when": "pr",
+     "id": "EX-11"
+    },
+    {
+     "bar": "sliced and whole placement identical, 0 of 540 differ",
+     "when": "here",
+     "id": "EX-25"
+    },
+    {
+     "bar": "the sliced census of B-ZOOM identical; an export placed in class 4 steps",
+     "when": "nightly",
+     "id": "EX-25"
+    },
+    {
+     "bar": "the five-engine run with workers on and off, 0 differences",
+     "when": "nightly",
+     "id": "EX-11"
+    }
+   ],
+   "defers": [
+    "the digest at the secret tier -> M3a",
+    "deltas from edits -> M2a",
+    "rotated views -> M2a"
+   ],
+   "dependsOn": [
+    "M1-label-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0049"
+   ],
+   "checker": "Let step() stop inside the stack and restart from the root list without the memo: EX-25 must still hold, and the unit count must show the lost work. Hash floats as text: digest-bits must fail. Confirm that the default source in the town is ladderAlternates, passed by the caller."
+  },
+  {
+   "id": "M1-plot-10",
+   "title": "Integration: the plots stages per district, S10, S10b and S11, as one derivation unit",
+   "sections": [
+    "ARCHITECTURE.md §4.1 the stage graph l.5663 to l.5667 and the op forms l.5683 (S10 callback, S11 declared)",
+    "ARCHITECTURE.md §4.1 The laziness contract l.5724 to l.5742",
+    "ARCHITECTURE.md §4.1 the batch table l.5780 to l.5784 (S10a none; S10 step (0) then per block; S11 per block)",
+    "ARCHITECTURE.md §4.1 the pool l.5799 to l.5815 (one overlay per district, merge in lineage order)",
+    "ARCHITECTURE.md §3.3 pool steps 1 to 5 l.4670 to l.4730",
+    "ARCHITECTURE.md §4.7 S10a l.7578 (the order of the three steps with pass 2)",
+    "ARCHITECTURE.md §4.7 Households per building l.8142 (who writes Building.households)",
+    "ARCHITECTURE.md §4.7 Exact capacity check l.7693",
+    "ARCHITECTURE.md §13.2 stage contract tests l.19084 (pool sizes 0 to 3)",
+    "ARCHITECTURE.md §12.4 rows S10 (0), S10 + S10b + S11 l.18340"
+   ],
+   "builds": "Fills s10Slot, s10bSlot and s11Slot, through contract/stubs/stage.ts, and wires the parts that run per district; the eager half before it, S10a and step (0), is M1-plot-11's and ends with the frozen base. plotsDistrictUnits(model) lists the district units in lineage order. Per district, as one derivation unit on its own overlay: every built block in block lineage order gets S10's callback batch (frontagePlots with shapedRegions as its region builder); then S10b places the building and dispersed claims of the creation prefix first and then the district's block items, with the registered solver; then per block S11's batch in declared form (footprints, yard parts, treatments), the first wing carry, heights, and Building records with their class and the material row of that class (one draw on material); last, content's householdsInBuilding fills Building.households, and its unhoused rows go to the report. A unit reads the frozen base, the eager records and its own streams, and writes only inside its own faces. derivePlotsDistrict is that unit's function and gives back its value and its delta. The stage calls one DistrictRunner: ctx.districts when the run has one, else inPlaceDistricts, which runs each unit by runPoolUnit in this thread. mergeOverlays applies the deltas in district lineage order and the values' records follow in that order, whatever ran them; the records are then put in the digest in that order. H-093: a unit reads no kerb another unit can change, because every kerb was committed by S9 before the freeze; the item asserts it by comparing the L0 to L2 digests before the freeze and after the merge, and declares no dependence between districts. A town without S9 or S7b records leaves the slots absent, with no change to its neighbours. The quota is read under its key quota, the prefix under creation. Failure classes: F-CUT and F-PLOT for S10, F-SITING for S10b, F-SITEPLAN for S11; a refused block batch rolls back that block only and leaves it one typed vacant face, reported. After the last block the exact capacity check compares plots per class and band with the quota (F-BUDGET-STAGE, reported). Report: plots, buildings, overflow, rungs used, work per counter. The terrain sampler is built here from the Terrain record.",
+   "interfaces": [
+    "src/stage/district.ts: derivePlotsDistrict(o: Overlay, input: PlotsDistrictInput, ctx: StageContext, k: Kernel): KernelResult<PlotsDistrictResult>",
+    "src/stage/district.ts: interface PlotsDistrictResult { district: Id; plots: Plot[]; buildings: Building[]; residue: Residue[]; households: Household[]; unplaced: PlacementResult['unplaced']; rungs: Record<string, number>; work: Record<string, number> }",
+    "src/stage/counters.ts: const PLOTS_COUNTERS: readonly string[]   // the names the work-limit table declares for S10 to S11",
+    "src/stage/index.ts: s10Slot, s10bSlot, s11Slot   // the bodies; contract/stubs/stage.ts re-exports them",
+    "src/stage/units.ts: plotsDistrictUnits(model: PipelineModel): readonly DistrictUnit[]; inPlaceDistricts(plat: Plat, k: Kernel): DistrictRunner<FrozenBase, OverlayDelta>"
+   ],
+   "extends": [
+    "@plat/plots:s10Slot",
+    "@plat/plots:s10bSlot",
+    "@plat/plots:s11Slot",
+    "@plat/plots:PLOTS_SLOTS",
+    "@plat/plots:granularityLaw",
+    "@plat/plots:plotFloors",
+    "@plat/plots:frontagePlots",
+    "@plat/plots:shapedRegions",
+    "@plat/plots:vacantRuns",
+    "@plat/plots:boundaryTreatments",
+    "@plat/plots:plainPlacement",
+    "@plat/plots:distanceRaster",
+    "@plat/plots:sitePlans",
+    "@plat/plots:slotPlansOf",
+    "@plat/plots:OutlineBuildingGenerator",
+    "@plat/plots:carryWings",
+    "@plat/plots:wingHeights",
+    "@plat/plots:deriveBase",
+    "@plat/plots:EagerBandsResult",
+    "@plat/content:householdsInBuilding",
+    "@plat/content:HouseholdFill",
+    "@plat/kernel:runPoolUnit",
+    "@plat/kernel:mergeOverlays",
+    "@plat/kernel:UnitScope",
+    "@plat/layout:registerTown",
+    "@plat/layout:register",
+    "@plat/layout:run",
+    "@plat/site:terrainSampler",
+    "@plat/model:DistrictUnit",
+    "@plat/model:DistrictUnitResult",
+    "@plat/model:DistrictRunner",
+    "@plat/kernel:FrozenBase",
+    "@plat/kernel:OverlayDelta",
+    "@plat/layout:openRun",
+    "@plat/content:prefixClaims",
+    "@plat/plots:runBands"
+   ],
+   "creates": [
+    "@plat/plots:derivePlotsDistrict",
+    "@plat/plots:PlotsDistrictInput",
+    "@plat/plots:PlotsDistrictResult",
+    "@plat/plots:PLOTS_COUNTERS",
+    "@plat/plots:plotsDistrictUnits",
+    "@plat/plots:inPlaceDistricts"
+   ],
+   "tests": [
+    {
+     "id": "pool-0-3",
+     "what": "one fixture per rung: identical model and records digests with the units run in place and dealt to 1, 2 and 3 copies of the base in one process, handed back in a shuffled order; the run over real workers is M1-host-10's",
+     "file": "plat/packages/testkit/test/plots/stage/pool.test.ts"
+    },
+    {
+     "id": "district-order",
+     "what": "the districts derived in 20 shuffled orders: the same digest after the merge",
+     "file": "plat/packages/testkit/test/plots/stage/order.test.ts"
+    },
+    {
+     "id": "laziness",
+     "what": "one district derived alone equals the same district inside the whole run, byte for byte, every district of a CITY",
+     "file": "plat/packages/testkit/test/plots/stage/lazy.test.ts"
+    },
+    {
+     "id": "H-093",
+     "what": "L0, L1 and L2 digests equal before the freeze and after the merge; a planted unit that writes a kerb is refused with E_SCOPE",
+     "file": "plat/packages/testkit/test/plots/stage/kerb.test.ts"
+    },
+    {
+     "id": "absent",
+     "what": "with S9 or S7b still a stub the five slots are absent and the digests of S0 to S8 do not move",
+     "file": "plat/packages/plots/test/stage/absent.test.ts"
+    },
+    {
+     "id": "access",
+     "what": "registerTown of layout plus the five plots slots, run on 3 seeds x 3 rungs: plots with access 100 %, heights on 100 % of buildings",
+     "file": "plat/packages/testkit/test/plots/stage/town.test.ts"
+    },
+    {
+     "id": "refused-block",
+     "what": "a planted refusal in one block: that block is 1 vacant face, reported; every other leaf digest is unchanged",
+     "file": "plat/packages/testkit/test/plots/stage/refused.test.ts"
+    },
+    {
+     "id": "households",
+     "what": "sum of households on buildings + reported unplaced = households asked, 9 towns, 0 difference",
+     "file": "plat/packages/testkit/test/plots/stage/households.test.ts"
+    },
+    {
+     "id": "CM-15 attack list",
+     "what": "hardening: a district with 0 blocks; one district only; two districts with one shared margin; a unit run twice; units handed over in reverse; a unit killed between S10 and S11 and run again; renumbered slots",
+     "file": "plat/packages/testkit/test/plots/stage/attacks.test.ts"
+    },
+    {
+     "id": "O5(g) on towns",
+     "what": "neighbouring row footprints of one run at most 1 m apart along the frontage, on the 9 whole towns",
+     "file": "plat/packages/testkit/test/plots/stage/town.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "identical digests at pool sizes 0, 1, 2 and 3 on 3 rungs",
+     "when": "pr"
+    },
+    {
+     "bar": "0 E_KEPT and 0 E_SCOPE on 9 whole towns",
+     "when": "here"
+    },
+    {
+     "bar": "S10 + S10b + S11 within the budgets the bar table names, per rung",
+     "when": "timing-phase",
+     "id": "O17 (h)"
+    },
+    {
+     "bar": "pictures of 3 seeds at TOWN, CITY and METROPOLIS filed: 9 of 9 show plots and building masses in the blocks",
+     "when": "after M1-town-01"
+    },
+    {
+     "bar": "streetwall gap of row plots at most 1 m on 9 of 9 towns",
+     "when": "here",
+     "id": "O5(g)"
+    }
+   ],
+   "defers": [
+    "the hinterland unit, greenery (S12b) -> M2b",
+    "the overflow pass of households between buildings -> M2b",
+    "scoped re-runs of one district -> M2a"
+   ],
+   "dependsOn": [
+    "M1-plot-01",
+    "M1-plot-02",
+    "M1-plot-03",
+    "M1-plot-04",
+    "M1-plot-05",
+    "M1-plot-06",
+    "M1-plot-07",
+    "M1-plot-08",
+    "M1-plot-09",
+    "M1-ros-03",
+    "M1-pool-01",
+    "M1-pool-02",
+    "M1-dist-02",
+    "M1-lay-01",
+    "M1-net-07",
+    "M1-net-08",
+    "M1-dist-03",
+    "M1-ros-02",
+    "M1-plot-11",
+    "M1-dist-04",
+    "M1-dist-01",
+    "M1-blu-01",
+    "M1-site-06",
+    "M1-sit-07",
+    "M1-tab-02",
+    "M1-cnt-01",
+    "M1-cnt-02",
+    "M1-cnt-03",
+    "M1-cnt-04",
+    "M1-cnt-05",
+    "M1-cnt-12",
+    "M1-lay-02",
+    "M1-cre-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0004",
+    "M1-C-0009",
+    "M1-C-0014",
+    "M1-C-0054",
+    "M1-C-0065",
+    "M1-C-0082"
+   ],
+   "checker": "Merge the units in completion order: district-order must fail. Let one unit read a neighbour's plot: laziness must fail. When M1-town-01 is in the tree, open the pictures of the three rungs under plat/docs/build/pictures/M1-plot-10/ and say in one line whether every block front is built and no mass stands in a wall strip."
+  },
+  {
+   "id": "M1-plot-11",
+   "title": "Integration: the eager half of the plots stages, S10a and S10 step (0)",
+   "sections": [
+    "ARCHITECTURE.md §4.7 S10a l.7578 (the block allocation)",
+    "ARCHITECTURE.md §4.7 S10 l.7609 (step 0, the shared-edge bands)",
+    "ARCHITECTURE.md §4.5 l.6910 (the two field passes)"
+   ],
+   "builds": "Fills s10aSlot and s10BandsSlot, through contract/stubs/eager.ts: the two parts of the plots stages that run town-wide before the freeze. S10a runs allocateBlocks over the districts in lineage order, with afterDrivers calling fieldsPass2 (each placed driver as a point, a radius and a weight of its class row), and writes the block Allocations and District.subDistricts; its overflow goes on to S10b. S10 step (0) builds the input of eagerBands from the records of S7 (traces with thickness and strips, tower and gatehouse parts, the castle curtain) and the margin chains of S6, runs it in one batch and rebuilds its partitions; then freezeBase freezes the arena, and the frozen base is a value of the stage. L0, L1 and L2 do not change. A town without walls gives margin bands only; a missing key leaves the slot absent. Failure class F-CUT for step (0), reported by owner. Report: blocks, overflow, bands, work per counter.",
+   "interfaces": [
+    "src/eager/index.ts: s10aSlot, s10BandsSlot   // the bodies; contract/stubs/eager.ts re-exports them",
+    "src/eager/eager.ts: runBlockAllocation(input, ctx): BlockAllocationResult; runBands(input, ctx, k): KernelResult<{ bands: EagerBandsResult; base: FrozenBase }>"
+   ],
+   "extends": [
+    "@plat/plots:s10aSlot",
+    "@plat/plots:s10BandsSlot",
+    "@plat/plots:eagerBands",
+    "@plat/plots:EagerBandsResult",
+    "@plat/plots:plotsFixture",
+    "@plat/content:allocateBlocks",
+    "@plat/content:BlockAllocationResult",
+    "@plat/kernel:freezeBase",
+    "@plat/kernel:FrozenBase",
+    "@plat/layout:fieldsPass2",
+    "@plat/layout:stageFixture",
+    "@plat/layout:registerTown"
+   ],
+   "creates": [
+    "@plat/plots:runBlockAllocation",
+    "@plat/plots:runBands"
+   ],
+   "tests": [
+    {
+     "id": "eager order",
+     "what": "S10a before step (0) before the freeze; a batch after the freeze is refused",
+     "file": "plat/packages/testkit/test/plots/eager/order.test.ts"
+    },
+    {
+     "id": "flat field",
+     "what": "afterDrivers at driver weight 0 gives the constant; the allocation equals the one without it",
+     "file": "plat/packages/plots/test/eager/allocation.test.ts"
+    },
+    {
+     "id": "bands input",
+     "what": "stageFixture with a wall, two towers, a gatehouse and a castle: every part reaches eagerBands once; an unwalled town gives margins only",
+     "file": "plat/packages/plots/test/eager/bands.test.ts"
+    },
+    {
+     "id": "nothing coarser",
+     "what": "L0, L1 and L2 digests equal before and after both parts",
+     "file": "plat/packages/testkit/test/plots/eager/order.test.ts"
+    },
+    {
+     "id": "contract CM-15",
+     "what": "the frozen base and the block allocations satisfy the plots contract; a stand-in unit reads them on the fixture alone",
+     "file": "plat/packages/testkit/test/plots/eager/contract.test.ts"
+    },
+    {
+     "id": "hardening CM-15",
+     "what": "districts in shuffled order, a district with 0 blocks, a trace shared by two enceintes, the step run twice (refused), renumbered slots",
+     "file": "plat/packages/testkit/test/plots/eager/contract.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "block allocations plus overflow equal the district rows on 3 of 3 fixture towns",
+     "when": "here"
+    },
+    {
+     "bar": "0 changes at L0, L1 and L2",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "driver weights above 0 -> M2b",
+    "the hinterland unit -> M2b"
+   ],
+   "choices": [
+    "M1-C-0014",
+    "M1-C-0065",
+    "M1-C-0064"
+   ],
+   "checker": "Run the two parts on the fixture and read the order of the batches. Drop one tower from the S7 records: exactly its band part must go.",
+   "dependsOn": [
+    "M1-con-09",
+    "M1-plot-01",
+    "M1-plot-05",
+    "M1-dist-02",
+    "M1-lay-01",
+    "M1-pool-01",
+    "M1-pool-02"
+   ],
+   "waitsFor": []
+  },
+  {
+   "id": "M1-prop-02",
+   "title": "Stage property suites: roster, plots, heights, the one-click path",
+   "sections": [
+    "ARCHITECTURE.md §13.2 Stage property tests l.19095 to l.19100 (plots on concave, notched and curved blocks; roster superset; the wealthLevel sweep)",
+    "ARCHITECTURE.md §13.2 heights l.19101 (100 % of buildings, wings, towers, wall runs)",
+    "ARCHITECTURE.md §4.2 S2 l.6075 (the prefix-stable run)",
+    "ARCHITECTURE.md §4.1 Transactions l.5765 (E_KEPT on the one-click path)",
+    "ARCHITECTURE.md §5.3 l.10236 to l.10267 (the hard rows read here)",
+    "ARCHITECTURE.md §15.2 O18 (e) l.22010"
+   ],
+   "builds": "Four property suites over the finished stages, tests only, no product code. (1) Plots: 10 000 generated blocks, a third concave, a third notched, a third with arc kerbs, cut by the registered plot strategy with its shape builder: 0 overlapping plots, 0 self-intersecting plots, 0 plots without a kerb edge, counted before any fallback rung; the rungs are reported. The generator draws from the harness's own seed family, never from a product stream. (2) Roster: 1 000 seeds; the manifest at population P2 contains the manifest at P1 for five pairs P1 < P2 across each rung band; the ordinals of the shared members are equal. (3) Wealth: wealthLevel 0, 0.5 and 1 on 50 seeds per rung: population within 5 % on at least 95 % of the seeds, the walled share inside its rung band, and heights, access and use on 100 % of buildings and plots at each level. (4) One-click path: 60 towns, 5 seeds x 3 rungs x 4 water settings, made by the town runner: 0 E_KEPT, 0 E_SCOPE, 0 throws, 0 hard rows violated, and heights present on every building, wing, tower, gate and wall run. A failing case is shrunk by the property library and written with its seed and block ring as one JSON line, so an owner can replay it. The suites own no fix: a fault goes to the owning item as a fix round, and the suite stays red until then. Each suite has a small PR size (a tenth) and the full nightly size, both from one constant table in the folder.",
+   "interfaces": [
+    "test/props/plots-roster/blocks.gen.ts: blockGen(kind: \"concave\" | \"notched\" | \"curved\"): fc.Arbitrary<{ rings: PolygonCm[]; frontages: RunInput[] }>",
+    "test/props/plots-roster/sizes.ts: SIZES: Record<suite, { pr: number; nightly: number }>, chosen by tierSize",
+    "test/props/plots-roster/{plots,roster,wealth,oneclick}.test.ts"
+   ],
+   "extends": [
+    "@plat/plots:frontagePlots",
+    "@plat/plots:shapedRegions",
+    "@plat/plots:RunInput",
+    "@plat/plots:heightsMissing",
+    "@plat/content:runRoster",
+    "@plat/api:generateTown",
+    "@plat/testkit:seedFamily",
+    "@plat/testkit:quantile7",
+    "@plat/testkit:tierSize"
+   ],
+   "creates": [],
+   "tests": [
+    {
+     "id": "plots-shapes",
+     "what": "10 000 blocks: 0 overlapping, 0 self-intersecting, 0 without access before any fallback",
+     "file": "plat/packages/testkit/test/props/plots-roster/plots.test.ts"
+    },
+    {
+     "id": "roster-superset",
+     "what": "manifest(P2) contains manifest(P1) on 1 000 seeds x 5 pairs, 0 misses",
+     "file": "plat/packages/testkit/test/props/plots-roster/roster.test.ts"
+    },
+    {
+     "id": "wealth-sweep",
+     "what": "3 levels x 3 rungs x 50 seeds: population within 5 % on at least 95 %",
+     "file": "plat/packages/testkit/test/props/plots-roster/wealth.test.ts"
+    },
+    {
+     "id": "one-click",
+     "what": "60 towns: 0 E_KEPT, 0 E_SCOPE, 0 throws; heights on 100 %",
+     "file": "plat/packages/testkit/test/props/plots-roster/oneclick.test.ts"
+    },
+    {
+     "id": "suite-bites",
+     "what": "each suite run on a planted fault (a dropped access row, a re-ordered roster draw, a missing tower height, a write outside the unit) fails, 4 of 4",
+     "file": "plat/packages/testkit/test/props/plots-roster/planted.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 faulty plots on 1 000 blocks",
+     "when": "pr"
+    },
+    {
+     "bar": "0 faulty plots on 10 000 blocks; roster superset on 1 000 of 1 000 seeds",
+     "when": "nightly"
+    },
+    {
+     "bar": "0 E_KEPT on the one-click path over 60 towns",
+     "when": "pr"
+    },
+    {
+     "bar": "heights on 100 % of buildings, wings, towers and wall runs",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "coast and island outlines, walls and decks -> M1 (the suites of the layout and site groups)",
+    "the epoch path -> M6-E"
+   ],
+   "dependsOn": [
+    "M1-plot-10",
+    "M1-ros-01",
+    "M1-town-02"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0017"
+   ],
+   "checker": "Run the planted faults and quote the four red lines. Confirm that the generator covers holes, arcs of less than 30 m radius and notches narrower than a plot. Replay one shrunk case from its JSON line."
+  },
+  {
+   "id": "M1-zoom-04",
+   "title": "B-ZOOM bars: label counts, floors, curvature, name-feature distance",
+   "sections": [
+    "ARCHITECTURE.md §9.4 Acceptance l.16307 to l.16318 (what is checked, the pre-decided fallback)",
+    "ARCHITECTURE.md §13.4 B-ZOOM l.20659",
+    "ARCHITECTURE.md §13.5 quarter.count l.20802",
+    "ARCHITECTURE.md §13.7 O13 (a) l.21045, O13 (c) l.21046, O12 (a) l.21044",
+    "ARCHITECTURE.md §8.11 T-ER-11 l.15994",
+    "ARCHITECTURE.md §9.2 the pin test l.16219",
+    "ARCHITECTURE.md §15.2 O13-core l.22018",
+    "ARCHITECTURE.md §13.8 with the M1 exit of section 16 l.22064 (label counts, 0 collisions)"
+   ],
+   "builds": "The label bars on whole towns, as one harness: bench -- bzoom-labels. Input: the golden towns through the town runner, the shipped faces, the ink sheet; the stops of the pyramid from each town's limit to stop 26. For every stop it places the labels with the ladder and reads: collisions between glyph boxes, overlaps with protected extents, cap heights, the share of glyph area inside its face, the ladder counts. At the default view it counts the quarter labels drawn at the city band. Bars: (1) every node of the city cut labelled at 7 px or more; (2) quarter.count by the band rule against the three crossed rows, per rung; the figures 9, 12 and 18 of the design are printed beside it and gate nothing (M1-C-0020); (3) 0 collisions and 0 protected overlaps at every stop and at three scales between each pair of stops; (4) each drawn spine turns at most 45 degrees over any window of its label's length; (5) every name that references a feature type has that feature within 250 m, read from the naming records and the committed features; (6) labels with M1 features (cliff, moat, oasis, the frame's edge): 0 collisions, every label inside the frame; (7) the pin fixture of M1-label-04 through the real display list. When (1) or (2) misses at a rung, the harness runs once more with the framing percentile at 85 % and records which form passed; when (4) misses, it lists the label and the alternate taken. The result is one JSON record per run with the row ids. The strip of 6, 7 and 8 px is M1-thr-01's. It changes no product file; a miss goes to the owning item.",
+   "interfaces": [
+    "src/bzoom-labels/index.ts: run(argv: readonly string[]): Promise<number>   // bench -- bzoom-labels [--seeds n] [--rung r]",
+    "src/bzoom-labels/read.ts: labelReadings(town, stop): { collisions: number; protected: number; minCapPx: number; insideShare: number; rungs: number[]; maxTurnCdeg: number }",
+    "src/bzoom-labels/feature.ts: nameFeatureMisses(town): { id: string; feature: string; distanceM: number }[]",
+    "src/bzoom-labels/record.ts: interface LabelBarRecord { bar: string; rung: Rung; value: number; band: [number, number] | null; pass: boolean; framing: 0.95 | 0.85 }"
+   ],
+   "extends": [
+    "@plat/labels:labelPlacer",
+    "@plat/labels:ladderAlternates",
+    "@plat/labels:framingFallback",
+    "@plat/labels:framingCircle",
+    "@plat/labels:maxTurnCdeg",
+    "@plat/labels:readFontMetrics",
+    "@plat/render:ZOOM_STOPS",
+    "@plat/render:zoomOutLimit",
+    "@plat/render:obstacleSource",
+    "@plat/render:roleIndex",
+    "@plat/api:generateTown",
+    "@plat/testkit:bandRule",
+    "@plat/testkit:readBaselines"
+   ],
+   "creates": [],
+   "tests": [
+    {
+     "id": "EX-08",
+     "what": "harness test: a planted town that drops one quarter label and one with two overlapping names both fail; the band rule reads the three crossed rows",
+     "file": "plat/bench/test/bzoom-labels/count.test.ts"
+    },
+    {
+     "id": "O13(a)",
+     "what": "a planted spine of 60 degrees fails; the straight one passes",
+     "file": "plat/bench/test/bzoom-labels/turn.test.ts"
+    },
+    {
+     "id": "O13(c)",
+     "what": "a gate name 260 m from its gate is found; at 249 m it is not",
+     "file": "plat/bench/test/bzoom-labels/feature.test.ts"
+    },
+    {
+     "id": "T-ER-11",
+     "what": "a fixture town with a moat, an oasis and a cliff at every stop: 0 collisions, 0 labels outside the frame",
+     "file": "plat/bench/test/bzoom-labels/features.test.ts"
+    },
+    {
+     "id": "EX-27",
+     "what": "the pin fixture run through the display list gives the report of M1-label-04",
+     "file": "plat/bench/test/bzoom-labels/pins.test.ts"
+    },
+    {
+     "id": "fallback",
+     "what": "a town that misses at 95 % and passes at 85 % is recorded with framing 0.85",
+     "file": "plat/bench/test/bzoom-labels/framing.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "city cut labelled 100 % at 7 px or more; quarter.count inside the band rule per rung; 0 collisions",
+     "when": "nightly",
+     "id": "EX-08"
+    },
+    {
+     "bar": "spine turns at most 45 degrees over any label-length window, 0 over",
+     "when": "nightly",
+     "id": "O13(a)"
+    },
+    {
+     "bar": "named feature within 250 m, 100 %",
+     "when": "nightly",
+     "id": "O13(c)"
+    },
+    {
+     "bar": "labels with M1 features: 0 collisions",
+     "when": "pr",
+     "id": "T-ER-11"
+    },
+    {
+     "bar": "two pins brought to overlap: 0 collisions, the later reported hidden",
+     "when": "nightly",
+     "id": "EX-27"
+    },
+    {
+     "bar": "at least 99 % of area-label glyph area inside its face",
+     "when": "nightly",
+     "id": "O13(a)"
+    }
+   ],
+   "defers": [
+    "street labels (at least 90 % at the neighbourhood band) -> M2b",
+    "the lit family -> M2b",
+    "the edit and warp forms of the pin test -> M2a"
+   ],
+   "dependsOn": [
+    "M1-zoom-01",
+    "M1-label-04",
+    "M1-town-02",
+    "M1-fonts-01",
+    "M1-label-05",
+    "M1-label-06",
+    "M1-ren-11"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0020"
+   ],
+   "checker": "Gate the count on 9, 12 and 18 instead of the crossed rows: the record must show another band, and the choices row forbids it. Read the record of one CITY and count its quarter labels in the picture by eye."
+  },
+  {
+   "id": "M1-fit-01",
+   "title": "The plot share of land and the footprint and plot budgets, measured and refitted",
+   "sections": [
+    "ARCHITECTURE.md §4.2 S2 l.6114 to l.6127 (plotShare per regime, the measurement and its fallback)",
+    "ARCHITECTURE.md §13.5 plots and footprints l.20794",
+    "ARCHITECTURE.md §15.2 O6 (b) l.22004 (60 to 160 m2, p95 under 400 m2)",
+    "ARCHITECTURE.md §4.4 S5d l.6783 (the top-up that fires)",
+    "ARCHITECTURE.md §13.3 l.20549 (a declared shift)",
+    "V11 §3.6.1 l.2020 to l.2054 (the budgets and what they are fitted to)",
+    "V11 §3.6.1 with the register row of its section 8 l.5207 (one scale by the ratio of medians; a second miss not-achieved)"
+   ],
+   "builds": "Two harnesses and at most one refit each, run on closed towns before the golden. (a) bench -- plotshare: for each growth stage of each B-CITY-lite town it sums the plotted area and the stage land and groups the shares by regime (dense_core, walled_rings, ribbon); it prints the median and the 10th and 90th percentile per regime and rung, beside the cell in use (roster.settings, row stages, plotShare.<regime>: 0.62, 0.55, 0.45), and the share of seeds on which S5d's top-up fired. When it fired on more than 10 % of the seeds of a rung, the script writes a patch: the measured medians, rounded to 0.01, for those cells, with the run id in the provenance. The file is M1-cnt-04's, so the patch goes in as one fix round there; then the harness runs again. (b) bench -- footprints: per template family and rung the median and p95 of ordinary-house footprints, the median quad side, and the plot areas. Judged: bldg.area and bldg.quadSide against the crossed FTG rows by the band rule; the fixed bars 60 to 160 m2 and p95 under 400 m2. plot.area has no reference row, so it is reported. On a miss the harness names the one family that lies farthest out, and prints its budget rows scaled once by the ratio of the reference median to ours, clamped to the column's range; the rows belong to the roster items, so the change is a fix round on the item that owns the file, and the harness runs again. A second miss is written to the register entry as not-achieved with both figures. Nothing is scaled twice. The records go to the calibration register through the evidence rows. Work counts and seeds are part of each record. Both harnesses refuse to write when a town had a stand-in stage. The refits of wave 8 land one after another: M1-thr-01 (the frame side), M1-fit-01, M1-fit-03, M1-harb-01; each reads its towns again on the tree the one before it left. M1-wl-01 comes last, in the wave after.",
+   "interfaces": [
+    "src/plotshare/index.ts: run(argv): Promise<number>   // bench -- plotshare [--patch <file>]",
+    "src/plotshare/measure.ts: plotShareOf(town): { rung: Rung; regime: string; stage: number; plottedM2: number; landM2: number; topUp: boolean }[]; refit(rows): Record<string, number> | null",
+    "src/footprints/index.ts: run(argv): Promise<number>   // bench -- footprints",
+    "src/footprints/measure.ts: familyFootprints(town): { family: string; medianM2: number; p95M2: number; quadSideM: number; n: number }[]; scaleOnce(family: string, ratio: number, rows: readonly BuildingClassRow[]): { file: string; cell: string; from: number; to: number }[]"
+   ],
+   "extends": [
+    "@plat/api:generateTown",
+    "@plat/testkit:bandRule",
+    "@plat/testkit:readBaselines",
+    "@plat/testkit:quantile7",
+    "@plat/testkit:seedFamily",
+    "@plat/tables:BuildingClassRow",
+    "@plat/tables:loadTable"
+   ],
+   "creates": [],
+   "tests": [
+    {
+     "id": "plotshare-exact",
+     "what": "a hand-made town of known areas gives its shares to 1e-9; a town with a stand-in stage is refused",
+     "file": "plat/bench/test/plotshare/exact.test.ts"
+    },
+    {
+     "id": "plotshare-trigger",
+     "what": "top-up on 10 % of seeds: no patch; on 10.5 %: one patch of the plotShare cells only; a second run after it gives an empty patch",
+     "file": "plat/bench/test/plotshare/trigger.test.ts"
+    },
+    {
+     "id": "footprint-readings",
+     "what": "families, medians and p95 of a fixture list exact; only ordinary houses are judged",
+     "file": "plat/bench/test/footprints/readings.test.ts"
+    },
+    {
+     "id": "scale-once",
+     "what": "one family out: one set of cells, scaled by the ratio, clamped; two families out: only the farther one; a second miss gives not-achieved",
+     "file": "plat/bench/test/footprints/scale.test.ts"
+    },
+    {
+     "id": "bldg.area",
+     "what": "band rule on the crossed rows: medians 96, 99 and 91 m2, p95 163, 161 and 164 m2, read from the baselines file and never typed here",
+     "file": "plat/bench/test/footprints/band.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "top-up fires on at most 10 % of B-CITY-lite seeds per rung, or the one refit is patched in",
+     "when": "here"
+    },
+    {
+     "bar": "ordinary-house footprint median 60 to 160 m2 and p95 under 400 m2 per rung",
+     "when": "here",
+     "id": "O6 (b)"
+    },
+    {
+     "bar": "bldg.area and bldg.quadSide inside the band rule at 3 of 3 rungs, or one scale and a second reading",
+     "when": "here"
+    },
+    {
+     "bar": "the two readings on B-CITY, 12 000 towns",
+     "when": "nightly"
+    }
+   ],
+   "defers": [
+    "the corpus fit of the budgets -> M-CAL",
+    "the class mix in the plot-area formula -> M2b"
+   ],
+   "dependsOn": [
+    "M1-town-04",
+    "M1-city-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0053"
+   ],
+   "checker": "Apply the patch and run again: the second patch must be empty. Read the patch: only plotShare cells and their provenance may move. Confirm that every goldened number was taken after this item, and that the scaled family is named in the record."
+  },
+  {
+   "id": "M1-fit-03",
+   "title": "T16-4: the raster detour factor measured",
+   "sections": [
+    "ARCHITECTURE.md §13.2 T16-4 l.19287",
+    "ARCHITECTURE.md §4.7 S10b street distance l.7816 to l.7819 (raster distance x the factor; the per-rung refit)",
+    "ARCHITECTURE.md §13.8 l.21103 (nightly)",
+    "V11 §3.5 l.1451 (detourFactor 1.3)",
+    "V11 §3.5 with the register row of its section 8 l.5206 (the entry and its fallback)"
+   ],
+   "builds": "The harness bench -- detour measures the factor by which street distance exceeds land distance. For each town: the L1 way graph with edge lengths; the sources are the plots of every producing class, joined to the graph at the nearest point of their frontage way; one multi-source Dijkstra per class. For up to 400 plots per town, chosen by the harness's own seed family in address order, it reads the raster distance of the same class from the product's distanceRaster and the way-graph distance to the nearest source, and keeps the ratio when the raster distance is above three cells (48 m), where the cell error is small. A plot whose graph distance is infinite is counted apart and named. Per rung the reading is the median of the per-town medians, with the 10th and 90th percentile. The bar T16-4 is detourBar of M1-rig-10, registered with this harness's pairs and with detourFactorOf as the centre: that median, inside the factor in use plus or minus 0.10. A hit writes the reading to the register entry of detourFactor. On a miss the harness prints the per-rung cells detourFactor.TOWN, detourFactor.CITY and detourFactor.METROPOLIS set to the measured medians rounded to 0.01, and the band is centred on them. The settings file belongs to M1-cnt-04, so the change is one fix round there; the reader in the placement module already takes the per-rung cell first. The harness then runs again and records both readings. At M1 no score reads street distance, so a refit moves no plot; it moves the table hash and with it the records digest, which is why it is done before the golden. A town whose way graph is not connected is a fault of the network item and is reported, not skipped. The refits of wave 8 land one after another: M1-thr-01 (the frame side), M1-fit-01, M1-fit-03, M1-harb-01; each reads its towns again on the tree the one before it left. M1-wl-01 comes last, in the wave after.",
+   "interfaces": [
+    "src/detour/index.ts: run(argv): Promise<number>   // bench -- detour [--seeds n] [--tier pr | nightly]",
+    "src/detour/graph.ts: wayGraphOf(town): SearchGraph; joinPlots(graph: SearchGraph, plots): Int32Array",
+    "src/detour/measure.ts: detourOf(town): { rung: Rung; median: number; p10: number; p90: number; n: number; unreachable: number }"
+   ],
+   "extends": [
+    "@plat/plots:distanceRaster",
+    "@plat/plots:rasterDistanceCm",
+    "@plat/plots:detourFactorOf",
+    "@plat/kernel:dijkstra",
+    "@plat/kernel:SearchGraph",
+    "@plat/api:generateTown",
+    "@plat/testkit:BenchBarDef",
+    "@plat/testkit:quantile7",
+    "@plat/testkit:seedFamily",
+    "@plat/testkit:detourBar",
+    "@plat/testkit:registerBenchBar"
+   ],
+   "creates": [],
+   "tests": [
+    {
+     "id": "detour-grid",
+     "what": "a square street grid: the median over random pairs is 4/pi within 0.02",
+     "file": "plat/bench/test/detour/grid.test.ts"
+    },
+    {
+     "id": "detour-line",
+     "what": "plots on one straight street: ratio 1 within one cell",
+     "file": "plat/bench/test/detour/line.test.ts"
+    },
+    {
+     "id": "T16-4",
+     "what": "the bar passes at 1.39 and 1.21, misses at 1.41 and 1.19 with the factor 1.3; a miss prints three cells",
+     "file": "plat/bench/test/detour/bar.test.ts"
+    },
+    {
+     "id": "detour-near",
+     "what": "pairs under 48 m are left out and counted",
+     "file": "plat/bench/test/detour/near.test.ts"
+    },
+    {
+     "id": "detour-river",
+     "what": "a town with one bridge: the graph distance goes over the bridge and the ratio is kept, not clipped",
+     "file": "plat/bench/test/detour/river.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "raster detour factor inside 1.3 +/- 0.10 per rung on B-CITY-lite, or one per-rung refit with the band centred on it",
+     "when": "here",
+     "id": "T16-4"
+    },
+    {
+     "bar": "the same on B-CITY, 12 000 towns",
+     "when": "nightly",
+     "id": "T16-4"
+    },
+    {
+     "bar": "0 plots without a way to a source in a connected town",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "the scores that read street distance -> M2b",
+    "river, sea and road distances -> M2b"
+   ],
+   "dependsOn": [
+    "M1-town-04",
+    "M1-city-01",
+    "M1-rig-10",
+    "M1-plot-06"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0034"
+   ],
+   "checker": "Compare the ratio to straight-line distance computed in the test on ten plots by hand. Set the factor cell to 1.0: the bar must miss and print three cells. Confirm that the register entry names the run and that no code holds 1.3."
+  }
+ ]
+}

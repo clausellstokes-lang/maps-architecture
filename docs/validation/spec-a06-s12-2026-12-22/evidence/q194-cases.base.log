@@ -1,0 +1,16 @@
+profile false mid false remove 1000-4000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+profile false mid false rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile false mid false remove 0-1000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+profile false mid false rekey  0-1000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile false mid true remove 1000-4000: ok [] promoted 1 0
+profile false mid true rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile false mid true remove 0-1000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+profile false mid true rekey  0-1000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile true mid false remove 1000-4000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+profile true mid false rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile true mid false remove 0-1000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+profile true mid false rekey  0-1000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile true mid true remove 1000-4000: ok [{"knotRole":"width_knot","value":{"knotRole":"width_knot","values":[400],"interp":"linear"}}] promoted 1 0
+profile true mid true rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+profile true mid true remove 0-1000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+profile true mid true rekey  0-1000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0

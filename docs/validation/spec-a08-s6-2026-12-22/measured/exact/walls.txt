@@ -1,0 +1,5 @@
+The three towns where the second try first moved a root: the refused call, and the wall ring (/s3.commit/traced/line) base against second try (probes/er/walls.ts).
+relief-3000 1   refused call S5 reoffset < rungsOn < traceStage      every root equal in the final form (whole buffer)
+relief-3000 22  refused call S3 reoffset < rungsOn < traceWithStrips  wall 145 -> 146 points, farthest point 12.06 m off, 40 points over 1 m
+relief-3000 40  refused call S3 reoffset < rungsOn < traceWithStrips  wall 153 -> 158 points, farthest point 14.52 m off, 51 points over 1 m
+Both towns HAVE a wall today (the union-simplify rung after the refused re-offset): the rescued call belongs to the wall's own repair.

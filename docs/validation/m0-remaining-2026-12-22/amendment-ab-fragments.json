@@ -1,0 +1,93 @@
+[
+ {
+  "id": "KRN-997-flag",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "   removal that breaks the run it split (demotion (b)). A promotion onto the route it already lies on (§3.6 candidate\n   (b)) keeps it. A chain's own shape vertices never carry it.",
+  "new": "   removal that breaks the run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,\n   below). A promotion onto the route it already lies on (§3.6 candidate (b)) keeps it. A chain's own shape vertices\n   never carry it.\n\n   **The `shape` row (item 997).** A vertex can be both: a chain's own point — the vertex one of its input points became\n   (§3.6), or one where its path bends by more than 0.71 cm off the line between its neighbouring own vertices — that\n   the chain passes through, standing on a split vertex where any other entity meets it, along both sides (§3.11's\n   collinear overlap), along one, or crossing there. It keeps the flag and carries a vertex row `(shape, entity)` naming\n   the chain's entity: the row holds the vertex while the chain passes through it (dissolution's \"no vertex role\"), and\n   when the chain is removed the row goes with it and the flag restores the other chain's edge exactly. `insertChain`\n   writes the row at the chain's commit, on every own point of the chain that carries the flag, where the entity's rows\n   stand on exactly two of the vertex's edges and another entity has a row on any of its edges, on the chain's two or\n   beside them — whatever the vertex's degree (a chain of several entities writes one row for each that meets this) —\n   when this insertion laid one of the two edges or gave it the entity's row: a chain given again is the run it already\n   has, and writes nothing (§3.6). A\n   batch settles the row between steps (b) and (c) of the demotion below (a `rekey` runs these steps too, for the rows\n   it moves between entities), and at its commit wherever it cleared the flag (a move included): it strips the row when\n   the entity's rows are left on fewer than two of the vertex's edges, or when the vertex has lost its flag; when the\n   vertex is left with exactly two edges and no other entity's row on either, it strips the row and clears the flag with\n   it — the vertex is then the chain's own shape vertex, as if the chain had been inserted alone; otherwise the row\n   stays (another chain still along a side, or meeting the vertex; or the chain's own second entity: the rows of a chain\n   of several entities, each another entity to the next, stay with the flag where the chain is left alone, and go as its\n   entities do). A row of level m is written and settled in the level-m view: only the vertex's edges of level m or\n   coarser, and their rows of level m or coarser, count, because a coarse level's digest may not depend on whether a\n   finer level was derived. So every `shape` row stands on a split vertex its entity passes, where a third edge or\n   another entity's row is (§3.10). The guard is stated for a chain inserted onto or across another chain's run and\n   removed whole or by a stretch through the point.",
+  "why": "Item 997 written anew as ruled (J776 – J777, J841's level view, J842's wide write, J843's bends): who writes the `shape` row, when it is stripped, when the flag goes with it; J848's ruling added on 2026-12-22: a chain given again writes no row."
+ },
+ {
+  "id": "KRN-998-pin",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "     the batch strips its last vertex role row other than knot rows loses its kernel `pinned` flag, since a pin guards\n",
+  "new": "     the batch strips its last vertex role row other than knot rows and `shape` rows loses its kernel `pinned` flag,\n     since a pin guards\n",
+  "why": "Item 998: the pin rule reads past `shape` rows as it reads past knot rows."
+ },
+ {
+  "id": "KRN-998-end",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "     water gate's bank vertex left on an unchanged shore can dissolve;",
+  "new": "     water gate's bank vertex left on an unchanged shore can dissolve; a `shape` row names no feature: it neither keeps\n     a pin alive nor drops one. The `shape` rows are settled next (*The `shape` row*, above), before (c);",
+  "why": "Items 997 and 998: what a `shape` row says of a pin, and the place of its settlement in the batch's order."
+ },
+ {
+  "id": "KRN-999-table",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "*`deck_order_knot`* (`RaisedWayRecord.courseAt`; both §2.7's laws' *Order*) |",
+  "new": "*`deck_order_knot`* (`RaisedWayRecord.courseAt`; both §2.7's laws' *Order*); and the kernel-internal `shape` (`('shape', entity, 0)`: a chain's own point on a split vertex it passes through once and another entity meets, rule 3; written by `insertChain` alone and kept or stripped by every batch — no stage, record or caller writes or names it; not indexed; registry version 2) |",
+  "why": "Item 999 (i): the registry's vertex row names the kernel-internal role `shape`, in the words of the wider write."
+ },
+ {
+  "id": "KRN-999-append",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "   id, never by an interned handle, whose value depends on the order in which a session interned it.",
+  "new": "   id, never by an interned handle, whose value depends on the order in which a session interned it. The registry is\n   append-only: a later version appends rows at the next id and the next rank, so a later row reads after every earlier\n   one.",
+  "why": "Item 999 (ii): the role registry is append-only."
+ },
+ {
+  "id": "KRN-1000",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a tower `wallToWay` removes, §4.11; a profile writer's dropped\nknot); and `warp` the only door",
+  "new": "a tower `wallToWay` removes, §4.11; a profile writer's dropped\nknot); the kernel-internal `shape` row (§2.2 rule 3) has no caller's door — `insertChain` writes it at a chain's commit,\nand it is stripped only by the re-levelling of `removeEdges` (by `ChainRef` or `StretchRef`), `clearFiner` and\n`retypeEdges` (`remove`, `rekey`) and by the commit of a batch that clears a split flag where it stands;\nand `warp` the only door",
+  "why": "Item 1000: the doors of the `shape` row."
+ },
+ {
+  "id": "KRN-1001",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "before the stretch's rows and its interior knot rows leave, so every\nremaining sample is unchanged; `rekey`",
+  "new": "before the stretch's rows and its interior knot rows leave (a\n`shape` row of the chain at the stretch's vertices is then kept or stripped by §2.2 rule 3), so every\nremaining sample is unchanged; `rekey`",
+  "why": "Item 1001: a stretch's removal settles the chain's `shape` rows at its vertices."
+ },
+ {
+  "id": "KRN-1002",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "`ChainInsert.placed`), valid until that\narena's next commit (§2.2 rule 5), and a debug build",
+  "new": "`ChainInsert.placed`), valid until that\narena's next commit (§2.2 rule 5) — a copy of an arena, compacted on save or loaded (§3.9), is another arena state, on\nwhich no slot or stamp read on the original is current (the copy takes a fresh, process-local restore generation\ncompared by equality only; nothing is stored in the block) —\nand a debug build",
+  "why": "Item 1002: a copy of an arena is another arena state."
+ },
+ {
+  "id": "KRN-1003",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "  list's dirty set (`faces`, `owners`; §8.1) and of the digest update",
+  "new": "  list's dirty set (`owners`, and `faces`, which lists every record a batch created, changed or removed at each level ≥\n  its own, a record re-parented by the re-walk (§3.6 step 5) or by the re-levelling of `removeEdges`, `retypeEdges` and\n  `clearFiner` among the changed; §8.1) and of the digest update",
+  "why": "Item 1003: which records the commit record's `faces` lists."
+ },
+ {
+  "id": "KRN-1004",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "  per-batch twin, cannot arise.",
+  "new": "  per-batch twin, cannot arise. Between two ops of a batch each level's live face records own disjoint rings:\n  `insertChain`, `removeEdges`, `retypeEdges`' `rekey`, `clearFiner` and `setOwner` each return — committed op or\n  refused — with no ring claimed by two live records, so `faceNeighbours` called between them reads one record per\n  region.",
+  "why": "Item 1004: between two ops of a batch no ring is claimed by two live records (Q78)."
+ },
+ {
+  "id": "KRN-1005",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "An arena that holds only its outer ring\nwrites its level-≤ 1 chunk alone and loads to that one face.",
+  "new": "An arena that holds only its outer ring\nwrites its level-≤ 1 chunk alone and loads to that one face. Each chunk names the role registry version it was written\nunder; a load reads a chunk of that version or an earlier one (rows are append-only, §2.2 rule 7) — the byte format's\nreading, not a promise that an older cache's content is current — and refuses a later one as a corrupt cache.",
+  "why": "Item 1005: the registry version of a stored chunk."
+ },
+ {
+  "id": "KRN-997-check",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "in ordinal order with at least one knot per ring, and no geometry carries a dead entity | hard | stage end, save |",
+  "new": "in ordinal order with at least one knot per ring, every `shape` row stands on a split vertex its entity passes, where a third edge or another entity's row is (§2.2 rule 3: its entity's rows on at least two of the vertex's edges, and not alone on a vertex of exactly two, read in the row's level view), and no geometry carries a dead entity | hard | stage end, save |",
+  "why": "Item 997 with Q184 (a): the kernel's stored-references row reads the `shape` row, so an idle one is reported."
+ },
+ {
+  "id": "KRN-997-unflagged",
+  "file": "docs/ARCHITECTURE.md",
+  "old": "a pin released by §2.2 rule 3 (b), an unmoved vertex",
+  "new": "a pin released by §2.2 rule 3 (b), a vertex a `shape` row's settlement left to its own chain (rule 3), an unmoved vertex",
+  "why": "Item 997: the settlement's third case clears a split flag, so the commit record's `unflagged` names it among its causes."
+ }
+]

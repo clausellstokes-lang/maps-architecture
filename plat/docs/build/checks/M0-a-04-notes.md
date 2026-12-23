@@ -268,3 +268,47 @@ item's own reach): exit 1 from foreign reds only — `Test Files 5 failed | 534 
 |---|---|---|---|
 | N-c7-1 | **The fallback's sub-edge index is held by fixed cases only — a record, no survivor.** With N-c5-1's and N-c6-1's pins every index mutant the seat ran in `placePoint`'s `fallback` is red: F1g2 (`j − 1`, clamped) on N-c6-1 only, F1g (`j + 1`, clamped) on N-c5-1 only, F1i (`j = 0`) on N-c6-1 only, F1j (`j = k − 1`) on N-c5-1 only, F1r (`k − 1 − j`) on both (`placement.test.ts`, both projects, `Tests 2 failed \| 50 passed (52)`, 4 failed for F1r); against the whole step1-2 folder at full strength F1g2 and F1g each redden their own two entries and nothing else (`Tests 2 failed \| 280 passed (282)`). So B-FUZZ at 10⁴ is still blind to the index — its chord arenas hold L0 and L1 only, no run of two sub-edges meets a fallback (N-6's second suggestion, never taken up) — and both wedge fixtures (WEDGE_S, WEDGE_M) are runs of TWO sub-edges: no case stands on an interior sub-edge with a real neighbour on each side, where a fault that depends on both clamps being away could hide. The code is right (CONFIRMED: the seat's probe at 200 cm and 420 cm from the corner on WEDGE_M and at 200 cm on WEDGE_S agrees with its own geometry); no mutant tried survives. | Let `chordArena` put an occasional finer vertex on a chord, so the B-FUZZ `fallbackLandings` oracle judges runs of several sub-edges (N-6's suggestion); or one fixed case on a run of three sub-edges with the position on the middle one. A further hardening test, not a fail. | M4 |
 | N-c7-2 | **RELATED@1000's reds are the head's declared set — a record for the session, none the item's.** `PLAT_FUZZ_RUNS=1000 corepack pnpm exec vitest related --run --maxWorkers=1 packages/kernel/src/insert/placement.ts` in the checker's mirror (`diff -rq`-equal to the tree), run seed −1599731557: exit 1, `Test Files 5 failed \| 534 passed (539)`, `Tests 7 failed \| 7421 passed \| 1 skipped (7429)`, 14 855 s. The seven: Q152's six bands tests (`packages/kernel/test/arr/bands/closing.test.ts` ×2, `dryrun.test.ts`, `hardening-s15.test.ts`, `restage.test.ts` ×2, the messages the queue row states) and the canary of `bench/test/site/summary.test.ts` (`relief-60 coarse seed 46 moved`, J772 (7)). The item's 12 entries (six step1-2 files × two projects) are green. For the record: the folder's `support.ts`, which the round changed by one added export (`WEDGE_M`), is on the import path of 96 kernel test files, the four red bands files among them (through `insert/step3-5/support.ts`) — so the round's own RELATED reach is wider than its folder; 92 of the 96 are green (94 in RELATED, `classes` and `decimate` in NEAR) and the four bands files show the same six reds with the same messages when the `WEDGE_M` block is removed from the mirror (`Tests 6 failed \| 30 passed (36)`, CONFIRMED executed), so the round is not their cause. | None for this item. Q152's six stay with M0-a-09's round 2B (J744, J762) and the canary with J772 (7). A later tests-only round of this folder that edits `support.ts` should count those 96 files as its RELATED reach (or put new fixtures in the test file that reads them). | the owning rounds (Q152; J772 (7)) |
+
+## Hardening round S8 (lane `build/M0-a-04-fix-s8`, 2026-12-22; the builder's row-by-row outcome)
+
+The session opened this round as M0-a-04's hardening round S8 (J237 (2), J238, J567; queue row Q213 (b), J814, J823) on
+the one row the closing check of S7 wrote above that asks for a test: N-c7-1 (this file, "Closing check of S7", read
+whole). It is leg 1 of a merged round (J443; then M0-d-08 S3 and M0-f-02a S5; the three items share no file). The row is
+a pin only; its choices row is C-0520. One file of the item changes, `placement.test.ts`. **No source line changes**: the
+SHA-256 of each of the five `src/insert/` files equals the S7 record's (`landed/M0-a-04.json` before this round's
+landing): `decimate.ts` f1419883…, `attractVertex.ts` ad5acb46…, `placement.ts` 7c6a3658…, `splitThrough.ts` 9063cb70…,
+`classes.ts` b07a7320…. So no output, golden or digest moves and no export changes (J263 Q1). `support.ts` is unchanged
+too (9b0fd572…): the new arena is written in the test file (N-c7-2).
+
+**Refusal census (J264, N-58)** — before = after by construction: no source changed and the census's code is unchanged, so
+the figures of the S7 closing check (`checks/M0-a-04-s7.md` §2, seeds 5 and 11) stand as both. Not re-executed in this seat
+(PLAUSIBLE, by the hash identity above; the closing check re-measures). The classes and verdicts are the S7 section's. The
+new case is a fixed fixture and refuses nothing; no lawful-input refusal was met.
+
+| row | outcome | what changed | pin and its mutants (red with the fault, green without) |
+|---|---|---|---|
+| N-c7-1 (Q213 (b)) | **pinned** | `placement.test.ts` ("the rule, test by test", beside N-c6-1): "N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE one — nearer its first end or nearer its second, the fallback is that end of the middle sub-edge, not an end of the sub-edge before it or after it". The arena: the frame [0, 4 000]², an L1 chord y = 2 000, L2 Steiner vertices S = (1 500, 2 000) and T = (2 060, 2 000) on it, an L2 spoke S–(1 980, 2 008). The case asserts `problems` empty; from each of the run's six half-edges three sub-edges (`routeRun`) with S–T the middle one; and `placePoint` at (1 600, 2 000) → `endpoint` S and at (1 960, 2 000) → `endpoint` T, from each of the six half-edges, exactly one W_PLACED at that vertex and more than 40 candidates tried (the search's fallback, not the exit for an unsplittable sub-edge). Why every candidate is refused: a new vertex q within 25 cm of either position is joined to T, and the spoke's far end, 8 cm off the chord and 80 cm short of T, is no neighbour of T and stands under 10 cm from q or q–T | Over the whole step1-2 folder at full strength, both projects, no `--bail` (base `Tests 284 passed (284)`). **IA**, the sub-edge after on interior ones only (`j > 0 && j < k − 1 ? j + 1 : j`): exit 1, `Tests 2 failed \| 282 passed (284)`, the two reds N-c7-1 in `kernel` and `kernel-tiny`, `expected { kind: 'endpoint', vertex: 7, …(1) } to match object { kind: 'endpoint', vertex: 6 }` (the position near S). **IB**, the sub-edge before on interior ones only (`j − 1`): exit 1, 2 failed, 282 passed, the same two entries, `vertex: 6` for `vertex: 7` (the position near T). So each position catches one of the two, and nothing else in the folder catches either. **F1g** (`min(k − 1, j + 1)`): exit 1, `4 failed \| 280 passed` — N-c5-1 ×2, still, and N-c7-1 ×2. **F1g2** (`max(0, j − 1)`): exit 1, `4 failed \| 280 passed` — N-c6-1 ×2, still, and N-c7-1 ×2 |
+
+N-c7-1's other form (a finer vertex on `chordArena`'s chords) was not asked and is not built. N-c7-2 asks nothing of this
+item; its advice (fixtures in the test file that reads them) is followed. Q213 (a) is M0-a-13's.
+
+**Self-check (J183)** in the mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-a-04-fix-s8/plat` (a `cp -a` of the
+tree; isolation proved before the first mutant: `find … -type l -lname '/home/user/maps-architecture*'` printed nothing,
+`realpath` of `packages/testkit/node_modules/@plat/kernel` lies in the mirror): the four mutants above, 4 of 4 red, one at
+a time; `placement.ts` copied back from the tree and `cmp -s`-checked after each; the mirror's kernel `src/` and `test/`
+`diff -rq`-equal to the tree after the last; the mirror deleted.
+
+**Gates** (in the tree; workers from `tools/test_budget.py`): `install --frozen-lockfile` 0 (`Already up to date`); `lint` 0
+(`lint: eslint 1324 files, 0 errors, 0 warnings`, `lint: probe-red ok`, `lint: 9 whole-tree checks`); `build` 0 (`build: tsc
+-b ok`); NEAR, the step1-2 folder at full strength in both projects: 0, `Test Files 18 passed (18)`, `Tests 284 passed (284)`
+(seed -1510954828; S7's 282 and the new case twice); RELATED@1000, which for this round is the changed test file alone (no
+other file imports it and no source changed): 0, `Tests 54 passed (54)` (seed -542698494); the scan test (J812), the
+folder's one file that reads sources from disk, `source.test.ts`, at PLAT_FUZZ_RUNS=1000: 0, `Tests 18 passed (18)`. Logs,
+JSON reports and exit codes in `/home/user/maps-scratch/waves/build-M0-a-04-s8/`.
+
+## Lane `session/shape-rows-1`, batch 1 (the build seat, 2026-12-22)
+
+* **Edit 10 (closes Q184 (b); C-0544).** `splitThrough` refuses a `row` of the kernel-internal role `shape`, before anything
+  is written. Pin in `test/insert/step1-2/splitThrough.test.ts`, the rows describe. Mutants, all red: the assertion
+  dropped; made only when no ordinal is given; widened to every role that is neither indexed nor a knot. The refusal
+  census does not move: no stage, record or caller names the role.

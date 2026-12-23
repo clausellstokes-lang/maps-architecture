@@ -1,0 +1,133 @@
+[
+ {
+  "item": "M1-ren-10",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-02",
+   "M1-ren-06",
+   "M1-ren-07",
+   "M1-ink-01",
+   "M1-ink-02"
+  ],
+  "why": "the shipped-sheet check needs the loader, the two sheets and the pairs of every emitter; all stand in wave 2; no wave moves"
+ },
+ {
+  "item": "M1-ren-12",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-02",
+   "M1-ren-03",
+   "M1-ren-07"
+  ],
+  "why": "the tile worker joins the pieces: slot table and widths (ren-02), the draw sequence (ren-03), the closing of blocks (ren-07); all wave 2; no wave moves"
+ },
+ {
+  "item": "M1-exp-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-01",
+   "M1-ren-02",
+   "M1-ren-07",
+   "M1-ren-11"
+  ],
+  "why": "the exporter builds the transient list, resolves the sheet, closes the blocks and cuts the frame to the limit bounds; all wave 2; no wave moves"
+ },
+ {
+  "item": "M1-exp-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-01",
+   "M1-ren-02",
+   "M1-ren-03",
+   "M1-ren-05",
+   "M1-ren-07",
+   "M1-ren-11"
+  ],
+  "why": "the PNG export joins list, sheet, draw sequence, closing and frame, and compares itself with the SVG writer; all wave 2; no wave moves"
+ },
+ {
+  "item": "M1-pic-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ren-07"
+  ],
+  "why": "the picture tool is never edited again, so it must hold the block closing before plots exist; ren-07 is wave 2 and as long as ren-01, so the chain stays 28 hours"
+ },
+ {
+  "item": "M1-app-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-cnt-11",
+   "M1-tab-02"
+  ],
+  "why": "the first chunk carries the toolkit rows, read through the table loader (both wave 2); no wave moves"
+ },
+ {
+  "item": "M1-app-06",
+  "change": "addDependsOn",
+  "value": [
+   "M1-cnt-11",
+   "M1-tab-02"
+  ],
+  "why": "it binds the shipped keymap table, read through the table loader (both wave 2); no wave moves"
+ },
+ {
+  "item": "M1-app-07",
+  "change": "addDependsOn",
+  "value": [
+   "M1-ctl-01",
+   "M1-tab-02"
+  ],
+  "why": "the help sheet reads the control registry and the catalogue comes through the table loader (both wave 2); no wave moves"
+ },
+ {
+  "item": "M1-app-10",
+  "change": "addDependsOn",
+  "value": [
+   "M1-host-02",
+   "M1-ren-12",
+   "M1-ren-09",
+   "M1-label-06",
+   "M1-exp-03"
+  ],
+  "why": "the start file spawns the two workers and gives tiles and exports their label placer and glyph text; waves 3 and 4; no wave moves"
+ },
+ {
+  "item": "M1-app-10",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/app/src/main.ts",
+   "plat/packages/app/src/exports.ts"
+  ],
+  "why": "index.html (M1-app-01) loads /src/main.ts, the one place where the parts of M1-app-02 to M1-app-09, the api, the workers and the exporters meet. It can stand only after all of them, so it is this item's. It is also where createPublicApi is called (the row of M1-host-07 names M1-app-01 for it)."
+ },
+ {
+  "item": "M1-app-10",
+  "change": "hours",
+  "value": 8,
+  "why": "the wiring file on top of the four tasks"
+ },
+ {
+  "item": "M1-scaf-01",
+  "change": "addOwns",
+  "value": [
+   "plat/scripts/bench.mjs"
+  ],
+  "why": "the bench dispatcher knows only the harnesses listed in its HARNESSES map; no M1 item owns the file, so `bench -- picture` and every new harness of section 8 would answer unknown (exit 64). The scaffold adds one row per new harness folder with its owner."
+ },
+ {
+  "item": "M1-scaf-01",
+  "change": "other",
+  "value": {
+   "packages/app/package.json dependencies": "+ @plat/render, @plat/export, @plat/labels",
+   "where": "section 2 of M1.md and the direction graph of M1-scaf-02"
+  },
+  "why": "M1-app-09 hosts the compositor of @plat/render, M1-app-08 rests on the permalink functions of @plat/export, and the start file builds exporters and the label placer. The design's order puts the app above all three."
+ },
+ {
+  "item": "M1-host-04",
+  "change": "other",
+  "value": "view(target) keeps the canvas on the main thread and answers a handle; it posts the first view state to the tile worker and never the canvas",
+  "why": "The compositor (M1-ren-13) draws the finished tiles on the main thread, as section 8.9 says (tile worker to main: composed bitmaps). A canvas transferred to the worker could not be drawn by it."
+ }
+]

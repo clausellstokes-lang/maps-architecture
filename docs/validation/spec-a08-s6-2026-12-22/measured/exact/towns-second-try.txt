@@ -1,0 +1,5 @@
+{'towns': 80, 'same root': 77, 'first S5': 1, 'first None': 77, 'first S3': 2}
+warnings changed 0 []
+-- the 19 towns with a refusal, the final form (whole buffer):
+{'towns': 19, 'same root': 17, 'first None': 17, 'first S3': 2}
+warnings changed 0 []

@@ -2,6 +2,8 @@
 // locale. Refused: `Math.random`, `Date`, `performance`, the timers and schedulers, `crypto` (its getRandomValues and
 // the rest of the global, C-0125), DOM globals, Node globals (§14: no model package has DOM types or Node globals),
 // `Intl` and the locale-dependent string operations (`toLocaleString` and its kin, `localeCompare`) on any receiver.
+// Refused too (hardening round S2): `eval` and `Function`, whose code no rule reads, and `WeakRef` and
+// `FinalizationRegistry`, which show when the host collects garbage.
 // Globals are found by scope analysis, so a local binding of the same name is not a global read; a read through a
 // global object (`globalThis.Date`, `window.setTimeout`) is the global read. `globalThis` itself (ES, allowed as a
 // member's object with a static name) may not be used as a value — aliased, passed, destructured or with a computed
@@ -39,6 +41,10 @@ const WHY = {
   Buffer: 'a Node global (§14)',
   __dirname: 'a Node global (§14)',
   __filename: 'a Node global (§14)',
+  eval: 'runs code from a string, which no rule of this lint reads',
+  Function: 'makes code from a string, which no rule of this lint reads',
+  WeakRef: "shows the garbage collector's timing, which is the host's",
+  FinalizationRegistry: "shows the garbage collector's timing, which is the host's",
 };
 
 /** Global objects that are themselves DOM or Node globals (globalThis is ES and stays allowed by itself). */

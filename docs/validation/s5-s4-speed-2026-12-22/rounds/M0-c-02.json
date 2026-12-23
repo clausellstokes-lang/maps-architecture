@@ -1,0 +1,19 @@
+{
+ "id": "M0-c-02",
+ "tag": "s9",
+ "rows": "on Q129 (the cost of S5's walls) after the measured trial of J831 and the rulings of J848.",
+ "scan": "packages/layout/test",
+ "this": "WHAT THIS ROUND IS: the item's part of THE ONE CHANGE (J848), the setback lines and the corridors they stop at. IT BRINGS NO ENGINE: there is one exact engine, M0-a-08's (child ER), and this round calls it. IT IS A DECLARED SHIFT (§6.5 (7)) and is judged once, with the other switches. ITS PLACE: line 1 (IN THE DARK) after M0-a-08's exact buffer has landed; line 2 (THE SWITCH) with the other switches, after M0-c-02 S8 (one corridor a road, Q244), against which it was measured. NOT ITS OWN AND NOT TOUCHED: rungs.ts, whose repair stays on today's overlay BY NAME (Q246: a centimetre there moves a hill town's wall by up to 17 m). THE PROTOTYPE is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch, the hunks of strips.ts (child FA; the managing seat's own measurement, on 00a132cf). SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047). ",
+ "lines": [
+  {
+   "line": "LINE 1 — IN THE DARK: tests, no source. Nothing states what an exact setback line must be, so the switch has nothing to be judged by.",
+   "evidence": "docs/validation/s5-s4-speed-2026-12-22/measured/offroad.txt: of the points that stand away from every road, 97 to 99 % of the exact lines lie within 3 cm of the stated width, 93 to 96 % of today's; the rest stand at water, at the frame or at another line, so 3 cm is no bound for a whole town.",
+   "required_change": "A new test file calls M0-a-08's exact buffer on hand traces with no road and no water (a square, a ring with a notch narrower than the strip, one with a corner of 30 degrees, a ring whose strip meets itself, the committed walls of three fixtures) and asserts for both widths: every ring simple; every vertex within 3 cm of the stated width; the inner line inside the wall, the outer one outside; the self-meeting strip gives a line with its lost pocket gone. No file of src/ changes. MUTANTS (in a mirror of the engine's call): the width off by 5 cm; mitred for round joins; the pocket kept."
+  },
+  {
+   "line": "LINE 2 — THE SWITCH: `layStrips` cuts its two lines and its corridors with the exact buffer.",
+   "evidence": "docs/validation/s5-s4-speed-2026-12-22/README.md, section 4a: over 172 towns no first wall moves; second walls, which are traced against the first one's lines, move by up to 0.3 m in eight towns, 0.4 m on relief-3000 seed 20, 0.6 m on seed 27 and 6.8 m on seed 26 (the second trace of Q239); 41 points of about 130 000 lie farther than 35.6 cm from the new line, the farthest 1.83 m, each explained by class in measured/strips-far-classes.txt. No second try was needed in any town once each road is listed once. Overlays of a flat CITY's strips: none left.",
+   "required_change": "In enceinte/strips.ts the two calls of `buffer` (`corridorRings`, `lines`) become calls of the exact one, by name. NOTHING ELSE. NO SECOND TRY on the overlay's lines: none was needed, and a second engine behind the first would hide its faults; if the family's census shows a town refused that is laid today, STOP AND REPORT the seed. Goldens and roots of every town with a wall re-pinned under the one judgement. PIN: line 1's file; the pooled table of J827 re-measured on this base; gates, ways and junctions of the fixtures unchanged. MUTANTS: one of the two calls left on `buffer`; rungs.ts switched as well (a hill fixture's wall moves)."
+  }
+ ]
+}

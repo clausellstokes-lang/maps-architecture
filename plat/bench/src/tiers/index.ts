@@ -2,7 +2,7 @@
 // C-0099, C-0105, C-0113, C-0121, C-0241). The folder was created empty by the scaffold (M0-s-01, C-0013) and belongs
 // to M0-f-02a; the job lists are bench/src/tier-jobs/ (handed over to M0-f-02b).
 //
-//   corepack pnpm tier:pr | tier:nightly | tier:milestone [-- --mode plain|whole|batched] [--fallback] [--list]
+//   corepack pnpm tier:pr | tier:nightly | tier:milestone [-- --mode plain|whole|batched] [--fallback (tier:pr only)] [--list]
 //
 // runs every built job of the tier (plain mode: once, wall-clock and CPU time per job; whole and batched: §12.1's
 // readings, C-0097 — the modes M0-t-00's timing-phase script invokes), lists a pending job (after-M-1) with its file
@@ -36,13 +36,13 @@ export type * from './types.js';
 /** plat/ (this file is bench/src/tiers/index.ts). */
 export const PLAT_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 
-const USAGE = 'usage: corepack pnpm tier:pr | tier:nightly | tier:milestone [-- --mode plain|whole|batched] [--fallback] [--list]';
+const USAGE = 'usage: corepack pnpm tier:pr | tier:nightly | tier:milestone [-- --mode plain|whole|batched] [--fallback (tier:pr only)] [--list]';
 const TIERS: readonly TierName[] = ['pr', 'nightly', 'milestone'];
 const MODES: readonly TierMode[] = ['plain', 'whole', 'batched'];
 
 const s = (ms: number): string => `${(ms / 1000).toFixed(1)} s`;
 
-/** The dispatcher's entry: `bench -- tier:<tier> [--mode M] [--fallback] [--list]` (the tier is the entry's own argument). */
+/** The dispatcher's entry: `bench -- tier:<tier> [--mode M] [--fallback (tier:pr only)] [--list]` (the tier is the entry's own argument). */
 export async function run(
   args: string[],
   ctx: {

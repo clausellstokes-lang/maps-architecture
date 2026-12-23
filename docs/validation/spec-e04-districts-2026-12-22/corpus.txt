@@ -1,0 +1,9 @@
+relief-3000 big {"faces":327,"down":25,"sharp":14,"notSimple":11,"other":0}
+relief-3000 pocket {"faces":49,"down":4,"sharp":4,"notSimple":0,"other":0}
+relief-3000 small thin {"faces":789,"down":42,"sharp":40,"notSimple":2,"other":0}
+relief-3000 small wide {"faces":109,"down":8,"sharp":5,"notSimple":3,"other":0}
+relief-60 big {"faces":293,"down":11,"sharp":10,"notSimple":1,"other":0}
+relief-60 isolated wide {"faces":2,"down":0,"sharp":0,"notSimple":0,"other":0}
+relief-60 pocket {"faces":29,"down":2,"sharp":2,"notSimple":0,"other":0}
+relief-60 small thin {"faces":210,"down":12,"sharp":12,"notSimple":0,"other":0}
+relief-60 small wide {"faces":320,"down":2,"sharp":2,"notSimple":0,"other":0}

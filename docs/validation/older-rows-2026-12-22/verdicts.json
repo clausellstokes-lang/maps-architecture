@@ -1,0 +1,1407 @@
+{
+ "parts": [
+  {
+   "row": "L1",
+   "part": "whole",
+   "state": "CARRIED",
+   "evidence": "docs/PROGRESS.md row J372: 'L1 (an exempt parameter on placePoint plus a-05's crossings.ts) is an exported-API change — the API is frozen in M0 (J263 Q1), so L1 is CARRY-FORWARD to M1's API pass'. Tree today: packages/kernel/src/insert/crossings.ts:238 still has placeAcross as its own function with its own candidate search (called at insert/snapRound.ts:705); grep of insert/ finds no `exempt` parameter on placePoint. choices.md C-0373 (7) records that one call would also move the insert.placementCandidates counts.",
+   "state_sentence": "CARRIED to M1's API pass by ruling J372 (on J263 Q1): checked today, placeAcross is still a separate function (insert/crossings.ts:238) and placePoint has no exempt parameter; it is a tidiness matter, not a defect."
+  },
+  {
+   "row": "L2",
+   "part": "the per-batch arena image's cost",
+   "state": "MOOT",
+   "evidence": "packages/kernel/src/tx/savepoint.ts:6-13: a batch keeps NO image since hardening round S9; a batch, an op savepoint and a dry run undo through the log in tx/frames.ts at O(what they wrote). grep of packages/*/src: takeSavepoint is called only by the stage runner (layout/src/pipeline/runner.ts:393, once a stage) and testkit/src/edge/ep01.ts:334, never by a kernel path. Pin: packages/kernel/test/tx/savepoint.test.ts:1040-1058 (imagesTaken stays 0 across a kerb read, a splitFace and a rejected batch). Commit 5c412cde (M0-a-06 S9, the 67th landing; J627). I read the pin; I did not run that file.",
+   "state_sentence": "MOOT: the per-batch arena image no longer exists — M0-a-06 S9 (5c412cde) replaced it by an undo log (tx/frames.ts) and savepoint.test.ts:1040 pins that no kernel path takes an image; only the runner's one image per stage is left."
+  },
+  {
+   "row": "L3",
+   "part": "whole",
+   "state": "DONE",
+   "evidence": "packages/model/src/types/kernel.ts:49-51 re-exports ArenaKey, TransientKey and CarryMap, and model/src/index.ts:3 re-exports types/. Pins: packages/model/test/types/types.test.ts:134-135 and :161. I ran types.test.ts, green. Round M0-m-01 S1, commit 044b9786 (J413).",
+   "state_sentence": "DONE by M0-m-01 S1 (044b9786, J413): @plat/model exports TransientKey and ArenaKey (model/src/types/kernel.ts:49-50), pinned in types.test.ts:134-135."
+  },
+  {
+   "row": "L4",
+   "part": "QuarterNode declared in @plat/model (M0-m-01)",
+   "state": "DONE",
+   "evidence": "packages/model/src/records/districts.ts:307 declares QuarterNode. Pin: packages/model/test/records/records.test.ts:174-188, which I ran, green. Commit 044b9786.",
+   "state_sentence": "DONE by M0-m-01 S1 (044b9786): QuarterNode is @plat/model's record (records/districts.ts:307), pinned in records.test.ts:174."
+  },
+  {
+   "row": "L4",
+   "part": "the layout declaration replaced (Q86, M0-e-04)",
+   "state": "DONE",
+   "evidence": "packages/layout/src/districts/types.ts:4 imports QuarterNode from '@plat/model' and :133 only re-exports it; grep finds no second `interface QuarterNode` in packages/*/src. Commit 25a5cde0 (M0-e-04 S4, J686).",
+   "state_sentence": "DONE by M0-e-04 S4 (25a5cde0, J686, Q86): layout imports @plat/model's QuarterNode (districts/types.ts:4 and :133) and keeps no second declaration."
+  },
+  {
+   "row": "L5",
+   "part": "a-12 N-1 (the twin's skeleton timing row)",
+   "state": "REAL_M0",
+   "evidence": "plat/docs/build/M0-work.json timingBars[4].miss, read today: 'one repair pass, then the downgrades become the defaults (§3.8); applied in a T-fix round, re-measured in T2 (C-0080)'. The other four kernel bars (indices 0-3) all say \"C-0098's ladder, …\". M0.md:143-151 and bench/src/skeleton/runner.ts:45 follow C-0098 for the skeleton. C-0098's own evidence cell asks for 'one miss column form for every kernel bar'. C-0440 (7) and bench/test/timing-phase/rules.test.ts:173-174 only accommodate the stale text: the timing record carries both rules.",
+   "state_sentence": "STILL STANDS, a text edit in M0: M0-work.json timingBars[4] still gives the skeleton's miss as 'the downgrades become the defaults' where C-0098 and M0.md:145 give the ordered ladder; the timing script (C-0440 (7)) prints both and rules.test.ts:174 pins the stale text, so the row, that test line and a choices row change together.",
+   "defect": "The machine-read bar row for the skeleton median names a different consequence of a miss than C-0098, M0.md and the item's own row do, so a miss in the timing phase would be recorded with two conflicting rules.",
+   "owns": "The session's spec lane for plat/docs/build/M0-work.json (in no item's owns); M0-t-00 (plat/bench/src/timing-phase/ and its tests) for the pinned line",
+   "change": "Give timingBars[4].miss the same C-0098 ladder text as bars 0-3 (third step: the D-18 re-declaration); in rules.test.ts:173-174 drop the skeleton exception; add a choices row refining C-0440 (7), saying that §3.8's downgrades-as-default answers a miss of the corpus rates, not of the 20 µs median.",
+   "pin": "bench/test/timing-phase/rules.test.ts 'insert (2×), splitFace (2.5×), corridorUnion, S11 and the skeleton …' with one expectation (/^C-0098's ladder/) for all five kernel bars: red on today's row.",
+   "mutant": "Put the old miss text back in timingBars[4]: the test must go red.",
+   "moves_output_or_api": "No export and no verdict change. The timing record's `fallback` string for the skeleton bar changes, and only on a miss; no timing record is committed yet.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L5",
+   "part": "a-12 N-2 (C-0026's downgrade switch)",
+   "state": "REAL_M0",
+   "evidence": "choices.md C-0026 (line 37) still says §3.8's downgrades-as-default 'is still built as a switch and tested at M0', and M0.md:105 repeats 'configuration fallbacks still built as switches and tested at M0'. No switch exists: SkeletonOptions (packages/kernel/src/skeleton/types.ts:94-102) has only medialAxis and maxEvents; grep for a downgrade switch or default in kernel/src, bench/src and tools finds none; M0-work.json M0-a-12 defers[1] says 'only on a measured corpus miss after one repair pass'; M0.md's staged-items table (around :855-870) has no row for it. No M0 product stage reads the skeleton: grep of layout/src, site/src and model/src for skeleton( finds nothing, only testkit and bench. So a switch would have nothing to switch in M0.",
+   "state_sentence": "STILL STANDS, a text correction in M0: C-0026 and M0.md:105 say the skeleton's downgrade switch is built, but SkeletonOptions (kernel/src/skeleton/types.ts:94) has none and no M0 stage reads the skeleton; a choices row must say that this one fallback is built only on a measured corpus miss.",
+   "defect": "A binding choices row says a fallback switch is built and tested in M0, but it was never built and the item's own brief defers it.",
+   "owns": "The session's spec lane (plat/docs/build/choices.md by a new row, M0.md); M0-a-11 only if the switch itself were wanted",
+   "change": "Append a choices row refining C-0026: §3.8's downgrades-as-default is applied to the roof and spine readers only on a measured corpus miss, has no M0 reader and is not a built switch. Correct M0.md:105 and add a row to M0.md's staged-items table.",
+   "pin": "None possible for a text correction. The corpus bar itself (downgrades ≤ 0.5 %) is already run by bench/src/skeleton.",
+   "mutant": "None (text only).",
+   "moves_output_or_api": "None.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L6",
+   "part": "C-0147 in M0-d-05a's choices",
+   "state": "REAL_M0",
+   "evidence": "python over plat/docs/build/M0-work.json: M0-d-05a choices = [], and grep finds no C-0147 anywhere in the file. The content is built: packages/model/src/identity/mint.ts and test/identity/mint.test.ts implement and cite C-0147. The `choices` lists look like a plan-time snapshot: the highest id in any item's list is C-0124.",
+   "state_sentence": "STILL STANDS as a ledger line only: M0-d-05a's choices list in M0-work.json is empty although mint.ts builds and cites C-0147; add the id, or record that the choices lists stop at the plan (no list holds an id above C-0124).",
+   "defect": "The work file does not route C-0147 (the entity-key cache lives in mint) to the item that built it; no code is affected.",
+   "owns": "The session's spec lane (plat/docs/build/M0-work.json is in no item's owns)",
+   "change": "Add \"C-0147\" to M0-d-05a's `choices`, in one edit with the M0-x-02 half.",
+   "pin": "Optional: a line in tools/scaffold/m0-work.test.mjs that M0-d-05a and M0-x-02 name C-0147 (red today).",
+   "mutant": "Remove the id from either list.",
+   "moves_output_or_api": "None; I found no tool that reads the items' `choices` lists.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L6",
+   "part": "C-0147 in M0-x-02's choices",
+   "state": "REAL_M0",
+   "evidence": "python over M0-work.json: M0-x-02 choices = C-0003, C-0020, C-0077, C-0090, C-0095, no C-0147. The content is built: packages/layout/src/pipeline/runner.ts and registry.ts cite C-0147, and test/pipeline/core/runner.test.ts pins the text '… is bound to another entity key (C-0147: one key per minted entity)' (checks/M0-x-02-notes.md:212).",
+   "state_sentence": "STILL STANDS as a ledger line only: M0-x-02's choices list in M0-work.json lacks C-0147, although the runner reads the cached key and runner.test.ts pins it; one edit closes both halves.",
+   "defect": "The work file does not route C-0147 to the item that reads the cached key; no code is affected.",
+   "owns": "The session's spec lane (plat/docs/build/M0-work.json)",
+   "change": "Add \"C-0147\" to M0-x-02's `choices`.",
+   "pin": "The same optional m0-work.test.mjs line as the M0-d-05a half.",
+   "mutant": "Remove the id from the list.",
+   "moves_output_or_api": "None.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L8",
+   "part": "M0-a-05 side (insertChain's split)",
+   "state": "DONE",
+   "evidence": "packages/kernel/src/insert/rewalk.ts:467 passes `stage: r.base.stage`; judged right by §2.2 rule 4 ('a split face's two parts both inherit its owner and stage rank until the stage re-owns one'). Pin: packages/kernel/test/insert/step3-5/rewalk.test.ts:33, which I ran, green. Judged in checks/M0-a-05-notes.md:371 (round S9, C-0423); mutant `stage: 0` killed there.",
+   "state_sentence": "DONE (judged, M0-a-05 S9): the split face's own stage rank is the design's rule (§2.2 rule 4), rewalk.ts:467 is right, and rewalk.test.ts:33 pins it."
+  },
+  {
+   "row": "L8",
+   "part": "M0-a-06 side (the kept-content rule reads it)",
+   "state": "DONE",
+   "evidence": "packages/kernel/test/tx/removals.test.ts:179-207 'L8 (judged, hardening round S7)': every split part has rank 8, is cleared by an S8 re-derivation and is kept from S10. I ran the file, green. Judged in checks/M0-a-06-notes.md:403; mutant L8m red there.",
+   "state_sentence": "DONE (judged and pinned, M0-a-06 S7): removals.test.ts:179 shows that the split parts keep the split face's rank and that the clearing rule reads it."
+  },
+  {
+   "row": "L9",
+   "part": "the refused-stage entry's class and key in the generation report (M0-x-02)",
+   "state": "REAL_M0",
+   "evidence": "packages/layout/src/pipeline/report.ts writes two forms into one list. Line 309 (a bug abort): cls = failure class, key = the textual stream key, e.g. 'S4/route@town/a=2'. Line 365 (stageRefused): cls = the kernel code, key = '<stage>@<town>'. The second form is ruled by C-0224 (5) and both are pinned exactly (test/pipeline/core/runner.test.ts:750 and :816, rows.test.ts:80 and :215; I ran rows.test.ts, green). But BugRow's doc (report.ts:107-113) says only 'the class … the stream key', and §5.4 (ARCHITECTURE.md:10313) types cls as a FailureClass. A reader relies on the second form: testkit/src/edge/ep01.ts:171 passes bugs[0].cls on as a kernel code. J268 does not cover this.",
+   "state_sentence": "STILL STANDS as a wording gap: the report's bugs list holds two forms by ruling C-0224 (5), each pinned exactly (runner.test.ts:750 and :816), but BugRow's comment (report.ts:107) names only the stream-key form; the two forms need stating there, with no change of output.",
+   "defect": "The record type documents one form of class and key while the list lawfully holds two, so a reader of the report cannot know that an entry may carry a kernel code and a stage key.",
+   "owns": "M0-x-02 (plat/packages/layout/src/pipeline/report.ts and test/pipeline/core/)",
+   "change": "State both forms in BugRow's doc comment: a bug abort is a failure class plus stream key; a refused stage is a kernel code plus `<stage>@<town>`, C-0224 (5). Changing the committed form instead would move the report's content and its readers, and I do not advise it.",
+   "pin": "The two forms are already pinned. An added core test could hold that every entry of a mixed run matches exactly one of the two stated patterns, but it would be green before the comment change, so no test is red without it.",
+   "mutant": "stageRefused writing key `${town}` without the stage: rows.test.ts:80 should already go red (read, not run).",
+   "moves_output_or_api": "None (comment only).",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L9",
+   "part": "the fuzz runner's replay key (M0-k-04)",
+   "state": "REAL_M0",
+   "evidence": "packages/testkit/src/invariants/bugs.ts, last line of bugAbort: key `bfuzz/bugAbort#<n>`, cls 'F-NUM'. BugEntry's doc (invariants/types.ts:24) calls it 'stream key'. This entry goes into the fuzz report's own `bugs` list (report.ts:50, runFuzz.ts:83), not into the generation report, so 'one list' is loose: it is a second list of the same shape. The bar reads only that the list is empty (invariants/report.ts:28-29).",
+   "state_sentence": "STILL STANDS as a wording gap: the fuzz runner's own bugs list (testkit/src/invariants) carries a replay key `bfuzz/bugAbort#n`, which BugEntry's comment calls a stream key; it is a separate list from the generation report and only its emptiness is judged, so one comment line closes it.",
+   "defect": "The fuzz report's entry type calls its replay key a stream key.",
+   "owns": "M0-k-04 (plat/packages/testkit/src/invariants/)",
+   "change": "One comment line on BugEntry.key: the fuzz input's replay key, not a §6.1 stream key.",
+   "pin": "None possible for a comment.",
+   "mutant": "None (text only).",
+   "moves_output_or_api": "None.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L10",
+   "part": "M0-a-06's own property (test/tx)",
+   "state": "DONE",
+   "evidence": "packages/kernel/test/tx/support.ts:247-261 `seeded(name)` gives a fixed seed per property, used at chains.test.ts:213; chains.test.ts:226 pins that two runs draw the same cases. Round M0-a-06 S7; checks/M0-a-06-notes.md:404, mutant L10m red there.",
+   "state_sentence": "DONE for the tx folder (M0-a-06 S7): its property runs seeded (support.ts `seeded`) and chains.test.ts:226 pins that two runs draw the same cases."
+  },
+  {
+   "row": "L10",
+   "part": "the agreement tests the note names (arr-booleans-buffers) and the oracles' own",
+   "state": "DONE",
+   "evidence": "M0-a-06-s3.md:94 names arr-booleans-buffers/agreement-*.test.ts. All three now go through runAgreement / agreementParams, whose seed is a fixed H32 per operation (agreement-booleans.test.ts:25, agreement-buffer.test.ts:25, agreement-faces.test.ts:19 and :23). testkit/test/oracles/agreement.test.ts:33 and :51 are likewise seeded. Commit 8c5411cd (M0-a-08 S5, Q97, J693); M0-k-03 S1 for the oracles.",
+   "state_sentence": "DONE for the tests the note named (M0-a-08 S5, 8c5411cd, Q97 / J693): the booleans, buffer and faces agreements draw a fixed seed per operation and print it, as M0-k-03's oracle agreement does."
+  },
+  {
+   "row": "L10",
+   "part": "every other unseeded property: the run seed is printed (Q96)",
+   "state": "DONE",
+   "evidence": "plat/tools/vitest/fuzz-seed.mjs with vitest.config.ts:27 (globalSetup). My runs printed 'PLAT_FUZZ_SEED is unset; this run's seed is …', and every property without its own seed draws from that one. Commit 9b61c577 (M0-s-01 S6, J638).",
+   "state_sentence": "DONE for replay (M0-s-01 S6, Q96 / J638): a run without PLAT_FUZZ_SEED prints one seed that every unseeded property draws from, so any red can be replayed."
+  },
+  {
+   "row": "L10",
+   "part": "M0-a-09's band agreements (arr-bands), still without a fixed seed",
+   "state": "REAL_M0",
+   "evidence": "packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts:19-24, :214-221, :241-248 and agreement-tilerings.test.ts:17-22 pass only { numRuns }. I ran 'the built blocks and the bands' twice at 1 000 cases with no seed set: run seed 615711079 gave drawn 999, unattracted 269, input-refused 1; run seed -1027846596 gave drawn 1000, unattracted 305, input-refused 0; both green. Caps are judged on that random draw (support.ts:143-154), and checks/M0-a-09-notes.md row 116 records an unseeded run over the own-refusal cap (2 > 1). The note behind L10 did not name this folder, but it is the same class.",
+   "state_sentence": "STILL STANDS in one folder: the four properties of testkit/test/kernel/arr-bands (corridor three, tileRings one) pass no seed, so their counts differ run to run (two runs today: 269 and 305 unattracted of 1 000) although any red replays from the printed run seed; M0-a-09's next round gives them the fixed per-operation seed of Q97.",
+   "defect": "The band agreements judge their refusal and draw caps on a different random draw each run, so a gate can turn red or green without a change of code.",
+   "owns": "M0-a-09 (plat/packages/testkit/test/kernel/arr-bands/)",
+   "change": "Pass a fixed H32 seed per property (fuzzParams, or arr-booleans-buffers' agreementParams form), replaced by PLAT_FUZZ_SEED when set, and put the seed in the verdict's line and messages. Any case the first fixed draw turns red is triaged, not capped away.",
+   "pin": "A test in the folder's harness.test.ts that two runs of 200 cases give the same tally and that the seed is on the verdict line, in the form of chains.test.ts:226.",
+   "mutant": "Drop the seed from the parameters of one property: the two tallies differ, red.",
+   "moves_output_or_api": "None in the product. Test side: an unseeded run draws the fixed set instead of a fresh one. The rounds that hunt with fresh seeds must set PLAT_FUZZ_SEED.",
+   "size": "S",
+   "busy": true
+  },
+  {
+   "row": "L11",
+   "part": "whole",
+   "state": "DONE",
+   "evidence": "packages/kernel/test/tx/restore.test.ts:508, :632 and :804 all read expect(tally.foldedBase).toBe(0), and no max(2, …) bound on foldedBase is left. I ran the file with the default size: 46 passed over the two kernel projects, 78 s. Round M0-a-06 S7 (J370).",
+   "state_sentence": "DONE by M0-a-06 S7: foldedBase is toBe(0) in all three properties (restore.test.ts:508, :632, :804), green in a run of 2026-12-22 (46 / 46)."
+  },
+  {
+   "row": "L13",
+   "part": "(a) matched.mfcgSize's unit 'none'",
+   "state": "CARRIED",
+   "evidence": "packages/tables/data/ladder.json:27, :61 and :89 still carry unit 'none' on the three cells. PROGRESS J268: 'Q8 recorded as queue row L13 for M1's schema'. The plan (consolidation/model-tables-plan.md §5 Q8 (a)) reads 'none' as deliberate and leaves the word to M1's zod schema (C-0012, C-0044: zod and the unit lint are M1's).",
+   "state_sentence": "CARRIED to M1's schema by ruling J268 (with C-0012 / C-0044): the three mfcgSize cells still say 'none' (ladder.json:27, :61, :89), read as deliberate because the size is a preset knob, not a count."
+  },
+  {
+   "row": "L13",
+   "part": "(b) pick notes name a lane",
+   "state": "CARRIED",
+   "evidence": "grep over packages/tables/data/*.json counts 81 notes with 'lane build/M0-s-02'; packages/tables/test/data/tables.test.ts:659-670 asserts exactly that. J268 records it under Q8 for M1's schema; the plan's Q8 (b) says of the note, 'a lane name is traceability the design's note field admits (C-0158), so it stands'.",
+   "state_sentence": "CARRIED to M1's schema by ruling J268: 81 pick notes still name their lane and tables.test.ts:659 pins it; the plan holds that the note field admits this (C-0158), so nothing is wrong today."
+  },
+  {
+   "row": "L29",
+   "part": "whole",
+   "state": "DONE",
+   "evidence": "packages/layout/src/growth/index.ts lists every value and type by name, with no `export *` line (its header cites L29 and 137 names). Pin: packages/layout/test/growth/s5cd/growth.test.ts:423 lists the 68 values; I ran it, green (1 passed). Types are held by the compiler only, as the test's title says. Round M0-c-05 S2, commit 173296c4 (J413).",
+   "state_sentence": "DONE by M0-c-05 S2 (173296c4, J413): growth/index.ts names its 137 exports with none added or removed, and growth.test.ts:423 pins the 68 values."
+  },
+  {
+   "row": "L30",
+   "part": "the builder in @plat/model",
+   "state": "DONE",
+   "evidence": "packages/model/src/stage/lifecycle.ts:11-14 `generatedLifecycle(epoch)`, exported at stage/index.ts:22. I ran model/test/stage/stage.test.ts, green. Round M0-m-01 S1, commit 044b9786.",
+   "state_sentence": "DONE by M0-m-01 S1 (044b9786): generatedLifecycle(epoch) is @plat/model's one builder (stage/lifecycle.ts), tested in stage.test.ts."
+  },
+  {
+   "row": "L30",
+   "part": "the copies the row names (enceinte, infill, site terrain / hydro / water) and testkit's",
+   "state": "DONE",
+   "evidence": "grep generatedLifecycle: layout/src/enceinte/water.ts:361; layout/src/infill/bentCutFabric.ts:974, :1038, :1265; site/src/terrain/heightfield.ts:12, :43, :71; site/src/hydro/strategy.ts:622; site/src/water/faces.ts:85; testkit/src/edge/s8.ts:147; testkit/src/ladders/support.ts:271. A grep of packages/*/src for a hand-written `existence: 'generated'` object finds only the builder itself. Q87 closed at J766; M0-d-04's frozen constant stays, as Q87 allows.",
+   "state_sentence": "DONE (Q87, closed at J766): every copy the row names now calls the builder; a search of packages/*/src finds the literal only in model/src/stage/lifecycle.ts."
+  },
+  {
+   "row": "L30",
+   "part": "three bench copies no row names",
+   "state": "REAL_M0",
+   "evidence": "grep `existence: 'generated'` in bench/src: bentcut/district.ts:52, fusion/runs.ts:270 and fusion-ng/hoods.ts:106 each hold a private `generated()` returning the literal at epoch 0. L30 and Q87 do not list them.",
+   "state_sentence": "A small rest found on 2026-12-22: three bench harnesses (bentcut/district.ts:52, fusion/runs.ts:270, fusion-ng/hoods.ts:106) still spell the stamp by hand; each calls generatedLifecycle(0) in its owner's next round, the value being identical.",
+   "defect": "Three bench harnesses keep a hand-written copy of the generated stamp, so a change to the model's stamp would leave the benches measuring records the product no longer writes.",
+   "owns": "M0-b-04 (plat/bench/src/bentcut/), M0-c-06 (plat/bench/src/fusion/), M0-c-07 (plat/bench/src/fusion-ng/)",
+   "change": "Replace each private generated() by @plat/model's generatedLifecycle(0): one import and one deleted function per file.",
+   "pin": "One bench test that scans bench/src and finds no hand-written `existence: 'generated'` object, with a planted negative control; red on today's tree.",
+   "mutant": "Put the literal back in one of the three files.",
+   "moves_output_or_api": "None: same object, same key order at epoch 0.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L12",
+   "part": "N-24",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/landed.mjs `landedItemsOf` / `claimantsAt`; tests in plat/tools/landed/landed.test.mjs:901, 933, 1370 ff. and 1510. I replaced landedItemsOf's result with null in a scratch copy: 12 of 70 tests in landed.test.mjs go red. Round M0-s-01 S6 (choices C-0449, rulings J451 and J468), landed 9b61c577 (J638).",
+   "state_sentence": "N-24 DONE by M0-s-01 S6 (C-0449, J451; landed 9b61c577): under a label naming no wave a receiver without a record never claims, and a giver's entry lapses only once the receiver's record claims the file; pinned in tools/landed/landed.test.mjs (12 tests red when the rule is removed)."
+  },
+  {
+   "row": "L12",
+   "part": "N-25",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/verify.mjs `folderOwner` and landed.test.mjs:1125 \"a folder owner claims the removal of its own folder's index line (N-25, C-0064)\". Mutant N25-V (the folder owner never vouches), run in my scratch copy: 3 of 70 red. Round M0-s-01 S4 (C-0389 (1)), landed 2dcabb13 (J434).",
+   "state_sentence": "N-25 DONE by M0-s-01 S4 (C-0389 (1), landed 2dcabb13): a folder owner's record claims the removal of its own barrel line and the close accepts it from that owner only; pinned at landed.test.mjs:1125, whose mutant is red."
+  },
+  {
+   "row": "L12",
+   "part": "N-26",
+   "state": "MOOT",
+   "evidence": "plat/docs/build/checks/M0-s-01-notes.md:66 asks for no test because both survivors are equivalent. I re-ran both on today's tree: M7 (`folder === null ||` dropped, landed.mjs index-line claim) and V4 (a declared record vouching in verify.mjs) both leave landed.test.mjs green, 70/70. The premise for M7 still holds in M0-work.json: M0-s-01 owns both the package index.ts files and the `<module>/index.ts` pattern. V4's premise (a declared record carrying an item's id already fails step (a)) I took from the note, not from a run.",
+   "state_sentence": "N-26 needs no work: its two survivors (M7, V4) were judged equivalent by the closing check and still survive today with nothing for a test to tell apart; closed as a recorded equivalence."
+  },
+  {
+   "row": "L14",
+   "part": "N-2 (MD1, kernel-boundary slack in the verdict)",
+   "state": "REAL_M0",
+   "evidence": "plat/tools/lint/kernel-boundary.test.mjs, last test \"fails a stale allowlist row\", asserts only `vocabularyProblems(...).slack`. I dropped `...v.slack` from checkKernelBoundary in scratch: kernel-boundary, bench-boundary, index and probe tests all stay green (54/54). It fell between two rounds: C-0389 (6) reported it as M0-d-07's, and M0-d-07 S1 (C-0393) called it M0-s-01's.",
+   "defect": "No test checks that the kernel-boundary check itself fails on a slack allowlist row, so the 'may only shrink' ratchet could stop working unnoticed.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "One line at the end of that test: expect(checkKernelBoundary(PLAT, { allow: loose })).toEqual({ ok: false, problems: r.slack }).",
+   "pin": "kernel-boundary.test.mjs \"fails a stale allowlist row (the ratchet only shrinks)\" with the added line; tried in scratch, green on the code and red on MD1.",
+   "mutant": "MD1: drop `...v.slack` from checkKernelBoundary's problems.",
+   "moves_output_or_api": "nothing (test only)",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "N-2 STILL OPEN: MD1 survives today (54/54 green) because M0-s-01 S4 and M0-d-07 S1 each left it to the other; a one-line assertion in kernel-boundary.test.mjs (M0-d-07) kills it, tried in scratch."
+  },
+  {
+   "row": "L14",
+   "part": "N-3 (MD14, dynamic import() in a kernel bench)",
+   "state": "REAL_M0",
+   "evidence": "plat/tools/lint/bench-boundary.test.mjs has no dynamic-import fixture. I dropped the `import\\s*\\(\\s*` alternative from SPEC (bench-boundary.mjs) in scratch: the same four test files stay green, 54/54. Same cause as N-2: neither C-0389 (6) nor C-0393 built it.",
+   "defect": "No test checks that a kernel bench reaching a town package through a dynamic import() is caught.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "Add one case with bench/src/kk/dyn.ts = \"export const x = () => import('@plat/layout');\", expecting the one line naming dyn.ts:1.",
+   "pin": "bench-boundary.test.mjs \"fails a KERNEL bench that reaches a town package by a dynamic import()\"; tried in scratch, green on the code and red on MD14.",
+   "mutant": "MD14: drop the `import\\s*\\(` alternative from SPEC.",
+   "moves_output_or_api": "nothing (test only)",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "N-3 STILL OPEN: MD14 survives today (54/54 green), left by both tool rounds; one dynamic-import fixture in bench-boundary.test.mjs (M0-d-07) kills it, tried in scratch."
+  },
+  {
+   "row": "L14",
+   "part": "N-11 (A6)",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/landed.test.mjs:1287 \"accepts the lane's row as the first row of §2's table …\". Mutant A6 (`k > t.start` in strayLedgerRows) run in scratch: 2 of 70 red. M0-s-01 S4, 2dcabb13 (C-0389).",
+   "state_sentence": "N-11 DONE by M0-s-01 S4 (2dcabb13): pinned at landed.test.mjs:1287; mutant A6 is red on today's tree."
+  },
+  {
+   "row": "L14",
+   "part": "N-12 (A4)",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/landed.test.mjs:1287 (\"refuses an id-less row in no table as line <n>\"). Mutant A4 (the seatColumn alternative dropped) run in scratch: 1 of 70 red. M0-s-01 S4, 2dcabb13.",
+   "state_sentence": "N-12 DONE by M0-s-01 S4 (2dcabb13): pinned at landed.test.mjs:1287; mutant A4 is red on today's tree."
+  },
+  {
+   "row": "L14",
+   "part": "N-13 (B6)",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/landed.test.mjs:1299 \"carries an earlier landing only within its wave …\". Mutant B6 (the same-wave condition dropped in landed.mjs) run in scratch: 1 of 70 red. M0-s-01 S4, 2dcabb13.",
+   "state_sentence": "N-13 DONE by M0-s-01 S4 (2dcabb13): pinned at landed.test.mjs:1299; mutant B6 is red on today's tree."
+  },
+  {
+   "row": "L14",
+   "part": "N-14 (V3)",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/landed.test.mjs:1312 \"counts only the wave's records as claimants at its close …\". Mutant V3 (read.records for ofWave in verify.mjs's line claims) run in scratch: 1 of 70 red. M0-s-01 S4, 2dcabb13.",
+   "state_sentence": "N-14 DONE by M0-s-01 S4 (2dcabb13): pinned at landed.test.mjs:1312; mutant V3 is red on today's tree."
+  },
+  {
+   "row": "L14",
+   "part": "MT (vendor-scan's runsFrom report)",
+   "state": "DONE",
+   "evidence": "plat/tools/lint/vendor-scan.test.mjs:204 \"fails the check when a dependent's node_modules link does not resolve to the scanned folder (runsFrom)\". With the report removed (vendor-scan.mjs:250-251) in scratch: 1 of 16 red. M0-d-07 S1 (C-0393), a0d4c76d (J441).",
+   "state_sentence": "MT DONE by M0-d-07 S1 (C-0393, a0d4c76d): pinned at vendor-scan.test.mjs:204; the mutant is red on today's tree."
+  },
+  {
+   "row": "L14",
+   "part": "MQ (probe-red's missing-construct guard)",
+   "state": "DONE",
+   "evidence": "plat/tools/lint/probe.test.mjs:75 \"fails a probe that has lost a planted construct, naming it …\". With probe.mjs's guard disabled in scratch: 1 of 12 red. M0-d-07 S1 (C-0393), a0d4c76d.",
+   "state_sentence": "MQ DONE by M0-d-07 S1 (C-0393, a0d4c76d): pinned at probe.test.mjs:75; the mutant is red on today's tree."
+  },
+  {
+   "row": "L14",
+   "part": "S-3 (the 'is main' test, tool families)",
+   "state": "DONE",
+   "evidence": "The realpath form stands in tools/landed/snapshot.mjs:250-253, tools/vendor/common.mjs:16-19 (used by vendor/verify.mjs:70 and notices/generate.mjs:133), scripts/bench.mjs:126-129 (used by build.mjs:83) and tools/lint/rules/shared.mjs:260-263 (used by paths.mjs:276 and vendor-scan.mjs:271). Census test: tools/scaffold/workspace.test.mjs:381. Restoring bare equality in scratch: lint family 3 red, vendor and notices family 2 red. M0-s-01 S4 (C-0389 (3)) and M0-d-07 S1 (C-0393 (2)).",
+   "state_sentence": "S-3 DONE in every tool family the row names, by M0-s-01 S4 (2dcabb13) and M0-d-07 S1 (a0d4c76d): one realpath isMain per family; the bare-equality mutants are red through a symbolic link."
+  },
+  {
+   "row": "L14",
+   "part": "S-3 residue found by this triage (kernel/test/rng/gen-registry.ts)",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/kernel/test/rng/gen-registry.ts:108 still compares `import.meta.url === pathToFileURL(process.argv[1]).href`. Run in scratch: directly, `--check` prints 'is up to date', rc 0; through a symbolic link it prints nothing, rc 0. The row and tools-plan.md S-3 list only plat/tools and plat/scripts, so this script was never in either round.",
+   "defect": "The registry generator, started through a symbolic link, silently does nothing and exits 0, for both write and --check.",
+   "owns": "M0-d-01: plat/packages/kernel/test/rng/ (its owns also list kernel/src/rng, kernel/src/registry, kernel/test/vectors/xoshiro, vendor/xoshiro)",
+   "change": "Compare realpathSync(process.argv[1]) with realpathSync(fileURLToPath(import.meta.url)), false when argv[1] is absent or unresolvable, as tier-jobs/cli.ts:817-819 already does.",
+   "pin": "A case in kernel/test/rng/registry.test.ts that spawns gen-registry.ts --check through a symbolic link in a temporary folder and expects the 'is up to date' line.",
+   "mutant": "Restore the bare comparison: the spawned run prints nothing.",
+   "moves_output_or_api": "only the script's behaviour through a symbolic link; no engine output, no exported name",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "One further case of S-3 found outside the row's list: kernel/test/rng/gen-registry.ts:108 (M0-d-01) does nothing and exits 0 through a symbolic link (run today); a small fix with one spawn test."
+  },
+  {
+   "row": "L15",
+   "part": "d-07 N2 (a second ESLint configuration in a skipped folder)",
+   "state": "CARRIED",
+   "evidence": "Ruling J423 (docs/PROGRESS.md) adopts plan.md §4 of hardening-retriage-2026-10-19, whose line 173 reads 'L15 N2 … defer to M4'; C-0393 records 'L15's N2, N5 and N6 stay DEFERRED to M4'. The gap still stands: in scratch I planted packages/kernel/zz/coverage/eslint.config.mjs plus n.mjs (Math.sin, **), re-exported by a kernel source; scripts/lint.mjs exited 0 with 'model-coverage ok'. Source: coverage.mjs looks for second configurations only through walkTree(root).files.",
+   "defect": "A second ESLint configuration placed in a folder the walk skips makes model-coverage count an unlinted file as linted.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "If the ruling is lifted: look for configuration files without the walk's skips (node_modules aside), or require every closure file to be among the files the tree lint really linted.",
+   "pin": "coverage.test.mjs: a coverage/ folder holding its own configuration and a reached file is refused.",
+   "mutant": "Restore the walkTree search for configuration files.",
+   "moves_output_or_api": "a lint verdict on such a tree; nothing exported",
+   "size": "M",
+   "busy": false,
+   "state_sentence": "N2 CARRIED to M4 by J423 (recorded again in C-0393): the gap still stands (planted today, lint exit 0), a deliberate writer's escape."
+  },
+  {
+   "row": "L15",
+   "part": "d-07 N5 (constructor.keys, eval, sort(void 0), WeakRef, shell -c)",
+   "state": "CARRIED",
+   "evidence": "Ruling J423, plan.md §4 line 174: 'L15 N5 … defer to M4'; C-0393 repeats it. The gap still stands: planted in scratch in a kernel source, constructor.keys, eval('Math.sin(1)'), sort(void 0), new WeakRef and new FinalizationRegistry, and in a bench file spawnSync('sh', ['-c', 'pnpm test']): eslint 0 errors, no-bare-pnpm ok.",
+   "defect": "Several deliberate ways to reach unordered keys, unvetted maths or collector timing pass the model lint, as does a bare pnpm inside a shell string.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "If the ruling is lifted: refuse eval / Function, WeakRef / FinalizationRegistry, constructor reads of key-listing methods and a non-function sort argument in model code; read shell -c strings in no-bare-pnpm.",
+   "pin": "One fail fixture line per form under tools/lint/fixtures/.",
+   "mutant": "Drop each new name from its rule: the planted line is no longer reported.",
+   "moves_output_or_api": "lint verdicts on such code only; nothing exported",
+   "size": "M",
+   "busy": false,
+   "state_sentence": "N5 CARRIED to M4 by J423 (recorded again in C-0393): all the named forms still pass the lint today (planted in scratch), deliberate writers' escapes."
+  },
+  {
+   "row": "L15",
+   "part": "d-07 N6 (.jsx / .tsx in a vendored folder)",
+   "state": "CARRIED",
+   "evidence": "Ruling J423, plan.md §4 line 175: 'L15 N6 … defer to M4'; C-0393 repeats it. The gap still stands: in scratch vendor/flatbush@4.6.2/zz.jsx (Math.sin, **), re-exported by adapters/flatbush.ts through node_modules, gives lint exit 0; `pnpm vendor:verify` refuses it ('flatbush@4.6.2/zz.jsx: not in the lock', exit 1). Source: vendor-scan.mjs:38 has no jsx/tsx; digest-closure.mjs's vendored branch has no isScannedFile test.",
+   "defect": "A .jsx or .tsx file in a vendored library, reached from model code, is accepted by the lint although the scan never read it.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "If the ruling is lifted: in digest-closure's two vendored branches accept only a file isScannedFile accepts, else list it as unjudged; the committed vendor audit should not move.",
+   "pin": "digest-closure or coverage test: a vendored library's .jsx reached both ways is refused.",
+   "mutant": "Drop the isScannedFile condition.",
+   "moves_output_or_api": "a lint verdict on such a tree only",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "N6 CARRIED to M4 by J423 (recorded again in C-0393): the lint still accepts such a file today, while vendor:verify refuses it unless the lock is rewritten too."
+  },
+  {
+   "row": "L15",
+   "part": "s-01 N-4 (kernel-boundary: regular expressions unscanned)",
+   "state": "REAL_M0",
+   "evidence": "plat/tools/lint/kernel-boundary.mjs scanText reads Identifier, String, Template and JSX tokens only. I planted packages/kernel/src/zz-n4.ts `export const re = /street/;` in scratch: lint says 'kernel-boundary ok'. No ruling carries it: J423's deferral names only N2, N5 and N6; C-0389 (6) reported N-4 as M0-d-07's and M0-d-07 S1 marked it 'not this round's'.",
+   "defect": "A town noun inside a regular expression in a kernel source passes the kernel's vocabulary check.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "Count `RegularExpression` tokens as kind 'string' in scanText, and say in the header that a noun split over a concatenation or outside the owner's list is not caught by design (the note's own reading).",
+   "pin": "kernel-boundary.test.mjs or fixtures/kernel-boundary/fail-town-leak.ts: a planted `/street/` line reported at its line.",
+   "mutant": "Drop the RegularExpression clause: the planted line is no longer reported.",
+   "moves_output_or_api": "a lint verdict widens (declare it); today's tree stays green, run in scratch (checkKernelBoundary ok, 0 problems); no output, no export",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "N-4 STILL OPEN and carried by no ruling: `/street/` in a kernel file passes the lint today; one more token kind in kernel-boundary.mjs (M0-d-07) closes it and leaves the tree green, tried in scratch."
+  },
+  {
+   "row": "L15",
+   "part": "s-01 N-5 (a) (bench-boundary: require, createRequire, repeated lines)",
+   "state": "REAL_M0",
+   "evidence": "plat/tools/lint/bench-boundary.mjs SPEC matches only `from`, `import(` and `import `. I planted bench/src/skeleton/zz-req.ts in scratch with createRequire(import.meta.url)('@plat/layout') and require('@plat/layout'): lint exit shows 'bench-boundary ok'. Not covered by J423; left by both tool rounds like N-4. The repeated-line point I read in the source (one push per reaching file per folder), not run.",
+   "defect": "A kernel bench can load a town package through require or createRequire unseen; and one shared import is reported once per reaching file.",
+   "owns": "M0-d-07: plat/tools/lint/",
+   "change": "Add `require\\s*\\(` to SPEC, refuse `createRequire` in a KERNEL folder (its result may bear any name), and print each problem line once.",
+   "pin": "bench-boundary.test.mjs: a require line, a createRequire line and a town import reached from two files, expecting exactly one line for each.",
+   "mutant": "Drop the require alternative; drop the createRequire refusal; drop the de-duplication.",
+   "moves_output_or_api": "a lint verdict widens (declare it); today's tree uses neither form in any kernel bench folder (grep), and with the require alternative added in scratch the check stays ok",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "N-5's require / createRequire half STILL OPEN and carried by no ruling: both forms pass bench-boundary today (planted in scratch); a small change in bench-boundary.mjs (M0-d-07) closes it and today's tree uses neither form."
+  },
+  {
+   "row": "L15",
+   "part": "s-01 N-5 (b) (relative path into the test kit; the kernel-only subpath)",
+   "state": "REAL_LATER",
+   "evidence": "Planted in scratch: bench/src/skeleton/zz-rel.ts `export * from '../../../packages/testkit/src/metrics/index.js'` passes ('bench-boundary ok'). The check's header states that @plat/testkit is allowed and its barrel loads metrics and parity, which only a `@plat/testkit/kernel` subpath would end ('owner-gated: a public-API addition'). testkit/package.json exports only '.'. Refusing the relative path alone would leave the same reach open by the package name.",
+   "defect": "A kernel bench may still reach model and tables through the test kit, by name or by path.",
+   "owns": "M0-d-07 for plat/tools/lint/; M0-s-01 for plat/packages/testkit/package.json",
+   "change": "After the freeze: add the `@plat/testkit/kernel` export, move the kernel benches to it, and refuse every other way into the test kit from a KERNEL folder.",
+   "moves_output_or_api": "adds an exported subpath (public API, frozen in M0 by J263)",
+   "size": "M",
+   "busy": false,
+   "state_sentence": "N-5's test-kit half stands but waits for the API pass: its clean fix is a new public subpath `@plat/testkit/kernel`, barred in M0 by J263; the header of bench-boundary.mjs documents the allowance."
+  },
+  {
+   "row": "L15",
+   "part": "W-2 (d) (the bench walk's .jsx)",
+   "state": "DONE",
+   "evidence": "plat/tools/lint/bench-boundary.mjs `const BENCH_CODE = CODE_FILE;`; test \"fails a KERNEL bench file of every code extension … a .jsx file among them\". Restoring the old pattern in scratch: 1 of 7 red. M0-d-07 S1 (C-0393 (1)), a0d4c76d.",
+   "state_sentence": "W-2 (d) DONE by M0-d-07 S1 (C-0393 (1), a0d4c76d): the walk reads every code extension; the old pattern is red in bench-boundary.test.mjs."
+  },
+  {
+   "row": "L15",
+   "part": "N-3 (c) (the fdlibm placeholder branch)",
+   "state": "DONE",
+   "evidence": "plat/tools/notices/generate.mjs:127 throws when NOTICE.txt is missing or empty. With the throw disabled in scratch: notices.test.mjs 1 of 18 red (\"refuses to write the notices without Sun's notice …\"). M0-s-01 S4 (C-0389 (2)), 2dcabb13.",
+   "state_sentence": "The fdlibm placeholder branch DONE by M0-s-01 S4 (C-0389 (2), 2dcabb13): generate.mjs:127 throws in place of writing the placeholder; the mutant is red."
+  },
+  {
+   "row": "L24",
+   "part": "whole",
+   "state": "DONE",
+   "evidence": "plat/tools/landed/landed.mjs:512-526 lists as deleted a file an earlier landing of the record held and the tree has lost; test landed.test.mjs:1155 \"a file created after the snapshot and deleted since is listed as deleted (L24)\". With the loop emptied in scratch: 1 of 70 red. tools/flow_stage.mjs plans each `deleted` entry as 'rm' and stages it with `git rm --cached --quiet --ignore-unmatch` (read), so N-27's untracked-path worry is covered as well. M0-s-01 S4 (C-0389 (4)), 2dcabb13. The closing check's N-30 leaves two fail-safe survivors on this code under its own note.",
+   "state_sentence": "DONE by M0-s-01 S4 (C-0389 (4), landed 2dcabb13): landed.mjs lists a file created after the snapshot and deleted since, and flow_stage stages it with git rm --cached --ignore-unmatch; pinned at landed.test.mjs:1155, whose mutant is red."
+  },
+  {
+   "row": "L27",
+   "part": "(a) terrain's 'rung' refusal",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/terrain/strategy.test.ts:91, for the refusal at src/terrain/strategy.ts:57. With the check removed in scratch: 1 of 13 red. M0-e-01 S1 (C-0392), 7aec3b7c (J438).",
+   "state_sentence": "(a) DONE by M0-e-01 S1 (C-0392, 7aec3b7c): strategy.test.ts refuses a rung off the base ladder with `rung`; removing the check is red."
+  },
+  {
+   "row": "L27",
+   "part": "(b) the two cell-index arithmetics",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/hydro/strategy.test.ts:50 \"the cell under a point: hydro's cellAt divides through ratio where the sampler's flowAt multiplies by the reciprocal …\". Mutant L27b (cellAt, course.ts:211, through the reciprocal) in scratch: 1 of 9 red. M0-e-02 S1 (C-0386), a8011bea (J414).",
+   "state_sentence": "(b) DONE by M0-e-02 S1 (C-0386, a8011bea): the measured difference is pinned point by point at hydro/strategy.test.ts:50; unifying the two forms is red."
+  },
+  {
+   "row": "L27",
+   "part": "(c) the exit bar's own distance",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/water/exit-bar.test.ts:20 and :53 measure the 40 m spacing with support.ts:208 `segGap`; the file no longer imports segSeg2. M0-e-03 S3 (C-0434; J546), on this branch through ad7a1a80.",
+   "state_sentence": "(c) DONE by M0-e-03 S3 (C-0434, J546): exit-bar.test.ts measures the spacing with the test's own segGap (support.ts:208), no longer with the source's segSeg2."
+  },
+  {
+   "row": "L27",
+   "part": "(d) M0-e-01 N-6 (the low band's inclusive edge, E11)",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/site/src/terrain/resources.ts `height[c] <= lowTop`. Mutant E11 (`<`) in scratch survives all of test/terrain: 68 pass, and the one failure is range.test.ts's one-door scan, which is red without the mutant too (queue row Q210). It was filed only as a duplicate of L27 (hardening-inventory.md:1508), the re-triage gave M0-e-01 only L27 (a), so neither M0-e-01 S1 nor S2 took it.",
+   "defect": "No test holds that land exactly LOW_BAND_M above the lowest land counts as low ground.",
+   "owns": "M0-e-01: plat/packages/site/src/terrain/, plat/packages/site/test/terrain/ (and kernel noise and the simplex adapter)",
+   "change": "In resources.test.ts \"measure low ground from the lowest LAND …\", raise one more resource row (bed - 10) to exactly 300 + LOW_BAND_M * 100 cm; the existing expectation then asserts it low.",
+   "pin": "That test with the extra row; tried in scratch, green on the code (17/17) and red on E11.",
+   "mutant": "E11: `height[c] < lowTop`.",
+   "moves_output_or_api": "nothing (test only)",
+   "size": "S",
+   "busy": false,
+   "state_sentence": "(d) M0-e-01 N-6 STILL OPEN: mutant E11 survives test/terrain today because no round was handed the line; one extra raster row in resources.test.ts kills it, tried in scratch."
+  },
+  {
+   "row": "L27",
+   "part": "(d) M0-e-02 N-1 (a line-fault's cells closed, L3e)",
+   "state": "DONE",
+   "evidence": "plat/packages/site/src/hydro/trace.ts:441. Mutant L3e (`closed[c] = 0`) in scratch is now red: test/hydro/relief-bar.test.ts:338, 'expected [3, 3, 3, 0] to deeply equal [3, 3, 2, 0]' (test at :317, keys 19 and 31); unmutated the file passes. The pin came with the round landed in ab6af015 (M0-e-02 S3 and its fix round S4). It kills L3e as a side effect: river.test.ts still passes under the mutant, and no hand-made fixture shows a detour curing the fault.",
+   "state_sentence": "(d) M0-e-02 N-1 DONE in effect: mutant L3e is red today at hydro/relief-bar.test.ts:338, whose re-trace values depend on the closed cells (test landed with M0-e-02 S3/S4, ab6af015)."
+  },
+  {
+   "row": "L27",
+   "part": "(d) M0-e-03 note 12 (the 2 cm band, K04)",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/water/rings.test.ts:118 ff. \"the fixed band is 2 cm …\". Mutant K04 (band set to 0 at polygons.ts:528) in scratch: 1 of 12 red. M0-e-03 S3 (C-0434).",
+   "state_sentence": "(d) M0-e-03 note 12 DONE by M0-e-03 S3 (C-0434): the 2 cm band is pinned in rings.test.ts; mutant K04 is red today."
+  },
+  {
+   "row": "L27",
+   "part": "(d) M0-e-03 note 13 (the fast ring's cause, K13)",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/water/slow-rings.test.ts:226 matches '(the fast ring: hole outside)'. Mutant K13 (the cause replaced in stage.ts:146) in scratch: 1 of 19 red. M0-e-03 S3.",
+   "state_sentence": "(d) M0-e-03 note 13 DONE by M0-e-03 S3 (C-0434): slow-rings.test.ts:226 names the fast ring's own cause; mutant K13 is red today."
+  },
+  {
+   "row": "L27",
+   "part": "(d) M0-e-03 note 14 (the fast flag's count, K18)",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/water/slow-rings.test.ts:322 \"note 14: a body refused on both polygons does not stop the slow-only retry …\". Mutant K18 (`fallbacks.length < reaches.length`) in scratch: 1 of 19 red. M0-e-03 S3.",
+   "state_sentence": "(d) M0-e-03 note 14 DONE by M0-e-03 S3 (C-0434): the flag counts reaches, pinned at slow-rings.test.ts:322; mutant K18 is red today."
+  },
+  {
+   "row": "L27",
+   "part": "(d) M0-e-03 note 16 (margin, land and river references, K09 – K11)",
+   "state": "DONE",
+   "evidence": "plat/packages/site/test/water/references-row.test.ts:146-165 \"note 16: a planted breach (margin | land | river)\". Mutants K09, K10 and K11 (each reference dropped from stage.ts:161-172) in scratch: each exactly 1 of the 3 cases red. M0-e-03 S3.",
+   "state_sentence": "(d) M0-e-03 note 16 DONE by M0-e-03 S3 (C-0434): the margin, the land face and the river's face each have a planted breach in references-row.test.ts; K09, K10 and K11 are red today."
+  },
+  {
+   "row": "L16",
+   "part": "compactSlots: an old stamp reads current on the compacted copy",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/kernel/src/io/compact.ts:92 creates the copy with p.key and :176 sets q.version = p.version. The generation lives only in tx/savepoint.ts's RESTORES WeakMap and only putBack moves it, so a copy reads generation 0. My probe on a scratch copy of today's tree (framed(); q = compactSlots(p)) printed 'L16 0 0 0 0 true': versions 0/0, generations 0/0, isCurrent(q, stamp(p)) === true. Fix ruled at J757 R10 and J776 R12, tracked as queue row Q76 (OPEN).",
+   "state_sentence": "STILL OPEN on today's tree (probe: isCurrent(compactSlots(p), stamp(p)) is true); the fix is ruled (Q76; J757 R10, J776 R12: a copy takes a fresh negative process-local restore generation) and is built in M0-a-06 S10, the round running now.",
+   "defect": "A compacted copy renumbers every slot but keeps the key, the version and restore generation 0, so a stamp taken on the original passes isCurrent / assertStamp on the copy and names the wrong slots.",
+   "owns": "M0-a-06 (plat/packages/kernel/src/tx/, plat/packages/kernel/test/tx/), with a scope loan of one statement each in M0-a-15's plat/packages/kernel/src/io/compact.ts and decode.ts",
+   "change": "A by-path, kernel-internal export of savepoint.ts gives a new arena the next of one process-wide sequence of negative generation tokens. compactSlots calls it right after createPlat. A restore on a copy takes the next token.",
+   "pin": "kernel/test/tx/savepoint.test.ts: isCurrent(compactSlots(p), stamp(p)) is false at version 0, at version > 0 and after one restore; two copies of one p are never current on each other; and the collision sequence (copy, restore the original, commit back up to the same version) stays false.",
+   "mutant": "G-COMPACT: drop the token call in compactSlots (also G-PLUS1: the copy takes the source's generation + 1, killed by the collision sequence)",
+   "moves_output_or_api": "No output, digest, chunk byte, exported name or tool verdict changes. A copy's in-memory stamp gains a generation value, as a restored arena's does.",
+   "size": "S",
+   "busy": true
+  },
+  {
+   "row": "L16",
+   "part": "load (decodeArena): the same class at version 0, added by M0-a-15 S1 probe P16",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/kernel/src/io/decode.ts rebuilds through createPlat at version 0 and never touches a generation; grep of src/io shows no call into tx/savepoint.ts. The recorded probe P16 (checks/M0-a-15-notes.md:214, :294) gives isCurrent(load(framed), stamp(framed)) true at version 0. I read the source and did not re-run the load half.",
+   "state_sentence": "The load half STILL STANDS too (a decoded arena starts at version 0, generation 0, so a stamp of an uncommitted original reads current); it closes with the same M0-a-06 S10 change (Q76, J776 R12).",
+   "defect": "A stamp taken on an arena at version 0 reads current on the arena decoded from its bytes, whose slots were renumbered.",
+   "owns": "M0-a-06 (src/tx/, test/tx/), with a scope loan of one statement in M0-a-15's src/io/decode.ts",
+   "change": "decodeArena's rebuild takes the next negative token right after its createPlat.",
+   "pin": "savepoint.test.ts: isCurrent(decodeArena(encodeArena(p), key).value, stamp(p)) is false for p at version 0, while isCurrent(q, stamp(q)) is true.",
+   "mutant": "G-LOAD: drop the token call in decodeArena",
+   "moves_output_or_api": "None: no format, digest, exported-name or tool-verdict change",
+   "size": "S",
+   "busy": true
+  },
+  {
+   "row": "L17",
+   "part": "whole",
+   "state": "DONE",
+   "evidence": "plat/packages/kernel/src/tx/savepoint.ts putBack(): an image is put back at most once (USED), an image taken after one since put back is dead (isDead / killAfter) and throws, and every restore across committed batches does RESTORES.set(p, restoreGeneration(p) + 1). Pins in plat/packages/kernel/test/tx/savepoint.test.ts:274 ('N-24 / L17: a dead image … refused, so (generation, version) never names two contents'), :306 and :319 (random nested take / restore property). I ran savepoint.test.ts today: green (7 files, 200 tests, with the num and tables files). Round: M0-a-06 S7, C-0372, commit 10b70f4 (J371).",
+   "state_sentence": "DONE in M0-a-06 S7 (10b70f4, J371; C-0372): an out-of-order restore is refused with an error, so (generation, version) names one content; savepoint.ts putBack, pinned by savepoint.test.ts:274 and :319, green today."
+  },
+  {
+   "row": "L18",
+   "part": "oracle half (M0-k-03: the refusal carries the seed)",
+   "state": "DONE",
+   "evidence": "The printed line of my run ends '(seed 1944718479; replay with PLAT_FUZZ_SEED=1944718479)'. k-03's half is pinned in plat/packages/testkit/test/oracles/agreement.test.ts and support.ts (checks/M0-k-03-s1.md:14, mutants Kg, Kh and Kq killed; landed J470).",
+   "state_sentence": "The oracle half is DONE in M0-k-03 S1 (J470): an oracle refusal carries the run's seed and replays from PLAT_FUZZ_SEED."
+  },
+  {
+   "row": "L18",
+   "part": "test half (M0-a-08's agreement-buffer test: seed replay, cap per size)",
+   "state": "DONE",
+   "evidence": "plat/packages/testkit/test/kernel/arr-booleans-buffers/support.ts:1308 agreementParams hands the seed to fc.assert, :1348 agreementRefusalCap is max(1, ceil(0.001 x runs)); the rationale is in agreement-buffer.test.ts:7-15; pins harness.test.ts:545-596 (seed 1595 in every message; caps [1, 10, 1000, 13, 1, 1]). I ran agreement-buffer.test.ts at PLAT_FUZZ_RUNS=1000: green in 96 s, 'counted 0 of cap 1', seed printed. Round: M0-a-08 S5, commit 8c5411cd (J693), closing Q97.",
+   "state_sentence": "DONE in M0-a-08 S5 (8c5411cd, J693, Q97): the buffer agreement test replays from PLAT_FUZZ_SEED, prints the seed, and states its cap per size with the reason (support.ts agreementParams and agreementRefusalCap, pinned in harness.test.ts:545-596; green at 1 000 runs today with 0 refusals)."
+  },
+  {
+   "row": "L19",
+   "part": "segmentCloserThan in num/exact.ts",
+   "state": "DONE",
+   "evidence": "plat/packages/kernel/src/num/exact.ts segmentCloserThan decides the tie past 2^53 by BigInt(o)*BigInt(o) < BigInt(r2)*BigInt(l2). Pins at plat/packages/kernel/test/num/exact.test.ts:153 and :170 (40 km segments) and :197 (any length in range); I ran the file today: green. A grep for closerThan over the packages shows only a re-export (warp/validate.ts:17), no private copy left. Round: M0-a-01 S1, commit 50d4048 (J367), C-0368.",
+   "state_sentence": "DONE in M0-a-01 S1 (50d4048, J367; C-0368): the tie past 2^53 is decided in BigInt, pinned by the 40 km cases in exact.test.ts:153 and :170, green today; the private copies are gone."
+  },
+  {
+   "row": "L19",
+   "part": "the same class in insert/stretch.ts (passesWithin, withinSegment), tracked as Q77",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/kernel/src/insert/stretch.ts:397-420 still ends in 'return o * o <= r * r * l2' and 'return o * o <= r2 * l2': plain doubles, no BigInt branch. Queue row Q77 is open and says the fix is specced in M0-a-05 S14; checks/ holds no M0-a-05 verdict after S13.",
+   "state_sentence": "The row's own function is done, but its class STILL STANDS in M0-a-05's stretch.ts (passesWithin and withinSegment compare plain doubles at :397-420); carried by Q77 in M0-a-05's running router round.",
+   "defect": "passesWithin and withinSegment decide an inclusive tie with rounded doubles once r²·|ab|² passes 2^53, so on a segment of tens of kilometres a point just outside the radius can read as within it.",
+   "owns": "M0-a-05 (plat/packages/kernel/src/insert/stretch.ts, crossings.ts; plat/packages/kernel/test/insert/step3-5/)",
+   "change": "When the two products round to one double at or past 2^53 and all terms are integers, compare in BigInt with <=, exactly as exact.ts does; non-integer input keeps the doubles' answer.",
+   "pin": "test/insert/step3-5: a 40 km segment with a lattice point where o² is r²·|ab|² + 1 must read false, and an exact tie must read true, in both functions.",
+   "mutant": "Drop the BigInt branch (return o * o <= r * r * l2)",
+   "moves_output_or_api": "No export changes. Output can move only on an exact tie past 2^53 (segments of about 18 km and longer at r = 51 cm); none is known on a registered run.",
+   "size": "S",
+   "busy": true
+  },
+  {
+   "row": "L21",
+   "part": "the read and the commit see different attractors (long kerb edge offset, two-face case)",
+   "state": "DONE",
+   "evidence": "plat/packages/kernel/test/arr/bands/hardening.test.ts:482-514 ('L21 …'): a long spine read alone, lanes then inserted as T-junctions, corridorUnion committed, the offset of every long-edge vertex asserted 0. I ran the file today: green. The cause went with C-0417: the kerb read runs on the real arena, and the commit re-reads kerb(F) after the lanes exist. Round: M0-a-09 S14, 9f631a41 (J506, J512; C-0428).",
+   "state_sentence": "The two-attractor cause is DONE: gone since C-0417 (the kerb read runs on the real arena and the commit reads again after the lanes exist), and pinned at offset 0 in M0-a-09 S14 (9f631a41; hardening.test.ts 'L21 …', green today)."
+  },
+  {
+   "row": "L21",
+   "part": "the owed measurement on fusion seed 30",
+   "state": "DONE",
+   "evidence": "I derived fusion CITY seed 30 today in a scratch copy (instrumented counters only) and ran bench/src/fusion/measure.ts s8s9. Working block against S9: compared 1216, exact 1200, beyond the bound 0, max 17.20 cm. Stop kerb against working block: sliver max 37.10 cm, one-sided max 37.69 cm, Hausdorff max 81.86 cm with its needle, driftBeyond 0; bound 73.54 cm. bugs 0, S9 refused 0. Fusion seed 2: beyond 0, driftBeyond 0, sliver max 39.12 cm. The id way 'd2rb' could not be found in the output, so the figures cover every block of the seed, not that one way. The 73.54 cm bound is ruled by N-57 (4).",
+   "state_sentence": "The owed fusion-30 measurement is TAKEN (2026-12-22, today's tree): over 1 216 comparisons the S9 block differs from the working block by at most 17.2 cm and the kerb at the cut by a sliver of at most 37.1 cm, none beyond the 73.5 cm bound (it was 49 cm on way d2rb, which could not be singled out by id)."
+  },
+  {
+   "row": "L21",
+   "part": "'exact 0' for every block (KI-13's remainder)",
+   "state": "REAL_M0",
+   "evidence": "My runs: fusion 30 has 16 of 1216 blocks not exactly equal between working block and S9, fusion 2 has 18 of 1220. The committed 1 000-seed summary plat/docs/build/summaries/M0-c-06.json (tree 4abd334a) has 350 fusion blocks on 79 seeds beyond the bound (max 1753 cm) and 270 integrated blocks on 88 seeds. docs/KNOWN-ISSUES.md KI-13 names the kernel amendment's round 2 (item 986) as owner; the entry is docs/validation/2b-spec-2026-11-12/v4/spec-a09-s22.json.",
+   "state_sentence": "The row's 'exact 0' is NOT met in general (16 of 1 216 comparisons on fusion 30 differ, at most 17.2 cm; at 1 000 seeds some blocks pass the bound): this is KI-13, owned by the kernel amendment's round 2B (item 986, M0-a-09 S22 onward, running), not a separate L21 fix.",
+   "defect": "kerb(F) read by S8 and the block S9 commits can still differ, because the commit attracts a boundary contact to content the read did not see; at scale a few blocks pass the 73.5 cm bound.",
+   "owns": "M0-a-09 (plat/packages/kernel/src/arr/kerb.ts, kerbExact.ts, bandUnion.ts, corridorUnion.ts, plat/packages/kernel/test/arr/bands/)",
+   "change": "Round 2B as drafted: kerb(F) serves the exact region laid by the commit's own engine, with the present construction kept as the second rung. Nothing extra for L21.",
+   "pin": "Round 2B's own pins (kerb() equals the read ladder on the bands fixtures and 100 chord networks) and the fusion harness's s8s9 bar of 0 blocks beyond the bound.",
+   "mutant": "kerb() serving the old construction in place of the ladder",
+   "moves_output_or_api": "Yes: S8's lanes and blocks and the model root shift (declared in round 2B), and BandResult gains a rung field.",
+   "size": "L",
+   "busy": true
+  },
+  {
+   "row": "L22",
+   "part": "N6: the key grammar and '/'",
+   "state": "DONE",
+   "evidence": "plat/packages/tables/src/cell/cell.ts:95 STABLE_KEY = /^[A-Za-z][A-Za-z0-9_.\\-]*$/ and loader/table.ts:45 ROW_KEY admit no '/'. Pin: plat/packages/tables/test/loader/loader.test.ts:108 (\"refuses a '/' in a row key, a cell key and a key value … (L22, N6)\"). I ran tables/test/loader today: green. Round: M0-s-02 S1, C-0416 (J480).",
+   "state_sentence": "N6 is DONE in M0-s-02 S1 (J480, C-0416): '/' is refused in a row key, a cell key and a key value, pinned at loader.test.ts:108, green today."
+  },
+  {
+   "row": "L22",
+   "part": "N7: the leftover narration in tables.test.ts",
+   "state": "DONE",
+   "evidence": "grep -rn \"F-1'\" plat/packages/tables/test finds nothing today. checks/M0-s-02-notes.md:96 records the comment reworded to cite M0.md §2's chains and C-0162 (1).",
+   "state_sentence": "N7 is DONE in M0-s-02 S1 (J480): the narration is gone from the tables tests (grep finds none)."
+  },
+  {
+   "row": "L22",
+   "part": "N4: TableError's undefined-valued class fields",
+   "state": "DONE",
+   "evidence": "plat/packages/tables/src/loader/table.ts:22-23 are 'declare readonly row?: string' and 'declare readonly cell?: string', so no own key exists unless assigned. Pin: loader.test.ts:125 ('gives a TableError no own row or cell key it does not name … (L22, N4)'), green today.",
+   "state_sentence": "N4 is DONE in M0-s-02 S1 (J480): row and cell are declared, never defined as empty fields (table.ts:22-23), pinned at loader.test.ts:125, green today."
+  },
+  {
+   "row": "L23",
+   "part": "the opening census file with its verdicts",
+   "state": "DONE",
+   "evidence": "plat/docs/build/checks/refusal-census.md exists: 43 'R-' table rows with source, input kind, count, family, verdict, owner and queue id, plus the downgrades (§2b), the reasoning (§3), the round batching (§4) and the re-run's commands (§5). Landed as 6e920b4 (J356).",
+   "state_sentence": "The opening census is DONE (plat/docs/build/checks/refusal-census.md, 6e920b4, J356: every class with source, input kind, count and one verdict)."
+  },
+  {
+   "row": "L23",
+   "part": "the phase-end re-run with the counts before and after",
+   "state": "REAL_M0",
+   "evidence": "refusal-census.md holds one dated section only ('session/refusal-census-1 — 2026-10-14'); grep finds no 'after' section, only §5's instructions for it. plat/docs/build/M0-record* does not exist, so M0-x-01 has not cited it either.",
+   "state_sentence": "STILL OWED: the phase-end re-run (§5 of refusal-census.md) with the counts before and after, to be made when M0's last fix round has landed and before M0-x-01 writes the record; the file holds only the opening section today.",
+   "defect": "The census's counts are those of October, on a tree since changed by many rounds; the row and J290 require an 'after' column, and none exists.",
+   "owns": "The session's triage seat, by the row's own text (the file is no item's own); M0-x-01 (plat/docs/build/M0-record.md, M0-record.json) cites it",
+   "change": "Run §5's commands at PLAT_FUZZ_SEED=20261013 on the final M0 tree, harvest the current summaries, and append the 'after' section with the same row ids, both counts per row and any class that rose.",
+   "pin": "None in code (a measurement document). The nearest checks are the caps the fuzz tests already hold, and M0-x-01's rule that every evidence string names a file under plat/docs/build/.",
+   "mutant": "Not applicable (documentation and measurement only)",
+   "moves_output_or_api": "None",
+   "size": "M",
+   "busy": false
+  },
+  {
+   "row": "L25",
+   "part": "the S4 pins and KIs (K13, K16, K19-K23, K12, the collinear antenna cut, fewer seeds)",
+   "state": "DONE",
+   "evidence": "Pins on the tree: plat/packages/layout/test/infill/fabric/sharedVertex.test.ts:421 (K13), :434 (K16), :443 (K12, K22), :479 (K21); ladder.test.ts:211-221 (the collinear antenna cut is a split; census R-26). I ran ladder.test.ts today: green. The others (holes, continuation, splitSeeds and sharedVertex tests) I read or took from checks/M0-b-03-notes.md:223-237 and did not run. Round: M0-b-03 S7, 0b734e7c (J519).",
+   "state_sentence": "DONE in M0-b-03 S7 (0b734e7c, J519), checked on today's tree (sharedVertex.test.ts:421-479, ladder.test.ts:211-221), except the sub-item carried by Q108."
+  },
+  {
+   "row": "L25",
+   "part": "the clipped cross-chain portal reserves the full gap (Q108)",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/layout/src/infill/portals.ts:161-162: spinePortals computes the arc distance |lengthAt(line, kp.at) - sv|, tests it against the reach and then pushes { at: q, laneWidthCm } without it. planner.ts:84-89: KerbPortal has only at and laneWidthCm. slideEnd (planner.ts:863-866, ladder.ts:142) and tipInPortalGap (ladder.ts:480) reserve the full max(portalGapMinCm, factor x width) from the vertex. Ruling RL7 (plan 2026-11-09): yes, as an optional field.",
+   "state_sentence": "STILL OPEN as Q108: spinePortals drops the portal's distance past the shared vertex, so the full gap is reserved (it fails safe); ruled at RL7 as one optional field on KerbPortal, drafted as M0-b-02 S3 with M0-b-03 S9 (docs/validation/spec-b03-s9-2026-12-22).",
+   "defect": "A portal of another way standing past the shared vertex reserves its whole gap from the vertex, too much by the distance it stands past it, so a lawful lane end is pushed farther than the rule needs or a cut falls to its next rung.",
+   "owns": "M0-b-02 (plat/packages/layout/src/infill/planner.ts, test/infill/planner/) for the field and the planner's slide; M0-b-03 (portals.ts, ladder.ts, test/infill/fabric/) for the writer and the ladder",
+   "change": "KerbPortal gains an optional pastCm. One by-path function returns what a portal reserves (the gap less pastCm, never below the attraction floor of 28 cm). The planner's slideEnd reads it; portals.ts writes it; the ladder's slideEnd and tipInPortalGap read it.",
+   "pin": "ends.test.ts: with one portal at the spine's end vertex, no pastCm gives the full gap and pastCm 44 gives the gap less 44. sharedVertex.test.ts's bend fixture: the end slides to 956 cm before V, not 1000 (the draft's prototype figure). Five sharedVertex pins of the old reading are re-pinned in the same round.",
+   "mutant": "pastCm ignored (M1), or added instead of subtracted (M2)",
+   "moves_output_or_api": "Output: a declared shift where a lane end lies near such a vertex. API: no exported name changes; the exported type KerbPortal (reached through layout/src/index.ts:10) gains one optional field, allowed by RL7. The J263 freeze binds the seat, so the ruling must be cited.",
+   "size": "S",
+   "busy": true
+  },
+  {
+   "row": "L26",
+   "part": "the kernel's structured refusal field",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/kernel/src/num/result.ts:47: the refusal arm is still { ok: false; code; detail; partial? }. The parsed text is made by the transaction at commit (kernel/src/tx/tx.ts:459-460, in roleProblems), not by insertChain. Ruled yes at RL13; queue row Q205; bound by J803's final rulings as M0-a-06 S11, after S10 lands.",
+   "state_sentence": "STILL OPEN as Q205 (RL13 ruled yes; J803's final rulings): the text comes from the transaction's commit check (tx/tx.ts:459), not insertChain, so the field is built in M0-a-06 S11 once S10 has landed.",
+   "defect": "A batch refusal names the refused body only inside its message text, so a consumer in another package must parse a sentence.",
+   "owns": "M0-a-06 (plat/packages/kernel/src/tx/, plat/packages/kernel/test/tx/), not M0-a-05 as the row says",
+   "change": "TxResult's refusal arm in tx/types.ts gains an optional structured key (role, entity, ordinal) that only the transaction's own commit checks set; codes and texts stay word for word.",
+   "pin": "test/tx: a commit refused because a shore chain branches or falls in parts returns the field with that role and entity; a refusal from an op or an invariant row carries none; the detail text is unchanged.",
+   "mutant": "The field left unset in roleProblems' refusal, or set to the first key of the batch rather than the refused one",
+   "moves_output_or_api": "No output and no exported name changes; the type TxResult widens by one optional member (additive; J803 R4).",
+   "size": "M",
+   "busy": true
+  },
+  {
+   "row": "L26",
+   "part": "the water stage's reader (regular expression over the message)",
+   "state": "REAL_M0",
+   "evidence": "plat/packages/site/src/water/stage.ts:129 today: const named = /\\(shore, ([^)]+)\\)/.exec(attempt.detail)?.[1]; and :146 quotes attempt.detail after 'no further rung —'.",
+   "state_sentence": "The reader STILL parses the message (site/src/water/stage.ts:129); it is replaced in M0-e-03 S6, the leg after M0-a-06 S11 (Q205, J803 R6).",
+   "defect": "The water stage picks the body to drop by a regular expression over the kernel's text, so any rewording changes which water body is dropped or stops the stage.",
+   "owns": "M0-e-03 (plat/packages/site/src/water/, plat/packages/site/test/water/)",
+   "change": "Read the refusal's structured key when its role is shore and drop the regular expression; the quoted text after 'no further rung —' may stay, as it is only printed.",
+   "pin": "site/test/water: with a stubbed refusal whose text is reworded but whose field names a tributary, the stage drops that tributary; with the text intact and no field, it refuses.",
+   "mutant": "The regular expression restored in place of the field",
+   "moves_output_or_api": "No output change on any run met so far. One declared change on an estuary branch no run has reached: the stage refuses instead of re-running (J803 R6). No exported name changes.",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L28",
+   "part": "the planner half (floor cited, commented, pinned)",
+   "state": "DONE",
+   "evidence": "plat/packages/layout/src/infill/planner.ts:804-823: spineHit's header names the floor (|cross(dir, e)| < 1 is no hit) as C-0222 (9)'s reach rule, citing C-0406 (1), and divides by ratio(…, 'length'). Pin: plat/packages/layout/test/infill/planner/ends.test.ts:83. I ran ends.test.ts today: green. The ladder reads the same floor (ladder.ts:91-115; pins ladder.test.ts:172-204, green today). Round: M0-b-02 S1-S2, 93ccbee6 (J456), C-0406 (1).",
+   "state_sentence": "The planner half is DONE in M0-b-02 S1 (93ccbee6, J456; C-0406 (1)): the floor is stated as the reach rule and pinned at ends.test.ts:83, green today; both halves now read one floor."
+  },
+  {
+   "row": "L28",
+   "part": "the ruling's sweep on fusion seeds 1, 2, 11 and 30 (left open as Q92 (b))",
+   "state": "DONE",
+   "evidence": "I ran it today in a scratch copy: both spineHit functions instrumented to count spine tests with |den| < 1 and those that would have been a hit under the old 2^-20 floor. Planner: seed 1 962 below the floor of 192724 tests, seed 2 1019 of 183020, seed 11 922 of 192146, seed 30 989 of 185688. Ladder: 942, 1094, 890, 1169. Would have been a hit: 0 in every case. bugs 0 on all four seeds.",
+   "state_sentence": "The ruling's last sweep is TAKEN (2026-12-22): on fusion CITY seeds 1, 2, 11 and 30 the floor turned away 922 to 1 019 near-parallel tests a seed in the planner and 890 to 1 169 in the ladder, and none would have reached a spine under the old floor, so L28 and Q92 (b) can close."
+  },
+  {
+   "row": "L31",
+   "part": "N-30, N-31, N-32: the c-02 pins (Y07, Y12, Y15, Y17; Y13 / Z11 equivalent)",
+   "state": "DONE",
+   "evidence": "plat/packages/layout/test/enceinte/bend.test.ts:260 (Y07: refused, never a gate over the peninsula), :187 (Y12), :204 (Y15), :239 (Y17). I ran bend.test.ts today: green. Y13 / Z11 is judged equivalent on reachable input in checks/M0-c-02-s5.md:175. Round: M0-c-02 S5, C-0448.",
+   "state_sentence": "The c-02 pins are DONE in M0-c-02 S5 (C-0448): Y07, Y12, Y15 and Y17 are held at bend.test.ts:187-260, green today; Y13 / Z11 is recorded as equivalent."
+  },
+  {
+   "row": "L31",
+   "part": "N-32's own question: the verdict on the U-shaped water refusal",
+   "state": "REAL_M0",
+   "evidence": "checks/M0-c-02-notes.md:309 asks the session whether the class is reachable. The inventory (hardening-inventory.md:1134) marks it ROUTED-TO-CENSUS, but refusal-census.md has no row for it (grep for N-32, 'U-shaped' and 'inner shore' finds none), and I found no ruling in choices.md or rulings-hardening-1.md. The behaviour is pinned: bend.test.ts:260 (typed E_INVARIANT 'water', nothing written). No registered family reached it, by the same note.",
+   "state_sentence": "One paper gap remains: N-32 (a town boundary entering a U-shaped lake by its inner shores is refused, typed and pinned at bend.test.ts:260) was routed to the refusal census but never got its row or verdict; add it at L23's phase-end re-run.",
+   "defect": "A refusal class was routed to the census and dropped: no row, no lawful-or-unlawful reading and no verdict, although J264 / J290 ask for one per class.",
+   "owns": "The session's triage seat (refusal-census.md, with L23); M0-c-02 (plat/packages/layout/src/enceinte/, test/enceinte/) only if the verdict is MAKE-IT-SUCCEED",
+   "change": "Add one census row: our own intermediate, 0 on every registered family, refused with its type and pinned, with one verdict (either REFUSE with the argument that no user reaches it, or a numbered later milestone).",
+   "pin": "bend.test.ts:260 already holds the refusal; the row needs no new test",
+   "mutant": "Y07 (the chord's middle not tested in the water), already killed",
+   "moves_output_or_api": "None",
+   "size": "S",
+   "busy": false
+  },
+  {
+   "row": "L31",
+   "part": "N-34: M0-c-04's earlierWaterGates guard",
+   "state": "DONE",
+   "evidence": "plat/packages/layout/src/growth/boundary.ts:470 keeps only the option's declaration; no source line reads it (grep over packages: the declaration, its .d.ts and one test). Pin read at plat/packages/layout/test/growth/s5ab/span.test.ts:458-476: a stage-3 trace commits with the lowest free gates gate:w2 and gate:w3, even with earlierWaterGates: 2 passed. Not run by me; mutant SL31 recorded killed in checks/M0-c-04-s4.md:188. Round: M0-c-04 S4, a40ba3bb (J648). The note's foreign red is closed: Q41, repins.test.ts:206.",
+   "state_sentence": "The guard is DONE in M0-c-04 S4 (a40ba3bb, J648): nothing reads earlierWaterGates any more, and span.test.ts:458 pins that the lowest free gates are taken."
+  },
+  {
+   "row": "L31",
+   "part": "N-35: disclosures",
+   "state": "MOOT",
+   "evidence": "checks/M0-c-02-notes.md:344: a list of the lane's disclosures (two-part run, ledger placement), with no defect and nothing to pin; the inventory (:1137) classes it NOTE.",
+   "state_sentence": "N-35 is a list of disclosures with no defect in it; nothing to close."
+  },
+  {
+   "row": "L32",
+   "part": "(a) the kernel barrel's runtime exports pinned to API.md Appendix B",
+   "state": "DONE",
+   "evidence": "plat/packages/kernel/test/num/api-surface.test.ts:90, :100, :111 and :122 compare the barrel's and each folder index's names with Appendix B at run time; the one excuse list, AFTER_APPENDIX_B, holds tx's four savepoint names. I ran the file today: green. Round: M0-a-01 c3, C-0341 (J355).",
+   "state_sentence": "(a) is DONE in M0-a-01 c3 (C-0341, J355): api-surface.test.ts:111 holds the barrel's names equal to Appendix B, green today."
+  },
+  {
+   "row": "L32",
+   "part": "(b) the import ratchet on num/exact.ts",
+   "state": "DONE",
+   "evidence": "plat/packages/kernel/test/num/exact.test.ts:519 ('is a leaf of num: it imports ./predicates.js, ./ratio.js, ./lattice.js and the type-only ../types/index.js, and re-exports nothing'), green in my run today; exact.ts:21-24 has exactly those four imports. Round: M0-a-01 c3, C-0341.",
+   "state_sentence": "(b) is DONE in M0-a-01 c3 (C-0341): exact.test.ts:519 pins exact.ts as a leaf, and its imports today are exactly the four allowed, green today."
+  }
+ ],
+ "refuted": {
+  "verdicts": [
+   {
+    "row": "L1",
+    "part": "whole",
+    "upheld": true,
+    "right_state": "CARRIED",
+    "reason": "Checked: ruling J372 (docs/PROGRESS.md) carries L1 to M1's API pass by name. Tree: insert/index.ts:24 exports placePoint, which has no exempt parameter; crossings.ts:238 keeps placeAcross on its own path through placeOnRun. C-0373 (7) records that one call would also move the placementCandidates counts. This is tidiness, no wrong result."
+   },
+   {
+    "row": "L2",
+    "part": "the per-batch arena image's cost",
+    "upheld": true,
+    "right_state": "MOOT",
+    "reason": "Read savepoint.ts:1-13 and grepped the callers: takeSavepoint is called only by runner.ts:393 (once a stage) and testkit edge/ep01.ts:334. No batch path takes an image."
+   },
+   {
+    "row": "L3",
+    "part": "whole",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read model/src/types/kernel.ts:49-51: ArenaKey, TransientKey and CarryMap are re-exported."
+   },
+   {
+    "row": "L4",
+    "part": "QuarterNode declared in @plat/model (M0-m-01)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "model/src/records/districts.ts:307 is the only `interface QuarterNode` in packages/*/src (grep)."
+   },
+   {
+    "row": "L4",
+    "part": "the layout declaration replaced (Q86, M0-e-04)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "layout/src/districts/types.ts:4 imports the type from @plat/model and :133 only re-exports it."
+   },
+   {
+    "row": "L5",
+    "part": "a-12 N-1 (the twin's skeleton timing row)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Read timingBars[4].miss: still the old text, while bars 0-3 carry C-0098's ladder. No Q row and no running round carries it. I tried the pin in my copy: with one expectation for all five bars, rules.test.ts is RED today (1 failed, 19 passed). With bar 0's miss text put into bar 4, the whole timing-phase folder and m0-work.test.mjs are green (104 of 104). One caution: C-0440 (7) is a recorded reading that deliberately keeps both rules, so the edit needs its own choices row refining C-0440 (7), as the seat says."
+   },
+   {
+    "row": "L5",
+    "part": "a-12 N-2 (C-0026's downgrade switch)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "C-0026 and M0.md:105 still say the configuration fallbacks are built as switches. SkeletonOptions (skeleton/types.ts:94) has only medialAxis and maxEvents, and no layout, site or model source calls the skeleton. M0-a-12's own defers[1] already says 'only on a measured corpus miss', and ARCHITECTURE §3.8 ties the switch to the corpus bar, so the text of C-0026 is what is wrong. No Q row carries it. Text only, so no test is red without it."
+   },
+   {
+    "row": "L6",
+    "part": "C-0147 in M0-d-05a's choices",
+    "upheld": false,
+    "right_state": "MOOT",
+    "reason": "The id is indeed absent, but the thing the row asked for has lapsed. Its source (checks/M0-d-01.md, N8) wanted the id routed 'before those waves open', so that the two builder seats would find C-0147 and the cache would never be unowned. Both waves have opened and landed: mint.ts:1, :13, :72, :170 and :274 build the cache citing C-0147, and mint.test.ts:451 tests it by name. The `choices` lists are a plan-time snapshot: no list holds an id above C-0124, ten items (M0-d-05a among them) have an empty list, and I found no tool that reads them. Adding one id would make these two items the only exceptions. Suggested state: 'MOOT: the routing was for the builders of waves 7 and 11; both built C-0147 and cite it (mint.ts:13, mint.test.ts:451), and the choices lists stop at the plan (none above C-0124).'"
+   },
+   {
+    "row": "L6",
+    "part": "C-0147 in M0-x-02's choices",
+    "upheld": false,
+    "right_state": "MOOT",
+    "reason": "Same ground as the other half: M0-x-02's wave has landed. layout/src/pipeline/registry.ts:106 and runner.ts:268 and :343 read the cached key and cite C-0147, so there is nothing left to route."
+   },
+   {
+    "row": "L8",
+    "part": "M0-a-05 side (insertChain's split)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read rewalk.ts:467. I ran the mutant `stage: 0` in my copy over rewalk.test.ts and removals.test.ts at 200 runs: 6 of 86 red, the judged L8 case among them."
+   },
+   {
+    "row": "L8",
+    "part": "M0-a-06 side (the kept-content rule reads it)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "The same mutant run turned removals.test.ts 'L8 (judged, hardening round S7)' red, so the pin works today."
+   },
+   {
+    "row": "L9",
+    "part": "the refused-stage entry's class and key in the generation report (M0-x-02)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Read report.ts:107-113 (the comment names only class and stream key), stageRefused (key `<stage>@<town>`), and runner.ts:412, which passes a kernel code as cls. FailureClass is `string` (report.ts:32), so the compiler does not notice either. The form itself is ruled by C-0224 (5) and pinned: the mutant writing `${town}` alone turns 4 of 92 tests in test/pipeline/core red. No Q row or round carries the comment. As the seat admits, no pin is red without the change; it is one comment."
+   },
+   {
+    "row": "L9",
+    "part": "the fuzz runner's replay key (M0-k-04)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Read invariants/types.ts:24 ('stream key') and the end of bugs.ts (`bfuzz/bugAbort#n`). bugAbort's own comment already says `key` is the draw's replay key, so only the type's comment is wrong. No carrier; one comment line; no test can be red for it."
+   },
+   {
+    "row": "L10",
+    "part": "M0-a-06's own property (test/tx)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "The fix stands: chains.test.ts:213 passes seeded('tx/chains: pair subsets') (support.ts:251), and it is the folder's one fc.assert. BUT the seat's sentence must not say that chains.test.ts:226 pins it: that pin is dead today (see the next entry)."
+   },
+   {
+    "row": "L10",
+    "part": "FOUND BY THIS CHECK: the pin of the tx seed (chains.test.ts:226) is vacuous since Q96",
+    "upheld": false,
+    "right_state": "REAL_M0",
+    "reason": "The pin compares two runs inside one vitest run. Since M0-s-01 S6 (Q96, tools/vitest/fuzz-seed.mjs withRunSeed) every property without its own seed gets the run's one seed, so the two runs agree with or without `seeded`. I removed the property's own seed in my copy and ran the L10 test twice with different run seeds: green both times. So mutant L10m, recorded killed at S7, now survives. No Q row carries it, and wip/child-a02s4b (M0-a-06 S10) holds the same test text. Fix, tests only: assert that seeded(name) equals its fixed literal when PLAT_FUZZ_SEED is unset (and the set seed otherwise) and that the property's parameters carry it, in the form of arr-booleans-buffers/harness.test.ts:545 (which works: dropping the seed in runAgreement is red). Owner M0-a-06 (plat/packages/kernel/test/tx/), busy=true, size S; mutant: `seeded` returns no seed, or the property drops it. No output, export or tool verdict changes."
+   },
+   {
+    "row": "L10",
+    "part": "the agreement tests the note names (arr-booleans-buffers) and the oracles' own",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read agreementParams / runAgreement (support.ts:1308-1330) and oracles/agreement.test.ts. The mutant 'runAgreement hands no seed to fast-check' is red in harness.test.ts (1 of 35)."
+   },
+   {
+    "row": "L10",
+    "part": "every other unseeded property: the run seed is printed (Q96)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "My own runs print the seed line, and fuzz-seed.mjs hands that seed to every unseeded property."
+   },
+   {
+    "row": "L10",
+    "part": "M0-a-09's band agreements (arr-bands), still without a fixed seed",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Still unseeded: agreement-corridor.test.ts:23, :220 and :247 and agreement-tilerings.test.ts:21 pass only numRuns, also on wip/child-a09s22. S22's LINE 9 (Q206) only records that the tilerings property has no seed of its own; it does not give it one, so nothing carries this. THE PROPOSED PIN IS WRONG IN ITS FIRST HALF: 'two runs of 200 cases give the same tally' is GREEN on today's unseeded code (I ran it), because both runs take the run seed, and the named mutant would survive. Use instead: the property's parameters equal the fixed H32 literal when PLAT_FUZZ_SEED is unset and the set seed otherwise (arr-booleans-buffers/harness.test.ts:545), another seed draws other cases, and the seed is on the verdict line. Whoever does it should say in Q206's row that a fixed seed hides fresh-seed reds of this kind, so the seed sweeps must go on."
+   },
+   {
+    "row": "L11",
+    "part": "whole",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read restore.test.ts:508, :632 and :804: all toBe(0), and no max(2, …) bound is left on foldedBase."
+   },
+   {
+    "row": "L12",
+    "part": "N-24",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "landed.test.mjs is green on my copy (70 of 70). I read the N-24 handling in verify.mjs. The mutant result is the seat's; I did not repeat it."
+   },
+   {
+    "row": "L12",
+    "part": "N-25",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read verify.mjs folderOwner and its use for a removed index line (N-25, C-0064) and C-0389 (1). The mutant was not repeated by me."
+   },
+   {
+    "row": "L12",
+    "part": "N-26",
+    "upheld": true,
+    "right_state": "MOOT",
+    "reason": "Read M0-s-01-notes.md:66: both survivors are judged equivalent with reasons and 'no test needed'. The seat re-ran both on today's tree. Nothing on the tree speaks against it."
+   },
+   {
+    "row": "L13",
+    "part": "(a) matched.mfcgSize's unit 'none'",
+    "upheld": true,
+    "right_state": "CARRIED",
+    "reason": "The three cells still say 'none' (ladder.json:27, :61, :89), and J268 records the row for M1's schema. That is a recorded ruling, and nothing reads the unit wrongly today."
+   },
+   {
+    "row": "L13",
+    "part": "(b) pick notes name a lane",
+    "upheld": true,
+    "right_state": "CARRIED",
+    "reason": "I count 81 such notes today. J268 (Q8) is the recorded ruling."
+   },
+   {
+    "row": "L29",
+    "part": "whole",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "growth/index.ts holds `export *` only inside a comment (line 5); the names are listed."
+   },
+   {
+    "row": "L30",
+    "part": "the builder in @plat/model",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read lifecycle.ts:11-14. A mutant of the stamp (locked true) turns 3 of 16 tests in stage.test.ts red."
+   },
+   {
+    "row": "L30",
+    "part": "the copies the row names (enceinte, infill, site terrain / hydro / water) and testkit's",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "A grep of packages/*/src finds the literal only in the builder and in model/src/digest/workload.ts:58, the frozen constant that Q87 allows to stay. The seat's state sentence 'only in lifecycle.ts' should name that one exception."
+   },
+   {
+    "row": "L30",
+    "part": "three bench copies no row names",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Confirmed by grep: bentcut/district.ts:52, fusion/runs.ts:270 and fusion-ng/hoods.ts:106. Q87 is closed and does not list them, and no running round holds these items. All three folders are TOWN in bench/manifest.json and already import @plat/model, so the change breaks no boundary. The scan pin would be red today (three hits). The scan test's own file needs a named owner; no item was given for it. The value is identical, so this is duplication, not a wrong result."
+   },
+   {
+    "row": "L14",
+    "part": "N-2 (MD1, kernel-boundary slack in the verdict)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Repeated by me: MD1 leaves the four lint test files green (54 of 54). With the seat's one line added, the test is green on the code (8 of 8) and red on MD1 (1 of 8). No Q row; M0-d-07 is in no running round. J423's deferral does not name it."
+   },
+   {
+    "row": "L14",
+    "part": "N-3 (MD14, dynamic import() in a kernel bench)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Repeated: MD14 leaves 54 of 54 green. A planted `import('@plat/layout')` in bench/src/skeleton is refused today, so only the pin is missing. No carrier."
+   },
+   {
+    "row": "L14",
+    "part": "N-11 (A6)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "The test file is green on my copy, and M0-s-01 S4's verdict covers N-11 to N-14. The mutant is the seat's run; I did not repeat it."
+   },
+   {
+    "row": "L14",
+    "part": "N-12 (A4)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "As N-11: landed.test.mjs green here, the mutant run by the seat, and nothing found standing."
+   },
+   {
+    "row": "L14",
+    "part": "N-13 (B6)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "As N-11: landed.test.mjs green here, the mutant run by the seat, and nothing found standing."
+   },
+   {
+    "row": "L14",
+    "part": "N-14 (V3)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "As N-11: landed.test.mjs green here, the mutant run by the seat, and nothing found standing."
+   },
+   {
+    "row": "L14",
+    "part": "MT (vendor-scan's runsFrom report)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "C-0393 (3) names the test and its one-library fixture; the seat's mutant run is specific (1 of 16 red). Not repeated by me; nothing found against it."
+   },
+   {
+    "row": "L14",
+    "part": "MQ (probe-red's missing-construct guard)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "C-0393 (3) names the test; the seat's mutant run is 1 of 12 red. Not repeated by me; nothing found against it."
+   },
+   {
+    "row": "L14",
+    "part": "S-3 (the 'is main' test, tool families)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "A grep of plat, tools and workflows shows the realpath form in snapshot.mjs:250, vendor/common.mjs:16, scripts/bench.mjs:126, lint/rules/shared.mjs:260 and tier-jobs/cli.ts:817, with the census test at workspace.test.mjs:397. The only bare comparison left is gen-registry.ts (next entry)."
+   },
+   {
+    "row": "L14",
+    "part": "S-3 residue found by this triage (kernel/test/rng/gen-registry.ts)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Repeated by me: called directly, --check prints 'is up to date', rc 0; through a symbolic link it prints nothing, rc 0. So the proposed spawn test is red without the change. No Q row. Low weight: registry.test.ts compares ids.ts with the registries on its own, so a silent run cannot hide a stale file."
+   },
+   {
+    "row": "L15",
+    "part": "d-07 N2 (a second ESLint configuration in a skipped folder)",
+    "upheld": true,
+    "right_state": "CARRIED",
+    "reason": "J423 records the ruling ('31 rows deferred to M4'), its plan.md:173 names this part, and C-0393 repeats it. The ruling came after the owner's 'default to fix' (J238), and no later word lifts it. Note for the seat that owns the queue: the ground is 'a deliberate writer's escape', not J238 (1)'s 'needs later material', and J423 calls the ruling vetoable."
+   },
+   {
+    "row": "L15",
+    "part": "d-07 N5 (constructor.keys, eval, sort(void 0), WeakRef, shell -c)",
+    "upheld": true,
+    "right_state": "CARRIED",
+    "reason": "The same recorded ruling (J423; plan.md:174; C-0393), with the same note on its ground."
+   },
+   {
+    "row": "L15",
+    "part": "d-07 N6 (.jsx / .tsx in a vendored folder)",
+    "upheld": true,
+    "right_state": "CARRIED",
+    "reason": "The same recorded ruling (J423; plan.md:175; C-0393). vendor:verify still catches the file unless the lock is rewritten too."
+   },
+   {
+    "row": "L15",
+    "part": "s-01 N-4 (kernel-boundary: regular expressions unscanned)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Repeated: `/street/` in a kernel file gives ok today. With RegularExpression counted as a string it is refused at its line, and the whole tree stays green. The nearest thing to a carry is J273 Q9 ('left for hardening … under M4's tags'), but J423's re-triage later put this part in the M0 round (plan.md:64, STILL-OPEN), and C-0389 (6) only reports it to M0-d-07. So it is not carried. No Q row."
+   },
+   {
+    "row": "L15",
+    "part": "s-01 N-5 (a) (bench-boundary: require, createRequire, repeated lines)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Repeated: planted in bench/src/skeleton, a createRequire load and a require of @plat/layout both give ok; the import() form is refused. So the pin is red without the change. Same standing as N-4: J423 kept it in M0, and no Q row carries it."
+   },
+   {
+    "row": "L15",
+    "part": "s-01 N-5 (b) (relative path into the test kit; the kernel-only subpath)",
+    "upheld": true,
+    "right_state": "REAL_LATER",
+    "reason": "Repeated: the relative import of testkit/src/metrics gives ok. The clean fix is a new export of @plat/testkit, which bench-boundary.mjs's header and M0-s-01-notes N-5 mark owner-gated. Correct the citation: J263 names the kernel's Appendix B list, so quote the header and note N-5 beside it. @plat/testkit is `private` and 'never shipped', so the session could lift this gate in M0 if it wished; no recorded ruling does."
+   },
+   {
+    "row": "L15",
+    "part": "W-2 (d) (the bench walk's .jsx)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read bench-boundary.mjs: BENCH_CODE = CODE_FILE."
+   },
+   {
+    "row": "L15",
+    "part": "N-3 (c) (the fdlibm placeholder branch)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read notices/generate.mjs:127: it throws when the notice is missing or empty."
+   },
+   {
+    "row": "L24",
+    "part": "whole",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read landed.mjs:512-530: a file created after the snapshot and deleted since is listed as `deleted` with its last hash. landed.test.mjs is green (70 of 70)."
+   },
+   {
+    "row": "L27",
+    "part": "(a) terrain's 'rung' refusal",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "The seat's evidence is a source line, a test line and a red mutant. Nothing on the tree speaks against it. The mutant was not repeated."
+   },
+   {
+    "row": "L27",
+    "part": "(b) the two cell-index arithmetics",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Accepted on the seat's test line and red mutant; not repeated, nothing found against it."
+   },
+   {
+    "row": "L27",
+    "part": "(c) the exit bar's own distance",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Accepted on the seat's source reading (the test's own segGap in support.ts:208); not repeated, nothing found against it."
+   },
+   {
+    "row": "L27",
+    "part": "(d) M0-e-01 N-6 (the low band's inclusive edge, E11)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "Repeated: E11 (`<` for `<=`) leaves resources.test.ts green (17 of 17). No Q row names it, and M0-e-01 is in no running round. The pin (green on the code, red on E11) is the seat's run; I did not repeat it."
+   },
+   {
+    "row": "L27",
+    "part": "(d) M0-e-02 N-1 (a line-fault's cells closed, L3e)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Repeated: `closed[c] = 0` turns exactly one of 45 tests red (relief-bar.test.ts, the Q123 re-trace case). A side effect of that case's pinned values, as the seat says, but the mutant dies."
+   },
+   {
+    "row": "L27",
+    "part": "(d) M0-e-03 note 12 (the 2 cm band, K04)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Accepted on the seat's test line and red mutant; not repeated."
+   },
+   {
+    "row": "L27",
+    "part": "(d) M0-e-03 note 13 (the fast ring's cause, K13)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read water/stage.ts: the fast ring's own cause is still quoted. The mutant is the seat's run; not repeated."
+   },
+   {
+    "row": "L27",
+    "part": "(d) M0-e-03 note 14 (the fast flag's count, K18)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Accepted on the seat's test line and red mutant; not repeated."
+   },
+   {
+    "row": "L27",
+    "part": "(d) M0-e-03 note 16 (margin, land and river references, K09 – K11)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Accepted on the seat's three red mutants; not repeated."
+   },
+   {
+    "row": "L16",
+    "part": "compactSlots: an old stamp reads current on the compacted copy",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "compact.ts:92 and :176 are unchanged on this tree, so it stands. Q76 carries it, and the fix is already WRITTEN on wip/child-a02s4b: compact.ts:104 calls startCopyGeneration(q). Nothing new to launch; the row should say 'built on the M0-a-02 S4 / M0-a-06 S10 branch, waits for its check and landing'."
+   },
+   {
+    "row": "L16",
+    "part": "load (decodeArena): the same class at version 0, added by M0-a-15 S1 probe P16",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "The same: decode.ts has no such call on this tree, and wip/child-a02s4b has it at decode.ts:315. Carried by Q76 and the running round; nothing new to launch."
+   },
+   {
+    "row": "L17",
+    "part": "whole",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Mutant 'a restore does not raise the generation' in savepoint.ts: 18 of 84 red in savepoint.test.ts."
+   },
+   {
+    "row": "L18",
+    "part": "oracle half (M0-k-03: the refusal carries the seed)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read oracles/agreement.test.ts and budget.test.ts:180: the fixed seed is pinned as a literal and is in every message."
+   },
+   {
+    "row": "L18",
+    "part": "test half (M0-a-08's agreement-buffer test: seed replay, cap per size)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read support.ts:1308-1350 and harness.test.ts:545-596; the no-seed mutant is red. The insertChain cap that can still go red at a set seed is a different cap and is Q212's (M0-a-08 S6)."
+   },
+   {
+    "row": "L19",
+    "part": "segmentCloserThan in num/exact.ts",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Mutant 'the BigInt tie replaced by doubles': red in exact.test.ts (the 40 km case). The fixtures check that they are exact ties."
+   },
+   {
+    "row": "L19",
+    "part": "the same class in insert/stretch.ts (passesWithin, withinSegment), tracked as Q77",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "stretch.ts:397-420 still compares doubles on this tree. Q77 carries it, and the fix is already WRITTEN and checked for S14 and S15 on wip/child-a05s16b (stretch.ts:398-407 decides the tie in BigInt; the S16 closing check's verdict is still a draft). Nothing new to launch; it closes when that branch lands."
+   },
+   {
+    "row": "L21",
+    "part": "the read and the commit see different attractors (long kerb edge offset, two-face case)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "The test stands at hardening.test.ts:482. Accepted on the seat's green run."
+   },
+   {
+    "row": "L21",
+    "part": "the owed measurement on fusion seed 30",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "I read the seat's raw output: 1 216 compared, 1 200 exact, 1 211 within 1 cm, 0 beyond, max 17.2 cm; sliver max 37.1 cm, driftBeyond 0. The sentence should add that the raw drift maximum is 81.9 cm, a needle that the bound sets aside, so 'none beyond the bound' is not read as a plain maximum."
+   },
+   {
+    "row": "L21",
+    "part": "'exact 0' for every block (KI-13's remainder)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "KI-13 in KNOWN-ISSUES.md is open and carries it with the kernel amendment's round 2B (M0-a-09, running). It is wholly carried there, so no L21 work is left; the L21 row should close with a pointer to KI-13."
+   },
+   {
+    "row": "L22",
+    "part": "N6: the key grammar and '/'",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Mutant 'ROW_KEY admits /' turns loader.test.ts red (1 of 43), by the L22 N6 test."
+   },
+   {
+    "row": "L22",
+    "part": "N7: the leftover narration in tables.test.ts",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "A grep for 'F-1' in packages/tables/test finds nothing."
+   },
+   {
+    "row": "L22",
+    "part": "N4: TableError's undefined-valued class fields",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read table.ts:22-23: `declare readonly row?` and `declare readonly cell?`."
+   },
+   {
+    "row": "L23",
+    "part": "the opening census file with its verdicts",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read refusal-census.md: the opening section of 2026-10-14 with its class table, reasons and re-run steps."
+   },
+   {
+    "row": "L23",
+    "part": "the phase-end re-run with the counts before and after",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "The file has only the opening section, and no M0-record file exists. No Q row carries the re-run, only this row and J290. It can only be done after the last fix round, so it is not launchable now. It should also state R-29's U-shaped case (see L31)."
+   },
+   {
+    "row": "L25",
+    "part": "the S4 pins and KIs (K13, K16, K19-K23, K12, the collinear antenna cut, fewer seeds)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "The test files exist and the seat's lines are specific. Nothing found standing except Q108's part. Mutants not repeated."
+   },
+   {
+    "row": "L25",
+    "part": "the clipped cross-chain portal reserves the full gap (Q108)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "portals.ts:161-162 and KerbPortal are unchanged on this tree. Correct the sentence: the two rounds are no longer drafts. J832 BOUND them: M0-b-02 S3 is running in child ES, and M0-b-03 S9 waits for the session's word. Q108 carries it; nothing new to launch."
+   },
+   {
+    "row": "L26",
+    "part": "the kernel's structured refusal field",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "result.ts and tx.ts:459 are unchanged. Q205 and J803 carry it as M0-a-06 S11, bound once S10 has landed. Nothing new to launch. The owner is M0-a-06, as the seat says, not M0-a-05 as the row says."
+   },
+   {
+    "row": "L26",
+    "part": "the water stage's reader (regular expression over the message)",
+    "upheld": true,
+    "right_state": "REAL_M0",
+    "reason": "stage.ts still parses `(shore, <id>)`. Carried by Q205 / J803 as M0-e-03 S6 after M0-a-06 S11; nothing new to launch."
+   },
+   {
+    "row": "L28",
+    "part": "the planner half (floor cited, commented, pinned)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Mutant 'both quotients scaled by 2^20, so the floor falls to 2^-20': ends.test.ts red (1 of 16), by the floor's own test."
+   },
+   {
+    "row": "L28",
+    "part": "the ruling's sweep on fusion seeds 1, 2, 11 and 30 (left open as Q92 (b))",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "I read the four raw result lines of the seat's instrumented runs: the counts match the sentence and the 'would have hit' lists are empty in both functions on all four seeds. Q92 (b) can close on this; Q92 (a) is bound in M0-b-03 S9. The raw output lies only in the scratch folder, so it should be copied into an evidence folder before the row cites it."
+   },
+   {
+    "row": "L31",
+    "part": "N-30, N-31, N-32: the c-02 pins (Y07, Y12, Y15, Y17; Y13 / Z11 equivalent)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read bend.test.ts:255-280 and M0-c-02-s5.md:72 (each mutant killed by its own fixture, Y13 judged equivalent)."
+   },
+   {
+    "row": "L31",
+    "part": "N-32's own question: the verdict on the U-shaped water refusal",
+    "upheld": false,
+    "right_state": "REAL_M0",
+    "reason": "The evidence is wrong: the class HAS a census row and a verdict. The pinned refusal's text ('the crossing … has no clear chord between its two bank pins', E_INVARIANT water) is exactly row R-29 of refusal-census.md:110, input kind LAWFUL, verdict (a) MAKE-IT-SUCCEED, owner M0-c-02. The seat searched for 'N-32' and 'U-shaped' only. What really stands is smaller and different: R-29 does not name the U-shaped case, and that case is still refused, so (a) is not met for it. The change is therefore not 'add one row': at L23's re-run, R-29's 'after' entry must name the case (0 on every registered family, pinned at bend.test.ts:260) and the session must either rule it apart from (a) with its reason (our own boundary, no family reaches it) or give it a make-it-succeed round. Following the inner shore or making two gates is new design, as note N-32 says. It rides L23; no separate round; no output or export changes."
+   },
+   {
+    "row": "L31",
+    "part": "N-34: M0-c-04's earlierWaterGates guard",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "growth/boundary.ts:470 keeps the option with a comment that nothing reads it and that it stays for the exported shape (J263 Q1); grep finds no reader. span.test.ts:458-476 plants the option and expects gate:w2 and gate:w3. Removing the unread option itself belongs to the API pass."
+   },
+   {
+    "row": "L31",
+    "part": "N-35: disclosures",
+    "upheld": true,
+    "right_state": "MOOT",
+    "reason": "A list of disclosures without a defect; I found nothing on the tree it asks for."
+   },
+   {
+    "row": "L32",
+    "part": "(a) the kernel barrel's runtime exports pinned to API.md Appendix B",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Accepted on the seat's green run of api-surface.test.ts and its named lines; not repeated."
+   },
+   {
+    "row": "L32",
+    "part": "(b) the import ratchet on num/exact.ts",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "Read exact.ts:21-24: exactly the four allowed imports. exact.test.ts is green unmutated apart from my planted mutant."
+   },
+   {
+    "row": "L7",
+    "part": "whole (judged by nobody; checked here)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "No seat's verdict was given. plat/undefined.cur does not exist on the tree, and the row itself records J247's search for a writer and the removal. State sentence: 'DONE (J247): plat/undefined.cur is absent on 2026-12-22 and no writer exists.'"
+   },
+   {
+    "row": "L20",
+    "part": "whole (judged by nobody; checked here)",
+    "upheld": true,
+    "right_state": "DONE",
+    "reason": "No seat's verdict was given. test/infill/fabric/needle.test.ts:73-83 holds the blunt-tip case of M0-b-03 S7 (0b734e7c, J519); I read it, I did not run it. The rest, needle-like kerb tips at T-junction wedges, is the kernel's and carried by Q107 (M0-a-09). State sentence: 'DONE by M0-b-03 S7 / S8 (0b734e7c), pinned in needle.test.ts:73; the kernel's own wedge tips are Q107's.'"
+   }
+  ],
+  "missed": "No seat judged two rows: L7 and L20. I checked both and added a verdict for each (both DONE; L20's rest is carried by Q107).\n\nOne defect was found by nobody and I added it as its own entry under L10. The pin packages/kernel/test/tx/chains.test.ts:226 ('two runs draw the same cases') has been vacuous since Q96: with the property's own seed removed it stays green (run twice). The pin proposed for arr-bands has the same fault: its 'same tally twice' half is green on today's unseeded code.\n\nFour verdicts were not upheld, counting that new entry. L6 (both halves) is MOOT, not REAL_M0. L31's N-32 question already has a census row, R-29, verdict (a), so the work is a line in that row's 'after' entry and a ruling, not a new row.\n\nAlready carried, so no new round is needed: L16 (Q76, written on wip/child-a02s4b), L19's stretch.ts half (Q77, written on wip/child-a05s16b), L21's 'exact 0' (KI-13, round 2B), L25's portal gap (Q108, bound at J832) and L26 both parts (Q205, J803).\n\nREAL_M0 with no Q row and no running round: L5 N-1 and N-2; L9 both comments; L10's arr-bands seeds and the dead tx pin; L14 N-2, N-3 and the gen-registry.ts residue; L15 N-4 and N-5 (a); L23's phase-end re-run with L31's N-32 case; L27 (d) E11; L30's three bench copies.\n\nParts I accepted on the seat's own run without repeating the mutant: L12 N-24 and N-25; L14 N-11 to N-14, MT and MQ; L27 (a), (b), (c) and (d) notes 12, 13, 14 and 16; L25's S4 pins; L32 (a)."
+ },
+ "notes": [
+  {
+   "batch": "records-model",
+   "notes": "I changed nothing in the repository, and my scratch folder is removed. No mutant was run by me; every 'killed' or 'red' I cite comes from the rounds' own records.\n\nWhat still stands in M0 is small and moves no product output or export:\n- Text or ledger edits: both parts of L5, both of L6 and both of L9. One spec-lane documentation pass can take L5 and L6. L9 needs one comment line each in M0-x-02 and M0-k-04.\n- L5 N-1 is not a one-file edit. bench/test/timing-phase/rules.test.ts:174 (M0-t-00) pins the stale text, so changing M0-work.json alone turns that test red. C-0440 (7) also needs a refining row.\n- L10: M0-a-09's band agreements still draw a fresh seed each run. M0-a-09 is busy, so this fits its running or next round.\n- L30: three bench copies of the lifecycle stamp that neither L30 nor Q87 lists.\n\nJudgement calls you may want to overrule:\n- L6 is a real gap in the file, but every `choices` list in M0-work.json stops at C-0124. One ruling that the lists are a plan-time snapshot would close it without an edit.\n- L9's differing key forms are partly ruled (C-0224 (5)) and pinned. I read the open part as documentation only.\n\nCarried rows: I found no mention of L1 or L13 in docs/build-prep/M1 by grep (placeAcross, exempt parameter, mfcgSize, lane name). The carry is recorded only in the queue and PROGRESS (J372, J268), so M1's scope files should list both.\n\nL2: I read the pin at savepoint.test.ts:1040 but did not run that file."
+  },
+  {
+   "batch": "tools-site",
+   "notes": "WHAT IS LEFT FOR M0. Six small parts, no busy item among them, no engine output moved:\n- M0-d-07: four parts in tools/lint (L14 N-2, L14 N-3, L15 N-4, L15 N-5 (a)). One round can take all four. N-4 and N-5 (a) widen a lint verdict and need declaring.\n- M0-e-01: one test-only pin (L27 (d) N-6).\n- M0-d-01: gen-registry.ts's 'is main' test, a new finding outside L14's own list.\n\nWHY THEY WERE MISSED. M0-s-01 S4 reported N-2 to N-5 as M0-d-07's (C-0389 (6)). M0-d-07 S1 then marked them 'not this round's' (C-0393). M0-e-01's N-6 was filed only as a duplicate of L27, and the re-triage handed that item only L27 (a).\n\nA CHOICE FOR YOU: L15's N2, N5 and N6. I marked them CARRIED because J423 defers them to M4 and C-0393 repeats it. J423 calls itself provisional and vetoable. J754 (the owner, 10 November, later) keeps J238 unchanged: an M0 row is fixed in M0 unless it needs a later milestone's material. None of the three needs any. If you read J754 as overriding J423, they become REAL_M0 for M0-d-07 (M, M, S) and fit the same round. All three gaps still pass the lint today; I planted each in scratch.\n\nNOT PROVED TO THE SAME DEPTH:\n- N-26's V4 equivalence rests partly on the checker's note.\n- For N-5 (a) I tried only the `require(` alternative on the tree. The createRequire refusal and the printing of each line once are proposals I did not build.\n- For the gen-registry fix I ran the defect, not the fix.\n- M0-e-02 N-1 is held by a test written for another purpose. A later re-pin of those retrace values could lose it.\n\nALSO SEEN:\n- packages/site/test/terrain/range.test.ts (the one-door scan) is red on the unmodified tree; that is queue row Q210.\n- crossings.test.ts:61 still measures spacing with the source's segSeg2. L27 (c) names only exit-bar.test.ts, so I did not count it.\n\nThe repository was not changed. The scratch copy is /home/user/maps-scratch/l-rows/seat-L12-27/; its plat/ holds the three tried pins (kernel-boundary.test.mjs, bench-boundary.test.mjs, terrain/resources.test.ts), ready to copy."
+  },
+  {
+   "batch": "kernel-tables",
+   "notes": "**What still stands for M0**\n- L16 (both halves): Q76, in M0-a-06 S10, which is running.\n- L19's class in stretch.ts: Q77, M0-a-05.\n- L21's 'exact 0': KI-13, round 2B, M0-a-09.\n- L23: the phase-end census re-run.\n- L25's sub-item: Q108, drafted as M0-b-02 S3 with M0-b-03 S9.\n- L26 (both halves): Q205, M0-a-06 S11 then M0-e-03 S6.\n- L31: a missing census row for N-32.\n\nEach except L23 and N-32 already has a queue row or a round. L23's re-run has no round. N-32's verdict was routed to the census and dropped, so add it with L23.\n\n**Two owed measurements taken today (scratch copy, today's sources, counters added only)**\n- **L28 / Q92 (b):** the floor sweep on fusion CITY seeds 1, 2, 11 and 30. In every seed, 0 of the tests turned away would have been a hit. Q92 (b) can close. The spec draft docs/validation/spec-b03-s9-2026-12-22/README.md still says this count was not run.\n- **L21:** fusion seed 30. No block is beyond the 73.5 cm bound: the largest sliver at the cut is 37.1 cm and the largest working-to-S9 distance is 17.2 cm. The way 'd2rb' could not be found by id, so the figures cover the whole seed.\n\n**Row texts that need correcting**\n- L26 names M0-a-05 as owner. The refusal text is made in tx/tx.ts, so the owner is M0-a-06.\n- L28's row still says the planner half 'rides b-02's round'; it landed in 93ccbee6.\n\n**Disclosure**\nMy run of the agreement-buffer test with PLAT_FUZZ_COUNTS=1 wrote a 146-byte file named plat/1 inside the repository, because that variable is a file path. I confirmed it was mine by its seed and deleted it. It was untracked and git status shows no trace of it. Another seat setting that variable should give it a scratch path.\n\n**Not run by me**\n- The load half of L16's probe.\n- The holes, continuation, splitSeeds and sharedVertex fabric tests.\n- span.test.ts.\n\nFor these I read the source or the test, or relied on the closing check's record, as each part's evidence says. The mutant kills I cite come from the closing checks; I re-ran none.\n\nM0-b-02 and M0-a-06 count as busy per your list."
+  }
+ ],
+ "missing": []
+}

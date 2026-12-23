@@ -58,6 +58,7 @@ const OTHER_ROWS: readonly string[] = [
   'S7\'s wall strips, band, towers, gatehouses, gate plazas (§4.8)',
   'S2 roster and need propagation (§4.2 S2)',
   'S3 (1), (2), (8), (10), (11), (12)\'s market score, (13)\'s typed destinations beyond plaza and gates; polycentric forms; F-SITE\'s nuclei rungs',
+  'the skeleton\'s downgrades as the default paths (§3.8)',
   'S1 (2) coast, (4) islands, (6) harbour, (7) bank classes, the oasis, the geology flag, `Terrain.mining`',
   'the deck strip\'s geometry (S9\'s band on a span), the extra-bridge rung and the rest of F-ROUTE',
   '`plat calibrate register --check` over M0\'s calibratable cells (§16\'s preamble; V12 §3.11)',
@@ -148,13 +149,18 @@ function refusalHelpers(file: string, text: string): string[] {
 function refusalSites(file: string, text: string, helpers: ReadonlySet<string>): string[] {
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
   const out: string[] = [];
+  // the import aliases first, then the calls: an import (a top-level statement) may stand below the call that uses it
   const local = new Set(helpers);
+  for (const s of sf.statements) {
+    const named = ts.isImportDeclaration(s) ? s.importClause?.namedBindings : undefined;
+    if (named === undefined || !ts.isNamedImports(named)) continue;
+    for (const e of named.elements) if (helpers.has((e.propertyName ?? e.name).text)) local.add(e.name.text);
+  }
   const line = (n: ts.Node): number => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
   const literal = (t: string): void => {
     for (const m of t.matchAll(REFUSAL_TEXT)) out.push(m[2]);
   };
   const visit = (n: ts.Node): void => {
-    if (ts.isImportSpecifier(n) && helpers.has((n.propertyName ?? n.name).text)) local.add(n.name.text);
     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) literal(n.text);
     if (ts.isTemplateExpression(n)) for (const t of [n.head.text, ...n.templateSpans.map((s) => s.literal.text)]) literal(t);
     if (ts.isCallExpression(n) && local.has(calleeName(n.expression))) {
@@ -287,6 +293,24 @@ describe('the stub table equals M0.md §4b\'s kernel entries (the exit bar)', ()
     ]);
   });
 
+  it('each row cites exactly the choices rows that decided it (the whole table, member to ids)', () => {
+    expect(STUB_TABLE.map((s) => [s.member, s.choices])).toEqual([
+      ['geom.transientArena', ['C-0041']],
+      ['geom.readBack', ['C-0041']],
+      ['geom.release', ['C-0041']],
+      ['KernelTx.key (a TransientKey)', ['C-0041', 'C-0185']],
+      ['geom.resolveVertexAt', ['C-0089']],
+      ['pool', ['C-0220']],
+      ['geom.claimSubFace (the score form)', ['C-0192']],
+      ['KernelTx.clearRegion', ['C-0185']],
+      ['KernelTx.prepared', ['C-0169', 'C-0185']],
+      ['geom.sampleProfile (an Order-valued stretch-state profile)', ['C-0045', 'C-0185']],
+      ['encodeArena (a route that is a loop off one vertex)', ['C-0207']],
+      ['Plat.frame (replaceable)', []],
+      ['PlatKey.part (multi-part arenas)', []],
+    ]);
+  });
+
   it('every notBuilt(\'…\') the kernel\'s sources throw is a refused row\'s site with its milestone, and every site throws it', () => {
     const thrown = new Set<string>();
     const files = sources(SRC)
@@ -325,6 +349,9 @@ describe('the notBuilt site census reads every form (checks/M0-a-16-notes.md not
     const helpers = new Set(['notBuilt', ...refusalHelpers('planted.ts', planted)]);
     expect([...helpers].sort()).toEqual(['notBuilt', 'refuse']);
     expect(refusalSites('planted.ts', planted, helpers)).toEqual(['M1', 'M2a', 'M2b', 'M3a', 'M4', 'M6-P', 'M6-U', 'M1', '?12', '?13']);
+    // an aliased import that stands below its call
+    const below = "export function a(): never { return nb('M1', 'above its import'); }\nimport { notBuilt as nb } from './state.js';";
+    expect(refusalSites('below.ts', below, new Set(['notBuilt']))).toEqual(['M1']);
     // the helper's own parametrised text is no site; a comment that names a refusal is none either
     expect(refusalSites('helper.ts', "// notBuilt('M1'): a comment\nexport function notBuilt(m: string): never { throw new Error(`notBuilt('${m}')`); }", new Set(['notBuilt']))).toEqual([]);
   });

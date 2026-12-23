@@ -1,0 +1,40 @@
+diff --git a/plat/packages/layout/src/districts/stage.ts b/plat/packages/layout/src/districts/stage.ts
+index b0fa99bc..29417cc2 100644
+--- a/plat/packages/layout/src/districts/stage.ts
++++ b/plat/packages/layout/src/districts/stage.ts
+@@ -23,6 +23,9 @@ import {
+   entityKey,
+   err,
+   handleOf,
++  idOf,
++  roleInfo,
++  rowsOn,
+   insertChain,
+   isFaceLive,
+   isVertexLive,
+@@ -289,6 +292,25 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+       return err('E_INVARIANT', (e as Error).message);
+     }
+     const claimable = g.faces.map((f) => s6Takes(f, 'inside'));
++    // EX PROBE (scratch worktree only)
++    {
++      const O_ = o.plat.halfEdges.origin;
++      const V_ = o.plat.vertices;
++      const used = new Map<number, [number, number, number]>();
++      for (const rs of g.rings) for (const r of rs) for (const h of r) used.set(h, [O_[h], V_.x[O_[h]], V_.y[O_[h]]]);
++      const roles_: [number, string[]][] = [];
++      for (const h of used.keys()) if ((h & 1) === 0 || !used.has(h ^ 1)) {
++        const rs = [...new Set(rowsOn(o.plat, 'edge', h).map((r) => { const n = roleInfo(o.plat.roles.kind[r]).name; const e = idOf(o.plat, o.plat.roles.entity[r]); return n === 'way' ? `way:${ways.get(e)?.class ?? '?'}:${e}` : `${n}:${e}`; }))];
++        roles_.push([h, rs]);
++      }
++      (globalThis as unknown as { __ex: unknown }).__ex = {
++        half: [...used.entries()].map(([h, v]) => [h, ...v]), roles: roles_, rings: g.rings, claimable,
++        faces: g.faces.map((f) => ({ key: f.key, a: f.areaCm2, per: f.perimeterCm, owner: f.owner, water: f.water, side: f.side, c: f.centroid })),
++        links: g.links.map((m) => [...m.values()].map((l) => [l.other, l.lengthCm, l.barriers])), ringBarriers: g.ringBarriers, shores: g.shores.map((m) => [...m.entries()]),
++        features: input.features, walls: input.walls ?? null, wall: input.wall ?? null, boundaries: input.stageBoundaries ?? null, seedKey: [...input.seedKey], key, epoch, reroll, turnLimit, water: (input.water?.bodies ?? []).map((b) => [b.id, b.kind]),
++        reservations: (input.reservations ?? []).map((r) => [r.id, r.kind]), rung: input.rung,
++      };
++    }
+     let landCm2 = 0;
+     g.faces.forEach((f, i) => {
+       if (claimable[i]) landCm2 += f.areaCm2;

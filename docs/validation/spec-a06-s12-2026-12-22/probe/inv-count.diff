@@ -1,0 +1,71 @@
+diff -ru spec-wt/plat/packages/kernel/src/tx/tx.ts inv/plat/packages/kernel/src/tx/tx.ts
+--- spec-wt/plat/packages/kernel/src/tx/tx.ts	2026-12-22 19:19:52.342190073 +0000
++++ inv/plat/packages/kernel/src/tx/tx.ts	2026-12-22 20:28:37.888459075 +0000
+@@ -26,31 +26,7 @@
+ //   level ≥ the batch's, the four counts, the work, the promoted, demoted and unflagged vertices, the owners and the
+ //   role keys — every list in a canonical order (lattice positions, canonical face keys, address ids, rule 7's order),
+ //   never a slot order. The digest hook gets its dirty set (`env.onCommit`, M0-d-04).
+-import {
+-  commitVersion,
+-  compareKeys,
+-  compareVertices,
+-  dest,
+-  faceKey,
+-  FREE_KIND,
+-  handleOf,
+-  idOf,
+-  isFaceLive,
+-  isHalfEdgeLive,
+-  isPlatKey,
+-  isVertexLive,
+-  outgoing,
+-  roleIdOf,
+-  roleInfo,
+-  rowElement,
+-  rowKey,
+-  rowsOn,
+-  sameKey,
+-  type FaceId,
+-  type HalfEdgeId,
+-  type Plat,
+-  type VertexId,
+-} from '../arena/index.js';
++import { commitVersion, compareKeys, compareVertices, dest, faceKey, FREE_KIND, handleOf, idOf, isFaceLive, isHalfEdgeLive, isPlatKey, isVertexLive, outgoing, roleIdOf, roleInfo, rowElement, rowKey, rowsOn, sameKey, type FaceId, type HalfEdgeId, type Plat, type VertexId, faceWalk } from '../arena/index.js';
+ import { dmath } from '../dmath/index.js';
+ import { obb } from '../geom/index.js';
+ import { beginIndexBatch, checkIndexBatch, endIndexBatch, faceRouteRings, indexOf, isItemLive, ITEM_FACE, query } from '../index/index.js';
+@@ -649,6 +625,34 @@
+   const version = commitVersion(p);
+   endBatch(t.batch);
+   const record: CommitRecord = { ...provisional, version };
++  {
++    const G: any = ((globalThis as any).__inv ??= { commits: 0, removing: 0, demoting: 0, removingUnderFiner: 0, byStage: {}, coarserThanStanding: 0, badCommits: 0, badFirst: null, claims: 0 });
++    G.commits++;
++    const lv = t.level;
++    let finer = false;
++    for (let e = 0; e < p.slots.pair.top && !finer; e++) if (isHalfEdgeLive(p, 2 * e) && p.halfEdges.level[e] > lv) finer = true;
++    for (let v = 0; v < p.slots.vertex.top && !finer; v++) if (isVertexLive(p, v) && p.vertices.level[v] > lv) finer = true;
++    const rem = t.log.edgesRemoved > 0, dem = record.demoted.edges.length + record.demoted.vertices.length > 0;
++    if (rem) G.removing++;
++    if (dem) G.demoting++;
++    if (finer) G.coarserThanStanding++;
++    const k = `stage ${String(spec.stage)} L${lv}`;
++    const S = (G.byStage[k] ??= { commits: 0, removing: 0, demoting: 0, underFiner: 0, removeOrDemoteUnderFiner: 0 });
++    S.commits++; if (rem) S.removing++; if (dem) S.demoting++; if (finer) S.underFiner++;
++    if (finer && (rem || dem)) { S.removeOrDemoteUnderFiner++; G.removingUnderFiner++; }
++    // one record per view face: every half-edge of a level's view lies on the rings of at most one record of that level
++    let bad = '';
++    for (let l = 0; l <= 4 && bad === ''; l++) {
++      const by = new Map<number, number>();
++      const F = p.faces[l as Level];
++      for (let f = 0; f < p.slots.face[l as Level].top && bad === ''; f++) {
++        if (!isFaceLive(p, l as Level, f)) continue;
++        for (const ring of faceWalk(p, l as Level, f)) for (const h of ring) { G.claims++; const q = by.get(h); if (q !== undefined && q !== f) { bad = `two L${l} records claim one ring`; break; } by.set(h, f); }
++        if (l > 0 && !isFaceLive(p, (l - 1) as Level, F.parent[f])) bad = `an L${l} record has no live parent`;
++      }
++    }
++    if (bad !== '') { G.badCommits++; G.badFirst ??= `${k} v${version}: ${bad}`; }
++  }
+   t.closed = true;
+   if (env.onCommit !== undefined) {
+     const dirty: DirtySet = { key: record.key, version, faces: record.faces, owners: record.owners, roles: record.roles };

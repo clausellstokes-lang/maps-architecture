@@ -135,7 +135,7 @@ describe('the entry resolves plat/ from its own place (N-23: a scratch copy scan
     const r = run([], { out });
     if (existsSync(join(PLAT_ROOT, DENYLIST))) expect([0, 1]).toContain(r);
     else expect(r).toBe(2);
-  });
+  }, 60_000); // with the list present this scans the whole tree, as the next case does (Q147, J723)
 
   // the session's seam (Q147, J723): this case scans the whole tree, so its wall time is the tree's size and the box's
   // load, not the item's — alone it took 5.8–7.2 s on a loaded cloud container, over vitest's default 5 s, and was the

@@ -1,0 +1,12 @@
+derivations 680 {('relief-3000', 'default', '1-100+'): 37, ('relief-60', 'coarse', '201-300'): 100, ('relief-60', 'default', '201-300'): 100, ('relief-3000', 'default', '201-300'): 100, ('relief-3000', 'coarse', '201-300'): 100, ('relief-60', 'coarse', '1-100+'): 103, ('relief-3000', 'coarse', '1-100+'): 37, ('relief-60', 'default', '1-100+'): 103}
+threw []
+stage-1 traces, how held {'rung: union:held': 631, 'no defect': 21, 'rung: reoffset:held': 5, 'held by retry0.1:held': 13, 'held by retry1.0:held': 6, 'REFUSED': 1, 'held by retry0.0:held': 2, 'held by retry1.1:held': 1}
+gate 0.52 - 5 m of a shore 1 [('relief-60 coarse 91', 225.1)]
+held by retry1.0:held 6 ['relief-60 coarse 91', 'relief-60 default 203', 'relief-60 default 242', 'relief-60 default 67', 'relief-60 coarse 290', 'relief-60 coarse 84']
+REFUSED 1 ['relief-60 coarse 242']
+stage-1 ring with a side over water 1 ['relief-60 coarse 242']
+gate under 26 cm of a shore 1 [('relief-60 coarse 239', 24.7)]
+gate lost 1 ['relief-60 coarse 239']
+held by retry1.1:held 1 ['relief-60 coarse 67']
+t1 traces 677 with crossings 70 crossings 154 routed 7 ring changed by the prototype ['relief-60-coarse-242-t1'] side over water before/after 1 0 vertex twice before/after 0 0 ring touches itself 17 gate with a ring vertex under 52 cm 1
+t2 traces 203 with crossings 28 crossings 62 routed 4 ring changed by the prototype [] side over water before/after 0 0 vertex twice before/after 0 0 ring touches itself 20 gate with a ring vertex under 52 cm 0

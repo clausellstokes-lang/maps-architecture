@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import type { Plat } from '../../src/arena/index.js';
+import { compactSlots, decodeArena, encodeArena } from '../../src/io/index.js';
+import { restoreGeneration, restoreSavepoint, takeSavepoint } from '../../src/tx/index.js';
+import { insertChain } from '../../src/insert/index.js';
+import { assertStamped, stampNow, stampWith } from '../../src/facade/stamp.js';
+import { commit, framed, pt } from '../tx/support.js';
+const COPY = '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)';
+const RESTORED = '(a savepoint was put back across committed batches since)';
+const msg = (s: number, gs: number, v: number, g: number, why: string): string => `kernel: a stale slot: stamped at version ${s} in restore generation ${gs}, arena ground/0 is at version ${v} in restore generation ${g} ${why}`;
+const said = (p: Plat, from: ReturnType<typeof stampNow>): string => { try { assertStamped(p, stampWith(from, {})); } catch (e) { return (e as Error).message; } return ''; };
+const loaded = (p: Plat): Plat => { const r = decodeArena(encodeArena(p), p.key, { index: { gridCellCm: [800, 400, 200, 100, 50] } }); if (!r.ok) throw new Error(r.detail); return r.value; };
+const way = (p: Plat, n: number) => commit(p, 1, (o) => insertChain(o, [pt(0, 1000 * n), pt(4000, 1000 * n)], [{ role: 'way', entity: `way:${n}` }], 'mandatory'));
+describe('Q183 façade', () => {
+  for (const [name, copy] of [['compacted', compactSlots], ['loaded', loaded]] as const) it(name, () => {
+    const p = framed(); const q = copy(p); const r = copy(p);
+    const [g, h] = [restoreGeneration(q), restoreGeneration(r)];
+    expect(said(q, stampNow(p))).toBe(msg(p.version, 0, q.version, g, COPY));
+    expect(said(p, stampNow(q))).toBe(msg(q.version, g, p.version, 0, COPY));
+    expect(said(q, stampNow(r))).toBe(msg(r.version, h, q.version, g, COPY));
+    const s = stampNow(q); const im = takeSavepoint(q); way(q, 1); restoreSavepoint(im);
+    expect(said(q, s)).toBe(msg(s.version, g, q.version, restoreGeneration(q), COPY));
+    const s0 = stampNow(p); const i0 = takeSavepoint(p); way(p, 1); restoreSavepoint(i0);
+    expect(said(p, s0)).toBe(msg(s0.version, 0, p.version, 1, RESTORED));
+    expect(said(q, stampNow(q))).toBe('');
+    // a refused batch's value (version -1, no generation) on the copy; generation 1 on a fresh twin of the key
+    expect(said(q, { key: q.key, version: -1 })).toBe(msg(-1, 0, q.version, restoreGeneration(q), COPY));
+    const twin = framed();
+    expect(said(twin, stampNow(p))).toBe(msg(p.version, 1, twin.version, 0, RESTORED));
+  });
+});

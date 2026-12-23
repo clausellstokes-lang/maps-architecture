@@ -1,0 +1,352 @@
+diff --git a/plat/packages/kernel/src/warp/simplify.ts b/plat/packages/kernel/src/warp/simplify.ts
+index 2714f996..99ef826f 100644
+--- a/plat/packages/kernel/src/warp/simplify.ts
++++ b/plat/packages/kernel/src/warp/simplify.ts
+@@ -47,14 +47,12 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+   if (n < 2 || distinct < 2) return err('E_DEGENERATE', 'empty');
+   // The obstacles' edges in a packed index, and their vertices.
+   const oseg: number[] = [];
+-  const opts: number[] = [];
+   for (const ring of obstacles) {
+     for (let i = 0; i < ring.length; i++) {
+       const a = ring[i];
+       const b = ring[(i + 1) % ring.length];
+       check(Number.isInteger(a.x) && Number.isInteger(a.y), 'an obstacle is a ring of lattice points');
+       oseg.push(a.x, a.y, b.x, b.y);
+-      opts.push(a.x, a.y);
+     }
+   }
+   const m = oseg.length / 4;
+@@ -102,6 +100,17 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+     const ay = Y(a);
+     const cx = X(c);
+     const cy = Y(c);
++    const ix = X(i);
++    const iy = Y(i);
++    // The boxes of the new segment and of the triangle it cuts off: what lies wholly beside them meets neither.
++    const x0 = Math.min(ax, cx);
++    const x1 = Math.max(ax, cx);
++    const y0 = Math.min(ay, cy);
++    const y1 = Math.max(ay, cy);
++    const tx0 = Math.min(x0, ix);
++    const tx1 = Math.max(x1, ix);
++    const ty0 = Math.min(y0, iy);
++    const ty1 = Math.max(y1, iy);
+     // The chain's other segments.
+     for (let j = 0; j < n; j++) {
+       if (alive[j] === 0 || next[j] < 0 || j === i || next[j] === i) continue;
+@@ -120,6 +129,7 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+         if (orient2d(sx, sy, X(o), Y(o), X(t), Y(t)) === 0 && (X(o) - sx) * (X(t) - sx) + (Y(o) - sy) * (Y(t) - sy) > 0) return false;
+         continue;
+       }
++      if ((jx < x0 && kx < x0) || (jx > x1 && kx > x1) || (jy < y0 && ky < y0) || (jy > y1 && ky > y1)) continue;
+       if (segmentsMeet(ax, ay, cx, cy, jx, jy, kx, ky)) return false;
+     }
+     // The obstacles (through the index).
+@@ -129,31 +139,43 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+       }
+     }
+     // Nothing changes side: the cut-off triangle holds no other vertex.
+-    const ix = X(i);
+-    const iy = Y(i);
+     for (let j = 0; j < n; j++) {
+       if (alive[j] === 0 || j === i || j === a || j === c) continue;
++      const jx = X(j);
++      const jy = Y(j);
++      if (jx < tx0 || jx > tx1 || jy < ty0 || jy > ty1) continue;
+       if (inTriangle(X(j), Y(j), ax, ay, ix, iy, cx, cy)) return false;
+     }
+-    for (let k = 0; k < opts.length; k += 2) if (inTriangle(opts[k], opts[k + 1], ax, ay, ix, iy, cx, cy)) return false;
++    // An obstacle's vertices are its edges' first ends: the edges whose boxes meet the triangle's hold every one inside it.
++    if (tree !== null) {
++      for (const e of searchPacked(tree, tx0, ty0, tx1, ty1)) {
++        const px = oseg[4 * e];
++        const py = oseg[4 * e + 1];
++        if (px >= tx0 && px <= tx1 && py >= ty0 && py <= ty1 && inTriangle(px, py, ax, ay, ix, iy, cx, cy)) return false;
++      }
++    }
+     return true;
+   };
++  // Each vertex's effective area, +∞ where it may not go: taken again only where a neighbour went.
++  const areas = new Float64Array(n);
++  const weigh = (i: number): void => {
++    areas[i] = removable(i) ? Math.abs(orient2d(X(prev[i]), Y(prev[i]), X(i), Y(i), X(next[i]), Y(next[i]))) : Infinity;
++  };
++  for (let i = 0; i < n; i++) weigh(i);
+   for (;;) {
++    if (closed && count <= 3) break;
+     let best = -1;
+     let bestArea = Infinity;
+     for (let i = 0; i < n; i++) {
+-      if (!removable(i)) continue;
+-      const a = prev[i];
+-      const c = next[i];
+-      const area = Math.abs(orient2d(X(a), Y(a), X(i), Y(i), X(c), Y(c)));
+-      if (area < bestArea) {
+-        bestArea = area;
++      if (areas[i] < bestArea) {
++        bestArea = areas[i];
+         best = i;
+       }
+     }
+     if (best < 0) break;
+     if (!allowed(best)) {
+       refused[best] = 1;
++      areas[best] = Infinity;
+       continue;
+     }
+     const a = prev[best];
+@@ -164,6 +186,9 @@ export function simplify(chain: readonly Point[], minSegmentCm: Cm, minAngleCdeg
+     count--;
+     refused[a] = 0;
+     refused[c] = 0;
++    areas[best] = Infinity;
++    weigh(a);
++    weigh(c);
+   }
+   const out: Point[] = [];
+   let start = 0;
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 1c5d5e3f..a657d8fe 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -17,7 +17,7 @@
+ //     S5c grows the added rim (then its prune and trim); a walled stage's arc re-trace is M1's — its shortfall is
+ //     accepted and reported (C-0254 (11)); a capped stage has no reachable land left, so it takes none. The remainder is
+ //     reported, never a restart.
+-import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, pointLocate, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
++import { area2, compareKeys, CONCERNS, err, faceRings, faceWalk, idOf, isFaceLive, ok, orient2d, rowKey, rowsOn, STAGES, type FaceId, type KernelResult, type Plat, type StageId } from '@plat/kernel';
+ import type { Id, Rung, Scope, Stage, StageContext } from '@plat/model';
+ import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
+ import { bandOf, loadTable, type BandCuts } from '@plat/tables';
+@@ -124,6 +124,85 @@ interface FaceInfo {
+   readonly reserved: 'reservation' | 'strip' | null;
+ }
+ 
++/** The rows of height `faceLocator` lists the faces' edges in. */
++const ROWS = 512;
++
++/**
++ * The L1 face holding a point strictly inside it; null on an edge, on a vertex and outside every L1 face. S5d asks it for
++ * every cell of the grown land, so the rings are walked once, each edge entered in the rows of height it spans, and a
++ * point reads its own row: the nearest edge to its left, exact by `orient2d`.
++ */
++export function faceLocator(p: Plat): (x: number, y: number) => FaceId | null {
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  // The edges, each from its lower to its upper end, with the face on their side of growing x (−1 none).
++  const ax: number[] = [];
++  const ay: number[] = [];
++  const bx: number[] = [];
++  const by: number[] = [];
++  const right: number[] = [];
++  const at = new Map<number, number>();
++  let y0 = Infinity;
++  let y1 = -Infinity;
++  for (let f = 0; f < p.slots.face[1].top; f += 1) {
++    if (!isFaceLive(p, 1, f)) continue;
++    for (const ring of faceWalk(p, 1, f)) {
++      for (const h of ring) {
++        const a = O[h];
++        const b = O[h ^ 1];
++        let e = at.get(h >> 1);
++        if (e === undefined) {
++          e = ax.length;
++          at.set(h >> 1, e);
++          const up = Y[a] <= Y[b];
++          const lo = up ? a : b;
++          const hi = up ? b : a;
++          ax.push(X[lo]);
++          ay.push(Y[lo]);
++          bx.push(X[hi]);
++          by.push(Y[hi]);
++          right.push(-1);
++          y0 = Math.min(y0, Y[lo]);
++          y1 = Math.max(y1, Y[hi]);
++        }
++        // A half-edge running down has its own face, on its left, on the side of growing x.
++        if (Y[b] < Y[a]) right[e] = f;
++      }
++    }
++  }
++  const step = Math.max(1, Math.ceil((y1 - y0 + 1) / ROWS));
++  const rows: number[][] = Array.from({ length: ROWS }, () => []);
++  for (let e = 0; e < ax.length; e += 1) {
++    const last = Math.floor((by[e] - y0) / step);
++    for (let r = Math.floor((ay[e] - y0) / step); r <= last; r += 1) rows[r].push(e);
++  }
++  return (x, y) => {
++    if (!(y >= y0 && y <= y1)) return null;
++    let best = -1;
++    let bestX = -Infinity;
++    for (const e of rows[Math.floor((y - y0) / step)]) {
++      if (ay[e] > y || by[e] < y) continue;
++      if (ay[e] === by[e]) {
++        if (Math.min(ax[e], bx[e]) <= x && x <= Math.max(ax[e], bx[e])) return null;
++        continue;
++      }
++      const o = orient2d(ax[e], ay[e], bx[e], by[e], x, y);
++      if (o === 0) return null;
++      if (by[e] === y || o > 0) continue;
++      const w = bx[e] - ax[e];
++      const g = by[e] - ay[e];
++      const xs = ax[e] + (w * (y - ay[e])) / g;
++      // Two edges leaving one lower end: the one further to the right.
++      if (xs > bestX || (xs === bestX && best >= 0 && w * (by[best] - ay[best]) > (bx[best] - ax[best]) * g)) {
++        bestX = xs;
++        best = e;
++      }
++    }
++    return best < 0 || right[best] < 0 ? null : right[best];
++  };
++}
++
+ /**
+  * The stage's faces priced (see the header) and compared with `demand` — or, without one, the stand-in of C-0016 (the
+  * stage's quota at its own measured built share, spread over the bands as its built land is). `field` defaults to
+@@ -145,10 +224,7 @@ export function capacityCheck(stage: StageRef, demand?: CapacityDemand, opts: {
+   // Cells → faces (a cell on a vertex or an edge read 1 cm off it, toward +x then +y).
+   const cellsAll = new Map<FaceId, number>();
+   const cellsK = new Map<FaceId, number>();
+-  const at = (x: number, y: number): FaceId | null => {
+-    const l = pointLocate(p, key, 1, { x, y } as LatticePoint);
+-    return l.on === 'face' && l.level === 1 ? l.face : null;
+-  };
++  const at = faceLocator(p);
+   for (let i = 0; i < lattice.points.length; i += 1) {
+     const s = stageOf[i];
+     if (s === 0 || lattice.interior[i] !== 1 || lattice.water[i] !== 0) continue;
+diff --git a/plat/packages/layout/src/siting/field.ts b/plat/packages/layout/src/siting/field.ts
+index f4e0c9c2..387f466e 100644
+--- a/plat/packages/layout/src/siting/field.ts
++++ b/plat/packages/layout/src/siting/field.ts
+@@ -94,17 +94,19 @@ export function fieldT(lattice: Lattice, routes: readonly Pick<GateRoute, 'nodes
+ export function stageThreshold(field: Field, areaCm2: number): Threshold {
+   const { lattice, T } = field;
+   const cell = lattice.cellAreaCm2;
+-  const nodes: number[] = [];
+-  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] < Infinity) nodes.push(i);
+-  nodes.sort((a, b) => T[a] - T[b] || a - b);
++  // The land nodes' costs in order: only the costs are read, so no node index is sorted with them.
++  const costs = new Float64Array(T.length);
++  let m = 0;
++  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] < Infinity) costs[m++] = T[i];
++  const nodes = costs.subarray(0, m).sort();
+   const want = Math.max(1, Math.round(quot(areaCm2, cell, 'area', 'threshold')));
+   if (nodes.length === 0) return { t: 0, landCm2: 0, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 };
+   if (want > nodes.length) {
+     const land = nodes.length * cell;
+-    return { t: T[nodes[nodes.length - 1]], landCm2: land, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 - land };
++    return { t: nodes[nodes.length - 1], landCm2: land, askedCm2: areaCm2, capped: true, shortfallCm2: areaCm2 - land };
+   }
+-  const t = T[nodes[want - 1]];
++  const t = nodes[want - 1];
+   let count = want;
+-  while (count < nodes.length && T[nodes[count]] <= t) count += 1;
++  while (count < nodes.length && nodes[count] <= t) count += 1;
+   return { t, landCm2: count * cell, askedCm2: areaCm2, capped: false, shortfallCm2: 0 };
+ }
+diff --git a/plat/packages/layout/src/siting/geom.ts b/plat/packages/layout/src/siting/geom.ts
+index e1ed21df..5f156654 100644
+--- a/plat/packages/layout/src/siting/geom.ts
++++ b/plat/packages/layout/src/siting/geom.ts
+@@ -90,6 +90,8 @@ export function insideRing(ring: readonly XY[], q: XY, onRing = false): boolean
+   for (let i = 0; i < ring.length; i += 1) {
+     const a = ring[i];
+     const b = ring[i + 1 === ring.length ? 0 : i + 1];
++    // A side wholly above or below q neither holds it nor counts.
++    if ((a.y > q.y && b.y > q.y) || (a.y < q.y && b.y < q.y)) continue;
+     const o = orient2d(a.x, a.y, b.x, b.y, q.x, q.y);
+     if (o === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x) && Math.min(a.y, b.y) <= q.y && q.y <= Math.max(a.y, b.y)) return onRing;
+     if (a.y > q.y !== b.y > q.y) {
+@@ -101,6 +103,8 @@ export function insideRing(ring: readonly XY[], q: XY, onRing = false): boolean
+ 
+ /** Do the closed segments ab and cd meet (touch or cross)? Exact through orient2d. */
+ export function segmentsMeet(a: XY, b: XY, c: XY, d: XY): boolean {
++  // Segments whose boxes lie apart never meet.
++  if ((a.x > b.x ? a.x : b.x) < (c.x < d.x ? c.x : d.x) || (a.x < b.x ? a.x : b.x) > (c.x > d.x ? c.x : d.x) || (a.y > b.y ? a.y : b.y) < (c.y < d.y ? c.y : d.y) || (a.y < b.y ? a.y : b.y) > (c.y > d.y ? c.y : d.y)) return false;
+   const o1 = Math.sign(orient2d(a.x, a.y, b.x, b.y, c.x, c.y));
+   const o2 = Math.sign(orient2d(a.x, a.y, b.x, b.y, d.x, d.y));
+   const o3 = Math.sign(orient2d(c.x, c.y, d.x, d.y, a.x, a.y));
+diff --git a/plat/packages/layout/src/siting/levelset.ts b/plat/packages/layout/src/siting/levelset.ts
+index 21ce7445..9937312e 100644
+--- a/plat/packages/layout/src/siting/levelset.ts
++++ b/plat/packages/layout/src/siting/levelset.ts
+@@ -330,6 +330,46 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
+   return out;
+ }
+ 
++/** A selection with what the outline reads of it, whatever its pins: the exact contour's guards and their obstacles. */
++interface Selection {
++  readonly t: number;
++  readonly clear: readonly (readonly XY[])[];
++  readonly selected: Uint8Array;
++  readonly filled: number;
++  readonly land: number;
++  readonly rings: { ring: LatticePoint[]; edges: [number, number][] }[];
++  readonly obstacles: Polygon[];
++  readonly inside: Set<number> | null;
++  readonly outside: Set<number> | null;
++}
++
++/** The last selection taken of each field: a stage takes one boundary's outline again for every pin it adds. */
++const LAST = new WeakMap<Field, Selection>();
++
++function selection(field: Field, t: number, clear: readonly (readonly XY[])[]): Selection {
++  const had = LAST.get(field);
++  if (had !== undefined && had.t === t && had.clear.length === clear.length && had.clear.every((r, i) => r === clear[i])) return had;
++  const { lattice } = field;
++  const { selected, filled } = selectNodes(field, t, clear);
++  let count = 0;
++  for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];
++  const rings = marchingRings(field, selected);
++  let g: { inside: Set<number>; outside: Set<number> } | null = null;
++  const obstacles: Polygon[] = [];
++  if (rings.length > 0) {
++    let best = rings[0];
++    for (const r of rings) if (area2Of(r.ring) > area2Of(best.ring)) best = r;
++    g = guards(best.edges);
++    for (const i of [...g.inside, ...g.outside].sort((a, b) => a - b)) {
++      const p = lattice.points[i];
++      obstacles.push([p, latticeAt(p.x + 1, p.y), latticeAt(p.x, p.y + 1)]);
++    }
++  }
++  const s: Selection = { t, clear, selected, filled, land: count * lattice.cellAreaCm2, rings, obstacles, inside: g === null ? null : g.inside, outside: g === null ? null : g.outside };
++  LAST.set(field, s);
++  return s;
++}
++
+ /**
+  * The level set of `field` at `t` (C-0017): the selection, the exact contour (the largest ring by area when the
+  * marching finds several; `rings` counts them) and its outline, simplified and Chaikin-smoothed with `pins` kept.
+@@ -337,11 +377,7 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
+ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
+   const { lattice } = field;
+   const clear = opts.keepClear ?? [];
+-  const { selected, filled } = selectNodes(field, t, clear);
+-  let count = 0;
+-  for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];
+-  const land = count * lattice.cellAreaCm2;
+-  const rings = marchingRings(field, selected);
++  const { selected, filled, land, rings, obstacles, inside, outside } = selection(field, t, clear);
+   if (rings.length === 0) {
+     return { field, t, selected, filled, landCm2: land, contour: [], contourEdges: [], rings: 0, outline: [], smoothPasses: 0 };
+   }
+@@ -355,15 +391,10 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
+     }
+   }
+   const contour = best.ring;
+-  const g = guards(best.edges);
++  const g = { inside: inside as Set<number>, outside: outside as Set<number> };
+   const pins = pinIndices(contour, opts.pins ?? []);
+ 
+   // Simplify: the topology-preserving Visvalingam of §3.4 with every guard node a tiny obstacle (no node changes side).
+-  const obstacles: Polygon[] = [];
+-  for (const i of [...g.inside, ...g.outside].sort((a, b) => a - b)) {
+-    const p = lattice.points[i];
+-    obstacles.push([p, latticeAt(p.x + 1, p.y), latticeAt(p.x, p.y + 1)]);
+-  }
+   const closed = [...contour, contour[0]];
+   const simple = simplify(closed, lattice.spacingCm as Cm, 0, obstacles, pins);
+   let simplified: LatticePoint[] = contour;

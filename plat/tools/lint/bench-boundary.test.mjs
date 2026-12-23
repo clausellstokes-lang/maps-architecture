@@ -1,8 +1,8 @@
 // bench-boundary (C-0259 (4); tools/lint/bench-boundary.mjs): the check passes on the tree, and fails — naming the
 // folder or file:line — on every planted fault, each in a fixture tree built in the OS temporary folder (nothing is
 // written into plat/): an unclassified folder, a folder listed twice, a listed folder that is absent, and a KERNEL
-// folder that reaches a town package by name, by a relative path into packages/<town>/, or through a bench-internal
-// relative import.
+// folder that reaches a town package by name (a static or dynamic import, a `require`), by a relative path into
+// packages/<town>/, or through a bench-internal relative import, or that uses `createRequire`.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -81,6 +81,86 @@ describe('bench-boundary', () => {
     const r = checkBenchBoundary(tree({ ...CLEAN, ...files }, MANIFEST));
     expect(r.problems).toEqual([...CODE_EXTENSIONS].sort().map((ext) => `bench/src/kk/zz-leak.${ext}:1: a KERNEL bench (bench/src/kk) reaches @plat/layout`));
     expect(r.problems).toContain('bench/src/kk/zz-leak.jsx:1: a KERNEL bench (bench/src/kk) reaches @plat/layout');
+  });
+
+  // Hardening round S2 (L14 and L15: M0-s-01's notes N-3 and N-5 (a)): the check reads the parser's tokens. Before the
+  // round it read the text for `from`, `import(` and `import `, so the two `require` forms passed.
+  it('fails a KERNEL bench that loads a town package by a dynamic import, a require or a createRequire, one line each', () => {
+    const r = checkBenchBoundary(tree({
+      ...CLEAN,
+      'bench/src/kk/a-dynamic.ts': "export const load = () =>\n  import('@plat/layout');\n",
+      'bench/src/kk/b-require.cjs': "\nmodule.exports = require('@plat/site');\n",
+      'bench/src/kk/c-create.ts': "import * as m from 'node:module';\n\nexport const x = m.createRequire(import.meta.url)('@plat/layout');\n",
+      'bench/src/kk/c-named.ts': "import { createRequire } from 'node:module';\nconst load = createRequire(import.meta.url);\nexport const x = load('@plat/layout');\n",
+      'bench/src/kk/d-template.ts': 'export const load = () => import(/* the model */ `@plat/model`);\n',
+    }, MANIFEST));
+    expect(r.problems).toEqual([
+      'bench/src/kk/a-dynamic.ts:2: a KERNEL bench (bench/src/kk) reaches @plat/layout',
+      'bench/src/kk/b-require.cjs:2: a KERNEL bench (bench/src/kk) reaches @plat/site',
+      'bench/src/kk/c-create.ts:3: a KERNEL bench (bench/src/kk) uses createRequire, whose result loads any package under any name (import the package by name)',
+      'bench/src/kk/c-named.ts:1: a KERNEL bench (bench/src/kk) uses createRequire, whose result loads any package under any name (import the package by name)',
+      'bench/src/kk/d-template.ts:1: a KERNEL bench (bench/src/kk) reaches @plat/model',
+    ]);
+  });
+
+  // `require` is read through the call expression: before, only a `(` standing directly behind the word made it a call.
+  it('fails a KERNEL bench that calls require in any spelling: optional, parenthesised, a member, last of a sequence, asserted, an import assignment', () => {
+    const r = checkBenchBoundary(tree({
+      ...CLEAN,
+      'bench/src/kk/a-optional.cjs': "\nmodule.exports = require?.('@plat/layout');\n",
+      'bench/src/kk/b-parens.cjs': "module.exports = (require)('@plat/site');\n",
+      'bench/src/kk/c-member.cjs': "module.exports = [\n  module.require('@plat/model'),\n  module?.['require']?.(`@plat/tables`),\n  (0, require)('@plat/layout'),\n  new require('@plat/site'),\n];\n",
+      'bench/src/kk/d-typed.cts': "import m = require('@plat/model');\nexport const x = [m, require!('@plat/site' as string)];\n",
+    }, MANIFEST));
+    expect(r.problems).toEqual([
+      'bench/src/kk/a-optional.cjs:2: a KERNEL bench (bench/src/kk) reaches @plat/layout',
+      'bench/src/kk/b-parens.cjs:1: a KERNEL bench (bench/src/kk) reaches @plat/site',
+      'bench/src/kk/c-member.cjs:2: a KERNEL bench (bench/src/kk) reaches @plat/model',
+      'bench/src/kk/c-member.cjs:3: a KERNEL bench (bench/src/kk) reaches @plat/tables',
+      'bench/src/kk/c-member.cjs:4: a KERNEL bench (bench/src/kk) reaches @plat/layout',
+      'bench/src/kk/c-member.cjs:5: a KERNEL bench (bench/src/kk) reaches @plat/site',
+      'bench/src/kk/d-typed.cts:1: a KERNEL bench (bench/src/kk) reaches @plat/model',
+      'bench/src/kk/d-typed.cts:2: a KERNEL bench (bench/src/kk) reaches @plat/site',
+    ]);
+    // require handed on or asked about, and a call of another name, load nothing
+    const other = { 'bench/src/kk/e-other.cjs': "module.exports = [typeof require, String(require), required('@plat/layout'), require.resolve];\n" };
+    expect(checkBenchBoundary(tree({ ...CLEAN, ...other }, MANIFEST))).toEqual({ ok: true, problems: [] });
+  });
+
+  it('reports a town import, a require and a createRequire of a shared helper once for the folder, however many files reach it', () => {
+    const r = checkBenchBoundary(tree({
+      ...CLEAN,
+      'bench/src/kk/one.ts': "import { h } from '../infra/helper.js';\nexport const a = h;\n",
+      'bench/src/kk/two.ts': "import { h } from '../infra/helper.js';\nexport const b = h;\n",
+      'bench/test/kk/three.cjs': "module.exports = require('../../src/infra/legacy');\n",
+      'bench/src/infra/helper.ts': "import { growTown } from '@plat/layout';\nexport const h = growTown;\n",
+      'bench/src/infra/legacy.cjs': "const { createRequire: make } = require('node:module');\nmodule.exports = [make, require('@plat/tables')];\n",
+    }, MANIFEST));
+    expect(r.problems).toEqual([
+      'bench/src/infra/helper.ts:1: a KERNEL bench (bench/src/kk) reaches @plat/layout',
+      'bench/src/infra/legacy.cjs:1: a KERNEL bench (bench/test/kk) uses createRequire, whose result loads any package under any name (import the package by name)',
+      'bench/src/infra/legacy.cjs:2: a KERNEL bench (bench/test/kk) reaches @plat/tables',
+    ]);
+  });
+
+  it('takes no comment, no string and no other `from` or `require` for an import, and refuses a file it cannot parse', () => {
+    const files = {
+      ...CLEAN,
+      'bench/src/kk/words.ts': [
+        "// import { growTown } from '@plat/layout'; a createRequire(import.meta.url)('@plat/layout') would be refused",
+        "/* require('@plat/site') */",
+        'export const note = "import(\'@plat/layout\') and require(\'@plat/layout\'), or createRequire";',
+        'export const text = `from \'@plat/model\' ${note}`;',
+        "export const letters = Array.from('@plat/layout');",
+        "import { readFileSync } from 'node:fs';",
+        'export const read = readFileSync;',
+        '',
+      ].join('\n'),
+    };
+    expect(checkBenchBoundary(tree(files, MANIFEST))).toEqual({ ok: true, problems: [] });
+    const broken = checkBenchBoundary(tree({ ...files, 'bench/src/kk/zz-broken.ts': 'export const = 1;\n' }, MANIFEST));
+    expect(broken.problems).toHaveLength(1);
+    expect(broken.problems[0]).toMatch(/^bench\/src\/kk\/zz-broken\.ts:1: a KERNEL bench \(bench\/src\/kk\) holds or reaches a file that cannot be parsed \(/);
   });
 
   it('leaves a TOWN or INFRA folder free to import a town package', () => {

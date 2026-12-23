@@ -1,0 +1,272 @@
+{
+ "M1-docs-01": {
+  "creates": [
+   "@plat/docs:KNOWN_DEFECTS_FILE",
+   "@plat/docs:KnownDefect",
+   "@plat/docs:readKnownDefects",
+   "@plat/docs:knownDefectProblems",
+   "@plat/docs:descriptiveDefects"
+  ],
+  "commands": []
+ },
+ "M1-wl-00": {
+  "creates": [
+   "@plat/tables:WorkLimitsFit",
+   "@plat/tables:applyWorkLimitsFit",
+   "@plat/tables:SharedLimit",
+   "@plat/tables:sharedLimit",
+   "@plat/tables:workLimitGaps"
+  ],
+  "commands": []
+ },
+ "M1-fuzz-01": {
+  "creates": [
+   "@plat/testkit:M1_CONSTRUCTIVE_CLASSES",
+   "@plat/testkit:M1_FUZZ_CLASSES",
+   "@plat/testkit:fuzzPlotRing",
+   "@plat/testkit:fuzzUnitPlan",
+   "@plat/testkit:FuzzUnitPlan"
+  ],
+  "commands": []
+ },
+ "M1-city-01": {
+  "creates": [
+   "@plat/bench:BcityPlan",
+   "@plat/bench:bcityPlan",
+   "@plat/bench:BcityRow",
+   "@plat/bench:BcityReport",
+   "@plat/bench:createTownSource",
+   "@plat/bench:runBcity",
+   "@plat/bench:bcityHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- bcity [--full | --lite | --exit] [--rung <TOWN|CITY|METROPOLIS>] [--water <none|coast|river|coast+river>] [--from <i> --count <n>]"
+  ]
+ },
+ "M1-draws-01": {
+  "creates": [
+   "@plat/bench:DrawRateRow",
+   "@plat/bench:drawRates",
+   "@plat/bench:drawsHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- draws"
+  ]
+ },
+ "M1-prop-01": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-tier-01": {
+  "creates": [
+   "@plat/bench:M1_JOBS",
+   "@plat/bench:M1_BAR_SCHEDULE",
+   "@plat/bench:BarScheduleRow",
+   "@plat/bench:barScheduleGaps"
+  ],
+  "commands": [
+   "corepack pnpm tier:pr",
+   "corepack pnpm tier:nightly",
+   "corepack pnpm tier:milestone"
+  ]
+ },
+ "M1-town-02": {
+  "creates": [],
+  "commands": [
+   "corepack pnpm bench -- picture --set"
+  ]
+ },
+ "M1-town-03": {
+  "creates": [],
+  "commands": [
+   "corepack pnpm bench -- picture --set"
+  ]
+ },
+ "M1-city-02": {
+  "creates": [
+   "@plat/bench:CityExitRow",
+   "@plat/bench:cityExitRows",
+   "@plat/bench:bcityExitHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- bcity-exit"
+  ]
+ },
+ "M1-city-03": {
+  "creates": [
+   "@plat/bench:RerunRow",
+   "@plat/bench:RERUN_BARS",
+   "@plat/bench:rerunsHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- reruns"
+  ]
+ },
+ "M1-city-04": {
+  "creates": [
+   "@plat/bench:BentcutCityReport",
+   "@plat/bench:bentcutCityHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- bentcut-city"
+  ]
+ },
+ "M1-ctl-02": {
+  "creates": [
+   "@plat/bench:ControlSweep",
+   "@plat/bench:SweepVerdict",
+   "@plat/bench:sweepControl",
+   "@plat/bench:sweepVerdict",
+   "@plat/bench:controlsHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- controls [--rung <TOWN|CITY|METROPOLIS>] [--control <id>]"
+  ]
+ },
+ "M1-edge-01": {
+  "creates": [
+   "@plat/testkit:M1_EDGE_FIXTURES",
+   "@plat/testkit:SiteEdgeFixture",
+   "@plat/testkit:SITE_EDGE_FIXTURES",
+   "@plat/testkit:edgeSweep",
+   "@plat/testkit:EdgeSweepReport"
+  ],
+  "commands": []
+ },
+ "M1-edge-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-fail-01": {
+  "creates": [
+   "@plat/testkit:FaultPlan",
+   "@plat/testkit:withFault",
+   "@plat/testkit:FaultOutcome",
+   "@plat/testkit:faultOutcome",
+   "@plat/testkit:CARRIED_FORMS",
+   "@plat/testkit:CarriedForm"
+  ],
+  "commands": []
+ },
+ "M1-hard-01": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-hard-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-par-01": {
+  "creates": [
+   "@plat/bench:ParityExitRow",
+   "@plat/bench:dispersionOf",
+   "@plat/bench:DispersionReading",
+   "@plat/bench:parityExitHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- parity-exit"
+  ]
+ },
+ "M1-town-04": {
+  "creates": [
+   "@plat/api:TownTableProblem",
+   "@plat/api:townTableProblems",
+   "@plat/api:closedTownTable"
+  ],
+  "commands": []
+ },
+ "M1-wl-02": {
+  "creates": [
+   "@plat/bench:COST_SIZES",
+   "@plat/bench:CostRow",
+   "@plat/bench:CostFit",
+   "@plat/bench:logLogSlope",
+   "@plat/bench:costRows",
+   "@plat/bench:FlatnessRow",
+   "@plat/bench:fworkFlatness",
+   "@plat/bench:touchedFacesBar",
+   "@plat/bench:costmodelHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- costmodel [--rung <TOWN|CITY|METROPOLIS>]"
+  ]
+ },
+ "M1-city-05": {
+  "creates": [
+   "@plat/bench:FusionCityReport",
+   "@plat/bench:fusionCityStatistics",
+   "@plat/bench:fusionCityHarness",
+   "@plat/bench:FusionCityTiming"
+  ],
+  "commands": [
+   "corepack pnpm bench -- fusion-city"
+  ]
+ },
+ "M1-docs-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-harb-01": {
+  "creates": [
+   "@plat/bench:HarbourRow",
+   "@plat/bench:harbourHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- harbour"
+  ]
+ },
+ "M1-hard-03": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-hard-04": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-thr-01": {
+  "creates": [
+   "@plat/bench:ThresholdRow",
+   "@plat/bench:M1_THRESHOLDS",
+   "@plat/bench:thresholdsHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- thresholds"
+  ]
+ },
+ "M1-wl-01": {
+  "creates": [
+   "@plat/bench:WorkSample",
+   "@plat/bench:WorkLawFit",
+   "@plat/bench:fitWorkLaw",
+   "@plat/bench:worklimitsFitHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- worklimits --fit [--write]"
+  ]
+ },
+ "M1-gold-03": {
+  "creates": [],
+  "commands": [
+   "corepack pnpm plat golden take",
+   "corepack pnpm plat golden check"
+  ]
+ },
+ "M1-dfive-01": {
+  "creates": [
+   "@plat/bench:DfiveInputs",
+   "@plat/bench:dfiveInputs",
+   "@plat/bench:dfiveHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- dfive"
+  ]
+ },
+ "M1-exit-02": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-exit-01": {
+  "creates": [],
+  "commands": []
+ }
+}

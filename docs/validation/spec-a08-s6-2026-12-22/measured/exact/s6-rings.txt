@@ -1,0 +1,13 @@
+integrated-73 boundary 676 curve 3203 rings 1 ring 1618 vertex distance 4997.67 5000.79 sum check true at 5 cm true 80.2 ms
+integrated-195 boundary 676 curve 3304 rings 1 ring 1604 vertex distance 4997.75 5000.70 sum check true at 5 cm true 50.1 ms
+integrated-243 boundary 687 curve 3340 rings 1 ring 1647 vertex distance 4997.67 5000.66 sum check true at 5 cm true 48.9 ms
+integrated-253 boundary 676 curve 3219 rings 1 ring 1645 vertex distance 4997.81 5000.89 sum check true at 5 cm true 20.8 ms
+integrated-310 boundary 669 curve 3184 rings 1 ring 1597 vertex distance 4997.76 5000.88 sum check true at 5 cm true 48.6 ms
+integrated-476 boundary 655 curve 3008 rings 1 ring 1540 vertex distance 4997.58 5000.84 sum check true at 5 cm true 18.3 ms
+integrated-751 boundary 683 curve 3514 rings 1 ring 1660 vertex distance 4997.79 5000.70 sum check true at 5 cm true 31.8 ms
+integrated-999 boundary 704 curve 3485 rings 1 ring 1622 vertex distance 4997.77 5000.87 sum check true at 5 cm true 19.2 ms
+site-relief-60-default-172 boundary 703 curve 3243 rings 1 ring 1617 vertex distance 4997.83 5000.64 sum check true at 5 cm true 7.0 ms
+site-relief-60-default-183 boundary 355 curve 2980 rings 1 ring 1416 vertex distance 4997.78 5000.89 sum check true at 5 cm true 28.7 ms
+site-relief-60-coarse-183 boundary 355 curve 2992 rings 1 ring 1439 vertex distance 4997.78 5000.89 sum check true at 5 cm true 13.6 ms
+site-relief-3000-default-77 boundary 613 curve 2657 rings 1 ring 1392 vertex distance 4997.93 5000.71 sum check true at 5 cm true 13.7 ms
+edge-3009257304 boundary 111 curve 758 rings 1 ring 351 vertex distance 4997.88 5000.58 sum check true at 5 cm true 1.7 ms

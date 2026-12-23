@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-01",
-  "lane": "build/M0-a-01-fix-s1",
-  "lanes": ["build/M0-a-01-consolidate-1", "build/M0-a-01-consolidate-2", "build/M0-a-01-consolidate-3", "session/M0-a-01-bindings-1", "build/M0-a-01-fix-s1"],
+  "lane": "session/appendix-b-1",
+  "lanes": ["build/M0-a-01-consolidate-1", "build/M0-a-01-consolidate-2", "build/M0-a-01-consolidate-3", "session/M0-a-01-bindings-1", "build/M0-a-01-fix-s1", "session/appendix-b-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-10-14T07:14:33.286Z",
+  "date": "2026-12-22T19:20:01.738Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/num/", "plat/packages/kernel/src/adapters/robust-predicates.ts", "plat/packages/kernel/test/num/", "plat/packages/kernel/src/types/ (the kernel's shared types, C-0112; index.ts created empty by the scaffold's fourth fix round, C-0113)", "plat/packages/kernel/test/types/"],
   "counts": { "created": 6, "changed": 5, "unchanged": 21, "deleted": 0 },
@@ -25,7 +25,7 @@
     { "path": "plat/packages/kernel/src/types/refs.ts", "status": "unchanged", "sha256": "dc798141dd8ff03deabc7606223238e822775e1bbe1b3601660965b06f1bd7e5", "size": 2873 },
     { "path": "plat/packages/kernel/src/types/rows.ts", "status": "unchanged", "sha256": "c46bb037faed6c1d3a7ca636c6aeeb8f58803e07140a47549093216412cd9f2a", "size": 1441 },
     { "path": "plat/packages/kernel/src/types/units.ts", "status": "unchanged", "sha256": "9dd7577da99d6ce91d65ecb2ce58d7d983b105d366a79885c17fb22de6c5d2e4", "size": 1524 },
-    { "path": "plat/packages/kernel/test/num/api-surface.test.ts", "status": "created", "sha256": "b0d8060498b0ddffc26e51ffd6ddd20f8464c97a0775e9abbcc8c4aead934f24", "size": 7862 },
+    { "path": "plat/packages/kernel/test/num/api-surface.test.ts", "status": "created", "sha256": "63c5f51beac514b082b0bf6dfc2150521e4514930b8d271563c1cbab48db7fd8", "size": 7689 },
     { "path": "plat/packages/kernel/test/num/area2.test.ts", "status": "unchanged", "sha256": "ffe948a503ac62e52c737072402cea4ec9152051ab4ea56da3fc9dd27bfb7924", "size": 4564 },
     { "path": "plat/packages/kernel/test/num/arenas.ts", "status": "created", "sha256": "763324acf4dec233b56f0d2d1860a98b89b9d1fb391c6e7e4accd37b5591f27a", "size": 2785 },
     { "path": "plat/packages/kernel/test/num/bfuzz.test.ts", "status": "unchanged", "sha256": "ab78407526466f28ec26bd4d46857ec958aec988360f225356f65ff05d0ef1c3", "size": 6466 },
@@ -46,9 +46,9 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0423", "L-0463", "L-0480", "L-0483", "L-0544"],
-      "lines": ["8b3d93900314a96e", "5640d615b721fc8d", "f40c9344eb041dfc", "996f9541d04c5b19", "cee2e6226d2bb692"],
-      "removed": []
+      "ids": ["L-0423", "L-0463", "L-0480", "L-0483", "L-0544", "L-0890"],
+      "lines": ["8b3d93900314a96e", "5640d615b721fc8d", "f40c9344eb041dfc", "996f9541d04c5b19", "cee2e6226d2bb692", "7405a25a3fc2e09d"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",

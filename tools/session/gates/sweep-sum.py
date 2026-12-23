@@ -5,8 +5,8 @@ usage: sweep-sum.py reds <seed dir> <tree's plat dir>            -> the red test
            as counts by row (the table below), each with how many were red again when the file ran ALONE on one worker
            at the same seed — and one line per NEW red with the same reading (RED AGAIN alone: a red of the seed or of
            every seed; GREEN alone: a load flake). Every red in full goes to <seed dir>/reds.txt.
-The table is the head's declared reds at 2026-11-13 (docs/HANDOFF.md's takeover table); bring it up to date when a row
-closes — a stale tag only mislabels a line, it hides nothing: every red is printed."""
+The table is the head's declared reds at 2026-12-22 (docs/HANDOFF.md, THE DECLARED REDS OF THE HEAD; the same list stands in tools/session/
+compose_entry.py and in launch-spec.md); bring it up to date when a row closes — a stale tag only mislabels a line, it hides nothing: every red is printed."""
 import glob
 import json
 import os
@@ -19,16 +19,19 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('packages/kernel/test/arr/bands/hardening-s15.test.ts', 'network 561', 'Q152'),
     ('packages/kernel/test/arr/bands/restage.test.ts', 'restaged read', 'Q152'),
     ('packages/kernel/test/arr/bands/derived.test.ts', 'straight lanes', 'Q191 (seed-dependent)'),
+    ('packages/kernel/test/arr/bands/derived.test.ts', 'bent lanes and slits', 'Q191 (seed-dependent)'),
     ('packages/testkit/test/kernel/arr-bands/agreement-tilerings.test.ts', '', 'Q206 (seed-dependent)'),
-    ('packages/testkit/test/determinism/dilation.test.ts', '', 'Q153 (flake)'),
+    ('packages/kernel/test/arr/booleans-buffers/buffer.test.ts', '', 'Q211 (seed-dependent)'),
+    ('packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts', '', 'Q212 (seed-dependent)'),
+    ('packages/kernel/test/insert/step3-5/bfuzz.test.ts', 'a mandatory random chain', 'Q226 (seed-dependent; the judge)'),
+    ('packages/kernel/test/warp/bfuzz.test.ts', 'every committed step valid', 'Q263 (seed-dependent)'),
+    ('packages/layout/test/growth/s5cd/growth.test.ts', 'on a bent arterial', 'Q229 (the five-second default)'),
+    ('packages/layout/test/siting/lattice.test.ts', 'on flat ground away from the plaza', 'Q229 (the five-second default)'),
     ('bench/test/calibrate/', '', 'J176 (reference machine)'),
     ('bench/test/host/', '', 'J176 (reference machine)'),
     ('bench/test/timing/', '', 'J176 (reference machine)'),
     ('bench/test/site/summary.test.ts', '', 'J772 (7) (the canary)'),
     ('packages/layout/test/enceinte/s5seeds.test.ts', 'later rungs', 'Q202 (full strength only)'),
-    ('bench/test/timing-phase/script.test.ts', 'real python3 child', 'Q209 (a) (load flake)'),
-    ('packages/site/test/terrain/range.test.ts', 'writes an Int32Array', 'Q210 (the one-door scan, red since landing 84)'),
-    ('packages/layout/test/districts/perimeter.test.ts', 'buffer of the closed ring', 'Q209 (b) (load flake)'),
 ]
 
 

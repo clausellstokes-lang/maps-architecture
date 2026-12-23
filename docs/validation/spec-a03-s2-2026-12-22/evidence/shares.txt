@@ -1,0 +1,137 @@
+CPU profiles (500 µs), one window a stage. INDEX = functions of kernel/src/index and flatbush. INDEX incl also holds the arena walks they call.
+
+# head fusion-1
+  === S1 total 258 ms; INDEX incl 5.0 ms 1.93%; INDEX self 5.0 ms 1.93%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 2213 ms; INDEX incl 686.3 ms 31.01%; INDEX self 498.2 ms 22.51%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 463 ms; INDEX incl 247.6 ms 53.49%; INDEX self 138.4 ms 29.89%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 3007 ms; INDEX incl 1332.8 ms 44.32%; INDEX self 787.3 ms 26.18%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 75465 ms; INDEX incl 44022.6 ms 58.34%; INDEX self 41003.8 ms 54.34%; splitFace>insertChain 1848.5 ms 2.45%, its index part 1543.1 ms 2.04%
+   self 3239.6 ms 4.29% (garbage collector)
+   ix-self 22739.3 ms 30.13% gridCandidates kernel/index/grid.ts:102 | incl 22814.3 ms 30.23%
+   ix-self 8565.0 ms 11.35% collect kernel/index/query.ts:178 | incl 36649.2 ms 48.56%
+   ix-self 3076.6 ms 4.08% query kernel/index/query.ts:220 | incl 40913.1 ms 54.21%
+   incl 61475.0 ms 81.46% readKerb kernel/arr/kerb.ts:2180
+   incl 2348.3 ms 3.11% splitFace kernel/faces/split.ts:171
+   incl 52221.3 ms 69.20% insertChain kernel/insert/insertChain.ts:1185
+   incl 7190.8 ms 9.53% reparent kernel/insert/rewalk.ts:518
+   incl 14513.2 ms 19.23% rewalk kernel/insert/rewalk.ts:119
+
+# head integrated-1
+  === S1 total 238 ms; INDEX incl 3.2 ms 1.34%; INDEX self 3.2 ms 1.34%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 2279 ms; INDEX incl 690.5 ms 30.30%; INDEX self 534.7 ms 23.47%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 373 ms; INDEX incl 192.3 ms 51.49%; INDEX self 99.2 ms 26.56%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 2471 ms; INDEX incl 1084.8 ms 43.91%; INDEX self 633.0 ms 25.62%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S6 total 658 ms; INDEX incl 194.9 ms 29.60%; INDEX self 141.9 ms 21.55%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 76996 ms; INDEX incl 43028.8 ms 55.88%; INDEX self 39739.1 ms 51.61%; splitFace>insertChain 1867.5 ms 2.43%, its index part 1520.1 ms 1.97%
+   self 3261.8 ms 4.24% (garbage collector)
+   ix-self 21465.5 ms 27.88% gridCandidates kernel/index/grid.ts:102 | incl 21541.2 ms 27.98%
+   ix-self 8667.2 ms 11.26% collect kernel/index/query.ts:178 | incl 35565.1 ms 46.19%
+   ix-self 3061.5 ms 3.98% query kernel/index/query.ts:220 | incl 39961.8 ms 51.90%
+   incl 59941.2 ms 77.85% readKerb kernel/arr/kerb.ts:2180
+   incl 2380.1 ms 3.09% splitFace kernel/faces/split.ts:171
+   incl 50629.8 ms 65.76% insertChain kernel/insert/insertChain.ts:1185
+   incl 7389.3 ms 9.60% reparent kernel/insert/rewalk.ts:518
+   incl 14672.5 ms 19.06% rewalk kernel/insert/rewalk.ts:119
+
+# head fusion-4
+  === S1 total 188 ms; INDEX incl 3.1 ms 1.67%; INDEX self 3.1 ms 1.67%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 1882 ms; INDEX incl 532.4 ms 28.29%; INDEX self 404.8 ms 21.51%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 358 ms; INDEX incl 173.2 ms 48.41%; INDEX self 96.0 ms 26.84%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 3361 ms; INDEX incl 1289.3 ms 38.37%; INDEX self 754.8 ms 22.46%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 84982 ms; INDEX incl 49300.8 ms 58.01%; INDEX self 45855.7 ms 53.96%; splitFace>insertChain 2064.2 ms 2.43%, its index part 1662.0 ms 1.96%
+   self 3434.7 ms 4.04% (garbage collector)
+   ix-self 25647.7 ms 30.18% gridCandidates kernel/index/grid.ts:102 | incl 25728.6 ms 30.28%
+   ix-self 9544.9 ms 11.23% collect kernel/index/query.ts:178 | incl 41167.5 ms 48.44%
+   ix-self 3369.9 ms 3.97% query kernel/index/query.ts:220 | incl 45920.2 ms 54.04%
+   incl 70290.4 ms 82.71% readKerb kernel/arr/kerb.ts:2180
+   incl 2569.9 ms 3.02% splitFace kernel/faces/split.ts:171
+   incl 60027.9 ms 70.64% insertChain kernel/insert/insertChain.ts:1185
+   incl 8944.0 ms 10.52% reparent kernel/insert/rewalk.ts:518
+   incl 17320.5 ms 20.38% rewalk kernel/insert/rewalk.ts:119
+
+# head integrated-4
+  === S1 total 206 ms; INDEX incl 4.3 ms 2.11%; INDEX self 4.3 ms 2.11%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 2162 ms; INDEX incl 634.3 ms 29.34%; INDEX self 494.6 ms 22.88%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 375 ms; INDEX incl 170.7 ms 45.54%; INDEX self 100.6 ms 26.83%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 3610 ms; INDEX incl 1427.4 ms 39.54%; INDEX self 837.5 ms 23.20%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S6 total 5218 ms; INDEX incl 2425.7 ms 46.48%; INDEX self 863.5 ms 16.55%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 80341 ms; INDEX incl 44839.4 ms 55.81%; INDEX self 41225.5 ms 51.31%; splitFace>insertChain 1922.5 ms 2.39%, its index part 1583.6 ms 1.97%
+   self 3537.6 ms 4.40% (garbage collector)
+   ix-self 22138.4 ms 27.56% gridCandidates kernel/index/grid.ts:102 | incl 22213.8 ms 27.65%
+   ix-self 8968.7 ms 11.16% collect kernel/index/query.ts:178 | incl 36947.9 ms 45.99%
+   ix-self 3247.0 ms 4.04% query kernel/index/query.ts:220 | incl 41630.9 ms 51.82%
+   incl 62766.7 ms 78.13% readKerb kernel/arr/kerb.ts:2180
+   incl 2429.4 ms 3.02% splitFace kernel/faces/split.ts:171
+   incl 52887.8 ms 65.83% insertChain kernel/insert/insertChain.ts:1185
+   incl 7770.5 ms 9.67% reparent kernel/insert/rewalk.ts:518
+   incl 15725.2 ms 19.57% rewalk kernel/insert/rewalk.ts:119
+
+# BC fusion-1
+  === S1 total 203 ms; INDEX incl 2.6 ms 1.29%; INDEX self 2.6 ms 1.29%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 1959 ms; INDEX incl 510.7 ms 26.07%; INDEX self 350.5 ms 17.89%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 340 ms; INDEX incl 165.2 ms 48.56%; INDEX self 82.4 ms 24.21%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 2553 ms; INDEX incl 1048.0 ms 41.05%; INDEX self 573.4 ms 22.46%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 52287 ms; INDEX incl 23729.7 ms 45.38%; INDEX self 20914.9 ms 40.00%; splitFace>insertChain 1393.6 ms 2.67%, its index part 1095.2 ms 2.09%
+   self 2897.5 ms 5.54% (garbage collector)
+   ix-self 5661.8 ms 10.83% gridCandidates kernel/index/grid.ts:119 | incl 7359.1 ms 14.07%
+   ix-self 5196.9 ms 9.94% collect kernel/index/query.ts:178 | incl 17276.5 ms 33.04%
+   ix-self 2624.3 ms 5.02% query kernel/index/query.ts:220 | incl 20984.0 ms 40.13%
+   ix-self 1697.3 ms 3.25% visitCell kernel/index/grid.ts:103 | incl 1697.3 ms 3.25%
+   incl 39376.1 ms 75.31% readKerb kernel/arr/kerb.ts:2180
+   incl 1880.0 ms 3.60% splitFace kernel/faces/split.ts:171
+   incl 30629.9 ms 58.58% insertChain kernel/insert/insertChain.ts:1185
+   incl 531.4 ms 1.02% reparent kernel/insert/rewalk.ts:518
+   incl 5935.1 ms 11.35% rewalk kernel/insert/rewalk.ts:119
+
+# BC integrated-1
+  === S1 total 205 ms; INDEX incl 3.9 ms 1.92%; INDEX self 3.1 ms 1.52%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 1848 ms; INDEX incl 483.4 ms 26.16%; INDEX self 319.6 ms 17.30%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 349 ms; INDEX incl 158.6 ms 45.39%; INDEX self 81.3 ms 23.27%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 2651 ms; INDEX incl 1025.3 ms 38.68%; INDEX self 559.8 ms 21.12%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S6 total 667 ms; INDEX incl 209.2 ms 31.38%; INDEX self 140.8 ms 21.12%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 65464 ms; INDEX incl 28975.5 ms 44.26%; INDEX self 25319.6 ms 38.68%; splitFace>insertChain 1692.5 ms 2.59%, its index part 1293.0 ms 1.98%
+   self 3262.7 ms 4.98% (garbage collector)
+   ix-self 7642.8 ms 11.67% gridCandidates kernel/index/grid.ts:119 | incl 9276.1 ms 14.17%
+   ix-self 6484.7 ms 9.91% collect kernel/index/query.ts:178 | incl 21188.6 ms 32.37%
+   ix-self 3070.3 ms 4.69% query kernel/index/query.ts:220 | incl 25660.9 ms 39.20%
+   ix-self 1632.7 ms 2.49% visitCell kernel/index/grid.ts:103 | incl 1632.7 ms 2.49%
+   incl 47173.3 ms 72.06% readKerb kernel/arr/kerb.ts:2180
+   incl 2283.5 ms 3.49% splitFace kernel/faces/split.ts:171
+   incl 36686.6 ms 56.04% insertChain kernel/insert/insertChain.ts:1185
+   incl 628.2 ms 0.96% reparent kernel/insert/rewalk.ts:518
+   incl 7174.0 ms 10.96% rewalk kernel/insert/rewalk.ts:119
+
+# BC fusion-4
+  === S1 total 199 ms; INDEX incl 3.8 ms 1.89%; INDEX self 3.8 ms 1.89%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 1862 ms; INDEX incl 490.9 ms 26.36%; INDEX self 341.5 ms 18.34%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 359 ms; INDEX incl 164.6 ms 45.86%; INDEX self 91.3 ms 25.42%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 3165 ms; INDEX incl 1179.8 ms 37.28%; INDEX self 630.3 ms 19.92%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 55928 ms; INDEX incl 25620.9 ms 45.81%; INDEX self 22440.9 ms 40.12%; splitFace>insertChain 1532.2 ms 2.74%, its index part 1143.3 ms 2.04%
+   self 2885.5 ms 5.16% (garbage collector)
+   ix-self 6370.3 ms 11.39% gridCandidates kernel/index/grid.ts:119 | incl 8074.3 ms 14.44%
+   ix-self 5505.7 ms 9.84% collect kernel/index/query.ts:178 | incl 18849.0 ms 33.70%
+   ix-self 2739.4 ms 4.90% query kernel/index/query.ts:220 | incl 22774.8 ms 40.72%
+   ix-self 1704.0 ms 3.05% visitCell kernel/index/grid.ts:103 | incl 1704.0 ms 3.05%
+   incl 42709.8 ms 76.37% readKerb kernel/arr/kerb.ts:2180
+   incl 2002.4 ms 3.58% splitFace kernel/faces/split.ts:171
+   incl 33539.2 ms 59.97% insertChain kernel/insert/insertChain.ts:1185
+   incl 579.2 ms 1.04% reparent kernel/insert/rewalk.ts:518
+   incl 6574.9 ms 11.76% rewalk kernel/insert/rewalk.ts:119
+
+# BC integrated-4
+  === S1 total 195 ms; INDEX incl 3.5 ms 1.77%; INDEX self 3.5 ms 1.77%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S3 total 2035 ms; INDEX incl 489.0 ms 24.03%; INDEX self 344.6 ms 16.94%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S4 total 335 ms; INDEX incl 152.9 ms 45.66%; INDEX self 78.0 ms 23.29%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S5 total 3371 ms; INDEX incl 1218.6 ms 36.15%; INDEX self 652.7 ms 19.36%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S6 total 4901 ms; INDEX incl 2057.1 ms 41.97%; INDEX self 529.6 ms 10.81%; splitFace>insertChain 0.0 ms 0.00%, its index part 0.0 ms 0.00%
+  === S8 total 64478 ms; INDEX incl 28748.7 ms 44.59%; INDEX self 24904.8 ms 38.63%; splitFace>insertChain 1665.5 ms 2.58%, its index part 1292.7 ms 2.00%
+   self 3262.2 ms 5.06% (garbage collector)
+   ix-self 7426.6 ms 11.52% gridCandidates kernel/index/grid.ts:119 | incl 9033.8 ms 14.01%
+   ix-self 6208.6 ms 9.63% collect kernel/index/query.ts:178 | incl 21124.7 ms 32.76%
+   ix-self 3003.8 ms 4.66% query kernel/index/query.ts:220 | incl 25641.4 ms 39.77%
+   ix-self 1607.3 ms 2.49% visitCell kernel/index/grid.ts:103 | incl 1607.3 ms 2.49%
+   incl 46648.5 ms 72.35% readKerb kernel/arr/kerb.ts:2180
+   incl 2232.9 ms 3.46% splitFace kernel/faces/split.ts:171
+   incl 36162.5 ms 56.09% insertChain kernel/insert/insertChain.ts:1185
+   incl 625.4 ms 0.97% reparent kernel/insert/rewalk.ts:518
+   incl 7351.7 ms 11.40% rewalk kernel/insert/rewalk.ts:119

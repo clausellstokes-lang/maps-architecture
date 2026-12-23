@@ -3,9 +3,10 @@
 // Readings: C-0185.
 //
 // * removeEdges(tx, ref, profiles?) strips (role, entity) from the ref's edges — a StretchRef's only, after cut knots at
-//   its ends — or, for a VertexRef, that vertex role row; edges left with no row are deleted; then re-levelling and
-//   dissolution. A profiled chain's cut knots need the profile's values, which live in the entity's record, so the
-//   caller hands the profiles and receives the remaining part's (C-0185 (9)).
+//   its ends — or, for a VertexRef, that vertex role row (never the kernel-internal `shape`: a programming error); edges
+//   left with no row are deleted; then re-levelling and dissolution. A profiled chain's cut knots need the profile's
+//   values, which live in the entity's record, so the caller hands the profiles and receives the remaining part's
+//   (C-0185 (9)).
 // * clearFiner(tx, faces, level) removes the content finer than `level` inside the faces under §3.3's clear rule:
 //   finer faces an earlier stage made (stage rank below `rederivesFrom`'s) are kept content, never removed and never
 //   reported; locked or pinned owners are M2a's, so the conflict list is wired and empty (§4b).
@@ -264,6 +265,7 @@ export function removeEdges(o: Overlay, ref: ChainRef | EdgeSetRef | StretchRef 
 }
 
 function removeEdgesIn(o: Overlay, ref: ChainRef | EdgeSetRef | StretchRef | VertexRef, profiles: readonly AnyProfile[]): KernelResult<RemoveResult> {
+  check(isStretch(ref) || ref.role !== 'shape', 'removeEdges strips no shape row: the role is kernel-internal, kept or stripped by the re-levelling alone (§2.2 rule 3)');
   const { t, refused } = enterWriter<RemoveResult>(o);
   if (refused !== null) return refused;
   const p = t.plat;
@@ -443,6 +445,8 @@ function retypeEdgesIn(
       for (const r of rowsOn(p, 'vertex', v)) {
         if (R.entity[r] !== hFrom || roleInfo(R.kind[r]).knot) continue;
         strip.add(r);
+        // A `shape` row `to` already holds there (its own point where the two chains cross) stands for both.
+        if (R.kind[r] === roleId('shape') && hTo >= 0 && rowsOfKey(p, R.kind[r], hTo, 0).some((q) => rowElement(p, q) === v)) continue;
         adds.push({ element: v, role: R.kind[r], entity: rekey.to, ordinal: R.ordinal[r], level: R.level[r] as Level });
       }
     }

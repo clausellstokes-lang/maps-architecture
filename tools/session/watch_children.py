@@ -7,7 +7,9 @@ The managing seat keeps workflows/lane-prompts/session-seats/children/live.json 
   {"parent": "session_…", "design_branch": "claude/…", "silent_minutes": 90, "terminal_minutes": 45,
    "children": [{"letter": "CW", "session": "session_…", "branch": "wip/child-a06s8e", "created": "2026-11-09T20:40:04Z",
                  "lanes": ["build/M0-a-06-fix-s8", "check/M0-a-06-close-s8"]}]}
-A child is in the table from its creation until the managing seat has landed (or re-launched) its round.
+A child is watched from its creation until the managing seat has landed (or re-launched) its round: an entry whose "state"
+starts with "landed" or "done" is skipped. An entry's own "silent_minutes" replaces the table's (a spec child that measures
+for hours before its first draft).
 
 For each child the script fetches its branch and reads (a) the newest snapshot commit's time and (b) the newest line of
 its lanes in docs/lane-events.log written after its creation. It prints one line per child and then exactly one verdict:
@@ -66,12 +68,12 @@ def main():
         table = json.loads(out)
     silent = int(table.get('silent_minutes', 90)) * 60
     terminal = int(table.get('terminal_minutes', 45)) * 60
-    kids = table.get('children', [])
+    kids = [k for k in table.get('children', []) if not str(k.get('state', '')).startswith(('landed', 'done'))]
     alerts = []
     stamp = time.strftime('%Y-%m-%d %H:%MZ', time.gmtime(now))
     for k in kids:
         letter, branch, lanes = k['letter'], k['branch'], k['lanes']
-        created = epoch(k['created'], '%Y-%m-%dT%H:%M:%SZ')
+        created = epoch(k['created'], '%Y-%m-%dT%H:%M:%SZ' if k['created'].count(':') == 2 else '%Y-%m-%dT%H:%MZ')
         if not a.no_fetch:
             git(a.repo, 'fetch', '-q', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}')
         rc, out, _ = git(a.repo, 'log', '-1', '--format=%ct', f'origin/{branch}')
@@ -101,7 +103,7 @@ def main():
         print(desc)
         if term and now - term[0] > terminal:
             alerts.append(f'{letter} ({k["session"]}, {branch}) TERMINAL line standing {(now - term[0]) // 60} min with the child still in the table: {term[1][:260]}')
-        elif not term and now - life > silent:
+        elif not term and now - life > int(k.get('silent_minutes', silent // 60)) * 60:
             alerts.append(f'{letter} ({k["session"]}, {branch}) SILENT {age} min (no snapshot commit and no lane line; last: {last_line[:200] or "nothing since its creation"})')
     if alerts:
         for x in alerts:

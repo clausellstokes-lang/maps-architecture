@@ -5,7 +5,7 @@
 // B's `code` names; each folder index's runtime names are its line's `code` names, and its other exported names
 // (types, read from its source with the TypeScript compiler, `export type *` followed) its line's *italic* names. An
 // added alias fails by name. The one excuse is AFTER_APPENDIX_B below: the names exported since the appendix was
-// generated, a list that only shrinks.
+// brought up to date, a list that only shrinks. It is empty.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as barrel from '../../src/index.js';
@@ -41,14 +41,11 @@ const FOLDERS: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
 };
 
 /**
- * The names exported after Appendix B was generated (2026-10-07; "a name added to the kernel after this date is not
- * listed here until the document is regenerated"), by folder, with the rows that added them: tx's stage image, its
- * three functions and its type (C-0287, C-0299). The list only shrinks: a name here must be missing from Appendix B,
- * so a regeneration that lists it fails this test until the name leaves the list. No other name is excused.
+ * The names exported after Appendix B was last brought up to date (2026-12-22), by folder, each with the row that added
+ * it. EMPTY: tx's stage image, the four names it held (C-0287, C-0299), stands in the appendix. The list only shrinks: a
+ * name here must be missing from Appendix B, so an appendix that lists it fails this test until the name leaves the list.
  */
-const AFTER_APPENDIX_B: Readonly<Record<string, { readonly values: readonly string[]; readonly types: readonly string[] }>> = {
-  tx: { values: ['restoreGeneration', 'restoreSavepoint', 'takeSavepoint'], types: ['Savepoint'] },
-};
+const AFTER_APPENDIX_B: Readonly<Record<string, { readonly values: readonly string[]; readonly types: readonly string[] }>> = {};
 const afterOf = (folder: string, kind: 'values' | 'types'): readonly string[] => AFTER_APPENDIX_B[folder]?.[kind] ?? [];
 
 /** One folder's line of Appendix B: `- **folder** (n values, m types): `value`, …, *Type*, ….` */

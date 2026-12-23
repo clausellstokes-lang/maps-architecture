@@ -1,6 +1,6 @@
 // The plugin's wiring (C-0060, M0.md §4): the tree's ESLint configuration applies the model rule set to the five model
 // packages' sources (and to the digest closure beyond them), dependency-direction to packages/ and bench/,
-// repository-path to every linted file and no-bare-pnpm's spawn part to scripts/ and tools/ — each over every code
+// repository-path to every linted file and no-bare-pnpm's spawn part to scripts/, tools/ and bench/ — each over every code
 // extension (C-0128); a test-kit file at any depth is test-kit code (C-0127 (1)). The digest closure walk is built now
 // and seeded with the model packages (the labels / render seeds are M1's), and its files outside the model packages are
 // linted under the model rule set: plat/'s closure has none at M0, so that entry is proved on a fixture closure built
@@ -67,7 +67,7 @@ describe('the tree configuration (eslint.config.js with configs.recommended)', (
     const graph = ['dependency-direction', 'repository-path'];
     for (const ext of CODE_EXTENSIONS) {
       expect(await platRules(`packages/testkit/src/zz/x.${ext}`), `testkit .${ext}`).toEqual(graph);
-      expect(await platRules(`bench/src/zz/x.${ext}`), `bench .${ext}`).toEqual(graph);
+      expect(await platRules(`bench/src/zz/x.${ext}`), `bench .${ext}`).toEqual(['dependency-direction', 'no-bare-pnpm', 'repository-path']);
       expect(await platRules(`tools/zz/x.${ext}`), `tools .${ext}`).toEqual(['no-bare-pnpm', 'repository-path']);
       expect(await platRules(`scripts/x.${ext}`), `scripts .${ext}`).toEqual(['no-bare-pnpm', 'repository-path']);
     }
@@ -79,10 +79,18 @@ describe('the tree configuration (eslint.config.js with configs.recommended)', (
     expect(await platRules('packages/testkit/src/oracles/index.ts')).toEqual(graph);
     expect(await platRules('packages/testkit/test/kernel/zz-folder/x.test.ts')).toEqual(graph);
     expect(await platRules('packages/testkit/test/layout/zz-folder/x.test.ts')).toEqual(graph);
-    expect(await platRules('bench/src/calibrate/index.ts')).toEqual(graph);
+    expect(await platRules('bench/src/calibrate/index.ts')).toEqual(['dependency-direction', 'no-bare-pnpm', 'repository-path']);
     expect(await platRules('tools/landed/landed.mjs')).toEqual(['no-bare-pnpm', 'repository-path']);
     expect(await platRules('scripts/lint.mjs')).toEqual(['no-bare-pnpm', 'repository-path']);
     expect(await platRules('eslint.config.js')).toEqual(['repository-path']);
+  }, LINT_TIMEOUT);
+
+  it('refuses a bare pnpm started as a process in a script, a tool and a bench, source and test alike; corepack pnpm passes (C-0093 (b), J840)', async () => {
+    const code = "import { spawnSync } from 'node:child_process';\nspawnSync('corepack', ['pnpm', 'test']);\nspawnSync('pnpm', ['test']);\nspawnSync('sh', ['-c', 'pnpm test']);\n";
+    for (const rel of ['scripts/zz.mjs', 'tools/zz/x.mjs', 'bench/src/zz/x.ts', 'bench/test/zz/x.test.ts', 'bench/src/zz/x.mjs']) {
+      expect(await lintAt(rel, code), rel).toEqual(['3 plat/no-bare-pnpm', '4 plat/no-bare-pnpm']);
+    }
+    expect(await lintAt('packages/testkit/src/zz/x.ts', code)).toEqual([]);
   }, LINT_TIMEOUT);
 
   it('ignores the lint fixtures and the vendored libraries in the tree lint (the probe and the scan read them)', async () => {
@@ -187,6 +195,7 @@ describe('the digest closure', () => {
       'shared/deeper.ts': 'export const deeper = 2;\n',
       'tools/unrelated.ts': 'export const u = 3;\n',
       'vendor/flatbush@4.6.2/package.json': '{}\n',
+      'vendor/flatbush@4.6.2/index.js': 'export default 1;\n',
       // every code extension seeds the walk and is followed (C-0128): TypeScript's `.js` spelling names a `.tsx`
       'packages/site/src/extra.mts': "export { t } from '../../../shared/view.js';\n",
       'shared/view.tsx': "export { c } from './legacy.cjs';\nexport const t = 4;\n",
@@ -198,6 +207,7 @@ describe('the digest closure', () => {
     expect(c.files).toContain('packages/kernel/src/num/index.ts');
     expect(c.files).not.toContain('tools/unrelated.ts');
     expect(c.vendored).toEqual(['flatbush']);
+    expect(c.unjudged).toEqual([]);
     expect(c.external).toEqual(['left-pad']);
   }, LINT_TIMEOUT);
 

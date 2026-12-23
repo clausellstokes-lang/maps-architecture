@@ -1,0 +1,61 @@
+diff --git a/plat/packages/kernel/src/tx/tx.ts b/plat/packages/kernel/src/tx/tx.ts
+index 5fa56a27..c9d848cd 100644
+--- a/plat/packages/kernel/src/tx/tx.ts
++++ b/plat/packages/kernel/src/tx/tx.ts
+@@ -456,6 +456,11 @@ function roleProblems(t: OpenTx, keys: readonly RoleKey[]): string[] {
+     }
+     const branch = [...deg.values()].some((d) => d > 2);
+     const parts = new Set([...parent.keys()].map(find)).size;
++    if (branch) {
++      const XX = p.vertices.x, YY = p.vertices.y;
++      const bad = [...deg.entries()].filter(([, d]) => d > 2).map(([v]) => ({ v: [XX[v], YY[v]], nb: pairs.filter((e) => O[2 * e] === v || O[2 * e + 1] === v).map((e) => { const w = O[2 * e] === v ? O[2 * e + 1] : O[2 * e]; return [XX[w], YY[w]]; }) }));
++      (globalThis as { zzBranch?: unknown[] }).zzBranch?.push({ role: k.role, entity: k.entity, bad, edges: pairs.map((e) => [XX[O[2 * e]], YY[O[2 * e]], XX[O[2 * e + 1]], YY[O[2 * e + 1]]]) });
++    }
+     if (branch) out.push(`(${k.role}, ${k.entity}) branches: a linear role forms simple chains or rings (§3.10 role consistency)`);
+     if (declared !== null && parts > declared) out.push(`(${k.role}, ${k.entity}) lies in ${parts} parts, more than the ${declared} it declares (§3.10 role consistency; split it by rekey first, §3.4)`);
+   }
+diff --git a/plat/packages/layout/src/backbone/commit.ts b/plat/packages/layout/src/backbone/commit.ts
+index c9d86cac..d4797336 100644
+--- a/plat/packages/layout/src/backbone/commit.ts
++++ b/plat/packages/layout/src/backbone/commit.ts
+@@ -627,6 +627,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
+       workLimit: opts.workLimit ?? s4WorkLimit(vertices, 2 * g.chains.length + 2),
+     });
+   };
++  (globalThis as { zzS4?: (x: unknown) => void }).zzS4?.({ routes, opts: { ...opts, tables: undefined }, ways: wayChains.map((run, wi) => ({ id: wayIds[wi], route: g.routes[wayRoute[wi]].id, chains: run.map((x) => ({ ...x, nodes: g.chains[x.chain].nodes.map((n) => ({ ...g.nodes[n] })), course: course(x.chain), raw: raw[x.chain], level: level[x.chain], routes: g.chains[x.chain].routes.map((ri) => g.routes[ri].id) })) })) });
+   let committed = submit(course);
+   let spines = g.chains.map((c) => course(c.index));
+   if (!committed.ok && committed.code !== 'E_WORK_LIMIT') {
+diff --git a/plat/packages/layout/src/backbone/graph.ts b/plat/packages/layout/src/backbone/graph.ts
+index 847e4eda..2b536d9d 100644
+--- a/plat/packages/layout/src/backbone/graph.ts
++++ b/plat/packages/layout/src/backbone/graph.ts
+@@ -356,7 +356,27 @@ export function foldParallel(routes: readonly S4Route[], sepCm: (r: S4Route) =>
+             // loop is cut as the merge's rewrite cuts it, so the part stays a simple path (a splice that only repeats
+             // a point in place — its join on the earlier part's vertex — is kept as it is: no loop, no edge).
+             const spliced: RoutePoint[] = [...pts.slice(0, j), ...along.map((x) => ({ at: x.at, ...(x.pin === undefined ? {} : { pin: x.pin }), ...(x.pinId === undefined ? {} : { pinId: x.pinId }), ...(x.pinOrdinal === undefined ? {} : { pinOrdinal: x.pinOrdinal }) })), ...pts.slice(k + 1)];
+-            const rewritten = revisits(spliced) ? cutLoops(spliced) : spliced;
++            let rewritten = revisits(spliced) ? cutLoops(spliced) : spliced;
++            // SCRATCH EXPERIMENT (never committed): cut the loop at a crossing of the course with itself
++            if (process.env.ZZ_CUT === '1') {
++              for (let again = true; again; ) {
++                again = false;
++                outer: for (let u = 0; u + 1 < rewritten.length; u += 1) {
++                  for (let w = u + 2; w + 1 < rewritten.length; w += 1) {
++                    const same = (x: LatticePoint, y: LatticePoint): boolean => x.x === y.x && x.y === y.y;
++                    const [q0, q1, q2, q3] = [rewritten[u].at, rewritten[u + 1].at, rewritten[w].at, rewritten[w + 1].at];
++                    if (same(q0, q1) || same(q2, q3) || same(q1, q2) || same(q0, q3) || same(q0, q2) || same(q1, q3)) continue;
++                    if (segmentsMeet(q0, q1, q2, q3)) {
++                      const cut = rewritten.slice(u + 1, w + 1);
++                      (globalThis as { zzCut?: (x: unknown) => void }).zzCut?.({ route: r.id, u, w, n: rewritten.length, cut: cut.map((x) => [x.at.x, x.at.y, x.pin ?? null, x.held ?? null]), from: rewritten[u].at, to: rewritten[w + 1].at, avoid: avoid.some((z) => meets(rewritten[u].at, rewritten[w + 1].at, z)) });
++                      rewritten = [...rewritten.slice(0, u + 1), ...rewritten.slice(w + 1)];
++                      again = true;
++                      break outer;
++                    }
++                  }
++                }
++              }
++            }
+             const spans: { at: number; bridge: string }[] = [];
+             for (let m = 0; m + 1 < rewritten.length; m += 1) {
+               const a = rewritten[m];

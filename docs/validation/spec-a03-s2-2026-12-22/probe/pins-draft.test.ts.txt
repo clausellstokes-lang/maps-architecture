@@ -1,0 +1,36 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { attachIndex, createGrid, gridCandidates, indexOf, itemKey, ITEM_EDGE, ITEM_FACE, ITEM_VERTEX, query, type Box, type SpatialIndex } from '../../src/index/index.js';
+import { gridPut } from '../../src/index/grid.js';
+import { buildArena, CELLS, QUARTERS } from './support.js';
+const RealSet = globalThis.Set;
+const realPush = Array.prototype.push; // eslint-disable-line @typescript-eslint/unbound-method
+afterEach(() => { globalThis.Set = RealSet; Array.prototype.push = realPush; });
+const wide: Box = { minX: 0, minY: 0, maxX: 350, maxY: 350 };
+describe('pins', () => {
+  it('P1 no Set per call; an item in 16 cells once', () => {
+    const g = createGrid(100);
+    for (let i = 0; i < 40; i++) gridPut(g, itemKey(ITEM_EDGE, i), 0, wide);
+    let made = 0; let pushes = 0;
+    globalThis.Set = class<T> extends RealSet<T> { constructor(x?: Iterable<T> | null) { super(x ?? []); made++; } } as unknown as SetConstructor;
+    Array.prototype.push = function (this: unknown[], ...x: unknown[]): number { pushes++; return Reflect.apply(realPush, this, x); };
+    const got = gridCandidates(g, wide);
+    globalThis.Set = RealSet; Array.prototype.push = realPush;
+    expect(got.length).toBe(40); expect([made, pushes]).toEqual([0, 40]);
+  });
+  it('P2 kinds sharing a slot, repeated calls, two grids, a slot past the marks', () => {
+    const a = createGrid(100); const b = createGrid(100); 
+    const keys = ([ITEM_VERTEX, ITEM_EDGE, ITEM_FACE] as const).flatMap((k) => [7, 1023, 1024, 2047, 2048, 2049, 5000 + k * 3000].map((s) => itemKey(k, s))).sort((x, y) => x - y);
+    for (const g of [a, b]) { for (const k of keys) gridPut(g, k, 0, wide); for (let i = 0; i < 20; i++) gridPut(g, itemKey(ITEM_VERTEX, 100 + i), 0, { minX: 9000, minY: 9000, maxX: 9000, maxY: 9000 }); }
+    for (const g of [a, b, a]) expect(gridCandidates(g, wide).sort((x, y) => x - y)).toEqual(keys);
+  });
+  it('P3 a faces-only query reads its own level alone, a mixed one every level', () => {
+    const { plat: p } = buildArena(QUARTERS); attachIndex(p, { gridCellCm: CELLS }); const idx = indexOf(p);
+    const read: number[] = [];
+    p.index = { ...idx, levels: new Proxy(idx.levels, { get: (t, k) => { if (typeof k === 'string' && /^\d$/.test(k)) read.push(Number(k)); return Reflect.get(t, k) as unknown; } }) } as SpatialIndex;
+    const box = { minX: -5000, minY: -5000, maxX: 5000, maxY: 5000 };
+    const only = query(p, p.key, 2, box, { faces: true }).faces; expect([...new RealSet(read)]).toEqual([2]);
+    read.length = 0; const all = query(p, p.key, 2, box).faces; expect([...new RealSet(read)]).toEqual([0, 1, 2]);
+    for (const kinds of [{ vertices: true }, { edges: true }, { vertices: true, faces: true }, { edges: true, faces: true }]) { read.length = 0; query(p, p.key, 2, box, kinds); expect([...new RealSet(read)]).toEqual([0, 1, 2]); }
+    expect(only).toEqual(all); expect(only.length).toBeGreaterThan(0);
+  });
+});

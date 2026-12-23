@@ -6,6 +6,9 @@
 # landed:verify, NEAR at full strength, RELATED@1000 over the landing's sources on the merged tree (one fuzz seed for the
 # whole run, recorded), then the tree's DISK-READING tests RELATED did not run, at 1 000 runs (J812: a test that reads sources
 # from disk is invisible to RELATED), then the strength-gated test files RELATED reached, at FULL strength (J793), by cell (J798).
+# ONE GATE IN n CONTAINERS (J845): a NAME that ends in -p<i>of<n> (for example hydro-p2of3) runs part i of n: every n-th file of
+# RELATED's list and of the disk-reading list and every n-th full-strength cell; install and build in every part, lint, the content
+# scan, landed:verify and NEAR in part 1 only. Each part has a seed of its own, recorded; THE GATE IS GREEN ONLY WHEN ALL n PARTS ARE.
 export PATH=/root/.local/bin:/opt/node24/bin:$PATH
 HERE=$(cd "$(dirname "$0")" && pwd)
 N=$1; C=$2; W=$3; NEAR=$(echo $4 | tr ',' ' '); shift 4
@@ -20,9 +23,19 @@ if [ ! -d $G/plat ]; then git worktree add -q --detach $G $C || { echo "worktree
 [ "$(git -C $G rev-parse --short HEAD)" = "$(git rev-parse --short $C)" ] || { echo "worktree is not at $C" >> $G.sum; exit 1; }
 cd $G/plat
 has() { grep -q "^$1" $G.sum; }
+PI=1; PN=1; [[ "$N" =~ -p([0-9]+)of([0-9]+)$ ]] && { PI=${BASH_REMATCH[1]}; PN=${BASH_REMATCH[2]}; }
+[ "$PI" -ge 1 ] && [ "$PI" -le "$PN" ] || { echo "no part $PI of $PN" >> $G.sum; exit 1; }
+part() { awk -v i="$PI" -v n="$PN" '(NR - 1) % n == i - 1'; }   # every n-th line, from the i-th
+if [ "$PN" -gt 1 ]; then
+  has 'part ' || echo "part $PI of $PN: every ${PN}th file of the lists below, from the ${PI}th" >> $G.sum
+  if [ "$PI" -gt 1 ]; then
+    for step in 'lint rc=' 'content-scan rc=' 'verify rc=' 'near ('; do has "$step" || echo "$step part 1 runs it" >> $G.sum; done
+  fi
+fi
 for f in $NEAR $SRCS; do [ -e "$f" ] || { echo "path not found in the tree: $f" >> $G.sum; exit 1; }; done
 has 'install rc=' || { corepack pnpm install --frozen-lockfile --offline > $G.log 2>&1 || PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 corepack pnpm install --frozen-lockfile >> $G.log 2>&1; echo "install rc=$?" >> $G.sum; }
 has 'lint rc=' || { corepack pnpm lint >> $G.log 2>&1; echo "lint rc=$? $(grep -c 'probe-red ok' $G.log) probe-red-ok" >> $G.sum; }
+has 'content-scan rc=' || { corepack pnpm scan > $G.content.log 2>&1; echo "content-scan rc=$? $(grep -m1 ' hits (' $G.content.log)" >> $G.sum; }   # J844: 0 unreviewed hits
 has 'build rc=' || { corepack pnpm build >> $G.log 2>&1; echo "build rc=$?" >> $G.sum; }
 has 'verify rc=' || { corepack pnpm landed:verify -- flow-7 > $G.verify.log 2>&1; echo "verify rc=$? $(tail -1 $G.verify.log)" >> $G.sum; }
 has 'near (' || { corepack pnpm exec vitest run --maxWorkers=$W $NEAR > $G.near.log 2>&1
@@ -42,10 +55,12 @@ d=json.load(open(sys.argv[1])); root=sys.argv[2].rstrip('/')+'/'
 for n in sorted({t['name'] for t in d['testResults']}): print(n[len(root):] if n.startswith(root) else n)   # a file once, though two projects run it
 PY
   fi
-  TOTAL=$(wc -l < $G.related.list)
-  [ "$TOTAL" -gt 0 ] || { echo "related: empty file list" >> $G.sum; exit 1; }
-  split -l 12 -d -a 3 $G.related.list $G.rel/chunk.
+  [ -s $G.related.list ] || { echo "related: empty file list" >> $G.sum; exit 1; }
+  part < $G.related.list > $G.related.part
+  TOTAL=$(wc -l < $G.related.part)
+  [ "$TOTAL" -eq 0 ] || split -l 12 -d -a 3 $G.related.part $G.rel/chunk.
   for ch in $G.rel/chunk.???; do
+    [ -e "$ch" ] || continue
     i=${ch##*.}
     [ -f $G.rel/$i.rc ] && continue
     PLAT_FUZZ_RUNS=1000 corepack pnpm exec vitest run --passWithNoTests --maxWorkers=$W --reporter=default --reporter=json --outputFile=$G.rel/$i.json $(tr '\n' ' ' < $ch) > $G.rel/$i.log 2>&1
@@ -86,11 +101,12 @@ if ! has 'scans@1000 ('; then
     python3 $HERE/scan-list.py > $G.scan.all   # the tests that read SOURCES from disk (not those that read only fixtures)
     if [ -s $G.related.list ]; then grep -vxFf $G.related.list $G.scan.all > $G.scan.list; else cp $G.scan.all $G.scan.list; fi
   fi
-  STOTAL=$(wc -l < $G.scan.list)
+  part < $G.scan.list > $G.scan.part
+  STOTAL=$(wc -l < $G.scan.part)
   if [ "$STOTAL" -eq 0 ]; then
-    echo "scans@1000 (the source-reading tests RELATED did not run: none left — all $(wc -l < $G.scan.all) were on the RELATED path) rc=0" >> $G.sum
+    echo "scans@1000 (the source-reading tests RELATED did not run: none left for this part — $(wc -l < $G.scan.list) of $(wc -l < $G.scan.all) were not on the RELATED path) rc=0" >> $G.sum
   else
-    [ -f $G.scan/chunk.000 ] || split -l 12 -d -a 3 $G.scan.list $G.scan/chunk.
+    [ -f $G.scan/chunk.000 ] || split -l 12 -d -a 3 $G.scan.part $G.scan/chunk.
     for ch in $G.scan/chunk.???; do
       i=${ch##*.}
       [ -f $G.scan/$i.rc ] && continue
@@ -138,8 +154,9 @@ if ! has 'full-only'; then
     job s5-commits $f 'the S5 sources that commit'; job s5-later-rungs $f 'later rungs'
   fi
   grep -q 'arr-bands/representation.test.ts' $LIST 2>/dev/null && job representation packages/testkit/test/kernel/arr-bands/representation.test.ts ''
+  part < $G.full/jobs.tsv > $G.full/part.tsv; mv $G.full/part.tsv $G.full/jobs.tsv
   if [ ! -s $G.full/jobs.tsv ]; then
-    echo "full-only: none of the three strength-gated files is on the RELATED path" >> $G.sum
+    echo "full-only: none of the strength-gated files on the RELATED path falls to this part (part $PI of $PN)" >> $G.sum
   else
     run1() {
       n=$1

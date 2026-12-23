@@ -1,0 +1,40 @@
+--- /home/user/maps-scratch/spec-wt/plat/packages/kernel/test/facade/stubs.test.ts	2026-12-22 19:19:52.350510304 +0000
++++ /home/user/maps-scratch/proto/plat/packages/kernel/test/facade/stubs.test.ts	2026-12-22 19:47:34.668106569 +0000
+@@ -153,8 +153,12 @@
+   const literal = (t: string): void => {
+     for (const m of t.matchAll(REFUSAL_TEXT)) out.push(m[2]);
+   };
+-  const visit = (n: ts.Node): void => {
++  const alias = (n: ts.Node): void => {
+     if (ts.isImportSpecifier(n) && helpers.has((n.propertyName ?? n.name).text)) local.add(n.name.text);
++    ts.forEachChild(n, alias);
++  };
++  alias(sf);
++  const visit = (n: ts.Node): void => {
+     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) literal(n.text);
+     if (ts.isTemplateExpression(n)) for (const t of [n.head.text, ...n.templateSpans.map((s) => s.literal.text)]) literal(t);
+     if (ts.isCallExpression(n) && local.has(calleeName(n.expression))) {
+@@ -287,6 +291,15 @@
+     ]);
+   });
+ 
++  it('each member cites the choices rows that decided it', () => {
++    expect(Object.fromEntries(STUB_TABLE.map((s) => [s.member, s.choices]))).toEqual({
++      'geom.transientArena': ['C-0041'], 'geom.readBack': ['C-0041'], 'geom.release': ['C-0041'], 'KernelTx.key (a TransientKey)': ['C-0041', 'C-0185'],
++      'geom.resolveVertexAt': ['C-0089'], pool: ['C-0220'], 'geom.claimSubFace (the score form)': ['C-0192'], 'KernelTx.clearRegion': ['C-0185'],
++      'KernelTx.prepared': ['C-0169', 'C-0185'], 'geom.sampleProfile (an Order-valued stretch-state profile)': ['C-0045', 'C-0185'],
++      'encodeArena (a route that is a loop off one vertex)': ['C-0207'], 'Plat.frame (replaceable)': [], 'PlatKey.part (multi-part arenas)': [],
++    });
++  });
++
+   it('every notBuilt(\'…\') the kernel\'s sources throw is a refused row\'s site with its milestone, and every site throws it', () => {
+     const thrown = new Set<string>();
+     const files = sources(SRC)
+@@ -325,6 +338,7 @@
+     const helpers = new Set(['notBuilt', ...refusalHelpers('planted.ts', planted)]);
+     expect([...helpers].sort()).toEqual(['notBuilt', 'refuse']);
+     expect(refusalSites('planted.ts', planted, helpers)).toEqual(['M1', 'M2a', 'M2b', 'M3a', 'M4', 'M6-P', 'M6-U', 'M1', '?12', '?13']);
++    expect(refusalSites('late.ts', "export function k(): never { return late('M4', 'above its import'); }\nimport { notBuilt as late } from './state.js';", new Set(['notBuilt']))).toEqual(['M4']);
+     // the helper's own parametrised text is no site; a comment that names a refusal is none either
+     expect(refusalSites('helper.ts', "// notBuilt('M1'): a comment\nexport function notBuilt(m: string): never { throw new Error(`notBuilt('${m}')`); }", new Set(['notBuilt']))).toEqual([]);
+   });

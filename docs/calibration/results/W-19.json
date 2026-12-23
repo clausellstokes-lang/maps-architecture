@@ -1,0 +1,128 @@
+{
+ "id": "W-19",
+ "status": "landed",
+ "date": "2026-12-22",
+ "seat": "m1/W-19-exit (Opus 5.6, research-side)",
+ "record": "E23-seat-ledger.md",
+ "rule": "a dated section 2 row for every seat that writes or checks anything in plat/ (the ledger's words; ruling F3 of J823), no later than its LANDED line",
+ "laneKeysSearched": 117,
+ "seatsOwingARow": 4,
+ "missingRows": 0,
+ "seats": [
+  {
+   "seat": "m1/W-18-check",
+   "row": "L-0875",
+   "rowDate": "2026-12-22",
+   "landedRecord": "m1-W-18-check.json",
+   "recordUtc": "2026-12-22T16:58:24.251Z",
+   "landedLine": "2026-12-22 16:58"
+  },
+  {
+   "seat": "m1/W-19-exit",
+   "row": "L-0877",
+   "rowDate": "2026-12-22",
+   "landedRecord": "m1-W-19-exit.json",
+   "recordUtc": "2026-12-22T17:09:44.045Z",
+   "landedLine": "pending"
+  },
+  {
+   "seat": "m1/W-20-check",
+   "row": "L-0876",
+   "rowDate": "2026-12-22",
+   "landedRecord": "m1-W-20-check.json",
+   "recordUtc": "2026-12-22T17:02:52.512Z",
+   "landedLine": "2026-12-22 17:02"
+  },
+  {
+   "seat": "m1/W-20-place",
+   "row": "L-0874",
+   "rowDate": "2026-12-22",
+   "landedRecord": "m1-W-20-place.json",
+   "recordUtc": "2026-12-22T16:54:39.484Z",
+   "landedLine": "2026-12-22 16:55"
+  }
+ ],
+ "seatsNote": "landedLine 'pending' is this lane's own: its LANDED line follows this file; one placing seat took three roles and signs one row",
+ "section3": {
+  "report": "D-0001",
+  "seat": "m1/W-18-check",
+  "digestFilesNamedWithCurrentHashes": 10
+ },
+ "section4": {
+  "record": "G-0001",
+  "seat": "m1/W-20-place",
+  "sha256EqualsDenylist": true
+ },
+ "crossingRecords": {
+  "count": 13,
+  "fileExistsAndSha256Equal": 13,
+  "checkerSeatIsARealRowOfTheAppendingSeat": 13,
+  "bySeat": {
+   "L-0875": 10,
+   "L-0876": 3
+  }
+ },
+ "landedVerifyItem": {
+  "m1-W-20-place": 0,
+  "m1-W-18-check": 0,
+  "m1-W-20-check": 0,
+  "m1-W-19-exit": 0
+ },
+ "controls": [
+  {
+   "planted": "row removed",
+   "problemsNamed": 11,
+   "caught": true
+  },
+  {
+   "planted": "one sha changed",
+   "problemsNamed": 3,
+   "caught": true
+  },
+  {
+   "planted": "row dated a day late",
+   "problemsNamed": 1,
+   "caught": true
+  },
+  {
+   "planted": "G row removed",
+   "problemsNamed": 1,
+   "caught": true
+  },
+  {
+   "planted": "D row removed",
+   "problemsNamed": 1,
+   "caught": true
+  },
+  {
+   "planted": "record gone",
+   "problemsNamed": 1,
+   "caught": true
+  }
+ ],
+ "script": "/home/user/maps-scratch/m1c/exit/w19.py (scratch, not committed)",
+ "notRun": [
+  "landed:verify over the whole wave (the session's, at the close)"
+ ],
+ "afterwards": {
+  "lane": "m1/crossing-repair",
+  "date": "2026-12-22",
+  "renumbered": {
+   "L-0864": "L-0874",
+   "L-0865": "L-0875"
+  },
+  "changed": [
+   {
+    "file": "plat/docs/digest/01-ng-sigma-frame.md",
+    "sha256Now": "6204b873baea3f0f82fbc077edad083d8a0e27161dc39af7c0e243c06dbf614c",
+    "countersigned": false
+   },
+   {
+    "file": "plat/packages/testkit/baselines/baselines.json",
+    "sha256Now": "ec7152364a2881e04ccb63f53a8d733b013789868aecc2f74a4912e9a70a126c",
+    "countersigned": false
+   }
+  ],
+  "note": "recordUtc and the counts above are of the first records and the earlier bytes"
+ }
+}

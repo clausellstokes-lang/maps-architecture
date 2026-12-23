@@ -11,12 +11,15 @@ import {
   isHalfEdgeLive,
   isVertexLive,
   LEVELS,
+  outgoing,
   pointOf,
   resolve,
   roleIdOf,
   roleInfo,
   rowElement,
   rowsOfKey,
+  rowsOn,
+  VERTEX_SPLIT,
   walkRing,
   type HalfEdgeId,
   type Plat,
@@ -171,10 +174,40 @@ function profileProblems(p: Plat, sp: StoredProfile, out: string[]): void {
 }
 
 /**
+ * Why the live `shape` row r on the live vertex v guards nothing (§2.2 rule 3: the row keeps a chain's own point on
+ * another chain's run it passes through), or null where it stands rightly: v is split, the row's entity runs on at least
+ * two of v's edges — a later chain of the entity on a third edge keeps the row — and v is more than that chain's own
+ * bend: another entity's row lies on one of its two edges, or a third edge meets it. A row of level m is read in the
+ * level-m view, v's edges and their rows of level m or coarser: finer content decides nothing about a coarser row. The
+ * rule is written here on its own, not imported from tx/relevel.ts's settlement (an oracle stays independent of the code
+ * it judges).
+ */
+function shapeProblem(p: Plat, v: VertexId, r: number, m: Meter): string | null {
+  const R = p.roles;
+  const level = R.level[r];
+  if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) return 'the vertex is not split';
+  let degree = 0;
+  let own = 0;
+  let others = 0;
+  for (const h of outgoing(p, v)) {
+    if (p.halfEdges.level[h >> 1] > level) continue;
+    m.edge(h >> 1);
+    const entities = rowsOn(p, 'edge', h).filter((q) => R.level[q] <= level).map((q) => R.entity[q]);
+    degree++;
+    if (entities.includes(R.entity[r])) own++;
+    if (entities.some((e) => e !== R.entity[r])) others++;
+  }
+  if (own < 2) return `its chain is on ${own} of the vertex's edges`;
+  if (degree === 2 && others === 0) return 'no other chain is at the vertex';
+  return null;
+}
+
+/**
  * Every stored reference resolves (§3.10; §5.3's stage-end and save row): the role table's reverse index (every live
  * row on a live edge or vertex); every indexed role other than a knot role finds exactly one vertex per ordinal (a
- * vertex role) and a non-empty edge set (an edge role); the context's references each find geometry; its profiles'
- * knots lie on their chains in ordinal order with a knot on every ring; and no row or face owner names a dead entity.
+ * vertex role) and a non-empty edge set (an edge role); every `shape` row on a live vertex guards something
+ * (`shapeProblem`); the context's references each find geometry; its profiles' knots lie on their chains in ordinal order
+ * with a knot on every ring; and no row or face owner names a dead entity.
  */
 function references(p: Plat, ctx: WholeContext): InvariantResult {
   const row = rowNamed('references-resolve');
@@ -183,6 +216,8 @@ function references(p: Plat, ctx: WholeContext): InvariantResult {
   let subjects = 0;
   try {
     const R = p.roles;
+    const X = p.vertices.x;
+    const Y = p.vertices.y;
     const keys = new Map<string, { role: number; entity: number; ordinal: number; n: number; kind: 'edge' | 'vertex' }>();
     for (let r = 0; r < p.slots.role.top; r++) {
       if (R.kind[r] === FREE_KIND) continue;
@@ -192,6 +227,10 @@ function references(p: Plat, ctx: WholeContext): InvariantResult {
       if (info.kind === 'vertex' ? !isVertexLive(p, el) : !isHalfEdgeLive(p, 2 * el)) out.push(`a ${info.name} row names a dead ${info.kind} slot ${el}`);
       if (info.kind === 'vertex') m.vertex(el);
       else m.edge(el);
+      if (info.name === 'shape' && isVertexLive(p, el)) {
+        const why = shapeProblem(p, el, r, m);
+        if (why !== null) out.push(`the shape row of ${idOf(p, R.entity[r])} at (${X[el]}, ${Y[el]}) (L${R.level[r]}) guards nothing: ${why}`);
+      }
       if (!info.indexed || info.knot) continue;
       const k = `${R.kind[r]}:${R.entity[r]}:${R.ordinal[r]}`;
       const e = keys.get(k);

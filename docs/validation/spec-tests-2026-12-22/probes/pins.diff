@@ -1,0 +1,222 @@
+diff --git a/plat/bench/src/tiers/runner.ts b/plat/bench/src/tiers/runner.ts
+index 79412573..54eea233 100644
+--- a/plat/bench/src/tiers/runner.ts
++++ b/plat/bench/src/tiers/runner.ts
+@@ -104,8 +104,12 @@ export function nestedTierCall(unit: Unit): boolean {
+   return unit.argv.some((a) => NESTED.test(a));
+ }
+ 
+-/** The effective size of each job under the switch, and the switch's record (§13.8's pre-decided fallback). */
++/**
++ * The effective size of each job under the switch, and the switch's record (§13.8's pre-decided fallback). The switch is on
++ * for the boolean `true` alone, as in `runTier` (Q201, N-16): any other value a caller forced past the type is off.
++ */
+ export function applyFallback(jobs: readonly Job[], on: boolean): { sizes: Map<string, number | null>; record: FallbackRecord } {
++  const fb = on === true;
+   const sizes = new Map<string, number | null>();
+   const changed: FallbackRecord['changed'] = [];
+   for (const j of jobs) {
+@@ -115,13 +119,13 @@ export function applyFallback(jobs: readonly Job[], on: boolean): { sizes: Map<s
+       continue;
+     }
+     let n = s.n;
+-    if (on && (s.kind === 'fuzz' || s.kind === 'seeds')) {
++    if (fb && (s.kind === 'fuzz' || s.kind === 'seeds')) {
+       n = Math.min(s.n, FALLBACK_SIZES[s.kind]); // never raised: a job already below the fallback keeps its size
+       if (n !== s.n) changed.push({ job: j.name, kind: s.kind, from: s.n, to: n });
+     }
+     sizes.set(j.name, n);
+   }
+-  return { sizes, record: { applied: on, changed } };
++  return { sizes, record: { applied: fb, changed } };
+ }
+ 
+ /** §13.8's budget rule on one normalised figure: more than 10 % over its budget is over budget; exactly 10 % passes. */
+diff --git a/plat/bench/test/tiers/runner.test.ts b/plat/bench/test/tiers/runner.test.ts
+index 2fe31f84..432cccaa 100644
+--- a/plat/bench/test/tiers/runner.test.ts
++++ b/plat/bench/test/tiers/runner.test.ts
+@@ -184,6 +184,14 @@ describe('the fallback switch (§13.8: B-CITY-lite 25 seeds, random fuzz 5 × 10
+     expect(off.record).toEqual({ applied: false, changed: [] });
+   });
+ 
++  it('N-16: applyFallback called directly with a truthy non-boolean (1, "yes") is off: no size cut, applied the boolean false', () => {
++    for (const forced of [1, 'yes'] as unknown as boolean[]) {
++      const r = applyFallback(jobs(), forced);
++      expect([...r.sizes.values()], JSON.stringify(forced)).toEqual([10_000, 50, 10, 10, null]);
++      expect(r.record, JSON.stringify(forced)).toEqual({ applied: false, changed: [] });
++    }
++  });
++
+   it('a run with the switch hands each job its reduced size, the constructive job its own, and reports it applied', async () => {
+     const calls: Unit[] = [];
+     const r = await runTier(fixtureManifest(jobs()), { root: root(), out: tree({}), fallback: true, exec: plantedExec({}, calls) });
+diff --git a/plat/packages/kernel/test/insert/step1-2/placement.test.ts b/plat/packages/kernel/test/insert/step1-2/placement.test.ts
+index 5ab0da2f..eca54c56 100644
+--- a/plat/packages/kernel/test/insert/step1-2/placement.test.ts
++++ b/plat/packages/kernel/test/insert/step1-2/placement.test.ts
+@@ -514,6 +514,37 @@ describe('the rule, test by test', () => {
+     }
+   });
+ 
++  it('N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE one — the fallback is the middle sub-edge’s nearer end, near either end of it: neither neighbour’s answer', () => {
++    // the L1 chord y = 2 000 across the frame with two L2 Steiner vertices S = (1 500, 2 000) and T = (2 060, 2 000), and at S
++    // an L2 spoke S–(1 980, 2 008), 1° off the chord: no point of S–T within attractCm of either position clears it.
++    const spec: ArenaSpec = {
++      vertices: [
++        [0, 0, 0], [4000, 0, 0], [4000, 4000, 0], [0, 4000, 0], [0, 2000, 1], [4000, 2000, 1], // 0 – 5
++        [1500, 2000, 2, VERTEX_STEINER | VERTEX_SPLIT], [2060, 2000, 2, VERTEX_STEINER | VERTEX_SPLIT], [1980, 2008, 2], // 6 S, 7 T, 8
++      ],
++      edges: [
++        [0, 1, 0], [1, 5, 0], [5, 2, 0], [2, 3, 0], [3, 4, 0], [4, 0, 0],
++        [4, 6, 1], [6, 7, 1], [7, 5, 1], [6, 8, 2], // 6 – 8 the run, 9 the spoke
++      ],
++    };
++    const b = indexed(spec);
++    const p = b.plat;
++    expect(problems(p)).toEqual([]);
++    // 100 cm from S (the sub-edge after S–T would answer T) and 100 cm from T (the sub-edge before it would answer S)
++    for (const [x, near] of [[1600, 6], [1960, 7]] as const) {
++      for (const e of [6, 7, 8]) {
++        for (const h of [b.he[e], b.he[e] ^ 1]) {
++          const run = routeRun(p, h).halfEdges;
++          expect(run.map((g) => g >> 1)).toEqual([b.he[6] >> 1, b.he[7] >> 1, b.he[8] >> 1]); // S–T is the middle one
++          const r = placePoint(insertTx(p, 2), h, { x, y: 2000 });
++          expect(r.ok && r.value).toMatchObject({ kind: 'endpoint', vertex: b.v[near] });
++          expect(r.ok && r.warnings).toEqual([{ code: 'W_PLACED', count: 1, at: pt(near === 6 ? 1500 : 2060, 2000) }]);
++          expect(r.ok && r.value.tried).toBeGreaterThan(40);
++        }
++      }
++    }
++  });
++
+   it('charges each candidate; at the work limit E_WORK_LIMIT', () => {
+     const b = indexed(lineWith([0, 0], [1000, 0]));
+     expect(placePoint(insertTx(b.plat, 2, { workLimit: 2 }), b.he[4], { x: 24.4, y: 0 })).toEqual({ ok: false, code: 'E_WORK_LIMIT', detail: INSERT_PLACEMENT_CANDIDATES });
+diff --git a/plat/packages/testkit/test/determinism/dilation.test.ts b/plat/packages/testkit/test/determinism/dilation.test.ts
+index 4849ad03..36e79839 100644
+--- a/plat/packages/testkit/test/determinism/dilation.test.ts
++++ b/plat/packages/testkit/test/determinism/dilation.test.ts
+@@ -44,16 +44,19 @@ function realWait(ms: number): void {
+   while (TRUE_PERF() < end);
+ }
+ 
+-/** A test-side base clock: `t` (ms) is what `performance.now` answers; each read then advances it by `step`. */
++/**
++ * A test-side base clock: `t` (ms) is what `performance.now`, `Date.now` and `process.hrtime.bigint` (in ns) answer; each
++ * `performance.now` read then advances it by `step` (the other two never do).
++ */
+ interface BaseClock {
+   t: number;
+   step: number;
+ }
+ 
+ /**
+- * Runs `fn` with `performance.now` answered by a base clock the test controls, installed (an own property shadowing the
+- * prototype's method, as the shim installs its own) before any shim inside `fn` captures it, and removed afterwards
+- * whatever `fn` does.
++ * Runs `fn` with the three clocks the shim captures answered by a base clock the test controls: `performance.now` (an own
++ * property shadowing the prototype's method, as the shim installs its own), `Date.now` and `process.hrtime.bigint` (both
++ * writable statics) — installed before any shim inside `fn` captures them, and put back afterwards whatever `fn` does.
+  */
+ function withBaseClock<T>(fn: (clock: BaseClock) => T, start = 1000, step = 0): T {
+   const clock: BaseClock = { t: start, step };
+@@ -67,9 +70,15 @@ function withBaseClock<T>(fn: (clock: BaseClock) => T, start = 1000, step = 0):
+       return v;
+     },
+   });
++  const hadDate = Date.now;
++  const hadBig = process.hrtime.bigint;
++  Date.now = () => clock.t;
++  process.hrtime.bigint = () => BigInt(Math.round(clock.t * 1e6));
+   try {
+     return fn(clock);
+   } finally {
++    Date.now = hadDate;
++    process.hrtime.bigint = hadBig;
+     if (had === undefined) delete (performance as { now?: unknown }).now;
+     else Object.defineProperty(performance, 'now', had);
+   }
+@@ -151,7 +160,18 @@ describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', (
+ 
+   it('a dated Date is untouched; the clocks start near the true time', () => {
+     const r0 = TRUE_DATE();
++    const p0 = TRUE_PERF();
++    const h0 = TRUE_HR();
+     withDilation(10, () => {
++      // N-19: the first dilated reads of performance.now and hrtime are anchored at the install too — the same bracket as
++      // Date.now's below, [r0, r1 + 9 (r1 − r0)]; performance.now with the × factor test's 2^-18 ms, hrtime exact (integers).
++      const p = performance.now();
++      const p1 = TRUE_PERF();
++      const h = process.hrtime.bigint();
++      const h1 = TRUE_HR();
++      expect(p).toBeGreaterThanOrEqual(p0 - 2 ** -18);
++      expect(p).toBeLessThanOrEqual(p1 + 9 * (p1 - p0) + 2 ** -18);
++      expect(h >= h0 && h <= h1 + 9n * (h1 - h0), `hrtime.bigint ${h} in [${h0}, ${h1} + 9 × ${h1 - h0}]`).toBe(true);
+       expect(new Date(0).getTime()).toBe(0);
+       expect(new Date(2026, 0, 1).getFullYear()).toBe(2026);
+       const now = Date.now();
+@@ -196,29 +216,56 @@ describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', (
+     // reading of a spin by a × 10 reading of the whole outer body, a ratio of 10 only if no true time passed outside the
+     // spin, and a 2 ms preemption brought it under its bound of 5): 2 ms of base time is 200 ms to the inner clock and 20
+     // ms to the outer one, exactly (integers in doubles); true time passing anywhere in between moves neither.
++    // N-20: read on each of the three clocks the shim captures, all answered by the one base clock.
++    const reads = (): number[] => [performance.now(), Date.now(), Number(process.hrtime.bigint()) / 1e6];
++    const since = (from: number[]): number[] => reads().map((v, i) => v - from[i]);
+     const nested = withBaseClock((clock) =>
+       withDilation(10, () => {
+-        const t0 = performance.now();
++        const t0 = reads();
+         realWait(3);
+         const inner = withDilation(10, () => {
+-          const s0 = performance.now();
++          const s0 = reads();
+           realWait(3);
+           clock.t += 2;
+-          const s1 = performance.now();
++          const elapsed = since(s0);
++          const s1 = reads();
+           realWait(3);
+-          return { elapsed: s1 - s0, again: performance.now() - s1 };
++          return { elapsed, again: since(s1) };
+         });
+         realWait(3);
+-        const mid = performance.now() - t0;
++        const mid = since(t0);
+         clock.t += 1;
+-        return { inner, mid, outer: performance.now() - t0 };
++        return { inner, mid, outer: since(t0) };
+       }),
+     );
+     // The inner clock ran × 100 of the base, the outer × 10 while the inner was installed and after it was restored.
+-    expect(nested).toEqual({ inner: { elapsed: 200, again: 0 }, mid: 20, outer: 30 });
++    const each = (v: number): number[] => [v, v, v];
++    expect(nested).toEqual({ inner: { elapsed: each(200), again: each(0) }, mid: each(20), outer: each(30) });
+     same();
+   });
+ 
++  it('N-21: process.hrtime(prev) borrows a second when prev’s nanoseconds exceed the reading’s, exactly', () => {
++    withBaseClock((clock) => {
++      withDilation(10, () => {
++        clock.t += 10; // 2 500 ms + 10 × 10 ms: the reading is [2, 600 000 000]
++        expect(process.hrtime()).toEqual([2, 600_000_000]);
++        expect(process.hrtime([1, 900_000_000])).toEqual([0, 700_000_000]); // the borrow
++        expect(process.hrtime([1, 600_000_000])).toEqual([1, 0]); // equal: none
++        expect(process.hrtime([1, 100_000_000])).toEqual([1, 500_000_000]); // none
++      });
++    }, 2500);
++  });
++
++  it('N-22: the dilated Date.now is a whole millisecond, floored, under both factors', () => {
++    // On the base clock: on the true clock × 10 of whole milliseconds is whole anyway, and × 0.1 is on every tenth.
++    const at = (factor: number, ms: number): number =>
++      withBaseClock((clock) => withDilation(factor, () => {
++        clock.t += ms;
++        return Date.now();
++      }));
++    expect([at(10, 7), at(0.1, 7), at(0.1, 13)]).toEqual([1070, 1000, 1001]);
++  });
++
+   it('counts the clock reads it answered, and refuses a factor that is not finite and > 0', () => {
+     const d = withDilationCounted(10, () => {
+       performance.now();

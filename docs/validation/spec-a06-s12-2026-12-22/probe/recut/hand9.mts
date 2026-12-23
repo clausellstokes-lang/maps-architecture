@@ -1,0 +1,20 @@
+// hand9 <tree>: pins of LINES 9 and 10
+const W=`/home/user/maps-scratch/${process.argv[2]}/plat/packages/kernel`;
+const TX=await import(`${W}/src/tx/index.ts`),IC=await import(`${W}/src/insert/insertChain.ts`),T=await import(`${W}/test/tx/support.ts`);
+const Q={rederivesFrom:0}; const put=(p:any,l:number,e:string,pts:number[][],at:number[],role='way')=>{const x=TX.tx(p,T.spec(l,Q),(o:any)=>IC.insertChain(o,pts.map(([a,b])=>T.pt(a,b)),[{role,entity:e}],'mandatory',{knots:at.map((index,ordinal)=>({index,role:'width_knot',entity:e,ordinal}))}));if(!x.ok)console.log(x.detail);};
+const L=(...v:number[])=>({knotRole:'width_knot',interp:'linear',values:v});
+const go=(name:string,l:number,setup:(p:any)=>void,from:string,to:string,profiles?:any,role='way')=>{const p=T.framed();setup(p);const b0=T.bits(p);let s='';try{const r=TX.tx(p,T.spec(l,Q),(o:any)=>TX.retypeEdges(o,{role,entity:from},[],[],{from,to,profiles}));s=r.ok?JSON.stringify(r.value.value.profiles.map((q:any)=>q.to?.values??q.to)):`${r.code} ${r.detail} bits ${JSON.stringify(T.bits(p))===JSON.stringify(b0)}`;}catch(e:any){s='THROW '+e.message} let v='';try{v=TX.routeLines(p,{role,entity:to},p.key).map((q:any)=>q.vertices.map((w:number)=>p.vertices.x[w]).join(',')).join(' | ');}catch{} console.log(process.argv[2],name,s,'| route',v,'|',T.allProblems(p).length);};
+const A=[[500,2000],[1500,2000]],B=[[1500,2000],[2500,2000],[3500,2000]];
+go('400 far end + 400 far end',1,(p)=>{put(p,1,'a',A,[0]);put(p,1,'b',B,[2]);},'a','b',[{from:L(400),to:L(400)}]);
+go('400 at the join + 400 at the join',1,(p)=>{put(p,1,'a',A,[1]);put(p,1,'b',B,[0]);},'a','b',[{from:L(400),to:L(400)}]);
+go('400 + 700 at far ends',1,(p)=>{put(p,1,'a',A,[0]);put(p,1,'b',B,[2]);},'a','b',[{from:L(400),to:L(700)}]);
+go('400 + [700,900]',1,(p)=>{put(p,1,'a',A,[0]);put(p,1,'b',B,[0,2]);},'a','b',[{from:L(400),to:L(700,900)}]);
+go('[700,900] onto 400',1,(p)=>{put(p,1,'a',A,[0,1]);put(p,1,'b',B,[2]);},'a','b',[{from:L(700,900),to:L(400)}]);
+go('knots [300,500] onto a chain without any profile',1,(p)=>{put(p,1,'a',A,[0,1]);put(p,1,'b',B,[]);},'a','b',[{from:L(300,500)}]);
+go('chain without any profile onto [300,500]',1,(p)=>{put(p,1,'a',A,[]);put(p,1,'b',B,[0,2]);},'a','b',[{to:L(300,500)}]);
+const S1=[[500,2000],[2000,2000],[3000,2000]],S2=[[1500,2000],[3500,2000]];
+for(const [f,t] of [['a','b'],['b','a']]) go(`J1 ${f} to ${t}`,2,(p)=>{put(p,2,'a',[[500,2000],[3000,2000]],[],'invisible');put(p,2,'b',S2,[],'invisible');},f,t,undefined,'invisible');
+go('entry, profiled',1,(p)=>{put(p,1,'a',S1,[0,1,2]);put(p,1,'b',S2,[0,1]);},'a','b',[{from:L(100,300,400),to:L(800,900)}]);
+go('entry, profiled, from knot at 1500',1,(p)=>{put(p,1,'a',[[500,2000],[1500,2000],[3000,2000]],[0,1]);put(p,1,'b',S2,[0,1]);},'a','b',[{from:L(100,300),to:L(800,900)}]);
+go('J3',1,(p)=>{put(p,1,'a',A,[],'invisible');put(p,2,'b',[[2500,2000],[3500,2000]],[],'invisible');},'a','b',undefined,'invisible');
+go('J4',1,(p)=>{put(p,1,'a',A,[],'invisible');put(p,2,'b',[[1500,2000],[3500,2000]],[],'invisible');},'a','b',undefined,'invisible');

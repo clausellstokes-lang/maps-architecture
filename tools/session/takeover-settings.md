@@ -55,7 +55,7 @@ Run long work in children, never in your own container (J799).
              stop until the parent writes."
     source_url: "https://github.com/clausellstokes-lang/maps-architecture"
     source_revision: "claude/great-galileo-b4mzbq"      clone_depth: 200
-    model: "claude-opus-5-5"
+    model: "opus"
     extra_allowed_tools: ["Workflow", "mcp__claude-code-remote__send_message"]
     tags: ["maps-m0-child", "wave-<date>"]
 
@@ -83,7 +83,7 @@ SOURCE fable/high; of tests, bench or tools opus/high; a recheck opus/medium.
              judge, re-run or investigate red tests — reds are expected and are the parent's to read; if a setup step
              fails after three honest, different attempts, send the parent the error and stop. After your report you stop
              until the parent writes."
-    source_revision: MYBRANCH      clone_depth: 100      model: "claude-sonnet-5-5"
+    source_revision: MYBRANCH      clone_depth: 100      model: "sonnet"
     extra_allowed_tools: ["mcp__claude-code-remote__send_message"]      tags: ["maps-m0-gate", "wave-<date>"]
 
 The gate (tools/session/gates/gate2.sh, resumable): install, lint, build, the whole landed:verify, NEAR at full
@@ -123,7 +123,7 @@ ALERT):
              instructions give, send its output to PARENT only when it contains a line starting with ALERT (or the
              command failed twice), and otherwise send nothing. You never edit, commit, push, repair or judge anything,
              and you never message any other session."
-    source_revision: "claude/great-galileo-b4mzbq"   clone_depth: 5   model: "claude-haiku-5-5"
+    source_revision: "claude/great-galileo-b4mzbq"   clone_depth: 5   model: "haiku"
     extra_allowed_tools: ["mcp__claude-code-remote__send_message"]   tags: ["maps-watch-seat", "wave-<date>"]
 
 Its table is `workflows/lane-prompts/session-seats/children/live.json` on the design branch (set its "parent" to
@@ -150,6 +150,16 @@ J781: BOTH HOURLY):
              CHILD DIES rule; if the watch seat is broken, repair or replace it; (4) if nothing needs the seat, write no
              record and end the turn at once with one short line of status — quiet heartbeats leave no ledger row.
              Disable this task and the watch task only when nothing is in flight and the HANDOFF says so."
+
+**READ YOUR MESSAGES YOURSELF (J820).** While you are inside a long turn a child's message only queues: nothing shows it. Call
+`ReadNotifications` after every launch, after every landing step and at least every ten tool calls, and look at
+`list_sessions` with `children: true` for a row whose status_bucket is BLOCKED (two children once waited 36 minutes for a
+yes). THE ACCOUNT HAS A LIMIT of about thirty-two containers at
+once (J821): past it `create_session` still returns a session but its start is refused, and an idle child does not wake
+when you write to it (its log says "Too many tasks at once", org_container_limit) until a place is free and a second
+message comes. Keep six places free: the watch seat's hourly wake, the next gate child, children whose container
+restarts. Compute children give way first (`archive_session`; `unarchive_session` and one message start them again).
+Archive a round child once its round is landed and gated.
 
 ## 5. A spec, review or triage seat
 

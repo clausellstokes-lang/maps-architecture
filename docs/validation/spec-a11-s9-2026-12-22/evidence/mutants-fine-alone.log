@@ -1,0 +1,42 @@
+== alone skeleton stress 1 2000 {"n":24332,"bare":24167,"cleared":165,"refused":1668,"bad":{}}
+== alone skeleton stress 2 2000 5.05 9 {"n":25139,"bare":24986,"cleared":153,"refused":861,"bad":{}}
+== alone skeleton corpus  {"n":2000,"bare":1994,"cleared":6,"refused":0,"bad":{}}
+== alone skeleton fixtures 1 {"n":2000,"bare":2000,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton faceset 1 500 {"n":5999,"bare":5999,"cleared":0,"refused":1,"bad":{}}
+== alone skeleton files /home/user/maps-scratch/s9/sym.jsonl {"n":1086,"bare":1086,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton files /home/user/maps-scratch/s9/fixed.jsonl {"n":41,"bare":12,"cleared":29,"refused":0,"bad":{}}
+== alone skeleton-fold stress 1 2000 {"n":24332,"bare":24167,"cleared":165,"refused":1668,"bad":{}}
+== alone skeleton-fold stress 2 2000 5.05 9 {"n":25139,"bare":24985,"cleared":152,"refused":861,"bad":{"pairing faces":2}}
+spike-2#1971 pairing faces: face 0 is open at node 1
+holed-slab-2#1277 pairing faces: face 0 is open at node 1
+== alone skeleton-fold corpus  {"n":2000,"bare":1994,"cleared":6,"refused":0,"bad":{}}
+== alone skeleton-fold fixtures 1 {"n":2000,"bare":2000,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-fold faceset 1 500 {"n":5999,"bare":5999,"cleared":0,"refused":1,"bad":{}}
+== alone skeleton-fold files /home/user/maps-scratch/s9/sym.jsonl {"n":1086,"bare":1086,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-fold files /home/user/maps-scratch/s9/fixed.jsonl {"n":41,"bare":3,"cleared":28,"refused":0,"bad":{"pairing faces":10}}
+spike-2#1510#0 pairing faces: face 0 is open at node 1
+holed-slab-2#1318#0 pairing faces: face 0 is open at node 1
+holed-slab-11#413#0 pairing faces: face 0 is open at node 1
+== alone skeleton-near stress 1 2000 {"n":24332,"bare":24167,"cleared":165,"refused":1668,"bad":{}}
+== alone skeleton-near stress 2 2000 5.05 9 {"n":25139,"bare":24987,"cleared":152,"refused":861,"bad":{}}
+== alone skeleton-near corpus  {"n":2000,"bare":1997,"cleared":3,"refused":0,"bad":{}}
+== alone skeleton-near fixtures 1 {"n":2000,"bare":2000,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-near faceset 1 500 {"n":5999,"bare":5999,"cleared":0,"refused":1,"bad":{}}
+== alone skeleton-near files /home/user/maps-scratch/s9/sym.jsonl {"n":1086,"bare":1086,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-near files /home/user/maps-scratch/s9/fixed.jsonl {"n":41,"bare":11,"cleared":29,"refused":0,"bad":{"pairing faces":1}}
+relief-60 seed 3 district #9#0 pairing faces: face 5 is open at node 6
+== alone skeleton-eps stress 1 2000 {"n":24332,"bare":24168,"cleared":164,"refused":1668,"bad":{}}
+== alone skeleton-eps stress 2 2000 5.05 9 {"n":25139,"bare":24986,"cleared":153,"refused":861,"bad":{}}
+== alone skeleton-eps corpus  {"n":2000,"bare":1994,"cleared":6,"refused":0,"bad":{}}
+== alone skeleton-eps fixtures 1 {"n":2000,"bare":2000,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-eps faceset 1 500 {"n":5999,"bare":5998,"cleared":0,"refused":1,"bad":{"pairing faces":1}}
+C-shaped/block#279 pairing faces: face 0 is open at node 1
+== alone skeleton-eps files /home/user/maps-scratch/s9/sym.jsonl {"n":1086,"bare":1086,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-eps files /home/user/maps-scratch/s9/fixed.jsonl {"n":41,"bare":12,"cleared":29,"refused":0,"bad":{}}
+== alone skeleton-ownside stress 1 2000 {"n":24332,"bare":24167,"cleared":165,"refused":1668,"bad":{}}
+== alone skeleton-ownside stress 2 2000 5.05 9 {"n":25139,"bare":24986,"cleared":153,"refused":861,"bad":{}}
+== alone skeleton-ownside corpus  {"n":2000,"bare":1994,"cleared":6,"refused":0,"bad":{}}
+== alone skeleton-ownside fixtures 1 {"n":2000,"bare":2000,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-ownside faceset 1 500 {"n":5999,"bare":5999,"cleared":0,"refused":1,"bad":{}}
+== alone skeleton-ownside files /home/user/maps-scratch/s9/sym.jsonl {"n":1086,"bare":1086,"cleared":0,"refused":0,"bad":{}}
+== alone skeleton-ownside files /home/user/maps-scratch/s9/fixed.jsonl {"n":41,"bare":12,"cleared":29,"refused":0,"bad":{}}

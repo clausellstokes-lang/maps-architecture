@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { flatFixture, s3Slice, commitS3Slice, commitOuterRing } from '../../src/index.js';
+import { handBuildWater, kernelFor, P, ringDist, verticesWith } from './support.js';
+import { createWriteStream, appendFileSync } from 'node:fs';
+const opts = { frameAreaHa: 400, walledHa: 30 };
+describe('gate by a shore', () => {
+  it('P0 a pond whose shore passes 20 cm beside a gate', () => {
+    const dry = s3Slice(flatFixture(2, opts));
+    let hit = 0;
+    for (const g of dry.gates) {
+      const [u, v] = g.edge.map((i) => dry.lattice.points[i]);
+      const l = Math.hypot(v.x - u.x, v.y - u.y), ex = (v.x - u.x) / l, ey = (v.y - u.y) / l;
+      const at = (a: number, b: number) => P(Math.round(g.at.x + a * ex - b * ey), Math.round(g.at.y + a * ey + b * ex));
+      // the pond: beside the gate's edge, 20 cm off at the gate, its shore running away from the road (a corner of 10 m by 8 m)
+      const pond = [at(-500, 20), at(300, 24), at(500, 800), at(-400, 700)];
+      const site = flatFixture(2, { ...opts, water: { faces: [pond], decks: [] } });
+      const s = s3Slice(site);
+      const h = s.gates.find((q) => q.ordinal === g.ordinal);
+      const { plat, k } = kernelFor(site); commitOuterRing(site, k); const water = handBuildWater(k, pond, 'pond:1');
+      const r = commitS3Slice(s, k, { outerRing: 'present', water });
+      appendFileSync('/home/user/maps-scratch/g.txt', JSON.stringify({ g: g.ordinal, was: g.at, now: h?.at, d: h && ringDist(h.at, pond), on: h && s.levelSet.outline.some((q) => q.x === h.at.x && q.y === h.at.y), r: r.ok ? 'ok' : r.detail.slice(0, 120), v: r.ok && h ? verticesWith(plat, 'gate', `gate:${h.ordinal}`) : null }) + '\n');
+      if (r.ok) hit++;
+    }
+  }, 100_000);
+});

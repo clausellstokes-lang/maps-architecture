@@ -660,3 +660,93 @@ None of these rows is a blocker by the closing check's rule. Each is a hardening
 | N-s5c-3 | **Hardening test — the bare sign's pin does not read the batch's own warnings.** Mutant m09 (`runS6` returns `ok(r.value, [{ W_PERIMETER_BUFFER }])`, the batch's warnings dropped where the sign is added) survives `stage.test.ts` (28 of 28) and the whole NEAR set (15 files, 141 of 141): the pin filters the codes to the sign. The code is right — on q133's captured buffer-rung inputs a bare `runS6` returns `[W_STRETCH_SHARED:1708, W_PERIMETER_BUFFER:1]` and `[W_STRETCH_SHARED:1421, W_PERIMETER_BUFFER:1]` (P2, a real kernel). C-0471's "after the batch's warnings" is the unpinned clause. | In the pin 'on the buffer rung the bare result carries …', assert the bare result's warnings equal the Stage result's warnings followed by the sign. | M4 |
 | N-s5c-4 | **KI — the budget's reach grows with the length of one straight ring edge.** The checker's probe P1 (one straight ring edge 50 m below N near-collinear boundary edges, the piece counter added in the mirror): the pieces saturate with N and grow with the side's length — 800 m: at most 511 at 5 cm and 127 at 104 cm; 4 096 m: 2 047 at 5 cm and 511 at 104 cm. By that slope a hand-drawn fast ring with one edge past about 8 km would be judged unproven at 5 cm and fall to the next rung (no refusal), and an overlay ring with one edge past about 32 km beside such a run would be refused `E_WORK_LIMIT`. No family comes near either: the real construction puts the same boundaries on `fast` or `onSegments` with no halving at all, and in the census the halving ran on 2 of 378 lines, 3 pieces each. | Measure again when a fixture's frame passes 8 km (M1's B-CITY-lite sizes); if a lawful ring ever meets the budget it is OUR OWN INTERMEDIATE and a MAKE-IT-SUCCEED finding (split the ring edge before the check, or raise the budget). | M4 |
 | N-s5c-5 | **A tightening — the refusal's code is the overlay's when both rungs refuse.** `settlementPerimeterRung` returns `err(o.code, o.detail + '; the buffer rung: ' + f.detail)` (`perimeter.ts:119`, C-0458's form, unchanged by this round). So an overlay ring failing the sum check with a buffer ring unproven reports `E_INVARIANT` with the budget's text in the detail, and the reverse reports `E_WORK_LIMIT`. The pin holds the case where both are unproven. Both codes are typed, visible refusals; neither case is met by a family. | State the rule in C-0471 or C-0458 (the overlay's code leads; the detail carries both), and pin one mixed case with the wrapped kernel of the ridge pin. | M4 |
+
+## Hardening round S6 (lane `build/M0-e-04-fix-s6`, 2026-12-22): Q209 (b), the load-sensitive perimeter test
+
+One line, tests only. The source is the queue row Q209 (`docs/M0-FIX-QUEUE.md`), which quotes the gate's failure
+("Test timed out in 5000ms"). The gate-log folder the line also names lies under `docs/validation/`, which the
+clean-room rule closes to this seat, so its files were not opened. The choices row is **C-0548**. No source file, no
+index, no barrel export and no assertion's expected value changed.
+
+| row | outcome | the change | the pin | mutant, killed |
+|---|---|---|---|---|
+| Q209 (b) / LINE 1 | fixed | `{ timeout: 120_000 }`, the figure `stage.test.ts` and `land.test.ts` state, on 'equals §3.4's buffer of the closed ring united with the boundary …' (`perimeter.test.ts`), with a comment saying what it covers. By the census below, the same on six more tests: 'an overlay handing back a ring that retraces an edge …', 'the overlay refused (Q133 A) …', 'the ridge ring lies in the overlay's shell …', 'a boundary with a vertex given twice …' and 'a boundary pinched at a vertex …' (`perimeter.test.ts`), and 'seed 1165799859 …' (`collinear.test.ts`). | The stated timeout itself. `vitest run --testTimeout=1` sets the default to 1 ms, so a test is green only if it states its own: with the round, the seven pass. | m1 – m7 (one of the seven timeouts removed in each): each run has exactly that test red, 'Test timed out in 1ms', and the other six green. |
+
+**(a) The measurements** (this container, 4 CPUs, 1 worker; ms; the test filtered alone in its file).
+
+| what | runs | figures |
+|---|---|---|
+| the test, nothing else running | 10 | 1 465, 1 638, 1 707, 1 751, 1 754, 1 798, 1 960, 1 997, 2 088, 2 326 |
+| the test beside three busy loops | 10 | 1 971, 2 014, 2 072, 2 077, 2 114, 2 169, 2 253, 2 324, 2 468, 2 525 |
+| the test inside the folder's run, three workers beside three busy loops | 3 | at most 3 009 |
+| the same, the fifty runs of (d) | 50 | 2 126 – 4 638, median 3 310 |
+
+One `town(seed, { noGrid: true })` build takes 54 and 21 ms (seeds 1 and 2), and 77 and 20 ms beside the loops. With
+the street grid it takes 110 – 124 ms, and 115 – 164 ms beside the loops. **The queue row's reading of the cause is
+corrected:** the towns' builds are not the cost. The cost is §3.4's reference form, `settlementPerimeterByBuffer`, at
+699 and 797 ms for the two towns (879 and 669 beside the loops); `settlementPerimeter` takes 6 – 34 ms. A memo of the
+towns would save under 0.1 s. No other test of the file reads them, so none was added.
+
+**(b) The derivation.** 120 000 ms is 47 times the largest loaded figure of the test alone (2 525) and 25 times its
+largest in a loaded three-worker run (4 638, one of the fifty). The line asks for at least ten times.
+
+**The failure, reproduced.** Beside 24 busy loops the old form fails with 'Test timed out in 5000ms' (11 221 ms). The
+new form passes beside the same 24 loops (9 722 ms).
+
+**(c) The census of the folder.** The folder has 136 tests. Each was timed in one run alone, one run beside three busy
+loops (one worker) and three runs with three workers beside three busy loops, all with the default timeout lifted.
+"Loaded" is the largest of those three-worker runs; "fifty" is the largest over the fifty runs of (d), read afterwards:
+the tests ran slower in them, and two more came to the line. Read before the edit, these tests ran under the default
+timeout with a time beside the loops of 1 000 ms or more (within a factor of five of 5 000), or close under it:
+
+| test | alone | loaded | fifty | outcome |
+|---|---|---|---|---|
+| perimeter 'equals §3.4's buffer …' | 1 438 | 3 009 | 4 638 | treated |
+| collinear 'seed 1165799859 …' | 995 | 1 885 | 3 550 | treated |
+| perimeter 'the overlay refused (Q133 A) …' | 836 | 1 526 | 2 431 | treated |
+| perimeter 'an overlay handing back a ring …' | 770 | 1 175 | 2 002 | treated |
+| perimeter 'the ridge ring lies in the overlay's shell …' | 541 | 949 | 1 424 | treated |
+| perimeter 'a boundary pinched at a vertex …' | 305 | 565 | 1 159 | treated after the fifty runs |
+| perimeter 'a boundary with a vertex given twice …' | 264 | 494 | 896 | treated after the fifty runs: 10 % under the line |
+
+The largest of those left under the default, as measured (alone / fifty): perimeter 'the buffer's ring is held to the sum
+check too …' 256 / 774, 'a boundary leaving the frame and re-entering it …' 235 / 515, 'the enclosure clause …' 213 / 454,
+'where the fully mitred ring fails …' 151 / 352 and 'the fast rings and the overlay come first …' 73 / 320; stage 'the
+Stage: id S6, callback form …' 223 / 661; grow 'a patch never absorbs …' 168 / 375 and 'a round gives every unfinished
+grower one turn …' 136 / 309. Every other one is under 300 ms.
+
+Three tests that run S6 are among those left. Only one of them builds a town: stage 'the Stage: id S6, callback form …'
+(223 / 661 ms in the folder's run, where the file's cached town is already built). The others run S6 on a bare grid:
+stage 'a settlement with a single coarse face …' (26 / 88) and 'a way row naming no way …' (27 / 88). Every other test
+that builds a town or runs a stage already states a timeout. Of the stated ones, the nearest to its limit is q133's
+eight-seed derivation: 257 505 ms at the largest of the fifty against 900 000 (3.5 times). Next come q133 'A and B2 on
+the long run' (4.4 times) and 'B1 …' (4.5 times). They state their limits already, so they were not part of this line.
+
+**(d) Green under load.** The folder ran 50 times in a row, each run beside three busy loops of its own, with three workers
+(the budget's number): `corepack pnpm exec vitest run --maxWorkers=3 packages/layout/test/districts`. All 50 exit 0, with
+6 800 of 6 800 tests passed (136 a run; 16:54 – 21:52 UTC, about six minutes a run). The Q209 test's largest time was
+4 638 ms, 362 ms short of the old limit. These runs stood on the tree with the first five timeouts. The two of 'treated
+after the fifty runs' were added from their figures; until then both passed all fifty under the default 5 000 ms, and a
+longer limit changes nothing else. NEAR below ran on the final tree.
+
+**Refusal census (J264; N-58).** Untouched: tests only, no source file changed, so no run is owed. No refusal was met.
+
+**Self-check (J183).** The lane mirror was `/home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s6/plat`, a real
+copy of the tree. `find … -lname '/home/user/maps-architecture*'` printed nothing and `@plat/kernel` resolved inside it.
+m1 – m5 and the reproduction ran there. After the fifty runs the mirror was rebuilt, proved isolated again, and m1 – m7 ran
+on the final tests (seven green unmutated). Each file was restored from the tree and was cmp-equal; the mirror is deleted.
+
+**Gates (this container, three workers).** install --frozen-lockfile 0; build 0; lint 0 (probe-red ok; 9 whole-tree
+checks). NEAR (`packages/layout/test/districts/` and `packages/testkit/test/layout/districts/`, full strength): 15
+files, 141 of 141 passed, exit 0 (259 s). RELATED@1000: no source file changed, so `vitest related` was given the two
+changed test files and selects only those two; seed 661042364, 34 of 34 passed, exit 0. No declared red was met.
+
+### The closing check of round S6 (lane `check/M0-e-04-close-s6`, 2026-12-22; verdict `checks/M0-e-04-s6.md`)
+
+None of these rows is a blocker by the closing check's rule.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | **One test under the default timeout reaches the folder's line when it runs alone.** `stage.test.ts` 'the Stage: id S6, callback form …' takes at most 661 ms in the fifty loaded folder runs, where the file's cached town is already built. Run by a name filter it builds that town itself: 853 ms alone, and 856, 822 and 1 046 ms beside three busy loops. C-0548's line is 1 000 ms. | State `{ timeout: 120_000 }` on it, as its siblings do, when the file is next opened. | M4 |
+| N-s6c-2 | **The largest stated timeout has the least room.** `q133.test.ts`'s eight-seed derivation took 257 505 ms at most in the fifty loaded runs against its stated 900 000 (3.5 times); 'A and B2 on the long run' and 'B1 …' stand at 4.4 and 4.5 times. All were green in every run. The round's notes already name them as outside its line. | Raise the three limits to ten times their loaded figures, or split the eight seeds into one test each. | M4 |
+| N-s6c-3 | **For the session — the brief's evidence points into a closed folder.** The line names `docs/validation/j795-gate83-2026-11-13/` as evidence to read, and the same brief closes `docs/validation/` to implementer-side seats. The builder listed the folder (four file names, disclosed in L-0924) and opened nothing. This seat did not list it. | Quote the evidence in the queue row, as Q209 does, and leave closed paths out of a line's evidence. The session rules whether the listing needs more than its disclosure. | next binding |

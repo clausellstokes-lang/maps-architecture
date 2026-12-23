@@ -1,0 +1,17 @@
+      Tests  8 failed | 262 passed (270)
+ FAIL  |kernel| test/arr/bands/closing.test.ts > C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded > seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds
+ FAIL  |kernel| test/arr/bands/closing.test.ts > an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing > fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it
+ FAIL  |kernel| test/arr/bands/dryrun.test.ts > the held cycle runs along the part’s row edges, never the chords between its placed vertices (C-0417; B-ME2) > draws 389 and 1109 (seed 20261011): a face the held parts cover reads EMPTY and corridorUnion commits it whole to the band (S8 ≡ S9)
+ FAIL  |kernel| test/arr/bands/hardening-s15.test.ts > B-NEST (the S14 closing check’s blocker): the nesting oracle reads each ring’s depth parity — a kerb island inside a hole of kerb(F) is well nested > the widened B-FUZZ family’s network 561 (NEAR #1 of the S14 check; three overlapping ring ways): kerb(F) of the frame face is the frame, one hole round the bands’ union and a 1 436 cm² island inside it — corridorUnion commits it so
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it
+ FAIL  |kernel| test/arr/bands/vertexcontact.test.ts > J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts > B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb
+ FAIL  |kernel| test/arr/bands/vertexcontact.test.ts > J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts > B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits
+AssertionError: expected +0 to be 1 // Object.is equality
+AssertionError: expected +0 to be 2 // Object.is equality
+AssertionError: expected 2 to be 3 // Object.is equality
+AssertionError: expected [ 2 ] to deeply equal [ 1, 2 ]
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+AssertionError: expected [ [ +0, [] ], [ 1, …(1) ], …(2) ] to deeply equal [ [ +0, [] ], [ 1, …(1) ], …(2) ]
+AssertionError: expected [] to match object [ { kind: 'along', face: +0, …(5) } ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯

@@ -1,9 +1,16 @@
 // The kernel tests' one seeded generator (`rng`, mulberry32, and `intIn` in ./support.ts; T-support-1 of the kernel
 // consolidation plan): its draws are pinned word for word against the values the generator gave before it moved here,
-// so every seeded test of every folder that imports it replays the same sequences; the copies the other folders still
-// hold (tx/fuzzgen.ts, insert/step1-2/support.ts) draw the same words until they import this one.
+// so every seeded test of every folder that imports it replays the same sequences. tx/fuzzgen.ts (which re-exports
+// `rng`) and index/support.ts (which imports `rng` and `intIn`) import it from there, so the tx comparison below now
+// compares the generator with itself. Five folders hold a copy under the name `generator`, each pinned to draw the same
+// words until that folder imports this one: insert/step1-2/ (with `intIn`), geom/, num/ and skeleton/ (with `intIn`; their
+// own comments call it a u32 generator) and medial/.
 import { describe, expect, it } from 'vitest';
+import { generator as generatorGeom, intIn as intInGeom } from '../geom/support.js';
 import { generator, intIn as intIn12 } from '../insert/step1-2/support.js';
+import { generator as generatorMedial } from '../medial/support.js';
+import { generator as generatorNum, intIn as intInNum } from '../num/support.js';
+import { generator as generatorSkeleton, intIn as intInSkeleton } from '../skeleton/support.js';
 import { rng as rngTx } from '../tx/fuzzgen.js';
 import { intIn, permutation, rng } from './support.js';
 
@@ -34,13 +41,19 @@ describe('the one seeded generator (test/arena/support.ts)', () => {
     expect(draws(rng(5 + 4294967296), 16)).toEqual(draws(rng(5), 16));
   });
 
-  it('the folders\' copies (tx/fuzzgen.ts rng, insert/step1-2 generator and intIn) draw the same words', () => {
+  it('the folders\' copies (tx/fuzzgen.ts rng; insert/step1-2, geom, num and skeleton generator and intIn; medial generator) draw the same words', () => {
+    const copies = { geom: generatorGeom, medial: generatorMedial, num: generatorNum, skeleton: generatorSkeleton };
     for (const [seed] of WORDS) {
       expect(draws(rngTx(seed), 256), `tx seed ${seed}`).toEqual(draws(rng(seed), 256));
       expect(draws(generator(seed), 256), `step1-2 seed ${seed}`).toEqual(draws(rng(seed), 256));
+      for (const [folder, copy] of Object.entries(copies)) expect(draws(copy(seed), 256), `${folder} seed ${seed}`).toEqual(draws(rng(seed), 256));
     }
     const [r1, r2] = [rng(7), generator(7)];
     expect(draws(() => intIn(r1, -5, 5), 64)).toEqual(draws(() => intIn12(r2, -5, 5), 64));
+    for (const [folder, copy] of Object.entries({ geom: intInGeom, num: intInNum, skeleton: intInSkeleton })) {
+      const [a, b] = [rng(7), rng(7)];
+      expect(draws(() => copy(a, -5, 5), 64), `${folder} intIn`).toEqual(draws(() => intIn(b, -5, 5), 64));
+    }
   });
 
   it('intIn gives a uniform integer in [lo, hi] (pinned on seed 7), both ends reached', () => {

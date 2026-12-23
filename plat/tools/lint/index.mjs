@@ -9,7 +9,7 @@
 // Scopes (configs.recommended), each over every code extension (CODE_EXTENSIONS: ts tsx mts cts js jsx mjs cjs;
 // C-0128): the model rule set on the five model packages' sources and on every file of the digest closure beyond them
 // (digest-closure.mjs, seeded with the model packages at M0); dependency-direction on packages/ and bench/;
-// repository-path on every linted file; no-bare-pnpm's spawn part on scripts/ and tools/. eslint.config.js parses
+// repository-path on every linted file; no-bare-pnpm's spawn part on scripts/, tools/ and bench/. eslint.config.js parses
 // `.ts`, `.js` and `.mjs`; the parsers for the other extensions are given here, so none of them escapes unparsed.
 // Whole-tree checks, each a module's `check` object `{ name, run(platRoot) }` whose `run` returns
 // `{ ok, problems, … }` (printing its report first, if it has one): probe-red (the lint's acceptance probe, C-0106),
@@ -84,7 +84,7 @@ export function recommendedFor(digest) {
       rules: { 'plat/dependency-direction': 'error' },
     },
     { name: 'plat/repository-path', files: [`**/*.${CODE_GLOB}`], rules: { 'plat/repository-path': 'error' } },
-    { name: 'plat/no-bare-pnpm', files: [`scripts/**/*.${CODE_GLOB}`, `tools/**/*.${CODE_GLOB}`], rules: { 'plat/no-bare-pnpm': 'error' } },
+    { name: 'plat/no-bare-pnpm', files: [`scripts/**/*.${CODE_GLOB}`, `tools/**/*.${CODE_GLOB}`, `bench/**/*.${CODE_GLOB}`], rules: { 'plat/no-bare-pnpm': 'error' } },
   ];
 }
 

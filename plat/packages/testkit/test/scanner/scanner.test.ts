@@ -22,6 +22,7 @@ import {
   saltBytes,
   saltedDigest,
   ScanStop,
+  splitLines,
   tokensOf,
   type ScanHit,
   type ScanRun,
@@ -42,11 +43,16 @@ const open = (r: ScanRun): ScanHit[] => (r.report?.hits ?? []).filter((h) => h.a
 // the planted items (invented)
 const TOKEN = 'zebrum';
 const RUN = ['orbel', 'qendra', 'tumvik', 'vaxholt', 'pidrel'];
-const RUN_WINDOWS = [0, 1, 2].map((k) => RUN.slice(k, k + 3).join(' '));
+/** The listed 3-grams of a run of tokens. */
+const windowsOf = (run: readonly string[]): string[] => run.slice(2).map((_, k) => run.slice(k, k + 3).join(' '));
+const RUN_WINDOWS = windowsOf(RUN);
+/** The run a source place needs (Q218): eight words, its first five being RUN. */
+const RUN8 = [...RUN, 'lomvar', 'heskid', 'wuntrel'];
 const COLOUR = 'c0ffe3';
+const COLOUR2 = 'c0ffe5';
 const FILE_BYTES = 'glimber trassle file body\n';
 const WORDS = ['mubwick', 'snorvel', 'frindle', 'blurtak', 'quandle', 'yorvish'];
-const SPEC: ListSpec = { tokens: [TOKEN], trigrams: RUN_WINDOWS, colours: [COLOUR], files: [FILE_BYTES], lists: [{ id: 41, words: WORDS }] };
+const SPEC: ListSpec = { tokens: [TOKEN], trigrams: windowsOf(RUN8), colours: [COLOUR], files: [FILE_BYTES], lists: [{ id: 41, words: WORDS }] };
 
 describe('attachment C: the salted digest and normalisation 1 (§17.1 (5), (8); N-23)', () => {
   it("known-answer digests with the test salt 00..1f: 'abc' (and a file of those bytes), 'alpha beta gamma', 'zebrum'", () => {
@@ -100,7 +106,7 @@ describe('the five checks, each found and named by file and line (the item test;
     const root = tree(
       {
         'packages/kernel/src/a.ts': `export const x = 1;\nconst s = 'the ${TOKEN} here';\n`,
-        'packages/layout/src/b.ts': `// one comment\n// ${RUN.join(' ')}\n`,
+        'packages/layout/src/b.ts': `// one comment\n// ${RUN8.join(' ')}\n`,
         'packages/tables/data/c.json': `{\n  "fill": "#${COLOUR}"\n}\n`,
         'docs/digest/d.bin': FILE_BYTES,
         'docs/digest/e.md': `# heading\n\nprose\n${WORDS.slice(0, 5).join(', ')}\n`,
@@ -145,14 +151,18 @@ describe('the five checks, each found and named by file and line (the item test;
   });
 
   it('two runs of one report are identical (the walk is ordered, nothing random)', () => {
-    const root = tree({ 'b/x.ts': "'zebrum'\n", 'packages/a.ts': `'${TOKEN}'\n`, 'packages/b.ts': `'${RUN.join(' ')}'\n` }, syntheticList(SPEC));
+    const root = tree({ 'b/x.ts': "'zebrum'\n", 'packages/a.ts': `'${TOKEN}'\n`, 'packages/b.ts': `'${RUN8.join(' ')}'\n` }, syntheticList(SPEC));
+    expect(at(scan(root))).toEqual([
+      ['packages/a.ts', 1, 'token'],
+      ['packages/b.ts', 1, 'trigram'],
+    ]);
     expect(scan(root).text).toBe(scan(root).text);
   });
 });
 
 describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry with a written reason exists)', () => {
   const files = {
-    'packages/kernel/src/a.ts': `const s = '${TOKEN}';\nconst t = '${RUN.join(' ')}';\nconst c = '#${COLOUR}';\n`,
+    'packages/kernel/src/a.ts': `const s = '${TOKEN}';\nconst t = '${RUN8.join(' ')}';\nconst c = '#${COLOUR}';\n`,
     'docs/digest/d.bin': FILE_BYTES,
     'docs/digest/e.md': `${WORDS.slice(0, 5).join(' ')}\n`,
     'packages/model/src/b.ts': `const s = 'plox';\n`,
@@ -178,14 +188,15 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
     const entries = [
       { check: 'token', text: TOKEN, reason: 'r1' },
       { check: 'token', text: 'plox', reason: 'r2', file: 'packages/model/src/b.ts' },
-      { check: 'trigram', text: RUN.join(' '), reason: 'r3' },
+      { check: 'trigram', text: RUN8.join(' '), reason: 'r3' },
       { check: 'colour', text: `#${COLOUR.toUpperCase()}`, reason: 'r4' },
       { check: 'file', text: 'docs/digest/d.bin', reason: 'r5' },
       { check: 'list', text: WORDS.slice(0, 5).join(', '), reason: 'r6' },
+      { check: 'colour', text: `0x${COLOUR2}`, reason: 'r7' }, // the 0x form (K6-10)
     ];
-    const r = scan(tree(files, syntheticList(spec), entries));
+    const r = scan(tree({ ...files, 'packages/model/src/c.ts': `const c = '#${COLOUR2.toUpperCase()}';\n` }, syntheticList({ ...spec, colours: [COLOUR, COLOUR2] }), entries));
     expect(r.code).toBe(0);
-    expect(r.report?.counts).toMatchObject({ hits: 6, allowed: 6, unreviewed: 0 });
+    expect(r.report?.counts).toMatchObject({ hits: 7, allowed: 7, unreviewed: 0 });
     expect(r.report?.unusedAllow).toEqual([]);
   });
 
@@ -193,7 +204,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
     const entries = [
       { check: 'trigram', text: `${TOKEN} a b c d`, reason: 'wrong check' },
       { check: 'token', text: 'plox', reason: 'wrong file', file: 'packages/kernel/src/a.ts' },
-      { check: 'trigram', text: RUN.slice(0, 4).concat(['zzz']).join(' '), reason: 'not the run' },
+      { check: 'trigram', text: RUN8.slice(0, 7).concat(['zzz']).join(' '), reason: 'not the run' },
       { check: 'list', text: WORDS.slice(0, 4).concat(['other']).join(' '), reason: 'not the words' },
       { check: 'colour', text: 'c0ffe4', reason: 'another colour' },
       { check: 'file', text: 'docs/digest/e.md', reason: 'another file' },
@@ -214,7 +225,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
     const cases: { name: string; files: Record<string, string>; spec: ListSpec; miss: object; exact: object; check: 'trigram' | 'token' | 'file' }[] = [
       {
         name: 'sub-run',
-        files: { 'packages/kernel/src/a.ts': `// ${RUN6.join(' ')}\n` },
+        files: { 'docs/digest/a.md': `// ${RUN6.join(' ')}\n` },
         spec: { trigrams: windows6 },
         miss: { check: 'trigram', text: RUN6.slice(0, 5).join(' '), reason: 'the first five of six' },
         exact: { check: 'trigram', text: RUN6.join(' '), reason: 'the run' },
@@ -222,7 +233,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
       },
       {
         name: 'super-run',
-        files: { 'packages/kernel/src/a.ts': `// ${RUN.join(' ')}\n` },
+        files: { 'docs/digest/a.md': `// ${RUN.join(' ')}\n` },
         spec: { trigrams: RUN_WINDOWS },
         miss: { check: 'trigram', text: RUN6.join(' '), reason: 'six tokens holding the five' },
         exact: { check: 'trigram', text: RUN.join(' '), reason: 'the run' },
@@ -246,7 +257,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
       },
       {
         name: 'suffix sub-run',
-        files: { 'packages/kernel/src/a.ts': `// ${RUN6.join(' ')}\n` },
+        files: { 'docs/digest/a.md': `// ${RUN6.join(' ')}\n` },
         spec: { trigrams: windows6 },
         miss: { check: 'trigram', text: RUN6.slice(1).join(' '), reason: 'the last five of six' },
         exact: { check: 'trigram', text: RUN6.map((t) => t.toUpperCase()).join(', '), reason: 'the run, upper-cased with punctuation' },
@@ -254,7 +265,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
       },
       {
         name: 'reversed run',
-        files: { 'packages/kernel/src/a.ts': `// ${RUN.join(' ')}\n` },
+        files: { 'docs/digest/a.md': `// ${RUN.join(' ')}\n` },
         spec: { trigrams: RUN_WINDOWS },
         miss: { check: 'trigram', text: [...RUN].reverse().join(' '), reason: 'the run reversed' },
         exact: { check: 'trigram', text: RUN.join(' '), reason: 'the run' },
@@ -316,7 +327,7 @@ describe('the scanner never prints a matched token, only its location and check'
   it('neither the printed lines nor the report hold any planted token, word, 3-gram, colour or file content', () => {
     const root = tree(
       {
-        'packages/kernel/src/a.ts': `const s = '${TOKEN}'; // ${RUN.join(' ')}\nconst c = '#${COLOUR}';\n`,
+        'packages/kernel/src/a.ts': `const s = '${TOKEN}'; // ${RUN8.join(' ')}\nconst c = '#${COLOUR}';\n`,
         'packages/tables/data/t.json': `["${WORDS.join('", "')}"]\n`,
         'docs/digest/f.txt': FILE_BYTES,
       },
@@ -327,9 +338,9 @@ describe('the scanner never prints a matched token, only its location and check'
     expect(r.report?.counts).toMatchObject({ token: 1, trigram: 1, colour: 1, file: 1 });
     expect(r.report?.counts.list).toBeGreaterThanOrEqual(1);
     const out = `${r.lines.join('\n')}\n${r.text ?? ''}`.toLowerCase();
-    for (const s of [TOKEN, ...RUN, COLOUR, ...WORDS, 'glimber', 'trassle']) expect(out).not.toContain(s);
+    for (const s of [TOKEN, ...RUN8, COLOUR, ...WORDS, 'glimber', 'trassle']) expect(out).not.toContain(s);
     // nor any digest of them under the test salt
-    for (const s of [TOKEN, COLOUR, ...WORDS, ...RUN_WINDOWS]) expect(out).not.toContain(dig(s));
+    for (const s of [TOKEN, COLOUR, ...WORDS, ...windowsOf(RUN8)]) expect(out).not.toContain(dig(s));
   });
 });
 
@@ -397,10 +408,11 @@ describe('normalisation 1 on fixtures (the item test)', () => {
 
   it('a 3-gram across a line break is not formed (a comment, a template, a string escape, a whole-text file)', () => {
     const split = `${RUN.slice(0, 3).join(' ')}\n${RUN.slice(3).join(' ')}`;
+    const split8 = `${RUN8.slice(0, 4).join(' ')}\n${RUN8.slice(4).join(' ')}`;
     const r = scan(
       tree(
         {
-          'packages/kernel/src/a.ts': `/* ${split} */\nconst t = \`${split}\`;\nconst u = '${RUN.slice(0, 3).join(' ')}\\n${RUN.slice(3).join(' ')}';\n`,
+          'packages/kernel/src/a.ts': `/* ${split8} */\nconst t = \`${split8}\`;\nconst u = '${RUN8.slice(0, 4).join(' ')}\\n${RUN8.slice(4).join(' ')}';\n`,
           'docs/digest/b.md': `${split}\n`,
         },
         syntheticList(SPEC),
@@ -409,7 +421,8 @@ describe('normalisation 1 on fixtures (the item test)', () => {
     expect(r.code).toBe(0);
     // the same run on one line of each is found
     const one = RUN.join(' ');
-    const r2 = scan(tree({ 'packages/kernel/src/a.ts': `/* ${one} */\nconst t = \`${one}\`;\n`, 'docs/digest/b.md': `${one}\n` }, syntheticList(SPEC)));
+    const one8 = RUN8.join(' ');
+    const r2 = scan(tree({ 'packages/kernel/src/a.ts': `/* ${one8} */\nconst t = \`${one8}\`;\n`, 'docs/digest/b.md': `${one}\n` }, syntheticList(SPEC)));
     expect(at(r2)).toEqual([
       ['docs/digest/b.md', 1, 'trigram'],
       ['packages/kernel/src/a.ts', 1, 'trigram'],
@@ -443,6 +456,90 @@ describe('the 3-gram run (N-33: a hit is three or more adjacent listed 3-grams)'
   });
   it('the windows must be in list order: the run reversed gives 0 hits', () => {
     expect(t([...RUN].reverse().join(' ')).code).toBe(0);
+  });
+});
+
+describe('the 3-gram run by place (hardening round S2, Q218): a source place needs eight tokens holding a letter, every other place five tokens', () => {
+  const words = (n: number): string => RUN8.slice(0, n).join(' ');
+  const hits = (files: Record<string, string>, spec: ListSpec = SPEC): (string | number)[][] => at(scan(tree(files, syntheticList(spec))));
+
+  it('(a) in a source place seven words give 0 hits and eight one: a line comment, a string and a template of a .ts, a .js, a string value and a key of a JSON file', () => {
+    const places: [string, (t: string) => string][] = [
+      ['packages/layout/src/comment.ts', (t) => `// ${t}\n`],
+      ['packages/layout/src/string.ts', (t) => `const s = '${t}';\n`],
+      ['packages/layout/src/template.ts', (t) => `const s = \`${t}\`;\n`],
+      ['bench/src/x/a.js', (t) => `// ${t}\n`],
+      ['tools/a.mjs', (t) => `/* ${t} */\n`],
+      ['packages/layout/src/value.json', (t) => `{ "a": "${t}" }\n`],
+      ['packages/layout/src/key.json', (t) => `{ "${t}": 1 }\n`],
+      ['package.json', (t) => `{ "description": "${t}" }\n`],
+    ];
+    for (const [rel, body] of places) {
+      expect([rel, hits({ [rel]: body(words(7)) })]).toEqual([rel, []]);
+      expect([rel, hits({ [rel]: body(words(8)) })]).toEqual([rel, [[rel, 1, 'trigram']]]);
+    }
+  });
+
+  it('(b) in the three places read whole and in a crossing file five words give one hit and four none (N-33 unchanged)', () => {
+    const places: [string, (t: string) => string][] = [
+      ['packages/tables/data/a.json', (t) => `{ "a": "${t}" }\n`],
+      ['docs/digest/a.md', (t) => `${t}\n`],
+      ['assets/a.svg', (t) => `<svg><title>${t}</title></svg>\n`],
+      ['packages/testkit/baselines/baselines.json', (t) => `{ "note": "${t}" }\n`],
+    ];
+    for (const [rel, body] of places) {
+      expect([rel, hits({ [rel]: body(words(4)) })]).toEqual([rel, []]);
+      expect([rel, hits({ [rel]: body(words(5)) })]).toEqual([rel, [[rel, 1, 'trigram']]]);
+    }
+  });
+
+  it('(c) a purely numeric token is no word: seven words and three numbers give 0 hits, eight words and two numbers one, whose exact allow text is the whole run', () => {
+    const w = RUN8;
+    const seven = [w[0], '12', w[1], w[2], '7', w[3], w[4], w[5], '300', w[6]] as string[];
+    const eight = [w[0], '12', w[1], w[2], w[3], '7', w[4], w[5], w[6], w[7]] as string[];
+    const rel = 'packages/kernel/src/n.ts';
+    expect(hits({ [rel]: `// ${seven.join(' ')}\n` }, { trigrams: windowsOf(seven) })).toEqual([]);
+    const body = { [rel]: `// ${eight.join(' ')}\n` };
+    const list = syntheticList({ trigrams: windowsOf(eight) });
+    const withEntry = (text: string): (number | undefined)[] => {
+      const r = scan(tree(body, list, [{ check: 'trigram', text, reason: 'r' }]));
+      return [r.code, r.report?.counts.trigram, r.report?.counts.allowed];
+    };
+    expect(withEntry(eight.join(' '))).toEqual([0, 1, 1]);
+    expect(withEntry(w.join(' '))).toEqual([1, 1, 0]); // the numbers left out: not the run
+    // the same seven words and three numbers in a place read whole are ten tokens: a hit
+    expect(hits({ 'docs/digest/n.md': `${seven.join(' ')}\n` }, { trigrams: windowsOf(seven) })).toEqual([['docs/digest/n.md', 1, 'trigram']]);
+  });
+
+  it('(c) what holds a letter is a word, whatever else it holds and in any script: eight tokens, three of them a letter with a digit, and eight words in another script are each one hit, seven of either none (K6-13)', () => {
+    const rel = 'packages/kernel/src/n.ts';
+    const mixed = ['orbel', '2x', 'qendra', 'k7', 'tumvik', '3b', 'vaxholt', 'pidrel'];
+    const script = ['орбел', 'кендра', 'тумвик', 'ваксол', 'пидрел', 'ломвар', 'хескид', 'вунтрел'];
+    for (const run of [mixed, script]) {
+      const spec = { trigrams: windowsOf(run) };
+      expect(hits({ [rel]: `// ${run.join(' ')}\n` }, spec)).toEqual([[rel, 1, 'trigram']]);
+      expect(hits({ [rel]: `// ${run.slice(0, 7).join(' ')}\n` }, spec)).toEqual([]);
+      expect(hits({ [rel]: `// ${run.slice(1).join(' ')}\n` }, spec)).toEqual([]);
+    }
+  });
+
+  it('(d) the place is the path, not the mode: a .json of a source root that is not JSON is read whole and follows the source rule', () => {
+    const rel = 'packages/layout/src/broken.json';
+    expect(hits({ [rel]: `{ "a": ${words(7)}\n` })).toEqual([]);
+    expect(hits({ [rel]: `{ "a": ${words(8)}\n` })).toEqual([[rel, 1, 'trigram']]);
+    // a crossing file that is not JSON keeps the five
+    const crossing = 'packages/testkit/baselines/ng-faces.json';
+    expect(hits({ [crossing]: `{ "a": ${words(5)}\n` })).toEqual([[crossing, 1, 'trigram']]);
+  });
+
+  it('(e) packages/tables/src/ is a source place, packages/tables/data/ is not', () => {
+    const files = (n: number): Record<string, string> => ({ 'packages/tables/src/a.ts': `// ${words(n)}\n`, 'packages/tables/src/b.json': `["${words(n)}"]\n`, 'packages/tables/data/a.json': `["${words(n)}"]\n` });
+    expect(hits(files(7))).toEqual([['packages/tables/data/a.json', 1, 'trigram']]);
+    expect(hits(files(8))).toEqual([
+      ['packages/tables/data/a.json', 1, 'trigram'],
+      ['packages/tables/src/a.ts', 1, 'trigram'],
+      ['packages/tables/src/b.json', 1, 'trigram'],
+    ]);
   });
 });
 
@@ -555,7 +652,195 @@ describe('the list hit (N-35; §17.1 (5): five or more distinct words of one lis
   });
 });
 
+describe('the columns of a root literal (hardening round S2: N-s1-1, K6-11, K6-12)', () => {
+  const w = WORDS.slice(0, 5) as [string, string, string, string, string];
+  const REL = 'packages/layout/src/a.ts';
+  const hits = (body: string): (string | number)[][] => at(scan(tree({ [REL]: body }, syntheticList(SPEC))));
+  const column = (line: number): (string | number)[][] => [[REL, line, 'list', 41, 'column']];
+  /** `open`, then one line per word, then `close`. */
+  const rows = (open: string, row: (x: string, k: number) => string, close: string): string => `${open}\n${w.map((x, k) => `  ${row(x, k)},`).join('\n')}\n${close}\n`;
+
+  it('three cells make a column: a three-cell array and three records over cells of several words; an unclosed array gives its column (K6-11)', () => {
+    expect(hits(`export const A = ['${w[0]} ${w[1]}', '${w[2]} ${w[3]}',\n  '${w[4]}'];\n`)).toEqual(column(1));
+    expect(hits(`export const R = [\n  { n: 1, name: '${w[0]} ${w[1]}' },\n  { n: 2, name: '${w[2]} ${w[3]}' },\n  { n: 3, name: '${w[4]}' },\n];\n`)).toEqual(column(2));
+    expect(hits(`export const U = [\n  '${w[0]}', '${w[1]}',\n  '${w[2]}', '${w[3]}',\n  '${w[4]}', 5,\n`)).toEqual(column(2));
+  });
+
+  it('one word per line, in every layout the notes name, is one column hit', () => {
+    const layouts: [string, string][] = [
+      ["a dict's values", rows('export const D = {', (x, k) => `k${k}: '${x}'`, '};')],
+      ['string keys across records', rows('export const D = [', (x, k) => `{ '${x}': ${k} }`, '];')],
+      ['the string keys of one object', rows('export const D = {', (x, k) => `'${x}': ${k}`, '};')],
+      ['strings in a call', rows('export const D = [', (x) => `f('${x}')`, '];')],
+      ['pairs', rows('export const D = [', (x, k) => `['${x}', ${k}]`, '];')],
+      ['records with a computed key', rows('export const D = [', (x) => `{ [K]: '${x}' }`, '];')],
+      ['an object whose values are records', rows('export const D = {', (x, k) => `r${k}: { name: '${x}' }`, '};')],
+      ['a value one level down', rows('export const D = [', (x) => `{ a: { name: '${x}' } }`, '];')],
+      ['records behind a type assertion', rows('export const D = [', (x) => `<T>{ name: '${x}' }`, '];')],
+      ['a returned dict', rows('const g = () => { return {', (x, k) => `k${k}: '${x}'`, '}; };')],
+    ];
+    for (const [name, body] of layouts) expect([name, hits(body)]).toEqual([name, column(2)]);
+  });
+
+  it('two cells, strings under different brackets, keys beside values, and the strings of a function or a statement are no column', () => {
+    const none: [string, string][] = [
+      ['two cells', `export const D = {\n  a: '${w[0]} ${w[1]} ${w[2]}',\n  b: '${w[3]} ${w[4]}',\n};\n`],
+      ['three plain, two in a call', `export const D = [\n  '${w[0]}', 1,\n  '${w[1]}', 1,\n  '${w[2]}', 1,\n  f('${w[3]}'),\n  f('${w[4]}'),\n];\n`],
+      ['three plain, two in nested arrays', `export const D = [\n  '${w[0]}', 1,\n  '${w[1]}', 1,\n  '${w[2]}', 1,\n  ['${w[3]}', 1],\n  ['${w[4]}', 1],\n];\n`],
+      ['three keys, two values', `export const D = {\n  '${w[0]}': 1,\n  '${w[1]}': 1,\n  '${w[2]}': 1,\n  a: '${w[3]}',\n  b: '${w[4]}',\n};\n`],
+      ['two literals', `f({\n  a: '${w[0]}',\n  b: '${w[1]}',\n  c: '${w[2]}',\n}, {\n  a: '${w[3]}',\n  b: '${w[4]}',\n});\n`],
+      ["a function's statements", `function g() {\n${w.map((x) => `  f('${x}');`).join('\n')}\n}\n`],
+      ['functions in an array', rows('export const D = [', (x) => `() => { f('${x}'); }`, '];')],
+      ["a case's block", `function g(a) {\n  switch (a) {\n    case 1: {\n${w.map((x) => `      f('${x}');`).join('\n')}\n    }\n  }\n}\n`],
+    ];
+    for (const [name, body] of none) expect([name, hits(body)]).toEqual([name, []]);
+  });
+
+  it('a line block wholly in one column is not reported twice; one over two columns still is a column of its own', () => {
+    const nested = `export const D = {\n  a: [\n${w.map((x) => `    '${x}',`).join('\n')}\n  ],\n};\n`;
+    expect(readSource(nested).columns).toEqual([{ line: 3, cells: w }]);
+    const mixed = `export const D = [\n  '${w[0]}',\n  '${w[1]}',\n  '${w[2]}',\n  ['${w[3]}'],\n  ['${w[4]}'],\n];\n`;
+    expect(hits(mixed)).toEqual(column(2));
+  });
+});
+
+// the loan to M0-k-07 (N-s2-2): lists that stand in no array or object literal, and (N-s2-1) the same rule in JSON
+describe('the columns of an enum, a union type and an interface (N-s2-2)', () => {
+  const w = WORDS.slice(0, 5) as [string, string, string, string, string];
+  const REL = 'packages/layout/src/a.ts';
+  const hits = (body: string): (string | number)[][] => at(scan(tree({ [REL]: body }, syntheticList(SPEC))));
+  const column = (line: number): (string | number)[][] => [[REL, line, 'list', 41, 'column']];
+  const rows = (open: string, row: (x: string, k: number) => string, close: string): string => `${open}\n${w.map((x, k) => `  ${row(x, k)}`).join('\n')}\n${close}\n`;
+
+  it('one word per line, in every layout, is one column hit', () => {
+    const layouts: [string, string][] = [
+      ["an enum's string members", rows('export enum E {', (x, k) => `M${k} = '${x}',`, '}')],
+      ["a const enum's, a number between them", rows('declare const enum E {', (x, k) => `M${k} = '${x}', N${k} = ${k},`, '}')],
+      ["an enum's string names", rows('enum E {', (x, k) => `'${x}' = ${k},`, '}')],
+      ["a union type's members", rows('export type T =', (x) => `| '${x}'`, ';')],
+      ['the bars at the line ends', rows('export type T = (', (x, k) => `'${x}'${k < 4 ? ' |' : ''} // m${k}`, ');')],
+      ['a union as a type argument', rows('const m = new Map<', (x, k) => `${k > 0 ? '| ' : ''}'${x}'`, ', number>();')],
+      ["an interface's literal types", rows('export interface I {', (x, k) => `m${k}: '${x}';`, '}')],
+      ['an interface with parents and generics', rows("export interface I<T extends { a: 1 }, U = { b: 2 }> extends A<T>, B {", (x, k) => `readonly m${k}?: '${x}';`, '}')],
+      ['a generic interface', rows('interface I<T> {', (x, k) => `m${k}: '${x}' | T;`, '}')],
+      ["a type literal's literal types", rows('type T = {', (x, k) => `m${k}: '${x}';`, '};')],
+      ["an enum in a function", `function g() {\n  enum E {\n${w.map((x, k) => `    M${k} = '${x}',`).join('\n')}\n  }\n}\n`],
+    ];
+    for (const [name, body] of layouts) expect([name, hits(body)]).toEqual([name, column(name.endsWith('in a function') ? 3 : 2)]);
+  });
+
+  it('three cells make such a column, two do not', () => {
+    const cells = (c: string[], row: (x: string) => string): string => c.map(row).join('\n');
+    const three = [`${w[0]} ${w[1]}`, `${w[2]} ${w[3]}`, w[4]];
+    const two = [`${w[0]} ${w[1]} ${w[2]}`, `${w[3]} ${w[4]}`];
+    const forms: ((c: string[]) => string)[] = [
+      (c) => `enum E {\n${cells(c, (x) => `  M${x.length} = '${x}',`)}\n}\n`,
+      (c) => `type T =\n${cells(c, (x) => `  | '${x}'`)};\n`,
+      (c) => `interface I {\n${cells(c, (x) => `  m${x.length}: '${x}';`)}\n}\n`,
+    ];
+    for (const f of forms) {
+      expect(hits(f(three))).toEqual(column(2));
+      expect(hits(f(two))).toEqual([]);
+    }
+  });
+
+  it("two unions, a union broken by another member, strings joined by ||, an enum's names beside its values, two enums and a class's fields, after an enum or an interface too, are no column", () => {
+    const none: [string, string][] = [
+      ['two unions', `type A =\n  | '${w[0]}'\n  | '${w[1]}'\n  | '${w[2]}';\ntype B =\n  | '${w[3]}'\n  | '${w[4]}';\n`],
+      ['a member between', `type A =\n  | '${w[0]}'\n  | '${w[1]}'\n  | '${w[2]}'\n  | number\n  | '${w[3]}'\n  | '${w[4]}';\n`],
+      ['strings joined by ||', `const a =\n${w.map((x) => `  '${x}'`).join(' ||\n')};\n`],
+      ['three names, two values', `enum E {\n  '${w[0]}' = 1,\n  '${w[1]}' = 1,\n  '${w[2]}' = 1,\n  A = '${w[3]}',\n  B = '${w[4]}',\n}\n`],
+      ['two enums', `enum E {\n  A = '${w[0]}',\n  B = '${w[1]}',\n  C = '${w[2]}',\n}\nenum F {\n  A = '${w[3]}',\n  B = '${w[4]}',\n}\n`],
+      ["a class's fields", rows('class C {', (x, k) => `m${k} = '${x}';`, '}')],
+      ["a class's fields after an enum", rows('enum E { A = 1 }\nclass C {', (x, k) => `m${k} = '${x}';`, '}')],
+      ["a class's fields after an interface", rows('interface I { a: 1 }\nclass C {', (x, k) => `m${k} = '${x}';`, '}')],
+    ];
+    for (const [name, body] of none) expect([name, hits(body)]).toEqual([name, []]);
+  });
+});
+
+describe("the columns of a JSON document: the source literal's rule, the document being the literal (N-s2-1)", () => {
+  const w = WORDS.slice(0, 5) as [string, string, string, string, string];
+  /** A crossing file, a data file and a source root's JSON: the read modes that read JSON. */
+  const places = ['packages/tables/data/a.json', 'packages/testkit/baselines/baselines.json', 'packages/layout/src/a.json'];
+  const rows = (open: string, row: (x: string, k: number) => string, close: string): string => `${open}\n${w.map((x, k) => `  ${row(x, k)}`).join(',\n')}\n${close}\n`;
+
+  it('one word per line, in every layout, is one column hit', () => {
+    const layouts: [string, string][] = [
+      ["an object's values", rows('{', (x, k) => `"k${k}": "${x}"`, '}')],
+      ["an object's keys", rows('{', (x, k) => `"${x}": ${k}`, '}')],
+      ['pairs', rows('[', (x, k) => `["${x}", ${k}]`, ']')],
+      ['string keys across records', rows('[', (x, k) => `{ "${x}": ${k} }`, ']')],
+      ['one field across records under different keys', rows('{', (x, k) => `"r${k}": { "name": "${x}" }`, '}')],
+      ['a value one level down', rows('[', (x) => `{ "a": { "name": "${x}" } }`, ']')],
+      ['lists one item long', rows('{', (x, k) => `"r${k}": ["${x}"]`, '}')],
+      ['a list of strings', rows('[', (x) => `"${x}"`, ']')],
+    ];
+    for (const rel of places) for (const [name, body] of layouts) expect([rel, name, at(scan(tree({ [rel]: body }, syntheticList(SPEC))))]).toEqual([rel, name, [[rel, 2, 'list', 41, 'column']]]);
+  });
+
+  it('two cells, strings under different brackets and keys beside values are no column', () => {
+    const none: [string, string][] = [
+      ['two cells', `{\n  "a": "${w[0]} ${w[1]} ${w[2]}",\n  "b": "${w[3]} ${w[4]}"\n}\n`],
+      ['three plain, two in nested arrays', `[\n  "${w[0]}",\n  "${w[1]}",\n  "${w[2]}",\n  ["${w[3]}"],\n  ["${w[4]}"]\n]\n`],
+      ['three plain, two in nested objects', `[\n  "${w[0]}",\n  "${w[1]}",\n  "${w[2]}",\n  { "a": "${w[3]}" },\n  { "a": "${w[4]}" }\n]\n`],
+      ['three in nested arrays, two in nested objects', `[\n  ["${w[0]}"],\n  ["${w[1]}"],\n  ["${w[2]}"],\n  { "a": "${w[3]}" },\n  { "a": "${w[4]}" }\n]\n`],
+      ['three keys, two values', `{\n  "${w[0]}": 1,\n  "${w[1]}": 1,\n  "${w[2]}": 1,\n  "a": "${w[3]}",\n  "b": "${w[4]}"\n}\n`],
+      ['three keys, two one level down', `{\n  "${w[0]}": 1,\n  "${w[1]}": 1,\n  "${w[2]}": 1,\n  "a": { "${w[3]}": 1, "b": 2 },\n  "c": {\n    "${w[4]}": 1 }\n}\n`],
+    ];
+    for (const rel of places) for (const [name, body] of none) expect([rel, name, at(scan(tree({ [rel]: body }, syntheticList(SPEC))))]).toEqual([rel, name, []]);
+  });
+
+  it("the reader's columns in line order, each with its first cell's line and three cells or more; the values and the keys of one path apart", () => {
+    const j = readJson('{\n  "a": ["p", ["q"]],\n  "b": ["r", ["s"]],\n  "c": ["t"],\n  "d": "u",\n  "e": "v",\n  "f": "w"\n}\n');
+    expect(j?.columns).toEqual([
+      { line: 2, cells: ['a', 'b', 'c', 'd', 'e', 'f'] },
+      { line: 2, cells: ['p', 'r', 't'] },
+      { line: 5, cells: ['u', 'v', 'w'] },
+    ]);
+  });
+});
+
+describe('a column that a line hit already holds is not reported again (hardening round S2, K6-3)', () => {
+  const quoted = (ws: readonly string[]): string => ws.map((x) => `"${x}"`).join(', ');
+  const places = ['packages/tables/data/a.json', 'packages/testkit/baselines/baselines.json', 'packages/layout/src/a.json', 'packages/layout/src/a.js'];
+
+  it('one copied list on one line is one line hit, in every read mode; a Markdown header holding the list too', () => {
+    for (const rel of places) expect(at(scan(tree({ [rel]: `[${quoted(WORDS.slice(0, 5))}]\n` }, syntheticList(SPEC))))).toEqual([[rel, 1, 'list', 41, 'line']]);
+    const md = `| ${WORDS.slice(0, 5).join(' ')} |\n|---|\n| x |\n| y |\n`;
+    expect(at(scan(tree({ 'docs/digest/a.md': md }, syntheticList(SPEC))))).toEqual([['docs/digest/a.md', 1, 'list', 41, 'line']]);
+  });
+
+  it('a column with one word more than the line is reported beside it', () => {
+    for (const rel of places) {
+      expect(at(scan(tree({ [rel]: `[${quoted(WORDS.slice(0, 5))},\n"${WORDS[5] as string}"]\n` }, syntheticList(SPEC))))).toEqual([
+        [rel, 1, 'list', 41, 'line'],
+        [rel, 1, 'list', 41, 'column'],
+      ]);
+    }
+  });
+
+  it('list by list, and line by line: two lists on one line are two line hits; a line hit elsewhere hides no column', () => {
+    const two = syntheticList({ lists: [{ id: 1, words: WORDS.slice(0, 5) }, { id: 2, words: WORDS.slice(1) }] });
+    expect(at(scan(tree({ 'packages/tables/data/a.json': `[${quoted(WORDS)}]\n` }, two)))).toEqual([
+      ['packages/tables/data/a.json', 1, 'list', 1, 'line'],
+      ['packages/tables/data/a.json', 1, 'list', 2, 'line'],
+    ]);
+    const apart = `{ "note": "${WORDS.slice(0, 5).join(' ')}",\n"names": [\n${WORDS.slice(0, 5).map((x) => `"${x}"`).join(',\n')}\n] }\n`;
+    expect(at(scan(tree({ 'packages/tables/data/a.json': apart }, syntheticList(SPEC))))).toEqual([
+      ['packages/tables/data/a.json', 1, 'list', 41, 'line'],
+      ['packages/tables/data/a.json', 3, 'list', 41, 'column'],
+    ]);
+  });
+});
+
 describe('what is read, and how (C-0247; N-26)', () => {
+  it('an empty file is never a file hit, though the list holds the digest of zero bytes; a listed one-byte file is (hardening round S2, Q218)', () => {
+    const r = scan(tree({ 'docs/build/checks/.gitkeep': '', 'packages/kernel/src/empty.ts': '', 'docs/digest/one.bin': '7' }, syntheticList({ files: ['', '7'] })));
+    expect(at(r)).toEqual([['docs/digest/one.bin', 0, 'file']]);
+    expect(r.report?.files.scanned).toBe(3);
+  });
+
   it('the read modes by place', () => {
     expect(readModeOf('packages/tables/data/x.json')).toBe('whole');
     expect(readModeOf('docs/digest/README.md')).toBe('whole');
@@ -666,12 +951,13 @@ describe('the source reader: string literals and comments, never code (§17.1 (5
 
   // hardening round S1, K6-2 (checks/M0-k-06-notes.md): `if (ok) /<token>/.test(s)` read the regular expression as a
   // division, so its body was code and the listed token in it was never seen
-  it('a regular expression after the ) of an if, while or for head is read as text; after any other ) a / divides (K6-2)', () => {
+  it('a regular expression after the ) of an if, while, for or with head is read as text; after any other ) a / divides (K6-2)', () => {
     const src = [
       `if (ok) /${TOKEN}/.test(s);`,
       `while (f(x)) /b${TOKEN}c/g.exec(s);`,
       `for (const k of ks) /c${TOKEN}d/.test(k);`,
       `for await (const k of ks) /d${TOKEN}e/.test(k);`,
+      `with (o) /e${TOKEN}f/.test(s);`,
       'const q = (a + b) / c / d;',
       'const p = f(a) / g(b) / 2;',
     ].join('\n');
@@ -680,7 +966,10 @@ describe('the source reader: string literals and comments, never code (§17.1 (5
       { line: 2, text: `b${TOKEN}c` },
       { line: 3, text: `c${TOKEN}d` },
       { line: 4, text: `d${TOKEN}e` },
+      { line: 5, text: `e${TOKEN}f` },
     ]);
+    // `with` is lawful in a sloppy-mode script only (K6-11, X14)
+    expect(at(scan(tree({ 'tools/a.cjs': `with (o) /${TOKEN}/.test(s);\n` }, syntheticList(SPEC))))).toEqual([['tools/a.cjs', 1, 'token']]);
     const r = scan(tree({ 'packages/kernel/src/a.ts': `const s = 'x';\nif (s) /${TOKEN}/.test(s);\n` }, syntheticList(SPEC)));
     expect(at(r)).toEqual([['packages/kernel/src/a.ts', 2, 'token']]);
   });
@@ -711,8 +1000,22 @@ describe('the JSON reader', () => {
       { line: 3, text: 'b' },
     ]);
     expect(readJson('{"a": }')).toBeNull();
+    expect(readJson('["a\nb"]')).toBeNull(); // a raw line end in a string is not JSON, whichever it is
+    expect(readJson('["a\rb"]')).toBeNull();
     expect(readJson('[1, 2')).toBeNull();
     expect(readJson('{"a": 1} x')).toBeNull();
+  });
+});
+
+describe('line ends (hardening round S2, K6-7)', () => {
+  it('\\n, \\r\\n and a lone \\r give the same lines in the JSON, the source and the whole-text reader', () => {
+    const body = ['{', '  "a": "one",', '', '  "b": ["two",', '    "three"]', '}', ''];
+    for (const end of ['\n', '\r\n', '\r']) {
+      const text = body.join(end);
+      expect(readJson(text)?.strings.map((x) => [x.line, x.text])).toEqual([[2, 'a'], [2, 'one'], [4, 'b'], [4, 'two'], [5, 'three']]);
+      expect(readSource(text).lines).toEqual([{ line: 2, text: 'a one' }, { line: 4, text: 'b two' }, { line: 5, text: 'three' }]);
+      expect(splitLines(text)).toEqual(body);
+    }
   });
 });
 
@@ -742,7 +1045,7 @@ describe('a deny-list at the committed size (N-36: one load per run, every class
     expect(digests).toBe(894 + 1_026_020 + 7358 + 2523 + 234_593 + 3461);
     const root = tree(
       {
-        'packages/kernel/src/a.ts': `const s = '${TOKEN}';\nconst t = '${RUN.join(' ')}';\nconst c = '#${COLOUR}';\n`,
+        'packages/kernel/src/a.ts': `const s = '${TOKEN}';\nconst t = '${RUN8.join(' ')}';\nconst c = '#${COLOUR}';\n`,
         'docs/digest/d.bin': FILE_BYTES,
         'docs/digest/e.md': `${WORDS.slice(0, 5).join(' ')}\n`,
       },

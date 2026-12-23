@@ -1,0 +1,46 @@
+== exact strips against today, one corridor a road: hills
+relief-3000  vertices 21202 farthest 686.2 cm | over 35.6 cm: 345 (1.63 %) in 10 towns
+relief-60    vertices 19936 farthest 104.0 cm | over 35.6 cm: 8 (0.04 %) in 6 towns
+('relief-3000:26:test', 'enceinte:2') 326 over; farthest 686 cm at (-24232, 6865); the wall itself moved up to 687 cm
+('relief-3000:17:test', 'enceinte:1') 2 over; farthest 183 cm at (18007, 13482); the wall itself moved up to 0 cm
+('relief-3000:26:test', 'enceinte:1') 1 over; farthest 106 cm at (1211, -22321); the wall itself moved up to 1 cm
+('relief-60:29:test', 'enceinte:1') 1 over; farthest 104 cm at (24785, 3723); the wall itself moved up to 1 cm
+('relief-60:34:test', 'enceinte:1') 1 over; farthest 87 cm at (27125, 8106); the wall itself moved up to 0 cm
+('relief-60:17:test', 'enceinte:1') 2 over; farthest 78 cm at (6615, -23778); the wall itself moved up to 1 cm
+('relief-60:19:test', 'enceinte:1') 2 over; farthest 66 cm at (22812, 13420); the wall itself moved up to 1 cm
+('relief-3000:35:test', 'enceinte:2') 5 over; farthest 66 cm at (-12369, 23844); the wall itself moved up to 0 cm
+('relief-3000:25:test', 'enceinte:1') 1 over; farthest 64 cm at (8504, 23094); the wall itself moved up to 1 cm
+('relief-60:14:test', 'enceinte:1') 1 over; farthest 50 cm at (-21498, 12211); the wall itself moved up to 0 cm
+('relief-3000:24:test', 'enceinte:1') 1 over; farthest 49 cm at (-14080, 16132); the wall itself moved up to 0 cm
+('relief-3000:28:test', 'enceinte:1') 1 over; farthest 44 cm at (-24677, -2138); the wall itself moved up to 1 cm
+('relief-3000:33:test', 'enceinte:2') 2 over; farthest 43 cm at (12274, -26936); the wall itself moved up to 1 cm
+('relief-3000:34:test', 'enceinte:1') 2 over; farthest 40 cm at (14809, -18589); the wall itself moved up to 1 cm
+('relief-3000:29:test', 'enceinte:1') 1 over; farthest 39 cm at (16736, -15735); the wall itself moved up to 1 cm
+('relief-3000:17:test', 'enceinte:2') 1 over; farthest 39 cm at (-19243, -27149); the wall itself moved up to 0 cm
+('relief-3000:16:test', 'enceinte:2') 2 over; farthest 38 cm at (-18906, -20241); the wall itself moved up to 0 cm
+('relief-60:31:test', 'enceinte:2') 1 over; farthest 36 cm at (16142, -25073); the wall itself moved up to 0 cm
+== exact strips against today, one corridor a road: mixed
+fusion       vertices 6254 farthest 68.5 cm | over 35.6 cm: 2 (0.03 %) in 1 towns
+integrated   vertices 6269 farthest 68.5 cm | over 35.6 cm: 2 (0.03 %) in 1 towns
+relief-3000  vertices 5813 farthest 144.0 cm | over 35.6 cm: 5 (0.09 %) in 4 towns
+relief-60    vertices 8636 farthest 37.2 cm | over 35.6 cm: 1 (0.01 %) in 1 towns
+river        vertices 6451 farthest 35.7 cm | over 35.6 cm: 1 (0.02 %) in 1 towns
+('relief-3000:8:test', 'enceinte:1') 2 over; farthest 144 cm at (1087, 22365); the wall itself moved up to 0 cm
+('integrated:4:test', 'enceinte:1') 2 over; farthest 68 cm at (22457, -17706); the wall itself moved up to 0 cm
+('fusion:4:test', 'enceinte:1') 2 over; farthest 68 cm at (22457, -17706); the wall itself moved up to 0 cm
+('relief-3000:4:test', 'enceinte:1') 1 over; farthest 54 cm at (19366, 11249); the wall itself moved up to 0 cm
+('relief-3000:7:test', 'enceinte:2') 1 over; farthest 40 cm at (-7041, 23890); the wall itself moved up to 7 cm
+('relief-60:8:test', 'enceinte:1') 1 over; farthest 37 cm at (-17916, 16891); the wall itself moved up to 0 cm
+('relief-3000:2:test', 'enceinte:2') 1 over; farthest 37 cm at (-11853, 24395); the wall itself moved up to 0 cm
+('river:2:test', 'enceinte:2') 1 over; farthest 36 cm at (-8534, 27633); the wall itself moved up to 35 cm
+== exact strips against today, one corridor a road: flat
+fusion       vertices 23494 farthest 37.6 cm | over 35.6 cm: 3 (0.01 %) in 3 towns
+river        vertices 31577 farthest 112.2 cm | over 35.6 cm: 5 (0.02 %) in 5 towns
+('river:23:test', 'enceinte:2') 1 over; farthest 112 cm at (-33953, 34259); the wall itself moved up to 0 cm
+('river:44:test', 'enceinte:2') 1 over; farthest 46 cm at (-17859, 19214); the wall itself moved up to 0 cm
+('river:18:test', 'enceinte:2') 1 over; farthest 45 cm at (-9214, -26991); the wall itself moved up to 6 cm
+('river:37:test', 'enceinte:2') 1 over; farthest 39 cm at (-2216, -29386); the wall itself moved up to 26 cm
+('fusion:10:test', 'enceinte:1') 1 over; farthest 38 cm at (23973, -15419); the wall itself moved up to 0 cm
+('river:39:test', 'enceinte:1') 1 over; farthest 37 cm at (-1471, -25980); the wall itself moved up to 1 cm
+('fusion:11:test', 'enceinte:2') 1 over; farthest 36 cm at (-8093, -36395); the wall itself moved up to 0 cm
+('fusion:31:test', 'enceinte:1') 1 over; farthest 36 cm at (-2974, -21975); the wall itself moved up to 0 cm

@@ -57,9 +57,11 @@ stands). The parent's session id is in the prompt; the child reports to it by me
    /root/.local/bin precedes /opt/node22/bin on this container's PATH; verify in a FRESH Bash call that `node --version`
    prints v24.12.0 (the seats inherit the environment). If it does not, put
    `export PATH=/root/.local/bin:/opt/node24/bin:$PATH;` first in every later command.
-3. Install and a sanity check: `( cd $R/plat && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 corepack pnpm install
-   --frozen-lockfile && corepack pnpm landed:verify -- flow-7 --item ID )` — with FROMDISK=yes it must print ok (the
-   LANDED build's record claims its files); for an unfinished build it may print FAIL on files the builder changed after
+3. Install, build and a sanity check: `( cd $R/plat && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 corepack pnpm install
+   --frozen-lockfile && corepack pnpm build && corepack pnpm landed:verify -- flow-7 --item ID )` (the build is not
+   optional on a RESUMED round: its seats may stand past their own build gate, no `dist/` is on a branch or in a stash,
+   and testkit's constructive.test.ts reads the built bundle — a false red at child EK, J830) — with FROMDISK=yes it must
+   print ok (the LANDED build's record claims its files); for an unfinished build it may print FAIL on files the builder changed after
    its record — expected, note it, continue. `python3 $R/tools/machine_profile.py --id` is expected to print an id of the class
    linux:Intel(R) Xeon(R) Processor[ @ <clock>]:4cpu:16gib (the CPU model string may carry a clock suffix, J340 (4)); if
    the core or memory counts differ, step 4 fits the args to this machine anyway — say so in the hand-back.
@@ -90,3 +92,9 @@ stands). The parent's session id is in the prompt; the child reports to it by me
    plat/docs/build/checks/VERDICT; records <the landed/*.json names>; branch NEW @ <hash> (final snapshot <time>Z);
    notes: <anything the parent must know: a blocked seat, a machine-id mismatch, a verify FAIL>". Then stop — no further
    commands and no further messages until the parent writes.
+
+## A batch (J841)
+
+Many small, file-disjoint edits whose text is already written and refuted run as ONE build seat and ONE check on a session lane:
+workflows/lane-prompts/session-seats/children/launch-batch.md, with workflows/53-session-batch.js. The child makes no landed record; the parent
+lands with tools/session/land_batch.py, which renumbers the ids, makes the records and runs the whole landed:verify.

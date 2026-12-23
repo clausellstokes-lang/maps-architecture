@@ -1,0 +1,4 @@
+{"fixture":"flat","config":"integrated","seed":1,"plat":"ground/0","writes":2372,"rows":44,"vertices":16914,"holds":true,"problems":[],"ms":107327}
+{"fixture":"relief-60","config":"default","seed":1,"plat":"ground/0","writes":48,"rows":48,"vertices":12009,"holds":true,"problems":[],"ms":481101}
+{"fixture":"relief-60","config":"default","seed":2,"plat":"ground/0","writes":46,"rows":46,"vertices":7995,"holds":true,"problems":[],"ms":75755}
+{"fixture":"relief-60","config":"default","seed":3,"plat":"ground/0","writes":68,"rows":68,"vertices":9244,"holds":true,"problems":[],"ms":126057}

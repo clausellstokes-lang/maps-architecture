@@ -1,0 +1,21 @@
+smin 24
+points 363 gap 24.0 59.0
+spokes gone | live by level 4,288,6,0,0 | encode ok | CI none | all []
+way route vertices [ 288 ]
+smin 25
+points 343 gap 25.0 59.0
+spokes gone | live by level 4,343,6,0,0 | encode ok | CI none | all []
+way route vertices [ 343 ]
+smin 26
+points 327 gap 26.0 59.0
+smin 30
+points 295 gap 30.0 59.0
+smin 31
+points 287 gap 31.0 59.0
+spokes gone | live by level 4,287,6,0,0 | encode ok | CI none | all []
+way route vertices [ 287 ]
+smin 34
+points 259 gap 34.0 81.0
+spokes gone | live by level 4,259,6,0,0 | encode ok | CI none | all []
+way route vertices [ 259 ]
+    echo "smin $s"; SMIN=$s $R $F/ring.mts p6 2>&1 | grep -E "^points|spokes gone|THROW|route vert|refused" | cut -c1-200;

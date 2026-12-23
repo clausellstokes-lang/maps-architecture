@@ -1,0 +1,5 @@
+import { readFileSync, writeFileSync } from 'node:fs'; import { load } from './load.js'; import * as L from '@plat/layout';
+const { grow, placeSeeds, countLaw, s6DistrictCells } = L as any; const c = s6DistrictCells(); const [, , f, o] = process.argv; const t = load(f); const g = t.g;
+const ha = g.faces.reduce((s: number, x: any, i: number) => s + (t.claimable[i] ? x.areaCm2 : 0), 0) / 1e8; const law = countLaw(ha); const fl = law.bandHa[0] * 1e8;
+const r = grow(placeSeeds(g, t.claimable, t.features, law.n, c.rate, fl, true).seeds, { graph: g, claimable: t.claimable }, t.stream, { bandCm2: [fl, law.bandHa[1] * 1e8], compactnessMin: c.compactnessMin, turnLimit: t.e.turnLimit, leftoverRate: 1, count: law.n, pocketWidthCm: 2000, isStrip: (i: number) => (g.faces[i].owner ?? '').startsWith('wall_strip:') });
+const d = JSON.parse(readFileSync(f, 'utf8')); d.sim = [...r.owner]; writeFileSync(o, JSON.stringify(d)); console.log(r.grown.filter((x: any) => x.mergedInto < 0).map((x: any) => x.seed.kind + (x.areaCm2 / 1e8).toFixed(3)).sort().join(' '));

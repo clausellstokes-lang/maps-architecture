@@ -1,0 +1,527 @@
+{
+ "M1-rig-05": {
+  "creates": [
+   "@plat/testkit:MetricBand",
+   "@plat/testkit:METRIC_BANDS",
+   "@plat/testkit:bandOf",
+   "@plat/testkit:rowEstimate",
+   "@plat/testkit:ksCritical",
+   "@plat/testkit:spreadKsOf",
+   "@plat/testkit:AggregateRequest",
+   "@plat/testkit:aggregateRows",
+   "@plat/testkit:runBaselinesAggregate",
+   "@plat/testkit:BASELINES_AGGREGATE_USAGE",
+   "@plat/testkit:ReferencePin",
+   "@plat/testkit:BaselinesFileV2",
+   "@plat/testkit:CROSSING_CHECK_IDS"
+  ],
+  "commands": [
+   "corepack pnpm plat baselines check <file> [--previous <file>]",
+   "corepack pnpm plat baselines aggregate <values.json> --out <file>"
+  ]
+ },
+ "M1-time-09": {
+  "creates": [
+   "@plat/bench:BrowserHostField",
+   "@plat/bench:BrowserCalibration",
+   "@plat/bench:canvasTiles",
+   "@plat/bench:calibrateInBrowser"
+  ],
+  "commands": [
+   "corepack pnpm bench -- calibrate --browser <chromium|firefox|webkit>"
+  ]
+ },
+ "M1-gold-01": {
+  "creates": [
+   "@plat/testkit:GOLDEN_STORE_ROOT",
+   "@plat/testkit:GoldenEntry",
+   "@plat/testkit:GoldenStage",
+   "@plat/testkit:GoldenTown",
+   "@plat/testkit:GoldenSource",
+   "@plat/testkit:GoldenMove",
+   "@plat/testkit:GoldenReport",
+   "@plat/testkit:goldenPathOf",
+   "@plat/testkit:goldenText",
+   "@plat/testkit:parseGolden",
+   "@plat/testkit:takeGolden",
+   "@plat/testkit:checkGolden",
+   "@plat/testkit:resignGolden",
+   "@plat/testkit:goldenSource",
+   "@plat/testkit:replayRegistry",
+   "@plat/testkit:pngStorePath",
+   "@plat/testkit:runGolden",
+   "@plat/testkit:GOLDEN_USAGE"
+  ],
+  "commands": [
+   "corepack pnpm plat golden take",
+   "corepack pnpm plat golden check",
+   "corepack pnpm plat golden re-sign --shift <file>"
+  ]
+ },
+ "M1-gold-02": {
+  "creates": [
+   "@plat/testkit:GOLDEN_RECORDS_ROOT",
+   "@plat/testkit:RecordProblem",
+   "@plat/testkit:shiftProblems",
+   "@plat/testkit:cascadeProblems",
+   "@plat/testkit:milestoneProblems",
+   "@plat/testkit:readShifts",
+   "@plat/testkit:undeclaredMoves",
+   "@plat/testkit:wrongDirection",
+   "@plat/testkit:DeclaredMove",
+   "@plat/testkit:PREDECIDED_FALLBACKS",
+   "@plat/testkit:PredecidedFallback",
+   "@plat/testkit:fallbackShift",
+   "@plat/testkit:writeRecord"
+  ],
+  "commands": []
+ },
+ "M1-ink-03": {
+  "creates": [
+   "@plat/testkit:PALETTE_TARGETS",
+   "@plat/testkit:PaletteReading",
+   "@plat/testkit:PaletteTargetRow",
+   "@plat/testkit:RgbaImage",
+   "@plat/testkit:PickImage",
+   "@plat/testkit:paletteReading",
+   "@plat/testkit:paletteProblems",
+   "@plat/testkit:chromaSweep",
+   "@plat/testkit:ChromaSweepResult",
+   "@plat/testkit:PALETTE_METRICS"
+  ],
+  "commands": []
+ },
+ "M1-inv-01": {
+  "creates": [
+   "@plat/testkit:InvariantScope",
+   "@plat/testkit:TownInvariantRow",
+   "@plat/testkit:InvariantTown",
+   "@plat/testkit:TOWN_INVARIANTS",
+   "@plat/testkit:declaredRowsOf",
+   "@plat/testkit:runInvariantScope",
+   "@plat/testkit:InvariantScopeReport",
+   "@plat/testkit:invariantCoverage"
+  ],
+  "commands": []
+ },
+ "M1-lad-01": {
+  "creates": [
+   "@plat/testkit:M1_STAGE_LADDERS",
+   "@plat/testkit:M1_LADDER_FIXTURES",
+   "@plat/testkit:LadderFixtureM1",
+   "@plat/testkit:DEFERRED_LADDERS",
+   "@plat/testkit:DeferredLadder",
+   "@plat/testkit:townLadderCoverage",
+   "@plat/testkit:TownLadderReport",
+   "@plat/testkit:ladderUse"
+  ],
+  "commands": [
+   "corepack pnpm bench -- ladder-coverage"
+  ]
+ },
+ "M1-rig-01": {
+  "creates": [
+   "@plat/testkit:METRIC_ALIASES",
+   "@plat/testkit:measureInputOf",
+   "@plat/testkit:MeasureOptions",
+   "@plat/testkit:enclosureOf",
+   "@plat/testkit:EnclosureProfile",
+   "@plat/testkit:splitShoreRing",
+   "@plat/testkit:clusterBlocks",
+   "@plat/testkit:derivedStreetGraph",
+   "@plat/testkit:DerivedStreetGraph",
+   "@plat/testkit:metricStream",
+   "@plat/testkit:MetricValue",
+   "@plat/testkit:measureTown",
+   "@plat/testkit:writeMetricFile",
+   "@plat/testkit:readMetricFile",
+   "@plat/testkit:METRIC_FILE_SCHEMA",
+   "@plat/testkit:runMeasure",
+   "@plat/testkit:MEASURE_USAGE",
+   "@plat/testkit:metricsManifest"
+  ],
+  "commands": [
+   "corepack pnpm plat measure <input> [--metric <id>] [--out <file>]"
+  ]
+ },
+ "M1-rig-02": {
+  "creates": [
+   "@plat/testkit:GEO_METRICS",
+   "@plat/testkit:MetricReading",
+   "@plat/testkit:streetDetour",
+   "@plat/testkit:streetCyclesPerKm2",
+   "@plat/testkit:plotMinWidth",
+   "@plat/testkit:streetwallGap100",
+   "@plat/testkit:bldgPairing",
+   "@plat/testkit:ringBlock"
+  ],
+  "commands": []
+ },
+ "M1-rig-03": {
+  "creates": [
+   "@plat/testkit:DRAW_METRICS",
+   "@plat/testkit:RenderInput",
+   "@plat/testkit:ContrastPair",
+   "@plat/testkit:drawContrast",
+   "@plat/testkit:ContrastReading",
+   "@plat/testkit:drawHairline",
+   "@plat/testkit:HairlineReading",
+   "@plat/testkit:recoverability",
+   "@plat/testkit:RecoverabilityReading"
+  ],
+  "commands": []
+ },
+ "M1-rig-04": {
+  "creates": [
+   "@plat/testkit:LOT_METRICS",
+   "@plat/testkit:longestEdgeAxis",
+   "@plat/testkit:buildingR4",
+   "@plat/testkit:buildingWallAlign",
+   "@plat/testkit:clusterLots"
+  ],
+  "commands": []
+ },
+ "M1-rig-06": {
+  "creates": [
+   "@plat/testkit:parityPlan",
+   "@plat/testkit:ParityPlan",
+   "@plat/testkit:ParityPlanSetting",
+   "@plat/testkit:PARITY_REPORT_ROOT",
+   "@plat/testkit:matchedPopulation",
+   "@plat/testkit:MatchedPopulation",
+   "@plat/testkit:ParityMetric",
+   "@plat/testkit:parityRunReport",
+   "@plat/testkit:ParityReportV12",
+   "@plat/testkit:parityBytes",
+   "@plat/testkit:SkippedUnits",
+   "@plat/testkit:parityDashboard",
+   "@plat/testkit:parityCsv",
+   "@plat/testkit:HistoryLine",
+   "@plat/testkit:appendHistory",
+   "@plat/testkit:runParityReport",
+   "@plat/testkit:PARITY_REPORT_USAGE"
+  ],
+  "commands": [
+   "corepack pnpm plat parity --tier <nightly|milestone> [--html] [--csv]"
+  ]
+ },
+ "M1-rig-07": {
+  "creates": [
+   "@plat/testkit:SEED_FAMILIES",
+   "@plat/testkit:SeedPath",
+   "@plat/testkit:seedOf",
+   "@plat/testkit:seedsOf",
+   "@plat/testkit:collisionDomain",
+   "@plat/testkit:d5Seed",
+   "@plat/testkit:SEED_VECTORS",
+   "@plat/testkit:RigIo",
+   "@plat/testkit:RigCommand",
+   "@plat/testkit:RIG_COMMANDS",
+   "@plat/testkit:runRigCommand",
+   "@plat/testkit:rigUsage",
+   "@plat/testkit:allMetrics"
+  ],
+  "commands": [
+   "corepack pnpm plat <measure|baselines|parity|calibrate|d5|golden|tables|scan>"
+  ]
+ },
+ "M1-rig-08": {
+  "creates": [
+   "@plat/testkit:REGISTER_ROOT",
+   "@plat/testkit:RegisterFile",
+   "@plat/testkit:RegisterProblem",
+   "@plat/testkit:RegisterTable",
+   "@plat/testkit:loadRegister",
+   "@plat/testkit:registerProblems",
+   "@plat/testkit:registerCheck",
+   "@plat/testkit:RegisterCheckReport",
+   "@plat/testkit:registerDefaults",
+   "@plat/testkit:driftOf",
+   "@plat/testkit:RegisterDrift",
+   "@plat/testkit:LETTER_ENTRIES",
+   "@plat/testkit:milestoneRows",
+   "@plat/testkit:runRegister",
+   "@plat/testkit:REGISTER_USAGE"
+  ],
+  "commands": [
+   "corepack pnpm plat calibrate register --check",
+   "corepack pnpm plat calibrate register --defaults --milestone M1"
+  ]
+ },
+ "M1-rig-10": {
+  "creates": [
+   "@plat/testkit:registerBenchBar",
+   "@plat/testkit:benchBar",
+   "@plat/testkit:BAR_IDS",
+   "@plat/testkit:runBenchBar",
+   "@plat/testkit:BenchBarResult",
+   "@plat/testkit:detourBar",
+   "@plat/testkit:waitBar",
+   "@plat/testkit:TimingBar",
+   "@plat/testkit:timingBars",
+   "@plat/testkit:timingBar",
+   "@plat/testkit:lawMsOf",
+   "@plat/testkit:STAT_BARS",
+   "@plat/testkit:binomialTailP",
+   "@plat/testkit:binomialTwoSided",
+   "@plat/testkit:rateVerdict",
+   "@plat/testkit:RateVerdict",
+   "@plat/testkit:runStatBar",
+   "@plat/testkit:OFF_FORMS",
+   "@plat/testkit:registerPin",
+   "@plat/testkit:runOffForm",
+   "@plat/testkit:OffFormReport",
+   "@plat/testkit:runTrial",
+   "@plat/testkit:TrialReport",
+   "@plat/testkit:TRIAL_USAGE",
+   "@plat/testkit:HARNESS_EDGE_ROWS",
+   "@plat/testkit:HarnessEdgeRow",
+   "@plat/testkit:PARITY_FEATURE_FIXTURES",
+   "@plat/testkit:ParityFeatureFixture",
+   "@plat/testkit:limitStopReading"
+  ],
+  "commands": [
+   "corepack pnpm plat calibrate --trial <spec|bar id>"
+  ]
+ },
+ "M1-rig-09": {
+  "creates": [
+   "@plat/testkit:PANELS",
+   "@plat/testkit:registerPanel",
+   "@plat/testkit:panelById",
+   "@plat/testkit:PanelSeedList",
+   "@plat/testkit:panelSeeds",
+   "@plat/testkit:PanelRenderFile",
+   "@plat/testkit:renderPanel",
+   "@plat/testkit:stripPngText",
+   "@plat/testkit:PanelAnswers",
+   "@plat/testkit:PanelKey",
+   "@plat/testkit:keyCommitment",
+   "@plat/testkit:panelVerdict",
+   "@plat/testkit:PanelVerdict",
+   "@plat/testkit:panelRecord",
+   "@plat/testkit:d5RecordProblems",
+   "@plat/testkit:offeredWith",
+   "@plat/testkit:MILESTONE_PANELS",
+   "@plat/testkit:runD5",
+   "@plat/testkit:D5_USAGE"
+  ],
+  "commands": [
+   "corepack pnpm plat d5 seeds --milestone M1",
+   "corepack pnpm plat d5 render --milestone M1",
+   "corepack pnpm plat d5 verdict --milestone M1"
+  ]
+ },
+ "M1-zoom-01": {
+  "creates": [
+   "@plat/bench:BzoomVariant",
+   "@plat/bench:BzoomRequest",
+   "@plat/bench:BzoomShot",
+   "@plat/bench:BzoomSource",
+   "@plat/bench:BzoomView",
+   "@plat/bench:RgbaPixels",
+   "@plat/bench:bzoomShots",
+   "@plat/bench:sweepStops",
+   "@plat/bench:renderShot",
+   "@plat/bench:viewShot",
+   "@plat/bench:measurementRender",
+   "@plat/bench:decodePng",
+   "@plat/bench:storePng",
+   "@plat/bench:PngRef",
+   "@plat/bench:ssimOf",
+   "@plat/bench:pixelDiffOf",
+   "@plat/bench:compareShots",
+   "@plat/bench:ShotComparison",
+   "@plat/bench:BZOOM_THRESHOLDS",
+   "@plat/bench:legibleWithout",
+   "@plat/bench:runBzoom"
+  ],
+  "commands": [
+   "corepack pnpm bench -- bzoom"
+  ]
+ },
+ "M1-time-02": {
+  "creates": [
+   "@plat/bench:ModelTimingRow",
+   "@plat/bench:modelLaws",
+   "@plat/bench:poolCompare",
+   "@plat/bench:PoolComparison",
+   "@plat/bench:confirmOutliers",
+   "@plat/bench:OutlierVerdict",
+   "@plat/bench:s11Shares",
+   "@plat/bench:timingModelHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- timing-model"
+  ]
+ },
+ "M1-time-03": {
+  "creates": [
+   "@plat/bench:RenderTimingRow",
+   "@plat/bench:SettleRun",
+   "@plat/bench:QueryRoundTrip",
+   "@plat/bench:ExportRun",
+   "@plat/bench:TimingPage",
+   "@plat/bench:firstMapRun",
+   "@plat/bench:timingRenderHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- timing-render"
+  ]
+ },
+ "M1-time-04": {
+  "creates": [
+   "@plat/bench:WaitKind",
+   "@plat/bench:WAIT_KINDS",
+   "@plat/bench:WaitInput",
+   "@plat/bench:WaitResult",
+   "@plat/bench:waitTimer",
+   "@plat/bench:ComfortRow",
+   "@plat/bench:comfortReport",
+   "@plat/bench:comfortHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- comfort"
+  ]
+ },
+ "M1-det-01": {
+  "creates": [
+   "@plat/testkit:DerivedParts",
+   "@plat/testkit:derivedCompleteDigest",
+   "@plat/testkit:townOrders",
+   "@plat/testkit:TownOrderReport",
+   "@plat/testkit:dilateTown",
+   "@plat/testkit:sessionHistoryRun",
+   "@plat/testkit:headlessEqualsHost",
+   "@plat/testkit:keyCensusOf",
+   "@plat/testkit:KeyCensusReport",
+   "@plat/testkit:modelInputs"
+  ],
+  "commands": [
+   "corepack pnpm bench -- determinism"
+  ]
+ },
+ "M1-det-02": {
+  "creates": [
+   "@plat/testkit:CROSSHOST_TOWN_STAGES",
+   "@plat/testkit:CrossHostTownDigest",
+   "@plat/testkit:townDigestOf",
+   "@plat/testkit:placementDigestsOf"
+  ],
+  "commands": [
+   "corepack pnpm bench -- crosshost"
+  ]
+ },
+ "M1-time-05": {
+  "creates": [
+   "@plat/bench:MemoryRow",
+   "@plat/bench:MemoryPeak",
+   "@plat/bench:modelPeak",
+   "@plat/bench:exportPeakOf",
+   "@plat/bench:arenaSizesOf",
+   "@plat/bench:registryBytes",
+   "@plat/bench:memoryHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- memory"
+  ]
+ },
+ "M1-time-06": {
+  "creates": [
+   "@plat/bench:BudgetRow",
+   "@plat/bench:bundleSizes",
+   "@plat/bench:BundleCap",
+   "@plat/bench:BUNDLE_CAPS",
+   "@plat/bench:shellLoad",
+   "@plat/bench:ShellLoadRow",
+   "@plat/bench:rigBudgets",
+   "@plat/bench:writeCosts",
+   "@plat/bench:tierBudget",
+   "@plat/bench:TierBudgetRow",
+   "@plat/bench:budgetHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- budgets"
+  ]
+ },
+ "M1-zoom-02": {
+  "creates": [
+   "@plat/bench:InkBarRow",
+   "@plat/bench:figureGround",
+   "@plat/bench:matchedPxPerM",
+   "@plat/bench:contrastRows",
+   "@plat/bench:hairlineRows",
+   "@plat/bench:legibilityRows",
+   "@plat/bench:leastFeaturePx",
+   "@plat/bench:paletteRows",
+   "@plat/bench:bzoomInkHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- bzoom-ink"
+  ]
+ },
+ "M1-zoom-03": {
+  "creates": [
+   "@plat/bench:CensusRow",
+   "@plat/bench:orderRows",
+   "@plat/bench:joinRows",
+   "@plat/bench:ORDER_REFERENCE",
+   "@plat/bench:widthRows",
+   "@plat/bench:outlineShare",
+   "@plat/bench:mouthRows",
+   "@plat/bench:underCopyRows",
+   "@plat/bench:slicedRaster",
+   "@plat/bench:footprintHash",
+   "@plat/bench:roleContinuity",
+   "@plat/bench:popRows",
+   "@plat/bench:keyRows",
+   "@plat/bench:bzoomCensusHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- bzoom-census"
+  ]
+ },
+ "M1-zoom-05": {
+  "creates": [
+   "@plat/bench:Toggle",
+   "@plat/bench:M1_TOGGLES",
+   "@plat/bench:toggleGaps",
+   "@plat/bench:optionPairs",
+   "@plat/bench:OptionPairRow",
+   "@plat/bench:judgePair",
+   "@plat/bench:optionsHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- options"
+  ]
+ },
+ "M1-time-01": {
+  "creates": [
+   "@plat/bench:NightlyTimingContent",
+   "@plat/bench:NIGHTLY_TIMING_CONTENTS",
+   "@plat/bench:NightlyRow",
+   "@plat/bench:nightlyTimingPhase",
+   "@plat/bench:chromeRemeasure",
+   "@plat/bench:ChromeRemeasure"
+  ],
+  "commands": [
+   "corepack pnpm bench -- timing-phase --nightly"
+  ]
+ },
+ "M1-time-08": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-city-06": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-rig-12": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-time-07": {
+  "creates": [],
+  "commands": []
+ }
+}

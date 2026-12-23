@@ -21,7 +21,11 @@ export interface WorkQuantiles {
   readonly units: number;
 }
 
-/** §5.4's `bugs` entry (§5.1 (8)): a bug abort's class, entity, stream key and stage. */
+/**
+ * §5.4's `bugs` entry (§5.1 (8)) as a fuzz run writes it: a bug abort's class, entity, key and stage. `key` is the fuzz
+ * input's replay key, `bfuzz/<primitive>#<index>` (`bfuzz/bugAbort#<seed>` from `bugAbort`), not a §6.1 stream key: the
+ * input comes from the fuzz family's seed or, in `bugAbort`, from its caller, and no stage's stream is behind it.
+ */
 export interface BugEntry {
   readonly cls: string;
   readonly entity: string;

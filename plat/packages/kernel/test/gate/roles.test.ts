@@ -2,10 +2,12 @@
 // append-only without changing any existing document's digest, and `LINEAR_PARTS` is extensible per transaction
 // through `TxEnv.chainParts`. The digest reads a role through its row's `name`, `rank` and `kind` only
 // (digest/levelDigest.ts `chainItem`, `compareItems`), the block through its `id` and the registry `version`
-// (io/encode.ts `rows`, the header): so an append keeps every existing document's digest and block exactly when it
-// keeps every existing row's id, name, kind and rank — what `parseRoleRegistry` is held to here on the committed
-// roles.json plus one appended row. The committed registry cannot be swapped at run time (API.md §1's caveat), so the
-// goldens are pinned on the rows the digest reads, not by re-digesting under the appended registry.
+// (io/encode.ts `rows`, the header): so an append keeps every existing document's digest exactly when it keeps every
+// existing row's id, name, kind and rank, and its block then in every byte but the header's registry version, which the
+// append raises — a chunk written again gets a new ref, one already stored loads as it stands. `parseRoleRegistry` is
+// held to the first half here, on the committed roles.json plus one appended row. The committed registry cannot be
+// swapped at run time (API.md §1's caveat), so the goldens are pinned on the rows the digest reads, not by
+// re-digesting under the appended registry.
 import { describe, expect, it } from 'vitest';
 import { parseRoleRegistry, ROLE_REGISTRY, ROLE_REGISTRY_VERSION, type RoleRegistryDoc } from '../../src/arena/index.js';
 import data from '../../src/arena/roles.json';

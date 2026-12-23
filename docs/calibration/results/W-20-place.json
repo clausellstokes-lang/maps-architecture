@@ -1,0 +1,251 @@
+{
+ "id": "W-20-place",
+ "status": "landed",
+ "date": "2026-12-22",
+ "lane": "m1/W-20-place",
+ "seat": "research-side placing seat (Opus 5.6); no git; nothing appended to crossings.json",
+ "ledgerRow": "L-0874",
+ "generationRow": "G-0001",
+ "ownerOkay": "PROGRESS.md row J823; the message itself was found in the session's own record, marked as typed by a person, 2026-12-22T16:37:15Z",
+ "files": [
+  {
+   "file": "plat/packages/testkit/baselines/baselines.json",
+   "from": "research/baselines/candidates/baselines.json",
+   "sha256": "784e2373b4da9032ea0b5fe816dceec3d4d4247b4ee8e4b6a528492160b15320",
+   "bytes": 537090,
+   "unchanged": true
+  },
+  {
+   "file": "plat/packages/testkit/baselines/ng-faces.json",
+   "from": "research/baselines/candidates/ng-faces.json",
+   "sha256": "eb0be05983efbc625dadd1d51907274028c8db174a9c91cee0576f797f514fcc",
+   "bytes": 285184,
+   "unchanged": true
+  },
+  {
+   "file": "plat/packages/testkit/baselines/denylist.json",
+   "from": "research/baselines/denylist/denylist.json",
+   "sha256": "7b3d79936f32dccd0770bf37cf7381a747555a1a0a543b185749842f18c223c6",
+   "bytes": 24227888,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/01-ng-sigma-frame.md",
+   "from": "docs/digest-candidate/01-ng-sigma-frame.md",
+   "sha256": "7583e7f5b9470311276e2a1e86ef8453b05c64e1b0abcdeded722ba6650dd4b1",
+   "bytes": 7886,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/02-depth-rows-refit.md",
+   "from": "docs/digest-candidate/02-depth-rows-refit.md",
+   "sha256": "8d97212fd68f1dd6cc2b8c06be0d5d69b2a0480a3ef3c6919aef22a4c5dd3859",
+   "bytes": 8390,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/03-r4-definition.md",
+   "from": "docs/digest-candidate/03-r4-definition.md",
+   "sha256": "383381c9675e80fb5b9875f7ed43a1917c000072478cc75f954d9763aaed063b",
+   "bytes": 4933,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/04-hollow-block-definition.md",
+   "from": "docs/digest-candidate/04-hollow-block-definition.md",
+   "sha256": "b9cc26d567cfa7680e011069ed3a41d769facc098f39cd89916917971b3ec62a",
+   "bytes": 5434,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/05-junction-census.md",
+   "from": "docs/digest-candidate/05-junction-census.md",
+   "sha256": "b46d7218722a8d1ff69a8c0e3a28f9df6039edc0ef534554fe6e5785948b4668",
+   "bytes": 5026,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/06-deep-interior-shares.md",
+   "from": "docs/digest-candidate/06-deep-interior-shares.md",
+   "sha256": "8064b73e6d9c3bd3d034013f8bf3560d1b191ea78b708f5ed8c768f6cbcf9f96",
+   "bytes": 5538,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/07-derived-graph-twin.md",
+   "from": "docs/digest-candidate/07-derived-graph-twin.md",
+   "sha256": "98481b1f29527fa3a414b0397273929dc485925a67e37836f449699629f5e26b",
+   "bytes": 8988,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/08-ng-declared-scale.md",
+   "from": "docs/digest-candidate/08-ng-declared-scale.md",
+   "sha256": "7031687c2cf5e599c9f44b772738adc3218cd82b1390a3144769975a3a6116ea",
+   "bytes": 5845,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/09-ftg-city-family.md",
+   "from": "docs/digest-candidate/09-ftg-city-family.md",
+   "sha256": "8219a11cf68d7c3eedf473847fe5db9714da2a73b1d695fc8f40c4df8b074b4a",
+   "bytes": 6667,
+   "unchanged": true
+  },
+  {
+   "file": "plat/docs/digest/INDEX.md",
+   "from": "docs/digest-candidate/INDEX.md",
+   "sha256": "293ee71d734f8fe536ab2c9d467c13bfad0ee0a582b4b9024b428aed8351e5f3",
+   "bytes": 3340,
+   "unchanged": true
+  }
+ ],
+ "checks": [
+  {
+   "check": "baselines.json, C1 - C10",
+   "command": "python3 research/baselines/cross_check.py research/baselines/candidates/baselines.json --kind baselines",
+   "exit": 0,
+   "result": "C1 - C10 pass, accepted, 491 rows, 0 scan hits by strings and keys"
+  },
+  {
+   "check": "ng-faces.json",
+   "command": "python3 research/baselines/cross_check.py research/baselines/candidates/ng-faces.json --kind ng-faces",
+   "exit": 0,
+   "result": "C1, C2, C4, C5, C10 pass, accepted, 20 hoods, 374 faces"
+  },
+  {
+   "check": "denylist.json",
+   "command": "python3 research/baselines/cross_check.py research/baselines/denylist/denylist.json --kind denylist",
+   "exit": 0,
+   "result": "C1, C4, C10 pass, accepted, 24227888 bytes"
+  },
+  {
+   "check": "baselines.json --previous, a zero-byte file",
+   "command": "python3 research/baselines/cross_check.py research/baselines/candidates/baselines.json --previous <zero bytes>",
+   "exit": 1,
+   "result": "no verdict: the tool stops with a JSON error, it takes no zero-byte file"
+  },
+  {
+   "check": "baselines.json --previous, a file with no rows",
+   "command": "python3 research/baselines/cross_check.py research/baselines/candidates/baselines.json --previous <{\"rows\": []}>",
+   "exit": 0,
+   "result": "C1 - C10 pass, accepted"
+  },
+  {
+   "check": "--fixtures",
+   "command": "python3 research/baselines/cross_check.py --fixtures",
+   "exit": 0,
+   "result": "46 / 46 behave"
+  },
+  {
+   "check": "--tv12-28 over the three",
+   "command": "python3 research/baselines/cross_check.py --tv12-28 research/baselines/candidates/baselines.json research/baselines/candidates/ng-faces.json research/baselines/denylist/denylist.json",
+   "exit": 1,
+   "result": "baselines.json refused as whole text: 140 hits of the 3-gram class (the standard check's info line counts all 140 as number runs); ng-faces.json and denylist.json 0; no MeasureInput, no capture path. The strings-and-keys reading that R-52 rules (E15 D13, vetoable) gives 0 hits"
+  }
+ ],
+ "plantedLeakControl": {
+  "where": "a cp -a copy of plat/ under maps-scratch, 390 links, none leading out of the copy; deleted afterwards",
+  "command": "corepack pnpm scan",
+  "without": {
+   "exit": 1,
+   "hits": 3066,
+   "token": 8,
+   "trigram": 3031,
+   "colour": 0,
+   "file": 1,
+   "list": 26
+  },
+  "with": {
+   "exit": 1,
+   "hits": 3067,
+   "token": 9,
+   "trigram": 3031,
+   "colour": 0,
+   "file": 1,
+   "list": 26
+  },
+  "difference": [
+   {
+    "class": "token",
+    "file": "bench/src/bentcut-ng/cells.ts",
+    "line": 44
+   }
+  ],
+  "hitsLost": 0,
+  "tokenShownInConsole": false,
+  "tokenShownInReport": false,
+  "caught": true,
+  "note": "both runs exit 1 because of the known hits (Q218), so the difference decides, not the exit code; the copy held the deny-list but not yet the other twelve files"
+ },
+ "scanOfPlacedTree": {
+  "command": "(cd plat) corepack pnpm scan",
+  "exit": 1,
+  "hits": 3073,
+  "token": 8,
+  "trigram": 3031,
+  "colour": 0,
+  "file": 1,
+  "list": 33,
+  "onPlacedFiles": {
+   "docs/digest (ten files)": 0,
+   "ng-faces.json": 0,
+   "baselines.json": {
+    "list": 7,
+    "columns": [
+     {
+      "line": 23,
+      "field": "id",
+      "lists": [
+       102
+      ]
+     },
+     {
+      "line": 66,
+      "field": "note",
+      "lists": [
+       2,
+       10,
+       73,
+       102,
+       147,
+       154
+      ]
+     }
+    ]
+   }
+  },
+  "note": "M0's scanner counts every word of a column's cells, the research twin only one-word cells, so the twin reads 0 here. By digest, 5 or 6 distinct words per list; ordinary vocabulary for lists 10, 102 and 147, 4 of 6 for list 73, 5 of 6 for list 154, 1 of 5 for list 2. Of list 2's other four, three already stand in files of plat/ and one in none; none is a listed single token. For M0-k-07's review"
+ },
+ "landedRecord": {
+  "command": "corepack pnpm landed -- m1-W-20-place --lane m1/W-20-place",
+  "exit": 0,
+  "appends": [
+   "L-0874",
+   "G-0001"
+  ],
+  "against": "flow-7"
+ },
+ "notRun": [
+  "baselines:check on the placed files (the countersigning seats')",
+  "landed:verify (the session's, after the crossing records)"
+ ],
+ "afterwards": {
+  "lane": "m1/crossing-repair",
+  "date": "2026-12-22",
+  "ledgerRowWas": "L-0864",
+  "changed": [
+   {
+    "file": "plat/docs/digest/01-ng-sigma-frame.md",
+    "sha256Now": "6204b873baea3f0f82fbc077edad083d8a0e27161dc39af7c0e243c06dbf614c",
+    "countersigned": false
+   },
+   {
+    "file": "plat/packages/testkit/baselines/baselines.json",
+    "sha256Now": "ec7152364a2881e04ccb63f53a8d733b013789868aecc2f74a4912e9a70a126c",
+    "countersigned": false
+   }
+  ],
+  "note": "the hashes above are of the bytes as placed"
+ }
+}

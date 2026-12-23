@@ -1,0 +1,397 @@
+{
+ "rows": [
+  {
+   "item": "M0-b-01",
+   "bar": "the range values on the fixtures equal the design's arithmetic (unit tests; the τ formula's range test is M0-b-02's over them; T34-1's commit clause is M0-b-03'",
+   "clauses": [
+    {
+     "clause": "the range values on the fixtures equal the design's arithmetic (unit tests)",
+     "status": "shown",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/checks/M0-b-01.md:25 and :115-126 (PASS, 2026-10-04): 4 files, 45 of 45 tests, properties at 10^4 runs, the ranges worked out again by hand. Tests in /home/user/maps-architecture/plat/packages/layout/test/infill/bands/: blockDepthRange.test.ts:30-91, granularityBands.test.ts:20-108, shipped.test.ts:30-120, properties.test.ts:24-91. Sources and table cells unchanged since (landed hashes equal the tree). Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 4 files of the folder are in its list is inferred from the import graph. properties.test.ts held on 16 new seeds at 1 000 runs on 2026-12-22 (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-97). The bar hands the tau test to M0-b-02 and the commit clause to M0-b-03. For the writer: the design's table in section 4.4 now gives 37-45 m for the dense core, the shipped cell is still 30-45 m; that change is M0-b-05a's, after the record; the tests use tables of their own. The S8 rebuild does not touch this item."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-b-02",
+   "bar": "the τ formula's unit test, T36-1, T37-1 and T38-1's shape clauses on the M0 (b) synthetic face set (curved, round-joined, triangular, C-shaped, holed) — PR; T34",
+   "clauses": [
+    {
+     "clause": "the tau formula's unit test",
+     "status": "shown",
+     "evidence": "Read: /home/user/maps-architecture/plat/packages/layout/test/infill/planner/tau.test.ts:13-60 (formula and range), :73-97 (stop test). /home/user/maps-architecture/plat/docs/build/checks/M0-b-02-s2.md:32-33 (PASS, 2026-10-20): the folder at full strength 10 files, 128 of 128; RELATED at 1 000 runs 220 files, 2 701 of 2 701. The planner's sources have changed since only in row numbers inside a comment (J456). Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 10 files of the folder are in its list is inferred from the import graph. tau.test.ts held on 16 new seeds at 1 000 runs on 2026-12-22 (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-97)."
+    },
+    {
+     "clause": "T36-1's shape clauses on the M0 (b) face set",
+     "status": "shown",
+     "evidence": "Read, same folder: start.test.ts:13-38 (the start draws nothing) and :56-93 (it lies on the run most nearly parallel to the working axis). Face set: faceset.test.ts:10-45, 8 faces (curved, round-joined, triangular, C-shaped, holed, smoothed, rectangle, trapezoid), 200 seeds a face (faces.ts:130, :164). Runs: as in the first clause."
+    },
+    {
+     "clause": "T37-1's shape clauses on the M0 (b) face set",
+     "status": "shown",
+     "evidence": "Read, same folder: corner.test.ts:15-57, :66-118, :141-189, :199-240, and the same face set. Runs: as in the first clause."
+    },
+    {
+     "clause": "T38-1's shape clauses on the M0 (b) face set",
+     "status": "shown",
+     "evidence": "Read, same folder: fillet.test.ts:14-30, :68-156, and the same face set. Runs: as in the first clause."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Shown today, no new work. One more run is owed because the planner will change: M0-b-02 S3 runs now (child ES, leg 2, Q108's planner half); a steadier form of the cutting rules may follow (Q241, child EY); and the S8 rebuild, which waits for the owner's yes (J846 (3)), rewrites planner.ts and sides.ts in its rounds 3 and 5 (docs/validation/s8-plan-first-2026-12-22/rounds.md:8-20 on origin/wip/child-s8-plan-first). The closing check of each round runs these tests; the record cites the last. Carried by those rounds."
+  },
+  {
+   "item": "M0-b-03",
+   "bar": "T34-1's commit clause on the M0 (b) faces (PR); F-CUT's bars on 10⁵ random concave and holed faces (≤ 6 kernel calls; the face count never decreases; residue ≤ ",
+   "clauses": [
+    {
+     "clause": "T34-1's commit clause on the M0 (b) faces (PR), run from the testkit folder",
+     "status": "shown",
+     "evidence": "Read: /home/user/maps-architecture/plat/packages/testkit/test/layout/infill-fabric/commit-clause.test.ts:43: 5 kinds with 3 faces each, 40 to 150 m; the draws, g and tau replayed; court, work, unresolved and empty blocks exempt (C-0426 (12)). /home/user/maps-architecture/plat/docs/build/checks/M0-b-03-s8.md:83-84 (PASS, 2026-10-26): both fabric folders at full strength 24 files, 181 of 181; RELATED at 1 000 runs 2 807 of 2 809, both reds foreign. Newer: 16 new seeds at 1 000 runs, 2026-12-22, no red (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-97). Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 6 files of the folder are in its list is inferred from the import graph."
+    },
+    {
+     "clause": "F-CUT on 10^5 random concave and holed faces: at most 6 kernel calls",
+     "status": "shown on older code",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json (2026-10-27; checked in /home/user/maps-architecture/plat/docs/build/checks/M0-b-04-s3.md:71): 50 000 holed and 50 000 concave faces, at most 5 calls (0 on 22 603 faces, 1 on 76 968, 2 on 73, 3 on 344, 4 on 4, 5 on 8), 0 unresolved, 0 refused. The S7 seat's own run gives the same maximum (/home/user/maps-architecture/plat/docs/build/checks/M0-b-03-s7.md:83, :118). Changed since: the kernel's insertion (131ed5ae, 7a1fbaa6, 3f2a2050) and the fabric once (b222c158)."
+    },
+    {
+     "clause": "F-CUT on the same faces: the face count never decreases",
+     "status": "shown on older code",
+     "evidence": "Read: the same summary: 0 decreases on the 100 000 faces and on 20 853 ladders at every depth of 1 000 districts. Changed since: as above."
+    },
+    {
+     "clause": "F-CUT: residue at most 5 per cent (soft)",
+     "status": "shown on older code",
+     "evidence": "Read: the same summary: reported, not judged. The soft bound is exceeded on 63 of 1 000 one-face districts; mean 2.14 per cent, share of all land 1.21 per cent. The record has to state the 63. Changed since: as above."
+    },
+    {
+     "clause": "T39-1 (portals)",
+     "status": "shown",
+     "evidence": "Read: /home/user/maps-architecture/plat/packages/layout/test/infill/fabric/portals.test.ts:147-176: on a ring that is all gaps no lane ends in a gap at attempts 0, 1 and 2; rung (b) is reached and reported, then the court of rung (d). Runs: M0-b-03-s8.md, as in the first clause. Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 19 files of the folder are in its list is inferred from the import graph."
+    },
+    {
+     "clause": "T40-1 (widths)",
+     "status": "shown",
+     "evidence": "Read, same folder: width.test.ts:66-120, two districts. Runs: as for T39-1."
+    },
+    {
+     "clause": "T41-1 (stream registry)",
+     "status": "shown",
+     "evidence": "Read, same folder: registry.test.ts:10-42; and /home/user/maps-architecture/plat/packages/kernel/test/rng/registry.test.ts:251, green again on 2026-12-22 in the check of 3606a8e8. Runs: as for T39-1."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "No new work; one last run has no owner. Tests: M0-b-03 S9 (bound, child ES, leg 3: Q39, Q92 (a), Q102, Q108, Q109, Q117 (i), Q176 (b), Q199) moves lanes on some towns; a steadier form of the cutting rules may follow (Q241); and the S8 rebuild (child EY, rounds 3 and 5; docs/validation/s8-plan-first-2026-12-22/rounds.md:8-20 on origin/wip/child-s8-plan-first), which waits for the owner's yes (J846 (3)), rewrites the fabric. After each of them every clause is owed again; their closing checks carry the test clauses. The 10^5 faces: Q49's receipts (end-of-phase batch) run them and stop on a broken bar, but nobody is named to renew /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json, the only file with numbers to quote: NOBODY. Same gap as the first row of M0-b-04; one queue row closes both. Neither the condition set on the rebuild (J824 (3)) nor its rounds' exit bars name this run."
+  },
+  {
+   "item": "M0-b-04",
+   "bar": "F-CUT: on 10⁵ random concave and holed faces the ladder ends in ≤ 6 kernel calls and the face count never decreases; residue ≤ 5 % (soft) per district (§4.6 ste",
+   "clauses": [
+    {
+     "clause": "on 10^5 random concave and holed faces the ladder ends in at most 6 kernel calls",
+     "status": "shown on older code",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json (2026-10-27; checked in /home/user/maps-architecture/plat/docs/build/checks/M0-b-04-s3.md:71): 100 000 faces (50 000 holed, 50 000 concave), at most 5 calls, 0 unresolved, 0 refused; 20 853 ladders at every depth of 1 000 districts, at most 5. The checker's file equals the tree's byte for byte. Changed since: the kernel's insertion (131ed5ae, 7a1fbaa6, 3f2a2050) and the fabric once (b222c158). The harness's tests are green today (/home/user/maps-architecture/plat/bench/test/bentcut/, check of 3606a8e8; 16 new seeds, /home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:91-97)."
+    },
+    {
+     "clause": "the face count never decreases",
+     "status": "shown on older code",
+     "evidence": "Read: the same summary: 0 decreases on the 100 000 faces and on the 20 853 ladders. Changed since: as above."
+    },
+    {
+     "clause": "residue at most 5 per cent a district (soft)",
+     "status": "shown on older code",
+     "evidence": "Read: the same summary: 'reported'; 63 of 1 000 districts above 5 per cent, mean 2.14 per cent, share of all land 1.21 per cent. Soft, so no miss of the bar; the record has to state the 63. Changed since: as above."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "No new work: one final run on the last tree, `corepack pnpm bench -- bentcut --workers 2 --summary` (exit 0, 1 577 s on 2026-10-27), that rewrites /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json, after the last round that moves S8: M0-b-03 S9 (bound), Q241's if it comes, and rounds 3 and 5 of the S8 rebuild if the owner says yes (J846 (3)). Its parts are carried: Q49's receipts (end-of-phase batch) run them (/home/user/maps-architecture/plat/bench/src/tier-jobs/index.ts:397-407 the 10^5 faces, :316-325 residue, signature, mean). The file is not: both jobs use --only, which refuses --summary (/home/user/maps-architecture/plat/bench/src/bentcut/index.ts:146-147), /home/user/maps-architecture/plat/docs/build/summaries/M0-f-02b.json holds no bent-cut numbers, and seats are told not to re-run a summary (/home/user/maps-architecture/tools/session/compose_entry.py:39). The session renewed it last (Q25, DONE). Searched: /home/user/maps-architecture/docs/validation/m0-remaining-2026-12-22/ (README.md, map.json, notes-audit.md), the fix queue, the entry of M0-b-03 S9, the rebuild's rounds: nobody is named. NOBODY. The work-limit fit (Q118, M0-f-03b S3) reads this file, so the run comes before it. The rebuild's draft amendment lets the kernel-call counter count what the ladder would have inserted; the record should say so."
+  },
+  {
+   "item": "M0-b-04",
+   "bar": "T34-1's 10 000-face mean of g within 7/30 ± 3 s.e. (nightly; this item alone owns it, C-0108)",
+   "clauses": [
+    {
+     "clause": "the mean of g over 10 000 faces within 7/30 plus or minus 3 standard errors (nightly)",
+     "status": "shown on older code",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json (2026-10-27; checked in /home/user/maps-architecture/plat/docs/build/checks/M0-b-04-s3.md:71): mean 0.232993 against 0.233333, standard error 0.0017067, 0.20 standard errors below (bound 3); 10 000 draws from 486 districts. Changed since: the kernel's insertion (131ed5ae, 7a1fbaa6, 3f2a2050) and the fabric once (b222c158). The planner that draws g is unchanged but for a comment."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "No new work: one final run on the last tree, `corepack pnpm bench -- bentcut --workers 2 --summary` (exit 0, 1 577 s on 2026-10-27), that rewrites /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json, after the last round that moves S8: M0-b-03 S9 (bound), Q241's if it comes, and rounds 3 and 5 of the S8 rebuild if the owner says yes (J846 (3)). The file has no owner: NOBODY (reasons and search in the first row of M0-b-04; one queue row closes all three rows and M0-b-03's)."
+  },
+  {
+   "item": "M0-b-04",
+   "bar": "§16 M0 (b)'s corner clause (within 0.10 of mid-course on ≥ 80 %) and arrival clause (≥ 85° on ≥ 95 %) on the M0 (b) synthetic faces — curved, round-joined, tria",
+   "clauses": [
+    {
+     "clause": "the corner within 0.10 of mid-course on at least 80 per cent, on the five kinds of synthetic face",
+     "status": "shown on older code",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json (2026-10-27; checked in /home/user/maps-architecture/plat/docs/build/checks/M0-b-04-s3.md:71): 96.87 per cent of 3 385 bent cuts on 500 faces, 100 a kind: curved 96.6, round-joined 96.0, triangular 97.7, C-shaped 99.2, holed 95.5. The summary's second reading of mid-course gives 89.45, also above the bound. Replay: 0 of 4 792 cuts missed. Changed since: the kernel's insertion (131ed5ae, 7a1fbaa6, 3f2a2050) and the fabric once (b222c158)."
+    },
+    {
+     "clause": "arrival at 85 degrees or more on at least 95 per cent, on the same faces",
+     "status": "shown on older code",
+     "evidence": "Read: the same summary: 100 per cent of 4 792 cuts, in every kind; against the chord 99.31; committed ends, reported only, 98.50 for planned cuts and 96.04 for all lanes. Changed since: as above."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "No new work: one final run on the last tree, `corepack pnpm bench -- bentcut --workers 2 --summary` (exit 0, 1 577 s on 2026-10-27), that rewrites /home/user/maps-architecture/plat/docs/build/summaries/M0-b-04.json, after the last round that moves S8: M0-b-03 S9 (bound), Q241's if it comes, and rounds 3 and 5 of the S8 rebuild if the owner says yes (J846 (3)). The file has no owner: NOBODY (reasons and search in the first row of M0-b-04; one queue row closes all three rows and M0-b-03's)."
+  },
+  {
+   "item": "M0-b-05",
+   "bar": "the harness's tests pass on synthetic files (every verdict kind, the loader's refusals, the search, the cell writer); nothing reads a capture or a research file",
+   "clauses": [
+    {
+     "clause": "the harness's tests pass on synthetic files: every verdict kind",
+     "status": "shown",
+     "evidence": "Read, in /home/user/maps-architecture/plat/bench/test/bentcut-ng/: verdicts.test.ts:28-142, phase-b.test.ts:192-393. /home/user/maps-architecture/plat/docs/build/checks/M0-b-05-s2.md:59-60 (PASS, 2026-11-10): the folder at full strength 9 files, 68 of 68; RELATED at 1 000 runs 16 files, 110 of 110. Sources unchanged since. Newer: 413 of 413 over five folders with this one, 2026-12-22, the real files present in the repository (J828 (4)). Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 9 files of the folder are in its list is inferred from the import graph."
+    },
+    {
+     "clause": "the loader's refusals",
+     "status": "shown",
+     "evidence": "Read, same folder: phase-b.test.ts:52-74, entry.test.ts:49, cells.test.ts:66 and :93. Runs: as in the first clause."
+    },
+    {
+     "clause": "the search",
+     "status": "shown",
+     "evidence": "Read, same folder: flatten.test.ts:18-93; phase-b.test.ts:348 (a search that misses its row, or never ran, fails the run). Runs: as in the first clause."
+    },
+    {
+     "clause": "the cell writer",
+     "status": "shown",
+     "evidence": "Read, same folder: cells.test.ts:14-111, phase-a.test.ts:201 and :257, entry.test.ts:108. Runs: as in the first clause."
+    },
+    {
+     "clause": "nothing reads a capture or a research file",
+     "status": "shown",
+     "evidence": "Read: every input is served from memory under a virtual folder (support.ts:4, memfs.ts, same folder); the harness reads only the paths it is given (/home/user/maps-architecture/plat/bench/src/bentcut-ng/index.ts:227-228). Runs: as in the first clause. The S8 rebuild does not change this harness; its tests run in that landing's RELATED run (inferred)."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  },
+  {
+   "item": "M0-c-01",
+   "bar": "gate count by the law; routes end at the plaza's attach points; the contour closed, simple and enclosing exactly the selected nodes (C-0016, C-0017, C-0032)",
+   "clauses": [
+    {
+     "clause": "gate count by the law",
+     "status": "shown",
+     "evidence": "Read, in /home/user/maps-architecture/plat/packages/layout/test/siting/: gates.test.ts:43-46 (gates = N, none unserved, no rung, all distinct), fixture.test.ts:83-95 (5, 8, 12, 18 gates at 58, 220, 548, 1 274 ha; 7 at 137.5 ha); seeds 1, 7, 20251005 (support.ts:19). /home/user/maps-architecture/plat/docs/build/checks/M0-c-01-s6.md:3, :17, :93 (PASS, landed a2210560, 2026-12-22): the folder at full strength 10 files, 132 of 132; 4 940 derivations before and after, none differs, no refusal. Wider: 20 more flat seeds clean (/home/user/maps-architecture/plat/docs/build/checks/M0-c-01.md:209). Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder but a five-second time-out in lattice.test.ts, red on the base too (Q229); that all 10 files the folder then had are in its list is inferred from the import graph. One test file was added since (one-selection.test.ts, 6f628d35, a reading of the source)."
+    },
+    {
+     "clause": "routes end at the plaza's attach points",
+     "status": "shown",
+     "evidence": "Read, same folder: gates.test.ts:140-152, plaza.test.ts:79-80. Runs: as in the first clause."
+    },
+    {
+     "clause": "the contour closed, simple and enclosing exactly the selected nodes",
+     "status": "shown",
+     "evidence": "Read, same folder: levelset.test.ts:19-31 (one ring, simple, 0 nodes on the wrong side), :33 (area within one cell), :63 (smoothed and still simple). Runs: as in the first clause."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "Could be written today: the evidence is of 2026-12-22, on today's sources. One more run is owed because rounds will still change the item: M0-c-01 S7 (a gate keeps 27 cm from a shore; drafted by child FF, to be bound with M0-c-02 S8, J845 (5)) and session/s5-speed-1 (same map, J845 (3)); Q240 may add a third (same map). Their closing checks run the folder; the record cites the last. The S8 rebuild and the exact cuts of the walls do not reach this item (inferred: they lie after it)."
+  },
+  {
+   "item": "M0-c-02",
+   "bar": "strips end at gate corridors; every gate on its trace; the trace within 40 m of its boundary; kerb(F) beside the wall stops at the strip (C-0033; §4.2 S3 (9)'s ",
+   "clauses": [
+    {
+     "clause": "strips end at gate corridors",
+     "status": "shown",
+     "evidence": "Read, in /home/user/maps-architecture/plat/packages/layout/test/enceinte/: strips.test.ts:38-110 (small sites, seeds 3 and 5; :81 none enters a corridor, each reaches it), corridor.test.ts:44-357. /home/user/maps-architecture/plat/docs/build/checks/M0-c-02-s6.md:16-20, :90-97 (PASS, 2026-11-10): the folder at full strength, all 15 files green; the run's reds are other items'. Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 15 files of the folder are in its list is inferred from the import graph."
+    },
+    {
+     "clause": "every gate on its trace",
+     "status": "shown",
+     "evidence": "Read, same folder: trace.test.ts:17-37 (CITY flat seeds 1 and 7: every gate is a wall vertex, by exact equality). Wider: small sites, seeds 1 to 30, every gate a wall vertex (/home/user/maps-architecture/plat/docs/build/checks/M0-c-02.md:234). Runs: as in the first clause."
+    },
+    {
+     "clause": "the trace within 40 m of its boundary",
+     "status": "shown",
+     "evidence": "Read, same folder: trace.test.ts:17-56 (measured from the stored map every 50 cm, at most 4 000 cm), :95-122 (a wall past the band is refused, nothing written). Worst in the base check 3 999.6 cm, on real relief; 1 981 cm on CITY seeds 1 to 6 (/home/user/maps-architecture/plat/docs/build/checks/M0-c-02.md:235, :241). Runs: as in the first clause."
+    },
+    {
+     "clause": "kerb(F) beside the wall stops at the strip",
+     "status": "shown",
+     "evidence": "Read, same folder: strips.test.ts:297-372 (small site, seed 3; a planted lane across the strip is refused). The clause '0 lanes cross a strip' is in the row of M0-c-06. Runs: as in the first clause."
+    },
+    {
+     "clause": "the trace crosses a water face only at a water gate, its gate_end vertices on the shores",
+     "status": "shown",
+     "evidence": "Read, same folder: water.test.ts:45-108 (river seeds 1 and 4: one gate a crossing, both banks on the shores, no wall over water elsewhere). Wider: 12 river sites (/home/user/maps-architecture/plat/docs/build/checks/M0-c-02.md:239). Runs: as in the first clause."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "No clause is open. The folder is owed another run at full strength (about 3 h 30 min at one worker) after the rounds that change the walls: M0-c-02 S7 (running, child EH: Q173, Q185, Q187 (a), Q202), M0-c-02 S8 with M0-c-01 S7 (drafted by child FF: Q239, seed 42, and the coarse hilly towns 239 and 242 whose first wall is still refused), session/s5-speed-2 (same map), and the exact cuts of the strips and of the 40 m repair, a declared shift of up to 35.6 cm that waits with the S8 rebuild for the owner's yes (J846 (3)): all five clauses again after it. Carried by those rounds' closing checks and the full-strength sweep of the end-of-phase batch (/home/user/maps-architecture/docs/validation/m0-remaining-2026-12-22/README.md:40-42). The refused towns break no clause (nothing is written for them); the record should name them."
+  },
+  {
+   "item": "M0-c-03",
+   "bar": "roads leaving the walled stage = N; the §13.2 spine-separation test; every route committed through its gate (§16 M0 (c), §4.3)",
+   "clauses": [
+    {
+     "clause": "roads leaving the walled stage = N",
+     "status": "shown",
+     "evidence": "Read: /home/user/maps-architecture/plat/packages/layout/test/backbone/backbone.test.ts:153-193 (CITY seeds 1, 2, 3, 5: the vertices shared by roads and wall are exactly the gates; outward roads = N). /home/user/maps-architecture/plat/docs/build/checks/M0-c-03-s4.md:83-84 (PASS, 2026-10-20): the folder at full strength 12 files, 122 of 122; RELATED at 1 000 runs 219 files, exit 0. Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 12 files of the folder are in its list is inferred from the import graph. At scale: 0 mismatches on 2 000 stages in each run of /home/user/maps-architecture/plat/docs/build/summaries/M0-c-06.json (1 000 seeds, both towns, tree 4abd334a, folded 2026-10-28, J628), older code; 0 on 480 stages of 240 towns, 2026-12-22 (my fold, /home/user/maps-scratch/rehearsal/fold240.py)."
+    },
+    {
+     "clause": "the spine-separation test of section 13.2",
+     "status": "shown",
+     "evidence": "Read, same file:241-246 (no two main roads closer than their class's separation for more than one step, 2 500 cm; the same 4 seeds). Wider: CITY seeds 1 to 12, worst 2 178 cm (/home/user/maps-architecture/plat/docs/build/checks/M0-c-03.md:246). Runs: as in the first clause."
+    },
+    {
+     "clause": "every route committed through its gate",
+     "status": "shown",
+     "evidence": "Read, same file:153-193: no route off its gate, none unserved. Runs: as in the first clause."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "No clause is open; the item's sources are unchanged since the check. One more run is owed after M0-c-03 S5 (running, child EQ: Q187 (b), a main road that meets itself on relief-3000 seed 109); its closing check is that run. And again after the exact cuts of the walls, if the owner says yes to that shift (J846 (3)); inferred, because the main roads start at the walls' gates. Carried by S5 and by that landing."
+  },
+  {
+   "item": "M0-c-04",
+   "bar": "the nested-stage property and the S5b test on 100 seeds; every stage's gates on its boundary (§4.4; §16 M0 (c))",
+   "clauses": [
+    {
+     "clause": "the nested-stage property on 100 seeds",
+     "status": "shown",
+     "evidence": "Read, in /home/user/maps-architecture/plat/packages/layout/test/growth/s5ab/: bar.ts:34-60 with bar-1 to bar-5.test.ts, CITY flat seeds 1 to 100, 20 a file. /home/user/maps-architecture/plat/docs/build/checks/M0-c-04-s6.md:42-44, :101-102 (PASS, landed 94f1388f, 2026-11-12): 19 files, 100 of 100 tests, 100 rows, no violation. Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 19 files of the folder are in its list is inferred from the import graph. The five bar files are among them, so the 100 seeds held on that kernel too."
+    },
+    {
+     "clause": "the S5b test on 100 seeds",
+     "status": "shown",
+     "evidence": "Read, same files: every gate lies on a primary road on every seed; primary length 3.752 to 4.267 km per square km, mean 4.020, reported (the design states no band, C-0244). Runs: as in the first clause."
+    },
+    {
+     "clause": "every stage's gates on its boundary",
+     "status": "shown",
+     "evidence": "Read, same files: `violations` in checks.ts, 100 seeds. Runs: as in the first clause."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "No clause is open; the 100 seeds were run in full. They are owed again after M0-c-04 S7 (child EH, after M0-c-02 S7: Q173, Q187 (d), Q200), S8 (merged contracts round, Q135), session/s5-speed-2 (same map) and, if the owner says yes to that shift (J846 (3)), the exact cuts of the walls. Each closing check runs the five bar files; the record cites the last. Carried by those rounds."
+  },
+  {
+   "item": "M0-c-05",
+   "bar": "no turn cliff; the junction row — p5 ≥ 30°, median 85–95°, organic 4-way share 0–15 % (C-0094); the growth-drift row; 0 whole-map restarts (the pipeline has no ",
+   "clauses": [
+    {
+     "clause": "no turn cliff, 1 000 seeds",
+     "status": "shown on older code",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/summaries/M0-c-06.json (1 000 seeds, both towns, tree 4abd334a, folded 2026-10-28, J628): 0 cliffs in 11 910 804 steps of the integrated towns; /home/user/maps-architecture/plat/docs/build/checks/M0-c-05-s1.md:76-86 (own run, 2026-10-07: 1 000 rows, 0 misses on any seed). Changed since: walls (4d490aa7), growth (79cccb90, 94f1388f, a6b04f90), siting (770484da), fabric (b222c158), kernel (up to 3f2a2050). Today, at 120 seeds: 0 cliffs in both towns (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:19-31 and :50-66; my fold, /home/user/maps-scratch/rehearsal/fold240.py)."
+    },
+    {
+     "clause": "the junction row: p5 at least 30, median 85 to 95 degrees, 4-way share 0 to 15 per cent, 1 000 seeds",
+     "status": "shown on older code",
+     "evidence": "Read, same summary, integrated: p5 at least 53.67, medians 90.96 to 93.12, 4-way at most 6.67 per cent a seed; pooled 85.90, 91.27, 3.59. Own run: p5 at least 46.43, 4-way at most 13.33; medians of single seeds up to 95.48, but the bar pools a file's seeds (growth-s5cd/bar.ts:2-3): 91.71 to 93.18. Today, 120 integrated towns: p5 at least 85.26, medians 91.08 to 91.43, 4-way at most 4.65."
+    },
+    {
+     "clause": "the growth-drift row",
+     "status": "changed by a ruling",
+     "evidence": "C-0258 (5) (choices.md, 2026-10-07): the clause on angles over 90 degrees at every size, the median band only from 20 windows. Read: /home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/drift.test.ts:50-64 (4 000 streets at 3 settings), drift-grown.test.ts:32-37 (192 windows, median 20.3 degrees; 644, median 17.3; none over 90: /home/user/maps-architecture/plat/docs/build/checks/M0-c-05-s1.md:88-90). Green again on 2026-12-22: /home/user/maps-architecture/plat/docs/build/checks/M0-c-05-s7.md:127-131, 20 files, 183 of 183 (landed 932b63b9)."
+    },
+    {
+     "clause": "0 whole-map restarts on 1 000 seeds (no restart path)",
+     "status": "shown on older code",
+     "evidence": "Read: the same summary: 0 in 2 000 derivations; /home/user/maps-architecture/plat/packages/testkit/test/layout/growth-s5cd/bar.ts:26-32 asserts each step of the growth once a stage. Today: 0 on 240 towns."
+    }
+   ],
+   "verdict": "ready after a final run",
+   "gap": "No new work. The bar asks for 1 000 seeds; on today's code there are 120. The final run is the fusion run of 1 000 seeds in the end-of-phase batch (/home/user/maps-architecture/docs/validation/m0-remaining-2026-12-22/README.md:40-42), after session/s5-speed-1 (same map) and, if the owner says yes (J846 (3)), after the exact cuts of the walls and the S8 rebuild. The record must state the drift row as C-0258 (5) has it: 1 000 towns give 4 windows of drift, so the median is judged on the hand pools alone."
+  },
+  {
+   "item": "M0-c-06",
+   "bar": "no turn cliff; the junction row — p5 ≥ 30°, median 85–95°, organic 4-way share 0–15 % (C-0094); 0 whole-map restarts on 1 000 seeds; the growth-drift row; the f",
+   "clauses": [
+    {
+     "clause": "no turn cliff",
+     "status": "shown on older code",
+     "evidence": "Read: /home/user/maps-architecture/plat/docs/build/summaries/M0-c-06.json (1 000 seeds, both towns, tree 4abd334a, folded 2026-10-28, J628): 0 cliffs in 10 864 311 steps (fusion) and 11 910 804 (integrated). Changed since: walls (4d490aa7), growth (79cccb90, 94f1388f, a6b04f90), siting (770484da), fabric (b222c158), kernel (up to 3f2a2050). Today, seeds 1 to 120: 0 in 1 302 137 and 1 436 908 steps (my fold, /home/user/maps-scratch/rehearsal/fold240.py; their tree 00a132cf differs from the head f00dcfe4 in the engine's sources only by comments and by M0-c-01 S6, which moved nothing)."
+    },
+    {
+     "clause": "the junction row",
+     "status": "shown on older code",
+     "evidence": "Read, same summary, fusion: p5 at least 83.10, medians 91.05 to 91.43, 4-way at most 6.08 per cent a seed; integrated in the row of M0-c-05. Today, fusion: p5 at least 83.22, medians 91.09 to 91.38, 4-way at most 5.89."
+    },
+    {
+     "clause": "0 whole-map restarts on 1 000 seeds",
+     "status": "shown on older code",
+     "evidence": "Read, same summary: 0 in 2 000 derivations; but 8 integrated towns stopped at S6 with an internal error (73, 195, 243, 253, 310, 476, 751, 999), repaired at 25a5cde0 (J686). Today: 0 restarts and 0 errors on 240 towns, seed 73 among them."
+    },
+    {
+     "clause": "the growth-drift row",
+     "status": "changed by a ruling",
+     "evidence": "C-0258 (5), as in the row of M0-c-05. Read, same summary: 4 windows in each run, median 16.3 degrees, none over 90; the median is not judged below 20 windows."
+    },
+    {
+     "clause": "the face-count report (about 1 500 cuts, about 25 districts)",
+     "status": "shown on older code",
+     "evidence": "Read, same summary, medians a town: fusion 32 districts, 1 186 cuts, 1 033 blocks; integrated 33, 1 376, 1 315; the same today. A report without a bound; the record should state that the counts differ from the design's two figures."
+    },
+    {
+     "clause": "roads leaving the walled stage = N",
+     "status": "shown on older code",
+     "evidence": "Read, same summary: 0 mismatches on 2 000 stages in each run. Today: 0 on 480 stages (my fold, /home/user/maps-scratch/rehearsal/fold240.py)."
+    },
+    {
+     "clause": "S8 = S9, Hausdorff 0",
+     "status": "fails today",
+     "evidence": "In force is a bound on every block: 2 x root 2 x 26 cm = 73.54 cm, the drift of the stop kerb within it too, no block refused by S9 (/home/user/maps-architecture/plat/docs/build/checks/M0-spec-notes.md:54, :63; C-0320 (1); /home/user/maps-architecture/plat/bench/src/fusion/measure.ts:70-73); exact 0 everywhere is KI-13. Newest, 2026-12-22, seeds 1 to 120, both towns (/home/user/maps-architecture/docs/validation/runs-seed-router-2026-12-22/README.md:19-31 and :50-66): 17 of 281 781 blocks beyond it (4 where S9 lays the kerb 82 to 139 cm away; 13 of drift, 0.9 to 35 m), 0 refused by S9, exact share 0.9866 and 0.9863. The 1 000 seeds of 2026-10-28: 350 blocks on 79 seeds (fusion), 270 on 88 (integrated), S9 refused 11 and 8."
+    },
+    {
+     "clause": "0 lanes cross a strip",
+     "status": "shown on older code",
+     "evidence": "Read, same summary: 0 of 1 185 916 (fusion) and 0 of 1 364 527 (integrated). Today: 0 of 142 239 and 0 of 165 372 (my fold, /home/user/maps-scratch/rehearsal/fold240.py)."
+    },
+    {
+     "clause": "the skeleton corpus bar on the exported district faces: downgrades at most 0.5 per cent, work-limit hits at most 0.1 per cent",
+     "status": "shown on older code",
+     "evidence": "Read, same summary: 82 of 31 781 (0.258 per cent) and 99 of 48 092 (0.206), no work-limit hit. The skeleton changed since (55042d29, 4b8a18fe). Today: 7 of 3 832 (0.183) and 8 of 5 811 (0.138), no hit. The harness's own tests: /home/user/maps-architecture/plat/docs/build/checks/M0-c-06-s2.md:38-39 (PASS, 2026-11-10), 98 of 98 and 231 of 231."
+    }
+   ],
+   "verdict": "gap",
+   "gap": "One clause is missed today: 17 of 281 781 blocks, on 12 of 240 towns, stand beyond 73.54 cm. Four of them (drift; fusion 25, integrated 38) are carried by M0-b-03 S9 LINE 4 (bound, child ES; its prototype reads 0 on both seeds). The other thirteen are carried only by the one landing that waits for the owner's yes (J846 (3)): four at the exact kerb (fusion 24, 63; integrated 11, 110) by M0-a-09 S23, nine of drift (fusion 23, 83, 87, 92, 118; integrated 57) by the S8 rebuild (child EY; exit bar: no drift beyond the bound; 0 on its twelve towns, J846 (7)). On a no, no round is named for these thirteen (inferred from J846 (3) and (6)): NOBODY. Then the whole bar again on the last tree: the 1 000-seed fusion run, both towns, in the end-of-phase batch (/home/user/maps-architecture/docs/validation/m0-remaining-2026-12-22/README.md:40-42; Q107, Q110 (c), Q117), with the skeleton corpus re-folded by use (Q180 (c)). The 1 000-seed run on file does not pass. Also without an owner: the wording. /home/user/maps-architecture/docs/ARCHITECTURE.md:7367 and :19158 still ask for a distance of 0, and the rebuild's draft amendment does not list section 13.2 among the sections it changes: NOBODY."
+  },
+  {
+   "item": "M0-c-07",
+   "bar": "the harness's tests pass on synthetic files (every verdict kind, the proxy marking, the loader's refusals, the recalibration path, the gate re-run's shape); not",
+   "clauses": [
+    {
+     "clause": "the harness's tests pass on synthetic files: every verdict kind",
+     "status": "shown",
+     "evidence": "Read, in /home/user/maps-architecture/plat/bench/test/fusion-ng/: verdicts.test.ts:92, :131, :143, :157. /home/user/maps-architecture/plat/docs/build/checks/M0-c-07-s1.md:36, :61-66 (PASS, 2026-11-10): 7 files, 42 of 42 at full strength and at 1 000 runs, 11 of 11 planted faults caught. Today's kernel: the router's check (/home/user/maps-architecture/plat/docs/build/checks/M0-a-05-s16.md:222; 1 000 runs, 495 files, 13 named reds; landed 3f2a2050, 2026-12-22) names no red in this folder; that all 7 files of the folder are in its list is inferred from the import graph. One source changed after both (hoods.ts, 3606a8e8, 2026-12-22 20:14Z: the model's own lifecycle in place of a copy); the folder ran on it before it landed, 42 of 42 (/home/user/maps-scratch/batch/fusionng.log:6-7), and again in that landing's second check. For the writer: those logs are not under plat/docs/build/; the end-of-phase whole-suite run gives a file to cite."
+    },
+    {
+     "clause": "the proxy marking",
+     "status": "shown",
+     "evidence": "Read, same folder: verdicts.test.ts:92-129: a proxy row always reads 'reported', carries its note in or out of band, and never gates. Runs: as in the first clause."
+    },
+    {
+     "clause": "the loader's refusals",
+     "status": "shown",
+     "evidence": "Read, same folder: phase-b.test.ts:58-94 (five bad inputs: exit 2, nothing run, no report), entry.test.ts:66. Runs: as in the first clause."
+    },
+    {
+     "clause": "the recalibration path",
+     "status": "shown",
+     "evidence": "Read, same folder: tables.test.ts:113-240 (:158 through the entry; :222 refused without a miss of the statistics). Runs: as in the first clause."
+    },
+    {
+     "clause": "the gate re-run's shape",
+     "status": "shown",
+     "evidence": "Read, same folder: gate.test.ts:33-78, entry.test.ts:147-209, planted.test.ts:56-104. Runs: as in the first clause."
+    },
+    {
+     "clause": "nothing reads a capture or a research file",
+     "status": "shown",
+     "evidence": "Read: every input is served from memory (support.ts:4, memfs.ts, same folder); from disk come only the shipped tables and the run's own output. Runs: as in the first clause. With the real files present: 413 of 413 over five folders, 2026-12-22 (J828 (4))."
+    }
+   ],
+   "verdict": "ready to write",
+   "gap": ""
+  }
+ ],
+ "file": "/home/user/maps-scratch/rehearsal/layout.json"
+}

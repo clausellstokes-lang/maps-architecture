@@ -1,0 +1,7 @@
+import { writeFileSync } from 'node:fs';
+import { replay, arenaDump } from './rep.js';
+const [f, out] = process.argv.slice(2); const ev: any[] = [];
+const t0 = Date.now();
+const { r } = replay(f, (t, d) => { if (t === 'args') return; const { plat, k, ...x } = d; if (process.env.STOP === t) { writeFileSync(out, JSON.stringify(ev)); process.exit(0); } ev.push({ t, ...x, ...(plat ? { arena: arenaDump(plat) } : {}) }); });
+writeFileSync(out, JSON.stringify(ev));
+console.log(f.split('/').pop(), Date.now() - t0, 'ms', r.ok ? 'ok' : r.code + ' ' + r.detail.slice(0, 150)); for (const e of ev) console.log(' ', e.t, e.why ?? '', e.base !== undefined ? `${e.base}.${e.i}` : '', e.line ? e.line.length : '');

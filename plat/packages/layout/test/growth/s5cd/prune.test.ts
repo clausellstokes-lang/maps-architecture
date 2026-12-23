@@ -11,7 +11,7 @@ import { generated } from '../../../src/enceinte/water.js';
 import { growthStart, mainRoadsStep, mainRoadStream, traceStep, wayLines, type GrowthState } from '../../../src/growth/index.js';
 import { growthStep, growthStreams, type GrownStreet, type S5cRecord } from '../../../src/growth/proposals.js';
 import { pruneAndTrim, type PruneRecord } from '../../../src/growth/prune.js';
-import { baseRun, GROUND, insideRing, lay, P, polyLength, segDist, squareArena, tables } from './support.js';
+import { baseRun, GROUND, insideRing, lay, onOwnEndRow, P, polyLength, provisionalAtDoor, segDist, squareArena, tables, type DoorStreet } from './support.js';
 
 type Line = { readonly way: string; readonly runs: readonly { readonly points: readonly { x: number; y: number }[] }[] };
 
@@ -33,6 +33,8 @@ interface StageRun {
   before: { arterials: Line[]; streets: Map<string, GrownStreet>; lines: Map<string, string> };
   rec: S5cRecord;
   pr: PruneRecord;
+  /** Each provisional street as the trim receives it. */
+  provisional: DoorStreet[];
   /** Each pruned way's runs left in the arena right after its prune (a later stage may re-take a pruned id, C-0244 (7)). */
   left: Map<string, number>;
 }
@@ -59,6 +61,7 @@ function stepwise(seed: number): { state: GrowthState; stages: StageRun[] } {
       streets: new Map(c.value.streets.map((s) => [s.way.id, { ...s, points: s.points.slice() }])),
       lines,
     };
+    const provisional = provisionalAtDoor(c.value, state);
     const pr = pruneAndTrim({ state, k, record: c.value });
     if (!pr.ok) throw new Error(`prune refused: ${pr.detail}`);
     expect(sameGround(before.arterials, wayLines(b.k, arterials, GROUND))).toBe(true);
@@ -66,7 +69,7 @@ function stepwise(seed: number): { state: GrowthState; stages: StageRun[] } {
       const r = state.kernel.resolve({ role: 'way', entity: p.way }, GROUND);
       return [p.way, r.view === 'edges' ? r.runs.length : 0] as const;
     }));
-    out.push({ k, before, rec: c.value, pr: pr.value, left });
+    out.push({ k, before, rec: c.value, pr: pr.value, provisional, left });
   }
   return { state, stages: out };
 }
@@ -101,6 +104,11 @@ describe('the prune and trim on the CITY town (frame 900 ha)', () => {
           expect(pts.some((q) => q.x === t.cutAt.x && q.y === t.cutAt.y)).toBe(true);
           expect(t.removedCm).toBeGreaterThan(0);
         }
+        // The invariant behind the trim's guard (Q203 (a), hardening round S6): every provisional street S5c hands the trim
+        // ended at the boundary on its own `end` row, the street its one arm — so the guard's refusal (`trim.test.ts`'s
+        // hand cases) is met by no street of the stage's making. `rim.test.ts` holds the same line on S5d's rim.
+        for (const p of s.provisional) expect(p).toEqual(onOwnEndRow(p.way));
+        expect(s.provisional.length).toBeGreaterThanOrEqual(s.pr.trimmed.length);
         // Every street the trim was owed was trimmed: none of the stage's streets is left provisional.
         expect(s.rec.streets.some((x) => x.provisional)).toBe(false);
         // The prune: each pruned way was a dangling secondary shorter than one block width, and is gone from the arena.

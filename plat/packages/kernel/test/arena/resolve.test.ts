@@ -26,8 +26,10 @@ import {
   type HalfEdgeId,
   type Plat,
   type Resolved,
+  type Stamp,
 } from '../../src/arena/index.js';
 import { edgeRuns, keyName, stamp } from '../../src/arena/resolve.js';
+import { compactSlots, decodeArena, encodeArena } from '../../src/io/index.js';
 import { restoreGeneration, restoreSavepoint, takeSavepoint, tx, type Savepoint } from '../../src/tx/index.js';
 import type { Level, PlatKey } from '../../src/types/index.js';
 import { ALONG_MIX, DEFAULT_MIX, randomBatch, type Live } from '../tx/fuzzgen.js';
@@ -334,6 +336,77 @@ describe('Q33: the stamp carries the restore generation (C-0313)', () => {
     expect(isCurrent(p, r)).toBe(true);
     expect(() => assertStamp(p, r)).not.toThrow();
     expect('generation' in resolve(p, JUNCTION, GROUND)).toBe(false);
+  });
+
+  // Q183: a copy of an arena, compacted or loaded, has a negative restore generation of its own (tx/savepoint.ts), so a
+  // stamp read on another arena fails the generation check though no savepoint was put back. The numbers are process-local
+  // (J776 R12): each is read by `restoreGeneration`, never written here.
+  describe('Q183: the stale-slot message on a copy', () => {
+    const RESTORED = '(a savepoint was put back across committed batches since)';
+    const COPIED =
+      "(a negative restore generation is a copy's, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)";
+    const COPIES: readonly (readonly [string, (p: Plat) => Plat])[] = [
+      ['compacted', compactSlots],
+      ['loaded', (p) => {
+        const r = decodeArena(encodeArena(p), p.key);
+        if (!r.ok) throw new Error(r.detail);
+        return r.value;
+      }],
+    ];
+    /** The whole message of a stamp of `version` read at generation `g`, passed to p as it stands. */
+    const text = (version: number, g: number, p: Plat, cause: string): string =>
+      `arena: a stale slot: stamped at version ${version} in restore generation ${g}, arena ground/0 is at version ${p.version} in restore generation ${restoreGeneration(p)} ${cause}`;
+    function refusal(p: Plat, s: Stamp): string {
+      expect(isCurrent(p, s)).toBe(false);
+      try {
+        assertStamp(p, s);
+      } catch (e) {
+        return (e as Error).message;
+      }
+      throw new Error('expected a throw');
+    }
+    /** A savepoint put back across one committed batch: the version as it was, the generation moved. */
+    function restored(p: Plat): void {
+      const image = takeSavepoint(p);
+      commitVersion(p);
+      restoreSavepoint(image);
+    }
+
+    for (const [name, copyOf] of COPIES) {
+      it(`a ${name} copy: a stamp of the original, of another copy, of the copy before a restore on it, and one that names no generation`, () => {
+        const p = framed();
+        const q = copyOf(p);
+        const other = copyOf(p);
+        expect(restoreGeneration(p)).toBe(0);
+        for (const c of [q, other]) expect(restoreGeneration(c)).toBeLessThan(0);
+        expect(restoreGeneration(other)).not.toBe(restoreGeneration(q));
+        // the original's stamp on the copy, and the copy's on the original
+        expect(refusal(q, stamp(p))).toBe(text(p.version, 0, q, COPIED));
+        expect(refusal(p, stamp(q))).toBe(text(q.version, restoreGeneration(q), p, COPIED));
+        // one copy's stamp on another
+        expect(refusal(q, stamp(other))).toBe(text(other.version, restoreGeneration(other), q, COPIED));
+        // a stamp that names no generation, at the copy's own version
+        expect(refusal(q, { key: GROUND, version: q.version })).toBe(text(q.version, 0, q, COPIED));
+        // a stamp of the copy, a savepoint then put back across a commit on it
+        const before = stamp(q);
+        expect(isCurrent(q, before)).toBe(true);
+        const g = restoreGeneration(q);
+        restored(q);
+        expect(restoreGeneration(q)).toBeLessThan(0);
+        expect(refusal(q, before)).toBe(text(before.version, g, q, COPIED));
+        expect(() => assertStamp(q, stamp(q))).not.toThrow();
+      });
+    }
+
+    it('an arena never copied keeps its message: a stamp read before a restore on it, and one of generation 1 on a fresh arena', () => {
+      const p = framed();
+      const before = stamp(p);
+      restored(p);
+      expect(refusal(p, before)).toBe(text(before.version, 0, p, RESTORED));
+      const now = stamp(p);
+      expect(now.generation).toBe(1);
+      expect(refusal(framed(), now)).toBe(text(now.version, 1, framed(), RESTORED));
+    });
   });
 
   it('a stamp of another arena\'s generation and version asserts the foreign key first, as before', () => {

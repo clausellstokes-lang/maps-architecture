@@ -67,3 +67,65 @@ probe); a debug child and a configuration defect are usage-class exits (64), not
 | # | where | note |
 |---|---|---|
 | S1-5 | `protocol.ts` `foldFigure` / `crossEngine`, with the per-seed exclusions of LINES 5 and 7 | The ±15 % rule compares the median derivation call of the Node leg with the median call of the Chromium-worker leg. Since round S1, each leg can exclude a seed on its own: a Node derivation that threw, or a Chromium cell that threw or gave no timing. The two medians can then cover different seed sets. Nothing excludes the seed from the other leg, and nothing records that the sets differ. The figure stays fail-safe: both lists are on the record and every seed is named. With 1 000 seeds and a rare exclusion the bias is negligible. Hardening (M4): compute the gap on the seeds both legs kept, or state the two n's in the CrossEngine record. |
+
+## Hardening round S2 (lane `build/M0-t-00-fix-s2`, 2026-12-22)
+
+The session's hardening round S2 (pass B; one line, tests only): queue row Q209 (a). Choices row C-0517. No source file
+changes; the detector (`bench/src/timing/contention.ts`, M0-f-01's) was read and run, and mutated in the lane mirror
+only (`/home/user/maps-scratch/waves/selfcheck-build-M0-t-00-fix-s2`, isolation proven, removed after).
+
+| row | outcome | the change | pin |
+|---|---|---|---|
+| LINE 1 (Q209 (a)) | FIXED and PINNED, tests only | `bench/test/timing-phase/script.test.ts`: the live-table test restated; one supplied-table test added | the two tests, with the mutants and constructions below |
+
+**The race, by construction.** In the mirror a second child (`node -e 'for (;;);'`) is spawned after the old test's
+`priorOffenders` snapshot and before the script's detection: the old test is red 3 of 3 with the gate's own message
+(`process: MainThread (pid N) at ≥ 10 % CPU: named, yet neither the child, the launch chain nor a prior offender`). The
+restated test with the same busy child planted at the same place: green, the busy child printed in its list.
+
+**What the live test asserts now.** Its python3 child is named exactly once, by the KIND clause; this process is never
+named; a pid of the launch chain only by the CPU clause; every other named process is printed (`script.test: the live
+table's other named processes …`) and judged only for its reason's form (a listed kind, or `… at ≥ 10 % CPU`). Two
+readings are judged by the same rules: (1) the script's own real detector; (2) one live table with this process and its
+launch chain under the name `node`. Reading (2) is there because Linux's `ps` names node `MainThread` (N-s1c-2 of
+`checks/M0-f-01-notes.md`), so on Linux the kind exemptions are never exercised by reading (1). The chain is read after
+the detection (it only ever shrinks). **The same race elsewhere in the test:** the 300 ms sleep is now a poll, bounded by
+half the test's 30 s timeout, for python's own first line of output and the child's row under python's name; the child
+blocks on a pipe this process holds, so it outlives any timeout and never the process; it is still killed in `finally`.
+
+**Who holds "nothing else is named".** 'after the idle a planted python3 or Chromium outside the tree still refuses,
+naming exactly it (never the quiet launch chain)' already held it for the child and the quiet chain. No test had a quiet
+stranger beside them, so 'a supplied table of the child, the launch chain and one stranger' is new: at 9.9 % CPU exactly
+the child is named, at 37.8 % the stranger too, by the CPU clause.
+
+| mutant (`contention.ts` unless named; mirror only) | old live test | restated live test | supplied-table test |
+|---|---|---|---|
+| D1 `python3` dropped from the listed kinds (falls to `python`) | red | RED | – |
+| D1b every python unlisted | red | RED | – |
+| D2 this process no longer exempt | red | RED (reading (2) alone also RED) | – |
+| D3 the chain's exemption from the kind clause removed | GREEN on this machine | RED (`process: node (node, pid …)`) | RED |
+| D4 a quiet unlisted process named | GREEN | green: who a stranger is, is not judged here | RED |
+| D5 a busy unlisted process not named | GREEN | green: it cannot be required of a live machine | RED |
+| P1 (the test) the poll put back to a 300 ms sleep, with a python3 launcher on PATH that takes 1.5 s to exec | red | RED; with the poll, green | – |
+
+**Green under load.** Beside three busy loops (`sh -c 'while :; do :; done'`, each at about 93 % CPU on this 4-core
+machine), in the mirror: `corepack pnpm exec vitest run --maxWorkers=1 bench/test/timing-phase/script.test.ts`, 50 times
+in a row, exit 0 fifty times (20 of 20 tests each). Beside the same loops the construction above: the restated test 10 of
+10 green, the old test 3 of 3 red.
+
+**Refusal census (J264 / N-58), before = after:** the two designed REFUSE classes (no-token, contended-machine; UNLAWFUL
+state), 0 refusals of a lawful input; no source changed.
+
+**Reported, not built:** the live test cannot tell a stranger rightly named by the CPU clause from one wrongly named by it
+(D4), since the reading's CPU figure is not in the reason; the supplied table holds that. Linux's `MainThread` name stays
+M0-f-01's KI row N-s1c-2.
+
+**Gates (2026-12-22, three workers):** install 0; lint 0 (probe red, 9 whole-tree checks); build 0; NEAR
+`bench/test/timing-phase` 6 files, 94 / 94; no source file under `packages/*/src/` changed, so RELATED@1000 was run over
+the changed test and its fixtures (PLAT_FUZZ_SEED=20261222): 5 files, 85 / 85.
+
+### The closing check of hardening round S2 (lane `check/M0-t-00-close-s2`, 2026-12-22; verdict `checks/M0-t-00-s2.md`)
+
+| # | where | note |
+|---|---|---|
+| S2-1 | `bench/test/timing-phase/script.test.ts`, `KIND_REASON` | The live test judges a stranger's reason against a list of kinds written out in the test. The list equals `processKind`'s today. If M0-f-01 adds a kind (Linux's `MainThread` as `node` is none), the live test goes red only on a machine where a process of the new kind runs: a red that depends on the machine again, though it names the reason. Suggested: `contention.ts` exports its kinds and the test reads them, or a supplied-rows test pins the list so the change is red everywhere. Milestone M4 (M0-f-01's file, or the test alone). |

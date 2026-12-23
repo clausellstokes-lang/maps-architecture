@@ -5,13 +5,15 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { H128 } from '../../src/hash/index.js';
-import { ByteWriter, decodeArena, encodeArena, isCorruptCache, type Chunk } from '../../src/io/index.js';
+import { ByteWriter, decodeArena, describeChunk, encodeArena, isCorruptCache, type Chunk } from '../../src/io/index.js';
 import { FORMAT_VERSION, KIND_PARTITION, KIND_ROUTES, MAGIC } from '../../src/io/format.js';
-import { ROLE_REGISTRY, ROLE_REGISTRY_VERSION, roleIdOf } from '../../src/arena/index.js';
-import type { KernelResult } from '../../src/num/index.js';
-import type { PlatKey } from '../../src/types/index.js';
+import { addRole, isRoleRowLive, ROLE_REGISTRY, ROLE_REGISTRY_VERSION, roleIdOf, roleInfo, rowsOn, type Plat } from '../../src/arena/index.js';
+import { insertChain } from '../../src/insert/index.js';
+import { ok, type KernelResult } from '../../src/num/index.js';
+import type { Level, PlatKey } from '../../src/types/index.js';
 import { ALONG_MIX } from '../tx/fuzzgen.js';
-import { CELLS, print, randomArena } from './support.js';
+import { commit, framed, pt, vertexAtPoint } from '../tx/support.js';
+import { CELLS, print, randomArena, sameBlock } from './support.js';
 
 const GROUND: PlatKey = { layer: 'ground', part: 0 };
 
@@ -23,6 +25,8 @@ interface Craft {
   readonly key?: string;
   readonly magic?: readonly number[];
   readonly version?: number;
+  /** The role registry version the header states (the running kernel's when absent). */
+  readonly registry?: number;
   readonly part?: number;
   readonly entities?: readonly string[];
   readonly vertices?: readonly (readonly [number, number, number, number])[];
@@ -59,7 +63,7 @@ function craft(c: Craft): Chunk {
   w.raw([...(c.magic ?? MAGIC)]);
   w.uv(c.version ?? FORMAT_VERSION);
   w.u8(routes ? KIND_ROUTES : KIND_PARTITION);
-  w.uv(ROLE_REGISTRY_VERSION);
+  w.uv(c.registry ?? ROLE_REGISTRY_VERSION);
   w.u8(0);
   w.uv(c.part ?? 0);
   if (routes) {
@@ -210,6 +214,92 @@ describe('splits from several partitions on one edge (§3.9 *Load*: "its splits 
     // The split pieces keep the edge's level and its margin row (§2.2 rule 5).
     expect(q.slots.pair.live).toBe(6);
     expect(q.slots.face[0].live).toBe(1);
+  });
+});
+
+// Q182 (a), Q215 (a): every registry row states the version that added it (`since`), and a chunk states the version it was
+// written under, so a row whose role is newer than its own chunk's version was made by no writer: the chunk is refused, as
+// any chunk that fails to decode is. `shape` (since 2) is the one role past version 1.
+describe('a row whose role is newer than the registry version its own chunk states (§2.2 rule 7, §3.9)', () => {
+  /** The registry version's offset in a chunk: magic (4 bytes), the format version's varint (1 byte), the kind (1 byte). */
+  const AT = 6;
+  const SHAPE = roleIdOf('shape');
+
+  /** The chunk stating registry version `v`, its ref hashed again. */
+  function stating(c: Chunk, v: number): Chunk {
+    const bytes = c.bytes.slice();
+    bytes[AT] = v;
+    return rehash(c, bytes);
+  }
+
+  /**
+   * On the framed square, base:C along base:A at `level` with its own point (1800, 2915) on A's run, that vertex carrying
+   * (shape, base:C) at `level`; an L1 way, an L2 lane and an L3 line apart from them, so that at either level the block
+   * holds the routes chunk and partitions of L2 and L3.
+   */
+  function guarded(level: Level): Plat {
+    const p = framed();
+    const put = (l: Level, role: string, entity: string, points: readonly (readonly [number, number])[]): void => {
+      commit(p, l, (o) => insertChain(o, points.map(([x, y]) => pt(x, y)), [{ role, entity }], 'mandatory'), { rederivesFrom: 0 as never });
+    };
+    put(1, 'way', 'way:1', [[0, 1500], [4000, 1500]]);
+    put(level, 'invisible', 'base:A', [[3142, 2862], [499, 2966]]);
+    put(level, 'invisible', 'base:C', [[3142, 2862], [1800, 2915], [499, 2966]]);
+    put(2, 'kerb', 'lane:1', [[500, 500], [1500, 500]]);
+    put(3, 'plot_line', 'plot:1', [[2500, 500], [3500, 500]]);
+    commit(p, level, () => {
+      const v = vertexAtPoint(p, 1800, 2915);
+      if (!rowsOn(p, 'vertex', v).some((r) => p.roles.kind[r] === SHAPE)) addRole(p, v, { role: 'shape', entity: 'base:C' }, level);
+      return ok(null);
+    });
+    return p;
+  }
+
+  it('the registry\'s one role past version 1 is `shape`, a vertex role', () => {
+    expect(ROLE_REGISTRY.filter((r) => r.since > 1).map((r) => [r.name, r.kind, r.since])).toEqual([['shape', 'vertex', 2]]);
+  });
+
+  for (const level of [1, 2] as const) {
+    it(`an L${level} \`shape\` row in a chunk stating version 1 is refused with the whole detail; every other chunk of the block at version 1 loads`, () => {
+      const p = guarded(level);
+      const opts = { index: { gridCellCm: CELLS } };
+      const live: number[] = [];
+      for (let r = 0; r < p.slots.role.top; r++) if (isRoleRowLive(p, r) && p.roles.kind[r] === SHAPE) live.push(p.roles.level[r]);
+      expect(live).toEqual([level]);
+      const block = encodeArena(p);
+      const chunkLevels = block.map((c) => describeChunk(c.bytes).level);
+      expect(chunkLevels).toEqual([1, 2, 3]);
+      for (const c of block) expect(c.bytes[AT]).toBe(2);
+      const whole = decodeArena(block, p.key, opts);
+      expect(whole.ok && print(whole.value) === print(p)).toBe(true);
+      // the chunk that names the role: the routes chunk at L1, the L2 partition at L2
+      const at = chunkLevels.indexOf(level);
+      const refused = decodeArena(block.map((c, i) => (i === at ? stating(c, 1) : c)), p.key, opts);
+      expectCorrupt(refused);
+      expect(refused.ok ? '' : refused.detail).toBe(
+        `corrupt-cache: chunk ${at} fails to decode: arena block: a shape row in a chunk written under role registry 1, which lacks the role`,
+      );
+      // every other chunk names version-1 roles only: at version 1, each alone and all together, the block loads
+      const others = block.map((_, i) => i).filter((i) => i !== at);
+      expect(others).toHaveLength(2);
+      for (const patched of [...others.map((i) => [i]), others]) {
+        const r = decodeArena(block.map((c, i) => (patched.includes(i) ? stating(c, 1) : c)), p.key, opts);
+        expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+        if (r.ok) {
+          expect(print(r.value)).toBe(print(p));
+          expect(sameBlock(encodeArena(r.value), block)).toBe(true);
+        }
+      }
+    });
+  }
+
+  it('a chunk crafted at version 1 loads with version-1 rows on its vertices and edges; the bound on the role id stands before the version', () => {
+    const rowed = (role: number, registry: number): Craft => square({ registry, vertexRows: [[0, [[role, 0, 0, 0]]]] });
+    for (const registry of [1, 2]) expect(decodeArena([craft(rowed(JUNCTION, registry))], GROUND).ok).toBe(true);
+    expect(roleInfo(MARGIN).since).toBe(1);
+    expect(decodeArena([craft(rowed(SHAPE, 2))], GROUND).ok).toBe(true);
+    expectCorrupt(decodeArena([craft(rowed(SHAPE, 1))], GROUND), /a shape row in a chunk written under role registry 1, which lacks the role$/);
+    expectCorrupt(decodeArena([craft(rowed(ROLE_REGISTRY.length, 1))], GROUND), /a role id outside the registry$/);
   });
 });
 

@@ -1,0 +1,17 @@
+5101/random/6594/way:x
+5309/random/564/way:b1
+5309/random/564/way:x
+5501/random/9299/way:b1
+6301/mandatory/7848/way:m
+-6803/random/2874/way:b1
+-7001/mandatory/160/way:m
+-7207/mandatory/9589/way:b1
+-7411/random/7481/way:x
+5309/constructive/6910/way:3
+7901/random/3102/way:b1
+8101/mandatory/3470/way:m
+-5407/mandatory/4984/way:m
+-6007/mandatory/4201/way:b1
+-6803/random/6832/way:x
+5903/mandatory/8359/way:m
+7703/mandatory/9354/way:m

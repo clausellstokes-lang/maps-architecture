@@ -1,0 +1,90 @@
+diff -ru ../spec-wt/plat/packages/kernel/src/insert/insertChain.ts plat/packages/kernel/src/insert/insertChain.ts
+--- ../spec-wt/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 19:19:52.337025632 +0000
++++ plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 19:22:47.762635418 +0000
+@@ -68,6 +68,8 @@
+   pointOf,
+   roleIdOf,
+   roleInfo,
++  rowsOn,
++  VERTEX_SPLIT,
+   type HalfEdgeId,
+   type Plat,
+   type RoleRow,
+@@ -1583,6 +1585,22 @@
+       if (h >= 0 && carriesRow(p, v, roleIdOf(kn.role), h, kn.ordinal)) continue;
+       addRole(p, v, { role: kn.role, entity, ordinal: kn.ordinal }, n);
+     }
++    // EMULATION of leg 3's W (J776 R2)
++    {
++      const ents = [...new Set(roles.filter((r) => !roleInfo(roleIdOf(r.role)).indexed).map((r) => r.entity))];
++      for (const v of new Set(placed)) {
++        if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
++        const es = outgoing(p, v).map((h) => rowsOn(p, 'edge', h).map((x) => p.roles.entity[x]));
++        for (const ent of ents) {
++          const e = handleOf(p, ent);
++          const on = es.filter((x) => x.includes(e));
++          if (e < 0 || on.length !== 2 || !on[0].some((f) => f !== e && on[1].includes(f))) continue;
++          if (carriesRow(p, v, roleIdOf('shape' as never), e, 0)) continue;
++          addRole(p, v, { role: 'shape' as never, entity: ent }, n);
++          (globalThis as any).__shapeWrites = ((globalThis as any).__shapeWrites ?? 0) + 1;
++        }
++      }
++    }
+     return ok({ placed }, ctx.warnings);
+   };
+   // One pass of the op from its start: step 1's merges go on with the chain (C-0170 (2)), then `run`.
+diff -ru ../spec-wt/plat/packages/kernel/src/invariants/whole.ts plat/packages/kernel/src/invariants/whole.ts
+--- ../spec-wt/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 19:19:52.339008871 +0000
++++ plat/packages/kernel/src/invariants/whole.ts	2026-12-22 19:22:47.760703197 +0000
+@@ -11,12 +11,15 @@
+   isHalfEdgeLive,
+   isVertexLive,
+   LEVELS,
++  outgoing,
+   pointOf,
+   resolve,
+   roleIdOf,
+   roleInfo,
+   rowElement,
+   rowsOfKey,
++  rowsOn,
++  VERTEX_SPLIT,
+   walkRing,
+   type HalfEdgeId,
+   type Plat,
+@@ -171,6 +174,24 @@
+ }
+ 
+ /**
++ * What makes the `shape` row r on the live vertex v idle, or null: a `(shape, e)` row stands only on a split vertex
++ * through which e passes, and never where nothing else is left at v — read in the row's own level view (v's edges and
++ * their rows of the row's level or coarser), as tx/relevel.ts settles it (§2.2 rule 3; Q184 (a)).
++ */
++function shapeProblem(p: Plat, v: VertexId, r: number): string | null {
++  const R = p.roles;
++  const m = R.level[r];
++  if ((p.vertices.flags[v] & VERTEX_SPLIT) === 0) return 'the vertex is not split';
++  const around = outgoing(p, v)
++    .filter((h) => p.halfEdges.level[h >> 1] <= m)
++    .map((h) => rowsOn(p, 'edge', h).filter((x) => R.level[x] <= m).map((x) => R.entity[x]));
++  const own = around.filter((es) => es.includes(R.entity[r])).length;
++  if (own < 2) return `its chain is on ${own} of the vertex's edges`;
++  if (around.length === 2 && around.every((es) => es.every((x) => x === R.entity[r]))) return 'no other chain is at the vertex';
++  return null;
++}
++
++/**
+  * Every stored reference resolves (§3.10; §5.3's stage-end and save row): the role table's reverse index (every live
+  * row on a live edge or vertex); every indexed role other than a knot role finds exactly one vertex per ordinal (a
+  * vertex role) and a non-empty edge set (an edge role); the context's references each find geometry; its profiles'
+@@ -192,6 +213,10 @@
+       if (info.kind === 'vertex' ? !isVertexLive(p, el) : !isHalfEdgeLive(p, 2 * el)) out.push(`a ${info.name} row names a dead ${info.kind} slot ${el}`);
+       if (info.kind === 'vertex') m.vertex(el);
+       else m.edge(el);
++      if (info.name === 'shape' && isVertexLive(p, el)) {
++        const why = shapeProblem(p, el, r);
++        if (why !== null) out.push(`the shape row of ${idOf(p, R.entity[r])} at (${p.vertices.x[el]}, ${p.vertices.y[el]}) (L${R.level[r]}) guards nothing: ${why}`);
++      }
+       if (!info.indexed || info.knot) continue;
+       const k = `${R.kind[r]}:${R.entity[r]}:${R.ordinal[r]}`;
+       const e = keys.get(k);

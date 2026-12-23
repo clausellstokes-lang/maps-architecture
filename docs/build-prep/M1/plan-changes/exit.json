@@ -1,0 +1,140 @@
+[
+ {
+  "item": "M1-docs-01",
+  "change": "addOwns",
+  "value": [
+   "plat/docs/known-defects.json"
+  ],
+  "why": "Section 13.3 fixes the path of the file (plat/docs/known-defects.json); the item owns only the package folder, and no other item owns it. M1-exit-01 appends to it at the exit, through the reader check."
+ },
+ {
+  "item": "M1-wl-00",
+  "change": "other",
+  "value": "M1-wl-00 creates plat/packages/tables/data/workLimits.fit.json with an empty rows list and hands it over to M1-wl-01",
+  "why": "The loader imports the file statically from wave 2, but only M1-wl-01 (wave 7) owns it; without the empty file the tables package does not compile between the two."
+ },
+ {
+  "item": "M1-fuzz-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-kern-05"
+  ],
+  "why": "Two of the cases tagged M1 (fix/poisson-annulus, limit/no-input-poisson) and the domain sampler run the Poisson sampler, built in M1-kern-05 (wave 1). The wave stays 3. Then add @plat/kernel:poissonBand, @plat/kernel:poissonTile and @plat/kernel:rankTile to its extends."
+ },
+ {
+  "item": "M1-city-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-host-03",
+   "M1-ctl-01",
+   "M1-rig-10"
+  ],
+  "why": "The town source gives a document, core statistics and a time against its law. The document needs the recipe defaults, the identity and the pins that the facade joins (M1-host-03, wave 4); the statistics are M1-ctl-01 (wave 2); the bar table reader is M1-rig-10 (wave 3). M1-city-01 moves to wave 5, where the doc group already puts it through M1-town-01, so no further item moves. Then add @plat/api:shippedDefaults, @plat/model:createRecipe, @plat/model:newDocumentIdentity, @plat/model:stats and @plat/testkit:lawMsOf to its extends."
+ },
+ {
+  "item": "M1-draws-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-07"
+  ],
+  "why": "The sweep seeds take the collision rule of volume 12 section 2.4 from seedsOf (wave 3); the wave stays 4. Then @plat/testkit:seedsOf replaces @plat/testkit:seedFamily in its extends."
+ },
+ {
+  "item": "M1-city-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-10"
+  ],
+  "why": "Its timing rows read their budgets from the bar table by name (timingBar, wave 3); the wave stays 6. Then add @plat/testkit:timingBar to its extends."
+ },
+ {
+  "item": "M1-wl-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-10"
+  ],
+  "why": "The per-rung laws it fits are printed beside the laws of the bar table (wave 3); the wave stays 6. Then add @plat/testkit:timingBar and @plat/testkit:lawMsOf to its extends."
+ },
+ {
+  "item": "M1-par-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-01",
+   "M1-tab-04"
+  ],
+  "why": "dispersionOf reads measure input, which measureInputOf makes (M1-rig-01, wave 3), and the MFCG and FTG arms are the presets of M1-tab-04 (wave 2); the wave stays 6. Then add @plat/testkit:measureInputOf, @plat/tables:PARITY_PRESETS and @plat/tables:presetView to its extends."
+ },
+ {
+  "item": "M1-city-05",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-01",
+   "M1-rig-04"
+  ],
+  "why": "The street-signature rows on plots (orientation coherence, wall alignment) and the block rows read the measure input and the lot metrics (wave 3); the wave stays 7. Then add @plat/testkit:measureInputOf and @plat/testkit:LOT_METRICS to its extends."
+ },
+ {
+  "item": "M1-edge-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-net-04"
+  ],
+  "why": "EP-23 at S5b and S5c asks for ways within their class grade; S5 has no slope term before M1-net-04 (hand-down H-013). The wave stays 6; the item then inherits the wait for the M0 round on S5. Only the milestone record waits for this item."
+ },
+ {
+  "item": "M1-exit-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-rig-01"
+  ],
+  "why": "The hand-over holds the measure command and the metric versions, built in M1-rig-01 (wave 3); the wave stays 9. Then add @plat/testkit:runMeasure and @plat/testkit:metricsManifest to its extends."
+ },
+ {
+  "item": "M1-thr-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-app-10"
+  ],
+  "why": "Clause 105 holds O16 (c), whose scripted tasks are M1-app-10 (wave 5); the row has no source without it. The wave stays 7."
+ },
+ {
+  "item": "M1-wl-01",
+  "change": "addDependsOn",
+  "value": [
+   "M1-wl-02"
+  ],
+  "why": "The fallback for a miss of the flatness check is a refit at the top of the band; the check is M1-wl-02 (wave 6), so the refit must follow it. The wave stays 7. Then add @plat/bench:fworkFlatness and @plat/bench:costRows to its extends."
+ },
+ {
+  "item": "M1-hard-04",
+  "change": "addDependsOn",
+  "value": [
+   "M1-det-01",
+   "M1-det-02"
+  ],
+  "why": "CM-22 is the determinism contracts; the closing pass must attack them after they are written (both wave 6). The wave stays 7."
+ },
+ {
+  "item": "M1-gold-03",
+  "change": "addDependsOn",
+  "value": [
+   "M1-fail-01",
+   "M1-det-01",
+   "M1-thr-01",
+   "M1-ctl-02"
+  ],
+  "why": "What can still move output or must be known before the freeze: the carried chain forms are due before the first golden (hand-down H-066, M1-fail-01), the determinism of whole towns (M1-det-01), and the prepared fallbacks of O14 (e), requested features (M1-thr-01) and the control sweep (M1-ctl-02) change tables. All stand in waves 6 and 7; the golden stays in wave 8."
+ },
+ {
+  "item": "M1-town-04",
+  "change": "other",
+  "value": "M1-town-01 writes plat/packages/api/src/town/strict.ts with STRICT_TOWN = false and has run.ts pass its table through it; the file then goes to M1-town-04",
+  "why": "generateTown lies in run.ts, which M1-town-01 owns. With the flag read from strict.ts the strict table is switched on in the one file M1-town-04 owns. In the same way M1-dist-01 deletes its fallback to the s6.json rows in a fix round when the table closes."
+ },
+ {
+  "item": "M1-exit-01",
+  "change": "other",
+  "value": "every bars, timing and hardening item writes one numbers-only summary, plat/docs/build/summaries/<item id>.json, owned by the item like its check file",
+  "why": "The record needs evidence that lies in the tree (C-0067 of M0), and full reports go to PLAT_BENCH_OUT, which is not committed. No M1 item lists its summary under owns."
+ }
+]

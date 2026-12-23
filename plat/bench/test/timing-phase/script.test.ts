@@ -8,11 +8,13 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 import { afterAll, describe, expect, it } from 'vitest';
 import { REFERENCE_SCORE_PATH } from '../../src/host/index.js';
-import { ancestors, contention, sampleMachine, type MachineSample, type ProcessRow } from '../../src/timing/contention.js';
+import { ancestors, baseName, sampleMachine, type MachineSample, type ProcessRow } from '../../src/timing/contention.js';
 import { IDLE_MS } from '../../src/timing/harness.js';
-import { BAR_IDS, readTimingBars, runPhase, timingPhase, WORK_PATH, type DetectOptions, type TimingsRecord } from '../../src/timing-phase/index.js';
+import { BAR_IDS, readTimingBars, runPhase, timingPhase, WORK_PATH, type DetectOptions, type PhaseContext, type TimingsRecord } from '../../src/timing-phase/index.js';
 import { CHROMIUM_ROW, detector, fixtureContext, HOST, machine, PYTHON3, removeScratch, sha256 } from './fixtures.js';
 
 /**
@@ -54,6 +56,79 @@ function startUp(after: ProcessRow[] = []): { c: ReturnType<typeof fixtureContex
     },
   });
   return { c, events, seen };
+}
+
+/** The live-table test's timeout; its one wait, the poll for the child's row, is bounded by half of it. */
+const REAL_TEST_MS = 30_000;
+/** The two lawful forms of a named process's reason (C-0103), each capturing the pid: a listed kind, the CPU clause. */
+const KIND_REASON = /^process: (?:chrome|chromium|edge|brave|arc|opera|vivaldi|firefox|safari|webkit|node|python3?|bench|tsc|vitest|esbuild) \(.+, pid (\d+)\)$/;
+const CPU_REASON = /^process: .+ \(pid (\d+)\) at ≥ 10 % CPU$/;
+
+/** One process name per kind `processKind` can return, by its kind: the kinds `KIND_REASON` has to name. */
+const KIND_ROWS: Readonly<Record<string, string>> = {
+  chrome: '/opt/google/chrome/chrome',
+  chromium: '/usr/bin/chromium-browser',
+  edge: '/opt/microsoft/msedge/msedge',
+  brave: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+  arc: '/Applications/Arc.app/Contents/MacOS/Arc',
+  opera: '/Applications/Opera.app/Contents/MacOS/Opera',
+  vivaldi: '/Applications/Vivaldi.app/Contents/MacOS/Vivaldi',
+  firefox: '/usr/lib/firefox/firefox',
+  safari: '/Applications/Safari.app/Contents/MacOS/Safari',
+  webkit: '/usr/libexec/webkit2gtk-4.1/WebKitWebProcess',
+  node: '/usr/local/bin/node',
+  python3: '/usr/bin/python3.12',
+  python: '/usr/bin/python2.7',
+  bench: 'bench',
+  tsc: 'tsc',
+  vitest: 'vitest',
+  esbuild: '/x/node_modules/@esbuild/linux-x64/bin/esbuild',
+};
+
+const CONTENTION_SRC = fileURLToPath(new URL('../../src/timing/contention.ts', import.meta.url));
+
+/**
+ * The kinds the text of contention.ts lets `processKind` return, sorted, each once: a returned literal; `kind`, the
+ * second member of each BROWSER_BUNDLES row; `base` where its `if` compares it with literals. A return of any other
+ * form throws: a kind this reading cannot see would make the list incomplete.
+ */
+function kindsReturned(text: string): string[] {
+  const sf = ts.createSourceFile('contention.ts', text, ts.ScriptTarget.ES2022, true);
+  const bundles: string[] = [];
+  let fn: ts.FunctionDeclaration | undefined;
+  for (const s of sf.statements) {
+    if (ts.isFunctionDeclaration(s) && s.name?.text === 'processKind') fn = s;
+    if (!ts.isVariableStatement(s)) continue;
+    for (const d of s.declarationList.declarations) {
+      if (d.name.getText(sf) !== 'BROWSER_BUNDLES' || d.initializer === undefined || !ts.isArrayLiteralExpression(d.initializer)) continue;
+      for (const row of d.initializer.elements) {
+        const kind = ts.isArrayLiteralExpression(row) ? row.elements[1] : undefined;
+        if (kind === undefined || !ts.isStringLiteral(kind)) throw new Error(`a BROWSER_BUNDLES row of no literal kind: ${row.getText(sf)}`);
+        bundles.push(kind.text);
+      }
+    }
+  }
+  if (fn?.body === undefined || bundles.length === 0) throw new Error('contention.ts holds no processKind, or no BROWSER_BUNDLES rows');
+  /** The literals `base` is compared with in a condition of `base === '…'` joined by `||`. */
+  const compared = (e: ts.Expression): string[] => {
+    if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.BarBarToken) return [...compared(e.left), ...compared(e.right)];
+    if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken && e.left.getText(sf) === 'base' && ts.isStringLiteral(e.right)) return [e.right.text];
+    throw new Error(`processKind returns \`base\` under a condition of another form: ${e.getText(sf)}`);
+  };
+  const kinds = new Set<string>();
+  const visit = (n: ts.Node): void => {
+    if (ts.isReturnStatement(n)) {
+      const e = n.expression;
+      const over = ts.findAncestor(n, ts.isForOfStatement);
+      if (e !== undefined && ts.isStringLiteral(e)) kinds.add(e.text);
+      else if (e?.getText(sf) === 'kind' && over?.expression.getText(sf) === 'BROWSER_BUNDLES') for (const k of bundles) kinds.add(k);
+      else if (e?.getText(sf) === 'base' && ts.isIfStatement(n.parent)) for (const k of compared(n.parent.expression)) kinds.add(k);
+      else if (e?.kind !== ts.SyntaxKind.NullKeyword) throw new Error(`processKind returns a kind this reading does not know: ${n.getText(sf)}`);
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(fn.body);
+  return [...kinds].sort();
 }
 
 const COMMITTED_SCORE = sha256(REFERENCE_SCORE_PATH);
@@ -213,35 +288,112 @@ describe('the detector (C-0103): the script refuses while another process of the
     }
   });
 
-  it('a real python3 child of this test, outside ownPids, read by the REAL detector (ps over every process): REFUSE naming exactly it, by the kind clause', async () => {
-    // what already contended before the child existed (another process on a shared machine) is the machine's state, not
-    // the script's naming; this process's own launch chain (vitest's here, the script's own at T) may contend only by the
-    // CPU clause (C-0138), never by its kind; nothing else may be named
-    const priorOffenders = new Set(contention({ ownPids: [], checkLoad: false, referenceScore: null }).offenders.map((x) => x.pid));
-    const child = spawn('python3', ['-c', 'import time; time.sleep(30)'], { stdio: 'ignore' });
+  it('a supplied table of the child, the launch chain and one stranger: exactly the child named while the stranger is quiet, and the stranger too, by the CPU clause, once it is busy (Q209)', async () => {
+    // the strict claim "nothing else is named" is held HERE, on rows the test supplies, never on the live machine
+    const child: ProcessRow = { pid: PYTHON3.pid, ppid: process.pid, pcpu: 0, comm: PYTHON3.comm };
+    const stranger = { pid: 4_000_020, ppid: 1, comm: 'MainThread' }; // a sibling test worker, as Linux's ps names node
+    const table = async (pcpu: number): Promise<{ reasons: readonly string[]; message: string }> => {
+      const o = await timingPhase([], fixtureContext({ detect: detector(() => launch(false, [child, { ...stranger, pcpu }])) }));
+      if (o.kind !== 'refused') throw new Error('the script ran beside a planted python3');
+      return { reasons: o.refusal.reasons, message: o.refusal.message };
+    };
+    const itself = `process: python3 (python3, pid ${String(child.pid)})`;
+    const quiet = await table(9.9);
+    expect(quiet.reasons).toEqual([itself]);
+    expect(quiet.message).toContain('names 1 other process(es)');
+    expect((await table(37.8)).reasons).toEqual([itself, `process: MainThread (pid ${String(stranger.pid)}) at ≥ 10 % CPU`]);
+  });
+
+  it('KIND_REASON names every kind processKind can return: a supplied process of each kind, its reason read by the kind form', () => {
+    let pid = 4_000_100;
+    for (const [kind, comm] of Object.entries(KIND_ROWS)) {
+      pid += 1;
+      const r = detector(() => machine([{ pid, ppid: 1, pcpu: 0, comm }]))({ ownPids: [], checkLoad: false });
+      const named = r.reasons.filter((x) => x.startsWith('process: '));
+      expect(named).toEqual([`process: ${kind} (${baseName(comm)}, pid ${String(pid)})`]);
+      expect(KIND_REASON.exec(named[0])?.[1], `${kind}: KIND_REASON does not name it`).toBe(String(pid));
+    }
+  });
+
+  it("the supplied kinds are contention.ts's own: the kinds its source lets processKind return, BROWSER_BUNDLES' among them, so a kind added there is red on every machine", () => {
+    const source = readFileSync(CONTENTION_SRC, 'utf8');
+    expect(kindsReturned(source)).toEqual(Object.keys(KIND_ROWS).sort());
+    // planted kinds, one per form the reading knows, and a form it does not
+    const plant = (at: string, text: string): string => {
+      expect(source.split(at), at).toHaveLength(2);
+      return source.replace(at, () => text);
+    };
+    const last = "|| base === 'esbuild') return base;";
+    const added = (text: string): string[] => kindsReturned(text).filter((k) => !(k in KIND_ROWS));
+    expect(added(plant(last, `${last}\n  if (base === 'deno') return 'deno';`))).toEqual(['deno']);
+    expect(added(plant(last, "|| base === 'esbuild' || base === 'bun') return base;"))).toEqual(['bun']);
+    expect(added(plant("  [/\\/arc\\.app\\//, 'arc'],", "  [/\\/arc\\.app\\//, 'arc'],\n  [/\\/orion\\.app\\//, 'orion'],"))).toEqual(['orion']);
+    expect(() => kindsReturned(plant(last, `${last}\n  if (base.startsWith('ruby')) return base;`))).toThrow(/a condition of another form/);
+    expect(() => kindsReturned(plant(last, `${last}\n  if (base === 'x') return path;`))).toThrow(/a kind this reading does not know/);
+  });
+
+  it('a real python3 child of this test, outside ownPids, read by the REAL detector (ps over every process): REFUSE naming it once, by the kind clause; never this process, its launch chain by the CPU clause only; any other named process is listed, never judged for who it is (Q209)', async () => {
+    // The live table holds whatever the machine runs, and a sibling test worker may turn busy at any moment, so this
+    // test asserts only what it controls. Who a stranger is, is the supplied table's claim (the test above).
+    // The child blocks on a pipe this process holds: it outlives any timeout of the test, and never this process.
+    const child = spawn('python3', ['-c', "import sys; print('up', flush=True); sys.stdin.read()"], { stdio: ['pipe', 'pipe', 'ignore'] });
+    await once(child, 'spawn'); // rejects when there is no python3
     try {
-      await new Promise((r) => setTimeout(r, 300));
-      const chain = ancestors(sampleMachine().processes, process.pid);
-      const c = fixtureContext({ detect: undefined });
-      const o = await timingPhase([], c);
-      expect(o.kind).toBe('refused');
-      if (o.kind !== 'refused') return;
-      const named = o.refusal.reasons.filter((x) => x.startsWith('process: '));
-      expect(o.refusal.reasons.filter((x) => !x.startsWith('process: ')).every((x) => x.startsWith('power: ')), o.refusal.reasons.join('; ')).toBe(true);
-      expect(named.filter((x) => x === `process: python3 (python3, pid ${String(child.pid)})`)).toHaveLength(1);
-      const pidOf = (x: string): number => Number(/pid (\d+)/.exec(x)?.[1]);
-      for (const x of named) {
-        const pid = pidOf(x);
-        if (pid === child.pid) continue;
-        expect(pid, x).not.toBe(process.pid);
-        if (chain.has(pid)) expect(x, 'the launch chain contends by the CPU clause only').toMatch(/at ≥ 10 % CPU$/);
-        else expect(priorOffenders.has(pid), `${x}: named, yet neither the child, the launch chain nor a prior offender`).toBe(true);
+      const pid = child.pid as number;
+      // a bounded poll: python itself has spoken (a launcher named python3 may exec the real one, under another path)
+      // and the child's own row stands in the live table under python's name
+      let up = false;
+      child.stdout.once('data', () => (up = true));
+      const rowNow = (): ProcessRow | undefined => sampleMachine().processes.find((r) => r.pid === pid);
+      const end = Date.now() + REAL_TEST_MS / 2;
+      let row = rowNow();
+      while (!up || row === undefined || !/^python/i.test(baseName(row.comm))) {
+        if (Date.now() > end) throw new Error(`the child ${String(pid)} never showed running under python3's name: ${JSON.stringify(row)}`);
+        await new Promise((r) => setTimeout(r, 25));
+        row = rowNow();
       }
+      const itself = `process: python3 (${baseName(row.comm)}, pid ${String(pid)})`;
+
+      /** Runs the script on `detect`, judges what it names, and returns the strangers' reasons (listed, not judged). */
+      const strangersOf = async (detect: PhaseContext['detect'], chainOf: () => Set<number>): Promise<string[]> => {
+        const o = await timingPhase([], fixtureContext({ detect }));
+        if (o.kind !== 'refused') throw new Error(`the script ran beside its python3 child ${String(pid)}`);
+        expect(o.refusal.refused).toBe('contended-machine');
+        const named = o.refusal.reasons.filter((x) => x.startsWith('process: '));
+        expect(o.refusal.reasons.filter((x) => !x.startsWith('process: ') && !x.startsWith('power: '))).toEqual([]);
+        expect(named.filter((x) => x === itself), `the child, once, by the kind clause: ${named.join('; ')}`).toHaveLength(1);
+        const chain = chainOf();
+        const strangers: string[] = [];
+        for (const x of named) {
+          if (x === itself) continue;
+          const byKind = KIND_REASON.exec(x);
+          const byCpu = CPU_REASON.exec(x);
+          expect(byKind !== null || byCpu !== null, `${x}: neither a listed kind nor the CPU clause`).toBe(true);
+          const other = Number((byKind ?? byCpu)?.[1]);
+          expect(other, `${x}: the child named twice`).not.toBe(pid);
+          expect(other, `${x}: the calling process named`).not.toBe(process.pid);
+          if (chain.has(other)) expect(byCpu, `${x}: the launch chain contends by the CPU clause only (C-0138)`).not.toBeNull();
+          else strangers.push(x);
+        }
+        return strangers;
+      };
+
+      // (1) the script's own real detector. The chain is read AFTER it: a chain only ever shrinks (an ancestor that
+      // ends cuts it), so every pid still in it was in the detector's
+      const real = await strangersOf(undefined, () => ancestors(sampleMachine().processes, process.pid));
+      // (2) one live table with this process and its launch chain under node's own name, as the Mac's ps gives it
+      // (Linux's gives `MainThread`, which is no listed kind): the two exemptions from the KIND clause judged on every
+      // machine, however quiet or busy those processes are
+      const live = sampleMachine();
+      const chain = ancestors(live.processes, process.pid);
+      const processes = live.processes.map((r) => (r.pid === process.pid || chain.has(r.pid) ? { ...r, comm: 'node' } : r));
+      const renamed = await strangersOf(detector(() => ({ ...live, processes })), () => chain);
+      process.stdout.write(`script.test: the live table's other named processes (listed, not judged): the real detector: ${real.join('; ') || 'none'}; the second table: ${renamed.join('; ') || 'none'}\n`);
     } finally {
       child.kill('SIGKILL');
-      await once(child, 'exit');
+      if (child.exitCode === null && child.signalCode === null) await once(child, 'exit');
     }
-  }, 30_000);
+  }, REAL_TEST_MS);
 });
 
 describe('every bar of M0-work.json\'s timingBars appears in the record exactly once (on fixture bars)', () => {

@@ -55,5 +55,6 @@ SOURCES (a space list of source paths). Write them out in every command below in
 Install, lint, build, the whole `landed:verify`, NEAR at full strength, RELATED at 1 000 runs over SOURCES in chunks of
 twelve files under one recorded seed, then the tree's source-reading tests that RELATED did not run (J812: a test that
 reads sources from disk is invisible to RELATED), then the strength-gated test files at full strength, cell by cell. Every step
-records itself, so a launch after a restart skips what is finished. RED TESTS ARE EXPECTED in the summary — the head
+records itself, so a launch after a restart skips what is finished. A NAME that ends in -p<i>of<n> is one PART of a gate that runs in n
+containers at once (J845): its summary says which part it is, and the parent reads all n together. RED TESTS ARE EXPECTED in the summary — the head
 carries declared reds — and are the parent's to read: you do not judge them, run them again or open their logs.

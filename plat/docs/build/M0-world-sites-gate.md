@@ -18,7 +18,7 @@ row of `plat/docs/build/choices.md`.
 | K2 | `PlatKey.part` round-trips through encode and decode with independent frames and lattice specs per part; nothing assumes parts are dense from 0 | encode and decode a two-part arena; resolve every reference form against each part |
 | K3 | `Frame` is purely local (origin and extents); no digest hashes an absolute position outside the frame | read `num/` (Frame) and `digest/` |
 | K4 | Every persistent reference form (`FaceRef`, `ChainRef`, `EdgeSetRef`, `VertexRef`) resolves against a separately supplied `PlatKey`; none embeds one | read `types/refs.ts`, the façade's `resolve` |
-| K5 | The role registry is append-only without changing any existing document's digest; `LINEAR_PARTS` is extensible per transaction through `TxEnv.chainParts` | append a role in a test; goldens unchanged |
+| K5 | The role registry is append-only without changing any existing document's digest (a stored chunk's header names the registry version, so an append gives a chunk that is written again a new ref; a chunk already stored loads as it stands: M0-a-02 S4's `shape`, version 2); `LINEAR_PARTS` is extensible per transaction through `TxEnv.chainParts` | append a role in a test; the digest goldens unchanged |
 | K6 | The concern and stage registries are append-only without renumbering; a stream keyed by a new concern and stage is independent of every existing stream | append; existing stream outputs unchanged |
 | K7 | A rank function (`TxEnv.rankOf`) can order stages from two registries without ambiguity | read `tx/`, the façade |
 | K8 | Encode then decode is digest-equal for every arena kind including parts ≥ 1; `compactSlots` is deterministic | the `reattach` golden extended to a part ≥ 1 |

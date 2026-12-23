@@ -1,0 +1,25 @@
+diff -ru spec-wt/plat/packages/kernel/src/tx/tx.ts lvl/plat/packages/kernel/src/tx/tx.ts
+--- spec-wt/plat/packages/kernel/src/tx/tx.ts	2026-12-22 19:19:52.342190073 +0000
++++ lvl/plat/packages/kernel/src/tx/tx.ts	2026-12-22 20:34:34.192251454 +0000
+@@ -649,6 +649,21 @@
+   const version = commitVersion(p);
+   endBatch(t.batch);
+   const record: CommitRecord = { ...provisional, version };
++  {
++    const G: any = ((globalThis as any).__inv ??= { commits: 0, keysRead: 0, twoLevels: {}, removals: {} });
++    G.commits++;
++    for (const k of record.roles) {
++      const id = roleIdOf(k.role);
++      if (id < 0 || roleInfo(id).kind !== 'edge') continue;
++      const h = handleOf(p, k.entity);
++      if (h < 0) continue;
++      G.keysRead++;
++      const ls = new Set<number>();
++      for (const e of pairsOfKey(p, { role: k.role, entity: k.entity, ordinal: k.ordinal })) for (const r of rowsOn(p, 'edge', 2 * e)) if (p.roles.kind[r] === id && p.roles.entity[r] === h && p.roles.ordinal[r] === k.ordinal) ls.add(p.roles.level[r]);
++      if (ls.size > 1) { const q = `stage ${String(spec.stage)} ${k.role} levels ${[...ls].sort().join('+')}`; G.twoLevels[q] = (G.twoLevels[q] ?? 0) + 1; }
++    }
++    if (t.log.edgesRemoved > 0) G.removals[`stage ${String(spec.stage)} L${t.level}`] = (G.removals[`stage ${String(spec.stage)} L${t.level}`] ?? 0) + 1;
++  }
+   t.closed = true;
+   if (env.onCommit !== undefined) {
+     const dirty: DirtySet = { key: record.key, version, faces: record.faces, owners: record.owners, roles: record.roles };

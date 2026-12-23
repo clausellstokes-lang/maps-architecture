@@ -8,8 +8,8 @@
 //
 // It lives with the tests because it reads files (model code may not import node:fs); registry.test.ts holds the
 // committed ids.ts equal to renderIds() of the committed registries. Node 24 runs this file directly (type stripping).
-import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 /** The fields of a registry row the generator reads. */
 export interface GenRow {
@@ -105,6 +105,19 @@ function main(argv: readonly string[]): number {
   return 0;
 }
 
-if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
+/**
+ * Is this module the script node was started with? Real paths are compared: node resolves the links of a main module's
+ * URL and leaves argv[1] as it was typed, so through a symbolic link the two differ.
+ */
+function isMain(): boolean {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isMain()) {
   process.exitCode = main(process.argv.slice(2));
 }

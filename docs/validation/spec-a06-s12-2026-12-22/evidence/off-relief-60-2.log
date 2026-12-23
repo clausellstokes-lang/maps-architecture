@@ -1,0 +1,1 @@
+{"rule":"off","fixture":"relief-60","config":"default","seed":2,"name":"ground/0","digests":["330aba12e4","cf94235711","6fe1995542","64ff68eadb","5b38836763"],"masked":"8b24b35cadf7","flags":134,"ownNoRow":17,"ownAtCrossing":17,"ownAtCrossingStraight":1,"sample":[{"x":-10913,"y":47326,"ent":"way:15","level":1,"through":1,"straight":true,"deg":4}],"ms":93607}

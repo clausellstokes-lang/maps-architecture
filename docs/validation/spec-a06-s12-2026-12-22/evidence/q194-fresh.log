@@ -1,0 +1,5 @@
+true [{"code":"W_PROMOTED","count":1,"at":{"x":1000,"y":2000}}]
+equal true [] []
+true [{"code":"W_PROMOTED","count":1,"at":{"x":1000,"y":2000}}]
+equal true [] []
+[{"knotRole":"width_knot","value":{"knotRole":"width_knot","values":[400,499.99813140271624],"interp":"linear"}}]

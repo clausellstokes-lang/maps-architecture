@@ -1,0 +1,87 @@
+diff --git a/plat/packages/kernel/src/index/grid.ts b/plat/packages/kernel/src/index/grid.ts
+index a7b76c87..2eae12d3 100644
+--- a/plat/packages/kernel/src/index/grid.ts
++++ b/plat/packages/kernel/src/index/grid.ts
+@@ -6,7 +6,7 @@
+ // set operations whatever the item's size. M0-a-03. Lookups only: no output reads the order a map or set holds (every
+ // query result is sorted by its canonical key, §3.3).
+ import { ratio } from '../num/index.js';
+-import { boxesMeet, check, type Box } from './items.js';
++import { boxesMeet, check, keyKind, keySlot, type Box } from './items.js';
+ 
+ /** The most cells one grid item is entered in; a larger item goes to the level's `large` set. */
+ export const MAX_ITEM_CELLS = 64;
+@@ -98,25 +98,48 @@ export function gridPut(g: UniformGrid, key: number, partition: number, box: Box
+   return old;
+ }
+ 
++const MARKS: Float64Array[] = [new Float64Array(1024), new Float64Array(1024), new Float64Array(1024)];
++let generation = 0;
++
++/** Marks the key read in this generation; false when it already was. */
++function mark(key: number): boolean {
++  const kind = keyKind(key);
++  const slot = keySlot(key);
++  let m = MARKS[kind];
++  if (slot >= m.length) {
++    const grown = new Float64Array(Math.max(2 * m.length, slot + 1));
++    grown.set(m);
++    MARKS[kind] = grown;
++    m = grown;
++  }
++  if (m[slot] === generation) return false;
++  m[slot] = generation;
++  return true;
++}
++
+ /** The keys of the entries whose boxes meet `box` (closed), each once, in no particular order. */
+ export function gridCandidates(g: UniformGrid, box: Box): number[] {
+   const out: number[] = [];
+   if (g.entries.size === 0) return out;
+-  const cells = cellsOf(g, box, g.entries.size);
+-  if (cells === null) {
++  const x0 = cellOf(g, box.minX);
++  const x1 = cellOf(g, box.maxX);
++  const y0 = cellOf(g, box.minY);
++  const y1 = cellOf(g, box.maxY);
++  if ((x1 - x0 + 1) * (y1 - y0 + 1) > g.entries.size) {
+     // The box meets more cells than the grid holds items: read every entry once instead.
+     for (const e of g.entries.values()) if (boxesMeet(e.box, box)) out.push(e.key);
+     return out;
+   }
+-  const seen = new Set<number>();
+-  for (const c of cells) {
+-    const s = g.cells.get(c);
+-    if (s === undefined) continue;
+-    for (const k of s) {
+-      if (seen.has(k)) continue;
+-      seen.add(k);
+-      const e = g.entries.get(k);
+-      if (e !== undefined && boxesMeet(e.box, box)) out.push(k);
++  generation++;
++  for (let cx = x0; cx <= x1; cx++) {
++    for (let cy = y0; cy <= y1; cy++) {
++      const s = g.cells.get((cx + CELL_OFFSET) * CELL_STRIDE + (cy + CELL_OFFSET));
++      if (s === undefined) continue;
++      for (const k of s) {
++        if (!mark(k)) continue;
++        const e = g.entries.get(k);
++        if (e !== undefined && boxesMeet(e.box, box)) out.push(k);
++      }
+     }
+   }
+   for (const k of g.large) {
+diff --git a/plat/packages/kernel/src/index/query.ts b/plat/packages/kernel/src/index/query.ts
+index 670f10ef..2a315d46 100644
+--- a/plat/packages/kernel/src/index/query.ts
++++ b/plat/packages/kernel/src/index/query.ts
+@@ -230,7 +230,8 @@ export function query(p: Plat, key: PlatKey, level: Level, box: Box, kinds: Quer
+   const vertices = new Set<VertexId>();
+   const pieces = new Map<HalfEdgeId, RoutePiece>();
+   const faces = new Set<FaceId>();
+-  for (let m = 0; m <= level; m++) {
++  // A face answers only at its own level, so a faces-only query reads that level alone.
++  for (let m = wantV || wantE ? 0 : level; m <= level; m++) {
+     const lm = m as Level;
+     collect(p, idx, lm, box, (kind, slot) => {
+       if (kind === ITEM_VERTEX) {

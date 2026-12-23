@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-e-01",
-  "lane": "build/M0-e-01-fix-s2",
-  "lanes": ["build/M0-e-01-consolidate-1", "build/M0-e-01-fix-s1", "build/M0-e-01-fix-s2"],
+  "lane": "session/notes-rows-1",
+  "lanes": ["build/M0-e-01-consolidate-1", "build/M0-e-01-fix-s1", "build/M0-e-01-fix-s2", "session/older-rows-1", "session/notes-rows-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-11T21:22:33.124Z",
+  "date": "2026-12-22T21:21:18.373Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/noise/ (fbm, the seeded sampler; created empty by the scaffold fix round, C-0064)", "plat/packages/kernel/src/adapters/simplex-noise.ts", "plat/packages/kernel/test/noise/", "plat/packages/site/src/terrain/", "plat/packages/site/test/terrain/"],
   "counts": { "created": 0, "changed": 11, "unchanged": 11, "deleted": 0 },
@@ -28,22 +28,22 @@
     { "path": "plat/packages/site/test/terrain/range.test.ts", "status": "unchanged", "sha256": "397d9efa481ba5d9b09b7a40e3e30b48dd86565a4c5acd619ea7b06863c5aa90", "size": 8626 },
     { "path": "plat/packages/site/test/terrain/raster.test.ts", "status": "changed", "sha256": "60d34c23ce6b41b240da91a15579aa64c155853bacae8058e04582cdf76e236a", "size": 10794 },
     { "path": "plat/packages/site/test/terrain/relief-bar.test.ts", "status": "unchanged", "sha256": "4dc869544d0b9c528f7c538c0f0edfb9b6ade4324ff6849e50b545f1dedd73ca", "size": 4690 },
-    { "path": "plat/packages/site/test/terrain/resources.test.ts", "status": "changed", "sha256": "9cb0d6f4402ce746c804b1b2afcce556e8b13ea9308b0e0c93b984d7912b3f4d", "size": 18674 },
+    { "path": "plat/packages/site/test/terrain/resources.test.ts", "status": "changed", "sha256": "14930b6ce22db4b5f73f645687b9300c3826a04edcea911feed8622afece71f7", "size": 18921 },
     { "path": "plat/packages/site/test/terrain/sampler.test.ts", "status": "changed", "sha256": "13408d2eefabfb66d23db0c0211de640fd2eb2d9546615c469887e885df5175d", "size": 6466 },
-    { "path": "plat/packages/site/test/terrain/strategy.test.ts", "status": "changed", "sha256": "af7727e3e415745443c3b858a1fd21b4ff2028f97467dad18c680945cf024174", "size": 13617 },
+    { "path": "plat/packages/site/test/terrain/strategy.test.ts", "status": "changed", "sha256": "6821ae6ad6291ad87bcf90b1c1da414192573dfba8f998276a5bcd3ab71a7082", "size": 13669 },
     { "path": "plat/packages/site/test/terrain/support.ts", "status": "unchanged", "sha256": "3b652c37282a51c42b219f3791d9dfa04e9d20487fe99a8a84ecf8a6201c6ae0", "size": 3459 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0465", "L-0591", "L-0797"],
-      "lines": ["be9a58ebf10e153d", "b40c152c0953ec7e", "f5be4a3d3f2f0452"],
-      "removed": []
+      "ids": ["L-0465", "L-0591", "L-0797", "L-0903", "L-0908"],
+      "lines": ["be9a58ebf10e153d", "b40c152c0953ec7e", "f5be4a3d3f2f0452", "cd8db05f2ef3279d", "5c0ae5aeb000ed91"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0334", "C-0392", "C-0489"],
-      "lines": ["9777b083463c7750", "12d1092625271c16", "110d1284ef35787f"],
+      "ids": ["C-0334", "C-0392", "C-0489", "C-0530", "C-0531", "C-0534", "C-0535", "C-0536"],
+      "lines": ["9777b083463c7750", "12d1092625271c16", "110d1284ef35787f", "2f64b9ab374aba59", "915d6474be93485f", "41729699175fe60d", "b1656dbbf100c635", "135f0cfb23185a54"],
       "removed": []
     }
   ]

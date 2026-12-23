@@ -10,6 +10,7 @@ import { stageText, type Hash128 } from '@plat/kernel';
 import { parseTable, tableView, type TableView } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
 import { corpusReceipt, deriveSpike, districtReceipt, fieldsReceipt, fixtureNamed, foldGroup, GATE_STAGES, hydroReceipt, riverReceipts, runRecord, sized, SPIKE_STAGES, spikeFaces, spikeRegistry, stageOutcomes, type RunCapture, type SiteFixture, type SpikeDerivation } from '../../src/site/index.js';
+import { derivePlanted } from './planted.js';
 import type { Plat } from '@plat/kernel';
 import type { S3Slice } from '@plat/layout';
 import type { Terrain, WaterSet } from '@plat/model';
@@ -261,21 +262,25 @@ describe('the receipts on a derivation, each with its negative control (relief-6
 
 
 describe('hardening round S3: a refused stage\'s record carries the runner\'s code and detail (Q122)', () => {
-  // Re-pinned in hardening round S4: on the round's tree relief-60 default seed 2 commits every stage (the stage landings
-  // since S3), so the refused record is relief-3000 default seed 1 at the test size (S5 E_INVARIANT on that tree).
-  it('relief-3000 default seed 1 (test size) refuses at S5: the record names S5 with the runner\'s code and its detail text, and the class carries it once', { timeout: HEAVY }, () => {
-    const d = deriveSpike(fixtureNamed('relief-3000') as SiteFixture, 1, 'default', 'test');
-    const stages = stageOutcomes(d);
-    const refused = Object.entries(stages).filter(([, o]) => o.startsWith('refused '));
-    expect(refused.length).toBe(1);
-    const [stage, outcome] = refused[0];
-    const runner = d.model.refusals.get(stage);
-    expect(runner?.code).toBe(outcome.slice('refused '.length));
-    expect((runner?.detail ?? '').length).toBeGreaterThan(0);
+  // Hardening round S5 (Q187 (e)): the refusal is PLANTED (planted.ts: S5's own run called, its result replaced), on the
+  // seed whose unplanted derivation commits every stage, so no stage fix can turn this test's refusal into a commit.
+  it('a refusal planted at S5\'s end (relief-60 default seed 1, test size, which otherwise commits whole): the record names S5 with the runner\'s code and its detail text, and the class carries it once', { timeout: HEAVY }, () => {
+    const code = 'E_SELF_INTERSECT';
+    const detail = 'planted: the test refused S5 at its end (no stage\'s own refusal)';
+    const whole = derive('default');
+    expect(stageOutcomes(whole)).toEqual({ S1: 'ok', S3: 'ok', S4: 'ok', S5: 'ok', S6: 'ok' });
+    const d = derivePlanted(F60, 1, { stage: 'S5', code, detail });
+    // the plant changes nothing before S5: the same stage roots; S5's batches ran and were rolled back to what S4 left
+    for (const s of ['S1', 'S3', 'S4']) expect([s, d.model.stageRoots.get(s)]).toEqual([s, whole.model.stageRoots.get(s) as Hash128]);
+    expect(d.capture.batches.filter((b) => b.stage === 'S5' && b.committed).length).toBeGreaterThan(0);
+    expect(d.model.stageRoots.get('S5')).toEqual(d.model.stageRoots.get('S4'));
+    // the runner's own refusal, and the harness's reading of it
+    expect([...d.model.refusals]).toEqual([['S5', { code, detail }]]);
+    expect(stageOutcomes(d)).toEqual({ S1: 'ok', S3: 'ok', S4: 'ok', S5: `refused ${code}`, S6: 'not reached' });
     const rec = runRecord(d);
-    expect(rec.refusals).toEqual({ [stage]: { code: runner?.code, detail: runner?.detail } });
-    const g = foldGroup('relief-3000', 'default', [rec]);
-    expect(g.refusals).toEqual([{ stage, code: runner?.code, count: 1, seeds: [1], message: runner?.detail, messages: 1, texts: [{ text: runner?.detail, seeds: [1] }] }]);
+    expect(rec.refusals).toEqual({ S5: { code, detail } });
+    const g = foldGroup('relief-60', 'default', [rec]);
+    expect(g.refusals).toEqual([{ stage: 'S5', code, count: 1, seeds: [1], message: detail, messages: 1, texts: [{ text: detail, seeds: [1] }] }]);
     // an all-ok derivation carries no refusal
     expect(runRecord(derive('default')).refusals).toEqual({});
   });

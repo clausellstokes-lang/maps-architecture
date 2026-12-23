@@ -9,7 +9,8 @@
 //   (b) the default call's output (no option, `{}`, `{ production: false }`) is byte-identical to the before image — the
 //       pre-round recipe, restated below verbatim — for this folder's debug-flag table and the committed kernel fixture's;
 //   (c) the production output is the before image plus the define and nothing else of bench/src/profile/bundle.ts's
-//       recipe (no source map, no keepNames change, no target change, no external).
+//       recipe (no source map, no keepNames change, no target change, no external); env-stages.ts, which reads
+//       process.env.NODE_ENV, makes a second define (NODE_ENV's) show in the bytes.
 // The folder's existing parity tests (legs, workers, kat-anchor, planted, ...) build the default bundle and stay as they
 // were. The browser legs in the three real browsers stay the Mac step (PENDING-MAC); nothing here launches a browser.
 import { dirname, join } from 'node:path';
@@ -22,6 +23,7 @@ import { KERNEL_FIXTURE_PATH, kernelFixture, RUN_TIMEOUT_MS, runnableNodeLegs, t
 
 const DEBUG_ENTRY = 'packages/testkit/test/crosshost/debug-stages.ts';
 const debugEntryPath = (): string => join(CROSSHOST_PLAT_ROOT, DEBUG_ENTRY);
+const envEntryPath = (): string => join(CROSSHOST_PLAT_ROOT, 'packages/testkit/test/crosshost/env-stages.ts');
 const SEEDS = [0, 3];
 const FREE_FLAG = /\bPLAT_DEBUG_BUILD\b/;
 
@@ -129,9 +131,11 @@ describe("the cross-host bundler's production option (hardening round S2)", () =
   }, 240_000);
 
   it('(c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else', async () => {
-    for (const entryPath of [debugEntryPath(), kernelFixture().entryPath]) {
+    for (const entryPath of [debugEntryPath(), kernelFixture().entryPath, envEntryPath()]) {
       const image = await beforeImage(entryPath, { PLAT_DEBUG_BUILD: 'false' });
       const prod = await buildCrossHostBundles(entryPath, { production: true });
+      // the third entry's premise: the read survives into the Node bundle, so a define of it would change the bytes
+      if (entryPath === envEntryPath()) expect(image.node).toContain('process.env.NODE_ENV');
       expect(prod.node === image.node, `${entryPath} node`).toBe(true);
       expect(prod.browser === image.browser, `${entryPath} browser`).toBe(true);
     }

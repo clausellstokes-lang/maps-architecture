@@ -1,0 +1,40 @@
+
+relief-3000 coarse: 4 towns, land 264 ha a town, N_d [18], compartments >= floor [13, 15, 15, 17]
+  0 whole compartments (>= floor)                                  15.0 a town  244.620 ha a town (92.78 % of the land)
+  1 meets a district across a street, thin                         45.0 a town    3.265 ha a town (1.24 % of the land)
+  1 meets a district across a street, wide                          9.2 a town   15.386 ha a town (5.84 % of the land)
+  2 across a setback line only, thin                               17.8 a town    0.373 ha a town (0.14 % of the land)
+  3 no neighbour but the strip, the wall line, water, thin          3.5 a town    0.012 ha a town (0.00 % of the land)
+  seat faces of the gate and bridgehead wards: {'<0.01 ha': 19, '0.25-2.4': 8, '>=floor': 12, '0.01-0.25': 15, '2.4-floor': 4}
+
+relief-3000 default: 12 towns, land 263 ha a town, N_d [18], compartments >= floor [13, 15, 15, 15, 15, 15, 15, 16, 16, 17, 17, 17]
+  0 whole compartments (>= floor)                                  15.5 a town  241.476 ha a town (91.70 % of the land)
+  1 meets a district across a street, thin                         43.2 a town    2.958 ha a town (1.12 % of the land)
+  1 meets a district across a street, wide                          8.6 a town   18.038 ha a town (6.85 % of the land)
+  2 across a setback line only, thin                               21.7 a town    0.824 ha a town (0.31 % of the land)
+  3 no neighbour but the strip, the wall line, water, thin          4.1 a town    0.030 ha a town (0.01 % of the land)
+  seat faces of the gate and bridgehead wards: {'<0.01 ha': 56, '0.25-2.4': 21, '>=floor': 46, '0.01-0.25': 39, '2.4-floor': 10}
+
+relief-60 coarse: 4 towns, land 264 ha a town, N_d [18, 19], compartments >= floor [12, 14, 14, 15]
+  0 whole compartments (>= floor)                                  13.8 a town  200.825 ha a town (75.93 % of the land)
+  1 meets a district across a street, thin                         12.0 a town    0.908 ha a town (0.34 % of the land)
+  1 meets a district across a street, wide                         18.8 a town   61.370 ha a town (23.20 % of the land)
+  2 across a setback line only, thin                                8.0 a town    0.070 ha a town (0.03 % of the land)
+  3 no neighbour but the strip, the wall line, water, thin          3.8 a town    0.145 ha a town (0.05 % of the land)
+  3 no neighbour but the strip, the wall line, water, wide          0.5 a town    1.174 ha a town (0.44 % of the land)
+  seat faces of the gate and bridgehead wards: {'2.4-floor': 12, '>=floor': 34, '0.25-2.4': 6, '<0.01 ha': 7, '0.01-0.25': 1}
+
+relief-60 default: 11 towns, land 260 ha a town, N_d [18], compartments >= floor [11, 11, 13, 13, 13, 13, 14, 14, 14, 14, 14]
+  0 whole compartments (>= floor)                                  13.1 a town  195.171 ha a town (74.98 % of the land)
+  1 meets a district across a street, thin                         10.4 a town    0.274 ha a town (0.11 % of the land)
+  1 meets a district across a street, wide                         18.7 a town   64.336 ha a town (24.71 % of the land)
+  2 across a setback line only, thin                                7.5 a town    0.099 ha a town (0.04 % of the land)
+  3 no neighbour but the strip, the wall line, water, thin          2.6 a town    0.070 ha a town (0.03 % of the land)
+  3 no neighbour but the strip, the wall line, water, wide          0.2 a town    0.364 ha a town (0.14 % of the land)
+  seat faces of the gate and bridgehead wards: {'>=floor': 89, '2.4-floor': 47, '0.25-2.4': 11, '<0.01 ha': 17, '0.01-0.25': 2}
+
+1 meets a district across a street, thin                       n  861  p10 0.0006  p50 0.0076  p90 0.2102  max 1.444 ha
+1 meets a district across a street, wide                       n  421  p10 0.4585  p50 2.4649  p90 6.1696  max 7.252 ha
+2 across a setback line only, thin                             n  446  p10 0.0002  p50 0.0030  p90 0.0341  max 1.176 ha
+3 no neighbour but the strip, the wall line, water, thin       n  107  p10 0.0003  p50 0.0046  p90 0.0346  max 0.213 ha
+3 no neighbour but the strip, the wall line, water, wide       n    4  p10 1.2979  p50 2.0152  p90 3.3981  max 3.398 ha

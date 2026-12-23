@@ -1,0 +1,216 @@
+diff --git a/plat/packages/kernel/src/arr/bandUnion.ts b/plat/packages/kernel/src/arr/bandUnion.ts
+index fe7ce1b4..64b24e7d 100644
+--- a/plat/packages/kernel/src/arr/bandUnion.ts
++++ b/plat/packages/kernel/src/arr/bandUnion.ts
+@@ -66,7 +66,7 @@
+ // THE LAY AND THE COMMIT LADDER (hardening round S22, round 2B-A of the kernel amendment z, item 986). THEY SERVE NOTHING
+ // UNTIL ROUND 2B-B: `bandCore` runs the engine once on the construction's readings, as before, on every arena no debug switch
+ // names. `layOne` runs the engine on ONE face at L2 (or the batch's finer level) inside the open batch — an L1 batch
+-// included, which `corridorUnion` refuses — on a VIEW of the transaction (`viewOf`: the batch's arena, frames and index
++// included, which `corridorUnion` refuses — on a VIEW of the transaction (tx/state.ts `layView`: the batch's arena, frames and index
+ // shared; work, warnings, journals, log, `failed`, `closed` and `op` its own; its keys classed by a compiled pin), with the
+ // face's reading handed in, reads the built faces back and puts everything back: nothing of it is left on the arena, the
+ // batch or the diagnostics. `ladderCore` is an operation in two rungs: the engine on the exact readings of kerb.ts
+@@ -83,7 +83,7 @@ import { HOT_PIXEL_CM } from '../index/index.js';
+ import { DEBUG_BUILD } from '../invariants/debug.js';
+ import { area2, dist2, err, LATTICE, ok, type KernelResult, type Warning } from '../num/index.js';
+ import { windingNumber } from '../num/exact.js';
+-import { chargeTx, check, emptyLog, noteRow, openTx, type OpenTx } from '../tx/state.js';
++import { chargeTx, check, layView, noteRow, openTx, type OpenTx } from '../tx/state.js';
+ import { rewriteRows } from '../tx/relevel.js';
+ import { kernelOp, setOwner, type KernelOp, type Overlay } from '../tx/index.js';
+ import type { LineageHash } from '../hash/index.js';
+@@ -619,39 +619,6 @@ export function ladderCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec
+   return second;
+ }
+ 
+-/** The fields of an open transaction a lay's view shares with its batch. */
+-export const VIEW_SHARED = ['open', 'plat', 'key', 'spec', 'env', 'stageRank', 'keptBelow', 'batch', 'indexLog', 'workLimit', 'prepared'] as const;
+-/** The fields of an open transaction a lay's view holds of its own. */
+-export const VIEW_OWN = ['level', 'work', 'warnings', 'journal', 'log', 'failed', 'closed', 'op'] as const;
+-/** Every classed field. */
+-export type ViewKey = (typeof VIEW_SHARED)[number] | (typeof VIEW_OWN)[number];
+-/** true where the two unions are one, else false. */
+-export type SameKeys<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+-/** THE KEY-LIST PIN: a field `OpenTx` gains or loses fails the build here until it is classed as shared or own above. */
+-export const VIEW_KEYS_CLASSED: SameKeys<keyof OpenTx, ViewKey> = true;
+-
+-/**
+- * A lay's VIEW of the open transaction `t` — the one transaction-shaped object made outside tx/ (a declared exception to "a
+- * transaction is made only in tx/", until M0-a-06's round moves this constructor there): the batch's arena, key, spec,
+- * environment, ranks, frames, index log and declared work limit, with a level of at least 2 and work, warnings, journals,
+- * log, `failed`, `closed` and `op` of its own. Never minted: `isOpenTx` of it is false, and no writer that asks for an open
+- * transaction takes it.
+- */
+-function viewOf(t: OpenTx, op: string, workLimit: number = t.workLimit): OpenTx {
+-  return {
+-    ...t,
+-    workLimit,
+-    level: t.level < 2 ? 2 : t.level,
+-    work: { total: 0, counts: new Map() },
+-    warnings: [],
+-    journal: { vertices: [], pairs: [], split: [], steiner: 0, changed: [] },
+-    log: emptyLog(),
+-    failed: null,
+-    closed: false,
+-    op,
+-  };
+-}
+-
+ /** The rows' entity where a laid face has no owner (its rows are undone with the rest of the lay). */
+ export const UNOWNED = 'lay:unowned';
+ 
+@@ -688,7 +655,7 @@ function walkRings(p: Plat, walks: readonly (readonly HalfEdgeId[])[]): Ring[] {
+ 
+ /**
+  * THE LAY (round S22; unserved): what the commit's own engine makes of one face's reading, read back and undone. On a view
+- * of the open transaction (`viewOf`), under an op savepoint, the engine runs on [face] as corridorUnion runs it — the
++ * of the open transaction (tx/state.ts `layView`), under an op savepoint, the engine runs on [face] as corridorUnion runs it — the
+  * outline's role, vertex-only contacts, the face's owner naming the rows, a fixed placeholder where it has none — with
+  * `read` handed in (no face is read here) and the closings diagnostic left alone; the faces it leaves outside the band are
+  * read back as rings (a walk cut into simple loops, spikes dropped, outer rings counter-clockwise and holes clockwise, in
+@@ -700,7 +667,7 @@ export function layOne(o: Overlay, face: FaceId, read: Read, widths: SpineWidths
+   const t = openTx(o);
+   const p = t.plat;
+   ladderLog(p)?.count('lays');
+-  const v = viewOf(t, 'lay', plant.workLimit);
++  const v = layView(t, 'lay', plant.workLimit);
+   const h = p.faces[1].owner[face];
+   const entity = h >= 0 ? idOf(p, h) : UNOWNED;
+   const save = opSave(v);
+diff --git a/plat/packages/kernel/src/tx/frames.ts b/plat/packages/kernel/src/tx/frames.ts
+index 2af3e071..6b2fe127 100644
+--- a/plat/packages/kernel/src/tx/frames.ts
++++ b/plat/packages/kernel/src/tx/frames.ts
+@@ -88,8 +88,8 @@ export interface Frame {
+ export interface FrameObserver {
+   /** The batch frame of `p` was marked (the recorder attached, the index's batch log not yet open). */
+   batchMarked(p: Plat, b: BatchFrame): void;
+-  /** An op frame was marked on `p`. */
+-  marked(p: Plat, f: Frame): void;
++  /** An op frame was marked on `p` by a transaction whose running op is `op` (a lay's view: 'lay'). */
++  marked(p: Plat, f: Frame, op: string): void;
+   /** `f` (an op frame or the batch frame) is about to be undone on `p` (its refusal checks passed). */
+   beforeUndo(p: Plat, f: Frame | BatchFrame): void;
+   /** `f` was just undone on `p` (the batch frame: its index log closed too). */
+@@ -298,6 +298,8 @@ export function observeCommit(b: BatchFrame): void {
+ interface Framed {
+   readonly plat: Plat;
+   readonly batch: BatchFrame;
++  /** The running op's name (OpenTx.op): what an observer classes the frame by. */
++  readonly op: string;
+ }
+ 
+ /** Opens an op frame on the open batch `t`: a mark on its log, pushed on its stack. */
+@@ -307,7 +309,7 @@ export function mark(t: Framed): Frame {
+   const p = b.plat;
+   const f: Frame = { batch: b, pos: b.stack.length, arena: markArena(p), index: markIndex(indexOfPlat(p)) };
+   b.stack.push(f);
+-  if (frameObserver !== null) frameObserver.marked(p, f);
++  if (frameObserver !== null) frameObserver.marked(p, f, t.op);
+   return f;
+ }
+ 
+diff --git a/plat/packages/kernel/src/tx/state.ts b/plat/packages/kernel/src/tx/state.ts
+index d7043a9e..556c24fa 100644
+--- a/plat/packages/kernel/src/tx/state.ts
++++ b/plat/packages/kernel/src/tx/state.ts
+@@ -135,6 +135,45 @@ export function emptyLog(): TxLog {
+   };
+ }
+ 
++/** The fields of an open transaction a lay's view shares with its batch. */
++export const VIEW_SHARED = ['open', 'plat', 'key', 'spec', 'env', 'stageRank', 'keptBelow', 'batch', 'indexLog', 'workLimit', 'prepared'] as const;
++/** The fields of an open transaction a lay's view holds of its own. */
++export const VIEW_OWN = ['level', 'work', 'warnings', 'journal', 'log', 'failed', 'closed', 'op'] as const;
++/** Every classed field. */
++export type ViewKey = (typeof VIEW_SHARED)[number] | (typeof VIEW_OWN)[number];
++/** true where the two unions are one, else false. */
++export type SameKeys<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
++/** THE KEY-LIST PIN: a field `OpenTx` gains or loses fails the build here until it is classed as shared or own above. */
++export const VIEW_KEYS_CLASSED: SameKeys<keyof OpenTx, ViewKey> = true;
++
++/**
++ * A lay's VIEW of the open transaction `t`, field by field: the shared ones the batch's, the own ones fresh. Never minted:
++ * `isOpenTx` of it is false.
++ */
++export function layView(t: OpenTx, op: string, workLimit: number = t.workLimit): OpenTx {
++  return {
++    open: t.open,
++    plat: t.plat,
++    key: t.key,
++    spec: t.spec,
++    env: t.env,
++    stageRank: t.stageRank,
++    keptBelow: t.keptBelow,
++    batch: t.batch,
++    indexLog: t.indexLog,
++    workLimit,
++    ...(t.prepared === undefined ? {} : { prepared: t.prepared }),
++    level: t.level < 2 ? 2 : t.level,
++    work: { total: 0, counts: new Map() },
++    warnings: [],
++    journal: { vertices: [], pairs: [], split: [], steiner: 0, changed: [] },
++    log: emptyLog(),
++    failed: null,
++    closed: false,
++    op,
++  };
++}
++
+ /** The text of a role key (a lookup key only). */
+ export function roleKeyText(k: RoleKey): string {
+   return `${k.role}\u0000${k.entity}\u0000${k.ordinal}`;
+diff --git a/plat/packages/kernel/test/arr/bands/lay.test.ts b/plat/packages/kernel/test/arr/bands/lay.test.ts
+index edebeebe..bd5f2f1f 100644
+--- a/plat/packages/kernel/test/arr/bands/lay.test.ts
++++ b/plat/packages/kernel/test/arr/bands/lay.test.ts
+@@ -44,7 +44,8 @@ vi.mock('../../../src/insert/insertChain.js', async (importOriginal) => {
+ });
+ 
+ import type { FaceId } from '../../../src/arena/index.js';
+-import { bandClosings, layOne, setLayHook, UNOWNED, VIEW_KEYS_CLASSED, VIEW_OWN, VIEW_SHARED, type LayRecord, type SameKeys, type ViewKey } from '../../../src/arr/bandUnion.js';
++import { bandClosings, layOne, setLayHook, UNOWNED, type LayRecord } from '../../../src/arr/bandUnion.js';
++import { VIEW_KEYS_CLASSED, VIEW_OWN, VIEW_SHARED, type SameKeys, type ViewKey } from '../../../src/tx/state.js';
+ import { corridorUnion } from '../../../src/arr/corridorUnion.js';
+ import { exactRead, kerbCensus, readKerb } from '../../../src/arr/kerb.js';
+ import type { Ring } from '../../../src/arr/winding.js';
+diff --git a/plat/packages/kernel/test/tx/support.ts b/plat/packages/kernel/test/tx/support.ts
+index 14559079..f381446e 100644
+--- a/plat/packages/kernel/test/tx/support.ts
++++ b/plat/packages/kernel/test/tx/support.ts
+@@ -292,7 +292,7 @@ export function churn(p: Plat): { faces: FaceId[] } {
+ // ---- the frame observer (hardening round S8, line 4 (b); its hook points moved to the frames in round S9, line 5 (a)) ---
+ 
+ /** A frame's kind: the batch's, an op's (`opSave`), or the kerb read's dry run (an op frame `dryInsert` opens). */
+-export type FrameKind = 'batch' | 'op' | 'dry-run';
++export type FrameKind = 'batch' | 'op' | 'dry-run' | 'lay';
+ 
+ interface ObservedMark {
+   readonly kind: FrameKind;
+@@ -309,10 +309,10 @@ export interface FrameStats {
+   readonly failures: string[];
+ }
+ 
+-const FRAME_KINDS: readonly FrameKind[] = ['batch', 'op', 'dry-run'];
++const FRAME_KINDS: readonly FrameKind[] = ['batch', 'op', 'dry-run', 'lay'];
+ 
+ function freshStats(): FrameStats {
+-  return { marks: { batch: 0, op: 0, 'dry-run': 0 }, compared: { batch: 0, op: 0, 'dry-run': 0 }, undone: new Map(), failures: [] };
++  return { marks: { batch: 0, op: 0, 'dry-run': 0, lay: 0 }, compared: { batch: 0, op: 0, 'dry-run': 0, lay: 0 }, undone: new Map(), failures: [] };
+ }
+ 
+ let stats: FrameStats = freshStats();
+@@ -380,10 +380,10 @@ const OBSERVER: FrameObserver = {
+       fail(`batch mark: ${(e as Error).message}`);
+     }
+   },
+-  marked(p, f) {
++  marked(p, f, op) {
+     try {
+       const stack = new Error().stack ?? '';
+-      push(p, stack.includes('dryInsert') ? 'dry-run' : 'op', f);
++      push(p, op === 'lay' ? 'lay' : stack.includes('dryInsert') ? 'dry-run' : 'op', f);
+     } catch (e) {
+       fail(`op mark: ${(e as Error).message}`);
+     }

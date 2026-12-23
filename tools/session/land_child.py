@@ -18,7 +18,8 @@ checks files cite them under the branch ids; the citations follow the rows, as t
 build-notes record under each EARLIER round's lane (consolidate-1 before the final consolidate-2), so the earlier round's ledger
 rows have a claiming record (flow_stage's orphan rule, Q23 (b)); (2) an older record that claims a checks file this round changed
 (a first flow check's check-<id> claiming <id>-notes.md) under its own lane, so flow_stage finds the tree matching it. Several
-owns are comma-separated. --stage-records must name the tagged check record (check-<id>-<tag>; J366 (a)).
+owns are comma-separated. The records
+named in --records and --pre-records are staged by the tool itself (J825); --stage-records adds others.
 
 inspect prints the branch head, the new lane lines, the colliding ledger rows, the records and the verdict head.
 land overlays the owns, the checks files and the records from the branch (per file), appends the lane lines main lacks,
@@ -283,10 +284,21 @@ def land(args):
         print('WARNING: the whole landed:verify FAILS on this tree — read it before the commit is pushed:')
         for l in lines[-6:]:
             print('   ', l[:300])
+    # the content scan of the merged tree (J844): the round's own base may be older than the reviewed list, so the landing reads it
+    rc, out = run('corepack pnpm scan', cwd=f'{R}/plat')
+    lines = [l for l in out.splitlines() if ' hits (' in l or ' unreviewed' in l]
+    print('content scan |', (lines[-1] if lines else out.strip()[-200:])[:200])
+    if rc != 0:
+        print('WARNING: the content scan has an unreviewed hit — reword the text or review the hit before the commit is pushed:')
+        for l in [l for l in out.splitlines() if l.startswith('UNREVIEWED') or 'unreviewed' in l][:12]:
+            print('   ', l[:200])
     # 5. busy, plan, stage
     busy = [x for x in open(args.busy_file).read().strip().split(',') if x and x != args.item]
     busy_s = ','.join(busy)
-    recs = ','.join(args.stage_records.split(',')) if args.stage_records else ''
+    # every record this landing re-landed is staged (J546 asked the caller to name the build-notes record; forgotten at the
+    # ninetieth landing, J825, so the tool names them all itself)
+    named = [x for x in args.stage_records.split(',') if x] + [r.split('=')[0] for r in list(args.pre_records) + list(args.records)]
+    recs = ','.join(dict.fromkeys(named))
     base = f'node {R}/tools/flow_stage.mjs --items {args.item}' + (f' --records {recs}' if recs else '') + f' --busy "{busy_s}" --label flow-7'
     rc, out = run(base)
     d = json.loads(out[out.index('{'):])
@@ -305,6 +317,9 @@ def land(args):
         print('deletion staged (L24):', f)
     open(args.busy_file, 'w').write(busy_s + '\n')
     print(git('diff', '--cached', '--stat').strip().splitlines()[-1])
+    left = [l for l in git('status', '--porcelain', '--untracked-files=no').splitlines() if l[1:2] not in ('', ' ')]
+    if left:
+        sys.exit('files of this landing are changed and not staged; read them before the commit: ' + '; '.join(left[:8]))
     # 6. commit
     git('commit', '-q', '-F', args.msg)
     print('landing commit', git('rev-parse', '--short', 'HEAD').strip())

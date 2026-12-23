@@ -81,6 +81,7 @@ describe('spawnExecutor', () => {
 describe('the command entry (tier:pr | tier:nightly | tier:milestone)', () => {
   it('a bad tier or argument exits 64; --list derives the statuses and runs nothing', async () => {
     const said: string[] = [];
+    let refused: string[] = [];
     const spy = vi.spyOn(process.stdout, 'write').mockImplementation((s: string | Uint8Array) => {
       said.push(String(s));
       return true;
@@ -89,11 +90,15 @@ describe('the command entry (tier:pr | tier:nightly | tier:milestone)', () => {
       expect(await run(['weekly'], { out })).toBe(64);
       expect(await run(['pr', '--mode', 'fast'], { out })).toBe(64);
       expect(await run(['pr', '--nope'], { out })).toBe(64);
-      said.length = 0;
+      expect(await run(['nightly', '--nope'], { out })).toBe(64);
+      refused = said.splice(0);
       expect(await run(['nightly', '--list'], { out })).toBe(0);
     } finally {
       spy.mockRestore();
     }
+    // the usage offers --fallback as tier:pr's own on every tier's line: the other two refuse it (Q151)
+    const usage = 'usage: corepack pnpm tier:pr | tier:nightly | tier:milestone [-- --mode plain|whole|batched] [--fallback (tier:pr only)] [--list]\n';
+    expect(refused).toEqual([`tiers: unknown tier "weekly"; ${usage}`, `tiers: bad argument "--mode"; ${usage}`, `tiers: bad argument "--nope"; ${usage}`, `tiers: bad argument "--nope"; ${usage}`]);
     expect(said.length).toBe(10);
     expect(said[9]).toBe('tier nightly: timing-phase (nightly contents) — not-built: M1 (M1; command bench/src/tier-jobs/nightly-timing-phase.ts)\n');
   }, 60_000);

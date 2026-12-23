@@ -29,13 +29,15 @@ function spin(read: () => number, ms: number): number {
 
 // Hardening round S2 (Q153): no assertion of this file compares two real-time durations, or a duration with a bound,
 // that a preemption can break. A claim about how the shim scales time is read either on a BASE CLOCK the test controls
-// (`withBaseClock`: `performance.now` replaced by a counter before the shim captures it, removed after — the shim scales
-// whatever clock it finds, its own design, so no export changes) and is then exact, or against the true clocks read
-// immediately before and after the dilated reads (a BRACKET), with a tolerance derived from the clock's granularity.
+// (`withBaseClock`: `performance.now`, `Date.now` and `process.hrtime.bigint` replaced by a counter before the shim
+// captures them, put back after — the shim scales whatever clock it finds, its own design, so no export changes) and is
+// then exact, or against the true clocks read immediately before and after the dilated reads (a BRACKET), with a
+// tolerance derived from the clock's granularity. Round S3 (Q214 (a)) holds every clock's start, nesting, the hrtime
+// borrow and the wall clock's floor by the same two forms. The bracket is for the monotonic clocks only: the machine's
+// wall clock may be stepped back between two reads of it, so `Date.now` and `new Date()` are held on the base clock.
 
-/** The true clocks, captured before any shim of this file replaces them (`Date.now` and `hrtime.bigint` are static). */
+/** The true monotonic clocks, captured before any shim of this file replaces them (`hrtime.bigint` is static). */
 const TRUE_PERF = performance.now.bind(performance);
-const TRUE_DATE = Date.now.bind(Date);
 const TRUE_HR = process.hrtime.bigint.bind(process.hrtime);
 
 /** A real-time busy wait on the true clock — real time passing that no base clock of `withBaseClock` sees. */
@@ -44,40 +46,49 @@ function realWait(ms: number): void {
   while (TRUE_PERF() < end);
 }
 
-/** A test-side base clock: `t` (ms) is what `performance.now` answers; each read then advances it by `step`. */
+/**
+ * A test-side base clock: `t` (ms, a whole number) is the moment all three clocks answer; each `performance.now` read
+ * then advances it by `step` (a read of the other two never does).
+ */
 interface BaseClock {
   t: number;
   step: number;
 }
 
 /**
- * Runs `fn` with `performance.now` answered by a base clock the test controls, installed (an own property shadowing the
- * prototype's method, as the shim installs its own) before any shim inside `fn` captures it, and removed afterwards
- * whatever `fn` does.
+ * Runs `fn` with the clocks the shim captures answered by one base clock the test controls — `performance.now` (ms, an
+ * own property shadowing the prototype's method, as the shim installs its own), `Date.now` (ms) and
+ * `process.hrtime.bigint` (the same moment in ns) — installed before any shim inside `fn` captures them, and put back
+ * afterwards whatever `fn` does.
  */
 function withBaseClock<T>(fn: (clock: BaseClock) => T, start = 1000, step = 0): T {
   const clock: BaseClock = { t: start, step };
-  const had = Object.getOwnPropertyDescriptor(performance, 'now');
-  Object.defineProperty(performance, 'now', {
-    configurable: true,
-    writable: true,
-    value: (): number => {
+  const undo: (() => void)[] = [];
+  const answer = (host: object, key: string, value: () => number | bigint): void => {
+    const had = Object.getOwnPropertyDescriptor(host, key);
+    Object.defineProperty(host, key, { configurable: true, writable: true, value });
+    undo.push(() => {
+      if (had === undefined) Reflect.deleteProperty(host, key);
+      else Object.defineProperty(host, key, had);
+    });
+  };
+  try {
+    answer(performance, 'now', () => {
       const v = clock.t;
       clock.t += clock.step;
       return v;
-    },
-  });
-  try {
+    });
+    answer(Date, 'now', () => clock.t);
+    answer(process.hrtime, 'bigint', () => BigInt(clock.t) * 1_000_000n);
     return fn(clock);
   } finally {
-    if (had === undefined) delete (performance as { now?: unknown }).now;
-    else Object.defineProperty(performance, 'now', had);
+    for (const put of undo) put();
   }
 }
 
-/** The three true clocks at one moment: performance (ms), the wall clock (integer ms), hrtime (ns). */
-function trueClocks(): { p: number; d: number; h: bigint } {
-  return { p: TRUE_PERF(), d: TRUE_DATE(), h: TRUE_HR() };
+/** The two true monotonic clocks at one moment: performance (ms), hrtime (ns). */
+function trueClocks(): { p: number; h: bigint } {
+  return { p: TRUE_PERF(), h: TRUE_HR() };
 }
 
 describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', () => {
@@ -85,38 +96,33 @@ describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', (
     expect(DILATION_FACTORS).toEqual([10, 0.1]);
   });
 
-  it('performance.now, Date.now, new Date(), Date(), process.hrtime and hrtime.bigint run × factor', () => {
+  it('performance.now, process.hrtime and hrtime.bigint run × factor; Date() is a string', () => {
     // Each dilated clock's start reads lie between the true clocks' reads a0 and a1, its end reads between b0 and b1, so
     // its elapsed reading v is factor × (true time between its own two reads), and that true time lies between
     // (b0 − a1) and (b1 − a0) — whatever the scheduler does anywhere in the run (Q153: the old form compared v with the
     // true time of the WHOLE call, install and restore included, and failed under a 40 ms preemption outside v's window).
     // Granularity, per clock: performance.now — doubles below 2^31 ms (ulp 2^-21 ms), each dilated read t0 + (t − t0) ×
-    // factor ≤ 2 roundings, the difference and the bracket's product ≤ 2 more: ≤ 8 ulp = 2^-18 ms. Date.now / new
-    // Date() — every dilated read is floored to an integer ms: the difference of two floors is within 1 ms of the exact
-    // one, plus ≤ 8 ulp at the wall clock's magnitude (< 2^42 ms, ulp 2^-10 ms): 1 + 2^-7 ms. hrtime — each dilated read
-    // is rounded to an integer ns: 1 ns = 1e-6 ms for the difference, plus the ns → ms conversion's rounding: 2e-6 ms.
-    const EPS = { p: 2 ** -18, d: 1 + 2 ** -7, h: 2e-6 };
+    // factor ≤ 2 roundings, the difference and the bracket's product ≤ 2 more: ≤ 8 ulp = 2^-18 ms. hrtime — each
+    // dilated read is rounded to an integer ns: 1 ns = 1e-6 ms for the difference, plus the ns → ms conversion's
+    // rounding: 2e-6 ms.
+    const EPS = { p: 2 ** -18, h: 2e-6 };
     for (const factor of [10, 0.1]) {
       const r = withDilation(factor, () => {
         const a0 = trueClocks();
         const p0 = performance.now();
-        const d0 = Date.now();
         const h0 = process.hrtime.bigint();
         const hr0 = process.hrtime();
-        const wall0 = Date.now();
         const a1 = trueClocks();
         // Wait 40 ms of true time, measured by spinning on the dilated performance clock for 40 × factor ms.
         spin(() => performance.now(), 40 * factor);
         const b0 = trueClocks();
         const v = {
           p: performance.now() - p0,
-          d: Date.now() - d0,
           h: Number(process.hrtime.bigint() - h0) / 1e6,
           hr: ((): number => {
             const [s, ns] = process.hrtime(hr0);
             return s * 1e3 + ns / 1e6;
           })(),
-          newDate: new Date().getTime() - wall0,
           call: typeof Date(),
         };
         const b1 = trueClocks();
@@ -124,21 +130,17 @@ describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', (
       });
       const { v, a0, a1, b0, b1 } = r;
       expect(b1.p).toBeLessThan(2 ** 31); // the performance granularity's premise
-      expect(b1.d).toBeLessThan(2 ** 42); // the wall clock's
       // The spin's 40 × factor dilated ms lie inside [a1, b0]: at least 40 true ms (so the lower bounds below bite).
       expect(b0.p - a1.p).toBeGreaterThanOrEqual(40 - EPS.p / factor);
       const ms = (x: bigint): number => Number(x) / 1e6;
       const bracket = {
         p: [b0.p - a1.p, b1.p - a0.p],
-        d: [b0.d - a1.d, b1.d - a0.d],
         h: [ms(b0.h - a1.h), ms(b1.h - a0.h)],
       } as const;
       const checks: [string, number, keyof typeof bracket][] = [
         ['performance.now', v.p, 'p'],
-        ['Date.now', v.d, 'd'],
         ['hrtime.bigint', v.h, 'h'],
         ['hrtime', v.hr, 'h'],
-        ['new Date()', v.newDate, 'd'],
       ];
       for (const [name, got, k] of checks) {
         const [lo, hi] = bracket[k];
@@ -149,23 +151,26 @@ describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', (
     }
   });
 
-  it('a dated Date is untouched; the clocks start near the true time', () => {
-    const r0 = TRUE_DATE();
+  it('a dated Date is untouched; the monotonic clocks start near the true time', () => {
+    const r0 = trueClocks();
     withDilation(10, () => {
+      const p = performance.now();
+      const h = process.hrtime.bigint();
       expect(new Date(0).getTime()).toBe(0);
       expect(new Date(2026, 0, 1).getFullYear()).toBe(2026);
-      const now = Date.now();
-      const made = new Date().getTime();
-      const r1 = TRUE_DATE();
-      // The shim anchors the wall clock at its install, at a true instant A in [r0, r1] (integer ms); a dilated read at
-      // true R in [A, r1] is ⌊A + (R − A) × 10⌋, so it lies in [r0, r1 + 9 (r1 − r0)] — exact in doubles (integers below
-      // 2^53), with no tolerance and whatever time the scheduler takes between the reads (Q153: the old form bounded
-      // |Date.now() − new Date()| by 1000, which a 100 ms preemption between the two reads broke at × 10).
-      for (const t of [now, made]) {
-        expect(t).toBeGreaterThanOrEqual(r0);
-        expect(t).toBeLessThanOrEqual(r1 + 9 * (r1 - r0));
-      }
-      expect(made).toBeGreaterThanOrEqual(now);
+      const r1 = trueClocks();
+      // The shim anchors each clock at its install, at a true instant A in [r0, r1]; a dilated read at true R in [A, r1]
+      // is A + (R − A) × 10, so it lies in [r0, r1 + 9 (r1 − r0)] whatever time the scheduler takes between the reads.
+      const hi = { p: r1.p + 9 * (r1.p - r0.p), h: r1.h + 9n * (r1.h - r0.h) };
+      // performance.now: the × factor test's 2^-18 ms (8 ulp of doubles below 2^31 ms: the dilated read's three roundings
+      // and the bracket's three are fewer; the premise asserted on the largest value). A clock anchored at 0 would read
+      // 10 R, above the bracket by 9 r0, the whole time since the process began.
+      expect(hi.p).toBeLessThan(2 ** 31);
+      expect(p, 'performance.now').toBeGreaterThanOrEqual(r0.p - 2 ** -18);
+      expect(p, 'performance.now').toBeLessThanOrEqual(hi.p + 2 ** -18);
+      // hrtime.bigint: whole ns throughout (the shim's product is a whole number below 2^53), so exact.
+      expect(h, 'hrtime.bigint').toBeGreaterThanOrEqual(r0.h);
+      expect(h, 'hrtime.bigint').toBeLessThanOrEqual(hi.h);
       expect(new Date() instanceof Date).toBe(true);
       expect(Date.UTC(2026, 0, 1)).toBe(1767225600000);
     });
@@ -192,31 +197,67 @@ describe('withDilation: every clock the host layer reads, scaled (§6.5 (9))', (
     same();
     await expect(withDilation(10, () => Promise.reject(new Error('later')))).rejects.toThrow('later');
     same();
-    // Nested: × 10 inside × 10 runs × 100. Read on a base clock the test controls (Q153: the old form divided a × 100
-    // reading of a spin by a × 10 reading of the whole outer body, a ratio of 10 only if no true time passed outside the
-    // spin, and a 2 ms preemption brought it under its bound of 5): 2 ms of base time is 200 ms to the inner clock and 20
-    // ms to the outer one, exactly (integers in doubles); true time passing anywhere in between moves neither.
+    // Nested: × 10 inside × 10 runs × 100, on every clock. Read on a base clock the test controls (Q153: the old form
+    // divided a × 100 reading of a spin by a × 10 reading of the whole outer body, a ratio of 10 only if no true time
+    // passed outside the spin, and a 2 ms preemption brought it under its bound of 5): 2 ms of base time is 200 ms to
+    // the inner clocks and 20 ms to the outer ones, exactly (integers in doubles; whole ns in hrtime's bigint); true time
+    // passing anywhere in between moves none of them.
+    const read = () => ({ p: performance.now(), d: Date.now(), h: process.hrtime.bigint() });
+    type Reading = ReturnType<typeof read>;
+    const since = (a: Reading, b: Reading): Reading => ({ p: b.p - a.p, d: b.d - a.d, h: b.h - a.h });
+    const all = (ms: number): Reading => ({ p: ms, d: ms, h: BigInt(ms) * 1_000_000n });
     const nested = withBaseClock((clock) =>
       withDilation(10, () => {
-        const t0 = performance.now();
+        const t0 = read();
         realWait(3);
         const inner = withDilation(10, () => {
-          const s0 = performance.now();
+          const s0 = read();
           realWait(3);
           clock.t += 2;
-          const s1 = performance.now();
+          const s1 = read();
           realWait(3);
-          return { elapsed: s1 - s0, again: performance.now() - s1 };
+          return { elapsed: since(s0, s1), again: since(s1, read()) };
         });
         realWait(3);
-        const mid = performance.now() - t0;
+        const mid = since(t0, read());
         clock.t += 1;
-        return { inner, mid, outer: performance.now() - t0 };
+        return { inner, mid, outer: since(t0, read()) };
       }),
     );
-    // The inner clock ran × 100 of the base, the outer × 10 while the inner was installed and after it was restored.
-    expect(nested).toEqual({ inner: { elapsed: 200, again: 0 }, mid: 20, outer: 30 });
+    // The inner clocks ran × 100 of the base, the outer × 10 while the inner were installed and after they were restored.
+    expect(nested).toEqual({ inner: { elapsed: all(200), again: all(0) }, mid: all(20), outer: all(30) });
     same();
+  });
+
+  it('process.hrtime(prev) borrows a second exactly when the nanosecond field is below prev’s', () => {
+    withBaseClock((clock) => {
+      withDilation(10, () => {
+        clock.t += 10; // 2 500 ms + 10 ms × 10 = 2 600 ms
+        expect(process.hrtime()).toEqual([2, 600_000_000]);
+        expect(process.hrtime([1, 900_000_000]), 'below: a borrow').toEqual([0, 700_000_000]);
+        expect(process.hrtime([1, 600_000_000]), 'equal: none').toEqual([1, 0]);
+        expect(process.hrtime([1, 100_000_000]), 'above: none').toEqual([1, 500_000_000]);
+      });
+    }, 2500);
+  });
+
+  it('the dilated Date.now is floored to a whole millisecond, as the host’s is; new Date() reads the same clock', () => {
+    // On a base clock: the true clock's whole readings are whole × 10 with or without the floor, and × 0.1 whenever the
+    // elapsed time is a multiple of 10 ms. 1 000.7 and 1 001.3 tell the floor from no rounding and from the nearest; a
+    // clock not anchored at the install (1 000) would read 10 070 and 100. The wall clock's rate, start and floor are
+    // held here alone, for both of its forms: no live bracket of this file reads it.
+    const after = (factor: number, ms: number): [number, number] =>
+      withBaseClock((clock) =>
+        withDilation(factor, () => {
+          clock.t += ms;
+          return [Date.now(), new Date().getTime()];
+        }),
+      );
+    expect([after(10, 7), after(0.1, 7), after(0.1, 13)]).toEqual([
+      [1070, 1070],
+      [1000, 1000],
+      [1001, 1001],
+    ]);
   });
 
   it('counts the clock reads it answered, and refuses a factor that is not finite and > 0', () => {

@@ -1,0 +1,28 @@
+S8 in seconds, plain runs of the production bundle, one derivation at a time on an otherwise idle container; every root and stage root compared with the head.
+A = large items in a coarse grid; B = marks (32-bit) in place of the Set and the cell array; C = faces-only on one level; D = rebuild after each district; e25, e12 = grid cell 25 m, 12.5 m (head: 50 m); DBC = B+C+D; final = B+C with 64-bit marks
+
+Block 1, fusion 1
+  base    runs 73.0 73.2 65.6 63.9 65.3 | median 65.6 | median paired ratio to base 1.000 | faster in 0/5 | stages before S8, median 5.06 | roots equal True
+  A       runs 70.3 77.0 66.5 71.4 71.6 | median 71.4 | median paired ratio to base 1.052 | faster in 1/5 | stages before S8, median 5.30 | roots equal True
+  B       runs 54.2 59.6 53.4 56.8 58.9 | median 56.8 | median paired ratio to base 0.814 | faster in 5/5 | stages before S8, median 4.96 | roots equal True
+  C       runs 59.5 65.1 59.2 57.3 63.0 | median 59.5 | median paired ratio to base 0.897 | faster in 5/5 | stages before S8, median 5.03 | roots equal True
+  D       runs 57.8 67.1 61.8 63.0 67.6 | median 63.0 | median paired ratio to base 0.942 | faster in 4/5 | stages before S8, median 4.90 | roots equal True
+  ABC     runs 44.1 51.3 48.4 48.7 50.2 | median 48.7 | median paired ratio to base 0.737 | faster in 5/5 | stages before S8, median 4.75 | roots equal True
+  ABCD    runs 42.5 49.1 51.3 48.4 52.9 | median 49.1 | median paired ratio to base 0.756 | faster in 5/5 | stages before S8, median 4.65 | roots equal True
+  ABCe25  runs 40.5 45.0 45.3 51.8 48.8 | median 45.3 | median paired ratio to base 0.691 | faster in 5/5 | stages before S8, median 4.66 | roots equal True
+  ABCe12  runs 42.3 42.7 43.4 54.8 44.1 | median 43.4 | median paired ratio to base 0.661 | faster in 5/5 | stages before S8, median 4.35 | roots equal True
+
+Block 2, fusion 1
+  BC      runs 44.6 52.4 55.5 47.3 46.3 | median 47.3 | median paired ratio to BC 1.000 | faster in 0/5 | stages before S8, median 4.51 | roots equal True
+  ABC     runs 46.4 50.7 52.8 47.0 46.0 | median 47.0 | median paired ratio to BC 0.992 | faster in 4/5 | stages before S8, median 4.69 | roots equal True
+  DBC     runs 43.1 50.5 49.6 48.5 45.6 | median 48.5 | median paired ratio to BC 0.967 | faster in 4/5 | stages before S8, median 5.02 | roots equal True
+  BCe12   runs 45.2 46.6 50.3 48.1 51.5 | median 48.1 | median paired ratio to BC 1.015 | faster in 2/5 | stages before S8, median 4.68 | roots equal True
+  ABCe12  runs 44.4 43.4 45.6 44.9 45.3 | median 44.9 | median paired ratio to BC 0.950 | faster in 5/5 | stages before S8, median 4.72 | roots equal True
+
+Block 3, fusion 1
+  base    runs 65.3 103.4 83.7 70.1 64.4 | median 70.1 | median paired ratio to base 1.000 | faster in 0/5 | stages before S8, median 5.51 | roots equal True
+  final   runs 49.4 67.8 62.6 53.7 54.5 | median 54.5 | median paired ratio to base 0.756 | faster in 5/5 | stages before S8, median 5.01 | roots equal True
+
+Block 3, integrated 4
+  base    runs 81.2 102.4 86.5 82.2 82.8 | median 82.8 | median paired ratio to base 1.000 | faster in 0/5 | stages before S8, median 12.38 | roots equal True
+  final   runs 76.2 83.0 60.9 58.2 65.5 | median 65.5 | median paired ratio to base 0.790 | faster in 5/5 | stages before S8, median 10.88 | roots equal True

@@ -1,0 +1,4 @@
+import {load} from './lib.mts'; const k=await load(process.argv[2]); const go=(n:string,a:number[][],b:number[][],from:string,to:string,fr:number[][][],l=2)=>{const p=k.new();k.put(p,l,a,'c1');k.put(p,l,b,'c2');const r=k.rekey(p,l,from,to);console.log(n,`${from}>${to}`,r,'segs',JSON.stringify(k.segs(p,to)),'probs',k.probs(p).length,'v1500',k.at(p,1500,2000),'v3000',k.at(p,3000,2000));for(const f of fr){const q=k.new();const z=k.put(q,l,f,to);console.log('   equals',JSON.stringify(f),z,k.T.contentPrint(q)===k.T.contentPrint(p));}};
+const F=[[[500,2000],[3500,2000]],[[500,2000],[3000,2000],[3500,2000]],[[500,2000],[1500,2000],[3500,2000]],[[500,2000],[1500,2000],[3000,2000],[3500,2000]]];
+go('J1',[[500,2000],[3000,2000]],[[1500,2000],[3500,2000]],'c1','c2',F); go('J1r',[[500,2000],[3000,2000]],[[1500,2000],[3500,2000]],'c2','c1',F);
+go('J2 end to end',[[500,2000],[1500,2000]],[[1500,2000],[3500,2000]],'c1','c2',F);

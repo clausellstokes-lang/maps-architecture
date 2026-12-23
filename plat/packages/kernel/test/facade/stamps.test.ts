@@ -6,8 +6,10 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { assertStamp, setDebugAssertions, type Plat, type Stamp } from '../../src/arena/index.js';
 import { stampOf, type Kernel } from '../../src/facade/index.js';
 import { stampWith } from '../../src/facade/stamp.js';
+import { compactSlots, decodeArena, encodeArena } from '../../src/io/index.js';
 import type { KernelResult } from '../../src/num/index.js';
 import { restoreGeneration, restoreSavepoint, takeSavepoint, tx } from '../../src/tx/index.js';
+import { CELLS } from '../insert/step1-2/support.js';
 import { crossing, emptyOn, framed, GROUND, kernelOver, pt, RAISED, spec } from './support.js';
 
 const WAY = [{ role: 'way', entity: 'way:1' }];
@@ -196,7 +198,7 @@ describe('Q38: the façade\'s stamps carry the restore generation (the debug bui
     expect(r.ok).toBe(true);
   }
 
-  /** Puts a savepoint back across one committed batch: the arena keeps its version and moves its generation by one. */
+  /** Puts a savepoint back across one committed batch: the arena keeps its version and moves its generation (by one, or on a copy to a value of its own). */
   function restoreAcrossOne(k: Kernel, p: Plat, n: number): void {
     const v0 = p.version;
     const g0 = restoreGeneration(p);
@@ -204,7 +206,8 @@ describe('Q38: the façade\'s stamps carry the restore generation (the debug bui
     commitChain(k, n, [0, 3000], [4000, 3000]);
     restoreSavepoint(image);
     expect(p.version).toBe(v0);
-    expect(restoreGeneration(p)).toBe(g0 + 1);
+    if (g0 < 0) expect(restoreGeneration(p)).not.toBe(g0);
+    else expect(restoreGeneration(p)).toBe(g0 + 1);
   }
 
   it('probe P4: a Resolved read in (or after) a rolled-back commit fails assertCurrent after the restore and one more commit', () => {
@@ -380,6 +383,79 @@ describe('Q38: the façade\'s stamps carry the restore generation (the debug bui
     const arena = messageOf(() => assertStamp(p, res as Stamp));
     expect(arena.startsWith('arena: ')).toBe(true);
     expect(facade.slice('kernel: '.length)).toBe(arena.slice('arena: '.length));
+  });
+
+  // Q183: a copy of an arena, compacted or loaded, has a negative restore generation of its own, so a value read on another
+  // arena fails the generation check though no savepoint was put back. The numbers are process-local: each is read by
+  // `restoreGeneration`, never written here.
+  describe('Q183: the stale-slot message on a copy', () => {
+    const RESTORED = '(a savepoint was put back across committed batches since)';
+    const COPIED =
+      "(a negative restore generation is a copy's, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)";
+    const COPIES: readonly (readonly [string, (p: Plat) => Plat])[] = [
+      ['compacted', compactSlots],
+      ['loaded', (p) => {
+        const r = decodeArena(encodeArena(p), p.key, { index: { gridCellCm: CELLS } });
+        if (!r.ok) throw new Error(r.detail);
+        return r.value;
+      }],
+    ];
+    const QUERY = (k: Kernel): object => k.index.query(GROUND, 1, BOX);
+    /** The whole message for `value`, stamped at version `v` in generation `g`, passed for p as it stands. */
+    const text = (v: number, g: number, p: Plat, cause: string): string => `kernel: ${genMsg(v, g, p.version, restoreGeneration(p))} ${cause}`;
+    /** The façade's message for `value` on p, which is the arena's own after the prefix. */
+    function refusal(p: Plat, value: unknown): string {
+      const facade = messageOf(() => kernelOver([p]).assertCurrent(value, GROUND));
+      expect(facade.slice('kernel: '.length)).toBe(messageOf(() => assertStamp(p, stampOf(value) as Stamp)).slice('arena: '.length));
+      return facade;
+    }
+
+    for (const [name, copyOf] of COPIES) {
+      it(`a ${name} copy: a value of the original, of another copy, of the copy before a restore on it, and a refused batch's`, () => {
+        const p = framed();
+        const q = copyOf(p);
+        const other = copyOf(p);
+        const [kp, kq, ko] = [p, q, other].map((x) => kernelOver([x]));
+        expect(restoreGeneration(p)).toBe(0);
+        for (const c of [q, other]) expect(restoreGeneration(c)).toBeLessThan(0);
+        expect(restoreGeneration(other)).not.toBe(restoreGeneration(q));
+        // the original's value on the copy, and the copy's on the original
+        expect(refusal(q, QUERY(kp))).toBe(text(p.version, 0, q, COPIED));
+        expect(refusal(p, QUERY(kq))).toBe(text(q.version, restoreGeneration(q), p, COPIED));
+        // one copy's value on another
+        expect(refusal(q, QUERY(ko))).toBe(text(other.version, restoreGeneration(other), q, COPIED));
+        // a refused batch's value on the copy it was refused on: stamped version −1, no generation
+        let refused: unknown = null;
+        const r = kq.tx(spec(1), (o) => {
+          refused = kq.geom.insertChain(o, [pt(0, 2000), pt(4000, 2000)], WAY, 'mandatory');
+          return { ok: false, code: 'E_INVARIANT', detail: 'refused by the stage' };
+        });
+        expect(r.ok).toBe(false);
+        expect(stampOf(refused)).toEqual({ key: GROUND, version: -1 });
+        expect(refusal(q, refused)).toBe(text(-1, 0, q, COPIED));
+        // a value of the copy, a savepoint then put back across a commit on it
+        const [v, g] = [q.version, restoreGeneration(q)];
+        const before = QUERY(kq);
+        kq.assertCurrent(before, GROUND);
+        restoreAcrossOne(kq, q, 1);
+        expect(restoreGeneration(q)).toBeLessThan(0);
+        expect(refusal(q, before)).toBe(text(v, g, q, COPIED));
+        kq.assertCurrent(QUERY(kq), GROUND);
+      });
+    }
+
+    it('an arena never copied keeps its message: a value read before a restore on it, and one of generation 1 on a fresh arena', () => {
+      const p = framed();
+      const k = kernelOver([p]);
+      const v = p.version;
+      const before = QUERY(k);
+      restoreAcrossOne(k, p, 1);
+      expect(refusal(p, before)).toBe(text(v, 0, p, RESTORED));
+      const now = QUERY(k);
+      expect(stampOf(now)?.generation).toBe(1);
+      const fresh = framed();
+      expect(refusal(fresh, now)).toBe(text(v, 1, fresh, RESTORED));
+    });
   });
 
   it('a production build: nothing is stamped in the side table and no shape gains a generation after a restore (ZERO SHIFT)', () => {

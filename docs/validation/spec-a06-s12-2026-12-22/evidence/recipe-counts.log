@@ -1,0 +1,6 @@
+the head
+spec-wt  random {"seqs":1600,"bad":100,"orders":1600,"badOrders":100,"probs":0,"seeds":[10,16,20,26,35,72]}
+spec-wt  perm {"seqs":250,"bad":17,"orders":3696,"badOrders":80,"probs":0,"seeds":[6,7,20,35,43,52]}
+the prototype with the bound (p7)
+p7  random {"seqs":1600,"bad":0,"orders":1600,"badOrders":0,"probs":0,"seeds":[]}
+p7  perm {"seqs":250,"bad":0,"orders":3696,"badOrders":0,"probs":0,"seeds":[]}

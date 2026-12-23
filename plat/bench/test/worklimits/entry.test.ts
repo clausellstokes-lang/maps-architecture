@@ -3,8 +3,8 @@
 // through a recording `io`; C-0114: the harness's tests live in bench/test/worklimits/). The item's four tests:
 // the coefficients are reproducible from the same reports (the fit of the four FROZEN summaries — fixtures/summaries/,
 // support.ts, session round S1 (Q134) — from M0-f-03a's version-2 file is one text, byte for byte, its sha256 pinned;
-// F0's hand-over fixtures/workLimits.v3.json and its record summaries/M0-f-03b.json agree cell by cell and name the
-// inputs F0 read);
+// F0's hand-over fixtures/workLimits.v3.json is pinned by its bytes; the committed record summaries/M0-f-03b.json is the
+// entry's own of session round S2 (Q118), pinned by its bytes, its inputs, coefficients and unbounded rows by value);
 // every row keeps its counter and unit, only perUnit, floor and provenance change (the fixed row and the unmeasured row
 // not at all); the hit rate at the coefficients is at most 1 per 1 000 batches on the spikes' runs; the script opens the
 // four summary files under plat/docs/build/summaries/ and nothing else (the file-open log). The shipped
@@ -39,6 +39,7 @@ import {
   summaryOf,
   TABLE_PATH,
   type StageCharges,
+  type SummaryId,
   type WorkLimitsIo,
 } from '../../src/worklimits/index.js';
 import {
@@ -94,10 +95,10 @@ function inputsOf(d: string = FIXTURE_DIR): { summary: string; path: string; sha
 }
 
 /** The summary the entry writes from a summaries folder (version 2 in force), as its JSON reads back. */
-function summaryFor(d: string, charges: StageCharges = STAGE_CHARGES): unknown {
+function summaryFor(d: string, charges: StageCharges = STAGE_CHARGES, date: string = fitDate()): unknown {
   const s = Object.fromEntries(SUMMARY_IDS.map((id) => [id, JSON.parse(readFileSync(inputPath(id, d), 'utf8')) as unknown]));
   const inputs = inputsOf(d);
-  return JSON.parse(JSON.stringify(summaryOf(fitWorkLimits(v2Table(), s as Record<(typeof SUMMARY_IDS)[number], unknown>, fitDate(), charges), inputs, 3, inputs.map((i) => i.path)))) as unknown;
+  return JSON.parse(JSON.stringify(summaryOf(fitWorkLimits(v2Table(), s as Record<SummaryId, unknown>, date, charges), inputs, 3, inputs.map((i) => i.path)))) as unknown;
 }
 
 /** The fit of the frozen summaries from version 2: its text (the bytes `--write` would write from them), its sha256 pinned. */
@@ -107,6 +108,14 @@ const PASSING_TEXT = fittedText(v2Table(), fitWorkLimits(v2Table(), passingSumma
 /** The passing variant as a summaries folder (outside the output folder: nothing read lies under it). */
 const passing = passingDir();
 afterAll(() => rmSync(passing, { recursive: true, force: true }));
+
+/** The committed record, summaries/M0-f-03b.json: a re-write (the re-fit's, Q118) is a declared change of these. */
+const RECORD = Object.freeze({
+  sha256: '39321cfec23c194dee45b7399c56269172df9820cf7152e2cfd499e38a9c2ef2',
+  date: '2026-12-22',
+  /** The M0-e-06 summary it read (M0-c-06's, M0-b-04's and M0-k-04's are FIXTURE_SHA256's). */
+  e06: 'fe78d51420ee96f3cc9806ba70497aa829a27cc0edea9f86482566597ea55af0',
+});
 
 /** The rows whose cells differ between two workLimits texts, in the file's order. */
 function differingRows(a: string, b: string): string[] {
@@ -135,7 +144,7 @@ describe('the coefficients are reproducible from the same reports', () => {
     // Both texts load through the tables package's own loader.
     expect(parseWorkLimitsText(ta.text).table.version).toBe(3);
     expect(parseWorkLimitsText(V3_TEXT).table.version).toBe(3);
-    // F0's hand-over is the fit of the summaries F0 read (summaries/M0-f-03b.json names them); M0-e-06 S2's regenerated
+    // F0's hand-over is the fit of the summaries F0 read (checks/M0-f-03b-notes.md names them); M0-e-06 S2's regenerated
     // summary (J593) moved the four e-06-measured rows, M0-c-06's 1 000-seed fold (J628) none (its p999s stay under b-04's).
     expect(differingRows(ta.text, V3_TEXT)).toEqual(['growth.proposals', 'growth.candidates', 'route.nodes', 'grower.turns']);
   });
@@ -154,35 +163,44 @@ describe('the coefficients are reproducible from the same reports', () => {
     expect(fittedText(t3, none3).text).toBe(V3_TEXT);
   });
 
-  it('summaries/M0-f-03b.json is F0’s record of its fit: the shape the entry writes, the inputs F0 read, the hand-over’s cells, the failing verdict', () => {
-    const committed = JSON.parse(readFileSync(SUMMARY_PATH, 'utf8')) as Record<string, unknown>;
+  it('summaries/M0-f-03b.json is what `--summary` wrote at session round S2: the inputs it read, its coefficients, the failing verdict with M0-c-06’s nine rows unbounded', () => {
+    const text = readFileSync(SUMMARY_PATH, 'utf8');
+    expect(sha256(text)).toBe(RECORD.sha256);
+    const committed = JSON.parse(text) as Record<string, unknown>;
     // The entry's summary of the frozen summaries' fit has the same fields, in the same order.
     expect(Object.keys(committed)).toEqual(Object.keys(summaryFor(FIXTURE_DIR) as Record<string, unknown>));
-    expect(committed['date']).toBe(fitDate());
+    expect(committed['date']).toBe(RECORD.date);
     expect((committed['table'] as { version: number }).version).toBe(3);
-    // The inputs F0 read: M0-b-04's and M0-k-04's are the frozen copies' bytes; M0-c-06's and M0-e-06's the files their
-    // later runs replaced (the 1 000-seed fold, J628; e-06 S2, J593).
-    expect((committed['inputs'] as { summary: string; sha256: string }[]).map((i) => [i.summary, i.sha256])).toEqual([
-      ['M0-c-06', 'b2fd94b4e96782626be80797b31aab0fe89d47680cb98e9df26d2631d9ba7991'],
-      ['M0-e-06', '2fe14f762167ae9b475ee24e902840287059ec66d986ab8d8a1bc0d1afc565e1'],
-      ['M0-b-04', FIXTURE_SHA256['M0-b-04']],
-      ['M0-k-04', FIXTURE_SHA256['M0-k-04']],
-    ]);
-    // The record and the hand-over agree cell by cell.
-    const raw = JSON.parse(V3_TEXT) as Raw;
-    const counters = committed['counters'] as Record<string, { perUnit: number; floor: number; provenance: string }>;
-    expect(Object.keys(counters).sort()).toEqual(Object.keys(raw.rows).sort());
+    // The inputs: the frozen copies' bytes, and M0-e-06's 200-seed file with its per-stage blocks (Q118).
+    const inputs = committed['inputs'] as { summary: SummaryId; sha256: string }[];
+    expect(inputs.map((i) => [i.summary, i.sha256])).toEqual(SUMMARY_IDS.map((id) => [id, id === 'M0-e-06' ? RECORD.e06 : FIXTURE_SHA256[id]]));
+    // The rows the per-stage blocks bound at more stages than the older ones: blocks read, the largest p999 × 1.5.
+    const counters = committed['counters'] as Record<string, { blocks: number; p999: number | null; coefficient: number | null; perUnit: number; floor: number; sources: { p999: number }[] }>;
+    expect(Object.keys(counters).sort()).toEqual(Object.keys((JSON.parse(V2_TEXT) as Raw).rows).sort());
     for (const [c, f] of Object.entries(counters)) {
-      expect(f.perUnit, c).toBe(raw.rows[c]['perUnit']['value']);
-      expect(f.floor, c).toBe(raw.rows[c]['floor']['value']);
+      expect(f.blocks, c).toBe(f.sources.length);
+      if (f.p999 !== null) expect([f.p999, f.coefficient], c).toEqual([Math.max(...f.sources.map((b) => b.p999)), f.p999 * 1.5]);
     }
+    expect(counters['route.nodes']).toMatchObject({ blocks: 12, p999: 19.97302693169387 });
+    expect(counters['growth.proposals']).toMatchObject({ blocks: 6, p999: 160.6594469941277 });
+    expect(counters['tx.facesWalked']).toMatchObject({ blocks: 23, p999: 17 });
     expect(counters['skeleton.events']).toMatchObject({ coefficient: 1.1538461538461537 * 1.5, perUnit: 8, floor: 64, law: { perUnit: 8, floor: 64 }, status: 'floored' });
     expect(counters['warp.halvings']).toMatchObject({ status: 'fixed-skipped', perUnit: 0, floor: 8, blocks: 0, p999: null });
-    // The record says the report does not pass and names the unbounded rows (C-0446), never a pass.
-    expect(committed['pass']).toBe(false);
-    const h = committed['hitRate'] as { pass: boolean; unbounded: { summary: string; stage: string; counters: string[] }[] };
-    expect(h.pass).toBe(false);
-    expect(h.unbounded).toContainEqual({ summary: 'M0-e-06', at: 'groups/2 (relief-3000/default)', stage: 'S3', counters: ['insert.points', 'insert.attractQueries', 'insert.placementCandidates', 'insert.crossings', 'tx.facesWalked', 'route.nodes'] });
+    // The record says the report does not pass and names the unbounded rows (C-0446), never a pass: M0-c-06's nine.
+    const h = committed['hitRate'] as { pass: boolean; unbounded: { summary: string; at: string; stage: string }[] };
+    expect([committed['pass'], h.pass]).toEqual([false, false]);
+    expect(h.unbounded.map((m) => `${m.summary} ${m.at} ${m.stage}`)).toEqual([
+      ...['S1', 'S3', 'S4', 'S5'].map((st) => `M0-c-06 runs/0 (fusion) ${st}`),
+      ...['S1', 'S3', 'S4', 'S5', 'S6'].map((st) => `M0-c-06 runs/1 (integrated) ${st}`),
+    ]);
+    // While the committed summaries are still the ones it names, the record is the entry's own summary of them.
+    if (inputs.every((i) => i.sha256 === sha256(readFileSync(inputPath(i.summary), 'utf8')))) {
+      expect(committed).toEqual(summaryFor(SUMMARIES_DIR, STAGE_CHARGES, RECORD.date));
+    } else console.info('summaries/M0-f-03b.json: an input was re-run since round S2; the record names the bytes it read, and the re-fit writes the next one (Q118)');
+  });
+
+  it('F0’s hand-over is kept byte for byte (fixtures/workLimits.v3.json)', () => {
+    expect(sha256(V3_TEXT)).toBe('1b00cfbdc62d7d3fa0a381ca4a9af64067d9a0109ff4ebb820d32be81cc1980b');
   });
 
   it('the shipped workLimits.json is exactly version 2 (the hand-over pending) or exactly the v3 hand-over', () => {
@@ -269,16 +287,14 @@ describe('every row keeps its counter and unit; only perUnit, floor and provenan
 });
 
 describe('the hit rate at the coefficients is ≤ 1 per 1 000 batches on the spikes’ runs', () => {
-  it('F0’s committed summary: the bounded rows within the target, the unbounded rows named and the report failed; the entry’s report on the frozen summaries fails too, over the target at one row', () => {
-    const committed = JSON.parse(readFileSync(SUMMARY_PATH, 'utf8')) as { pass: boolean; hitRate: { pass: boolean; worstPerThousand: number; before: number; after: number; unbounded: unknown[]; rows: { perThousand: number | null; after: number | null; unbounded: string[] }[] } };
+  it('the committed summary: every bounded row but M0-c-06’s integrated S8 within the target, the unbounded rows named and the report failed; the entry’s report on the frozen summaries fails too, over the target at that row', () => {
+    const committed = JSON.parse(readFileSync(SUMMARY_PATH, 'utf8')) as { pass: boolean; hitRate: { pass: boolean; worstPerThousand: number; before: number; after: number; unbounded: unknown[]; rows: { summary: string; at: string; stage: string; perThousand: number | null; after: number | null; unbounded: string[] }[] } };
     expect([committed.pass, committed.hitRate.pass]).toEqual([false, false]);
-    expect(committed.hitRate.worstPerThousand).toBeLessThanOrEqual(1);
-    expect([committed.hitRate.before, committed.hitRate.after]).toEqual([0, 18]);
-    expect(committed.hitRate.unbounded).toHaveLength(29);
-    for (const r of committed.hitRate.rows) {
-      if (r.unbounded.length === 0) expect(r.perThousand).toBeLessThanOrEqual(1);
-      else expect([r.after, r.perThousand]).toEqual([null, null]);
-    }
+    expect(committed.hitRate.worstPerThousand).toBe((1000 * 34) / 33569);
+    expect([committed.hitRate.before, committed.hitRate.after]).toEqual([0, 52]);
+    expect(committed.hitRate.unbounded).toHaveLength(9);
+    for (const r of committed.hitRate.rows) if (r.unbounded.length > 0) expect([r.after, r.perThousand]).toEqual([null, null]);
+    expect(committed.hitRate.rows.filter((r) => (r.perThousand ?? 0) > 1).map((r) => `${r.summary} ${r.at} ${r.stage}`)).toEqual(['M0-c-06 runs/1 (integrated) S8']);
     const out = runWorkLimits(['--date', fitDate()], { out: dir, say: quiet, io: recording().io, table: v2Table(), summariesDir: FIXTURE_DIR });
     expect(out.code).toBe(1);
     expect(out.report?.hitRate.pass).toBe(false);

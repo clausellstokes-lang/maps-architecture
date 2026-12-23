@@ -1,6 +1,6 @@
 # Amendments aa — a mill's power source: water, wind or muscle; only the water mill is bound to water (the owner's word of 2026-11-09)
 
-> **RECORDED, NOT YET APPLIED.** Written by the managing session (session_01FE9mEtLt7vrTK6rqujyvUK) on the owner's word of 2026-11-09 ~21:15Z, recorded in `docs/PROGRESS.md` as J720 and J721. The owner, verbatim: "One thing for you to note in architecture, a mill is no longer only bounded to water. It could be wind powered or manual if in a field with work livestock or water. Just an fyi." The readings and proposals below that go beyond those words are the session's, vetoable, and are marked as such.
+> **APPLIED 2026-12-22 (J844)** to the base and to volumes 2, 3, 4, 7, 8, 9 and 11, by exact text replacements that a second seat checked and a third corrected; the choices no ruling settles are J-V7.147, J-V7.148, J-V11.121 and J-V11.122, each vetoable. Written by the managing session (session_01FE9mEtLt7vrTK6rqujyvUK) on the owner's word of 2026-11-09 ~21:15Z, recorded in `docs/PROGRESS.md` as J720 and J721. The owner, verbatim: "One thing for you to note in architecture, a mill is no longer only bounded to water. It could be wind powered or manual if in a field with work livestock or water. Just an fyi." The readings and proposals below that go beyond those words are the session's, vetoable, and are marked as such.
 
 Numbered from **992** (file z ended at 991); items 992–996.
 

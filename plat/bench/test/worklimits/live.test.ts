@@ -1,11 +1,12 @@
 // The live committed summaries (docs/build/summaries/{M0-c-06, M0-e-06, M0-b-04, M0-k-04}.json) — read here and by
-// entry.test.ts's file-open log alone (session round S1, Q134): another item's landing rewrites them (M0-e-06 S2's
+// entry.test.ts's file-open log and record check alone (session round S1, Q134): another item's landing rewrites them (M0-e-06 S2's
 // regenerated summary, J593; M0-c-06's 1 000-seed fold, J628), so nothing here pins a count, a coefficient or a verdict
 // read from them. What is asserted holds whatever they hold: the fit reads them (C-0091's shapes — a summary the fit
 // refuses is a contract break between the items, never a moved number); every counter's coefficient is its blocks'
 // largest p999 × 1.5; every stage row's bound never exceeds its batches; the totals add up; the unbounded list is the
 // unbounded rows; the verdict is (no row unbounded, the worst within the target); a row per stage each summary shows
-// ran. The dry run's result on them is printed (console.info), never asserted: the pinned numbers live in fit.test.ts
+// ran; a group or run that carries per-stage blocks (`stageWork`, Q118) has no unbounded row — so none of M0-e-06's is, and
+// beside the FROZEN M0-c-06, which carries none, the unbounded rows are that file's nine, by name. The dry run's result on them is printed (console.info), never asserted: the pinned numbers live in fit.test.ts
 // and entry.test.ts on the frozen copies (support.ts summaries()).
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -23,7 +24,7 @@ import {
   SUMMARY_IDS,
   type WorkLimitsIo,
 } from '../../src/worklimits/index.js';
-import { at, fitDate, liveSummaries, v2Table } from './support.js';
+import { at, fitDate, liveSummaries, objAt, summaries, v2Table } from './support.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'worklimits-live-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -86,6 +87,52 @@ describe('the live committed summaries: invariants of the fit, never a pinned co
     for (const [p, prim] of Object.entries(at(s['M0-k-04'], 'primitives') as Record<string, { work: Record<string, unknown> }>)) {
       if (Object.keys(prim.work).some((c) => c !== 'warp.halvings')) expect(has('M0-k-04', `primitives/${p}`, p), p).toBe(true);
     }
+  });
+});
+
+describe('the per-stage blocks of the committed summaries bound every row of their runs (session round S2, Q118)', () => {
+  const KERNEL = ['insert.points', 'insert.attractQueries', 'insert.placementCandidates', 'insert.crossings', 'tx.facesWalked'];
+
+  it('no row of M0-e-06 is unbounded: its groups carry stageWork, read at every stage that ran', () => {
+    const s = liveSummaries();
+    for (const g of at(s['M0-e-06'], 'groups') as Record<string, unknown>[]) expect(g['stageWork'], String(g['fixture'])).toBeTypeOf('object');
+    const rows = fitWorkLimits(v2Table(), s, fitDate()).hitRate.rows.filter((r) => r.summary === 'M0-e-06');
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.filter((r) => r.unbounded.length > 0).map((r) => `${r.at} ${r.stage}: ${r.unbounded.join(', ')}`)).toEqual([]);
+    // Each block is the file's own at that group, stage and counter; the batches are the group's batch row.
+    for (const r of rows) {
+      const g = objAt(s['M0-e-06'], r.at.slice(0, r.at.indexOf(' ')));
+      const blocks = at(g, `stageWork/${r.stage}`) as Record<string, { perUnit: { n: number; p999: number; max: number } }>;
+      expect(r.counters.map((c) => [c.counter, c.n, c.p999, c.max]).sort(), `${r.at} ${r.stage}`).toEqual(
+        Object.entries(blocks)
+          .map(([c, b]) => [c, b.perUnit.n, b.perUnit.p999, b.perUnit.max])
+          .sort(),
+      );
+      const b = at(g, `batches/${r.stage}`) as { committed: number; refused: number };
+      expect(r.batches, `${r.at} ${r.stage}`).toBe(b.committed + b.refused);
+    }
+  });
+
+  it('beside the frozen M0-c-06, whose runs carry no per-stage blocks, the unbounded list is its nine rows, by name', () => {
+    const h = fitWorkLimits(v2Table(), { ...summaries(), 'M0-e-06': liveSummaries()['M0-e-06'] }, fitDate()).hitRate;
+    const c06 = (run: string, stage: string, counters: string[]): unknown => ({ summary: 'M0-c-06', at: run, stage, counters });
+    expect(h.unbounded).toEqual([
+      ...['runs/0 (fusion)', 'runs/1 (integrated)'].flatMap((run) => [
+        c06(run, 'S1', [...KERNEL, 'hydro.cells']),
+        c06(run, 'S3', [...KERNEL, 'route.nodes']),
+        c06(run, 'S4', [...KERNEL, 'route.nodes']),
+        c06(run, 'S5', [...KERNEL, 'route.nodes']),
+      ]),
+      c06('runs/1 (integrated)', 'S6', [...KERNEL, 'grower.turns', 'field.cells']),
+    ]);
+    expect(h.pass).toBe(false);
+  });
+
+  it('on the committed four every unbounded row is one of a M0-c-06 run without stageWork (none once its next summary lands)', () => {
+    const s = liveSummaries();
+    const old = (at(s['M0-c-06'], 'runs') as Record<string, unknown>[]).flatMap((r, i) => (r['stageWork'] === undefined ? [`runs/${String(i)} (${String(r['run'])})`] : []));
+    const h = fitWorkLimits(v2Table(), s, fitDate()).hitRate;
+    expect(h.unbounded.filter((m) => m.summary !== 'M0-c-06' || !old.includes(m.at))).toEqual([]);
   });
 });
 

@@ -1,0 +1,249 @@
+diff -ru spec-wt/plat/packages/kernel/src/invariants/rows.ts rev4/plat/packages/kernel/src/invariants/rows.ts
+--- spec-wt/plat/packages/kernel/src/invariants/rows.ts	2026-12-22 19:19:52.339008871 +0000
++++ rev4/plat/packages/kernel/src/invariants/rows.ts	2026-12-22 20:55:04.059756476 +0000
+@@ -25,6 +25,7 @@
+   row('kept-content', 'batch', 'hard', 'batch-local', 'no finer face made by a stage before rederivesFrom was cleared, crossed, split or re-owned'),
+   row('role-consistency', 'batch', 'hard', 'batch-local', 'every linear role forms its declared simple chains or rings; no structural role lost by an absorption or merge'),
+   row('references-resolve', 'stage', 'hard', 'stage end, save', 'every stored reference resolves; every indexed role finds one vertex or edge set per ordinal; profiles\' knots on their chains in order; no geometry carries a dead entity'),
++  row('one-record-per-face', 'stage', 'hard', 'stage end, save', 'no two face records of one level lie left of one half-edge of that level\'s view: a view face has at most one record'),
+   row('frozen-base', 'stage', 'hard', 'at the freeze, at every pool size', 'every level\'s dynamic grid and every partition\'s tombstone set empty after the freeze\'s rebuild', 'M1'),
+   row('index-freshness', 'batch', 'hard', 'batch-local', 'no index coarser than the batch written but its promotions and demotions; every changed static item tombstoned, its successor in its level\'s grid'),
+   row('pool-scope', 'stage', 'hard', 'at the pool merge', 'no overlay wrote outside its scope; no two overlays, and no concurrent eager write, touched one base record', 'M1'),
+diff -ru spec-wt/plat/packages/kernel/src/invariants/whole.ts rev4/plat/packages/kernel/src/invariants/whole.ts
+--- spec-wt/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 19:19:52.339008871 +0000
++++ rev4/plat/packages/kernel/src/invariants/whole.ts	2026-12-22 20:56:06.505413008 +0000
+@@ -4,6 +4,7 @@
+ // every batch-local row over the whole arena and the index against the arena (the B-FUZZ property check, §13.1).
+ // M0-a-14. Readings: C-0200.
+ import {
++  faceWalk,
+   FREE_KIND,
+   handleOf,
+   idOf,
+@@ -18,6 +19,7 @@
+   rowElement,
+   rowsOfKey,
+   walkRing,
++  type FaceId,
+   type HalfEdgeId,
+   type Plat,
+   type VertexId,
+@@ -235,6 +237,35 @@
+   return verdict(row, subjects, out, m, ctx.isLive === undefined ? 'no entity liveness handed in: the dead-entity clause read no store' : undefined);
+ }
+ 
++// ---- one record per view face (§2.2 rule 1) ---------------------------------------------------------------------------
++
++/** Every half-edge of a level's view lies left of exactly one face, so one on the rings of two records names one face twice. */
++function oneRecord(p: Plat): InvariantResult {
++  const m = new Meter();
++  const row = rowNamed('one-record-per-face');
++  const out: string[] = [];
++  let subjects = 0;
++  try {
++    for (const level of LEVELS) {
++      const by = new Map<HalfEdgeId, FaceId>();
++      for (let f = 0; f < p.slots.face[level].top; f++) {
++        if (!isFaceLive(p, level, f)) continue;
++        subjects += 1;
++        let met: FaceId | undefined;
++        for (const ring of faceWalk(p, level, f)) for (const h of ring) {
++          met ??= by.get(h);
++          by.set(h, f);
++        }
++        if (met !== undefined) out.push(`two L${level} records, ${met} and ${f}, share one view face`);
++      }
++    }
++  } catch (e) {
++    subjects = Math.max(subjects, 1);
++    out.push(`the row's walk failed: ${e instanceof Error ? e.message : String(e)}`);
++  }
++  return verdict(row, subjects, out, m);
++}
++
+ // ---- the frozen base (at the freeze, M1) -----------------------------------------------------------------------------
+ 
+ /** The freeze's predicate: every level's dynamic grid and every partition's tombstone set empty — two counts per level. */
+@@ -316,6 +347,7 @@
+ export function checkStageEnd(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
+   return [
+     references(plat, ctx),
++    oneRecord(plat),
+     vacuous(rowNamed('frozen-base'), 'no pool freeze at M0 (the derivation pool is M1\'s, §4b); its predicate is checkFreeze'),
+     vacuous(rowNamed('pool-scope'), 'no pool merge at M0 (the derivation pool is M1\'s, §4b); its predicate is poolScopeProblems'),
+   ];
+@@ -323,8 +355,7 @@
+ 
+ /** The save rows (§3.10: the stored references resolve at save as at stage end). */
+ export function checkSave(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
+-  const r = references(plat, ctx);
+-  return [{ ...r, scope: 'save' }];
++  return [references(plat, ctx), oneRecord(plat)].map((r) => ({ ...r, scope: 'save' }));
+ }
+ 
+ /**
+@@ -338,5 +369,5 @@
+     const extra = checkIndexState(plat).map((x) => `index-freshness: ${x}`);
+     return extra.length === 0 ? r : { ...r, holds: false, problems: [...r.problems, ...extra] };
+   });
+-  return [euler(plat), references(plat, ctx), ...batch];
++  return [euler(plat), references(plat, ctx), oneRecord(plat), ...batch];
+ }
+diff -ru spec-wt/plat/packages/kernel/src/tx/relevel.ts rev4/plat/packages/kernel/src/tx/relevel.ts
+--- spec-wt/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 19:19:52.342190073 +0000
++++ rev4/plat/packages/kernel/src/tx/relevel.ts	2026-12-22 21:06:03.304462680 +0000
+@@ -602,11 +602,8 @@
+   for (const [e, nl] of demoted) {
+     for (const h of [2 * e, 2 * e + 1]) {
+       if (recordLeftOf(t, nl, h) >= 0) continue;
+-      // The side's ring at each level the edge leaves (finest first; the face pass re-walks them all), then the record
+-      // holding it at the edge's old level and that record's ancestors (rule 2's parents), which no re-walk touches.
+-      const probes: { level: Level; ring: HalfEdgeId[] }[] = [];
+-      for (let m = nl - 1; m >= T.level[e]; m--) probes.push({ level: m as Level, ring: walkRing(p, m as Level, h) });
+-      chargeTx(t, TX_FACES_WALKED, probes.length);
++      // The record holding the side at the edge's old level and that record's ancestors (rule 2's parents), which no
++      // re-walk touches; the levels the edge leaves are read after the face pass (materialise).
+       const bases: { level: Level; f: FaceId }[] = [];
+       const m0 = T.level[e] as Level;
+       const f0 = recordLeftOf(t, m0, h);
+@@ -622,7 +619,7 @@
+           break;
+         }
+       }
+-      materialisePlan.push({ h, level: nl, probes, bases });
++      materialisePlan.push({ h, level: nl, old: m0, bases });
+     }
+   }
+   // The own-child ancestors of every saved record (rule 2, C-0185 (3)'s keep rule, C-0219): a record coarser than the
+@@ -1150,8 +1147,8 @@
+ interface MaterialisePlan {
+   readonly h: HalfEdgeId;
+   readonly level: Level;
+-  /** The side's ring before the rewrite at each level from the new one's coarser neighbour down to the edge's old level. */
+-  readonly probes: readonly { readonly level: Level; readonly ring: readonly HalfEdgeId[] }[];
++  /** The edge's old level: from it up to `level`, exclusive, the edge has left the level's view. */
++  readonly old: Level;
+   /** The record holding the side at the edge's old level (read through its successor), then the records below it, finest first. */
+   readonly bases: readonly { readonly level: Level; readonly f: FaceId }[];
+ }
+@@ -1174,7 +1171,32 @@
+   // Per level: the half-edges on a materialised record's rings → it (as the face pass's coveredBy for its kept records).
+   const madeBy: Map<HalfEdgeId, FaceId>[] = LV.map(() => new Map());
+   const recordOn = (l: Level, g: HalfEdgeId): FaceId | undefined => coveredBy[l].get(g) ?? madeBy[l].get(g);
+-  const ownChild = new Map<string, FaceId>(); // `${level}:${base level}:${base}` → the own child made at that level
++  // The record whose face, at a level finer edges only are left of here, holds the side: by containment, for the edge is on
++  // no ring of that level (an island there leaves no half-edge to meet). Every region the rewrite joined is re-walked, so
++  // a record of it is among the face pass's kept ones or the ones made here.
++  const holding = (l: Level, h: HalfEdgeId): FaceId | undefined => {
++    const x2 = p.vertices.x[O[h]] + p.vertices.x[O[h ^ 1]];
++    const y2 = p.vertices.y[O[h]] + p.vertices.y[O[h ^ 1]];
++    for (const f of new Set([...coveredBy[l].values(), ...madeBy[l].values()])) {
++      const rings = faceWalk(p, l, f);
++      chargeTx(t, TX_FACES_WALKED, rings.length);
++      const [outer, ...holes] = rings.map((ring) => pointsOf(p, ring));
++      if (insideDoubledRing(outer, x2, y2) && !holes.some((ring) => insideDoubledRing(ring, x2, y2))) return f;
++    }
++    return undefined;
++  };
++  // The finest record coarser than the side's new level whose face holds it.
++  const baseOf = (plan: MaterialisePlan): { level: Level; f: FaceId } | undefined => {
++    for (let m = plan.level - 1; m >= plan.old; m--) {
++      const f = holding(m as Level, plan.h);
++      if (f !== undefined) return { level: m as Level, f };
++    }
++    for (const c of plan.bases) {
++      const s = successor.get(`${c.level}:${c.f}`) ?? c.f;
++      if (s >= 0 && isFaceLive(p, c.level, s)) return { level: c.level, f: s };
++    }
++    return undefined;
++  };
+   // Coarser targets first, so a finer plan finds the records a coarser one made; then by the edge's ends and direction
+   // (lattice positions, never a slot).
+   const order = plans.slice().sort((a, b) => a.level - b.level
+@@ -1182,34 +1204,9 @@
+   for (const plan of order) {
+     // A side the face pass has since given a record (its region merged into one that has a record at the level) needs none.
+     if (!isHalfEdgeLive(p, plan.h) || T.level[plan.h >> 1] !== plan.level || recordOn(plan.level, plan.h) !== undefined) continue;
+-    // The base: the finest level whose face holding the side now keeps a record — found on the re-walked rings the face
+-    // pass kept (a region that merged into a recorded face, or a record that survived), else a record below the levels
+-    // the edge left.
+-    let from: Level = 0;
+-    let base: FaceId = -1;
+-    for (const pr of plan.probes) {
+-      for (const g of pr.ring) {
+-        if (!isHalfEdgeLive(p, g) || T.level[g >> 1] > pr.level) continue;
+-        const rec = recordOn(pr.level, g);
+-        if (rec !== undefined) {
+-          from = pr.level;
+-          base = rec;
+-          break;
+-        }
+-      }
+-      if (base >= 0) break;
+-    }
+-    if (base < 0) {
+-      for (const c of plan.bases) {
+-        const s = successor.get(`${c.level}:${c.f}`) ?? c.f;
+-        if (s >= 0 && isFaceLive(p, c.level, s)) {
+-          from = c.level;
+-          base = s;
+-          break;
+-        }
+-      }
+-    }
+-    if (base < 0) continue;
++    const found = baseOf(plan);
++    if (found === undefined) continue;
++    const { level: from, f: base } = found;
+     const Fb = p.faces[from];
+     const kind = Fb.kind[base];
+     const owner = Fb.owner[base];
+@@ -1218,25 +1215,23 @@
+     let parent = base;
+     for (let m = from + 1; m < plan.level; m++) {
+       const lm = m as Level;
+-      const k = `${lm}:${from}:${base}`;
+-      const had = ownChild.get(k);
+-      if (had !== undefined) {
+-        parent = had;
+-        continue;
+-      }
+       const f = allocFace(p, lm, { outer: baseRings[0], kind, owner, stage, parent });
+       if (baseRings.length > 1) setFaceHoles(p, lm, f, baseRings.slice(1));
+       for (const b of baseRings) for (const g of walkRing(p, lm, b)) madeBy[lm].set(g, f);
+       t.log.faces[lm].created.push(f);
+       out.push({ level: lm, f, keep: true });
+-      ownChild.set(k, f);
+       parent = f;
+     }
+     // At the new level: the cycles of the base's region with the edge in it, and the face holding the side.
+     const lv = plan.level;
+     const seen = new Set<HalfEdgeId>();
+     const cycles: HalfEdgeId[][] = [];
+-    for (const h0 of [plan.h, ...baseRings]) {
++    // Every other side of this level the same face holds: two islands demoted together are both holes of its record.
++    const beside = order.filter((q) => q !== plan && q.level === lv && isHalfEdgeLive(p, q.h) && T.level[q.h >> 1] === lv).filter((q) => {
++      const b = baseOf(q);
++      return b !== undefined && b.f === parent && b.level === lv - 1;
++    }).map((q) => q.h);
++    for (const h0 of [plan.h, ...baseRings, ...beside]) {
+       if (seen.has(h0) || !isHalfEdgeLive(p, h0) || T.level[h0 >> 1] > lv) continue;
+       const c = walkRing(p, lv, h0);
+       for (const g of c) seen.add(g);
+@@ -1273,6 +1268,16 @@
+       }
+       if (best === outer) holes.push(i);
+     }
++    // A cycle inside another hole of this face lies in no region of it: that hole's own content (a coarser island inside a
++    // demoted ring, or a second demoted island nested in the first) belongs to a record further in, not to this one.
++    const own = holes.filter((i) => !holes.some((k) => {
++      if (k === i) return false;
++      const on = new Set<VertexId>(cycles[k].map((h) => T.origin[h]));
++      const v = cycles[i].map((h) => T.origin[h]).find((x) => !on.has(x));
++      return v !== undefined && insideDoubledRing(pts[k], 2 * p.vertices.x[v], 2 * p.vertices.y[v]);
++    }));
++    holes.length = 0;
++    holes.push(...own);
+     if ([outer, ...holes].some((i) => cycles[i].some((g) => recordOn(lv, g) !== undefined))) continue;
+     const f = allocFace(p, lv, { outer: lowestHalf(p, cycles[outer]), kind, owner, stage, parent });
+     if (holes.length > 0) setFaceHoles(p, lv, f, holes.map((i) => lowestHalf(p, cycles[i])));

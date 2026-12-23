@@ -1,0 +1,27 @@
+import { writeFileSync, appendFileSync } from 'node:fs';
+import { serialize } from 'node:v8';
+import { zstdCompressSync } from 'node:zlib';
+import { wetSides } from '../packages/layout/src/enceinte/wet.js';
+import { distToRing } from '../packages/layout/src/enceinte/plane.js';
+import { err, isVertexLive, encodeArena, stageText, type Seed } from '@plat/kernel';
+import { run, baseArena, type BaseBlueprint } from '@plat/layout';
+import { spikeRegistry, SPIKE_STAGES, type SpikeConfig } from './src/site/compose.js';
+import { fixtureNamed } from './src/site/fixtures.js';
+const [fx, cfg, seed, upto, dir] = process.argv.slice(2);
+let n = 0; const tags: string[] = []; const fin: any[] = [];
+(globalThis as any).__T = (t: string, d: any) => {
+  if (t === 'args') { n++; const { plat, ...r } = d; const o = { ...r, chunks: encodeArena(plat), key: plat.key };
+    writeFileSync(`${dir}/${fx}-${cfg}-${seed}-t${n}.bin`, zstdCompressSync(serialize(o))); tags.push(`t${n}`); if (n === 2) throw new Error('done'); }
+  else if (t === 'in') { const { waters, core, ...r } = d; const W = wetSides(waters.map((w: any) => w.ring), waters.length, r.crossings.map((c: any) => c.course)); const over = r.ring.map((q: any, i: number) => W.over(q, r.ring[(i + 1) % r.ring.length]) ? i : -1).filter((i: number) => i >= 0); fin.push({ t, ...r, over }); if (over.length) tags.push('wetring:' + over.length); const gd = r.gates.map((g: any) => { let b = Infinity; for (const w of waters) for (const ring of [w.ring, ...(w.holes ?? [])]) b = Math.min(b, distToRing(g.at, ring)); return Math.round(b * 10) / 10; }); tags.push('gshore:' + gd.join(',')); }
+  else if (t === 'final') { fin.push({ t, line: d.line, pinned: d.pinned, knots: d.knots }); tags.push('final'); }
+  else if (t === '__') tags.push('final'); else if (t === 'committed') { tags.push('committed:' + d.ok); const p = d.plat; const miss = d.ok ? fin[0].gates.filter((g: any) => { for (let v = 0; v < p.slots.vertex.top; v++) if (isVertexLive(p, v) && p.vertices.x[v] === g.at.x && p.vertices.y[v] === g.at.y) return false; return true; }).map((g: any) => g.o) : []; if (miss.length) tags.push('gatelost:' + miss.join(',')); if (n === (upto === 'S3' ? 1 : 2)) throw new Error('done'); }
+  else if (['retry', 'reoffset', 'union'].includes(t)) tags.push(t + (t === 'retry' ? `${d.base}.${d.i}` : '') + ':' + (d.why ?? 'held')); };
+const cap: any = { preHeights: null, terrainWarnings: [], river: null, stageMs: new Map(), batches: [], s6Faces: 0, commits: new Map() };
+const bp0 = fixtureNamed(fx)!.blueprint; const bp: BaseBlueprint = cfg === 'coarse' ? { ...bp0, river: 'coarse' } : bp0;
+const reg = spikeRegistry({ config: cfg as SpikeConfig }, cap); const prod = reg.products.get('base')!; const last = SPIKE_STAGES.indexOf(upto);
+const outc: Record<string, string> = {};
+prod.stages.splice(0, prod.stages.length, ...prod.stages.map((s: any) => { const nm = stageText(s.id); return { ...s, run: (i: unknown, c: any) => { if (SPIKE_STAGES.indexOf(nm) > last) return err('E_INVARIANT', 'stop'); const r = s.run(i, c); outc[nm] = r.ok ? 'ok' : `${r.code} ${r.detail}`; return r; } }; }));
+const t0 = Date.now(); let ex = '';
+try { run(reg, { ...bp, seed: Number(seed) as Seed }, { kind: 'all' }, { arenas: () => [baseArena(bp)] }); } catch (e) { ex = String(e); }
+writeFileSync(`${dir}/${fx}-${cfg}-${seed}.json`, JSON.stringify({ fx, cfg, seed: Number(seed), ms: Date.now() - t0, stageMs: Object.fromEntries(cap.stageMs), outc, tags, ex }));
+writeFileSync(`${dir}/${fx}-${cfg}-${seed}.ev`, zstdCompressSync(Buffer.from(JSON.stringify(fin))));

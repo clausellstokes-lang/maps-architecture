@@ -1,0 +1,218 @@
+{
+ "fid-default": {
+  "judged": 130070,
+  "withMergedGroup": 1883,
+  "redBefore": 0,
+  "redAfter": 0,
+  "changed": []
+ },
+ "fid-seed": {
+  "judged": 7088,
+  "withMergedGroup": 193,
+  "redBefore": 1,
+  "redAfter": 0,
+  "changed": [
+   {
+    "entity": "way:m",
+    "multi": true,
+    "steps": 2,
+    "oldSegs": 2,
+    "old": [
+     "(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m"
+    ],
+    "now": []
+   }
+  ]
+ },
+ "q226": {
+  "entity": "way:m",
+  "level": 2,
+  "cls": "mandatory",
+  "closed": true,
+  "points": [
+   [
+    2933,
+    2422
+   ],
+   [
+    2951,
+    2404
+   ],
+   [
+    2409,
+    3950.25
+   ],
+   [
+    2409,
+    3950.25
+   ]
+  ],
+  "ok": true,
+  "res": [
+   {
+    "code": "W_WEDGE_ROUTED",
+    "count": 3,
+    "at": {
+     "x": 2947,
+     "y": 2613
+    }
+   },
+   {
+    "code": "W_ATTRACTED",
+    "count": 1,
+    "at": {
+     "x": 2933,
+     "y": 2422
+    }
+   },
+   {
+    "code": "W_ACUTE_CORNER",
+    "count": 1,
+    "at": {
+     "x": 2409,
+     "y": 3950
+    }
+   },
+   {
+    "code": "W_PLACED",
+    "count": 1,
+    "at": {
+     "x": 2880,
+     "y": 2554
+    }
+   }
+  ],
+  "placed": [
+   [
+    2951,
+    2404
+   ],
+   [
+    2951,
+    2404
+   ],
+   [
+    2409,
+    3950
+   ],
+   [
+    2409,
+    3950
+   ]
+  ],
+  "dec": [
+   [
+    2933,
+    2422
+   ],
+   [
+    2951,
+    2404
+   ],
+   [
+    2409,
+    3950
+   ]
+  ],
+  "of": [
+   0,
+   1,
+   2,
+   2
+  ],
+  "runs": [
+   {
+    "vertices": [
+     0,
+     1,
+     2
+    ],
+    "closed": true
+   }
+  ],
+  "segs": [
+   [
+    [
+     2933,
+     2422
+    ],
+    [
+     2409,
+     3950
+    ]
+   ],
+   [
+    [
+     2409,
+     3950
+    ],
+    [
+     2933,
+     2422
+    ]
+   ]
+  ],
+  "fid": [
+   "(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m"
+  ],
+  "edges": [
+   [
+    2951,
+    2404,
+    2947,
+    2613
+   ],
+   [
+    2947,
+    2613,
+    2868,
+    2809
+   ],
+   [
+    2868,
+    2809,
+    2409,
+    3950
+   ],
+   [
+    2409,
+    3950,
+    2819,
+    2781
+   ],
+   [
+    2819,
+    2781,
+    2890,
+    2577
+   ],
+   [
+    2890,
+    2577,
+    2880,
+    2554
+   ],
+   [
+    2880,
+    2554,
+    2951,
+    2404
+   ]
+  ]
+ },
+ "pins": {
+  "literal": {
+   "groups": [],
+   "firstMember": [
+    "(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m"
+   ],
+   "boundPlusAttract": []
+  },
+  "planted (A and B moved by dx = -10 in x, the committed arena kept)": {
+   "groups": [
+    "(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m"
+   ],
+   "boundPlusAttract": []
+  }
+ }
+}

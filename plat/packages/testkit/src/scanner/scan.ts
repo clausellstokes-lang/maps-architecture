@@ -5,10 +5,13 @@
 //   * 3-gram (N-33): 3-grams at every token position of one text (overlapping); a hit is a run of three or more
 //     adjacent listed positions — five or more tokens in a row whose every window of three is listed — reported once;
 //     a lone listed 3-gram or two adjacent ones is no hit; no run crosses a line break or (in the crossing files) two
-//     strings;
+//     strings. In a source place (scope.ts: our own sources and the JSON beside them) such a run is a hit only when
+//     eight or more of its tokens hold a letter (hardening round S2, Q218: the list digests prose, and shorter runs
+//     there are ordinary phrasing and section numbers); the run reported is the whole run, its numbers included;
 //   * colour (N-34): a `#rrggbb` or `0xrrggbb` candidate whose six digits, lower-cased, are listed;
-//   * file: the file's bytes as stored;
-//   * list (N-35): a line, or a column of a table, holding five or more distinct candidate words of one list's set.
+//   * file: the file's bytes as stored (an empty file holds nothing to copy and is never a file hit, Q218);
+//   * list (N-35): a line, or a column of a table, holding five or more distinct candidate words of one list's set; a
+//     column whose every word a line hit of the same list at the same line already holds is not reported again (K6-3).
 // A hit is silenced only by a reviewed allow entry (allow.ts). The report names the file and line of each hit and its
 // check, never the matched content.
 import { readFileSync } from 'node:fs';
@@ -18,13 +21,15 @@ import type { DenyList } from './denylist.js';
 import { readJson } from './json.js';
 import { readSource } from './lexer.js';
 import { coloursOf, listWordsOfNormalised, NORMALISATION_VERSION, normalise, tokensOfNormalised, trigramItem } from './normalise.js';
-import { scanFiles } from './scope.js';
+import { isSourcePlace, scanFiles } from './scope.js';
 import { ScanStop, type ReadMode, type ScanCheck, type ScanHit, type ScanReport } from './types.js';
 
 /** A list hit needs this many distinct words of one list's set (§17.1 (5)). */
 export const LIST_HIT_WORDS = 5;
 /** A 3-gram hit needs this many adjacent listed 3-grams (N-33; §17.1 (2) (iii)). */
 export const TRIGRAM_RUN = 3;
+/** In a source place the run also needs this many tokens that hold a letter (hardening round S2, Q218). */
+export const SOURCE_RUN_WORDS = 8;
 /** A column needs this many cells (§17.1 (2) (vi): "one field's string values across three or more records"). */
 export const COLUMN_CELLS = 3;
 
@@ -43,6 +48,8 @@ interface Found {
   key: string;
   words?: readonly string[];
 }
+
+const HOLDS_LETTER = /\p{L}/u;
 
 const push = (m: Map<number, string[]>, line: number, text: string): void => {
   const a = m.get(line);
@@ -142,6 +149,8 @@ export function checkTexts(rel: string, t: FileTexts, list: DenyList): Found[] {
     out.push({ hit: { file: rel, line, check, ...extra }, key, ...(words === undefined ? {} : { words }) });
   };
   const dg = list.digester;
+  const runWords = isSourcePlace(rel) ? SOURCE_RUN_WORDS : 0;
+  const lineWords = new Map<string, ReadonlySet<string>>(); // `<line> <list id>` → the words of that line hit
   const listCheck = (line: number, where: 'line' | 'column', words: Iterable<string>): void => {
     const byList = new Map<number, string[]>();
     for (const w of new Set(words)) {
@@ -156,7 +165,11 @@ export function checkTexts(rel: string, t: FileTexts, list: DenyList): Found[] {
     const ids = [...byList.keys()].sort((a, b) => a - b);
     for (const id of ids) {
       const ws = byList.get(id) as string[];
-      if (ws.length >= LIST_HIT_WORDS) add(line, 'list', [...ws].sort().join(' '), { where, list: id }, ws);
+      if (ws.length < LIST_HIT_WORDS) continue;
+      const at = `${line} ${id}`;
+      if (where === 'line') lineWords.set(at, new Set(ws));
+      else if (ws.every((w) => lineWords.get(at)?.has(w) ?? false)) continue; // that line's hit already (K6-3)
+      add(line, 'list', [...ws].sort().join(' '), { where, list: id }, ws);
     }
   };
   const lineNums = [...t.lines.keys()].sort((a, b) => a - b);
@@ -181,7 +194,8 @@ export function checkTexts(rel: string, t: FileTexts, list: DenyList): Found[] {
           }
           let q = p;
           while (q < listed.length && listed[q]) q += 1;
-          if (q - p >= TRIGRAM_RUN) add(line, 'trigram', toks.slice(p, q + 2).join(' '));
+          const run = toks.slice(p, q + 2);
+          if (q - p >= TRIGRAM_RUN && run.filter((t) => HOLDS_LETTER.test(t)).length >= runWords) add(line, 'trigram', run.join(' '));
           p = q;
         }
       }
@@ -228,7 +242,7 @@ export function scanTree(o: ScanOptions): ScanReport {
   const found: Found[] = [];
   for (const { rel, mode } of files) {
     const bytes = readFileSync(join(o.root, rel));
-    if (o.list.files.has(o.list.digester.bytes(bytes))) found.push({ hit: { file: rel, line: 0, check: 'file' }, key: rel });
+    if (bytes.length > 0 && o.list.files.has(o.list.digester.bytes(bytes))) found.push({ hit: { file: rel, line: 0, check: 'file' }, key: rel });
     const t = fileTexts(rel, mode, bytes);
     byMode[t === null ? 'bytes' : mode] += 1;
     if (t !== null) found.push(...checkTexts(rel, t, o.list));

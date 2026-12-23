@@ -43,6 +43,40 @@ describe('kernel-boundary', () => {
     expect(scanText(PROBE, read('pass-geometry.ts'))).toEqual([]);
   });
 
+  // Hardening round S2 (L15, M0-s-01's note N-4): a regular expression is read as a string; before the round none was.
+  it('reports a town noun inside a regular expression at its line, its escapes no part of a word', () => {
+    const text = [
+      '// a comment may say /street/',
+      'export const re = /street/;',
+      'export const word = (s: string): boolean => /\\bwalls?\\b|\\u0020(?<gate>\\d+)\\x20town/iu.test(s);',
+      'export const geometric = /\\bring\\s+plotline\\b/;',
+      'export const half = (a: number): number => a / 2 / 1;',
+      '',
+    ].join('\n');
+    expect(scanText(PROBE, text).map((h) => `${h.line} ${h.kind} ${h.noun}`)).toEqual(['2 string street', '3 string wall', '3 string gate', '3 string town']);
+    const r = checkKernelBoundary(PLAT, { allow: ALLOW, extra: [{ rel: PROBE, text }] });
+    expect(r.ok).toBe(false);
+    expect(linesOf(r.problems, PROBE)).toEqual([2, 3, 3, 3]);
+    expect(r.problems[0]).toBe(`${PROBE}:2: town noun "street" in a string (not in the allowlist; e.g. "/street/") — @plat/kernel names geometry, not towns; rename it or add a reasoned row to tools/lint/kernel-boundary.allow.json`);
+    expect(r.problems.filter((p) => !p.startsWith(`${PROBE}:`))).toEqual([]);
+  });
+
+  it('reports a town noun behind an escape of a string or a template at its line, the escape no part of a word', () => {
+    const text = [
+      "export const a = '\\nstreet';",
+      'export const b = (n: number): string => `\\twalls ${n}\\u{a}gate\\x20`;',
+      "export const c = '\\u0020town';",
+      "export const d = '\\street \\\\river';", // `\s` escapes nothing; an escaped backslash, then a word
+      "export const e = '\\nring \\band \\tile';", // `ring`, `and` and `ile` behind their escapes: no town noun
+      '',
+    ].join('\n');
+    expect(scanText(PROBE, text).map((h) => `${h.line} ${h.kind} ${h.noun}`)).toEqual(['1 string street', '2 string wall', '2 string gate', '3 string town', '4 string street', '4 string river']);
+    const r = checkKernelBoundary(PLAT, { allow: ALLOW, extra: [{ rel: PROBE, text }] });
+    expect(r.ok).toBe(false);
+    expect(linesOf(r.problems, PROBE)).toEqual([1, 2, 2, 3, 4, 4]);
+    expect(r.problems.filter((p) => !p.startsWith(`${PROBE}:`))).toEqual([]);
+  });
+
   it('fails one more use of an allowed noun in an allowed file', () => {
     const rel = `${KERNEL_SRC}/arr/kerb.ts`;
     const text = `${readFileSync(join(PLAT, rel), 'utf8')}\nexport const kerbExtra = 0;\n`;
@@ -82,5 +116,7 @@ describe('kernel-boundary', () => {
     const r = vocabularyProblems(PLAT, loose);
     expect(r.problems).toEqual([]);
     expect(r.slack).toHaveLength(1);
+    // the check's own verdict, not only the half's (hardening round S2; L14, M0-s-01's note N-2)
+    expect(checkKernelBoundary(PLAT, { allow: loose })).toEqual({ ok: false, problems: r.slack });
   });
 });

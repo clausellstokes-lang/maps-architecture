@@ -1,0 +1,334 @@
+{
+ "M1-doc-01": {
+  "creates": [
+   "@plat/model:canonicalForm",
+   "@plat/model:canonicalBytes",
+   "@plat/model:documentDigest",
+   "@plat/model:manifestOf",
+   "@plat/model:writeManifest",
+   "@plat/model:readManifest",
+   "@plat/model:manifestVersions",
+   "@plat/model:checkManifestVersions",
+   "@plat/model:ManifestIssue"
+  ],
+  "commands": []
+ },
+ "M1-doc-02": {
+  "creates": [
+   "@plat/model:SnapshotState",
+   "@plat/model:EncodedSnapshot",
+   "@plat/model:StoredChunk",
+   "@plat/model:FieldCopy",
+   "@plat/model:FIELD_COPY_CELL_M",
+   "@plat/model:encodeSnapshot",
+   "@plat/model:decodeSnapshot",
+   "@plat/model:chunkHash",
+   "@plat/model:packContainer",
+   "@plat/model:unpackContainer",
+   "@plat/model:PlatContainer",
+   "@plat/model:ContainerFault"
+  ],
+  "commands": []
+ },
+ "M1-pack-01": {
+  "creates": [
+   "@plat/tables:SHIPPED_PACKS",
+   "@plat/tables:PACK_CAP_BYTES",
+   "@plat/tables:PackResolution",
+   "@plat/tables:PackSetIssue",
+   "@plat/tables:loadSettingPack",
+   "@plat/tables:packHash",
+   "@plat/tables:packSetOf",
+   "@plat/tables:resolvePackSet",
+   "@plat/tables:packContentBytes",
+   "@plat/tables:admitPackContent"
+  ],
+  "commands": []
+ },
+ "M1-port-04": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-port-10": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-rec-01": {
+  "creates": [
+   "@plat/model:RECIPE_KEYS",
+   "@plat/model:RecipeRequest",
+   "@plat/model:RecipeDefaults",
+   "@plat/model:RecipeIssue",
+   "@plat/model:createRecipe",
+   "@plat/model:checkRecipe",
+   "@plat/model:recipeBytes",
+   "@plat/model:recipeDigest",
+   "@plat/model:recipeDeltaOf",
+   "@plat/model:recipeFromDelta",
+   "@plat/model:isDefaultRecipe",
+   "@plat/model:fallbackSeed",
+   "@plat/model:derivationSeed"
+  ],
+  "commands": []
+ },
+ "M1-rec-02": {
+  "creates": [
+   "@plat/tables:OverrideLayer",
+   "@plat/tables:RowOrphan",
+   "@plat/tables:ResolvedParam",
+   "@plat/tables:ResolvedTables",
+   "@plat/tables:OVERRIDE_ORDER",
+   "@plat/tables:applyRowOps",
+   "@plat/tables:resolveTables",
+   "@plat/tables:foldCreationLayers",
+   "@plat/tables:presetIssues"
+  ],
+  "commands": []
+ },
+ "M1-cli-01": {
+  "creates": [
+   "@plat/api:CliCommand",
+   "@plat/api:CliIo",
+   "@plat/api:PRODUCT_COMMANDS",
+   "@plat/api:runCli",
+   "@plat/api:cliUsage"
+  ],
+  "commands": [
+   "corepack pnpm plat generate --seed <n> --size <people>|--rung <TOWN|CITY|METROPOLIS> --water <none|coast|river|coast+river> --out <file.plat>",
+   "corepack pnpm plat export <file.plat> --format <svg|plat> --band <city|district> --out <file>",
+   "corepack pnpm plat export <file.plat> --recipe-only --out <file>"
+  ]
+ },
+ "M1-cre-01": {
+  "creates": [
+   "@plat/content:CreationPrefix",
+   "@plat/content:CreationIssue",
+   "@plat/content:creationPrefixOf",
+   "@plat/content:prefixAssignments",
+   "@plat/content:prefixClaims",
+   "@plat/content:foldCreationPrefix"
+  ],
+  "commands": []
+ },
+ "M1-doc-03": {
+  "creates": [
+   "@plat/model:OpenMode",
+   "@plat/model:OpenResult",
+   "@plat/model:ReadOnlyReason",
+   "@plat/model:OpenEnv",
+   "@plat/model:SavePlatOptions",
+   "@plat/model:rootCheck",
+   "@plat/model:savePlat",
+   "@plat/model:openPlat"
+  ],
+  "commands": []
+ },
+ "M1-doc-04": {
+  "creates": [
+   "@plat/model:FrozenView",
+   "@plat/model:FrozenDamage",
+   "@plat/model:isRunningVersion",
+   "@plat/model:openFrozen",
+   "@plat/model:frozenLabel",
+   "@plat/model:frozenCommand"
+  ],
+  "commands": []
+ },
+ "M1-doc-05": {
+  "creates": [
+   "@plat/model:DerivationInput",
+   "@plat/model:DerivationWriter",
+   "@plat/model:LifecycleBlock",
+   "@plat/model:ProvenanceColumns",
+   "@plat/model:ProvenanceRow",
+   "@plat/model:derivationRecordOf",
+   "@plat/model:derivationWriter",
+   "@plat/model:lifecycleBlock",
+   "@plat/model:provenanceColumns",
+   "@plat/model:provenanceBytes"
+  ],
+  "commands": []
+ },
+ "M1-host-02": {
+  "creates": [
+   "@plat/api:HostFlags",
+   "@plat/api:HostPort",
+   "@plat/api:HostOptions",
+   "@plat/api:GenerationHost",
+   "@plat/api:HostClient",
+   "@plat/api:HostRun",
+   "@plat/api:DEFAULT_HOST_FLAGS",
+   "@plat/api:createGenerationHost",
+   "@plat/api:connectHost",
+   "@plat/api:spawnHost"
+  ],
+  "commands": []
+ },
+ "M1-host-04": {
+  "creates": [
+   "@plat/api:QUERY_PAGE_BYTES",
+   "@plat/api:HitIndex",
+   "@plat/api:ViewQuery",
+   "@plat/api:createViewQuery",
+   "@plat/api:hitIndexOf",
+   "@plat/api:gazetteerPage",
+   "@plat/api:featuresInViewPage",
+   "@plat/api:hitAt",
+   "@plat/api:inViewPage"
+  ],
+  "commands": []
+ },
+ "M1-host-05": {
+  "creates": [
+   "@plat/api:DerivationPool",
+   "@plat/api:DerivationUnit",
+   "@plat/api:DerivationPoolOptions",
+   "@plat/api:PoolWorkerMessage",
+   "@plat/api:createDerivationPool",
+   "@plat/api:servePoolWorker"
+  ],
+  "commands": []
+ },
+ "M1-link-01": {
+  "creates": [
+   "@plat/export:LINK_MAX_CHARS",
+   "@plat/export:LinkInput",
+   "@plat/export:LinkResult",
+   "@plat/export:LinkRefusal",
+   "@plat/export:ParsedLink",
+   "@plat/export:linkOf",
+   "@plat/export:parseLink",
+   "@plat/export:recipeOfLink"
+  ],
+  "commands": []
+ },
+ "M1-port-01": {
+  "creates": [
+   "@plat/port:AdapterTools",
+   "@plat/port:AdapterDigest",
+   "@plat/port:AdapterRegistry",
+   "@plat/port:AdapterSelection",
+   "@plat/port:PopulationVerdict",
+   "@plat/port:createAdapterRegistry",
+   "@plat/port:selectAdapter",
+   "@plat/port:checkAdapterManifest",
+   "@plat/port:digestDossier",
+   "@plat/port:routePopulation",
+   "@plat/port:canonicalDigestText"
+  ],
+  "commands": []
+ },
+ "M1-town-01": {
+  "creates": [
+   "@plat/api:TownRow",
+   "@plat/api:TownTable",
+   "@plat/api:TownTableOptions",
+   "@plat/api:townTable",
+   "@plat/api:registerTownStages"
+  ],
+  "commands": []
+ },
+ "M1-host-03": {
+  "creates": [
+   "@plat/api:ApiHost",
+   "@plat/api:createPlatApi",
+   "@plat/api:shippedDefaults"
+  ],
+  "commands": []
+ },
+ "M1-host-06": {
+  "creates": [
+   "@plat/api:LAST_RESORT_TRIGGERS",
+   "@plat/api:RunOutcome",
+   "@plat/api:LastResortNet",
+   "@plat/api:LastResortStore",
+   "@plat/api:createLastResort",
+   "@plat/api:triggerOf",
+   "@plat/api:lastResortRecordOf",
+   "@plat/api:memoryLastResortStore"
+  ],
+  "commands": []
+ },
+ "M1-port-02": {
+  "creates": [
+   "@plat/port:SF_FP_INTEGRATION_2026_09_23",
+   "@plat/port:sfSettlementFacts",
+   "@plat/port:sfSiteFacts"
+  ],
+  "commands": []
+ },
+ "M1-port-03": {
+  "creates": [
+   "@plat/port:CreationResult",
+   "@plat/port:createDossierPort",
+   "@plat/port:creationOf",
+   "@plat/port:blueprintOfDigest",
+   "@plat/port:creationEventsOf"
+  ],
+  "commands": []
+ },
+ "M1-port-09": {
+  "creates": [
+   "@plat/port:KEY_LAW",
+   "@plat/port:NEVER_READ",
+   "@plat/port:ADAPTER_TOOLS",
+   "@plat/port:bindingKey",
+   "@plat/port:oneWaySeed",
+   "@plat/port:carriedFactsOf",
+   "@plat/port:factHash",
+   "@plat/port:bindingOf",
+   "@plat/port:dropNeverRead",
+   "@plat/port:inertText"
+  ],
+  "commands": []
+ },
+ "M1-port-08": {
+  "creates": [
+   "@plat/port:sfInstitutions",
+   "@plat/port:sfPeople",
+   "@plat/port:sfQuarters"
+  ],
+  "commands": []
+ },
+ "M1-doc-06": {
+  "creates": [
+   "@plat/bench:DocSizeRow",
+   "@plat/bench:docSizeHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- docsize"
+  ]
+ },
+ "M1-host-07": {
+  "creates": [
+   "@plat/api:ConsentPreference",
+   "@plat/api:ReportMapRequest",
+   "@plat/api:DefectRow",
+   "@plat/api:DefectQueue",
+   "@plat/api:defectSignature",
+   "@plat/api:ingestRecords",
+   "@plat/api:reportThisMap",
+   "@plat/api:firingRate",
+   "@plat/api:createPublicApi"
+  ],
+  "commands": [
+   "corepack pnpm bench -- lastresort-budget"
+  ]
+ },
+ "M1-port-05": {
+  "creates": [],
+  "commands": []
+ },
+ "M1-port-06": {
+  "creates": [
+   "@plat/bench:DossierFixtureRow",
+   "@plat/bench:DossierFixtureManifest",
+   "@plat/bench:DossierLiteRow",
+   "@plat/bench:readDossierManifest",
+   "@plat/bench:dossierLiteHarness"
+  ],
+  "commands": [
+   "corepack pnpm bench -- dossier-lite"
+  ]
+ }
+}

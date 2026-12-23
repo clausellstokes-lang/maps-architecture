@@ -750,8 +750,33 @@ Rules that make it the single spatial truth:
    vertex is created on an existing edge (a split foot, a crossing, every Steiner vertex) and cleared (a) by a promotion
    that makes it a coarse chain's own vertex — a prepared contact (§3.3 rule 3) or a stretch end (§3.4); (b) by a move
    of it, or of the nearest vertex beside it on a run it split, as §3.6's "split flag under moves" states; (c) by a
-   removal that breaks the run it split (demotion (b)). A promotion onto the route it already lies on (§3.6 candidate
-   (b)) keeps it. A chain's own shape vertices never carry it.
+   removal that breaks the run it split (demotion (b)) or leaves the vertex to its own chain alone (*The `shape` row*,
+   below). A promotion onto the route it already lies on (§3.6 candidate (b)) keeps it. A chain's own shape vertices
+   never carry it.
+
+   **The `shape` row (item 997).** A vertex can be both: a chain's own point — the vertex one of its input points became
+   (§3.6), or one where its path bends by more than 0.71 cm off the line between its neighbouring own vertices — that
+   the chain passes through, standing on a split vertex where any other entity meets it, along both sides (§3.11's
+   collinear overlap), along one, or crossing there. It keeps the flag and carries a vertex row `(shape, entity)` naming
+   the chain's entity: the row holds the vertex while the chain passes through it (dissolution's "no vertex role"), and
+   when the chain is removed the row goes with it and the flag restores the other chain's edge exactly. `insertChain`
+   writes the row at the chain's commit, on every own point of the chain that carries the flag, where the entity's rows
+   stand on exactly two of the vertex's edges and another entity has a row on any of its edges, on the chain's two or
+   beside them — whatever the vertex's degree (a chain of several entities writes one row for each that meets this) —
+   when this insertion laid one of the two edges or gave it the entity's row: a chain given again is the run it already
+   has, and writes nothing (§3.6). A
+   batch settles the row between steps (b) and (c) of the demotion below (a `rekey` runs these steps too, for the rows
+   it moves between entities), and at its commit wherever it cleared the flag (a move included): it strips the row when
+   the entity's rows are left on fewer than two of the vertex's edges, or when the vertex has lost its flag; when the
+   vertex is left with exactly two edges and no other entity's row on either, it strips the row and clears the flag with
+   it — the vertex is then the chain's own shape vertex, as if the chain had been inserted alone; otherwise the row
+   stays (another chain still along a side, or meeting the vertex; or the chain's own second entity: the rows of a chain
+   of several entities, each another entity to the next, stay with the flag where the chain is left alone, and go as its
+   entities do). A row of level m is written and settled in the level-m view: only the vertex's edges of level m or
+   coarser, and their rows of level m or coarser, count, because a coarse level's digest may not depend on whether a
+   finer level was derived. So every `shape` row stands on a split vertex its entity passes, where a third edge or
+   another entity's row is (§3.10). The guard is stated for a chain inserted onto or across another chain's run and
+   removed whole or by a stretch through the point.
 
    **Levels follow the rows — demotion (J-K28).** A row is added at the adding batch's level and never at a level
    coarser than its edge or vertex (a coarser chain never shares a finer edge, §3.6; promotion is the only way a vertex
@@ -762,14 +787,18 @@ Rules that make it the single spatial truth:
      shore stretch, left with its `way` row when a moved river takes the `shore` and `bank` rows, becomes L1, as does a
      wall on an old bank, so the L0 view stays land and water only (rule 1);
    * (b) *flags:* a `split` vertex keeps its flag only while a run it split survives the batch whole — a pair of its
-     incident edges of its lowest incident level that carried identical rows of that level before the batch still
-     exists after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
+     incident edges of its lowest incident level that it lies on (within the hot pixel, 0.71 cm, of a segment joining a
+     vertex of the run on one side of it to one on the other: the two edges of a chain's own corner are no such pair)
+     and that carried identical rows of that level before the batch (the rows the batch strips left out) still exists
+     after it, at one level, with identical rows (a crossing has two such pairs, a T-junction one); otherwise the
      flag is cleared (where a quay left the old shore stretch it shared, that point becomes a shape vertex of the quay; a
      quay that shared the whole stretch on both sides of a street end keeps that end restorable). A vertex from which
-     the batch strips its last vertex role row other than knot rows loses its kernel `pinned` flag, since a pin guards
+     the batch strips its last vertex role row other than knot rows and `shape` rows loses its kernel `pinned` flag,
+     since a pin guards
      the feature its role names (a gate, a junction, a portal, a deck, gate, weld or anchor end; §3.4 `pinVertices`) —
      so the bank vertices of a deck F-REDERIVE removes become plain vertices of their way, keeping any knot row, and a
-     water gate's bank vertex left on an unchanged shore can dissolve;
+     water gate's bank vertex left on an unchanged shore can dissolve; a `shape` row names no feature: it neither keeps
+     a pin alive nor drops one. The `shape` rows are settled next (*The `shape` row*, above), before (c);
    * (c) *vertices,* in canonical order (y, then x), each reading the levels the earlier ones left: a vertex with no
      incident edge and no vertex role row of its level or coarser takes the lowest level among its incident edges and
      vertex role rows (with neither it is freed) — as an old shore stretch's L0 vertices do. A deck's bank vertex left
@@ -906,12 +935,14 @@ Rules that make it the single spatial truth:
 7. **Roles, not a single type.** Each edge pair and each vertex carries a small sorted set of `(role, entity, level,
    ordinal)` rows from the **role registry** (a versioned data table); an output that reads a set in order — a digest
    (§6.2), a contact name's entity (below) — reads it by the role's rank in the registry and then the entity's address
-   id, never by an interned handle, whose value depends on the order in which a session interned it.
+   id, never by an interned handle, whose value depends on the order in which a session interned it. The registry is
+   append-only: a later version appends rows at the next id and the next rank, so a later row reads after every earlier
+   one.
 
    | kind | roles (**structural** in bold; *indexed* — rows carry an ordinal — in italics) |
    |---|---|
    | edge | **`way`**, `kerb`, `corridor_split`, `band`, **`wall`**, **`wall_gate`**, **`shore`**, **`bank`**, **`border`**, **`margin`**, `field_bound`, `district_bound`, `plot_line`, `party_wall`, `frontage`, `access`, `yard_part`, `claim`, **`reserved`** (a reservation's boundary before growth, §4.2 S3), **`setback`** (the L1 line bounding a wall strip, §4.8), **`deck`** (below), `green_line` (hedgerows on L3 field boundaries; avenue and street-tree rows are `Greenery.along` records, not edges, §2.7), `treatment` (a plot edge's fence, hedge, wall or railing as an attribute row), *`gate_opening`* (the sub-edge of a treated plot edge left open for a gate, one ordinal per gate), **`tunnel`**, **`gallery`** (the centreline of an underground system's gallery or an undercity's walkway, rule 1; item 65), **`chamber_wall`** (a chamber's closed outline chain, rule 1; item 65), **`passage`** (structural, non-indexed, on `site` parts: the tunnel role's twin, its half-width answered by the site kernel's `SpineWidths` callback — `passage.widthCm[widthClass] ÷ 2 + wallCm`, V14 §1.1 — so `corridorUnion` reads a site's widths as the sewer's; `chamber_wall`, `access_point`, `link_end` and `margin` are reused on `site` parts; appended without digest change, K5, read only from M-SITE-A; file k item 602), **`rim`** (a sky island's rim, rule 1; volume 5), `invisible` |
-   | vertex | `junction`, `tower`, `gate`, *`entrance`* (one row per entrance of a building's entrance set, `('entrance', building id, i)`, §2.6, item 29), `portal`, *`attach`*, *`anchor`*, *`weld`*, *`deck_end`*, *`gate_end`*, *`composition`* (a stored stage-3 composition's boundary points, §2.6), `access_point` (an `AccessPoint`'s vertex on its underground element — a tunnel's or a gallery's kerb, a chamber's wall, a sewer dwelling's side or rear wall, II.7.4 — distinct from the `access` edge role), *`link_end`* (`('link_end', link id, 0 \| 1)`: an `UndergroundLink`'s end, one vertex in each of the two parts it joins, §2.7; item 65), *`raised_foot`* (`('raised_foot', way id, 0 \| 1)`: a raised way's foot i, one vertex on ground part 0 and one at its spine's end on the way's own part, as `link_end`, §2.7 `RaisedWayRecord.feet`; g item 110 (b)), `sky_access` (a `SkyAccess`'s vertex on its island, volume 5), and one knot role per profiled attribute, all *indexed*: *`width_knot`*, *`base_knot`*, *`invert_knot`*, *`bank_knot`*, *`shore_class_knot`*, *`retaining_state_knot`* (`RetainingWall.state`), *`wall_state_knot`* (`Enceinte.condition`), *`wall_material_knot`* (`Enceinte.conditionMaterial`), *`wall_epoch_knot`* (`Enceinte.conditionEpoch`), *`wall_class_knot`* (`Enceinte.stretchClass`, g item 106 (c)), *`wall_order_knot`* (`Enceinte.laidAt`), *`deck_order_knot`* (`RaisedWayRecord.courseAt`; both §2.7's laws' *Order*) |
+   | vertex | `junction`, `tower`, `gate`, *`entrance`* (one row per entrance of a building's entrance set, `('entrance', building id, i)`, §2.6, item 29), `portal`, *`attach`*, *`anchor`*, *`weld`*, *`deck_end`*, *`gate_end`*, *`composition`* (a stored stage-3 composition's boundary points, §2.6), `access_point` (an `AccessPoint`'s vertex on its underground element — a tunnel's or a gallery's kerb, a chamber's wall, a sewer dwelling's side or rear wall, II.7.4 — distinct from the `access` edge role), *`link_end`* (`('link_end', link id, 0 \| 1)`: an `UndergroundLink`'s end, one vertex in each of the two parts it joins, §2.7; item 65), *`raised_foot`* (`('raised_foot', way id, 0 \| 1)`: a raised way's foot i, one vertex on ground part 0 and one at its spine's end on the way's own part, as `link_end`, §2.7 `RaisedWayRecord.feet`; g item 110 (b)), `sky_access` (a `SkyAccess`'s vertex on its island, volume 5), and one knot role per profiled attribute, all *indexed*: *`width_knot`*, *`base_knot`*, *`invert_knot`*, *`bank_knot`*, *`shore_class_knot`*, *`retaining_state_knot`* (`RetainingWall.state`), *`wall_state_knot`* (`Enceinte.condition`), *`wall_material_knot`* (`Enceinte.conditionMaterial`), *`wall_epoch_knot`* (`Enceinte.conditionEpoch`), *`wall_class_knot`* (`Enceinte.stretchClass`, g item 106 (c)), *`wall_order_knot`* (`Enceinte.laidAt`), *`deck_order_knot`* (`RaisedWayRecord.courseAt`; both §2.7's laws' *Order*); and the kernel-internal `shape` (`('shape', entity, 0)`: a chain's own point on a split vertex it passes through once and another entity meets, rule 3; written by `insertChain` alone and kept or stripped by every batch — no stage, record or caller writes or names it; not indexed; registry version 2) |
 
    * **Structural and partition roles.** A structural edge role is never removed by a sliver absorption or a face merge
      (§3.6), and §5.3's crossing invariant finds deck edges by their role; every other edge role is a partition role. A
@@ -1061,8 +1092,8 @@ the water to each garden are drawn from those links (§8.2), never stored. *Writ
 climate row's chance, likelier with no other water (§4.2 S0 and S1), by a dossier's `oasis_water` (§7.7, its DR row
 citing DR1), and by T2 `ground`'s point-and-level form with its spring flag (§7.1), which adds or removes the water body
 with its grove and gardens in one event. *Read* as water by every rule that reads water — the water pull on the growth
-field (§4.2 S3, §4.4), the prosperity field's water term (§4.5), wells and fountains by ground yield (§4.7 S10b), mills,
-water trades, bathhouses, the aqueduct's supply, the island and underground rules — the pull weighted by `spring.flow`;
+field (§4.2 S3, §4.4), the prosperity field's water term (§4.5), wells and fountains by ground yield (§4.7 S10b), water
+mills, water trades, bathhouses, the aqueduct's supply, the island and underground rules — the pull weighted by `spring.flow`;
 volume 6's failing spring lowers `flow` over epochs (V06). *Persisted* as the fields; *regenerated* with the site by S1 (a hand-made or
 dossier-made oasis is re-applied from its event); *undone* by its event's undo record (§7.4's T2 row); *migrated*: absent
 `spring` is a body with no spring, absent `fedBy` a grove or garden fed by none. A sky island's water is volume 5's:
@@ -1389,7 +1420,7 @@ interface Building {
   composition?: Composition /* stage 3: lazily generated rung by rung (the elaboration record and cache, §2.8, §2.9), stored only when edited — the first composition or plan edit stores it (§7.1); its streams derive from the building's lineage with each rung's own reroll (§6.1) */;
   assignment?: AssignmentRef; drift?: DriftBounds; lifecycle: Lifecycle;   // no occupants list (J-A28.29): the housed are households (with a workplace's live-in dwelling), those who work there §10's Posting records
 }
-type BuildingClass = string;   // a row id of the roster's class table `roster.classes` — §10.2's BuildingClassRow.id, compiled by V11 §2.3 from V11 §3.5's town and city classes (hovel, row_house, cottage, house, town_house, manor, inn, workshop, warehouse, chapel, church, great_temple, castle, tower_house, watermill, farmstead, shack, tent, lean_to_shelter — item 70's cluster structures, named apart from the `lean_to` frontage treatment — …) and V07 §2.4's village classes, keyed `v.<id>` (V11 §2.9): the one vocabulary Building.class, BuildingInput.cls, ClassRules.pick, Use.cls (§2.7), §2.5's allocation rows' `cls`, §2.9's Find kind chips (`FindChip`), §4.7's Designation.cls, Designation.use and PlacementItem.cls, §4.11's build and rebuild and §7.1's RosterLine.cls name; a template family (hall, tower, mill …, V11's templateFamily) is never a class
+type BuildingClass = string;   // a row id of the roster's class table `roster.classes` — §10.2's BuildingClassRow.id, compiled by V11 §2.3 from V11 §3.5's town and city classes (hovel, row_house, cottage, house, town_house, manor, inn, workshop, warehouse, chapel, church, great_temple, castle, tower_house, watermill, windmill, horsemill, farmstead, shack, tent, lean_to_shelter — item 70's cluster structures, named apart from the `lean_to` frontage treatment — …) and V07 §2.4's village classes, keyed `v.<id>` (V11 §2.9): the one vocabulary Building.class, BuildingInput.cls, ClassRules.pick, Use.cls (§2.7), §2.5's allocation rows' `cls`, §2.9's Find kind chips (`FindChip`), §4.7's Designation.cls, Designation.use and PlacementItem.cls, §4.11's build and rebuild and §7.1's RosterLine.cls name; a template family (hall, tower, mill …, V11's templateFamily) is never a class
 type MassingFamilyId = 'single'|'L'|'T'|'H'|'U'|'cross'|'plotRing'|'towerHouse'|'regularCourt'|'starCourt'|'chordArc'|'rectCourt'|'gridWalk'|'row'|'template'|'axisLocked'|'baseOutline'|'shelter'|'drawn'|'stepped'|'ovalCourt';   // each family's meaning is V02 §2.1's; declared here because DriftBounds and MassingRef, which base rules read, use it
 interface MassingRef {   // the fields' writers and readers are V02 §2.1's; the base reads `entrance` (Entrances rule 1) and `family` (DriftBounds)
   family: MassingFamilyId; row: string /* the CompositionRow key the resolution chain reached (V02 §3.2 step 2) */; grammar: string /* the composition.json version it read */;
@@ -2354,7 +2385,7 @@ interface Greenery { id: Id; kind: 'park'|'garden'|'formal_garden'|'orchard'|'gr
   overrides?: InstanceOverride[]; lifecycle: Lifecycle }
   // tree instances are generated at render and never stored (§8.1, §8.10); overrides are `instance` events (§7.1) whose current positions `overrides` holds (§7.4)
 interface LandUse { id: Id; kind: 'arable'|'strip_field'|'meadow'|'pasture'|'commons'|'orchard'|'vineyard'|'coppice'|'wildwood'|'quarry'|'claypit'|'mine'|'lumber'|'fishery'|'saltpan'|'marsh'|'reserve'|'garden' /* item 111: an oasis's irrigated garden */;
-  face: FaceRef /* L3 faces — inside the hinterland's blocks: furlongs and woods (§4.9; the outside plots are Plot records) — and wherever a reclaim or a course shift leaves land, in the town too (§2.3) */; owner?: Id; furrowAxisCdeg?: number; crop?: string /* from the era / region crop table */; livestock?: string; rotation?: { scheme: string; slot: number };
+  face: FaceRef /* L3 faces — inside the hinterland's blocks: furlongs and woods (§4.9; the outside plots are Plot records) — and wherever a reclaim or a course shift leaves land, in the town too (§2.3) */; owner?: Id; furrowAxisCdeg?: number; crop?: string /* from the era / region crop table */; livestock?: string; workStock?: true /* item 993: the field keeps plough teams and draught animals — written by the land-use claim (V07 §3.9 (2)), derived, no edit of its own; absent: none */; rotation?: { scheme: string; slot: number };
   reclaimed?: { from: 'marsh'|'foreshore'; epoch: number } /* item 25: ground won from water by a reclaim conversion (§2.3, §4.11) — a trace the style sheet may draw */;
   source?: Id /* a `fallen_island` decoration whose rubble this `quarry` works (V05 §3.16): a surface rubble working that sources no underground quarry system, no mine–cavern breach and no dig-down draw (II.7.6) */;
   fedBy?: Id /* item 111: a garden's spring-fed WaterBody (§2.3); item 128: any irrigated field's or garden's feeding `irrigation` channel — irrigated land only where a channel reaches */; lifecycle: Lifecycle }
@@ -4301,7 +4332,7 @@ rules are checked, or rejected whole — which is what removes the whole-map ret
 | straight skeleton | **build** (§3.8; J-K5) | none adopted: no permissive, mature JS/TS skeleton that could be held to §3.8's numeric contract is known; CGAL's fails on licence (GPL, outside §17.4's permissive-only production closure), stack and one engine (a C++ library is not the TypeScript kernel every host runs, D-4, and its doubles could not be byte-identical to §3.8's construction) (J-A21.31) | §3.8 |
 | OBB, convex hull, largest inscribed rectangle | **build**: monotone chain + rotating calipers; LIR sampled deterministically over four candidate axes — OBB long axis, frontage normal, ± 45° (G-R13) | — | `obb` (§3.4) |
 | best-fit regular polygon | **build** `regularFit` (J-A45.31) | — | the regular fit (§3.4) |
-| Delaunay / Voronoi | **adopt** | `delaunator` (ISC), `d3-delaunay` (ISC) | duplicate points merged first; used only for site sampling, Lloyd relaxation, field seeds and medial axes — never as the street source (S4's routing lattice is `hexLattice`, §3.4); edges §3.11 |
+| Delaunay / Voronoi | **adopt + build** | `delaunator` (ISC); the Voronoi dual ours (§3.8) | duplicate points merged first; used only for site sampling, Lloyd relaxation, field seeds and medial axes — never as the street source (S4's routing lattice is `hexLattice`, §3.4); edges §3.11 |
 | Poisson-disc / blue noise | **build**: Bridson with **k = 50 candidates, all evaluated**, each drawn in §8.10's candidate annulus (`poisson.annulus`) about its active point, on a torus — the sampler of four builds as their code reads (MFCG 12710731, VG 1.6.9, NG 1.2.2, Dwellings itch 17195045; P14; k = 50 as `_critic.md` C2 measured; their "warp" is the tile's wrap-around; G-P17) — run at product build time to make §8.10's stamp tiles; per-instance placement: §8.10 | — | domain clipped to any polygon with holes; an empty domain returns empty; the sampler is never warped: a ragged wood edge thins the stamped points (§4.9, §8.10; COV-VG-WC3) |
 | noise (fBm, domain warp, ridged) | **adopt + build** | `simplex-noise` (MIT); seeding, fBm and warp ours | seeded from sub-streams (§6.1); octaves and lacunarity are table values (VG's 5-octave field, `_critic-vg-ng.md` V7) |
 | curves: Chaikin, centripetal Catmull-Rom → cubic, pinned-vertex Laplacian, Visvalingam–Whyatt, circular fillets | **build** | — | results re-enter through `insertChain`; smoothing committed geometry is a `warp` (§3.6); Visvalingam–Whyatt is the topology-preserving `simplify` (§3.4); a fillet is skipped when a leg is shorter than the chord |
@@ -4515,7 +4546,7 @@ interface CommitRecord {                 // returned by every commit; kernel-int
   moved: VertexId[] /* vertices a warp or smoothing moved, Steiner re-seats included: their incident edges are §3.10's moved edges */;
   promoted: VertexId[] /* finer vertices whose birth level this batch lowered (§2.2 rule 3) — contacts, prepared vertices, stretch ends */;
   demoted: { vertices: VertexId[]; edges: HalfEdgeId[] /* one half-edge per pair */ } /* birth levels this batch raised (§2.2 rule 3) */;
-  unflagged: VertexId[] /* vertices whose split flag or kernel pin this batch cleared other than by moving them — a prepared contact's or a stretch end's promotion, a broken run, a pin released by §2.2 rule 3 (b), an unmoved vertex beside which a move displaced its run (§3.6) */;
+  unflagged: VertexId[] /* vertices whose split flag or kernel pin this batch cleared other than by moving them — a prepared contact's or a stretch end's promotion, a broken run, a pin released by §2.2 rule 3 (b), a vertex a `shape` row's settlement left to its own chain (rule 3), an unmoved vertex beside which a move displaced its run (§3.6) */;
   owners: Id[] /* entities whose faces changed */; roles: RoleKey[] /* (role, entity, ordinal) keys whose chains changed */;
   warnings: Warning[] }
 ```
@@ -4537,6 +4568,39 @@ failure class (§5.2); `repair` (tier 2) first runs the kernel's local repair on
 face below its class floor (§3.6) — checks again and rejects as `reject` does if a failure remains; `downgrade`
 (tier 4) commits nothing and returns the code for the stage's ladder to take its simpler-primitive rung. An edit's
 batches use `reject`; their dry run reports the code (§7.1).
+
+**The savepoint and the dry run (O(change)).** Every store into an arena column passes one door, `arena/write.ts`: one
+typed setter per column, which records (column, slot, old value) in the arena's undo log while a batch is open on the
+arena. Every replacement of a column's array or of a table's object — a growth, a hash table's rehash, the hole pool's
+compaction — is one entry of that log holding the replaced array or object, which an undo puts back whole, so capacity
+returns to the mark's; the entries logged before it then undo into the array they were logged against. Every index
+write — a grid insert or delete, a tombstone added — is one entry of the batch's index log, an insert and a delete
+holding the grid entry it replaced or removed. At a **mark** the slot counters (top, free and live), `holesTop`, the
+version, the frame, the counts of the role-head, owner and handle tables, the index's partition list and each level's
+static and tombstone lists' lengths, and the index's work counts are saved by value, never logged; the journals, the
+chain journal and the log's lists are cut to their marked lengths, and the warnings and the log's owners, roles and
+removed keys are restored from copies taken at the mark, never cut by length (a warning counts by code in place). A
+**frame** is a mark: the batch's frame when the batch opens, an op's (`opSave` in the multi-cut partitioners and
+`splitFace`) and a dry run's (the kerb read's, through `opSave`) above it. **Undo to a mark** applies the log's entries
+from its end, cutting the log past each entry as soon as it is undone — so an undo a throw interrupts is resumed by an
+older frame's undo and never re-applies an entry — and puts the saved values back: it costs O(entries since the mark),
+what the op wrote, never the arena. An undo **discards** its frame and every frame opened after it; a frame its caller
+drops is committed into its parent (its entries stay, undone with the parent's or kept by the commit); an undo of a frame
+already undone or discarded, or from another batch, is a programming error that throws and changes nothing (the LIFO
+rule session round S7 states for images; C-0299 is the restore generation). The grid entries an undo puts back carry
+their partitions' grid shares with them, and a partition made inside a frame is truncated after the frame's writes are
+undone, so index freshness (§3.10) holds: an entry put back is the entry that was there, a tombstone removed is the one
+the frame added. An undo inside an open batch moves neither the version nor the restore generation; no reader holds a
+slot stamp across an undo (a stamp read inside a frame still reads current after the undo, although its slot may be
+dead: the kerb read's faces are returned as plain data). A rejected batch, a thrown one and one that wrote nothing undo
+to the batch's frame and close its index log: the arena at its version (§2.2 rule 8) — a rejected or thrown batch undoes
+every store that passed the door, and nothing else. The commit record reads the before-values from the batch's frame: a
+slot at or above the frame's saved counter is fresh; below it, a column's first logged old value, or its current value
+where no entry names it. The **stage image** the pipeline runner takes before a stage and puts back after
+(`takeSavepoint` / `restoreSavepoint`) stays an O(arena) image: taken once a stage, it is the oracle the frames are tested
+against, the only restore that moves the restore generation (C-0299, C-0313), and it is put back only between batches
+(refused while a batch is open on the arena). The frames are kernel-internal at M0 (`mark` / `undoTo` in `tx/`, by path;
+`opSave` / `rollback` keep their names and callers, and no `dryRun` is offered): exporting them is a later public-API row.
 
 * **One level per transaction.** A batch creates vertices, edges, owners and roles of its own level only, plus the
   Steiner vertices, promotions and demotions of §2.2 rule 3; it may clear finer content inside its faces (`clearFiner`,
@@ -4646,14 +4710,19 @@ batches use `reject`; their dry run reports the code (§7.1).
   that exceeds its declared `workLimit` returns `E_WORK_LIMIT`. Counts are identical on a slow and a fast machine, so a
   budget can select a ladder rung without changing what the seed produces.
 * **The commit record** is the input of the batch-local invariants (§3.10), of index maintenance (below), of the display
-  list's dirty set (`faces`, `owners`; §8.1) and of the digest update — at commit the kernel re-hashes the leaves the
+  list's dirty set (`owners`, and `faces`, which lists every record a batch created, changed or removed at each level ≥
+  its own, a record re-parented by the re-walk (§3.6 step 5) or by the re-levelling of `removeEdges`, `retypeEdges` and
+  `clearFiner` among the changed; §8.1) and of the digest update — at commit the kernel re-hashes the leaves the
   batch touched (the per-level plat digests; the entity leaves of `owners` and `roles`) and the nodes on their paths to
   the root (§6.2, whose budget this maintenance keeps). Its `work` and its four counts are the batch's size for §13.2's
   cost-model test that a batch costs O(touched) (§3.10). An edit's undo record (§7.4) keeps, for `promoted`, their
   lattice points, former levels and flags and the anchor contact names promotion stripped; for `demoted`, the former
   levels; for `unflagged`, the flags it restores. The record is never persisted, because it holds arena slots. Commit
   granularity is part of every stage's declaration (§4.1), so the ≈ 48 s cost of per-insertion commits, and its
-  per-batch twin, cannot arise.
+  per-batch twin, cannot arise. Between two ops of a batch each level's live face records own disjoint rings:
+  `insertChain`, `removeEdges`, `retypeEdges`' `rekey`, `clearFiner` and `setOwner` each return — committed op or
+  refused — with no ring claimed by two live records, so `faceNeighbours` called between them reads one record per
+  region.
 
 **The derivation pool's overlays (J-K16).** The per-district stages that run in the pool (S10, S10b, S11, S12b; §4.1)
 use these transactions on **district overlays**, in five steps:
@@ -4861,7 +4930,10 @@ as exact topology, below); `removeEdges` and `clearFiner` the only doors for rem
 an existing vertex of its chain among them (§2.2 rule 5; items 245 and 575), `splitThrough` landing on that
 vertex — with `retypeEdges`' `rekey`, which moves rows between entities; `removeEdges` on a `VertexRef` the door for
 stripping one (an S8 portal whose lane is removed, §4.6; a tower `wallToWay` removes, §4.11; a profile writer's dropped
-knot); and `warp` the only door for moving existing vertices (a `moveVertex` edit is a `warp` whose field displaces one
+knot); the kernel-internal `shape` row (§2.2 rule 3) has no caller's door — `insertChain` writes it at a chain's commit,
+and it is stripped only by the re-levelling of `removeEdges` (by `ChainRef` or `StretchRef`), `clearFiner` and
+`retypeEdges` (`remove`, `rekey`) and by the commit of a batch that clears a split flag where it stands;
+and `warp` the only door for moving existing vertices (a `moveVertex` edit is a `warp` whose field displaces one
 vertex, resolved by `resolveVertexAt`; smoothing committed geometry is a `warp` whose field the smoother computes from
 the chain's current vertices). Every other writer is built from these, which is why planarity, `minEdge`, clearance and
 the kept-content rule are properties of this list rather than of every stage (§3.10). Each op has documented
@@ -4903,7 +4975,8 @@ resolves the ref at the batch's current state: each end must be a vertex of the 
 its lattice point — and both must lie on one part of it, else `E_DEGENERATE` (detail `stretch`); an end finer than the
 chain is first promoted to the chain's level (`W_PROMOTED`, listed in the commit record; its `split` flag cleared),
 because it becomes an end of the remaining parts. `removeEdges` then gives each remaining part of a profiled chain a cut
-knot at the stretch's end on its side (§2.2 rule 5) before the stretch's rows and its interior knot rows leave, so every
+knot at the stretch's end on its side (§2.2 rule 5) before the stretch's rows and its interior knot rows leave (a
+`shape` row of the chain at the stretch's vertices is then kept or stripped by §2.2 rule 3), so every
 remaining sample is unchanged; `rekey` cuts at the two ends as at any cut vertex. A removal that would leave a linear
 entity in more parts than it declares fails role consistency at commit (§3.10), so an operator that cuts a way in two
 first hands the far part to a new entity with `rekey` on that part's `StretchRef`. A cut end that is not yet a vertex is
@@ -4916,7 +4989,10 @@ transient arena's `TransientKey`, below); `resolve`, `resolveVertexAt`, `signatu
 plat's role rows, a `PlatKey` — role references exist only on plats. The arenas share no topology (§2.2 rule 2), so an
 op handed a slot of another arena is a programming error: every slot a caller holds comes from a result stamped with its
 `ArenaKey` and arena version (`Resolved`, a query result, a commit record, `ChainInsert.placed`), valid until that
-arena's next commit (§2.2 rule 5), and a debug build carries each such slot as a handle stamped with both and asserts,
+arena's next commit (§2.2 rule 5) — a copy of an arena, compacted on save or loaded (§3.9), is another arena state, on
+which no slot or stamp read on the original is current (the copy takes a fresh, process-local restore generation
+compared by equality only; nothing is stored in the block) —
+and a debug build carries each such slot as a handle stamped with both and asserts,
 wherever the slot is passed, that its key is the arena the call acts on — the transaction's `key` for an op and for a
 service handed a slot alone (`kerb`, `offsetFace`, `insetRing`, `sideRuns`, `sampleBoundary`, which read the open
 transaction's arena and are called only inside one), the `key` argument otherwise — and that its version is current. A
@@ -5130,10 +5206,13 @@ parts, so a chain that doubles back near itself attracts onto itself as onto any
    turn by the placement rule — the second at least `minEdge` from the first under (ii), a step across the sliver — or
    by the rule's endpoint fallback, and a corner below `minFaceAngle` this leaves on a mandatory chain commits with
    `W_ACUTE_CORNER` (item 130 (a)). An optional chain that would move more than `attractCm` this way is rejected with
-   `E_BELOW_MIN_EDGE`. A route never re-enters a vertex already on the chain's path: where a landing or an attraction
+   `E_BELOW_MIN_EDGE`. A route never re-enters a vertex already on its run's path: where a landing or an attraction
    would lead the segment back through such a vertex, the path is cut back to that vertex and routed on from it, so
    every committed run is a simple path or ring (§3.10's role consistency; §3.11). The cut is a function of the arena
-   and the input and moves nothing (item 130 (d)).
+   and the input and moves no existing vertex (item 130 (d)). The chain's earlier runs are existing geometry to a later
+   one: it may cross them, pass through their vertices and share their edges, and an edge two runs share carries the
+   chain's row once (item 130 (e)). Runs come from the input alone (step 1), never from the router. Whether the key
+   allows the branch that runs which meet leave behind is role consistency's to judge, at the commit.
 5. *Re-walk.* Only faces incident to touched edges are re-walked; face records, owners, parents and stage ranks are
    updated — a kept face is re-parented into the new face that contains it (§3.3); the commit record lists them.
 
@@ -5166,7 +5245,8 @@ that standing distance but the index, whose route-edge boxes cover it (§3.3).
 
 **Existing geometry wins, and no edge shorter than `minEdge` can be created.** An incoming chain vertex moves at most √2
 · `attractCm` ≈ 36.8 cm (onto an edge's endpoint from beside the edge), or by the corner bound of step 4 at an acute tip
-(at most 2 · √2 · `attractCm`), and a crossing that the placement rule's endpoint fallback moves onto the crossed edge's
+or at a corner of any angle whose path step 4 cuts back to a vertex (at most 2 · √2 · `attractCm`),
+and a crossing that the placement rule's endpoint fallback moves onto the crossed edge's
 nearer endpoint is held by the fidelity bound below; no existing vertex moves; an existing edge moves only by its hot
 pixel (≤ 0.71 cm) where a vertex is placed on it. Every edge a batch creates is one of four kinds, each at least
 `minEdge` long: (a) a chain segment between consecutive chain vertices — decimation and the merge rule keep them
@@ -5470,9 +5550,12 @@ typed downgrade:
 **Numeric contract (GEO-8).** Exact rational event times are impossible — edges move at unit speed, so event times
 involve the lengths √(dx² + dy²) of lattice edges. Event times are therefore computed in doubles with + − × ÷ √ only
 (identical on every IEEE engine; no transcendental), on coordinates relative to the polygon's bounding-box corner. Input
-is pre-cleaned by merging collinear vertices and by dropping spurs — exact zero-width spurs, and inexact ones whose
-shorter arm's end lies within `attractCm` of the longer arm (the lattice's own coincidence band, §3.6): every tip of a
-round removed at once, to a fixpoint, so the clean is a function of the ring alone; holes are supported. After the clean
+is pre-cleaned by merging collinear vertices and by dropping spurs — exact zero-width spurs, and inexact
+ones (a corner sharper than 5° whose shorter arm's end lies within `attractCm` of the longer arm, the lattice's own
+coincidence band, §3.6): every tip of a round removed at once, to a fixpoint, so the clean is a function of the ring
+alone, the same for every use. A round that would leave a ring fewer than three vertices or no area drops none of its
+inexact tips, and the bound below judges the ring; a hole that cleans away is dropped as a spur is, and an outer ring
+that cleans away takes its reader's downgrade. Holes are supported. After the clean
 the input must have no hole touching the outer ring or another hole (faces may have both, §3.10), and no corner sharper
 than the use's bound — 5° on either side for `roof` (an interior angle below 5° or above 355°: a 1 cm edit never flips a
 ridge, GEO-8), 1° for `spine` and `regions` (the engine's fold threshold, below which two edges are one direction): a
@@ -5480,7 +5563,18 @@ ring set that breaks either takes its reader's downgrade without running, so no 
 lattice's coincidence. The 1° bound for `spine` and `regions` was ruled by the session 2026-10-14 (N-61 (7)), vetoable
 by the owner; the earlier 5° for every use stands as history (item 130 (f)). Events closer than 1 mm in offset time and
 1 cm in position are coalesced into one multi-edge event; ties are broken by the input vertex's index in the ring,
-canonicalised to start at its lowest-leftmost vertex. The event queue runs under a work limit of 4 · (n + r) + 64 events
+canonicalised to start at its lowest-leftmost vertex.
+The wavefront is read in turn, a later reading only where no graph of an earlier one passes the validator below, so it
+moves no output an earlier one gives. *Strict:* an event joins what coincides with it at the engine's coincidence scale
+(10⁻⁹ of the rings' extent, at least 10⁻⁵ cm) and the near misses within 1 mm, and the 1 cm is applied to the finished
+graph. *Tolerant:* besides, a vertex next to an event's vertices that stands within 1 cm of its point joins it, and
+where the angular order at a node does not alternate, two edges within 1° of one direction are swapped, the most nearly
+parallel pair first, if that makes it alternate. *Coalescing:* besides, both tolerances are read at the event itself —
+every edge collapse that close to the earliest event joins it, and a split whose point lies within 1 cm of an end of the
+edge it meets is that end vertex's event; a split is a candidate only up to the earliest event found so far plus that
+scale. A face no reading validates reports the first reading's failure, and all its readings share one work limit, each
+running under what the earlier ones left.
+The event queue runs under a work limit of 4 · (n + r) + 64 events
 for n vertices and r reflex vertices — a correct run needs at most about n + r — and exceeding it is `E_WORK_LIMIT`, a
 count and never a timeout. The law is the floor of the `skeleton.events` row at every version (§5.1 (5); item 130 (g)).
 
@@ -5510,7 +5604,8 @@ connected and has exactly h independent cycles for h holes (a tree only when the
 the four, `E_WORK_LIMIT`, or an input the numeric contract refuses takes the reader's downgrade, reported `W_DOWNGRADE`
 and handled as F-SKELETON (§5.2): a **plain roof** is the footprint drawn and exported without ridge or hip lines, its
 heights unchanged (MFCG's own behaviour when its gable pass fails); a **sampled medial axis** is a Voronoi of boundary
-samples at 1 m (`sampleBoundary`) via `d3-delaunay`, pruned by clearance. Never a crash, never a roof line outside its
+samples at 1 m (`sampleBoundary`), the dual of `delaunator`'s triangulation with circumcentres of
+our own (+ − × ÷ only), pruned by clearance. Never a crash, never a roof line outside its
 footprint and never unvalidated output.
 
 **Confirmation at M0 and the pre-decided fallback.** M0 (a) runs §13.1's skeleton fixtures and the B-CITY-lite corpus of
@@ -5542,7 +5637,9 @@ seen by several levels — a kerb, a plot line, a shore — is written once:
 No per-level digest is stored (§2.9 step 3). The ordinal and stage-rank columns — 2 bytes per role row, 1 byte per face
 — are ≈ 0.45 MB raw at CITY, almost all of it zero ordinals and a handful of repeated ranks that the document's
 compression removes; §2.9's document-size test measures the result at M1. An arena that holds only its outer ring
-writes its level-≤ 1 chunk alone and loads to that one face.
+writes its level-≤ 1 chunk alone and loads to that one face. Each chunk names the role registry version it was written
+under; a load reads a chunk of that version or an earlier one (rows are append-only, §2.2 rule 7) — the byte format's
+reading, not a promise that an older cache's content is current — and refuses a later one as a corrupt cache.
 
 **Chunks.** The block is written as content-addressed chunks (§2.9). Per arena, the **level-≤ 1 routes** are one chunk:
 every vertex of birth level ≤ 1 and every L0–L1 edge as one (origin, destination, birth level) triple between its
@@ -5593,7 +5690,7 @@ the same block (§11.1).
 | prepared contacts: a clear-region batch met finer geometry only at its `KernelTx.prepared` vertices, promoted exactly those, stripped their `anchor` contact names, and shared no finer edge (§3.3, §3.6) | hard | batch-local | the commit record's `promoted` list against the resolved prepared set, and its new edges' birth levels |
 | kept content: no finer face made by a stage before the batch's `rederivesFrom` — nor, in a clear-region batch, any finer face outside the region — was cleared, crossed, split or re-owned (a move keeps nothing, §3.6) | hard | batch-local | the stage ranks and region test of the batch's removed and changed finer faces (§3.3) |
 | role consistency: every role the registry declares linear (`way`, `wall`, `shore`, `tunnel` …) forms, per entity, the connected simple chains or rings the entity declares; no structural role is lost by an absorption or merge | hard | batch-local | the commit record's role keys |
-| every stored reference resolves — each `FaceRef`, `ChainRef`, `EdgeSetRef`, `VertexRef` held by a live entity finds geometry, every indexed role of §2.2 rule 7's registry other than a knot role finds exactly one vertex or edge set per ordinal (a link's two `link_end` ordinals and a raised way's two feet each in the part its end names, §3.4), every `ChainProfile`'s knots lie on its chain in ordinal order with at least one knot per ring, and no geometry carries a dead entity | hard | stage end, save | the reverse indexes; a failure returns `E_INVARIANT` naming the reference — in generation a stage's bug (its property tests, §13.2), after an edit F-REDERIVE's (§5.2) |
+| every stored reference resolves — each `FaceRef`, `ChainRef`, `EdgeSetRef`, `VertexRef` held by a live entity finds geometry, every indexed role of §2.2 rule 7's registry other than a knot role finds exactly one vertex or edge set per ordinal (a link's two `link_end` ordinals and a raised way's two feet each in the part its end names, §3.4), every `ChainProfile`'s knots lie on its chain in ordinal order with at least one knot per ring, every `shape` row stands on a split vertex its entity passes, where a third edge or another entity's row is (§2.2 rule 3: its entity's rows on at least two of the vertex's edges, and not alone on a vertex of exactly two, read in the row's level view), and no geometry carries a dead entity | hard | stage end, save | the reverse indexes; a failure returns `E_INVARIANT` naming the reference — in generation a stage's bug (its property tests, §13.2), after an edit F-REDERIVE's (§5.2) |
 | frozen base complete: at every pool freeze, after the freeze has rebuilt each static partition whose grid or tombstone set was not empty (§3.3 pool step 1), every level's dynamic grid and every partition's tombstone set is empty — every item lives in a static partition the copy carries | hard | at the freeze, at every pool size | two counts per level, O(levels), after the rebuild |
 | index levels and freshness: a batch wrote no index of a level coarser than its own, except the promotions and demotions it made, and left no static item of what it deleted, re-levelled, changed or moved to another partition unfiltered — each is tombstoned in the partition its home entry named and its successor lives in the grid of its current level (§3.3) | hard | batch-local | the batch's index writes against its level and the commit record's `promoted` and `demoted` lists; each deleted, re-levelled, changed or re-partitioned item that had a static copy found in the tombstone set of the partition that held it (in a pool worker, the overlay's set for that partition) |
 | pool scope: no district overlay wrote outside its district's scope; no two overlays, and no concurrent eager write, touched one base record | hard | at the pool merge | the overlays' copied-record lists against each other and against the live arena's changes since the freeze (§3.3) |
@@ -5905,7 +6002,7 @@ P(oasis) is the row's oasis chance, multiplied by its no-other-water factor when
 an oasis is likelier where there is no other water and still possible beside it); on every other climate row P(oasis)
 is 0. A dossier's `oasis_water` makes the oasis exist (item 20; §7.7's DR row for it cites DR1); the user adds or removes
 one with T2 `ground`'s lake point-and-level form and its spring flag (§7.1, §7.4). An oasis is water for every rule that
-reads water — mills where it falls, the water trades, bathhouses, wells, the aqueduct's supply (§4.3), the island and
+reads water — water mills where it falls, the water trades, bathhouses, wells, the aqueduct's supply (§4.3), the island and
 underground rules. A sky island's terrain draws no oasis and reads no water pull or climate cell (V05 keeps its own
 water).
 
@@ -6076,8 +6173,9 @@ reference has an underground); only II.7.6's cavern rule reads the flag, and qua
 — the dossier's population and circumstances when the map is bound to a dossier, the blueprint's own as the dossier's
 stand-in when there is none (§7.7's derivation table; item 20 (h)): households by wealth band (the band set of §4.5,
 whose default shares are FTG's captured lifestyle distribution; item 27); institutions (the markets — one principal and
-secondaries by size, below — temple, churches per capita, guild halls, inn, mill on water, tannery; the seats the
-`government` circumstance forces, §10.2, COV-FTG-B13); building demand per class from **our own** dependency tables run
+secondaries by size, below — temple, churches per capita, guild halls, inn, tannery, and the mills, each by its
+power source — water, wind or muscle, V11 §3.5.4's mills rule; the seats the `government` circumstance forces, §10.2,
+COV-FTG-B13); building demand per class from **our own** dependency tables run
 as §10.2's sequential, prefix-stable roster (FTG's idea, none of its values), with resource gates read from
 `SiteResources` ("no farmland → no farms, shops instead"). A host `ContentProvider` registered through door 4 (§11.4,
 §14) replaces the roster here (`roster`), the siting at S10b (`site`) and the people at §10.3 (`people`), its outputs
@@ -6636,7 +6734,15 @@ stage computes a new field (SCL-3). **Stage 1's boundary is S3's contour, and S5
 For k ≥ 2 the boundary is taken from `T` **as it stands when stage k begins**, before its own S5b: `t_k` is chosen so that
 the land of `{T ≤ t_k}` ∪ the enclosure of stage k − 1 equals the land of stages 1…k from S2 (lattice nodes sorted by `T`,
 their cell areas accumulated; exact to one cell) — the union keeps the stages nested even where a moat raised `T` just
-outside the previous wall — and the boundary is that region's outer contour, Chaikin-smoothed and resampled. `t_k` is
+outside the previous wall — and the boundary is that region's outer contour, Chaikin-smoothed and resampled.
+So the stages' regions nest. A stage's boundary holds the wall standing before it, which the pull (*Trace* (2)) may have
+carried beyond the region it was traced round, only where the stage is walled: where a walled stage's boundary so taken
+would cross that wall, it is taken again over the enclosure of stage k − 1 with every reachable dry node added that lies
+inside the wall, or nearer it than its outer strip and half a primary's width — the land as above, unless those nodes
+alone hold more: then `t_k` is 0 and the land theirs, reported. An unwalled stage's boundary may leave points of that
+wall outside at M0: it has no trace to carry across the wall, and its streets grow only outside it, so no land is left
+without a stage (the session's ruling of 2026-11-12, vetoable).
+`t_k` is
 capped as §4.2 S3 (6) caps `t_1` (the reachable land inside the frame; a frame arc open ground, inset as there): the
 shortfall is the stage's, reported and carried to S5d, and a stage whose capped boundary adds no land to stage k − 1's
 is folded into the last stage that holds land, its quota with it (reported), as `N = 0` folds the extramural stages into
@@ -6752,12 +6858,16 @@ arterial junction or gate plaza) grows nothing, and S5d prices its land as it st
 * **Branching** after `n` segments with a per-class probability, perpendicular ± jitter (FTG's `Continue`) or tangential to
   the centre (FTG's `Curve around origin`, the `ringed` preset's ring branch).
 * **Destination bias**, switchable per class and preset: a proposal that can reach an unserved destination or an existing
-  spine within ≈ 1.5 step lengths turns toward it (connecting the fabric, ending cul-de-sacs deliberately); off for suburb
-  offshoots and ring proposals.
+  spine within ≈ 1.5 step lengths turns toward it, by at most 30° in one step (connecting the fabric, ending cul-de-sacs
+  deliberately); off for suburb offshoots and ring proposals. A street's first step is laid as proposed — square to the
+  street it leaves, or at its branch's heading — with neither bias nor deflection, and is rejected where that is illegal.
 * **Legality (explicit, unlike FTG's unstated thresholds; GEO-37).** Minimum separation from parallel spines = the
   regime's separation, and the same clearance applies to shores, wall setback bands, reservations and the stage boundary:
   a proposal running within `max(minimum block depth of the regime, separation / 2) + half its corridor` of any of them
-  and within 30° of parallel is deflected or rejected, so no strip thinner than a plot depth is left; a proposal meeting a
+  and within 30° of parallel is deflected, by at most 30° in one step, or rejected, so no strip thinner than a plot depth
+  is left —
+  a street that left the same way on its other side is no such neighbour while that way lies between the two;
+  a proposal meeting a
   shore or a reservation at ≥ 30° ends there (a street arriving at the quay). A standing raised way is crossed only as
   §4.3 *Lattice and costs* states: a proposal meeting what that rule makes impassable, or meeting its under-deck strip anywhere else than where that rule admits a crossing, is deflected along the strip to the nearest crossing it admits, or ends at the strip as at a reservation (§2.7's laws, law 1 (1), (8); its worked example the way-and-channel table's row (a)). A wall is never crossed except at a gate: a
   proposal reaching the setback band stops there. Snap to a junction within `0.35 · step`. **Crossings follow the preset's
@@ -7792,7 +7902,8 @@ class places nothing; a request with no item returns an empty result.
   `frontageM`) read the template's size budget (S11): a hard capacity row a plot cannot meet is what a JOIN request answers
   (S10 (7)). Candidates are filled in descending score with capacity accounting, ties by plot id; households take
   residential plots of their band ± drift. The default rows are the references' own placement rules — noxious trades
-  downstream and extramural (`upstream` high, outside the enceinte), mills and water trades on water, inns and the market
+  downstream and extramural (`upstream` high, outside the enceinte), water mills and water trades on water (a windmill and a
+  muscle mill each by its own power source, item 992), inns and the market
   hall at tier-1 junctions or gates (the market squares themselves are S3's and S7b's, item 24), religious precincts and
   faction turf as attractors, warehouses at the harbour, frontage class and area fit — and the rows the references lack
   (the supply links, the upwind and high-ground rows, a trade clustering on one street, the siting families, coverage and
@@ -7996,7 +8107,7 @@ texture and colour only, is §2.6's (J-A19.42). The arrangement rows the templat
 | arrangement | geometry | boundary treatment (default rows) | where |
 |---|---|---|---|
 | row | one or more footprints end to end along the frontage; **footprint = plot ∩ the frontage band of the row depth** (a boolean intersection, GEO-26; J-P14), the band set back by the plot's front-line jitter `h` (below), so every party wall is the plot side line and, the block being one L4 batch, one shared edge even on bent or curved frontages; stored as one `quad` wing with its four corners recorded (`BaseWing.corners`; stepped quads on a slope, each with its own; J-P31, J-P39) and handed to `outline()` as fixed input (§2.6); depth from the coverage; rear yard | frontage none (the house is the frontage); rear wall (dense) or fence | dense and poor bands, shops, workshops (NG 0.987 attached on its formula seeds under V12's definition, 0.98–1.00 on the fixture maps and 95–99 % under the earlier script; FTG's warehouse rows) |
-| set-back compound | hall or house set back behind a forecourt; **2–5 disjoint outbuildings** (stables, workshop, chapel, barn, brewhouse) placed by a small greedy packer on the plot's OBB grid around a court — except a structure whose composition role key is attach-main (V02 §3.10.4: a mill's wheel or sails, a church's tower and porch, a court institution's ranges), which takes no slot of its own and is handed to the main slot's `outline()` with its drawn count (`BuildingInput.attached`), whose massing lays it as part of the main building (V02 §3.5 M8b) | **enclosure wall** (rich, prosperous; ours — NG 1.2.2 draws no enclosure — an `extension` the parity presets set to the fence, §7.6; J-A44.41) or fence, with a **gate on the access edge** | manors, inns, temples, guildhalls, farmsteads (FTG's farmstead with a driveway) |
+| set-back compound | hall or house set back behind a forecourt; **2–5 disjoint outbuildings** (stables, workshop, chapel, barn, brewhouse) placed by a small greedy packer on the plot's OBB grid around a court — except a structure whose composition role key is attach-main (V02 §3.10.4: a water mill's wheel, a windmill's sails, a church's tower and porch, a court institution's ranges), which takes no slot of its own and is handed to the main slot's `outline()` with its drawn count (`BuildingInput.attached`), whose massing lays it as part of the main building (V02 §3.5 M8b) | **enclosure wall** (rich, prosperous; ours — NG 1.2.2 draws no enclosure — an `extension` the parity presets set to the fence, §7.6; J-A44.41) or fence, with a **gate on the access edge** | manors, inns, temples, guildhalls, farmsteads (FTG's farmstead with a driveway) |
 | detached | one OBB-aligned footprint at the frontage with side yards and a path to the access edge | frontage fence, railing (rich) or hedge, with a gate; side hedges | prosperous / semi-rural bands, sparingly (R4/R5) |
 | hovel | one small footprint on the frontage of a plot that is mostly bare yard | none or a hedge | squalid bands, outskirts |
 | tents | 1–3 small round or rectangular footprints (6–15 m², class `tent`, roof `tent`) with a fire-pit pin, dirt surface | none | squalid and shanty districts after the first half of the stages (COV-FTG-E07) — FTG's row, which the parity presets keep; how the default preset shares these districts with the cluster row is item 70's (below) |
@@ -8667,10 +8778,11 @@ hinterland unit, hidden behind the pool (§12.4); the open-field **strips** insi
   S2 reads it before it demands the farm plots (§4.2 S2); the hinterland's derivation record carries it; the field-system
   preset lays the fields inside every mode.
 * **Count-driven outside plots (COV-FTG-I03, COV-FTG-B09).** The hinterland allocation (S7b) lists the outside classes —
-  farmsteads (under the `fill` mode), water and wind mills, quarries, mines, lumber yards, charcoal burners, fisheries,
+  farmsteads (under the `fill` mode), water, wind and muscle mills, quarries, mines, lumber yards, charcoal burners, fisheries,
   lodges — and the decorations below. Their sites are seeded by score on `SiteResources` — the outside classes' relation rows
   (§10.2), the same rows the placement solver reads (§4.7 S10b): quarries on stone, mines on ore, lumber at the woodland
-  edge, fisheries on the shore, water mills at a reach with fall, windmills on exposed high ground, farmsteads on fertile
+  edge, fisheries on the shore, water mills at a reach with fall, windmills on high or open ground exposed to the wind
+  (V11 §3.3.1), muscle mills at a holding with work stock (V07 §3.9 (2)), farmsteads on fertile
   land near a lane, a custom chain's resource node on its kind's feature (§4.7 S10b) — with a **clustering term** (a seed's
   score rises for each seed of its own kind within the cluster radius, so similar features sit together, FTG's rule); S12a
   fixes the seeds, and the hinterland unit's S10 divides the outside land into exactly that many plots by a weighted
@@ -8685,7 +8797,8 @@ hinterland unit, hidden behind the pool (§12.4); the open-field **strips** insi
   row plants the shore.
 * **Crops and livestock (COV-NG-VS27).** Every field face takes `crop` and `livestock` from the era / region crop table (our
   own rows) under a rotation scheme (three-field by default: winter grain, spring crop, fallow per furlong, each field's slot
-  from its furlong index, or per great field where a `VillageField` groups the furlongs); pastures take livestock. The `lit`
+  from its furlong index, or per great field where a `VillageField` groups the furlongs); pastures take livestock. The
+  arable and strip-field faces carry `workStock` by V07 §3.9 (2)'s rule, the same at every rung (item 993). The `lit`
   preset's field textures read these attributes.
 * **Hinterland decorations (COV-FTG-I12).** A decoration table — rows `{kind, count by rung and biome, placement score,
   trail: yes / no, keepClearCm}` — places ponds (small closed outlines from S1's routine, carved at S3, §4.2 S3 (10)),
@@ -12756,6 +12869,7 @@ and reloads with no mismatch report, while a divergence forced under the confirm
 | a way's `slopeP95`; a stored `flowToward` | —; dropped (the drainage direction is `wayFall`'s reading, §2.4) | `slopeP95` written by S9's rule from the terrain along the spine (§2.4) | V01; 12 |
 | a block's `content`; a stored square type `market` | `ordinary`; read `trading` (V01 §2.7) | — | V01 |
 | a water body's `spring`; a grove's or garden's `fedBy` | none: a body with no spring; fed by none (§2.3) | — | 111 |
+| a land use's `workStock` | absent: no work stock (§2.7) | — | 993 |
 | an enceinte's `condition` runs; each run's material and last-change epoch; an older `repairWall` event's `material` | each run keeps its value (`standing`, `breached` or `dismantled`, file f item 575); material robust; last change absent — an older document has no `patched` run, the one state whose order reads it; read `robust` | — | 114 |
 | the `Document.dossier` block | — | rebuilt from the log's dossier events (§7.7 item 12) | 74 |
 | an older event's `dossierChange`, `proposedBy`, `closure`, points form, `key`, `raised`, `walk`, `spring`, `flattenTo` mode; `dossierFacts` and `dossierRecord` events | none | — | 75, 101, 110, 111; V05, V07, V08 |
@@ -16511,12 +16625,12 @@ interface BuildingClassRow { id: string; use: string; perCapita: [number, number
   label: string; icon?: string /* a V09 §5.1 sprite id, compiled from the family */; synonyms: string[]; commonness: number /* the roster reader's tie-break (V11 §3.5.1) */ }
 interface RelationRule {   // one row of a class's or a neighbourhood kind's relation template; read by the placement solver (§4.7 S10a, S10b) and, for district kinds, by §4.5's typing scorer
   kind: 'adjacent'|'near'|'far'|'sameStreet'|'clustered'|'avoid'                                  // to another class, cluster tag or feature class
-      | 'upwind'|'downwind'|'upstream'|'downstream'|'nearWater'|'highGround'|'lowGround'|'dry'   // environmental: without a `to`, the plot's own ContextVector.upwind and upstream, terrainClass, dist.water (§2.5); with a `to`, relative to the nearest member of `to` (§4.7 S10b)
+      | 'upwind'|'downwind'|'upstream'|'downstream'|'nearWater'|'highGround'|'lowGround'|'dry'|'openWind' /* open to the wind: nothing taller upwind within beyondM, by V11 §3.3.1's rule (item 993) */   // environmental: without a `to`, the plot's own ContextVector.upwind and upstream, terrainClass, dist.water (§2.5); with a `to`, relative to the nearest member of `to` (§4.7 S10b)
       | 'frontage'|'nearGate'|'nearMarket'|'nearHarbour'|'nearCentre'|'extramural'|'intramural'  // access: roadClass, dist.* (the nearest of N markets, item 24)
       | 'plotArea'|'plotShape'|'frontageM'                                                        // capacity: areaM2, shape, frontageM, against the template's size budget
       | 'band'|'exposure'                                                                         // the prosperity band; Plot.exposure and knownTo (item 30)
       | 'coverage';                                                                               // item 103 (f): unit, per and target below
-  to?: string /* a class, a cluster tag, or a feature class of V11 §3.3.3 (emit:<n>:<L>, sens:<n>, align:*, #<tag>, landuse:<kind>, deposit:<family>, bridge, quay, wall, wallInner, open:square, open:green, gate, harbour, raised:terminal), whose distance rasters §4.7 S10b builds like its provider rasters */;
+  to?: string /* a class, a cluster tag, or a feature class of V11 §3.3.3 (emit:<n>:<L>, sens:<n>, align:*, #<tag>, landuse:<kind>, landuse:workstock, deposit:<family>, bridge, quay, wall, wallInner, open:square, open:green, gate, harbour, raised:terminal), whose distance rasters §4.7 S10b builds like its provider rasters */;
   withinM?: number; beyondM?: number; min?: number; max?: number; values?: string[]; falloff?: 'step'|'linear'|'smoothstep';
   strength: 'hard'|'soft'; weight: number /* soft rows: the score at full satisfaction; hard rows: 0 */; extension: boolean /* true: a row the references lack, scaled by placement.extensionWeight (§4.7 S10b) */;
   id: string /* V11 §2.4's row id forms (cls/, fam/, sig/, sup/, cov/, spc/, bal/, dk/, pc/, drv/, rw/, ter/, ret/, deck/, deckok/, slot/, spec/, cross/), reported by PlacementSolver.explain */;
@@ -16633,8 +16747,8 @@ solver's links are bound on; a neighbourhood kind's rows serve §4.5's typing sc
 (§7.7). Default rows are the references' placement rules where a reference has one and soft tendencies where it has none
 (item 23; `extension: true`, scaled by §4.7 S10b's `placement.extensionWeight`); the rows and their values are V11 §3.5's,
 by class (the tannery's, brewery's, maltings', bakery's, warehouse's, inn's, market hall's, a trade group's shops' and the
-mill's, its outside row §4.9's, among them). A row is hard only for a physical need (item 103 (c)), and in the parity preset
-whose reference has the rule (§7.6's per-preset values).
+mills', their outside rows §4.9's, among them). A row is hard only for a physical need (item 103 (c)), and in the parity
+preset whose reference has the rule (§7.6's per-preset values).
 The `template` rows are S11's (§4.7); the `useRules` are §4.11's use step's; the `produces` of the outside classes — grain,
 timber, fuel, stone, ore, fish — are the hinterland's food, fuel and timber rows (§4.9, item 26). No row of this table names
 a material: a material is a rendering attribute (§2.6), and §4.11's `WorksTable` alone reads it, for durations — time, never
@@ -19067,7 +19181,9 @@ the floor.
   pre-decided coefficient fallback then applies and the sweep re-runs. **Index work** is fitted against commits × level
   size (§3.3). **Batch cost:** every commit record's `work` and its `edgesAdded`, `edgesRemoved`, `steinerAdded` and
   `steinerDissolved` counts stay within a constant × the batch's touched faces — §3.10's O(touched) claim (SCL-1) — and a
-  count that grows with the arena fails. The budgets these runs time, and their measurement rules, are §12's: the per-edit cost and validation
+  count that grows with the arena fails; so do the undo log's entries (§3.3, *The savepoint and the dry run*): at most
+  160 a touched face on the fuzz families, 190 on the wide ones, 280 with the tests' tiny tables (J765), the same at
+  every arena size. The budgets these runs time, and their measurement rules, are §12's: the per-edit cost and validation
   flatness across rungs (§12.6), the memory test per rung (§12.8), the first map by size (§12.5), the pan-and-zoom run
   during an A2 300-dpi export (§12.7), the model max clause judged on re-timed outliers (§12.3), the simulation module's
   occupancy test at M4b (§12.7), all taken in §12.1's timing phase.
@@ -22307,9 +22423,12 @@ licence, is pinned and is credited in a generated notices file, so the licence o
    scanner digests the same way every token of `@plat/tables`, assets, source string literals and comments and the
    digest, and the crossing files under `plat/packages/testkit/baselines/` by their string values and keys (a
    numbers-only file carries no word in its numbers), in the PR tier, and flags as a list hit any line, or any column of a table, that holds five or more distinct
-   words of one list's set; a hit fails the build unless an allow entry with a written reason is reviewed and added — an
-   authored roster that shares ordinary building or trade names with a reference list is such an entry, and the review
-   decides whether the selection was copied. At every milestone the checker seat also runs a research-side palette
+   words of one list's set. A 3-gram hit is a run of three or more adjacent listed 3-grams, as (2) (iii) reads it; in
+   our own source files (comments and literals, and the JSON beside them) the run must also hold eight or more tokens
+   with a letter, because our geometry prose shares shorter runs with the findings' prose (Q218), while the tables, the
+   digest, the assets and the crossing files keep the shorter run. A hit fails the build unless an allow entry with a
+   written reason is reviewed and added — an authored roster that shares ordinary building or trade names with a
+   reference list is such an entry, and the review decides whether the selection was copied. At every milestone the checker seat also runs a research-side palette
    audit: a shipped palette with three or more colours within ΔE2000 2 of one reference palette fails and is redesigned —
    reference palettes only: the corpus palette bands the owner released on 2026-09-27 (item 69) are targets our own
    values must land in (§8.2), never a palette to compare against or copy.
@@ -22330,7 +22449,7 @@ licence, is pinned and is credited in a generated notices file, so the licence o
    content this document holds before the calibration stage (§13.9); a role value tuned to them carries `corpus` with the
    evidence "owner-opened corpus palette exception, 2026-09-27 (item 69)" (§8.2; J-A69.05). A number that describes a
    behaviour is a fact; a list, grammar, palette or table is creative content and is never reused.
-7. **The record.** `plat/docs/CLEAN-ROOM.md` holds the rule, the seat ledger (which seat read which research file, from
+7. **The record.** `plat/CLEAN-ROOM.md` holds the rule, the seat ledger (which seat read which research file, from
    the lane logs), the digest checker's reports and the deny-list's generation record (date, sources, counts — never the
    tokens).
 8. **Sources of algorithms.** Published: Shewchuk predicates; snap rounding (Hobby; Guibas–Marimont; Hershberger);
@@ -22421,15 +22540,15 @@ for the owner, and no outside contribution without the owner's written assent.
 | Clipper2 (`clipper2-wasm` 0.4.0) | BSL-1.0 | CI oracle for booleans and buffers (§3.7) | dev (shipped only in §3.7's pre-decided fallback) |
 | `polygon-clipping` 0.15.7 | MIT | CI oracle | dev |
 | the model provider's SDK named by SettlementForge's AI setup (J121), pinned at volume 10's C2 | its licence as the checker reads it from the package's own metadata at adoption | the built-in clerk's model backend, in the lazily loaded chunk only (V10 §2.1) | production (optional chunk); a licence the checker refuses keeps the chunk unshipped, the clerk then reaching the model only through the host path (J122 V10 Q2) |
-| `delaunator`, `d3-delaunay` | ISC | site sampling, medial axes | adopt |
+| `delaunator` | ISC | site sampling, medial axes (the Voronoi dual ours, §3.8) | adopt |
 | `earcut` | ISC | triangulation (fields, glTF and CityJSON meshes) | adopt |
-| `flatbush`, `rbush` | ISC, MIT | spatial indices | adopt |
+| `flatbush` (with its own dependency `flatqueue`), `rbush` | ISC, ISC, MIT | spatial indices | adopt |
 | `simplex-noise` | MIT | noise base (our seeding, fBm, warp) | adopt; determinism checked by the vendored scan |
 | `d3-contour` | ISC | marching squares for render-tile contours | adopt |
 | `cbor-x` | MIT | the compact twin | adopt |
 | `zod` | MIT | schemas | adopt |
 | `@napi-rs/canvas` 1.0.9 | MIT | the Node CLI's PNG export | adopt (optional, CLI only) |
-| `fast-check`, `vitest`, Playwright, `pixelmatch`, `ssim.js`, Vite, `esbuild`, `tsx`, pnpm, TypeScript | MIT / MIT / Apache-2.0 / ISC / MIT / MIT / MIT / MIT / MIT / Apache-2.0 | tests and build | dev |
+| `fast-check`, `vitest`, Playwright, `pixelmatch`, `ssim.js`, Vite, `esbuild`, `tsx`, pnpm, TypeScript, `eslint`, `typescript-eslint`, `@types/node` | MIT / MIT / Apache-2.0 / ISC / MIT / MIT / MIT / MIT / MIT / Apache-2.0 / MIT / MIT / MIT | tests, build and the determinism lint | dev |
 | axe-core | MPL-2.0 | accessibility tests (§13.4) | dev, never shipped |
 | `@resvg/resvg-js` | MPL-2.0 (file-level copyleft) | headless SVG rendering in CI | dev, never shipped |
 | OFL fonts: IM FELL Great Primer (default), EB Garamond, Cinzel | SIL OFL 1.1 | label and title faces | style assets, unmodified (§17.2) |

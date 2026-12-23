@@ -1,0 +1,11 @@
+CLEAN 16 0
+ENDS-OFF RED 15 profile false mid false remove 1000-4000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+REMOVE-NEW-ONLY RED 4 profile true mid false remove 1000-4000: THROW tx 8/L1/callback/removeEdges: tx: a cut vertex lies on the own-level route of the chain it cuts 0
+REMOVE-OLD-ONLY RED 7 profile false mid false remove 1000-4000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+REMOVE-FROM-ONLY RED 4 profile false mid false remove 0-1000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+REMOVE-TO-ONLY RED 3 profile false mid false remove 1000-4000: THROW tx 8/L1/callback/removeEdges: tx: a run has route vertices at its own level 0
+REKEY-FROM-LINES RED 4 profile true mid false rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a cut vertex lies on the own-level route of the chain it cuts 0
+REKEY-REST RED 7 profile false mid false rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+REKEY-TO RED 7 profile false mid false rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+REKEY-MOVED RED 7 profile false mid false rekey  1000-4000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0
+REKEY-ONE-END RED 4 profile false mid false rekey  0-1000: THROW tx 8/L1/callback/retypeEdges: tx: a run has route vertices at its own level 0

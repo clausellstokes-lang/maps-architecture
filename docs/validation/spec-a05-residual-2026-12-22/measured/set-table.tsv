@@ -1,0 +1,17 @@
+input	replays to the recorded refusal	verdict	built without relay points	evidence
+integrated-73	True	OPEN		certificate connected; no route built: no route found for a segment (nodes {"free":3931,"seat":247,"vtx":4,"needy":190}; 0 paths refused, last: ) reached 2723/4182; front -9252,87279,s,t=0.917,needs=
+integrated-243	True	OPEN		certificate connected; no route built: no route found for a segment (nodes {"free":3034,"seat":274,"vtx":2,"needy":214}; 0 paths refused, last: ) reached 1693/3310; front -84232,22255,f,t=0.746,needs
+integrated-310	True	YES	True	built and judged: (-27717, 81236)>(-27525, 81095): v(-27717,81236) s(-27674,81204)* s(-27649,81209)* v(-27610,81225) f(-27525,81095)
+integrated-751	True	YES	True	built and judged: (57853, 80850)>(57875, 80875): v(57853,80850) f(57874,80829)
+integrated-999	True	NO		cut on (-80536, 37333)>(-80509, 37588): (-80450,37397)-(-80658,37491) L0 no seat (unsplittable hosts 1, conflict pairs 0; band 54702 lattice points, 3 cells, gates {"vtx": 1, "seat": 281})
+site-relief-60-default-183	True	NO		cut on (84990, 17737)>(85629, 18941): (85442,18765)-(85637,18699) L0 no seat (unsplittable hosts 1, conflict pairs 0; band 217466 lattice points, 6 cells, gates {"vtx": 5, "seat": 1515})
+site-relief-60-coarse-183	True	NO		cut on (84990, 17737)>(85629, 18941): (85442,18765)-(85637,18699) L0 no seat (unsplittable hosts 1, conflict pairs 0; band 217466 lattice points, 6 cells, gates {"vtx": 5, "seat": 1515})
+site-relief-3000-default-77	True	OPEN		certificate connected; no route built: no route found for a segment (nodes {"free":4751,"seat":1913,"vtx":13,"needy":819}; 0 paths refused, last: ) reached 2813/6677; front 57573,81328,s,t=0.351,need
+flat-3	True	YES	True	built and judged: (77760, -15539)>(77928, -15100): v(77760,-15539) f(77871,-15133)
+flat-8	True	YES	True	built and judged: (-83683, 16569)>(-83771, 16062): f(-83706,16563) s(-83753,16075)
+flat-9	True	OPEN		certificate connected; no route built: no route found for a segment (nodes {"free":547,"seat":397,"vtx":2,"needy":291}; 0 paths refused, last: ) reached 534/946; front -7159,79788,s,t=0.718,needs=1 |
+flat-10	True	YES	True	built and judged: (-79058, 16583)>(-78973, 17005): v(-79058,16583) v(-79030,16734) s(-79016,17001)
+flat-11	True	YES	True	built and judged: (-49941, -70532)>(-49524, -70864): v(-49941,-70532) s(-49515,-70833)* s(-49539,-70852)* s(-49515,-70859)*
+flat-16	True	YES	True	built and judged: (-73441, 29637)>(-73905, 29488): v(-73441,29637) f(-73863,29488)
+q211-buffer	True	YES	True	built and judged: (10372, -242)>(10386, -69): f(10395,-248) f(10428,-69)
+trio-C-0	True	YES	True	built and judged: (9637, -10510)>(10953, -12836): v(9637,-10510) v(9655,-10529) s(9677,-10588) v(10130,-11290) v(10189,-11417) s(10234,-11566) v(10209,-11617) v(10508,-12119) s(10764,-12502) s(10938,-12804)* s(10962,-12811)*

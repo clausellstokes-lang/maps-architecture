@@ -1,0 +1,15 @@
+import { err, stageText } from '@plat/kernel';
+import { run, baseArena } from '@plat/layout';
+import { spikeRegistry, SPIKE_STAGES } from './src/site/compose.js';
+import { fixtureNamed, sized } from './src/site/fixtures.js';
+const [size, cfg, ...towns] = process.argv.slice(2);
+for (const t of towns) for (const own of [false, true]) {
+  const [fx, seed] = t.split(':'); (globalThis as any).__OWN = own; const ch: string[] = []; (globalThis as any).__chord = (m: number, w: string) => ch.push(Math.round(m) + (w === 'null' ? '' : w));
+  const cap: any = { preHeights: null, terrainWarnings: [], river: null, stageMs: new Map(), batches: [], s6Faces: 0, commits: new Map() };
+  const bp0 = sized(fixtureNamed(fx)!.blueprint, size as any); const bp: any = cfg === 'coarse' ? { ...bp0, river: 'coarse' } : bp0;
+  const reg = spikeRegistry({ config: cfg as any }, cap); const prod = reg.products.get('base')!; let o = '';
+  prod.stages.splice(0, prod.stages.length, ...prod.stages.map((s: any) => { const nm = stageText(s.id); return { ...s, run: (i: any, c: any) => { if (SPIKE_STAGES.indexOf(nm) > 1) return err('E_INVARIANT', 'stop'); const r = s.run(i, c); o += nm + ':' + (r.ok ? 'ok ' : r.detail.slice(0, 90)); return r; } }; }));
+  const out: any = run(reg, { ...bp, seed: Number(seed) }, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
+  const L = out.model.data.get('s3.commit')?.strips.lines; const sides = L ? [...L.inner, ...L.outer].flatMap((l: any[]) => l.slice(1).map((q, i) => Math.hypot(q.x - l[i].x, q.y - l[i].y) / 100)) : [];
+  console.log(t, size, cfg, own ? 'one corridor' : 'today', o, 'chords m', ch.join(',') || 'none', 'longest setback side m', Math.round(Math.max(0, ...sides)), 'digest', L ? JSON.stringify(L).length + ':' + JSON.stringify(L).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7) : '');
+}

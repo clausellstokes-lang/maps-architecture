@@ -4,7 +4,9 @@
 import { attachIndex, createKernel, createPlat, dest, isHalfEdgeLive, rowKey, rowsOn, type Kernel, type LatticePoint, type Plat, type PlatKey, type Stream } from '@plat/kernel';
 import { tableView, type TableView } from '@plat/tables';
 import { commitS3Slice, flatFixture, runS4, s3Slice, type FlatFixtureOptions, type S3Commit, type S3Slice, type S4Output, type Site } from '../../../src/index.js';
-import { growthRules, growthStageLineage, type GrowthArea, type GrowthRuleOptions, type GrowthSeed } from '../../../src/growth/proposals.js';
+import type { Id } from '@plat/model';
+import type { GrowthState } from '../../../src/growth/index.js';
+import { growthRules, growthStageLineage, type GrownStreet, type GrowthArea, type GrowthRuleOptions, type GrowthSeed, type S5cRecord } from '../../../src/growth/proposals.js';
 import { runS5, type S5Options, type S5Run } from '../../../src/growth/capacity.js';
 import type { Feature } from '../../../src/growth/legality.js';
 
@@ -199,6 +201,37 @@ export function fixtureGrown(seed: number, fx: FlatFixtureOptions = {}): Grown {
 
 /** The small fixture: 400 ha frame, 60 ha walled (fast). */
 export const SMALL: FlatFixtureOptions = { frameAreaHa: 400, walledHa: 60 };
+
+// ---- the trim's door ---------------------------------------------------------------------------------------------------
+
+/** A provisional street as the trim receives it: how it ended, and the row its `to` names in the record and the state. */
+export interface DoorStreet {
+  way: Id;
+  ends: GrownStreet['ends'];
+  toRows: (readonly [string, readonly Id[]] | null)[];
+}
+
+/** The provisional streets of a record handed to the trim (a stage's growth, or S5d's rim), read before the trim runs. */
+export function provisionalAtDoor(rec: S5cRecord, state: GrowthState): DoorStreet[] {
+  return rec.streets
+    .filter((s) => s.provisional || s.way.provisional)
+    .map((s) => {
+      const to = s.way.to.kind === 'junction' ? s.way.to.id : null;
+      const toRows = [rec.junctions, state.junctions].map((list) => {
+        const j = list.find((x) => x.id === to);
+        return j === undefined ? null : ([j.kind, j.arms.slice()] as const);
+      });
+      return { way: s.way.id, ends: s.ends, toRows };
+    });
+}
+
+/**
+ * The invariant behind the trim's guard (Q203 (a), hardening round S6): every provisional street handed to the trim ended
+ * at the boundary on its own `end` row, the street its one arm. What `provisionalAtDoor` reads for such a street.
+ */
+export function onOwnEndRow(way: Id): DoorStreet {
+  return { way, ends: 'boundary', toRows: [['end', [way]], ['end', [way]]] };
+}
 
 // ---- readers of the arena (its own tables) ------------------------------------------------------------------------------
 

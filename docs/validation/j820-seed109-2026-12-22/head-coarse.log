@@ -1,0 +1,3 @@
+branch way:13 [{"v":[-13660,32361],"nb":[[-12088,34479],[-13899,32039],[-18278,32425],[-10823,32321]]}]
+branch way:13 [{"v":[-13660,32361],"nb":[[-12088,34479],[-13899,32039],[-18278,32425],[-10823,32321]]}]
+{"fx":"relief-3000","cfg":"coarse","seed":109,"s":"66.2","bugs":[{"cls":"E_INVARIANT","entity":"town:10bqcwtcw044g","key":"S4@town:10bqcwtcw044g","stage":"S4"}],"stages":["S1","S3","S4","S5","S6"],"batches":[["S1",true,null],["S1",true,null],["S3",true,null],["S3",true,null],["S3",true,null],["S4",false,"E_INVARIANT"],["S4",false,"E_INVARIANT"]]}

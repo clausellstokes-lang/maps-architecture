@@ -1,0 +1,268 @@
+{
+ "id": "W-20-check",
+ "status": "landed",
+ "date": "2026-12-22",
+ "writtenBy": "m1/W-19-exit, from the two countersigning seats' results; the re-runs are its own",
+ "seats": [
+  {
+   "lane": "m1/W-18-check",
+   "ledgerRow": "L-0875",
+   "report": "D-0001",
+   "records": 10,
+   "files": "the ten digest files"
+  },
+  {
+   "lane": "m1/W-20-check",
+   "ledgerRow": "L-0876",
+   "records": 3,
+   "files": "baselines.json, ng-faces.json, denylist.json"
+  }
+ ],
+ "crossingRecords": [
+  {
+   "file": "plat/docs/digest/INDEX.md",
+   "recordSha256": "293ee71d734f8fe536ab2c9d467c13bfad0ee0a582b4b9024b428aed8351e5f3",
+   "fileSha256": "293ee71d734f8fe536ab2c9d467c13bfad0ee0a582b4b9024b428aed8351e5f3",
+   "equal": true,
+   "rows": 35,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/01-ng-sigma-frame.md",
+   "recordSha256": "7583e7f5b9470311276e2a1e86ef8453b05c64e1b0abcdeded722ba6650dd4b1",
+   "fileSha256": "7583e7f5b9470311276e2a1e86ef8453b05c64e1b0abcdeded722ba6650dd4b1",
+   "equal": true,
+   "rows": 93,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/02-depth-rows-refit.md",
+   "recordSha256": "8d97212fd68f1dd6cc2b8c06be0d5d69b2a0480a3ef3c6919aef22a4c5dd3859",
+   "fileSha256": "8d97212fd68f1dd6cc2b8c06be0d5d69b2a0480a3ef3c6919aef22a4c5dd3859",
+   "equal": true,
+   "rows": 95,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/03-r4-definition.md",
+   "recordSha256": "383381c9675e80fb5b9875f7ed43a1917c000072478cc75f954d9763aaed063b",
+   "fileSha256": "383381c9675e80fb5b9875f7ed43a1917c000072478cc75f954d9763aaed063b",
+   "equal": true,
+   "rows": 66,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/04-hollow-block-definition.md",
+   "recordSha256": "b9cc26d567cfa7680e011069ed3a41d769facc098f39cd89916917971b3ec62a",
+   "fileSha256": "b9cc26d567cfa7680e011069ed3a41d769facc098f39cd89916917971b3ec62a",
+   "equal": true,
+   "rows": 69,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/05-junction-census.md",
+   "recordSha256": "b46d7218722a8d1ff69a8c0e3a28f9df6039edc0ef534554fe6e5785948b4668",
+   "fileSha256": "b46d7218722a8d1ff69a8c0e3a28f9df6039edc0ef534554fe6e5785948b4668",
+   "equal": true,
+   "rows": 77,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/06-deep-interior-shares.md",
+   "recordSha256": "8064b73e6d9c3bd3d034013f8bf3560d1b191ea78b708f5ed8c768f6cbcf9f96",
+   "fileSha256": "8064b73e6d9c3bd3d034013f8bf3560d1b191ea78b708f5ed8c768f6cbcf9f96",
+   "equal": true,
+   "rows": 70,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/07-derived-graph-twin.md",
+   "recordSha256": "98481b1f29527fa3a414b0397273929dc485925a67e37836f449699629f5e26b",
+   "fileSha256": "98481b1f29527fa3a414b0397273929dc485925a67e37836f449699629f5e26b",
+   "equal": true,
+   "rows": 101,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/08-ng-declared-scale.md",
+   "recordSha256": "7031687c2cf5e599c9f44b772738adc3218cd82b1390a3144769975a3a6116ea",
+   "fileSha256": "7031687c2cf5e599c9f44b772738adc3218cd82b1390a3144769975a3a6116ea",
+   "equal": true,
+   "rows": 73,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/docs/digest/09-ftg-city-family.md",
+   "recordSha256": "8219a11cf68d7c3eedf473847fe5db9714da2a73b1d695fc8f40c4df8b074b4a",
+   "fileSha256": "8219a11cf68d7c3eedf473847fe5db9714da2a73b1d695fc8f40c4df8b074b4a",
+   "equal": true,
+   "rows": 83,
+   "checks": [
+    "C3",
+    "C5"
+   ],
+   "checkerSeat": "L-0875"
+  },
+  {
+   "file": "plat/packages/testkit/baselines/baselines.json",
+   "recordSha256": "061953e819ba98f205e3bd4201538609c6a069ec363ecaebab422e4b24274b51",
+   "fileSha256": "061953e819ba98f205e3bd4201538609c6a069ec363ecaebab422e4b24274b51",
+   "equal": true,
+   "rows": 491,
+   "checks": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "checkerSeat": "L-0876"
+  },
+  {
+   "file": "plat/packages/testkit/baselines/ng-faces.json",
+   "recordSha256": "eb0be05983efbc625dadd1d51907274028c8db174a9c91cee0576f797f514fcc",
+   "fileSha256": "eb0be05983efbc625dadd1d51907274028c8db174a9c91cee0576f797f514fcc",
+   "equal": true,
+   "rows": 374,
+   "checks": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+   ],
+   "checkerSeat": "L-0876"
+  },
+  {
+   "file": "plat/packages/testkit/baselines/denylist.json",
+   "recordSha256": "7b3d79936f32dccd0770bf37cf7381a747555a1a0a543b185749842f18c223c6",
+   "fileSha256": "7b3d79936f32dccd0770bf37cf7381a747555a1a0a543b185749842f18c223c6",
+   "equal": true,
+   "rows": 1274849,
+   "checks": [
+    "C1",
+    "C3"
+   ],
+   "checkerSeat": "L-0876"
+  }
+ ],
+ "inFileEntry": {
+  "file": "plat/packages/testkit/baselines/baselines.json",
+  "sha256Before": "784e2373b4da9032ea0b5fe816dceec3d4d4247b4ee8e4b6a528492160b15320",
+  "sha256After": "061953e819ba98f205e3bd4201538609c6a069ec363ecaebab422e4b24274b51",
+  "ids": 491,
+  "onlyCrossingsMemberChanged": true
+ },
+ "checks": [
+  {
+   "check": "baselines:check before the records",
+   "by": "m1/W-20-check",
+   "exit": 1,
+   "result": "C1 to C7 pass on baselines.json and ng-faces.json, C1 and C3 on denylist.json; only the record missing; C8 to C10 not run at M0"
+  },
+  {
+   "check": "baselines:check with the records, three files",
+   "by": "m1/W-20-check, re-run by m1/W-19-exit",
+   "exit": 0,
+   "result": "record pass on all three"
+  },
+  {
+   "check": "one digit changed in a scratch copy",
+   "by": "m1/W-20-check",
+   "exit": 1,
+   "result": "record stale and C4 fail"
+  },
+  {
+   "check": "content scan of the three files",
+   "by": "m1/W-20-check, re-run by m1/W-19-exit",
+   "exit": 1,
+   "result": "8 unreviewed list hits, all in baselines.json (lines 23, 66 six times, 24058); 0 in ng-faces.json; denylist.json is not itself scanned. Judged ordinary words by the checker; the review is M0-k-07's"
+  },
+  {
+   "check": "research cross_check.py on the three placed files",
+   "by": "m1/W-19-exit",
+   "exit": 0,
+   "result": "accepted, each kind"
+  },
+  {
+   "check": "parity CLI with the synthetic fixture",
+   "by": "m1/W-20-check",
+   "exit": 0,
+   "result": "the file reads; it says nothing about our output"
+  },
+  {
+   "check": "parity and baselines-check tests",
+   "by": "m1/W-20-check",
+   "exit": 0,
+   "result": "6 files, 104 tests passed"
+  }
+ ],
+ "notRun": [
+  "a Fable countersignature (the plan names one; the checker was Opus 5.6)",
+  "landed:verify over the whole wave (the session's, at the close)"
+ ],
+ "carried": [
+  "the wrong count in 01-ng-sigma-frame.md line 57",
+  "the 8 list hits, to M0-k-07"
+ ],
+ "afterwards": {
+  "lane": "m1/crossing-repair",
+  "date": "2026-12-22",
+  "ledgerRowWas": {
+   "m1/W-18-check": "L-0865"
+  },
+  "changed": [
+   {
+    "file": "plat/docs/digest/01-ng-sigma-frame.md",
+    "sha256Now": "6204b873baea3f0f82fbc077edad083d8a0e27161dc39af7c0e243c06dbf614c",
+    "countersigned": false
+   },
+   {
+    "file": "plat/packages/testkit/baselines/baselines.json",
+    "sha256Now": "ec7152364a2881e04ccb63f53a8d733b013789868aecc2f74a4912e9a70a126c",
+    "countersigned": false
+   }
+  ],
+  "note": "the hashes, equal flags and exits above are of the earlier bytes; baselines:check now exits 1 on baselines.json, record stale"
+ }
+}

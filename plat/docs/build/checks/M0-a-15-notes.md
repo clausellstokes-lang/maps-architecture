@@ -366,3 +366,25 @@ are this check's own.
 | N-s2c-1 (the no-endpoint ring: unpinned, class undecided) | Mutant A8 turns `encode.ts:101`'s `fail` ("a level-r route through pair e has no endpoint of level ≤ r") into `notBuilt('M1', …)` and survives the item's tests; the stubs census reads the same `io/encode.ts M1`. Probe PR hand-built an L1 ring whose three vertices are all L2, free inside the frame: `encodeArena` throws `encodeArena: a level-1 route through pair 4 has no endpoint of level ≤ 1`. C-0207 (3) stages only "a run whose two ends are one vertex", so the round was right to leave this line a plain `fail`; but no test holds its text or its class, and whether a route ring with no vertex of its level is an invalid arena or a second loop form for M1's document writer is not written down. No registered family produces it. | A test of the refusal's text at the file's next touch; when M1 builds the loop, decide this ring's class in the same choices row. | M4 (the class with M1's writer) |
 | N-s2c-2 (the pin holds level 1) | The loop it builds a level-1 loop only. Probe PL built the same loop at levels 2 and 3 (the stem and loop one or two levels finer): both are refused in the same form with `level-2` and `level-3` and the loop vertex's slot. Mutant A5 (`level-${r + 1}`) is killed at level 1, so the level in the text is held; a level-2 or level-3 case would add nothing but coverage of the same line. | None needed; a hardening case at most. | M4 |
 | N-s2c-3 (for the session: RELATED's foreign reds) | RELATED@1000 over `kernel/src/io/encode.ts` in the tree (W=1, 483 files, 6 701 / 6 708, the run's seed 16323221) has, besides the declared `stubs.test.ts` red, 6 red tests in M0-a-09's `kernel/test/arr/bands/`: `closing.test.ts` ×2 (`:134`, `:225`), `dryrun.test.ts` (`:314`, draws 389 and 1109), `hardening-s15.test.ts` (`:65`, B-NEST network 561, `expected 2 to be 3`) and `restage.test.ts` N1 and N2 (`:104`, `:134`). They are fixed cases, not draws of the run's seed. Replayed on this check's `base/` mirror (the pre-round `encode.ts`, `PLAT_FUZZ_SEED=16323221 PLAT_FUZZ_RUNS=1000`) the same 6 fail and their failure blocks are byte-identical to the tree's; `stubs.test.ts` is green there. So they are red without this round's change: the set the lane log has named since 2026-10-28 (`build/M0-f-02b`, `build/M0-a-06-fix-s8`). Not the item's gate. | The session's: M0-a-09's own round (the kerb reads of `arr/kerb.ts`). Nothing for M0-a-15. | session (M0-a-09) |
+
+## Lane `session/shape-rows-1`, batch 1 (the build seat, 2026-12-22)
+
+* **Edit 1 (closes Q182 (a) and Q215 (a); C-0539).** `decodeArena` refuses a row whose role's `since` is past the registry
+  version its own chunk states. Pins in `test/io/corrupt.test.ts`; red on the source before the edit.
+* **Edit 2 (closes N-s2c-1; C-0540).** The refusal of a route ring with no vertex of its level is pinned whole in
+  `test/io/roundtrip.test.ts`; its class, an invalid arena, is written.
+* **A note, nothing built.** §3.10's suite reports no problem on that ring: `checkCI` with rows and an index attached
+  gives none (probe: 0 failing rows), because its level-consistency row judges each vertex and never asks for a route's
+  end. The encoder, `routeRun` and `routeLines` each refuse it.
+
+| mutant | result |
+|---|---|
+| 1: `since` compared with ROLE_REGISTRY_VERSION | red (3 of 4) |
+| 1: `<` for `<=` | red (3 of 4) |
+| 1: the check on the routes chunk only | red (the L2 case) |
+| 1: the check on partition chunks only | red (the L1 case, the crafted chunk) |
+| 1: a plain `throw new Error` in place of `need` | red (3 of 4) |
+| 1: the check on vertex rows only | green: EQUIVALENT today, `shape` is the one role past version 1 and it is a vertex role |
+| 2: A8, the throw made `notBuilt('M1')` | red |
+
+Refusal census of the item's families: 0 lawful inputs refused before and after (no writer makes a row past version 1).

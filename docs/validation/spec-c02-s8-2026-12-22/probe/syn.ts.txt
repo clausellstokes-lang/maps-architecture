@@ -1,0 +1,18 @@
+import { crossWater } from '../packages/layout/src/enceinte/water.js';
+import { wetSides } from '../packages/layout/src/enceinte/wet.js';
+const P = (x: number, y: number) => ({ x, y }) as any;
+const river = [P(-20000, 0), P(-200, 0), P(4000, 0), P(6500, 6490), P(7500, 0), P(40000, 0), P(40000, 10000), P(10200, 10000), P(-20000, 10000)];
+const go = (name: string, ring: any[], w: any[]) => {
+  const waters = [{ body: 'river:1', ring: w }];
+  const r = crossWater(ring, new Set(), waters as any, undefined, { ring, bandCm: 4000 });
+  const W = wetSides([w], 1, r.crossings.map((c) => c.course));
+  console.log(name, JSON.stringify(r.ring.map((q) => [q.x, q.y])), 'over', W.firstOver(r.ring), r.crossings.map((c) => [c.entry, c.exit, c.clear, c.routed].map((q) => JSON.stringify(q)).join(' ')));
+};
+const ring = [P(-10000, -10000), P(20000, 20000), P(-30000, 20000), P(-30000, -10000)];
+go('spit on entry bank', ring, river);
+const m = (l: any[]) => l.map((q) => P(q.x, 10000 - q.y)).reverse();
+go('mirrored: spit on exit bank', m(ring), m(river));
+const shore2 = [P(-40000, 0), P(-4000, 0), P(-2000, 0), P(600, 0), P(1200, 0), P(2500, 0), P(4000, 5000), P(4500, 0), P(40000, 0), P(40000, 10000), P(-40000, 10000)];
+const ring2 = [P(-6000, -3000), P(-5000, 50), P(650, 50), P(700, -50), P(1300, -300), P(2000, 0), P(2000, 6000), P(7000, 10000), P(7000, 14000), P(-50000, 14000), P(-50000, -3000)];
+go('graze then route walks back', ring2, shore2);
+go('mirrored', m(ring2), m(shore2));

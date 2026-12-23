@@ -1,0 +1,2 @@
+import { deriveSpike } from '../bench/src/site/compose.js'; import { fixtureNamed } from '../bench/src/site/fixtures.js';
+const [pl, sd] = process.argv.slice(2); (globalThis as any).__b2 = { plain: pl === 'plain', shape: 'base', dbg: process.env.DBG === '1', unite: process.env.UNITE === '1', rows: [], multi: null, ic: null }; const d: any = deriveSpike(fixtureNamed('relief-3000') as any, +sd, 'default', 'test'); console.log(JSON.stringify(d.model.refusals instanceof Map ? [...d.model.refusals] : d.model.refusals));

@@ -1,0 +1,24 @@
+--- s7/plat/packages/layout/src/enceinte/strips.ts	2026-12-22 19:29:41.421033607 +0000
++++ tb/plat/packages/layout/src/enceinte/strips.ts	2026-12-22 22:18:38.428899322 +0000
+@@ -456,6 +456,12 @@
+     if (!intrudes(x, trace, widths, regions, opts.frame)) continue;
+     const c = corridorRings(x);
+     if (!c.ok) return err(c.code, c.detail);
++    const own = (globalThis as any).__OWN ? [...corridors].find(([, c0]) => c0.stop.gate === x.gate && stops.includes(c0.stop)) : undefined;
++    if (own !== undefined) {
++      regions[own[0]] = c.value;
++      corridors.set(own[0], { stop: { ...own[1].stop, path: x.path }, rings: c.value });
++      continue;
++    }
+     corridors.set(regions.length, { stop: x, rings: c.value });
+     regions.push(c.value);
+   }
+@@ -542,7 +548,7 @@
+         break;
+       }
+     }
+-    if (w === null || w.length === 0 || farOn === 'frame') return T === null ? null : [T];
++    if (w === null || w.length === 0 || farOn === 'frame') { if (T !== null) (globalThis as any).__chord?.(Math.sqrt(d2(end, T)) / 100, w === null ? 'null' : farOn); return T === null ? null : [T]; }
+     const tail = w[w.length - 1];
+     if (farOn === 'trace') {
+       // The crossing the edge reaches, as the trace's crossings hold it (the same double the chord would end on).

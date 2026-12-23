@@ -1,0 +1,4 @@
+spec-wt [ 400, 800 ] [{"knotRole":"width_knot","value":400}]
+spec-wt [ 400, 400 ] [{"knotRole":"width_knot","value":400}]
+q194 [ 400, 800 ] [{"knotRole":"width_knot","value":{"knotRole":"width_knot","values":[400,800],"interp":"linear"}}]
+q194 [ 400, 400 ] [{"knotRole":"width_knot","value":400}]

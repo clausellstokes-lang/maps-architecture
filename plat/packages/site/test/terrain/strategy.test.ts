@@ -63,7 +63,7 @@ describe('baseTerrain.terrain(bp, ctx, k) (§4.12)', { timeout: 60_000 }, () => 
     expect(t.reliefLimitCm).toBe(1_000_000);
     expect(t.wind).toEqual({ bearingCdeg: 27000, strength: 0.4 });
     expect(t.features).toEqual([{ kind: 'hill', at: { x: 0, y: 0 } }]);
-    expect(t.lifecycle.since).toEqual({ epoch: 3, seq: 0 });
+    expect(t.lifecycle).toEqual(modelLifecycle(3)); // the whole stamp on this path, its existence and flags too
     const calm = run(5, { size: {}, site: { relief: 'plain' } }).t;
     expect(calm.wind).toEqual({ bearingCdeg: 0, strength: 0 });
     expect(calm.datumCm).toBe(0);

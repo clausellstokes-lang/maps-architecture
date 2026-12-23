@@ -1,0 +1,45 @@
+d08-none: exit 0, 12 passed 0 failed
+d08-A-PERF: exit 1, 11 passed 1 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) a dated Date is untouche', 'dilation.test.ts', 'AssertionError: expected 12797.54537 to be less than or equal to 1281.282841814698')
+d08-A-HR: exit 1, 10 passed 2 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) a dated Date is untouche', 'dilation.test.ts', 'AssertionError: hrtime.bigint 2316666972300 in [231666573795, 231666699837 + 9 × 126042]: expected false to be true // Object.is equality')
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) N-21: process.hrtime(pre', 'dilation.test.ts', 'AssertionError: expected [ 25, 100000000 ] to deeply equal [ 2, 600000000 ]')
+d08-N-NEST-DATE: exit 1, 11 passed 1 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) restores every clock on ', 'dilation.test.ts', 'AssertionError: expected { …(3) } to deeply equal { …(3) }')
+d08-N-NEST-HR: exit 1, 11 passed 1 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) restores every clock on ', 'dilation.test.ts', 'AssertionError: expected { …(3) } to deeply equal { …(3) }')
+d08-N-NEST-PERF: exit 1, 10 passed 2 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) restores every clock on ', 'dilation-old.test.ts', 'AssertionError: expected { …(3) } to deeply equal { …(3) }')
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) restores every clock on ', 'dilation.test.ts', 'AssertionError: expected { inner: { …(2) }, …(2) } to deeply equal { …(3) }')
+d08-HRPREV: exit 1, 10 passed 2 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) performance.now, Date.no', 'dilation-old.test.ts', 'AssertionError: hrtime × 10: expected -598.79859 to be greater than or equal to 400.57587800000005')
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) N-21: process.hrtime(pre', 'dilation.test.ts', 'AssertionError: expected [ +0, -300000000 ] to deeply equal [ +0, 700000000 ]')
+d08-HRPREV-le: exit 1, 11 passed 1 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) N-21: process.hrtime(pre', 'dilation.test.ts', 'AssertionError: expected [ +0, 1000000000 ] to deeply equal [ 1, +0 ]')
+d08-FLOOR: exit 1, 11 passed 1 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) N-22: the dilated Date.n', 'dilation.test.ts', 'AssertionError: expected [ 1070, 1000.7, 1001.3 ] to deeply equal [ 1070, 1000, 1001 ]')
+d08-ROUND: exit 1, 11 passed 1 failed
+     ('withDilation: every clock the host layer reads, scaled (§6.5 (9)) N-22: the dilated Date.n', 'dilation.test.ts', 'AssertionError: expected [ 1070, 1001, 1001 ] to deeply equal [ 1070, 1000, 1001 ]')
+f02a-none: exit 0, 76 passed 0 failed
+f02a-old: exit 1, 75 passed 1 failed
+     ('the fallback switch (§13.8: B-CITY-lite 25 seeds, random fuzz 5 × 10³; the constructive se', 'runner.test.ts', 'AssertionError: 1: expected [ 5000, 25, 10, 10, null ] to deeply equal [ 10000, 50, 10, 10, null ]')
+f02a-cut-raw: exit 1, 75 passed 1 failed
+     ('the fallback switch (§13.8: B-CITY-lite 25 seeds, random fuzz 5 × 10³; the constructive se', 'runner.test.ts', 'AssertionError: 1: expected [ 5000, 25, 10, 10, null ] to deeply equal [ 10000, 50, 10, 10, null ]')
+f02a-record-raw: exit 1, 75 passed 1 failed
+     ('the fallback switch (§13.8: B-CITY-lite 25 seeds, random fuzz 5 × 10³; the constructive se', 'runner.test.ts', 'AssertionError: 1: expected { applied: 1, changed: [] } to deeply equal { applied: false, changed: [] }')
+a04-interior-after-folder: exit 1, 282 passed 2 failed
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 7, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 7, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+a04-F1g-after-folder: exit 1, 280 passed 4 failed
+     ('the rule, test by test N-c5-1: on the same run, an exact position on the first sub-edge ne', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 8, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 7, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+     ('the rule, test by test N-c5-1: on the same run, an exact position on the first sub-edge ne', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 8, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 7, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+a04-interior-before-folder: exit 1, 282 passed 2 failed
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 6, …(1) } to match object { kind: 'endpoint', vertex: 7 }")
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 6, …(1) } to match object { kind: 'endpoint', vertex: 7 }")
+a04-F1g2-before-folder: exit 1, 280 passed 4 failed
+     ('the rule, test by test N-c6-1: WEDGE_S reflected in y, the handle end now (0, 718) — an ex', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 8, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 6, …(1) } to match object { kind: 'endpoint', vertex: 7 }")
+     ('the rule, test by test N-c6-1: WEDGE_S reflected in y, the handle end now (0, 718) — an ex', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 8, …(1) } to match object { kind: 'endpoint', vertex: 6 }")
+     ('the rule, test by test N-c7-1: a run of THREE sub-edges, the exact position on the MIDDLE ', 'placement.test.ts', "AssertionError: expected { kind: 'endpoint', vertex: 6, …(1) } to match object { kind: 'endpoint', vertex: 7 }")

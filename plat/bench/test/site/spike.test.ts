@@ -18,7 +18,8 @@ import { dest, idOf, isHalfEdgeLive, isVertexLive, outgoing, rowKey, rowsOn, typ
 import type { Bridge, Gate, WaterSet } from '@plat/model';
 import type { S3Commit, S3Slice, S4Output, S6Output } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
-import { bridgeReceipt, CONTAINMENT_STEP_CM, deriveSpike, districtReceipt, edgeInWaterDeep, fixtureNamed, foldGroup, pointInWaterDeep, RELIEF_60, riverOn, runRecord, s5Walls, waterGateReceipt, WET_DEPTH_CM, type S5Walls, type SiteFixture, type SpikeDerivation } from '../../src/site/index.js';
+import { bridgeReceipt, CONTAINMENT_STEP_CM, deriveSpike, districtReceipt, edgeInWaterDeep, fixtureNamed, foldGroup, pointInWaterDeep, RELIEF_60, riverOn, runRecord, s5Walls, stageOutcomes, waterGateReceipt, WET_DEPTH_CM, type S5Walls, type SiteFixture, type SpikeDerivation } from '../../src/site/index.js';
+import { derivePlanted } from './planted.js';
 
 const GROUND: PlatKey = { layer: 'ground', part: 0 } as PlatKey;
 const HEAVY = 900_000;
@@ -548,11 +549,15 @@ describe('every enceinte\'s wall over water is read against its own water gates 
 });
 
 describe('containment never counts an S1 land face as held (§4.5; C-0265)', () => {
-  // Re-pinned in hardening round S4: on the round's tree relief-60 seed 2 commits S5 and S6 (the stage landings since
-  // S3), so the arena S4 left is relief-3000 seed 1's (test size; S5 refused E_INVARIANT, S6 not reached, on that tree).
-  it('relief-3000, seed 1 (S5 refused, S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar', { timeout: HEAVY }, () => {
-    const d = derivation(fixtureNamed('relief-3000') as SiteFixture, 1);
+  // Hardening round S5 (Q187 (e)): S5's refusal is PLANTED (planted.ts: S5's own run called, its result replaced), on a
+  // seed that otherwise commits whole (compose.test.ts holds that), so no stage fix can turn it into a commit.
+  it('a refusal planted at S5\'s end (relief-60, seed 1, test size; S6 not reached): over the arena S4 left, a perimeter at the frame meets land:<n> faces, each counted against the bar', { timeout: HEAVY }, () => {
+    const d = derivePlanted(fixtureNamed('relief-60') as SiteFixture, 1, { stage: 'S5', code: 'E_SELF_INTERSECT', detail: 'planted: the test refused S5 at its end' });
+    expect([...d.model.refusals.keys()]).toEqual(['S5']);
+    expect(stageOutcomes(d)).toEqual({ S1: 'ok', S3: 'ok', S4: 'ok', S5: 'refused E_SELF_INTERSECT', S6: 'not reached' });
     expect(d.model.data.get('s6')).toBeUndefined();
+    // the arena is the one S4 left (S5's batches rolled back)
+    expect(d.model.stageRoots.get('S5')).toEqual(d.model.stageRoots.get('S4'));
     const p = ground(d);
     const k = d.model.kernel;
     // the frame's rectangle inset by 137 cm (no 50 m sample on its edge)
@@ -569,16 +574,24 @@ describe('containment never counts an S1 land face as held (§4.5; C-0265)', () 
     // the samples' owners, read independently: S1's land components, the faces S6 would not claim, none
     let land = 0;
     let other = 0;
+    let faces = 0;
+    const landFaces = new Map<string, number>();
     for (const q of grid) {
       const loc = k.geom.pointLocate({ layer: 'ground', part: 0 } as PlatKey, 1, q);
       if (loc.on !== 'face') continue;
+      faces += 1;
       const h = p.faces[loc.level].owner[loc.face];
       const owner = h >= 0 ? idOf(p, h) : null;
-      if (owner !== null && owner.startsWith('land:')) land += 1;
-      else if (owner !== null) other += 1;
+      if (owner !== null && owner.startsWith('land:')) {
+        land += 1;
+        landFaces.set(owner, (landFaces.get(owner) ?? 0) + 1);
+      } else if (owner !== null) other += 1;
     }
+    expect(landFaces.size).toBeGreaterThanOrEqual(2);
     expect(land).toBeGreaterThan(0);
-    expect(r.samples).toBeGreaterThan(land);
+    expect(other).toBeGreaterThan(0);
+    // every sample in a face is counted, each land face's among them; only the faces S6 would not claim read as held
+    expect(r.samples).toBe(faces);
     expect(r.samplesContained).toBe(other);
     expect(r.samplesInDistricts).toBe(0);
   });

@@ -1,0 +1,224 @@
+[
+ {
+  "item": "M1-tab-02",
+  "change": "addDependsOn",
+  "value": "M1-tab-01",
+  "why": "The loader and the compiler must read a source by one expansion (defaults, inheritance, references). M1-tab-02 calls expandSource and CompiledSet of M1-tab-01; its wave goes from 2 to 3 and no other item's wave moves. Then add @plat/tables:expandSource and @plat/tables:CompiledSet to its extends."
+ },
+ {
+  "item": "M1-ros-02",
+  "change": "addDependsOn",
+  "value": "M1-ros-01",
+  "why": "Need propagation runs over the roster run and s2Slot joins both. M1-ros-02 uses RosterRun, RosterRunInput and runRoster; its wave goes from 3 to 4 and no other item's wave moves. Then add the three names to its extends."
+ },
+ {
+  "item": "M1-blu-01",
+  "change": "addDependsOn",
+  "value": "M1-con-07",
+  "why": "S0's slot commits the culture key, which S2 reads; it calls cultureOf, a function of the content contract. No wave moves. Then add @plat/content:cultureOf to its extends."
+ },
+ {
+  "item": "M1-tab-03",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/test/data/",
+   "plat/packages/tables/data/bands.json",
+   "plat/packages/tables/data/lattice.json"
+  ],
+  "why": "M0's data tests refuse any change of a table no M0 run item receives (handover.ts), so every M1 item that edits an M0 table would fail them. One wave-1 item must restate them. The two data files hold notes that name a lane and no M1 item owns them."
+ },
+ {
+  "item": "M1-tab-03",
+  "change": "other",
+  "value": "one sweep of notes and of three units over ladder, terrain, ways, fields, walls and regimes before their owners start",
+  "why": "H-042 is about notes and units inside files that wave-2 to wave-7 items own. M1-tab-03 stands in wave 1, before all of them, and moves no value."
+ },
+ {
+  "item": "M1-tab-03",
+  "change": "hours",
+  "value": 7,
+  "why": "The prose rule, the restated data tests and the sweep of thirteen files were not in the 4 hours."
+ },
+ {
+  "item": "M1-cnt-01",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-02",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-03",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-05",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-07",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-08",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-09",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-11",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-12",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-13",
+  "change": "addDependsOn",
+  "value": "M1-tab-03",
+  "why": "The file holds labels, words or sentences. M0's checkCell refuses every string with a space; the prose rule is M1-tab-03's (wave 1). No wave moves."
+ },
+ {
+  "item": "M1-cnt-01",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/roster/families.json",
+   "plat/packages/tables/data/heights.json",
+   "plat/packages/tables/test/rows/housing.test.ts"
+  ],
+  "why": "The template families are shared by all four class files and the heights table is read by M1-plot-09; neither had an owner."
+ },
+ {
+  "item": "M1-cnt-01",
+  "change": "hours",
+  "value": 8,
+  "why": "32 template families and 33 heights rows beside the 11 classes."
+ },
+ {
+  "item": "M1-cnt-03",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/roster/government.json",
+   "plat/packages/tables/data/roster/religions.json",
+   "plat/packages/tables/test/rows/civic.test.ts"
+  ],
+  "why": "S2 forces the seats of the government circumstance and the default religion's temple at M1; the two tables had no owner."
+ },
+ {
+  "item": "M1-cnt-03",
+  "change": "hours",
+  "value": 7,
+  "why": "28 classes, 5 government rows and 1 religion row."
+ },
+ {
+  "item": "M1-cnt-12",
+  "change": "hours",
+  "value": 8,
+  "why": "35 classes and the supply columns of every M1 class."
+ },
+ {
+  "item": "M1-cnt-02",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/crafts.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-04",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/households.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-05",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/district-kinds.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-06",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/climate.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-07",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/grammar.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-08",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/words-places.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-09",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/words-ways.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-10",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/settings.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-11",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/app.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-12",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/trade.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-cnt-13",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/words-features.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-ink-01",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/ink-city.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-ink-02",
+  "change": "addOwns",
+  "value": "plat/packages/tables/test/rows/ink-district.test.ts",
+  "why": "A data item owns no test path today; its rows need a test of their own that counts and checks them."
+ },
+ {
+  "item": "M1-con-08",
+  "change": "other",
+  "value": "waterTableAt(t: Terrain, p: PointCm, water?: WaterSet)",
+  "why": "The nearest-body rule reads the water bodies' surfaces, and Terrain.surfaces is absent at M1, so a function of the terrain alone cannot answer it."
+ }
+]

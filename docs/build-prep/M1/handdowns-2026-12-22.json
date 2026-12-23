@@ -1,0 +1,1088 @@
+{
+ "date": "2026-12-22",
+ "handdowns": [
+  {
+   "id": "H-001",
+   "group": "Stages",
+   "what": "S0's blueprint expansion: all three rungs, a population, an aspect other than 1, relief pick, geology and sewer draws; the base pipeline refuses each today",
+   "where": "plat/packages/layout/src/pipeline/base.ts",
+   "source": "M0.md 4b; W78, W95, K43, K51; C-0264 (3)",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-002",
+   "group": "Stages",
+   "what": "S1 whole: coast, islands, harbour candidates, bank classes, oasis and spring, geology flag, mining, spur, ravine and hollow primitives, lakes from sinks, delta distributaries, river islands",
+   "where": "plat/packages/site/src/",
+   "source": "M0.md 4b; W55-W61, K16, K49, K51, K53; C-0165, C-0173",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-003",
+   "group": "Stages",
+   "what": "S2's roster and need propagation in place of the synthetic demand table and the default band shares",
+   "where": "plat/packages/layout/src/districts/s6.json",
+   "source": "M0.md 4b; W52, W62, W66, K4, K9, K17; C-0035, C-0049",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-004",
+   "group": "Stages",
+   "what": "S3 whole: centre scoring, polycentric forms, precinct, harbour, canals, castle site, moats, harbour route, market score, typed destinations, nuclei rungs, reservation rows moved from code to tables",
+   "where": "plat/packages/layout/src/siting/",
+   "source": "M0.md 4b; W40-W43, K7, K55; C-0032, C-0201; Q156; M0-c-01 notes 37",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-005",
+   "group": "Stages",
+   "what": "S7 whole: wall strips, band, towers, gatehouses, gate plazas, castle weld, condition at generation; the strip stand-in's setback lines go",
+   "where": "plat/packages/layout/src/enceinte/",
+   "source": "M0.md 4b; W44, W46, K8; C-0033, C-0397 (3)",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-006",
+   "group": "Stages",
+   "what": "the gate laws C-0397 leaves: gatehouse and band rows near water, a merged pair's cross wall, the harbour gate",
+   "where": "plat/packages/layout/src/enceinte/",
+   "source": "C-0397 (3); M0-c-01 notes 238",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-007",
+   "group": "Stages",
+   "what": "the waterfront policy: quay-access water gates, sea gates, open chains anchored on a barrier, aroundStage traces, outer moats, the closing arcs",
+   "where": "plat/packages/layout/src/enceinte/trace.ts",
+   "source": "M0.md 4b; W45, W49, K25; C-0087, C-0226",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-008",
+   "group": "Stages",
+   "what": "F-WALL's later rungs (open chains, arterial diversion, postern, setback cut): lawful towns refused today; every pinned seed must commit or take a named rung",
+   "where": "plat/packages/layout/src/enceinte/trace.ts",
+   "source": "Q46, Q52 E, Q88, Q173, Q190, Q202; KI-10; C-0474 (6); J637 RL2",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-009",
+   "group": "Stages",
+   "what": "F-RIVER's later rungs (the centre moved to the bank, no crossing, a sink becomes a lake)",
+   "where": "plat/packages/site/src/hydro/",
+   "source": "M0.md 4b; Q123; C-0498; J786",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-010",
+   "group": "Stages",
+   "what": "F-ROUTE's extra bridge and the deck strip's geometry (S9's band on a span)",
+   "where": "plat/packages/layout/src/backbone/",
+   "source": "M0.md 4b; W47, W51, W60, K22; C-0076, C-0236",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-011",
+   "group": "Stages",
+   "what": "an entrance split between S5a and S5d: the pull past the top-up tolerance capped and reported, and the walled top-up with its arc re-traced",
+   "where": "plat/packages/layout/src/growth/",
+   "source": "C-0448 (10); C-0254 (11); M0-c-05 notes N-6",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-012",
+   "group": "Stages",
+   "what": "S5c's seed lattice: its phase, gate plazas as seeds, small frames that draw no street",
+   "where": "plat/packages/layout/src/growth/",
+   "source": "Q150, Q189 (d), Q149; C-0495; J783",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-013",
+   "group": "Stages",
+   "what": "S5's slope term in legality (ramp grade) and the slope class of the infill band table",
+   "where": "plat/packages/layout/src/growth/legality.ts",
+   "source": "M0-c-05 notes 32; W35, W38, W54, W89, W90",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-014",
+   "group": "Stages",
+   "what": "the held set on an unwalled stage and a stage region of several rings",
+   "where": "plat/packages/layout/src/growth/",
+   "source": "Q174 (d); J789; M0-c-04 notes",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-015",
+   "group": "Stages",
+   "what": "the ringed and american presets with their crossing matrices, and TradeFlow",
+   "where": "plat/packages/layout/src/growth/legality.ts",
+   "source": "M0.md 4b; W48, W50, K45; C-0166",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-016",
+   "group": "Stages",
+   "what": "a boundary finger kept off a bridge span; a junction stepped inward off the wall; the detour bar's promise at calibration",
+   "where": "plat/packages/layout/src/growth/",
+   "source": "M0-c-04 notes 713, 730, 788",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-017",
+   "group": "Stages",
+   "what": "the land wedge beside a grazing river: land, water or margin, decided by the first stage that claims it",
+   "where": "plat/packages/site/src/water/",
+   "source": "Q193 (b); J800",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-018",
+   "group": "Stages",
+   "what": "an island inside a water body read as water by the fields driver",
+   "where": "plat/packages/layout/src/fields/",
+   "source": "M0-e-05 notes N-s1c-1",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-019",
+   "group": "Stages",
+   "what": "S6's count law on whole towns (M0 carries the fix, Q217); M1 re-reads it on its own towns and retires the rung only then",
+   "where": "plat/packages/layout/src/districts/",
+   "source": "KI-11; Q217; J747, J822",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-020",
+   "group": "Stages",
+   "what": "S7b's eager allocation with claimSubFace's score form",
+   "where": "plat/packages/kernel/src/faces/claim.ts",
+   "source": "M0.md 4b; W9, W36, W62, K10; C-0192 (9), C-0036",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-021",
+   "group": "Stages",
+   "what": "S9 corridors: corridor and junction entities owning the strips, wedges and blocks; frontages; slopeP95",
+   "where": "plat/packages/kernel/src/arr/",
+   "source": "M0.md 4b; W79; C-0212; M0-a-09 notes 494",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-022",
+   "group": "Stages",
+   "what": "S10 (step 0 band parts, plots), S10a pass 2, S10b, S11 with the frontage-band bar",
+   "where": "plat/packages/layout/src/infill/",
+   "source": "M0.md 4b; W10, W12, W63, W65, W79, K31",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-023",
+   "group": "Stages",
+   "what": "S13a names with the quarter tree and S14's display list, the cliff cell's drawn clause with it",
+   "where": "plat/packages/layout/src/districts/",
+   "source": "M0.md 4b; W98, K34; C-0118",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-024",
+   "group": "Stages",
+   "what": "S12's milestone conflict: M0 stages S12a-c to M1, the milestone table puts its content at M2b; the hinterland unit's access faces must be able to begin at a point",
+   "where": "plat/packages/layout/src/",
+   "source": "M0.md 4b; W64, W77; gate row M12; compounding gap 13",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-025",
+   "group": "Stages",
+   "what": "a kerb read whose run end lands off its window line refuses fail-safe on about 1 in 1 000 reads: re-measured at S9 and S10",
+   "where": "plat/packages/kernel/src/faces/",
+   "source": "Q90",
+   "cheapUntil": "the first golden",
+   "closed": "done in M0: counted by M0-a-09 S22, a count above zero is a fix line of S23"
+  },
+  {
+   "id": "H-026",
+   "group": "Document",
+   "what": "the .plat document: manifest, content-addressed chunks, gzip, stored root, root check, replay on a corrupt cache",
+   "where": "plat/packages/kernel/src/io/",
+   "source": "M0.md 4b; W16, W21, K11, K44; C-0037",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-027",
+   "group": "Document",
+   "what": "a route that is a loop off one vertex cannot be written; the writer needs it for real rings; an all-L2 ring without endpoint is undecided",
+   "where": "plat/packages/kernel/src/io/encode.ts",
+   "source": "Q75; C-0207 (3), C-0490; M0-a-15 notes N-s2c-1",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-028",
+   "group": "Document",
+   "what": "the loader's policy: whether a cache written under an older role-registry version may be used at all (the decode refusal of a row newer than its chunk is M0's, M0-a-15 S3)",
+   "where": "plat/packages/kernel/src/io/",
+   "source": "Q182 (b), Q215 (a) second half; J776 R17, J816",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-029",
+   "group": "Document",
+   "what": "zod schemas, the unit lint, the schema-level NaN refusal",
+   "where": "plat/packages/model/src/schema/",
+   "source": "M0.md 4b; W2, W3, W6, W28, K2, K14, K37, K42; C-0012, C-0044",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-030",
+   "group": "Document",
+   "what": "the recipe schema: salts, reroll, table and pack pins covering every registered table",
+   "where": "plat/packages/tables/src/loader/",
+   "source": "W19; Q99; C-0224, C-0416",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-031",
+   "group": "Document",
+   "what": "the archive and tombstone store; a tombstone that shares a live id refused or explained",
+   "where": "plat/packages/model/src/match/",
+   "source": "W23, K57; Q176 (a); C-0179",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-032",
+   "group": "Document",
+   "what": "the frozen view of a document of another output version",
+   "where": "plat/packages/model/src/",
+   "source": "ARCHITECTURE 2.9 step 2; scope clause 16",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-033",
+   "group": "Records",
+   "what": "every field still staged to M1 in the staged list (Terrain, Way, District, Block, Enceinte, Gate, Seam, SeamEdge), filled by its writer and struck from the list",
+   "where": "plat/packages/model/src/schema/staged.ts",
+   "source": "C-0142 (2); K39; compounding map 3.1",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-034",
+   "group": "Records",
+   "what": "the records M0 only names or does not declare: building, passage, castle and the rest; M9 base and top elevations",
+   "where": "plat/packages/model/src/records/",
+   "source": "W4; gate row M9",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-035",
+   "group": "Records",
+   "what": "the entity registry with its path-completeness test",
+   "where": "plat/packages/model/src/schema/",
+   "source": "W5; K39",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-036",
+   "group": "Records",
+   "what": "the full SeamContract and SeamAmendment",
+   "where": "plat/packages/layout/src/infill/",
+   "source": "M0.md 4b; W37, K15, K40; C-0046, C-0145",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-037",
+   "group": "Records",
+   "what": "one builder of the generated lifecycle stamp in the model; the copies go",
+   "where": "plat/packages/model/src/records/",
+   "source": "L30",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-038",
+   "group": "Records",
+   "what": "QuarterNode moved from layout to model; the arena keys re-exported",
+   "where": "plat/packages/layout/src/districts/",
+   "source": "L3, L4",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-039",
+   "group": "Records",
+   "what": "standing records carry their own Identity: the determinism pair re-run through mint",
+   "where": "plat/packages/model/src/identity/",
+   "source": "M0-d-09 notes 25, 42",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-040",
+   "group": "Records",
+   "what": "the building row of the matching routine's anchor table and the later kinds' anchors",
+   "where": "plat/packages/model/src/match/",
+   "source": "W24, W25, K27, K61",
+   "cheapUntil": "M2a's edit log"
+  },
+  {
+   "id": "H-041",
+   "group": "Records",
+   "what": "the first writer of records digests: put, remove and rollback",
+   "where": "plat/packages/kernel/src/digest/",
+   "source": "C-0295; W32",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-042",
+   "group": "Records",
+   "what": "two table-data notes for the schema: a cell with unit 'none' that has one; notes naming a lane inside data",
+   "where": "plat/packages/tables/",
+   "source": "L13",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-043",
+   "group": "Records",
+   "what": "a preset's value checked against its cell's admissible words",
+   "where": "plat/packages/tables/src/cell/",
+   "source": "M0-s-02 notes N3",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-044",
+   "group": "API pass",
+   "what": "gate row K10: the document manifest names every version its blocks depend on",
+   "where": "plat/packages/kernel/src/io/",
+   "source": "M0-world-sites-gate.md K10",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-045",
+   "group": "API pass",
+   "what": "gate row K12: the commit record carries the stage, the batch and what the stage read",
+   "where": "plat/packages/kernel/src/tx/",
+   "source": "M0-world-sites-gate.md K12",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-046",
+   "group": "API pass",
+   "what": "gate row K14: a block decoded under a caller-named arena key with an id map",
+   "where": "plat/packages/kernel/src/io/decode.ts",
+   "source": "M0-world-sites-gate.md K14; Q80",
+   "cheapUntil": "the first saved document"
+  },
+  {
+   "id": "H-047",
+   "group": "API pass",
+   "what": "gate row M1: the address form takes a document segment",
+   "where": "plat/packages/model/src/identity/address.ts",
+   "source": "M0-world-sites-gate.md M1",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-048",
+   "group": "API pass",
+   "what": "gate row M2: the river carve keeps the pre-carve heightfield recoverable",
+   "where": "plat/packages/site/src/hydro/",
+   "source": "M0-world-sites-gate.md M2",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-049",
+   "group": "API pass",
+   "what": "gate row M4: the water table read through one function; datumOf and one S1 entry beside it",
+   "where": "plat/packages/site/src/terrain/",
+   "source": "M0-world-sites-gate.md M4, M3, M5",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-050",
+   "group": "API pass",
+   "what": "gate rows M12 and M13: checked with evidence (a face's origin at a point; a way between two given points)",
+   "where": "plat/packages/layout/src/backbone/",
+   "source": "M0-world-sites-gate.md M12, M13; compounding gap 7",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-051",
+   "group": "API pass",
+   "what": "placePoint gains an exempt parameter; it moves the placement-candidate counts",
+   "where": "plat/packages/kernel/src/insert/",
+   "source": "L1; J372",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-052",
+   "group": "API pass",
+   "what": "growth's index lists its exports by name",
+   "where": "plat/packages/layout/src/growth/index.ts",
+   "source": "L29",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-053",
+   "group": "API pass",
+   "what": "the kernel's not-built helper exported and its milestone list widened",
+   "where": "plat/packages/kernel/src/facade/types.ts",
+   "source": "Q145",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-054",
+   "group": "API pass",
+   "what": "appendix B of the kernel API regenerated and the excuse list emptied; the unread exports decided",
+   "where": "plat/packages/kernel/API.md",
+   "source": "Q51; J268 Q7, J263; L32",
+   "cheapUntil": "the first public preview",
+   "closed": "done in M0: the managing seat regenerates the appendix (J839)"
+  },
+  {
+   "id": "H-055",
+   "group": "API pass",
+   "what": "a view's face list at a coarser level: held for its first reader",
+   "where": "plat/packages/kernel/src/facade/types.ts",
+   "source": "J423; M0-a-16 notes 7",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-056",
+   "group": "API pass",
+   "what": "the runner reads the transaction's text to name a failed check; due when a stage first uses the runner's door",
+   "where": "plat/packages/layout/src/pipeline/runner.ts",
+   "source": "Q207; J803",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-057",
+   "group": "API pass",
+   "what": "roles.json's simple-ring roles, so a self-crossing ring is refused by name",
+   "where": "plat/packages/kernel/src/arena/roles.json",
+   "source": "K56; C-0177",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-058",
+   "group": "API pass",
+   "what": "a kernel face gives the world's and the sites' ids room: registries appended, never renumbered",
+   "where": "plat/packages/kernel/src/registry/",
+   "source": "compounding gap 8",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-059",
+   "group": "API pass",
+   "what": "the transient arena: open, read-back, release",
+   "where": "plat/packages/kernel/src/facade/notBuilt.ts",
+   "source": "ARCHITECTURE 16 M1; compounding gap 4; Q81; C-0041",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-060",
+   "group": "Pool",
+   "what": "the derivation pool: overlays, merge, frozen base and copy, pool scope, pool sizes 0 to 3 in the contract tests",
+   "where": "plat/packages/kernel/src/facade/kernel.ts",
+   "source": "M0.md 4b; W7, W8, W15, W18, W26, W31, W68, W77, W81, W83, K46, K60; Q167; C-0185",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-061",
+   "group": "Pool",
+   "what": "a kept state must read the same whatever the pool size or reopening (no history in a kerb read)",
+   "where": "plat/packages/kernel/src/tx/",
+   "source": "J739, J742; Q152",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-062",
+   "group": "Pool",
+   "what": "the arena image's memory cost and the pool copy's size, measured",
+   "where": "plat/packages/kernel/src/arena/",
+   "source": "L2; K41; C-0146",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-063",
+   "group": "Failure",
+   "what": "the consumer contract for a refused mandatory chain, settled with the last-resort record and the result envelope",
+   "where": "plat/packages/kernel/src/insert/",
+   "source": "KI-3; J650",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-064",
+   "group": "Failure",
+   "what": "F-LAST, the accounted last resort on the public path; silent to the user, off in tests",
+   "where": "plat/packages/testkit/src/ladders/table.ts",
+   "source": "ARCHITECTURE 5.5; J650, J652",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-065",
+   "group": "Failure",
+   "what": "the per-town refusal budget, first measured on M1's first towns",
+   "where": "plat/packages/testkit/src/ladders/",
+   "source": "KI-4; J650",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-066",
+   "group": "Failure",
+   "what": "the carried forms re-checked on M1's first towns, named in the first B-CITY item's checks: insertChain forms (1') and (2) (a corner folding back beyond the corner bound of its own path; ten more cases of it join, sorted on wip/child-a05residual: a conflict of three design sentences, not a proof that no route exists), the wedge, the runner's text, the pinned later-rung seeds",
+   "where": "plat/packages/kernel/src/insert/",
+   "source": "J238 (1); Q105, Q193, Q207; C-0456 (3)",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-067",
+   "group": "Failure",
+   "what": "the ladder table rows of every stage M1 builds (the six later classes named in the coverage table are done in M0, Q177 (b))",
+   "where": "plat/packages/testkit/src/ladders/table.ts",
+   "source": "W96, W97; C-0085",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-068",
+   "group": "Failure",
+   "what": "edge rows whose mechanisms land at M1; island, fjord and narrow-valley fixtures; rung and preset sweeps",
+   "where": "plat/packages/testkit/src/edge/",
+   "source": "M0.md 4b; W98-W100, K30; C-0100",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-069",
+   "group": "Failure",
+   "what": "fuzz classes tagged M1 (pool, arcs in the plot workload, polygon sampler)",
+   "where": "plat/packages/testkit/src/constructive/",
+   "source": "W11, W74, K12, K59; C-0038, C-0182",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-070",
+   "group": "Failure",
+   "what": "requestedVsBuilt and the report lists with an M1 writer",
+   "where": "plat/packages/layout/src/pipeline/",
+   "source": "C-0224 (7), C-0273, C-0463 (7)",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-071",
+   "group": "Render and app",
+   "what": "RH32, rendering, labels, exports: new packages",
+   "where": "plat/packages/kernel/src/hash/",
+   "source": "M0.md 4b; W1, W20, W30",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-072",
+   "group": "Render and app",
+   "what": "the app bundle keeps the debug switch's define; the font name tables under assets",
+   "where": "plat/scripts/build.mjs",
+   "source": "C-0200; W93; M0-a-14 notes 35",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-073",
+   "group": "Render and app",
+   "what": "a hover outline of the plot and a plot-lines overlay in the shell",
+   "where": "docs/BACKLOG.md",
+   "source": "PROGRESS 2026-10-04 (the owner)",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-074",
+   "group": "Render and app",
+   "what": "the one plat command over parity, baselines check and scan",
+   "where": "plat/scripts/",
+   "source": "M0.md 4b; K32; C-0113",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-075",
+   "group": "Render and app",
+   "what": "calibrate's browser parts and the host record's browser field",
+   "where": "plat/bench/src/",
+   "source": "W69, K18, K38; C-0050",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-076",
+   "group": "Evidence",
+   "what": "golden tooling: stage-isolated goldens, shift, cascade and milestone records, the canonical text form",
+   "where": "plat/packages/testkit/src/",
+   "source": "M0.md 4b; W22, W27, W85, K13; C-0042, C-0194",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-077",
+   "group": "Evidence",
+   "what": "B-CITY and B-CITY-lite: seed families with the collision rule; M0's spike bars re-run on them",
+   "where": "plat/bench/src/",
+   "source": "M0.md 4b; W14, W33, W39, W73, W75, W87, W88, W91, W92, K3, K47; Q154, Q155, Q157-Q162, Q164-Q166, Q168",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-078",
+   "group": "Evidence",
+   "what": "the fusion gate re-run on river, coast and relief",
+   "where": "plat/bench/src/fusion/",
+   "source": "W53, W67, W84; Q154",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-079",
+   "group": "Evidence",
+   "what": "the deferred harness notes of M0's items, read again when M1 touches each harness",
+   "where": "plat/docs/build/checks/",
+   "source": "Q154-Q169 (Q163 has come due); Q175 (a), Q85 (only if a second narration guard is added)",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-080",
+   "group": "Evidence",
+   "what": "work-limit coefficients re-fitted on M1 towns, the flatness sweep and its fallback",
+   "where": "plat/packages/tables/src/workLimits/",
+   "source": "W71, W72, K6, K54; C-0174, C-0309",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-081",
+   "group": "Evidence",
+   "what": "volume 12's rig: measure, calibrate, the register check over M0's cells, the band rule's remaining forms, checks C8 to C10",
+   "where": "plat/packages/testkit/src/parity/",
+   "source": "M0.md 4b; W76, K19, K28, K58; C-0070, C-0092",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-082",
+   "group": "Evidence",
+   "what": "lot-measured street rows; the known-defects entries (19 drafted)",
+   "where": "plat/packages/testkit/src/metrics/",
+   "source": "M0.md 4b; W86, K5, K20, K33; J828 (7)",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-083",
+   "group": "Evidence",
+   "what": "the straight-first bend run under the parity preset",
+   "where": "plat/bench/src/bentcut/",
+   "source": "M0-b-05 notes 39; C-0432",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-084",
+   "group": "Evidence",
+   "what": "the nightly timing contents, in-browser re-measure, the scan inside the PR budget, the per-stage stamp",
+   "where": "plat/bench/src/tiers/",
+   "source": "M0.md 4b; W70, W80, W82, K21, K23-K26, K35, S1; Q170, Q172",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-085",
+   "group": "Evidence",
+   "what": "the package and lint rules extended to M1's packages; the port's key scan; labels and render in the digest closure",
+   "where": "plat/tools/lint/",
+   "source": "W29, W30, W94, K36",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-086",
+   "group": "Evidence",
+   "what": "S11's bar on real plots with the frontage-band intersection",
+   "where": "plat/packages/testkit/src/",
+   "source": "K29, K31; C-0098, C-0107",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-087",
+   "group": "Evidence",
+   "what": "the parity preset's step blend at each cut, and the full granularity law",
+   "where": "plat/packages/tables/",
+   "source": "W34, K1, K50, K45; compounding gap 13",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-088",
+   "group": "Evidence",
+   "what": "S8's reworked inside (plan first, write once) reaches M1 through its records only; its time budget may be re-declared after the reference-machine run",
+   "where": "plat/bench/src/timing/",
+   "source": "J824, J831, J558; Q120, Q128",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-089",
+   "group": "Evidence",
+   "what": "the dossier port in the tests only, with the frozen fixtures",
+   "where": "plat/packages/model/src/identity/",
+   "source": "ARCHITECTURE 16 M1; K36; C-0194 (3)",
+   "cheapUntil": "M2a's edit log"
+  },
+  {
+   "id": "H-090",
+   "group": "Evidence",
+   "what": "the open design findings touching raised ways, the switch list and derived fixtures",
+   "where": "plat/docs/build/open-design-findings.md",
+   "source": "open-design-findings.md (12 rows)",
+   "cheapUntil": "M2a's edit log"
+  },
+  {
+   "id": "H-091",
+   "group": "API pass, added 2026-12-22 (J836)",
+   "what": "a kernel-only subpath of the test kit (@plat/testkit/kernel), so a kernel bench loads no town code: a public-API addition",
+   "where": "plat/packages/testkit/src/index.ts",
+   "source": "L15 (N-5 (b)); KI-9; J263, J836",
+   "cheapUntil": "the first public preview"
+  },
+  {
+   "id": "H-092",
+   "group": "Added 2026-12-22 (J839)",
+   "what": "one work law over both rungs of the block edge: a first rung's charged work must not exhaust a batch the construction alone would commit",
+   "where": "plat/packages/tables/src/workLimits/",
+   "source": "round 2B's binding, amendment draft 5 (4); item 989",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-093",
+   "group": "Added 2026-12-22 (J839)",
+   "what": "the order in which districts commit: all of a district's kerb reads before any neighbour's commit on a shared seam, or the dependence declared",
+   "where": "plat/packages/layout/src/pipeline/",
+   "source": "round 2B's binding, amendment draft 5 (5)",
+   "cheapUntil": "the first golden"
+  },
+  {
+   "id": "H-094",
+   "group": "Added 2026-12-22 (J839)",
+   "what": "the shape of the furnishing record settled in the document schema (the tier field, the semantic glyph key); the rows come much later",
+   "where": "plat/packages/model/src/schema/",
+   "source": "Q121; J592",
+   "cheapUntil": "M2a's edit log"
+  },
+  {
+   "id": "H-095",
+   "group": "Added 2026-12-22 (managing seat, 19:43Z)",
+   "what": "when a fixture's frame first passes 8 km: measure the perimeter's sum check again (its pieces grow with the length of one straight ring edge: past about 8 km a fast edge falls to the next rung, past about 32 km an overlay edge could be refused for work); the way out is to split the ring edge before the check, or to raise the budget",
+   "where": "plat/packages/layout/src/districts/perimeter.ts",
+   "source": "M0-e-04 notes N-s5c-4",
+   "cheapUntil": "the first golden"
+  }
+ ],
+ "compounding": [
+  {
+   "id": "CM-01",
+   "group": "identity",
+   "what": "address ids and Identity: kind:token, parent a field, no stored seeds; the document segment",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-02",
+   "group": "identity",
+   "what": "the lineage key, each stage's derivation unit, generated tokens, the collision rule",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-03",
+   "group": "identity",
+   "what": "the random engine and key layout; append-only stage and concern ids; ordering rules",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-04",
+   "group": "identity",
+   "what": "the kernel orderings the goldens freeze (tie-breaks, op order, insertion rules, split order, bands, levels, ranks, counts, leaves, snapshot block)",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-05",
+   "group": "identity",
+   "what": "the engine choice settled before the first golden",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-06",
+   "group": "identity",
+   "what": "part counters, the canonical field list, the document namespace",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-07",
+   "group": "records",
+   "what": "the entity record anatomy, digest membership, the registry's columns, the digest byte layout",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-08",
+   "group": "records",
+   "what": "ContextVector, Allocation, Plot, District with SeamContract, Reservation, Way, Building, height datum, classes, walls, terrain, water knots, households, lifecycle, naming, rungs, load steps",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-09",
+   "group": "records",
+   "what": "the recipe, the table cell schema, slices, table and pack pins",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-10",
+   "group": "records",
+   "what": "the staged fields filled; datumOf, waterTableCm, one s1(); K12 before reason records persist; K10 and K14",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-11",
+   "group": "records",
+   "what": "label records, zoom stops, quarter tree, naming contract, roster ordinals, person keys, style schema, display-list columns, render keys, export identities, the three formats",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-12",
+   "group": "pipeline",
+   "what": "the stage registry, the order, the level-write rule, the batch structure",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-13",
+   "group": "pipeline",
+   "what": "the identity scheme of every stage",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-14",
+   "group": "pipeline",
+   "what": "the records one stage writes and later stages read",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-15",
+   "group": "pipeline",
+   "what": "the laziness contract, the eager first map, merge order, hinterland unit, shared-edge bands",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-16",
+   "group": "pipeline",
+   "what": "S3 as one construction, trace before growth, and the hard rows later stages rest on",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-17",
+   "group": "pipeline",
+   "what": "the division of labour between S5c and S8 as the fusion gate re-gates it",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-18",
+   "group": "pipeline",
+   "what": "ladder keying, the tiers, the report fields the acceptance reads",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-19",
+   "group": "pipeline",
+   "what": "the work-limit law form",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-20",
+   "group": "pipeline",
+   "what": "the slots M1 fixes for M2b (two-pass fields, FieldBands, block interior, reach, exposure, PlacementSolver, band ids)",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-21",
+   "group": "evidence",
+   "what": "the golden suite, the stage split, the three records, the store layout, the version stamp, the frozen view",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-22",
+   "group": "evidence",
+   "what": "the determinism contracts and the closed set of model inputs",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-23",
+   "group": "evidence",
+   "what": "the invariant contract, the named base invariants, the evidence keys",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-24",
+   "group": "evidence",
+   "what": "coefficients, baseline, parity and metric schemas, D-5 formulas, cell format, presets, registry, off-forms, port, package chain, API reservations, Part II hooks",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-25",
+   "group": "evidence",
+   "what": "the performance substrate: linear per building, O(touched) batches, first-map contract",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-26",
+   "group": "evidence",
+   "what": "the stand-ins replaced before the first golden",
+   "source": "COMPOUNDING-MAP 3.1"
+  },
+  {
+   "id": "CM-27",
+   "group": "evidence",
+   "what": "the section 5 gaps that fall in M1 settled",
+   "source": "COMPOUNDING-MAP 3.1"
+  }
+ ],
+ "gaps": [
+  {
+   "id": "GAP-01",
+   "what": "persisted stage rank versus append-only stage id",
+   "source": "COMPOUNDING-MAP 5 item 1"
+  },
+  {
+   "id": "GAP-02",
+   "what": "the op-kind rank behind the canonical op order",
+   "source": "COMPOUNDING-MAP 5 item 2"
+  },
+  {
+   "id": "GAP-03",
+   "what": "work-count identity for optimisations",
+   "source": "COMPOUNDING-MAP 5 item 3"
+  },
+  {
+   "id": "GAP-04",
+   "what": "the transient arena's milestone",
+   "source": "COMPOUNDING-MAP 5 item 4"
+  },
+  {
+   "id": "GAP-05",
+   "what": "clear regions used before their fixtures",
+   "source": "COMPOUNDING-MAP 5 item 5"
+  },
+  {
+   "id": "GAP-06",
+   "what": "the canonical-form list is stale",
+   "source": "COMPOUNDING-MAP 5 item 6"
+  },
+  {
+   "id": "GAP-07",
+   "what": "gate rows M12 and M13 without evidence",
+   "source": "COMPOUNDING-MAP 5 item 7"
+  },
+  {
+   "id": "GAP-08",
+   "what": "registries lack the world's and sites' ids",
+   "source": "COMPOUNDING-MAP 5 item 8"
+  },
+  {
+   "id": "GAP-09",
+   "what": "the knowledge filter lands after the content",
+   "source": "COMPOUNDING-MAP 5 item 9"
+  },
+  {
+   "id": "GAP-10",
+   "what": "the in-page API has no version axis",
+   "source": "COMPOUNDING-MAP 5 item 10"
+  },
+  {
+   "id": "GAP-11",
+   "what": "GeoJSON's milestone tag",
+   "source": "COMPOUNDING-MAP 5 item 11"
+  },
+  {
+   "id": "GAP-12",
+   "what": "JSON plan blocks not reproducible",
+   "source": "COMPOUNDING-MAP 5 item 12"
+  },
+  {
+   "id": "GAP-13",
+   "what": "milestone conflicts (S12, granularity law, roofs, New random)",
+   "source": "COMPOUNDING-MAP 5 item 13"
+  },
+  {
+   "id": "GAP-14",
+   "what": "the rebind radius borrows the anchor radii",
+   "source": "COMPOUNDING-MAP 5 item 14"
+  },
+  {
+   "id": "GAP-15",
+   "what": "an additive schema change is an output shift",
+   "source": "COMPOUNDING-MAP 5 item 15"
+  },
+  {
+   "id": "GAP-16",
+   "what": "clone keeps the namespace",
+   "source": "COMPOUNDING-MAP 5 item 16"
+  },
+  {
+   "id": "GAP-17",
+   "what": "Assignment.placed at replay",
+   "source": "COMPOUNDING-MAP 5 item 17"
+  },
+  {
+   "id": "GAP-18",
+   "what": "upgrade hand-offs under a later version",
+   "source": "COMPOUNDING-MAP 5 item 18"
+  },
+  {
+   "id": "GAP-19",
+   "what": "water-gate ids across enceintes",
+   "source": "COMPOUNDING-MAP 5 item 19"
+  },
+  {
+   "id": "GAP-20",
+   "what": "the window between M2a and M3a",
+   "source": "COMPOUNDING-MAP 5 item 20"
+  },
+  {
+   "id": "GAP-21",
+   "what": "four fallbacks that move output or format",
+   "source": "COMPOUNDING-MAP 5 item 21"
+  },
+  {
+   "id": "GAP-22",
+   "what": "stage timings inside the core statistics record",
+   "source": "COMPOUNDING-MAP 5 item 22"
+  },
+  {
+   "id": "GAP-23",
+   "what": "the hydrology move",
+   "source": "COMPOUNDING-MAP 5 item 23"
+  },
+  {
+   "id": "GAP-24",
+   "what": "TradeFlow in the default preset; the frame cap",
+   "source": "COMPOUNDING-MAP 5 item 24"
+  },
+  {
+   "id": "GAP-25",
+   "what": "S10b at M1",
+   "source": "COMPOUNDING-MAP 5 item 25"
+  },
+  {
+   "id": "GAP-26",
+   "what": "hidden-share weights fitted at M1",
+   "source": "COMPOUNDING-MAP 5 item 26"
+  },
+  {
+   "id": "GAP-27",
+   "what": "secondary markets' seeds",
+   "source": "COMPOUNDING-MAP 5 item 27"
+  },
+  {
+   "id": "GAP-28",
+   "what": "which batch rolls back on a stage-end hard row",
+   "source": "COMPOUNDING-MAP 5 item 28"
+  },
+  {
+   "id": "GAP-29",
+   "what": "arena part numbers in stage order",
+   "source": "COMPOUNDING-MAP 5 item 29"
+  },
+  {
+   "id": "GAP-30",
+   "what": "bands under a flat field",
+   "source": "COMPOUNDING-MAP 5 item 30"
+  },
+  {
+   "id": "GAP-31",
+   "what": "harbour, bridges, canals split",
+   "source": "COMPOUNDING-MAP 5 item 31"
+  }
+ ]
+}

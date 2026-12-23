@@ -1,0 +1,86 @@
+[
+ {
+  "item": "M1-name-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-con-04",
+   "M1-name-01",
+   "M1-label-01"
+  ],
+  "why": "WayNamingContext, the record the item builds for every way, is declared by M1-con-04, which none of its dependencies reaches. The S13a slot has two halves, names (this item) and label geometry (M1-label-01), and it needs the real engine (M1-name-01); the contract gives the slot's stub to this item, but no dependency joins the parts. With these the slot is filled once, here. Its wave becomes 4; its readers M1-town-02 and M1-town-03 stand in wave 5."
+ },
+ {
+  "item": "M1-zoom-04",
+  "change": "addDependsOn",
+  "value": [
+   "M1-label-05",
+   "M1-label-06",
+   "M1-ren-11"
+  ],
+  "why": "The label bars place labels through the resumable placer (M1-label-06) and frame the default view with the framing circle (M1-label-05). It reads the stops and the zoom-out limit of M1-ren-11. All are in waves 2 to 4 and the item stands in wave 6, but no dependency reaches them."
+ },
+ {
+  "item": "M1-plot-10",
+  "change": "addDependsOn",
+  "value": [
+   "M1-pool-01",
+   "M1-pool-02",
+   "M1-dist-02",
+   "M1-lay-01"
+  ],
+  "why": "The integration freezes the arena and runs its districts through the kernel's unit runner (M1-pool-01, M1-pool-02), calls field pass 2 between the two halves of S10a (M1-dist-02), and runs its whole-town tests on layout's registerTown (M1-lay-01). All are in waves 1 to 3, so its wave stays 4. Its pictures are filed when M1-town-01, which may move to wave 4, is in the tree."
+ },
+ {
+  "item": "M1-plot-10",
+  "change": "addDependsOn",
+  "value": [
+   "M1-net-07",
+   "M1-net-08",
+   "M1-dist-03",
+   "M1-ros-02"
+  ],
+  "why": "Without S9's corridors and frontages, S7b's district allocation and S2's quotas every plots slot is absent, so the whole-town tests and the picture would show no plot. All four are in wave 3."
+ },
+ {
+  "item": "M1-scaf-01",
+  "change": "other",
+  "value": {
+   "packages/plots/package.json dependencies": "+ @plat/site",
+   "packages/export/package.json dependencies": "+ @plat/labels",
+   "where": "section 2 of M1.md, the tsconfig references and the direction graph of M1-scaf-02"
+  },
+  "why": "The heights stage needs terrainSampler, which lives in @plat/site (M1-plot-10), and the outline text needs the glyph contours and the placement set, which live in @plat/labels (M1-exp-03). Both imports agree with the design's order (site before plots, labels before export); only the plan's exact import list leaves them out."
+ },
+ {
+  "item": "M1-cnt-01",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/heights.json",
+   "plat/packages/tables/data/roster/families.json"
+  ],
+  "why": "The written item M1-cnt-01 fills both files and M1-plot-07 and M1-plot-09 read them, but the index gives them to no item."
+ },
+ {
+  "item": "M1-cnt-01",
+  "change": "other",
+  "value": "family rows gain the columns jitter.maxM (0.4, 0.7, 1.0, 1.5 by band), jitter.minM (0.3), the MFCG entries 4.8 and 2, and setbackM.front and setbackM.side",
+  "why": "The front-line jitter of T43-1 to T43-4 is a template column in the design (section 4.7) and M1-plot-07 may hold no constant; the written column list of families.json does not name these."
+ },
+ {
+  "item": "M1-cnt-10",
+  "change": "other",
+  "value": [
+   "heights.plinthCm 30",
+   "heights.skirtMaxCm 300",
+   "plotBounds.<treatment>.heightCm and plotBounds.gateWidthCm",
+   "naming.featureRadiusM 250"
+  ],
+  "why": "M1-plot-04, M1-plot-09 and M1-name-01 read these cells; the design gives or names the values, and no M1 table item lists them. They fit the base.settings row that M1-cnt-10 owns."
+ },
+ {
+  "item": "M1-fit-01",
+  "change": "other",
+  "value": "plat/packages/tables/data/regimes.json leaves the item's owns; the plotShare cells stand in roster/settings.json (M1-cnt-04, row stages)",
+  "why": "M1-ros-02 reads plotShare in wave 3, and the written M1-cnt-04 puts the cells in its own file. The refit is one fix round on M1-cnt-04, as for detourFactor (M1-fit-03), so this item edits no table."
+ }
+]

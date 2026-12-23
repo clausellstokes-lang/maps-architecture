@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { addRole, rowsOn, ROLE_REGISTRY, type Plat } from '../../src/arena/index.js';
+import { H128 } from '../../src/hash/index.js';
+import { insertChain } from '../../src/insert/index.js';
+import { decodeArena, encodeArena, isCorruptCache, type Chunk } from '../../src/io/index.js';
+import { ok } from '../../src/num/index.js';
+import type { Level } from '../../src/types/index.js';
+import { commit, framed, pt, vertexAtPoint } from '../tx/support.js';
+import { CELLS, print, sameBlock } from './support.js';
+const AT = 6;
+const patched = (c: Chunk, v: number): Chunk => { const bytes = c.bytes.slice(); bytes[AT] = v; return { ref: H128(bytes), bytes }; };
+const opts = { index: { gridCellCm: CELLS } };
+/** A along the frame, C along it with its own point V on A's run, the row (shape, C) planted there. */
+function guarded(level: Level): Plat {
+  const p = framed();
+  const put = (pts: [number, number][], entity: string) => commit(p, level, (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role: 'invisible', entity }], 'mandatory'), { rederivesFrom: 0 as never });
+  put([[3142, 2862], [499, 2966]], 'base:A');
+  put([[3142, 2862], [1800, 2915], [499, 2966]], 'base:C');
+  commit(p, level, () => { const v = vertexAtPoint(p, 1800, 2915); if (rowsOn(p, 'vertex', v).length === 0) addRole(p, vertexAtPoint(p, 1800, 2915), { role: 'shape', entity: 'base:C' }, level); return ok(null); });
+  return p;
+}
+describe('Q182 (a)', () => {
+  for (const [level, kind] of [[1, 0], [2, 1]] as const) {
+    it(`L${level}: version 2 loads; version 1 on the chunk that names shape is refused; on every other chunk it loads`, () => {
+      const p = guarded(level);
+      const block = encodeArena(p);
+      const whole = decodeArena(block, p.key, opts);
+      expect(whole.ok && print(whole.value)).toBe(print(p));
+      let refused = 0;
+      block.forEach((_, i) => {
+        const r = decodeArena(block.map((c, k) => (k === i ? patched(c, 1) : c)), p.key, opts);
+        if (r.ok) { expect(sameBlock(encodeArena(r.value), block)).toBe(true); return; }
+        refused++;
+        expect(isCorruptCache(r)).toBe(true);
+        expect(r).toMatchObject({ code: 'E_INVARIANT' });
+        expect(r.detail).toContain(`chunk ${i} fails to decode: arena block: a shape row in a chunk written under role registry 1, which lacks the role`);
+        expect('partial' in r).toBe(false);
+      });
+      expect(refused).toBe(1);
+      expect(block.length).toBeGreaterThan(1 - 1 + kind);
+      expect(ROLE_REGISTRY.filter((x) => x.since > 1).map((x) => x.name)).toEqual(['shape']);
+    });
+  }
+});

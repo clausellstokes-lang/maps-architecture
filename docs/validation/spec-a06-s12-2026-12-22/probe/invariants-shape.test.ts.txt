@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { addRole, idOf, outgoing, roleInfo, rowsOn, VERTEX_SPLIT, type Plat } from '../../src/arena/index.js';
+import { insertChain } from '../../src/insert/index.js';
+import { checkCI, checkSave, checkStageEnd } from '../../src/invariants/index.js';
+import type { Level } from '../../src/types/index.js';
+import { commit, framed, pt, vertexAtPoint } from '../tx/support.js';
+type XY = readonly [number, number];
+const V: XY = [1800, 2915];
+const A: XY[] = [[3142, 2862], [499, 2966]];
+const C: XY[] = [A[0], V, A[1]];
+const put = (p: Plat, pts: readonly XY[], entity: string, level: Level = 2) => commit(p, level, (o) => insertChain(o, pts.map(([x, y]) => pt(x, y)), [{ role: 'invisible', entity }], 'mandatory'), { rederivesFrom: 0 as never });
+const at = (p: Plat, q: XY = V) => { const v = vertexAtPoint(p, q[0], q[1]); if (v < 0) throw new Error('no vertex'); return v; };
+const shape = (p: Plat, entity: string, level: Level = 2, q: XY = V) => { const v = at(p, q); if (!rowsOn(p, 'vertex', v).some((r) => roleInfo(p.roles.kind[r]).name === 'shape' && idOf(p, p.roles.entity[r]) === entity)) addRole(p, v, { role: 'shape', entity }, level); };
+const row = (rs: ReturnType<typeof checkStageEnd>) => rs.find((x) => x.name === 'references-resolve')!;
+const said = (p: Plat): string[] => { const a = row(checkStageEnd(p)).problems; expect(row(checkSave(p)).problems).toEqual(a); expect(row(checkCI(p)).problems).toEqual(a); return a.map((x) => x.replace('references-resolve: ', '')); };
+const text = (e: string, why: string, l = 2, q: XY = V) => [`the shape row of ${e} at (${q[0]}, ${q[1]}) (L${l}) guards nothing: ${why}`];
+const both = (la: Level = 2, lc: Level = 2) => { const p = framed(); put(p, A, 'base:A', la); put(p, C, 'base:C', lc); return p; };
+describe('Q184 (a)', () => {
+  it('holds where C passes on A, at a crossing without A, and with C on a third edge', () => {
+    const p = both(); shape(p, 'base:C'); expect(said(p)).toEqual([]);
+    const q = framed(); put(q, [[1800, 1500], [1800, 3600]], 'base:D'); put(q, C, 'base:C'); shape(q, 'base:C'); expect(outgoing(q, at(q)).length).toBe(4); expect(said(q)).toEqual([]);
+    put(p, [V, [2300, 1000]], 'base:C'); expect(outgoing(p, at(p)).length).toBe(3); expect(said(p)).toEqual([]);
+  });
+  it('C alone on three edges is kept', () => { const p = framed(); put(p, C, 'base:C'); put(p, [V, [2300, 1000]], 'base:C'); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C'); expect(outgoing(p, at(p)).length).toBe(3); expect(said(p)).toEqual([]); });
+  it('no split flag', () => { const p = both(); shape(p, 'base:C'); p.vertices.flags[at(p)] &= ~VERTEX_SPLIT; expect(said(p)).toEqual(text('base:C', 'the vertex is not split')); });
+  it('chain on none or one', () => {
+    const p = both(); shape(p, 'base:Z'); expect(said(p)).toEqual(text('base:Z', 'its chain is on 0 of the vertex\'s edges'));
+    const q = framed(); put(q, A, 'base:A'); put(q, [[1800, 1500], V], 'base:T'); shape(q, 'base:T'); expect(said(q)).toEqual(text('base:T', 'its chain is on 1 of the vertex\'s edges'));
+  });
+  it('alone at degree 2', () => { const p = framed(); put(p, C, 'base:C'); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C'); expect(said(p)).toEqual(text('base:C', 'no other chain is at the vertex')); });
+  it('read in the row\'s level: a finer rider guards nothing for an L1 row; one side alone suffices at the row\'s level', () => {
+    const p = framed(); put(p, C, 'base:C', 1); put(p, [A[0], V, [2300, 1000]], 'base:R', 2); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C', 1);
+    expect(outgoing(p, at(p)).length).toBe(3); expect(said(p)).toEqual(text('base:C', 'no other chain is at the vertex', 1));
+    const q = framed(); put(q, A, 'base:A', 1); put(q, [A[0], V], 'base:S', 1); const w = both(1, 1); shape(w, 'base:C', 1); expect(said(w)).toEqual([]);
+  });
+  it('one side only', () => { const p = framed(); put(p, C, 'base:C'); put(p, [A[0], V], 'base:S'); p.vertices.flags[at(p)] |= VERTEX_SPLIT; shape(p, 'base:C'); expect(outgoing(p, at(p)).length).toBe(2); expect(said(p)).toEqual([]); });
+  it('own edges finer than the row do not count', () => { const p = framed(); put(p, A, 'base:A', 1); put(p, [[1800, 1500], V, [1800, 3600]], 'base:D', 2); expect(outgoing(p, at(p)).length).toBe(4); shape(p, 'base:D', 1); expect(said(p)).toEqual(text('base:D', 'its chain is on 0 of the vertex\'s edges', 1)); });
+});

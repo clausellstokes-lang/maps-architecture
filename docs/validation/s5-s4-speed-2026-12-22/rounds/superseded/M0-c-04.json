@@ -1,0 +1,24 @@
+{
+ "id": "M0-c-04",
+ "tag": "s9",
+ "rows": "on Q129 (the cost of S5's walls and main roads) after the measured trial of J831.",
+ "scan": "packages/layout/test",
+ "this": "WHAT THIS ROUND IS: NO-SHIFT readings of the growth's boundary, and the two seams M0-c-02's round S8 needs. It lands with that round or directly after it. THE PROTOTYPE of every line here is docs/validation/s5-s4-speed-2026-12-22/proto/prototype.patch (child FA; the managing seat's own measurement, on the tree wip/seed-router @ 00a132cf); you may open it, and its figures are re-measured on YOUR base before they are quoted. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047): each line names the count that falls. ",
+ "lines": [
+  {
+   "line": "LINE 1 — `boundaryCrossings` tests every edge of every way against every side of the outline.",
+   "evidence": "growth/boundary.ts; 74 – 101 ms a CITY in S5b, 45 more in S5a.",
+   "required_change": "The outline's sides are listed by rows of height and an edge reads its own rows. PIN: equal crossings, in the same order, on the item's fixtures, on an edge along a row's limit and on a crossing at an outline vertex. MUTANT: the edge's last row left out."
+  },
+  {
+   "line": "LINE 2 — the lattice's node grid is built again for every stage.",
+   "evidence": "growth/mainRoads.ts `nodeGrid`.",
+   "required_change": "Kept per lattice. PIN: one build a town."
+  },
+  {
+   "line": "LINE 3 — the trace and the strips can be tried once only: `withinTraceBatch` arms one batch.",
+   "evidence": "growth/boundary.ts `traceStage`; C-0452 (14).",
+   "required_change": "`traceStage` arms a FRESH seam for M0-c-02's second try of the trace (line 3 there) and of the strips (line 4 there), so that each try still commits through exactly one armed batch and a refused try leaves nothing. PIN: relief-3000 seed 26's hand state through `traceStage`; a strategy that opens two batches in one try is still refused. MUTANT: the second try on the first seam."
+  }
+ ]
+}

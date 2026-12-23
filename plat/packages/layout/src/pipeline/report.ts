@@ -104,7 +104,12 @@ export interface AutoResolvedRow {
   layer: string;
 }
 
-/** §5.1 (8)'s bug entry: the class, the entity, the stream key (textual), the stage (its textual name). */
+/**
+ * One `bugs` entry (§5.4), in one of two forms (C-0224 (5)). A bug abort a stage reports (§5.1 (8)): `cls` its failure
+ * class, `entity` the entity it aborted on, `key` the textual stream key (§6.1). A stage whose run is refused: `cls` the
+ * kernel's result code (`E_…`), `entity` the town root's address, `key` `<stage>@<town address>`, which names no stream.
+ * `stage` is the stage's textual name in both.
+ */
 export interface BugRow {
   cls: FailureClass;
   entity: Id;

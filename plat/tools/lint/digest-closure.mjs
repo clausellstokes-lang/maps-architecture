@@ -13,8 +13,10 @@
 // by the path and graph rules. A relative path into a node_modules folder names the package after its last node_modules
 // segment, as dependency-direction reads it (C-0129 (3)): when that package is a vendored library and the path's real
 // target lies in that library's own folder, the import is the library's — listed in `vendored`, its bytes the scan's —
-// exactly as its bare name; any other path into node_modules (third-party bytes, a copy or a link elsewhere) stays a
-// closure file, which the checks refuse as unread (C-0129 (2), C-0130 (1)).
+// exactly as its bare name. Either way the import is the library's only if the vendored scan reads the file it loads
+// (isScannedFile; hardening round S2): a library's `.jsx`, `.tsx` or asset is listed in `unjudged`, its JSON in `data`.
+// Any other path into node_modules (third-party bytes, a copy or a link elsewhere) stays a closure file, which the
+// checks refuse as unread (C-0129 (2), C-0130 (1)).
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import ts from 'typescript';
@@ -29,9 +31,11 @@ import {
   isBuiltin,
   isPathSpecifier,
   packageNameOf,
+  readManifest,
   relPath,
   vendoredLibraries,
 } from './rules/shared.mjs';
+import { isScannedFile } from './vendor-scan.mjs';
 
 const isDeclaration = (p) => DECLARATION_FILE.test(p);
 
@@ -60,18 +64,50 @@ function resolveFile(abs) {
 }
 
 /**
- * Does a path into a node_modules folder that names a vendored library really lie in that library's own `folder`
- * (`vendor/<name>@<version>/`, outside any node_modules below it) — the bytes the vendored scan reads?
+ * The real plat/-relative path of a file reached through a node_modules folder that names a vendored library, when it
+ * lies in that library's own `folder` (`vendor/<name>@<version>/`, outside any node_modules below it); null otherwise.
  */
-function inVendoredFolder(root, abs, folder) {
+function vendoredPath(root, abs, folder) {
   let real;
   try {
     real = realpathSync(abs);
   } catch {
-    return false;
+    return null;
   }
   const rel = relPath(realRoot(root), real);
-  return rel !== null && rel.startsWith(`${folder}/`) && !rel.slice(folder.length + 1).split('/').includes('node_modules');
+  return rel !== null && rel.startsWith(`${folder}/`) && !rel.slice(folder.length + 1).split('/').includes('node_modules') ? rel : null;
+}
+
+/** The strings of an `exports` value, every condition's (resolveFile drops the declarations among them). */
+function exportTargets(value) {
+  if (typeof value === 'string') return [value];
+  if (value === null || typeof value !== 'object') return [];
+  return Object.values(value).flatMap(exportTargets);
+}
+
+/**
+ * The files of a vendored library a bare specifier (`name`, `name/sub/path`) may load, plat/-relative: for the name
+ * alone every target of the manifest's `exports` (each condition's, since the bundler picks one), else its `module` and
+ * `main`, else index.js; for a sub-path what `exports` maps it to and the file it names in the folder. Empty when none
+ * of them is a file of the folder.
+ */
+function bareTargets(root, name, folder, spec) {
+  const manifest = readManifest(root, folder) ?? {};
+  const map = manifest.exports;
+  const conditions = typeof map === 'string' || Array.isArray(map) || !Object.keys(map ?? {}).some((k) => k.startsWith('.'));
+  const sub = spec.slice(name.length + 1);
+  let names;
+  if (sub !== '') names = [...(conditions ? [] : exportTargets(map[`./${sub}`])), sub];
+  else {
+    names = exportTargets(conditions ? map : map['.']);
+    if (names.length === 0) names = [manifest.module, manifest.main].filter((v) => typeof v === 'string');
+    if (names.length === 0) names = ['index.js'];
+  }
+  return names
+    .map((n) => resolveFile(join(root, folder, n)))
+    .filter((f) => f !== null)
+    .map((f) => relPath(root, f))
+    .filter((rel) => rel?.startsWith(`${folder}/`));
 }
 
 /**
@@ -89,6 +125,11 @@ export function digestClosure(root = PLAT_ROOT, seedPackages = MODEL_PACKAGES) {
   const vendored = new Set();
   const external = new Set();
   const unresolved = [];
+  /** A file of a vendored library: the library's when the scan reads it, data when JSON, else unjudged (C-0131). */
+  const reachVendored = (name, rel) => {
+    if (isScannedFile(root, rel)) vendored.add(name);
+    else (DATA_FILE.test(rel) ? data : unjudged).add(rel);
+  };
   const stack = [...seeds];
   while (stack.length > 0) {
     const file = stack.pop();
@@ -103,7 +144,9 @@ export function digestClosure(root = PLAT_ROOT, seedPackages = MODEL_PACKAGES) {
         const name = packageNameOf(spec);
         if (name.startsWith('@plat/')) target = resolveFile(join(root, 'packages', name.slice('@plat/'.length), 'src', 'index.ts'));
         else if (vendoredFolders.has(name)) {
-          vendored.add(name);
+          const targets = bareTargets(root, name, vendoredFolders.get(name), spec);
+          for (const rel of targets) reachVendored(name, rel);
+          if (targets.length === 0) unjudged.add(`${vendoredFolders.get(name)} (${spec})`); // no file found: fail closed
           continue;
         } else {
           external.add(name);
@@ -117,8 +160,9 @@ export function digestClosure(root = PLAT_ROOT, seedPackages = MODEL_PACKAGES) {
       const rel = relPath(root, target);
       if (rel === null) continue; // outside plat/: the repository path rule's
       const named = nodeModulesPackage(rel);
-      if (named !== null && vendoredFolders.has(named) && inVendoredFolder(root, target, vendoredFolders.get(named))) {
-        vendored.add(named); // `../../node_modules/flatbush/index.js` is flatbush, as its bare name is
+      const real = named !== null && vendoredFolders.has(named) ? vendoredPath(root, target, vendoredFolders.get(named)) : null;
+      if (real !== null) {
+        reachVendored(named, real); // `../../node_modules/flatbush/index.js` is flatbush, as its bare name is
         continue;
       }
       if (!CODE_FILE.test(target)) {

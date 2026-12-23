@@ -1,8 +1,10 @@
 // The JSON reader of the content scan (M0-k-06; §17.1 (5); N-26; C-0247): every string value and every key of a JSON
-// text with its line, decoded, and the text's tables. A number, boolean or null forms no text. A table column is one
-// key's string values across three or more objects of one array (a JSON table, §17.1 (5)'s "a column of a table"), or
-// an array holding three or more strings (a list, which a one-item-per-line layout would otherwise hide from the line
-// rule). Returns null for a text that is not JSON.
+// text with its line, decoded, and the text's columns. A number, boolean or null forms no text. The columns follow the
+// source reader's one rule for a root literal (C-0526 (3); N-s2-1), the document being the literal: the string values
+// that stand under the same brackets, array indexes and object keys left out (a list's items, an object's values, a
+// field across records, pairs), are one column, and the string keys that stand under the same brackets are one; three
+// cells or more. `\n`, `\r\n` and a lone `\r` each end a line, as in the source and whole-text readers (K6-7). Returns
+// null for a text that is not JSON.
 
 /** One string of a JSON text: its decoded text and the line it starts on. */
 export interface JsonString {
@@ -18,7 +20,15 @@ export interface JsonText {
 /** The fewest records (or list items) a column needs (§17.1 (2) (vi): "one field's string values across three or more records"). */
 export const COLUMN_MIN_CELLS = 3;
 
-type Value = { kind: 'string'; s: JsonString } | { kind: 'object'; entries: [JsonString, Value][] } | { kind: 'array'; items: Value[] } | { kind: 'other' };
+/** One bracket path of the document: the string values and string keys that stand under it, and the paths one bracket deeper. */
+interface Place {
+  values: JsonString[];
+  keys: JsonString[];
+  object: Place | null;
+  array: Place | null;
+}
+
+const newPlace = (): Place => ({ values: [], keys: [], object: null, array: null });
 
 class JsonError extends Error {}
 
@@ -28,12 +38,22 @@ export function readJson(src: string): JsonText | null {
   let line = 1;
   const n = src.length;
   const strings: JsonString[] = [];
-  const columns: { line: number; cells: string[] }[] = [];
+  const places: Place[] = [newPlace()];
+  /** The place under one more bracket of a kind; every bracket of that kind there shares it. */
+  const under = (p: Place, kind: 'object' | 'array'): Place => {
+    let q = p[kind];
+    if (q === null) {
+      q = newPlace();
+      p[kind] = q;
+      places.push(q);
+    }
+    return q;
+  };
 
   const ws = (): void => {
     while (i < n) {
       const c = src[i];
-      if (c === '\n') line += 1;
+      if (c === '\n' || (c === '\r' && src[i + 1] !== '\n')) line += 1;
       else if (c !== ' ' && c !== '\t' && c !== '\r') break;
       i += 1;
     }
@@ -49,7 +69,7 @@ export function readJson(src: string): JsonText | null {
         i += 1;
         break;
       }
-      if (c === '\n') throw new JsonError();
+      if (c === '\n' || c === '\r') throw new JsonError();
       if (c === '\\') {
         const e = src[i + 1];
         if (e === 'u') {
@@ -73,26 +93,29 @@ export function readJson(src: string): JsonText | null {
     strings.push(s);
     return s;
   };
-  const value = (): Value => {
+  const value = (at: Place): void => {
     ws();
     const c = src[i];
-    if (c === '"') return { kind: 'string', s: str() };
+    if (c === '"') {
+      at.values.push(str());
+      return;
+    }
     if (c === '{') {
       i += 1;
-      const entries: [JsonString, Value][] = [];
+      const inner = under(at, 'object');
       ws();
       if (src[i] === '}') {
         i += 1;
-        return { kind: 'object', entries };
+        return;
       }
       for (;;) {
         ws();
         if (src[i] !== '"') throw new JsonError();
-        const k = str();
+        inner.keys.push(str());
         ws();
         if (src[i] !== ':') throw new JsonError();
         i += 1;
-        entries.push([k, value()]);
+        value(inner);
         ws();
         if (src[i] === ',') {
           i += 1;
@@ -100,21 +123,21 @@ export function readJson(src: string): JsonText | null {
         }
         if (src[i] === '}') {
           i += 1;
-          return { kind: 'object', entries };
+          return;
         }
         throw new JsonError();
       }
     }
     if (c === '[') {
       i += 1;
-      const items: Value[] = [];
+      const inner = under(at, 'array');
       ws();
       if (src[i] === ']') {
         i += 1;
-        return { kind: 'array', items };
+        return;
       }
       for (;;) {
-        items.push(value());
+        value(inner);
         ws();
         if (src[i] === ',') {
           i += 1;
@@ -122,8 +145,7 @@ export function readJson(src: string): JsonText | null {
         }
         if (src[i] === ']') {
           i += 1;
-          tableOf(items);
-          return { kind: 'array', items };
+          return;
         }
         throw new JsonError();
       }
@@ -131,34 +153,21 @@ export function readJson(src: string): JsonText | null {
     const m = /^(?:-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null)/.exec(src.slice(i, i + 400));
     if (m === null) throw new JsonError();
     i += m[0].length;
-    return { kind: 'other' };
-  };
-  const tableOf = (items: Value[]): void => {
-    const strs = items.flatMap((v) => (v.kind === 'string' ? [v.s] : []));
-    if (strs.length >= COLUMN_MIN_CELLS) columns.push({ line: (strs[0] as JsonString).line, cells: strs.map((s) => s.text) });
-    const byKey = new Map<string, JsonString[]>();
-    for (const v of items) {
-      if (v.kind !== 'object') continue;
-      for (const [k, x] of v.entries) {
-        if (x.kind !== 'string') continue;
-        const cells = byKey.get(k.text);
-        if (cells === undefined) byKey.set(k.text, [x.s]);
-        else cells.push(x.s);
-      }
-    }
-    for (const cells of byKey.values()) {
-      if (cells.length >= COLUMN_MIN_CELLS) columns.push({ line: (cells[0] as JsonString).line, cells: cells.map((s) => s.text) });
-    }
   };
 
   try {
     if (src.charCodeAt(0) === 0xfeff) i = 1;
-    value();
+    value(places[0] as Place);
     ws();
     if (i !== n) return null;
   } catch (e) {
     if (e instanceof JsonError || e instanceof RangeError) return null;
     throw e;
   }
+  const columns = places
+    .flatMap((p) => [p.values, p.keys])
+    .filter((cells) => cells.length >= COLUMN_MIN_CELLS)
+    .map((cells) => ({ line: (cells[0] as JsonString).line, cells: cells.map((s) => s.text) }))
+    .sort((a, b) => a.line - b.line);
   return { strings, columns };
 }

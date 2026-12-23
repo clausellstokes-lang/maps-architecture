@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-e-04",
-  "lane": "build/M0-e-04-fix-s5",
-  "lanes": ["build/M0-e-04", "build/M0-e-04-fix1", "build/M0-e-04-int-g13-fix1", "build/M0-e-04-fix-s1", "build/M0-e-04-fix-s2", "build/M0-e-04-consolidate-1", "build/M0-e-04-fix-s3", "build/M0-e-04-fix-s4", "build/M0-e-04-fix-s5"],
+  "lane": "build/M0-e-04-fix-s6",
+  "lanes": ["build/M0-e-04", "build/M0-e-04-fix1", "build/M0-e-04-int-g13-fix1", "build/M0-e-04-fix-s1", "build/M0-e-04-fix-s2", "build/M0-e-04-consolidate-1", "build/M0-e-04-fix-s3", "build/M0-e-04-fix-s4", "build/M0-e-04-fix-s5", "build/M0-e-04-fix-s6"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-10T03:16:29.651Z",
+  "date": "2026-12-22T22:38:24.355Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/districts/", "plat/packages/layout/test/districts/", "plat/packages/testkit/test/layout/districts/ (the grower's renumbering identity through M0-d-08's harness; C-0122)"],
   "counts": { "created": 30, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -24,13 +24,13 @@
     { "path": "plat/packages/layout/src/districts/types.ts", "status": "created", "sha256": "5589e07c638395e7bc0aab357d0bc667adf9aebcc7c54b39266860e1739a85fc", "size": 7906 },
     { "path": "plat/packages/layout/src/districts/typing.ts", "status": "created", "sha256": "60a5a94c511753c2622c6b172d336e795225104fb10614c74a395ea02ca719cd", "size": 4738 },
     { "path": "plat/packages/layout/test/districts/bars.test.ts", "status": "created", "sha256": "d9d5a581d3e4b95e0e141828ce2db68f057b2fd816f15eb5fe1d57ce3ecc9c19", "size": 2521 },
-    { "path": "plat/packages/layout/test/districts/collinear.test.ts", "status": "created", "sha256": "b5dcfe3e9e1e0093bdaba92e7ffc731ca9236e7e0d10d7bb31186db4a605580d", "size": 8990 },
+    { "path": "plat/packages/layout/test/districts/collinear.test.ts", "status": "created", "sha256": "dc259ea43399ffb7e6559d5b258f96366f272c814266c7205dba521a5923a606", "size": 9172 },
     { "path": "plat/packages/layout/test/districts/fixtures/q133-inputs.json", "status": "created", "sha256": "b23dfc2ffc5d156a8d5a80f440933fe4f561a27580fc7d793243aec996fb7f50", "size": 133262 },
     { "path": "plat/packages/layout/test/districts/grow.test.ts", "status": "created", "sha256": "4399fcd15ec808bf3ff110332a71aad507f39662802e71b6d0d91f3898b94539", "size": 25597 },
     { "path": "plat/packages/layout/test/districts/integration.test.ts", "status": "created", "sha256": "3db7aeda05eb33b458489225b4d1fc313915c4ce44b6ca78c1d845bbea9e189e", "size": 10885 },
     { "path": "plat/packages/layout/test/districts/land.test.ts", "status": "created", "sha256": "eaa774c1068642e55aa4191eb7153a9149c0f19e0350a09de884f2b024af3806", "size": 8157 },
     { "path": "plat/packages/layout/test/districts/law.test.ts", "status": "created", "sha256": "948b3d9ea80cc6b94cf05170618b1af1050364cda3d3f41b6a557c132acb3a41", "size": 5221 },
-    { "path": "plat/packages/layout/test/districts/perimeter.test.ts", "status": "created", "sha256": "6681ec77ed0fd3cd39002a74b019ec263f1dc7750c4c4322e819f718d866cffa", "size": 42481 },
+    { "path": "plat/packages/layout/test/districts/perimeter.test.ts", "status": "created", "sha256": "d3cdeceb91e7e0cec1a85e1161b07283ee8125c8f17eed02b23fab1df9f5d7b1", "size": 43674 },
     { "path": "plat/packages/layout/test/districts/q133.test.ts", "status": "created", "sha256": "4b969283258b023504c8b1efc61dbacac6364be5c070fbd62ff46d3f2265cb31", "size": 8081 },
     { "path": "plat/packages/layout/test/districts/quarters.test.ts", "status": "created", "sha256": "d177d02d9096dba066005e5e9ba9b475e2f9435e3b72dd4c92d3c32758726c04", "size": 5360 },
     { "path": "plat/packages/layout/test/districts/seeds.test.ts", "status": "created", "sha256": "772ad31c97850eb1439104d54835007f0959dac571479909882ef491d573f9dc", "size": 8099 },
@@ -45,14 +45,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0269", "L-0285", "L-0304", "L-0326", "L-0405", "L-0523", "L-0583", "L-0718", "L-0756"],
-      "lines": ["fcdc76abb69a477f", "c94bc23ef23ea507", "4d8cc33e055c4653", "8737725ead479bfb", "44b360b85c63cfb2", "de1e88f7b9a7bc31", "9614556281d597da", "8619dba0f9484757", "09d0fcb9fb1d75be"],
-      "removed": []
+      "ids": ["L-0269", "L-0285", "L-0304", "L-0326", "L-0405", "L-0523", "L-0583", "L-0718", "L-0756", "L-0924"],
+      "lines": ["fcdc76abb69a477f", "c94bc23ef23ea507", "4d8cc33e055c4653", "8737725ead479bfb", "44b360b85c63cfb2", "de1e88f7b9a7bc31", "9614556281d597da", "8619dba0f9484757", "09d0fcb9fb1d75be", "6d7e4da39a85b78e"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0245", "C-0252", "C-0257", "C-0265", "C-0305", "C-0360", "C-0388", "C-0458", "C-0471"],
-      "lines": ["0a9799feb54a71c5", "f9c00c8b396d31a2", "0199d50e14115a61", "655bdcdb10b42d1c", "7c2687993f15b1f1", "a6d9b8269142f90d", "707f7e5aa2375ac1", "13c476c0b7488b79", "fb435c774ba944cd"],
+      "ids": ["C-0245", "C-0252", "C-0257", "C-0265", "C-0305", "C-0360", "C-0388", "C-0458", "C-0471", "C-0548"],
+      "lines": ["0a9799feb54a71c5", "f9c00c8b396d31a2", "0199d50e14115a61", "655bdcdb10b42d1c", "7c2687993f15b1f1", "a6d9b8269142f90d", "707f7e5aa2375ac1", "13c476c0b7488b79", "fb435c774ba944cd", "5650d6b89363f09c"],
       "removed": []
     }
   ]

@@ -14,8 +14,9 @@ declare const PLAT_DEBUG_BUILD: boolean | undefined;
 /** Whether this build is a debug build (the flag absent or true). */
 export const DEBUG_BUILD: boolean = typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false;
 
-// A production bundle turns the arena's runtime switch off with the flag, so its own stamp checks (resolve, query) go
-// quiet too; a debug build leaves the switch as the arena sets it (on).
+// The arena's runtime switch starts from the same flag (arena/debug.ts, C-0542), so a production bundle's own stamp checks
+// (resolve, query) are quiet whether or not the bundle holds this module: the line below repeats what the switch already
+// is there. A debug build leaves the switch as the arena starts it (on).
 if (!DEBUG_BUILD) setDebugAssertions(false);
 
 /** A slot handed to an op or a service: its kind, its slot and, for a face, its level. */

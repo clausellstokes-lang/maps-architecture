@@ -250,7 +250,7 @@ ordinal values, calibratable).
 `fertile_floodplain` → fertile / `arable`; `grazing_land`, `alpine_pasture`, `camel_herds` → fertile / `pasture`;
 `date_palms` → `orchard`; `salt_flats`, `desert_salt` → `saltpan`; `marshlands` → a `marsh` land use (and the `dry`
 row of row 34); `hunting_grounds`, `foraging_areas` → `wildwood`, `commons`; `deep_harbour` → P(harbour) = 1;
-`river_mills` → mill classes on the river; `hot_springs`, `hot_springs_mineral` → a bath-house site or a decoration;
+`river_mills` → the mill classes on the river (the water mill and its kin; the roster's own `mill` rows are no longer bound to water, item 992 (f)); `hot_springs`, `hot_springs_mineral` → a bath-house site or a decoration;
 `magical_node` → II.6's supply and a `Decoration`; `ancient_ruins` → a ruin `Decoration`; `crossroads_position` → a
 second through road; `defended_pass` → a pass toward one seeded bearing; `oasis_water` → a pond or lake; a custom deposit
 (e.g. `Aurora Grain`) → by its custom kind. A depleted deposit → its land use drawn worked out (a spoil heap, a stump

@@ -26,12 +26,14 @@ import { compareFaces, compareVertices, outgoing } from './walk.js';
  * times a savepoint was put back across committed batches). A restore sets the version back, so the version alone names
  * no state: (generation, version) does — it is never reached twice with different content (C-0299 (2)). `generation` is
  * written only when it is not 0 and an absent one reads 0, so a stamp of an arena never restored across commits has the
- * shape it always had (C-0313 (1)). Never hashed, encoded or persisted.
+ * shape it always had (C-0313 (1)). A NEGATIVE generation is a copy's: an arena `compactSlots` or `decodeArena` made
+ * starts at a token of its own, below 0, and each such restore on it takes another (tx/savepoint.ts), so nothing read on
+ * the original, or on another copy, is current on it. Never hashed, encoded or persisted.
  */
 export interface Stamp {
   readonly key: PlatKey;
   readonly version: number;
-  /** The arena's restore generation when the value was read; absent reads 0. */
+  /** The arena's restore generation when the value was read; absent reads 0, a negative one is a copy's. */
   readonly generation?: number;
 }
 
@@ -67,10 +69,21 @@ function generationOf(stamp: Stamp): number {
 /**
  * Was the stamp read at this arena's current state — its key, its restore generation and its version? A stamp read
  * before a savepoint was put back across committed batches is never current again, however many commits follow
- * (C-0313 (1)).
+ * (C-0313 (1)), and one read on another arena is never current on a copy, whose generation is negative and its own.
  */
 export function isCurrent(p: Plat, stamp: Stamp): boolean {
   return sameKey(stamp.key, p.key) && generationOf(stamp) === restoreGeneration(p) && stamp.version === p.version;
+}
+
+/**
+ * Why two restore generations differ, as the stale-slot message says it. Neither negative: a savepoint was put back.
+ * Either one negative: a copy is concerned, and the numbers do not tell which of the cases named holds — a stamp that
+ * names no generation reads 0.
+ */
+function generationCause(stamped: number, now: number): string {
+  return stamped < 0 || now < 0
+    ? '(a negative restore generation is a copy\'s, compacted or loaded: the slot was read on another arena than this one, or before a savepoint was put back across committed batches on this copy, or its stamp names no generation)'
+    : '(a savepoint was put back across committed batches since)';
 }
 
 /**
@@ -84,7 +97,7 @@ export function assertStamp(p: Plat, stamp: Stamp): void {
   const g = restoreGeneration(p);
   debugCheck(
     generationOf(stamp) === g,
-    `a stale slot: stamped at version ${stamp.version} in restore generation ${generationOf(stamp)}, arena ${keyName(p.key)} is at version ${p.version} in restore generation ${g} (a savepoint was put back across committed batches since)`,
+    `a stale slot: stamped at version ${stamp.version} in restore generation ${generationOf(stamp)}, arena ${keyName(p.key)} is at version ${p.version} in restore generation ${g} ${generationCause(generationOf(stamp), g)}`,
   );
   debugCheck(stamp.version === p.version, `a stale slot: stamped at version ${stamp.version}, arena ${keyName(p.key)} is at version ${p.version}`);
 }

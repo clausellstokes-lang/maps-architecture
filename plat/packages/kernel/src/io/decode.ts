@@ -36,6 +36,7 @@ import { attachLevelDigests } from '../digest/index.js';
 import { H128 } from '../hash/index.js';
 import { attachIndex } from '../index/index.js';
 import { area2Big, ok, orient2d, type Frame, type KernelResult } from '../num/index.js';
+import { startCopyGeneration } from '../tx/savepoint.js';
 import type { Cm, LatticePoint, Level, PlatKey } from '../types/index.js';
 import { ByteReader, ChunkFormatError, need } from './bytes.js';
 import { FORMAT_VERSION, inRange, KIND_PARTITION, KIND_ROUTES, layerOfCode, MAGIC, MAX_ID_UNITS, pointKey, ringKey, roomFor } from './format.js';
@@ -94,7 +95,8 @@ function parse(bytes: Uint8Array): Parsed {
   const kind = r.u8();
   need(kind === KIND_ROUTES || kind === KIND_PARTITION, 'an unknown chunk kind');
   const routes = kind === KIND_ROUTES;
-  need(r.uv() <= ROLE_REGISTRY_VERSION, 'a chunk written under a newer role registry');
+  const registry = r.uv();
+  need(registry <= ROLE_REGISTRY_VERSION, 'a chunk written under a newer role registry');
   const layer = layerOfCode(r.u8());
   need(layer !== null, 'an unknown layer');
   const part = r.uv();
@@ -162,6 +164,8 @@ function parse(bytes: Uint8Array): Parsed {
     for (let i = 0; i < n; i++) {
       const role = r.uv();
       need(role < ROLE_REGISTRY.length, 'a role id outside the registry');
+      const info = roleInfo(role);
+      need(info.since <= registry, `a ${info.name} row in a chunk written under role registry ${registry}, which lacks the role`);
       const entity = r.uv();
       need(entity < entities.length, 'an entity index outside the chunk\'s entities');
       const rl = r.u8();
@@ -244,8 +248,10 @@ function quadrant(dx: number, dy: number): number {
  * The arena a block's chunks describe (§3.9 *Load*), keyed `key`: the typed corrupt-cache failure when a chunk does not
  * hash to its ref, fails to decode, or names a vertex no chunk holds, or when the chunks do not fit together into one
  * arena (two vertices on one lattice point, an edge twice, a face ring that is not one, a row its element cannot carry);
- * never a partial arena. The loaded arena's version is 0 (a version is not stored); its slots are dense; its index is
- * rebuilt when `opts.index` is given, and its maintained level digests attached when `opts.digests` is set.
+ * never a partial arena. A chunk naming a role newer than the registry version it states fails to decode: no writer of
+ * that version had the role. The loaded arena's version is 0 (a version is not stored) and its restore generation one of
+ * its own, below 0 (tx/savepoint.ts), so no slot or stamp read on another arena is current on it; its slots are dense; its
+ * index is rebuilt when `opts.index` is given, and its maintained level digests attached when `opts.digests` is set.
  */
 export function decodeArena(chunks: readonly Chunk[], key: PlatKey, opts: DecodeOptions = {}): KernelResult<Plat> {
   const parsed: Parsed[] = [];
@@ -311,6 +317,7 @@ function rebuild(parsed: readonly Parsed[], key: PlatKey, opts: DecodeOptions): 
     idUnits: roomFor(units),
     holes: 64,
   });
+  startCopyGeneration(p);
   // Handles in address-id order (they are not output; this only makes the load's tables one function of the chunks).
   for (let i = 0; i < ids.length; i++) if (i === 0 || ids[i] !== ids[i - 1]) internId(p.handles, ids[i]);
 

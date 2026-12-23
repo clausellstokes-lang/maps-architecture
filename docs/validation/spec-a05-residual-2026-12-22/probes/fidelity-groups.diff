@@ -1,0 +1,91 @@
+diff --git a/plat/packages/kernel/test/insert/step3-5/fidelity.ts b/plat/packages/kernel/test/insert/step3-5/fidelity.ts
+index 1f6ae049..a5404cb8 100644
+--- a/plat/packages/kernel/test/insert/step3-5/fidelity.ts
++++ b/plat/packages/kernel/test/insert/step3-5/fidelity.ts
+@@ -13,6 +13,7 @@
+ // lattice points (integer squares and dot products); (B) samples the segment, refining an interval until the distance's
+ // Lipschitz bound clears it (|d(s) − d(s′)| ≤ |s − s′|) or it is 0.01 cm long, and fails only on a sampled point beyond
+ // the bound (1e-9 cm of float noise allowed) — a necessary condition, never stricter than the ruling.
++import { appendFileSync } from 'node:fs';
+ import { isHalfEdgeLive, rowKey, rowsOn, type Plat, type VertexId } from '../../../src/arena/index.js';
+ import { insertTx } from '../../../src/insert/classes.js';
+ import { decimate } from '../../../src/insert/decimate.js';
+@@ -123,7 +124,39 @@ export function farthestFromEdges(a: P2, b: P2, edges: readonly (readonly [numbe
+  * The fidelity bound's breaches on a committed chain (empty when it holds): (A) a vertex of the chain's edges beyond the
+  * bound of every routed segment, (B) a routed segment with a sampled point beyond the bound of the chain's edges.
+  */
+-export function fidelityProblems(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[], entity: string): string[] {
++/** PROBE (Q226): the routed steps as GROUPS — consecutive points of a run on one vertex are one group; a step is every member pair of two consecutive groups. */
++export function routedSteps(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[]): [P2, P2][][] {
++  const d = decimate(insertTx(p, level), points.map(([x, y]) => ({ x, y })), cls, opts);
++  if (!d.ok) throw new Error(`fidelity: step 1 refused a committed chain (${d.code})`);
++  const dec = d.value;
++  const vertexOf = new Array<VertexId>(dec.points.length).fill(-1);
++  dec.of.forEach((j, i) => {
++    vertexOf[j] = placed[i];
++  });
++  const at = (j: number): P2 => [dec.points[j].x, dec.points[j].y];
++  const out: [P2, P2][][] = [];
++  for (const run of dec.runs) {
++    const groups: number[][] = [];
++    for (const j of run.vertices) {
++      const g = groups[groups.length - 1];
++      if (g !== undefined && vertexOf[g[0]] === vertexOf[j]) g.push(j);
++      else groups.push([j]);
++    }
++    if (run.closed && groups.length > 1 && vertexOf[groups[0][0]] === vertexOf[groups[groups.length - 1][0]]) groups[0].unshift(...(groups.pop() as number[]));
++    const first = process.env.ZZ_FID_MUT === 'first';
++    const mem = (g: number[]): number[] => (first ? [g[0]] : g);
++    const step = (g: number[], h: number[]): void => {
++      const pairs: [P2, P2][] = [];
++      for (const i of mem(g)) for (const j of mem(h)) pairs.push([at(i), at(j)]);
++      out.push(pairs);
++    };
++    for (let i = 0; i + 1 < groups.length; i++) step(groups[i], groups[i + 1]);
++    if (run.closed && groups.length > 1) step(groups[groups.length - 1], groups[0]);
++  }
++  return out;
++}
++
++function fidelityOld(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[], entity: string): string[] {
+   const segs = routedSegments(p, level, cls, points, opts, placed);
+   const edges = chainEdges(p, entity);
+   const out: string[] = [];
+@@ -143,3 +176,37 @@ export function fidelityProblems(p: Plat, level: Level, cls: 'mandatory' | 'opti
+   }
+   return out;
+ }
++
++export function fidelityProblems(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[], entity: string): string[] {
++  const steps = routedSteps(p, level, cls, points, opts, placed);
++  const edges = chainEdges(p, entity);
++  const out: string[] = [];
++  const wide = process.env.ZZ_FID_MUT === 'wide' ? 26 : 0;
++  if (steps.length > 0) {
++    const segs = steps.flat();
++    const seen = new Set<string>();
++    for (const [ux, uy, wx, wy] of edges) {
++      for (const [x, y] of [[ux, uy], [wx, wy]] as const) {
++        const key = `${x},${y}`;
++        if (seen.has(key)) continue;
++        seen.add(key);
++        const okA = wide === 0 ? segs.some(([a, b]) => pointWithin(x, y, a, b)) : segs.some(([a, b]) => distToSeg(x, y, a[0], a[1], b[0], b[1]) <= FIDELITY_CM + wide);
++        if (!okA) out.push(`(A) the route vertex (${x}, ${y}) stands beyond ${FIDELITY_CM.toFixed(2)} cm of every segment of ${entity}`);
++      }
++    }
++    for (const pairs of steps) {
++      let best = Infinity;
++      let bp = pairs[0];
++      for (const pr of pairs) {
++        const far = farthestFromEdges(pr[0], pr[1], edges);
++        if (far < best) { best = far; bp = pr; }
++      }
++      if (best > FIDELITY_CM + wide + 1e-9) out.push(`(B) the segment (${bp[0][0]}, ${bp[0][1]})–(${bp[1][0]}, ${bp[1][1]}) of ${entity} reaches ${best.toFixed(1)} cm from its route`);
++    }
++  }
++  if (process.env.ZZ_FID_LOG !== undefined) {
++    const old = fidelityOld(p, level, cls, points, opts, placed, entity);
++    appendFileSync(process.env.ZZ_FID_LOG, `${JSON.stringify({ entity, multi: steps.some((s) => s.length > 1), steps: steps.length, oldSegs: routedSegments(p, level, cls, points, opts, placed).length, old, now: out })}\n`);
++  }
++  return out;
++}

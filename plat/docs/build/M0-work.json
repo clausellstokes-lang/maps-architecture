@@ -419,7 +419,7 @@
    "source": "§3.8",
    "code": "M0-a-11, M0-a-12",
    "measuredBy": "M0-t-01",
-   "miss": "one repair pass, then the downgrades become the defaults (§3.8); applied in a T-fix round, re-measured in T2 (C-0080)",
+   "miss": "C-0098's ladder, each step a T-fix round and a T2 re-measure (C-0080): one optimisation pass → ≤ 2× the measured cost into its §12.4 row (a declared budget amendment inside the row's budget) / > 2× or over the row's budget the WebAssembly accelerator for that loop → still missing: the D-18 budget re-declaration for the owner's veto (§3.7)",
    "measuredIn": "Node 24 (arm64)",
    "reMeasuredBy": "M0-t-02 after its fallback is applied, when it missed (C-0080)"
   },

@@ -1,8 +1,10 @@
 // plat/no-bare-pnpm (C-0030, C-0093): pnpm runs only as `corepack pnpm …` — never a bare `pnpm`. C-0093's scope:
 //   (a) every `scripts` value of a package.json in plat/ outside vendor/ — each command of it (split at `&&`, `||`,
 //       `;`, `|` and new lines, its leading VAR=value assignments skipped) whose first word is `pnpm`;
-//   (b) in scripts/**/*.mjs and tools/**/*.{mjs,ts}, a `pnpm` command passed to spawn, spawnSync, exec, execSync,
-//       execFile or execFileSync — as the file of spawn / execFile, or as the first word of exec's shell command;
+//   (b) in the code files of scripts/, tools/ and bench/ (bench/ by J840: a bench starts processes on the same machines,
+//       with no pnpm on their path), a `pnpm` command passed to spawn, spawnSync, exec, execSync, execFile or
+//       execFileSync — as the file of spawn / execFile, as the first word of exec's shell command, or in the command
+//       string of a shell that spawn / execFile starts (`sh -c`, `cmd /c`; hardening round S2);
 //   (c) in the Markdown files outside the records, a line of a fenced code block or an inline code span whose first
 //       word (after a `$ ` prompt and VAR=value assignments) is `pnpm`.
 // Never scanned or flagged: plat/docs/build/** and plat/CLEAN-ROOM.md (append-only records), a vendored library's own
@@ -137,13 +139,26 @@ export const check = {
   },
 };
 
-/** The command string a spawn / exec call runs, as its first word or shell line, else null. */
-function commandOf(name, node) {
-  const first = node.arguments[0];
+/**
+ * The node of a shell call's command string — the argument after the shell's `-c` (alone or last in a group, `-lc`) or
+ * cmd's `/c` — when `file` names a shell (a path and `.exe` aside) and the arguments are written as an array; else null.
+ */
+function shellCommandNode(file, args) {
+  const shell = /^(?:.*[\\/])?(sh|bash|zsh|cmd)(?:\.exe)?$/i.exec(file)?.[1].toLowerCase();
+  if (shell === undefined || args?.type !== 'ArrayExpression') return null;
+  const flag = shell === 'cmd' ? /^\/c$/i : /^-[a-z]*c$/i;
+  const at = args.elements.findIndex((e) => flag.test(stringValue(e) ?? ''));
+  return at < 0 ? null : args.elements[at + 1] ?? null;
+}
+
+/** The argument through which a spawn / exec call runs a bare pnpm, or null. */
+function barePnpmNode(name, [first, args]) {
   const value = stringValue(first);
   if (value === null) return null;
-  if (SPAWNERS.has(name)) return value.trim();
-  return SHELLS.has(name) ? value : null;
+  if (SHELLS.has(name)) return runsBarePnpm(value) ? first : null;
+  if (value.trim() === 'pnpm') return first;
+  const command = shellCommandNode(value.trim(), args);
+  return command !== null && runsBarePnpm(stringValue(command) ?? '') ? command : null;
 }
 
 export default {
@@ -162,10 +177,8 @@ export default {
         if (callee.type === 'MemberExpression' && callee.object.type === 'Literal' && callee.object.regex) return; // /re/.exec(…)
         const name = callee.type === 'Identifier' ? callee.name : staticMemberName(callee);
         if (name === null || (!SPAWNERS.has(name) && !SHELLS.has(name))) return;
-        const command = commandOf(name, node);
-        if (command === null) return;
-        const bare = SPAWNERS.has(name) ? command === 'pnpm' : runsBarePnpm(command);
-        if (bare) context.report({ node: node.arguments[0], messageId: 'barePnpm', data: { name } });
+        const bare = barePnpmNode(name, node.arguments);
+        if (bare !== null) context.report({ node: bare, messageId: 'barePnpm', data: { name } });
       },
     };
   },

@@ -1,0 +1,3 @@
+# usage: time.sh RUN SEED ROUND variants...
+cd /home/user/maps-scratch/prof; run=$1; seed=$2; rd=$3; shift 3
+for v in "$@"; do o=t-$v-$run-$seed-$rd; [ -s $o.json ] || { echo "$(cat /proc/loadavg)" > $o.load; node ../probe/$v.mjs $run $seed plain ./$o >/dev/null || echo "FAIL $v"; }; done

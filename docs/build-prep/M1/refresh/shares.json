@@ -1,0 +1,644 @@
+{
+ "shares": [
+  {
+   "id": "V01-M1-01",
+   "what": "Block.content (always ordinary), Block.overrides, HoodPlace's registry row without a producer, DistrictContext beside TypedBoundary, Recipe.product (town), schema only",
+   "source": "V01 §8.1 l.3395-3398; ARCHITECTURE.md §2.7 l.2371, §2.8 l.3802, §16 l.22064",
+   "owedAtM1": true,
+   "why": "§8.1 names M1; §16's M1 row repeats it",
+   "clause": 50
+  },
+  {
+   "id": "V01-M1-02",
+   "what": "the three concern ids (fabric.select, hood.dispatch, hood.template) and the stage id S8.seed reserved append-only",
+   "source": "V01 §8.1 l.3397; ARCHITECTURE.md §6.1 l.10549, l.10694-10696",
+   "owedAtM1": true,
+   "why": "reserved at M1; plat's kernel registries (concerns.json, stages.json) already hold all four, so M1 only keeps them",
+   "clause": 50
+  },
+  {
+   "id": "V01-M1-03",
+   "what": "the way-naming context's features in S13a, with the M1 grammar authored against them",
+   "source": "V01 §8.1 l.3398, §3.7.2 l.1531; J-V1.14 l.3550, J-V1.33 l.3569; ARCHITECTURE.md §10.4 l.17136",
+   "owedAtM1": true,
+   "why": "names are in every golden from M1",
+   "clause": 51
+  },
+  {
+   "id": "V01-M1-04",
+   "what": "hood.constants' one settings row shipped whole, every column at its default, camp.reachM included (not calibratable, no register entry) and the access.*M set of J-V1.100",
+   "source": "V01 §8.1 l.3399-3400, l.3411; J-V1.99 l.3635, J-V1.100 l.3636, §12 l.3749",
+   "owedAtM1": true,
+   "why": "a compiled row holds every cell; only the four naming columns are read before M3a",
+   "clause": 51
+  },
+  {
+   "id": "V01-M1-05",
+   "what": "every calibratable hood.constants column takes its register entry at M1 (terrace.siteShare among them) and the exit is green over them",
+   "source": "V01 §8.1 l.3424-3431, §1b l.298, l.3443; V12 §3.11 l.2112",
+   "owedAtM1": true,
+   "why": "the register rule at every exit",
+   "clause": 51
+  },
+  {
+   "id": "V01-M1-06",
+   "what": "no fabric hook, no HoodPlace and no block content but ordinary exists while @plat/hood is absent; M1 goldens carry no places and M5 declares the one way-name shift",
+   "source": "V01 §3 l.715, §8.1 l.3415, §8.2 l.3459, l.3465, §8.3 l.3483, J-V1.105 l.3641",
+   "owedAtM1": false,
+   "why": "a statement of what M5 changes; M1 owes nothing beyond shares 01 to 05",
+   "clause": null
+  },
+  {
+   "id": "V01-M1-07",
+   "what": "II.5's M1 readiness: every SeamContract resolves, every seam edge typed, every baseLane portal matched",
+   "source": "V01 §7 T-V1-1 l.3317",
+   "owedAtM1": true,
+   "why": "T-V1-1 re-holds at M5 what M1 establishes",
+   "clause": 80
+  },
+  {
+   "id": "V02-M1-01",
+   "what": "BaseWing.role and BaseWing.key with Building.nextWingKey written by the base outline builder (main, range or part; keys 0 to n-1 in wing order)",
+   "source": "V02 §10 BCR-V2-01 l.4062, §2.5 l.588, l.605, §8.3 l.3873; ARCHITECTURE.md §2.6 l.1364, l.1374",
+   "owedAtM1": true,
+   "why": "tagged BASE, M1; without it M6a needs the fallback migration row",
+   "clause": 203
+  },
+  {
+   "id": "V02-M1-02",
+   "what": "Building.massing (MassingRef) declared as an optional field, absent on M1's buildings",
+   "source": "V02 §10 BCR-V2-02 l.4063; ARCHITECTURE.md §2.6 l.1374",
+   "owedAtM1": true,
+   "why": "tagged BASE, M1; the base text puts its first writer at M3a",
+   "clause": 203
+  },
+  {
+   "id": "V02-M1-03",
+   "what": "the remaining V02 lines that read M1 name the massing pipeline's step M1 (the row), not the milestone",
+   "source": "V02 §1b l.177, 178, 192, 240, 249, 256; §2.6 l.635; §2.7 l.748; §3 l.956; §8.5 l.3907",
+   "owedAtM1": false,
+   "why": "V02 §3.2: M1 is the composition-row step of M6a",
+   "clause": null
+  },
+  {
+   "id": "V03-M1-01",
+   "what": "no M1 share: the eager plan facts land inside M2b and M3a",
+   "source": "V03 §8; INDEX §1 (V03 row); no line of V03 names M1",
+   "owedAtM1": false,
+   "why": "searched whole for the word",
+   "clause": null
+  },
+  {
+   "id": "V05-M1-01",
+   "what": "the sky part counter nextSkyPart in the document's canonical form (1 at creation)",
+   "source": "ARCHITECTURE.md §2.9 l.3868 (BCR-V5-2, V05 §10); no line of V05 names M1",
+   "owedAtM1": true,
+   "why": "the canonical form is fixed by the first saved document, so the counter is written from it; the milestone is PLAUSIBLE, no text names it",
+   "clause": 196
+  },
+  {
+   "id": "V10-M1-01",
+   "what": "no M1 share: C1 (the oracle at depth) is inside M3a, the built-in clerk at M3c",
+   "source": "V10 §8; INDEX §1 (V10 row); no line of V10 names M1",
+   "owedAtM1": false,
+   "why": "searched whole for the word",
+   "clause": null
+  },
+  {
+   "id": "V04-M1-01",
+   "what": "the register lint at PR tier from M1, which V04's later steps rely on",
+   "source": "V04 §8 l.3230",
+   "owedAtM1": true,
+   "why": "T-V12-20 is W2's; V04 itself lands no column at M1",
+   "clause": 52
+  },
+  {
+   "id": "V04-M1-02",
+   "what": "Terrain.geology and Terrain.mining filled, Features.sewers and RungProfile.layers resolved at S0, so the underground layer's inputs are in the first golden",
+   "source": "ARCHITECTURE.md §2.3 l.976-977, §16 l.22064 (hooks V04 §1 reads)",
+   "owedAtM1": true,
+   "why": "§16's M1 row names the draws; mining is clause 28's and the sewer flag clause 39's",
+   "clause": 43
+  },
+  {
+   "id": "V04-M1-03",
+   "what": "the part counter nextUndergroundPart (1 at creation, part 0 the sewer's)",
+   "source": "ARCHITECTURE.md §2.9 l.3864",
+   "owedAtM1": true,
+   "why": "same canonical-form argument as V05-M1-01 (milestone PLAUSIBLE)",
+   "clause": 196
+  },
+  {
+   "id": "V04-M1-04",
+   "what": "the undergroundAccess.prob column of the class rows with its register entry (panel at V4-U5)",
+   "source": "V11 §8 l.5208",
+   "owedAtM1": true,
+   "why": "C1 lands the column and its entry",
+   "clause": 56
+  },
+  {
+   "id": "V06-M1-01",
+   "what": "Enceinte.pathway and Enceinte.underuseSince declared as optional fields, with no M1 writer",
+   "source": "ARCHITECTURE.md §2.7 l.2281-2282 (BCR-V6-3, V06 §10); plat/packages/model/src/schema/staged.ts",
+   "owedAtM1": true,
+   "why": "plat's staged list puts the declaration at M1 with the record's completion; the engine writes them at M6-E",
+   "clause": 203
+  },
+  {
+   "id": "V06-M1-02",
+   "what": "the register lint at PR tier from M1, which E1 to E9 rely on",
+   "source": "V06 §8 l.4317",
+   "owedAtM1": true,
+   "why": "W2's lint; V06 lands no column at M1",
+   "clause": 52
+  },
+  {
+   "id": "V06-M1-03",
+   "what": "the engine's stage ids EVO_* and the village's VS* ids",
+   "source": "ARCHITECTURE.md §6.1 l.10549-10553",
+   "owedAtM1": false,
+   "why": "listed as registered ids with no milestone; only the world's and the site's ids are said to be appended at M1's API pass (see the design question)",
+   "clause": null
+  },
+  {
+   "id": "V07-M1-01",
+   "what": "V-M0, the tracker spike, runs beside M1 on M0's kernel and its own fixtures",
+   "source": "V07 §8 l.3767; ARCHITECTURE.md §16 l.22080; INDEX §3",
+   "owedAtM1": false,
+   "why": "its own milestone, priced on the village's line",
+   "clause": null
+  },
+  {
+   "id": "V07-M1-02",
+   "what": "the register command and lint (plat calibrate register --defaults --milestone, --check) that V-M0's exit runs over village.json",
+   "source": "V07 §8 l.3792, V12 §8.2 l.3245",
+   "owedAtM1": true,
+   "why": "V-M0 exits green over its cells, so W2's register part must land before V-M0 closes: an ordering inside M1",
+   "clause": 52
+  },
+  {
+   "id": "V07-M1-03",
+   "what": "StrategyRegistry.products and LadderRouter: the base's clamp at 1 500 without a village product and the port's refusal of a smaller dossier",
+   "source": "ARCHITECTURE.md §1.1 l.391-397",
+   "owedAtM1": true,
+   "why": "base behaviour the village product later replaces; the refusal is in §16's M1 row",
+   "clause": 45
+  },
+  {
+   "id": "V08-M1-01",
+   "what": "the port's creation half, built and exercised in the tests only",
+   "source": "V08 §1 l.104; ARCHITECTURE.md §11.4 l.18106, §7.7 l.13258",
+   "owedAtM1": true,
+   "why": "V08 states the base builds it at M1",
+   "clause": 45
+  },
+  {
+   "id": "V08-M1-02",
+   "what": "the dossier kinds table's rows cover M1's classes; every other kind falls to its category's generic class, reported unmapped_kind",
+   "source": "V08 §2 l.1001",
+   "owedAtM1": true,
+   "why": "stated for M1; V11's 280 full rows are C4b at M-SF",
+   "clause": 45
+  },
+  {
+   "id": "V09-M1-01",
+   "what": "AP1, the shell: frame, tokens, sprite, two themes, empty-state card, report, gazetteer and features in view, basic panel, keymap, accessibility contract, help skeleton, message catalogue, open and download",
+   "source": "V09 §8.1 l.4696; §7 T-V9-1 l.4403, T-V9-15 l.4417, T-V9-21 l.4423",
+   "owedAtM1": true,
+   "why": "AP1's milestone is M1",
+   "clause": 37
+  },
+  {
+   "id": "V09-M1-02",
+   "what": "toolkit.json's rows for the tools that exist at M1 (registry rows 86-89 carry it and messages/en.json)",
+   "source": "V11 §8 l.5251-5252; V09 §6 l.4301",
+   "owedAtM1": true,
+   "why": "BASE M1 to M3b, written by the seat that lands the shell; clause 37 names the catalogue only",
+   "clause": 207
+  },
+  {
+   "id": "V09-M1-03",
+   "what": "the application's size caps and load times measured on the first shell and re-signed",
+   "source": "V09 §6 l.4301-4310",
+   "owedAtM1": true,
+   "why": "calibrate-later at M1 by its own text; V09 §8 and T-V9 name no step for it",
+   "clause": 180
+  },
+  {
+   "id": "V09-M1-04",
+   "what": "AP11's zoom-out stop on screen with T-V9-76 but its crisis and village clauses",
+   "source": "V09 §8.1 AP11 row; §7 l.4478; ARCHITECTURE.md §16 l.22072",
+   "owedAtM1": true,
+   "why": "§16's carried row: the zoom-out stop (M1)",
+   "clause": 48
+  },
+  {
+   "id": "V11-M1-01",
+   "what": "a compile of the M1 tables byte-identical on two hosts; the register check joins CI",
+   "source": "V11 §8 C0 l.5166",
+   "owedAtM1": true,
+   "why": "C0 lands at M0 (b), these exits read M1's tables",
+   "clause": 56
+  },
+  {
+   "id": "V11-M1-02",
+   "what": "C1: the M1 classes with template families and heights, district kinds, greenery and climate rows, era and material rows",
+   "source": "V11 §8 l.5167, l.5266, l.5273",
+   "owedAtM1": true,
+   "why": "C1's milestone is M1 and it must land before M1's gate",
+   "clause": 36
+  },
+  {
+   "id": "V11-M1-03",
+   "what": "the display cells: label and synonyms on every C1 class row, the district kinds' labels, the compiler's commonness and icon, the ink sheet's own label",
+   "source": "V11 §3 l.1062-1069, §8 l.5256-5260",
+   "owedAtM1": true,
+   "why": "the words land with their rows",
+   "clause": 36
+  },
+  {
+   "id": "V11-M1-04",
+   "what": "one register entry per calibratable C1 column by V11 §8's lines (roster columns, undergroundAccess.prob, district kinds, heights, the rest), never deferred",
+   "source": "V11 §8 l.5179-5211; J-V11.69 l.5353, J-V11.76 l.5360",
+   "owedAtM1": true,
+   "why": "the exit is green over them; the measurements fall at M2b and M-CAL",
+   "clause": 56
+  },
+  {
+   "id": "V11-M1-05",
+   "what": "T16-4 registered as a BenchBarDef and detourFactor (1.3) measured at M1, refitted per rung on a miss",
+   "source": "V11 §8 l.5206, §3.5 l.1451",
+   "owedAtM1": true,
+   "why": "method measure at M1",
+   "clause": 56
+  },
+  {
+   "id": "V11-M1-06",
+   "what": "the M1 template families' footprint and plot budgets and the role table's footprintShare measured at M1's gate against §13.5's footprint rows, and the granularity table's plot areas fitted to the dwelling and shop areas, with the one-move fallback",
+   "source": "V11 §8 l.5207, §3.6.1 l.2053; ARCHITECTURE.md §13.5 l.20794",
+   "owedAtM1": true,
+   "why": "method measure at M1's gate; no October clause names the fit",
+   "clause": 204
+  },
+  {
+   "id": "V11-M1-07",
+   "what": "C9 beside item 111: the dry-country cells and the garden row, with T-V11-38 and the item111.water pin",
+   "source": "V11 §8 C9 l.5177, §7 l.5150",
+   "owedAtM1": true,
+   "why": "beside S0-S1's oasis, which §16 puts at M1; T111-1 and T111-4 are M2b's",
+   "clause": 47
+  },
+  {
+   "id": "V11-M1-08",
+   "what": "C9 beside item 116: the margin cell of row 92",
+   "source": "V11 §8 C9 l.5177, §7 T-V11-44 (a) l.5156",
+   "owedAtM1": true,
+   "why": "§16's M1 row builds item 116; the row's values shipped with C0",
+   "clause": 48
+  },
+  {
+   "id": "V11-M1-09",
+   "what": "C9 beside item 119: perf.qualitySpend shipped empty, T-V11-44 (b)",
+   "source": "V11 §8 C9 l.5177, §7 l.5156",
+   "owedAtM1": true,
+   "why": "§16's M1 row times item 119 at TOWN and CITY",
+   "clause": 49
+  },
+  {
+   "id": "V12-M1-01",
+   "what": "W2's metric registry: METRICS, measureInputOf with the enclosure profile, the MFCG shore split, the derived features, plat measure, plat baselines check and aggregate, plat parity with dashboard and CSV, seeds, history.jsonl",
+   "source": "V12 §8.2 l.3245, §1 l.1017, l.1256",
+   "owedAtM1": true,
+   "why": "W2's milestone is M1",
+   "clause": 52
+  },
+  {
+   "id": "V12-M1-02",
+   "what": "the panel engine: PanelSpec with sitting, plat d5 seeds and verdict, the staged variants' types, the widened D5Record and the milestone's panel list, so every later panel registers on it",
+   "source": "V12 §2.8 l.700-703, l.742-751, l.839; §8.1 l.3234; T-V12-17 l.3169, T-V12-51 l.3203",
+   "owedAtM1": true,
+   "why": "later milestones' panels register on the engine M1 builds",
+   "clause": 52
+  },
+  {
+   "id": "V12-M1-03",
+   "what": "the M1 panel: diagnostic, MFCG 30 pairs and FTG 9, threshold strips due at M1; sat by the owner or provisional, not rated",
+   "source": "V12 §0 l.34, §3.9.1 l.1805-1812, l.1833, §6 l.3138, §11 l.3502",
+   "owedAtM1": true,
+   "why": "one of the four gating sittings",
+   "clause": 62
+  },
+  {
+   "id": "V12-M1-04",
+   "what": "the research-side half of W2: build_sitting.py with its storage fallback, check_t3.py, check_t6.py, and the baselines re-run through the released CLI with superseding rows",
+   "source": "V12 §8.2 l.3245, §3.2.3 l.1056-1060, §7 T-V12-3 l.3155, T-V12-6 l.3158, T-V12-18 l.3170, T-V12-19 l.3171",
+   "owedAtM1": true,
+   "why": "named in W2 and in M1's exit, but it reads captures and renders outside plat/",
+   "clause": 182
+  },
+  {
+   "id": "V12-M1-05",
+   "what": "the M-1 metric rows' product side, street.detour to draw.hairline, with the contrast matrix and hairline fidelity at the exit",
+   "source": "V12 §8.2 l.3245, §3.4 l.1242",
+   "owedAtM1": true,
+   "why": "W2",
+   "clause": 53
+  },
+  {
+   "id": "V12-M1-06",
+   "what": "the product's crossing check takes over from the twin and its first run re-validates the M-1 file",
+   "source": "V12 §3.3 l.1076-1077, T-V12-1 l.3153, T-V12-2 l.3154",
+   "owedAtM1": true,
+   "why": "M1's first run; checks C8 to C10 are clause 54's",
+   "clause": 54
+  },
+  {
+   "id": "V12-M1-07",
+   "what": "the register with §13.7's letters and the M1 to M2b constants, --defaults --milestone with its id form, and the lint in the PR tier",
+   "source": "V12 §8.2 l.3245, §3.11 l.2084, l.2292, T-V12-20 l.3172, §12 l.3563",
+   "owedAtM1": true,
+   "why": "W2; every volume's exit rests on it",
+   "clause": 52
+  },
+  {
+   "id": "V12-M1-08",
+   "what": "W2's test exit: T-V12-1 to 7, 16 to 20, 22, 32's MFCG clauses and 51",
+   "source": "V12 §8.2 l.3245, §7 l.3156, 3157, 3159, 3168, 3174, 3184; J-V12.1 l.3310",
+   "owedAtM1": true,
+   "why": "the exit cell",
+   "clause": 95
+  },
+  {
+   "id": "V12-M1-09",
+   "what": "the harness's own budgets first measured at M1 (measureInputOf, geo and render metrics, B-REF nightly, the crossing and register checks, panel assembly) and each metric's costMs written from the M1 measurement",
+   "source": "V12 §6 l.3105-3137, §3.4 l.1140",
+   "owedAtM1": true,
+   "why": "the measured-at column says M1; each has its pre-decided change",
+   "clause": 185
+  },
+  {
+   "id": "V12-M1-10",
+   "what": "W7 at M1: item 111's rate specs and the item111.water pin, the --trial entry, the edge suite's M1 rows (T-V12-42, T-V12-44)",
+   "source": "V12 §8.2 l.3250, §7 l.3194, l.3196, §3.11 l.2223",
+   "owedAtM1": true,
+   "why": "W7's M1 part",
+   "clause": 55
+  },
+  {
+   "id": "V12-M1-11",
+   "what": "view.limitStop and T-V12-48's item-116 clause",
+   "source": "V12 §8.2 l.3250, §7 l.3200",
+   "owedAtM1": true,
+   "why": "W7's M1 part",
+   "clause": 48
+  },
+  {
+   "id": "V12-M1-12",
+   "what": "item 119's wait timing at TOWN and CITY, at most 30 minutes of wall time in the timing phase (T-V12-50)",
+   "source": "V12 §6 l.3131, §7 l.3202",
+   "owedAtM1": true,
+   "why": "M1 for TOWN and CITY; the budget-register check is M2b's",
+   "clause": 49
+  },
+  {
+   "id": "V13-M1-01",
+   "what": "the document namespace: Document.namespace minted at creation, the whole address form with its leading segment (gate row M1)",
+   "source": "V13 §2.5 l.1286-1300, §1 l.266, §1b l.542, BCR-V13-6 l.4310; ARCHITECTURE.md §6.3 l.10954, §2.9 l.3866",
+   "owedAtM1": true,
+   "why": "minted at creation from M1's API pass; the gate carried row M1 to M1",
+   "clause": 192
+  },
+  {
+   "id": "V13-M1-02",
+   "what": "Terrain.carveDeltaCm, Terrain.surfaces and Terrain.groundwater declared with the record forms WaterSurface and GroundwaterField, and the pre-carve heightfield recoverable (gate row M2)",
+   "source": "ARCHITECTURE.md §2.3 l.973-975; BCR-V13-2 l.4276; plat/docs/build/checks/M0-world-sites-gate.md M2",
+   "owedAtM1": true,
+   "why": "the three fields are declared at M1's API pass and read as absent until M-W0h",
+   "clause": 193
+  },
+  {
+   "id": "V13-M1-03",
+   "what": "datumOf, windOf and waterTableAt as the only readers of the datum, the wind and the water table, the former nearest-body rule as the last one's body until M-W0h; S1's parameters behind one entry (gate rows M3, M4, M5)",
+   "source": "ARCHITECTURE.md §2.3 l.966, l.972, §2.6 l.1920; V13 §1 l.369; gate file M3-M5",
+   "owedAtM1": true,
+   "why": "M4 was carried to M1; M3 and M5 are recorded as M1's by design",
+   "clause": 194
+  },
+  {
+   "id": "V13-M1-04",
+   "what": "Recipe.charter, Document.worldRef, the product union's world and site values and the counter nextSitePart declared, absent or 1 on every M1 document (gate rows M5, M6, K1)",
+   "source": "ARCHITECTURE.md §2.9 l.3865, l.3867, l.3898-3899; INDEX §1; BCR-V13-5",
+   "owedAtM1": true,
+   "why": "INDEX: rows K1, K5, K6, K9 and M1-M11 reserved BASE at M1's API pass; the §2.9 lines themselves name no milestone, so PLAUSIBLE for charter and worldRef",
+   "clause": 196
+  },
+  {
+   "id": "V13-M1-05",
+   "what": "the world's stage ids W0 to W9 with their lettered halves, WORLD_PLACE and WORLD_CASCADE appended (gate row K6)",
+   "source": "ARCHITECTURE.md §6.1 l.10553; BCR-V13-8",
+   "owedAtM1": true,
+   "why": "appended at M1's API pass",
+   "clause": 195
+  },
+  {
+   "id": "V13-M1-06",
+   "what": "the world's concern rows world.recipe, world.climate, world.resources, world.siting, world.polity, place.search",
+   "source": "ARCHITECTURE.md §6.1 l.10634, l.10704-10707",
+   "owedAtM1": false,
+   "why": "a volume's rows take the next ids when their stage lands, V01's alone reserved at M1; INDEX's K6 reading differs (design question)",
+   "clause": null
+  },
+  {
+   "id": "V13-M1-07",
+   "what": "the reason record's slot (ReasonRecord, in the records digest, outside the model digest) and the commit record's stage, batch and reads it will name (gate rows M8, K12)",
+   "source": "ARCHITECTURE.md §2.8 l.3550; V13 §2.2 l.844; gate file K12, M8",
+   "owedAtM1": true,
+   "why": "reserved at M1's API pass; K12 was carried to M1; its frame-side writers start at M-W0h",
+   "clause": 199
+  },
+  {
+   "id": "V13-M1-08",
+   "what": "EditBase.verb and the author value world in the edit schema",
+   "source": "ARCHITECTURE.md §7.1 l.11433-11434; BCR-V13-9",
+   "owedAtM1": true,
+   "why": "the field at M1's API pass, read from M-W0h",
+   "clause": 200
+  },
+  {
+   "id": "V13-M1-09",
+   "what": "the manifest names every version its blocks depend on (gate row K10)",
+   "source": "V13 §2.7 l.1375; gate file K10, K7",
+   "owedAtM1": true,
+   "why": "failed at M0 and carried to M1's API pass; the world document rests on the same rule",
+   "clause": 201
+  },
+  {
+   "id": "V13-M1-10",
+   "what": "the hydro core lifted into @plat/world, StageDecl.txForm records, ProductDecl.coordinateRegime, S1 reading a charter, the groundwater step",
+   "source": "V13 §8.3 l.4015-4020; ARCHITECTURE.md §4.12 l.9722, §14 l.21293",
+   "owedAtM1": false,
+   "why": "M-W0h's and M-W1's work; no text puts it at M1",
+   "clause": null
+  },
+  {
+   "id": "V13-M1-11",
+   "what": "the merged build-order text: M-ENC after M1",
+   "source": "V13 §10 l.4432; ARCHITECTURE.md §16 l.22047",
+   "owedAtM1": false,
+   "why": "an order statement",
+   "clause": null
+  },
+  {
+   "id": "V14-M1-01",
+   "what": "the Layer value site and the edge role passage appended, digests unmoved (gate rows K1, K5)",
+   "source": "ARCHITECTURE.md §2.1 l.558-563, §2.2 l.913; T-V14-32 V14 §7 l.2977",
+   "owedAtM1": true,
+   "why": "the layer value is appended at M1's API pass; passage by INDEX's K5",
+   "clause": 195
+  },
+  {
+   "id": "V14-M1-02",
+   "what": "the site's stage ids G1 to G8, E1 to E4 and R1 to R4 appended",
+   "source": "ARCHITECTURE.md §6.1 l.10553; V14 §7 l.2977",
+   "owedAtM1": true,
+   "why": "appended at M1's API pass",
+   "clause": 195
+  },
+  {
+   "id": "V14-M1-03",
+   "what": "SiteAnchor and WorldSite as staged records with registry rows, empty; the SiteReach form of AccessPoint.under; verticalEnds over the base's kinds (gate rows M7, M10)",
+   "source": "ARCHITECTURE.md §2.7 l.3541, II.7.4 l.23202; BCR-V14-1, -2, -6 V14 §10 l.3147",
+   "owedAtM1": true,
+   "why": "verticalEnds and the SiteReach form are said to be M1's API pass; the two records by gate row M7",
+   "clause": 197
+  },
+  {
+   "id": "V14-M1-04",
+   "what": "a ZDecl on every drawable kind's registry row, with the CI test, and the display list's baseCm and topCm columns at 0 (gate row M9)",
+   "source": "ARCHITECTURE.md §2.8 l.3782, §8.1 l.13650; V14 §5.4 l.2685-2730, T-V14-16 l.2961",
+   "owedAtM1": true,
+   "why": "the table's base rows written at M1's API pass",
+   "clause": 198
+  },
+  {
+   "id": "V14-M1-05",
+   "what": "the per-viewer view key projection, flat by default, outside every digest and export (gate row M11)",
+   "source": "ARCHITECTURE.md §2.9 l.4204; T-V14-21 V14 §7 l.2966",
+   "owedAtM1": true,
+   "why": "the key reserved at M1's API pass, its renderer M-25D's",
+   "clause": 200
+  },
+  {
+   "id": "V14-M1-06",
+   "what": "an arena block decoded under a caller-named PlatKey with an entity-id map (gate row K14)",
+   "source": "V14 §3.9 (e); plat/docs/build/M0-world-sites-gate.md K14",
+   "owedAtM1": true,
+   "why": "carried to M1's API pass; first reader M-SITE-F",
+   "clause": 202
+  },
+  {
+   "id": "V14-M1-07",
+   "what": "the namespace on every id that names another document's entity",
+   "source": "V14 §2.8 l.1219",
+   "owedAtM1": true,
+   "why": "V14 rests on the segment M1 mints",
+   "clause": 192
+  },
+  {
+   "id": "V14-M1-08",
+   "what": "evidence that a hinterland access face can begin at a point on a reservation and that a way can run between two given points and carry an external bearing (gate rows M12, M13)",
+   "source": "plat/docs/build/M0-world-sites-gate.md M12, M13; ARCHITECTURE.md §4.9 l.8695 (BCR-V14-26)",
+   "owedAtM1": true,
+   "why": "both rows postdate the checker's run, so they have no evidence; an M1 item where either fails",
+   "clause": 208
+  },
+  {
+   "id": "V14-M1-09",
+   "what": "the transient arena, its view-owned form view:<hash64> included (gate row K9)",
+   "source": "ARCHITECTURE.md §16 l.22064, §3.4 l.4969; V14 §8 SE0 l.3006",
+   "owedAtM1": false,
+   "why": "§3.4 l.4969 and V14 §8 l.3006 give the form to M-ENC's SE0, and INDEX §1 stages row K9's mechanism; §16's M1 row still names it, so it is a design question (clause 38, struck)",
+   "clause": null
+  },
+  {
+   "id": "V14-M1-10",
+   "what": "M-ENC's own work: the encounter view key, StyleSheet.vtt.squareM, PlatApi.encounter, tables/sites extent, crop and occupancy, the VTT crop scope",
+   "source": "V14 §8 l.2993, l.3007-3008, J-V14.34 l.3105, Q1 l.3197; ARCHITECTURE.md §8.2 l.13801, §11.2 l.17491",
+   "owedAtM1": false,
+   "why": "M-ENC starts after M1 and builds these itself; it needs B-CITY-lite, the register check and the pipeline from M1",
+   "clause": null
+  },
+  {
+   "id": "S16-M1-01",
+   "what": "M-1's recoverability metric cross-checked against the product's on M1's golden renders within 0.01",
+   "source": "ARCHITECTURE.md §16 M-1 l.22062",
+   "owedAtM1": true,
+   "why": "handed by the M-1 row",
+   "clause": 53
+  },
+  {
+   "id": "S16-M1-02",
+   "what": "M0's fallbacks applied before M1 when a bar failed (§3.7, §3.8, §4.4, §12.4)",
+   "source": "ARCHITECTURE.md §16 M0 l.22063",
+   "owedAtM1": false,
+   "why": "an entry condition M0's exit record must state; M1 only reads its outcome",
+   "clause": null
+  },
+  {
+   "id": "S16-M1-03",
+   "what": "the document format and the reader that M2a's log, fold and load verification stand on",
+   "source": "ARCHITECTURE.md §16 M2a l.22065",
+   "owedAtM1": true,
+   "why": "M2a builds over M1's format and reader",
+   "clause": 14
+  },
+  {
+   "id": "S16-M1-04",
+   "what": "M1's own known-issue rows, each failing safely with its repro, kept for M4's pass; a throw, a silently wrong result or nondeterminism fixed when found",
+   "source": "ARCHITECTURE.md §16 M4 l.22069",
+   "owedAtM1": true,
+   "why": "M4 takes the rows of M1 on; M0's are drained before M1",
+   "clause": 209
+  },
+  {
+   "id": "S16-M1-05",
+   "what": "the relation store's schema in the base from M1",
+   "source": "ARCHITECTURE.md §16 M4b l.22070",
+   "owedAtM1": true,
+   "why": "named in M4b's row",
+   "clause": 127
+  },
+  {
+   "id": "S16-M1-06",
+   "what": "the carried row: AP1, the zoom-out stop, C9's rows beside their items, W7's M1 part",
+   "source": "ARCHITECTURE.md §16 l.22072",
+   "owedAtM1": true,
+   "why": "shares V09-M1-01, V09-M1-04, V11-M1-07 to 09 and V12-M1-10 to 12 hold the parts",
+   "clause": 2
+  },
+  {
+   "id": "S16-M1-07",
+   "what": "M-ENC starts after M1",
+   "source": "ARCHITECTURE.md §16 l.22093",
+   "owedAtM1": false,
+   "why": "an order; what M1 must leave is in the V14 shares",
+   "clause": null
+  },
+  {
+   "id": "S16-M1-08",
+   "what": "the six new components' M1 parts: per-name naming records, carryWings, crossing sites in state site, resumable raster and placement jobs with the four-class queue, the stamp-tile asset",
+   "source": "ARCHITECTURE.md §16 (The six new components)",
+   "owedAtM1": true,
+   "why": "clauses 57 to 61 carry one component each; 57 stands here",
+   "clause": 57
+  },
+  {
+   "id": "S16-M1-09",
+   "what": "B-DOSSIER-lite with its fixtures (0.5 to 1 pw) and the host-input contract made concrete by the port (1 pw)",
+   "source": "ARCHITECTURE.md §16 effort table l.22114, l.22121",
+   "owedAtM1": true,
+   "why": "the rig and export lines name M1; the contract half is clause 45's",
+   "clause": 46
+  }
+ ]
+}

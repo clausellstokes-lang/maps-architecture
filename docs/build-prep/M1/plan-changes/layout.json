@@ -1,0 +1,149 @@
+[
+ {
+  "item": "M1-sit-01",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/centre.json",
+   "plat/calibration/register/centre.json"
+  ],
+  "why": "Weights, slope limit, candidate count and river band of the centre scoring. No item owns a file for these constants (walls.json is M1-wall-01's, in the same wave) and code may hold none."
+ },
+ {
+  "item": "M1-sit-03",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/gates.json",
+   "plat/calibration/register/gates.json"
+  ],
+  "why": "The two numbers of the waterfront reduction and the pick weights that stand in code today. No item owns a file for these constants (walls.json is M1-wall-01's, in the same wave) and code may hold none."
+ },
+ {
+  "item": "M1-sit-04",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/castle.json",
+   "plat/calibration/register/castle.json"
+  ],
+  "why": "Area bands, repair constants and score weights of the castle site. No item owns a file for these constants (walls.json is M1-wall-01's, in the same wave) and code may hold none."
+ },
+ {
+  "item": "M1-sit-05",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/moat.json",
+   "plat/calibration/register/moat.json"
+  ],
+  "why": "Reach, fall, berm and width of the moat. No item owns a file for these constants (walls.json is M1-wall-01's, in the same wave) and code may hold none."
+ },
+ {
+  "item": "M1-sit-06",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/harbour.json",
+   "plat/calibration/register/harbour.json"
+  ],
+  "why": "Basin bands, shapes, the detour factor and the detour-guard switch M1-harb-01 may flip. No item owns a file for these constants (walls.json is M1-wall-01's, in the same wave) and code may hold none."
+ },
+ {
+  "item": "M1-wall-02",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/towers.json",
+   "plat/calibration/register/towers.json"
+  ],
+  "why": "Tower spacing, turn and radius, gatehouse and gate-plaza sizes. No item owns a file for these constants (walls.json is M1-wall-01's, in the same wave) and code may hold none."
+ },
+ {
+  "item": "M1-wall-03",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/castleTemplates.json",
+   "plat/calibration/register/castleTemplates.json"
+  ],
+  "why": "The castle template rows; apart from castle.json, so that two items of one wave share no file."
+ },
+ {
+  "item": "M1-net-02",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/market.json",
+   "plat/calibration/register/market.json"
+  ],
+  "why": "The scripted pass stores portRef in market.siting; no item owns that table."
+ },
+ {
+  "item": "M1-dist-03",
+  "change": "addOwns",
+  "value": [
+   "plat/packages/tables/data/allocation.json",
+   "plat/calibration/register/allocation.json"
+  ],
+  "why": "Large size, random share, load weight, cluster threshold and rounds of S7b."
+ },
+ {
+  "item": "M1-dist-02",
+  "change": "addOwns",
+  "value": [
+   "plat/calibration/register/fields.json"
+  ],
+  "why": "Rule 3 of the check protocol: an item that adds a calibratable column writes its register entry. The item owns the table and not its register file."
+ },
+ {
+  "item": "M1-net-03",
+  "change": "addOwns",
+  "value": [
+   "plat/calibration/register/bandsSlope.json"
+  ],
+  "why": "Rule 3 of the check protocol: an item that adds a calibratable column writes its register entry. The item owns the table and not its register file."
+ },
+ {
+  "item": "M1-sit-02",
+  "change": "addOwns",
+  "value": [
+   "plat/calibration/register/reservations.json"
+  ],
+  "why": "Rule 3 of the check protocol: an item that adds a calibratable column writes its register entry. The item owns the table and not its register file."
+ },
+ {
+  "item": "M1-wall-01",
+  "change": "addOwns",
+  "value": [
+   "plat/calibration/register/walls.json"
+  ],
+  "why": "Rule 3 of the check protocol: an item that adds a calibratable column writes its register entry. The item owns the table and not its register file."
+ },
+ {
+  "item": "M1-sit-07",
+  "change": "addDependsOn",
+  "value": [
+   "M1-wall-04",
+   "M1-lay-02"
+  ],
+  "why": "S3 needs the trace as a plan before the moat is carved (planTrace, commitTrace of M1-wall-04), and reports breached rows through the runner's breach door (StageBreach of M1-lay-02). Both are wave 3, so the wave stands. extends then gains planTrace, commitTrace and StageBreach."
+ },
+ {
+  "item": "M1-net-05",
+  "change": "addDependsOn",
+  "value": [
+   "M1-net-03"
+  ],
+  "why": "The class grade limits S4 must read (rampMaxGrade) are in bandsSlope.json, which M1-net-03 writes. extends then gains slopeLimitOf."
+ },
+ {
+  "item": "M1-lay-02",
+  "change": "addDependsOn",
+  "value": [
+   "M1-kern-02"
+  ],
+  "why": "It names a failed row from the field `row` of a refused transaction (H-056), which M1-kern-02 (wave 1) adds, and hands on its concern and reads. The wave stands."
+ },
+ {
+  "item": "M1-net-04",
+  "change": "split",
+  "value": {
+   "keep": "M1-net-04: steps 1, 2, 3 and 5",
+   "new": "M1-net-09, 5 h, wave 3, after M1-con-08 and M1-tab-04, owns plat/packages/layout/src/growthpresets/ with its tests: the ringed and american matrices, the radius-holding and grid-snapping headings as pure functions; M1-net-04 then depends on it"
+  },
+  "why": "Five jobs in a folder that has just been rebuilt do not fit 8 hours. The presets touch no default output and need none of the M0 round, so they can be built early on fixtures."
+ }
+]

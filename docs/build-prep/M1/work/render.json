@@ -1,0 +1,2920 @@
+{
+ "group": "render",
+ "items": [
+  {
+   "id": "M1-ren-01",
+   "title": "S14 core with the thin emitters: water, block ground, ways, river, bridges, curtain, gates",
+   "sections": [
+    "ARCHITECTURE.md §8.1 l.13621 (the list, its tables and the builder)",
+    "ARCHITECTURE.md §8.1 l.13673 (items 1 to 3: built by S14, kinds, the slot and pass of a mark)",
+    "ARCHITECTURE.md §8.1 l.13715 (item 5: the render key and RH32)",
+    "ARCHITECTURE.md §8.1 l.13735 (item 6: 54 bytes a mark)",
+    "ARCHITECTURE.md §4.10 l.8788 (S14: the city band eagerly)",
+    "ARCHITECTURE.md §8.11 l.15985 (T-ER-02)",
+    "ARCHITECTURE.md §4.3 l.6508 (bridges: a deck where a built bridge stands)"
+   ],
+   "builds": "buildDisplayList(view, band, groups?) is S14. It opens a mark writer over growable typed arrays, walks EMITTERS of the contract, or the list it is given, and calls each built emitter; one that is still a stub is skipped and named in the report, so a later emitter shows the day its owner lands. The writer interns semantics in first-use order, appends rings to GeomTable as whole centimetres and lets several marks share one range, so a cased way is a casing mark plus a body mark over one chain. It fills kind, semantic, the entity handle (the index in entityTableOf(view), written once as list.entities), key, layer, z, lodMask, pass, group (the district handle; 0xFFFFFFFF for marks of the whole town), bbox, geometry range and revision. key is the entity's 64-bit key as two words, from TownView.keyOf; revision is TownView.revisionOf. No emitter computes another key, and any keyed look goes through RH32 with a tag of RENDER_TAGS. Every attribute column a later milestone fills is declared in MARK_ATTRS and written as absent (NaN or ~0). baseEmitter draws a town of the M0 stages: each water face, in slot order sea and still water as one fill, a river or tributary as a casing and a body; each built block as ground.block; each way as casing and body over its spine with a widthCm column, split into one mark per run where the width profile changes; each built bridge as way.pier, cased on its sides only; each enceinte as wall.curtain over its trace with thicknessCm; each gate as wall.gate with opening and bearing. Tier 1 and 2 ways carry both bands, tier 3 the district band only. A semantic that a later built slot also emits is left to that slot: the writer takes no base mark for it. Entities go in address order, so the bytes do not depend on insertion order. groups keeps the marks of the named districts and the whole-town marks. Geometry of zero length or area is left out and counted by reason. Bands finer than district refuse by the name M2b. No random draw; the work counter is marks plus vertices.",
+   "interfaces": [
+    "src/displaylist/build.ts: buildDisplayList(view: TownView, band: LodBand, groups?: readonly number[], slots?: readonly Emitter[]): { list: DisplayList; report: DisplayListReport }",
+    "src/displaylist/build.ts: displayListBuilder: DisplayListBuilder (build as above; update refuses by M2a)",
+    "src/displaylist/build.ts: interface DisplayListReport { marks: number; bySlot: Record<string, number>; absent: string[]; leftOut: Record<string, number>; bytes: number; work: number }",
+    "src/displaylist/writer.ts: createMarkWriter(bounds: Box): MarkSink & { finish(): DisplayList } (MarkSink is the contract's); MARK_ATTRS: readonly string[]",
+    "src/displaylist/measure.ts: displayListBytes(list: DisplayList): number; displayListDigest(list: DisplayList): Hash128",
+    "src/emitbase/index.ts: baseEmitter: Emitter"
+   ],
+   "extends": [
+    "@plat/model:TownView",
+    "@plat/model:viewFixture",
+    "@plat/model:LodBand",
+    "@plat/model:Box",
+    "@plat/render:DisplayList",
+    "@plat/render:DisplayListBuilder",
+    "@plat/render:Emitter",
+    "@plat/render:EMITTER_SLOTS",
+    "@plat/render:MarkTable",
+    "@plat/render:RENDER_TAGS",
+    "@plat/render:emptyDisplayList",
+    "@plat/kernel:RH32",
+    "@plat/kernel:H128",
+    "@plat/kernel:Hash128",
+    "@plat/kernel:LaneWriter",
+    "@plat/render:MarkSink",
+    "@plat/render:baseEmitter",
+    "@plat/render:EMITTERS",
+    "@plat/render:entityTableOf"
+   ],
+   "creates": [
+    "@plat/render:buildDisplayList",
+    "@plat/render:displayListBuilder",
+    "@plat/render:DisplayListReport",
+    "@plat/render:createMarkWriter",
+    "@plat/render:MARK_ATTRS",
+    "@plat/render:displayListBytes",
+    "@plat/render:displayListDigest"
+   ],
+   "tests": [
+    {
+     "id": "base-marks",
+     "what": "the contract view fixture (one block, way, river, gate): the exact marks, semantics, passes and slots expected, written out in the test as a table",
+     "file": "plat/packages/render/test/emitbase/fixture.test.ts"
+    },
+    {
+     "id": "contract-both-sides",
+     "what": "the list built from viewFixture passes a structural check of every column length, range and offset; a reader that walks the columns by the contract reads back every ring",
+     "file": "plat/packages/render/test/displaylist/contract.test.ts"
+    },
+    {
+     "id": "T-ER-02",
+     "what": "a view with a zero-length way, a block of zero area and a bridge with equal deck ends: 0 throws, 3 marks left out, each counted under its reason",
+     "file": "plat/packages/testkit/test/render/displaylist/degenerate.test.ts"
+    },
+    {
+     "id": "order-free",
+     "what": "12 seeded M0 towns, flat and river, each with record order reversed and arena slots renumbered: displayListDigest identical",
+     "file": "plat/packages/testkit/test/render/displaylist/order.test.ts"
+    },
+    {
+     "id": "render-keys",
+     "what": "two seeds of one town: the keys differ for every pair of entities with equal lineage; the same seed built twice: identical columns",
+     "file": "plat/packages/testkit/test/render/displaylist/keys.test.ts"
+    },
+    {
+     "id": "column-attack",
+     "what": "hardening (CM-11): bands swapped, groups permuted and duplicated, an unknown group, 0 records, 70 000 marks, a semantic first used late: the same digest where order alone changed, a named refusal otherwise",
+     "file": "plat/packages/testkit/test/render/displaylist/attack.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "fixed columns take exactly 54 bytes per mark",
+     "when": "here"
+    },
+    {
+     "bar": "byte-identical display lists on 12 of 12 towns under permuted record order",
+     "when": "pr"
+    },
+    {
+     "bar": "degenerate geometry left out and counted, 0 errors",
+     "when": "pr",
+     "id": "T-ER-02"
+    },
+    {
+     "bar": "render keys differ for every pair of entities across two seeds, 0 equal",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "DisplayListBuilder.update and DisplayDelta merging -> M2a",
+    "the caster marks and surface tops (columns written, value 0) -> M2b",
+    "the knownTo, concealed, worksStage and season values -> M3a and later",
+    "the cliff cell drawn clause: nothing is drawn beyond the frame at a cliff, asserted by M1-edge-02"
+   ],
+   "dependsOn": [
+    "M1-con-03",
+    "M1-kern-05"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0055",
+    "M1-C-0012",
+    "M1-C-0054"
+   ],
+   "checker": "Make one emitter compute its key from the handle and see order-free fail under renumbering. Swap casing and body passes and see base-marks fail. Read the report of a CITY build: absent names exactly the emitters not landed yet, and leftOut is 0 on the flat town.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-02",
+   "title": "The style sheet as data: schema, loader, slot resolution, the contrast check at load",
+   "sections": [
+    "ARCHITECTURE.md §8.2 l.13780 (the StyleSheet shape: palette, symbols, order, programs, labels, raised)",
+    "ARCHITECTURE.md §8.2 l.13861 (the contrast matrix and when it is checked)",
+    "ARCHITECTURE.md §8.2 l.14010 (the symbolisation table and its width rule)",
+    "ARCHITECTURE.md §8.2 l.14681 (slot resolution: candidates, specificity, the refusals)",
+    "ARCHITECTURE.md §8.3 l.14778 (the census row: 0 unresolved, 0 ambiguous, each derived kind in one slot per band)",
+    "ARCHITECTURE.md §13.8 l.21085 (both checks run in the PR tier over every shipped sheet)"
+   ],
+   "builds": "Reads a style sheet from its JSON files and makes it safe to draw with. loadStyleSheet(id) takes the band entries of one sheet from STYLE_SOURCES of the tables package, which imports ink.city.json and ink.district.json statically, and merges them into one StyleSheet; a member given in both files is refused, the $provenance map is kept apart, and a band whose entry is still the empty object is absent and named in the answer. parseStyleSheet checks every field, unit and enum and lists all faults, not only the first. resolveSlots(sheet, band, pairs) takes the (semantic, pass) pairs the emitters say they emit at the band (the emits list of the Emitter contract) and finds each pair's order entry: candidates are the entries without `derived` whose pattern equals the semantic or is a dotted prefix ending in .* above it, and whose passes hold the pass or are absent. An exact semantic beats any prefix, a longer prefix beats a shorter one. A pair with no candidate is `unresolved`, two candidates of equal highest rank are `tied`, a derived kind placed twice in a band is `derivedTwice`: each refuses the sheet with its pairs named. A pair the sheet holds no program for is not painted; it is no fault, but the table lists it as unpainted, so a misspelt semantic cannot vanish unseen. The answer is a SlotTable, cached per (sheet id, version, band). Slot numbers are the positions of the layer-order rows of the band, so 8b and 19a sort where the table puts them. checkContrast computes CIEDE2000 and the CIELAB lightness difference for every row of CONTRAST_MATRIX whose two roles the palette holds and refuses a pair below its floor, unless the caller passes acceptLowContrast; then the failing pairs are returned for the report. symbolWidthPx applies clamp(k x model width x px per metre, minPx, maxPx) in model mode and the fixed width x device ratio in paper mode. Nothing here draws a random number. The floors and widths are data: the matrix is a frozen table in this folder, the widths are sheet cells.",
+   "interfaces": [
+    "src/sheet/load.ts: loadStyleSheet(id: string, bands?: readonly LodBand[]): SheetResult",
+    "src/sheet/parse.ts: parseStyleSheet(json: unknown, file: string): SheetResult; type SheetResult = { ok: true; sheet: StyleSheet; absentBands: LodBand[] } | { ok: false; issues: SheetIssue[] }",
+    "src/sheet/parse.ts: interface SheetIssue { code: 'field'|'role'|'unresolved'|'tied'|'derivedTwice'|'contrast'; at: string /* file and path */; pair?: [string, string | number]; detail: string }",
+    "src/sheet/slots.ts: resolveSlots(sheet: StyleSheet, band: LodBand, pairs: readonly EmittedPair[]): SlotTable | SheetIssue[]",
+    "src/sheet/slots.ts: interface SlotTable { band: LodBand; styleVersion: string; rows: readonly OrderSlot[]; slotOf(semantic: string, pass: number): number /* -1: not painted */; unpainted: readonly EmittedPair[] }",
+    "src/sheet/contrast.ts: checkContrast(palette: StyleSheet[\"palette\"], band: LodBand, opts?: { acceptLowContrast?: boolean }): SheetIssue[]; CONTRAST_MATRIX: readonly ContrastRow[]; interface ContrastRow { a: Role; b: Role; minDeltaE: number; minDeltaL?: number; bands: LodBand[] }",
+    "src/sheet/colour.ts: srgbToLab(hex: string): [number, number, number]; deltaE2000(a, b): number",
+    "src/sheet/symbols.ts: symbolWidthPx(sheet: StyleSheet, semantic: string, band: LodBand, modelWidthCm: number, pxPerM: number, dpr: number): number"
+   ],
+   "extends": [
+    "@plat/model:LodBand",
+    "@plat/model:Role",
+    "@plat/render:StyleSheet",
+    "@plat/render:OrderSlot",
+    "@plat/render:LabelStyle",
+    "@plat/render:PaintProgram",
+    "@plat/render:EmittedPair",
+    "@plat/tables:STYLE_SOURCES"
+   ],
+   "creates": [
+    "@plat/render:loadStyleSheet",
+    "@plat/render:parseStyleSheet",
+    "@plat/render:SheetResult",
+    "@plat/render:SheetIssue",
+    "@plat/render:resolveSlots",
+    "@plat/render:SlotTable",
+    "@plat/render:CONTRAST_MATRIX",
+    "@plat/render:ContrastRow",
+    "@plat/render:checkContrast",
+    "@plat/render:deltaE2000",
+    "@plat/render:srgbToLab",
+    "@plat/render:symbolWidthPx"
+   ],
+   "tests": [
+    {
+     "id": "slot-resolution",
+     "what": "a hand-made sheet of 12 order entries: exact beats prefix, long prefix beats short, a passes list splits way.* into casing and body; every one of its 30 pairs resolves to one slot",
+     "file": "plat/packages/render/test/sheet/slots.test.ts"
+    },
+    {
+     "id": "slot-refusals",
+     "what": "four planted sheets (a pair with no entry, a tie, one derived kind twice, an unknown role): each is refused with its own code and the pair named",
+     "file": "plat/packages/render/test/sheet/slots.test.ts"
+    },
+    {
+     "id": "contrast",
+     "what": "the 34 published CIEDE2000 test pairs within 1e-4; the ink role values of section 8.2 pass every row whose roles they hold; the ink palette with garden set to the building tone is refused with that pair",
+     "file": "plat/packages/render/test/sheet/contrast.test.ts"
+    },
+    {
+     "id": "symbol-widths",
+     "what": "the symbolisation rows at 0.816 px per metre: wall 6.1, tower 12.2, road core 6.5, pier 3.9 px, each within 0.05 px, and both clamps",
+     "file": "plat/packages/render/test/sheet/symbols.test.ts"
+    },
+    {
+     "id": "shipped-sheets",
+     "what": "every entry of STYLE_SOURCES that holds a sheet parses with 0 issues and passes the contrast check; an empty entry is reported absent, never an error",
+     "file": "plat/packages/testkit/test/render/sheet/shipped.test.ts"
+    },
+    {
+     "id": "sheet-attack",
+     "what": "hardening (CM-11): keys permuted, entries permuted, a field dropped, a field added, numbers as strings, a duplicate slot: the slot table is unchanged by order alone and every other mutation is refused",
+     "file": "plat/packages/testkit/test/render/sheet/attack.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 unresolved and 0 tied pairs on the fixture sheet and on every shipped band file",
+     "when": "pr"
+    },
+    {
+     "bar": "every contrast row whose two roles the palette holds is at or above its floor, for every shipped sheet",
+     "when": "pr"
+    },
+    {
+     "bar": "100 % of the planted sheet faults refused, each with its own code",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "user-edited and random sheets, the bounded repair of a failing draw -> M3b",
+    "thematic rows, state rows, colour-vision variants and night values are parsed and carried, not applied -> M2b and later"
+   ],
+   "dependsOn": [
+    "M1-con-03",
+    "M1-con-06"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0003"
+   ],
+   "checker": "Swap the two comparisons of the specificity rule (longer prefix, exact) and see slot-resolution fail. Open src/sheet/contrast.ts and compare each floor with the matrix printed in section 8.2, row by row. Lower the ground value of ink by 4 lightness units in a scratch copy and see the load refuse road / ground.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-03",
+   "title": "The paint programs of ink",
+   "sections": [
+    "ARCHITECTURE.md §8.2 l.14046 (the paint programs)",
+    "ARCHITECTURE.md §8.2 l.14010 (drawn widths by symbolisation; walls after footprints, clipped on the inner side)",
+    "ARCHITECTURE.md §8.2 l.14635 (the layer order)",
+    "ARCHITECTURE.md §8.1 l.13699 (item 3: slot, then pass, then z, then key)",
+    "ARCHITECTURE.md §8.3 l.14767 (casing 2h, hairline coverage, joins, order parity, draw order, casing in junction mouths, text against its halo)",
+    "ARCHITECTURE.md §8.8 l.15450 (what a tile draws; one path per semantic; seamClose)",
+    "ARCHITECTURE.md §8.9 l.15780 (the draw sequence: batches of one path, never split)",
+    "ARCHITECTURE.md §8.5 l.15235 (masses, dots and outlines at the city band)",
+    "ARCHITECTURE.md §12.5 l.18421 (at most 80 calls a tile)"
+   ],
+   "builds": "Turns a display list and a sheet into the exact list of draw calls of one tile or frame. drawSequence(target, list, sheet, env) finds the marks whose box meets the tile dilated by the largest drawn half-width, groups them by the slot table and answers DrawSteps in the order slot, pass, z, key. Marks of one (slot, pass, program, semantic, width) are one batched path; a drawn width is rounded to 1/16 px to keep batches few. Coordinates are device pixels in float64, y pointing south. INK_PROGRAMS holds the programs ink reads at the city and district bands: fill (non-zero rule, plus a half-pixel stroke of the same colour where the order entry says seamClose); stroke with round joins and caps; casing (ink at w + 2h in pass 1, the body at w in pass 2, h from the sheet, half of it for tier 3 lanes); masses (the closing handed in through env, party lines at a third of the outline, 2 px dots with an ink rim); outline by the city law 0.5 px x clamp(s / 8, 1/3, 1), s the median footprint side in px; raised (the under-copy, one derived call before slot 12); curtain (the wall stroke, clipped by its inner band edge); tower (a disc of twice the drawn wall, never below the model size); gate (a gap of max(opening, 1.2 x drawn wall) and two square blocks of twice the drawn wall); deck (cased on its two sides, open at its ends); glyphs with a 1.5 px halo in the role of the area mark under each glyph, ground where that role misses the label floor. A mark whose geometry degenerates at this scale is left out and counted; a point symbol keeps its minimum size. A sheet that names a program outside this set is refused by name with its milestone. No light, no shadow: slot 10 stays empty. No random draw. Each step prepares its path in slices and says when it is ready, so a caller can stop between marks.",
+   "interfaces": [
+    "src/programs/sequence.ts: drawSequence(target: DrawTarget, list: DisplayList, sheet: StyleSheet, env: ProgramEnv): DrawSequence",
+    "(contract, render/src/contract/backend.ts) interface DrawTarget { box: Box; pxPerM: number; dpr: number; band: LodBand; layers?: readonly string[] }",
+    "src/programs/sequence.ts: interface ProgramEnv { slotOf(semantic: string, pass: number): number; widthPx(semantic: string, modelWidthCm: number): number; masses?(block: number): { masses: Ring[][]; dots: PointCm[]; partyLines: [PointCm, PointCm][] }; labels?: readonly GlyphRun[] }",
+    "(contract, render/src/contract/backend.ts) interface DrawSequence { steps: readonly DrawStep[]; leftOut: Record<string, number> }; interface DrawStep { slot: number; pass: number; z: number; key: [number, number]; derived: boolean; prepare(until: number, now: () => number): boolean; call(): DrawCall }",
+    "(contract, render/src/contract/backend.ts) type DrawCall = { kind: \"fill\"|\"stroke\"|\"glyphs\"; xy: Float64Array; starts: Uint32Array; closed: boolean; colour: string; alpha: number; widthPx?: number; dash?: readonly number[]; clip?: { xy: Float64Array; starts: Uint32Array }; runs?: readonly GlyphRun[] }",
+    "src/programs/ink.ts: INK_PROGRAMS: ReadonlyMap<string, Program>; type Program = (list: DisplayList, rows: readonly number[], p: PaintProgram, env: ProgramEnv, t: DrawTarget) => DrawStep[]; (contract) interface GlyphRun { text: string; glyphs: Float64Array /* x, y, angle */; sizePx: number; haloRole: Role }",
+    "src/programs/log.ts: sequenceLog(seq: DrawSequence): string[] /* slot, pass, z, key of every call */"
+   ],
+   "extends": [
+    "@plat/render:DisplayList",
+    "@plat/render:StyleSheet",
+    "@plat/render:PaintProgram",
+    "@plat/render:MarkTable",
+    "@plat/render:emptyDisplayList",
+    "@plat/model:Box",
+    "@plat/model:LodBand",
+    "@plat/model:Role",
+    "@plat/model:PointCm",
+    "@plat/kernel:Ring",
+    "@plat/render:DrawTarget",
+    "@plat/render:DrawCall",
+    "@plat/render:DrawStep",
+    "@plat/render:DrawSequence",
+    "@plat/render:GlyphRun"
+   ],
+   "creates": [
+    "@plat/render:drawSequence",
+    "@plat/render:ProgramEnv",
+    "@plat/render:INK_PROGRAMS",
+    "@plat/render:Program",
+    "@plat/render:sequenceLog"
+   ],
+   "tests": [
+    {
+     "id": "draw-order",
+     "what": "a hand-made list with marks in 14 slots inserted in random order, 50 shuffles: the logged (slot, pass, z, key) sequence never decreases and is the same every time",
+     "file": "plat/packages/render/test/programs/order.test.ts"
+    },
+    {
+     "id": "casing",
+     "what": "a road of 8 m at 0.816 px per metre and at 5 scales: casing width less body width is 2h within 0.1 px; joins and caps are round on 100 % of the way strokes",
+     "file": "plat/packages/render/test/programs/strokes.test.ts"
+    },
+    {
+     "id": "junction-mouths",
+     "what": "two ways of different districts meeting at a T: every casing call comes before every body call, and the body of each covers the mouth polygon",
+     "file": "plat/packages/testkit/test/render/programs/mouths.test.ts"
+    },
+    {
+     "id": "symbol-sizes",
+     "what": "a wall 2.5 m thick with a tower and a gate at 0.816 px per metre: wall 6.1, tower 12.2, blocks 12.2 px, gap max(opening, 1.2 x wall), each within 0.5 px; the inner clip leaves 0 wall area over the town side",
+     "file": "plat/packages/render/test/programs/walls.test.ts"
+    },
+    {
+     "id": "census-empty",
+     "what": "the city and district sequences of the fixture town: 0 calls in slot 10, 0 path-label runs of ways (choices row M1-C-0003)",
+     "file": "plat/packages/testkit/test/render/programs/census.test.ts"
+    },
+    {
+     "id": "halo",
+     "what": "a glyph over water, ground, a mass and a wood fill: the halo role is the local one on the first two and ground on the last two",
+     "file": "plat/packages/render/test/programs/halo.test.ts"
+    },
+    {
+     "id": "batches",
+     "what": "a synthetic CITY tile with 3 000 buildings and 400 ways: at most 80 fill and stroke calls",
+     "file": "plat/packages/testkit/test/render/programs/batches.test.ts"
+    },
+    {
+     "id": "T-ER-02",
+     "what": "a mark under 0.01 px, an inverted ring, a chain clipped to a point on the tile edge: 0 throws, each counted",
+     "file": "plat/packages/testkit/test/render/programs/degenerate.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "casing less body = 2h within 0.1 px at every tested scale",
+     "when": "pr"
+    },
+    {
+     "bar": "round joins and caps on at least 99.9 % of way strokes",
+     "when": "pr"
+    },
+    {
+     "bar": "0 decreases of (slot, pass, z, key) in any logged sequence",
+     "when": "pr"
+    },
+    {
+     "bar": "at most 80 path calls per tile whatever the building count",
+     "when": "pr"
+    },
+    {
+     "bar": "0 shadow calls and 0 way-name runs",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "roof, hatch, crown, pattern, ramp, foam, hillshade, faceLight and shadowPass programs -> M2b",
+    "boundary treatments beyond a plain stroke, entrance ticks -> M2b",
+    "state rows -> M2b and later"
+   ],
+   "dependsOn": [
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0003",
+    "M1-C-0023"
+   ],
+   "checker": "Sort by pass before slot in a scratch copy and see draw-order fail. Draw a road crossing two districts and look at the junction: no dark bar across the mouth. Open src/programs/ink.ts and check that no width, colour or ratio is written there: each comes from the sheet.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-04",
+   "title": "The Canvas2D backend",
+   "sections": [
+    "ARCHITECTURE.md §8.9 l.15699 (Canvas2D is the reference backend of every preset)",
+    "ARCHITECTURE.md §8.9 l.15756 (resumable rasters: begin, step, finish, cancel)",
+    "ARCHITECTURE.md §8.8 l.15450 (tile content, one path per semantic, the seam rule)",
+    "ARCHITECTURE.md §8.8 l.15457 (the base layer holds slots 1 to 20; labels are composed onto it)",
+    "ARCHITECTURE.md §8.3 l.14775 (sliced and whole rasters are pixel-identical)"
+   ],
+   "builds": "Runs a draw sequence on a 2-D canvas context; it is the one renderer behind the screen, the PNG and print. canvasBackend(env) implements TileBackend. begin(tile, list, style, opts) asks env.sequence for the tile's DrawSequence of slots 1 to 20 (M1-ren-03 builds it; the type is the contract's, so the two items are built side by side), opens one canvas of 512 x 512 device pixels from env.newCanvas and draws nothing. step(deadlineMs) goes on from where it stopped: it prepares the next step's path, reading env.now after every mark, and runs its native call; it returns after the first call that ends deadlineMs or more after the step began, and answers true when the tile is done. A native call is never split. finish() hands over the bitmap and frees the canvas; before the end it throws a RangeError. cancel() frees the canvas; later calls answer nothing. spentMs adds up the time used. paintCall sets every context property a call needs and trusts none left by the call before, so a job can be interleaved with another. Paths go through Path2D, one per call, fills with the non-zero rule, no canvas filter, no shadow property. rasterFrame(sequence, ctx) runs a whole sequence in one go on a given context, for tests and the export bands. Glyph runs go through env.glyphs (an atlas or a browser font); with none given they are skipped and counted, never drawn in a silent fallback face. The code asks for no DOM element, so it runs in a worker. The context type is the small part of the 2-D API it uses, so a recording context can stand in for it in Node. It decides nothing about looks: colours, widths and order arrive in the calls. No random draw and no clock but env.now.",
+   "interfaces": [
+    "src/canvas/backend.ts: canvasBackend(env: CanvasEnv): TileBackend",
+    "src/canvas/backend.ts: interface CanvasEnv { sequence(tile: TileAddress, list: DisplayList, style: StyleSheet, opts: TileRasterOpts): DrawSequence; newCanvas(w: number, h: number): CanvasLike; now(): number; glyphs?: GlyphPainter }; type GlyphPainter = (ctx: Context2DLike, run: GlyphRun, colour: string, halo: string) => void",
+    "src/canvas/context.ts: type Context2DLike = Pick<OffscreenCanvasRenderingContext2D, \"fill\"|\"stroke\"|\"save\"|\"restore\"|\"clip\"|\"setLineDash\"|\"drawImage\"|\"translate\"|\"rotate\"|\"fillRect\"|\"clearRect\"> & { fillStyle; strokeStyle; lineWidth; lineJoin; lineCap; globalAlpha }; interface CanvasLike { width: number; height: number; getContext(kind: \"2d\"): Context2DLike | null; transferToImageBitmap(): ImageBitmap }",
+    "src/canvas/paint.ts: paintCall(ctx: Context2DLike, call: DrawCall, glyphs?: GlyphPainter): void; rasterFrame(sequence: DrawSequence, ctx: Context2DLike, glyphs?: GlyphPainter): { calls: number; skippedRuns: number }",
+    "src/canvas/recording.ts: recordingContext(): Context2DLike & { log: string[] }"
+   ],
+   "extends": [
+    "@plat/render:TileBackend",
+    "@plat/render:RasterJob",
+    "@plat/render:TileAddress",
+    "@plat/render:TileRasterOpts",
+    "@plat/render:DisplayList",
+    "@plat/render:StyleSheet",
+    "@plat/render:emptyDisplayList",
+    "@plat/render:DrawTarget",
+    "@plat/render:DrawCall",
+    "@plat/render:DrawStep",
+    "@plat/render:DrawSequence",
+    "@plat/render:GlyphRun",
+    "@plat/model:Box"
+   ],
+   "creates": [
+    "@plat/render:canvasBackend",
+    "@plat/render:CanvasEnv",
+    "@plat/render:CanvasLike",
+    "@plat/render:Context2DLike",
+    "@plat/render:GlyphPainter",
+    "@plat/render:paintCall",
+    "@plat/render:rasterFrame",
+    "@plat/render:recordingContext"
+   ],
+   "tests": [
+    {
+     "id": "sliced-equals-whole",
+     "what": "20 hand-made sequences of 40 to 400 calls (fills with holes, strokes, clips, dashes) in Chromium: step(Infinity), step(1) until done, and step(1) with another job between every two steps: identical pixels and identical call logs",
+     "file": "plat/packages/testkit/test/render/canvas/sliced.browser.test.ts"
+    },
+    {
+     "id": "tile-seams",
+     "what": "one world picture of 60 shapes cut into a 4 x 4 block of tiles against one 2 048 px raster of the same area: 0 pixels differ along the interior seams",
+     "file": "plat/packages/testkit/test/render/canvas/seams.browser.test.ts"
+    },
+    {
+     "id": "context-hygiene",
+     "what": "every call sequence of the fixture run with a context whose properties are scrambled between calls: the same recorded values reach the native calls",
+     "file": "plat/packages/render/test/canvas/paint.test.ts"
+    },
+    {
+     "id": "hairline",
+     "what": "a 0.5 px stroke at device ratio 1 on white: ink coverage 50 % within 10 %",
+     "file": "plat/packages/testkit/test/render/canvas/hairline.browser.test.ts"
+    },
+    {
+     "id": "job-life",
+     "what": "finish before the end, cancel twice, step after cancel, an empty list: the stated answers, 0 leaked canvases counted by env.newCanvas",
+     "file": "plat/packages/render/test/canvas/job.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "sliced and whole rasters identical on 20 of 20 sequences, 0 pixels different",
+     "when": "pr"
+    },
+    {
+     "bar": "0 pixels different across interior tile seams",
+     "when": "pr"
+    },
+    {
+     "bar": "a 0.5 px hairline covers 50 % within 10 %",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "surface layers, light maps and the light pass -> M2b",
+    "split under and over layers for a moving sun -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0050"
+   ],
+   "checker": "Let paintCall skip setting lineJoin and see context-hygiene fail. Split one native call in two in a scratch copy and see tile-seams fail. Confirm by reading that the module imports no DOM type beyond the 2-D context and Path2D, and nothing from programs/.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-05",
+   "title": "The SVG backend",
+   "sections": [
+    "ARCHITECTURE.md §11.1 l.17230 (the SVG row: groups per layer and semantic, one compound path per semantic and district, the metadata map, text)",
+    "ARCHITECTURE.md §8.9 l.15775 (VectorBackend.write)",
+    "ARCHITECTURE.md §8.2 l.14635 (the order the groups follow)",
+    "ARCHITECTURE.md §8.2 l.14010 (drawn widths in styled SVG)",
+    "ARCHITECTURE.md §8.8 l.15450 (seamClose)",
+    "ARCHITECTURE.md §11.6 l.18122 (T-ER-19: valid files, no antennae)"
+   ],
+   "builds": "Writes a display list as SVG text. svgBackend(env).write(list, style, { layers, band, frame }) answers one string. The document's unit is the metre: x is east of the frame's west edge, y is south of its north edge, two decimals, so every centimetre is exact; width and height are set in px from env.scaleOf(frame, band). Under the root come a paper rectangle and one <g id=\"layer.ground\">. Inside it the painted (semantic, pass) pairs follow the slot table; each is one <g id=\"sem.<semantic>.<pass>\"> with one compound <path> per district group, rings closed by Z, fill-rule nonzero, relative commands, numbers without trailing zeros. A casing group holds strokes of body + 2h, a body group strokes of the body, both with round joins and caps. The under-copy is a <use> of the footprint groups moved by the offset. Gates, towers, decks and dots are written as the shapes the symbol table gives; the curtain is clipped to its outer side by a clipPath. Masses come from env.masses when it is given, else each footprint is its own ring. Coordinates that fall together after rounding are dropped; a ring left with fewer than 3 points is left out and counted. The <metadata> element holds JSON: for each path the subpath index ranges and the entity address of each range, the band, the frame, the output version, the preview flag and the counts left out. Text is written only when env.text is given. escapeXml is the one way a string enters the file: it escapes the five characters, drops control characters that XML 1.0 forbids and is used for ids, titles, metadata and attributes, from the first version on. The writer is pure: the same list and sheet give the same bytes, on every engine. It uses no DOM. The work counter is the vertices written.",
+   "interfaces": [
+    "src/svg/write.ts: svgBackend(env: SvgEnv): VectorBackend & { writeCounted(list, style, opts): { svg: string; report: SvgReport } }",
+    "src/svg/write.ts: interface SvgEnv { slotOf(semantic: string, pass: number): number; widthPx(semantic: string, modelWidthCm: number, pxPerM: number): number; scaleOf(frame: Box, band: LodBand): number /* m per px */; masses?: ProgramMasses; text?(list: DisplayList, frame: Box, band: LodBand): { defs: string; body: string } /* in world centimetres, y negated so that south is positive; written inside one transform */; addressOf(entity: number): string /* list.entities[entity] */; about: { outputVersion: string; preview: boolean; title: string } }",
+    "src/svg/write.ts: interface SvgReport { bytes: number; elements: number; vertices: number; leftOut: Record<string, number> }",
+    "src/svg/escape.ts: escapeXml(s: string): string",
+    "src/svg/metadata.ts: interface SvgMetadata { band: LodBand; frame: Box; outputVersion: string; preview: boolean; paths: Record<string /* path id */, [firstSubpath: number, count: number, address: string][]> }; readSvgMetadata(svg: string): SvgMetadata"
+   ],
+   "extends": [
+    "@plat/render:VectorBackend",
+    "@plat/render:DisplayList",
+    "@plat/render:StyleSheet",
+    "@plat/render:LayerSpec",
+    "@plat/render:emptyDisplayList",
+    "@plat/model:Box",
+    "@plat/model:LodBand",
+    "@plat/model:viewFixture",
+    "@plat/render:entityTableOf"
+   ],
+   "creates": [
+    "@plat/render:svgBackend",
+    "@plat/render:SvgEnv",
+    "@plat/render:SvgReport",
+    "@plat/render:escapeXml",
+    "@plat/render:SvgMetadata",
+    "@plat/render:readSvgMetadata",
+    "@plat/render:ProgramMasses"
+   ],
+   "tests": [
+    {
+     "id": "svg-shape",
+     "what": "a hand-made list of 20 marks: the exact text, stored in the test; groups in slot order; one path per (semantic, pass, district)",
+     "file": "plat/packages/render/test/svg/write.test.ts"
+    },
+    {
+     "id": "metadata-map",
+     "what": "every entity of the list is found by its address, its subpath range reads back its rings to the centimetre, 100 % of marks",
+     "file": "plat/packages/render/test/svg/metadata.test.ts"
+    },
+    {
+     "id": "escape",
+     "what": "40 hostile strings (markup, quotes, CDATA ends, control characters, lone surrogates, a script tag) as title and name: the file parses as XML and holds 0 elements beyond the expected ones",
+     "file": "plat/packages/testkit/test/render/svg/escape.test.ts"
+    },
+    {
+     "id": "T-ER-07",
+     "what": "the empty list: a valid file with paper, the layer group and the metadata",
+     "file": "plat/packages/render/test/svg/write.test.ts"
+    },
+    {
+     "id": "T-ER-19",
+     "what": "degenerate rings and coincident points: valid file, each drop counted, 0 paths with NaN",
+     "file": "plat/packages/testkit/test/render/svg/degenerate.test.ts"
+    },
+    {
+     "id": "same-bytes",
+     "what": "12 seeded lists written twice and with shuffled mark insertion: identical text",
+     "file": "plat/packages/testkit/test/render/svg/order.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "every entity mark addressable from the metadata, 100 % of a CITY list",
+     "when": "pr"
+    },
+    {
+     "bar": "0 injected elements over 40 hostile strings",
+     "when": "pr"
+    },
+    {
+     "bar": "byte-identical SVG text on 12 of 12 lists written twice",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "glyph outlines for text -> M1-exp-03",
+    "the raster lighting layer, filters and shadows -> M2b",
+    "the size and time budgets of R12-19 -> M1-time-03"
+   ],
+   "dependsOn": [
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0023"
+   ],
+   "checker": "Write one name unescaped in a scratch copy and see escape fail. Open the SVG of the first picture in the browser and click through the groups: water, casings, bodies, river, bridges, curtain, gates in that order. Compare one wall width in the file with the symbol table by hand.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-06",
+   "title": "Emitters: strips, towers, gatehouses and the castle at symbol size; shores, water kinds and field rasters",
+   "sections": [
+    "ARCHITECTURE.md §8.1 l.13621 (the marks and their columns)",
+    "ARCHITECTURE.md §8.1 l.13673 (item 2: shore marks as one chain per run of equal attributes, exposure, the field raster kinds)",
+    "ARCHITECTURE.md §8.2 l.14010 (symbolisation: wall 3 x thickness, tower 2 x drawn wall, gate gap and blocks)",
+    "ARCHITECTURE.md §8.2 l.14635 (slots 8, 12, 18 and 19)",
+    "ARCHITECTURE.md §8.3 l.14772 (walls after buildings; 0 wall-symbol pixels inside plots)",
+    "ARCHITECTURE.md §8.5 l.15203 (what each band shows)"
+   ],
+   "builds": "Two emitters for the display list. fortEmitter writes the walls. For each enceinte it writes one wall.curtain mark per maximal run of equal thickness and stretch class along the trace, split at the gates; the mark carries the trace chain, thicknessCm, the side the town lies on and, once the strips exist, the inner band edge used to clip the symbol on its inner side, so the drawn wall only overhangs outward. Each tower is a wall.tower point mark with its centre, its model diameter and the wall thickness beside it. Each gatehouse is a wall.gate mark with the opening width, the bearing and the wall thickness; the program draws the gap and its two square blocks. The castle writes its curtain and towers by the same two rules and its keep as a building.landmark area; the inner ward is ground.block. The model keeps real sizes everywhere: no emitter multiplies a width. shoreEmitter writes the water. For every water face it walks the bank chain and starts a new shore mark where bankKind, waterKind, exposure or shoreClass changes. Exposure is sheltered on a harbour basin, moat or pond, or where the fetch is below 300 m; river on river and tributary faces; else open. The fetch is the longest of 13 straight rays within 30 degrees of the outward normal at the run's midpoint, 5 degrees apart, measured across water only. It also writes water.<kind> area faces for coast, lake, pond, moat and basin, the shoreDistanceCm raster by an exact two-pass distance transform on the terrain grid, and contour marks from the contour set. A raster or contour costs nothing while no program reads it. Order: enceintes, then water bodies, by address; runs from the chain's first vertex. No random draw. Records that are missing give no mark; a chain clipped to a point is left out and counted. The work counter is the marks written plus the raster cells visited.",
+   "interfaces": [
+    "src/emitfort/index.ts: fortEmitter: Emitter",
+    "src/emitshore/index.ts: shoreEmitter: Emitter",
+    "src/emitshore/distance.ts: shoreDistanceRaster(terrain: Terrain, water: Uint8Array): FieldRaster",
+    "src/emitshore/exposure.ts: exposureOf(run: ShoreRun, waterAt: (p: PointCm) => boolean): \"sheltered\"|\"river\"|\"open\""
+   ],
+   "extends": [
+    "@plat/model:TownView",
+    "@plat/model:Enceinte",
+    "@plat/model:Gate",
+    "@plat/model:Terrain",
+    "@plat/model:WaterBody",
+    "@plat/model:PointCm",
+    "@plat/render:Emitter",
+    "@plat/render:MarkTable",
+    "@plat/render:FieldRaster",
+    "@plat/model:viewFixture",
+    "@plat/render:fortEmitter",
+    "@plat/render:shoreEmitter"
+   ],
+   "creates": [
+    "@plat/render:shoreDistanceRaster",
+    "@plat/render:exposureOf",
+    "@plat/render:ShoreRun"
+   ],
+   "tests": [
+    {
+     "id": "fort-marks",
+     "what": "the view fixture with one enceinte, 9 towers, 3 gatehouses and a castle: 1 gate mark per gate, 1 tower mark per tower, curtain runs that join end to end with gaps only at gates; every width column equals the model value to the centimetre",
+     "file": "plat/packages/render/test/emitfort/marks.test.ts"
+    },
+    {
+     "id": "fort-inner-clip",
+     "what": "every curtain mark over a stripped wall carries its inner band edge; without strips the column is absent and the mark still writes",
+     "file": "plat/packages/render/test/emitfort/marks.test.ts"
+    },
+    {
+     "id": "shore-runs",
+     "what": "a coast with 5 bank runs, a lake and a moat: run boundaries at exactly the attribute changes, the runs of one bank cover its chain once, exposure sheltered on the moat and on a 200 m wide inlet",
+     "file": "plat/packages/render/test/emitshore/runs.test.ts"
+    },
+    {
+     "id": "distance-raster",
+     "what": "against brute force on 64 x 64 random masks, 50 cases: equal on every cell",
+     "file": "plat/packages/render/test/emitshore/distance.test.ts"
+    },
+    {
+     "id": "empty-and-degenerate",
+     "what": "no wall, no water, a chain of two equal points, a gate as wide as its run: 0 throws, the left-out marks counted by reason",
+     "file": "plat/packages/testkit/test/render/emitfort/degenerate.test.ts"
+    },
+    {
+     "id": "determinism",
+     "what": "the same town with its records in reversed insertion order gives byte-identical columns",
+     "file": "plat/packages/testkit/test/render/emitshore/order.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 model widths changed by an emitter over 20 seeded walled fixtures",
+     "when": "here"
+    },
+    {
+     "bar": "byte-identical mark columns under permuted record order on 20 of 20 fixtures",
+     "when": "pr"
+    },
+    {
+     "bar": "0 throws on every degenerate fixture, each left-out mark counted",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "harbour mouth chain, moles, quays and bridge furniture -> M2b",
+    "wall runs by condition and patch looks -> M2b",
+    "foam, water ramps and hillshade programs over the rasters -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0004",
+    "M1-C-0010",
+    "M1-C-0013",
+    "M1-C-0061"
+   ],
+   "checker": "Double the thickness column inside the emitter and see fort-marks fail: the exaggeration belongs to the sheet. Open the shore test and confirm a run boundary at each attribute change. File and look at the district and city pictures of a walled town with a coast: the wall lies outside every plot and gates read as gaps with two blocks.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-07",
+   "title": "Emitters: plots and buildings, masses and the under-copy",
+   "sections": [
+    "ARCHITECTURE.md §8.5 l.15235 (the city-band figure-ground contract, clauses 1 to 3)",
+    "ARCHITECTURE.md §8.1 l.13673 (items 1 to 3: identical footprints, the block and class columns, the under-copy as a derived operation)",
+    "ARCHITECTURE.md §8.2 l.14031 (the raised under-copy row: base offset, class ratios, the clamp)",
+    "ARCHITECTURE.md §8.3 l.14806 (the census row of the under-copy)",
+    "ARCHITECTURE.md §8.11 l.15988 (T-ER-05)",
+    "ARCHITECTURE.md §13.2 l.19482 (T54-1)"
+   ],
+   "builds": "builtEmitter writes plots and buildings. Per building it writes one area mark over the outline ring, semantic building.landmark for the landmark classes and building otherwise, with the columns block, class, heightCm, baseCm, eaveCm, ridgeCm, prosperity and material. The same mark, over the same geometry range, serves the city and the district band; its lodMask names both. At the district band it adds a pass-3 outline mark, yard parts by role, plot boundary treatments and enclosed courts. A block's open space of 0.3 ha or more that is a park or green gets a green mark at the city band. massesOf closes a block's footprints for the city band: r = 0.75 px x metres per px, rounded to whole centimetres; the footprints are grown by r and shrunk by r with the kernel's integer edge parts and booleans; the corridors of every way drawn at the band are then subtracted from what the closing added, never from a footprint. A mass whose box is under 2 px on both sides and that merged with nothing becomes a settlement dot at its centroid. When the kernel refuses the closing, or a footprint is thinner than 2r, the footprints stay unmerged. An empty block gives no mass and keeps its ground. Buildings with the cluster arrangement are never closed across their paths. Party lines are the shared footprint edges inside one mass, given where the footprint's short side is 4 px or more. Masses are cached by (block key, stop, revision) and ordered by block address, then by first vertex. underCopyRatio reads the first matching row of the sheet's raised.ratio list: landmark 2, farmstead 0.6, else 1. underCopyOffsetPx applies the metre offset, clamps the length to the sheet's minimum and maximum, each times the ratio. No random draw. The work counter is footprints read plus edges passed to the closing.",
+   "interfaces": [
+    "src/emitbuilt/index.ts: builtEmitter: Emitter",
+    "src/emitbuilt/masses.ts: massesOf(block: BlockFootprints, corridors: readonly Ring[], mPerPx: number): BlockMasses",
+    "src/emitbuilt/masses.ts: interface BlockFootprints { key: [number, number]; revision: number; rings: readonly Ring[]; arrangement: readonly string[] }; interface BlockMasses { masses: MassFace[]; dots: PointCm[]; partyLines: [PointCm, PointCm][]; closed: boolean }; interface MassFace { rings: Ring[]; members: number[] }",
+    "src/emitbuilt/raised.ts: underCopyRatio(sheet: StyleSheet, semantic: string, cls: string): number; underCopyOffsetPx(sheet, ratio, pxPerM, dpr): [number, number]"
+   ],
+   "extends": [
+    "@plat/kernel:booleans",
+    "@plat/kernel:ringEdgeParts",
+    "@plat/kernel:Ring",
+    "@plat/model:PointCm",
+    "@plat/model:TownView",
+    "@plat/model:Plot",
+    "@plat/model:Block",
+    "@plat/model:viewFixture",
+    "@plat/render:Emitter",
+    "@plat/render:StyleSheet",
+    "@plat/render:builtEmitter"
+   ],
+   "creates": [
+    "@plat/render:massesOf",
+    "@plat/render:BlockFootprints",
+    "@plat/render:BlockMasses",
+    "@plat/render:MassFace",
+    "@plat/render:underCopyRatio",
+    "@plat/render:underCopyOffsetPx"
+   ],
+   "tests": [
+    {
+     "id": "T54-1",
+     "what": "a TOWN fixture holding houses, landmarks and a farmstead at 5 stops: the under-copy offset of 100 % of footprints equals base offset x ratio 1, 2 or 0.6 within 0.1 px before the clamp, and the clamp holds after it",
+     "file": "plat/packages/testkit/test/render/emitbuilt/raised.test.ts"
+    },
+    {
+     "id": "T-ER-05",
+     "what": "60 generated blocks with alleys of 1 to 6 m, sub-pixel blocks and an empty block, at stops 0, 8 and 15: 0 masses closed across a drawn way, every building is in one mass or is one dot, the empty block gives 0 masses",
+     "file": "plat/packages/testkit/test/render/emitbuilt/closing.test.ts"
+    },
+    {
+     "id": "footprint-identity",
+     "what": "the ring ranges of the city and the district list of one town are byte-identical per building",
+     "file": "plat/packages/render/test/emitbuilt/identity.test.ts"
+    },
+    {
+     "id": "closing-property",
+     "what": "fast-check, 500 cases: every footprint lies inside its mass; closing twice equals closing once within 2 cm; the result does not depend on footprint order",
+     "file": "plat/packages/render/test/emitbuilt/masses.property.test.ts"
+    },
+    {
+     "id": "party-lines",
+     "what": "a row of 6 houses: 5 party lines at a stop where the short side is 5 px, 0 at 3 px",
+     "file": "plat/packages/render/test/emitbuilt/masses.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "raised under-copy = base offset x class ratio 1 / 2 / 0.6 on 100 % of footprints",
+     "when": "pr",
+     "id": "T54-1"
+    },
+    {
+     "bar": "0 masses closed across a drawn way",
+     "when": "pr",
+     "id": "T-ER-05"
+    },
+    {
+     "bar": "0 footprint coordinates that differ between the city and the district list",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "span marks over passages, which need the hidden share -> M2b",
+    "roof lines and entrance ticks -> M2b",
+    "stage glyphs of works -> M4b"
+   ],
+   "dependsOn": [
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0004",
+    "M1-C-0002"
+   ],
+   "checker": "Remove the subtraction of corridors in massesOf and see T-ER-05 fail. Swap the ratios of landmark and house and see T54-1 fail. Look at the city and the district picture of one seed side by side: the same houses stand in the same places, and no alley that is drawn is bridged.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-11",
+   "title": "The tile pyramid, zoom stops and the per-map zoom-out limit",
+   "sections": [
+    "ARCHITECTURE.md §8.8 l.15421 (stops, band entry stops, the zoom-out limit, tile addressing)",
+    "ARCHITECTURE.md §8.7 l.15409 (an export frame cut to the limit bounds)",
+    "ARCHITECTURE.md §9.5 l.16395 (framing, and that the limit leaves the first view alone)",
+    "ARCHITECTURE.md §13.2 l.20374 (T116-1, T116-2)",
+    "ARCHITECTURE.md §8.11 l.15991 (T-ER-08)",
+    "V12 §3.15.6 l.2570 (the statistic view.limitStop)",
+    "V12 §7.1 l.3200 (T-V12-48, the item 116 clause)",
+    "V11 §3.1 l.1018 (the margin cell of base.settings)"
+   ],
+   "builds": "The geometry of zoom, as pure functions. ZOOM_STOPS holds 27 stops, k = 0 to 26, with m_k = 0.13229 m x 2^((26 - k) / 4) per CSS pixel, computed once with the kernel's dmath, and the band a zoom-in reaches at each: city from 0, district from 16, neighbourhood from 20, building from 24. The entry stops and the count are read from one frozen table in this folder. Bands finer than district are declared and answer `district` at M1, which bandAt states. bandAt(k, current) applies the hysteresis: a band is entered at its entry stop and left one stop past it. A tile is 512 x 512 device pixels; tileBox gives the world square of tile (i, j) at a stop and device ratio, anchored at the world origin, so tiles do not move when the view pans. visibleTiles lists the tiles a view meets, centre-out: by squared distance of tile centre to view centre, then j, then i. tileKey is the text (stop, i, j, dpr, layer, style version, switches sorted by name). zoomOutLimit(bounds, viewport, marginStops) finds k_fit, the finest stop at which the longer side of the bounds fits the viewport's short side, and answers k_min = max(0, k_fit - marginStops); when no stop fits, both are 0 and fits is false. The margin comes from the settings cell view.zoomOutMarginStops, passed in by the caller. firstViewStop fits the framing circle handed in to the short side and never answers a stop coarser than the limit. nearestStop maps a scale to a stop. limitStop gives the statistic of volume 12: the stop, whether the bounds fit, and the count of stops beyond the limit that the clamp would let through, which is 0 by rule. exportFrame settles what a picture export draws: the asked frame, else the view's, else the whole bounds, cut to the bounds; a frame that misses them wholly is the empty frame. exportStop is the stop nearest to an export's scale, held inside the band. Bad input (an empty viewport, a non-finite scale) is a RangeError. No random draw, no wall clock. A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "src/pyramid/stops.ts: ZOOM_STOPS: readonly ZoomStop[]; bandAt(k: number, current?: LodBand): LodBand; nearestStop(mPerCssPx: number, limit?: ZoomOutLimit): ZoomStop",
+    "src/pyramid/tiles.ts: TILE_PX = 512; tileBox(a: TileAddress): Box; visibleTiles(view: ViewBox, stop: number, dpr: number): TileAddress[]; tileKey(a: TileAddress, layer: string, styleVersion: string, switches: Record<string, string>): string",
+    "src/pyramid/tiles.ts: interface ViewBox { centre: PointCm; cssPx: [number, number]; mPerCssPx: number }",
+    "src/pyramid/limit.ts: zoomOutLimit(bounds: Box, cssPx: [number, number], marginStops: number): ZoomOutLimit; interface ZoomOutLimit { kMin: number; kFit: number; fits: boolean }; clampStop(k: number, limit: ZoomOutLimit): number",
+    "src/pyramid/limit.ts: firstViewStop(circle: { centre: PointCm; radiusCm: number }, cssPx: [number, number], limit: ZoomOutLimit): ZoomStop; limitStop(bounds: Box, cssPx: [number, number], marginStops: number): { stop: number; fits: boolean; beyond: number }",
+    "src/pyramid/frame.ts: exportFrame(asked: Box | null, viewFrame: Box | null, bounds: Box): ExportFrame; interface ExportFrame { frame: Box; empty: boolean; cut: boolean }; exportStop(frame: Box, pxLong: number, band: LodBand): ZoomStop"
+   ],
+   "extends": [
+    "@plat/model:ZoomStop",
+    "@plat/model:LodBand",
+    "@plat/model:Box",
+    "@plat/model:PointCm",
+    "@plat/render:TileAddress",
+    "@plat/kernel:dmath"
+   ],
+   "creates": [
+    "@plat/render:ZOOM_STOPS",
+    "@plat/render:bandAt",
+    "@plat/render:nearestStop",
+    "@plat/render:TILE_PX",
+    "@plat/render:tileBox",
+    "@plat/render:visibleTiles",
+    "@plat/render:tileKey",
+    "@plat/render:ViewBox",
+    "@plat/render:zoomOutLimit",
+    "@plat/render:ZoomOutLimit",
+    "@plat/render:clampStop",
+    "@plat/render:firstViewStop",
+    "@plat/render:limitStop",
+    "@plat/render:exportFrame",
+    "@plat/render:exportStop",
+    "@plat/render:ExportFrame"
+   ],
+   "tests": [
+    {
+     "id": "T116-1",
+     "what": "the bounds of every rung TOWN to METROPOLIS at viewports 1440 x 900, 1280 x 720 and 600 x 480: at the limit the whole bounds fit, or the limit is stop 0; stepping out from stop 26 with clampStop reaches 0 stops beyond it",
+     "file": "plat/packages/testkit/test/render/pyramid/limit.test.ts"
+    },
+    {
+     "id": "T116-2",
+     "what": "the first view of 12 fixture towns with the limit on and with margin 26: the same stop and centre",
+     "file": "plat/packages/testkit/test/render/pyramid/limit.test.ts"
+    },
+    {
+     "id": "T-ER-08",
+     "what": "the sweep: 200 random bounds from 100 m to 17.53 km x 3 viewports; k_min is 0 to 26 and beyond is 0 on every one",
+     "file": "plat/packages/testkit/test/render/pyramid/sweep.test.ts"
+    },
+    {
+     "id": "T-V12-48",
+     "what": "limitStop on the metropolis cap at 1280 x 720 and 600 x 480 reads stop 0, fits false; a planted extra stop makes beyond 1 and the check fails",
+     "file": "plat/packages/testkit/test/render/pyramid/limit.test.ts"
+    },
+    {
+     "id": "stops",
+     "what": "stop 26 is 0.13229 m, four stops halve the scale within 1e-12, the band table changes at 16, 20 and 24, hysteresis leaves district one stop past 16",
+     "file": "plat/packages/render/test/pyramid/stops.test.ts"
+    },
+    {
+     "id": "tiles",
+     "what": "fast-check, 1 000 views: the visible tiles cover the view, no two tiles overlap, a pan by whole tiles keeps every address, the order is centre-out",
+     "file": "plat/packages/render/test/pyramid/tiles.property.test.ts"
+    },
+    {
+     "id": "export-frame",
+     "what": "500 random frames against random bounds: the answer lies inside the bounds, is empty exactly when the two do not meet, and equals the bounds for no asked frame",
+     "file": "plat/packages/render/test/pyramid/frame.property.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 stops reachable beyond the zoom-out limit",
+     "when": "pr",
+     "id": "T116-1"
+    },
+    {
+     "bar": "the first view unchanged by the limit on 12 of 12 towns",
+     "when": "pr",
+     "id": "T116-2"
+    },
+    {
+     "bar": "0 stops beyond the limit on the sweep of 200 bounds x 3 viewports",
+     "when": "nightly",
+     "id": "T-ER-08"
+    },
+    {
+     "bar": "view.limitStop reads 0 stops beyond the limit at every rung, and a planted extra stop fails",
+     "when": "nightly",
+     "id": "T-V12-48"
+    }
+   ],
+   "defers": [
+    "the eight building-band stops 27 to 34 -> M6-P",
+    "bounds widened by a crisis look -> M3b",
+    "the 2.5D tile key -> M-25D"
+   ],
+   "dependsOn": [
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Change max(0, k_fit - margin) to k_fit + margin and see T116-1 fail; drop the clamp in firstViewStop and see T-ER-08 or T116-2 fail. Check that no function reads Math.pow or Math.log2 directly: the stops come from dmath, because placement digests read them. Confirm the margin is an argument, never a constant in code.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-15",
+   "title": "The stamp-tile asset, its build tool and its loader",
+   "sections": [
+    "ARCHITECTURE.md §8.10 l.15847 (the tiles, the shared border band, the seam law)",
+    "ARCHITECTURE.md §8.10 l.15864 (one construction: sampling, the band, the ranking)",
+    "ARCHITECTURE.md §8.10 l.15891 (the shipped asset, its header, the hash check and the fallback rebuild)",
+    "ARCHITECTURE.md §8.10 l.15903 (the stamp: offset, rotation, scale, rounding, ordinals)",
+    "ARCHITECTURE.md §6.1 l.10682 (the constant key words of render.stampTiles)",
+    "ARCHITECTURE.md §8.3 l.14788 (the two census rows)",
+    "ARCHITECTURE.md §8.11 l.15992 (T-ER-09)",
+    "ARCHITECTURE.md §12.10 l.18788 (R12-21, the load budget)"
+   ],
+   "builds": "The tool plat/tools/stamptiles/build.mjs makes the asset and the loader reads it. classes.json lists the stamped classes in fixed order: wood, copse, garden, park, yard, scatter; a later class is appended. For each class the tool samples a border band (creation index 4) and four tiles (0 to 3) of 6 400 x 6 400 cm at spacing 400 cm with the kernel's poissonEdge and poissonPatch, ranked by rankPatch: 50 candidates, annulus 0.1, points on whole centimetres, the band pre-placed in each tile. Every point gets its rank by the void-and-cluster removal order with sigma 400 cm, ties to the lower index. The random source is the stream of render.stampTiles under the constant key words (domain, class index, 400, creation index), so no seed enters. The tool runs the seam check on all 256 arrangements of 2 x 2 cells and refuses to write a file that fails. stamptiles.bin holds a header (asset version, format version, script name, key words, class ids, the stored H128 of each tile), then per tile a point count and x, y as int16 and rank as u16. loadStampTiles(bytes) checks the format and each tile's H128 and answers typed-array views. A tile that differs is rebuilt by the same construction and reported; a rebuilt tile that still differs is an error. stampInstances(asset, row, ring, rankBelow) lays the scaled, rotated lattice over a face, rounds each point to whole centimetres, keeps points inside the face exactly, and answers positions with ordinals (u, v, p). The variant of a cell is RH32 under the tag stamp.variant of (key, salt, u, v), mod 4. A face smaller than one spacing gives the empty set. The file, about 26 KB, is bundled in both workers. No drawing uses it at M1. A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "tools/stamptiles/build.mjs: node entry; writes assets/stamptiles/stamptiles.bin and stamptiles.json (readable header); --check rebuilds and compares",
+    "src/stamps/asset.ts: loadStampTiles(bytes: Uint8Array): StampLoad; interface StampLoad { asset: StampTileAsset; rebuilt: { cls: string; tile: number }[] }",
+    "src/stamps/asset.ts: interface StampTileAsset { version: string; classes: readonly string[]; tile(cls: string, index: number): { x: Int16Array; y: Int16Array; rank: Uint16Array; hash: Hash128 } }",
+    "src/stamps/build.ts: buildStampClass(classIndex: number): StampClassTiles (the one construction the tool and the fallback call); seamProblems(tiles: StampClassTiles, rankBelow?: number): number",
+    "src/stamps/stamp.ts: stampInstances(asset: StampTileAsset, row: StampRow, face: readonly Ring[], rankBelow: number): StampPoint[]"
+   ],
+   "extends": [
+    "@plat/kernel:poissonEdge",
+    "@plat/kernel:poissonPatch",
+    "@plat/kernel:rankPatch",
+    "@plat/kernel:PoissonSpec",
+    "@plat/kernel:PoissonPatch",
+    "@plat/kernel:RH32",
+    "@plat/kernel:H128",
+    "@plat/kernel:Hash128",
+    "@plat/kernel:dmath",
+    "@plat/kernel:streamFromKey",
+    "@plat/kernel:fmix32",
+    "@plat/kernel:Ring",
+    "@plat/kernel:STAGES",
+    "@plat/kernel:CONCERNS",
+    "@plat/render:InstanceTable",
+    "@plat/render:RENDER_TAGS"
+   ],
+   "creates": [
+    "@plat/render:loadStampTiles",
+    "@plat/render:StampLoad",
+    "@plat/render:StampTileAsset",
+    "@plat/render:buildStampClass",
+    "@plat/render:StampClassTiles",
+    "@plat/render:seamProblems",
+    "@plat/render:stampInstances",
+    "@plat/render:StampRow",
+    "@plat/render:StampPoint"
+   ],
+   "tests": [
+    {
+     "id": "EX-26",
+     "what": "on the loaded asset: for every class, all 256 arrangements of 2 x 2 cells, full sets and ranks below 0.6: 0 pairs in different cells closer than 400 cm, by an integer test",
+     "file": "plat/packages/testkit/test/render/stamps/seams.test.ts"
+    },
+    {
+     "id": "T-ER-09",
+     "what": "faces smaller than one spacing and slivers narrower than one spacing on 50 random placements: the empty set or points inside the face, 0 throws",
+     "file": "plat/packages/testkit/test/render/stamps/edges.test.ts"
+    },
+    {
+     "id": "asset-hash",
+     "what": "every stored H128 equals the hash of the loaded tile; one flipped byte is found, the class is rebuilt byte-identical and reported",
+     "file": "plat/packages/render/test/stamps/asset.test.ts"
+    },
+    {
+     "id": "rebuild",
+     "what": "build.mjs --check rebuilds the shipped file byte-identical",
+     "file": "plat/packages/testkit/test/render/stamps/rebuild.test.ts"
+    },
+    {
+     "id": "stamp-property",
+     "what": "fast-check, 200 faces and rows: no two instances closer than the spacing less 1.5 cm; moving one face vertex keeps every interior ordinal and position; the set below rank 0.6 is a subset of the full set",
+     "file": "plat/packages/render/test/stamps/stamp.property.test.ts"
+    },
+    {
+     "id": "band-shared",
+     "what": "the border band of the four tiles of a class is identical point for point",
+     "file": "plat/packages/render/test/stamps/asset.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "stamp-tile seams: 0 pairs closer than r0 = 400 cm over 256 arrangements, every class",
+     "when": "pr",
+     "id": "EX-26"
+    },
+    {
+     "bar": "instances below one spacing give the empty set, 50 of 50 faces, 0 throws",
+     "when": "pr",
+     "id": "T-ER-09"
+    },
+    {
+     "bar": "every tile loaded byte-identical to its stored hash; the rebuild byte-identical on the five engines",
+     "when": "nightly"
+    },
+    {
+     "bar": "the load within the R12-21 budget of the bar table (5 ms per worker), measured by M1-time-03",
+     "when": "timing-phase",
+     "id": "R12-21"
+    }
+   ],
+   "defers": [
+    "which greenery draws stamps, crowns and scatter -> M2b",
+    "grid and line layouts, instance overrides -> M2b and M2a"
+   ],
+   "dependsOn": [
+    "M1-kern-05",
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0057"
+   ],
+   "checker": "Shift one non-band point of one tile by 200 cm towards an edge in a scratch copy: EX-26 must fail and the tool must refuse to write. Run build.mjs --check and compare the hash of the file. Confirm the source of every random number is the constant key: the asset must not change with any seed.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-01",
+   "title": "The shell frame: tokens, sprite, two themes, the app build",
+   "sections": [
+    "V09 §5.1 l.3828 (the frame, its regions and sizes, the chrome tokens, type, motion)",
+    "V09 §2.2 l.432 (ShellConfig, the layout classes, the input capabilities)",
+    "V09 §3.1 l.1023 (boot order: chunk, preferences, route)",
+    "V09 §6.2 l.4299 (the shell chunk at most 180 KB gzipped, panels as lazy chunks)",
+    "V09 §8.1 l.4696 (AP1)",
+    "ARCHITECTURE.md §14 l.21743 with §13.4 l.20671 (landmarks and accessibility)"
+   ],
+   "builds": "The frame every panel stands in, as plain TypeScript over the DOM with no UI library. mountShell(root, config, parts) builds the header (title, seed chip, file and panel menus, Export, Help), the tool rail with the rows of toolkit.json that exist at M1, the map region, the context panel, the view bar and the strip for progress. A part is a ShellPart of the contract (M1-con-11), { id, region, mount(el, ctx) returning its unmount }; parts are given as a list, so the frame builds with none and shows an empty region. Undo, history, share and the other later controls are not drawn. ShellContext holds the PlatApi, the open DocHandle and ViewHandle, a small typed event bus, the message function, prefs and setPrefs. It is the one shared object; a part keeps no global. CHROME_TOKENS holds the token table of the design, light and dark, and writes them as CSS custom properties; no other file names a colour. The theme is system, light or dark, kept in the local store under one key; storage that is missing or refuses falls back to memory. The layout class is wide from 1 024 CSS px, else medium: the rail collapses to icons and the panel becomes a sheet; under 600 x 480 the page scrolls. icon(name) returns a node from one SVG sprite drawn by us, 24 px, each with a text label beside it. The boot shows a paper placeholder and a progress line until the first town arrives, and route(url) says whether the page opens on a link, a file or a new town. vite.config.ts builds the first chunk (frame, catalogue, toolkit rows), one lazy chunk per panel and the worker bundles, and keeps the debug define. index.html loads /src/main.ts; this item writes its first form, which mounts the bare frame, so app:dev and app:build work from here on, and M1-app-10 takes the file over.",
+   "interfaces": [
+    "src/shell/mount.ts: mountShell(root: HTMLElement, config: ShellConfig, parts: readonly ShellPart[]): Shell; interface Shell { ctx: ShellContext; open(partId: string): void; unmount(): void }",
+    "src/shell/config.ts: interface ShellConfig { mode: \"standalone\"; layout: \"wide\"|\"medium\"; inputs: InputCaps }; shellConfig(win: Window): ShellConfig; route(url: URL): { kind: \"link\"; link: string } | { kind: \"new\" }",
+    "src/shell/tokens.ts: CHROME_TOKENS: Record<\"light\"|\"dark\", Record<ChromeToken, string>>; applyTheme(root: HTMLElement, theme: \"system\"|\"light\"|\"dark\"): void",
+    "src/shell/icons.ts: icon(name: IconName, label: string): HTMLElement",
+    "src/shell/context.ts: shellContext(api: PlatApi, win: Window): ShellContext, the contract's type implemented",
+    "src/main.ts: the start file, first the bare frame"
+   ],
+   "extends": [
+    "@plat/api:PlatApi",
+    "@plat/api:DocHandle",
+    "@plat/api:ViewHandle",
+    "@plat/tables:m1TableLoader",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:ShellEvent",
+    "@plat/app:AppPrefs",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:mountShell",
+    "@plat/app:Shell",
+    "@plat/app:ShellConfig",
+    "@plat/app:InputCaps",
+    "@plat/app:shellConfig",
+    "@plat/app:route",
+    "@plat/app:CHROME_TOKENS",
+    "@plat/app:ChromeToken",
+    "@plat/app:applyTheme",
+    "@plat/app:icon",
+    "@plat/app:IconName",
+    "@plat/app:shellContext"
+   ],
+   "tests": [
+    {
+     "id": "T-V9-21",
+     "what": "the frame alone, light and dark, wide and medium, axe-core in Chromium: 0 serious or critical",
+     "file": "plat/packages/testkit/test/app/shell/axe.browser.test.ts"
+    },
+    {
+     "id": "tokens",
+     "what": "every token pair used for text meets 4.5 : 1 and every component pair 3 : 1 in both themes; no colour literal stands in any app file but tokens.ts",
+     "file": "plat/packages/app/test/shell/tokens.test.ts"
+    },
+    {
+     "id": "parts",
+     "what": "0, 1 and 9 parts mounted and unmounted in any order: regions filled, every listener removed, 0 nodes left",
+     "file": "plat/packages/testkit/test/app/shell/parts.browser.test.ts"
+    },
+    {
+     "id": "layout",
+     "what": "at 1 440 x 900, 1 023 x 700, 600 x 480 and 400 x 400: the class and the scroll rule stated above",
+     "file": "plat/packages/testkit/test/app/shell/layout.browser.test.ts"
+    },
+    {
+     "id": "bundle",
+     "what": "app:build: the first chunk is at most 180 KB gzipped, each panel chunk at most 60 KB, and the debug define is present",
+     "file": "plat/packages/testkit/test/app/shell/bundle.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "axe-core 0 serious or critical on the frame in both themes and both layouts",
+     "when": "pr",
+     "id": "T-V9-21"
+    },
+    {
+     "bar": "the first chunk at most 180 KB gzipped, a lazy panel at most 60 KB",
+     "when": "pr"
+    },
+    {
+     "bar": "text contrast at least 4.5 : 1 for every token pair used",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "tools that edit, history, share sheet, settings dialog -> M2a and M3b",
+    "offline service worker and install -> M3b",
+    "host mode slots -> M3a",
+    "chrome interactive times, warm and cold -> M1-time-06"
+   ],
+   "dependsOn": [
+    "M1-con-11",
+    "M1-cnt-11",
+    "M1-tab-02"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0024",
+    "M1-C-0060"
+   ],
+   "checker": "Put a hex colour in a panel file and see tokens fail. Open app:dev in both themes and at 900 px width and look at the frame. Check that shell/ imports no other app folder: parts come in as a list.",
+   "scopeNotes": {
+    "undo|redo": "named only as a control that is not drawn at M1"
+   }
+  },
+  {
+   "id": "M1-app-02",
+   "title": "The empty-state card, one click and progress",
+   "sections": [
+    "V09 §3.2 l.1045 (the empty state and a new town)",
+    "V09 §5.2 l.3877 (the card)",
+    "V09 §4.21.9 l.3483 (the progress view of a wait past one second)",
+    "V09 §7.1 l.4403 (T-V9-1)",
+    "ARCHITECTURE.md §12.5 l.18375 (the first-map laws)",
+    "ARCHITECTURE.md §11.2 l.17458 (generate, onProgress, signal)",
+    "ARCHITECTURE.md §8.5 l.15306 (the first map is the complete city band)"
+   ],
+   "builds": "The first thing a person sees. startPart mounts on the map region. With no routed document it calls api.generate at once with a fresh 32-bit seed from crypto.getRandomValues and the settings the basic panel holds, then asks the map part to show the town. Over the map, top centre, stands the card with the line \"Change anything: click it.\" and three buttons: Surprise me (a new seed, same settings), Choose a kind of place (opens the basic panel) and Open a town (hands to the files part). The card closes on the first click on the map and does not come back in this browser. newTown(settings, seed) turns the settings into a Blueprint by the context's blueprintOf, which is panelBlueprint of M1-app-03 once the page is put together, and is the one path to a town for the card, the Enter key and the panel's Generate button: it keeps every panel setting and takes a new seed, so five presses give five towns of one kind (choices row M1-C-0059). While a generate runs, a second press aborts the first through its signal and only the last result is shown. Past 1 000 ms a strip over the map's top names the running stage by its progress group and draws a bar of index over count, with Stop; an old town stays drawn under it. A wait that ends sooner shows nothing. A failed generate shows its message row and keeps the town on screen. A stopped one makes no document. The seed shown is the one used, in base 36, and typing it again gives the same town. Nothing is written to any store and no model code is called here but through the api. Its part is tested on shellFixture() of the contract. The PlatApi reaches it through the shell context.",
+   "interfaces": [
+    "src/start/index.ts: startPart: ShellPart",
+    "src/start/town.ts: newTown(ctx: StartContext, settings: PanelSettings, seed?: number): Promise<DocHandle | null>; freshSeed(random?: () => Uint32Array): number; type PanelSettings = { values: Readonly<Record<string, unknown>>; moved: ReadonlySet<string> }",
+    "src/start/progress.ts: PROGRESS_SHOW_AFTER_MS = 1000; progressGroup(stage: string): ProgressGroup; progressView(p: Progress, sinceMs: number): { shown: boolean; key: string; share: number }",
+    "src/start/town.ts: interface StartContext { api: PlatApi; show(h: DocHandle): void; fail(key: string): void; now(): number; blueprintOf(settings: PanelSettings, seed: number): Blueprint }"
+   ],
+   "extends": [
+    "@plat/api:PlatApi",
+    "@plat/api:DocHandle",
+    "@plat/api:Progress",
+    "@plat/api:GenerateOptions",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture",
+    "@plat/model:Blueprint"
+   ],
+   "creates": [
+    "@plat/app:startPart",
+    "@plat/app:newTown",
+    "@plat/app:freshSeed",
+    "@plat/app:PanelSettings",
+    "@plat/app:StartContext",
+    "@plat/app:PROGRESS_SHOW_AFTER_MS",
+    "@plat/app:progressGroup",
+    "@plat/app:ProgressGroup",
+    "@plat/app:progressView"
+   ],
+   "tests": [
+    {
+     "id": "T-V9-1",
+     "what": "the shell part on a stand-in api: first load calls generate once, shows the town, the card and three buttons and no form; Enter replaces the town; the overlay adds at most 100 ms to the api time",
+     "file": "plat/packages/testkit/test/app/start/empty.browser.test.ts"
+    },
+    {
+     "id": "five-variants",
+     "what": "five presses with changed settings kept: five calls with equal settings and five distinct seeds",
+     "file": "plat/packages/app/test/start/town.test.ts"
+    },
+    {
+     "id": "race",
+     "what": "three generates resolving in reverse order: only the last town is shown, two signals aborted",
+     "file": "plat/packages/app/test/start/town.test.ts"
+    },
+    {
+     "id": "progress",
+     "what": "a run of 900 ms shows no strip, one of 1 100 ms does; every stage id of M1 maps to a group; an unknown one keeps an indeterminate bar",
+     "file": "plat/packages/app/test/start/progress.test.ts"
+    },
+    {
+     "id": "failure",
+     "what": "a rejected generate, an AbortError and a stop before the first stage: the old town stays, one message, 0 unhandled rejections",
+     "file": "plat/packages/app/test/start/town.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "the card and the town with no form on first load, 1 generate call",
+     "when": "pr",
+     "id": "T-V9-1"
+    },
+    {
+     "bar": "the first map within section 12.5's law for the rung + 100 ms, both read from the bar table",
+     "when": "timing-phase",
+     "id": "T-V9-1"
+    },
+    {
+     "bar": "five presses give 5 distinct seeds with equal settings",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "the strip of six proxy thumbnails -> M3b",
+    "Same kind, new seed as a named action on a saved town -> M2a",
+    "the guided first town -> M3b"
+   ],
+   "dependsOn": [
+    "M1-con-11"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0059",
+    "M1-C-0021"
+   ],
+   "checker": "Remove the abort of the earlier call and see race fail. Load the page and look: one finished town, one card, no form. Read newTown and confirm the settings are passed whole, not rebuilt from a list of known keys.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-03",
+   "title": "The basic panel over the control registry",
+   "sections": [
+    "ARCHITECTURE.md §7.8 l.13527 (the control registry and its fields; a disabled control has its reason)",
+    "ARCHITECTURE.md §7.8 l.13582 (the control surface is a budget: at most 12 controls)",
+    "ARCHITECTURE.md §14 l.21743 with §13.4 l.20671 (names and descriptions from the registry)",
+    "V09 §5.7 l.4022 (panels in the context column)",
+    "ARCHITECTURE.md §15.2 l.22017 (O16-core)"
+   ],
+   "builds": "The basic panel, generated from the control registry of the model package. panelPart mounts in the context panel. It asks basicControls for the rows and draws each by its kind: a choice as radio buttons, a range as a slider with a number field, a switch, a checkbox strip for the features, a text field for the seed with the dice as its button. It writes no list of controls of its own: a control added to the registry appears here, and a control outside the basic set does not. Label, unit, range and help anchor come from the row. The panel holds at most 12 controls and refuses to mount with more. A control whose disabledAt gives a reason for the present settings, such as the water side with water none, or wealth and greenery at M1, is drawn disabled with its reason in words beside it and in its description; a disabled control without a reason is an error the registry's check names. A value typed outside the range is moved to the nearest end and the field says so. auto is a value of its own, drawn as the word Auto; after a generate the panel shows beside each auto control what was chosen, read from the report's autoResolved rows. Generate and Enter hand the whole settings record and the set of moved keys to newTown. A changed control marks the panel as not yet applied; no change regenerates by itself. panelBlueprint(values, moved, seed) turns the record into the Blueprint and answers only the keys the user moved, so a default stays a default in the recipe. The settings live in this part and go back to the defaults by Reset. Imperial or metric display changes words only: the stored value stays in the registry's unit. Its part is tested on shellFixture() of the contract.",
+   "interfaces": [
+    "src/panel/index.ts: panelPart(run: (values: PanelValues, moved: ReadonlySet<string>) => void): ShellPart",
+    "src/panel/state.ts: panelState(controls: readonly ControlDef[]): PanelState; interface PanelState { values: PanelValues; moved: ReadonlySet<string>; set(id: string, value: unknown): { value: unknown; clamped: boolean }; reset(): void; reasonOf(id: string): DisabledReason | null }; type PanelValues = Readonly<Record<string, unknown>>",
+    "src/panel/blueprint.ts: panelBlueprint(values: PanelValues, moved: ReadonlySet<string>, seed: Seed): Blueprint",
+    "src/panel/resolved.ts: resolvedValues(report: GenerationReport): Record<string, { value: unknown; reason: string }>"
+   ],
+   "extends": [
+    "@plat/model:ControlDef",
+    "@plat/model:CONTROLS",
+    "@plat/model:basicControls",
+    "@plat/model:controlById",
+    "@plat/model:Blueprint",
+    "@plat/model:GenerationReport",
+    "@plat/api:PlatApi",
+    "@plat/model:DisabledReason",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture",
+    "@plat/model:Seed"
+   ],
+   "creates": [
+    "@plat/app:panelPart",
+    "@plat/app:panelState",
+    "@plat/app:PanelState",
+    "@plat/app:PanelValues",
+    "@plat/app:panelBlueprint",
+    "@plat/app:resolvedValues"
+   ],
+   "tests": [
+    {
+     "id": "panel-budget",
+     "what": "the shipped registry: at most 12 controls drawn, each with a label, a unit where it has one and a help anchor; 13 planted controls refuse to mount",
+     "file": "plat/packages/app/test/panel/state.test.ts"
+    },
+    {
+     "id": "disabled-reason",
+     "what": "every control over every value of the controls it depends on: each disabled state has a reason; a planted row without one fails",
+     "file": "plat/packages/app/test/panel/state.test.ts"
+    },
+    {
+     "id": "blueprint",
+     "what": "300 random settings: panelBlueprint parses by the Blueprint schema, holds only moved keys, and an untouched panel gives the empty delta",
+     "file": "plat/packages/app/test/panel/blueprint.test.ts"
+    },
+    {
+     "id": "keyboard",
+     "what": "every control reached and changed by keys alone, the Generate button fired by Enter, axe-core 0 serious or critical",
+     "file": "plat/packages/testkit/test/app/panel/panel.browser.test.ts"
+    },
+    {
+     "id": "clamp",
+     "what": "values below, above, empty and not a number: moved to the nearest end or left at the last good value, said in words",
+     "file": "plat/packages/app/test/panel/state.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "at most 12 controls in the basic panel",
+     "when": "pr"
+    },
+    {
+     "bar": "100 % of disabled states show a reason",
+     "when": "pr"
+    },
+    {
+     "bar": "0 keys in the blueprint that the user did not move",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "the advanced panel, tables editor and presets dialog -> M3b",
+    "light and underground view controls -> M2b and M6-U",
+    "style choice beyond ink -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-11",
+    "M1-ctl-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0011"
+   ],
+   "checker": "Add a control to a copy of the registry and see it drawn with no edit here. Take the reason out of one row and see disabled-reason fail. Set water to none and look at the side control: it is grey and says why.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-04",
+   "title": "The report panel",
+   "sections": [
+    "V09 §5.7 l.4022 (the report panel, its parts and order)",
+    "ARCHITECTURE.md §5.4 l.10303 (the report record)",
+    "ARCHITECTURE.md §5.4 l.10335 (the report codes and where each lands)",
+    "ARCHITECTURE.md §5.4 l.10354 (the recipe line; the report is a derived cache)",
+    "V09 §4.9 l.2207 (the recipe rows of the catalogue)",
+    "ARCHITECTURE.md §15.2 l.22017 (O16-core: delivery of every requested feature shown)"
+   ],
+   "builds": "Shows in plain words what was asked for and what was made. reportView(report, name) is a pure function from a GenerationReport to rows of message keys with arguments; reportPart draws them in the context panel. In order: the recipe line (seed in base 36, rung, preset when one is named); What you asked for, one row for every entry of requested, saying made in full, made simpler or left out, with its cause in words; Chosen for you, one row per autoResolved entry with its value and reason; Couldn't place, the unplaced and unserved lists, each with a Show button that asks the map part to centre on the entity; and Details, closed at first, with the ladder uses and their replay keys, the kernel warnings with counts, the work counts and the stage timings when the api has them. A section with no row is not drawn. Every ReportCode and every failure class goes through the catalogue; a code with no row shows the row for an unknown code with the code as its argument, and the coverage test of M1-app-07 fails. The report opens from its button in the header, which has a dot when anything was delivered simpler or left out. An entity is named by the api's gazetteer row, else by its kind word; an address is never printed as a name. The panel reads api.report once per open document and again after a generate; it never changes the document, and the report stays outside the saved canonical form. A bugs entry shows as a line offering Report this map. Lists over 200 rows are drawn in pages of 200. Its part is tested on shellFixture() of the contract.",
+   "interfaces": [
+    "src/report/view.ts: reportView(report: GenerationReport, nameOf: (id: string) => string | null): ReportView; interface ReportView { sections: ReportSection[]; attention: boolean }; interface ReportSection { id: \"recipe\"|\"asked\"|\"chosen\"|\"unplaced\"|\"details\"; rows: ReportLine[] }; interface ReportLine { key: string; args: Record<string, string | number>; show?: string }",
+    "src/report/index.ts: reportPart(show: (id: string) => void): ShellPart"
+   ],
+   "extends": [
+    "@plat/model:GenerationReport",
+    "@plat/model:ReportCode",
+    "@plat/api:PlatApi",
+    "@plat/api:DocHandle",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:reportView",
+    "@plat/app:ReportView",
+    "@plat/app:ReportSection",
+    "@plat/app:ReportLine",
+    "@plat/app:reportPart"
+   ],
+   "tests": [
+    {
+     "id": "O16-a",
+     "what": "a report with 9 requested rows over the three deliveries and every cause class: 9 rows drawn, each with its delivery and its cause",
+     "file": "plat/packages/app/test/report/view.test.ts"
+    },
+    {
+     "id": "O16-b",
+     "what": "every autoResolved entry of a generated CITY report is drawn with value and reason, 100 %",
+     "file": "plat/packages/app/test/report/view.test.ts"
+    },
+    {
+     "id": "codes",
+     "what": "each of the 10 report codes and each failure class yields a key; an unknown code yields the fallback row with the code in it",
+     "file": "plat/packages/app/test/report/view.test.ts"
+    },
+    {
+     "id": "empty-and-huge",
+     "what": "an empty report draws the recipe line only; one with 5 000 unplaced entries draws 200 rows and a pager in under 100 ms",
+     "file": "plat/packages/testkit/test/app/report/panel.browser.test.ts"
+    },
+    {
+     "id": "hostile-names",
+     "what": "names holding markup are drawn as text: 0 elements added",
+     "file": "plat/packages/testkit/test/app/report/panel.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "100 % of requested features shown with their delivery",
+     "when": "pr"
+    },
+    {
+     "bar": "100 % of autoResolved entries shown with a reason",
+     "when": "pr"
+    },
+    {
+     "bar": "0 elements created from 20 hostile names",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "what moved, dossier state and notes, what its past left -> M3a and M6-E"
+   ],
+   "dependsOn": [
+    "M1-con-11"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0043",
+    "M1-C-0056"
+   ],
+   "checker": "Drop one delivery value from the switch and see O16-a fail. Generate a town with water none and walls auto and read the panel against the raw report: every auto value is there. Read the panel aloud: no code, id or millisecond stands outside Details.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-05",
+   "title": "The gazetteer and features in view",
+   "sections": [
+    "V09 §5.7 l.4036 (gazetteer and features in view)",
+    "ARCHITECTURE.md §14 l.21751 with §13.4 l.20671 (the non-visual route to the map)",
+    "ARCHITECTURE.md §11.2 l.17587 (the gazetteer, hit and inView queries)",
+    "ARCHITECTURE.md §11.2 l.17623 (the gazetteer answer, pages of at most 64 KB)",
+    "ARCHITECTURE.md §13.4 l.20671 (both lists reach every building, plot and district)"
+   ],
+   "builds": "Two lists that let a person read the town without the picture. gazetteerPart is a panel with a search field, kind chips and rows of name, kind and district. Typing waits 150 ms and then asks query gazetteer with the text, the chosen kinds and page 0; a newer request makes an older answer be dropped. More rows load by page as the list end is reached or by a button. featuresPart lists what the view shows now: it asks query featuresInView when the view settles, never while it moves, and draws the rows grouped by kind, each saying its name, its kind and its district when the answer has one. Row order is the api's order; the part sorts nothing itself. Choosing a row in either list sends the entity to the map part, which centres on it, and marks the row; a hit on the map marks the row in an open list. An unnamed entity shows its kind word with its district. Both lists are one tab stop with arrow keys, Home, End and Enter, role listbox, an accessible count (\"212 places, 40 shown\") and a polite live line when the count changes. The kinds shown are those the api answers; people are not listed at M1. With no document each list says there is no town yet. An answer that fails shows its message row and keeps the last rows. The lists hold at most 500 row nodes: rows far from the visible part are taken out and put back. The part never reads the display list or the model: only query answers. Its part is tested on shellFixture() of the contract.",
+   "interfaces": [
+    "src/gazetteer/index.ts: gazetteerPart(pick: (id: string) => void): ShellPart; featuresPart(pick: (id: string) => void): ShellPart",
+    "src/gazetteer/pages.ts: pagedRows(ask: (page: number) => Promise<RowPage>): PagedRows; interface RowPage { rows: ListRow[]; more: boolean }; interface ListRow { id: string; kind: string; name?: string; district?: string }; interface PagedRows { rows(): readonly ListRow[]; more(): Promise<void>; restart(): void }",
+    "src/gazetteer/list.ts: rowList(el: HTMLElement, opts: { label: string; pick: (id: string) => void }): { set(rows: readonly ListRow[], total: string): void; mark(id: string | null): void; destroy(): void }"
+   ],
+   "extends": [
+    "@plat/api:PlatApi",
+    "@plat/api:Query",
+    "@plat/api:QueryResult",
+    "@plat/api:GazetteerAnswer",
+    "@plat/api:FeaturesInViewAnswer",
+    "@plat/api:DocHandle",
+    "@plat/api:ViewHandle",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:gazetteerPart",
+    "@plat/app:featuresPart",
+    "@plat/app:pagedRows",
+    "@plat/app:PagedRows",
+    "@plat/app:RowPage",
+    "@plat/app:ListRow",
+    "@plat/app:rowList"
+   ],
+   "tests": [
+    {
+     "id": "reach",
+     "what": "a stand-in api with 9 000 rows in 45 pages: by keys alone every row is reached once, in the api order, 0 doubles",
+     "file": "plat/packages/testkit/test/app/gazetteer/list.browser.test.ts"
+    },
+    {
+     "id": "stale",
+     "what": "answers arriving in reverse order: only the newest text is shown",
+     "file": "plat/packages/app/test/gazetteer/pages.test.ts"
+    },
+    {
+     "id": "two-way",
+     "what": "a pick in the list calls the map once; a hit marks the row; a hit outside the loaded pages leaves the list as it is",
+     "file": "plat/packages/testkit/test/app/gazetteer/list.browser.test.ts"
+    },
+    {
+     "id": "axe",
+     "what": "both lists, empty, full and failed: 0 serious or critical; focus never leaves the list on a page load",
+     "file": "plat/packages/testkit/test/app/gazetteer/list.browser.test.ts"
+    },
+    {
+     "id": "node-cap",
+     "what": "after scrolling 9 000 rows at most 500 row nodes exist",
+     "file": "plat/packages/testkit/test/app/gazetteer/list.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "100 % of 9 000 rows reachable by keyboard alone",
+     "when": "pr"
+    },
+    {
+     "bar": "axe-core 0 serious or critical on both lists",
+     "when": "pr"
+    },
+    {
+     "bar": "at most 500 row nodes in the page",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "the people chip -> M4b",
+    "Find, its chips and class counts -> M5",
+    "names withheld by a knowledge key -> M3a",
+    "tier chips -> M2a"
+   ],
+   "dependsOn": [
+    "M1-con-11"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0024",
+    "M1-C-0049"
+   ],
+   "checker": "Remove the drop of older answers and see stale fail. Use the lists with a screen reader or the accessibility tree: each row reads name and kind, and district in the gazetteer. Confirm that rows keep the order the api gave them.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-06",
+   "title": "The keymap and the accessibility contract",
+   "sections": [
+    "ARCHITECTURE.md §14 l.21727 with §13.4 l.20675 (the input scheme and its bindings)",
+    "V09 §4.13 l.2596 (the keyboard rows added by the application)",
+    "ARCHITECTURE.md §14 l.21743 with §13.4 l.20671 (the accessibility contract)",
+    "V09 §4.15 l.2645 (roving tab stops, live regions, no trap)",
+    "ARCHITECTURE.md §13.4 l.20675 (every binding fires on map focus, none in a text field)",
+    "V09 §7.1 l.4423 (T-V9-21)"
+   ],
+   "builds": "Two folders. keymap/ binds keys to actions. loadKeymap reads the default table keymap of the tables package (17 rows of binding id, keys, command and the menu or button that does the same) and answers a Keymap or the list of faults: a key bound twice, an unknown command, a row with no menu or button twin. bindKeymap(target, keymap, actions) listens on the map region only, so a key fires while the region has focus and never while a text field, a list or a dialog has it. KEYMAP_COMMANDS lists the commands of those rows: gazetteer, features in view, labels, buildings, grid, the kind-of-place panel, new town (Enter), Esc, zoom in and out, fit, pan by arrows and by Space with a drag, the key overlay, export, download and open. A command whose part is not mounted does nothing and shows in the overlay as not available. Keys of later tools are not in the table. The browser's own keys are left alone unless a row names them. Modifiers are read as ctrl or cmd by platform. keymapOverlay lists the bindings. a11y/ is the contract the other parts call: landmark(el, role, name), rovingTabs(container) for toolbars and rails, focusOrder(shell) that gives the tab stops in layout order, focusTrapFree(root) that walks Tab forward and back and names a trap, announce(text) for one polite live region that keeps only the newest line in 500 ms, describeView(rung, band, name) for the map region's live description, reducedMotion(win) and a visible 3 px focus ring class. runAxe(page) wraps axe-core for the tests and answers serious and critical findings only; it lives in the testkit test folder and ships in no bundle. The UI scale goes from 100 to 200 % by one custom property.",
+   "interfaces": [
+    "src/keymap/load.ts: loadKeymap(rows?: unknown): { ok: true; keymap: Keymap } | { ok: false; issues: string[] }; interface Keymap { rows: readonly KeyRow[] }; interface KeyRow { key: string /* binding id */; keys: string; command: KeymapCommand; also: string }",
+    "src/keymap/bind.ts: KEYMAP_COMMANDS: readonly KeymapCommand[]; bindKeymap(region: HTMLElement, keymap: Keymap, does: Partial<Record<KeymapCommand, () => void>>): () => void; keymapOverlay(keymap: Keymap, say: (key: string) => string): HTMLElement",
+    "src/a11y/index.ts: landmark; rovingTabs(el: HTMLElement): () => void; focusOrder(root: HTMLElement): HTMLElement[]; focusTrapFree(root: HTMLElement): string | null; announce(text: string): void; describeView(v: { rung: string; band: LodBand; under?: string }): string; reducedMotion(win: Window): boolean"
+   ],
+   "extends": [
+    "@plat/model:LodBand",
+    "@plat/tables:m1TableLoader"
+   ],
+   "creates": [
+    "@plat/app:loadKeymap",
+    "@plat/app:Keymap",
+    "@plat/app:KeyRow",
+    "@plat/app:KeymapCommand",
+    "@plat/app:KEYMAP_COMMANDS",
+    "@plat/app:bindKeymap",
+    "@plat/app:keymapOverlay",
+    "@plat/app:landmark",
+    "@plat/app:rovingTabs",
+    "@plat/app:focusOrder",
+    "@plat/app:focusTrapFree",
+    "@plat/app:announce",
+    "@plat/app:describeView",
+    "@plat/app:reducedMotion"
+   ],
+   "tests": [
+    {
+     "id": "T-V9-21",
+     "what": "a page holding every helper: axe-core 0 serious or critical, 0 traps forward and back, focus visible on every stop, no content lost at 200 %",
+     "file": "plat/packages/testkit/test/app/a11y/contract.browser.test.ts"
+    },
+    {
+     "id": "bindings",
+     "what": "every row of the shipped keymap: fires once with map focus; 0 fire from a text field, a select or a list",
+     "file": "plat/packages/testkit/test/app/keymap/bindings.browser.test.ts"
+    },
+    {
+     "id": "keymap-faults",
+     "what": "planted: a double key, an unknown action, a missing button twin, a malformed row: each refused with its row named",
+     "file": "plat/packages/app/test/keymap/load.test.ts"
+    },
+    {
+     "id": "announce",
+     "what": "20 lines in 500 ms: 1 announcement, the last",
+     "file": "plat/packages/app/test/a11y/announce.test.ts"
+    },
+    {
+     "id": "trap-found",
+     "what": "a planted focus trap is named by focusTrapFree",
+     "file": "plat/packages/testkit/test/app/a11y/contract.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "axe-core 0 serious or critical on the contract page",
+     "when": "pr",
+     "id": "T-V9-21"
+    },
+    {
+     "bar": "100 % of M1 bindings fire on map focus and 0 in a text field",
+     "when": "pr"
+    },
+    {
+     "bar": "0 keyboard traps",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "bindings of editing tools, the lock and variations -> M2a and M3a",
+    "a user-edited keymap that round-trips -> M3b",
+    "high contrast and large targets settings -> M3b"
+   ],
+   "dependsOn": [
+    "M1-con-11",
+    "M1-cnt-11",
+    "M1-tab-02"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Listen on the document in place of the region and see bindings fail in the text field case. Tab through the frame once by hand: the ring is always visible and the order follows the layout. Check that axe-core is not in the built bundle.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-07",
+   "title": "The help skeleton and the message catalogue with its coverage test",
+   "sections": [
+    "V09 §2.9 l.731 (the catalogue: keys, rows, argument forms, tones, codes)",
+    "V09 §4.9 l.1949 (the words)",
+    "V09 §7.1 l.4417 (T-V9-15)",
+    "V09 §5.9 l.4081 (help)",
+    "ARCHITECTURE.md §14 l.21758 with §7.8 l.13527 (context help from the control registry)",
+    "ARCHITECTURE.md §5.4 l.10335 (the report codes)"
+   ],
+   "builds": "messages/ reads the catalogue. loadMessages(locale) takes the rows of messages/en.json from the tables package, checks each (a key, a text of at most 25 words, a tone, the codes it renders, known argument slots) and answers a Catalogue. text(key, args) fills {slot}; {a slot} puts the English article before the word by the rule of the design; an optional clause {, name} is dropped with its mark when an argument is missing. A missing key gives the row unknown with the key as its argument and is counted, never a throw and never a raw key on screen. Text is set as text, never as markup. byCode(code) finds the row for an engine code. The coverage test is this item's main product. emittedCodes(root) scans the sources of every package below plat/packages for the codes M1 can emit: warning and refusal literals (W_ and E_ forms), the members of ReportCode, the failure classes of the ladder table, link refusal conditions, the message keys passed to say or put in a MsgRef, and the milestone refusals. Each must have a row whose codes or key names it; a row that no source names is printed by the test as unused and fails nothing. A code that only the kernel's internals use and that reaches no answer is listed in codes.internal.json beside the test with a reason. The scan runs in the PR tier, so a code added later fails until its row stands. readability(text) is our own Flesch-Kincaid grade with a syllable rule; rows score 8 or less. help/ holds helpPart, a side sheet that opens the help anchor of a control: its label, what it changes, its range and unit, all from the control registry, and helpFor(anchor). Pages of @plat/docs beyond that say they come later. Its part is tested on shellFixture() of the contract.",
+   "interfaces": [
+    "src/messages/catalogue.ts: loadMessages(locale?: \"en\"): Catalogue; interface Catalogue { text(key: string, args?: MessageArgs): string; byCode(code: string): MessageRow | null; rows: readonly MessageRow[]; missing(): ReadonlyMap<string, number> }; type MessageArgs = Record<string, string | number>",
+    "src/messages/catalogue.ts: interface MessageRow { key: string; text: string; tone: \"info\"|\"bend\"|\"refusal\"|\"error\"|\"success\"|\"hint\"; codes: string[]; buttons: string[] }",
+    "src/messages/readability.ts: readability(text: string): { words: number; grade: number }",
+    "src/help/index.ts: helpPart: ShellPart; helpFor(anchor: string): HelpEntry | null; interface HelpEntry { title: string; lines: string[] }",
+    "testkit/test/app/messages/codes.ts: emittedCodes(root: string): { code: string; file: string }[] (test code, not exported)"
+   ],
+   "extends": [
+    "@plat/model:CONTROLS",
+    "@plat/model:controlById",
+    "@plat/model:ReportCode",
+    "@plat/tables:m1TableLoader",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:loadMessages",
+    "@plat/app:Catalogue",
+    "@plat/app:MessageArgs",
+    "@plat/app:MessageRow",
+    "@plat/app:readability",
+    "@plat/app:helpPart",
+    "@plat/app:helpFor",
+    "@plat/app:HelpEntry"
+   ],
+   "tests": [
+    {
+     "id": "T-V9-15",
+     "what": "every code the M1 packages can emit has a catalogue row: 0 missing; every row at most 25 words, grade at most 8, and free of the words error, invalid and conflict, of E_ patterns and of ids",
+     "file": "plat/packages/testkit/test/app/messages/coverage.test.ts"
+    },
+    {
+     "id": "scan-finds",
+     "what": "a planted source file with one new code of each form: the scan names all 6",
+     "file": "plat/packages/testkit/test/app/messages/scan.test.ts"
+    },
+    {
+     "id": "forms",
+     "what": "30 texts with slots, articles, optional clauses and missing arguments: the exact words",
+     "file": "plat/packages/app/test/messages/forms.test.ts"
+    },
+    {
+     "id": "hostile-args",
+     "what": "20 arguments holding markup and braces: rendered as text, not expanded twice",
+     "file": "plat/packages/app/test/messages/forms.test.ts"
+    },
+    {
+     "id": "help",
+     "what": "every control of the registry opens a help entry with at least its label and what it changes: 100 %",
+     "file": "plat/packages/app/test/help/help.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 codes without a catalogue row over every M1 package",
+     "when": "pr",
+     "id": "T-V9-15"
+    },
+    {
+     "bar": "every row at most 25 words and grade at most 8",
+     "when": "pr"
+    },
+    {
+     "bar": "100 % of controls have a help entry",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "history templates and button rows for edits -> M2a",
+    "second locale -> M3b",
+    "reference pages of @plat/docs and the guided first town -> M3b"
+   ],
+   "dependsOn": [
+    "M1-con-11",
+    "M1-cnt-11",
+    "M1-ctl-01",
+    "M1-tab-02"
+   ],
+   "waitsFor": [],
+   "choices": [],
+   "checker": "Delete one row from a copy of the catalogue and see T-V9-15 name its code and file. Read codes.internal.json line by line: each reason must hold, for it is the one way round the bar. Read twenty rows as a player would: no jargon.",
+   "scopeNotes": {
+    "conflict": "a word the rows may not hold"
+   }
+  },
+  {
+   "id": "M1-exp-01",
+   "title": "The SVG export",
+   "sections": [
+    "ARCHITECTURE.md §11.1 l.17230 (the SVG row)",
+    "ARCHITECTURE.md §11.1 l.17334 (where an export runs: the transient list, the export stop)",
+    "ARCHITECTURE.md §8.7 l.15409 (a frame cut to the limit bounds; a frame that misses them is the empty frame)",
+    "ARCHITECTURE.md §11.2 l.17500 (ExportOpts and what an option out of range does)",
+    "ARCHITECTURE.md §14 l.21561 with §11.2 l.17500 (the Exporter interface)",
+    "ARCHITECTURE.md §13.2 l.20380 (T116-4)",
+    "ARCHITECTURE.md §8.11 l.15990 (T-ER-07)"
+   ],
+   "builds": "The SVG exporter. svgExporter(env) answers an Exporter with id svg whose write(doc, list, opts) gives the file. The frame is exportFrame's: the asked one, else the view's, else the whole bounds, cut to the bounds; one that misses them wholly gives the empty picture, noted in the report, never an error. An option with a nearest lawful value is moved to it and listed as clamped in the metadata; a zero-area frame, a side of 0 or a number that is not finite refuses with E_EXPORT_OPTION and the option's name, nothing written. The band is city unless opts asks for district; finer bands go to district and are listed as clamped. svgEstimate(view, frame) gives bytes and elements from the count of buildings and ways in the frame, so the caller can show it before a district export. When list is null the exporter builds the transient list with the builder for its band and the districts that meet the frame and lets it go after writing. exportStop picks the zoom stop nearest to the frame's scale; labels are placed at that stop by env.place when it is given, and written by env.text; with neither the file has no label group and its metadata says labels: none. Furniture is drawn from the list's own furniture marks unless opts.furniture is false. It resolves the sheet's slots, hands width, closing and scale functions to svgBackend and writes title, output version and the preview flag. The api holds the exporters by format id; this item gives the function and registers nothing. Same document and options give the same bytes. Nothing here changes the document. Labels and furniture reach a file through M1-host-09, which fills place, text and the furniture marks.",
+   "interfaces": [
+    "src/svg/index.ts: svgExporter(env: SvgExportEnv): Exporter<ExportOpts>",
+    "src/svg/env.ts: interface SvgExportEnv { view(doc: Document): TownView; builder: DisplayListBuilder; sheet(id: string): StyleSheet; place?(list: DisplayList, stop: ZoomStop, frame: Box): unknown; text?(placed: unknown, stop: ZoomStop): { defs: string; body: string }; report?(line: { key: string; args: Record<string, string | number> }): void; outputVersion: string; preview: boolean }",
+    "src/svg/options.ts: clampOptions(opts: ExportOpts): { opts: ExportOpts; clamped: Clamped[] } /* throws E_EXPORT_OPTION */; interface Clamped { member: string; asked: unknown; used: unknown }",
+    "src/svg/estimate.ts: svgEstimate(view: TownView, frame: Box, band: LodBand): { bytes: number; elements: number }"
+   ],
+   "extends": [
+    "@plat/export:Exporter",
+    "@plat/export:ExportOpts",
+    "@plat/export:Frame",
+    "@plat/model:TownView",
+    "@plat/model:Box",
+    "@plat/model:ZoomStop",
+    "@plat/model:LodBand",
+    "@plat/render:DisplayList",
+    "@plat/render:DisplayListBuilder",
+    "@plat/render:StyleSheet",
+    "@plat/render:svgBackend",
+    "@plat/render:SvgEnv",
+    "@plat/render:readSvgMetadata",
+    "@plat/render:loadStyleSheet",
+    "@plat/render:resolveSlots",
+    "@plat/render:symbolWidthPx",
+    "@plat/render:massesOf",
+    "@plat/render:underCopyOffsetPx",
+    "@plat/render:displayListBuilder",
+    "@plat/render:exportFrame",
+    "@plat/render:exportStop"
+   ],
+   "creates": [
+    "@plat/export:svgExporter",
+    "@plat/export:SvgExportEnv",
+    "@plat/export:Clamped",
+    "@plat/export:svgEstimate"
+   ],
+   "tests": [
+    {
+     "id": "T116-4",
+     "what": "8 asked frames (inside, over each edge, larger than the bounds, touching, wholly outside, none) on 3 towns: the drawn frame lies inside the bounds on 24 of 24; the whole-town frame equals the bounds",
+     "file": "plat/packages/testkit/test/export/svg/frame.test.ts"
+    },
+    {
+     "id": "T-ER-07",
+     "what": "a frame over empty ground and one beyond the bounds: a valid file with paper, furniture and the empty groups, and the report line",
+     "file": "plat/packages/testkit/test/export/svg/empty.test.ts"
+    },
+    {
+     "id": "T-ER-19",
+     "what": "the options out of range, 14 cases: clamped ones listed in the metadata, the others refused by name with 0 bytes written",
+     "file": "plat/packages/export/test/svg/options.test.ts"
+    },
+    {
+     "id": "layers",
+     "what": "a CITY at the city and the district band: every group present in slot order, every building addressable from the metadata, 100 %",
+     "file": "plat/packages/testkit/test/export/svg/layers.test.ts"
+    },
+    {
+     "id": "same-bytes",
+     "what": "the same town exported twice, and with its list prebuilt: byte-identical",
+     "file": "plat/packages/testkit/test/export/svg/layers.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "every export inside the limit bounds, 24 of 24 frames",
+     "when": "pr",
+     "id": "T116-4"
+    },
+    {
+     "bar": "an empty frame exports a valid SVG, 0 errors",
+     "when": "pr",
+     "id": "T-ER-07"
+    },
+    {
+     "bar": "byte-identical SVG on two exports of one document",
+     "when": "pr"
+    },
+    {
+     "bar": "SVG at most 650 B per building within the R12-19 row of the bar table, measured by M1-time-03",
+     "when": "timing-phase",
+     "id": "R12-19"
+    }
+   ],
+   "defers": [
+    "the export dialog -> M3b",
+    "names withheld by a knowledge key -> M3a",
+    "provenance shares in the metadata -> M3b",
+    "lights and shadows -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-03",
+    "M1-ren-05",
+    "M1-ren-01",
+    "M1-ren-02",
+    "M1-ren-07",
+    "M1-ren-11"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0024",
+    "M1-C-0019",
+    "M1-C-0023"
+   ],
+   "checker": "Remove the cut to the bounds and see T116-4 fail. Open a district-band SVG in the browser: buildings have outlines, layers can be hidden one by one. Read the metadata of one building and find its address.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-exp-02",
+   "title": "The PNG export, band-streamed",
+   "sections": [
+    "ARCHITECTURE.md §8.8 l.15674 (bands of tiles, the per-row filter, one zlib stream, the peak canvas)",
+    "ARCHITECTURE.md §11.1 l.17231 (the PNG row: any DPI, transparent, per layer)",
+    "ARCHITECTURE.md §8.7 l.15409 (labels at the stop of the export scale; paper widths)",
+    "ARCHITECTURE.md §8.9 l.15793 (exports are class 4 work, stepped)",
+    "ARCHITECTURE.md §12.7 l.18583 (the encoding and its fallbacks)",
+    "ARCHITECTURE.md §13.2 l.20380 (T116-4)",
+    "ARCHITECTURE.md §8.11 l.15990 (T-ER-07)",
+    "ARCHITECTURE.md §15.2 l.22015 (O12 (e): A2 at 300 dpi)"
+   ],
+   "builds": "The PNG exporter, written band by band. pngWriter(sink, width, height, alpha) writes the signature and IHDR, then takes rows: each row is filtered by the one of the five PNG filters whose bytes have the smallest sum of absolute values read as signed, ties to the lower filter number, and goes into one zlib stream; the output leaves as IDAT chunks band by band, then IEND, each with its CRC. The deflate comes in as an adapter: CompressionStream in a browser, zlib at level 6 in Node. pngExporter(env) takes frame and stop from exportFrame and exportStop, clamps the options as the SVG export does, computes the pixel size from px or from paper and dpi, and refuses a side over 32 767 px by name. It then makes a PngJob: horizontal bands 512 device pixels high, each band's tiles rastered by canvasBackend, the glyph runs of env.labels composed on them, the band read back 64 rows at a time and encoded. PngJob.step(deadline) does one unit, a raster step, 64 rows or a chunk, so the tile worker can run it in its export class between other work; run() steps it to the end for a caller without a queue. One band canvas and one tile canvas are held at a time. Progress is bands done of total. Per layer writes one transparent PNG for each painted slot group (ground, water, ways, buildings, walls, labels, furniture), named by the group, returned as a list of named files; plain writes one, over paper or transparent. The same document, options and engine give the same bytes, however the job was sliced. Abort drops the job and its canvases and writes nothing. A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "src/png/writer.ts: pngWriter(sink: (chunk: Uint8Array) => void, width: number, height: number, alpha: boolean, deflate: DeflateAdapter): { rows(rgba: Uint8Array, count: number): Promise<void>; end(): Promise<void> }; interface DeflateAdapter { push(b: Uint8Array): Promise<Uint8Array[]>; finish(): Promise<Uint8Array[]> }",
+    "src/png/job.ts: pngJob(env: PngEnv, frame: Box, opts: ExportOpts): PngJob; interface PngJob { step(deadlineMs: number): boolean; readonly bandsDone: number; readonly bands: number; result(): Promise<NamedFile[]>; cancel(): void }; interface NamedFile { name: string; bytes: Uint8Array }",
+    "src/png/index.ts: pngExporter(env: PngEnv): Exporter<ExportOpts>; interface PngEnv { view(doc: Document): TownView; builder: DisplayListBuilder; sheet(id: string): StyleSheet; backend: TileBackend; labels?(list: DisplayList, stop: ZoomStop, frame: Box): readonly GlyphRun[]; newCanvas(w: number, h: number): CanvasLike; deflate(): DeflateAdapter; onProgress?(done: number, of: number): void; signal?: AbortSignal }"
+   ],
+   "extends": [
+    "@plat/export:Exporter",
+    "@plat/export:ExportOpts",
+    "@plat/export:Frame",
+    "@plat/model:TownView",
+    "@plat/model:Box",
+    "@plat/model:ZoomStop",
+    "@plat/render:TileBackend",
+    "@plat/render:DisplayListBuilder",
+    "@plat/render:StyleSheet",
+    "@plat/render:DisplayList",
+    "@plat/render:canvasBackend",
+    "@plat/render:CanvasLike",
+    "@plat/render:paintCall",
+    "@plat/render:drawSequence",
+    "@plat/render:INK_PROGRAMS",
+    "@plat/render:loadStyleSheet",
+    "@plat/render:resolveSlots",
+    "@plat/render:symbolWidthPx",
+    "@plat/render:massesOf",
+    "@plat/render:displayListBuilder",
+    "@plat/render:svgBackend",
+    "@plat/render:tileBox",
+    "@plat/render:TILE_PX",
+    "@plat/render:exportFrame",
+    "@plat/render:exportStop"
+   ],
+   "creates": [
+    "@plat/export:pngWriter",
+    "@plat/export:DeflateAdapter",
+    "@plat/export:pngJob",
+    "@plat/export:PngJob",
+    "@plat/export:NamedFile",
+    "@plat/export:pngExporter",
+    "@plat/export:PngEnv"
+   ],
+   "tests": [
+    {
+     "id": "writer",
+     "what": "40 random images from 1 x 1 to 700 x 900, with and without alpha, decoded by Chromium: identical pixels; the filter of each row equals a brute-force choice",
+     "file": "plat/packages/testkit/test/export/png/writer.browser.test.ts"
+    },
+    {
+     "id": "sliced-export",
+     "what": "a CITY at 3 000 px: run whole, step(1) to the end, and step(1) with another raster job between steps: byte-identical files",
+     "file": "plat/packages/testkit/test/export/png/sliced.browser.test.ts"
+    },
+    {
+     "id": "T116-4",
+     "what": "8 asked frames (inside, over each edge, larger than the bounds, touching, wholly outside, none) on 3 towns: the PNG covers a box inside the bounds, 24 of 24",
+     "file": "plat/packages/testkit/test/export/png/frame.browser.test.ts"
+    },
+    {
+     "id": "T-ER-07",
+     "what": "an empty frame, plain and per layer: valid files of paper or full transparency",
+     "file": "plat/packages/testkit/test/export/png/frame.browser.test.ts"
+    },
+    {
+     "id": "O12-e",
+     "what": "A2 at 300 dpi (7 016 x 4 961 px) of a CITY: no canvas larger than one band, 7 016 x 512 px, counted by the canvas maker",
+     "file": "plat/packages/testkit/test/export/png/a2.browser.test.ts"
+    },
+    {
+     "id": "png-svg",
+     "what": "one CITY frame as PNG and as SVG rastered by the browser at the same size: at most 1 % of pixels differ by more than 32 of 255 in a channel",
+     "file": "plat/packages/testkit/test/export/png/agree.browser.test.ts"
+    },
+    {
+     "id": "layers-stack",
+     "what": "the per-layer files of one frame laid over each other on paper equal the plain file within 2 of 255 a channel",
+     "file": "plat/packages/testkit/test/export/png/layers.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "a sliced PNG export byte-identical to the whole one",
+     "when": "pr"
+    },
+    {
+     "bar": "every export inside the limit bounds, 24 of 24 frames",
+     "when": "pr",
+     "id": "T116-4"
+    },
+    {
+     "bar": "an empty frame exports a valid PNG, 0 errors",
+     "when": "pr",
+     "id": "T-ER-07"
+    },
+    {
+     "bar": "no canvas larger than one band of 512 px at A2 300 dpi, about 14 MB",
+     "when": "nightly"
+    },
+    {
+     "bar": "A2 at 300 dpi of a CITY within the R12-19 row of the bar table (10 s), measured by M1-time-03",
+     "when": "timing-phase",
+     "id": "R12-19"
+    }
+   ],
+   "defers": [
+    "print presets in a dialog -> M3b",
+    "the lit export and its reference pass -> M2b",
+    "the zip around per-layer files -> M3b"
+   ],
+   "dependsOn": [
+    "M1-con-03",
+    "M1-ren-04",
+    "M1-ren-01",
+    "M1-ren-02",
+    "M1-ren-03",
+    "M1-ren-05",
+    "M1-ren-07",
+    "M1-ren-11"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0024",
+    "M1-C-0050"
+   ],
+   "checker": "Change the row filter tie rule and see writer fail. Compare the bytes of a whole and a sliced export yourself with a hash. Open the per-layer files: walls stand alone on nothing.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-pic-01",
+   "title": "THE FIRST PICTURE: a town of the stages as M0 leaves them, drawn to SVG and rastered to PNG",
+   "sections": [
+    "ARCHITECTURE.md §16 l.22064 with §15.2 l.22015 (SVG and PNG at M1)",
+    "ARCHITECTURE.md §8.9 l.15775 (the vector writer over a transient list)",
+    "ARCHITECTURE.md §9.5 l.16395 (framing)",
+    "ARCHITECTURE.md §8.2 l.14635 (the slots of the first picture: 1, 2, 3, 5, 6, 7, 14, 18, 19)",
+    "ARCHITECTURE.md §13.4 l.20656 (pictures through Playwright)",
+    "ARCHITECTURE.md §1.1 l.330 (the rungs)"
+   ],
+   "builds": "The picture tool: `corepack pnpm bench -- picture`. runPicture(request) makes a town, a display list, an SVG and a PNG. The town comes from the api's generateTown; while that export is still the contract's stub, or refuses the request because a stage is absent, the harness runs runBase with the flat or the river fixture blueprint at CITY and reads it through townViewOf, and prints which path it took. It never builds a pipeline of its own. It frames the whole bounds by default, or with --frame town the circle of 1.08 times the outer wall's radius, and draws at --px 1600 for the longer side; --band city or district; --out sets the folder, else PLAT_BENCH_OUT. It builds the list with displayListBuilder, loads the ink sheet, resolves the slots against the pairs the list holds, checks contrast, writes the SVG through svgBackend with the closing of massesOf, and rasters that SVG in the installed Chromium through playwright-core on a page of exactly that size at device ratio 1. Labels: when the town gives a placement function its runs are written; else each label row, in priority order, is set at its first anchor or the middle of its first spine if its box is free, in the browser's serif face, and the picture is marked provisional face in its caption and file name. A caption strip under the map names seed, rung, water, band, output version, the path taken and the absent emitters. Files are <seed>-<rung>-<water>-<band>.svg and .png, plus picture.json with sizes, mark counts by slot, left-out counts and the hashes. --set runs the three fixed seeds of the check protocol (101, 202, 303). A missing browser ends with exit code 3 and the SVG kept; a bad option with 64. Once landed the tool is not edited when a stage lands: every later stage shows in it by itself. Slot 1 is the paper rectangle and holds no mark; slot 2 is still water and sea, which no M0 site makes.",
+   "interfaces": [
+    "bench/src/picture/index.ts: run(args: string[], ctx: { out: string }): Promise<number>",
+    "bench/src/picture/run.ts: runPicture(r: PictureRequest): Promise<PictureResult>; interface PictureRequest { seed: number; rung: \"TOWN\"|\"CITY\"|\"METROPOLIS\"; water: \"none\"|\"coast\"|\"river\"|\"coast+river\"; band?: \"city\"|\"district\"; px?: number; frame?: \"bounds\"|\"town\"; out: string }; interface PictureResult { svg: string; png: string | null; path: \"town\"|\"m0-base\"; marks: Record<string, number>; leftOut: Record<string, number>; provisionalFace: boolean }",
+    "bench/src/picture/raster.ts: rasterSvg(svg: string, px: [number, number]): Promise<Uint8Array>",
+    "bench/src/picture/town.ts: pictureTown(r: PictureRequest): { view: TownView; path: \"town\"|\"m0-base\" }",
+    "docs/build/pictures/README.md: how to file a picture and what the names mean"
+   ],
+   "extends": [
+    "@plat/api:generateTown",
+    "@plat/api:GeneratedTown",
+    "@plat/layout:townViewOf",
+    "@plat/layout:runBase",
+    "@plat/layout:FLAT_BLUEPRINT",
+    "@plat/layout:RIVER_BLUEPRINT",
+    "@plat/model:TownView",
+    "@plat/render:displayListBuilder",
+    "@plat/render:buildDisplayList",
+    "@plat/render:loadStyleSheet",
+    "@plat/render:resolveSlots",
+    "@plat/render:checkContrast",
+    "@plat/render:symbolWidthPx",
+    "@plat/render:svgBackend",
+    "@plat/render:massesOf"
+   ],
+   "creates": [
+    "@plat/bench:runPicture",
+    "@plat/bench:PictureRequest",
+    "@plat/bench:PictureResult",
+    "@plat/bench:rasterSvg",
+    "@plat/bench:pictureTown"
+   ],
+   "tests": [
+    {
+     "id": "first-picture",
+     "what": "seed 101 at CITY, water none and river: an SVG and a PNG of 1 600 px, marks in the seven slots 3, 5, 6, 7, 14, 18 and 19 (river and pier only with the river), the paper rectangle under them, 0 left out on the flat town",
+     "file": "plat/bench/test/picture/first.test.ts"
+    },
+    {
+     "id": "same-picture",
+     "what": "the same request twice: identical SVG bytes and identical PNG pixels",
+     "file": "plat/bench/test/picture/first.test.ts"
+    },
+    {
+     "id": "path",
+     "what": "with a stub generateTown the path is m0-base; with a stand-in that answers a town it is town; a throw that is not a refusal is passed on, never hidden",
+     "file": "plat/bench/test/picture/path.test.ts"
+    },
+    {
+     "id": "pixels",
+     "what": "the PNG of the flat town: paper, ground, ink and water tones each cover more than 0.1 % of pixels where their marks exist; no page background shows",
+     "file": "plat/bench/test/picture/pixels.test.ts"
+    },
+    {
+     "id": "cli",
+     "what": "unknown option, seed that is not a whole number, no browser: exit 64, 64 and 3, one line each",
+     "file": "plat/bench/test/picture/cli.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "two pictures (flat and river CITY, seed 101) written, marks in 7 of 7 slots (3, 5, 6, 7, 14, 18, 19) over the pair",
+     "when": "here"
+    },
+    {
+     "bar": "identical SVG bytes and PNG pixels on two runs",
+     "when": "pr"
+    },
+    {
+     "bar": "no font file, no crossing and no later stage needed: 0 such reads",
+     "when": "here"
+    },
+    {
+     "bar": "marks in slot 2, still water and sea",
+     "when": "after M1-site-06"
+    }
+   ],
+   "defers": [
+    "comparison by SSIM and pixelmatch, stored pictures -> M1-zoom-01",
+    "label faces -> M1-fonts-01"
+   ],
+   "dependsOn": [
+    "M1-ren-01",
+    "M1-ren-02",
+    "M1-ren-05",
+    "M1-ink-01",
+    "M1-lay-00",
+    "M1-con-11",
+    "M1-ren-07"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0002",
+    "M1-C-0050",
+    "M1-C-0054"
+   ],
+   "checker": "Open both PNGs. You must see streets as paper between toned blocks, the wall line with gaps at its gates, and in the second the river with bridges. Say in one line what is wrong with them. Then make a throw in the town path and see that it is not swallowed into the fallback.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-10",
+   "title": "The district band: programs, masks and the on-demand band answers",
+   "sections": [
+    "ARCHITECTURE.md §8.5 l.15203 (the bands and what each holds)",
+    "ARCHITECTURE.md §8.5 l.15271 (way selection at the city band: tiers, bounded, access-critical)",
+    "ARCHITECTURE.md §8.1 l.13621 (lodMask; build for named districts)",
+    "ARCHITECTURE.md §8.9 l.15738 (band requests and answers, at most 1 MB)",
+    "ARCHITECTURE.md §8.2 l.14010 (district rows: outlines, every way stroked)",
+    "ARCHITECTURE.md §8.3 l.14778 (every shipped sheet at every band in the PR tier)",
+    "ARCHITECTURE.md §8.11 l.15985 (T-ER-02)"
+   ],
+   "builds": "Makes the district band whole and decides which marks each band holds. selectWays(view, mPerPx) applies the way rule: tiers 1 and 2 are always drawn; a tier 3 way is bounded when the footprint-covered share of its frontage is 0.8 or more on both sides and its width is at least the closing's 1.5 px; it is access-critical when some plot has all its access edges on it and fronts no other drawn way. A tier 3 way is drawn at the city band when it is access-critical and not bounded; bounded lanes stay gaps between masses. Ways are decided in address order against the tier 1 and 2 set, so the answer does not depend on order. The city mask is read at the band's coarsest entry stop above the map's limit, once per town, so a way never comes and goes inside the band. lodEmitter is the last emitter slot, through contract/stubs/lod.ts: it rewrites the lodMask of the way marks already written, through setLodMask, and adds nothing else; geometry never changes with the band. bandAnswer(view, groups, band, id) builds the marks of the named districts for a band request with buildDisplayList and answers a DisplayDelta that names the request; whole-town marks are sent once. An answer over 1 MB is cut into slices by district in handle order. bandProblems(sheet, slots) loads emits(band) of every built emitter and resolves each shipped sheet at both bands; every unpainted pair must stand in UNPAINTED_AT_M1 with its reason (rasters, contours, way names). Way names are not in either band at M1. With no plots the rule gives tiers 1 and 2 only. No random draw; the counter is frontage segments read.",
+   "interfaces": [
+    "src/lod/ways.ts: selectWays(view: TownView, mPerPx: number): ReadonlySet<string> /* ids of tier 3 ways drawn at the city band */; accessShare(view: TownView, drawn: ReadonlySet<string>): number",
+    "src/lod/index.ts: lodEmitter: Emitter",
+    "src/lod/answer.ts: bandAnswer(view: TownView, groups: readonly number[], band: LodBand, requestId: number): DisplayDelta[]; BAND_ANSWER_BYTES = 1048576",
+    "src/lod/check.ts: bandProblems(sheet: StyleSheet, slots?: readonly Emitter[]): SheetIssue[]; UNPAINTED_AT_M1: readonly { semantic: string; pass: number; why: string }[]"
+   ],
+   "extends": [
+    "@plat/render:Emitter",
+    "@plat/render:EMITTER_SLOTS",
+    "@plat/render:DisplayDelta",
+    "@plat/render:DisplayList",
+    "@plat/render:StyleSheet",
+    "@plat/render:buildDisplayList",
+    "@plat/render:displayListBytes",
+    "@plat/render:drawSequence",
+    "@plat/render:loadStyleSheet",
+    "@plat/render:resolveSlots",
+    "@plat/render:SheetIssue",
+    "@plat/model:TownView",
+    "@plat/model:LodBand",
+    "@plat/model:Frontage",
+    "@plat/model:Plot",
+    "@plat/render:MarkSink",
+    "@plat/render:fortEmitter",
+    "@plat/render:shoreEmitter",
+    "@plat/render:builtEmitter",
+    "@plat/render:baseEmitter",
+    "@plat/render:lodEmitter"
+   ],
+   "creates": [
+    "@plat/render:selectWays",
+    "@plat/render:accessShare",
+    "@plat/render:bandAnswer",
+    "@plat/render:BAND_ANSWER_BYTES",
+    "@plat/render:bandProblems",
+    "@plat/render:UNPAINTED_AT_M1"
+   ],
+   "tests": [
+    {
+     "id": "slot-resolution",
+     "what": "every shipped sheet at the city and the district band against the pairs every built emitter emits: 0 unresolved, 0 tied, 0 unpainted pairs outside UNPAINTED_AT_M1",
+     "file": "plat/packages/testkit/test/render/lod/sheets.test.ts"
+    },
+    {
+     "id": "footprint-hash",
+     "what": "20 generated towns: the hash of all footprint rings is identical in the city list and the district answer",
+     "file": "plat/packages/testkit/test/render/lod/identity.test.ts"
+    },
+    {
+     "id": "ways-rule",
+     "what": "a hand-made quarter with a lane between two full rows, a lane with a row on one side, a farm track and an alley of 1 m: drawn no, yes, yes, yes",
+     "file": "plat/packages/render/test/lod/ways.test.ts"
+    },
+    {
+     "id": "access-share",
+     "what": "20 towns with plots: the access way of at least 95 % of plots is drawn or bounded",
+     "file": "plat/packages/testkit/test/render/lod/access.test.ts"
+    },
+    {
+     "id": "answers",
+     "what": "the answers of all districts one by one, in any order, put together equal the whole district-band list, mark for mark; each at most 1 MB",
+     "file": "plat/packages/testkit/test/render/lod/answer.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 unresolved and 0 tied pairs in every shipped sheet at 2 bands",
+     "when": "pr"
+    },
+    {
+     "bar": "identical footprint hash in both bands on 20 of 20 towns",
+     "when": "pr"
+    },
+    {
+     "bar": "at least 95 % of plots have their access way drawn or bounded at the city band",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "close-up and building bands -> M2b",
+    "cross-fade of added detail over the hysteresis stop -> M2b",
+    "way names -> M2b"
+   ],
+   "dependsOn": [
+    "M1-ren-03",
+    "M1-ren-01",
+    "M1-ren-02",
+    "M1-ren-06",
+    "M1-ren-07",
+    "M1-ink-01",
+    "M1-ink-02"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0003",
+    "M1-C-0023"
+   ],
+   "checker": "Make the bounded test read one side only and see ways-rule fail. Draw one seed at both bands and lay them side by side: outlines appear, no house moves. Check that lodEmitter writes the mask column and nothing else.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-12",
+   "title": "The tile worker: the four-class queue and resumable raster jobs",
+   "sections": [
+    "ARCHITECTURE.md §8.9 l.15756 (resumable rasters)",
+    "ARCHITECTURE.md §8.9 l.15793 (the four classes, one step at a time, no starvation)",
+    "ARCHITECTURE.md §8.9 l.15813 (placement stepped like a raster)",
+    "ARCHITECTURE.md §8.9 l.15738 (what crosses, in both directions)",
+    "ARCHITECTURE.md §8.8 l.15457 (base layer, then composition of labels)",
+    "ARCHITECTURE.md §8.8 l.15511 (cache keys and invalidation)",
+    "ARCHITECTURE.md §9.2 l.16166 (the placement job)",
+    "ARCHITECTURE.md §8.3 l.14775 (the sliced census rows)",
+    "ARCHITECTURE.md §16 l.22064 with §13.8 l.21085 (EX-24, EX-25)"
+   ],
+   "builds": "The worker that turns the display list into tiles. createTileWorker(port, env) holds the only full copy of the list, serves its messages between two steps and runs a TileQueue. The queue has four classes: 1 furniture and snap queries; 2 list deltas and band answers in arrival order; 3 the visible view: label placement at its stop, then the tiles centre-out, each rastered, composed with its glyphs and sent; 4 exports. One step of the highest class with ready work runs, with a limit of 8 ms handed to step(); within a class a job runs to its end before the next starts. An export that has waited 100 ms since its last step runs one step ahead of class 3, never ahead of 1 and 2. The queue takes its clock from env.now and any job with step(ms), so an export job of another package fits. A new view cancels the jobs of tiles that left it. A delta is applied between steps, drops the cached tiles its dirty boxes meet and requeues them. A tile goes out with its hit slice: the boxes of the marks it drew, their handles into a short id list and their draw order, at most 64 KB. Views come from the compositor alone; a message of kind state changes the sheet or a switch and requeues what it touches. The base layers are kept by tileKey plus the revisions of the marks drawn; the least recently used go first past the byte limit the main thread sets. S13b runs through the LabelPlacer the labels package declares, over an obstacle source and role index given in env, as a job of single decisions; its memo is kept per stop and its PlacementSet becomes the glyph runs composed onto the tiles. Tiles missing district marks ask for them once per district and are drawn from the city band until the answer comes. Answers carry the request id. A job that throws ends that tile with a report line and a paper tile; the worker goes on. For an export the look at the request is kept to the end of the job. A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "src/worker/queue.ts: tileQueue(env: { now(): number; stepMs: number }): TileQueue; interface TileQueue { add(cls: 1|2|3|4, job: StepJob, tag?: string): void; cancel(tag: string): void; runOne(): boolean; idle(): boolean; log(): readonly { cls: number; tag?: string; ms: number }[] }; interface StepJob { step(deadlineMs: number): boolean; cancel?(): void }",
+    "src/worker/worker.ts: createTileWorker(port: MessagePortLike, env: TileWorkerEnv): { pump(): boolean; close(): void }",
+    "src/worker/messages.ts: type ToTileWorker = { t: \"list\"; list: DisplayList } | { t: \"delta\"; delta: DisplayDelta } | { t: \"view\"; id: number; view: ViewBox; stop: number; dpr: number; cacheBytes: number } | { t: \"state\"; id: number; state: Partial<ViewState> } | { t: \"query\"; id: number; q: unknown } | { t: \"export\"; id: number; job: unknown } | { t: \"cancel\"; id: number }; type FromTileWorker = { t: \"tile\"; view: number; tile: TileAddress; bitmap: ImageBitmap; hits: HitSlice } | { t: \"settled\"; view: number } | { t: \"bands\"; id: number; groups: number[]; band: LodBand } | { t: \"answer\"; id: number; a: unknown } | { t: \"progress\"; id: number; done: number; of: number } | { t: \"bytes\"; id: number; bytes: Uint8Array; last: boolean } | { t: \"fault\"; at: string; message: string }",
+    "src/worker/env.ts: interface TileWorkerEnv { now(): number; newCanvas(w: number, h: number): CanvasLike; sheet(id: string): StyleSheet; placer?: LabelPlacer; fonts?: FontMetrics; obstacles?(l: DisplayList): ObstacleSource; roles?(l: DisplayList): RoleIndex }"
+   ],
+   "extends": [
+    "@plat/render:RasterJob",
+    "@plat/render:TileAddress",
+    "@plat/render:DisplayList",
+    "@plat/render:DisplayDelta",
+    "@plat/render:StyleSheet",
+    "@plat/render:canvasBackend",
+    "@plat/render:CanvasLike",
+    "@plat/render:paintCall",
+    "@plat/render:drawSequence",
+    "@plat/render:sequenceLog",
+    "@plat/render:visibleTiles",
+    "@plat/render:tileKey",
+    "@plat/render:tileBox",
+    "@plat/render:ViewBox",
+    "@plat/render:resolveSlots",
+    "@plat/render:symbolWidthPx",
+    "@plat/render:massesOf",
+    "@plat/labels:LabelPlacer",
+    "@plat/labels:PlacementJob",
+    "@plat/labels:PlacementMemo",
+    "@plat/labels:ObstacleSource",
+    "@plat/labels:RoleIndex",
+    "@plat/labels:labelsFixture",
+    "@plat/model:LodBand",
+    "@plat/labels:PlacementSet",
+    "@plat/labels:FontMetrics",
+    "@plat/render:HitSlice",
+    "@plat/model:ViewState"
+   ],
+   "creates": [
+    "@plat/render:tileQueue",
+    "@plat/render:TileQueue",
+    "@plat/render:StepJob",
+    "@plat/render:createTileWorker",
+    "@plat/render:MessagePortLike",
+    "@plat/render:ToTileWorker",
+    "@plat/render:FromTileWorker",
+    "@plat/render:TileWorkerEnv"
+   ],
+   "tests": [
+    {
+     "id": "EX-24",
+     "what": "per band the densest tile and a whole-CITY view of 12 seeds: one step(Infinity), step(1) to the end, and step(1) with another job, a query and a band answer between steps: identical pixels and call logs",
+     "file": "plat/packages/testkit/test/render/worker/census.browser.test.ts"
+    },
+    {
+     "id": "EX-25",
+     "what": "the label fixture at 6 stops, whole and one unit a step with other work between: identical placement digests; the export placement runs only as class 4 steps in the log",
+     "file": "plat/packages/testkit/test/render/worker/placement.test.ts"
+    },
+    {
+     "id": "queue-law",
+     "what": "fast-check with a fake clock, 1 000 schedules: no lower class runs while a higher one is ready, but one export step in any 100 ms; a query waits at most one step",
+     "file": "plat/packages/render/test/worker/queue.property.test.ts"
+    },
+    {
+     "id": "cancel-and-delta",
+     "what": "a pan in the middle of a raster and a delta over half the view: only the right tiles come, each dirty tile once, 0 stale tiles kept",
+     "file": "plat/packages/testkit/test/render/worker/view.browser.test.ts"
+    },
+    {
+     "id": "fault",
+     "what": "a program that throws on one mark: that tile is paper, one fault message, the other tiles arrive",
+     "file": "plat/packages/testkit/test/render/worker/view.browser.test.ts"
+    },
+    {
+     "id": "protocol",
+     "what": "every message of both unions survives structuredClone; list columns are transferred, not copied",
+     "file": "plat/packages/render/test/worker/messages.test.ts"
+    },
+    {
+     "id": "hit slices",
+     "what": "for 12 seeded lists the slices of the tiles of a view, joined, hold every drawn mark that meets the view once with its box, id and draw order; none above 64 KB",
+     "file": "plat/packages/testkit/test/render/worker/view.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "sliced-raster census: sliced and whole tiles identical, 0 pixels different",
+     "when": "nightly",
+     "id": "EX-24"
+    },
+    {
+     "bar": "sliced-placement census identical; the export placement in class 4 steps, 0 outside it",
+     "when": "nightly",
+     "id": "EX-25"
+    },
+    {
+     "bar": "0 breaches of the class order over 1 000 schedules",
+     "when": "pr"
+    },
+    {
+     "bar": "a query waits at most one step of 8 ms plus one native call",
+     "when": "timing-phase"
+    }
+   ],
+   "defers": [
+    "light steps, crown bakes and ring blocks of class 3 -> M2b",
+    "shared-memory columns -> M3a",
+    "the split text layer -> M4"
+   ],
+   "dependsOn": [
+    "M1-ren-04",
+    "M1-ren-11",
+    "M1-con-10",
+    "M1-ren-02",
+    "M1-ren-03",
+    "M1-ren-07"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0049"
+   ],
+   "checker": "Let class 4 run while class 3 has work and see queue-law fail. Drop one dirty box and see cancel-and-delta fail on a stale tile. Read worker.ts: it imports labels only by the interfaces labels declares and never a model record.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-ren-13",
+   "title": "The on-screen compositor",
+   "sections": [
+    "ARCHITECTURE.md §8.8 l.15637 (gestures, the settle, 4 bitmaps a frame)",
+    "ARCHITECTURE.md §8.8 l.15551 (the canvas need 3P + 7 MB, the tier ceilings, the order of giving up)",
+    "ARCHITECTURE.md §8.9 l.15738 (what crosses to the main thread)",
+    "ARCHITECTURE.md §12.5 l.18421 (uploads and frame work)",
+    "ARCHITECTURE.md §12.10 l.18792 (R12-25)",
+    "ARCHITECTURE.md §12.1 l.18158 (32 fixed tiles pick the tier)",
+    "ARCHITECTURE.md §8.8 l.15421 (the view settles on exact stops, never past the limit)"
+   ],
+   "builds": "The main-thread half of the map: it puts finished tiles on the canvas and moves them. createCompositor(canvas, port, env) keeps the view (centre, scale, size), the composed bitmaps by tile address and the state moving or settled. panBy, zoomAt, goTo and resize change the view; every change is clamped to the zoom-out limit and drawn in the next animation frame. While a gesture runs it draws the tiles of the nearest cached stop scaled, fills holes from the next coarser stop, then paper, and takes at most 4 new bitmaps a frame, centre-out. 120 ms after the last input it animates for at most 150 ms to the nearest stop: the settle. With reduced motion it jumps. At a settle and at the first map every ready tile is drawn in the frame it arrives. The settled scale is a stop exactly, so hairlines are exact. It asks the tile worker for a view with a rising id and drops tiles of an older one. deviceTier(probeMs, memoryGb) maps the time of a raster of 32 fixed tiles, run once at start, to low, mid or high, with two times: high at or under 40 ms, mid at or under 80 ms, else low; under 4 GB always low. The two times are cells of base.settings, tier.highMs and tier.midMs, handed in by the caller (M1-C-0077). canvasNeedMb(w, h, dpr) is 3P + 7 with P = (ceil(w dpr / 512) + 1) x (ceil(h dpr / 512) + 1). fitDpr starts at the device ratio capped by the tier (1, 2, 3) and steps down 3, 2, 1.5, 1, 0.75, 0.5 until the need is under the tier's ceiling of 72, 128 or 192 MB; if nothing fits, the coarser-stop set is dropped (2P + 7). Bitmaps leaving the cache are closed. It answers no hit: the api does. A lost worker shows the last picture and raises one event. No model data reaches this thread. It is the only sender of views; the api posts sheet and switch changes. Another listener on the same port takes the hit slices. A test with a nightly size takes it from tierSize.",
+   "interfaces": [
+    "src/compositor/index.ts: createCompositor(canvas: HTMLCanvasElement | OffscreenCanvas, port: CompositorPort, env: CompositorEnv): Compositor; interface Compositor { panBy(dx: number, dy: number): void; zoomAt(x: number, y: number, factor: number): void; goTo(centre: PointCm, stop: number): void; resize(cssW: number, cssH: number): void; view(): { box: Box; stop: number; settled: boolean; atLimit: boolean }; on(e: \"settled\"|\"lost\", f: () => void): () => void; destroy(): void }; interface CompositorEnv { limit(): ZoomOutLimit; frame(f: () => void): void; now(): number; reducedMotion: boolean; tier: DeviceTier }; interface CompositorPort { post(m: unknown, transfer?: Transferable[]): void; onMessage(f: (m: unknown) => void): void }",
+    "src/compositor/budget.ts: type DeviceTier = \"low\"|\"mid\"|\"high\"; TIER_ROWS: readonly { tier: DeviceTier; ceilingMb: number; dprCap: number }[]; deviceTier(probeMs: number, cells: { highMs: number; midMs: number }, memoryGb?: number): DeviceTier; canvasNeedMb(w: number, h: number, dpr: number, fallbackSet?: boolean): number; fitDpr(w, h, deviceRatio, tier): { dpr: number; fallbackSet: boolean }",
+    "src/compositor/probe.ts: tierProbe(ctx: { newCanvas(w: number, h: number): CanvasSurface; now(): number }): number"
+   ],
+   "extends": [
+    "@plat/render:TileAddress",
+    "@plat/render:RasterJob",
+    "@plat/render:ZOOM_STOPS",
+    "@plat/render:nearestStop",
+    "@plat/render:visibleTiles",
+    "@plat/render:tileKey",
+    "@plat/render:tileBox",
+    "@plat/render:TILE_PX",
+    "@plat/render:ZoomOutLimit",
+    "@plat/render:clampStop",
+    "@plat/render:bandAt",
+    "@plat/render:ViewBox",
+    "@plat/model:PointCm",
+    "@plat/model:Box"
+   ],
+   "creates": [
+    "@plat/render:createCompositor",
+    "@plat/render:Compositor",
+    "@plat/render:CompositorEnv",
+    "@plat/render:CompositorPort",
+    "@plat/render:DeviceTier",
+    "@plat/render:TIER_ROWS",
+    "@plat/render:deviceTier",
+    "@plat/render:canvasNeedMb",
+    "@plat/render:fitDpr",
+    "@plat/render:tierProbe",
+    "@plat/render:CanvasSurface"
+   ],
+   "tests": [
+    {
+     "id": "canvas-need",
+     "what": "the worked cases of the design: P 35 needs 112 MB; 1 366 x 768 and 1 920 x 1 080 at ratio 1 need 43 and 67 MB; every fit over 500 random viewports lies under its tier ceiling",
+     "file": "plat/packages/render/test/compositor/budget.test.ts"
+    },
+    {
+     "id": "gesture",
+     "what": "a scripted pan and pinch with a stand-in worker that answers late and out of order: at most 4 commits in any gesture frame, 0 tiles of an old view drawn, 0 blank frames once one stop is cached",
+     "file": "plat/packages/testkit/test/render/compositor/gesture.browser.test.ts"
+    },
+    {
+     "id": "settle",
+     "what": "200 random gestures: every settled scale is a stop within 1e-9, none coarser than the limit, reached within 270 ms of the last input by the fake clock",
+     "file": "plat/packages/render/test/compositor/settle.property.test.ts"
+    },
+    {
+     "id": "memory",
+     "what": "2 minutes of scripted panning: bitmaps held stay within the need, every dropped one closed",
+     "file": "plat/packages/testkit/test/render/compositor/memory.browser.test.ts"
+    },
+    {
+     "id": "lost",
+     "what": "a port that closes in a gesture: the last picture stays, one lost event, 0 throws",
+     "file": "plat/packages/render/test/compositor/settle.property.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "at most 4 bitmaps committed per animation frame in a gesture",
+     "when": "pr"
+    },
+    {
+     "bar": "the canvas need under 72 / 128 / 192 MB for the low, mid and high tier on 500 of 500 viewports",
+     "when": "pr",
+     "id": "R12-25"
+    },
+    {
+     "bar": "0 settled views off a stop or past the limit over 200 gestures",
+     "when": "pr"
+    },
+    {
+     "bar": "main-thread receive work at most 4 ms per delivery, read from the bar table by M1-time-03",
+     "when": "timing-phase"
+    }
+   ],
+   "defers": [
+    "a GPU compositor -> M2b, only where frame rates miss",
+    "the resolution setting, the Auto loop, the split text layer and the ultra tier -> M4",
+    "weather effects -> M3b"
+   ],
+   "dependsOn": [
+    "M1-ren-11",
+    "M1-con-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0005",
+    "M1-C-0077"
+   ],
+   "checker": "Raise the commit cap to 8 and see gesture fail. Remove the clamp and see settle fail. Compute the need for the reference viewport by hand and compare it with canvasNeedMb. Pan and zoom a town in the browser and say whether a blank tile ever shows.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-08",
+   "title": "Open, download, the link with its preview notice, report this map",
+   "sections": [
+    "ARCHITECTURE.md §6.4 l.11234 (what a link holds, when it is refused, the offer of the file)",
+    "ARCHITECTURE.md §6.4 l.11223 (the preview flag)",
+    "ARCHITECTURE.md §13.3 l.20629 (the preview notice)",
+    "V09 §3.11 l.1390 (share: the link and the file)",
+    "V09 §3.1 l.1023 (opening by drop, dialog and link)",
+    "V09 §4.9 l.2063 (the frozen rows)",
+    "ARCHITECTURE.md §5.5 l.10481 (report this map)"
+   ],
+   "builds": "Getting a town in and out. filesPart adds Open, Download, Copy link and Report this map to the header menu. openFile takes a .plat file from the dialog or a drop on the map region, checks its size (at most 200 MB) and name, hands the bytes to api.open and shows the town; a refusal shows its message row and the town on screen stays. A town of another output version comes back read-only: the strip error.frozen stands at the top of the map with the version and the command to copy, and Generate still makes a new town. downloadTown asks api.export with the plat format and saves <title>-<seed>.plat; Export picture asks for svg or png, with the band and size fields of the M1 options, and shows progress past one second with Stop. copyLink builds the link by linkOf over the document that env.document reads back from the saved bytes; when it answers a refusal the panel says the reason in words and offers the file in its place; when the clipboard is refused the link stands in a selected text field. openLink reads the page address at boot: parseLink, recipeOfLink, then api.open on the recipe-only file that env.recipeFile makes; a link of another output version shows its notice. previewNotice is one line under the header while the output version is before 1, with the version in it; every link and file made then carries the flag, and the notice can be closed for the session but stands again on the next open. Report this map opens a form with a note of at most 2 000 characters and a tick for consent; it hands the note and the view state to the send function given by the shell, and says so when none is there yet. Nothing leaves the machine without that tick and the send button. The object URLs made for a download are freed. Its part is tested on shellFixture() of the contract. The PlatApi and the report action reach it through the shell context.",
+   "interfaces": [
+    "src/files/index.ts: filesPart(env: FilesEnv): ShellPart; interface FilesEnv { document(h: DocHandle): Promise<Document>; recipeFile(r: Recipe): Promise<ArrayBuffer>; defaults: RecipeDefaults; outputVersion: string; report?(r: { note: string; view: ViewState }): Promise<{ recordId: string }>; save(name: string, bytes: Uint8Array, type: string): void; clipboard?(text: string): Promise<void> }",
+    "src/files/open.ts: openFile(api: PlatApi, file: File): Promise<OpenAnswer>; openLink(api: PlatApi, url: string, env: FilesEnv): Promise<OpenAnswer>; type OpenAnswer = { ok: true; doc: DocHandle; frozen?: string; notice?: string } | { ok: false; key: string; args?: Record<string, string | number> }",
+    "src/files/link.ts: linkAnswer(doc: Document, base: string, env: FilesEnv): { link: string } | { key: string; args: Record<string, string | number>; offerFile: true }",
+    "src/files/notice.ts: previewNotice(outputVersion: string): { shown: boolean; key: string; version: string }"
+   ],
+   "extends": [
+    "@plat/api:PlatApi",
+    "@plat/api:DocHandle",
+    "@plat/api:Progress",
+    "@plat/export:linkOf",
+    "@plat/export:LinkResult",
+    "@plat/export:LinkRefusal",
+    "@plat/export:parseLink",
+    "@plat/export:ParsedLink",
+    "@plat/export:recipeOfLink",
+    "@plat/export:LINK_MAX_CHARS",
+    "@plat/model:Recipe",
+    "@plat/model:RecipeDefaults",
+    "@plat/model:Document",
+    "@plat/model:ViewState",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:filesPart",
+    "@plat/app:FilesEnv",
+    "@plat/app:openFile",
+    "@plat/app:openLink",
+    "@plat/app:OpenAnswer",
+    "@plat/app:linkAnswer",
+    "@plat/app:previewNotice"
+   ],
+   "tests": [
+    {
+     "id": "round-trip",
+     "what": "download, then open, on a stand-in api that keeps bytes: the same bytes go in as came out; a dropped .plat, a wrong file type, an empty file and one of 201 MB: the stated answers",
+     "file": "plat/packages/testkit/test/app/files/files.browser.test.ts"
+    },
+    {
+     "id": "link",
+     "what": "a default recipe, a recipe with a delta, one refused for a pack and one past 2 000 characters: link, link, file offer, file offer, each reason in words",
+     "file": "plat/packages/app/test/files/link.test.ts"
+    },
+    {
+     "id": "preview",
+     "what": "output version o0.3: the notice stands and names it; every link has pv=1; version o1: no notice, no flag",
+     "file": "plat/packages/app/test/files/link.test.ts"
+    },
+    {
+     "id": "frozen",
+     "what": "a read-only open: the strip is there, export works, no control that changes the town is enabled",
+     "file": "plat/packages/testkit/test/app/files/files.browser.test.ts"
+    },
+    {
+     "id": "report-consent",
+     "what": "without the tick the send button is off and 0 calls are made; with it exactly 1, holding note and view state",
+     "file": "plat/packages/testkit/test/app/files/report.browser.test.ts"
+    },
+    {
+     "id": "hostile-link",
+     "what": "60 mutated links: each opens a town or shows a message, 0 throws, 0 markup taken from the link",
+     "file": "plat/packages/app/test/files/link.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "100 % of links and files made before output version 1 carry the preview flag",
+     "when": "pr"
+    },
+    {
+     "bar": "0 report calls without consent",
+     "when": "pr"
+    },
+    {
+     "bar": "0 throws on 60 mutated links",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "autosave, recent towns, a copy that can be edited after a frozen view -> M2a and M3a",
+    "the share sheet and the export dialog -> M3b",
+    "the ingest behind Report this map -> M1-host-07"
+   ],
+   "dependsOn": [
+    "M1-con-11",
+    "M1-link-01"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0019",
+    "M1-C-0026",
+    "M1-C-0024"
+   ],
+   "checker": "Remove the consent test and see report-consent fail. Copy a link, open it in a second tab and compare the two pictures. Read the preview line: it names the output version and stands on every open.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-09",
+   "title": "The map view with the zoom-out stop",
+   "sections": [
+    "V09 §4.21.6 l.3419 (the zoom-out stop: wheel, pinch, key and button)",
+    "V09 §7.1 l.4478 (T-V9-76)",
+    "V09 §5.1 l.3828 (the map region and the view bar)",
+    "ARCHITECTURE.md §8.8 l.15421 (the limit)",
+    "ARCHITECTURE.md §9.5 l.16395 (the first view and Fit the town)",
+    "ARCHITECTURE.md §8.8 l.15637 (gestures)",
+    "ARCHITECTURE.md §14 l.21751 with §13.4 l.20671 (arrow panning, a live description)"
+   ],
+   "builds": "The map region. mapPart mounts a canvas that fills the region, makes the compositor over it and opens the view through api.view. Pointer: drag pans, wheel zooms about the pointer, two pointers pinch, a double click zooms in 4 stops; a drag starts after 4 px so a click stays a click. Keys, while the region has focus: arrows pan by an eighth of the view, + and - step one stop, 0 fits the town. zoom buttons and Fit stand in the view bar with the scale. The limit comes from zoomOutLimit over the list's bounds, the region's size and the settings margin, and is worked out again on a resize; a view left coarser than a new limit settles to it about its own centre. At the limit the zoom-out button is disabled with its tooltip: info.zoom.limit, or info.zoom.coarsest at stop 0 where the town is wider than the window; a further wheel does nothing and does not bounce. The first view is the framing circle's stop, the same with and without the limit. Fit frames the whole bounds. show(id) centres on an entity at a stop where its box fills at most half the region; click asks the hit query and passes the id on. describeView is put in the region's live description at each settle: rung, band and the district at the centre. The part tells the shell when the view settles, so the list of features in view asks then and not before. While the first town loads the region shows paper; when the tile worker is lost the last picture stays, a message row stands over it and one Retry makes the view again. High-density screens take the device ratio through the compositor. Unmount closes the view and frees the canvas. Its part is tested on shellFixture() of the contract.",
+   "interfaces": [
+    "src/map/index.ts: mapPart(env: MapEnv): { part: ShellPart; show(id: string): Promise<void>; fit(): void }; interface MapEnv { port(view: ViewHandle): CompositorPort; bounds(): Box; marginStops: number; boxOf(id: string): Promise<Box | null>; circle(): { centre: PointCm; radiusCm: number } }",
+    "src/map/input.ts: mapInput(el: HTMLElement, to: MapCommands): () => void; interface MapCommands { panBy(dx: number, dy: number): void; zoomAt(x: number, y: number, factor: number): void; step(by: number): void; fit(): void; click(x: number, y: number): void }",
+    "src/map/limit.ts: zoomControl(limit: ZoomOutLimit, stop: number): { outEnabled: boolean; key: \"info.zoom.limit\"|\"info.zoom.coarsest\"|null }"
+   ],
+   "extends": [
+    "@plat/api:PlatApi",
+    "@plat/api:ViewHandle",
+    "@plat/api:DocHandle",
+    "@plat/api:HitAnswer",
+    "@plat/render:createCompositor",
+    "@plat/render:Compositor",
+    "@plat/render:CompositorPort",
+    "@plat/render:deviceTier",
+    "@plat/render:tierProbe",
+    "@plat/render:zoomOutLimit",
+    "@plat/render:ZoomOutLimit",
+    "@plat/render:firstViewStop",
+    "@plat/render:clampStop",
+    "@plat/model:Box",
+    "@plat/model:PointCm",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:mapPart",
+    "@plat/app:MapEnv",
+    "@plat/app:mapInput",
+    "@plat/app:MapCommands",
+    "@plat/app:zoomControl"
+   ],
+   "tests": [
+    {
+     "id": "T-V9-76",
+     "what": "bounds of TOWN, CITY and METROPOLIS at 1 440 x 900, 1 280 x 720 and 600 x 480: wheel, pinch, the - key and the button each settle at the limit, 0 stops beyond it; the button is off there with the right row; Fit frames the bounds; the first view is unchanged; at the METROPOLIS cap the two small windows stop at stop 0 with info.zoom.coarsest",
+     "file": "plat/packages/testkit/test/app/map/limit.browser.test.ts"
+    },
+    {
+     "id": "input",
+     "what": "300 random pointer and key sequences: no throw, a click never pans, a drag never clicks, all listeners gone after unmount",
+     "file": "plat/packages/testkit/test/app/map/input.browser.test.ts"
+    },
+    {
+     "id": "resize",
+     "what": "a window shrunk and grown at the limit: the view settles to the new limit about its centre",
+     "file": "plat/packages/testkit/test/app/map/limit.browser.test.ts"
+    },
+    {
+     "id": "lost-worker",
+     "what": "a port that closes: the picture stays, one message, Retry brings the tiles back",
+     "file": "plat/packages/testkit/test/app/map/lost.browser.test.ts"
+    },
+    {
+     "id": "keyboard-axe",
+     "what": "the region by keys alone, live description changes on settle, axe-core 0 serious or critical",
+     "file": "plat/packages/testkit/test/app/map/input.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 stops beyond the zoom-out limit by wheel, pinch, key or button",
+     "when": "pr",
+     "id": "T-V9-76"
+    },
+    {
+     "bar": "the first view identical with and without the limit on 9 of 9 settings",
+     "when": "pr",
+     "id": "T-V9-76"
+    },
+    {
+     "bar": "0 throws over 300 input sequences",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "a limit moved by a hand edit -> M2a",
+    "camps and village rungs -> M3b and the village product",
+    "selection outline and handles -> M2a",
+    "the hover outline and the plot lines -> M1-app-11, in this milestone"
+   ],
+   "dependsOn": [
+    "M1-con-11",
+    "M1-ren-13"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0060"
+   ],
+   "checker": "Let the - key bypass clampStop and see T-V9-76 fail. Drag, pinch and wheel a real town in the browser: it stops at the whole town without a bounce and stays sharp when it settles. Shrink the window at the limit and watch the centre stay.",
+   "scopeNotes": {}
+  },
+  {
+   "id": "M1-app-12",
+   "title": "The map furniture on screen, and the view switches",
+   "sections": [
+    "ARCHITECTURE.md §9.5 l.16317 (scale bar, compass, title, legend, grid)",
+    "ARCHITECTURE.md §8.9 l.15735 (furniture is drawn on the main thread, its placement asked of the tile worker)",
+    "ARCHITECTURE.md §13.4 l.20675 (every binding fires its action)"
+   ],
+   "builds": "Draws the map furniture on the screen and gives three switches their readers. (1) furniturePart is an overlay above the tiles, in screen px. At each settle it asks the tile worker for the coverage of the candidate boxes (a query of class 1), calls placeFurniture and draws title, compass, scale bar, grid when it is on, and legend, as the plan's polylines and texts in the ink of the sheet. While a gesture runs the scale bar follows and the rest stands still. With no answer yet the places are those of an empty coverage. (2) viewSwitches adds labels, buildings and grid to the view bar, each a setView patch of its key in VIEW_KEYS with a name, a state and its key binding; the tile worker leaves the marks of a switched-off group undrawn, and the grid is the overlay's own. The three are the readers of the key bindings L, B and D, and rows of the option matrix (M1-zoom-05). Nothing here enters a digest or an export: an export places its own furniture (M1-host-09).",
+   "interfaces": [
+    "app/src/furniture/index.ts: furniturePart(env: { coverage(boxes: readonly Box[], stop: ZoomStop): Promise<readonly unknown[]>; view(): ViewBox; legend(): readonly { semantic: string; words: string }[]; settled(f: () => void): () => void }): ShellPart",
+    "app/src/furniture/switches.ts: viewSwitches(set: (patch: Partial<ViewState>) => void): ShellPart; SWITCH_KEYS: readonly ['labels', 'buildings', 'grid']"
+   ],
+   "extends": [
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture",
+    "@plat/app:KeymapCommand",
+    "@plat/labels:placeFurniture",
+    "@plat/labels:FurniturePlan",
+    "@plat/labels:mapGrid",
+    "@plat/render:ViewBox",
+    "@plat/render:StyleSheet",
+    "@plat/model:VIEW_KEYS",
+    "@plat/model:ViewState",
+    "@plat/model:Box",
+    "@plat/model:ZoomStop"
+   ],
+   "creates": [
+    "@plat/app:furniturePart",
+    "@plat/app:viewSwitches",
+    "@plat/app:SWITCH_KEYS"
+   ],
+   "tests": [
+    {
+     "id": "placed",
+     "what": "a TOWN and a CITY view: title, compass, scale bar and legend all drawn, the grid with its switch on, 0 overlaps at 3 viewport sizes",
+     "file": "plat/packages/testkit/test/app/furniture/placed.browser.test.ts"
+    },
+    {
+     "id": "follow",
+     "what": "a zoom of one stop: the scale bar is true within 0.5 % in every frame; the compass asks once, at the settle",
+     "file": "plat/packages/testkit/test/app/furniture/placed.browser.test.ts"
+    },
+    {
+     "id": "switches",
+     "what": "labels, buildings and grid off and on by pointer and by key: one setView patch each, the marks of the group gone and back, 0 digests moved",
+     "file": "plat/packages/testkit/test/app/furniture/switches.browser.test.ts"
+    },
+    {
+     "id": "limits",
+     "what": "no coverage answer, a town of 3 buildings, a window of 360 x 640: every item placed or named as left out, 0 throws",
+     "file": "plat/packages/app/test/furniture/limits.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "4 of 4 furniture items on one TOWN and one CITY, 0 overlaps",
+     "when": "here"
+    },
+    {
+     "bar": "3 of 3 switches change the page by pointer and by key",
+     "when": "pr"
+    }
+   ],
+   "defers": [
+    "dragging the compass, thematic legend rows -> M2b",
+    "the furniture tray and the ruler -> M3b"
+   ],
+   "choices": [
+    "M1-C-0060"
+   ],
+   "checker": "Open the page on a CITY: scale bar, compass, title and legend must stand on it. Press L, B and D and read the page after each.",
+   "dependsOn": [
+    "M1-app-01",
+    "M1-app-06",
+    "M1-app-09",
+    "M1-host-04",
+    "M1-label-05",
+    "M1-ren-12",
+    "M1-con-11"
+   ],
+   "waitsFor": []
+  },
+  {
+   "sections": [
+    "ARCHITECTURE.md §8.5 l.15292 (plotsOnly, the view this overlay stands beside)",
+    "ARCHITECTURE.md §2.5 l.1136 (Plot, PlotBound)",
+    "V09 §5.1 l.3828 (the map region and the view bar)"
+   ],
+   "builds": "Two transient drawings on a canvas of their own above the map region, in the ink of the sheet's plot-line role, 1 px. (1) Hover: when a fine pointer rests on one plot for a frame, its outline is drawn; it goes when the pointer leaves the plot, the view moves or the pointer is not a hovering one. The plot is the one whose ring holds the point. (2) The switch 'plot lines' in the view bar, off at start and kept with the per-viewer view keys: while on, every plot boundary in the view box is drawn over the normal map, buildings kept. Rings come from the query kind plotRings of the read side, asked by view box, page by page, and kept until the view settles elsewhere; the hover tests against the rings already held and asks only when it holds none. The overlay follows a pan and a zoom with the same transform as the tiles. At the city band below 1 px per 1 m the switch is disabled with its reason, because the lines would fill the picture. Neither drawing is exported, saved or part of a digest. Keyboard: the switch is reached and toggled by keys; the hover has no keyboard form, the feature list gives the same plot. Its part is tested on shellFixture() of the contract.",
+   "interfaces": [
+    "app/src/plotlines/index.ts: plotLines(env: PlotLinesEnv): { part: ShellPart; hover(p: { x: number; y: number } | null): void; setOverlay(on: boolean): void }; interface PlotLinesEnv { rings(box: Box): Promise<readonly PlotRing[]>; transform(): { box: Box; pxPerM: number }; settled(f: () => void): () => void }",
+    "app/src/plotlines/find.ts: plotAt(rings: readonly PlotRing[], p: PointCm): PlotRing | null"
+   ],
+   "extends": [
+    "@plat/api:Query",
+    "@plat/api:PlotRing",
+    "@plat/model:Box",
+    "@plat/model:PointCm",
+    "@plat/app:mapPart",
+    "@plat/app:ShellPart",
+    "@plat/app:ShellContext",
+    "@plat/app:shellFixture"
+   ],
+   "creates": [
+    "@plat/app:plotLines",
+    "@plat/app:PlotLinesEnv",
+    "@plat/app:plotAt"
+   ],
+   "tests": [
+    {
+     "id": "find",
+     "what": "2 000 random points on a drawn town: plotAt answers the plot whose ring holds the point, or none; a shared edge takes the lower address",
+     "file": "plat/packages/app/test/plotlines/find.test.ts"
+    },
+    {
+     "id": "still",
+     "what": "the switch on and off, and 200 hovers: base tiles pixel-identical, model and placement digests unchanged, an export byte-identical",
+     "file": "plat/packages/testkit/test/app/plotlines/still.browser.test.ts"
+    },
+    {
+     "id": "follow",
+     "what": "a pan and a zoom with the switch on: every line within 1 px of the plot edge under it; the hover outline gone during the move",
+     "file": "plat/packages/testkit/test/app/plotlines/follow.browser.test.ts"
+    },
+    {
+     "id": "keys-axe",
+     "what": "the switch by keys alone; axe-core 0 serious or critical",
+     "file": "plat/packages/testkit/test/app/plotlines/still.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 changed tile pixels and 0 changed digests over 200 hovers and 20 switches",
+     "when": "here"
+    },
+    {
+     "bar": "the outline stands within 1 frame of the answer on 100 % of 50 hovers",
+     "when": "here"
+    },
+    {
+     "bar": "a picture with the switch on and one with a hovered plot filed under plat/docs/build/pictures/M1-app-11/ for 3 fixed seeds",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "plotsOnly, the view that hides the buildings -> M2b",
+    "selection of a plot -> M2a"
+   ],
+   "choices": [
+    "M1-C-0060"
+   ],
+   "checker": "Open both pictures. Mutant: draw the overlay into the tiles; still must fail. Mutant: take the nearest plot instead of the one that holds the point; find must fail.",
+   "id": "M1-app-11",
+   "title": "The plot outline on hover and the plot-lines overlay",
+   "dependsOn": [
+    "M1-app-01",
+    "M1-app-09",
+    "M1-host-04",
+    "M1-con-11"
+   ],
+   "waitsFor": []
+  },
+  {
+   "id": "M1-app-10",
+   "title": "The scripted tasks, keyboard-only, with axe-core",
+   "sections": [
+    "ARCHITECTURE.md §13.4 l.20667 (the scripted tasks and their action counts)",
+    "ARCHITECTURE.md §13.7 l.21053 (O16 (c), its fallback)",
+    "ARCHITECTURE.md §13.4 l.20671 (keyboard alone, axe-core on every screen)",
+    "V09 §7.1 l.4423 (T-V9-21)",
+    "V09 §3.1 l.1023 (boot)",
+    "ARCHITECTURE.md §16 l.22064 with §13.7 l.21053 (the M1 exit: the scripted tasks)",
+    "ARCHITECTURE.md §13.8 l.21085 (the app tasks in the PR tier on Chromium)"
+   ],
+   "builds": "Two things: the page put together, and the tasks run on it. src/main.ts of the app is the one place where the parts meet: it makes the PlatApi with the generation and tile worker bundles, builds the parts of M1-app-02 to M1-app-12, gives each the few functions it needs from another (show, newTown, blueprintOf by panelBlueprint, the tile worker's port for the compositor and for ApiHost.tiles, the label placer for tiles, and exportersFor of M1-host-09 with a canvas maker) and calls mountShell. It holds wiring only, under 200 lines. It uses createPublicApi and reportThisMap of the api package when those exports exist, else createPlatApi, so the public path and the report button turn on the day M1-host-07 lands. The tasks run in Chromium on the built app with a real CITY and a TOWN, each once by pointer and once by keyboard alone. (1) Copy a link: one action from the header; the link opens the same town in a second page, by equal digests. (2) Export a layered SVG: one action from the header plus the choice of format; the file parses and has its groups. (3) Change the coast side: one action in the basic panel, then Generate; the sea lies on the asked side. (4) See five variants of one kind: five presses of Generate, five seeds, equal settings. A task records its UI actions and the time from each action to the first visible answer; an answer is a changed control, the progress strip or the new picture. taskBook.json holds each task's allowed count; a task over it fails and names the shortcut to add. axe-core runs on every state a task passes through: empty, loading, town shown, each panel open, a refusal shown, a frozen view, both themes. Focus is checked after every key. The lost-connection, stop and refusal states are reached by stand-in workers. The run writes one JSON of counts, times and findings.",
+   "interfaces": [
+    "app/src/main.ts: startApp(root: HTMLElement, win: Window): Promise<Shell>",
+    "testkit/test/app/tasks/book.json: { id: string; actions: number; keys: string[] }[]",
+    "testkit/test/app/tasks/run.ts: runTask(page: Page, task: TaskRow, by: \"pointer\"|\"keys\"): Promise<{ actions: number; worstMs: number; ok: boolean; note?: string }> (test code)",
+    "testkit/test/app/tasks/axe.ts: axeOn(page: Page): Promise<{ serious: number; critical: number; ids: string[] }> (test code)"
+   ],
+   "extends": [
+    "@plat/app:mountShell",
+    "@plat/app:Shell",
+    "@plat/app:startPart",
+    "@plat/app:newTown",
+    "@plat/app:panelPart",
+    "@plat/app:reportPart",
+    "@plat/app:gazetteerPart",
+    "@plat/app:featuresPart",
+    "@plat/app:loadKeymap",
+    "@plat/app:bindKeymap",
+    "@plat/app:focusTrapFree",
+    "@plat/app:loadMessages",
+    "@plat/app:helpPart",
+    "@plat/app:filesPart",
+    "@plat/app:mapPart",
+    "@plat/api:createPlatApi",
+    "@plat/api:PlatApi",
+    "@plat/render:createTileWorker",
+    "@plat/render:obstacleSource",
+    "@plat/render:roleIndex",
+    "@plat/render:canvasBackend",
+    "@plat/labels:labelPlacer",
+    "@plat/api:ApiHost",
+    "@plat/api:spawnHost",
+    "@plat/api:exportersFor",
+    "@plat/app:furniturePart",
+    "@plat/app:viewSwitches",
+    "@plat/app:panelBlueprint"
+   ],
+   "creates": [
+    "@plat/app:startApp"
+   ],
+   "tests": [
+    {
+     "id": "O16(c)",
+     "what": "link, SVG, coast side and five variants by pointer: each within its stated actions, every response at most 1 s",
+     "file": "plat/packages/testkit/test/app/tasks/tasks.browser.test.ts"
+    },
+    {
+     "id": "EX-21",
+     "what": "the same four tasks by keyboard alone, focus visible at every step, and axe-core on 14 states: 0 serious or critical",
+     "file": "plat/packages/testkit/test/app/tasks/keyboard.browser.test.ts"
+    },
+    {
+     "id": "T-V9-21",
+     "what": "the shell part: axe-core on every panel in both themes and at 200 % scale: 0 serious or critical, no focus trap",
+     "file": "plat/packages/testkit/test/app/tasks/keyboard.browser.test.ts"
+    },
+    {
+     "id": "reach",
+     "what": "from the page start every enabled control is reached by Tab and arrows: 100 %",
+     "file": "plat/packages/testkit/test/app/tasks/keyboard.browser.test.ts"
+    },
+    {
+     "id": "same-town",
+     "what": "the digest of the town in the page equals the headless digest for the same recipe, 4 of 4 seeds",
+     "file": "plat/packages/testkit/test/app/tasks/tasks.browser.test.ts"
+    },
+    {
+     "id": "bindings",
+     "what": "each of the 17 key bindings changes the page it names, on the built app: 17 of 17",
+     "file": "plat/packages/testkit/test/app/tasks/keyboard.browser.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "4 of 4 tasks in their stated actions, every response at most 1 s",
+     "when": "pr",
+     "id": "O16(c)"
+    },
+    {
+     "bar": "4 of 4 tasks by keyboard alone; axe-core 0 serious or critical",
+     "when": "pr",
+     "id": "EX-21"
+    },
+    {
+     "bar": "axe-core 0 serious or critical on every panel, 0 focus traps",
+     "when": "pr",
+     "id": "T-V9-21"
+    }
+   ],
+   "defers": [
+    "recovering from a mistaken regenerate -> M2a",
+    "the ruler and the find-a-building task -> M3b"
+   ],
+   "dependsOn": [
+    "M1-app-01",
+    "M1-app-02",
+    "M1-app-03",
+    "M1-app-04",
+    "M1-app-05",
+    "M1-app-06",
+    "M1-app-07",
+    "M1-app-08",
+    "M1-app-09",
+    "M1-host-03",
+    "M1-host-04",
+    "M1-exp-01",
+    "M1-exp-02",
+    "M1-host-02",
+    "M1-ren-12",
+    "M1-ren-09",
+    "M1-label-06",
+    "M1-exp-03",
+    "M1-app-11",
+    "M1-host-09",
+    "M1-app-12"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0059",
+    "M1-C-0060",
+    "M1-C-0017"
+   ],
+   "checker": "Hide the focus ring and see EX-21 fail; make the link action two clicks and see O16(c) fail. Do the four tasks yourself with the mouse unplugged. Read main.ts: it holds wiring and no logic.",
+   "scopeNotes": {}
+  }
+ ]
+}

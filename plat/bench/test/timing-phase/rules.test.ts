@@ -22,10 +22,14 @@ import {
   WORK_PATH,
   type BarRecord,
   type BatchHarness,
+  type Exclusion,
   type FigureSpec,
+  type Group,
+  type Leg,
+  type Samples,
   type TimingsRecord,
 } from '../../src/timing-phase/index.js';
-import { fixtureContext, fixtureGroups, planted, removeScratch, S11_CALLS, stamp, type Plants } from './fixtures.js';
+import { fixtureContext, fixtureGroups, planted, PROD_LEG, removeScratch, S11_CALLS, stamp, type Plants } from './fixtures.js';
 
 afterAll(() => removeScratch());
 
@@ -74,6 +78,44 @@ describe('the ±15 % rule (§12.1; C-0082): the fusion and site bars carry a Nod
     expect(fusion?.factor).toBeCloseTo(1.125, 9);
     expect(fusion?.fallback).toContain('extramural growth stops at secondary');
     expect(fusion?.ladder).toBeNull(); // not a kernel bar
+  });
+
+  it('one seed excluded on one leg only: the record holds the two call counts and the rule text prints them; the same seeds on both legs, the text and the figure as without the counts', async () => {
+    // seeds 1, 2 and 3 of the fusion run, the call 100, 110 and 130 ms in Node and 5 ms more in Chromium's worker
+    const calls = new Map([[1, 100], [2, 110], [3, 130]]);
+    const leg = (name: Leg, out: number | null): Group => {
+      const kept = [...calls].filter(([seed]) => seed !== out).map(([, ms]) => ms);
+      // the first kept seed's call ran but the run did not reach the gate: nNode counts the call's pool, not the gate's
+      const samples: Samples = name === 'node' ? { 'fusion:gate': kept.slice(1).map(() => 80), 'fusion:call': kept } : { 'fusion:call': kept.map((ms) => ms + 5) };
+      const excluded: Exclusion[] = out === null ? [] : [{ seed: out, keys: Object.keys(samples), reached: null, missing: [], code: 'threw', message: 'planted' }];
+      return { id: `fusion:${name}`, plans: [{ label: `fusion ${name}`, leg: name, run: () => Promise.resolve({ stamp: stamp(), samples, excluded, ...(name === 'node' ? {} : { build: PROD_LEG }) }) }] };
+    };
+    const figureOf = async (nodeOut: number | null, chromiumOut: number | null) => {
+      const c = fixtureContext();
+      const groups = { ...fixtureGroups(), 'fusion:node': leg('node', nodeOut), 'fusion:chromium': leg('chromium-worker', chromiumOut) };
+      const o = await timingPhase(['--only', 'fusion'], { ...c, groups });
+      if (o.kind !== 'ran') throw new Error(o.kind);
+      return (JSON.parse(readFileSync(c.recordPath, 'utf8')) as TimingsRecord).rerun[0].bars[0].figures[0];
+    };
+    const text = (gap: string, side: string, checked: string): string => `the two legs differ by ${gap} % (${side} ± 15 %): the ${checked} figure is checked, both reported (§12.1; C-0082)`;
+
+    const whole = await figureOf(null, null);
+    expect(whole.excluded).toBeUndefined();
+    expect(whole.value).toBe(80);
+    expect(whole.crossEngine).toEqual({ node: 80, chromium: 80 * (115 / 110), gap: 5 / 110, checked: 'node', nNode: 3, nChromium: 3, rule: text('4.5', 'within', 'Node') });
+
+    // seed 1 lost in the worker: its median is seed 2's, as Node's; seed 1 lost in Node: Node's still seed 2's
+    const worker = await figureOf(null, 1);
+    expect(worker.excluded?.map((x) => [x.leg, x.seed])).toEqual([['chromium-worker', 1]]);
+    expect(worker.crossEngine).toEqual({ ...whole.crossEngine, nNode: 3, nChromium: 2, rule: `${text('4.5', 'within', 'Node')}; the legs' call medians stand on different seeds: Node n 3, Chromium worker n 2` });
+    const node = await figureOf(1, null);
+    expect(node.excluded?.map((x) => [x.leg, x.seed])).toEqual([['node', 1]]);
+    expect(node.crossEngine).toEqual({ ...whole.crossEngine, nNode: 2, nChromium: 3, rule: `${text('4.5', 'within', 'Node')}; the legs' call medians stand on different seeds: Node n 2, Chromium worker n 3` });
+
+    // the same seed lost on both legs: like with like, nothing to print
+    const both = await figureOf(3, 3);
+    expect(both.excluded).toHaveLength(2);
+    expect(both.crossEngine).toMatchObject({ nNode: 2, nChromium: 2, gap: 5 / 100, rule: text('5.0', 'within', 'Node') });
   });
 
   it('a missing Chromium leg leaves the gate unmeasured (never judged on Node alone)', async () => {
@@ -170,8 +212,9 @@ describe("C-0098: every kernel bar's miss row names the ladder's next step", () 
       expect(x?.ladder?.next).toMatch(/^one optimisation pass — a T-fix round of the owning item, re-measured in T2 \(C-0080\); then /);
       expect(x?.ladder?.next).toMatch(branch);
       expect(x?.ladder?.steps[2]).toMatch(third);
-      // the row's own miss rule (the skeleton's is §3.8's repair pass and downgrades; C-0440 (7)) beside C-0098's ladder
-      expect(x?.fallback).toMatch(id === 'skeleton' ? /^one repair pass, then the downgrades become the defaults \(§3\.8\)/ : /^C-0098's ladder/);
+      // the row's own miss rule is the ladder on every kernel bar: §3.8's downgrades as the default paths answer a miss
+      // of the corpus rates, never of the skeleton's median (C-0530)
+      expect(x?.fallback).toMatch(/^C-0098's ladder/);
       expect(x?.appliedBy).toBe(x?.code);
     };
     check('insert', 2, /≤ 2×: the measured cost carried into its §12\.4 row/, /D-18/);

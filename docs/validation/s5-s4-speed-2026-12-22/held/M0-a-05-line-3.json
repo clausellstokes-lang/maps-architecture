@@ -1,0 +1,9 @@
+{
+ "id": "M0-a-05",
+ "what": "line 3 of the first draft: only if the exact pass everywhere fails (with M0-a-03 s3 and M0-a-08 s7 line 1)",
+ "line": {
+  "line": "LINE 3 — a scratch overlay re-walks its faces after EVERY segment and nothing reads them before the last.",
+  "evidence": "arr/winding.ts `buildOverlay` inserts segment by segment; rewalk is 42 % of its time on a flat CITY wall and 77 % where the wall's 40 m re-offset runs (relief-60 seed 1: 87 of 114 s). The insertion reads no level-0 face record (recordHolding and finerNear ask level n + 1, which a scratch arena has not).",
+  "required_change": "insertChain leaves step 5 out on an arena that carries M0-a-03's scratch index (`Plat.light` in the patch), and `rollback` re-enters no index item there. No other caller changes. PIN: on such an arena the faces table stays empty and every edge, row, link and warning equals the full path's on the overlay families; on any other arena rewalk still runs (a census of the callers). SEAM: M0-a-08's round reads the faces once at the end; until it lands no arena carries the scratch index and this line is idle."
+ }
+}

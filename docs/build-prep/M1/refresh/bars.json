@@ -1,0 +1,1208 @@
+{
+ "bars": [
+  {
+   "id": "T13-1",
+   "bar": "0 sky allocations at TOWN and with the setting off; ground digest equals the realism golden",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19258",
+   "clause": 96
+  },
+  {
+   "id": "T14-1",
+   "bar": "TOWN existence draw within +/- 3 s.e. over 1 000 seeds, never 1; sewers true on 100 % of CITY and METROPOLIS (the hidden-render clause is M6-U)",
+   "tier": "PR; S0 draws nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19275",
+   "clause": 96
+  },
+  {
+   "id": "T16-4",
+   "bar": "raster detour factor against the way-graph Dijkstra within its band on B-CITY (default 1.3; band unnumbered)",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19287",
+   "clause": 96
+  },
+  {
+   "id": "T23-1",
+   "bar": "every table cell has provenance.source and its extension marker (registry test; the parity clauses are M2b)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19322",
+   "clause": 96
+  },
+  {
+   "id": "T43-1",
+   "bar": "frontJitterCm 0 or in its range; receded share within +/- 0.05 of the law",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19461",
+   "clause": 96
+  },
+  {
+   "id": "T43-2",
+   "bar": "row front chains at h along the normal within 0.71 cm",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19464",
+   "clause": 96
+  },
+  {
+   "id": "T43-3",
+   "bar": "0 recessions in (0, attractCm + 1 cm); a lower minM refused",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19466",
+   "clause": 96
+  },
+  {
+   "id": "T43-4",
+   "bar": "MFCG preset recessions 4.8 m and 2 m",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19467",
+   "clause": 96
+  },
+  {
+   "id": "T43-5",
+   "bar": "front jitter kept by a designation change; every front reproduced",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19468",
+   "clause": 96
+  },
+  {
+   "id": "T45-1",
+   "bar": "thin castle claims bloated; compactness >= 0.75; 0 restarts",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19472",
+   "clause": 96
+  },
+  {
+   "id": "T54-1",
+   "bar": "raised under-copy = base offset x class ratio 1 / 2 / 0.6 on 100 % of footprints",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19482",
+   "clause": 96
+  },
+  {
+   "id": "T55-1",
+   "bar": "horizontal spine first for trees of <= 64 leaves; candidates view-independent",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.19484",
+   "clause": 96
+  },
+  {
+   "id": "T111-2",
+   "bar": "0 generated oases off an arid site",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.20292",
+   "clause": 96
+  },
+  {
+   "id": "T111-3",
+   "bar": "river, lake, coast rates at the arid row: exact binomial at 0.01, >= 200 towns per kind",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.20294",
+   "clause": 96
+  },
+  {
+   "id": "T111-5",
+   "bar": "climate dry cells off: byte-identical (pin item111.water)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21103; ARCHITECTURE.md §13.2 l.20296",
+   "clause": 96
+  },
+  {
+   "id": "T46-1",
+   "bar": "main gates = the reduced N1 exactly; exactly wall.smoothPasses passes",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21104; ARCHITECTURE.md §13.2 l.19475",
+   "clause": 97
+  },
+  {
+   "id": "T47-1",
+   "bar": "seeded districts below the median area on >= 90 % of B-CITY seeds",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21104; ARCHITECTURE.md §13.2 l.19477",
+   "clause": 97
+  },
+  {
+   "id": "T20-7",
+   "bar": "0 derived facts contradicting a dossier fact",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19604",
+   "clause": 98
+  },
+  {
+   "id": "T20-11",
+   "bar": "every door and HostContext field optional (schema)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19610",
+   "clause": 98
+  },
+  {
+   "id": "T20-12",
+   "bar": "derivation rows run on the fixtures and on a blueprint roster",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19610",
+   "clause": 98
+  },
+  {
+   "id": "T20-13",
+   "bar": "factTier reads dossier / declared / map on exactly the stated paths",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19612",
+   "clause": 98
+  },
+  {
+   "id": "T73-1",
+   "bar": "0 tier-6 omissions of dossier records (B-DOSSIER-lite: 9 births x 5 seeds)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19645",
+   "clause": 98
+  },
+  {
+   "id": "T73-2",
+   "bar": "population within +/- 5 %",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19645",
+   "clause": 98
+  },
+  {
+   "id": "T73-3",
+   "bar": "residential count inside the housing range",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19646",
+   "clause": 98
+  },
+  {
+   "id": "T73-4",
+   "bar": "every collective count inside its range",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19646",
+   "clause": 98
+  },
+  {
+   "id": "T73-5",
+   "bar": "walls exactly when the bucket holds one; gates inside the range",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19647",
+   "clause": 98
+  },
+  {
+   "id": "T73-6",
+   "bar": "every quarter name on exactly one district or reported",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19648",
+   "clause": 98
+  },
+  {
+   "id": "T73-7",
+   "bar": "mean household band within one band",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19648",
+   "clause": 98
+  },
+  {
+   "id": "T73-8",
+   "bar": "cross-engine digest identical",
+   "tier": "nightly five-engine",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19649",
+   "clause": 98
+  },
+  {
+   "id": "T73-9",
+   "bar": "three refusal births refused E_RUNG_UNAVAILABLE",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19650",
+   "clause": 98
+  },
+  {
+   "id": "T77-1",
+   "bar": "a partner bearing unmoved by unrelated facts (slice clause; weights M2b)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19660",
+   "clause": 98
+  },
+  {
+   "id": "T81-2",
+   "bar": "population 150 000 refused at creation (absorb clause M3a)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19674",
+   "clause": 98
+  },
+  {
+   "id": "T85-1",
+   "bar": "hostile names inert in every exporter",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19686",
+   "clause": 98
+  },
+  {
+   "id": "T85-2",
+   "bar": "0 occurrences of the host seed",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21105; ARCHITECTURE.md §13.2 l.19688",
+   "clause": 98
+  },
+  {
+   "id": "T88-1",
+   "bar": "empty staged rows change no model digest, each reader from its stage's milestone",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21106; ARCHITECTURE.md §13.2 l.19677",
+   "clause": 99
+  },
+  {
+   "id": "T20-10",
+   "bar": "every map-fact family covered by a derivation row",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21107; ARCHITECTURE.md §13.2 l.19608",
+   "clause": 100
+  },
+  {
+   "id": "T73-10",
+   "bar": "every enumeration value has a row or the declared fallback; unmapped_word 0",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21107; ARCHITECTURE.md §13.2 l.19652",
+   "clause": 100
+  },
+  {
+   "id": "T65-7",
+   "bar": "geology and relief shares within +/- 3 s.e. over 1 000 seeds per class (sky island M4)",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21108; ARCHITECTURE.md §13.2 l.19512",
+   "clause": 101
+  },
+  {
+   "id": "T116-1",
+   "bar": "0 stops reachable beyond the zoom-out limit",
+   "tier": "PR; sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21137; ARCHITECTURE.md §13.2 l.20374",
+   "clause": 102
+  },
+  {
+   "id": "T116-2",
+   "bar": "first view unchanged by the limit",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21137; ARCHITECTURE.md §13.2 l.20378",
+   "clause": 102
+  },
+  {
+   "id": "T116-4",
+   "bar": "every export inside the limit bounds",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21137; ARCHITECTURE.md §13.2 l.20380",
+   "clause": 102
+  },
+  {
+   "id": "T119-1",
+   "bar": "targets of §12.3 and §12.5 reported met or missed; gates nothing",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §13.8 l.21144; ARCHITECTURE.md §13.2 l.20409",
+   "clause": 49
+  },
+  {
+   "id": "T119-2",
+   "bar": "every one-time wait M1 lands: p95 <= 10 000 ms",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §13.8 l.21144; ARCHITECTURE.md §13.2 l.20411",
+   "clause": 49
+  },
+  {
+   "id": "T-RIG-1",
+   "bar": "a missing file or unreadable row stops the CLI naming it",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21167; ARCHITECTURE.md §13.5 l.20848",
+   "clause": 103
+  },
+  {
+   "id": "T-RIG-2",
+   "bar": "same inputs give the same report bytes",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21167; ARCHITECTURE.md §13.5 l.20850",
+   "clause": 103
+  },
+  {
+   "id": "T-RIG-3",
+   "bar": "a record with a missing field or a seed list changed after render is refused (with the first panel)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21167; ARCHITECTURE.md §13.6 l.21013",
+   "clause": 103
+  },
+  {
+   "id": "T-RIG-4",
+   "bar": "empty units skipped and counted; skip share > 10 % enters known-defects",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21167; ARCHITECTURE.md §13.7 l.21070",
+   "clause": 103
+  },
+  {
+   "id": "T-RIG-5",
+   "bar": "an empty suite fails naming itself; over budget by > 10 % fails",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21167; ARCHITECTURE.md §13.8 l.21186",
+   "clause": 103
+  },
+  {
+   "id": "EP-02",
+   "bar": "S0 at a band floor, one building, THORP to the cap: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9773",
+   "clause": 104
+  },
+  {
+   "id": "EP-03",
+   "bar": "sewer feature on / off / missing per rung: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9774",
+   "clause": 104
+  },
+  {
+   "id": "EP-07",
+   "bar": "S7b with zero capacity, one district, a homeless claim: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9778",
+   "clause": 104
+  },
+  {
+   "id": "EP-08",
+   "bar": "S10a with an empty allocation or one block: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9779",
+   "clause": 104
+  },
+  {
+   "id": "EP-09",
+   "bar": "S10b with no class or no item (S10b's M1 share is open: GAP-25): stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9780",
+   "clause": 104
+  },
+  {
+   "id": "EP-13",
+   "bar": "S13a with no nameable feature or one district: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9784",
+   "clause": 104
+  },
+  {
+   "id": "EP-20",
+   "bar": "island, fjord and narrow-valley fixtures: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9791",
+   "clause": 104
+  },
+  {
+   "id": "EP-21",
+   "bar": "barriers closing gate arcs: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9792",
+   "clause": 104
+  },
+  {
+   "id": "EP-23",
+   "bar": "steepest ground, S5b / S5c part: stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9794",
+   "clause": 104
+  },
+  {
+   "id": "EP-25",
+   "bar": "river-only harbour (harbour milestone open: GAP-31): stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9796",
+   "clause": 104
+  },
+  {
+   "id": "EP-26",
+   "bar": "no seat for a dossier element (S10b share open: GAP-25): stated outcome, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9797",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-01",
+   "bar": "lists at the cap within figures + 25 %; 0 allocation failures [milestone PLAUSIBLE]",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15984",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-02",
+   "bar": "degenerate draws left out and counted; 0 errors [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15985",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-05",
+   "bar": "0 masses closed across a drawn way [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15988",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-07",
+   "bar": "an empty frame exports a valid file (SVG, PNG) [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15990",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-08",
+   "bar": "0 stops beyond the limit on the sweep [milestone PLAUSIBLE]",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15991",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-09",
+   "bar": "instances below one spacing give the empty set (base rungs) [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15992",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-11",
+   "bar": "labels x M1 features: 0 collisions [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §8.11 l.15994",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-13",
+   "bar": "degenerate label entities: digests stable [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §9.7 l.16434",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-14",
+   "bar": "spine ladder rungs counted; 0 errors (generation part) [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §9.7 l.16435",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-15",
+   "bar": "one-district and few-building maps keep title and furniture [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §9.7 l.16436",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-18",
+   "bar": "label kinds admitted and ordered as stated: at M1 the `landmark` row only (the other kinds with their milestones) [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §9.7 l.16439",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-19",
+   "bar": "SVG and PNG part of the format edges [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §11.6 l.18122",
+   "clause": 104
+  },
+  {
+   "id": "O12(a)",
+   "bar": "drawn feature >= 2 px; area-label cap height >= 7 px",
+   "tier": "nightly (B-ZOOM); panel strip 6 / 7 / 8 px",
+   "source": "ARCHITECTURE.md §13.7 l.21044",
+   "clause": 105
+  },
+  {
+   "id": "O13(a)",
+   "bar": "spine turns <= 45 deg over any label-length window",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §13.7 l.21045",
+   "clause": 105
+  },
+  {
+   "id": "O13(c)",
+   "bar": "named feature within 250 m",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.7 l.21046",
+   "clause": 105
+  },
+  {
+   "id": "O14(e)",
+   "bar": "perimeter area / frame area within 0.06-0.25",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.7 l.21050",
+   "clause": 105
+  },
+  {
+   "id": "requested-features",
+   "bar": "degraded (tiers 4-5) <= 5 %; tier-6 omissions 0 (§16)",
+   "tier": "PR; nightly",
+   "source": "ARCHITECTURE.md §13.7 l.21052",
+   "clause": 63
+  },
+  {
+   "id": "O16(c)",
+   "bar": "link, SVG, coast side, variants in the stated actions; every response <= 1 s",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.7 l.21053",
+   "clause": 81
+  },
+  {
+   "id": "R12-1",
+   "bar": "p95 of T/L(B) <= 1.10 at every size, TOWN and CITY",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18768",
+   "clause": 67
+  },
+  {
+   "id": "R12-2",
+   "bar": "pool passes R12-1, beats one worker, identical digests at sizes 0-3",
+   "tier": "timing phase; milestone",
+   "source": "ARCHITECTURE.md §12.10 l.18769",
+   "clause": 67
+  },
+  {
+   "id": "R12-3",
+   "bar": "no confirmed outlier above 1.25 x the law",
+   "tier": "nightly screen; timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18770",
+   "clause": 83
+  },
+  {
+   "id": "R12-6",
+   "bar": "first map p95 within its law + 10 %, TOWN and CITY",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18773",
+   "clause": 82
+  },
+  {
+   "id": "R12-7",
+   "bar": "settle <= 150 ms at CITY (<= 250 ms METROPOLIS at M2b), reference and low-end devices",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18774",
+   "clause": 82
+  },
+  {
+   "id": "R12-16",
+   "bar": "S13b <= 2 ms per stop; label composition <= 3 ms per tile",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18783",
+   "clause": 68
+  },
+  {
+   "id": "R12-19",
+   "bar": "SVG <= 650 B per building; A2 300 dpi PNG <= 10 s",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18786",
+   "clause": 93
+  },
+  {
+   "id": "R12-20",
+   "bar": "every settle in bound during an A2 export; PNG byte-identical",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18787",
+   "clause": 86
+  },
+  {
+   "id": "R12-21",
+   "bar": "stamp tiles <= 5 ms per worker per session",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18788",
+   "clause": 87
+  },
+  {
+   "id": "R12-25",
+   "bar": "<= 40 MB TOWN, <= 110 MB CITY",
+   "tier": "milestone",
+   "source": "ARCHITECTURE.md §12.10 l.18792",
+   "clause": 91
+  },
+  {
+   "id": "R12-26",
+   "bar": "export peak within the stated figure + 25 % (2.6 / 10 MB)",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18793",
+   "clause": 90
+  },
+  {
+   "id": "R12-31",
+   "bar": "p95 <= 10 000 ms per wait landed at M1 (generate, export)",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §12.10 l.18798",
+   "clause": 49
+  },
+  {
+   "id": "EX-01",
+   "bar": "D-5 first run: 30 MFCG and 9 FTG pairs with the strips; recorded, not gating",
+   "tier": "human sitting",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 62
+  },
+  {
+   "id": "EX-02",
+   "bar": "plots with access 100 % on B-CITY-lite",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 64
+  },
+  {
+   "id": "EX-03",
+   "bar": "population +/- 5 % on B-CITY-lite (>= 95 % of seeds, §13.5)",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 65
+  },
+  {
+   "id": "EX-04",
+   "bar": "fusion gate on river, coast and relief: <= 100 ms at CITY, inside the NG and MFCG bands",
+   "tier": "nightly; timing phase",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 66
+  },
+  {
+   "id": "EX-05",
+   "bar": "street-edge recoverability >= MFCG - 0.03 (0.840 / 0.720 / 0.494)",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 69
+  },
+  {
+   "id": "EX-06",
+   "bar": "contrast matrix: every pair at its floor (label floor 40 / 50)",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 69
+  },
+  {
+   "id": "EX-07",
+   "bar": "ink symbolisation census: outline share <= 25 %, joins >= 99.9 %, widths +/- 15 %",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 69
+  },
+  {
+   "id": "EX-08",
+   "bar": "label counts: the city cut labelled, +/- 1 of 9 / 12 / 18; 0 collisions",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 69
+  },
+  {
+   "id": "EX-09",
+   "bar": "hairline fidelity +/- 0.1 px",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 69
+  },
+  {
+   "id": "EX-10",
+   "bar": "role continuity across ink's city to district switch: mean roof and mean ground dE2000 < 2",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064; ARCHITECTURE.md §8.2 l.14703",
+   "clause": 70
+  },
+  {
+   "id": "EX-11",
+   "bar": "placement digests identical on Node x86 and five engines",
+   "tier": "PR; nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 71
+  },
+  {
+   "id": "EX-12",
+   "bar": "walled and ribbon share in MFCG's band (0.747-1, 0.769-1, 0.785-1; 0.502-0.910, 0.496-0.777, 0.395-0.615 at sizes 40, 80, 130)",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 72
+  },
+  {
+   "id": "EX-13",
+   "bar": "between-seed dispersion >= 3.29 / 3.48 / 3.36 z",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 73
+  },
+  {
+   "id": "EX-14",
+   "bar": "B-EDIT-lite identity: >= 99.9 % of addresses kept",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 74
+  },
+  {
+   "id": "EX-15",
+   "bar": "document size <= 320 B per building at CITY",
+   "tier": "milestone",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 75
+  },
+  {
+   "id": "EX-16",
+   "bar": "save, load, save byte-identical on B-CITY-lite",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 76
+  },
+  {
+   "id": "EX-17",
+   "bar": "an earlier-version document opens as a frozen view, no mismatch message",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 77
+  },
+  {
+   "id": "EX-18",
+   "bar": "control-continuity sweep: 21 steps x 50 seeds, reversal <= 2 s.e.",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 78
+  },
+  {
+   "id": "EX-19",
+   "bar": "parity report by the band rule, 0 failing target rows",
+   "tier": "nightly; milestone",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 79
+  },
+  {
+   "id": "EX-20",
+   "bar": "SeamContract on 100 % of districts",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 80
+  },
+  {
+   "id": "EX-21",
+   "bar": "scripted tasks keyboard-only; axe-core 0 serious or critical",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 81
+  },
+  {
+   "id": "EX-22",
+   "bar": "re-raster <= 12 ms per 1 000 buildings at the district band",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 82
+  },
+  {
+   "id": "EX-23",
+   "bar": "query round trip p95 <= 16 ms; <= 4 ms of worker time",
+   "tier": "timing phase",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 84
+  },
+  {
+   "id": "EX-24",
+   "bar": "sliced-raster census: sliced and whole tiles identical",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 85
+  },
+  {
+   "id": "EX-25",
+   "bar": "sliced-placement census identical; the export's placement in class 4 steps",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 86
+  },
+  {
+   "id": "EX-26",
+   "bar": "stamp-tile seams: 0 pairs closer than r0 over 256 arrangements",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 87
+  },
+  {
+   "id": "EX-27",
+   "bar": "pin-pass B-ZOOM fixture: two pins brought to overlap, 0 collisions, the later reported hidden",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 88
+  },
+  {
+   "id": "EX-28",
+   "bar": "harbour route / least-cost path p99 <= 1.5 on walled coastal seeds",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 89
+  },
+  {
+   "id": "EX-29",
+   "bar": "font-feature test on every bundled label face",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 92
+  },
+  {
+   "id": "EX-30",
+   "bar": "ink palette inside its targets: paper luma 226-244 and warmth 20-50 (36 +/- 2 shipped), ink luma <= 45 and warmth 15-25, plate chroma 20-30",
+   "tier": "nightly (B-ZOOM)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 94
+  },
+  {
+   "id": "EX-31",
+   "bar": "F-LAST host fault-injection suite green, the net OFF in CI",
+   "tier": "PR (tier PLAUSIBLE)",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 154
+  },
+  {
+   "id": "EX-32",
+   "bar": "lastResort.budgetPer10k's first value measured on M1's first towns",
+   "tier": "measurement",
+   "source": "ARCHITECTURE.md §16 l.22064",
+   "clause": 156
+  },
+  {
+   "id": "T-V12-1",
+   "bar": "refuses what must not cross",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3153",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-2",
+   "bar": "band arithmetic",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3154",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-3",
+   "bar": "one implementation; recoverability within 0.01",
+   "tier": "research-side",
+   "source": "V12-calibration.md §7.1 l.3155",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-4",
+   "bar": "our input equals our export",
+   "tier": "PR; nightly",
+   "source": "V12-calibration.md §7.1 l.3156",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-5",
+   "bar": "like with like",
+   "tier": "nightly",
+   "source": "V12-calibration.md §7.1 l.3157",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-6",
+   "bar": "recorded MFCG measurements reproduced, R4 within 0.02",
+   "tier": "research-side",
+   "source": "V12-calibration.md §7.1 l.3158",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-7",
+   "bar": "byte-identical reports on two hosts",
+   "tier": "nightly",
+   "source": "V12-calibration.md §7.1 l.3159",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-16",
+   "bar": "seed check vectors and the collision rule",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3168",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-17",
+   "bar": "panels: 20 of 30, 2 of 3 per rung",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3169",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-18",
+   "bar": "blind renders",
+   "tier": "milestone",
+   "source": "V12-calibration.md §7.1 l.3170",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-19",
+   "bar": "the sitting page, axe-core 0 serious",
+   "tier": "research-side harness",
+   "source": "V12-calibration.md §7.1 l.3171",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-20",
+   "bar": "register check green",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3172",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-22",
+   "bar": "drift declared",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3174",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-29",
+   "bar": "V12 §6 budgets, M1 rows",
+   "tier": "milestone",
+   "source": "V12-calibration.md §7.1 l.3181",
+   "clause": 185
+  },
+  {
+   "id": "T-V12-32",
+   "bar": "enclosures and way classes, MFCG clauses",
+   "tier": "research-side",
+   "source": "V12-calibration.md §7.1 l.3184",
+   "clause": 95
+  },
+  {
+   "id": "T-V12-42",
+   "bar": "harness at its limits, M1 rows",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3194",
+   "clause": 55
+  },
+  {
+   "id": "T-V12-43",
+   "bar": "features under the parity presets, M1 features",
+   "tier": "nightly",
+   "source": "V12-calibration.md §7.1 l.3195",
+   "clause": 55
+  },
+  {
+   "id": "T-V12-44",
+   "bar": "item 111 wired: T111-2, T111-3, T111-5",
+   "tier": "PR; nightly",
+   "source": "V12-calibration.md §7.1 l.3196",
+   "clause": 55
+  },
+  {
+   "id": "T-V12-48",
+   "bar": "item 116: view.limitStop",
+   "tier": "nightly",
+   "source": "V12-calibration.md §7.1 l.3200",
+   "clause": 55
+  },
+  {
+   "id": "T-V12-50",
+   "bar": "wait timer at TOWN and CITY",
+   "tier": "timing phase",
+   "source": "V12-calibration.md §7.1 l.3202",
+   "clause": 49
+  },
+  {
+   "id": "T-V12-51",
+   "bar": "sittings follow J122",
+   "tier": "PR",
+   "source": "V12-calibration.md §7.1 l.3203",
+   "clause": 95
+  },
+  {
+   "id": "EP-01",
+   "bar": "degenerate geometry at the stages M1 adds (S0, S2, S7, S9 to S11, S13a): refused and laddered, 0 per 1 000",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9772",
+   "clause": 104
+  },
+  {
+   "id": "EP-04",
+   "bar": "S5b with no new primary owed, S5c with no seed: stated outcome, 0 per 1 000 (CITY fixtures landed at M0; the rung and preset sweep from M1)",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9775",
+   "clause": 104
+  },
+  {
+   "id": "EP-05",
+   "bar": "S5d on a face its reserves cover: stated outcome, 0 per 1 000 (CITY fixture landed at M0; the sweep from M1)",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9776",
+   "clause": 104
+  },
+  {
+   "id": "EP-06",
+   "bar": "S6 on one coarse face or a degenerate face: stated outcome, 0 per 1 000 (CITY fixtures landed at M0; the sweep from M1)",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9777",
+   "clause": 104
+  },
+  {
+   "id": "EP-18",
+   "bar": "an empty or contradictory table row, a pack with no names: stated outcome, 0 per 1 000 [milestone PLAUSIBLE; save, undo and migrate parts later]",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9789",
+   "clause": 104
+  },
+  {
+   "id": "EP-22",
+   "bar": "the inner moat on an arid site with no river takes the dry ditch, reported W_MOAT_DRY: 0 per 1 000 (moat `all` M3a) [milestone PLAUSIBLE]",
+   "tier": "PR; rung and preset sweep nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21165; ARCHITECTURE.md §4.13 l.9793",
+   "clause": 104
+  },
+  {
+   "id": "T-ER-16",
+   "bar": "names, generation part: a feature with no word row takes the plain word; a dossier name kept on collision (B-EDIT part M2a) [milestone PLAUSIBLE]",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21166; ARCHITECTURE.md §9.7 l.16437",
+   "clause": 104
+  },
+  {
+   "id": "EX-33",
+   "bar": "cost-model slope <= 1.15 linear, <= 1.25 n log n, nine sizes x five seeds (METROPOLIS reported, gating M2b)",
+   "tier": "nightly (timing phase)",
+   "source": "ARCHITECTURE.md §13.2 l.19060",
+   "clause": 186
+  },
+  {
+   "id": "EX-34",
+   "bar": "F-WORK hit rate at a band top <= its bottom + 1 per 1 000 batches",
+   "tier": "nightly (timing phase)",
+   "source": "ARCHITECTURE.md §13.2 l.19066",
+   "clause": 108
+  },
+  {
+   "id": "EX-35",
+   "bar": "the stored market.siting portRef equals the recomputed median on every B-CITY harbour seed: 0 differences",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.2 l.19088",
+   "clause": 106
+  },
+  {
+   "id": "EX-36",
+   "bar": "per-stage model digests and derived-complete digests identical on five engines, workers on and off, pool sizes 0 and 3",
+   "tier": "nightly five-engine",
+   "source": "ARCHITECTURE.md §13.3 l.20634",
+   "clause": 190
+  },
+  {
+   "id": "EX-37",
+   "bar": "golden suite 12 seeds x 3 rungs x 4 water settings: 0 undeclared moves",
+   "tier": "PR; nightly",
+   "source": "ARCHITECTURE.md §13.3 l.20551; ARCHITECTURE.md §13.8 l.21085",
+   "clause": 21
+  },
+  {
+   "id": "EX-38",
+   "bar": "PR tier <= 15 min on 8 cores, over by > 10 % fails",
+   "tier": "PR",
+   "source": "ARCHITECTURE.md §13.8 l.21085",
+   "clause": 121
+  },
+  {
+   "id": "EX-39",
+   "bar": "nightly tier <= 4 h on 16 cores, over by > 10 % fails; its timing phase <= 20 min",
+   "tier": "nightly",
+   "source": "ARCHITECTURE.md §13.8 l.21086",
+   "clause": 122
+  },
+  {
+   "id": "EX-40",
+   "bar": "milestone tier <= 12 h on 16 cores, over by > 10 % fails",
+   "tier": "milestone",
+   "source": "ARCHITECTURE.md §13.8 l.21087",
+   "clause": 187
+  },
+  {
+   "id": "EX-41",
+   "bar": "hard invariants 0 per 1 000 cities on B-CITY, soft inside their bands",
+   "tier": "PR (B-CITY-lite); nightly",
+   "source": "ARCHITECTURE.md §13.2 l.19046",
+   "clause": 20
+  },
+  {
+   "id": "T-V9-1",
+   "bar": "the empty state, shell part: first map within §12.5's law + 100 ms",
+   "tier": "PR; timing phase",
+   "source": "V09-application.md §7 l.4403",
+   "clause": 37
+  },
+  {
+   "id": "T-V9-15",
+   "bar": "every code M1 can emit has a catalogue row",
+   "tier": "PR",
+   "source": "V09-application.md §7 l.4417",
+   "clause": 37
+  },
+  {
+   "id": "T-V9-21",
+   "bar": "accessibility, shell part: axe-core 0 serious or critical",
+   "tier": "PR",
+   "source": "V09-application.md §7 l.4423",
+   "clause": 37
+  },
+  {
+   "id": "T-V9-76",
+   "bar": "the zoom-out limit on screen, but its edit, village and crisis clauses: 0 stops beyond it",
+   "tier": "PR",
+   "source": "V09-application.md §7 l.4478",
+   "clause": 48
+  },
+  {
+   "id": "T-V11-0",
+   "bar": "the shipped sources compile: 0 failures",
+   "tier": "PR",
+   "source": "V11-content.md §7.1 l.5090",
+   "clause": 159
+  },
+  {
+   "id": "T-V11-1",
+   "bar": "registry closure and readers over the base's stages (C0)",
+   "tier": "PR",
+   "source": "V11-content.md §7.1 l.5091",
+   "clause": 159
+  },
+  {
+   "id": "T-V11-3",
+   "bar": "every reference resolves: 0 dangling (C0)",
+   "tier": "PR",
+   "source": "V11-content.md §7.1 l.5093",
+   "clause": 159
+  },
+  {
+   "id": "T-V11-9",
+   "bar": "provenance grammar on 100 % of cells (C0)",
+   "tier": "PR",
+   "source": "V11-content.md §7.1 l.5099",
+   "clause": 159
+  },
+  {
+   "id": "T-V11-10",
+   "bar": "two compiles on two hosts byte-identical",
+   "tier": "nightly",
+   "source": "V11-content.md §7.1 l.5100",
+   "clause": 56
+  },
+  {
+   "id": "T-V11-11",
+   "bar": "clean-room scan of the M1 rows: 0 unreviewed hits",
+   "tier": "PR",
+   "source": "V11-content.md §7.1 l.5101",
+   "clause": 36
+  },
+  {
+   "id": "T-V11-38",
+   "bar": "item 111's rows in range and its pin byte-identical on 200 seeds per rung",
+   "tier": "PR; suite nightly",
+   "source": "V11-content.md §7.4 l.5150",
+   "clause": 47
+  },
+  {
+   "id": "T-V11-44",
+   "bar": "(a) the base settings row equals the base's constants; (b) perf.qualitySpend empty and well-formed: 100 % ((c) with its kinds)",
+   "tier": "PR",
+   "source": "V11-content.md §7.4 l.5156",
+   "clause": 48
+  },
+  {
+   "id": "T-V14-16",
+   "bar": "0 drawable kinds without a ZDecl (the registry's base clause)",
+   "tier": "PR",
+   "source": "V14-sites.md §7 l.2961; ARCHITECTURE.md §2.8 l.3782",
+   "clause": 198
+  },
+  {
+   "id": "T-V14-32",
+   "bar": "registry additions appended, never inserted: every golden byte-identical before and after",
+   "tier": "PR",
+   "source": "V14-sites.md §7 l.2977",
+   "clause": 195
+  }
+ ]
+}
