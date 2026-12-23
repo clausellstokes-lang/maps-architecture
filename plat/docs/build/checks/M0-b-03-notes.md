@@ -594,3 +594,124 @@ brief's rule. "Survivor" means a targeted mutant of this check that the item's N
 | S9-c1 | **LINE 3's pin holds the fault seam, not a real refused read (survivor L3-M5).** `tryCandidate` reads `const unread = !kc.ok \|\| run.faults.needleReadFailsAt === run.needleReads`. With the real branch put back to the old line (`if (!kc.ok) continue;`) and only the test fault refusing, `needle.test.ts` (15 / 15) and NEAR (207 / 207) stay green: no test makes a child's kerb read really refuse inside the needle floor. The source line is right by reading, and the brief prescribes the seam as the pin's form (no stage, runner or bench sets it; a real refusal is met 0 times in 5 008 needle reads at CITY), so this is a deliberate-writer escape, not a fail. | A case whose child's kerb read really refuses in the needle floor (round 2B's lay makes the refusal the door's own, so a construction that refuses on demand comes with it): the cut refused `kerb-unread`. | with round 2B (M0-a-09 S22 / S23), else M4 |
 | S9-c2 | **Integrated CITY 4 moves under LINE 2, beyond the brief's prototype list (1, 3, 20, 38).** Lanes 1 373 → 1 375, blocks 1 310 = 1 310, root and records moved (`deep:cut` 113 → 115, `deep:refused:none` 13 → 11); S8 refused nowhere, `unresolved` 0, the seam-portals row holds. C-0570 (2) declares it. The check's attribution (one sub-change off per mirror): with the `own` exemption of the ladder's `slideEnd` alone dropped the run equals the before; with `pastCm` not written, or the tip read on the full gap, it equals the after — the move is LINE 2 (b), a deep spine that lost its rung to the rounding keeping it. With `ladder.ts` and `portals.ts` of the base under the round's `bentCutFabric.ts`, integrated 1, 2, 3, 4, 5, 20 and 23 equal the before in every field and 38 in all but its seeds. Rung (a)'s `refused:E_NOT_TWO_CROSSINGS` reads 68 → 70 over the 24 runs (one more on integrated 1 and on 4, in the moved layouts; the ladder goes on, no face left uncut). | None in the item. For the session's re-recording at the landing: the CITY seeds whose roots move are integrated 1, 3, 4, 20 and 38; 2, 5 and 23 move one rung line each. | — (the landing) |
 | S9-c3 | **The components under LINE 4's floor are counted by the round's census only.** `partSeeds` drops a component thinner than `LATTICE.attractCm` in silence; the builder's census and this check's own recount read 0 such components inside a split block's stop kerb before and after on the served read (16 CITY derivations), and no child lost its last seed (no split block under 2 seeds; `partSeeds.test.ts` holds the floor on hand rings). No test and no field of a report counts them on a run, and round 2B's exact region is where the brief expects them (crumbs of 0.004 – 0.028 m² on 7 of the 16 seeds). | Round 2B's census of the fabric counts the components under the floor per seed and asserts that no split child loses its last seed to it (a census reading, or a count in the district report if the session rules a report field). | with round 2B (M0-a-09 S22 / S23), else M4 |
+
+## Hardening round S10 — the builder's notes (lane `build/M0-b-03-fix-s10`, 2026-12-23)
+
+One line, for the plan-first form of S8 (J824, J848): what the layout's side adds to the kernel's net. In the dark: new
+files, no caller outside their tests, no standing source touched. Choices row C-0559.
+
+| line | outcome | evidence |
+|---|---|---|
+| **LINE 1** — the kernel's net knows no street | **FIXED, PINNED** | `src/infill/plan/town.ts` (`readDistrict`, `cutLane`, `undoLane`; the readings `linesAt`, `lineEnds`, `runPortals`, `seamAt`), `plan/parts.ts` (`PlanParts`). Pins: `test/infill/plan/town.test.ts` (8 tests on a hand town, every value written out) and `bench/test/plan-first/` (48 towns). |
+
+**The import, tried first (the entry asks).** `parts.ts` names the kernel's types by a type-only path import. The layout
+package's `tsc -b` takes it (the declarations keep the path) and so does the linter; nothing is restated.
+
+**What was compared on the towns** (900 ha, 30 ha walled; seeds 1 to 12; NEAR, seed 2026122310). Every reading twice: as the
+district's batch comes, and with the batch's lanes on the copy against the arena that has committed them.
+
+| | fusion | fusion, river | integrated | integrated, river | all |
+|---|---|---|---|---|---|
+| districts; gone through to the end | 94; 94 | 227; 227 | 150; 150 | 348; 348 | 819; 819 |
+| lines that bound or touch (lines read for a far end alone) | 2 491 (218) | 2 866 (398) | 3 454 (438) | 3 667 (674) | 12 478 (1 728) |
+| ends of lines; of them junctions; on a line of level 0 | 4 982; 4 321; 0 | 5 732; 4 973; 21 | 6 908; 6 080; 0 | 7 334; 6 420; 46 | 24 956; 21 794; 67 |
+| seams; portals in them | 0 | 0 | 2 370; 2 975 | 6 652; 3 924 | 9 022; 6 899 |
+| runs that bound; portals on the runs | 0 | 0 | 1 833; 2 921 | 2 097; 3 428 | 3 930; 6 349 |
+| the seam of a lane end asked; not the first of several | 0 | 0 | 43 028; 561 | 44 417; 1 555 | 87 445; 2 116 |
+| junction rows | 3 657 | 4 066 | 5 102 | 5 028 | 17 853 |
+| cuts S8 made: lanes, taken out again, refused by both | 1 337, 1, 2 | 1 524, 4, 1 | 2 036, 5, 2 | 1 975, 7, 1 | 6 872, 17, 6 |
+| of the lanes: slits; portals they left | 0; 0 | 0; 0 | 0; 439 | 1; 434 | 1; 873 |
+| random sequences; lanes in them; arms on a junction of the plan's | 1 504; 8 813; 1 594 | 3 632; 20 814; 5 186 | 2 400; 14 089; 2 329 | 5 568; 31 981; 8 059 | 13 104; 75 697; 17 168 |
+
+**Differences: none. Cuts of the four named kinds (Q284): 0. Slips of `splitFace` (Q283): 0.** So no district's comparison
+stopped before its last lane.
+
+**What the towns do not hold, and the hand town does:** a way of level 0 with a width (0 met in 48 towns), a lane onto a
+crossing that lanes of the same plan made (S8 made none; the random sequences make 17 168), a closed way whose first point
+moves, and all but one slit. The fusion run has no seams: its districts stand in for S6's.
+
+**How the cuts and the planned spines are known (a reading of this seat).** `PartitionResult` holds neither: a committed
+chain has its points where they landed and the vertices later lanes put into it, and cutting that chain would put a
+landed point to the placement rule. So the test passes `splitFace`, `connectHole` and portals.ts's `portalWaysAt` through a
+recorder (`spy.ts`, by `vi.mock`), beside the wrapper of the façade's `tx`; S8 gets the kernel's own answers. Each cut S8 put
+to the kernel is made on the copy, those refused or taken out again too, and the parts are compared after each.
+
+**Self-check (J183).** One mirror, `selfcheck-build-M0-b-03-fix-s10` (`cp -a`; no link into the tree; `@plat/kernel` resolved
+inside it; removed at the end). Each fault alone, one worker, `--bail=1`, the source restored and compared after each. The three
+the line names are marked ●.
+
+| id | the fault | hand town | towns |
+|---|---|---|---|
+| M1a ● | a row of level 0 counts at a line's end | KILLED: 'a shore, the north street: [true, true]' | survives, integrated with a river 1 to 12 too: at none of its 46 ends on a line of level 0 does that line decide the state (each is compared with the kernel's) |
+| M1b ● | a shore is a line | KILLED: `water:sea` among the lines | KILLED (integrated, river) |
+| M2a ● | the portals of the district's own lanes alone | KILLED | KILLED |
+| M2b | a portal round a far corner not read | KILLED | KILLED |
+| M2c | the lines at a far end not read | KILLED | KILLED |
+| M3 ● | the undo leaves a junction's arm | KILLED | KILLED |
+| M4 | the first of several seams, always | KILLED | KILLED |
+| M5 | no far district at a vertex a lane made | KILLED | KILLED |
+| M6 | the undo leaves the lengthened lines | KILLED | KILLED |
+| M7 | a closed way keeps its first point | KILLED | survives: no town has one |
+| M8 | a split edge's end read as it is now, not as it was | KILLED | survives: the case needs a lane with both ends on one edge |
+| M9 | the undo leaves the portal | KILLED | KILLED |
+| M10 | a way that ends beside a passing one ignored | KILLED | KILLED |
+| M11 | a lane's line in the cut's direction | KILLED | KILLED |
+| M12 | the arena's junction gains an arm | KILLED | KILLED |
+| M13 | the planned spine asked last | KILLED | KILLED |
+| M14 | a way of level 0 without a width a line | KILLED | survives: no such way on those towns |
+
+The towns column is integrated 1 to 4 where nothing else stands. 17 of 17 are killed on the hand town; the four faults the towns let
+through are of shapes they do not hold.
+
+**Refusals (J264, N-58).** Before = after: no standing source changed and nothing under `packages/*/src` or `bench/src` imports
+`plan/`. S8 refused none of the 819 districts. `cutLane` refuses what `cutNet` refuses, and nothing of its own.
+
+**Gates** (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0; three workers; PLAT_FUZZ_SEED 2026122310; a
+container restart between them, the logs kept). `install --frozen-lockfile`, `lint` (probe-red ok) and `build` exit 0 on the final
+sources. NEAR at full strength (the item's two folders, `test/infill/plan`, `bench/test/plan-first`): 30 files, 246 / 246, exit 0;
+`town.ts` was saved while its first file ran, so integrated with a river and the hand town were run again on the final source:
+exit 0, the same counts. RELATED at 1000 over the two sources: 5 files (the new ones alone reach them), 60 / 60, exit 0. The tests under
+`test/infill` that read sources from disk, at 1000: 5 files, 28 / 28, exit 0. `corepack pnpm scan`: 0
+unreviewed, after one comment line of `town.ts` was reworded; that rewording is the only change after the runs above, and lint, build,
+the scan and the hand town were run once more on it: exit 0.
+
+**For the session.**
+
+* **N-s10-1 — the owns.** `M0-work.json` does not name the two folders of this round yet, so `landed -- M0-b-03` cannot claim
+  them. They and `bench/manifest.json` are recorded under `build-M0-b-03-s10` with declared paths; once the owns stand, a
+  re-landing of the item claims them.
+* **N-s10-2 — left to the planner's round.** `cutLane` does not judge: the class floors, the needle and
+  `portalGapBreach`'s reading (a second portal on a vertex, a portal inside another's gap) are read on the copy by its caller,
+  who then takes the lane out. The copy holds all they need. A lane's class is not on a line either: the round's signature hands
+  in widths alone, and step 10's continuation will need the classes of the ways.
+* **N-s10-3 — a street longer than the district.** The lines at a far end are read because `spinePortals` reads them today.
+  It moves a plan only by a street's `bounding` flag, or where the far end stands within a portal's gap of the district's
+  outline; it is kept so that the two readings are equal.
+
+## Hardening round S10 — the closing check's notes (lane `check/M0-b-03-close-s10`, 2026-12-23)
+
+The verdict is `checks/M0-b-03-s10.md` (PASS: LINE 1 confirmed, the three mutants the line names killed, every gate exit 0).
+The rows below are the check's new findings; none is a blocker under the brief's rule. "Survivor" means a targeted mutant
+of this check (43: 41 on `plan/town.ts`, 2 on the pin's harness) that the hand test and the town pin both left green: five
+of them, K1d, K1e, K4b, K6b and K8i. Scratch: `/home/user/maps-scratch/waves/check-M0-b-03/s10/` (`mutants.py`, `mut/`,
+`diff/`, `probes/`).
+
+**Counts of the check's own runs (an empty pass is no pass).** The 48 towns of the pin at full strength, seed 731906: 819
+districts, all gone through to their last lane; 12 478 lines that bound or touch (1 728 more read for a far end alone);
+24 956 ends compared with the kernel's, 21 794 of them junction ends; 9 022 seams and 6 899 portals; 3 930 bounding runs with
+6 349 portals on the runs; 87 445 askings of a lane end's seam; 17 853 junction rows; 6 895 cuts made again on the copy, of
+them 6 872 lanes that stand, 17 taken out again, 6 refused by the arena and the copy alike; 873 portals the lanes left;
+13 104 random sequences of 75 697 lanes, each taken out again. **Stops at a named cut (Q284) by kind and district: none.
+Slips (Q283): none. Differences: none.** Twenty towns the round does not name (integrated 13 – 18 and fusion 13 – 16, each
+also with a river): 378 districts, 2 901 lanes, 6 032 seams, 3 524 portals; 0 differences, 0 stops.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S10-1 | **'Another line passes' is pinned for ways alone (survivor K4b, not equivalent).** `junctionAmong` asks that some other key of level 1 stand on two edges at the end. Read as 'on one edge', the hand test and the towns stay green: where another WAY merely ends, the second clause still answers (K4a dies), but a level-1 row that is no way and merely ENDS at a street's end is in neither. A differential run of the whole pin found the two readings equal at each of 23 718 calls on the 48 towns. On the seat's own case — a dead-end street of level 1 inside the district whose tip is where a wall of level 1 ends — the tree's copy reads `[true, false]`, as `kerb.ts` `readFace` does, and K4b reads `[true, true]`. The source is right. | Add that case to `town.test.ts`'s 'an end is a junction …' (the seat's `probes/zz-probe-shapes.test.ts` has it written out: `way:stub` from (0, 24 000) to (4 000, 24 000), `wall:w` on to (4 000, 27 000)). | M4 |
+| S10-2 | **'A portal of another street of the seam is not on this one' has no hand case (survivor K8i, not equivalent).** `portalsOnLine` keeps a seam's portal only where it stands on a run of the line (`kerbPortals`' rule). Without the filter both pins stay green: each seam of the hand town holds one street, and on the 48 towns the filter removed nothing at any of 16 466 calls. On the seat's own case — `seam:ab` over the arterial and `way:mid`, the portal on the arterial 50 m from their meeting — the tree's copy gives `way:mid` `[true, []]`, as `spinePortals` does, and K8i gives it the arterial's portal. The source is right. | Add that case to `town.test.ts`'s 'the seams that hold a line …'. | M4 |
+| S10-3 | **The ordinal clauses.** `waysOf`'s `ordinal === 0` (survivor K1d) is equivalent: `way` is not an indexed role and `rows.ts:115` asserts ordinal 0 for such a role. `junctionAmong`'s (survivor K1e) can only matter for an indexed edge role of level 1; the registry has one, `gate_opening`, and nothing under `packages/*/src` or `bench/src` writes it. The clause repeats `junctionEnd`'s own. | When a writer of `gate_opening` rows lands: one hand case with such a row of ordinal 1 at a line's end, held to `readFace`. | the milestone of that writer |
+| S10-4 | **`lengthened` orders several runs; a committed way has one.** The function re-sorts a line's runs 'by their first two points' (survivor K6b), and `TownLine.runs`, `chainLine`'s 'runs end to end' and the comment of `lengthened` speak of several. The kernel allows a way one simple chain or ring: `tx.ts` `LINEAR_PARTS.way = 1` with the role-consistency row (no vertex of degree 3, one part). The seat's probe built a way with a loop hanging off its own branch vertex: refused, `E_INVARIANT (way, way:loop) branches`. On the 48 towns lines = runs (12 478), `lengthened` met no line of two runs in 62 528 calls, and of 390 ways handed to S8 none has a second run or is closed. So the re-sort is the identity, and the reading this check first planned to probe — that `lengthened` turns a hanging loop the arena would not — has no input. A closed way (a ring) is held by the hand town's `way:isle` (K6a dies). | Say in `lengthened`'s comment that a way is one run by the kernel's role consistency, or assert `runs.length === 1` in `readDistrict` and drop the sort. | M4 |
+| S10-5 | **The builder's ledger row L-0949 discloses a listing.** It says the brief's named folder `docs/validation/s8-plan-first-2026-12-22/` was listed, the second time with the file names of its `look/`, none of them opened. The round's rule (8) permits that folder's `README.md` and `proto/` and says nothing else there is 'opened, listed or searched'. The folder is the managing seat's own diagnosis of `plat/`, not reference material, and the row discloses the listing; this seat did not open or list the folder and cannot say what the names are. | The session rules whether the disclosed listing needs anything more; this check does not judge it a breach of §17.1 (1). | session |
+| S10-6 | **N-s10-1 seen again.** `M0-work.json`'s owns of M0-b-03 do not name `packages/layout/src/infill/plan/`, `packages/layout/test/infill/plan/` or `bench/test/plan-first/`; the round's eleven files are attributed by `build-M0-b-03-s10` with declared paths (`landed:verify … --item build-M0-b-03-s10: ok`). | The session adds the folders to the item's owns, as its brief says; a re-landing of the item then claims them. | session |
+| S10-7 | **The pin's allowance for stops.** `towns.ts` accepts up to a fiftieth of a file's districts stopping at a named cut or a slip (`stopped.length <= districts / 50`). Measured: 0 of 819 on the pin's towns, 0 of 378 on the twenty others. | With the kernel's round for Q283 and Q284: 0. Until then the allowance stands; the notes of each run state the count. | M0, that round |
+| S10-8 | **Two facts for the builder's mutant table.** (a) Its M1a ('a row of level 0 counts at a line's end') is written as surviving the towns; this check's K1c, the same fault, is red on fusion with a river at seeds 2 and 12 ('the ends of way:… the copy [[true,true]], the arena [[false,true]]'): the builder's towns column ran the integrated files only. (b) K1a ('a shore is a line') dies on integrated with a river, seed 2, by `lengthened`'s own `RangeError` ('no line of the edge a lane ends on holds it: (-51486, -9201)') while a lane is made on the copy, before any comparison; on the hand town it dies by a comparison ('water:sea' among the lines). | None needed; the pin is stronger than the table says. | — |
