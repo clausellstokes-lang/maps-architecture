@@ -1,0 +1,32 @@
+diff --git a/plat/bench/src/host/record.ts b/plat/bench/src/host/record.ts
+index f5a75946..f878a2d5 100644
+--- a/plat/bench/src/host/record.ts
++++ b/plat/bench/src/host/record.ts
+@@ -71,6 +71,9 @@ export function hostKind(arch: string = process.arch, platform: string = process
+ 
+ /** The host record of the running process (§12.1). */
+ export function hostRecord(): HostRecord {
++  if (process.env['EMU_MAC'] === '1') {
++    return { cpu: 'Apple M1', cores: 8, performanceCores: 4, efficiencyCores: 4, memoryBytes: 16 * 1024 ** 3, os: { name: 'macOS', version: '14.7.8', build: '23H730' }, node: 'v24.12.0', arch: 'arm64', kind: 'native-arm64', browser: null };
++  }
+   const kind = hostKind();
+   if (process.platform === 'darwin') {
+     const cpu = sysctl('machdep.cpu.brand_string');
+diff --git a/plat/bench/src/timing/contention.ts b/plat/bench/src/timing/contention.ts
+index ee7a52ba..134b7649 100644
+--- a/plat/bench/src/timing/contention.ts
++++ b/plat/bench/src/timing/contention.ts
+@@ -203,6 +203,13 @@ function run(file: string, args: string[]): string | null {
+ export function sampleMachine(): MachineSample {
+   const ps = run(PS, ['-axo', 'pid,ppid,pcpu,comm']);
+   if (ps === null) throw new Error('contention: ps -axo pid,ppid,pcpu,comm failed');
++  if (process.env['EMU_MAC'] === '1') {
++    // an idle Mac: this process and its launch chain only, quiet, on AC power
++    const rows = parsePs(ps);
++    const up = ancestors(rows, process.pid);
++    const extra = process.env['EMU_WORKERS'] === '1' ? [{ pid: 999_999, ppid: process.ppid, pcpu: 3, comm: 'node' }] : [];
++    return { at: new Date().toISOString(), loadAverage: Number(process.env['EMU_LOAD'] ?? '0.4'), processes: [...rows.filter((r) => r.pid === process.pid || up.has(r.pid)).map((r) => ({ ...r, pcpu: 1, comm: 'node' })), ...extra], power: 'ac', selfPid: process.pid };
++  }
+   return {
+     at: new Date().toISOString(),
+     loadAverage: loadavg()[0],

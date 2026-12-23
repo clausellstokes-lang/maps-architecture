@@ -1,0 +1,165 @@
+LINE 1 of M0-t-00 S3, built once by the session's refuter on 0d41b3b6 (Linux x64 container, 4 cores, shared; vitest 5.0.3).
+null = the committed bench/src/host/reference-score.json (sha256 3b7e61cfd05ee9098bf739fe511db35f453384f48e13d56cc8687442294da40a);
+written = a record written by the tree's own writeReferenceScore into a null file (score 15.837; score-state.mts writes it). Every list
+below is printed by compare.mjs from two JSON reports of vitest, one a state: in 3 and 4 made by both-states.sh, in 1 and 2 by the
+runner it was made from (the same command, the file put in place and hashed before and after). `fails at line` is a line of the test
+file. A test's title is the unchanged tree's in 1 and 2, the tried form's in 3 and 4.
+
+=== 1. THE UNCHANGED TREE IN THE CONTAINER: bench/test/{host,timing,calibrate,timing-phase,tiers,tier-jobs}
+318 tests; red at null 13, red when written 25
+
+green at null, red when written: 12
+  bench/test/calibrate/calibrate.test.ts > calibrate() (§12.1) is reproducible within 5 % on an idle run (asserted when the detector finds the machine idle; measured and reported otherwise) (fails at line 161)
+  bench/test/host/host.test.ts > the reference score (C-0075) exists at null in bench/src/host/reference-score.json (fails at line 77)
+  bench/test/host/host.test.ts > the reference score (C-0075) is written once, from an authoritative run: the mean of two agreeing scores with the host record (fails at line 95)
+  bench/test/host/host.test.ts > the reference score (C-0075) refuses a contended run (any reason but "no reference score") and two scores more than 5 % apart (fails at line 119)
+  bench/test/host/host.test.ts > the reference score (C-0075) refuses a stamp built from injected readings, however quiet: the stamp is measured, never declared (C-0047; note N-1) (fails at line 134)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) with reference-score.json at null every stamp is contended with the reason "no reference score" (fails at line 436)
+  bench/test/timing/harness.test.ts > corepack pnpm bench -- timing (the dispatcher entry run) prints the stamp of the machine now in two capped lines and writes the report truncated (fails at line 396)
+  bench/test/timing-phase/script.test.ts > the first act (C-0075): reference-score.json written once, with a non-null score and the host record a scratch copy (null) → written from the two agreeing calibrate scores after 30 s idle under the detector; a second run leaves it unchanged (fails at line 452)
+  bench/test/timing-phase/script.test.ts > the first act (C-0075): reference-score.json written once, with a non-null score and the host record two scores exactly 5 % apart agree (written at the first attempt); just past 5 % is re-taken (fails at line 477)
+  bench/test/timing-phase/script.test.ts > the first act (C-0075): reference-score.json written once, with a non-null score and the host record a drifting pair is re-taken after its own idle wait; three contended attempts refuse (never a contended score) (fails at line 491)
+  bench/test/timing-phase/script.test.ts > --only <ids> (C-0080): exactly the named bars, the stored score read and never rewritten --only never writes the score, even when the stored score is null (the reference-score check reads it) (fails at line 542)
+  bench/test/timing-phase/tiers.test.ts > the detector's 30 s samples in every record (C-0103) every run of every tier carries its samples, its sampler started at 30 s and stopped (fails at line 185)
+
+red at null, green when written: 0
+
+red in both: 13
+  bench/test/calibrate/calibrate.test.ts > the four frozen kernels (C-0050) give the same checksums on the x64 leg under Rosetta 2 (kernels.ts is self-contained) (fails at line 59 / 59)
+  bench/test/calibrate/calibrate.test.ts > calibrate() (§12.1) returns the score — the sum of the four kernels' medians, in ms — with the host record (fails at line 149 / 149)
+  bench/test/calibrate/calibrate.test.ts > corepack pnpm bench:calibrate (the dispatcher entry run) prints a few capped lines — the scores, the drift, the host, the stamp (contended: no reference score) — and writes the record truncated (fails at line 227 / 227)
+  bench/test/host/host.test.ts > the host record (§12.1) names this machine: Apple M1, 8 cores (4P + 4E), 16 GB, macOS 14.7.8, Node 24.12.0, arm64 native (fails at line 28 / 28)
+  bench/test/host/host.test.ts > the host record (§12.1) names the same machine with arch x64 and kind rosetta under Rosetta 2 (the universal binary's x86_64 slice) (fails at line 52 / 52)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) reads every process: launchd, other users' daemons, this process (fails at line 426 / 426)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a synthetic load (a busy child process) contends, named as a process; passed in ownPids it is the harness's own (fails at line 448 / 448)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a Chromium launched through playwright-core from the cache contends as "process: chromium"; inside ownPids its whole tree is own (fails at line ? / ?)
+  bench/test/timing/harness.test.ts > timeBatch with a battery reading taken only through the batch (fix round 2, note N-r1-3) the worker's planted battery reading contends the result: the power through the batch is read, never assumed (fails at line 273 / 273)
+  bench/test/timing/harness.test.ts > timeBatch on this machine with the real calibrate and reference-score.json at null, no result is authoritative (C-0075) (fails at line 319 / 315)
+  bench/test/timing/harness.test.ts > corepack pnpm bench -- timing (the dispatcher entry run) times a probe batch and writes the stamped TimingResult; bad arguments exit 64 (fails at line 450 / 446)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) the default period is 30 s; every sample holds launchd (pid 1, root's), more than 100 rows and this process (fails at line 41 / 41)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) each sample's power is the worker's own pmset reading, never assumed: a planted battery reading is battery, none is unknown (note N-r1-3) (fails at line 72 / 72)
+
+=== 2. THE UNCHANGED TREE ON THE PLANTED QUIET MACHINE (quiet-machine.diff, EMU_MAC=1): bench/test/{host,timing,calibrate,timing-phase}
+172 tests; red at null 12, red when written 28
+
+green at null, red when written: 16
+  bench/test/calibrate/calibrate.test.ts > calibrate() (§12.1) is reproducible within 5 % on an idle run (asserted when the detector finds the machine idle; measured and reported otherwise) (fails at line 161)
+  bench/test/calibrate/calibrate.test.ts > corepack pnpm bench:calibrate (the dispatcher entry run) prints a few capped lines — the scores, the drift, the host, the stamp (contended: no reference score) — and writes the record truncated (fails at line 228)
+  bench/test/host/host.test.ts > the reference score (C-0075) exists at null in bench/src/host/reference-score.json (fails at line 77)
+  bench/test/host/host.test.ts > the reference score (C-0075) is written once, from an authoritative run: the mean of two agreeing scores with the host record (fails at line 95)
+  bench/test/host/host.test.ts > the reference score (C-0075) refuses a contended run (any reason but "no reference score") and two scores more than 5 % apart (fails at line 119)
+  bench/test/host/host.test.ts > the reference score (C-0075) refuses a stamp built from injected readings, however quiet: the stamp is measured, never declared (C-0047; note N-1) (fails at line 134)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) with reference-score.json at null every stamp is contended with the reason "no reference score" (fails at line 434)
+  bench/test/timing/harness.test.ts > timeBatch on this machine with the real calibrate and reference-score.json at null, no result is authoritative (C-0075) (fails at line 315)
+  bench/test/timing/harness.test.ts > corepack pnpm bench -- timing (the dispatcher entry run) prints the stamp of the machine now in two capped lines and writes the report truncated (fails at line 396)
+  bench/test/timing/harness.test.ts > corepack pnpm bench -- timing (the dispatcher entry run) with no --idle-ms the probe batch waits timeBatch's own 30 s idle: the command keeps no default of its own (fake timers) (fails at line 434)
+  bench/test/timing/harness.test.ts > corepack pnpm bench -- timing (the dispatcher entry run) times a probe batch and writes the stamped TimingResult; bad arguments exit 64 (fails at line 446)
+  bench/test/timing-phase/script.test.ts > the first act (C-0075): reference-score.json written once, with a non-null score and the host record a scratch copy (null) → written from the two agreeing calibrate scores after 30 s idle under the detector; a second run leaves it unchanged (fails at line 452)
+  bench/test/timing-phase/script.test.ts > the first act (C-0075): reference-score.json written once, with a non-null score and the host record two scores exactly 5 % apart agree (written at the first attempt); just past 5 % is re-taken (fails at line 477)
+  bench/test/timing-phase/script.test.ts > the first act (C-0075): reference-score.json written once, with a non-null score and the host record a drifting pair is re-taken after its own idle wait; three contended attempts refuse (never a contended score) (fails at line 491)
+  bench/test/timing-phase/script.test.ts > --only <ids> (C-0080): exactly the named bars, the stored score read and never rewritten --only never writes the score, even when the stored score is null (the reference-score check reads it) (fails at line 542)
+  bench/test/timing-phase/tiers.test.ts > the detector's 30 s samples in every record (C-0103) every run of every tier carries its samples, its sampler started at 30 s and stopped (fails at line 185)
+
+red at null, green when written: 0
+
+red in both: 12
+  bench/test/calibrate/calibrate.test.ts > the four frozen kernels (C-0050) give the same checksums on the x64 leg under Rosetta 2 (kernels.ts is self-contained) (fails at line 59 / 59)
+  bench/test/host/host.test.ts > the host record (§12.1) names the same machine with arch x64 and kind rosetta under Rosetta 2 (the universal binary's x86_64 slice) (fails at line 52 / 52)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) reads every process: launchd, other users' daemons, this process (fails at line 425 / 425)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a synthetic load (a busy child process) contends, named as a process; passed in ownPids it is the harness's own (fails at line 85 / 85)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a busy process of an unlisted name at ≥ 10 % CPU contends, named; inside ownPids it does not (fails at line 85 / 85)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a busy process named like a probe (ps), reparented away from the harness, contends at ≥ 10 % CPU (C-0138 (3)) (fails at line 85 / 85)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a planted python3 (sleeping, 0 % CPU) outside ownPids contends as "process: python3"; inside, it leaves the stamp authoritative (fails at line 85 / 85)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a Chromium launched through playwright-core from the cache contends as "process: chromium"; inside ownPids its whole tree is own (fails at line ? / ?)
+  bench/test/timing/harness.test.ts > timeBatch with a battery reading taken only through the batch (fix round 2, note N-r1-3) the worker's planted battery reading contends the result: the power through the batch is read, never assumed (fails at line 273 / 273)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) the default period is 30 s; every sample holds launchd (pid 1, root's), more than 100 rows and this process (fails at line 41 / 41)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) each sample's power is the worker's own pmset reading, never assumed: a planted battery reading is battery, none is unknown (note N-r1-3) (fails at line 72 / 72)
+  bench/test/timing-phase/script.test.ts > the detector (C-0103): the script refuses while another process of the listed kinds or at ≥ 10 % CPU runs outside ownPids a real python3 child of this test, outside ownPids, read by the REAL detector (ps over every process): REFUSE naming it once, by the kind clause; never this process, its launch chain by the CPU clause only; any other named process is listed, never judged for who it is (Q209) (fails at line 351 / 351)
+
+=== 3. THE FORM TRIED (line1.diff) IN THE CONTAINER: the six folders
+330 tests; red at null 13, red when written 13
+
+green at null, red when written: 0
+
+red at null, green when written: 0
+
+red in both: 13
+  bench/test/calibrate/calibrate.test.ts > the four frozen kernels (C-0050) give the same checksums on the x64 leg under Rosetta 2 (kernels.ts is self-contained) (fails at line 60 / 60)
+  bench/test/calibrate/calibrate.test.ts > calibrate() (§12.1) returns the score — the sum of the four kernels' medians, in ms — with the host record (fails at line 150 / 150)
+  bench/test/calibrate/calibrate.test.ts > corepack pnpm bench:calibrate (the dispatcher entry run) prints a few capped lines — the scores, the drift, the host, the stamp in the state of the committed score — and writes the record truncated (fails at line 234 / 234)
+  bench/test/host/host.test.ts > the host record (§12.1) names this machine: Apple M1, 8 cores (4P + 4E), 16 GB, macOS 14.7.8, Node 24.12.0, arm64 native (fails at line 31 / 31)
+  bench/test/host/host.test.ts > the host record (§12.1) names the same machine with arch x64 and kind rosetta under Rosetta 2 (the universal binary's x86_64 slice) (fails at line 55 / 55)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) reads every process: launchd, other users' daemons, this process (fails at line 427 / 427)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a synthetic load (a busy child process) contends, named as a process; passed in ownPids it is the harness's own (fails at line 448 / 448)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a Chromium launched through playwright-core from the cache contends as "process: chromium"; inside ownPids its whole tree is own (fails at line ? / ?)
+  bench/test/timing/harness.test.ts > timeBatch with a battery reading taken only through the batch (fix round 2, note N-r1-3) the worker's planted battery reading contends the result: the power through the batch is read, never assumed (fails at line 274 / 274)
+  bench/test/timing/harness.test.ts > timeBatch on this machine with the real calibrate and the committed reference-score.json: at null no result is authoritative (C-0075); written, the normalisation is the run's mean over it (fails at line 321 / 321)
+  bench/test/timing/harness.test.ts > corepack pnpm bench -- timing (the dispatcher entry run) times a probe batch and writes the stamped TimingResult; bad arguments exit 64 (fails at line 449 / 449)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) the default period is 30 s; every sample holds launchd (pid 1, root's), more than 100 rows and this process (fails at line 41 / 41)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) each sample's power is the worker's own pmset reading, never assumed: a planted battery reading is battery, none is unknown (note N-r1-3) (fails at line 72 / 72)
+
+=== 4. THE FORM TRIED ON THE PLANTED QUIET MACHINE: the four folders
+184 tests; red at null 12, red when written 12
+
+green at null, red when written: 0
+
+red at null, green when written: 0
+
+red in both: 12
+  bench/test/calibrate/calibrate.test.ts > the four frozen kernels (C-0050) give the same checksums on the x64 leg under Rosetta 2 (kernels.ts is self-contained) (fails at line 60 / 60)
+  bench/test/host/host.test.ts > the host record (§12.1) names the same machine with arch x64 and kind rosetta under Rosetta 2 (the universal binary's x86_64 slice) (fails at line 55 / 55)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) reads every process: launchd, other users' daemons, this process (fails at line 426 / 426)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a synthetic load (a busy child process) contends, named as a process; passed in ownPids it is the harness's own (fails at line 86 / 86)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a busy process of an unlisted name at ≥ 10 % CPU contends, named; inside ownPids it does not (fails at line 86 / 86)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a busy process named like a probe (ps), reparented away from the harness, contends at ≥ 10 % CPU (C-0138 (3)) (fails at line 86 / 86)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a planted python3 (sleeping, 0 % CPU) outside ownPids contends as "process: python3"; inside, it leaves the stamp authoritative (fails at line 86 / 86)
+  bench/test/timing/contention.test.ts > the detector over every process on this machine (C-0103) a Chromium launched through playwright-core from the cache contends as "process: chromium"; inside ownPids its whole tree is own (fails at line ? / ?)
+  bench/test/timing/harness.test.ts > timeBatch with a battery reading taken only through the batch (fix round 2, note N-r1-3) the worker's planted battery reading contends the result: the power through the batch is read, never assumed (fails at line 274 / 274)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) the default period is 30 s; every sample holds launchd (pid 1, root's), more than 100 rows and this process (fails at line 41 / 41)
+  bench/test/timing/sampler.test.ts > the batch sampler reads every process on the machine (C-0103) each sample's power is the worker's own pmset reading, never assumed: a planted battery reading is battery, none is unknown (note N-r1-3) (fails at line 72 / 72)
+  bench/test/timing-phase/script.test.ts > the detector (C-0103): the script refuses while another process of the listed kinds or at ≥ 10 % CPU runs outside ownPids a real python3 child of this test, outside ownPids, read by the REAL detector (ps over every process): REFUSE naming it once, by the kind clause; never this process, its launch chain by the CPU clause only; any other named process is listed, never judged for who it is (Q209) (fails at line 351 / 351)
+
+=== 5. THE REST OF THE TREE, WRITTEN STATE, UNCHANGED TREE
+The other 40 test files whose imports reach bench/src/host/reference.ts (determinism 9, fusion 10, fusion-ng 7, site 7, skeleton 4, fuzz-bar 2,
+scan 1), 347 tests: one red, test/site/summary.test.ts:258, which is red at null too, with the same digest (the summary is older than the
+stages: Q36), so no score turns it. Five of them (fusion/drift, fusion/hausdorff, fusion/report, site/fold, site/spike) are read from the log of a run
+that was stopped after they had ended green. `corepack pnpm lint` and `corepack pnpm scan` with the record in place: exit 0 both. The form
+tried: `corepack pnpm lint` exit 0; tsc over the changed and new files names no error in them.
+
+=== 6. THE MUTANTS (mutants.py), on the form tried
+scoreCopy copies the committed file again (bench/test/timing-phase/fixtures.ts; the committed file written): 5 more red
+    timing-phase/script.test.ts > --only never writes the score, even when the stored score is null (the reference-score check reads it)
+    timing-phase/script.test.ts > a drifting pair is re-taken after its own idle wait; three contended attempts refuse (never a contended score)
+    timing-phase/script.test.ts > a scratch copy (null) → written from the two agreeing calibrate scores after 30 s idle under the detector; a second run leaves it unchanged
+    timing-phase/script.test.ts > two scores exactly 5 % apart agree (written at the first attempt); just past 5 % is re-taken
+    timing-phase/tiers.test.ts > every run of every tier carries its samples, its sampler started at 30 s and stopped
+scratch() of host.test.ts reads REFERENCE_SCORE_PATH again (bench/test/host/host.test.ts; the committed file null): 1 more red
+    timing-phase/scoreStates.test.ts > no other file under bench/test names it
+the judge of a record accepts one without a host (bench/src/timing-phase/scoreFile.ts; the committed file null): 1 more red
+    host/host.test.ts > is the null form or a whole record in bench/src/host/reference-score.json, nothing between
+the detector drops 'no reference score' at null (bench/src/timing/contention.ts; the committed file null): 11 more red
+    calibrate/calibrate.test.ts > is reproducible within 5 % on an idle run (asserted when the detector finds the machine idle; measured and reported otherwise)
+    host/host.test.ts > refuses a stamp built from injected readings, however quiet: the stamp is measured, never declared (C-0047; note N-1)
+    timing-phase/scoreStates.test.ts > bench -- timing, with and without --batch
+    timing-phase/scoreStates.test.ts > bench:calibrate
+    timing-phase/scoreStates.test.ts > the detector, on this machine and on a planted quiet one
+    timing-phase/scoreStates.test.ts > the harness, on this machine and on a planted quiet one
+    timing-phase/tiers.test.ts > every run of every tier carries its samples, its sampler started at 30 s and stopped
+    timing/contention.test.ts > a stamp taken with the committed reference-score.json: at null contended with the reason "no reference score"; written, its score and no such reason
+    timing/contention.test.ts > battery power, an unknown power source, the load average, a 6 % calibrate drift and a null reference score each contend
+    timing/harness.test.ts > prints the stamp of the machine now in two capped lines and writes the report truncated
+    timing/harness.test.ts > with the reference score null the result is contended ("no reference score") and its normalisation null
+the detector takes a written file for null (bench/src/timing/contention.ts; the committed file null): 3 more red
+    timing-phase/scoreStates.test.ts > bench -- timing, with and without --batch
+    timing-phase/scoreStates.test.ts > bench:calibrate
+    timing-phase/scoreStates.test.ts > the detector, on this machine and on a planted quiet one
+the helper says `contended` for every written stamp (bench/test/timing-phase/scoreStates.ts; the committed file null): 2 more red
+    timing-phase/scoreStates.test.ts > the detector, on this machine and on a planted quiet one
+    timing-phase/scoreStates.test.ts > the harness, on this machine and on a planted quiet one
+the harness divides the reference score by the machine's (bench/src/timing/harness.ts; the committed file null): 5 more red
+    timing-phase/scoreStates.test.ts > bench -- timing, with and without --batch
+    timing-phase/scoreStates.test.ts > the harness, on this machine and on a planted quiet one
+    timing-phase/tiers.test.ts > a gating PR figure takes the runner's verdict (its 10 % rule): over budget is a miss, else a pass; the projected tiers are reported
+    timing-phase/tiers.test.ts > the bar carries the three tier records; its PR figure is measured but unmeasured as a verdict, saying why
+    timing/harness.test.ts > a quiet batch is authoritative and stamped with host, normalisation, pool size, calibrations and samples
+exit 0

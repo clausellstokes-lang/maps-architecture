@@ -20,7 +20,10 @@ for (const seed of seedsText.split(',').map(Number)) {
     const p: Plat = model.kernel.plat(KEY);
     const get = <T,>(k: string): T => model.data.get(k as never) as T;
     const xy = (v: number): Q => ({ x: p.vertices.x[v], y: p.vertices.y[v] });
-    const gates = get<any[]>('gates') ?? [];
+    // S4 hands on the main gates alone (backbone/stage.ts:390), so the first wall's water gates stand only in S3's commit (Q275).
+    const listed = get<any[]>('gates') ?? [];
+    const first = (get<any>('s3.commit')?.waterGates ?? []) as any[];
+    const gates = [...listed, ...first.filter((g) => !listed.some((x) => x.id === g.id))];
     for (const e of get<any[]>('enceintes') ?? []) {
       const r = model.kernel.resolve(e.trace, KEY) as any; if (r.view !== 'edges') continue;
       let ring: Q[] = r.runs.flat().map((h: number) => xy(p.halfEdges.origin[h])); if (area2(ring) < 0) ring = ring.reverse();

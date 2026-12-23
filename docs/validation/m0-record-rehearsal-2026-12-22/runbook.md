@@ -41,7 +41,7 @@ J854 (Q246: the owner left it to this seat; the walls move once, in the same lan
    summaries of R1, R2, R4b and R5 first, and it lands last.
 4. **The owner's yes matters little in the cloud and much on the Mac.** The fusion bar times 1 000 towns twice there:
    about 30 h a leg without the one landing, about 2 h with it (E, section 7).
-5. (merge) **Two small things must land before the freeze or the Mac's own run fails:** fifteen tests that expect the reference score
+5. (merge) **Two small things must land before the freeze or the Mac's own run fails:** sixteen tests that expect the reference score
    to be empty (N5), and a ruling on the size of the Mac's long parts (D6).
 
 ## 2. The order
@@ -206,7 +206,7 @@ If time is short, build G1, G2, G4 and G12 first: without them R1, R2 and R4 lea
 | Mac-1 | the versions: macOS 14.7.8 (23H730) and Node v24.12.0 (three tests pin them); `corepack pnpm browsers:check` | a changed system turns the PR tier's test job red |
 | Mac-2 | `corepack pnpm exec vitest run --project bench bench/test/calibrate bench/test/host bench/test/timing`: the thirteen tests of J176 | they need the Mac, and must be seen green before the score exists |
 | Mac-3 | `corepack pnpm bench -- crosshost run kernel` (M0-d-06.json, must exit 0) | four tests of the PR tier demand every leg; one differing leg would also stop the tier's timing. October's coverage verdict puts it first (condition 6) |
-| Mac-4 | `PLAT_TIMING_TOKEN=<token> corepack pnpm bench:timing-phase` (M0-t-01; writes `docs/build/M0-timings.json` and `bench/src/host/reference-score.json`) | its first act fills the score, after which fifteen tests of today are red: N5 lands before F |
+| Mac-4 | `PLAT_TIMING_TOKEN=<token> corepack pnpm bench:timing-phase` (M0-t-01; writes `docs/build/M0-timings.json` and `bench/src/host/reference-score.json`) | its first act fills the score, after which sixteen tests of today are red: N5 lands before F |
 | Mac-5 | `corepack pnpm bench -- determinism --jobs <n>` (M0-d-09.json, must exit 0, C-0268 (11)) | long and independent of the timing |
 | Mac-6 | the authoritative document checks (J391 (5)) | the same |
 | Mac-7 | `corepack pnpm bench:timing-phase -- --only <ids>`, only after a miss (M0-t-02) | last |
