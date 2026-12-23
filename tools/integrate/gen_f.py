@@ -1,6 +1,6 @@
 import re,json,glob,collections
 import os; S=os.environ.get('INTEGRATE_SCRATCH', os.path.dirname(os.path.abspath(__file__)))
-ROOT='/Users/cstokes/Desktop/Maps/'
+ROOT='/Users/owner/Desktop/Maps/'
 order=json.load(open(S+'/arch-order.json'))
 idx=json.load(open(S+'/bcr-index.json'))
 recs={r['key']:r for r in json.load(open(S+'/bcr-recs.json'))}

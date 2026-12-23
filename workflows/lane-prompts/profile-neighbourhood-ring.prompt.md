@@ -3,7 +3,7 @@ model=opus subagent_type=general-purpose
 
 PROJECT CONTEXT. The owner wants to build an ORIGINAL procedural settlement-map generator whose output can stand next to four references: watabou's Medieval Fantasy City Generator (MFCG), Village Generator (VG), Neighbourhood (NG), and Thomas Allerton's Fantasy Town Generator (FTG). None of the current source code is available. What is available: the creators' own posts/devlogs/docs, watabou's 2017 open-source ancestor (TownGeneratorOS, Haxe, GPL-3), and recordings we made of the live generators (CPU profiles attributed to class names, exact call counts, draw-call records, screenshots). Your job in this step is EXTRACTION, not design.
 
-Project root: /Users/cstokes/Desktop/Maps (all paths below are relative to it unless absolute). This project is COMPLETELY STANDALONE: do not read any other project on this machine.
+Project root: /Users/owner/Desktop/Maps (all paths below are relative to it unless absolute). This project is COMPLETELY STANDALONE: do not read any other project on this machine.
 
 HARD RULES
 - Read every file in your slice COMPLETELY (no skimming, no sampling). Large report.md files are read in ranges until the end.
@@ -27,5 +27,5 @@ TASKS
 8. Confirm or refute CA-4 on these runs: `PoissonPattern` warp ÷ step = 50 exactly, and lazy initialisation.
 
 OUTPUT: APPEND (never edit existing text) a section headed exactly `## Ring-template addendum (2026-09-21) — captures/neighbourhood/2026-09-21T07-20-25` to research/findings/profile-neighbourhood.md, in the same style as the Critic addendum (per-run tables, every claim tagged, file-path sources), including a short "what changes for a re-implementer" paragraph. Write it incrementally. When complete, run:
-echo "$(date '+%Y-%m-%d %H:%M') profile-neighbourhood-ring LANDED research/findings/profile-neighbourhood.md (Ring-template addendum)" >> /Users/cstokes/Desktop/Maps/docs/lane-events.log
+echo "$(date '+%Y-%m-%d %H:%M') profile-neighbourhood-ring LANDED research/findings/profile-neighbourhood.md (Ring-template addendum)" >> /Users/owner/Desktop/Maps/docs/lane-events.log
 Then return a summary of at most 350 words: what the ring template does, the identities (k, bisectArea), new routines, retries, and any contradiction with the base file or the critic. One sentence labelling which of your conclusions are CONFIRMED (from counts/screenshots) vs PLAUSIBLE (inferred).

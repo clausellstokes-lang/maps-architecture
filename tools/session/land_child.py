@@ -31,6 +31,7 @@ import argparse, json, os, re, subprocess, sys
 
 R = '/home/user/maps-architecture'
 NOTE = ' Renumbered from {old} (collision) by the session at the cloud transplant. |'
+SETTLED = '2026-12-01'  # rows and log lines older than this may be reworded on the head without coming back
 
 
 def git(*a, check=True):
@@ -61,9 +62,14 @@ def new_rows(branch, path, prefix):
     mine = open(f'{R}/{path}', encoding='utf-8').read()
     mine_ids = {row_id(l) for l in ledger_rows(mine, prefix)}
     mine_lines = set(ledger_rows(mine, prefix))
+    # a row the head has reworded since the child began is the same row: same id, same seat, same date (J866). Only rows
+    # older than this month are compared so; a young row that differs is shown and handled as before.
+    head = lambda l: tuple(c.strip() for c in l.split('|')[1:4])
+    old = {head(l) for l in ledger_rows(mine, prefix)}
+    dated = lambda l: any(re.fullmatch(r'20\d\d-\d\d-\d\d', c) and c < SETTLED for c in head(l))
     out = []
     for l in ledger_rows(show(branch, path), prefix):
-        if l in mine_lines:
+        if l in mine_lines or (dated(l) and head(l) in old):
             continue
         out.append((row_id(l), row_id(l) in mine_ids, l))
     return out
@@ -108,7 +114,11 @@ def insert_rows(path, prefix, rows):
 
 def lane_lines_missing(branch):
     mine = set(open(f'{R}/docs/lane-events.log', encoding='utf-8').read().splitlines())
-    lines = [l for l in show(branch, 'docs/lane-events.log').splitlines() if l and l not in mine]
+    # a settled line the head has reworded is the same line: same time and lane (J866)
+    key = lambda l: re.match(r'(20\d\d-\d\d-\d\d[T ][\d:]+Z?) +(\S+)', l).groups() if re.match(r'20\d\d-\d\d-\d\d[T ][\d:]+Z? +\S', l) else l
+    old = {key(l) for l in mine if l[:10] < SETTLED}
+    lines = [l for l in show(branch, 'docs/lane-events.log').splitlines()
+             if l and l not in mine and not (l[:10] < SETTLED and key(l) in old)]
     # A seat whose working directory was plat/ may have written its lines into plat/docs/lane-events.log (child EA,
     # J805): the stray file is never landed, its lines belong to the lane log — taken with the others, in time order.
     seen = mine | set(lines)

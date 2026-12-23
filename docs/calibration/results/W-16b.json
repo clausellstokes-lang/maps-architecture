@@ -2,18 +2,18 @@
  "id": "W-16b",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E16-denylist.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E16-denylist.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E16-denylist.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E16-denylist.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/make_denylist.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/denylist/denylist.json",
-  "/Users/cstokes/Desktop/Maps/research/baselines/denylist/denylist.v1.json.gz",
-  "/Users/cstokes/Desktop/Maps/research/baselines/denylist/generation-record.json",
-  "/Users/cstokes/Desktop/Maps/research/baselines/denylist/refmap-names.digests",
-  "/Users/cstokes/Desktop/Maps/research/baselines/denylist/spell-supplement.txt",
-  "/Users/cstokes/Desktop/Maps/research/baselines/denylist/design-allow.tsv",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-16b.json"
+  "/Users/owner/Desktop/Maps/research/baselines/make_denylist.py",
+  "/Users/owner/Desktop/Maps/research/baselines/denylist/denylist.json",
+  "/Users/owner/Desktop/Maps/research/baselines/denylist/denylist.v1.json.gz",
+  "/Users/owner/Desktop/Maps/research/baselines/denylist/generation-record.json",
+  "/Users/owner/Desktop/Maps/research/baselines/denylist/refmap-names.digests",
+  "/Users/owner/Desktop/Maps/research/baselines/denylist/spell-supplement.txt",
+  "/Users/owner/Desktop/Maps/research/baselines/denylist/design-allow.tsv",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-16b.json"
  ],
  "checks": [
   {

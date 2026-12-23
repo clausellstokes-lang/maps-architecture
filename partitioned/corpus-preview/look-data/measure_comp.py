@@ -24,7 +24,7 @@ def measure(path,label):
             'L1_99':p['L_range_1_99'],'chroma':chroma(path),'grain':a['paper_grain_sigma_median'],'grain_n':a['paper_grain_n'],
             'wash':a['wash_within_sigma_median'],'wash_n':a['wash_n'],'iqr':a['fill_tone_iqr_L'],
             'stroke':a.get('stroke_px_norm5056'),'ratio':a.get('lineweight_ratio_p90_over_p25')}
-C='/Users/cstokes/Desktop/Maps/captures/'
+C='/Users/owner/Desktop/Maps/captures/'
 jobs=[]
 for d in ['mfcg/2026-09-21T05-03-24','mfcg/2026-09-21T05-06-58']:
     for f in sorted(glob.glob(C+d+'/draw/gen-*.png')): jobs.append(('MFCG',f,(0,0,1440,1100)))  # drop menu-button column strip only

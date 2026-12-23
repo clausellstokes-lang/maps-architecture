@@ -37,7 +37,7 @@ Not read: `captures/dwellings/exports-2026-09-26/README.md` (its facts are in dw
 | `aggregates.py` → `.out.txt` | the matrix means before and after this seat's cells; the heavy-row weight that reproduces the assessor's own aggregates | §1.1, §4 |
 | (inline, `slab-areas.out.txt`) | does `slab` keep the ground-floor area upstairs | yes, 3/3 upper storeys (held, §2) |
 
-Token note: ≈ 190k tokens of reading at ≈ 2.4 characters per token; no section-outline fallback except the synthesis design pages noted above. Clean-room: no captured JavaScript bundle was opened; class and method names come from the readers' profiler attribution; the JSON exports and the walker's measured files were read as data; nothing outside /Users/cstokes/Desktop/Maps was consulted.
+Token note: ≈ 190k tokens of reading at ≈ 2.4 characters per token; no section-outline fallback except the synthesis design pages noted above. Clean-room: no captured JavaScript bundle was opened; class and method names come from the readers' profiler attribution; the JSON exports and the walker's measured files were read as data; nothing outside /Users/owner/Desktop/Maps was consulted.
 
 ## §1 Adjustments — rows rated higher than the evidence carries
 

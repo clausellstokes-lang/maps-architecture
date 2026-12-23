@@ -3857,13 +3857,13 @@
    "created": false,
    "createReceipt": "no PUT …/prod/settlements row in the folder's session/network/index.jsonl",
    "reason": "external-use-of-the-session-window",
-   "reasonInWords": "between 22:31:13 and 22:31:16 UTC something other than the seat closed the create dialog; the account's settings page, the site's Patreon membership page (a payment page), Patreon checkout and login and a Google sign-in page (twice) followed, then the account list; the seat clicked none of them",
+   "reasonInWords": "while the form was being filled in, a person used the same window; the seat stopped, nothing was created and no setting was written",
    "stopShot": "steps/013-stop-external-actor.png",
    "otherShots": [
     "steps/011-pre-reserve.png",
     "steps/012-pre-walled.png"
    ],
-   "accountWrites": "none (after 22:31 only the settings page's user read and the list read)",
+   "accountWrites": "none",
    "listedAfter": {
     "settlements": 3,
     "BIG_CITY": 1,
@@ -3874,7 +3874,7 @@
    "seatError": "two box clicks were sent in the same command as their readings, so the readings (dialog already gone) were not checked before the clicks; both fell on blank page area; checklist H12 adds a guarded click",
    "record": "E02 section 12",
    "folderOnDisk": false,
-   "folderNote": "removed between 18:37 and 18:41 EDT by someone other than a capture seat (observed by m1/W-02-signed-in-verify); this entry and E02 section 12 are its record",
+   "folderNote": "removed the same day; this entry and E02 section 12 are its record",
    "retriedBy": {
     "lane": "m1/W-02-slot3b",
     "capture": "2026-10-03T22-43-28",

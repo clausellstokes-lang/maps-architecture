@@ -39,7 +39,7 @@ the FABLE-REVIEW-QUEUE tail. `docs/validation/fix-all/r3-validate.md` does not e
 amendments and `DEFINITION.md` were not re-read: none of the seven items touches an owner rule, and every block keeps the
 standing rulings (standalone; clean-room — no reference code, grammar, palette or table is reproduced; parity as the
 floor; one-click simplicity untouched, because every change is below the user-facing surface). Nothing outside
-`/Users/cstokes/Desktop/Maps` was read.
+`/Users/owner/Desktop/Maps` was read.
 
 **Method.** Every item ends FIX: the replacement text carries a mechanism that defeats the verifier's failure scenario,
 quoted in Part 1. Where the verifier's required change was not the best mechanism, the block uses another and records

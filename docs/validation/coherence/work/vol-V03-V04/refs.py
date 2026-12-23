@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # cross-reference census for V03 and V04: resolves base §, volume §, J/T/BCR ids and amendment items
 import re,json,glob,os,collections,sys
-R='/Users/cstokes/Desktop/Maps/docs'
-OUT='/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0304'
+R='/Users/owner/Desktop/Maps/docs'
+OUT='/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0304'
 base=open(f'{R}/ARCHITECTURE.md',encoding='utf-8').read()
 rat=open(f'{R}/ARCHITECTURE-RATIONALE.md',encoding='utf-8').read()
 bh=set()

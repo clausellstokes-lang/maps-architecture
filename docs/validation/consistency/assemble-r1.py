@@ -12,7 +12,7 @@
 # reported and skipped. Then one post-assembly edit, named for the assembler by a repair lane (see POST below).
 import difflib, glob, hashlib, json, os, re, sys
 
-ROOT = '/Users/cstokes/Desktop/Maps'
+ROOT = '/Users/owner/Desktop/Maps'
 REPAIRS = sorted(glob.glob(f'{ROOT}/docs/validation/consistency/repair-r1-*.md'))
 FENCE = re.compile(r'^\s*(```|~~~)')
 HEAD = re.compile(r'^(#{1,6})\s+\S')

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import json
-D='/Users/cstokes/Desktop/Maps/docs/validation/coherence'
+D='/Users/owner/Desktop/Maps/docs/validation/coherence'
 d=json.load(open(D+'/inventory-vol-V07-V08.json'))
 c=d['counts']; s=d['source']; rc=d['reference_census']['by_volume']
 def esc(x): return str(x).replace('|','/').replace('\n',' ')

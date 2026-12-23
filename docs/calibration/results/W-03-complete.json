@@ -3,16 +3,16 @@
  "reexport_identical": true,
  "retry": "froze again: J161 load 2 (2026-10-03 16:34:54 local) of capture/MFCG/130/plain/8 (seed 1413909430) logged one attempt at the plan seed and every generation stage (last stage line 2.1 s after navigation), then gave no Blob or download event in 180 s (waited 181.8 s), did not answer a non-input evaluate within 10 s (main thread busy) or a screenshot within 20 s, and made no emblem-host request (good loads make 3). With J159 load 29 the seed froze on 2 of 2 loads (CONFIRMED reproduced). Recorded in sample.failed as no-export, loads 2, no files (E03.json, export-check.json C6). Stopped; J161 load 3 not used - a substitute waits for the ruling seat's replacement-seed rule.",
  "files": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-03-complete.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E03-mfcg-sweep.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E03-mfcg-sweep.json",
-  "/Users/cstokes/Desktop/Maps/research/baselines/mfcg_j161_m1.mjs",
-  "/Users/cstokes/Desktop/Maps/research/baselines/check_w03.py",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/README.md",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/export-check.json",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.md",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-03-complete.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E03-mfcg-sweep.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E03-mfcg-sweep.json",
+  "/Users/owner/Desktop/Maps/research/baselines/mfcg_j161_m1.mjs",
+  "/Users/owner/Desktop/Maps/research/baselines/check_w03.py",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/README.md",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/export-check.json",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.md",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.json"
  ],
  "owner_notes": [
   "J161 use: 2 of 3 loads, 0 downloads. Every download the page started was denied (3 on load 1, none on load 2); the files are the in-page Blob's bytes, the 0-download route E03 sec 5 offered. One public game-page fetch for the build-id check (16:34, still 12710731, no pin shift). The page's own requests: html-classic.itch.zone 33, itch.io 2, static.itch.io 2, armoria.herokuapp.com 3 (load 1 only). No login, account, payment, terms or consent prompt; the site asked nothing else.",

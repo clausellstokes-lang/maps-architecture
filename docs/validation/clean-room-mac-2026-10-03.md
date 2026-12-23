@@ -23,7 +23,7 @@ bodies it cannot parse and the reference prose it never reads. Neither scan foun
 ## Method
 
 * **Machine and corpus.** The owner's MacBook Air (M1, macOS 14.7.8, Python 3.9), with `captures/` and `research/patreon`,
-  `devlogs`, `ftg-docs` and `external` present (symbolic links into `/Users/cstokes/Desktop/research/`); no run printed the
+  `devlogs`, `ftg-docs` and `external` present (symbolic links into `/Users/owner/Desktop/research/`); no run printed the
   corpus-incomplete warning. Across the rounds the checker read 10 100–10 110 colour files, 9 626–9 632 JSON files,
   916 788–935 862 corpus 3-grams and 478–706 C4 lists; the spread is corpus growth by sibling lanes (below).
 * **What was run** — the coherence pass's own invocations (workflows/18-coherence.js; `work/assemble-r7y/checks.py` and

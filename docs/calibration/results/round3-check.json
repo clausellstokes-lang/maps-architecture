@@ -2,8 +2,8 @@
  "id": "m1/round3-check",
  "status": "partial",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/round3-check.json (this file)",
-  "scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1r3/check/ (r50_indep.py + r50_indep.json: own recompute of E13; ftg_indep.py, ftg_indep2.py: own recompute of R-50 (4); cand_diff.py, e15_cmp.py, plan_cmp.py, n31_check.py, c10_control.py; dc-*.out, bundle-check.out, scan-carry-*.out, rows-check.out, bands-selftest.out, cc-*.out; head-*.json are git show HEAD copies; proposed-n32.txt)"
+  "/Users/owner/Desktop/Maps/docs/calibration/results/round3-check.json (this file)",
+  "scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1r3/check/ (r50_indep.py + r50_indep.json: own recompute of E13; ftg_indep.py, ftg_indep2.py: own recompute of R-50 (4); cand_diff.py, e15_cmp.py, plan_cmp.py, n31_check.py, c10_control.py; dc-*.out, bundle-check.out, scan-carry-*.out, rows-check.out, bands-selftest.out, cc-*.out; head-*.json are git show HEAD copies; proposed-n32.txt)"
  ],
  "checks": [
   {

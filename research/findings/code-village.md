@@ -7,13 +7,13 @@
 > bundle before any of them is carried into docs/ARCHITECTURE.md; the firewall (no code, no asset copied, identifiers
 > citation-only), including a ruling on §5's call that the tag-roll probabilities, exclusion groups and other numeric tables in §2
 > are logic, not content; and the PLAUSIBLE items of §9. The scratchpad cited below is mirrored (ephemeral) at
-> `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/village/`.
+> `/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/village/`.
 
 **Lane** `code/village` · **written** 2026-09-27 · **bundle** `captures/village/2026-09-25T19-07-16/coverage/network/bodies/0003-b921e835.js`
 (1 353 915 B, sha256 `77d7e359d6c32f61…`, byte-identical to `0020-b921e835.js` of the same capture) · **build** itch `html/19365073`
 = **VG 1.6.9** by the bundle's own metadata (the capture's `meta.json` baseUrl — the same build as the profile's part 2 and
 new-build addenda; *not* the 09-21 build 19251041 of the profile's body) · **class map** `scratchpad/code/village/classes.tsv` · **per-class extracts** `scratchpad/code/village/classes/`
-(scratchpad = `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`).
+(scratchpad = `/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`).
 
 **Grades.** `[READ]` = seen in the bundle (class and method named, bundle as above); `[INFERRED]` = our reconstruction or a
 consequence we derived; `[STATED]` = the author's words elsewhere. **CONFIRMED** = read on disk; **PLAUSIBLE** = reasoning only.

@@ -13,8 +13,8 @@ cited (re-derived where cheap), the critics' rulings and the owner's rules. Corr
 docs/fable-review/main/blocks-determinism.md (BLOCK PROTOCOL; a J-ROWS line and a RATIONALE-A entry per ruling); corrections
 to a row's own file are appended review sections; queue statuses and `> PENDING FABLE REVIEW` markers are the reconciler's.
 
-Standalone and clean-room rules kept: nothing outside /Users/cstokes/Desktop/Maps was opened; no captured bundle was opened
-(this seat is not the code-readings seat). Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/
+Standalone and clean-room rules kept: nothing outside /Users/owner/Desktop/Maps was opened; no captured bundle was opened
+(this seat is not the code-readings seat). Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/
 (det-*.txt extracts and re-derivation scripts named in each row's section).
 
 ## PROGRESS ledger (one line per row)

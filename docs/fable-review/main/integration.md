@@ -11,7 +11,7 @@ and the archives `docs/archive/*` (the pre-states the assemblies name). Live des
 post-close text (handfix-b/close, Fable, 21:45). Owner rules read whole first: `docs/OWNER-INSTRUCTIONS-2026-09-25.md`,
 `docs/AMENDMENTS-2026-09-25b.md` items 8–32, `docs/DEFINITION.md`, and items 63–72 / 20 (h) of
 `docs/AMENDMENTS-2026-09-27c.md` as the route rows need them. Scratch:
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/`.
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/`.
 Blocks: `docs/fable-review/main/blocks-integration.md`.
 
 **Checkpoint 1 (2026-09-27 22:30; written at roughly 550 k tokens of context).** Ten of the seventeen rows are done

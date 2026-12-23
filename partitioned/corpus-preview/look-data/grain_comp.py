@@ -1,7 +1,7 @@
 # kernel copied verbatim in logic from map-corpus/docs/MFS1-grain2.py (read-only source); windows eye-set by this lane
 import json
 from PIL import Image
-C='/Users/cstokes/Desktop/Maps/captures/'
+C='/Users/owner/Desktop/Maps/captures/'
 JOBS=[(C+'mfcg/2026-09-21T05-03-24/draw/gen-0.png',.22,.08,.63,.80,'MFCG town Feygate'),
       (C+'mfcg/2026-09-21T05-06-58/draw/gen-2.png',.36,.08,.75,.92,'MFCG metropolis Stormway'),
       (C+'ftg/2026-09-21T05-23-58/steps/006-street-level.png',.30,.10,.80,.90,'FTG street-level core'),

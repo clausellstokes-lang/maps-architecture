@@ -13,7 +13,7 @@
 > presets, receipts) — say "veto" to restore the working-tree-only reading.
 
 Lane `sf/generation`, 2026-09-27. Read-only survey of SettlementForge (SF) at
-`/Users/cstokes/Desktop/settlement-engine`, checkout branch `review-fixes-2026-07-08`, HEAD `8ffe9479f`
+`/Users/owner/Desktop/settlement-engine`, checkout branch `review-fixes-2026-07-08`, HEAD `8ffe9479f`
 (read with `git log`/`git branch` only). Every claim is labelled **CONFIRMED** (read on disk or executed) or
 **PLAUSIBLE** (inferred). Nothing was written inside the SF tree (§1.4 records the proof).
 

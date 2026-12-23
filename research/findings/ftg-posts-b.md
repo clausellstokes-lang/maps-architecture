@@ -1,7 +1,7 @@
 # FTG (Fantasy Town Generator, Thomas Allerton) — Patreon dev posts, MIDDLE third
 
 Slice: `ftg-posts-b` = `research/worklists.json → ftg[10:20]`
-Source root: `/Users/cstokes/Desktop/Maps/research/patreon/ftg/<post_id>/`
+Source root: `/Users/owner/Desktop/Maps/research/patreon/ftg/<post_id>/`
 
 ## 0. Scope, method, and evidence hygiene
 
@@ -42,7 +42,7 @@ with reasoning given; **[NAMED-ONLY]** feature announced, no method.
 
 **Out-of-slice pointer, not read by me:** the January 2025 post explicitly delegates the new
 algorithm's description to `https://docs.fantasytowngenerator.com/createSettlement/algorithm`,
-which is mirrored locally at `/Users/cstokes/Desktop/Maps/research/ftg-docs/createSettlement__algorithm.md`
+which is mirrored locally at `/Users/owner/Desktop/Maps/research/ftg-docs/createSettlement__algorithm.md`
 (plus `createSettlement__settlement_layout.md`, `createSettlement__districts.md`,
 `createSettlement__dependency_graph.md`, `createSettlement__water.md`). That file belongs to the
 docs slice; several of my open questions are probably answered there and should be reconciled.

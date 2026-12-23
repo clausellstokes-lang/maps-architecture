@@ -2,15 +2,15 @@
  "id": "W-07b",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E07-mfcg-signature.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E07-mfcg-signature.plan.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E07-mfcg-signature.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E07-mfcg-signature.plan.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/measure_mfcg.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/adapters/mfcg.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/inputs/MFCG/itch-12710731/exports-sweep-m1-2026-10-03.*.metric.geojson.gz (35 MeasureInputs, 10 MB)",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E07-mfcg-signature.plan.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-07b.json"
+  "/Users/owner/Desktop/Maps/research/baselines/measure_mfcg.py",
+  "/Users/owner/Desktop/Maps/research/baselines/adapters/mfcg.py",
+  "/Users/owner/Desktop/Maps/research/baselines/inputs/MFCG/itch-12710731/exports-sweep-m1-2026-10-03.*.metric.geojson.gz (35 MeasureInputs, 10 MB)",
+  "/Users/owner/Desktop/Maps/docs/calibration/E07-mfcg-signature.plan.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-07b.json"
  ],
  "checks": [
   {
@@ -90,6 +90,6 @@
   "JUDGMENT (J122, vetoable, reasons in E07 9.8): W-07b's numbers in a new E07-mfcg-signature.plan.json so W-07's cited hash 55b8b186 stays reproducible (fixture mode filters its own two folders); wall-alignment clause checked on the 9 held values with gates-1 printed (a red-team re-run would create, not reproduce, a number); pop.perBuilding lot count = footprints + prisms (V12 buildings; PLAUSIBLE equal to the app's lot count); water.step on the sea polygon only by measure_ftg.py's definition (river is a centreline); wall.ungated = proper crossings + crossings at non-gate curtain vertices (measure_ftg.py's side rule; open-stretch ends skipped); retries measured but excluded; fg.coverWalled computed for T-V12-6, its row stays W-08's; adapter reads a J161 capture's options from j161/export-log.jsonl.",
   "For W-09 / W-13 / W-14: the 35 M-1 MeasureInputs are in research/baselines/inputs/MFCG/itch-12710731/ with prefix exports-sweep-m1-2026-10-03.; the usable lists per family are in E07-mfcg-signature.plan.json 'families'. Tool sha256 measure_mfcg.py f907f200 (was f6336e41), adapter 640c9826 (was 3200e91f).",
   "PLAUSIBLE only: that the exported building count equals the app's lot count (so the law value is the displayed population); that seed 0's 3 shore vertices mean its coast barely meets the wall. Everything else CONFIRMED (executed or read).",
-  "No plat/ write, no git command that changes state, no site touched, no captured program bundle read, no reference content copied (numbers, metric ids and our own words only). Disk 9.4-10 GiB free throughout (df -h /Users/cstokes)."
+  "No plat/ write, no git command that changes state, no site touched, no captured program bundle read, no reference content copied (numbers, metric ids and our own words only). Disk 9.4-10 GiB free throughout (df -h /Users/owner)."
  ]
 }

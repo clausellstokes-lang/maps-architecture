@@ -16966,7 +16966,7 @@
     "V03-0483"
    ],
    "where": "BCR-V3-14, BCR-V3-32, BCR-V3-33",
-   "claim": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/cstokes/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
+   "claim": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/owner/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
    "hint": "Drop the receipt references (or cite the validation record that holds the quote check)."
   },
   {

@@ -7,8 +7,8 @@ export const meta = {
   ],
 }
 
-const MAPS = '/Users/cstokes/Desktop/Maps'
-const CORPUS = '/Users/cstokes/Desktop/settlement-engine/map-corpus'
+const MAPS = '/Users/owner/Desktop/Maps'
+const CORPUS = '/Users/owner/Desktop/settlement-engine/map-corpus'
 const OUT = 'partitioned/corpus-preview'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const FABLE_ROLE_MODEL = ARGS.fableModel || 'opus'
@@ -24,7 +24,7 @@ const limited = async (fn) => { await acquireLane(); try { return await fn() } f
 const RULES = `
 CONTEXT. Project root ${MAPS} (paths relative to it unless absolute). We are designing an original settlement map layer for SettlementForge (a town/city generator that must reach parity with watabou's Medieval Fantasy City Generator (MFCG), Neighbourhood, Village Generator and Fantasy Manor and Thomas Allerton's Fantasy Town Generator (FTG), then exceed them). The owner asked for a PRELIMINARY look at SettlementForge's map corpus at ${CORPUS} "just to see if it gives you more confidence", and then to PARTITION it off until the program reaches the reconciliation layer. Current confidence (docs/CONFIDENCE.md, ruled): behaviour parity ≈ 0.77–0.83, look parity ≈ 0.78–0.83 per reference, their actual method ≈ 0.53–0.55, seed-exact ≈ 0; the manager's plain estimate: about 85 % we match what their maps do, about 70 % we match how they look, about 65–70 % we match their speed and simplicity, about two chances in three overall.
 HARD RULES (the corpus's own rules and the owner's):
-- READ-ONLY. Never write, move, rename or execute anything inside ${CORPUS} or elsewhere in /Users/cstokes/Desktop/settlement-engine. Do not run its python scripts in place (they may write caches); if you must run one, copy it into /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/corpus/ first. Read nothing in settlement-engine outside map-corpus/.
+- READ-ONLY. Never write, move, rename or execute anything inside ${CORPUS} or elsewhere in /Users/owner/Desktop/settlement-engine. Do not run its python scripts in place (they may write caches); if you must run one, copy it into /private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/corpus/ first. Read nothing in settlement-engine outside map-corpus/.
 - DO NOT READ ${CORPUS}/docs/GENERATION-SPEC.md or ${CORPUS}/docs/MORPHOLOGY-PLAN.md: they are SettlementForge's own map DESIGN, and the owner keeps our design independent until the reconciliation stage. Research, evidence, measurements, prior-art studies and the plates are in scope.
 - HOLDOUT: the corpus reserves a blind holdout subset (the authoritative 53-plate roster is in ${CORPUS}/docs/laneMFS1-urbanism-atlas.md section 2.9.4). Read that roster to EXCLUDE those plates; never view, study, measure or summarise a holdout plate, and never use them in any figure.
 - NAMING: the corpus teaches drawing, never naming; plates with real-world place names or dates (the scrub list in ${CORPUS}/docs/laneHF4-receipt.md) may inform geometry and look only; never reproduce their lettering.

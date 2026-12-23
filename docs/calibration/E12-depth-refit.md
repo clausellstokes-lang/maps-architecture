@@ -834,7 +834,7 @@ import math
 import os
 import sys
 
-ROOT = '/Users/cstokes/Desktop/Maps'
+ROOT = '/Users/owner/Desktop/Maps'
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, 'research', 'baselines'))
 import fit_depth_rows as F  # noqa: E402

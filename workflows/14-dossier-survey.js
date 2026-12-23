@@ -9,15 +9,15 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
-const SF = '/Users/cstokes/Desktop/settlement-engine'
+const ROOT = '/Users/owner/Desktop/Maps'
+const SF = '/Users/owner/Desktop/settlement-engine'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const FABLE_MODEL = ARGS.fableModel || 'opus'
 const OPUS_MODEL = ARGS.opusModel || 'opus'
 const STANDIN = FABLE_MODEL !== 'fable'
 const MAX_LANES = ARGS.maxLanes || 1
 const OUT = 'research/sf'
-const SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/sf'
+const SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/sf'
 
 let liveLanes = 0
 const laneQueue = []

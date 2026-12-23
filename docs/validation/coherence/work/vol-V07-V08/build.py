@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # builds docs/validation/coherence/inventory-vol-V07-V08.json from items.jsonl + findings.jsonl + the census
 import json,re,os,glob,collections,hashlib
-ROOT='/Users/cstokes/Desktop/Maps'; D=ROOT+'/docs'
+ROOT='/Users/owner/Desktop/Maps'; D=ROOT+'/docs'
 W=D+'/validation/coherence/work/vol-V07-V08'
-SP='/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0708'
+SP='/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0708'
 items=[json.loads(l) for l in open(W+'/items.jsonl') if l.strip()]
 F=[json.loads(l) for l in open(W+'/findings.jsonl') if l.strip()]
 IDS={i['id'] for i in items}

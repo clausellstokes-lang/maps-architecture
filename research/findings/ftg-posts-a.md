@@ -1,6 +1,6 @@
 # FTG Patreon posts — OLDEST third (slice `ftg-posts-a`)
 
-Source: `/Users/cstokes/Desktop/Maps/research/patreon/ftg/<post_id>/post.md` + `images/NN.*`.
+Source: `/Users/owner/Desktop/Maps/research/patreon/ftg/<post_id>/post.md` + `images/NN.*`.
 Ten posts, 2022-04-16 → 2023-12-03. Every `post.md` read in full including comment threads;
 every listed image opened (animated GIF/MP4 assets were frame-sampled with ffmpeg into contact
 sheets and full-resolution stills; large PNGs were cropped/upscaled to inspect geometry).

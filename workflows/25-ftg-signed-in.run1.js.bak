@@ -8,7 +8,7 @@ export const meta = {
 }
 
 const ARGS = (typeof args === 'object' && args) ? args : {}
-const ROOT = ARGS.root || '/Users/cstokes/Desktop/Maps'
+const ROOT = ARGS.root || '/Users/owner/Desktop/Maps'
 const SCRATCH = ARGS.scratch || '/tmp/maps-scratch/ftg'
 const MODEL = ARGS.model || 'opus'
 const SLOTS = ARGS.slots || [1, 2, 3, 4, 5]

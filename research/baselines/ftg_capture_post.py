@@ -5,7 +5,7 @@
 
 --signed-in marks a capture made in the owner's signed-in free account (J163, slots 1-5): the README names the settlement
 as saved in the account, and the account list's population is recorded beside the nominal one (numbers only).
---premium (with --signed-in) marks a capture made after the owner subscribed to FTG premium (J164, 2026-10-03, from
+--premium (with --signed-in) marks a capture made with a premium account (J164, 2026-10-03, from
 slot 3): it changes the account wording of capture-facts.json and the README only, and no check.
 
 Reads captures/ftg/<stamp>/session/network/index.jsonl and the Fetch-intercepted bodies, and the slot K of

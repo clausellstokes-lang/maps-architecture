@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import json
-ROOT='/Users/cstokes/Desktop/Maps'
+ROOT='/Users/owner/Desktop/Maps'
 d=json.load(open(f'{ROOT}/docs/validation/coherence/inventory-vol-V03-V04.json'))
 o=[]; A=o.append
 A('# Inventory — design volumes V03 (interiors) and V04 (underground) (coherence/inventory-vol-V03-V04)\n')

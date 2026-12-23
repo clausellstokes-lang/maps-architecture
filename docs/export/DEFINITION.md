@@ -1,60 +1,96 @@
-# What we are building — the settlement map generator, defined (owner-approved wording pending, 2026-09-25)
+# What we are building — the settlement map layer, defined (2026-09-25, evening)
 
-**In one sentence.** A procedural settlement engine that produces towns and cities as living models, not pictures:
-plots first, buildings on the plots, neighbourhoods made of plots, layers above and below, rules held as data, one seed
-per town, and a history that modifies the same town as circumstances change — matched against the best existing
-generators, tuned later against real historical maps, and finally hosted as SettlementForge's map layer.
+> **Scope note (the owner, 2026-10-25; `docs/AMENDMENTS-2026-10-25y.md` item 983).** This definition of 2026-09-25 framed the
+> engine as *the settlement map layer*. The engine is now tuned for all of SettlementForge's levels — the world level
+> (volume 13), the settlement level defined below, and the site level (volume 14). Where this document says "settlement
+> map layer", read "the map engine at the settlement level"; the text below is kept as written, as the record of the
+> original framing.
 
-## 1. The atom: the plot
-Roads and districts decide where plots are. Wealth and assignment decide how large they are: prosperous quarters join
-plots into fewer, bigger ones; poor quarters split them into slivers. Each plot is a parcel with an owner, a use, a
-street frontage and access; it holds zero or more buildings and a yard. Site-plan rules decide coverage: row houses
-build end to end along the frontage with shared party walls; manors and institutions sit back with several buildings
-around a court; a hovel is one footprint in a mostly bare plot. Alleys and back lanes are what is left between plots.
-Trees, greens, parks and made landscapes follow prosperity. The map draws footprints and yards, never a plot as a
-building.
+**In one sentence.** A settlement map layer for SettlementForge: a procedural engine that makes towns, cities and
+villages as living models rather than pictures — plots first, buildings on the plots, neighbourhoods made of plots,
+layers above and below — driven by population and prosperity, held to historical realism, editable in every part, and
+able to grow, decline and grow again from one seed as circumstances change.
 
-## 2. The scales, one model seen closer
-- **City/town (the base, built first):** the fusion of MFCG-class generation (ward partition, bent bisection, walls,
-  gates, castle, plaza, coast, river, one-click charm, ink style, editing) and FTG-class generation (staged road growth
-  under constraints, districts as objects, lots and buildings, roster-first population and economy, embedding), taking
-  the best of each stage and adding our own measured improvements; where the two conflict, the more historically
-  faithful, constraint-driven, precisely measured approach wins, with legibility as the floor.
-- **Neighbourhood (stage 2):** any district opened up as a close-up in the style of the Neighbourhood generator —
-  blocks, plots, alleys, courtyards, roofs — with consistent seams, the same seed and the same style.
-- **Building (stage 3):** every plot's buildings composed the way Fantasy Manor composes a manor — wings, roofs,
-  dormers, porches, blocks, towers — fitted to the plot and its access, with diversity from giant manor to small hovel
-  decided by per-plot rules, and heights carried on every part for a later shadow pass.
-- **Village (a separate product, later):** the same foundation applied to a village in its landscape, VG-class,
-  scaling thorp → hamlet → village; the town/city generator scales town → city → metropolis.
+## 1. What it is for
+SettlementForge describes settlements; this layer draws them and keeps them consistent. Data flows one way: the
+SettlementForge dossier goes in, the map comes back, and the map never edits the dossier. Anything the dossier specifies
+exists on every map; deleting it on the map only moves it elsewhere, coherently and from the same seed, until the settlement
+grows or declines and the spot is fair game again — only the dossier can truly remove it. A map edit can also ask for
+a specific place to hold something, and the solver honours it when the rules allow. When the dossier later adds or
+removes a building or institution, the existing map is mutated with the least disruption — the layout you already know
+stays, and only what must move moves. The module stays private for now (proprietary, all rights reserved; an open licence can be granted later) and is kept a separate program from SettlementForge, talking to it through a data protocol only. It must stand next to the best
+existing generators (watabou's Medieval Fantasy City Generator, Neighbourhood, Village Generator and Fantasy Manor, and
+Thomas Allerton's Fantasy Town Generator), match what they do and how they look, and go past them: real plots, realistic
+constraints, editing everywhere, a history. It is built standalone first, then calibrated against the owner's historical
+and artistic map corpus (what we built stays the base), then connected to SettlementForge.
 
-## 3. The layers (toggles, after the city is mastered)
-- **Sewers** beneath the city, derived from the built city by medieval-appropriate rules (drainage, street hierarchy,
-  outfalls, which buildings need drains), with a restrained historical preset and a navigable fantasy preset.
-- **Floating islands** in the sky: one to three organic oval landmasses carrying prosperous quarters or a unique
-  institution (palace, cathedral, prison), with their own terrain echoing the ground, casting shadows, unrelated to the
-  underground.
+## 2. Two generators, two ladders, one engine
+- **Town/city generator (built first):** town → city → metropolis.
+- **Village generator (built after):** thorp → hamlet → village, in its landscape.
+- **Tiers are population bands.** Inside a band, everything scales smoothly with the head count: extent, streets,
+  plots, buildings, walls, districts, fields and greenery. Population decides what the settlement needs before a street
+  is drawn.
 
-## 4. The rules of the engine
-- **One seed is the town.** The seed fixes the original settlement and its streams of variation; parameters and the
-  town's own facts do the rest. Nothing that survives a change is ever re-rolled.
-- **Rules are data.** Coverage, plot granularity, building class, greenery, sewer logic and the events of history live
-  in tables, so they can be read, vetoed and tuned — first by eye, later against the historical corpus.
-- **Everything is addressable and editable.** Districts, plots and buildings keep permanent identities across edits and
-  regeneration; changes are local, constraint-respecting repairs, never a whole-map redo.
-- **Assignments outrank the rules.** A caller may fix a building's name, function or shape (within drift bounds) for
-  one building, a whole neighbourhood, or several buildings dispersed across the city.
-- **The town evolves.** Given circumstances over decades, the same town is modified, never replaced: a wall becomes a
-  ring road as a new curtain rises, suburbs are absorbed, quarters densify or decay, every change a recorded event.
-- **Fast, faithful, exportable.** Detail is generated lazily by zoom within recorded speed budgets; output goes to
-  pictures, SVG, VTT levels and 3-D, and to an embedding API with a clean boundary.
+## 3. How a settlement is made
+1. **Ground:** real terrain in metres; water that flows downhill; rivers that reach the sea; coasts that agree with the
+   contours.
+2. **Demand:** from the population, our own tables decide the houses, workshops, inns, churches and institutions needed
+   and the land they take.
+3. **Landmarks and enclosure:** market, church, castle, harbour and gates claim their ground; the wall is laid where a
+   walled town needs one.
+4. **Streets:** main roads routed between real destinations over the terrain; side streets grown between them; inside
+   large blocks, lanes cut with watabou's bent cut (one bend, arriving square) using constants we measured.
+5. **Districts:** grown around the landmarks, typed by what the town still needs and by prosperity.
+6. **Plots — the atom:** every block divided from its street frontage into parcels. Prosperity is a smooth field over
+   the town, not a switch; it rises near the centre, the market, main streets and high dry ground and falls near
+   tanneries, walls and damp low ground. Rich quarters join plots into fewer, larger ones with courts and gardens; poor
+   quarters split them, and the leftover gaps become alleys.
+7. **Buildings:** each plot gets a site plan — row houses end to end along the street with shared walls, detached
+   houses, workshops behind, a manor or institution set back with several buildings around a court, a hovel alone in a
+   bare plot. Rules decide the class from giant manor to small hovel, and every designation scales with prosperity — a
+   poor-quarter smith works a lean-to forge, a rich-quarter armourer has a storefront, a court and journeymen's rooms;
+   every building carries its heights for shadows.
+8. **Finishing:** towers, bridges, harbour, fields and woods sized to the population, trees and parks by prosperity,
+   names and curved labels.
 
-## 5. The order of work
-Standalone first: the city base → neighbourhoods → buildings → the village. Then reconcile everything with the
-historical data and artistic corpus, keeping what was built as the base. Then SettlementForge inputs. Later still, the
-toggled layers and the evolution program. Each stage produces something visible and useful on its own.
+## 4. Scales and layers
+- **Neighbourhood close-up:** any district opened street by street, same seed and style.
+- **Building close-up:** each building composed the way Fantasy Manor composes a manor — wings, roofs, dormers,
+  porches, towers — fitted to its plot.
+- **Toggles, after the city is mastered:** sewers — uncommon in towns, always present in cities and metropolises, none in
+  villages — derived by medieval rules, which age by neglect —
+  tunnels silt up, cave in or are sealed, never torn down; navigable sewers may carry underground neighbourhoods whose
+  plots front the tunnels and whose buildings sit flush against the tunnel walls, with no access-only alleys; and, possible only in cities and metropolises (and not in every one), up to three floating islands in the sky carrying a
+  prosperous quarter or a unique institution (palace, cathedral, prison). Islands exist only where there is prosperity:
+  magic is a resource that must be constantly supplied, so an island's size follows the prosperity of its neighbourhood
+  and of the whole city.
 
-## 6. What makes it new
-Existing tools each own one rung of this ladder as a separate toy. This engine carries one consistent model from city
-to building, in the fantasy-map style people already love, with real plots and yards, rules as data, a history from the
-same seed, and a home inside a larger world tool. That combination does not exist today.
+## 5. The rules of the engine
+- **One seed is the town;** inputs and circumstances make its history; nothing that survives a change is re-rolled.
+- **The town lives in time.** It grows (walls become ring roads, suburbs are absorbed), declines (houses empty, decay
+  and are robbed for stone, plots turn to gardens, a shorter wall ring replaces the old one, ruins remain) and grows
+  again on its old plan — each change a recorded event, driven by population with a realistic lag.
+- **Rules are data.** Coverage, plot sizes, building classes, greenery, sewers and the events of history live in tables
+  that can be read, tuned and later calibrated against real towns.
+- **Everything is editable,** by a user to taste and by us to change the system; edits are permanent, undoable and
+  survive regeneration; the generator repairs around them locally and never redraws the whole map to fix a problem.
+- **Assignments outrank the generator's choices, not common sense:** a name, function or shape for one building, a whole
+  neighbourhood, or several buildings across the city, placed after the city is built by a solver that obeys rule
+  templates for spatial relations (near, far, downwind, downstream, on the main road, beside the market) and supply
+  chains (a brewery needs grain, a tannery water and an edge site), relocating displaced uses locally. As the city grows and declines, uses move organically — a shop closes here and
+  reopens where the people now are — unless an assignment is pinned in place. When a plot gets a new designation, its buildings mutate to match it — the
+  previous design keeps what still fits, gains what the new use needs (a forge for a smith, stables and a court for an
+  inn) and loses what it no longer needs — immediately for an assignment, gradually in the town's history.
+- **Realism is the tiebreaker, legibility the floor:** where approaches conflict, the more historically faithful one
+  wins, and maps use cartographic exaggeration (wide walls, clear streets) so they stay readable.
+- **Fast and exportable:** detail is generated when you zoom to it; output goes to pictures, SVG, virtual-tabletop maps,
+  GeoJSON and 3-D, and to an embedding interface for SettlementForge.
+
+## 6. The look
+A clean ink map by default, in the family of watabou's maps; a textured, lit style like Fantasy Town Generator's later;
+a hatched close-up for neighbourhoods; our own house style in time.
+
+## 7. What makes it new
+Existing tools each own one rung of this ladder as a separate toy. This layer carries one consistent model from region
+to room — terrain, streets, plots, buildings, layers and history — with real parcels and yards, prosperity as a field,
+rules as data, growth and decline from the same seed, and a home inside a larger world tool.

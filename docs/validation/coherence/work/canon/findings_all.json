@@ -11043,7 +11043,7 @@
 "V03-0483"
 ],
 "where": "BCR-V3-14, BCR-V3-32, BCR-V3-33",
-"text": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/cstokes/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
+"text": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/owner/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
 "raw": {
 "id": "V03-BREF-1",
 "severity": "minor",
@@ -11053,7 +11053,7 @@
 "V03-0483"
 ],
 "where": "BCR-V3-14, BCR-V3-32, BCR-V3-33",
-"claim": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/cstokes/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
+"claim": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/owner/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
 "hint": "Drop the receipt references (or cite the validation record that holds the quote check)."
 }
 },
@@ -18556,7 +18556,7 @@
 "V11-0547"
 ],
 "where": "§9 J-V11.28",
-"text": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/cstokes/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
+"text": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/owner/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
 "raw": {
 "id": "V11-DEFER-3",
 "severity": "minor",
@@ -18564,7 +18564,7 @@
 "V11-0547"
 ],
 "where": "§9 J-V11.28",
-"claim": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/cstokes/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
+"claim": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/owner/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
 "hint": "Cite research/sf and the committed catalogue manifest as the source; drop the scratchpad reference."
 }
 },

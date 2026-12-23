@@ -119,6 +119,6 @@
   "Verifier's own slip, recorded: one plan.py --extend capture/FTG/CITY 3 ran against the live tree by mistake. It was refused before any write (FTG families cannot be extended), and nothing changed: plan.json 11a9b357 is still slot 26's bind (04:18:25) and --check reads SAME.",
   "JUDGMENT (J122, vetoable): W-08's K1 was re-executed with fresh renders through render_svg_offline.mjs. The fence covers the resolver, a closed loopback proxy, request interception and offline mode. The alternative was to check only the stored renders. I chose fresh renders because the fence opens no site, and both its NetLog and mine show 0 outside requests. Scratch profiles were removed and no Chrome process remains.",
   "CONFIRMED: every receipt above (executed or read 04:16-04:55). PLAUSIBLE: none of the verdicts. Not done: N-20's plat/packages search; the W-13 projection model (a model, not a pass).",
-  "Writes: this file and lane-events lines only. Nothing in plat/, no site, no git, no captured bundle read. plan.py --check SAME at the end. Stored record hashes are unchanged. Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1w2/w2v/. 11 GiB free."
+  "Writes: this file and lane-events lines only. Nothing in plat/, no site, no git, no captured bundle read. plan.py --check SAME at the end. Stored record hashes are unchanged. Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1w2/w2v/. 11 GiB free."
  ]
 }

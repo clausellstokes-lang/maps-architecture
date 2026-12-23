@@ -70099,7 +70099,7 @@
 "§14 dependency rules",
 "§13.2 dossier fixtures"
 ],
-"notes": "STANDALONE principle (6): nothing outside /Users/cstokes/Desktop/Maps — plat/ is inside; SettlementForge source lives outside this folder (fixtures cut from its runs) — check V08 agreement on how fixtures are cut without reading outside the folder.",
+"notes": "STANDALONE principle (6): nothing outside /Users/owner/Desktop/Maps — plat/ is inside; SettlementForge source lives outside this folder (fixtures cut from its runs) — check V08 agreement on how fixtures are cut without reading outside the folder.",
 "action": "state"
 },
 {

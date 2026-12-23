@@ -1,7 +1,7 @@
 # Builds docs/validation/coherence/inventory-determinism.json and .md from the working store in this folder.
 import re, json, collections, os
 W = os.path.dirname(os.path.abspath(__file__)) + '/'
-OUT = '/Users/cstokes/Desktop/Maps/docs/validation/coherence/'
+OUT = '/Users/owner/Desktop/Maps/docs/validation/coherence/'
 rows = [l.rstrip('\n').split(' ¦ ') for l in open(W + 'items-all.txt') if l.strip()]
 enrich = json.load(open(W + 'enrich.json'))
 census = json.load(open(W + 'census.json'))

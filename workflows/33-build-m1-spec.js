@@ -28,8 +28,8 @@ export const meta = {
 // MOVE (the session, not this script, in its own commit after the M0 flow closes): docs/build-prep/M1/{M1.md, M1-work.json, checks/} -> plat/docs/build/, choices-M1.md and CLEAN-ROOM-rows.md appended to plat/docs/build/choices.md and plat/CLEAN-ROOM.md renumbered by C-0104, scaffold/M1-scaffold.patch applied to plat/ and the gates re-run whole.
 // No seat runs git, commits or pushes; no seat writes under plat/.
 const ARGS = (typeof args === 'object' && args) ? args : {}
-const ROOT = ARGS.root || '/home/cstokes111/Maps'
-const SCRATCH = ARGS.scratch || '/home/cstokes111/maps-scratch/m1spec'
+const ROOT = ARGS.root || '/home/owner/Maps'
+const SCRATCH = ARGS.scratch || '/home/owner/maps-scratch/m1spec'
 const OUT = ARGS.out || `${ROOT}/docs/build-prep/M1`
 const MODEL = ARGS.model || 'opus'
 const SPEC_MODEL = ARGS.specModel || 'fable' // J210 (owner 2026-10-05 ~23:20: "feel free to use fable now where appropriate"; J190 lifted)

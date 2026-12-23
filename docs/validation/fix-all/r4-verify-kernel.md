@@ -43,7 +43,7 @@ who numbers a temporary crossing name; which saved chunks a coarse edit rewrites
   Parts 0–1 (the draft's dispositions and measurements), `r4-integration-log.md` (C-1 – C-4), §R4 of
   `docs/ARCHITECTURE-VALIDATION.md`, the round-4 kernel scripts, and the new-finding tables of
   `r4-verify-determinism.md` and `r4-verify-pipeline.md` (to avoid duplicates: none of §4's findings repeats theirs).
-  Nothing outside `/Users/cstokes/Desktop/Maps` was read; no reference code, grammar, palette or table is quoted here.
+  Nothing outside `/Users/owner/Desktop/Maps` was read; no reference code, grammar, palette or table is quoted here.
 * **Verdict rule (owner, 2026-09-25):** ACCEPTED only where the text now carries a concrete mechanism that defeats the
   item's failure scenario, quoted with line numbers; an assertion, a promise or any deferral wording is UNRESOLVED.
 * **Executed in this lane** (outputs in the session scratchpad unless named):

@@ -23,7 +23,7 @@ is byte-identical and the retry of `130/plain/8` froze again (`sample.failed` `n
 extension only (R-39); the clean-room fix landed and was verified (`docs/validation/clean-room-fix-2026-10-03.md`, verdict
 confirmed); FTG moved into the owner's signed-in account (J163) and slots 1, 2 and 3 landed the same evening
 (`2026-10-03T22-04-25`, `2026-10-03T22-21-00`, `2026-10-03T22-43-28`), slot 4 at 19:09 (`2026-10-03T22-57-34`) and slot
-5 at 19:20 (`2026-10-03T23-10-37`; programme 1 complete, slots 0–5 bound); the owner subscribed to FTG premium for one month (J164) and this revision
+5 at 19:20 (`2026-10-03T23-10-37`; programme 1 complete, slots 0–5 bound); the account is a premium one for one month (J164) and this revision
 plans **programme 2** — 22 more slots, 6–27, in `plan.py` and `plan.json` (section 2.1b; R-33).
 What changed in revision 2, in one sentence each: NG's metres are a **declared** scale (R-01); every NG row comes from
 W-04's **formula seeds**, the 2026-09-25 captures being fixtures (R-03); the two FTG CITY payloads are a **recorded family**
@@ -344,7 +344,7 @@ its shadow root as `m1/wave1-verify` did.
    every band by the band rule with provenance "M-1 ⟨date⟩", every slot of both FTG programmes decoded or recorded failed,
    the digest report 0 / 0 / 0, the depth rows recorded).
 
-The disk check `df -h /Users/cstokes` runs between every capture and before every render batch; under 1 GB free the
+The disk check `df -h /Users/owner` runs between every capture and before every render batch; under 1 GB free the
 programme stops and reports (12 GiB free at 19:00).
 
 ## 5 Owner-gated steps (named plainly, for the session to ask)

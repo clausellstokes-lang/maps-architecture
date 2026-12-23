@@ -51,7 +51,7 @@ the bridge evidence (numbers only), `research/findings/profile-mfcg.md` (MFCG dr
 1–4 per city) and `research/findings/ftg-docs-params.md` (FTG's `minDistanceBetweenBridges` 40 m gates which crossing
 road proposals become bridges). `docs/validation/fix-all/r3-validate.md` does not exist. The rest of the architecture
 was searched by grep for every term the fixes touch (`ditch`, `hint`, `BaseWing`, `BuildingSlot`, `Bridge`, `border`,
-`margin`, `N = 0`, `sealed`, `J-P2x`, `(10) and (11)`, `257`). Nothing outside `/Users/cstokes/Desktop/Maps` was read;
+`margin`, `N = 0`, `sealed`, `J-P2x`, `(10) and (11)`, `257`). Nothing outside `/Users/owner/Desktop/Maps` was read;
 no reference code, grammar, palette or table is reproduced (clean-room, IMP-1).
 
 **Folded sibling requests.** Where a sibling lane's request targets a subsection this file replaces, the request is

@@ -41,7 +41,7 @@ the twelve `captures/dwellings/exports-2026-09-26/s2*.json` (by script, `floors[
 
 Not done: no capture recorded, no export triggered, no bundle opened (`Dwellings.js` untouched by every Dwellings
 seat), no SVG / PNG / screenshot viewed, no raw `post.md` re-read (the critic's 62 quotation checks — 61 SUPPORTED, 1
-WORDING — stand), nothing outside `/Users/cstokes/Desktop/Maps` consulted.
+WORDING — stand), nothing outside `/Users/owner/Desktop/Maps` consulted.
 
 ### §0.2 Checks executed (CONFIRMED)
 

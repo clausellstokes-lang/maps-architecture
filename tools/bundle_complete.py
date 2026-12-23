@@ -176,7 +176,7 @@ EXCLUDED = [
     ("`docs/archive/`, `docs/volumes/_superseded-2026-09-28-0355/`", "superseded copies of the base, the rationale and the volumes kept before each amendment or coherence pass (≈ 40 MB); the current text supersedes them"),
     ("`research/`", "the research corpus — the creators' words, the findings, the captures' summaries, the host's own documents (`research/sf/`; ≈ 77 MB): the inputs the design was derived from, cited by the documents above"),
     ("`docs/HANDOFF.md`, `docs/lane-events.log`, `docs/lanes.json`, `docs/lanes-snapshots.jsonl`, `docs/lane-backlog.md`", "the running state of the session and its lanes (operational, rewritten as the work moves)"),
-    ("`docs/export/DEFINITION.md`", "an earlier wording of `docs/DEFINITION.md` (PART 0)"),
+    ("`docs/export/DEFINITION.md`", "a copy of `docs/DEFINITION.md` (PART 0)"),
     ("`plat/docs/build/M0-work.json`, `plat/docs/build/summaries/*.json`", "machine-readable twins of M0.md §2 and of the summaries, not prose"),
     ("`plat/docs/build/landed/*.json`", "the landed records: one structured record per item (its lanes, the files it owns, their hashes and counts), read by `landed:verify`; what each item built is in its check reports (PART XI) and the journal (PART XII)"),
     ("`plat/` (code, tests, tables, fixtures)", "the program itself — the build's product, not its design"),

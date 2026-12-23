@@ -80,6 +80,6 @@
   "Checker blind spot 1: 994 captures/dwellings JSON bodies have unquoted keys, so C3 and C4 skip them. A lenient re-scan (tools/supp.py) found 0 hits; only the single identifier maxDoors (V03 RoomRoleRow, base §10.2) coincides with the room tables, and it is PLAUSIBLY an independent name.",
   "Checker blind spot 2: C3 never reads reference prose kept as .md, .txt or .html (devlogs, ftg-docs, patreon post.md, external). A re-scan (tools/supp2.py) found 86 single-file runs, all generic, already-allowed quotes, or our own reference-maps README wording; no copy. Closing either gap is a doc_checks.py change for its owner, or M-1's hashed scan.",
   "Corpus drift: any later write under research/ or captures/ can raise new phantom hits. The allow blocks are marked PENDING FABLE REVIEW, as the established blocks are. No git command was run.",
-  "Scratch artifacts: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/2367ceda-b0ec-4fa5-94a3-059f82e2d4b7/scratchpad/catchup/cleanroom/ (r0–r8 outputs, attrib-*.json, r*pack-*.txt, decisions-sub*.tsv, tools/)."
+  "Scratch artifacts: /private/tmp/claude-502/-Users-owner-Desktop-Maps/2367ceda-b0ec-4fa5-94a3-059f82e2d4b7/scratchpad/catchup/cleanroom/ (r0–r8 outputs, attrib-*.json, r*pack-*.txt, decisions-sub*.tsv, tools/)."
  ]
 }

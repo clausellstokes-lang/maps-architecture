@@ -198,7 +198,7 @@ python3 research/baselines/ng_faces_by_class.py --check \
 ```
 
 It reads only `captures/neighbourhood/2026-09-25T10-55-{19,36,47,59}` and writes the two files byte for byte as recorded
-above. `df -h /Users/cstokes` read 16 GB free at the start and 15 GB at the end, other lanes' captures included; this
+above. `df -h /Users/owner` read 16 GB free at the start and 15 GB at the end, other lanes' captures included; this
 item's outputs are 0.6 MB.
 
 ## 9 W-10b — the NG trace rows, `cut.length` and the face records on W-04's plan seeds (lane `m1/W-10b`, 2026-10-03 from 21:40 EDT; landing time in `docs/lane-events.log`)

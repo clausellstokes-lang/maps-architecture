@@ -134,8 +134,8 @@ milestone the owner has not rated keeps building but never claims "at parity" or
 milestone is a viewable town; editing comes directly after it, because the owner ranks editability first. The effort
 is computed once in §16: the base with stage 2, and the whole program with every volume's milestone.
 
-**Clean room** (§17). We read the references' programs to understand how they work, never copying them. The
-programmers work from this design set and a cleaned digest of the research — never from the references' code, word
+**Clean room** (§17). We have read the references' programs to understand how they work, never copying them; they are
+not opened again (§17.1 (1)). The programmers work from this design set and a cleaned digest of the research — never from the references' code, word
 lists or palettes — and every library is permissively licensed, so the licence of our own code, private for now, stays
 the owner's to choose (§17.3).
 
@@ -22339,6 +22339,8 @@ licence, is pinned and is credited in a generated notices file, so the licence o
    implementer's input; the checks of (2) and the scan of (5) stay in the build gate unchanged; and a mechanism the
    readings show to differ from an earlier inference of this document reaches it only as our own re-derivation,
    carrying (6)'s `(code)` provenance (items 33–61; J-A32.01). Design seats read those files — never a bundle (Appendix A).
+   Since 2026-12-23 no seat opens these programs again, out of respect for the wish of one of their makers, who has said
+   in public that he does not want his code given to an AI; what the readings found stays behind the same firewall (J866).
 2. **The implementer digest.** A digest seat writes `plat/docs/digest/` from the research: behaviours, measured numbers
    (each with its `baselines.json` id or finding reference) and the creators' stated ideas — no code excerpts, no
    reference word lists, grammars, palettes, tables or identifiers. A separate checker seat, which reads only the digest,

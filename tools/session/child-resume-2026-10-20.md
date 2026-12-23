@@ -1,9 +1,9 @@
 # Child resume wave of 2026-10-20 — the parent's deltas to tools/session/child-recipe.md (binding with the recipe)
 
-**Why this wave exists.** The eleven children of 2026-10-19 (V2, Lb, Ob2, Cb, X, Y, Z, AB, AE, AF, AG, on account A)
-died with their managing session when that account's five-hour window exhausted at ~15:05Z on 2026-10-19; nobody
+**Why this wave exists.** The eleven children of 2026-10-19 (V2, Lb, Ob2, Cb, X, Y, Z, AB, AE, AF, AG, in session A)
+died with their managing session when that session's five-hour window exhausted at ~15:05Z on 2026-10-19; nobody
 resumed them, their containers are gone, and their hand-backs went to a dead session. Each round's whole tree is on
-its NEW branch (its last snapshot 14:32–15:05Z). This wave resumes every round in a FRESH child on another account,
+its NEW branch (its last snapshot 14:32–15:05Z). This wave resumes every round in a FRESH child in another session,
 from its branch, under the CONTINUE RULE (HANDOFF's "IF THIS SESSION IS LOST" recipe; J408 (3) (b)). The parent is
 session_01F1FyLSKVBzYwVs2sNL8bcS (Fable 5.1, the managing seat); every hand-back goes to it.
 

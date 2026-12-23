@@ -71,7 +71,7 @@
   {
    "check": "disk",
    "passed": true,
-   "receipt": "df -h /Users/cstokes: 11 GiB free before and after; capture folder 33 MB"
+   "receipt": "df -h /Users/owner: 11 GiB free before and after; capture folder 33 MB"
   }
  ],
  "account_limit": "not reached: premium account (J164); the list held 27 settlements before and 28 after; no counter, no limit, payment or upgrade prompt shown",

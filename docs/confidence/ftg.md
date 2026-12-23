@@ -23,7 +23,7 @@ Also read in full: research/ftg-capture/roadlength100/README.md (the F3-closing 
 
 Not in this lane's reading list (not read, by design): _critic-os.md, _critic-vg-ng.md, profile-*.md, mfcg-*.md, vg-*.md, os-*.md, watabou-extra-*.md, manor.md. Where an FTG claim depends on one of those it is flagged.
 
-Clean-room note: no captured JavaScript bundle was opened; the protobuf payloads were read only through the findings and the critic's stdlib decoders; nothing outside /Users/cstokes/Desktop/Maps was consulted.
+Clean-room note: no captured JavaScript bundle was opened; the protobuf payloads were read only through the findings and the critic's stdlib decoders; nothing outside /Users/owner/Desktop/Maps was consulted.
 
 Token note: the Read tool measured these files at ≈2.3 characters per token (dense tables); the eight files plus the roadlength README cost ≈300k tokens, so no section-outline fallback was needed except for visual-spec.md, whose non-FTG sections were skipped by design.
 

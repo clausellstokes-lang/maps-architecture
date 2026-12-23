@@ -266895,7 +266895,7 @@
    "units": [
     "V03"
    ],
-   "text": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/cstokes/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
+   "text": "The cited receipts 'scratchpad receipt rcV3r4b/quote-receipt.txt' and 'rcV3r4/quote-receipt.txt' name session-scratchpad files outside /Users/owner/Desktop/Maps (standalone rule, principle (6)); they cannot resolve for a reader of the set.",
    "required": "Drop the receipt references (or cite the validation record that holds the quote check).",
    "closure": "FIX at the unit"
   },
@@ -270811,7 +270811,7 @@
    "units": [
     "V11"
    ],
-   "text": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/cstokes/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
+   "text": "The decision records that the 280 kind rows were written from 'the V08 lane's export in the session scratchpad' - a source outside /Users/owner/Desktop/Maps (STANDALONE rule, principle (6)); the build source is the committed manifest (registry row 77), which the decision says replaces it.",
    "required": "Cite research/sf and the committed catalogue manifest as the source; drop the scratchpad reference.",
    "closure": "FIX at the unit"
   },

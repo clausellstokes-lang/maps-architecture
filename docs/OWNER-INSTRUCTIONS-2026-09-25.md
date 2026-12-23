@@ -21,7 +21,7 @@ and asks for explanations in layman's terms.
 - Ultimately a settlement map layer module for SettlementForge, but: "independently develop these procedural generators
   first according to the best of the competition. Only after we master this will we try to apply inputs from
   settlementforge itself." After village and town/city are built: "reconcile them with the historical data (what you
-  have built is always the BASE), found in /Users/cstokes/Desktop/settlement-engine/map-corpus". Then SettlementForge
+  have built is always the BASE), found in /Users/owner/Desktop/settlement-engine/map-corpus". Then SettlementForge
   inputs.
 - Design tiebreaker: "if you have to make a decision between MFCG and FTG on which direction to take for coding, lean
   into the corpus with constraint and precision."
@@ -127,7 +127,7 @@ English-fantasy naming · weighting realism, editability, plot texture > speed, 
   shape."
 - "the central market does not actually have to be central to the city."
 
-## Data flow, refined (2026-09-27 evening, on the Fable account)
+## Data flow, refined (2026-09-27 evening, on the Fable session)
 - On the dossier survey's finding that SettlementForge's dossier keys institutions and powers by name and carries no
   households, classes, locations or settlement-level trade direction: "whatever the dossier doesn't provide, the rest of the map code must compensate. it is one directional. only the dossier is the source of immutable truth while the rest can be constructed at whim. better if the rest of the map code coherently derives things from the dossier and in accordance with our rules."
   → recorded as item 20 (h) in docs/AMENDMENTS-2026-09-27c.md §G (applied by pass c; routed as item 20) and as J77 in
@@ -308,7 +308,7 @@ English-fantasy naming · weighting realism, editability, plot texture > speed, 
 
 ## Four more biomes (2026-10-13)
 
-- (2026-10-13 ~14:50 EDT) In the new account's cloud session, after the session answered that the design's biomes were six
+- (2026-10-13 ~14:50 EDT) In the new session's cloud session, after the session answered that the design's biomes were six
   climate rows with none of the four: "Can you update the architecture to include tundra, jungle, savanna, and swamp?" — four
   climate rows with their water, season and weather cells, the port's terrain words and DR42's height ladder written into the
   architecture now (item 129, file h; J345).

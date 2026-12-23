@@ -830,7 +830,7 @@ no other reference had, the generator's own exports — are §9.7):
 * **No captured JavaScript bundle** (`captures/**/network/bodies/*.js`) was opened by any of the thirteen seats, nor
   `Dwellings.js` by any of the seven Dwellings seats (§9.7), and no minified source text was read: V8 coverage yields
   byte offsets and counts, never text; the VG `river-windows` probes read values at debugger pauses, not code.
-* No decompilation, no bundle-dependent inference, no reading of any project outside `/Users/cstokes/Desktop/Maps`,
+* No decompilation, no bundle-dependent inference, no reading of any project outside `/Users/owner/Desktop/Maps`,
   and no historical corpus (the corpus phase is later and owner-gated).
 * In this seat: no new recording, no PNG re-measurement; the re-executions in §0.2 ran existing stdlib scripts and
   greps on files already on disk.
@@ -1048,7 +1048,7 @@ itch devlogs and comment threads at cited lines; the project's own analyzer (`pr
 what its trees mean; the two lenses' and the critic's stdlib scripts, re-executed. **Not used:** no captured bundle
 (`Dwellings.js`) was opened by any of the seven Dwellings seats (posts, profile, exports, critic, assessor, two lenses)
 nor by this one — class and method names come from the profiler's Haxe `__name__` attribution and from V8 error
-stacks; no JSON5 programme or scheme file was read beyond its size; no source outside `/Users/cstokes/Desktop/Maps`;
+stacks; no JSON5 programme or scheme file was read beyond its size; no source outside `/Users/owner/Desktop/Maps`;
 in this seat no new capture, no export, no image viewed.
 
 ### 9.8 For the owner (plain language)
