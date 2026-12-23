@@ -1,0 +1,13 @@
+flat v6 towns 23 S3 [3.2, 4.1] S5 [6.0, 7.4] refused [] redone/left 0 0
+flat x1 towns 23 S3 [2.8, 3.5] S5 [4.7, 6.5] refused [] redone/left 0 0
+flat xf towns 30 S3 [2.1, 2.9] S5 [10.3, 97.2] refused [(2, '["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled'), (26, '["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled'), (24, '["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled'), (12, '["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled'), (27, '["S5 E_SELF_INTERSECT F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled')] redone/left 0 0
+flat xg towns 90 S3 [1.6, 2.8] S5 [3.4, 16.9] refused [] redone/left 12 0
+relief-3000 v6 towns 15 S3 [21.3, 44.9] S5 [11.4, 26.7] refused [] redone/left 0 0
+relief-3000 x1 towns 15 S3 [25.4, 69.1] S5 [19.1, 42.8] refused [(15, "['S5 E_INVARIANT band: the inserted trace departs from its boundary by more than 4000 cm from 5762,73473 (§4.2 S3 (9); C-0232)']")] redone/left 210 3
+relief-3000 xn towns 15 S3 [11.1, 45.5] S5 [8.1, 10.8] refused [] redone/left 210 3
+relief-60 v6 towns 15 S3 [58.5, 253.9] S5 [7.1, 11.3] refused [] redone/left 0 0
+relief-60 x1 towns 16 S3 [62.6, 220.8] S5 [8.0, 25.5] refused [] redone/left 5 0
+relief-60 xf towns 40 S3 [10.2, 54.4] S5 [1.9, 8.8] refused [(12, '["S3 E_INVARIANT water: the trace\'s side -19772,-401 → -18902,-7221 lies over water or a reservation and is no water gate\'s course (§4.4 *Wa')] redone/left 4 0
+relief-60c x1 towns 2 S3 [137.1, 143.8] S5 [6.6, 6.8] refused [] redone/left 1 0
+river v6 towns 23 S3 [22.2, 75.6] S5 [6.9, 12.3] refused [] redone/left 0 0
+river x1 towns 23 S3 [23.3, 72.0] S5 [6.4, 10.3] refused [] redone/left 2 0
