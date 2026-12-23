@@ -1,0 +1,35 @@
+{
+ "ready": true,
+ "why": "ready with these edits",
+ "reads": "wip/child-river-towns @ 0e6da19c",
+ "edits": [
+  {
+   "place": "lines[1].required_change",
+   "old": "S4's record gains, for each gate, the lattice nodes of the outward course it committed: M0-c-04 S10 reads the standing roads there and not in S3's slice.",
+   "new": "S4's record gains `outward` in `S4Output`: for each gate with an outward part, `ordinal` and `nodes`, the lattice nodes of the course it committed, the held nodes beside the gate included. M0-c-04 S9 LINE 7 and M0-c-04 S10 read the standing roads there and not in S3's slice.",
+   "why": "A name, and the reader that comes first."
+  },
+  {
+   "place": "this",
+   "old": "are S3's (M0-c-01 S10).",
+   "new": "are S3's (M0-c-01 S10). THE SLICE it is handed is `S3Commit.slice`, its gates moved: `routeIndex` and `at` agree with each other there and in no other slice.",
+   "why": "The one fault this item cannot see: with the old slice S4 refuses nothing."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "note",
+   "text": "The condition at LINE 1 (100 cm in both axes) and the call of LINE 2 stand in the tree as quoted (backbone/stage.ts)."
+  },
+  {
+   "grade": "note",
+   "text": "'the outward mask' is `without(outside, r.nodes.slice(gi + 1, outFrom))`: the held nodes stay closed for the second target too."
+  }
+ ],
+ "ran": [
+  "read against backbone/stage.ts at a5db35e3; both prototypes are in the joint tree"
+ ],
+ "not_ran": [
+  "its pins and mutants"
+ ]
+}

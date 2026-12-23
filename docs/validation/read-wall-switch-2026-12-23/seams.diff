@@ -527,7 +527,7 @@ index b8d1f4c0..3d26fb72 100644
    },
    {
 diff --git a/plat/packages/testkit/src/edge/ep01.ts b/plat/packages/testkit/src/edge/ep01.ts
-index 07817696..84a4f980 100644
+index 07817696..8ef64d8a 100644
 --- a/plat/packages/testkit/src/edge/ep01.ts
 +++ b/plat/packages/testkit/src/edge/ep01.ts
 @@ -21,7 +21,7 @@
@@ -568,6 +568,65 @@ index 07817696..84a4f980 100644
      default:
        if (!refused) return { handling: 'absorbed', rung: `${stage}: the batch committed`, facts: {} };
        return { handling: 'off', rung: `${stage}: its batch was refused and no rung or refusal names it`, facts: {} };
+@@ -400,21 +415,9 @@ const PINNED: Readonly<Partial<Record<Ep01Stage, Partial<Record<DegenerateKind,
+     },
+     collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded shore as one shared stretch and the water batch commits; S1's stage-end row references-resolve refuses (the crossings' deck_end references find no geometry)", share: '1 000 of 1 000', route: 'M0-e-03', rolledBack: true },
+   },
+-  S3: {
+-    'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length trace (empty) and S3's slice commit refuses", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02' },
+-    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area trace as one shared stretch and its batch commits; S3's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02', rolledBack: true },
+-    'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching trace's batch is refused at commit by §3.10 role consistency ((wall, enceinte:1) branches) and S3's slice commit refuses", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02' },
+-    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded trace as one shared stretch and its batch commits; S3's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-01 / M0-c-02', rolledBack: true },
+-  },
+-  S5a: {
+-    'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length trace (empty) and S5a refuses stage 2's trace", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04' },
+-    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area trace as one shared stretch and its batch commits (999 seeds; 1 refused at commit); the stage's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04', rolledBack: true },
+-    'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching trace's batch is refused at commit by §3.10 role consistency ((wall, enceinte:2) branches) and S5a refuses stage 2's trace", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04' },
+-    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded trace as one shared stretch and its batch commits (999 seeds; 1 refused at commit); the stage's check refuses: a gate is not on the committed trace at its point (§4.2 S3 (9))", share: '1 000 of 1 000', route: 'M0-c-02 / M0-c-04', rolledBack: true },
+-    // coincident: no pin since the hardening round S1 (Q106) — M0-a-05 S9's declared shift (RQ3, item 130 (e), R-42): the
+-    // doubled trace is absorbed as its run; at 1 000 seeds every one absorbed on its first state (the five once refused,
+-    // 1658509524, 3650193777, 3114039644, 2262416935, 57196073, among them; repins.test.ts)
+-  },
++  // S3 and S5a: no pin since M0-c-02 S10 — a planted wall is met on the wall's own line, which is given up whole with its
++  // batch, and the stage is traced on its edge (`report.course`): laddered (repins.test.ts). coincident is absorbed at
++  // both (M0-a-05 S9's declared shift, RQ3, item 130 (e), R-42; at S5a the five seeds once refused among them, Q106).
+   S5b: {
+     'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length main road (empty) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
+     'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching main road's batch is refused at commit by §3.10 role consistency ((way, way:<n>) branches) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
+diff --git a/plat/packages/testkit/src/edge/rows.ts b/plat/packages/testkit/src/edge/rows.ts
+index 386ed7a0..fd39e937 100644
+--- a/plat/packages/testkit/src/edge/rows.ts
++++ b/plat/packages/testkit/src/edge/rows.ts
+@@ -81,7 +81,13 @@ function s5Refusal(run: ChainRun, home: S5Sub, problems: string[], unmet: string
+ 
+ // ---- EP-04 ----------------------------------------------------------------------------------------------------------------
+ 
+-/** EP-04/S5b (§4.4 S5b): N_k ≤ c adds no primary — no pick, no road, nothing short, and the stream not drawn. */
++/**
++ * The draws `spawnPrimaries` takes whatever it needs (M0-c-04 S9): 32 rows of one per whole degree. A stage that wants no
++ * pick takes them too, so that what a stage needs never moves the next stage's numbers.
++ */
++const DRAW_BLOCK = 32 * 360;
++
++/** EP-04/S5b (§4.4 S5b): N_k ≤ c adds no primary — no pick, no road, nothing short, and the stream moved by its one block. */
+ function runEp04S5b(seed: number): EdgeOutcome {
+   return firstStanding(seed, ep04S5bAttempt);
+ }
+@@ -101,12 +107,12 @@ function ep04S5bAttempt(seed: number): Attempt {
+   let calls = 0;
+   for (const g of owed) {
+     if (g.picks.length !== 0 || g.roads.length !== 0 || g.short !== 0) problems.push(`stage ${String(g.k)}: N_k ${String(g.count.n)} ≤ c ${String(g.crossings.length)} yet ${String(g.picks.length)} picks, ${String(g.roads.length)} roads, short ${String(g.short)}`);
+-    // the home's function itself, for every N_k from 0 to c: no pick and no draw
++    // the home's function itself, for every N_k from 0 to c: no pick, and the block of draws, no more and no less
+     for (let n = 0; n <= g.crossings.length; n += 1) {
+       const c = counting(mainRoadStream(slice));
+       const picks = spawnPrimaries(g.boundary as NonNullable<typeof g.boundary>, n, g.crossings, c.stream);
+       calls += 1;
+-      if (picks.length !== 0 || c.draws() !== 0) problems.push(`spawnPrimaries(N_k ${String(n)} ≤ c ${String(g.crossings.length)}) gave ${String(picks.length)} picks and drew ${String(c.draws())} times`);
++      if (picks.length !== 0 || c.draws() !== DRAW_BLOCK) problems.push(`spawnPrimaries(N_k ${String(n)} ≤ c ${String(g.crossings.length)}) gave ${String(picks.length)} picks and drew ${String(c.draws())} times`);
+     }
+   }
+   return { outcome: outcome('defined', 'S5b: N_k ≤ c adds none', problems, { stages: owed.length, calls }), unmet, lawful };
 diff --git a/plat/packages/testkit/src/ladders/chain.ts b/plat/packages/testkit/src/ladders/chain.ts
 index 4faa2c9a..6bf23990 100644
 --- a/plat/packages/testkit/src/ladders/chain.ts
@@ -698,7 +757,7 @@ index 0adfea4c..97a27e83 100644
    later('F-WALL', 'S3/S5a trace', 'trace: anchor open ends on the nearest barrier edge or enceinte (an open stretch), adding water gates where the waterfront policy requires', 'anchor', 'open chains and the waterfront policy (§4.4; §4b)', 'M1'),
    later('F-WALL', 'S3/S5a trace', 'trace: divert excess arterials to the nearest gate as lanes', 'divert', 'S7 / S5a with the arterial roster (§4.4)', 'M1'),
 diff --git a/plat/packages/testkit/test/edge/handling.test.ts b/plat/packages/testkit/test/edge/handling.test.ts
-index f319fddb..5a63aabb 100644
+index f319fddb..77745082 100644
 --- a/plat/packages/testkit/test/edge/handling.test.ts
 +++ b/plat/packages/testkit/test/edge/handling.test.ts
 @@ -54,6 +54,13 @@ describe("EP-01's classification of a chain stage's run", () => {
@@ -715,6 +774,97 @@ index f319fddb..5a63aabb 100644
      // no planted batch logged: still judged on the image (a refusal before the plant's batch, rolled back, is safe)
      expect(chainHandling('S3', fake({ bugs: bug('S3', 'E_INVARIANT') })).handling).toBe('refused-safe');
      expect(refusalHandling(fake({ batch: refused }), 'E_DEGENERATE', 1)).toEqual({ handling: 'refused-safe', rung: 'E_DEGENERATE', facts: { bugs: 1, batchCommitted: false, laterCommitted: 0, arenaRestored: true } });
+@@ -157,20 +164,20 @@ describe("EP-23's grade judge (C-0273 (12))", () => {
+   });
+ });
+ 
+-describe("the six rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4))", () => {
+-  it('S1, S3 and S5a × zero-area and collinear are pinned refused-safe with their codes, rolledBack, under a KI line naming the rollback; no cell allows a residue', async () => {
++describe("the rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4); S3's and S5a's four laddered since M0-c-02 S10)", () => {
++  it('S1 × zero-area and collinear are pinned refused-safe with their codes, rolledBack, under a KI line naming the rollback; no cell allows a residue', async () => {
+     const { EDGE_FIXTURES } = await import('../../src/edge/index.js');
+     const { ep01Known, ep01Pin } = await import('../../src/edge/ep01.js');
+     for (const f of EDGE_FIXTURES) expect(f.expect.allowed as readonly string[]).not.toContain('refused-residue');
+-    const six: string[] = [];
++    const back2: string[] = [];
+     for (const f of EDGE_FIXTURES) {
+       const [ep, stage, kind] = f.id.split('/') as [string, 'S1', 'zero-area'];
+-      if (ep === 'EP-01' && ep01Pin(stage, kind)?.rolledBack === true) six.push(f.id);
++      if (ep === 'EP-01' && ep01Pin(stage, kind)?.rolledBack === true) back2.push(f.id);
+     }
+-    expect(six.sort()).toEqual(ROLLED_BACK);
+-    for (const id of six) {
++    expect(back2.sort()).toEqual(ROLLED_BACK);
++    for (const id of back2) {
+       const f = EDGE_FIXTURES.find((x) => x.id === id);
+-      const [, stage, kind] = id.split('/') as [string, 'S1' | 'S3' | 'S5a', 'zero-area' | 'collinear'];
++      const [, stage, kind] = id.split('/') as [string, 'S1', 'zero-area' | 'collinear'];
+       expect(f?.expect.allowed).toContain('refused-safe');
+       expect(f?.expect.refusal?.codes).toEqual(ep01Pin(stage, kind)?.codes);
+       expect(ep01Known(stage, kind)).toMatch(/the planted batch commits first and the runner rolls the stage back whole \(N-55 \(6\)\); refused safe: typed, one bugs entry, the arena bit-identical to the stage's start/);
+@@ -183,4 +190,4 @@ describe("the six rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4)
+ });
+ 
+ /** The cells whose planted batch commits before the stage refuses (re-pinned from the round's 1 000-seed run). */
+-const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area', 'EP-01/S3/collinear', 'EP-01/S3/zero-area', 'EP-01/S5a/collinear', 'EP-01/S5a/zero-area'];
++const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area'];
+diff --git a/plat/packages/testkit/test/edge/repins.test.ts b/plat/packages/testkit/test/edge/repins.test.ts
+index 49fb9a36..25e1d04b 100644
+--- a/plat/packages/testkit/test/edge/repins.test.ts
++++ b/plat/packages/testkit/test/edge/repins.test.ts
+@@ -41,14 +41,6 @@ const REFUSED: readonly [string, number, string, string][] = [
+   ['EP-01/S1/zero-area', 492415066, 'E_INVARIANT', 'references-resolve'],
+   ['EP-01/S1/self-touching', 2893352673, 'E_INVARIANT', "the river's ring was refused on the kernel's polygons"],
+   ['EP-01/S1/collinear', 3531121151, 'E_INVARIANT', 'references-resolve'],
+-  ['EP-01/S3/zero-length', 2376620364, 'E_DEGENERATE', 'empty'],
+-  ['EP-01/S3/zero-area', 642402145, 'E_INVARIANT', 'is not on the committed trace at its point'],
+-  ['EP-01/S3/self-touching', 2065051154, 'E_INVARIANT', 'branches: a linear role forms simple chains or rings'],
+-  ['EP-01/S3/collinear', 2401321442, 'E_INVARIANT', 'is not on the committed trace at its point'],
+-  ['EP-01/S5a/zero-length', 1924675773, 'E_DEGENERATE', 'empty'],
+-  ['EP-01/S5a/zero-area', 2829448911, 'E_INVARIANT', 'is not on the committed trace at its point'],
+-  ['EP-01/S5a/self-touching', 3380957245, 'E_INVARIANT', 'branches: a linear role forms simple chains or rings'],
+-  ['EP-01/S5a/collinear', 716606205, 'E_INVARIANT', 'is not on the committed trace at its point'],
+   ['EP-01/S5b/zero-length', 3504584308, 'E_DEGENERATE', "stage 2's main roads were refused"],
+   ['EP-01/S5b/self-touching', 1745954339, 'E_INVARIANT', "stage 2's main roads were refused"],
+   ['EP-01/S6/zero-area', 3899199413, 'E_INVARIANT', "settlementPerimeter: the overlay's outer ring is not the boundary's offset"],
+@@ -107,7 +99,7 @@ describe('every refused-safe cell, re-pinned on a named seed of the committed tr
+       expect(o.facts.stateSeed).toBe(seed);
+       expect(String(o.facts.refusal)).toContain(words);
+       expect(o.lawful).toEqual([]);
+-      // C-0278 (1)'s six: the planted batch committed before the stage refused, and the runner took it back
++      // C-0278 (1)'s cells: the planted batch committed before the stage refused, and the runner took it back
+       if (pin?.rolledBack === true) expect(o.facts.batchCommitted).toBe(true);
+       if (pin?.seeds !== undefined) expect(pin.seeds).toContain(seed);
+     });
+@@ -116,6 +108,28 @@ describe('every refused-safe cell, re-pinned on a named seed of the committed tr
+ 
+ 
+ describe('the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22)', () => {
++  // A planted wall at S3 and S5a, refused whole until M0-c-02 S10: the wall's own line is given up with its batch, the stage
++  // is traced on its edge and says why.
++  for (const [id, seed] of [
++    ['EP-01/S3/zero-length', 2376620364],
++    ['EP-01/S3/zero-area', 642402145],
++    ['EP-01/S3/self-touching', 2065051154],
++    ['EP-01/S3/collinear', 2401321442],
++    ['EP-01/S5a/zero-length', 1924675773],
++    ['EP-01/S5a/zero-area', 2829448911],
++    ['EP-01/S5a/self-touching', 3380957245],
++    ['EP-01/S5a/collinear', 716606205],
++  ] as const) {
++    it(`${id} at seed ${String(seed)}: laddered, the trace on its edge committed, the reason in report.course`, { timeout: 300_000 }, () => {
++      const o = replay(id, seed);
++      expect(o.handling).toBe('laddered');
++      expect(String(o.facts.courseWhy)).not.toBe('');
++      expect([o.facts.batchCommitted, o.facts.tries]).toEqual([false, 1]);
++      expect(o.lawful).toEqual([]);
++      const [, stage, kind] = id.split('/') as [string, Ep01Stage, DegenerateKind];
++      expect(ep01Pin(stage, kind)).toBeUndefined();
++    });
++  }
+   it("EP-01/S1/self-touching at 2651453823 is laddered on S1's retry (M0-e-03 S3's declared Q45 shift, C-0434; Q113 — refused-safe before it)", { timeout: 300_000 }, () => {
+     const o = replay('EP-01/S1/self-touching', 2651453823);
+     expect(o.handling).toBe('laddered');
 diff --git a/plat/packages/testkit/test/ladders/coverage.test.ts b/plat/packages/testkit/test/ladders/coverage.test.ts
 index ed67d783..d7175826 100644
 --- a/plat/packages/testkit/test/ladders/coverage.test.ts

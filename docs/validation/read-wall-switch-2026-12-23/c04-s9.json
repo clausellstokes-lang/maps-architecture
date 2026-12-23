@@ -1,0 +1,109 @@
+{
+ "ready": false,
+ "why": "one contradiction inside the change to settle (LINE 7 against M0-c-01 S10), then ready with these edits",
+ "reads": "wip/child-river-towns @ 0e6da19c",
+ "edits": [
+  {
+   "place": "this",
+   "old": "landing together with M0-c-02 S10 (as leg 1 says)",
+   "new": "landing together with M0-c-02 S10 (as leg 1 says) and AFTER M0-c-01 S10 (LINE 6 calls its function), M0-c-01 S11 (LINE 6's price, LINE 7) and M0-c-03 S7 (LINE 7 reads its record), all on the same branch",
+   "why": "LINES 6 and 7 cannot be built without the three; the header names none of them."
+  },
+  {
+   "place": "this",
+   "old": "ONE SEAM for the session: growth/capacity.ts's top-up (M0-c-05) calls `stageBoundary` for an unwalled stage and must hand on the same reach as LINE 2, or the top-up grows the river strip back.",
+   "new": "ONE SEAM for the session, written: seams-3 of docs/validation/read-wall-switch-2026-12-23/, in the same commit as this leg: growth/capacity.ts's top-up (M0-c-05) hands on `spanReachCm` as the stage's boundary carries it, or the top-up grows the river strip back.",
+   "why": "The patch needs the names of LINE 2."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "`stageBoundary` sets leg 1's `spanReachCm` for an unwalled stage k ≥ 2 from a reach its caller hands it, by name, beside the walled one; `withPins` carries it.",
+   "new": "`stageBoundary` sets leg 1's `spanReachCm` for an unwalled stage k ≥ 2 from the option `spanReachCm` its caller hands it, beside the walled one's `roundReachCm`; `StageBoundary` carries both as fields of the same names, and `withPins` and the top-up read them there.",
+   "why": "'By name' names nothing; three places in two items must agree."
+  },
+  {
+   "place": "lines[3].required_change",
+   "old": "PINS: one crossing more in stage 2",
+   "new": "ANOTHER ITEM'S PROMISE CHANGES WITH IT: testkit/src/edge/rows.ts, EP-04/S5b (M0-x-06), 'the stream not drawn' where no pick is owed; the session's patch seams-3 makes it 'the one block, no more and no less', in the same commit. PINS: one crossing more in stage 2",
+   "why": "Red on the joint tree, 0 draws demanded, 11 520 taken."
+  },
+  {
+   "place": "lines[4].required_change",
+   "old": "`traceStep` calls `layCourse` with the stage's edge and the streets at `boundaryCrossings` of that edge,",
+   "new": "`traceStep` calls `layCourse` with the stage's edge, the streets at `boundaryCrossings` of that edge (each with its road's line for at least 150 m to either side: a gate may move 120 m), every standing way whole, `waterRings`, the core (the plaza's ring AND the wall before), `heightAt`, `arenaVertices`, the band and the five numbers of walls.json, and `frame` (the map's border with the outer strip's width: without it a wall can leave the map, s10.json's first finding),",
+   "why": "S10 lists the inputs for the first wall only."
+  },
+  {
+   "place": "lines[4].required_change",
+   "old": "`traceStage` puts each gate's vertex on its road at the course's point by `placeGateVertices` as it stands;",
+   "new": "THE CROSSINGS `traceStage` IS THEN HANDED are those of the course's LINE: for each gate the one `boundaryCrossings` finds on that line with the gate's own road, nearest to the course's point and at most 60 cm from it (its bearing is that place's; `placeGateVertices` refuses a point more than 2 cm off the road). `traceStage` puts each gate's vertex there by `placeGateVertices` as it stands;",
+   "why": "The crossings of the old edge do not lie at the new points, and a bare point is no `BoundaryCrossing`. This is what the prototype does; the text does not say it."
+  },
+  {
+   "place": "lines[4].required_change",
+   "old": "is made before that batch, on the kernel itself: inside an open batch its refusal undoes nothing.",
+   "new": "is made before that batch, on the kernel itself: inside an open batch its refusal undoes nothing. So `traceStage` takes the plan as one more optional argument, made by a file function that `traceStep` calls first; without it (span.test.ts and proof.test.ts call it so) it makes its own, as today.",
+   "why": "`traceStage` gets one kernel. If that is the open batch's, its own plan cannot be made outside it."
+  },
+  {
+   "place": "lines[4].required_change",
+   "old": "ALSO, with M0-c-02 S10's LINE 4: the F-WALL `ladder` in mainRoads.ts loses the rung 'reoffset', and boundary.ts loses the option `costField` in its two option types and two calls (the pull it fed is deleted; no caller outside enceinte/ and boundary.ts hands one: a stated exception to J263).",
+   "new": "The F-WALL `ladder`'s rung 'reoffset' in mainRoads.ts and the option `costField` in boundary.ts are taken out by the session's patches seams-1 and seams-2 (a stated exception to J263), not by this leg.",
+   "why": "Else two hands do one edit. M0-c-02 S10's `this` says the opposite as well ('M0-c-04 S9 ITSELF, not the session') and changes with it."
+  },
+  {
+   "place": "lines[4].required_change",
+   "old": "and every further crossing is in the report;",
+   "new": "and every further crossing is in the report (`report.course` of M0-c-02 S10: `traceStep` writes its `why`, `held` and `furtherCrossings`);",
+   "why": "One report for both walls."
+  },
+  {
+   "place": "lines[5].required_change",
+   "old": "it is one of those `routing` offers outside the edge today (`outsideSourceOf`: no junction, gate or wall-near vertex)",
+   "new": "it is one of those `routing` offers outside the edge by LINE 3 (a) (the map of outside nodes that line adds beside `sourceOf`; no junction, gate or wall-near vertex)",
+   "why": "`outsideSourceOf` is the trial's name and not in the tree: 'today' sends a builder looking for it."
+  },
+  {
+   "place": "lines[6].required_change",
+   "old": "the outward courses S4 recorded (M0-c-03 S7 LINE 2)",
+   "new": "the outward courses S4 recorded (M0-c-03 S7 LINE 2: `S4Output.outward`, one row a gate: `ordinal`, `nodes`)",
+   "why": "Neither entry names the field."
+  },
+  {
+   "place": "lines[6].required_change",
+   "old": "MUTANTS: S3's outward courses",
+   "new": "test/growth/s5ab/stage1.test.ts says today that growth starts with the very field of the slice: re-stated (stage 1's boundary keeps it, the state's own is the new one). MUTANTS: S3's outward courses",
+   "why": "Found by reading: `expect(g.field).toBe(slice.field)`."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "blocker",
+   "text": "LINE 7 AND M0-c-01 S10 LINE 2 SAY THE OPPOSITE. S10: '`resettleT` goes on as it is, from the slice's field; later stages therefore grow by the first courses, as in every run measured', and `solvedRoutes` is there so that checks.ts can recompute. LINE 7: from stage 2 on the field is made of the roads that stand. One must go. LINE 7 is newer and FR's measurement is for it (the second edge moves by more than 60 m on 20 of 51 towns); then S10's sentence and its hint at checks.ts change. For FR to write, for the managing seat to rule."
+  },
+  {
+   "grade": "should",
+   "text": "LINE 5 leaves three things to guess: which crossings traceStage is given, how the gate plan gets out of the open batch, and layCourse's inputs for a later wall."
+  },
+  {
+   "grade": "should",
+   "text": "LINE 4's block of draws, taken also when no pick is wanted, breaks a stated promise of another item: testkit's EP-04/S5b (M0-x-06) demands 0 draws there and finds 11 520, ten seeds of ten. No entry names it; it is re-stated in seams-3."
+  },
+  {
+   "grade": "note",
+   "text": "A street that meets the course's line on a bridge's span gets its gate at the bridgehead, which is nearly always more than 60 cm away: such a stage falls back. None in the 153 towns; the reason will be in the report."
+  },
+  {
+   "grade": "note",
+   "text": "testkit's EP-01 cells at S5a read what this leg writes into `report.course` (seams-2)."
+  }
+ ],
+ "ran": [
+  "every named symbol looked up: only the new names are missing (forked, layCourse, outsideSourceOf, partsOfBatch, solvedRoutes, spanReachCm); `outsideSourceOf` and `solvedRoutes` come from this line and M0-c-01 S10",
+  "seams-3 with its test on the joint tree, the reach carried under these names: green, red without the line"
+ ],
+ "not_ran": [
+  "its pins and mutants",
+  "LINE 7 on any town"
+ ]
+}

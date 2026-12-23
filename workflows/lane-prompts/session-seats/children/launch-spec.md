@@ -37,7 +37,7 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
   packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2); Q191 —
   seed-dependent, the same item's derived.test.ts 'bent lanes and slits …' at full strength at seeds 2 and 4 (the session's batch 3);
   Q282 — seed-dependent, testkit's arr-bands/agreement-corridor.test.ts 'the built blocks and the bands, by attraction' (seed
-  20261223; M0-a-09 S23); on a base older than f5edbc58 also derived.test.ts 'straight lanes …' and testkit's
+  20261223) and 'a dead-end spine on a spine-less boundary' (seed 177365909; both M0-a-09 S23); on a base older than f5edbc58 also derived.test.ts 'straight lanes …' and testkit's
   arr-bands/agreement-tilerings.test.ts; on a base older than e7a78d2d also two seed-dependent tests of M0-a-08's
   (kernel's arr/booleans-buffers/buffer.test.ts, testkit's arr-booleans-buffers/agreement-buffer.test.ts); Q226 —
   seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); Q263 —

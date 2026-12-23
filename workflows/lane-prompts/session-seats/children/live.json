@@ -424,7 +424,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC. The roads and the ribbon: the grain of the land on twelve directions (M0-c-01 S11), LINE 7 of M0-c-04 S9, their strength on four to eight towns, then the picture anew and the ribbon (M0-c-04 S10); no new big census until the ruling on the walls' shares (Q293)",
+   "round": "SPEC. The roads and the ribbon: the strength of the land's grain (1 and 1.5 on eight towns), S3's time, M0-c-01 S11 made final, the picture anew, the side streets' trial, the ribbon (M0-c-04 S10); no new census before the ruling on the walls' shares (Q293)",
    "lanes": []
   },
   {
@@ -613,7 +613,15 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "READER of the wall group of the one change (docs/validation/read-wall-switch-2026-12-23/brief.md; base a5db35e3): part 1 (M0-c-02 S10, thirteen edits) and part 2 (this seat's seams as three patches) handed back; part 3: the orders of child FR",
+   "round": "READER of the wall group of the one change (docs/validation/read-wall-switch-2026-12-23/brief.md; base a5db35e3): parts 1, 2 and four of six orders of part 3 handed back (bf847e62); left: the cause of the slow S3, the testkit's other reds, what rests on the walls' count, M0-c-01 S11 and M0-c-04 S10 when final",
+   "lanes": []
+  },
+  {
+   "letter": "GI",
+   "session": "session_01FE9mEwKLw4Mur7CMDnQEfJ",
+   "branch": "wip/child-kernel-reader",
+   "created": "2026-12-23T08:38Z",
+   "round": "READER of the kernel's next four orders (docs/validation/read-a05-rounds-2026-12-23/brief.md; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21, S22, M0-a-06 S13 with M0-a-13 S4",
    "lanes": []
   }
  ],
@@ -820,7 +828,7 @@
    "name": "G20",
    "session": "session_01FE9mEw3zwhonvmg3rzdWTo",
    "what": "gate main6-p3of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
-   "state": "running since 07:19Z"
+   "state": "done 08:30Z: declared reds only (J875); archived"
   }
  ]
 }
