@@ -1,0 +1,182 @@
+{
+ "ready": "with the edits",
+ "edits": [
+  {
+   "place": "rows",
+   "old": " and two rows of that README: a lawful removal that commits an invalid arena, and the finely drawn ring (its queue rows 5 and 6).",
+   "new": " and N-s11-5 of this item's notes (a lawful cut refused because a finer batch would dissolve a coarser vertex).",
+   "why": "Row 5 is M0-a-06 S14's; row 6 (Q236) is closed by M0-a-05 S21; N-s11-5 is given to this round by J871 and stood in no line."
+  },
+  {
+   "place": "this",
+   "old": "IT NEEDS ON THE HEAD: M0-a-06 S10, and the third leg of RQ2",
+   "new": "IT NEEDS ON THE HEAD: M0-a-06 S10, S11 and S14, and the third leg of RQ2",
+   "why": "S14 rewrites `materialise` in the same file; this round is built on its text."
+  },
+  {
+   "place": "this",
+   "old": "rule 3 (b)'s flag step and the on-run test it reads (LINES 1 and 2), and the records a demotion makes (LINE 3): packages/kernel/src/tx/relevel.ts alone under src/.",
+   "new": "rule 3 (b)'s flag step, the on-run test it reads, and the level a batch may dissolve at (LINES 1 and 2): packages/kernel/src/tx/relevel.ts alone under src/.",
+   "why": "LINE 3 is struck; the level rule is new."
+  },
+  {
+   "place": "this",
+   "old": "tx/'s writers belong to M0-a-06 S11, a round of its own: the two share no source file, and S11 comes first (its LINE 11 before M0-a-05 S21, which this round needs). THE LOAN, M0-a-14's half of LINE 3: packages/kernel/src/invariants/whole.ts and rows.ts, packages/kernel/test/invariants/fixtures.test.ts, and nothing else of that item. If M0-a-14 S5 has landed, build on its text of whole.ts. THE DECLARED SHIFT:",
+   "new": "NO LOAN. THE DECLARED SHIFT:",
+   "why": "S11 has landed; the loan went with LINE 3."
+  },
+  {
+   "place": "this",
+   "old": "and a vertex fewer wherever a later removal now dissolves one; face records after a demotion where the head makes two for one face, and one work charge.",
+   "new": "and a vertex fewer wherever a later removal now dissolves one; a removal that commits where it was refused (LINE 1's level rule).",
+   "why": "As above."
+  },
+  {
+   "place": "this",
+   "old": "WHAT THE SESSION COUNTED on the emulated tree: integrated seed 1 and relief-60 default seeds 2 and 3, the head with the narrow write of J776 against the final write with LINES 1 to 3 (the bound, the guard, the level view, no row for a chain given again): the content prints are equal but for the flag's bit and the `shape` rows, no vertex, edge or row of another role gained or lost; the flag kept on 0, 6 and 4 vertices more; the rows 44 to 55, 46 to 63 and 68 to 86, none lost. Relief-60 seed 1, run with the final write alone, holds 139 rows (48 by the narrow write; the 91 more are own points where another chain crosses) and no problem of the suite; its print was not compared. ",
+   "new": "MEASURED on this round's own tree (M0-a-05 S21 and S22, M0-a-06 S14), CITY size, through S8, base beside tree: the flag's bit masked, every vertex, edge and row but the `shape` rows is equal on fusion 1 and 3, integrated 1 and 4, relief-60 1, 2 and 3 and river 5. On the four towns without water nothing moves at all. On the four with a river the first root that moves is S1's: 4, 6, 4 and 4 vertices keep the flag, each a foot of the shore on the arena's frame that the water stage's add-only bank retype cleared, and each then keeps the river's own `shape` row of level 0; no row is lost. ",
+   "why": "Counted on the real tree; the old figures come from an emulation without S16, S18 and S14."
+  },
+  {
+   "place": "this",
+   "old": "none on relief-60 seeds 1, 2 and 3; the round counts it again and writes it in its notes. Fusion and integrated seed 4 are not counted (evidence/final-city.log).",
+   "new": "none on relief-60 seeds 1, 2 and 3 (on that emulation, evidence/final-city.log); the round counts it again and writes it in its notes.",
+   "why": "The sentence on fusion and integrated 4 is overtaken."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "No comparison of rows before the batch; `levelRows`' `except` parameter goes with its caller.",
+   "new": "No comparison of rows before the batch; `levelRows`' `except` parameter goes with its caller. A BATCH TAKES NO VERTEX OUT OF A LEVEL COARSER THAN ITS OWN (§3.3: no finer batch moves a coarser level): in `dissolve` and in `restoreSplit` a vertex whose level is coarser than the batch's stays as it is, flag and all, and the next batch of its level that touches it asks again. Without this rule LAWFUL CUTS STAY REFUSED (`an L2 batch wrote the L1 index (delete of vertex …) outside its promotions and demotions`): a finer chain's own point was promoted by a coarser chain laid over it, and the finer chain is then cut there. MEASURED with gi's cut.mts, 3 996 random cuts and the removals after them: refused 244 and 232 on the head, 27 and 24 with M0-a-05 S21, 28 and 24 with this entry's two lines as first written, 0 and 0 with this rule (and 0 in four more seeds of 4 000), no arena damaged.",
+   "why": "N-s11-5 asks that lawful input succeed, and the entry's lines do not reach it. Two lines of code, built and run."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "PINS (test/tx/): the ruling's Q1 – Q5,",
+   "new": "PINS (test/tx/): TWO CUTS OF THAT KIND, each red without the rule: A L1 (200, 2000) – (3800, 1997), c3 L1 (400, 2000) (600, 2000) (900, 1999) (2700, 1998) (3500, 1997), c2 L2 (1400, 1999) (2600, 1998) (2800, 1998), c1 L1 (1300, 1999) (1700, 1999) (1900, 1999) (2900, 1998) (3500, 1997), c2 rekeyed to K from (2600, 1998) to (2800, 1998): it commits, the vertex stays at L1, and after K, c2, c1 and c3 are gone A is as inserted alone; and a stretch of an L3 chain (s13.diff, runs.test.ts); THE LANE of M0-a-05 S21's `pass4` pin at ALL 17 own points (at 14 of them it needs this line); the ruling's Q1 – Q5,",
+   "why": "The pins of the new rule, and the pin that S21 cannot hold."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "MUTANTS THAT MUST DIE: the head's comparison;",
+   "new": "MUTANTS THAT MUST DIE: the level rule left out of `dissolve`; left out of `restoreSplit` (each red on the two cuts); the head's comparison;",
+   "why": "Run: each is red on both pins."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "two levels allowed in a pair (Q9, or stated equivalent with its proof).",
+   "new": "two levels allowed in a pair (none of 37 pins and 1 500 random cuts told it apart, before the batch or after it: Q9 is its pin, or it is stated equivalent with its proof).",
+   "why": "Run."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "That reading joins the geometric test wherever the on-run test is asked (rule 3 (b), the dissolution, split restoration), on the arena as the batch found it; what today's test admits stays admitted.",
+   "new": "That reading joins the test against the two neighbours (`onRun`) wherever the on-run test is asked (rule 3 (b), the dissolution, split restoration), on the arena as the batch found it, the rows and the two edges read in the level view of the pair. THE SECOND READING GOES, `onStretch` and `dissolvable` with it: with the row in, it decides nothing. Shown: with it off, the tx, warp, invariants, insert and faces folders at 1 000 runs, 3 200 sequences of the recipe and its 3 696 orders, 12 000 random cuts and two CITY towns are as with it.",
+   "why": "The entry left it open ('if it decides nothing there either it goes'). It was tried: it goes, some 70 lines less."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "THE FINELY DRAWN RING (probe/ring.mts, spokes laid first, a closed way of 343, 295 and 287 points through them, the spokes removed): every point kept, the arena encodes; on the head 295 points become 2, and two route edges join one pair of vertices. That row closes here and with the write of M0-a-05 S21; no case survived it.",
+   "new": "THE FINELY DRAWN RING is closed and pinned by M0-a-05 S21 (351 and 287 points): green on this round's base and kept so.",
+   "why": "S21's write alone heals it."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "re-recorded; the geometric walk gets its pin on a vertex that carries the row, and if it decides nothing there either it goes, and the round says so.",
+   "new": "re-recorded as dissolved; its title, which names the walk, with it.",
+   "why": "The walk goes."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "the walk carried on in place of the row (the second cause red);",
+   "new": "",
+   "why": "There is no walk left to carry on."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "the bound at the merge alone, or before the batch alone (or stated equivalent);",
+   "new": "the bound at the merge alone (X10 red); before the batch alone (no pin and no random case told it apart: stated equivalent with its proof, or pinned);",
+   "why": "Run."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "another entity's row accepted (the crossing recipe red);",
+   "new": "another entity's row accepted (the crossing recipe red: gi's cross.mts, 6 of 1 500 sequences keep a vertex; no other pin sees it, so the recipe with crossing roads must be in the round);",
+   "why": "Run."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "The session's prototype is docs/validation/spec-a06-s12-2026-12-22/probe/part3-prototype.diff; the recipe leaves 0 of 1 600 and 0 of 3 696,",
+   "new": "Both lines are built, cleanly and on this round's tree, in docs/validation/read-a05-rounds-2026-12-23/s13.diff (37 pins with M0-a-13 S4's in test/tx/runs.test.ts; the four re-records are not in it); the session's older prototype, probe/part3-prototype.diff, reads every level and switches by the environment, and is not to be copied. The recipe leaves 0 of 1 600 and 0 of 3 696 (100 and 80 without),",
+   "why": "The prototype counts edges and rows of every level."
+  },
+  {
+   "place": "lines[2].line",
+   "old": "LINE 3 — A LAWFUL REMOVAL COMMITS AN INVALID ARENA: TWO FACE RECORDS OF ONE LEVEL FOR ONE FACE. A chain is removed under a finer chain that shares its edges, so the edges are demoted past a level that has its own records; the rewrite then makes a second record for a face that has one. The encoded arena does not load ('two L2 face rows claim one ring'), and no row of the suite reports it.",
+   "new": "LINE 3 IS STRUCK: it has become M0-a-06 S14 (queue rows Q230 and Q231).",
+   "why": "J871."
+  },
+  {
+   "place": "lines[2].evidence",
+   "old": "packages/kernel/src/tx/relevel.ts, `materialise` and the plans `rewriteRows` makes for it (`probes`, `bases`), `facePass` (`coveredBy`), read whole; docs/ARCHITECTURE.md §2.2 rules 1 and 2. THE FOUR STEPS (docs/validation/spec-a06-s12-2026-12-22/probe/arena-four-steps.mts): an L1 chain (1900, 400) – (3200, 500); an L2 chain (1100, 1000) – (903, 1223) apart from it; an L3 chain along the first; the first removed. THE CAUSE: the record a demoted edge's side lies in is looked for by a half-edge its old ring and a standing record's ring have in common. An edge whose component leaves the level's view altogether (an island) has none, so the standing record is missed and another is made. THE COUNTS, random sequences with demotions, every commit read: probe/isl2.mts, 84 of 2 500 sequences bad on the head, 0 with the prototype; two more generators 0 of 2 500 each. NO CITY REACHES IT TODAY: integrated seed 1 and relief-60 seeds 1, 2 and 3 have 94 commits, 10 that remove, none that demotes, none that removes or demotes under anything finer. An edit or a re-derivation over finer content would.",
+   "new": "",
+   "why": "Struck."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "(a) THE RECORD IS FOUND BY CONTAINMENT. For a side of a demoted edge, at each level from the one above its new level down to its old one, finest first: the live record whose face holds the midpoint of the edge (inside its outer ring, inside none of its holes, exact on doubled coordinates) is the base; only where no such level has one do the coarser records of the plan serve, through their successors, as today. The candidates are the records the face pass kept and the ones made in this pass; the round proves in a comment that no other can hold the side (every region the rewrite joined was gathered from the edges that vanished). The ring probes go, and with them the list of children already made. (b) AT THE NEW LEVEL, every other demoted side that the same record of the level above holds brings its cycle, so two islands demoted in one batch are both holes of the one record. A CYCLE THAT LIES INSIDE ANOTHER HOLE OF THE FACE IS NO HOLE OF IT (a coarser island inside a demoted ring; a second demoted island nested in the first): it is left out, by a vertex of it not on that hole, exact. Each record read this way is charged to the work counter by the rings walked: the charge pinned as K05 in hardening.test.ts moves (212, and 217 in the prototype) and is re-recorded, its own mutant still red. (c) THE SUITE'S HALF, the loan: a row of its own, `one-record-per-face`, scope `stage`, hard, 'stage end, save': `no two face records of one level lie left of one half-edge of that level's view`. It walks every live record's rings once per level and reports a half-edge met twice, the pair named once; `checkStageEnd`, `checkSave` and `checkCI` evaluate it; the list of rows in fixtures.test.ts gains the name, and a fixture that holds and TWO that fail stand beside it: one whose second record repeats the outer ring, one whose second record claims another record's hole. The row goes AFTER `references-resolve` in every list: site/src/water/stage.ts counts on that one coming first, and refuses its stage on any failing hard row, so say in the notes that S1 now reads this one too. docs/ARCHITECTURE.md §3.10 has no such row: the sentence is the session's, asked for in the notes. SAY IN THE NOTES what reads it: `checkStageEnd` has one caller outside the kernel's tests on the measured tree (site/src/water/stage.ts) and `checkSave` none. PINS: the four steps, the same with a closed chain; H1: at L1 a square of side 400 at (1500, 1500), at L2 `big`, a square of side 1500 at (1000, 1000), at L3 a chain along `big` and a chain (1200, 1100) – (1300, 1100), `big` removed; H2: both squares at L1, an L3 chain along each and the same short one, both squares removed in one batch; two separate chains of one entity removed at once; after each, no problem of the suite, and encode, decode and encode again give the same bytes; the three replays of the review of part 1 (two records at L2 after a removal under a finer rider); a property over random insertions (rings inside rings, several chains taken in one batch), riders and removals with those readings after every commit, its count of demotions asserted above zero. MUTANTS THAT MUST DIE: the head's probes; the holes left out of the containment test (a record outside its parent; isl2 seed 182); the other sides of (b) left out (a hole missing; isl2 seed 675); the nested hole kept (H1 and H2 red); the levels read coarsest first; only the level next above read; the records made in this pass left out of the candidates; the new row off, or reading outer rings only. The prototype is docs/validation/spec-a06-s12-2026-12-22/probe/arena-prototype.diff; its first form, without the sentence on nested holes, failed H1 and H2 and committed arenas that do not load: those two pins come first.",
+   "new": "",
+   "why": "Struck; the binding drops the empty line."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "blocker",
+   "text": "The entry does not close N-s11-5, which J871 gives to it: lawful cuts and removals stay refused (28 of 3 996 cuts, 24 of 12 139 removals) with both lines built as written. Edit: a batch takes no vertex out of a level coarser than its own. Two lines of code; no refusal left in 19 980 cuts."
+  },
+  {
+   "grade": "should",
+   "text": "The second on-run reading (`onStretch`) decides nothing once the row decides. Edit: it goes."
+  },
+  {
+   "grade": "should",
+   "text": "The prototype reads every level's rows and edges at the vertex. s13.diff reads the level view."
+  },
+  {
+   "grade": "note",
+   "text": "Nothing tells the box of the whole stretch from the box of the two neighbours, for the guard's candidates; the entry asks for the whole stretch, and it is the safe one. The round pins it or says so."
+  },
+  {
+   "grade": "note",
+   "text": "Q228 on S21's tree is as on the head: 100 of 1 600 random sequences and 80 of 3 696 orders leave a vertex; 0 and 0 with LINE 2. Q181's figure falls from 244 of 3 996 cuts to 27 by S21 alone."
+  },
+  {
+   "grade": "note",
+   "text": "What still differs from the chain inserted alone after a random history: 192 of 3 996 keep a vertex; every such vertex carries no `split` flag. I take them for N-13's class (a chain's own point that stood first) and have not traced each."
+  },
+  {
+   "grade": "note",
+   "text": "Q237, the proof it asks for, is in README: every caller of the three writers, what each does with a refusal, why two strangers stay apart. The one caller without a rule is the trim, Q243, bound as LINE 1 of M0-c-05 S8. No new line. The refusals for clearance themselves are the head's, 100 of 4 000 sequences with and without this round."
+  },
+  {
+   "grade": "note",
+   "text": "NEW FAULT, class 2, on the head too and lessened here: after a lawful removal a vertex that split restoration made finer can stand up to 1.17 cm off its route, where §3.10 allows 0.71 (107 readings of 6 533 on S21's tree, 73 of 6 509 with this round). No row of the suite reports it."
+  },
+  {
+   "grade": "note",
+   "text": "NEW FAULT, class 2: a `shape` row is one a vertex for an entity, whatever its roles. Where an entity runs under two roles at two levels, the coarser role's removal strips the row, and the finer chain's own point there can go with a later removal (4 of 3 000 random sequences)."
+  }
+ ],
+ "ran": [
+  "LINES 1 and 2 built on S21, S22 and S14's branch @ 20c446b3 (s13.diff); type check and lint clean",
+  "kernel tx, warp, invariants, insert and faces at 1 000 runs, seed 11: red are N-19, X09, X11, J1 (the entry's four) and M0-a-05's N-7 golden (S21's); nothing else",
+  "runs.test.ts, 37 pins (13 red without the round); 20 mutants. Green on every pin and in 1 500 random cuts: one level before the batch, two levels after it, the bound before the batch alone, the own row ignored, `exactly two` dropped, the box of the neighbours only, the walk off, any two edges of one level in the warp; green on the pins and red in the recipe with crossing roads: any `shape` row holds the vertex",
+  "Q228's recipe, 1 600 sequences twice and 3 696 orders; the recipe with crossing roads, 1 500; random cuts, five seeds of 4 000; the stranger's stations, 1 036 at each level",
+  "eight CITY towns through S8, flag masked"
+ ],
+ "not_ran": [
+  "the four re-records",
+  "layout, site and testkit on this tree",
+  "relief-60 1's band between 0.71 and 1.42 cm, counted again",
+  "the review's probes q2.mts and hand*.mts (they need the old switches; the same cases are pins here)"
+ ]
+}

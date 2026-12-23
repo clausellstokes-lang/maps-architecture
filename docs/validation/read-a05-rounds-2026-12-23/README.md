@@ -7,7 +7,10 @@ in its field of the round file. Diffs are relative to plat/. `run/` holds the sc
 |---|---|---|
 | 1 | M0-a-05 S21 | read; ready with the 18 edits, once the question on the loader is ruled |
 | 2 | M0-a-05 S22 | read; ready with the 10 edits, on S21's tree |
-| 3 | M0-a-06 S13 (LINES 1, 2) with M0-a-13 S4 | not read yet |
+| 3 | M0-a-06 S13 (LINES 1, 2) with M0-a-13 S4 | read; ready with 21 and 5 edits, on S22's tree with M0-a-06 S14 merged in |
+
+**Order of landing:** M0-a-05 S18, then M0-a-05 S21, S22, and M0-a-06 S13 together with M0-a-13 S4 last. M0-a-06 S14 before S13 (both change
+`relevel.ts`), before or after S21 as it comes. See the last section for the builders.
 
 ## Part 1: M0-a-05 S21
 
@@ -51,11 +54,11 @@ On all nine every vertex, edge, flag and other row, the records and the report a
 
 **Not run in part 1**: S4a to S4c of the Q181 review with this write alone; the nightly sizes; the refusal census over 32 seeds.
 
-**The other packages' tests** at 100 runs, seed 7, on S21's tree (S22 and S21's last edits came in while it ran, both without effect on the
-arena): bench and kernel are through. Their reds are the base's own (host and timing; the arr/bands cases, `net.test.ts` and `chains.test.ts` at so
-few runs), the three of the loader above, and `bench/test/site/summary.test.ts`, which no seat re-runs. One bench red was NOT run on the
-base: `planner-scalars.test.ts` 'C-shaped …'. Layout, site, model and testkit are still running; layout's `trim.test.ts` shows two reds that I
-have yet to compare with the base.
+**The other packages' tests** at 100 runs, seed 7, on S21's tree (S22 and S21's last edits came in while it ran; both are without effect on the
+arena). Kernel, bench, site, model and layout: every red but the 26 above and the loader's three is the base's own or declared. Run on the base and
+red there too: the arr/bands cases, `net.test.ts`, `chains.test.ts`, `buffer.test.ts` Q211, `planner-scalars.test.ts`, `trim.test.ts` (two),
+`selection.test.ts` (two). Declared: `q173.test.ts`, `held.test.ts` seed 13, the host and timing tests, `summary.test.ts`. Not compared with
+the base: `derived.test.ts` 'Q191's fixed case'. Testkit was still running when this was written.
 
 ## Part 2: M0-a-05 S22
 
@@ -79,6 +82,74 @@ insertion's own time in that step (CPU profile, after S22):
 | the walls' scratch overlays, S3 and S5a | 1.7 of 2.7 s and 1.7 of 2.8 s | 17.9 of 22.4 s and 23.1 of 28.9 s | thousands of chains of two points; the short way never takes them |
 | of that, `rewalk` | 38 and 44 % | 66 and 73 % | every chain walks the growing outline again; the overlay reads its faces once at the end (M0-a-08's row Q222 would leave it out) |
 | of that, the router (`routeOne`, `readings`) | 35 and 32 % | 20 and 16 % | segments that do meet something |
-| of that, `land` and `wholeBreach` | 16 and 15 % | 8 and 8 % | |
+| of that, `land` and `wholeBreach` | 16 and 15 % | 8 and 7 % | |
 | S5c, the streets' insertions | 0.15 of 0.39 s | 0.14 of 0.36 s | half of it `rewalk`, a sixth to a fifth `land` |
 | S4 and S5b, arena | 0.11 and 0.09 s | 0.09 and 0.10 s | `rewalk` 35 to 40 %; nothing large is left |
+
+## Part 3: M0-a-06 S13 with M0-a-13 S4
+
+Built on S22's tree with M0-a-06 S14's branch (@ 20c446b3) merged in: `s13.diff`, `s4.diff`. LINE 3 of S13 is struck.
+
+**One hole, closed by an edit.** The entry's two lines do not make the lawful cuts of N-s11-5 succeed, which J871 gives to this round. The cause is
+another: a finer chain's own point is promoted by a coarser chain laid over it, and when the finer chain is cut there, its batch tries to
+dissolve a vertex of the coarser level and is refused. The rule is short: a batch takes no vertex out of a level coarser than its own.
+
+| 3 996 random cuts and the removals after them (`run/cut.mts`, seed 11) | base | S21 | S13 as written | S13 with the edit |
+|---|---|---|---|---|
+| cuts refused | 244 | 27 | 28 | 0 |
+| later removals refused | 232 | 24 | 24 | 0 |
+| arenas damaged | 5 | 9 | 0 (S14) | 0 |
+| a survivor lost a vertex of its own | 748 | 0 | 0 | 0 |
+| a survivor kept a vertex too many | 1 132 | 1 802 | 191 | 192 |
+
+The base's 1 132 is low because it refuses more and loses more. The notes' figure, 398 of 14 883, comes from another generator. The 192 left all carry no
+`split` flag; I take them for N-13's class and did not trace each.
+
+**Q228**: 100 of 1 600 sequences and 80 of 3 696 removal orders leave a vertex on S21's tree, 0 and 0 with LINE 2 (the entry's figures exactly).
+**The second on-run reading goes**: with the row in, `onStretch` decides nothing in any test or random run. **Q263**: red on the base at its seed,
+gone with M0-a-13 S4; no case of 20 000 takes one halving more.
+
+**What moves on whole towns** (eight at CITY through S8, the flag's bit masked): nothing but the flag and the rows. The four towns without water are
+equal root for root. In the four with a river 4 to 6 shore feet on the arena's frame keep their flag, and the river's own row of level 0 with it.
+
+### Q237: who removes, what each does with a refusal, what keeps two strangers 25 cm apart
+
+A removal is refused for clearance at the commit, where a vertex and an edge closer than 25 cm were exempt only because a removed edge joined them.
+Whatever stands before a chain S is laid keeps 25 cm or is joined by something else; so S's removal can be refused only for something laid
+AFTER S that leans on it, or for what the removal itself moves (1.42 cm at most with LINE 2, and the guard asks the strangers of the run's
+level first). I searched every call of the three writers in site, layout and model on this base:
+
+| caller | what it does with a refusal | can something lean on what it removes? |
+|---|---|---|
+| layout/infill/bentCutFabric.ts, `takeOut` (two places) | reports the lane as not taken out; the run is abandoned | no: the same batch laid the lane, with only its end rows since |
+| layout/infill/portals.ts, `removeLane` | returns it | no caller in M0 |
+| layout/growth/prune.ts, the prune | the batch writes nothing, the records are put back, `refused['batch:…']` counts it | no: only a street no junction of another way meets |
+| layout/growth/prune.ts, the trim | the same: the whole stage's trim and prune are lost, and counted | **yes**: a street that joins just beyond the cut. This is Q243, bound as LINE 1 of M0-c-05 S8 |
+| layout/enceinte/trace.ts, site/water/faces.ts | returned; the batch is refused | they add rows only; nothing is removed |
+| `clearFiner` | | no caller in the three packages; model calls none of the three writers |
+
+So no new line. The two arguments 'no junction meets it' and 'the same batch' are read, not run. The refusals themselves are the kernel's as before: 100
+of 4 000 random sequences on the base, with S21 and with S13 (`bend.mts`).
+
+**New faults**, class 2, both on the base too:
+
+3. After a lawful removal a vertex that split restoration made finer can stand up to 1.17 cm off its route, where §3.10 allows 0.71. No row of the
+   suite reports it. S13 makes it rarer (107 readings of 6 533 to 73 of 6 509) and does not end it.
+4. One `shape` row serves all roles of an entity at a vertex. Where an entity runs under two roles at two levels, removing the coarser role strips the
+   row, and the finer chain's own point there can go later (4 of 3 000 sequences).
+
+**Not run in part 3**: the four re-records; layout, site and testkit on this tree; the two new cases that M0-a-13 S4's edits ask for; the count of
+bends between 0.71 and 1.42 cm on relief-60 1.
+
+## Rounds and builders
+
+Two builders, three rounds:
+
+1. **M0-a-05 S21, then S22, by one builder.** Both live in insertChain.ts, snapRound.ts and stretch.ts, and S22 writes through S21's route. Two landings,
+   so that S21's declared shift (rows, and with them the roots) stays apart from S22's proof that nothing moves.
+2. **M0-a-06 S13 and M0-a-13 S4, by another, as one merged round.** It shares no source file with the first two. It can be built as soon as S21's build
+   stands, on that tree with S14's; it lands after S21 and S14.
+
+S21 is safe on the head alone: no survivor loses a point any more, and fewer lawful removals are refused. Until S13 follows, more crossings stay behind as
+extra vertices after a removal than today (1 802 against 1 132 above). No stage of M0 but the between-stage trim and prune removes a chain that
+stands, and those towns were equal.

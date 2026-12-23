@@ -1,0 +1,63 @@
+{
+ "ready": "with the edits",
+ "edits": [
+  {
+   "place": "this",
+   "old": "IT NEEDS ON THE HEAD: M0-a-06 S10, and the third leg of RQ2",
+   "new": "IT NEEDS ON THE HEAD: M0-a-06 S10, S11 and S14, and the third leg of RQ2",
+   "why": "The same head as its other leg."
+  },
+  {
+   "place": "lines[0].evidence",
+   "old": "a T-junction and a rider beside a dragged spine vertex, 1 cm: rider first, the line is straightened on the head's rule already; T first, once M0-a-06 S13 is in.",
+   "new": "a T-junction and a rider beside a dragged spine vertex: on M0-a-05 S21's tree the flag is not listed in either order, at 1 cm and at 30 cm; four cases, all red without the change.",
+   "why": "Run on the tree of part 1."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "two edges with no row in common are no run.",
+   "new": "two edges with no row in common are no run (a T whose spine changes its name at the vertex: the flag stays and is not listed; WITHOUT THIS CASE THE SECOND MUTANT LIVES).",
+   "why": "Run: 'any two edges of one level' passes the four cases of S2."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "PIN: the case above by its arguments (the arrangement generator is the test's own), or a smaller one made by hand:",
+   "new": "PIN: the case above by its arguments (the arrangement generator is the test's own; there the end that moves is `route.a`), AND a second case, made by hand, whose moving end is `route.b`:",
+   "why": "The mutant that leaves `route.b` out passes the seed's case; the one that leaves out `route.a` is red on it."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "Say in the notes how many of 10 000 cases of B-FUZZ take one halving more than before (expect a handful at most).",
+   "new": "Say in the notes how many of 10 000 cases of B-FUZZ take one halving more than before (MEASURED: none, seeds 1 and 2, 414 and 454 halvings before and after).",
+   "why": "Counted."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "should",
+   "text": "Two mutants of the entry live on the pins it names: 'any two edges of one level' (LINE 1) and one of 'the two ends left out' (LINE 3). Edits: a case each."
+  },
+  {
+   "grade": "note",
+   "text": "Q263 stands on S21's tree as described ((1720, 1744), seed 1797976715) and is gone with LINE 3: the warp folder is green at that seed and 1 000 runs, 91 of 91."
+  },
+  {
+   "grade": "note",
+   "text": "LINE 2's case works as written: `W_PLACED 2000,52`, 53 candidates, no halving; `shallow` always true is red on it alone."
+  },
+  {
+   "grade": "note",
+   "text": "The clause's claim holds: no file under layout/src, site/src, model/src or bench/src calls the warp."
+  }
+ ],
+ "ran": [
+  "the three lines built (s4.diff, on s13.diff)",
+  "the warp folder at 1 000 runs, seed 1797976715 and seed 11",
+  "six mutants: identical rows (4 reds), any two of one level (green, see the edit), `shallow` always true (red), the filter back (red), `route.a` out (red), `route.b` out (green, see the edit)",
+  "B-FUZZ at 10 000 runs, seeds 1 and 2, halvings counted before and after"
+ ],
+ "not_ran": [
+  "the two new cases the edits ask for",
+  "the mutant 'the test of `shallow` inverted'"
+ ]
+}
