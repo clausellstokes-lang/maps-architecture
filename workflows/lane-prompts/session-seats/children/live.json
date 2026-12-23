@@ -214,7 +214,8 @@
    "lanes": [
     "build/M0-a-09-fix-s22",
     "check/M0-a-09-close-s22"
-   ]
+   ],
+   "state": "landed f5edbc58 (the 113th landing) with its seam a73f2637; archived"
   },
   {
    "letter": "EX",
@@ -389,7 +390,7 @@
    "session": "session_01FE9mEwo7XF8Vnh1d8hRHQE",
    "branch": "wip/child-ng-trial",
    "created": "2026-12-22T23:02:17Z",
-   "round": "SPEC: the comparisons with the reference data on today's tables and the chosen depths (Q250; docs/validation/ng-trial-2026-12-22/brief.md); now the causes of the misses that move back streets (Q270, Q271), the texts of Q272",
+   "round": "SPEC: the comparisons with the reference data (docs/validation/ng-trial-2026-12-22/brief.md). The step is decided at 2/3 on the towns' own bands (Q250, J865); now the alley numbers at 2/3 on nine cities (Q270), then thirty towns, two short looks, fusion-ng phase a, the closing report",
    "lanes": []
   },
   {
@@ -405,7 +406,7 @@
    "session": "session_01FE9mEwZhsmqYDaCcjA21ic",
    "branch": "wip/child-c02s9",
    "created": "2026-12-22T23:59:17Z",
-   "round": "SPEC M0-c-02 S9 re-cut: the wall laid on the rounded edge, exact and steady (Q246, Q268, Q265; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94)",
+   "round": "SPEC M0-c-02 S9 re-cut: the wall laid on the rounded edge, exact and steady (Q246, Q268, Q265; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94); the pull is ruled (weighed against the turn, J865); four leftovers, the entry, the drawings, one refuter",
    "lanes": []
   },
   {
@@ -656,7 +657,7 @@
    "name": "G12",
    "session": "session_01FE9mEvT4VcgN1SKUSX7j5e",
    "what": "gate index2-p1of2 of 4e0feb2e (landings 107 to 109)",
-   "state": "running since 00:28Z 2026-12-23"
+   "state": "done: read 02:59Z, declared reds only (Q152, the canary, J176); archived"
   },
   {
    "name": "G13",
@@ -674,7 +675,7 @@
    "name": "G15",
    "session": "session_01FE9mEuhhnMUNiZDak5VKpw",
    "what": "gate main4-p2of2 of e3537513 (landings 110 to 112, batch s1-speed-1)",
-   "state": "running since 01:27Z 2026-12-23"
+   "state": "done: read 03:07Z, declared reds only (Q152, Q202); archived"
   }
  ]
 }

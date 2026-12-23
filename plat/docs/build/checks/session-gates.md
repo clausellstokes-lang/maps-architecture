@@ -47,6 +47,19 @@ tests (J176: calibrate 3, host 2); (g) Q202. **Read: no red is the landings'.**
 
 **Read: declared reds only.**
 
+## index2 @ 4e0feb2e: M0-e-04 S6, M0-x-04 S4, M0-a-03 S2 (2026-12-23, two halves, `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`)
+
+| step | half 1 (seed 1797986233) | half 2 (seed 1797985767) |
+|---|---|---|
+| install, build | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 119 hits, 119 allowed; 524 records, 2 171 paths | in half 1 |
+| NEAR | 21 files, 216 passed | in half 1 |
+| RELATED | 265 files, 4 074 of 4 080 passed, 6 red: Q152 (closing twice, hardening-s15, restage twice), the canary | 264 files, 4 117 of 4 119 passed, 1 skipped, 1 red: Q152 (dryrun) |
+| SCANS | 11 files, 85 of 90 passed, 5 red: J176 | 11 files, 112 passed |
+| FULL-ONLY | 32/32, 4/4, 25/25, s5-commits 8/8, representation 2/2 | 32/32, 4/4, 25/25, s5-later-rungs 0/7: Q202 |
+
+**Read: declared reds only.**
+
 ## Small gates run beside the managing session (lint, build, the whole `landed:verify`, then the named tests at full strength, one worker a part)
 
 | commit | what | tests | outcome |

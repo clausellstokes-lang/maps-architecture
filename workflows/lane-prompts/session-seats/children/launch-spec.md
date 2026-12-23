@@ -34,18 +34,19 @@ M0-c-01 S6 and M0-c-05 S6 as the pattern (python3: the `rounds` list; read both 
 - a new test that scans source text reads code, not its own words: strip comments and strings, and plant a violation to show that it fires (J812);
 - the smallest round that closes the rows: no line for a style wish, none for a row a round in flight will make moot — say which.
 - THE HEAD'S DECLARED REDS (2026-12-22), to be copied into the clause as notes, never a failing line: Q152 — six tests of
-  packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2); Q191 and
-  Q206 — seed-dependent, the same item's derived.test.ts (its 'line 9': 'straight lanes …', at some seeds
-  'bent lanes and slits …') and testkit's
+  packages/kernel/test/arr/bands (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2); Q191 —
+  seed-dependent, the same item's derived.test.ts 'bent lanes and slits …' at full strength at seeds 2 and 4 (the session's batch 3);
+  Q282 — seed-dependent, testkit's arr-bands/agreement-corridor.test.ts 'the built blocks and the bands, by attraction' (seed
+  20261223; M0-a-09 S23); on a base older than f5edbc58 also derived.test.ts 'straight lanes …' and testkit's
   arr-bands/agreement-tilerings.test.ts; Q211 and Q212 — seed-dependent, kernel/test/arr/booleans-buffers/buffer.test.ts's
   property over random chains and testkit's arr-booleans-buffers/agreement-buffer.test.ts's cap on insertChain's refusals; Q226 —
   seed-dependent, kernel/test/insert/step3-5/bfuzz.test.ts's mandatory chains (the test's judge, not the router); Q263 —
   seed-dependent, kernel/test/warp/bfuzz.test.ts (seed 1797976715; M0-a-13 S4 fixes it); J176 — bench/test/calibrate, host and
   timing (the owner's MacBook Air as the reference machine); bench/test/site/summary.test.ts's canary (J772 (7): no seat re-runs
   or edits a summary); Q202 — the seven 'later rungs' cases of packages/layout/test/enceinte/s5seeds.test.ts, at FULL strength
-  only (M0-c-02 S7 fixes them); Q229 — two tests that stand at vitest's 5 000 ms default on a slow container, base and tree
-  alike: packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and
-  packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's next batch).
+  only (M0-c-02 S7 fixes them); Q229 — three tests that stand at vitest's 5 000 ms default on a slow container, base and tree
+  alike: packages/kernel/test/facade/stubs.test.ts 'every notBuilt … is a refused row's site …', packages/layout/test/growth/s5cd/growth.test.ts 'on a bent arterial at growthArea's spacing …' and
+  packages/layout/test/siting/lattice.test.ts 'on flat ground away from the plaza each edge costs its length …' (the session's batch 3 and M0-c-05 S9).
 
 **E. The refuter.** One fresh Agent (general-purpose, model opus) that gets the draft, not your conclusions: it tries to REFUTE each line on the
 tree — a cite that is not there, a pin that is green without the fix, a mutant that is equivalent, a fix shape that refuses or moves
