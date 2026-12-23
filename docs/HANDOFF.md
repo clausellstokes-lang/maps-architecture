@@ -19,6 +19,7 @@
 | GF | session_01FE9mEtRWRmWZ8jJ9MhB6SV | `wip/child-a06s14` | M0-a-06 S14 (Q230, Q231: the one way a removal commits a damaged map; two lines; bound J873 @ 19e02cf7, this seat's own branch; checker fable; a further round is s15) |
 | GH | session_01FE9mEx43T15XD4LymYxxaG | `wip/child-wall-reader` | Its reading of the seven final texts is filed (docs/validation/read-wall-switch-2026-12-23/last/). NOW seams-4 (b), the switch of the rings with the tests that need two walls, then the small seams of the chain (seams-5) |
 | GI | session_01FE9mEwKLw4Mur7CMDnQEfJ | `wip/child-kernel-reader` | READER of the kernel's next orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 (18 edits) and S22 (10) are read; now M0-a-13 S4 and M0-a-06 S13, then the draft of M0-a-07 S5 (Q298) |
+| GJ | session_01FE9mEtSRV4kgnWYY121hxC | `wip/child-c01s9` | M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
@@ -26,9 +27,6 @@
 |---|---|---|---|
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
-| census-strength | session_01FE9mEvZibYFQvya3jHAb5V | the wall group's trial tree: 150 flat towns, five strengths of the land | running since 10:09Z; pushes wip/run-census-strength |
-| census-open | session_01FE9mEuS4gbeGKw8tnL2HxD | the same tree: 115 towns, flat, river, low hills, small frames | running since 10:09Z; pushes wip/run-census-open |
-| census-hills | session_01FE9mEwFn7rCifT48JyUBcR | the same tree: 90 towns, relief-60 and relief-3000 | running since 10:09Z; pushes wip/run-census-hills |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
 

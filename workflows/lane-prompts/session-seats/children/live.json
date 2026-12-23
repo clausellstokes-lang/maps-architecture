@@ -627,6 +627,16 @@
    "created": "2026-12-23T08:38Z",
    "round": "READER of the kernel's next orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 (18 edits) and S22 (10) are read; now M0-a-13 S4 and M0-a-06 S13, then the draft of M0-a-07 S5 (Q298)",
    "lanes": []
+  },
+  {
+   "letter": "GJ",
+   "session": "session_01FE9mEtSRV4kgnWYY121hxC",
+   "branch": "wip/child-c01s9",
+   "created": "2026-12-23T10:27Z",
+   "round": "M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321)",
+   "lanes": [
+    "build/M0-c-01-fix-s9"
+   ]
   }
  ],
  "runs": [
@@ -838,19 +848,19 @@
    "name": "census-strength",
    "session": "session_01FE9mEvZibYFQvya3jHAb5V",
    "what": "the wall group's trial tree: 150 flat towns, five strengths of the land",
-   "state": "running since 10:09Z; pushes wip/run-census-strength"
+   "state": "done 10:18Z: 150 towns, none refused; read (J879)"
   },
   {
    "name": "census-open",
    "session": "session_01FE9mEuS4gbeGKw8tnL2HxD",
    "what": "the same tree: 115 towns, flat, river, low hills, small frames",
-   "state": "running since 10:09Z; pushes wip/run-census-open"
+   "state": "done 10:19Z: 115 towns, none refused; second run census-open15 (the grain half as strong again) since 10:23Z, pushes wip/run-census-open15"
   },
   {
    "name": "census-hills",
    "session": "session_01FE9mEwFn7rCifT48JyUBcR",
    "what": "the same tree: 90 towns, relief-60 and relief-3000",
-   "state": "running since 10:09Z; pushes wip/run-census-hills"
+   "state": "done 10:19Z: 90 towns, none refused; second run census-hills15 since 10:23Z, pushes wip/run-census-hills15"
   }
  ]
 }
