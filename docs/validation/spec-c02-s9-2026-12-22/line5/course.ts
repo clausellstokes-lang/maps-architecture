@@ -24,7 +24,7 @@ export function layCourse(inp: CourseIn): Course | { why: string } {
   for (let r = 0; r < passes; r += 1) {
     let c = layOnce(inp, at); if (!('line' in c) && c.why.startsWith('wet side')) { const c2 = layOnce(inp, at, 0); if ('line' in c2) c = c2; } if (!('line' in c)) { if (!('line' in best)) best = c; break; }
     // How far each gate ended beside the place its points were centred on.
-    const go = c.gates.map((g, i) => dist(g, at[i])); const k = c.held.length; if (k <= bk) { bk = k; best = c; }
+    const go = c.gates.map((g, i) => dist(g, at[i])); const k = c.held.filter((h) => !h.endsWith('outward')).length; if (k <= bk) { bk = k; best = c; }
     void go; at = c.gates;
   }
   const hook = (globalThis as any).__CHOOK; if (hook !== undefined) { (globalThis as any).__CHOOK = undefined; try { hook(inp, best); } finally { (globalThis as any).__CHOOK = hook; } }
@@ -157,6 +157,8 @@ function layOnce(inp: CourseIn, anchorAt: readonly XY[], slideOf?: number): (Cou
     if (g === null || bd > 2 * inp.bandCm || distToRing(g, E) > limit) { (globalThis as any).__DIA?.push({ gate: q.a.i, p, r, at: st.at, line: st.line, edge: edge0 }); held.push(`gate ${q.a.i}: ${p === null || r === null ? 'no neighbour' : g === null ? 'the street misses the side' : 'too far'}`); g = st.at; }
     gates[q.a.i] = lat(g); line.push({ q: lat(g), s: q.s, pin: true });
   });
+  // Gates sharing one straight side stand in the order they have on it (streets may have changed places between the edge and the side).
+  { const gk = new Set(gates.filter((g) => g !== undefined).map((g) => k2(g))); let st = line.findIndex((q) => !gk.has(k2(q.q))); if (st >= 0) { line = [...line.slice(st), ...line.slice(0, st)]; for (let i = 0; i < line.length; i += 1) { let j = i + 1; while (j < line.length && gk.has(k2(line[j].q))) j += 1; if (j - i > 2) { const a = line[i].q; const run = line.slice(i + 1, j); const ss = run.map((q) => q.s); const sorted = [...run].sort((x, y) => dist(x.q, a) - dist(y.q, a)); if (sorted.some((q, t) => q !== run[t])) sorted.forEach((q, t) => { line[i + 1 + t] = { ...q, s: ss[t] }; }); } i = Math.max(i, j - 1); } } }
   // The laws: a side out of the band, over water or through the core is halved at the edge's own farthest point.
   const crossed = { ring: [] as LatticePoint[], crossings, keep: new Set<string>(crossings.flatMap((c) => [k2(c.entry), k2(c.exit)])) };
   const wet = wetSides([...inp.waters.map((w) => [...w.ring]), ...inp.core.map((c) => [...c])] as never, inp.waters.length, crossings.map((c) => c.course)); let halved = 0;
@@ -165,12 +167,18 @@ function layOnce(inp: CourseIn, anchorAt: readonly XY[], slideOf?: number): (Cou
       let far = -1, fs = 0, fq: XY | null = null; for (let v = 0; v < n; v += 1) { let s = cum[v] - a.s; while (s < 0) s += L; while (s >= L) s -= L; if (s <= 1 || s >= D - 1) continue; const e = footOn(R[v], a.q, b.q).d2; if (e > far) { far = e; fs = a.s + s; fq = R[v]; } } if (fq === null || far < 4) { fs = a.s + D / 2; fq = at(fs); } add.push({ q: lat(fq), s: fs, pin: false }); }
     if (add.length === 0) break; halved += add.length; line = [...line, ...add].sort((x, y) => ((x.s % L) + L) % L - (((y.s % L) + L) % L)); }
   line.sort((x, y) => (((x.s % L) + L) % L) - (((y.s % L) + L) % L));
-  const out = openRing(line.map((q) => q.q)); crossed.ring = out;
+  // No side longer than a tenth over PART: equal parts on the straight side itself.
+  const laidPts: LatticePoint[] = []; line.forEach((q, i) => { laidPts.push(q.q); const b = line[(i + 1) % line.length]; if (crossings.some((c) => k2(c.entry) === k2(q.q) && k2(c.exit) === k2(b.q))) return; const l = dist(q.q, b.q); if (l <= 1.1 * PART) return; const N = Math.ceil(l / PART - 1e-9); for (let j = 1; j < N; j += 1) laidPts.push(lat({ x: q.q.x + (j * (b.q.x - q.q.x)) / N, y: q.q.y + (j * (b.q.y - q.q.y)) / N })); });
+  const out = openRing(laidPts); crossed.ring = out;
   if (area2(out) <= 0) return { why: 'turned inside out' };
   if (selfTouches(out)) return { why: 'touches itself' };
   crossings.forEach((c, k) => { const i = out.findIndex((q) => k2(q) === k2(c.entry)), M = out.length, j = (i + 1) % M; const t = wrap(head(out[j], out[(j + 1) % M]) - head(out[(i + M - 1) % M], out[i])) / DEG; const sl = slots.findIndex((q) => q.a?.kind === 'water' && q.a.i === k); const nb = (d: number): string => { const v = (sl + d + m) % m; return `${slots[v].a?.kind ?? 'free'}:${String(Math.round(off[v]))}:${pts[v] ? String(Math.round(distToRing(pts[v]!, E))) : '-'}`; }; (globalThis as any).__DIA?.push({ fin: k, t, nb: [nb(-2), nb(-1), nb(1), nb(2)], halved, limit, c: c.course, near: [-3, -2, -1, 0, 1, 2, 3, 4].map((d) => out[(i + d + M) % M]) }); });
   const isCross = (a: XY, b: XY): boolean => crossings.some((c) => k2(c.entry) === k2(a) && k2(c.exit) === k2(b));
   for (let i = 0; i < out.length; i += 1) { const a = out[i], b = out[(i + 1) % out.length]; if (isCross(a, b)) continue; if (wet.over(a, b)) (globalThis as any).__DIA?.push({ wet: [a, b], out, edge: edge0, waters: inp.waters.map((w) => w.ring), core: inp.core, cross: crossings.map((c) => c.course) }); if (wet.over(a, b)) return { why: `wet side at ${k2(a)}` }; if (coreCut(a, b)) return { why: 'core' }; if (!sideHolds(a, b, E, limit) && sideDeparture(a, b, E, limit) > limit) return { why: `band at ${k2(a)}` }; }
+  // Every gate and crossing is read over 70 m arms on the finished line; one outward by more than 10 degrees is told.
+  { const M = out.length; const c0 = [0]; for (let i = 0; i < M; i += 1) c0.push(c0[i] + dist(out[i], out[(i + 1) % M])); const T = c0[M]; const on = (s0: number): XY => { let v = s0 % T; if (v < 0) v += T; let lo = 0, hi = M; while (hi - lo > 1) { const mm = (lo + hi) >> 1; if (c0[mm] <= v) lo = mm; else hi = mm; } const A = out[lo], B = out[(lo + 1) % M], l = c0[lo + 1] - c0[lo], f = l > 0 ? (v - c0[lo]) / l : 0; return { x: A.x + f * (B.x - A.x), y: A.y + f * (B.y - A.y) }; };
+    const turn = (a: XY, b: XY): number => { const i = out.findIndex((q) => k2(q) === k2(a)), j = out.findIndex((q) => k2(q) === k2(b)); return i < 0 || j < 0 ? 0 : wrap(head(b, on(c0[j] + 7000)) - head(on(c0[i] - 7000), a)) / DEG; };
+    gates.forEach((g, i) => { const t = turn(g, g); if (t > 10 && !held.some((h) => h.startsWith(`gate ${i}:`))) held.push(`gate ${i}: turns ${t.toFixed(1)} outward`); }); crossings.forEach((c, i) => { const t = turn(c.entry, c.exit); if (t > 10 && !held.some((h) => h.startsWith(`water ${i}:`))) held.push(`water ${i}: turns ${t.toFixed(1)} outward`); }); }
   void d2;
   const ground = (l: readonly XY[]): number[] => groundOf(l, inp.height, inp.waters);
   const gw = ground(out), ge = ground(E);
