@@ -426,7 +426,8 @@
    "lanes": [
     "build/M0-a-07-fix-s2",
     "check/M0-a-07-close-s2"
-   ]
+   ],
+   "state": "landed 52511564 (the 115th landing); archived"
   },
   {
    "letter": "FU",
@@ -437,7 +438,8 @@
    "lanes": [
     "build/M0-a-07-fix-s3",
     "check/M0-a-07-close-s3"
-   ]
+   ],
+   "state": "landed 6c2a11ff (the 116th landing); archived"
   },
   {
    "letter": "FV",
