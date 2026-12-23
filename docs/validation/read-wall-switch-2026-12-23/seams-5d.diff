@@ -1,0 +1,51 @@
+diff --git a/plat/packages/tables/data/ways.json b/plat/packages/tables/data/ways.json
+index 2cd3c730..92662b74 100644
+--- a/plat/packages/tables/data/ways.json
++++ b/plat/packages/tables/data/ways.json
+@@ -48,7 +48,12 @@
+       "minCrossingCdeg": {"value": 3000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "deckNormalTolCdeg": {"value": 1000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "chaikinPasses": {"value": 2, "unit": "count", "provenance": "architecture 2026-09-25", "calibratable": false},
+-      "kSlope": {"value": 100, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"}
++      "kSlope": {"value": 100, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
++      "grainAcross": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how much dearer a way across the older field lines is than one along them (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
++      "grainFurlongM": {"value": 250, "unit": "m", "provenance": "own", "calibratable": false, "note": "the size of a furlong, the ground of one direction (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
++      "grainTurnM": {"value": 3600, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach over which the furlongs' direction turns (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
++      "groundVary": {"value": 0.3, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how far good and poor building ground part, the exponent's half swing (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
++      "groundVaryM": {"value": 1500, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach over which the ground's quality changes (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"}
+     }
+   }
+ }
+diff --git a/plat/packages/tables/test/data/calibratable-census.json b/plat/packages/tables/test/data/calibratable-census.json
+index 7985631a..23df8b4d 100644
+--- a/plat/packages/tables/test/data/calibratable-census.json
++++ b/plat/packages/tables/test/data/calibratable-census.json
+@@ -1,5 +1,5 @@
+ {
+-  "count": 182,
++  "count": 184,
+   "cells": [
+     "ladder/CITY/granularity.depthScale",
+     "ladder/CITY/granularity.frontageScale",
+@@ -54,6 +54,8 @@
+     "regimes/walled_rings/blockDepthFloorM",
+     "ways/alley/minRadiusM",
+     "ways/alley/separationM",
++    "ways/graph/grainAcross",
++    "ways/graph/groundVary",
+     "ways/graph/kSlope",
+     "ways/lane/minRadiusM",
+     "ways/lane/separationM",
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index ff8fdeed..710f4311 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -17,7 +17,7 @@
+   },
+   "ways.json": {
+     "version": 1,
+-    "sha256": "eabc022b72476f70e2acf110a44d6e73141deec51535911c810d77de938c1d26"
++    "sha256": "07eb3939f04b1466c5ba5fca3ddc15a3a9c9de308c76d12d8902343dfa94d21e"
+   },
+   "cut.json": {
+     "version": 1,
