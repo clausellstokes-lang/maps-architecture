@@ -289,6 +289,11 @@ def fold_suite(pieces, whole, plat):
         files = sorted({f for f, _, _ in tests} | {t['name'].split('/plat/')[-1] for t in lib.read_json(os.path.join(d, 'report.json'))['testResults']})
         if files != sorted(s['files']):
             r['problems'].append(f"piece {e['id']}: ran {lib.some(files)}, its order was {lib.some(s['files'])}")
+        if any(st == 'failed' for _, _, st in tests):
+            # the suite runs without a seed of ours, so a red can be drawn again only with the one its log names
+            with open(os.path.join(d, 'log.txt'), errors='replace') as f:
+                seed = re.search(r"this run's seed is (-?\d+)", f.read())
+            r['notes'].append(f"piece {e['id']} is red; its properties drew from " + (f'PLAT_FUZZ_SEED={seed[1]}: set it to draw the same cases' if seed else 'a seed its log does not name'))
         x = per[s['project']]
         x[2] += sum(st == 'passed' for _, _, st in tests)
         x[3] += sum(st == 'failed' for _, _, st in tests)
@@ -297,6 +302,7 @@ def fold_suite(pieces, whole, plat):
             c = cells.setdefault((s['project'], s['files'][0]), {'all': set(), 'ran': collections.Counter(), 'reds': 0})
             c['all'] |= {n for _, n, _ in tests}
             c['ran'].update(n for _, n, st in tests if st in ('passed', 'failed'))
+            c['reds'] += sum(st == 'failed' for _, _, st in tests)
         else:
             for f in files:
                 ran[(s['project'], f)] += 1
@@ -311,6 +317,7 @@ def fold_suite(pieces, whole, plat):
                 r['problems'].append(f"{f} ({project}): the test '{n[:140]}' ran {c['ran'][n]} times over its cells")
         ran[(project, f)] += 1
         per[project][0] += 1
+        per[project][1] += c['reds'] > 0
     chosen = [x for x in listed if 'projects' not in whole or x[0] in whole['projects'].split(',')]
     for x in chosen:
         if ran[x] != 1:

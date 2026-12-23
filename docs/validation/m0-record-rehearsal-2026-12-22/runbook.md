@@ -204,12 +204,18 @@ Runs of December and of a slower or faster container differ. `costs.json` holds 
 | R4c | one seed of 10 000, core s: arr/bands 980, step3-5/bfuzz 529, faces 464, fidelity 73, step1-2/bfuzz 56, geom 24, num/equivalence 12, num/exact 8, decimate 6, num/bfuzz 2. At 100 000: step1-2 340, geom 117, fidelity 497, num at most 10 | 60 core h (3b said 4.5 to 7 ch): 13 containers, 1.6 h. The fixed limits of 600 s hold even at 100 000: the longest file under them takes 340 s whole. The three large files were not run at 100 000; their limits grow with the size |
 | R4d | one seed of 20 000, core s: buffer 2 165, corridorUnion 1 072, booleans 765, tileRings 213. **offsetFace ran into its own test's limit of one hour** (4 147 s); at 5 000 it takes 249 ms a case | 67 core h (3b said about 10 ch): 13 or 14 containers, 1.7 h |
 | R9 | one seed's legs alone: 582 and 602 core s; legs, pair and checks together (seed 1): 2 479 | 21 core h: 2 containers, 3.6 h |
+| R11 | the whole suite, once: 607 test files, 651 (project, file) pairs, 10.79 core h, of them layout 5.91 and testkit 2.45; 4.0 h in this one container. Longest cells 2 457 core s, longest file agreement-faces 2 440 | 11 core h (3b said 3 to 5 ch): 6 containers, 0.8 h |
 | R6, R8, R19, vendor | 3, 14, 8 and 1 core s | nothing |
 | R4b, R5, R7, R18 and the tier's own units | not run here | 4.2 h in one container, one after another: a guess |
 
 **R4d's slices were too few.** Without attraction are 20.6 % of the drawn offsetFace cases, 28.2 % of buffer's, 28.7 % of corridorUnion's, 59.8 % of the booleans', 77 % of tileRings' and
 99.9 % of insetRing's (one seed of 20 000). 23 × 20 000 would have ended near 94 500 for offsetFace, under its 10⁵, and with that file red at every seed by its time limit. Hence 104 seeds of 5 000, near 107 000: at 5 000 the file takes 1 243 s (M, share 21.7 %), a third of its limit.
 All cases agreed. The shares are the tree's: read them again on the last kernel before the seeds are ordered.
+
+**R11's reds on f6669d51: 28, of which 27 are declared.** The thirteen Mac tests (J176), Q152's six, Q202's seven (s5seeds, 'later rungs'), the site summary's canary (J772 (7)). **One is not declared:**
+testkit's arr-bands/agreement-corridor.test.ts, 'a dead-end spine on a spine-less boundary': of 503 cases without attraction 502 agree with the oracles, one differs in `faces`.
+It is drawn at PLAT_FUZZ_SEED=177365909, red again at each of two replays of 14 s, and green at 177365910. The suite draws a new seed in every process, so R11 can show such a red in one run and not in the next; the fold prints the seed beside a red piece.
+R11 cannot be green before the last kernel answers these fifteen that are not the Mac's.
 
 **By step (E), 26 containers.** Step 0 (R4c, R4d): 127 core h, 1.7 h. Step 1: 279 core h, 4.2 h. So R4c and R4d belong in step 0; inside step 1 they would add half its time again.
 These are the figures of *today*; what the one change saves in S8 was not measured, since it is not in the tree. After it, run `run.py x <T1> 3 fusion seeds=40,69,97` (about 8 minutes) and put the mean into costs.json first.

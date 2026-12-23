@@ -80,5 +80,6 @@ job of mine was running beside it: up to 40 %). So a drift over 5 % is common an
 
 ## Measured, and guessed
 
-Runbook section 5a holds the numbers. `costs.json` rests on: three towns, twelve sites, three determinism seeds, one seed of each property and agreement file, 2 000 inputs a primitive, December's edge run. Guesses: the
+Runbook section 5a holds the numbers. `costs.json` rests on: three towns, twelve sites, three determinism seeds, one seed of each property and agreement file, 2 000 inputs a primitive, December's edge run, one whole suite (each file's own time). Guesses: the
 commands `fuzz-bar-whole`, `constructive-set`, `bentcut*`, `ladder-*`, `lint`, `build`, `landed-verify`, and every sum. A wrong cost makes a part long; it never makes a result wrong.
+The costs also cut the suite into its pieces: a run and its fold must use the same `costs.json`, so do not change it between the two; the fold would refuse, naming pieces.
