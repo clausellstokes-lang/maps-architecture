@@ -11,7 +11,7 @@ import { generated } from '../../../src/enceinte/water.js';
 import { growthStart, mainRoadsStep, mainRoadStream, traceStep, wayLines, type GrowthState } from '../../../src/growth/index.js';
 import { growthStep, growthStreams, type GrownStreet, type S5cRecord } from '../../../src/growth/proposals.js';
 import { pruneAndTrim, type PruneRecord } from '../../../src/growth/prune.js';
-import { baseRun, GROUND, insideRing, lay, onOwnEndRow, P, polyLength, provisionalAtDoor, segDist, squareArena, tables, type DoorStreet } from './support.js';
+import { baseRun, GROUND, insideRing, lay, noStrayArm, onOwnEndRow, P, polyLength, provisionalAtDoor, segDist, squareArena, tables, type DoorStreet } from './support.js';
 
 type Line = { readonly way: string; readonly runs: readonly { readonly points: readonly { x: number; y: number }[] }[] };
 
@@ -71,6 +71,7 @@ function stepwise(seed: number): { state: GrowthState; stages: StageRun[] } {
     }));
     out.push({ k, before, rec: c.value, pr: pr.value, provisional, left });
   }
+  noStrayArm(state);
   return { state, stages: out };
 }
 
