@@ -25,8 +25,8 @@
 // `landAgain` therefore lands every judged point a second time, on the net as the cut has made it so far, and `clearOn`
 // asks of each segment, between the vertices it got, what the router asks before it writes one straight edge.
 //
-// WHAT IS REFUSED HERE AND NOT, OR NOT SO, BY THE INSERTION: four rare cuts, each with a detail of its own; the net takes
-// no cut the insertion refuses.
+// WHAT IS REFUSED HERE AND NOT, OR NOT SO, BY THE INSERTION: three rare cuts, (1), (2) and (4), each with a detail of its own;
+// the net takes no cut the insertion refuses.
 // (1) `OFF_RINGS`: an end nearest an edge that leaves the outline is refused as soon as that edge is the nearest. The
 //     arena goes on to place the end on it; where the edge leaves at an acute angle and no place on it is clear, it sends
 //     the end along the edge, metres if need be, onto the outline's vertex, or refuses it E_LEVEL at a finer vertex.
@@ -34,13 +34,11 @@
 //     second has no place clear of the first arm's new part, and the insertion's first pass sends it to its edge's far
 //     end, beyond the fidelity bound; only a later pass (`stepTwoStrip`) seats it across the tip. The net runs the first
 //     pass alone, so a cut some 30 cm long beside a tip is lost.
-// (3) `SHORT_END`: the last point lands, up to 0.71 cm nearer the one before it, 25 to 26 cm from it, both vertices new to
-//     the arena and not both put into an edge. The insertion writes it, for it asks only `minEdge` of a landing;
-//     `proveSubdivision` refuses two consecutive new points of one line within `attractCm` unless both are landings, so
-//     such a cut could be made on the net and not be loaded.
-// (4) `OUTSIDE_JOIN`: a part of a split edge stands within `minEdge` of a vertex of the outline that an edge OUTSIDE the
-//     faces cut joins to one of its ends. The kernel's clearance row reads past a vertex's one-ring and lets it stand; a
-//     record holds the edges of its sources alone, so the proof sees two things that do not meet and refuses them.
+// (3) `SHORT_END`: no cut any more (Q284): an end that lands 25 to 26 cm from the point before it stands, as the insertion
+//     and the loader's proof have it.
+// (4) `OUTSIDE_JOIN`: a part of a split edge stands within `minEdge` of a vertex of the outline that no edge of the net joins
+//     to one of its ends. An edge outside the faces cut that joins them lets it stand, as the kernel's clearance row does;
+//     the loader's door reads that edge in the arena.
 import { HOT_PIXEL_SQ, inSweptWedge, placementCandidates, segmentCloserThan } from '../insert/placement.js';
 import { FIDELITY_SQ, footOnSegment, nearParallel, passesWithin, withinSegment } from '../insert/stretch.js';
 import { comparePoints, lp, segmentsMeet } from '../num/exact.js';
@@ -380,7 +378,7 @@ const BENT = 'the insertion would bend the judged cut (§3.6 (2); C-0214)';
 /** The detail of the one cut the insertion takes and the net does not (see the module comment). */
 export const ACROSS_TIP = 'the cut joins the two arms of an acute corner beside its tip: only a later pass of the insertion would place its end there';
 
-/** The detail of the cut the insertion takes and the loader's proof does not (see the module comment). */
+/** The detail of a cut refused before Q284 and made since: no code returns it (see the module comment, (3)); the name goes with the switch. */
 export const SHORT_END = 'the cut ends within attractCm of the point before it, both of them new and one no landing: the proof of a sub-division refuses such a line';
 
 /**
@@ -410,21 +408,15 @@ export function landAgain(net: FaceNet, q: LatticePoint, judged: NetLanding | nu
   } else if (a.kind === 'split') l = { kind: 'split', at: a.at, pair: a.pair, rings: judged.rings };
   else return no(NOT_TWO, BENT);
   if (prev >= 0 && belowMinEdge(net.x[prev], net.y[prev], l.at.x, l.at.y)) return drawn();
-  if (prev >= net.readVertices && withinAttract(net.x[prev], net.y[prev], l.at.x, l.at.y)) {
-    const onEdge = (v: number): boolean => net.splits.some((s) => s.vertex === v);
-    const read = l.kind === 'vertex' && l.vertex < net.readVertices;
-    const landing = l.kind === 'split' || (l.kind === 'vertex' && onEdge(l.vertex));
-    if (!read && !(landing && onEdge(prev))) return no(NOT_TWO, SHORT_END);
-  }
   return ok(l);
 }
 
-/** The detail of the other cut the insertion takes and the loader's proof does not (see the module comment). */
+/** The detail of a cut the loader's door would refuse (see the module comment, (4)). */
 export const OUTSIDE_JOIN = 'a part of a split edge stands within minEdge of a vertex that only an edge outside the faces cut joins to it: the proof of a sub-division refuses it';
 
 /**
  * Once a cut of `face` stands on the net: does a part of a read edge come within `minEdge` of a read vertex that no edge
- * of the faces cut joins to one of its ends? Asked of all of them, for a cut brings the vertices of its face into the
+ * of the net joins to one of its ends? Asked of all of them, for a cut brings the vertices of its face into the
  * record. Every other new nearness is refused before it stands (`placeOn`, `clearOn`).
  */
 export function outsideJoin(net: FaceNet, face: number): boolean {
@@ -447,7 +439,7 @@ export function outsideJoin(net: FaceNet, face: number): boolean {
       if (v === a || v === b || X[v] < minX || X[v] > maxX || Y[v] < minY || Y[v] > maxY) continue;
       if (!segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], MIN_EDGE)) continue;
       const own = out[v].filter(held);
-      if (own.length > 0 && !own.some((h) => O[h ^ 1] === a || O[h ^ 1] === b)) return true;
+      if (own.length > 0 && !out[v].some((h) => O[h ^ 1] === a || O[h ^ 1] === b)) return true;
     }
   }
   return false;

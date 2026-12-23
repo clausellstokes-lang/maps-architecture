@@ -6,11 +6,14 @@ import { describe, expect, it } from 'vitest';
 import { addRole, faceWalk, isVertexLive, outgoing, type FaceId, type Plat, type VertexId } from '../../src/arena/index.js';
 import { splitFace } from '../../src/faces/index.js';
 import { insertChain } from '../../src/insert/index.js';
+import { ok } from '../../src/num/index.js';
+import { tx } from '../../src/tx/index.js';
 import type { Level } from '../../src/types/index.js';
 import { attachIndex } from '../../src/index/index.js';
 import { buildArena } from '../arena/support.js';
 import { CELLS } from '../insert/step3-5/support.js';
-import { attempt, commit, content, faceArea2Big, faceAt, halves, ownedHalves, parentOf, pt, ringArea2, tileDefect, withHoles, type Parent } from './support.js';
+import { bits } from '../tx/support.js';
+import { attempt, commit, content, faceArea2Big, faceAt, framed, halves, ownedHalves, parentOf, pt, ringArea2, spec, state, tileDefect, withHoles, type Parent } from './support.js';
 
 const DB = [{ role: 'district_bound', entity: 'd:1' }];
 type P = readonly [number, number];
@@ -373,3 +376,60 @@ function tileMove(p: Plat, u: VertexId, s: VertexId, w: VertexId): bigint {
   const Y = p.vertices.y;
   return (BigInt(X[s]) - BigInt(X[u])) * (BigInt(Y[w]) - BigInt(Y[u])) - (BigInt(Y[s]) - BigInt(Y[u])) * (BigInt(X[w]) - BigInt(X[u]));
 }
+
+describe('splitFace: an end that finds no clear place on its edge (Q283 (a), (b); hardening round S4)', () => {
+  // N-s2-1's thin face: between the frame's side and two level-1 lines, some 30 cm wide. The cut's first end splits the
+  // side; no place on the slanted line keeps minEdge from the part it made, so the second falls back onto (0, 1354).
+  const CUT: readonly P[] = [[0, 1420], [12, 1394]];
+  const WHY = 'the insertion bent the judged cut between (0, 1420) and (12, 1394): an end found no clear place on its edge and fell back along the boundary (§3.6 (2); C-0214)';
+  function thin(): { p: Plat; f: FaceId } {
+    const p = framed();
+    commit(p, 1, (o) => insertChain(o, pts([[4000, 0], [0, 1472]]), [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+    commit(p, 1, (o) => insertChain(o, pts([[0, 1354], [32, 1460]]), [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+    return { p, f: faceAt(p, 1, 5, 1430) };
+  }
+
+  it('is refused, the arena bit for bit, though an edge that stood joins the two landings', () => {
+    const { p, f } = thin();
+    const stood = bits(p);
+    const r = attempt(p, 1, (o) => splitFace(o, f, pts(CUT), { rows: DB }));
+    expect(r).toMatchObject({ ok: false, code: 'E_NOT_TWO_CROSSINGS', detail: WHY });
+    expect(bits(p) === stood).toBe(true);
+  });
+
+  it('in a batch that goes on after the refusal nothing of the cut is left, inside it and after its commit', () => {
+    const { p, f } = thin();
+    const [stood, print] = [bits(p), state(p)];
+    let inside = '';
+    const r = tx(p, spec(1), (o) => {
+      expect(splitFace(o, f, pts(CUT), { rows: DB })).toMatchObject({ ok: false, detail: WHY });
+      inside = state(p);
+      return ok(null);
+    });
+    expect(r.ok).toBe(true);
+    expect(inside).toBe(print);
+    expect(bits(p) === stood).toBe(true);
+  });
+
+  it('is refused too where the edge between the landings was drawn earlier in the same batch: only the cut\'s own insertion makes a cut', () => {
+    // netLand.test.ts's face with an edge from its corner (1650, 792): the first end splits the corner's arm, the second falls
+    // back onto the corner. The other way round both ends find their place, and the cut is made.
+    const ring: readonly P[] = [[1650, 792], [1619, 299], [2600, 600], [2400, 1500], [1532, 1700], [1519, 932]];
+    const cut: readonly P[] = [[1591, 856], [1628, 836]];
+    for (const [way, code] of [[cut, 'E_NOT_TWO_CROSSINGS'], [[...cut].reverse(), 'ok']] as const) {
+      let said = '';
+      const p = framed();
+      const r = tx(p, spec(1), (o) => {
+        const a = insertChain(o, pts(ring), [{ role: 'district_bound', entity: 'r:1' }], 'mandatory', { closed: true });
+        if (!a.ok) return a;
+        const b = insertChain(o, pts([[1650, 792], [1556, 965]]), [{ role: 'way', entity: 'c:1' }], 'mandatory');
+        if (!b.ok) return b;
+        const s = splitFace(o, faceAt(p, 1, 2000, 1000), pts(way), { rows: DB });
+        said = s.ok ? 'ok' : s.code;
+        return ok(null);
+      });
+      expect([r.ok, said]).toEqual([true, code]);
+      content(p);
+    }
+  });
+});

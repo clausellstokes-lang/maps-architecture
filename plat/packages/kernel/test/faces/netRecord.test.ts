@@ -10,12 +10,11 @@ import { outgoing, type FaceId, type Plat, type RoleRow } from '../../src/arena/
 import { connectHole, splitFace } from '../../src/faces/index.js';
 import { loadSubdivision, proveSubdivision, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
 import { cutNet, readNet, recordOf, undoCut, type FaceNet, type NetCut } from '../../src/faces/net.js';
-import { OUTSIDE_JOIN } from '../../src/faces/netLand.js';
 import { insertChain, splitThrough } from '../../src/insert/index.js';
 import { err, ok } from '../../src/num/index.js';
 import { snapshot, TIMEOUT, vertexAtPoint } from '../insert/step3-5/support.js';
 import { commit, content, faceAt, framed, pt } from './support.js';
-import { arbCut, arbNetCase, buildNetCase, netCutPoints, netFields, rotate, type Pt } from './netSupport.js';
+import { arbCut, arbNetCase, buildNetCase, evenPrint, netCutPoints, netFields, type Pt } from './netSupport.js';
 
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
 const HARD = Math.max(TIMEOUT, RUNS * 60);
@@ -56,19 +55,8 @@ function byOperations(p: Plat, net: FaceNet, made: readonly Made[]): void {
   });
 }
 
-/**
- * `content`, each ring of a face record from its lowest vertex and, where the ring stands there twice, the smaller next
- * one: the print itself starts such a ring at whichever of the two the record's stored half-edge meets first.
- */
-function print(p: Plat): string {
-  const turn = (ring: string): string => rotate(ring.trim().split(' ').map((s): Pt => [Number(s.split(',')[0]), Number(s.split(',')[1])]));
-  return content(p).split('\n').map((line) => {
-    const m = /^(f\d) (.*?) \| (.*)( k\d+ o.* s\d+ p)\((.*)\)$/.exec(line);
-    if (m === null) return line;
-    const holes = m[3].split('|').filter((h) => h.trim().length > 0).map(turn).sort();
-    return `${m[1]} ${turn(m[2])} | ${holes.join(' | ')}${m[4]}(${m[5] === '-' ? '-' : turn(m[5])})`;
-  }).sort().join('\n');
-}
+/** `content`, its rings each from one start (netSupport.ts `evenPrint`). */
+const print = (p: Plat): string => evenPrint(content(p));
 
 /** Proves and loads the record on one arena, makes the cuts on the other, and compares them by the two readings. */
 function equal(one: Plat, two: Plat, net: FaceNet, made: readonly Made[]): SubdivisionRecord {
@@ -156,6 +144,13 @@ function halves2(holes: readonly (readonly Pt[])[] = []): Plat {
   return p;
 }
 
+/** The square [1000, 3000] × [500, 1800], one face. */
+function square2(): Plat {
+  const p = framed();
+  commit(p, 1, (o) => insertChain(o, lattice([[1000, 500], [3000, 500], [3000, 1800], [1000, 1800]]), [{ role: 'district_bound', entity: 'r:1' }], 'mandatory', { closed: true }));
+  return p;
+}
+
 /** The cuts made on a net of the faces at the given points, then `equal`. */
 function record(build: () => Plat, at: readonly Pt[], cuts: readonly { readonly in: Pt; readonly cut: readonly Pt[]; readonly rowAt?: number }[]): { record: SubdivisionRecord; net: FaceNet; made: Made[] } {
   const [one, two] = [build(), build()];
@@ -238,7 +233,18 @@ describe('recordOf: what stands in the record', () => {
     expect(Math.hypot(r.x[a] - r.x[b], r.y[a] - r.y[b])).toBeLessThanOrEqual(26);
   });
 
-  it('a part of a split edge beside a vertex that only an edge outside the faces cut joins to it: refused by name, in any order', () => {
+  it('a landing 25 to 26 cm from the bend of an earlier cut: the proof lets the edge stand, whichever end is the landing (Q284)', () => {
+    const r = record(square2, [[2000, 1000]], [
+      { in: [2000, 1000], cut: [[1000, 1500], [1527, 1066], [3000, 1700]] },
+      { in: [2000, 900], cut: [[1000, 1000], [3000, 1150]] },
+      { in: [1100, 1200], cut: [[1527, 1035], [1527, 1066]] },
+    ]).record;
+    const lengths = Array.from(r.rows).flatMap((set, e) => (set < 0 ? [] : [Math.hypot(r.x[r.origin[2 * e]] - r.x[r.origin[2 * e + 1]], r.y[r.origin[2 * e]] - r.y[r.origin[2 * e + 1]])]));
+    const least = Math.min(...lengths);
+    expect(least >= 25 && least <= 26, `${least} cm`).toBe(true);
+  });
+
+  it('a part of a split edge beside a vertex that only an edge outside the faces cut joins to it: cut, proved and loaded in either order (Q284)', () => {
     // The top edge of the square ends at z = (2000, 1000). A line leaves z upward; the triangle beyond it has its corner v
     // on that line, 31 cm from z and 24 cm from the edge. The kernel lets v stand there, for z – v joins them.
     const build = (): Plat => {
@@ -258,15 +264,7 @@ describe('recordOf: what stands in the record', () => {
     expect(record(build, [square, triangle], [above]).net.splits).toHaveLength(2);
     expect(record(build, [square, triangle, between], [{ in: between, cut: [[1200, 1000], [1500, 1300]] }, below, above]).record.sources).toHaveLength(3);
     for (const [one, two] of [[below, above], [above, below]] as const) {
-      const p = build();
-      const net = readNet(p, 1, [square, triangle].map(([x, y]) => faceAt(p, 1, x, y)));
-      const at = (c: typeof one): number => net.faceRef.indexOf(faceAt(p, 1, ...c.in));
-      expect(cutNet(net, at(one), lattice(one.cut), row(0)).ok).toBe(true);
-      const before = netFields(net);
-      expect(cutNet(net, at(two), lattice(two.cut), row(1))).toMatchObject({ ok: false, code: 'E_NOT_TWO_CROSSINGS', detail: OUTSIDE_JOIN });
-      expect(netFields(net)).toBe(before);
-      // The insertion makes both.
-      for (const c of [one, two]) expect(commit(p, 1, (o) => splitFace(o, faceAt(p, 1, ...c.in), lattice(c.cut), { rows: row(2) })).value).toHaveLength(2);
+      expect(record(build, [square, triangle], [one, two]).record.sources).toHaveLength(2);
     }
   });
 

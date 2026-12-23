@@ -7,9 +7,10 @@
 // the contact rules.
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { faceWalk, type FaceId, type Plat } from '../../src/arena/index.js';
+import type { FaceId, Plat } from '../../src/arena/index.js';
+import { splitFace } from '../../src/faces/index.js';
 import { insertChain } from '../../src/insert/index.js';
-import { ACROSS_TIP, judge, OFF_RINGS, OUTSIDE_JOIN, SHORT_END } from '../../src/faces/netLand.js';
+import { ACROSS_TIP, OFF_RINGS, OUTSIDE_JOIN } from '../../src/faces/netLand.js';
 import { cutNet, readNet, undoCut, type FaceNet, type NetCut } from '../../src/faces/net.js';
 import type { KernelResult } from '../../src/num/index.js';
 import { TIMEOUT } from '../insert/step3-5/support.js';
@@ -21,22 +22,12 @@ const HARD = Math.max(TIMEOUT, RUNS * 60);
 const PER_CASE = 12;
 const lattice = (cut: readonly Pt[]) => cut.map(([x, y]) => pt(x, y));
 
-/** Does the arena keep the record on the part `keeperHalf` names by rule, exactly: both ends where they were judged, no vertex twice on the outer ring? */
-function keepsExactly(p: Plat, f: FaceId, net: FaceNet, plan: ReturnType<typeof judge>, cut: NetCut): boolean {
-  if (!plan.ok) return false;
-  const ring = faceWalk(p, 1, f)[0].map((h) => p.halfEdges.origin[h]);
-  if (new Set(ring).size !== ring.length) return false;
-  return ([[plan.value.from, cut.vertices[0]], [plan.value.to, cut.vertices[cut.vertices.length - 1]]] as const)
-    .every(([l, v]) => net.x[v] === l.at.x && net.y[v] === l.at.y && (l.kind !== 'split' || v >= net.readVertices));
-}
-
-/** The two answers told apart: 'same', one of the named differences, or what differs. */
+/** The two answers told apart: 'same', one of the named differences, or what differs — a slip of the arena's too (hardening round S4, line 1). */
 function compare(net: FaceNet, a: ArenaAnswer, n: KernelResult<NetCut>): string {
-  if (a.slip) return !n.ok ? 'slip' : `the arena slipped (${a.detail}), the net cut`;
+  if (a.slip) return `the arena slipped (${a.detail})`;
   // An end off the rings read: the arena may name a finer vertex there, or bring the end back along an edge.
   if (!n.ok && a.code !== n.code && (n.detail === OFF_RINGS || (a.code === 'E_LEVEL' && n.detail.includes('lies on no boundary')))) return 'offRings';
   if (!n.ok && n.detail === ACROSS_TIP && a.code === 'ok') return 'acrossTip';
-  if (!n.ok && n.detail === SHORT_END && a.code === 'ok') return 'shortEnd';
   if (!n.ok && n.detail === OUTSIDE_JOIN && a.code === 'ok') return 'outsideJoin';
   const code = n.ok ? 'ok' : n.code;
   // A bent cut that would also come beside finer content farther on: the insertion goes on to the second fault.
@@ -69,11 +60,10 @@ describe('LINE 2: the net and the insertion speak of the same cuts', () => {
           const cut = cutPoints(b.p, f, d);
           const rows = [{ role: j % 2 === 0 ? 'district_bound' as const : 'way' as const, entity: `cut:${j}` }];
           const before = netFields(net);
-          const plan = judge(net, g, lattice(cut));
           const n = cutNet(net, g, lattice(cut), rows);
           const a = askArena(b.p, f, cut, rows);
           const said = compare(net, a, n);
-          expect(['same', 'slip', 'offRings', 'acrossTip', 'shortEnd', 'outsideJoin', 'twoFaults'], `${JSON.stringify(cut)}: ${said}`).toContain(said);
+          expect(['same', 'offRings', 'acrossTip', 'outsideJoin', 'twoFaults'], `${JSON.stringify(cut)}: ${said}`).toContain(said);
           count('cuts');
           count(said);
           count(a.code);
@@ -82,9 +72,9 @@ describe('LINE 2: the net and the insertion speak of the same cuts', () => {
             return;
           }
           if (a.kind === 'join') count('join');
-          else if (keepsExactly(b.p, f, net, plan, n.value)) {
+          else {
+            // The part that keeps the face is line 2's to compare (Q283 (c)).
             count('keeper');
-            expect(n.value.left === g, 'the part that keeps the face').toBe(a.leftKeeps);
           }
           if (!keep) {
             undoCut(net, n.value);
@@ -115,7 +105,7 @@ describe('LINE 2: the net and the insertion speak of the same cuts', () => {
     console.log(`netLand: ${JSON.stringify([...seen].sort((x, y) => (x[0] < y[0] ? -1 : 1)))}`);
     expect(of('cuts')).toBeGreaterThanOrEqual(RUNS);
     // The named differences are rare: 13 cuts of 140 196 over twelve seeds (checks/M0-a-07-notes.md, S3-2).
-    expect(of('offRings') + of('acrossTip') + of('shortEnd') + of('outsideJoin') + of('twoFaults')).toBeLessThanOrEqual(Math.max(3, of('cuts') / 1000));
+    expect(of('offRings') + of('acrossTip') + of('outsideJoin') + of('twoFaults')).toBeLessThanOrEqual(Math.max(3, of('cuts') / 1000));
     // The families were met.
     expect(of('ok')).toBeGreaterThan(of('cuts') / 10);
     for (const k of ['join', 'kept', 'keeper', 'E_NOT_TWO_CROSSINGS']) expect(of(k), k).toBeGreaterThan(0);
@@ -245,26 +235,47 @@ describe('(b) on an edge it is placed by the placement rule', () => {
   });
 });
 
-describe('where the standing operation slips, the net refuses (checks/M0-a-07-notes.md, S3-2)', () => {
+describe('(b) a thin triangle beside a split pair (checks/M0-a-07-notes.md, N-s3c-1, N-s3c-2)', () => {
+  // The triangle's face is cut first, by (1100, 520) – (1150, 500): its part (1000, 500), (1150, 500), (1100, 520) has its
+  // third vertex 20 cm from the edge (1000, 500) – (1150, 500), which a cut of the face round it then ends on.
+  const build = (): { p: Plat; f: FaceId } => {
+    const { p } = arena([[900, 100], [3200, 100], [3200, 1000], [900, 1000]], [950, 300], [[[1150, 500], [1150, 300]], [[1100, 520], [1100, 800]]], [[[1000, 500], [3000, 500], [3000, 900]]]);
+    commit(p, 1, (o) => splitFace(o, faceAt(p, 1, 2500, 600), lattice([[1100, 520], [1150, 500]]), { rows: DB }));
+    return { p, f: faceAt(p, 1, 950, 300) };
+  };
+  const a = build();
+  const boundary = /touches or crosses the boundary edge \(1000, 500\)–\(1150, 500\)/;
+  const bent = /the insertion would bend the judged cut/;
+  it.each([
+    [1100, 500, boundary], [1090, 500, boundary], [1110, 500, boundary], [1125, 500, /within attractCm of the boundary vertex \(1150, 300\)/],
+    [1100, 474, bent], [1100, 476, bent], [1100, 480, bent], [1095, 475, bent], [1105, 475, bent], [1090, 474, bent],
+  ] as const)('from (%i, %i) straight down: refused alike, both ways round', (x, y, why) => {
+    const r = both(a, [[x, y], [x, 100]]);
+    expect(r.code).toBe(TWO);
+    expect(r.detail).toMatch(why);
+  });
+
+  it('from (1075, 500): cut alike, though the part beside the triangle\'s third vertex is joined to it by an edge of the triangle alone', () => {
+    expect(both(a, [[1075, 500], [1075, 100]])).toMatchObject({ code: 'ok', at: [[1075, 500], [1075, 100]] });
+  });
+});
+
+describe('where an end finds no clear place, both refuse (Q283; checks/M0-a-07-notes.md, N-s3-1)', () => {
   // Two edges 17° apart at (1650, 792). The cut's first end splits one, its second is judged on the other; with the
   // first in place the second falls back onto the corner, and the segment between them is the edge just split.
+  const FELL = 'the insertion bent the judged cut between (1591, 856) and (1627, 835): an end found no clear place on its edge and fell back along the boundary (§3.6 (2); C-0214)';
   const cut: Pt[] = [[1591, 856], [1628, 836]];
   const spike: Pt[] = [[1650, 792], [1556, 965]];
 
-  it('the edge has another face behind it: splitFace answers ok with that face, nothing cut', () => {
-    const a = arena([[1650, 792], [1619, 299], [2600, 600], [2400, 1500], [1532, 1700], [1519, 932]], [2000, 1000], [spike]);
-    const s = askArena(a.p, a.f, cut, DB);
-    expect([s.code, s.slip]).toEqual(['ok', true]);
-    const net = readNet(a.p, 1, [a.f]);
-    expect(cutNet(net, 0, lattice(cut), DB)).toMatchObject({ ok: false, code: TWO });
-  });
-
-  it('the edge has the same face on both sides: splitFace throws', () => {
-    const a = arena([[1650, 792], [1619, 299], [2600, 600], [2400, 1500], [1100, 1700], [1100, 700]], [2000, 1000], [spike, [[1650, 792], [1519, 932]]]);
-    const s = askArena(a.p, a.f, cut, DB);
-    expect([s.code, s.slip]).toEqual(['throw', true]);
-    const net = readNet(a.p, 1, [a.f]);
-    expect(cutNet(net, 0, lattice(cut), DB)).toMatchObject({ ok: false, code: TWO });
+  it.each([
+    ['another face behind it', [[1650, 792], [1619, 299], [2600, 600], [2400, 1500], [1532, 1700], [1519, 932]], [spike]],
+    ['the same face on both sides', [[1650, 792], [1619, 299], [2600, 600], [2400, 1500], [1100, 1700], [1100, 700]], [spike, [[1650, 792], [1519, 932]]]],
+  ] as const)('the edge just split has %s: E_NOT_TWO_CROSSINGS, nothing written', (_, ring, chains) => {
+    const a = arena(ring, [2000, 1000], chains);
+    const stood = state(a.p);
+    expect(askArena(a.p, a.f, cut, DB)).toMatchObject({ code: TWO, slip: false, detail: FELL });
+    expect(state(a.p)).toBe(stood);
+    expect(cutNet(readNet(a.p, 1, [a.f]), 0, lattice(cut), DB)).toMatchObject({ ok: false, code: TWO });
   });
 });
 
@@ -303,7 +314,7 @@ describe('a last segment of 25 to 26 cm between new vertices', () => {
     expect(Math.hypot(r.at[0][0] - r.at[1][0], r.at[0][1] - r.at[1][1])).toBeLessThanOrEqual(26);
   });
 
-  it('from a landing to the bend of an earlier cut: refused by name, for the loader\'s proof refuses it', () => {
+  it('from a landing to the bend of an earlier cut: cut by both, for the loader\'s proof lets it stand (Q284; netRecord.test.ts loads it)', () => {
     const cuts: readonly (readonly Pt[])[] = [[[1000, 1500], [1527, 1066], [3000, 1700]], [[1000, 1000], [3000, 1150]], [[1527, 1035], [1527, 1066]]];
     const at: readonly Pt[] = [[2000, 1000], [2000, 900], [1100, 1200]];
     const a = arena(SQUARE, [2000, 1000]);
@@ -313,9 +324,12 @@ describe('a last segment of 25 to 26 cm between new vertices', () => {
       const f = faceAt(a.p, 1, ...at[k]);
       const g = net.faces.findIndex((_, i) => netRings(net, i).join(';') === arenaRings(a.p, f).join(';'));
       const n = cutNet(net, g, lattice(cut), DB);
-      expect(askArena(a.p, f, cut, DB, true).code).toBe('ok');
-      if (k < 2) expect(n.ok).toBe(true);
-      else expect(n).toMatchObject({ ok: false, code: TWO, detail: SHORT_END });
+      expect(compare(net, askArena(a.p, f, cut, DB, true), n)).toBe('same');
+      expect(n.ok, `cut ${k}`).toBe(true);
+      if (k < 2 || !n.ok) return;
+      const [u, v] = n.value.vertices;
+      const length = Math.hypot(net.x[u] - net.x[v], net.y[u] - net.y[v]);
+      expect(length >= 25 && length <= 26, `${length} cm`).toBe(true);
     });
   });
 });

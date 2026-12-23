@@ -10,8 +10,8 @@ import { mergeFaces, splitFace } from '../../src/faces/index.js';
 import { loadSubdivision, proveSubdivision, type OutlineEdge, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
 import { insertChain } from '../../src/insert/index.js';
 import { bits, vertexAtPoint } from '../tx/support.js';
-import { attempt, commit, content, faceAt, halves, ownedHalves, pt, spec } from './support.js';
-import { tx } from '../../src/tx/index.js';
+import { attempt, commit, content, faceAt, framed, halves, ownedHalves, pt, spec } from './support.js';
+import { setOwner, tx } from '../../src/tx/index.js';
 
 type P = readonly [number, number];
 type Mutable<T> = { -readonly [K in keyof T]: T[K] extends readonly (infer U)[] ? U[] : T[K] extends ArrayLike<number> ? number[] : T[K] };
@@ -297,6 +297,31 @@ describe('the proof on the record alone: one planted fault each', () => {
     expect(owners()).toEqual(['block:1', 'block:1', 'block:2', 'block:2']);
   });
 
+  it('source: each side of the outline\'s edges by itself, two sources apart with their faces exchanged (Q284 (b), N-s2c-1)', () => {
+    // Two strips of one area with no edge in common: every outline edge has its one source on the same side.
+    for (const turned of [false, true]) {
+      const p = framed();
+      for (const [x, k] of [[1000, 1], [3000, 2]] as const) commit(p, 1, (o) => insertChain(o, [pt(x, 0), pt(x, 4000)], [{ role: 'way', entity: `way:${k}` }], 'mandatory'));
+      const [west, east] = [faceAt(p, 1, 500, 2000), faceAt(p, 1, 3500, 2000)];
+      commit(p, 1, (o) => {
+        const r = setOwner(o, [west], 'block:1');
+        return r.ok ? setOwner(o, [east], 'block:2') : r;
+      });
+      const drawn = (): Draft => {
+        const r = plan(p, [west, east], [{ outer: [[0, 0], [1000, 0], [1000, 4000], [0, 4000]] }, { source: 1, outer: [[3000, 0], [4000, 0], [4000, 4000], [3000, 4000]] }]);
+        if (turned) for (const q of r.outline) turn(r, q);
+        return r;
+      };
+      const sides = [0, 0, 0, 0, 1, 1, 1, 1].map((k) => (turned ? [-1, k] : [k, -1]));
+      expect(drawn().outline.map((q) => q.sides)).toEqual(sides);
+      const r = drawn();
+      for (const f of r.faces) f.source = 1 - f.source;
+      expect(faulty(p, r, 'source')).toContain('an outline edge bounds a face of another source');
+      expect(load(p, drawn()).code).toBe('ok');
+      expect([[500, 2000], [3500, 2000]].map(([x, y]) => idOf(p, p.faces[1].owner[faceAt(p, 1, x, y)]))).toEqual(['block:1', 'block:2']);
+    }
+  });
+
   it('open: a line inside a face that the face does not name as a hole', () => {
     const p = halves();
     const spur: P[] = [[600, 600], [900, 900]];
@@ -365,7 +390,11 @@ describe('the proof on the record alone: one planted fault each', () => {
     const mid = (d: number): P[] => [[1500, 1000], [1500, 1000 + d]];
     faulty(p, threeFaces(p, mid(26)), 'attract');
     faulty(p, threeFaces(p, mid(25)), 'attract');
-    faulty(p, threeFaces(p, [[1500, 26]]), 'attract'); // the line's landing on the frame and its next point
+    // The line's landing on the frame and its next point: a landing is placed on its edge and kept from minEdge on (Q284).
+    const landing = halves();
+    expect(proveSubdivision(threeFaces(landing, [[1500, 26]])).ok).toBe(true);
+    expect(load(landing, threeFaces(landing, [[1500, 26]])).code).toBe('ok');
+    content(landing);
     const line = [pt(1500, 0), pt(1500, 1000), pt(1500, 1026), pt(1500, 2000)];
     const rows: RoleRow[] = [{ role: 'way', entity: 'way:9' }];
     const cut = attempt(p, 1, (o) => splitFace(o, faceAt(p, 1, 1000, 1000), line, { rows }));
@@ -376,7 +405,7 @@ describe('the proof on the record alone: one planted fault each', () => {
     expect(load(q, threeFaces(q, mid(27))).code).toBe('ok');
   });
 
-  it('attract: a landing of another line near a point of this one passes; the line\'s own end does not', () => {
+  it('attract: a landing near a point of its line passes, another line\'s or the line\'s own end; where neither point is a landing it does not', () => {
     const p = halves();
     const f = faceAt(p, 1, 1000, 1000);
     const [a, b, c, d]: P[] = [[1500, 0], [1500, 1000], [1500, 1026], [1500, 2000]];
@@ -399,10 +428,13 @@ describe('the proof on the record alone: one planted fault each', () => {
     };
     expect(proveSubdivision(drawn([c], false)).ok).toBe(true);
     faulty(p, drawn([], false), 'attract'); // no landing: c is the line's own point
-    faulty(p, drawn([c], true), 'attract'); // the line from a ends at c, on the other
+    // The line from a ends at c, on the other. No door makes it (insertChain draws c onto the bend b), but the arena is sound.
+    expect(proveSubdivision(drawn([c], true)).ok).toBe(true);
+    expect(load(p, drawn([c], true)).code).toBe('ok');
+    content(p);
   });
 
-  it('attract: a line of one edge between its two landings, 26 cm apart, passes', () => {
+  it('attract: a line of one edge, 26 cm long, passes with a landing at either end or at both', () => {
     const p = halves();
     const [a, b, c, d, e, g]: P[] = [[1500, 0], [1526, 0], [1500, 1000], [1526, 1000], [1500, 2000], [1526, 2000]];
     const drawn = (split: readonly P[]): Draft => {
@@ -414,7 +446,14 @@ describe('the proof on the record alone: one planted fault each', () => {
       });
       return r;
     };
-    faulty(p, drawn([c]), 'attract'); // the other end a point of the line
+    faulty(p, drawn([]), 'attract');
+    // One end a point of another line: no door makes it (insertChain draws a line onto one 26 cm beside it), but the arena is sound.
+    for (const one of [c, d]) {
+      const alone = halves();
+      expect(proveSubdivision(drawn([one])).ok).toBe(true);
+      expect(load(alone, drawn([one])).code).toBe('ok');
+      content(alone);
+    }
     expect(load(p, drawn([c, d])).code).toBe('ok');
     // One of the landings on a standing spur: put into an outline edge, it is a landing without the planner's flag.
     const q = halves();
@@ -732,5 +771,135 @@ describe('the door reads the arena: a record that no longer fits it', () => {
     const f = faceAt(p, 1, 1000, 1000);
     const now = plan(p, [f], [{ outer: [[0, 0], [1500, 0], [1500, 2000], [0, 2000], [0, 500]] }, { outer: [[1500, 0], [4000, 0], [4000, 2000], [1500, 2000]] }]);
     expect(load(p, now).code).toBe('E_KEPT');
+  });
+});
+
+// ---- what stands outside the sources (hardening round S4, lines 4 and 5) ---------------------------------------------------------
+
+/** The point at `from` of the record moved to `to`: a vertex put into an outline edge, off the edge's line. */
+function move(r: Draft, from: P, to: P): Draft {
+  const v = r.x.findIndex((x, i) => x === from[0] && r.y[i] === from[1]);
+  if (v < r.standing.length) throw new Error('no new vertex of the record stands there');
+  [r.x[v], r.y[v]] = to;
+  return r;
+}
+
+/** The record passes the pure proof and is refused in the arena, bit for bit untouched; the whole detail. */
+function refusedInArena(p: Plat, r: SubdivisionRecord): string {
+  const proof = proveSubdivision(r);
+  expect(proof.ok ? 'proved' : proof.detail).toBe('proved');
+  const x = load(p, r);
+  expect(x.code).toBe('E_INVARIANT');
+  return x.detail;
+}
+
+/** The square [1000, 2000] × [500, 1000] of a framed arena and level-1 chains beside it. */
+function squareWith(chains: readonly (readonly P[])[]): Plat {
+  const p = framed();
+  commit(p, 1, (o) => insertChain(o, [pt(1000, 500), pt(2000, 500), pt(2000, 1000), pt(1000, 1000)], [{ role: 'district_bound', entity: 'r:1' }], 'mandatory', { closed: true }));
+  chains.forEach((c, i) => commit(p, 1, (o) => insertChain(o, c.map(([x, y]) => pt(x, y)), [{ role: 'way', entity: `way:${i + 1}` }], 'mandatory')));
+  return p;
+}
+
+/** The square cut by lines x = `at`, from left to right. */
+function strips(...at: readonly number[]): Drawn[] {
+  const xs = [1000, ...at, 2000];
+  return xs.slice(1).map((x, i) => ({ outer: [[xs[i], 500], [x, 500], [x, 1000], [xs[i], 1000]] }));
+}
+
+describe('clearance: a standing vertex beside a part of a split edge, joined to its end by an edge outside the sources or by none (Q284 (a))', () => {
+  // The vertex v = (1950, 1023) stands 23 cm from the square's top edge; the edge from v to the top edge's end (2000, 1000)
+  // lets it stand there. The face above, between that edge and the way, is cut or not by the same record.
+  const arena = (): Plat => squareWith([[[2000, 1000], [1500, 1230]], [[1950, 1023], [1800, 1600], [2000, 1600], [2000, 1000]]]);
+  const upper: Drawn[] = [{ source: 1, outer: [[2000, 1000], [2000, 1600], [1900, 1600], [1950, 1023]] }, { source: 1, outer: [[1950, 1023], [1900, 1600], [1800, 1600]] }];
+  const both = (p: Plat): FaceId[] => [faceAt(p, 1, 1200, 700), faceAt(p, 1, 1950, 1500)];
+  // The upper face cut from the joining edge itself: planned on its line at (1975, 1011.5), then set on the lattice.
+  const joinCut: Drawn[] = [{ outer: [[2000, 1000], [2000, 1600], [1900, 1600], [1975, 1011.5]] }, { outer: [[1975, 1011.5], [1900, 1600], [1800, 1600], [1950, 1023]] }];
+  const V = 'the vertex (1950, 1023) stands within minEdge of an edge it does not meet';
+
+  it('the part ends where the joining edge ends: the record loads', () => {
+    const p = arena();
+    const r = plan(p, both(p), [...strips(1500), ...upper]);
+    expect(proveSubdivision(r).ok).toBe(true);
+    expect(load(p, r).code).toBe('ok');
+    content(p);
+  });
+
+  it('no edge joins the vertex to the part: the door refuses it, not the pure proof', () => {
+    const p = arena();
+    expect(refusedInArena(p, plan(p, both(p), [...strips(1970), ...upper]))).toBe(`subdivision clearance: ${V} at the edge (1970, 1000)–(1000, 1000)`);
+  });
+
+  it('the record splits the joining edge itself: refused by the door', () => {
+    const p = arena();
+    const r = move(plan(p, both(p), [...strips(1500), ...joinCut.map((d) => ({ ...d, source: 1 }))]), [1975, 1011.5], [1975, 1012]);
+    expect(refusedInArena(p, r)).toBe(`subdivision clearance: ${V} at the edge (2000, 1000)–(1500, 1000)`);
+  });
+
+  it('a part between two new vertices, which no standing edge can reach: refused by the pure proof', () => {
+    const p = arena();
+    expect(faulty(p, plan(p, both(p), [...strips(1900, 1970), ...upper]), 'clearance')).toBe(`subdivision clearance: ${V} at the edge (1970, 1000)–(1900, 1000)`);
+  });
+
+  it('the commit reads what the load split: a part, or an edge\'s end, beside a vertex outside the sources (line 5 (B))', () => {
+    // The square alone: the vertex is not in the record, and only the part (1000, 1000)–(1970, 1000) shows the fault.
+    const p = arena();
+    expect(refusedInArena(p, plan(p, [both(p)[0]], strips(1970)))).toMatch(/^clearance: the edge \(1970, 1000\)–\(1000, 1000\) stands within minEdge of the vertex \(1950, 1023\)/);
+    // The upper face alone, cut from the joining edge: the vertex loses the neighbour that let it stand by the top edge.
+    const r = move(plan(p, [both(p)[1]], joinCut), [1975, 1011.5], [1975, 1012]);
+    expect(refusedInArena(p, r)).toMatch(/^clearance: the vertex \(1950, 1023\) stands within minEdge of the edge \(1000, 1000\)–\(2000, 1000\)/);
+  });
+});
+
+describe('a vertex put into an outline edge, and what stands beyond it (line 5)', () => {
+  /** The halves with a level-1 chain in the upper one, and the record of the lower one cut at x, its vertex at (x, 2000) moved to y. */
+  const drawn = (chain: readonly P[], x: number, y: number): [Plat, Draft] => {
+    const p = halves();
+    commit(p, 1, (o) => insertChain(o, chain.map(([u, v]) => pt(u, v)), [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+    const top = [...new Set([4000, ...chain.filter((q) => q[1] === 2000).map((q) => q[0])])].filter((u) => u > x).map((u): P => [u, 2000]);
+    const low = chain.filter((q) => q[1] === 2000 && q[0] > 0 && q[0] < x);
+    return [p, move(plan(p, [faceAt(p, 1, 2000, 1000)], [{ outer: [[0, 0], [x, 0], [x, 2000], ...low, [0, 2000]] }, { outer: [[x, 0], [4000, 0], ...top, [x, 2000]] }]), [x, 2000], [x, y])];
+  };
+  const PASSES = 'subdivision bend: a vertex put into a standing edge passes an edge that leaves its end at the edge';
+
+  it('bend: it passes an edge that leaves the end of the split edge: refused by the door at either end; 1 cm nearer it loads', () => {
+    const steep: readonly P[] = [[2000, 2000], [1000, 2087]];
+    const [p, r] = drawn(steep, 1974, 2003);
+    expect(refusedInArena(p, r)).toContain(`${PASSES} (1974, 2003)–`);
+    for (const y of [2000, 2002]) {
+      const [q, near] = drawn(steep, 1974, y);
+      expect(load(q, near).code).toBe('ok');
+      content(q);
+    }
+    // The other end of the split edge, and a vertex on the leaving edge's own line.
+    const [left, mirrored] = drawn([[0, 2000], [1000, 2087]], 26, 2003);
+    expect(refusedInArena(left, mirrored)).toContain(`${PASSES} (26, 2003)–`);
+    const [on, along] = drawn([[4000, 2000], [3000, 2100]], 3970, 2003);
+    expect(refusedInArena(on, along)).toContain(`${PASSES} (3970, 2003)–`);
+    const [off, clear] = drawn([[4000, 2000], [3000, 2100]], 3970, 2002);
+    expect(load(off, clear).code).toBe('ok');
+    content(off);
+  });
+
+  it('bend: beside the same edge the door\'s own cut loads and equals splitFace\'s', () => {
+    const steep: readonly P[] = [[2000, 2000], [1000, 2087]];
+    const [p, bent] = drawn(steep, 1970, 2003);
+    expect(refusedInArena(p, bent)).toContain(PASSES);
+    const [q, r] = drawn(steep, 1970, 2000);
+    const [twin] = drawn(steep, 1970, 2000);
+    expect(load(q, r).code).toBe('ok');
+    commit(twin, 1, (o) => splitFace(o, faceAt(twin, 1, 1000, 1000), [pt(1970, 0), pt(1970, 2000)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+    expect(content(q)).toBe(content(twin));
+  });
+
+  it('clearance: a new vertex within minEdge of an edge outside the sources: refused at the commit, bent (24 cm) or not (24.5 cm)', () => {
+    const parallel: readonly P[] = [[1000, 2027], [3000, 2027]];
+    const [p, r] = drawn(parallel, 1974, 2003);
+    expect(refusedInArena(p, r)).toMatch(/^clearance: the vertex \(1974, 2003\) stands within minEdge of the edge \(1000, 2027\)–\(3000, 2027\)/);
+    const [q, clear] = drawn(parallel, 1974, 2002);
+    expect(load(q, clear).code).toBe('ok');
+    content(q);
+    const s = squareWith([[[2000, 1000], [1500, 1600]], [[1980, 1024], [1500, 1300], [1500, 1600]]]);
+    expect(refusedInArena(s, plan(s, [faceAt(s, 1, 1200, 700)], strips(1975)))).toMatch(/^clearance: the vertex \(1975, 1000\) stands within minEdge of the edge \(1980, 1024\)/);
   });
 });

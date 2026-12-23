@@ -240,6 +240,20 @@ export function rotate(pts: readonly Pt[]): string {
   return [...pts.slice(k), ...pts.slice(0, k)].map(([x, y]) => `${x},${y}`).join(' ');
 }
 
+/**
+ * An arena's print (`state`, `content`), each ring of a face record from its lowest vertex and, where the ring stands there
+ * twice, the smaller next one: the print itself starts such a ring at whichever of the two the record's stored half-edge meets first.
+ */
+export function evenPrint(text: string): string {
+  const turn = (ring: string): string => rotate(ring.trim().split(' ').map((s): Pt => [Number(s.split(',')[0]), Number(s.split(',')[1])]));
+  return text.split('\n').map((line) => {
+    const m = /^(f\d) (.*?) \| (.*)( k\d+ o.* s\d+ p)\((.*)\)$/.exec(line);
+    if (m === null) return line;
+    const holes = m[3].split('|').filter((h) => h.trim().length > 0).map(turn).sort();
+    return `${m[1]} ${turn(m[2])} | ${holes.join(' | ')}${m[4]}(${m[5] === '-' ? '-' : turn(m[5])})`;
+  }).sort().join('\n');
+}
+
 /** An arena face's rings: the outer one, then the holes in the order of their prints. */
 export function arenaRings(p: Plat, f: FaceId): string[] {
   const at = (h: HalfEdgeId): Pt => [p.vertices.x[p.halfEdges.origin[h]], p.vertices.y[p.halfEdges.origin[h]]];

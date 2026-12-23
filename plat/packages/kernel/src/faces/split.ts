@@ -10,11 +10,11 @@
 // face's owner's `plot_line` (C-0192). Where the face is a record, the child that keeps it is the one whose canonical key
 // is the smaller, so `mergeFaces ∘ splitFace` restores the ring and the id (§13.1): the removal's re-walk keeps the
 // record with the smallest key (C-0185 (3)).
-// A judged cut comes back from the insertion unbent — every consecutive pair of its points joined by one edge — or the
+// A judged cut comes back from the insertion unbent — every consecutive pair of its points joined by one new edge — or the
 // op refuses E_NOT_TWO_CROSSINGS with the insertion undone (its own savepoint, taken once the cut is judged), never a
 // throw (C-0214 (2)).
 import { faceHoles, isFaceLive, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
-import { insertChain } from '../insert/index.js';
+import { chainJournal, insertChain } from '../insert/index.js';
 import { err, ok, type KernelResult } from '../num/index.js';
 import { recordLeftOf } from '../tx/relevel.js';
 import { check, type OpenTx } from '../tx/state.js';
@@ -136,6 +136,8 @@ function insertCut(t: OpenTx, r: Region, plan: CutPlan, rows: readonly RoleRow[]
   const stored = r.record >= 0 ? F.outer[r.record] : -1;
   const save = atomic ? opSave(t) : null;
   if (r.record >= 0 && keeper !== null) setFacesOuter(p, r.level, r.record, keeper);
+  const made = chainJournal(t).newPairs;
+  const from = made.length;
   const ins = insertChain(t, plan.points, rows, 'mandatory');
   if (!ins.ok) {
     if (r.record >= 0) setFacesOuter(p, r.level, r.record, stored);
@@ -154,10 +156,15 @@ function insertCut(t: OpenTx, r: Region, plan: CutPlan, rows: readonly RoleRow[]
     return X[placed[i]] === plan.points[i].x && Y[placed[i]] === plan.points[i].y;
   };
   for (let i = 0; i + 1 < k; i++) {
-    if (at(i) && at(i + 1) && halfEdgeFromTo(p, placed[i], placed[i + 1]) >= 0) continue;
+    const h = halfEdgeFromTo(p, placed[i], placed[i + 1]);
+    // An edge between the two that stood before, or that an end's own landing split, is no cut: the end found no clear
+    // place and fell back onto a vertex of the edge the other end stands on (§3.6 *The placement rule*; Q283).
+    const own = h >= 0 && made.indexOf(h >> 1, from) >= 0;
+    if (at(i) && at(i + 1) && own) continue;
     const a = plan.points[i];
     const b = plan.points[i + 1];
-    const bent = err<HalfEdgeId>('E_NOT_TWO_CROSSINGS', `the insertion bent the judged cut between (${a.x}, ${a.y}) and (${b.x}, ${b.y}): never into a pinch (§3.6 (2); C-0214)`);
+    const why = h >= 0 && !own ? 'an end found no clear place on its edge and fell back along the boundary' : 'never into a pinch';
+    const bent = err<HalfEdgeId>('E_NOT_TWO_CROSSINGS', `the insertion bent the judged cut between (${a.x}, ${a.y}) and (${b.x}, ${b.y}): ${why} (§3.6 (2); C-0214)`);
     return save === null ? bent : rollback<HalfEdgeId>(t, save, bent);
   }
   return ok(halfEdgeFromTo(p, placed[0], placed[1]), ins.warnings);
