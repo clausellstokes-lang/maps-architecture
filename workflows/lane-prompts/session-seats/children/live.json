@@ -419,7 +419,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC: the edge rounded and the roads spread (accepted), the courses of main streets (Q285, taken over J871: M0-c-01 S10, M0-c-04 S9 LINE 6, M0-c-03 S7); now the new wall and the new courses together in one tree, then the ribbon (M0-c-04 S10)",
+   "round": "SPEC: the edge rounded and the roads spread, the courses of main streets (both taken over). D: the new wall and the new courses in one tree (twelve hard towns through, the 76 towns run), a measurement of how even our roads and walls are (Q288); E: the ribbon (M0-c-04 S10); F: a trial of a land factor on the lattice's cost (Q288)",
    "lanes": []
   },
   {
@@ -779,6 +779,24 @@
    "session": "session_01FE9mEwr1uHyZVz8SqAdErp",
    "what": "site bench, CITY, seeds 351-400, on a2be00a5 (walls after the 114th landing)",
    "state": "done 06:24Z: 200 runs (seeds 351-400, both hill towns, both configurations), none refused; archived"
+  },
+  {
+   "name": "G18",
+   "session": "session_01FE9mEv6KaNHUZpJpELCmMR",
+   "what": "gate main6-p1of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
+   "state": "running since 07:19Z"
+  },
+  {
+   "name": "G19",
+   "session": "session_01FE9mEvXQScGjNVfEmaUVBe",
+   "what": "gate main6-p2of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
+   "state": "running since 07:19Z"
+  },
+  {
+   "name": "G20",
+   "session": "session_01FE9mEw3zwhonvmg3rzdWTo",
+   "what": "gate main6-p3of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
+   "state": "running since 07:19Z"
   }
  ]
 }
