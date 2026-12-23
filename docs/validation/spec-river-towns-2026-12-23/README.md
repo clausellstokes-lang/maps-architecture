@@ -145,7 +145,9 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 1. **Does the edge or the trace square a river crossing?** I recommend the trace, for the reason in 5.
 2. **Where does the reach live?** I recommend walls.json `trace.edgeReachM` = 150, laid by the session before leg 1; the table is M0-s-02's.
 3. **Who hands S4 the slice with the moved gates?** pipeline/base.ts makes S3's record and is neither item's (M0-x-04's). I recommend a one-line seam the session lays with leg 1. The two lines on the
-   slide (leg 1 LINE 3, leg 2 LINE 5) follow child FQ's prototype of 02:35Z and must be read against M0-c-02 S9's entry before they are bound.
+   slide (leg 1 LINE 3, leg 2 LINE 5) and the paragraph THE SEAM WITH M0-c-02 S9 were made to fit child FQ's entry at 03ebbfbe, in the same words; not run by me.
+4. **A street may cross a later wall once more away from its gate** (the seam's (iii)): counted and reported, no gate, no ground to fall back. That leaves some streets through a wall off a gate on relief-3000, against the
+   first bar of this brief. I recommend it all the same: the cause is S4's zigzag courses, which this change does not touch.
 
 ## 10. The design's sentences, drafted (for the session to lay in docs/ARCHITECTURE.md)
 
