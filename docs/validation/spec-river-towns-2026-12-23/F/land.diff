@@ -1,0 +1,87 @@
+diff --git a/plat/packages/layout/src/siting/lattice.ts b/plat/packages/layout/src/siting/lattice.ts
+index 653b7318..fc626125 100644
+--- a/plat/packages/layout/src/siting/lattice.ts
++++ b/plat/packages/layout/src/siting/lattice.ts
+@@ -142,6 +142,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+     heights[i] = sampler.heightAt(points[i]);
+     slope[i] = sampler.slopeAt(points[i]);
+   }
++  const land = landFactor(points);
+   const boxes = { water: costs.water.faces.map(boxOf), reserved: costs.reservations.map((r) => boxOf(r.ring)) };
+ 
+   const interior = new Uint8Array(n);
+@@ -162,7 +163,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+       degree += 1;
+       const a = points[i];
+       const b = points[j];
+-      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes);
++      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes) * land(a, b);
+       const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+       slot[6 * i + d] = targets.length;
+       targets.push(j);
+@@ -285,3 +286,65 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
+   for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * i + d] === j) return lattice.slot[6 * i + d];
+   return -1;
+ }
++
++/**
++ * Trial (subject F): what the land adds to the cost of an edge. LANDF = 1: a smooth random factor (wavelength LANDW metres);
++ * LANDF = 2: the grain of the land, furlongs of LANDW metres, each with a direction that turns slowly from one to the next, an edge
++ * along it at its bare cost and one across it at (1 + strength). LANDS is the strength in hundredths; absent, the factor is 1.
++ */
++function landFactor(points: readonly LatticePoint[]): (a: LatticePoint, b: LatticePoint) => number {
++  const G = globalThis as { __LANDF?: number; __LANDS?: number; __LANDW?: number; __LANDL?: number };
++  if (G.__LANDF === undefined || !G.__LANDS) return () => 1;
++  const s = G.__LANDS * 0.01;
++  const w = (G.__LANDW ?? 250) * 100;
++  let h0 = 2166136261;
++  for (let i = 0; i < 40; i += 1) h0 = Math.imul(h0 ^ (points[i * 7].x * 31 + points[i * 7].y), 16777619) >>> 0;
++  const rnd = (ix: number, iy: number, k: number): number => {
++    let h = Math.imul(h0 ^ Math.imul(ix + 5000, 374761393) ^ Math.imul(iy + 5000, 668265263) ^ Math.imul(k + 1, 2147483647), 1274126177) >>> 0;
++    h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
++    h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0;
++    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
++  };
++  // Smooth value noise in [-1, 1] at cell size c, layer k.
++  const noise = (x: number, y: number, c: number, k: number): number => {
++    const gx = Math.floor(x / c);
++    const gy = Math.floor(y / c);
++    const q = (t: number): number => t * t * t * (t * (t * 6 - 15) + 10);
++    const u = q(x / c - gx);
++    const v = q(y / c - gy);
++    const at = (i: number, j: number): number => 2 * rnd(gx + i, gy + j, k) - 1;
++    return (at(0, 0) * (1 - u) + at(1, 0) * u) * (1 - v) + (at(0, 1) * (1 - u) + at(1, 1) * u) * v;
++  };
++  if (G.__LANDF === 1) return (a, b) => Math.exp(s * 2 * noise((a.x + b.x) / 2, (a.y + b.y) / 2, w / 2, 0));
++  // The furlong a point lies in: the nearest of the jittered cell centres; its direction, read at that centre.
++  const big = (G.__LANDL ?? 1200) * 100;
++  const memo = new Map<number, number>();
++  const dirAt = (x: number, y: number): number => {
++    const gx = Math.floor(x / w);
++    const gy = Math.floor(y / w);
++    let best = Infinity;
++    let th = 0;
++    for (let j = -1; j <= 1; j += 1) for (let i = -1; i <= 1; i += 1) {
++      const cx = (gx + i + 0.15 + 0.7 * rnd(gx + i, gy + j, 1)) * w;
++      const cy = (gy + j + 0.15 + 0.7 * rnd(gx + i, gy + j, 2)) * w;
++      const d = (cx - x) * (cx - x) + (cy - y) * (cy - y);
++      if (d >= best) continue;
++      best = d;
++      const key = (gx + i + 5000) * 10000 + gy + j + 5000;
++      let t = memo.get(key);
++      if (t === undefined) {
++        t = Math.PI * (1.6 * noise(cx, cy, big, 3) + 0.12 * (2 * rnd(gx + i, gy + j, 4) - 1));
++        memo.set(key, t);
++      }
++      th = t;
++    }
++    return th;
++  };
++  return (a, b) => {
++    const t = dirAt((a.x + b.x) / 2, (a.y + b.y) / 2);
++    const dx = b.x - a.x;
++    const dy = b.y - a.y;
++    const across = -Math.sin(t) * dx + Math.cos(t) * dy;
++    return 1 + (s * across * across) / (dx * dx + dy * dy);
++  };
++}
