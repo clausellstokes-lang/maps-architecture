@@ -1,0 +1,20 @@
+// node trace.mjs --fixture relief-3000 --seed 1 [--test-size] : after every committed batch, the metres of setback line with one face on both sides
+import { writeFileSync } from 'node:fs';
+import { faceWalk, idOf, isFaceLive, outgoing, roleInfo, rowsOn } from '@plat/kernel';
+import { baseArena, runBase } from '@plat/layout';
+import { fixtureNamed, sized } from '../site/fixtures.js';
+import { GROUND as GR } from '../../../packages/layout/src/enceinte/water.js';
+const G = globalThis as any; const A = process.argv.slice(2); const get = (n: string, d: string): string => { const i = A.indexOf(n); return i < 0 ? d : A[i + 1]; };
+const name = get('--fixture', 'relief-3000'); const seed = Number(get('--seed', '1')); const size = A.includes('--test-size') ? 'test' : 'city';
+const bp = sized((fixtureNamed(name) as any).blueprint, size as never); const tag = `${name}-${size}-${seed}`;
+const strips: any[] = []; G.__fzStrips = (r: any) => strips.push(r);
+const log: any[] = []; let last = -1; let lastLoose: any = null;
+const XY = (p: any, v: number) => [p.vertices.x[v], p.vertices.y[v]];
+export const loose = (p: any) => { const T = p.halfEdges; const face = new Map<number, number>(); for (let f = 0; f < p.slots.face[1].top; f += 1) if (isFaceLive(p, 1, f as never)) for (const r of faceWalk(p, 1, f as never)) for (const h of r) face.set(h, f);
+  const edges: any[] = []; const by: Record<string, number> = {}; let m = 0; let all = 0; const deg = new Map<number, number>();
+  for (const [h, f] of face) { if ((h & 1) !== 0) continue; const rows = rowsOn(p, 'edge', h as never); const sb = rows.filter((x) => roleInfo(p.roles.kind[x]).name === 'setback'); if (sb.length === 0) continue; const a = T.origin[h]; const b = T.origin[h ^ 1]; const l = Math.hypot(p.vertices.x[a] - p.vertices.x[b], p.vertices.y[a] - p.vertices.y[b]) / 100; all += l; if (face.get(h ^ 1) !== f) continue; m += l; const e = idOf(p, p.roles.entity[sb[0]]); by[e] = (by[e] ?? 0) + l; edges.push([a, b, l, e]); deg.set(a, outgoing(p, a as never).filter((g) => T.level[g >> 1] <= 1).length); deg.set(b, outgoing(p, b as never).filter((g) => T.level[g >> 1] <= 1).length); }
+  return { m, all, by, edges: edges.map(([a, b, l, e]) => [XY(p, a), XY(p, b), l, e]), ends: [...deg].filter(([, d]) => d === 1).map(([v]) => XY(p, v)) }; };
+let kern: any = null; const t0 = Date.now(); const ways = (p: any) => { const o: any[] = []; for (let h = 0; h < 2 * p.slots.pair.top; h += 2) { let rs: any; try { rs = rowsOn(p, 'edge', h as never); } catch { continue; } for (const x of rs) { const n = roleInfo(p.roles.kind[x]).name; if (n === 'way' || n === 'wall' || n === 'setback') { o.push([n, idOf(p, p.roles.entity[x]), XY(p, p.halfEdges.origin[h]), XY(p, p.halfEdges.origin[h ^ 1])]); } } } return o; };
+const done = (): void => { const out = { tag, log, strips, loose: lastLoose, lines: ways(kern) }; writeFileSync(`${get('--out', '/home/user/maps-scratch/fz-out')}/${tag}.json`, JSON.stringify(out)); console.log(tag, `${((Date.now() - t0) / 1000).toFixed(0)}s`, 'setback m', lastLoose.all.toFixed(0), 'loose', lastLoose.m.toFixed(1), JSON.stringify(Object.fromEntries(Object.entries(lastLoose.by).map(([k, v]: any) => [k, Math.round(v)]))), 'ends', lastLoose.ends.length); for (const l of log) console.log('  ', l.join(' ')); };
+G.__fzBatch = (k: any, b: any, r: any) => { if (!b.committed) return; const p = k.plat(GR); if (b.sub === 'S6' || (A.includes('--s3') && b.stage === 'S4')) { done(); process.exit(0); } if (b.level !== 1 || !(b.stage === 'S3' || b.stage === 'S4' || b.stage === 'S5')) return; kern = p; const l = loose(p); lastLoose = l; if (Math.abs(l.m - last) > 0.05) { log.push([b.stage, b.sub, 'k', b.k, 'all', l.all.toFixed(0), 'loose', l.m.toFixed(1), 'ends', l.ends.length, JSON.stringify(Object.fromEntries(Object.entries(l.by).map(([q, v]: any) => [q, Math.round(v)])))]); last = l.m; } };
+const r = runBase(bp, seed as never, { kind: 'all' }, { onBatch: () => undefined } as never); void baseArena; done(); console.log(JSON.stringify((r.report as any).stages?.filter((s: any) => s.outcome !== 'ok')).slice(0, 600));

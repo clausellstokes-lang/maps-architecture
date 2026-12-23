@@ -1,0 +1,11 @@
+relief-3000 today towns 8 | loose m sum 16794.1 worst town 3754.4 longest run 1154.6 | uncut blocks 26 ha 143.67 | refused 0 | blocks 9658 strip faces 275
+relief-3000 line 7 towns 8 | loose m sum 15.4 worst town 9.1 longest run 5.6 | uncut blocks 1 ha 0.00 | refused 0 | blocks 10208 strip faces 390
+relief-3000 lines 7+8 towns 8 | loose m sum 16.1 worst town 7.9 longest run 4.4 | uncut blocks 1 ha 0.00 | refused 0 | blocks 10271 strip faces 380
+relief-60 today towns 8 | loose m sum 5.9 worst town 3.2 longest run 2.6 | uncut blocks 0 ha 0.00 | refused 0 | blocks 10933 strip faces 278
+relief-60 lines 7+8 towns 8 | loose m sum 12.1 worst town 4.0 longest run 4.0 | uncut blocks 0 ha 0.00 | refused 0 | blocks 10860 strip faces 280
+flat today towns 8 | loose m sum 0.8 worst town 0.5 longest run 0.5 | uncut blocks 0 ha 0.00 | refused 0 | blocks 10493 strip faces 240
+flat lines 7+8 towns 8 | loose m sum 1.4 worst town 0.5 longest run 0.5 | uncut blocks 0 ha 0.00 | refused 0 | blocks 10524 strip faces 240
+river today towns 8 | loose m sum 8.5 worst town 4.5 longest run 4.2 | uncut blocks 0 ha 0.00 | refused 0 | blocks 10801 strip faces 251
+river lines 7+8 towns 8 | loose m sum 7.9 worst town 3.6 longest run 2.7 | uncut blocks 0 ha 0.00 | refused 0 | blocks 10717 strip faces 245
+towns whose setback lines are equal: []
+first wall replaced {'relief-3000': 8, 'relief-60': 0, 'flat': 0, 'river': 0}

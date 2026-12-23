@@ -1,0 +1,46 @@
+import { STAGES, rowKey, rowsOn, isHalfEdgeLive } from '@plat/kernel';
+import { commitOuterRing, commitS3Slice, flatFixture, s3Slice } from '/home/user/maps-scratch/wa/plat/packages/layout/src/index.js';
+import { boundaryCrossings, traceStage, wayLines } from '/home/user/maps-scratch/wa/plat/packages/layout/src/growth/boundary.js';
+import { GROUND, kernelFor, P } from '/home/user/maps-scratch/wa/plat/packages/layout/test/growth/s5ab/support.js';
+const L1:any={key:GROUND,level:1,ops:[],expect:[],onFail:'reject',batch:{kind:'stage',stage:STAGES.S4},stage:STAGES.S4,rederivesFrom:STAGES.S4,workLimit:1e7};
+const dens=(r:any[],step=2500)=>{const o:any[]=[];r.forEach((a,i)=>{const b=r[(i+1)%r.length];const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let s=0;s<n;s++)o.push(P(Math.round(a[0]+(b[0]-a[0])*s/n),Math.round(a[1]+(b[1]-a[1])*s/n)));});return o;};
+const SQ=[[-40000,-40000],[40000,-40000],[40000,40000],[-40000,40000]];
+// a notch cut in the north side, x -12000..12000, down to y=33000
+const NOTCH=[[-40000,-40000],[40000,-40000],[40000,40000],[12000,40000],[12000,33500],[-12000,33500],[-12000,40000],[-40000,40000]];
+const NEAR=[[-40000,-40000],[40000,-40000],[40000,99000],[-40000,99000]];
+const cases:any={
+ straight:[SQ,{a:[[0,34000],[0,37000],[0,43000],[0,60000]]}],
+ straightRev:[SQ,{a:[[0,60000],[0,43000],[0,37000],[0,34000]]}],
+ bend45:[SQ,{a:[[0,34000],[0,39000],[0,40600],[2500,42500],[9000,48000]]}],
+ along:[SQ,{a:[[0,34000],[0,39500],[0,40500],[3000,41200],[15000,41300],[20000,50000]]}],
+ hairpinIn:[SQ,{a:[[12000,34000],[12000,39000],[1000,39000],[0,40000],[0,60000]]}],
+ twice:[NOTCH,{a:[[0,31500],[0,37000],[18000,37000],[20000,45000]]}],
+ thrice2:[SQ,{a:[[-15000,60000],[-15000,35000],[15000,35000],[15000,60000]]}],
+ endsAtGate:[SQ,{a:[[0,34000],[0,37000],[0,40000]]}],
+ startsAtGate:[SQ,{a:[[0,40000],[0,43000],[0,60000]]}],
+ twoMeet:[SQ,{a:[[0,34000],[0,40000]],b:[[0,40000],[0,60000]]}],
+ tAtGateEndFirst:[SQ,{b:[[6000,60000],[0,40000]],a:[[0,34000],[0,40000],[0,60000]]}],
+ tAtGateThroughFirst:[SQ,{a:[[0,34000],[0,40000],[0,60000]],b:[[0,40000],[6000,60000]]}],
+ nearFrame:[NEAR,{a:[[0,34000],[0,90000],[0,100000]]}],
+ nearFrameRev:[NEAR,{a:[[0,100000],[0,90000],[0,34000]]}],
+ nearFrameObl:[NEAR,{a:[[0,34000],[0,90000],[0,99000],[700,100000]]}],
+};
+const flip=(r:any[])=>r.map(q=>[q[0],-q[1]]);
+cases.southFrame=[flip(NEAR).reverse(),{a:flip([[0,34000],[0,90000],[0,100000]])}];
+cases.southFrameRev=[flip(NEAR).reverse(),{a:flip([[0,100000],[0,90000],[0,34000]])}];
+cases.southObl=[flip(NEAR).reverse(),{a:flip([[0,34000],[0,90000],[0,98000],[1500,100000]])}];
+cases.southAlong=[flip(NEAR).reverse(),{a:flip([[0,34000],[0,98500],[0,99200],[8000,99400],[9000,100000]])}];
+cases.first=[SQ,{a:[[15000,26000],[15000,39000],[15000,60000]]}];
+const only=process.argv[2]?.split(',');
+for(const [n,[o,ws]] of Object.entries(cases) as any){ if(only&&!only.includes(n))continue; for(const v of (process.argv[3]??'stub,road').split(',')){ (globalThis as any).__v=v;(globalThis as any).__rec=null;
+ try{ const site=flatFixture(1,{frameAreaHa:400,walledHa:30});const slice=s3Slice(site);const {plat,k}=kernelFor(site) as any;commitOuterRing(site,k);
+ const c:any=commitS3Slice(slice,k,{outerRing:'present'});if(!c.ok)throw new Error(c.detail);
+ for(const [id,pts] of Object.entries(ws) as any){const r:any=k.tx(L1,(o2:any)=>k.geom.insertChain(o2,pts.map((q:any)=>P(q[0],q[1])),[{role:'way',entity:'way:'+id}],'mandatory',{}));if(!r.ok)throw new Error('way '+r.detail);}
+ const out=dens(o);const xs=boundaryCrossings(out,wayLines(k,Object.keys(ws).map(i=>'way:'+i)),site.centre);
+ const ways=Object.keys(ws).map(i=>({id:'way:'+i,width:1000}));
+ const t:any=traceStage(2,out,xs,slice,c.value.plaza,c.value.traced.line,k,{firstOrdinal:100,ways:ways as any});
+ const rec=(globalThis as any).__rec; let on=0,len=0;let loose=0;const vw=k.view(GROUND,1);
+ const own=(x:number,y:number)=>{const l=k.geom.pointLocate(GROUND,1,P(Math.round(x),Math.round(y)));return l.on==='face'?[l.face,vw.owner(l.face)??'']:[-1,''];};
+ if(t.ok)for(let h=0;h<2*plat.slots.pair.top;h+=2){if(!isHalfEdgeLive(plat,h as any))continue;const roles=[h,h^1].flatMap(z=>rowsOn(plat,'edge',z as any).map((r:any)=>rowKey(plat,r)));const w=roles.some(r=>r.role==='way');const s=roles.some(r=>r.role==='setback'&&r.entity==='enceinte:2');if(!w&&!s)continue;const A=plat.halfEdges.origin[h],B=plat.halfEdges.origin[h^1];const ax=plat.vertices.x[A],ay=plat.vertices.y[A],bx=plat.vertices.x[B],by=plat.vertices.y[B];const l=Math.hypot(bx-ax,by-ay);const m=Math.max(1,Math.ceil(l/100));let lo=true;for(let i=0;i<m;i++){const f=(i+.5)/m,x=ax+(bx-ax)*f,y=ay+(by-ay)*f,ux=-(by-ay)/l*30,uy=(bx-ax)/l*30;const p1=own(x+ux,y+uy),p2=own(x-ux,y-uy);if(p1[0]!==p2[0])lo=false;if(w&&[p1,p2].some(q=>/^wall_strip:2/.test(String(q[1]))))on+=l/m;}if(s&&lo&&l>100)loose+=l;}
+ console.log(n.padEnd(20),v.padEnd(5),'gates',xs.length,t.ok?`ok faces ${t.value.strips.faces.inner}/${t.value.strips.faces.outer} wayInStrip ${(on/100).toFixed(1)}m loose ${(loose/100).toFixed(1)}m`:`REFUSED ${t.code} ${String(t.detail).slice(0,190)}`,JSON.stringify(rec));
+ }catch(e){console.log(n,v,'THROW',String((e as any).message).slice(0,200));}}}

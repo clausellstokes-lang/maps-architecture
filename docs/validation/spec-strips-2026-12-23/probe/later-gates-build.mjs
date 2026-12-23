@@ -1,0 +1,21 @@
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const R='/home/user/maps-scratch/wa/plat'; const {build}=createRequire(R+'/package.json')('esbuild');
+const must=(t,a,b)=>{ if(!t.includes(a)) throw new Error('lacks '+a); return t.replace(a,()=>b); };
+await build({entryPoints:['/home/user/maps-scratch/ref8/x.ts'],outfile:'/home/user/maps-scratch/ref8/x.mjs',bundle:true,format:'esm',target:'es2022',platform:'node',conditions:['plat-source'],define:{PLAT_DEBUG_BUILD:'false'},logLevel:'error',absWorkingDir:R,nodePaths:[R+'/node_modules',R+'/packages/layout/node_modules'],plugins:[{name:'p',setup(b){
+ b.onResolve({filter:/^vitest$/},()=>({path:'v',namespace:'v'})); b.onLoad({filter:/.*/,namespace:'v'},()=>({contents:'export const expect=()=>({});export const it=()=>{};export const describe=()=>{};export const beforeAll=()=>{};'}));
+ b.onLoad({filter:/growth\/boundary\.ts$/},async a=>{ let t=await readFile(a.path,'utf8');
+  t=must(t,"    const q = { x: p.vertices.x[v], y: p.vertices.y[v] };\n    const i = trace.findIndex","    const q = { x: p.vertices.x[v], y: p.vertices.y[v] };\n    if (((globalThis as any).__v === 'fix' ? insideRun(kernel, key, q) : (globalThis as any).__v !== 'stub' && standsOnWay(kernel, key, v))) continue;\n    const i = trace.findIndex");
+  t=must(t,"{ key: arena, stops, frame: site.frameRing, ...(opts.ways","{ key: arena, stops, ...((globalThis as any).__v === 'stub' ? {} : { wayHalfWidthCm: half }), frame: site.frameRing, ...(opts.ways");
+  t+="\nfunction insideRun(kernel: Kernel, key: PlatKey, q: XY): boolean { const p = kernel.plat(key); const seen = new Set<string>(); for (let h = 0; h < 2 * p.slots.pair.top; h += 1) { try { for (const r of rowsOn(p, 'edge', h as never)) { const w = rowKey(p, r); if (w.role === 'way') seen.add(w.entity); } } catch { } } for (const w of seen) { const r = kernel.resolve({ role: 'way', entity: w }, key); if (r.view === 'edges') for (const run of r.runs) if (run.some((h, i) => i > 0 && p.vertices.x[p.halfEdges.origin[h]] === q.x && p.vertices.y[p.halfEdges.origin[h]] === q.y)) return true; } return false; }\nfunction standsOnWay(kernel: Kernel, key: PlatKey, v: number): boolean { const p = kernel.plat(key); for (let h = 0; h < 2 * p.slots.pair.top; h += 1) { if (p.halfEdges.origin[h] !== v || p.halfEdges.level[h >> 1] > 1) continue; try { for (const r of rowsOn(p, 'edge', h as never)) if (rowKey(p, r).role === 'way') return true; } catch { } } return false; }\n";
+  return {contents:t,loader:'ts'}; });
+ b.onLoad({filter:/enceinte\/strips\.ts$/},async a=>{ let t=await readFile(a.path,'utf8');
+  t=must(t,"  const committed = k.tx(l1Spec(key","  (globalThis as any).__rec = { cor: [...corridors].map(([i,c])=>[c.stop.gate, c.stop.path.length, caps[i].length]), inner: innerChains.length, outer: outerChains.length, border: borderCaps.length, free: freePieces.length };\n  const committed = k.tx(l1Spec(key");
+  t=must(t,"      const through = wayThrough(k, key, q);","      const through = wayThrough(k, key, q, (globalThis as any).__v === 'fix');");
+  t=must(t,"function wayThrough(k: Kernel, key: PlatKey, q: XY)","function wayThrough(k: Kernel, key: PlatKey, q: XY, inner = false)");
+  t=must(t,"if (run.some((r) => r.x === q.x && r.y === q.y)) return run;","if (run.some((r, i) => r.x === q.x && r.y === q.y && (!inner || (i > 0 && i + 1 < run.length)))) return run;");
+  t=must(t,"    const c = corridorRings(s);","    if ((globalThis as any).__v === 'fix' && [...corridors.values()].some((x) => x.stop.path.length === s.path.length && x.stop.path.every((u, i) => u.x === s.path[i].x && u.y === s.path[i].y))) continue;\n    const c = corridorRings(s);");
+  t=must(t,"        const F = toFrame(T, outwardOf(c.stop.path, T), opts.frame);","        let dd = outwardOf(c.stop.path, T); if ((globalThis as any).__v === 'fix' && inside(trace, { x: t.x + dd.x * 100, y: t.y + dd.y * 100 })) dd = { x: -dd.x, y: -dd.y };\n        const F = toFrame(T, dd, opts.frame);");
+  t=must(t,"cor: [...corridors].map(([i,c])=>[c.stop.gate,","cor: [...corridors].map(([i,c])=>[c.stop.gate, c.stop.path[0], c.stop.path[c.stop.path.length-1],");
+  return {contents:t,loader:'ts'}; });
+}}]});
