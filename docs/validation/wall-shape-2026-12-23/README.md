@@ -47,3 +47,17 @@ Who builds it: docs/validation/spec-river-towns-2026-12-23/brief.md (the edge it
 2. No gate stands on an outward bend: over 70 m arms its turn is at most 10 degrees outward, and inward is free up to the 100-degree rule. It slides along its street to the line between its neighbours, which carry the turn, and a tower stands on each side of it (M1).
 3. Broad inward curves of the edge stay. The rounding fills only what is too narrow; it never makes the ring convex, and length over hull is a report, not a target.
 4. The radius is 150 m (child FR's table over 38 CITY towns).
+
+## The owner's third word (2026-12-23, 01:32Z, J858): the same over water
+
+"Should be the same for portcullises on water ways: No gate sits on an outward bend. Each stands on a straight stretch or slightly set back, with a tower on each side. In those two towns, that moves the gates about 7 to 34 m along their streets."
+
+**What today's code does right:** the wall crosses the water in one straight edge between two bank points (C-0300 (3)). **What it does wrong:** how it gets there. `watergates.mts` reads the heading of the wall over the 70 m before one bank and the 70 m after the other. Integrated river CITY 303, second wall: two crossings, rivers 37 and 59 m wide, the wall turns 155 and 177 degrees outward across them: both sit on the tip of a tongue, where the wall runs out along one bank and comes back along the other.
+
+**The ruling (vetoable):**
+1. Across the whole crossing the wall turns at most 10 degrees outward; inward is free up to the 100-degree rule. The crossing is one straight edge, as squarely over the river as the band allows, and slides along the river as a road gate slides along its street.
+2. A tower stands on each bank (M1). The bank points stay vertices of the line; no other vertex stands within 12 m of them.
+3. M1 draws the wall over the water on arches, each closed by a portcullis, up to 60 m of water; over a wider river the wall stops at the two bank towers and a chain hangs between them.
+4. A river bend between the banks that leaves no straight chord in the water (C-0324) is the one lawful exception: counted, by name.
+
+**Is it how it was done?** Two towers facing each other over the river are well attested: at York a chain hung over the Ouse between Lendal Tower and Barker Tower (en.wikipedia.org/wiki/Lendal_Tower); at Nuremberg the walls of 1320 to 1325 crossed the Pegnitz, and towers that closed the river with chains still stand (en.wikipedia.org/wiki/City_walls_of_Nuremberg). No source read here says how the arches themselves were closed; the portcullis in each arch is the owner's word.

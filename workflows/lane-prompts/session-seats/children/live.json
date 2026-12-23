@@ -135,7 +135,8 @@
    "lanes": [
     "build/M0-c-03-fix-s5",
     "check/M0-c-03-close-s5"
-   ]
+   ],
+   "state": "landed (e3537513, M0-c-03 S5, the 112th; archived)"
   },
   {
    "letter": "ER",
@@ -582,7 +583,7 @@
    "name": "G8",
    "session": "session_01FE9mEvP2u2XcFFfMnzdhLr",
    "what": "gate role2-p1of2 of 38818d11 (landings 103, 104, their seams, batch shape-rows-1)",
-   "state": "running since 21:57Z 2026-12-22"
+   "state": "done: read with G9, declared or repaired reds only (archived)"
   },
   {
    "name": "G9",
@@ -619,6 +620,18 @@
    "session": "session_01FE9mEwJgF1C1WJwGUFqST7",
    "what": "gate index2-p2of2 of 4e0feb2e",
    "state": "running since 00:28Z 2026-12-23"
+  },
+  {
+   "name": "G14",
+   "session": "session_01FE9mEtzeEAqEVqaZMLFBuP",
+   "what": "gate main4-p1of2 of e3537513 (landings 110 to 112, batch s1-speed-1)",
+   "state": "running since 01:27Z 2026-12-23"
+  },
+  {
+   "name": "G15",
+   "session": "session_01FE9mEuhhnMUNiZDak5VKpw",
+   "what": "gate main4-p2of2 of e3537513 (landings 110 to 112, batch s1-speed-1)",
+   "state": "running since 01:27Z 2026-12-23"
   }
  ]
 }
