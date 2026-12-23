@@ -1,0 +1,108 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/gates-main7-p1of3/plat
+
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 16ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 762ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 489ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 2263ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 555ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 311ms
+     ✓ seed 20251005: N gates, each on the level set at its route's first point at T = t₁, none shared 354ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 373ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 3804ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 2386ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 536ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 363ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 345ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 7224ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 492ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 604ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 3261ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 2149ms
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 23594ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 4795ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 3353ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 3823ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 3939ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 7574ms
+ ❯ |layout| test/siting/selection.test.ts (9 tests | 2 failed) 27298ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ with pins A, then B, then A 200ms
+     ✓ with another threshold between 133ms
+     ✓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 243ms
+     ✓ with a second field between, on the same lattice object, at the same threshold, with other costs 120ms
+     ✓ an empty selection, asked twice 54ms
+     ✓ two calls that differ in pins alone take the selection once 11ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 6934ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 10574ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 8753ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 23254ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 23218ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 48ms
+ ✓ |model| test/match/source.test.ts (3 tests) 152ms
+ ✓ |model| test/identity/address.test.ts (9 tests) 254ms
+ ✓ |model| test/identity/mint.test.ts (25 tests) 863ms
+   ✓ §6.3: collisions resolved identically under any input order, by the batch’s lineage hashes (1)
+     ✓ equals the oracle and is unmoved by any permutation of the records, the live set and the tombstones 804ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
++ ]
+
+ ❯ test/siting/selection.test.ts:136:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "siting/levelset.ts: f.lattice.points[0].x = 1 as Cm",
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
+  ]
+
+ ❯ test/siting/selection.test.ts:163:21
+    161|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+    162|     ]));
+    163|     expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm']));
+       |                     ^
+    164|   });
+    165| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 130 passed (132)
+   Start at  12:19:22
+   Duration  43.46s (tests 72%, transform 19%, import 8%, setup 1%)
+
+  Transform  |model| transforming modules took 7.82s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/gates-main7-p1of3.rel/010.json

@@ -1,0 +1,130 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/gates-main7-p1of3/plat
+
+ ✓ |bench| test/tiers/manifest.test.ts (11 tests) 604ms
+   ✓ the PR tier's jobs at M0 (§13.8's PR contents; §16 M0 (f)) (6)
+     ✓ every status derived on this tree is built, not-built naming an item of this spec (or M1), or after-M-1 naming its file 544ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 145ms
+ ✓ |bench| test/timing-phase/rules.test.ts (21 tests) 266ms
+ ✓ |kernel| test/arena/debug-flag.test.ts (2 tests) 567ms
+   ✓ the arena's assertion switch starts from the build flag (PLAT_DEBUG_BUILD) (2)
+     ✓ a bundle without invariants/debug.ts: off with the define false, on with it true, on with no define 553ms
+ ✓ |kernel| test/arena/support.test.ts (5 tests) 31ms
+ ✓ |kernel| test/arr/bands/cause.test.ts (5 tests) 94ms
+ ✓ |bench| test/worklimits/fit.test.ts (47 tests) 2860ms
+   ✓ the coefficient: the largest p999 of the counter’s blocks × 1.5, perUnit and floor alike (3)
+     ✓ raising the largest block moves the coefficient; raising a smaller block to below the largest does not 315ms
+stdout | test/arr/bands/dryrun.test.ts > kerb(F) is a dry-run on the real arena: no scratch arrangement, one savepoint, nothing left behind (C-0417; KI-12) > B-FUZZ’s networks (a fixed sample of bfuzz.test.ts’s chords, seed 20261019): every read, refused or not
+dry-run census: 200 reads on 100 networks, 180 laid parts (one savepoint each), 0 arenas built
+
+ ❯ |kernel| test/arr/bands/dryrun.test.ts (10 tests | 1 failed) 3534ms
+   ✓ kerb(F) is a dry-run on the real arena: no scratch arrangement, one savepoint, nothing left behind (C-0417; KI-12) (4)
+     ✓ the fusion fixture’s faces (CITY seeds 3/33/44, vertexcontact-faces.json) 600ms
+     ✓ the dead-end fixture’s faces (deadend-faces.json) 264ms
+     ✓ B-FUZZ’s networks (a fixed sample of bfuzz.test.ts’s chords, seed 20261019): every read, refused or not 2019ms
+     ✓ the overlay must be open: a shell transaction is a programming error (openTx), never a read on a bare arena 5ms
+   ✓ the dry-run labels against the parts as the arena holds them, never the clipped input ring (C-0417; B-ME) (3)
+     ✓ draw 532 (seed 20261011): the corner face an attracted run end leaves outside the held part is kerb at S8 and a block at S9 48ms
+     ✓ draw 275 (seed 20261011): the face between a strip’s input edge and its held edge is kerb at S8 and a block at S9 138ms
+     ✓ draw 71 (seed 20261011): bandUnion’s L3 read keeps the corner face its band’s held cycle leaves out 17ms
+   ❯ the held cycle runs along the part’s row edges, never the chords between its placed vertices (C-0417; B-ME2) (3)
+     ✓ draw 1682 (seed 20261011): face 0’s small corner ring is kerb at S8 and a block at S9 36ms
+     ✓ draw 3213 (seed 20261011): face 0’s kerb is the ring beside the held edges and a block at S9 207ms
+     × draws 389 and 1109 (seed 20261011): a face the held parts cover reads EMPTY and corridorUnion commits it whole to the band (S8 ≡ S9) 194ms
+tiers.test: the real tier:pr manifest inside the bundle: 10 built job(s), 63 unit(s) a run
+ ✓ |bench| test/timing-phase/tiers.test.ts (18 tests) 10408ms
+   ✓ the REAL tier:pr manifest inside the measuring process (Q262): a bundle of the phase's own recipe, run by plain node, with a planted executor (1)
+     ✓ no job fails to load; every unit of every built job is asked for in both runs; reportProblems finds nothing wrong with pr-whole.json 10112ms
+ ❯ |kernel| test/arr/bands/hardening-s15.test.ts (15 tests | 1 failed) 2921ms
+   ❯ B-NEST (the S14 closing check’s blocker): the nesting oracle reads each ring’s depth parity — a kerb island inside a hole of kerb(F) is well nested (2)
+     ✓ outer ⊃ hole ⊃ outer is well nested; an outer ring inside an outer ring with no hole between, a hole inside a hole or inside nothing, is a fault 5ms
+     × the widened B-FUZZ family’s network 561 (NEAR #1 of the S14 check; three overlapping ring ways): kerb(F) of the frame face is the frame, one hole round the bands’ union and a 1 436 cm² island inside it — corridorUnion commits it so 635ms
+   ✓ the start-cap rule (the smoke’s Q60 class and fusion 21; §3.7’s ends): a spine’s end on another chain’s line — a T-junction — takes no cap; every reader of ends follows it (4)
+     ✓ a lane in the neighbour face starting at a vertex on F’s zero-width edge (a setback line): kerb(F) = F there — no round bite across the line — and corridorUnion’s block is F 21ms
+     ✓ every reader of ends: a lane whose first segment is 50 cm long starts on F’s zero-width edge — the census’s post-condition reads F’s vertex at the lane’s start on its flat end, not 120 cm deep in the next vertex’s join (river integrated 4’s face 19, CENSUS_DEEP) 11ms
+     ✓ the T-junction into a narrower spine (fusion 21: hw 233.2 starting on hw 157.8): the wider lane’s cap no longer overhangs the narrower band into F 29ms
+     ✓ a FREE end keeps its declared cap (a dead end’s turning head; bandUnion’s dead-end cap, notes row 43): the lane starts on the spine (no cap there) and ends inside F (round) 27ms
+   ✓ line 1 (the smoke’s KEPT_DEEP class, (a)): a part’s held cycle runs along each segment’s own held edges — never back round the part through its other placed vertices (kerb.ts `rowPath`) (3)
+     ✓ fusion 4 face 1015 (district:cb5t8yvkp46x0): the read round S14 refused KEPT_DEEP at part 88 (−159.74, 7452) — the strip of way:9v7nb4krsm5be’s segment whose inner side the arena holds as 7 sub-edges — reads, and S9 commits it 1107ms
+     ✓ integrated 4 face 1422 (district:fw3g616078gbw): the 6-against-6 hop tie the lattice order broke the wrong way — round S14 refused KEPT_DEEP at part 8 (−30507.08, 42830.5) — reads, and S9 commits it 288ms
+     ✓ fusion 1 face 559 (block:3fhrnvq8q9jy0’s face): the 2-against-2 tie on the round join at F’s vertex 20 — round S14’s kerb held F’s vertex (−29028, 53796) on way:0bn7zbp1cnetr’s centreline, a needle 171.6 cm deep that S9 folded (the smoke’s 170.93 cm) — is gone 209ms
+   ✓ line 3 (the attraction-radius straddle, (b)): a part’s corner within minEdge of a corner an earlier part of its spine run was held off is laid at that vertex (kerb.ts `coincident`) (3)
+     ✓ integrated 10 face 665 (block:71kx740v1n6nh’s face): the strip’s corner held 24.8 cm off at (43137, −76766), the next strip’s 1.4 cm away left 26.2 cm off — round S14 kept the wedge between them, a needle to F’s vertex (43016, −76636) on way:d0452rfb7n1sp’s centreline (176.6 cm; S9 folded it: the smoke’s 176.39 cm); now held at one vertex, no needle 91ms
+     ✓ only an ATTRACTION holds a point off: a point merged into its own run’s exact vertex is no hold-off, and the reads round S14 made there stand — a dead end’s round cap keeps its arc, not its centreline end (notes row 113) 91ms
+     ✓ a point held off FARTHER than attractCm (§3.6’s placement fallback) holds nothing off: the face wholly inside its bands stays empty, no needle to a way’s bend (notes row 113) 21ms
+   ✓ line 2 (the start-cap rule, (c) and (d)) on the smoke’s faces: a lane’s start on F’s zero-width edge, or on a narrower spine, bites no round cap out of F (3)
+     ✓ river integrated 2 face 192 (Q60, block:223ebebtrn8m3): way:72aqbdpft7199 starts at F’s vertex (24354, 4071) on a seam / setback line — round S14’s kerb carried its start cap, an arc of radius 172.6 cm, into F; now none 161ms
+     ✓ river integrated 4 face 9 (block:a7rbrrfn5c1t9): way:3dp6cgg39cxpr starts at F’s vertex (13908, −18344) on F’s zero-width edge — round S14 bit a 151 cm cap out of F; now kerb(F) is F, committed whole 45ms
+     ✓ fusion 21 face 576 (block:b3xpcp1x3fad2): way:b3n1efpggn7ps (hw 233.2) starts on the narrower way:brhahesh2amgg (hw 157.8) at F’s vertex (30578, 21378) — round S14’s start cap overhung the narrower band by 75.4 cm; now kerb(F) runs straight on along that band’s edge 172ms
+stdout | test/arr/bands/corridor.test.ts > corridorUnion (§3.4, §3.7) > §13.1: corridorUnion faces disjoint and covering, every block kerb(F) exactly, on random street networks; S8’s kerb ≡ S9’s block over every face, at least the share measured before round S9 (N-52 (5))
+corridorUnion networks (seed 20261019, S9 in one batch): 453 faces, 449 S8 ≡ S9 exactly (share 0.9912; before round S9 444/453 = 0.9801; N-52 (5)'s target 0.95), 199 unattracted (199 exact), 0 networks refused; residuals 4 (class (b) 4)
+S8≢S9 RESIDUAL {"seed":20261019,"draw":18,"face":0,"read":["26,1319","0,1339"],"commit":["0,1319"],"attractors":[{"at":"0,1319","level":2,"from":"0,1339","cm":20}],"hausdorffCm":25.51,"classB":true}
+S8≢S9 RESIDUAL {"seed":20261019,"draw":28,"face":0,"read":["513,2038"],"commit":["547,2016"],"attractors":[{"at":"547,2016","level":2,"from":"513,2038","cm":40.5}],"hausdorffCm":14,"classB":true}
+S8≢S9 RESIDUAL {"seed":20261019,"draw":32,"face":0,"read":["180,3351"],"commit":["320,3369","182,3360"],"attractors":[{"at":"320,3369","level":2,"from":"180,3351","cm":141.15},{"at":"182,3360","level":2,"from":"180,3351","cm":9.22}],"hausdorffCm":8.68,"classB":true}
+S8≢S9 RESIDUAL {"seed":20261019,"draw":87,"face":1,"read":["3693,1908"],"commit":["3702,1910"],"attractors":[{"at":"3702,1910","level":2,"from":"3693,1908","cm":9.22}],"hausdorffCm":9.22,"classB":true}
+
+ ✓ |kernel| test/arr/bands/corridor.test.ts (13 tests) 11085ms
+   ✓ corridorUnion (§3.4, §3.7) (12)
+     ✓ §13.1: corridorUnion faces disjoint and covering, every block kerb(F) exactly, on random street networks; S8’s kerb ≡ S9’s block over every face, at least the share measured before round S9 (N-52 (5)) 9829ms
+     ✓ refuses E_LEVEL off L2, writing nothing; the declared op commits what the callback commits 328ms
+ ✓ |kernel| test/arr/bands/hardening.test.ts (25 tests) 3639ms
+   ✓ KI-1 (notes row 1; C-0212 (8), C-0218 (5)): no spur left in a committed corridor or band face (5)
+     ✓ seed 20261011 draw 1043: a wedge split’s foot on a spine 15 cm from the L0 frame — its leg to the foot taken out, the leg J → K kept 387ms
+     ✓ seed 20261011 draw 2345: a kerb spike thinner than attractCm whose insertion retraced a stretch — the tip edge taken out, the block as before 401ms
+     ✓ seed 20261011 draw 3066: a spur of two edges loses both (its tip edge first); at L3 bandUnion leaves none either 338ms
+   ✓ Q58 / Q59 (the census’s MAKE-IT-SUCCEED classes; C-0349 (4), J348 (4)): replayed under round S13’s engine (3)
+     ✓ Q58’s partner: seed 20261011 draw 1524 (0-based; 1525 1-based) refuses UNLAID_DEEP, insertChain’s by cause (a run with no route), nothing written 934ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/dryrun.test.ts > the held cycle runs along the part’s row edges, never the chords between its placed vertices (C-0417; B-ME2) > draws 389 and 1109 (seed 20261011): a face the held parts cover reads EMPTY and corridorUnion commits it whole to the band (S8 ≡ S9)
+AssertionError: expected [ 2 ] to deeply equal [ 1, 2 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+    2,
+  ]
+
+ ❯ test/arr/bands/dryrun.test.ts:314:44
+    312|     expect(d1109.kerbs.get(1)).toEqual([]);
+    313|     expect(d1109.blocksIn.has(1)).toBe(false);
+    314|     expect([...d1109.cu.wholeBand].sort()).toEqual([1, 2]);
+       |                                            ^
+    315|     expect(d1109.cu.blocks.length).toBe(1);
+    316|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/hardening-s15.test.ts > B-NEST (the S14 closing check’s blocker): the nesting oracle reads each ring’s depth parity — a kerb island inside a hole of kerb(F) is well nested > the widened B-FUZZ family’s network 561 (NEAR #1 of the S14 check; three overlapping ring ways): kerb(F) of the frame face is the frame, one hole round the bands’ union and a 1 436 cm² island inside it — corridorUnion commits it so
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ test/arr/bands/hardening-s15.test.ts:65:27
+     63|     const k = readL1(n.p, 1, ws);
+     64|     if (typeof k === 'string') throw new Error(k);
+     65|     expect(k.kerb.length).toBe(3);
+       |                           ^
+     66|     expect(normals(k.kerb)).toEqual(['0,0 4000,0 4000,4000 0,4000', ho…
+     67|     // the engine's read is well nested (outer 1 > hole 0 > island 1),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  2 failed | 185 passed (187)
+   Start at  11:52:29
+   Duration  24.72s (tests 54%, transform 34%, import 11%, setup 1%)
+
+  Transform  |bench| transforming modules took 20.21s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/gates-main7-p1of3.rel/002.json
