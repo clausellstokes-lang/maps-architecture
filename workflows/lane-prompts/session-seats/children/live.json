@@ -226,7 +226,8 @@
    "lanes": [
     "build/M0-e-04-fix-s7",
     "check/M0-e-04-close-s7"
-   ]
+   ],
+   "state": "landed 0dafa865 (M0-e-04 S7, the 119th); archived"
   },
   {
    "letter": "EY",
@@ -321,7 +322,8 @@
    "lanes": [
     "session/s5-speed-1"
    ],
-   "silent_minutes": 120
+   "silent_minutes": 120,
+   "state": "landed (62cc35a8, batch s5-speed-1); archived"
   },
   {
    "letter": "FH",
@@ -515,7 +517,8 @@
    "branch": "wip/child-strips",
    "created": "2026-12-23T02:40Z",
    "round": "SPEC: the cause of Q280 is found (Q244: each main road cut into the strip twice); makes the merged round M0-c-01 S7 then M0-c-02 S8 ready to bind, with two lines more; docs/validation/spec-strips-2026-12-23/, docs/validation/spec-c02-s8-2026-12-22/; base 4d12cfc1",
-   "lanes": []
+   "lanes": [],
+   "state": "done: M0-c-01 S7 and M0-c-02 S8 ready (53c7877f), bound for child GD (J869); archived"
   },
   {
    "letter": "GA",

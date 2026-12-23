@@ -29,7 +29,7 @@ every leg's brief at once; then ONE LEG AT A TIME, in the prompt's order, step 5
 leg launches when the one before it has ENDED, passed or not, unless the prompt says a leg depends on the one before.
 
 **Step 5.** `Workflow({scriptPath: "/home/user/maps-architecture/workflows/34-session-fix.js", args: {"id": ID,
-"briefs": "<absolute path of the brief>", "maxRounds": 3, "from": FROM, "seats": SEATS}})` — your creation prompt is the
+"briefs": "<absolute path of the brief>", "maxRounds": 3, "from": FROM, "seats": SEATS}})` (with `"next": NEXT` where the prompt gives a NEXT for the leg: the number its first further round takes, because the numbers after FROM belong to other rounds of the item) — your creation prompt is the
 explicit go-ahead to run it. The seats wait in four-minute chunks and hand a long wait to the workflow's waiter: you
 neither message a seat nor restart the workflow for it. Tests run at the worker count tools/test_budget.py prints (J819).
 
