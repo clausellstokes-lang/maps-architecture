@@ -1,30 +1,31 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-d-04",
-  "lane": "build/M0-d-04-fix-s4",
-  "lanes": ["build/M0-d-04", "build/M0-d-04-fix1", "build/M0-d-04-fix-s1", "build/M0-d-04-consolidate-1", "build/M0-d-04-fix-s2", "build/M0-d-04-fix-s3", "build/M0-d-04-fix-s4"],
+  "lane": "build/M0-d-04-fix-s5",
+  "lanes": ["build/M0-d-04", "build/M0-d-04-fix1", "build/M0-d-04-fix-s1", "build/M0-d-04-consolidate-1", "build/M0-d-04-fix-s2", "build/M0-d-04-fix-s3", "build/M0-d-04-fix-s4", "build/M0-d-04-fix-s5"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T00:56:54.877Z",
+  "date": "2026-12-23T04:06:45.356Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/model/src/digest/", "plat/packages/kernel/src/digest/ (levelDigest.ts and its index; created empty by the scaffold fix round, C-0064)", "plat/packages/model/test/digest/", "plat/packages/kernel/test/digest/"],
-  "counts": { "created": 16, "changed": 2, "unchanged": 0, "deleted": 0 },
+  "counts": { "created": 17, "changed": 2, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/packages/kernel/src/digest/index.ts", "status": "changed", "sha256": "1a7f34d23c6a073491daaef25750eec522bb6e0fd143630d605e8ed70d8c9eb3", "size": 459 },
-    { "path": "plat/packages/kernel/src/digest/levelDigest.ts", "status": "created", "sha256": "9f006d5d439947eda2f80e63d0b25f98dda733187664096972598c9ba43743c1", "size": 39154 },
-    { "path": "plat/packages/kernel/test/digest/levelDigest.test.ts", "status": "created", "sha256": "069574bf350be07305fd2ff54f708f8ef92d879194530a36390e0da3a9140aaf", "size": 38811 },
+    { "path": "plat/packages/kernel/src/digest/levelDigest.ts", "status": "created", "sha256": "33b0bae44196e0a192c87cd17dfde4272582af34bb14d0dace81ff5566c31635", "size": 46230 },
+    { "path": "plat/packages/kernel/test/digest/lanes.ts", "status": "created", "sha256": "c8e1f4cebc1f92b1782cc5a2fc709b01222c51d81cc17fd9d77a9bbbca68a7c2", "size": 3968 },
+    { "path": "plat/packages/kernel/test/digest/levelDigest.test.ts", "status": "created", "sha256": "2026dbb662dc6861db2cd2727d4ff2eb0422b47c8829e1e9f830915dcee4c376", "size": 49951 },
     { "path": "plat/packages/model/src/digest/canonical.ts", "status": "created", "sha256": "4d0f486609ecaab871af622e8ac6522c0e97d97aab49d2e6b0ea508292880eb4", "size": 1884 },
     { "path": "plat/packages/model/src/digest/encode.ts", "status": "created", "sha256": "0eaaf7050624d85a9910dfd3e9ca35223cb9deb36ad24ef883c93233ac21be5e", "size": 7188 },
     { "path": "plat/packages/model/src/digest/index.ts", "status": "changed", "sha256": "052b197d14aa583d93691363ee5fc3bc9af6c1b2f61eb623946104b967d53c7a", "size": 1327 },
     { "path": "plat/packages/model/src/digest/leaf.ts", "status": "created", "sha256": "9200e6b1f76cab43085cae51ecfd715e18f34cc5ea61a1d7179e7cd6c06f460d", "size": 6892 },
-    { "path": "plat/packages/model/src/digest/model.ts", "status": "created", "sha256": "87b6136914af98772e4f91269760a92fe7f0b0b2275a42968b12b2544d1a6c16", "size": 24705 },
+    { "path": "plat/packages/model/src/digest/model.ts", "status": "created", "sha256": "f6a60a528d1461d1f66c39d5a4c6ee07c94491c1e2905e2356491c782791c448", "size": 26852 },
     { "path": "plat/packages/model/src/digest/records.ts", "status": "created", "sha256": "f6ca22d157b078f62738fc50a5d5346429e4efaaf34100dd19c00f9a51a2691c", "size": 9072 },
     { "path": "plat/packages/model/src/digest/timing.ts", "status": "created", "sha256": "e0b831c62616ee1dfd7255b10785109539301911463ed145faca4c8434248995", "size": 5183 },
     { "path": "plat/packages/model/src/digest/workload.ts", "status": "created", "sha256": "586b9fc958fbb2dcd3ce5c6bf91151fa5d9c05a72fd84d67ed33601ef02ec573", "size": 10878 },
     { "path": "plat/packages/model/test/digest/canonical.test.ts", "status": "created", "sha256": "015106e0fdbfd784bfcdb4ae538a09b62d4f06ab4945639e247c4873b98f1635", "size": 1248 },
     { "path": "plat/packages/model/test/digest/leaf-snapshot.json", "status": "created", "sha256": "fdd42d52d985a32b9b316d8f88db6293b6fa64ef661c1b6a969c1af9359d0428", "size": 791 },
     { "path": "plat/packages/model/test/digest/leaf.test.ts", "status": "created", "sha256": "d2a2cc513f04b1b5f31559d52c27767a3b908ec50dcdd003aafab28c9c3261fa", "size": 13840 },
-    { "path": "plat/packages/model/test/digest/model.test.ts", "status": "created", "sha256": "77cda0e5bfdf7d8ed14f6708e29a63207dd05cd83f09ff545c5e8fbe7993bd1a", "size": 31789 },
+    { "path": "plat/packages/model/test/digest/model.test.ts", "status": "created", "sha256": "aac5d6e237a44ef1af9c4c3bfea28ef5554947658346c7326903cc070781fbc9", "size": 38543 },
     { "path": "plat/packages/model/test/digest/records.test.ts", "status": "created", "sha256": "8766f7b6f32d09f9760d0e4cd0f8bd0d81b5b7a38172f14c9b447067766edc2b", "size": 10543 },
     { "path": "plat/packages/model/test/digest/roots-golden.json", "status": "created", "sha256": "97d94955463f969426d7174ff8047cf972b4ecd4ff57de2d976663b6ed4b0625", "size": 2472 },
     { "path": "plat/packages/model/test/digest/support.ts", "status": "created", "sha256": "269e741a99547bbc1d0caa7e4a21b771ca3075e7cf1ad5f1a0ea98bce755eb4d", "size": 8219 }
@@ -32,14 +33,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0148", "L-0155", "L-0407", "L-0455", "L-0631", "L-0633", "L-0933"],
-      "lines": ["08c73742bd64f3f5", "d353d212bed9a232", "456733f3556f4b14", "26940defd37c251d", "4f630057bc57ed58", "8b70fc17b9bcaa59", "cdcc84a0328751bc"],
+      "ids": ["L-0148", "L-0155", "L-0407", "L-0455", "L-0631", "L-0633", "L-0933", "L-0935"],
+      "lines": ["08c73742bd64f3f5", "d353d212bed9a232", "456733f3556f4b14", "26940defd37c251d", "4f630057bc57ed58", "8b70fc17b9bcaa59", "cdcc84a0328751bc", "4d2c3c72f262cf7b"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0194", "C-0308", "C-0330", "C-0412", "C-0413", "C-0553"],
-      "lines": ["be52bab74870a064", "701566d0503f297f", "03ccfe19abba7278", "11ff495bbc5c40ff", "5dfc934b6c4710f9", "5a5c41a8f2412577"],
+      "ids": ["C-0194", "C-0308", "C-0330", "C-0412", "C-0413", "C-0553", "C-0554"],
+      "lines": ["be52bab74870a064", "701566d0503f297f", "03ccfe19abba7278", "11ff495bbc5c40ff", "5dfc934b6c4710f9", "5a5c41a8f2412577", "91475e12e9eb5c92"],
       "removed": []
     }
   ]
