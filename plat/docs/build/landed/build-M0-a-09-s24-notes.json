@@ -1,0 +1,31 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "build-M0-a-09-s24-notes",
+  "lane": "build/M0-a-09-fix-s25",
+  "lanes": ["build/M0-a-09-fix-s24", "build/M0-a-09-fix-s25"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T04:19:22.945Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/M0-a-09-notes.md", "plat/packages/kernel/src/arr/exactPlain.ts", "plat/packages/kernel/src/arr/necks.ts"],
+  "counts": { "created": 3, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/M0-a-09-notes.md", "status": "created", "sha256": "90baae8405e5a8b5357a6bb728631c98a360f765f3e7ddcbfab570d68277130f", "size": 402417 },
+    { "path": "plat/packages/kernel/src/arr/exactPlain.ts", "status": "created", "sha256": "bf550be1942f689fa31c544b5064d1fc5efefa23a51551408b549187e9f9aa39", "size": 36019 },
+    { "path": "plat/packages/kernel/src/arr/necks.ts", "status": "created", "sha256": "2ab022b3c7eaf7a3e72bd54ce1b1f705a25454b86160c09b14aea5de1ce4cc1f", "size": 14635 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0935", "L-0937", "P-0035"],
+      "lines": ["784d1534bac85050", "416316a6a427f3d2", "4d6e53cebd67d5b2"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0554", "C-0555"],
+      "lines": ["6775e56d78c678c0", "4df67cbac2791ab2"],
+      "removed": []
+    }
+  ]
+}
