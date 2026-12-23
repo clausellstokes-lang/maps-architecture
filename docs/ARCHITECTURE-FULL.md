@@ -6,7 +6,7 @@
 
 | file | sha256 (16) | lines |
 |---|---|---|
-| `docs/ARCHITECTURE.md` | 929df55597ec0bb6 | 24978 |
+| `docs/ARCHITECTURE.md` | 751d6f6e59e33a0e | 24980 |
 | `docs/volumes/INDEX.md` | f444e98f6f48e0e8 | 262 |
 | `docs/volumes/V01-neighbourhoods.md` | 4e91e64b71cf8619 | 3772 |
 | `docs/volumes/V02-buildings.md` | e55b173f223febdf | 4256 |
@@ -11140,6 +11140,8 @@ every building, plot and district has a permanent address that follows it, separ
 | `walls.condition` | 0 | S3's and S7's generation-time condition of each enceinte run (§7.7 DR41, item 114 (d); a village palisade's in VS3, V07 §3.4 (8)): keyed by the enceinte's lineage with the stretch's index along the trace (V06 §3.7.2 (2)'s cut at `walls.dismantleStretchM`) as the creation index — one uniform choosing the run's condition by V11's `walls.condition` generation shares, then, for a `patched` run, one choosing its material among the `walls.patchMaterials` rows admitted for the enceinte's kind and culture by weight; no draw while `walls.condition.atGeneration` is false, and none under history-first generation, whose replay gives the condition (V06 §3.7.7 (5)) |
 | `plan.damage` | 0 | geometry-free; non-rerollable by salt; epoch component 0. Item 123's damage thresholds (§6.3 *Plan damage*): one uniform per plan element, keyed by (the building's lineage, the element's id) at the stage id its `plan.*` concerns carry, no rung counter, reroll or salt entering — fixed for the element's life, never re-drawn; read by every reader that draws a plan's damage: §2.6 step 7's damage layer, V03 (the plan's drawing per state, its exports, the panel lines), V02 (the exterior), V04 (cellars, crypts and underground buildings), §8.6 and §11.1 |
 | `view.weather` | 0 | view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export |
+| `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0 |
+| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id |
 | `world.recipe` | default | V13: W0's template draw by the world root and the op ordinal; W1's noise by the op index and the cell position (from M-W1) |
 | `world.climate` | default | V13: W3's moisture start jitter by the coarse row |
 | `world.resources` | default | V13: W5's per-cell draws by the rule ordinal and the cell |

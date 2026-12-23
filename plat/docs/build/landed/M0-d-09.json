@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-d-09",
-  "lane": "session/d09-sitepair-seam-1",
-  "lanes": ["build/M0-d-09", "build/M0-d-09-fix1", "build/M0-d-09-fix-s1", "build/M0-d-09-fix-s2", "session/d09-sitepair-seam-1"],
+  "lane": "session/wall-seams-2",
+  "lanes": ["build/M0-d-09", "build/M0-d-09-fix1", "build/M0-d-09-fix-s1", "build/M0-d-09-fix-s2", "session/d09-sitepair-seam-1", "session/wall-seams-2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-06T10:13:23.320Z",
+  "date": "2026-12-23T09:51:32.591Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/determinism/", "plat/bench/test/determinism/", "plat/docs/build/summaries/M0-d-09.json"],
   "counts": { "created": 23, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -18,7 +18,7 @@
     { "path": "plat/bench/src/determinism/report.ts", "status": "created", "sha256": "3e0340aa7070293a2a3b3a27aff0470075789ad2e47941dac542642fd667d334", "size": 24093 },
     { "path": "plat/bench/src/determinism/runner.ts", "status": "created", "sha256": "ec80b83fec7033ee0eb38b82709bf2f434e31d9e701d6af1657f23e071cdd0ab", "size": 13356 },
     { "path": "plat/bench/src/determinism/sizes/test.json", "status": "created", "sha256": "cd6bf7ccd1d3be2020ca622b589039759a02daaa64dac876127042d243837fb9", "size": 401 },
-    { "path": "plat/bench/src/determinism/spike.ts", "status": "created", "sha256": "832d20269a8434f10abfc274f694b7a40458cc1171fda7711d16cedf4399291e", "size": 10223 },
+    { "path": "plat/bench/src/determinism/spike.ts", "status": "created", "sha256": "84b8e1a41db470c93e91245b71dd66e8ca034d768fcb69644846ac65fbc313ec", "size": 10405 },
     { "path": "plat/bench/src/determinism/stages.ts", "status": "created", "sha256": "7a0dcf991f82b3e56ceb138f00f8e25b7ab17adea7461a210b1abd595a2eab75", "size": 5961 },
     { "path": "plat/bench/src/determinism/task.ts", "status": "created", "sha256": "f6aef5e1138b5a9b7d9fde8531295263082ecff7936b7ee620858c3e74182c71", "size": 10345 },
     { "path": "plat/bench/test/determinism/args.test.ts", "status": "created", "sha256": "5bc663fc1ce5d5627dc3dadc9f6ce6bfd36e6cbf11cfa6522b203c99c8cdd2f3", "size": 5610 },
@@ -38,9 +38,9 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0333", "L-0341", "L-0351", "L-0609", "L-0706", "L-0736"],
-      "lines": ["15d6199137902e90", "58d3fef6a989028c", "c7aef90c621b34b0", "a392c932e25a9d4b", "08c2b33ca12a39d2", "e05d79cb0770f0f0"],
-      "removed": []
+      "ids": ["L-0333", "L-0341", "L-0351", "L-0609", "L-0706", "L-0736", "L-0994"],
+      "lines": ["15d6199137902e90", "58d3fef6a989028c", "c7aef90c621b34b0", "a392c932e25a9d4b", "08c2b33ca12a39d2", "e05d79cb0770f0f0", "ca2458017efacf40"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",

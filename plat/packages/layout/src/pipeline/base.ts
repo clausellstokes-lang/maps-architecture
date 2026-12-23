@@ -40,7 +40,7 @@ import { fieldDriverSources, fieldFaces } from '../fields/sources.js';
 import { fieldsPass1, type FieldsPass1 } from '../fields/pass1.js';
 import { fieldsOwnTable } from '../fields/table.js';
 import type { ScalarField } from '../fields/types.js';
-import { flatFixture } from '../fixtures/flat.js';
+import { flatFixture, type Rings } from '../fixtures/flat.js';
 import { s5dStage, type S5dRecord } from '../growth/capacity.js';
 import { growthStart, s5aStage, s5bStage, type GrowthState } from '../growth/mainRoads.js';
 import { s5cStage, type S5cRecord } from '../growth/proposals.js';
@@ -146,6 +146,8 @@ export interface BaseBlueprint {
   readonly terrain?: string;
   readonly river?: string;
   readonly walledHa?: number;
+  /** The town's walls (the flat fixture's `rings`: given, or drawn by the town's key); absent, the rung's row. */
+  readonly rings?: Rings | 'drawn';
 }
 
 /** The blueprint as the runner holds it (under 'blueprint'): the base blueprint and the run's seed. */
@@ -509,7 +511,7 @@ export interface S3Record {
  * streams (the town root under S3).
  */
 export function baseSite(bp: BaseRunBlueprint, terrain: Terrain, water: WaterPlan, ctx: Pick<PipelineContext, 'stream' | 'streamOpts' | 'tables' | 'seedKey'>): Site {
-  const fixture = flatFixture(bp.seed, { ...(bp.size.areaHa === undefined ? {} : { frameAreaHa: bp.size.areaHa }), ...(bp.walledHa === undefined ? {} : { walledHa: bp.walledHa }), water, tables: ctx.tables });
+  const fixture = flatFixture(bp.seed, { ...(bp.size.areaHa === undefined ? {} : { frameAreaHa: bp.size.areaHa }), ...(bp.walledHa === undefined ? {} : { walledHa: bp.walledHa }), ...(bp.rings === undefined ? {} : { rings: bp.rings }), water, tables: ctx.tables });
   return {
     ...fixture,
     terrain,

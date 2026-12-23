@@ -1,7 +1,7 @@
 {
   "$comment": "The registries as committed at M0 (item M0-d-01; C-0020): every row id with its name. registry.test.ts holds the live registries append-only against it — every row here keeps its id and name, rows are only appended; the ids freeze at M0's exit. A new row is appended to the registry, never here, unless a choices row re-records the snapshot.",
   "concerns": {
-    "version": 1,
+    "version": 2,
     "rows": [
       [0, "terrain.noise"],
       [1, "terrain.controls"],
@@ -95,7 +95,9 @@
       [89, "village.fields"],
       [90, "walls.condition"],
       [91, "plan.damage"],
-      [92, "view.weather"]
+      [92, "view.weather"],
+      [93, "site.land"],
+      [94, "stages.rings"]
     ]
   },
   "stages": {
