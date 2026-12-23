@@ -39,7 +39,7 @@ The owner, 11:25Z: "Walls shouldn't be the end of a settlement buildings and lot
 ## The queue is through (12:33Z)
 **70 more seeds** (21 to 40 of flat, river, relief-60; relief-3000 6 to 15): none refused, none short. Largest road's part 0.54 (0.39-0.74), two largest 0.78 (0.64-0.90), three of eight gates bare, largest suburb 726 m out (513-1 248; one of 1 910 on relief-3000), wards right on 68 of 70. With the first 65: 135 towns, none refused, wards right on 126.
 
-**S8, twelve towns, 30 to 69 ha outside:** no district refused, 166 to 421 blocks outside a town, their middle 1 220 to 1 420 m2, the largest 6 215; no block outside over 7 000 m2, none without a road. Inside nine such blocks, six of them on relief-3000 1 (Q305's town). **One uncut place:** relief-60 4 keeps 1.5 ha in no block beside the wall at (-518, 781), with one face the cutter left `unresolved`: Q305's kind, on a gentle town.
+**S8, twelve towns, 30 to 69 ha outside:** no district refused, 153 to 421 blocks outside a town, their middle 1 220 to 1 420 m2, the largest 6 215; no block outside over 7 000 m2, none without a road. Inside nine such blocks, six of them on relief-3000 1 (Q305's town). **One uncut place:** relief-60 4 keeps 1.5 ha in no block beside the wall at (-518, 781), with one face the cutter left `unresolved`: Q305's kind, on a gentle town.
 
 **A larger share, ten towns with one wall** (flat 2, 4, 5, 10, 11, river 2, 4, 5, relief-60 2, 5), three of them through S8:
 
