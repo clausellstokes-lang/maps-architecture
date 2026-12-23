@@ -23,6 +23,18 @@ if [ ! -d $G/plat ]; then git worktree add -q --detach $G $C || { echo "worktree
 [ "$(git -C $G rev-parse --short HEAD)" = "$(git rev-parse --short $C)" ] || { echo "worktree is not at $C" >> $G.sum; exit 1; }
 cd $G/plat
 has() { grep -q "^$1" $G.sum; }
+# the result outlives this container and a pause of the account (J878): the summary and the logs of whatever was red go as ONE orphan commit to
+# the branch wip/gate-<name>, after NEAR, after RELATED and at the end; a failed push never stops the gate
+keep() {
+  local R=/home/user/maps-architecture t c f n d
+  t=$({ printf '%s\t%s\n' "$G.sum" summary.txt
+        [ -f $G.near.log ] && grep -q '^near (.*) rc=[1-9]' $G.sum && printf '%s\t%s\n' "$G.near.log" near.log
+        for f in $G.rel/*.rc $G.full/*.rc; do [ -f "$f" ] && [ "$(cat "$f")" != 0 ] && n=${f%.rc} && [ -f "$n.log" ] && printf '%s\t%s\n' "$n.log" "$(basename "$(dirname "$f")" | sed 's/.*\.//')-$(basename "$n").log"; done
+      } | while IFS=$'\t' read -r f n; do printf '100644 blob %s\t%s\n' "$(git -C $R hash-object -w "$f")" "$n"; done | git -C $R mktree) || return 0
+  c=$(git -C $R commit-tree "$t" -m "gate $N @ $(git -C $R rev-parse --short $C): $1") || return 0
+  for d in 0 2 4 8 16; do sleep $d; git -C $R push -q --force origin "$c:refs/heads/wip/gate-$N" 2>> $G.log && return 0; done
+  echo "push of the summary failed at $(date -u +%H:%MZ)" >> $G.log; return 0
+}
 PI=1; PN=1; [[ "$N" =~ -p([0-9]+)of([0-9]+)$ ]] && { PI=${BASH_REMATCH[1]}; PN=${BASH_REMATCH[2]}; }
 [ "$PI" -ge 1 ] && [ "$PI" -le "$PN" ] || { echo "no part $PI of $PN" >> $G.sum; exit 1; }
 part() { awk -v i="$PI" -v n="$PN" '(NR - 1) % n == i - 1'; }   # every n-th line, from the i-th
@@ -40,7 +52,7 @@ has 'build rc=' || { corepack pnpm build >> $G.log 2>&1; echo "build rc=$?" >> $
 has 'verify rc=' || { corepack pnpm landed:verify -- flow-7 > $G.verify.log 2>&1; echo "verify rc=$? $(tail -1 $G.verify.log)" >> $G.sum; }
 has 'near (' || { corepack pnpm exec vitest run --maxWorkers=$W $NEAR > $G.near.log 2>&1
   RC=$?; echo "near (full strength, workers=$W, the run's seed $(grep -m1 -o "this run's seed is [-0-9]*" $G.near.log | grep -o '[-0-9]*$'): $NEAR) rc=$RC $(grep -E 'Test Files|Tests |Duration' $G.near.log | tr -s ' ' | tr '\n' ';')" >> $G.sum
-  grep -E '^ FAIL ' $G.near.log | sort -u | cut -c1-220 | sed 's/^/  near red: /' >> $G.sum; }
+  grep -E '^ FAIL ' $G.near.log | sort -u | cut -c1-220 | sed 's/^/  near red: /' >> $G.sum; keep 'after NEAR'; }
 if ! has 'related@1000 ('; then
   # the seed of the whole RELATED run (one per gate, kept across restarts)
   [ -f $G.seed ] || echo $(( ( $(date +%s) % 2000000000 ) + 1 )) > $G.seed
@@ -137,6 +149,7 @@ for x in reds[:20]: print('  scans red: '+x)
 PY
   fi
 fi
+has 'full-only' || keep 'after RELATED'
 if ! has 'full-only'; then
   # The strength-gated files RELATED reached, at FULL strength (J793) — BY CELL, three at a time, each cell with its own
   # exit code and report (J798): enceinte/s3seeds alone is 122 city derivations in one file, longer than a container lives.
@@ -176,5 +189,6 @@ if ! has 'full-only'; then
     python3 $HERE/gate2-fullsum.py $G.full >> $G.sum
   fi
 fi
+keep 'whole'
 touch $G.done
 cat $G.sum
