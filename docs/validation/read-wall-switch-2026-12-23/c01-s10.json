@@ -1,0 +1,57 @@
+{
+ "ready": true,
+ "why": "ready with these edits, if M0-c-04 S9 LINE 7 is ruled to stand (else drop the first and the second)",
+ "reads": "wip/child-river-towns @ 0e6da19c",
+ "edits": [
+  {
+   "place": "lines[1].required_change",
+   "old": "`resettleT` goes on as it is, from the slice's field; later stages therefore grow by the first courses, as in every run measured.",
+   "new": "`resettleT` goes on as it is; the field it starts from is from stage 2 on the one made of the roads that stand (M0-c-04 S9 LINE 7), so the later stages grow by the courses S4 committed.",
+   "why": "It says the opposite of LINE 7."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "Every reader that recomputes `T` from the slice reads `solvedRoutes`: test/growth/s5ab/checks.ts's two 'T differs from a full recompute' and siting/fwall.test.ts's",
+   "new": "Every reader that recomputes the SLICE's `T` reads `solvedRoutes`: siting/fwall.test.ts's, and until M0-c-04 S9 LINE 7 is on the tree test/growth/s5ab/checks.ts's two 'T differs from a full recompute' (after it they read LINE 7's two lists)",
+   "why": "The same."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "and a new field `solvedRoutes`, the first courses, which are `T`'s road set.",
+   "new": "and a new field `solvedRoutes`, `T`'s road set: exactly the list `boundaryOf` was given in the last pass, `solvedAs.get(ordinal) ?? route`, so where (7)'s deck rule solved a route again it holds the course BEFORE that.",
+   "why": "'The first courses' has two meanings in slice.ts: with a gate on a deck (C-0397) `T` reads the route as (5) solved it, not the one `finish` receives. Taken from `routes`, the pin 'fieldT over solvedRoutes equals the slice's field' fails on such towns, and no pin asks for one."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "`fieldT` over `solvedRoutes` equals the slice's field on tilted ground;",
+   "new": "`fieldT` over `solvedRoutes` equals the slice's field on tilted ground, and on decks.test.ts's made town whose gate the deck rule moves;",
+   "why": "Its pin."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "`rerouteOutside` keeps the end the route had, as its one target;",
+   "new": "`resolveOffDecks` solves by `gateRoutes` and gets the same rule. `rerouteOutside` keeps the end the route had, as its one target;",
+   "why": "The third place that lays an outer course; nothing to write, but the builder must know that it moves too."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "should",
+   "text": "`solvedRoutes` has two readings where the deck rule acted; one is wrong. Class 3 (only checks and LINE 7 read it)."
+  },
+  {
+   "grade": "should",
+   "text": "M0-c-04 S9 LINE 7 contradicts this entry in two sentences; see c04-s9.json."
+  },
+  {
+   "grade": "note",
+   "text": "LINE 1's 'at most 1.5 times' compares costs a metre of straight distance; for the second search that is the distance to ITS rim node. The text says 'its cost for each metre of straight distance' and can be read so; no edit."
+  }
+ ],
+ "ran": [
+  "read against siting/routes.ts, slice.ts and gates.ts at a5db35e3; its prototype is in the joint tree and builds"
+ ],
+ "not_ran": [
+  "its pins and mutants"
+ ]
+}
