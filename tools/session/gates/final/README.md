@@ -71,3 +71,14 @@ script's header, word for word M0-t-00 S3's. It takes one tree only, so it is ru
   `writeSection`). The fold writes last.
 - The seconds are those of pieces run one seed or one slice a process, so each carries its own start (2 to 4 s); three run side by side on four cores, a single command alone.
 - The tier's own units that R4b, R5 and R7 do not match (`constructive-set`, `bentcut-nightly`, `bentcut-fcut`, `ladder-units`) run apart, as single commands of step 1.
+
+## Calibrate: how far the medians moved
+
+The median of five runs before and after a run, ms, all in one container (23 to 24 when nothing else ran):
+23.6 to 24.0, 23.6 to 24.1, 24.0 to 22.9, 23.2 to 24.0, 23.3 to 22.8, 21.3 to 22.7, 21.4 to 23.7 (quiet: at most 11 %, mostly under 5 %); 28.2 to 25.1, 28.3 to 23.5, 33.7 to 24.5, 34.9 to 23.5, 23.4 to 32.8 (another
+job of mine was running beside it: up to 40 %). So a drift over 5 % is common and says that the machine was shared, not that a result is wrong. It is listed, never refused (the parent, 23:26Z).
+
+## Measured, and guessed
+
+Runbook section 5a holds the numbers. `costs.json` rests on: three towns, twelve sites, three determinism seeds, one seed of each property and agreement file, 2 000 inputs a primitive, December's edge run. Guesses: the
+commands `fuzz-bar-whole`, `constructive-set`, `bentcut*`, `ladder-*`, `lint`, `build`, `landed-verify`, and every sum. A wrong cost makes a part long; it never makes a result wrong.

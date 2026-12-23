@@ -66,6 +66,8 @@ R11 and R12 need F, not T2: tests read the committed summaries (I, from the test
 
 ### How a full pass splits over 26 containers (E)
 
+(tools) Replaced for *today* by section 5a and by what `launch.py --step 1` prints; the table stays for the comparison of the three cases.
+
 | run | today | no | yes |
 |---|---|---|---|
 | R1 | 10 × 100 seeds, 3.6 h | 10 × 100 seeds, 3.5 h | 7 × about 143 seeds, 2.1–2.6 h |
@@ -91,8 +93,8 @@ pushes; `launch.py` splits them by cost and names them `final-<run>-<tree>-<nn>`
 | R3 edge suite, 72 fixtures × 1 000 seeds | M0-x-06; Q177 (a), Q49 | (tools) `RUN edge part=i/n`, then `fold.py edge ... --write`. In one container: `PLAT_EDGE_SEEDS=1000 PLAT_EDGE_SUMMARY=1 corepack pnpm exec vitest run --maxWorkers=3 packages/testkit/test/edge/` | M0-x-06.json |
 | R4 B-FUZZ at 10⁶ for each of 24 primitives | M0-k-04; J395 (C5). (merge) At 10⁶: snap, orient and area2 of M0-a-01; insertChain of a-05; splitFace of a-07; the drawn services of a-10; warp of a-13; encodeArena of a-15; kerb, corridorUnion and tileRings of a-09; the region operations of a-08 without the count of R4d. It does NOT draw num/exact.ts (a-01), the attraction steps (a-04), bandUnion (a-09): R4c | (tools) `RUN fuzz part=i/n`, then `fold.py fuzz ...`: slices of about 20 minutes of `fuzz-bar --primitive --first --runs` | a section for session-runs.md; the fold names every primitive below 10⁶ |
 | R4b the same bench whole at 10⁴, constructive set at 100 draws | M0-k-04's summary: constructive set (the last clause of M0-k-02, a clause of M0-a-05), kernel ladders, S11 call list; feeds R14 | `corepack pnpm bench -- fuzz-bar --runs 10000 --constructive-seeds 100` | M0-k-04.json |
-| R4c what R4 does not draw, at 10⁶ (merge: wider) | M0-a-01 (num/exact.ts); M0-a-04 (attraction, splitting, placement, decimation, the near-frame batches); M0-a-05's three router families (C-0177 (17)); M0-a-07 (every partitioner); M0-a-09's bandUnion; M0-a-10's services outside the 24 | (tools) `RUN props part=i/n seeds=<ten fresh ones>`, then `fold.py props ...`: each file at each seed with PLAT_FUZZ_RUNS=100000. The files, under packages/kernel/test/: num/bfuzz.test.ts (added: ratio, unitVec, cdeg, incircle and frameOf, which the runner does not draw either), num/exact.test.ts, num/equivalence.test.ts, insert/step1-2/bfuzz.test.ts, insert/step1-2/decimate.test.ts, insert/step3-5/{bfuzz,fidelity}.test.ts, faces/bfuzz.test.ts, geom/bfuzz.test.ts, arr/bands/bfuzz.test.ts (I). Ten seeds, not one run of 10⁶: the limit in num, step1-2 and geom is fixed at 600 s a test | the test log only (G5); the counts filed as a check |
-| R4d agreement with the outside oracles, 10⁵ cases without attraction for each operation (merge: new, N3) | M0-a-08 and M0-a-09 at 10⁶ (§3.7 (i), §13.1; C-0122); condition 5 of October's coverage verdict | (tools) `RUN agree part=i/n seeds=<twenty-three fresh ones>`, then `fold.py agree ...`: the five agreement files, each at each seed with PLAT_FUZZ_RUNS=20000. Each operation prints its cases with and without attraction; the counts of all slices are added. A test stops after one hour (arr-booleans-buffers/support.ts:1299), so the slices stay small | the test log only (G5); the sums filed as a check |
+| R4c what R4 does not draw, at 10⁶ (merge: wider) | M0-a-01 (num/exact.ts); M0-a-04 (attraction, splitting, placement, decimation, the near-frame batches); M0-a-05's three router families (C-0177 (17)); M0-a-07 (every partitioner); M0-a-09's bandUnion; M0-a-10's services outside the 24 | (tools) `RUN props part=i/n runs=25000 seeds=<forty fresh ones>`, then `fold.py props ...`: each file at each seed with PLAT_FUZZ_RUNS=25000 (at 100000 one piece of arr/bands takes 2.7 h). The files, under packages/kernel/test/: num/bfuzz.test.ts (added: ratio, unitVec, cdeg, incircle and frameOf, which the runner does not draw either), num/exact.test.ts, num/equivalence.test.ts, insert/step1-2/bfuzz.test.ts, insert/step1-2/decimate.test.ts, insert/step3-5/{bfuzz,fidelity}.test.ts, faces/bfuzz.test.ts, geom/bfuzz.test.ts, arr/bands/bfuzz.test.ts (I). Seeds, not one run of 10⁶: the limit in num, step1-2 and geom is fixed at 600 s a test | the test log only (G5); the counts filed as a check |
+| R4d agreement with the outside oracles, 10⁵ cases without attraction for each operation (merge: new, N3) | M0-a-08 and M0-a-09 at 10⁶ (§3.7 (i), §13.1; C-0122); condition 5 of October's coverage verdict | (tools) `RUN agree part=i/n runs=10000 seeds=<fifty-two fresh ones>`, then `fold.py agree ...`: the five agreement files, each at each seed with PLAT_FUZZ_RUNS=10000 (section 5a says why not 23 of 20000). Each operation prints its cases with and without attraction; the counts of all slices are added. A test stops after one hour (arr-booleans-buffers/support.ts:1299), so the slices stay small | the test log only (G5); the sums filed as a check |
 | R5 bent cut | M0-b-04; M0-b-03's F-CUT bars on 10⁵ faces; feeds R14 | `corepack pnpm bench -- bentcut --workers 3 --summary` | M0-b-04.json |
 | R6 skeleton corpus | M0-a-12, M0-a-11 | `corepack pnpm bench -- skeleton --use both` | M0-a-12.json, on every run; never run one use alone |
 | R7 ladder coverage | M0-x-05 | `corepack pnpm bench -- ladder-coverage`; then `CLI harness ladder-coverage` and `CLI same-summary M0-x-05` with one PLAT_BENCH_OUT | M0-x-05.json |
@@ -170,6 +172,9 @@ wards) and M0-a-11 S9 (water faces), which fail on every whole town today.
 
 ## 5. What no existing command produces
 
+(tools) **Standing in tools/session/gates/final/:** G1, G2, G3, G4, G6 (`fold.py fusion | site | edge | fuzz | determinism`), G5 (`props`, `agree`), G8 (`suite`, s3seeds and s5seeds by cell), G11 (the stamp), G12 (`limits.py`),
+and of G7 the receipts as lists of pieces (`receipts.py`), not a tier run in parts. **Still open:** G9, G10, and G7's resumable tier. The list below is the rehearsal's own words.
+
 - **G1** the fold of fusion chunks into M0-c-06.json. October's script was never committed (J562, J628). It is a few lines over `foldReport`, `foldStamps` and `summaryOf` of bench/src/fusion. It drops the hand-written keys `findings` and `longRunFindings`.
 - **G2** the fold of site chunks. longrun.sh keeps the report and loses the raw stage times that the summary needs. A driver around `runSpikeTasks` must keep both; then `foldReport`, `foldTimes`, `anchorOf`, `summaryOf`.
 - **G3** the fold of edge chunks (ten a fixture) into `mergeSummary(null, runs, 1000)`, or the union of partial summaries from several containers.
@@ -184,6 +189,32 @@ wards) and M0-a-11 S9 (water faces), which fail on every whole town today.
 - **G12** a check of the final hit rate at the table in force that does not ask for equality with a new fit, and a list of the runs with a batch at or above a new limit (D3).
 
 If time is short, build G1, G2, G4 and G12 first: without them R1, R2 and R4 leave no record, and D3 (b) cannot be used.
+
+## 5a. What the tools measured (child FO, 2026-12-23)
+
+On f6669d51, J848's one change not in it, in ONE container of 4 cores with three jobs side by side; core seconds are those of the process, its start included.
+Runs of December and of a slower or faster container differ. `costs.json` holds the same numbers for `launch.py`.
+
+| run | measured (M) | the whole run from it (E) |
+|---|---|---|
+| R1 | 3 towns (40, 69, 97): 438, 447, 465 core s | 125 core h for 1 000: 11 containers, 3.9 h |
+| R2 | 12 sites: 220 to 1 173 core s, mean 454; nine of them (101 to 109) mean 369 | 23 to 25 core h for 200: 2 containers, 4.0 h |
+| R3 | December's 72 000 runs: 12.21 worker hours; here only 6 fixtures at 20 seeds | 2 containers, 2.2 h |
+| R4 | 2 000 inputs of each primitive, ms an input: offsetFace 85, corridorUnion 75, buffer 49, kerb 48, insertChain 10, encodeArena 9.8, query 9.4, booleans 8.8, insetRing 8.3, tileRings 7.4, hexLattice 7.3, warp 5.9, splitFace 5.5, the others about 1 or less | 93 core h (section 3b said 70 to 90): 8 containers, 3.9 h |
+| R4c | one seed of 10 000, core s: arr/bands 980, step3-5/bfuzz 529, faces 464, fidelity 73, step1-2/bfuzz 56, geom 24, num/equivalence 12, num/exact 8, decimate 6, num/bfuzz 2. At 100 000: step1-2 340, geom 117, fidelity 497, num at most 10 | 60 core h (3b said 4.5 to 7 ch): 13 containers, 1.6 h. The fixed limits of 600 s hold even at 100 000: the longest file under them takes 340 s whole. The three large files were not run at 100 000; their limits grow with the size |
+| R4d | one seed of 20 000, core s: buffer 2 165, corridorUnion 1 072, booleans 765, tileRings 213. **offsetFace ran into its own test's limit of one hour** (4 147 s) | 62 core h (3b said about 10 ch): 13 containers, 1.7 h |
+| R9 | one seed's legs alone: 582 and 602 core s; legs, pair and checks together (seed 1): 2 479 | 21 core h: 2 containers, 3.6 h |
+| R6, R8, R19, vendor | 3, 14, 8 and 1 core s | nothing |
+| R4b, R5, R7, R18 and the tier's own units | not run here | 4.2 h in one container, one after another: a guess |
+
+**R4d's slices were too few.** Without attraction are 20.6 % of the drawn offsetFace cases, 28.2 % of buffer's, 28.7 % of corridorUnion's, 59.8 % of the booleans', 77 % of tileRings' and
+99.9 % of insetRing's (one seed of 20 000). 23 × 20 000 would have ended near 94 500 for offsetFace, under its 10⁵, and with that file red at every seed by its time limit. Hence 52 seeds of 10 000, near 107 000.
+All cases agreed. The shares are the tree's: read them again on the last kernel before the seeds are ordered.
+
+**By step (E), 26 containers.** Step 0 (R4c, R4d): 122 core h, 1.7 h. Step 1: 279 core h, 4.2 h. So R4c and R4d belong in step 0; inside step 1 they would add half its time again.
+These are the figures of *today*; what the one change saves in S8 was not measured, since it is not in the tree. After it, run `run.py x <T1> 3 fusion seeds=40,69,97` (about 8 minutes) and put the mean into costs.json first.
+
+**What is still a guess:** every whole-run figure above; the 16 commands' times but the four named; the spread between containers.
 
 ## 6. Rulings to make before the freeze
 
