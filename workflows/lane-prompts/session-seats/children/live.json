@@ -425,8 +425,9 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC, subject H on its joint tree: S6 is read (J879 (3)). NOW Q299 (two gates side by side, class 1), then S8 on ten towns, then the wards' round M0-e-04 S9 (Q217)",
-   "lanes": []
+   "round": "SPEC, done @ 68484dc3 (folder H/ filed): Q299's three rules, S8 on ten towns, the wards' order M0-e-04 S9",
+   "lanes": [],
+   "state": "rests since 11:18Z: everything asked is handed back; keeps the trial tree for questions about the wall group"
   },
   {
    "letter": "FT",
@@ -517,7 +518,7 @@
    "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
    "branch": "wip/child-e02s6",
    "created": "2026-12-23T02:40Z",
-   "round": "leg 2: M0-e-02 S6 (a river's width grows gently where a larger arm drains in; one line; bound 83ae43dd on the tree of its own M0-e-03 S7; checker fable; a further round is s7); leg 1, M0-e-03 S7, PASSED (270529a8 on wip/child-e03s7b); both land with the one change",
+   "round": "leg 2, IN ITS CLOSING CHECK since 11:00Z: M0-e-02 S6 (a river's width grows gently where a larger arm drains in; one line; bound 83ae43dd on the tree of its own M0-e-03 S7; checker fable; a further round is s7); leg 1, M0-e-03 S7, PASSED (270529a8 on wip/child-e03s7b); both land with the one change",
    "lanes": [
     "build/M0-e-02-fix-s6",
     "check/M0-e-02-close-s6"
@@ -617,7 +618,7 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "seams-5 stands (wip/child-wall-reader @ 8b1e7817; four files, seams-5.md says which round takes which). NOW seams-4 (b), the switch of the rings with the tests that need two walls",
+   "round": "FIRST the edits on the twin gates (Q299) against the code, with the seam of two cells; THEN round-e04-s9.json; then seams-4 (b), the switch of the rings with the tests that need two walls. seams-5 stands (wip/child-wall-reader @ 8b1e7817; seams-5.md says which round takes which)",
    "lanes": []
   },
   {
@@ -625,8 +626,9 @@
    "session": "session_01FE9mEwKLw4Mur7CMDnQEfJ",
    "branch": "wip/child-kernel-reader",
    "created": "2026-12-23T08:38Z",
-   "round": "READER of the kernel's next orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 (18 edits) and S22 (10) are read; now M0-a-13 S4 and M0-a-06 S13, then the draft of M0-a-07 S5 (Q298)",
-   "lanes": []
+   "round": "READER, done @ d1543517 (docs/validation/read-a05-rounds-2026-12-23/): M0-a-05 S21 and S22, M0-a-06 S13 with M0-a-13 S4, and the order of M0-a-07 S5",
+   "lanes": [],
+   "state": "rests since 11:11Z: archived when M0-a-05 S18 has landed with its source unchanged; else it reads S21 and S22 again"
   },
   {
    "letter": "GJ",
