@@ -362,13 +362,15 @@ describe('the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry win
       const s = ins(tx(p, 1), spinePts.map((q) => [q.x, q.y] as [number, number]), [{ role: 'way', entity: `way:spine${seed}` }]);
       expect(s.ok).toBe(true);
       if (!s.ok) continue;
-      const X = p.vertices.x;
-      const Y = p.vertices.y;
+      // The columns read at each access: the cuts' `ins` calls below may grow the vertex table, which replaces them
+      // (C-0286 (4); round S18, LINE 7 (c)).
+      const X = (v: number): number => p.vertices.x[v];
+      const Y = (v: number): number => p.vertices.y[v];
       const spine = spineVertices(s.value.placed);
-      const before = new Set<string>(spine.map((v) => `${X[v]},${Y[v]}`));
+      const before = new Set<string>(spine.map((v) => `${X(v)},${Y(v)}`));
       const cum: number[] = [0];
       for (let i = 1; i < spine.length; i++) {
-        const d = Math.sqrt((X[spine[i]] - X[spine[i - 1]]) ** 2 + (Y[spine[i]] - Y[spine[i - 1]]) ** 2);
+        const d = Math.sqrt((X(spine[i]) - X(spine[i - 1])) ** 2 + (Y(spine[i]) - Y(spine[i - 1])) ** 2);
         segs.push(d);
         cum.push(cum[i - 1] + d);
       }
@@ -382,11 +384,11 @@ describe('the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry win
         const a = spine[i - 1];
         const b = spine[i];
         const t = (at - cum[i - 1]) / (cum[i] - cum[i - 1]);
-        const ex = X[a] + t * (X[b] - X[a]);
-        const ey = Y[a] + t * (Y[b] - Y[a]);
+        const ex = X(a) + t * (X(b) - X(a));
+        const ey = Y(a) + t * (Y(b) - Y(a));
         const len = cum[i] - cum[i - 1];
-        const nx = (-(Y[b] - Y[a]) / len) * side;
-        const ny = ((X[b] - X[a]) / len) * side;
+        const nx = (-(Y(b) - Y(a)) / len) * side;
+        const ny = ((X(b) - X(a)) / len) * side;
         side = -side;
         const c = ins(tx(p, 2), [[ex + 600 * nx + 37 * (rnd() - 0.5), ey + 600 * ny + 37 * (rnd() - 0.5)], [ex, ey]], [{ role: 'way', entity: `way:cut${seed}:${endpoints}` }]);
         expect(c.ok).toBe(true);
@@ -394,7 +396,7 @@ describe('the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry win
         endpoints += 1;
         const v = c.value.placed[1];
         expect(isVertexLive(p, v)).toBe(true);
-        if (before.has(`${X[v]},${Y[v]}`)) moves.push(Math.sqrt((X[v] - ex) ** 2 + (Y[v] - ey) ** 2));
+        if (before.has(`${X(v)},${Y(v)}`)) moves.push(Math.sqrt((X(v) - ex) ** 2 + (Y(v) - ey) ** 2));
         shortest = Math.min(shortest, shortestAt(p, v));
       }
       expect(allProblems(p)).toEqual([]);

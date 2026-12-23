@@ -8,8 +8,14 @@
 //   (B) every point of every segment the op routed lies within the bound of the edges carrying the chain's row.
 //
 // Both follow from the per-segment bound (each route lies inside its segment's band, and covers it), so a breach of
-// either is a commit out of bound. The segments the op routed are step 1's points taken run by run, a point whose
-// vertex equals the previous one's skipped (step 2's merge), a closed run closed (§3.6 steps 1 – 2). (A) is exact on
+// either is a commit out of bound. The segments the op routed are step 1's points taken run by run, a closed run closed
+// (§3.6 steps 1 – 2). Consecutive points of a run whose vertices are equal are a GROUP (step 2's merge, or an attraction
+// of one point onto another's vertex; a closed run's last group joined to its first when they are one vertex): the op's
+// steps are the consecutive group pairs, and a closed run's last to first when it has more than one group. The committed
+// arena does not say from which member of a group the op routed, so (Q226, round S18) (A) takes a route vertex as in
+// bound when it is within the bound of a segment between ANY member of one group and ANY member of the next, and (B)
+// calls a step a breach only when EVERY such segment of it is one (the least-far named): the tightest reading that never
+// calls a lawful commit a breach. A chain with no merged group is judged by its segments as they are. (A) is exact on
 // lattice points (integer squares and dot products); (B) samples the segment, refining an interval until the distance's
 // Lipschitz bound clears it (|d(s) − d(s′)| ≤ |s − s′|) or it is 0.01 cm long, and fails only on a sampled point beyond
 // the bound (1e-9 cm of float noise allowed) — a necessary condition, never stricter than the ruling.
@@ -38,12 +44,20 @@ export function chainEdges(p: Plat, entity: string): [number, number, number, nu
   return out;
 }
 
+/** One step the op routed: from one group of a run's points to the next, each group on one vertex (the file comment). */
+export interface RoutedStep {
+  readonly from: VertexId;
+  readonly to: VertexId;
+  /** The input segments between any point of the first group and any of the second, in the points' order. */
+  readonly segs: readonly (readonly [P2, P2])[];
+}
+
 /**
- * The input segments a committed chain's op routed: step 1's points (`decimate`) run by run, each segment between two
- * consecutive points whose vertices (`placed`, per input point) differ — a point on the previous point's vertex merged
- * into it — and a closed run's closing segment.
+ * The steps a committed chain's op routed, run by run: step 1's points (`decimate`), the consecutive ones whose vertices
+ * (`placed`, per input point) are equal one group, and the steps between the groups in order — a closed run's last group
+ * joined to its first when they are one vertex, and its closing step when it has more than one group.
  */
-export function routedSegments(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[]): [P2, P2][] {
+export function routedRuns(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[]): { readonly closed: boolean; readonly steps: RoutedStep[] }[] {
   const d = decimate(insertTx(p, level), points.map(([x, y]) => ({ x, y })), cls, opts);
   if (!d.ok) throw new Error(`fidelity: step 1 refused a committed chain (${d.code})`);
   const dec = d.value;
@@ -51,21 +65,26 @@ export function routedSegments(p: Plat, level: Level, cls: 'mandatory' | 'option
   dec.of.forEach((j, i) => {
     vertexOf[j] = placed[i];
   });
-  const out: [P2, P2][] = [];
-  const at = (j: number): P2 => [dec.points[j].x, dec.points[j].y];
-  for (const run of dec.runs) {
-    let prev = -1;
-    let prevIdx = -1;
+  return dec.runs.map((run) => {
+    const groups: { v: VertexId; pts: P2[] }[] = [];
     for (const j of run.vertices) {
-      const v = vertexOf[j];
-      if (prev >= 0 && v === prev) continue;
-      if (prev >= 0) out.push([at(prevIdx), at(j)]);
-      prev = v;
-      prevIdx = j;
+      const at: P2 = [dec.points[j].x, dec.points[j].y];
+      const last = groups[groups.length - 1];
+      if (last !== undefined && last.v === vertexOf[j]) last.pts.push(at);
+      else groups.push({ v: vertexOf[j], pts: [at] });
     }
-    if (run.closed && prev >= 0 && prev !== vertexOf[run.vertices[0]]) out.push([at(prevIdx), at(run.vertices[0])]);
-  }
-  return out;
+    if (run.closed && groups.length > 1 && groups[0].v === groups[groups.length - 1].v) {
+      const tail = groups.pop() as { v: VertexId; pts: P2[] };
+      groups[0].pts.unshift(...tail.pts);
+    }
+    const steps: RoutedStep[] = [];
+    for (let i = 0; i < groups.length - (run.closed && groups.length > 1 ? 0 : 1); i++) {
+      const g = groups[i];
+      const h = groups[(i + 1) % groups.length];
+      steps.push({ from: g.v, to: h.v, segs: g.pts.flatMap((a) => h.pts.map((b) => [a, b] as const)) });
+    }
+    return { closed: run.closed, steps };
+  });
 }
 
 /** Is the lattice point q within the bound of the segment a–b (exact)? */
@@ -121,10 +140,12 @@ export function farthestFromEdges(a: P2, b: P2, edges: readonly (readonly [numbe
 
 /**
  * The fidelity bound's breaches on a committed chain (empty when it holds): (A) a vertex of the chain's edges beyond the
- * bound of every routed segment, (B) a routed segment with a sampled point beyond the bound of the chain's edges.
+ * bound of every segment of every routed step, (B) a routed step every segment of which has a sampled point beyond the
+ * bound of the chain's edges, its least-far segment named.
  */
 export function fidelityProblems(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[], entity: string): string[] {
-  const segs = routedSegments(p, level, cls, points, opts, placed);
+  const steps = routedRuns(p, level, cls, points, opts, placed).flatMap((run) => run.steps);
+  const segs = steps.flatMap((st) => st.segs);
   const edges = chainEdges(p, entity);
   const out: string[] = [];
   if (segs.length === 0) return out;
@@ -137,8 +158,18 @@ export function fidelityProblems(p: Plat, level: Level, cls: 'mandatory' | 'opti
       if (!segs.some(([a, b]) => pointWithin(x, y, a, b))) out.push(`(A) the route vertex (${x}, ${y}) stands beyond ${FIDELITY_CM.toFixed(2)} cm of every segment of ${entity}`);
     }
   }
-  for (const [a, b] of segs) {
-    const far = farthestFromEdges(a, b, edges);
+  for (const st of steps) {
+    let least: readonly [P2, P2] = st.segs[0];
+    let far = Infinity;
+    for (const seg of st.segs) {
+      const d = farthestFromEdges(seg[0], seg[1], edges);
+      if (d < far) {
+        far = d;
+        least = seg;
+      }
+      if (far <= FIDELITY_CM + 1e-9) break;
+    }
+    const [a, b] = least;
     if (far > FIDELITY_CM + 1e-9) out.push(`(B) the segment (${a[0]}, ${a[1]})–(${b[0]}, ${b[1]}) of ${entity} reaches ${far.toFixed(1)} cm from its route`);
   }
   return out;

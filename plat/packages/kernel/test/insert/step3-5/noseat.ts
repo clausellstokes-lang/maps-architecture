@@ -12,10 +12,8 @@
 //   All three empty, no landing of c keeps the bound: the endpoint fallback is the only landing step 2 has, and a route
 //   from it leaves the bound — the refusal is the design's own (§3.6 *The fidelity bound*: "no route keeps clearance").
 //
-// noSeatS (class S): for a chain segment a → b crossing level-≤ n runs, every crossed run spans the bound region of the
-//   segment (both its ends beyond the bound of the segment) and holds no seat within the bound of the SEGMENT (a lattice
-//   point on it keeping (ii) / (iii), as (a)), and no vertex of any level on a route of level ≤ n lies within that bound —
-//   so every in-bound route must cross each such run and no crossing can be placed within the bound.
+// (Round S15's second certificate, noSeatS over one segment's crossed runs, was withdrawn in round S18: it read TRUE on
+// integrated-751 and flat-16, which have a lawful route. certificate.ts / certifyChain.ts certify a chain.)
 import { edgeLevel, isHalfEdgeLive, isVertexLive, outgoing, type Plat } from '../../../src/arena/index.js';
 import { LATTICE } from '../../../src/num/index.js';
 
@@ -118,81 +116,4 @@ export function seatsOf(p: Plat, n: number, c: P2, bound2: number = BOUND_SQ): S
 export function noSeat(p: Plat, n: number, c: P2, bound2: number = BOUND_SQ): boolean {
   const s = seatsOf(p, n, c, bound2);
   return s.seats.length === 0 && s.free.length === 0 && s.vertices.length === 0;
-}
-
-export interface SeatReportS {
-  /** The level-≤ n edges the input segment crosses properly. */
-  readonly crossed: number;
-  /** Crossed edges with an end within the bound of the segment (the run does not span the bound region). */
-  readonly notSpanning: string[];
-  /** Lattice points on a crossed edge within the bound of the segment keeping (ii) / (iii). */
-  readonly seats: string[];
-  /** Vertices of any level on a route of level ≤ n within the bound of the segment. */
-  readonly vertices: string[];
-}
-
-/**
- * The class-S certificate's measures for the input segment a → b at level n (`noSeatS`: crossed > 0 and the three lists
- * empty): every crossed run spans the bound region and holds no seat within it, and no route vertex lies within it.
- */
-export function seatsOfSegment(p: Plat, n: number, a: P2, b: P2, bound2: number = BOUND_SQ): SeatReportS {
-  const X = p.vertices.x;
-  const Y = p.vertices.y;
-  const { verts, edges } = live(p);
-  const at = (v: number): P2 => ({ x: X[v], y: Y[v] });
-  const within = (q: P2): boolean => segD2(q, a, b) <= bound2;
-  const orient = (u: P2, w: P2, q: P2): number => (w.x - u.x) * (q.y - u.y) - (w.y - u.y) * (q.x - u.x);
-  const crosses = (u: P2, w: P2): boolean => {
-    const o1 = orient(u, w, a);
-    const o2 = orient(u, w, b);
-    const o3 = orient(a, b, u);
-    const o4 = orient(a, b, w);
-    return ((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0));
-  };
-  const crossed = edges.filter((e) => e.level <= n && crosses(at(e.u), at(e.w)));
-  const notSpanning = crossed.filter((e) => within(at(e.u)) || within(at(e.w))).map((e) => `${X[e.u]},${Y[e.u]}-${X[e.w]},${Y[e.w]}`);
-  const R = Math.ceil(Math.sqrt(bound2));
-  const reach2 = (R + MIN + 2) * (R + MIN + 2);
-  const nearV = verts.filter((v) => segD2(at(v), a, b) <= reach2);
-  const nearE = edges.filter((e) => Math.min(segD2(at(e.u), a, b), segD2(at(e.w), a, b), segD2(a, at(e.u), at(e.w)), segD2(b, at(e.u), at(e.w))) <= reach2 || crosses(at(e.u), at(e.w)));
-  const seats: string[] = [];
-  for (const e of crossed) {
-    const u = at(e.u);
-    const w = at(e.w);
-    const dx = w.x - u.x;
-    const dy = w.y - u.y;
-    const l2 = dx * dx + dy * dy;
-    const steps = Math.ceil(Math.sqrt(l2));
-    const seen = new Set<string>();
-    for (let k = 1; k < steps; k += 1) {
-      const fx = u.x + (dx * k) / steps;
-      const fy = u.y + (dy * k) / steps;
-      for (const x of [Math.floor(fx), Math.ceil(fx)]) {
-        for (const y of [Math.floor(fy), Math.ceil(fy)]) {
-          const key = `${x},${y}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
-          const q = { x, y };
-          if (!within(q)) continue;
-          const dot = (x - u.x) * dx + (y - u.y) * dy;
-          if (dot <= 0 || dot >= l2) continue;
-          const o = dx * (y - u.y) - dy * (x - u.x);
-          if (o * o > HOT * HOT * l2) continue;
-          if ((x - u.x) ** 2 + (y - u.y) ** 2 < MIN * MIN || (x - w.x) ** 2 + (y - w.y) ** 2 < MIN * MIN) continue;
-          if (!nearV.every((v) => v === e.u || v === e.w || (X[v] - x) ** 2 + (Y[v] - y) ** 2 >= MIN * MIN)) continue;
-          if (!nearE.every((f) => f === e || f.u === e.u || f.u === e.w || f.w === e.u || f.w === e.w || segD2(q, at(f.u), at(f.w)) >= MIN * MIN)) continue;
-          seats.push(key);
-        }
-      }
-    }
-  }
-  const onRoute = (v: number): boolean => outgoing(p, v).some((h) => edgeLevel(p, h) <= n);
-  const vertices = nearV.filter((v) => within(at(v)) && onRoute(v) && !((X[v] === a.x && Y[v] === a.y) || (X[v] === b.x && Y[v] === b.y))).map((v) => `${X[v]},${Y[v]}`);
-  return { crossed: crossed.length, notSpanning, seats, vertices };
-}
-
-/** noSeatS: the input segment crosses at least one level-≤ n run, every crossed run spans the bound region and has no seat within it, and no route vertex stands within it. */
-export function noSeatS(p: Plat, n: number, a: P2, b: P2, bound2: number = BOUND_SQ): boolean {
-  const s = seatsOfSegment(p, n, a, b, bound2);
-  return s.crossed > 0 && s.notSpanning.length === 0 && s.seats.length === 0 && s.vertices.length === 0;
 }

@@ -18,7 +18,7 @@ import type { Level } from '../../../src/types/index.js';
 import { suiteEnv, suiteReport } from '../../../src/invariants/index.js';
 import { tx as txn } from '../../../src/tx/index.js';
 import { spec } from '../../tx/support.js';
-import { allProblems, contentPrint, edgeRows, framed, halfEdgeBetween, indexed, ins, liveEdges, liveVertices, pt, rowTexts, tx, vertexAtPoint } from './support.js';
+import { allProblems, contentPrint, edgeRows, framed, generator, halfEdgeBetween, indexed, ins, intIn, liveEdges, liveVertices, pt, rowTexts, tx, vertexAtPoint } from './support.js';
 
 /** How many live edges join the two lattice points (never more than one, §3.10). */
 function edgesBetween(p: Plat, a: [number, number], b: [number, number]): number {
@@ -644,5 +644,43 @@ describe('S15: step 3\'s fifth-pass gates on constructed arenas (attractStretch;
   it('S-ANGLE: a piece at A 30° off the segment (U (2 520, 2 300)) — no stretch under r8: the corner at A is kept', () => {
     const { p, a, b } = endArena([2520, 2300]);
     expect(kindOf(attractStretch(ctxAt(p, r8(a)), a, b, new Set()))).toBe('none');
+  });
+});
+
+// Round S18 (LINE 5, S-ANCH / S-PLAIN): r8's second reading was r8 anchored to the input segment with the bound's reach. In
+// the fifth pass step 3 passes over every contact beyond the bound of the input segment already (`beyondFifth`, at each of
+// `attractStretch`'s three contacts: a vertex, a stretch's join and leave, a contact point), and an anchor of that reach
+// makes the same test at the same three places, so the two readings were one and the anchored was removed. Held here: over
+// random arenas and segments, each with an input segment of its own, the anchor changes no answer in the fifth pass —
+// and does outside it, where nothing else reads the input segment (the control).
+describe('LINE 5 (round S18): in the fifth pass an anchor of the bound\'s reach changes no step-3 contact (r8 read once)', () => {
+  it('2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass', () => {
+    let contacts = 0;
+    let moved = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const rnd = generator(seed * 7919);
+      const p = framed(4000);
+      const near = (): [number, number] => [intIn(rnd, 1500, 2500), intIn(rnd, 1500, 2500)];
+      for (let i = 0; i < 8; i++) ins(tx(p, 0), [near(), near()], [{ role: 'invisible', entity: `arr:s${i}` }]);
+      const vs = liveVertices(p).filter((v) => p.vertices.x[v] > 0 && p.vertices.x[v] < 4000);
+      for (let k = 0; k < 50; k++) {
+        const a = vs[intIn(rnd, 0, vs.length - 1)];
+        const b = vs[intIn(rnd, 0, vs.length - 1)];
+        if (a === b) continue;
+        const t = tx(p, 0);
+        const off = (v: VertexId): { x: number; y: number } => ({ x: p.vertices.x[v] + intIn(rnd, -70, 70), y: p.vertices.y[v] + intIn(rnd, -70, 70) });
+        const seg = { a: lattice(off(a).x, off(a).y), b: lattice(off(b).x, off(b).y) };
+        const c: ChainCtx = { tx: t, p, n: 0, cls: 'mandatory', rows: [], warnings: [], journal: chainJournal(t), pairsFrom: 0, txPairsFrom: 0, maxPass: 0, strict: false, undo: [] };
+        const answer = (over: Partial<ChainCtx>): string => JSON.stringify(attractStretch({ ...c, ...over }, a, b, new Set()));
+        const anchor = { ...seg, reach: Math.sqrt(FIDELITY_SQ) };
+        const plain = answer({ fifth: { ...seg } });
+        expect(answer({ fifth: { ...seg }, anchor })).toBe(plain);
+        if (plain !== answer({ fifth: null })) moved += 1;
+        if (!plain.includes('null')) contacts += 1;
+        expect(answer({ anchor })).toBe(plain);
+      }
+    }
+    expect(contacts).toBeGreaterThan(200);
+    expect(moved).toBeGreaterThan(20);
   });
 });
