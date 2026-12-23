@@ -6,7 +6,7 @@
 // rung'.
 import { LATTICE } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import { cutCells, planCut, portalReach, type KerbFace, type KerbPortal, type KerbSpine } from '../../../src/infill/planner.js';
+import { cutCells, planCut, portalReach, type KerbFace, type KerbPortal, type KerbSpine, type XY } from '../../../src/infill/planner.js';
 import { lengthAt, pointAtLength } from '../../../src/infill/sides.js';
 import { asCut, CTX, dot, FACES, norm, ring, spineBeside, streamsFor, sub, unitV, withSpines } from './support.js';
 
@@ -48,6 +48,19 @@ describe('step 7: the ends extended to the crossed spine', () => {
       expect(Math.abs(leg.x * ext.y - leg.y * ext.x)).toBeLessThan(1e-6);
       expect(dot(leg, ext)).toBeGreaterThan(299);
       expect(dot(leg, ext)).toBeLessThan(310);
+    }
+  });
+
+  it('of two spines met at one distance the end takes the first listed', () => {
+    const base = withSpines([[0, 0], [12000, 0], [12000, 7000], [0, 7000]]);
+    const spines = base.spines ?? [];
+    for (let seed = 1; seed <= 10; seed += 1) {
+      const alone = asCut(planCut(base, CTX, streamsFor(seed)));
+      // The four spines listed twice: every end meets two at the same distance.
+      const twice = asCut(planCut({ rings: base.rings, spines: [...spines, ...spines] }, CTX, streamsFor(seed)));
+      expect(twice.cut.ends.map((e) => e.kind)).toEqual(['spine', 'spine']);
+      expect(twice.cut.ends).toEqual(alone.cut.ends);
+      expect(Math.max(...twice.cut.ends.map((e) => e.index))).toBeLessThan(spines.length);
     }
   });
 
@@ -433,6 +446,59 @@ describe('step 7: the portal-gap slide', () => {
         expect(portalReach(cells, { at, laneWidthCm: lane, pastCm: gap - 0.5 }, mine)).toBe(floor);
       }
     });
+  });
+
+  it('reads a split street as the new street it is: the portal\'s length is kept by the array of its points', () => {
+    // The south street split: its ends and its portal stand, its first stretch now goes round a corner, so the portal's
+    // length along it grows by some metres. The plan is the one the same street gives in arrays never seen before.
+    let n = 0;
+    for (let seed = 1; seed <= 25; seed += 1) {
+      const end = asCut(planCut(deep([]), ctx, streamsFor(seed))).cut.ends[0].point;
+      const portals: KerbPortal[] = [{ at: { x: Math.round(end.x) - 100, y: -300 }, laneWidthCm: 400 }];
+      const f = deep([]);
+      const [a, b] = [{ x: -2000, y: -300 }, { x: W + 2000, y: -300 }];
+      const plan = (points: XY[]) => {
+        const spines = (f.spines ?? []).slice();
+        spines[0] = { points, halfWidthCm: 300, bounding: true, portals };
+        return planCut({ rings: f.rings, spines }, ctx, streamsFor(seed));
+      };
+      const first = plan([a, b]);
+      expect(asCut(first).cut.ends[0].slidCm).toBeGreaterThan(0);
+      const split = plan([a, { x: -1500, y: -1300 }, { x: -1000, y: -300 }, b]);
+      expect(asCut(split).cut.ends[0].slidCm).toBeGreaterThan(0);
+      expect(norm(sub(asCut(split).cut.ends[0].point, asCut(first).cut.ends[0].point))).toBeLessThan(1e-6);
+      n += 1;
+    }
+    expect(n).toBe(25);
+  });
+
+  it('measures a street\'s portals once, however many plans read the street', () => {
+    // The street's points count their reads. The second plan of the face asks every question again but the portals' lengths.
+    let reads = 0;
+    const point = (x: number, y: number): XY => ({
+      get x() {
+        reads += 1;
+        return x;
+      },
+      get y() {
+        reads += 1;
+        return y;
+      },
+    });
+    const south = [point(-2000, -300), point(9000, -300), point(W + 2000, -300)];
+    const portals: KerbPortal[] = [1000, 21_000, 39_000].map((x) => ({ at: { x, y: -300 }, laneWidthCm: 400 }));
+    const f = deep([]);
+    const face: KerbFace = { rings: f.rings, spines: [{ points: south, halfWidthCm: 300, bounding: true, portals }, ...(f.spines ?? []).slice(1)] };
+    const count = (ask: () => unknown): number => {
+      reads = 0;
+      ask();
+      return reads;
+    };
+    const first = count(() => planCut(face, ctx, streamsFor(1)));
+    const again = count(() => planCut(face, ctx, streamsFor(1)));
+    const one = count(() => lengthAt(south, portals[0].at));
+    expect(one).toBeGreaterThan(0);
+    expect(first - again).toBe(portals.length * one);
   });
 
   it('slides the far end too', () => {
