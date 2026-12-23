@@ -820,7 +820,7 @@
    "name": "G18",
    "session": "session_01FE9mEv6KaNHUZpJpELCmMR",
    "what": "gate main6-p1of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
-   "state": "running since 07:19Z"
+   "state": "done 2026-12-23 09:40Z: main6-p1of3 @ fdc2be31, declared reds and the two trims of Q296; archived"
   },
   {
    "name": "G19",

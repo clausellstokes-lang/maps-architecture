@@ -26,7 +26,6 @@
 |---|---|---|---|
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
-| G18 | session_01FE9mEv6KaNHUZpJpELCmMR | gate main6-p1of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1) | running since 07:19Z |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
 
