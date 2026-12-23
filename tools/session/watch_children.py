@@ -68,7 +68,7 @@ def main():
         table = json.loads(out)
     silent = int(table.get('silent_minutes', 90)) * 60
     terminal = int(table.get('terminal_minutes', 45)) * 60
-    kids = [k for k in table.get('children', []) if not str(k.get('state', '')).startswith(('landed', 'done'))]
+    kids = [k for k in table.get('children', []) if not str(k.get('state', '')).startswith(('landed', 'done', 'rests'))]
     alerts = []
     stamp = time.strftime('%Y-%m-%d %H:%MZ', time.gmtime(now))
     for k in kids:

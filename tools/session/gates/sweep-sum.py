@@ -5,7 +5,7 @@ usage: sweep-sum.py reds <seed dir> <tree's plat dir>            -> the red test
            as counts by row (the table below), each with how many were red again when the file ran ALONE on one worker
            at the same seed — and one line per NEW red with the same reading (RED AGAIN alone: a red of the seed or of
            every seed; GREEN alone: a load flake). Every red in full goes to <seed dir>/reds.txt.
-The table is the head's declared reds at 2026-12-22 (docs/HANDOFF.md, THE DECLARED REDS OF THE HEAD; the same list stands in tools/session/
+The table is the head's declared reds at 2026-12-23 (docs/HANDOFF.md, THE DECLARED REDS OF THE HEAD; the same list stands in tools/session/
 compose_entry.py and in launch-spec.md); bring it up to date when a row closes — a stale tag only mislabels a line, it hides nothing: every red is printed."""
 import glob
 import json
@@ -18,20 +18,20 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('packages/kernel/test/arr/bands/dryrun.test.ts', 'held cycle runs along', 'Q152'),
     ('packages/kernel/test/arr/bands/hardening-s15.test.ts', 'network 561', 'Q152'),
     ('packages/kernel/test/arr/bands/restage.test.ts', 'restaged read', 'Q152'),
-    ('packages/kernel/test/arr/bands/derived.test.ts', 'straight lanes', 'Q191 (seed-dependent)'),
-    ('packages/kernel/test/arr/bands/derived.test.ts', 'bent lanes and slits', 'Q191 (seed-dependent)'),
-    ('packages/testkit/test/kernel/arr-bands/agreement-tilerings.test.ts', '', 'Q206 (seed-dependent)'),
-    ('packages/kernel/test/arr/booleans-buffers/buffer.test.ts', '', 'Q211 (seed-dependent)'),
-    ('packages/testkit/test/kernel/arr-booleans-buffers/agreement-buffer.test.ts', '', 'Q212 (seed-dependent)'),
+    ('packages/kernel/test/arr/bands/derived.test.ts', 'bent lanes and slits', 'Q191 (full strength, seeds 2 and 4)'),
+    ('packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts', 'the built blocks and the bands', 'Q282 (seed-dependent)'),
+    ('packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts', 'a dead-end spine on a spine-less boundary', 'Q282 (seed-dependent, its second seed)'),
     ('packages/kernel/test/insert/step3-5/bfuzz.test.ts', 'a mandatory random chain', 'Q226 (seed-dependent; the judge)'),
     ('packages/kernel/test/warp/bfuzz.test.ts', 'every committed step valid', 'Q263 (seed-dependent)'),
     ('packages/layout/test/growth/s5cd/growth.test.ts', 'on a bent arterial', 'Q229 (the five-second default)'),
     ('packages/layout/test/siting/lattice.test.ts', 'on flat ground away from the plaza', 'Q229 (the five-second default)'),
+    ('packages/kernel/test/facade/stubs.test.ts', 'is a refused row', 'Q229 (the five-second default)'),
     ('bench/test/calibrate/', '', 'J176 (reference machine)'),
     ('bench/test/host/', '', 'J176 (reference machine)'),
     ('bench/test/timing/', '', 'J176 (reference machine)'),
     ('bench/test/site/summary.test.ts', '', 'J772 (7) (the canary)'),
-    ('packages/layout/test/enceinte/s5seeds.test.ts', 'later rungs', 'Q202 (full strength only)'),
+    ('packages/layout/test/growth/s5ab/q173.test.ts', '', "Q173's old pins (until M0-c-04 S7)"),
+    ('packages/layout/test/growth/s5ab/held.test.ts', '', "Q173's old pins (until M0-c-04 S7)"),
 ]
 
 

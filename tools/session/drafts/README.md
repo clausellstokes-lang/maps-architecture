@@ -1,7 +1,7 @@
 # Drafts of the managing seat
 
 Text that is written but cannot be committed where it belongs yet, kept here so that it survives a restart of the
-container and a change of account (the scratch directory survives neither a fresh session nor another account).
+container and a change of session (the scratch directory survives neither a fresh session nor another session).
 
 - (No ledger row is in draft at this writing: J794, J795 and J805 were written at their gates and their scripts removed.
   A landing that waits on a gate gets its row drafted here as a script in their form.)
