@@ -1,0 +1,91 @@
+
+== K relief-60: 30 towns, 0 refused
+   detour   1.13 (1.09-1.18)
+   swing    0.14 (0.12-0.17)
+   through  1.12 (1.09-1.16)
+   round    0.83 (0.78-0.85)
+   long     1.42 (1.30-1.63)
+   off      0.22 (0.14-0.33)
+   order    0.10 (0.07-0.13)
+   worst    1.46 (1.36-1.65)
+   T        0.98 (0.97-1.00)
+   axis     country 0.35, in town 0.29
+   gap      middle 305.00 (270.75-342.50)  least 108
+   walls 54  gates 353  one-walled 6
+   S3 ms    3723.50 (2777.25-5058.00)  most 7869
+   gate outward over 10: 1 towns: relief-60 15 1
+   road over 1.6: 4 towns: relief-60 12 1, relief-60 17 1, relief-60 21 1, relief-60 24 1
+   gates under 60 m apart: 1 towns: relief-60 16 [59]
+
+== all but A : 90 towns, 0 refused
+   detour   1.16 (1.10-4.12)
+   swing    0.17 (0.12-0.56)
+   through  1.13 (1.08-1.42)
+   round    0.83 (0.80-0.87)
+   long     1.47 (1.24-1.65)
+   off      0.28 (0.20-0.51)
+   order    0.08 (0.06-0.12)
+   worst    1.69 (1.43-4.42)
+   T        0.99 (0.98-1.00)
+   axis     country 0.31, in town 0.31
+   gap      middle 315.00 (270.75-358.75)  least 22
+   walls 154  gates 928  one-walled 26
+   S3 ms    4617.00 (3316.75-7485.50)  most 15670
+
+== K relief-60c: 30 towns, 0 refused
+   detour   1.12 (1.09-1.16)
+   swing    0.14 (0.11-0.16)
+   through  1.10 (1.06-1.14)
+   round    0.82 (0.80-0.84)
+   long     1.52 (1.28-1.66)
+   off      0.22 (0.17-0.27)
+   order    0.09 (0.06-0.15)
+   worst    1.51 (1.35-1.69)
+   T        0.98 (0.97-1.00)
+   axis     country 0.34, in town 0.32
+   gap      middle 308.00 (272.00-337.00)  least 22
+   walls 51  gates 338  one-walled 9
+   S3 ms    3711.00 (3124.25-4776.75)  most 8385
+   plain trace used: 1 towns: relief-60c 15 ['wet side at 78121,5180']
+   street off a gate: 1 towns: relief-60c 23 2
+   gate outward over 10: 3 towns: relief-60c 11 1, relief-60c 15 5, relief-60c 23 1
+   corner over 60: 2 towns: relief-60c 16 1, relief-60c 20 1
+   road over 1.6: 7 towns: relief-60c 5 2, relief-60c 9 1, relief-60c 8 1, relief-60c 16 1, relief-60c 17 1, relief-60c 21 1, relief-60c 24 1
+   walls under 60 m apart: 1 towns: relief-60c 20 22
+
+== K relief-3000: 20 towns, 0 refused
+   detour   4.25 (4.01-4.80)
+   swing    0.64 (0.56-0.68)
+   through  1.70 (1.32-2.42)
+   round    0.88 (0.85-0.90)
+   long     1.26 (1.21-1.59)
+   off      0.60 (0.49-0.80)
+   order    0.07 (0.06-0.09)
+   worst    5.12 (4.52-5.76)
+   T        0.99 (0.98-0.99)
+   axis     country 0.27, in town 0.32
+   gap      middle 354.00 (305.00-411.00)  least 149
+   walls 33  gates 165  one-walled 7
+   S3 ms    8056.00 (6452.00-10124.25)  most 15371
+   street off a gate: 2 towns: relief-3000 6 1, relief-3000 16 1
+   gate outward over 10: 1 towns: relief-3000 15 1
+   road over 1.6: 20 towns: relief-3000 1 4, relief-3000 2 4, relief-3000 4 4, relief-3000 5 6, relief-3000 3 4, relief-3000 6 5, relief-3000 7 8, relief-3000 10 5, relief-3000 11 2, relief-3000 9 3, relief-3000 8 3, relief-3000 12 8, relief-3000 14 4, relief-3000 15 8, relief-3000 13 8, relief-3000 16 6, relief-3000 18 5, relief-3000 17 7, relief-3000 19 6, relief-3000 20 8
+   gates under 60 m apart: 6 towns: relief-3000 5 [33], relief-3000 6 [1], relief-3000 8 [6], relief-3000 14 [43], relief-3000 13 [1], relief-3000 16 [1]
+
+== K relief-3000c: 10 towns, 0 refused
+   detour   4.26 (4.20-4.57)
+   swing    0.61 (0.58-0.66)
+   through  1.66 (1.22-2.12)
+   round    0.86 (0.83-0.87)
+   long     1.57 (1.48-1.63)
+   off      0.60 (0.43-0.80)
+   order    0.07 (0.05-0.09)
+   worst    4.60 (4.40-5.17)
+   T        0.99 (0.98-0.99)
+   axis     country 0.27, in town 0.31
+   gap      middle 355.50 (282.00-397.50)  least 153
+   walls 16  gates 72  one-walled 4
+   S3 ms    8177.00 (7162.00-9218.75)  most 15670
+   street off a gate: 1 towns: relief-3000c 6 1
+   road over 1.6: 10 towns: relief-3000c 1 4, relief-3000c 2 4, relief-3000c 5 6, relief-3000c 4 4, relief-3000c 6 5, relief-3000c 3 4, relief-3000c 7 8, relief-3000c 10 5, relief-3000c 8 2, relief-3000c 9 3
+   gates under 60 m apart: 2 towns: relief-3000c 5 [33], relief-3000c 6 [1]
