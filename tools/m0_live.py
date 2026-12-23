@@ -3,7 +3,7 @@
 Prints one JSON line: M0 live seats (latest 'started' per label with no result AND a transcript written in the
 last 10 minutes), whether a steward/integration seat is live, available memory (MiB) and the 1-minute load."""
 import json, os, sys, time
-ROOT = '/home/cstokes111/Maps'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def probe():
     runs = json.load(open(os.path.join(ROOT, 'docs', 'ACTIVE-RUN.json'))).get('runs', [])
     live, now = [], time.time()

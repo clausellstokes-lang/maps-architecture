@@ -14,7 +14,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const DIR = 'docs/validation/coherence'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const FABLE_MODEL = ARGS.fableModel || 'opus'
@@ -24,7 +24,7 @@ const MAX_LANES = ARGS.maxLanes || 4
 const MAX_REPAIR = ARGS.maxRepairRounds || 1
 const DATE = ARGS.date || '2026-09-28'
 const FFILE = ARGS.fFile || 'docs/AMENDMENTS-2026-09-28f.md'
-const SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence'
+const SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence'
 
 let liveLanes = 0
 const laneQueue = []

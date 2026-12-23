@@ -1,5 +1,5 @@
 {
-  "file": "/Users/cstokes/Desktop/Maps/research/sf/COMPAT-CHECK.md",
+  "file": "/Users/owner/Desktop/Maps/research/sf/COMPAT-CHECK.md",
   "verdict": "seamless-after-fixes",
   "fixes": [
     {"id": "P030", "field": "institutions[].catalogId", "side": "ours", "problem": "00b648c9d's rebuilt catalogue has 281 kinds; the new metropolis kind housing_5000_structures (replacing housing_1000_5000_structures in the metropolis block) has no row in V11's kinds table (l.2672-2677 list two @housing ids), and 44 shelf annotations are stale. CONFIRMED (institutionalCatalog.js:1099, catalogIdForName).", "fix": "V11 kinds table: add `housing_5000_structures` (Infrastructure) | M | `@housing`; regenerate catalogue.<line>.json for the line in use; refresh the 44 shelf annotations (sf-dossier.json catalogDelta.shelfMoves).", "severity": "blocker (for an adapter cut at 00b648c9d: T-V11-2 coversManifest reddens, S2 residential count unbounded); major against the pinned adapter"},

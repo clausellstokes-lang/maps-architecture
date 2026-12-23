@@ -1109,6 +1109,6 @@ C4 0, S1 0 and S2 0. C3 reported 38 hits, 36 of them unreviewed: digit runs, dat
 own records, none of them a reference word list, palette, grammar or identifier. The exit status 1 is that unreviewed
 count. A first run found C4 2: a feature-count list on two lines that matched a corpus list's member set, so those
 lines were reworded. This record is outside the design set, so no allow rows were added.
-`df -h /Users/cstokes`: 15 GiB free before and after. The outputs are 0.36 MB of `MeasureInput` and 32 KB of JSON. No
+`df -h /Users/owner`: 15 GiB free before and after. The outputs are 0.36 MB of `MeasureInput` and 32 KB of JSON. No
 capture folder was made, nothing was deleted, and no git command ran. Long outputs are in the session scratchpad
 (`m1/w05-*.out`).

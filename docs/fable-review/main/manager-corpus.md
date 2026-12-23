@@ -5,12 +5,12 @@ B-corpus-preview/plan, B-corpus-preview/look, B-corpus-preview/history (every PE
 whose id matches the lane's patterns; grep run at the start, six matches, none added since). Sections owned:
 docs/PROGRESS.md (judgment rows, append only), docs/CONFIDENCE.md, partitioned/corpus-preview/. Design corrections
 would be blocks in docs/fable-review/main/blocks-manager-corpus.md — this review needed none (0 blocks; the file says why).
-Re-derivation scripts and their outputs: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/
+Re-derivation scripts and their outputs: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/
 (`mfcg_rederive.py` → `mfcg_rederive.out`; `ftg_degrees.py` → `ftg_degrees.out`, `ftg_degrees_nevervalley.out`;
 `ftg_analyse.out` from research/ftg-capture/analyse_layout.py). Queue statuses and the `> PENDING FABLE REVIEW` marker
 lines are the close seat's to change; this review does not touch them.
 
-Standalone rule kept: nothing outside /Users/cstokes/Desktop/Maps was opened. The corpus itself
+Standalone rule kept: nothing outside /Users/owner/Desktop/Maps was opened. The corpus itself
 (~/Desktop/settlement-engine/map-corpus) is therefore NOT re-readable by this seat; every corpus-side figure below is
 accepted on the lanes' quoted script output and marked so. Everything computed from our own files (the lanes' saved raw
 data under partitioned/corpus-preview/look-data/, the MFCG sweep exports, the two decoded FTG payloads — protobuf data

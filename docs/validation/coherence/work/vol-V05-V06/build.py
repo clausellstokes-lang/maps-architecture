@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # generates docs/validation/coherence/inventory-vol-V05-V06.json and .md from the work store
 import json,re,hashlib,collections,os,sys
-W=os.path.dirname(os.path.abspath(__file__)); ROOT='/Users/cstokes/Desktop/Maps'
+W=os.path.dirname(os.path.abspath(__file__)); ROOT='/Users/owner/Desktop/Maps'
 sys.path.insert(0,W); from terms import TERMS
 OUT=f'{ROOT}/docs/validation/coherence/inventory-vol-V05-V06'
 SRC={'V05':'docs/volumes/V05-sky.md','V06':'docs/volumes/V06-evolution.md'}

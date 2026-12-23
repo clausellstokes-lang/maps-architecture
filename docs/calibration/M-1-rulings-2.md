@@ -327,7 +327,7 @@ size-set layout values (R-41 tests it on slot 6); the METROPOLIS payload size an
 is the generated resident count (R-37 keeps nominal); that the ten-payload `type7` turning band will lie inside the
 declared exception (DC-35 measures it); that four METROPOLIS towns are the right count inside the owner's three to five.
 
-`df -h /Users/cstokes`: 12 GiB free at the start and the end of the first instance, 13 GiB at the continuation (19:35). Outputs: this record; `M-1-plan.md` revision 3;
+`df -h /Users/owner`: 12 GiB free at the start and the end of the first instance, 13 GiB at the continuation (19:35). Outputs: this record; `M-1-plan.md` revision 3;
 `M-1-work.json` revision 3; `research/baselines/plan.py` and the regenerated `plan.json` (`metrics.m-1.json` unchanged);
 `research/baselines/ftg_capture_post.py` (three half widths); `docs/validation/bench/doc_checks.py` (R-38);
 `results/rulings-2.json`; CHECKPOINT and LANDED lines in `docs/lane-events.log`. Not touched: `plat/`, the design, E02 and

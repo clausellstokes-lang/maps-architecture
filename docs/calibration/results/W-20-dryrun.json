@@ -10,7 +10,7 @@
   "mirror": {
     "path": "maps-scratch/filler/w20/plat",
     "isolation": {
-      "command": "find /home/cstokes111/maps-scratch/filler/w20 -type l -lname '/home/cstokes111/Maps*'",
+      "command": "find /home/owner/maps-scratch/filler/w20 -type l -lname '/home/owner/Maps*'",
       "exit": 0,
       "printed": "nothing",
       "note": "390 symlinks in the copy, 0 absolute",

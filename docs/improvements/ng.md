@@ -881,7 +881,7 @@ Creator statements surfaced only in the raw bodies/threads (verified verbatim):
 - C3 "functionalities of the neighbourhood generator and the city generator overlap too much … They look better, but they don't provide more information per square unit" (59046807 body).
 - C4 "I have a couple of ideas on how to improve NG … but since I am planning to exclude this one from the Arcana, it's probably not worth spending time on them." (99067664 body) — NG is abandoned except for transplants.
 - C5 MFCG "Continuous" layout option [STATED, MFCG devlog 34104 thread]: "Every district has a set of parameters affecting its layout … on one side of a street buildings are tiny and on the opposite side buildings are huge. When the 'Continuous' option is checked, the generator tries to change these parameters across districts gradually to avoid abrupt shifts." → the district-SEAM problem is known in the family; its fix is parameter interpolation across districts (evidence for stage-2 seam design).
-- C6 Clean-room consonance: asked for the source to feed an AI assistant, the creator refuses ("they're just going to feed the code to Claude or whatever. No.", watabou-manor/158074424 thread) — consistent with our standing clean-room rule; no weakness, recorded so no future lane asks.
+- C6 Clean-room consonance: asked for the source to feed an AI assistant, the creator refuses ("they're just going to feed the code to Claude or whatever. No.", watabou-manor/158074424 thread) — a wish we follow: his programs are not opened again by any seat (2026-12-23, J866).
 
 ### H10. Our recordings, re-counted for this ledger (captures/neighbourhood/*, no bundle opened)
 

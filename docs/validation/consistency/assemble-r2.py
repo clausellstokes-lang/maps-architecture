@@ -14,7 +14,7 @@
 # scope — see assemble-r2.md §5).
 import difflib, glob, hashlib, json, os, re, sys
 
-ROOT = '/Users/cstokes/Desktop/Maps'
+ROOT = '/Users/owner/Desktop/Maps'
 REPAIRS = sorted(glob.glob(f'{ROOT}/docs/validation/consistency/repair-r2-*.md'))
 FENCE = re.compile(r'^\s*(```|~~~)')
 HEAD = re.compile(r'^(#{1,6})\s+\S')

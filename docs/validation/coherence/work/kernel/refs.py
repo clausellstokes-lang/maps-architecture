@@ -1,5 +1,5 @@
 import re,json,os,glob,collections
-ROOT='/Users/cstokes/Desktop/Maps'
+ROOT='/Users/owner/Desktop/Maps'
 A=open(f'{ROOT}/docs/ARCHITECTURE.md',encoding='utf-8').read()
 L=A.split('\n')
 s=L.index([l for l in L if l.startswith('## §3 ')][0]); e=s+1
@@ -31,5 +31,5 @@ for i,l in enumerate(S3):
 out=[]
 for (k,v),lns in sorted(refs.items()):
     out.append(dict(kind=k,ref=v,lines=sorted(set(lns))))
-json.dump(dict(secnums=sorted(secnums),refs=out),open('/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/kernel/refs.json','w'),indent=0)
+json.dump(dict(secnums=sorted(secnums),refs=out),open('/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/kernel/refs.json','w'),indent=0)
 c=collections.Counter(r['kind'] for r in out); print(c)

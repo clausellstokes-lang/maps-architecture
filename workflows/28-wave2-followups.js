@@ -10,7 +10,7 @@ export const meta = {
 
 // args: { root, scratch, maxLanes (default 2) }
 const ARGS = (typeof args === 'object' && args) ? args : {}
-const ROOT = ARGS.root || '/Users/cstokes/Desktop/Maps'
+const ROOT = ARGS.root || '/Users/owner/Desktop/Maps'
 const SCRATCH = ARGS.scratch || '/tmp/maps-scratch/followups'
 const MODEL = ARGS.model || 'opus'
 const RULE_MODEL = ARGS.ruleModel || 'fable' // J210 (owner 2026-10-05 ~23:20: "feel free to use fable now where appropriate"; J190 lifted)

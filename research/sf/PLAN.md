@@ -20,7 +20,7 @@
 | 8 | `research/sf/SUMMARY.md` (plain language, for the owner; 156 lines) | done 19:53 |
 | 9 | LANDED line in `docs/lane-events.log`; memory `sf-dossier-port-plan.md` written and indexed | done 19:55 |
 
-Scratch: `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/sf/plan/`. No file inside `/Users/cstokes/Desktop/settlement-engine` was written, built or run; the only command against it was `git log -1` (read-only).
+Scratch: `/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/sf/plan/`. No file inside `/Users/owner/Desktop/settlement-engine` was written, built or run; the only command against it was `git log -1` (read-only).
 
 ## 0. The outcome in plain words
 

@@ -8,13 +8,13 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const MAX_LANES = ARGS.maxLanes || 1
 const FABLE_MODEL = ARGS.fableModel || 'fable'
 const OPUS_MODEL = ARGS.opusModel || 'opus'
 const DATE = ARGS.date || '2026-09-27'
-const SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad'
+const SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad'
 const ONLY = Array.isArray(ARGS.only) ? ARGS.only : null
 
 let liveLanes = 0

@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0,'/Users/cstokes/Desktop/Maps/docs/validation/coherence/work/kernel')
+sys.path.insert(0,'/Users/owner/Desktop/Maps/docs/validation/coherence/work/kernel')
 from add import add
 I=[]
 def it(id,kind,sub,st,where,owner,reads=(),used=(),keys=(),**kw):

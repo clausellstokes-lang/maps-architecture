@@ -10,7 +10,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const MODEL = ARGS.model || 'fable'
 const OPUS_MODEL = ARGS.opusModel || 'opus'
@@ -19,7 +19,7 @@ const MAX_REPAIR = ARGS.maxRepairRounds || 10   // a runaway cap only: the pass 
 const DATE = ARGS.date || '2026-09-27'
 const TAG = ARGS.tag || 'final'
 const DIR = `docs/retrovalidation/${TAG}`
-const SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation'
+const SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation'
 let liveLanes = 0
 const laneQueue = []
 const acquireLane = () => new Promise((resolve) => { if (liveLanes < MAX_LANES) { liveLanes++; resolve() } else laneQueue.push(resolve) })

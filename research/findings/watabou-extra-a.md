@@ -1,6 +1,6 @@
 # watabou-extra-a — Patreon posts outside the two collections, older half (33 posts, 2019-07 → 2022-04)
 
-Source root: `/Users/cstokes/Desktop/Maps/research/patreon/watabou-extra/<post_id>/`
+Source root: `/Users/owner/Desktop/Maps/research/patreon/watabou-extra/<post_id>/`
 (`post.md` = title/date/body/links/comments; `images/NN.ext` in marker order, then high-resolution duplicates of the same images.)
 
 Every post body **and** its full comment thread was read. Every distinct image was opened

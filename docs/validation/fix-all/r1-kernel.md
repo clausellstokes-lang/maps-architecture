@@ -14,7 +14,7 @@ calls, the deferrals and Appendix A (the §15.1 parity rows were read by grep fo
 GEO-20, GEO-30 and the minor findings GEO-31–GEO-42, §4–§6). **Read by section:** `docs/validation/redteam-scale.md`
 SCL-1, SCL-2, SCL-11 details and the SCL-22 row; `docs/validation/coverage-audit-vg.md` §2.2–§2.4 and rows VN-120,
 VN-156; `docs/validation/bench/bench_index.out`. **Not opened:** any reference source, captured bundle or findings file
-beyond what the lenses quote (clean room); nothing outside `/Users/cstokes/Desktop/Maps`.
+beyond what the lenses quote (clean room); nothing outside `/Users/owner/Desktop/Maps`.
 
 **Executed (our own arithmetic, no reference code):** `scratchpad/attract_check.py` → `attract_check.out` — vertex
 attraction on Chaikin×2 spines (200 000 cut endpoints): 6.38 % attracted, displacement p50 12.9 cm / p90 23.5 cm / max

@@ -336,4 +336,4 @@ quote-survival counts (110 / 116 / 123 / 134), accepted as their executed script
 **Not done here, by design of the lane:** no edit to `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE-RATIONALE.md` or
 `docs/ARCHITECTURE-VALIDATION.md` (the assembler applies B-1 and runs `doc_checks.py --sections "4"` by the three-copy
 method); no marker replaced and no queue status set (the reconciler's); no bundle opened; nothing outside
-`/Users/cstokes/Desktop/Maps` read.
+`/Users/owner/Desktop/Maps` read.

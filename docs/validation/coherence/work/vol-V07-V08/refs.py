@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # cross-reference census for one volume: volume refs, base refs, f/g items, ids
 import re,sys,json,os,glob,collections
-ROOT='/Users/cstokes/Desktop/Maps/docs'
+ROOT='/Users/owner/Desktop/Maps/docs'
 vol=sys.argv[1]  # e.g. V07
 path=glob.glob(f'{ROOT}/volumes/{vol}-*.md')[0]
 txt=open(path).read().split('\n')
@@ -40,7 +40,7 @@ for i,l in enumerate(txt,1):
     for m in re.finditer(r'\bT-V[0-9]{1,2}-[0-9]+\b',l): out['testref'].append((i,m.group(0)))
     for m in re.finditer(r'\bJ-V[0-9]{1,2}\.[0-9]+\b',l): out['jref'].append((i,m.group(0)))
     for m in re.finditer(r'\b(?:SS|ST|SR[0-9]|TR|TT|TU|TV|TW|TX|SCC|V[0-9]{1,2}C|C[0-9]{1,2}|I110R|SCC-R[0-9]C)-[0-9A-Za-z]+',l): out['critique'].append((i,m.group(0)))
-json.dump(out,open(f'/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0708/refs-{vol}.json','w'))
+json.dump(out,open(f'/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v0708/refs-{vol}.json','w'))
 vr=[x for x in out['volref'] if x[3]!='ok']
 print('volume refs',len(out['volref']),'unresolved',len(vr))
 for x in vr[:60]: print('  UNRES',x)

@@ -80,7 +80,7 @@ drawing/geometry body (380–632) NOT read; `domain/townMap/townLayoutV2.js` typ
 `burgToConfig`, `useMapBridge`, `mapLayerAnalytics`, `fogSessions`, `MapTabShell`.
 
 **Git use:** `git show` and `git log` only (the allowed read-only set). Nothing was written, installed, built or
-run inside `/Users/cstokes/Desktop/settlement-engine`; every output went to `scratchpad/sf/seam/`. No code was
+run inside `/Users/owner/Desktop/settlement-engine`; every output went to `scratchpad/sf/seam/`. No code was
 executed by this lane (no generation was needed — the sibling lanes' generated dossiers suffice).
 
 **Continuation pass (2026-09-27 17:44–, same baseline; CONFIRMED by reading unless marked).** Ours, read in full:
@@ -592,7 +592,7 @@ atlas's three realm hits; the full bodies of the weave-verification and FMG-revi
 on the branch (sibling §2.7 records the terrain-disagreement receipt as built).
 
 **No write into SettlementForge (CONFIRMED).** Both runs of this lane used only `git show` and `git log` (plus `cat`,
-`sed`, `grep`, `cmp`, `ls`, `stat` and `find` reads) on `/Users/cstokes/Desktop/settlement-engine`; every output went to
+`sed`, `grep`, `cmp`, `ls`, `stat` and `find` reads) on `/Users/owner/Desktop/settlement-engine`; every output went to
 `scratchpad/sf/seam/`. SF's `.git/index` still carries its 2026-09-24 11:38:54 mtime, and `find -newer` over the SF tree
 (excluding `node_modules/`, `.claude/worktrees/` and `map-corpus/plates/`) against this pass's first scratch file
 (17:44:35) and against its write-phase marker (17:55:24) listed nothing.

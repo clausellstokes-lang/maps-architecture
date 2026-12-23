@@ -908,7 +908,7 @@ or a recorded stack is named.
 * **Bundle:** `captures/dwellings/2026-09-26T23-54-54/profile/network/bodies/0002-cd66b0ce.js` (1 368 261 bytes).
   **Class map:** `scratchpad/code/dwellings/classes.tsv` (659 markers; 261 app classes, listed in `app_classes.txt`),
   built by `scratchpad/code/dwellings/extract.py`; readable copies by `readable.py` (draw token, short class names) in
-  `classes_r/`. Scratchpad = `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/`
+  `classes_r/`. Scratchpad = `/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/`
   (session-local; reader-tier; never handed to implementers).
 * **Replays (CONFIRMED, re-executed by the continuation seat):** `sim/shape.py` — 13/13 recorded shapes and candidate
   counts identical to its first run (`sim/shape.out.txt`, diff empty); `sim/specs.py` — 92/92 ground cells, 92/92 storey

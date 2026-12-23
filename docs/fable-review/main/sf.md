@@ -43,7 +43,7 @@ exists with a header only (the assembler ignores text before the first `=== ` li
 2 320 of 2 320 files identical, 0 differ, 0 missing (`scratchpad/fable-review/treecheck2.out`). So a line quoted from the
 copy is a line of the baseline. SettlementForge itself was touched only by read-only `git ls-tree`, `rev-parse`,
 `cat-file`, `log`, `show` and `check-attr`; one node execution imported the COPY (its `node_modules` symlink read only) and
-`find /Users/cstokes/Desktop/settlement-engine -newer <marker>` (excluding `node_modules` and `.git`, then `node_modules`
+`find /Users/owner/Desktop/settlement-engine -newer <marker>` (excluding `node_modules` and `.git`, then `node_modules`
 to depth 2) listed nothing afterwards (CONFIRMED, `scratchpad/fable-review/marker-exec`).
 
 **Executed (`scratchpad/fable-review/exec-review.mjs`, `NODE_ENV=test`, from the copy):** `getStepOrder()` returns the 22

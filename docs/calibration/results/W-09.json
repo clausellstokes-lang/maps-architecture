@@ -2,20 +2,20 @@
  "id": "W-09",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.seeds.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.vectors.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.selftest.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.seeds.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.vectors.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.selftest.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/derived_graph.py",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.seeds.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.vectors.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.selftest.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-09.json"
+  "/Users/owner/Desktop/Maps/research/baselines/derived_graph.py",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.seeds.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.vectors.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E09-mfcg-derived-graph.selftest.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-09.json"
  ],
  "checks": [
   {

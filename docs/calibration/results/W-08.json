@@ -2,19 +2,19 @@
  "id": "W-08",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.render-log.jsonl",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.control-log.jsonl"
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.render-log.jsonl",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.control-log.jsonl"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/measure_mfcg_render.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/render_svg_offline.mjs",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/renders-w08-2026-10-04/ (30 PNG rasters, 11 MB, + README.md)",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.render-log.jsonl",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E08-mfcg-renders.control-log.jsonl"
+  "/Users/owner/Desktop/Maps/research/baselines/measure_mfcg_render.py",
+  "/Users/owner/Desktop/Maps/research/baselines/render_svg_offline.mjs",
+  "/Users/owner/Desktop/Maps/captures/mfcg/renders-w08-2026-10-04/ (30 PNG rasters, 11 MB, + README.md)",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.render-log.jsonl",
+  "/Users/owner/Desktop/Maps/docs/calibration/E08-mfcg-renders.control-log.jsonl"
  ],
  "checks": [
   {

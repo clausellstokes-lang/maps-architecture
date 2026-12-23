@@ -1,7 +1,7 @@
 import json,re,os,glob,collections,hashlib
-ROOT='/Users/cstokes/Desktop/Maps'; D=ROOT+'/docs'
+ROOT='/Users/owner/Desktop/Maps'; D=ROOT+'/docs'
 W=D+'/validation/coherence/work/vol-V09-V10'
-SP='/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v09v10'
+SP='/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v09v10'
 items=[json.loads(l) for l in open(W+'/items.jsonl') if l.strip()]
 F=[json.loads(l) for l in open(W+'/findings.jsonl') if l.strip()]
 IDS={i['id'] for i in items}

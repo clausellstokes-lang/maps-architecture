@@ -9,7 +9,7 @@ crops made locally for detail work). No captured JavaScript bundle was opened.
 `[INFERRED]` my reconstruction, reasoning given · `[NAMED-ONLY]` feature announced, no method given.
 
 **Source-path convention.** All devlog citations are `<generator>/<devlog-id>-<slug>`, relative to
-`/Users/cstokes/Desktop/Maps/research/devlogs/`. Images are cited as `…/images/NN.ext`.
+`/Users/owner/Desktop/Maps/research/devlogs/`. Images are cited as `…/images/NN.ext`.
 
 ---
 

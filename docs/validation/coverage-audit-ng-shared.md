@@ -27,7 +27,7 @@ Status: **COMPLETE** (2026-09-25). Every row below has been checked against `doc
 | `docs/IMPROVEMENTS.md` | 193 KB | **not read in full** — searched by `grep -c` for the 60-odd feature terms of the scope-creep check (§5), plus lines 1452–1460 and 1716–1724 read for the ruin-state context; used only to decide whether an architecture feature is motivated |
 
 Not opened: any other findings file, any capture, any `captures/**/network/bodies/*.js`, any reference source, anything
-outside `/Users/cstokes/Desktop/Maps`. Reading total ≈ 1.0 MB (≈ 250 k tokens), under the 350 k switch point, so
+outside `/Users/owner/Desktop/Maps`. Reading total ≈ 1.0 MB (≈ 250 k tokens), under the 350 k switch point, so
 nothing was downgraded to outline reading. Timing note: `ARCHITECTURE.md` landed at 15:10; the NG prediction and anchor
 addenda (PP-1..PP-5, AN-1..AN-7) landed at 15:12 and 15:26, so the architecture could not use them (§6 item 4).
 

@@ -13,7 +13,7 @@
 Lane `amendments-c/verify-determinism-r3`, 2026-09-28. Read-only lane: the design files were not touched.
 Design read: `docs/ARCHITECTURE.md` sha256 `70ddb6e302ea06c1…` (17 305 lines; §5 l. 6794, §6 l. 7031, §7 l. 7796–9518),
 rationale `e138da2377d31b9f…`; the before is `docs/archive/ARCHITECTURE-pre-amendments-c-repair-r3-2026-09-28.md`
-(`3daa0b07…`). Scratch: `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/vd3/`
+(`3daa0b07…`). Scratch: `/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/vd3/`
 (`live57.md`, `pre57.md`, `d57.diff`, `wd57.diff`, `wd-all.diff`, `adds-det.txt`, `ptr.out`, `ctx.out`, `jids.out`,
 `doorlight2.py` / `.out`, `doorlight3.py` / `.out`, `dc-567.out`).
 

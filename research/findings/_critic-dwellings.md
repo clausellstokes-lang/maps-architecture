@@ -6,7 +6,7 @@ rulings on method apply (RESOLVED / RECONCILED / OPEN for contradictions; SUPPOR
 quote checks; CONFIRMED / CORRECTED / REJECTED for re-derivations). Clean-room: no captured JavaScript bundle was
 opened; call counts were read from the profiler's `calls.json` files (class attribution by `analyze.mjs`), timings
 from the analyzer's `report.json` call trees, geometry from the vertex records, the exports' JSON and screenshots.
-Nothing outside `/Users/cstokes/Desktop/Maps` was consulted. Re-derivation scripts and their outputs (stdlib Node
+Nothing outside `/Users/owner/Desktop/Maps` was consulted. Re-derivation scripts and their outputs (stdlib Node
 and Python only, written by this seat, not the readers' scripts): `captures/dwellings/_critic/`. The readers' files
 were not edited and nothing was appended to them. No new capture was recorded and no export was triggered.
 

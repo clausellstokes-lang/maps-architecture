@@ -3,7 +3,7 @@
 Seat run 2026-09-25 (Claude Fable 5.1) over `ftg-posts-a.md`, `ftg-posts-b.md`, `ftg-posts-c.md`,
 `ftg-docs-params.md`, `ftg-payload-visual.md`, answering `_critic.md` §0 / §6.9 ("a second critic seat restricted
 to the FTG trio"). Clean-room: no captured JavaScript bundle was opened; the protobuf payload was read only through
-`tools/pb_raw.py`. Nothing outside `/Users/cstokes/Desktop/Maps` was consulted. Working notes:
+`tools/pb_raw.py`. Nothing outside `/Users/owner/Desktop/Maps` was consulted. Working notes:
 `research/findings/_workflow-results/critic-ftg-notes.md`. Re-derivation scripts and their outputs are saved under
 `research/ftg-capture/critic2/` (stdlib + PIL only).
 

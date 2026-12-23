@@ -9,8 +9,8 @@ before any row; the standard held over every ruling: docs/AMENDMENTS-2026-09-25b
 docs/validation/amendments-b/closing-report.md §3 (read whole), docs/OWNER-INSTRUCTIONS-2026-09-25.md, docs/DEFINITION.md,
 docs/AMENDMENTS-2026-09-27c.md items 20 (h) and 63–72 as owner rules (not applied here; contradictions noted as design impacts).
 
-Standalone and clean-room rules kept: nothing outside /Users/cstokes/Desktop/Maps was opened; no captured bundle was opened.
-Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/.
+Standalone and clean-room rules kept: nothing outside /Users/owner/Desktop/Maps was opened; no captured bundle was opened.
+Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/.
 Queue statuses and the `> PENDING FABLE REVIEW` marker lines are the reconciler's to change. Design corrections are blocks in
 docs/fable-review/main/blocks-model-b.md (BLOCK PROTOCOL); file corrections are the sections "## Fable review (2026-09-27) —
 <row id>" appended to the row files.

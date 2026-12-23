@@ -8,10 +8,10 @@ and items 16–19; the dossier flow of items 20 and 22 in S10b / S11; the evolut
 in §4.11; the sewer and island hooks). Candidate inputs read first and disposed below: docs/fable-review/main/pipeline.md
 with blocks-pipeline.md (landed), redteam.md with blocks-redteam.md (checkpointed after geometry, mfcg, lifecycle),
 model-b.md / scope.md / rendering.md (stubs, no findings). Standalone and clean-room rules kept: nothing outside
-/Users/cstokes/Desktop/Maps opened; no captured bundle opened; no reference code, grammar, palette, word list or
+/Users/owner/Desktop/Maps opened; no captured bundle opened; no reference code, grammar, palette, word list or
 identifier found in §4 (the reference names that appear — MFCG ward names, FTG setting names, NG's rule labels — are
 public UI terms and measured behaviour, item 21 (e)). Scratch:
-/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/
+/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/
 (index-pipeline-128.txt, redteam-blocker-major.txt, val-rows-mine.txt).
 
 **sha256 of docs/ARCHITECTURE.md at launch:** `1c23190f040c8935532e81731dfaa7df44a7aad43033fba3a0eb0e92011af461`

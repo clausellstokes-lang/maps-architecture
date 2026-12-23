@@ -5,9 +5,9 @@
 
 Seat run 2026-09-27 (lane `code/_critic`, Opus 5.5 standing in for Fable) over `code-mfcg.md`, `code-village.md`,
 `code-neighbourhood.md`, `code-manor.md`, `code-dwellings.md`, `code-ftg-client.md`. Nothing outside
-`/Users/cstokes/Desktop/Maps` and this session's scratchpad was consulted. Working notes and scripts:
+`/Users/owner/Desktop/Maps` and this session's scratchpad was consulted. Working notes and scripts:
 `scratchpad/critic/` (`notes.md`, `copyaudit.py`, `sim_overlap.py`, `sim_runs.py`); scratchpad =
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/` (session-local,
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/` (session-local,
 reader-tier). Verdict vocabulary: `_critic-ftg.md`'s RESOLVED / RECONCILED / OPEN for contradictions; CONFIRMED /
 CORRECTED / REJECTED for re-derivations.
 

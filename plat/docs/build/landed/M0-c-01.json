@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-01",
-  "lane": "session/s1-speed-1",
-  "lanes": ["build/M0-c-01", "build/M0-c-01-fix1", "build/M0-c-01-int-g12-fix1", "build/M0-c-01-fix-s1", "build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "session/s1-speed-1"],
+  "lane": "session/old-texts-1",
+  "lanes": ["build/M0-c-01", "build/M0-c-01-fix1", "build/M0-c-01-int-g12-fix1", "build/M0-c-01-fix-s1", "build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "session/s1-speed-1", "session/old-texts-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T00:49:50.880Z",
+  "date": "2026-12-23T04:05:22.288Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/fixtures/", "plat/packages/layout/src/siting/", "plat/packages/layout/test/siting/"],
   "counts": { "created": 23, "changed": 2, "unchanged": 0, "deleted": 0 },
@@ -39,8 +39,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0167", "L-0172", "L-0280", "L-0364", "L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0932"],
-      "lines": ["968044e6dfb821bb", "be3531ff3491a3d9", "154307bb36f1c98f", "70ca29aa331d1345", "85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "5b0f7aab16cf507a"],
+      "ids": ["L-0167", "L-0172", "L-0280", "L-0364", "L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0932", "L-0942"],
+      "lines": ["24ad4209942dd43c", "48dd76938987d2ef", "2d6fbbcf7a79d2e2", "70ca29aa331d1345", "85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "5b0f7aab16cf507a", "83971be3406bb246"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

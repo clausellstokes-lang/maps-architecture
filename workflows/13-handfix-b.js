@@ -9,7 +9,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const FABLE_MODEL = ARGS.fableModel || 'opus'
 const OPUS_MODEL = ARGS.opusModel || 'opus'
@@ -18,7 +18,7 @@ const MAX_LANES = ARGS.maxLanes || 4
 const MAX_REPAIR = ARGS.maxRepairRounds || 2
 const DIR = 'docs/validation/amendments-b/handfix'
 const SRC = 'docs/validation/amendments-b/closing-report.md'
-const SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad'
+const SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad'
 const PARTS = ['model', 'kernel', 'pipeline', 'determinism', 'rendering', 'scope']
 
 let liveLanes = 0

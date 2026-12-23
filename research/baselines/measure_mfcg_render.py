@@ -97,7 +97,7 @@ RENDER_DIR = os.path.join(ROOT, 'captures', 'mfcg', 'renders-w08-2026-10-04')
 OUT_JSON = os.path.join(ROOT, 'docs', 'calibration', 'E08-mfcg-renders.json')
 OUT_LOG = os.path.join(ROOT, 'docs', 'calibration', 'E08-mfcg-renders.render-log.jsonl')
 E09_SEEDS = os.path.join(ROOT, 'docs', 'calibration', 'E09-mfcg-derived-graph.seeds.json')
-DEFAULT_SCRATCH = '/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1w2/w08'
+DEFAULT_SCRATCH = '/private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1w2/w08'
 PLAIN = ['capture/MFCG/40/plain', 'capture/MFCG/80/plain', 'capture/MFCG/130/plain']
 
 STEP_PX = 2.0           # section 8.5: sampled every 2 px along corridor centrelines

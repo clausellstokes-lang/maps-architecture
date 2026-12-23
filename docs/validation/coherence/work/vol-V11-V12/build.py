@@ -1,7 +1,7 @@
 import json,os,sys,collections,hashlib
-ROOT='/Users/cstokes/Desktop/Maps'; D=ROOT+'/docs'
+ROOT='/Users/owner/Desktop/Maps'; D=ROOT+'/docs'
 W=D+'/validation/coherence/work/vol-V11-V12'
-SP='/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v11v12'
+SP='/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/v11v12'
 sys.path.insert(0,W); from terms import TERMS
 items=[json.loads(l) for l in open(W+'/items.jsonl') if l.strip()]
 F=[json.loads(l) for l in open(W+'/findings.jsonl') if l.strip()]

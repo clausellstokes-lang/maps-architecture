@@ -5,8 +5,8 @@ Seat: Fable 5.1, validating the CURRENT design as a whole in its sections §5 Fa
 floor, soundness, coherence, single source and no deferral). Document read: docs/ARCHITECTURE.md at sha256
 `1c23190f040c8935532e81731dfaa7df44a7aad43033fba3a0eb0e92011af461` (13 026 lines, 1 645 248 bytes) — the hash the
 hand-fix close of 2026-09-27 21:45 installed; unchanged from the first read to the last check of this seat (re-hashed
-at the end, below). Standalone and clean-room rules kept: nothing outside /Users/cstokes/Desktop/Maps opened; no
-captured bundle opened. Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/.
+at the end, below). Standalone and clean-room rules kept: nothing outside /Users/owner/Desktop/Maps opened; no
+captured bundle opened. Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/.
 
 ## PROGRESS ledger (one line per section: planned | done)
 

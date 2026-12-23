@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Read', detail: 'watabou-extra older/newer halves → research/findings/watabou-extra-{a,b}.md', model: 'opus' }],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const sl = (key, from, to) => ({ key, from, to })
 
 const COMMON = `
