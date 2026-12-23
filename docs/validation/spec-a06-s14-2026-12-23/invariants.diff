@@ -1,6 +1,8 @@
---- a/plat/packages/kernel/src/invariants/rows.ts
-+++ b/plat/packages/kernel/src/invariants/rows.ts
-@@ -25,6 +25,7 @@
+diff --git a/packages/kernel/src/invariants/rows.ts b/packages/kernel/src/invariants/rows.ts
+index 4ddf37c9..546792af 100644
+--- a/packages/kernel/src/invariants/rows.ts
++++ b/packages/kernel/src/invariants/rows.ts
+@@ -25,6 +25,7 @@ export const KERNEL_ROWS: readonly RowDecl[] = Object.freeze([
    row('kept-content', 'batch', 'hard', 'batch-local', 'no finer face made by a stage before rederivesFrom was cleared, crossed, split or re-owned'),
    row('role-consistency', 'batch', 'hard', 'batch-local', 'every linear role forms its declared simple chains or rings; no structural role lost by an absorption or merge'),
    row('references-resolve', 'stage', 'hard', 'stage end, save', 'every stored reference resolves; every indexed role finds one vertex or edge set per ordinal; profiles\' knots on their chains in order; no geometry carries a dead entity; every shape row stands on a split vertex its entity passes, where another chain is'),
@@ -8,8 +10,10 @@
    row('frozen-base', 'stage', 'hard', 'at the freeze, at every pool size', 'every level\'s dynamic grid and every partition\'s tombstone set empty after the freeze\'s rebuild', 'M1'),
    row('index-freshness', 'batch', 'hard', 'batch-local', 'no index coarser than the batch written but its promotions and demotions; every changed static item tombstoned, its successor in its level\'s grid'),
    row('pool-scope', 'stage', 'hard', 'at the pool merge', 'no overlay wrote outside its scope; no two overlays, and no concurrent eager write, touched one base record', 'M1'),
---- a/plat/packages/kernel/src/invariants/whole.ts
-+++ b/plat/packages/kernel/src/invariants/whole.ts
+diff --git a/packages/kernel/src/invariants/whole.ts b/packages/kernel/src/invariants/whole.ts
+index df31994e..027eb1e0 100644
+--- a/packages/kernel/src/invariants/whole.ts
++++ b/packages/kernel/src/invariants/whole.ts
 @@ -4,6 +4,7 @@
  // every batch-local row over the whole arena and the index against the arena (the B-FUZZ property check, §13.1).
  // M0-a-14. Readings: C-0200.
@@ -18,7 +22,7 @@
    FREE_KIND,
    handleOf,
    idOf,
-@@ -21,16 +22,17 @@
+@@ -21,16 +22,17 @@ import {
    rowsOn,
    VERTEX_SPLIT,
    walkRing,
@@ -39,7 +43,7 @@
  import { rowNamed } from './rows.js';
  import type { InvariantResult, StoredProfile, WholeContext } from './types.js';
  
-@@ -274,6 +276,66 @@
+@@ -274,6 +276,79 @@ function references(p: Plat, ctx: WholeContext): InvariantResult {
    return verdict(row, subjects, out, m, ctx.isLive === undefined ? 'no entity liveness handed in: the dead-entity clause read no store' : undefined);
  }
  
@@ -68,8 +72,20 @@
 +        if (!isFaceLive(p, level, f)) continue;
 +        subjects += 1;
 +        m.face(level, f);
++        const rings = faceWalk(p, level, f);
++        // Every hole listed lies in the face: strictly inside the outer ring, strictly outside every other hole.
++        const inRing = (ring: readonly HalfEdgeId[], k: number): boolean => {
++          const on = new Set<VertexId>(rings[k].map((h) => O[h]));
++          const v = ring.map((h) => O[h]).find((x) => !on.has(x));
++          return v !== undefined && insideDoubledRing(rings[k].map((h) => pointOf(p, O[h])), 2 * X[v], 2 * Y[v]);
++        };
++        for (let i = 1; i < rings.length; i++) {
++          let lies = inRing(rings[i], 0);
++          for (let k = 1; lies && k < rings.length; k++) if (k !== i && inRing(rings[i], k)) lies = false;
++          if (!lies) out.push(`an L${level} record lists the ring left of ${at(rings[i][0])}, which is no hole of its face`);
++        }
 +        let met: HalfEdgeId | undefined;
-+        for (const ring of faceWalk(p, level, f)) for (const h of ring) {
++        for (const ring of rings) for (const h of ring) {
 +          if (met === undefined && by.has(h)) met = h;
 +          by.set(h, f);
 +        }
@@ -86,6 +102,7 @@
 +          if (level > 0 || area2(ring.map((g) => pointOf(p, O[g]))) > 0) out.push(`no L${level} record lists the ring left of ${at(own)}`);
 +          continue;
 +        }
++        if (area2(ring.map((g) => pointOf(p, O[g]))) > 0) continue; // a face's outer ring, not a hole
 +        const x2 = X[O[h]] + X[O[h ^ 1]];
 +        const y2 = Y[O[h]] + Y[O[h ^ 1]];
 +        for (const f of query(p, p.key, level, segmentBox(X[O[h]], Y[O[h]], X[O[h ^ 1]], Y[O[h ^ 1]], 0), { faces: true }).faces) {
@@ -106,7 +123,7 @@
  // ---- the frozen base (at the freeze, M1) -----------------------------------------------------------------------------
  
  /** The freeze's predicate: every level's dynamic grid and every partition's tombstone set empty — two counts per level. */
-@@ -355,6 +417,7 @@
+@@ -355,6 +430,7 @@ export function seedTilingProblems(faces: readonly (readonly LatticePoint[])[],
  export function checkStageEnd(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
    return [
      references(plat, ctx),
@@ -114,7 +131,7 @@
      vacuous(rowNamed('frozen-base'), 'no pool freeze at M0 (the derivation pool is M1\'s, §4b); its predicate is checkFreeze'),
      vacuous(rowNamed('pool-scope'), 'no pool merge at M0 (the derivation pool is M1\'s, §4b); its predicate is poolScopeProblems'),
    ];
-@@ -362,8 +425,7 @@
+@@ -362,8 +438,7 @@ export function checkStageEnd(plat: Plat, ctx: WholeContext = {}): InvariantResu
  
  /** The save rows (§3.10: the stored references resolve at save as at stage end). */
  export function checkSave(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
@@ -124,7 +141,7 @@
  }
  
  /**
-@@ -377,5 +439,5 @@
+@@ -377,5 +452,5 @@ export function checkCI(plat: Plat, ctx: WholeContext = {}): InvariantResult[] {
      const extra = checkIndexState(plat).map((x) => `index-freshness: ${x}`);
      return extra.length === 0 ? r : { ...r, holds: false, problems: [...r.problems, ...extra] };
    });
