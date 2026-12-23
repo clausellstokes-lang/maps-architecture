@@ -71,14 +71,16 @@ Three towns, S1 to S5 at CITY, on the head with S7 (`evidence/three-towns.txt`);
 | M0-c-01 S7, 1 (gate beside a shore) | stands; a rounded or slid gate can stand there too | no town that stands today; 1 of 406 relief-60 walls has such a gate, and it is refused today |
 | S8, 1 (wrong bank) | stands | none of 604 stored inputs but seed 242's |
 | S8, 2 (walks back) | stands | only seed 239's stage 2 |
-| S8, 3 (acute corner) | stands; child FQ keeps it | only seed 42; its input is frozen as a fixture, for the town stops being red with the rounding |
-| S8, 4 and 5 (tests) | stand; N-67's list of rungs is re-pinned by S9 | no |
+| S8, 3 (acute corner) | stands until M0-c-02 S10, which deletes it | only seed 42; its input is frozen as a fixture, for the town stops being red with the rounding |
+| S8, 4 and 5 (tests) | stand; what N-67 and N-68 pin goes with S10 | no |
 | S8, 6 (past the band) | stands on its hand case; no town of FQ's 106 took the second try | no |
 | S8, 7 (one corridor a road) | stands | **yes**: 8 of 8 relief-3000 at CITY, 0 of the other 24 |
 | S8, 8 (later walls) | new | **yes**: every town compared |
 | S8, 9 (the guard) | new | no |
 
-**No line is struck.** The rounding makes the three towns miss the faults; it does not repair them. The cites were held against EH's branch (25b9a9ab): water.ts and strips.ts are equal to the head's there, trace.ts's symbols stand some 17 lines lower.
+**Lines 1 to 3 have a short life** (child FQ, wip/child-c02s9 @ 3c4e536a, after this was first reported). M0-c-02 S10, the switch to the new wall, deletes line 3, and leaves lines 1 and 2 to a fallback trace that 80 CITY towns never took.
+FQ's `layCourse` gives the same line to the byte with and without lines 1 and 2 on 43 towns; its README still says that it calls that code. So: if this round lands BEFORE the switch, the three lines repair today's towns and stay; if it lands only WITH the switch, they and line 4's N-67 and N-68 can be struck.
+**No line is struck here**, since the managing session has put this round first. The rounding makes the three towns miss the faults; it does not repair them. The cites were held against EH's branch (25b9a9ab): water.ts and strips.ts are equal to the head's there, trace.ts's symbols stand some 17 lines lower.
 FR named two more hard towns on its edge under today's trace: relief-60 `coarse` 197 at CITY and `default` 12 at the test size. FQ reports that its wall holds both; not run here.
 
 ## 6. The refuters
