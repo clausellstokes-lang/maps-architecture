@@ -352,6 +352,8 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
     expect([both.code, both.report?.counts.allowed]).toEqual([0, 2]);
     const third = scan(tree(body, lists, [{ ...entry, lists: [43] }]));
     expect([third.code, third.report?.counts.allowed, third.report?.unusedAllow]).toEqual([1, 0, [0]]);
+    // read in another file, neither
+    expect(scan(tree(body, lists, [{ ...entry, file: 'packages/kernel/src/b.ts', lists: [41, 42] }])).report?.counts.allowed).toBe(0);
   });
 
   it("the committed denylist-allow.json is a valid allow file, each entry with its file, a written reason and, for a list, the numbers it was reviewed for (M0-k-06 creates it [] for M0-k-07's review)", () => {

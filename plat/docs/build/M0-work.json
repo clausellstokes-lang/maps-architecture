@@ -4448,7 +4448,7 @@
     "the golden tooling, shift and cascade records → M1 (C-0042)"
    ],
    "tests": [
-    "M0-record.json validates against §13.3's MilestoneRecord field list (a schema test in testkit: plat/packages/testkit/test/record/, C-0560)",
+    "M0-record.json validates against §13.3's MilestoneRecord field list (a schema test in testkit; its folder is open, C-0560 (1))",
     "every exitCriteria id, <item id>.<place in exitBars from 1>, maps to a bar of M0-work.json (no bar unrecorded, no row without a bar; C-0560)",
     "every evidence string names a file under plat/docs/build/ (checks/, summaries/, M0-timings.json; a pending row M0-work.json, afterM1Needs, C-0560) — never a scratchpad path (C-0067)"
    ],

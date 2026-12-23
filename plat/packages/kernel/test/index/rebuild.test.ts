@@ -190,7 +190,7 @@ describe('the rebuild moments (§3.3) and index.rebuilds', () => {
     expect(idx.work.items - i0).toBe(n);
   });
 
-  it('a rebuild runs between batches: under an open batch the debug build throws its message, by the partition and by every moment that meets a dirty one, the arena and the index unchanged, and the batch commits; with the assertions off nothing is thrown', () => {
+  it('a rebuild runs between batches: under an open batch the debug build throws its message, by the partition and, where one is dirty, by rebuildDirty, the stage end and the freeze, the arena and the index unchanged, and the batch commits; with the assertions off nothing is thrown', () => {
     const REFUSED = 'index: rebuildPartition while a batch is open on the arena (rebuild between batches)';
     const threw = (f: () => unknown): string => {
       try {
