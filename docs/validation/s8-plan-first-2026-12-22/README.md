@@ -2,8 +2,8 @@
 
 ## 1. For the owner
 
-**The slow step can be made more than twenty times faster.** Cutting a city into blocks takes 60 to 70 seconds today. A working prototype does it in
-**2.5 to 3.3 seconds**, or about 2 seconds once the program has already drawn a town or two.
+**The slow step can be made about twenty times faster.** Cutting a city into blocks takes 60 to 70 seconds today. A working prototype does it in
+**about 3 to 3.6 seconds**, or half a second less once the program has already drawn a town or two.
 
 **How.** Today the program tries every new lane in the full map, looks at the result, and takes the lane out again if it does not fit.
 The prototype plans a whole district on a plain sketch of its outline, and writes the finished plan into the map once.
@@ -20,7 +20,7 @@ road is now calculated exactly. So every city will look a little different from 
 **What can go wrong.** The map can refuse a lane that the sketch had accepted. An independent check found one such case, and I fixed its cause. Since then there has been none
 in about 3 900 test districts and 140 test towns. If it happens again, the district is planned once more without that lane, and this is tested.
 
-**What is not possible.** The first goal was a tenth of a second for this step and two others together. Thinking out the lanes alone takes 1.3 seconds here, so
+**What is not possible.** The first goal was a tenth of a second for this step and two others together. Thinking out the lanes alone takes more than a second here, so
 that goal is out of reach on this machine, and I do not expect a Mac to reach it either. My estimate for a finished version is 1 to 1.5 seconds here and about half a second on a Mac.
 
 ---
@@ -36,16 +36,20 @@ same hour; the median of three runs (lowest – highest). One-minute load before
 | after the rounds in flight (ESTIMATED: their exit bar) | ≤ 10 | ≤ 10 |
 | plan first, written by `insertChain`, one batch a district | 5.25 (4.96 – 5.72) | 6.58 (6.16 – 6.61) |
 | plan first, the loader, one batch a district | 3.60 (3.56 – 3.62) | 4.15 (4.02 – 4.34) |
-| **plan first, the loader, districts in groups, one batch a group** @NOTE@ | **2.54** (2.47 – 2.70) | **3.31** (3.09 – 3.35) |
+| **plan first, the loader, districts in groups, one batch a group** | **2.54** (2.47 – 2.70) | **3.31** (3.09 – 3.35) |
 | the same, warm | 1.96 (1.86 – 2.20) | 2.30 (2.22 – 2.31) |
 | the same, warm, 2 workers | 1.45 (1.37 – 1.50) | 1.91 (1.82 – 1.96) |
 | the same, warm, 4 workers | 1.51 (1.47 – 1.53) | 1.91 (1.90 – 2.21) |
+| **the form I recommend: the same without the short road-edge formula** | **3.00** (2.83 – 3.18) | **3.62** (3.60 – 3.76) |
+| the recommended form, warm | 2.64 (2.61 – 2.70) | 3.25 (3.04 – 3.28) |
 
+- **The short formula** lies up to 2.3 cm from the exact edge. It saves 0.3 – 0.9 s and moves the map, so I do not recommend it (ruling 3 in `rounds.md`). The rows above the last two use it, except those of one batch a district. The detail table was made with it.
+- After these timings two small changes went in: necks are measured exactly, and crumbs under 2 m² are dropped. The two towns' digests did not change; the last two rows were timed with both.
 - Every prototype row includes the plan's proof (31 – 58 ms) and the second reading of late corners.
 - Starting the workers is not in the table: 0.23 – 0.26 s for two, 0.41 s for four, once a process (the refuter's measurement, on a loaded machine).
 - An earlier set taken in a slower hour read today's code at 75.0 / 84.6 s. That is why the final set alternates the two.
-- The three steps together: S5 and S4 are child **FA**'s. With today's S5 (3.0 / 3.2 s) and S4 (0.3 / 0.3 s) the sum goes from 63 / 72 s to 5.9 / 6.9 s, cold.
-- **Mac, ESTIMATED** at the ledger's ≤ 3× factor: S8 cold ≥ 0.85 / 1.1 s, warm ≥ 0.65 / 0.77 s.
+- The three steps together: S5 and S4 are child **FA**'s. With today's S5 (3.0 / 3.2 s) and S4 (0.3 / 0.3 s) the sum goes from 63 / 72 s to 6.4 / 7.2 s, cold, in the recommended form.
+- **Mac, ESTIMATED** at the ledger's ≤ 3× factor: the recommended form cold ≥ 1.0 / 1.2 s, warm ≥ 0.9 / 1.1 s.
 
 ## 3. The map
 
@@ -84,14 +88,28 @@ Against the bar "no row falls by more than 2 %, sharp bends do not rise by more 
 - The outline's visible vertices rise by half: today's trial insertions flatten the rounded corners the exact edge keeps.
 
 **The gate's bands** (§6.5, `report.ts`), today / proposed, 240 CITY towns: lowest p5 of a town's junction angles 83.2 / 83.4° (bar ≥ 30°); town medians 91.08 – 91.43 / 91.07 – 91.45° (85 – 95°); highest four-arm share of a town 5.9 / 6.1 % (≤ 15 %).
-All pass in both forms, the six towns of the brief among them. Turn cliffs 0, lanes in wall strips 0, bug entries 0 and refusals of S8 and S9 0 on the @GT@ towns where the whole gate was run. Growth drift, roads and the skeleton corpus are read before S8 and do not change.
+All pass in both forms, the six towns of the brief among them. Turn cliffs 0, lanes in wall strips 0, bug entries 0 and refusals of S8 and S9 0 on 95 of the 96 towns where the whole gate was run on the final code; on the other (fusion 59, small) S9 refuses a district, as the refuter saw it do in today's form. Growth drift, roads and the skeleton corpus are read before S8 and do not change.
 
-**S8 against S9** (the hard clause: 0 beyond, 0 drift). @DR@
+**S8 against S9** (the hard clause: 0 beyond, 0 drift). **Not met at 0; about as often as today, and the cause is mostly S9's present read.** On the final code:
+
+| | blocks | beyond the bound | drift |
+|---|---|---|---|
+| today, 240 CITY towns (your run) | 281 781 | 4 | 13 on 8 places |
+| 24 CITY towns nobody had chosen (seeds 41 – 52) | 28 290 | 0 | 1 |
+| your twelve towns | 13 584 | 2 (fusion 24, integrated 11) | **0** |
+| 60 small towns (seeds 31 – 60) | 8 764 | 10, nine or more of them on fusion 59, which S9 refuses | 2, on 2 towns |
+
+- **The thirteen-block class is gone** on its eight places: a stopped block is read again when a street reaches its corner later.
+- **Beyond the bound:** both distances lie between two of today's own reads in S9. S9's commit from exact regions (M0-a-09 S23) has to clear them.
+- **Necks.** The exact edge keeps a neck where two streets' edges almost touch; the insertion closes it. The plan closes every neck up to 26 cm. Today's S9 read was seen to close one of 27.9 cm and to leave some of 26.3 and 26.7 cm open,
+  so no rule can match it on every town. When S9 reads the same function, the two agree by construction. That is the reason to put the rule in the kernel.
+- **Open: a block split by its own back lane.** On a few towns (integrated 10 and 17, fusion 36 and 48) one half stands 0.8 – 1.4 m wider than the edge the block stopped on. My reading, not proved: the back lane's end removes the round cap of another
+  street at that corner. The second reading skips split blocks today; line 4 of M0-b-03 S10 asks for it.
 
 ## 4. Is the prototype right?
 
 - Checked on every plan before a write: rings of positive area, exact tiling in integers, no two edges meeting off a vertex, no two lane points within 26 cm, every new vertex and edge 25 cm clear. After the write: the index and the whole-arena checks, 0 failures.
-- **Equal to the arena ladder**, digest for digest, by both writers: the 6 towns of the brief; 140 more (60 plain, 80 with a river); 3 888 stress districts (648 with a hole, 263 with a slit, 232 with a court, 249 stopped by one of the three work limits). 0 refused.
+- **Equal to the arena ladder**, digest for digest, by both writers: the 6 towns of the brief; 140 more (60 plain, 80 with a river); 3 888 stress districts, and 540 more after the last change (648 with a hole, 263 with a slit, 232 with a court, 249 stopped by one of the three work limits). 0 refused.
 - **It took six corrections to get there**, each a rule of the insertion the plan had missed: lane points within 26 cm; a lane end on a shore; one work-limit count; an end nearest to another face's street; the placement rule's fallback to a street's end; necks under 26 cm. Comparison on more towns found the first three and the first form of the last; the refuter found the fourth, the fifth, and that my neck rule was too narrow.
   Another may exist. That is why today's form must stay as a test, and the commit rung must exist.
 - **The commit rung**, provoked by leaving the 26 cm rule out: 4 districts of fusion 3 refused by the proof, planned again (0.3 – 0.5 s each, four runs side by side), the town's digest unchanged, in the grouped form with the loader. **Not built:** the last resort after eight refusals.
@@ -117,7 +135,7 @@ Child FA's. What I had measured, with two prototypes, is in `part-c-for-FA.md`.
 
 ## 7. The floor
 
-**A tenth of a second for the three steps is reachable on neither machine.** Planning alone, one warm thread: 1.34 / 1.44 s (MEASURED), over ten times the goal; at ≤ 3× a Mac still needs ≥ 0.45 s (ESTIMATED).
+**A tenth of a second for the three steps is reachable on neither machine.** Planning alone, one warm thread, fastest form: 1.34 / 1.44 s (MEASURED), over ten times the goal; at ≤ 3× a Mac still needs ≥ 0.45 s (ESTIMATED).
 
 | share of S8, warm (a profile, a separate run of an earlier build) | f3 | i4 |
 |---|---|---|

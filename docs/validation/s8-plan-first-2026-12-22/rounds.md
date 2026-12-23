@@ -30,6 +30,7 @@ The four rounds of order 1 own disjoint files. M0-b-03 S10 can start on `insertC
 
 1. **The groups** (amendment 1 (d)) instead of the strict lineage order. Recommended: yes. No row of detail moves by it (120 small towns: every row of the table within 1.5 %, most within 0.3 %), and it is what makes one batch a group and the workers possible.
 2. **Necks closed in the kernel's exact read** or by each caller. Recommended: in the kernel, one function beside X(F), taken by S8's read and by S9's commit.
-3. **The short road-edge formula** of the prototype (edge up to 2.3 cm off; about 0.3 – 0.6 s a city). Recommended: NOT taken. It moves the map for a gain that a-09 S24 should mostly give without moving it.
+3. **The short road-edge formula** of the prototype (edge up to 2.3 cm off; 0.3 – 0.5 s a city cold, 0.7 – 0.9 s warm). Recommended: NOT taken. It moves the map for a gain that a-09 S24 should mostly give without moving it.
 4. **The alley row.** The table does not settle whether alleys fall by more than 2 % (README section 3). Recommended: judge back lanes and alleys together, over 240 CITY towns of the built round.
 5. **Today's form as the last resort** after eight refusals of one district. Recommended: keep it until the round's census over the registered families shows 0 uses, then decide.
+6. **The detail bar.** Blocks, lanes, lengths, junctions and four-arm junctions pass on 240 CITY towns. Sharp bends (+3.6 % on 296 towns, within chance on 240 CITY towns' turn records) and alleys (−3 %, interval −5.9 to 0.4) are not settled. Recommended: let the round be built and judge both rows on 240 CITY towns of the built form before it lands.
