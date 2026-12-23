@@ -115,7 +115,7 @@ function s3With(orig: PipelineStage, slice: (site: S3Slice['site']) => SliceOpti
       const commit = commitS3Slice(sl, ctx.kernel, { outerRing: 'present', water: i.water, key: GROUND });
       if (!commit.ok) return refused(commit);
       const c = commit.value;
-      return ok({ s3: { site }, 's3.slice': sl, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
+      return ok({ s3: { site }, 's3.slice': c.slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
     },
   }) as PipelineStage;
 }

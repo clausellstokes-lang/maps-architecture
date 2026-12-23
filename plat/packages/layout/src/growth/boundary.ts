@@ -52,7 +52,7 @@ import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, ty
 import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
 import { layStrips, stripWidths, traceLine } from '../enceinte/strips.js';
 import { baseEnceinte, l1Spec } from '../enceinte/trace.js';
-import type { CostField, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+import type { StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
 import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
 import { stageThreshold, type WaterPull } from '../siting/field.js';
 import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
@@ -258,10 +258,14 @@ export interface StageTrace {
   readonly strips: StripsLaid;
 }
 
+/** Stage 1's trace, with the slice as its wall was laid (`S3Commit.slice`). */
+export interface Stage1Trace extends StageTrace {
+  readonly slice: S3Slice;
+}
+
 /** The options of `traceStage1`. */
 export interface Stage1Options {
   readonly water?: WaterSet;
-  readonly costField?: CostField;
   readonly key?: PlatKey;
 }
 
@@ -272,10 +276,10 @@ export interface Stage1Options {
  * `commitS3Slice` makes after S3's L1 batch (M0-c-02; C-0226 (2), (10)), so the trace committed is S3's, byte for byte
  * (the item's digest test). A refusal is returned with its code and detail.
  */
-export function traceStage1(slice: S3Slice, s3: S3Batch, k: Kernel, opts: Stage1Options = {}): KernelResult<StageTrace> {
+export function traceStage1(slice: S3Slice, s3: S3Batch, k: Kernel, opts: Stage1Options = {}): KernelResult<Stage1Trace> {
   const arena = opts.key ?? GROUND;
   const water: WaterSet = opts.water ?? { bodies: [], bridges: [] };
-  const tail = traceWithStrips(slice, k, arena, water, opts.costField, s3.plaza);
+  const tail = traceWithStrips(slice, k, arena, water, undefined, s3.plaza);
   if (!tail.ok) return err(tail.code, tail.detail);
   return ok(tail.value, tail.warnings);
 }
@@ -291,7 +295,7 @@ export function commitS3ThenStage1(slice: S3Slice, k: Kernel, opts: Stage1Option
   const t = traceStage1(slice, s3.value, k, opts);
   if (!t.ok) return err(t.code, t.detail);
   const margin: ChainRef = { role: 'margin', entity: slice.site.terrain.id };
-  return ok({ margin, border: s3.value.border, plaza: s3.value.plaza, enceinte: t.value.enceinte, gates: t.value.gates, waterGates: t.value.waterGates, traced: t.value.traced, strips: t.value.strips }, t.warnings);
+  return ok({ margin, border: s3.value.border, plaza: s3.value.plaza, enceinte: t.value.enceinte, gates: t.value.gates, waterGates: t.value.waterGates, traced: t.value.traced, strips: t.value.strips, slice: t.value.slice }, t.warnings);
 }
 
 // ---- the ways a boundary crosses -------------------------------------------------------------------------------------------
@@ -457,7 +461,6 @@ export function insertOnOutline(outline: readonly LatticePoint[], points: readon
 export interface StageTraceOptions {
   readonly key?: PlatKey;
   readonly water?: WaterSet;
-  readonly costField?: CostField;
   /** The enceinte's id (default `enceinte:<k>`). */
   readonly enceinteId?: Id;
   /** The ordinal the stage's first gate takes (gate ids are `gate:<ordinal>`, after every earlier stage's). */
@@ -572,7 +575,6 @@ export function traceStage(
       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
       core: [previousLine],
       batchStage: STAGES.S5,
-      ...(opts.costField === undefined ? {} : { costField: opts.costField }),
     },
   );
   if (!traced.ok) return err(traced.code, traced.detail);

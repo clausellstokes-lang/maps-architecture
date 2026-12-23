@@ -556,7 +556,7 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
       const commit = commitS3Slice(slice, k, { outerRing: 'present', water: input.water, key: GROUND });
       if (!commit.ok) return refused(commit);
       const c = commit.value;
-      return ok({ s3: { site } satisfies S3Record, 's3.slice': slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
+      return ok({ s3: { site } satisfies S3Record, 's3.slice': c.slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
     },
   }) as PipelineStage<S3In | null, Record<string, unknown>>;
 }

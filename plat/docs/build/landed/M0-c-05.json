@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-05",
-  "lane": "session/c05s8-seam-1",
-  "lanes": ["build/M0-c-05", "build/M0-c-05-fix1", "build/M0-c-05-fix2", "build/M0-c-05-fix3", "build/M0-c-05-fix-s1", "build/M0-c-05-consolidate-1", "build/M0-c-05-fix-s2", "build/M0-c-05-fix-s3", "build/M0-c-05-fix-s4", "build/M0-c-05-fix-s5", "build/M0-c-05-fix-s6", "build/M0-c-05-fix-s7", "build/M0-c-05-fix-s8", "session/s5-speed-1", "session/c05s8-seam-1"],
+  "lane": "session/wall-seams-1",
+  "lanes": ["build/M0-c-05", "build/M0-c-05-fix1", "build/M0-c-05-fix2", "build/M0-c-05-fix3", "build/M0-c-05-fix-s1", "build/M0-c-05-consolidate-1", "build/M0-c-05-fix-s2", "build/M0-c-05-fix-s3", "build/M0-c-05-fix-s4", "build/M0-c-05-fix-s5", "build/M0-c-05-fix-s6", "build/M0-c-05-fix-s7", "build/M0-c-05-fix-s8", "session/s5-speed-1", "session/c05s8-seam-1", "session/wall-seams-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T09:03:22.491Z",
+  "date": "2026-12-23T09:22:18.114Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/growth/proposals.ts", "plat/packages/layout/src/growth/heading.ts", "plat/packages/layout/src/growth/legality.ts", "plat/packages/layout/src/growth/capacity.ts", "plat/packages/layout/src/growth/prune.ts", "plat/packages/layout/src/growth/index.ts", "plat/packages/layout/test/growth/s5cd/", "plat/packages/testkit/test/layout/growth-s5cd/ (the growth-drift, turn-cliff and junction clauses measured by M0-k-05's METRICS — one metricVersion — and the derivation-unit re-run through M0-d-08's harness; C-0122)"],
   "counts": { "created": 31, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -27,7 +27,7 @@
     { "path": "plat/packages/layout/test/growth/s5cd/rim.test.ts", "status": "created", "sha256": "6507389c715914f64e96bf6524a73bab32a27dca2e6c282fbb6ae190bbd943fe", "size": 9318 },
     { "path": "plat/packages/layout/test/growth/s5cd/seeds.test.ts", "status": "created", "sha256": "8e99e245e26a6e899182ee1c5638aa280a3b23e7aa091405bd4f7a6779deee1b", "size": 9907 },
     { "path": "plat/packages/layout/test/growth/s5cd/standing.test.ts", "status": "created", "sha256": "1761fbac1972007cffd7df4cfb394a9d4515a8a6b9dcd4c141d0c89d960616ba", "size": 7390 },
-    { "path": "plat/packages/layout/test/growth/s5cd/support.ts", "status": "created", "sha256": "106ef846f28b7bca66aabcdb74244b0ddc84622f8613026f643c534a022c51e5", "size": 15343 },
+    { "path": "plat/packages/layout/test/growth/s5cd/support.ts", "status": "created", "sha256": "86ecb71b77465b28cf5f81f51424bb1d8018d6864e9ff0d3e5b5da44ae0fbacf", "size": 15373 },
     { "path": "plat/packages/layout/test/growth/s5cd/through.ts", "status": "created", "sha256": "604ebf0d2797b84fdebdd8ffc6b6c4ac0b34268f22df16364ee1d10ad1fe4f36", "size": 4628 },
     { "path": "plat/packages/layout/test/growth/s5cd/trim.test.ts", "status": "created", "sha256": "634894afe81a93478d128c56aec41c09e56916c4f2659b350f09b5c9d7f0bbc2", "size": 39204 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/bar-1.test.ts", "status": "created", "sha256": "a2fe43a1b8f3a36388cf95582a83f1be032f674139cda3cc80f4f72141c305f3", "size": 740 },
@@ -36,18 +36,18 @@
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/bar-4.test.ts", "status": "created", "sha256": "d6d301bc7cf85f9abbeb30a83ace1c02d23c54b76629d3b510f9ff89face03a8", "size": 752 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/bar-row.test.ts", "status": "created", "sha256": "9addb55249fabad116a12340ad748862f23a7316b9cd391c78607175f8f7412f", "size": 1672 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/bar.ts", "status": "created", "sha256": "2ff30fa4878ad262a2c1a5a06021fdc1ddc683a9c1b237938c69257cf83b4177", "size": 4588 },
-    { "path": "plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts", "status": "created", "sha256": "5fb37880d78f7a969f91771b6d6a0100c5cdb78d77ef5b67465ba9199b6a3780", "size": 4223 },
+    { "path": "plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts", "status": "created", "sha256": "41fe7bec28760c3a38c73d2577857950699ea474c7863b56e36bdbc2ccf2cdd4", "size": 4268 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts", "status": "created", "sha256": "c8258e21be056d52416bc0184dff140e3b77cd04902d37f1b70fd517cdafbaed", "size": 2739 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/drift.test.ts", "status": "created", "sha256": "84aa2553b87f0baa096ca81fe28cdd9b6c7655609e2b6718ff8f225f087d5ac2", "size": 5746 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/hand.ts", "status": "created", "sha256": "42d5a8c3b9e4703ca41f5a0303af4effa2affa6a9301a339a9f584c6853a4792", "size": 4385 },
     { "path": "plat/packages/testkit/test/layout/growth-s5cd/intermediates.test.ts", "status": "created", "sha256": "999762ec2ccf978e735d04df336df0107eeb9c768e27b52a605cc26ee90a98e5", "size": 3731 },
-    { "path": "plat/packages/testkit/test/layout/growth-s5cd/support.ts", "status": "created", "sha256": "8ed5a964821ded530949114493606a3135082c7fc9bd707c95fa11e83c864186", "size": 3538 }
+    { "path": "plat/packages/testkit/test/layout/growth-s5cd/support.ts", "status": "created", "sha256": "f34b6d0b4b183c7cc2cc1d3c8bb7d13b5369c878c0cdd1c3fbf817f840a3cc3e", "size": 3568 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0293", "L-0305", "L-0315", "L-0319", "L-0322", "L-0509", "L-0575", "L-0814", "L-0837", "L-0839", "L-0888", "L-0906", "L-0959", "L-0960", "L-0988", "L-0990"],
-      "lines": ["c1c07c5d462fe1af", "89204c73d51ca1ff", "8e41d75297615eef", "6cc344318869cd21", "3279329bbb098a91", "b62413c3f055156e", "1c3e63f7957da2b2", "053f6e16a828164c", "6eda2a442d4b3402", "7b35e2d1b6684e96", "aef4d5be6a1cb737", "c3b67f2ccdbcbb42", "0b148737c2687a5b", "d75ea99f2a955c04", "1913b35b0dc54ee5", "07c2220f7f3d4a2d"],
+      "ids": ["L-0293", "L-0305", "L-0315", "L-0319", "L-0322", "L-0509", "L-0575", "L-0814", "L-0837", "L-0839", "L-0888", "L-0906", "L-0959", "L-0960", "L-0988", "L-0990", "L-0993"],
+      "lines": ["c1c07c5d462fe1af", "89204c73d51ca1ff", "8e41d75297615eef", "6cc344318869cd21", "3279329bbb098a91", "b62413c3f055156e", "1c3e63f7957da2b2", "053f6e16a828164c", "6eda2a442d4b3402", "7b35e2d1b6684e96", "aef4d5be6a1cb737", "c3b67f2ccdbcbb42", "0b148737c2687a5b", "d75ea99f2a955c04", "1913b35b0dc54ee5", "07c2220f7f3d4a2d", "1671f93e79e3ec08"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

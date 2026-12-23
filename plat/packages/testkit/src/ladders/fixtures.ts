@@ -113,10 +113,10 @@ export function twoDistricts(seed: number): S8Case {
 // ---- the trace (F-WALL's trace rungs) ------------------------------------------------------------------------------------
 
 type Corner = readonly [number, number];
-const NOTCH_TOP = (w: number): Corner[] => [[w / 2, 30_000], [w / 2, 20_000], [-w / 2, 20_000], [-w / 2, 30_000]];
-const NOTCH_BOTTOM = (w: number): Corner[] => [[-w / 2, -30_000], [-w / 2, -20_000], [w / 2, -20_000], [w / 2, -30_000]];
-const squareWith = (top: Corner[], bottom: Corner[] = []): Corner[] => [[-30_000, -30_000], ...bottom, [30_000, -30_000], [30_000, 30_000], ...top, [-30_000, 30_000]];
-/** High ground down the north notch's centre line (a ridge): the pull brings the notch's two walls together. */
+const SQUARE: Corner[] = [[-30_000, -30_000], [30_000, -30_000], [30_000, 30_000], [-30_000, 30_000]];
+/** The square with a 60 m notch down from its north side. */
+const NOTCHED: Corner[] = [...SQUARE.slice(0, 3), [3000, 30_000], [3000, 20_000], [-3000, 20_000], [-3000, 30_000], SQUARE[3]];
+/** High ground down the notch's centre line (a ridge): the pull brings the notch's two walls together. */
 const RIDGE: CostField = (q) => (Math.abs(q.x) < 6000 && q.y > 15_000 ? Math.abs(q.x) / 100 : 0);
 
 function densify(corners: readonly Corner[], step = 1000) {
@@ -130,11 +130,27 @@ function densify(corners: readonly Corner[], step = 1000) {
   return out;
 }
 
+/** The points of an open line through `corners`, one every `step` or nearer, its last corner left out. */
+function along(step: number, ...corners: readonly Corner[]) {
+  return corners.slice(1).flatMap((b, i) => densify([corners[i], b], step).slice(0, Math.max(1, Math.round(Math.hypot(b[0] - corners[i][0], b[1] - corners[i][1]) / step))));
+}
+
 /**
- * The registered EnceinteStrategy (`baseEnceinte`, M0-c-02) tracing a 600 m square boundary — with notches when given —
+ * The square with a 6 m wide slot down from its north side that turns east at its foot, one wall of the slot given every
+ * 5 m and the other every 40 m: a lawful boundary, no side nearer another than 6 m, whose own smoothing carries the
+ * coarse wall's corner (its neighbours are far) over the fine wall's.
+ */
+const BENT_SLOT = [
+  ...along(1000, [-300, 30_000], [-30_000, 30_000], [-30_000, -30_000], [30_000, -30_000], [30_000, 30_000], [300, 30_000]),
+  ...along(500, [300, 30_000], [300, 20_300], [11_700, 20_300], [11_700, 19_700]),
+  ...along(4000, [11_700, 19_700], [-300, 19_700], [-300, 30_000]),
+];
+
+/**
+ * The registered EnceinteStrategy (`baseEnceinte`, M0-c-02) tracing a 600 m square boundary — with a notch or a bent slot when given —
  * on the small flat site (M0-c-02's F-WALL fixtures): the trace's rungs read from its report.
  */
-function traceRun(corners: Corner[], gates: Corner[], cost?: CostField): Leaves {
+function traceRun(boundary: ReturnType<typeof densify>, gates: Corner[], cost?: CostField): Leaves {
   const site = flatFixture(2, { frameAreaHa: 400, walledHa: 30 });
   const plat = createPlat(GROUND, site.frame);
   attachIndex(plat, { gridCellCm: 5000 });
@@ -142,7 +158,7 @@ function traceRun(corners: Corner[], gates: Corner[], cost?: CostField): Leaves 
   const outer = commitOuterRing(site, k);
   if (!outer.ok) throw new Error(`ladders: the outer ring was refused: ${outer.code}`);
   const sites: GateSite[] = gates.map(([x, y], i) => ({ ordinal: i, at: P(x, y), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
-  const r = baseEnceinte.trace(densify(corners), sites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, cost === undefined ? {} : { costField: cost });
+  const r = baseEnceinte.trace(boundary, sites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, cost === undefined ? {} : { costField: cost });
   if (!r.ok) throw new Error(`ladders: the trace was refused: ${r.code} ${r.detail}`);
   const t: Tally = {};
   readTrace(t, r.value.traced.report.rungs);
@@ -231,8 +247,8 @@ export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
   // F-WALL's gate rungs on S3's slice, its trace rungs on the registered EnceinteStrategy.
   { id: 'wall/redraw', forces: 'the small flat town (60 ha walled), S3’s two picks at one node, the later ranking a far candidate next', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S3', override: { S3: { slice: plantedPicks((a, c) => [a, c]) } } }) },
   { id: 'wall/drop', forces: 'the small flat town (60 ha walled), S3’s two picks at one node, the later ranking only that node', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S3', override: { S3: { slice: plantedPicks((a) => [a, a, a, a]) } } }) },
-  { id: 'wall/reoffset', forces: 'a 600 m square with a 60 m notch whose walls a ridge pulls together (the trace self-touches)', run: () => traceRun(squareWith(NOTCH_TOP(6000)), SIDES, RIDGE) },
-  { id: 'wall/union-simplify', forces: 'the notched square with a gate on a second, 70 m notch the re-offset would close over', run: () => traceRun(squareWith(NOTCH_TOP(6000), NOTCH_BOTTOM(7000)), [[-30_000, 0], [30_000, 0], [-3500, -25_000]], RIDGE) },
+  { id: 'wall/reoffset', forces: 'a 600 m square with a 60 m notch whose walls a ridge pulls together (the trace self-touches)', run: () => traceRun(densify(NOTCHED), SIDES, RIDGE) },
+  { id: 'wall/union-simplify', forces: 'a 600 m square with a 6 m slot that turns at its foot, a gate on the slot’s wall: the smoothing carries one wall’s corner over the other’s (the trace self-touches)', run: () => traceRun(BENT_SLOT, [...SIDES, [300, 25_000]]) },
   // F-NUM's re-propose and reject, F-WORK's queue, F-BUDGET-STAGE on S5's Stage objects.
   { id: 'growth/re-propose', forces: 'the small flat town (60 ha walled), S5c’s insertion of proposal 2 at attempt 0 refused E_BELOW_MIN_EDGE (planted)', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S5', override: { S5: { growth: (k, kernel) => (k === 1 ? plantedInsert(kernel, 'E_BELOW_MIN_EDGE', (p, a) => p === 2 && a === 0) : {}) } } }) },
   { id: 'growth/reject', forces: 'the small flat town (60 ha walled), S5c’s insertion of proposal 2 refused E_SELF_INTERSECT at every attempt (planted)', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S5', override: { S5: { growth: (k, kernel) => (k === 1 ? plantedInsert(kernel, 'E_SELF_INTERSECT', (p) => p === 2) : {}) } } }) },
@@ -260,7 +276,7 @@ export const LADDER_CONTROLS: readonly LadderFixture[] = Object.freeze([
   { id: 'plain/chain', forces: 'the small flat town at seed 1 through S6 and the fields’ pass 1', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S6' }) },
   { id: 'plain/s8', forces: 'a 200 m × 150 m rectangle district through S8', run: () => runS8Stage(districtOf([RECT], 1)) },
   { id: 'plain/s8-convex', forces: 'a regular hexagon district of 110 m radius through S8', run: () => runS8Stage(districtOf([HEXAGON], 1)) },
-  { id: 'plain/trace', forces: 'a 600 m square traced (no notch)', run: () => traceRun(squareWith([]), SIDES) },
+  { id: 'plain/trace', forces: 'a 600 m square traced (no notch)', run: () => traceRun(densify(SQUARE), SIDES) },
   { id: 'plain/river', forces: 'a river from the north down a plain valley (100 ha frame)', run: () => chain({ blueprint: smallRiver(VALLEY, 100, NORTH), terrains: { [VALLEY]: heightStrategy(valley) }, seed: 1, until: 'S1' }) },
   { id: 'plain/kernel', forces: 'the closed ring under an ample work limit', run: () => kernelWork(1_000_000) },
 ] satisfies LadderFixture[]);

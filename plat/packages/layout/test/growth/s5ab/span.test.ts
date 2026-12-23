@@ -136,7 +136,7 @@ function fixture(decks = true, band = false): Fixture {
     const spec: KernelTx = { ...l0(), level: 1, batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId };
     const w = k.tx(spec, (o) => k.geom.insertChain(o, [P(44_000, 0), P(47_000, 0), P(55_000, 0), P(58_000, 0)], [{ role: 'way', entity: 'way:77' }], 'mandatory', {}));
     if (!w.ok) throw new Error(`span.test: the bare way was refused: ${w.code} ${w.detail}`);
-    return { site, slice, plat, k, commit: c.value, water, ways: ['way:77'] };
+    return { site, slice: c.value.slice, plat, k, commit: c.value, water, ways: ['way:77'] };
   }
   const xs = [34_000, 36_500, 39_000, 41_500, 44_000, 46_500, 49_000];
   const points: RoutePoint[] = [
@@ -162,7 +162,7 @@ function fixture(decks = true, band = false): Fixture {
   };
   const r = commitRoutes([route, north], k, { tables: site.tables, rung: 'CITY', spacingCm: 2500, water: [POND], bridges: water.bridges });
   if (!r.ok) throw new Error(`span.test: the way was refused: ${r.code} ${r.detail}`);
-  return { site, slice, plat, k, commit: c.value, water, ways: r.value.network.ways.map((w) => w.id) };
+  return { site, slice: c.value.slice, plat, k, commit: c.value, water, ways: r.value.network.ways.map((w) => w.id) };
 }
 
 /** The live vertex at a point, or −1. */

@@ -1,17 +1,17 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-02",
-  "lane": "session/a08s6-scope-1",
-  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1"],
+  "lane": "session/wall-seams-1",
+  "lanes": ["build/M0-c-02", "build/M0-c-02-fix1", "build/M0-c-02-fix-s1", "build/M0-c-02-fix-s2", "build/M0-c-02-fix-s3", "build/M0-c-02-fix-s4", "build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "session/a08s6-scope-1", "session/wall-seams-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T06:51:16.286Z",
+  "date": "2026-12-23T09:22:11.230Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/enceinte/", "plat/packages/layout/test/enceinte/", "plat/packages/testkit/test/edge/repins.test.ts (seam from M0-x-06: J601 — the Q37 census pin re-pinned by c-02 S5)"],
   "counts": { "created": 31, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/packages/layout/src/enceinte/closure.ts", "status": "created", "sha256": "eaed5b713b3ae48fb8b689f59b118fb456cd80d1d01c6f3a6f4636fa71e6abd6", "size": 2373 },
-    { "path": "plat/packages/layout/src/enceinte/commit.ts", "status": "created", "sha256": "0080a8a0baa5d0d2c2387c191583133479c4ff784af55be4b14e23204d4bca84", "size": 12045 },
+    { "path": "plat/packages/layout/src/enceinte/commit.ts", "status": "created", "sha256": "68200a2b7d45bd94764f0e05aa1f3b16c0fa794bc65bff62ba73b4d450b0560f", "size": 12209 },
     { "path": "plat/packages/layout/src/enceinte/index.ts", "status": "changed", "sha256": "9ffd0a6e32abf2105f6d445d3ad7042efbd7b57d8bb95842128125e408d3f406", "size": 1804 },
     { "path": "plat/packages/layout/src/enceinte/plane.ts", "status": "created", "sha256": "67213e290e4be264519d42d0617721b3670a92b3e40d7082d93ae4026ae9e22d", "size": 19742 },
     { "path": "plat/packages/layout/src/enceinte/pull.ts", "status": "created", "sha256": "ba20855b0b4de0eca65b4a1ae4db70392a952a66c786700794caf57519c29c0a", "size": 25753 },
@@ -46,8 +46,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940"],
-      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421"],
+      "ids": ["L-0224", "L-0243", "L-0352", "L-0388", "L-0415", "L-0444", "L-0478", "L-0700", "L-0763", "L-0940", "L-0993"],
+      "lines": ["280a019e57f34af9", "9c0e54beadd96c67", "cba5119a2b700d41", "b313b563ab2a849c", "068621240819c84a", "ccc0bdbef1259cd5", "c4515b40afaf5c0b", "b5a5e6b8c5879048", "c151644e9fcc7f3e", "2df1e77d5db59421", "1671f93e79e3ec08"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

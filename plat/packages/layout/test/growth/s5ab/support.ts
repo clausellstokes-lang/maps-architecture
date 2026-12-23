@@ -36,9 +36,9 @@ export function baseRun(site: Site, slice: SliceOptions = {}): Base {
   const { plat, k } = kernelFor(site);
   const c = commitS3Slice(s, k);
   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
-  const r = runS4({ slice: s, commit: c.value, kernel: k });
+  const r = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
-  return { site, slice: s, plat, k, commit: c.value, s4: r.value };
+  return { site, slice: c.value.slice, plat, k, commit: c.value, s4: r.value };
 }
 
 /** A base run with S5a / S5b over every stage. */

@@ -367,7 +367,7 @@ export function cityRun(seed: number, gridM = 150, ringM = 180, widths: Map<Id, 
   }
   const c = commitS3Slice(slice, k, landOwner === undefined ? {} : { outerRing: 'present' });
   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
-  const r = runS4({ slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
+  const r = runS4({ slice: c.value.slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
   const ways: Way[] = r.value.network.ways.slice();
   const wall = c.value.traced.line.slice();
@@ -377,7 +377,7 @@ export function cityRun(seed: number, gridM = 150, ringM = 180, widths: Map<Id, 
   const outline = grown.value;
   const clear = Math.max(c.value.strips.widthsCm.inner, c.value.strips.widthsCm.outer) + 1500;
   const plaza = slice.plaza.ring;
-  const gatesAt = slice.gates.map((g) => g.at);
+  const gatesAt = c.value.slice.gates.map((g) => g.at);
   const s = gridM * 100;
   let xmin = Infinity;
   let xmax = -Infinity;
@@ -465,7 +465,7 @@ export function cityRun(seed: number, gridM = 150, ringM = 180, widths: Map<Id, 
     reservations: [c.value.plaza],
     wall,
   };
-  return { seed, widths, plat, k, input, ways, slice, commit: c.value };
+  return { seed, widths, plat, k, input, ways, slice: c.value.slice, commit: c.value };
 }
 
 // ---- the three-stage CITY run: S3, S4, S5a/S5b (M0-c-04) and the stand-in grid, two enceintes --------------------------
@@ -500,9 +500,9 @@ export function growthRun(seed: number, gridM = 150): GrowthRun {
   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: spineWidthsOf(widths) });
   const c = commitS3Slice(slice, k, {});
   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
-  const s4 = runS4({ slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
+  const s4 = runS4({ slice: c.value.slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
   if (!s4.ok) throw new Error(`support: S4 was refused: ${s4.code} ${s4.detail}`);
-  const g5 = runS5ab({ slice, commit: c.value, s4: s4.value, kernel: k });
+  const g5 = runS5ab({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
   if (!g5.ok) throw new Error(`support: S5a/S5b were refused: ${g5.code} ${g5.detail}`);
   const growth = g5.value;
   const outlines: LatticePoint[][] = [];

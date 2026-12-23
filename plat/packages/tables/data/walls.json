@@ -19,7 +19,13 @@
       "smoothPasses": {"value": 3, "unit": "count", "provenance": "ref:MFCG 12710731 three pinned smoothing passes (code), P12", "calibratable": false},
       "simplifyMinSegmentM": {"value": 20, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
       "simplifyMinAngleCdeg": {"value": 10000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
-      "barrierReachM": {"value": 150, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false}
+      "barrierReachM": {"value": 150, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+      "edgeReachM": {"value": 150, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach within which a node of a walled stage counts the chosen land around it, measured on 76 cities (docs/validation/spec-river-towns-2026-12-23, 2026-12-23)"},
+      "pointSpacingM": {"value": 70, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "crossingSlideM": {"value": 40, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "turnWeight": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "departureWeight": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
+      "heightCapM": {"value": 1, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"}
     },
     "gateLaw": {
       "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
