@@ -22,6 +22,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 import fold
@@ -29,6 +30,7 @@ import kinds
 import lib
 import limits
 import receipts
+import run
 
 ARGS = {'fusion': {'seeds': '1-3', 'size': 'test'}, 'site': {'seeds': '1-3', 'size': 'test'}, 'edge': {'fixtures': '50,57-61', 'seeds': '20', 'step': '10'},
         'fuzz': {'prims': 'snap,orient', 'runs': '2000', 'slice': '1000'}, 'props': {'files': 'num/exact.test.ts,geom/bfuzz.test.ts', 'runs': '1000', 'seeds': '1-2'},
@@ -565,13 +567,75 @@ def resume(tree):
     return bad
 
 
+def small(tree, plat):
+    """Faults that need no run: a command that writes nothing, a red inside a ladder, a write below the bar's size, a move into the tree, an unknown project, a fault of the tool."""
+    bad = 0
+
+    def tell(name, ok, text=''):
+        nonlocal bad
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} small: {name}" + ('' if ok else ': ' + str(text)[-700:]))
+    writes = 'docs/build/summaries/M0-x-05.json'
+    wt = os.path.dirname(plat)
+    with tempfile.TemporaryDirectory() as t:
+        r = object.__new__(run.Run)
+        r.g, r.logs, r.pieces, r.sum = t, os.path.join(t, 'logs'), os.path.join(t, 'pieces'), os.path.join(t, 'sum')
+        for d in (r.logs, r.pieces):
+            os.makedirs(d)
+        r.kind, r.name, r.part, r.args, r.wt, r.plat, r.tree, r.machine, r.tools, r.lock = 'cmd', 'planted', None, {}, wt, plat, lib.tree_of(tree), 'made up', 'x', threading.Lock()
+        for name, argv, ends in [('nothing', ['true'], False), ('something', ['bash', '-c', f'echo "{{}}" > {writes}; echo wrote'], True)]:
+            kinds.COMMANDS['planted'] = {'run': 'x', 'argv': argv, 'writes': writes, 'green': [], 'ok': [0, 1], 'cost': 5}
+            why = r.one({'id': 'cmd-planted', 'spec': {'command': 'planted', 'argv': argv}, 'cost': 5})
+            sealed = os.path.isfile(os.path.join(r.pieces, 'cmd-planted', 'piece.json'))
+            tell(f'a command that writes {name} ' + ('is sealed' if ends else "leaves no piece: the commit's file is not its product"), sealed == ends and (why is None) == ends and not lib.dirty(wt), (why, lib.dirty(wt)))
+        del kinds.COMMANDS['planted']
+    with tempfile.TemporaryDirectory() as t:
+        def ladder(n, d, code=0):
+            at = os.path.join(t, n)
+            os.makedirs(at, exist_ok=True)
+            lib.write_json(os.path.join(at, 'summary.json'), d)
+            with open(os.path.join(at, 'log.txt'), 'w') as f:
+                f.write('done\n')
+            return {'id': 'cmd-' + n, 'spec': {'command': n}, 'exit': code, 'cpuS': 1.0, 'wallS': 1.0}, at
+        green = {'covered': True, 'kernelCovered': True, 'stageCovered': True}
+        x = fold.fold_cmd([ladder('ladder-coverage', green), ladder('ladder-again', green)], {}, plat)
+        tell('two equal covered ladders are green', not x['problems'] and not x['reds'], x)
+        x = fold.fold_cmd([ladder('ladder-coverage', {**green, 'covered': False})], {}, plat)
+        tell('an uncovered ladder at exit 0 is refused', any('covered false' in p for p in x['problems']), x)
+        x = fold.fold_cmd([ladder('ladder-coverage', {**green, 'covered': False}, 1)], {}, plat)
+        tell('an uncovered ladder at exit 1 is red', any('covered false' in p for p in x['reds']), x)
+        x = fold.fold_cmd([ladder('ladder-coverage', green), ladder('ladder-again', {**green, 'n': 1})], {}, plat)
+        tell('two ladders of different bytes are red', any('different bytes' in p for p in x['reds']), x)
+
+    def asked(at, out, *argv):
+        return subprocess.run([sys.executable, os.path.join(lib.HERE, 'fold.py'), argv[0], '--tree', tree, '--plat', at, '--out', out, *argv[1:]], capture_output=True, text=True)
+    with tempfile.TemporaryDirectory() as t:
+        r = asked(plat, t, 'edge', '--write', '--write-red', *[f'{k}={v}' for k, v in ARGS['edge'].items()], run_folder('edge'))
+        tell("a run below its bar's size is red and never written", r.returncode == 1 and 'below its number' in r.stdout and 'not written' in r.stdout and not lib.dirty(wt), r.stdout + r.stderr)
+        r = asked(plat, t, 'suite', 'projects=tables,nope', run_folder('suite'))
+        tell('an unknown vitest project is refused', r.returncode not in (0, 1) or 'no vitest project nope' in r.stdout + r.stderr, (r.returncode, r.stdout + r.stderr))
+        with open(os.path.join(t, 'list.json'), 'w') as f:
+            f.write('{')
+        r = asked(plat, t, 'edge', '--rerun', os.path.join(t, 'list.json'), *[f'{k}={v}' for k, v in ARGS['edge'].items()], run_folder('edge'))
+        tell('a fault of the tool exits 2, never 1', r.returncode == 2 and 'the tool itself failed' in r.stdout, (r.returncode, r.stdout + r.stderr))
+        moved = os.path.join(t, 'wt')
+        lib.git('worktree', 'add', '-q', '--detach', moved, tree)
+        try:
+            lib.git('mv', 'plat/packages/kernel/src/index.ts', 'plat/packages/kernel/test/index.ts', cwd=moved)
+            r = asked(os.path.join(moved, 'plat'), t, 'edge', *[f'{k}={v}' for k, v in ARGS['edge'].items()], run_folder('edge'))
+            tell('a source moved into test/ is a changed tree', r.returncode == 2 and 'the worktree is changed' in r.stdout, (r.returncode, r.stdout + r.stderr))
+        finally:
+            lib.git('worktree', 'remove', '--force', moved)
+    return bad
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
     commit, at = lib.tree_of(sys.argv[1])['commit'], os.path.abspath(sys.argv[2])
-    words = sys.argv[3:] or ['prepare', 'check', 'same', 'limits', 'rerun', 'receipts', 'resume']
+    words = sys.argv[3:] or ['prepare', 'check', 'same', 'limits', 'rerun', 'receipts', 'resume', 'small']
     n = 0
     for w in words:
-        n += {'prepare': lambda: prepare(commit), 'check': lambda: check(commit, at), 'same': lambda: same(commit, at), 'limits': lambda: planted_limits(commit), 'rerun': lambda: rerun(commit), 'receipts': lambda: planted_receipts(commit, at), 'resume': lambda: resume(commit)}[w]()
+        n += {'prepare': lambda: prepare(commit), 'check': lambda: check(commit, at), 'same': lambda: same(commit, at), 'limits': lambda: planted_limits(commit), 'rerun': lambda: rerun(commit), 'receipts': lambda: planted_receipts(commit, at), 'resume': lambda: resume(commit), 'small': lambda: small(commit, at)}[w]()
     print('all good' if n == 0 else f'{n} BAD')
     sys.exit(1 if n else 0)

@@ -4,7 +4,7 @@
 
 The launcher's table: which container runs what in a step of the runbook's section 2, with the prompt of each. The plans are kinds.py's
 and the hours costs.json's (measured or estimated: README.md says which). The containers go to the runs so that the longest part is as
-short as it can be. Step 0: R4c, R4d. Step 1: the full pass, on T1. Step 3: the closing wave of D3 (b), on T2, with limits.py's lists.
+short as it can be. Step 0: R4c (forty seeds of 25 000 cases: at 100 000 one piece of arr/bands takes 2.7 h, all lost with its container), R4d. Step 1: the full pass, on T1. Step 3: the closing wave of D3 (b), on T2, with limits.py's lists.
 Step 5: R11, R14's dry run and R20, on F. The seed sweep (R10) stays sweep.sh's; R15 to R17 are one child each by hand."""
 import json
 import os
@@ -19,7 +19,7 @@ START_H = 0.08   # worktree, install, calibrate, last push (measured: minutes)
 
 def runs_of(step, o):
     if step == '0':
-        return [('R4c', 'props', {'seeds': o['seeds-props']}), ('R4d', 'agree', {'seeds': o['seeds-agree']})]
+        return [('R4c', 'props', {'seeds': o['seeds-props'], 'runs': '25000'}), ('R4d', 'agree', {'seeds': o['seeds-agree']})]
     if step == '1':
         return [('R1', 'fusion', {'seeds': '1-1000'}), ('R2', 'site', {'seeds': '1-200'}), ('R3', 'edge', {}), ('R4', 'fuzz', {}), ('R9', 'determinism', {'seeds': '1-100', 'pairs': '20', 'checks': '2'}),
                 ('Rx', 'cmd', {'jobs': ','.join(kinds.BEFORE_FREEZE)})]

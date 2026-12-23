@@ -1,11 +1,11 @@
 {
  "about": "Estimated core time, only to split a run evenly over containers. A wrong number here makes a part long, never a result wrong.",
  "fusion": {
-  "city": 470,
+  "city": 450,
   "test": 20
  },
  "site": {
-  "city": 340,
+  "city": 600,
   "test": 20
  },
  "edgeMs": [
@@ -108,13 +108,24 @@
   "buffer": 49.2,
   "tileRings": 7.4
  },
- "propsMs": {},
+ "propsMs": {
+  "num/bfuzz.test.ts": 0.03,
+  "num/equivalence.test.ts": 0.99,
+  "num/exact.test.ts": 0.63,
+  "insert/step3-5/fidelity.test.ts": 7.1,
+  "faces/bfuzz.test.ts": 46.16,
+  "geom/bfuzz.test.ts": 2.17,
+  "insert/step1-2/bfuzz.test.ts": 5.38,
+  "arr/bands/bfuzz.test.ts": 97.82,
+  "insert/step1-2/decimate.test.ts": 0.43,
+  "insert/step3-5/bfuzz.test.ts": 52.71
+ },
  "agreeMs": {},
  "determinism": {
   "city": {
-   "legs": 420,
-   "pair": 300,
-   "check": 900
+   "legs": 600,
+   "pair": 700,
+   "check": 1300
   },
   "test": {
    "legs": 20,

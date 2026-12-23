@@ -48,7 +48,7 @@ def tree_of(commit, cwd=None):
 
 def dirty(cwd):
     """The files of the worktree's plat/ that are not the commit's (ignored files, dist/ and node_modules among them, aside)."""
-    out = git('status', '--porcelain', '--untracked-files=all', '--', 'plat', cwd=cwd)
+    out = git('status', '--porcelain', '--untracked-files=all', '--', ':/plat', cwd=cwd)
     return sorted(line for line in out.split('\n') if line.strip())
 
 
