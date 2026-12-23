@@ -114,6 +114,7 @@ describe('(b) the launcher: every measuring invocation spawns exactly [bundle, .
       runs,
       detect: detector(undefined, seen),
       launch: {
+        platform: 'linux', // no real caffeinate on the owner's machine: preflight.test.ts holds its start
         bundle: (outfile) => {
           built.push(outfile);
           return Promise.resolve(report(outfile, extra));
@@ -256,7 +257,7 @@ describe('a timingBars row the bars cannot read (note 7): a typed usage-class ou
     ];
     for (const [bad, message] of cases) {
       const built: string[] = [];
-      const c = fixtureContext({ rows: bad, launch: { bundle: (o) => Promise.resolve(void built.push(o)).then(() => report(o)), spawn: () => Promise.resolve(99) } });
+      const c = fixtureContext({ rows: bad, launch: { platform: 'linux', bundle: (o) => Promise.resolve(void built.push(o)).then(() => report(o)), spawn: () => Promise.resolve(99) } });
       expect(await run([], c), message).toBe(64);
       expect(c.lines).toEqual([message, CONFIG_DEFECT]);
       expect(built).toEqual([]);

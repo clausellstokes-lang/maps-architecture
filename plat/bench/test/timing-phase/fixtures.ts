@@ -1,20 +1,28 @@
 // The timing-phase script's FIXTURES (M0-t-00; C-0105, C-0115): fixture bars with planted timings (a planted group per
 // real group id, each batch returning a planted stamp and planted samples — nothing is timed), a fixture tier manifest
 // with planted unit durations over a temporary plat/-shaped tree (no job is spawned), planted detector readings, a
-// stub sampler, a recording sleep, and a scratch copy of reference-score.json under PLAT_BENCH_OUT. No fixture runs a
+// stub sampler, a recording sleep, and a scratch reference-score.json in the null form under PLAT_BENCH_OUT. No fixture runs a
 // real bar, a real tier or the browser, and none touches the committed reference-score.json.
 // Hardening round S1: the fixture context plants a PRODUCTION build block (the measuring process a production bundle,
 // RL10) and its Chromium batches a production leg build, so the ± 15 % rule judges as before; its launch seams refuse,
 // so no test builds or spawns the real bundle by accident (bundle.test.ts plants its own).
+// Hardening round S3: the fixture context plants a READY machine too — the reference Mac's versions, five runnable legs
+// and their two Node starts, a clean tree, harnesses that load, a machine kept awake — so no test asks git, a browser or
+// a harness through it; receipts are planted as the fold writes them (`receipts`, `piece`).
 import { createHash, randomUUID } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { hostRecord, REFERENCE_SCORE_PATH, type HostRecord } from '../../src/host/index.js';
+import { hostRecord, type HostRecord } from '../../src/host/index.js';
+import type { CrossHostLegPlan } from '@plat/testkit';
 import { judgeContention, type ContentionReport, type MachineSample, type ProcessRow } from '../../src/timing/contention.js';
 import type { TimingResult } from '../../src/timing/harness.js';
 import type { Sampler } from '../../src/timing/sampler.js';
 import type { Executor, Job, TierManifest, TierName, Unit, UnitRun } from '../../src/tiers/types.js';
+import { NULL_SCORE_TEXT } from './scoreStates.js';
+import type { PhaseLeg, TreeReading } from '../../src/timing-phase/preflight.js';
+import type { JobsReceipt, ReceiptJob, ReceiptPiece } from '../../src/timing-phase/receipts.js';
+import { manifestDigest } from '../../src/tier-jobs/cli.js';
 import { CHROMIUM, RECIPE, type BatchOutput, type BatchPlan, type BuildBlock, type Group, type LegBuild, type PhaseContext, type Samples, type DetectOptions } from '../../src/timing-phase/index.js';
 
 /** A production measuring process, planted (RL10 (iv)): the build block a production child hands the script. */
@@ -39,6 +47,34 @@ export const DEBUG_LEG: LegBuild = Object.freeze({ build: 'debug', from: 'fixtur
 
 export const HOST: HostRecord = hostRecord();
 
+/** The reference Mac's host record, planted (host.test.ts's pins, written out). */
+export const MAC: HostRecord = Object.freeze({
+  cpu: 'Apple M1',
+  cores: 8,
+  performanceCores: 4,
+  efficiencyCores: 4,
+  memoryBytes: 16 * 1024 ** 3,
+  os: { name: 'macOS', version: '14.7.8', build: '23H730' },
+  node: 'v24.12.0',
+  arch: 'arm64',
+  kind: 'native-arm64',
+  browser: null,
+});
+
+/** A planted commit, and a clean tree at it. */
+export const COMMIT = '0123456789abcdef0123456789abcdef01234567';
+export const CLEAN_TREE: TreeReading = Object.freeze({ commit: COMMIT, files: [] });
+
+/** A runnable plan for every leg, as the reference Mac gives it. */
+export const macLegs = (leg: PhaseLeg): Promise<CrossHostLegPlan> =>
+  Promise.resolve(
+    leg === 'node-arm64' || leg === 'node-x64-rosetta'
+      ? { leg, runnable: true, kind: 'node', command: 'arch', args: [leg === 'node-arm64' ? '-arm64' : '-x86_64', '/usr/local/bin/node'] }
+      : { leg, runnable: true, kind: 'browser', browser: leg, executable: `/cache/${leg}`, cacheRoot: '/cache' },
+  );
+/** The two Node halves' answers. */
+export const macNode = (_command: string, args: readonly string[]): string => (args[0] === '-arm64' ? 'arm64\n' : 'x64\n');
+
 /** PLAT_BENCH_OUT (the bench's output folder, never plat/). */
 export const BENCH_OUT = process.env['PLAT_BENCH_OUT'] ?? join(tmpdir(), 'plat-bench');
 
@@ -58,10 +94,10 @@ export function removeScratch(): void {
 
 export const sha256 = (path: string): string => createHash('sha256').update(readFileSync(path)).digest('hex');
 
-/** A scratch copy of the committed reference-score.json (score null) in `dir`. */
+/** A scratch reference-score.json in the null form in `dir`, whatever the committed file holds. */
 export function scoreCopy(dir: string): string {
   const p = join(dir, 'reference-score.json');
-  copyFileSync(REFERENCE_SCORE_PATH, p);
+  writeFileSync(p, NULL_SCORE_TEXT);
   return p;
 }
 
@@ -345,6 +381,50 @@ export function tierSeams(drift?: (unit: string, n: number) => number | null, ex
   };
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// planted receipts (hardening round S3): the fold's form, written out
+
+/** A whole piece: 1 000 ms of processor time at 200 ms calibrate scores, unless overridden. */
+export function piece(extra: Partial<ReceiptPiece> = {}): ReceiptPiece {
+  return {
+    first: 0,
+    count: 1,
+    run: 'final-a',
+    at: '2026-12-28T10:00:00.000Z',
+    host: 'container-1',
+    commit: COMMIT,
+    exit: 0,
+    missing: [],
+    calibrateVersion: 1,
+    calibrate: { before: 200, after: 200 },
+    cpuMs: 1_000,
+    wallMs: 400,
+    logSha256: 'a'.repeat(64),
+    ...extra,
+  };
+}
+
+/** A job's row whose parts are `[part, size, pieces]`. */
+export const row = (name: string, ...parts: [part: string, size: number, pieces: ReceiptPiece[]][]): ReceiptJob => ({ name, item: 'M0-zz-01', parts: parts.map(([part, size, pieces]) => ({ part, size, pieces })) });
+
+/** A tier's section over `jobs`, its digest the manifest's. */
+export async function section(m: TierManifest, jobs: readonly ReceiptJob[], extra: Record<string, unknown> = {}): Promise<JobsReceipt> {
+  return { receipt: 'jobs', manifestDigest: await manifestDigest(m), foldedAt: '2026-12-28T12:00:00.000Z', foldSha256: 'b'.repeat(64), jobs, ...extra };
+}
+
+/** Writes a summary file holding the given sections, and returns its path. */
+export function receiptsFile(tiers: Partial<Record<TierName, unknown>>): string {
+  const p = join(scratch(), 'M0-f-02b.json');
+  writeFileSync(p, `${JSON.stringify({ item: 'M0-f-02b', tiers: { pr: null, nightly: null, milestone: null, ...tiers } }, null, 2)}\n`);
+  return p;
+}
+
+/** The fixture manifests' own receipts: each job's two units, one whole piece each. */
+export async function fixtureReceipts(): Promise<string> {
+  const of = (t: TierName): Promise<JobsReceipt> => section(fixtureManifest(t), [row(`${t} work`, ['a', 1, [piece()]], ['b', 1, [piece()]])]);
+  return receiptsFile({ nightly: await of('nightly'), milestone: await of('milestone') });
+}
+
 /** A whole fixture context: fixture bars, the fixture tiers, a quiet planted detector, scratch paths, the token. */
 export function fixtureContext(extra: Partial<PhaseContext> & { plants?: Partial<Plants>; runs?: string[]; sleeps?: number[]; watchLog?: string[] } = {}): PhaseContext & { dir: string; scorePath: string; recordPath: string; lines: string[] } {
   const { plants, runs, sleeps, watchLog, ...rest } = extra;
@@ -367,9 +447,16 @@ export function fixtureContext(extra: Partial<PhaseContext> & { plants?: Partial
     watch: watcher(watchLog),
     log: (l) => void lines.push(l),
     build: PRODUCTION,
+    versions: () => MAC,
+    legs: macLegs,
+    startNode: macNode,
+    tree: () => CLEAN_TREE,
+    probe: () => Promise.reject(new Error('fixture: no harness is asked through the fixture context')),
+    caffeinate: () => null,
     launch: {
       bundle: () => Promise.reject(new Error('fixture: no test builds the real bundle through the fixture context')),
       spawn: () => Promise.reject(new Error('fixture: no test spawns the real child through the fixture context')),
+      platform: 'linux',
     },
     dir,
     scorePath,

@@ -129,3 +129,228 @@ the changed test and its fixtures (PLAT_FUZZ_SEED=20261222): 5 files, 85 / 85.
 | # | where | note |
 |---|---|---|
 | S2-1 | `bench/test/timing-phase/script.test.ts`, `KIND_REASON` | The live test judges a stranger's reason against a list of kinds written out in the test. The list equals `processKind`'s today. If M0-f-01 adds a kind (Linux's `MainThread` as `node` is none), the live test goes red only on a machine where a process of the new kind runs: a red that depends on the machine again, though it names the reason. Suggested: `contention.ts` exports its kinds and the test reads them, or a supplied-rows test pins the list so the change is red everywhere. Milestone M4 (M0-f-01's file, or the test alone). |
+
+## Hardening round S3 (lane `build/M0-t-00-fix-s3`, 2026-12-23)
+
+The session's hardening round S3: queue rows Q255 and Q262 and the ruling D6 (J852). Choices row C-0555. The round makes
+the timing phase fit to be started ONCE on the owner's machine by a person who only starts it. The item's own folders and,
+by the session's loan, four test files of M0-f-01 changed; no source of `bench/src/{host,timing,calibrate,tiers,tier-jobs}`
+did, and the committed `reference-score.json` is the null form it was (sha256 `3b7e61cf…4da40a`).
+
+| row | outcome | the change | pin |
+|---|---|---|---|
+| LINE 1 (Q255) | FIXED and PINNED | `bench/test/timing-phase/scoreStates.ts` (the null form as a text, the reader of the committed file's state, one check for a detector's report, one for a harness's result, a pattern for each printed line); eight tests take a null file of their own, seven say what is true in the state they find; `bench/src/timing-phase/scoreFile.ts` judges the file: the null form or a whole record | `host.test.ts` (the state test and seven half-written files), `scoreStates.test.ts` (by source, by running) |
+| LINE 2 (Q262, D6) | FIXED and PINNED | `receipts.ts` (new): the two long tiers projected from receipts, never run; `tiers.ts`, `index.ts`: tier:pr runs with the phase's own `probe`, its two reports kept whole; the tiers bar follows its gating figure alone | `receipts.test.ts`, `tiers.test.ts` |
+| LINE 3 (Q255, second half) | FIXED and PINNED; the real git reading REPORTED (below) | `preflight.ts` (new): the refusal `not-ready`, all its points at once, each with its cure; `--check`; the record's `tree`; the partial record; `caffeinate` | `preflight.test.ts` |
+
+### LINE 1: the list, measured on this base before a test changed
+
+In the lane mirror, vitest 5.0.3, this container (4 cores), the score written through `writeReferenceScore` (15.837 ms).
+The six folders `bench/test/{host,timing,calibrate,timing-phase,tiers,tier-jobs}`: 318 tests, 13 red at null, 25 red when
+written; TWELVE turn. With the quiet reference machine planted in the mirror's sources, the first four folders: 172 tests,
+12 red at null, 28 when written; SIXTEEN turn. They are the sixteen of the line, no test more or fewer, and the thirteen
+reds of both states in the container are its thirteen. No difference to name.
+
+**After the round.** The six folders: 395 tests, 13 red at null and 13 when written, the same tests, every one among the
+thirteen (exit 1 in both, by them). The three of them that are also among the sixteen fail at their pin of the machine,
+which stands last. The first four folders on the planted quiet machine: 249 tests, 12 red at null
+and 13 when written. The thirteenth is `calibrate.test.ts`'s own 5 % clause (a drift of 6.2 %, line 164; this seat ran
+another test beside it); run again alone it was green when written and red once at null (25 %): the noise of a shared
+container, not the state. No other test differs between the two states and none of the sixteen is red but for it. The twelve
+reds look for the real machine and are red in both. The committed file's bytes were the same after every run.
+
+**The titles** (the first and the fourth stand by title in J176's list):
+
+| file | before | after |
+|---|---|---|
+| `calibrate.test.ts` | prints a few capped lines — the scores, the drift, the host, the stamp (contended: no reference score) — and writes the record truncated | prints a few capped lines — the scores, the drift, the host, the stamp in the state of the committed score — and writes the record truncated |
+| `host.test.ts` | exists at null in bench/src/host/reference-score.json | is the null form or a whole record in bench/src/host/reference-score.json, nothing between |
+| `contention.test.ts` | with reference-score.json at null every stamp is contended with the reason "no reference score" | a stamp taken with the committed reference-score.json: at null contended with the reason "no reference score"; written, its score and no such reason |
+| `harness.test.ts` | with the real calibrate and reference-score.json at null, no result is authoritative (C-0075) | with the real calibrate and the committed reference-score.json: at null no result is authoritative (C-0075); written, the normalisation is the run's mean over it |
+
+**Two things beyond the line.** The judge also refuses a score that is not the mean of its two calibrate scores (the writer
+stores exactly that; a typed-in score would skew every normalised figure). The source pin reads a name imported under
+another name as the name it stands for.
+
+### LINE 2: what the reader could not take from the contract
+
+The form is typed word for word (`receipts.ts` `JobsReceipt`). For the tool that writes it:
+
+1. **`host` has no stated form.** The reader takes a non-empty text or an object, and keeps it nowhere.
+2. **Sizes nothing in the tree states** (B-FUZZ's `constructive set`, the bent cut's two jobs, the cross-host run, tier jobs
+   cut by their units) are taken as the receipt gives them; the record lists them (`projection.sizesTaken`).
+3. **A stopped piece** must carry the stretch it was ASKED for as `count`, with its exit. If `count` is only what it
+   finished, the part has a gap and the tier is unmeasured, not a lower bound.
+4. `exit` must be a whole number: a piece ended by a signal needs a number too (128 plus the signal, as a shell gives it).
+5. `run`, `at`, `wallMs` and `logSha256` serve no figure; `run` names the piece in a reason. The others are for tracing.
+6. A row for a job that is not built is refused (the section lists built jobs only).
+
+The five jobs counted otherwise than by units (fusion, site, determinism, edge, ladder coverage) must come as ONE part
+under the job's own name. Their numbers: the manifest's for the two spikes; `bench/src/determinism/runner.ts`
+`DEFAULTS.seeds` (100); the built `EDGE_FIXTURES` × `EDGE_NIGHTLY_SEEDS` (72 000 today, read and not copied, so a fixture
+added after the receipts shows as a wrong size); 1.
+
+**Shown inside a bundle** of the phase's own recipe run by plain node, over the real tier:pr manifest with a planted
+executor: 10 built jobs, 63 units a run, both runs, no job fails to load (before: four did). The same in the lane mirror by
+the real command: `--check` asked every harness and none failed.
+
+### LINE 3: what was run for real, and what was not
+
+The real command in the mirror (a container, no work tree): `--check` exit 3 with ten points (the machine, four legs, the
+tree), then the detector's list, then the receipts' note; `--check --only insert` six points and no leg; no token, exit 3 in
+the old three lines; with a token, exit 3 with the same ten points before any idle.
+
+**REPORTED: git was never run on a real tree by this seat** (the lane may run none). The reader is tested on a planted `git`
+that answers in the documented porcelain form, and its failure on a real one. Please run
+`corepack pnpm bench:timing-phase --check` once in the merged tree: with a clean tree it must print no point that begins
+`the tree`. **REPORTED: `caffeinate`, the two halves of Node and the browsers' plan on macOS** are Mac steps; the owner's
+`--check` on the day of the tag shows them.
+
+`git status` runs with `--no-optional-locks` (it must not touch the index) and with `-z --no-renames` (names as they are, a
+rename as two files). A deleted summary is a point: no step of the evening deletes one. In `--check`, `refusal.json` holds
+the points and, as further `reasons`, what the detector named.
+
+### Texts outside the folder, for the session at the landing
+
+* `M0-work.json`, the tiers row of `timingBars`, `measuredIn`: replace "plus one whole run reported; tier:nightly and
+  tier:milestone each run once whole with calibrate before and after, one repeat on a > 5 % drift, then recorded throttled —
+  never a loop; the detector" by "plus one whole run reported; tier:nightly and tier:milestone never run here: projected from
+  their jobs' receipts (docs/build/summaries/M0-f-02b.json), each piece's processor time normalised by its own machine's
+  calibrate scores, ÷ 16 cores, a lower bound where a piece is incomplete; the detector".
+* `M0-t-00` `builds`: replace "tier:nightly and tier:milestone each run once whole with calibrate before and after, one repeat
+  on a > 5 % drift, then recorded throttled with both scores, their 16-core verdicts projected and never gating at M0" by
+  "tier:nightly and tier:milestone never run: projected from their jobs' receipts, never gating at M0"; add "`--check`, which
+  asks without the token whether the machine and the tree are ready and measures nothing".
+* `M0-t-00` `tests`, the tier test: replace "the nightly and milestone records hold at most two whole runs each with their
+  scores and a throttled flag when both drifted" by "the nightly and milestone records hold no run and a figure projected from
+  planted receipts, or the reason there is none". `exitBars`: replace "the projected tiers' bounded repeat" by "the projected
+  tiers from planted receipts".
+* `M0-t-01` `builds` and its exit bar: replace "the projected tiers once whole with one bounded repeat (C-0097)" by "the
+  projected tiers from their receipts, never run".
+* `M0-f-02b`, the timing-phase exit bar: replace "the projected tiers once whole, one repeat on a > 5 % drift, then
+  throttled" by "the projected tiers from their jobs' receipts".
+* `M0.md` where it says the same: lines 51, 273–277, 304, 310–312 (the idle hours), 389, 970–972, 1005–1006.
+
+### Mutants (lane mirror, each restored)
+
+46 mutants, all killed: 7 of LINE 1 (each run with the committed file in the state named; the tests red beyond the base's
+own), 19 of LINE 2, 20 of LINE 3.
+
+| line | mutant | in | red |
+|---|---|---|---|
+| 1 | scoreCopy copies the committed file again (the file written) | `fixtures.ts` | 34: preflight: 'a half-edited score alone: one point, its cure below it, exit 3; nothing written but ref…' and 4 more; receipts: 'a bound already over the budget exceeds it; at the budget exactly nothing is known' and 13 more; script: '--only never writes the score, even when the stored score is null (the reference-score c…' and 3 more; tiers: 'a nested unit in a projected manifest is refused and named: the tier unmeasured, whateve…' and 10 more |
+| 1 | scratch() of host.test.ts reads REFERENCE_SCORE_PATH again (the file at null) | `host.test.ts` | 1: scoreStates: 'no other file under bench/test names it' |
+| 1 | the judge of a record accepts one without a host (the file at null) | `scoreFile.ts` | 1: host: 'is the null form or a whole record in bench/src/host/reference-score.json, nothing betwe…' |
+| 1 | the detector drops 'no reference score' at null (the file at null) | `contention.ts` | 10: calibrate: 'is reproducible within 5 % on an idle run (asserted when the detector finds the machine…'; host: 'refuses a stamp built from injected readings, however quiet: the stamp is measured, neve…'; scoreStates: 'bench -- timing, with and without --batch' and 3 more; contention: 'a stamp taken with the committed reference-score.json: at null contended with the reason…' and 1 more; harness: 'prints the stamp of the machine now in two capped lines and writes the report truncated' and 1 more |
+| 1 | the detector takes a written file for null (the file at null) | `contention.ts` | 3: scoreStates: 'bench -- timing, with and without --batch' and 2 more |
+| 1 | the helper says `contended` for every written stamp (the file at null) | `scoreStates.ts` | 2: scoreStates: 'the detector, on this machine and on a planted quiet one' and 1 more |
+| 1 | the harness divides the reference score by the machine's (the file at null) | `harness.ts` | 5: scoreStates: 'bench -- timing, with and without --batch' and 1 more; tiers: 'a gating PR figure takes the runner's verdict (its 10 % rule): over budget is a miss, el…' and 1 more; harness: 'a quiet batch is authoritative and stamped with host, normalisation, pool size, calibrat…' |
+| 2 | the normalisation upside down | `receipts.ts` | 3: receipts: 'a drift over 5 % voids nothing: the piece keeps its mean, its drift is recorded and coun…' and 1 more; tiers: 'the bar carries the three tier records; built readings never gate (C-0047): the PR figur…' |
+| 2 | the cores left out | `receipts.ts` | 6: receipts: 'a bound already over the budget exceeds it; at the budget exactly nothing is known' and 4 more; tiers: 'the bar carries the three tier records; built readings never gate (C-0047): the PR figur…' |
+| 2 | a missing last piece skipped in silence | `receipts.ts` | 1: receipts: 'a part whose pieces leave a gap or overlap, at the start, inside, at the end, or past it…' |
+| 2 | a missing inner piece skipped in silence | `receipts.ts` | 1: receipts: 'a part whose pieces leave a gap or overlap, at the start, inside, at the end, or past it…' |
+| 2 | an overlap taken | `receipts.ts` | 1: receipts: 'a part whose pieces leave a gap or overlap, at the start, inside, at the end, or past it…' |
+| 2 | 0 read as a time | `receipts.ts` | 1: receipts: 'a piece without both scores, a score or a processor time that is no finite number above…' |
+| 2 | `exceeds` false on a lower bound | `index.ts` | 2: receipts: 'a bound already over the budget exceeds it; at the budget exactly nothing is known' and 1 more |
+| 2 | the lower bound not marked | `index.ts` | 2: receipts: 'a bound already over the budget exceeds it; at the budget exactly nothing is known' and 1 more |
+| 2 | a drift over 5 % not counted | `receipts.ts` | 1: receipts: 'a drift over 5 % voids nothing: the piece keeps its mean, its drift is recorded and coun…' |
+| 2 | the range left out of the figure | `index.ts` | 1: receipts: 'a drift over 5 % voids nothing: the piece keeps its mean, its drift is recorded and coun…' |
+| 2 | the range taken at the mean | `receipts.ts` | 1: receipts: 'a drift over 5 % voids nothing: the piece keeps its mean, its drift is recorded and coun…' |
+| 2 | an unmeasured projected figure fails the bar | `index.ts` | 3: tiers: 'a gating PR figure takes the runner's verdict (its 10 % rule): over budget is a miss, el…' and 2 more |
+| 2 | the runner called for a projected tier | `tiers.ts` | 22: receipts: 'a bound already over the budget exceeds it; at the budget exactly nothing is known' and 13 more; tiers: 'a nested unit in a projected manifest is refused and named: the tier unmeasured, whateve…' and 7 more |
+| 2 | the runner's default probe | `tiers.ts` | 3: preflight: 'each harness is asked ONCE for the whole run: the preflight, both runs of tier:pr and th…'; tiers: 'a spied runner sees tier:pr only, and only the mode, the tree, the output, the executor,…' and 1 more |
+| 2 | a built job without a row passed over | `receipts.ts` | 1: receipts: 'a job twice, a job the manifest does not have, a job not built here, a built job without…' |
+| 2 | another calibrate version taken | `receipts.ts` | 1: receipts: 'a piece without both scores, a score or a processor time that is no finite number above…' |
+| 2 | the manifest digest not compared | `receipts.ts` | 1: receipts: 'a manifest digest that is not the current manifest's' |
+| 2 | a nested unit of a projected manifest passed over | `tiers.ts` | 1: tiers: 'a nested unit in a projected manifest is refused and named: the tier unmeasured, whateve…' |
+| 2 | the kept report cut at 256 KiB | `tiers.ts` | 1: tiers: 'pr-batched.json and pr-whole.json under PLAT_BENCH_OUT/timing-phase/tiers/, both in the…' |
+| 3 | the first point hides the others | `preflight.ts` | 1: preflight: 'all together: every point in one list, the machine first; no line passes the cap; the wh…' |
+| 3 | the score written before the refusal | `index.ts` | 22: preflight: 'a Node with one half alone: one point, its cure below it, exit 3; nothing written but re…' and 21 more |
+| 3 | --check measuring | `index.ts` | 3: preflight: 'a ready machine: no token needed, one idle, the detector asked with the load, `ready`, e…' and 2 more |
+| 3 | --check stops at the first list | `index.ts` | 1: preflight: 'it does not stop at the first list: the points, then after the idle what the detector na…' |
+| 3 | --check asks the detector without the load | `index.ts` | 2: preflight: 'a ready machine: no token needed, one idle, the detector asked with the load, `ready`, e…' and 1 more |
+| 3 | --check wants the token | `index.ts` | 4: preflight: '--check --only asks what those bars need; --check with --list, and a bad bar, are usage…' and 3 more |
+| 3 | the exception widened to all of docs/build/ | `preflight.ts` | 2: preflight: 'a deleted summary alone: one point, its cure below it, exit 3; nothing written but refus…' and 1 more |
+| 3 | the tree read again after the first act | `index.ts` | 2: preflight: 'the machine, the versions and the tree always; Chromium for fusion and site; every leg a…' and 1 more |
+| 3 | git's failure read as clean (the judge) | `preflight.ts` | 2: preflight: 'no git alone: one point, its cure below it, exit 3; nothing written but refusal.json' and 1 more |
+| 3 | git's failure read as clean (the reader) | `preflight.ts` | 2: preflight: 'a git that fails, answers no commit, or answers a line of another form is never a clean…' and 1 more |
+| 3 | the Node legs planned and not started | `preflight.ts` | 4: preflight: 'a Node with one half alone: one point, its cure below it, exit 3; nothing written but re…' and 3 more |
+| 3 | caffeinate without -w | `index.ts` | 1: preflight: 'macOS: the exact command before the one child, whose arguments stay [bundle, ...args]; t…' |
+| 3 | caffeinate started on every system | `index.ts` | 1: preflight: 'another system starts none and says none; nor do --list and a usage error on macOS' |
+| 3 | another writer's score passes | `scoreFile.ts` | 1: preflight: 'another writer's score alone: one point, its cure below it, exit 3; nothing written but…' |
+| 3 | a typed-in score passes | `scoreFile.ts` | 1: preflight: 'a half-edited score alone: one point, its cure below it, exit 3; nothing written but ref…' |
+| 3 | the partial record written over the record file | `index.ts` | 5: preflight: 'a run cut short after its first bars leaves what it measured, finishedAt null; the recor…' and 2 more; script: 'a list of two gives two rows; only their groups run; the full record stands and a rerun…' and 1 more |
+| 3 | a harness asked every time | `preflight.ts` | 2: preflight: 'each harness is asked ONCE for the whole run: the preflight, both runs of tier:pr and th…' and 1 more |
+| 3 | an --only run asks every leg | `preflight.ts` | 2: preflight: '--check --only asks what those bars need; --check with --list, and a bad bar, are usage…' and 1 more |
+| 3 | the planted preflight left out of the seams | `index.ts` | 1: preflight: 'the three files and a score this script wrote: the run goes on; the record and every rer…' |
+| 3 | a pin of the machine changed in the constant (macOS 14.7.9) | `preflight.ts` | preflight: the two tests that read the pins as text, and every test on the planted Mac |
+
+**Refusal census (J264 / N-58).** Designed classes before: two (no-token, contended-machine). After: three, by the line's own
+demand: `not-ready`, input UNLAWFUL STATE, verdict REFUSE, every point naming its cure. Refusals of a lawful input: 0
+before, 0 after; a fixture bar refuses nothing.
+
+**API (J263).** The folder index loses `NO_CALIBRATE_SCORES` (asked for) and gains nothing; `TierRecord` loses
+`throttledReason`; `buildPhaseBundle` gains an optional second parameter, a test's entry. Every other change is an optional
+field: `Refusal.points`, `TimingsRecord.tree`, `RerunBlock.tree`, `FigureRecord.atLeast` and `range`,
+`TierRecord.reports` and `projection`; `finishedAt` may be null in the partial record.
+
+**Gates (2026-12-23, three workers, PLAT_FUZZ_SEED=20261223):** install 0; lint 0 (probe red, 9 whole-tree checks); build 0;
+content scan 0 unreviewed (119 hits, all allowed, as on the base). NEAR (`bench/test/{timing-phase,host,timing,calibrate}`, full strength): 15 files, 237 of 250, the
+thirteen reds of J176 and no other. RELATED@1000 over the folder's sources: 10 files, 181 of 183, two of the thirteen. The
+scan tests (41 files of bench/test that read sources from disk) at 1 000: 540 of 549; eight of the thirteen, and
+`site/summary.test.ts`'s canary, declared on the head (J772 (7)).
+
+### The closing check's row (lane `check/M0-t-00-close-s3`, 2026-12-23)
+
+The verdict is `checks/M0-t-00-s3.md`: FAIL on one line, three clauses of `scoreFile.ts` that no test holds. One row beside it:
+
+| id | where | observation | suggested handling |
+|---|---|---|---|
+| S3-1 | `bench/src/timing-phase/index.ts`, `readRecord(recordPath)` at the end of an `--only` run; `preflight.ts` `MAC_WRITES` | The tree check lets a changed `docs/build/M0-timings.json` pass by its name, whatever it holds, and an `--only` run reads it only after its last bar. A file that is no `plat/M0-timings/1` record, or no JSON, therefore throws after the measuring. Nothing is lost: the partial record under PLAT_BENCH_OUT holds the bars. Read, not run; the late read is older than this round. A full run does not read the file. | M4: read the record in the preflight of an `--only` run and make an unreadable one a point |
+
+### Round 4: the judge's pin (lane `build/M0-t-00-fix-s4`, 2026-12-23)
+
+The closing check failed LINE 1 (b) on its pin only. One test changed, the state test of `bench/test/host/host.test.ts` (on
+the session's loan); no source did, and no choices row was needed: C-0555 (1) states the rule and names this test.
+
+| failing line | outcome | the change | pin |
+|---|---|---|---|
+| LINE 1 (b), the judge `scoreFileProblems` | FIXED and PINNED | (i) `drift 6 %` takes the score 103, the mean of 100 and 106; (ii) a row without `measuredAt` and one whose date does not parse; (iii) a row without a score, with a score of 0, below 0, and one that is not finite (`1e999`). Every row is compared with the WHOLE list of its reasons, so no other clause can stand in for the one it is about | `host.test.ts` 'is the null form or a whole record …, nothing between' |
+
+**Beyond the line, in the same table:** a mutant for every other clause of the judge showed which had no row of their own,
+so four more stand there: three calibrate scores, a calibrate score of 0, a score that is not the mean, another unit.
+Seventeen half-written files in all, the seven of Q255 among them (the head of `scoreFile.ts` says "the seven half-written files of the state
+test": it means those seven).
+
+**Mutants** (lane mirror, `host.test.ts` alone, one at a time, `scoreFile.ts` restored and compared after each; without a mutant,
+and after the last, only the file's two reds of J176). Each turns the state test red, 16 of 16:
+
+| mutant of `scoreFile.ts` | the row that fails first |
+|---|---|
+| the 5 % clause deleted (survivor 1 of the closing check) | drift 6 % |
+| the date clause deleted (survivor 2) | no date |
+| the clause of the finite score above 0 deleted (survivor 3) | no score |
+| the 5 % widened to 10 % | drift 6 % |
+| any text taken as a date | a date that does not parse |
+| 0 taken as a score; the sign not asked | a calibrate score of 0 |
+| finite not asked | a score that is not finite |
+| the length of `scores` not asked | three calibrate scores |
+| a first calibrate score of 0 taken | a calibrate score of 0 |
+| the mean, the version, the host, the writer, the unit: each clause deleted | the row of that clause |
+| the null form's other fields not asked | a null score beside a host |
+
+**Both states:** with a whole record written through `writeReferenceScore` in the mirror the file gives the same result as at null: 6 of 8, the
+two reds of J176. The committed file is the null form, sha256 `3b7e61cf…4da40a`.
+
+**Refusal census:** unchanged by this round (no source changed): three designed classes, refusals of a lawful input 0 → 0.
+
+**Gates (2026-12-23, three workers, PLAT_FUZZ_SEED=20261223):** install, lint (probe red, 9 whole-tree checks), build 0; content
+scan 0 unreviewed (119 hits, all allowed). NEAR 15 files, 237 of 250; RELATED@1000 over the folder's sources 10 files, 181 of 183;
+the scan tests at 1 000 41 files, 540 of 549. The red tests are the same, name by name, as in the round before: J176's
+thirteen and `site/summary.test.ts`'s canary (J772 (7)).
+
+### Re-check 4 (lane `check/M0-t-00-close-s4`, 2026-12-23; verdict `checks/M0-t-00-s4.md`: PASS)
+
+| id | where | observation | suggested handling |
+|---|---|---|---|
+| S4-1 | `bench/src/timing-phase/scoreFile.ts`, the 5 % clause; `bench/test/host/host.test.ts`, the row `drift 6 %` | The nearest refused file is 6 % apart, so a literal limit between 5 and 6 % in this one clause leaves the state test green (mutant 5.9 %, `bench/test/host`). The clause uses the shared `DRIFT_LIMIT`, whose value other tests hold by text. | M4: two rows at the boundary, scores exactly 5 % apart accepted and just past it refused |

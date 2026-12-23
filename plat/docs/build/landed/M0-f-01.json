@@ -1,14 +1,14 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-f-01",
-  "lane": "session/notes-rows-1",
-  "lanes": ["build/M0-f-01-fix-s1", "session/notes-rows-1"],
+  "lane": "build/M0-t-00-fix-s4",
+  "lanes": ["build/M0-f-01-fix-s1", "session/notes-rows-1", "build/M0-t-00-fix-s3", "build/M0-t-00-fix-s4"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T21:21:06.944Z",
+  "date": "2026-12-23T04:07:14.840Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/calibrate/", "plat/bench/src/timing/", "plat/bench/src/host/", "plat/bench/test/calibrate/", "plat/bench/src/host/reference-score.json (created with score null; handed over to M0-t-01)", "plat/bench/test/timing/", "plat/bench/test/host/"],
-  "counts": { "created": 0, "changed": 2, "unchanged": 16, "deleted": 0 },
+  "counts": { "created": 0, "changed": 5, "unchanged": 13, "deleted": 0 },
   "files": [
     { "path": "plat/bench/src/calibrate/calibrate.ts", "status": "unchanged", "sha256": "295ea546f69e98d3eef7d617b09eeb0b3fc4ef517f1e6e68cbcfdd98c777ecf9", "size": 4431 },
     { "path": "plat/bench/src/calibrate/index.ts", "status": "unchanged", "sha256": "ced57ae6c73316935200ac565f7ffdc13b369ba6997a1c6f6d6d3ed79994755f", "size": 3641 },
@@ -22,24 +22,24 @@
     { "path": "plat/bench/src/timing/index.ts", "status": "unchanged", "sha256": "fc0bbc38b3f6c73042d1f4832f589d3bf0354d75bd7ca936687cdb86af6ad110", "size": 4390 },
     { "path": "plat/bench/src/timing/output.ts", "status": "unchanged", "sha256": "97e55ff0fb05633921c9b000290c131a08aa538398766247b4ecf25e8a302cca", "size": 3115 },
     { "path": "plat/bench/src/timing/sampler.ts", "status": "unchanged", "sha256": "6c4e1284f43fb99d7a068a1580ac9639ff43ca4677055453df74015229a6c49a", "size": 5398 },
-    { "path": "plat/bench/test/calibrate/calibrate.test.ts", "status": "unchanged", "sha256": "75ad41571eeeddd88f8f541b80b32c19075af2c5b1e7213c68e67844e6c30fde", "size": 11246 },
-    { "path": "plat/bench/test/host/host.test.ts", "status": "unchanged", "sha256": "ac42c0f634e6d0fc64f48c54d222b36193da021406d3f066f64384e0fa74824d", "size": 7685 },
-    { "path": "plat/bench/test/timing/contention.test.ts", "status": "changed", "sha256": "9e028a2c55fb126bbfef7f0e6c67bf99892ec4694a461769c03e529f2f6cfad4", "size": 34926 },
-    { "path": "plat/bench/test/timing/harness.test.ts", "status": "unchanged", "sha256": "34d69f941337dbea8201b17623b4955fe2c90f715843eb06ef199d347ac49349", "size": 21914 },
+    { "path": "plat/bench/test/calibrate/calibrate.test.ts", "status": "changed", "sha256": "be4e5037e2af5bdb7386c4c56d707fe115faef9a9fa71f09f58e8030e06bd399", "size": 11240 },
+    { "path": "plat/bench/test/host/host.test.ts", "status": "changed", "sha256": "f0c21f355697397c7005cb903fd7126869d27c1a7e1185166339e5926620952e", "size": 10929 },
+    { "path": "plat/bench/test/timing/contention.test.ts", "status": "changed", "sha256": "87f41360ab666cb2e6e732e01ed53a9f03044a4e4e6507d78bcb82f6ceaf9a2e", "size": 34990 },
+    { "path": "plat/bench/test/timing/harness.test.ts", "status": "changed", "sha256": "40a8465d538f1beb7812e6d4a86374e111e12dcc15a40301117ceddfc412dd4c", "size": 21993 },
     { "path": "plat/bench/test/timing/output.test.ts", "status": "unchanged", "sha256": "b02296ae538b830d35aedd27cf9513da6fc7ff5536517cf59759a25c89831c17", "size": 3336 },
     { "path": "plat/bench/test/timing/sampler.test.ts", "status": "unchanged", "sha256": "93f7f7976bfb99366118eda7467e6d73c3a2c124b6e99264f0656bea3ebf6646", "size": 6978 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0745", "L-0908"],
-      "lines": ["9e3fef29b7932c3f", "5c0ae5aeb000ed91"],
+      "ids": ["L-0745", "L-0908", "L-0937", "L-0939"],
+      "lines": ["9e3fef29b7932c3f", "5c0ae5aeb000ed91", "4f5f6f9b4aa413a8", "faeef5b5c3ed0e30"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0466", "C-0534", "C-0535", "C-0536"],
-      "lines": ["035aa26cb6ca7a45", "41729699175fe60d", "b1656dbbf100c635", "135f0cfb23185a54"],
+      "ids": ["C-0466", "C-0534", "C-0535", "C-0536", "C-0555"],
+      "lines": ["035aa26cb6ca7a45", "41729699175fe60d", "b1656dbbf100c635", "135f0cfb23185a54", "3a241e3825a7ba62"],
       "removed": []
     }
   ]

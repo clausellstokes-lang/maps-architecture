@@ -2,7 +2,8 @@
 // the stamp is measured from the detector's readings before, through and after the batch; a > 5 % calibrate drift
 // re-runs the batch at most twice and then flags it `throttled`; a long batch is flagged, never cut; the result names
 // its host, normalisation and pool size; a contended result is never judged; while reference-score.json is null no
-// result is authoritative. The protocol's clauses are driven with built readings and stub calibrations; the sampler and
+// result is authoritative, and once it is written each result carries its normalisation (the committed file's two lawful
+// states, Q255: ../timing-phase/scoreStates.ts says what holds in the one it is found in). The protocol's clauses are driven with built readings and stub calibrations; the sampler and
 // the null-reference refusal also run for real on this machine. Fix round 1 (checks/M0-f-01.md): the defaults themselves
 // are pinned — 30 s idle before every attempt (fake timers), the 60 s cap (a stubbed clock), two re-runs, 30 s sampling —
 // and a batch whose sampler's worker dies rejects instead of hanging (F-1 (a), F-2). Fix round 2 (the checker's notes
@@ -19,6 +20,7 @@ import { IDLE_MS, MAX_BATCH_MS, MAX_REPEATS, judge, timeBatch, type RegisterRow,
 import { run } from '../../src/timing/index.js';
 import { LINE_CAP, OUT_CAP_BYTES, outDir } from '../../src/timing/output.js';
 import { SAMPLE_EVERY_MS, SAMPLER_WORKER_SOURCE, startSampler, type Sampler } from '../../src/timing/sampler.js';
+import { expectReport, expectResult, machineLine, probeLine } from '../timing-phase/scoreStates.js';
 
 const HOST = hostRecord();
 
@@ -309,16 +311,15 @@ describe('timeBatch on this machine', () => {
     expect(r.authority).toBe('contended');
   }, 30_000);
 
-  it('with the real calibrate and reference-score.json at null, no result is authoritative (C-0075)', async () => {
+  it('with the real calibrate and the committed reference-score.json: at null no result is authoritative (C-0075); written, the normalisation is the run\'s mean over it', async () => {
     const r = await timeBatch(() => busy(5), { idleMs: 0, sampleEveryMs: 30_000 });
-    expect(r.authority).toBe('contended');
-    expect(r.reasons[0]).toBe(NO_REFERENCE_SCORE);
-    expect(r.normalisation).toBeNull();
+    expectResult(r);
     expect(r.calibration.before).toBeGreaterThan(0);
     expect(r.calibration.after).toBeGreaterThan(0);
-    expect(r.host.kind).toBe('native-arm64');
     expect(r.readings).toBe('measured');
-    expect(judge(r, { row: 'probe', budget: 1e9, unit: 'ms', measuredAt: 'test', pass: '≤ budget', changeOnMiss: 'none' }).verdict).toBe('requeue');
+    const j = judge(r, { row: 'probe', budget: 1e9, unit: 'ms', measuredAt: 'test', pass: '≤ budget', changeOnMiss: 'none' });
+    expect(j.verdict).toBe(r.authority === 'authoritative' ? 'pass' : 'requeue');
+    expect(r.host.kind).toBe('native-arm64'); // the machine's pin (J176) last
   }, 60_000);
 
   it('a host passed by the caller makes the result built and never judged: a score names the machine the harness read (fix round 2, note N-r1-1)', async () => {
@@ -393,11 +394,11 @@ describe('corepack pnpm bench -- timing (the dispatcher entry run)', () => {
     expect(await run([], { out: dir })).toBe(0);
     vi.restoreAllMocks();
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toMatch(/^timing: machine contended — \d+ reason\(s\) over \d+ processes: no reference score/);
+    expect(lines[0]).toMatch(machineLine());
     for (const l of lines) expect(l.length).toBeLessThanOrEqual(LINE_CAP);
     const text = readFileSync(join(dir, 'timing-contention.json'), 'utf8');
     expect(Buffer.byteLength(text)).toBeLessThanOrEqual(OUT_CAP_BYTES);
-    expect((JSON.parse(text) as { reasons: string[] }).reasons).toContain(NO_REFERENCE_SCORE);
+    expectReport(JSON.parse(text) as Parameters<typeof expectReport>[0]);
   });
 
   it('with no --idle-ms the probe batch waits timeBatch\'s own 30 s idle: the command keeps no default of its own (fake timers)', async () => {
@@ -431,7 +432,7 @@ describe('corepack pnpm bench -- timing (the dispatcher entry run)', () => {
       vi.restoreAllMocks();
     }
     expect(await p).toBe(0);
-    expect(lines[0]).toMatch(/^timing: probe: fbm × 10 [0-9.]+ ms; contended; /);
+    expect(lines[0]).toMatch(probeLine());
   }, 90_000);
 
   it('times a probe batch and writes the stamped TimingResult; bad arguments exit 64', async () => {
@@ -443,10 +444,9 @@ describe('corepack pnpm bench -- timing (the dispatcher entry run)', () => {
     expect(await run(['--batch', '--every-ms', '0'], { out: dir })).toBe(64);
     vi.restoreAllMocks();
     expect(lines.length).toBeLessThanOrEqual(6);
-    expect(lines[0]).toMatch(/^timing: probe: fbm × 10 [0-9.]+ ms; contended; normalisation null; pool 0; calibrate /);
+    expect(lines[0]).toMatch(probeLine());
     const rec = JSON.parse(readFileSync(join(dir, 'timing-batch.json'), 'utf8')) as TimingResult;
-    expect(rec.authority).toBe('contended');
-    expect(rec.reasons).toContain(NO_REFERENCE_SCORE);
-    expect(rec.host.cpu).toBe('Apple M1');
+    expectResult(rec);
+    expect(rec.host.cpu).toBe('Apple M1'); // the machine's pin (J176) last
   }, 60_000);
 });

@@ -1,4 +1,5 @@
-// M0-t-00's script tests on FIXTURE bars (C-0103, C-0075, C-0080, C-0115): the two designed refusals — no
+// M0-t-00's script tests on FIXTURE bars (C-0103, C-0075, C-0080, C-0115): two of the three designed refusals (the
+// third, a machine or tree that is not ready, is preflight.test.ts's) — no
 // PLAT_TIMING_TOKEN, and the detector naming another process (a planted python3 and a planted Chromium outside
 // `ownPids`, and a real python3 child read by the real detector) — the token recorded; every timingBars row of
 // M0-work.json in the record exactly once; the first act writing reference-score.json once (a scratch copy under
@@ -428,7 +429,7 @@ describe('every bar of M0-work.json\'s timingBars appears in the record exactly 
     expect(r.seams).toEqual(expect.arrayContaining(['groups', 'detect', 'calibrate', 'tiers']));
     expect(r.schema).toBe('plat/M0-timings/1');
     expect(r.census).toMatchObject({ thisRun: 'none', barRefusals: {} });
-    expect((r.census['designed'] as { class: string; verdict: string }[]).map((x) => `${x.class} ${x.verdict}`)).toEqual(['no-token REFUSE', 'contended-machine REFUSE']);
+    expect((r.census['designed'] as { class: string; verdict: string }[]).map((x) => `${x.class} ${x.verdict}`)).toEqual(['no-token REFUSE', 'not-ready REFUSE', 'contended-machine REFUSE']);
     const fusion = r.bars.find((b) => b.id === 'fusion');
     expect(fusion?.figures.map((f) => [f.name, f.reduce, f.role, f.verdict])).toEqual([
       ['S4 + S5 + S8 p50', 'p50', 'gating', 'pass'],
