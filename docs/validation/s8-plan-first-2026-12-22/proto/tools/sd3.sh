@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /home/user/maps-scratch/ey; export PATH=/opt/node24/bin:$PATH
+for s in $(seq 5 24); do for r in integrated fusion; do echo "$r $s"; done; done | xargs -P 4 -L1 sh -c 'Z="--test-size --frame-ha 900 --walled-ha 30"; node runs.mjs --s8 wavexp --load --one --run $0 --seed $1 $Z --out sd2/today-$0-$1-a.json >/dev/null 2>&1; node runs.mjs --s8 wavexp --load --one --run $0 --seed $1 $Z --union --out sd2/today-$0-$1-b.json >/dev/null 2>&1; node iou.mjs sd2/today-$0-$1-a.json sd2/today-$0-$1-b.json > sd2/today-$0-$1.iou'
+for s in 5 6 7; do node runs.mjs --s8 wavexp --load --one --steady path --run integrated --seed $s --test-size --frame-ha 900 --walled-ha 30 --out sd2/chk-$s.json > /dev/null; cmp sd2/chk-$s.json sd2/now-integrated-$s-a.json > /dev/null; node iou.mjs sd2/chk-$s.json sd2/now-integrated-$s-a.json; done

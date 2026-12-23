@@ -38,20 +38,41 @@
 | the stop test, 0.01 – 0.8 m from its threshold | 4 | 2 |
 | other | 4 | 5 |
 
+One CITY (integrated 4), the same count:
+
+| | today against the plan with exact strips (28 of 30 districts) | exact strips against today's, same plan (20 of 30) |
+|---|---|---|
+| the start side, nearly always two sides within 1° of each other | 10 | 7 |
+| the far side | 6 | 3 |
+| a candidate refused in one and not in the other | 5 | 4 |
+| the plan fails in one of them | 2 | 4 |
+| the stop test, 0.1 – 1.1 m from its threshold | 2 | 1 |
+| other | 3 | 1 |
+
+At the first difference the two road edges lie 1 to 180 cm apart in most districts, up to 15 m in a few.
+
 So the first flip has many causes, most of them close calls. **What turns one flip into a new district is something else:** each new face draws its numbers by a running count that lanes, junctions and faces share. One more
 junction anywhere, and every later block in the cell gets other numbers.
 
-**The cure:** key the draws by the face's place in the cutting tree. Exact strips against today's, 40 small towns, blocks whose best partner shares under nine tenths:
+**The cure:** key the draws by the face's place in the cutting tree. Exact strips against today's, blocks whose best partner shares under nine tenths:
 
 | | changed blocks |
 |---|---|
+| **12 CITY towns**: the running count (today) | 30.7 % [27.6, 34.1] |
+| **12 CITY towns: the tree** | **9.9 %** [8.7, 10.9], a third: 0.32 [0.28, 0.36], and lower in each of the 12 |
+| 40 small towns: |  |
 | the running count (today) | 32.4 % [28.6, 37.2] |
 | **the tree** | **15.0 %** [11.8, 18.5], a ratio of 0.46 [0.37, 0.56] |
 | the tree, halves ordered by place | 14.4 % [11.4, 17.5] |
 | + a tie-break for the start side | 14.2 % [10.2, 18.2] |
 | + a tie-break for the axis | 13.2 % [10.1, 16.8] |
 
-The tree alone reaches the half by its best estimate; the three additions cannot be told from chance and are not proposed. @DP@
+On the CITY towns the tree alone passes the bar clearly; on the small towns by its best estimate, with an interval that reaches past the half. The three additions cannot be told from chance and are not proposed. Nearly as many districts still
+change somewhere (172 of 394 against 190); what falls is how far the change spreads. 
+
+**The bars.** *Time:* five runs of each in turn, cold: fusion 3 2.88 s with the count and 2.79 s with the tree; integrated 4 3.41 and 3.47 s. Inside the spread of the runs. The load was 1.3 – 2.8, a refuter's session working beside them.
+*Detail,* 240 CITY towns against today's (`tables/steady-240-city.txt`): blocks +0.7 %, lanes +0.6 %, junctions +0.5 %, four-arm junctions +0.3 % [−1.5, 2.1]; the row that falls most is the size of the largest blocks, −1.1 %. No lane is refused. Today's towns carry no count of alleys. Against the same plan with the running
+count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lanes +0.3 %. Two things to watch at the switch: alleys had already −3 % on the smaller sample, and junctions of five or more arms go from 121 to 164 on 240 towns (against the same plan; one row of about seventy, so it may be chance).
 
 ## KEEP / MOOT, as sent on 2026-12-22
 

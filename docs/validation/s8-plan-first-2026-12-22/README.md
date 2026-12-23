@@ -12,10 +12,15 @@ The prototype plans a whole district on a plain sketch of its outline, and write
 crossroads where four streets meet. On a smaller set of 296 towns, curved lanes are unchanged. The two doubts come from that smaller set: sharp corners in lanes may be a few per cent more, and narrow alleys through deep blocks about 3 % fewer. Both
 differences are near the edge of what chance alone would give, so they have to be counted again on the finished version.
 
-**What changes.** The rules for cutting are the same, but most blocks end up in a slightly different place, and some are cut differently. The reason is that the edge of the
-road is now calculated exactly. So every city will look a little different from today's, once.
+**What changes.** The rules for cutting are the same and the towns have the same character, but the back streets are laid out anew, once. The managing seat compared three small
+test towns: 64 to 71 of every 100 blocks are different from today's. The November prototype differed in 23 to 38 of 100. A block counts as different when no block of the
+other map covers at least nine tenths of the same ground.
 
-**What it costs.** Five pieces of work, four of which can run at the same time, and a sixth that is optional. Some planned work is no longer needed.
+**Why so many, when the road edges move only by centimetres?** The program draws random numbers one after another as it cuts. One small difference early on, and every later block in
+that part of the town gets other numbers. I tried a fix: each block's numbers depend only on where it stands in the order of cutting. When the town wall's strips move by a few
+centimetres, 10 of 100 blocks then change instead of 31 (12 cities; in 40 small towns 15 instead of 32). It cannot save today's layout, but it makes the next small change much less visible.
+
+**What it costs.** Eight pieces of work. Seven of them are built and tested beside today's code and change nothing on the map; the eighth, a small one, switches over. Some planned work is no longer needed.
 
 **What can go wrong.** The map can refuse a lane that the sketch had accepted. An independent check found one such case, and I fixed its cause. Since then there has been none
 in about 3 900 test districts and 140 test towns. If it happens again, the district is planned once more without that lane, and this is tested.
