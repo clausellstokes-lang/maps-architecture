@@ -620,8 +620,9 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "READER: the wealth ramp's reach and the share outside stand in seams-4b, the concern and two cells in seams-7 (12:30Z); now LINE 3 of M0-c-04 S10, read and built from its text alone",
-   "lanes": []
+   "round": "READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text",
+   "lanes": [],
+   "state": "rests: nothing runs; asked again when the switch is laid"
   },
   {
    "letter": "GI",
