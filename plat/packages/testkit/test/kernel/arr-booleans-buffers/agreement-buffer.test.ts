@@ -10,8 +10,13 @@
 // PLAT_FUZZ_SEED replays another (C-0057), handed to fast-check with the size (`runAgreement`, `agreementParams`) and
 // printed in the verdict's line and every assertion message ("replay with PLAT_FUZZ_SEED=…"); the counted oracle
 // refusals are capped per size at max(1, ⌈0.001 × runs⌉) — 1 at 10³, 10 at 10⁴, 1 000 at 10⁶ (`agreementRefusalCap`:
-// C-0150's share at every size, judged at 10³ on the seed's fixed draw; the measured counts are in the notes' section
+// C-0150's share at every size, binding on the family seed's fixed draw; the measured counts are in the notes' section
 // 'Hardening round S5').
+// WHAT BINDS WHERE (hardening round S6; J264, Q212): at every seed and size no refusal of ours reaches a caller, no overlay
+// is refused by a fault of the arrangement's own, no comparison fails, no output is invalid and the guard is met; the
+// oracles' counted refusals and N-40's 1 % per source bind on the family's own draw and are reported at a replay seed.
+// The line of a green run is read with `--reporter=verbose` (the default reporter prints no console line of a passing
+// test), or from the file PLAT_FUZZ_COUNTS names (its `seed` field).
 import { beforeAll, describe, it } from 'vitest';
 import { loadOracles } from '../../../src/oracles/index.js';
 import { bufferCaseArb, judgeBuffer, runAgreement, TIMEOUT } from './support.js';

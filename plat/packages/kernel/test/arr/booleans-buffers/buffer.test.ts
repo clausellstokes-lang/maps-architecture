@@ -241,6 +241,34 @@ describe('buffer: the empty result (§3.11)', () => {
   });
 });
 
+/**
+ * The clause of the property below that `buffer`'s result on the chain c at half-width w breaks, or null where it holds
+ * them all. A REFUSAL IS A DEFECT (J264): since the second try (hardening round S6) `buffer` has no refusal on a lawful
+ * chain but `empty` — where the scratch overlay refuses, the exact pass gives the union. Q211 was such a refusal: the
+ * router's 'no route' on the chain `Q211` below, which this property read, rightly, as a failure.
+ *
+ * `empty` stands only with nothing to widen, or where a warning says that attraction merged a part narrower than
+ * attractCm away (§3.7's attracted side). A second try that ended `empty` would carry no warning and break the clause: no
+ * input is known to reach it — an overlay is refused for a segment it cannot place, and a region that empties has none.
+ */
+function brokenClause(c: readonly LatticePoint[], w: number, r: ReturnType<typeof buffer>): string | null {
+  const distinct = new Set(c.map((p) => `${String(p.x)},${String(p.y)}`)).size;
+  const ws = r.ok ? r.warnings : 'warnings' in r ? (r as { warnings: { code: string; count: number }[] }).warnings : [];
+  const moved = ws.some((x) => MOVES.includes(x.code) && x.count > 0);
+  if (!r.ok) {
+    if (!(r.code === 'E_DEGENERATE' && r.detail === 'empty')) return `refused: ${r.code} ${r.detail}`;
+    return distinct < 2 || moved ? null : 'empty with something to widen and nothing moved';
+  }
+  if (!r.value.every(simpleRing)) return 'a ring that is not simple';
+  if (!r.value.some((ring) => area2Exact(ring) > 0n)) return 'no outer ring';
+  const slack = moved ? Math.SQRT2 * 26 : 1;
+  // a square end reaches √2 · w from its end point, a miter at most 2 w / cos … cut at 2 w: within 2·√2 · w
+  return maxDistFromChain(r.value, c) <= 2 * Math.SQRT2 * w + slack ? null : 'a vertex too far from the chain';
+}
+
+/** Q211's chain, as fast-check shrank it (PLAT_FUZZ_SEED=1368891952): a zigzag whose arms nearly coincide. */
+const Q211 = { chain: R([0, 1926], [10_415, 0], [0, 2579], [8393, 3]), w: 1994 };
+
 describe('a property over random chains: valid output covering every chain point, inside the half-width', () => {
   const chain = fc.array(fc.record({ x: fc.integer({ min: -20_000, max: 20_000 }), y: fc.integer({ min: -20_000, max: 20_000 }) }), { minLength: 2, maxLength: 6 }).map((ps) => ps.map((p) => pt(p.x, p.y)));
   const join = fc.constantFrom('round', 'square', 'miter' as const);
@@ -248,20 +276,40 @@ describe('a property over random chains: valid output covering every chain point
   it('every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain', { timeout: TIMEOUT }, () => {
     fc.assert(
       fc.property(chain, fc.integer({ min: 30, max: 3000 }), join, end, (c, w, j, e) => {
-        const r = buffer([c], w, j as 'round', e as 'round');
-        const distinct = new Set(c.map((p) => `${String(p.x)},${String(p.y)}`)).size;
-        const ws = r.ok ? r.warnings : 'warnings' in r ? (r as { warnings: { code: string; count: number }[] }).warnings : [];
-        const moved = ws.some((x) => MOVES.includes(x.code) && x.count > 0);
-        // empty only with nothing to widen, or where attraction merged a part narrower than attractCm away (§3.7's attracted side)
-        if (!r.ok) return r.code === 'E_DEGENERATE' && r.detail === 'empty' && (distinct < 2 || moved);
-        for (const ring of r.value) if (!simpleRing(ring)) return false;
-        if (!r.value.some((ring) => area2Exact(ring) > 0n)) return false;
-        const slack = moved ? Math.SQRT2 * 26 : 1;
-        // a square end reaches √2 · w from its end point, a miter at most 2 w / cos … cut at 2 w: within 2·√2 · w
-        return maxDistFromChain(r.value, c) <= 2 * Math.SQRT2 * w + slack;
+        expect(brokenClause(c, w, buffer([c], w, j as 'round', e as 'round'))).toBeNull();
       }),
       { numRuns: 300 },
     );
+  });
+
+  it('Q211: the chain the scratch overlay finds no route on gives one ring that holds every clause', () => {
+    expect(buffer([Q211.chain], Q211.w, 'round', 'round', { by: 'overlay' })).toMatchObject({ ok: false, code: 'E_INVARIANT', detail: expect.stringMatching(/^insert: no route from/) as string });
+    const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+    expect(rings(r).map((x) => x.length)).toEqual([89]);
+    expect(r.ok && r.warnings).toEqual([]);
+  });
+
+  it('the clauses bind: a planted result that breaks one is named by it', () => {
+    const { chain: c, w } = Q211;
+    const given = (value: Ring[], code?: string): ReturnType<typeof buffer> => ({ ok: true, value, warnings: code === undefined ? [] : [{ code: code as 'W_ATTRACTED', count: 1 }] });
+    const refused = (code: string, detail: string, warnings: unknown[] = []): ReturnType<typeof buffer> => ({ ok: false, code, detail, warnings }) as unknown as ReturnType<typeof buffer>;
+    const fine = rect(-1000, -1000, 11_000, 3000);
+    expect(brokenClause(c, w, given([fine]))).toBeNull();
+    expect(brokenClause(c, w, refused('E_INVARIANT', 'insert: no route'))).toBe('refused: E_INVARIANT insert: no route');
+    expect(brokenClause(c, w, refused('E_DEGENERATE', 'collapsed'))).toBe('refused: E_DEGENERATE collapsed');
+    expect(brokenClause(c, w, refused('E_DEGENERATE', 'empty'))).toBe('empty with something to widen and nothing moved');
+    expect(brokenClause(c, w, refused('E_DEGENERATE', 'empty', [{ code: 'W_ATTRACTED', count: 1 }]))).toBeNull();
+    expect(brokenClause([c[0], c[0]], w, refused('E_DEGENERATE', 'empty'))).toBeNull();
+    expect(brokenClause(c, w, given([fine, R([0, 0], [1000, 1000], [1000, 0], [0, 900])]))).toBe('a ring that is not simple');
+    expect(brokenClause(c, w, given([fine.slice().reverse()]))).toBe('no outer ring');
+    // the chain's rightmost point is (10 415, 0): 2·√2 · w past it, and 1 cm, or 26·√2 cm where a warning says it moved
+    const reach = Math.floor(2 * Math.SQRT2 * w);
+    const out = (d: number): Ring => R([0, 0], [10_415 + reach + d, 0], [0, 900]);
+    expect(brokenClause(c, w, given([out(0)]))).toBeNull();
+    expect(brokenClause(c, w, given([out(3)]))).toBe('a vertex too far from the chain');
+    expect(brokenClause(c, w, given([out(30)], 'W_ATTRACTED'))).toBeNull();
+    expect(brokenClause(c, w, given([out(40)], 'W_ATTRACTED'))).toBe('a vertex too far from the chain');
   });
 
   it('bufferParts gives counter-clockwise lattice parts only', () => {

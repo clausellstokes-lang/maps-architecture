@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-09",
-  "lane": "build/M0-a-09-fix-s21",
-  "lanes": ["build/M0-a-09", "build/M0-a-09-fix1", "build/M0-a-09-int-g10-fix1", "build/M0-a-09-fix-s1", "build/M0-a-09-fix-s2", "build/M0-a-09-fix-s3", "build/M0-a-09-fix-s4", "build/M0-a-09-fix-s5", "build/M0-a-09-fix-s6", "build/M0-a-09-fix-s7", "build/M0-a-09-fix-s8", "build/M0-a-09-fix-s9", "build/M0-a-09-fix-s10", "build/M0-a-09-fix-s12", "build/M0-a-09-fix-s13", "build/M0-a-09-fix-s11", "build/M0-a-09-fix-s14", "build/M0-a-09-fix-s15", "build/M0-a-09-fix-s16", "build/M0-a-09-fix-s17", "build/M0-a-09-fix-s18", "build/M0-a-09-fix-s19", "build/M0-a-09-fix-s20", "build/M0-a-09-fix-s21"],
+  "lane": "build/M0-a-08-fix-s6",
+  "lanes": ["build/M0-a-09", "build/M0-a-09-fix1", "build/M0-a-09-int-g10-fix1", "build/M0-a-09-fix-s1", "build/M0-a-09-fix-s2", "build/M0-a-09-fix-s3", "build/M0-a-09-fix-s4", "build/M0-a-09-fix-s5", "build/M0-a-09-fix-s6", "build/M0-a-09-fix-s7", "build/M0-a-09-fix-s8", "build/M0-a-09-fix-s9", "build/M0-a-09-fix-s10", "build/M0-a-09-fix-s12", "build/M0-a-09-fix-s13", "build/M0-a-09-fix-s11", "build/M0-a-09-fix-s14", "build/M0-a-09-fix-s15", "build/M0-a-09-fix-s16", "build/M0-a-09-fix-s17", "build/M0-a-09-fix-s18", "build/M0-a-09-fix-s19", "build/M0-a-09-fix-s20", "build/M0-a-09-fix-s21", "build/M0-a-08-fix-s6"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-12T22:46:23.757Z",
+  "date": "2026-12-23T02:16:29.607Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/arr/kerb.ts", "plat/packages/kernel/src/arr/corridorUnion.ts", "plat/packages/kernel/src/arr/bandUnion.ts", "plat/packages/kernel/src/arr/tileRings.ts", "plat/packages/kernel/src/arr/kerbExact.ts (new at hardening round S18, J744: §3.7's exact kerb as a pure function and its content key — round 2A of the kernel amendment z, item 986; a by-path module, no line of arr/index.ts)", "plat/packages/kernel/src/arr/index.ts (handed over from M0-a-08: this item appends its four re-export lines — kerb, corridorUnion, bandUnion, tileRings — C-0122)", "plat/packages/kernel/test/arr/bands/", "plat/packages/testkit/test/kernel/arr-bands/ (the tileRings and corridorUnion oracle comparisons — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's band cases; C-0122)"],
   "counts": { "created": 44, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -47,7 +47,7 @@
     { "path": "plat/packages/kernel/test/arr/bands/support.ts", "status": "created", "sha256": "87d09e49f488710147b48defa070c13f6f5c2a1281f3eaa7c9f7c47f1ab57fd0", "size": 43400 },
     { "path": "plat/packages/kernel/test/arr/bands/tileRings.test.ts", "status": "created", "sha256": "2c55f78fc3090e960956842dd07fd6a15c32e1911c0c74c0bc5d6cb348f351e1", "size": 8493 },
     { "path": "plat/packages/kernel/test/arr/bands/vertexcontact-faces.json", "status": "created", "sha256": "cf05f6d997a967a10924cb4732ae5cb300a50dfc0abded71defc8e633cfa1d3f", "size": 10544 },
-    { "path": "plat/packages/kernel/test/arr/bands/vertexcontact.test.ts", "status": "created", "sha256": "a6c78f83c362cd11963b9ec1155b40522dca5bc8b06160a86e1198be11d2d855", "size": 43813 },
+    { "path": "plat/packages/kernel/test/arr/bands/vertexcontact.test.ts", "status": "created", "sha256": "1c65203ce41020982036ec52ec36f470b43537c21de6d8baf62f1c61e9459c33", "size": 45423 },
     { "path": "plat/packages/kernel/test/arr/bands/widthstep.test.ts", "status": "created", "sha256": "ed6e6f6a3556b968839754a146f538b8b9a29ddf1c2f87125d9c56afce87d147", "size": 25448 },
     { "path": "plat/packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts", "status": "created", "sha256": "4863bee90efd6786e12e1bf7d1724d770a70ace29779cbd76446f4fd1aa7a7a5", "size": 18622 },
     { "path": "plat/packages/testkit/test/kernel/arr-bands/agreement-tilerings.test.ts", "status": "created", "sha256": "3f8cabaf97640f28c04a3d2705c2ae341f48be01570a82cc5a3ed368cec2b233", "size": 1200 },
@@ -59,14 +59,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0195", "L-0198", "L-0200", "L-0228", "L-0344", "L-0350", "L-0448", "L-0496", "L-0569", "L-0571", "L-0573", "L-0641", "L-0642", "L-0644", "L-0646", "L-0647", "L-0649", "L-0661", "L-0663", "L-0665", "L-0667", "L-0780", "L-0782", "L-0841", "L-0842", "L-0844", "P-0034"],
-      "lines": ["98bd64b81786b0c7", "59a63b2ab9ed8174", "b504a10f4e5c3145", "86afe5dd7300e8a0", "7bb7ec988840bfb2", "0266a4d442b1a291", "4b9b1f2bbe8ded46", "7d48ba8bb1f6020c", "ebc65fe946b5cdcb", "a563b113275be40c", "7189ee699e40b0af", "dd5a20a91168f902", "b788fe7b70c8f90f", "51433931e054eed4", "981c33ae2b67e3f9", "eef765e144e87343", "619714a2ba5cfc1a", "d8ba019b18e27dcf", "cf065ecbd48160ba", "5f628793310a0340", "ae693b97f3634f21", "34f211a2b200dd9c", "cc89df04f4c1f1c1", "d4c427355b047658", "461b5d5cbfabbb29", "3ca000d59ecabd0b", "0a526d07ea5da7a7"],
-      "removed": []
+      "ids": ["L-0195", "L-0198", "L-0200", "L-0228", "L-0344", "L-0350", "L-0448", "L-0496", "L-0569", "L-0571", "L-0573", "L-0641", "L-0642", "L-0644", "L-0646", "L-0647", "L-0649", "L-0661", "L-0663", "L-0665", "L-0667", "L-0780", "L-0782", "L-0841", "L-0842", "L-0844", "L-0924", "P-0034", "P-0035"],
+      "lines": ["98bd64b81786b0c7", "59a63b2ab9ed8174", "b504a10f4e5c3145", "86afe5dd7300e8a0", "7bb7ec988840bfb2", "0266a4d442b1a291", "4b9b1f2bbe8ded46", "7d48ba8bb1f6020c", "ebc65fe946b5cdcb", "a563b113275be40c", "7189ee699e40b0af", "dd5a20a91168f902", "b788fe7b70c8f90f", "51433931e054eed4", "981c33ae2b67e3f9", "eef765e144e87343", "619714a2ba5cfc1a", "d8ba019b18e27dcf", "cf065ecbd48160ba", "5f628793310a0340", "ae693b97f3634f21", "34f211a2b200dd9c", "cc89df04f4c1f1c1", "d4c427355b047658", "461b5d5cbfabbb29", "3ca000d59ecabd0b", "bfe10ce6b94331d5", "0a526d07ea5da7a7", "ceca2ae67772d0ef"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0212", "C-0218", "C-0230", "C-0277", "C-0281", "C-0327", "C-0347", "C-0380", "C-0381", "C-0382", "C-0383", "C-0417", "C-0418", "C-0419", "C-0420", "C-0421", "C-0422", "C-0428", "C-0429", "C-0430", "C-0431", "C-0482", "C-0483", "C-0507", "C-0508", "C-0509"],
-      "lines": ["c740a925e702d944", "2174c419de3e3aa7", "9f4d204d2735eeb3", "9c4cd5ee3905aff8", "77dca0a64876d987", "0fb3a09d60b201f9", "4f520b11c8f8e328", "7c8a161fcc397e10", "a88d2482bca1bf10", "e130875b00111bea", "12bf1fd61d7f1919", "e3d514049494c78d", "ff515e3c86804bcb", "d5d06774d4f287d1", "0321f6537fb707fb", "9e67590422ed96cd", "1866482b86e831af", "6fda449fb914af24", "ba95c579d57be693", "ef22901167613534", "e5c3ce64e20f735c", "14207f08a8d3866a", "a1ba0a7d640c13ed", "9ce70027593adb3c", "b61e863d8d8c2ce7", "59e5212680073612"],
+      "ids": ["C-0212", "C-0218", "C-0230", "C-0277", "C-0281", "C-0327", "C-0347", "C-0380", "C-0381", "C-0382", "C-0383", "C-0417", "C-0418", "C-0419", "C-0420", "C-0421", "C-0422", "C-0428", "C-0429", "C-0430", "C-0431", "C-0482", "C-0483", "C-0507", "C-0508", "C-0509", "C-0548"],
+      "lines": ["c740a925e702d944", "2174c419de3e3aa7", "9f4d204d2735eeb3", "9c4cd5ee3905aff8", "77dca0a64876d987", "0fb3a09d60b201f9", "4f520b11c8f8e328", "7c8a161fcc397e10", "a88d2482bca1bf10", "e130875b00111bea", "12bf1fd61d7f1919", "e3d514049494c78d", "ff515e3c86804bcb", "d5d06774d4f287d1", "0321f6537fb707fb", "9e67590422ed96cd", "1866482b86e831af", "6fda449fb914af24", "ba95c579d57be693", "ef22901167613534", "e5c3ce64e20f735c", "14207f08a8d3866a", "a1ba0a7d640c13ed", "9ce70027593adb3c", "b61e863d8d8c2ce7", "59e5212680073612", "1abd3a3ea1ac70bb"],
       "removed": []
     }
   ]

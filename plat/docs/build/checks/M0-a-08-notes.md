@@ -565,3 +565,197 @@ blocker; each a row for the hardening pass (M4) unless it belongs earlier.
 Process: the seat's mirror `/home/user/maps-scratch/waves/check-M0-a-08/mirror` (a `cp -a` of `plat/`, isolated), its
 mutant scripts under `…/mutants/`, the census files under `…/census/{after,before}/` (kept; the mirror's `node_modules`
 deleted at the end). One test process at a time; nothing stopped for being slow. No git run.
+
+## Hardening round S6 — the builder (lane `build/M0-a-08-fix-s6`, 2026-12-22): row-by-row outcome
+
+The session's round S6 for this item (J237 (2), J238, J264, J567, J848, J850): the queue rows Q222, Q133's overlay half,
+Q211 and Q212, and this file's N-s5c-4 and N-s5c-2. Choices row C-0548; CLEAN-ROOM rows L-0924 and P-0035. One source
+change, LINE 1's; every other line is tests or text.
+
+| line | row | outcome | evidence (pin; mutants) |
+|---|---|---|---|
+| 1 | Q222, Q133's sub-class A | **fixed + pinned**; a DECLARED SHIFT: refusals become results, nothing else moves | The engine `packages/kernel/src/arr/onePass.ts` (`cutRegion`), the second try in `overlayRegion` and `unionParts`, `opts.by` on `booleans` and `buffer`, 'overlay' at the wall's six calls. Pins: `onepass.test.ts` (the engine), `second-try.test.ts` (who is asked, when), `exact.test.ts` (both oracles), `callers.test.ts` (rungs.ts), `harness.test.ts`, `runner/planted.test.ts`. Mutants M01a – M18, P1, L1, H1 – H7 |
+| 2 | N-s5c-4 | **fixed + pinned** | `register.json`: 0 `refused`, 73 `committed` (52 rings, 21 `empty`), 9 `pending`, 1 `oracleHang`; `register.test.ts` 85 of 85. Mutants R1 – R3 |
+| 3 | Q211 | **pinned**; LINE 1 is its fix | `buffer.test.ts` 'Q211: the chain …' and 'the clauses bind …'; the property green at PLAT_FUZZ_SEED=1368891952. Mutants P1, P2a – P2e |
+| 4 | Q212 | **fixed + pinned** | `support.ts` (`verdict`, `ownDraw`), `harness.test.ts` 'what binds at every seed …'. Mutants Z1a – Z5 |
+| 5 | N-s5c-2 | **done** (text) | one sentence in the trio's three headers, and in `exact.test.ts`'s |
+
+**LINE 1, what was built.** The steps are the entry's, (a) to (f), and the module's header carries the argument that no hot
+centre lies on a piece without being met. Four points the entry left open:
+
+- *Order.* The segments are sorted by their two points before anything is decided, so a permuted input gives the same bytes
+  by construction; the property over random operands holds it.
+- *The hand case of the misrounding.* The entry's case ends at (−5, −4), and it is a fixture. Its crossing is exactly −3½,
+  and in this module's own arithmetic the doubles reach −3½ too: what they get wrong there is the side a half goes to
+  (`Math.round` takes −3½ to −3). A half that the doubles do NOT reach is (0, 0)–(98, 49) at x = 1, for 1 ÷ 98 × 49 is
+  0.49999999999999994: the second fixture, (1, 1) and never (1, 0).
+- *E_OUT_OF_RANGE.* `cutRegion` checks the lattice itself, so `by: 'exact'` names the coordinate the overlay names.
+- *The unbounded outside* is read by the caller's reader like any side; every reader of ours leaves it out.
+
+**The S6 perimeters** (Q133's thirteen captured inputs, the overlay's operands through `by: 'exact'`, this tree): one ring
+each, of 1 618, 1 604, 1 647, 1 645, 1 597, 1 540, 1 660, 1 622, 1 617, 1 416, 1 439, 1 392 and 351 points (integrated 73,
+195, 243, 253, 310, 476, 751, 999, relief-60 172, 183, 183 coarse, relief-3000 77, edge 3009257304): the spec's figures, one
+by one. The overlay alone refuses eight of them (73, 243, 310, 751, 999, 183 twice, 77).
+
+**The callers that read rings without inserting them**, read one by one on this tree and confirmed as the entry has them:
+
+- `site/src/water/polygons.ts` `slowRings`: `provedRings` cleans each ring (20 cm Douglas–Peucker, vertices under 30 cm
+  apart dropped) and proves it (`proveRings`) before use. The vertices on the arena's edge or on an earlier body's ring are
+  kept by the clean, so a short edge between two of those would reach the insertion, which decimates it. No harm.
+- `layout/src/enceinte/strips.ts` `lines`: setback lines, cut and laid by `insertChain`. No harm. `corridorRings`: read by
+  `intrudes`, `crossingsOf` and `clipOutside` — containment, distances, crossings —, no edge length. No harm.
+- `layout/src/enceinte/rungs.ts` `reoffset`, `unionOuter`: `by: 'overlay'` at all six calls, so nothing there changed.
+- `layout/src/districts/perimeter.ts`: `simpleCcw` and the sum check read crossings and distances, the ring is laid by
+  `insertChain`; its readers (`landOwnersInside`, bench's receipts) ask whether a point is inside. No harm.
+- `bench/src/fuzz-bar/s11Workload.ts`: `obb` and `lir` of the region. No harm. The façade's `offsetFace` has no caller in
+  the product.
+
+**LINE 1's harness, two choices.** (1) A result that carries a warning is not run on the overlay again: a second try carries
+none (`second-try.test.ts`), and most of a case's time is its overlay. (2) In the B-FUZZ runner (`primitives.ts`, by the
+scope loan) an `offsetFace` whose overlay takes nine seconds (index 634) would pass the hard timeout of ten if it were run
+twice, so `offsetSecondTry` settles the case first by what is cheap: no warning, the exact pass's answer to the byte, and an
+operand segment under `minEdge`, which a committed overlay folds and reports. Only then is the overlay run. `insetRing`'s
+rule is not lifted there: its outline is the kernel's alone, and no draw of it meets a refused overlay (0 in 12 × 1 000 and in 10⁴).
+
+**What moves (DECLARED).** Results that were refusals, and nothing else. In `layout/test/districts/q133.test.ts` (M0-e-04's)
+three cases are red by it, as the entry says and as seen on this tree: relief-60 183 and integrated 751 'expected overlay to
+be buffer', and the list of buffered seeds [73, 243, 253, 310, 476, 751, 999] reads [253, 476]. The other cases of that file
+pass, so the eight towns still derive with no bug and no unowned face. They are seams for the session. By the scope loan,
+`kernel/test/arr/bands/vertexcontact.test.ts` tells the refused faces by the count of the engine's calls and is green (17 of 17).
+
+**LINE 2, the register, replayed row by row** (each row's outcome is asserted by its test). 67 of the 73 `refused` rows were
+still refused by the overlay before this round and commit by the second try; six had already left on the tree this round
+starts from: R-buffer-m5801-main2, R-buffer-m5203-bridge1, R-buffer-m6203-main1 and R-buffer-5309-main2 commit on the
+overlay, R-offsetFace-5309-main1 and -main2 are a judged `empty`. Of the 9 `pending` rows two are still refused by the
+overlay, S3-A-close and S3-B-check. This corrects N-s5c-4's count ('all 73 refuse, none of the 9 does').
+
+**LINE 1's necks.** Over the twelve seeds by 1 000 of each boolean and of `buffer`, `by: 'exact'` agrees with both oracles by
+the shard rule but for two cases, both `difference`: seed 12 (3 large faces to 2) and seed 15 (2 to 1), fixtures in
+`arr-booleans-buffers/fixtures/necks.json`. On the family's own draws there is none at 1 000. At 10 000 there are two,
+`union` against clipper2 and `xor` against polygon-clipping, and the first full-strength run was red on them. The region is
+right in both: the area holds the strict side, no ring is invalid, the other oracle's count agrees. Each is a face of 48 and
+of 74.5 cm² with a thin tail. The pass takes the tail off at its neck, so the body left stands just over the shard rule's
+bound of √2 cm (area by perimeter 1.475 and 1.419), and the oracle's face, tail and all, under it (0.848 and 1.077). THIS
+SEAT'S CHOICE, for the closing checker to read: the rule and its bound stay, and the two cases join the fixtures by name. On
+the own draw a named input is let through for the oracle it names and for nothing else (`unnamed`; mutants N1, N2); any
+other difference there is red as before.
+
+**Census (J264).** Seven operations, twelve seeds (each family's own, 11 – 16, 4021, 7717, 8611, 90210, 1186406395) × 1 000,
+one digest a case, the base tree against this one:
+
+| operation | cases | refusals that reach a caller, before → after | what the refused became | other results that moved |
+|---|---|---|---|---|
+| `buffer` | 12 000 | 98 → 0 | 98 regions | 0 |
+| `offsetFace` | 12 000 | 43 → 0 | 24 regions, 19 `empty` | 0 |
+| `insetRing` | 12 000 | 0 → 0 | — | 0 |
+| union, intersection, difference, xor | 48 000 | 0 → 0 | — | 0 |
+
+Overlays refused, the second number: the harness counts 7 second tries of `buffer` at its own seed, 7 at 11 and 21 at
+1186406395, and 4 of `offsetFace` at its own seed, which are the refusals of the base there. At 10 000 on the own draws they
+are 62 (`buffer`), 26 (`offsetFace`) and 0 (`insetRing`, the booleans). All are insertChain's; none is of the class `own`.
+Class by N-58: LAWFUL input refused for the scratch arena's sake, and for S6's convolution OUR OWN INTERMEDIATE; verdict
+MAKE-IT-SUCCEED, done here. No lawful class of these operations is left refused.
+
+**The B-FUZZ of the four primitives at 10 000** (`runFuzz`, base tree → this tree; 0 crashes and 0 invalid in all eight runs):
+
+| primitive | E_INVARIANT | hangs |
+|---|---|---|
+| `booleans`, `insetRing` | 0 → 0 | 0 → 0 |
+| `buffer` | 3 → 0 | 0 → 0 |
+| `offsetFace` | 50 → 0 | 2 (634, 8752) → 2 (4424, 8752) |
+
+The hangs are not this round's: they are the runner's wall-clock limit of 10 s on three inputs whose overlay is slow and is
+then refused. Each was run alone on both trees beside this lane's other tests, in seconds, base → this tree: 634 11.0 – 11.8
+→ 11.8 – 12.7, 4424 9.9 → 8.3, 8752 17.9 → 15.7. All three are E_INVARIANT on the base and commit here. Which of the first
+two passes the limit is the load's doing; 8752 passes it always. That the overlay takes so long to refuse is left open for the
+round that replaces it.
+
+**Mutants** (47, every one red; each in the lane's `cp -a` mirror, isolated, restored `cmp`-equal; `--bail=1`, so the test named
+is the first to fail; names shortened):
+
+| id | mutant | killed by |
+|---|---|---|
+| M01a | second try never called (booleans, offsetFace, insetRing) | `second-try.test.ts` 'any other value is the caller’s error, and an absent one is repair' |
+| M01b | second try never called in a buffer | `second-try.test.ts` 'any other value is the caller’s error, and an absent one is repair' |
+| M02 | the engine called first | `second-try.test.ts` 'booleans, buffer, offsetFace and insetRing on inputs the overlay commits' |
+| M03 | a mix in unionParts: the refused group alone cut | `second-try.test.ts` 'a refusal of any overlay of the tree: one call over all the parts, whichever overlay refused' |
+| M04 | a crossing rounded by doubles alone | `onepass.test.ts` 'an exact half goes away from zero on either side of it, and mirrors through th' |
+| M05 | the pieces not merged | `onepass.test.ts` 'collinear overlaps: a side shared in part is no edge of the union, and its ends are vertices on…' |
+| M06 | the ray's side flipped | `onepass.test.ts` 'a hole, a face inside it and one beside: each part’s winding is read past the parts to its left' |
+| M07 | a reader given the wrong operand | `onepass.test.ts` 'two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart' |
+| M08 | the touch vertices dropped | `onepass.test.ts` 'two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart' |
+| M09a | one straight rule for the other: boundary read as thirdEdge | `onepass.test.ts` 'coordinates at the lattice’s edge: two triangles over the whole lattice, every vertex the exact…' |
+| M09b | one straight rule for the other: thirdEdge read as boundary | `onepass.test.ts` 'thirdEdge keeps the ends of a neighbour’s side, so the two share it vertex for vertex; boundary…' |
+| M10a | another refusal code swallowed | `second-try.test.ts` 'every other refusal is passed on as it came, and the engine is not asked' |
+| M10b | another refusal code swallowed in a buffer | `second-try.test.ts` 'every other refusal is passed on as it came, and the engine is not asked' |
+| M11 | 'overlay' ignored | `second-try.test.ts` 'overlay: a refusal is the result, code and detail as the insertion gave them' |
+| M12 | 'overlay' made the default | `second-try.test.ts` 'any other value is the caller’s error, and an absent one is repair' |
+| M13 | 'exact' answered by the overlay | `second-try.test.ts` 'exact: the exact pass alone — no insertion —, its region where the overlay would attract' |
+| M14 | a wall call left without its word | `callers.test.ts` 'four of booleans, two of buffer, each { by: 'overlay' }' |
+| M15a | a corner no cell owns | `onepass.test.ts` 'every segment and every centre of a 7 × 7 box: the exact fractions’ answer, corners and their o…' |
+| M15b | a corner every cell owns | `onepass.test.ts` 'every segment and every centre of a 7 × 7 box: the exact fractions’ answer, corners and their o…' |
+| M16 | a column met upside down on the way down | `onepass.test.ts` 'two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart' |
+| M17 | the step across an edge with the wrong sign | `onepass.test.ts` 'a hole, a face inside it and one beside: each part’s winding is read past the parts to its left' |
+| M18 | any engine name accepted | `second-try.test.ts` 'any other value is the caller’s error, and an absent one is repair' |
+| L1 | the sweep over x drops a segment a centimetre too early | `onepass.test.ts` 'a crossing on a half that doubles misround: the union ends at (−5, −4)' |
+| H1 | the edge rule for a committed overlay | `harness.test.ts` 'may hold an edge under minEdge; a committed over' |
+| H2 | the shard rule for a committed overlay | `harness.test.ts` 'a face count that differs by a shard passes for' |
+| H3 | a planted 'winding' refusal counted as insertChain's | `harness.test.ts` 'a refusal insertChain alone meets again (same code and det' |
+| H4 | the runner lifts the edge rule for every result | `planted.test.ts` 'the exact pass’s result planted where the overlay commits is' |
+| H5 | the runner lifts it for none | `planted.test.ts` 'the inputs whose overlay is refused — offsetFace 634, buffer' |
+| H6 | no result told as a second try | `harness.test.ts` 'is one only where the overlay alone refuses E_IN' |
+| H7 | a warning-free committed offsetFace taken for a second try | `planted.test.ts` 'a short edge planted in a committed offsetFace’s result is ca' |
+| N1 | a neck let through for every oracle | `exact.test.ts` 'the necks: valid, the area strict, and one large face more than the oracles they name' |
+| N2 | every input's difference let through | `exact.test.ts` 'the necks: valid, the area strict, and one large face more than the oracles they name' |
+| R1 | a refusal read as a commit in the register | `register.test.ts` 'a planted refusal on a committed row is no commit' |
+| R2 | a row put back into refused | `register.test.ts` 'R-offsetFace-m5623-bridge1 (offsetFace) is refused: PR measure seed -5623:' |
+| R3 | a row dropped from the file | `register.test.ts` 'holds every row it ever held, each once: 73 of the measure, 9 pending, 1 t' |
+| P1 | the second try removed: Q211 alone | `buffer.test.ts` 'Q211: the chain the scratch overlay finds no route on gives one ring that ho' |
+| P2a | the refusal clause dropped | `buffer.test.ts` 'the clauses bind: a planted result that breaks one is named by it' |
+| P2b | the empty clause dropped | `buffer.test.ts` 'the clauses bind: a planted result that breaks one is named by it' |
+| P2c | the simple-ring clause dropped | `buffer.test.ts` 'the clauses bind: a planted result that breaks one is named by it' |
+| P2d | the outer-ring clause dropped | `buffer.test.ts` 'the clauses bind: a planted result that breaks one is named by it' |
+| P2e | the distance clause dropped | `buffer.test.ts` 'the clauses bind: a planted result that breaks one is named by it' |
+| Z1a | the zero raised to one: refusals that reach a caller | `harness.test.ts` 'one refusal that reached a caller fails at every seed, its case in the message' |
+| Z1b | the zero raised to one: second tries of the class own | `harness.test.ts` 'one second try of the class own fails at every seed, its case in the message; inse' |
+| Z2 | every seed an own draw | `harness.test.ts` 'the oracles’ counted refusals and N-40’s 1 % bind on the own draw, read without th' |
+| Z3 | no seed an own draw | `harness.test.ts` 'every case every oracle refused on its own operands: at most 1 % of its family' |
+| Z4 | the family seed read through fuzzParams | `harness.test.ts` 'the oracles’ counted refusals and N-40’s 1 % bind on the own draw, read without th' |
+| Z5 | the setup refusals mixed into the engine's | `harness.test.ts` 'the face services’ setup refusals are reported apart and never asserted, and the a' |
+
+**Gates** (this tree; `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`, Node 24.12.0; the container restarted once in the
+middle of the chain, and only the parts without an exit code were run again):
+
+| gate | result |
+|---|---|
+| `install --frozen-lockfile`, `lint` (its probe-red check among them), `build`, `scan` | exit 0, each again after the last edit; scan 0 unreviewed |
+| NEAR at 10 000, by file | 333 of 333: the trio, `exact` (7; red on two cases before the necks above), `register` (85), `harness`, `pins`, `guard`, `callers`, the kernel folder (118), the loans' three files (63) |
+| Q212's, seed 11's and Q211's seeds, @1000 | `agreement-buffer` at 1186406395 (21 second tries, none reaches a caller) and at 11 (7); `buffer.test.ts` at 1368891952: green |
+| the scan tests @1000 | 191 of 191; `exact.test.ts` again after its edit, 7 of 7 |
+| RELATED@1000, PLAT_FUZZ_SEED=20261222, 434 files in 37 parts | 5565 passed, 10 failed, every one on the entry's lists |
+
+The ten: Q133's three in `q133.test.ts`, LINE 1's shift as declared; Q152's six in `kernel/test/arr/bands`, which fail on the
+base tree with the same messages; the canary of `bench/test/site/summary.test.ts` (J772 (7)), whose re-derived digest,
+4c9647bf…, is the base tree's to the byte, so this round does not move it.
+
+**Open, for the session.** (1) `packages/kernel/src/arr/onePass.ts` is in no item's `owns` in `M0-work.json`; it is recorded as
+`build-M0-a-08-onepass` until it is folded in. (2) The two signatures with `opts` in `packages/kernel/API.md`. (3) The three
+q133 cases, for M0-e-04. (4) The three slow `offsetFace` overlays above. (5) §3.7's sentence on what a result is.
+
+## Hardening round S6 — the closing checker (lane `check/M0-a-08-close-s6`, 2026-12-23): N-s6c-1 – N-s6c-7
+
+The closing check of round S6 (verdict PASS, `checks/M0-a-08-s6.md`): the five lines confirmed with this lane's own
+evidence; 47 own mutants, 46 red and one survivor judged a note (N-s6c-6); the census re-measured before and after
+(refusals that reach a caller 14 → 0 at seed 8611 × 1 000, 11 → 0 on the own draws, 0 at 10 000; B-FUZZ E_INVARIANT
+buffer 3 → 0, offsetFace 51 → 0); the gates, NEAR at the PR size, the scan tests and RELATED at 1 000 (eleven reds, all
+declared). New findings, none a blocker; each a row for the hardening pass (M4) unless it belongs earlier.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | **`ENGINE_VERSION` stays at 1 while refusals become results.** The comment in `packages/kernel/src/facade/engine.ts` (M0-a-16's file) raises the version 'on every change that moves an integer output of the booleans, buffers or bands'. This round moves no committed output; it turns refusals into results (C-0548's declared shift). Whether that is such a move is not this item's to say, and the file is not its own. | the session rules whether a refusal-to-result shift raises the version; if so, at this round's landing or at the round that replaces the overlay | the session (now, or the overlay's replacement) |
+| N-s6c-2 | **The scope loans re-landed three other items' records under this round's lane.** `M0-c-02`, `M0-a-09` and `M0-k-04` now carry `build/M0-a-08-fix-s6` as their `lane`, and every file of those items' owns was hashed at 02:16, other seats' in-flight edits among them. `landed:verify -- flow-7 --item` is `ok (1 record)` for each. | the session attributes the three records at the wave's close (the loans' lines are C-0548's) | the session |
+| N-s6c-3 | **The shard rule's bound is passed by two cases of the own draws at 10 000, and they are let through by name.** `exact.test.ts` holds the face count by faces of area ≤ √2 cm × perimeter left out on both sides; a `union` and an `xor` of the own draws stand at 1.475 and 1.419 and are named in `fixtures/necks.json`, each for the one oracle it names (C-0548 says so). This lane's probe P3 holds all four necks to the definition: 485 911 grid points farther than 1 cm from every input edge, 0 on the wrong side. So the regions are right and the difference is a neck under a centimetre that the pass closes. A new neck at another size would be red and need a new name. | a count rule that closes sub-cell necks on the oracle's side too, so that no case is named | the round that replaces the overlay; else M4 |
+| N-s6c-4 | **A second try inside a trial of insetRing's collapse bisection is not replayed by the harness.** `engineOf` replays insetRing's overlay at `dCm` only, so an overlay refused inside a trial, by a fault of the arrangement's own, would not show as class `own`. Contrived: no draw of the family meets a refused inset overlay (0 second tries of insetRing at 1 000 at two seeds and at 10 000). | replay the trials too, or count the engine's calls by a module mock in one planted case | M4 |
+| N-s6c-5 | **No tree from before the round stood on this machine for the closing lane.** Seats run no git, and the author's base copy was gone. 'A region the overlay gives today is byte-identical' is therefore held by the door probe (the default result equals `by: 'overlay'`'s to the byte in 11 748 cases whose overlay commits or is `empty`), by reading (`overlayOnly` is the overlay's whole path and the second try wraps it), and by the byte pins that predate the round, green in NEAR and RELATED. The census BEFORE is this round's overlay with the second try switched off. | keep a base mirror under `waves/` for a round that claims byte identity | the session |
+| N-s6c-6 | **The setup tally's line has no pin (own mutant H8 survives).** `tallyRefusal` with `ended: 'setup'` counted as `reached` leaves `harness.test.ts` green, 43 of 43: the pin plants the count on the harness and holds `verdict`'s side (the form H8b is red). No known input runs the line: `setup` is 0 in every counts line of this check (seed 8611, 1186406395, the own draws at 1 000 and 10 000), and five rings made to provoke it all gave a face. Where it were run, the mutant turns the verdict red with the case; it hides nothing. | one planted case through `faceOf` with a module mock of `insertChain` that refuses E_INVARIANT: `setup` 1, `reached` 0, the verdict green | M4 |
+| N-s6c-7 | **`offsetFace`, B-FUZZ index 8752 at 10 000, passes the runner's wall-clock limit of 10 s before and after the round.** `runFuzz('offsetFace', 10000)` reports one `hang` ('no result within the hard timeout of 10000 ms') at that index with the second try on and with it off, three runs side by side on this machine. It is the scratch overlay that is slow there, not the exact pass. A timing on this machine is informative only (never a gate here). | goes with the overlay; until then the session may list the index beside the runner's limit | the round that replaces the overlay |
