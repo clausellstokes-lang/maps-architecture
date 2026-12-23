@@ -468,6 +468,17 @@
     "build/M0-d-04-fix-s5",
     "check/M0-d-04-close-s5"
    ]
+  },
+  {
+   "letter": "FP",
+   "session": "session_01FE9mEwjVFNuE3VRuCNyfwj",
+   "branch": "wip/child-t00s3",
+   "created": "2026-12-23T01:58Z",
+   "round": "M0-t-00 S3 (three lines, checker opus; the timing evening made fit to be started once; four test files of M0-f-01 on loan)",
+   "lanes": [
+    "build/M0-t-00-fix-s3",
+    "check/M0-t-00-close-s3"
+   ]
   }
  ],
  "runs": [
