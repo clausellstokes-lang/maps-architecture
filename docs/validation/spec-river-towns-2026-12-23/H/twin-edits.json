@@ -2,6 +2,13 @@
  "row": "Q299",
  "reads": "the copies at f4b1a610",
  "seam": "walls.json gains `gateLaw.apartM` 100 and `gateLaw.joinM` 60 (M0-s-02's table; provenance 'own', a note naming H/; not calibratable at M0)",
+ "counts": {
+  "towns": 151,
+  "refused": 0,
+  "pairs_under_60_m": 0,
+  "lists": "hills of 100 and 200 m 1-20 each, of 400 m 1-10, relief-60 1-40 and coarse 9, relief-3000 1-20, flat 1-20, river 1-20"
+ },
+ "trial": "H/joint-on-cdfba8c5.diff, switches GGAP=100 TWIN=100 JOIN=60 on top of the form",
  "edits": [
   {
    "file": "round-c01-s10.json",

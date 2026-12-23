@@ -53,7 +53,7 @@
   {
    "place": "§4.2 S3 (7), courses laid again",
    "old": "then\n   dropped and reported (F-WALL). In a walled stage",
-   "new": "then\n   dropped and reported (F-WALL). A gate route that comes within 40 m of another leg of itself, or turns back on itself, is\n   then laid again inside its two sides of the boundary, its gate and the gate's edge fixed, at least cost with a price on\n   every turn-back (150 m of the course's own mean cost, doubled at most twice while legs stay nearer than 40 m); two gate\n   routes that meet inside the boundary, or run on neighbouring nodes, are one from there to the plaza. `T`, the boundary\n   and the gates stay those of the first routes; what still stands nearer is reported by gate. In a walled stage",
+   "new": "then\n   dropped and reported (F-WALL). A gate route that comes within 40 m of another leg of itself, or turns back on itself, is\n   then laid again inside its two sides of the boundary, its gate and the gate's edge fixed, at least cost with a price on\n   every turn-back (150 m of the course's own mean cost, doubled at most twice while legs stay nearer than 40 m); two gate\n   routes that meet inside the boundary, or run on neighbouring nodes, are one from there to the plaza, and two that come\n   within 60 m of one another in the land are one road from there to the frame. `T`, the boundary\n   and the gates stay those of the first routes; what still stands nearer is reported by gate. In a walled stage",
    "lands_with": "M0-c-01 S10 (that two routes are one: M0-c-01 S11)"
   },
   {
