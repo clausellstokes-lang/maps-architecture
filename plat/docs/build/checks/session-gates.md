@@ -97,7 +97,7 @@ tests (J176: calibrate 3, host 2); (g) Q202. **Read: no red is the landings'.**
 | SCANS | 8 files, 74 of 77 passed, 3 red: J176 (calibrate) | 8 files, 72 passed | 7 files, 58 of 60 passed, 2 red: J176 (host) |
 | FULL-ONLY | 32/32, 4/4, s5-commits 15/15 | 32/32, 25/25, s5-later-rungs 8/8 | 4/4, 25/25, representation 2/2 |
 
-**Read: declared reds, and the two trims of Q296.** q173.test.ts and held.test.ts hold refusals that the 114th landing cured; the 129th landing (23d5c254) corrected them.
+**Read: declared reds, and the two trims of Q296.** q173.test.ts still expects two refusals that the 114th landing cured, and held.test.ts the 700 points of an outline that has 695 since then; the 129th landing (23d5c254) corrected all three.
 
 ## Small gates run beside the managing session (lint, build, the whole `landed:verify`, then the named tests at full strength, one worker a part)
 
