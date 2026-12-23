@@ -24,6 +24,9 @@
 | FO | session_01FE9mEuSJaYakn3dUGAiuew | `wip/child-final-tools` | THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51) |
 | FQ | session_01FE9mEwZhsmqYDaCcjA21ic | `wip/child-c02s9` | SPEC M0-c-02 S9 re-cut: the wall laid on the rounded edge, exact and steady (Q246, Q268, Q265; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94) |
 | FR | session_01FE9mEtGwivws2rTUvRwFaD | `wip/child-river-towns` | SPEC: the edge a wall stands on, rounded (Q268, the owner's word; Q265, Q266), and later main roads that leave in one bundle (Q267); M0-c-01, M0-c-04; docs/validation/spec-river-towns-2026-12-23/brief.md; base 0164e91a |
+| FT | session_01FE9mExBRwuJt45gLGK5dXp | `wip/child-a07s2` | M0-a-07 S2 (the loader of a finished plan and the proof of its input; dark; two lines; bound J856 @ 3af5ee74, this seat's own branch; fable check; lands before S3) |
+| FU | session_01FE9mEuoxpZPKpcYr2SFLMP | `wip/child-a07s3` | M0-a-07 S3 (the plain net: read, cut, undo, land, hand over a record; dark; three lines, the third on S2's record; bound J856 @ 3af5ee74; fable check; lands after S2, the module list of test/faces/source.test.ts merged) |
+| FV | session_01FE9mEssycTdDaaruECfdsh | `wip/child-a09s24` | M0-a-09 S24 (the exact region of a plain record, the closing of necks; dark; two lines; bound J856 @ 3af5ee74; fable check; arr/exactPlain.ts and arr/necks.ts enter M0-a-09's owns at the landing) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
