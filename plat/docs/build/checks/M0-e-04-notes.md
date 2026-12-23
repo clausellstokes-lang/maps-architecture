@@ -750,3 +750,163 @@ None of these rows is a blocker by the closing check's rule.
 | N-s6c-1 | **One test under the default timeout reaches the folder's line when it runs alone.** `stage.test.ts` 'the Stage: id S6, callback form …' takes at most 661 ms in the fifty loaded folder runs, where the file's cached town is already built. Run by a name filter it builds that town itself: 853 ms alone, and 856, 822 and 1 046 ms beside three busy loops. C-0548's line is 1 000 ms. | State `{ timeout: 120_000 }` on it, as its siblings do, when the file is next opened. | M4 |
 | N-s6c-2 | **The largest stated timeout has the least room.** `q133.test.ts`'s eight-seed derivation took 257 505 ms at most in the fifty loaded runs against its stated 900 000 (3.5 times); 'A and B2 on the long run' and 'B1 …' stand at 4.4 and 4.5 times. All were green in every run. The round's notes already name them as outside its line. | Raise the three limits to ten times their loaded figures, or split the eight seeds into one test each. | M4 |
 | N-s6c-3 | **For the session — the brief's evidence points into a closed folder.** The line names `docs/validation/j795-gate83-2026-11-13/` as evidence to read, and the same brief closes `docs/validation/` to implementer-side seats. The builder listed the folder (four file names, disclosed in L-0924) and opened nothing. This seat did not list it. | Quote the evidence in the queue row, as Q209 does, and leave closed paths out of a line's evidence. The session rules whether the listing needs more than its disclosure. | next binding |
+
+## Hardening round S7 (lane `build/M0-e-04-fix-s7`, 2026-12-22): Q217 (the count law and the gate wards on real CITY towns); N-s5c-3, N-s5c-5; the rulings R1, R2
+
+The session opened this round on queue row Q217 and two notes of round S5's closing check. The sources read are the
+spec folder `docs/validation/spec-e04-districts-2026-12-22/` (the managing seat's own measurement, handed to the lane by
+its brief), the queue row, C-0245, C-0252, C-0257, C-0265, C-0458, C-0471 and the notes rows N-s5c-1 to N-s5c-5. The
+choices row is **C-0524**. The base is 0dc914fa with round S6's two test files.
+
+| line | outcome | the change | the pins (`q217.test.ts` unless named) | mutants, each red |
+|---|---|---|---|---|
+| 1: the floor's merge | fixed | `grow.ts`: with N_d given (`count`), a remainder or leftover district below the floor with no neighbour across passing edges merges across streets alone, the longest edge first, the hole check kept. Scraps and other small districts are one list, read again after each that goes. The stop: no merge of a district that is no scrap once N_d − 1 such districts stand. Without `count` the old rule stands | 'LINE 1' (7 cases); `growthRun` 1, 2, 3 | L1a no street, L1b shortest first, L1c a feature's too, L1d every barrier, L1e no stop, L1f the stop counts scraps, L1g a hole, L1h a street before a passing edge, L1i without N_d too |
+| 2: the scraps | fixed | `s6.json` `scrap.widthM` 20; `BARRIER.WALL_LINE` beside `WALL`, outside `EDGE_TEST_BARRIERS`; the order own side's strip, district across a setback line or a street, strip across the wall line. `stage.ts` gives the faces the strip's owner in the same batch; `report.scraps` counts scraps and faces, those across the wall apart | 'LINE 2' (9 cases); 'a scrap at the stage' (3 cases: owner, `unowned` 0, containment, one-sided seams, S8 cuts nothing in it) | L2a no rule, L2b every partnerless district, L2c across the wall line, L2d street and setback both, L2e the strip across the wall first, L2f the district first, L2g a strip across a street refused, L2h the owner not set (at the stage), L2i across water, L2j and L2k the hole order, L2l the most links, L2m the tie, L2n a second pass, L2o a feature's, L2p `unowned`, L2q the two counts, L2r the setback line read as the wall |
+| 3: the wards | built as written; its bar is not met (below) | `placeSeeds` takes the rule as an option (`WardRule`): the other features' faces first, each ward the smallest free face within `ward.reachM` (100 m) in a compartment that reaches the floor, met through compartments below it on its own side. `wardLimit` (`law.ts`) reads the band's top: ⌊N_d × (t − 1) ÷ t⌋, at least one | 'LINE 3' (6 cases); `walls.test.ts` and `integration.test.ts` (the lawful seats read from the arena alone, `wardSeatsOf`) | L3a a speck, L3b the largest, L3c no reach, L3d the wall, L3e water, L3f the side, L3g the market's face, L3h two a seat, L3i no limit, L3j seed order, L3k no 'at least one', L3l a constant third, L3m a dropped seat kept, L3n stops at a setback line, L3o last to first |
+| 4: the count step | fixed | `grow.ts`, after the walk: while more than N_d + 1 stand, the best pair merges, the smaller into the larger, a feature's district surviving | 'LINE 4' (4 cases); the three `growthRun` towns; `bars.test.ts` unchanged and green | L4a no step, L4b to N_d, L4c the largest, L4d blind to the top, L4e blind to wards, L4f the lower order survives, L4g every barrier, L4h a hole |
+| 5 (a), N-s5c-3 | pinned | tests only | `stage.test.ts` 'the bare result's warnings are the batch's own, entry for entry, followed by the one sign'. The old fixture's batch has no warning of its own, so the pin runs q133's captured input `edge-3009257304` (W_STRETCH_SHARED) | L5a (m09) |
+| 5 (b), N-s5c-5 | pinned | tests only; the comment above `NEAR_PIECES` gains R1's sentence | `perimeter.test.ts` 'where both rungs refuse, the overlay's code leads and the detail carries both' (both ways round, verbatim) | L5b `err(f.code, …)` |
+
+**Against the prototype.** The code was written anew. Replayed on the spec's 31 dumped towns it gives the prototype's
+result on 31 of 31 (every face's holder, the seeds, the dropped features, the merges): 31 within ± 1, 30 with the wards
+below the town. One thing is not copied, as the line asks: the strip is chosen by the boundary's length, not by links.
+
+**Readings.** "Any edge that is not the wall line" (LINE 2 (i)) is taken as written, so a strip met across a bank line
+would count; no town measured has one. A merge records what let it go (`MergeRecord.by`: 'street', 'scrap', 'count'),
+which the restated tests read.
+
+**Restated tests.** `stage.test.ts`'s two edge-test cases and the `s6` variant assert that no grower holds both sides of a
+barred way and that every such edge inside a district is a recorded merge's; a setback line inside one is a scrap's
+(`innerEdges`, `growersOwn` in `support.ts`). `walls.test.ts` no longer asks five outer wards a town: the limit is six, and
+on seed 3 the six smallest seats all lie inside the inner wall (seed 1: four and two). `q133.test.ts`: N_d ± 1 on the eight
+integrated seeds, green.
+
+**Small census (107 inputs: towns 1 – 100 and 121, `cityRun` 1 2 4, `growthRun` 1 2 3), base → round.** Refused 0 → 0;
+unowned 0 → 0; within ± 1: 103 → 107; wards below the town's median: 99 → 107. Every output moves (107 of 107):
+the wards' seats and their limit change the seeds on each.
+
+**The measurement of the round (LINE 4 (c) – (e)), 40 seeds a group, base → round.**
+
+**The ward bar is NOT met.** `gateWards` asks the wards' median below the town's on 90 % of the seeds. The round gives
+87.5 % (35 of 40) on relief-60 and 82.1 % (32 of 39) on relief-3000. `countLaw` is met on every derivation that reaches S6.
+Q217 is therefore closed for the count and open for the wards; the cause and what was tried are below the table.
+
+The records: `waves/e04s7/line4/round` against the spec folder's `line4/base`, by its `run.sh`, 160 derivations and four S8 towns each.
+
+| 40 seeds a group | relief-60 default | relief-60 coarse | relief-3000 default | relief-3000 coarse |
+|---|---|---|---|---|
+| S6 not reached | 0 → 0 | 0 → 0 | seed 32 → seed 32 | seed 32 → seed 32 |
+| count within ± 1 | 0 → **40** of 40 | 0 → **40** of 40 | 0 → **39** of 39 | 0 → **39** of 39 |
+| off N_d by | 19 to 63 → −1 to 1 | 19 to 64 → −1 to 1 | 57 to 102 → −1 to 1 | 57 to 102 → −1 to 1 |
+| wards' median below the town's | 0 → **35** of 40 | 0 → **35** of 40 | 4 → **32** of 39 | 4 → **32** of 39 |
+| the seeds that miss | 12, 13, 14, 16, 33 | 1, 9, 13, 14, 15 | 13, 15, 20, 29, 30, 33, 38 | the same |
+| samples contained; unowned | all; 0 → all; 0 | all; 0 → all; 0 | all; 0 → all; 0 | all; 0 → all; 0 |
+| districts below the floor, in all | 1 587 → 100 | 1 684 → 99 | 3 186 → 56 | 3 194 → 56 |
+| scraps to a strip of their own side (faces); to one across the wall line | 383 (418); 21 | 421 (459); 28 | 723 (924); 0 | 723 (924); 0 |
+| wards; touching their gate; over 50 m; farthest | 591; 570; 19; 1 490 m → 240; 238; 0; 31 m | 623; 595; 23; 1 330 m → 240; 237; 0; 46 m | 561; 559; 2; 730 m → 234; 171; 17; 98.5 m | 559; 559; 0; 0 m → 234; 171; 17; 98.5 m |
+| districts above the band's top, a town | 0.8 → 1.1 | 0.5 → 0.9 | 2.3 → 3.0 | 2.3 → 3.0 |
+| largest ÷ mean, worst town | 3.67 → 3.67 | 4.52 → 4.52 | 2.89 → 3.07 | 2.89 → 3.07 |
+| `waterGates`: strip faces met | 1 495 → 1 934 | 1 549 → 2 037 | 1 462 → 2 386 | 1 462 → 2 386 |
+| skeleton downgrades of district faces, roof; spine | 93; 5 → 58; 5 | 97; 5 → 60; 5 | 297; 77 → 240; 74 | 297; 77 → 240; 74 |
+| S6, median ms (contended; informative) | 1 399 → 1 453 | 1 467 → 1 318 | 1 266 → 1 121 | 1 209 → 1 020 |
+
+Every other `waterGates` figure is unchanged (gates, wall over water, ends, vertices in water 0). relief-3000 seed 32 is
+refused in S5 (`E_INVARIANT`, 'gate gate:7 is not on the committed trace'), before S6 and on the base alike: OUR OWN
+INTERMEDIATE, not this item's.
+
+**Why the wards miss.** The rules were shaped on relief-60 seeds 1 – 11 and relief-3000 seeds 1 – 12, where 30 of 31 towns
+pass. All twelve default towns that miss are seeds the spec had not seen: of those later seeds 24 of 29 pass on relief-60
+and 20 of 27 on relief-3000. The twelve were dumped and read (`waves/e04s7/diag.py`; the replay equals the stage's owners on
+each).
+
+* **relief-60: the merges fill the wards.** A missing town's ward ends at 14.2 ha on average: 6.7 ha at the end of growth
+  and 7.5 ha merged into it, 5.9 of them by the count step. Its second rank (a union with a ward inside the band's top)
+  comes before any union past the top, and the feature's district survives.
+* **relief-3000: the seat is the ward.** 28 of the 42 wards stand in a compartment of one coarse face. Such a ward has the
+  size the streets gave that face (14.2 ha of its 15.3), whatever its rate. S6 cannot cut a face.
+
+LINES 1, 3 and 4 fix the merge order, the seat and the limit, and the session's rulings bind them, so none of this was changed.
+What-ifs on the dumps, for the next ruling. They are picked after seeing these towns, and the 44 later default towns that pass
+were not replayed, so none of these is a measured share for the bar:
+
+| tried | the spec's 31 | the 12 that miss |
+|---|---|---|
+| as built (at most N_d ÷ 3 wards) | 30 | 0 |
+| the floor's merge takes a ward last | 30 | 3 |
+| the count step takes a ward last, after a union past the top | 31 | 4 |
+| both take a ward last | 31 | 7: all five of relief-60, two of relief-3000's seven |
+| at most N_d ÷ 4 | 29 | 8 |
+| at most N_d ÷ 6 | 29 | 11 |
+| both take a ward last, at most N_d ÷ 4 | 30 | 10 |
+
+The count stays within ± 1 in every cell. The merge order answers relief-60's cause, a lower limit relief-3000's, at the price
+of more gates without a ward. A form chosen here needs seeds past 40 for its bar.
+
+**S8 on the four towns, base → round.** No district refused, no bug, no work cut.
+
+| town | districts | blocks | built, ha | residue, ha | districts over the soft share |
+|---|---|---|---|---|---|
+| relief-60 seed 1 | 81 → 19 | 1 463 → 1 417 | 230.3 → 231.1 | 1.98 → **3.40** | 2 → 1 |
+| relief-60 seed 2 | 44 → 19 | 1 349 → 1 323 | 215.9 → 216.3 | 2.04 → **2.70** | 2 → 1 |
+| relief-3000 seed 1 | 83 → 19 | 1 252 → 1 203 | 220.9 → 221.8 | 3.26 → 3.07 | 3 → 1 |
+| relief-3000 seed 3 | 93 → 18 | 1 236 → 1 237 | 210.4 → 209.4 | 3.50 → 2.45 | 4 → 1 |
+
+**Why the residue of the two relief-60 towns rises.** Both were run again on each tree and the courts compared by place
+(`waves/e04s7/res`, `resfold.py`). The residue is a handful of `court` faces of 0.1 to 0.9 ha: 6 before and 10 after on both
+towns. They are not the same faces: of the 12 before, one is a court after, and of the 20 after, 17 stand where the base
+cut ordinary blocks. A face's draws are keyed by its district's lineage, the districts moved, so S8 draws every cut anew
+and other faces reach rung (d). Over the four towns the residue goes 10.8 → 11.6 ha, two up and two down. Two towns do not
+tell whether 6 → 10 is more than the redraw. As a whole each town's residue is at most 1.5 % of its built land; §4.6's soft 5 % is a
+district's, and one district a town is over it (2 to 4 before).
+
+**The small river town is off the count on five seeds of 30** (`RIVER_BLUEPRINT` at 900 ha, 30 ha walled; met while looking
+for the seams' seeds, not one of M0-e-06's fixtures). N_d is 7: seeds 2, 17 and 23 end at 11 districts, 18 and 22 at 9. The
+other 25 are within ± 1. The river and the walls cut 40 ha into about ten pieces. Read from the dumps (`riv.py`), every pair of districts still
+standing meets across the wall line or a reservation, or both are a feature's; one pair on seed 18 meets across a street, and
+its union would enclose three holes. So LINE 4's 'no such pair: the count stays' holds, and the report shows it. The
+leftovers under the floor there measure 20.0 to 76.7 m by the scrap's measure, so none is a scrap, but for one of 0.07 ha
+between the plaza and the river that no strip touches. Eighteen of those 21 lie between 20 and 37 m, the gap `scrap.widthM` was set in on the 31 CITY towns: on a
+small walled river town the cell decides the count, and the session may want it measured there.
+
+**Seams for the session (reported, not edited).**
+
+Each red of RELATED was expected by the brief or has the same cause as one that was. All are M0-e-04's declared shift.
+
+1. **M0-x-04, `layout/test/pipeline/base/run.test.ts`, two cases.** Both ask a bridgehead's ward at every deck end. The limit
+   (2 wards at N_d 7, 6 at N_d 18) and the smallest seats now drop most. No river seed 1 – 30 (900 ha, 30 ha walled) and no
+   `south` seed 1 – 10 keeps a ward at every deck end; only two keep any. `south` seed 5: bridges 18 and 19, the ward
+   `bridge:19/end:1`. River seed 11: `bridge:17` on a through way, the ward `bridge:17/end:0`. So the river case can move to
+   seed 11 with 'the ward at end 0 stands, `bridge:17/end:1` is in `seedsDropped`'; its second half (no `bridges` key, no
+   bridgehead) has something to observe there, not run here. The order S6 is handed the deck ends in stays pinned by the case
+   above them, which is green.
+2. **M0-x-05's ladder, four cases:** `chain.test.ts` (1), `rungs-s8.test.ts` (`cut/slide`, `cut/antenna`) and `coverage.test.ts`
+   ('every built stage rung is reached'; the brief did not name this one, its cause is the same two addresses).
+   Run through M0-x-05's own `ladderChain` with the district filter, no bug:
+   * slide: **seed 25, `district:2s9ett3zhrda8`**: two slid faces, 2 steps after 2 refused feet and 11 after 11, neither with
+     a (d) line; `W_CUT_SLID` 13. Seed 2 itself still slides (`district:2kzjx10xn4yk5`, 9 steps) but meets no refused foot first.
+   * antenna: **seed 6, `district:eew8m6z8ykfep`** (the same seed, a new address), or seed 5, `district:47xb61jjvvnpd`; both
+     give `pre` refused, then `antenna` cut. Their other rung counts differ from the pinned ones.
+3. **M0-e-06, `bench/test/site/summary.test.ts`,** the canary: a declared red of the head (J772 (7)); the summary is the
+   session's to re-run. By the 40 seeds its `gateWards` bar will still fail in all four groups.
+
+**Self-check (J183).** Mirror `/home/user/maps-scratch/waves/selfcheck-build-M0-e-04-fix-s7/plat`, a real copy, isolation
+proved. 52 mutants, all red (table above; the 21:05Z checkpoint line said 53), the control green; each file restored from the tree and cmp-equal. L2j and L2k
+survived a first form of the hole pin, whose arena made no hole; the pin was rebuilt and both are red.
+
+**Gates.** `install --frozen-lockfile` 0; `lint` 0 (`probe-red ok`, every planted line reported); `build` 0. NEAR at full strength in one run
+(`packages/layout/test/districts`, `packages/testkit/test/layout/districts`): 16 files, 176 of 176. The scan tests of
+`packages/layout/test` at 1000: 14 files, 193 of 193. RELATED at 1000, seed 1222202607, 280 files in 24 chunks: 3 536 tests,
+3 529 green, 7 red: the seven named above (M0-x-04 two, M0-x-05 four, the summary's canary). Logs, JSON reports and exit
+codes: `/home/user/maps-scratch/waves/e04s7/{near,related,gates}`.
+
+### The closing check of round S7 (lane `check/M0-e-04-close-s7`, 2026-12-23; verdict `checks/M0-e-04-s7.md`)
+
+None of these rows is a blocker by the closing check's rule. The first is a ruling the session owes Q217.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s7c-1 | **A ruling: the `gateWards` bar is still not met.** The bar asks 90 % of the seeds; the round gives 35 of 40 on relief-60 and 32 of 39 on relief-3000, in both configurations. The code is the entry's text (the checker's own rewriting gives the same districts on all twelve default towns that miss), and the spec's 31 towns still give 30. On seeds the spec had not seen, 24 of 29 and 20 of 27 pass. On relief-60 the count step adds 5.9 ha to a ward that ended growth at 6.7. On relief-3000, 40 of 42 wards hold one coarse face, so the streets set their size. | Q217 stays open for the wards. The builder's what-ifs (above) were chosen after seeing the towns that miss: whatever form is ruled needs its bar on seeds past 40. | M0, the session's ruling |
+| N-s7c-2 | **The small walled river town ends over the count on five seeds of 30** (read from the builder's records, not re-run): `RIVER_BLUEPRINT` at 900 ha, 30 ha walled, N_d 7; seeds 2, 17, 23 end at 11 districts, 18 and 22 at 9. LINE 4's 'no such pair: the count stays' is the lawful outcome, and the report shows it. It is not one of M0-e-06's fixtures. | Measure `scrap.widthM` on small river towns before it is taken as calibrated: 18 of the 21 leftovers there lie between 20 and 37 m, inside the gap the cell was set in. | M4 |
+| N-s7c-3 | **A small walled town can lose every gate ward.** `town` with 8 ha walled and 14 ha in all, seeds 1 – 60: no ward stands on any (4 to 6 a town before), because no compartment within reach of a gate reaches the band's floor. LINE 3 states that as lawful, the drops are in `seedsDropped`, and the count went from 0 to 60 of 60. | The session says whether a small walled town may have no gate ward at all; if not, a fallback seat below the floor. | M4 |
+| N-s7c-4 | **A town with fewer coarse faces than N_d stays under the count.** `town` without its grid, seeds 1 – 60: 10 to 14 districts at N_d 17, base and round alike. S6 cannot cut a face, so no rule of this round reaches it. The harness's CITY towns do not meet it. | Nothing here; a note for whoever reads `countLaw` on towns with few streets. | M4 |
+| N-s7c-5 | **An upstream refusal, on both trees:** relief-3000 seed 32, default and coarse, is refused in S5 with `E_INVARIANT` before S6 runs. OUR OWN INTERMEDIATE; MAKE-IT-SUCCEED. | A queue row for S5's owner, if none stands. | M0 |

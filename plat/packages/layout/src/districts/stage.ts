@@ -10,9 +10,11 @@
 //      reservation's and the wall strips' faces keep their owner);
 //      N_d and the band by the count law (C-0245 (16));
 //   3. the seeds (./seeds.ts) and the grower (./grow.ts), its turns on `district.seed` keyed by (the seed lineage, the
-//      turn), grower.turns charged against its law (F-WORK);
+//      turn), grower.turns charged against its law (F-WORK); the gates' and bridgeheads' wards limited and seated on
+//      real land, the floor's merge, the scraps and the count step held to N_d (Q217);
 //   4. the districts minted — lineage (the town, S6, the seed's order) — and every face owned: setOwner per district,
-//      the hinterland's id on every land face outside the perimeter that `s6Takes` (unowned or `land:<n>`);
+//      a scrap's faces the id of the wall strip that took it, and the hinterland's id on every land face outside the
+//      perimeter that `s6Takes` (unowned or `land:<n>`);
 //   5. the boundary runs (./seams.ts) minted under the S6 run, each laid as a `district_bound` chain on its seam's id
 //      over the edges already there (the insertion shares them: no geometry is added);
 //   6. typing (./typing.ts, `district.type` keyed by the district) and the quarter tree (./quarters.ts).
@@ -67,16 +69,16 @@ import { GROUND_KEY } from '@plat/site';
 import { loadWorkLimits, tableView, workLimitOf, type BaseRung, type TableView, type WorkLimitsTable } from '@plat/tables';
 import { generated } from '../enceinte/water.js';
 import { HA_CM2, insideRing } from '../siting/geom.js';
-import { BARRIER, faceGraph, s6Takes, type FaceGraph } from './faces.js';
+import { BARRIER, faceGraph, s6Takes, stripOwnerOf, type FaceGraph } from './faces.js';
 import { grow } from './grow.js';
-import { countLaw, quarterCount } from './law.js';
+import { countLaw, quarterCount, wardLimit } from './law.js';
 import { settlementPerimeterRung } from './perimeter.js';
 import { quarterTree, type QuarterAdjacency } from './quarters.js';
 import { seamEdges, seamRuns } from './seams.js';
 import { faceInRing, placeSeeds } from './seeds.js';
-import { districtCells, minBarrierClass, rosterBuildings, s6TableIn, typingCells } from './table.js';
+import { districtCells, mergeCells, minBarrierClass, rosterBuildings, s6TableIn, typingCells } from './table.js';
 import { typeDistricts, type TypingDistrict } from './typing.js';
-import type { S6Output, S6Report, SeedFeature, WallLine, XY } from './types.js';
+import type { Grown, S6Output, S6Report, SeedFeature, WallLine, XY } from './types.js';
 
 const S6 = STAGES.S6 as StageId;
 
@@ -296,7 +298,8 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
     const landHa = landCm2 / HA_CM2;
     const law = countLaw(landHa, cells);
     // 3. Seeds and growth.
-    const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2);
+    const small = mergeCells(s6t);
+    const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
     const turnStream = (lineage: Readonly<LineageHash>, turn: number) => {
       const tl = lineageHash({ arena: key, unit: lineage, stage: S6, epoch, index: turn, reroll });
       return rng.stream(entityKey(input.seedKey, tl, key), S6, CONCERNS['district.seed'], { reroll, attempt: 0, epoch, salt: 0 });
@@ -306,14 +309,29 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       compactnessMin: cells.compactnessMin,
       turnLimit,
       leftoverRate: cells.rate('leftover'),
+      count: law.n,
+      scrapWidthCm: small.scrapWidthCm,
+      stripOf: (i) => stripOwnerOf(g.faces[i]),
     });
     const alive = grown.grown.filter((d) => d.mergedInto < 0);
+    const grownOf = new Map(grown.grown.map((d) => [d.seed.order, d]));
     // 4. The districts' ids and owners.
     const ids = new Map<number, { id: Id; lineage: LineageHash }>();
     for (const d of alive) ids.set(d.seed.order, mintOne('district', null, d.seed.order));
     for (const d of alive) {
       const own = setOwner(o, d.faces.map((i) => g.faces[i].face), (ids.get(d.seed.order) as { id: Id }).id);
       if (!own.ok) return err(own.code, `S6: a district's owner: ${own.detail}`);
+    }
+    // a scrap a wall strip took is no district: its faces take the strip's owner (Q217)
+    const inStrip = new Set<number>();
+    const scraps = { toStrips: 0, faces: 0, acrossWall: 0, acrossWallFaces: 0 };
+    for (const s of grown.scraps) {
+      const faces = (grownOf.get(s.from) as Grown).faces;
+      const own = setOwner(o, faces.map((i) => g.faces[i].face), s.strip);
+      if (!own.ok) return err(own.code, `S6: a scrap's strip: ${own.detail}`);
+      for (const i of faces) inStrip.add(i);
+      scraps[s.acrossWall ? 'acrossWall' : 'toStrips'] += 1;
+      scraps[s.acrossWall ? 'acrossWallFaces' : 'faces'] += faces.length;
     }
     const outside = g.faces.filter((f) => s6Takes(f, 'outside')).map((f) => f.face);
     if (outside.length > 0) {
@@ -440,7 +458,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       return rec;
     });
     let unowned = 0;
-    for (let i = 0; i < g.faces.length; i += 1) if (claimable[i] && sideIdx[i] < 0) unowned += 1;
+    for (let i = 0; i < g.faces.length; i += 1) if (claimable[i] && sideIdx[i] < 0 && !inStrip.has(i)) unowned += 1;
     const report: S6Report = {
       work: { 'grower.turns': grown.turns, limit: grown.turnLimit },
       workCut: grown.workCut ? { code: 'work_cut', count: grown.turns, limit: grown.turnLimit } : null,
@@ -455,6 +473,7 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
       nq,
       districts: L,
       unowned,
+      scraps,
     };
     return ok({ districts, seams, quarters: tree.nodes, typing, hinterland, perimeter: perimeter.slice(), lineages, grow: grown, report });
   };

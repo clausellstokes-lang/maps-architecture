@@ -719,6 +719,23 @@ describe('the sum check’s halving is bounded: a piece budget per ring edge, a 
   // the same ring, its bottom split every 50 m: the same points, each piece settled in a few dozen halvings
   const SPLIT = ringWith(Array.from({ length: L / 5000 + 1 }, (_, i) => P(i * 5000, -5103)));
   const TEXT = "the sum check's halving of one ring edge spent its budget of 4096 pieces";
+  /** A kernel whose first union (the overlay's) hands back `overlay` and whose second (the buffer rung's) `buffer`. */
+  const handing = (k: Kernel, overlay: LatticePoint[], buffer: LatticePoint[] = overlay): { kernel: Kernel; calls: string[] } => {
+    const calls: string[] = [];
+    const wrapped = {
+      geom: {
+        buffer: () => {
+          calls.push('buffer');
+          return { ok: true as const, value: [buffer], warnings: [] };
+        },
+        booleans: (...args: Parameters<Kernel['geom']['booleans']>) => {
+          calls.push(args[0]);
+          return args[0] === 'union' ? { ok: true as const, value: [calls.includes('buffer') ? buffer : overlay], warnings: [] } : k.geom.booleans(...args);
+        },
+      },
+    } as unknown as Kernel;
+    return { kernel: wrapped, calls };
+  };
 
   // The timeout covers the metre-by-metre sampling of a 7.2 km side and two simplicity checks: at most 1.5 s in 53
   // three-worker runs beside three busy loops (Q209).
@@ -737,23 +754,7 @@ describe('the sum check’s halving is bounded: a piece budget per ring edge, a 
 
   it('settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay', { timeout: 120_000 }, () => {
     const k = kernel();
-    const handing = (ring: LatticePoint[]): { kernel: Kernel; calls: string[] } => {
-      const calls: string[] = [];
-      const wrapped = {
-        geom: {
-          buffer: () => {
-            calls.push('buffer');
-            return { ok: true as const, value: [ring], warnings: [] };
-          },
-          booleans: (...args: Parameters<Kernel['geom']['booleans']>) => {
-            calls.push(args[0]);
-            return args[0] === 'union' ? { ok: true as const, value: [ring], warnings: [] } : k.geom.booleans(...args);
-          },
-        },
-      } as unknown as Kernel;
-      return { kernel: wrapped, calls };
-    };
-    const long = handing(LONG);
+    const long = handing(k, LONG);
     const r = settlementPerimeterRung(RIDGE, long.kernel);
     expect(long.calls).toEqual(['union', 'buffer', 'union']);
     expect(r.ok).toBe(false);
@@ -761,9 +762,25 @@ describe('the sum check’s halving is bounded: a piece budget per ring edge, a 
       expect(r.code).toBe('E_WORK_LIMIT');
       expect(r.detail).toBe(`settlementPerimeter: the overlay's outer ring is unproven: ${TEXT}; the buffer rung: the buffer's outer ring is unproven: ${TEXT}`);
     }
-    const split = handing(SPLIT);
+    const split = handing(k, SPLIT);
     const s = settlementPerimeterRung(RIDGE, split.kernel);
     expect(split.calls).toEqual(['union']);
     expect(s.ok && s.value.rung).toBe('overlay');
+  });
+
+  it('where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5)', { timeout: 120_000 }, () => {
+    // the split ring with its bottom 2 m farther out: past the overlay's bound, so the sum check fails, no budget spent
+    const FAR = ringWith(Array.from({ length: L / 5000 + 1 }, (_, i) => P(i * 5000, -5303)));
+    expect(simpleCcw(FAR)).toBe(true);
+    const NOT = "outer ring is not the boundary's offset (the sum check failed)";
+    const UNPROVEN = `outer ring is unproven: ${TEXT}`;
+    const both = (overlay: LatticePoint[], buffer: LatticePoint[]): { calls: string[]; code: string; detail: string } => {
+      const h = handing(kernel(), overlay, buffer);
+      const r = settlementPerimeterRung(RIDGE, h.kernel);
+      return { calls: h.calls, code: r.ok ? 'ok' : r.code, detail: r.ok ? '' : r.detail };
+    };
+    const calls = ['union', 'buffer', 'union'];
+    expect(both(FAR, LONG)).toEqual({ calls, code: 'E_INVARIANT', detail: `settlementPerimeter: the overlay's ${NOT}; the buffer rung: the buffer's ${UNPROVEN}` });
+    expect(both(LONG, FAR)).toEqual({ calls, code: 'E_WORK_LIMIT', detail: `settlementPerimeter: the overlay's ${UNPROVEN}; the buffer rung: the buffer's ${NOT}` });
   });
 });
