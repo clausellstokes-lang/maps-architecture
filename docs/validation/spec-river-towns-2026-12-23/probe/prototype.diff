@@ -1,3 +1,16 @@
+diff --git a/plat/packages/layout/src/enceinte/pull.ts b/plat/packages/layout/src/enceinte/pull.ts
+index 622c68bc..1a7a433b 100644
+--- a/plat/packages/layout/src/enceinte/pull.ts
++++ b/plat/packages/layout/src/enceinte/pull.ts
+@@ -104,7 +104,7 @@ export function pullAndPin(ring: readonly XY[], pinned: Uint8Array, cost: CostFi
+     const base = cost(p);
+     for (let j = 0; j < K; j += 1) {
+       const s = (j - PULL_STEPS) * step;
+-      if (pinned[i] === 1 || (normals[i].x === 0 && normals[i].y === 0)) {
++      if ((globalThis as { __NOPULL?: number }).__NOPULL !== undefined || pinned[i] === 1 || (normals[i].x === 0 && normals[i].y === 0)) {
+         node[i * K + j] = j === PULL_STEPS ? 0 : Infinity;
+         continue;
+       }
 diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
 index 31f3a312..b63c8e1f 100644
 --- a/plat/packages/layout/src/growth/boundary.ts
@@ -48,11 +61,15 @@ index 31f3a312..b63c8e1f 100644
  
  /** The re-settled field and the nodes the new roads lowered. */
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..287c662e 100644
+index 3a8a8ea3..e470f3dd 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
-@@ -50,7 +50,7 @@ import type { WaterPull } from '../siting/field.js';
- import { PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } from '../siting/gates.js';
+@@ -47,10 +47,10 @@ import { stripWidths, toFrame } from '../enceinte/strips.js';
+ import type { EnceinteEnv, XY } from '../enceinte/types.js';
+ import { generated, GROUND } from '../enceinte/water.js';
+ import type { WaterPull } from '../siting/field.js';
+-import { PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount } from '../siting/gates.js';
++import { PICK_JITTER, PICK_RANKED, PICK_SLOPE_WEIGHT, gateCount, placedDraws } from '../siting/gates.js';
  import { boxOf } from '../siting/lattice.js';
  import { rimAtBearing } from '../siting/routes.js';
 -import { GATE_REDRAWS } from '../siting/slice.js';
@@ -60,7 +77,53 @@ index 3a8a8ea3..287c662e 100644
  import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentsMeet } from '../siting/geom.js';
  import type { Field, Lattice, S3Slice } from '../siting/types.js';
  import {
-@@ -1042,11 +1042,11 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -170,13 +170,23 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+     cands.push({ u, v, at, bearing: bearingCdeg(at.x - centre.x, at.y - centre.y) });
+   });
+   cands.sort((a, b) => a.u - b.u || a.v - b.v);
++  const spy = (globalThis as { __SPAWN?: unknown[] }).__SPAWN;
++  if (spy !== undefined) {
++    const bins = new Array<number>(12).fill(0);
++    for (const c of cands) bins[Math.floor(c.bearing / 3000) % 12] += 1;
++    spy.push({ k: boundary.k, want, cands: cands.length, contour: set.contourEdges.length, bins });
++  }
+   const taken: number[] = crossings.map((c) => c.bearingCdeg);
+   const picks: MainRoadPick[] = [];
+   const used = new Set<number>();
++  // Trial (Q267): the least gap, a share (percent) of the even spacing 360 / N_k degrees.
++  const leastGap = quot(((globalThis as { __BGAP?: number }).__BGAP ?? 0) * 360, n, 'count', 'least gap');
++  const byNode = placedDraws(stream, lattice.points.length);
+   for (let k = 0; k < want; k += 1) {
++    const at = byNode();
+     const scored: { c: number; score: number }[] = [];
+     for (let c = 0; c < cands.length; c += 1) {
+-      const u = stream.float01();
++      const u = at === null ? stream.float01() : at[at.length === 360 ? Math.floor(cands[c].bearing * 0.01) % 360 : cands[c].u];
+       let gap = 1;
+       if (taken.length > 0) {
+         let g = 18_000;
+@@ -184,7 +194,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+         gap = g / 18_000;
+       }
+       let score = gap + PICK_JITTER * u - PICK_SLOPE_WEIGHT * lattice.slope[cands[c].u];
+-      if (used.has(c)) score = -Infinity;
++      if (used.has(c) || gap * 18_000 < leastGap) score = -Infinity;
+       scored.push({ c, score });
+     }
+     scored.sort((a, b) => b.score - a.score || cands[a.c].u - cands[b.c].u || cands[a.c].v - cands[b.c].v);
+@@ -675,6 +685,11 @@ function reach(lattice: Lattice, weights: Float64Array, mask: Uint8Array, from:
+ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly WayLine[]): Routing {
+   const lattice = state.slice.lattice;
+   const mask = ringMask(state, boundary);
++  // Trial (Q267): an unwalled stage's road may leave a standing road anywhere outside the last wall, the stage's edge no bar.
++  if ((globalThis as { __BWIDE?: number }).__BWIDE !== undefined && !stageWalled(state.slice.site, boundary.k)) {
++    const clearW = wallClearance(state);
++    for (let i = 0; i < mask.length; i += 1) if (mask[i] === 0 && lattice.interior[i] === 1 && lattice.water[i] === 0 && boundary.set.selected[i] === 0 && clearW(lattice.points[i])) mask[i] = 1;
++  }
+   const outside = new Uint8Array(mask.length);
+   for (let i = 0; i < outside.length; i += 1) outside[i] = boundary.set.selected[i] === 1 || lattice.water[i] === 1 ? 0 : 1;
+   const taken = junctionPoints(state);
+@@ -1042,11 +1057,11 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
   */
  function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
    const land = state.slice.site.land;
@@ -75,7 +138,7 @@ index 3a8a8ea3..287c662e 100644
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
 diff --git a/plat/packages/layout/src/siting/gates.ts b/plat/packages/layout/src/siting/gates.ts
-index dfee8434..c962dbf7 100644
+index dfee8434..2e4cd582 100644
 --- a/plat/packages/layout/src/siting/gates.ts
 +++ b/plat/packages/layout/src/siting/gates.ts
 @@ -11,6 +11,7 @@
@@ -86,7 +149,50 @@ index dfee8434..c962dbf7 100644
  import type { Gate, GatePick, GateRoute, LevelSet } from './types.js';
  
  /** The jitter's weight in a pick's score (an own pick, C-0201 (2)): at most 900 cdeg of angular gap. */
-@@ -90,6 +91,14 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
+@@ -29,6 +30,27 @@ export function gateCount(landHa: number, tables: TableView): number {
+   return Math.round(t.num('gateLaw', 'intercept') + t.num('gateLaw', 'coefficient') * Math.sqrt(landHa));
+ }
+ 
++/**
++ * One uniform per lattice node and pick, in node order (trial switch): a candidate's number hangs on its own node, never on
++ * how many candidates stand before it. Null: one per candidate, as today.
++ */
++export function placedDraws(stream: Stream, nodes: number): () => Float64Array | null {
++  const mode = (globalThis as { __KEYED?: number }).__KEYED;
++  if (mode === undefined) return () => null;
++  if (mode === 2) {
++    return () => {
++      const deg = new Float64Array(360);
++      for (let i = 0; i < 360; i += 1) deg[i] = stream.float01();
++      return deg;
++    };
++  }
++  return () => {
++    const out = new Float64Array(nodes);
++    for (let i = 0; i < nodes; i += 1) out[i] = stream.float01();
++    return out;
++  };
++}
++
+ /** The pick options: requested bearings (cdeg) in pick order, and the nucleus the gaps are seen from. */
+ export interface PickOptions {
+   requestedBearingsCdeg?: readonly number[];
+@@ -62,11 +84,13 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
+   const slope = cands.map((i) => lattice.slope[i]);
+   const picks: GatePick[] = [];
+   const taken = new Set<number>();
++  const byNode = placedDraws(stream, lattice.points.length);
+   for (let k = 0; k < n; k += 1) {
++    const at = byNode();
+     const req = opts.requestedBearingsCdeg?.[k];
+     const scored: { c: number; score: number }[] = [];
+     for (let c = 0; c < cands.length; c += 1) {
+-      const u = stream.float01();
++      const u = at === null ? stream.float01() : at[at.length === 360 ? Math.floor(bearing[c] * 0.01) % 360 : cands[c]];
+       let gap = 1;
+       if (picks.length > 0) {
+         let g = 18_000;
+@@ -90,6 +114,14 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
    return picks;
  }
  
@@ -101,7 +207,7 @@ index dfee8434..c962dbf7 100644
  /**
   * The gates on the boundary (§4.2 S3 (7)): per route, the first point at which it reaches T = t₁ walked outward from
   * its plaza end — the midpoint of its first edge from a selected node to an unselected one (the contour's crossing,
-@@ -97,7 +106,6 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
+@@ -97,7 +129,6 @@ export function gatePicks(contour: LevelSet, n: number, stream: Stream, opts: Pi
   */
  export function gatesOnBoundary(routes: readonly GateRoute[], t1: number, set: LevelSet): (Gate | null)[] {
    if (set.t !== t1) throw new RangeError(`gatesOnBoundary: the level set is at t = ${String(set.t)}, not t₁ = ${String(t1)}`);
@@ -109,7 +215,7 @@ index dfee8434..c962dbf7 100644
    return routes.map((r) => {
      for (let k = 1; k < r.nodes.length; k += 1) {
        const u = r.nodes[k - 1];
-@@ -105,7 +113,7 @@ export function gatesOnBoundary(routes: readonly GateRoute[], t1: number, set: L
+@@ -105,7 +136,7 @@ export function gatesOnBoundary(routes: readonly GateRoute[], t1: number, set: L
        if (set.selected[u] === 1 && set.selected[v] === 0) {
          return {
            ordinal: r.ordinal,
@@ -119,7 +225,7 @@ index dfee8434..c962dbf7 100644
            routeIndex: k - 1,
            bearingCdeg: r.bearingCdeg,
 diff --git a/plat/packages/layout/src/siting/levelset.ts b/plat/packages/layout/src/siting/levelset.ts
-index 21ce7445..49ac9f1a 100644
+index 21ce7445..daeee560 100644
 --- a/plat/packages/layout/src/siting/levelset.ts
 +++ b/plat/packages/layout/src/siting/levelset.ts
 @@ -11,6 +11,8 @@
@@ -127,7 +233,7 @@ index 21ce7445..49ac9f1a 100644
  import { BinaryHeap, chaikin, LATTICE, simplify, type Cm, type LatticePoint, type Polygon } from '@plat/kernel';
  import { area2Of, distToSegment2, insideRing, latticeAt, ringIsSimple, segmentsMeet, type XY } from './geom.js';
 +import { fieldSources } from './field.js';
-+import { crossingAt, roundSelection, type Rounded } from './rounded.js';
++import { crossingAt, landShare, roundSelection, type Rounded } from './rounded.js';
  import type { Field, LevelSet } from './types.js';
  
  /** The Chaikin passes the outline is smoothed with (C-0201 (5): §4.3's two passes of a way's chain, read for the line). */
@@ -159,7 +265,7 @@ index 21ce7445..49ac9f1a 100644
        const nk = next.get(k);
        if (nk === undefined) throw new RangeError('marchingRings: an open contour (a selected node on the rim)');
        k = nk;
-@@ -337,13 +342,23 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
+@@ -337,13 +342,30 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
  export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
    const { lattice } = field;
    const clear = opts.keepClear ?? [];
@@ -168,6 +274,13 @@ index 21ce7445..49ac9f1a 100644
 +  let selected = first.selected;
 +  let filled = first.filled;
 +  let rounded: Rounded | null = null;
++  const ws = (globalThis as { __WSHARE?: number }).__WSHARE;
++  if (opts.round === undefined && ws !== undefined) {
++    const share = landShare(field, selected, ws * 100);
++    const next = selected.slice();
++    for (let i = 0; i < next.length; i += 1) if (lattice.water[i] === 1 && field.T[i] !== 0) next[i] = lattice.interior[i] === 1 && share[i] >= 0.5 ? 1 : 0;
++    selected = next;
++  }
 +  if (opts.round !== undefined) {
 +    const keep = opts.round.keep === undefined || opts.round.keep === null ? new Uint8Array(selected.length) : opts.round.keep.slice();
 +    if (clear.length > 0) clearNodes(field, keep, clear);
@@ -186,7 +299,7 @@ index 21ce7445..49ac9f1a 100644
    }
    let best = rings[0];
    let bestA = area2Of(best.ring);
-@@ -376,5 +391,5 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
+@@ -376,5 +398,5 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
    const smooth = smoothOutline(simplified, pinIndices(simplified, opts.pins ?? []), lattice.points, g, clear);
    const outline = smooth.outline;
    const passes = smooth.passes;
@@ -195,10 +308,10 @@ index 21ce7445..49ac9f1a 100644
  }
 diff --git a/plat/packages/layout/src/siting/rounded.ts b/plat/packages/layout/src/siting/rounded.ts
 new file mode 100644
-index 00000000..1ec6b0ef
+index 00000000..3cf23164
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/rounded.ts
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,206 @@
 +// The rounded edge of a walled stage (J855; §4.2 S3 (6), §4.4 S5a; docs/validation/wall-shape-2026-12-23): each lattice
 +// node's SHARE is the weight of the chosen land nodes within the rounding radius over the weight of all land nodes there,
 +// a node at distance d weighing r² − d² (whole numbers of cm², so the share is the same on every machine); water nodes
@@ -268,6 +381,23 @@ index 00000000..1ec6b0ef
 +    if (b === undefined) buckets.set(k, [i]);
 +    else b.push(i);
 +  }
++  const roadOut = ((globalThis as { __ROADOUT?: number }).__ROADOUT ?? 0) * 100;
++  if (roadOut > 0) {
++    const g = field.lattice.graph;
++    const off = new Uint8Array(n);
++    for (let u = 0; u < n; u += 1) {
++      let on = false;
++      for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) if (field.road[e] === 1) on = true;
++      if (!on) continue;
++      for (let dy = -1; dy <= 1; dy += 1) for (let dx = -1; dx <= 1; dx += 1) for (const j of buckets.get((row[u] + dy) * cols + col[u] + dx) ?? []) {
++        const ex = points[j].x - points[u].x;
++        const ey = points[j].y - points[u].y;
++        if (ex * ex + ey * ey <= roadOut * roadOut) off[j] = 1;
++      }
++    }
++    for (const [k, b] of buckets) buckets.set(k, b.filter((j) => off[j] === 0));
++    for (const [k, b] of [...buckets]) if (b.length === 0) buckets.delete(k);
++  }
 +  void adjacency;
 +  const r2 = radiusCm * radiusCm;
 +  const out = new Float64Array(n);
@@ -293,7 +423,7 @@ index 00000000..1ec6b0ef
 +        }
 +      }
 +    }
-+    if (seen !== 2 && land[i] === 1) {
++    if (seen !== 2 && seen !== -1 && land[i] === 1) {
 +      out[i] = seen;
 +      continue;
 +    }

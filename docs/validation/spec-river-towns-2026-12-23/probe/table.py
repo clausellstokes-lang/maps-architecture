@@ -2,6 +2,7 @@
 import json,sys,math,statistics as st
 sys.path.insert(0,'/home/user/maps-architecture/docs/validation/wall-shape-2026-12-23')
 from measure import measure
+EDGE='-e' in sys.argv
 def near80(r):
     # length of ring (m) that has another part of the ring, over 200 m away along it, within 80 m
     n=len(r); cum=[0]
@@ -25,9 +26,15 @@ def rows(files):
         for l in open(fn):
             d=json.loads(l)
             if 'walls' not in d: yield d,None,None; continue
+            if EDGE:
+                for q in d['stages']:
+                    if q['walled'] and q['outline']:
+                        w=next((x for x in d['walls'] if x['stage']==q['k']),None)
+                        if w: yield d,w,figs(q['outline'],w['main']+[p for g in w['water'] for p in g])
+                continue
             for w in d['walls']: yield d,w,figs(w['ring'],w['main']+[p for g in w['water'] for p in g])
 if __name__=='__main__':
-    files=[a for a in sys.argv[1:] if a!='-v']; v='-v' in sys.argv
+    files=[a for a in sys.argv[1:] if a[0]!='-']; v='-v' in sys.argv
     agg={}
     bad={}
     for d,w,f in rows(files):
