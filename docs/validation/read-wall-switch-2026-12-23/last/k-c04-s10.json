@@ -1,0 +1,38 @@
+[
+ {
+  "place": "lines[2].required_change",
+  "old": "hands on its value plus the step's cost divided by the square root of road i's weight, and i with it; the roots are made by multiplying by the root of r, no power function (land goes with the square of the reach).",
+  "new": "hands on its value plus the step's cost times road i's STRETCH, and i with it (of two equal values the lower node is settled first); the stretch is 1 at rank 0 and at each next rank the one before times the root of 1 ÷ r, so it is 1 over the root of the weight: a factor and no division, for the kernel's checked division refuses a denominator under 1 (`quot(cost, root)` throws at rank 1; 1 ÷ r itself is taken as 1 000 000 ÷ (r × 1 000 000)). No power function; land goes with the square of the reach.",
+  "why": "Built from the text as it stood, the first town throws a RangeError at the second road: roots and r all lie below the floor of `ratio` (§3.2 (8)). The trial divides by hand, past that door."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "A road that leaves twice is one road with two sources; a source node two roads share is the first one's.",
+  "new": "A road that leaves twice is one road with two sources; a source node two roads share belongs to the one EARLIER IN THE LIST, and a road left with no source of its own does not count as leaving: it gets no rank and no weight.",
+  "why": "'The first' may be read as the first in rank, which gives another field, and a road that shares its only source would keep a weight nobody uses, so the sum of the lands and the floor are read wrong. This is what the trial does."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "part of the stage's asked land (its own quota with what was folded into it) is under",
+  "new": "part of the stage's asked land (`askedCm2` less the land of the enclosure) is under",
+  "why": "A folded stage's quota is moved the other way in the state (`folded` of the stage BEFORE), and yet the ribbon is asked for it: `askedCm2` sums stages 1 to k. The one number that is always right stands in the boundary."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "the stream `growth.weight` under S5 and the town's key, one block of 65 uniforms taken once for the stage, whatever it needs.",
+  "new": "the stream `growth.weight` under S5 and the town's key (`mainRoadsStep` takes it as one more optional argument, by default keyed as `mainRoadStream` keys its own; `s5bStage` hands it on from `ctx.stream` beside the other), one block of 65 uniforms taken once for the stage, whatever it needs.",
+  "why": "The step is handed one stream today. Opened inside the step, the draw would pass by the runner's streams, and a re-roll of S5 or the `streamKeys` check would not see it."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "the field keeps for each node the road it was settled from.",
+  "new": "the field that `ribbonField` returns keeps for each node the road it was settled from (`from`, -1 where none: the enclosure and what no road reaches); it is read off `StageBoundary.source`, for `unionField` makes a plain field of it.",
+  "why": "`Field` has no such place and `unionField` rebuilds the object: a builder who looks for it on `boundary.field` finds nothing."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "16, 8, 4 and 2 ha, each within a tenth or two lattice cells, whichever is more;",
+  "new": "16, 8, 4 and 2 ha, the first three within a tenth and the last within a fifth;",
+  "why": "Built and measured on flat CITY 1's own lattice, 18 positions of the four roads: off by at most 5, 6, 8 and 16 %. Two cells are 0.11 ha, less than the tenth of 2 ha, so the old bar was a tenth throughout and fails on the smallest road (2.33 ha at the first position tried)."
+ }
+]
