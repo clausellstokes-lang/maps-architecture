@@ -1,4 +1,49 @@
-# M0-c-02 S9: the wall laid on the rounded edge (child FQ, 2026-12-23)
+# M0-c-02 S9 and S10: the wall laid on the rounded edge (child FQ, 2026-12-23)
+
+> **STATE 07:00Z. S9 (the function) is bound and being built; `amend-s9.json` changes 21 places of it. S10 (the switch) is `spec-M0-c-02-S10.json`. Section 0 is the state of today; sections 1 to 11 describe the form as it stood at 05:00Z, and where a figure differs section 0 holds.**
+
+## 0. After the parent's second letter
+80 CITY towns, 160 walls, on FR's 7765fce2, exact strips, the amended function. Every wall: `evidence/walls-amended.txt`.
+
+| | first form | amended |
+|---|---|---|
+| road gates outward over 10 degrees, of 1 200 | 16 | 1 |
+| water gates outward over 10 degrees, second walls only, of 38 | 3 | 2 |
+| water gates outward, both walls, of 68 | not counted | 3 |
+| streets through a wall off a gate | 1 | 0 |
+| gates that keep their old place because their street misses the side | 4 | 0 |
+| one centimetre on every edge point: farthest place, four main sets | 10.6 m | 0.31 m |
+| the same, the coarse towns beside them | 28.4 m | 1.0 m |
+| refused, fallen back | 0, 0 | 0, 0 |
+
+**The causes, each from a run.**
+- *Gates* (12 of 16): the gate stood on a straight side, but the next wall point, where the wall bends, lay 25 to 69 m away, inside the 70 m arm. Cured by points 77 m from a gate and by one point, not two, between a gate and a river.
+- *Gates* (the 4 whose street missed): the street meets the wall at about 20 degrees and crosses it past the next point. Cured by centring the gate there and letting it move 120 m.
+- *Steps* at rivers (relief-60 15, 156): the slide was refined first and judged afterwards. Every step is lawful now.
+- *Steps* against the water (relief-60 1, 42): the best line touched the bank and rounding decided. 50 cm of clearance now.
+- *Step* of 28.4 m (`coarse` 242): two corners of the edge equally far from a side; it is halved at the middle now.
+- *Step* of 10.6 m (relief-3000 7): it hung on whether gate 1's street met its side; gone with the centring.
+- *The point 0.28 m from a bank* (river 303): the slid bank point stood 28 cm from a corner of the shore, and the insertion merges only within 25 cm. The end takes the corner now; the next wall point stands 36 m off.
+
+**What is left** is named in S10's LINE 3. **The way back** (S10 LINE 3) is in the prototype: trace and strips in one kernel batch. With the first form small frame 1 took it and built; with the amended one it was taken in none of 124 towns.
+
+**The six refused towns of the parent's third letter all build**, both walls by the course, nothing fallen back:
+
+| town | reasons left in the lists |
+|---|---|
+| relief-60 `coarse` 305 | none |
+| relief-60 `coarse` 330 | wall 1: gate 3 keeps its place (its street crosses the wall too far off); a water gate 11.5 degrees outward |
+| relief-3000 307, `default` and `coarse` | none |
+| relief-60 `coarse` 307 | wall 2: a water gate 10.4 |
+| relief-60 `coarse` 343 | wall 2: a water gate 13.0 |
+
+**A correction.** Until 07:00Z I counted water gates on second walls only, because the probe read S4's list, which drops the first wall's. Both walls hold 68; river 20's first wall is the third that turns outward (25.3 degrees).
+
+**The refuter of S10** (`review-s10.md`): 16 findings, all accepted and folded into S10; none was run again, for none changes the function. The way back stood every attack.
+
+**The hard seeds on the amended function:** s5seeds 15 of 15, s3seeds 122 of 122, q173sites 8 of 8; the one red pin expects relief-60 42 to be refused, and it builds.
+
+**Not checked in the amended form:** the reduced trace alone (it does not change), the times, S6 and S8.
 
 **One function lays the whole wall, and all 80 CITY towns build with it.** 80 towns at CITY, 160 walls: no sharp outward corner on the four main sets, 16 road gates of 1 200 and 3 of 38 water gates still turn outward by more than 10 degrees (each named in section 4),
 and moving every point of the edge by a centimetre moves 0.10 % of a wall by more than 35.6 cm (today 4 %). No town of the main list was refused and no wall fell back; one tiny town is refused by its strips until LINE 4's way back is built (section 2).
