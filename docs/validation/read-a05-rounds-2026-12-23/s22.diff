@@ -216,7 +216,7 @@
 @@ -0,0 +1,9 @@
 +import { afterEach, describe, expect, it, vi } from 'vitest';
 +const n = vi.hoisted(() => ({ all: 0, faces: 0 }));
-+vi.mock('../../../src/index/query.js', async (orig) => { const m = await orig<typeof import('../../../src/index/query.js')>(); return { ...m, query: (...a: Parameters<typeof m.query>) => { n.all++; if (a[4].faces === true) n.faces++; return m.query(...a); } }; });
++vi.mock('../../../src/index/query.js', async (orig) => { const m = await orig<typeof import('../../../src/index/query.js')>(); return { ...m, query: (...a: Parameters<typeof m.query>) => { n.all++; if (a[4]?.faces === true) n.faces++; return m.query(...a); } }; });
 +import { insertChain, setShortWay } from '../../../src/insert/insertChain.js';
 +import { setAskedTogether } from '../../../src/insert/rewalk.js';
 +import { framed, pt, tx } from './support.js';
