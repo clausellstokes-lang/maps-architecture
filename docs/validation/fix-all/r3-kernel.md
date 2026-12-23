@@ -36,7 +36,7 @@ and `.out`, `fixall_kernel_r2_attract.py` and `.out` (part C, the model for this
 `docs/DEFINITION.md` were not re-read: none of the nine items touches an owner rule, and every block keeps the owner's
 standing rulings (standalone; clean-room — no reference code, grammar, palette or table is reproduced; parity as the
 floor; one-click simplicity untouched, because every change is below the user-facing surface). Nothing outside
-`/Users/cstokes/Desktop/Maps` was read.
+`/Users/owner/Desktop/Maps` was read.
 
 **Method.** Every item ends FIX — the replacement text now carries a mechanism that defeats the verifier's failure
 scenario, quoted in Part 1 — and none ends INVALID or STAGED-BY-OWNER. Where a choice rests on a number, the number was

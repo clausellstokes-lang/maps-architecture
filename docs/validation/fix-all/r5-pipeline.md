@@ -66,7 +66,7 @@ architecture was searched by grep for every term the fixes touch (`carryWings`, 
 `shore split`, `drawn bridge`, `harbour gate`, `detour guard`, `gates = N`, `roads leaving`, `commit record`). The
 `AMENDMENTS`, `OWNER-INSTRUCTIONS`, `DEFINITION` and §0.M manager notes were not needed: none of the eight items
 touches greenery shares, prosperity, the bent-cut recipe or the village palisade. Nothing outside
-`/Users/cstokes/Desktop/Maps` was read; no reference code, grammar, palette or table is reproduced (clean-room, IMP-1).
+`/Users/owner/Desktop/Maps` was read; no reference code, grammar, palette or table is reproduced (clean-room, IMP-1).
 
 **Sibling items that name this area as a companion, left for their owners.** Three round-4 findings owned by other
 areas list a pipeline section as a companion: VK4-4 (kernel; §4.4's water-gate sentence), VD4-5 (determinism; §10.4)

@@ -56,7 +56,7 @@
   {
    "check": "disk above 1 GB",
    "passed": true,
-   "receipt": "df -h /Users/cstokes 15 GB free at start and end; outputs about 1.5 MB; no capture folder made"
+   "receipt": "df -h /Users/owner 15 GB free at start and end; outputs about 1.5 MB; no capture folder made"
   }
  ],
  "rows": 14,

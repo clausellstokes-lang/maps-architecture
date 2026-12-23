@@ -2,14 +2,14 @@
  "id": "W-14",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E14-spike-derived-graph.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E14-spike-derived-graph.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E14-spike-derived-graph.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E14-spike-derived-graph.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/spike_derived_graph.py",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E14-spike-derived-graph.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E14-spike-derived-graph.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-14.json"
+  "/Users/owner/Desktop/Maps/research/baselines/spike_derived_graph.py",
+  "/Users/owner/Desktop/Maps/docs/calibration/E14-spike-derived-graph.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E14-spike-derived-graph.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-14.json"
  ],
  "checks": [
   {

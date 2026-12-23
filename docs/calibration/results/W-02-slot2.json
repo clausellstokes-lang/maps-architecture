@@ -51,7 +51,7 @@
   {
    "check": "ftg_capture_post.py: tools/pb_raw.py runs on the payload",
    "passed": true,
-   "receipt": "# Raw protobuf structure of /Users/cstokes/Desktop/Maps/captures/ftg/2026-10-03T22-21-00/session/network/bodies/intercept-0035-b3cbc82f.bin"
+   "receipt": "# Raw protobuf structure of /Users/owner/Desktop/Maps/captures/ftg/2026-10-03T22-21-00/session/network/bodies/intercept-0035-b3cbc82f.bin"
   },
   {
    "check": "exactly one settlement created for slot 2",

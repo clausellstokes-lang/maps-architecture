@@ -12,9 +12,9 @@ the "Staged by the owner's roadmap" table, and the J-K1–J-K36 entries of docs/
 rules read whole: docs/OWNER-INSTRUCTIONS-2026-09-25.md, docs/AMENDMENTS-2026-09-25.md, docs/AMENDMENTS-2026-09-25b.md
 (items 8–32), docs/DEFINITION.md; of the not-yet-applied items, 39, 53 and 65 (the ones that touch §3) read in full.
 
-Standalone and clean-room rules kept: nothing outside /Users/cstokes/Desktop/Maps was opened; nothing under partitioned/
+Standalone and clean-room rules kept: nothing outside /Users/owner/Desktop/Maps was opened; nothing under partitioned/
 and no captured bundle was opened. Scratch:
-/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/
+/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/retrovalidation/
 (`make_blocks.py` and its output; `prior/` the dry run of the earlier kernel seat's blocks; `mine/` the dry run of this
 seat's blocks with `apply.txt` and `log.json`; `dc-*.txt` the document checks; `val-rows.txt` the disposition rows).
 

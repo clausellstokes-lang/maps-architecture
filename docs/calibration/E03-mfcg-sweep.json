@@ -40,11 +40,13 @@
  "files": {
   "research/baselines/mfcg_sweep_m1.mjs": {
    "bytes": 21683,
-   "sha256": "846007ceed737fd53734e7f8582a6ab0513fb52a558a7236f968f2134f292fa1"
+   "sha256": "846007ceed737fd53734e7f8582a6ab0513fb52a558a7236f968f2134f292fa1",
+   "note": "The script was tidied on 2026-12-23; the hash is that of the version that ran."
   },
   "research/baselines/sweep_m1.sh": {
    "bytes": 1454,
-   "sha256": "abcf6192fa9d89cd72d701eaf6e1e2d451ca7942a68a8d9c92c2a7f08a99d110"
+   "sha256": "abcf6192fa9d89cd72d701eaf6e1e2d451ca7942a68a8d9c92c2a7f08a99d110",
+   "note": "The script was tidied on 2026-12-23; the hash is that of the version that ran."
   },
   "research/baselines/check_w03.py": {
    "bytes": 15808,
@@ -1544,7 +1546,8 @@
   "files": {
    "research/baselines/mfcg_j161_m1.mjs": {
     "bytes": 17895,
-    "sha256": "48f7d52b0dde6134e3244326993e0b0e8eaec3d2d916f3605d78616a8887056d"
+    "sha256": "48f7d52b0dde6134e3244326993e0b0e8eaec3d2d916f3605d78616a8887056d",
+    "note": "The script was tidied on 2026-12-23; the hash is that of the version that ran."
    },
    "captures/mfcg/exports-sweep-m1-2026-10-03/j161/loads.jsonl": {
     "bytes": 530,

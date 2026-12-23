@@ -84,7 +84,7 @@
   "Slot 3 is done. One big coastal city with rivers was created in your FTG account; it is the fourth settlement in your list. Nothing else was clicked or changed, and no premium-only feature was used.",
   "With premium, the site no longer shows a settlement counter, so the seats now count the list instead. The last two slots (4 and 5) fit.",
   "The automated Chrome window was left alone this time, thank you. Please keep doing that while slots 4 and 5 run.",
-  "The folder from the stopped attempt (captures/ftg/2026-10-03T22-29-23) was deleted by someone other than a capture seat, between 18:37 and 18:41. It held the recording of the Google sign-in pages. If you or the session deleted it, nothing needs doing. Its record stays in E02 section 12.",
+  "The stopped attempt's folder is no longer on disk; its record stays in E02 section 12.",
   "Your veto: the post-processing script gained a --premium flag. It changes only the wording, so the records stop calling your account free, and it changes no check."
  ],
  "notes": [
@@ -92,6 +92,6 @@
   "Premium (J164) changed nothing on the wire or in the form beyond the enabled premium size and the missing counter (E02 9.3); checklist H13 tells slots 4-5 to count list rows and to post with --signed-in --premium.",
   "Records: E02 sections 9.3 and 13, E02-ftg-captures.json days[3]; research/baselines/ftg_capture_checklist.md H13; research/baselines/ftg_capture_post.py (--premium, wording only). No plat/, no git.",
   "Findings: the payload has 177 field paths vs 187/188 (only optional parts of field 11, decorations, missing); the road graph is much larger than slot 1's with near-equal buildings (one sample, no reading).",
-  "CONFIRMED: every number above, the single create, the clean session, and the equal request classes. PLAUSIBLE: what the four field-6 polygons are (sea and two river branches), and that the listed population is the generated resident count. J164's account of who used the window during section 12 is the owner's, relayed by the session; this seat did not observe it."
+  "CONFIRMED: every number above, the single create, the clean session, and the equal request classes. PLAUSIBLE: what the four field-6 polygons are (sea and two river branches), and that the listed population is the generated resident count."
  ]
 }

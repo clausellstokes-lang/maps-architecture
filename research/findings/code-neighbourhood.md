@@ -9,14 +9,14 @@
 > per-map parameter table of §2.0 and the template and building constants of §2.1 and §2.7 are logic, not content; which of
 > the earlier NG bent-cut addenda (queue rows B09–B11) these rows supersede; and the PLAUSIBLE items of §9. The scratchpad
 > cited below is mirrored (ephemeral) at
-> `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/neighbourhood/`.
+> `/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/neighbourhood/`.
 
 **Lane** `code/neighbourhood` · **written** 2026-09-27 · **bundle** `captures/neighbourhood/2026-09-25T10-55-59/draw/network/bodies/0003-7553bd15.js`
 (1 166 518 B, sha256 `ed5c88f3f2661db6…`, byte-identical to `0019-7553bd15.js` of the same capture) · **build** itch `html/11441280`
 = **NG 1.2.2** by the bundle's own application metadata — the same build as every NG recording in the corpus (the 09-21 base,
 ring and size captures and the 09-25 vertex captures), so every profile number applies to this code · **class map**
 `scratchpad/code/neighbourhood/classes.tsv` · **per-class extracts** `scratchpad/code/neighbourhood/classes/` · **checks**
-`scratchpad/code/neighbourhood/sim/` (scratchpad = `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`).
+`scratchpad/code/neighbourhood/sim/` (scratchpad = `/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`).
 
 **Grades.** `[READ]` = seen in the bundle (class and method named); `[INFERRED]` = our reconstruction or a consequence we
 derived; `[STATED]` = the author's words elsewhere; `[CHECKED]` = a rule read in the bundle, restated in our own words as a

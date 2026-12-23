@@ -196,7 +196,7 @@ every write, binds included (section 4, CONFIRMED).
 * **This record.** `doc_checks.py --doc docs/validation/m1-corrections-1.md --heads docs/ARCHITECTURE.md`: see the result file's `doc_checks`.
 * **`plan.py --check` (21:07), verbatim:** `PLAN CHECK FAILED, nothing written:` / `catalogue mismatch: missing ['bldg.wallAlign.median', 'bldg.wallAlign.share15', 'cut.length'] extra ['bldg.wallAlign']`, exit 2. This is the expected effect of DC-17 and DC-21 until W-01b registers the ids (section 4).
 * **The bundle.** 73 010 lines from 14 sources; `--check` UP TO DATE.
-* **Disk.** 13 GiB free at the start and 12 GiB at the end (`df -h /Users/cstokes`; other lanes write captures meanwhile).
+* **Disk.** 13 GiB free at the start and 12 GiB at the end (`df -h /Users/owner`; other lanes write captures meanwhile).
 
 ## 6 CONFIRMED versus PLAUSIBLE
 

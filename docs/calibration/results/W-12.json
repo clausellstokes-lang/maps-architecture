@@ -2,15 +2,15 @@
  "id": "W-12",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E12-depth-refit.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E12-depth-refit.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E12-depth-refit.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E12-depth-refit.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E12-depth-refit.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-12.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-12-fit.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E12-depth-refit.json",
-  "/Users/cstokes/Desktop/Maps/research/baselines/fit_depth_rows.py"
+  "/Users/owner/Desktop/Maps/docs/calibration/E12-depth-refit.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-12.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-12-fit.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/E12-depth-refit.json",
+  "/Users/owner/Desktop/Maps/research/baselines/fit_depth_rows.py"
  ],
  "checks": [
   {

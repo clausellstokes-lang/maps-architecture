@@ -40,7 +40,7 @@ import { launch, sleep, parseArgs, resolveTargetUrl, TARGETS } from '../../profi
 
 const args = parseArgs(process.argv.slice(2), { cap: 3, max: 180000, settle: 1500 });
 const readJsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
-const freeMB = () => { const s = fs.statfsSync('/Users/cstokes'); return Math.floor((s.bavail * s.bsize) / 1048576); };
+const freeMB = () => { const s = fs.statfsSync('/Users/owner'); return Math.floor((s.bavail * s.bsize) / 1048576); };
 const isLoad = (l) => !l.kind;                       // a ledger line without kind is a load (lines 1-2 predate the kinds)
 const FETCH = 'build-id-fetch';
 if (args['build-id']) {                              // 6: the build-id check alone, one public game-page fetch, no browser

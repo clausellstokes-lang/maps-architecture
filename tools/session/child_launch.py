@@ -16,7 +16,7 @@ import argparse, json, sys
 
 REPO = 'https://github.com/clausellstokes-lang/maps-architecture'
 BRANCH = 'claude/great-galileo-b4mzbq'
-PARENT = 'session_01FE9mEtLt7vrTK6rqujyvUK'  # J714: the managing seat of 2026-11-09 (account 3); --parent overrides
+PARENT = 'session_01FE9mEtLt7vrTK6rqujyvUK'  # J714: the managing seat of 2026-11-09 (session 3); --parent overrides
 R = '/home/user/maps-architecture'
 
 

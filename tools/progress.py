@@ -4,7 +4,7 @@
   python3 tools/progress.py                      # refresh the lane tables
   python3 tools/progress.py --log "text …"       # refresh + append a timestamped entry to the hand log
 
-A new session (any account) can trust the tables: a lane is LANDED only if its output file exists on disk.
+A new session (any session) can trust the tables: a lane is LANDED only if its output file exists on disk.
 """
 import datetime, glob, json, os, sys
 

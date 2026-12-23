@@ -1,5 +1,5 @@
 import json
-ROOT='/Users/cstokes/Desktop/Maps'
+ROOT='/Users/owner/Desktop/Maps'
 d=json.load(open(f'{ROOT}/docs/validation/coherence/inventory-kernel.json'))
 c=d['counts']
 def esc(s): return str(s).replace('|','\\|').replace('\n',' ')

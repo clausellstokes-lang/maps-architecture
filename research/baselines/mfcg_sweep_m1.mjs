@@ -43,7 +43,7 @@ const loadedNames = new Set(readJsonl(loadsFile).map((r) => r.name));
 const logged = new Set(readJsonl(logFile).map((r) => r.name));
 const orphans = readJsonl(loadsFile).filter((r) => !logged.has(r.name));   // loaded, but the process ended before its record
 const todo = entries.filter((e) => (!only || only.has(e.name)) && !done.has(e.name) && !loadedNames.has(e.name));
-const freeMB = () => { const s = fs.statfsSync('/Users/cstokes'); return Math.floor((s.bavail * s.bsize) / 1048576); };
+const freeMB = () => { const s = fs.statfsSync('/Users/owner'); return Math.floor((s.bavail * s.bsize) / 1048576); };
 
 if (args['dry-run']) {
   console.log(JSON.stringify({ entries: entries.length, done: done.size, orphans: orphans.map((o) => o.name), todo: todo.map((e) => e.name), loadsSoFar: readJsonl(loadsFile).length, cap: Number(args.cap), freeMB: freeMB(), firstUrl: todo[0] && `${args.build}?${todo[0].exports[0]}` }, null, 1));

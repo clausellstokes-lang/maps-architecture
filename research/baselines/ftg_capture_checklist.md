@@ -6,7 +6,7 @@ Owner rule J159 (2026-10-03): the site's free one-per-day allowance only; no acc
 on any cookie or consent notice choose the most private option (decline non-essential) and accept nothing else; if the
 site asks for a login, an account, a payment, new terms or anything outside that list, STOP and report it.
 
-Paths: `MAPS=/Users/cstokes/Desktop/Maps`; `ISO=<scratchpad>/m1/ftgrun` (the isolated runner, step A3);
+Paths: `MAPS=/Users/owner/Desktop/Maps`; `ISO=<scratchpad>/m1/ftgrun` (the isolated runner, step A3);
 `CAP=$MAPS/captures/ftg/<stamp>` (the stamp is printed by the session at start).
 
 ## The day's slot (plan section 2.1; `research/baselines/plan.json` → `ftg.slots`)
@@ -31,7 +31,7 @@ day. The water options are the only change between days of one size.
 
 ## A. Pre-flight (no site contact)
 
-1. `date`; `df -h /Users/cstokes` — stop under 1 GB free.
+1. `date`; `df -h /Users/owner` — stop under 1 GB free.
 2. No other FTG session: `pgrep -fl "profiles/ftg"` prints nothing; no `SingletonLock` in `profiler/.profiles/ftg`.
 3. **Isolated runner.** Parallel lanes share `profiler/.session` and port 9333 (`export.mjs` and `drive.mjs` read that
    file). The FTG session must neither take another lane's browser nor hand its own to another lane, so it runs from
@@ -95,7 +95,7 @@ day. The water options are the only change between days of one size.
 
 1. `D shot map-overview` (the whole settlement; the scale bar should read 500 m).
 2. One core zoom: `D wheel 850 700 -600` (no `--profile`), then `D shot core`.
-3. `touch $CAP/session/STOP` (or `D stop`); wait for `session closed`. `df -h /Users/cstokes`.
+3. `touch $CAP/session/STOP` (or `D stop`); wait for `session closed`. `df -h /Users/owner`.
 
 ## F. After the capture (no site contact)
 
@@ -116,7 +116,7 @@ day. The water options are the only change between days of one size.
    server date and time, server time, buildings, `requestHash`, `referenceBuild` `ftg:<server date>+<requestHash>`,
    the settlement id prefix, the files, the form values, what was clicked.
 6. `python3 research/baselines/plan.py --bind-ftg <slot>=<stamp>`; `python3 research/baselines/plan.py --check` → SAME.
-7. Record `docs/calibration/E02-ftg-captures.md` + `.json` (one section per day), `df -h /Users/cstokes`, a CHECKPOINT line.
+7. Record `docs/calibration/E02-ftg-captures.md` + `.json` (one section per day), `df -h /Users/owner`, a CHECKPOINT line.
 
 Steps F2–F5 are one command: `python3 research/baselines/ftg_capture_post.py <stamp> --slot <K> --notes <notes.md>`. It
 writes `create-request.json`, `request-diff.txt`, `structure.md`, `capture-facts.json` and `README.md`, and exits 0 only
@@ -204,7 +204,7 @@ and each hit-testable one as `[x, y, tag, insideTheCreateDialog]`).
 8. **Back to the list:** check `elementFromPoint(63, 21)` is the home link (`A … /user/settlements`; **(26, 21) is
    Logout**), `T`, `D shot pre-home`, `D click 63 21`; `T`, `D shot settlements-after`: the counter is now N + 1. The
    list call (`GET …/prod/settlements`) gives the new settlement's listed population, which the post script records.
-9. **Stop:** `D stop`; wait for "session closed"; no `Singleton*` left; `df -h /Users/cstokes`.
+9. **Stop:** `D stop`; wait for "session closed"; no `Singleton*` left; `df -h /Users/owner`.
 10. **Post:** `python3 research/baselines/ftg_capture_post.py <stamp> --slot K --signed-in --notes <notes.md>`,
     `--check-only` first; all **10** checks must pass. The size-dependent class is now 16 named values (the script's
     `SIZE_DEPENDENT`, R-24). The same-size check makes slots 2 and 4 repeat day 1's 16 values exactly, and slots 3 and 5
@@ -223,9 +223,8 @@ Slot 2 (2026-10-03, lane `m1/W-02-slot2`) followed H1–H11 without change: the 
 reserve-area and walled boxes sat at (1008, 367) and (1008, 396) after the scroll, as in slot 1.
 
 12. **Guarded clicks; the window is not ours alone** (added by lane `m1/W-02-slot3`, 2026-10-03, after a stopped
-    attempt: `captures/ftg/2026-10-03T22-29-23/README.md`, E02 section 12). The session window is headful and visible
-    on the Mac, and something other than the seat closed the create dialog mid-form. It then opened Settings,
-    "Support me on Patreon!", Patreon checkout and a Google sign-in page. The seat had sent two box clicks in the same
+    attempt: E02 section 12). The session window is headful and visible, and a person used it while the form was
+    being filled in. The seat had sent two box clicks in the same
     shell command as their `text` readings, so it never saw that the dialog was gone. Rules from now on:
     - never put a `click`, `clicktext` or `select` in the same shell command as the reading it depends on: read,
       check the result, then act in a new command;
@@ -317,7 +316,7 @@ name blank, All settings never opened.
 
 1. **Before the slot (no site contact).** In `plan.json`, slot K must be open and every earlier slot bound or failed.
    No folder in `captures/ftg/` newer than the last recorded slot's may hold a `PUT …/prod/settlements` row; if one
-   does, a create already happened for this slot (H1): STOP and report. Run `df -h /Users/cstokes`: stop under 1 GB
+   does, a create already happened for this slot (H1): STOP and report. Run `df -h /Users/owner`: stop under 1 GB
    free (a METROPOLIS folder is about 60 MB).
 2. **Landing and list (H2, H3, H13).** The landing must show "Signed in as …", "Sign out" and "Home". Without them,
    STOP: the session has expired, the owner signs in once in that window, and the seat is relaunched. The settlements

@@ -337,7 +337,7 @@ parallel lanes grow the corpus between runs). They are digit runs from the table
 (the stats script, the code reading) and phrases of our own records ("a subset of the wall vertices", "lie on the water
 outline", "the parent's OBB"). None is a reference word list, palette, grammar or identifier. The exit status 1 is that
 unreviewed count. This record is outside the design set, so no allow rows were added (E05's precedent). `df -h
-/Users/cstokes`: 9.9 GiB free during the pass. The outputs are the tool (73 KB), this record and its JSON (433 KB). No
+/Users/owner`: 9.9 GiB free during the pass. The outputs are the tool (73 KB), this record and its JSON (433 KB). No
 capture folder or `MeasureInput` file was made, nothing was deleted and no git command ran. Scratch work (dev passes,
 the raster check, the bridge probe) is in the session scratchpad `m1w2/w06/`.
 
@@ -663,7 +663,7 @@ code reading), our own record phrases ("vetoable, each with its reason", "CONFIR
 this record ("lie on the water outline", "a subset of the wall vertices", "run across the long axis", "two towers on the
 water outline", "size does not explain the"). None is a reference word list, palette, grammar or identifier. The exit
 status 1 is that unreviewed count. The record is outside the design set, so no allow rows were added (pass 1's and
-E05's precedent). Free space was 11 GiB throughout (`df -h /Users/cstokes`). The outputs are the tool (sha256
+E05's precedent). Free space was 11 GiB throughout (`df -h /Users/owner`). The outputs are the tool (sha256
 `212e3f9d…`), this section (lines 344 onward, pass 1's 342 lines unchanged, CONFIRMED by `diff` against pass 1's copy),
 the JSON (sha256 `290166d0…`) and the result `results/W-06-final.json`. No `MeasureInput` file, capture folder or
 `plan.json` write was made, nothing in `plat/` was touched, no git command that changes state ran (status, log and

@@ -2,23 +2,23 @@
  "id": "W-03b",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E03-mfcg-sweep.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E03-mfcg-sweep.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E03-mfcg-sweep.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E03-mfcg-sweep.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/mfcg_j161_m1.mjs",
-  "/Users/cstokes/Desktop/Maps/research/baselines/check_w03.py",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/size130-plain-10.json",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/size130-plain-10.svg",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/size130-plain-10.png",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/loads.jsonl",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/export-log.jsonl",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/disk.log",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.md",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.json",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/export-check.json",
-  "/Users/cstokes/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/README.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-03b.json"
+  "/Users/owner/Desktop/Maps/research/baselines/mfcg_j161_m1.mjs",
+  "/Users/owner/Desktop/Maps/research/baselines/check_w03.py",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/size130-plain-10.json",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/size130-plain-10.svg",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/size130-plain-10.png",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/loads.jsonl",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/export-log.jsonl",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/j161/disk.log",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.md",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/stats.json",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/export-check.json",
+  "/Users/owner/Desktop/Maps/captures/mfcg/exports-sweep-m1-2026-10-03/README.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-03b.json"
  ],
  "checks": [
   {
@@ -84,6 +84,6 @@
   "HAZARD for any lane using profiler/lib/common.mjs launch() with a SIGKILL exit: one Chrome network-service helper of the scratch profile survived the kill (PPID 1) and was stopped by PID after checking its user-data-dir was this lane's; W-03-complete's 'no Chrome remained' may have missed the same. Check by the profile path, never by name (an FTG recording seat drives its own Chrome).",
   "Mock tests (15 cases) ran on a file:// mock page and a localhost stand-in game page before any live contact; no outside network. One test slip, harmless: with zsh's non-splitting of $VAR the first batch failed on argument parsing before any action, and macOS has no 'timeout', so two mock loads ran on the file:// mock unrefused in a scratch ledger; the suite was re-run clean.",
   "CONFIRMED: everything in checks (executed or read). PLAUSIBLE: only that the emblem-host requests fetch the emblem (inherited, section 3).",
-  "No plat/ write, no git command, no captured program bundle read, no reference content copied into a record (numbers, ids, our words). Tool sha256 2b310229 (was 48f7d52b), checker 2a7e4c18 (was 60ce9f3e). Disk 10-11 GiB free throughout (df -h /Users/cstokes)."
+  "No plat/ write, no git command, no captured program bundle read, no reference content copied into a record (numbers, ids, our words). Tool sha256 2b310229 (was 48f7d52b), checker 2a7e4c18 (was 60ce9f3e). Disk 10-11 GiB free throughout (df -h /Users/owner)."
  ]
 }

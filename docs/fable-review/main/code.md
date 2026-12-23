@@ -6,7 +6,7 @@ and "(impact)" rows — 20 rows, listed by grep at the start (the queue had not 
 sections items 33–62 of `docs/AMENDMENTS-2026-09-27c.md` name, and §17.1 (read whole) of the live design
 (`docs/ARCHITECTURE.md` sha256 357c02f2…, 13 025 lines; `docs/ARCHITECTURE-RATIONALE.md` 9575f26c…). This seat is the
 code-readings seat: it opened the reader session's per-class extracts of the captured bundles
-(`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/<generator>/classes/`,
+(`/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/code/<generator>/classes/`,
 one prettified file per class, byte ranges into the bundle in each header) and the bundles themselves where a search over
 the whole file was needed (NG: unit words; MFCG: the captured grammar body). Nothing of theirs is quoted below beyond a
 class or method NAME. Scratch: `…/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/` (`fm-bench.out`).

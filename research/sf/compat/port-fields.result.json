@@ -1,6 +1,6 @@
 {
- "file": "/Users/cstokes/Desktop/Maps/research/sf/compat/port-fields.md",
- "json": "/Users/cstokes/Desktop/Maps/research/sf/compat/port-fields.json",
+ "file": "/Users/owner/Desktop/Maps/research/sf/compat/port-fields.md",
+ "json": "/Users/owner/Desktop/Maps/research/sf/compat/port-fields.json",
  "fields": 131,
  "required_by_port": 14,
  "in_development": [
@@ -25,6 +25,6 @@
   "MINOR/NOTES: F-c factions[].id (power key law) unnamed; F-d F14's _cutRoutes/_userRoutes unnamed; F-f F15 rename receipts and F20 memberBirths have no dossier path (PLAUSIBLE); F-g F13 resourceEdits, F10 rawPower unnamed; F-h institutionHistory[] has no join field; F-i F21 reroll receipt unnamed; F-j ancientRuin marker path unnamed; F-m base §14 digest comment lists only file f's additions; F-n custom record fields read vs present unspecified; F-o a condition record's required field unstated.",
   "NON-DOSSIER INPUTS (16): HostContext.line (checked, never chosen), .audience, .displayNames (none a data input); HostContext.week, .realm, .customLibrary listed as RETIRED by item 125 (a); view.set {week}/{select} and setLayer as commands; dossier.offer dossierHash and create.mapId; MapHostConfig, MountSpec, MapRecord, party and clerk channels; and the build-time read of SF's catalogue, ladder file and crisis vocabularies (names only).",
   "PLAUSIBLE rows (the design's own): condition duration reading (elapsedTicks/expiresAtTicks, T-V8-18), scene tokens on custom records, customContentRoster beyond identities, template/festival/census words, nearbyResourcesState container shape, the ancientRuin and root lifecycle paths.",
-  "Mac catch-up context: this is the port side the final local check (V08 §3.16 (9) (c)) walks against SettlementForge's local checkout (00b648c9d); the SF-side read is the sibling lane's. Generator (one source, both files): /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/2367ceda-b0ec-4fa5-94a3-059f82e2d4b7/scratchpad/catchup/gen_port_fields.py. No design text, plat/ or PROGRESS.md changed; no git state changed."
+  "Mac catch-up context: this is the port side the final local check (V08 §3.16 (9) (c)) walks against SettlementForge's local checkout (00b648c9d); the SF-side read is the sibling lane's. Generator (one source, both files): /private/tmp/claude-502/-Users-owner-Desktop-Maps/2367ceda-b0ec-4fa5-94a3-059f82e2d4b7/scratchpad/catchup/gen_port_fields.py. No design text, plat/ or PROGRESS.md changed; no git state changed."
  ]
 }

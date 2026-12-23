@@ -1,10 +1,10 @@
 {
- "root": "/Users/cstokes/Desktop/Maps",
- "scratch": "/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/waves",
+ "root": "/Users/owner/Desktop/Maps",
+ "scratch": "/private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/waves",
  "maxLanes": 4,
  "maxFixRounds": 4,
  "closingFrom": 3,
- "note": "resumed 2026-10-03 after the owner's account switch in a new session; the previous session's scratch folder for these waves was MOVED here (/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/waves; it was /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/2367ceda-b0ec-4fa5-94a3-059f82e2d4b7/scratchpad/waves) - a CHECKPOINT that names the old path means the same file under the new one.",
+ "note": "resumed 2026-10-03 after the owner's session switch in a new session; the previous session's scratch folder for these waves was MOVED here (/private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/waves; it was /private/tmp/claude-502/-Users-owner-Desktop-Maps/2367ceda-b0ec-4fa5-94a3-059f82e2d4b7/scratchpad/waves) - a CHECKPOINT that names the old path means the same file under the new one.",
  "waves": [
   {
    "wave": 2,

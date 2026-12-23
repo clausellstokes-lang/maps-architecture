@@ -179,7 +179,7 @@ are outside R-20's nine entries and were not digested (E06 §8 and E08 §3 were 
 
 ## 8 Disk and housekeeping
 
-`df -h /Users/cstokes`: 11 GiB free at the start and the end; `memory_pressure` 72 % free. One scan or check process at
+`df -h /Users/owner`: 11 GiB free at the start and the end; `memory_pressure` 72 % free. One scan or check process at
 a time at nice 10. The scratch files (the five scan passes, the per-file check outputs, the receipts script and its
 JSON) live in the session scratchpad `m1w3/`; the digest candidate is 66 KB in all.
 

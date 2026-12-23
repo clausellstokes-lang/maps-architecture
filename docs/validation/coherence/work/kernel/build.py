@@ -1,7 +1,7 @@
 import json,re,sys,os,glob,hashlib,collections
 sys.path.insert(0,os.path.dirname(__file__))
 from findings import *
-ROOT='/Users/cstokes/Desktop/Maps'
+ROOT='/Users/owner/Desktop/Maps'
 W=f'{ROOT}/docs/validation/coherence/work/kernel'
 items=[json.loads(l) for l in open(f'{W}/items.jsonl') if l.strip()]
 km=json.load(open(f'{W}/keymap.json'))
@@ -71,7 +71,7 @@ INTERNAL_DUP=['regularFit degenerate contract: §3.1 row, E_DEGENERATE comment, 
 terms=[it for it in items if it['kind']=='term']
 kinds=collections.Counter(it['kind'] for it in items)
 src=dict(file='docs/ARCHITECTURE.md',lines='2452-3679',md5=hashlib.md5(open(f'{ROOT}/docs/ARCHITECTURE.md','rb').read()).hexdigest(),words=23820,kb=141.7)
-refcensus=json.load(open('/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/kernel/refs.json')) if os.path.exists('/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/kernel/refs.json') else {'refs':[]}
+refcensus=json.load(open('/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/kernel/refs.json')) if os.path.exists('/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/coherence/kernel/refs.json') else {'refs':[]}
 rc=collections.Counter(r['kind'] for r in refcensus['refs'])
 out=dict(key='coherence/inventory-kernel',unit='kernel',scope='base part §3 geometry kernel (top-level heading "## §3 Geometry kernel")',source=src,
  counts=dict(items=len(items),facts=len(items)-len(terms),by_kind=dict(kinds),terms=len(terms),restatements_cross_part=len(restatements),internal_duplications=len(INTERNAL_DUP),internal_conflicts=len(INTERNAL_CONFLICTS),cross_part_conflicts=len(CROSS_CONFLICTS),broken_references=len(BROKEN_REFS),wiring_gaps=len(WIRING_GAPS)),

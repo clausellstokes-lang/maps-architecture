@@ -3,7 +3,7 @@
 # whose first line is byte-identical; separator = one blank line. Writes to argv[1]. Exit 2 (nothing written) on any
 # unmatched heading or file.
 import glob, os, re, sys
-ROOT = '/Users/cstokes/Desktop/Maps'
+ROOT = '/Users/owner/Desktop/Maps'
 ARCH = f'{ROOT}/docs/archive/ARCHITECTURE-pre-consistency-2026-09-26.md'
 NEW = f'{ROOT}/docs/validation/consistency/new'
 out_path = sys.argv[1]

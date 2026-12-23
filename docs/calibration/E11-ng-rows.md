@@ -42,7 +42,7 @@ the time values carry no §12.1 ratio (PC-11). Section 6 lists the rulings owed.
 | red A | footprints of one map moved 20 px (an unregistered input) | exit 1: the registration check fails (381 footprints crossed) |
 | red B | one footprint vertex moved 0.5 px | exit 1: T1 fails on the lot-table row of street 7171 (T2's rounded columns do not move at 0.5 px) |
 | content scan | `python3 docs/validation/bench/doc_checks.py --doc docs/calibration/E11-ng-rows.md --heads docs/ARCHITECTURE.md` | C1 0, C2 0, C4 0, S1 0, S2 0; C3 42 hits, 40 unreviewed, all read: every one a capture folder name or date, a digit run, or a short common-English phrase that also occurs in our own findings text; none a reference word list, palette, grammar or identifier. Exit 1 by that count; this record is outside the design set, so no allow rows are added (W-10's practice) |
-| disk | `df -h /Users/cstokes` | 15 GB free before and after; no capture folder made |
+| disk | `df -h /Users/owner` | 15 GB free before and after; no capture folder made |
 
 ## 2 Method and declared rules
 

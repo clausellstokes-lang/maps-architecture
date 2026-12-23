@@ -9,7 +9,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const AMEND = (typeof args === 'object' && args && args.amendmentsFile) || 'docs/AMENDMENTS-2026-09-25.md'
 const ARGS = (typeof args === 'object' && args) ? args : {}
 const STANDIN_MODEL = ARGS.fableModel && ARGS.fableModel !== 'fable' ? ARGS.fableModel : null

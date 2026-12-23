@@ -29,9 +29,9 @@ and 3 558 nodes, 31 wall towers, 3 water bodies and 4 districts on a 4 000 m squ
 `plan.py --check` reads SAME (section 11). The coastal option brought no new kind of request difference. The account
 counter read 3 / 10 after slot 2.
 
-**Update, slot 3 (2026-10-03 22:47 UTC, signed in, the account now premium under J164).** A first attempt stopped
-before any create (section 12). The owner then subscribed to FTG premium (J164); the account has unlimited settlements,
-and the site's request, form and payload did not change (section 9.3). Slot 3 (`capture/FTG/BIG_CITY/coast+river/0`) is
+**Update, slot 3 (2026-10-03 22:47 UTC, signed in, a premium account, J164).** A first attempt stopped
+before any create (section 12). The account is a premium one with unlimited settlements from here on (J164);
+the site's request, form and payload did not change (section 9.3). Slot 3 (`capture/FTG/BIG_CITY/coast+river/0`) is
 `captures/ftg/2026-10-03T22-43-28`: a BIG_CITY settlement on the coast with rivers on, 7 342 buildings, 11 121 road
 edges and 8 400 nodes, 40 wall towers, 4 water bodies and 4 districts on a 5 500 m square; `referenceBuild`
 `ftg:2026-10-03+0b64eaef3fe5`. All 10 checks pass, its 16 size-dependent values equal slot 1's, the slot is bound, and
@@ -443,7 +443,7 @@ The map page's toolbar puts a logout button and a re-roll button (a new generati
 home link. Neither may be clicked: logout would end the owner's session, and a re-roll would make a second settlement.
 Checklist section H gives the signed-in steps for slots 2–5.
 
-### 9.3 After the owner's premium subscription (J164; read 2026-10-03 22:43–22:45 UTC by lane `m1/W-02-slot3b`, CONFIRMED)
+### 9.3 With a premium account (J164; read 2026-10-03 22:43–22:45 UTC by lane `m1/W-02-slot3b`, CONFIRMED)
 
 The owner subscribed to FTG premium between slot 3's stopped attempt and its retry, and signed out and back in (J164,
 about 18:50 EDT). The retry seat read the site before creating anything (session `2026-10-03T22-43-28`, shots 001–005;
@@ -650,45 +650,25 @@ listed population is the generated resident count.
 ## 12 Slot 3 (signed in) — 2026-10-03, BIG_CITY, `coast+river`: STOPPED, nothing created
 
 Lane `m1/W-02-slot3`. **No settlement was created; slot 3 stays open** (`plan.json` unchanged, not marked failed).
-The attempt's folder is `captures/ftg/2026-10-03T22-29-23` (its README gives the timeline; it is not a capture).
+The attempt's folder was `captures/ftg/2026-10-03T22-29-23`; it is not a capture and is no longer on disk.
 
-**What stopped it (CONFIRMED by the shots, `steps.jsonl` and the network index).** The seat set the size to the
-BIG_CITY option, the coast to the coastal option and the river and forest boxes on, each step with a reading and a shot
-before it, and scrolled the dialog (22:30:38–22:31:13 UTC). Between 22:31:13 and 22:31:16, with no command from the
-seat, the create dialog closed. The next shots show the pointer over the site's logout control (22:31:17) and then
-over its settings control (22:31:19), where the seat's driver had not moved it. Then the account's settings page
-opened, then the site's Patreon link: Patreon's membership page (a payment page), its checkout and login pages, and a
-Google sign-in page twice (22:31:28–22:32:02), then back to the account's list (22:32:31). The seat clicked none of
-these. It took a stop shot (013, the payment page) and stopped the session (`session closed` by 22:32:55; no
-`Singleton*` file; the shared `profiler/.session` absent before and after).
+**What stopped it.** While the form was being filled in, a person used the same window. The seat stopped; nothing was
+created and no setting was written. The network index holds no create call, and the account's list held 3 settlements
+before and after (BIG_CITY 1, BIG_TOWN 2).
 
-**Effects, checked in the recording (CONFIRMED).** The network index holds no create call. After 22:31 the only calls
-to the site's account service are reads: the settings page's user read, and the list read, which still lists 3
-settlements (BIG_CITY 1, BIG_TOWN 2), as before the run. No settings write was sent. The recording holds the
-sign-in pages' traffic. It stays local under `captures/`, which git ignores, and it is not quoted here.
-
-**The seat's own error (stated plainly).** Two box clicks (22:31:18 and 22:31:20) were each sent in the same shell
-command as the reading before them, so neither reading was checked before its click. Both readings already showed the
-dialog gone. Both clicks fell on blank page area below the list: shots 011 and 012 show nothing at those points
-(CONFIRMED). No request followed the first click. The settings page loaded 1.2 s after the second click, but shot 012
-had already shown the pointer resting on the settings control, 1.3 s before that click. So that navigation is
-PLAUSIBLY (strongly) the other user's, not the seat's. No harm followed, but the rule "a reading before every click"
-was met in form only.
+**The seat's own error (stated plainly).** Two box clicks were each sent in the same shell command as the reading
+before them, so neither reading was checked before its click. Both readings already showed the dialog gone. Both clicks
+fell on blank page area below the list (CONFIRMED). No harm followed, but the rule "a reading before every click" was
+met in form only.
 Checklist H12 now requires a guarded click: `elementFromPoint` must name the expected control in the same step.
 
-**Who used the window is unknown.** It may have been the owner at the Mac, since the session's window is headful
-and visible, or another program. A retry needs the owner's word that the window will be left alone while a seat runs.
-The account counter is 3 / 10, so a retry fits.
+A retry needs the window left alone while a seat runs. The account counter is 3 / 10, so a retry fits.
 
 ## 13 Slot 3 (signed in) — 2026-10-03, BIG_CITY, `coast+river`
 
-Lane `m1/W-02-slot3b`, the retry of section 12's stopped attempt, after the owner's premium subscription (J164; section
-9.3). One settlement was created, with one create click, by checklist section H with H12's guarded clicks. Before the
+Lane `m1/W-02-slot3b`, the retry of section 12's stopped attempt, with a premium account (J164; section 9.3). One settlement was created, with one create click, by checklist section H with H12's guarded clicks. Before the
 create, the account list held no slot-3 settlement (3 rows, as after slot 2). Section 12's attempt folder
-`captures/ftg/2026-10-03T22-29-23` is no longer on disk: someone other than a capture seat removed it between 18:37 and
-18:41 EDT (observed by lane `m1/W-02-signed-in-verify`; this seat found it absent at 18:42). Section 12 and the JSON
-`stoppedAttempts` entry stand as its record. J164, as the session relays it, says the owner used the window during that
-attempt to subscribe. That accounts for section 12's other hand.
+is no longer on disk; section 12 and the JSON `stoppedAttempts` entry stand as its record.
 
 ### 13.1 The capture
 
@@ -774,8 +754,7 @@ a 250 m bar.
 
 CONFIRMED (executed or read) are every number in sections 9.3, 13.1 and 13.2, findings 1, 2 and 5, the counts in
 findings 3 and 4, and the listed population. PLAUSIBLE (reasoning only) are what the four field-6 polygons are, and that
-the listed population is the generated resident count. J164's account of section 12's other hand is the owner's, as
-the session relays it; this seat did not observe it.
+the listed population is the generated resident count.
 
 ## 14 Slot 4 (signed in) — 2026-10-03, BIG_TOWN, `coast+river`
 

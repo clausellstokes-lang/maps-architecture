@@ -1,5 +1,5 @@
 import json
-D='/Users/cstokes/Desktop/Maps/docs/validation/coherence'
+D='/Users/owner/Desktop/Maps/docs/validation/coherence'
 d=json.load(open(D+'/inventory-vol-V01-V02.json'))
 c=d['counts']; s=d['source']
 def esc(x): return str(x).replace('|','/').replace('\n',' ')

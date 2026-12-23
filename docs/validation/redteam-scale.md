@@ -696,7 +696,7 @@ on a PLAUSIBLE number: SCL-1 and SCL-2 are O(batches × model) by the text itsel
 
 All scripts are this seat's own code (textbook algorithms), run with Node 24.12.0 on the Apple M1 (8 cores, 16 GB) that
 recorded the reference captures, one thread, after a JIT warm-up. They lived in the session scratchpad
-(`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`); each method is
+(`/private/tmp/claude-502/-Users-owner-Desktop-Maps/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/`); each method is
 described below so any seat can re-derive the numbers. Outputs are verbatim.
 
 ### 7.1 `bench_terrain` — S1 raster work, S5 cost-distance field, S6 smoothing

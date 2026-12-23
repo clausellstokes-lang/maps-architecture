@@ -6,7 +6,7 @@ files)" — 71 image files total, of which 8 turned out to be **JSON palette att
 a `.jpg` extension** (post 42521165) and are transcribed verbatim below; they are the single most
 valuable artefact in the slice.
 
-**Source paths** are all relative to `/Users/cstokes/Desktop/Maps/research/patreon/watabou-village/`.
+**Source paths** are all relative to `/Users/owner/Desktop/Maps/research/patreon/watabou-village/`.
 Citations use `<post_id>` and `<post_id>/images/NN.png`.
 
 **Evidence tags** used throughout: `[STATED]` (creator explicitly describes the method),

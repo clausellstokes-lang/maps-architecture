@@ -1,6 +1,6 @@
-# Takeover settings — everything a managing seat on ANOTHER account must recreate (written at the stop of 2026-11-13, J813)
+# Takeover settings — everything a managing seat in ANOTHER session must recreate (written at the stop of 2026-11-13, J813)
 
-Another account sees none of this account's sessions, containers, scheduled tasks or scratch folders. The branches are
+Another session sees none of this account's sessions, containers, scheduled tasks or scratch folders. The branches are
 everything. This file holds the exact settings of every kind of session and scheduled task the programme runs, with two
 placeholders to fill:
 

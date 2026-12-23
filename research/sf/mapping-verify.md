@@ -557,11 +557,11 @@ tolerance) in `EpochInputs.populationTarget`, or state that yearly lapsing is in
 | exec1 E2–E3 | a new seed gives a new id; 155 of 155 ids equal `idFromSeed(_seed)` and survive `normalizeSettlement` | `sf/verify/gen/exec1.log` |
 | exec1 E4 | an NPC reroll returns `npcs, relationships, factions, conflicts, _regenSeed` only; 7 of 8 NPC ids now name another person | `sf/verify/gen/exec1.log` |
 | exec2 | the lit year (`realistic_regional`, one_year) re-run: all three after-year dossiers byte-identical to sf/outputs' tick files; counts, fates, `spatialLayout`, `controlledInstitutions` read off this run | `sf/verify/gen/exec2.log`, `gen/rr-one_year--*.json` |
-| no-write | `find /Users/cstokes/Desktop/settlement-engine -newer marker-start` (18:43, excluding `node_modules` and `.claude/worktrees`) and `find …/node_modules -maxdepth 3 -newer marker-start` — both EMPTY after every run (19:08) and at close (19:15); `.git/index` mtime 2026-09-24 11:38 | `sf/verify/nowrite-1.txt`, `nowrite-2.txt`, `nowrite-3.txt` |
+| no-write | `find /Users/owner/Desktop/settlement-engine -newer marker-start` (18:43, excluding `node_modules` and `.claude/worktrees`) and `find …/node_modules -maxdepth 3 -newer marker-start` — both EMPTY after every run (19:08) and at close (19:15); `.git/index` mtime 2026-09-24 11:38 | `sf/verify/nowrite-1.txt`, `nowrite-2.txt`, `nowrite-3.txt` |
 
 All executions imported the scratch copy (`scratchpad/sf/tree/src`, whose `node_modules` is a symlink to
 SettlementForge's, read only) and wrote only under `scratchpad/sf/verify/`. Paths in this file that begin `sf/` are
-relative to `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/`.
+relative to `/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/`.
 
 ## Verdict index
 

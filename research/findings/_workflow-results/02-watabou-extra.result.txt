@@ -5,7 +5,7 @@
   "result": [
     {
       "key": "watabou-extra-a",
-      "file": "/Users/cstokes/Desktop/Maps/research/findings/watabou-extra-a.md",
+      "file": "/Users/owner/Desktop/Maps/research/findings/watabou-extra-a.md",
       "sources_read": 35,
       "images_viewed": 92,
       "skipped": [
@@ -392,7 +392,7 @@
       "tokens": 264481,
       "toolCalls": 194,
       "durationMs": 1396241,
-      "resultPreview": "{\"key\":\"watabou-extra-a\",\"findings_file\":\"/Users/cstokes/Desktop/Maps/research/findings/watabou-extra-a.md\",\"sources_read\":35,\"images_viewed\":92,\"techniques\":[{\"name\":\"Recursive bisection with a bend (\\\"with a twist\\\")\",\"generator\":\"NG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Recursively split a polygon; each cut is a polyline with one interior bend so it leaves and meets the boundary perpendicul…"
+      "resultPreview": "{\"key\":\"watabou-extra-a\",\"findings_file\":\"/Users/owner/Desktop/Maps/research/findings/watabou-extra-a.md\",\"sources_read\":35,\"images_viewed\":92,\"techniques\":[{\"name\":\"Recursive bisection with a bend (\\\"with a twist\\\")\",\"generator\":\"NG\",\"evidence\":\"STATED\",\"algorithm_summary\":\"Recursively split a polygon; each cut is a polyline with one interior bend so it leaves and meets the boundary perpendicul…"
     },
     {
       "type": "workflow_agent",

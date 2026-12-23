@@ -37,7 +37,7 @@ a build plan with no durations or effort for M1–M5.
 | findings | not re-read; every reference number a proposal quotes was checked against `docs/CONFIDENCE.md` / `docs/IMPROVEMENTS.md`, which quote the findings with their capture paths | see §0.2 |
 
 Total reading ≈ 750 KB (≈ 190 k tokens), below the READING-BUDGET switch point; nothing was read by outline only.
-No captured JavaScript bundle, no `reference/` source and no file outside `/Users/cstokes/Desktop/Maps` was opened.
+No captured JavaScript bundle, no `reference/` source and no file outside `/Users/owner/Desktop/Maps` was opened.
 
 ### 0.2 Checks executed in this seat (CONFIRMED)
 

@@ -29,7 +29,7 @@ GEO-35 and VK-1–VK-19); the NF-D15, N-19 and NF-S8 rows of `r1-verify-determin
 registry-confirmed licence of `robust-predicates` 3.0.3); `docs/validation/bench/bench_terrain.out`, `bench_index.out`,
 `fixall_verify_kernel_attract_gap.py/.out`; the sibling round-2 draft `r2-determinism.md` (its §7.1 and §7.4 blocks, to
 aim the cross-area requests at its current text). `docs/validation/fix-all/r1-validate.md` does not exist. Nothing
-outside `/Users/cstokes/Desktop/Maps` was read; no reference code, grammar, palette or table is reproduced.
+outside `/Users/owner/Desktop/Maps` was read; no reference code, grammar, palette or table is reproduced.
 
 **Method.** Every item ends FIX (a mechanism in the replacement text that defeats the failure scenario the verifier
 wrote down, quoted in Part 1), INVALID (none) or STAGED-BY-OWNER (none). Where a choice needs a measurement it was

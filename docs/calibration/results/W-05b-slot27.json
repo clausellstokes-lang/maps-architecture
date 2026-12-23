@@ -86,6 +86,6 @@
   "Slot 27 (one draw): river 67.46 m wide (others 22.37-55.99), street run 49.0 m (others 31.6-47.5), worst-corner p95 38.06 deg (others 16.02-29.52). The coast is at the fine step (coasts now 11 of 18 fine, 7 at 50 m; rivers 24 of 24 at 50 m). Both TOWN draws have attached share 0 and block CV 0.62/0.74; slot 26's high 4-way share does not repeat (0.206).",
   "Calls under J122 (vetoable, E05 9.11): W05b-D16 the listed population stays out of the slots JSON (R-37; adding it would change 28 entries); W05b-D17 E06's flag is refreshed by a one-value edit in the tool's own format rather than a re-run of W-06; W05b-D18 E06 gains a dated 13.9 note naming the new JSON hash.",
   "CONFIRMED: every number and receipt above (executed). PLAUSIBLE: that the listed figure is FTG's generated resident count (so 2.066 is an artefact of the nominal figure); that both TOWN draws' attached share and block CV follow from the single layout stage; the cause of slot 27's outlying values.",
-  "Scratch: /private/tmp/claude-502/-Users-cstokes-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1w3/w05b27/ (pre-state copies, run1/run2, compare.py, slot27_probe.py, e06_flag.py, check, red and doc_checks outputs). 11 GiB free at the end."
+  "Scratch: /private/tmp/claude-502/-Users-owner-Desktop-Maps/35f80c37-a71f-4b8a-aa2a-ae5f9064cf55/scratchpad/m1w3/w05b27/ (pre-state copies, run1/run2, compare.py, slot27_probe.py, e06_flag.py, check, red and doc_checks outputs). 11 GiB free at the end."
  ]
 }

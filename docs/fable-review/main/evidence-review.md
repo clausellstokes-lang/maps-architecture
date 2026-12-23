@@ -10,7 +10,7 @@ every coverage gap). Method per row is the lane brief's: B18 — read the four c
 capability rows per audit against the current text (was the gap real; is it closed; what the audit missed); B19 — the files the
 row names either exist and are judged or do not and the row is REJECTED; B21 — read every script whole, run at least three and
 compare with their `.out` files, judge the synthetic workloads' representativeness and the export measurements' units. Scratch:
-`/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/` (re-run
+`/private/tmp/claude-502/-Users-owner-Desktop-Maps/c0d81c15-f08e-4364-97ca-c6b05aa13811/scratchpad/fable-review/` (re-run
 outputs `run-*.out`, probes `probe-*.txt`, `cover_rederive.py`).
 
 Clean room: this seat opened no captured bundle. The FTG anisotropy script reads two captured protobuf PAYLOADS

@@ -1,5 +1,5 @@
 import re,sys
-A=open('/Users/cstokes/Desktop/Maps/docs/ARCHITECTURE.md',encoding='utf-8').read().split('\n')
+A=open('/Users/owner/Desktop/Maps/docs/ARCHITECTURE.md',encoding='utf-8').read().split('\n')
 def sec(num):
     # find heading ### num or ## §num or ## num
     start=None;lvl=None

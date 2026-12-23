@@ -2,15 +2,15 @@
  "id": "W-15",
  "status": "landed",
  "records": [
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E15-baselines.md",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/E15-baselines.json"
+  "/Users/owner/Desktop/Maps/docs/calibration/E15-baselines.md",
+  "/Users/owner/Desktop/Maps/docs/calibration/E15-baselines.json"
  ],
  "outputs": [
-  "/Users/cstokes/Desktop/Maps/research/baselines/rows.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/bands.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/cross_check.py",
-  "/Users/cstokes/Desktop/Maps/research/baselines/candidates/baselines.json",
-  "/Users/cstokes/Desktop/Maps/docs/calibration/results/W-15.json"
+  "/Users/owner/Desktop/Maps/research/baselines/rows.py",
+  "/Users/owner/Desktop/Maps/research/baselines/bands.py",
+  "/Users/owner/Desktop/Maps/research/baselines/cross_check.py",
+  "/Users/owner/Desktop/Maps/research/baselines/candidates/baselines.json",
+  "/Users/owner/Desktop/Maps/docs/calibration/results/W-15.json"
  ],
  "checks": [
   {

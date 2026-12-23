@@ -12,7 +12,7 @@
  *   - <out>/loads.jsonl gets a `start` line BEFORE each invocation and an `end` line after it;
  *   - a label that already has a `start` line is never loaded again (a failed load is recorded, never retried);
  *   - the programme stops when the `start` lines reach --cap (default 44).
- * Disk: `df -k /Users/cstokes` before every load and after the last, logged to <out>/disk.log; under --min-free-gb
+ * Disk: `df -k /Users/owner` before every load and after the last, logged to <out>/disk.log; under --min-free-gb
  * (default 1) the programme stops before the next load.
  * A hung invocation is killed after --timeout ms (default 240000) with its Chrome (the Chrome processes whose command line
  * carries record.mjs's temporary profile prefix and that were not running before the invocation).
@@ -71,8 +71,8 @@ for (const e of todo) {   // the record args must be the plan's own shape; refus
   if (JSON.stringify(a) !== JSON.stringify(want)) { console.error(`plan entry ${e.label}: unexpected record args ${JSON.stringify(a)}`); process.exit(2); }
 }
 
-const freeKB = () => { const l = execFileSync('df', ['-k', '/Users/cstokes'], { encoding: 'utf8' }).trim().split('\n').pop().split(/\s+/); return Number(l[3]); };
-const dfLine = (tag) => { const h = execFileSync('df', ['-h', '/Users/cstokes'], { encoding: 'utf8' }).trim().split('\n').pop(); append(diskFile, `${now()} ${tag}: ${h}`); };
+const freeKB = () => { const l = execFileSync('df', ['-k', '/Users/owner'], { encoding: 'utf8' }).trim().split('\n').pop().split(/\s+/); return Number(l[3]); };
+const dfLine = (tag) => { const h = execFileSync('df', ['-h', '/Users/owner'], { encoding: 'utf8' }).trim().split('\n').pop(); append(diskFile, `${now()} ${tag}: ${h}`); };
 const chromePids = () => { try { return new Set(execFileSync('pgrep', ['-f', 'genprof-neighbourhood-'], { encoding: 'utf8' }).split('\n').filter(Boolean).map(Number)); } catch { return new Set(); } };
 
 function writeIndex() {

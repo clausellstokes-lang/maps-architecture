@@ -26,7 +26,7 @@ checks of our own (C4–C7 below). The checker fails a tampered copy. Disk went 
   drift outcome was not needed. Every `meta.json` base URL and every final href carries `/html/11441280/` (C6).
 - **Runs.** One run, loads 1–44, 19:05:32Z–19:11:15Z (15:05–15:11 local). Each load exited 0. No load hit the 240 s
   timeout, and no leftover browser was found.
-- **Disk.** `df -h /Users/cstokes` was read before the build check, before every load and after the programme
+- **Disk.** `df -h /Users/owner` was read before the build check, before every load and after the programme
   (`disk.log`): 15 GiB free at the start and 14 GiB at the end, so the 1 GB stop rule was never near.
 
 ## 2 The checker (W-04's row) and further receipts — executed 2026-10-03

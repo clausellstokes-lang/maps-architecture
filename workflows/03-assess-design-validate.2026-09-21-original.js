@@ -15,7 +15,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/cstokes/Desktop/Maps'
+const ROOT = '/Users/owner/Desktop/Maps'
 const F = (k) => `research/findings/${k}.md`
 const SHARED = ['os-geometry', 'watabou-extra-a', 'watabou-extra-b', 'visual-spec', '_critic']
 const REFS = [

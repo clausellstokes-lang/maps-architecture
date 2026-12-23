@@ -15,7 +15,7 @@
 **toolchain** a Vite/Rollup ES-module build (not webpack): the entry chunk `index` is fully identifier-minified; the lazily
 loaded map chunk `ThreeJsPages` keeps its own top-level identifiers (functions, constants, components, and the local names
 it gives to what it imports from `index`) · **symbol maps** `scratchpad/code/ftg/sym-*.tsv` · **extraction scripts**
-`scratchpad/code/ftg/jstok.py`, `symmap.py`, `extract.py`, `region.py` (scratchpad = `/private/tmp/claude-502/-Users-cstokes-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/`;
+`scratchpad/code/ftg/jstok.py`, `symmap.py`, `extract.py`, `region.py` (scratchpad = `/private/tmp/claude-502/-Users-owner-Desktop-Maps/454522d3-02d4-4290-bb60-ba2f045c687d/scratchpad/`;
 the first seat's scratchpad `…/3fbc58a0-613c-43b5-9c94-a4f47a8689a6/scratchpad/` was copied there; prettified regions
 read for §2.4–§2.6 are in `scratchpad/code/ftg/regions/`). The shared UI chunk `0013-f1a86b06.js` (`PatreonButton`) also
 holds the edge helpers and palettes the map chunk imports (bytes 35 300–39 800; join in `patreon-import-map.json`).

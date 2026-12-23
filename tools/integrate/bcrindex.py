@@ -1,6 +1,6 @@
 import re,glob,json,os
 import os; S=os.environ.get('INTEGRATE_SCRATCH', os.path.dirname(os.path.abspath(__file__)))
-arch=open('/Users/cstokes/Desktop/Maps/docs/ARCHITECTURE.md').read().split('\n')
+arch=open('/Users/owner/Desktop/Maps/docs/ARCHITECTURE.md').read().split('\n')
 heads=[l for l in arch if re.match(r'#{2,4} ',l)]
 def norm(h): return re.sub(r'\s+',' ',h.strip())
 headset={norm(h):h for h in heads}

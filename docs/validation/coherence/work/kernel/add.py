@@ -1,5 +1,5 @@
 import json,sys
-P='/Users/cstokes/Desktop/Maps/docs/validation/coherence/work/kernel/items.jsonl'
+P='/Users/owner/Desktop/Maps/docs/validation/coherence/work/kernel/items.jsonl'
 def add(items):
     have=set()
     try:

@@ -408,6 +408,6 @@ here); and, as the addenda themselves say, every INFERRED mechanism reading of B
 **Not done, said plainly:** I did not re-run the styles session's executed-set diff over V8 byte ranges (the label-level
 diff reproduces the headline; the byte-range "never executed" lists of EG-6 and ST-9 are accepted on the quoted method); I
 did not open any captured bundle (this seat is not the code-readings seat), any screenshot pixel, or anything outside
-`/Users/cstokes/Desktop/Maps`; I did not edit the `> PENDING FABLE REVIEW` markers or the queue rows — the brief confines
+`/Users/owner/Desktop/Maps`; I did not edit the `> PENDING FABLE REVIEW` markers or the queue rows — the brief confines
 area reviewers to appended sections, and the reconciler replaces markers and sets `REVIEWED-<verdict>` from the verdict
 table above.

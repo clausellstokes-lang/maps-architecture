@@ -25,7 +25,7 @@
 ## Reading log, method and labels
 
 **Read in full by this seat:** the four surveys `research/sf/dossier-{model,generation,outputs,seam}.md`; the design
-ranges and owner texts listed in rows 5–6 above. **Not read:** anything inside `/Users/cstokes/Desktop/settlement-engine`
+ranges and owner texts listed in rows 5–6 above. **Not read:** anything inside `/Users/owner/Desktop/settlement-engine`
 (this lane reads SettlementForge only through the four surveys and through scratch copies of dossiers the surveys
 generated); nothing of SettlementForge's own map programs (the surveys did not read them either).
 

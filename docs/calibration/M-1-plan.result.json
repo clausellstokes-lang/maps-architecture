@@ -1,6 +1,6 @@
 {
-  "file": "/Users/cstokes/Desktop/Maps/docs/calibration/M-1-plan.md",
-  "work_file": "/Users/cstokes/Desktop/Maps/docs/calibration/M-1-work.json",
+  "file": "/Users/owner/Desktop/Maps/docs/calibration/M-1-plan.md",
+  "work_file": "/Users/owner/Desktop/Maps/docs/calibration/M-1-work.json",
   "experiments": 19,
   "new_captures": [
     "FTG: six free captures at BIG_TOWN and BIG_CITY — per size one with water options nearest none and two nearest coast+river — one per day over six days on the one-temporary-settlement-per-IP-per-day allowance, driven step by step with profiler/session.mjs + drive.mjs, payload intercepted at the Fetch stage, README per capture with id, WaterSetting, population (nominal 5600 / 24500 expected: the payload holds no resident count), server time, buildings, request hash (W-02; ~170 MB)",

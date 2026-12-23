@@ -1,4 +1,4 @@
-# Child cloud session — launch recipe (ACCOUNT SWITCH 2; the parent session's J339)
+# Child cloud session — launch recipe (SESSION SWITCH 2; the parent session's J339)
 
 A CHILD is a Claude Code cloud session the parent creates to run ONE round of the M0 programme on its own container
 (J252's THROUGHPUT clause, J253). Its parent gives it, in the prompt: LETTER, ID (the item, e.g. M0-a-16), TAG (the
