@@ -24,7 +24,7 @@
 // end is the slit of connectHole), cross no boundary, pass no boundary vertex within attractCm of its interior, and give
 // two children whose outer rings' OBB minor extent and every new corner meet the class floor (`BlockFloor`).
 import { dmath, LATTICE, obb, orient2d, ratio, snap, type LatticePoint } from '@plat/kernel';
-import { arrivalDot2, arrivesSquare, RAD_PER_CDEG, TOUCH_CM, type CutCells, type EndPlan, type KerbFace, type StartPlan, type FarPlan, type XY } from './planner.js';
+import { arrivalDot2, arrivesSquare, portalReach, RAD_PER_CDEG, TOUCH_CM, type CutCells, type EndPlan, type KerbFace, type StartPlan, type FarPlan, type XY } from './planner.js';
 import {
   along,
   cross,
@@ -78,8 +78,8 @@ export interface Candidate {
 
 // ---- step 7 for a straight candidate -------------------------------------------------------------------------------
 //
-// The arrival band's bound (`arrivalDot2`), its test (`arrivesSquare`), the touch tolerance and radians per centidegree
-// are the planner's, imported by path. `spineHit`, `endOf` and `slideEnd` are the ladder's own; its `spineHit` reads
+// The arrival band's bound (`arrivalDot2`), its test (`arrivesSquare`), what a portal reserves (`portalReach`), the touch
+// tolerance and radians per centidegree are the planner's, imported by path. `spineHit`, `endOf` and `slideEnd` are the ladder's own; its `spineHit` reads
 // the planner's reach rule and floor (C-0222 (9); queue row L28, ruled J424).
 
 /** cos of an angle in centidegrees, by dmath (§6.5 (3)). */
@@ -127,10 +127,11 @@ function endOf(face: KerbFace, kerbPoint: XY, ring: number, from: XY): EndPlan {
 }
 
 /**
- * The portal gap's slide of one end (§4.6 step 7, C-0222 (9)'s reading): an end inside max(6 m, 2 × the wider lane's
- * width) of a portal on a district-bounding spine moves to the gap's edge — the nearer side first, ties the lower arc
- * length — keeping its arrival within the band; null when neither side does (the next rung); unchanged outside a gap.
- * The planner's gap arithmetic; the new kerb point is re-derived on the candidate's rings (the planner reads its sides).
+ * The portal gap's slide of one end (§4.6 step 7, C-0222 (9)'s reading): an end inside what a portal reserves on a
+ * district-bounding spine (`portalReach`: max(6 m, 2 × the wider lane's width), less a cross-chain portal's distance
+ * past the vertex) moves to its edge — the nearer side first, ties the lower arc length — keeping its arrival within the
+ * band; null when neither side does (the next rung); unchanged outside a gap. The planner's statements; the new kerb
+ * point is re-derived on the candidate's rings (the planner reads its sides).
  */
 function slideEnd(face: KerbFace, rings: readonly (readonly LatticePoint[])[], end: EndPlan, from: XY, cells: CutCells, newLaneCm: number): EndPlan | null {
   if (end.kind !== 'spine') return end;
@@ -139,14 +140,16 @@ function slideEnd(face: KerbFace, rings: readonly (readonly LatticePoint[])[], e
   const line = sp.points;
   const total = lineLength(line);
   const sE = lengthAt(line, end.point);
-  const gaps = (sp.portals ?? []).map((p) => ({ s: lengthAt(line, p.at), gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)) }));
-  const inGap = (s: number): boolean => gaps.some((g) => Math.abs(s - g.s) < g.gap);
+  const gaps = (sp.portals ?? []).map((p) => ({ s: lengthAt(line, p.at), gap: portalReach(cells, p, newLaneCm) }));
+  // Inside a gap other than `own`: a gap's edge is never inside its own gap, although (g.s ± gap) − g.s can round a hair
+  // under gap, so a candidate edge is tested against the other portals' gaps only (the planner's, C-0406 (3)).
+  const inGap = (s: number, own = -1): boolean => gaps.some((g, i) => i !== own && Math.abs(s - g.s) < g.gap);
   if (!inGap(sE)) return end;
   const bound = arrivalDot2(cells);
   const options: { s: number; slid: number }[] = [];
-  for (const g of gaps) {
+  for (const [gi, g] of gaps.entries()) {
     if (!(Math.abs(sE - g.s) < g.gap)) continue;
-    for (const s of [g.s - g.gap, g.s + g.gap]) if (s >= 0 && s <= total && !inGap(s)) options.push({ s, slid: Math.abs(s - sE) });
+    for (const s of [g.s - g.gap, g.s + g.gap]) if (s >= 0 && s <= total && !inGap(s, gi)) options.push({ s, slid: Math.abs(s - sE) });
   }
   options.sort((a, b) => a.slid - b.slid || a.s - b.s);
   for (const o of options) {
@@ -306,7 +309,8 @@ export function slideFeet(sides: FaceSides, maxFeet: number): SlideFoot[] {
  * and a stub leaves K square to the boundary — to K's nearest point on the face's L1 rings, the foot of K's
  * perpendicular on the edge it lies on (a nearest point at a ring vertex is no square foot: null). The cut's corners at K
  * stay at least 90°, its kerb ends square. Null when no end needed it or a stub cannot be placed; the judgement then
- * reads the candidate as any other (landing, crossing, contact, the floor). Draws nothing.
+ * reads the candidate as any other (landing, crossing, contact, the floor). Draws nothing. Rung (a)'s and (b)'s cuts are
+ * squared alike when (c) leaves the face uncut: the straight line between their two kerb points.
  */
 export function squaredFarEnd(cand: Candidate, l1Rings: readonly (readonly LatticePoint[])[], cells: CutCells, legCm: number): Candidate | null {
   const [s, f] = cand.ends;
@@ -465,7 +469,8 @@ export function antennaTips(ring: readonly LatticePoint[]): { tip: LatticePoint;
 /**
  * Does an antenna's tip lie inside the portal gap of a portal on the antenna's own way (§4.6 step 7; N-57 (1)(a))? The
  * tip is its way's dead end — the end of a spine run of the face — so its arc position is that run's start or end; the
- * gap is the planner's, max(6 m, 2 × the wider lane's width). A tip end cannot slide (the antenna's way runs back along
+ * gap is the planner's (`portalReach`: max(6 m, 2 × the wider lane's width), less a cross-chain portal's distance past
+ * the way's other end). A tip end cannot slide (the antenna's way runs back along
  * the cut itself), so a tip in a gap refuses the tip and the antenna split tries the next one, or none.
  */
 export function tipInPortalGap(face: KerbFace, tip: XY, cells: CutCells, newLaneCm: number): boolean {
@@ -477,8 +482,7 @@ export function tipInPortalGap(face: KerbFace, tip: XY, cells: CutCells, newLane
     const sTip = a.x === tip.x && a.y === tip.y ? 0 : b.x === tip.x && b.y === tip.y ? lineLength(line) : null;
     if (sTip === null) continue;
     for (const p of sp.portals ?? []) {
-      const gap = Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm));
-      if (Math.abs(lengthAt(line, p.at) - sTip) < gap) return true;
+      if (Math.abs(lengthAt(line, p.at) - sTip) < portalReach(cells, p, newLaneCm)) return true;
     }
   }
   return false;
