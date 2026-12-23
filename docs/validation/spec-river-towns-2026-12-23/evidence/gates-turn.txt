@@ -6,7 +6,7 @@ flat 150  2 | gates 184 | over 10 out 154 over 20 101 | med 20.6 worst 35 most i
 relief-3000 0  1 | gates 105 | over 10 out 83 over 20 55 | med 20.8 worst 71 most inward -4 | m outside the chord med 12.0 max 33.8
 relief-3000 0  2 | gates 120 | over 10 out 111 over 20 97 | med 36.6 worst 78 most inward -16 | m outside the chord med 20.6 max 42.4
 relief-3000 150  1 | gates 105 | over 10 out 59 over 20 1 | med 10.8 worst 20 most inward 1 | m outside the chord med 6.6 max 12.2
-relief-3000 150  2 | gates 120 | over 10 out 111 over 20 19 | med 16.4 worst 28 most inward 6 | m outside the chord med 9.9 max 17.0
+relief-3000 150  2 | gates 120 | over 10 out 86 over 20 7 | med 15.3 worst 22 most inward -2 | m outside the chord med 9.3 max 13.1
 relief-60 0  1 | gates 105 | over 10 out 105 over 20 103 | med 65.7 worst 105 most inward 17 | m outside the chord med 36.2 max 52.0
 relief-60 0  2 | gates 120 | over 10 out 106 over 20 101 | med 65.4 worst 99 most inward -24 | m outside the chord med 35.4 max 49.7
 relief-60 150  1 | gates 105 | over 10 out 103 over 20 93 | med 25.3 worst 47 most inward 2 | m outside the chord med 15.2 max 26.7
@@ -23,7 +23,7 @@ flat 150  2 | gates 184 | over 10 out 98 over 20 5 | med 10.4 worst 25 most inwa
 relief-3000 0  1 | gates 105 | over 10 out 56 over 20 40 | med 11.8 worst 88 most inward -38 | m outside the chord med 3.6 max 21.6
 relief-3000 0  2 | gates 120 | over 10 out 95 over 20 75 | med 26.3 worst 86 most inward -25 | m outside the chord med 7.6 max 23.0
 relief-3000 150  1 | gates 105 | over 10 out 17 over 20 0 | med 6.5 worst 18 most inward 0 | m outside the chord med 2.0 max 5.3
-relief-3000 150  2 | gates 120 | over 10 out 39 over 20 1 | med 8.5 worst 21 most inward -2 | m outside the chord med 2.6 max 6.4
+relief-3000 150  2 | gates 120 | over 10 out 16 over 20 0 | med 7.1 worst 13 most inward -2 | m outside the chord med 2.2 max 4.0
 relief-60 0  1 | gates 105 | over 10 out 105 over 20 102 | med 61.1 worst 133 most inward 14 | m outside the chord med 17.6 max 31.6
 relief-60 0  2 | gates 120 | over 10 out 104 over 20 103 | med 52.8 worst 134 most inward -33 | m outside the chord med 14.7 max 26.8
 relief-60 150  1 | gates 105 | over 10 out 98 over 20 24 | med 16.4 worst 33 most inward 0 | m outside the chord med 5.0 max 9.8

@@ -1,11 +1,9 @@
 # The edge a wall stands on, rounded; and the bundle of roads (child FR, 2026-12-23)
 
-**STATE 03:10Z: the refuter's changes are folded into the rounds and the prototype; the lists are being run again. The road figures of section 3 and the gate counts below are from BEFORE that and will change.**
-
 **The rounding works on all 76 towns tried.** No walled stage's edge has an outward corner over 60 degrees any more (835 today), no town is refused that
 is not refused today, and the land inside is what it was. The corners that remain are on the WALL, not on the edge: the trace makes them when its pull
-moves the wall off the edge between gates that may not move (child FQ's part). Later main roads no longer leave in one bundle on river towns. On the
-3 000 m hills they still run together outside the town.
+moves the wall off the edge between gates that may not move (child FQ's part). Later main roads no longer leave in one bundle. On the 3 000 m hills their
+gates are spread now, and the roads still run together outside the town.
 
 Measured on 0164e91a at CITY, S1 to S5 (S6 and S8 handed nothing): flat and river seeds 1-20, 101, 202, 303; relief-60 and relief-3000 `default` 1-15.
 "New" is a reach of 150 m with every rule of the three rounds on, under TODAY'S trace. Tables: `evidence/`; probes and the prototype: `probe/`.
@@ -29,22 +27,22 @@ Walls 1 / 2, medians unless it says otherwise. The measure is `measure.py`'s (25
 | river, edge, today | 149 / 140 | 9.4 / 11.5 | 20.4 | 1.313 |
 | river, edge, new | 0 / 0 | 2.0 / 2.3 | 3.4 | 1.063 |
 | relief-60, edge, today | 98 / 121 | 9.9 / 11.6 | 22.6 | 1.469 |
-| relief-60, edge, new | 0 / 0 | 2.1 / 2.3 | 3.5 | 1.037 |
+| relief-60, edge, new | 0 / 0 | 2.1 / 2.3 | 3.8 | 1.037 |
 | relief-3000, edge, today | 29 / 56 | 6.0 / 8.0 | 9.1 | 1.081 |
 | relief-3000, edge, new | 0 / 0 | 1.1 / 1.3 | 1.4 | 1.001 |
 | flat, WALL, today → new | 102 / 62 → 0 / 0 | 6.2 / 7.1 → 1.7 / 2.0 | 8.0 → 2.2 | 1.062 → 1.013 |
 | river, WALL | 130 / 125 → 48 / 47 | 8.4 / 10.8 → 2.7 / 3.6 | 14.9 → 7.2 | 1.271 → 1.097 |
-| relief-60, WALL | 73 / 100 → 26 / 35 | 8.8 / 10.8 → 2.8 / 3.9 | 17.6 → 6.9 | 1.350 → 1.066 |
-| relief-3000, WALL | 127 / 116 → 94 / 115 | 5.9 / 7.0 → 3.1 / 2.8 | 11.7 → 4.1 | 1.098 → 1.018 |
+| relief-60, WALL | 73 / 100 → 26 / 36 | 8.8 / 10.8 → 2.8 / 3.9 | 17.6 → 6.9 | 1.350 → 1.066 |
+| relief-3000, WALL | 127 / 116 → 94 / 116 | 5.9 / 7.0 → 3.1 / 2.8 | 11.7 → 4.1 | 1.098 → 1.018 |
 
-- **Streets through a wall off a gate**, both walls: flat 0 → 0, river 59 → 0, relief-60 40 → 4, relief-3000 169 → 107.
+- **Streets through a wall off a gate**, both walls: flat 0 → 0, river 59 → 0, relief-60 40 → 3, relief-3000 169 → 107.
 - **A wall within 80 m of another part of itself**: river 3.5 km → 0, relief-60 7.4 km → 0 (sums over the towns).
 - **Whose corners.** With the pull switched off and nothing else changed, 21 towns at 150 m (flat 1, 2; river 1-6, 101; relief-60 2, 5; relief-3000 1-10): 0 corners
   on 42 walls, sharpest 139 degrees, 2 off-gate crossings (relief-3000) and turning 1.0 to 2.2. What the pull wins in defensible ground was not measured.
 - **At the gates** the edge still points outward along the roads. It stands outside the straight line between its points 35 m to either side by a median of
   5 / 3 m and at most 10 m (today, flat, river and relief-60: 18 to 19 / 14 to 15 and 32 m); by the 70 m arms the turn is 25 / 20 degrees at the median (today 65). Counting the land beside a road
   neither way does not cure it: within 40 m nothing changes, within 80 m the median halves and the worst grows. The gate's slide is the better tool.
-- **The parent's bars.** Corners: met on every edge, and on flat walls. Turning at most 3: met on every flat and relief-3000 edge; missed on a few edges that follow a river bank (worst 3.5).
+- **The parent's bars.** Corners: met on every edge, and on flat walls. Turning at most 3: met on every flat and relief-3000 edge; missed on a few edges that follow a river bank (worst 3.8).
   On the wall they are met on flat towns only, until the pull is changed.
 
 **The reach is 150 m** (ruled). Edge turning, walls 1 / 2, at 60, 100, 150, 200 m: flat 3.2/4.1, 2.4/2.8, 2.1/2.3, 1.7/1.9; river 3.2/4.2, 2.3/2.8, 2.0/2.2, 1.6/1.9.
@@ -72,16 +70,19 @@ steps and corners came back (river 9: 85 degrees). The rule in the entry gives o
 - **Q266.** The last edge ran up the rivers because water costs its bare length and the land beside it its slopes. It reached up to 599 m beyond the last wall (more than 200 m on 5 river and 3 relief-60 towns); new, at most 156 m.
 - **Q267.** Roads that leave the town, today → new:
 
-| | pairs under 150 m apart, 500 m out | most roads within 30° | widest empty sector, median | short | unserved |
-|---|---|---|---|---|---|
-| flat (23) | 3 → 1 | 4 → 3 | 45 → 41° | 0 → 0 | 0 → 0 |
-| river (23) | 37 → 8 | 8 → 4 | 73 → 55° | 0 → 2 | 2 → 5 |
-| relief-60 (15) | 43 → 10 | 9 → 5 | 76 → 65° | 0 → 0 | 3 → 1 |
-| relief-3000 (15) | 73 → 52 | 9 → 5 | 97 → 72° | 0 → 0 | 13 → 2 |
+| | pairs under 150 m apart, 500 m out | most roads within 30° | widest empty sector, median | short | unserved | last-stage roads nearer a neighbour than half the even spacing | last-stage roads that cross the last edge more than once |
+|---|---|---|---|---|---|---|---|
+| flat (23) | 3 → 0 | 4 → 4 | 45 → 42° | 0 → 0 | 0 → 0 | 2 → 0 | 8 → 0 |
+| river (23) | 37 → 3 | 8 → 3 | 73 → 43° | 0 → 0 | 2 → 2 | 60 → 0 | 10 → 0 |
+| relief-60 (15) | 43 → 10 | 9 → 4 | 76 → 51° | 0 → 0 | 3 → 0 | 57 → 0 | 1 → 0 |
+| relief-3000 (15) | 73 → 53 | 9 → 5 | 97 → 71° | 0 → 0 | 13 → 0 | 78 → 0 | 5 → 0 |
 
-  The two rules need each other: on five river towns the floor alone reported 8 roads short and left the widest sector at 76 degrees; the wider start alone brought it to 43 and still left a pair 101 m apart.
-  One relief-60 town now has an empty sector of 122 degrees (83 at the worst today); not looked into. On relief-3000 the picks are spread and the roads still meet outside; I take it they share the easiest way down, untested.
-- **`N_k`** stays the law's count. The roads laid are `N_k` less `short` and `unserved`; §4.4's test then reads "adds at least one primary, or reports it short".
+  Every walled stage has its `N_k` gates. Of 483 new last-stage roads 120 leave a standing road outside the town and never enter it.
+- **What the first form got wrong** (the refuter found it): the inner search could wander out of the town and in again, and 213 of 294 roads on flat and river towns crossed the edge more than once. No test and no figure of mine had shown it.
+- **Why the hills bunched.** The slope term of a pick's score outweighs the gap: on relief-3000 1 the three new gates of the second wall stood at 147, 149 and 150 degrees beside a road at 148. With the floor as a preference they stand at 106, 175 and 292.
+  What still runs together on relief-3000 are the courses outside the town, 53 pairs; I take it they share the easiest way down, untested.
+- One relief-60 town (9) has an empty sector of 122 degrees (83 at the worst today); not looked into.
+- **`N_k`** stays the law's count. The roads laid are `N_k` less the crossings, `short` and `unserved`; §4.4's test then reads as section 10 drafts it.
 
 ## 4. The draw of a pick
 
@@ -92,11 +93,11 @@ Rounding itself does not touch the first gates' candidates, because the pick con
 ## 5. Rivers crossed
 
 The edge's turn across a whole crossing (70 m arms from each bank): more than 10 degrees outward at 34 of 46 crossings today (worst 179), at 7 of 46 new (worst 52). **It still crosses slanting**: under 60 degrees to the
-river at 32 of 46 (today 31), up to 222 m long. With either end slid at most 40 m along its bank, all but 7 stand at 60 degrees or more. So the trace should move the crossing: it has the true banks, and the edge has them only to its 25 m lattice.
+river at 32 of 46 (today 31), up to 197 m long. With either end slid at most 40 m along its bank, all but 6 stand at 60 degrees or more. So the trace should move the crossing: it has the true banks, and the edge has them only to its 25 m lattice.
 
 ## 6. Which waiting repairs are still needed
 
-Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of the other rules):
+Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of the other rules). With every rule on, 239, 42 and 242 all build.
 
 | town | today | rounded |
 |---|---|---|
@@ -115,7 +116,11 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 
 - **Time**, one run at a time, each town's best of three: flat 1-6, S3 15.2 → 11.4 s and S5 31.2 → 23.9 s (sums); river 2 and 6, S3 54.6 → 5.0 s and S5 41.5 → 11.9 s. The rounding makes the trace's work
   easier than it costs. Other work ran beside these; the lists' own times (four at a time) point the same way but for flat S3, which read 2.2 → 2.6 s there.
-- Refusals over the 76 towns: none, before or after; warnings none; gates dropped none.
+- **Refusals** over the 76 towns: none, before or after, and no gate dropped at S3. **A town that fills its frame** (240 ha frame, 220 ha walled, flat): 8 of 52 seeds refused today, 19 of 46 with the first form of the edge,
+  **0 of 60 runs now** (seeds 1-30, the rounding alone and every rule): the first wall's edge stops a little earlier at the frame than a later one, so the two do not run together. Frames of 300 and 400 ha: none of 20 refused (the first form; not run again on the last).
+- **Kernel warnings** on 19 of the towns (flat 6, river 5, relief-60 4, relief-3000 4; the run before the refuter's changes), today → new: `W_ACUTE_CORNER` 35 → 20, `W_ATTRACTED` 306 → 273, `W_STRETCH_SHARED` 496 → 417, `W_PLACED` 1 → 0.
+  One `W_ACUTE_CORNER` is new on the six flat towns, which have none today. No work limit hit and no bug row either way.
+- **Tests on the prototype** with every rule on: being run (03:55Z).
 - **Q261** (river outlines cut wrongly): every river and hill figure stands on today's outlines; those in 5 most of all. **Q244** (one corridor a gate): the strips only; no figure here reads them.
 
 ## 8. What else a person would call wrong (no cure proposed)
@@ -134,3 +139,34 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 2. **Where does the reach live?** I recommend walls.json `trace.edgeReachM` = 150, laid by the session before leg 1; the table is M0-s-02's.
 3. **Who hands S4 the slice with the moved gates?** pipeline/base.ts makes S3's record and is neither item's (M0-x-04's). I recommend a one-line seam the session lays with leg 1. The two lines on the
    slide (leg 1 LINE 3, leg 2 LINE 5) follow child FQ's prototype of 02:35Z and must be read against M0-c-02 S9's entry before they are bound.
+
+## 10. The design's sentences, drafted (for the session to lay in docs/ARCHITECTURE.md)
+
+**§4.2 S3 (6)**, in place of "and the **stage-1 boundary** is that contour, Chaikin-smoothed and resampled.":
+> and the **stage-1 boundary** is that region's contour — for a walled stage the contour of the region ROUNDED: each land node's share of the region's land among all the land within `wall.edgeReachM` (150 m), a node at distance d weighing
+> r² − d², and the region those nodes whose share passes one level, the level chosen so that the region connected to the plaza holds the same land (exact to one cell, but for nodes that tie, for land that is not there, and for a part the rounding cuts
+> off, which rejoins whole or not at all). Water counts neither way between two banks of the region and as open ground elsewhere, so the line crosses a river once and otherwise keeps to its shore. The rounding takes away what is narrower than about
+> 93 m on either side of the line and never makes the line convex: broad inward curves stay. The contour is Chaikin-smoothed and resampled. `t_1` and `A_1` are read before the rounding, and `T` is not re-derived.
+
+**§4.2 S3 (7)**, first sentence:
+> Each gate is the **first point at which its solved route, walked outward from its plaza, leaves the stage-1 region of (6)** — on the boundary by construction; the wall's course (§4.4 S5a *Trace*) may then move it along its route within the search band, so that no gate stands
+> on an outward bend; the gate keeps the pick's identity, ordinal, bearing and route.
+
+Wherever the rest of S3 (7) and (8) says "reaches `T = t_1`" of a route, it reads "leaves the region of (6)".
+
+**§4.2 S3 (4)**, after the jitter: 
+> each pick's jitter is one number per whole degree of bearing from the nucleus, so a candidate's number hangs on where it stands and not on how many others there are.
+
+**§4.4 S5a *Boundary***, in place of "and the boundary is that region's outer contour, Chaikin-smoothed and resampled.":
+> and the boundary is that region's outer contour, for a walled stage rounded as §4.2 S3 (6) rounds stage 1's, the enclosure of stage k − 1 and all that lies inside its wall, water included, held whatever its share; Chaikin-smoothed and resampled. An unwalled stage's
+> boundary is not rounded (it grows along its roads); it takes water only between two of its own banks, so it does not run up a river.
+
+In the next paragraph, "with every reachable dry node added" becomes "with every reachable dry node, and every water node, added".
+
+**§4.4 S5b**, after "to the frame at its bearing":
+> ; in an unwalled stage a road whose destination no junction reaches inside the stage leaves a standing primary OUTSIDE the boundary instead and does not enter the town, and no road crosses its stage's boundary more than once. In an unwalled stage a destination stands at least
+> half the even spacing (360° ÷ `N_k`) from every crossing and every other destination; where none is left the road is not laid and is reported (`short`). In a walled stage the same spacing is a preference and never costs a gate.
+
+**§4.4 S5b *Test***: "each epoch stage whose `N_k` exceeds its crossings adds ≥ 1 primary" gains "or reports every one of them short or unserved"; for a walled stage it stands as it is.
+
+**The walls table** (`trace` row): `edgeReachM` 150 m, provenance "the owner's word of 2026-12-23 (J855); measured, docs/validation/spec-river-towns-2026-12-23", not calibratable.

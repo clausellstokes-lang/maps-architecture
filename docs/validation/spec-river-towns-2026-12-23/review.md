@@ -161,3 +161,29 @@ Also for both lines on the draw: "a candidate added on the far side changes no o
 - README §6 and the times: they were placeholders until the end; S6 and S8 on the new edge; the drawings; castles, cliffs and a second nucleus.
 - Which rule costs river 16 and relief-3000 1 their gate.
 - Whether refusals on tight frames rise or are only dealt anew: too few towns.
+
+---
+
+# What became of each change (child FR)
+
+Every change stood. All are folded into the rounds; the lists were run again on the corrected prototype (`probe/prototype.diff`), and README's figures are the new ones.
+
+1. **Folded, and the form changed.** A road starts in the ring as today, or outside and never enters the town; no course may cross the edge twice. New: 0 of 483 last-stage roads cross it more than once (213 of 294 on flat and river towns before). c04-s9 LINE 3 (a).
+2. **Folded.** On a walled stage the floor is a preference and never costs a gate; every walled stage of the 76 towns has its `N_k`. River 16's lost gate had a cause of its own: a pick was offered where only a bridge leads to the frame, and these roads take none. LINE 3 (b), (c).
+3. **Folded, and repaired.** The refusals on the 240 ha frame had risen: 8 of 52 today, 19 of 46 with the first form. The first edge now stops earlier at the frame's rim: 0 of 60 runs. The census is in c04-s9 as well.
+4. **Folded.** The land rule names the nearest level, the side taken and the jump; held nodes not joined to the seeds are dropped; the pins have sizes. The prototype tries the last rank.
+5. **Folded.** Pins that read numbers; "one rank off" is gone.
+6. **Folded.** One target, the threshold's land; the +2 % is gone (at most 0.01 %). checks.ts gains the set's own land, `recountC` over the rounded outline and the last wall inside the edge.
+7. **Folded.** A re-draw is measured when it is taken; no road of an unwalled stage now stands nearer than the floor.
+8. **Folded.** The span is measured bank to bank (twice the reach), pockets are filled after it, the reach has a name of its own; the top-up is a seam for the session.
+9. **Folded**: c01-s9 LINE 4.
+10. **Folded**: c01-s9 LINE 1 names the files and what each promise becomes; the regime is asked outside `stageOneSet`.
+11. **Folded**: c04-s9 LINE 1 and LINE 3.
+12. **Folded**: byte-identity is pinned on `levelSet` without `round`; the shift is declared for unwalled towns too.
+13. **Folded**: a block of 32 rows a stage; the pin on a far candidate says why it cannot win.
+14. **Folded**: the measured figures.
+15. **Folded**: README section 10.
+16. **Folded**: LINE 1 speaks of the slice before the slide; the 53 cm is measured to the laid line; as many gates after as before; the line is taken only when every street crosses it once.
+
+Found while folding, beyond the review: the next stage's edge must hold the WATER inside the last wall (relief-60 `coarse` 242), and the hill towns bunch their gates because the slope term outweighs the gap.
+The other test folders were then run on the prototype: README section 7.
