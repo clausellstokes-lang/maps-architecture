@@ -107,6 +107,19 @@ index 8a232f13..77a8d62b 100644
  
    it('runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run', () => {
      const r = runBase(RIVER, 2, { kind: 'all' });
+diff --git a/plat/packages/layout/test/enceinte/commit.test.ts b/plat/packages/layout/test/enceinte/commit.test.ts
+index 7eab4102..3032caed 100644
+--- a/plat/packages/layout/test/enceinte/commit.test.ts
++++ b/plat/packages/layout/test/enceinte/commit.test.ts
+@@ -132,7 +132,7 @@ describe('S3\'s L1 batch (§4.1 S3: the map border, then the plaza as a barrier
+ 
+ describe('the slice\'s trace keeps out of the plaza (N-39, A08: `traceWithStrips` hands the S3 batch\'s plaza to the strategy)', () => {
+   it('a 3 ha town (its plaza 26.8 m inside the outline) under a field pulling the line toward the plaza: the trace is held on its ring, never inside', () => {
+-    const site = flatFixture(1, { frameAreaHa: 400, walledHa: 3 });
++    const site = flatFixture(1, { frameAreaHa: 400, walledHa: 3, rings: { walls: 2, growth: 1.6 } });
+     const slice = s3Slice(site);
+     const ring = slice.plaza.ring;
+     const c = { x: ring.reduce((t, q) => t + q.x, 0) / ring.length, y: ring.reduce((t, q) => t + q.y, 0) / ring.length };
 diff --git a/plat/packages/layout/test/enceinte/corridor.test.ts b/plat/packages/layout/test/enceinte/corridor.test.ts
 index 276dabe2..f864b19b 100644
 --- a/plat/packages/layout/test/enceinte/corridor.test.ts
@@ -292,6 +305,48 @@ index ede19613..4290ee6f 100644
  };
  
  /** A fixture at the site harness's test size: M0-x-04's 900 ha frame with 30 ha walled (C-0264 (10); C-0271 (3)). */
+diff --git a/plat/packages/layout/test/growth/s5cd/capacity.test.ts b/plat/packages/layout/test/growth/s5cd/capacity.test.ts
+index f62f05bd..e4f7836e 100644
+--- a/plat/packages/layout/test/growth/s5cd/capacity.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/capacity.test.ts
+@@ -17,12 +17,12 @@ import { baseRun, fixtureGrown, SMALL } from './support.js';
+ const SHARES = ['squalid', 'poor', 'modest', 'comfortable', 'prosperous', 'rich'].map((b) => loadTable('bands').num(b, 'share'));
+ 
+ /**
+- * S5 up to stage `upTo`'s prune (its S5d not run), on the CITY town in a 900 ha frame; with each stage's streets as S5c
++ * S5 up to stage `upTo`'s prune (its S5d not run), on the CITY town in a 900 ha frame, two walls whatever the seed draws; with each stage's streets as S5c
+  * accepted them (before the prune took any).
+  */
+ function upToPrune(seed: number, upTo: number): { state: GrowthState; streams: GrowthStreams; accepted: GrownStreet[][] } {
+   const accepted: GrownStreet[][] = [];
+-  const b = baseRun(flatFixture(seed, { frameAreaHa: 900 }));
++  const b = baseRun(flatFixture(seed, { frameAreaHa: 900, rings: { walls: 2, growth: 1.6 } }));
+   const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
+   const mainroad = mainRoadStream(b.slice);
+   const streams = growthStreams(b.slice);
+@@ -90,7 +90,8 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
+   });
+ 
+   it('stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far)', { timeout: 240_000 }, () => {
+-    const g = fixtureGrown(1, {});
++    // The first wall at 0.55 of the land: the stand-in field ends at its reach, and a smaller one leaves stage 2 on one value.
++    const g = fixtureGrown(1, { rings: { walls: 2, growth: 1.6 } });
+     const [d1, d2] = g.run.capacity;
+     const faces = [...d1.check.faces, ...d2.check.faces].filter((f) => f.builtCm2 > 0);
+     const total = faces.reduce((a, f) => a + f.builtCm2, 0);
+diff --git a/plat/packages/layout/test/growth/s5cd/prune.test.ts b/plat/packages/layout/test/growth/s5cd/prune.test.ts
+index a0e7fa6c..0dab1881 100644
+--- a/plat/packages/layout/test/growth/s5cd/prune.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/prune.test.ts
+@@ -41,7 +41,7 @@ interface StageRun {
+ 
+ /** S5 through every stage's growth and its prune and trim (S5d aside), the arena read before and after each prune. */
+ function stepwise(seed: number): { state: GrowthState; stages: StageRun[] } {
+-  const b = baseRun(flatFixture(seed, { frameAreaHa: 900 }));
++  const b = baseRun(flatFixture(seed, { frameAreaHa: 900, rings: { walls: 2, growth: 1.6 } }));
+   const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
+   const mainroad = mainRoadStream(b.slice);
+   const streams = growthStreams(b.slice);
 diff --git a/plat/packages/layout/test/growth/s5cd/support.ts b/plat/packages/layout/test/growth/s5cd/support.ts
 index f7f1a428..c0ae32d9 100644
 --- a/plat/packages/layout/test/growth/s5cd/support.ts
@@ -323,6 +378,19 @@ index 6f30e35e..d8d1e9bf 100644
  }
  
  /** The base product at `seed` through S5 (S6 and S8 no-ops), the growth stage's draws counted. */
+diff --git a/plat/packages/layout/test/growth/s5cd/trim.test.ts b/plat/packages/layout/test/growth/s5cd/trim.test.ts
+index b652b49b..e4b5e57b 100644
+--- a/plat/packages/layout/test/growth/s5cd/trim.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/trim.test.ts
+@@ -527,7 +527,7 @@ describe('the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR
+ // first point was asked for 19 cm from the bend that took it. 9.2 m of it lie inside the boundary, less than a block.
+ describe('the trim on a town whose street it read from the wrong end (Q247)', () => {
+   it('flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more', { timeout: 600_000 }, () => {
+-    const t = throughS5(FLAT_BLUEPRINT, 2);
++    const t = throughS5({ ...FLAT_BLUEPRINT, rings: { walls: 2, growth: 1.6 } }, 2);
+     expect(t.model.refusals.size).toBe(0);
+     const pr = t.s5?.prune[2];
+     expect.soft(pr?.refused).toEqual({});
 diff --git a/plat/packages/layout/test/siting/field.test.ts b/plat/packages/layout/test/siting/field.test.ts
 index bbbde3fb..6a772b42 100644
 --- a/plat/packages/layout/test/siting/field.test.ts
