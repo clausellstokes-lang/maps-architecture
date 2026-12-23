@@ -159,10 +159,10 @@ index b1bc2c3f..8f80f22b 100644
    });
    const widths = new Map<Id, number>();
 diff --git a/plat/packages/tables/src/loader/registry.ts b/plat/packages/tables/src/loader/registry.ts
-index 34ee9545..4f1d0000 100644
+index 34ee9545..29aaa87c 100644
 --- a/plat/packages/tables/src/loader/registry.ts
 +++ b/plat/packages/tables/src/loader/registry.ts
-@@ -53,7 +53,23 @@ const JSON_OF: Readonly<Record<M0TableId, unknown>> = {
+@@ -53,7 +53,25 @@ const JSON_OF: Readonly<Record<M0TableId, unknown>> = {
  };
  
  /** Each table's raw JSON, unchecked, in TABLE_IDS' order; `loadTable` checks it before anything reads it. */
@@ -170,6 +170,7 @@ index 34ee9545..4f1d0000 100644
 +// PROBE (child FN): FN_STEP in [0, 1] moves the re-fitted cells from the shipped value to the design's, linearly.
 +import cellsA from '../../../../fn-cells/cells-M0-b-05a.json';
 +import cellsB from '../../../../fn-cells/cells-M0-c-07a.json';
++import cellsC from '../../../../fn-cells/cells-ship-2-3.json';
 +const STEP = Number((globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_STEP']);
 +if (!(STEP >= 0 && STEP <= 1)) throw new Error('FN_STEP is not set');
 +const mixed = (id: string): unknown => {
@@ -178,6 +179,7 @@ index 34ee9545..4f1d0000 100644
 +  if (ship && id === 'regimes') return raw;
 +  const at = ship && id === 'interior' ? 1 : STEP;
 +  const mix = (a: number, b: number): number => a + (b - a) * at;
++  if ((globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_CELLS'] === '2-3' && id === 'granularity') { for (const e of cellsC.tables.granularity) raw.rows[e.row][e.cell].value = e.value; return raw; }
 +  const only = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_ONLY']; if (only !== undefined && only !== id) return raw;
 +  if ((globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_SKIP'] === id) return raw;
 +  for (const t of [cellsA.tables, cellsB.tables] as unknown as Record<string, { row: string; cell: string; value: number | number[] }[]>[]) for (const e of t[id] ?? []) { const c = raw.rows[e.row][e.cell]; c.value = Array.isArray(c.value) ? c.value.map((v, i) => mix(v, (e.value as number[])[i])) : mix(c.value, e.value as number); }
