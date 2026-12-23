@@ -51,7 +51,8 @@ RESTARTS = ("THE RESTARTS (J810; a fact of this platform: a container restarts e
             "CHUNKS — collect RELATED's own file list once (`vitest related --run` with the JSON reporter and a test-name filter that matches nothing, e.g. -t '^__no_such_test__$'), split it by 12 files, run each "
             "chunk with `vitest run --passWithNoTests` at PLAT_FUZZ_RUNS=1000 under ONE recorded PLAT_FUZZ_SEED, each chunk's JSON report and exit code beside it, the totals summed from the JSON reports; each "
             "mutant its own exit-code file; a census of derivations is a store with one record per derivation, written as each finishes; a strength-gated file at full strength runs cell by cell (its own `-t`), "
-            "never whole. ")
+            "never whole. NEAR of more than ten minutes: `bash tools/session/near.sh <plat dir> <out dir> <processes> <test paths>` (from the checkout's root; full strength unless PLAT_FUZZ_RUNS is set) does all of "
+            "this — the two files that derive whole cities by cell, the others in chunks, several at a time, resumable, one line a red. ")
 
 NAMES = ("Notes section 'Hardening round {TAG}' in plat/docs/build/checks/{id}-notes.md; verdict plat/docs/build/checks/{id}-{tag}.md; lanes build/{id}-fix-{tag} / check/{id}-close-{tag}; ledger ids the "
          "next free at build time. A NOTES RECORD (build-{id}-notes, check-{id}-notes) is re-landed with EVERY path the record of that name already owns — read its `owns` first —, never the notes file alone "
