@@ -31,7 +31,7 @@ One entry, `spec-M0-e-03-S7.json`, five lines. `round.py` writes it from `lines.
 
 **What LINE 1 does to a town** (measured/cmp-city.txt, cmp-test.txt; 20 CITY and 30 test-size towns whose river moves): the wall, the main roads or the gates move by more than 35.6 cm in 1 of 20 and 3 of 30, and there they move far (walls 4 to 56 m, main roads up to 522 m, gates up to 260 m). In the other 46 none moves by more than 19 cm.
 
-**The tests that move**: see the last section.
+**The tests that move** (measured/tests-that-move.txt; 141 files, 2 136 tests at 20 fuzz runs): three in the item's own folder, re-made in the round (rings, hardening-s4, exit-bar), and one seam, packages/layout/test/growth/s5ab/held.test.ts (relief-60 `default` seed 13, `T3_SEED13` and perhaps the two constants beside it). Three more are red, none of them moved by this round.
 
 ## What the figures do not say
 

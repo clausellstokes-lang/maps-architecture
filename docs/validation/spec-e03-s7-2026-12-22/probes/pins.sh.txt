@@ -1,0 +1,3 @@
+cd /home/user/maps-scratch/fix-wt/plat; export PLAT_FUZZ_SEED=1222 PLAT_FUZZ_RUNS=20 SEGFIX=1; L=/home/user/maps-scratch/fl; mkdir -p $L/pins; while [ ! -f $L/done/F3 ]; do sleep 5; done
+grep -rlE "river|water|deriveSpike|runBase|RIVER_BLUEPRINT" --include=*.test.ts packages bench | sort > $L/pinfiles.txt; split -l 12 -d $L/pinfiles.txt $L/pins/part-
+for q in $L/pins/part-??; do [ -f $q.done ] || { corepack pnpm exec vitest run --maxWorkers=4 --reporter=json --outputFile=$q.json $(cat $q) > $q.log 2>&1; echo $? > $q.done; }; done; echo pins end $(date +%T)
