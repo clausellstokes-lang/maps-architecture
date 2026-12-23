@@ -162,8 +162,8 @@ split restoration are defined, not into §3.6.
 
 **All patches together against the base**: `run/` of the branch wip/child-kernel-reader-runs. The tree holds S21, S22, S13, M0-a-13 S4 and M0-a-07 S5; both
 sides hold M0-a-06 S14 and M0-a-07 S4. At PLAT_FUZZ_RUNS=10, seed 20261223, over kernel, layout, site, testkit, model and two bench folders: 28 tests red on the tree, the same
-28 red on the base, none by the patches. The kernel's tests at 1 000 runs: 15 red on the tree, 14 of them among those 28; the fifteenth
-(`arr/bands/ladderfuzz.test.ts`, seed 20261112) is being run on the base at the same strength.
+28 red on the base, none by the patches. The kernel's tests at 1 000 runs: 15 red on
+the tree, and the same 15 red on the base at that strength (the ten files with a red were run there). No red anywhere comes from the patches.
 
 **The re-records** are made: S13's four (`s13-re-records.diff`) and M0-a-05's N-7 golden (`s21-golden.diff`). `s21.diff`, `s22.diff` and `s4.diff` each lost a
 type error in a test file that failed the build.
