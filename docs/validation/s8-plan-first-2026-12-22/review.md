@@ -63,3 +63,5 @@ S4 did not stand (its pin lay out of its folder's reach, it had no old form to c
 **It also found a gap in the bound M0-a-07 S2:** the record had no vertex rows, so junctions and portals would have gone back through `splitThrough`. The prototype's loader writes them. Added to S2 and S3.
 
 **Its second reading, S11 to S13 (at 1f344544):** S11 line 6 and one fixture of line 3 did not stand, nor S13 until four loans were named; the rest stood with wordings. All eleven findings are taken over. The ones that mattered: line 6 did not say what becomes of the other piece of land when one is cut; the supposed cause in line 3 was the reverse of the kernel's rule; the commit rung's two test means could not force it; S13 would have turned M0-b-02 S4's own test red; S10's test hook does not exist (corrected before S10 is bound).
+
+**Its third reading (at 8e2dee07):** no entry falls; S12 stands, S10, S11 and S13 with wordings, all taken over. It withdrew its own guess at the cause in S11 line 3 in favour of the case child FN measured.
