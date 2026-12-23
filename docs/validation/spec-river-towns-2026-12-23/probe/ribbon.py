@@ -1,5 +1,6 @@
 """the land of the last stage outside the last wall: how long along the gate roads, how wide, how near them; blocks of it"""
-import json,sys,statistics as st
+import json,sys,math,statistics as st
+import numpy as np
 from shapely.geometry import Polygon,LineString,Point,MultiPolygon
 from shapely.ops import unary_union
 def P(r): 
@@ -36,9 +37,13 @@ for f in sys.argv[1:]:
         if q: g['built'].append(q['built']/1e8)
         g['grown'].append(d.get('grown',0))
         if d.get('full'):
-            ds={x['id']:x for x in d['full']['dis'] if x['stage']==s['k']}; B=[(b,P(b['rings'][0])) for b in d['full']['blocks'] if b['d'] in ds and b['rings'] and len(b['rings'][0])>3]
-            print(d['kind'],d['seed'],'last-stage districts',[(x['kind'],round(sum(P(r).area for r in x['rings'])/1e4,1),sum(1 for b,_ in B if b['d']==i)) for i,x in ds.items()])
-            A=[p.area for _,p in B]
-            if A: rl=unary_union(roads); print('   blocks',len(B),'area m2 med',round(st.median(A)),'min',round(min(A)),'max',round(max(A)),'interiors',{k:sum(1 for b,_ in B if b['int']==k) for k in {b['int'] for b,_ in B}},'touching the gate road',sum(p.distance(rl)<8 for _,p in B),'within 100 m',round(sum(p.area for _,p in B if p.centroid.distance(rl)<100)/sum(A),2))
+            ds=[x for x in d['full']['dis'] if x['stage']==s['k']]; B=[P(r) for x in ds for r in x['rings'] if len(r)>3]; B=[p for p in B if p.area>1]
+            print(d['kind'],d['seed'],g and ('ribbon' if 'RIBBON' in d['tag'] else 'collar'),'last-stage districts (kind, ha, blocks)',[(x['kind'],round(sum(P(r).area for r in x['rings'])/1e4,1),len(x['rings'])) for x in ds])
+            if B:
+                rl=unary_union(roads); A=[p.area for p in B]; w=[]
+                for p in B:
+                    c=list(p.minimum_rotated_rectangle.exterior.coords); w.append(min(math.dist(c[0],c[1]),math.dist(c[1],c[2])))
+                pc=lambda v:'/'.join(str(round(x)) for x in np.percentile(v,[10,50,90]))
+                print('   blocks',len(B),'| area m2 p10/50/90',pc(A),'| short side m',pc(w),'| touching a gate road',sum(p.distance(rl)<8 for p in B),'| share of their land within 100 m of one',round(sum(p.intersection(near).area for p in B)/sum(A),2))
 m=lambda x:(round(st.median(x),2),round(min(x),2),round(max(x),2)) if x else None
 for k,g in sorted(G.items()): print(*k,'| towns',g['t'],'| land ha',m(g['land']),'in parts',m(g['parts']),'| within 100 m of a gate road',m(g['near']),'| out along the road m',m(g['len']),'| wide at 50 m',m(g['w50']),'at 150 m',m(g['w150']),'| new roads',m(g['roads']),'short',sum(g['short']),'| built ha',m(g['built']),'side streets',m(g['grown']))

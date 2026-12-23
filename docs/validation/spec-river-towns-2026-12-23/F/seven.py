@@ -94,7 +94,9 @@ if __name__=='__main__':
         lab,f=a.split('=',1); f,*t=f.split('@'); R=[]; bad=0; seen=set()
         for l in open(f):
             d=json.loads(l)
-            if t and d['tag']!=t[0] and not d['tag'].endswith(t[0]): continue
+            if t and d['tag'].split('FORK=87')[-1]!=t[0].lstrip('='): continue
+            if (d['kind'],d['seed']) in seen: continue
+            seen.add((d['kind'],d['seed']))
             if d.get('log') or d.get('thrown'): bad+=1; continue
             if d.get('net') and d.get('stages') and d['stages'][-1].get('outline'): R.append(run(d))
         q=lambda k:(lambda v:f"{st.median(v):.2f} ({np.percentile(v,25):.2f}-{np.percentile(v,75):.2f})" if k!='n' else str(round(st.median(v))))([r[k] for r in R if k in r]) if R else '-'
