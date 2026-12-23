@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIGEST_LAYERS, ModelDigest, type DigestEntry } from '../../src/digest/index.js';
-import { faceWalk, insertChain, isFaceLive, setOwner, tx, type StageId } from '@plat/kernel';
+import { attachIndex, createPlat, faceWalk, insertChain, isFaceLive, setOwner, tx, type StageId } from '@plat/kernel';
 import { blockEntry, commit, districtEntry, framed, hex, plotEntry, pt, randomBatch, rng, spec, wayEntry, type Live } from './support.js';
 
 /** The setup's records: four districts, a block and a plot in each. */
@@ -505,4 +505,60 @@ describe('reach, lanes and the persisted roots the fuzz runs cover only together
     expect({ root: hex(md.finaliseRoot()), layers: layers(md), levels: levels(p) }).toEqual(GOLDEN.arena);
     expect(hex(md.recomputeRoot())).toBe(GOLDEN.arena.root);
   });
+});
+
+// The kernel serves no maintained level digest while a batch is open on the arena; what that means for the model tree.
+describe('Q227: the model tree and an open batch', () => {
+  const REFUSE = { ok: false as const, code: 'E_INVARIANT' as const, detail: 'refused by the test' };
+  const DONE = { ok: true as const, value: null, warnings: [] };
+  const OPEN_BATCH = 'digest: the level digests are read or attached while a batch is open on the arena (between batches only; a fresh reading keeps nothing)';
+  const street = (o: Overlay) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory');
+  const S6 = { stage: 6 as StageId, rederivesFrom: 6 as StageId };
+
+  it('a record written inside a batch, its faces re-owned by it, hashes no leaf there; the batch refused, its leaf reads the arena as it stands', () => {
+    const { md, p } = setup();
+    const env = { onCommit: md.listener };
+    commit(p, 1, street, env);
+    const f = [...Array(p.slots.face[1].top).keys()].find((i) => isFaceLive(p, 1, i)) as number;
+    const r = tx(p, spec(1, S6), (o) => {
+      const s = setOwner(o, [f], 'district:new');
+      if (!s.ok) return s;
+      expect(() => md.put(districtEntry('district:new'))).toThrow(OPEN_BATCH);
+      return REFUSE;
+    }, env);
+    expect(r.ok).toBe(false);
+    expect(md.oracle().ok).toBe(true);
+    expect(hex(md.finaliseRoot())).toBe(hex(md.recomputeRoot()));
+    const twin = new ModelDigest();
+    twin.addArena(p);
+    twin.put(districtEntry('district:new'));
+    expect(hex(md.leaf('district:new'))).toBe(hex(twin.leaf('district:new')));
+  });
+
+  for (const commits of [true, false]) {
+    it(`a batch nested in another registered arena's open batch commits through the listener: the plats node waits, a read of it refuses, and once the outer batch is ${commits ? 'committed' : 'refused'} the tree is current`, () => {
+      const { md, p } = setup();
+      const deck = createPlat({ layer: 'ground', part: 1 }, p.frame);
+      attachIndex(deck, { gridCellCm: [800, 400, 200, 100, 50] });
+      md.addArena(deck);
+      const env = { onCommit: md.listener };
+      const ring = (o: Overlay) => insertChain(o, [pt(0, 0), pt(4000, 0), pt(4000, 4000), pt(0, 4000)], [{ role: 'margin', entity: 'terrain:2' }], 'mandatory', { closed: true });
+      const before = hex(md.finaliseRoot());
+      const r = tx(p, spec(1), (o) => {
+        const s = street(o);
+        if (!s.ok) return s;
+        const inner = tx(deck, { ...spec(0), key: { layer: 'ground', part: 1 } }, ring, env);
+        expect(inner.ok).toBe(true);
+        expect(() => md.layer('plats')).toThrow(OPEN_BATCH);
+        expect(() => md.finaliseRoot()).toThrow(OPEN_BATCH);
+        return commits ? DONE : REFUSE;
+      }, env);
+      expect(r.ok).toBe(commits);
+      expect(hex(md.finaliseRoot())).not.toBe(before);
+      expect(hex(md.finaliseRoot())).toBe(hex(md.recomputeRoot()));
+      expect(md.oracle().ok).toBe(true);
+      expect(levelDigestBuilds(p)).toBe(1);
+      expect(levelDigestBuilds(deck)).toBe(1);
+    });
+  }
 });
