@@ -40,7 +40,7 @@ def one(p):
         for s in(1,-1):
             x=box(half(P,(a['x']/100,a['y']/100),d,1.25,s)); 
             if x: halves.append(x[1])
-    wall=j['doc'].get('wall'); perHa=sum(1 for b in B if b.get('content') not in('square','green','yard') and inside(sum(p['x'] for p in b['ring'])/len(b['ring']),sum(p['y'] for p in b['ring'])/len(b['ring']),wall))/(area(wall)/1e4) if wall else float('nan')
+    wall=j['doc'].get('wall'); perHa=sum(1 for b in B if len(b['ring'])>2 and b.get('content') not in('square','green','yard') and inside(sum(p['x'] for p in b['ring'])/len(b['ring']),sum(p['y'] for p in b['ring'])/len(b['ring']),wall))/(area(wall)/1e4) if wall else float('nan')
     deep=[b for b in B if b.get('depthClass')=='deep']; ref=w['W_DEEP_SPINE_REFUSED']; court=sum(b['interior']=='court' for b in deep)-(ref if ship else 0)
     band=collections.defaultdict(collections.Counter)
     for b in deep: band[b['band']][b['interior']]+=1
