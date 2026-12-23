@@ -181,3 +181,38 @@
  }
  
  describe('through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage', () => {
+--- a/plat/packages/testkit/src/edge/ep01.ts
++++ b/plat/packages/testkit/src/edge/ep01.ts
+@@ -415,10 +415,24 @@
+     // doubled trace is absorbed as its run; at 1 000 seeds every one absorbed on its first state (the five once refused,
+     // 1658509524, 3650193777, 3114039644, 2262416935, 57196073, among them; repins.test.ts)
+   },
++  S4: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area arterial as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-03', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded arterial as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-03', rolledBack: true },
++  },
+   S5b: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area main road as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-04', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded main road as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-04', rolledBack: true },
+     'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length main road (empty) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
+     'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching main road's batch is refused at commit by §3.10 role consistency ((way, way:<n>) branches) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
+   },
++  S5c: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++  },
++  S5d: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++  },
+   S6: {
+     'zero-area': { codes: ['E_INVARIANT'], cause: "S6 refuses the boundary with an antenna before its batch: settlementPerimeter's sum check (the overlay's outer ring is not the boundary's offset)", share: '996 of 1 000', route: 'M0-e-04' },
+     // self-touching and coincident: RETIRED by the session at the hardening round S1's landing (session/x06-seam-2;
+--- a/plat/packages/testkit/test/edge/handling.test.ts
++++ b/plat/packages/testkit/test/edge/handling.test.ts
+@@ -183,4 +183,4 @@
+ });
+ 
+ /** The cells whose planted batch commits before the stage refuses (re-pinned from the round's 1 000-seed run). */
+-const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area', 'EP-01/S3/collinear', 'EP-01/S3/zero-area', 'EP-01/S5a/collinear', 'EP-01/S5a/zero-area'];
++const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area', 'EP-01/S3/collinear', 'EP-01/S3/zero-area', 'EP-01/S4/collinear', 'EP-01/S4/zero-area', 'EP-01/S5a/collinear', 'EP-01/S5a/zero-area', 'EP-01/S5b/collinear', 'EP-01/S5b/zero-area', 'EP-01/S5c/collinear', 'EP-01/S5c/zero-area', 'EP-01/S5d/collinear', 'EP-01/S5d/zero-area'];
