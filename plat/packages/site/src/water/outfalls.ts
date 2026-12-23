@@ -17,8 +17,8 @@
 import type { Outfall, OutfallInto, PointCm, Terrain, WaterBody } from '@plat/model';
 import { cellIndexAt, rasterise, type XY } from '../hydro/course.js';
 import { D8_DX, D8_DY } from '../hydro/field.js';
-import { centreX, centreY } from '../terrain/grid.js';
-import { footOn, insideRings, lineOf, lp, nearestOnLine, quot, type Reach } from './geometry.js';
+import { centreX, centreY, type CellGrid } from '../terrain/grid.js';
+import { footOn, lineOf, lp, nearestOnLine, quot, type Reach } from './geometry.js';
 import type { WaterReach } from './types.js';
 
 /** What `outfalls` reads besides the terrain and the water: the arena and the stretch length (cm). */
@@ -85,6 +85,53 @@ function bankSegments(r: WaterReach, reach: Reach): [XY, XY][] {
   return out;
 }
 
+/**
+ * Writes `ri` into `bodyOf` for each cell of `g` that has no body yet and whose centre lies inside the ring set by the
+ * even-odd rule, a centre on a ring outside: `insideRings` for every such cell. The centres of a row share one y, and a
+ * side that does not span it neither holds a centre of the row nor counts in its parity: the sides are listed once by
+ * the rows their closed spans of heights hold, and a centre reads its own row's, with `insideRings`' expressions.
+ */
+function claimCells(g: CellGrid, rings: readonly (readonly XY[])[], ri: number, bodyOf: number[]): void {
+  const ys = Array.from({ length: g.rows }, (_, j) => centreY(g, j));
+  const rows: [XY, XY][][] = ys.map(() => []);
+  for (const ring of rings) {
+    const n = ring.length;
+    for (let i = 0; i < n; i += 1) {
+      const a = ring[i];
+      const b = ring[i + 1 === n ? 0 : i + 1];
+      const bottom = Math.min(a.y, b.y);
+      const top = Math.max(a.y, b.y);
+      // the first row at or above the side's lower end (`ys` ascends)
+      let j = 0;
+      for (let end = g.rows; j < end; ) {
+        const mid = (j + end) >> 1;
+        if (ys[mid] < bottom) j = mid + 1;
+        else end = mid;
+      }
+      for (; j < g.rows && ys[j] <= top; j += 1) rows[j].push([a, b]);
+    }
+  }
+  for (let j = 0; j < g.rows; j += 1) {
+    if (rows[j].length === 0) continue;
+    const y = ys[j];
+    for (let i = 0; i < g.cols; i += 1) {
+      const c = j * g.cols + i;
+      if (bodyOf[c] >= 0) continue;
+      const x = centreX(g, i);
+      let inside = false;
+      for (const [a, b] of rows[j]) {
+        const o = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
+        if (o === 0 && Math.min(a.x, b.x) <= x && x <= Math.max(a.x, b.x)) {
+          inside = false;
+          break;
+        }
+        if (a.y > y !== b.y > y && (b.y > a.y ? o > 0 : o < 0)) inside = !inside;
+      }
+      if (inside) bodyOf[c] = ri;
+    }
+  }
+}
+
 /** S1 (9)'s `outfalls(terrain, bodies)` (see the header): the terrain's outfalls for the reaches. */
 export function outfalls(terrain: Terrain, bodies: readonly WaterReach[], opts: OutfallOptions): Outfall[] {
   const g = terrain.hydro;
@@ -95,17 +142,7 @@ export function outfalls(terrain: Terrain, bodies: readonly WaterReach[], opts: 
   // array, never an Int32Array: terrain/range.ts is @plat/site's one door for Int32Array cell writes (M0-e-01,
   // test/terrain/range.test.ts; held here by test/water/one-door.test.ts)
   const bodyOf: number[] = Array.from({ length: n }, () => -1);
-  for (let ri = 0; ri < bodies.length; ri += 1) {
-    const rings = bodies[ri].parts.flatMap((p) => p.rings);
-    for (let j = 0; j < g.rows; j += 1) {
-      const y = centreY(g, j);
-      for (let i = 0; i < g.cols; i += 1) {
-        const c = j * g.cols + i;
-        if (bodyOf[c] >= 0) continue;
-        if (insideRings(rings, { x: centreX(g, i), y })) bodyOf[c] = ri;
-      }
-    }
-  }
+  for (let ri = 0; ri < bodies.length; ri += 1) claimCells(g, bodies[ri].parts.flatMap((p) => p.rings), ri, bodyOf);
   for (let ri = 0; ri < bodies.length; ri += 1) {
     const course = bodies[ri].body.course ?? [];
     if (course.length === 0) continue;
