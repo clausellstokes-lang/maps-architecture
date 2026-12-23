@@ -1,0 +1,50 @@
+river 303 stages 3 keys of a stage k,regime,walled,boundary,foldedInto,count,crossings,picks,redraws,short,roads,unserved,lowered,trace,gates,wall
+ stage 1 wanted {"n":7,"measure":13748153285.077965,"walled":true,"rule":"gateLaw"} crossings there before  | main roads 0 | short 0
+ stage 2 wanted {"n":8,"measure":22002457914.898396,"walled":true,"rule":"gateLaw"} crossings there before 1 68 100 159 192 254 341 | main roads 1 | short 0
+    pick 0 bearing 299 | next best by score 299 300 305 306 302 301 32 38 308 35 224 33 310 28 | candidates listed per 30 degrees 1 5 0 0 1 0 0 1 0 1 7 0
+    way:75 primary pick bearing 299 ends at bearings 335 345 to {"kind":"bearing","bearingCdeg":29}
+ stage 3 wanted {"n":21,"measure":939153.5179187541,"walled":false,"rule":"spacing"} crossings there before 1 70 100 161 191 255 319 342 | main roads 13 | short 0
+    pick 0 bearing 223 | next best by score 223 224 222 227 217 221 214 226 232 230 219 231 213 234 | candidates listed per 30 degrees 0 0 0 0 0 0 0 16 0 0 0 0
+    pick 1 bearing 138 | next best by score 138 136 139 141 144 302 239 175 237 238 142 300 301 178 | candidates listed per 30 degrees 0 0 0 0 7 3 0 3 0 0 3 0
+    pick 2 bearing 301 | next best by score 301 300 207 304 174 239 210 302 238 306 149 150 234 237 | candidates listed per 30 degrees 0 0 0 0 1 4 1 5 0 0 5 0
+    pick 3 bearing 206 | next best by score 206 238 238 177 208 207 174 149 150 239 175 234 179 202 | candidates listed per 30 degrees 0 0 0 0 1 5 4 6 0 0 0 0
+    pick 4 bearing 238 | next best by score 238 238 237 175 330 149 178 329 181 177 172 328 232 239 | candidates listed per 30 degrees 0 0 0 0 1 5 1 6 0 0 2 1
+    pick 5 bearing 175 | next best by score 175 177 148 149 169 331 231 351 179 174 182 151 60 306 | candidates listed per 30 degrees 0 0 1 0 2 6 1 1 0 0 1 4
+    pick 6 bearing 151 | next best by score 151 332 149 353 330 352 148 214 354 329 154 325 184 349 | candidates listed per 30 degrees 0 0 0 0 2 3 1 1 0 0 2 7
+    pick 7 bearing 329 | next best by score 329 334 60 353 332 330 232 213 354 234 352 228 142 351 | candidates listed per 30 degrees 0 0 1 0 2 0 0 4 0 0 2 7
+    pick 8 bearing 353 | next best by score 353 351 306 216 307 349 313 356 201 351 65 145 199 334 | candidates listed per 30 degrees 0 0 2 0 1 1 2 1 0 0 3 6
+    pick 9 bearing 60 | next best by score 60 214 216 230 169 312 213 64 168 65 144 219 146 142 | candidates listed per 30 degrees 0 0 4 0 4 2 0 5 0 0 1 0
+    pick 10 bearing 168 | next best by score 168 232 312 336 182 166 214 65 324 144 65 183 231 339 | candidates listed per 30 degrees 0 0 2 0 1 2 3 3 0 0 3 2
+    pick 11 bearing 198 | next best by score 198 232 324 144 336 234 228 229 145 307 217 334 339 216 | candidates listed per 30 degrees 0 0 0 0 2 0 2 7 0 0 2 3
+    pick 12 bearing 214 | next best by score 214 183 144 228 217 144 229 304 232 202 66 348 313 235 | candidates listed per 30 degrees 0 0 1 0 2 0 2 8 0 0 2 1
+    way:76 primary pick bearing 223 ends at bearings 223 191 to {"kind":"bearing","bearingCdeg":22335}
+    way:77 primary pick bearing 138 ends at bearings 137 160 to {"kind":"bearing","bearingCdeg":13739}
+    way:78 primary pick bearing 301 ends at bearings 302 340 to {"kind":"bearing","bearingCdeg":35434}
+    way:79 primary pick bearing 206 ends at bearings 206 206 to {"kind":"bearing","bearingCdeg":20652}
+    way:80 primary pick bearing 238 ends at bearings 238 223 to {"kind":"bearing","bearingCdeg":23806}
+    way:81 primary pick bearing 175 ends at bearings 175 191 to {"kind":"bearing","bearingCdeg":17474}
+    way:82 primary pick bearing 151 ends at bearings 151 151 to {"kind":"bearing","bearingCdeg":15078}
+    way:83 primary pick bearing 329 ends at bearings 321 351 to {"kind":"bearing","bearingCdeg":322}
+    way:84 primary pick bearing 353 ends at bearings 1 354 to {"kind":"bearing","bearingCdeg":35518}
+    way:85 primary pick bearing 60 ends at bearings 69 60 to {"kind":"bearing","bearingCdeg":6017}
+    way:86 primary pick bearing 232 ends at bearings 231 231 to {"kind":"bearing","bearingCdeg":23092}
+    way:87 primary pick bearing 198 ends at bearings 199 198 to {"kind":"bearing","bearingCdeg":19866}
+    way:88 primary pick bearing 214 ends at bearings 214 214 to {"kind":"bearing","bearingCdeg":21445}
+river 202 stages 3 keys of a stage k,regime,walled,boundary,foldedInto,count,crossings,picks,redraws,short,roads,unserved,lowered,trace,gates,wall
+ stage 1 wanted {"n":7,"measure":13748153285.077965,"walled":true,"rule":"gateLaw"} crossings there before  | main roads 0 | short 0
+ stage 2 wanted {"n":8,"measure":22002457914.898396,"walled":true,"rule":"gateLaw"} crossings there before 8 66 128 190 247 278 337 | main roads 1 | short 0
+    pick 0 bearing 218 | next best by score 218 96 95 309 158 41 36 221 163 308 98 312 308 153 | candidates listed per 30 degrees 0 2 0 4 0 4 0 2 0 0 4 0
+    way:64 primary pick bearing 218 ends at bearings 219 244 to {"kind":"bearing","bearingCdeg":21861}
+ stage 3 wanted {"n":14,"measure":650518.2597779263,"walled":false,"rule":"spacing"} crossings there before 7 68 125 190 219 249 277 340 | main roads 6 | short 0
+    pick 0 bearing 311 | next best by score 311 158 156 306 310 310 157 313 95 98 304 150 160 316 | candidates listed per 30 degrees 0 0 0 3 0 5 0 0 0 0 8 0
+    pick 1 bearing 98 | next best by score 98 96 154 160 162 163 95 163 158 99 157 151 165 150 | candidates listed per 30 degrees 0 0 0 4 0 12 0 0 0 0 0 0
+    pick 2 bearing 158 | next best by score 158 162 163 154 160 157 153 156 163 151 165 147 170 146 | candidates listed per 30 degrees 0 0 0 0 4 12 0 0 0 0 0 0
+    pick 3 bearing 293 | next best by score 293 84 295 296 174 111 144 354 55 81 176 147 328 56 | candidates listed per 30 degrees 0 3 2 1 2 2 0 0 0 3 2 1
+    pick 4 bearing 142 | next best by score 142 84 353 174 55 138 176 178 147 170 57 110 263 81 | candidates listed per 30 degrees 0 3 2 1 3 4 0 0 2 0 0 1
+    pick 5 bearing 353 | next best by score 353 112 177 111 178 170 87 264 80 325 171 111 109 354 | candidates listed per 30 degrees 0 0 3 4 0 4 0 0 1 0 2 2
+    way:65 primary pick bearing 311 ends at bearings 284 339 to {"kind":"bearing","bearingCdeg":27111}
+    way:66 primary pick bearing 98 ends at bearings 98 67 to {"kind":"bearing","bearingCdeg":9806}
+    way:67 primary pick bearing 158 ends at bearings 158 126 to {"kind":"bearing","bearingCdeg":15830}
+    way:68 primary pick bearing 293 ends at bearings 278 311 to {"kind":"bearing","bearingCdeg":27090}
+    way:69 primary pick bearing 142 ends at bearings 142 142 to {"kind":"bearing","bearingCdeg":14159}
+    way:70 primary pick bearing 353 ends at bearings 7 353 to {"kind":"bearing","bearingCdeg":35305}
