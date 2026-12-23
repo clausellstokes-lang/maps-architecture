@@ -41,6 +41,8 @@
 
 **The refuter of S10** (`review-s10.md`): 16 findings, all accepted and folded into S10; none was run again, for none changes the function. The way back stood every attack.
 
+**The hard seeds on the amended function:** s5seeds 15 of 15, s3seeds 122 of 122, q173sites 8 of 8; the one red pin expects relief-60 42 to be refused, and it builds.
+
 **Not checked in the amended form:** the reduced trace alone (it does not change), the times, S6 and S8.
 
 **One function lays the whole wall, and all 80 CITY towns build with it.** 80 towns at CITY, 160 walls: no sharp outward corner on the four main sets, 16 road gates of 1 200 and 3 of 38 water gates still turn outward by more than 10 degrees (each named in section 4),
