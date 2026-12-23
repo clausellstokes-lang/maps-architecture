@@ -334,7 +334,8 @@
    "lanes": [
     "build/M0-a-06-fix-s11",
     "check/M0-a-06-close-s11"
-   ]
+   ],
+   "state": "landed 7ff2a9e5 (the 121st landing); archived"
   },
   {
    "letter": "FI",
@@ -367,7 +368,8 @@
    "lanes": [
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
-   ]
+   ],
+   "state": "landed e7a78d2d (the 122nd landing); archived"
   },
   {
    "letter": "FL",
@@ -401,14 +403,15 @@
    "branch": "wip/child-final-tools",
    "created": "2026-12-22T23:02:20Z",
    "round": "THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51)",
-   "lanes": []
+   "lanes": [],
+   "silent_minutes": 480
   },
   {
    "letter": "FQ",
    "session": "session_01FE9mEwZhsmqYDaCcjA21ic",
    "branch": "wip/child-c02s9",
    "created": "2026-12-22T23:59:17Z",
-   "round": "SPEC M0-c-02: the wall laid on the rounded edge by one function (Q246, Q268, Q265); drafted and read (docs/validation/spec-c02-s9-2026-12-22/); now cuts the entry in two (S9 dark, S10 the switch), builds the way back where the strips refuse, traces the sixteen gates still outward",
+   "round": "SPEC M0-c-02: the wall laid on the rounded edge by one function (Q246, Q268, Q265). Its final amendment of S9 (6a652b07) lies with a fresh reader; now the six refused towns of Q287, then S10 (the switch) with its refuter and the closing report",
    "lanes": []
   },
   {
@@ -416,7 +419,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC: the edge rounded and the roads spread (Q268, Q266, Q267): handed back and accepted (4b067dc1; docs/validation/spec-river-towns-2026-12-23/); now the courses of main streets (Q285, M0-c-03 S7)",
+   "round": "SPEC: the edge rounded and the roads spread (accepted), the courses of main streets (Q285, taken over J871: M0-c-01 S10, M0-c-04 S9 LINE 6, M0-c-03 S7); now the new wall and the new courses together in one tree, then the ribbon (M0-c-04 S10)",
    "lanes": []
   },
   {
@@ -551,7 +554,8 @@
    "lanes": [
     "build/M0-c-01-fix-s8",
     "check/M0-c-01-close-s8"
-   ]
+   ],
+   "state": "landed ebb764c3 (the 120th; one point of its clean-room row ruled lawful, J871); archived"
   },
   {
    "letter": "GD",
@@ -575,6 +579,17 @@
    "lanes": [
     "build/M0-c-02-fix-s9",
     "check/M0-c-02-close-s9"
+   ]
+  },
+  {
+   "letter": "GG",
+   "session": "session_01FE9mEtLnuQKApyCt3vNobo",
+   "branch": "wip/child-a07s4",
+   "created": "2026-12-23T07:05Z",
+   "round": "M0-a-07 S4 (Q283, Q284: cuts of a face that answer ok with nothing cut, the loader's proof made exact; seven lines; LINE 2 lands only if 48 towns keep every root; bound J871 @ 42d50a98, this seat's own branch; checker fable; a further round is s5)",
+   "lanes": [
+    "build/M0-a-07-fix-s4",
+    "check/M0-a-07-close-s4"
    ]
   }
  ],
@@ -751,19 +766,19 @@
    "name": "G17",
    "session": "session_01FE9mExDG65XjcmvneiW2KH",
    "what": "gate main5-p2of2 @ a2be00a5 (landings 113 to 117 with their seams)",
-   "state": "running since 04:38Z"
+   "state": "done 06:39Z: declared reds only (host 2, the canary, Q152 4, Q173 3); archived"
   },
   {
    "name": "site7-301",
    "session": "session_01FE9mEvE693mvGAW13HK1WS",
    "what": "site bench, CITY, seeds 301-350, on a2be00a5 (walls after the 114th landing)",
-   "state": "running since 04:49Z"
+   "state": "done 06:39Z: 200 runs (seeds 301-350), seven without a map: six at the wall (Q287), one at the river (Q248); archived"
   },
   {
    "name": "site7-351",
    "session": "session_01FE9mEwr1uHyZVz8SqAdErp",
    "what": "site bench, CITY, seeds 351-400, on a2be00a5 (walls after the 114th landing)",
-   "state": "running since 04:49Z"
+   "state": "done 06:24Z: 200 runs (seeds 351-400, both hill towns, both configurations), none refused; archived"
   }
  ]
 }

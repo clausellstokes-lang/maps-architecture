@@ -9,7 +9,7 @@ for f in fn.split(','):
 S=760; cols=min(4,len(sel)); rowsn=(len(sel)+cols-1)//cols
 im=Image.new('RGB',(S*cols,S*rowsn),'#f7f1e4'); g=ImageDraw.Draw(im)
 for i,k in enumerate(sel):
-    d=recs[k]; ox,oy=S*(i%cols),S*(i//cols); cx,cy=d['centre']; E=165000 if '-f' not in fn else 250000
+    d=recs[k]; ox,oy=S*(i%cols),S*(i//cols); cx,cy=d['centre'] or (0,0); E=165000 if '-f' not in fn else 250000
     P=lambda p:(ox+S/2+(p[0]-cx)/E*S/2,oy+S/2-(p[1]-cy)/E*S/2)
     sub=Image.new('RGB',(S,S),'#f7f1e4'); h=ImageDraw.Draw(sub); Q=lambda p:(S/2+(p[0]-cx)/E*S/2,S/2-(p[1]-cy)/E*S/2)
     for w in d['water']: h.polygon([Q(p) for p in w],fill='#8fb0c4')

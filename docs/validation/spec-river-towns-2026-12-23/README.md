@@ -129,7 +129,7 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 - **At the test size** (relief-60 1-40, 900 ha frame, 30 ha walled): 0 of 40 refused today, 1 of 40 new (seed 12, above).
 - **Q261** (river outlines cut wrongly): every river and hill figure stands on today's outlines; those in 5 most of all. **Q244** (one corridor a gate): the strips only; no figure here reads them.
 
-## 8. What else a person would call wrong (no cure proposed)
+## 8. What else a person would call wrong (cures for S4's and S5b's lines and the thin ring's cause: C/README.md)
 
 - Stage 2 and 3, every town: the last ring is 50 to 70 m wide outside the second wall, a thin collar and not a suburb.
 - S5b, most towns (flat 101, river 7): a later road runs along the outside of the wall for 200 to 500 m before it turns out.
@@ -147,7 +147,7 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 3. **Who hands S4 the slice with the moved gates?** pipeline/base.ts makes S3's record and is neither item's (M0-x-04's). I recommend a one-line seam the session lays with leg 1. The two lines on the
    slide (leg 1 LINE 3, leg 2 LINE 5) and the paragraph THE SEAM WITH M0-c-02 S9 were made to fit child FQ's entry at 03ebbfbe, in the same words; not run by me.
 4. **A street may cross a later wall once more away from its gate** (the seam's (iii)): counted and reported, no gate, no ground to fall back. That leaves some streets through a wall off a gate on relief-3000, against the
-   first bar of this brief. I recommend it all the same: the cause is S4's zigzag courses, which this change does not touch.
+   first bar of this brief. I recommend it all the same. CORRECTED (subject C): I wrote here that S4's zigzags are the cause; they are not. Without the trace's pull 2 such streets are left of 107 (C/README §5).
 
 ## 10. The design's sentences, drafted (for the session to lay in docs/ARCHITECTURE.md)
 

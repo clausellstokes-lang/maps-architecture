@@ -1,0 +1,5 @@
+relief-3000 roads 84 100 m: median 61 min 13 max 141 under 15: 6 over 75: 20 200 m: median 63 min 18 max 152 under 15: 0 over 75: 28
+river roads 139 100 m: median 50 min 24 max 79 under 15: 0 over 75: 4 200 m: median 45 min 24 max 79 under 15: 0 over 75: 2
+relief-60c roads 16 100 m: median 54 min 47 max 84 under 15: 0 over 75: 2 200 m: median 54 min 37 max 68 under 15: 0 over 75: 0
+relief-60 roads 104 100 m: median 52 min 5 max 74 under 15: 2 over 75: 0 200 m: median 45 min 21 max 67 under 15: 0 over 75: 0
+flat roads 78 100 m: median 51 min 25 max 71 under 15: 0 over 75: 0 200 m: median 47 min 26 max 65 under 15: 0 over 75: 0

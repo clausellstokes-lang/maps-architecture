@@ -130,3 +130,24 @@ carry them. They are drafted as M0-c-02 S8 (child FF; docs/validation/spec-c02-s
 
 **All four edge parts together: 72 fixtures, 72 000 runs, none outside its class.** The committed summary of the edge suite is re-made at the end of the phase
 (Q177 (a), Q49): the rounds landed until then move some of these towns.
+
+## SEEDS-301 and SEEDS-351: hill towns 301 to 400 at CITY on a2be00a5 (the walls after the 114th landing; 04:49 – 06:39Z, two containers)
+
+Four hundred derivations through S6: relief-60 and relief-3000, `default` and `coarse`. The counts are read with tools/session/gates/read_site_run.py.
+
+| | relief-60 default | relief-60 coarse | relief-3000 default | relief-3000 coarse |
+|---|---|---|---|---|
+| 301 to 350: through S6 | 50 of 50 | 46 | 48 | 49 |
+| 351 to 400: through S6 | 50 of 50 | 50 | 50 | 50 |
+| districts, median of each run | 49, 50.5 | 49, 50.5 | 92, 91 | 92, 91 |
+| district faces without a middle line | 5 of 3 723, 6 of 3 722 | 7 of 3 356, 7 of 3 759 | 92 of 5 118, 91 of 5 251 | 92 of 5 224, 91 of 5 254 |
+| rivers without one | 5, 6 of 50 | 6, 4 of 50 | 1 of 49, 1 of 50 | 0, 1 of 50 |
+
+**Seven runs give no map:**
+
+- relief-60 `coarse` 305 and 330: S3, E_SELF_INTERSECT, F-WALL; relief-60 `coarse` 307: S5, E_SELF_INTERSECT, F-WALL.
+- relief-3000 307, `default` and `coarse`: S5, E_INVARIANT, '(wall, enceinte:#) branches'.
+- relief-60 `coarse` 343: S5, E_INVARIANT, 'water: the trace's side lies over water or a reservation and is no water gate's course'.
+- relief-3000 `default` 317: S1, the river's ring refused (the class of Q248; M0-e-03 S7 repairs it).
+
+The six at the wall are queue row Q287. The counts of districts are those of the law before the 119th landing (`N_d` is 18 there).
