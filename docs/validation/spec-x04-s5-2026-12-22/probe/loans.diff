@@ -169,3 +169,15 @@
        },
      }),
    ];
+--- a/plat/packages/layout/test/infill/fabric/seamPortalsRow.test.ts
++++ b/plat/packages/layout/test/infill/fabric/seamPortalsRow.test.ts
+@@ -113,7 +113,8 @@
+   } as unknown as PipelineStage;
+   const registry = createRegistry();
+   register(registry, stage);
+-  return run(registry, { seed: SEED, size: { rung: 'CITY' } }, { kind: 'all' }, { arenas: () => [f.plat], spineWidths: spineWidthsOf(f.widths) });
++  // The fixture's arena stands before the run: its records are handed in with the blueprint, as the stages before S8 would have stored them.
++  return run(registry, { seed: SEED, size: { rung: 'CITY' }, standing: [{ role: 'margin', entity: 'terrain:t' }, f.input.districts, f.input.ways, f.input.seams] } as never, { kind: 'all' }, { arenas: () => [f.plat], spineWidths: spineWidthsOf(f.widths) });
+ }
+ 
+ describe('through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage', () => {
