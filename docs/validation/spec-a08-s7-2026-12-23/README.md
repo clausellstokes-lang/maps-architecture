@@ -50,3 +50,10 @@ So points nearer than that are merged before the test (FA's first form). `unionO
 
 The four towns are covered by the owner's one move (J854) and named in the one judgement; the water switches with the rest. Order: M0-e-03 S7 LINE 1 and M0-c-02 S9 first; this round only checks that rungs.ts has no call left.
 kerb.ts and tileRings.ts are loans here. The five names leave the barrel, API.md with them. Nothing is owed on the withdrawn entries.
+
+## The refuter's 18 changes (`review.md`)
+
+All folded in. The ones that changed the order: the crossing check stays on in every build (1); one list of the engine's own failures and one place that turns them into E_INVARIANT (2); `exactRegion` stays as a thin wrapper, so six test files
+of bands/ stay as they are (4); a face-by-face area rule at every seed, because the whole area let a lost face of 33 m² pass (5); the shard rule's place after the two present steps (6); `kerb` keeps `minEdge` in the runner (7);
+`insetRing` near the inradius is a declared change (9); the range check gets a home (10). Change 16 falls away with the wrapper.
+Not verified by anyone: s3seeds.test.ts and the testkit agreement files with the engine in place; a boundary within the offset of the lattice's edge.
