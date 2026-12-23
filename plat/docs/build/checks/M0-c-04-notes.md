@@ -1218,3 +1218,147 @@ the logs, `census-fold.txt`, `q173-analysis.txt`, `line3b-summary.txt`, `mutants
     for Q173's four seeds; on this base it is two (M0-c-02 S6's read-back catches 32 and 188 first) — same seeds, same
     count, same mechanism. Handling: Q173 to M0-c-02's next round; 151 stays with M3a; the three pre-S5 runs with
     their owners' queues.
+
+## Hardening round S7 (lane `build/M0-c-04-fix-s7`, 2026-12-23) — the builder's row-by-row outcome
+
+The session's hardening round S7 of the item (J789; J237 (2), J238, J264 / N-58, J290, J263 Q1 / Q6), leg 2 of the merged
+round M0-c-02 S7 → M0-c-04 S7 → M0-e-06 S5 (J443), on the tree leg 1 left (C-0505; its closing check PASS with LINE 1
+CONFIRMED, `checks/M0-c-02-s7.md`, so LINE 1 here runs). Four lines: the declared move of `q173.test.ts` (N-58; Q173 with
+Q187 (a)), Q187 (d), N-60, the literal pin of L-0830 (Q200 (g)). One source file changed, `growth/boundary.ts`: one
+message's text and its doc comment. Machine `linux:Intel(R) Xeon(R) Processor @ 2.30GHz:4cpu:16gib`, Node 24.12.0.
+Choices row C-0506, ledger row L-0839 (renumber at the landing if either collides).
+
+64. **N-64 LINE 1 — `q173.test.ts` MOVED TO COMMITS (Q173, N-58): FIXED, tests only.** The file's cases are the four seeds
+    (relief-60 118; relief-3000 32, 81, 188) in both configurations, each pinning (i) this item's share — the outline S5a
+    hands the stage-2 trace simple, touching itself nowhere at the attraction distance, holding stage 1's wall, `defectOf`
+    null; and, readable now that the trace commits, the same of the ring the strategy was given (`StageTraceResult.boundary`:
+    that outline with its gates in it, each squared to its way) — and (ii) the trace commits, and every gate the handed
+    boundary asks for (one per crossing, read BEFORE the trace: `boundaryCrossings`) is one vertex of the arena, on its
+    crossing's way, at its crossing's point (within the way-vertex snap, 2 · `TOUCH_CM`), on the committed wall chain and on
+    the trace's line; every destination S5b picked and served is one of them at the pick's own point. Leg 1's own fixtures
+    on these seeds (`test/enceinte/q173sites.test.ts`) pin the angle at the gates and the one closed chain; this file does
+    not repeat them. S5b's roads per run (both configurations alike): 1 on relief-60 118, 3 on
+    relief-3000 32, 3 on 188, none on 81, whose two picks are `unserved` (`invalid`, a way's crossing at every
+    level: reported by S5b as before this round, 6 gates for N_k = 8; the reason read on the default configuration), so
+    there (ii) reads the crossings alone. **Strength:** all eight at full strength (PLAT_FUZZ_RUNS unset: NEAR
+    and the PR size); at reduced strength the two round S6 pinned, one per message (relief-60 default 118, relief-3000
+    default 32). The cost, named: 0.7 – 3 min a case at one worker with two others beside it, about 18 min in all. The
+    file's header says what moved and why. The harness is the folder's `sitefix.ts` (`deriveToS5`, both configurations),
+    which `held.test.ts`'s `stage2` now uses too. **Mutant ML1** (leg 1's fix reverted: `pull.ts` and `trace.ts` as its
+    builder found them) → (ii) red on 8 of 8, each with round S6's message: `(wall, enceinte:2) branches` on 118 and 81,
+    `trace: gate gate:7 …` on 32, `trace: gate gate:9 …` on 188, both configurations. Own mutant **MG** (`traceStage`
+    writes each gate the next crossing's way) → red (`gate:7: expected 'way:3' to be 'way:1'`).
+65. **N-65 LINE 2 — Q187 (d) the span refusal NAMES ITS MILESTONE: FIXED (source, a message only).**
+    `placeGateVertices`' span text ends `…; its gate is the bridgehead on that side (N-54 (3)); the trace beneath a deck is
+    notBuilt('M3a') (the raised ways, §4b; C-0475 (3))` — the form of F-WALL's later-rung text. It is one text for both of
+    its cases, 0 deck ends inside (151's finger) and 2 (a slot cut across the span): in each the wall would pass beneath the
+    deck. **'Two gates at one bridgehead' keeps its text:** C-0475 (3) does not carry it to M3a — it speaks of the boundary
+    across the span with no deck end inside, and what M3a builds, the trace beneath a deck, would not make two gates at one
+    point lawful (§4.2 S3 (7)). The code, the stage and every committed output are unchanged: the emitted JavaScript of
+    `growth/boundary.ts` before and after differs in that one string literal. **Pin, verbatim, on the hand state** that
+    reaches the branch in about a second (`span.test.ts` "a finger of the boundary across the span …" and "a boundary
+    crossing the span twice …"; the second read a pattern before): seed 151 itself, about 1.5 min, was derived once, in
+    the lane mirror, through stage 2's trace: `E_INVARIANT` `S5a: the gate vertices could not be put on their ways: S5a:
+    the stage boundary crosses bridge:24's span at (25597, 119863) with 0 of its deck ends on the stage's side; its gate is
+    the bridgehead on that side (N-54 (3)); the trace beneath a deck is notBuilt('M3a') (the raised ways, §4b; C-0475 (3))`.
+    **Mutant ML2** (the milestone dropped) → both tests red. **For the session — what reads the old text:** the committed
+    site summary `docs/build/summaries/M0-e-06.json` (:1219, relief-60 coarse 151's refused text), stale until its re-run;
+    no pin of another item (`bench/test/site/fold.test.ts` :482 uses the prefix `S5a: the gate vertices could not be put on
+    their ways` in records it makes itself; the other hits are the checks' prose and evidence).
+66. **N-66 LINE 3 — N-60 PINNED, tests only.** `held-unit.test.ts` sets a second node inside the hand wall as WATER (T
+    finite there; first candidate with two or more dry neighbours to be held) and asserts it out of the held set while those
+    neighbours are in it. The held set is read where stage 2's boundary records it, its union field (`StageBoundary.field`:
+    T at 0 on the enclosure it was taken over): the selection cannot show it, since the level set reaches a wet node from
+    its held banks over the water (C-0201 (8)). For the same reason the guard moves no committed boundary on that state's
+    kind: `stageThreshold` and `selectNodes` never read a wet node's T (PLAUSIBLE: read from `siting/`), so what the guard
+    keeps is C-0475 (2)'s 'dry' and the record. The T-finite case stands as it was. **Mutants:** M9w (`lattice.water[u] !==
+    0` dropped) red at the new assertion (`expected +0 to be 26874.965484887525`); M9 (`!(T[u] < Infinity)` dropped) red as
+    before (`expected 1 to be +0`).
+67. **N-67 LINE 4 — the pin of C-0475 (2)'s narrowing STATED AGAINST THE PLAIN READING, tests only.** `held.test.ts`,
+    relief-60 default 13 at CITY: the three constants are gone. Stage 3's committed boundary equals, by its t and its
+    selected set, `stageBoundary` over stage 2's SELECTION on the state as stage 3 begins, computed in the test. That state
+    needs no second derivation: T as it stood is the committed boundary's own `source`, the enclosure stage 2's selection (a
+    walled stage's is never topped up by S5d, C-0254 (11); the test asserts that S5d topped stage 3 up by nothing either,
+    `askedCm2`). Non-vacuity, computed too: at least one point of stage 2's wall stands outside the plain boundary, and the
+    boundary over the held enclosure (the set written in the test from C-0475 (2)'s words) has another t and another
+    selection. **Did leg 1 move the constants? One of the three:** the outline 700 → 695 points; t_3 82 824.218 cm and the
+    6 wall points outside are unmoved (leg 1's builder and checker saw the same red, `:151`). Readings on this tree, plain /
+    held: t_3 82 824.218 / 82 029.273 cm, wall points outside 6 / 0, 155 nodes of the selection apart, 378 nodes held.
+    **Mutants:** M6 (the held set on an unwalled stage too) and M6u (the same without the `crossesCore` trigger) each red,
+    `expected 82029.2726301916 to be 82824.21830212144`. If a later shift takes the wall inside this seed's plain boundary,
+    the non-vacuity line goes red and names the case: another seed is then taken (as Q88's test-size case was, J786).
+68. **N-68 The refusal census (J264 (4), N-58).** NO-SHIFT: no boundary, pick, trace or strip can move (row 65's emitted
+    code). The family's count is therefore leg 1's AFTER on both sides of this round: S5 refuses 2 of its 415 derivations
+    before and after — relief-60 coarse 151 (LAWFUL, REFUSE, now naming `notBuilt('M3a')` in the text a user reads) and
+    relief-60 default 42 (`E_SELF_INTERSECT`, F-WALL's later rungs, `notBuilt('M1')`, the enceinte's) — and its checker's
+    96 outside that sample none. Re-derived by this round on its own tree: Q173's eight runs (commit) and 151 (refuses, the
+    new text); NEAR derives the item's other pinned seeds.
+
+**Gates on the round's tree.** `install --frozen-lockfile` 0; lint 0 with its probe-red check; build 0 (each run again after
+this section was written). **NEAR** at full strength (PLAT_FUZZ_RUNS unset), the folder `test/growth/s5ab/` in 26 parts at
+one worker each (19 files, `q173.test.ts` by its eight cells): every part exit 0, 106 tests passed, none failed (the 56
+skips are the seven other cells of each `q173` part). **RELATED@1000** over `growth/boundary.ts`, seed 20261223, 280 files
+in 24 chunks: 3 503 tests, 3 482 passed, 14 skipped, 7 failed. Six of the seven stand on leg 1's list with the same tests
+(`checks/M0-c-02-s7.md`, RELATED's table), notes and not this item's: `bench/test/site/compose.test.ts` and
+`spike.test.ts` (leg 3's), `bench/test/site/summary.test.ts` (the canary, J772 (7)),
+`packages/layout/test/backbone/spines.test.ts`, `packages/testkit/test/ladders/rungs-s8.test.ts` and `coverage.test.ts`
+(the moved pins listed there as N-75). The seventh is a load flake: `bench/test/timing-phase/script.test.ts` reads every
+process of the machine and met one named `MainThread`, not its child, at ≥ 10 % CPU; alone at one worker on the same seed it is green
+(19 of 19). `q173.test.ts` and `held.test.ts`, red in leg 1's RELATED, are green. **Mutants**, one lane mirror (deleted),
+each restored by copy and `cmp`: ML1 8 of 8 red, ML2, M9w, M9, M6, M6u, MG red. ML1 and MG ran before
+the last edit of `q173.test.ts` (04:04; NEAR and RELATED ran after it), whose assertions they fail at stand one line lower
+since: `:65` and `:78` in their logs are `:66` and `:79` of the file as it stands, the quoted lines the same. The two were
+not run again on the final text.
+
+## Closing check of hardening round S7 (lane `check/M0-c-04-close-s7`, 2026-12-23)
+
+Verdict PASS (`checks/M0-c-04-s7.md`). None of the rows below is a blocker; each is a note with its handling. The
+lane's evidence is in the verdict file's tables; its scratch (`/home/user/maps-scratch/waves/check-M0-c-04/s7/`: the
+chain's logs and exit codes, `census/fold.out`, `mut/`) is not under `plat/`.
+
+69. **N-69 For the session: the builder's ledger row discloses two git commands.** L-0839: the lane's second seat ran
+    `git status` and `git log --oneline` once, read-only, against the working rule 'no git command of any kind', and
+    used nothing of them. Not one of the blocker kinds (no clean-room breach: nothing outside rule 1 was read; nothing
+    was changed). Suggested handling: the session's, when it words the next brief.
+70. **N-70 For the session: the committed site summary holds seed 151's old text.** `docs/build/summaries/M0-e-06.json`
+    carries relief-60 coarse 151's S5 refusal as it read before this round (ending `(N-54 (3))`); the text now ends
+    `…; the trace beneath a deck is notBuilt('M3a') (the raised ways, §4b; C-0475 (3))`. Stale until the session's re-run
+    of the summary (J772 (7)); no pin of another item reads the old sentence — the checker's grep over `packages`,
+    `bench`, `tools`, `scripts` and `docs/build` finds it elsewhere only in prose (checks, `choices.md`), and
+    `bench/test/site/fold.test.ts` :482 reads the prefix 'S5a: the gate vertices could not be put on their ways' in
+    records it makes itself.
+71. **N-71 KI (J290): 'S5a: two gates at <bridge>'s bridgehead (x, y) (N-54 (3))' names no milestone and no
+    alternative.** `growth/boundary.ts` :687. C-0475 (3) speaks of the boundary's finger across a span alone and does
+    not carry this text to M3a (the builder's finding, and the checker's on reading the row); no derivation of the
+    builder's 415 or the checker's 49 reaches the branch, so it has no class yet. Suggested handling (M4, or the round
+    that first meets it): class it by J290 when a derivation reaches it — LAWFUL input there is MAKE-IT-SUCCEED or a
+    numbered milestone in the text, as LINE 2 did for the span.
+72. **N-72 For the session: RELATED@1000 over `growth/boundary.ts` (seed 4071223, 280 files, 3 503 tests) has seven
+    reds, none this item's.** Six stand on leg 1's list with the same messages and stay red alone:
+    `bench/test/site/compose.test.ts` :270 and `spike.test.ts` :555 (leg 3's pins of relief-3000 seed 1's S5 refusal,
+    which leg 1 removed), `bench/test/site/summary.test.ts` :258 (the canary, declared), and M0-c-02's N-75 moved pins
+    `packages/layout/test/backbone/spines.test.ts` :200, `packages/testkit/test/ladders/rungs-s8.test.ts` :133 and
+    `coverage.test.ts` :33. The seventh is a load flake: `bench/test/timing-phase/script.test.ts` :238 ('MainThread
+    (pid 7562) at ≥ 10 % CPU: named, yet neither the child, the launch chain nor a prior offender') — the real detector
+    reads every process of the machine and met a test worker of the same chunk; alone at one worker under the same seed
+    19 of 19 green. The builder's RELATED (seed 20261223) met the same flake. Suggested handling: declare it with
+    Q153's class ('green alone' its gate) or a line for its owning item's next round (the detector's test told its own
+    run's workers apart).
+73. **N-73 For the session (J264, J290): the refusals of the checker's census, with their seeds.** 49 own derivations
+    through the registered S1, S3, S4, S5 on this tree; S5 refusals 2 before (leg 1's checker's records of the same
+    derivations on leg 1's tree) and 2 after, S4's 2 and 2: (a) relief-60 coarse 151, S5a's span refusal — LAWFUL,
+    REFUSE at its numbered milestone `notBuilt('M3a')` (C-0475 (3)), now named in the text; (b) relief-60 default 42,
+    S5 `E_SELF_INTERSECT F-WALL … the later rungs are notBuilt('M1')` — lawful input, the enceinte's own intermediate
+    (M0-c-02's, held at M1); (c) relief-3000 109, default and coarse, S4 `E_INVARIANT … (way, way:13) branches` —
+    M0-c-03's (Q187 (b)), MAKE-IT-SUCCEED there. None is new; none is this round's. The 16 seeds no census had read
+    (131 – 134 in the four groups) commit S1 – S5.
+74. **N-74 KI (hardening, M4): the union with the previous selection on an UNWALLED stage is pinned through
+    `mainRoadsStep` by one test.** The checker's mutant M6n (`heldBoundary` hands `stageBoundary` an all-zero enclosure
+    when the stage is unwalled, so the level set runs on T alone and the record reads `enclosureCm2` 0) survives
+    `held.test.ts`'s seed-13 case — on that seed stage 2's selection lies wholly under t_3, so t and the selected nodes
+    are the same either way, and the case does not read stage 3's `enclosureCm2` — and `bar-1.test.ts` (CITY seeds
+    1 – 20), and is killed by `growth.test.ts` :268 alone ('a stage capped with nothing to add folds into the last stage
+    with land …': the stage is not folded when its enclosure's land reads 0). Pinned, so no blocker; `stageBoundary`'s
+    own union is `boundary.test.ts`'s. Suggested handling: one line in the seed-13 case,
+    `expect(s3.boundary.enclosureCm2).toBe(plain.enclosureCm2)`, and `checks.ts` (1) reading the record's
+    `enclosureCm2` against `landOf` of the previous selection on every stage k ≥ 2.
