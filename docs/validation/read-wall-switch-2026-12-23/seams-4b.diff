@@ -162,6 +162,26 @@ index b178b991..4a648dc1 100644
  };
  
  function coarseRivers(): RiverStrategy {
+diff --git a/plat/packages/layout/test/enceinte/s3seeds.test.ts b/plat/packages/layout/test/enceinte/s3seeds.test.ts
+index 5dbcc00c..b32045e9 100644
+--- a/plat/packages/layout/test/enceinte/s3seeds.test.ts
++++ b/plat/packages/layout/test/enceinte/s3seeds.test.ts
+@@ -31,12 +31,14 @@ type Fixture = 'relief-60' | 'relief-3000';
+ type Config = 'default' | 'coarse';
+ 
+ /** The e-06 fixtures' blueprints (bench/src/site/fixtures.ts `riverOn`). */
++/** Two walls between which the land grew 1.6 times, whatever the seed draws (Q293): the first walls the seeds were found on. */
+ const BLUEPRINTS: Record<Fixture, BaseBlueprint> = {
+-  'relief-60': { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base' } as BaseBlueprint,
++  'relief-60': { ...RIVER_BLUEPRINT, site: { relief: 'rolling', river: RIVER_BLUEPRINT.site.river ?? null }, terrain: 'base', rings: { walls: 2, growth: 1.6 } } as BaseBlueprint,
+   'relief-3000': {
+     ...RIVER_BLUEPRINT,
+     site: { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 }], river: RIVER_BLUEPRINT.site.river ?? null },
+     terrain: 'base',
++    rings: { walls: 2, growth: 1.6 },
+   } as unknown as BaseBlueprint,
+ };
+ 
 diff --git a/plat/packages/layout/test/enceinte/s5seeds.test.ts b/plat/packages/layout/test/enceinte/s5seeds.test.ts
 index 6f387be3..f455d53d 100644
 --- a/plat/packages/layout/test/enceinte/s5seeds.test.ts
@@ -391,6 +411,39 @@ index b652b49b..e4b5e57b 100644
      expect(t.model.refusals.size).toBe(0);
      const pr = t.s5?.prune[2];
      expect.soft(pr?.refused).toEqual({});
+diff --git a/plat/packages/layout/test/pipeline/base/run.test.ts b/plat/packages/layout/test/pipeline/base/run.test.ts
+index b1989271..5b336dc4 100644
+--- a/plat/packages/layout/test/pipeline/base/run.test.ts
++++ b/plat/packages/layout/test/pipeline/base/run.test.ts
+@@ -46,15 +46,16 @@ import {
+ } from '../../../src/index.js';
+ import { maskByLocate } from './support.js';
+ 
+-const SIZE = { areaHa: 900, walledHa: 30 } as const;
++/** The test size, two walls whatever the seed draws (Q293): on 30 ha a smaller first wall than this one grows no side street. */
++const SIZE = { areaHa: 900, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as const;
+ /**
+  * The tables view the runner gives every stage by default (runner.ts, M0-x-02 S3: Q99, C-0454): M0's shipped tables and
+  * layout's own `s6`. The base's S3 site carries it (`baseSite` hands `ctx.tables` to the fixture), so the composition's
+  * fixture is built on it (Q138; x-04 S2, C-0464).
+  */
+ const REGISTERED = tableView(TABLE_IDS, [s6Table()]);
+-const FLAT: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa };
+-const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa };
++const FLAT: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa, rings: SIZE.rings };
++const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: SIZE.areaHa }, walledHa: SIZE.walledHa, rings: SIZE.rings };
+ 
+ interface Run {
+   readonly model: PipelineModel;
+@@ -210,7 +211,7 @@ describe("the composition equals the items' own through S5 (M0-c-01 … M0-c-05)
+     const r = runOf('flat:1', FLAT, 1);
+     // the fixture on the run's view (Q138, x-04 S2): since M0-x-02 S3 the S3 site carries the runner's registered view,
+     // which the bare `tableView()` (the fixture's own default, fixtures/flat.ts) is not — the two differ in the view alone
+-    const fixture = flatFixture(1, { frameAreaHa: SIZE.areaHa, walledHa: SIZE.walledHa, tables: REGISTERED });
++    const fixture = flatFixture(1, { frameAreaHa: SIZE.areaHa, walledHa: SIZE.walledHa, rings: SIZE.rings, tables: REGISTERED });
+     const site = (r.model.data.get('s3') as S3Record).site;
+     expect(site.tables.hash).toEqual(REGISTERED.hash);
+     expect(site.tables.hash).not.toEqual(tableView().hash);
 diff --git a/plat/packages/layout/test/siting/field.test.ts b/plat/packages/layout/test/siting/field.test.ts
 index bbbde3fb..6a772b42 100644
 --- a/plat/packages/layout/test/siting/field.test.ts
