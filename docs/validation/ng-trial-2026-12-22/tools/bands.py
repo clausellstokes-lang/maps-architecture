@@ -24,7 +24,7 @@ def main():
         S=tot.setdefault(n,{b:{'q':0,'land':0,'d':[],'a':[]} for b in B}); land=0
         for x in Q['quarters']: S[lab[x['id']]]['q']+=1; S[lab[x['id']]]['land']+=x['cells']
         for b in j['doc']['blocks']:
-            if b.get('content') in('square','green','yard'): continue
+            if b.get('content') in('square','green','yard') or not b['ring']: continue
             s=S[lab[b['district']]]; s['d'].append(rect(b['ring'])[0]); s['a'].append(area(b['ring']))
     print('\n| band | its share of land | reading | quarters | share of land | blocks | block depth p10 / p50 / p90 m | block area p50 m2 | blocks a hectare of the quarter |\n|---|---|---|---|---|---|---|---|---|')
     for i,b in enumerate(B):
@@ -45,7 +45,7 @@ def pic(t):
     C=dict(zip(B,['#5b3a8c','#8a6bb8','#8fb8de','#f3e3b3','#f0a04b','#b5301f'])); fig,ax=plt.subplots(1,2,figsize=(15,8.4))
     for a,(n,tt) in zip(ax,(('full',"before: a quarter's mean value"),('rank1',"after: its place in the town's order"))):
         j,Q,lab=load(n,t)
-        for b in j['doc']['blocks']: a.add_patch(Polygon([(p['x']/100,p['y']/100) for p in b['ring']],fc=C[lab[b['district']]],ec='#444',lw=.35))
+        for b in (b for b in j['doc']['blocks'] if b['ring']): a.add_patch(Polygon([(p['x']/100,p['y']/100) for p in b['ring']],fc=C[lab[b['district']]],ec='#444',lw=.35))
         w=j['doc']['wall']; a.plot([p['x']/100 for p in w+w[:1]],[p['y']/100 for p in w+w[:1]],color='#222',lw=1.6); c=collections.Counter(lab.values())
         a.set_title(f"{t}, {tt}\nquarters: "+', '.join(f'{c[b]} {b}' for b in B if c[b]),fontsize=10); a.set_aspect('equal'); a.autoscale(); a.axis('off')
     fig.legend([plt.Rectangle((0,0),1,1,fc=C[b],ec='#444') for b in B],B,ncol=6,loc='lower center',frameon=False); plt.tight_layout(rect=(0,.04,1,1)); plt.savefig(PNG,dpi=160)
