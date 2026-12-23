@@ -176,7 +176,7 @@ index 1c5d5e3f..a729edf5 100644
    // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..1a17c84e 100644
+index 3a8a8ea3..63713a4e 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -41,16 +41,19 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
@@ -598,7 +598,18 @@ index 3a8a8ea3..1a17c84e 100644
    if (held === state.enclosure) return b;
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
-@@ -1102,13 +1252,14 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+@@ -1096,19 +1246,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+   const c0 = crossingsThrough(b0.set.outline, lines, centre);
+   rec.crossings = c0;
+   rec.count = mainRoadCount(site, k, b0);
++  if (!walled && lastWall(state) !== null && (globalThis as { __RIBBON?: number }).__RIBBON !== undefined) {
++    // A ribbon's outline runs out and back along every road: the count is read off the edge the stage grows from.
++    const from = state.stages.filter((q) => q.boundary !== null).at(-1)?.boundary ?? b0;
++    rec.count = { ...mainRoadCount(site, k, from) };
++  }
+   const ctx = routing(state, b0, lines);
+   const lat = state.slice.lattice;
+   const edgeOpen = (u: number, v: number): boolean => {
      for (let d = 0; d < 6; d += 1) if (lat.adjacency[6 * u + d] === v) return lat.slot[6 * u + d] !== -1 && ctx.weights[lat.slot[6 * u + d]] < Infinity;
      return false;
    };
@@ -615,7 +626,7 @@ index 3a8a8ea3..1a17c84e 100644
    const cs = routed.courses;
    // A re-drawn destination is kept as an outline vertex too (the selection unchanged).
    if (routed.pins.length > picks.length) rec.boundary = withPins(b0, routed.pins);
-@@ -1143,12 +1294,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
+@@ -1143,12 +1299,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
      if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
      // The stage's water gates take the lowest gate:w<i> no earlier enceinte holds (C-0324 (3)): no count is handed on.
      // The strips read every arena way they meet at its own local width from its Way record (Q132; C-0474).
