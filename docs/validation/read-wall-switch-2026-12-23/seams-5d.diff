@@ -36,6 +36,19 @@ index 7985631a..23df8b4d 100644
      "ways/graph/kSlope",
      "ways/lane/minRadiusM",
      "ways/lane/separationM",
+diff --git a/plat/packages/tables/test/data/census.test.ts b/plat/packages/tables/test/data/census.test.ts
+index f34e1f97..9a606714 100644
+--- a/plat/packages/tables/test/data/census.test.ts
++++ b/plat/packages/tables/test/data/census.test.ts
+@@ -45,7 +45,7 @@ describe('the calibratable census (C-0070)', () => {
+       expect(census.length).toBe(snapshot.count);
+     }
+     expect(snapshot.cells).toHaveLength(snapshot.count);
+-    expect(snapshot.count).toBe(182);
++    expect(snapshot.count).toBe(184);
+   });
+ 
+   it("past a table's golden version a hand-over may add a calibratable cell and never lose one; at it the snapshot is exact (N2)", () => {
 diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
 index ff8fdeed..710f4311 100644
 --- a/plat/packages/tables/test/data/golden.json
