@@ -89,7 +89,9 @@ Neither refuter read the final wording.
 
 ## 7. The existing tests on the prototype of lines 7 to 9
 
-@@TESTS@@
+27 files at reduced strength, on the head without S7 (`evidence/tests.txt`): 25 are green as they stand (six of test/enceinte, all of test/growth/s5ab but one, the pipeline's guard.test.ts).
+The other two are expected, and line 8 names both. corridor.test.ts needs its oracle moved and is then 32 of 32. One case of span.test.ts loses its premise: it expects a refusal because a strip line breaks a bridge's span; the line no longer runs over the deck, so the town commits with the span whole.
+Not run: the rest of the package, the long seed lists, full strength.
 
 ## 8. Loans and seams for the managing session
 
