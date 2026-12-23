@@ -86,6 +86,11 @@ export interface KerbPortal {
   readonly at: XY;
   /** The width of the lane already ending there (cm). */
   readonly laneWidthCm: number;
+  /**
+   * How far past `at` the portal stands along its own chain (cm, ≥ 0), when it is another chain's and `at` is the
+   * spine's end vertex it was read through; absent for a portal on the spine itself (`portalReach`).
+   */
+  readonly pastCm?: number;
 }
 
 /** A spine bounding the face: the way whose buffered corridor the kerb stops at (§3.7). */
@@ -848,10 +853,27 @@ export function arrivesSquare(spineDir: XY, from: XY, at: XY, bound: number): bo
 }
 
 /**
- * The portal-gap slide of one spine end (§4.6 step 7): an end inside max(6 m, 2 × the wider lane's width) of an
- * existing portal on a district-bounding spine moves along the spine to the gap's edge, toward the side that keeps
- * its arrival within the band (both: the nearer slide, then the lower arc length; C-0222 (9)), its kerb point where
- * the new leg meets the kerb. Null when neither side does; the end unchanged when it lies in no gap.
+ * The least a portal read through the spine's end vertex reserves there: the insertion's attraction and its rounding.
+ * An end nearer the vertex is laid ON it, and there the seam-portals row reads the portal's own distance.
+ */
+const VERTEX_REACH_CM = LATTICE.attractCm + 2 * LATTICE.unitCm;
+
+/**
+ * What a portal reserves along the spine on either side of `at` (cm; §4.6 step 7's portal gap): max(6 m, 2 × the wider
+ * lane's width), less how far past `at` the portal stands (`pastCm`), never under `VERTEX_REACH_CM` — so an end at the
+ * edge is a whole gap from the portal along the two chains. Infill's one definition of a `KerbPortal`'s reach, exported
+ * for its files to import by path.
+ */
+export function portalReach(cells: Pick<CutCells, 'portalGapMinCm' | 'portalGapLaneFactor'>, portal: KerbPortal, newLaneCm: number): number {
+  const gap = Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(portal.laneWidthCm, newLaneCm));
+  return portal.pastCm === undefined ? gap : Math.max(gap - portal.pastCm, VERTEX_REACH_CM);
+}
+
+/**
+ * The portal-gap slide of one spine end (§4.6 step 7): an end inside the reach (`portalReach`) of an existing portal on
+ * a district-bounding spine moves along the spine to the reach's edge, toward the side that keeps its arrival within
+ * the band (both: the nearer slide, then the lower arc length; C-0222 (9)), its kerb point where the new leg meets the
+ * kerb. Null when neither side does; the end unchanged when it lies in no reach.
  */
 function slideEnd(face: KerbFace, sides: FaceSides, end: EndPlan, from: XY, cells: CutCells, newLaneCm: number): EndPlan | null {
   if (end.kind !== 'spine') return end;
@@ -862,7 +884,7 @@ function slideEnd(face: KerbFace, sides: FaceSides, end: EndPlan, from: XY, cell
   const sE = lengthAt(line, end.point);
   const gaps = (sp.portals ?? []).map((p) => ({
     s: lengthAt(line, p.at),
-    gap: Math.max(cells.portalGapMinCm, cells.portalGapLaneFactor * Math.max(p.laneWidthCm, newLaneCm)),
+    gap: portalReach(cells, p, newLaneCm),
   }));
   // Inside a gap other than `own`: a gap's edge is never inside its own gap, although (g.s ± gap) − g.s can round a
   // hair under gap, so a candidate edge is tested against the other portals' gaps only (C-0406 (3)).

@@ -4,8 +4,9 @@
 // slide: an end inside max(6 m, 2 × the wider lane's width) of an existing portal on a district-bounding spine slides
 // along the spine out of the gap, toward the side that keeps its arrival within 85–95°, else the plan returns 'next
 // rung'.
+import { LATTICE } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import { planCut, type KerbFace, type KerbSpine } from '../../../src/infill/planner.js';
+import { cutCells, planCut, portalReach, type KerbFace, type KerbPortal, type KerbSpine } from '../../../src/infill/planner.js';
 import { lengthAt, pointAtLength } from '../../../src/infill/sides.js';
 import { asCut, CTX, dot, FACES, norm, ring, spineBeside, streamsFor, sub, unitV, withSpines } from './support.js';
 
@@ -367,6 +368,71 @@ describe('step 7: the portal-gap slide', () => {
       n += 1;
     }
     expect(n).toBeGreaterThan(10);
+  });
+
+  describe('a portal of another chain, read through the spine\'s end vertex (`pastCm`, Q108)', () => {
+    /** The south spine starting (or ending) at a vertex `d` cm from where the free plan's start end meets it. */
+    const vertexFace = (seed: number, side: 1 | -1, d: number, portal: Omit<KerbPortal, 'at'> | null) => {
+      const x = asCut(planCut(deep([]), ctx, streamsFor(seed))).cut.ends[0].point.x;
+      const v = { x: x - side * d, y: -300 };
+      const other = { x: side === 1 ? W + 2000 : -2000, y: -300 };
+      const f = deep([]);
+      const spines = (f.spines ?? []).slice();
+      spines[0] = { points: side === 1 ? [v, other] : [other, v], halfWidthCm: 300, bounding: true, portals: portal === null ? [] : [{ at: v, ...portal }] };
+      return { v, face: { rings: f.rings, spines } };
+    };
+    // The lane there 4 m, the new lane's default 5 m: a gap of 10 m. [pastCm, what it reserves from the vertex].
+    const floor = LATTICE.attractCm + 2 * LATTICE.unitCm;
+    const cases: readonly [number | undefined, number][] = [
+      [undefined, 1000],
+      [0, 1000],
+      [44, 956],
+      [971, 29],
+      [973, floor],
+      [999, floor],
+    ];
+
+    it('slides an end near the vertex to the gap less the distance past it, never under the attraction floor', () => {
+      expect(floor).toBe(28);
+      for (const side of [1, -1] as const) {
+        for (let seed = 1; seed <= 25; seed += 1) {
+          for (const [pastCm, reach] of cases) {
+            const { v, face } = vertexFace(seed, side, 10, pastCm === undefined ? { laneWidthCm: 400 } : { laneWidthCm: 400, pastCm });
+            const e = asCut(planCut(face, ctx, streamsFor(seed))).cut.ends[0];
+            expect(e.kind).toBe('spine');
+            expect(Math.abs(side * (e.point.x - v.x) - reach)).toBeLessThan(1e-6);
+            expect(e.point.y).toBeCloseTo(-300, 9);
+            expect(e.slidCm).toBeCloseTo(reach - 10, 6);
+          }
+        }
+      }
+    });
+
+    it('leaves an end outside the reduced reach where it is, inside the full gap though it stands', () => {
+      for (const side of [1, -1] as const) {
+        for (let seed = 1; seed <= 10; seed += 1) {
+          for (const [d, pastCm] of [[960, 44], [40, 999]] as const) {
+            const free = asCut(planCut(vertexFace(seed, side, d, null).face, ctx, streamsFor(seed)));
+            const p = asCut(planCut(vertexFace(seed, side, d, { laneWidthCm: 400, pastCm }).face, ctx, streamsFor(seed)));
+            expect(p.cut.ends[0].slidCm).toBe(0);
+            expect(p.cut.chain).toEqual(free.cut.chain);
+            // The same portal with no `pastCm` slides it to the full gap.
+            const full = asCut(planCut(vertexFace(seed, side, d, { laneWidthCm: 400 }).face, ctx, streamsFor(seed)));
+            expect(full.cut.ends[0].slidCm).toBeCloseTo(1000 - d, 6);
+          }
+        }
+      }
+    });
+
+    it('`portalReach`: max(6 m, 2 × the wider lane) less `pastCm`, whichever term gives the gap', () => {
+      const cells = cutCells();
+      const at = { x: 0, y: 0 };
+      for (const [lane, mine, gap] of [[250, 200, 600], [450, 200, 900], [250, 400, 800]] as const) {
+        expect(portalReach(cells, { at, laneWidthCm: lane }, mine)).toBe(gap);
+        expect(portalReach(cells, { at, laneWidthCm: lane, pastCm: 44 }, mine)).toBe(gap - 44);
+        expect(portalReach(cells, { at, laneWidthCm: lane, pastCm: gap - 0.5 }, mine)).toBe(floor);
+      }
+    });
   });
 
   it('slides the far end too', () => {

@@ -221,3 +221,58 @@ adds refusals of lawful input, the thing B-S1-1 warned of, turns the planner fol
 **Gates (in the tree, W = 1).** install --frozen-lockfile 0; lint 0 (eslint 1154 files, probe-red ok, 9 whole-tree
 checks); build 0; NEAR `test/infill/planner/` 10 files 128 / 128; RELATED@1000 over `planner.ts` (the item's changed
 source file), re-run by the resumed seat on 2026-10-20 (W = 1, the first run's log lost with the killed child): 220 files 2701 / 2701, exit 0 (9993 s; the S1 check's 2699 plus the two new pins). Gates re-run in the resumed seat: install 0, build 0, lint 0 (probe-red ok, 9 whole-tree checks), NEAR 10 files 128 / 128.
+
+## Hardening round S3 — the builder's notes (lane `build/M0-b-02-fix-s3`, 2026-12-23)
+
+The session's hardening round S3 of M0-b-02 (J237 (2), J238, J567) on queue row Q108, ruling RL7: the planner's half,
+and the second leg of the merged round M0-x-04 S4 → M0-b-02 S3 → M0-b-03 S9. One line; one source file, `planner.ts`
+(`6e8ba817…` → `bb928fa2…`), and one test file, `ends.test.ts`. `sides.ts` and `infill/index.ts` are untouched; the
+exported type `KerbPortal` gains one optional member, as the row asks. The choices row is C-0525.
+
+| row | outcome | the change | pin (red without the fix) | mutants |
+|---|---|---|---|---|
+| LINE 1 — Q108 (RL7): a portal of another chain reserves the full gap from the shared vertex | **FIXED + PINNED** (the planner's half; no output moves until M0-b-03 S9 sets the field) | `KerbPortal.pastCm?` — how far past `at` the portal stands along its own chain. `portalReach(cells, portal, newLaneCm)` — the gap where `pastCm` is absent, else the gap less it, never under `LATTICE.attractCm + 2 · LATTICE.unitCm` = 28 cm — exported by path only; `slideEnd` reads it in place of its own arithmetic, for the gap test and for the edges | `ends.test.ts` › *a portal of another chain, read through the spine's end vertex (`pastCm`, Q108)*: (1) *slides an end near the vertex to the gap less the distance past it …*: a deep block whose south spine starts, or ends, at a vertex 10 cm from the planned end, the portal there, 25 seeds × both ends of the spine: the slid end stands 1 000 cm from the vertex with no `pastCm` (within 10⁻⁶ cm, as before the round), 1 000 at 0, 956 at 44, 29 at 971, 28 at 973 and at 999; (2) *leaves an end outside the reduced reach where it is …*: ends 960 cm (`pastCm` 44) and 40 cm (999) from the vertex keep their chain, and slide to 1 000 without the field; (3) *`portalReach` …*: the three gaps 600, 900 and 800, less 44, and at the floor | M1 – M6 below, all red |
+
+**Self-check (J183).** One mirror, `/home/user/maps-scratch/waves/selfcheck-build-M0-b-02-fix-s3/plat` (`cp -a`, taken before
+the first edit; no link out of it; `@plat/kernel` resolves inside it; removed). `b02-s3-work/mutants.py` restored both files
+from the tree with a byte compare before each mutant and after the last, and ran the planner folder at one worker, `--bail=1`.
+
+| mutant | the fault | the planner folder |
+|---|---|---|
+| control | none | green, 131 / 131 |
+| M1 | `pastCm` ignored | **RED** — pin (1), 44 cm off |
+| M2 | added, not subtracted | **RED** — pin (1), 88 cm off |
+| M3, M3b | the floor dropped; the floor 0 | **RED** — pin (1) at 973: 27 cm, not 28 |
+| M3c | the floor without its rounding (26 cm) | **RED** — pin (1) at 973 |
+| M4 | the `own` exemption dropped | **RED** — C-0406 (3)'s trapezoid at seed 9, `nextRung`; not by the new pins, as the row says |
+| M5 | `slideEnd` keeps its own arithmetic (the code before the round) | **RED** — pin (1), 44 cm off |
+| M6 | subtracted inside the max, so the 6 m minimum hides it | **RED** — pin (1), 571 cm off |
+
+**NO SHIFT and the refusal census (J264, N-58).** Before = the mirror before the first edit, with the router's files of
+3f2a2050 in it; after = the tree.
+
+* The planner's registered families, one hash of the whole plan per line (`b02-s3-work/families.mts`): the eight faces ×
+  seeds 1 – 200 × three contexts (4 800), attempts 1 and 2 (2 880) and reroll 3 / epoch 2 (1 440) on seeds 1 – 60, and a
+  bounding portal at seven offsets from each spine end and at both, seeds 1 – 40 (4 872): **13 992 of 13 992 identical**.
+  E_* **6 → 6** (E_NOT_TWO_CROSSINGS `far run` in the attempt family: R5-1 / N14's class, LAWFUL, step 8's ladder takes the
+  face); `nextRung` 2 494 → 2 494, all in the portal family. The portal family is this seat's rebuild of round S1's,
+  whose script is gone: S1 counted 5 656 plans there, so its totals and these are not to be compared.
+* Base runs, flat, river W and river N × seeds 1 – 6 (900 ha, 30 ha walled): roots, stage roots, reports, batch lists
+  identical on 18 of 18; 0 → 0 stage refusals, 0 → 0 districts refused.
+* CITY as the fusion harness derives it, integrated 1, 20, 23, 39 and fusion 1, 2: roots, stage roots, the report, S8's
+  report, the rungs' tally (`nextRung` 52, 67, 48, 61, 0, 0) and the lane counts identical on 6 of 6; 0 → 0 refusals.
+
+**For M0-b-03 S9 (nothing here is built).**
+
+* Import `portalReach` from `./planner.js` in `ladder.ts` for `slideEnd` and `tipInPortalGap`. Until both legs stand, only
+  the planner reads `pastCm`, so the field should be written in the same leg that changes the ladder.
+* `portals.ts`'s `portalGap` is the same gap on two bare widths (the row's reading, no portal placed at a vertex); it
+  stays as it is, and `spinePortals`' filter by it keeps `pastCm` under the gap.
+* The function does not check `pastCm`: the caller gives a finite distance ≥ 0.
+
+**Gates on the final files** (`tools/test_budget.py` printed 1 beside the figures' runs): `install --frozen-lockfile` 0;
+`build` 0; `lint` 0 (eslint 1327 files, 0 errors, `probe-red ok`, 9 whole-tree checks); NEAR
+`packages/layout/test/infill/planner/` at the PR size (fast-check seed 1687747573) 10 files 131 / 131, exit 0 (128 before the
+round and the three pins); the scan tests of `test/infill` (J812; `PLAT_FUZZ_RUNS=1000`, seed 1922404217) 5 files 28 / 28,
+exit 0. **RELATED@1000 is not run in this round**, by its brief: it runs once in M0-b-03 S9's chain, over the changed sources
+of both legs. Logs, stores and exit codes in `/home/user/maps-scratch/waves/b02-s3-work/`.
