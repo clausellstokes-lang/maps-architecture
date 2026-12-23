@@ -1,9 +1,9 @@
 {
  "id": "M0-d-04",
- "tag": "s5",
+ "tag": "s6",
  "scan": "packages/kernel/test/digest",
  "rows": "for the plan-first form of S8 (J824): what is left of the write is mostly the digest.",
- "this": "THIS ROUND: ONE LINE. OWNS: plat/packages/kernel/src/digest/, plat/packages/kernel/test/digest/, plat/packages/model/src/digest/ and plat/packages/model/test/digest/. It may run beside every other round of this set. NO SHIFT: every root identical.",
+ "this": "THIS ROUND: ONE LINE. OWNS: plat/packages/kernel/src/digest/, plat/packages/kernel/test/digest/, plat/packages/model/src/digest/ and plat/packages/model/test/digest/. It may run beside every other round of this set. It follows M0-d-04 S5 (Q245). NO SHIFT: every root identical.",
  "lines": [
   {
    "line": "LINE 1 - THE LEVEL DIGEST'S UPKEEP IS 13 TO 19 % OF S8 IN THE PLAN-FIRST FORM, more than half of the write.",

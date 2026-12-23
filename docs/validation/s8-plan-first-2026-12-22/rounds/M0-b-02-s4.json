@@ -3,7 +3,7 @@
  "tag": "s4",
  "scan": "packages/layout/test/infill",
  "rows": "for the plan-first form of S8 (J824): the planner's own cost, once no kernel call hides it.",
- "this": "THIS ROUND: ONE LINE. OWNS: plat/packages/layout/src/infill/planner.ts, sides.ts and plat/packages/layout/test/infill/planner/. It DEPENDS on M0-b-02 S3 and may run beside M0-b-03 S10 (no shared file). It takes the place of item 988's per-visit caches, which the plan-first form makes moot. NO SHIFT.",
+ "this": "THIS ROUND: ONE LINE. OWNS: plat/packages/layout/src/infill/planner.ts, sides.ts and plat/packages/layout/test/infill/planner/. It DEPENDS on M0-b-02 S3 and may run beside every other round of this set (no shared file). It takes the place of item 988's per-visit caches, which the plan-first form makes moot. It edits the served planner and gives the same bits: NO ROOT MOVES, so it lands by itself. No pin holds a plot depth (Q250).",
  "lines": [
   {
    "line": "LINE 1 - THE PLANNER ALLOCATES AN OBJECT PER POINT AND SCANS EVERY RING PER QUESTION. Planning is 1.2 to 1.4 s of a warm CITY.",

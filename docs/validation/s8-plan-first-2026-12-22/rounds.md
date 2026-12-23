@@ -1,28 +1,35 @@
-# The rounds, ready to bind
+# The rounds, cut so that they can be built now
 
-`rounds/*.json` are in the form `tools/session/compose_entry.py` reads; `rounds/build.py <path to compose_entry.py>` writes them and composes each once as a check.
-S5 and S4 are child FA's and are not here.
+**The owner's rule (2026-12-22):** "This level of difference is fine as long as it remains close to this small unless you have guarantee you can match the difference without adding more time to draw speed".
+**The owner's yes (21:28Z, J848):** the back streets may be laid out anew **one time**. So every round below but the last moves nothing: new files, no caller, today's path as the oracle. The last one switches, inside the one change.
 
-| order | round | what | may run beside | the map |
+`rounds/*.json` are in the form `tools/session/compose_entry.py` reads; `rounds/build.py <path to compose_entry.py>` writes them and composes each once.
+
+| round | what | new files | must be landed first | tonight? |
 |---|---|---|---|---|
-| 1 | **M0-a-09 S24** (after S22) | the exact road edge on flat arrays, callable without an arena; necks under 26 cm closed | all but S22, S23 | unchanged |
-| 1 | **M0-a-07 S2** | the loader, with the proof of its input | all | unchanged |
-| 1 | **M0-b-02 S4** (after S3) | the planner's inner loops, bit for bit the same | all | unchanged |
-| 1 | **M0-d-04 S5** | the level digest's upkeep | all | unchanged |
-| 2 | **M0-b-03 S10** (after S9 and a-09 S24) | S8 planned on outlines: the copy, the landing rules, the groups, the second reading, the commit rung, the bars | a-07, b-02, d-04 | **the one shift**; landed together with M0-a-09 S23 |
-| 3 | **M0-x-04 S5**, optional | a group's districts on workers | — | unchanged |
+| **M0-b-03 S10** | the district's copy, the landing held against the kernel's own, the proof | `layout/src/infill/plan/{copy,land,proof}.ts`, `test/infill/plan/` | nothing | **yes** |
+| **M0-a-07 S2** | the loader and the proof of its input | `kernel/src/faces/loadSubdivision.ts` and its test | nothing | **yes** |
+| **M0-b-02 S4** | the planner's inner loops, bit for bit | none: it edits the served `planner.ts`, `sides.ts`; no root moves | M0-b-02 S3 | when S3 has landed |
+| **M0-d-04 S6** | the level digest's upkeep | none; no root moves | M0-d-04 S5 | after S5 |
+| **M0-b-03 S11** | the ladder on the copy, necks, groups, the second reading | `plan/{ladder,necks,groups,settle}.ts` | S10; **M0-b-03 S9**; **M0-a-09 S22** | no |
+| **M0-b-03 S12** | the write, the commit rung, its row in the coverage table (loan of M0-x-05's files, Q257) | `plan/{write,commit}.ts` | S11 | no |
+| **M0-b-03 S13** | THE SWITCH, small | none | all of these, with M0-a-09 S23, the engine's and S5's switches and the new depths (Q250) | with the one change |
 
-The four rounds of order 1 own disjoint files. M0-b-03 S10 can start on `insertChain` and take the loader when it lands.
+- **Record lanes:** S10 opens no file that M0-b-03 S9 (child ES) touches, so the two can be built side by side; their notes files need the session's order of landing.
+- **The exact edge without an arena:** S11 calls `exactRegionOfRead(record, true)` in EW's `arr/kerb.ts`. It reads only `rings`, `spines` and `through` of the record. What it lacks is a type without the arena's fields. No second copy of the construction is made.
+- **Plot depths (Q250):** every round reads them from the table. By reading, the prototype holds no depth of its own (it takes `bands` from S8's input and the floors through `blockDepthRange`), so it should run with other cells unedited; I have not run it so. Numbers to write again when the cells move: the towns named in S11 line 3 and S12 line 2, and the bars' counts in S13.
+- **The region engine** is M0-a-08 S6 (child ER) and S5 is child FA's: not drafted here.
+- **Workers wait for M1's pool.** What to carry over: planning a group side by side saves about 0.5 s of a warm city on two real cores and nothing cold; send the three work limits as numbers, not the table; a silent or failed worker must be an error; `proto/pool.ts`.
 
 ## KEEP / MOOT, as sent on 2026-12-22
 
 | | |
 |---|---|
 | M0-a-09 S22 | KEEP IN PART: the exact read, its refusals, the end rule, S9's engine on exact regions. The lay of ONE face for S8's read is moot. My answer on the drift places: the plan does not need that lay either |
-| M0-a-09 S23 | KEEP IN PART: S9's commit ladder and the S8 = S9 bars. Serving it to S8 is moot. Land it with M0-b-03 S10 |
+| M0-a-09 S23 | KEEP IN PART: S9's commit ladder and the S8 = S9 bars. Serving it to S8 is moot. It lands with M0-b-03 S13 |
 | M0-a-03 S2 | KEEP, for S3, S4, S5 and S9; the loader makes no index query |
 | M0-b-03 S9 | KEEP all five lines, landed FIRST |
-| item 988, M0-a-10 S3, the cost halves of M0-b-03 S10 and M0-b-02 S4 as first planned | MOOT; the two tags are used above for new content |
+| item 988, M0-a-10 S3, the cost halves of M0-b-03 S10 and M0-b-02 S4 as first planned | MOOT; two of the tags are used above for new content |
 | item 989 | KEEP the re-declaration; the exit bar becomes the rounds' |
 | item 985 | KEEP, landed |
 

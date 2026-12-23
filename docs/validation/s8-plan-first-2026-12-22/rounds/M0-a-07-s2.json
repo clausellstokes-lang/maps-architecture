@@ -3,7 +3,7 @@
  "tag": "s2",
  "scan": "packages/kernel/test/faces",
  "rows": "for the plan-first form of S8 (J824; the design amendment's section 2, `loadSubdivision`).",
- "this": "THIS ROUND: TWO LINES. OWNS: plat/packages/kernel/src/faces/ and plat/packages/kernel/test/faces/; the session grants the one export of the kernel's barrel and façade the new door needs. It may run beside every other round of this set. NO SHIFT: nothing calls the door yet.",
+ "this": "THIS ROUND: TWO LINES. IN THE DARK (J848): new files with their tests and no caller outside them; today's path runs the map and is the oracle; NO ROOT MOVES. DEPTHS (Q250): no pin, bar or fixture holds a plot depth or a number that follows from one; every depth is read from the table, and an expected value that depends on the cells is computed in the test from them. OWNS: plat/packages/kernel/src/faces/ and plat/packages/kernel/test/faces/, one new file `loadSubdivision.ts` with its test; the export through the barrel and the façade is the session's, at the switch. It needs nothing landed and can start at once: its input is a plain record of its own, and its tests build it from arenas that `splitFace` has cut.",
  "lines": [
   {
    "line": "LINE 1 - A PLANNER THAT KNOWS ITS FACES STILL PAYS FOR THE ROUTER. `insertChain` finds again what the plan already holds; the write is 2.6 to 3.1 s of S8's 4.8 to 5.7 s.",
