@@ -15,7 +15,7 @@
 | **M0-d-04 S5** | the level digest's upkeep; Q245 | none; no root moves | M0-d-04 S4 (landed, faf2ac76) | **yes** |
 | **M0-b-03 S11** | the ladder; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; draws and ids by the tree (Q241); a block's second piece of land (Q220); a refused back lane leaves rear plots (Q119) | `plan/{ladder,groups,settle,judge,refused}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
 | **M0-b-03 S12** | the write with the stage's records; the commit rung | `plan/{write,commit}.ts` | S11, M0-a-07 S2 | no |
-| **M0-b-03 S13** | THE SWITCH, small; the corner rule's cell (child FN); the exports; the coverage row (Q257) | none | all of these, with M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
+| **M0-b-03 S13** | THE SWITCH, small; the corner rule's cell (child FN); the town's own prosperity cuts (Q279); the exports; the coverage row (Q257) | none | all of these, with M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
 
 - **Why the kernel owns the net, the landing, the proof and the loader:** their oracles are its own, and the first cut of the rounds had the proof written twice, once in each package. The landing calls the insertion's four pure functions; the doors round them take a transaction and an arena, so the walk over the net is a second text. What would catch a drift is M0-a-07 S3 line 2's pin, `splitFace` and `connectHole` against the net on 10^4 cuts.
 - **No early export is needed (J263).** The layout's dark code gets the kernel functions as one argument, `PlanParts`; the tests fill it by path import, which the type check resolves and the linter counts as the kernel (precedent: bench/test/scaffold/smoke.test.ts:8).
