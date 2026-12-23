@@ -11,7 +11,7 @@ index 1358cfb8..92b0c8b5 100644
    const t = quot((qx * sy - qy * sx) * 1024, den * 1024);
    const u = quot((qx * ry - qy * rx) * 1024, den * 1024);
 diff --git a/plat/packages/site/src/water/polygons.ts b/plat/packages/site/src/water/polygons.ts
-index 6683a553..175933e0 100644
+index 6683a553..40a2b5a7 100644
 --- a/plat/packages/site/src/water/polygons.ts
 +++ b/plat/packages/site/src/water/polygons.ts
 @@ -28,7 +28,7 @@
@@ -34,14 +34,19 @@ index 6683a553..175933e0 100644
      const { parts, lost } = partsWithSeeds(body, rings);
      if (parts.length === 0) {
        dropped.push({ id: body.id, reason: 'empty' });
-@@ -482,7 +484,14 @@ export function waterPolygons(
+@@ -482,7 +484,19 @@ export function waterPolygons(
        warnings.push(...slow.warnings);
        // the kernel's rings cleaned and proved as the fast ring is (C-0307): a ring the clean cannot make clear is a
        // refused body, its cause beside the fast ring's in `fallbacks`
 -      const proved = provedRings(slow.value, reach, covered);
-+      let proved = provedRings(slow.value, reach, covered);
++      // LINE 5: the rings with their vertices on the edge first; where they fail, the rings as the overlay left them
++      const edged = slow.value.map((r) => edgeRing(r, frameRing));
++      let proved = provedRings(edged, reach, covered);
++      let plain: Ring[] | string = proved;
++      if (typeof proved === 'string') plain = provedRings(slow.value, reach, covered);
++      if (typeof plain !== 'string') proved = plain;
 +      if (typeof proved === 'string') {
-+        const m = mendedRings(slow.value, proved, simple, frameRing, reach, covered);
++        const m = mendedRings(edged, proved, simple, frameRing, reach, covered) ?? mendedRings(slow.value, plain as string, simple, frameRing, reach, covered);
 +        if (m !== null) {
 +          fallbacks.push({ id: body.id, why: `the kernel's ring mended: ${m.how}` });
 +          proved = m.rings;
@@ -50,7 +55,7 @@ index 6683a553..175933e0 100644
        if (typeof proved === 'string') {
          fallbacks[fallbacks.length - 1] = { id: body.id, why: `${fast}${KERNEL_RING}${proved}` };
          dropped.push({ id: body.id, reason: 'refused' });
-@@ -558,6 +567,173 @@ export function provedRings(rings: readonly Ring[], reach: Reach, covered: reado
+@@ -558,6 +572,173 @@ export function provedRings(rings: readonly Ring[], reach: Reach, covered: reado
    return cause === null ? out : `not clear (${cause})`;
  }
  
@@ -224,19 +229,10 @@ index 6683a553..175933e0 100644
  /** §3.4's buffer of the simplified chain (round joins and ends), clipped to the arena, less the earlier bodies. */
  function slowRings(simple: { pts: LatticePoint[]; half: number[] }, frameRing: Ring[], covered: Ring[]): KernelResult<Ring[]> {
    const warnings: Warning[] = [];
-@@ -567,11 +743,21 @@ function slowRings(simple: { pts: LatticePoint[]; half: number[] }, frameRing: R
-   const clip = booleans('intersection', buf.value, frameRing, 'nonzero');
-   if (!clip.ok) return clip;
-   warnings.push(...clip.warnings);
--  if (covered.length === 0) return ok(clip.value, warnings);
-+  if (covered.length === 0) return ok(clip.value.map((r) => edgeRing(r, frameRing)), warnings);
-   const diff = booleans('difference', clip.value, covered, 'nonzero');
-   if (!diff.ok) return diff;
-   warnings.push(...diff.warnings);
--  return ok(diff.value, warnings);
-+  return ok(diff.value.map((r) => edgeRing(r, frameRing)), warnings);
-+}
-+
+@@ -574,6 +755,16 @@ function slowRings(simple: { pts: LatticePoint[]; half: number[] }, frameRing: R
+   return ok(diff.value, warnings);
+ }
+ 
 +/** A ring with each vertex within WELD_CM of the arena's edge, off it, drawn onto it; repeats dropped. */
 +function edgeRing(ring: Ring, frameRing: Ring[]): Ring {
 +  if (SW('NOEDGE')) return ring;
@@ -245,6 +241,8 @@ index 6683a553..175933e0 100644
 +  const to = (q: number, lim: number): number => (Math.abs(q) !== lim && lim - Math.abs(q) <= WELD_CM ? Math.sign(q) * lim : q);
 +  const out = ring.map((q) => ({ x: to(q.x, X), y: to(q.y, Y) }) as LatticePoint).filter((q, i, a) => i === 0 || q.x !== a[i - 1].x || q.y !== a[i - 1].y);
 +  return out.length >= 3 ? out : ring;
- }
- 
++}
++
  /** The left normal of the direction from a to b. */
+ function leftNormal(a: XY, b: XY): XY | undefined {
+   const u = unit(a, b);
