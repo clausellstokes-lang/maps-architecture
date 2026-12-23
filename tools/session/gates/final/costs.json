@@ -120,7 +120,13 @@
   "insert/step1-2/decimate.test.ts": 0.43,
   "insert/step3-5/bfuzz.test.ts": 52.71
  },
- "agreeMs": {},
+ "agreeMs": {
+  "arr-booleans-buffers/agreement-booleans.test.ts": 38,
+  "arr-booleans-buffers/agreement-buffer.test.ts": 38,
+  "arr-booleans-buffers/agreement-faces.test.ts": 38,
+  "arr-bands/agreement-corridor.test.ts": 150,
+  "arr-bands/agreement-tilerings.test.ts": 10.5
+ },
  "determinism": {
   "city": {
    "legs": 600,

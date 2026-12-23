@@ -139,7 +139,7 @@ class Run:
         started, t0 = now(), time.time()
         with open(log, 'wb') as f:
             p = subprocess.Popen(argv, cwd=self.plat, env=lib.clean_env({'PLAT_BENCH_OUT': bench, **env}), stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
-            limit = max(1800, 8 * job['cost'])
+            limit = max(7200, 8 * job['cost'])   # only against a hang: a job whose cost nobody measured must not be killed for it
             late = []
 
             def stop():
