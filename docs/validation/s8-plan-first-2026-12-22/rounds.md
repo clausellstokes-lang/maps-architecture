@@ -84,7 +84,17 @@ change somewhere (172 of 394 against 190); what falls is how far the change spre
 
 **The bars.** *Time:* five runs of each in turn, cold: fusion 3 2.88 s with the count and 2.79 s with the tree; integrated 4 3.41 and 3.47 s. Inside the spread of the runs. The load was 1.3 – 2.8, a refuter's session working beside them.
 *Detail,* 240 CITY towns against today's (`tables/steady-240-city.txt`): blocks +0.7 %, lanes +0.6 %, junctions +0.5 %, four-arm junctions +0.3 % [−1.5, 2.1]; the row that falls most is the size of the largest blocks, −1.1 %. No lane is refused. Today's towns carry no count of alleys. Against the same plan with the running
-count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lanes +0.3 %. Two things to watch at the switch: alleys had already −3 % on the smaller sample, and junctions of five or more arms go from 121 to 164 on 240 towns (against the same plan; one row of about seventy, so it may be chance).
+count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lanes +0.3 %. 
+
+**Junctions of five or more arms, 121 to 164: chance.** The same 240 CITY towns with three sets of dice for each key:
+
+| | dice 1 | dice 2 | dice 3 | mean |
+|---|---|---|---|---|
+| five or more arms, the running count | 123 | 136 | 147 | 135 |
+| five or more arms, the tree | 164 | 141 | 131 | 145 |
+
+Tree against count over all three, resampled by seed: +7 % [−5, 21]. (Dice 1 of the count is today's; 123 instead of 121 comes from a later build of the prototype.) What they are: nearly always two or three separate T-junctions within 2 m of one another, which the street graph reads as one; only 2 of the 842 are lanes that end on one point. Six in seven lie inside one district or
+at a street's end. The other rows over the three sets: four arms 0.0 % [−1.1, 1.0], alleys −0.2 % [−1.2, 1.0], back lanes +0.3 % [−0.9, 1.6], sharp bends +0.1 % [−0.8, 1.1], blocks +0.1 %. So the tree key moves no row of detail.
 
 ## KEEP / MOOT, as sent on 2026-12-22
 
