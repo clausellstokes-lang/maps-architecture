@@ -1,0 +1,43 @@
+# the edge
+flat 0  1 | n 23 | m 4824 | o60 sum 112 per km 1.01 o80 66 | tip med 49 worst 41 | notch worst 66 | turn med 9.31 max 10.43 | hull med 1.075 max 1.087 | tongue 0 | off 0 | gates 161 + 0
+flat 0  2 | n 23 | m 6087 | o60 sum 130 per km 0.92 o80 35 | tip med 87 worst 51 | notch worst 73 | turn med 11.83 max 16.63 | hull med 1.086 max 1.153 | tongue 0 | off 0 | gates 184 + 0
+flat 150  1 | n 23 | m 4357 | o60 sum 0 per km 0.0 o80 0 | tip med 158 worst 152 | notch worst 165 | turn med 2.0 max 2.12 | hull med 1.01 max 1.012 | tongue 0 | off 0 | gates 161 + 0
+flat 150  2 | n 23 | m 5533 | o60 sum 0 per km 0.0 o80 0 | tip med 157 worst 153 | notch worst 161 | turn med 2.26 max 2.4 | hull med 1.014 max 1.017 | tongue 0 | off 0 | gates 184 + 0
+relief-3000 0  1 | n 15 | m 4357 | o60 sum 29 per km 0.44 o80 9 | tip med 97 worst 53 | notch worst 43 | turn med 5.99 max 8.79 | hull med 1.028 max 1.081 | tongue 0 | off 125 | gates 105 + 0
+relief-3000 0  2 | n 15 | m 5658 | o60 sum 56 per km 0.66 o80 6 | tip med 104 worst 43 | notch worst 34 | turn med 8.01 max 9.06 | hull med 1.037 max 1.057 | tongue 0 | off 44 | gates 120 + 0
+relief-3000 150  1 | n 15 | m 4189 | o60 sum 0 per km 0.0 o80 0 | tip med 167 worst 162 | notch worst 169 | turn med 1.1 max 1.17 | hull med 1.0 max 1.0 | tongue 0 | off 85 | gates 105 + 0
+relief-3000 150  2 | n 15 | m 5375 | o60 sum 0 per km 0.0 o80 0 | tip med 163 worst 162 | notch worst 168 | turn med 1.32 max 1.42 | hull med 1.001 max 1.001 | tongue 0 | off 22 | gates 119 + 0
+relief-60 0  1 | n 15 | m 4873 | o60 sum 98 per km 1.32 o80 38 | tip med 54 worst 35 | notch worst 53 | turn med 9.9 max 14.16 | hull med 1.083 max 1.191 | tongue 0 | off 17 | gates 105 + 0
+relief-60 0  2 | n 15 | m 6138 | o60 sum 121 per km 1.19 o80 46 | tip med 75 worst 53 | notch worst 70 | turn med 11.64 max 22.55 | hull med 1.091 max 1.469 | tongue 7821 | off 23 | gates 120 + 14
+relief-60 150  1 | n 15 | m 4383 | o60 sum 0 per km 0.0 o80 0 | tip med 154 worst 137 | notch worst 99 | turn med 2.09 max 2.83 | hull med 1.011 max 1.037 | tongue 0 | off 2 | gates 105 + 0
+relief-60 150  2 | n 15 | m 5562 | o60 sum 0 per km 0.0 o80 0 | tip med 158 worst 129 | notch worst 94 | turn med 2.33 max 3.54 | hull med 1.016 max 1.029 | tongue 0 | off 2 | gates 120 + 16
+river 0  1 | n 23 | m 4823 | o60 sum 149 per km 1.32 o80 74 | tip med 51 worst 38 | notch worst 69 | turn med 9.39 max 16.38 | hull med 1.079 max 1.244 | tongue 0 | off 25 | gates 161 + 0
+river 0  2 | n 23 | m 6086 | o60 sum 140 per km 0.97 o80 51 | tip med 73 worst 17 | notch worst 38 | turn med 11.52 max 20.43 | hull med 1.088 max 1.313 | tongue 3721 | off 34 | gates 184 + 14
+river 150  1 | n 23 | m 4364 | o60 sum 0 per km 0.0 o80 0 | tip med 157 worst 140 | notch worst 71 | turn med 2.01 max 2.77 | hull med 1.01 max 1.063 | tongue 0 | off 0 | gates 161 + 0
+river 150  2 | n 23 | m 5540 | o60 sum 0 per km 0.0 o80 0 | tip med 157 worst 145 | notch worst 110 | turn med 2.29 max 3.38 | hull med 1.014 max 1.031 | tongue 0 | off 0 | gates 183 + 12
+# the wall, today's trace
+flat 0  1 | n 23 | m 4701 | o60 sum 102 per km 0.94 o80 55 | tip med 63 worst 49 | notch worst 114 | turn med 6.2 max 6.74 | hull med 1.051 max 1.06 | tongue 0 | off 0 | gates 161 + 0
+flat 0  2 | n 23 | m 5912 | o60 sum 62 per km 0.46 o80 23 | tip med 86 worst 73 | notch worst 113 | turn med 7.12 max 8.0 | hull med 1.056 max 1.062 | tongue 0 | off 0 | gates 184 + 0
+flat 150  1 | n 23 | m 4317 | o60 sum 0 per km 0.0 o80 0 | tip med 143 worst 139 | notch worst 170 | turn med 1.68 max 2.02 | hull med 1.005 max 1.01 | tongue 0 | off 0 | gates 161 + 0
+flat 150  2 | n 23 | m 5496 | o60 sum 0 per km 0.0 o80 0 | tip med 155 worst 147 | notch worst 167 | turn med 2.02 max 2.22 | hull med 1.01 max 1.013 | tongue 0 | off 0 | gates 184 + 0
+relief-3000 0  1 | n 15 | m 4298 | o60 sum 127 per km 1.96 o80 87 | tip med 58 worst 7 | notch worst 117 | turn med 5.88 max 9.95 | hull med 1.04 max 1.089 | tongue 0 | off 125 | gates 105 + 0
+relief-3000 0  2 | n 15 | m 5567 | o60 sum 116 per km 1.38 o80 83 | tip med 46 worst 16 | notch worst 108 | turn med 6.97 max 11.74 | hull med 1.038 max 1.098 | tongue 0 | off 44 | gates 120 + 0
+relief-3000 150  1 | n 15 | m 4143 | o60 sum 94 per km 1.52 o80 53 | tip med 91 worst 83 | notch worst 147 | turn med 3.1 max 3.34 | hull med 1.013 max 1.017 | tongue 0 | off 85 | gates 105 + 0
+relief-3000 150  2 | n 15 | m 5349 | o60 sum 115 per km 1.43 o80 71 | tip med 93 worst 75 | notch worst 118 | turn med 2.75 max 4.09 | hull med 1.009 max 1.018 | tongue 0 | off 22 | gates 119 + 0
+relief-60 0  1 | n 15 | m 5072 | o60 sum 73 per km 0.96 o80 51 | tip med 51 worst 15 | notch worst 48 | turn med 8.77 max 9.58 | hull med 1.116 max 1.133 | tongue 0 | off 17 | gates 105 + 0
+relief-60 0  2 | n 15 | m 6340 | o60 sum 100 per km 0.97 o80 59 | tip med 41 worst 20 | notch worst 9 | turn med 10.81 max 17.58 | hull med 1.124 max 1.35 | tongue 7418 | off 23 | gates 120 + 14
+relief-60 150  1 | n 15 | m 4457 | o60 sum 26 per km 0.39 o80 13 | tip med 99 worst 86 | notch worst 103 | turn med 2.84 max 4.89 | hull med 1.021 max 1.039 | tongue 0 | off 2 | gates 105 + 0
+relief-60 150  2 | n 15 | m 5685 | o60 sum 35 per km 0.41 o80 13 | tip med 96 worst 83 | notch worst 104 | turn med 3.88 max 6.91 | hull med 1.028 max 1.066 | tongue 0 | off 2 | gates 120 + 16
+river 0  1 | n 23 | m 5001 | o60 sum 130 per km 1.13 o80 84 | tip med 34 worst 18 | notch worst 62 | turn med 8.38 max 11.97 | hull med 1.109 max 1.146 | tongue 40 | off 25 | gates 161 + 0
+river 0  2 | n 23 | m 6364 | o60 sum 125 per km 0.84 o80 66 | tip med 32 worst 6 | notch worst 52 | turn med 10.77 max 14.91 | hull med 1.118 max 1.271 | tongue 3480 | off 34 | gates 184 + 14
+river 150  1 | n 23 | m 4421 | o60 sum 48 per km 0.47 o80 26 | tip med 97 worst 78 | notch worst 96 | turn med 2.68 max 5.64 | hull med 1.019 max 1.097 | tongue 0 | off 0 | gates 161 + 0
+river 150  2 | n 23 | m 5681 | o60 sum 47 per km 0.36 o80 24 | tip med 97 worst 80 | notch worst 103 | turn med 3.63 max 7.2 | hull med 1.026 max 1.068 | tongue 0 | off 0 | gates 183 + 12
+# the wall at 150 m with the trace's pull off
+flat 150 NOPULL=1 1 | n 2 | m 4321.0 | o60 sum 0 per km 0.0 o80 0 | tip med 145.5 worst 142 | notch worst 172 | turn med 1.71 max 1.74 | hull med 1.005 max 1.005 | tongue 0 | off 0 | gates 14 + 0
+flat 150 NOPULL=1 2 | n 2 | m 5491.5 | o60 sum 0 per km 0.0 o80 0 | tip med 153.5 worst 150 | notch worst 169 | turn med 1.955 max 1.99 | hull med 1.01 max 1.01 | tongue 0 | off 0 | gates 16 + 0
+relief-3000 150 NOPULL=1 1 | n 10 | m 4178.5 | o60 sum 0 per km 0.0 o80 0 | tip med 162.5 worst 155 | notch worst 177 | turn med 1.045 max 1.09 | hull med 1.0 max 1.0 | tongue 0 | off 2 | gates 70 + 0
+relief-3000 150 NOPULL=1 2 | n 10 | m 5379.5 | o60 sum 0 per km 0.0 o80 0 | tip med 162.5 worst 159 | notch worst 157 | turn med 1.26 max 1.33 | hull med 1.0 max 1.001 | tongue 0 | off 0 | gates 80 + 0
+relief-60 150 NOPULL=1 1 | n 2 | m 4327.5 | o60 sum 0 per km 0.0 o80 0 | tip med 143.0 worst 141 | notch worst 173 | turn med 1.705 max 1.71 | hull med 1.006 max 1.006 | tongue 0 | off 0 | gates 14 + 0
+relief-60 150 NOPULL=1 2 | n 2 | m 5516.5 | o60 sum 0 per km 0.0 o80 0 | tip med 151.0 worst 149 | notch worst 167 | turn med 1.965 max 2.0 | hull med 1.01 max 1.012 | tongue 0 | off 0 | gates 16 + 0
+river 150 NOPULL=1 1 | n 7 | m 4315 | o60 sum 0 per km 0.0 o80 0 | tip med 143 worst 139 | notch worst 172 | turn med 1.63 max 1.72 | hull med 1.005 max 1.006 | tongue 0 | off 0 | gates 49 + 0
+river 150 NOPULL=1 2 | n 7 | m 5494 | o60 sum 0 per km 0.0 o80 0 | tip med 153 worst 149 | notch worst 167 | turn med 1.96 max 2.15 | hull med 1.01 max 1.012 | tongue 0 | off 0 | gates 56 + 0

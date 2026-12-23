@@ -1,0 +1,3 @@
+today towns 10 first-wall gates 70 at another bearing (over 3 deg) 41 | later roads 74 other 59
+KEYED=1, towns 10 first-wall gates 70 at another bearing (over 3 deg) 20 | later roads 79 other 49
+KEYED=2, towns 10 first-wall gates 70 at another bearing (over 3 deg) 8 | later roads 74 other 26

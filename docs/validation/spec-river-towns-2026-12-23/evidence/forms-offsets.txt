@@ -1,0 +1,16 @@
+offsets flat 1 60 n 10 lost 0 o60 0 turn med 5.895 max 6.11 hull med 1.0405
+offsets flat 1 100 n 10 lost 0 o60 0 turn med 4.38 max 4.73 hull med 1.0285
+offsets flat 2 60 n 10 lost 0 o60 0 turn med 7.345 max 8.12 hull med 1.049
+offsets flat 2 100 n 10 lost 0 o60 0 turn med 5.485 max 5.66 hull med 1.0335
+offsets relief-3000 1 60 n 10 lost 0 o60 0 turn med 4.225 max 4.61 hull med 1.011
+offsets relief-3000 1 100 n 10 lost 0 o60 0 turn med 3.285 max 3.5 hull med 1.006
+offsets relief-3000 2 60 n 10 lost 0 o60 0 turn med 5.05 max 5.6 hull med 1.012
+offsets relief-3000 2 100 n 10 lost 0 o60 0 turn med 3.9850000000000003 max 4.22 hull med 1.007
+offsets relief-60 1 60 n 10 lost 0 o60 0 turn med 6.279999999999999 max 7.21 hull med 1.043
+offsets relief-60 1 100 n 10 lost 0 o60 0 turn med 4.575 max 5.0 hull med 1.029
+offsets relief-60 2 60 n 10 lost 0 o60 0 turn med 7.655 max 7.87 hull med 1.0505
+offsets relief-60 2 100 n 10 lost 0 o60 0 turn med 5.574999999999999 max 5.82 hull med 1.033
+offsets river 1 60 n 8 lost 0 o60 0 turn med 5.835 max 6.78 hull med 1.039
+offsets river 1 100 n 8 lost 0 o60 0 turn med 4.445 max 4.65 hull med 1.0274999999999999
+offsets river 2 60 n 8 lost 0 o60 0 turn med 7.539999999999999 max 8.57 hull med 1.0485
+offsets river 2 100 n 8 lost 0 o60 0 turn med 5.49 max 5.83 hull med 1.0325
