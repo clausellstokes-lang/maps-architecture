@@ -1,0 +1,3 @@
+# run.sh <probe.mts> <kernel package> args…
+P=$(cd $2/../.. && pwd); L=$P/$(cd $P && ls -d node_modules/.pnpm/tsx@*/node_modules/tsx/dist/loader.mjs | head -1)
+cd $P && node --conditions=plat-source --import "$L" "$1" "${@:2}"

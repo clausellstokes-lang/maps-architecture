@@ -1,3 +1,29 @@
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 4c6aeca5..220c26c0 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -10831,7 +10831,7 @@ every building, plot and district has a permanent address that follows it, separ
+ | `plan.damage` | 0 | geometry-free; non-rerollable by salt; epoch component 0. Item 123's damage thresholds (§6.3 *Plan damage*): one uniform per plan element, keyed by (the building's lineage, the element's id) at the stage id its `plan.*` concerns carry, no rung counter, reroll or salt entering — fixed for the element's life, never re-drawn; read by every reader that draws a plan's damage: §2.6 step 7's damage layer, V03 (the plan's drawing per state, its exports, the panel lines), V02 (the exterior), V04 (cellars, crypts and underground buildings), §8.6 and §11.1 |
+ | `view.weather` | 0 | view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export |
+ | `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0 |
+-| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id |
++| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — three uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size. The site fixture draws them at M0 under S2's stage id |
+ | `growth.weight` | default | S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each course that leaves it draws the stage's land, keyed by the root's key — one uniform of the root, then 64 more at once, course i reading number i, so that one course more moves no other's number |
+ | `world.recipe` | default | V13: W0's template draw by the world root and the op ordinal; W1's noise by the op index and the cell position (from M-W1) |
+ | `world.climate` | default | V13: W3's moisture start jitter by the coarse row |
+diff --git a/plat/bench/src/determinism/sizes/test.json b/plat/bench/src/determinism/sizes/test.json
+index cb4aec6d..53784022 100644
+--- a/plat/bench/src/determinism/sizes/test.json
++++ b/plat/bench/src/determinism/sizes/test.json
+@@ -1,5 +1,6 @@
+ {
+-  "$comment": "M0-d-09's test frame (C-0268 (2)): the spike city's two derivations on a 400 ha frame with 12 ha walled, so a test derives a seed in about half a minute; the bar's run is CITY's own frame (no size input). Seeds 1, 3 and 4 run every stage here; seed 2's site spike is refused at S5 (C-0264 (13)'s known rare refusals, reported in the run's bugs).",
++  "$comment": "M0-d-09's test frame (C-0268 (2)): the spike city's two derivations on a 400 ha frame with 12 ha walled, so a test derives a seed in about half a minute; the bar's run is CITY's own frame (no size input). Two walls whatever the seed draws (Q293): on 12 ha a smaller first wall grows no side street. Seeds 1, 3 and 4 run every stage here; seed 2's site spike is refused at S5 (C-0264 (13)'s known rare refusals, reported in the run's bugs).",
+   "areaHa": 400,
+-  "walledHa": 12
++  "walledHa": 12,
++  "rings": {"walls": 2, "growth": 1.6}
+ }
 diff --git a/plat/bench/src/determinism/spike.ts b/plat/bench/src/determinism/spike.ts
 index 738e4c9a..7758f0c4 100644
 --- a/plat/bench/src/determinism/spike.ts
@@ -11,10 +37,67 @@ index 738e4c9a..7758f0c4 100644
    readonly rings?: BaseBlueprint['rings'];
  }
  
+diff --git a/plat/bench/src/determinism/stages.ts b/plat/bench/src/determinism/stages.ts
+index 6703e72e..f868226c 100644
+--- a/plat/bench/src/determinism/stages.ts
++++ b/plat/bench/src/determinism/stages.ts
+@@ -18,7 +18,7 @@ import { BASE_ORDER } from '@plat/layout';
+ import { recordsRun, type RecordsRun } from './records.js';
+ import { SPIKES, spikeRun, type SpikeName, type SpikeRun, type SpikeRunOptions, type SpikeSize } from './spike.js';
+ 
+-/** The fixture input naming the spike's size (a JSON object { areaHa?, walledHa? }); absent: CITY. */
++/** The fixture input naming the spike's size (a JSON object { areaHa?, walledHa?, rings? }); absent: CITY. */
+ export const SIZE_INPUT = 'spike/size.json';
+ /** The carry key of the in-process switches. */
+ export const OPTIONS_KEY = 'determinism.options';
+@@ -35,9 +35,23 @@ export function spikeStageIds(spike: SpikeName): string[] {
+ /** Every stage id of the table, in the spike city's order. */
+ export const SPIKE_STAGE_IDS: readonly string[] = Object.freeze([...SPIKES.flatMap((s) => spikeStageIds(s)), 'records']);
+ 
+-const SIZE_KEYS = new Set(['areaHa', 'walledHa', '$comment']);
++const SIZE_KEYS = new Set(['areaHa', 'walledHa', 'rings', '$comment']);
+ 
+-/** The size a fixture's input names (checked: positive finite numbers only). */
++/** The walls a size names: `{ "walls": 1 }`, or `{ "walls": 2, "growth": g }` with g above 1; either with `"outside"`, a share between 0 and 1. */
++function ringsOf(x: unknown): NonNullable<SpikeSize['rings']> {
++  if (typeof x === 'object' && x !== null && !Array.isArray(x)) {
++    const { walls, growth, outside, ...rest } = x as Record<string, unknown>;
++    const inRange = outside === undefined || (typeof outside === 'number' && outside > 0 && outside < 1);
++    if (Object.getOwnPropertyNames(rest).length === 0 && inRange) {
++      const share = outside === undefined ? {} : { outside };
++      if (walls === 1 && growth === undefined) return { walls: 1, ...share };
++      if (walls === 2 && typeof growth === 'number' && Number.isFinite(growth) && growth > 1) return { walls: 2, growth, ...share };
++    }
++  }
++  throw new Error(`spike: ${SIZE_INPUT}'s rings are not one wall, or two and a growth above 1, with a share outside between 0 and 1 or none`);
++}
++
++/** The size a fixture's input names (checked: positive finite numbers, and `ringsOf`). */
+ export function sizeOf(inputs: Readonly<Record<string, string>>): SpikeSize {
+   const text = inputs[SIZE_INPUT];
+   if (text === undefined) return {};
+@@ -52,7 +66,7 @@ export function sizeOf(inputs: Readonly<Record<string, string>>): SpikeSize {
+   };
+   const areaHa = num('areaHa');
+   const walledHa = num('walledHa');
+-  return { ...(areaHa === undefined ? {} : { areaHa }), ...(walledHa === undefined ? {} : { walledHa }) };
++  return { ...(areaHa === undefined ? {} : { areaHa }), ...(walledHa === undefined ? {} : { walledHa }), ...(v.rings === undefined ? {} : { rings: ringsOf(v.rings) }) };
+ }
+ 
+ /** The spike's run for this seed: the carry's, else derived now (with the carry's switches) and kept. */
 diff --git a/plat/bench/src/fusion/runs.ts b/plat/bench/src/fusion/runs.ts
-index 19c652b2..5c61d7a5 100644
+index 19c652b2..b64c7174 100644
 --- a/plat/bench/src/fusion/runs.ts
 +++ b/plat/bench/src/fusion/runs.ts
+@@ -34,7 +34,7 @@ import {
+   run,
+   runS8,
+   s8Stage,
+-  stageOneReach,
++  stageReach,
+   wayWidthCm,
+   type BaseBlueprint,
+   type FieldsPass1,
 @@ -66,7 +66,7 @@ export interface FixtureSize {
    readonly frameHa?: number;
    /** The walled land (ha); default §12.2's 220. */
@@ -24,23 +107,199 @@ index 19c652b2..5c61d7a5 100644
    readonly rings?: BaseBlueprint['rings'];
    /** The base's river fixture (M0-x-04's RIVER_BLUEPRINT site and terrain) in place of the flat one — a probe's and a
     * test's reading of the harness on water and bridge faces (N-59; C-0437 (4)); the gate's runs are flat (C-0264 (3)). */
+@@ -327,7 +327,8 @@ export function fusionS8Stage(ins: Instruments): PipelineStage<{ state: GrowthSt
+       faces.sort((a, b) => compareFaces(p, 1, a, b));
+       const centre = state.slice.site.centre;
+       const plaza = state.slice.plaza.ring.length >= 3 ? ringCentroid(state.slice.plaza.ring) : centre;
+-      const R = stageOneReach(state);
++      // The ramp over the land its faces stand on: inside the last wall (C-0034, Q293).
++      const R = stageReach(state, walls[walls.length - 1].k);
+       const cuts: BandCuts = defaultBandCuts();
+       const live: LiveEntry[] = [];
+       const regimes = state.slice.site.tables.table('regimes');
+diff --git a/plat/bench/src/site/fixtures.ts b/plat/bench/src/site/fixtures.ts
+index 314889a2..feb57995 100644
+--- a/plat/bench/src/site/fixtures.ts
++++ b/plat/bench/src/site/fixtures.ts
+@@ -26,13 +26,13 @@ export const RELIEF_3000: SiteRequest = Object.freeze({
+ /** The sizes the harness derives at: §12.2's CITY (the bars') and the test size (C-0264 (10); C-0271 (3)). */
+ export type SpikeSize = 'city' | 'test';
+ 
+-/** The test size: a 900 ha frame with 30 ha walled (M0-x-04's run tests). */
+-export const TEST_SIZE = Object.freeze({ areaHa: 900, walledHa: 30 });
++/** The test size: a 900 ha frame with 30 ha walled (M0-x-04's run tests), two walls whatever the seed draws (Q293). */
++export const TEST_SIZE = Object.freeze({ areaHa: 900, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as const);
+ 
+ /** A fixture's blueprint at a size: the CITY frame law's, or the test size's frame and walled land. */
+ export function sized(bp: BaseBlueprint, size: SpikeSize): BaseBlueprint {
+   if (size === 'city') return bp;
+-  return { ...bp, size: { ...bp.size, areaHa: TEST_SIZE.areaHa }, walledHa: TEST_SIZE.walledHa };
++  return { ...bp, size: { ...bp.size, areaHa: TEST_SIZE.areaHa }, walledHa: TEST_SIZE.walledHa, rings: TEST_SIZE.rings };
+ }
+ 
+ /** The river fixture on a relief: RIVER_BLUEPRINT's river (from the west, no mouth) on the site request given. */
+diff --git a/plat/bench/test/determinism/stages.test.ts b/plat/bench/test/determinism/stages.test.ts
+index 9da8ae4c..aabc4b89 100644
+--- a/plat/bench/test/determinism/stages.test.ts
++++ b/plat/bench/test/determinism/stages.test.ts
+@@ -17,14 +17,16 @@ describe('the table', () => {
+     expect(sizeOf({})).toEqual({});
+     expect(sizeOf({ [SIZE_INPUT]: '{"areaHa": 400, "walledHa": 12, "$comment": "x"}' })).toEqual({ areaHa: 400, walledHa: 12 });
+     expect(sizeOf({ [SIZE_INPUT]: '{"areaHa": 400}' })).toEqual({ areaHa: 400 });
+-    for (const bad of ['[]', '{"areaHa": -1}', '{"areaHa": "4"}', '{"rung": "TOWN"}', '{"walledHa": 0}']) expect(() => sizeOf({ [SIZE_INPUT]: bad }), bad).toThrow();
++    expect(sizeOf({ [SIZE_INPUT]: '{"rings": {"walls": 1}}' })).toEqual({ rings: { walls: 1 } });
++    expect(sizeOf({ [SIZE_INPUT]: '{"rings": {"walls": 2, "growth": 3, "outside": 0.2}}' })).toEqual({ rings: { walls: 2, growth: 3, outside: 0.2 } });
++    for (const bad of ['[]', '{"areaHa": -1}', '{"areaHa": "4"}', '{"rung": "TOWN"}', '{"walledHa": 0}', '{"rings": "drawn"}', '{"rings": {"walls": 2}}', '{"rings": {"walls": 2, "growth": 1}}', '{"rings": {"walls": 1, "growth": 2}}', '{"rings": {"walls": 1, "outside": 1}}']) expect(() => sizeOf({ [SIZE_INPUT]: bad }), bad).toThrow();
+   });
+   it('is the fixture the runner gives the legs: plat/-relative entry, the test size as an input', async () => {
+     const f = fixtureOf(await testConfig({ seeds: [3, 1] }));
+     expect(f.entryPath.startsWith(PLAT)).toBe(true);
+     expect(f.entryPath.endsWith(SPIKE_ENTRY)).toBe(true);
+     expect(f.seeds).toEqual([3, 1]);
+-    expect(sizeOf(f.inputs)).toEqual({ areaHa: 400, walledHa: 12 });
++    expect(sizeOf(f.inputs)).toEqual({ areaHa: 400, walledHa: 12, rings: { walls: 2, growth: 1.6 } });
+     expect(fixtureOf({ ...(await testConfig()), size: 'city' }).inputs).toEqual({});
+     expect(() => crossHostFixtureFrom({ id: 'x', entry: '../outside.ts', seeds: [1], stages: ['a'] }, 'x')).toThrow(/outside plat|does not exist/);
+   });
+diff --git a/plat/bench/test/determinism/support.ts b/plat/bench/test/determinism/support.ts
+index a3689c16..9f1e5a7e 100644
+--- a/plat/bench/test/determinism/support.ts
++++ b/plat/bench/test/determinism/support.ts
+@@ -3,8 +3,8 @@
+ import { CROSSHOST_LEGS, CROSSHOST_PLAT_ROOT, planCrossHostLeg, type CrossHostLegId } from '@plat/testkit';
+ import { defaultConfig, type DeterminismConfig, type SpikeSize } from '../../src/determinism/index.js';
+ 
+-/** The tests' frame: sizes/test.json's (400 ha, 12 ha walled). */
+-export const TEST_SIZE: SpikeSize = Object.freeze({ areaHa: 400, walledHa: 12 });
++/** The tests' frame: sizes/test.json's (400 ha, 12 ha walled, two walls). */
++export const TEST_SIZE: SpikeSize = Object.freeze({ areaHa: 400, walledHa: 12, rings: { walls: 2, growth: 1.6 } } as const);
+ 
+ /** The planted scratch table (plat/-relative) and its stages. */
+ export const PLANTED_ENTRY = 'bench/test/determinism/fixtures/planted-stages.ts';
+diff --git a/plat/bench/test/fusion/derive.test.ts b/plat/bench/test/fusion/derive.test.ts
+index f51eddcb..ad97c759 100644
+--- a/plat/bench/test/fusion/derive.test.ts
++++ b/plat/bench/test/fusion/derive.test.ts
+@@ -5,7 +5,7 @@
+ // leaving each walled stage against its main gates (§13.5), the lanes in a wall strip (§4.6, §13.2), the district faces
+ // the corpus bar re-runs on (read before S8, C-0067), the face counts (§12.4), the work per unit (C-0091) and the
+ // restart guard's denominator (§5.1 (1)).
+-import { stageOneReach, districtValue, type FieldsPass1, type GrowthState, type S5Record, type S8Output } from '@plat/layout';
++import { stageReach, districtValue, type FieldsPass1, type GrowthState, type S5Record, type S8Output } from '@plat/layout';
+ import type { District, Way } from '@plat/model';
+ import { bandOf, defaultBandCuts, loadWorkLimits } from '@plat/tables';
+ import { beforeAll, describe, expect, it } from 'vitest';
+@@ -38,8 +38,8 @@ describe('the fusion run’s stand-in districts (C-0034)', () => {
+     expect(s.length).toBeGreaterThan(2);
+     expect(r.faces.districts).toBe(s.length);
+     const plaza = ringCentroid(st.slice.plaza.ring);
+-    const R = stageOneReach(st);
+     const walls = wallLines(st);
++    const R = stageReach(st, walls[walls.length - 1].k);
+     expect(walls.length).toBeGreaterThanOrEqual(2);
+     const ks = new Set<number>();
+     const bands = new Set<string>();
+diff --git a/plat/bench/test/fusion/stagework.test.ts b/plat/bench/test/fusion/stagework.test.ts
+index e4229936..41f65161 100644
+--- a/plat/bench/test/fusion/stagework.test.ts
++++ b/plat/bench/test/fusion/stagework.test.ts
+@@ -131,8 +131,11 @@ describe('the watched façade against the overlay’s own charged work (a hand-b
+   });
+ });
+ 
++/** The test size as the harness's own sizes name it: they carry no walls, so the town's are the drawn ones (Q293). */
++const SIZE = { frameHa: TEST_SIZE.frameHa, walledHa: TEST_SIZE.walledHa };
++
+ describe('the per-stage work on the flat fixture (the test size, seed 1, both runs)', () => {
+-  const sizes: FusionSizes = { from: 1, seeds: 1, runs: ['fusion', 'integrated'], frameHa: TEST_SIZE.frameHa, walledHa: TEST_SIZE.walledHa };
++  const sizes: FusionSizes = { from: 1, seeds: 1, runs: ['fusion', 'integrated'], ...SIZE };
+   const ds: Derivation[] = [];
+   const recs: SeedRecord[] = [];
+   let plain: Derivation;
+@@ -163,11 +166,11 @@ describe('the per-stage work on the flat fixture (the test size, seed 1, both ru
+     harness = await fusion({ sizes, workers: 1, summary: false, timing: null });
+     // … and the same derivations watched by hand (their batches read), and one with derive's default (unwatched).
+     for (const run of ['fusion', 'integrated'] as const) {
+-      const d = derive(run, 1, { ...TEST_SIZE, watch: true, plant: liveFacesAtS6 });
++      const d = derive(run, 1, { ...SIZE, watch: true, plant: liveFacesAtS6 });
+       ds.push(d);
+       recs.push(measure(d));
+     }
+-    plain = derive('fusion', 1, TEST_SIZE);
++    plain = derive('fusion', 1, SIZE);
+   }, 900_000);
+ 
+   it('the watched façade leaves the derivation unchanged: the roots and every stage root equal an unwatched derivation’s; derive’s default stays unwatched (the timing phase’s and the profiler’s callers)', () => {
+diff --git a/plat/bench/test/fusion/support.ts b/plat/bench/test/fusion/support.ts
+index 18910a36..900441dd 100644
+--- a/plat/bench/test/fusion/support.ts
++++ b/plat/bench/test/fusion/support.ts
+@@ -1,6 +1,6 @@
+ // M0-c-06's test support: the test size of the flat fixture (C-0264 (10): a 900 ha frame, 30 ha walled — every growth
+-// stage runs, K = 3), at which one derivation takes seconds; the CITY size is the harness's run.
+-export const TEST_SIZE = Object.freeze({ frameHa: 900, walledHa: 30 });
++// stage runs, K = 3), at which one derivation takes seconds; two walls whatever the seed draws (Q293), for on 30 ha a smaller first wall grows no side street; the CITY size is the harness's run.
++export const TEST_SIZE = Object.freeze({ frameHa: 900, walledHa: 30, rings: { walls: 2, growth: 1.6 } } as const);
+ 
+ import type { SeedRecord } from '../../src/fusion/index.js';
+ 
+diff --git a/plat/docs/build/choices.md b/plat/docs/build/choices.md
+index d30fa929..3802a4f7 100644
+--- a/plat/docs/build/choices.md
++++ b/plat/docs/build/choices.md
+@@ -582,3 +582,4 @@ Columns: **id** · **date** · **seat** · **design section** · **the choice**
+ | C-0573 | 2026-12-23 | build/M0-b-02-fix-s4 (M0-b-02, flow-7 stage group S; the session's hardening round S4 of the item, J237 (2), J238, J567, for the plan-first form of S8, J824; J264 / N-58, J263 Q1 / Q6; a Claude Code cloud container — linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0) | §4.6 *Sides* and steps 1 – 7, §3.2 (8) (the division rule), §3.4 (`sideRuns`, `runTangent`); C-0044, C-0125 (6), C-0222 (2), (8), (9), C-0551 — **refines how the planner computes, not what; supersedes nothing; NO SHIFT: no plan, root, report, golden, refusal or index moves** | **The planner's loops run on scalars and flat arrays, in the old order of operations** (closes the round's LINE 1). (1) `sides.ts`'s questions over ring edges and line segments make no object. `quotient(n, d, below)` there is `ratio()`'s floor test and quotient without the result object, for a length or an area; it carries the module's one vetted division directive, and the planner's loops use it. (2) `footOn` walks a run through `RunWalk`: the kernel's `runTangent` and `pointAtLength` written on flat arrays, with a run's lengths and directions taken once. That is a second writing of `runTangent` (the kernel is another item's), held to the kernel's to the bit by a lasting test. (3) `lengthAtKept` keeps a lattice point's length along a line per ARRAY, by identity, in a WeakMap; a split street is a new array and is measured again, so nothing is ever dropped. It rests on `KerbSpine.points` never being edited in place. (4) The OBB and the canonical rings are computed once per plan (`sidesOf`). (5) Three steps are left out as unable to change an answer (the bisection at its fixed point; a straight run that does not face the leg; the segments before the one a bisection is on); none by a tolerance. **By path only**, in no index: `quotient`, `unitClamp`, `DIR_SCALE`, `sidesOf`, `lengthAtKept`. **The old form** stands frozen in `bench/test/bentcut/planner-old/` (every statement the base's) under `planner-scalars.test.ts`; both go when S8 turns to the plan-first form. Under a reduced fuzz size that test takes 2 × the size of faces a kind and the two towns at 30 ha walled; the CITY towns run at the full size. **Refusals (J264):** the item's families E_* 6 → 6, `nextRung` 2 680 → 2 680, 12 952 of 12 952 plans identical; 30 derivations with equal roots and reports. | Planning was 1.2 to 1.4 s of a warm CITY in the plan-first form, over half of it the points and tangents a foot's bisection asks for; equal bits let the change land alone. Identity is the only key that cannot go stale: a split keeps a street's ends and moves its lengths. | `bench/test/bentcut/planner-scalars.test.ts` (8 tests); `packages/layout/test/infill/planner/corner.test.ts` "is found as the definition reads, to the bit …" and "is found so at a vertex …", `ends.test.ts` "reads a split street as the new street it is …", "measures a street's portals once …", "of two spines met at one distance …", `sides.test.ts` describes *the scalar forms* and *`lengthAtKept`*; 27 mutants (`checks/M0-b-02-notes.md`, 'Hardening round S4') Renumbered from C-0554 (collision) by the session at the cloud transplant. |
+ | C-0574 | 2026-12-23 | build/M0-c-05-fix-s8 (M0-c-05, flow-7 stage group S; the session's hardening round S8 of the item, J237 (2), J238, J567, J855, J860; queue rows Q243 and Q247; J264 / N-58, J290, J263 Q1 / Q6, N-45; a Claude Code cloud container — linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0) | §4.4 S5c *Between stages* (the trim: provisional spines cut back where they first leave), *Legality* (the 30° rule); §3.6 (attraction, the placement rule and its fallback), §3.10 (clearance); C-0254 (8), C-0505 (1) — **refines C-0254 (8)'s trim in two readings of the arena; supersedes nothing; (1) NO SHIFT, (2) A DECLARED SHIFT** | **(1) The cut asks the arena what stands just beyond it (Q243).** S5c judges a step no further than the stage's boundary, so a provisional end may run across an arterial, or across another provisional end, and no junction names the place. Where another chain stands on the part to go within 2 · `attractCm` (52 cm) of the exit, the street ends on the nearest vertex such a chain stands on (a vertex of the run from which more half-edges leave than the street's own); everywhere else the cut is as before. 52 cm: S5c refuses a step within its clearance of a way at under 30°, the part beyond the boundary included, so a chain met farther than 25 cm / sin 30° = 50 cm keeps `minEdge` from the cut. Before, the kernel refused the stage's whole trim and prune (§3.10), or the cut landed metres away (§3.6's fallback). What can still refuse the batch: `E_WORK_LIMIT`, and two or more other chains on one metre of one tail (never laid by growth). **(2) The run is read from the end that stands on the vertex of the street's `from` junction (Q247)**, never by equality with, or nearness to, the recorded first point, which is the point ASKED for (the insertion may move it by up to 73.5 cm). Neither end on that vertex: `E_RUNS` counted, the street left as it stands. The record's points after a trim are the arena's chain from the T to the cut, each vertex once; a street cut on its own T has nothing left and goes whole, whatever its class. **DECLARED SHIFT, base against tree.** Flat CITY, integrated seeds 1 – 150: S5's root, and so S6's and S8's, moves in four towns (2 `way:83`, 38 `way:82`, 63 `way:88`, 138 `way:95`: the part that stood outside the boundary joined to nothing is gone, one way and two junctions fewer); S5's prune record alone in nine (11, 26, 33, 56, 57, 67, 78, 106, 140: `removedCm` and `lengthCm` of one street change places); the other 137 keep roots and records. River CITY 1 – 12: root of 1 (`way:81` goes, 82 → 81 ways), 5 (`way:87` hangs on its road again, 32.6 m) and 9 (`way:96`, 40.5 m, back on the map, 88 → 89 ways), the record alone of 3, 10, 12. The item's registered runs: plain 2, 16, 21, the record alone. S5d's rims (small fixture, stage 3 asked for four times its land, seeds 1 – 60): 18, 28, 37, 54 gain a street; 15, 43, 49 move the record; 21 loses a point written twice. Warnings through S8, in the seven towns whose root moves: the count of `W_DEEP_SPINE_REFUSED` in flat 2, 38, 138 and river 1, 5 (318 → 314, 329 → 330, 327 → 330, 363 → 350, 350 → 352), one `W_STRETCH_SHARED` fewer in flat 63 (4 218 → 4 217), none in river 9. **REFUSAL CENSUS** over the 266 runs (these and the 900 ha and small ones), stage, S5c, rim and prune: 0 → 0; `W_END_UNMARKED` unchanged. API: none moved. | LAWFUL input, OUR OWN INTERMEDIATE: MAKE-IT-SUCCEED. The arena is the only place that knows both facts: no junction record names a crossing beyond the boundary, and the record's first point need be no vertex at all; the `from` row stands wherever the insertion carried the point. Nearness fails where a street comes back beside its own T. Closes Q243 and Q247; Q264, Q276 and Q277 stay queue rows of their own. | `packages/layout/test/growth/s5cd/trim.test.ts` *the trim asks what else stands on the part it removes …* (15), *the trim reads a street from the vertex its `from` junction stands on* (12), *… on a town …* (flat CITY 2); `rim.test.ts` *a street of several steps keeps the part on its main road* (seeds 28, 54); `support.ts` `strayArms`, asked of every town the folder derives; 19 mutants, all red (`checks/M0-c-05-notes.md` 'Hardening round S8') Renumbered from C-0555 (collision) by the session at the cloud transplant. |
+ | C-0575 | 2026-12-23 | build/M0-c-04-fix-s7 (M0-c-04, flow-7 stage group S; the session's hardening round S7 of the item, leg 2 of the merged round M0-c-02 S7 → M0-c-04 S7 → M0-e-06 S5 — J789, J443, J237 (2), J238, J264 / N-58, J290, J263 Q1 / Q6; the rows Q173 with Q187 (a) (this item's reproduction, N-58), Q187 (d), and Q200 (a), (c), (g); a Claude Code cloud container — linux:Intel(R) Xeon(R) Processor @ 2.30GHz:4cpu:16gib, Node 24.12.0) | §4.4 S5a *Boundary* and *Trace*, §4b (the raised ways, M3a), §4.2 S3 (7); C-0475 (2), (3), C-0501, C-0505, C-0201 (8), C-0244 (8), C-0254 (11); notes M0-c-04 N-47, N-54, N-58, N-60 and rows 64 – 68 (section 'Hardening round S7') — **amends C-0475 (3)'s message (the text alone); NO-SHIFT: no boundary, pick, trace or strip moves; no export, index line or record member changed; the refusal census 2 before and 2 after (leg 1's 415 derivations: relief-60 coarse 151, relief-60 default 42)** | (1) **The span refusal names its milestone (Q187 (d)):** `placeGateVertices`' refusal of a boundary crossing a bridge's span with no single deck end on the stage's side (`growth/boundary.ts`) ends `…; its gate is the bridgehead on that side (N-54 (3)); the trace beneath a deck is notBuilt('M3a') (the raised ways, §4b; C-0475 (3))`, for both of its cases (0 and 2 deck ends inside: in each the wall would pass beneath the deck). 'Two gates at one bridgehead' keeps its text: C-0475 (3) does not carry it to M3a, and the trace beneath a deck would not make two gates at one point lawful. (2) **Q173's reproduction moved to commits (N-58), tests only:** the four seeds in both configurations — the handed boundary clean as before, and now the stage-2 trace commits with every gate that boundary asks for (S5b's picks among them) on the committed trace at its point, on its way; all eight at full strength, relief-60 default 118 and relief-3000 default 32 alone at reduced strength (about 18 min in all at one worker). (3) **The held enclosure's water guard pinned (N-60), tests only,** on the union field of stage 2's boundary, where the held set is recorded: the selection reaches a wet node from its banks whether it is held or not (C-0201 (8)). (4) **C-0475 (2)'s narrowing stated against the plain reading (L-0830, Q200 (g)), tests only:** stage 3's t and selection equal `stageBoundary` over stage 2's selection on the state as stage 3 begins, read from the committed boundary's own `source`, and are not those over the held enclosure; the three constants are gone (leg 1 had moved one of them, the outline, 700 → 695 points). | J290: a REFUSE with no alternative carries its numbered milestone where a user or a summary reads it. A refusal pinned on a defect another item owns is turned by that item's fix, not kept. A literal on a whole derivation moves with every upstream shift; the plain reading computed beside it does not. | `packages/layout/test/growth/s5ab/span.test.ts` "a finger of the boundary across the span …" and "a boundary crossing the span twice …" (verbatim, on the hand state; seed 151 derived once, the same text), `q173.test.ts` (8), `held-unit.test.ts`, `held.test.ts` "relief-60 default seed 13 at CITY …"; `sitefix.ts` gains the harness `deriveToS5`. Mutants, each red: ML1 (leg 1's fix reverted; 8 of 8, round S6's messages), ML2 (the milestone dropped), M9w, M9, M6, M6u, MG (a gate given another crossing's way). Renumbered from C-0506 (collision) by the session at the cloud transplant. |
++| C-0576 | 2026-12-23 | session (the switch of the rings, Q293; the seam seams-4b on M0-c-05 and M0-c-06) | §4.4 S5d, §4.5 *Bands* (the cut points), §16 M0 (c); C-0034, C-0016, C-0254 (9) – (12), C-0270 — **refines C-0034's R** | The synthetic ramp `1 − d ÷ R` reads R over the land it prices, not over stage 1 alone: `stageReach(state, k)` is the farthest vertex, from the site's centre, of the edge of the land grown by stage k (k = 1: stage 1's level set, as before; a stage without an edge stands on the one before it). S5d reads it at its own stage; the fusion run's S8 at the last walled stage, whose wall its faces lie inside. C-0034's formula, its centres and its band cuts stay. `stageOneReach` is gone. | Since a city draws its walls the first one holds half to a fifth of the walled land, and a ramp that ends there is 0 on most of the rest: on flat 1, 3 and 7 the stand-in value of 12, 21 and 19 of about 30 faces was 0, every one of them in the lowest band, and stage 2's cut points no longer split its land by the household shares. In a town with one wall nothing changes. S5d's half moves no arena: at M0 the demand is the stand-in, spread over the bands as the land is, so the bands never make a shortfall (six flat cities, S5's root equal). A caller's own demand by band would. | `packages/layout/test/growth/s5cd/capacity.test.ts` 'the ramp reaches as far as the land grown so far …' and 'stage 2’s cut points split …' (seed 1's own walls); `bench/test/fusion/derive.test.ts` 'each walled coarse face its own district …'. |
+diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
+index 3df7c9e8..85dd4410 100644
+--- a/plat/packages/kernel/src/registry/concerns.json
++++ b/plat/packages/kernel/src/registry/concerns.json
+@@ -1218,7 +1218,7 @@
+       "readers": [
+         "S2"
+       ],
+-      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id"
++      "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — three uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size. The site fixture draws them at M0 under S2's stage id"
+     },
+     {
+       "id": 95,
 diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
-index 1fc9511e..b67b04cd 100644
+index 1fc9511e..4e74cada 100644
 --- a/plat/packages/layout/src/fixtures/flat.ts
 +++ b/plat/packages/layout/src/fixtures/flat.ts
-@@ -1,8 +1,9 @@
+@@ -1,10 +1,11 @@
  // The flat fixture (M0-c-01; §16 M0 (c) "a flat synthetic site at CITY face counts"; C-0016, C-0032): a CITY frame of
  // 25 km² at aspect 1 with the 30 % margin (§1.1's rung row, through @plat/site's `siteFrame` over ladder.json), flat
  // terrain — a constant height raster through M0-m-01's Terrain record (@plat/site's `flatTerrain`), no water — the
 -// land of §12.2's CITY matched walled area, 220 ha, split by §1.1's CITY shares (C-0016: stage 1 0.55, stage 2 0.33,
 -// ribbon 0.12 of the walled 0.88 → 137.5 / 82.5 / 30 ha), and a single nucleus at the frame's centre (C-0032). The
+-// fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage id. Its tables view is, by
+-// default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
 +// land of §12.2's CITY matched walled area, 220 ha, inside one wall or two as the town's key draws them (Q293; `rings` sets
-+// them by hand; two walls grown 1.6 times are §1.1's CITY shares, C-0016: 137.5 / 82.5 ha), a ribbon of 0.12 of the whole
-+// beside the walled 0.88, and a single nucleus at the frame's centre (C-0032). The
- // fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage id. Its tables view is, by
- // default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
++// them by hand; two walls grown 1.6 times are §1.1's CITY shares, C-0016: 137.5 / 82.5 ha), and a ribbon outside
++// them, a share of the whole drawn with the walls — 0.12, §1.1's, where `rings` names none —, and a single nucleus at the
++// frame's centre (C-0032). The fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage
++// id. Its tables view is, by default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
  // `tableView(TABLE_IDS, [s6Table()])` (Q99, RL8; C-0496) — so a bare fixture and a run read one view.
-@@ -29,8 +30,8 @@ export interface FlatFixtureOptions {
+ import { CONCERNS, createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type Hash128, type LatticePoint, type Stream } from '@plat/kernel';
+ import { flatTerrain, GROUND_KEY, siteFrame, terrainParams, TERRAIN_ID } from '@plat/site';
+@@ -19,8 +20,11 @@ import type { Site, WaterPlan } from '../siting/types.js';
+  */
+ export const CITY_MATCHED_WALLED_HA = 220;
+ 
+-/** A town's walls: one, or two with the factor by which the walled land grew from the first to the second. */
+-export type Rings = { readonly walls: 1 } | { readonly walls: 2; readonly growth: number };
++/**
++ * A town's walls: one, or two with the factor by which the walled land grew from the first to the second; and the share of
++ * the whole town that stands outside the last of them (absent: the rung's `ribbonShare`).
++ */
++export type Rings = ({ readonly walls: 1 } | { readonly walls: 2; readonly growth: number }) & { readonly outside?: number };
+ 
+ /** The flat fixture's options: a smaller frame (§4.13 EP-20's capped case), another walled area, an empty water plan. */
+ export interface FlatFixtureOptions {
+@@ -29,8 +33,8 @@ export interface FlatFixtureOptions {
    /** The walled area the stage shares split (ha); default §12.2's 220. */
    walledHa?: number;
    /**
@@ -51,7 +310,51 @@ index 1fc9511e..b67b04cd 100644
     */
    rings?: Rings | 'drawn';
    /** Planned water and crossing sites (default none: the flat fixture has no water). */
-@@ -76,7 +77,7 @@ export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows
+@@ -47,26 +51,35 @@ function hectares(v: number): number {
+ }
+ 
+ /**
+- * A town's walls drawn (Q293): two uniforms of the concern `stages.rings` under S2 and the town's key, always both and in
+- * this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`. The
+- * draw reads the key alone, so a town keeps its walls whatever its size and its frame.
++ * A town's walls drawn (Q293): three uniforms of the concern `stages.rings` under S2 and the town's key, always all and
++ * in this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`, the
++ * third the share outside the last wall, even over `outsideShare`. The draw reads the key alone, so a town keeps its walls
++ * whatever its size and its frame.
+  */
+ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+-  const { oneWallShare, wallGrowth } = rows;
+-  if (oneWallShare === undefined || wallGrowth === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
++  const { oneWallShare, wallGrowth, outsideShare } = rows;
++  if (oneWallShare === undefined || wallGrowth === undefined || outsideShare === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
+   const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+   const one = s.float01() < oneWallShare;
+   const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
+-  return one ? { walls: 1 } : { walls: 2, growth };
++  const outside = outsideShare[0] + (outsideShare[1] - outsideShare[0]) * s.float01();
++  return one ? { walls: 1, outside } : { walls: 2, growth, outside };
++}
++
++/** a ÷ b for a share b in (0, 1), through the kernel's checked division (both sides × 10⁶). */
++function ratioOf(a: number, b: number): number {
++  return quot(a * 1_000_000, b * 1_000_000, 'count', 'the land outside the last wall');
+ }
+ 
+ /**
+  * The stage lands and regimes of a town with these walls, `walledHa` inside the last of them and `totalHa` in all: with one
+  * wall the core is the whole walled land; with two it is that land ÷ the growth, and the second wall takes the rest. The
+- * ribbon keeps its share of the whole.
++ * ribbon keeps its share of the whole, or with `outside` = s takes `walledHa` × s ÷ (1 − s): the walled land never moves.
+  */
+ export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows: StageRowRef): { stagesHa: number[]; regimes: string[] } {
+-  const ribbon = hectares(rows.ribbonShare * totalHa);
++  const s = rings.outside;
++  if (s !== undefined && !(s > 0 && s < 1)) throw new RangeError(`ringStages: the share outside the last wall lies between 0 and 1, got ${String(s)}`);
++  const ribbon = hectares(s === undefined ? rows.ribbonShare * totalHa : ratioOf(walledHa * s, 1 - s));
+   const last = rows.regimes[rows.regimes.length - 1];
+   if (rings.walls === 1) return { stagesHa: [hectares(walledHa), ribbon], regimes: [rows.regimes[0], last] };
+   if (!(Number.isFinite(rings.growth) && rings.growth > 1)) throw new RangeError(`ringStages: the walled land grows by a factor above 1, got ${String(rings.growth)}`);
+@@ -76,7 +89,7 @@ export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows
  
  /**
   * The flat fixture at `seed` (C-0016, C-0032): CITY, a 25 km² frame at aspect 1 with the 30 % margin, a constant height
@@ -60,7 +363,7 @@ index 1fc9511e..b67b04cd 100644
   */
  export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
    if (!Number.isSafeInteger(seed)) throw new RangeError(`flatFixture: the seed is a safe integer, got ${String(seed)}`);
-@@ -98,9 +99,8 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+@@ -98,9 +111,8 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
    if (!whole.ok) throw new RangeError('flatFixture: the walled shares sum below one basis point');
    const totalHa = whole.value;
    const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
@@ -72,6 +375,72 @@ index 1fc9511e..b67b04cd 100644
  
    const w = frame.value.widthCm;
    const h = frame.value.heightCm;
+diff --git a/plat/packages/layout/src/growth/capacity.ts b/plat/packages/layout/src/growth/capacity.ts
+index 32efe2e0..0abf1367 100644
+--- a/plat/packages/layout/src/growth/capacity.ts
++++ b/plat/packages/layout/src/growth/capacity.ts
+@@ -7,7 +7,7 @@
+ //     boundary × the widest way's declared half-width there, in the share of the face the stage's land fills), floored at
+ //     0; a reservation's face and a wall strip's face (C-0033's stand-in for S7's band) hold no built land;
+ //   * each face's band is the prosperity field at its centroid, read through an injected FieldProvider — the synthetic
+-//     ramp of C-0034 (1 − d ÷ R from the plaza, R the stage-1 level set's reach) unless the caller hands S6's driver-only
++//     ramp of C-0034 (1 − d ÷ R from the plaza, R the reach of the land grown so far, `stageReach`) unless the caller hands S6's driver-only
+ //     pass-1 field (wired by M0-c-06) — cut by provisional cut points computed as §4.5 computes the recorded bands: over
+ //     the built land grown so far (stages 1 … k), so that each band's share of it equals the band's household share;
+ //   * the land per band is compared with the stage's demand per band (S2's Σ n(c, b, k) · plotArea(c, b) · (1 + λ_b) ÷
+@@ -50,11 +50,18 @@ export function syntheticRamp(centre: XY, reachCm: number): FieldProvider {
+   });
+ }
+ 
+-/** The stage-1 level set's reach R (C-0034): the farthest outline vertex from the site's centre (cm). */
+-export function stageOneReach(state: GrowthState): number {
++/**
++ * The reach R of the ramp over the land grown by stage `k` (cm): the farthest vertex of that land's edge from the site's
++ * centre — stage 1's level set at k = 1, else stage k's own edge, a stage without one standing on the edge before it. The
++ * ramp is read over that land, so it falls to 0 at its rim and not inside it, however small the first wall is (Q293).
++ */
++export function stageReach(state: GrowthState, k: number): number {
++  if (!(Number.isInteger(k) && k >= 1 && k <= state.stages.length)) throw new RangeError(`stageReach: k is a stage 1 … ${String(state.stages.length)}, got ${String(k)}`);
++  let edge: readonly XY[] = state.slice.levelSet.outline;
++  for (let j = 2; j <= k; j += 1) edge = state.stages[j - 1].boundary?.set.outline ?? edge;
+   const c = state.slice.site.centre;
+   let r = 0;
+-  for (const q of state.slice.levelSet.outline) r = Math.max(r, Math.sqrt((q.x - c.x) * (q.x - c.x) + (q.y - c.y) * (q.y - c.y)));
++  for (const q of edge) r = Math.max(r, Math.sqrt((q.x - c.x) * (q.x - c.x) + (q.y - c.y) * (q.y - c.y)));
+   return r;
+ }
+ 
+@@ -216,7 +223,7 @@ export function capacityCheck(stage: StageRef, demand?: CapacityDemand, opts: {
+   const { state, k } = stage;
+   const gs = state.stages[k - 1];
+   if (gs === undefined || gs.k !== k) throw new RangeError(`capacityCheck: stage ${String(k)} has no S5a / S5b record`);
+-  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageOneReach(state));
++  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageReach(state, k));
+   const lattice = state.slice.lattice;
+   const kernel = state.kernel;
+   const key = state.key;
+@@ -414,7 +421,7 @@ export interface CapacityOptions extends StreetGrowOptions, GrowthRuleOptions {
+ export function capacityStep(state: GrowthState, k: number, streams: GrowthStreams, opts: CapacityOptions = {}): KernelResult<S5dRecord> {
+   const gs = state.stages[k - 1];
+   if (gs === undefined || gs.k !== k) throw new RangeError(`capacityStep: stage ${String(k)} has no S5a / S5b record`);
+-  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageOneReach(state));
++  const field = opts.field ?? syntheticRamp(state.slice.site.centre, stageReach(state, k));
+   const check = capacityCheck({ state, k }, opts.demand, { field });
+   const base = { k, check, extraCm2: 0, boundary: null, rim: null, rimPrune: null, after: null };
+   if (!check.short) return ok({ ...base, topUp: 'none', shortfallCm2: check.shortfallCm2, rungs: [] });
+diff --git a/plat/packages/layout/src/growth/index.ts b/plat/packages/layout/src/growth/index.ts
+index ee7b183c..46a45865 100644
+--- a/plat/packages/layout/src/growth/index.ts
++++ b/plat/packages/layout/src/growth/index.ts
+@@ -54,7 +54,7 @@ export type {
+ } from './prune.js';
+ // S5d's capacity check and the whole S5 run (./capacity.ts)
+ export {
+-  CAPACITY_TOLERANCE, capacityCheck, capacityStep, runS5, s5dStage, stageOneReach, standInDemand,
++  CAPACITY_TOLERANCE, capacityCheck, capacityStep, runS5, s5dStage, stageReach, standInDemand,
+   syntheticRamp
+ } from './capacity.js';
+ export type {
 diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
 index d44cf730..fc439d14 100644
 --- a/plat/packages/layout/src/pipeline/base.ts
@@ -326,9 +695,18 @@ index ede19613..4290ee6f 100644
  
  /** A fixture at the site harness's test size: M0-x-04's 900 ha frame with 30 ha walled (C-0264 (10); C-0271 (3)). */
 diff --git a/plat/packages/layout/test/growth/s5cd/capacity.test.ts b/plat/packages/layout/test/growth/s5cd/capacity.test.ts
-index f62f05bd..e4f7836e 100644
+index f62f05bd..7e3d6e71 100644
 --- a/plat/packages/layout/test/growth/s5cd/capacity.test.ts
 +++ b/plat/packages/layout/test/growth/s5cd/capacity.test.ts
+@@ -8,7 +8,7 @@ import { STAGES, type StageId } from '@plat/kernel';
+ import { lineageHash } from '@plat/model';
+ import { loadTable } from '@plat/tables';
+ import { flatFixture } from '../../../src/index.js';
+-import { capacityCheck, capacityStep, stageOneReach, syntheticRamp, type CapacityDemand } from '../../../src/growth/capacity.js';
++import { capacityCheck, capacityStep, stageReach, syntheticRamp, type CapacityDemand } from '../../../src/growth/capacity.js';
+ import { growthStart, mainRoadsStep, mainRoadStream, traceStep, type GrowthState } from '../../../src/growth/index.js';
+ import { acceptedStreets, growthRecord, growthStageLineage, growthStep, growthStreams, keepRecord, type GrownStreet, type GrowthStreams } from '../../../src/growth/proposals.js';
+ import { pruneAndTrim } from '../../../src/growth/prune.js';
 @@ -17,12 +17,12 @@ import { baseRun, fixtureGrown, SMALL } from './support.js';
  const SHARES = ['squalid', 'poor', 'modest', 'comfortable', 'prosperous', 'rich'].map((b) => loadTable('bands').num(b, 'share'));
  
@@ -344,16 +722,61 @@ index f62f05bd..e4f7836e 100644
    const state = growthStart({ slice: b.slice, commit: b.commit, s4: b.s4, kernel: b.k });
    const mainroad = mainRoadStream(b.slice);
    const streams = growthStreams(b.slice);
-@@ -90,7 +90,8 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
+@@ -66,8 +66,8 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
+ 
+   it('faces: built land = land − reserve, floored at 0; a reservation or a wall strip holds none; the bands from the centroid', { timeout: 240_000 }, () => {
+     const g = fixtureGrown(1, SMALL);
+-    const field = syntheticRamp(g.site.centre, stageOneReach(g.run.state));
+     for (const d of g.run.capacity) {
++      const field = syntheticRamp(g.site.centre, stageReach(g.run.state, d.k));
+       let built = 0;
+       for (const f of d.check.faces) {
+         expect(f.builtCm2).toBeGreaterThanOrEqual(0);
+@@ -89,10 +89,30 @@ describe('the plain fixture takes no top-up (the stand-in demand, C-0016)', () =
+     expect(g.run.capacity[1].check.faces.some((f) => f.reserved === 'strip')).toBe(true);
    });
  
++  it('the ramp reaches as far as the land grown so far: no built face of a walled stage is priced at 0, however small the first wall (Q293)', { timeout: 240_000 }, () => {
++    const g = fixtureGrown(1, { ...SMALL, rings: { walls: 2, growth: 4 } });
++    const { state } = g.run;
++    const far = (edge: readonly { x: number; y: number }[]): number => Math.max(...edge.map((q) => Math.hypot(q.x - g.site.centre.x, q.y - g.site.centre.y)));
++    expect(stageReach(state, 1)).toBeCloseTo(far(g.slice.levelSet.outline), 6);
++    for (const k of [2, 3]) {
++      expect(stageReach(state, k)).toBeCloseTo(far(state.stages[k - 1].boundary!.set.outline), 6);
++      expect(stageReach(state, k)).toBeGreaterThan(stageReach(state, k - 1));
++    }
++    // Stage 3 has no wall: its faces run on to the frame, and their centroids with them, so nothing is said of it.
++    const built = g.run.capacity[1].check.faces.filter((f) => f.builtCm2 > 0);
++    expect(built.length).toBeGreaterThan(2);
++    for (const f of built) expect(f.value).toBeGreaterThan(0);
++    expect(() => stageReach(state, 0)).toThrow(RangeError);
++    expect(() => stageReach(state, 4)).toThrow(RangeError);
++  });
++
    it('stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far)', { timeout: 240_000 }, () => {
--    const g = fixtureGrown(1, {});
-+    // The first wall at 0.55 of the land: the stand-in field ends at its reach, and a smaller one leaves stage 2 on one value.
-+    const g = fixtureGrown(1, { rings: { walls: 2, growth: 1.6 } });
++    // seed 1's own walls: the land inside the second is twice the first's, where a ramp over the first alone is 0 on most of it
+     const g = fixtureGrown(1, {});
      const [d1, d2] = g.run.capacity;
-     const faces = [...d1.check.faces, ...d2.check.faces].filter((f) => f.builtCm2 > 0);
+-    const faces = [...d1.check.faces, ...d2.check.faces].filter((f) => f.builtCm2 > 0);
++    // stage 1's record prices its faces over its own reach: here all of them over stage 2's, as its cut points do
++    const field = syntheticRamp(g.site.centre, stageReach(g.run.state, 2));
++    const faces = [...d1.check.faces, ...d2.check.faces].filter((f) => f.builtCm2 > 0).map((f) => ({ ...f, value: field.prosperityAt(f.centroid) }));
      const total = faces.reduce((a, f) => a + f.builtCm2, 0);
+     const largest = Math.max(...faces.map((f) => f.builtCm2));
+     let cum = 0;
+diff --git a/plat/packages/layout/test/growth/s5cd/growth.test.ts b/plat/packages/layout/test/growth/s5cd/growth.test.ts
+index 8cee4678..e2fa4981 100644
+--- a/plat/packages/layout/test/growth/s5cd/growth.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/growth.test.ts
+@@ -428,7 +428,7 @@ describe('the growth index names its exports', () => {
+       'correlationOf', 'crossingMatrix', 'growStreets', 'growthArea', 'growthBatch', 'growthRecord', 'growthRules', 'growthStageLineage', 'growthStart',
+       'growthStep', 'growthStreams', 'headingModel', 'headingStep', 'idNumber', 'initialCurvature', 'insertOnOutline', 'joinState', 'keepRecord', 'landOf',
+       'legal', 'lineAngle', 'mainRoadCount', 'mainRoadStream', 'mainRoadsStep', 'outlineMeasures', 'pruneAndTrim', 'resettleT', 'ringMask', 'runS5',
+-      'runS5ab', 's5aStage', 's5bStage', 's5bWorkLimit', 's5cStage', 's5dStage', 'spawnPrimaries', 'squareGates', 'stageBoundary', 'stageOneReach',
++      'runS5ab', 's5aStage', 's5bStage', 's5bWorkLimit', 's5cStage', 's5dStage', 'spawnPrimaries', 'squareGates', 'stageBoundary', 'stageReach',
+       'stageWalled', 'standInDemand', 'streetOrigin', 'syntheticRamp', 'traceStage', 'traceStage1', 'traceStep', 'unionField', 'wallClearance', 'wayLines',
+       'withPins', 'wrapAngle',
+     ]);
 diff --git a/plat/packages/layout/test/growth/s5cd/prune.test.ts b/plat/packages/layout/test/growth/s5cd/prune.test.ts
 index a0e7fa6c..0dab1881 100644
 --- a/plat/packages/layout/test/growth/s5cd/prune.test.ts
@@ -522,7 +945,7 @@ index 1003d1d6..61729fa2 100644
      expect(s.threshold.capped).toBe(true);
      expect(s.threshold.shortfallCm2).toBeGreaterThan(0);
 diff --git a/plat/packages/layout/test/siting/rings.test.ts b/plat/packages/layout/test/siting/rings.test.ts
-index 01c00a2f..c234ed3a 100644
+index 01c00a2f..b0fd845a 100644
 --- a/plat/packages/layout/test/siting/rings.test.ts
 +++ b/plat/packages/layout/test/siting/rings.test.ts
 @@ -1,5 +1,5 @@
@@ -548,6 +971,103 @@ index 01c00a2f..c234ed3a 100644
      }
    });
  
+@@ -62,6 +64,28 @@ describe("the walls drawn by the town's key", () => {
+     expect([1, 2, 3, 4, 5, 6, 7, 8].map((s) => say(drawRings(keyOf(s), ROWS)))).toEqual(['2.0785', 'one', '4.0348', 'one', 'one', '4.1825', '4.0456', '2.1362']);
+   });
+ 
++  it('the share outside the last wall: even over its range, the walls where they were, the walled land untouched', { timeout: 60_000 }, () => {
++    const N = 10_000;
++    const sum = [0, 0];
++    const n = [0, 0];
++    for (let seed = 1; seed <= N; seed += 1) {
++      const r = drawRings(keyOf(seed), ROWS);
++      const s = r.outside as number;
++      expect(s >= 0.05 && s < 0.25).toBe(true);
++      sum[r.walls - 1] += (s - 0.05) / 0.2;
++      n[r.walls - 1] += 1;
++    }
++    // One range whatever the walls: each half of the towns has its middle at the middle of it.
++    for (const k of [0, 1]) expect(Math.abs(sum[k] / n[k] - 0.5)).toBeLessThan(0.02);
++    for (const rings of [{ walls: 1 }, { walls: 2, growth: 3 }] as Rings[]) for (const outside of [0.05, 0.12, 0.25]) {
++      const drawn = ringStages({ ...rings, outside }, 220, 250, ROWS).stagesHa;
++      const plain = ringStages(rings, 220, 250, ROWS).stagesHa;
++      expect(drawn.slice(0, -1)).toEqual(plain.slice(0, -1));
++      expect(drawn[drawn.length - 1]).toBeCloseTo((220 * outside) / (1 - outside), 5);
++    }
++    for (const outside of [0, 1, -0.1, Number.NaN]) expect(() => ringStages({ walls: 1, outside }, 220, 250, ROWS)).toThrow(/lies between 0 and 1/);
++  });
++
+   it("is the town's own whatever its size and its frame, and the run's as the bare fixture's", { timeout: 60_000 }, () => {
+     for (const seed of [1, 2, 3, 4, 5, 6]) {
+       const r = drawRings(keyOf(seed), ROWS);
+diff --git a/plat/packages/tables/data/ladder.json b/plat/packages/tables/data/ladder.json
+index 55e3f083..bd16416a 100644
+--- a/plat/packages/tables/data/ladder.json
++++ b/plat/packages/tables/data/ladder.json
+@@ -51,6 +51,7 @@
+       "stageRows.regimes": {"value": ["dense_core", "walled_rings", "ribbon"], "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "stageRows.oneWallShare": {"value": 0.3333333333333333, "unit": "share", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/); one third to the last bit of a double"},
+       "stageRows.wallGrowth": {"value": [2, 5], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/)"},
++      "stageRows.outsideShare": {"value": [0.05, 0.25], "unit": "share", "provenance": "own", "calibratable": false, "note": "the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)"},
+       "budgets": {"value": "budgets.CITY", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "granularity.frontageScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+       "granularity.depthScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+diff --git a/plat/packages/tables/src/loader/ladder.ts b/plat/packages/tables/src/loader/ladder.ts
+index 2185d2fc..e540c371 100644
+--- a/plat/packages/tables/src/loader/ladder.ts
++++ b/plat/packages/tables/src/loader/ladder.ts
+@@ -29,6 +29,8 @@ export interface StageRowRef {
+   oneWallShare?: number;
+   /** With two walls, the least and the largest factor by which the walled land grew between them (CITY alone). */
+   wallGrowth?: readonly [number, number];
++  /** The least and the largest share of the whole town outside its last wall, drawn with the walls (CITY alone). */
++  outsideShare?: readonly [number, number];
+ }
+ 
+ /** A row key of the budget register (§12.10; M1 — the register itself is not built at M0). */
+@@ -146,6 +148,7 @@ export function rungProfile(rung: Rung, table?: Table): RungProfile {
+       regimes: t.strs(rung, 'stageRows.regimes'),
+       ...(t.has(rung, 'stageRows.oneWallShare') ? { oneWallShare: t.num(rung, 'stageRows.oneWallShare') } : {}),
+       ...(t.has(rung, 'stageRows.wallGrowth') ? { wallGrowth: t.pair(rung, 'stageRows.wallGrowth') } : {}),
++      ...(t.has(rung, 'stageRows.outsideShare') ? { outsideShare: t.pair(rung, 'stageRows.outsideShare') } : {}),
+     },
+     budgets: t.str(rung, 'budgets'),
+     granularity: {
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index cf67ef76..c577333f 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -1,7 +1,7 @@
+ {
+   "ladder.json": {
+     "version": 1,
+-    "sha256": "28fafcba4cdab352638afeb0f65aa1d0065f440dc62752e6cce59f2b28936fe8"
++    "sha256": "192105c626b33eae18d475bc18cdb87a017234f1163fff53784c8be06d2e4d14"
+   },
+   "granularity.json": {
+     "version": 1,
+diff --git a/plat/packages/tables/test/loader/ladder.test.ts b/plat/packages/tables/test/loader/ladder.test.ts
+index 5b79bcb4..14d8b420 100644
+--- a/plat/packages/tables/test/loader/ladder.test.ts
++++ b/plat/packages/tables/test/loader/ladder.test.ts
+@@ -45,7 +45,7 @@ describe("ladder.json's three base rows", () => {
+     expect(city.populationBand).toEqual([10000, 30000]);
+     expect(city.populationTarget).toBe(20000);
+     expect(city.frameAreaKm2AtTarget).toBe(25);
+-    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5] });
++    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5], outsideShare: [0.05, 0.25] });
+     expect(city.granularity.frontageScale).toBe(1);
+     expect(city.greenery).toEqual({ parkPer1000Scale: 1, edgeGreenProb: 0.6, privateGreenShift: 0 });
+     expect(city.matched).toEqual({ mfcgSize: 80, ftgSize: 'BIG_CITY' });
+@@ -57,7 +57,7 @@ describe("ladder.json's three base rows", () => {
+     expect(metro.stageRows.walledShares).toEqual([0.3, 0.3, 0.28]);
+     expect(metro.stageRows.regimes).toEqual(['dense_core', 'walled_rings', 'walled_rings', 'ribbon']);
+     // The walls' draw is CITY's: the other rungs' rows carry neither cell.
+-    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare' in s, 'wallGrowth' in s]).toEqual([false, false]);
++    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare', 'wallGrowth', 'outsideShare'].filter((c) => c in s)).toEqual([]);
+     expect(metro.granularity.frontageScale).toBe(0.9);
+     expect(metro.granularity.depthScale).toBe(0.95);
+     expect(metro.granularity.joinMaxDelta.rich).toBe(1);
 diff --git a/plat/packages/testkit/src/edge/chain.ts b/plat/packages/testkit/src/edge/chain.ts
 index 1a8b9d8e..ae1b4223 100644
 --- a/plat/packages/testkit/src/edge/chain.ts
@@ -646,3 +1166,35 @@ index 0ff7d12c..c99691cd 100644
  }
  
  /** A valley running north to south: 2 % fall southward from 50 m, a trough 6 m deep and 600 m across along x = 0. */
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/bar.ts b/plat/packages/testkit/test/layout/growth-s5cd/bar.ts
+index ab6e5f7b..f23816cb 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/bar.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/bar.ts
+@@ -24,9 +24,11 @@ export interface BarRow {
+ export function barSeed(seed: number): BarRow {
+   const r = fixtureRun(seed);
+   // No restart path: each sub-step once per stage, at most one top-up per stage.
+-  expect(r.run.growth.map((g) => g.k)).toEqual([1, 2, 3]);
+-  expect(r.run.prune.map((g) => g.k)).toEqual([1, 2, 3]);
+-  expect(r.run.capacity.map((g) => g.k)).toEqual([1, 2, 3]);
++  // every stage of the town: three with two walls, two with one (Q293)
++  const stages = r.run.state.slice.site.land.stagesHa.map((_, i) => i + 1);
++  expect(r.run.growth.map((g) => g.k)).toEqual(stages);
++  expect(r.run.prune.map((g) => g.k)).toEqual(stages);
++  expect(r.run.capacity.map((g) => g.k)).toEqual(stages);
+   for (const d of r.run.capacity) expect(d.rungs.filter((x) => x.rung === 'top_up').length).toBeLessThanOrEqual(1);
+   for (const g of r.run.growth) expect(g.batchRefused).toBeUndefined();
+   for (const p of r.run.prune) expect(Object.keys(p.refused).filter((k) => k.startsWith('batch:'))).toEqual([]);
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts b/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
+index a1da8b07..c6a18ac8 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
+@@ -11,7 +11,7 @@ import { GROUND } from './support.js';
+ 
+ /** The small town's arena before S5c of stage 1 (as chunks), its area and its slice. */
+ function before(seed: number): { chunks: ReturnType<typeof encodeArena>; area: GrowthArea; slice: S3Slice } {
+-  const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 60 });
++  const site = flatFixture(seed, { frameAreaHa: 400, walledHa: 60, rings: { walls: 2, growth: 1.6 } });
+   const slice = s3Slice(site);
+   const plat = createPlat(GROUND, site.frame);
+   attachIndex(plat, { gridCellCm: 5000 });

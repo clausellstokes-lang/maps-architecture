@@ -1,7 +1,7 @@
 {
  "parent": "session_01FE9mEvMuSm9X13Ukybgpbt",
  "design_branch": "claude/great-galileo-b4mzbq",
- "silent_minutes": 90,
+ "silent_minutes": 50,
  "terminal_minutes": 45,
  "runs_note": "compute children (tools/session/gates/run-child.md) at wip/seed-router @ 00a132cf; no lanes; each reports by message and a long run also pushes wip/run-<name>; the watch does not read them",
  "children": [
@@ -620,7 +620,7 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "READER (12:12Z): the rings' switch is written (07cc4d03); now the reach of the wealth ramp and the share outside into seams-4b, the two cells and the concern as seams-7, then LINE 3 of M0-c-04 S10 read and built from its text alone",
+   "round": "READER: the wealth ramp's reach and the share outside stand in seams-4b, the concern and two cells in seams-7 (12:30Z); now LINE 3 of M0-c-04 S10, read and built from its text alone",
    "lanes": []
   },
   {
@@ -640,7 +640,8 @@
    "round": "M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321)",
    "lanes": [
     "build/M0-c-01-fix-s9"
-   ]
+   ],
+   "state": "rests: its build seat hung on a held-back command (11:34Z to 12:26Z); snapshot 7ef010b8, results on wip/child-c01s9-runs; the round starts again after the reset (same arguments, NEXT 14)"
   },
   {
    "letter": "GK",
