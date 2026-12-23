@@ -47,6 +47,32 @@ tests (J176: calibrate 3, host 2); (g) Q202. **Read: no red is the landings'.**
 
 **Read: declared reds only.**
 
+## index2 @ 4e0feb2e: M0-e-04 S6, M0-x-04 S4, M0-a-03 S2 (2026-12-23, two halves, `linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib`)
+
+| step | half 1 (seed 1797986233) | half 2 (seed 1797985767) |
+|---|---|---|
+| install, build | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 119 hits, 119 allowed; 524 records, 2 171 paths | in half 1 |
+| NEAR | 21 files, 216 passed | in half 1 |
+| RELATED | 265 files, 4 074 of 4 080 passed, 6 red: Q152 (closing twice, hardening-s15, restage twice), the canary | 264 files, 4 117 of 4 119 passed, 1 skipped, 1 red: Q152 (dryrun) |
+| SCANS | 11 files, 85 of 90 passed, 5 red: J176 | 11 files, 112 passed |
+| FULL-ONLY | 32/32, 4/4, 25/25, s5-commits 8/8, representation 2/2 | 32/32, 4/4, 25/25, s5-later-rungs 0/7: Q202 |
+
+**Read: declared reds only.**
+
+## main4 @ e3537513: M0-b-02 S3, M0-d-04 S4, M0-c-03 S5, session/s1-speed-1 (landings 110 to 112; 2026-12-23, two halves, `linux:Intel(R) Xeon(R) Processor @ 2.30GHz:4cpu:16gib` and `@ 2.10GHz`)
+
+| step | half 1 (seed 1797989747) | half 2 (seed 1797989282, 2 launches) |
+|---|---|---|
+| install, build | 0, 0 | 0, 0 |
+| lint, scan, verify | 0; 119 hits, 119 allowed; 527 records, 2 183 paths | in half 1 |
+| NEAR | 64 files, 821 passed | in half 1 |
+| RELATED | 244 files, 3 826 of 3 831 passed, 1 skipped, 4 red: the canary, Q152 (closing twice, dryrun) | 244 files, 3 767 of 3 770 passed, 3 red: Q152 (hardening-s15, restage twice) |
+| SCANS | 12 files, 127 of 132 passed, 5 red: J176 (calibrate 3, host 2) | 11 files, 81 passed |
+| FULL-ONLY | 32/32, 4/4, 25/25, s5-commits 8/8, representation 2/2 | 32/32, 4/4, 25/25, s5-later-rungs 0/7: Q202 |
+
+**Read: declared reds only.** From e3537513 to b65b65aa only documents and tools changed, so the reading holds for b65b65aa.
+
 ## Small gates run beside the managing session (lint, build, the whole `landed:verify`, then the named tests at full strength, one worker a part)
 
 | commit | what | tests | outcome |

@@ -1,0 +1,85 @@
+--- a/packages/kernel/src/faces/split.ts
++++ b/packages/kernel/src/faces/split.ts
+@@ -13,14 +13,14 @@
+ // A judged cut comes back from the insertion unbent — every consecutive pair of its points joined by one edge — or the
+ // op refuses E_NOT_TWO_CROSSINGS with the insertion undone (its own savepoint, taken once the cut is judged), never a
+ // throw (C-0214 (2)).
+-import { faceHoles, isFaceLive, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
++import { faceHoles, faceWalk, isFaceLive, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
+ import { chainJournal, insertChain } from '../insert/index.js';
+ import { err, ok, type KernelResult } from '../num/index.js';
+ import { recordLeftOf } from '../tx/relevel.js';
+ import { check, type OpenTx } from '../tx/state.js';
+ import type { Overlay } from '../tx/types.js';
+ import type { Level, LatticePoint } from '../types/index.js';
+-import { comparePoints, cutRows, enter, halfEdgeFromTo, opSave, planCut, regionOf, refuse, rollback, type CutPlan, type Region } from './common.js';
++import { compareFaceKeys, comparePoints, cutRows, enter, halfEdgeFromTo, opSave, planCut, regionOf, refuse, rollback, type CutPlan, type OpSavepoint, type Region } from './common.js';
+ import { setFacesOuter } from '../arena/write.js';
+ 
+ /** Options of the partitioners that insert a cut: the face's level when coarser than the batch's (an own child), the rows. */
+@@ -125,16 +125,15 @@
+ /**
+  * The cut inserted (the door) and its first half-edge along the directed cut; the record's stored half-edge put back on a
+  * refusal. The cut must come back unbent: each judged point where it was judged and each consecutive pair joined by
+- * one edge. Where it does not — an attraction the contact decision did not foresee — the op refuses
+- * E_NOT_TWO_CROSSINGS (§3.6 (2): "never lets attraction bend a cut into a pinch") rather than throw; with `atomic` the
+- * insertion is undone here (an op savepoint taken after the judgement, so a cut refused by the judgement costs none),
+- * else the caller's own savepoint undoes it (radialSplit, ringBand). C-0214.
++ * one edge of the insertion's own. Where it does not — an attraction the contact decision did not foresee, an end that
++ * found no clear place on its edge (Q283) — the op refuses E_NOT_TWO_CROSSINGS (§3.6 (2): "never lets attraction bend a
++ * cut into a pinch") rather than throw; the insertion is undone to `save` (an op savepoint taken after the judgement, so
++ * a cut refused by the judgement costs none), or, where that is null, by the caller's own (connectHole's in ringBand). C-0214.
+  */
+-function insertCut(t: OpenTx, r: Region, plan: CutPlan, rows: readonly RoleRow[], keeper: HalfEdgeId | null, atomic: boolean): KernelResult<HalfEdgeId> {
++function insertCut(t: OpenTx, r: Region, plan: CutPlan, rows: readonly RoleRow[], keeper: HalfEdgeId | null, save: OpSavepoint | null): KernelResult<HalfEdgeId> {
+   const p = t.plat;
+   const F = p.faces[r.level];
+   const stored = r.record >= 0 ? F.outer[r.record] : -1;
+-  const save = atomic ? opSave(t) : null;
+   if (r.record >= 0 && keeper !== null) setFacesOuter(p, r.level, r.record, keeper);
+   const made = chainJournal(t).newPairs;
+   const from = made.length;
+@@ -195,11 +194,31 @@
+     return refuse('E_HOLE_CONTACT', 'the cut joins two rings of the face: a slit, connectHole\'s (§3.6 (4))');
+   }
+   const keeper = r.record >= 0 ? keeperHalf(p, r, plan.value) : null;
+-  const h = insertCut(t, r, plan.value, rows, keeper, atomic);
++  const save = atomic || r.record >= 0 ? opSave(t) : null;
++  let h = insertCut(t, r, plan.value, rows, keeper, save);
+   if (!h.ok) return refuse(h.code, h.detail);
+-  const left = recordLeftOf(t, r.level, h.value);
+-  const right = recordLeftOf(t, r.level, h.value ^ 1);
++  let left = recordLeftOf(t, r.level, h.value);
++  let right = recordLeftOf(t, r.level, h.value ^ 1);
+   check(left >= 0 && right >= 0 && left !== right, 'a judged cut splits its face in two');
++  if (save !== null && (left === r.record || right === r.record)) {
++    const other = left === r.record ? right : left;
++    if (compareFaceKeys(p, r.level, r.record, other) > 0) {
++      // C-0192: the record stays with the part of the smaller key. `keeperHalf` reads the ring as the cut was judged; where
++      // the insertion landed otherwise, the half is read from what it left: a half-edge of the ring as it stood that
++      // lies on that part now (the lowest slot), and the cut is inserted once more with the record stored there.
++      const stood = new Set<HalfEdgeId>(r.rings[0]);
++      const there = faceWalk(p, r.level, other)[0].filter((g) => stood.has(g));
++      if (there.length > 0) {
++        rollback<null>(t, save, err<null>('E_NOT_TWO_CROSSINGS', ''));
++        // The work of the first insertion stays charged, so this one may pass the batch's limit: refused like any other.
++        h = insertCut(t, r, plan.value, rows, Math.min(...there), atomic ? opSave(t) : null);
++        if (!h.ok) return refuse(h.code, h.detail);
++        left = recordLeftOf(t, r.level, h.value);
++        right = recordLeftOf(t, r.level, h.value ^ 1);
++        check(left >= 0 && right >= 0 && left !== right, 'a judged cut splits its face in two');
++      }
++    }
++  }
+   return ok([left, right], h.warnings);
+ }
+ 
+@@ -228,7 +247,7 @@
+     return refuse('E_HOLE_CONTACT', 'the cut does not join the outer ring to a hole (§3.6 (4))');
+   }
+   const holesBefore = r.record >= 0 ? faceHoles(p, r.level, r.record).length : r.rings.length - 1;
+-  const h = insertCut(t, r, plan.value, rows, null, atomic);
++  const h = insertCut(t, r, plan.value, rows, null, atomic ? opSave(t) : null);
+   if (!h.ok) return refuse(h.code, h.detail);
+   const left = recordLeftOf(t, r.level, h.value);
+   check(left >= 0 && left === recordLeftOf(t, r.level, h.value ^ 1), 'a slit leaves one face on both sides of the cut');

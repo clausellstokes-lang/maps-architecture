@@ -1,0 +1,12 @@
+J1 x=1970 proof subdivision clearance: the vertex (1950, 1023) stands within minEdge of an edge it does not meet at the edge (1970, 1000 | load E_INVARIANT subdivision clearance: the vertex (1950, 1023) stands within minEdge of an edge it does not meet at the edge (1970, 1000)–(1000, 1000) | problems []
+J1 square alone x=1970 proof ok | load COMMITTED | problems ["vertex (1950, 1023) stands within minEdge of edge (1970, 1000)–(1000, 1000)"]
+J1 x=1500 proof ok | load COMMITTED | problems []
+W3 [[4000,2000],[3000,2087]] x=3974 y=2003 chain true proof ok | load COMMITTED | problems ["edges (0, 2000)–(3974, 2003) and (4000, 2000)–(3000, 2087) cross","edges (4000, 2000)–(3000, 2087) and (3974, 0)–(3974, 2003) cross"]
+W3 [[0,2000],[1000,2087]] x=26 y=2003 chain true proof ok | load COMMITTED | problems ["edges (0, 2000)–(1000, 2087) and (4000, 2000)–(26, 2003) cross","edges (0, 2000)–(1000, 2087) and (26, 0)–(26, 2003) cross"]
+W3 [[4000,2000],[3000,2100]] x=3970 y=2003 chain true proof ok | load COMMITTED | problems ["edges (0, 2000)–(3970, 2003) and (4000, 2000)–(3000, 2100) cross","edges at (4000, 2000) overlap","edges (4000, 2000)–(3000, 2100) and (3970, 0)–(3970, 2003) cross"]
+W3 [[4000,2000],[3000,2100]] x=3970 y=2002 chain true proof ok | load COMMITTED | problems []
+W3 [[0,2000],[1000,2100]] x=30 y=2003 chain true proof ok | load COMMITTED | problems ["edges at (0, 2000) overlap","edges (0, 2000)–(1000, 2100) and (4000, 2000)–(30, 2003) cross","edges (0, 2000)–(1000, 2100) and (30, 0)–(30, 2003) cross"]
+BM drop '': B1 2003 proved ok  | B1 2002 proved ok  | B2 proved ok  | B3 proved ok  | square proved ok 
+BM drop 'ends': B1 2003 proved ok  | B1 2002 proved ok  | B2 proved ok  | B3 proved ok  | square proved ok 
+BM drop 'pieces': B1 2003 proved ok  | B1 2002 proved ok  | B2 proved ok  | B3 proved ok  | square proved ok 
+BM drop 'new': B1 2003 proved ok  | B1 2002 proved ok  | B2 proved ok  | B3 proved ok  | square proved ok 

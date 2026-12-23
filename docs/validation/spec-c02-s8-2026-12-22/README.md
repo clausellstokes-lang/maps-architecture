@@ -1,5 +1,8 @@
 # M0-c-02 S8 — the first wall two lawful towns could not build: what was measured, what the draft holds (child FF, 2026-12-22)
 
+> **Taken over by child FZ, 2026-12-23.** The two rounds now carry rows Q280 and Q244's figures (line 7), a new line 8 (a later wall's strips read the standing road) and a new line 9 (the guard). `make-round.py` calls `amend.py`, which holds every change.
+> What was measured for them, the check against the work in flight, the loans and the open questions: `../spec-strips-2026-12-23/README.md`. The text below is child FF's and is unchanged.
+
 **Both towns build once four statements are repaired, and none of the repairs is an M1 rung.** Three of the four are M0-c-02's own. The fourth places
 a gate and is M0-c-01's, so there are two entries. The one F-WALL refusal S7 kept as "later rungs, M1" (seed 42) is ours as well and goes with them.
 

@@ -1,0 +1,22 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { deserialize } from 'node:v8';
+import { zstdDecompressSync } from 'node:zlib';
+import { attachIndex, createKernel, decodeArena, isVertexLive, isHalfEdgeLive, dest, rowsOn, rowKey } from '@plat/kernel';
+import { tableView } from '@plat/tables';
+import { traceBase } from 'PLAT/packages/layout/src/enceinte/trace.ts';
+export function arenaDump(p: any) {
+  const V: any[] = [], E: any[] = [];
+  for (let v = 0; v < p.slots.vertex.top; v++) if (isVertexLive(p, v)) V.push([p.vertices.x[v], p.vertices.y[v], rowsOn(p, 'vertex', v).map((r: any) => { const k = rowKey(p, r); return `${k.role}/${k.entity}/${k.ordinal}`; })]);
+  for (let h = 0; h < 2 * p.slots.pair.top; h += 2) if (isHalfEdgeLive(p, h)) { const a = p.halfEdges.origin[h], b = dest(p, h); E.push([p.vertices.x[a], p.vertices.y[a], p.vertices.x[b], p.vertices.y[b], p.halfEdges.level[h >> 1], rowsOn(p, 'edge', h).map((r: any) => { const k = rowKey(p, r); return `${k.role}/${k.entity}`; })]); }
+  return { V, E };
+}
+export function replay(file: string, hook?: (t: string, d: any) => void) {
+  const o: any = deserialize(zstdDecompressSync(readFileSync(file)));
+  const chunks = o.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(c.bytes) }));
+  const p = decodeArena(chunks, o.key); if (!p.ok) throw new Error(p.detail);
+  attachIndex(p.value, { gridCellCm: 5000 });
+  const kernel = createKernel(new Map([[o.key, p.value]]) as any, { spineWidths: () => null, env: { rankOf: (s: any) => Number(s) } } as any);
+  (globalThis as any).__T = hook;
+  const r = (traceBase as any)(...o.a, { tables: tableView(), epoch: o.epoch }, kernel, o.opts);
+  return { r, plat: p.value, o, kernel };
+}

@@ -5,8 +5,8 @@
 // unbounded face that adds each crossed edge's ring orientation), keeps the faces the operation and fill rule select …
 // and removes the edges that separate two kept faces" (§3.7). The overlay is built from the insertion machinery
 // (M0-a-05's `insertChain`) on a scratch arena of its own — one level (L0), no table, no stage, never persisted or
-// digested, gone when the call returns — so every output vertex and edge obeys the insertion rules (attraction,
-// placement, `minEdge`, clearance) with no re-snap round trip.
+// digested, gone when the call returns — so every vertex and edge the overlay gives obeys the insertion rules
+// (attraction, placement, `minEdge`, clearance) with no re-snap round trip.
 //
 // How the orientation is kept (C-0196 (1)): every input segment is inserted as its own two-point mandatory chain under
 // one scratch `invisible` row whose entity names the segment, so after every insertion the edges a segment became —
@@ -25,6 +25,13 @@
 // kept and whose right face is not — is traced around the kept faces (an edge with a kept face on both sides is the
 // removed edge), cut into simple rings at a vertex the trace visits twice, its straight-through vertices dropped:
 // outer rings counter-clockwise, holes clockwise, each starting at its lowest-leftmost vertex, in that vertex order.
+//
+// THE SECOND TRY (hardening round S6; Q222). A scratch arena may leave a segment or a bridge no lawful route, and the
+// router then refuses, correctly for that arena, while the region itself has a plain exact answer. So `overlayRegion`
+// gives, where the overlay refuses E_INVARIANT, the exact pass's region (onePass.ts). What a region promises follows
+// the engine that gave it: a set of lattice rings, exact within the hot pixel; the overlay's edges obey the insertion
+// rules as said above, an exact region MAY HOLD AN EDGE SHORTER THAN `minEdge`. What enters an arena goes through
+// `insertChain`, which alone holds attraction, placement, `minEdge` and clearance.
 import {
   createPlat,
   faceWalk,
@@ -44,6 +51,7 @@ import { area2, degenerate, err, LATTICE, ok, orient2d, type KernelResult, type 
 import type { Cm, LatticePoint, PlatKey, Polygon } from '../types/index.js';
 import { distinctRing, offLattice } from '../geom/common.js';
 import { BinaryHeap } from '../geom/heap.js';
+import { cutRegion } from './onePass.js';
 
 /** One ring (§2.8's `Polygon`): lattice points, the closing vertex not repeated; outer rings counter-clockwise, holes clockwise. */
 export type Ring = Polygon;
@@ -106,8 +114,8 @@ function gridCellFor(minX: number, minY: number, maxX: number, maxY: number, seg
 /**
  * The scratch overlay of the operands' rings (each operand a ring list, read under one fill rule by its caller): every
  * segment inserted through `insertChain` in input order, then each segment's edges oriented. E_OUT_OF_RANGE for a
- * coordinate off the lattice (§3.2 (1), (7)); any other refusal of the insertion is passed on (none is expected: the
- * scratch arena has one level, no kept content and no work limit).
+ * coordinate off the lattice (§3.2 (1), (7)); any other refusal of the insertion is passed on — E_INVARIANT where the
+ * arena leaves a segment or a bridge no lawful route, which `overlayRegion`'s second try answers.
  */
 export function buildOverlay(operands: readonly (readonly (readonly LatticePoint[])[])[]): KernelResult<ScratchOverlay> {
   const k = operands.length;
@@ -702,11 +710,47 @@ export function simpleLoops(cycle: readonly VertexId[]): VertexId[][] {
   return loops;
 }
 
-/** The region the operands' labels select, as rings: the overlay, its labels and the boundary trace in one call. */
+/**
+ * Which engine gives a region (hardening round S6): `overlay` — the scratch overlay, its refusal the result —; `repair`
+ * — the overlay, and where it refuses E_INVARIANT the exact pass (`cutRegion`) over the same operands —; `exact` — the
+ * exact pass alone. TRANSITIONAL: the choice goes when the overlay goes.
+ */
+export type RegionBy = 'overlay' | 'repair' | 'exact';
+
+/** The option's engine, `repair` where none is named; any other value is the caller's error (a RangeError). */
+export function regionBy(op: string, by: RegionBy | undefined): RegionBy {
+  if (by === undefined) return 'repair';
+  if (by !== 'overlay' && by !== 'repair' && by !== 'exact') throw new RangeError(`${op}: unknown engine ${String(by)}`);
+  return by;
+}
+
+/** The exact pass's region for one reader (`cutRegion`): no warning, since nothing is attracted. */
+export function exactRegion(operands: readonly (readonly (readonly LatticePoint[])[])[], keep: (w: readonly number[]) => boolean): KernelResult<Ring[]> {
+  const r = cutRegion(operands, [keep]);
+  return r.ok ? ok(r.value[0], []) : err(r.code, r.detail);
+}
+
+/**
+ * The region the operands' labels select, as rings: the overlay, its labels and the boundary trace in one call — and
+ * THE SECOND TRY (`by` absent or `repair`): where the overlay refuses E_INVARIANT, whatever met it — a segment or a
+ * bridge with no lawful route on the scratch arena, labels that disagree, a boundary that does not close, an assertion
+ * inside the insertion —, the region is the exact pass's. The region has a plain exact answer that needs no arena, so a
+ * lawful input is never refused for the arena's sake (J264). A region the overlay gives is untouched by the second try,
+ * and every other refusal is passed on (E_OUT_OF_RANGE first of all). An overlay's region holds no edge under `minEdge`;
+ * an exact one may (onePass.ts), and carries no warning.
+ */
 export function overlayRegion(
   operands: readonly (readonly (readonly LatticePoint[])[])[],
   keep: (w: readonly number[]) => boolean,
+  by: RegionBy = 'repair',
 ): KernelResult<Ring[]> {
+  if (by === 'exact') return exactRegion(operands, keep);
+  const r = overlayOnly(operands, keep);
+  return !r.ok && r.code === 'E_INVARIANT' && by === 'repair' ? exactRegion(operands, keep) : r;
+}
+
+/** The overlay's region, or its refusal with the warnings it had reported. */
+function overlayOnly(operands: readonly (readonly (readonly LatticePoint[])[])[], keep: (w: readonly number[]) => boolean): KernelResult<Ring[]> {
   const ov = buildOverlay(operands);
   if (!ov.ok) return err(ov.code, ov.detail);
   const labels = windingLabels(ov.value);

@@ -1498,3 +1498,187 @@ FOR THE SESSION'S RULING; the author's S10-5 (a class that predates the round) w
 | N-s10c-6 | **The maintenance charges no work.** `settleShapeRows` / `settleUnflagged` walk a vertex's incident edges and their rows per `shape` row and charge nothing to the batch's work total (no `chargeTx`). No arena holds a `shape` row until the later round, and a vertex holds few; the cost model (`cost.test.ts`) is unmoved. | charge it with the rewrite's row work, or state it uncharged, when the rows exist | M4 (with the later round's cost re-read) |
 | N-s10c-7 | **Three readings of the brief the code shows otherwise (each followed by the build, stated in its notes, confirmed here).** (i) PIN-SHAPE2's 'pinned through opts.pinned': `insertChain`'s `pinned` exempts points from decimation and sets no kernel pin (`insert/insertChain.ts` :124); the pin is set by `pinVertices` on the row's key. (ii) LINE 5's oracle 'whose parent's face key changed': over M0-d-04's 39 sequences 21 records keep their parent RECORD while its key changes, 3 of them unlisted with the fix built (along 9 step 14; removals 38 step 19 ×2; `S/post/key.out`) — the insertion's contract and item 1003 read 're-parented'; the built oracle reads the parent record. (iii) 'RK-SKIP alone equivalent under M1': it is red on (k) alone (M1 strips C's row, nothing gives K one). | none for the item; for the spec's next fold | — |
 | N-s10c-8 | **RELATED@1000's totals, and one load flake in it.** `PLAT_FUZZ_RUNS=1000 PLAT_FUZZ_SEED=-1357924680`, `vitest related`'s 532 files over the six changed sources in 45 chunks of 12 (`S/related/`, one JSON report and exit code each; `sum.py`): 574 file-runs, 7 978 passed, 1 skipped, 8 failed. Seven of the eight are on the head's declared list: Q152's six `kernel/test/arr/bands` tests (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2) and `bench/test/site/summary.test.ts`'s canary (J772 (7): `relief-60 coarse seed 46 moved: re-run the summary (Q36)`). The eighth, `bench/test/timing-phase/script.test.ts` 'a real python3 child of this test, outside ownPids, read by the REAL detector (ps over every process): REFUSE naming exactly it, by the kind clause', failed in chunk 40 with `process: MainThread (pid 4112) at ≥ 10 % CPU: named, yet neither the child, the launch chain nor a prior offender` and is GREEN run again alone at one worker and the same seed (`S/related/alone-script.log`: 19 of 19): the real detector reads every process of the machine, and a foreign process (no worker of the chunk; gone at the re-run) was busy at that instant. A load flake of M0-x's bench test on a shared container, not a red and not this item's (no file of the round is on its path but through the kernel barrel). | none for the item; for the session: the case's 'prior offender' set is read once before the child starts, so any process that turns busy between the two reads fails it — on a machine that also runs a session's own processes the case may need the offender set re-read, or a retry (the bench item's hardening) | M4 (bench) |
+
+## Hardening round S11 — the refusal's key, the dry run, and what a cut and a join keep (lane `build/M0-a-06-fix-s11`, flow flow-7, 2026-12-22)
+
+Opened by the session as M0-a-06's hardening round S11 (J237 (2), J803 as split at J849; the rows taken in at J843): queue rows
+Q205 with L26 (RL13), Q135 (RL15), L10's rest (i), Q194 (J786), this file's N-s9-1 and N-s9c-4 (J840), and four defects of the
+same writers. The choices row is C-0567. Write scope: the owns (`kernel/src/tx/`, `kernel/test/tx/`) and three files M0-a-16
+lends. The session's own diagnosis was opened as the entry allows, those files and no other:
+`docs/validation/spec-a06-s12-2026-12-22/probe/` `a06-s11-source.diff`, `q194.mts`, `scalar.mts`, `prof.mts`, `joinp.mts`,
+`rekeyjoin.mts`, `tx-order.test.ts.txt` and `recut/prof3.mts` (LINE 8's evidence names the last).
+
+### The base and the scope
+
+The base copy `/home/user/maps-scratch/waves/base-build-M0-a-06-fix-s11/plat` was taken before the first edit and is never
+written; the second base `/home/user/maps-scratch/waves/base2-build-M0-a-06-fix-s11/plat` is the tree with LINES 1, 2 and 4
+alone, taken before LINE 5 was begun. **THE SCOPE DIFF** (`/home/user/maps-scratch/waves/scope-build-M0-a-06-fix-s11/`,
+`diff -u`, base → tree; each diff reverse-applied to the tree's file gives the base's sum, which is M0-a-16's record's):
+
+| lent file | SHA-256 in the base | SHA-256 in the tree | the diff's SHA-256 |
+|---|---|---|---|
+| `kernel/src/facade/types.ts` | `e58798236e9688198396fbf75697f71dba0543cd968798f6a3eed476f5e6cb61` | `db5e07a7010e08265631efbbc595d7361c8c4be397850fa738dd0e44b9241082` | `874e3803844384e92b83d6ba253936956dd2038d667d756bee2e1ae6bdf1226a` (`src_facade_types.ts.diff`) |
+| `kernel/src/facade/kernel.ts` | `c1cc2bd33c812360d157ffeb5323e06ab57fc309091ed16c58f6bcda9c589e1f` | `e343761b75d80546260e7d6e45b8c801985c946d8fc256656f181dda989cb8fc` | `e651a6f0b57e9df2c5ed43d040c984166c1a11b94cdb9809132d088b31b0ebff` (`src_facade_kernel.ts.diff`) |
+| `kernel/test/facade/reflection.test.ts` | `5193f2428fb6103aaa9f2ffad0be91cc1dfc980c92d0657f07cd28541cf212fb` | `908bbd6cf27f2b24ab0f1ee5424bae0e5f3d7db140f576ce11016728dd51cd09` | `338953ab213c597062102206cd199d4d8f8095946a76a949c95902017a76061b` (`test_facade_reflection.test.ts.diff`) |
+
+`landed:verify -- flow-7 --item M0-a-16` therefore reports those three files until the session re-lands that record. The owns'
+changed files: `src/tx/` `tx.ts`, `types.ts`, `frames.ts` (comments), `writers.ts`, `chains.ts`, `profile.ts`; `test/tx/`
+`refused.test.ts`, `dryrun.test.ts`, `cuts.test.ts`, `joins.test.ts`, `knots.ts` (new), `chains.test.ts`, `order.test.ts`,
+`records.test.ts`, `source.test.ts`, `shape.test.ts`, `removals.test.ts`, `forms.test.ts`.
+
+### Row by row
+
+| row | outcome | the change | evidence (pin; its mutants) |
+|---|---|---|---|
+| LINE 1 — Q205, L26 (RL13) | **BUILT, pinned** | `tx/types.ts` `TxResult`; `tx.ts` `roleProblems` returns detail and key, `run` keeps one problems list, `reject` takes an optional key; `tx`, `Kernel.tx` and `runTx` typed by it. Codes and texts unchanged. | `refused.test.ts` P1 – P4. The suite case speaks as the brief wrote it (`suiteEnv`, chainParts 1): no stand-in env was needed. M1, M2, M3, M3′, M3″, M6 red, each on the cases named for it. |
+| LINE 2 — Q135 (RL15) | **BUILT, pinned; nothing left to a sentence in the doc** | `tx.ts` `dryRun`; `frames.ts`'s comments name the fourth undo path; `Kernel.dryRun`; the façade's `served`, through which every service's value on the dry run's arena enters its list. | `dryrun.test.ts` P1, P3 – P6, P8 – P10. P3: at limit 0 `splitThrough` charges and refuses without naming a counter to the batch, so the text is the dry run's own; the writer that names one (`setOwner`: `tx.facesWalked`) is pinned beside it. M1, M4, M-P4a (each assertion), M-P4b (both forms), M6, M7, M-P6, M-P6′, M8, M8′, M8″, M-P10 red. |
+| LINE 3 — the leg's shift | **SHOWN on the second base, before LINE 5** | none | 'Line 3' below. |
+| LINE 4 — L10's rest (i) | **FIXED, pinned** | `chains.test.ts` `pairSubsetParams`, the property's one source of parameters; the L10 test reads them under a stubbed PLAT_FUZZ_SEED ('' → 656 881 049, '1595' → 1595). | The seed dropped, and `seeded` ignoring the variable: red. |
+| LINE 5 — N-s9-1, N-s9c-4 | **FIXED, pinned; PINNED** | `tx.ts` `sweepVertexRows` keeps the written vertex rows, then visits them by lattice point, rank, address id, ordinal; `byRoleRowOrder` and `source.test.ts`'s exception are gone. No source for the second. | `order.test.ts` 'S11 line 5 (N-s9-1) …'; `records.test.ts` 'S11 line 5 (N-s9c-4) …'. Row-slot order, C41: red. The declared shift of refusal details: none met in 52 940 batches. |
+| LINE 6 — Q194 | **FIXED, pinned; Q194 leaves** | `linesOfRuns` takes `ends`; both writers pass the span's two ends to every line they plan. | `cuts.test.ts` 'S11 line 6 …': the 16 cases (arena equal to the parts and the kerb inserted fresh), a ring, both ends finer, the off-line cut (499.9979351297774), the samples, the property (250 sequences). Ends ignored; old lines, new lines, either end alone in the removal; each of the four lines and either end alone in the rekey: red. |
+| LINE 7 | **FIXED, pinned** | `writers.ts` `planPart`: a scalar only where every part's constant is one value. | `cuts.test.ts` 'S11 line 7 …'. `scalars[0]` whenever none is null: red. |
+| LINE 8 | **FIXED, pinned** | `writers.ts` `readAlong`, against the final chain's runs, half-edge by half-edge. | `cuts.test.ts` 'S11 line 8 …', `joins.test.ts`' property. The seven faults the line names, and `to`'s side left unturned: red. |
+| LINE 9 | **FIXED, pinned** | `retypeEdgesIn`: each side's sample at every join; `retypeEdges`' doc states that a scalar side is not seen; S11-2 below. | `joins.test.ts` 'S11 line 9 …'. The moved side's sample, its scalar, `to`'s, the order, the join rule: red. |
+| LINE 10 | **FIXED, pinned** | (a) one row stands for both, the side counted as moved is the edges `to` gains; (b) E_LEVEL, the text as ruled. | `joins.test.ts` 'S11 line 10 …'. J1's second way reads 500, 3000, 3500 on THIS head (the pin says so). The row added again, `from`'s knots kept inside, the rule at every shared vertex, the level test dropped, made only apart: red. The shared edge read twice in the runs: EQUIVALENT, `edgeRuns` counts a repeated pair once (its doc; `chains.test.ts`' property). |
+| LINE 11 | **FIXED, pinned; two readings, S11-1 below** | `retypeEdgesIn`'s vertex-row loop. | `shape.test.ts` 'S11 line 11 …', the rows planted where absent; pin (k) unchanged. Always moved, always kept, `to`'s row left out, every level read: red. |
+| LINE 12 | **DONE** | `removals.test.ts`: the callback's result type stated. A scan of `test/tx/` with the type checker found one other callback of two value types (`forms.test.ts` `staleOverlay`, null beside undefined): stated too. | `lint` and `build` green. No failing file order was met. |
+
+### Findings of the round
+
+**S11-1 — LINE 11: `to`'s own `shape` row takes the MOVED CHAIN's level, not the batch's, and only where the vertex is on that
+chain's route (two departures from the line's letter, CONFIRMED by test).** (i) An L2 batch may rekey an L3 kerb. A row at the
+batch's L2 is judged in the L2 view, where K has no edge, so the settlement strips it at once and K's point is lost when e and
+A go. At the chain's level it guards. The two readings agree wherever batch and chain are of one level. Pin 'a batch coarser
+than the chain it moves …' (red with the batch's level). (ii) Where the row guards a point of e's FINER role on a straight edge
+of the coarser one rekeyed, K has no vertex of its own there; a row given it would be coarser than its vertex (§2.2 rule 3
+forbids it) and would hold the vertex for K for ever. Pin 'a point of the finer role alone …' (red without). 'Always kept' and
+'every level read' are equal to the fix on every arena a stage makes, because the settlement's M1 strips the row the same way;
+the pin that kills them plants a row at a level its entity does not pass at, and says so.
+
+**S11-2 — LINE 9: a cut at a step of two ordinals, undone, doubled the step.** Both parts carry both knots (a, b), and the join
+read a, b, a, b, growing with every such round trip; LINE 9 makes two ordinals on a join vertex usual. `profile.ts`
+`jointKnots` states §2.2 rule 5's rule once for `joinProfiles` and the writers: of more than two knots on a join vertex the
+first and the last stay, since the profile samples identically without the others. The profile comes back bit for bit (pin; red
+without). It is file-level: no index line.
+
+**S11-3 — `routeLines` does not take the ends.** The line asks that `linesOfRuns` and `routeLines` take them. `readAlong` needs
+the runs beside the lines, so the writers read both from `runsOfPairs` and `linesOfRuns` (`routesOf`), and no caller of
+`routeLines` has ends to pass. `to`'s old line is given the ends too, though the line does not list it: a mutant without them
+survives, EQUIVALENT but for the arc length through an end off the line (`readAlong` reads half-edges, and no join stands at a
+finer end: a vertex finer than its chain lies inside one run of equal rows).
+
+### For the session (rows for the queue; nothing here is built)
+
+| id | finding | owner | when |
+|---|---|---|---|
+| N-s11-1 | **A LAWFUL REMOVAL COMMITS AN INVALID ARENA, on the base as on the tree (CONFIRMED).** In the frame: an L1 `invisible` chain (500, 2000) – (1600, 2000); an L2 chain (1700, 1000) – (2000, 1000), touching nothing; an L3 chain along the L1 one. The L1 chain removed by an L1 batch commits, with `suiteEnv()` too, and the tests' oracle reads `two L2 records share one view face`, `L2 face 1's holes are not its view face's`, `L3 face 0's holes …`. With the third chain at L4 the same; at L2 it holds. The edge is demoted past L2, where the face already has a record of its own. It is `tx/relevel.ts`'s (demotion's materialised records), which this leg may not touch. Found by the LINE 6 probe (its seed 419); the item's registered families never meet it. | M0-a-06 (S13 has `relevel.ts`) | before M1; the suite's silence is M0-a-14's |
+| N-s11-2 | **A foreign red outside the declared list, on the base too:** `kernel/test/facade/stubs.test.ts` 'every §4b row is judged by its first cell verbatim …': M0.md §4b holds 'the skeleton's downgrades as the default paths (§3.8)', which the test's list lacks. | M0-a-16 | with the re-landing |
+| N-s11-3 | `insertChain` given one entity twice at two levels still makes a chain of two levels, on which a later stretch throws (LINE 10's last sentence). | M0-a-05 | its next round |
+| N-s11-4 | A level digest first read or attached inside an open batch is served afterwards as current, since an undo leaves both halves of its state's key as they were: true of a rejected batch today and of a dry run now. `digest/levelDigest.ts`. | M0-d-04 (a new row of `docs/M0-FIX-QUEUE.md`) | M0 hardening pass |
+| N-s11-5 | The index-freshness refusals of a finer batch that dissolves a coarser vertex (Q181's class) are met by stretches at own-level ends as at finer ones: 398 of 14 883 random cuts on the tree. LAWFUL input, verdict MAKE-IT-SUCCEED. | M0-a-06 S13 | Q181 |
+
+**The seams** (never edited here): re-land `docs/build/landed/M0-a-16.json` with the three sums above. `docs/ARCHITECTURE.md` §14:
+`dryRun<T>(tx: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T>` beside `tx`; §3.3: the role-consistency
+refusal's `refused` key, and in *The savepoint and the dry run* the sentence 'no `dryRun` is offered' replaced (a batch-level
+dry run is); §3.4 `retypeEdges`: chains of one level, the shared stretch. `packages/kernel/API.md` §5.1 (`TxResult`: `refused`
+only on a role-consistency refusal at commit; a wrapper typed `KernelResult` hides it), §7.1 and §7.2 (the two signatures), §10
+(the façade gains `dryRun`). THE TERM: `Kernel.dryRun` is batch-level, outside any batch; `arr/kerb.ts`'s private `dryRun` is an
+op-level savepoint inside one. No type or test of another package moved (`tsc -b` over the fourteen projects: 0 errors).
+
+**Two decisions that stand, nothing built:** the savepoint's 0.2 ms target is closed as missed (J765) until the timing phase asks
+again; an undo keeps putting a table's capacity back (J627).
+
+### Line 3: LINES 1, 2 and 4 move nothing (second base against base)
+
+**The golden** (S7's probe re-written: `/home/user/maps-scratch/waves/build-M0-a-06-s11/golden/zz-golden.test.ts`, placed only in
+copies): the registered families and the wide ones, 52 940 batches, each its outcome (the record's hash, or the refusal's code
+and WHOLE text), the state's hash, and per sequence the print, the encoded chunks and the level digests; the fixture sequences
+beside them: 56 203 lines, byte-identical (sha-256 `1c5c9ce248269b64…` both), 0 throws. The barrel's export names, listed with the
+type checker: 673 and 673, equal. `kernel/test/tx` under PLAT_UNDO_ORACLE=1: 23 files, 482 passed, 0 oracle failures. `tsc -b
+--force`, fourteen projects: 0 errors. `kernel/test/gate` and `kernel/test/facade`: 129 passed, N-s11-2 alone red;
+`reflection.test.ts` is red with LINE 2 and without its one edit.
+
+### The shift of LINES 5 to 11, measured base → tree
+
+**The golden and the refusal census:** the final tree's golden is again byte-identical to the base's, texts included. No refusal
+detail of the families moved, and the census stands:
+
+| family | refusals before | after |
+|---|---|---|
+| fuzz default / along / regressions | 59 / 336, 104 / 384, 49 / 220 | the same |
+| wide default / along / heavy | 3 478 / 16 800, 4 575 / 19 200, 3 574 / 16 000 | the same |
+
+E_KEPT 11 477, E_INVARIANT 361, E_DEGENERATE 1, throws 0: S9's and S10's figures and classes.
+
+**The inputs the families do not draw** (scratch probes, base → tree). 3 000 sequences of chains of L1 to L3 on one line, cut
+anywhere (`x/zz-l6.test.ts`): throws 1 375 → 0. Of the 11 192 cuts the base reached, 9 817 are equal, and of the 1 375 that threw
+1 371 commit and 4 are refused E_INVARIANT (N-s11-5's class: a throw turned into a typed refusal). The session's probes: `q194`,
+of 16 cases 14 throw on the base and one commits with the cut knot lost, [400], where all 16 commit on the tree; `joinp`, 919 of 1 500 joins with a
+changed sample → 9, each the probe's own rounding of its point; `prof`, 284 of 1 673 `step` samples changed → 0, 0 of 1 703
+`linear` on either; `prof3` (3 000 operations), no changed sample, no throw; `rekeyjoin`, J1 commits, J3 and J4 are E_LEVEL.
+
+**The roots at CITY** (`corepack pnpm bench -- profile --seed N --run R --mode plain`), base = tree, no digest, golden or snapshot
+re-recorded: fusion 1 `ee1e0f22ad1ee1e6d4464f6e4fa571fb`, fusion 4 `cd2fc2a8a065924978ccbedeca8f87fc`, integrated 1
+`be9e88bfa1be0d8d4e207ed36502744f`, integrated 4 `e9e96e0e6a2e88e587c968796e0ef03e` (S10's).
+
+### Self-check (J183): the faults re-introduced in the lane's mirrors
+
+Two real copies (`selfcheck-build-M0-a-06-fix-s11`, `…-b`; no link into the tree, `@plat/kernel` resolving inside), removed after;
+`/home/user/maps-scratch/waves/build-M0-a-06-s11/mut/mutants.py` (each old text unique, each file restored and compared after), run
+over the pin's own files; one exit file each. **64 mutants, all red but two, both EQUIVALENT:** L10-twice (row LINE 10) and
+L6-rek-oldTo (S11-3). The ids by line: LINE 1 six; LINE 2 fourteen; LINE 4 two; LINE 5 two; LINE 6 twelve; LINE 7 one; LINE 8
+eight; LINE 9 seven (`L9-joint` is S11-2's); LINE 10 six; LINE 11 six (`L11-batchlevel`, `L11-routeless` are S11-1's).
+
+### Gates (tree, final sources)
+
+`install --frozen-lockfile` 0; `lint` 0 (9 whole-tree checks, the probe-red check among them); `build` 0; `scan` 0 unreviewed.
+NEAR at full strength, `vitest run --project kernel --project kernel-tiny packages/kernel/test/tx`: exit 0, 50 files, 1 073
+passed, 1 skipped (the skip stood before the round). `kernel/test/tx` under PLAT_UNDO_ORACLE=1: 537 passed; compared at their
+undos 17 549 batch frames, 29 606 op frames and 3 208 kerb dry runs, 0 failures. The scan tests (39 files of `kernel/test` that
+read sources from disk, @1000): 788 passed, N-s11-2 alone red. `kernel/test/facade` and `kernel/test/gate`: N-s11-2, and once
+`mixer.test.ts` 'outside the mixer's own file …' at vitest's 5 000 ms default beside two other workers (5 518 ms): a load flake
+of Q229's kind, green in the scan run and in LINE 3's.
+
+RELATED@1000 (PLAT_FUZZ_SEED 1595; the chain `/home/user/maps-scratch/waves/build-M0-a-06-s11/chain`, `rel/`): 518 files in 44
+chunks, every file reported (559 file runs, a file of two projects counted twice): 8 088 tests, 8 074 passed, 1 skipped, 13
+failed, **none of them this round's**. (A container restart cut the chain in chunk 27; it was re-started there, and the
+machine then named itself `… @ 2.10GHz` where it had been `… @ 2.80GHz`.)
+
+| reds | file (`test/…`) | class | alone, one worker, same seed |
+|---|---|---|---|
+| 6 | kernel `arr/bands/` closing ×2, dryrun, hardening-s15, restage ×2 | declared, Q152 | red |
+| 1 | bench `site/summary` (the canary, relief-60 coarse seed 46) | declared, J772 (7) | not re-run alone |
+| 1 | site `terrain/range` (the one-door scan; three hits in `hydro/strategy.ts`) | declared, Q210 | red |
+| 1 | kernel `facade/stubs` | N-s11-2, not declared | red |
+| 1 | layout `districts/perimeter` 'equals §3.4’s buffer …' | declared, Q209 (b): 5 000 ms | green |
+| 1 | layout `growth/s5cd/growth` 'on a bent arterial …' | declared, Q229: 5 000 ms | green |
+| 2 | kernel `skeleton/golden` 'relief-60 seed 3’s water face, spine …' (5 200 ms), `skeleton/worklimit` 'inputs built for many events …' (5 039 ms) | NOT declared; load flakes of Q229's kind (N-s11-6) | green |
+
+**The nine that are no timeouts are the base's own, shown:** their seven files run in a mirror of the base copy at the same seed
+and strength (`…/build-M0-a-06-s11/redbase/`) give the same 69 outcomes, and each red's message and printed difference is equal to
+the tree's, the canary's re-derived digest (`4c9647bf15914e6d…`) among them: a declared red hides no shift of this round.
+
+| id | finding | owner | when |
+|---|---|---|---|
+| N-s11-6 | Two more tests stand at vitest's 5 000 ms default on this container: `kernel/test/skeleton/golden.test.ts` 'relief-60 seed 3’s water face, …' (its three readers took 4 560 to 5 200 ms beside two other workers) and `skeleton/worklimit.test.ts` 'inputs built for many events …' (5 039 ms; 1 511 ms alone). Test limits only. | M0-a-11 | with Q229's batch |
+
+### Hardening round S11 — the closing check's notes (lane `check/M0-a-06-close-s11`, 2026-12-23)
+
+Verdict in `checks/M0-a-06-s11.md`. No row is a blocker: N-s11c-1 is a further hardening pin (N-45: a KI row for the
+hardening pass, never a fail); N-s11c-2 is a comment's wording for the round that re-reads the pin; N-s11c-3 is a REPORTED
+reading for the session; N-s11c-4 confirms the author's N-s11-1 for the session's schedule; N-s11c-5 holds two
+disclosures of the author's ledger rows for the session; N-s11c-6 confirms the author's N-s11-2; N-s11c-7 is RELATED@1000's
+record (no red of the round's; no load flake met); N-s11c-8 is the second sitting's probe of a scalar side at a join (a
+precondition's assertion, and `joinProfiles`' sentence for API.md). The scratch paths are under
+`/home/user/maps-scratch/waves/check-M0-a-06/` (`S/`).
+
+| id | observation | suggested handling | when |
+|---|---|---|---|
+| N-s11c-1 | **A mutant of this lane's own survives all of `test/tx`: the rekey's OLD `to` lines planned without the stretch's ends** (`writers.ts` `retypeEdgesIn`, `oldTo = routesOf(p, toPairs, n, [])`; `S/mut/E12.*`). LINE 6 names four lines, not this one, so no promise is unheld. Near-equivalent: a stretch end finer than its chain lies inside one run of equal rows, so `to` passes it only on a stretch it shares with `from`, where it is no join, and `readAlong` reads half-edges; with and without the end the old `to` lines differ only in the arc length THROUGH an end the lattice put off the chain's line (≤ 0.71 cm), which can move a `linear` sample of `to` at a later join by the order of 1e-4 cm. Fail-safe either way. (The author's S11-3 says the same.) | One fixed case, if wanted: two chains sharing a stretch, an L2 vertex on it off the line, `from` rekeyed by a stretch ending there onto `to`, `to` `linear` with a join beyond; pin `to`'s returned values. | M4 (the hardening pass) |
+| N-s11c-2 | `joins.test.ts` 'J1, both ways round …' pins what the entry writes for this head (500, 1500, 3000, 3500 one way; 500, 3000, 3500 the other). Its comment ends 'once M0-a-06 S13 is in, both give it', which can be read as 'both keep the vertex at 1500'; the entry says that after S13 BOTH ways give 500, 3000, 3500, equal to that polyline inserted fresh. A comment only: the pin's values are the entry's. | S13 re-reads the pin and words the comment by what its head gives. | M0-a-06 S13 |
+| N-s11c-3 | **S11-1 (LINE 11's two departures from the line's letter) confirmed by two mutants of this lane:** `to`'s `shape` row written at the batch's level (`S/mut/J5`) is red on 'a batch coarser than the chain it moves …' (K's point is lost when e and A go), and a row given `to` though the vertex is finer than the moved chain (`S/mut/J6`) is red on 'a point of the finer role alone …'. The two readings agree wherever batch and chain are of one level — every case the line pins. No writer writes the row on the head yet. | The session rules the reading (the moved chain's level; only on that chain's route) before M0-a-05 S21 writes the row; C-0567 (9) states it. | before M0-a-05 S21 |
+| N-s11c-4 | **The author's N-s11-1 reproduced by this lane (CONFIRMED, `S/sprobe/n-s11-1.mts`): a lawful removal commits an arena the tests' oracle refuses, ON THE BASE AS ON THE TREE.** In the frame: an L1 `invisible` chain (500, 2000) – (1600, 2000), an L2 chain (1700, 1000) – (2000, 1000), an L3 (or L4) chain along the L1 one; the L1 chain removed at L1 commits with `two L2 records share one view face`, `L2 face 1's holes are not its view face's (0 recorded, 1 in the view)`, `L3 face 0's holes are not its view face's …`; with the third chain at L2 it holds. The same three lines on `S/base0` and `S/tree`: pre-existing, of `tx/relevel.ts`'s demotion, which the round's entry puts outside this leg. LAWFUL input, verdict MAKE-IT-SUCCEED. Not met by the item's registered families (0 arena problems in this lane's 8 000 probe commits; the census's 111 392 commits equal base and final). | A row of `docs/M0-FIX-QUEUE.md` for M0-a-06 S13 (it has `relevel.ts`), with the three-chain case as its first pin; the suite's silence on it is M0-a-14's. | before M1 |
+| N-s11c-5 | **Two disclosures in the author's ledger rows, for the session's word.** (a) L-0967 lists `docs/validation/spec-a06-s12-2026-12-22/probe/recut/prof3.mts` as opened: LINE 8's evidence names the file, the entry's closing list ('a seat may open those and nothing else in that folder') does not. Read with rule (8) — a file the entry names is the managing seat's own diagnosis of `plat/` — it is no clean-room breach; this lane left it closed. (b) L-0968 discloses one `git status --short` run by the author's closing seat against the WORKING RULES (its line count alone printed, nothing changed). | The session notes both; the next entry lists every probe file it means to hand over in one place. | at the landing |
+| N-s11c-6 | The author's N-s11-2 confirmed: `kernel/test/facade/stubs.test.ts` 'every §4b row is judged by its first cell verbatim …' is red on the tree and, run by this lane, on the base's sources alike (`+ "the skeleton's downgrades as the default paths (§3.8)"`: a row of `M0.md` §4b the test's list lacks). It is the one red of NEAR's `test/facade` and of the scan tests (J812); the round neither causes it nor can reach it (the rest of `test/facade/` and `M0.md` are outside the write scope). | M0-a-16's list gains the row, with the re-landing of its record. | at the landing |
+| N-s11c-7 | **RELATED@1000's record of the closing check** (PLAT_FUZZ_SEED 20261223, `S/chain/rel/`, 44 chunks of 12, each with its report and exit code): 518 files, 559 file runs, 8 088 tests, 8 078 passed, 1 skipped, 9 failed in 7 files — Q152's six (`kernel/test/arr/bands` closing ×2, dryrun, hardening-s15, restage ×2), Q210's one (`site/test/terrain/range.test.ts`), the summary canary (J772 (7); 'relief-60 coarse seed 46 moved', the re-derived digest `4c9647bf1591…`) and N-s11c-6's `facade/stubs.test.ts`, the one red outside the declared list. Each of the seven files, alone at one worker and the same seed, fails the same tests with the same messages in the tree and on the pristine base (`S/chain/alone/`). No test stood at a time limit: the author's N-s11-6 pair and Q229's pair were green in this run. The seed-dependent declared reds (Q191, Q206, Q211, Q212, Q226) did not show at this seed. | Nothing for this item. The canary's digest on the base equals the tree's: the declared red hides no shift of the round. | — |
+| N-s11c-8 | **A profiled chain rekeyed WHOLLY onto edges of a standing chain whose profile is a scalar the caller did not hand in throws an assertion (CONFIRMED by the second sitting's probe, `S/s2/zz-s2.probe.test.ts`, tree and base).** `way:2` (500 – 3500) without a knot, `way:1` (1500 – 2500) with `linear` knots 100, 400, `rekey` way:1 → way:2 with `from`'s profile alone (or with `to: linear()`): `tx: a part with no knot takes the constant of its profile` (`writers.ts` `retypeEdgesIn`, the `check` after `toScalar`). The base throws on the same call (`arena: the element already carries (way, way:2, 0)`), so J264's count does not rise. It is the precondition `retypeEdges`' doc states since this round (a scalar side is not seen; the caller gives it a knot first and hands that profile in): with one knot 800 on `to` and its profile handed in the call commits and returns [800]; with two, [800, 900]; an unprofiled `from` inside a profiled `to`, [800, 900] — each a throw on the base. Where the scalar `to` is met end to end or in part and not handed in, `to` comes back with `from`'s knots and their constant across its own edges ([100, 400]; [100, 250]), as LINE 9 rules and as the base did end to end. **Beside it, for API.md:** `joinProfiles` (exported; called by no source of any package) now reads the join rule through `jointKnots` — of more than two knots on a join vertex the first and the last stay (the author's S11-2, C-0567 (7)); its result differs from the base's only on such an input and samples identically. | The assertion's text could name the remedy ('hand in `to`'s profile with a knot carrying its constant'), or the case could return `to` unchanged where `to` gains no edge; either is a hardening pin with the fixed case above. API.md §7's `retypeEdges` and `joinProfiles` sentences are the session's. | M4 (the hardening pass); API.md at the landing |

@@ -1,0 +1,6 @@
+flat ,FRAME=240 Z240 | towns 16 bad 0 walls 32 fallback 0 | o60 0 tip 155.0/154 turn med 1.55 max 1.84 hull 1.0 | gates 240 out>10 0 worst 7 moved med 27.62 max 51 | water 0 out>10 0 worst 0 | off gate 0 | side 63.2 verts/km 18.5 halved 0 | up 0.0 m fall 0.0->0.0 crest 0.0->0.0 bank 0.0->0.0 | S3 6194.0 S5 11287.5
+   nudged edge: beyond 35.6 cm 0.00% worst wall 0.0% (seed 1) farthest 0.1 m (seed 2) walls with >5 m 0 of 32 refused 0 | one laying 689 ms, most 1349
+   bad []
+   fallback []
+   held []
+   off []

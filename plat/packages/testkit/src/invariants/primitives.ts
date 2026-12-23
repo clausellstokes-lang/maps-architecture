@@ -11,6 +11,7 @@ import {
   area2,
   area2Big,
   buffer,
+  canonicalFaceRings,
   delaunay,
   encodeArena,
   decodeArena,
@@ -22,6 +23,7 @@ import {
   orient,
   regularFit,
   removeEdges,
+  ringEdgeParts,
   sampleBoundary,
   sideRuns,
   simplify,
@@ -35,7 +37,9 @@ import {
   faceRings,
   faceWalk,
   insertChain,
+  insertTx,
   isFaceLive,
+  LATTICE,
   pointLocate,
   type Cm,
   type FaceId,
@@ -204,10 +208,46 @@ function topology(p: Plat): string {
   return i < 0 ? s : s.slice(0, i);
 }
 
-/** A ring set's problems as an output (simple, non-degenerate, no edge below minEdge, lattice points). */
-function outputProblems(rings: readonly (readonly LatticePoint[])[]): string[] {
+/**
+ * A ring set's problems as an output (simple, non-degenerate, no edge below minEdge, lattice points). `secondTry` says
+ * by a replay of the case whether the result is a second try's — the exact pass's, where the scratch overlay refuses
+ * E_INVARIANT (M0-a-08's hardening round S6). Such a result is exact within the hot pixel, and for it alone an edge
+ * under minEdge is lawful; asked only of a result that holds one. A committed overlay's stays a problem.
+ */
+function outputProblems(rings: readonly (readonly LatticePoint[])[], secondTry?: () => boolean): string[] {
   if (!rings.every((r) => isLatticeRing(r))) return ['a ring point off the lattice'];
-  return ringProblems(rings.map((r) => r.slice()));
+  const problems = ringProblems(rings.map((r) => r.slice()));
+  if (secondTry === undefined || !problems.includes(SHORT_EDGE) || !secondTry()) return problems;
+  return problems.filter((x) => x !== SHORT_EDGE);
+}
+
+/** `ringProblems`' line on an edge under minEdge (M0-k-03). */
+const SHORT_EDGE = 'edge below minEdge';
+
+/** Did the scratch overlay, run alone (`by: 'overlay'`), refuse for the want of a region it could lay (E_INVARIANT)? */
+const refusedAlone = (alone: KernelResult<LatticePoint[][]>): boolean => !alone.ok && alone.code === 'E_INVARIANT';
+
+/**
+ * Is offsetFace's result `ours` a second try's? Its one overlay is `booleans`' difference of the face's rings and every
+ * edge's parts (C-0196 (3)), and the largest take seconds — a second run of one beside the operation's own would spend
+ * the hard timeout —, so what settles the case without it goes first: a second try carries no warning and is the exact
+ * pass's answer to the byte; and an overlay that commits a segment under minEdge has folded it away and says so
+ * (W_ATTRACTED), so where the operands hold such a segment a result without a warning is no committed overlay's.
+ */
+function offsetSecondTry(p: Plat, face: FaceId, d: readonly number[], ours: Extract<KernelResult<LatticePoint[][]>, { ok: true }>): boolean {
+  if (ours.warnings.length > 0) return false;
+  const rings = canonicalFaceRings(insertTx(p, 1), face);
+  const parts = ringEdgeParts(rings, d);
+  if (!parts.ok) return false;
+  const exact = booleans('difference', rings, parts.value, 'nonzero', { by: 'exact' });
+  if (!exact.ok || JSON.stringify(exact.value) !== JSON.stringify(ours.value)) return false;
+  const short = (r: readonly LatticePoint[]): boolean =>
+    r.some((a, i) => {
+      const b = r[(i + 1) % r.length];
+      const [dx, dy] = [b.x - a.x, b.y - a.y];
+      return dx * dx + dy * dy < LATTICE.minEdgeCm * LATTICE.minEdgeCm;
+    });
+  return rings.some(short) || parts.value.some(short) || refusedAlone(booleans('difference', rings, parts.value, 'nonzero', { by: 'overlay' }));
 }
 
 // ---- input families ------------------------------------------------------------------------------------------------
@@ -548,14 +588,18 @@ const offsetFacePrimitive: Primitive<ArenaFaceInput> = {
   family: 'bfuzz/offsetFace',
   arbitrary: () => fc.record({ face: simpleRingArb(SMALL).map(ccw), d: fc.array(fc.integer({ min: 0, max: 3000 }), { minLength: 64, maxLength: 64 }) }),
   run(input, ctx) {
+    let secondTry = (_ours: Extract<KernelResult<LatticePoint[][]>, { ok: true }>): boolean => false;
     const { r: r0, region } = faceService(input, 'way', (k, face) => {
-      const n = faceRings(k.plat(RUNNER_KEY), 1, face).reduce((s, ring) => s + ring.length, 0);
-      return k.geom.offsetFace(face, Array.from({ length: n }, (_, i) => input.d[i % input.d.length]));
+      const p = k.plat(RUNNER_KEY);
+      const n = faceRings(p, 1, face).reduce((s, ring) => s + ring.length, 0);
+      const d = Array.from({ length: n }, (_, i) => input.d[i % input.d.length]);
+      secondTry = (ours) => offsetSecondTry(p, face, d, ours);
+      return k.geom.offsetFace(face, d);
     });
     if (r0 === null) return skip();
     const r = planted(ctx, 'offsetFace', r0);
     if (!r.ok) return { code: r.code, problems: [], warnings: [] }; // a typed refusal (§3.11; N-43's fidelity refusal among them)
-    return { code: 'ok', problems: [...outputProblems(r.value), ...insideProblems(r.value, region, 'offset(−d)')], warnings: r.warnings };
+    return { code: 'ok', problems: [...outputProblems(r.value, () => secondTry(r)), ...insideProblems(r.value, region, 'offset(−d)')], warnings: r.warnings };
   },
 };
 
@@ -1073,7 +1117,8 @@ const booleansPrimitive: Primitive<{ a: LatticePoint[]; b: LatticePoint[]; op: '
     const ours = booleans(input.op, [input.a], [input.b], input.fill);
     if (!ours.ok && !(ours.code === 'E_DEGENERATE' && ours.detail === 'empty')) return { code: ours.code, problems: [], warnings: [] }; // a typed refusal (N-43's fidelity refusal among them)
     const j = judged(ours, (e) => oracleBoolean(input.op, [input.a], [input.b], input.fill, e));
-    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], split: j.split };
+    const secondTry = () => refusedAlone(booleans(input.op, [input.a], [input.b], input.fill, { by: 'overlay' }));
+    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value, secondTry) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], split: j.split };
   },
 };
 
@@ -1111,7 +1156,8 @@ const bufferPrimitive: Primitive<{ chains: LatticePoint[][]; w: number; joins: '
     const ours = (ctx.plant?.buffer ?? buffer)(input.chains, input.w, input.joins, input.ends);
     if (!ours.ok && !(ours.code === 'E_DEGENERATE' && ours.detail === 'empty')) return { code: ours.code, problems: [], warnings: [] }; // a typed refusal (N-43's fidelity refusal among them)
     const j = judged(ours, (e) => oracleBuffer(input.chains, input.w, input.joins, input.ends, e));
-    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], split: j.split };
+    const secondTry = () => refusedAlone(buffer(input.chains, input.w, input.joins, input.ends, { by: 'overlay' }));
+    return { code: ours.ok ? 'ok' : ours.code, problems: [...(ours.ok ? outputProblems(ours.value, secondTry) : []), ...j.problems], warnings: ours.ok ? ours.warnings : [], split: j.split };
   },
 };
 

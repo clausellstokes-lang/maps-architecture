@@ -1,0 +1,28 @@
+flat 0  | towns 23 | roads 14 | in 30 deg med 3 max 4 | share med 0.21 max 0.27 even 0.15 | gap500 med 243 min 123 | pairs under 150 m 3 | widest gap deg med 45 max 77 | short 0 unserved 0
+flat 150  | towns 23 | roads 14 | in 30 deg med 3 max 4 | share med 0.2 max 0.27 even 0.15 | gap500 med 247 min 175 | pairs under 150 m 0 | widest gap deg med 42 max 48 | short 0 unserved 0
+relief-3000 0  | towns 15 | roads 13 | in 30 deg med 5 max 9 | share med 0.36 max 0.64 even 0.16 | gap500 med 23 min 6 | pairs under 150 m 73 | widest gap deg med 97 max 138 | short 0 unserved 13
+relief-3000 150  | towns 15 | roads 13 | in 30 deg med 3 max 5 | share med 0.25 max 0.36 even 0.16 | gap500 med 26 min 6 | pairs under 150 m 53 | widest gap deg med 71 max 89 | short 0 unserved 0
+relief-60 0  | towns 15 | roads 15 | in 30 deg med 5 max 9 | share med 0.27 max 0.43 even 0.15 | gap500 med 111 min 0 | pairs under 150 m 43 | widest gap deg med 76 max 83 | short 0 unserved 3
+relief-60 150  | towns 15 | roads 15 | in 30 deg med 3 max 4 | share med 0.2 max 0.27 even 0.15 | gap500 med 195 min 13 | pairs under 150 m 10 | widest gap deg med 51 max 122 | short 0 unserved 0
+river 0  | towns 23 | roads 15 | in 30 deg med 4 max 8 | share med 0.25 max 0.53 even 0.15 | gap500 med 116 min 21 | pairs under 150 m 37 | widest gap deg med 73 max 94 | short 0 unserved 2
+river 150  | towns 23 | roads 15 | in 30 deg med 3 max 3 | share med 0.2 max 0.23 even 0.15 | gap500 med 233 min 89 | pairs under 150 m 3 | widest gap deg med 43 max 93 | short 0 unserved 2
+# crossings of the last edge, and the floor
+flat 0  {'towns': 23, 'short': 0, 'unserved walled': 0, 'unserved': 0, 'roads': 144, 'cross 1': 136, 'most': 3, 'nearer than the floor': 2, 'cross more': 8}
+flat 150  {'towns': 23, 'short': 0, 'unserved walled': 0, 'unserved': 0, 'roads': 147, 'cross 1': 115, 'most': 1, 'cross 0': 32}
+relief-3000 0  {'towns': 15, 'short': 0, 'unserved walled': 0, 'unserved': 13, 'roads': 78, 'cross 1': 73, 'most': 2, 'nearer than the floor': 78, 'cross more': 5}
+relief-3000 150  {'towns': 15, 'short': 0, 'unserved walled': 0, 'unserved': 0, 'roads': 85, 'cross 1': 85, 'most': 1}
+relief-60 0  {'towns': 15, 'short': 0, 'unserved walled': 0, 'unserved': 3, 'roads': 123, 'cross 1': 122, 'most': 2, 'nearer than the floor': 57, 'cross more': 1}
+relief-60 150  {'towns': 15, 'short': 0, 'unserved walled': 0, 'unserved': 0, 'roads': 101, 'cross 0': 36, 'most': 1, 'cross 1': 65}
+river 0  {'towns': 23, 'short': 0, 'unserved walled': 0, 'unserved': 2, 'roads': 171, 'cross 1': 161, 'most': 3, 'cross more': 10, 'nearer than the floor': 60}
+river 150  {'towns': 23, 'short': 0, 'unserved walled': 0, 'unserved': 2, 'roads': 150, 'cross 0': 52, 'most': 1, 'cross 1': 98}
+# first trials at 150 m, before the refuter
+flat 150 BWIDE=1,BGAP=50 | towns 3 | roads 14 | in 30 deg med 2 max 2 | share med 0.14 max 0.14 even 0.15 | gap500 med 320 min 304 | pairs under 150 m 0 | widest gap deg med 41 max 42 | short 0 unserved 0
+flat 150 x | towns 3 | roads 14 | in 30 deg med 2 max 2 | share med 0.14 max 0.14 even 0.15 | gap500 med 361 min 329 | pairs under 150 m 0 | widest gap deg med 45 max 52 | short 0 unserved 0
+relief-3000 150 BWIDE=1,BGAP=50 | towns 2 | roads 12.5 | in 30 deg med 3.0 max 3 | share med 0.24 max 0.25 even 0.165 | gap500 med 34.0 min 4 | pairs under 150 m 6 | widest gap deg med 66.5 max 67 | short 0 unserved 0
+relief-3000 150 x | towns 2 | roads 13.5 | in 30 deg med 4.5 max 5 | share med 0.33499999999999996 max 0.36 even 0.155 | gap500 med 9.5 min 4 | pairs under 150 m 13 | widest gap deg med 67.5 max 72 | short 0 unserved 0
+relief-60 150 BWIDE=1,BGAP=50 | towns 2 | roads 14.0 | in 30 deg med 2.5 max 3 | share med 0.175 max 0.21 even 0.15 | gap500 med 194.5 min 136 | pairs under 150 m 1 | widest gap deg med 53.0 max 65 | short 0 unserved 0
+relief-60 150 x | towns 2 | roads 14.0 | in 30 deg med 3.5 max 4 | share med 0.25 max 0.29 even 0.15 | gap500 med 133.5 min 51 | pairs under 150 m 3 | widest gap deg med 57.5 max 72 | short 0 unserved 0
+river 150 BGAP=50 | towns 5 | roads 13 | in 30 deg med 3 max 4 | share med 0.23 max 0.33 even 0.16 | gap500 med 198 min 155 | pairs under 150 m 0 | widest gap deg med 76 max 80 | short 8 unserved 0
+river 150 BWIDE=1 | towns 5 | roads 15 | in 30 deg med 3 max 5 | share med 0.21 max 0.33 even 0.15 | gap500 med 221 min 101 | pairs under 150 m 1 | widest gap deg med 43 max 68 | short 0 unserved 0
+river 150 BWIDE=1,BGAP=50 | towns 5 | roads 14 | in 30 deg med 3 max 3 | share med 0.21 max 0.25 even 0.15 | gap500 med 221 min 175 | pairs under 150 m 0 | widest gap deg med 43 max 68 | short 1 unserved 2
+river 150 x | towns 5 | roads 15 | in 30 deg med 3 max 5 | share med 0.21 max 0.33 even 0.15 | gap500 med 193 min 105 | pairs under 150 m 2 | widest gap deg med 73 max 77 | short 0 unserved 0

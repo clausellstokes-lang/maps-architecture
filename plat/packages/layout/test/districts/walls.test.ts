@@ -1,7 +1,8 @@
 // S6 on two enceintes (M0-e-04; C-0257). M0-c-04 lays one enceinte per walled growth stage and each gate names its own
 // (`Gate.enceinte`); on c-04's honest three-stage CITY run (stage 1 walled, stage 2 walled, stage 3 open) every gate
-// ward is seeded at a face touching its gate, behind its own wall and outside every inner enceinte — or, with no free
-// face left there, its gate is dropped and reported (never seeded across another wall, never far from its gate); the
+// ward is seated on real land within 100 m of its gate, reached from it through compartments below the band's floor
+// (Q217, refining C-0257 (1)), behind its own wall and outside every inner enceinte — or, with no free seat there or
+// beyond the wards' limit, its gate is dropped and reported (never seeded across another wall); the
 // one-call form that cannot tell the enceintes apart is refused; and the typing's `extramural` relation holds exactly
 // where a district lies outside every wall line. Every expectation is read from the committed arena and the wall lines
 // with the support's own geometry, never through the code under test.
@@ -9,7 +10,9 @@ import { CONCERNS, createRng, entityKey, faceRings, seedKey, STAGES, type Lattic
 import type { Id } from '@plat/model';
 import { describe, expect, it } from 'vitest';
 import { faceGraph, runS6, s6Table, siteFeatures, typingCells, type S6Output } from '../../src/index.js';
-import { bySeed, edgesL1, GROUND, growthRun, insidePoly, ownerOfL1, ringDist, s6Run, type GrowthRun } from './support.js';
+import { wardLimit } from '../../src/districts/law.js';
+import { mergeCells } from '../../src/districts/table.js';
+import { bySeed, edgesL1, GROUND, growthRun, insidePoly, landTaken, ownerOfL1, ringDist, s6Run, wardSeatsOf, type GrowthRun } from './support.js';
 
 const run = bySeed((seed): GrowthRun & { out: S6Output } => {
   const g = growthRun(seed);
@@ -55,7 +58,7 @@ function gatePoint(t: GrowthRun, id: Id): LatticePoint {
 }
 
 describe('gate wards on two enceintes (C-0257; the g13 integration check’s B-1)', () => {
-  it('every gate ward touches its gate, behind its own wall and outside every inner enceinte; a gate with no free face there is dropped and reported', { timeout: 300_000 }, () => {
+  it('every gate ward sits within reach of its gate, on land met through compartments below the floor, behind its own wall and outside every inner enceinte; a gate with no free seat there, or beyond the limit, is dropped and reported', { timeout: 300_000 }, () => {
     for (const seed of [1, 3]) {
       const t = run(seed);
       expect(t.walls.length).toBe(2);
@@ -64,42 +67,46 @@ describe('gate wards on two enceintes (C-0257; the g13 integration check’s B-1
       expect(enceintes.length).toBe(2);
       const dropped = new Set(t.out.report.seedsDropped);
       const g = faceGraph(t.plat, { ways: new Map(t.ways.map((w) => [w.id, w.class])), minBarrierClass: 'primary', perimeter: t.out.hinterland, water: new Set() });
-      const edges = edgesL1(t.plat);
-      const seeded = t.out.grow.grown.map((d) => d.seed);
-      let outerWards = 0;
+      const land = landTaken(g, t.out);
+      const classOf = new Map(t.ways.map((w) => [w.id, w.class]));
+      const featureSeeds = t.out.grow.grown.map((d) => d.seed).filter((s) => s.feature !== undefined);
+      const takenBy = new Map(featureSeeds.map((s) => [g.faces[s.face].face as number, s.feature as Id]));
+      const area = (f: number): number => g.faces.find((x) => x.face === f)?.areaCm2 ?? 0;
+      const standing = featureSeeds.filter((s) => s.kind === 'gate');
+      const limit = wardLimit(t.out.report.nd);
+      expect(standing.length).toBeLessThanOrEqual(limit);
+      const largest = Math.max(...standing.map((s) => g.faces[s.face].areaCm2));
+      const wardsOf = [0, 0];
       for (const gate of main) {
         const own = t.walls.findIndex((w) => w.enceinte === gate.enceinte);
         expect(own).toBeGreaterThanOrEqual(0);
         const at = gatePoint(t, gate.id);
-        const touching = edges.filter((e) => (e.a.x === at.x && e.a.y === at.y) || (e.b.x === at.x && e.b.y === at.y));
-        expect(touching.length).toBeGreaterThan(0);
+        // the seats lawful for it, read from the arena alone
+        const lawful = wardSeatsOf(t.plat, land, classOf, at, (f) => regionOfFace(t, f) === own, t.out.report.bandHa[0] * 1e8, mergeCells().wardReachCm);
         const ward = t.out.districts.find((d) => d.namingFeature === gate.id);
         if (ward === undefined) {
-          // dropped and reported, and only because every land face touching the gate on its own side seeds an
-          // earlier feature
+          // dropped and reported, and only because every lawful seat is another feature's, or the limit is reached and
+          // its own seat no smaller than any that stands
           expect(dropped.has(gate.id)).toBe(true);
-          const gateFeature = t.input.features.findIndex((f) => f.id === gate.id);
-          const earlier = new Set(t.input.features.slice(0, gateFeature).map((f) => f.id));
-          const ownSide = new Set<number>();
-          for (const e of touching) for (const f of [e.left, e.right]) if (f >= 0 && regionOfFace(t, f) === own) ownSide.add(f);
-          for (const f of ownSide) {
-            const o = ownerOfL1(t.plat, f);
-            if (o === null || !t.out.districts.some((d) => d.id === o)) continue;
-            const sd = seeded.find((s) => g.faces[s.face].face === f);
-            expect(sd?.feature !== undefined && earlier.has(sd.feature)).toBe(true);
-          }
+          const free = [...lawful].filter((f) => !takenBy.has(f));
+          expect(free.length === 0 || (standing.length === limit && free.some((f) => area(f) >= largest))).toBe(true);
           continue;
         }
         expect(dropped.has(gate.id)).toBe(false);
         expect(ward.kind).toBe('gate');
-        // at its gate: the ward holds a side of an edge ending at the gate's vertex
-        expect(touching.some((e) => ownerOfL1(t.plat, e.left) === ward.id || ownerOfL1(t.plat, e.right) === ward.id)).toBe(true);
+        // its seat is a lawful one, and the ward holds it
+        const seat = g.faces[featureSeeds.find((s) => s.feature === gate.id)?.face as number].face;
+        expect(lawful.has(seat)).toBe(true);
+        expect(ownerOfL1(t.plat, seat)).toBe(ward.id);
         // behind its own wall and outside every inner enceinte: every edge it holds (off the lines) lies in its region
         expect([...regionsOfOwner(t, ward.id)]).toEqual([own]);
         expect(ward.growthStage).toBe(t.growth.stages.filter((st) => st.wall !== null)[own].k);
-        if (own > 0) outerWards += 1;
+        wardsOf[own] += 1;
       }
-      expect(outerWards).toBeGreaterThanOrEqual(5);
+      // the limit is reached
+      expect(wardsOf[0] + wardsOf[1]).toBe(limit);
+      // seed 1's stand at gates of both walls (seed 3's smallest seats are all inside the inner one)
+      if (seed === 1) expect(Math.min(...wardsOf)).toBeGreaterThan(0);
       expect(main.length - dropped.size).toBe(t.out.grow.grown.filter((d) => d.seed.kind === 'gate').length);
       expect(t.out.report.unowned).toBe(0);
     }

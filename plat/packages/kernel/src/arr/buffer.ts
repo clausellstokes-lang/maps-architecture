@@ -8,7 +8,12 @@
 // the strip at its end point. Where the half-width varies … the segment's strip is the trapezoid between them." The
 // parts are built in doubles — directions through `ratio()`, angles through `dmath` — each part's points snapped to the
 // lattice by `snap`'s rounding, every part counter-clockwise, and united on the scratch arrangement (`winding.ts`) under
-// the non-zero rule, so the output obeys the insertion rules like every other chain.
+// the non-zero rule.
+//
+// WHAT A RESULT IS (hardening round S6): a set of lattice rings, exact within the hot pixel. Where the overlays gave it,
+// it obeys the insertion rules like every other chain; where one of them refused, the WHOLE union is the exact pass's
+// (onePass.ts), IT MAY HOLD AN EDGE SHORTER THAN `minEdge`, and it carries no warning. What enters an arena goes through
+// `insertChain`, which alone holds attraction, placement, `minEdge` and clearance.
 //
 // The construction's readings (C-0196 (2)): a chain is open — its first and last points are its ends even when they
 // coincide; consecutive repeated points are dropped (the first one's half-width kept), and a chain left with fewer than
@@ -25,7 +30,7 @@ import { foldWarnings } from '../insert/classes.js';
 import type { Cm, LatticePoint } from '../types/index.js';
 import { offLattice, PI, unitOf, type XY } from '../geom/common.js';
 import { divScaled } from '../num/exact.js';
-import { emptyResult, overlayRegion, type Ring } from './winding.js';
+import { emptyResult, exactRegion, overlayRegion, regionBy, type RegionBy, type Ring } from './winding.js';
 
 /** §3.4's joins. */
 export type JoinKind = 'round' | 'square' | 'miter';
@@ -333,16 +338,23 @@ export function ringEdgeParts(rings: readonly (readonly LatticePoint[])[], perEd
  * §3.4's `buffer`: the union of §3.7's strips, joins and ends of the chains, as rings (outer counter-clockwise, holes
  * clockwise); a buffer with nothing in it — no chain of two distinct points with a positive half-width — is
  * E_DEGENERATE `empty` (§3.11), carrying the overlay's warnings.
+ *
+ * `opts.by` names the engine, and is TRANSITIONAL: it goes when the overlay goes. `overlay`: the tree of scratch
+ * overlays, a refusal of any of them the result. `repair`, the meaning of an absent option: the tree, and where an
+ * overlay of it refuses E_INVARIANT the whole union by one exact pass over all the parts. `exact`: that pass alone. Any
+ * other value is the caller's error (a RangeError).
  */
 export function buffer(
   chains: readonly (readonly LatticePoint[])[],
   halfWidthCm: Cm | number | readonly (Cm | number)[],
   joins: JoinKind,
   ends: EndKind,
+  opts?: { readonly by?: 'overlay' | 'repair' | 'exact' },
 ): KernelResult<Ring[]> {
+  const by = regionBy('buffer', opts?.by);
   const parts = bufferParts(chains, halfWidthCm, joins, ends);
   if (!parts.ok) return parts;
-  const r = unionParts(parts.value);
+  const r = unionParts(parts.value, by);
   if (!r.ok) return r;
   if (r.value.length === 0) return emptyResult(r.warnings);
   return ok(r.value, r.warnings);
@@ -361,8 +373,14 @@ export const UNION_FAN_IN = 8;
  * arrangement inserts far fewer segments. `bufferParts` lists a chain's parts in chain order (start end, then each
  * vertex's join before the strip leaving it, then the far end), so a group is a run of neighbouring parts. The warnings
  * of every overlay are folded by code. The grouping is fixed by the input order alone.
+ *
+ * Where ANY overlay of the tree refuses E_INVARIANT, `repair` gives the WHOLE union by one exact pass over all the parts
+ * — never the refused group alone: the levels above would attract what the pass cut exactly, so a result is either the
+ * overlays' or exact (hardening round S6). An exact union carries none of the warnings the overlays before it reported.
  */
-export function unionParts(parts: readonly Ring[]): KernelResult<Ring[]> {
+export function unionParts(parts: readonly Ring[], by: RegionBy = 'repair'): KernelResult<Ring[]> {
+  const union = (w: readonly number[]): boolean => w[0] !== 0;
+  if (by === 'exact') return exactRegion([parts], union);
   const warnings: Warning[] = [];
   let level: Ring[][] = parts.map((p) => [p]);
   // every part enters an overlay at the first level — a raw part never reaches the result without the insertion rules;
@@ -377,8 +395,9 @@ export function unionParts(parts: readonly Ring[]): KernelResult<Ring[]> {
       }
       const rings: Ring[] = [];
       for (const g of group) for (const r of g) rings.push(r);
-      const r = overlayRegion([rings], (w) => w[0] !== 0);
+      const r = overlayRegion([rings], union, 'overlay');
       if (!r.ok) {
+        if (r.code === 'E_INVARIANT' && by === 'repair') return exactRegion([parts], union);
         foldWarnings(warnings, (r as { warnings?: Warning[] }).warnings ?? []);
         return { ...r, warnings } as KernelResult<Ring[]>;
       }

@@ -1,0 +1,44 @@
+import { layCourse } from 'PLAT/packages/layout/src/enceinte/course.ts';
+import { selfTouches, distToRing } from 'PLAT/packages/layout/src/enceinte/plane.ts';
+const G = globalThis as any;
+const L = (x: number, y: number) => ({ x: Math.round(x), y: Math.round(y) });
+const circle = (R: number, n: number, f = (_a: number) => 0) => Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * i) / n; const r = R + f(a); return L(r * Math.cos(a), r * Math.sin(a)); });
+const hd = (a: any, b: any) => Math.atan2(b.y - a.y, b.x - a.x); const W = (x: number) => { while (x > Math.PI) x -= 2 * Math.PI; while (x <= -Math.PI) x += 2 * Math.PI; return (x * 180) / Math.PI; };
+const D = (a: any, b: any) => Math.hypot(a.x - b.x, a.y - b.y);
+function walk(r: any[], i: number, arm: number, sg: number) { let need = arm; let j = i; for (;;) { const k = (j + sg + r.length) % r.length; const d = D(r[j], r[k]); if (d >= need) return { x: r[j].x + ((r[k].x - r[j].x) * need) / d, y: r[j].y + ((r[k].y - r[j].y) * need) / d }; need -= d; j = k; } }
+const radial = (a: number, r0: number, r1: number) => [L(r0 * Math.cos(a), r0 * Math.sin(a)), L(((r0 + r1) / 2) * Math.cos(a), ((r0 + r1) / 2) * Math.sin(a)), L(r1 * Math.cos(a), r1 * Math.sin(a))];
+G.report = (name: string, inp: any, C: any = {}) => { G.__C = { pull: 'turn', mu: 1, nu: 1, cap: 1, ...C }; G.__TR = []; const s = JSON.stringify(inp); const t = performance.now(); let c: any; try { c = layCourse(inp); } catch (e) { console.log(name, 'THROWN', String((e as Error).stack).slice(0, 300)); return null; }
+  const ms = Math.round(performance.now() - t); const same = JSON.stringify(inp) === s; if (!c.line) { console.log(name, 'why:', c.why, ms, 'ms'); return c; }
+  const l = c.line; const seg = l.map((p: any, i: number) => D(p, l[(i + 1) % l.length]) / 100); const out = l.map((p: any) => distToRing(p, inp.edge) / 100);
+  const gt = c.gates.map((g: any) => { const i = l.findIndex((q: any) => q.x === g.x && q.y === g.y); return i < 0 ? 'NOT ON LINE' : W(hd(l[i], walk(l, i, 7000, 1)) - hd(walk(l, i, 7000, -1), l[i])).toFixed(1); });
+  const off = c.gates.map((g: any, i: number) => (distToRing(g, [...inp.streets[i].line, ...[...inp.streets[i].line].reverse()]) / 100).toFixed(2));
+  const wg = c.crossed.crossings.map((q: any) => { const i = l.findIndex((z: any) => z.x === q.entry.x && z.y === q.entry.y), j = (i + 1) % l.length; const near = Math.min(...l.flatMap((z: any, k: number) => (k === i || k === j ? [] : [D(z, l[i]) / 100, D(z, l[j]) / 100]))); return `len ${(D(q.entry, q.exit) / 100).toFixed(1)} turn ${W(hd(l[j], walk(l, j, 7000, 1)) - hd(walk(l, i, 7000, -1), l[i])).toFixed(1)} nearest other ${near.toFixed(1)}`; });
+  console.log(name, `n ${l.length} side max ${Math.max(...seg).toFixed(1)} min ${Math.min(...seg).toFixed(2)} off ${Math.max(...out).toFixed(1)} offsets ${Math.min(...c.offsets).toFixed(0)}..${Math.max(...c.offsets).toFixed(0)} cm | gates ${gt.join(' ')} offstreet ${off.join(' ')} | water ${wg.join('; ')} | held ${JSON.stringify(c.held)} halved ${c.halved} touch ${selfTouches(l)} same ${same} newton ${G.__TR.length} ${ms} ms`); return c; };
+const rep = G.report; const flat = () => 0; const base = { waters: [], core: [], ways: [], bandCm: 4000 };
+const mk = (edge: any[], angs: number[], h = flat as any, R = 60000, extra: any = {}) => { const streets = angs.map((a) => { const line = radial(a, R - 15000, R + 15000); let at = edge[0], b = Infinity; for (let i = 0; i < edge.length; i++) { const p = edge[i], q = edge[(i + 1) % edge.length]; for (let t = 0; t < 1; t += 0.01) { const z = { x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) }; const d = distToRing(z, [line[0], line[2], line[0]]); if (d < b && z.x * Math.cos(a) + z.y * Math.sin(a) > 0) { b = d; at = L(z.x, z.y); } } } return { at, line }; }); return { edge, streets, ...base, ways: streets.map((s) => s.line), height: h, ...extra }; };
+const ring = circle(60000, 180); const four = [0.3, 1.9, 3.4, 5.0];
+rep('flat 4 gates', mk(ring, four));
+for (const s of [0.02, 0.05, 0.1, 0.3]) rep(`P1 steady slope ${s}`, mk(ring, four, (p: any) => (p.x / 100) * s));
+rep('no gates', mk(ring, []));
+rep('one gate', mk(ring, [1]));
+for (const R of [2000, 4000, 6000, 9000, 12000, 20000]) rep(`tiny R=${R / 100} m, 2 gates`, mk(circle(R, 60), [0.3, 3.4], flat, R));
+for (const R of [4000, 9000]) rep(`tiny R=${R / 100} m, no gates`, mk(circle(R, 60), [], flat, R));
+rep('two gates 10 m apart', mk(ring, [0.3, 0.3 + 1000 / 60000, 3]));
+rep('two gates 1 m apart', mk(ring, [0.3, 0.3 + 100 / 60000, 3]));
+rep('eight gates 50 m apart', mk(ring, Array.from({ length: 8 }, (_, i) => 0.3 + (i * 5000) / 60000)));
+rep('thirty gates 60 m apart', mk(ring, Array.from({ length: 30 }, (_, i) => 0.3 + (i * 6000) / 60000)));
+// tip of 25, 40 deg at a gate
+for (const tip of [25, 40, 60]) { const h = Math.tan(((tip / 2) * Math.PI) / 180); const f = (a: number) => { const s = Math.abs(W(a - 0.3)) * (Math.PI / 180) * 60000; return Math.max(0, 9000 - s) * h; }; rep(`gate on a tip of ${tip}`, mk(circle(60000, 720, f), four)); }
+// an oblique street
+const obl = (deg: number) => { const m = mk(ring, [0.3, 3]); const c = L(60000 * Math.cos(0.3), 60000 * Math.sin(0.3)); const dir = 0.3 + ((90 - deg) * Math.PI) / 180; m.streets[0] = { at: m.streets[0].at, line: [L(c.x - 15000 * Math.cos(dir), c.y - 15000 * Math.sin(dir)), c, L(c.x + 15000 * Math.cos(dir), c.y + 15000 * Math.sin(dir))] }; m.ways = m.streets.map((s: any) => s.line); return m; };
+for (const d of [60, 30, 15, 8]) rep(`street meets the wall at ${d} deg`, obl(d));
+// ridge 20 m outside
+const sq = (() => { const pts: any[] = []; const S = 60000, st = 1000; for (let i = -S; i < S; i += st) pts.push(L(S, i)); for (let i = S; i > -S; i -= st) pts.push(L(i, S)); for (let i = S; i > -S; i -= st) pts.push(L(-S, i)); for (let i = -S; i < S; i += st) pts.push(L(i, -S)); return pts; })();
+const ridge = (len: number, H: number) => (p: any) => { const u = (p.x - 62000) / 1000; const along = Math.abs(p.y) <= len ? 1 : Math.exp(-(((Math.abs(p.y) - len) / 1000) ** 2)); return H * Math.exp(-u * u) * along; };
+for (const [len, H] of [[25000, 5], [25000, 50], [3000, 5], [3000, 50], [1000, 50]] as const) { for (const C of [{}, { cap: 1e9 }, { mu: 0 }]) { const c = rep(`ridge half length ${len / 100} m, ${H} m high ${JSON.stringify(C)}`, mk(sq, [Math.PI / 2, 3.1, 4.6], ridge(len, H)), C); if (c?.line) console.log('    x at |y|<250 m:', c.line.filter((q: any) => q.x > 50000 && Math.abs(q.y) < 26000).map((q: any) => ((q.x - 60000) / 100).toFixed(1)).join(' ')); } }
+// rivers: straight band crossing, slanting
+const river = (deg: number, x0 = 0, w = 1500) => { const a = (deg * Math.PI) / 180; const d = { x: Math.cos(a), y: Math.sin(a) }, n = { x: -d.y, y: d.x }; const P = 40; const A: any[] = [], B: any[] = []; for (let i = 0; i <= P; i++) { const t = -120000 + (240000 * i) / P; A.push(L(x0 + t * d.x - w * n.x, t * d.y - w * n.y)); B.push(L(x0 + t * d.x + w * n.x, t * d.y + w * n.y)); } return [...A, ...B.reverse()]; };
+for (const [deg, x0] of [[90, 0], [90, 30000], [90, 45000], [90, 55000]] as const) for (const slide of [4000, 0]) { const r = river(deg, x0); rep(`river ${deg} at x ${x0 / 100} slide ${slide / 100}`, mk(ring, [0.3, 3.4], flat, 60000, { waters: [{ body: 'w', ring: r }], core: [circle(2000, 12).map((p) => ({ x: p.x - 30000, y: p.y }))] }), { slide }); }
+// gate beside a crossing
+for (const g of [500, 1500, 2800, 6900, 7100, 8000]) { const r = river(90, 30000); const top = Math.acos(28500 / 60000); rep(`gate ${g / 100} m from the crossing`, mk(ring, [top + g / 60000, 3.4], flat, 60000, { waters: [{ body: 'w', ring: r }] })); }
+{ const r = river(90, 30000); rep('gate in the crossing', mk(ring, [Math.acos(0.5), 3.4], flat, 60000, { waters: [{ body: 'w', ring: r }] })); }

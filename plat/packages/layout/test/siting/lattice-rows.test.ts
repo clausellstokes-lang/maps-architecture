@@ -2,24 +2,15 @@
 // reservation by rows of height once, and an edge reads the sides of its own rows. The oracle is the reading of every
 // side: the edge loop with `presentCost` below, whose tests on a ring are geom.ts's `segmentMeetsRing` behind the ring's
 // box. Every weight and length, the passable nodes, the attach nodes that rest on them and `minCostPerCm` are equal, over
-// the item's fixtures, over hand-laid shores and over rings drawn through the lattice's own nodes. The orientation tests
-// and the side tests are counted through the modules lattice.ts reads them from.
+// the item's fixtures, over hand-laid shores and over rings drawn through the lattice's own nodes. The side tests are
+// counted through the module lattice.ts reads them from; an orientation test no longer says what the rows save, since
+// `segmentsMeet` sets apart two segments whose boxes do not meet (session batch s5-speed-1).
 import type { LatticePoint } from '@plat/kernel';
 import fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 
-const calls = vi.hoisted(() => ({ orient2d: 0, segmentsMeet: 0 }));
+const calls = vi.hoisted(() => ({ segmentsMeet: 0 }));
 
-vi.mock('@plat/kernel', async (importOriginal) => {
-  const orig = await importOriginal<typeof import('@plat/kernel')>();
-  return {
-    ...orig,
-    orient2d: (ax: number, ay: number, bx: number, by: number, cx: number, cy: number) => {
-      calls.orient2d += 1;
-      return orig.orient2d(ax, ay, bx, by, cx, cy);
-    },
-  };
-});
 vi.mock('../../src/siting/geom.js', async (importOriginal) => {
   const orig = await importOriginal<typeof import('../../src/siting/geom.js')>();
   return {
@@ -323,7 +314,7 @@ describe('what an edge reads', () => {
     expect([...L.graph.weights].filter((w) => w === Infinity)).toHaveLength(12);
   });
 
-  it('the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes', { timeout: 900_000 }, () => {
+  it('the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets', { timeout: 900_000 }, () => {
     const bp = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30, site: { relief: 'rolling' as const, river: RIVER_BLUEPRINT.site.river ?? null } };
     const registry = createRegistry();
     registerBase(registry);
@@ -335,13 +326,20 @@ describe('what an edge reads', () => {
     const { model } = run(registry, { ...bp, seed: 1 } as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
     const { lattice, site } = model.data.get('s3.slice') as S3Slice;
     expect(lattice.costs.water.faces.length).toBeGreaterThan(0);
-    calls.orient2d = 0;
+    calls.segmentsMeet = 0;
     const L = buildLattice(site, lattice.costs);
-    const byRows = calls.orient2d;
-    calls.orient2d = 0;
-    const every = present(site, L);
-    const bySides = calls.orient2d;
-    expect(edgesOf(L)).toEqual(every);
+    const byRows = calls.segmentsMeet;
+    expect(edgesOf(L)).toEqual(present(site, L));
+    // every side of every ring whose box the edge meets, the reading of every side (18 008 964 here; by rows 382 490)
+    const rings = [...lattice.costs.water.faces, ...lattice.costs.reservations.map((r) => r.ring)].map((ring) => ({ ring, box: boxOf(ring) }));
+    let bySides = 0;
+    L.points.forEach((a, i) => {
+      for (let d = 0; d < 6; d += 1) {
+        const j = L.adjacency[6 * i + d];
+        if (j !== -1) for (const { ring, box } of rings) if (boxMeets(box, a, L.points[j])) bySides += ring.length;
+      }
+    });
+    expect(byRows).toBeGreaterThan(0);
     expect(bySides).toBeGreaterThan(1_000_000);
     expect(byRows * 20).toBeLessThan(bySides);
   });

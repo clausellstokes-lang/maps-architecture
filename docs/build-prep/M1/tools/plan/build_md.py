@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-# Writes M1.md and choices-M1.md beside M1-index.json. The tables of sections 1, 3, 4, 5, 6, 8, 10 and 11, the figures, the
+# Writes M1.md and choices-M1.md beside M1-index.json. The tables of sections 1, 3, 4, 5, 6, 7, 8, 10 and 11, the figures, the
 # longest chain ({{CHAINIDS}}) and every wave number written as {{w:<item id>}} are printed from the JSON.
+# After an edit of the plan, in this order: tools/sync_index.py (copies the five shared fields of the index into the work files),
+# tools/validate.py --full, tools/edges.py (a file is read whose writer does not come first), tools/merge_work.py, this file.
 import json, math, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import choices, prose
@@ -11,13 +13,13 @@ s = lambda x: x.replace('M1-', '')
 esc = lambda t: t.replace('|', '\\|')
 
 # ---- choices ----
-rows = ['# The choices of M1 (planning seat, 2026-12-22)', '',
-        '*One row per place where the design is open or says two things. The design is a reference, not a contract: each row decides and adds no design. OWNER rows touch the owner\'s words, what the owner will see, or money; each carries a recommendation and stands unless vetoed. Sections are cited by number; nothing is quoted. An item\'s seat appends its own rows after these, from the next free id; a rebuild of this file keeps them (M1.md section 7, rule 12).*', '',
+rows = [f'# The choices of M1 (planning seat, 2026-12-22; the review of 2026-12-23 added M1-C-{choices.REVIEW_FROM:04d} to M1-C-{len(choices.C):04d} and changed earlier rows)', '',
+        '*One row per place where the design is open or says two things. The design is a reference, not a contract: each row decides and adds no design. OWNER rows touch the owner\'s words, what the owner will see, or money; the managing seat decides them as recommended, and the owner is told and may overturn any (J854). Sections are cited by number; nothing is quoted. An item\'s seat appends its own rows after these, from the next free id; a rebuild of this file keeps them (M1.md section 7, rule 12).*', '',
         '| id | date | item | design section | choice | reason | the test that holds it |', '|---|---|---|---|---|---|---|']
 CID = {}
 for n, (item, sec, choice, reason, test) in enumerate(choices.C, 1):
     cid = f'M1-C-{n:04d}'; CID[n] = cid
-    rows.append(f'| {cid} | 2026-12-22 | {esc(item)} | {esc(sec)} | {esc(choice)} | {esc(reason)} | {esc(test)} |')
+    rows.append(f"| {cid} | {'2026-12-23' if n >= choices.REVIEW_FROM else '2026-12-22'} | {esc(item)} | {esc(sec)} | {esc(choice)} | {esc(reason)} | {esc(test)} |")
 # rows a build seat appended after the planning rows are kept: a rebuild never drops them
 kept = []
 if os.path.exists(D + 'choices-M1.md'):
@@ -72,9 +74,17 @@ g = ix['firstGolden']; up(g)
 for i in items:
     if i['waitsFor']:
         before = prose.BEFORE.get(i['id'], 'the code and its tests on fixtures')
-        holds = 'the first golden' if i['id'] in anc[g] else 'the exit record only'
+        holds = 'the first golden' if i['id'] == g or i['id'] in anc[g] else 'the exit record only'   # the golden's own wait counts
         waits.append(f"| {i['id']} | {i['wave']} | {esc('; '.join(i['waitsFor']))} | {before} | {holds} |")
 WAITS = '\n'.join(waits)
+
+# batches: one check for several small items (field `batch`; section 7, rule 15)
+bat = collections.OrderedDict()
+for i in items:
+    if i.get('batch'): bat.setdefault(i['batch'], []).append(i)
+BATCHES = '\n'.join(['| batch | wave | items | hours | how it is written and checked |', '|---|---|---|---|---|'] + [
+    f"| {b.split(': ')[0]} | {', '.join(map(str, sorted({i['wave'] for i in l})))} | {', '.join(i['id'] for i in l)} | {sum(i['hours'] for i in l):g} | {b.split(': ', 1)[1]} |"
+    for b, l in sorted(bat.items(), key=lambda t: min(i['wave'] for i in t[1]))])
 
 # module folders per package
 mods = collections.defaultdict(list); benchm = []; parts = collections.defaultdict(dict)
@@ -117,15 +127,25 @@ def chp(a):   # the validator's own walk, so the chain printed here is the chain
         pmemo[a] = (best[0] + ids[a]['hours'], best[1] + [a])
     return pmemo[a]
 CHAINIDS = max((chp(i['id']) for i in items), key=lambda t: t[0])[1]
-GOLDWAITS = [i['id'] for i in items if i['waitsFor'] and i['id'] in anc[g]]
+GOLDWAITS = [i['id'] for i in items if i['waitsFor'] and (i['id'] == g or i['id'] in anc[g])]
+WAITING = {i['id'] for i in items if i['waitsFor']}
+NEVER = [i for i in ids if i not in WAITING and not up(i) & WAITING]   # items that no wait from outside the project ever holds up
 PIC = [i['id'] for i in items if i.get('firstPicture')][0]; up(PIC)
 H = sum(i['hours'] for i in items)
 bygroup = collections.Counter(); hbygroup = collections.Counter()
 for i in items: bygroup[i['group']] += 1; hbygroup[i['group']] += i['hours']
 GROUPS = '\n'.join(['| group | items | hours | what |', '|---|---|---|---|'] + [f"| {gname} | {bygroup[gname]} | {hbygroup[gname]:g} | {esc(what)} |" for gname, what in ix['groups'].items()])
 def hsum(pred): return sum(i['hours'] for i in items if pred(i))
+sp = lambda n: f'{n:,.0f}'.replace(',', ' ')
+# measured on M0 (docs/lane-events.log, 62 items, 377 estimated hours; review of 2026-12-23, A4-03): lane hours for each hour of the
+# estimate, for the first loops, with a joint check for each group, and with every later round; and what one later round took
+R1, R2, R3, LATER, LANES = (1.11, 1.33), (1.81, 2.10), (5.8, 6.9), 5.2, 5.7
+def lane(r, to): return ' to '.join(sp(round(H * x / to) * to) for x in r)
+def weeks(r, to): return ' to '.join(f'{round(H * x / 40 / to) * to:g}' for x in r)
+HROUNDS = len({c for i in items for c in i['compounding']} - {'CM-27'})   # CM-27 gets no round of its own (section 7, rule 2)
+NOTEB = sum(len({p for i in W[w] for p in re.findall(r'@plat/\w+', i['package'])}) for w in W if w >= 3)   # section 7, rule 14
 fig = dict(
-    N=len(items), H=f'{H:g}', PW=f'{H / 40:.1f}', NW=len(W), ROUNDS=rounds,
+    N=len(items), H=sp(H), PW=f'{H / 40:.1f}', NW=len(W), ROUNDS=rounds,
     CONTENT=f"{hsum(lambda i: i['kind'] == 'content'):g}", APP=f"{hsum(lambda i: i['id'].startswith('M1-app')) + 6:g}",
     PORT=f"{hsum(lambda i: i['id'].startswith('M1-port') or i['id'] == 'M1-cre-01'):g}",
     RIG=f"{hsum(lambda i: re.match(r'M1-rig-(0[1-9]|10|12)$', i['id']) is not None):g}",
@@ -140,11 +160,14 @@ fig = dict(
     NCONTENT=sum(1 for i in items if i['kind'] == 'content'),
     CSCAF=[CID[n] for n, r in enumerate(choices.C, 1) if r[0] == 'M1-scaf-01'][0],
     C125=f'{H * 1.25 / 40:.1f}', C145=f'{H * 1.45 / 40:.1f}', C155=f'{H * 1.55 / 40:.1f}',
-    C200=f'{H * 2.0 / 40:.1f}', C260=f'{H * 2.6 / 40:.1f}', C270=f'{H * 2.7 / 40:.1f}',
+    L1=lane(R1, 10), P1=weeks(R1, 1), L2=lane(R2, 10), P2=weeks(R2, 1), L3=lane(R3, 100), P3=weeks(R3, 10),
+    R1='1.11 to 1.33', R2='1.81 to 2.10', R3='5.8 to 6.9', CAL=' to '.join(f'{round(H * x / LANES / 10) * 10:g}' for x in R1),
+    HROUNDS=HROUNDS, HR1=f'{HROUNDS * LATER:.0f}', HR2=f'{2 * HROUNDS * LATER:.0f}', NOTEB=NOTEB, NOTEH=f'{NOTEB * LATER:.0f}',
+    NBATCHED=sum(map(len, bat.values())), NBATCHES=len(bat), NNEVER=len(NEVER), EARLYH=f"{ch('M1-pic-00'):g}",
     CHAINIDS=' > '.join(CHAINIDS), NCHAIN=len(CHAINIDS), NGOLDWAITS=len(GOLDWAITS), NBEFOREPIC=len(anc[PIC]),
     NBEFOREGOLD=len(anc[g]), NAFTERGOLD=len(items) - len(anc[g]) - 1,
     NTAKES=sum(len(i.get('takesOver', [])) for i in items), NRESTATES=sum(1 for i in items if i.get('restates')),
-    NCON=sum(1 for i in items if i['kind'] == 'contract'), SHIFTITEM=', '.join(i['id'] for i in items if i.get('declaredShift')),
+    NCON=sum(1 for i in items if i['kind'] == 'contract'),
 )
 VIS = ['| wave | item | what it adds to what the owner sees |', '|---|---|---|']
 for i in sorted(items, key=lambda i: i['wave']):
@@ -160,7 +183,7 @@ for n, (item, sec, choice, reason, test) in enumerate(choices.C, 1):
     else:
         REST.append(f'| {CID[n]} | {esc(item)} | {esc(choice)} |')
 text = prose.TEXT
-for k, v in dict(INDEX=INDEX, WAVES=WAVES, CONTRACTS=CONTRACTS, WAITS=WAITS, MODS=MODS, GROUPS=GROUPS, VISIBLE=VISIBLE, RULED=RULED,
+for k, v in dict(INDEX=INDEX, WAVES=WAVES, CONTRACTS=CONTRACTS, WAITS=WAITS, BATCHES=BATCHES, MODS=MODS, GROUPS=GROUPS, VISIBLE=VISIBLE, RULED=RULED,
                  OWNER='\n'.join(OWN), REST='\n'.join(REST)).items():
     text = text.replace('{{' + k + '}}', v)
 for k, v in fig.items():

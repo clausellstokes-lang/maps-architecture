@@ -1,5 +1,5 @@
 // M0-a-09's hardening round S18 (lane build/M0-a-09-fix-s18; the library round of round 2A of the kernel amendment z,
-// item 986 — J742 R-A, J744 (2)): §3.7's EXACT KERB X(F) = region(F) − ⋃ B(s) as a pure function (arr/kerbExact.ts, by
+// item 986 — J742 R-A, J744 (2)): §3.7's EXACT KERB X(F) = region(F) − ⋃ B(s) as a pure function (arr/kerb.ts, by
 // path: the barrel and arr/index.ts gain nothing), its content key, the definition oracle (definition.ts), the
 // construction relation judged by this file's own wrapper of insertChain, the literal-ring pins and 986 (c)'s
 // incremental identity MEASURED — beside the construction, which serves every read as before (nothing calls X).
@@ -35,6 +35,7 @@
 // comparand over X's spines is judged in its place, and only exactRegion's own error on it fails the round — the census's
 // difference is the construction's case, listed. A replay: PLAT_DERIVED_REPLAY=<the input a failure line prints> runs
 // that one network with its reads' details; PLAT_DERIVED_PROBE=all prints line 8's fixtures and the construction's reads.
+import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -86,8 +87,7 @@ vi.mock('../../../src/insert/insertChain.js', async (importOriginal) => {
 });
 
 import { idOf, isHalfEdgeLive, roleInfo, rowsOn, type FaceId, type Plat } from '../../../src/arena/index.js';
-import { bridgesOf, DRY_MOVE_CM, kerbCensus, kerbParts, readFace, readKerb, ringCrosses, type KerbRead, type SpineWidths } from '../../../src/arr/kerb.js';
-import { exactKey, exactKeyContent, exactRegion, exactRegionOfFace, exactRegionOfKey, roundQuotientHalfAway } from '../../../src/arr/kerbExact.js';
+import { bridgesOf, DRY_MOVE_CM, exactKey, exactKeyContent, exactRegion, exactRegionOfFace, exactRegionOfKey, kerbCensus, kerbParts, readFace, readKerb, ringCrosses, roundQuotientHalfAway, type KerbRead, type SpineWidths } from '../../../src/arr/kerb.js';
 import { canonicalRing, compareRings, type Ring } from '../../../src/arr/winding.js';
 import { connectHole, splitFace } from '../../../src/faces/index.js';
 import { HOT_PIXEL_CM } from '../../../src/index/index.js';
@@ -100,14 +100,25 @@ import { bufferParts as bufferPartsT } from '../../../src/arr/buffer.js';
 import { corridorUnion } from '../../../src/arr/corridorUnion.js';
 import { faceWalk as faceWalkOf, setFaceHoles as setFaceHolesOf } from '../../../src/arena/index.js';
 import { compactSlots, decodeArena, encodeArena } from '../../../src/io/index.js';
-import { clean, endsOf, judge, MARGIN_ARC_CM, MARGIN_CM, MARGIN_STRAIGHT_CM, spinesOf, type TruthChain, type Verdict, type XY } from './definition.js';
-import { arbitrate as arbitrateOf, hausdorff, NEAR_CM, relate, ringDist, segDist, servedOf, T, type RelClass, type Served } from './relation.js';
+import { clean, endsOf, judge, MARGIN_ARC_CM, MARGIN_CM, MARGIN_STRAIGHT_CM, spinesOf, truthOfFace, type TruthChain, type Verdict, type XY } from './definition.js';
+import { arbitrate as arbitrateOf, hausdorff, NEAR_CM, relate, ringDist, segDist, servedOf, T, tipNear, type RelClass, type Served } from './relation.js';
 import { emptyArena, ins as insQ, tx as shellQ } from '../../insert/step3-5/support.js';
 import { AT_S9, commit, framed, nestingProblems, onFrame, own, P, profile, ringsOf, simpleRing, spec, state, type Chord, type ChordWidth, type WideWay } from './support.js';
 
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
 /** Line 9's size: PLAT_FUZZ_RUNS ÷ 100, at least 10 (100 at the PR size, 10 at RELATED's 1 000). */
 const NETS = Math.max(10, Math.floor(RUNS / 100));
+
+/** Q191's absorbed plants (round S22's line 8): each a network of a red draw whole, the read whose plant the tip rule absorbs, its region. */
+const Q191 = JSON.parse(readFileSync(new URL('./q191-networks.json', import.meta.url), 'utf8')) as {
+  readonly name: string;
+  readonly read: string;
+  readonly region: string[];
+  readonly chords?: CorpusChord[];
+  readonly ways?: WideWay[];
+  readonly lanes: LaneDraw[];
+  readonly roots: [number, number];
+}[];
 const HARD = 3_600_000;
 
 // ---- texts, rings, distances ------------------------------------------------------------------------------------------
@@ -314,7 +325,14 @@ interface Figures {
   xRefusedWhereOk: number;
   writes: number;
   untouchedChanged: string[];
-  planted: { reads: number; failed: number };
+  /**
+   * The planted control (line 7; round S22's line 8): the no-move reads whose comparand was moved 5 cm, those `relate` classes
+   * BEYOND (the plant left the relation's reach), those of them the arbitration reports a failure, and the ABSORBED ones —
+   * still within the reach — each with the rule that absorbed it ('tip', or 'near': h ≤ NEAR_CM).
+   */
+  planted: { reads: number; beyond: number; failed: number; absorbed: { rule: 'tip' | 'near' | RelClass; face: FaceId; tag: string; region: string[] }[] };
+  /** Round S22's line 5: run the networks with a chord along a frame side, and those alone. */
+  frameSide: boolean;
   placedOffSilent: number;
   tipNear: number;
   /** Round S19's F1: the reads whose arrangement was placed in the three other quadrants, and those whose X was the mirror there. */
@@ -346,7 +364,8 @@ const newFigures = (): Figures => ({
   xRefusedWhereOk: 0,
   writes: 0,
   untouchedChanged: [],
-  planted: { reads: 0, failed: 0 },
+  planted: { reads: 0, beyond: 0, failed: 0, absorbed: [] },
+  frameSide: false,
   placedOffSilent: 0,
   tipNear: 0,
   reflected: { reads: 0, equal: 0 },
@@ -512,13 +531,17 @@ function readAll(n: Net, f: FaceId, tag: string, fig: Figures): ReadOut {
           const XF = exactRegion(rf.rings, xf.value);
           const comparand = served.by === 'faithful' ? XF : XU;
           rel = relate(read.region, comparand, served);
-          // THE PLANTED CONTROL (line 7): on a no-move read, X_U translated 5 cm must be reported a failure — through
-          // the same arbitration, the planted comparand being no reading's region
+          // THE PLANTED CONTROL (line 7): on a no-move read, X_U translated 5 cm is reported a failure — through the same
+          // arbitration, the planted comparand being no reading's region — wherever the translate leaves the relation's
+          // reach; where every far point stands at a convex corner within its tip bound it is ABSORBED (round S22, Q191)
           if (served.noMove && comparand.length > 0) {
             const moved5 = comparand.map((r) => r.map((q) => P(q.x + 5, q.y)));
             const pr = relate(read.region, moved5, served);
             fig.planted.reads += 1;
-            if (pr.cls === 'BEYOND' && arbitrate(read.region, moved5, served, false).fails) fig.planted.failed += 1;
+            if (pr.cls === 'BEYOND') {
+              fig.planted.beyond += 1;
+              if (arbitrate(read.region, moved5, served, false).fails) fig.planted.failed += 1;
+            } else fig.planted.absorbed.push({ rule: pr.cls === 'NEAR' ? (pr.tip === true ? 'tip' : 'near') : pr.cls, face: f, tag: tag.split(' {')[0], region: T(read.region) });
           }
           // the STRAIGHT-THROUGH figure: X against X_U
           const se = JSON.stringify(T(X)) === JSON.stringify(T(XU));
@@ -840,9 +863,11 @@ function runNetwork(n: Net, lanes: readonly LaneDraw[], roots: readonly number[]
     return;
   }
   // a chord along a frame side (its ends attracted onto one side: network()'s own filter defeated) runs on the level-0
-  // content, through other chains' ends there — no truth the end rule can read
-  if (n.chains.some((c) => !c.closed && (c.points.every((q) => q.x === 0) || c.points.every((q) => q.x === 4000) || c.points.every((q) => q.y === 0) || c.points.every((q) => q.y === 4000)))) {
-    discard(fig, 'a chord along a frame side');
+  // content, through other chains' ends there: left out of the two properties, judged by line 5 of round S22 alone (the
+  // ruled end rule reads those ends flat, definition.ts `endsOf`)
+  const along = n.chains.some((c) => !c.closed && (c.points.every((q) => q.x === 0) || c.points.every((q) => q.x === 4000) || c.points.every((q) => q.y === 0) || c.points.every((q) => q.y === 4000)));
+  if (along !== fig.frameSide) {
+    discard(fig, along ? 'a chord along a frame side' : 'no chord along a frame side');
     return;
   }
   // a chain whose placed points repeat retraces its own route (a bent way out and back to one frame point): its route is
@@ -928,11 +953,23 @@ function report(name: string, fig: Figures): string {
     `lemma ${String(fig.lemmaEqual)}/${String(fig.lemmaReads)} byte-equal, max ${fig.lemmaMaxH.toFixed(2)} cm; identity (line 10) ${String(fig.identity.equal)}/${String(fig.identity.measured)} equal, classes ${JSON.stringify(fig.identity.classes)}; ` +
     `X per read median ${q(fig.xMs, 0.5).toFixed(2)} p90 ${q(fig.xMs, 0.9).toFixed(2)} p99 ${q(fig.xMs, 0.99).toFixed(2)} ms (${byPts.join('; ')}); construction median ${q(fig.cMs, 0.5).toFixed(2)} p90 ${q(fig.cMs, 0.9).toFixed(2)} p99 ${q(fig.cMs, 0.99).toFixed(2)} ms; ` +
     `construction's cases ${String(fig.constructionCases.length)}; X refused where the construction read ok ${String(fig.xRefusedWhereOk)}; ` +
-    `planted control (X_U + 5 cm on no-move reads) ${String(fig.planted.failed)}/${String(fig.planted.reads)} failed; calls placed off their input with no move warning ${String(fig.placedOffSilent)}; untouched faces whose key changed ${String(fig.untouchedChanged.length)}; ` +
+    `planted control (X_U + 5 cm on no-move reads) ${String(fig.planted.failed)}/${String(fig.planted.reads)} failed; beyond the relation's reach ${String(fig.planted.beyond)}, absorbed ${JSON.stringify(fig.planted.absorbed.map((a) => `${a.rule}: ${a.tag}`))}; ratios kept/drawn ${ratioOf(fig.kept, fig.drawn)}, cuts/kept ${ratioOf(fig.cuts, fig.kept)}, judged/kept ${ratioOf(fig.judged, fig.kept)}; calls placed off their input with no move warning ${String(fig.placedOffSilent)}; untouched faces whose key changed ${String(fig.untouchedChanged.length)}; ` +
     `both placements (round S19: the arrangement in the three other quadrants) ${String(fig.reflected.equal)}/${String(fig.reflected.reads)} reads mirrored byte for byte`;
 }
 
-/** Line 9's bars on a property's figures: FAILING (i) – (iv) and the floors that scale with numRuns. */
+/** A ratio for a report line. */
+function ratioOf(a: number, b: number): string {
+  return b === 0 ? 'n/a' : (a / b).toFixed(2);
+}
+
+/**
+ * Line 9's bars on a property's figures: FAILING (i) – (iv), and the control and the counts as FACTS OF EVERY RUN (round S22's
+ * line 8, Q191): every plant that leaves the relation's reach is caught, and every plant that stays within it was absorbed by
+ * the tip rule — never by h ≤ NEAR_CM: the rightmost point of a bounded region moves 5 cm clear of it, so a region and its
+ * translate stand 5 cm apart or more. That a plant leaves the reach AT ALL is no fact of every run (every no-move read of the
+ * bent test's ten networks at PLAT_FUZZ_SEED=4 is of an empty kerb: nothing to plant), so the control's power is asserted
+ * with the other power floors, on the fixed draws (`caughtSome`, `powerFloors`), and a run without one says so.
+ */
 function bars(fig: Figures): void {
   for (const c of fig.constructionCases.slice(0, 20)) console.info(`CONSTRUCTION CASE ${c}`);
   for (const c of fig.identity.other) console.info(`IDENTITY OTHER ${c}`);
@@ -940,13 +977,27 @@ function bars(fig: Figures): void {
   expect(fig.failures.slice(0, 10)).toEqual([]);
   expect(fig.xRefusedWhereOk).toBe(0);
   expect(fig.writes).toBe(0);
-  // the planted control: every no-move read's comparand moved 5 cm is reported a failure
-  expect(fig.planted.failed).toBe(fig.planted.reads);
-  expect(fig.planted.reads).toBeGreaterThan(0);
+  // the planted control: every no-move read's comparand moved 5 cm and out of the relation's reach is reported a failure
+  expect(fig.planted.failed).toBe(fig.planted.beyond);
+  if (fig.planted.beyond === 0) console.info(`THE PLANTED CONTROL IS VACUOUS IN THIS RUN: ${String(fig.planted.reads)} planted reads, none beyond the relation's reach (the fixed cases hold it)`);
+  expect(fig.planted.beyond + fig.planted.absorbed.length).toBe(fig.planted.reads);
+  expect(fig.planted.absorbed.filter((a) => a.rule !== 'tip')).toEqual([]);
   // both placements (round S19, F1): every read's arrangement mirrored into the three other quadrants gives X mirrored
   expect(fig.reflected.equal).toBe(fig.reflected.reads);
   expect(fig.reflected.reads).toBeGreaterThan(0);
-  // the floors, per run: kept ≥ ½ of those drawn; cuts ≥ 3 and faces judged ≥ 12 per kept network on average
+  expect(Math.min(fig.kept, fig.cuts, fig.judged)).toBeGreaterThan(0);
+}
+
+/** The control's power on a FIXED draw: at least one plant left the relation's reach (and, by `bars`, every such one was caught). */
+function caughtSome(fig: Figures): void {
+  expect(fig.planted.beyond).toBeGreaterThan(0);
+}
+
+/**
+ * The power floors of a FIXED draw (round S22's line 8: an average of ten random networks is no fact of a run): kept ≥ ½ of
+ * those drawn; cuts ≥ 3 and faces judged ≥ 12 per kept network on average.
+ */
+function powerFloors(fig: Figures): void {
   expect(fig.kept * 2).toBeGreaterThanOrEqual(fig.drawn);
   expect(fig.cuts).toBeGreaterThanOrEqual(3 * fig.kept);
   expect(fig.judged).toBeGreaterThanOrEqual(12 * fig.kept);
@@ -2067,6 +2118,77 @@ describe('line 7: the construction relation — its classes, its locus over whol
   });
 });
 
+// ---- round S22: the frame-side end (line 5), the relation's tip bound (line 8 (6)) -------------------------------------
+
+describe('round S22, line 5 (Q178 (b), the session\'s ruling (g)): an end on a way laid along the frame is a junction end, flat', () => {
+  // The frame's side y = 0 carries way:f; a lane (half-width 300) from (3309, 4000) ends on it at E = (1000, 0), 60° to it.
+  // BY HAND: the lane runs along u = (2309, 4000) ⁄ 4618.60 = (0.49994, 0.86606) from E; its left edge stands 300 cm off along
+  // (−0.86606, 0.49994): the corner E + (−259.82, 149.98) → (740, 150), and at the other end (3309, 4000) + the same →
+  // (3049, 4150), so the edge meets the frame's far side y = 4000 at x = 740 + 2309 · 3850 ⁄ 4000 = 2962.41 → 2962. The FLAT
+  // end is the line from (740, 150) to E. Under way:f's band of half-width w the left face keeps:
+  //   w = 150 (the ruling's own fixture): 0,150 – 740,150 – 2962,4000 – 0,4000 — the corner stands on the band's edge
+  //     (300 · cos 60° = 150), so the end's square line, and a cap beyond it, are both under the band;
+  //   w = 50: the end's line leaves the band at x = 1000 − 260 · 50 ⁄ 150 = 913.33 → 913 and is the ring's edge up to the
+  //     corner: 0,50 – 913,50 – 740,150 – 2962,4000 – 0,4000. A round cap would bound it 300 cm from E: at x = 704 on y = 50.
+  for (const [w, want] of [[150, '0,150 740,150 2962,4000 0,4000'], [50, '0,50 913,50 740,150 2962,4000 0,4000']] as const) {
+    it(`way:f of half-width ${String(w)}: X flat at the end's square line, the oracle agreeing in both its forms`, () => {
+      const p = framed();
+      const a = wayRec(p, 'way:f', [[0, 0], [4000, 0]]);
+      // (the frame's face has no L1 record until a chain crosses it: the lane goes in through the door)
+      const l = wayRec(p, 'lane:1', [[3309, 4000], [1000, 0]]);
+      setOwnerAll(p);
+      expect(l).toEqual([{ x: 3309, y: 4000 }, { x: 1000, y: 0 }]);
+      const ws = tableWidths({ 'way:f': { halfWidthCm: w, ends: 'round' }, 'lane:1': { halfWidthCm: 300, ends: 'round' } });
+      const chains: Omit<TruthChain, 'junction'>[] = [
+        { key: 'way:way:f', role: 'way', points: a, closed: false, hw: w, ends: 'round' },
+        { key: 'way:lane:1', role: 'way', points: l, closed: false, hw: 300, ends: 'round' },
+      ];
+      const f = faceAtXY(p, [500, 2000]);
+      const ex = exactRegionOfFace(p, f, ws);
+      expect(ex.ok && T(ex.value.region)).toEqual([want]);
+      if (!ex.ok) return;
+      const truth = endsOf(chains, onFrameXY);
+      // the lane's far end lies on the frame alone and keeps its cap; the one on way:f is flat; way:f's own keep theirs
+      expect(truth.map((c) => c.junction)).toEqual([[false, false], [false, true]]);
+      expect(clean(judge(F1(p, f), truth, ex.value.region, exemptOf(p, f, ws)))).toBe(true);
+      const arena = truthOfFace(p, f, ws as Parameters<typeof truthOfFace>[2]);
+      expect(arena).toMatchObject({ ok: true, value: { frameSideEnds: ['way:lane:1: its end (1000, 0) on the frame, way:way:f along the frame through it'] } });
+      if (arena.ok) expect(clean(judge(arena.value.F, arena.value.chains, ex.value.region, exemptOf(p, f, ws)))).toBe(true);
+      if (w === 50) {
+        // the control: the cap the oracle read before the ruling makes X's flat end a fault
+        const capped = truth.map((c) => ({ ...c, junction: [false, false] as const }));
+        expect(clean(judge(F1(p, f), capped, ex.value.region, exemptOf(p, f, ws)))).toBe(false);
+      }
+    });
+  }
+});
+
+describe('round S22, line 8 (6): the tip bound that absorbs a plant is pinned by hand (relation.ts tipNear, relate)', () => {
+  // a convex corner of 10° at (0, 0), its sides 2 000 cm long to either side of the x axis; its tip bound by the stated sum:
+  // HOT_PIXEL_CM ⁄ sin 5° + HOT_PIXEL_CM + √2 ⁄ 2
+  const H = 2000 * Math.sin((5 * Math.PI) / 180);
+  const W = 2000 * Math.cos((5 * Math.PI) / 180);
+  const wedge = [[{ x: 0, y: 0 }, { x: W, y: -H }, { x: W, y: H }]];
+  const BOUND = HOT_PIXEL_CM / Math.sin((5 * Math.PI) / 180) + HOT_PIXEL_CM + Math.SQRT2 / 2;
+
+  it('tipNear at a corner of 10°: a point inside the bound is near, a point 1 cm beyond it is not', () => {
+    expect(BOUND).toBeCloseTo(9.53, 1);
+    for (const s of [1, -1]) {
+      expect(tipNear(wedge, { x: s * (BOUND - 0.01), y: 0 })).toBe(true);
+      expect(tipNear(wedge, { x: s * (BOUND + 1), y: 0 })).toBe(false);
+    }
+  });
+
+  it('relate: a comparand cut square across the corner where its farthest missing point past the bound stands 1 cm beyond it is BEYOND; cut inside the bound, NEAR at the tip', () => {
+    const first: Served = { by: 'first', noMove: true, movedParts: [] };
+    // cut at x = c, the corner's sides are missing up to c: the points of them more than NEAR_CM from the cut run to
+    // c − NEAR_CM along the axis
+    const cut = (c: number): { x: number; y: number }[][] => [[{ x: c, y: (-c * H) / W }, { x: W, y: -H }, { x: W, y: H }, { x: c, y: (c * H) / W }]];
+    expect(relate(wedge, cut(BOUND + NEAR_CM + 1.2), first).cls).toBe('BEYOND');
+    expect(relate(wedge, cut(BOUND + NEAR_CM - 0.5), first)).toMatchObject({ cls: 'NEAR', tip: true });
+  });
+});
+
 // A replay of one network of the corpus (PLAT_DERIVED_REPLAY: the input a failure line prints): its reads' details.
 const REPLAY = process.env.PLAT_DERIVED_REPLAY;
 if (REPLAY !== undefined && REPLAY !== '') {
@@ -2092,40 +2214,96 @@ describe('line 9: derived.test.ts — the exact kerb on the test’s own S8-styl
     widthless: fc.integer({ min: 0, max: 3 }).map((x) => x === 0),
   });
 
-  it(`straight lanes on B-FUZZ's chord networks (one chord in four widthless): ${String(NETS)} networks`, { timeout: HARD }, () => {
-    const fig = newFigures();
+  const wayArb: fc.Arbitrary<WideWay> = fc.record({
+    kind: fc.constantFrom<'bent' | 'dead' | 'ring'>('bent', 'dead', 'ring'),
+    a: fc.integer({ min: 0, max: 15_999 }),
+    b: fc.integer({ min: 0, max: 15_999 }),
+    x: fc.integer({ min: 400, max: 3600 }),
+    y: fc.integer({ min: 400, max: 3600 }),
+    w: fc.integer({ min: 300, max: 1600 }),
+    h: fc.integer({ min: 300, max: 1600 }),
+    hw: fc.oneof(fc.integer({ min: 1, max: 30 }), fc.integer({ min: 30, max: 300 })),
+    knots: fc.option(fc.tuple(fc.integer({ min: 5, max: 300 }), fc.integer({ min: 5, max: 300 })), { freq: 3 }),
+    ends: fc.constantFrom<'round' | 'square'>('round', 'square'),
+  }).map((c) => (c.kind === 'ring' ? { ...c, x: Math.min(c.x, 3700 - c.w), y: Math.min(c.y, 3700 - c.h) } : c));
+
+  /** The straight-lanes property: `seed` fixes its draw in the test (the run's own seed otherwise). */
+  const straight = (params: { numRuns: number; seed?: number }, fig: Figures = newFigures()): Figures => {
     fc.assert(
       fc.property(fc.array(chordArb, { minLength: 1, maxLength: 3 }), fc.array(laneArb(false), { minLength: 36, maxLength: 36 }), fc.tuple(fc.nat(100), fc.nat(100)), (chords, lanes, roots) => {
         runNetwork(chordNet(chords), lanes, roots, false, fig, { chords, lanes, roots });
       }),
-      { numRuns: NETS },
+      params,
     );
+    return fig;
+  };
+  /** The bent-lanes-and-slits property, likewise. */
+  const bent = (params: { numRuns: number; seed?: number }, fig: Figures = newFigures()): Figures => {
+    fc.assert(
+      fc.property(fc.array(wayArb, { minLength: 1, maxLength: 3 }), fc.array(laneArb(true), { minLength: 36, maxLength: 36 }), fc.tuple(fc.nat(100), fc.nat(100)), (ways, lanes, roots) => {
+        runNetwork(wayNet(ways), lanes, roots, true, fig, { ways, lanes, roots });
+      }),
+      params,
+    );
+    return fig;
+  };
+
+  it(`straight lanes on B-FUZZ's chord networks (one chord in four widthless): ${String(NETS)} networks`, { timeout: HARD }, () => {
+    const fig = straight({ numRuns: NETS });
     console.info(report('straight', fig));
     bars(fig);
   });
 
   it(`bent lanes and slits on the widened family's networks (ring ways: faces with holes): ${String(NETS)} networks`, { timeout: HARD }, () => {
-    const wayArb: fc.Arbitrary<WideWay> = fc.record({
-      kind: fc.constantFrom<'bent' | 'dead' | 'ring'>('bent', 'dead', 'ring'),
-      a: fc.integer({ min: 0, max: 15_999 }),
-      b: fc.integer({ min: 0, max: 15_999 }),
-      x: fc.integer({ min: 400, max: 3600 }),
-      y: fc.integer({ min: 400, max: 3600 }),
-      w: fc.integer({ min: 300, max: 1600 }),
-      h: fc.integer({ min: 300, max: 1600 }),
-      hw: fc.oneof(fc.integer({ min: 1, max: 30 }), fc.integer({ min: 30, max: 300 })),
-      knots: fc.option(fc.tuple(fc.integer({ min: 5, max: 300 }), fc.integer({ min: 5, max: 300 })), { freq: 3 }),
-      ends: fc.constantFrom<'round' | 'square'>('round', 'square'),
-    }).map((c) => (c.kind === 'ring' ? { ...c, x: Math.min(c.x, 3700 - c.w), y: Math.min(c.y, 3700 - c.h) } : c));
-    const fig = newFigures();
-    fc.assert(
-      fc.property(fc.array(wayArb, { minLength: 1, maxLength: 3 }), fc.array(laneArb(true), { minLength: 36, maxLength: 36 }), fc.tuple(fc.nat(100), fc.nat(100)), (ways, lanes, roots) => {
-        runNetwork(wayNet(ways), lanes, roots, true, fig, { ways, lanes, roots });
-      }),
-      { numRuns: NETS },
-    );
+    const fig = bent({ numRuns: NETS });
     console.info(report('bent+slits', fig));
     bars(fig);
+  });
+
+  // Round S22's line 8 (Q191): the draws that were red, fixed in the test (a set PLAT_FUZZ_SEED does not override a property's
+  // own seed), each with its counts as the record of the draw: networks drawn / kept, cuts, faces judged, planted reads
+  // caught / made, and the plants absorbed. `floors`: whether today's power floors hold on it (they are asserted where they do).
+  const FIXED: { readonly run: typeof straight; readonly name: string; readonly seed: number; readonly numRuns: number; readonly counts: readonly number[]; readonly absorbed: readonly string[]; readonly floors: boolean }[] = [
+    { run: straight, name: 'straight lanes', seed: 146_129_014, numRuns: 10, counts: [10, 9, 48, 206, 18, 19], absorbed: ['cut lane:10 child 5'], floors: true },
+    { run: straight, name: 'straight lanes', seed: 279_049_297, numRuns: 100, counts: [100, 79, 342, 1389, 192, 193], absorbed: ['cut lane:1 child 3'], floors: true },
+    { run: straight, name: 'straight lanes', seed: 1_794_532_576, numRuns: 10, counts: [10, 8, 21, 91, 16, 16], absorbed: [], floors: false },
+    { run: straight, name: 'straight lanes', seed: 284_554_526, numRuns: 10, counts: [10, 9, 21, 95, 4, 4], absorbed: [], floors: false },
+    { run: bent, name: 'bent lanes and slits', seed: 284_554_526, numRuns: 10, counts: [10, 9, 37, 147, 17, 18], absorbed: ['cut lane:0 child 1'], floors: true },
+  ];
+  for (const c of FIXED) {
+    it(`Q191's fixed case: ${c.name} at seed ${String(c.seed)}, ${String(c.numRuns)} networks`, { timeout: HARD }, () => {
+      const fig = c.run({ seed: c.seed, numRuns: c.numRuns });
+      console.info(report(`fixed ${String(c.seed)}`, fig));
+      caughtSome(fig);
+      bars(fig);
+      expect([fig.drawn, fig.kept, fig.cuts, fig.judged, fig.planted.failed, fig.planted.reads]).toEqual(c.counts);
+      expect(fig.planted.absorbed.map((a) => [a.rule, a.tag])).toEqual(c.absorbed.map((tag) => ['tip', tag]));
+      if (c.floors) powerFloors(fig);
+    });
+  }
+
+  it('Q191\'s absorbed plants as literal networks: the named read\'s plant is absorbed by the tip rule, every other plant of the network is caught', { timeout: HARD }, () => {
+    for (const q of Q191) {
+      const fig = newFigures();
+      const n = q.chords !== undefined ? chordNet(q.chords) : wayNet(q.ways as WideWay[]);
+      runNetwork(n, q.lanes, q.roots, q.ways !== undefined, fig, q.name);
+      expect(fig.failures, q.name).toEqual([]);
+      expect(fig.planted.absorbed.map((a) => ({ rule: a.rule, tag: a.tag.split(` "${q.name}"`)[0], region: a.region })), q.name).toEqual([{ rule: 'tip', tag: q.read, region: q.region }]);
+      expect(fig.planted.failed, q.name).toBe(fig.planted.reads - 1);
+      expect(fig.planted.failed, q.name).toBeGreaterThan(0);
+    }
+  });
+
+  it('round S22\'s line 5 (Q178 (b)): the oracle on X is clean on the networks with a chord along a frame side that S18\'s corpus drops (notes row 181: seed -851511598, both properties, 100 networks each)', { timeout: HARD }, () => {
+    const kept: number[] = [];
+    for (const [name, run] of [['straight', straight], ['bent+slits', bent]] as const) {
+      const fig = run({ seed: -851_511_598, numRuns: 100 }, { ...newFigures(), frameSide: true });
+      console.info(report(`frame side, ${name}`, fig));
+      expect(fig.failures, name).toEqual([]);
+      kept.push(fig.kept);
+    }
+    // the fifteen of the notes' row; its three retracing networks stay filtered (another class)
+    expect(kept).toEqual([15, 0]);
   });
 });
 

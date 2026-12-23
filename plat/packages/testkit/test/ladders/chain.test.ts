@@ -4,7 +4,7 @@
 // replacements reproduce the registered adapters exactly: the same model digest at every stage end, the same report.
 import type { S8Output } from '@plat/layout';
 import { describe, expect, it } from 'vitest';
-import { LADDER_SLID_DISTRICT, ladderChain, ladderSmallFlat, ladderSmallRiver, type ChainSpec } from '@plat/testkit';
+import { ladderChain, ladderSmallFlat, ladderSmallRiver, type ChainSpec } from '@plat/testkit';
 import { BUGS_LEAF, readRun } from '../../src/ladders/readers.js';
 
 const roots = (r: ReturnType<typeof ladderChain>): string[] => [...r.model.stageRoots].map(([k, v]) => `${k}:${v.join(',')}`);
@@ -45,10 +45,17 @@ describe('the cut and the overrides', () => {
   });
 
   it('S8’s district filter keeps the named district alone', { timeout: 300_000 }, () => {
-    const r = ladderChain({ blueprint: ladderSmallFlat(), seed: 2, until: 'S8', override: { S8: { districts: [LADDER_SLID_DISTRICT] } } });
+    const town = { blueprint: ladderSmallFlat(), seed: 2 };
+    const idsOf = (r: ReturnType<typeof ladderChain>): string[] => (r.model.data.get('districts') as { readonly id: string }[]).map((d) => d.id);
+    // The name is the run's own, never a stored id (the stages before S8 move the districts): the last S6 leaves.
+    const ids = idsOf(ladderChain({ ...town, until: 'S6' }));
+    expect(ids.length).toBeGreaterThan(1);
+    const named = ids[ids.length - 1];
+    const r = ladderChain({ ...town, until: 'S8', override: { S8: { districts: [named] } } });
     const infill = r.model.data.get('infill') as S8Output['infill'];
-    expect(infill.report.districts.map((d) => d.district)).toEqual([LADDER_SLID_DISTRICT]);
-    expect((r.model.data.get('districts') as unknown[]).length).toBeGreaterThan(1);
+    expect(infill.report.districts.map((d) => d.district)).toEqual([named]);
+    // The filter is S8's alone: the model still holds every district.
+    expect(idsOf(r)).toEqual(ids);
   });
 });
 

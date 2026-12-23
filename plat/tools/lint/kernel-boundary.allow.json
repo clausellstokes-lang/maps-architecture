@@ -87,7 +87,7 @@
    "file": "arr/bandUnion.ts",
    "kind": "ident",
    "noun": "band",
-   "max": 28,
+   "max": 31,
    "class": "a-geometry",
    "reason": "§3.4/§3.7 name the kernel writers kerb(F), ringBand, corridorUnion, bandUnion and the edge roles kerb|band|corridor_split: buffer/union operations on the arrangement, defined geometrically (GEO-20)"
   },
@@ -95,7 +95,7 @@
    "file": "arr/bandUnion.ts",
    "kind": "ident",
    "noun": "block",
-   "max": 5,
+   "max": 6,
    "class": "a-geometry",
    "reason": "BandResult.blocks: §3.4 corridorUnion/bandUnion return \"built blocks\" — the faces left between bands (geometric residue); a cleaner name would be `residue`/`cores`"
   },
@@ -127,7 +127,7 @@
    "file": "arr/bandUnion.ts",
    "kind": "string",
    "noun": "kerb",
-   "max": 6,
+   "max": 7,
    "class": "a-geometry",
    "reason": "§3.4/§3.7 name the kernel writers kerb(F), ringBand, corridorUnion, bandUnion and the edge roles kerb|band|corridor_split: buffer/union operations on the arrangement, defined geometrically (GEO-20)"
   },
@@ -239,7 +239,7 @@
    "file": "arr/kerb.ts",
    "kind": "ident",
    "noun": "kerb",
-   "max": 20,
+   "max": 24,
    "class": "a-geometry",
    "reason": "§3.4/§3.7 name the kernel writers kerb(F), ringBand, corridorUnion, bandUnion and the edge roles kerb|band|corridor_split: buffer/union operations on the arrangement, defined geometrically (GEO-20)"
   },
@@ -252,20 +252,12 @@
    "reason": "§3.4/§3.7 name the kernel writers kerb(F), ringBand, corridorUnion, bandUnion and the edge roles kerb|band|corridor_split: buffer/union operations on the arrangement, defined geometrically (GEO-20)"
   },
   {
-   "file": "arr/kerbExact.ts",
-   "kind": "ident",
-   "noun": "kerb",
-   "max": 2,
-   "class": "a-geometry",
-   "reason": "§3.7's exact kerb X(F) = region(F) − ⋃ B(s) as a pure function beside the construction (amendment z item 986; J742 R-A, J744 (2)): it reuses arr/kerb.ts's own `kerbParts` (the import and its one call) so the buffers it subtracts are the construction's, byte for byte; the same geometry the rows of arr/kerb.ts name (GEO-20); added by the session's seam with round S18 (J752; the round's choices row carries the boundary clause)"
-  },
-  {
-   "file": "arr/kerbExact.ts",
+   "file": "arr/kerb.ts",
    "kind": "string",
-   "noun": "kerb",
+   "noun": "band",
    "max": 1,
    "class": "a-geometry",
-   "reason": "the module specifier './kerb.js': §3.7's exact kerb reuses arr/kerb.ts's readFace, reaches, kerbParts, ownRings, unspiked and coveredBy rather than restating them (J744 (2)); added by the session's seam with round S18 (J752)"
+   "reason": "the module specifier './bandUnion.js': the exact read's lay (`layOne`, amendment z item 986, round 2B-A) lives beside the commit engine it runs and the read ladder of arr/kerb.ts calls it (GEO-20); added by the session's seam with round S22"
   },
   {
    "file": "arr/tileRings.ts",

@@ -1,0 +1,25 @@
+  again: total 42; {"seed":9001,"cut":[[2152,608],[1938,566]],"half":3}
+  again: total 69; {"seed":9001,"cut":[[2165,1386],[2147,1154],[2253,1100],[2302,322]],"half":2}
+  again: total 30; {"seed":9001,"cut":[[2537,949],[1682,563]],"half":1}
+  again: total 45; {"seed":9001,"cut":[[1979,521],[2276,503]],"half":2}
+  again: total 36; {"seed":9001,"cut":[[1483,987],[2342,758]],"half":2}
+  again: total 39; {"seed":9001,"cut":[[2630,1189],[1669,423]],"half":1}
+  again: total 33; {"seed":9001,"cut":[[2321,529],[1672,770]],"half":1}
+  again: total 73; {"seed":9001,"cut":[[1426,1266],[1966,713],[1953,599],[2188,369]],"half":2}
+seed 9001 {"cuts":4692,"E_NOT_TWO_CROSSINGS":3615,"ok":870,"E_HOLE_CONTACT":202,"limit between: E_WORK_LIMIT":8,"E_KEPT":4,"E_LEVEL":1} zz {"cuts":870,"none":0,"again":16,"still":0,"gone":0,"fell":3,"twofree":0}
+  again: total 32; {"seed":9002,"cut":[[2056,900],[2037,1142]],"half":2}
+  again: total 59; {"seed":9002,"cut":[[2389,901],[2373,999],[2342,914]],"half":2}
+  again: total 47; {"seed":9002,"cut":[[1709,719],[2143,733],[2448,1040]],"half":1}
+  again: total 64; {"seed":9002,"cut":[[2447,1035],[2140,883],[1940,705],[1751,699]],"half":1}
+  again: total 33; {"seed":9002,"cut":[[2810,1048],[1909,837]],"half":2}
+  again: total 39; {"seed":9002,"cut":[[2540,932],[1723,720]],"half":3}
+  again: total 90; {"seed":9002,"cut":[[1373,1059],[2100,650],[2353,717],[2440,888],[2668,615]],"half":1}
+  again: total 36; {"seed":9002,"cut":[[1601,1050],[2042,557]],"half":2}
+seed 9002 {"cuts":4692,"E_NOT_TWO_CROSSINGS":3635,"ok":857,"E_HOLE_CONTACT":193,"limit between: E_WORK_LIMIT":8,"E_KEPT":5,"E_LEVEL":1,"E_DEGENERATE":1} zz {"cuts":857,"none":0,"again":16,"still":0,"gone":0,"fell":1,"twofree":0}
+  again: total 45; {"seed":9003,"cut":[[2071,588],[1484,1217]],"half":2}
+  again: total 56; {"seed":9003,"cut":[[1911,567],[1932,568],[2049,643],[2196,568]],"half":2}
+  again: total 36; {"seed":9003,"cut":[[1138,1046],[2706,467]],"half":2}
+  again: total 39; {"seed":9003,"cut":[[1139,1176],[2061,123]],"half":2}
+  again: total 90; {"seed":9003,"cut":[[2153,337],[2089,501],[1550,402],[1537,441],[1427,424]],"half":2}
+  again: total 50; {"seed":9003,"cut":[[1456,417],[2140,712],[2642,1200]],"half":2}
+seed 9003 {"cuts":4680,"E_NOT_TWO_CROSSINGS":3588,"E_HOLE_CONTACT":146,"ok":941,"limit between: E_WORK_LIMIT":6,"E_KEPT":4,"E_LEVEL":1} zz {"cuts":941,"none":0,"again":12,"still":0,"gone":0,"fell":0,"twofree":0}

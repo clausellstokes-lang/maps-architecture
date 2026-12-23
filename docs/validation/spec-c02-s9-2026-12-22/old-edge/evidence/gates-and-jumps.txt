@@ -1,0 +1,11 @@
+gates 869 not on the wall [ 0, 0 ] angle under 99.5 [ 77, 71 ] | bend beside the gate within 60 m: mean [ '8.08', '7.60' ] over 10 m [ 260, 206 ] grew by over 6 m 4
+   relief-3000-coarse-4-city.t2 3.6 10.3 119 118 -90716 -8928
+   relief-3000-default-4-city.t2 3.6 10.3 119 118 -90716 -8928
+   relief-60-default-1-city.t2 6.7 15.7 159 154 88442 -25814
+   river-default-17-city.t1 7.4 17.1 117 105 65955 -30318
+
+relief-3000-coarse-1-city.t2 before 1 max 7.8 at 36081 77867 | outline 0.0 even 0.0 halved 0.0 wall 7.8 | points near: even 4 4 halved 4 4 wall 3 2
+relief-3000-coarse-8-city.t2 after 2 max 7.0 at 27272 76293 | outline 0.2 even 0.0 halved 0.2 wall 7.1 | points near: even 3 3 halved 6 5 wall 4 4
+relief-60-coarse-3-city.t2 before 2 max 6.2 at -83628 -27768 | outline 0.9 even 0.0 halved 0.9 wall 6.3 | points near: even 4 4 halved 7 6 wall 5 4
+river-default-8-city.t2 after 1 max 6.7 at 70958 47578 | outline 6.8 even 6.8 halved 6.8 wall 6.8 | points near: even 4 3 halved 4 3 wall 4 3
+river-default-1-city.t2 before 3 max 5.5 at -73909 36842 | outline 0.3 even 0.5 halved 0.3 wall 5.5 | points near: even 3 3 halved 5 5 wall 3 2

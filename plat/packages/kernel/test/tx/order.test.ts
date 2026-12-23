@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { insertChain, splitThrough } from '../../src/insert/index.js';
 import { canonicalOrder, opInsertChain, opSplitThrough, tx, type KernelOp } from '../../src/tx/index.js';
-import type { Plat } from '../../src/arena/index.js';
+import { addRole, allocVertex, type Plat } from '../../src/arena/index.js';
+import { ok } from '../../src/num/index.js';
 import { rng } from './fuzzgen.js';
 import { between, contentPrint, declared, edgeRows, framed, healthy, lin, must, pointOfKey, pt, spec } from './support.js';
 
@@ -199,6 +200,21 @@ describe('§13.1: a permuted preparation batch placing two contact names on one 
       if (first === '') first = contentPrint(p);
       else expect(contentPrint(p)).toBe(first);
     }
+  });
+
+  it('S11 line 5 (N-s9-1): of two rows a refusal could name, it names the lower point\'s, whichever took the lower slot', () => {
+    // Two junction rows, each at L2 on an isolated L1 vertex: two level problems, found by the commit's sweep of the rows.
+    const said = (order: readonly (readonly [number, number])[]): string => {
+      const p = framed();
+      const r = tx(p, spec(2), () => {
+        for (const [x, y] of order) addRole(p, allocVertex(p, pt(x, y), 1), { role: 'junction', entity: `j:${x}` }, 2);
+        return ok(null);
+      });
+      return r.ok ? 'committed' : `${r.code}: ${r.detail}`;
+    };
+    const want = 'E_INVARIANT: a vertex at (500, 500) is coarser than every edge and row at it';
+    expect(said([[500, 500], [3500, 3500]])).toBe(want);
+    expect(said([[3500, 3500], [500, 500]])).toBe(want);
   });
 
   it('the control: issued one by one in the other order, the ordinals swap', () => {

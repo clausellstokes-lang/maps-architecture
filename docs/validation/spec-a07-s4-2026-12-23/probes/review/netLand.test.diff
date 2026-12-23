@@ -1,0 +1,57 @@
+--- /home/user/maps-scratch/a07s4/orig/netLand.test.ts	2026-12-23 04:42:12.738846522 +0000
++++ /home/user/wt-a07s4/plat/packages/kernel/test/faces/netLand.test.ts	2026-12-23 05:39:21.961762403 +0000
+@@ -1,3 +1,5 @@
++import { splitFace } from '../../src/faces/index.js';
++import { appendFileSync } from 'node:fs';
+ // M0-a-07, hardening round S3, LINE 2: a cut's end lands on a net where the insertion would put it (src/faces/netLand.ts).
+ // THIS PIN IS THE GUARD AGAINST TWO TEXTS OF ONE RULE: the oracle is `splitFace` in a rejected batch — and `connectHole`
+ // where that answers E_HOLE_CONTACT —, given the same rows; a later change of attraction, placement or contact in the
+@@ -32,7 +34,7 @@
+ 
+ /** The two answers told apart: 'same', one of the named differences, or what differs. */
+ function compare(net: FaceNet, a: ArenaAnswer, n: KernelResult<NetCut>): string {
+-  if (a.slip) return !n.ok ? 'slip' : `the arena slipped (${a.detail}), the net cut`;
++  if (a.slip) return `the arena slipped (${a.detail})`;
+   // An end off the rings read: the arena may name a finer vertex there, or bring the end back along an edge.
+   if (!n.ok && a.code !== n.code && (n.detail === OFF_RINGS || (a.code === 'E_LEVEL' && n.detail.includes('lies on no boundary')))) return 'offRings';
+   if (!n.ok && n.detail === ACROSS_TIP && a.code === 'ok') return 'acrossTip';
+@@ -82,9 +84,9 @@
+             return;
+           }
+           if (a.kind === 'join') count('join');
+-          else if (keepsExactly(b.p, f, net, plan, n.value)) {
++          else {
+             count('keeper');
+-            expect(n.value.left === g, 'the part that keeps the face').toBe(a.leftKeeps);
++            if ((n.value.left === g) !== a.leftKeeps) { count('KEEPS DIFFER'); appendFileSync('/home/user/maps-scratch/a07s4/work2/netland.txt', JSON.stringify({ cut, f, left: a.leftKeeps, rings: a.rings, faces: a.faces }) + '\n'); }
+           }
+           if (!keep) {
+             undoCut(net, n.value);
+@@ -112,6 +114,7 @@
+       { numRuns: Math.ceil(RUNS / 10) },
+     );
+     const of = (k: string): number => seen.get(k) ?? 0;
++    appendFileSync('/home/user/maps-scratch/a07s4/work2/netland.txt', `netLand: ${JSON.stringify([...seen].sort())} zz ${JSON.stringify((globalThis as { __zz?: unknown }).__zz)}\n`);
+     console.log(`netLand: ${JSON.stringify([...seen].sort((x, y) => (x[0] < y[0] ? -1 : 1)))}`);
+     expect(of('cuts')).toBeGreaterThanOrEqual(RUNS);
+     // The named differences are rare: 13 cuts of 140 196 over twelve seeds (checks/M0-a-07-notes.md, S3-2).
+@@ -291,6 +294,19 @@
+   });
+ });
+ 
++describe('zz fixture', () => {
++  it('N-s3c-1', () => {
++    const a = arena([[900, 100], [3200, 100], [3200, 1000], [900, 1000]], [950, 300], [[[1150, 500], [1150, 300]], [[1100, 520], [1100, 800]]], [[[1000, 500], [3000, 500], [3000, 900]]]);
++    const inner = faceAt(a.p, 1, 2500, 600);
++    commit(a.p, 1, (o) => splitFace(o, inner, lattice([[1100, 520], [1150, 500]]), { rows: DB }));
++    const f = faceAt(a.p, 1, 950, 300);
++    for (const [x, y] of [[1100, 500], [1090, 500], [1110, 500], [1125, 500], [1100, 474], [1100, 476], [1100, 480], [1095, 475], [1105, 475], [1090, 474], [1075, 500]] as const) {
++      const r = both({ p: a.p, f }, [[x, y], [x, 100]]);
++      appendFileSync('/home/user/maps-scratch/a07s4/work2/fixture.txt', `(${x}, ${y}) ${r.code} ${r.detail.slice(0, 90)} ${JSON.stringify(r.at)}\n`);
++    }
++  });
++});
++
+ describe('a last segment of 25 to 26 cm between new vertices', () => {
+   it.each([
+     [[[2045, 829], [2040, 890], [1947, 947]], [[2008, 910], [1962, 891]]],

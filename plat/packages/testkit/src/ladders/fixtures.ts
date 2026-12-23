@@ -56,6 +56,28 @@ export const RECT = [P(0, 0), P(20_000, 0), P(20_000, 15_000), P(0, 15_000)];
 export const HEXAGON = [P(11_000, 0), P(5500, 9526), P(-5500, 9526), P(-11_000, 0), P(-5500, -9526), P(5500, -9526)];
 
 /**
+ * Rung (c)'s sliding foot, made by hand (C-0269): a yard 124 m × 68 m (its outer ring, then its holes) holding two
+ * reserved pads, 94 m × 21 m each, with a passage 10 m wide between them. No generated town is read.
+ *   * The pads' long sides are the face's longest runs, so (a)'s cut in every frame and (b)'s go from pad to pad: both
+ *     ends on holes, refused.
+ *   * The outer ring's longest run is the west side (each long side bends 11° at its middle and reads as two runs), so
+ *     (c) cuts eastward down the passage. The east side leans 13° from 60 cm below that cut upward: the foot slides
+ *     until the cut lands below the bend, square.
+ *   * The yard is 1.06 × (d)'s area bound, so the slide goes on past a refused foot.
+ * How it was found: a search over random outlines without holes gave only faces whose (a) is refused by the luck of its
+ * draws (47 seeds of 100 at best), so the pads were drawn to refuse it by shape. Measured 2026-12-23 on S8's Stage
+ * object at seeds 1 to 40, all alike: (a) refused at attempts 0, 1 and 2, (b) refused, (c) refused at the midpoint and
+ * at slides 1 and 2, cut at slide 3, both children blocks. On a copy of the ladder's walk at seeds 1 to 2 000: 1 989
+ * alike, (a) cutting in a turned frame at the other 11. At seed 1 without the pads (a) cuts the yard at attempt 0, and
+ * with the east side straight (c) cuts it at the midpoint.
+ */
+export const PADDED_YARD = [
+  [P(0, 0), P(6200, -600), P(12_400, 0), P(12_400, 3340), P(11_600, 6800), P(6200, 7400), P(0, 6800)],
+  [P(1500, 800), P(10_900, 800), P(10_900, 2900), P(1500, 2900)],
+  [P(1500, 3900), P(10_900, 3900), P(10_900, 6000), P(1500, 6000)],
+];
+
+/**
  * F-CUT's concave face #i at seed 1 — M0-b-04's 10⁵-face family (`seedFamily('bentcut/concave/1', i)`, the draw M0-b-03's
  * `squared.test.ts` replays) — as a one-face district.
  */
@@ -187,21 +209,18 @@ const NORTH = Object.freeze({ inflowBearingCdeg: 0, mouth: 'none' as const });
 /** The small flat town the S3 – S6 fixtures and the plain chain run on: 400 ha, 60 ha walled (S5c grows streets). */
 const TOWN = smallFlat('flat', 60);
 
-/** The district of the small flat town at seed 2 whose face took rung (c) with its foot slid 30 steps (C-0269). */
-export const SLID_DISTRICT = 'district:1cjkxbz67mrwc';
-
-/** The district of the small flat town at seed 6 whose face took the antenna split (C-0269). */
+/** The district of the small flat town at seed 5 whose own face takes the antenna split as its first cut (C-0269). */
 export const ANTENNA_DISTRICT = 'district:47xb61jjvvnpd';
 
 /** Every rung fixture, by id (the registry's `fixture`). */
 export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
   // F-CUT on S8's Stage object.
   { id: 'cut/reflex', forces: 'an L-shaped one-face district (300 m arms, 120 m wide): its reflex vertex 127 m deep', run: () => runS8Stage(districtOf([L_SHAPE], 1)) },
-  { id: 'cut/antenna', forces: `the small flat town at seed 6 through S8, its district ${ANTENNA_DISTRICT}: a face whose ring carries a dead-end way’s antenna`, run: () => chain({ blueprint: smallFlat(), seed: 6, until: 'S8', override: { S8: { districts: [ANTENNA_DISTRICT] } } }) },
+  { id: 'cut/antenna', forces: `the small flat town at seed 5 through S8, its district ${ANTENNA_DISTRICT}: a face whose ring carries a dead-end way’s antenna`, run: () => chain({ blueprint: smallFlat(), seed: 5, until: 'S8', override: { S8: { districts: [ANTENNA_DISTRICT] } } }) },
   { id: 'cut/turned-frame', forces: 'M0 (b)’s curved face x05/curved #4: its attempt-0 plan refused, the turned frame cuts', run: () => { const f = familyFace('curved', 4); return runS8Stage(districtOf(f.polygon, f.seed)); } },
   { id: 'cut/mean-normal', forces: 'M0 (b)’s round-joined face x05/round-joined #35: the three frames refused, rung (b) cuts', run: () => { const f = familyFace('round-joined', 35); return runS8Stage(districtOf(f.polygon, f.seed)); } },
   { id: 'cut/court', forces: 'M0 (b)’s round-joined face x05/round-joined #25: a face within (d)’s area bound no rung can cut', run: () => { const f = familyFace('round-joined', 25); return runS8Stage(districtOf(f.polygon, f.seed)); } },
-  { id: 'cut/slide', forces: `the small flat town at seed 2 through S8, its district ${SLID_DISTRICT}: rung (c)’s foot slides 30 steps`, run: () => chain({ blueprint: smallFlat(), seed: 2, until: 'S8', override: { S8: { districts: [SLID_DISTRICT] } } }) },
+  { id: 'cut/slide', forces: 'a hand-made face with two reserved holes, above (d)’s area bound: the three frames and rung (b) refused, rung (c)’s foot slides 3 steps', run: () => runS8Stage(districtOf(PADDED_YARD, 1)) },
   { id: 'work/cut', forces: 'two districts under a test-side cut.recursionDepth floor of 2', run: () => runS8Stage(twoDistricts(7), { tables: { workLimits: lowFloor('cut.recursionDepth', 2) } }) },
   // F-ROUTE on S4's Stage object.
   { id: 'route/another-site', forces: 'the small river town (a river from the west) at seed 2 through S4: a gate route’s nearest crossing site cannot meet the class radius', run: () => chain({ blueprint: smallRiver(), seed: 2, until: 'S4' }) },

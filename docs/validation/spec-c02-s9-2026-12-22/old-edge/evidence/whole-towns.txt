@@ -1,0 +1,16 @@
+106 towns with both
+fusion 8 wallV 968->968 gates 56->56 ways 66->66 sec 6->6 wayV 4944->4944 junctions 108->108 setV 4688->4384 faces 231->231 wayKm 57.8 57.8 S3wall s 1.11 0.29 S5a 0.84 0.24 back 0 0
+    changed: []
+integrated 8 wallV 968->968 gates 56->56 ways 66->66 sec 6->6 wayV 4944->4944 junctions 108->108 setV 4688->4384 faces 231->231 wayKm 57.8 57.8 S3wall s 1.12 0.28 S5a 0.84 0.24 back 0 0
+    changed: []
+relief-3000 30 wallV 4862->4630 gates 210->210 ways 293->294 sec 43->44 wayV 41202->41179 junctions 497->499 setV 26087->23996 faces 2365->2335 wayKm 329.5 328.7 S3wall s 8.62 1.93 S5a 7.13 0.69 back 0 0
+    changed: [('relief-3000-24-test', 'ways', 8, 9), ('relief-3000-24-test', 'sec', 0, 1), ('relief-3000-24-test', 'junctions', 13, 15), ('relief-3000-9-test', 'ways', 10, 9), ('relief-3000-9-test', 'sec', 2, 1), ('relief-3000-9-test', 'junctions', 17, 15), ('relief-3000-6-test', 'ways', 9, 8), ('relief-3000-6-test', 'sec', 1, 0), ('relief-3000-6-test', 'junctions', 15, 13), ('relief-3000-15-test', 'ways', 10, 12), ('relief-3000-15-test', 'sec', 2, 4), ('relief-3000-15-test', 'junctions', 17, 21)]
+relief-60 30 wallV 4579->4636 gates 209->209 ways 255->252 sec 22->23 wayV 19674->19241 junctions 439->433 setV 24241->23237 faces 1821->1829 wayKm 229.5 223.9 S3wall s 4.67 0.51 S5a 8.8 0.58 back 0 0
+    changed: [('relief-60-10-test', 'ways', 10, 7), ('relief-60-10-test', 'sec', 2, 0), ('relief-60-10-test', 'junctions', 17, 11), ('relief-60-19-test', 'ways', 10, 12), ('relief-60-19-test', 'sec', 2, 4), ('relief-60-19-test', 'junctions', 17, 21), ('relief-60-11-test', 'ways', 8, 9), ('relief-60-11-test', 'sec', 0, 1), ('relief-60-11-test', 'junctions', 15, 17), ('relief-60-2-test', 'ways', 9, 6), ('relief-60-2-test', 'junctions', 16, 10)]
+river 30 wallV 4540->4583 gates 209->209 ways 244->244 sec 26->26 wayV 17787->17774 junctions 413->413 setV 23957->22815 faces 1740->1698 wayKm 208.0 208.3 S3wall s 4.61 0.51 S5a 6.66 0.53 back 0 0
+    changed: [('river-8-test', 'ways', 8, 9), ('river-8-test', 'junctions', 13, 15), ('river-29-test', 'ways', 9, 8), ('river-29-test', 'junctions', 15, 13)]
+fusion            8 towns 16 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length +0.00 % area -0.00 % vertices +0.0 % sharp 3 -> 3
+integrated        8 towns 16 walls | moved over 35.6 cm in 0 towns | share of length over 35.6 cm 0.0 %, 1 m 0.0 %, 5 m 0.0 % | largest 0.0 m | length +0.00 % area -0.00 % vertices +0.0 % sharp 3 -> 3
+relief-3000       30 towns 60 walls | moved over 35.6 cm in 30 towns | share of length over 35.6 cm 42.7 %, 1 m 22.0 %, 5 m 2.0 % | largest 17.6 m | length +0.06 % area -0.07 % vertices -4.8 % sharp 23 -> 34
+relief-60         30 towns 60 walls | moved over 35.6 cm in 30 towns | share of length over 35.6 cm 55.5 %, 1 m 28.7 %, 5 m 2.1 % | largest 39.8 m | length -0.11 % area -0.09 % vertices +1.2 % sharp 37 -> 35
+river             30 towns 60 walls | moved over 35.6 cm in 28 towns | share of length over 35.6 cm 52.5 %, 1 m 28.4 %, 5 m 2.7 % | largest 24.9 m | length -0.10 % area -0.06 % vertices +0.9 % sharp 42 -> 38

@@ -19,6 +19,7 @@ const CHECK_SCHEMA = { type: 'object', properties: { item: { type: 'string' }, v
 const ID = args.id
 const MAX = args.maxRounds || 3
 const FROM = typeof args.from === 'number' ? args.from : 1 // J271: a flow round's first build and first check are round 0
+const NEXT = typeof args.next === 'number' ? args.next : FROM + 1 // J869: the number a further round takes first, where the numbers after FROM belong to other rounds of the same item
 // J263: args.lane 'consolidate' names the lanes of a consolidation round (build/<id>-consolidate-N, check/<id>-consolidate-close-N); default 'fix-s' (a session fix round);
 // J271: args.lane 'flow' runs a flow-7 item as a dispatched round with the flow's own lane keys (from 0: build/<id> then check/<id>; from n: build/<id>-fix<n> then check/<id>-close-r<n>)
 const LANE = args.lane === 'consolidate' ? { build: (n) => `build/${ID}-consolidate-${n}`, check: (n) => `check/${ID}-consolidate-close-${n}`, file: (n) => `${ID}-c${n}` }
@@ -85,11 +86,13 @@ if (!built || built.status === 'blocked') return { id: ID, ok: false, why: 'bloc
 args.check += HANDOFF
 let check = await settle(await agent(args.check, opts(LANE.check(FROM), 'Check', CHECK_SCHEMA)), LANE.check(FROM))
 let round = FROM
-while (check && check.verdict === 'fail' && round < FROM + MAX - 1) {
-  round++
+let done = 1
+while (check && check.verdict === 'fail' && done < MAX) {
+  round = done === 1 ? NEXT : round + 1
+  done++
   const lines = JSON.stringify(check.failing_lines)
   built = await settleBuild(await agent(`${args.build} FURTHER ROUND ${round}: the closing checker (plat/docs/build/checks/${LANE.file(FROM)}.md) failed the round on these lines — fix every one inside the owns with a test that pins it, re-run the item's whole test set and the gates, re-land under lane ${LANE.build(round)}: ${lines}`, opts(LANE.build(round), 'Build', BUILD_SCHEMA, 'fix')), LANE.build(round), 'fix')
   if (!built || built.status === 'blocked') return { id: ID, ok: false, why: `round S${round} blocked`, built, check }
   check = await settle(await agent(`${args.check} RE-CHECK ${round} (CONFIRM-ONLY for these lines, then the gates; record under lane ${LANE.check(round)}): ${lines}`, opts(LANE.check(round), 'Check', CHECK_SCHEMA, 'recheck')), LANE.check(round), 'recheck')
 }
-return { id: ID, ok: !!check && check.verdict === 'pass', rounds: round - FROM + 1, built, check }
+return { id: ID, ok: !!check && check.verdict === 'pass', rounds: done, built, check }

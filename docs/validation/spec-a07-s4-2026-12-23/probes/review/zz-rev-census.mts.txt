@@ -1,0 +1,11 @@
+import { appendFileSync } from 'node:fs';
+import { derive } from './bench/src/fusion/runs.ts';
+const [kind, seedS, riverS, out, tag] = process.argv.slice(2);
+const t0 = Date.now();
+let roots = ''; let errText = '';
+try {
+  const d = derive(kind as any, Number(seedS), riverS === '1' ? { river: true } : {});
+  const hex = (h: any) => (h === undefined ? '-' : typeof h === 'string' ? h : Array.from(h as any, (x: any) => Number(x).toString(16)).join('.'));
+  roots = [...d.model.stageRoots].map(([n, h]) => n + '=' + hex(h)).join(' ') + ' root=' + hex(d.model.root);
+} catch (e) { errText = String((e as Error).message).slice(0, 300); }
+appendFileSync(out, JSON.stringify({ tag, kind, seed: Number(seedS), river: riverS === '1', ms: Date.now() - t0, zz: (globalThis as any).__zz ?? null, err: errText, roots }) + '\n');

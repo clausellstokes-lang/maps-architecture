@@ -4569,7 +4569,8 @@ either op form and the caller's `workLimit`; and no `clearRegion` or `prepared`.
 failure class (§5.2); `repair` (tier 2) first runs the kernel's local repair on the overlay — `absorbSliver` on each
 face below its class floor (§3.6) — checks again and rejects as `reject` does if a failure remains; `downgrade`
 (tier 4) commits nothing and returns the code for the stage's ladder to take its simpler-primitive rung. An edit's
-batches use `reject`; their dry run reports the code (§7.1).
+batches use `reject`; their dry run reports the code (§7.1). A commit that §3.10's role-consistency row refuses carries,
+beside its text, the role key of the chain it names (`refused`: role, entity, ordinal); no other refusal has one (C-0567).
 
 **The savepoint and the dry run (O(change)).** Every store into an arena column passes one door, `arena/write.ts`: one
 typed setter per column, which records (column, slot, old value) in the arena's undo log while a batch is open on the
@@ -4602,7 +4603,10 @@ where no entry names it. The **stage image** the pipeline runner takes before a 
 (`takeSavepoint` / `restoreSavepoint`) stays an O(arena) image: taken once a stage, it is the oracle the frames are tested
 against, the only restore that moves the restore generation (C-0299, C-0313), and it is put back only between batches
 (refused while a batch is open on the arena). The frames are kernel-internal at M0 (`mark` / `undoTo` in `tx/`, by path;
-`opSave` / `rollback` keep their names and callers, and no `dryRun` is offered): exporting them is a later public-API row.
+`opSave` / `rollback` keep their names and callers): exporting them is a later public-API row. What a caller has is the
+batch-level dry run, `Kernel.dryRun(tx, fn)` (§14, C-0567): a batch opened on an arena that has none open, `fn` run on its
+overlay, everything undone and `fn`'s own result returned (`E_WORK_LIMIT` over the batch's limit). It runs no commit row,
+writes no record, moves no version and calls no listener, and a value read inside it is dead after it.
 
 * **One level per transaction.** A batch creates vertices, edges, owners and roles of its own level only, plus the
   Steiner vertices, promotions and demotions of §2.2 rule 3; it may clear finer content inside its faces (`clearFiner`,
@@ -4888,6 +4892,7 @@ retypeEdges(tx, ref: ChainRef | EdgeSetRef | StretchRef, add: RoleRow[], remove:
   // the EVO conversion primitive (wall → way) on role sets; an added row coarser than an edge of the ref is E_LEVEL, and `remove` re-levels as removeEdges does.
   // `rekey` moves the ref's (role, from) rows, knot rows and vertex roles to `to` (a StretchRef's, its ends being the cut vertices), renumbering each entity's knots from 0 in chain order;
   // where the moved edges meet edges that keep `from` it first cuts each profile (cut knots), and where they meet edges already carrying `to` it joins them (§2.2 rule 5);
+  // `from` and `to` lie at one level (E_LEVEL otherwise), and an edge that already carries `to` keeps one row, `to`'s profile holding there (C-0567);
   // it returns both entities' new profiles — a scalar where a part has no knots left — which the caller writes into both records in the same edit
 setOwner(tx, faces: FaceId[], owner: Id): KernelResult<void>
 splitFace(tx, face: FaceId, cut: Point[] /* a bent cut is 2–3 vertices */): KernelResult<[FaceId, FaceId]>   // children ordered: left of the directed cut first (§3.6)
@@ -4907,9 +4912,9 @@ resolveVertexAt(key: PlatKey, at: LatticePoint, sig: VertexSig, carry: CarryMap 
 signature(key: PlatKey, v: VertexRef | LatticePoint): VertexSig             // what an edit stores beside a position
 sampleProfile(p: ChainProfile, owner: Id, key: PlatKey, atCm: Cm | 'perVertex'): number[] | string[]   // a knot profile sampled by arc length along the owner's own-level route, interpolated as §2.2 rule 5 states (a ring cyclically; a step profile's categorical values as strings); a chain that resolves to no edge gives []
 kerb(face: FaceId /* L1, committed or in the open overlay */): KernelResult<Ring[]>   // §3.7's kerb: what corridorUnion commits
-booleans(op: 'union'|'intersection'|'difference'|'xor', a: Ring[], b: Ring[], fill: 'nonzero'|'evenodd'): KernelResult<Ring[]>   // §3.7
+booleans(op: 'union'|'intersection'|'difference'|'xor', a: Ring[], b: Ring[], fill: 'nonzero'|'evenodd', opts?: { by?: 'overlay'|'repair'|'exact' /* the engine, §3.7; absent = 'repair' */ }): KernelResult<Ring[]>   // §3.7
 tileRings(rings: Ring[] /* world lattice rings, counter-clockwise, in the caller's clip order (§2.6) */): KernelResult<Ring[][]>   // the seed clip (below): per input ring its pieces, counter-clockwise, none where the rings before it cover it; no rings → []
-buffer(chains: Point[][], halfWidthCm: Cm | Cm[] /* per input point of these transient chains */, joins: 'round'|'square'|'miter', ends: 'round'|'square'|'flat'): KernelResult<Ring[]>   // §3.7
+buffer(chains: Point[][], halfWidthCm: Cm | Cm[] /* per input point of these transient chains */, joins: 'round'|'square'|'miter', ends: 'round'|'square'|'flat', opts?: { by?: 'overlay'|'repair'|'exact' }): KernelResult<Ring[]>   // §3.7
 offsetFace(face: FaceId, perEdgeCm: Cm[]): KernelResult<Ring[]>             // face − ⋃ buffer(edgeᵢ, dᵢ) (§3.7)
 insetRing(face: FaceId, dCm: Cm): KernelResult<Ring[]>                      // uniform, on the half-plane path for a face checked convex (§3.7)
 skeleton(rings: Ring[], use: 'roof'|'spine'|'regions'): KernelResult<Skeleton>   // §3.8: validated output (arcs, nodes with offset times, the face of each input edge) or a typed downgrade
@@ -5413,9 +5418,13 @@ extends the strip by the half-width beyond its end point (gates, bridgeheads); a
 edges to their meeting point, cut square at twice the half-width from the vertex where they would meet farther (the
 miter limit); a `flat` end stops the strip at its end point. Where the half-width varies along a stored chain it is
 sampled from the chain's knot profile at each segment's two ends and the segment's strip is the trapezoid between them
-(§2.2 rule 5). Every output takes and returns integer coordinates and is produced by the same insertion rules as every
-other chain, so it obeys the same attraction, placement, `minEdge` and clearance (GEO-35) with no re-snap round trip,
-and on every host it is the same TypeScript code producing the same integers — no host can compute a different town.
+(§2.2 rule 5). Every output takes and returns integer coordinates, and on every host it is the same TypeScript code
+producing the same integers — no host can compute a different town. Where the scratch overlay commits, an output is made
+by the same insertion rules as every other chain and obeys the same attraction, placement, `minEdge` and clearance
+(GEO-35) with no re-snap round trip; where the overlay refuses a lawful input (`E_INVARIANT`), the operation is made once
+more in one exact pass over the segments, without an arena (C-0568). A result is a set of lattice rings, exact within the
+hot pixel, and may hold an edge shorter than `minEdge`: what enters an arena goes through `insertChain`, which alone holds
+attraction, placement, `minEdge` and clearance.
 
 **The kerb, defined once (GEO-20).** For an L1 face F, `kerb(F) = F − ⋃ buffer(spineᵢ, half-widthᵢ)` over F's bounding
 spines — every spine incident to F, on a route edge of its boundary or through a route vertex of it, whose buffer meets
@@ -21580,6 +21589,7 @@ interface GranularityLaw  { bands(ctx: ContextVector, rung: RungProfile): { fron
 interface Kernel { plat(key: PlatKey): Plat; view(key: ArenaKey, level: Level): LevelView /* a transient arena has level 0 only */; resolve(ref: GeomRef, key: PlatKey): Resolved /* role references exist only on plat arenas */; geom: GeomOps; index: SpatialIndex;
   // transientArena, readBack, release and a transient arena's services are §3.4's; ArenaKey = PlatKey | TransientKey (§3.3); a transient arena is read through readBack and view, never as a Plat
   tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<T>   // exactly one form: tx.ops (declared) or fn (callback), §3.3
+  dryRun<T>(tx: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T>   // a batch always undone; fn's own result (§3.3, *The savepoint and the dry run*)
 }   // KernelTx (§3.3) carries `stage` and `rederivesFrom`; the services resolveVertexAt, signature and sampleProfile are §3.4's
 interface Rng { stream(entityKey: Hash128, stage: number /* u16 stage id; STAGE_VIEW = 0xffff for paint programs and furniture */, concern: ConcernId, opts: StreamOpts): Stream }
 // StageContext.stream is rng.stream with the calling stage's id and the entity's cached key; paint programs and furniture call rng.stream with STAGE_VIEW.

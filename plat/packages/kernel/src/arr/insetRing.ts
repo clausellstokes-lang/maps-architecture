@@ -10,12 +10,17 @@
 // `orient2d`); a face with a hole is not convex. Each edge's line is moved inward by dCm (outward for a negative dCm)
 // and the half-planes are intersected by successive clipping in doubles (Sutherland–Hodgman; from the ring itself
 // inward, from a box enclosing the lattice outward), the result's points snapped to the lattice and the ring passed
-// through the scratch arrangement (`winding.ts`), so it re-enters through `insertChain` like every output. Where nothing
-// is left the inset has collapsed: the refusal carries the largest whole distance below dCm whose inset is not empty
-// (`lastCm`, found by bisection on the same path; 0 is the face itself) and that inset as its `partial`, and the
-// warnings of the inset at dCm (C-0196 (5)). A trial of the bisection that the scratch arrangement refuses is not an
-// empty inset: §3.7 names emptiness only as the collapse past the inradius, so the trial's typed refusal is the
-// operation's result, its code and detail unchanged, and never lowers `lastCm` (KI-7; the refusal census R-16).
+// through the scratch arrangement (`winding.ts`). Where nothing is left the inset has collapsed: the refusal carries the
+// largest whole distance below dCm whose inset is not empty (`lastCm`, found by bisection on the same path; 0 is the
+// face itself) and that inset as its `partial`, and the warnings of the inset at dCm (C-0196 (5)).
+//
+// WHAT A RESULT IS (hardening round S6): a set of lattice rings, exact within the hot pixel. Where the scratch overlay
+// refuses E_INVARIANT, at dCm or at a trial of the bisection, the exact pass gives that inset (winding.ts's second try;
+// no option here names an engine, for no caller needs one), and then IT MAY HOLD AN EDGE SHORTER THAN `minEdge` and
+// carries no warning. What enters an arena goes through `insertChain`, which alone holds attraction, placement, `minEdge`
+// and clearance. A trial's refusal that the second try does not answer (E_OUT_OF_RANGE) is no empty inset: §3.7 names
+// emptiness only as the collapse past the inradius, so that refusal is the operation's result, its code and detail
+// unchanged, and never lowers `lastCm` (KI-7; the refusal census R-16).
 // Readings (C-0196 (5)): like `offsetFace` it takes the open transaction first and reads the face at its level;
 // a dCm that is not a whole number of centimetres is the caller's error (a RangeError). §3.11's row lists `insetRing`
 // among the operations whose empty result is `empty`; §3.7 and this item name the inset past the inradius — the one
@@ -126,7 +131,8 @@ function insetAt(ring: readonly LatticePoint[], dCm: number): KernelResult<Ring[
 /**
  * §3.4's `insetRing`: the face's uniform inset by dCm on the half-plane path — the face's ring at 0, outward below 0 —
  * E_NON_CONVEX for a face that is not convex, E_DEGENERATE `collapsed` past the inradius (an `InsetCollapsed`); a
- * refusal of the scratch arrangement, at dCm or at a trial distance of the bisection, passed on as it came.
+ * refusal that reaches it — none of E_INVARIANT, which the second try answers —, at dCm or at a trial distance of the
+ * bisection, passed on as it came.
  */
 export function insetRing(tx: InsertTx, face: FaceId, dCm: Cm | number): KernelResult<Ring[]> {
   if (!Number.isInteger(dCm)) throw new RangeError(`insetRing: dCm is a whole number of centimetres, got ${String(dCm)}`);

@@ -64,7 +64,7 @@ describe('the façade exposes §3.4\'s complete list by name (the exit bar)', ()
     const { k } = kernel();
     const names = sortedKeys(k);
     for (const n of KERNEL_MEMBERS) expect(names, n).toContain(n);
-    expect(names).toEqual(['assertCurrent', 'geom', 'index', 'plat', 'pool', 'resolve', 'rng', 'tx', 'view']);
+    expect(names).toEqual(['assertCurrent', 'dryRun', 'geom', 'index', 'plat', 'pool', 'resolve', 'rng', 'tx', 'view']);
     expect(sortedKeys(k.index)).toEqual(['pointLocate', 'query', 'rebuildAtStageEnd']);
     expect(k.pool).toMatchObject({ notBuilt: 'M1', member: 'pool' });
     expect(STUB_TABLE.find((r) => r.member === 'pool')).toMatchObject({ milestone: 'M1', form: 'stub' });

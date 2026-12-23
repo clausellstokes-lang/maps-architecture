@@ -1,0 +1,24 @@
+× small seed 6, the outward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 737ms
+× small seed 6, the inward field: the committed wall departs from the boundary by ≤ 40 m everywhere, every gate on it exactly 707ms
+× a way's vertex 25 cm beyond that chord's farthest point, 40.18 m from the boundary: the insertion routes the wall through it (§3.6 step 3) and the batch is refused E_INVARIANT `band`, nothing written 32ms
+× without the way the same trace commits, its chord across the bay 39.93 m out at most (the line the batch was given keeps the band) 29ms
+× under an outward field the smoothing holds the band of the boundary as given: the line and its departure pinned 48ms
+× the east side no longer jumps the river onto the far bank: every pulled side dry, the near bank taken 10ms
+× the step that closes the cycle onto its first pin is tested too: no vertex beside a lake's end closes onto the pin across the water 4ms
+× with no barred ring near, the pull is the one it was (the side test only bars) 1ms
+× the river 10 m outside the town under an outward field: the trace keeps to the near bank, every edge dry, no gate 98ms
+× every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 1507ms
+× the pull keeps each water crossing where the boundary crosses: under a field pulling the vertices about the crossings out, the bank points stay on the shores 3371ms
+× a synthetic ridge pulls the line toward it within the band, along each vertex's normal, never moving a pinned gate 12ms
+× a field asking for more than the band stops at the band exactly 4ms
+× bars a candidate inside a barred ring (the water, a reservation) 13ms
+× through the strategy: the committed trace moves toward the ridge, within 40 m of the boundary, every gate exactly on it 1206ms
+× a step whose own side crosses the pond is never taken: the pulled line keeps off it, the pin unmoved 2ms
+× the pull through terrainCost on a slope moves the line uphill 3ms
+× the trace with no cost field given takes the terrain's: on the slope the committed line stands east (uphill) of its boundary 175ms
+× a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 210ms
+× with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 70ms
+× a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 63ms
+× a 3 ha town (its plaza 26.8 m inside the outline) under a field pulling the line toward the plaza: the trace is held on its ring, never inside 578ms
+× the pull, the smoothing and the floors: the free pull draws a spike at the gate, the floored pull and smoothing keep 100° 6ms
+× a gate the boundary already crosses at a spike keeps that crossing as its floor: the floor is the handed angle, the pull still pulls 5ms

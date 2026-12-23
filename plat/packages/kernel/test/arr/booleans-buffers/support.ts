@@ -122,3 +122,54 @@ export function arenaFace(rings: readonly (readonly LatticePoint[])[], widthCm =
   if (face < 0) throw new Error('support: no face found');
   return { plat, tx, face };
 }
+
+/** A ring's winding number about the doubled point (x2, y2) — a half-lattice point on none of its edges. */
+function windingDoubled(r: readonly LatticePoint[], x2: number, y2: number): number {
+  let w = 0;
+  for (let i = 0; i < r.length; i += 1) {
+    const a = r[i];
+    const b = r[(i + 1) % r.length];
+    const side = (b.x - a.x) * (y2 - 2 * a.y) - (b.y - a.y) * (x2 - 2 * a.x);
+    if (2 * a.y <= y2 && 2 * b.y > y2 && side > 0) w += 1;
+    else if (2 * b.y <= y2 && 2 * a.y > y2 && side < 0) w -= 1;
+  }
+  return w;
+}
+
+/**
+ * What a region's ring set breaks of its promise (§3.7; hardening round S6), one line a kind, none when it is valid:
+ * every ring three distinct points or more and of an area above zero; no two edges, of one ring or of two, crossing,
+ * overlapping or meeting anywhere but at a vertex of both (C-0206 (1)); no vertex twice in one ring; every hole (a
+ * clockwise ring) inside an outer ring. Edges under `minEdge` are not among them: an exact region may hold one.
+ */
+export function regionProblems(rings: readonly (readonly LatticePoint[])[]): string[] {
+  const bad = new Set<string>();
+  const edges: { a: LatticePoint; b: LatticePoint }[] = [];
+  for (const r of rings) {
+    if (r.length < 3 || area2Exact(r) === 0n) bad.add('a ring of no area');
+    if (new Set(r.map((p) => `${String(p.x)},${String(p.y)}`)).size !== r.length) bad.add('a vertex twice in one ring');
+    r.forEach((a, i) => edges.push({ a, b: r[(i + 1) % r.length] }));
+  }
+  const side = (a: LatticePoint, b: LatticePoint, c: LatticePoint): number => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+  const same = (p: LatticePoint, q: LatticePoint): boolean => p.x === q.x && p.y === q.y;
+  /** Is c inside the edge, off its two ends? */
+  const within = (e: { a: LatticePoint; b: LatticePoint }, c: LatticePoint): boolean =>
+    !same(c, e.a) && !same(c, e.b) && side(e.a, e.b, c) === 0 && Math.min(e.a.x, e.b.x) <= c.x && c.x <= Math.max(e.a.x, e.b.x) && Math.min(e.a.y, e.b.y) <= c.y && c.y <= Math.max(e.a.y, e.b.y);
+  for (let i = 0; i < edges.length; i += 1) {
+    for (let j = i + 1; j < edges.length; j += 1) {
+      const e = edges[i];
+      const f = edges[j];
+      if ((same(e.a, f.a) && same(e.b, f.b)) || (same(e.a, f.b) && same(e.b, f.a))) bad.add('an edge shared');
+      if (within(e, f.a) || within(e, f.b) || within(f, e.a) || within(f, e.b)) bad.add('an edge met inside');
+      if (side(e.a, e.b, f.a) * side(e.a, e.b, f.b) < 0 && side(f.a, f.b, e.a) * side(f.a, f.b, e.b) < 0) bad.add('two edges crossing');
+    }
+  }
+  const outer = rings.filter((r) => area2Exact(r) > 0n);
+  for (const hole of rings) {
+    if (area2Exact(hole) >= 0n) continue;
+    const x2 = hole[0].x + hole[1].x;
+    const y2 = hole[0].y + hole[1].y;
+    if (!outer.some((r) => windingDoubled(r, x2, y2) === 1)) bad.add('a hole in no outer ring');
+  }
+  return [...bad];
+}

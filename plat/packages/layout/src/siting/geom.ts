@@ -90,6 +90,8 @@ export function insideRing(ring: readonly XY[], q: XY, onRing = false): boolean 
   for (let i = 0; i < ring.length; i += 1) {
     const a = ring[i];
     const b = ring[i + 1 === ring.length ? 0 : i + 1];
+    // A side wholly above or below q neither holds it nor counts.
+    if ((a.y > q.y && b.y > q.y) || (a.y < q.y && b.y < q.y)) continue;
     const o = orient2d(a.x, a.y, b.x, b.y, q.x, q.y);
     if (o === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x) && Math.min(a.y, b.y) <= q.y && q.y <= Math.max(a.y, b.y)) return onRing;
     if (a.y > q.y !== b.y > q.y) {
@@ -101,6 +103,8 @@ export function insideRing(ring: readonly XY[], q: XY, onRing = false): boolean 
 
 /** Do the closed segments ab and cd meet (touch or cross)? Exact through orient2d. */
 export function segmentsMeet(a: XY, b: XY, c: XY, d: XY): boolean {
+  // Segments whose boxes lie apart never meet.
+  if ((a.x > b.x ? a.x : b.x) < (c.x < d.x ? c.x : d.x) || (a.x < b.x ? a.x : b.x) > (c.x > d.x ? c.x : d.x) || (a.y > b.y ? a.y : b.y) < (c.y < d.y ? c.y : d.y) || (a.y < b.y ? a.y : b.y) > (c.y > d.y ? c.y : d.y)) return false;
   const o1 = Math.sign(orient2d(a.x, a.y, b.x, b.y, c.x, c.y));
   const o2 = Math.sign(orient2d(a.x, a.y, b.x, b.y, d.x, d.y));
   const o3 = Math.sign(orient2d(c.x, c.y, d.x, d.y, a.x, a.y));

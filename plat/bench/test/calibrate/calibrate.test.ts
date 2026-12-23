@@ -24,6 +24,7 @@ import { dijkstra, fbm, flood, floodInput, graphInput, sortInput, sortKernel } f
 import { NO_REFERENCE_SCORE } from '../../src/host/index.js';
 import { contention } from '../../src/timing/contention.js';
 import { LINE_CAP, OUT_CAP_BYTES, writeJson } from '../../src/timing/output.js';
+import { expectReport, stampLine } from '../timing-phase/scoreStates.js';
 
 const CALIBRATE_DIR = fileURLToPath(new URL('../../src/calibrate/', import.meta.url));
 const KERNELS_TS = fileURLToPath(new URL('../../src/calibrate/kernels.ts', import.meta.url));
@@ -158,8 +159,7 @@ describe('calibrate() (§12.1)', () => {
     const stamp = contention({ calibration: { before: a.score, after: b.score } });
     const others = stamp.reasons.filter((r) => r !== NO_REFERENCE_SCORE && !r.startsWith('calibrate drift'));
     writeJson(out(), 'reproducibility.json', { scores: [a.score, b.score], drift, idle: others.length === 0, reasons: stamp.reasons });
-    expect(stamp.reasons).toContain(NO_REFERENCE_SCORE);
-    expect(stamp.authority).toBe('contended');
+    expectReport(stamp);
     if (others.length === 0) {
       expect(drift).toBeLessThanOrEqual(0.05); // CONFIRMED: an idle machine
     } else {
@@ -210,7 +210,7 @@ describe('corepack pnpm bench:calibrate (the dispatcher entry run)', () => {
     vi.restoreAllMocks();
   });
 
-  it('prints a few capped lines — the scores, the drift, the host, the stamp (contended: no reference score) — and writes the record truncated', () => {
+  it('prints a few capped lines — the scores, the drift, the host, the stamp in the state of the committed score — and writes the record truncated', () => {
     const lines: string[] = [];
     vi.spyOn(process.stdout, 'write').mockImplementation((chunk: string | Uint8Array) => {
       lines.push(...String(chunk).split('\n').filter((l) => l !== ''));
@@ -224,14 +224,14 @@ describe('corepack pnpm bench:calibrate (the dispatcher entry run)', () => {
     for (const l of lines) expect(l.length).toBeLessThanOrEqual(LINE_CAP);
     expect(lines.filter((l) => /^calibrate: run \d score [0-9.]+ ms/.test(l))).toHaveLength(2);
     expect(lines.some((l) => l.startsWith('calibrate: drift '))).toBe(true);
-    expect(lines.some((l) => l.startsWith('calibrate: host Apple M1, 8 cores (4P + 4E), 16 GiB, macOS 14.7.8'))).toBe(true);
-    expect(lines.some((l) => l.startsWith('calibrate: stamp contended') && l.includes(NO_REFERENCE_SCORE))).toBe(true);
+    expect(lines.some((l) => stampLine().test(l))).toBe(true);
     const text = readFileSync(join(dir, 'calibrate.json'), 'utf8');
     expect(Buffer.byteLength(text)).toBeLessThanOrEqual(OUT_CAP_BYTES);
-    const rec = JSON.parse(text) as { runs: { score: number }[]; stamp: { authority: string; reasons: string[] } };
+    const rec = JSON.parse(text) as { runs: { score: number }[]; stamp: { authority: string; reasons: string[]; referenceScore: number | null } };
     expect(rec.runs).toHaveLength(2);
-    expect(rec.stamp.authority).toBe('contended');
-    expect(rec.stamp.reasons).toContain(NO_REFERENCE_SCORE);
+    expectReport(rec.stamp);
+    // the machine's pin (J176) last: on another machine the lines above have been judged when it fails
+    expect(lines.some((l) => l.startsWith('calibrate: host Apple M1, 8 cores (4P + 4E), 16 GiB, macOS 14.7.8'))).toBe(true);
   }, 60_000);
 
   it('refuses an unknown or out-of-range argument with exit 64', () => {

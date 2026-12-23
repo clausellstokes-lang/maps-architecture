@@ -9,13 +9,15 @@
 // share their fixture helpers from here, one copy each: the seed-keyed run cache (`bySeed`), S6 on a run's input
 // (`s6Run`), a bare ground arena's kernel (`kernel`), the grid's face graph and cell index (`graphOf`, `cell`,
 // `claimableOf`), the hectare (`HA`), one more chain on a built arena (`layChain`: an arterial ring, a river bank) and
-// the run's tables carrying a variant of S6's own table (`withS6`, `s6With`); `cityRun` takes S1's land owner like
+// the run's tables carrying a variant of S6's own table (`withS6`, `s6With`), S6's merges read back against the arena
+// (`growersOwn`, `innerEdges`) and the seats a ward may take (`landTaken`, `wardSeatsOf`); `cityRun` takes S1's land owner like
 // `town`.
 import {
   attachIndex,
   createKernel,
   createPlat,
   err,
+  faceRings,
   faceWalk,
   idOf,
   isFaceLive,
@@ -36,7 +38,7 @@ import {
 } from '@plat/kernel';
 import type { Gate, Id, Reservation, Way } from '@plat/model';
 import { parseTable, TABLE_IDS, tableView, type Table, type TableView } from '@plat/tables';
-import { commitOuterRing, commitS3Slice, faceGraph, flatFixture, runS4, runS5ab, runS6, s3Slice, s6Table, settlementPerimeter, siteFeatures, spineWidthsOf, type FaceGraph, type GrowthState, type S3Commit, type S3Slice, type S6Input, type S6Output, type WallLine } from '../../src/index.js';
+import { commitOuterRing, commitS3Slice, faceGraph, flatFixture, runS4, runS5ab, runS6, s3Slice, s6Table, settlementPerimeter, siteFeatures, spineWidthsOf, type FaceGraph, type GrowthState, type MergeRecord, type S3Commit, type S3Slice, type S6Input, type S6Output, type WallLine } from '../../src/index.js';
 
 export const GROUND: PlatKey = { layer: 'ground', part: 0 };
 
@@ -856,4 +858,125 @@ export function ringDist(ring: readonly { x: number; y: number }[], q: { x: numb
   let best = Infinity;
   for (let i = 0; i < ring.length; i += 1) best = Math.min(best, segPointDist(q, ring[i], ring[(i + 1) % ring.length]));
   return best;
+}
+
+// ---- reading S6's merges (Q217) ----------------------------------------------------------------------------------------
+
+/**
+ * Per coarse face, the seed order of the grower whose turns (or the F-WORK rung's run) took it, before any merge: each
+ * district's faces less those of the districts merged into it; −1 for a face none held.
+ */
+export function growersOwn(out: S6Output): Int32Array {
+  const own = new Int32Array(out.grow.owner.length).fill(-1);
+  const at = new Map(out.grow.grown.map((d) => [d.seed.order, d]));
+  for (const d of out.grow.grown) {
+    const merged = new Set<number>();
+    for (const m of out.grow.merges) if (m.into === d.seed.order) for (const i of at.get(m.from)?.faces ?? []) merged.add(i);
+    for (const i of d.faces) if (!merged.has(i)) own[i] = d.seed.order;
+  }
+  return own;
+}
+
+/** One committed edge whose two sides one district holds: its rows, and the merge that brought the two sides together. */
+export interface InnerEdge {
+  readonly rows: EdgeL1['rows'];
+  /** The merge record, or null where one grower took both sides itself. */
+  readonly merge: MergeRecord | null;
+}
+
+/** Every edge inside a district of `out` (the committed arena's owners), each with the merge that made it inner. */
+export function innerEdges(p: Plat, g: FaceGraph, out: S6Output): InnerEdge[] {
+  const ids = new Set(out.districts.map((d) => d.id));
+  const index = new Map(g.faces.map((f, i) => [f.face as number, i]));
+  const own = growersOwn(out);
+  /** The merge after which growers a and b stand in one district (the merges replayed in their order). */
+  const joining = (a: number, b: number): MergeRecord | null => {
+    const root = new Map(out.grow.grown.map((d) => [d.seed.order, d.seed.order]));
+    for (const m of out.grow.merges) {
+      for (const [k, v] of root) if (v === m.from) root.set(k, m.into);
+      if (root.get(a) === root.get(b)) return m;
+    }
+    throw new Error(`support: growers ${String(a)} and ${String(b)} hold one district and no merge joined them`);
+  };
+  const memo = new Map<string, MergeRecord | null>();
+  const res: InnerEdge[] = [];
+  for (const e of edgesL1(p)) {
+    const l = ownerOfL1(p, e.left);
+    if (l === null || l !== ownerOfL1(p, e.right) || !ids.has(l)) continue;
+    const a = own[index.get(e.left) as number];
+    const b = own[index.get(e.right) as number];
+    const key = `${String(a)},${String(b)}`;
+    let m = a === b ? null : memo.get(key);
+    if (m === undefined) {
+      m = joining(a, b);
+      memo.set(key, m);
+    }
+    res.push({ rows: e.rows, merge: m });
+  }
+  return res;
+}
+
+/** The L1 faces S6 took as land: every district's, and those of the scraps it gave to the wall strips. */
+export function landTaken(g: FaceGraph, out: S6Output): Set<number> {
+  const land = new Set<number>();
+  out.grow.owner.forEach((o, i) => {
+    if (o >= 0) land.add(g.faces[i].face);
+  });
+  const given = new Set(out.grow.scraps.map((s) => s.from));
+  for (const d of out.grow.grown) if (given.has(d.seed.order)) for (const i of d.faces) land.add(g.faces[i].face);
+  return land;
+}
+
+/**
+ * The faces a ward may be seated at (Q217), read from the committed arena, never through the seeder: from the land
+ * faces touching `at`, through faces whose compartment is below `floorCm2`, across no water and no wall line, on the side
+ * `onSide` holds; those met whose compartment reaches the floor and whose boundary comes within `reachCm` of `at`. The
+ * faces are L1 slots; `land` every face S6 took, `classOf` the ways' classes.
+ */
+export function wardSeatsOf(p: Plat, land: ReadonlySet<number>, classOf: ReadonlyMap<Id, string>, at: { x: number; y: number }, onSide: (f: number) => boolean, floorCm2: number, reachCm: number): Set<number> {
+  const stops = new Set(['wall', 'wall_gate', 'setback', 'shore', 'bank', 'reserved', 'border', 'margin']);
+  const walk = new Set(['wall', 'wall_gate', 'shore', 'bank']);
+  const pass = new Map<string, { a: number; b: number; closed: boolean; walked: boolean }>();
+  const dist = new Map<number, number>();
+  for (const e of edgesL1(p)) {
+    const d = segPointDist(at, e.a, e.b);
+    for (const f of [e.left, e.right]) dist.set(f, Math.min(dist.get(f) ?? Infinity, d));
+    if (!land.has(e.left) || !land.has(e.right) || e.left === e.right) continue;
+    const [a, b] = e.left < e.right ? [e.left, e.right] : [e.right, e.left];
+    const k = `${String(a)},${String(b)}`;
+    const c = pass.get(k) ?? { a, b, closed: false, walked: true };
+    if (e.rows.some((r) => stops.has(r.role) || (r.role === 'way' && ['through', 'primary'].includes(classOf.get(r.entity) as string)))) c.closed = true;
+    if (e.rows.some((r) => walk.has(r.role))) c.walked = false;
+    pass.set(k, c);
+  }
+  const spread = (from: readonly number[], through: (f: number) => boolean, open: (c: { closed: boolean; walked: boolean }) => boolean): Set<number> => {
+    const seen = new Set(from);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const c of pass.values()) {
+        if (!open(c)) continue;
+        for (const [x, y] of [[c.a, c.b], [c.b, c.a]]) {
+          if (!seen.has(x) || seen.has(y) || !through(x)) continue;
+          seen.add(y);
+          grew = true;
+        }
+      }
+    }
+    return seen;
+  };
+  const areaOf = (f: number): number => faceRings(p, 1, f).reduce((s, r) => s + area2Of(r) / 2, 0);
+  const compartment = new Map<number, number>();
+  const reaches = (f: number): boolean => {
+    let a = compartment.get(f);
+    if (a === undefined) {
+      const c = spread([f], () => true, (x) => !x.closed);
+      a = [...c].reduce((s, x) => s + areaOf(x), 0);
+      for (const x of c) compartment.set(x, a);
+    }
+    return a >= floorCm2;
+  };
+  const sided = new Set([...land].filter(onSide));
+  const start = [...sided].filter((f) => dist.get(f) === 0);
+  const seen = spread(start, (f) => sided.has(f) && !reaches(f), (x) => x.walked);
+  return new Set([...seen].filter((f) => sided.has(f) && reaches(f) && (dist.get(f) as number) <= reachCm));
 }

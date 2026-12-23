@@ -1,0 +1,463 @@
+// proveSubdivision and the door's own reading (M0-a-07, hardening round S2, LINE 2): the splice makes none of the insertion's
+// tests, so a record that is no lawful sub-division is refused before a word is written. Each planted fault is refused with
+// E_INVARIANT, a detail tag of its own and the edge it names, the arena bit for bit as it was; the lawful record beside it is
+// proved and loaded, and insertChain and splitFace draw the same lines. The records are built by hand (`plan`), from points
+// and the rings of the faces, on the lower half [0, 4000] × [0, 2000] of a framed square.
+import { describe, expect, it } from 'vitest';
+import type { FaceId, HalfEdgeId, Plat, RoleRow } from '../../src/arena/index.js';
+import { faceWalk, idOf, isFaceLive, isVertexLive } from '../../src/arena/index.js';
+import { mergeFaces, splitFace } from '../../src/faces/index.js';
+import { loadSubdivision, proveSubdivision, type OutlineEdge, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
+import { insertChain } from '../../src/insert/index.js';
+import { bits, vertexAtPoint } from '../tx/support.js';
+import { attempt, commit, content, faceAt, halves, ownedHalves, pt, spec } from './support.js';
+import { tx } from '../../src/tx/index.js';
+
+type P = readonly [number, number];
+type Mutable<T> = { -readonly [K in keyof T]: T[K] extends readonly (infer U)[] ? U[] : T[K] extends ArrayLike<number> ? number[] : T[K] };
+type Draft = Omit<Mutable<SubdivisionRecord>, 'faces' | 'outline'> & {
+  faces: { source: number; keeps: boolean; outer: number; holes: number[] }[];
+  outline: { edge: HalfEdgeId; pieces: number[]; sides: [number, number]; far: FaceId }[];
+};
+
+/** A face of the plan by its points: the outer ring counter-clockwise, each hole clockwise. */
+interface Drawn {
+  readonly source?: number;
+  readonly outer: readonly P[];
+  readonly holes?: readonly (readonly P[])[];
+}
+
+/** The record of hand-drawn faces: a point that is an arena vertex of a source stands, a run of new points between two such on one edge splits it. */
+function plan(p: Plat, sources: readonly FaceId[], faces: readonly Drawn[], split: readonly P[] = []): Draft {
+  const O = p.halfEdges.origin;
+  const at = new Map<string, number>();
+  const pts: P[] = [];
+  const standing: number[] = [];
+  const text = (q: P): string => `${q[0]},${q[1]}`;
+  const point = (h: HalfEdgeId): P => [p.vertices.x[O[h]], p.vertices.y[O[h]]];
+  const walks = sources.map((f) => faceWalk(p, 1, f).flat());
+  for (const h of walks.flat()) {
+    if (at.has(text(point(h)))) continue;
+    at.set(text(point(h)), pts.push(point(h)) - 1);
+    standing.push(O[h]);
+  }
+  const index = (q: P): number => {
+    if (!at.has(text(q))) at.set(text(q), pts.push(q) - 1);
+    return at.get(text(q)) as number;
+  };
+  const origin: number[] = [];
+  const next: number[] = [];
+  const half = new Map<string, number>();
+  const halfAt = (u: number, v: number): number => {
+    const known = half.get(`${u}>${v}`);
+    if (known !== undefined) return known;
+    const h = origin.push(u, v) - 2;
+    next.push(-1, -1);
+    half.set(`${u}>${v}`, h);
+    half.set(`${v}>${u}`, h + 1);
+    return h;
+  };
+  const ring = (qs: readonly P[]): number => {
+    const vs = qs.map(index);
+    const hs = vs.map((v, i) => halfAt(v, vs[(i + 1) % vs.length]));
+    hs.forEach((h, i) => { next[h] = hs[(i + 1) % hs.length]; });
+    return hs[0];
+  };
+  const kept = new Set<number>();
+  const drawn = faces.map((f) => {
+    const source = f.source ?? 0;
+    const keeps = !kept.has(source);
+    kept.add(source);
+    return { source, keeps, outer: ring(f.outer), holes: (f.holes ?? []).map(ring) };
+  });
+  const rows = origin.filter((_, h) => h % 2 === 0).map(() => 0);
+  const sideOf = new Map<HalfEdgeId, number>();
+  walks.forEach((w, k) => w.forEach((h) => sideOf.set(h, k)));
+  const outline: OutlineEdge[] = [];
+  const done = new Set<number>();
+  for (const h of walks.flat()) {
+    if (done.has(h >> 1)) continue;
+    done.add(h >> 1);
+    const a = at.get(text(point(h))) as number;
+    const b = at.get(text(point(h ^ 1))) as number;
+    // The new points on the segment a – b, in order.
+    const [ax, ay] = pts[a];
+    const [bx, by] = pts[b];
+    const along = (q: P): number => (q[0] - ax) * (bx - ax) + (q[1] - ay) * (by - ay);
+    const on = pts.map((q, i) => [q, i] as const).filter(([q, i]) => i >= standing.length && (bx - ax) * (q[1] - ay) === (by - ay) * (q[0] - ax) && along(q) > 0 && along(q) < along([bx, by]));
+    const vs = [a, ...on.sort((x, y) => along(x[0]) - along(y[0])).map(([, i]) => i), b];
+    const pieces: number[] = [];
+    for (let i = 0; i + 1 < vs.length; i++) {
+      const g = halfAt(vs[i], vs[i + 1]);
+      if (g % 2 === 1) {
+        // Direct the piece as the standing edge.
+        [origin[g - 1], origin[g]] = [origin[g], origin[g - 1]];
+        [next[g - 1], next[g]] = [next[g], next[g - 1]];
+        for (let k = 0; k < next.length; k++) if (next[k] >> 1 === g >> 1) next[k] ^= 1;
+        for (const f of drawn) {
+          if (f.outer >> 1 === g >> 1) f.outer ^= 1;
+          f.holes = f.holes.map((x) => (x >> 1 === g >> 1 ? x ^ 1 : x));
+        }
+        half.set(`${vs[i]}>${vs[i + 1]}`, g - 1);
+        half.set(`${vs[i + 1]}>${vs[i]}`, g);
+      }
+      rows[g >> 1] = -1;
+      pieces.push(g >> 1);
+    }
+    const far = [h, h ^ 1].filter((g) => !sideOf.has(g)).map((g) => farOf(p, g));
+    outline.push({ edge: h, pieces, sides: [sideOf.get(h) ?? -1, sideOf.get(h ^ 1) ?? -1], far: far[0] ?? -1 });
+  }
+  return {
+    sources: [...sources],
+    standing,
+    x: pts.map((q) => q[0]),
+    y: pts.map((q) => q[1]),
+    split: pts.slice(standing.length).map((q) => (split.some((s) => s[0] === q[0] && s[1] === q[1]) ? 1 : 0)),
+    vertexRows: [],
+    origin,
+    next,
+    rows,
+    rowSets: [[{ role: 'district_bound', entity: 'd:1' }]],
+    outline: outline as Draft['outline'],
+    faces: drawn,
+  };
+}
+
+/** Turns a whole outline edge about: the same edge of the net, directed the other way. */
+function turn(r: Draft, q: Draft['outline'][number]): void {
+  const [e] = q.pieces;
+  const about = (h: number): number => (h >> 1 === e ? h ^ 1 : h);
+  for (const a of [r.origin, r.next]) [a[2 * e], a[2 * e + 1]] = [a[2 * e + 1], a[2 * e]];
+  r.next = r.next.map(about);
+  r.faces = r.faces.map((f) => ({ ...f, outer: about(f.outer), holes: f.holes.map(about) }));
+  q.edge ^= 1;
+  q.sides = [q.sides[1], q.sides[0]];
+}
+
+/** Two records in one, a standing vertex of both listed once: an edge both have in their outlines is named twice. */
+function joined(a: Draft, b: Draft): Draft {
+  const own = b.standing.map((_, v) => v).filter((v) => !a.standing.includes(b.standing[v]));
+  const n = a.standing.length + own.length;
+  const put = (r: Draft, v: number): number => {
+    if (v >= r.standing.length) return n + v - r.standing.length + (r === b ? a.x.length - a.standing.length : 0);
+    return r === a ? v : a.standing.includes(b.standing[v]) ? a.standing.indexOf(b.standing[v]) : a.standing.length + own.indexOf(v);
+  };
+  const both = (get: (r: Draft) => number[]): number[] => [...get(a).slice(0, a.standing.length), ...own.map((v) => get(b)[v]), ...get(a).slice(a.standing.length), ...get(b).slice(b.standing.length)];
+  const [half, edge] = [a.origin.length, a.rows.length];
+  const side = (s: number): number => (s < 0 ? s : s + a.sources.length);
+  return {
+    sources: [...a.sources, ...b.sources],
+    standing: [...a.standing, ...own.map((v) => b.standing[v])],
+    x: both((r) => r.x),
+    y: both((r) => r.y),
+    split: [...a.split, ...b.split],
+    vertexRows: [],
+    origin: [...a.origin.map((v) => put(a, v)), ...b.origin.map((v) => put(b, v))],
+    next: [...a.next, ...b.next.map((h) => (h < 0 ? h : h + half))],
+    rows: [...a.rows, ...b.rows.map((s) => (s < 0 ? s : s + a.rowSets.length))],
+    rowSets: [...a.rowSets, ...b.rowSets],
+    outline: [...a.outline, ...b.outline.map((q) => ({ ...q, pieces: q.pieces.map((e) => e + edge), sides: [side(q.sides[0]), side(q.sides[1])] as [number, number] }))],
+    faces: [...a.faces, ...b.faces.map((f) => ({ ...f, source: side(f.source), outer: f.outer + half, holes: f.holes.map((h) => h + half) }))],
+  };
+}
+
+/** The level-1 record on the left of a half-edge, or −1. */
+function farOf(p: Plat, h: HalfEdgeId): FaceId {
+  for (let f = 0; f < p.slots.face[1].top; f++) if (isFaceLive(p, 1, f) && faceWalk(p, 1, f).flat().includes(h)) return f;
+  return -1;
+}
+
+const ISLAND: readonly P[] = [[2500, 600], [3200, 600], [3200, 1200], [2500, 1200]];
+const back = (r: readonly P[]): P[] => [...r].reverse();
+
+/** The lower half cut in two at x = 1500 by a line through `mid`, a closed line in the right part: `move` re-places points. */
+function threeFaces(p: Plat, mid: readonly P[] = [[1500, 1000]], island: readonly P[] = ISLAND): Draft {
+  return plan(p, [faceAt(p, 1, 1000, 1000)], [
+    { outer: [[0, 0], [1500, 0], ...mid, [1500, 2000], [0, 2000]] },
+    { outer: [[1500, 0], [4000, 0], [4000, 2000], [1500, 2000], ...back(mid)], holes: [back(island)] },
+    { outer: island },
+  ]);
+}
+
+/** Loads the record in its own batch; a refusal must leave the arena bit for bit. */
+function load(p: Plat, r: SubdivisionRecord): { code: string; detail: string } {
+  const stood = bits(p);
+  const x = attempt(p, 1, (o) => loadSubdivision(o, r));
+  if (x.ok) return { code: 'ok', detail: '' };
+  expect(bits(p) === stood, 'a refused record wrote').toBe(true);
+  return { code: x.code, detail: x.detail };
+}
+
+const EDGE = /the edge \(-?\d+, -?\d+\)–\(-?\d+, -?\d+\)/;
+
+/** The record's one fault: the pure proof names it, and the door refuses it alike. */
+function faulty(p: Plat, r: SubdivisionRecord, tag: string, named = true): string {
+  const proof = proveSubdivision(r);
+  expect(proof.ok ? 'proved' : proof.code).toBe('E_INVARIANT');
+  const detail = proof.ok ? '' : proof.detail;
+  expect(detail).toContain(`subdivision ${tag}: `);
+  if (named) expect(detail).toMatch(EDGE);
+  expect(load(p, r)).toEqual({ code: 'E_INVARIANT', detail });
+  return detail;
+}
+
+import { appendFileSync as zzA } from 'node:fs';
+import { framed as zzFramed } from './support.js';
+import { allProblems as zzProblems } from '../tx/support.js';
+import { isHalfEdgeLive as zzLive } from '../../src/arena/index.js';
+import { segmentsMeet as zzMeet } from '../../src/num/exact.js';
+const zz = (s: string): void => zzA('/home/user/maps-scratch/a07s4/work2/probe.txt', s + '\n');
+const zzTry = (p: Plat, r: SubdivisionRecord): string => {
+  const proof = proveSubdivision(r);
+  let s = '';
+  try { const x = attempt(p, 1, (o) => loadSubdivision(o, r)); s = x.ok ? 'COMMITTED' : `${x.code} ${x.detail}`; } catch (e) { s = 'throw ' + String((e as Error).message).slice(0, 200); }
+  return `proof ${proof.ok ? 'ok' : proof.detail.slice(0, 120)} | load ${s.slice(0, 260)} | problems ${JSON.stringify(zzProblems(p)).slice(0, 400)}`;
+};
+const zzMove = (r: Draft, x: number, y: number, y2: number): void => { r.y[r.x.findIndex((q, i) => q === x && r.y[i] === y)] = y2; };
+describe('zz', () => {
+  it('P1 a parallel chain outside, 26 cm off', () => {
+    for (const up of [0, 1, 2, 3]) {
+      const p = halves();
+      const c = attempt(p, 1, (o) => insertChain(o, [pt(1000, 2027), pt(3000, 2027)], [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+      const s: P = [1974, 2000];
+      const r = plan(p, [faceAt(p, 1, 1000, 1000)], [{ outer: [[0, 0], [1974, 0], s, [0, 2000]] }, { outer: [[1974, 0], [4000, 0], [4000, 2000], s] }]);
+      zzMove(r, 1974, 2000, 2000 + up);
+      zz(`P1 up=${up} chain ${c.ok} :: ${zzTry(p, r)}`);
+    }
+  });
+  const zzSq = (far: P, v: P, mid: P): Plat => {
+    const p = zzFramed();
+    const ins = (c: P[], e: string, closed = false): void => { const r = attempt(p, 1, (o) => insertChain(o, c.map(([x, y]) => pt(x, y)), [{ role: 'way', entity: e }], 'mandatory', closed ? { closed: true } : {})); zz(`  ins ${e} ${r.ok ? 'ok' : r.code + r.detail}`); };
+    ins([[1000, 500], [2000, 500], [2000, 1000], [1000, 1000]], 'r:1', true);
+    ins([[2000, 1000], far], 'way:1');
+    ins([v, mid, far], 'way:2');
+    zz('  vertices ' + JSON.stringify([...Array(p.slots.vertex.top).keys()].map((q) => [p.vertices.x[q], p.vertices.y[q]])));
+    return p;
+  };
+  it('P2 a vertex outside joined to the end of the edge', () => {
+    for (const x of [1500, 1970, 1975]) {
+      const build = (): Plat => zzSq([1500, 1600], [1980, 1024], [1500, 1300]);
+      const p = build();
+      const r = plan(p, [faceAt(p, 1, 1200, 700)], [{ outer: [[1000, 500], [x, 500], [x, 1000], [1000, 1000]] }, { outer: [[x, 500], [2000, 500], [2000, 1000], [x, 1000]] }]);
+      const said = zzTry(p, r);
+      const q = build();
+      const d = attempt(q, 1, (o) => splitFace(o, faceAt(q, 1, 1200, 700), [pt(x, 500), pt(x, 1000)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+      zz(`P2 x=${x} :: ${said} || splitFace ${d.ok ? 'ok' : d.code + d.detail}; vertices ${JSON.stringify([...Array(q.slots.vertex.top).keys()].map((k) => [q.vertices.x[k], q.vertices.y[k]]).slice(-2))}`);
+    }
+  });
+  it('P4 the joining edge itself split by the record', () => {
+    for (const cutJoin of [0, 1, 2]) {
+      const build = (): Plat => {
+        const p = zzFramed();
+        const ins = (c: P[], e: string, closed = false): void => { const r = attempt(p, 1, (o) => insertChain(o, c.map(([x, y]) => pt(x, y)), [{ role: 'way', entity: e }], 'mandatory', closed ? { closed: true } : {})); if (!r.ok) zz(`  ins ${e} ${r.code + r.detail}`); };
+        ins([[1000, 500], [2000, 500], [2000, 1000], [1000, 1000]], 'r:1', true);
+        ins([[2000, 1000], [1500, 1230]], 'way:1');
+        ins([[1950, 1023], [1800, 1600], [2000, 1600], [2000, 1000]], 'way:2');
+        return p;
+      };
+      const p = build();
+      const [sq, tri] = [faceAt(p, 1, 1200, 700), faceAt(p, 1, 1950, 1500)];
+      const m: P = [1975, 1012];
+      const a: Drawn[] = [{ outer: [[1000, 500], [1500, 500], [1500, 1000], [1000, 1000]] }, { outer: [[1500, 500], [2000, 500], [2000, 1000], [1500, 1000]] }];
+      const k = cutJoin === 1 ? 0 : 1;
+      const b: Drawn[] = cutJoin === 0
+        ? [{ source: 1, outer: [[2000, 1000], [2000, 1300], [1874, 1315], [1950, 1023]] }, { source: 1, outer: [[2000, 1300], [2000, 1600], [1800, 1600], [1874, 1315]] }]
+        : [{ source: 1, outer: [[2000, 1000], [2000, 1600], [1900, 1600], m] }, { source: 1, outer: [m, [1900, 1600], [1800, 1600], [1950, 1023]] }];
+      if (cutJoin === 0) { zz('P4 plain skipped'); continue; }
+      void k;
+      // m is off the lattice line of z - v: plan it on a lattice point of the line's own, then move it
+      const X = p.vertices.x; const Y = p.vertices.y;
+      const exact = (1000 + (25 * 23) / 50); // y of the line at x = 1975
+      zz(`P4 faces ${sq} ${tri} exact ${exact}; ${X.length}${Y.length}`.slice(0, 60));
+      const f: Drawn[] = [...a, ...b].map((g) => ({ ...g, outer: g.outer.map((q): P => (q === m ? [1975, exact] : q)) }));
+      const only = cutJoin === 2 ? plan(p, [tri], f.slice(2).map((g) => ({ ...g, source: 0 }))) : plan(p, [sq, tri], f);
+      for (let v = 0; v < only.y.length; v++) if (only.y[v] === exact) only.y[v] = 1012;
+      zz(`P4 case ${cutJoin} :: ${zzTry(p, only)}`);
+      const q = build();
+      const d1 = attempt(q, 1, (o) => splitFace(o, faceAt(q, 1, 1950, 1500), [pt(1975, 1012), pt(1900, 1600)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+      const d2 = attempt(q, 1, (o) => splitFace(o, faceAt(q, 1, 1200, 700), [pt(1500, 500), pt(1500, 1000)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+      zz(`P4 doors: join split first ${d1.ok ? 'ok' : d1.code + d1.detail}, then square ${d2.ok ? 'ok' : d2.code + d2.detail}; ${JSON.stringify(zzProblems(q))}`);
+      const w = build();
+      const e2 = attempt(w, 1, (o) => splitFace(o, faceAt(w, 1, 1200, 700), [pt(1500, 500), pt(1500, 1000)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+      const e1 = attempt(w, 1, (o) => splitFace(o, faceAt(w, 1, 1950, 1500), [pt(1975, 1012), pt(1900, 1600)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+      zz(`P4 doors: square first ${e2.ok ? 'ok' : e2.code + e2.detail}, then join ${e1.ok ? 'ok' : e1.code + e1.detail}; ${JSON.stringify(zzProblems(w))} ${JSON.stringify([...Array(w.slots.vertex.top).keys()].map((q) => [w.vertices.x[q], w.vertices.y[q]]).slice(9))}`);
+      const [n1, n2] = [build(), build()];
+      const net = readNet(n1, 1, [faceAt(n1, 1, 1200, 700), faceAt(n1, 1, 1950, 1500)]); void n2;
+      const c1 = cutNet(net, 0, [pt(1500, 500), pt(1500, 1000)], [{ role: 'district_bound', entity: 'd:1' }]);
+      const c2 = cutNet(net, 1, [pt(1975, 1012), pt(1900, 1600)], [{ role: 'district_bound', entity: 'd:1' }]);
+      if (c1.ok && c2.ok) zz('P4 net record: ' + zzTry(n1, recordOf(net, []) as never));
+      zz(`P4 net at ${JSON.stringify(net.x.map((x, i) => [x, net.y[i]]).slice(9))}: ${c1.ok ? 'ok' : c1.detail} / ${c2.ok ? 'ok ' : c2.detail}`);
+    }
+  });
+
+  it('J1 a standing vertex beside a part no arena edge joins it to', () => {
+    for (const x of [1970, 1500]) {
+      const p = zzFramed();
+      const ins = (c: P[], e: string, closed = false): void => { const r = attempt(p, 1, (o) => insertChain(o, c.map(([X, Y]) => pt(X, Y)), [{ role: 'way', entity: e }], 'mandatory', closed ? { closed: true } : {})); if (!r.ok) zz(`  ins ${e} ${r.code + r.detail}`); };
+      ins([[1000, 500], [2000, 500], [2000, 1000], [1000, 1000]], 'r:1', true);
+      ins([[2000, 1000], [1500, 1230]], 'way:1');
+      ins([[1950, 1023], [1800, 1600], [2000, 1600], [2000, 1000]], 'way:2');
+      const [sq, tri] = [faceAt(p, 1, 1200, 700), faceAt(p, 1, 1950, 1500)];
+      const upper: Drawn[] = [{ source: 1, outer: [[2000, 1000], [2000, 1600], [1900, 1600], [1950, 1023]] }, { source: 1, outer: [[1950, 1023], [1900, 1600], [1800, 1600]] }];
+      const r = plan(p, [sq, tri], [{ outer: [[1000, 500], [x, 500], [x, 1000], [1000, 1000]] }, { outer: [[x, 500], [2000, 500], [2000, 1000], [x, 1000]] }, ...upper]);
+      zz(`J1 x=${x} ${zzTry(p, r)}`);
+      if (x === 1970) {
+        const one = plan(p, [sq], [{ outer: [[1000, 500], [x, 500], [x, 1000], [1000, 1000]] }, { outer: [[x, 500], [2000, 500], [2000, 1000], [x, 1000]] }]);
+        zz(`J1 square alone x=${x} ${zzTry(p, one)}`);
+      }
+    }
+  });
+  it('W3 the wedge at both ends, and on the line', () => {
+    const go = (chain: P[], x: number, y: number): void => {
+      const p = halves();
+      const c = attempt(p, 1, (o) => insertChain(o, chain.map(([X, Y]) => pt(X, Y)), [{ role: 'way', entity: 'way:5' }], 'mandatory'));
+      const r = plan(p, [faceAt(p, 1, 2000, 1000)], [{ outer: [[0, 0], [x, 0], [x, 2000], [0, 2000]] }, { outer: [[x, 0], [4000, 0], [4000, 2000], [x, 2000]] }]);
+      zzMove(r, x, 2000, y);
+      zz(`W3 ${JSON.stringify(chain)} x=${x} y=${y} chain ${c.ok} ${zzTry(p, r)}`);
+    };
+    go([[4000, 2000], [3000, 2087]], 3974, 2003);
+    go([[0, 2000], [1000, 2087]], 26, 2003);
+    go([[4000, 2000], [3000, 2100]], 3970, 2003);
+    go([[4000, 2000], [3000, 2100]], 3970, 2002);
+    go([[0, 2000], [1000, 2100]], 30, 2003);
+  });
+  it('BM the records of line 5 (B) and their mutants', () => {
+    const arenaOf = (chains: P[][]): Plat => {
+      const p = zzFramed();
+      const ins = (c: P[], e: string, closed = false): void => { attempt(p, 1, (o) => insertChain(o, c.map(([X, Y]) => pt(X, Y)), [{ role: 'way', entity: e }], 'mandatory', closed ? { closed: true } : {})); };
+      ins([[1000, 500], [2000, 500], [2000, 1000], [1000, 1000]], 'r:1', true);
+      chains.forEach((c, i) => ins(c, `way:${i + 1}`));
+      return p;
+    };
+    const A4: P[][] = [[[2000, 1000], [1500, 1230]], [[1950, 1023], [1800, 1600], [2000, 1600], [2000, 1000]]];
+    const sq = (x: number): Drawn[] => [{ outer: [[1000, 500], [x, 500], [x, 1000], [1000, 1000]] }, { outer: [[x, 500], [2000, 500], [2000, 1000], [x, 1000]] }];
+    const B1 = (y: number) => (): [Plat, Draft] => { const p = halves(); commit(p, 1, (o) => insertChain(o, [pt(1000, 2027), pt(3000, 2027)], [{ role: 'way', entity: 'way:5' }], 'mandatory')); const r = plan(p, [faceAt(p, 1, 1000, 1000)], [{ outer: [[0, 0], [1974, 0], [1974, 2000], [0, 2000]] }, { outer: [[1974, 0], [4000, 0], [4000, 2000], [1974, 2000]] }]); zzMove(r, 1974, 2000, y); return [p, r]; };
+    const B2 = (): [Plat, Draft] => { const p = arenaOf([[[2000, 1000], [1500, 1600]], [[1980, 1024], [1500, 1300], [1500, 1600]]]); return [p, plan(p, [faceAt(p, 1, 1200, 700)], sq(1975))]; };
+    const B3 = (): [Plat, Draft] => { const p = arenaOf(A4); const m: P = [1975, 1011.5]; const r = plan(p, [faceAt(p, 1, 1950, 1500)], [{ outer: [[2000, 1000], [2000, 1600], [1900, 1600], m] }, { outer: [m, [1900, 1600], [1800, 1600], [1950, 1023]] }]); for (let v = 0; v < r.y.length; v++) if (r.y[v] === 1011.5) r.y[v] = 1012; return [p, r]; };
+    const S = (): [Plat, Draft] => { const p = arenaOf(A4); return [p, plan(p, [faceAt(p, 1, 1200, 700)], sq(1970))]; };
+    for (const drop of ['', 'ends', 'pieces', 'new']) {
+      (globalThis as { zzDrop?: string }).zzDrop = drop;
+      zz(`BM drop '${drop}': ` + Object.entries({ 'B1 2003': B1(2003), 'B1 2002': B1(2002), B2, B3, square: S }).map(([k, f]) => { const [p, r] = f(); const x = load(p, r); return `${k} ${proveSubdivision(r).ok ? 'proved' : 'NOT PROVED'} ${x.code} ${x.detail.slice(0, 40)}`; }).join(' | '));
+    }
+    (globalThis as { zzDrop?: string }).zzDrop = '';
+  });
+  it('E5 the lawful twin at the doors', () => {
+    for (const x of [1974, 1970]) for (const y of [2000, 2003]) {
+      const build = (): Plat => { const p = halves(); commit(p, 1, (o) => insertChain(o, [pt(2000, 2000), pt(1000, 2087)], [{ role: 'way', entity: 'way:5' }], 'mandatory')); return p; };
+      const p = build();
+      const r = plan(p, [faceAt(p, 1, 1000, 1000)], [{ outer: [[0, 0], [x, 0], [x, 2000], [0, 2000]] }, { outer: [[x, 0], [4000, 0], [4000, 2000], [2000, 2000], [x, 2000]] }]);
+      zzMove(r, x, 2000, y);
+      const said = load(p, r);
+      const q = build();
+      const d = attempt(q, 1, (o) => splitFace(o, faceAt(q, 1, 1000, 1000), [pt(x, 0), pt(x, 2000)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+      let eq = 'unhealthy'; try { eq = String(content(p) === content(q)); } catch { /* the health check */ }
+      zz(`E5 x=${x} y=${y} ${proveSubdivision(r).ok} load ${said.code} ${said.detail.slice(0, 60)}; doors ${d.ok ? 'ok' : d.code}; equal ${eq}`);
+    }
+  });
+  it('L2 the work limit between the two insertions', () => {
+    for (const draft of [false, true]) {
+      (globalThis as { zzDraft?: boolean }).zzDraft = draft;
+      const said: string[] = [];
+      const cases = fc.sample(fc.tuple(arbNetCase, fc.array(arbCut, { minLength: 12, maxLength: 12 })), { numRuns: 400, seed: 9001 });
+      for (const [c, draws] of cases) {
+        const b = buildNetCase(c);
+        if (b === null || said.length > 0) continue;
+        draws.forEach((d, j) => {
+          const f = b.faces[j % b.faces.length];
+          const cut = cutPoints(b.p, f, d);
+          if (JSON.stringify(cut) !== '[[2152,608],[1938,566]]') return;
+          for (const workLimit of [20, 30, 41, 42]) {
+            let r = '';
+            try { const x = tx(b.p, { ...spec(1), workLimit }, (o) => { const s = splitFace(o, f, cut.map(([x, y]) => pt(x, y)), { rows: [{ role: 'way', entity: 'cut:1' }] }); return s.ok ? { ok: false, code: 'E_STRUCTURAL', detail: 'made' } as never : s; }); r = x.ok ? 'ok' : `${x.code} ${x.detail}`; } catch (e) { r = 'THROW ' + String((e as Error).message); }
+            said.push(`${workLimit}: ${r}`);
+          }
+        });
+      }
+      zz(`L2 draft=${draft} ${said.join(' | ')}`);
+    }
+    (globalThis as { zzDraft?: boolean }).zzDraft = false;
+  });
+  it('S6 the source guard', () => {
+    const p = zzFramed();
+    commit(p, 1, (o) => insertChain(o, [pt(1000, 0), pt(1000, 4000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+    commit(p, 1, (o) => insertChain(o, [pt(3000, 0), pt(3000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+    const [west, east] = [faceAt(p, 1, 500, 2000), faceAt(p, 1, 3500, 2000)];
+    const drawn = (right: boolean, swap: boolean): Draft => {
+      const r = plan(p, [west, east], [{ outer: [[0, 0], [1000, 0], [1000, 4000], [0, 4000]] }, { source: 1, outer: [[3000, 0], [4000, 0], [4000, 4000], [3000, 4000]] }]);
+      if (right) for (const q of r.outline) turn(r, q);
+      if (swap) for (const f of r.faces) f.source = 1 - f.source;
+      return r;
+    };
+    for (const right of [false, true]) for (const sides of [undefined, [0], [1]] as const) {
+      (globalThis as { zzSides?: readonly (0 | 1)[] }).zzSides = sides;
+      const [x, y] = [proveSubdivision(drawn(right, true)), proveSubdivision(drawn(right, false))];
+      zz(`S6 right=${right} sides ${JSON.stringify(drawn(right, false).outline.map((q) => q.sides))} guard ${sides === undefined ? 'both' : sides[0]}: exchanged ${x.ok ? 'PROVED' : x.detail.slice(0, 90)}; lawful ${y.ok}`);
+      (globalThis as { zzSides?: readonly (0 | 1)[] }).zzSides = undefined;
+    }
+    for (const right of [false, true]) zz(`S6 right=${right} exchanged at the door ${load(p, drawn(right, true)).detail.slice(0, 90)}; lawful ${load(p, drawn(right, false)).code}`);
+  });
+  it('J2 a middle part beside a standing vertex', () => {
+    const p = zzFramed();
+    const ins = (c: P[], e: string, closed = false): void => { attempt(p, 1, (o) => insertChain(o, c.map(([X, Y]) => pt(X, Y)), [{ role: 'way', entity: e }], 'mandatory', closed ? { closed: true } : {})); };
+    ins([[1000, 500], [2000, 500], [2000, 1000], [1000, 1000]], 'r:1', true);
+    ins([[2000, 1000], [1500, 1230]], 'way:1');
+    ins([[1950, 1023], [1800, 1600], [2000, 1600], [2000, 1000]], 'way:2');
+    const [sq, tri] = [faceAt(p, 1, 1200, 700), faceAt(p, 1, 1950, 1500)];
+    const upper: Drawn[] = [{ source: 1, outer: [[2000, 1000], [2000, 1600], [1900, 1600], [1950, 1023]] }, { source: 1, outer: [[1950, 1023], [1900, 1600], [1800, 1600]] }];
+    const r = plan(p, [sq, tri], [{ outer: [[1000, 500], [1900, 500], [1900, 1000], [1000, 1000]] }, { outer: [[1900, 500], [1970, 500], [1970, 1000], [1900, 1000]] }, { outer: [[1970, 500], [2000, 500], [2000, 1000], [1970, 1000]] }, ...upper]);
+    zz(`J2 ${zzTry(p, r)}`);
+  });
+  it('Q3 the short edges drawn by insertChain', () => {
+    const W = (e: string): RoleRow[] => [{ role: 'way', entity: e }];
+    const print = (q: Plat): string => { try { return content(q); } catch (e) { return 'UNHEALTHY ' + String((e as Error).message).slice(0, 200); } };
+    // 417: lines x = 1500 (with its point c) and x = 1526, then c -> d
+    const [a, b, c, d, e, g]: P[] = [[1500, 0], [1526, 0], [1500, 1000], [1526, 1000], [1500, 2000], [1526, 2000]];
+    const p = halves();
+    const r = plan(p, [faceAt(p, 1, 1000, 1000)], [{ outer: [[0, 0], a, c, e, [0, 2000]] }, { outer: [a, b, d, c] }, { outer: [c, d, g, e] }, { outer: [b, [4000, 0], [4000, 2000], g, d] }], [d]);
+    r.rowSets.push([{ role: 'way', entity: 'way:8' }], [{ role: 'way', entity: 'way:9' }]);
+    r.rows.forEach((set, i) => { const [u, v] = [r.x[r.origin[2 * i]], r.x[r.origin[2 * i + 1]]]; if (set >= 0) r.rows[i] = u !== v ? 1 : u === 1500 ? 0 : 2; });
+    zz(`Q3 417 ${zzTry(p, r)}`);
+    for (const end of [1526, 1527]) {
+      const q = halves();
+      const o1 = attempt(q, 1, (o) => { const x = insertChain(o, [pt(1500, 0), pt(1500, 1000), pt(1500, 2000)], [{ role: 'district_bound', entity: 'd:1' }], 'mandatory'); if (!x.ok) return x; const y = insertChain(o, [pt(1526, 0), pt(1526, 2000)], W('way:9'), 'mandatory'); if (!y.ok) return y; return insertChain(o, [pt(1500, 1000), pt(end, 1000)], W('way:8'), 'mandatory'); });
+      { const [m1, m2] = [print(q).split('\n'), print(p).split('\n')]; zz('Q3 diff ' + JSON.stringify([m1.filter((l) => !m2.includes(l)), m2.filter((l) => !m1.includes(l))]).slice(0, 900)); }
+      zz(`Q3 417 doors end ${end}: ${o1.ok ? 'ok' : o1.code + ' ' + o1.detail}; equal ${print(q) === print(p)}`);
+    }
+    // 402
+    const p2 = halves();
+    const pts: P[] = [[1500, 0], [1500, 1000], [1500, 1026], [1500, 2000]];
+    const E: P = [4000, 1026];
+    const [A, B, C, D] = pts;
+    const r2 = plan(p2, [faceAt(p2, 1, 1000, 1000)], [{ outer: [[0, 0], A, B, C, D, [0, 2000]] }, { outer: [A, [4000, 0], E, C, B] }, { outer: [C, E, [4000, 2000], D] }], [C]);
+    r2.rowSets.push([{ role: 'way', entity: 'way:8' }]);
+    const [cv, ev, dv] = [C, E, D].map((q) => r2.x.findIndex((x, i) => x === q[0] && r2.y[i] === q[1]));
+    r2.rows.forEach((set, i) => { const ends = [r2.origin[2 * i], r2.origin[2 * i + 1]]; if (set >= 0 && ends.includes(cv) && (ends.includes(dv) || ends.includes(ev))) r2.rows[i] = 1; });
+    zz(`Q3 402 ${zzTry(p2, r2)}`);
+    for (const end of [1026, 1027]) {
+      const q = halves();
+      const o1 = attempt(q, 1, (o) => { const x = insertChain(o, [pt(1500, 2000), pt(1500, 1026), pt(4000, 1026)], W('way:8'), 'mandatory'); if (!x.ok) return x; return insertChain(o, [pt(1500, 0), pt(1500, 1000), pt(1500, end)], [{ role: 'district_bound', entity: 'd:1' }], 'mandatory'); });
+      zz(`Q3 402 doors end ${end}: ${o1.ok ? 'ok ' + JSON.stringify([...Array(q.slots.vertex.top).keys()].map((k) => [q.vertices.x[k], q.vertices.y[k]]).slice(6)) : o1.code + ' ' + o1.detail}; equal ${print(q) === print(p2)}`);
+    }
+    // 368
+    const p3 = halves();
+    zz(`Q3 368 ${zzTry(p3, threeFaces(p3, [[1500, 26]]))}`);
+  });
+  it.each([false, true])('Q1 a refusal inside a batch that goes on, M3 %s', (m3) => {
+    (globalThis as { zzM3?: boolean }).zzM3 = m3;
+    const p = zzFramed();
+    commit(p, 1, (o) => insertChain(o, [pt(4000, 0), pt(0, 1472)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+    commit(p, 1, (o) => insertChain(o, [pt(0, 1354), pt(32, 1460)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+    const f = faceAt(p, 1, 5, 1430);
+    const stood = bits(p);
+    const s0 = state(p);
+    let inside = false;
+    const x = attempt(p, 1, (o) => { const s = splitFace(o, f, [pt(0, 1420), pt(12, 1394)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }); inside = state(p) === s0; return s.ok ? s : { ok: true, value: null, warnings: [] } as never; });
+    const alone = attempt(p, 1, (o) => splitFace(o, f, [pt(0, 1420), pt(12, 1394)], { rows: [{ role: 'district_bound', entity: 'd:1' }] }));
+    (globalThis as { zzM3?: boolean }).zzM3 = false;
+    zz(`Q1 M3=${m3} alone ${alone.ok ? 'ok' : alone.code}; inside unchanged=${inside}; batch ${x.ok ? 'committed' : x.code}; after unchanged=${bits(p) === stood} state=${state(p) === s0}`);
+  });
+});
+import { state } from './support.js';
+import { cutNet, readNet, recordOf } from '../../src/faces/net.js';
+import fc from 'fast-check';
+import { arbCut, arbNetCase, buildNetCase, cutPoints } from './netSupport.js';

@@ -5,7 +5,7 @@
   "lanes": ["session/old-texts-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T04:13:41.934Z",
+  "date": "2026-12-23T04:05:40.858Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-d-07.md"],
   "counts": { "created": 0, "changed": 1, "unchanged": 0, "deleted": 0 },

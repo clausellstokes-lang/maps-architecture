@@ -8,18 +8,29 @@
 // run, and no field is removed or renamed) — the run's `build` block (the full record's and each `rerun` block's), a
 // cross-engine figure's `legBuilds`, a figure's `scope` and `excluded` list (protocol.ts), the census's `barExclusions`.
 // Additive too: the two legs' call counts in the ± 15 % rule's record (`crossEngine.nNode`, `nChromium`; protocol.ts).
+// Hardening round S3, additive again under the same tag (still no record): the `tree` a run was made on, in the full
+// record and in every `rerun` block; a refusal's `points`; a figure's `atLeast` and `range` (protocol.ts); a projected
+// tier's `projection` and tier:pr's two `reports` (tiers.ts). `finishedAt` is null in the partial record only, which is
+// written under PLAT_BENCH_OUT after every bar and never to docs/build/.
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { HostRecord } from '../host/index.js';
 import type { BarId, TimingBarRow } from './bars.js';
+import type { TreeBlock } from './preflight.js';
 import type { BatchSummary, FigureRecord, Ladder } from './protocol.js';
 import type { TierRecord } from './tiers.js';
 
 /** The record's schema tag. */
 export const RECORD_SCHEMA = 'plat/M0-timings/1';
 
-/** The phase's designed refusals: an unlawful STATE, never lawful input (J264, N-58). */
-export type RefusalClass = 'no-token' | 'contended-machine';
+/** The phase's three designed refusals: an unlawful STATE, never lawful input (J264, N-58). */
+export type RefusalClass = 'no-token' | 'not-ready' | 'contended-machine';
+
+/** One thing the machine or the tree lacks before the first act, and what the person who starts the phase does about it. */
+export interface RefusalPoint {
+  readonly point: string;
+  readonly cure: string;
+}
 
 export interface Refusal {
   readonly refused: RefusalClass;
@@ -29,6 +40,8 @@ export interface Refusal {
   readonly alternative: string;
   readonly reasons: readonly string[];
   readonly at: string;
+  /** `not-ready`: every point at once, each whole (hardening round S3). */
+  readonly points?: readonly RefusalPoint[];
 }
 
 /**
@@ -119,6 +132,8 @@ export interface RerunBlock {
   readonly bars: readonly BarRecord[];
   /** The re-run's measuring process (RL10 (iv)). */
   readonly build?: BuildBlock;
+  /** The tree the re-run was made on (hardening round S3). */
+  readonly tree?: TreeBlock;
 }
 
 export interface TimingsRecord {
@@ -128,10 +143,13 @@ export interface TimingsRecord {
   /** The session's TIMING-PHASE OPEN token (C-0103), recorded. */
   readonly token: string;
   readonly startedAt: string;
-  readonly finishedAt: string;
+  /** Null in the partial record a run leaves after every bar (PLAT_BENCH_OUT only). */
+  readonly finishedAt: string | null;
   readonly host: HostRecord | null;
   /** The measuring process (RL10 (iv): the production bundle's facts; a test's source run). */
   readonly build?: BuildBlock;
+  /** The tree the run was made on: its commit, and the changed files the Mac's own steps write (hardening round S3). */
+  readonly tree?: TreeBlock;
   /** `measured`, or `built` with the seams a test injected (a built record is never a result, C-0047). */
   readonly readings: 'measured' | 'built';
   readonly seams: readonly string[];
@@ -141,7 +159,7 @@ export interface TimingsRecord {
   readonly protocol: Readonly<Record<string, number | string>>;
   /** Every timingBars row once, in its order (a full run). */
   readonly bars: readonly BarRecord[];
-  /** The refusal census (J264, N-58): the phase's two designed refusals with their class, and what any bar refused. */
+  /** The refusal census (J264, N-58): the phase's three designed refusals with their class, and what any bar refused. */
   readonly census: Readonly<Record<string, unknown>>;
   /** The `--only` re-runs appended after the full run (C-0080). */
   readonly rerun: readonly RerunBlock[];

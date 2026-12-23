@@ -1,0 +1,36 @@
+one line a case (probe/pins-draft.test.ts.txt); BASE = the head, NEW = line 7; loose in metres
+BASE
+WEAVE 0 layStrips: a side's lines closed no strip face — the inner side: its side (-20000, 5422) → (-20000, 700) runs 74 cm or m
+WEAVE 0.1 loose 0 faces {"inner":1,"outer":5}
+WEAVE 0.37 layStrips: a side's lines closed no strip face — the inner side: its side (-20607, -2179) → (-18900, -6579) runs 74 cm o
+WEAVE 0.8 loose 39.3 faces {"inner":1,"outer":5}
+WEAVE 1.2 loose 39.28 faces {"inner":1,"outer":5}
+SHARED 0 loose 0 faces {"inner":2,"outer":2}
+SHARED 0.1 loose 0 faces {"inner":2,"outer":2}
+SHARED 0.37 layStrips: a side's lines closed no strip face — the outer side: vertex (-160000, -160000) lies 200166 cm from the trace, beyond the strip's 1500 cm
+SHARED 0.8 layStrips: a side's lines closed no strip face — the outer side: vertex (-160000, -160000) lies 206250 cm from the trace, beyond the strip's 1500 cm
+SHARED 1.2 loose 1653.04 faces {"inner":2,"outer":1}
+TOWN 698.22 {"inner":1,"outer":4}
+TOWN 1 698.22 runs 9 longest 35630 S3 warnings {"W_SETBACK_LOOSE":5} {"inner":1,"outer":4}
+TOWN 3 1050.06 runs 12 longest 58745 S3 warnings {"W_SETBACK_LOOSE":10} {"inner":1,"outer":4}
+NEW
+WEAVE 0 loose 0 faces {"inner":1,"outer":5}
+WEAVE 0.1 loose 0 faces {"inner":1,"outer":5}
+WEAVE 0.37 loose 0 faces {"inner":1,"outer":5}
+WEAVE 0.8 loose 0 faces {"inner":1,"outer":5}
+WEAVE 1.2 loose 0 faces {"inner":1,"outer":5}
+SHARED 0 loose 0 faces {"inner":2,"outer":2}
+SHARED 0.1 loose 0 faces {"inner":2,"outer":2}
+SHARED 0.37 loose 0 faces {"inner":2,"outer":2}
+SHARED 0.8 loose 0 faces {"inner":2,"outer":2}
+SHARED 1.2 loose 0 faces {"inner":2,"outer":2}
+PLANTED 1 8 layStrips: a side's lines closed no strip face — the inner side: its side (-19200, -700) → (-19200, -19200) on the setback line faces away from the trace (the f
+PLANTED 2 8 loose 3.17
+PLANTED 3 8 loose 6.02
+PLANTED 4 8 loose 1502.59
+PLANTED 5 8 layStrips: a side's lines closed no strip face — the inner side: its side (-20000, 5422) → (-20000, 4547) runs 74 cm or more inside gate:0's corridor (its inter
+PLANTED 6 8 layStrips: a side's lines closed no strip face — the inner side: its side (-20000, 10490) → (-20000, 9322) runs 74 cm or more inside gate:0's corridor (its inte
+PLANTED 7 8 loose 5.64
+PLANTED 8 8 loose 0
+TOWN 1 0 runs 0 longest 0 S3 warnings {} {"inner":3,"outer":7}
+TOWN 3 0.42 runs 1 longest 42 S3 warnings {} {"inner":6,"outer":10}

@@ -88,6 +88,15 @@ export interface KernelOp<T = unknown> {
   readonly prepare?: (overlay: Overlay) => void;
 }
 
+/**
+ * What `tx` returns (§3.3): the KernelResult of the batch, whose refusal may name the chain it refuses. `refused` is the
+ * role key of the chain that breaks §3.10's role-consistency row, set only where that row of the transaction's own refuses
+ * the batch at its commit: the first such chain in the record's order, the one the detail names. Every other refusal lacks
+ * the property — an op's, the callback's (a key its result carries is not passed on), a class floor's or a named check's,
+ * the repair's, E_WORK_LIMIT, the level, clearance and index-freshness rows', and every row of `TxEnv.invariants`.
+ */
+export type TxResult<T> = Extract<KernelResult<T>, { ok: true }> | (Extract<KernelResult<T>, { ok: false }> & { readonly refused?: RoleKey });
+
 /** A per-level dirty set entry: the face records a batch created, changed and removed at one level (§3.3). */
 export interface LevelDirt {
   readonly level: Level;

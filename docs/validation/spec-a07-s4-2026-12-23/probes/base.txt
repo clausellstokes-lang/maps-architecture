@@ -1,0 +1,7 @@
+A1 finer chain ok=true L2 faces live=1; load: E_KEPT subdivision: an L2 face lies in the source face 1 (kept content); crossings=[]; healthy
+A1 the door splitFace on the same: E_KEPT a chain vertex inside a finer face at (1500, 1000) (kept content)
+A13 up=0 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=1 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=2 chain ok=true proof=ok; load: ok; crossings=[]; healthy
+A13 up=3 chain ok=true proof=ok; load: ok; crossings=["(0,2000)-(1974,2003) x (2000,2000)-(1000,2087)","(2000,2000)-(1000,2087) x (1974,0)-(1974,2003)"]; UNHEALTHY: expected [ …(2) ] to deeply equal []
+Q283b face=2 splitFace: throw tx 8/L1/callback/fn: tx: a judged cut splits its face in two; arena unchanged=true

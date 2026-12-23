@@ -13,9 +13,9 @@
 // frames restated here (the testkit's `SMALL_FLAT`, `EP20_BLUEPRINT` and `SMALL_RIVER`; this package's tests cannot
 // import the testkit). The gate end's hold never lays a part along the wall (c-03 S4, B-N1, B-N2; the last block).
 import { describe, expect, it } from 'vitest';
-import { STAGES, ok, type KernelResult, type LatticePoint } from '@plat/kernel';
+import { STAGES, ok, resolve, twin, type ChainRef, type KernelResult, type LatticePoint } from '@plat/kernel';
 import { baseArena, createRegistry, partLeavesWall, registerBase, run, type BaseBlueprint, type PipelineStage, type S3Commit, type S3Slice, type S4Output } from '../../src/index.js';
-import { edgesOf, insideRing, key, segDist, wayEdges, wayLine } from './support.js';
+import { edgesOf, GROUND, insideRing, key, segDist, wayEdges, wayLine } from './support.js';
 
 const SMALL_FLAT: BaseBlueprint = Object.freeze({
   size: Object.freeze({ rung: 'CITY', aspect: 1, areaHa: 30 }),
@@ -134,7 +134,7 @@ describe("the gate end: a corridor node beyond the committed wall is dropped (Q5
 //     kept as given, with its two nodes beyond the wall, counted.
 //   * EP-20 3068986432: `gate:0/out`'s first corridor node lies 16 cm outside the wall's side, and the insertion lays the
 //     outward way along it — read from the arena and counted;
-//   * small river 36 and EP-20 121: an inward way laid along the wall against the wall's direction — the arena read
+//   * small river 238 and EP-20 121: an inward way laid along the wall against the wall's direction — the arena read
 //     matches the edge, not the half-edge.
 describe("the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9))", { timeout: 120_000 }, () => {
   /** The parts whose committed way runs along the wall: a way edge carrying the wall's row too, its part the way's. */
@@ -146,6 +146,11 @@ describe("the gate end's hold never lays a way along the wall uncounted (c-03 S4
       if (ways.has(w)) parts.add(t.s4.graph.routes[Math.min(...t.s4.graph.chains[ci].routes)].id);
     });
     return parts;
+  }
+  /** The half-edges a chain of the arena runs along, each in the chain's own direction. */
+  function halfEdges(t: Through, chain: ChainRef): number[] {
+    const r = resolve(t.plat, chain, GROUND);
+    return r.view === 'edges' ? r.runs.flat() : [];
   }
   /** The off-gate count's parts: those meeting the wall off their gate, and those laid along it. */
   function offGateParts(t: Through): Set<string> {
@@ -186,11 +191,14 @@ describe("the gate end's hold never lays a way along the wall uncounted (c-03 S4
     expect(t.s4.report.offGate).toBe(1);
   });
 
-  // The arena read matches a wall edge whichever way the way runs it: on small river 36 and EP-20 121 an inward way is
+  // The arena read matches a wall edge whichever way the way runs it: on small river 238 and EP-20 121 an inward way is
   // laid along the wall against the wall's own direction, and no point or segment of its course meets the wall off its
-  // gate, so only the arena read counts it.
+  // gate, so only the arena read counts it. Small river 238 took small river 36's place when the walls moved (M0-c-02
+  // S7). Of the small river towns at seeds 1 to 238, read 2026-12-23, thirty count a part off its gate and six of them
+  // one laid along the wall: at 52, 104 and 121 it runs with the wall's direction, 112 lays both parts of one gate,
+  // 138's also meets the wall off its gate, and 238 alone shows exactly this.
   for (const [name, bp, seed, id] of [
-    ['small river', SMALL_RIVER, 36, 'gate:0/in'],
+    ['small river', SMALL_RIVER, 238, 'gate:0/in'],
     ['EP-20', EP20, 121, 'gate:5/in'],
   ] as const) {
     it(`${name} ${String(seed)}: a way laid along the wall against its direction is counted from the arena`, () => {
@@ -198,6 +206,11 @@ describe("the gate end's hold never lays a way along the wall uncounted (c-03 S4
       expect(t.bugs).toEqual([]);
       simpleWays(t);
       expect([...alongWall(t)]).toEqual([id]);
+      // Against its direction: every edge a way shares with the wall it runs by the twin of the wall's half-edge.
+      const own = new Set(halfEdges(t, t.commit.enceinte.trace));
+      const shared = t.s4.network.ways.flatMap((w) => halfEdges(t, w.spine)).filter((h) => own.has(h) || own.has(twin(h)));
+      expect(shared.length).toBeGreaterThan(0);
+      expect(shared.filter((h) => own.has(h))).toEqual([]);
       const wall = t.commit.traced.line;
       expect(t.s4.routes.filter((r) => partLeavesWall(r.points, wall, r.part === 'inward')).map((r) => r.id)).toEqual([]);
       expect(t.s4.report.offGate).toBe(1);

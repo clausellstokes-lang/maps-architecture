@@ -45,10 +45,10 @@ session_01F1FyLSKVBzYwVs2sNL8bcS (Fable 5.1, the managing seat); every hand-back
 7. **The window.** This account's five-hour window resets at 2026-10-20 20:00Z, then five hours after each window's
    first use. If the seats die of "You've hit your session limit" (the workflow ends with errors, or your own turn
    stops): snapshot once when you can and WAIT — the parent messages the resume after the reset (TaskStop the dead
-   run; confirm the machine id and re-render by step 4 only if it changed; relaunch step 5 with the same args and the
+   run; confirm the machine id and re-render by step 4 only if its kind, cores or memory changed (another processor name or clock alone is noted, J866); relaunch step 5 with the same args and the
    same FROM; restart the snapshot loop; one hand-back). If your CONTAINER restarts (uptime resets; /home/user/maps-scratch
    survives, /tmp does not): re-check Node 24 (step 2) and the install (step 3), confirm the machine id, re-render only
-   if it changed, relaunch step 5 with the same args, restart the snapshot loop (step 6), and say so in the hand-back;
+   if its kind, cores or memory changed (another processor name or clock alone is noted, J866), relaunch step 5 with the same args, restart the snapshot loop (step 6), and say so in the hand-back;
    after a second restart, snapshot, message the parent and stop.
 8. **Mirrors.** rsync is absent on these containers: build a mirror with `cp -a` or tar, as the brief's MIRROR text
    says; never run `pnpm install` at the project root (child AB's incident of 2026-10-19 14:49Z left package.json,

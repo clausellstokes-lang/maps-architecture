@@ -1,0 +1,29 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "build-M0-a-09-s24-notes",
+  "lane": "build/M0-a-09-fix-s25",
+  "lanes": ["build/M0-a-09-fix-s24", "build/M0-a-09-fix-s25"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T05:13:33.475Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/M0-a-09-notes.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/M0-a-09-notes.md", "status": "created", "sha256": "72da00e3e71b538349e5caf7fa7f6d34a207eff17f02445607042cee7c93951c", "size": 481036 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0954", "L-0956", "P-0035"],
+      "lines": ["c609250d5b031bc5", "0a90240f7d3fac77", "4d6e53cebd67d5b2"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0560", "C-0561"],
+      "lines": ["32a9b50d93694319", "f5a1204bb86a9e86"],
+      "removed": []
+    }
+  ]
+}

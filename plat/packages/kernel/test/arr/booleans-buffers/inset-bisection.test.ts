@@ -2,10 +2,11 @@
 // the inradius returns E_DEGENERATE (detail `collapsed`, carrying the last non-empty distance)"; §3.11; the refusal
 // census's R-16, KI-7; C-0376). The bisection's trials pass through the scratch arrangement, and §3.7 names emptiness
 // only as the collapse past the inradius, so a trial the arrangement refuses is no empty inset: its typed refusal is
-// insetRing's result, code and detail unchanged, and `lastCm` is never lowered by it. No drawn case meets such a
-// refusal (0 in 1.2 × 10⁵, C-0231), so it is planted here through the overlay's seam: `overlayRegion` of winding.ts
-// (the one function insetRing reaches the arrangement through) refuses every ring under 2 m tall while the plant is
-// armed, and passes every other call to the real one.
+// insetRing's result, code and detail unchanged, and `lastCm` is never lowered by it. Since the second try (hardening
+// round S6) the seam answers E_INVARIANT itself (second-try.test.ts), so the refusal planted here is one it passes on,
+// E_OUT_OF_RANGE. No drawn case meets one, so it is planted at that seam: `overlayRegion` of winding.ts (the one function
+// insetRing reaches the arrangement through) refuses every ring under 2 m tall while the plant is armed, and passes
+// every other call to the real one.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { insetRing, type InsetCollapsed } from '../../../src/arr/index.js';
 import type { LatticePoint } from '../../../src/types/index.js';
@@ -13,8 +14,8 @@ import { arenaFace, rect } from './support.js';
 
 const plant = vi.hoisted(() => ({ armed: false, refused: 0 }));
 
-/** The planted refusal: insertChain's no-route refusal, as the overlay passes it on. */
-const REFUSAL = { ok: false, code: 'E_INVARIANT', detail: 'insert: no route from (0, 0) to (10, 0) keeps clearance (§3.10) within the fidelity bound (N-43)' } as const;
+/** The planted refusal: one the second try passes on. */
+const REFUSAL = { ok: false, code: 'E_OUT_OF_RANGE', detail: 'planted' } as const;
 
 vi.mock('../../../src/arr/winding.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/arr/winding.js')>();

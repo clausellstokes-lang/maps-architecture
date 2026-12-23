@@ -1177,6 +1177,13 @@
    "clause": 36
   },
   {
+   "id": "T-V11-15",
+   "bar": "names: at least 98 % of district and way names unique before a suffix, 0 names above 5 words, at most 0.1 % of draws on the filter, 100 seeds per rung (its other clauses come with M2b)",
+   "tier": "PR",
+   "source": "V11-content.md §7.2 l.5119",
+   "clause": 11
+  },
+  {
    "id": "T-V11-38",
    "bar": "item 111's rows in range and its pin byte-identical on 200 seeds per rung",
    "tier": "PR; suite nightly",

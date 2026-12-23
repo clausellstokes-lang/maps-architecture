@@ -1,28 +1,28 @@
 {
  "written": "2026-12-22, the planning seat of M1 (implementer side, clean room). Generated from the planning seat scratch parts; this file is the authority, M1.md section 4 is printed from it.",
  "groups": {
-  "base": "The scaffold delta and the lint, the kernel passes (registries, transactions, io, placement, RH32, Poisson) and the pool, the twelve contracts, identity, the entity registry, the digest pass, schemas, controls and statistics.",
+  "base": "The scaffold delta, the lint and the tool for planted breaks, the kernel passes (the unit frame, registries, transactions, io, placement, RH32, Poisson) and the pool, the twelve contracts, identity, the entity registry, the digest pass, schemas, controls and statistics.",
   "doc": "The recipe and the override layer, the .plat document (canonical form, chunks, reader, frozen view, derivation records), links, packs, the api (registration table, worker host, facade, view and query, pool, last resort), the plat command, the creation prefix, the dossier port.",
-  "content": "The table compiler and registry, the cell pass, presets, the rows authored fresh (roster, households, district kinds, climate, naming grammar and word lists, settings, culture, toolkit and messages, the two ink sheets), the culture layer, S0, S1 and S2.",
-  "layout": "The town view and the layout stage table, the runner and report passes, S3 in six parts and as one construction, crossings, TradeFlow, the growth terms with the S4 and S5 seams, S9, S7 in parts and as a stage, the trace policy, S6, fields, S7b, the seam contract.",
-  "plots": "S10 (0), the granularity law, S10, S10a, S10b, S11 and the plots stage; names and the naming engine; label geometry, font metrics, the S13b engine, ladder, job and furniture; label rows and obstacles; fonts and text outlines; the label bars; the plot refits and the plots property suite.",
-  "render": "S14 with its emitters, the style sheet loader, the ink programs, the Canvas2D and SVG backends, THE FIRST PICTURE, the SVG and PNG exports, the district band, the pyramid, the tile worker, the compositor, stamp tiles, the app shell and its scripted tasks.",
-  "rig": "Volume 12 rig (metrics, band rule, parity report, seeds and commands, register, panel, bar engines), ladders and invariants, the golden tooling and records, determinism and cross-engine runs, B-ZOOM and its ink bars, the timing harnesses and verdicts.",
-  "exit": "Assembly A and B, the closed table, B-CITY and the tier lists, the work-limit refit, the fusion re-run, exit bars, property and edge suites, fault injection and fuzz classes, the four hardening passes, THE FIRST GOLDEN, the D-5 first run, the ledgers and the milestone record."
+  "content": "The table compiler and registry, the cell pass, presets, the rows authored fresh (roster, households, district kinds, climate, naming grammar and word lists, settings, culture, toolkit and messages, the two ink sheets), the scores of relation, affinity and spread, the culture layer, S0, S1 and S2.",
+  "layout": "The town view and the layout stage table, the runner and report passes, the standing records in the digest, S3 in six parts and as one construction, crossings, TradeFlow, the growth terms with the S4 and S5 seams, S9, S7 in parts and as a stage, the trace policy, S6, fields, S7b, the seam contract.",
+  "plots": "S10 (0), the granularity law, S10, S10a, S10b, S11, the plots and buildings of reserved ground, and the plots stage; names and the naming engine; label geometry, font metrics, the S13b engine, ladder, job and furniture; label rows and obstacles; fonts and text outlines; the label bars; the harnesses of the plot share and the detour factor, and the plots property suite.",
+  "render": "S14 with its emitters, the style sheet loader, the ink programs, the Canvas2D and SVG backends, the early picture of M0's towns, THE FIRST PICTURE, the SVG and PNG exports, the district band, the pyramid, the tile worker, the compositor, stamp tiles, the app shell and its scripted tasks, the owner's start file.",
+  "rig": "Volume 12 rig (metrics, band rule, parity report, seeds and commands, register, panel, bar engines), ladders and invariants, the town check, the golden tooling and records, determinism and cross-engine runs, B-ZOOM and its ink bars, the timing harnesses and verdicts.",
+  "exit": "Assembly A and B, the closed table, B-CITY and the tier lists, the one refit sitting, the first look, the work-limit refit, the fusion re-run, exit bars, property and edge suites, fault injection and fuzz classes, the four hardening passes, THE FIRST GOLDEN, the D-5 first run, the ledgers and the milestone record."
  },
  "waves": {
-  "0": "The scaffold and the landing tools. Gives nine new packages, every barrel and empty module index, the direction rows, the forward names, the tier switch, the bench manifest rows, and landing tools that read the M1 plan; after it no item edits a shared file but by a hand-over.",
-  "1": "The model contracts and the passes over M0 code. Gives the record types of M1, the view vocabulary with the display-list, sheet and exporter interfaces, the reserved slots, the document types, the table contract with every data file as an empty source; zod and cbor-x vendored behind their adapters; registries appended, the commit record (K12), decode under a key (K14), the score claim, overlays, RH32 and Poisson, the cell pass, the lint delta, the band rule whole, the M12 and M13 evidence, calibration in the browser.",
-  "2": "The package contracts and every build that needs only model types. Gives the stage slots of layout, plots, labels and content, the api, port and rig contracts; the document namespace (gate row M1), the entity registry and the digest pass, schemas, the canonical form with its manifest (K10) and the chunk store, the recipe and the override layer, the table compiler, presets, every authored row and both ink sheets, the parts of S1, the pool merge, the town view, S14 with the base emitter, the sheet loader, programs, both backends, the wall, shore and building emitters, the pyramid, stamp tiles.",
-  "3": "THE FIRST PICTURE, and every stage built from its contract. Gives a drawn CITY of the stages as M0 leaves them; S0, S1 as one entry, the parts of S2, the six parts of S3 with its two ladders and hard rows, S6, fields, the parts of S7, the trace policy, S7b, S9, crossings, the growth terms, plots, placement, site plans, outlines, heights, the naming engine, label geometry, the placement engine, furniture; the layout table and the table registry; the reader and the frozen view; the worker host, pool, view and query, the saved state; exports, the district band, the tile worker, the compositor; the rig engines.",
-  "4": "Stage integration. Gives the one registration table of a whole town (from here the picture is drawn from it), S3 as one construction, the S7 stage, the S4 and S5 seams when M0's rebuilds have landed, the wall rungs, district claims, S2 whole, names; the eager half of the plots stages; the site configurations; the shell; the facade, the last resort; the label ladder and job, the label faces; B-ZOOM, the panel engine.",
-  "5": "The plots stage lands in the picture: building masses fill the blocks. Gives also the entrance split of S5, the golden tooling, B-CITY, the exporter set with labels and furniture, the furniture and the switches on the screen, the port adapter's creation half, the plot outline on hover.",
-  "6": "Assembly. Gives whole towns end to end: a CITY on twelve seeds, then TOWN and METROPOLIS with coast and coast+river, each with its picture set; towns derived in the pool; the tier lists, the app put together and its scripted tasks.",
-  "7": "The closed table and the bars on whole towns. Gives the town with no stand-in left; document, B-ZOOM, determinism, cross-engine, B-CITY-lite, edge, property, memory and cost-model bars; the model timing harness; the first hardening closing pass; the last resort on real towns.",
-  "8": "The refits, before the golden, in one landing order: frame side, plot share and footprint budgets, detour factor, harbour pick with portRef. Gives also the fusion statistics, the staged list closed, the held edge rows swept, the closing pass on evidence, the nightly timing contents, the ledgers.",
-  "9": "The last refit, the work-limit laws, and the closing passes on records and pipeline.",
+  "0": "The scaffold, the landing tools, the tool for planted breaks and the kernel's unit frame. Gives nine new packages, every barrel and empty module index, the direction rows, the forward names, the tier switch, the bench manifest rows, landing tools that read the M1 plan, one command that runs the breaks an item planted in a copy of the tree, and a write log that stays open across commits; after it no item edits a shared file but by a hand-over.",
+  "1": "The model contracts and the passes over M0 code. Gives the record types of M1, the view vocabulary with the display-list, sheet and exporter interfaces, the reserved slots, the document types, the table contract with every data file as an empty source; zod and cbor-x vendored behind their adapters; registries appended, the commit record (K12), decode under a key (K14), the score claim, overlays, RH32 and Poisson, the cell pass, the lint delta, the band rule whole, the M12 and M13 evidence, calibration in the browser, the early picture of M0's towns and the one function that opens a browser.",
+  "2": "The package contracts and every build that needs only model types. Gives the stage slots of layout, plots, labels and content, the api, port and rig contracts; the document namespace (gate row M1), the entity registry and the digest pass, schemas, the canonical form with its manifest (K10) and the chunk store, the recipe and the override layer, the table compiler, presets, every authored row but those of the dossier, both ink sheets, the scores of relation, affinity and spread, the two values of a point that the stream and wind rows read, the resources and relief of S1, the pool merge, the town view, S14 with the base emitter, the sheet loader, programs, both backends, the wall, shore and building emitters, the pyramid, stamp tiles.",
+  "3": "THE FIRST PICTURE, and every stage built from its contract. Gives a drawn CITY of the stages as M0 leaves them; S0, the other parts of S1, the parts of S2, the six parts of S3 with its two ladders and hard rows, S6, fields, the parts of S7, the trace policy, S7b, S9, crossings, the growth terms, plots, placement, site plans, outlines, heights, the naming engine, label geometry, the placement engine, furniture; the layout table and the table registry; the dossier rows; the reader and the frozen view; the worker host, view and query, the saved state; exports, the district band, the tile worker, the compositor; the rig engines.",
+  "4": "Stage integration. Gives the one registration table of a whole town (from here the picture is drawn from it), S1 as one entry, S3 as one construction, the S7 stage, the S4 and S5 seams, the wall rungs, district claims, S2 whole, names; the eager half of the plots stages, the plots and buildings of reserved ground; the standing records in the digest; the shell; the facade, the derivation pool, the last resort; the label ladder and job, the label faces; B-ZOOM, the panel engine.",
+  "5": "The plots stage lands in the picture: building masses fill the blocks. Gives also the site configurations and the draw rates of S0 and S1, the entrance split of S5, the golden tooling, B-CITY, the town check, the exporter set with labels and furniture, the furniture and the switches on the screen, the port adapter's creation half, the plot outline on hover.",
+  "6": "Assembly. Gives whole towns end to end: a CITY on twelve seeds, then TOWN and METROPOLIS with coast and coast+river, each with its picture set; towns derived in the pool; the tier lists, the app put together and its scripted tasks; the harnesses of the plot share, the detour factor, the harbour pick and the work limits.",
+  "7": "The closed table and the harnesses of the bars on whole towns. Gives the town with no stand-in left; the harnesses of the document, B-ZOOM, determinism, cross-engine, B-CITY-lite, edge, property, memory and cost-model bars, each tried on a few towns; the timing harness of the model and that of the waits; the first hardening closing pass; the last resort on real towns; the owner's start file.",
+  "8": "The one refit sitting and the first look, before the golden. One patch in this order: plot share and footprint budgets, frame side, detour factor, harbour pick with portRef. Gives also the one page for the owner, the fusion statistics, the staged list closed, the held edge rows swept, the closing pass on evidence, the nightly timing contents.",
+  "9": "The last refit, the work-limit laws, and after it the readings of the bars on whole towns. Gives also the thresholds due at M1, read after the refits, the closing passes on records and pipeline, and the ledgers.",
   "10": "THE FIRST GOLDEN. Gives output version o0.1: 144 towns frozen per stage, with placement digests and PNGs, and the off-state set of the water pin.",
-  "11": "After the golden. Gives the timing verdicts once the reference score exists, the tier budgets, the D-5 first run, the rig exit record, the hand-over to the research side.",
+  "11": "After the golden. Gives the timing verdicts on the reference machine, the tier budgets, the D-5 first run, the rig exit record, the hand-over to the research side.",
   "12": "The exit. Gives plat/goldens/milestones/M1.json and the M1 record."
  },
  "items": [
@@ -171,7 +171,8 @@
     "plat/bench/test/scaffold/",
     "plat/tools/notices/notices.test.mjs",
     "plat/tools/notices/shipped.test.mjs",
-    "plat/bench/test/tiers/manifest.test.ts"
+    "plat/bench/test/tiers/manifest.test.ts",
+    "plat/packages/model/test/types/types.test.ts"
    ]
   },
   {
@@ -199,6 +200,57 @@
    "hours": 5,
    "wave": 0,
    "note": "Stands beside M1-scaf-01 in wave 0 on files disjoint from it. Every landing of M1 uses it."
+  },
+  {
+   "id": "M1-scaf-05",
+   "title": "Planted breaks",
+   "package": "plat/tools",
+   "group": "base",
+   "kind": "scaffold",
+   "owns": [
+    "plat/tools/breaks/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [],
+   "waitsFor": [],
+   "hours": 4,
+   "wave": 0,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "corepack pnpm breaks -- <item> reads the breaks an item planted (plat/docs/build/breaks/<item>.json), makes each in a copy of the tree, asks that the named test turns red, puts the text back, asks for green and prints the table. Every check from wave 1 on uses it. It can be built before M1 starts, as a small edit."
+  },
+  {
+   "id": "M1-kern-00",
+   "title": "The unit frame: a write log that stays open across commits",
+   "package": "@plat/kernel",
+   "group": "base",
+   "kind": "build",
+   "owns": [
+    "plat/packages/kernel/src/tx/frames.ts",
+    "plat/packages/kernel/src/arena/write.ts",
+    "plat/packages/kernel/src/index/spatial.ts",
+    "plat/packages/kernel/test/unitframe/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [],
+   "waitsFor": [],
+   "hours": 6,
+   "wave": 0,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "A frame that stays open across commits: the recorder and the index log are kept, and a batch's frame is a mark inside it. Closing it takes everything back and moves the restore generation of the levels it touched. Without the outer frame a batch behaves byte for byte as today. M1-pool-01 opens it for a derivation unit."
   },
   {
    "id": "M1-scaf-03",
@@ -448,7 +500,8 @@
     "plat/packages/model/src/records/reserved.ts",
     "plat/packages/model/src/edit/",
     "plat/packages/model/test/edit/",
-    "plat/packages/model/test/records/reserved/"
+    "plat/packages/model/test/records/reserved/",
+    "plat/packages/testkit/test/model/reserved/"
    ],
    "clauses": [
     50,
@@ -592,7 +645,8 @@
     "plat/packages/tables/data/moat.json",
     "plat/packages/tables/data/harbour.json",
     "plat/packages/tables/data/towers.json",
-    "plat/packages/tables/data/castleTemplates.json"
+    "plat/packages/tables/data/castleTemplates.json",
+    "plat/packages/tables/data/roster/siting.json"
    ],
    "clauses": [
     159
@@ -613,7 +667,10 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "TableId rows for every M1 table, the source form with its provenance block, slice kinds (row, weights, bracket, thresholds, match), CompiledManifest with pinning hashes, RosterTables, RosterSettings, the five culture row kinds, SettingPack, the override chain of TableView, the work-limit counter names of every M1 stage. Loader stubs refuse by name."
+   "note": "TableId rows for every M1 table, the source form with its provenance block, slice kinds (row, weights, bracket, thresholds, match), CompiledManifest with pinning hashes, RosterTables, RosterSettings, the five culture row kinds, SettingPack, the override chain of TableView, the work-limit counter names of every M1 stage. Loader stubs refuse by name.",
+   "restates": [
+    "plat/packages/tables/test/data/golden.test.ts"
+   ]
   },
   {
    "id": "M1-id-01",
@@ -721,7 +778,9 @@
     "plat/packages/kernel/test/types/",
     "plat/packages/kernel/test/insert/step3-5/insertChain.test.ts",
     "plat/packages/kernel/test/arena/tables.test.ts",
-    "plat/packages/layout/test/pipeline/core/order.test.ts"
+    "plat/packages/layout/test/pipeline/core/order.test.ts",
+    "plat/packages/kernel/test/arena/registry-version.test.ts",
+    "plat/packages/kernel/test/io/corrupt.test.ts"
    ]
   },
   {
@@ -731,11 +790,20 @@
    "group": "base",
    "kind": "build",
    "owns": [
-    "plat/packages/kernel/src/tx/",
+    "plat/packages/kernel/src/tx/chains.ts",
+    "plat/packages/kernel/src/tx/index.ts",
+    "plat/packages/kernel/src/tx/ops.ts",
+    "plat/packages/kernel/src/tx/profile.ts",
+    "plat/packages/kernel/src/tx/relevel.ts",
+    "plat/packages/kernel/src/tx/savepoint.ts",
+    "plat/packages/kernel/src/tx/state.ts",
+    "plat/packages/kernel/src/tx/tx.ts",
+    "plat/packages/kernel/src/tx/types.ts",
+    "plat/packages/kernel/src/tx/writers.ts",
+    "plat/packages/kernel/src/tx/order.ts",
     "plat/packages/kernel/test/tx/",
     "plat/packages/kernel/src/facade/types.ts",
     "plat/packages/testkit/test/kernel/tx-m1/",
-    "plat/packages/kernel/src/num/result.ts",
     "plat/packages/kernel/src/facade/index.ts",
     "plat/packages/kernel/test/num/after-appendix-b/M1-kern-02.json"
    ],
@@ -759,7 +827,8 @@
    ],
    "bars": [],
    "dependsOn": [
-    "M1-scaf-01"
+    "M1-scaf-01",
+    "M1-kern-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -769,7 +838,6 @@
    "visible": "",
    "note": "CommitRecord gains stage, batch scope and the references the batch read (gate row K12). The op-kind rank behind the canonical op order becomes a named frozen table. notBuilt is exported with the milestone list widened. A kept state reads the same at any pool size or after reopening.",
    "restates": [
-    "plat/packages/kernel/test/num/result.test.ts",
     "plat/packages/kernel/test/invariants/",
     "plat/packages/layout/test/pipeline/core/runner.test.ts"
    ]
@@ -935,7 +1003,8 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-scaf-01"
+    "M1-scaf-01",
+    "M1-kern-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -1486,7 +1555,9 @@
     "plat/packages/testkit/test/kernel/pool/",
     "plat/packages/kernel/src/facade/kernel.ts",
     "plat/packages/kernel/src/facade/notBuilt.ts",
-    "plat/packages/kernel/test/num/after-appendix-b/M1-pool-02.json"
+    "plat/packages/kernel/test/num/after-appendix-b/M1-pool-02.json",
+    "plat/packages/kernel/src/invariants/whole.ts",
+    "plat/packages/kernel/test/invariants/fixtures.test.ts"
    ],
    "clauses": [
     23
@@ -1509,7 +1580,7 @@
     "M1-scaf-04"
    ],
    "waitsFor": [],
-   "hours": 7,
+   "hours": 8,
    "wave": 2,
    "movesOutput": false,
    "firstPicture": false,
@@ -1554,7 +1625,7 @@
   },
   {
    "id": "M1-reg-01",
-   "title": "The entity registry: a row per kind with digest membership, dossier paths, ZDecl and vertical ends",
+   "title": "The entity registry: a row per kind with digest membership, dossier paths and ZDecl",
    "package": "@plat/model",
    "group": "base",
    "kind": "build",
@@ -1588,7 +1659,8 @@
     "M1-con-01",
     "M1-con-02",
     "M1-con-03",
-    "M1-con-04"
+    "M1-con-04",
+    "M1-con-05"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -1596,7 +1668,7 @@
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "One row per entity kind: schema, digest membership, anchor, dossier paths, drawable flag with its ZDecl (base and top, a surface, or flat with a reason), verticalEnds over the base vertical links. The path-completeness test fails on a field no row reaches; T-V14-16 fails on a drawable kind without a ZDecl."
+   "note": "One row per entity kind: schema, digest membership, anchor, dossier paths, drawable flag with its ZDecl (base and top, a surface, or flat with a reason). The vertical ends stand in M1-reg-02. The path-completeness test fails on a field no row reaches; T-V14-16 fails on a drawable kind without a ZDecl."
   },
   {
    "id": "M1-reg-03",
@@ -1794,7 +1866,7 @@
     "M1-scaf-03"
    ],
    "waitsFor": [],
-   "hours": 5,
+   "hours": 6,
    "wave": 2,
    "movesOutput": false,
    "firstPicture": false,
@@ -1821,11 +1893,16 @@
    ],
    "bars": [],
    "dependsOn": [
-    "M1-con-06"
+    "M1-con-06",
+    "M1-cnt-01",
+    "M1-cnt-02",
+    "M1-cnt-03",
+    "M1-cnt-12",
+    "M1-reg-01"
    ],
    "waitsFor": [],
    "hours": 8,
-   "wave": 2,
+   "wave": 3,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
@@ -1839,7 +1916,8 @@
      "path": "plat/packages/tables/data/dossier/derivation.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "dossier rows: one author, one check"
   },
   {
    "id": "M1-port-10",
@@ -1859,11 +1937,14 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-06"
+    "M1-con-06",
+    "M1-cnt-03",
+    "M1-cnt-05",
+    "M1-cnt-06"
    ],
    "waitsFor": [],
    "hours": 6,
-   "wave": 2,
+   "wave": 3,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
@@ -1877,7 +1958,8 @@
      "path": "plat/packages/tables/data/dossier/vocabulary.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "dossier rows: one author, one check"
   },
   {
    "id": "M1-rec-01",
@@ -2000,7 +2082,8 @@
      "path": "plat/packages/tables/data/heights.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "roster rows: authors side by side, one check"
   },
   {
    "id": "M1-cnt-02",
@@ -2042,7 +2125,8 @@
      "path": "plat/packages/tables/data/roster/crafts.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "roster rows: authors side by side, one check"
   },
   {
    "id": "M1-cnt-03",
@@ -2078,7 +2162,7 @@
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "Churches, civic buildings and the castle keep class. At M1 each takes the detached arrangement with one main wing; institution and compound plans are M2b.",
+   "note": "Churches, civic buildings and the castle keep class. At M1 every class of the institution and compound families takes the detached arrangement with one main wing; their own plans are M2b.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/roster/civic.json",
@@ -2092,7 +2176,8 @@
      "path": "plat/packages/tables/data/roster/religions.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "roster rows: authors side by side, one check"
   },
   {
    "id": "M1-cnt-04",
@@ -2132,7 +2217,8 @@
      "path": "plat/packages/tables/data/roster/settings.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "roster rows: authors side by side, one check"
   },
   {
    "id": "M1-cnt-05",
@@ -2163,12 +2249,12 @@
     "M1-tab-03"
    ],
    "waitsFor": [],
-   "hours": 6,
+   "hours": 7,
    "wave": 2,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "The district kinds with labels and the relation rows S6 typing reads, the era table and the material rows.",
+   "note": "The district kinds with labels and the relation rows S6 typing reads, the era table and the material rows; the siting rows of tannery, shambles, dyer, fuller and potter in a file of their own.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/districtKinds.json",
@@ -2181,8 +2267,13 @@
     {
      "path": "plat/packages/tables/data/materials.json",
      "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/siting.json",
+     "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "settings rows: one author, one check"
   },
   {
    "id": "M1-cnt-06",
@@ -2228,7 +2319,8 @@
      "path": "plat/packages/tables/data/greenery.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "settings rows: one author, one check"
   },
   {
    "id": "M1-cnt-07",
@@ -2254,10 +2346,11 @@
    ],
    "dependsOn": [
     "M1-con-06",
-    "M1-tab-03"
+    "M1-tab-03",
+    "M1-con-04"
    ],
    "waitsFor": [],
-   "hours": 7,
+   "hours": 8,
    "wave": 2,
    "movesOutput": true,
    "firstPicture": false,
@@ -2268,7 +2361,8 @@
      "path": "plat/packages/tables/data/naming/grammar.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "names: one author, one check"
   },
   {
    "id": "M1-cnt-08",
@@ -2305,7 +2399,8 @@
      "path": "plat/packages/tables/data/naming/places.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "names: one author, one check"
   },
   {
    "id": "M1-cnt-09",
@@ -2347,7 +2442,8 @@
      "path": "plat/packages/tables/data/packs/",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "names: one author, one check"
   },
   {
    "id": "M1-cnt-10",
@@ -2386,7 +2482,7 @@
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "hood.constants one row with every column at its default (four naming columns read at M1) and a register entry per calibratable column; the five culture tables with the germanic row and the western region as the only rows; the item 116 margin cell; perf.qualitySpend empty and well-formed; lastResort.maxAttempts and budgetPer10k.",
+   "note": "hood.constants one row with every column at its default (four naming columns read at M1) and a register entry per calibratable column; the five culture tables for the germanic culture and the western region alone (culture.ways has one row for each way class, the other four one row); the item 116 margin cell; perf.qualitySpend empty and well-formed; lastResort.maxAttempts and budgetPer10k.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/settings/",
@@ -2396,7 +2492,8 @@
      "path": "plat/packages/tables/data/culture/",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "settings rows: one author, one check"
   },
   {
    "id": "M1-cnt-11",
@@ -2434,7 +2531,8 @@
      "path": "plat/packages/tables/data/app/",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "settings rows: one author, one check"
   },
   {
    "id": "M1-cnt-12",
@@ -2481,7 +2579,8 @@
      "path": "plat/packages/tables/data/roster/supply.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "roster rows: authors side by side, one check"
   },
   {
    "id": "M1-cnt-13",
@@ -2518,7 +2617,8 @@
      "path": "plat/packages/tables/data/naming/features.json",
      "from": "M1-con-06"
     }
-   ]
+   ],
+   "batch": "names: one author, one check"
   },
   {
    "id": "M1-ink-01",
@@ -2617,11 +2717,12 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "hours": 8,
-   "wave": 2,
+   "wave": 3,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "a coast and offshore islands",
@@ -2656,11 +2757,12 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "hours": 8,
-   "wave": 2,
+   "wave": 3,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "lakes, braided river islands and a delta",
@@ -2693,11 +2795,12 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "hours": 7,
-   "wave": 2,
+   "wave": 3,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
@@ -2776,11 +2879,12 @@
     "T111-5"
    ],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "hours": 7,
-   "wave": 2,
+   "wave": 3,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "an oasis pond on an arid site",
@@ -2856,7 +2960,8 @@
    ],
    "dependsOn": [
     "M1-con-06",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-tab-03"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -2900,22 +3005,78 @@
     "M1-tab-03"
    ],
    "waitsFor": [],
-   "hours": 6,
+   "hours": 7,
    "wave": 2,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The parity presets as preset columns with the step blend at each cut; the ringed and american crossing matrices and junction bands as rows of ways.json. The default preset is unchanged, so no default output moves.",
+   "note": "The parity presets as preset columns with the step blend at each cut; the ringed and american headings, crossing matrices and junction bands as rows of regimes.json. The default preset is unchanged, so no default output moves.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/presets/",
      "from": "M1-con-06"
     },
     {
-     "path": "plat/packages/tables/data/ways.json",
+     "path": "plat/packages/tables/data/regimes.json",
      "from": "M1-tab-03"
     }
    ]
+  },
+  {
+   "id": "M1-dist-05",
+   "title": "Relation, affinity and spread scores",
+   "package": "@plat/content",
+   "group": "content",
+   "kind": "build",
+   "owns": [
+    "plat/packages/content/src/relations/",
+    "plat/packages/content/test/relations/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-con-02",
+    "M1-con-06",
+    "M1-scaf-03"
+   ],
+   "waitsFor": [],
+   "hours": 6,
+   "wave": 2,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "One reader turns a relation row into a value from 0 to 1 by its two distances; the affinity of a district kind for a class; the spread term, minus a weight times the share of that trade already in the quarter. M1-dist-01, M1-dist-03 and M1-plot-05 read it, so it moves nothing by itself."
+  },
+  {
+   "id": "M1-dist-06",
+   "title": "The two values of a point: upstream and upwind",
+   "package": "@plat/layout",
+   "group": "layout",
+   "kind": "build",
+   "owns": [
+    "plat/packages/layout/src/scalars/",
+    "plat/packages/layout/test/scalars/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-con-01"
+   ],
+   "waitsFor": [],
+   "hours": 3,
+   "wave": 2,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "One rule for the two numbers the stream and wind rows read: how far down the river and how far down the wind a point lies. M1-dist-01, M1-plot-11 and M1-plot-10 read it, so it moves nothing by itself."
   },
   {
    "id": "M1-lay-00",
@@ -2926,7 +3087,8 @@
    "owns": [
     "plat/packages/layout/src/pipeline/view.ts",
     "plat/packages/layout/test/pipeline/view/",
-    "plat/packages/layout/src/pipeline/index.ts"
+    "plat/packages/layout/src/pipeline/index.ts",
+    "plat/packages/testkit/test/layout/view/"
    ],
    "clauses": [
     170
@@ -2940,15 +3102,12 @@
     "M1-con-03"
    ],
    "waitsFor": [],
-   "hours": 3,
+   "hours": 5,
    "wave": 2,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "townViewOf(model): adapts the pipeline model of the stages as M0 leaves them to TownView, so S14 and the exporters can read a town today. Later stages add records through the same view.",
-   "restates": [
-    "plat/packages/layout/test/pipeline/base/view.test.ts"
-   ]
+   "note": "townViewOf(model): adapts the pipeline model of the stages as M0 leaves them to TownView, so S14 and the exporters can read a town today. Later stages add records through the same view."
   },
   {
    "id": "M1-ren-01",
@@ -3080,7 +3239,8 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-03"
+    "M1-con-03",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -3189,7 +3349,8 @@
     "T-ER-05"
    ],
    "dependsOn": [
-    "M1-con-03"
+    "M1-con-03",
+    "M1-con-02"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -3431,7 +3592,7 @@
   },
   {
    "id": "M1-reg-02",
-   "title": "factTier and the derivation table as an index",
+   "title": "factTier, the derivation table as an index, and the vertical ends",
    "package": "@plat/model",
    "group": "base",
    "kind": "build",
@@ -3441,12 +3602,15 @@
     "plat/packages/testkit/test/model/facttier/"
    ],
    "clauses": [
-    42
+    42,
+    197
    ],
    "handdowns": [],
    "compounding": [],
    "gaps": [],
-   "shares": [],
+   "shares": [
+    "V14-M1-03"
+   ],
    "bars": [
     "T20-13",
     "T20-10"
@@ -3460,7 +3624,17 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The pure factTier over the registry dossier paths (dossier, declared, map) and the DerivationRow index with its totality test over the registry: every map-fact family has a row."
+   "note": "The pure factTier over the registry dossier paths (dossier, declared, map) and the DerivationRow index with its totality test over the registry: every map-fact family has a row. verticalEnds over the base vertical links, taken from M1-reg-01, which is full.",
+   "takesOver": [
+    {
+     "path": "plat/packages/model/src/registry/vertical.ts",
+     "from": "M1-reg-01"
+    },
+    {
+     "path": "plat/packages/model/test/registry/vertical.test.ts",
+     "from": "M1-reg-01"
+    }
+   ]
   },
   {
    "id": "M1-cli-01",
@@ -3518,7 +3692,8 @@
     "M1-con-07",
     "M1-con-04",
     "M1-con-09",
-    "M1-con-05"
+    "M1-con-05",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -3560,7 +3735,7 @@
     "M1-reg-03"
    ],
    "waitsFor": [],
-   "hours": 7,
+   "hours": 8,
    "wave": 3,
    "movesOutput": false,
    "firstPicture": false,
@@ -3660,7 +3835,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-11",
-    "M1-rec-01"
+    "M1-rec-01",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -3691,7 +3867,11 @@
    "bars": [],
    "dependsOn": [
     "M1-con-11",
-    "M1-con-10"
+    "M1-con-10",
+    "M1-cnt-01",
+    "M1-cnt-02",
+    "M1-cnt-03",
+    "M1-cnt-12"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -3761,11 +3941,12 @@
    "dependsOn": [
     "M1-pool-02",
     "M1-con-11",
-    "M1-con-09"
+    "M1-con-09",
+    "M1-host-02"
    ],
    "waitsFor": [],
    "hours": 8,
-   "wave": 3,
+   "wave": 4,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
@@ -3901,7 +4082,8 @@
     "M1-ren-01",
     "M1-ren-10",
     "M1-lay-02",
-    "M1-lay-00"
+    "M1-lay-00",
+    "M1-lay-03"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -3952,7 +4134,9 @@
    "dependsOn": [
     "M1-con-08",
     "M1-con-07",
-    "M1-tab-03"
+    "M1-tab-03",
+    "M1-cnt-05",
+    "M1-cnt-06"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -3994,7 +4178,9 @@
    "bars": [],
    "dependsOn": [
     "M1-con-07",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-10",
+    "M1-kern-01"
    ],
    "waitsFor": [],
    "hours": 4,
@@ -4035,7 +4221,12 @@
    "bars": [],
    "dependsOn": [
     "M1-con-07",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-01",
+    "M1-cnt-02",
+    "M1-cnt-03",
+    "M1-cnt-04",
+    "M1-cnt-12"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -4108,7 +4299,8 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-07"
+    "M1-con-07",
+    "M1-cnt-04"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -4165,11 +4357,13 @@
     "M1-site-03",
     "M1-site-04",
     "M1-site-05",
-    "M1-con-08"
+    "M1-con-08",
+    "M1-cnt-06",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "hours": 8,
-   "wave": 3,
+   "wave": 4,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "the picture gains coast, lakes, islands and the oasis as water",
@@ -4209,7 +4403,7 @@
     "M1-site-06"
    ],
    "hours": 5,
-   "wave": 4,
+   "wave": 5,
    "note": "Split off M1-site-06: the site configurations at their full count and the classifier of O1 (f)."
   },
   {
@@ -4241,7 +4435,10 @@
    ],
    "dependsOn": [
     "M1-con-08",
-    "M1-con-07"
+    "M1-con-07",
+    "M1-dist-05",
+    "M1-cnt-05",
+    "M1-dist-06"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -4266,7 +4463,9 @@
    "owns": [
     "plat/packages/layout/src/fields/",
     "plat/packages/layout/test/fields/",
-    "plat/calibration/register/fields.json"
+    "plat/calibration/register/fields.json",
+    "plat/packages/layout/src/infill/stage.ts",
+    "plat/packages/layout/src/infill/bentCutFabric.ts"
    ],
    "clauses": [
     31,
@@ -4289,12 +4488,12 @@
     "M1-tab-03"
    ],
    "waitsFor": [],
-   "hours": 6,
+   "hours": 7,
    "wave": 3,
    "movesOutput": true,
    "firstPicture": false,
-   "visible": "",
-   "note": "One settings cell, fields.flat, true at M1: pass 1 and pass 2 both run and every driver weight reads 0, so each field is its base constant and every plot reads the one middle band; M2b flips the cell as a declared shift. An island inside a water body reads as water. FieldBands and the two-pass form are the slots M2b fills.",
+   "visible": "block sizes even out: every district in the middle band",
+   "note": "One settings cell, fields.flat, true at M1: pass 1 and pass 2 both run and every driver weight reads 0, so each field is its base constant and every plot reads the one middle band; M2b flips the cell as a declared shift. An island inside a water body reads as water. FieldBands and the two-pass form are the slots M2b fills. A roster's own shares of poor and rich are kept as FieldBands.shareCuts, and both readers of S8 hold a quarter's place in the town's order against them.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/fields.json",
@@ -4329,7 +4528,10 @@
    "dependsOn": [
     "M1-con-07",
     "M1-con-08",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-dist-05",
+    "M1-cnt-05",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -4373,7 +4575,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-08",
-    "M1-lay-00"
+    "M1-lay-00",
+    "M1-con-07"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -4426,7 +4629,7 @@
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "OUTPUT_VERSION takes the o<k> form read from the golden store (o0.1 at the first golden). The runner names a failed check from the commit record, not from the transaction text. A stage-end hard row rolls back the batch that wrote the offending entity, and the stage when no batch owns it. Districts commit in lineage order and every kerb read of a district comes before any neighbour commits on a shared seam; a stage that cannot hold this declares the dependence. A per-stage stamp joins the report.",
+   "note": "OUTPUT_VERSION takes the o<k> form read from the golden store (o0.1 at the first golden). The runner names a failed check from the commit record, not from the transaction text. A stage-end hard row rolls back the batch that wrote the offending entity, and the stage when no batch owns it. Districts commit in group order, then in lineage order inside a group, and every kerb read of a district comes before any neighbour commits on a shared seam; a stage that cannot hold this declares the dependence. A per-stage stamp joins the report.",
    "restates": [
     "plat/packages/layout/test/pipeline/core/"
    ]
@@ -4462,7 +4665,7 @@
     "M1-lay-00"
    ],
    "waitsFor": [],
-   "hours": 5,
+   "hours": 6,
    "wave": 3,
    "movesOutput": false,
    "firstPicture": false,
@@ -4470,6 +4673,43 @@
    "note": "requestedVsBuilt, prefix, dossier, dossierNotes, autoResolved and unplaced filled by their writers; the stage warning codes and report codes of the base; a derivation with missing or empty inputs still gives a whole report. The report is a derived cache, outside every digest.",
    "restates": [
     "plat/packages/layout/test/pipeline/core/runner.test.ts"
+   ]
+  },
+  {
+   "id": "M1-lay-04",
+   "title": "The standing records enter the digest",
+   "package": "@plat/layout",
+   "group": "layout",
+   "kind": "build",
+   "owns": [
+    "plat/packages/layout/src/pipeline/records.ts",
+    "plat/packages/layout/test/pipeline/records/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [
+    "CM-07"
+   ],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-lay-02",
+    "M1-id-01",
+    "M1-reg-03"
+   ],
+   "waitsFor": [],
+   "hours": 7,
+   "wave": 4,
+   "movesOutput": true,
+   "firstPicture": false,
+   "visible": "",
+   "note": "After each stage the runner mints and puts every record of that stage's output keys into the model digest, in address order; a stage that is rolled back takes its records back. The model root and the stage roots move once, here, before any golden.",
+   "takesOver": [
+    {
+     "path": "plat/packages/layout/src/pipeline/runner.ts",
+     "from": "M1-lay-02"
+    }
    ]
   },
   {
@@ -4625,7 +4865,7 @@
     "M1-con-08",
     "M1-tab-04"
    ],
-   "hours": 5,
+   "hours": 7,
    "wave": 3,
    "movesOutput": true,
    "visible": "",
@@ -4653,7 +4893,8 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-08"
+    "M1-con-08",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -4692,7 +4933,8 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-08"
+    "M1-con-08",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -5079,7 +5321,8 @@
     }
    ],
    "restates": [
-    "plat/packages/layout/test/growth/s5ab/"
+    "plat/packages/layout/test/growth/s5ab/",
+    "plat/packages/layout/test/enceinte/trace.test.ts"
    ]
   },
   {
@@ -5118,7 +5361,7 @@
    "movesOutput": true,
    "firstPicture": false,
    "visible": "towers along the wall, gatehouses and gate plazas",
-   "note": "Towers at the spacing law on every strip, gatehouses with their footprints and heights, gate plazas as reservations that S5c seeds from.",
+   "note": "Towers at the spacing law on every strip, gatehouses with their footprints and heights, gate plazas as reservations that S5c seeds from. A tower stands at every outward bend, on each side of a main gate and on each bank of a water gate; a water gate up to 60 m wide has arches with portcullises, a wider one a chain.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/towers.json",
@@ -5151,7 +5394,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-08",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-01"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -5370,11 +5614,16 @@
     "S16-M1-08"
    ],
    "bars": [
-    "T-ER-16"
+    "T-ER-16",
+    "T-V11-15"
    ],
    "dependsOn": [
     "M1-con-07",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-07",
+    "M1-cnt-08",
+    "M1-cnt-09",
+    "M1-cnt-13"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -5416,7 +5665,9 @@
     "M1-con-04",
     "M1-name-01",
     "M1-label-01",
-    "M1-cre-01"
+    "M1-cre-01",
+    "M1-cnt-09",
+    "M1-cnt-10"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -5458,7 +5709,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-09",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -5560,7 +5812,9 @@
    "shares": [],
    "bars": [],
    "dependsOn": [
-    "M1-con-09"
+    "M1-con-09",
+    "M1-cnt-01",
+    "M1-cnt-10"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -5595,7 +5849,9 @@
    ],
    "dependsOn": [
     "M1-con-07",
-    "M1-con-09"
+    "M1-con-09",
+    "M1-dist-05",
+    "M1-cnt-05"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -5636,7 +5892,9 @@
    ],
    "dependsOn": [
     "M1-con-09",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-01",
+    "M1-cnt-04"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -5676,7 +5934,11 @@
    ],
    "dependsOn": [
     "M1-con-09",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-01",
+    "M1-cnt-02",
+    "M1-cnt-03",
+    "M1-cnt-12"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -5748,7 +6010,9 @@
    "bars": [],
    "dependsOn": [
     "M1-con-09",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-01",
+    "M1-cnt-10"
    ],
    "waitsFor": [],
    "hours": 5,
@@ -5831,7 +6095,8 @@
    "dependsOn": [
     "M1-con-11",
     "M1-cnt-11",
-    "M1-tab-02"
+    "M1-tab-02",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -5865,7 +6130,8 @@
     "T-V9-1"
    ],
    "dependsOn": [
-    "M1-con-11"
+    "M1-con-11",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 5,
@@ -5873,7 +6139,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The empty-state card, the one-click generate with per-stage progress, a new town with kept settings and a new seed (the M1 form of five variants)."
+   "note": "The empty-state card, the one-click generate with per-stage progress, a new town with kept settings and a new seed (the M1 form of five variants).",
+   "batch": "shell cards: one author, one check"
   },
   {
    "id": "M1-app-03",
@@ -5900,7 +6167,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-11",
-    "M1-ctl-01"
+    "M1-ctl-01",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -5908,7 +6176,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The basic panel within its budget, generated from the control registry; a disabled control shows its reason."
+   "note": "The basic panel within its budget, generated from the control registry; a disabled control shows its reason.",
+   "batch": "shell cards: one author, one check"
   },
   {
    "id": "M1-app-04",
@@ -5933,7 +6202,8 @@
    ],
    "bars": [],
    "dependsOn": [
-    "M1-con-11"
+    "M1-con-11",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -5941,7 +6211,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The recipe line, each requested feature with its delivery tier, the auto-resolved values, the unserved and unplaced lists and the report codes in plain words from the catalogue."
+   "note": "The recipe line, each requested feature with its delivery tier, the auto-resolved values, the unserved and unplaced lists and the report codes in plain words from the catalogue.",
+   "batch": "shell cards: one author, one check"
   },
   {
    "id": "M1-app-05",
@@ -5965,7 +6236,8 @@
    ],
    "bars": [],
    "dependsOn": [
-    "M1-con-11"
+    "M1-con-11",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -5973,7 +6245,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The gazetteer and the features-in-view list over the query pages, keyboard reachable."
+   "note": "The gazetteer and the features-in-view list over the query pages, keyboard reachable.",
+   "batch": "shell cards: one author, one check"
   },
   {
    "id": "M1-app-06",
@@ -6004,7 +6277,8 @@
    "dependsOn": [
     "M1-con-11",
     "M1-cnt-11",
-    "M1-tab-02"
+    "M1-tab-02",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -6012,7 +6286,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The default keymap bound, focus order, roles and names on every control, the contract that axe-core checks: 0 serious or critical."
+   "note": "The default keymap bound, focus order, roles and names on every control, the contract that axe-core checks: 0 serious or critical.",
+   "batch": "keys, help and open: authors side by side, one check"
   },
   {
    "id": "M1-app-07",
@@ -6052,7 +6327,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The context-help skeleton and the catalogue reader; T-V9-15: every code the M1 packages can emit has a catalogue row."
+   "note": "The context-help skeleton and the catalogue reader; T-V9-15: every code the M1 packages can emit has a catalogue row.",
+   "batch": "keys, help and open: authors side by side, one check"
   },
   {
    "id": "M1-exp-01",
@@ -6084,7 +6360,8 @@
     "M1-ren-01",
     "M1-ren-02",
     "M1-ren-07",
-    "M1-ren-11"
+    "M1-ren-11",
+    "M1-con-05"
    ],
    "waitsFor": [],
    "hours": 5,
@@ -6092,7 +6369,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "SVG at a declared band (city by default, district on request), framed inside the zoom-out limit, layered, registered as an exporter; an empty frame exports a valid file."
+   "note": "SVG at a declared band (city by default, district on request), framed inside the zoom-out limit, layered, registered as an exporter; an empty frame exports a valid file.",
+   "batch": "file exports: one author, one check"
   },
   {
    "id": "M1-exp-02",
@@ -6126,7 +6404,9 @@
     "M1-ren-03",
     "M1-ren-05",
     "M1-ren-07",
-    "M1-ren-11"
+    "M1-ren-11",
+    "M1-pic-00",
+    "M1-con-05"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -6134,7 +6414,37 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "PNG at any DPI streamed band by band, plain and per layer, through the Canvas2D backend; a sliced export equals the whole one byte for byte."
+   "note": "PNG at any DPI streamed band by band, plain and per layer, through the Canvas2D backend; a sliced export equals the whole one byte for byte.",
+   "batch": "file exports: one author, one check"
+  },
+  {
+   "id": "M1-pic-00",
+   "title": "The early picture, and the one function that opens a browser",
+   "package": "@plat/bench",
+   "group": "render",
+   "kind": "integration",
+   "owns": [
+    "plat/bench/src/picture/",
+    "plat/bench/test/picture/",
+    "plat/packages/testkit/src/browser/",
+    "plat/packages/testkit/test/browser/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-scaf-01"
+   ],
+   "waitsFor": [],
+   "hours": 5,
+   "wave": 1,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "M0's town in plain tones: streets, blocks, walls, gates, river, bridges",
+   "note": "openChromium() is the one function through which an item opens a browser. corepack pnpm bench -- picture draws M0's base run with exported names only, as one SVG and one PNG, and files the first two pictures; M1-pic-01 takes the harness over."
   },
   {
    "id": "M1-pic-01",
@@ -6143,8 +6453,6 @@
    "group": "render",
    "kind": "integration",
    "owns": [
-    "plat/bench/src/picture/",
-    "plat/bench/test/picture/",
     "plat/docs/build/pictures/README.md"
    ],
    "clauses": [
@@ -6162,15 +6470,26 @@
     "M1-ink-01",
     "M1-lay-00",
     "M1-con-11",
-    "M1-ren-07"
+    "M1-ren-07",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 5,
    "wave": 3,
    "movesOutput": false,
    "firstPicture": true,
-   "visible": "a CITY on the flat site and its river variant: streets as paper between toned blocks, the wall line and its gates, and in the variant the river with its bridges",
-   "note": "corepack pnpm bench -- picture --seed <n> --rung <r> --water <w>: town, display list, ink city slots, SVG, then a PNG rastered in the installed browser through playwright-core. It needs no font and no crossing. It calls generateTown when that is built and the M0 base run until then, so every later stage shows in it without an edit. It is the screenshot tool of the check protocol."
+   "visible": "the flat CITY of seed 101 and the river CITY of seed 303: streets as paper between toned blocks, the wall line and its gates, and in the second the river with its bridge",
+   "note": "corepack pnpm bench -- picture --seed <n> --rung <r> --water <w>: town, display list, ink city slots, SVG, then a PNG rastered through openChromium of M1-pic-00. It needs no font and no crossing. It calls generateTown when that is built and the M0 base run until then, so every later stage shows in it without an edit. It is the screenshot tool of the check protocol.",
+   "takesOver": [
+    {
+     "path": "plat/bench/src/picture/",
+     "from": "M1-pic-00"
+    },
+    {
+     "path": "plat/bench/test/picture/",
+     "from": "M1-pic-00"
+    }
+   ]
   },
   {
    "id": "M1-ren-10",
@@ -6275,7 +6594,8 @@
    "bars": [],
    "dependsOn": [
     "M1-ren-11",
-    "M1-con-03"
+    "M1-con-03",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -6310,7 +6630,8 @@
    "dependsOn": [
     "M1-con-12",
     "M1-town-01",
-    "M1-doc-02"
+    "M1-doc-02",
+    "M1-gold-02"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -6385,7 +6706,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Luma, warmth and chroma of the paper, ink and plate roles on a render, and the scripted chroma-scale sweep that re-signs the sheet values inside the five target bands."
+   "note": "Luma, warmth and chroma of the paper, ink and plate roles on a render, and the scripted chroma-scale sweep that re-signs the sheet values inside the five target bands.",
+   "batch": "drawing measures: one author, one check"
   },
   {
    "id": "M1-inv-01",
@@ -6412,7 +6734,9 @@
    "dependsOn": [
     "M1-con-08",
     "M1-con-09",
-    "M1-pool-02"
+    "M1-pool-02",
+    "M1-con-03",
+    "M1-con-05"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -6421,6 +6745,41 @@
    "firstPicture": false,
    "visible": "",
    "note": "The suite runs every declared section 5.3 row by its scope: batch, stage end, save and load, CI only; each stage declares its rows with scope and class in its slot; evidence keys are fixed."
+  },
+  {
+   "id": "M1-inv-02",
+   "title": "The town check: whole towns held against the facts between stages",
+   "package": "@plat/bench",
+   "group": "rig",
+   "kind": "build",
+   "owns": [
+    "plat/bench/src/towncheck/",
+    "plat/bench/test/towncheck/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [
+    "CM-23"
+   ],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-town-01",
+    "M1-inv-01",
+    "M1-lay-04",
+    "M1-ros-03",
+    "M1-sit-08",
+    "M1-doc-03",
+    "M1-host-08"
+   ],
+   "waitsFor": [],
+   "hours": 7,
+   "wave": 5,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "corepack pnpm bench -- towncheck --set makes the towns of the three fixed seeds with the frozen run, the strict view, the facts between stages and the invariant rows of the stages present, and prints the counts, with the time and memory of one town of each size. It also builds the rows that do not fit into M1-inv-01."
   },
   {
    "id": "M1-lad-01",
@@ -6538,7 +6897,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "street.detour, street.cyclesPerKm2, plot.minWidth, fg.streetwallGap100, bldg.pairing and ftg.ringBlock, each against its rows in baselines.json."
+   "note": "street.detour, street.cyclesPerKm2, plot.minWidth, fg.streetwallGap100, bldg.pairing and ftg.ringBlock, each against its rows in baselines.json.",
+   "batch": "street measures: one author, one check"
   },
   {
    "id": "M1-rig-03",
@@ -6572,7 +6932,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "draw.contrast and draw.hairline as our own floors with no reference row, and fg.recoverability on a render; the research-side cross-check within 0.01 reads this implementation output on the golden renders."
+   "note": "draw.contrast and draw.hairline as our own floors with no reference row, and fg.recoverability on a render; the research-side cross-check within 0.01 reads this implementation output on the golden renders.",
+   "batch": "drawing measures: one author, one check"
   },
   {
    "id": "M1-rig-04",
@@ -6603,7 +6964,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "R4 within 60, 120 and 250 m and wall alignment by distance band as gates, and lots per block, on real plots and buildings in place of the block-axis proxy."
+   "note": "R4 within 60, 120 and 250 m and wall alignment by distance band as gates, and lots per block, on real plots and buildings in place of the block-axis proxy.",
+   "batch": "street measures: one author, one check"
   },
   {
    "id": "M1-rig-06",
@@ -6926,7 +7288,8 @@
    ],
    "dependsOn": [
     "M1-host-02",
-    "M1-rec-01"
+    "M1-rec-01",
+    "M1-cnt-10"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -7064,7 +7427,8 @@
     "M1-con-08",
     "M1-kern-04",
     "M1-dist-03",
-    "M1-cre-01"
+    "M1-cre-01",
+    "M1-dist-01"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -7082,7 +7446,7 @@
   },
   {
    "id": "M1-net-04",
-   "title": "Integration: the S5 seam (waits for the M0 round on S5)",
+   "title": "Integration: the S5 seam",
    "package": "@plat/layout",
    "group": "layout",
    "kind": "integration",
@@ -7109,17 +7473,16 @@
     "M1-net-03",
     "M1-net-01",
     "M1-tab-04",
-    "M1-net-09"
+    "M1-net-09",
+    "M1-wall-02"
    ],
-   "waitsFor": [
-    "rebuild: the landed record of the S5 rebuild round of M0, dated after 2026-12-22"
-   ],
-   "hours": 7,
+   "waitsFor": [],
+   "hours": 8,
    "wave": 4,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "streets start at gate plazas, respect slope and cross water on bridges",
-   "note": "Clause 8 forces files of S5 own folder, so this item waits for the M0 round and owns growth/ after it. Wires GrowthTerms into legality and proposals; each stage boundary and trace before its growth; the ringed and american matrices; the index lists its exports by name. The entrance split and the regions of several rings are M1-net-10.",
+   "note": "Clause 8 forces files of S5 own folder, so this item owns growth/. Wires GrowthTerms into legality and proposals; each stage boundary and trace before its growth; the ringed and american matrices; the index lists its exports by name. The entrance split and the regions of several rings are M1-net-10.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/regimes.json",
@@ -7145,9 +7508,7 @@
    "gaps": [],
    "shares": [],
    "bars": [],
-   "waitsFor": [
-    "rebuild: the landed record of the S5 rebuild round of M0, dated after 2026-12-22"
-   ],
+   "waitsFor": [],
    "firstPicture": false,
    "movesOutput": true,
    "visible": "",
@@ -7158,9 +7519,10 @@
     "plat/packages/testkit/test/layout/growth-entrance/"
    ],
    "dependsOn": [
-    "M1-net-04"
+    "M1-net-04",
+    "M1-net-05"
    ],
-   "hours": 6,
+   "hours": 8,
    "wave": 5,
    "note": "Split off M1-net-04: the entrance split, the held set and regions of several rings.",
    "takesOver": [
@@ -7175,6 +7537,14 @@
     {
      "path": "plat/packages/layout/src/growth/region.ts",
      "from": "M1-net-04"
+    },
+    {
+     "path": "plat/packages/layout/src/growth/mainRoads.ts",
+     "from": "M1-net-04"
+    },
+    {
+     "path": "plat/packages/layout/src/growth/index.ts",
+     "from": "M1-net-04"
     }
    ],
    "restates": [
@@ -7184,7 +7554,7 @@
   },
   {
    "id": "M1-net-05",
-   "title": "Integration: the S4 seam (waits for the M0 round on S4)",
+   "title": "Integration: the S4 seam",
    "package": "@plat/layout",
    "group": "layout",
    "kind": "integration",
@@ -7209,17 +7579,16 @@
     "M1-net-01",
     "M1-net-02",
     "M1-net-06",
-    "M1-net-03"
+    "M1-net-03",
+    "M1-site-04"
    ],
-   "waitsFor": [
-    "rebuild: the landed record of the S4 rebuild round of M0, dated after 2026-12-22"
-   ],
+   "waitsFor": [],
    "hours": 6,
    "wave": 4,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "Clause 113 forces a rung inside S4, so this item waits for the M0 round and owns backbone/ after it. Adds F-ROUTE extra-bridge rung at an unused crossing site and, where the evidence test shows S4 cannot, a way between two given points whose end at the frame ring keeps its external bearing.",
+   "note": "Clause 113 forces a rung inside S4, so this item owns backbone/. Adds F-ROUTE extra-bridge rung at an unused crossing site and, where the evidence test shows S4 cannot, a way between two given points whose end at the frame ring keeps its external bearing.",
    "restates": [
     "plat/bench/test/fusion/"
    ]
@@ -7382,7 +7751,10 @@
     "M1-wall-01",
     "M1-wall-02",
     "M1-wall-03",
-    "M1-wall-04"
+    "M1-wall-04",
+    "M1-cnt-05",
+    "M1-plot-01",
+    "M1-ren-06"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -7419,7 +7791,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-03",
-    "M1-label-02"
+    "M1-label-02",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -7454,7 +7827,11 @@
    ],
    "dependsOn": [
     "M1-scaf-01",
-    "M1-label-02"
+    "M1-label-02",
+    "M1-cnt-08",
+    "M1-cnt-09",
+    "M1-cnt-13",
+    "M1-cnt-11"
    ],
    "waitsFor": [
     "crossing: plat/assets/fonts/ (IM FELL Great Primer roman and SC, EB Garamond, Cinzel as unmodified OFL TrueType files with their licence texts; third-party files any seat may fetch)"
@@ -7598,7 +7975,8 @@
     "M1-cnt-05",
     "M1-cnt-12",
     "M1-lay-02",
-    "M1-cre-01"
+    "M1-cre-01",
+    "M1-plot-12"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -7649,7 +8027,8 @@
     "M1-dist-02",
     "M1-lay-01",
     "M1-pool-01",
-    "M1-pool-02"
+    "M1-pool-02",
+    "M1-dist-06"
    ],
    "hours": 5,
    "wave": 4,
@@ -7660,6 +8039,39 @@
      "from": "M1-con-09"
     }
    ]
+  },
+  {
+   "id": "M1-plot-12",
+   "title": "Reserved ground: the plot and the building of castle, precinct and institution",
+   "package": "@plat/plots",
+   "group": "plots",
+   "kind": "build",
+   "owns": [
+    "plat/packages/plots/src/reserved/",
+    "plat/packages/plots/test/reserved/",
+    "plat/packages/testkit/test/plots/reserved/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-con-08",
+    "M1-con-09",
+    "M1-plot-07",
+    "M1-plot-08",
+    "M1-plot-09",
+    "M1-wall-03"
+   ],
+   "waitsFor": [],
+   "hours": 6,
+   "wave": 4,
+   "movesOutput": true,
+   "firstPicture": false,
+   "visible": "the keep in the castle, the temple or cathedral on its ground beside the main square, and every institution too large for a block",
+   "note": "For each reservation of kind castle, precinct or institution: one block, one plot on its free face and one S11 building; the castle's building is the keep of its record. M1-plot-10 calls it before the built blocks of the district."
   },
   {
    "id": "M1-app-08",
@@ -7686,7 +8098,8 @@
    "bars": [],
    "dependsOn": [
     "M1-con-11",
-    "M1-link-01"
+    "M1-link-01",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -7694,7 +8107,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Open and download of generated towns, copy link, the preview notice on every link and document before output version 1, the frozen-view label, the report-this-map action."
+   "note": "Open and download of generated towns, copy link, the preview notice on every link and document before output version 1, the frozen-view label, the report-this-map action.",
+   "batch": "keys, help and open: authors side by side, one check"
   },
   {
    "id": "M1-app-09",
@@ -7768,7 +8182,8 @@
    ],
    "hours": 6,
    "wave": 5,
-   "note": "The caller of placeFurniture on the screen, and the readers of the bindings L, B and D."
+   "note": "The caller of placeFurniture on the screen, and the readers of the bindings L, B and D.",
+   "batch": "outline and switches: one author, one check"
   },
   {
    "clauses": [],
@@ -7801,7 +8216,8 @@
    "wave": 5,
    "movesOutput": false,
    "visible": "the plot under the pointer outlined, and a switch that draws every plot line over the map",
-   "note": "The owner's idea of 2026-10-04 for M1's app shell, taken on the recommended answer (M1-C-0060). An overlay above the tiles; it moves no tile, no layout and no digest."
+   "note": "The owner's idea of 2026-10-04 for M1's app shell, taken on the recommended answer (M1-C-0060). An overlay above the tiles; it moves no tile, no layout and no digest.",
+   "batch": "outline and switches: one author, one check"
   },
   {
    "id": "M1-rig-09",
@@ -7863,7 +8279,8 @@
     "M1-pic-01",
     "M1-con-12",
     "M1-rig-07",
-    "M1-ren-11"
+    "M1-ren-11",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -7948,7 +8365,7 @@
    ],
    "waitsFor": [],
    "hours": 5,
-   "wave": 4,
+   "wave": 5,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
@@ -8047,6 +8464,34 @@
    ]
   },
   {
+   "id": "M1-app-13",
+   "title": "The owner's start file",
+   "package": "@plat/app",
+   "group": "render",
+   "kind": "build",
+   "owns": [
+    "plat/packages/app/start/",
+    "plat/packages/app/test/startfile/",
+    "plat/packages/testkit/test/app/startfile/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-app-10"
+   ],
+   "waitsFor": [],
+   "hours": 4,
+   "wave": 7,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "One file for the owner's Mac that opens the built page in their browser with a double click, and a start page that names the browser it was tested in. M1-look-01 sends it with the pictures. It is no public preview."
+  },
+  {
    "id": "M1-time-02",
    "title": "Timing harness: the model budgets, the pool rule, the max clause, the S11 geometry bar",
    "package": "@plat/bench",
@@ -8075,7 +8520,8 @@
     "M1-city-01",
     "M1-host-05",
     "M1-rig-10",
-    "M1-host-10"
+    "M1-host-10",
+    "M1-time-03"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -8083,7 +8529,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "p95 of T over L(B) at every size at TOWN and CITY, the pool against one worker with identical digests, confirmed outliers against 1.25 x the law, the frontage-band intersection per plot. Each budget is read from the bar table by name."
+   "note": "p95 of T over L(B) at every size at TOWN and CITY, the pool against one worker with identical digests, confirmed outliers against 1.25 x the law, the frontage-band intersection per plot. Each budget is read from the bar table by name.",
+   "batch": "timing harness, budgets and memory: one author, one check"
   },
   {
    "id": "M1-time-03",
@@ -8128,7 +8575,8 @@
     "M1-rig-10",
     "M1-city-01",
     "M1-host-02",
-    "M1-host-03"
+    "M1-host-03",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -8136,7 +8584,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "First-map, settle and re-raster runs at band bottom, default and top; S13b per stop and label composition per tile; the query round trip during a settle; pan and zoom during an A2 300 dpi export with the PNG byte-identical; the stamp-tile load; SVG and PNG size, element and time budgets."
+   "note": "First-map, settle and re-raster runs at band bottom, default and top; S13b per stop and label composition per tile; the query round trip during a settle; pan and zoom during an A2 300 dpi export with the PNG byte-identical; the stamp-tile load; SVG and PNG size, element and time budgets.",
+   "batch": "timing harness, first map and comfort: one author, one check"
   },
   {
    "id": "M1-time-04",
@@ -8167,15 +8616,17 @@
    "dependsOn": [
     "M1-host-03",
     "M1-rig-10",
-    "M1-host-02"
+    "M1-host-02",
+    "M1-time-03"
    ],
    "waitsFor": [],
    "hours": 5,
-   "wave": 5,
+   "wave": 7,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The target report at each rung bottom, default and top, and the wait timer on the waits M1 lands (a generate, an export): p95 at most 10 000 ms, within 30 minutes of wall time."
+   "note": "The target report at each rung bottom, default and top, and the wait timer on the waits M1 lands (a generate, an export): p95 at most 10 000 ms, within 30 minutes of wall time.",
+   "batch": "timing harness, first map and comfort: one author, one check"
   },
   {
    "id": "M1-prop-01",
@@ -8319,7 +8770,9 @@
     "M1-inv-01",
     "M1-ctl-01",
     "M1-wl-00",
-    "M1-site-07"
+    "M1-site-07",
+    "M1-rig-01",
+    "M1-tab-04"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -8327,7 +8780,7 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "the re-draw: one CITY with coast or river, castle, walls and towers, plots, building masses and names, on twelve seeds",
-   "note": "Runs generateTown at CITY on twelve seeds with water none and river, every slot filled except the S4 and S5 seams, with the invariant suite; draws each town. It owns tests and pictures only: a fault goes back to the owning item as a fix round."
+   "note": "Runs generateTown at CITY on twelve seeds with water none and river, every slot filled except the S4 and S5 seams, with the invariant suite; draws each town. It owns tests and pictures only: a fault goes back to the owning item as a fix round. It takes the early reading of the T / Y share and of the dead ends a km on our own footprints."
   },
   {
    "id": "M1-town-03",
@@ -8440,7 +8893,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "save, load, save byte-identical over the canonical form on every B-CITY-lite town; document size at most 320 B per building at CITY, reported per rung."
+   "note": "save, load, save byte-identical over the canonical form on every B-CITY-lite town; document size at most 320 B per building at CITY, reported per rung.",
+   "batch": "town readings: authors side by side, one check"
   },
   {
    "id": "M1-host-07",
@@ -8599,7 +9053,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Quarter label counts at the city cut gated by the band rule on the crossed quarter.count rows (the figures 9, 12 and 18 are reported beside them), 0 collisions, cap height at least 7 px, spine turns at most 45 degrees, every named feature within 250 m of its name, the pin-pass fixture."
+   "note": "Quarter label counts at the city cut gated by the band rule on the crossed quarter.count rows (the figures 9, 12 and 18 are reported beside them), 0 collisions, cap height at least 7 px, spine turns at most 45 degrees, every named feature within 250 m of its name, the pin-pass fixture.",
+   "batch": "zoom bars: authors side by side, one check"
   },
   {
    "id": "M1-det-01",
@@ -8677,9 +9132,13 @@
     "M1-host-05",
     "M1-rig-07",
     "M1-label-02",
-    "M1-host-10"
+    "M1-host-10",
+    "M1-ren-15",
+    "M1-rig-06"
    ],
-   "waitsFor": [],
+   "waitsFor": [
+    "crossing: a machine with Node arm64, Firefox and WebKit"
+   ],
    "hours": 7,
    "wave": 7,
    "movesOutput": false,
@@ -8729,7 +9188,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "At most 40 MB at TOWN and 110 MB at CITY on generated towns at pool sizes 0 and 3; the SVG transient-list peak and the export-time peak; the entity registry at most 64 B per entity at CITY; the arena image and the pool copy sizes. A memory figure, so it does not wait for the reference score."
+   "note": "At most 40 MB at TOWN and 110 MB at CITY on generated towns at pool sizes 0 and 3; the SVG transient-list peak and the export-time peak; the entity registry at most 64 B per entity at CITY; the arena image and the pool copy sizes. A memory figure, so it does not wait for the reference score.",
+   "batch": "timing harness, budgets and memory: one author, one check"
   },
   {
    "id": "M1-time-06",
@@ -8775,7 +9235,8 @@
     "M1-rig-06",
     "M1-rig-08",
     "M1-rig-09",
-    "M1-rig-10"
+    "M1-rig-10",
+    "M1-pic-00"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -8783,7 +9244,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Bundle caps checked now; chrome interactive warm and cold and the first TOWN map on a cold load; volume 12 harness budgets with each metric costMs written from the first measurement; the PR tier with the scan inside it, the nightly with the parity report inside it, the milestone tier."
+   "note": "Bundle caps checked now; chrome interactive warm and cold and the first TOWN map on a cold load; volume 12 harness budgets with each metric costMs written from the first measurement; the PR tier with the scan inside it, the nightly with the parity report inside it, the milestone tier.",
+   "batch": "timing harness, budgets and memory: one author, one check"
   },
   {
    "id": "M1-zoom-02",
@@ -8827,7 +9289,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Street-edge recoverability at least MFCG minus 0.03, every pair of the contrast matrix at its floor, hairline fidelity within 0.1 px, drawn features at least 2 px, the palette inside its targets on the A3 300 dpi measurement render, unlit."
+   "note": "Street-edge recoverability at least MFCG minus 0.03, every pair of the contrast matrix at its floor, hairline fidelity within 0.1 px, drawn features at least 2 px, the palette inside its targets on the A3 300 dpi measurement render, unlit.",
+   "batch": "zoom bars: authors side by side, one check"
   },
   {
    "id": "M1-zoom-03",
@@ -8859,7 +9322,8 @@
     "M1-zoom-01",
     "M1-ren-10",
     "M1-ren-12",
-    "M1-town-02"
+    "M1-town-02",
+    "M1-rig-03"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -8867,7 +9331,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Outline share at most 25 %, joins at least 99.9 %, widths within 15 %, order parity, the (slot, pass) order of every tile, the under-copy by class, render keys across seeds, the sliced-raster rows; mean roof and mean ground dE2000 below 2 across the city to district switch; the footprint hash identical at stops 0, 16, 20 and 24."
+   "note": "Outline share at most 25 %, joins at least 99.9 %, widths within 15 %, order parity, the (slot, pass) order of every tile, the under-copy by class, render keys across seeds, the sliced-raster rows; mean roof and mean ground dE2000 below 2 across the city to district switch; the footprint hash identical at stops 0, 16, 20 and 24.",
+   "batch": "zoom bars: authors side by side, one check"
   },
   {
    "id": "M1-zoom-05",
@@ -8899,7 +9364,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Every pair of the toggles M1 ships rendered and diffed: no option silently disables another."
+   "note": "Every pair of the toggles M1 ships rendered and diffed: no option silently disables another.",
+   "batch": "zoom bars: authors side by side, one check"
   },
   {
    "id": "M1-city-02",
@@ -8932,7 +9398,8 @@
    ],
    "dependsOn": [
     "M1-city-01",
-    "M1-town-03"
+    "M1-town-03",
+    "M1-inv-02"
    ],
    "waitsFor": [],
    "hours": 8,
@@ -8940,7 +9407,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "On B-CITY-lite: 0 tier-6 omissions of requested features, degraded at most 5 %, plots with access 100 %, population within 5 % on at least 95 % of seeds, hard invariants 0 per 1 000. The PR job runs 50 seeds per rung and setting; the exit run uses the first 200 of the same family, which meets both readings of section 16."
+   "note": "On B-CITY-lite: 0 tier-6 omissions of requested features, degraded at most 5 %, plots with access 100 %, population within 5 % on at least 95 % of seeds, hard invariants 0 per 1 000. The PR job runs 50 seeds per rung and setting; the exit run uses the first 200 of the same family, which meets both readings of section 16.",
+   "batch": "town readings: authors side by side, one check"
   },
   {
    "id": "M1-city-03",
@@ -8979,7 +9447,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The determinism spike bars, the digest bars at CITY counts, the matching routine on real anchors with B-EDIT-lite (1 cm perturbations keep at least 99.9 % of addresses), the skeleton corpus on B-CITY-lite footprints and faces with its three downgrade classes watched, S11 bar on real plots."
+   "note": "The determinism spike bars, the digest bars at CITY counts, the matching routine on real anchors with B-EDIT-lite (1 cm perturbations keep at least 99.9 % of addresses), the skeleton corpus on B-CITY-lite footprints and faces with its three downgrade classes watched, S11 bar on real plots.",
+   "batch": "town readings: authors side by side, one check"
   },
   {
    "id": "M1-city-04",
@@ -9007,17 +9476,14 @@
     "M1-city-01",
     "M1-town-03"
    ],
-   "waitsFor": [
-    "M0-b-05a",
-    "M0-b-05b",
-    "M0-c-07a"
-   ],
+   "waitsFor": [],
    "hours": 4,
    "wave": 7,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The signature bars on B-CITY districts with the re-fitted depth rows and cut.flattenM, the straight-first bend run under the parity preset, and gate letter O18 (f) judged on the applied constants."
+   "note": "The signature bars on B-CITY districts with the re-fitted depth rows and cut.flattenM, the straight-first bend run under the parity preset, and gate letter O18 (f) judged on the applied constants.",
+   "batch": "town readings: authors side by side, one check"
   },
   {
    "id": "M1-ctl-02",
@@ -9093,7 +9559,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Degenerate geometry at the stages M1 adds, the island, fjord and narrow-valley fixtures, the S5b and S5c part on the steepest ground, the rung sweep (TOWN, METROPOLIS) and the preset sweep. The deck-plot column stays tagged M3a."
+   "note": "Degenerate geometry at the stages M1 adds, the island, fjord and narrow-valley fixtures, the S5b and S5c part on the steepest ground, the rung sweep (TOWN, METROPOLIS) and the preset sweep. The deck-plot column stays tagged M3a.",
+   "batch": "edge rows: authors side by side, one check"
   },
   {
    "id": "M1-edge-03",
@@ -9130,7 +9597,8 @@
    ],
    "hours": 5,
    "wave": 8,
-   "note": "The sweep section 13.8 asks for, over the nine rows other items hold."
+   "note": "The sweep section 13.8 asks for, over the nine rows other items hold.",
+   "batch": "edge rows: authors side by side, one check"
   },
   {
    "id": "M1-edge-02",
@@ -9169,7 +9637,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Lists at the cap within the figures plus 25 % with 0 allocation failures, degenerate draws left out and counted, the SVG and PNG format edges, and the frame column drawn clause: nothing is drawn beyond the cliff."
+   "note": "Lists at the cap within the figures plus 25 % with 0 allocation failures, degenerate draws left out and counted, the SVG and PNG format edges, and the frame column drawn clause: nothing is drawn beyond the cliff.",
+   "batch": "edge rows: authors side by side, one check"
   },
   {
    "id": "M1-fail-01",
@@ -9246,7 +9715,7 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "An independent seat attacks the address form, lineage keys and the collision rule, the stream key layout, the kernel orderings, the engine choice and the part counters on assembled towns: permutation, renumbering and reopening rounds until a round finds nothing. Its contract tests stay in the PR tier."
+   "note": "An independent seat attacks the address form, lineage keys and the collision rule, the stream key layout, the kernel orderings, the engine choice and the part counters on assembled towns: permutation, renumbering and reopening. It reads the round records and does not repeat the rounds. Its contract tests stay in the PR tier."
   },
   {
    "id": "M1-hard-02",
@@ -9281,7 +9750,8 @@
     "M1-doc-05",
     "M1-int-01",
     "M1-exp-01",
-    "M1-exp-02"
+    "M1-exp-02",
+    "M1-lay-04"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -9289,7 +9759,7 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The record anatomy and digest byte layout, every M1 record, the recipe and table pins, the staged fields and the K rows, the label and display-list columns: field-by-field mutation, round trip and schema rounds until a round finds nothing."
+   "note": "The record anatomy and digest byte layout, every M1 record, the recipe and table pins, the staged fields and the K rows, the label and display-list columns: field-by-field mutation, round trip and schema. It reads the round records and does not repeat the rounds."
   },
   {
    "id": "M1-par-01",
@@ -9324,7 +9794,8 @@
     "M1-city-01",
     "M1-town-03",
     "M1-rig-01",
-    "M1-tab-04"
+    "M1-tab-04",
+    "M1-rig-03"
    ],
    "waitsFor": [
     "crossing: per-seed histograms for the 17 target distribution rows, the MFCG median building counts and the eight pooled component deviations per rung, in plat/packages/testkit/baselines/baselines.json"
@@ -9334,7 +9805,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The walled share and the extramural ribbon share inside MFCG band at sizes 40, 80 and 130; the ParityReport by the band rule; between-seed dispersion. The first two run today; the KS clause and the dispersion z wait for the crossed deviations and histograms and read not applicable until then."
+   "note": "The walled share and the extramural ribbon share inside MFCG band at sizes 40, 80 and 130; the ParityReport by the band rule; between-seed dispersion. The first two run today; the KS clause and the dispersion z wait for the crossed deviations and histograms and read not applicable until then.",
+   "batch": "town readings: authors side by side, one check"
   },
   {
    "id": "M1-town-04",
@@ -9430,6 +9902,34 @@
    "firstPicture": false,
    "visible": "",
    "note": "Every stage timed on nine sizes with five seeds each, its log-log slope against its declared work measure (at most 1.15 linear, 1.25 n log n), the per-rung laws fitted on the same runs, batch cost bounded by the touched faces; the F-WORK hit rate flat across each rung. METROPOLIS reported."
+  },
+  {
+   "id": "M1-wl-03",
+   "title": "The work-limit harness",
+   "package": "@plat/bench",
+   "group": "exit",
+   "kind": "build",
+   "owns": [
+    "plat/bench/src/worklimits/",
+    "plat/bench/test/worklimits/"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-city-01",
+    "M1-wl-00"
+   ],
+   "waitsFor": [],
+   "hours": 4,
+   "wave": 6,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "Split off M1-wl-01: the harness that makes towns with the limits lifted, takes the work samples and fits a law, tested on made samples and a few towns. M1-wl-01 runs it and keeps the fit."
   },
   {
    "id": "M1-int-01",
@@ -9532,7 +10032,7 @@
   },
   {
    "id": "M1-fit-01",
-   "title": "The plot share of land and the footprint and plot budgets, measured and refitted",
+   "title": "The plot share of land and the footprint and plot budgets, measured",
    "package": "@plat/bench",
    "group": "plots",
    "kind": "bars",
@@ -9555,16 +10055,16 @@
    ],
    "bars": [],
    "dependsOn": [
-    "M1-town-04",
-    "M1-city-01"
+    "M1-city-01",
+    "M1-cnt-04"
    ],
    "waitsFor": [],
-   "hours": 8,
-   "wave": 8,
-   "movesOutput": true,
+   "hours": 6,
+   "wave": 6,
+   "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "B-CITY own plot share per regime; if the S5d top-up fires too often one scripted pass refits the plotShare rows. The M1 template families footprint and plot budgets and the role table footprintShare against the section 13.5 footprint rows; on a miss one family is scaled once by the ratio of medians; a second miss is recorded not-achieved."
+   "note": "The harness only: it moves nothing, and M1-refit-01 runs it on whole towns and writes the rows. B-CITY own plot share per regime; if the S5d top-up fires too often one scripted pass refits the plotShare rows. The M1 template families footprint and plot budgets and the role table footprintShare against the section 13.5 footprint rows; on a miss one family is scaled once by the ratio of medians; a second miss is recorded not-achieved."
   },
   {
    "id": "M1-fit-03",
@@ -9591,18 +10091,17 @@
     "T16-4"
    ],
    "dependsOn": [
-    "M1-town-04",
     "M1-city-01",
     "M1-rig-10",
     "M1-plot-06"
    ],
    "waitsFor": [],
-   "hours": 5,
-   "wave": 8,
-   "movesOutput": true,
+   "hours": 3,
+   "wave": 6,
+   "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The raster detour factor against the way-graph Dijkstra on B-CITY, per rung. Our band is 1.3 plus or minus 0.10; on a miss detourFactor is refitted per rung to the measured median and the band centred on it."
+   "note": "The harness only: it moves nothing, and M1-refit-01 runs it on whole towns and writes the cell. The raster detour factor against the way-graph Dijkstra on B-CITY, per rung. Our band is 1.3 plus or minus 0.10; on a miss detourFactor is refitted per rung to the measured median and the band centred on it."
   },
   {
    "id": "M1-time-01",
@@ -9683,18 +10182,14 @@
     "M1-app-10",
     "M1-port-06"
    ],
-   "waitsFor": [
-    "M0-k-07",
-    "M0-b-05a",
-    "M0-c-07a",
-    "M0-t-01"
-   ],
+   "waitsFor": [],
    "hours": 2,
    "wave": 11,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The PR tier inside 15 minutes with the deny-list scan in it, once the scan has run and its allow entries are reviewed; the nightly inside 4 hours with the parity report in it, once its two reviewers have run."
+   "note": "The PR tier inside 15 minutes with the deny-list scan in it, once the scan has run and its allow entries are reviewed; the nightly inside 4 hours with the parity report in it, once its two reviewers have run.",
+   "batch": "verdicts on the reference machine: authors side by side, one check"
   },
   {
    "id": "M1-city-05",
@@ -9730,16 +10225,13 @@
     "M1-rig-01",
     "M1-rig-04"
    ],
-   "waitsFor": [
-    "M0-c-07a",
-    "M0-c-07b"
-   ],
+   "waitsFor": [],
    "hours": 6,
    "wave": 8,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Block-area and junction-degree distributions inside the NG bands and the MFCG street-signature rows, on B-CITY-lite river, coast and relief configurations with the reordered stages. Like with like: the crossed NG faces carry no slope, so faces of mean slope below 5 % gate and steeper faces are reported. It moves no output. It runs before the golden, because the pinned labour figures are attacked there (M1-hard-03)."
+   "note": "Block-area and junction-degree distributions inside the NG bands and the MFCG street-signature rows, on B-CITY-lite river, coast and relief configurations with the reordered stages. Like with like: the crossed NG faces carry no slope, so faces of mean slope below 5 % gate and steeper faces are reported. It moves no output. It runs before the golden, because the pinned labour figures are attacked there (M1-hard-03). The T / Y share and the dead ends a km are read on the footprints, by the reference's derivation; M1-town-02 reads them first."
   },
   {
    "id": "M1-docs-02",
@@ -9764,15 +10256,17 @@
    ],
    "bars": [],
    "dependsOn": [
-    "M1-town-04"
+    "M1-town-04",
+    "M1-hard-01",
+    "M1-hard-04"
    ],
    "waitsFor": [],
    "hours": 3,
-   "wave": 8,
+   "wave": 9,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Every shortfall that already fails safely is a row with its repro, kept for M4; a throw, a silently wrong result or nondeterminism is never a row: it is fixed when found. The twelve open design findings are re-read: each is decided here or handed to M2a by name."
+   "note": "Every shortfall that already fails safely is a row with its repro, kept for M4; a throw, a silently wrong result or nondeterminism is fixed when found: its row stands only until the repair has landed, and none is open when M1-gold-03 starts. The twelve open design findings are re-read: each is decided here or handed to M2a by name."
   },
   {
    "id": "M1-harb-01",
@@ -9796,16 +10290,127 @@
     "EX-28"
    ],
    "dependsOn": [
-    "M1-town-04",
-    "M1-city-01"
+    "M1-city-01",
+    "M1-sit-06",
+    "M1-net-02"
    ],
    "waitsFor": [],
-   "hours": 5,
+   "hours": 3,
+   "wave": 6,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "The harness only: it moves nothing, and M1-refit-01 runs it on whole towns and writes the switch. p99 of harbour route over least-cost path with the wall ignored, at most 1.5 on B-CITY walled coastal seeds; if it fails the detour guard becomes the default, before the golden."
+  },
+  {
+   "id": "M1-refit-01",
+   "title": "The one refit sitting",
+   "package": "@plat/bench, @plat/tables",
+   "group": "exit",
+   "kind": "bars",
+   "owns": [
+    "plat/docs/build/summaries/M1-refit-01.json"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-town-04",
+    "M1-city-01",
+    "M1-fit-01",
+    "M1-fit-03",
+    "M1-harb-01",
+    "M1-cnt-01",
+    "M1-cnt-04",
+    "M1-blu-01",
+    "M1-sit-06",
+    "M1-net-02",
+    "M1-rig-08"
+   ],
+   "waitsFor": [],
+   "hours": 8,
    "wave": 8,
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "p99 of harbour route over least-cost path with the wall ignored, at most 1.5 on B-CITY walled coastal seeds; if it fails the detour guard becomes the default, before the golden."
+   "note": "Runs the harnesses of M1-fit-01, M1-fit-03 and M1-harb-01 once on the lite towns and the harbour seeds and writes one patch in this order: plot share and budgets, the frame side, the detour factor, the harbour switch and portRef; then one confirming run.",
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/roster/settings.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/families.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/harbour.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/market.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/ladder.json",
+     "from": "M1-tab-03"
+    },
+    {
+     "path": "plat/calibration/register/roster-settings.json",
+     "from": "M1-cnt-04"
+    },
+    {
+     "path": "plat/calibration/register/roster-housing.json",
+     "from": "M1-cnt-01"
+    },
+    {
+     "path": "plat/calibration/register/m0-tables.json",
+     "from": "M1-rig-08"
+    },
+    {
+     "path": "plat/calibration/register/harbour.json",
+     "from": "M1-sit-06"
+    },
+    {
+     "path": "plat/calibration/register/market.json",
+     "from": "M1-net-02"
+    },
+    {
+     "path": "plat/packages/tables/data/settings/base.json",
+     "from": "M1-con-06"
+    }
+   ]
+  },
+  {
+   "id": "M1-look-01",
+   "title": "The first look: one page for the owner",
+   "package": "@plat/bench",
+   "group": "exit",
+   "kind": "record",
+   "owns": [
+    "plat/docs/build/summaries/M1-look-01.json"
+   ],
+   "clauses": [],
+   "handdowns": [],
+   "compounding": [],
+   "gaps": [],
+   "shares": [],
+   "bars": [],
+   "dependsOn": [
+    "M1-town-04",
+    "M1-dist-02",
+    "M1-app-13"
+   ],
+   "waitsFor": [],
+   "hours": 6,
+   "wave": 8,
+   "movesOutput": false,
+   "firstPicture": false,
+   "visible": "",
+   "note": "One page: nine towns, the letter strip in the final faces, one town with the even field and with the varied one, the closer view with and without side fences, the pair of the street switch, the owner's start file, and one line that says what can still change. The golden waits for the page being sent and for seven days from the day the pictures of M1-town-02 and M1-town-03 are sent, not for an answer."
   },
   {
    "id": "M1-hard-03",
@@ -9842,7 +10447,8 @@
     "M1-plot-10",
     "M1-sit-07",
     "M1-host-10",
-    "M1-city-05"
+    "M1-city-05",
+    "M1-fail-01"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -9850,7 +10456,7 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "The stage registry and order, each stage identity scheme and written records, the laziness contract and merge order, S3 as one construction, ladder keys and report fields, the work-limit law form, the M2b slots: reorder, absent-stage, pool-size and scoped-rerun rounds until a round finds nothing."
+   "note": "The stage registry and order, each stage identity scheme and written records, the laziness contract and merge order, S3 as one construction, ladder keys and report fields, the work-limit law form, the M2b slots: reorder, absent-stage, pool-size and scoped-rerun. It reads the round records and does not repeat the rounds."
   },
   {
    "id": "M1-hard-04",
@@ -9890,7 +10496,8 @@
     "M1-det-02",
     "M1-rig-01",
     "M1-rig-09",
-    "M1-tab-04"
+    "M1-tab-04",
+    "M1-inv-02"
    ],
    "waitsFor": [],
    "hours": 6,
@@ -9898,7 +10505,7 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "A trial golden taken and re-taken, a planted undeclared shift, the determinism contracts, the invariant contract, the rig schemas, the linear-cost substrate, the stand-in census and the choices row of every section 5 gap: rounds until a round finds nothing."
+   "note": "A trial golden taken and re-taken, a planted undeclared shift, the determinism contracts, the invariant contract, the rig schemas, the linear-cost substrate, the stand-in census and the choices row of every section 5 gap. It reads the round records and does not repeat the rounds."
   },
   {
    "id": "M1-thr-01",
@@ -9909,8 +10516,7 @@
    "owns": [
     "plat/bench/src/thresholds/",
     "plat/bench/test/thresholds/",
-    "plat/docs/build/summaries/M1-thr-01.json",
-    "plat/docs/build/pictures/M1-thr-01/"
+    "plat/docs/build/summaries/M1-thr-01.json"
    ],
    "clauses": [
     105
@@ -9927,15 +10533,23 @@
     "M1-zoom-02",
     "M1-zoom-04",
     "M1-city-02",
-    "M1-app-10"
+    "M1-app-10",
+    "M1-refit-01",
+    "M1-look-01"
    ],
    "waitsFor": [],
    "hours": 4,
-   "wave": 8,
-   "movesOutput": true,
+   "wave": 9,
+   "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "One record of each threshold due at M1 with its verdict and, on a miss, its pre-decided fallback applied: the 6, 7 and 8 px cap-height strip rendered for the owner (7 px stands without a pick), built area over map area inside 0.06 to 0.25."
+   "note": "One record of each threshold due at M1 with its verdict and its pre-decided fallback. It only reads, after M1-refit-01: built area over map area inside 0.06 to 0.25, and the strip of 6, 7 and 8 px cap height that M1-look-01 draws (7 px stands without a pick).",
+   "takesOver": [
+    {
+     "path": "plat/calibration/register/thresholds.json",
+     "from": "M1-rig-08"
+    }
+   ]
   },
   {
    "id": "M1-wl-01",
@@ -9944,8 +10558,6 @@
    "group": "exit",
    "kind": "bars",
    "owns": [
-    "plat/bench/src/worklimits/",
-    "plat/bench/test/worklimits/",
     "plat/docs/build/summaries/M1-wl-01.json"
    ],
    "clauses": [
@@ -9967,10 +10579,23 @@
     "M1-city-01",
     "M1-wl-00",
     "M1-wl-02",
-    "M1-thr-01",
-    "M1-fit-01",
-    "M1-fit-03",
-    "M1-harb-01"
+    "M1-refit-01",
+    "M1-wl-03",
+    "M1-doc-06",
+    "M1-prop-02",
+    "M1-zoom-02",
+    "M1-zoom-03",
+    "M1-zoom-04",
+    "M1-zoom-05",
+    "M1-det-01",
+    "M1-det-02",
+    "M1-time-05",
+    "M1-city-02",
+    "M1-city-03",
+    "M1-ctl-02",
+    "M1-edge-01",
+    "M1-edge-02",
+    "M1-fail-01"
    ],
    "waitsFor": [],
    "hours": 7,
@@ -9978,7 +10603,7 @@
    "movesOutput": true,
    "firstPicture": false,
    "visible": "",
-   "note": "Each coefficient is the 99.9th percentile of measured work per unit on B-CITY-lite times 1.5, written by the fit script to workLimits.fit.json and refitted when a stage code changes. Work counts are part of the identity of a run: an optimisation that changes a count is a refit, declared.",
+   "note": "Each coefficient is the 99.9th percentile of measured work per unit on B-CITY-lite times 1.5, written by the fit script to workLimits.fit.json and refitted when a stage code changes. Work counts are part of the identity of a run: an optimisation that changes a count is a refit, declared. Three of its hours are the fit, four are the readings: the bars on whole towns of the sixteen items before it, on one run of towns.",
    "takesOver": [
     {
      "path": "plat/packages/tables/data/workLimits.fit.json",
@@ -10044,9 +10669,18 @@
     "M1-rig-10",
     "M1-site-07",
     "M1-host-10",
-    "M1-zoom-05"
+    "M1-zoom-05",
+    "M1-lay-04",
+    "M1-refit-01",
+    "M1-look-01",
+    "M1-inv-02",
+    "M1-tier-01",
+    "M1-docs-02",
+    "M1-city-04"
    ],
-   "waitsFor": [],
+   "waitsFor": [
+    "crossing: the palette verdict (a hash, one word, a date)"
+   ],
    "hours": 8,
    "wave": 10,
    "movesOutput": false,
@@ -10087,16 +10721,14 @@
     "M1-city-05",
     "M1-gold-03"
    ],
-   "waitsFor": [
-    "M0-t-01"
-   ],
+   "waitsFor": [],
    "hours": 3,
    "wave": 11,
-   "movesOutput": true,
-   "declaredShift": "a timing verdict can only be read after M0-t-01 writes the reference score; if S4 + S5 + S8 miss the budget read from the bar table, the class-boundary move is applied as a declared shift and the golden re-signed, then the CITY budget is re-declared at the measured p95 for the owner veto",
+   "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Reads the CITY budget from the bar table (it may have been re-declared after the reference-machine timing) and judges S4 + S5 + S8 on the three configurations. S8 reaches M1 through its records only."
+   "note": "Reads the CITY budget from the bar table (it may have been re-declared after the reference-machine timing) and judges S4 + S5 + S8 on the three configurations. S8 reaches M1 through its records only.",
+   "batch": "verdicts on the reference machine: authors side by side, one check"
   },
   {
    "id": "M1-rig-12",
@@ -10139,7 +10771,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "One record of W2 exit: each T-V12 bar with its evidence; the three research-side verdicts enter as output hashes; the M1 panel sat or provisional, not rated."
+   "note": "One record of W2 exit: each T-V12 bar with its evidence; the three research-side verdicts enter as output hashes; the M1 panel sat or provisional, not rated.",
+   "batch": "exit records: authors side by side, one check"
   },
   {
    "id": "M1-time-07",
@@ -10197,7 +10830,6 @@
     "M1-gold-03"
    ],
    "waitsFor": [
-    "M0-t-01",
     "crossing: the reference machine free for the timing phase",
     "crossing: a low-end device of the i3-10110U class for R12-7"
    ],
@@ -10206,7 +10838,8 @@
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "Runs every timing harness alone on the reference machine after M0-t-01 has written the reference score, and writes one record per bar. Each bar reads its budget from the bar table, which may have been re-declared after the reference-machine timing; the record names the budget it read. A contended result is never a verdict."
+   "note": "Runs every timing harness alone on the reference machine after M0-t-01 has written the reference score, and writes one record per bar. Each bar reads its budget from the bar table, which may have been re-declared after the reference-machine timing; the record names the budget it read. A contended result is never a verdict.",
+   "batch": "verdicts on the reference machine: authors side by side, one check"
   },
   {
    "id": "M1-dfive-01",
@@ -10278,13 +10911,16 @@
     "M1-rig-03",
     "M1-rig-01"
    ],
-   "waitsFor": [],
+   "waitsFor": [
+    "crossing: results.json from the research side"
+   ],
    "hours": 3,
    "wave": 11,
    "movesOutput": false,
    "firstPicture": false,
    "visible": "",
-   "note": "What the product owes the research-side checks: the released CLI, the golden renders and PNGs, the sheet role values in a readable file. The checks themselves run outside plat/ and return output hashes."
+   "note": "What the product owes the research-side checks: the released CLI, the golden renders and PNGs, the sheet role values in a readable file. The checks themselves run outside plat/ and return output hashes.",
+   "batch": "exit records: authors side by side, one check"
   },
   {
    "id": "M1-exit-01",
@@ -10346,7 +10982,8 @@
     "M1-exit-02",
     "M1-scaf-03",
     "M1-scaf-04",
-    "M1-edge-03"
+    "M1-edge-03",
+    "M1-scaf-05"
    ],
    "waitsFor": [],
    "hours": 5,

@@ -1,0 +1,47 @@
+# arms 70 m
+flat 0  1 | gates 161 | over 10 out 161 over 20 161 | med 68.8 worst 101 most inward 21 | m outside the chord med 37.0 max 51.9
+flat 0  2 | gates 184 | over 10 out 166 over 20 165 | med 64.8 worst 102 most inward -48 | m outside the chord med 35.3 max 50.4
+flat 150  1 | gates 161 | over 10 out 161 over 20 152 | med 25.5 worst 35 most inward 15 | m outside the chord med 15.3 max 21.2
+flat 150  2 | gates 184 | over 10 out 154 over 20 101 | med 20.6 worst 35 most inward -9 | m outside the chord med 12.4 max 20.6
+relief-3000 0  1 | gates 105 | over 10 out 83 over 20 55 | med 20.8 worst 71 most inward -4 | m outside the chord med 12.0 max 33.8
+relief-3000 0  2 | gates 120 | over 10 out 111 over 20 97 | med 36.6 worst 78 most inward -16 | m outside the chord med 20.6 max 42.4
+relief-3000 150  1 | gates 105 | over 10 out 59 over 20 1 | med 10.8 worst 20 most inward 1 | m outside the chord med 6.6 max 12.2
+relief-3000 150  2 | gates 120 | over 10 out 86 over 20 7 | med 15.3 worst 22 most inward -2 | m outside the chord med 9.3 max 13.1
+relief-60 0  1 | gates 105 | over 10 out 105 over 20 103 | med 65.7 worst 105 most inward 17 | m outside the chord med 36.2 max 52.0
+relief-60 0  2 | gates 120 | over 10 out 106 over 20 101 | med 65.4 worst 99 most inward -24 | m outside the chord med 35.4 max 49.7
+relief-60 150  1 | gates 105 | over 10 out 103 over 20 93 | med 25.3 worst 47 most inward 2 | m outside the chord med 15.2 max 26.7
+relief-60 150  2 | gates 120 | over 10 out 95 over 20 61 | med 20.7 worst 36 most inward -13 | m outside the chord med 12.5 max 21.1
+river 0  1 | gates 161 | over 10 out 161 over 20 160 | med 64.0 worst 104 most inward 14 | m outside the chord med 34.9 max 52.5
+river 0  2 | gates 184 | over 10 out 165 over 20 161 | med 66.9 worst 103 most inward -115 | m outside the chord med 36.6 max 49.9
+river 150  1 | gates 161 | over 10 out 159 over 20 153 | med 25.3 worst 34 most inward 4 | m outside the chord med 15.2 max 20.4
+river 150  2 | gates 184 | over 10 out 151 over 20 97 | med 20.4 worst 32 most inward -11 | m outside the chord med 12.3 max 19.3
+# arms 35 m
+flat 0  1 | gates 161 | over 10 out 160 over 20 159 | med 67.9 worst 131 most inward 4 | m outside the chord med 19.4 max 31.5
+flat 0  2 | gates 184 | over 10 out 166 over 20 165 | med 49.0 worst 131 most inward -57 | m outside the chord med 13.9 max 31.1
+flat 150  1 | gates 161 | over 10 out 158 over 20 24 | med 16.4 worst 28 most inward 8 | m outside the chord med 5.0 max 8.3
+flat 150  2 | gates 184 | over 10 out 98 over 20 5 | med 10.4 worst 25 most inward -7 | m outside the chord med 3.2 max 7.6
+relief-3000 0  1 | gates 105 | over 10 out 56 over 20 40 | med 11.8 worst 88 most inward -38 | m outside the chord med 3.6 max 21.6
+relief-3000 0  2 | gates 120 | over 10 out 95 over 20 75 | med 26.3 worst 86 most inward -25 | m outside the chord med 7.6 max 23.0
+relief-3000 150  1 | gates 105 | over 10 out 17 over 20 0 | med 6.5 worst 18 most inward 0 | m outside the chord med 2.0 max 5.3
+relief-3000 150  2 | gates 120 | over 10 out 16 over 20 0 | med 7.1 worst 13 most inward -2 | m outside the chord med 2.2 max 4.0
+relief-60 0  1 | gates 105 | over 10 out 105 over 20 102 | med 61.1 worst 133 most inward 14 | m outside the chord med 17.6 max 31.6
+relief-60 0  2 | gates 120 | over 10 out 104 over 20 103 | med 52.8 worst 134 most inward -33 | m outside the chord med 14.7 max 26.8
+relief-60 150  1 | gates 105 | over 10 out 98 over 20 24 | med 16.4 worst 33 most inward 0 | m outside the chord med 5.0 max 9.8
+relief-60 150  2 | gates 120 | over 10 out 61 over 20 5 | med 10.4 worst 23 most inward -7 | m outside the chord med 3.2 max 7.0
+river 0  1 | gates 161 | over 10 out 161 over 20 154 | med 65.5 worst 135 most inward 12 | m outside the chord med 18.9 max 31.8
+river 0  2 | gates 184 | over 10 out 163 over 20 157 | med 54.2 worst 124 most inward -85 | m outside the chord med 15.1 max 28.3
+river 150  1 | gates 161 | over 10 out 156 over 20 30 | med 15.9 worst 27 most inward 2 | m outside the chord med 4.8 max 8.3
+river 150  2 | gates 184 | over 10 out 96 over 20 6 | med 10.1 worst 27 most inward -9 | m outside the chord med 3.1 max 8.1
+# road corridor counted neither way, arms 35, flat 1-3 river 2-3; then the same towns without
+flat 150 ROADOUT=40 1 | gates 21 | over 10 out 20 over 20 8 | med 18.8 worst 28 most inward 9 | m outside the chord med 5.7 max 8.5
+flat 150 ROADOUT=40 2 | gates 24 | over 10 out 13 over 20 0 | med 11.0 worst 20 most inward -6 | m outside the chord med 3.4 max 6.0
+flat 150 ROADOUT=80 1 | gates 21 | over 10 out 12 over 20 4 | med 11.1 worst 24 most inward -12 | m outside the chord med 3.4 max 7.4
+flat 150 ROADOUT=80 2 | gates 24 | over 10 out 10 over 20 2 | med 8.9 worst 25 most inward -1 | m outside the chord med 2.7 max 7.4
+river 150 ROADOUT=40 1 | gates 14 | over 10 out 14 over 20 5 | med 16.3 worst 26 most inward 10 | m outside the chord med 5.0 max 7.7
+river 150 ROADOUT=40 2 | gates 16 | over 10 out 9 over 20 3 | med 10.7 worst 23 most inward 1 | m outside the chord med 3.3 max 6.9
+river 150 ROADOUT=80 1 | gates 14 | over 10 out 5 over 20 4 | med 5.6 worst 29 most inward -5 | m outside the chord med 1.7 max 8.8
+river 150 ROADOUT=80 2 | gates 16 | over 10 out 5 over 20 2 | med 7.2 worst 28 most inward -5 | m outside the chord med 2.2 max 8.4
+flat 150  1 | gates 21 | over 10 out 18 over 20 2 | med 15.1 worst 23 most inward 4 | m outside the chord med 4.6 max 6.8
+flat 150  2 | gates 24 | over 10 out 15 over 20 1 | med 11.1 worst 21 most inward -1 | m outside the chord med 3.4 max 6.4
+river 150  1 | gates 14 | over 10 out 13 over 20 1 | med 15.6 worst 20 most inward 8 | m outside the chord med 4.8 max 6.2
+river 150  2 | gates 16 | over 10 out 6 over 20 0 | med 9.0 worst 18 most inward 0 | m outside the chord med 2.7 max 5.6

@@ -1,0 +1,68 @@
+diff --git a/plat/packages/layout/test/enceinte/support.ts b/plat/packages/layout/test/enceinte/support.ts
+index 273224e9..9ac31a40 100644
+--- a/plat/packages/layout/test/enceinte/support.ts
++++ b/plat/packages/layout/test/enceinte/support.ts
+@@ -19,8 +19,7 @@ import {
+   type LatticePoint,
+   type Plat,
+   type PlatKey,
+-  type StageId,
+-} from '@plat/kernel';
++  type StageId, type HalfEdgeId } from '@plat/kernel';
+ import type { Lifecycle, WaterBody, WaterSet } from '@plat/model';
+ import { parseTable, tableView, type TableView } from '@plat/tables';
+ import { commitOuterRing, commitS3Slice, flatFixture, s3Slice, type CommitOptions, type CostField, type FlatFixtureOptions, type S3Commit, type S3Slice, type Site } from '../../src/index.js';
+@@ -419,6 +418,12 @@ export function stopPaths(p: Plat, enceintes: readonly EnceinteRef[], slice: Sli
+       const at = verticesWith(p, 'gate', g);
+       if (at.length !== 1) continue;
+       const q = at[0];
++      // The road that stands through the gate, walked from it both ways along its own edges (never the source's own reader).
++      const road = standingRoad(p, q);
++      if (road !== null) {
++        for (let i = 0; i + 1 < road.length; i += 1) paths.push({ pts: [road[i], road[i + 1]], ends: [i === 0, i + 2 === road.length] });
++        continue;
++      }
+       const nb = (adj.get(key(q)) ?? []).map((w) => along(q, w));
+       if (nb.length !== 2) continue;
+       const dx = nb[1].x - nb[0].x;
+@@ -502,3 +507,40 @@ export function untypedStripPoints(k: Kernel, enceintes: readonly EnceinteRef[],
+   }
+   return out;
+ }
++
++/** The standing way with the vertex q inside it, end to end, or null (LINE 8's oracle). */
++function standingRoad(p: Plat, q: LatticePoint): LatticePoint[] | null {
++  const k = (z: { x: number; y: number }): string => `${String(z.x)},${String(z.y)}`;
++  const by = new Map<string, Map<string, LatticePoint[]>>();
++  for (let h = 0; h < 2 * p.slots.pair.top; h += 2) {
++    if (!isHalfEdgeLive(p, h as HalfEdgeId)) continue;
++    const a = P(p.vertices.x[p.halfEdges.origin[h]], p.vertices.y[p.halfEdges.origin[h]]);
++    const b = P(p.vertices.x[p.halfEdges.origin[h ^ 1]], p.vertices.y[p.halfEdges.origin[h ^ 1]]);
++    for (const hh of [h, h ^ 1]) for (const r of rowsOn(p, 'edge', hh as HalfEdgeId)) {
++      const w = rowKey(p, r);
++      if (w.role !== 'way') continue;
++      const m = by.get(w.entity) ?? new Map<string, LatticePoint[]>();
++      by.set(w.entity, m);
++      if ((m.get(k(a)) ?? []).some((z) => k(z) === k(b))) continue;
++      m.set(k(a), [...(m.get(k(a)) ?? []), b]);
++      m.set(k(b), [...(m.get(k(b)) ?? []), a]);
++    }
++  }
++  for (const m of by.values()) {
++    const nb = m.get(k(q)) ?? [];
++    if (nb.length !== 2) continue;
++    const walk = (first: LatticePoint): LatticePoint[] => {
++      const out = [first];
++      let prev = q;
++      for (;;) {
++        const cur = out[out.length - 1];
++        const next = (m.get(k(cur)) ?? []).find((z) => k(z) !== k(prev));
++        if (next === undefined || k(next) === k(q)) return out;
++        prev = cur;
++        out.push(next);
++      }
++    };
++    return [...walk(nb[0]).reverse(), q, ...walk(nb[1])];
++  }
++  return null;
++}

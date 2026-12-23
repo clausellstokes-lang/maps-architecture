@@ -17,6 +17,11 @@
 // Steiner vertex on a coarser route is a vertex of the walk, §2.2 rule 2) — an order of lattice points, never of slots.
 // A distance list of another length, or a distance that is negative or not finite, is the caller's error (a
 // RangeError). An empty result is E_DEGENERATE `empty` (§3.11), carrying the overlay's warnings.
+//
+// WHAT A RESULT IS (hardening round S6): a set of lattice rings, exact within the hot pixel. Where the overlay refuses
+// E_INVARIANT the exact pass gives the region (winding.ts's second try; no option here names an engine, for no caller
+// needs one), and then IT MAY HOLD AN EDGE SHORTER THAN `minEdge` and carries no warning. What enters an arena goes
+// through `insertChain`, which alone holds attraction, placement, `minEdge` and clearance.
 import { type FaceId } from '../arena/index.js';
 import { faceRings } from '../geom/boundary.js';
 import { distinctRing } from '../geom/common.js';

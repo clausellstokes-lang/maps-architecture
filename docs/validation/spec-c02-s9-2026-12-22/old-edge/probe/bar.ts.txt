@@ -1,0 +1,15 @@
+// node bar.mjs <out.jsonl> '<F json>' files... : each stored trace, plain and with the outline before / after the repair nudged (three draws each)
+import { readFileSync, appendFileSync } from 'node:fs'; import { deserialize } from 'node:v8'; import { zstdDecompressSync } from 'node:zlib'; import { basename } from 'node:path';
+import { attachIndex, createKernel, decodeArena } from '@plat/kernel'; import { tableView } from '@plat/tables'; import { traceBase } from 'PLAT/packages/layout/src/enceinte/trace.ts';
+import { cmp, stats } from './cmp.ts';
+const [out, fj, ...files] = process.argv.slice(2); const FF = JSON.parse(fj); const G = globalThis as any; const draws = FF.draws ?? 3;
+for (const x of files) {
+  const o: any = deserialize(zstdDecompressSync(readFileSync(x))); const p = decodeArena(o.chunks.map((c: any) => ({ ...c, bytes: new Uint8Array(c.bytes) })), o.key); if (!p.ok) throw new Error(p.detail);
+  attachIndex(p.value, { gridCellCm: 5000 }); const kernel = createKernel(new Map([[o.key, p.value]]) as any, { spineWidths: () => null, env: { rankOf: (s: any) => Number(s) } } as any);
+  const gk = new Set(o.a[1].map((g: any) => `${g.at.x},${g.at.y}`));
+  const go = (f: any): any => { G.__F = f; const arg = [...o.a]; if (f.nudge === 'ground') { let h = f.draw * 7919; const J = () => { h = (h * 1103515245 + 12345) % 2147483648; return ((h >> 16) % 3) - 1; }; arg[0] = arg[0].map((q: any) => (gk.has(`${q.x},${q.y}`) ? q : { x: q.x + J(), y: q.y + J() })); } let line: any = null; const path: string[] = []; let inp: any; let ref = ''; const t0 = performance.now(); G.__T = (t: string, d: any) => { if (t === 'in') inp = d; if (t === 'reoffset' || t === 'union' || t === 'retry') path.push(t[0] + ':' + (d.why ?? 'held') + (d.direct ? '*' : '')); if (t === 'final') { line = d.line; throw new Error('stop'); } };
+    try { const r = (traceBase as any)(...arg, { tables: tableView(), epoch: o.epoch }, kernel, o.opts); if (!r.ok) ref = r.code + ' ' + r.detail.slice(0, 160); } catch (e) { if (line === null) ref = String(e).slice(0, 160); } return { line, path: path.join(' '), ref, ms: Math.round(performance.now() - t0), inp }; };
+  const a = go({ ...FF, nudge: null }); const row: any = { t: basename(x), path: a.path, ref: a.ref, ms: a.ms, n: a.line?.length ?? 0, st: a.line === null ? null : stats(a.line), line: a.line?.map((q: any) => [q.x, q.y]), pins: a.inp?.pins.length, b: [], a: [], g: [] };
+  if (a.line !== null) for (const [k, w] of [['b', 'before'], ['a', 'after'], ...(FF.ground ? [['g', 'ground']] : [])] as any) for (let i = 1; i <= draws; i++) { const v = go({ ...FF, nudge: w, draw: i }); row[k].push(v.line === null ? { ref: v.ref } : { ...cmp(a.line, v.line), path: v.path === a.path ? '' : v.path }); }
+  appendFileSync(out, JSON.stringify(row) + '\n');
+}

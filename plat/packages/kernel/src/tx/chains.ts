@@ -39,8 +39,11 @@ export const runsOfPairs = edgeRuns;
  * The own-level routes of runs — §2.2 rule 5's route: per run, its vertices of level ≤ `level` with their arc lengths
  * from the run's first route vertex (cumulative √ of integer squared lengths), a ring's length closing back to its start.
  * A ring starts at its first route vertex in run order, so the start never depends on a slot. `routeLines` reads it.
+ * `ends`: vertices that count as route vertices though finer — the two ends of a stretch a writer cuts at, which it
+ * promotes to the chain's level when it writes (§3.4 *Stretches*), so it plans both sides of the cut on the routes that
+ * will stand.
  */
-export function linesOfRuns(p: Plat, runs: readonly HalfEdgeId[][], level: Level): RouteLine[] {
+export function linesOfRuns(p: Plat, runs: readonly HalfEdgeId[][], level: Level, ends: readonly VertexId[] = []): RouteLine[] {
   const O = p.halfEdges.origin;
   const X = p.vertices.x;
   const Y = p.vertices.y;
@@ -49,7 +52,7 @@ export function linesOfRuns(p: Plat, runs: readonly HalfEdgeId[][], level: Level
     const all: VertexId[] = [O[run[0]], ...run.map((h) => O[h ^ 1])];
     const closed = all[0] === all[all.length - 1];
     const seq = closed ? all.slice(0, -1) : all;
-    const vs = seq.filter((v) => L[v] <= level);
+    const vs = seq.filter((v) => L[v] <= level || ends.includes(v));
     check(vs.length >= (closed ? 1 : 2), 'a run has route vertices at its own level');
     const pos: number[] = [0];
     for (let i = 1; i < vs.length; i++) {

@@ -935,6 +935,53 @@ export function partsWithinAttract(rings: readonly Ring[]): boolean {
 }
 
 /**
+ * THE ATTRACTED INPUT of ring i (round S22, Q206; §3.6 'existing geometry wins'): ring i with every vertex of an earlier ring
+ * that stands OUTSIDE it within attractCm of one of its edges inserted into that edge — the edge as the overlay routes it
+ * through the vertex already there — each edge's vertices in their order along it. The edge can so close the mouth of a bay the
+ * earlier rings leave open by less than attractCm: a hole of the attracted ring's piece that the piece as drawn has not.
+ */
+export function attractedInput(rings: readonly LatticePoint[][], i: number): LatticePoint[] {
+  const ring = rings[i];
+  const inside = (q: LatticePoint): boolean => {
+    let w = 0;
+    for (let k = 0; k < ring.length; k += 1) {
+      const a = ring[k];
+      const b = ring[(k + 1) % ring.length];
+      const s = (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x);
+      if (s === 0 && Math.min(a.x, b.x) <= q.x && q.x <= Math.max(a.x, b.x) && Math.min(a.y, b.y) <= q.y && q.y <= Math.max(a.y, b.y)) return true;
+      if (a.y <= q.y) {
+        if (b.y > q.y && s > 0) w += 1;
+      } else if (b.y <= q.y && s < 0) w -= 1;
+    }
+    return w !== 0;
+  };
+  const earlier = rings.slice(0, i).flat().filter((q) => !inside(q));
+  const out: LatticePoint[] = [];
+  for (let k = 0; k < ring.length; k += 1) {
+    const a = ring[k];
+    const b = ring[(k + 1) % ring.length];
+    out.push(a);
+    const l2 = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+    const along = (q: LatticePoint): number => ((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l2;
+    const met = earlier.filter((q) => along(q) > 0 && along(q) < 1 && segDist(a, b, q, q) <= ATTRACT_CM).sort((p, q) => along(p) - along(q));
+    for (const q of met) if (out[out.length - 1].x !== q.x || out[out.length - 1].y !== q.y) out.push(q);
+  }
+  return out;
+}
+
+/** Why an attracted overlap refusal at ring i is allowed (`judgeTileResult`), or null: the clause, on either oracle's piece. */
+function allowedBy(rings: readonly LatticePoint[][], i: number): 'the piece' | 'the attracted input' | 'no oracle' | null {
+  const read = (rs: readonly LatticePoint[][]): (boolean | null)[] => ORACLE_ENGINES.map((e) => {
+    const r = oracleTile(rs, i, e);
+    return r.ok ? hasHole(r.rings) || partsWithinAttract(r.rings) : null;
+  });
+  const drawn = read(rings);
+  if (drawn.some((x) => x === true)) return 'the piece';
+  if (read(rings.map((r, k) => (k === i ? attractedInput(rings, i) : r))).some((x) => x === true)) return 'the attracted input';
+  return drawn.every((x) => x === false) ? null : 'no oracle';
+}
+
+/**
  * Judges one seed clip case: each ring's pieces against the oracle's ring less every earlier ring (one draw each); a
  * refusal (detail `overlap`) only where the oracle's result for that ring has a hole — on an unattracted case exactly
  * there, and an unattracted success never where the oracle's result has one (§13.1).
@@ -946,7 +993,10 @@ export function judgeTile(h: Harness, c: TileCase): void {
 /**
  * `judgeTile` on a result of ours (a test plants one): a refusal (detail `overlap`) on an attracted case only where the
  * oracle's result for that ring has a hole or two of its boundary parts lie within attractCm (§13.1; hardening round
- * S14, notes row 6: an attracted overlap refusal was settled with neither condition read).
+ * S14, notes row 6: an attracted overlap refusal was settled with neither condition read) — or, round S22 (Q206), where
+ * the oracle's piece of the ATTRACTED INPUT has (`attractedInput`: an earlier ring's vertex standing outside the ring
+ * within attractCm of an edge, the edge routed through it — §3.6 — closing a bay into a hole). The clause that allowed a
+ * refusal is counted in the harness's notes.
  */
 export function judgeTileResult(h: Harness, c: TileCase, ours: KernelResult<Ring[][]>): void {
   if (!ours.ok) {
@@ -963,12 +1013,11 @@ export function judgeTileResult(h: Harness, c: TileCase, ours: KernelResult<Ring
     const split = splitOf(o.warnings);
     if (holed.every((x) => x === false) && split === 'unattracted') keep(h, `tileRings ${c.source}: overlap refused at ring ${String(o.ring)} with no hole in either oracle's result INPUT ${JSON.stringify(c.rings)}`);
     if (split === 'attracted') {
-      // §13.1 on any other case: a refusal only where that result has a hole or two of its boundary parts within attractCm
-      const allowed = ORACLE_ENGINES.map((e) => {
-        const r = oracleTile(c.rings, o.ring, e);
-        return r.ok ? hasHole(r.rings) || partsWithinAttract(r.rings) : null;
-      });
-      if (allowed.every((x) => x === false)) keep(h, `tileRings ${c.source}: overlap refused at ring ${String(o.ring)} on an attracted case with neither a hole nor two boundary parts within attractCm in either oracle's result INPUT ${JSON.stringify(c.rings)}`);
+      // §13.1 on any other case: a refusal only where that result, or the attracted input's, has a hole or two of its
+      // boundary parts within attractCm
+      const clause = allowedBy(c.rings, o.ring);
+      if (clause === null) keep(h, `tileRings ${c.source}: overlap refused at ring ${String(o.ring)} on an attracted case with neither a hole nor two boundary parts within attractCm in either oracle's result INPUT ${JSON.stringify(c.rings)}`);
+      else h.notes[`overlap allowed by ${clause}`] = (h.notes[`overlap allowed by ${clause}`] ?? 0) + 1;
     }
     settle(h, `overlap-${split}`);
     return;

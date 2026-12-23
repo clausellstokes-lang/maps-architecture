@@ -5,6 +5,10 @@
 //     gate, behind its own wall and outside every inner enceinte, C-0257; the longest shore or bank of a water body), ties by
 //     canonical face order, a face an earlier seed took passed over; a feature with no such face left is dropped and
 //     reported (never seeded across another wall);
+//   * with the wards' rule given (Q217; refines C-0257 (1)), a gate or bridgehead does not take the first touching face
+//     but a seat on real land (`wardSeat`): the other features' faces are theirs first, then the wards pick in the
+//     features' order, each keeping its face from the later ones; of the seats found only `limit` stand, the smallest
+//     faces first, the rest dropped and reported. The seeds' order stays the features' order;
 //   * the remainder — N_d less the features — goes compartment by compartment (the claimable faces' connected runs
 //     across edges that pass the edge test, which no grower crosses) whose land reaches the band's floor: first one to
 //     each such compartment without a seed, the largest first (every compartment yields a district whatever it is
@@ -20,8 +24,8 @@
 import { LATTICE } from '@plat/kernel';
 import { type Id } from '@plat/model';
 import { distToSegment2, insideRing, quot } from '../siting/geom.js';
-import { EDGE_TEST_BARRIERS, faceLineage, textLineage, type FaceGraph } from './faces.js';
-import type { GrowSeed, SeedFeature, SeedKind, XY } from './types.js';
+import { BARRIER, EDGE_TEST_BARRIERS, faceLineage, textLineage, type FaceGraph } from './faces.js';
+import type { GrowSeed, SeedAnchor, SeedFeature, SeedKind, XY } from './types.js';
 
 /** What `placeSeeds` returns: the seeds in seed-id order and the features dropped. */
 export interface PlacedSeeds {
@@ -127,11 +131,57 @@ export function compartments(g: FaceGraph, claimable: readonly boolean[]): numbe
   return out;
 }
 
+/** The seat rule of the gates' and bridgeheads' wards (Q217). */
+export interface WardRule {
+  /** A seat lies within this of the anchor's point (`s6.ward.reachM`). */
+  readonly reachCm: number;
+  /** At most this many wards (./law.ts `wardLimit`). */
+  readonly limit: number;
+}
+
+type PointAnchor = Extract<SeedAnchor, { kind: 'point' }>;
+
+/** The kinds whose seeds are wards at a point. */
+const WARD_KINDS: ReadonlySet<SeedKind> = new Set(['gate', 'bridgehead']);
+
+/**
+ * A ward's seat (Q217): from the faces touching its point (for an anchor without `touching`, the nearest) the walk
+ * passes through the faces whose compartment is below the band's floor, on the anchor's side (`land`) and never across
+ * water or the wall line, until it meets faces whose compartment reaches the floor (`reaches`); the seat is the smallest
+ * free one of those within `reachCm` of the point, ties by face order; −1 when there is none.
+ */
+function wardSeat(g: FaceGraph, a: PointAnchor, land: (i: number) => boolean, free: (i: number) => boolean, reaches: (i: number) => boolean, reachCm: number): number {
+  const dist2 = g.faces.map((_, i) => (land(i) ? faceDist2(g, i, a.at) : Infinity));
+  const start = a.touching === true ? 0 : dist2.reduce((m, d) => Math.min(m, d), Infinity);
+  const queue: number[] = [];
+  const seen = new Set<number>();
+  dist2.forEach((d, i) => {
+    if (d <= start && d < Infinity) queue.push(i);
+  });
+  for (const i of queue) seen.add(i);
+  let best = -1;
+  while (queue.length > 0) {
+    const i = queue.pop() as number;
+    if (reaches(i)) {
+      const better = best < 0 || g.faces[i].areaCm2 < g.faces[best].areaCm2 || (g.faces[i].areaCm2 === g.faces[best].areaCm2 && i < best);
+      if (better && free(i) && dist2[i] <= reachCm * reachCm) best = i;
+      continue;
+    }
+    for (const [j, l] of g.links[i]) {
+      if (seen.has(j) || (l.barriers & (BARRIER.WATER | BARRIER.WALL_LINE)) !== 0 || !land(j)) continue;
+      seen.add(j);
+      queue.push(j);
+    }
+  }
+  return best;
+}
+
 /**
  * The seeds (see the module comment): `features` in order, then the remainder up to `nd` seeds in all; `rate` the
- * kinds' `district.growthRate`; `floorCm2` the band's floor (no remainder seed goes to a compartment below it).
+ * kinds' `district.growthRate`; `floorCm2` the band's floor (no remainder seed goes to a compartment below it); `wards`
+ * the gates' and bridgeheads' seats and their limit (absent: each at the face its anchor names).
  */
-export function placeSeeds(g: FaceGraph, claimable: readonly boolean[], features: readonly SeedFeature[], nd: number, rate: (kind: SeedKind) => number, floorCm2 = 0): PlacedSeeds {
+export function placeSeeds(g: FaceGraph, claimable: readonly boolean[], features: readonly SeedFeature[], nd: number, rate: (kind: SeedKind) => number, floorCm2 = 0, wards?: WardRule): PlacedSeeds {
   const taken = new Set<number>();
   const seeds: GrowSeed[] = [];
   const dropped: Id[] = [];
@@ -146,10 +196,12 @@ export function placeSeeds(g: FaceGraph, claimable: readonly boolean[], features
     }
     return faceInRing(g, i, ring, m);
   };
-  for (const f of features) {
+  /** Does face i lie on a point anchor's side (C-0257)? */
+  const onSide = (i: number, a: PointAnchor): boolean => (a.within === undefined || inRing(i, a.within)) && !(a.outside !== undefined && a.outside.some((r) => inRing(i, r)));
+  /** The free face a feature's anchor names, or −1 (see the module comment). */
+  const anchorFace = (a: SeedAnchor): number => {
     let best = -1;
     let bestScore = 0;
-    const a = f.anchor;
     for (let i = 0; i < g.faces.length; i += 1) {
       if (!free(i)) continue;
       let score: number;
@@ -167,20 +219,53 @@ export function placeSeeds(g: FaceGraph, claimable: readonly boolean[], features
         if (a.touching === true && dist2 > 0) continue;
         score = -dist2;
         if (best >= 0 && score <= bestScore) continue;
-        if (a.within !== undefined && !inRing(i, a.within)) continue;
-        if (a.outside !== undefined && a.outside.some((r) => inRing(i, r))) continue;
+        if (!onSide(i, a)) continue;
       }
       if (best < 0 || score > bestScore) {
         best = i;
         bestScore = score;
       }
     }
-    if (best < 0) {
-      dropped.push(f.id);
+    return best;
+  };
+  const faceOf = new Map<SeedFeature, number>();
+  const wardAt: { readonly f: SeedFeature; readonly a: PointAnchor }[] = [];
+  for (const f of features) {
+    if (wards !== undefined && WARD_KINDS.has(f.kind) && f.anchor.kind === 'point') {
+      wardAt.push({ f, a: f.anchor });
       continue;
     }
-    taken.add(best);
-    seeds.push({ order: seeds.length, kind: f.kind, face: best, lineage: textLineage(f.id), rate: rate(f.kind), feature: f.id });
+    const face = anchorFace(f.anchor);
+    if (face < 0) continue;
+    taken.add(face);
+    faceOf.set(f, face);
+  }
+  if (wards !== undefined && wardAt.length > 0) {
+    // the wards after the other features, whose faces are theirs; each in the features' order, its face its own
+    const compArea = new Float64Array(g.faces.length);
+    for (const c of compartments(g, claimable)) {
+      const a = c.reduce((sum, i) => sum + g.faces[i].areaCm2, 0);
+      for (const i of c) compArea[i] = a;
+    }
+    const seats: { readonly f: SeedFeature; readonly face: number }[] = [];
+    for (const { f, a } of wardAt) {
+      const face = wardSeat(g, a, (i) => claimable[i] && g.faces[i].areaCm2 > 0 && onSide(i, a), free, (i) => compArea[i] >= floorCm2, wards.reachCm);
+      if (face < 0) continue;
+      taken.add(face);
+      seats.push({ f, face });
+    }
+    // the limit: the smallest seats first (a stable sort: ties keep the features' order); the rest are free again
+    seats.sort((x, y) => g.faces[x.face].areaCm2 - g.faces[y.face].areaCm2);
+    seats.forEach(({ f, face }, k) => {
+      if (k < wards.limit) faceOf.set(f, face);
+      else taken.delete(face);
+    });
+  }
+  // the seeds in the features' order, whichever took its face first
+  for (const f of features) {
+    const face = faceOf.get(f);
+    if (face === undefined) dropped.push(f.id);
+    else seeds.push({ order: seeds.length, kind: f.kind, face, lineage: textLineage(f.id), rate: rate(f.kind), feature: f.id });
   }
   // The remainder.
   const comps = compartments(g, claimable);

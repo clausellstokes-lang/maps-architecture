@@ -361,6 +361,12 @@
   },
   {
     "check": "list",
+    "file": "packages/layout/src/districts/s6.json",
+    "text": "primary none architecture edge test arterial class remainder leftover district below band floor with area perimeter under this scrap long ribbon measure width square half side city towns scraps next compartment refines seat gate bridgehead ward lies within vertex deck synthetic kinds feature named roster replace them share mixed outside kind weight core water craft sprawl count mfcg counts size building sweep anchor rung",
+    "reason": "List 154: the column holds the values, units and notes of S6's own table, row by row: §4.5's edge test, the scrap and the ward of Q217, the synthetic kinds and their shares."
+  },
+  {
+    "check": "list",
     "file": "packages/layout/test/enceinte/ways.test.ts",
     "text": "A way 9 m outside the west side, 300 m long, its south half a lane 6 m wide and its north half a street 14 m wide: two",
     "reason": "List 10: this line holds one comment sentence that places the case's way beside the wall, with ordinary compass and size words and §2.5's way classes `lane` and `street`."

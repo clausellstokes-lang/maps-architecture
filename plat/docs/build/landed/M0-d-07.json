@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-d-07",
-  "lane": "session/notes-rows-1",
-  "lanes": ["build/M0-d-07-fix-s1", "build/M0-d-07-consolidate-1", "session/a09s18-boundary-1", "build/M0-d-07-fix-s2", "session/notes-rows-1"],
+  "lane": "session/a09s22-seam-1",
+  "lanes": ["build/M0-d-07-fix-s1", "build/M0-d-07-consolidate-1", "session/a09s18-boundary-1", "build/M0-d-07-fix-s2", "session/notes-rows-1", "session/a09s22-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T21:21:21.894Z",
+  "date": "2026-12-23T03:05:28.619Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/tools/lint/ (rules/, fixtures/, index.mjs, vendor-scan.mjs, paths.mjs, licences.mjs)", "plat/packages/kernel/vendor-audit.json"],
   "counts": { "created": 16, "changed": 30, "unchanged": 78, "deleted": 0 },
@@ -107,7 +107,7 @@
     { "path": "plat/tools/lint/fixtures/vendor-scan/simplex-noise@4.0.3-unpatched/simplex-noise.ts", "status": "unchanged", "sha256": "54ed75fe5352210fb47247c38d2cc0e8ab565f469e6515ddcea04e24d44313ea", "size": 18056 },
     { "path": "plat/tools/lint/index.mjs", "status": "changed", "sha256": "d434922eaab7480d57d901d326fa0e36b76fe60b29481dec61b8a12729a6d433", "size": 5771 },
     { "path": "plat/tools/lint/index.test.mjs", "status": "changed", "sha256": "73f3d5eac7b5b584ec962b19f101b48d8876ea9e4991e4b02bf94c4f8c869952", "size": 17983 },
-    { "path": "plat/tools/lint/kernel-boundary.allow.json", "status": "created", "sha256": "680ec34d5438b58bd82fe547109af9899f9ac85518ad5a828cd8f86e5589fe3c", "size": 46984 },
+    { "path": "plat/tools/lint/kernel-boundary.allow.json", "status": "created", "sha256": "47d7bdd647e77b3f1b469bb1e5bd790c3b43d1425e0435fb7e47e4ed3fb5ce8b", "size": 46428 },
     { "path": "plat/tools/lint/kernel-boundary.mjs", "status": "created", "sha256": "f4949dc7cd2bd7133e38ff97a92a841a187aefb6b7bc84fd34e831b11d6126d1", "size": 10183 },
     { "path": "plat/tools/lint/kernel-boundary.test.mjs", "status": "created", "sha256": "99757921304c0181ee1c2a25e42c3b5d040b529b35cf28ba267a149217340074", "size": 7061 },
     { "path": "plat/tools/lint/licences.mjs", "status": "changed", "sha256": "3a192fae1d21fded2b50763033292a6c3225658c7286393a93fa15e26bf639df", "size": 2304 },
@@ -138,8 +138,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0417", "L-0593", "L-0811", "L-0891", "L-0908"],
-      "lines": ["a22e6f50aa33ca68", "6ca41886c48a05cf", "8403719359ad1e4e", "15d54b95705c968a", "5c0ae5aeb000ed91"],
+      "ids": ["L-0417", "L-0593", "L-0811", "L-0891", "L-0908", "L-0939"],
+      "lines": ["a22e6f50aa33ca68", "6ca41886c48a05cf", "8403719359ad1e4e", "15d54b95705c968a", "5c0ae5aeb000ed91", "7c270fbdeef3b51d"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

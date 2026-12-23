@@ -2,23 +2,23 @@
 // 986): the exact kerb X WIRED IN AS A DEBUG-ONLY SHADOW beside the construction's one served read (`readKerb`), and
 // shown to SERVE NOTHING. Lines 1, 3, 4 and 5 of the round:
 //   * LINE 1 — the hook (kerb.ts `ReadShadow`, `setReadShadow`): with a recording ReadShadow installed directly (no
-//     kerbExact.ts), every readKerb makes exactly one start and then one done — on a refused read (restage.test.ts's
+//     shadow.ts), every readKerb makes exactly one start and then one done — on a refused read (restage.test.ts's
 //     CENSUS_DEEP form, rebuilt here) and on a faithful-taken read (done's read.k is the returned KerbRead.region, its
 //     census 'taken') too; a widths callback that throws shows start and no done; with null, neither;
-//   * LINE 3 — the read's own record (kerbExact.ts `exactRegionOfRead`, `exactKeyContentOfRead`): THE DIFFERENTIAL PIN
+//   * LINE 3 — the read's own record (kerb.ts `exactRegionOfRead`, `exactKeyContentOfRead`): THE DIFFERENTIAL PIN
 //     (exactRegionOfRead(readFace(…)) is exactRegionOfFace(…) byte for byte, key and region, both flags) and THE WIDTHS
 //     PIN (the caller's widths callback asked as often with the shadow on as off, read for read);
-//   * LINES 4 – 5 — the shadow (kerbExact.ts `setExactShadow`): each read made TWICE on equal arenas — shadow off, then
-//     on with a recording observer — and asserted EQUAL: readKerb's and kerb()'s results (warnings included), the census,
-//     the createPlat / buildOverlay / insertChain / opSave counts, the widths calls, the arena bit for bit and its state
-//     after; shadow on, one record per read, its served outcome the read's and its X exactRegionOfFace's; a planted throw
-//     inside X (kerbParts, as kerbExact.ts imports it from kerb.js, wrapped to throw on one face's rings — kerb.ts's own
-//     calls stay real, so the construction is untouched) and an observer that throws each propagate out of readKerb;
-//     after setExactShadow(null), no record.
+//   * LINES 4 – 5 — the shadow (shadow.ts `setShadow`, round S22's test-side form of S20's `setExactShadow`): each read made
+//     TWICE on equal arenas — shadow off, then on with a recording observer — and asserted EQUAL: readKerb's and kerb()'s
+//     results (warnings included), the census, the createPlat / buildOverlay / insertChain / opSave counts, the widths
+//     calls, the arena bit for bit and its state after; shadow on, one record per read, its served outcome the read's and
+//     its X exactRegionOfFace's; a planted throw inside X (`exactRegionOfRead`, as shadow.ts imports it from kerb.js,
+//     wrapped to throw on one face's rings — kerb.ts's own calls stay real, so the construction is untouched) and an
+//     observer that throws each propagate out of readKerb; after setShadow(null), no record.
 // THE CORPUS: every live L1 face of line 8's fixtures (derived.test.ts's, rebuilt here) and a slice of B-FUZZ's chord
 // networks (max(10, RUNS ÷ 100) networks: every live L1 face, and the children of three S8-style cuts per network).
 // THE MOCKS (dryrun.test.ts's form, each module spread `...real`): createPlat, buildOverlay, opSave and insertChain
-// counted (the lanes' placed points recorded, line 8's fixtures read them); kerbParts of arr/kerb.js armed to throw.
+// counted (the lanes' placed points recorded, line 8's fixtures read them); exactRegionOfRead of arr/kerb.js armed to throw.
 import fc from 'fast-check';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -28,7 +28,7 @@ const rec = vi.hoisted(() => ({
   insertChain: 0,
   opSave: 0,
   lanes: [] as { entity: string; placed: { x: number; y: number }[] | null }[],
-  /** kerbParts throws on these rings (their JSON), when set (the planted throw inside X). */
+  /** exactRegionOfRead throws on these rings (their JSON), when set (the planted throw inside X). */
   throwOn: null as string | null,
 }));
 
@@ -62,22 +62,22 @@ vi.mock('../../../src/arr/kerb.js', async (importOriginal) => {
   const real = await importOriginal<typeof import('../../../src/arr/kerb.js')>();
   return {
     ...real,
-    kerbParts: (...a: Parameters<typeof real.kerbParts>) => {
-      if (rec.throwOn !== null && JSON.stringify(a[0]) === rec.throwOn) throw new Error('planted: kerbParts threw inside X');
-      return real.kerbParts(...a);
+    exactRegionOfRead: (...a: Parameters<typeof real.exactRegionOfRead>) => {
+      if (rec.throwOn !== null && JSON.stringify(a[0].rings) === rec.throwOn) throw new Error('planted: X threw');
+      return real.exactRegionOfRead(...a);
     },
   };
 });
 
 import { type FaceId, type Plat } from '../../../src/arena/index.js';
-import { kerb, kerbCensus, readFace, readKerb, setReadShadow, type ReadShadow, type SpineWidths } from '../../../src/arr/kerb.js';
-import { exactRegionOfFace, exactRegionOfRead, setExactShadow, type ExactShadowRead } from '../../../src/arr/kerbExact.js';
+import { exactRegionOfFace, exactRegionOfRead, kerb, kerbCensus, readFace, readKerb, setReadShadow, type ReadShadow, type SpineWidths } from '../../../src/arr/kerb.js';
 import { connectHole, splitFace } from '../../../src/faces/index.js';
 import { err, LATTICE, ok, type KernelResult } from '../../../src/num/index.js';
 import { insertChain } from '../../../src/insert/index.js';
 import { setOwner, tx, type Committed } from '../../../src/tx/index.js';
 import type { LatticePoint } from '../../../src/types/index.js';
 import { bits } from '../../tx/support.js';
+import { setShadow, type ShadowRead } from './shadow.js';
 import { commit, framed, network, P, readIn, ringsOf, spec, state, widthsOf, wideNetwork, type Chord, type WideWay } from './support.js';
 
 const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
@@ -332,8 +332,8 @@ function readBoth(b: Built, f: FaceId): Out {
 }
 
 /** A recording observer: every record, and a face it throws on. */
-function recorder(throwOnFace: FaceId | null = null): { records: ExactShadowRead[]; failed: string[]; o: Parameters<typeof setExactShadow>[0] } {
-  const records: ExactShadowRead[] = [];
+function recorder(throwOnFace: FaceId | null = null): { records: ShadowRead[]; failed: string[]; o: Parameters<typeof setShadow>[0] } {
+  const records: ShadowRead[] = [];
   const failed: string[] = [];
   let t = 0;
   return {
@@ -363,12 +363,12 @@ function offOn(build: () => Built, faces: (b: Built) => readonly FaceId[], label
   expect(bits(on.p), `${label}: the two builds are equal arenas`).toBe(bits(off.p));
   let reads = 0;
   for (const f of faces(off)) {
-    setExactShadow(null);
+    setShadow(null);
     const a = readBoth(off, f);
     const r = recorder();
-    expect(setExactShadow(r.o)).toBe(true);
+    expect(setShadow(r.o)).toBe(true);
     const b = readBoth(on, f);
-    setExactShadow(null);
+    setShadow(null);
     const at = `${label} face ${String(f)}`;
     expect(b.kerbRead, `${at}: readKerb's result`).toBe(a.kerbRead);
     expect(b.kerbResult, `${at}: kerb()'s result`).toBe(a.kerbResult);
@@ -398,7 +398,7 @@ function offOn(build: () => Built, faces: (b: Built) => readonly FaceId[], label
   return reads;
 }
 
-describe('LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no kerbExact.ts)', () => {
+describe('LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no shadow.ts)', () => {
   /** A recording ReadShadow. */
   const hook = (): { log: string[]; done: Parameters<ReadShadow['done']>[]; s: ReadShadow } => {
     const log: string[] = [];
@@ -534,7 +534,7 @@ describe('LINES 3 – 5: the shadow serves nothing — each read off and on, equ
     expect(kids).toBeGreaterThan(0);
   });
 
-  it('a planted throw inside X (kerbParts as kerbExact.ts imports it, on one face\'s rings) propagates out of readKerb; so does an observer that throws; after setExactShadow(null), no record', () => {
+  it('a planted throw inside X (exactRegionOfRead as shadow.ts imports it, on one face\'s rings) propagates out of readKerb; so does an observer that throws; after setShadow(null), no record', () => {
     const b = FIXTURES.reach();
     const f = faceAtXY(b.p, [2000, 3000]);
     const rf = readFace(b.p, f, b.ws);
@@ -542,19 +542,19 @@ describe('LINES 3 – 5: the shadow serves nothing — each read off and on, equ
     rec.throwOn = JSON.stringify(rf.rings);
     expect(readIn(b.p, 1, (o) => readKerb(o, f, b.ws)).ok).toBe(true);
     const r = recorder();
-    setExactShadow(r.o);
-    expect(() => readIn(b.p, 1, (o) => readKerb(o, f, b.ws))).toThrow('planted: kerbParts threw inside X');
+    setShadow(r.o);
+    expect(() => readIn(b.p, 1, (o) => readKerb(o, f, b.ws))).toThrow('planted: X threw');
     expect(r.failed.length).toBe(1);
     expect(r.records.length).toBe(0);
     rec.throwOn = null;
     const t = recorder(f);
-    setExactShadow(t.o);
+    setShadow(t.o);
     expect(() => readIn(b.p, 1, (o) => readKerb(o, f, b.ws))).toThrow('planted: the observer threw');
     const n = recorder();
-    setExactShadow(n.o);
+    setShadow(n.o);
     readIn(b.p, 1, (o) => readKerb(o, f, b.ws));
     expect(n.records.length).toBe(1);
-    expect(setExactShadow(null)).toBe(false);
+    expect(setShadow(null)).toBe(false);
     readIn(b.p, 1, (o) => [readKerb(o, f, b.ws), kerb(o, f, b.ws)]);
     expect(n.records.length).toBe(1);
   });
@@ -563,12 +563,12 @@ describe('LINES 3 – 5: the shadow serves nothing — each read off and on, equ
     const b = FIXTURES.oblique();
     const f = liveL1(b.p)[0];
     const r = recorder();
-    setExactShadow(r.o);
+    setShadow(r.o);
     readIn(b.p, 1, (o) => readKerb(o, f, b.ws));
-    const records: ExactShadowRead[] = [];
-    setExactShadow({ read: (x) => records.push(x) });
+    const records: ShadowRead[] = [];
+    setShadow({ read: (x) => records.push(x) });
     readIn(b.p, 1, (o) => readKerb(o, f, b.ws));
-    setExactShadow(null);
+    setShadow(null);
     // the counter clock: start 1; done 2 (t1), 3 (t2), 4 (t3)
     expect([r.records[0].constructionMs, r.records[0].exactMs]).toEqual([1, 1]);
     expect([records[0].constructionMs, records[0].exactMs]).toEqual([null, null]);

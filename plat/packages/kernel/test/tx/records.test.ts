@@ -5,10 +5,12 @@
 // record per region there — stated for the writers the fuzz families call: insertChain, removeEdges by ChainRef and by
 // StretchRef, retypeEdges' rekey, clearFiner and setOwner.
 import { afterAll, describe, expect, it } from 'vitest';
-import { compareFaces, faceKey, faceWalk, isFaceLive, type FaceId, type HalfEdgeId, type Plat } from '../../src/arena/index.js';
+import { compareFaces, faceKey, faceWalk, internId, isFaceLive, setFaceOwner, type FaceId, type HalfEdgeId, type Plat } from '../../src/arena/index.js';
 import { faceNeighbours } from '../../src/geom/index.js';
 import { insertChain } from '../../src/insert/index.js';
-import { removeEdges, tx, type CommitRecord } from '../../src/tx/index.js';
+import { ok } from '../../src/num/index.js';
+import { removeEdges, setOwner, tx, type CommitRecord } from '../../src/tx/index.js';
+import { openTx } from '../../src/tx/state.js';
 import type { Level } from '../../src/types/index.js';
 import { faceAt } from '../faces/support.js';
 import { ALONG_MIX, DEFAULT_MIX, randomBatch, rng, type Live, type Mix } from './fuzzgen.js';
@@ -110,6 +112,21 @@ describe('S10 line 5 (Q95): the commit record lists every record the batch re-pa
     expect(moved.every((f) => l2?.changed.includes(f))).toBe(true);
     expect(stayed.filter((f) => l2?.changed.includes(f))).toEqual([]);
     expect(unlisted(p, before, rec)).toEqual([]);
+  });
+});
+
+describe('S11 line 5 (N-s9c-4): the record reads a changed face\'s owner as it was before the batch', () => {
+  it('a face re-owned through the arena, named as changed and its old owner logged by no writer: the record lists both', () => {
+    const p = framed();
+    let f = 0;
+    while (!isFaceLive(p, 0, f)) f++;
+    commit(p, 0, (o) => setOwner(o, [f], 'terrain:old'));
+    const c = commit(p, 0, (o) => {
+      setFaceOwner(p, 0, f, internId(p.handles, 'terrain:new'));
+      openTx(o).log.faces[0].changed.push(f);
+      return ok(null);
+    });
+    expect(c.record?.owners).toEqual(['terrain:new', 'terrain:old']);
   });
 });
 

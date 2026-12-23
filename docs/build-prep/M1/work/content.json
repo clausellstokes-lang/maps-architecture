@@ -11,7 +11,7 @@
     "V11 §2.1 l.258 (ColumnSpec: type string, unit, extensionAllowed)",
     "V11 §2.2 l.315 (the source cell and its provenance string)"
    ],
-   "builds": "Extends the M0 cell check in three ways and sweeps the thirteen M0 data files once, before their wave-2 owners start. (1) Prose. M0's checkCell refuses every string that is not a stable key, so no label, word list or grammar line can ship. checkCell takes an optional third argument, CellRule { text?: true; extensionAllowed?: boolean }, which the caller fills from the column's schema (type 'string' gives text). With text set, a string or a list of strings may hold any printable text without a leading or trailing space or a control character. Without it the M0 rule stands, so prose cannot slip into a key column. (2) The marker. extensionProblem(cell, rule) answers a reason when the column allows an extension, the cell's provenance is not a ref: form, and the cell has no extension field. T23-1's registry test runs it over every shipped table. (3) The two data notes of H-042. A numeric cell of unit 'none' is refused unless its note says what the number counts or multiplies. A note that names a build lane, a seat or an item id is refused. The sweep rewrites the 81 notes 'M0-s-02 pick ... lane build/M0-s-02' as 'our own pick: the design names this value without giving it', and gives ladder.json's three matched.mfcgSize cells the unit 'count'. No value, provenance or calibratable flag moves; each touched file takes one version step. The M0 data tests are restated: a table keeps its version-1 content only while it is at its golden version; past it the cells are the owning item's, under that item's own row test, and no version-1 cell may be lost without a line in test/data/moved.json naming the item. The function is pure, draws nothing and charges no counter. Every refusal is a TableIssue naming table, row and cell. All thirteen files are this item's until their next owner takes them over: ladder, terrain, ways, fields and walls in waves 2 and 3, regimes with M1-net-04 after the M0 round. Each file's version after the sweep is written in test/data/moved.json, so its next owner knows the number it raises.",
+   "builds": "Extends the M0 cell check in three ways and sweeps the thirteen M0 data files once, before their wave-2 owners start. (1) Prose. M0's checkCell refuses every string that is not a stable key, so no label, word list or grammar line can ship. checkCell takes an optional third argument, CellRule { text?: true; extensionAllowed?: boolean }, which the caller fills from the column's schema (type 'string' gives text). With text set, a string or a list of strings may hold any printable text without a leading or trailing space or a control character. Without it the M0 rule stands, so prose cannot slip into a key column. (2) The marker. extensionProblem(cell, rule) answers a reason when the column allows an extension, the cell's provenance is not a ref: form, and the cell has no extension field. T23-1's registry test runs it over every shipped table. (3) The two data notes of H-042. A numeric cell of unit 'none' is refused unless its note says what the number counts or multiplies. A note that names a build lane, a seat or an item id is refused. The sweep rewrites the 81 notes 'M0-s-02 pick ... lane build/M0-s-02' as 'our own pick: the design names this value without giving it', and gives ladder.json's three matched.mfcgSize cells the unit 'count'. No value, provenance or calibratable flag moves; each touched file takes one version step. The M0 data tests are restated: a table keeps its version-1 content only while it is at its golden version; past it the cells are the owning item's, under that item's own row test, and no version-1 cell may be lost without a line in test/data/moved.json naming the item. M1-con-06 restates test/data/golden.test.ts in the same wave: the second of the two items to land works on the text the first has landed. The function is pure, draws nothing and charges no counter. Every refusal is a TableIssue naming table, row and cell. All thirteen files are this item's until their next owner takes them over: terrain (M1-site-04) and regimes (M1-tab-04) in wave 2, ladder (M1-blu-01), fields (M1-dist-02) and walls (M1-wall-01) in wave 3, regimes once more with M1-net-04 in wave 4. The other eight, ways among them, stay here. Each file's version after the sweep is written in test/data/moved.json, so its next owner knows the number it raises.",
    "interfaces": [
     "src/cell/cell.ts: interface CellRule { readonly text?: true; readonly extensionAllowed?: boolean }",
     "src/cell/cell.ts: checkCell(raw: unknown, at: CellAt, rule?: CellRule): TableIssue[]",
@@ -91,7 +91,25 @@
    "waitsFor": [],
    "choices": [],
    "checker": "Confirm that no caller of checkCell inside M0 changed its result: run the M0 loader tests unedited. Kill a mutant that lets prose through without a rule. Open three swept files and diff values by eye: only notes and the three units may differ.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/src/cell/",
+    "plat/packages/tables/test/cell/",
+    "plat/packages/tables/test/data/",
+    "plat/packages/tables/data/bands.json",
+    "plat/packages/tables/data/lattice.json",
+    "plat/packages/tables/data/cut.json",
+    "plat/packages/tables/data/district.json",
+    "plat/packages/tables/data/faces.json",
+    "plat/packages/tables/data/granularity.json",
+    "plat/packages/tables/data/interior.json",
+    "plat/packages/tables/data/regimes.json",
+    "plat/packages/tables/data/ladder.json",
+    "plat/packages/tables/data/terrain.json",
+    "plat/packages/tables/data/ways.json",
+    "plat/packages/tables/data/fields.json",
+    "plat/packages/tables/data/walls.json"
+   ]
   },
   {
    "id": "M1-tab-01",
@@ -106,7 +124,7 @@
     "ARCHITECTURE.md §10.2 l.17030 (Rows at their limits, EP-18)",
     "ARCHITECTURE.md §7.6 l.12832 (reference cells)"
    ],
-   "builds": "The compiler of the content tables: a pure build and test step. Input: every source file with its TableRegistryRow: an M1 file in the authoring form of M1-con-06 ($table, $defaults, rows with a key, an optional $extends and cells that are bare values or { v, p, ext, presets, evidence }), an M0 file in its full-cell form. Output: per table the full-cell form M0's parseTable reads and its CompiledTableRow, and a list of CompileIssues; any issue stops the compile. expandSource(source, row) is the one expansion, called by the compiler and by the loader of M1-tab-02, so both read the same rows. Its order: files by path, rows by key, then (a) $defaults fill what a cell leaves out, unit and calibratable coming from the ColumnSpec; (b) $extends chains are flattened, the row's own cell winning, depth at most 4, a cycle or a missing parent refused with the chain; the note of an inherited cell names the parent; (c) for roster.classes the template.* columns are derived per band by V11's rules: footprintM2 = 0.7, 1 and 1.45 times the median, plotAreaM2 = 0.8 and 1.25 times the area, the main slot's share = 1 minus the others; rows keyed family.* and role.* are dropped afterwards; (d) tags, commonness and icon are computed and listed as defaults applied. A table may stand in several files: rows are merged by key and a cell given twice is refused. resolveReferences replaces each { ref: { table, row, cell } } by its target's value; a dangling, circular or unit-mismatched reference is refused by name. sourceView(ids) is the reader for tests before the registry stands: it expands the named M1 sources, builds one Table each by M0's parseTable and answers a TableView over them and the M0 tables; townTables of M1-tab-02 is the only view a town reads. Checks, in order: provenance grammar on 100 % of cells, declared type, range, enumeration, live refs, sumsTo groups, key forms, defaultRow. EP-18: a range whose ends cross is clamped to the ordered pair and named in one line; a weight set that sums to 0, a band set without its middle band, two contradictory rows and an empty table that is not mayEmpty are refused with the reason. Nothing is drawn; numbers are decimal literals; no clock is read.",
+   "builds": "The compiler of the content tables: a pure build and test step. Input: every source file with its TableRegistryRow: an M1 file in the authoring form of M1-con-06 ($table, $defaults, rows with a key, an optional $extends and cells that are bare values or { v, p, ext, presets, evidence }), an M0 file in its full-cell form. Output: per table the full-cell form M0's parseTable reads and its CompiledTableRow, and a list of CompileIssues; any issue stops the compile. expandSource(source, row) is the one expansion, called by the compiler and by the loader of M1-tab-02, so both read the same rows. Its order: files by path, rows by key, then (a) $defaults fill what a cell leaves out, unit and calibratable coming from the ColumnSpec; (b) $extends chains are flattened, the row's own cell winning, depth at most 4, a cycle or a missing parent refused with the chain; the note of an inherited cell names the parent; (c) for roster.classes the template.* columns are derived per band by V11's rules: footprintM2 = 0.7, 1 and 1.45 times the median, plotAreaM2 = 0.8 and 1.25 times the area, the main slot's share = 1 minus the others; rows keyed family.* and role.* are dropped afterwards; (d) tags, commonness and icon are computed and listed as defaults applied. commonness counts by the roster run's rule: 0 below a class's firstAtPopulation, at least 1 from there on; each of the three mill rows gets a third of the count that stands on the watermill row. A table may stand in several files: rows are merged by key and a cell given twice is refused. resolveReferences replaces each { ref: { table, row, cell } } by its target's value; a dangling, circular or unit-mismatched reference is refused by name. sourceView(ids) is the reader for tests before the registry stands: it expands the named M1 sources, builds one Table each by M0's parseTable and answers a TableView over them and the M0 tables; townTables of M1-tab-02 is the only view a town reads. Checks, in order: provenance grammar on 100 % of cells, declared type, range, enumeration, live refs, sumsTo groups, key forms, defaultRow. A key without a row passes the check of live refs only when the head of its file lists it under $landsLater (harbour_master in government.json, no other at M1); a listed key that has a row is refused, so the item that writes the row strikes the entry. EP-18: a range whose ends cross is clamped to the ordered pair and named in one line; a weight set that sums to 0, a band set without its middle band, two contradictory rows and an empty table that is not mayEmpty are refused with the reason. Nothing is drawn; numbers are decimal literals; no clock is read.",
    "interfaces": [
     "src/compiler/expand.ts: expandSource(source: TableSource | readonly TableSource[], row: TableRegistryRow): ExpandedRows",
     "src/compiler/refs.ts: resolveReferences(tables: ReadonlyMap<string, ExpandedRows>): { tables: ReadonlyMap<string, ExpandedRows>; issues: CompileIssue[] }",
@@ -151,7 +169,7 @@
     },
     {
      "id": "T-V11-3",
-     "what": "0 dangling references over the shipped set; a planted dangling, circular and unit-mismatched reference is each refused naming both cells",
+     "what": "0 dangling references over the shipped set; after M1-cnt-03 harbour_master of government.json is the one key listed as landing later, before it no key is listed; a listed key that has a row is refused; a planted dangling, circular and unit-mismatched reference is each refused naming both cells",
      "file": "plat/packages/tables/test/compiler/refs.test.ts"
     },
     {
@@ -188,6 +206,11 @@
      "id": "source view",
      "what": "sourceView over two filled and one empty source: rows read, 0 rows, an id outside the list refused by name",
      "file": "plat/packages/tables/test/compiler/view.test.ts"
+    },
+    {
+     "id": "commonness",
+     "what": "on a fixture of five classes at 5 000 people: a class first at 5 000 with 1 per 25 000 counts 1, a class first at 8 000 counts 0, the three mills count a third of 5 000 / 1 500 each; the shares sum to 1 within 0.005",
+     "file": "plat/packages/tables/test/compiler/expand.test.ts"
     }
    ],
    "exitBars": [
@@ -227,10 +250,16 @@
    "waitsFor": [],
    "choices": [
     "M1-C-0052",
-    "M1-C-0063"
+    "M1-C-0063",
+    "M1-C-0095"
    ],
    "checker": "Plant a reference to a missing row and a cell given in two files: both must stop the compile by name. Kill the mutant that lets the parent win over the child in inheritance and the one that skips the clamp line. Recompute by hand one class's footprint triple from V11 §3.6.1 and compare.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/src/compiler/",
+    "plat/packages/tables/test/compiler/",
+    "plat/packages/testkit/test/tables/compiler/"
+   ]
   },
   {
    "id": "M1-tab-02",
@@ -245,7 +274,7 @@
     "ARCHITECTURE.md §7.6 l.12820 (the pinning hash)",
     "ARCHITECTURE.md §2.8 l.3604 (SliceRef kinds)"
    ],
-   "builds": "The one list of tables and the loader that reads through it. REGISTRY: ReadonlyMap<TableId, TableRegistryRow>, one row per id of M1_TABLE_IDS: files, columns with unit, range, type and extensionAllowed, readers (stage ids or module ids), slice kinds, defaultRow, mayEmpty, rowsHome. Order: the 13 M0 ids in today's order, then the M1 ids in the contract's order, because the view's hash reads the ids in order. A family id (naming.*, culture.*) is one row per member, each served from its own file or from the rows of a shared file whose keys begin with the member's name. style.ink is a row whose content is the sheet's canonical JSON, not cells. The loader keeps M0's path. loadTable(id) takes the raw JSON of the contract's static list M1_TABLE_SOURCES, expands it with the compiler's expandSource, resolves reference cells and builds today's Table; a table in several files is one Table. TABLE_IDS stays the 13 M0 ids and tableView() without arguments keeps its result; townTables() gives the view over every registered id, which the town run binds; the loader folder exports the real loader under the contract's name m1TableLoader, and contract/stubs/loader.ts, taken over here, re-exports it. parseTable accepts zero rows only for a mayEmpty id. An unregistered id, an id without its file and a file no row names are refused by name. Slices: readSlice(view, table, kind, key) answers a SliceRef for the five kinds: row (a row or row/cell), weights (every weight cell of a row, in key order), bracket (a row with its ordered cut cells), thresholds, match (the sorted keys and matching cells of the whole table). Each hash is H128 of the pinning content of the cells it covers, cut to Hash64; provenance is never in it. recordReads(view, stage) wraps a view and records every (stage, table) pair read; a pair outside the row's readers is a finding. tableManifest writes, by canonical JSON, one entry per table: id, version, pinning hash, file hash, row count, provenance census, extension cells, defaults applied, readers. evidenceRows writes one row per cell with its status from the register files and its evidence lines. Both are written by plat tables compile under plat/packages/tables/dist. A test with a nightly size takes it from tierSize.",
+   "builds": "The one list of tables and the loader that reads through it. REGISTRY: ReadonlyMap<TableId, TableRegistryRow>, one row per id of M1_TABLE_IDS: files, columns with unit, range, type and extensionAllowed, readers (stage ids or module ids), slice kinds, defaultRow, mayEmpty, rowsHome. Order: the 13 M0 ids in today's order, then the M1 ids in the contract's order, because the view's hash reads the ids in order. A family id (naming.*, culture.*) is one row per member, each served from its own file or from the rows of a shared file whose keys begin with the member's name; a row of such a file that belongs to no one member, as the row filter of grammar.json, is served with each of them. style.ink is a row whose content is the sheet's canonical JSON, not cells. The loader keeps M0's path. loadTable(id) takes the raw JSON of the contract's static list M1_TABLE_SOURCES, expands it with the compiler's expandSource, resolves reference cells and builds today's Table; a table in several files is one Table. TABLE_IDS stays the 13 M0 ids and tableView() without arguments keeps its result; townTables() gives the view over every registered id, which the town run binds; the loader folder exports the real loader under the contract's name m1TableLoader, and contract/stubs/loader.ts, taken over here, re-exports it. parseTable accepts zero rows only for a mayEmpty id. An unregistered id, an id without its file and a file no row names are refused by name. Slices: readSlice(view, table, kind, key) answers a SliceRef for the five kinds: row (a row or row/cell), weights (every weight cell of a row, in key order), bracket (a row with its ordered cut cells), thresholds, match (the sorted keys and matching cells of the whole table). Each hash is H128 of the pinning content of the cells it covers, cut to Hash64; provenance is never in it. recordReads(view, stage) wraps a view and records every (stage, table) pair read; a pair outside the row's readers is a finding. tableManifest writes, by canonical JSON, one entry per table: id, version, pinning hash, file hash, row count, provenance census, extension cells, defaults applied, readers. evidenceRows writes one row per cell with its status from the register files and its evidence lines. Both are written by plat tables compile under plat/packages/tables/dist. A test with a nightly size takes it from tierSize.",
    "interfaces": [
     "src/registry/registry.ts: const REGISTRY: ReadonlyMap<string, TableRegistryRow>",
     "src/registry/registry.ts: registryRow(id: string): TableRegistryRow; readersOf(id: string): readonly string[]",
@@ -294,7 +323,7 @@
     },
     {
      "id": "T-V11-10",
-     "what": "two compiles in two processes, one with its file list reversed and another locale and time zone, give byte-identical manifest.json, evidence.json and tables; the nightly job compares the bytes of two hosts",
+     "what": "two compiles in two processes, one with its file list reversed and another locale and time zone, give byte-identical manifest.json, evidence.json and tables; the nightly job compares the bytes with those of a second host, which M1-det-02's run gives",
      "file": "plat/packages/testkit/test/tables/compile/twice.test.ts"
     },
     {
@@ -330,7 +359,7 @@
      "id": "T-V11-1"
     },
     {
-     "bar": "T-V11-10: two compiles byte-identical on two hosts",
+     "bar": "T-V11-10: two compiles byte-identical on two hosts, the second one from M1-det-02's run; 0 differing bytes",
      "when": "nightly",
      "id": "T-V11-10"
     },
@@ -354,7 +383,8 @@
    ],
    "dependsOn": [
     "M1-con-06",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-tab-03"
    ],
    "waitsFor": [],
    "choices": [
@@ -363,7 +393,20 @@
     "M1-C-0031"
    ],
    "checker": "Read the readers of five tables against V11 §3.1 and against the code that reads them. Kill the mutant that puts a note into the hash and the one that skips the reader check. Load the package from a bundle with no file system: every table must be there.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/src/registry/",
+    "plat/packages/tables/test/registry/",
+    "plat/packages/tables/src/loader/",
+    "plat/packages/tables/test/loader/",
+    "plat/packages/testkit/test/tables/compile/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/src/contract/stubs/loader.ts",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-tab-04",
@@ -376,13 +419,13 @@
     "ARCHITECTURE.md §4.4 l.6803 (the american and ringed presets)",
     "V11 §2.2 l.340 (the preset entries)"
    ],
-   "builds": "Two things: how a table reads under a parity preset, and the rows of the two extra street forms. resolvePresetCell(cell, preset) applies one order: the cell's own entry for that preset; else, for a cell with an extension marker, 0 for a number, each entry 0 for a list of numbers and false for a flag; else the default. A categorical option cell always has its entry (the cell check requires it), so no key is ever invented. resolvePresetTable maps it over a table; presetView(view, preset) answers a TableView whose cells are resolved and whose hash joins the preset's id. PARITY_PRESETS is [MFCG, FTG] at M1. stepBlend(rows, value, set) is the reading of banded rows under a parity preset: the row of the band that holds the value, a band without a row reading the nearest rowed band below; no interpolation. A reader picks it by the preset's bandBlend cell. data/presets/MFCG.json and FTG.json each hold one settings row: bandBlend 'step', zeroExtensions true, and offForms, the list of table/row/cell switches that must be off. default.json holds bandBlend 'linear', zeroExtensions false. ways.json gains rows, no old cell moves: crossing.organic, crossing.ringed and crossing.american, cells named proposal.crossed with 'stop', 'cross' or 'deflect', and collinearCdeg 600; junction.organic, junction.ringed and junction.american with fourWayShare 0 to 0.15, 0.20 to 0.45 and 0.40 to 0.80. Organic: a street crosses only a lower or equal class within 6 degrees of straight, else it stops. Ringed: a ring crosses a radial and a radial a ring, everything else as organic. American: every class crosses every class, an alley stops. crossingMatrixRow and junctionBandRow read them; an unknown form is refused by name. Provenance own; the 4-way bands are targets of the tests, never inputs of the growth. Nothing is drawn.",
+   "builds": "Two things: how a table reads under a parity preset, and the rows of the two extra street forms. resolvePresetCell(cell, preset) applies one order: the cell's own entry for that preset; else, for a cell with an extension marker, 0 for a number, each entry 0 for a list of numbers and false for a flag; else the default. A categorical option cell always has its entry (the cell check requires it), so no key is ever invented. resolvePresetTable maps it over a table; presetView(view, preset) answers a TableView whose cells are resolved and whose hash joins the preset's id. PARITY_PRESETS is [MFCG, FTG] at M1. stepBlend(rows, value, set) is the reading of banded rows under a parity preset: the row of the band that holds the value, a band without a row reading the nearest rowed band below; no interpolation. A reader picks it by the preset's bandBlend cell. data/presets/MFCG.json and FTG.json each hold one settings row: bandBlend 'step', zeroExtensions true, and offForms, the list of table/row/cell switches that must be off. default.json holds bandBlend 'linear', zeroExtensions false. regimes.json gains four rows, no old cell moves, and ways.json is not touched. heading.ringed: maxTurnCdeg 3000, the most a ring street turns in one step to stay on its circle (30 degrees, the legal angle of the row growth); sigmaCdegPer100m 200, correlationM 90 and reversionM 250, the walk with a small spread; branch.afterSegments 3 and branch.probability 0.5, the ring branch: a street that runs out from the centre sends off a ring street, tangential to the centre, after 3 segments with that chance; destinationBias false, read for ring streets only. heading.american: gridAxesCdeg [0, 9000, 18000, 27000], the grid table, as offsets from the axis the caller gives; destinationBias false, since a step turned toward a street would leave the grid. crossing.ringed and crossing.american: the cells <proposal>.<crossed> with 'stop', 'cross' or 'deflect' for every ordered pair of through, primary, secondary, lane and alley; collinearCdeg, the most the street may turn in the step that crosses; and fourWayShare, the junction band, which stands in the crossing row as crossing.organic has it today. Organic stays as M0 has it: the row holds collinearCdeg 600 and fourWayShare 0 to 0.15, and its pairs follow from the rank of the classes: a street crosses only a lower or equal class within 6 degrees of straight, else it stops. Ringed: as organic, but through, primary and secondary all cross one another, since rings and radials are of these three classes; collinearCdeg 3000, since a ring turns at every step; fourWayShare 0.20 to 0.45. American: every class crosses every class, an alley stops; collinearCdeg 600; fourWayShare 0.40 to 0.80. crossingMatrixRow and junctionBandRow read the crossing rows; M1-net-09 reads the heading rows by their cells; an unknown form is refused by name. M1-net-04 takes the file after this item. The two bands are the design's, every other number is our own and none is calibratable; the bands are targets of the tests, never inputs of the growth. Nothing is drawn.",
    "interfaces": [
     "src/presets/resolve.ts: resolvePresetCell(cell: Cell, preset: PresetId): CellValue",
     "src/presets/resolve.ts: presetView(view: TableView, preset: PresetId): TableView",
     "src/presets/blend.ts: stepBlend<T extends Blendable>(rows: BandRows<T>, value: number, set?: BandCuts): T",
     "src/presets/forms.ts: type StreetForm = \"organic\" | \"ringed\" | \"american\"",
-    "src/presets/forms.ts: crossingMatrixRow(view: TableView, form: StreetForm): CrossingRow; junctionBandRow(view: TableView, form: StreetForm): readonly [number, number]"
+    "src/presets/forms.ts: interface CrossingRow { readonly collinearCdeg: number; answer(proposal: WayClass, crossed: WayClass): 'stop' | 'cross' | 'deflect' }; crossingMatrixRow(view: TableView, form: StreetForm): CrossingRow; junctionBandRow(view: TableView, form: StreetForm): readonly [number, number]"
    ],
    "extends": [
     "@plat/tables:Cell",
@@ -395,7 +438,8 @@
     "@plat/tables:bandOf",
     "@plat/tables:discreteCell",
     "@plat/tables:loadTable",
-    "@plat/tables:M1_TABLE_IDS"
+    "@plat/tables:M1_TABLE_IDS",
+    "@plat/model:WayClass"
    ],
    "creates": [
     "@plat/tables:resolvePresetCell",
@@ -426,18 +470,28 @@
     },
     {
      "id": "organic equals M0",
-     "what": "the crossing.organic row gives the same answer as layout's crossingMatrix(\"organic\") for every pair of the 4 classes at 0, 5, 6, 7 and 30 degrees",
+     "what": "the organic answer, by rank from the unchanged crossing.organic row, is the same answer as that of layout's crossingMatrix(\"organic\") for every pair of the 4 classes at 0, 5, 6, 7 and 30 degrees",
      "file": "plat/packages/testkit/test/tables/presets/organic.test.ts"
     },
     {
      "id": "default unmoved",
-     "what": "with no preset the pinning content of every old ways.json cell is unchanged and the M0 pipeline digest at CITY, flat, seed 1 is identical",
+     "what": "with no preset the pinning content of every old regimes.json cell is unchanged; the M0 pipeline at CITY, flat, seed 1 gives one model root with the shipped file and with a copy that lacks the four new rows",
      "file": "plat/packages/testkit/test/tables/presets/default.test.ts"
+    },
+    {
+     "id": "ringed",
+     "what": "crossing.ringed answers all 25 class pairs as a table written by hand: a secondary crosses a through way, a lane stops at a secondary; heading.ringed turns 30 degrees a step at most, has the ring branch after 3 segments and the bias off",
+     "file": "plat/packages/tables/test/presets/forms.test.ts"
+    },
+    {
+     "id": "american",
+     "what": "crossing.american answers all 25 class pairs as a table written by hand: 20 cross, the 5 of an alley stop; heading.american has four axes 90 degrees apart and the bias off",
+     "file": "plat/packages/tables/test/presets/forms.test.ts"
     }
    ],
    "exitBars": [
     {
-     "bar": "0 default cells of ways.json moved; the M0 CITY digest byte-identical",
+     "bar": "0 old cells of regimes.json moved and ways.json unchanged; the M0 CITY digest byte-identical",
      "when": "here"
     },
     {
@@ -462,10 +516,153 @@
    "choices": [
     "M1-C-0015",
     "M1-C-0048",
-    "M1-C-0075"
+    "M1-C-0075",
+    "M1-C-0098"
    ],
-   "checker": "Check by hand that hidden-share and undercity cells read 0 under MFCG while cut.bendMode reads its entry. Kill the mutant that interpolates in stepBlend and the one that zeroes an unmarked cell. Diff ways.json: added rows only.",
-   "scopeNotes": {}
+   "checker": "Check by hand that hidden-share and undercity cells read 0 under MFCG while cut.bendMode reads its entry. Kill the mutant that interpolates in stepBlend and the one that zeroes an unmarked cell. Diff regimes.json: four added rows and nothing else; ways.json must show no diff.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/src/presets/",
+    "plat/packages/tables/test/presets/",
+    "plat/packages/testkit/test/tables/presets/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/presets/",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/regimes.json",
+     "from": "M1-tab-03"
+    }
+   ]
+  },
+  {
+   "id": "M1-dist-05",
+   "title": "Relation, affinity and spread scores",
+   "sections": [
+    "ARCHITECTURE.md §10.2 l.16512 (RelationRule: the kinds, withinM, beyondM, min, values, strength, weight)",
+    "ARCHITECTURE.md §10.2 l.16545 (DistrictKindRow: relations and affinity)",
+    "ARCHITECTURE.md §4.7 S10b l.7780 (hard rows filter, soft rows score from 0 to 1; the distance falloff; upstream and downwind rows)",
+    "ARCHITECTURE.md §2.5 l.1242 (ContextVector: upstream runs from 0 upstream to 1 downstream; the distances)",
+    "ARCHITECTURE.md §4.5 l.6874 (the typing scorer reads the relation rows)",
+    "ARCHITECTURE.md §4.5 l.7177 (no rule gathers a dispersed class into one district)",
+    "V11 §3.9 l.2331 (the rows of each kind) and l.2364 (how the affinity is read)",
+    "V11 §3.5.2 l.1486 (the default reading: withinM D, beyondM 3 D, linear)"
+   ],
+   "builds": "One small reader in the content package. S6's typing (M1-dist-01), the district allocation (M1-dist-03) and the block allocation (M1-plot-05) all call it, so a relation row means the same in the three. Pure functions: no draw, no arena, no work counter and no number of its own. It imports kernel, model and tables, and nothing of layout. (1) PlaceFacts is what the caller measures for one place, a district or a block. distM holds the metres to the nearest feature by its name; a name is left out only when the town has no such feature. touches holds the names of the features the place touches or was seeded by. upstream and upwind are the land means of the two scalars of the context vector, null where the town has no drainage or no wind. shares holds, by name, the part of the place from 0 to 1 on which a yes or no kind holds. relationNeeds(rules) lists the names the rows will look up, so a caller measures these and no others. It refuses, with the id of the row, a kind it does not know, a distance row without withinM or beyondM, and a falloff other than linear. landMean(cells) is the one way to take the mean of a scalar over the land of a place, in the order the cells are given; no land gives null. (2) relationValue(rule, at) answers a number from 0 to 1, or null for a kind that M1 does not score. near, nearWater, nearGate, nearMarket, nearHarbour and nearCentre: 1 up to withinM, 0 from beyondM on, and (beyondM - d) / (beyondM - withinM) between them. The feature is the row's to; without one it is the feature the kind names: water, gate, market, harbour or centre. A feature the town lacks gives 0. far and avoid give 1 minus that value, so a feature the town lacks gives 1. adjacent: 1 when the place touches the feature, else 0. downstream: the land mean m of upstream, where 1 is downstream, read against min: m / min, at most 1; a row without min reads m itself. upstream: the same on 1 - m. downwind and upwind: the same two readings on upwind, which runs from 0 on the windward side to 1 on the lee side. A null scalar gives 0.5: the town says nothing, so no kind gains. A to on these four kinds names buildings that already stand; none stands when S6, S7b and S10a score, so at M1 the place's own scalar is read and the to is not. extramural, intramural, highGround, lowGround and dry read their share; a share the caller does not give is 0, so a town without a wall has no extramural land, as in M0. band and frontage add up the shares of the row's values (band.rich, frontage.primary), at most 1; a row without values gives 1. sameStreet, clustered, coverage, exposure, openWind, plotArea, plotShape and frontageM give null: they need standing buildings, one plot or a wind test. (3) relationTerms(rules, at) answers one RelationTerm for each row, in the order of the rows: its id, its value, term = weight x value (0 for null), and shuts, true when the row is hard and its value is 0. The caller adds the terms to its score one after another and leaves the kind out when one of them shuts. A hard row that holds adds its weight like any other: the shipped rows give a hard row the weight 0, the rows of M0 carry one. So the rows of s6.json, written as rules, add up to the same bits as M0's own loop. (4) affinityOf(kind, cls, band) is the affinity term of a district kind for a class: the sum of the weights of the kind's affinity rows whose tag the class carries and whose band range, when the row has one, holds the band in the order of BAND_IDS; 0 when none matches. (5) spreadShare(here, total) is the share of a trade that already stands in the quarter: here / total, and 0 for a total of 0. The caller takes its weight times this share off the score, so a trade with several members spreads over the quarters. (6) relationRulesOf(view, table, key) is the one place where the numbered cells relation.<n>.* of a row become RelationRules, by n as a number: id dk/<kind>/<n> in roster.districtKinds and cls/<class>/<n> in roster.classes, extension from the marker of the weight cell, falloff linear. A cell value may not hold the sign #, so the files write V11's #housing as tag.housing and this function gives #housing back. districtKindRows(view) answers the DistrictKindRows in the order of the table, relations and affinity together. The weights of the affinity and of the spread term are the caller's: M1-dist-03 writes them as the cells affinityWeight and spreadWeight of allocation.json with a choices row. This item moves no output, because nothing of the shipped path calls it before wave 3.",
+   "interfaces": [
+    "src/relations/facts.ts: interface PlaceFacts { readonly distM: Readonly<Record<string, number>>; readonly touches: ReadonlySet<string>; readonly upstream: number | null; readonly upwind: number | null; readonly shares: Readonly<Record<string, number>> }",
+    "src/relations/facts.ts: interface RelationNeeds { readonly distM: readonly string[]; readonly touches: readonly string[]; readonly scalars: readonly ('upstream' | 'upwind')[]; readonly shares: readonly string[] }; relationNeeds(rules: readonly RelationRule[]): RelationNeeds, each list sorted by compareKeys",
+    "src/relations/facts.ts: landMean(cells: readonly { readonly landM2: number; readonly value: number }[]): number | null",
+    "src/relations/value.ts: relationValue(rule: RelationRule, at: PlaceFacts): number | null",
+    "src/relations/value.ts: interface RelationTerm { readonly id: string; readonly value: number | null; readonly term: number; readonly shuts: boolean }; relationTerms(rules: readonly RelationRule[], at: PlaceFacts): readonly RelationTerm[]",
+    "src/relations/affinity.ts: affinityOf(kind: DistrictKindRow, cls: BuildingClassRow, band: string): number",
+    "src/relations/spread.ts: spreadShare(here: number, total: number): number",
+    "src/relations/rows.ts: relationRulesOf(view: TableView, table: 'roster.districtKinds' | 'roster.classes', key: string): readonly RelationRule[]; districtKindRows(view: TableView): readonly DistrictKindRow[]"
+   ],
+   "extends": [
+    "@plat/model:RelationRule",
+    "@plat/tables:DistrictKindRow",
+    "@plat/tables:BuildingClassRow",
+    "@plat/tables:BAND_IDS",
+    "@plat/kernel:compareKeys",
+    "@plat/tables:TableView"
+   ],
+   "creates": [
+    "@plat/content:PlaceFacts",
+    "@plat/content:RelationNeeds",
+    "@plat/content:relationNeeds",
+    "@plat/content:landMean",
+    "@plat/content:relationValue",
+    "@plat/content:RelationTerm",
+    "@plat/content:relationTerms",
+    "@plat/content:affinityOf",
+    "@plat/content:spreadShare",
+    "@plat/content:relationRulesOf",
+    "@plat/content:districtKindRows"
+   ],
+   "tests": [
+    {
+     "id": "distance",
+     "what": "withinM 100 and beyondM 300: 1 at 0 and at 100, 0.75 at 150, 0.5 at 200, 0 at 300 and at 5 000; far gives 1 minus each; a feature the town lacks gives 0 for near and 1 for far; withinM equal to beyondM gives a step and no division by 0",
+     "file": "plat/packages/content/test/relations/value.test.ts"
+    },
+    {
+     "id": "scalars",
+     "what": "downstream with min 0.6 on the land means 0, 0.3, 0.6 and 1 gives 0, 0.5, 1 and 1; upstream gives the same on 1 minus the mean; without min the mean itself; null gives 0.5 for all four kinds; landMean of two cells weighs them by land",
+     "file": "plat/packages/content/test/relations/value.test.ts"
+    },
+    {
+     "id": "hard",
+     "what": "a hard row at 0 shuts the kind out, at 0.01 it does not; a null value and a soft row at 0 never shut",
+     "file": "plat/packages/content/test/relations/value.test.ts"
+    },
+    {
+     "id": "M0 rows",
+     "what": "the six kinds of s6.json written out as rules, 1 000 random sets of relations that hold: the terms added in order equal the sum of M0's loop, which the test writes out, bit for bit",
+     "file": "plat/packages/content/test/relations/m0-rows.test.ts"
+    },
+    {
+     "id": "affinity",
+     "what": "a tag that matches gives the weight, no match gives 0; a band outside the range gives 0, both ends of the range lie inside; two rows that match add up",
+     "file": "plat/packages/content/test/relations/affinity.test.ts"
+    },
+    {
+     "id": "spread",
+     "what": "0, 1 and 4 of 4 members give 0, 0.25 and 1; a total of 0 gives 0",
+     "file": "plat/packages/content/test/relations/affinity.test.ts"
+    },
+    {
+     "id": "needs",
+     "what": "the names of a mixed list of rows come back sorted and once each; an unknown kind, a distance row without withinM and a smoothstep falloff are refused, each with the id of its row",
+     "file": "plat/packages/content/test/relations/needs.test.ts"
+    },
+    {
+     "id": "imports",
+     "what": "the folder imports kernel, model and tables only (read from the import list) and holds no number but 0, 0.5 and 1",
+     "file": "plat/packages/content/test/relations/needs.test.ts"
+    },
+    {
+     "id": "rows",
+     "what": "a hand-made table with 12 relation groups on one row: 12 rules in the order 1 to 12, ids dk/<kind>/<n>, tag.housing read as #housing, a row without relation cells gives an empty list; the kinds keep the order of the table",
+     "file": "plat/packages/content/test/relations/rows.test.ts"
+    }
+   ],
+   "exitBars": [
+    {
+     "bar": "0 of 10 000 random rows and places give a value outside 0 to 1",
+     "when": "here"
+    },
+    {
+     "bar": "28 of 28 kinds of RelationRule answered, 20 by a value and 8 by null",
+     "when": "here"
+    },
+    {
+     "bar": "0 bits between the terms added in order and M0's sum on 1 000 random sets of relations",
+     "when": "here"
+    }
+   ],
+   "defers": [
+    "rows that need standing buildings (sameStreet, clustered, coverage, a to on the stream and wind kinds), the wind test of openWind, and the step and smoothstep falloffs -> M2b",
+    "rows that read one plot: plotArea, plotShape and frontageM are read as hard rows by M1-plot-06; exposure comes with the placement solver -> M2b",
+    "the supply term and the rows a class inherits from its family -> M2b"
+   ],
+   "dependsOn": [
+    "M1-con-02",
+    "M1-con-06",
+    "M1-scaf-03"
+   ],
+   "waitsFor": [],
+   "choices": [
+    "M1-C-0092"
+   ],
+   "checker": "Swap withinM and beyondM in the code: distance must fail. Return 0 for a null scalar: scalars must fail, and a town without a river would lose its craft quarter. Read downstream as 1 minus the mean: scalars must fail. Look for a weight typed in this folder: there may be none.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/content/src/relations/",
+    "plat/packages/content/test/relations/"
+   ]
   },
   {
    "id": "M1-cnt-01",
@@ -479,7 +676,7 @@
     "V11 §3.6.5 l.2109 (the role table)",
     "ARCHITECTURE.md §10.2 l.16499 (BuildingClassRow and DesignationTemplateRow)"
    ],
-   "builds": "Writes three data files, no code. housing.json holds the housing rows of table roster.classes: hovel, row_house, cottage, house, town_house, manor, tower_house, lodging_house, shack, tent, lean_to_shelter, eleven rows. Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. A housing class has perCapita 0 of 1: its count comes from the households, never from people. undergroundAccess.prob is 0.02 at every band for the housing family, 0.15, 0.2, 0.25 and 0.3 for lodging_house. families.json holds the template families every class file extends, as rows family.<key> of the same table: arrangement, structures (role, count range, required), frontage, floors, footprint and plot area by the four authored bands, coverage, bounds, replaceability, underSize, programme, heights key, yard parts, cellar chance, jitter.maxM 0.4, 0.7, 1.0 and 1.5 with jitter.minM 0.3 (MFCG entries 4.8 and 2; 0 for institution and cluster families); and the role rows role.<key> with footprintShare and houses. M1 ships the 32 families its classes name; the compiler drops these rows after expansion. The manor row overrides its family's footprint (420 and 650 m2), plot (2 000 and 3 000 m2) and slots at the prosperous and rich bands. heights.json is table heights: 33 keys with ground and upper storey in cm, roof pitch, tower storeys, attic and parapet, exactly V11's rows; stepped-shrine is left out. Every number is V11's, provenance own or general with the practice in the note. One register entry per calibratable column goes into roster-housing.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family). Values are typed from the volume alone; no reference list is opened. A row that breaks an invariant stops the compile by name. families.json also gives setbackM.front and setbackM.side per band, which M1-plot-07 reads.",
+   "builds": "Writes three data files, no code. housing.json holds the housing rows of table roster.classes: hovel, row_house, cottage, house, town_house, manor, tower_house, lodging_house, shack, tent, lean_to_shelter, eleven rows. Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. A housing class has perCapita 0 of 1: its count comes from the households, never from people. tower_house is no such class: it has 1 per 15 000 and firstAtPopulation 10000; that V11 gives it only to prosperous and rich districts has no column at M1. undergroundAccess.prob is 0.02 at every band for the housing family, 0.15, 0.2, 0.25 and 0.3 for lodging_house. families.json holds the template families every class file extends, as rows family.<key> of the same table: arrangement, structures (role, count range, required), frontage, floors, footprint and plot area by the four authored bands, coverage, bounds, replaceability, underSize, programme, heights key, yard parts, cellar chance, jitter.maxM 0.4, 0.7, 1.0 and 1.5 with jitter.minM 0.3 (MFCG entries 4.8 and 2; 0 for institution and cluster families); and the role rows role.<key> with footprintShare and houses. M1 ships the 32 families its classes name; the compiler drops these rows after expansion. The manor row overrides its family's footprint (420 and 650 m2), plot (2 000 and 3 000 m2) and slots at the prosperous and rich bands. heights.json is table heights: 33 keys with ground and upper storey in cm, roof pitch, tower storeys, tower storey height, spire factor, attic and parapet, exactly V11's rows; stepped-shrine is left out. A cell V11 leaves empty is left out too: church, chapel, cathedral, cloister and burial-ground have no upper storey. Every number is V11's, provenance own or general with the practice in the note. One register entry per calibratable column goes into roster-housing.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family). Values are typed from the volume alone; no reference list is opened. A row that breaks an invariant stops the compile by name. families.json also gives setbackM.front per band, which M1-plot-07 reads. These are the only values of the three files that V11 does not give: each stands with its reason in the choices row on the front set-back (M1-C-0097).",
    "interfaces": [
     "type BuildingClassRow (src/contract, M1-con-06): the columns this file fills",
     "data/roster/housing.json: { $table: \"roster.classes\", $defaults, rows: SourceRow[] }",
@@ -521,6 +718,16 @@
      "id": "underground",
      "what": "the 4 values of undergroundAccess.prob equal V11 §3.5.1 for both families",
      "file": "plat/packages/tables/test/rows/housing.test.ts"
+    },
+    {
+     "id": "heights",
+     "what": "33 rows with V11's eight columns; church, chapel, cathedral, cloister and burial-ground have no upper storey; the first four have a tower storey height of 450 or 600 cm and a spire factor of 0.8 or 1",
+     "file": "plat/packages/tables/test/rows/housing.test.ts"
+    },
+    {
+     "id": "conditions",
+     "what": "tower_house is the only row of this file that the choices row on class conditions (M1-C-0094) names; its cells are 1 per 15 000 from 10 000 people on; every other row equals V11",
+     "file": "plat/packages/tables/test/rows/housing.test.ts"
     }
    ],
    "exitBars": [
@@ -530,7 +737,7 @@
      "id": "T-V11-11"
     },
     {
-     "bar": "11 class rows, 32 template families and 33 heights rows, equal to V11 cell for cell",
+     "bar": "11 class rows, 32 template families and 33 heights rows, equal to V11 cell for cell, except the rows that the choices row on class conditions (M1-C-0094) names",
      "when": "here"
     },
     {
@@ -555,10 +762,30 @@
    "choices": [
     "M1-C-0052",
     "M1-C-0053",
-    "M1-C-0004"
+    "M1-C-0004",
+    "M1-C-0094",
+    "M1-C-0097"
    ],
    "checker": "Open V11 §3.5.3 and §3.6.1 beside the files and compare ten cells drawn at random, the manor override among them. Kill a planted wrong footprint order. Confirm that no row states commonness or icon.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/roster-housing.json",
+    "plat/packages/tables/test/rows/housing.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/roster/housing.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/families.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/heights.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-02",
@@ -566,12 +793,12 @@
    "sections": [
     "V11 §3.5.1 l.1397 (family defaults)",
     "V11 §3.5.2 l.1466 (the notation of the class tables)",
-    "V11 §3.5.4 l.1510 (the 14 food and drink rows)",
+    "V11 §3.5.4 l.1510 (the 15 food and drink rows and the rule of the three mills)",
     "V11 §3.5.5 l.1529 (the 38 craft rows)",
     "V11 §3.5.15 l.1766 (label and synonyms)",
     "V11 §3.6.1 l.1963 (the template families the rows extend)"
    ],
-   "builds": "Writes one data file, no code: the 52 rows of table roster.classes for food and drink (bakery, butcher, shambles, cookshop, alehouse, tavern, brewery, maltings, granary, watermill, windmill, fishmonger, vintner, grocer) and for crafts (the 38 rows of V11 §3.5.5 from smithy to workshop). Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. V11's short notation becomes cells: 1/700 is perCapita [1, 700]; >=1 is min 1; @5k is firstAtPopulation 5000; x0.4 brewery is perOther class brewery, ratio 0.4; req water is requires [water]. windmill's condition 'where no watermill site' is requires [farmland] and the tag alt.watermill, which the roster run reads as: only when the watermill's own gate fails. mint has perCapita 0 of 1 (dossier or government only). Each row extends its template family in families.json ($extends) and states only what differs; a split class (brewery, butcher, potter) states its first family only; the split is M2b's. noxious is true for the classes whose family or own delta emits smell, smoke or water at level 2 or more; the note names the nuisance. Supply edges and produces stand in supply.json of M1-cnt-12, never here. The profile deltas and the authored siting rows of V11's tables are M2b's and are not typed now. Order of the file: V11's row order. The compiler orders classes for the roster run by priority, then id. One register entry per calibratable column goes into roster-crafts.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family). Provenance: own, general with the practice for siting facts, ref: only where V11 names a reference's behaviour.",
+   "builds": "Writes one data file, no code: the 53 rows of table roster.classes for food and drink (bakery, butcher, shambles, cookshop, alehouse, tavern, brewery, maltings, granary, watermill, windmill, horsemill, fishmonger, vintner, grocer) and for crafts (the 38 rows of V11 §3.5.5 from smithy to workshop). Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. V11's short notation becomes cells: 1/700 is perCapita [1, 700]; >=1 is min 1; @5k is firstAtPopulation 5000; x0.4 brewery is perOther class brewery, ratio 0.4; req water is requires [water]. watermill, windmill and horsemill share one count, 1 per 1 500, written on the watermill row alone; the other two take [0, 1]; their requires cells (water; farmland; farmland) gate a form, never the count; there is no alt. tag. mint has perCapita 0 of 1 (dossier or government only). Each row extends its template family in families.json ($extends) and states only what differs; a split class (brewery, butcher, potter) states its first family only; the split is M2b's. noxious is true for the classes whose family or own delta emits smell, smoke or water at level 2 or more; the note names the nuisance. Supply edges and produces stand in supply.json of M1-cnt-12, never here. The profile deltas and the authored siting rows of V11's tables are M2b's and are not typed now. One exception: M1-cnt-05 types the siting rows of tannery, shambles, dyer, fuller and potter in roster/siting.json. Order of the file: V11's row order. The compiler orders classes for the roster run by priority, then id. One register entry per calibratable column goes into roster-crafts.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family). Provenance: own, general with the practice for siting facts, ref: only where V11 names a reference's behaviour.",
    "interfaces": [
     "type BuildingClassRow (src/contract, M1-con-06): the columns this file fills",
     "data/roster/crafts.json: { $table: \"roster.classes\", $defaults, rows: SourceRow[] }"
@@ -594,12 +821,12 @@
     },
     {
      "id": "count and keys",
-     "what": "exactly 14 food rows and 38 craft rows; no key shared with another roster file",
+     "what": "exactly 15 food rows and 38 craft rows; no class id with a row of its own in a second class file (after M1-cnt-01, M1-cnt-03 and M1-cnt-12)",
      "file": "plat/packages/tables/test/rows/crafts.test.ts"
     },
     {
      "id": "gates",
-     "what": "the 13 rows with a requires cell equal V11 (water, farmland, ore, fish, coast or river, timber, clay, stone)",
+     "what": "the 14 rows with a requires cell equal V11 (water, farmland, ore, fish, coast or river, timber, clay, stone)",
      "file": "plat/packages/tables/test/rows/crafts.test.ts"
     },
     {
@@ -616,6 +843,16 @@
      "id": "noxious",
      "what": "the noxious set is exactly the classes that emit smell, smoke or water at level 2 or more",
      "file": "plat/packages/tables/test/rows/crafts.test.ts"
+    },
+    {
+     "id": "mills",
+     "what": "watermill holds perCapita [1, 1500], windmill and horsemill [0, 1]; the requires cells are water, farmland and farmland; no row of the file carries a tag that begins with alt.",
+     "file": "plat/packages/tables/test/rows/crafts.test.ts"
+    },
+    {
+     "id": "conditions",
+     "what": "0 rows of this file differ from V11: the choices row on class conditions (M1-C-0094) names none of them",
+     "file": "plat/packages/tables/test/rows/crafts.test.ts"
     }
    ],
    "exitBars": [
@@ -625,7 +862,7 @@
      "id": "T-V11-11"
     },
     {
-     "bar": "52 class rows equal to V11 cell for cell",
+     "bar": "53 class rows equal to V11 cell for cell, except the rows that the choices row on class conditions (M1-C-0094) names (none in this file)",
      "when": "here"
     },
     {
@@ -638,7 +875,7 @@
     }
    ],
    "defers": [
-    "siting profiles, authored relation rows, splits and orientation -> M2b",
+    "siting profiles, the authored relation rows of every class but the five of M1-cnt-05, splits and orientation -> M2b",
     "supply weights read by the placement -> M2b"
    ],
    "dependsOn": [
@@ -648,10 +885,22 @@
    "waitsFor": [],
    "choices": [
     "M1-C-0052",
-    "M1-C-0053"
+    "M1-C-0053",
+    "M1-C-0085",
+    "M1-C-0094"
    ],
    "checker": "Compare fifteen random cells with V11 §3.5.4 and §3.5.5, the gates among them. Confirm by reading that no supply edge stands in this file. Plant a perOther cycle and see the compile name it.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/roster-crafts.json",
+    "plat/packages/tables/test/rows/crafts.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/roster/crafts.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-03",
@@ -664,7 +913,7 @@
     "V11 §3.21.2 l.3632 (the default religion row)",
     "ARCHITECTURE.md §4.2 l.6080 (the seats the government circumstance forces)"
    ],
-   "builds": "Writes three data files, no code. civic.json holds 28 rows of table roster.classes. Civic, 10: town_hall, guildhall, courthouse, prison, workhouse, archive, palace, castle, barracks, guard_post. Worship, charity, learning and health, 18: cathedral, great_temple, church, chapel, monastery, almshouse, hospital, foundling_home, cemetery, school, university, library, scriptorium, apothecary, herbalist, barber_surgeon, physician, healer. Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. The crypt cells are V11's: always for cathedral and great_temple with cryptM2 400 to 700 and 300 to 500; basement for monastery, church and chapel with their chances and areas; never elsewhere. A class only the government or a dossier brings (palace, castle, mint-like seats) has perCapita 0 of 1; town_hall also has min 1 with firstAtPopulation 5000. The castle keep takes the castle row; its footprint is the claim's. At M1 every one of these classes is built detached with one main wing. That is a reading rule of M1-plot-07, not a cell: the template family keeps V11's institution or compound arrangement, so no later milestone changes a row. government.json is table roster.government: 5 rows (crown, seigneurial, ecclesiastical, chartered_commune, merchant_oligarchy) with seat, offices, guard posts per 1 000 and barracksFrom; the villageSeat cells are typed and unread. religions.json is table roster.religions: the one row faith (worshippers 1.0, practice 0.9, clergy 10 per 1 000, church, cathedral). One register entry per calibratable column goes into roster-civic.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family).",
+   "builds": "Writes three data files, no code. civic.json holds 28 rows of table roster.classes. Civic, 10: town_hall, guildhall, courthouse, prison, workhouse, archive, palace, castle, barracks, guard_post. Worship, charity, learning and health, 18: cathedral, great_temple, church, chapel, monastery, almshouse, hospital, foundling_home, cemetery, school, university, library, scriptorium, apothecary, herbalist, barber_surgeon, physician, healer. Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. The crypt cells are V11's: always for cathedral and great_temple with cryptM2 400 to 700 and 300 to 500; basement for monastery, church and chapel with their chances and areas; never elsewhere. A class only the government or a dossier brings (palace, castle, mint-like seats) has perCapita 0 of 1; town_hall also has min 1 with firstAtPopulation 5000. Four rows carry a condition that no column holds: scriptorium is perOther monastery with ratio 0.5; guildhall keeps its rate alone, 1 per 3 000 from 2 000 people on, without the commune's factor; archive and university have perCapita 0 of 1, no firstAtPopulation and the note 'dossier only until M2b'. The castle keep takes the castle row; its footprint is CastleParts.keep. At M1 every class of the institution and compound families is built detached with one main wing. That is a reading rule of M1-plot-07, not a cell: the template family keeps V11's institution or compound arrangement, so no later milestone changes a row. government.json is table roster.government: 5 rows (crown, seigneurial, ecclesiastical, chartered_commune, merchant_oligarchy) with seat, offices, guard posts per 1 000 and barracksFrom; the villageSeat cells are typed and unread. An office may name a class that has no row yet: the head of government.json lists such classes under $landsLater. At M1 the list holds harbour_master alone, whose row comes with M3a; the item that writes the row strikes the entry. religions.json is table roster.religions: the one row faith (worshippers 1.0, practice 0.9, clergy 10 per 1 000, church, cathedral). One register entry per calibratable column goes into roster-civic.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family).",
    "interfaces": [
     "type BuildingClassRow (src/contract, M1-con-06): the columns this file fills",
     "data/roster/civic.json: rows of roster.classes",
@@ -694,7 +943,7 @@
     },
     {
      "id": "seats",
-     "what": "every seat, office seat and temple class is a live class id; every class with perCapita 0 and no dossier note is a seat or office of at least one government",
+     "what": "every seat, office seat and temple class is a live class id, or a class named in the head of the file as landing later; that list holds harbour_master alone (after M1-cnt-01, which writes tower_house); every class with perCapita 0 and no dossier note is a seat or office of at least one government",
      "file": "plat/packages/tables/test/rows/civic.test.ts"
     },
     {
@@ -706,6 +955,11 @@
      "id": "arrangement",
      "what": "the 28 rows carry no arrangement cell of their own: the family gives it",
      "file": "plat/packages/tables/test/rows/civic.test.ts"
+    },
+    {
+     "id": "conditions",
+     "what": "scriptorium, guildhall, archive and university are the only rows of this file that the choices row on class conditions (M1-C-0094) names, and they hold the cells it gives; every other row equals V11",
+     "file": "plat/packages/tables/test/rows/civic.test.ts"
     }
    ],
    "exitBars": [
@@ -715,7 +969,7 @@
      "id": "T-V11-11"
     },
     {
-     "bar": "28 class rows, 5 government rows and 1 religion row equal to V11 cell for cell",
+     "bar": "28 class rows, 5 government rows and 1 religion row equal to V11 cell for cell, except the rows that the choices row on class conditions (M1-C-0094) names",
      "when": "here"
     },
     {
@@ -729,7 +983,7 @@
    ],
    "defers": [
     "institution and compound arrangements -> M2b",
-    "armoury, mercenary_hall, training_yard, watchtower and fort -> M3a",
+    "armoury, mercenary_hall, training_yard, watchtower, fort and harbour_master -> M3a",
     "crypt rooms -> M6-P"
    ],
    "dependsOn": [
@@ -740,10 +994,29 @@
    "choices": [
     "M1-C-0052",
     "M1-C-0053",
-    "M1-C-0004"
+    "M1-C-0004",
+    "M1-C-0094"
    ],
    "checker": "Read the crypt rows against V11 §3.5.8 and the government seats against §3.21.1. Plant a seat naming a missing class and see it refused. Confirm that the arrangement cell of the family is untouched.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/roster-civic.json",
+    "plat/packages/tables/test/rows/civic.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/roster/civic.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/government.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/religions.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-04",
@@ -758,7 +1031,7 @@
     "ARCHITECTURE.md §4.7 l.8421 (emulation: one residential class per band)",
     "ARCHITECTURE.md §10.2 l.16602 (rosterMode and unemploymentThreshold)"
    ],
-   "builds": "Writes two data files, no code. households.json is table roster.households: the six bands with mean size, sd, min, max and live-in staff: squalid 3.5, 1.5, 1 to 8, 0; poor 4.0, 1.5, 1 to 9, 0; modest 4.5, 1.5, 1 to 10, 0.1; comfortable 5.0, 1.5, 2 to 11, 0.4; prosperous 6.0, 2.0, 2 to 14, 1.5; rich 8.0, 2.5, 3 to 20, 5. settings.json is table roster.settings with two named rows. Row settings: rosterMode minimiseUnemployment (ref:FTG workplace placement default), unemploymentThreshold 0.08, propagation.depth 3, placement.extensionWeight 1, detourFactor 1.3, crypt.rankShare 0.8, coverage.rosterWeight 0 with the note 'fixed at M1: the coverage option starts with its rows at M2b, then 0.5'; and three cells of our own: workforceShare 0.45 (people of working age who look for a job, per inhabitant), markets.rule 'principalOnly' (M2b flips it to the count rule) and residentialClass, one class per band: hovel, row_house, row_house, house, town_house, manor, the design's emulation form of the class mix, which M2b replaces. Row stages: plotShare.dense_core 0.62, plotShare.walled_rings 0.55, plotShare.ribbon 0.45, plotShare.suburb 0.45, yearsPerStage 50, and for each rung walledShares and ribbonShare as reference cells to ladder.json, which owns those numbers: 0.90 and 0.10 at TOWN, 0.55, 0.33 and 0.12 at CITY, 0.30, 0.30, 0.28 and 0.12 at METROPOLIS. The register entries go into roster-settings.json: detourFactor (measure at M1 by T16-4's bar, fallback a refit per rung), unemploymentThreshold and the household columns (measure at M2b, then corpus), the rest corpus at M-CAL. No row is a law: each cell can be changed without code. The three picks are the choices row M1-C-0072. A refit of the plotShare cells (M1-fit-01) or of detourFactor (M1-fit-03) is one fix round on this item.",
+   "builds": "Writes two data files, no code. households.json is table roster.households: the six bands with mean size, sd, min, max and live-in staff: squalid 3.5, 1.5, 1 to 8, 0; poor 4.0, 1.5, 1 to 9, 0; modest 4.5, 1.5, 1 to 10, 0.1; comfortable 5.0, 1.5, 2 to 11, 0.4; prosperous 6.0, 2.0, 2 to 14, 1.5; rich 8.0, 2.5, 3 to 20, 5. settings.json is table roster.settings with two named rows. Row settings: rosterMode minimiseUnemployment (ref:FTG workplace placement default), unemploymentThreshold 0.08, propagation.depth 3, placement.extensionWeight 1, detourFactor 1.3, crypt.rankShare 0.8, coverage.rosterWeight 0 with the note 'fixed at M1: the coverage option starts with its rows at M2b, then 0.5'; and three cells of our own: workforceShare 0.45 (people of working age who look for a job, per inhabitant), markets.rule 'principalOnly' (M2b flips it to the count rule) and residentialClass, one class per band: hovel, row_house, row_house, house, town_house, manor, the design's emulation form of the class mix, which M2b replaces. Row stages: plotShare.dense_core 0.62, plotShare.walled_rings 0.55, plotShare.ribbon 0.45, plotShare.suburb 0.45, yearsPerStage 50, and for each rung walledShares and ribbonShare as reference cells to ladder.json, which owns those numbers: 0.90 and 0.10 at TOWN, 0.55, 0.33 and 0.12 at CITY, 0.30, 0.30, 0.28 and 0.12 at METROPOLIS. The register entries go into roster-settings.json: detourFactor (measure at M1 by T16-4's bar, fallback a refit per rung), unemploymentThreshold and the household columns (measure at M2b, then corpus), the rest corpus at M-CAL. No row is a law: each cell can be changed without code. The three picks are the choices row M1-C-0072. The plotShare cells and detourFactor are measured by M1-fit-01 and M1-fit-03 and written once more by M1-refit-01, which takes settings.json over.",
    "interfaces": [
     "type RosterSettings and the HouseholdRow columns (src/contract, M1-con-06)",
     "data/roster/households.json: { $table: \"roster.households\", rows by band }",
@@ -794,7 +1067,7 @@
     },
     {
      "id": "classes",
-     "what": "the 6 residentialClass values are housing classes",
+     "what": "the 6 residentialClass values are housing classes (after M1-cnt-01)",
      "file": "plat/packages/tables/test/rows/households.test.ts"
     },
     {
@@ -830,10 +1103,25 @@
     "M1-C-0052",
     "M1-C-0053",
     "M1-C-0034",
-    "M1-C-0072"
+    "M1-C-0072",
+    "M1-C-0090"
    ],
    "checker": "Recompute the mean household from the band shares. Change a walled share in a copy of ladder.json and see the stages row follow it through the reference. Confirm that every number of our own has its choices row.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/roster-settings.json",
+    "plat/packages/tables/test/rows/households.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/roster/households.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/settings.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-05",
@@ -844,12 +1132,15 @@
     "V11 §3.19.3 l.3498 (the material rows)",
     "ARCHITECTURE.md §4.5 l.6874 (the typing scorer that reads the relation rows)",
     "ARCHITECTURE.md §4.8 l.8434 (tower kinds and spacing by era)",
-    "V11 §2.8 l.566 (EraRow, DistrictKindAffinity)"
+    "V11 §2.8 l.566 (EraRow, DistrictKindAffinity)",
+    "V11 §3.5.4 l.1516 (the shambles row) and §3.5.5 l.1541 to l.1561 (the tannery, fuller, dyer and potter rows)",
+    "V11 §3.3.1 l.1204 (running water: within 40 m, beyond 150 m)"
    ],
-   "builds": "Writes three data files, no code. districtKinds.json is table roster.districtKinds: 14 rows S6 can type or carry at M1: central, market, docks, riverbank, gate, castle, temple, craft, park, sprawl, suburb, shanty, harbour-market, bridgehead, and the pseudo-kind hinterland with no relation. Each scored row has label, relations as numbered groups relation.<n>.kind, .to, .withinM, .beyondM, .min, .strength, .weight, and affinity as affinity.<tag>.weight with an optional band range. A single distance D means withinM D and beyondM 3 D, linear. Hard only where V11 says so: market at its market, docks at the harbour, harbour-market at both. The two scalar rows of craft (downstream, downwind, min 0.6, weight 0.4) carry the extension marker. The tag values are the profile families of the class rows; a tag no M1 class carries is legal and scores 0. Kinds of other layers (sky, underground, village) are not typed: their rows land with their layers. era.json is table era: c12, c13, c14 and c15 with tower kinds, tower spacing, moat width, intervallum chance, paved share, lighting, fuel and timber, harbour chain, suburbRegime, aqueductM and raisedVaultM; defaultRow c14. The tower kinds of a row sum to 1. materials.json is table materials: keys stage.1, stage.2, stage.ribbon, c15.stage.1, district.docks, district.shanty, class.monumental, class.tower, class.warehouse with walls and roof weights, each summing to 1, and the class lists the three class keys stand for. The most specific key wins: class, then district, then stage. A material is colour and texture only. Structure keys and regional rows are left to their milestones. Register entries for the relation and affinity weights (measure at M2b, then corpus), the era and the material columns (corpus) go into district-kinds.json. Provenance ref:MFCG ward types and ref:FTG district rules where V11 says so, else own.",
+   "builds": "Writes four data files, no code. districtKinds.json is table roster.districtKinds: 14 rows S6 can type or carry at M1: central, market, docks, riverbank, gate, castle, temple, craft, park, sprawl, suburb, shanty, harbour-market, bridgehead, and the pseudo-kind hinterland with no relation. Each scored row has label, relations as numbered groups relation.<n>.kind, .to, .withinM, .beyondM, .min, .values, .strength, .weight, and affinity as affinity.<tag>.weight with an optional band range. A single distance D means withinM D and beyondM 3 D, linear. Hard only where V11 says so: market at its market, docks at the harbour, harbour-market at both. The two scalar rows of craft (downstream, downwind, min 0.6, weight 0.4) carry the extension marker. The tag values are the profile families of the class rows; a tag no M1 class carries is legal and scores 0. Kinds of other layers (sky, underground, village) are not typed: their rows land with their layers. roster/siting.json is one more file of table roster.classes. It holds the siting rows of five trades and nothing else, in the same numbered relation cells, one row by class id; the compiler merges it with the class's own row. tannery: 1 downstream to tag.housing, beyondM 100, soft, weight 1, with hard and weight 0 as its MFCG and FTG entries; 2 nearWater, hard; 3 extramural, soft, 0.5. shambles: 1 downstream to tag.housing, beyondM 100, soft, weight 1, extension; 2 extramural, soft, 0.5, extension. dyer: 1 nearWater, hard. fuller: 1 nearWater, hard. potter: 1 extramural, soft, 0.5, extension. V11 gives no distance for the three nearWater rows, so they take those of its need for running water: withinM 40, beyondM 150. A hard row has weight 0. tag.housing is V11's #housing: a cell value may not hold the sign #. M1-dist-03 and M1-plot-05 read these rows through M1-dist-05; the siting rows of every other class are M2b's. era.json is table era: c12, c13, c14 and c15 with tower kinds, tower spacing, moat width, intervallum chance, paved share, lighting, fuel and timber, harbour chain, suburbRegime, aqueductM and raisedVaultM; defaultRow c14. The tower kinds of a row sum to 1. materials.json is table materials: keys stage.1, stage.2, stage.ribbon, c15.stage.1, district.docks, district.shanty, class.monumental, class.tower, class.warehouse with walls and roof weights, each summing to 1, and the class lists the three class keys stand for. The most specific key wins: class, then district, then stage. A material is colour and texture only. Structure keys and regional rows are left to their milestones. Register entries for the relation and affinity weights, those of the five trades among them (measure at M2b, then corpus), the era and the material columns (corpus) go into district-kinds.json. Provenance ref:MFCG ward types and ref:FTG district rules where V11 says so, else own.",
    "interfaces": [
     "type DistrictKindRow and RelationRule (src/contract, M1-con-06)",
     "data/districtKinds.json: { $table: \"roster.districtKinds\", rows by kind }",
+    "data/roster/siting.json: { $table: \"roster.classes\", rows by class id, cells relation.<n>.* only }",
     "data/era.json: { $table: \"era\", rows by id }",
     "data/materials.json: { $table: \"materials\", rows by key }"
    ],
@@ -879,7 +1170,7 @@
     },
     {
      "id": "hard rows",
-     "what": "exactly 4 hard relations: market 1, docks 1, harbour-market 2",
+     "what": "exactly 4 hard relations in districtKinds.json: market 1, docks 1, harbour-market 2",
      "file": "plat/packages/tables/test/rows/district-kinds.test.ts"
     },
     {
@@ -890,6 +1181,11 @@
     {
      "id": "era",
      "what": "defaultRow c14 is a live key; spacing and moat ranges ordered",
+     "file": "plat/packages/tables/test/rows/district-kinds.test.ts"
+    },
+    {
+     "id": "siting",
+     "what": "siting.json has 5 rows with 8 relation groups, 3 of them hard (nearWater of tannery, dyer and fuller), and no cell outside relation.<n>.*; every row key is a live class with the family V11 gives it (after M1-cnt-02)",
      "file": "plat/packages/tables/test/rows/district-kinds.test.ts"
     }
    ],
@@ -904,8 +1200,12 @@
      "when": "here"
     },
     {
-     "bar": "0 compile failures for this file",
-     "when": "after M1-tab-01"
+     "bar": "8 siting rows of 5 classes equal to V11 §3.5.4 and §3.5.5, 0 siting rows of any other class",
+     "when": "here"
+    },
+    {
+     "bar": "0 compile failures for these files",
+     "when": "after M1-tab-01 and M1-cnt-02"
     },
     {
      "bar": "0 calibratable columns without a register entry",
@@ -915,7 +1215,8 @@
    "defers": [
     "quarter identities and the character dials -> M2b",
     "sky, underground and village kinds -> their milestones",
-    "structure material keys -> M3a"
+    "structure material keys -> M3a",
+    "the siting rows of the other classes, the rows a class inherits from its family and the supply edges as scores -> M2b"
    ],
    "dependsOn": [
     "M1-con-06",
@@ -927,8 +1228,30 @@
     "M1-C-0053",
     "M1-C-0070"
    ],
-   "checker": "Compare the craft, docks and gate rows with V11 §3.9 by eye. Plant a hard relation on the gate row and see the test fail. Check that the class lists of the material keys name live classes only.",
-   "scopeNotes": {}
+   "checker": "Compare the craft, docks and gate rows with V11 §3.9 by eye. Plant a hard relation on the gate row and see the test fail. Compare the five rows of siting.json with V11 the same way, the sign of downstream above all. After M1-cnt-01, M1-cnt-02, M1-cnt-03 and M1-cnt-12: check that the class lists of the material keys name live classes only.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/district-kinds.json",
+    "plat/packages/tables/test/rows/district-kinds.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/districtKinds.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/era.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/materials.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/siting.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-06",
@@ -1024,7 +1347,21 @@
     "M1-C-0002"
    ],
    "checker": "Resolve the arid row under MFCG by hand and compare with V11's off form. Plant an oasis chance on the cold row and see the test fail. Confirm that no water chance cell stands on any row.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/climate.json",
+    "plat/packages/tables/test/rows/climate.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/climate.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/greenery.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-07",
@@ -1033,12 +1370,13 @@
     "ARCHITECTURE.md §10.4 l.17130 (the naming engine and local names)",
     "V11 §3.20.1 l.3530 (the slices, their features and structures)",
     "V11 §3.20.2 l.3557 (guards, weights and the unguarded fallback)",
+    "V11 §3.20.5 l.3606 (the filter every slice reads) and §7 l.5119 (T-V11-15)",
     "V11 §2.8 l.637 (GrammarDef)",
     "V01 §3.7.2 l.1512 (the way-naming context)",
     "V01 §2.3 l.555 (WayNamingContext)",
     "ARCHITECTURE.md §9.6 l.16407 (uniqueness and the plain word)"
    ],
-   "builds": "Writes one data file, no code: grammar.json, the rows of the family naming.*. A row key is <slice>.<symbol>.<nn>; its cells are text (prose: our own words with #symbol# marks and the modifiers .cap, .plural, .poss and .a), an optional short form, weight, and up to three guards guard.<n>.feature, guard.<n>.op (eq, ne, in, gt, lt, has) and guard.<n>.value. Each slice also has the row <slice>.settings with start, features (the names its guards may read), radiusM 250 (how near a feature must lie), collision and plainWord. A corpus draw is the row <slice>.<symbol>.corpus with the corpus id. M1-name-01 reads the rows of a slice in key order, keeps those whose guards hold, and draws by weight. Seven slices: settlement, district, quarter, way, place, landmark and water; gates, bridges, inns, mills, halls and churches are rules of landmark under the guard kind. Structures are V11's. A settlement is root plus suffix, or root and a qualifier. A district is a head by its source (trade, anchor, power, bearing, terrain, band) and a generic. A quarter is its dominant member's head and a quarter word. A way reads class, length, shape, to, landmark, trade, band, district identity, water, slope and place: the street to a gate, the lane of a trade, a crooked lane, steps, a row, or a surname in the possessive. A church takes a dedication, an inn a sign, a hall its trade, a gate its bearing or destination, a bridge its way or bearing. Rules every slice keeps: at least one alternative without a guard; every weight above 0; at most 5 words; no feature is a strict priority. Features only later stages fill (to a square, placeOnIt, terraceIndex, raised, anchorLane) stand in the features list and no M1 rule guards on them, so their rows can be added as a declared shift. Collision: a repeated draw re-draws up to 8 attempts, then takes a distinguishing suffix from the row suffix.<nn>. A slice with no word gives plainWord, reported. Nothing is calibratable: names are never calibrated, so no register entry is written. Provenance own.",
+   "builds": "Writes one data file, no code: grammar.json, the rows of the family naming.*. A row key is <slice>.<symbol>.<nn>; its cells are text (prose: our own words with #symbol# marks and the modifiers .cap, .plural, .poss and .a), an optional short form, weight, and up to three guards guard.<n>.feature, guard.<n>.op (eq, ne, in, gt, lt, has) and guard.<n>.value. Each slice also has the row <slice>.settings with start, features (the names its guards may read), radiusM 250 (how near a feature must lie), collision and plainWord. A corpus draw is the row <slice>.<symbol>.corpus with the corpus id. M1-name-01 reads the rows of a slice in key order, keeps those whose guards hold, and draws by weight. Seven slices: settlement, district, quarter, way, place, landmark and water; gates, bridges, inns, mills, halls and churches are rules of landmark under the guard kind. Structures are V11's. A settlement is root plus suffix, or root and a qualifier. A district is a head by its source (trade, anchor, power, bearing, terrain, band) and a generic. A quarter is its dominant member's head and a quarter word. A way reads class, length, shape, to, landmark, trade, band, district identity, water, slope and place: the street to a gate, the lane of a trade, a crooked lane, steps, a row, or a surname in the possessive. A church takes a dedication, an inn a sign, a hall its trade, a gate its bearing or destination, a bridge its way or bearing. A mill takes a water name only when it is a watermill. Rules every slice keeps: at least one alternative without a guard; every weight above 0; at most 5 words; no feature is a strict priority. Features only later stages fill (to a square, placeOnIt, terraceIndex, raised, anchorLane) stand in the features list and no M1 rule guards on them, so their rows can be added as a declared shift. Collision: a repeated draw re-draws up to 8 attempts, then takes a distinguishing suffix from the row suffix.<nn>. A slice with no word gives plainWord, reported. The file also holds the row filter: about 300 single words, lower case, that no drawn name may hold. The seat writes them for this file and copies them from no list. M1-name-01 treats a name that holds one of them like a repeat and draws again. Nothing is calibratable: names are never calibrated, so no register entry is written. Provenance own.",
    "interfaces": [
     "type GrammarDef (src/contract, M1-con-06)",
     "data/naming/grammar.json: { $table: \"naming\", $defaults, rows: SourceRow[] }"
@@ -1060,7 +1398,7 @@
     },
     {
      "id": "closure",
-     "what": "every #symbol# is a rule or a corpus row of its slice; no rule is unreachable from start; no cycle without a corpus or a word",
+     "what": "every #symbol# is a rule or a corpus row of its slice; no rule is unreachable from start; no cycle without a corpus or a word (after M1-cnt-08, M1-cnt-09 and M1-cnt-13, which hold the corpora)",
      "file": "plat/packages/tables/test/rows/grammar.test.ts"
     },
     {
@@ -1077,6 +1415,16 @@
      "id": "length",
      "what": "10 000 expansions per slice with one-word stand-ins: none above 5 words",
      "file": "plat/packages/tables/test/rows/grammar.test.ts"
+    },
+    {
+     "id": "mill",
+     "what": "over 1 000 names of windmills and horse mills none uses a rule that reads water; a watermill can take one",
+     "file": "plat/packages/tables/test/rows/grammar.test.ts"
+    },
+    {
+     "id": "filter",
+     "what": "the row filter holds 280 to 320 words, single, lower case, none twice; no entry of the corpora of M1-cnt-08, M1-cnt-09 and M1-cnt-13 is one of them (once on the batch)",
+     "file": "plat/packages/tables/test/rows/grammar.test.ts"
     }
    ],
    "exitBars": [
@@ -1091,7 +1439,7 @@
     },
     {
      "bar": "100 % of symbols resolved",
-     "when": "pr"
+     "when": "after M1-cnt-08, M1-cnt-09 and M1-cnt-13"
     },
     {
      "bar": "0 compile failures for this file",
@@ -1105,7 +1453,8 @@
    ],
    "dependsOn": [
     "M1-con-06",
-    "M1-tab-03"
+    "M1-tab-03",
+    "M1-con-04"
    ],
    "waitsFor": [],
    "choices": [
@@ -1113,7 +1462,16 @@
     "M1-C-0052"
    ],
    "checker": "Expand twenty way names by hand from three contexts (a tanners' lane, a street to a gate, a lane with no feature) and read them aloud: they must be plain English. Plant an unresolved symbol and a slice with guarded rules only: both must fail.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/grammar.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/naming/grammar.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-08",
@@ -1150,7 +1508,7 @@
     },
     {
      "id": "entries",
-     "what": "no entry twice in a corpus (case folded); every entry starts with a letter, holds 1 to 3 words and no digit; every #symbol# corpus the grammar names from this file exists",
+     "what": "no entry twice in a corpus (case folded); every entry starts with a letter, holds 1 to 3 words and no digit; every #symbol# corpus the grammar names from this file exists (after M1-cnt-07)",
      "file": "plat/packages/tables/test/rows/words-places.test.ts"
     },
     {
@@ -1160,7 +1518,7 @@
     },
     {
      "id": "spelling",
-     "what": "a fixed list of 40 common misspellings is absent; entries use British spelling",
+     "what": "a fixed list of 40 common misspellings is absent; entries use British spelling; the same check covers the lists of M1-cnt-09 and M1-cnt-13 too, once on the batch",
      "file": "plat/packages/tables/test/rows/words-places.test.ts"
     }
    ],
@@ -1192,7 +1550,16 @@
     "M1-C-0052"
    ],
    "checker": "Read one hundred random roots and joined names: note any that sounds like a joke or a known place and send it back. Check the scan's report, not only its exit code. Confirm that the author's list has no block in alphabetical runs copied from a gazetteer.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/words-places.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/naming/places.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-09",
@@ -1204,7 +1571,7 @@
     "ARCHITECTURE.md §10.4 l.17183 (the base ships exactly one pack)",
     "ARCHITECTURE.md §2.9 l.3956 (the pack set of a document)"
    ],
-   "builds": "Writes two data files, no code. ways.json holds the corpora of the way slice: street.word by class (through and primary 14, secondary 16, lane 18, alley 14, quay 6, steps 6), at least 60 words together; shape.word 16 (four each for bent, curved, ring and stepped); trade.plural, one entry per M1 class that can front a street, about 90; person.surname 160, invented or common English forms, used for ways that have no feature; landmark.word 16; way.suffix 10 for the uniqueness rule. Rules: a word is ordinary English; a trade plural is the word for the people, taken from our own class labels in plain English; no surname of a living public person paired with an office; no name of a real street the author knows by that name. Each list is alphabetical and scanned in portions while it is written. packs/english-fantasy.json is the one shipped setting pack in SettingPack form: id english-fantasy, version 1.0.0, author the seat's name for itself, date, licence own, and provides, which names the grammar slices and the corpora by id with their pinning hashes left to the loader; it holds no copy of a list. rosterPatch, tablePatch, religions, ancestries, appearance and styleHints are absent. The pack is data and never code. M1-pack-01 resolves it by content hash: the hash covers the pack file and the pinning content of every slice and corpus it names, so a changed word is a new pack version and a declared shift. Every culture row reads this pack until another supplies its own corpora. The pack is shipped, so a town made with it can give a link. Provenance own; nothing is calibratable; no register entry.",
+   "builds": "Writes two data files, no code. ways.json holds the corpora of the way slice: street.word by class (through and primary 14, secondary 16, lane 18, alley 14, quay 6, steps 6, track 6, path 6), at least 60 words together; cul_de_sac reads the words of lane; shape.word 16 (four each for bent, curved, ring and stepped); trade.plural, one entry per M1 class that can front a street, about 90; person.surname 160, invented or common English forms, used for ways that have no feature; landmark.word 16; way.suffix 10 for the uniqueness rule. Rules: a word is ordinary English; a trade plural is the word for the people, taken from our own class labels in plain English; no surname of a living public person paired with an office; no name of a real street the author knows by that name. Each list is alphabetical and scanned in portions while it is written. packs/english-fantasy.json is the one shipped setting pack in SettingPack form: id english-fantasy, version 1.0.0, author the seat's name for itself, date, licence own, and provides, which names the grammar slices and the corpora by id with their pinning hashes left to the loader; it holds no copy of a list. rosterPatch, tablePatch, religions, ancestries, appearance and styleHints are absent. The pack is data and never code. M1-pack-01 resolves it by content hash: the hash covers the pack file and the pinning content of every slice and corpus it names, so a changed word is a new pack version and a declared shift. Every culture row reads this pack until another supplies its own corpora. The pack is shipped, so a town made with it can give a link. Provenance own; nothing is calibratable; no register entry.",
    "interfaces": [
     "data/naming/ways.json: { $table: \"corpora\", $defaults, rows: [{ key: corpus id, kind: \"word\" | \"place\" | \"personal\", entries: string[] }] }"
    ],
@@ -1231,17 +1598,17 @@
     },
     {
      "id": "entries",
-     "what": "no entry twice in a corpus (case folded); every entry starts with a letter, holds 1 to 3 words and no digit; every #symbol# corpus the grammar names from this file exists",
+     "what": "no entry twice in a corpus (case folded); every entry starts with a letter, holds 1 to 3 words and no digit; every #symbol# corpus the grammar names from this file exists (after M1-cnt-07)",
      "file": "plat/packages/tables/test/rows/words-ways.test.ts"
     },
     {
      "id": "pack",
-     "what": "english-fantasy parses under SettingPack; every slice and corpus it names exists; it names all of them; its size with the lists is below 2 MB gzipped",
+     "what": "english-fantasy parses under SettingPack; every slice and corpus it names exists; it names all of them; its size with the lists is below 2 MB gzipped (after M1-cnt-07, M1-cnt-08 and M1-cnt-13)",
      "file": "plat/packages/tables/test/rows/words-ways.test.ts"
     },
     {
      "id": "classes",
-     "what": "every way class a stage can write has at least 6 street words",
+     "what": "every way class a stage can write, track and path among them, has at least 6 street words; cul_de_sac answers those of lane",
      "file": "plat/packages/tables/test/rows/words-ways.test.ts"
     }
    ],
@@ -1273,7 +1640,20 @@
     "M1-C-0052"
    ],
    "checker": "Check that the pack names each corpus file once and copies none. Read forty names formed from a street word and a surname. Plant a corpus id that does not exist and see the pack refused by name.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/words-ways.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/naming/ways.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/packs/",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-10",
@@ -1290,11 +1670,11 @@
     "ARCHITECTURE.md §5.5 l.10418 (lastResort.maxAttempts)",
     "ARCHITECTURE.md §5.5 l.10466 (lastResort.budgetPer10k)"
    ],
-   "builds": "Writes eight data files, no code. settings/hood.json is table hood.constants: its one row settings with all 89 columns of V01's table at their defaults, angles in centidegrees, each column with its marker, its MFCG, FTG and NG entries where V01 gives them, and camp.reachM and the twelve access columns included. M1 reads four: name.landmarkM 50, name.tradeShare 0.3, name.curvedShare 0.3, name.bentDeg 1500. 53 columns are calibratable and take a register entry; 36 are not. settings/base.json is table base.settings: reroll.maxAdvance 3, crossing.searchBandM 120, index.gridCellM [25, 25, 10, 5, 5] for levels L0 to L4, view.zoomOutMarginStops 1, each calibratable false with the note 'fixed: a base engineering constant'; ground.plinthCm 30 and ground.skirtMaxCm 300, the two heights S11 reads; plotBounds.<treatment>.heightCm and plotBounds.gateWidthCm, which M1-plot-04 reads; tier.highMs 40 and tier.midMs 80, the two probe times of the device tier (M1-C-0077), calibratable with a register entry; lastResort.maxAttempts 2; lastResort.budgetPer10k 0 with the note 'fixed until measured: the last-resort budget run writes the first measured value', so until then any firing is over budget. settings/qualitySpend.json is table perf.qualitySpend with no row; its registry row may be empty. culture/siting.json, core.json, layout.json, ways.json and exterior.json are the five culture tables, each with the germanic row and nothing else. A numeric cell is a band [floor, ceiling]; at M1 both ends are equal, so the town's draw is taken and moves nothing until M5 widens the bands. Siting: river bank 1, crossing 1.2, harbour 0.8, lake shore 0.6; plain 1, gentle slope 1; citadel centre 0.5 or none; axis free; nuclei separation 1. Core: variants market_square and market_street, weight 0.6 and 0.4, church at the head, hall on the flank, open or hall market, no terrace. Layout: grammar street, organic 1 and radial, grid and causeway 0, growth ring, cut bent. Ways: a row per way class with depth 0 to 4, section level, no dead ends, wall gate on through and primary, widths as references to ways.json. Exterior: the germanic family, roof and facade weights of §4.14. These rows repeat what the stages already do, so a stage that reads them changes nothing.",
+   "builds": "Writes eight data files, no code. settings/hood.json is table hood.constants: its one row settings with all 89 columns of V01's table at their defaults, angles in centidegrees, each column with its marker, its MFCG, FTG and NG entries where V01 gives them, and camp.reachM and the twelve access columns included. M1 reads four: name.landmarkM 50, name.tradeShare 0.3, name.curvedShare 0.3, name.bentDeg 1500. 53 columns are calibratable and take a register entry; 36 are not. settings/base.json is table base.settings: reroll.maxAdvance 3, crossing.searchBandM 120, index.gridCellM [25, 25, 10, 5, 5] for levels L0 to L4, view.zoomOutMarginStops 1, each calibratable false with the note 'fixed: a base engineering constant'; ground.plinthCm 30 and ground.skirtMaxCm 300, the two heights S11 reads; plotBounds.<treatment>.heightCm and plotBounds.gateWidthCm, which M1-plot-04 reads; tier.highMs 40 and tier.midMs 80, the two probe times of the device tier (M1-C-0077), calibratable with a register entry; lastResort.maxAttempts 2; lastResort.budgetPer10k 0 with the note 'fixed until measured: the last-resort budget run writes the first measured value', so until then any firing is over budget. settings/qualitySpend.json is table perf.qualitySpend with no row; its registry row may be empty. culture/siting.json, core.json, layout.json, ways.json and exterior.json are the five culture tables, for the germanic culture and nothing else: culture.ways has one row for each way class (key germanic.<class>), the other four one row (key germanic). A numeric cell is a band [floor, ceiling]; at M1 both ends are equal, so the town's draw is taken and moves nothing until M5 widens the bands. Siting: river bank 1, crossing 1.2, harbour 0.8, lake shore 0.6; plain 1, gentle slope 1; citadel centre 0.5 or none; axis free; nuclei separation 1. Core: variants market_square and market_street, weight 0.6 and 0.4, church at the head, hall on the flank, open or hall market, no terrace. Layout: grammar street, organic 1 and radial, grid and causeway 0, growth ring, cut bent; s10.setbackCm is typed as 0, and no stage reads it at M1: the front set-back is the cell setbackM.front of families.json. Ways: a row per way class with depth 0 to 4, section level, no dead ends, wall gate on through and primary, widths as references to ways.json. Exterior: the germanic family, roof and facade weights of §4.14. These rows repeat what the stages already do, so a stage that reads them changes nothing.",
    "interfaces": [
     "data/settings/base.json, hood.json, qualitySpend.json: { $table, $defaults, rows: [{ key: \"settings\", ... }] }",
     "type CultureRow, CultureTableId, WayClassRow (src/contract, M1-con-06)",
-    "data/culture/<siting|core|layout|ways|exterior>.json: one row, key germanic"
+    "data/culture/<siting|core|layout|exterior>.json: one row, key germanic; data/culture/ways.json: one row for each way class, key germanic.<class>"
    ],
    "extends": [
     "@plat/tables:TableSource",
@@ -1311,7 +1691,7 @@
    "tests": [
     {
      "id": "T-V11-44",
-     "what": "(a) the four base cells equal 3, 120 m, [25, 25, 10, 5, 5] m and 1 stop and are not calibratable; terrain.json's crossing.searchBandM holds the same 120; (b) perf.qualitySpend has 0 rows and passes as an empty table",
+     "what": "(a) the four base cells equal 3, 120 m, [25, 25, 10, 5, 5] m and 1 stop and are not calibratable; terrain.json's crossing.searchBandM holds the same 120 (after M1-site-04); (b) perf.qualitySpend has 0 rows and passes as an empty table",
      "file": "plat/packages/tables/test/rows/settings.test.ts"
     },
     {
@@ -1321,7 +1701,7 @@
     },
     {
      "id": "culture",
-     "what": "each of the five tables has exactly 1 row, germanic; way widths do not increase with depth; no dead end at depth 0; every anchor is a class id",
+     "what": "culture.ways has one row for each way class, the other four tables one row, germanic; way widths do not increase with depth; no dead end at depth 0; every anchor is a class id (after M1-cnt-03 and M1-cnt-12)",
      "file": "plat/packages/tables/test/rows/settings.test.ts"
     },
     {
@@ -1366,8 +1746,22 @@
     "M1-C-0053",
     "M1-C-0077"
    ],
-   "checker": "Compare twenty hood columns with V01 §3.14, the percent and centidegree ones among them. Swap the culture key in a copy while holding the values: no digest may move. Confirm that crossing.searchBandM is 120 in both tables, and that the M0 value 300 is gone.",
-   "scopeNotes": {}
+   "checker": "Compare twenty hood columns with V01 §3.14, the percent and centidegree ones among them. Swap the culture key in a copy while holding the values: no digest may move. After M1-site-04: confirm that crossing.searchBandM is 120 in both tables, and that the M0 value 300 is gone.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/settings.json",
+    "plat/packages/tables/test/rows/settings.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/settings/",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/culture/",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-11",
@@ -1446,7 +1840,16 @@
     "M1-C-0059"
    ],
    "checker": "Read all refusal rows aloud: each must say what to do next. Plant an unlisted code in a copy of the list and see the coverage test fail. Check that no row speaks of a tool M1 does not have.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/app.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/app/",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-12",
@@ -1461,7 +1864,7 @@
     "ARCHITECTURE.md §4.2 l.6163 (need propagation reads the hard edges)",
     "ARCHITECTURE.md §4.2 l.6089 (the market class row)"
    ],
-   "builds": "Writes two data files, no code. trade.json holds 35 rows of table roster.classes. Trade, finance, lodging and entertainment, 22: market, market_hall, cloth_hall, shop, merchant_house, warehouse, moneylender, bank, money_changer, pawnshop, auction_house, assay_office, customs_house, toll_house, fair_ground, inn, coaching_inn, caravanserai, bathhouse, brothel, gambling_house, theatre. Outside, 13: farmstead, quarry, mine, lumber_camp, charcoal_burner, fishery, salt_works, claypit, apiary, sheepfold, vineyard_house, hunting_lodge, peat_works, each with outside true and its resource gate. Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. market has min 1, firstAtPopulation 10000, perCapita 1 per 12 000 beyond it and secondaryChance 0.15, as designed; the roster settings' markets.rule keeps M1 at one. farmstead takes perCapita 1 per 60 as our own stand-in for the farm table, with the note 'fixed until the farm table lands'. supply.json holds the supply and produces columns of the same table for every M1 class, so one file shows the whole web: row key the class, cells produces, producesShare, and supply.<resource>.maxDistanceM, .mode, .strength, .weight, .perConsumers, .substitutes. V11's reading rule fills what a table leaves out: soft, weight 0.6, one provider per 8 consumers, import as substitute. A hard edge has weight 0. Two edges are hard among the M1 classes: bakery needs flour, brewery needs malt. Need propagation walks only those; every soft edge waits for the placement solver. The loader merges the two files with the other roster files by row key; no cell is given twice. A resource no class produces and no site gives is one of import, and its edge says so. One register entry per calibratable column goes into roster-trade.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family). Supply distances take the item-105 line of volume 12.",
+   "builds": "Writes two data files, no code. trade.json holds 35 rows of table roster.classes. Trade, finance, lodging and entertainment, 22: market, market_hall, cloth_hall, shop, merchant_house, warehouse, moneylender, bank, money_changer, pawnshop, auction_house, assay_office, customs_house, toll_house, fair_ground, inn, coaching_inn, caravanserai, bathhouse, brothel, gambling_house, theatre. Outside, 13: farmstead, quarry, mine, lumber_camp, charcoal_burner, fishery, salt_works, claypit, apiary, sheepfold, vineyard_house, hunting_lodge, peat_works, each with outside true and its resource gate. Each class is one row keyed by its id: use, family, templateFamily, the roster columns (perCapita or perOther, min, max, firstAtPopulation, requires), outside, liveIn, shopProb, lifestyleBand, priority, drain, underground, undercity, undergroundAccess.prob by band, staff by band, distribution, significance, powers and sectors summing to 1, noxious, tags, label and synonyms. market has min 1, firstAtPopulation 10000, perCapita 1 per 12 000 beyond it and secondaryChance 0.15, as designed; the roster settings' markets.rule keeps M1 at one. Seven rows carry a condition that no column holds: market_hall is perOther market with ratio 1 and firstAtPopulation 8000; cloth_hall keeps its rate alone, 1 per 15 000 from 8 000 people on; customs_house has min 1 with firstAtPopulation 5000 and requires [harbour]; auction_house, assay_office, caravanserai and toll_house have perCapita 0 of 1, no firstAtPopulation and the note 'dossier only until M2b'. farmstead takes perCapita 1 per 60 as our own stand-in for the farm table, with the note 'fixed until the farm table lands'. supply.json holds the supply and produces columns of the same table for every M1 class, so one file shows the whole web: row key the class, cells produces, producesShare, and supply.<resource>.maxDistanceM, .mode, .strength, .weight, .perConsumers, .substitutes. V11's reading rule fills what a table leaves out: soft, weight 0.6, one provider per 8 consumers, import as substitute. A hard edge has weight 0. watermill, windmill and horsemill all produce flour, each with its own grain edge. Two edges are hard among the M1 classes: bakery needs flour, brewery needs malt. Need propagation walks only those; every soft edge waits for the placement solver. The loader merges the two files with the other roster files by row key; no cell is given twice. A resource no class produces and no site gives is one of import, and its edge says so. One register entry per calibratable column goes into roster-trade.json, in the register form of volume 12 (id cal.roster.classes.*.<column>, owner V11, method, metric, due and fallback from V11 §8's line for the column family). Supply distances take the item-105 line of volume 12.",
    "interfaces": [
     "type BuildingClassRow (src/contract, M1-con-06): the columns this file fills",
     "type SupplyEdge (src/contract, M1-con-06)",
@@ -1491,22 +1894,27 @@
     },
     {
      "id": "hard edges",
-     "what": "exactly 2 hard edges: bakery flour and brewery malt; each has a producing class of M1 (watermill or windmill; maltings)",
+     "what": "exactly 2 hard edges: bakery flour and brewery malt; each has a producing class of M1 (watermill, windmill or horsemill; maltings) (after M1-cnt-02)",
      "file": "plat/packages/tables/test/rows/trade.test.ts"
     },
     {
      "id": "web closed",
-     "what": "every resource named by an edge is produced by an M1 class, given by a site resource, or lists import as a substitute: 0 orphans",
+     "what": "every resource named by an edge is produced by an M1 class, given by a site resource, or lists import as a substitute: 0 orphans (after M1-cnt-01, M1-cnt-02 and M1-cnt-03)",
      "file": "plat/packages/tables/test/rows/trade.test.ts"
     },
     {
      "id": "disjoint",
-     "what": "no cell of supply.json stands in another roster file",
+     "what": "no cell of supply.json stands in another roster file (after M1-cnt-01, M1-cnt-02, M1-cnt-03 and M1-cnt-05)",
      "file": "plat/packages/tables/test/rows/trade.test.ts"
     },
     {
      "id": "outside",
      "what": "the 13 outside rows have outside true and every gated one its requires cell",
+     "file": "plat/packages/tables/test/rows/trade.test.ts"
+    },
+    {
+     "id": "conditions",
+     "what": "market_hall, cloth_hall, customs_house, auction_house, assay_office, caravanserai and toll_house are the only rows of this file that the choices row on class conditions (M1-C-0094) names, and they hold the cells it gives; every other row equals V11",
      "file": "plat/packages/tables/test/rows/trade.test.ts"
     }
    ],
@@ -1517,7 +1925,7 @@
      "id": "T-V11-11"
     },
     {
-     "bar": "35 class rows equal to V11 cell for cell; 2 hard supply edges",
+     "bar": "35 class rows equal to V11 cell for cell, except the rows that the choices row on class conditions (M1-C-0094) names; 2 hard supply edges",
      "when": "here"
     },
     {
@@ -1543,10 +1951,25 @@
     "M1-C-0052",
     "M1-C-0053",
     "M1-C-0009",
-    "M1-C-0073"
+    "M1-C-0073",
+    "M1-C-0094"
    ],
    "checker": "Walk the chain bread, flour, mill and the chain beer, malt, maltings by hand through the file. Plant a hard edge to a resource nothing produces and see it named. Compare ten trade rows with V11 §3.5.6.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/calibration/register/roster-trade.json",
+    "plat/packages/tables/test/rows/trade.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/roster/trade.json",
+     "from": "M1-con-06"
+    },
+    {
+     "path": "plat/packages/tables/data/roster/supply.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-cnt-13",
@@ -1582,7 +2005,7 @@
     },
     {
      "id": "entries",
-     "what": "no entry twice in a corpus (case folded); every entry starts with a letter, holds 1 to 3 words and no digit; every #symbol# corpus the grammar names from this file exists",
+     "what": "no entry twice in a corpus (case folded); every entry starts with a letter, holds 1 to 3 words and no digit; every #symbol# corpus the grammar names from this file exists (after M1-cnt-07)",
      "file": "plat/packages/tables/test/rows/words-features.test.ts"
     },
     {
@@ -1622,8 +2045,17 @@
    "choices": [
     "M1-C-0052"
    ],
-   "checker": "Read fifty inn names and fifty dedications. Look for a real saint among them. Confirm by a grep of the grammar that every corpus this file holds is used by at least one rule.",
-   "scopeNotes": {}
+   "checker": "Read fifty inn names and fifty dedications. Look for a real saint among them. After M1-cnt-07: confirm by a grep of the grammar that every corpus this file holds is used by at least one rule.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/words-features.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/naming/features.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-ink-01",
@@ -1637,7 +2069,7 @@
     "ARCHITECTURE.md §8.2 l.13861 (the contrast matrix)",
     "ARCHITECTURE.md §8.5 l.15203 (what the city band draws)"
    ],
-   "builds": "Writes ink.city.json: the head and the city band of the sheet ink, in the StyleSheet form of M1-con-03. The sheet is this file and ink.district.json joined by the loader of M1-ren-02; a member given in both is refused. Head: id ink, label 'ink', version 1.0.0, family ink, referenceBackend canvas2d, roofConstruction plain, post empty, states empty. palette: the ink column of §8.2's role values for the 14 roles M1 draws: paper and road #F7EAD3, ground #E8CFA6, court #F4DFAC, building and roof #AE947B, ink, label and wall #2D2219, water #9ABDD1, green #B4CC94, garden #C4CF96, tree #70946A, field #F5DEA0, sand #EADBB0, plank #B39B78, and grid as ink at alpha 0.25. A side map $provenance, which the sheet loader keeps apart, names the source of each role: corpus for paper and ink (the opened palette targets), own for the rest. symbols, city: wall.curtain k 3, 2 to 12 px; wall.tower twice the drawn wall; wall.gate a gap of 1.2 walls between two blocks; way.through and way.primary k 1, at least 1.5 px; way.secondary k 1, at least 1 px; way casing 0.5 px each side in paper pixels; way.pier and bridge k 1, at least 1 px; building outline 0.5 px scaled by the median footprint. order, city: slots 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20 to 24, each with its passes and the reason of the layer table. Slot 10 (projected shadows) is left out by decision and slot 4 is off. The first nine written are 1, 2, 3, 5, 6, 7, 14, 18 and 19, so the first picture can be drawn. programs, city: fill, stroke, casing and raised under-copy for each semantic; courts take ground; walls and landmarks are solid ink. The file is the ink city entry of STYLE_SOURCES (M1-con-06). Nothing is computed in the file; every number is a table value of the design. No drawing code. The tests that compute a colour difference or read the StyleSheet type stand in the test kit, because @plat/tables sees neither the renderer nor the kit; they call deltaE2000 of M1-ren-02. That item stands in the same wave: the two files are written against its signature and join the suite the day it lands.",
+   "builds": "Writes ink.city.json: the head and the city band of the sheet ink, in the StyleSheet form of M1-con-03. The sheet is this file and ink.district.json joined by the loader of M1-ren-02; a member given in both is refused. Head: id ink, label 'ink', version 1.0.0, family ink, referenceBackend canvas2d, roofConstruction plain, post empty, states empty. palette: the ink column of §8.2's role values for the 14 roles M1 draws: paper and road #F7EAD3, ground #E8CFA6, court #F4DFAC, building and roof #AE947B, ink, label and wall #2D2219, water #9ABDD1, green #B4CC94, garden #C4CF96, tree #70946A, field #F5DEA0, sand #EADBB0, plank #B39B78, and grid as ink at alpha 0.25. A side map $provenance, which the sheet loader keeps apart, names the source of each role: corpus for paper and ink (the opened palette targets), own for the rest. symbols, city: wall.curtain k 3, 2 to 12 px; wall.tower twice the drawn wall; wall.gate a gap of 1.2 walls between two blocks; wall.arches as wall.curtain, with an opening of 5 m in every 8 m, a portcullis line of 1 px across each and no opening under 3 px; wall.chain a dashed line of 1 px in ink; way.through and way.primary k 1, at least 1.5 px; way.secondary k 1, at least 1 px; way casing 0.5 px each side in paper pixels; way.pier and bridge k 1, at least 1 px; building outline 0.5 px scaled by the median footprint. order, city: slots 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20 to 24, each with its passes and the reason of the layer table. Slot 10 (projected shadows) is left out by decision and slot 4 is off. wall.arches and wall.chain stand in the slot of the wall, so the towers lie over their ends. The first nine written are 1, 2, 3, 5, 6, 7, 14, 18 and 19, so the first picture can be drawn. programs, city: fill, stroke, casing and raised under-copy for each semantic; courts take ground; walls and landmarks are solid ink. The file is the ink city entry of STYLE_SOURCES (M1-con-06). The sheet's colour values go out for the audit on the day this item lands. Nothing is computed in the file; every number is a table value of the design. No drawing code. The tests that compute a colour difference or read the StyleSheet type stand in the test kit, because @plat/tables sees neither the renderer nor the kit; they call deltaE2000 of M1-ren-02. That item stands in the same wave: the two files are written against its signature and join the suite the day it lands.",
    "interfaces": [
     "data/styles/ink.city.json: Partial<StyleSheet> with provenance: Record<Role, ProvenanceSpec>",
     "type StyleSheet, OrderSlot, PaintProgram (render/src/contract, M1-con-03)"
@@ -1669,7 +2101,7 @@
     },
     {
      "id": "palette audit",
-     "what": "no three colours within dE2000 2 of a hashed reference palette (corepack pnpm scan)",
+     "what": "0 unreviewed hits of the content scan on the file",
      "file": "plat/packages/tables/test/rows/ink-city.test.ts"
     }
    ],
@@ -1703,10 +2135,22 @@
    "waitsFor": [],
    "choices": [
     "M1-C-0003",
-    "M1-C-0055"
+    "M1-C-0055",
+    "M1-C-0088",
+    "M1-C-0070"
    ],
-   "checker": "Open the first picture and name the nine marks: paper, water, ground, casing, body, river, pier, wall, tower and gate. Recompute two contrast pairs by hand from the hex values. Plant two slots for one semantic and see the loader refuse.",
-   "scopeNotes": {}
+   "checker": "After M1-pic-01: open the first picture and name the nine marks: paper, water, ground, casing, body, river, pier, wall and gate. Recompute two contrast pairs by hand from the hex values. Plant two slots for one semantic and see the loader refuse.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/ink-city.test.ts",
+    "plat/packages/testkit/test/tables/styles/ink-city.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/styles/ink.city.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-ink-02",
@@ -1719,7 +2163,7 @@
     "ARCHITECTURE.md §9.4 l.16295 (the halo)",
     "ARCHITECTURE.md §13.7 l.21044 (O12 (a): 7 px stands)"
    ],
-   "builds": "Writes ink.district.json: the district band of the sheet ink and its label styles, the second part of the sheet ink.city.json begins. It restates no head member and no palette role. symbols, district: building outline 0.5 px paper width; plot line 0 px, off, so the owner's overlay can turn it on later; wall.curtain k 3, 2 to 12 px; wall.tower twice the drawn wall, never below the model diameter; wall.gate a gap between two blocks of twice the wall; way bodies k 1 with at least 1.5 px for through and primary and 1 px for every other class; casing 0.5 px each side; pier and bridge k 1, at least 1 px; boundary treatments at most half the outline weight; entrance ticks off until buildings have entrances. order, district: the city slots with these changes: slot 9 places yard parts, courts and greens by role; slot 13 draws footprints with outlines; slot 17 draws boundary treatments; the wall and tower slots stay above the buildings. programs, district: a fill in building and an outline in ink for each footprint; courts take court, gardens garden; the raised under-copy keeps its offset 0.4 m east and 1.0 m south with the class ratios landmark 2, farmstead 0.6, else 1, clamped to 0.3 to 2.5 px. labels (both bands): face 'plat-label', small-caps cut absent, haloPx 1.5, leaders small, floorsPx: district, quarter, water and castle 7 px cap height; landmark, gate and way 6 px; the area range ends at 14 px and region labels at 18 px; letter spacing 0.15 em for area labels. The 7 px default stands until the owner picks from the 6, 7 and 8 px strip. Nothing is drawn by code here and nothing is measured. Symbol sizes are the same in every town, so a wall always reads as a wall. The tests that compute a colour difference or read the StyleSheet type stand in the test kit, call deltaE2000 of M1-ren-02 and join the suite the day that item lands.",
+   "builds": "Writes ink.district.json: the district band of the sheet ink and its label styles, the second part of the sheet ink.city.json begins. It restates no head member and no palette role. symbols, district: building outline 0.5 px paper width; plot line 0 px, off, so the owner's overlay can turn it on later; wall.curtain k 3, 2 to 12 px; wall.tower twice the drawn wall, never below the model diameter; wall.gate a gap between two blocks of twice the wall; wall.arches and wall.chain as at the city band; way bodies k 1 with at least 1.5 px for through and primary and 1 px for every other class; casing 0.5 px each side; pier and bridge k 1, at least 1 px; boundary treatments at most half the outline weight; entrance ticks off: buildings have their entrance in the data from M1-plot-08 on, and the marks come with M2b. order, district: the city slots with these changes: slot 9 places yard parts, courts and greens by role; slot 13 draws footprints with outlines; slot 17 draws boundary treatments; the wall and tower slots stay above the buildings. programs, district: a fill in building and an outline in ink for each footprint; courts take court, gardens garden; the raised under-copy keeps its offset 0.4 m east and 1.0 m south with the class ratios landmark 2, farmstead 0.6, else 1, clamped to 0.3 to 2.5 px. labels (both bands): face 'plat-label', small-caps cut absent, haloPx 1.5, leaders small, floorsPx: district, quarter, water and castle 7 px cap height; landmark, gate and way 6 px; the area range ends at 14 px and region labels at 18 px; letter spacing 0.15 em for area labels. The 7 px default stands without a pick. M1-look-01 shows the strip of 6, 7 and 8 px before the first golden; a pick made before the freeze is a fix round on this cell. A colour value of this file that the city sheet does not hold goes out for the audit in the same way as those of M1-ink-01. Nothing is drawn by code here and nothing is measured. Symbol sizes are the same in every town, so a wall always reads as a wall. The tests that compute a colour difference or read the StyleSheet type stand in the test kit, call deltaE2000 of M1-ren-02 and join the suite the day that item lands.",
    "interfaces": [
     "data/styles/ink.district.json: Partial<StyleSheet> { symbols, order, programs, labels, raised }",
     "type LabelStyle (render/src/contract, M1-con-03)"
@@ -1781,10 +2225,21 @@
     "M1-C-0003",
     "M1-C-0006",
     "M1-C-0023",
-    "M1-C-0060"
+    "M1-C-0060",
+    "M1-C-0091"
    ],
    "checker": "Look at the district picture of M1-ren-10: single footprints with thin outlines, walls over buildings, no plot lines. Lower a floor to 5 px in a copy and see the test fail. Check the under-copy ratios against §8.2.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/tables/test/rows/ink-district.test.ts",
+    "plat/packages/testkit/test/tables/styles/ink-district.test.ts"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/styles/ink.district.json",
+     "from": "M1-con-06"
+    }
+   ]
   },
   {
    "id": "M1-site-01",
@@ -1797,7 +2252,7 @@
     "ARCHITECTURE.md §6.1 l.10640 (the concerns water.coast and water.islands)",
     "ARCHITECTURE.md §2.3 l.1030 (heights and the range check)"
    ],
-   "builds": "The closed-outline routine and its first two users, coast and islands. Pure functions; M1-site-06 commits the faces. closedOutline(spec, stream): (1) the base line: two arms from a point beside the town toward two frame edges, each with 3 to 5 control points whose lateral offset comes from its shape row, joined by the kernel's centripetal curve; or a closed curve of a template or of given radii. (2) Displace every 10 m sample along its normal by warped fBm of the detail row, plus its bays, under an envelope that falls to 0.3 within 800 m of the town. (3) Clamp the displacement to 0.8 of the distance to the base shape's sampled medial axis on that side. (4) Resample at 20 m, two corner-cutting passes. (5) F-OUTLINE: when the ring touches itself, clamp again at half, then repair by the kernel's non-zero union; the part holding the town keeps the id, a land loop above 2 000 m2 is an islet, a water loop above 1 000 m2 a pond, a smaller one is absorbed; each is reported. The routine always returns a ring. coastPlan places the base line on the request's bearing at 0.12 to 0.28 of the shorter side from the centre, by intent bay, headland, straight, fjord or islands. islandPlans gives closed rings in the sea, at least 40 m from each other and the shore. coupleCoast lowers the raster on the sea side by distance times 0.03 to at most 20 m below sea level, raises every land cell within two cells of the shore to sea level + 10 cm and holds every sea cell at or below sea level - 10 cm, so no land lies below the sea inside the frame. Draws: water.coast on the town root: point, arm one, arm two, bays, noise; islands on water.islands, one block per island. Cells: outline.arm, outline.shape.*, outline.detail.*, outline.template.*, coast.* and island.* of terrain.json. Work is charged to the outline counter, one per sample. A non-finite request or a bearing without a frame edge is refused E_OUT_OF_RANGE. A test with a nightly size takes it from tierSize.",
+   "builds": "The closed-outline routine and its first two users, coast and islands. Pure functions; M1-site-06 commits the faces. closedOutline(spec, stream): (1) the base line: two arms from a point beside the town toward two frame edges, each with 3 to 5 control points whose lateral offset comes from its shape row, joined by the kernel's centripetal curve; or a closed curve of a template or of given radii. (2) Displace every 10 m sample along its normal by warped fBm of the detail row, plus its bays, under an envelope that falls to 0.3 within 800 m of the town. (3) Clamp the displacement to 0.8 of the distance to the base shape's sampled medial axis on that side, and for an open arm to 0.8 of the distance to the facing arm or the frame. Two arms that face each other share the distance between them, half each, so together they never use more than 0.8 of it. (4) Resample at 20 m, two corner-cutting passes. (5) F-OUTLINE: when the ring touches itself, clamp again at half, then repair by the kernel's non-zero union; the part holding the town keeps the id, a land loop above 2 000 m2 is an islet, a water loop above 1 000 m2 a pond, a smaller one is absorbed; each is reported. The routine always returns a ring. coastPlan places the base line on the request's bearing at 0.12 to 0.28 of the shorter side from the centre, by intent bay, headland, straight, fjord or islands. islandPlans gives closed rings in the sea, at least 40 m from each other and the shore. coupleCoast lowers the raster on the sea side by distance times 0.03 to at most 20 m below sea level, raises every land cell within two cells of the shore to sea level + 10 cm and holds every sea cell at or below sea level - 10 cm, so no land lies below the sea inside the frame. Draws: water.coast on the town root: point, arm one, arm two, bays, noise; islands on water.islands, one block per island. Cells: outline.arm, outline.shape.*, outline.detail.*, outline.template.*, coast.* and island.* of terrain.json. Work is charged to the outline counter, one per sample. A non-finite request or a bearing without a frame edge is refused E_OUT_OF_RANGE. A test with a nightly size takes it from tierSize.",
    "interfaces": [
     "src/coast/outline.ts: closedOutline(spec: OutlineSpec, frame: Frame, cells: OutlineCells, stream: Stream): KernelResult<OutlineResult>",
     "src/coast/types.ts: type OutlineTemplateId = \"star\" | \"star_round\" | \"street_strip\" | \"plaza_frame\" | \"disc\" | \"d_shape\" | \"lozenge\" | \"crescent\" | \"spindle\"",
@@ -1855,6 +2310,11 @@
      "file": "plat/packages/site/test/coast/outline.test.ts"
     },
     {
+     "id": "facing arms",
+     "what": "two arms that face each other never cross, for any noise draw: 80 m apart with the noise at its greatest value toward the other arm at every sample, and 1 000 drawn noises at the jagged row, 0 crossings",
+     "file": "plat/packages/site/test/coast/outline.test.ts"
+    },
+    {
      "id": "streams",
      "what": "the islands' count moves no coast vertex; two runs byte-identical; another seed differs",
      "file": "plat/packages/site/test/coast/streams.test.ts"
@@ -1889,14 +2349,21 @@
     "charter outlines -> M-W1"
    ],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "choices": [
-    "M1-C-0071"
+    "M1-C-0071",
+    "M1-C-0096"
    ],
    "checker": "Look at ten coasts, two per intent, drawn by the test's SVG helper: bays are bays and no outline looks like noise. Kill the mutant that skips the clamp and the one that absorbs a large loop silently. Check that the raster and the ring agree at a cliff.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/site/src/coast/",
+    "plat/packages/site/test/coast/",
+    "plat/packages/testkit/test/site/coast/"
+   ]
   },
   {
    "id": "M1-site-02",
@@ -2007,7 +2474,8 @@
     "dated water surfaces -> M-W0h"
    ],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "choices": [
@@ -2016,7 +2484,17 @@
     "M1-C-0071"
    ],
    "checker": "Draw one delta, one braided river and one lake chain and look: arms widen toward the sea only by their share, and the islet reads as land. Plant a cut list that misses the channel's banks and see the cut test fail. Check that the 50 unmoved seeds are truly compared by digest.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/site/src/lakes/",
+    "plat/packages/site/test/lakes/",
+    "plat/packages/testkit/test/site/lakes/",
+    "plat/packages/site/src/delta/",
+    "plat/packages/site/test/delta/",
+    "plat/packages/testkit/test/site/delta/",
+    "plat/packages/site/src/hydro/",
+    "plat/packages/site/test/hydro/"
+   ]
   },
   {
    "id": "M1-site-03",
@@ -2109,7 +2587,8 @@
     "the harbour basin, gate and road -> M1-sit-06, in this milestone"
    ],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
    "choices": [
@@ -2117,7 +2596,15 @@
     "M1-C-0071"
    ],
    "checker": "Overlay the classes on two coasts and look: bays are the sandy parts. Swap left and right in the curvature sign: a test must die. Confirm that the setback of a cliff plot and of a field on it come from the table.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/site/src/banks/",
+    "plat/packages/site/test/banks/",
+    "plat/packages/testkit/test/site/banks/",
+    "plat/packages/site/src/harbour/",
+    "plat/packages/site/test/harbour/",
+    "plat/packages/testkit/test/site/harbour/"
+   ]
   },
   {
    "id": "M1-site-04",
@@ -2223,8 +2710,21 @@
     "M1-C-0044",
     "M1-C-0071"
    ],
-   "checker": "Look at one hillshade per relief class: a spur and a ravine must be seen, and the centre stays buildable. Change 120 back to 300: a test must fail here and in M1-cnt-10. Kill the mutant that draws fewer uniforms on plain ground.",
-   "scopeNotes": {}
+   "checker": "Look at one hillshade per relief class: a spur and a ravine must be seen, and the centre stays buildable. Change 120 back to 300: a test must fail here, and in M1-cnt-10 too once both items are in the tree. Kill the mutant that draws fewer uniforms on plain ground.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/site/src/terrain/",
+    "plat/packages/site/test/terrain/"
+   ],
+   "restates": [
+    "plat/packages/layout/test/backbone/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/terrain.json",
+     "from": "M1-tab-03"
+    }
+   ]
   },
   {
    "id": "M1-site-05",
@@ -2268,7 +2768,7 @@
    "tests": [
     {
      "id": "T111-2",
-     "what": "300 seeds on each of the 9 non-arid climate rows: 0 oases; on the arid row with the toggle on: 100 %, each a water body with a spring",
+     "what": "300 seeds on each of the 9 non-arid climate rows (after M1-cnt-06): 0 oases; on the arid row with the toggle on: 100 %, each a water body with a spring",
      "file": "plat/packages/testkit/test/site/oasis/conformance.test.ts"
     },
     {
@@ -2323,12 +2823,23 @@
     "contour, hachure and grass marks are drawn -> M2b"
    ],
    "dependsOn": [
-    "M1-con-01"
+    "M1-con-01",
+    "M1-site-04"
    ],
    "waitsFor": [],
-   "choices": [],
+   "choices": [
+    "M1-C-0071"
+   ],
    "checker": "Turn the oasis off and on for one arid seed and compare everything outside the pond. Look at the contour picture of a cliff coast. Kill the mutant that takes the draws when no oasis is planned.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/site/src/oasis/",
+    "plat/packages/site/test/oasis/",
+    "plat/packages/testkit/test/site/oasis/",
+    "plat/packages/site/src/contours/",
+    "plat/packages/site/test/contours/",
+    "plat/packages/testkit/test/site/contours/"
+   ]
   },
   {
    "id": "M1-site-06",
@@ -2465,19 +2976,35 @@
     "M1-site-03",
     "M1-site-04",
     "M1-site-05",
-    "M1-con-08"
+    "M1-con-08",
+    "M1-cnt-06",
+    "M1-wl-00"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0029",
     "M1-C-0044",
     "M1-C-0010",
-    "M1-C-0063"
+    "M1-C-0063",
+    "M1-C-0062"
    ],
    "checker": "Open the pictures of the ten sites at CITY and name the water in each. Move the call of coupleCoast after the rivers and see which test dies. Grep for datumCm outside readers.ts. Confirm that a wedge face has no owner after S1.",
    "scopeNotes": {},
    "restates": [
     "plat/bench/test/site/"
+   ],
+   "owns": [
+    "plat/packages/site/src/sone/",
+    "plat/packages/site/test/sone/",
+    "plat/packages/testkit/test/site/sone/",
+    "plat/packages/site/src/water/",
+    "plat/packages/site/test/water/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/site/src/contract/stubs/sone.ts",
+     "from": "M1-con-08"
+    }
    ]
   },
   {
@@ -2534,7 +3061,10 @@
    "dependsOn": [
     "M1-site-06"
    ],
-   "waitsFor": []
+   "waitsFor": [],
+   "owns": [
+    "plat/packages/testkit/test/site/configurations/"
+   ]
   },
   {
    "id": "M1-blu-01",
@@ -2552,7 +3082,7 @@
     "ARCHITECTURE.md §4.13 l.9773 (EP-02 and EP-03)",
     "ARCHITECTURE.md §4.12 l.9714 (the product registry the router reads)"
    ],
-   "builds": "S0 as one pure function from a request to a blueprint with nothing left on auto, and its slot. routeRequest: a population picks the rung whose band holds it (lower bound in, upper out, 120 000 in); a named rung without a population takes its target; an area or a building count is turned into a population by the ladder row. LadderRouter.route answers { product, rung }: with no village product registered, fewer than 1 500 people give a TOWN of 1 500 with a requestedVsBuilt row; above 120 000 the cap, reported; a request that carries a dossier below 1 500 is refused E_RUNG_UNAVAILABLE. A named rung against a population outside its band: the population wins, reported. The frame is siteFrame's at the request's aspect, 0.5 to 2; a value outside is clamped and reported. autoFeatures takes uniforms from one stream, blueprint.features on the town root, always all and always in this order, whatever is set: coast, river, lake, oasis, castle, castle on the enceinte, temple, harbour, shanty, greens, moat, geology, relief, sewers. A set toggle ignores its uniform. The oasis chance is 0 off an arid climate row; on one it is 0.35, doubled and capped at 0.9 when no water was drawn. The harbour row is read only with a coast or a river. Relief weights 0.35, 0.35, 0.2, 0.1. Sewers: true at CITY and METROPOLIS, where off only hides them, reported; at TOWN clamp(0.05 + 0.25 (P - 1500) / 8500 + 0.30 wealth, 0, 0.60); a missing toggle reads auto. Sky islands and the undercity resolve to none. The slot writes blueprint, features and the culture key (cultureOf, one call). Each resolved value goes to autoResolved with its reason; each request changed goes to requestedVsBuilt. ladder.json gains, with one version step, the features.* cells on the three rung rows and a row relief with weights and geology chances: the design's s0.features table, kept in this file at M1. Harbour, coast, castle and moat chances are our own picks, registered as calibratable, and stand in the choices row M1-C-0068 for the owner. Until M1-sit-07 lands S3 knows the CITY frame alone, so this item files CITY pictures and prints the frame record at the other rungs.",
+   "builds": "S0 as one pure function from a request to a blueprint with nothing left on auto, and its slot. routeRequest: a population picks the rung whose band holds it (lower bound in, upper out, 120 000 in); a named rung without a population takes its target; an area or a building count is turned into a population by the ladder row. LadderRouter.route answers { product, rung }: with no village product registered, fewer than 1 500 people give a TOWN of 1 500 with a requestedVsBuilt row; above 120 000 the cap, reported; a request that carries a dossier below 1 500 is refused E_RUNG_UNAVAILABLE. A named rung against a population outside its band: the population wins, reported. The frame is siteFrame's at the request's aspect, 0.5 to 2; a value outside is clamped and reported. autoFeatures takes uniforms from one stream, blueprint.features on the town root, always all and always in this order, whatever is set: coast, river, lake, oasis, castle, castle on the enceinte, temple, harbour, shanty, greens, moat, geology, relief, sewers. A set toggle ignores its uniform. The oasis chance is 0 off an arid climate row; on one it is 0.35, doubled and capped at 0.9 when no water was drawn. On an arid climate row river, lake and coast read that row's cells water.river, water.lake and water.coast; an absent cell reads the feature table. The harbour row is read only with a coast; a harbour asked for on a river or lake is still answered. Relief weights 0.35, 0.35, 0.2, 0.1. Sewers: true at CITY and METROPOLIS, where off only hides them, reported; at TOWN clamp(0.05 + 0.25 (P - 1500) / 8500 + 0.30 wealth, 0, 0.60); a missing toggle reads auto. Sky islands and the undercity resolve to none. The slot writes blueprint, features and the culture key (cultureOf, one call). Each resolved value goes to autoResolved with its reason; each request changed goes to requestedVsBuilt. ladder.json gains, with one version step, the features.* cells on the three rung rows and a row relief with weights and geology chances: the design's s0.features table, kept in this file at M1. Harbour, coast, castle and moat chances are our own picks, registered as calibratable, and stand in the choices row M1-C-0068 for the owner. Until M1-sit-07 lands S3 knows the CITY frame alone, so this item files CITY pictures and prints the frame record at the other rungs.",
    "interfaces": [
     "data/ladder.json features.* at TOWN, CITY, METROPOLIS (our own picks, calibratable): coast 0.25, 0.30, 0.35; river 0.60, 0.70, 0.80; lake 0.08; castle 0.40, 0.60, 0.80; castleOnEnceinte 0.50; temple 0.60, 0.90, 1; harbour 0.70, 0.85, 0.95; shanty 0.10; greens 0.50; moat 0.20, 0.35, 0.50. Row relief: weights and P(soluble), P(volcanic) by class as §4.2 S1 (10) gives them",
     "src/blueprint/route.ts: LadderRouter { route(population: number): { product: \"base\"; rung: BaseRung; population: number; clamped: \"floor\" | \"cap\" | null } }; routeRequest(size, hasDossier: boolean, tables: TableView): KernelResult<RoutedRequest>",
@@ -2622,6 +3152,11 @@
      "file": "plat/packages/testkit/test/layout/blueprint/features.test.ts"
     },
     {
+     "id": "dry water",
+     "what": "a fixture row of an arid climate that sets water.river 0.2, water.lake 0.05 and water.coast 0.1: the three features come at these rates, within 3 standard errors on 1 000 seeds; the same row without the cells gives the rates of the feature table",
+     "file": "plat/packages/testkit/test/layout/blueprint/features.test.ts"
+    },
+    {
      "id": "frame",
      "what": "aspect 0.5, 1 and 2 at each target: area within 0.1 % of the ladder's; 3 is clamped to 2 and reported",
      "file": "plat/packages/layout/test/blueprint/frame.test.ts"
@@ -2671,7 +3206,9 @@
    "dependsOn": [
     "M1-con-08",
     "M1-con-07",
-    "M1-tab-03"
+    "M1-tab-03",
+    "M1-cnt-05",
+    "M1-cnt-06"
    ],
    "waitsFor": [],
    "choices": [
@@ -2682,7 +3219,22 @@
    "checker": "Draw the picture at the three rungs and at aspect 0.5 and 2 and look at the frames. Kill the mutant that skips a uniform when its toggle is set and the one that clamps silently. Read the report of a request for 900 people: it must say what was built instead.",
    "scopeNotes": {
     "canals": "named only to say they are absent"
-   }
+   },
+   "owns": [
+    "plat/packages/layout/src/blueprint/",
+    "plat/packages/layout/test/blueprint/",
+    "plat/packages/testkit/test/layout/blueprint/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/tables/data/ladder.json",
+     "from": "M1-tab-03"
+    },
+    {
+     "path": "plat/packages/layout/src/contract/stubs/blueprint.ts",
+     "from": "M1-con-08"
+    }
+   ]
   },
   {
    "id": "M1-cul-01",
@@ -2695,9 +3247,9 @@
     "ARCHITECTURE.md §6.1 l.10630 (the concern registry and its culture row)",
     "ARCHITECTURE.md §2.4 l.1097 (Way.section)"
    ],
-   "builds": "The one place that turns a town's culture into cell values. cultureOf(blueprint, tables, stream), the contract's function, yields the town's one key: the dossier's or blueprint's word, else germanic. S0's slot calls it once and commits the key; every stage reads the committed key and never a culture's name or a culture table. cultureCells(key, tables, stream) gives the cells behind the key. resolveCulture reads the row of that key in each of the five tables: siting, core, layout, ways, exterior. M1 has the key germanic alone. A key without a row (any of the other eleven, or mixed) reads the default row and is reported once as an unmapped culture; it is never refused, because a dossier may name it. cultureBands(rows, stream) draws the town's value of every numeric band once: one uniform per band cell in the fixed order table, row key, cell key, on the concern culture keyed by the town root at stage S0; value = floor + u (ceiling - floor). Weighted variants (the core template) take one uniform per table, picked by cumulative weight. At M1 every band has equal ends, so the draws are taken and every value is its floor; when M5 widens a band no other draw moves. CultureCells is frozen: key, region (western), and the drawn cells by table. It is memoised by the view's hash, the key and the seed; it is derived and never written into the document. The subtlety law is held by a test, not by this code: swapping the key while the rows hold the same values changes no digest. The module charges no counter and has no error but an unknown table id, which the loader refuses. The report gets one autoResolved line: the culture and the region. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "builds": "The one place that turns a town's culture into cell values. cultureOf(blueprint, tables, stream), the contract's function, yields the town's one key: the dossier's or blueprint's word, else germanic. S0's slot calls it once and commits the key; every stage reads the committed key and never a culture's name or a culture table. cultureCells(key, tables, stream) gives the cells behind the key. resolveCulture reads the rows of that key in the five tables: one row each in siting, core, layout and exterior, and one row for each way class in ways. M1 has the key germanic alone. A key without a row (any of the other eleven, or mixed) reads the default row and is reported once as an unmapped culture; it is never refused, because a dossier may name it. cultureBands(rows, stream) draws the town's value of every numeric band once: one uniform per band cell in the fixed order table, row key, cell key, on the concern culture keyed by the town root at stage S0; value = floor + u (ceiling - floor). Weighted variants (the core template) take one uniform per table, picked by cumulative weight. At M1 every band has equal ends, so the draws are taken and every value is its floor; when M5 widens a band no other draw moves. CultureCells is frozen: key, region (western), and the drawn cells by table. It is memoised by the view's hash, the key and the seed; it is derived and never written into the document. The subtlety law is held by a test, not by this code: swapping the key while the rows hold the same values changes no digest. The module charges no counter and has no error but an unknown table id, which the loader refuses. The report gets one autoResolved line: the culture and the region. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
    "interfaces": [
-    "src/culture/resolve.ts: resolveCulture(view: TableView, key: CultureKey): { rows: Readonly<Record<CultureTableId, CultureRow>>; mapped: boolean }",
+    "src/culture/resolve.ts: resolveCulture(view: TableView, key: CultureKey): { rows: Readonly<Record<CultureTableId, readonly CultureRow[]>>; mapped: boolean }",
     "src/culture/bands.ts: cultureBands(rows, stream: Stream): CultureBands",
     "src/culture/index.ts: cultureOf(blueprint: Blueprint, tables: TableView, stream: Stream): CultureKey, the body of the contract's stub; cultureCells(key: CultureKey, tables: TableView, stream: Stream): CultureCells",
     "src/culture/types.ts: interface CultureCells { readonly key: CultureKey; readonly region: \"western\"; readonly siting; readonly core; readonly layout; readonly ways; readonly exterior }"
@@ -2724,7 +3276,7 @@
    "tests": [
     {
      "id": "culture 1",
-     "what": "the cells-only bar: a second key whose five rows copy germanic's gives the same cells and, in the town suite, the same digest on 12 seeds",
+     "what": "the cells-only bar: a second key whose rows in the five tables copy germanic's gives the same cells and, in the town suite, the same digest on 12 seeds",
      "file": "plat/packages/testkit/test/content/culture/swap.test.ts"
     },
     {
@@ -2769,14 +3321,27 @@
    ],
    "dependsOn": [
     "M1-con-07",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-10",
+    "M1-kern-01"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0016"
    ],
    "checker": "Copy the germanic row under another key, run one town with each and compare digests. Widen one band in a copy and see the value move while every other cell stays. Kill the mutant that draws only when the ends differ.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/content/src/culture/",
+    "plat/packages/content/test/culture/",
+    "plat/packages/testkit/test/content/culture/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/content/src/contract/stubs/culture.ts",
+     "from": "M1-con-07"
+    }
+   ]
   },
   {
    "id": "M1-ros-01",
@@ -2792,10 +3357,10 @@
     "ARCHITECTURE.md §6.1 l.10646 (the concern roster)",
     "ARCHITECTURE.md §13.2 l.19097 (the prefix property)"
    ],
-   "builds": "The roster of a town from its population, as a run that only ever adds. runRoster(input) advances a virtual population v from 10 in steps of 10 to the request's population. At each step, in this order: (1) households are added until their expected members, the band's mean size, reach v: household n takes its band from the band shares by largest remainder, so no draw decides a count; its real size is drawn when it is housed; (2) for each class in priority order, then id, the target is computed: perCapita, or perOther times the other class's count, floored; at least min once v reaches firstAtPopulation; at most max; 0 when a site gate fails (requires against the site's resource shares) or an alt. tag's class has its own gate open; one building is added for each missing; (3) under minimiseUnemployment, when job seekers without a job exceed 8 % of the seekers, the class with the largest weighted job gap gets one building. Jobs come from the staff ranges, seekers from workforceShare. Classes that perOther names come first; a cycle is refused by the compiler. Government seats and offices, the temple of the default religion and the principal market enter at v = 10 with ordinal 0, so they stand at every size. Every building is a RosterMember: the contract's RosterEntry (cls, ordinal, band) with appearsAt and shop; its draws are keyed roster/<class>/<ordinal>, so the third smithy is the same smithy in any larger town. manifestAt(run, P) keeps the entries with appearsAt <= P; the run for 9 000 is the head of the run for 20 000. The even economy mix shifts nothing at M1; the shift is a factor of 1 in the target formula. The economy, dossier members and a host's own content enter later through the same input record. Work: one count per class per step on the roster counter; past its limit the run stops, reports the population reached and fills the rest with housing. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
+   "builds": "The roster of a town from its population, as a run that only ever adds. runRoster(input) advances a virtual population v from 10 in steps of 10 to the request's population. At each step, in this order: (1) households are added until their expected members, the band's mean size, reach v: household n takes its band from the band shares by largest remainder, so no draw decides a count; its real size is drawn when it is housed; (2) for each class in priority order, then id, the target is computed: perCapita, or perOther times the other class's count, floored; at least 1, and at least min, once v reaches firstAtPopulation; 0 before v reaches it; at most max; 0 when a site gate fails (requires against the site's resource shares); one building is added for each missing; (3) under minimiseUnemployment, when job seekers without a job exceed 8 % of the seekers, the class with the largest weighted job gap gets one building. Jobs come from the staff ranges, seekers from workforceShare. The first member at firstAtPopulation is one building and not a new rate: the second comes when the rate gives two. A class whose firstAtPopulation is 0 has no such gate: its rate and its min count from the start. The market is left out of the rule, because second markets come with M2b. Mills: the shared count, the rate of the watermill row read without its gate, gives the number of mills. Mill number n draws its form on roster/watermill/<n> with equal chance among the open forms; its ordinal is its place inside the class it takes (0, 1, 2 without a gap), so the prefix rule holds. No form open: no mill, and one line that flour is brought in. The run's input carries three yes/no answers: mill seat, open wind, work stock. Classes that perOther names come first; a cycle is refused by the compiler. Government seats and offices, the temple of the default religion and the principal market enter at v = 10 with ordinal 0, so they stand at every size. An office whose class has no row is left out and reported once. Every building is a RosterMember: the contract's RosterEntry (cls, ordinal, band) with appearsAt and shop; its draws are keyed roster/<class>/<ordinal>, so the third smithy is the same smithy in any larger town. manifestAt(run, P) keeps the entries with appearsAt <= P; the run for 9 000 is the head of the run for 20 000. The even economy mix shifts nothing at M1; the shift is a factor of 1 in the target formula. The economy, dossier members and a host's own content enter later through the same input record. Work: one count per class per step on the roster counter; past its limit the run stops, reports the population reached and fills the rest with housing. Its tests read M1 rows through sourceView; the shipped view comes with M1-tab-02.",
    "interfaces": [
     "src/roster/run.ts: runRoster(input: RosterRunInput): KernelResult<RosterRun>",
-    "src/roster/types.ts: interface RosterRunInput { population; rung; tables: TableView; gates: Readonly<Record<string, boolean>>; government; streamOf: (cls: string, ordinal: number) => Stream; limit }; interface RosterRun { members: readonly RosterMember[]; households: readonly HouseholdBand[]; upTo: number; unemployed: number }",
+    "src/roster/types.ts: interface RosterRunInput { population; rung; tables: TableView; gates: Readonly<Record<string, boolean>>; mills: { readonly millSeat: boolean; readonly openWind: boolean; readonly workStock: boolean }; government; streamOf: (cls: string, ordinal: number) => Stream; limit }; interface RosterRun { members: readonly RosterMember[]; households: readonly HouseholdBand[]; upTo: number; unemployed: number }",
     "src/roster/targets.ts: classTargets(v: number, counts, rows, gates): Map<string, number>",
     "src/roster/manifest.ts: manifestAt(run: RosterRun, population: number): RosterRun"
    ],
@@ -2836,12 +3401,17 @@
     },
     {
      "id": "gates",
-     "what": "no water: 0 tanneries, 0 watermills, windmills instead; no farmland: 0 windmills and a line that flour is brought in",
+     "what": "no water: 0 tanneries, 0 watermills and the same number of mills; no form open: 0 mills and the line that flour is brought in; all three open: about a third each over 1 000 mill numbers",
+     "file": "plat/packages/content/test/roster/gates.test.ts"
+    },
+    {
+     "id": "first member",
+     "what": "prison, 1 per 25 000 from 5 000 people on: 0 at 4 990, 1 at 5 000 and at 25 000, 2 at 50 000",
      "file": "plat/packages/content/test/roster/gates.test.ts"
     },
     {
      "id": "seats",
-     "what": "each of the 5 governments forces its seats at every rung; exactly 1 principal market and 0 secondary ones",
+     "what": "each of the 5 governments forces its seats at every rung; a port town under merchant_oligarchy: the office harbour_master is left out and reported once; exactly 1 principal market and 0 secondary ones",
      "file": "plat/packages/content/test/roster/seats.test.ts"
     },
     {
@@ -2891,15 +3461,28 @@
    ],
    "dependsOn": [
     "M1-con-07",
-    "M1-tab-01"
+    "M1-tab-01",
+    "M1-cnt-01",
+    "M1-cnt-02",
+    "M1-cnt-03",
+    "M1-cnt-04",
+    "M1-cnt-12"
    ],
    "waitsFor": [],
    "choices": [
     "M1-C-0063",
-    "M1-C-0009"
+    "M1-C-0009",
+    "M1-C-0085",
+    "M1-C-0090",
+    "M1-C-0095"
    ],
    "checker": "Print the rosters at 5 000 and 20 000 people and read them: do the counts of bakers, inns and churches look like a town. Kill the mutant that draws the band of a household and the one that adds the class with the smallest job gap. Resume a run from the middle and compare bytes.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/content/src/roster/",
+    "plat/packages/content/test/roster/",
+    "plat/packages/testkit/test/content/roster/"
+   ]
   },
   {
    "id": "M1-ros-02",
@@ -2913,7 +3496,7 @@
     "V11 §3.7.2 l.2202 (produces and supply)",
     "ARCHITECTURE.md §13.8 l.21106 (T88-1: empty staged rows change nothing)"
    ],
-   "builds": "Turns the roster into the demand the later stages read, and fills S2's slot. propagateNeeds(run, input): for every class with a hard supply edge, count the providers in the manifest: classes that produce the resource or one of its substitutes, a site resource whose gate passes, or import where the edge admits it. Needed providers = consumers divided by perConsumers, rounded up. Where the count falls short, the producing class of highest priority (ties by id) gets its next building through its own ordinal, appearing at the step where the shortfall arose. Walk breadth first, at most propagation.depth (3) steps, classes in id order; a class met twice is not walked again. A resource nothing gives is reported as brought in. Additions depend only on the prefix, so the prefix property of M1-ros-01 holds for the result. Outside classes are demanded with the town and kept as rows of Demand flagged outside. No M1 stage sites them; the report says how many stand unsited, and they take no plot from the town. plotQuotas: demand in plots n(class, band, stage). A housing plot holds one household; its class is the settings' class of the band. A workplace's band is its lifestyle band. Each class and band is split over the stages by the walled and ribbon shares with largest remainders, ties to the earlier stage, so the sum over stages equals the demand exactly. stageLandM2 = sum of n times the plot area at the band's centre, scaled by the rung, divided by plotShare of the stage's regime. Institutions larger than a plot take their claim's area. demandOf gives the contract's rows (class, band, count, outside) in roster order. runProgramme joins roster, propagation, demand and quotas; s2Slot reads blueprint, features, resources, culture and creation, and writes roster, demand and quota, each under its own key. prefixAssignments of the creation prefix are counted in the demand before the roster run and stand in it as fixed rows. The staged dossier rows are read as empty and move nothing. Work: the demand counter, one per edge visit and per quota cell.",
+   "builds": "Turns the roster into the demand the later stages read, and fills S2's slot. propagateNeeds(run, input): for every class with a hard supply edge, count the providers in the manifest: classes that produce the resource or one of its substitutes, a site resource whose gate passes, or import where the edge admits it. Needed providers = consumers divided by perConsumers, rounded up. Where the count falls short, the producing class of highest priority (ties by id) gets its next building through its own ordinal, appearing at the step where the shortfall arose. Walk breadth first, at most propagation.depth (3) steps, classes in id order; a class met twice is not walked again. A resource nothing gives is reported as brought in. Additions depend only on the prefix, so the prefix property of M1-ros-01 holds for the result. Outside classes are demanded with the town and kept as rows of Demand flagged outside. No M1 stage sites them; the report says how many stand unsited, and they take no plot from the town. plotQuotas: demand in plots n(class, band, stage). A housing plot holds one household; its class is the settings' class of the band. A workplace's band is its lifestyle band. Each class and band is split over the stages by the walled and ribbon shares with largest remainders, ties to the earlier stage, so the sum over stages equals the demand exactly. stageLandM2 = sum of n times the plot area at the band's centre, scaled by the rung, divided by plotShare of the stage's regime. Institutions larger than a plot take their claim's area. demandOf gives the contract's rows (class, band, count, outside) in roster order. runProgramme joins roster, propagation, demand and quotas; s2Slot reads blueprint, features, resources, culture and creation, and writes roster, demand and quota, each under its own key. s2Slot fills the three answers from the requires gates at M1 (water; farmland; farmland). A mill added for need takes its form the same way. The gate harbour, which only customs_house asks for, is the blueprint's harbour answer. prefixAssignments of the creation prefix are counted in the demand before the roster run and stand in it as fixed rows. The staged dossier rows are read as empty and move nothing. Work: the demand counter, one per edge visit and per quota cell.",
    "interfaces": [
     "src/demand/needs.ts: propagateNeeds(run: RosterRun, input: RosterRunInput): { run: RosterRun; report: PropagationReport }",
     "src/demand/quotas.ts: plotQuotas(run: RosterRun, stages: StageRowRef, tables: TableView): PlotQuota; stageLandM2(quotas, tables, rung): number[]",
@@ -2948,7 +3531,7 @@
    "tests": [
     {
      "id": "chain",
-     "what": "brewery to maltings and bakery to mill fixtures: the missing provider is added at the step of the shortfall; without water or farmland flour is reported as brought in",
+     "what": "brewery to maltings and bakery to mill fixtures: the missing provider is added at the step of the shortfall; with neither water nor farmland no mill is added and flour is reported as brought in; a mill added for need draws its form among the open ones",
      "file": "plat/packages/content/test/demand/needs.test.ts"
     },
     {
@@ -3015,7 +3598,8 @@
     "sites, fields and yields of the outside classes -> M2b",
     "the class mix and joined plots in the land estimate -> M2b",
     "secondary markets -> M2b",
-    "dossier counts and import shares -> M-SF"
+    "dossier counts and import shares -> M-SF",
+    "the tests for a mill seat with a fall, open wind and work stock -> M2b, with the sites of the outside classes"
    ],
    "dependsOn": [
     "M1-con-07",
@@ -3025,10 +3609,22 @@
    "waitsFor": [],
    "choices": [
     "M1-C-0009",
-    "M1-C-0082"
+    "M1-C-0082",
+    "M1-C-0085"
    ],
-   "checker": "Take one CITY demand and add the plots of three classes by hand across the stages. Remove the mill's row in a copy and read the report: flour must be named. Kill the mutant that rounds each stage on its own.",
-   "scopeNotes": {}
+   "checker": "Take one CITY demand and add the plots of three classes by hand across the stages. Remove the three mill rows in a copy and read the report: flour must be named. Kill the mutant that rounds each stage on its own.",
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/content/src/demand/",
+    "plat/packages/content/test/demand/",
+    "plat/packages/testkit/test/content/demand/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/content/src/contract/stubs/demand.ts",
+     "from": "M1-con-07"
+    }
+   ]
   },
   {
    "id": "M1-ros-03",
@@ -3130,7 +3726,8 @@
     "joined and split dwellings -> M2b"
    ],
    "dependsOn": [
-    "M1-con-07"
+    "M1-con-07",
+    "M1-cnt-04"
    ],
    "waitsFor": [],
    "choices": [
@@ -3138,7 +3735,18 @@
     "M1-C-0009"
    ],
    "checker": "Take one block and match its households to its doors by hand. Delete the shortfall list in a mutant: a test must die. Re-make a building on its plot and see that the household ids stand.",
-   "scopeNotes": {}
+   "scopeNotes": {},
+   "owns": [
+    "plat/packages/content/src/households/",
+    "plat/packages/content/test/households/",
+    "plat/packages/testkit/test/content/households/"
+   ],
+   "takesOver": [
+    {
+     "path": "plat/packages/content/src/contract/stubs/households.ts",
+     "from": "M1-con-07"
+    }
+   ]
   }
  ]
 }

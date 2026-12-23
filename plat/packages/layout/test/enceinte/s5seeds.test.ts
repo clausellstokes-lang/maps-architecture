@@ -8,12 +8,14 @@
 //   Q88) and its coarse seed 1 (Q88's seed 1 under R12-5's switch: a graze's two shore points 19 cm apart): each now
 //   commits through S5.
 // * The later rungs' class (J264 (2), N-64 (4)'s J238 (1) proof in C-0474): the stage-2 boundary as given (M0-c-04's
-//   picked boundary) does not keep clear of the core — enceinte:1, or the plaza — so no trace `aroundAll` of it can, and
-//   only an open stretch anchored on the previous enceinte (M1: `traceBase`'s `aroundStage`, notBuilt('M1'); §5.2's
-//   anchor rung) would: relief-60 default seeds 1 (Q88) and 31, coarse 20, 44 and 67 (31 – 67 reaching S5 since the
-//   round's S3 fix), RIVER from the north 900 ha seeds 1 and 6 (KI-10, R-30). Each is
-//   refused, typed, the message pinned verbatim (J263 Q6). These seeds are REPORTED to M0-c-04 too (its boundary).
-// THE COST: 15 derivations, each through S5 15 s – 7 min at one worker on this machine (relief-60's S1 and S5 the most);
+//   picked boundary) does not keep clear of the core — enceinte:1, or the plaza — or touches itself, so no trace
+//   `aroundAll` of it can, and only an open stretch anchored on the previous enceinte (M1: `traceBase`'s `aroundStage`,
+//   notBuilt('M1'); §5.2's anchor rung) would. Round S6 pinned seven refusals here; M0-c-04 S5's held enclosure (C-0475
+//   (2)) no longer hands the trace a boundary through stage 1's wall and all seven COMMIT (Q202; the same on the tree
+//   before round S7): relief-60 default seeds 1 (Q88) and 31, coarse 20, 44 and 67, RIVER from the north 900 ha seeds 1
+//   and 6 (KI-10, R-30) are pinned as commits since round S7 (C-0556). The class keeps relief-60 default seed 42 (S7's
+//   census: the one F-WALL refusal of its 415 derivations), refused, typed, the message pinned verbatim (J263 Q6).
+// THE COST: 16 derivations, each through S5 15 s – 12 min at one worker on this machine (relief-60's S1 and S5 the most);
 // at reduced strength (PLAT_FUZZ_RUNS set) only the RIVER 900 ha cells run.
 import { describe, expect, it } from 'vitest';
 import { stageText, STAGES, type KernelResult, type Seed } from '@plat/kernel';
@@ -72,16 +74,14 @@ const COMMITS: readonly { name: string; bp: BaseBlueprint; seeds: readonly numbe
   { name: 'RIVER_BLUEPRINT (Q46: 3, 4 S5 F-WALL; 5 S3 F-WALL)', bp: RIVER_BLUEPRINT, seeds: [3, 4, 5], reduced: false },
   { name: 'the relief-60 site spike, default (N-33, Q88: seed 2)', bp: RELIEF_60, seeds: [2], reduced: false },
   { name: 'the relief-60 site spike, coarse (Q88: seed 1; e-06 S5 F-WALL)', bp: RELIEF_60, seeds: [1], reduced: false, coarse: true },
+  // Round S6's later-rung refusals, commits since M0-c-04 S5 (C-0475 (2); Q202).
+  { name: 'the relief-60 site spike, default (Q202: S5 F-WALL, later rungs, until C-0475 (2))', bp: RELIEF_60, seeds: [1, 31], reduced: false },
+  { name: 'the relief-60 site spike, coarse (Q202: S5 F-WALL, later rungs, until C-0475 (2))', bp: RELIEF_60, seeds: [20, 44, 67], reduced: false, coarse: true },
+  { name: 'RIVER from the north 900 ha (KI-10, R-30; Q202: S5 F-WALL, later rungs, until C-0475 (2))', bp: RIVER_N, seeds: [1, 6], reduced: false },
 ];
 
 const LATER_RUNGS: readonly { name: string; bp: BaseBlueprint; seed: number; detail: string; coarse?: boolean }[] = [
-  { name: 'the relief-60 site spike, default, seed 1 (Q88)', bp: RELIEF_60, seed: 1, detail: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)" },
-  { name: 'the relief-60 site spike, default, seed 31 (S3 F-WALL before the round, e-06 S3; S5 now)', bp: RELIEF_60, seed: 31, detail: "F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)" },
-  { name: 'the relief-60 site spike, coarse, seed 20 (S3 F-WALL before the round; S5 now)', bp: RELIEF_60, seed: 20, detail: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)", coarse: true },
-  { name: 'the relief-60 site spike, coarse, seed 44 (S3 F-WALL before the round; S5 now)', bp: RELIEF_60, seed: 44, detail: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)", coarse: true },
-  { name: 'the relief-60 site spike, coarse, seed 67 (S3 F-WALL before the round; S5 now)', bp: RELIEF_60, seed: 67, detail: "F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)", coarse: true },
-  { name: 'RIVER from the north 900 ha, seed 1 (KI-10; R-30)', bp: RIVER_N, seed: 1, detail: "F-WALL: the trace crosses the core after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)" },
-  { name: 'RIVER from the north 900 ha, seed 6 (KI-10; R-30)', bp: RIVER_N, seed: 6, detail: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)" },
+  { name: 'the relief-60 site spike, default, seed 42 (C-0474 (i); the S7 census)', bp: RELIEF_60, seed: 42, detail: "F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)" },
 ];
 
 describe('F-WALL\'s M0 steps: the S5 sources that commit (Q46, N-33; C-0474)', () => {
@@ -95,16 +95,19 @@ describe('F-WALL\'s M0 steps: the S5 sources that commit (Q46, N-33; C-0474)', (
         const v = out.model.kernel.view({ layer: 'ground', part: 0 }, 1);
         const owners = new Set(v.faces().map((f) => v.owner(f) ?? ''));
         for (const o of ['wall_strip:1-inner', 'wall_strip:1-outer']) expect(owners.has(o), o).toBe(true);
-      }, 900_000);
+      }, 1_800_000);
     }
   }
 });
 
-describe('F-WALL\'s later rungs (M1): the stage-2 boundary as given meets the core — refused, typed, verbatim (RL2; J263 Q6; C-0474)', () => {
-  for (const cell of FULL ? LATER_RUNGS : []) {
+// At reduced strength (PLAT_FUZZ_RUNS set) the describe is skipped AS A UNIT (Q185, M0-c-02 S7; C-0556): it registers the
+// same cases, each skipped, so a plain `vitest run` of the file or the folder finds its tests and passes — never an
+// empty suite (`passWithNoTests: false`); at full strength the same cases run.
+describe.runIf(FULL)('F-WALL\'s later rungs (M1): the stage-2 boundary as given meets the core — refused, typed, verbatim (RL2; J263 Q6; C-0474)', () => {
+  for (const cell of LATER_RUNGS) {
     it(`${cell.name}: S5 refused E_SELF_INTERSECT, the message naming notBuilt('M1')`, () => {
       const out = throughS5(cell.bp, cell.seed, cell.coarse === true);
       expect(out.refusal).toEqual({ code: 'E_SELF_INTERSECT', detail: cell.detail });
-    }, 900_000);
+    }, 1_800_000);
   }
 });

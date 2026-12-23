@@ -5,7 +5,7 @@
   "lanes": ["build/M0-a-14", "build/M0-a-14-fix1", "build/M0-a-14-fix-s1", "build/M0-a-14-fix-s2", "build/M0-a-14-consolidate-1", "build/M0-a-14-fix-s3", "build/M0-a-14-fix-s4", "session/shape-rows-1", "session/old-texts-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T04:13:16.566Z",
+  "date": "2026-12-23T04:05:19.243Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/invariants/", "plat/packages/kernel/test/invariants/"],
   "counts": { "created": 12, "changed": 1, "unchanged": 0, "deleted": 0 },
