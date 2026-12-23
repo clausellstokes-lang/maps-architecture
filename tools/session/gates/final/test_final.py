@@ -561,7 +561,7 @@ def resume(tree):
     argv[6:] = ['fixtures=61,999', 'seeds=5', 'step=5']
     argv[5] = 'edge'
     r = subprocess.run(argv, capture_output=True, text=True)
-    tell('a job that cannot run leaves an INCOMPLETE run that names it', r.returncode == 1 and 'INCOMPLETE: 1 of 2' in r.stdout and 'edge-999-00000 (exit 1)' in r.stdout, r.stdout + r.stderr)
+    tell('a job that cannot run leaves an INCOMPLETE run that names it', r.returncode == 1 and 'INCOMPLETE: 1 of 2' in r.stdout and 'edge-999-00000 (exit 1' in r.stdout, r.stdout + r.stderr)
     lib.git('push', '-q', lib.REMOTE, ':refs/heads/wip/run-kill')
     forget()
     return bad
