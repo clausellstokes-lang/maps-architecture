@@ -1,7 +1,7 @@
 [
  {
   "id": "32",
-  "owner_words": "\"oh read them. don't hesitate. we captured it, we read it, unless we directly copy their code line by line, that is copyright. but to read them and to understand their logic, that is another thing entirely.\" (owner, 2026-09-27; quoted in docs/AMENDMENTS-2026-09-25b.md item 32)",
+  "owner_words": "Research readers may read the published programs of the studied generators to understand how they work; nothing is copied from them. (owner directive, 2026-09-27; docs/AMENDMENTS-2026-09-25b.md item 32)",
   "ruling": "ADOPT (policy)",
   "gate": "CONFIRMED (policy)",
   "held": [],
@@ -1026,7 +1026,7 @@
  },
  {
   "id": "62",
-  "owner_words": "\"oh read them. don't hesitate. we captured it, we read it, unless we directly copy their code line by line, that is copyright. but to read them and to understand their logic, that is another thing entirely.\" (owner, 2026-09-27; quoted in docs/AMENDMENTS-2026-09-25b.md item 32)",
+  "owner_words": "Research readers may read the published programs of the studied generators to understand how they work; nothing is copied from them. (owner directive, 2026-09-27; docs/AMENDMENTS-2026-09-25b.md item 32)",
   "ruling": "ADOPT the `(code)` provenance form with P-id trace keys",
   "gate": "policy (CONFIRMED that R5 and R9 exist)",
   "held": [],

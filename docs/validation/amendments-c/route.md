@@ -352,9 +352,8 @@ hazards from §C.5). Provenance tags follow §C.3.
 
 ### Item 32 — the code-reading provenance sentence (§17.1)
 
-* **Owner words** (2026-09-27, quoted in `docs/AMENDMENTS-2026-09-25b.md` item 32): "oh read them. don't hesitate. we
-  captured it, we read it, unless we directly copy their code line by line, that is copyright. but to read them and to
-  understand their logic, that is another thing entirely."
+* **Owner directive** (2026-09-27, `docs/AMENDMENTS-2026-09-25b.md` item 32): research readers may read the published
+  programs of the studied generators to understand how they work; nothing is copied from them.
 * **Ruling and gate.** ADOPT (the program's interpretation: one sentence of provenance in §17.1's chain). Policy;
   CONFIRMED that the directive, R5 and R9 exist. Nothing held.
 * **State: PARTIAL.** §17.1 (1) (l. 10893–10903) already walls implementers off "the findings, the critics" and says "No

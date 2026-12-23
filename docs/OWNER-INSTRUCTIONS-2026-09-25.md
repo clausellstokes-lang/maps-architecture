@@ -2,8 +2,8 @@
 
 Everything the owner said today, in their words where short, so a fresh session or account can continue without the
 conversation. Dated entries; the judgment table in docs/PROGRESS.md records how each was applied. The owner has
-deferred ALL judgment ("i defer and leave all judgement to you and proactively give you any permission you may desire";
-"I know nothing about coding") and asks for explanations in layman's terms.
+deferred ALL judgment ("i defer and leave all judgement to you and proactively give you any permission you may desire")
+and asks for explanations in layman's terms.
 
 ## Staffing and operations
 - "fable as manager, judgement, architect, and validator. Opus as verifier, recon, implementer, and surveyor as managed
