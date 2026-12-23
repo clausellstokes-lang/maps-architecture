@@ -19,7 +19,7 @@ Base 5a0b6558; `seams-4a.diff` also applies on seams-1.
 
 **No map moves.** Three small flat and three small river towns, S1 to S6: equal arena digests before and after. `tables.hash` moves.
 
-## (b) the switch: `seams-4b.diff`, base 2d9b3dad
+## (b) the switch: `seams-4b.diff`, base 2d9b3dad WITH seams-7.diff on it
 
 `rings` absent now reads 'drawn'. `{ walls: 2, growth: 1.6 }` gives the land of the old row to the last bit at every size a test uses (3, 6, 12, 20, 30, 40, 50, 60, 90, 160, 220 ha), so a test that asks for it keeps its old town.
 
@@ -55,8 +55,11 @@ Base 5a0b6558; `seams-4a.diff` also applies on seams-1.
 - What it costs: no face of the six is squalid or poor any more, where C-0034 wanted the infill tried at EVERY band. In towns with one wall it was so before too.
 - Outside the last wall the ramp says little: a face there runs on to the frame and its centroid with it.
 
-**Runs, with the rings drawn.** Layout: siting, growth, enceinte, backbone, districts, pipeline, but for the files below. Testkit: ladders rungs (four files), layout, edge/repins. Bench: site, fusion, fusion-ng, determinism, plan-first, ladder-coverage. The last run: 366 of 373 green; one of the seven was mended after it (stagework, 6 of 6), the other six are on the list of named towns. Types, lint and the word scan are clean.
+**The share outside (child FR's K/seams-k.diff, its live half), in the patch.** `stages.rings` draws a third number, after the two that stood: `outsideShare` [0.05, 0.25] of ladder.json's CITY. The walls of seeds 1 to 8 stand where they stood and the walled land does not move; `rings` given by hand without `outside` keeps 0.12, so every test that asks for the old split still has its old town. §6.1's row and concerns.json say three uniforms. The determinism bench's size file takes `outside` too. FR's hunks went in as they were; mine are the size file, its test and two comments.
+Run with it: siting, s5ab growth, boundary, spawn, stage1, s5cd capacity, city, prune, districts/stage and testkit's bar-1: 281 of 299 green, the 18 red ones all on the list of named towns; tables, kernel's registry and rng tests, rings, fixture and the size file 399 of 399. Whole type check, lint and scan clean.
+
+**Runs, with the rings drawn, before the two pieces above.** Layout: siting, growth, enceinte, backbone, districts, pipeline, but for the files below. Testkit: ladders rungs (four files), layout, edge/repins. Bench: site, fusion, fusion-ng, determinism, plan-first, ladder-coverage. The last run: 366 of 373 green; one of the seven was mended after it (stagework, 6 of 6), the other six are on the list of named towns. Types, lint and the word scan are clean.
 **Not run on this patch.** layout: held, held-coarse, site, q173 (growth/s5ab), q173sites, s5seeds, s3seeds (enceinte): they ask for the old split and get the old land to the last bit. growth/s5ab/bar-1 (flat CITY with the drawn rings): stopped unfinished, so NOBODY HAS SEEN IT. testkit: the edge matrix whole, crosshost, constructive, oracles, ladders/coverage, lifecycle and chain. testkit kernel/dmath.kat ran into its 5 s limit twice on the busy machine and was not run alone.
 **bench/test/site/summary.test.ts** is red as after every shift: the stored summary wants a new run.
 
-**Laying it.** It is written on 2d9b3dad. On M0-c-01 S9's tree (a1205096) one file does not: test/siting/levelset.test.ts, where that round wrote the same lines. The change there is one of sense: the land of stage 1 is `s.site.land.stagesHa[0]`, not 137.5 ha.
+**Laying it.** It is written on 2d9b3dad with seams-7.diff laid first (both write golden.json, concerns.json and §6.1). On M0-c-01 S9's tree (a1205096) one file does not: test/siting/levelset.test.ts, where that round wrote the same lines. The change there is one of sense: the land of stage 1 is `s.site.land.stagesHa[0]`, not 137.5 ha.
