@@ -445,6 +445,28 @@
     "build/M0-a-09-fix-s24",
     "check/M0-a-09-close-s24"
    ]
+  },
+  {
+   "letter": "FW",
+   "session": "session_01FE9mEwednRcU8eTTSWBdYB",
+   "branch": "wip/child-b02s4",
+   "created": "2026-12-23T01:17:50Z",
+   "round": "M0-b-02 S4 (the planner's inner loops on scalars, bit for bit; one line; a loan of one test file with its support in plat/bench/test/bentcut/, M0-b-04's; bound J857 @ a753e37d, this seat's own branch; fable check; no root moves)",
+   "lanes": [
+    "build/M0-b-02-fix-s4",
+    "check/M0-b-02-close-s4"
+   ]
+  },
+  {
+   "letter": "FX",
+   "session": "session_01FE9mExCoYhiiWztrM9N5h4",
+   "branch": "wip/child-d04s5",
+   "created": "2026-12-23T01:17:53Z",
+   "round": "M0-d-04 S5 (the level digest's upkeep with at most half the work; the model tree's doors closed while a batch is open, Q245's rest; two lines; bound J857 @ a753e37d; fable check; no root moves)",
+   "lanes": [
+    "build/M0-d-04-fix-s5",
+    "check/M0-d-04-close-s5"
+   ]
   }
  ],
  "runs": [
