@@ -6,7 +6,7 @@
 // whole-arena sweep) must catch each one, count it once, and name it with its input's index. Negative controls: the
 // same runs with nothing planted count nothing.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { isVertexLive, outgoing } from '@plat/kernel';
+import { buffer, isVertexLive, outgoing, type LatticePoint } from '@plat/kernel';
 import { lp } from './support.js';
 import { fuzzGuarded, fuzzPrimitive, loadOracles, runFuzz, type FuzzPrimitive } from '@plat/testkit';
 
@@ -217,5 +217,40 @@ describe('a planted throw, a planted hang and a planted self-intersecting output
       const r = runFuzz(name, 12);
       expect([name, r.crashes, r.hangs, r.invalid, r.failed]).toEqual([name, 0, 0, 0, 0]);
     }
+  });
+});
+
+describe('an edge under minEdge: lawful in a second try’s result, told by a replay, and in no other (M0-a-08’s hardening round S6)', () => {
+  it('the inputs whose overlay is refused — offsetFace 634, buffer 815 — give a valid result', { timeout: 120_000 }, () => {
+    for (const [name, first] of [['offsetFace', 634], ['buffer', 815]] as const) {
+      const r = runFuzz(name, 1, { first, timeoutMs: 100_000 });
+      expect(r.failures, name).toEqual([]);
+      expect([r.ok, r.invalid], name).toEqual([1, 0]);
+    }
+  });
+
+  it('the exact pass’s result planted where the overlay commits is held to minEdge', { timeout: 120_000 }, () => {
+    const exact: typeof buffer = (c, w, j, e) => buffer(c, w, j, e, { by: 'exact' });
+    const r = runFuzz('buffer', 40, { plant: { buffer: exact } });
+    expect(r.invalid).toBeGreaterThan(0);
+    for (const f of r.failures) expect(f.reason).toContain('edge below minEdge');
+    // the same plant on the refused input is that input's own result
+    expect(runFuzz('buffer', 1, { first: 815, timeoutMs: 100_000, plant: { buffer: exact } }).invalid).toBe(0);
+  });
+
+  it('a short edge planted in a committed offsetFace’s result is caught', { timeout: 120_000 }, () => {
+    const cut = (primitive: string, value: unknown): unknown => {
+      if (primitive !== 'offsetFace') return value;
+      const [[a, b, ...rest], ...others] = value as LatticePoint[][];
+      return [[a, { x: a.x + Math.sign(b.x - a.x), y: a.y + Math.sign(b.y - a.y) }, b, ...rest], ...others];
+    };
+    const clean = runFuzz('offsetFace', 20);
+    const r = runFuzz('offsetFace', 20, { plant: { result: cut } });
+    expect(clean.invalid).toBe(0);
+    expect(r.invalid).toBe(clean.ok);
+    for (const f of r.failures) expect(f.reason).toContain('edge below minEdge');
+    // nor does it pass with the overlay's warnings taken off it, which is how a second try's result looks
+    const silent = runFuzz('offsetFace', 20, { plant: { service: (name, x) => (name === 'offsetFace' && x.ok ? { ok: true, value: cut(name, x.value), warnings: [] } : x) } });
+    expect(silent.invalid).toBe(clean.ok);
   });
 });
