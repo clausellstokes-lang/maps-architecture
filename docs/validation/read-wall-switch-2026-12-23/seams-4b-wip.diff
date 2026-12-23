@@ -414,3 +414,101 @@ index 01c00a2f..c234ed3a 100644
      }
    });
  
+diff --git a/plat/packages/testkit/src/edge/chain.ts b/plat/packages/testkit/src/edge/chain.ts
+index 1a8b9d8e..ae1b4223 100644
+--- a/plat/packages/testkit/src/edge/chain.ts
++++ b/plat/packages/testkit/src/edge/chain.ts
+@@ -53,6 +53,12 @@ export const CHAIN_ORDER: readonly ChainStage[] = Object.freeze(['S1', 'S3', 'S4
+ /** S5's sub-stages (§4.1's S5 row). */
+ export type S5Sub = 'S5a' | 'S5b' | 'S5c' | 'S5d';
+ 
++/**
++ * Two walls between which the walled land grew 1.6 times, on every frame of the matrix whatever the seed draws (Q293): its
++ * cells plant at stage 2 and at the ribbon after it, and on 6 ha a larger growth leaves a first wall of 1 to 2 ha.
++ */
++export const TWO_WALLS = Object.freeze({ walls: 2, growth: 1.6 } as const);
++
+ /**
+  * The small flat frame (C-0273 (4)): CITY, 30 ha of frame at aspect 1, 6 ha walled — the smallest frame on which the
+  * base's stage-2 trace stands on every seed surveyed (on 12 ha, F-WALL refuses stage 2's trace on about half the seeds,
+@@ -63,6 +69,7 @@ export const SMALL_FLAT: BaseBlueprint = Object.freeze({
+   site: Object.freeze({ relief: 'plain' as const, river: null }),
+   terrain: 'flat',
+   walledHa: 6,
++  rings: TWO_WALLS,
+ }) as BaseBlueprint;
+ 
+ /** The mid flat frame: CITY, 120 ha, 40 ha walled — S5b lays a main road at stage 2 and S5c grows from seeds at stage 1. */
+@@ -71,6 +78,7 @@ export const MID_FLAT: BaseBlueprint = Object.freeze({
+   site: Object.freeze({ relief: 'plain' as const, river: null }),
+   terrain: 'flat',
+   walledHa: 40,
++  rings: TWO_WALLS,
+ }) as BaseBlueprint;
+ 
+ /** The small river frame: the small flat frame with M0-x-04's river (from the west, no mouth) on the base terrain. */
+@@ -79,6 +87,7 @@ export const SMALL_RIVER: BaseBlueprint = Object.freeze({
+   site: Object.freeze({ relief: 'plain' as const, river: Object.freeze({ inflowBearingCdeg: 27_000, mouth: 'none' as const }) }),
+   terrain: 'base',
+   walledHa: 6,
++  rings: TWO_WALLS,
+ }) as BaseBlueprint;
+ 
+ /** What the S5 driver may do between sub-stages: act on the growth state before a sub-stage runs. */
+diff --git a/plat/packages/testkit/src/edge/rows.ts b/plat/packages/testkit/src/edge/rows.ts
+index 386ed7a0..f896b1fc 100644
+--- a/plat/packages/testkit/src/edge/rows.ts
++++ b/plat/packages/testkit/src/edge/rows.ts
+@@ -33,7 +33,7 @@ import { generatedLifecycle, type Terrain, type Way } from '@plat/model';
+ import { terrainSampler } from '@plat/site';
+ import { loadTable } from '@plat/tables';
+ import { insetIn, ringBox } from './arena.js';
+-import { edgeChain, SMALL_FLAT, type ChainRun, type S5Sub } from './chain.js';
++import { edgeChain, SMALL_FLAT, TWO_WALLS, type ChainRun, type S5Sub } from './chain.js';
+ import { lp } from './kinds.js';
+ import { arenaProblems, bugsOf, chainCheck, refusalDetail } from './observe.js';
+ import { fixtureRandom } from './s8.js';
+@@ -461,6 +461,7 @@ export const RELIEF_3000 = Object.freeze({
+   site: Object.freeze({ relief: 'hilly' as const, primitives: Object.freeze([Object.freeze({ kind: 'hill' as const, at: { x: 0, y: 0 }, radiusM: 1200, heightM: 3000 })]), river: null }),
+   terrain: 'base',
+   walledHa: 6,
++  rings: TWO_WALLS,
+ }) as unknown as typeof SMALL_FLAT;
+ 
+ /**
+@@ -494,7 +495,7 @@ function runEp23(seed: number): EdgeOutcome {
+   const problems = [...c.unmet, ...c.problems];
+   const terrain = run.model.data.get('terrain') as Terrain | undefined;
+   if (terrain === undefined) return outcome('off', 'no terrain', [...problems, 'S1 wrote no terrain']);
+-  const fixture = flatFixture(seed, { frameAreaHa: 30, walledHa: 6 });
++  const fixture = flatFixture(seed, { frameAreaHa: 30, walledHa: 6, rings: TWO_WALLS });
+   const slice = s3Slice({ ...fixture, terrain });
+   const site = slice.site;
+   const sampler = terrainSampler(site.terrain, site.tables.table('terrain').num('settings', 'slopeQueryM') * 100);
+diff --git a/plat/packages/testkit/src/ladders/support.ts b/plat/packages/testkit/src/ladders/support.ts
+index 0ff7d12c..c99691cd 100644
+--- a/plat/packages/testkit/src/ladders/support.ts
++++ b/plat/packages/testkit/src/ladders/support.ts
+@@ -88,17 +88,20 @@ export function heightStrategy(heightM: (x: number, y: number) => number): Terra
+   }) as unknown as TerrainStrategy;
+ }
+ 
++/** Two walls whatever the seed draws (Q293): the fixtures force their rungs at the second wall and at the stage after it. */
++const TWO_WALLS = Object.freeze({ walls: 2, growth: 1.6 } as const);
++
+ /**
+  * The small flat town: the flat fixture's site in a 400 ha frame with 30 ha walled (M0-c-02's and M0-c-03's small site),
+  * or 60 ha (M0-c-05's, whose S5c grows streets on both sides of its arterials).
+  */
+ export function smallFlat(terrain = 'flat', walledHa = 30): BaseBlueprint {
+-  return Object.freeze({ ...FLAT_BLUEPRINT, size: Object.freeze({ ...FLAT_BLUEPRINT.size, areaHa: 400 }), walledHa, terrain });
++  return Object.freeze({ ...FLAT_BLUEPRINT, size: Object.freeze({ ...FLAT_BLUEPRINT.size, areaHa: 400 }), walledHa, terrain, rings: TWO_WALLS });
+ }
+ 
+ /** The small river town: the river fixture's site (a river from the west) in the same frame, on `terrain`. */
+ export function smallRiver(terrain = 'base', areaHa = 400, river: NonNullable<BaseBlueprint['site']['river']> = RIVER_BLUEPRINT.site.river as NonNullable<BaseBlueprint['site']['river']>): BaseBlueprint {
+-  return Object.freeze({ ...RIVER_BLUEPRINT, size: Object.freeze({ ...RIVER_BLUEPRINT.size, areaHa }), site: Object.freeze({ ...RIVER_BLUEPRINT.site, river }), walledHa: 30, terrain });
++  return Object.freeze({ ...RIVER_BLUEPRINT, size: Object.freeze({ ...RIVER_BLUEPRINT.size, areaHa }), site: Object.freeze({ ...RIVER_BLUEPRINT.site, river }), walledHa: 30, terrain, rings: TWO_WALLS });
+ }
+ 
+ /** A valley running north to south: 2 % fall southward from 50 m, a trough 6 m deep and 600 m across along x = 0. */
