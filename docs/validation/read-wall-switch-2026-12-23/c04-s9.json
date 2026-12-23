@@ -1,7 +1,7 @@
 {
- "ready": false,
- "why": "one contradiction inside the change to settle (LINE 7 against M0-c-01 S10), then ready with these edits",
- "reads": "wip/child-river-towns @ 0e6da19c",
+ "ready": true,
+ "why": "ready with these edits; LINES 6 and 7 read in their last wording",
+ "reads": "wip/child-river-towns @ e6d09999",
  "edits": [
   {
    "place": "this",
@@ -74,12 +74,24 @@
    "old": "MUTANTS: S3's outward courses",
    "new": "test/growth/s5ab/stage1.test.ts says today that growth starts with the very field of the slice: re-stated (stage 1's boundary keeps it, the state's own is the new one). MUTANTS: S3's outward courses",
    "why": "Found by reading: `expect(g.field).toBe(slice.field)`."
+  },
+  {
+   "place": "lines[5].required_change",
+   "old": "FOR EVERY STAGE the course, in its inner and its outer part, is then passed",
+   "new": "THE SEARCH of this course goes over twelve directions (M0-c-01 S11 LINE 2; its prices beside a road are factors on the short steps); a road of LINE 3 (a) keeps six. S5b moves no lattice point: where a long step's middle node lies on the course, the road's own line takes the middle of the step in its place, unless another road stands on that node or it is one of the four nodes beside the stage's edge on a road that crosses it. FOR EVERY STAGE the course, in its inner and its outer part, is then passed",
+   "why": "S11 says both of this line; this line says neither."
+  },
+  {
+   "place": "lines[5].required_change",
+   "old": "a step into a node within three lattice steps of a standing road's start nodes, or of a road already laid in this same stage, costs 3 times as much,",
+   "new": "a step into a node within three lattice steps of a standing road's start nodes, or of a road already laid in this same stage, costs 3 times as much (the bound of the search keeps the least factor, 1; the price of the way along the standing road is read without this factor),",
+   "why": "Else the start's price is tripled as well, and the bound may be."
   }
  ],
  "findings": [
   {
-   "grade": "blocker",
-   "text": "LINE 7 AND M0-c-01 S10 LINE 2 SAY THE OPPOSITE. S10: '`resettleT` goes on as it is, from the slice's field; later stages therefore grow by the first courses, as in every run measured', and `solvedRoutes` is there so that checks.ts can recompute. LINE 7: from stage 2 on the field is made of the roads that stand. One must go. LINE 7 is newer and FR's measurement is for it (the second edge moves by more than 60 m on 20 of 51 towns); then S10's sentence and its hint at checks.ts change. For FR to write, for the managing seat to rule."
+   "grade": "note",
+   "text": "LINE 7 against M0-c-01 S10 LINE 2: ruled, LINE 7 stands; the edits of c01-s10.json follow it."
   },
   {
    "grade": "should",
@@ -104,6 +116,6 @@
  ],
  "not_ran": [
   "its pins and mutants",
-  "LINE 7 on any town"
+  "what LINE 6 and 7 do to a town, beyond that 13 towns build with them"
  ]
 }

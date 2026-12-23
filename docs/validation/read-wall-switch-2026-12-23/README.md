@@ -1,6 +1,6 @@
 # Reading of the five orders (child GH, 2026-12-23)
 
-STATE 08:50Z. Part 1: `s10.json`, `s9-frame.json`. Part 2: `seams.md`, `seams.diff` and its three pieces. Part 3: `c01-s9.json`, `c01-s10.json`, `c03-s7.json`, `c04-s9.json` (read at 0e6da19c).
+STATE 09:03Z. Part 1: `s10.json`, `s9-frame.json`. Part 2: `seams.md`, `seams.diff` and its three pieces. Part 3: `c01-s9.json`, `c01-s10.json`, `c01-s11.json`, `c03-s7.json`, `c04-s9.json`.
 
 Files: `s10.json` edits and findings; `s9-frame.json` three edits of the bound M0-c-02 S9; `evidence/` the runs.
 
@@ -10,6 +10,6 @@ Files: `s10.json` edits and findings; `s9-frame.json` three edits of the bound M
 ## What was not
 relief-3000 beyond seed 7; the seed lists; S6 and S8 on the new walls beyond what those tests build; any pin or mutant of the five entries, which have no code yet.
 ## Open
-M0-c-01 S11 and M0-c-04 S10 when they are final (at 147e0579 S11 still holds unfilled marks).
+M0-c-04 S10 when it is final. M0-c-01 S11's census mark is not filled.
 
-Later files: `time.md` (S3 and S5, the false alarm), `steady.md`, `reds.md`, `walls-count.md`.
+Later files: `c01-s11.json`, `c04-s9.json` brought up to LINES 6 and 7 (both read at e6d09999), `time.md`, `steady.md`, `reds.md`, `walls-count.md`.
