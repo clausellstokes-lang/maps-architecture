@@ -20,4 +20,4 @@ prints one JSON line. `final` is the form without the ribbon. A refused town is 
 | `walls[].land_ha` | the wall's own area |
 | `s3_ms` | S3's time; it means something only with a core to itself |
 
-The land comes from the stream `site.land` (93) and the walls from `stages.walls` (94), as Q293 rules them, so a seed here is the seed of the built round. `--set RINGS=0` gives one wall, `--set RINGS=1.6` two with that growth (today's shares), `--set LANDG=40` a quality of 0.4.
+The land comes from the stream `site.land` (93) and the walls from `stages.rings` (94), as Q293 rules them, so a seed here is the seed of the built round. `--set RINGS=0` gives one wall, `--set RINGS=1.6` two with that growth (today's shares), `--set LANDG=40` a quality of 0.4.

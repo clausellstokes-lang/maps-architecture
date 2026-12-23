@@ -5,7 +5,7 @@ fixture: flat | river | relief-60 | relief-60c | relief-3000 | relief-3000c (c: 
 Needs python3 with networkx, numpy, shapely; node 24 on the PATH. One town: 10 to 60 s on one core, about 600 MB. s3_ms means something only with a core to itself."""
 import argparse,json,math,os,subprocess,sys,tempfile
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'../../wall-shape-2026-12-23')]
-F='NOPULL=1,KEYED=2,BWIDE=1,BGAP=50,WSHARE=150,COURSE=1,RADIAL=1,FORK=87,MEET=1,TREAL=1,WIDE=1,LANDF=2,LANDS=100,LANDG=30,ASIDE=300,SECTOR=1,GGAP=150,APART=300,KEEP=250,RINGS=1'
+F='NOPULL=1,KEYED=2,BWIDE=1,BGAP=50,WSHARE=150,COURSE=1,RADIAL=1,FORK=87,MEET=1,TREAL=1,WIDE=1,LANDF=2,LANDS=100,LANDG=30,ASIDE=300,KEEP=250,RINGS=1,LANDL=3600'
 CONFIG={'final':F,'ribbon':F+',RIBBON=1,ROFF=0'}
 a=argparse.ArgumentParser(); a.add_argument('--tree',required=True); a.add_argument('fixture'); a.add_argument('seed',type=int); a.add_argument('--ha'); a.add_argument('--frame'); a.add_argument('--config',default='ribbon',choices=CONFIG); a.add_argument('--set',default=''); a.add_argument('--keep'); o=a.parse_args()
 sw=dict(kv.split('=') for kv in CONFIG[o.config].split(',')); sw.update(kv.split('=') for kv in o.set.split(',') if kv)

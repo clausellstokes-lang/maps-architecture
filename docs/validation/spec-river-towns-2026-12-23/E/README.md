@@ -1,5 +1,7 @@
 # Subject E: the last stage lies along the roads (child FR, 2026-12-23)
 
+> With the rings of Q293 and the last strength (30 flat towns): 97 % (93 to 98) of the ribbon land within 100 m of a gate road, 28.9 ha built (28.0 to 29.7) of 30, 2 new roads a town, none short. A town with one wall gets its ribbon as well. The tables below are of the form before.
+
 Ruled in by the managing session, 07:00Z. Entries: `spec-M0-c-04-S10.json` (the land) and `spec-M0-e-04-S8.json` (no strip round it). Trial code: `ribbon.diff` against 0164e91a, F's form in it. Picture: `ribbons.png` (flat 1 and river 9 with their districts and streets).
 
 ## 1. What was wrong

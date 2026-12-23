@@ -17,7 +17,7 @@
   {
    "place": "§4.2 S2, the same paragraph, after METROPOLIS",
    "old": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. FTG",
-   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls and then `g`, once a town,\nfrom `stages.walls` (§6.1), always both, so a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
+   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls and then `g`, once a town,\nfrom `stages.rings` (§6.1), always both, so a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
@@ -142,7 +142,7 @@
   }
  ],
  "places_looked_at_and_left": [
-  "§6.1's concern table: `site.land` and `stages.walls` are laid with the dark half (session/wall-seams-2)",
+  "§6.1's concern table: `site.land` and `stages.rings` are laid with the dark half (session/wall-seams-2)",
   "§13.5 'walled share and ribbons', §4.2 S2's measured 0.87-0.92 and its 'about 0.88 at CITY', the B-CITY sweep's rung band: they speak of the whole walled share, which stays 0.88",
   "§7.7's Intent names 'wall rings' already; its values are the option `rings` of the fixture, M1's to lay",
   "the walls table's rows `edgeReachM`, `oneWallShare` and `wallGrowth` are no text of ARCHITECTURE.md but data (walls.json, ladder.json)"

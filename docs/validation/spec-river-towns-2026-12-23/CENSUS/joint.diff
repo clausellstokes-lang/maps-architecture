@@ -802,7 +802,7 @@ index 82aa2a83..320860eb 100644
    if (!ov.ok) return err(ov.code, ov.detail);
    const labels = windingLabels(ov.value);
 diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
-index 7d82e973..0e131b44 100644
+index 7d82e973..71e3ac05 100644
 --- a/plat/packages/kernel/src/registry/concerns.json
 +++ b/plat/packages/kernel/src/registry/concerns.json
 @@ -1195,6 +1195,30 @@
@@ -824,7 +824,7 @@ index 7d82e973..0e131b44 100644
 +    },
 +    {
 +      "id": 94,
-+      "name": "stages.walls",
++      "name": "stages.rings",
 +      "row": 67,
 +      "cap": "default",
 +      "rerollable": false,
@@ -837,7 +837,7 @@ index 7d82e973..0e131b44 100644
    ]
  }
 diff --git a/plat/packages/kernel/src/registry/ids.ts b/plat/packages/kernel/src/registry/ids.ts
-index 996d9a34..9d8e1a28 100644
+index 996d9a34..63471577 100644
 --- a/plat/packages/kernel/src/registry/ids.ts
 +++ b/plat/packages/kernel/src/registry/ids.ts
 @@ -100,6 +100,8 @@ export const CONCERNS = Object.freeze({
@@ -845,7 +845,7 @@ index 996d9a34..9d8e1a28 100644
    'plan.damage': 91 as ConcernId,
    'view.weather': 92 as ConcernId,
 +  'site.land': 93 as ConcernId,
-+  'stages.walls': 94 as ConcernId,
++  'stages.rings': 94 as ConcernId,
  });
  
  /** A registered concern's name. */
@@ -3382,7 +3382,7 @@ index fca9f927..9c223d0e 100644
  
  /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */
 diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
-index a1d01b89..b4e2cb34 100644
+index a1d01b89..57395bd6 100644
 --- a/plat/packages/layout/src/fixtures/flat.ts
 +++ b/plat/packages/layout/src/fixtures/flat.ts
 @@ -6,7 +6,7 @@
@@ -3413,7 +3413,7 @@ index a1d01b89..b4e2cb34 100644
 +  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
 +  let rings = opts.rings;
 +  if (rings === undefined && G.__RINGS === 1) {
-+    const rng = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.walls'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
++    const rng = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
 +    const u1 = rng.float01();
 +    const u2 = rng.float01();
 +    rings = u1 < 1 / 3 ? { walls: 1 } : { walls: 2, growth: 2 + 3 * u2 };
@@ -3630,7 +3630,7 @@ index 1c5d5e3f..a729edf5 100644
    // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..be896b5a 100644
+index 3a8a8ea3..26938abf 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -41,16 +41,20 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
@@ -4065,14 +4065,15 @@ index 3a8a8ea3..be896b5a 100644
      if (clearOf(lattice.points[u])) continue;
      held ??= sel.slice();
      held[u] = 1;
-@@ -1042,11 +1214,51 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1042,11 +1214,52 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
   */
  function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
    const land = state.slice.site.land;
 -  const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure });
 +  // Trial (subject E): an unwalled stage outside a wall takes its land along the gate roads, by its own regime's ratio.
 +  const along = !walled && lastWall(state) !== null && (globalThis as { __RIBBON?: number }).__RIBBON !== undefined;
-+  const field = along ? ribbonField(state.field, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a')) : state.field;
++  const landOn = (t: Field): Field => along ? ribbonField(t, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a')) : t;
++  const field = landOn(state.field);
 +  let plain = stageBoundary(field, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
 +  if (k === 2 && (globalThis as { __S4N?: number[][] }).__S4N !== undefined) {
 +    // Measurement: S4's outward courses against S3's, and the next edge with the field taken from S4's.
@@ -4108,7 +4109,7 @@ index 3a8a8ea3..be896b5a 100644
 +    if ((globalThis as { __TREAL?: number }).__TREAL !== undefined) {
 +      // Trial: from stage 2 on the field is made of the roads that stand (S3's laid again, S4's solved again).
 +      state.field = f4;
-+      plain = stageBoundary(f4, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
++      plain = stageBoundary(landOn(f4), k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
 +    }
 +  }
    const wall = walled ? lastWall(state) : null;
@@ -4120,7 +4121,7 @@ index 3a8a8ea3..be896b5a 100644
    if (held === state.enclosure) return b;
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
-@@ -1096,19 +1308,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+@@ -1096,19 +1309,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
    const c0 = crossingsThrough(b0.set.outline, lines, centre);
    rec.crossings = c0;
    rec.count = mainRoadCount(site, k, b0);
@@ -4148,7 +4149,7 @@ index 3a8a8ea3..be896b5a 100644
    const cs = routed.courses;
    // A re-drawn destination is kept as an outline vertex too (the selection unchanged).
    if (routed.pins.length > picks.length) rec.boundary = withPins(b0, routed.pins);
-@@ -1143,12 +1361,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
+@@ -1143,12 +1362,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
      if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
      // The stage's water gates take the lowest gate:w<i> no earlier enceinte holds (C-0324 (3)): no count is handed on.
      // The strips read every arena way they meet at its own local width from its Way record (Q132; C-0474).
@@ -4816,7 +4817,7 @@ index dfee8434..2e4cd582 100644
            routeIndex: k - 1,
            bearingCdeg: r.bearingCdeg,
 diff --git a/plat/packages/layout/src/siting/lattice.ts b/plat/packages/layout/src/siting/lattice.ts
-index 653b7318..8a0f4a4b 100644
+index 653b7318..1a748e86 100644
 --- a/plat/packages/layout/src/siting/lattice.ts
 +++ b/plat/packages/layout/src/siting/lattice.ts
 @@ -5,9 +5,10 @@
@@ -4956,15 +4957,17 @@ index 653b7318..8a0f4a4b 100644
      for (let i = 0; i < n; i += 1) {
        const p = points[i];
        if (p.x < box[0] || p.x > box[2] || p.y < box[1] || p.y > box[3]) continue;
-@@ -237,6 +306,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+@@ -237,6 +306,9 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
      }
    }
    const attachNodes = costs.reservations.map((r) => attachNodesOf(points, passable, r, near));
-+  const wide = wideOn() === 0 ? undefined : buildWide(points, adjacency, slot, weights, (u, v) => edgeCost(costs, points[u], points[v], heights[u], heights[v], spacingCm, rings) * land(points[u], points[v]), (u, v) => costs.water.decks.length === 0 || !alongDeck(costs, points[u], points[v], spacingCm));
++  // The four short edges round a long step are open and dry, so no water or reservation can meet it: only its length and slope count.
++  const bare: Costs = { ...costs, reservations: [], water: { faces: [], decks: [] } };
++  const wide = wideOn() === 0 ? undefined : buildWide(points, adjacency, slot, weights, (u, v) => edgeCost(bare, points[u], points[v], heights[u], heights[v], spacingCm) * land(points[u], points[v]), (u, v) => costs.water.decks.length === 0 || !alongDeck(costs, points[u], points[v], spacingCm));
    return {
      spacingCm,
      jitterCm,
-@@ -256,6 +326,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+@@ -256,9 +328,13 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
      reservedNodes,
      attachNodes,
      costs,
@@ -4972,7 +4975,24 @@ index 653b7318..8a0f4a4b 100644
    };
  }
  
-@@ -285,3 +356,88 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
++/** Trial: a water face's rows, made once (`meetsWater` is asked for every edge near a course laid again). */
++const faceRows = new WeakMap<object, RingRows>();
++
+ /**
+  * Does the segment ab meet a water face of the lattice's stored costs (the same test `edgeCost` prices, C-0076)? A
+  * passable lattice edge that meets water is an edge along a deck (C-0201 (4)): §4.2 S3 (7)'s deck rule excludes those
+@@ -266,7 +342,9 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+  */
+ export function meetsWater(lattice: Lattice, a: XY, b: XY): boolean {
+   for (const face of lattice.costs.water.faces) {
+-    if (boxMeets(boxOf(face), a, b) && segmentMeetsRing(face, a, b)) return true;
++    let r = faceRows.get(face);
++    if (r === undefined) faceRows.set(face, (r = rowsOf(face, lattice.spacingCm)));
++    if (boxMeets(r.box, a, b) && segmentMeetsRows(r, a, b)) return true;
+   }
+   return false;
+ }
+@@ -285,3 +363,88 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
    for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * i + d] === j) return lattice.slot[6 * i + d];
    return -1;
  }
@@ -4988,7 +5008,7 @@ index 653b7318..8a0f4a4b 100644
 +  const slow = (G.__LANDG ?? 0) * 0.01;
 +  if (s === 0 && slow === 0) return () => 1;
 +  const rng = site.stream(CONCERNS['site.land']);
-+  const [w, big, far, off] = [25_000, 120_000, 150_000, 40_000];
++  const [w, big, far, off] = [25_000, ((globalThis as { __LANDL?: number }).__LANDL ?? 1200) * 100, ((globalThis as { __LANDV?: number }).__LANDV ?? 1500) * 100, 40_000];
 +  const xs = site.frameRing.map((p) => p.x);
 +  const ys = site.frameRing.map((p) => p.y);
 +  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
