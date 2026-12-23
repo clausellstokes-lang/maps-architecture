@@ -13,7 +13,7 @@
 | **M0-b-03 S10** | the layout's side of the net: widths, whole streets, seams, portals | `layout/src/infill/plan/{parts,town}.ts`, `bench/test/plan-first/` | M0-a-07 S3 | after S3 |
 | **M0-b-02 S4** | the planner's inner loops, bit for bit | none: it edits the served `planner.ts`, `sides.ts`; no root moves | M0-b-02 S3 (landed, 8ae54c8b) | **yes** |
 | **M0-d-04 S5** | the level digest's upkeep; Q245 | none; no root moves | M0-d-04 S4 (landed, faf2ac76) | **yes** |
-| **M0-b-03 S11** | the ladder; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; draws and ids by the tree (Q241); a block's second piece of land (Q220); a refused back lane leaves rear plots (Q119) | `plan/{ladder,groups,settle,judge}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
+| **M0-b-03 S11** | the ladder; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; draws and ids by the tree (Q241); a block's second piece of land (Q220); a refused back lane leaves rear plots (Q119) | `plan/{ladder,groups,settle,judge,refused}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
 | **M0-b-03 S12** | the write with the stage's records; the commit rung | `plan/{write,commit}.ts` | S11, M0-a-07 S2 | no |
 | **M0-b-03 S13** | THE SWITCH, small; the exports; the coverage row (Q257) | none | all of these, with M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
 
