@@ -127,7 +127,7 @@ index 825a93f8..8ef8d874 100644
    const sharp = (u: number | null, why: FilletPlan['sharpBecause'], chordCm = floor): FilletPlan => ({ cosDelta, pSharp, u, filleted: false, arc: [], sharpBecause: why, chordCm });
    if ((ctx.cutKind ?? 'way') === 'plot') return sharp(null, 'plot');
 diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
-index b1bc2c3f..8f80f22b 100644
+index b1bc2c3f..0be2d066 100644
 --- a/plat/packages/layout/src/pipeline/base.ts
 +++ b/plat/packages/layout/src/pipeline/base.ts
 @@ -26,6 +26,8 @@
@@ -139,7 +139,7 @@ index b1bc2c3f..8f80f22b 100644
  import { attachIndex, CONCERNS, createPlat, err, faceRings, handleOf, idOf, isFaceLive, compareFaces, ok, pointLocate, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
  import { mintTownRoot, type Bridge, type DataKey, type District, type Gate, type Id, type Invariant, type Ladder, type Rung, type Scope, type StageContext, type Terrain, type WaterSet, type Way, type WorkLimitLaw } from '@plat/model';
  import { baseTerrain, cellCount, centreX, centreY, flatTerrain, GROUND_KEY, hydroGridOver, hydroParams, LAND_CELL, rasterGeom, resourceGrid, riverStrategy, s1Stage, siteFrame, siteResources, terrainParams, terrainSampler, TERRAIN_ID, TOWN_ROOT, WATER_CELL, type RiverReport, type SiteResources, type TerrainParams, type RiverRequest, type RiverStrategy, type S1Output, type SiteRequest, type TerrainBlueprint, type TerrainStrategy } from '@plat/site';
-@@ -867,6 +869,10 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+@@ -867,6 +869,28 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
    const site = input.slice.site;
    const regimes = site.tables.table('regimes');
    const reroll = ctx.streamOpts(CONCERNS['cut.stop'], TOWN_ROOT).reroll;
@@ -147,14 +147,37 @@ index b1bc2c3f..8f80f22b 100644
 +  const fnG = globalThis as unknown as { process: { env: Record<string, string | undefined> }; __fnSet?: unknown };
 +  const fnSet = fnG.process.env['FN_TOWNCUTS'] === '1' ? input.fields.prosperity.bands : undefined;
 +  fnG.__fnSet = fnSet;
++  // PROBE (child FN), FN_RANK: a quarter's PLACE in the town's order. p = the share of the quarters' land poorer than it, every quarter through a ramp
++  // as wide as the hysteresis either way (its own land so counts half). 1: S8 reads its rows at p between the cuts at the bands' cumulative shares
++  // (bands.json's default cuts are those). 2: at the value below which the share p of the town's land cells lies, between the town's own cuts.
++  const fnRank = fnG.process.env['FN_RANK'];
++  const fnHyst = input.fields.prosperity.bands.hysteresis;
++  const fnQ = input.s6.districts.map((d: District) => { let cells = 0; for (const fv of input.fields.prosperity.faces) if (fv.owner === d.id) cells += fv.cells; return { id: d.id as string, mean: districtValue(input.fields.prosperity, d.id), cells, p: 0, v: 0 }; });
++  const fnLand = fnQ.reduce((a, x) => a + x.cells, 0);
++  const fnCells: number[] = []; for (let i = 0; i < input.fields.land.length; i += 1) if (input.fields.land[i] !== 0) fnCells.push(input.fields.prosperity.values[i]);
++  fnCells.sort((a, b) => a - b);
++  for (const x of fnQ) {
++    let below = 0;
++    for (const y of fnQ) below += y.cells * Math.min(1, Math.max(0, 0.5 + (x.mean - y.mean) / (2 * fnHyst)));
++    x.p = below / fnLand;
++    const at = Math.min(fnCells.length - 1, Math.max(0, x.p * fnCells.length - 0.5)); const lo = Math.floor(at); const hi = Math.min(fnCells.length - 1, lo + 1);
++    x.v = fnCells[lo] + (fnCells[hi] - fnCells[lo]) * (at - lo);
++  }
++  const fnValue = new Map<string, number>(fnQ.map((x) => [x.id, fnRank === '1' ? x.p : fnRank === '2' ? x.v : x.mean]));
++  (fnG as { __fnQuarters?: unknown }).__fnQuarters = { quarters: fnQ, cuts: input.fields.prosperity.bands.cuts, land: fnLand, rank: fnRank ?? '' };
    const districts: S8District[] = input.s6.districts.map((d: District) => {
      const lineage = input.s6.lineages.get(d.id);
      if (lineage === undefined) throw new Error(`S8: S6 gave the district ${d.id} no lineage`);
-@@ -879,6 +885,7 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+@@ -875,10 +899,11 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+       district: d,
+       lineage,
+       reroll,
+-      prosperity: districtValue(input.fields.prosperity, d.id),
++      prosperity: fnValue.get(d.id) as number,
        density: districtValue(input.fields.density, d.id),
        regime: regimes.row(gs.regime),
        walled: gs.walled,
-+      ...(fnSet === undefined ? {} : { bands: fnGranularityBands(districtValue(input.fields.prosperity, d.id), fnRungProfile(site.rung as never), { set: fnSet as never }) }),
++      ...(fnSet === undefined ? {} : { bands: fnGranularityBands(fnValue.get(d.id) as number, fnRungProfile(site.rung as never), { set: fnSet as never }) }),
      };
    });
    const widths = new Map<Id, number>();

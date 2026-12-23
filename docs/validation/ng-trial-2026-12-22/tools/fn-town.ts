@@ -34,7 +34,7 @@ for (const s of specs) {
     const districts = new Set(d.ins.bandOf.keys() as Iterable<string>);
     const l1 = [...own].map(([k, a]) => ({ o: k.split('|')[0], a })).filter((x) => ids.has(x.o) || districts.has(x.o));
     let record: unknown = null; let recordError: string | null = null; try { record = measure(d); } catch (e) { recordError = String(e); }
-    o = { town: s, deriveMs: t1 - t0, measureMs: performance.now() - t1, stampsMs: Object.fromEntries(d.ins.stamps), outcome: (d.report as { outcome?: unknown }).outcome ?? null, record, recordError, doc, laneIds: lanes.map((l) => l.id), how: inf?.blockFaces.map((b) => b.how) ?? [], report: inf?.report ?? null, l1, noInfill: inf === undefined };
+    o = { town: s, deriveMs: t1 - t0, measureMs: performance.now() - t1, stampsMs: Object.fromEntries(d.ins.stamps), outcome: (d.report as { outcome?: unknown }).outcome ?? null, record, recordError, doc, laneIds: lanes.map((l) => l.id), how: inf?.blockFaces.map((b) => b.how) ?? [], report: inf?.report ?? null, quarters: (globalThis as unknown as { __fnQuarters?: unknown }).__fnQuarters ?? null, l1, noInfill: inf === undefined };
   } catch (e) { o = { town: s, failed: String((e as Error).stack ?? e).slice(0, 1500) }; }
   writeFileSync(`${file}.tmp`, JSON.stringify(o, san)); renameSync(`${file}.tmp`, file);
   console.log(s, ((performance.now() - t0) / 1000).toFixed(0), 's', JSON.stringify((o as { stampsMs?: unknown }).stampsMs), (o as { failed?: string }).failed ?? (o as { recordError?: string }).recordError ?? '');
