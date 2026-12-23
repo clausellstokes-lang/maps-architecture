@@ -70,5 +70,19 @@
   "place": "lines[4].required_change",
   "old": "o not change. ALSO, with M0-c-02 S9's LINE 5",
   "new": "o not change. ALSO, with M0-c-02 S10's LINE 4"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "lines[4].required_change",
+  "why": "how both fall together (S10 LINE 3; the refuter's findings 1, 8, 9)",
+  "old": "The enclosure, the selected land and the threshold do not change.",
+  "new": "HOW: `traceStep` opens ONE batch of the kernel for the gates' vertices, the trace and the strips, and hands `traceStage` the kernel `partsOfBatch(kernel, overlay)` (a file export of enceinte/commit.ts, M0-c-02 S10): its `tx` runs on the open batch, and a refusal passed on undoes all of it. The course is one such batch, the plain trace another. `traceStage`'s gate plan, which refuses always so that its splits are undone, is made before that batch, on the kernel itself: inside an open batch its refusal undoes nothing. `traceStage1` and `commitS3ThenStage1` hand on `S3Commit.slice`, the slice with the moved gates, never the one they were given. The enclosure, the selected land and the threshold do not change."
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "lines[4].required_change",
+  "why": "a pin that is red on right code: a point of the refused line may stand in the arena anyway (river 9)",
+  "old": "commit on the edge with no row of the first try left in the arena.",
+  "new": "commit on the edge, the arena equal, digest for digest, to the one built with the course switched off."
  }
 ]

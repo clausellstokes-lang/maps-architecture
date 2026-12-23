@@ -8,7 +8,8 @@
 | | first form | amended |
 |---|---|---|
 | road gates outward over 10 degrees, of 1 200 | 16 | 1 |
-| water gates outward over 10 degrees, of 38 | 3 | 2 |
+| water gates outward over 10 degrees, second walls only, of 38 | 3 | 2 |
+| water gates outward, both walls, of 68 | not counted | 3 |
 | streets through a wall off a gate | 1 | 0 |
 | gates that keep their old place because their street misses the side | 4 | 0 |
 | one centimetre on every edge point: farthest place, four main sets | 10.6 m | 0.31 m |
@@ -35,6 +36,10 @@
 | relief-3000 307, `default` and `coarse` | none |
 | relief-60 `coarse` 307 | wall 2: a water gate 10.4 |
 | relief-60 `coarse` 343 | wall 2: a water gate 13.0 |
+
+**A correction.** Until 07:00Z I counted water gates on second walls only, because the probe read S4's list, which drops the first wall's. Both walls hold 68; river 20's first wall is the third that turns outward (25.3 degrees).
+
+**The refuter of S10** (`review-s10.md`): 16 findings, all accepted and folded into S10; none was run again, for none changes the function. The way back stood every attack.
 
 **Not checked in the amended form:** the reduced trace alone (it does not change), the times, S6 and S8.
 
