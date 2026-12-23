@@ -11,9 +11,9 @@
 | **M0-a-07 S3** | the kernel's family, 2: read whole faces into a plain net; cut, land and undo on it; hand over a record | `kernel/src/faces/{net,netLand}.ts` | S2 before its line 3 | **yes, beside S2; lands after it** |
 | **M0-a-09 S24** | the exact region of a plain record, without an arena; the closing of necks | `kernel/src/arr/{exactPlain,necks}.ts` | nothing | **yes** |
 | **M0-b-03 S10** | the layout's side of the net: widths, whole streets, seams, portals | `layout/src/infill/plan/{parts,town}.ts`, `bench/test/plan-first/` | M0-a-07 S3 | after S3 |
-| **M0-b-02 S4** | the planner's inner loops, bit for bit | none: it edits the served `planner.ts`, `sides.ts`; no root moves | M0-b-02 S3 | when S3 has landed |
-| **M0-d-04 S5** | the level digest's upkeep; Q245 | none; no root moves | M0-d-04 S4 (child FD) | after S4 |
-| **M0-b-03 S11** | the ladder; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; draws and ids by the tree (Q241); a block's second piece of land (Q220); a count for Q119 | `plan/{ladder,groups,settle,judge}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
+| **M0-b-02 S4** | the planner's inner loops, bit for bit | none: it edits the served `planner.ts`, `sides.ts`; no root moves | M0-b-02 S3 (landed, 8ae54c8b) | **yes**, once read |
+| **M0-d-04 S5** | the level digest's upkeep; Q245 | none; no root moves | M0-d-04 S4 (landed, faf2ac76) | **yes**, once read |
+| **M0-b-03 S11** | the ladder; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; draws and ids by the tree (Q241); a block's second piece of land (Q220); a refused back lane leaves rear plots (Q119) | `plan/{ladder,groups,settle,judge}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
 | **M0-b-03 S12** | the write with the stage's records; the commit rung | `plan/{write,commit}.ts` | S11, M0-a-07 S2 | no |
 | **M0-b-03 S13** | THE SWITCH, small; the exports; the coverage row (Q257) | none | all of these, with M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
 
@@ -100,7 +100,7 @@ count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lan
 
 ## Rulings
 
-**Ruled: Q119,** nothing changes in the one change; the kinds are counted again on the new depths and decided after (S11 line 7).
+**Ruled: Q119** (2026-12-23, 01:02Z): a refused back lane or alley leaves `rear_plots`, switched in the one change; child FN's line and measurement (S11 line 7). No street moves by it.
 
 **Ruled on 2026-12-23, all as advised:** 1 yes, 2 in the kernel, 3 not taken, 4 judged on 240 CITY towns of the built form before the switch lands, sharp bends over all streets deciding, 5 kept until the census shows 0 uses. As asked:
 
