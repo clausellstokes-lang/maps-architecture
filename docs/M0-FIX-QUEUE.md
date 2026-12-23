@@ -5,6 +5,11 @@ gets a row HERE the moment it is seen — never only a sentence in a choices or 
 unrouted for four days). The session works this queue top-down as seats free; a row leaves only with a commit hash or a
 ruling id. M0 is the bedrock (J238): nothing here is waived; the M0 hardening phase (J237) drains whatever is left.
 
+**The order (J870, the owner's word):** a row's class is 1 (it matters: seen on an ordinary map, or no map at all, or a wrong result a later stage
+builds on, or a map far too slow to make), 2 (rare or hidden) or 3 (tests, measuring tools, records). Class 1 goes before 2 before 3 wherever two
+pieces compete for a place, a seat, the allowance or this seat's hour. The open rows' classes and who carries them: docs/validation/m0-remaining-2026-12-22/weights-2026-12-23.md.
+A new row says "CLASS n: why" in its defect cell.
+
 Status: **OPEN** (not started) · **RULING** (a ruling seat is deciding) · **ROUND** (a fix round is running) ·
 **DONE <hash>** · **HARDENING** (parked for the M0 hardening phase with a reason).
 

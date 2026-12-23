@@ -528,7 +528,8 @@
    "round": "batch session/notes-rows-2: eleven small edits (docs/validation/older-rows-2026-12-22/batch-3.md), on 7812b823, checker fable",
    "lanes": [
     "session/notes-rows-2"
-   ]
+   ],
+   "state": "rests since 06:01Z (J870, class 3): nine of eleven rows built, near tests green, second closing check stopped; snapshot e3a5fa98; goes on after the allowance is new (2026-12-25 09:00Z)"
   },
   {
    "letter": "GB",

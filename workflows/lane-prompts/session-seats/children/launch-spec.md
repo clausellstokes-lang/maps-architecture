@@ -54,7 +54,7 @@ another lawful input, a file outside the owns, a missed second site of the same 
 FOLDER/review.md with numbered changes. Fold every one that stands; say why for each that does not.
 
 **F. Deliver.** FOLDER holds README.md (what each line rests on, the measurements, what was left out and why, the open
-questions each with your recommendation), spec-<ID>-<TAG>.json per entry, review.md and the measured output that is quoted. Commit
+questions each with your recommendation, every new fault you met with its class by ledger row J870: 1 it matters, 2 rare or hidden, 3 tests, tools, records), spec-<ID>-<TAG>.json per entry, review.md and the measured output that is quoted. Commit
 FOLDER alone (never plat/) on top of the design branch's head and push it to NEW. Then ONE message to PARENT with the
 claude-code-remote send_message tool, at most 3 000 characters, in plain sentences: per entry its lines (row, defect, fix, shift
 or not), the questions that need the parent's ruling with your recommendation, NEW @ <hash>. Then stop until the parent writes.

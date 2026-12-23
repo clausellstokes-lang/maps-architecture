@@ -59,6 +59,6 @@ round's seats, not yours to look into.
 workflow <ok, rounds, built.status, check.verdict, failing_lines count>; LANDED lines: <the build and check LANDED
 lines>; verdict file <VERDICT>; records <the landed/*.json names>; branch <NEW> @ <hash> (final snapshot <time>Z); notes:
 <for each leg its workflow result, LANDED lines, verdict file and records>; machine id; the fitted args; any restart or
-relaunch; every REPORTED row; landed:verify's result; every waiter hand-off and how long it waited" — then stop until
+relaunch; every REPORTED row, each new finding with its class (1 it matters: seen on an ordinary map, or no map, or a wrong result a later stage builds on; 2 rare or hidden; 3 tests, measuring tools, records: ledger row J870) and one clause why; landed:verify's result; every waiter hand-off and how long it waited" — then stop until
 the parent writes. Absolute paths and `git -C` in every command; never a bare cd in a parallel call. Keep your own turns
 few.
