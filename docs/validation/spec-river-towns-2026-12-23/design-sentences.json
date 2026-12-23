@@ -139,6 +139,24 @@
    "old": "re-offset with a larger radius → topology-preserving union-simplify (`booleans`, §3.7)",
    "new": "topology-preserving union-simplify (`booleans`, exact, §3.7)",
    "lands_with": "M0-c-02 S10"
+  },
+  {
+   "place": "§4.5, the seeds",
+   "old": "density-guided remainder, `N_d` seeds in all (below).",
+   "new": "density-guided remainder, `N_d` seeds in all (below; the strips outside a wall beside them).",
+   "lands_with": "M0-e-04 S9 (J879 (3))"
+  },
+  {
+   "place": "§4.5, One law for count and band",
+   "old": "`N_d = round(3.5 · √(A_ha / 10))` seeds over the settlement's\nland A (FTG's 10 ha anchor",
+   "new": "`N_d = round(3.5 · √(A_ha / 10))` seeds over the settlement's\nland A — for a town with a wall whose last stage is a ribbon, the land inside the last wall: each strip along a gate road\noutside is a district of its own beside the law's count, its band and its limit of gate wards, as a faubourg was — (FTG's 10 ha anchor",
+   "lands_with": "M0-e-04 S9 (J879 (3))"
+  },
+  {
+   "place": "§4.2 S3 (7), twin gates",
+   "old": "Two routes that cross the boundary at one point cannot both be gates,",
+   "new": "Two routes that cross the boundary within 100 m of one another cannot both be gates,",
+   "lands_with": "M0-c-01 S10 (Q299)"
   }
  ],
  "places_looked_at_and_left": [

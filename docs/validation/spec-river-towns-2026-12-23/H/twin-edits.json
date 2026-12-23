@@ -1,7 +1,7 @@
 {
  "row": "Q299",
  "reads": "the copies at f4b1a610",
- "seam": "walls.json gains `gateLaw.apartM` 100 (M0-s-02's table; provenance 'own', a note naming H/; not calibratable at M0)",
+ "seam": "walls.json gains `gateLaw.apartM` 100 and `gateLaw.joinM` 60 (M0-s-02's table; provenance 'own', a note naming H/; not calibratable at M0)",
  "edits": [
   {
    "file": "round-c01-s10.json",
@@ -37,6 +37,20 @@
    "old": "and the floor is a PREFERENCE that never costs a gate (§4.4 asks for `N_k`)",
    "new": "and the floor is a PREFERENCE that costs no gate (§4.4 asks for `N_k`; only the 100 m below may)",
    "why": "the old sentence would contradict the new one"
+  },
+  {
+   "file": "round-c01-s11.json",
+   "place": "lines[2].required_change",
+   "old": "it may part from it after that.",
+   "new": "it may part from it after that. ONE ROAD IN THE LAND (Q299): from its fifth node beyond the gate on, a course that comes within 60 m (`gateLaw.joinM`, a new cell of walls.json) of a node of an earlier outward course, and reaches that node by one or two lattice steps that are open and touch no street inside, ends its own way there and goes on as the earlier one to the frame; of several nodes the farthest along the earlier course. The rule is the last of this line's. So two old roads that come together in the land cross a later wall at ONE place, by one gate: the 200 m hill, seed 8, had two gates of its second wall 10 m apart. Such a road is one way from the join on (S4's graph merges it), and a later stage counts one crossing.",
+   "why": "Q299: twins of a later wall that are two OLD roads"
+  },
+  {
+   "file": "round-c01-s11.json",
+   "place": "lines[2].required_change",
+   "old": "MUTANTS: the join searched from the plaza;",
+   "new": "MUTANTS: the join in the land left out, or taken from the gate's first node on; the join searched from the plaza;",
+   "why": "its mutants"
   }
  ]
 }

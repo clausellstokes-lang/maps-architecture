@@ -10,7 +10,9 @@ def face(rings): # one ring a face
 for a in [a for a in sys.argv[1:] if a[0]!='-']:
     lab,f=a.split('=',1); T={}
     for l in open(f):
-        d=json.loads(l); T.setdefault(d['kind'],[]).append(d)
+        d=json.loads(l)
+        if any(x['seed']==d['seed'] for x in T.get(d['kind'],[])): continue
+        T.setdefault(d['kind'],[]).append(d)
     for k in list(T)+['ALL']:
         D=[d for v in T.values() for d in v] if k=='ALL' else T[k]; n=len(D); ref=[]; off=[];cnt=[];ward=0;ww=0;wm=[];tm=[];both=[];free=[];small=0;last=[];big=[];mn=[];perstage={}; var={}
         for d in D:
