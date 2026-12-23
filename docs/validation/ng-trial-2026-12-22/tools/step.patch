@@ -1,8 +1,8 @@
 diff --git a/plat/packages/tables/src/loader/registry.ts b/plat/packages/tables/src/loader/registry.ts
-index 34ee9545..94cbe7d7 100644
+index 34ee9545..4f1d0000 100644
 --- a/plat/packages/tables/src/loader/registry.ts
 +++ b/plat/packages/tables/src/loader/registry.ts
-@@ -53,7 +53,20 @@ const JSON_OF: Readonly<Record<M0TableId, unknown>> = {
+@@ -53,7 +53,23 @@ const JSON_OF: Readonly<Record<M0TableId, unknown>> = {
  };
  
  /** Each table's raw JSON, unchecked, in TABLE_IDS' order; `loadTable` checks it before anything reads it. */
@@ -14,7 +14,10 @@ index 34ee9545..94cbe7d7 100644
 +if (!(STEP >= 0 && STEP <= 1)) throw new Error('FN_STEP is not set');
 +const mixed = (id: string): unknown => {
 +  const raw = JSON.parse(JSON.stringify(JSON_OF[id as M0TableId])) as { rows: Record<string, Record<string, { value: number | number[] }>> };
-+  const mix = (a: number, b: number): number => a + (b - a) * STEP;
++  const ship = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_SHIP'] === '1'; // the exact set to ship: granularity at STEP, interior whole, regimes as shipped
++  if (ship && id === 'regimes') return raw;
++  const at = ship && id === 'interior' ? 1 : STEP;
++  const mix = (a: number, b: number): number => a + (b - a) * at;
 +  const only = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_ONLY']; if (only !== undefined && only !== id) return raw;
 +  if ((globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_SKIP'] === id) return raw;
 +  for (const t of [cellsA.tables, cellsB.tables] as unknown as Record<string, { row: string; cell: string; value: number | number[] }[]>[]) for (const e of t[id] ?? []) { const c = raw.rows[e.row][e.cell]; c.value = Array.isArray(c.value) ? c.value.map((v, i) => mix(v, (e.value as number[])[i])) : mix(c.value, e.value as number); }
