@@ -1,0 +1,2 @@
+noC=true {"cuts":3504,"E_NOT_TWO_CROSSINGS":2685,"ok":660,"E_HOLE_CONTACT":154,"largerKey":6,"E_KEPT":4,"fellBack":3,"E_LEVEL":1} len=2640
+noC=false {"cuts":3504,"E_NOT_TWO_CROSSINGS":2685,"ok":660,"E_HOLE_CONTACT":154,"E_KEPT":4,"fellBack":3,"E_LEVEL":1} len=2640

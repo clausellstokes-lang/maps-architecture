@@ -1,0 +1,2 @@
+netLand: [["E_HOLE_CONTACT",2],["E_KEPT",3],["E_LEVEL",1],["E_NOT_TWO_CROSSINGS",1856],["built",195],["cuts",2340],["join",59],["keeper",419],["kept",234],["offRings",1],["ok",478],["same",2339]] zz {"cuts":618,"none":0,"again":1,"still":0,"gone":0,"fell":0,"twofree":0}
+netLand: [["E_HOLE_CONTACT",11],["E_KEPT",10],["E_NOT_TWO_CROSSINGS",9425],["built",979],["cuts",11748],["join",329],["keeper",1973],["kept",1148],["ok",2302],["same",11748]] zz {"cuts":2957,"none":0,"again":11,"still":0,"gone":0,"fell":4,"twofree":0}
