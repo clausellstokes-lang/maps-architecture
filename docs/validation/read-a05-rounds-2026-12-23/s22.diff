@@ -1,0 +1,225 @@
+--- a/packages/kernel/src/insert/insertChain.ts
++++ b/packages/kernel/src/insert/insertChain.ts
+@@ -87,7 +87,7 @@
+ import { decimate, segmentsMeet, type Knot } from './decimate.js';
+ import { carriesRow } from './splitThrough.js';
+ import { outsideDetail, rewalk, TX_FACES_WALKED } from './rewalk.js';
+-import { clearanceBreach, crowded, portSearch, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound, writePorts, type ClearanceBreach, type Port } from './snapRound.js';
++import { clearanceBreach, crowded, portSearch, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound, writeEdge, writePorts, type ClearanceBreach, type Port } from './snapRound.js';
+ import {
+   applyLanding,
+   carriesOwnKey,
+@@ -747,6 +747,57 @@
+   return ok(null);
+ }
+ 
++/** Is the short way over clear ground taken? The tests turn it off: the long way is their oracle. */
++let shortWay = true;
++export function setShortWay(on: boolean): void {
++  shortWay = on;
++}
++
++/** The operations steps 2 – 4 charge a segment over clear ground, and one that ends an open chain. */
++const CLEAR_CHARGE = 7;
++const CLEAR_LAST = 6;
++
++/** Holds the arena nothing finer than the batch (no kept content to look for)? */
++function nothingFiner(p: Plat, n: Level): boolean {
++  for (let l = n + 1; l <= 4; l++) if (p.slots.face[l as Level].top > 0) return false;
++  return true;
++}
++
++/**
++ * Is the ground from prev to `q` clear: the step and the chain's last edge at least twice `attractCm` long and turning at
++ * most a right angle; no other vertex or edge within `attractCm` and a centimetre of the step? One index query, not charged.
++ */
++function clearGround(ctx: ChainCtx, pprev: VertexId, prev: VertexId, q: LatticePoint): boolean {
++  const { p, tx, n } = ctx;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  const ax = X[prev];
++  const ay = Y[prev];
++  const ux = X[pprev] - ax;
++  const uy = Y[pprev] - ay;
++  const dx = q.x - ax;
++  const dy = q.y - ay;
++  if (dx * dx + dy * dy < 4 * ATTRACT_SQ || ux * ux + uy * uy < 4 * ATTRACT_SQ || ux * dx + uy * dy > 0) return false;
++  const h0 = p.vertices.out[prev];
++  if (h0 < 0 || O[h0 ^ 1] !== pprev || p.halfEdges.next[h0 ^ 1] !== h0) return false;
++  const reach = ATTRACT + 1;
++  const near = query(p, tx.key, 4, segmentBox(ax, ay, q.x, q.y, reach), { vertices: true, edges: true });
++  for (const v of near.vertices) {
++    if (p.vertices.level[v] > n) return false;
++    if (v !== prev && v !== pprev && segmentDistance(X[v], Y[v], ax, ay, q.x, q.y) <= reach) return false;
++  }
++  for (const h of near.edges) {
++    if (h >> 1 === h0 >> 1) continue;
++    const a = O[h];
++    const b = O[h ^ 1];
++    if (p.halfEdges.level[h >> 1] > n || segmentsMeet(ax, ay, q.x, q.y, X[a], Y[a], X[b], Y[b])) return false;
++    if (segmentDistance(ax, ay, X[a], Y[a], X[b], Y[b]) <= reach || segmentDistance(q.x, q.y, X[a], Y[a], X[b], Y[b]) <= reach) return false;
++    if (segmentDistance(X[a], Y[a], ax, ay, q.x, q.y) <= reach || segmentDistance(X[b], Y[b], ax, ay, q.x, q.y) <= reach) return false;
++  }
++  return true;
++}
++
+ /** How far a free chain vertex may be re-landed (C-0209): §3.6's attracted bound √2 · attractCm, squared (exact). */
+ const RELAND_SQ = 2 * ATTRACT_SQ;
+ /** How many times a segment no route keeps in bound is halved at most (the split route, C-0215: up to four pieces). */
+@@ -890,17 +941,19 @@
+  * ends out of each other's one-ring, so a third vertex beside the split edge (its one-ring reached the far end through a
+  * neighbour) is judged too, not only the chain's own new edges. The first problem found, or null.
+  */
+-function wholeProblem(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = []): string | null {
+-  return wholeBreach(ctx, m, also)?.text ?? null;
++function wholeProblem(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = [], clear?: ReadonlySet<VertexId>): string | null {
++  return wholeBreach(ctx, m, also, clear)?.text ?? null;
+ }
+ 
+ /** `wholeProblem`'s problem as the vertex and the edge it names. */
+-function wholeBreach(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = []): ClearanceBreach | null {
++function wholeBreach(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = [], clear: ReadonlySet<VertexId> = new Set()): ClearanceBreach | null {
+   const p = ctx.p;
+-  const pairs = new Set<number>(ctx.journal.newPairs.slice(m.newPairs));
++  // An edge laid on clear ground (`clear`: its later end) kept every distance when it was laid; what came nearer since was judged as it came.
++  const pairs = new Set<number>(ctx.journal.newPairs.slice(m.newPairs).filter((e) => !clear.has(p.halfEdges.origin[2 * e + 1])));
+   const ends: VertexId[] = [...also];
+   for (const v of ctx.tx.journal.vertices.slice(m.vertices)) {
+     if (!isVertexLive(p, v)) continue;
++    if (clear.has(v) && outgoing(p, v).length === 2 && outgoing(p, v).every((h) => clear.has(p.halfEdges.origin[h ^ 1]))) continue;
+     ends.push(v);
+     for (const h of outgoing(p, v)) {
+       pairs.add(h >> 1);
+@@ -1536,6 +1589,8 @@
+   const pairsFrom = journal.newPairs.length;
+   const ctx: ChainCtx = { tx, p, n, cls, rows: roles, route: new Map(), warnings: [], journal, pairsFrom, txPairsFrom: tx.journal.pairs.length, maxPass: 0, strict: false, undo: [], own: ownRunOf(p, roles, n) };
+   const landed = new Array<VertexId>(dec.points.length).fill(-1);
++  /** The vertices laid on clear ground by the pass under way. */
++  const clear = new Set<VertexId>();
+ 
+   // The index writes this op makes are read from the batch's log (the transaction's when open, else one opened here).
+   const idx = indexOf(p);
+@@ -1939,6 +1994,7 @@
+         prevMark = null;
+         return true;
+       };
++      const short = shortWay && ctx.chainPath === 'watch' && ctx.extended !== true && ctx.own == null && nothingFiner(p, n);
+       for (let j = 0; j < k; j++) {
+         const idx = vs[j];
+         let v = landed[idx];
+@@ -1947,6 +2003,25 @@
+         const landedNow = v < 0;
+         let picks = 0;
+         const nextIdx = j + 1 < k ? vs[j + 1] : run.closed ? vs[0] : -1;
++        // Clear ground: nothing stands within the insertion's reach of the segment but the chain's own last edge, which
++        // turns away from it — steps 2 – 4 would place the point where it lies and join it. The work charged is theirs (the
++        // chain's own corner is asked only of a point with a next); where it would pass the limit, theirs is the refusal.
++        const spent = nextIdx < 0 ? CLEAR_LAST : CLEAR_CHARGE;
++        if (v < 0 && short && prev >= 0 && pprev >= 0 && tx.work.total + spent <= tx.workLimit && clearGround(ctx, pprev, prev, dec.points[idx])) {
++          v = placeFree(ctx, dec.points[idx]);
++          writeEdge(ctx, prev, v, 0);
++          charge(tx, INSERT_ATTRACT_QUERIES, spent);
++          clear.add(v);
++          landed[idx] = v;
++          pprev = prev;
++          pprevIdx = prevIdx;
++          prevLand = null;
++          prevPicks = 0;
++          prev = v;
++          prevIdx = idx;
++          prevMark = null;
++          continue;
++        }
+         const nextPt = nextIdx >= 0 ? (landed[nextIdx] >= 0 ? pointOf(p, landed[nextIdx]) : dec.points[nextIdx]) : null;
+         // The fifth pass's second reading (round S18): every segment by the port route first.
+         if (ctx.fifth?.ports === true && prev >= 0 && v !== prev) {
+@@ -2091,7 +2166,7 @@
+     }
+     // §3.10's clearance on the final arena round everything the chain wrote, whole: a gap no route closed is refused
+     // E_INVARIANT, never committed and never thrown (C-0215).
+-    const problem = wholeProblem(ctx, start);
++    const problem = wholeProblem(ctx, start, [], clear);
+     if (problem !== null) return refuse({ code: 'E_INVARIANT', detail: `insert: ${problem}` });
+     const rw = rewalk(tx, { pairs: journal.newPairs.slice(pairsFrom) }, ctx.undo);
+     if (!rw.ok) return refuse(rw);
+@@ -2132,6 +2207,7 @@
+     ctx.endStretch = false;
+     ctx.fifthPick = null;
+     landed.fill(-1);
++    clear.clear();
+     foldWarnings(tx.warnings, d.warnings);
+     foldWarnings(ctx.warnings, d.warnings);
+     try {
+--- a/packages/kernel/src/insert/rewalk.ts
++++ b/packages/kernel/src/insert/rewalk.ts
+@@ -37,7 +37,7 @@
+   type Plat,
+   type VertexId,
+ } from '../arena/index.js';
+-import { homeOf, HOT_PIXEL_CM, indexAdd, indexChange, ITEM_FACE, query } from '../index/index.js';
++import { faceMeetsBox, homeOf, HOT_PIXEL_CM, indexAdd, indexChange, ITEM_FACE, query } from '../index/index.js';
+ import { area2, err, ok, orient2d, type KernelResult } from '../num/index.js';
+ import type { Cm, LatticePoint, Level } from '../types/index.js';
+ import { charge, check, workLimitHit, type InsertTx } from './classes.js';
+@@ -109,6 +109,12 @@
+   return inside;
+ }
+ 
++/** How many new edges one reading of the index serves; the tests set 1, the reading an edge that is their oracle. */
++let askedTogether = 16;
++export function setAskedTogether(k: number): void {
++  askedTogether = k;
++}
++
+ /** The detail of the E_LEVEL refusal of a batch above L0 whose new edge lies outside every L0 face (§2.2 rule 2): a text tests pin. */
+ export function outsideDetail(n: Level): string {
+   return `a new edge of an L${n} batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)`;
+@@ -188,10 +194,20 @@
+   };
+   // The candidates are asked `REACH` past each new edge: the index reads a record on its level-n route, the regions below
+   // by its walk through any finer Steiner vertex (the S8 survey of Q53's mismatch, C-0349 (3)).
+-  for (const e of touched.pairs) {
+-    const a = O[2 * e];
+-    const b = O[2 * e + 1];
+-    for (const f of query(p, tx.key, n, segmentBox(X[a], Y[a], X[b], Y[b], REACH), { faces: true }).faces) addRecord(f);
++  // The index is read once for up to ASKED_TOGETHER new edges, over the box of their boxes; each edge in turn then takes
++  // the records that meet its own box, in the reading's order: the records and their order are those of one reading an edge.
++  for (let i0 = 0; i0 < touched.pairs.length; i0 += askedTogether) {
++    const boxes = touched.pairs.slice(i0, i0 + askedTogether).map((e) => segmentBox(X[O[2 * e]], Y[O[2 * e]], X[O[2 * e + 1]], Y[O[2 * e + 1]], REACH));
++    const all = boxes.reduce((u, b) => ({ minX: Math.min(u.minX, b.minX), minY: Math.min(u.minY, b.minY), maxX: Math.max(u.maxX, b.maxX), maxY: Math.max(u.maxY, b.maxY) }));
++    let left = query(p, tx.key, n, all, { faces: true }).faces.filter((f) => !recordRegion.has(f));
++    for (const b of boxes) {
++      if (left.length === 0) break;
++      left = left.filter((f) => {
++        if (boxes.length > 1 && !faceMeetsBox(p, n, f, n, b)) return true;
++        addRecord(f);
++        return false;
++      });
++    }
+   }
+   const oldRing = (r: Region, i: number): HalfEdgeId[] => {
+     let ring = r.oldRings[i];
+--- a/packages/kernel/src/insert/snapRound.ts
++++ b/packages/kernel/src/insert/snapRound.ts
+@@ -454,7 +454,7 @@
+ }
+ 
+ /** Writes the new edge a → b (checked): linked, the chain's rows, its route-edge item, the journal. */
+-function writeEdge(ctx: ChainCtx, a: VertexId, b: VertexId, acute: number): void {
++export function writeEdge(ctx: ChainCtx, a: VertexId, b: VertexId, acute: number): void {
+   const p = ctx.p;
+   const h = linkEdge(p, a, b, ctx.n);
+   ctx.undo.push(() => {
+--- a/packages/kernel/test/insert/step3-5/shortWay.test.ts
++++ b/packages/kernel/test/insert/step3-5/shortWay.test.ts
+@@ -0,0 +1,9 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++const n = vi.hoisted(() => ({ all: 0, faces: 0 }));
++vi.mock('../../../src/index/query.js', async (orig) => { const m = await orig<typeof import('../../../src/index/query.js')>(); return { ...m, query: (...a: Parameters<typeof m.query>) => { n.all++; if (a[4].faces === true) n.faces++; return m.query(...a); } }; });
++import { insertChain, setShortWay } from '../../../src/insert/insertChain.js';
++import { setAskedTogether } from '../../../src/insert/rewalk.js';
++import { framed, pt, tx } from './support.js';
++afterEach(() => { setShortWay(true); setAskedTogether(16); });
++const run = (on: boolean, group = on ? 16 : 1): { all: number; faces: number } => { setShortWay(on); setAskedTogether(group); const p = framed(); const pts = Array.from({ length: 101 }, (_, i) => (i % 40 < 20 ? 1 : -1) && pt(Math.round(2000 + 1500 * Math.cos((i * 5.6) / 101)), Math.round(2000 + 1500 * Math.sin((i * 5.6) / 101)))); n.all = 0; n.faces = 0; const r = insertChain(tx(p, 1), pts, [{ role: 'way', entity: 'w' }], 'mandatory'); expect(r.ok).toBe(true); return { ...n }; };
++describe('S22', () => { it('counts', () => { const a = run(true); const b = run(false); const c = run(true, 1); console.log(JSON.stringify({ short: a, long: b, one: c })); expect(c.faces - a.faces).toBe(93); expect(a.all * 4).toBeLessThan(b.all); }); });

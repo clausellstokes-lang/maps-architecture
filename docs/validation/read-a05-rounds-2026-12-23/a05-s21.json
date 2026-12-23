@@ -96,12 +96,28 @@
    "old": "a lane ended on an own point of the `pass4` case's last chain and removed leaves the point; the chain removed whole restores the other run exactly.",
    "new": "a lane ended on the own point (3134, 2551) or (2567, 2363) of the `pass4` case's last chain and removed leaves the arena as before the lane; the chain removed whole restores the other run exactly. ONLY THERE: that chain has 17 own points on split vertices; at two the write heals the case, at one nothing was wrong, and at the other 14 the lane's removal still clears the flag, which is Q181's class (M0-a-06 S13 LINE 1).",
    "why": "Run at all 17 points, base and tree: as worded the pin is red at 14 of them with this round built."
+  },
+  {
+   "place": "this",
+   "old": "THE LOAN, two test files of M0-a-06, named to the line:",
+   "new": "THE LOAN FROM M0-a-07, two test files, on the reading that THE LOADER WRITES NO `shape` ROW: src/faces/loadSubdivision.ts promises 'exactly what insertChain leaves for the same lines', refuses the role in a record, and has no caller under any src/ today. packages/kernel/test/faces/planned.ts gains a helper that takes the doors' new `shape` rows out again inside their batch, used in `sameAsOracle`, `doorsRecord` and in netRecord.test.ts's `byOperations`; three cases are red without it (netRecord.test.ts 'on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times', loadSubdivision.fuzz.test.ts 'a record read off the doors' result …' and '10³ loads …'), and 203 of 4 544 door batches hold such a row. The round names the gap for the session: a loaded subdivision carries no mark on its own points until M0-a-07 gives its loader the rule, before the loader's first caller. THE LOAN, two test files of M0-a-06, named to the line:",
+   "why": "The entry knew two files that move; the loader's oracle moves too. With the helper the whole test/faces folder is as green as on the base."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "A chain given again therefore writes nothing;",
+   "new": "A chain that passes no split vertex returns before any of this is read (most chains do, and every scratch overlay's). A chain given again therefore writes nothing;",
+   "why": "The write took 1 to 2 % of the insertion's time in the wall's scratch overlays, and up to a fifth of the few milliseconds S5a spends in the arena; with this first question 1 to 2 % at the most and less than 1 % in the overlays."
   }
  ],
  "findings": [
   {
    "grade": "blocker",
    "text": "LINE 1 as worded, and the session's prototype, can put a level-1 `shape` row on a level-3 vertex. The arena passes every oracle and cannot be loaded again (11 of 700 random sequences). Edits: the vertex's level in the condition; a finer vertex is no bend; a pin."
+  },
+  {
+   "grade": "blocker",
+   "text": "THE LOADER'S ORACLE. src/faces/loadSubdivision.ts (M0-a-07) promises the arena insertChain leaves, and refuses a `shape` row in a record. With the write three of its cases are red. A RULING IS NEEDED: (a) the loader writes none for now, its tests leave the rows out (the edit, built and green), and M0-a-07 gets a line before the loader's first caller; or (b) the record names each line's own points and the loader writes the rows in this round. I recommend (a)."
   },
   {
    "grade": "blocker",
@@ -152,6 +168,6 @@
  "not_ran": [
   "S4a to S4c of the Q181 review with this write alone",
   "the nightly sizes; the refusal census over 32 seeds",
-  "the tests of the other packages: running, their list comes with part 2"
+  "the tests of layout, site, model and testkit to the end (running; bench and kernel are through)"
  ]
 }
