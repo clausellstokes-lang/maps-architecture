@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/user/maps-scratch/ey; export PATH=/opt/node24/bin:$PATH; mkdir -p zz
+{ for s in $(seq 41 52); do for r in fusion integrated; do echo "c-$r-$s --run $r --seed $s"; done; done; for t in "fusion 23" "fusion 25" "fusion 83" "fusion 87" "fusion 92" "fusion 118" "integrated 38" "integrated 57" "fusion 63" "integrated 110" "fusion 24" "integrated 11"; do set -- $t; echo "n-$1-$2 --run $1 --seed $2"; done; for s in $(seq 31 60); do for r in fusion integrated; do echo "t-$r-$s --test-size --run $r --seed $s"; done; done; } | xargs -P 4 -L1 sh -c 'node gatez.mjs --s8 wavep "$@" > zz/$0.txt 2>&1'; touch zz/done

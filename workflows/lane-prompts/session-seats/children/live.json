@@ -231,7 +231,7 @@
    "session": "session_01FE9mEvQLHaAtrKcaNTfCtN",
    "branch": "wip/child-s8-plan-first",
    "created": "2026-12-22T16:46:02Z",
-   "round": "THE PLAN-FIRST ROUNDS of S8 (docs/validation/s8-plan-first-2026-12-22/): first M0-a-07 S2, M0-a-09 S24, M0-a-07 S3, built in the dark (re-cut @ 33498a53, a refuter reads them); then M0-b-03 S10 and on; the steadier cutting is taken (Q241)",
+   "round": "THE PLAN-FIRST ROUNDS of S8 (docs/validation/s8-plan-first-2026-12-22/): the first three are bound (FT, FU, FV); M0-b-02 S4, M0-d-04 S5, M0-b-03 S10 before its refuter; the cause of the five-armed junctions, then S11 to S13",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -286,7 +286,8 @@
    "lanes": [
     "build/M0-d-04-fix-s4",
     "check/M0-d-04-close-s4"
-   ]
+   ],
+   "state": "landed (faf2ac76, M0-d-04 S4, the 111th; archived)"
   },
   {
    "letter": "FE",
@@ -377,14 +378,15 @@
    "branch": "wip/child-x04s5",
    "created": "2026-12-22T22:46:09Z",
    "round": "SPEC M0-x-04 S5 (the check on stored references at every stage's end, Q242, with the junction row, Q247's lesson; base 4bd4efca, this seat's own branch)",
-   "lanes": []
+   "lanes": [],
+   "state": "done (M0-x-04 S5 drafted, refuted, folded; docs/validation/spec-x04-s5-2026-12-22/; archived)"
   },
   {
    "letter": "FN",
    "session": "session_01FE9mEwo7XF8Vnh1d8hRHQE",
    "branch": "wip/child-ng-trial",
    "created": "2026-12-22T23:02:17Z",
-   "round": "SPEC: the two comparisons with the reference data tried now, on today's tables and with the design's plot depths (Q250; docs/validation/ng-trial-2026-12-22/brief.md; base f6669d51, this seat's own branch)",
+   "round": "SPEC: the comparisons with the reference data on today's tables and the chosen depths (Q250; docs/validation/ng-trial-2026-12-22/brief.md); now the causes of the misses that move back streets (Q270, Q271), the texts of Q272",
    "lanes": []
   },
   {

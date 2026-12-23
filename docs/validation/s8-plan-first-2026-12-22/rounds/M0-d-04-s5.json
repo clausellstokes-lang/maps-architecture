@@ -1,0 +1,19 @@
+{
+ "id": "M0-d-04",
+ "tag": "s5",
+ "scan": "packages/kernel/test/digest",
+ "rows": "for the plan-first form of S8 (J824): what is left of the write is mostly the digest.",
+ "this": "THIS ROUND: TWO LINES. OWNS: plat/packages/kernel/src/digest/, plat/packages/kernel/test/digest/, plat/packages/model/src/digest/ and plat/packages/model/test/digest/. It may run beside every other round of this set. Its base is the main line after M0-d-04 S4 (child FD). NO SHIFT: every root identical. FILES OF THE PROTOTYPE this entry names, which a seat may open: all of docs/validation/s8-plan-first-2026-12-22/proto/ and docs/validation/s8-plan-first-2026-12-22/README.md.",
+ "lines": [
+  {
+   "line": "LINE 1 - THE LEVEL DIGEST'S UPKEEP IS 13 TO 19 % OF S8 IN THE PLAN-FIRST FORM, more than half of the write.",
+   "evidence": "Profile of the proposed form, warm: `updateLevelDigests` and the listener 13.3 % (fusion 3) and 19.3 % (integrated 4) of the stage (README section 7). One batch a group instead of one a district cut the write from 0.87 to 0.52 s and from 1.32 to 0.70 s: the cost follows the number of commits as well as the records.",
+   "required_change": "FIRST a profile on the round's base that names where the time goes (sets built per dirty face, strings per item, repeated ring walks). THEN the same digest with less work, in one of two forms, the seat to say which and why: (a) the update's own loops on slots instead of string keys; (b) the changes of several commits of one stage folded into one update, read at the stage's end or at the first read of the digest. The root at every point where it can be read is identical. PIN: the recomputed digest as the oracle after every batch of the existing fuzz; the roots of the registered towns. MUTANT: a face removed and made again within one fold. BAR HERE: on today's tree the update's time for one batch of 200 lanes (a hand arena cut by `splitFace`) at most half the base's. The 150 ms of S8 at CITY can be read only after the switch: it is M0-b-03 S13's figure."
+  },
+  {
+   "line": "LINE 2 - Q245: A LEVEL DIGEST FIRST READ, OR ATTACHED, INSIDE AN OPEN BATCH IS SERVED AS CURRENT AFTER THE BATCH IS UNDONE. Its state is built on content the undo takes away, and the undo leaves both halves of the state's key as they were.",
+   "evidence": "docs/M0-FIX-QUEUE.md Q245; the entry of M0-a-06 S11. No caller in the tree reads a digest inside a batch today.",
+   "required_change": "SOURCE: a state first built inside an open batch carries the batch's mark and is dropped when that batch is undone; a state built before the batch is kept, as today. PIN: a digest first read inside a batch that is then rejected, and inside a dry run: the next read equals the recomputed digest. MUTANTS: the mark not set at an attach; the state dropped at a commit too (it must be kept there)."
+  }
+ ]
+}
