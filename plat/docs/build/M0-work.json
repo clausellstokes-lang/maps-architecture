@@ -2604,6 +2604,9 @@
     "plat/packages/layout/src/infill/portals.ts",
     "plat/packages/layout/src/infill/stage.ts",
     "plat/packages/layout/src/infill/index.ts",
+    "plat/packages/layout/src/infill/plan/",
+    "plat/packages/layout/test/infill/plan/",
+    "plat/bench/test/plan-first/",
     "plat/packages/layout/test/infill/fabric/",
     "plat/packages/testkit/test/layout/infill-fabric/ (T34-1's commit clause over M0-k-01's face set and the derivation-unit re-run through M0-d-08's harness; C-0122)"
    ],
