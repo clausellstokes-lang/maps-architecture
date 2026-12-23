@@ -56,3 +56,8 @@ The corrected rounds have not been refuted again.
 | S11, 5 – 6 | `cut.interior` hangs on the block's id; the table holds no lower block area; a dark round edits standing files | draws and ids move together; the square of the lower block depth; that half moved to S13 |
 
 **Second reading (the same refuter, at 33498a53):** every earlier finding resolved; S2, S24, S3, S10 and S11 lines 5 and 6 stand with wordings, all taken over. The two that mattered: rule (3) of `closeNecks` left out the wrong point ("equals r[i]" for "equals q"; the prototype and the trial had it right), and the net did not hold a vertex standing free inside a face, which `splitFace` refuses a cut near. Rounding half away from zero is the kernel's rule; the trial used the usual rounding, and the two differ only at exact halves.
+
+# The fourth refuter: M0-b-02 S4, M0-d-04 S5, M0-b-03 S10 (2026-12-23)
+
+S4 did not stand (its pin lay out of its folder's reach, it had no old form to compare with, one mutant had no place in the code); S5 and S10 stood with wordings. All eleven findings are taken over. S10's pin was false as worded: a neighbour's lane splits a shared street, so the copy is now compared district by district, at the district's turn.
+**It also found a gap in the bound M0-a-07 S2:** the record had no vertex rows, so junctions and portals would have gone back through `splitThrough`. The prototype's loader writes them. Added to S2 and S3.

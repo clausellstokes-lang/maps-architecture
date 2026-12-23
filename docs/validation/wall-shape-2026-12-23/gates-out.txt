@@ -1,0 +1,16 @@
+flat-101-city-town wall 1 today  gates 7 turn outward at the gate, deg: [57, 64, 99, 43, 59, 122, 48] | out>10: 7 straight: 0 in: 0 | to the chord, m: [16.6, 18.3, 25.8, 12.7, 17.1, 30.4, 14.1]
+    corners 151 outward bends 70 of them 5..25 deg 39 >25 19 inward bends 65 median stretch m 30
+flat-101-city-town wall 1 sketch gates 1 turn outward at the gate, deg: [28] | out>10: 1 straight: 0 in: 0 | to the chord, m: [17.0]
+    corners 64 outward bends 37 of them 5..25 deg 21 >25 11 inward bends 26 median stretch m 69
+flat-101-city-town wall 2 today  gates 0 turn outward at the gate, deg: [] | out>10: 0 straight: 0 in: 0 | to the chord, m: []
+    corners 193 outward bends 85 of them 5..25 deg 49 >25 10 inward bends 83 median stretch m 27
+flat-101-city-town wall 2 sketch gates 0 turn outward at the gate, deg: [] | out>10: 0 straight: 0 in: 0 | to the chord, m: []
+    corners 81 outward bends 45 of them 5..25 deg 23 >25 12 inward bends 33 median stretch m 69
+river-303-city-town wall 1 today  gates 7 turn outward at the gate, deg: [124, 55, -25, 23, 130, 150, 152] | out>10: 6 straight: 0 in: 1 | to the chord, m: [30.6, 16.2, 7.2, 6.7, 31.5, 33.8, 34.0]
+    corners 184 outward bends 79 of them 5..25 deg 27 >25 45 inward bends 82 median stretch m 28
+river-303-city-town wall 1 sketch gates 0 turn outward at the gate, deg: [] | out>10: 0 straight: 0 in: 0 | to the chord, m: []
+    corners 64 outward bends 39 of them 5..25 deg 22 >25 12 inward bends 23 median stretch m 70
+river-303-city-town wall 2 today  gates 0 turn outward at the gate, deg: [] | out>10: 0 straight: 0 in: 0 | to the chord, m: []
+    corners 274 outward bends 128 of them 5..25 deg 83 >25 13 inward bends 107 median stretch m 29
+river-303-city-town wall 2 sketch gates 0 turn outward at the gate, deg: [] | out>10: 0 straight: 0 in: 0 | to the chord, m: []
+    corners 84 outward bends 46 of them 5..25 deg 23 >25 19 inward bends 37 median stretch m 70

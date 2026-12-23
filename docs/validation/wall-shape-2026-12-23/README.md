@@ -29,3 +29,21 @@ Our later walls: flat (4) 0.43 a km, turning 7.3, over hull 1.053; river seed 30
 At a radius of 40, 60, 80, 100, 130 m the innermost wall of flat 101 turns 2.9, 2.8, 2.9, 2.8, 2.4 times (6.2 today), river 303's 4.0, 3.8, 3.2, 2.7, 2.3 times (11.8 today); at most 2.1 % of the land changes sides. The sketch knows no water, no ground and no streets: it shows that the rule works, not the form to build.
 
 Who builds it: docs/validation/spec-river-towns-2026-12-23/brief.md (the edge itself, S3 and S5a) and docs/validation/spec-c02-s9-2026-12-22/brief.md, LINE 5 (the wall laid on it).
+
+## The owner's second word (2026-12-23, 01:09Z, J857)
+
+"One other thing. Shouldn't walls be at minimum straight or convex ( I mean curving inward) to repel attacks outside of it. Aren't your walls in your example having structural weaknesses by curving outward? Is that historically accurate?"
+
+**The answer: yes between the towers and at the gates; no for the ring as a whole.** A closed ring has to turn outward by one full circle. What matters is where it turns and what covers the turn.
+- Vegetius, De re militari IV 2 (thelatinlibrary.com/vegetius4.html): the ancients did not want the circuit straight; winding bends, more towers at the corners, so that whoever brings ladders is hemmed in from the front, the flanks and almost from behind.
+- Tacitus, Histories V 11: Jerusalem's walls were "skilfully obliqued or bent inwards" so that an assailant's flank lay open.
+- Vitruvius I 5: corners that jut out protect the enemy; towers project beyond the line of the wall; round towers stand a ram better than square ones. So an outward curve is no weakness of the masonry; the weakness is of cover: nobody sees the foot of the wall round an outward bend without a tower.
+- Not found: what Philo of Byzantium says of his six outlines (the two papers that treat them answer 404).
+
+**Measured on the example** (`gates.py`, `gates-out.txt`): all 7 gates of flat 101's inner wall and 6 of the 7 of river 303's stand on a tip turning 23 to 152 degrees outward over 35 m arms; the straight line between the wall's points on either side lies 7 to 34 m behind them.
+
+**The ruling, added to J855's (vetoable):**
+1. Between two towers the wall is straight, and EVERY outward bend carries a tower, however slight. (M1's rule takes turns over 25 degrees only: to be changed there.)
+2. No gate stands on an outward bend: over 70 m arms its turn is at most 10 degrees outward, and inward is free up to the 100-degree rule. It slides along its street to the line between its neighbours, which carry the turn, and a tower stands on each side of it (M1).
+3. Broad inward curves of the edge stay. The rounding fills only what is too narrow; it never makes the ring convex, and length over hull is a report, not a target.
+4. The radius is 150 m (child FR's table over 38 CITY towns).
