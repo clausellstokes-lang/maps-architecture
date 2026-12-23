@@ -159,9 +159,9 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
     expect(report.finish().stages.map((s) => [s.name, s.warnings])).toEqual([['S8', { W_CUT_SLID: 3 }]]);
   });
 
-  it('cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip', { timeout: 300_000 }, () => {
-    expect(fixture('cut/antenna').run()).toEqual({ 'S8 F-CUT a@attempt>=1': 1, 'S8 F-CUT antenna': 1 });
-    const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 6, until: 'S8', override: { S8: { districts: [LADDER_ANTENNA_DISTRICT] } } });
+  it('cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip', { timeout: 300_000 }, () => {
+    expect(fixture('cut/antenna').run()).toEqual({ 'S8 F-CUT antenna': 1 });
+    const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 5, until: 'S8', override: { S8: { districts: [LADDER_ANTENNA_DISTRICT] } } });
     const rep = (run.model.data.get('infill') as S8Output['infill']).report.districts[0];
     expect(rep.district).toBe(LADDER_ANTENNA_DISTRICT);
     const an = rep.rungs.filter((r) => r.rung === 'antenna' && r.outcome === 'cut');
@@ -171,7 +171,7 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
       ['pre', 'refused'],
       ['antenna', 'cut'],
     ]);
-    expect(rep.faces.find((f) => f.face === an[0].face)).toMatchObject({ outcome: 'cut', facesAfter: 2 });
+    expect(rep.faces.find((f) => f.face === an[0].face)).toMatchObject({ depth: 0, outcome: 'cut', facesAfter: 2 });
   });
 });
 

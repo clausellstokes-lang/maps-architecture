@@ -209,14 +209,14 @@ const NORTH = Object.freeze({ inflowBearingCdeg: 0, mouth: 'none' as const });
 /** The small flat town the S3 – S6 fixtures and the plain chain run on: 400 ha, 60 ha walled (S5c grows streets). */
 const TOWN = smallFlat('flat', 60);
 
-/** The district of the small flat town at seed 6 whose face took the antenna split (C-0269). */
+/** The district of the small flat town at seed 5 whose own face takes the antenna split as its first cut (C-0269). */
 export const ANTENNA_DISTRICT = 'district:47xb61jjvvnpd';
 
 /** Every rung fixture, by id (the registry's `fixture`). */
 export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
   // F-CUT on S8's Stage object.
   { id: 'cut/reflex', forces: 'an L-shaped one-face district (300 m arms, 120 m wide): its reflex vertex 127 m deep', run: () => runS8Stage(districtOf([L_SHAPE], 1)) },
-  { id: 'cut/antenna', forces: `the small flat town at seed 6 through S8, its district ${ANTENNA_DISTRICT}: a face whose ring carries a dead-end way’s antenna`, run: () => chain({ blueprint: smallFlat(), seed: 6, until: 'S8', override: { S8: { districts: [ANTENNA_DISTRICT] } } }) },
+  { id: 'cut/antenna', forces: `the small flat town at seed 5 through S8, its district ${ANTENNA_DISTRICT}: a face whose ring carries a dead-end way’s antenna`, run: () => chain({ blueprint: smallFlat(), seed: 5, until: 'S8', override: { S8: { districts: [ANTENNA_DISTRICT] } } }) },
   { id: 'cut/turned-frame', forces: 'M0 (b)’s curved face x05/curved #4: its attempt-0 plan refused, the turned frame cuts', run: () => { const f = familyFace('curved', 4); return runS8Stage(districtOf(f.polygon, f.seed)); } },
   { id: 'cut/mean-normal', forces: 'M0 (b)’s round-joined face x05/round-joined #35: the three frames refused, rung (b) cuts', run: () => { const f = familyFace('round-joined', 35); return runS8Stage(districtOf(f.polygon, f.seed)); } },
   { id: 'cut/court', forces: 'M0 (b)’s round-joined face x05/round-joined #25: a face within (d)’s area bound no rung can cut', run: () => { const f = familyFace('round-joined', 25); return runS8Stage(districtOf(f.polygon, f.seed)); } },

@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-x-05",
-  "lane": "session/c02s7-seam-1",
-  "lanes": ["build/M0-x-05", "build/M0-x-05-fix-s1", "build/M0-x-05-fix-s2", "build/M0-x-05-fix-s3", "session/notes-rows-1", "session/c02s7-seam-1"],
+  "lane": "session/e04s7-seam-1",
+  "lanes": ["build/M0-x-05", "build/M0-x-05-fix-s1", "build/M0-x-05-fix-s2", "build/M0-x-05-fix-s3", "session/notes-rows-1", "session/c02s7-seam-1", "session/e04s7-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T04:36:23.803Z",
+  "date": "2026-12-23T06:19:03.722Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/testkit/src/ladders/", "plat/packages/testkit/test/ladders/", "plat/bench/src/ladder-coverage/", "plat/docs/build/summaries/M0-x-05.json", "plat/bench/test/ladder-coverage/"],
   "counts": { "created": 21, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -16,7 +16,7 @@
     { "path": "plat/packages/testkit/src/ladders/chain.ts", "status": "created", "sha256": "12301a4e0287b06caad36d9569144e2a6401bfb0657ba2e0c1ba02a1d82fbed4", "size": 13890 },
     { "path": "plat/packages/testkit/src/ladders/coverage.ts", "status": "created", "sha256": "70615f1faafad7828c510939931b5f158b8ca810afc3339c815792fd7f76b66d", "size": 8014 },
     { "path": "plat/packages/testkit/src/ladders/declared.ts", "status": "created", "sha256": "07efe206ef07d5638275c7e4507c4dee3005cd9c5de874fce49af7ad8631e683", "size": 7476 },
-    { "path": "plat/packages/testkit/src/ladders/fixtures.ts", "status": "created", "sha256": "3f3c8f1a2aea6c0f71cddb3ead91a58ed7b08be9d792a4ffcc87f0b5c599b36f", "size": 22405 },
+    { "path": "plat/packages/testkit/src/ladders/fixtures.ts", "status": "created", "sha256": "722fded7854d725258a2446a1b12320433945660394042b7cdb99182062f661f", "size": 22427 },
     { "path": "plat/packages/testkit/src/ladders/index.ts", "status": "created", "sha256": "be9f718e209971e112da96bbf5924c6041639a04c81bce2f2791b5a99c881f97", "size": 1398 },
     { "path": "plat/packages/testkit/src/ladders/readers.ts", "status": "created", "sha256": "fd1252ab96acca2c7bc53e74f3e9ee486c45427ce3035696c3d2b49aec035a9d", "size": 7782 },
     { "path": "plat/packages/testkit/src/ladders/support.ts", "status": "created", "sha256": "f951fa9f2d90df301d043f578e2a9891bf22e5e1eb70a23ea38bd2c2fd02a1c6", "size": 13630 },
@@ -30,14 +30,14 @@
     { "path": "plat/packages/testkit/test/ladders/rungs-growth.test.ts", "status": "created", "sha256": "804841852daed1171afab18a9b1420eac8368c12e97f9ad7b43113a0edf0074d", "size": 10845 },
     { "path": "plat/packages/testkit/test/ladders/rungs-river.test.ts", "status": "created", "sha256": "d62473cf285fb93a71ccf878a832141695ea397076fd603af8c8f3585239224a", "size": 7004 },
     { "path": "plat/packages/testkit/test/ladders/rungs-route.test.ts", "status": "created", "sha256": "c182b95db8e03fdf4233eef29d288cec7b9ed70fa1ac894dde5bfde647a0c6d7", "size": 4516 },
-    { "path": "plat/packages/testkit/test/ladders/rungs-s8.test.ts", "status": "created", "sha256": "1adaf1bd046948b9c14bd41b1d7ac9874308d4ab47f108343db63f15c4c6db8b", "size": 15986 },
+    { "path": "plat/packages/testkit/test/ladders/rungs-s8.test.ts", "status": "created", "sha256": "0bb5e3bd05afa137d3cef68da037024e56d040e4082e871926ebaee770939be0", "size": 15968 },
     { "path": "plat/packages/testkit/test/ladders/table.test.ts", "status": "created", "sha256": "a8a056d142a6175222ed91ec8d19231b07d8f9841e266c3ee6cadc2d859b918f", "size": 16658 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0335", "L-0675", "L-0677", "L-0778", "L-0908", "L-0953"],
-      "lines": ["2c49bae62754ee67", "210ed79151444524", "37dd19fa0bbd5ac0", "3e79ce21a465df50", "5c0ae5aeb000ed91", "d0119b58336fd6fe"],
+      "ids": ["L-0335", "L-0675", "L-0677", "L-0778", "L-0908", "L-0953", "L-0963"],
+      "lines": ["2c49bae62754ee67", "210ed79151444524", "37dd19fa0bbd5ac0", "3e79ce21a465df50", "5c0ae5aeb000ed91", "d0119b58336fd6fe", "2730ce007e64b849"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
