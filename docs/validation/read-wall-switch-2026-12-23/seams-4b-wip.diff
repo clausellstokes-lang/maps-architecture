@@ -165,6 +165,19 @@ index 6f387be3..f455d53d 100644
  
  /** The base registered through S5 (later stages dropped) at `seed`, with S5's own refusal (code and detail); `coarse` the
   * e-06 harness's R12-5 configuration (its RiverStrategy with `hydroCoarsen` on). */
+diff --git a/plat/packages/layout/test/enceinte/strips.test.ts b/plat/packages/layout/test/enceinte/strips.test.ts
+index 86b53a8f..db35b717 100644
+--- a/plat/packages/layout/test/enceinte/strips.test.ts
++++ b/plat/packages/layout/test/enceinte/strips.test.ts
+@@ -191,7 +191,7 @@ describe('the strips (C-0033)', () => {
+ 
+ describe('the strips at the map border and from the arena alone', () => {
+   it('a capped boundary near the border (EP-20\'s too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate\'s corridor', () => {
+-    const c = commitSite(flatFixture(3, { frameAreaHa: 20, walledHa: 60 }));
++    const c = commitSite(flatFixture(3, { frameAreaHa: 20, walledHa: 60, rings: { walls: 2, growth: 1.6 } }));
+     expect(c.slice.threshold.capped).toBe(true);
+     const n = c.slice.gates.length;
+     expect(n).toBeGreaterThan(1);
 diff --git a/plat/packages/layout/test/growth/s5ab/boundary.test.ts b/plat/packages/layout/test/growth/s5ab/boundary.test.ts
 index 11ea0395..c4ea9043 100644
 --- a/plat/packages/layout/test/growth/s5ab/boundary.test.ts
