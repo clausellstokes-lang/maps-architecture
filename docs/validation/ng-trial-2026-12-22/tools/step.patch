@@ -1,5 +1,5 @@
 diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
-index 61b8b35b..602d4d53 100644
+index 61b8b35b..f64c74d8 100644
 --- a/plat/packages/layout/src/infill/bentCutFabric.ts
 +++ b/plat/packages/layout/src/infill/bentCutFabric.ts
 @@ -79,7 +79,7 @@ import {
@@ -20,6 +20,15 @@ index 61b8b35b..602d4d53 100644
  import { cutClass, drawWidthExponent, widthCells, widthOf, type CutClass, type WidthCells } from './width.js';
  
  // ---------------------------------------------------------------------------------------------------------------------
+@@ -578,7 +578,7 @@ class Run {
+     if (typeof plotWidth !== 'number') stopError('faces/plot/minPlotWidthM is not a number');
+     this.needleArmCm = plotWidth * M_TO_CM;
+     this.planBase = { depthRangeM: [eLoM, eHiM], minFrontageM: minFrontage(ctx.bands), cutKind: 'way', table: cutT, ...(ctx.preset === undefined ? {} : { preset: ctx.preset }) };
+-    this.interior = interiorRow(ctx.prosperity, ctx.density, ctx.rung, this.plotDepthCm, { ...(ctx.tables?.interior === undefined ? {} : { table: ctx.tables.interior }), ...(ctx.deepFactor === undefined ? {} : { deepFactor: ctx.deepFactor }) });
++    this.interior = interiorRow(ctx.prosperity, ctx.density, ctx.rung, this.plotDepthCm, { ...(ctx.tables?.interior === undefined ? {} : { table: ctx.tables.interior }), ...(ctx.deepFactor === undefined ? {} : { deepFactor: ctx.deepFactor }), ...((globalThis as unknown as { __fnSet?: never }).__fnSet === undefined ? {} : { set: (globalThis as unknown as { __fnSet?: never }).__fnSet }) });
+     const factor = cutT.cell('ladder', 'substitutionAreaFactor').value;
+     if (typeof factor !== 'number') stopError('cut/ladder/substitutionAreaFactor is not a number');
+     this.substitutionMaxCm2 = factor * this.eHi * this.eHi;
 @@ -1184,6 +1184,30 @@ const FAR_PART: readonly (readonly LatticePoint[])[] = Object.freeze([
    ] as LatticePoint[]),
  ]);
@@ -42,7 +51,7 @@ index 61b8b35b..602d4d53 100644
 +
 +/** PROBE, form H: `interior.laneFallsToAlley` true for squalid, poor, modest and comfortable; between two bands the one whose centre is nearer (its row weighs more), a tie the poorer. */
 +function fallsToAlley(v: number): boolean {
-+  const c = bandCentres(defaultBandCuts());
++  const c = bandCentres((globalThis as unknown as { __fnSet?: never }).__fnSet ?? defaultBandCuts());
 +  let best = 0;
 +  for (let i = 1; i < c.length; i += 1) if (Math.abs(c[i] - v) < Math.abs(c[best] - v)) best = i;
 +  return best <= 3;
@@ -117,6 +126,38 @@ index 825a93f8..8ef8d874 100644
    const floor = Math.max(wMin, LATTICE.minEdgeCm);
    const sharp = (u: number | null, why: FilletPlan['sharpBecause'], chordCm = floor): FilletPlan => ({ cosDelta, pSharp, u, filleted: false, arc: [], sharpBecause: why, chordCm });
    if ((ctx.cutKind ?? 'way') === 'plot') return sharp(null, 'plot');
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index b1bc2c3f..8f80f22b 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -26,6 +26,8 @@
+ // the base registered, the ground arena over the blueprint's frame, M0-x-02's `run`. M0 builds the flat fixture and its
+ // river variant at CITY (`FLAT_BLUEPRINT`, `RIVER_BLUEPRINT`); S0's expansion — any other rung, population or aspect — is
+ // M1's and refused by name.
++import { granularityBands as fnGranularityBands } from '../infill/granularityBands.js';
++import { rungProfile as fnRungProfile } from '@plat/tables';
+ import { attachIndex, CONCERNS, createPlat, err, faceRings, handleOf, idOf, isFaceLive, compareFaces, ok, pointLocate, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
+ import { mintTownRoot, type Bridge, type DataKey, type District, type Gate, type Id, type Invariant, type Ladder, type Rung, type Scope, type StageContext, type Terrain, type WaterSet, type Way, type WorkLimitLaw } from '@plat/model';
+ import { baseTerrain, cellCount, centreX, centreY, flatTerrain, GROUND_KEY, hydroGridOver, hydroParams, LAND_CELL, rasterGeom, resourceGrid, riverStrategy, s1Stage, siteFrame, siteResources, terrainParams, terrainSampler, TERRAIN_ID, TOWN_ROOT, WATER_CELL, type RiverReport, type SiteResources, type TerrainParams, type RiverRequest, type RiverStrategy, type S1Output, type SiteRequest, type TerrainBlueprint, type TerrainStrategy } from '@plat/site';
+@@ -867,6 +869,10 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+   const site = input.slice.site;
+   const regimes = site.tables.table('regimes');
+   const reroll = ctx.streamOpts(CONCERNS['cut.stop'], TOWN_ROOT).reroll;
++  // PROBE (child FN), FN_TOWNCUTS=1: S8 reads its band rows between the TOWN's bands (FieldBands, §4.5), not bands.json's default cuts
++  const fnG = globalThis as unknown as { process: { env: Record<string, string | undefined> }; __fnSet?: unknown };
++  const fnSet = fnG.process.env['FN_TOWNCUTS'] === '1' ? input.fields.prosperity.bands : undefined;
++  fnG.__fnSet = fnSet;
+   const districts: S8District[] = input.s6.districts.map((d: District) => {
+     const lineage = input.s6.lineages.get(d.id);
+     if (lineage === undefined) throw new Error(`S8: S6 gave the district ${d.id} no lineage`);
+@@ -879,6 +885,7 @@ export function baseS8Input(input: S8In, kernel: Kernel, ctx: Pick<PipelineConte
+       density: districtValue(input.fields.density, d.id),
+       regime: regimes.row(gs.regime),
+       walled: gs.walled,
++      ...(fnSet === undefined ? {} : { bands: fnGranularityBands(districtValue(input.fields.prosperity, d.id), fnRungProfile(site.rung as never), { set: fnSet as never }) }),
+     };
+   });
+   const widths = new Map<Id, number>();
 diff --git a/plat/packages/tables/src/loader/registry.ts b/plat/packages/tables/src/loader/registry.ts
 index 34ee9545..4f1d0000 100644
 --- a/plat/packages/tables/src/loader/registry.ts

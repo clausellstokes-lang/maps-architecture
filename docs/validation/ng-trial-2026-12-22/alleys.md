@@ -25,6 +25,8 @@ the spine's half-width of the landing. The next try of rule 1 or 2 follows.
  runs on 2.9 m to its end at (-6794, 11094). Its round end, radius 3 m, stands in the kerb S8 stopped on. After the cut the eastern half has no edge of that
  street, so its kerb is read without the round end and grows by up to 118 cm (a sliver of 123 cm; the bound is 73.5).
  Built in the probe (tools/step.patch, `besideRoundEnd`): the landing is measured against both ends of every wider street that bounds the face. The count is in measured/forms.md. The shipped code can meet the same case: its spines land by the same rule. None of the nine plain towns has it.
+ Shown on the case itself: form B on fusion 3 with rule 4 refuses this one landing, the next line stands (194 alleys, as before) and the disagreement is gone (1 -> 0).
+ In form H the nine towns refuse 16 landings by it; fusion 3 refuses none, because the block of the case lies in a quarter that no longer exchanges.
 PINS: (1) a block whose inscribed circle sits off centre: the alley stands through the box's centre, where today's line is refused for `width`; (2) a block whose box
 centre lies outside the kerb takes today's line; (3) a back lane refused for `width` becomes an alley, one refused for `landing` does not; (4) the flag's edge: at a
 prosperity just below the midpoint of comfortable and prosperous the exchange happens, just above it does not, and at the midpoint it does; (5) both halves hold the
