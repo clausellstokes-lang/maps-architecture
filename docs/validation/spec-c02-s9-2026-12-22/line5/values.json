@@ -1,0 +1,15 @@
+{
+ "N": "80",
+ "W": "160",
+ "O60": "0 / 0 / 0 / 0",
+ "TURN": "1.56 / 1.67 / 1.77 / 1.06",
+ "GOUT": "0 / 0 / 4 / 10 (of 345, 345, 240 and 225)",
+ "NUDGE": "0.00 / 0.00 / 0.19 / 0.05 %",
+ "NWORST": "3.6 %",
+ "NFAR": "8.2 m",
+ "BAD": "0",
+ "FB": "0",
+ "EXC": "ROAD GATES, 16 of 1 200, degrees outward: relief-3000 (10 of 225): seed 10's first wall 34.9, 16.4 and 10.8 degrees, 11's 23.9, 13's 10.7, 5's 11.0, 8's 10.4 twice, 15's second wall 10.5 and 10.2; relief-60 `default` (4 of 240): 1's second wall 16.4, 15's first 12.7, 42's second 11.9 and 10.3; relief-60 `coarse` (2 of 45): 239's first 24.4 and second 15.3. The worst two on relief-3000 are streets that meet no straight side; for the others the cause was not traced one by one. WATER GATES, 3 of 38: relief-60 13's second wall 12.4 degrees (the band ends), 9's 10.3 (a second crossing 62 m away, inside the 70 m arm), `coarse` 239's 10.6 (not traced). STREETS: Four gates of three towns' first walls keep their old place: relief-3000 10 (gates 0 and 5), 11 (5), 13 (4); on seed 10 one street also passes the wall once off its gate. STEADINESS: relief-60 15's second wall, one place 8.2 m in one of three draws (3.6 % of that wall, 2.0 % of the town): one centimetre decides which of two nearly equal chords lies wholly in the water.",
+ "BASES": "the merged base `mergedNear` (and S8 LINE 3's third base, if it has landed)",
+ "TESTS": "24 tests of seven files go red (evidence/tests.txt): they state the pull, the re-offset or a line that only the pull makes. ON TODAY'S UNROUNDED EDGE FOUR HARD SEEDS ARE THEN REFUSED (s5seeds: relief-60 `default` 1, `coarse` 1, 44, 67), so nothing of this line may land before the rounded edge and LINE 4. @HARDRUN@"
+}
