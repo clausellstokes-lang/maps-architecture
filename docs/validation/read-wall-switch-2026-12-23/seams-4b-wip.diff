@@ -1,0 +1,28 @@
+# seams-4b, unfinished: the default alone, against c35e6d36; tests not sorted yet
+diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
+index 1fc9511e..6a72e436 100644
+--- a/plat/packages/layout/src/fixtures/flat.ts
++++ b/plat/packages/layout/src/fixtures/flat.ts
+@@ -29,8 +29,8 @@ export interface FlatFixtureOptions {
+   /** The walled area the stage shares split (ha); default §12.2's 220. */
+   walledHa?: number;
+   /**
+-   * The town's walls: given, or `drawn` for the town's own (`drawRings`: one wall or two, by the rung's row). Absent, the
+-   * rung's row as it stands: two walls, 0.55 and 0.33 of the whole at CITY — what `{ walls: 2, growth: 1.6 }` gives too.
++   * The town's walls: given, or `drawn` — the default — for the town's own (`drawRings`: one wall or two, by the rung's
++   * row). `{ walls: 2, growth: 1.6 }` gives 0.55 and 0.33 of the whole, the split of `walledShares`.
+    */
+   rings?: Rings | 'drawn';
+   /** Planned water and crossing sites (default none: the flat fixture has no water). */
+@@ -98,9 +98,8 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+   if (!whole.ok) throw new RangeError('flatFixture: the walled shares sum below one basis point');
+   const totalHa = whole.value;
+   const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
+-  let land: { stagesHa: number[]; regimes: string[] };
+-  if (opts.rings === undefined) land = { stagesHa: [...rows.walledShares, rows.ribbonShare].map((s) => hectares(s * totalHa)), regimes: [...rows.regimes] };
+-  else land = ringStages(opts.rings === 'drawn' ? drawRings(townKey, rows) : opts.rings, walledHa, totalHa, rows);
++  const rings = opts.rings ?? 'drawn';
++  const land = ringStages(rings === 'drawn' ? drawRings(townKey, rows) : rings, walledHa, totalHa, rows);
+ 
+   const w = frame.value.widthCm;
+   const h = frame.value.heightCm;
