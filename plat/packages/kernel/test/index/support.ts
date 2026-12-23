@@ -831,6 +831,33 @@ export const CHAIN: ArenaSpec = {
   ],
 };
 
+/**
+ * "Chain 4" (the S1 closing check's probe, `checks/M0-a-03-notes.md` N-s1c-1): CHAIN's sliver one level finer, between
+ * the L3 and the L4 route, which CHAIN's own L3 / L4 triangle cannot hold (it has no interior lattice point). An L0
+ * square 0 … 2000; the L1 run A (0, 1000) → B (2000, 1006), its ends Steiner vertices on the L0 sides; on it S2
+ * (1000, 1003) at L3, on A–B, and S3 (1500, 1005) at L4, 0.5 cm above A–B and S2–B; S2 → (1000, 2000) at L3 and S3 →
+ * (1500, 2000) at L4. The lower L1 face holds no finer record, so it is its own child at L4, read there on the L4 route:
+ * the 249 lattice points above S2–B and below S2–S3–B lie in it at L4 and above the run at L1 – L3. To the note's
+ * coordinates this adds S1 (500, 1002) at L3, 0.5 cm above A–B and A–S2, with S1 → (500, 2000) at L3: S2 stands on A–B
+ * exactly, so without S1 the L2 and the L3 route are one line and a record read one level short at L3 is read right.
+ * The 249 lattice points above A–S2 and below A–S1–S2 lie in the lower face from L3 on.
+ */
+export const CHAIN4: ArenaSpec = {
+  vertices: [
+    [0, 0, 0], [2000, 0, 0], [2000, 2000, 0], [0, 2000, 0], // 0 – 3
+    [0, 1000, 1], [2000, 1006, 1], // A 4, B 5
+    [1000, 1003, 3], [1000, 2000, 3], // S2 6, T2 7
+    [1500, 1005, 4], [1500, 2000, 4], // S3 8, T3 9
+    [500, 1002, 3], [500, 2000, 3], // S1 10, T1 11
+  ],
+  edges: [
+    [0, 1, 0], [1, 5, 0], [5, 2, 0], [2, 9, 0], [9, 7, 0], [7, 11, 0], [11, 3, 0], [3, 4, 0], [4, 0, 0],
+    [4, 10, 1], [10, 6, 1], [6, 8, 1], [8, 5, 1],
+    [6, 7, 3], [10, 11, 3],
+    [8, 9, 4],
+  ],
+};
+
 /** An L0 square with an L1 line across it carrying n L3 Steiner vertices (a long kerb's plot-line ends). */
 export function steinerLineSpec(n: number): ArenaSpec {
   const W = 40 * (n + 2);
