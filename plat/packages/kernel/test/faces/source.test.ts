@@ -36,7 +36,7 @@ function code(f: string): string {
 
 describe('src/faces: the contact decision is exact', () => {
   it('the folder holds the item\'s modules', () => {
-    expect(readdirSync(DIR).filter((f) => f.endsWith('.ts')).sort()).toEqual(['claim.ts', 'common.ts', 'fan.ts', 'index.ts', 'merge.ts', 'ops.ts', 'split.ts']);
+    expect(readdirSync(DIR).filter((f) => f.endsWith('.ts')).sort()).toEqual(['claim.ts', 'common.ts', 'fan.ts', 'index.ts', 'loadSubdivision.ts', 'merge.ts', 'ops.ts', 'split.ts']);
   });
 
   for (const f of ['common.ts', 'split.ts']) {
