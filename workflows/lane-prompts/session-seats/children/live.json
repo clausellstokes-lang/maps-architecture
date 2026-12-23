@@ -407,7 +407,8 @@
    "created": "2026-12-22T23:02:20Z",
    "round": "THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51)",
    "lanes": [],
-   "silent_minutes": 480
+   "silent_minutes": 480,
+   "state": "done 08:20Z: the tools of the final runs are on this branch (de9866ed); open: G9, G10, a resumable tier"
   },
   {
    "letter": "FQ",
@@ -423,7 +424,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC. D: the new wall and the new courses in one tree (twelve hard towns through, the 76 towns run); then Q288: our roads, outlines and centres against the study's figures, F: two trial forms on the lattice's cost (a smooth factor; the grain of older fields) with a picture; E: the ribbon (M0-c-04 S10)",
+   "round": "SPEC. The roads and the ribbon: the grain of the land on twelve directions (M0-c-01 S11), LINE 7 of M0-c-04 S9, their strength on four to eight towns, then the picture anew and the ribbon (M0-c-04 S10); no new big census until the ruling on the walls' shares (Q293)",
    "lanes": []
   },
   {
@@ -471,7 +472,8 @@
    "lanes": [
     "build/M0-b-02-fix-s4",
     "check/M0-b-02-close-s4"
-   ]
+   ],
+   "state": "landed 07:5xZ: 5831156e (the 127th)"
   },
   {
    "letter": "FX",
@@ -513,8 +515,9 @@
    "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
    "branch": "wip/child-e03s7b",
    "created": "2026-12-23T02:40Z",
-   "round": "M0-e-03 S7 PASSED (270529a8); lands with the one change. Now one measurement: steps in a river's width (Q281)",
-   "lanes": []
+   "round": "M0-e-03 S7 PASSED (270529a8); lands with the one change. Leg 2 to come on its tree: M0-e-02 S6 (the river's width eased; its order lies with a fresh reader); a further round is s7",
+   "lanes": [],
+   "state": "rests until its second leg is bound"
   },
   {
    "letter": "FZ",
@@ -539,12 +542,12 @@
   {
    "letter": "GB",
    "session": "session_01FE9mEwoTNHH7nYcppmAKw1",
-   "branch": "wip/child-b03s10",
+   "branch": "wip/child-b03s11",
    "created": "2026-12-23T04:28Z",
-   "round": "M0-b-03 S10 (the layout's side of the block plan: widths, whole streets, seams, portals; dark; one line; bound J866 @ b6a7a6ca, this seat's own branch; new folders src/infill/plan/, test/infill/plan/ and the lent plat/bench/test/plan-first/; checker fable)",
+   "round": "leg 2: M0-b-03 S11 (the ladder of block cutting on the plain copy of a district; seven lines; dark; base 427d1276, this seat's own branch; checker fable; a further round is s14); leg 1, M0-b-03 S10, is landed: 2f986a03, the 126th",
    "lanes": [
-    "build/M0-b-03-fix-s10",
-    "check/M0-b-03-close-s10"
+    "build/M0-b-03-fix-s11",
+    "check/M0-b-03-close-s11"
    ]
   },
   {
@@ -604,6 +607,14 @@
     "build/M0-a-06-fix-s14",
     "check/M0-a-06-close-s14"
    ]
+  },
+  {
+   "letter": "GH",
+   "session": "session_01FE9mEx43T15XD4LymYxxaG",
+   "branch": "wip/child-wall-reader",
+   "created": "2026-12-23T08:05Z",
+   "round": "READER of the wall group of the one change (docs/validation/read-wall-switch-2026-12-23/brief.md; base a5db35e3): part 1 (M0-c-02 S10, thirteen edits) and part 2 (this seat's seams as three patches) handed back; part 3: the orders of child FR",
+   "lanes": []
   }
  ],
  "runs": [
