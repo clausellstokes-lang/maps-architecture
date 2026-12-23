@@ -2274,17 +2274,17 @@ index 3a8a8ea3..dbcbeddf 100644
    state.lastWithLand = k;
 diff --git a/plat/packages/layout/src/siting/course.ts b/plat/packages/layout/src/siting/course.ts
 new file mode 100644
-index 00000000..f2e93412
+index 00000000..4052265d
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/course.ts
-@@ -0,0 +1,351 @@
+@@ -0,0 +1,348 @@
 +// Trial (subject C): the course of a gate route laid with a price on its turns. A slope is climbed cheapest at one grade, so on
 +// steep ground a least-cost path has the choice among countless zigzags of one length, and takes legs one lattice step apart. With
 +// a price on each turn it takes the fewest: long legs, a hairpin where the ground asks for one. Only a course that needs it is
 +// laid again: T, the edge and the gate stay as (5) to (7) made them.
 +import { BinaryHeap, type LatticePoint } from '@plat/kernel';
 +import { meetsWater } from './lattice.js';
-+import { wideCourse } from './wide.js';
++import { wideCourse, wideToGo } from './wide.js';
 +import type { Gate, GateRoute, Lattice } from './types.js';
 +
 +const sw = (k: string, d: number): number => (globalThis as Record<string, unknown>)[`__${k}`] as number ?? d;
@@ -2452,28 +2452,25 @@ index 00000000..f2e93412
 +  }
 +  const M = (cost / len) * 100;
 +  const p120 = sw('P120', 150);
-+  const openTo = (u: number): boolean => {
-+    for (let d = 0; d < 6; d += 1) {
++  // The factors of this part's weights, once, and the exact cost to go without turns as the search's bound.
++  let step: Float64Array | null = null;
++  let togo: Float64Array | null = null;
++  if (lattice.wide !== undefined) {
++    step = new Float64Array(6 * g.n).fill(Infinity);
++    for (let u = 0; u < g.n; u += 1) for (let d = 0; d < 6; d += 1) {
 +      const e = lattice.slot[6 * u + d];
-+      if (e !== -1 && g.weights[e] < Infinity) {
-+        // Closed for this part when no edge into it is open.
-+        const v = lattice.adjacency[6 * u + d];
-+        if (weight(lattice.slot[6 * v + ((d + 3) % 6)], v, u) < Infinity) return true;
-+      }
++      if (e === -1 || !(g.weights[e] < Infinity)) continue;
++      const w = weight(e, u, lattice.adjacency[6 * u + d]);
++      if (w < Infinity) step[6 * u + d] = w / g.weights[e];
 +    }
-+    return false;
-+  };
++    togo = wideToGo(lattice, part[part.length - 1], part[0], step);
++  }
 +  for (const p of [p120, 2 * p120, 4 * p120]) {
 +    const wide = lattice.wide === undefined ? undefined : wideCourse(lattice, {
 +      sources: [{ node: part[0], cost: 0, dir: before === -1 ? -1 : dirOf(lattice, before, part[0]) }],
 +      target: part[part.length - 1],
-+      open: (u) => openTo(u),
-+      factor: (u, v) => {
-+        const e = lattice.slot[6 * u + dirOf(lattice, u, v)];
-+        const w = weight(e, u, v);
-+        return w < Infinity ? w / g.weights[e] : Infinity;
-+      },
-+      factorMin: 0.7,
++      step: step as Float64Array,
++      bound: (u) => (togo as Float64Array)[u],
 +      turn: { price: p * M, toDir: after === -1 ? -1 : dirOf(lattice, part[part.length - 1], after) },
 +    });
 +    const nodes = wide !== undefined ? wide?.nodes ?? null : turnCourse(lattice, {
@@ -2629,6 +2626,48 @@ index 00000000..f2e93412
 +    out.push(b);
 +  });
 +}
+diff --git a/plat/packages/layout/src/siting/field.ts b/plat/packages/layout/src/siting/field.ts
+index f4e0c9c2..b23930bf 100644
+--- a/plat/packages/layout/src/siting/field.ts
++++ b/plat/packages/layout/src/siting/field.ts
+@@ -7,6 +7,7 @@
+ // threshold t sorts the land nodes by T (ties by index) and accumulates their cell areas to the stage's land, exact to
+ // one cell; capped at the largest T the nucleus reaches inside the frame (the shortfall reported). A node inside water
+ // is never land (a deck's nodes included). Choices: C-0201.
++import { wideOn } from './wide.js';
+ import { dijkstraTree } from '@plat/kernel';
+ import { quot, type XY } from './geom.js';
+ import type { Field, GateRoute, Lattice, Threshold } from './types.js';
+@@ -83,6 +84,29 @@ export function fieldT(lattice: Lattice, routes: readonly Pick<GateRoute, 'nodes
+       weights[e] = w;
+     }
+   }
++  if (wideOn() >= 2 && lattice.wide !== undefined && pull === undefined) {
++    const W = lattice.wide;
++    const m = 12 * g.n;
++    const offsets = new Int32Array(g.n + 1);
++    const targets = new Int32Array(m);
++    const w12 = new Float64Array(m);
++    const onRoad = (u: number, v: number): boolean => {
++      for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] === v) return lattice.slot[6 * u + d] !== -1 && road[lattice.slot[6 * u + d]] === 1;
++      return false;
++    };
++    for (let u = 0; u < g.n; u += 1) {
++      offsets[u] = 12 * u;
++      for (let k = 0; k < 12; k += 1) {
++        const q = 12 * u + k;
++        const v = W.to[q];
++        targets[q] = v === -1 ? u : v;
++        const along = v !== -1 && (k < 6 ? onRoad(u, v) : (onRoad(u, W.mid[2 * q]) && onRoad(W.mid[2 * q], v)) || (onRoad(u, W.mid[2 * q + 1]) && onRoad(W.mid[2 * q + 1], v)));
++        w12[q] = v === -1 ? Infinity : W.w[q] * (along ? roadFactor : 1);
++      }
++    }
++    offsets[g.n] = m;
++    return { lattice, T: dijkstraTree({ n: g.n, offsets, targets, weights: w12 }, fieldSources(lattice)).dist, road, a };
++  }
+   const tree = dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, fieldSources(lattice));
+   return { lattice, T: tree.dist, road, a };
+ }
 diff --git a/plat/packages/layout/src/siting/gates.ts b/plat/packages/layout/src/siting/gates.ts
 index dfee8434..2e4cd582 100644
 --- a/plat/packages/layout/src/siting/gates.ts
@@ -3420,10 +3459,10 @@ index 6ec54ed9..58f602e3 100644
  /** A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. */
 diff --git a/plat/packages/layout/src/siting/wide.ts b/plat/packages/layout/src/siting/wide.ts
 new file mode 100644
-index 00000000..cf245310
+index 00000000..9e39fc85
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/wide.ts
-@@ -0,0 +1,196 @@
+@@ -0,0 +1,260 @@
 +// Trial (subject F): courses searched over twelve directions. A step may go to a second neighbour, across the short edge between the two
 +// nodes it passes; the course is kept as lattice steps through one of them (its middle node), so every reader of a route finds
 +// neighbours, and `straighten` lays that middle node onto the long step's line.
@@ -3486,6 +3525,8 @@ index 00000000..cf245310
 +  /** With a price on turns: the direction (0 to 5) the course leaves the target by, and the price of a turn back. */
 +  readonly turn?: { readonly price: number; readonly toDir: number };
 +  readonly bound?: (u: number) => number;
++  /** The short steps' factors in slot order (6 u + d), in place of `open` and `factor`. */
++  readonly step?: Float64Array;
 +}
 +
 +const step30 = (a: number, b: number): number => {
@@ -3515,7 +3556,20 @@ index 00000000..cf245310
 +  const relax = (q: number, u: number, base: number, dir: number): void => {
 +    for (let k = 0; k < 12; k += 1) {
 +      const v = W.to[12 * u + k];
-+      if (v === -1 || !open(v)) continue;
++      if (v === -1) continue;
++      if (s.step !== undefined) {
++        let c = wideStep(W, lattice.adjacency, s.step, u, k);
++        if (!(c < Infinity)) continue;
++        if (dir >= 0) c += price(dir, headOf(k));
++        const t = S === 1 ? v : 12 * v + headOf(k);
++        if (!(base + c < dist[t])) continue;
++        dist[t] = base + c;
++        prev[t] = q;
++        via[t] = k;
++        heap.push(t, base + c + h(v));
++        continue;
++      }
++      if (!open(v)) continue;
 +      if (k >= 6 && (!open(W.mid[2 * (12 * u + k)]) || !open(W.mid[2 * (12 * u + k) + 1]))) continue;
 +      let c = W.w[12 * u + k];
 +      if (!(c < Infinity)) continue;
@@ -3585,6 +3639,55 @@ index 00000000..cf245310
 +  }
 +  const nodes = out.reverse();
 +  return { nodes, cost: best, count };
++}
++
++/**
++ * The least cost from every node to `target` over the twelve directions, with no price on turns: the exact bound of the search that has
++ * one. Stops once `until` is settled (a node not settled then costs at least what `until` does). `into[v]` is the factor of a step
++ * into v (Infinity: closed), `step` the factor of a short step in slot order.
++ */
++export function wideToGo(lattice: Lattice, target: number, until: number, step: Float64Array): Float64Array {
++  const W = lattice.wide as Wide;
++  const n = lattice.points.length;
++  const A = lattice.adjacency;
++  const dist = new Float64Array(n).fill(Infinity);
++  const done = new Uint8Array(n);
++  const heap = new BinaryHeap();
++  dist[target] = 0;
++  heap.push(target, 0);
++  let end = Infinity;
++  while (heap.size > 0) {
++    const v = heap.pop();
++    if (done[v] === 1) continue;
++    done[v] = 1;
++    if (dist[v] > end) break;
++    // A little past `until`, so that the turning course's own detours are bounded too.
++    if (v === until) end = dist[v] * 1.15;
++    for (let k = 0; k < 12; k += 1) {
++      const u = W.to[12 * v + k];
++      if (u === -1) continue;
++      const c = wideStep(W, A, step, u, k < 6 ? (k + 3) % 6 : 6 + ((k - 6 + 3) % 6));
++      if (!(dist[v] + c < dist[u])) continue;
++      dist[u] = dist[v] + c;
++      heap.push(u, dist[u]);
++    }
++  }
++  const floor = end < Infinity ? end : 0;
++  for (let u = 0; u < n; u += 1) if (done[u] === 0 && end < Infinity) dist[u] = floor;
++  return dist;
++}
++
++/** The cost of the step from u in slot k under the short steps' factors. */
++export function wideStep(W: Wide, A: Int32Array | readonly number[], step: Float64Array, u: number, k: number): number {
++  const c = W.w[12 * u + k];
++  if (k < 6) return c * step[6 * u + k];
++  const d = k - 6;
++  const e = (d + 1) % 6;
++  const a = A[6 * u + d];
++  const b = A[6 * u + e];
++  const f = W.mid[2 * (12 * u + k)] === a ? step[6 * u + d] + step[6 * a + e] : step[6 * u + e] + step[6 * b + d];
++  // Both nodes beside the step have to be open.
++  return step[6 * u + d] < Infinity && step[6 * u + e] < Infinity ? c * 0.5 * f : Infinity;
 +}
 +
 +/** The middle nodes of the courses' long steps laid onto their lines (whole centimetres), where nothing folds and no node is held. */
