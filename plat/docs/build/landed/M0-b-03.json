@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-b-03",
-  "lane": "session/d05as2-scope-1",
-  "lanes": ["build/M0-b-03", "build/M0-b-03-fix-s1", "build/M0-b-03-fix-s2", "build/M0-b-03-fix-s3", "build/M0-b-03-fix-s4", "build/M0-b-03-fix-s5", "build/M0-b-03-fix-s6", "build/M0-b-03-consolidate-1", "build/M0-b-03-fix-s7", "build/M0-b-03-fix-s8", "session/d05as2-scope-1"],
+  "lane": "build/M0-b-03-fix-s10",
+  "lanes": ["build/M0-b-03", "build/M0-b-03-fix-s1", "build/M0-b-03-fix-s2", "build/M0-b-03-fix-s3", "build/M0-b-03-fix-s4", "build/M0-b-03-fix-s5", "build/M0-b-03-fix-s6", "build/M0-b-03-consolidate-1", "build/M0-b-03-fix-s7", "build/M0-b-03-fix-s8", "session/d05as2-scope-1", "build/M0-b-03-fix-s10"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-10T06:47:36.904Z",
+  "date": "2026-12-23T06:22:44.094Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/infill/bentCutFabric.ts", "plat/packages/layout/src/infill/ladder.ts", "plat/packages/layout/src/infill/width.ts", "plat/packages/layout/src/infill/deepInterior.ts", "plat/packages/layout/src/infill/portals.ts", "plat/packages/layout/src/infill/stage.ts", "plat/packages/layout/src/infill/index.ts", "plat/packages/layout/test/infill/fabric/", "plat/packages/testkit/test/layout/infill-fabric/ (T34-1's commit clause over M0-k-01's face set and the derivation-unit re-run through M0-d-08's harness; C-0122)"],
   "counts": { "created": 35, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -50,14 +50,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0249", "L-0267", "L-0363", "L-0385", "L-0452", "L-0489", "L-0560", "L-0657", "L-0659", "P-0032", "P-0033"],
-      "lines": ["4edf80263d4a5712", "f56a33ba86d71b64", "f0bb00affe827152", "3860bbe62f249bce", "d24bc4f2c05c019b", "e3bc71bcc77a5470", "1ea9f06a6d4746db", "062d5e0e476ae057", "bf360b3785a18f63", "1f731d1afac7265a", "826b55c6830152b1"],
-      "removed": []
+      "ids": ["L-0249", "L-0267", "L-0363", "L-0385", "L-0452", "L-0489", "L-0560", "L-0657", "L-0659", "L-0949", "P-0032", "P-0033"],
+      "lines": ["4edf80263d4a5712", "f56a33ba86d71b64", "f0bb00affe827152", "3860bbe62f249bce", "d24bc4f2c05c019b", "e3bc71bcc77a5470", "1ea9f06a6d4746db", "062d5e0e476ae057", "bf360b3785a18f63", "01cd69622c4b9802", "1f731d1afac7265a", "826b55c6830152b1"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0237", "C-0243", "C-0288", "C-0298", "C-0329", "C-0375", "C-0426", "C-0427"],
-      "lines": ["c7b17714d474ac2c", "057710a8c263bd07", "2c25393b407a0a9e", "102671c160a2def8", "6b2c796c95e3b991", "9419013d16ca4d60", "0049a83db3dd41f2", "24af9da1907bc46d"],
+      "ids": ["C-0237", "C-0243", "C-0288", "C-0298", "C-0329", "C-0375", "C-0426", "C-0427", "C-0559"],
+      "lines": ["c7b17714d474ac2c", "057710a8c263bd07", "2c25393b407a0a9e", "102671c160a2def8", "6b2c796c95e3b991", "9419013d16ca4d60", "0049a83db3dd41f2", "24af9da1907bc46d", "4dbc6533454b43f1"],
       "removed": []
     }
   ]
