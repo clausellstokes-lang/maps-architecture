@@ -1,0 +1,26 @@
+[
+ {
+  "place": "lines[0].required_change",
+  "old": "holds for two gates of stage 1 at most 100 m apart in a straight line, a new cell `gateLaw.apartM` 100 of walls.json, read where the routes leave the region and before the wall is laid.",
+  "new": "holds for two gates of stage 1 at most 100 m apart in a straight line (the points `gatesOnBoundary` gives; `<=`, so that a cell of 0 is today's rule), a new cell `gateLaw.apartM` 100 of walls.json (the session's seam, laid before the round), read where the routes leave the region and before the wall is laid; a pick with a requested bearing is no exception.",
+  "why": "The cell is not the builder's to write (M0-s-02's table). `<=` gives the byte-identical pin something to be compared with."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "it takes the best of its ranked candidates, none of them tried before for it, whose bearing from the nucleus stands at least half the even spacing (180 degrees ÷ the picks asked) from every other gate that stands; where none is left the next ranked, as today.",
+  "new": "it takes, of the places in its ranked list not yet offered to it (its first is the pick itself; the list stays at `PICK_RANKED`, four, as it was measured), the first in rank order whose bearing from the nucleus stands at least half the even spacing (180 degrees ÷ `n`, the gates asked) from the point of every other gate that stands; where none does, the first place not yet offered; where every place has been offered it is dropped at once, as today. So the loop's `p.ranked[tried + 1]` goes: what was offered is kept by ordinal, for `tried` no longer says which places are gone.",
+  "why": "As it stands the two halves contradict: after a jump to the fourth place 'the next ranked, as today' (`ranked[tried + 1]`) is the third, then the fourth AGAIN, against the pin 'a candidate once tried is not tried again'. The trial does that. By places and not by nodes, because the made lists of fwall.test.ts and of testkit's 'wall/drop' name one node four times and count three redraws."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "a made valley that two routes leave by: two gates at least 100 m apart, or one gate and a `drop`; the hill of 200 m, seed 5, and relief-3000 14, first wall: no two gates of the finished wall nearer than 60 m (red without the rule: 17 and 3 m); a candidate once tried is not tried again; with the nearest two gates of a stage more than 100 m apart the slice is byte-identical (flat and river CITY 1 to 20).",
+  "new": "a made valley that two routes leave by: two gates more than 100 m apart, or one gate and a `drop` (red with the cell at 0); over random small sites, flat and tilted, no two gates of a slice stand at most 100 m apart; a made list whose fourth place is far off and whose second and third are not: the fourth is offered first, then the second and the third, each once, then the drop; over flat and river CITY 1 to 20, where no two gates stand at most 100 m apart with the cell at 0, the slice is byte-identical with the cell at 0 and at 100, but for the tables it carries (`flatFixture` takes `tables`; say how many of the 40 were compared). NOT A PIN OF THIS ROUND: the hill of 200 m, seed 5, and relief-3000 14, whose finished first walls had gates 17 and 3 m apart without the rule; those figures stand on the land, the rings and the wall's course, which come later in the chain: the session looks at both on the chain's last tree. PROMISES OF THIS FOLDER THAT CHANGE, re-stated: fwall.test.ts 're-draws walk the ranked list in score order' and 'GATE_REDRAWS itself caps the re-draws' (their far candidate is now offered first; the cap needs a list with no far one).",
+  "why": "Pin by pin: (1) the finished wall of the two hill towns cannot be judged here: on this tree there is no land, no drawn rings and no `layCourse`, so nobody knows whether they are red today. (2) 'Byte-identical' names nothing to compare with; the old rule is the cell at 0. (3) Two tests of the folder say today's order and go red by the rule itself."
+ },
+ {
+  "place": "lines[0].required_change",
+  "old": "MUTANTS: 100 m read as `one point`; the drop without a redraw;",
+  "new": "MUTANTS: 100 m read as `one point`; the drop without a redraw; the fallback read at `tried + 1` (a place offered twice);",
+  "why": "Its mutant."
+ }
+]
