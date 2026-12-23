@@ -1,0 +1,1517 @@
+diff --git a/plat/bench/src/fusion/measure.ts b/plat/bench/src/fusion/measure.ts
+index 1bac33a..3d081a8 100644
+--- a/plat/bench/src/fusion/measure.ts
++++ b/plat/bench/src/fusion/measure.ts
+@@ -196,10 +196,21 @@ function count(m: Record<string, number>, k: string, by = 1): void {
+ 
+ // ---- the street network ------------------------------------------------------------------------------------------------
+ 
++/**
++ * Where a grown street starts in the arena: the vertex of its `from` junction. The record's first point is the point asked
++ * for, which the insertion may have laid elsewhere (§3.6), so a line's direction is never read from it.
++ */
++function originOf(d: Derivation, way: Way): LatticePoint {
++  const r = way.from.kind === 'junction' ? d.model.kernel.resolve({ role: 'junction', entity: way.from.id, ordinal: 0 }, GROUND) : null;
++  if (r === null || r.view !== 'vertices' || r.vertices.length !== 1) throw new Error(`fusion: ${way.id} has no from junction on one vertex`);
++  const { x, y } = d.model.kernel.plat(GROUND).vertices;
++  return { x: x[r.vertices[0]], y: y[r.vertices[0]] } as LatticePoint;
++}
++
+ /**
+  * The run's street network as M0-k-05's MetricDoc: every way of S4 / S5 (the growth state's) and every S8 lane, each
+- * run of its committed spine; S5c's streets marked grown and organic and read from their origin (C-0258 (5)); the
+- * outermost wall line closed.
++ * run of its committed spine; S5c's streets marked grown and organic and read from their origin, the vertex of their
++ * `from` junction (C-0258 (5)); the outermost wall line closed.
+  */
+ export function metricDocOf(d: Derivation): MetricDoc {
+   const data = d.model.data;
+@@ -208,7 +219,7 @@ export function metricDocOf(d: Derivation): MetricDoc {
+   const lanes = (data.get('lanes') as readonly Way[] | undefined) ?? [];
+   if (state === undefined) return { ways: [] };
+   const streets = s5 === undefined ? [] : [...s5.growth.flatMap((g) => g.streets), ...s5.capacity.flatMap((c) => (c.rim === null ? [] : c.rim.streets))];
+-  const origin = new Map(streets.map((s) => [s.way.id, s.points[0]]));
++  const origin = new Map(streets.map((s) => [s.way.id, originOf(d, s.way)]));
+   const all: Way[] = [...state.ways, ...lanes];
+   const cls = new Map(all.map((w) => [w.id, w.class]));
+   const ways: MetricWay[] = [];
+diff --git a/plat/bench/test/fusion/derive.test.ts b/plat/bench/test/fusion/derive.test.ts
+index f51eddc..6e18ccc 100644
+--- a/plat/bench/test/fusion/derive.test.ts
++++ b/plat/bench/test/fusion/derive.test.ts
+@@ -10,7 +10,7 @@ import type { District, Way } from '@plat/model';
+ import { bandOf, defaultBandCuts, loadWorkLimits } from '@plat/tables';
+ import { beforeAll, describe, expect, it } from 'vitest';
+ import { derive, measure, metricDocOf, ringCentroid, roadsLeaving, stripFaces, wallLines, type Derivation, type SeedRecord } from '../../src/fusion/index.js';
+-import { faceInside } from '../../src/fusion/runs.js';
++import { faceInside, GROUND } from '../../src/fusion/runs.js';
+ import { TEST_SIZE } from './support.js';
+ 
+ const runs: Record<'fusion' | 'integrated', { d: Derivation; r: SeedRecord }> = {} as never;
+@@ -26,6 +26,14 @@ function state(d: Derivation): GrowthState {
+   return d.model.data.get('s5.growth') as GrowthState;
+ }
+ 
++/** The point of the arena a way's end junction stands on. */
++function vertexOf(d: Derivation, end: Way['from']): { x: number; y: number } | null {
++  if (end.kind !== 'junction') return null;
++  const r = d.model.kernel.resolve({ role: 'junction', entity: end.id, ordinal: 0 }, GROUND);
++  const { x, y } = d.model.kernel.plat(GROUND).vertices;
++  return r.view === 'vertices' && r.vertices.length === 1 ? { x: x[r.vertices[0]], y: y[r.vertices[0]] } : null;
++}
++
+ function lanes(d: Derivation): readonly Way[] {
+   return (d.model.data.get('lanes') as readonly Way[] | undefined) ?? [];
+ }
+@@ -130,23 +138,23 @@ describe('both runs', () => {
+           if (runsOf.length !== 1) continue;
+           grown += 1;
+           expect(runsOf[0].grown).toBe(true);
+-          expect(runsOf[0].line[0]).toEqual(s.points[0]);
++          expect(runsOf[0].line[0]).toEqual(vertexOf(d, s.way.from));
+         }
+       }
+       expect(grown).toBeGreaterThan(0);
+       expect(doc.wall).toEqual(wallLines(state(d)).at(-1)?.ring);
+       // A street whose committed run ends at its origin is read reversed (C-0258 (5)): plant one by recording the
+-      // first single-run street's points end-first, so its origin is the run's last vertex.
++      // first single-run street's two end junctions the other way round, so its origin is the run's last vertex.
+       const one = s5.growth.flatMap((g) => g.streets).find((s) => doc.ways.filter((w) => w.id.split('#')[0] === s.way.id).length === 1);
+       expect(one).toBeDefined();
+       if (one === undefined) return;
+-      const flipped = { ...s5, growth: s5.growth.map((g) => ({ ...g, streets: g.streets.map((s) => (s === one ? { ...s, points: s.points.slice().reverse() } : s)) })) };
++      const flipped = { ...s5, growth: s5.growth.map((g) => ({ ...g, streets: g.streets.map((s) => (s === one ? { ...s, way: { ...s.way, from: s.way.to, to: s.way.from } } : s)) })) };
+       const data = new Map(d.model.data);
+       data.set('s5', flipped);
+       const doc2 = metricDocOf({ ...d, model: { ...d.model, data, kernel: d.model.kernel } as typeof d.model });
+       const w2 = doc2.ways.find((w) => w.id === one.way.id);
+       const w1 = doc.ways.find((w) => w.id === one.way.id);
+-      expect(w2?.line[0]).toEqual(one.points[one.points.length - 1]);
++      expect(w2?.line[0]).toEqual(vertexOf(d, one.way.to));
+       expect(w2?.line).toEqual(w1?.line.slice().reverse());
+     });
+ 
+diff --git a/plat/packages/layout/src/growth/legality.ts b/plat/packages/layout/src/growth/legality.ts
+index 2f9fed8..41845a6 100644
+--- a/plat/packages/layout/src/growth/legality.ts
++++ b/plat/packages/layout/src/growth/legality.ts
+@@ -28,7 +28,7 @@
+ import { dmath, type LatticePoint } from '@plat/kernel';
+ import type { Id, WayClass } from '@plat/model';
+ import { crossParams, footOn, lat } from '../enceinte/plane.js';
+-import { PI, quot } from '../siting/geom.js';
++import { PI, quot, segmentsMeet } from '../siting/geom.js';
+ import { RAD_PER_CDEG, wrapAngle } from './heading.js';
+ 
+ /** A point in cm. */
+@@ -258,10 +258,41 @@ function segSegD2(a: XY, b: XY, c: XY, d: XY): number {
+   return Math.min(footOn(a, c, d).d2, footOn(b, c, d).d2, footOn(c, a, b).d2, footOn(d, a, b).d2);
+ }
+ 
+-/** A feature that is no obstacle to this step: it holds the step's start, or it is one of the proposal's own last two segments. */
++/**
++ * A feature that is no obstacle to this step: a way that holds the step's start (within 1 cm), or one of the proposal's own
++ * last two segments. A way alone: a street ends on a setback line, a shore, a reservation or the stage's boundary and none
++ * starts there, so a start within that centimetre stands before the line, and the step that goes on meets it.
++ */
+ function ignored(f: Feature, c: StepCandidate): boolean {
+   if (f.street === c.street && f.step !== undefined && f.step >= c.steps - 2) return true;
+-  return footOn(c.at, f.a, f.b).d2 < 1;
++  return f.kind === 'way' && footOn(c.at, f.a, f.b).d2 < 1;
++}
++
++/**
++ * Where the step's path from its start to `to` meets a feature: the parameter along it, or null. What is no way is met at the
++ * first touch, by the path asked for or by the path as laid — its end on the lattice, where `crossParams` reads exactly — so a
++ * street goes on only from a point that lies strictly before it. A line that the path runs along is not met but run beside: the
++ * clearance refuses it.
++ */
++function meeting(f: Feature, c: StepCandidate, to: XY): number | null {
++  if (ignored(f, c)) return null;
++  const x = crossParams(c.at, to, f.a, f.b) ?? (f.kind === 'way' ? null : crossParams(c.at, lat(to), f.a, f.b));
++  return x === null ? null : x.t;
++}
++
++/** Where the step's path to `to` touches the stage's boundary, in order; a side that it runs along, from where the two begin to run together. */
++function exits(index: FeatureIndex, c: StepCandidate, to: XY): number[] {
++  const at = c.at;
++  const laid = lat(to);
++  const out: number[] = [];
++  for (const i of index.near(Math.min(at.x, to.x) - 1, Math.min(at.y, to.y) - 1, Math.max(at.x, to.x) + 1, Math.max(at.y, to.y) + 1)) {
++    const f = index.features[i];
++    if (f.kind !== 'boundary') continue;
++    const t = meeting(f, c, to);
++    if (t !== null) out.push(t);
++    else if (segmentsMeet(at, laid, f.a, f.b)) out.push(Math.min(footOn(f.a, at, laid).t, footOn(f.b, at, laid).t));
++  }
++  return out.sort((a, b) => a - b);
+ }
+ 
+ /** The heading turned the least way to `legal + 1°` off the feature's line, away from the side it lies on (null: on it). */
+@@ -346,13 +377,13 @@ function squareFoot(f: Feature, at: XY, dir: XY, L: number, reach: number, maxTu
+   return best;
+ }
+ 
+-/** Does the segment ab cross a feature other than `except` (short of b)? */
+-function blocked(index: FeatureIndex, a: XY, b: XY, except: number, skip: (g: Feature) => boolean): boolean {
+-  const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+-  for (const i of index.near(Math.min(a.x, b.x) - 1, Math.min(a.y, b.y) - 1, Math.max(a.x, b.x) + 1, Math.max(a.y, b.y) + 1)) {
+-    if (i === except || skip(index.features[i])) continue;
+-    const x = crossParams(a, b, index.features[i].a, index.features[i].b);
+-    if (x !== null && x.t < 1 - 1e-9 && x.t * len >= 1) return true;
++/** Does the step's path to `to` meet a feature other than `except`, short of its end? */
++function blocked(index: FeatureIndex, c: StepCandidate, to: XY, except: number): boolean {
++  const at = c.at;
++  for (const i of index.near(Math.min(at.x, to.x) - 1, Math.min(at.y, to.y) - 1, Math.max(at.x, to.x) + 1, Math.max(at.y, to.y) + 1)) {
++    if (i === except) continue;
++    const t = meeting(index.features[i], c, to);
++    if (t !== null && t < 1 - 1e-9) return true;
+   }
+   return false;
+ }
+@@ -594,11 +625,8 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+   }
+   const hits: { t: number; i: number }[] = [];
+   for (const i of ctx.index.near(Math.min(at.x, q.x) - 1, Math.min(at.y, q.y) - 1, Math.max(at.x, q.x) + 1, Math.max(at.y, q.y) + 1)) {
+-    const f = F[i];
+-    if (ignored(f, c)) continue;
+-    const x = crossParams(at, q, f.a, f.b);
+-    if (x === null || x.t * Math.sqrt(seg.x * seg.x + seg.y * seg.y) < 1) continue;
+-    hits.push({ t: x.t, i });
++    const t = meeting(F[i], c, q);
++    if (t !== null) hits.push({ t, i });
+   }
+   hits.sort((p, s) => p.t - s.t || p.i - s.i);
+   const crossings: StepCrossing[] = [];
+@@ -626,11 +654,17 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+       break;
+     }
+     if (f.kind === 'boundary') {
+-      // An unwalled stage's boundary: the step runs on beyond it, provisional, and the proposal ends there.
++      // An unwalled stage's boundary: the step runs on beyond it, provisional, and the proposal ends there. Where the step
++      // meets the boundary again (a bay narrower than it, its far side at the step's end included) it ends midway between the
++      // two, on the lattice, and is asked again until it meets the boundary once or ends on it (a guard at eight): nothing the
++      // trim takes lies inside, where a later street could meet it.
+       if (angle < r.legalAngle) return reject('angle', deflected, f);
+       ends = 'boundary';
+       provisional = true;
+-      to = q;
++      for (let n = 0, e = exits(ctx.index, c, to); n < 8 && e.length > 1 && e[0] < 1 - 1e-9; n += 1, e = exits(ctx.index, c, to)) {
++        const t = (e[0] + e[1]) / 2;
++        to = lat({ x: at.x + t * (to.x - at.x), y: at.y + t * (to.y - at.y) });
++      }
+       metFeature = hit.i;
+       break;
+     }
+@@ -652,7 +686,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+     if (!biased) {
+       // §4.3's Y → T: the meeting bent square within the class's curvature limit.
+       const sq = squareFoot(f, at, dir, L, L, maxTurn, r.legalAngle, ctx.index, skipOf);
+-      if (sq !== null && !blocked(ctx.index, at, sq.at, sq.i, skipOf)) {
++      if (sq !== null && !blocked(ctx.index, c, sq.at, sq.i)) {
+         to = sq.at;
+         metFeature = sq.i;
+         h = dmath.atan2(sq.at.y - at.y, sq.at.x - at.x);
+@@ -696,18 +730,7 @@ function attempt(c: StepCandidate, heading: number, ctx: LegalityContext, deflec
+       }
+       const v = sub(bestAt, at);
+       const vv = v.x * v.x + v.y * v.y;
+-      let clear = vv >= 1 && lineAngle(v, sub(f.b, f.a)) >= r.legalAngle && armsSquare(ctx.index, bestAt, v, r.legalAngle, (g) => ignored(g, c));
+-      if (clear) {
+-        for (const i of ctx.index.near(Math.min(at.x, bestAt.x) - 1, Math.min(at.y, bestAt.y) - 1, Math.max(at.x, bestAt.x) + 1, Math.max(at.y, bestAt.y) + 1)) {
+-          if (i === best || ignored(F[i], c)) continue;
+-          const x = crossParams(at, bestAt, F[i].a, F[i].b);
+-          if (x !== null && x.t < 1 - 1e-9 && x.t * Math.sqrt(vv) >= 1) {
+-            clear = false;
+-            break;
+-          }
+-        }
+-      }
+-      if (clear) {
++      if (vv >= 1 && lineAngle(v, sub(f.b, f.a)) >= r.legalAngle && armsSquare(ctx.index, bestAt, v, r.legalAngle, (g) => ignored(g, c)) && !blocked(ctx.index, c, bestAt, best)) {
+         ends = 'T';
+         via = 'nearMiss';
+         meets = f.way ?? null;
+diff --git a/plat/packages/layout/src/growth/proposals.ts b/plat/packages/layout/src/growth/proposals.ts
+index e55c716..5b714cb 100644
+--- a/plat/packages/layout/src/growth/proposals.ts
++++ b/plat/packages/layout/src/growth/proposals.ts
+@@ -34,6 +34,9 @@ import {
+   dmath,
+   err,
+   ok,
++  outgoing,
++  rowKey,
++  rowsOn,
+   STAGES,
+   type HalfEdgeId,
+   type Kernel,
+@@ -46,6 +49,7 @@ import {
+   type PlatKey,
+   type StageId,
+   type Stream,
++  type VertexId,
+ } from '@plat/kernel';
+ import { lineageHash, TOWN_ROOT, type Cdeg, type Cm, type Id, type Junction, type Rung, type Scope, type Stage, type StageContext, type Way, type WayClass, type WorkLimitLaw } from '@plat/model';
+ import { TOWN_ROOT as TOWN_HANDLE } from '@plat/site';
+@@ -102,7 +106,7 @@ export interface GrownStreet {
+    */
+   side?: 1 | -1;
+   readonly points: LatticePoint[];
+-  /** How it ends: as `legal` ended it, `dead` (a rejected step, its segments run out, the queue closed). */
++  /** How it ends: as `legal` ended it; where its walk stops (a rejected step, its segments run out, the queue closed) `dead`, or `T` on a way that stands there. */
+   ends: EndKind | 'dead' | null;
+   /** The way or junction it ends on (a T, a snap), and how its last step reached it. */
+   meets: Id | null;
+@@ -285,6 +289,78 @@ export function growthStageLineage(key: PlatKey, k: number, reroll = 0): Lineage
+   return lineageHash({ arena: key, unit: lineageHash(TOWN_ROOT), stage: STAGES.S5 as StageId, epoch: 0, index: k, reroll });
+ }
+ 
++/** A street's line as the arena holds it, read from its origin: its points, its half-edges and its vertices, in order. */
++export interface StreetLine {
++  readonly points: LatticePoint[];
++  readonly halfEdges: HalfEdgeId[];
++  readonly vertices: VertexId[];
++}
++
++/**
++ * The arena's run of a street, read from the street's origin (a chain's run order is the arena's, not the insert's): the end
++ * that stands on the vertex of its `from` junction. The street's first step laid that junction's row on its first point, and
++ * the row goes where the insertion carries the point — onto a standing vertex, or onto the lattice point beside it on an
++ * oblique way (§3.6) — while the record keeps the points asked for, which need be no vertices at all. Null where the way has
++ * no single run, or the row stands on neither of its ends.
++ */
++export function streetLine(kernel: Kernel, key: PlatKey, way: Way): StreetLine | null {
++  const runs = wayLines(kernel, [way.id], key)[0].runs;
++  if (runs.length !== 1 || way.from.kind !== 'junction') return null;
++  const at = kernel.resolve({ role: 'junction', entity: way.from.id, ordinal: 0 }, key);
++  const origin = at.view === 'vertices' && at.vertices.length === 1 ? at.vertices[0] : -1;
++  const points = runs[0].points.slice();
++  const halfEdges = runs[0].halfEdges.map((h) => h as HalfEdgeId);
++  const p = kernel.plat(key);
++  const vertices = [...halfEdges, halfEdges[halfEdges.length - 1] ^ 1].map((h) => p.halfEdges.origin[h] as VertexId);
++  if (vertices[0] !== origin) for (const list of [points, halfEdges, vertices]) list.reverse();
++  return vertices[0] === origin ? { points, halfEdges, vertices } : null;
++}
++
++/** The ways that stand on a vertex, one entry a half-edge: twice where a way runs through, once where it starts or stops. */
++function waysAt(kernel: Kernel, key: PlatKey, v: VertexId): Id[] {
++  const p = kernel.plat(key);
++  return outgoing(p, v)
++    .flatMap((h) => rowsOn(p, 'edge', h).map((r) => rowKey(p, r)))
++    .filter((r) => r.role === 'way')
++    .map((r) => r.entity);
++}
++
++/**
++ * The crossings that are none: on the vertex of each one of its two ways starts or stops, so they meet there in a T (an X
++ * of four arms is one by count). Read when S5c's batch closes, since a street whose tip is crossed may still go on, and
++ * after the trim, whose cut may land on one.
++ */
++export function falseCrossings(kernel: Kernel, key: PlatKey, junctions: readonly Junction[]): Junction[] {
++  return junctions.filter((j) => {
++    const at = j.kind === 'X' && j.arms.length === 2 ? kernel.resolve(j.vertex, key) : null;
++    if (at?.view !== 'vertices') return false;
++    const ways = waysAt(kernel, key, at.vertices[0]);
++    return j.arms.some((a) => ways.indexOf(a) === ways.lastIndexOf(a));
++  });
++}
++
++/**
++ * The ends that are none: where another way stands on the vertex of a street's `end` and no junction there joins the two
++ * (the insertion laid the end on it, or the trim's cut), they meet there in a T, and the street ends in it as in every other.
++ * Read when the trim and the prune are done, street by street, so that two ends on one vertex give one T.
++ */
++export function joinEnds(kernel: Kernel, key: PlatKey, rec: Pick<S5cRecord, 'streets' | 'junctions'>, set: (j: Junction) => void): void {
++  for (const st of rec.streets) {
++    const to = st.way.to;
++    const j = to.kind === 'junction' ? rec.junctions.find((x) => x.id === to.id && x.kind === 'end') : undefined;
++    const at = j === undefined ? null : kernel.resolve(j.vertex, key);
++    if (j === undefined || at?.view !== 'vertices' || at.vertices.length !== 1) continue;
++    const p = kernel.plat(key);
++    const rows = rowsOn(p, 'vertex', at.vertices[0]).map((r) => rowKey(p, r).entity);
++    const joined = rec.junctions.filter((x) => rows.includes(x.id) && x.arms.includes(st.way.id)).flatMap((x) => x.arms);
++    const met = waysAt(kernel, key, at.vertices[0]).filter((w) => !joined.includes(w)).sort(compareKeys).at(0);
++    if (met === undefined) continue;
++    set({ ...j, arms: [met, st.way.id].sort(compareKeys), kind: 'T' });
++    st.ends = 'T';
++    st.meets = met;
++  }
++}
++
+ /** The segments of a polyline (closed: its closing side too). */
+ function segments(pts: readonly XY[], closed: boolean): [XY, XY][] {
+   const out: [XY, XY][] = [];
+@@ -606,39 +682,42 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+ 
+     const insertDefault = (points: readonly LatticePoint[], wayId: Id, knots: readonly Knot[]): KernelResult<unknown> =>
+       kernel.geom.insertChain(o, points, [{ role: 'way', entity: wayId }], 'optional', { pinned: points.map((_, i) => i), knots });
+-    /** A vertex of the way at `at` given a junction row (the doors' way to add a vertex row: splitThrough, §3.4). */
+-    const mark = (wayId: Id, at: LatticePoint, jId: Id): boolean => {
+-      const res = kernel.resolve({ role: 'way', entity: wayId }, key);
+-      if (res.view !== 'edges') return false;
+-      const p = kernel.plat(key);
+-      for (const run of res.runs) {
+-        for (const h of run) {
+-          for (const e of [h, h ^ 1]) {
+-            const v = p.halfEdges.origin[e];
+-            if (p.vertices.x[v] !== at.x || p.vertices.y[v] !== at.y) continue;
+-            const s = kernel.geom.splitThrough(o, e as HalfEdgeId, at, { role: 'junction', entity: jId, ordinal: 0 });
+-            return s.ok;
+-          }
+-        }
+-      }
+-      return false;
+-    };
+     /**
+-     * The street's end at a dead end: an `end` junction at its last vertex — or, where the kernel will not mark that
+-     * vertex, a bearing for its `to`, counted among the record's intermediates (never a refusal: the street stands).
++     * The street's end where its walk stops (a rejected step, its segments run out, the queue closed): the last vertex of its
++     * line in the arena, not the point its last step asked for, which the insertion may have laid elsewhere (§3.6) — on the
++     * wall's setback line, or back on the way the step had just crossed. Where that vertex holds a crossing of the street's
++     * own, it never crossed: the crossing is the T it ends in (its kind is read when the batch closes). Where another way
++     * stands there that no junction of its own joins to it, it ends on that way in a T; else on an `end` junction. An end the
++     * kernel will not mark (its work limit) leaves a bearing for the street's `to`, counted among the record's intermediates
++     * (never a refusal: the street stands).
+      */
+     const deadEnd = (P: Proposal): void => {
+       const st = P.street;
+       if (st === null || st.ends !== null) return;
+       st.ends = 'dead';
+-      const j = newJunction(P.at, [st.way.id], 'end');
+-      if (!mark(st.way.id, P.at, j.id)) {
+-        rec.junctions.pop();
+-        st.way.to = { kind: 'bearing', bearingCdeg: bearingCdeg(dmath.cos(P.heading), dmath.sin(P.heading)) as Cdeg };
+-        rec.intermediates['W_END_UNMARKED'] = (rec.intermediates['W_END_UNMARKED'] ?? 0) + 1;
+-        return;
++      const line = streetLine(kernel, key, st.way);
++      if (line !== null) {
++        const p = kernel.plat(key);
++        const v = line.vertices[line.vertices.length - 1];
++        const at = line.points[line.points.length - 1];
++        const rows = rowsOn(p, 'vertex', v).map((r) => rowKey(p, r).entity);
++        const own = rec.junctions.filter((j) => j.arms.includes(st.way.id) && rows.includes(j.id));
++        const crossing = own.find((j) => j.kind === 'X');
++        const joined = [st.way.id, ...own.flatMap((j) => j.arms)];
++        const met = crossing?.arms.find((a) => a !== st.way.id) ?? waysAt(kernel, key, v).filter((w) => !joined.includes(w)).sort(compareKeys).at(0);
++        const row = { role: 'junction', entity: `junction:${String(nextJunction)}`, ordinal: 0 } as const;
++        if (crossing !== undefined || kernel.geom.splitThrough(o, line.halfEdges[line.halfEdges.length - 1], at, row).ok) {
++          const j = crossing ?? newJunction(at, met === undefined ? [st.way.id] : [met, st.way.id], met === undefined ? 'end' : 'T');
++          if (met !== undefined) {
++            st.ends = 'T';
++            st.meets = met;
++          }
++          st.way.to = { kind: 'junction', id: j.id };
++          return;
++        }
+       }
+-      st.way.to = { kind: 'junction', id: j.id };
++      st.way.to = { kind: 'bearing', bearingCdeg: bearingCdeg(dmath.cos(P.heading), dmath.sin(P.heading)) as Cdeg };
++      rec.intermediates['W_END_UNMARKED'] = (rec.intermediates['W_END_UNMARKED'] ?? 0) + 1;
+     };
+     /** One attempt's insert of an accepted step: the knots its points take; the way id it would take. */
+     const tryInsert = (P: Proposal, v: Accepted, attempt: number): { res: KernelResult<unknown>; wayId: Id; points: LatticePoint[]; knotOf: Map<number, { kind: Junction['kind']; arms: Id[] }> } => {
+@@ -648,13 +727,13 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+       if (!same(points[points.length - 1], v.to)) points.push(v.to);
+       const knotOf = new Map<number, { kind: Junction['kind']; arms: Id[] }>();
+       if (P.street === null) knotOf.set(0, { kind: 'T', arms: [P.origin.way, wayId] });
++      const last = points.length - 1;
++      // A crossing is a knot of its own, on the step's last point too where the lattice puts it there and the walk goes on.
+       v.crossings.forEach((c) => {
+         const i = points.findIndex((q) => same(q, c.at));
+-        if (i > 0 && i < points.length - 1) knotOf.set(i, { kind: 'X', arms: [c.way, wayId] });
++        if (i > 0 && (i < last || v.ends === null)) knotOf.set(i, { kind: 'X', arms: [c.way, wayId] });
+       });
+-      const last = points.length - 1;
+-      const willEnd = v.ends !== null || P.remainingSegments <= 1;
+-      if (willEnd && v.ends !== 'snap') {
++      if (v.ends !== null && v.ends !== 'snap') {
+         const meets = v.ends === 'T' ? v.meets : null;
+         knotOf.set(last, meets === null ? { kind: 'end', arms: [wayId] } : { kind: 'T', arms: [meets, wayId] });
+       }
+@@ -805,8 +884,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+         continue;
+       }
+       if (P.remainingSegments <= 0) {
+-        st.ends = 'dead';
+-        st.way.to = { kind: 'junction', id: jIds.get(lastIdx) ?? '' };
++        deadEnd(P);
+         continue;
+       }
+       // The walk advances the heading over the step laid (a deflected or biased step restarts its curvature at 0).
+@@ -829,6 +907,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+     }
+     // The queue closed (empty, or F-WORK): every street still growing ends where it stands.
+     for (const P of all) if (P.street !== null && P.street.ends === null) deadEnd(P);
++    for (const j of falseCrossings(kernel, key, rec.junctions)) j.kind = 'T';
+     rec.proposalsMade = all.length;
+     return ok(rec);
+   };
+diff --git a/plat/packages/layout/src/growth/prune.ts b/plat/packages/layout/src/growth/prune.ts
+index 5f04592..4ffdd65 100644
+--- a/plat/packages/layout/src/growth/prune.ts
++++ b/plat/packages/layout/src/growth/prune.ts
+@@ -1,20 +1,21 @@
+ // The between-stage prune and trim (M0-c-05; §4.4 S5c *Between stages*, §4.1's S5 row "S5c L1: growth, then L1: the
+ // between-stage prune and trim"; readings C-0254 (8)): one L1 callback batch at S5's rank after a stage's growth —
+ //   * trim: only S5-grown provisional spines that run beyond the stage's boundary (an unwalled stage's streets whose last
+-//     step left it) are cut back where they first leave it — or, where another chain stands on the part to go within
++//     step left it) are cut back where that step leaves it — or, where another chain stands on the part to go within
+ //     2 · `attractCm` of that point, on the vertex it stands on — the cut vertex their new dead end; S4 and S5b arterials
+ //     are never trimmed (only S5c's streets are candidates, and a `through` or `primary` way never is);
+ //   * prune: a dangling `secondary` street — a dead end that no other way meets but at its origin — shorter than one
+ //     block width (the regime's minimum block depth) is removed with its junctions, children before parents, until none
+ //     is left (a parent left dangling by its pruned children is pruned in turn when short).
+-import { compareKeys, LATTICE, ok, outgoing, STAGES, type HalfEdgeId, type KernelResult, type LatticePoint, type StageId, type VertexId } from '@plat/kernel';
++import { compareKeys, LATTICE, ok, outgoing, rowKey, rowsOn, STAGES, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
+ import type { Id, Junction } from '@plat/model';
+ import { crossParams, lat } from '../enceinte/plane.js';
+ import { generated } from '../enceinte/water.js';
+-import { wayLines, type StageBoundary } from './boundary.js';
++import { insideRing } from '../siting/geom.js';
++import type { StageBoundary } from './boundary.js';
+ import type { GrowthState } from './mainRoads.js';
+ import type { XY } from './legality.js';
+-import { growthRecord, growthRules, idNumber, type GrownStreet, type S5cRecord } from './proposals.js';
++import { falseCrossings, growthRecord, growthRules, idNumber, joinEnds, streetLine, type GrownStreet, type S5cRecord } from './proposals.js';
+ 
+ /** A growth stage as the prune, the trim and S5d read it: the growth state, the stage and its S5c record. */
+ export interface StageRef {
+@@ -47,18 +48,33 @@ function lengthOf(pts: readonly XY[]): number {
+   return s;
+ }
+ 
+-/** The first point where a line leaves the closed ring (its first crossing along the line), with its segment. */
+-function firstExit(line: readonly XY[], ring: readonly XY[]): { at: XY; seg: number } | null {
++/** Where a line meets the closed ring, in the order of the line, each place with its segment. */
++function meetings(line: readonly XY[], ring: readonly XY[]): { at: XY; seg: number }[] {
++  const out: { at: XY; seg: number; t: number }[] = [];
+   for (let i = 0; i + 1 < line.length; i += 1) {
+-    let best: { t: number; at: XY } | null = null;
+     for (let j = 0; j < ring.length; j += 1) {
+       const x = crossParams(line[i], line[i + 1], ring[j], ring[j + 1 === ring.length ? 0 : j + 1]);
+-      if (x === null || (best !== null && x.t >= best.t)) continue;
+-      best = { t: x.t, at: { x: line[i].x + x.t * (line[i + 1].x - line[i].x), y: line[i].y + x.t * (line[i + 1].y - line[i].y) } };
++      if (x !== null) out.push({ at: { x: line[i].x + x.t * (line[i + 1].x - line[i].x), y: line[i].y + x.t * (line[i + 1].y - line[i].y) }, seg: i, t: x.t });
+     }
+-    if (best !== null) return { at: best.at, seg: i };
+   }
+-  return null;
++  return out.sort((a, b) => a.seg - b.seg || a.t - b.t);
++}
++
++/**
++ * Where a street's last step leaves the stage's boundary, on its line in the arena: of the places where that line meets it, the
++ * nearest to the one where the last piece of the line asked for does (with none there, to that piece's start, a crossing that
++ * the lattice puts over the boundary). S5c judged the line asked for; the insertion moves a line by up to `attractCm` (§3.6),
++ * and a corner of the boundary that only the move brings under it is no place to cut the street at. A line whose first point the
++ * insertion laid beyond the boundary may leave there, and lie beyond it whole. Null: its last point stands inside, laid back onto
++ * what stood there, and nothing of it is to go.
++ */
++function exitOf(line: readonly XY[], asked: readonly XY[], ring: readonly XY[]): { at: XY; seg: number } | null {
++  if (insideRing(ring, line[line.length - 1])) return null;
++  const last = asked.slice(-2);
++  const left = meetings(last, ring).at(0)?.at ?? last[0];
++  let best: { at: XY; seg: number } | null = insideRing(ring, line[0]) ? null : { at: line[0], seg: 0 };
++  for (const m of meetings(line, ring)) if (best === null || lengthOf([left, m.at]) < lengthOf([left, best.at])) best = m;
++  return best;
+ }
+ 
+ /**
+@@ -97,6 +113,13 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+     if (b >= 0) state.junctions[b] = j;
+   };
+   const junctionOf = (id: Id): Junction | undefined => state.junctions.find((j) => j.id === id) ?? rec.junctions.find((j) => j.id === id);
++  /** The trim is done with a street: final, a dead end that meets nothing. */
++  const settle = (st: GrownStreet): void => {
++    st.way.provisional = false;
++    st.provisional = false;
++    st.ends = 'dead';
++    st.meets = null;
++  };
+ 
+   // The records as they stand: a batch refused at its commit writes nothing, and they are put back (fail safe).
+   const saved = {
+@@ -123,30 +146,20 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+       if (boundary !== null && !gs.walled) {
+         for (const st of rec.streets) {
+           if (!st.provisional || st.way.class === 'through' || st.way.class === 'primary') continue;
+-          const line = wayLines(kernel, [st.way.id], key)[0];
+-          if (line.runs.length !== 1) {
++          // The arena's run, read from the street's origin (its `from` junction's vertex); null: counted, left as it stands.
++          const line = streetLine(kernel, key, st.way);
++          if (line === null) {
+             refuse('E_RUNS');
+             continue;
+           }
+-          // The arena's run, read from the street's origin (a chain's run order is the arena's, not the insert's): the end
+-          // that stands on the vertex of its `from` junction. The street's first step laid that junction's row on its first
+-          // point, and the row goes where the insertion carries the point — onto a standing vertex, or onto the lattice point
+-          // beside it on an oblique way (§3.6) — while the record keeps the point asked for, which need be no vertex at all.
+-          const run = line.runs[0];
++          const { points: pts, halfEdges, vertices } = line;
+           const p = kernel.plat(key);
+-          const row = st.way.from.kind === 'junction' ? junctionOf(st.way.from.id) : undefined;
+-          const at = row === undefined ? null : kernel.resolve(row.vertex, key);
+-          const origin = at !== null && at.view === 'vertices' && at.vertices.length === 1 ? at.vertices[0] : -1;
+-          const pts: XY[] = run.points.slice();
+-          const halfEdges = run.halfEdges.slice();
+-          const vertices = [...halfEdges, halfEdges[halfEdges.length - 1] ^ 1].map((g) => p.halfEdges.origin[g]);
+-          if (vertices[0] !== origin) for (const list of [pts, halfEdges, vertices]) list.reverse();
+-          if (vertices[0] !== origin) {
+-            refuse('E_RUNS');
++          const first = exitOf(pts, st.points, boundary.set.outline);
++          // Nothing of it is to go: the insertion laid its last point back inside, onto what stood there.
++          if (first === null) {
++            settle(st);
+             continue;
+           }
+-          const first = firstExit(pts, boundary.set.outline);
+-          if (first === null) continue;
+           const endAt = pts[pts.length - 1];
+           // Another chain may stand on the part to be removed: S5c judges a step no further than the boundary, so a
+           // provisional end may run across an arterial, or across another provisional end, and no junction names the
+@@ -156,9 +169,14 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+           // (52 cm) of the exit, the street ends on the vertex it stands on. No farther: S5c refuses a step that runs within
+           // its clearance of a way at under 30°, over the whole step, the part beyond the boundary included, so a chain met
+           // more than minEdge / sin 30° = 50 cm from the cut keeps `minEdge` from it; the rest is lattice rounding. (Of the
+-          // half-edges at a vertex of the street two are its own, one at its end.)
+-          const stands = (i: number): boolean => outgoing(p, vertices[i] as VertexId).length > (i < pts.length - 1 ? 2 : 1);
+-          const met = pts.findIndex((q, i) => i > first.seg && lengthOf([first.at, q]) <= 2 * LATTICE.attractCm && stands(i));
++          // half-edges at a vertex of the street two are its own, one at its end.) The arena is asked as it stands: where two
++          // provisional ends cross and one exit alone lies within the reach of their crossing, the record's order decides
++          // whether that street ends on the crossing or, the other's tail gone, at its own exit; both are lawful (N-s8c-2).
++          const stands = (i: number): boolean => outgoing(p, vertices[i]).length > (i < pts.length - 1 ? 2 : 1);
++          let met = pts.findIndex((q, i) => i > first.seg && lengthOf([first.at, q]) <= 2 * LATTICE.attractCm && stands(i));
++          // A crossing that S5c judged before the boundary can be laid a hair beyond it, and beyond that vertex: no junction
++          // that names the street goes with the tail (its own end's aside); the street ends on the last.
++          for (let i = first.seg + 1; i < pts.length - 1; i += 1) if (rowsOn(p, 'vertex', vertices[i]).some((r) => junctionOf(rowKey(p, r).entity)?.arms.includes(st.way.id) === true)) met = i;
+           const exit = met < 0 ? first : { at: pts[met], seg: met - 1 };
+           const cut = lat(exit.at);
+           // The cut vertex on the way, carrying the new end's junction row.
+@@ -168,7 +186,7 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+             continue;
+           }
+           const newEnd = `junction:${String(jN)}`;
+-          const s = kernel.geom.splitThrough(o, h as HalfEdgeId, cut, { role: 'junction', entity: newEnd, ordinal: 0 });
++          const s = kernel.geom.splitThrough(o, h, cut, { role: 'junction', entity: newEnd, ordinal: 0 });
+           if (!s.ok) {
+             refuse(s.code);
+             continue;
+@@ -184,10 +202,7 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+           const endRow = st.way.to.kind === 'junction' ? junctionOf(st.way.to.id) : undefined;
+           if (cutAt.x === endAt.x && cutAt.y === endAt.y && exit.seg === pts.length - 2 && endRow?.kind === 'end' && endRow.arms.length === 1 && endRow.arms[0] === st.way.id) {
+             kernel.geom.removeEdges(o, { role: 'junction', entity: newEnd, ordinal: 0 });
+-            st.way.provisional = false;
+-            st.provisional = false;
+-            st.ends = 'dead';
+-            st.meets = null;
++            settle(st);
+             continue;
+           }
+           const removed = kernel.geom.removeEdges(o, { chain: { role: 'way', entity: st.way.id }, from: cutAt, to: endAt as LatticePoint });
+@@ -214,11 +229,10 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+           out.trimmed.push({ way: st.way.id, cutAt, removedCm: lengthOf(pts) - lengthOf(kept) });
+           st.points.splice(0, st.points.length, ...kept);
+           st.way.to = { kind: 'junction', id: newEnd };
+-          st.way.provisional = false;
+-          st.provisional = false;
+-          st.ends = 'dead';
+-          st.meets = null;
++          settle(st);
+         }
++        // A crossing the cut lands on is one no more: the street stops there.
++        for (const j of falseCrossings(kernel, key, rec.junctions)) setJunction({ ...j, kind: 'T' });
+       }
+       // ---- the prune ------------------------------------------------------------------------------------------------
+       const gone = new Set<Id>();
+@@ -235,9 +249,9 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+           if (st.ends === 'T' || st.ends === 'snap' || st.ends === null) continue;
+           const from = st.way.from.kind === 'junction' ? st.way.from.id : '';
+           const to = st.way.to.kind === 'junction' ? st.way.to.id : '';
+-          // Dangling: no other way meets it but at its origin.
+-          const meets = [...state.junctions, ...rec.junctions].some((j) => j.id !== from && j.id !== to && j.arms.includes(st.way.id));
+-          if (meets) continue;
++          // Dangling: no other way meets it but at its origin. What met a street that has no chain left did so on its origin.
++          const meets = [...state.junctions, ...rec.junctions].filter((j) => j.id !== from && j.id !== to && j.arms.includes(st.way.id));
++          if (meets.length > 0 && len > 0) continue;
+           if (!(len < rules.blockDepthCm)) continue;
+           const removed = kernel.geom.removeEdges(o, { role: 'way', entity: st.way.id });
+           if (!removed.ok) {
+@@ -256,6 +270,9 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+               dropJunction(from);
+             } else setJunction({ ...oj, arms: arms.sort(compareKeys), kind: arms.length >= 4 ? 'X' : oj.kind });
+           }
++          // There it meets the way that the street left.
++          for (const j of meets) setJunction({ ...j, arms: j.arms.map((a) => (a === st.way.id ? st.parent : a)).sort(compareKeys) });
++          for (const x of rec.streets) if (x.meets === st.way.id) x.meets = st.parent;
+           gone.add(st.way.id);
+           out.pruned.push({ way: st.way.id, lengthCm: len });
+           changed = true;
+@@ -265,6 +282,8 @@ export function pruneAndTrim(stage: StageRef, opts: PruneOptions = {}): KernelRe
+         for (let i = rec.streets.length - 1; i >= 0; i -= 1) if (gone.has(rec.streets[i].way.id)) rec.streets.splice(i, 1);
+         for (let i = state.ways.length - 1; i >= 0; i -= 1) if (gone.has(state.ways[i].id)) state.ways.splice(i, 1);
+       }
++      // An end that another way stands on, with no junction to join the two, is a T.
++      joinEnds(kernel, key, rec, setJunction);
+       return ok(null);
+     },
+   );
+diff --git a/plat/packages/layout/test/growth/s5cd/city.test.ts b/plat/packages/layout/test/growth/s5cd/city.test.ts
+index 374b957..63046bc 100644
+--- a/plat/packages/layout/test/growth/s5cd/city.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/city.test.ts
+@@ -8,7 +8,7 @@ import { lineageHash, TOWN_ROOT } from '@plat/model';
+ import { loadWorkLimits } from '@plat/tables';
+ import { s5dStage } from '../../../src/growth/capacity.js';
+ import { growthStageLineage, s5cStage } from '../../../src/growth/proposals.js';
+-import { baseRun, fixtureGrown, grownRun, GROUND, insideRing, properCross, roleEdges, segDist, SMALL } from './support.js';
++import { baseRun, fixtureGrown, grownRun, GROUND, insideRing, originOf, properCross, roleEdges, segDist, SMALL } from './support.js';
+ import { growthArea, growthStart, wayLines } from '../../../src/growth/index.js';
+ import { flatFixture } from '../../../src/index.js';
+ 
+@@ -173,7 +173,8 @@ describe('the seeds (C-0254 (3))', () => {
+         for (const s of rec.streets) {
+           const c = cls.get(s.parent);
+           if (c !== 'through' && c !== 'primary') continue;
+-          const o = s.points[0];
++          const o = originOf(g.k, s.way);
++          expect((lines.get(s.parent) ?? []).some((run) => run.some((q) => q.x === o.x && q.y === o.y)), `${s.way.id} leaves ${s.parent}`).toBe(true);
+           // The arterial's direction at the street's origin (a vertex of it): from its vertex before to its vertex after.
+           for (const run of lines.get(s.parent) ?? []) {
+             const i = run.findIndex((q) => q.x === o.x && q.y === o.y);
+diff --git a/plat/packages/layout/test/growth/s5cd/edge.test.ts b/plat/packages/layout/test/growth/s5cd/edge.test.ts
+new file mode 100644
+index 0000000..e7242c9
+--- /dev/null
++++ b/plat/packages/layout/test/growth/s5cd/edge.test.ts
+@@ -0,0 +1,243 @@
++// The stage's edge and the wall's setback line read exactly (M0-c-05 S9; Q264): no street passes them unseen from a knot less
++// than a centimetre before them, and what the trim takes off a provisional street lies outside the stage. S5c's own batch and
++// the trim on a hand area: a ribbon stage inside `ring`, straight streets off the arterial way:0 along y = 0.
++import { describe, expect, it } from 'vitest';
++import type { Kernel, LatticePoint } from '@plat/kernel';
++import type { Id, Junction, Way } from '@plat/model';
++import { generated } from '../../../src/enceinte/water.js';
++import { pruneAndTrim, wayLines, type GrowthState } from '../../../src/growth/index.js';
++import type { Feature } from '../../../src/growth/legality.js';
++import { growStreets, joinState, type GrowthSeed, type S5cRecord } from '../../../src/growth/proposals.js';
++import { GROUND, handCase, lay, P, scripted, segs, strayArms, tables } from './support.js';
++
++type Pt = readonly [number, number];
++interface Case {
++  readonly k: Kernel;
++  readonly state: GrowthState;
++  readonly rec: S5cRecord;
++}
++const wayOf = (id: Id, cls: Way['class']): Way => ({ id, class: cls, spine: { role: 'way', entity: id }, width: 600 as Way['width'], from: { kind: 'junction', id: 'junction:98' }, to: { kind: 'junction', id: 'junction:99' }, growthStage: 1, epoch: 0, provisional: false, lifecycle: generated(0) });
++/** The streets of an unwalled stage 3 inside `ring`, steps of 25 + 15 u m, beside `others`, joined to the state as S5 joins them. */
++function grownIn(ring: readonly Pt[], seeds: readonly GrowthSeed[], u = 0.5, others: readonly (readonly [Id, readonly Pt[], Way['class']?])[] = []): Case {
++  const outline: LatticePoint[] = ring.map(([x, y]) => P(x, y));
++  const { k, area } = handCase('ribbon');
++  const features: Feature[] = [...area.features.filter((f) => f.kind === 'way'), ...segs(outline, true).map(([a, b]): Feature => ({ a, b, kind: 'boundary' }))];
++  for (const [id, l, cls = 'primary'] of others) {
++    const pts = l.map(([x, y]) => P(x, y));
++    lay(k, pts, 'way', id);
++    for (const [a, b] of segs(pts)) features.push({ a, b, kind: 'way', way: id, cls });
++  }
++  const still = scripted([0], [u]);
++  const r = growStreets(k, { ...area, k: 3, features, seeds: [...seeds], firstWay: 20 }, { heading: still, retry: still, curvature: still, branch: scripted([0], [0.99]) });
++  if (!r.ok) throw new Error(r.code);
++  const state = {
++    kernel: k,
++    key: GROUND,
++    slice: { site: { tables, rung: 'CITY' } },
++    stages: [{ k: 1, regime: 'dense_core', walled: true, boundary: null }, { k: 2, regime: 'walled_rings', walled: true, boundary: null }, { k: 3, regime: 'ribbon', walled: false, boundary: { set: { outline } } }],
++    ways: [wayOf('way:0', 'primary'), ...others.map(([id, , cls]) => wayOf(id, cls ?? 'primary'))],
++    junctions: [] as Junction[],
++  } as unknown as GrowthState;
++  joinState(state, r.value);
++  return { k, state, rec: r.value };
++}
++const seed = (x: number, y: number, way: Id, ax: number, ay: number): GrowthSeed => ({ at: P(x, y), way, along: { x: ax, y: ay }, side: 1 });
++const north = (lean = 0): GrowthSeed => seed(0, 0, 'way:0', Math.cos(lean), -Math.sin(lean));
++const line = (c: Case, id: Id): Pt[] => wayLines(c.k, [id], GROUND)[0].runs.flatMap((r) => r.points.map((q): Pt => [q.x, q.y]));
++/** Each street: how it ended, whether it is provisional, its line in the arena. */
++const streets = (c: Case): unknown[] => c.rec.streets.map((s) => [s.way.id, s.ends, s.provisional || s.way.provisional, line(c, s.way.id)]);
++function trim(c: Case): unknown[] {
++  const r = pruneAndTrim({ state: c.state, k: 3, record: c.rec });
++  if (!r.ok) throw new Error(r.code);
++  return [r.value.refused, r.value.trimmed.map((t) => [t.way, t.cutAt.x, t.cutAt.y])];
++}
++/** The junctions that name way:9 and another way. */
++const met = (c: Case): unknown[] => c.state.junctions.filter((j) => j.arms.length === 2 && j.arms.includes('way:9')).map((j) => [j.kind, j.arms]);
++
++describe('a street’s last knot less than a centimetre from the stage’s edge', () => {
++  // the edge runs from (−300 m, a) to (300 m, b): at x = 0 half way between them; the first step ends at (0, 3 250)
++  it.each([
++    ['half a centimetre before the edge', 3_250, 3_251, [[0, 0], [0, 3_250], [0, 6_500]], [['way:20', 0, 3_250]]],
++    ['on the edge', 3_250, 3_250, [[0, 0], [0, 3_250]], []],
++    ['one centimetre before it', 3_251, 3_251, [[0, 0], [0, 3_250], [0, 6_500]], [['way:20', 0, 3_250]]],
++    ['half a centimetre beyond it', 3_249, 3_250, [[0, 0], [0, 3_250]], []],
++  ] as const)('%s: the step that passes the edge is provisional, the street’s last, and is trimmed', (_w, a, b, laid, cut) => {
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, b], [-30_000, a]], [north()]);
++    expect(streets(c)).toEqual([['way:20', 'boundary', true, laid]]);
++    expect(trim(c)).toEqual([{}, cut]);
++    expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [0, 3_250]]]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++
++  it('a knot the lattice rounds over the edge: the step ends the street there', () => {
++    // 30 degrees off north: the first step ends at (1 625.0, 2 814.58), before the edge (y = 2 814.95 there); on the lattice at (1 625, 2 815)
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 2_814], [-30_000, 2_816]], [north(Math.PI / 6)]);
++    expect(streets(c)).toEqual([['way:20', 'boundary', true, [[0, 0], [1_625, 2_815]]]]);
++    expect(trim(c)).toEqual([{}, []]);
++    expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 0], [1_625, 2_815]]]]);
++  });
++});
++
++describe('what the trim takes lies outside the stage', () => {
++  it('a bay of the edge narrower than a step: the street ends in it, and no later street meets the part to go', () => {
++    // outside reaches in from the west across x = 0 between y = 39 and 41 m; way:20's second step runs from 38.5 to 77 m; way:21
++    // comes west along y = 74.5 m
++    const ring: Pt[] = [[-30_000, -20_000], [30_000, -20_000], [30_000, 15_000], [-30_000, 15_000], [-30_000, 4_100], [6_000, 4_100], [6_000, 3_900], [-30_000, 3_900]];
++    const c = grownIn(ring, [north(), seed(4_000, 7_450, 'way:9', 0, 1)], 0.9, [['way:9', [[4_000, 4_700], [4_000, 14_000]]]]);
++    expect(streets(c)[0]).toEqual(['way:20', 'boundary', true, [[0, 0], [0, 3_850], [0, 4_000]]]);
++    expect(c.rec.streets[1].meets).toBeNull();
++    expect(trim(c)).toEqual([{}, [['way:20', 0, 3_900], ['way:21', -30_000, 7_450]]]);
++    expect(streets(c)[0]).toEqual(['way:20', 'dead', false, [[0, 0], [0, 3_850], [0, 3_900]]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++
++  it('a corner of the edge that the step as laid alone touches: the street ends at it, and no later street meets a part to go', () => {
++    // the corner (1, 3 000) of outside reaching in from the west: at y = 3 000 the path asked for passes x = 1.09, as laid 0.78; way:21
++    // comes west along y = 35 m
++    const ring: Pt[] = [[-17_000, -20_000], [30_000, -20_000], [30_000, 15_000], [-17_000, 15_000], [-17_000, 14_000], [1, 3_000], [-17_000, -8_000]];
++    const c = grownIn(ring, [north(1.4 / 3_850), seed(4_000, 3_500, 'way:9', 0, 1)], 0.9, [['way:9', [[4_000, 1_000], [4_000, 14_000]]]]);
++    expect(streets(c)[0]).toEqual(['way:20', 'boundary', true, [[0, 0], [1, 3_000]]]);
++    trim(c);
++    expect(streets(c)[0]).toEqual(['way:20', 'dead', false, [[0, 0], [1, 3_000]]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++
++  it('a bay whose far side stands at the step’s own end: the street ends in the bay, and no later street ends on it', () => {
++    // outside reaches in from the west between y = 33 and 38.5 m, where way:20's first step ends; way:21 comes south-west to that point
++    const ring: Pt[] = [[-17_000, -20_000], [30_000, -20_000], [30_000, 15_000], [-17_000, 15_000], [-17_000, 3_850], [500, 3_850], [500, 3_300], [-17_000, 3_300]];
++    const c = grownIn(ring, [north(), seed(2_822, 6_672, 'way:9', -Math.SQRT1_2, Math.SQRT1_2)], 0.9, [['way:9', [[5_822, 3_672], [-3_178, 12_672]]]]);
++    expect(streets(c)[0]).toEqual(['way:20', 'boundary', true, [[0, 0], [0, 3_575]]]);
++    expect(c.rec.streets[1].meets).toBeNull();
++    expect(trim(c)).toEqual([{}, [['way:20', 0, 3_300], ['way:21', 0, 3_850]]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++
++  it('a corner of the edge that only the insertion’s move brings under a street is no place to cut it: it is cut where its last step left', () => {
++    // way:20 crosses way:9 beside the bend (25, y), which takes the crossing; the corner (10, y − 100) lies between the line asked for and that one
++    const bend = (y: number): [Id, readonly Pt[], Way['class']][] => [['way:9', [[-6_000, y], [25, y], [6_000, y]], 'secondary']];
++    // outside reaches in from the east to the corner on the way; the edge the street leaves by is y = 150 m
++    const inward: Pt[] = [[-17_000, -20_000], [30_000, -20_000], [30_000, 1_000], [10, 2_900], [30_000, 6_000], [30_000, 15_000], [-17_000, 15_000]];
++    const c = grownIn(inward, [north()], 0.5, bend(3_000));
++    expect(trim(c)).toEqual([{}, [['way:20', 0, 15_000]]]);
++    expect(line(c, 'way:20')).toEqual([[0, 0], [25, 3_000], [0, 3_250], [0, 6_500], [0, 9_750], [0, 13_000], [0, 15_000]]);
++    expect(met(c)).toEqual([['X', ['way:20', 'way:9']]]);
++    expect(strayArms(c.state)).toEqual([]);
++    // the stage reaches out from the east to the corner, 9 m beyond the edge y = 50 m that the street leaves by
++    const outward: Pt[] = [[-17_000, -20_000], [30_000, -20_000], [30_000, 9_000], [10, 5_900], [29_000, 5_000], [-17_000, 5_000]];
++    const d = grownIn(outward, [north()], 0.5, bend(6_000));
++    expect(trim(d)).toEqual([{}, [['way:20', 16, 5_000]]]);
++    expect(line(d, 'way:20')).toEqual([[0, 0], [0, 3_250], [16, 5_000]]);
++    expect(strayArms(d.state)).toEqual([]);
++    // the point asked for on a crossing is the lattice's: from (0, 0) to it, (8, 720), the line passes the corner (7, 641) on its far side, 0.1 cm off
++    const e = grownIn([[-17_000, -20_000], [30_000, -20_000], [30_000, -1_000], [7, 641], [30_000, 3_000], [30_000, 15_000], [-17_000, 15_000]], [north(0.010894)], 0.5, [['way:9', [[-6_000, 720], [6_000, 720]], 'secondary']]);
++    expect(e.rec.streets[0].points.slice(0, 2).map((q) => [q.x, q.y])).toEqual([[0, 0], [8, 720]]);
++    expect(trim(e)).toEqual([{}, [['way:20', 162, 15_000]]]);
++    expect(met(e)).toEqual([['X', ['way:20', 'way:9']]]);
++    expect(strayArms(e.state)).toEqual([]);
++    // the crossing with way:10 lies 0.1 cm before the edge, its lattice point (0, 3 100) 0.3 cm beyond it: no piece asked for meets the edge
++    const f = grownIn([[-17_000, -20_000], [30_000, -20_000], [30_000, 9_000], [10, 3_600], [29_000, 3_101], [-17_000, 3_099]], [north()], 0.9, [...bend(3_700), ['way:10', [[-6_000, 3_099], [4_000, 3_100]], 'secondary']]);
++    expect(f.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0, 0], [0, 3_100], [0, 3_850]]);
++    expect(trim(f)).toEqual([{}, [['way:20', 0, 3_100]]]);
++  });
++
++  it('two crossings before the edge that the insertion laid a centimetre beyond it: the street ends on the last, and no junction names it where it has gone', () => {
++    // the edge meets way:20 at (0, 3 133.7), 31 degrees off it; it passes 1 cm west of the crossings (23, 3 097) with way:10 and (5, 3 127) with way:11
++    const c = grownIn([[-20_000, -19_903], [13_822, -19_903], [-11_978, 23_097], [-20_000, 23_097]], [north()], 0.5, [['way:10', [[-6_000, 3_097], [23, 3_097], [6_000, 3_097]], 'secondary'], ['way:11', [[-4_995, 127], [5, 3_127], [5_005, 6_127]], 'secondary']]);
++    expect(line(c, 'way:20')).toEqual([[0, 0], [23, 3_097], [5, 3_127], [0, 3_250]]);
++    expect(trim(c)).toEqual([{}, [['way:20', 5, 3_127]]]);
++    expect(c.state.junctions.slice(1).map((j) => [j.kind, j.arms])).toEqual([['X', ['way:10', 'way:20']], ['T', ['way:11', 'way:20']], ['end', ['way:20']]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++
++  it('a street whose first point the insertion laid beyond the edge, on the bend of the way it leaves, lies beyond it whole: it goes', () => {
++    // way:9 turns at (0, 3 010), 10 cm beyond the edge y = 3 000; way:20 leaves it 24 cm before the bend, 1 cm inside
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 3_000], [-30_000, 3_000]], [seed(-21, 2_999, 'way:9', 0.8936, 0.449)], 0.5, [['way:9', [[-4_000, 1_000], [0, 3_010], [4_000, 9_000]]]]);
++    expect(line(c, 'way:20')[0]).toEqual([0, 3_010]);
++    expect(trim(c)).toEqual([{}, [['way:20', 0, 3_010]]]);
++    expect([streets(c), c.state.ways.map((w) => w.id), c.state.junctions]).toEqual([[], ['way:0', 'way:9'], []]);
++  });
++
++  it('a street whose first point alone the insertion laid beyond the edge stays, up to where its last step left', () => {
++    // way:9 turns at (0, 990), 10 cm below the lower edge y = 1 000; way:20 leaves it 24 cm before the bend, 1 cm inside, and goes up into the stage
++    const up = (y: number, others: [Id, readonly Pt[]][] = []): Case => grownIn([[-30_000, 1_000], [30_000, 1_000], [30_000, y], [-30_000, y]], [seed(-21, 1_001, 'way:9', 0.8936, -0.449)], 0.5, [['way:9', [[-4_000, 3_000], [0, 990], [4_000, -5_000]]], ...others]);
++    const c = up(6_000);
++    expect(trim(c)).toEqual([{}, [['way:20', 2_491, 6_000]]]);
++    expect(streets(c)).toEqual([['way:20', 'dead', false, [[0, 990], [1_438, 3_905], [2_491, 6_000]]]]);
++    // its last point laid back inside, onto the end of way:10: nothing is to go
++    const d = up(6_804, [['way:10', [[12_000, 6_799], [2_912, 6_799]]]]);
++    expect(trim(d)).toEqual([{}, []]);
++    expect(streets(d)).toEqual([['way:20', 'T', false, [[0, 990], [1_438, 3_905], [2_912, 6_799]]]]);
++  });
++
++  it('a street cut on its own origin goes, and what had ended on it there ends on the way that it left', () => {
++    // way:21 leaves way:9 at (0, 6 500), 10 cm inside the edge, and goes out; way:20's second step ends on its first point
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 6_510], [-30_000, 6_510]], [north(), seed(0, 6_500, 'way:9', Math.SQRT1_2, Math.SQRT1_2)], 0.5, [['way:9', [[-6_000, 501], [6_000, 12_500]], 'secondary']]);
++    expect(c.rec.streets.map((s) => [s.way.id, s.ends, s.meets])).toEqual([['way:20', 'T', 'way:21'], ['way:21', 'boundary', null]]);
++    expect(trim(c)).toEqual([{}, [['way:21', 0, 6_500]]]);
++    expect(c.rec.streets.map((s) => [s.way.id, s.ends, s.meets])).toEqual([['way:20', 'T', 'way:9']]);
++    expect(met(c)).toEqual([['T', ['way:20', 'way:9']]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++
++  it('an end the insertion laid back inside leaves nothing to trim: the street is final', () => {
++    // way:9 ends at (15, 6 490), 5 cm inside the edge; way:20's second step ends at (0, 6 500), 5 cm beyond it
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 6_495], [-30_000, 6_495]], [north()], 0.5, [['way:9', [[5_000, 6_490], [15, 6_490]]]]);
++    expect(streets(c)).toEqual([['way:20', 'boundary', true, [[0, 0], [0, 3_250], [15, 6_490]]]]);
++    expect(trim(c)).toEqual([{}, []]);
++    expect(streets(c)).toEqual([['way:20', 'T', false, [[0, 0], [0, 3_250], [15, 6_490]]]]);
++    expect(met(c)).toEqual([['T', ['way:20', 'way:9']]]);
++  });
++
++  it('a cut on the vertex of an arterial 30 cm beyond the edge: the street ends on it in a T; one too short to stay goes whole', () => {
++    const cut = (y: number): Case => grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, y], [-30_000, y]], [north()], 0.5, [['way:9', [[-20_000, y + 30], [20_000, y + 30]]]]);
++    const c = cut(3_100);
++    expect(met(c)).toEqual([]);
++    expect(trim(c)).toEqual([{}, [['way:20', 0, 3_130]]]);
++    expect([streets(c), met(c)]).toEqual([[['way:20', 'T', false, [[0, 0], [0, 3_130]]]], [['T', ['way:20', 'way:9']]]]);
++    const short = cut(2_000);
++    trim(short);
++    expect([streets(short), short.state.junctions]).toEqual([[], []]);
++    // where two ways stand on that vertex the T takes the first by id, the one that runs through or the one that starts there
++    for (const [through, start] of [['way:9', 'way:10'], ['way:10', 'way:9']] as const) {
++      const two = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 3_100], [-30_000, 3_100]], [north()], 0.5, [[through, [[-20_000, 3_130], [20_000, 3_130]]], [start, [[0, 3_130], [9_000, 12_130]]]]);
++      trim(two);
++      expect(two.state.junctions.filter((j) => !j.arms.includes('way:0')).map((j) => [j.kind, j.arms])).toEqual([['T', ['way:10', 'way:20']]]);
++    }
++  });
++
++  it('two streets cut on one vertex: one T of the two, the other keeps its `end`', () => {
++    // way:21 comes from (−50.3 m, 0) at 45 degrees and crosses way:20 28 cm beyond the edge
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 5_000], [-30_000, 5_000]], [north(), seed(-5_028, 0, 'way:0', Math.cos(Math.PI / 4), -Math.sin(Math.PI / 4))], 0.99);
++    expect(trim(c)).toEqual([{}, [['way:20', 0, 5_028], ['way:21', 0, 5_028]]]);
++    const v = (id: Id): string => { const r = c.k.resolve({ role: 'junction', entity: id, ordinal: 0 }, GROUND); const p = c.k.plat(GROUND).vertices; return r.view === 'vertices' ? r.vertices.map((i) => `${String(p.x[i])},${String(p.y[i])}`).join(' ') : ''; };
++    expect(c.state.junctions.filter((j) => v(j.id) === '0,5028').map((j) => [j.kind, j.arms])).toEqual([['T', ['way:20', 'way:21']], ['end', ['way:21']]]);
++  });
++});
++
++describe('a cut beside a crossing of the street’s own', () => {
++  // way:9 runs along y, the edge along y = 3 000; way:20's first step crosses the one and passes the other
++  it.each([
++    ['25 cm inside the edge takes the cut: the street stops there, a T', 2_975, [[0, 0], [0, 2_975]], 'T'],
++    ['30 cm inside it does not: a crossing', 2_970, [[0, 0], [0, 2_970], [0, 3_000]], 'X'],
++  ] as const)('%s', (_w, y, laid, kind) => {
++    const c = grownIn([[-30_000, -20_000], [30_000, -20_000], [30_000, 3_000], [-30_000, 3_000]], [north()], 0.5, [['way:9', [[-20_000, y], [20_000, y]], 'secondary']]);
++    const met = (): unknown[] => c.state.junctions.filter((j) => j.arms.length === 2 && j.arms.includes('way:9')).map((j) => [j.kind, j.arms]);
++    expect([streets(c), met()]).toEqual([[['way:20', 'boundary', true, [[0, 0], [0, y], [0, 3_250]]]], [['X', ['way:20', 'way:9']]]]);
++    trim(c);
++    expect([streets(c), met()]).toEqual([[['way:20', 'dead', false, laid]], [[kind, ['way:20', 'way:9']]]]);
++    expect(strayArms(c.state)).toEqual([]);
++  });
++});
++
++describe('the wall’s setback line', () => {
++  it('half a centimetre beyond a knot it stops the street there', () => {
++    const { k, area } = handCase('dense_core', { seeds: [0] });
++    const pts = [P(-20_000, 3_250), P(20_000, 3_251)];
++    lay(k, pts, 'setback', 'enceinte:2');
++    const still = scripted([0], [0.5]);
++    const r = growStreets(k, { ...area, features: [...area.features, { a: pts[0], b: pts[1], kind: 'band' }], firstWay: 20 }, { heading: still, retry: still, curvature: still, branch: scripted([0], [0.99]) });
++    if (!r.ok) throw new Error(r.code);
++    expect(wayLines(k, ['way:20'], GROUND)[0].runs.map((x) => x.points.map((q) => [q.x, q.y]))).toEqual([[[0, 0], [0, 3_250]]]);
++    expect([r.value.streets[0].ends, r.value.steps.rejected]).toEqual(['dead', { short: 1 }]);
++  });
++});
+diff --git a/plat/packages/layout/test/growth/s5cd/ends.test.ts b/plat/packages/layout/test/growth/s5cd/ends.test.ts
+new file mode 100644
+index 0000000..ef5a1e6
+--- /dev/null
++++ b/plat/packages/layout/test/growth/s5cd/ends.test.ts
+@@ -0,0 +1,168 @@
++// Where a street's walk stops (M0-c-05 S9; Q276): the street ends on the last vertex of its line in the arena, wherever the
++// insertion laid the point its last step asked for (§3.6), and a junction stands there that names it. Every state is one S5c's
++// own batch lays on a hand area: one straight street going north from (0, 0), steps of 32.5 m, one other line laid before it.
++import { describe, expect, it } from 'vitest';
++import { err, type HalfEdgeId, type Kernel, type LatticePoint } from '@plat/kernel';
++import type { Id } from '@plat/model';
++import type { Feature } from '../../../src/growth/legality.js';
++import { wayLines } from '../../../src/growth/index.js';
++import { growStreets, type GrowthSeed, type S5cRecord } from '../../../src/growth/proposals.js';
++import { GROUND, handCase, lay, P, scripted, segDist, segs } from './support.js';
++
++type Pt = readonly [number, number];
++type Line = readonly ['way' | 'setback', Id, readonly Pt[]];
++
++/** What a state changes beside its lines. */
++interface More {
++  /** The side of way:0 the street leaves (+1 north unless given). */
++  readonly side?: 1 | -1;
++  /** A junction standing on a way; offered to the snap as growthArea offers a T, an X and a Y, or not, as an `end`, a gate and a square. */
++  readonly standing?: { readonly id: Id; readonly way: Id; readonly at: LatticePoint; readonly offered: boolean };
++  /** Seeds after the street's own. */
++  readonly seeds?: readonly GrowthSeed[];
++  readonly maxSegments?: number;
++  /** The destination bias (on, as the regime has it, unless given). */
++  readonly bias?: boolean;
++  /** The kernel growth reads (the arena's own unless given). */
++  readonly through?: (k: Kernel) => Kernel;
++}
++
++/** A junction's row on a way's line, the edge split there (§3.4), as the T of an earlier street stands on it. */
++function markAt(k: Kernel, way: Id, at: LatticePoint, id: Id): void {
++  const r = k.tx({ key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 4 as never }, stage: 4 as never, rederivesFrom: 4 as never, workLimit: 10_000_000 }, (o) => {
++    const run = wayLines(k, [way], GROUND)[0].runs[0];
++    const i = run.halfEdges.findIndex((_, e) => segDist(at, run.points[e], run.points[e + 1]) < 1);
++    return k.geom.splitThrough(o, run.halfEdges[i] as HalfEdgeId, at, { role: 'junction', entity: id, ordinal: 0 });
++  });
++  if (!r.ok) throw new Error(`markAt: ${r.code} ${r.detail}`);
++}
++
++/** The street way:20 grown from (0, 0) beside the lines given. */
++function grown(lines: readonly Line[], more: More = {}): { k: Kernel; rec: S5cRecord } {
++  const { k, area } = handCase('dense_core', { seeds: [0] });
++  const features: Feature[] = area.features.slice();
++  for (const [role, id, l] of lines) {
++    const pts = l.map(([x, y]) => P(x, y));
++    lay(k, pts, role, id);
++    for (const [a, b] of segs(pts)) features.push(role === 'way' ? { a, b, kind: 'way', way: id, cls: 'secondary' } : { a, b, kind: 'band' });
++  }
++  const j = more.standing;
++  if (j !== undefined) markAt(k, j.way, j.at, j.id);
++  const still = scripted([0], [0.5]);
++  const seeds = [...area.seeds.map((q) => ({ ...q, side: more.side ?? q.side })), ...(more.seeds ?? [])];
++  const rules = { ...area.rules, legality: { ...area.rules.legality, bias: more.bias ?? area.rules.legality.bias } };
++  const at = { ...area, rules, features, seeds, junctions: j?.offered === true ? [j] : [], maxSegments: more.maxSegments ?? area.maxSegments, firstWay: 20, firstJunction: 0 };
++  const r = growStreets(more.through?.(k) ?? k, at, { heading: still, retry: still, curvature: still, branch: scripted([0], [0.99]) });
++  if (!r.ok) throw new Error(r.code);
++  return { k, rec: r.value };
++}
++/** The street's line in the arena, from (0, 0); how it ended; the record's junctions, each on the vertex its row stands on. */
++function read({ k, rec }: { k: Kernel; rec: S5cRecord }): { line: Pt[]; ends: unknown; junctions: unknown[] } {
++  const s = rec.streets[0];
++  const v = k.plat(GROUND).vertices;
++  const line = wayLines(k, [s.way.id], GROUND)[0].runs.flatMap((r) => r.points.map((q): Pt => [q.x, q.y]));
++  // a street going south is stored end first
++  if (line[0][1] !== 0) line.reverse();
++  return {
++    line,
++    ends: [s.ends, s.meets, s.way.to.kind === 'junction' ? s.way.to.id : s.way.to.kind],
++    junctions: rec.junctions.map((j) => {
++      const r = k.resolve(j.vertex, GROUND);
++      return `${j.id} ${j.kind} [${j.arms.join(' ')}] ${r.view === 'vertices' ? r.vertices.map((i) => `${String(v.x[i])},${String(v.y[i])}`).join(' ') : ''}`;
++    }),
++  };
++}
++const ORIGIN = 'junction:0 T [way:0 way:20] 0,0';
++/** A way the street's second step would run beside: that step is refused. */
++const BESIDE: Line = ['way', 'way:6', [[1_000, 11_600], [1_000, 23_250]]];
++
++describe('a street whose walk stops ends on the vertex the insertion laid its last point on', () => {
++  it.each([
++    ['5 cm', 1, 3_255],
++    ['24 cm', 1, 3_274],
++    ['5 cm', -1, -3_255],
++  ] as const)('the wall’s setback line %s ahead (side %i) takes it: an `end` junction on the line', (_w, side, y) => {
++    const g = grown([['setback', 'enceinte:2', [[-20_000, y], [20_000, y]]]], { side });
++    expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0, 0], [0, side * 3_250]]);
++    expect(read(g)).toEqual({ line: [[0, 0], [0, y]], ends: ['dead', null, 'junction:1'], junctions: [ORIGIN, `junction:1 end [way:20] 0,${String(y)}`] });
++    expect(g.rec.intermediates).toEqual({});
++  });
++
++  it('10 cm beyond a way that then runs beside it, it goes back on its crossing: it never crossed, and ends there in a T', () => {
++    const g = grown([['way', 'way:9', [[-20_000, 3_240], [500, 3_240], [500, 20_000]]]]);
++    expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0, 0], [0, 3_240], [0, 3_250]]);
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_240]], ends: ['T', 'way:9', 'junction:1'], junctions: [ORIGIN, 'junction:1 T [way:20 way:9] 0,3240'] });
++    expect(g.rec.intermediates).toEqual({});
++  });
++
++  it('on the crossed way, 28 cm along it from the crossing: a T of its own with that way', () => {
++    const g = grown([['way', 'way:9', [[-6_428, -4_448], [1_000, 4_405], [1_000, 20_000]]]]);
++    expect(g.rec.streets[0].points.map((q) => [q.x, q.y])).toEqual([[0, 0], [0, 3_213], [0, 3_250]]);
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_213], [18, 3_235]], ends: ['T', 'way:9', 'junction:2'], junctions: [ORIGIN, 'junction:1 X [way:20 way:9] 0,3213', 'junction:2 T [way:20 way:9] 18,3235'] });
++    expect(g.rec.intermediates).toEqual({});
++  });
++
++  it('that T is offered to the snap as every T is: a street that ends there later is its third arm', () => {
++    // way:21 comes south-east off way:7, no bias, and its third step ends there, after way:20's walk has stopped
++    const lines: Line[] = [['way', 'way:9', [[-6_428, -4_448], [1_000, 4_405], [1_000, 20_000]]], ['way', 'way:7', [[-9_876, 7_129], [-3_876, 13_129]]]];
++    const g = grown(lines, { bias: false, seeds: [{ at: P(-6_876, 10_129), way: 'way:7', along: { x: Math.SQRT1_2, y: Math.SQRT1_2 }, side: -1 }] });
++    expect(g.rec.streets.map((s) => [s.way.id, s.ends, s.meets, s.way.to])).toEqual([
++      ['way:20', 'T', 'way:9', { kind: 'junction', id: 'junction:3' }],
++      ['way:21', 'snap', 'junction:3', { kind: 'junction', id: 'junction:3' }],
++    ]);
++    expect(read(g).junctions).toEqual([ORIGIN, 'junction:1 X [way:20 way:9] 0,3213', 'junction:2 T [way:21 way:7] -6876,10129', 'junction:3 T [way:20 way:21 way:9] 18,3235']);
++  });
++
++  it('on a vertex where two other ways meet in a junction of theirs: a T of its own beside it, as a step that ends there takes', () => {
++    // way:7 and way:8 leave (15, 3 260), 60 cm beyond way:9, which the step crosses; its end is laid on that vertex (the first by id is named)
++    const lines: Line[] = [['way', 'way:9', [[-20_000, 3_200], [20_000, 3_200]]], ['way', 'way:8', [[15, 3_260], [20_000, 3_260]]], ['way', 'way:7', [[15, 3_260], [9_015, 12_260]]], BESIDE];
++    const g = grown(lines, { standing: { id: 'junction:90', way: 'way:7', at: P(15, 3_260), offered: false } });
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_200], [15, 3_260]], ends: ['T', 'way:7', 'junction:2'], junctions: [ORIGIN, 'junction:1 X [way:20 way:9] 0,3200', 'junction:2 T [way:20 way:7] 15,3260'] });
++  });
++
++  it('on a vertex where another street already ended on it: that T stays, and the end takes an `end` junction beside it', () => {
++    // way:21 comes south-west off way:9 and ends on way:20's tip
++    const diagonal = { at: P(4_596, 7_946), way: 'way:9', along: { x: -Math.SQRT1_2, y: Math.SQRT1_2 }, side: 1 } as const;
++    const g = grown([['way', 'way:9', [[13_596, -1_054], [2_596, 9_946]]], BESIDE], { seeds: [diagonal] });
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_250]], ends: ['dead', null, 'junction:3'], junctions: [ORIGIN, 'junction:1 T [way:21 way:9] 4596,7946', 'junction:2 T [way:20 way:21] 0,3250', 'junction:3 end [way:20] 0,3250'] });
++  });
++
++  it('its segments run out on a way it then never crosses: the crossing is the T it ends in', () => {
++    const g = grown([['way', 'way:9', [[-20_000, 3_240], [20_000, 3_240]]]], { maxSegments: 1 });
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_240]], ends: ['T', 'way:9', 'junction:1'], junctions: [ORIGIN, 'junction:1 T [way:20 way:9] 0,3240'] });
++  });
++
++  it('an end the kernel will not mark (planted) leaves a bearing for `to`, counted under `intermediates`, and the street stands', () => {
++    const g = grown([['setback', 'enceinte:2', [[-20_000, 3_255], [20_000, 3_255]]]], { through: (k) => Object.create(k, { geom: { value: { ...k.geom, splitThrough: () => err('E_WORK_LIMIT', 'planted') } } }) as Kernel });
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_255]], ends: ['dead', null, 'bearing'], junctions: [ORIGIN] });
++    expect(g.rec.intermediates).toEqual({ W_END_UNMARKED: 1 });
++  });
++});
++
++describe('a crossing the lattice puts on the step’s own last point is a crossing', () => {
++  // way:9 passes half a centimetre below (0, 3 250), where the first step ends
++  it('the walk goes on: an X there', () => {
++    const g = grown([['way', 'way:9', [[-20_000, 3_249], [20_000, 3_250]]]]);
++    expect(g.rec.steps.accepted).toBe(13);
++    expect(read(g).junctions).toEqual([ORIGIN, 'junction:1 X [way:20 way:9] 0,3250', 'junction:2 end [way:20] 0,40000']);
++  });
++  it('the walk stops there: a T', () => {
++    const g = grown([['way', 'way:9', [[-20_000, 3_249], [1_000, 3_250], [1_000, 20_000]]]]);
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_250]], ends: ['T', 'way:9', 'junction:1'], junctions: [ORIGIN, 'junction:1 T [way:20 way:9] 0,3250'] });
++  });
++  it('the step ends on a junction standing there (a snap): that junction takes it, no X beside it', () => {
++    // the T of an earlier street on way:9: the line as the index holds it passes half a centimetre short of its vertex
++    const g = grown([['way', 'way:9', [[-20_000, 3_249], [20_000, 3_250]]]], { standing: { id: 'junction:90', way: 'way:9', at: P(0, 3_250), offered: true } });
++    expect(read(g)).toEqual({ line: [[0, 0], [0, 3_250]], ends: ['snap', 'junction:90', 'junction:90'], junctions: [ORIGIN] });
++  });
++});
++
++describe('a crossing on whose vertex one of its two ways starts or stops is a T', () => {
++  it.each([
++    ['the way it crosses stops 5 cm beyond', [['way', 'way:9', [[-20_000, 1_000], [5, 1_000]]]], [ORIGIN, 'junction:1 T [way:20 way:9] 5,1000', 'junction:2 end [way:20] 0,40000']],
++    ['the street starts 5 cm before it', [['way', 'way:9', [[-20_010, -10_000], [19_990, 10_000]]]], ['junction:0 T [way:0 way:20] -10,0', 'junction:1 T [way:20 way:9] -10,0', 'junction:2 end [way:20] 0,40000']],
++    ['the street stops 10 cm beyond it, on the wall’s setback line', [['way', 'way:9', [[-20_000, -6_760], [20_000, 13_240]]], ['setback', 'enceinte:2', [[-20_000, 3_250], [20_000, 3_250]]]], [ORIGIN, 'junction:1 T [way:20 way:9] 20,3250', 'junction:2 end [way:20] 20,3250']],
++  ] as const satisfies readonly (readonly [string, readonly Line[], readonly string[]])[])('%s', (_w, lines, junctions) => {
++    expect(read(grown(lines)).junctions).toEqual(junctions);
++  });
++});
+diff --git a/plat/packages/layout/test/growth/s5cd/growth.test.ts b/plat/packages/layout/test/growth/s5cd/growth.test.ts
+index 8cee467..7607b41 100644
+--- a/plat/packages/layout/test/growth/s5cd/growth.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/growth.test.ts
+@@ -134,7 +134,9 @@ describe('S5c on a walled hand case', () => {
+     }
+   });
+ 
+-  it('at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1))', () => {
++  // Sixteen hand areas each, their time all growth's: 5 to 7 s on a loaded container, over vitest's default limit of 5 s. The
++  // 60 s of this row and of the bent arterial's is a guard, no measure of speed (Q229 (a)).
++  it('at growthArea’s own spacing — seeds half a seed spacing apart, the sides alternating — every seed’s street grows, on both sides (C-0260 (1))', { timeout: 60_000 }, () => {
+     for (const regime of ['dense_core', 'ribbon'] as const) {
+       const rules = handCase(regime).area.rules;
+       const half = rules.seedSpacingCm / 2;
+@@ -178,7 +180,7 @@ describe('S5c on a walled hand case', () => {
+     }
+   });
+ 
+-  it('on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1))', () => {
++  it('on a bent arterial at growthArea’s spacing — 8° (walled) and 6° (ribbon) per seed spacing, short segments — every seed’s street grows, on its own side (C-0262 (1))', { timeout: 60_000 }, () => {
+     for (const regime of ['dense_core', 'ribbon'] as const) {
+       const rules = handCase(regime).area.rules;
+       const half = rules.seedSpacingCm / 2;
+diff --git a/plat/packages/layout/test/growth/s5cd/legality.test.ts b/plat/packages/layout/test/growth/s5cd/legality.test.ts
+index c2ffa64..8dfe9d9 100644
+--- a/plat/packages/layout/test/growth/s5cd/legality.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/legality.test.ts
+@@ -559,4 +559,97 @@ describe('an unwalled stage’s boundary', () => {
+     expect(v.provisional).toBe(true);
+     expect(v.to).toEqual(P(3_000, 0));
+   });
++
++  it('met twice by one step (a bay narrower than it), it is left in the bay: midway between the two meetings, never beyond the second', () => {
++    const at = (x: number): Feature => ({ a: P(x, -50_000), b: P(x, 50_000), kind: 'boundary' });
++    const to = (xs: readonly number[]): unknown => {
++      const v = legal(step(0), ctxOf(xs.map(at), { ...ribbon, bias: false }));
++      return v.verdict === 'accept' ? [v.ends, v.provisional, v.to.x, v.to.y] : v;
++    };
++    expect.soft(to([1_000, 1_600])).toEqual(['boundary', true, 1_300, 0]);
++    // out, in again and out: it ends in the nearest bay (halfway to the last meeting lies inside)
++    expect.soft(to([1_000, 1_200, 2_600])).toEqual(['boundary', true, 1_100, 0]);
++    // the bay's far side stands at the step's own end, where a later street could end on it
++    expect.soft(to([1_000, 3_000])).toEqual(['boundary', true, 2_000, 0]);
++    // out exactly through a vertex of the outline (two of its sides met at one point): the step ends on it
++    const corner = [{ a: P(3_000, -50_000), b: P(2_000, 0) }, { a: P(2_000, 0), b: P(3_000, 50_000) }].map((f): Feature => ({ ...f, kind: 'boundary' }));
++    const v = legal(step(0), ctxOf(corner, { ...ribbon, bias: false }));
++    expect.soft(v.verdict === 'accept' && [v.ends, v.provisional, v.to.x, v.to.y]).toEqual(['boundary', true, 2_000, 0]);
++    // shortened to the bay's middle and put on the lattice, (1 300, 2), the step turns over another tip, (700, 1): asked again, it ends there
++    const tip = [{ a: P(200, 2_001), b: P(700, 1) }, { a: P(700, 1), b: P(1_200, 2_001) }].map((f): Feature => ({ ...f, kind: 'boundary' }));
++    const w = legal(step(Math.atan2(3.8, 3_000)), ctxOf([at(1_000), at(1_600), ...tip], { ...ribbon, bias: false }));
++    expect.soft(w.verdict === 'accept' && [w.ends, w.provisional, w.to.x, w.to.y]).toEqual(['boundary', true, 700, 1]);
++  });
++});
++
++describe('the exact side of a line no street passes (a setback line, a shore, a reservation, a stage’s boundary)', () => {
++  const kinds = ['band', 'shore', 'reservation', 'boundary'] as const;
++  const read = (c: StepCandidate, f: Feature): unknown => {
++    const v = legal(c, ctxOf([f], f.kind === 'boundary' ? { ...ribbon, bias: false } : noBias));
++    return v.verdict === 'accept' ? [v.ends, v.to.x, v.to.y] : v.why;
++  };
++
++  it('the last knot half a centimetre before it: the step meets it', () => {
++    for (const kind of kinds) {
++      // the line passes x = 0.5 at y = 0; the start (0, 0) stands before it
++      const got = read(step(0), { a: P(0, -50_000), b: P(1, 50_000), kind });
++      expect.soft(got, kind).toEqual(kind === 'boundary' ? ['boundary', 3_000, 0] : 'short');
++    }
++  });
++
++  it('the step’s end rounded across it: the step ends there, on the near side; the boundary’s is provisional, beyond it', () => {
++    for (const kind of kinds) {
++      // the step ends at x = 2 999.6, before the line (x = 2 999.8 at y = 0); on the lattice it ends at x = 3 000, beyond it
++      const got = read(step(0, { stepCm: 2_999.6 }), { a: P(2_999, -40_000), b: P(3_000, 10_000), kind });
++      expect.soft(got, kind).toEqual(kind === 'boundary' ? ['boundary', 3_000, 0] : [kind, 2_999, 0]);
++    }
++  });
++
++  it('a corner of it that the path as laid alone touches: the step ends at the corner, not at its own end', () => {
++    for (const kind of kinds) {
++      // at x = 2 200 the path asked for passes y = 1.03, over the corner (2 200, 1); the path as laid, to (3 000, 1), passes 0.73
++      const lines = [{ a: P(1_700, -2_000), b: P(2_200, 1) }, { a: P(2_200, 1), b: P(2_700, -2_000) }].map((f): Feature => ({ ...f, kind }));
++      const v = legal(step(Math.atan2(1.4, 3_000)), ctxOf(lines, kind === 'boundary' ? { ...ribbon, bias: false } : noBias));
++      expect.soft(v.verdict === 'accept' && [v.ends, v.provisional, v.to.x, v.to.y], kind).toEqual([kind, kind === 'boundary', 2_200, 1]);
++    }
++  });
++
++  it('a line that the step runs along is not met but run beside, and refused; out through a corner of the boundary whose next side it runs along, the step ends at the corner', () => {
++    for (const kind of kinds) expect.soft(read(step(0), { a: P(2_000, 0), b: P(9_000, 0), kind }), kind).toBe('parallel');
++    const sides = [{ a: P(1_000, -50_000), b: P(2_000, 0) }, { a: P(2_000, 0), b: P(9_000, 0) }].map((f): Feature => ({ ...f, kind: 'boundary' }));
++    for (const ring of [sides, sides.map((f) => ({ ...f, a: f.b, b: f.a })).reverse()]) {
++      const v = legal(step(0), ctxOf(ring, { ...ribbon, bias: false }));
++      expect.soft(v.verdict === 'accept' && [v.ends, v.provisional, v.to.x, v.to.y]).toEqual(['boundary', true, 2_000, 0]);
++    }
++  });
++
++  it('a T is bent to its square foot, and a near miss joined at its foot, only where none stands before the foot', () => {
++    // way:3 stands 10° off square: its square foot from (0, 0) is (2 424.6, −427.5)
++    const way3 = way(P(-6_316, -50_000), P(11_316, 50_000), 'primary', 'way:3');
++    const ends = (stepCm: number, before: Feature[]): unknown => {
++      const v = legal(step(0, { stepCm }), ctxOf([way3, ...before], noBias));
++      return v.verdict === 'accept' && [v.ends, v.via, v.to.x, v.to.y];
++    };
++    const wall: Feature = { a: P(1_500, -150), b: P(1_500, -400), kind: 'reservation' };
++    expect.soft(ends(3_000, [])).toEqual(['T', 'hit', 2_424, -428]);
++    expect.soft(ends(3_000, [wall])).toEqual(['T', 'hit', 2_500, 0]);
++    expect.soft(ends(2_400, [])).toEqual(['T', 'nearMiss', 2_424, -428]);
++    expect.soft(ends(2_400, [wall])).toEqual([null, null, 2_400, 0]);
++    // a tip that the path to the foot touches as laid alone (299.7 asked, 300.05 laid at x = 1 700) stands before it too
++    const tip = [{ a: P(1_600, -900), b: P(1_700, -300) }, { a: P(1_700, -300), b: P(1_800, -900) }].map((f): Feature => ({ ...f, kind: 'reservation' }));
++    expect.soft(ends(3_000, tip)).toEqual(['T', 'hit', 2_500, 0]);
++    expect.soft(ends(2_400, tip)).toEqual([null, null, 2_400, 0]);
++  });
++
++  it('a near miss on a corner of a way: the way’s other piece, which starts at that corner, does not stand before it', () => {
++    const v = legal(step(0), ctxOf([way(P(5_000, -3_000), P(3_400, 100), 'primary', 'way:3'), way(P(3_400, 100), P(5_000, 3_200), 'primary', 'way:3')], noBias));
++    expect(v.verdict === 'accept' && [v.ends, v.via, v.to.x, v.to.y]).toEqual(['T', 'nearMiss', 3_400, 100]);
++  });
++
++  it('a way is met from one centimetre on: the way the step leaves is none it meets', () => {
++    for (const x of [0, 1]) {
++      const v = legal(step(0), ctxOf([{ ...way(P(0, -50_000), P(x, 50_000), 'primary', 'way:3') }], noBias));
++      expect.soft(v.verdict === 'accept' && [v.ends, v.to.x, v.to.y], `${String(x)}`).toEqual([null, 3_000, 0]);
++    }
++  });
+ });
+diff --git a/plat/packages/layout/test/growth/s5cd/rim.test.ts b/plat/packages/layout/test/growth/s5cd/rim.test.ts
+index 55ecb0e..3bc0e11 100644
+--- a/plat/packages/layout/test/growth/s5cd/rim.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/rim.test.ts
+@@ -151,4 +151,15 @@ describe("S5d's rim: a street of several steps keeps the part on its main road (
+     const v = from !== null && from.view === 'vertices' ? from.vertices[0] : -1;
+     expect.soft([g.k.plat(GROUND).vertices.x[v], g.k.plat(GROUND).vertices.y[v]]).toEqual([st.points[0].x, st.points[0].y]);
+   });
++
++  it('seed 24: `way:29`, a lane that the trim cuts to 2 m, stays: for their length secondaries alone are pruned (N-s8c-4)', { timeout: 240_000 }, () => {
++    const bandsCm2 = fixtureGrown(24, SMALL).run.capacity[2].check.landByBand.map((l) => l * 4);
++    const g = grownRun(flatFixture(24, SMALL), { demandOf: (k) => (k === 3 ? { bandsCm2 } : undefined) });
++    const d = g.run.capacity[2];
++    expect.soft(d.rimPrune?.refused).toEqual({});
++    expect.soft(d.rimPrune?.trimmed.find((q) => q.way === 'way:29')?.cutAt).toEqual({ x: -47_675, y: -32_253 });
++    expect.soft(d.rimPrune?.pruned.map((q) => q.way)).toEqual(['way:28', 'way:26', 'way:25', 'way:24', 'way:19', 'way:18']);
++    const st = d.rim?.streets.find((s) => s.way.id === 'way:29');
++    expect.soft([st?.way.class, st?.ends, st?.provisional, Math.round(polyLength(st?.points ?? []))]).toEqual(['lane', 'dead', false, 198]);
++  });
+ });
+diff --git a/plat/packages/layout/test/growth/s5cd/support.ts b/plat/packages/layout/test/growth/s5cd/support.ts
+index f7f1a42..578f722 100644
+--- a/plat/packages/layout/test/growth/s5cd/support.ts
++++ b/plat/packages/layout/test/growth/s5cd/support.ts
+@@ -4,7 +4,7 @@
+ import { attachIndex, createKernel, createPlat, dest, isHalfEdgeLive, outgoing, rowKey, rowsOn, type Kernel, type LatticePoint, type Plat, type PlatKey, type Stream } from '@plat/kernel';
+ import { tableView, type TableView } from '@plat/tables';
+ import { commitS3Slice, flatFixture, runS4, s3Slice, type FlatFixtureOptions, type S3Commit, type S3Slice, type S4Output, type Site } from '../../../src/index.js';
+-import type { Id } from '@plat/model';
++import type { Id, Way } from '@plat/model';
+ import type { GrowthState } from '../../../src/growth/index.js';
+ import { growthRules, growthStageLineage, type GrownStreet, type GrowthArea, type GrowthRuleOptions, type GrowthSeed, type S5cRecord } from '../../../src/growth/proposals.js';
+ import { runS5, type S5Options, type S5Run } from '../../../src/growth/capacity.js';
+@@ -284,6 +284,17 @@ export function noStrayArm(state: Pick<GrowthState, 'kernel' | 'key' | 'ways' |
+   if (stray.length > 0) throw new Error(`junction arms: ${stray.join('; ')}`);
+ }
+ 
++/**
++ * Where a grown street starts in the arena: the vertex of its `from` junction. The record's first point is the point asked
++ * for, which the insertion may have laid elsewhere (§3.6).
++ */
++export function originOf(k: Kernel, way: Way): LatticePoint {
++  const r = way.from.kind === 'junction' ? k.resolve({ role: 'junction', entity: way.from.id, ordinal: 0 }, GROUND) : null;
++  if (r === null || r.view !== 'vertices' || r.vertices.length !== 1) throw new Error(`originOf: ${way.id} has no from junction on one vertex`);
++  const { x, y } = k.plat(GROUND).vertices;
++  return P(x[r.vertices[0]], y[r.vertices[0]]);
++}
++
+ // ---- plane helpers (written here) ----------------------------------------------------------------------------------------
+ 
+ export function segDist(p: { x: number; y: number }, a: { x: number; y: number }, b: { x: number; y: number }): number {
+diff --git a/plat/packages/layout/test/growth/s5cd/trim.test.ts b/plat/packages/layout/test/growth/s5cd/trim.test.ts
+index b652b49..788a38a 100644
+--- a/plat/packages/layout/test/growth/s5cd/trim.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/trim.test.ts
+@@ -373,6 +373,13 @@ describe('the trim asks what else stands on the part it removes, just beyond the
+     expect.soft(c.rec.streets.map((s) => s.provisional)).toEqual(short ? [] : [false]);
+   });
+ 
++  it('two other chains on the part to go, 20 and 50 cm beyond the boundary: the cut lands on the nearer (N-s8c-1)', () => {
++    const c = byHand(6_500, [[-3_500, 5_020], [0, 5_020]], 5_000, null);
++    layRows(c.k, [P(3_500, 5_050), P(0, 5_050)], 'way:8', []);
++    expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 5_020]], []]);
++    expect.soft(chain(c.k, 'way:8').flat()).toContainEqual([0, 5_050]);
++  });
++
+   it("control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways", () => {
+     const c = byHand(3_250, [[0, 2_000], [3_500, 2_000]], 2_010, 'junction:2');
+     expect.soft(trimmed(c)).toEqual([{}, [['way:20', 0, 2_000]], []]);
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/bar.ts b/plat/packages/testkit/test/layout/growth-s5cd/bar.ts
+index ab6e5f7..368ea3b 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/bar.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/bar.ts
+@@ -6,7 +6,7 @@
+ // clauses); here the PR-size chunks of bar-1 … bar-4.
+ import { expect } from 'vitest';
+ import { quantile7, turnCliff, type MetricDoc } from '../../../src/metrics/index.js';
+-import { fixtureRun, measured, metricDoc } from './support.js';
++import { fixtureRun, measured, metricDoc, vertexOf } from './support.js';
+ 
+ /** One seed's bar readings. */
+ export interface BarRow {
+@@ -33,6 +33,18 @@ export function barSeed(seed: number): BarRow {
+   const doc = metricDoc(r);
+   const grown = doc.ways.filter((w) => w.grown === true).length;
+   expect(grown).toBeGreaterThan(0);
++  // Every street S5c grew is one line from the vertex of its `from` junction to the vertex of its `to`, and both junctions
++  // name it: no end is left unmarked (Q276), no line reads from its far end (Q277).
++  const lines = new Map(doc.ways.map((w) => [w.id, w.line]));
++  const arms = new Map(r.run.state.junctions.map((j) => [j.id, j.arms]));
++  for (const g of [...r.run.growth, ...r.run.capacity.flatMap((d) => (d.rim === null ? [] : [d.rim]))]) {
++    expect(g.intermediates).toEqual({});
++    for (const { way } of g.streets) {
++      const line = lines.get(way.id) ?? [];
++      expect([line[0], line[line.length - 1]], way.id).toEqual([vertexOf(r.k, way.from), vertexOf(r.k, way.to)]);
++      for (const end of [way.from, way.to]) expect(end.kind === 'junction' ? arms.get(end.id) : [], way.id).toContain(way.id);
++    }
++  }
+   const angles = measured('junction.angles', doc, 'all/p5') as number;
+   const median = measured('junction.angles', doc, 'all/median') as number;
+   const share4 = measured('junction.share4', doc) as number;
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts b/plat/packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts
+index 59c17a8..013f2f9 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/drift-grown.test.ts
+@@ -8,20 +8,18 @@ import { wayLines } from '@plat/layout';
+ import { describe, expect, it } from 'vitest';
+ import { quantile7, type MetricWay } from '../../../src/metrics/index.js';
+ import { handGrown } from './hand.js';
+-import { GROUND, measured } from './support.js';
++import { fromOrigin, GROUND, measured } from './support.js';
+ 
+ /** The drift windows of the hand area's grown streets, each read from its origin. */
+ function windows(regime: 'dense_core' | 'ribbon', seeds: readonly number[]): number[] {
+   const out: number[] = [];
+   for (const seed of seeds) {
+     const g = handGrown(regime, seed);
+-    const origin = new Map(g.rec.streets.map((s) => [s.way.id, s.points[0]]));
++    const street = new Map(g.rec.streets.map((s) => [s.way.id, s.way]));
+     const ways: MetricWay[] = [];
+     for (const l of wayLines(g.k, g.rec.streets.map((s) => s.way.id), GROUND)) {
+-      const o = origin.get(l.way)!;
+       l.runs.forEach((run, i) => {
+-        const z = run.points[run.points.length - 1];
+-        ways.push({ id: `${l.way}#${String(i)}`, class: 'secondary', line: z.x === o.x && z.y === o.y ? run.points.slice().reverse() : run.points, grown: true, organic: true });
++        ways.push({ id: `${l.way}#${String(i)}`, class: 'secondary', line: fromOrigin(g.k, street.get(l.way)!, run.points), grown: true, organic: true });
+       });
+     }
+     out.push(...((measured('growth.drift600m', { ways }) as readonly number[] | null) ?? []));
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/intermediates.test.ts b/plat/packages/testkit/test/layout/growth-s5cd/intermediates.test.ts
+index ac370da..01c6fa3 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/intermediates.test.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/intermediates.test.ts
+@@ -1,13 +1,13 @@
+-// The refusal census's R-36 (J290 / N-58: our own intermediate, verdict (a); queue Q55) on the registered plain seeds that
+-// meet it — 9, 17, 20 and 23 of the flat fixture (`flatFixture(seed)`, defaults; the bar's seeds): S5c's walk meets its
+-// own intermediates there — a dead end whose `end` junction the kernel would not mark (`W_END_UNMARKED`, once a seed)
+-// and, at 20 and 23, F-NUM's re-proposal then reject (`E_BELOW_MIN_EDGE`) on that same proposal (§5.2) — and absorbs
+-// them: S5 runs whole (`fixtureRun` throws on any refusal of S3, S4 or S5), no S5c record, no rim and no prune reports a
+-// refusal, and each intermediate is reported where it belongs — the unmarked end under the record's `intermediates`,
+-// F-NUM's rungs on their proposal in `rungs` — never in `refused`.
++// The refusal census's R-36 (J290 / N-58: our own intermediate, verdict (a); queue Q55, Q276) on the registered plain seeds
++// that meet it — 9, 17, 20 and 23 of the flat fixture (`flatFixture(seed)`, defaults; the bar's seeds): on each, one street's
++// walk stops on a last point the insertion laid elsewhere — back on the way it had just crossed (9, 17), or on the wall's
++// setback line (20, 23, where the next step is F-NUM's `E_BELOW_MIN_EDGE`, re-proposed and rejected, §5.2). S5 absorbs it:
++// it runs whole (`fixtureRun` throws on any refusal of S3, S4 or S5), no S5c record, no rim and no prune reports a refusal
++// or an unmarked end, F-NUM's rungs stand on their proposal in `rungs`, and the street ends on the vertex its last point was
++// laid on — in the T its crossing has become, or on an `end` junction of its own (`bar.ts` reads every street of the family).
+ import { describe, expect, it } from 'vitest';
+ import type { S5cRecord } from '@plat/layout';
+-import { fixtureRun } from './support.js';
++import { fixtureRun, vertexOf } from './support.js';
+ 
+ /** The seeds and what the walk meets on each (the census's harvest, c-05 c1 N-c1-4; re-measured by this round). */
+ const SEEDS: readonly { readonly seed: number; readonly fnum: boolean }[] = [
+@@ -18,42 +18,39 @@ const SEEDS: readonly { readonly seed: number; readonly fnum: boolean }[] = [
+ ];
+ 
+ describe('S5c absorbs its own intermediates on the registered plain seeds (census R-36)', () => {
+-  const tally = { unmarked: 0, rejects: 0 };
++  const tally = { crossing: 0, wall: 0, unmarked: 0, rejects: 0 };
+   for (const { seed, fnum } of SEEDS) {
+-    it(`plain seed ${String(seed)}: the stage succeeds; the unmarked end is an intermediate${fnum ? ', F-NUM rejects on its proposal' : ''}, never a refusal`, { timeout: 300_000 }, () => {
++    it(`plain seed ${String(seed)}: the stage succeeds; the moved end is named${fnum ? ', F-NUM rejects on its proposal' : ''}, never a refusal`, { timeout: 300_000 }, () => {
+       const r = fixtureRun(seed);
+       const recs: S5cRecord[] = [...r.run.growth, ...r.run.capacity.flatMap((d) => (d.rim === null ? [] : [d.rim]))];
+-      // The stage succeeds: no step refused by the kernel, no batch refused, no prune or trim refusal.
++      // The stage succeeds: no step refused by the kernel, no batch refused, no prune or trim refusal, no end unmarked.
+       for (const g of recs) {
+         expect(g.refused, `stage ${String(g.k)}'s refused`).toEqual({});
+         expect(g.batchRefused).toBeUndefined();
+-        expect(Object.keys(g.intermediates).filter((c) => c !== 'W_END_UNMARKED')).toEqual([]);
++        expect(g.intermediates).toEqual({});
+       }
+       for (const p of r.run.prune) expect(p.refused).toEqual({});
+-      // The intermediate: one dead end left unmarked, counted under `intermediates`, the street standing with a bearing.
+-      const unmarked = recs.reduce((n, g) => n + (g.intermediates['W_END_UNMARKED'] ?? 0), 0);
+-      expect(unmarked).toBe(1);
+-      const bearing = recs.flatMap((g) => g.streets.filter((s) => s.way.to.kind === 'bearing'));
+-      expect(bearing.length).toBe(unmarked);
+-      for (const s of bearing) {
+-        expect(s.ends).toBe('dead');
+-        expect(s.points.length).toBeGreaterThanOrEqual(2);
+-      }
++      // The one street whose walk stopped on a point laid elsewhere: its `to` stands there, a T on the way it had crossed
++      // or an `end` of its own on the setback line.
++      const moved = recs.flatMap((g) => g.streets).filter((s) => {
++        const at = vertexOf(r.k, s.way.to);
++        const last = s.points[s.points.length - 1];
++        return (s.ends === 'dead' || (s.ends === 'T' && s.endVia === undefined)) && (at?.x !== last.x || at.y !== last.y);
++      });
++      expect(moved.length).toBe(1);
++      const [s] = moved;
++      const j = r.run.state.junctions.find((q) => s.way.to.kind === 'junction' && q.id === s.way.to.id);
++      expect([s.ends, j?.kind, j?.arms]).toEqual(fnum ? ['dead', 'end', [s.way.id]] : ['T', 'T', [s.meets, s.way.id]]);
+       // F-NUM (§5.2): re-proposed from the next attempt stream, then rejected with its report line — on the proposal
+-      // whose street then ends unmarked.
+-      const rungs = recs.flatMap((g) => g.rungs.filter((x) => x.cause === 'F-NUM'));
+-      if (!fnum) expect(rungs).toEqual([]);
+-      else {
+-        expect(rungs.map((x) => (x.cause === 'F-NUM' ? `${x.rung} ${x.code}` : ''))).toEqual(['re_propose E_BELOW_MIN_EDGE', 'reject E_BELOW_MIN_EDGE']);
+-        const proposals = new Set(rungs.map((x) => (x.cause === 'F-NUM' ? x.proposal : -1)));
+-        expect(proposals.size).toBe(1);
+-        expect(bearing.map((s) => s.proposal)).toEqual([...proposals]);
+-      }
+-      tally.unmarked += unmarked;
+-      tally.rejects += rungs.filter((x) => x.cause === 'F-NUM' && x.rung === 'reject').length;
++      // whose street ends there.
++      const rungs = recs.flatMap((g) => g.rungs).flatMap((x) => (x.cause === 'F-NUM' ? [`${x.rung} ${x.code} ${String(x.proposal === s.proposal)}`] : []));
++      expect(rungs).toEqual(fnum ? ['re_propose E_BELOW_MIN_EDGE true', 'reject E_BELOW_MIN_EDGE true'] : []);
++      tally[fnum ? 'wall' : 'crossing'] += moved.length;
++      tally.unmarked += recs.reduce((n, g) => n + (g.intermediates['W_END_UNMARKED'] ?? 0), 0);
++      tally.rejects += rungs.filter((x) => x.startsWith('reject')).length;
+     });
+   }
+-  it('over the four seeds: four unmarked ends and two F-NUM rejects, every run whole (the census, before = after)', () => {
+-    expect(tally).toEqual({ unmarked: 4, rejects: 2 });
++  it('over the four seeds: two ends on their own crossing, two on the setback line, none unmarked, two F-NUM rejects, every run whole', () => {
++    expect(tally).toEqual({ crossing: 2, wall: 2, unmarked: 0, rejects: 2 });
+   });
+ });
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/support.ts b/plat/packages/testkit/test/layout/growth-s5cd/support.ts
+index 932df66..0c6a47a 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/support.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/support.ts
+@@ -2,8 +2,9 @@
+ // the run read back from the arena into M0-k-05's MetricDoc (every way's committed line; S5c's streets marked grown
+ // and organic; the outermost curtain wall), so M0-k-05's METRICS measure our output — one metricVersion, never a second
+ // measurement (N-08). The package is reached only through `@plat/layout` (C-0122).
+-import { attachIndex, createKernel, createPlat, type Kernel, type Plat, type PlatKey } from '@plat/kernel';
++import { attachIndex, createKernel, createPlat, type Kernel, type LatticePoint, type Plat, type PlatKey } from '@plat/kernel';
+ import { commitS3Slice, flatFixture, runS4, runS5, s3Slice, wayLines, type FlatFixtureOptions, type S5Run } from '@plat/layout';
++import type { Way } from '@plat/model';
+ import { metricById, type MetricDoc, type MetricWay } from '../../../src/metrics/index.js';
+ 
+ export const GROUND: PlatKey = { layer: 'ground', part: 0 };
+@@ -30,23 +31,41 @@ export function fixtureRun(seed: number, fx: FlatFixtureOptions = {}): FixtureRu
+   return { plat, k, run: run.value };
+ }
+ 
++/** The arena point a way's end junction stands on (null: a bearing, or a row on no single vertex). */
++export function vertexOf(k: Kernel, end: Way['from']): LatticePoint | null {
++  const r = end.kind === 'junction' ? k.resolve({ role: 'junction', entity: end.id, ordinal: 0 }, GROUND) : null;
++  if (r === null || r.view !== 'vertices' || r.vertices.length !== 1) return null;
++  const { x, y } = k.plat(GROUND).vertices;
++  return { x: x[r.vertices[0]], y: y[r.vertices[0]] } as LatticePoint;
++}
++
++/**
++ * A grown street's run, read from its origin as it grew (C-0254 (13), C-0258): the arena stores a run in either direction,
++ * and the growth-drift windows count from a line's start. That origin is its `from` junction's vertex, never the record's
++ * first point: that is the point asked for, which the insertion may have laid elsewhere (§3.6).
++ */
++export function fromOrigin(k: Kernel, way: Way, run: readonly LatticePoint[]): readonly LatticePoint[] {
++  const o = vertexOf(k, way.from);
++  if (o === null) throw new Error(`fromOrigin: ${way.id} has no from junction on one vertex`);
++  const z = run[run.length - 1];
++  return z.x === o.x && z.y === o.y ? run.slice().reverse() : run;
++}
++
+ /**
+- * The run as M0-k-05's MetricDoc: every way's committed runs, S5c's streets grown and organic, the outermost wall. A grown
+- * street's line reads from its origin, as it grew (C-0254 (13), C-0258): the arena stores a run in either direction, and
+- * the growth-drift windows count from a line's start.
++ * The run as M0-k-05's MetricDoc: every way's committed runs, S5c's streets grown and organic and read from their origin,
++ * the outermost wall.
+  */
+ export function metricDoc(r: FixtureRun, opts: { readonly arenaOrder?: boolean } = {}): MetricDoc {
+   const st = r.run.state;
+   const streets = [...r.run.growth.flatMap((g) => g.streets), ...r.run.capacity.flatMap((d) => (d.rim === null ? [] : d.rim.streets))];
+-  const origin = new Map(streets.map((s) => [s.way.id, s.points[0]]));
++  const street = new Map(streets.map((s) => [s.way.id, s.way]));
+   const cls = new Map(st.ways.map((w) => [w.id, w.class]));
+   const ways: MetricWay[] = [];
+   for (const l of wayLines(r.k, st.ways.map((w) => w.id), GROUND)) {
+-    const o = origin.get(l.way);
++    const grown = street.get(l.way);
+     l.runs.forEach((run, i) => {
+-      const z = run.points[run.points.length - 1];
+-      const line = o !== undefined && opts.arenaOrder !== true && z.x === o.x && z.y === o.y ? run.points.slice().reverse() : run.points;
+-      ways.push({ id: l.runs.length === 1 ? l.way : `${l.way}#${String(i)}`, class: cls.get(l.way) ?? 'secondary', line, grown: o !== undefined, organic: true });
++      const line = grown !== undefined && opts.arenaOrder !== true ? fromOrigin(r.k, grown, run.points) : run.points;
++      ways.push({ id: l.runs.length === 1 ? l.way : `${l.way}#${String(i)}`, class: cls.get(l.way) ?? 'secondary', line, grown: grown !== undefined, organic: true });
+     });
+   }
+   let wall: MetricDoc['wall'];

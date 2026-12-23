@@ -1,0 +1,220 @@
+M0-c-05 S9: S5's root before and after, base c9f1cf50 with S8's text. Signs: (a) W_END_UNMARKED counted; (b) a crossing on a step's own last point, the walk goes on;
+(c) a step asked for meets the stage's edge twice; (e) an X on a vertex where one of its two ways starts or stops (S5's record alone, no root moves);
+(f) another way on the vertex of a street's `end` that no junction there joins to it (S5's record alone). (d), a step that goes on from a point
+less than a centimetre before a line no street may pass, or that touches one as laid alone, (g), a street the trim leaves provisional, and (h), one whose line in the
+arena meets the edge twice, starts beyond it, ends inside it or has a crossing of its own beyond it, or one cut on its origin where another has ended: none.
+S1, S3 and S4 are equal in every run. Every way's line is equal but for the two ids in flat 66.
+
+FLAT CITY, integrated, seeds 1 to 150: the towns whose S5 root moves
+flat   6  (a) stage 1  way:48  an end at (5016, 61779); junctions 166 -> 167
+         S5 0ebb2c6f4f23dfd250088d7e21cbce15 -> 66b7fb4482b3972b8c2ef008e26f5dcb
+flat  17  (a) stage 1  way:21  an end at (-57460, -17545); junctions 139 -> 140
+         S5 42a89562361a49c8696e77ac217a5862 -> 340a29d1f639af91618fb9ca57652268
+flat  27  (a) stage 1  way:57  an end at (-44159, -48173); junctions 148 -> 149
+         S5 b1d4d86fa7c7187563e4f1b64e23d1dd -> fc02a6636fc6c8ebccdec9e9745d8ca2
+flat  29  (a) stage 1  way:58  an end at (21947, 62205); junctions 144 -> 145
+         S5 22ffe1f9713278fe6ae21f561251b686 -> b9d384881b6553b6895ac0b86cbfc467
+flat  30  (a) stage 3  way:77  an end at (-44824, -70489); junctions 146 -> 147
+         S5 a54e8bd3387abfdfe10ff52ef8864ce7 -> 7c63bd0adec461543828a0b9d9e9a309
+flat  42  (a) stage 1  way:68  its crossing with way:46, X to T at (-33929, 21949); junctions 159 -> 159
+         S5 df3e824ef8db33ab52952b00438ec516 -> 084cd11e3b98c823c8d14d8b2f977e64
+flat  45  (a) stage 1  way:18  an end at (-28542, -52896); junctions 151 -> 152
+         S5 144ac141e1066d4f57be596ce7aad439 -> 31c6f025cbe0b056816d9ee4bd9c4e8b
+flat  51  (a) stage 1  way:14  an end at (18978, 58383); junctions 149 -> 150
+         S5 fab2be5672dc13b01960e3edc8e790aa -> 6416c05244ff643442e515122ab784b6
+flat  66  (c) stage 3  one step more, from (-75637, 26106), ends in a bay of the edge, is trimmed and pruned; way:78, way:79 are now way:79, way:80; the same lines and junction places
+         S5 5268d056e739ebc67814e4fb8c90cce3 -> 83aedac8d964604538d136793d94e6e6
+flat  73  (a) stage 1  way:68  an end at (-62048, -3715); junctions 154 -> 155
+         S5 33f9ef08642c9cb33dd2c663cf35039d -> 4a17bb1047b094d680243d97cbadefcc
+flat  82  (a) stage 3  way:81  an end at (-43204, -77632); junctions 146 -> 147
+         S5 19687c684494835e6d8c04d4402c4072 -> e2053b7f4f47b8e97a9bcc4daa847281
+flat  83  (b) stage 1  way:66  its crossing with way:40, a new X at (-38432, -28141); junctions 152 -> 153
+         S5 905a2edca9c46890929bd0af1a20a8f8 -> 04dcf5882be43ab9a34149ce0ce9fb2f
+flat  85  (a) stage 1  way:21  an end at (-20895, 54642); junctions 143 -> 144
+         S5 22dd0fe5c236fa0ed61842809be4eea4 -> 025fe1b9cb81ef94551549ac9431b2d3
+flat 104  (a) stage 1  way:66  an end at (-60781, 17453); junctions 142 -> 143
+         S5 fa4292e11af481342a3346b19b7743a1 -> 96a17e59c2dce9377b7069fd0f369e92
+flat 108  (a) stage 3  way:76  an end at (-85790, -25737); junctions 136 -> 137
+         S5 4a450b386d03784bb39c4eaf69eec60f -> 53b2e4423d348b7b321893f63c5b21a4
+flat 118  (a) stage 1  way:58  a T with way:71 at (-17449, 37459); junctions 157 -> 158
+         S5 e70e70476a9b39fedababb6406b6a3b8 -> 53f426a8c42ff0ca48b12f6353292b60
+flat 145  (a) stage 1  way:47  its crossing with way:16, X to T at (-27868, -25682); junctions 150 -> 150
+         S5 9b4bc9b695e05ab7afc880a9515f7479 -> 8180e02d0b246f8fcecaa3f7d9aac644
+flat 147  (a) stage 1  way:65  an end at (-21419, 56898); junctions 148 -> 149
+         S5 5341424979968243185ffd1d6852a1b8 -> dea075db1d722b88f144fbaa1ee62a7d
+flat 145  (e) stage 1  way:69's first vertex lies on way:16 at (-27868, -25682), X to T; the record alone, S5's root as above
+flat 148  (e) stage 1  way:65 crosses way:21 on way:21's tip at (8792, 23469), X to T; the record alone, S5's root 74cd0d9c93a670787489a5e3a9c86c9d
+flat  17  (f) stage 1  way:17 and way:32 both stop on the setback line's vertex (13338, 58683): junction:123, an end, to a T of the two; the record alone, S5's root as above
+
+RIVER CITY, integrated, seeds 1 to 6
+river   1  (a) stage 1  way:51  its crossing with way:21, X to T at (-6928, -51722); junctions 157 -> 157
+         S5 c7f6113f58481a4c813038f392a71c8a -> fe6d7bed220ae8e703721dd9d80e4935
+river  2  equal  S5 f32a5e08b16a0dcf6b0ea60ab037086f
+river  3  equal  S5 c72f597d2e43057013ff9333c3f8ec27
+river  4  equal  S5 d5cbe1b3a053dcbf4488b166ca7611a8
+river   5  (a) stage 1  way:38  its crossing with way:60, X to T at (-23589, 33443); junctions 162 -> 162
+         S5 9e0bb1fa07515dc361ae6ffccf2c61a3 -> 402a98f2270e41ab3f09506afde46c13
+river  6  equal  S5 9d741950ac14837f44dc51ddedf3cda2
+
+THE REGISTERED PLAIN RUNS (seeds 1 to 24; 900 ha and small, seeds 1 to 10 each): four move, no root of a stage is written there
+plain   9  (a) stage 1  way:67  asked (9527, -50116), stands (9518, -50112): its crossing with way:44, X to T
+plain  17  (a) stage 1  way:62  asked (28745, 4115), stands (28729, 4110): its crossing with way:24, X to T
+plain  20  (a) stage 1  way:49  asked (14736, -62347), stands (14739, -62350): an end
+plain  23  (a) stage 1  way:34  asked (-20437, 56646), stands (-20443, 56653): an end
+(outside them) plain 30  (a)  way:38  asked (-33795, 54789), stands (-33817, 54799): an end
+
+THE STAGES AFTER S5, on the tree with this round: every town above commits; no refusal, no bug, no provisional way, no loose arm
+flat   6  S6 ff9e8b069ed8e0749eb703e625e0faa6
+flat  17  S6 edc9353166a72553a2f62dcce4c3db97  S8 055f862062affd1e7203c994d49024b1
+flat  27  S6 2cc66102ba2e96950930b7fb8b747bbe
+flat  29  S6 238765663074c2663eb99a0125650cf3
+flat  30  S6 0d39296d245504d244b639d3211050f4
+flat  42  S6 d256315a928c362b32c8a43160fe8c46  S8 590c918fc4836669d6181fb70e608798
+flat  45  S6 3c62692a986e7b943ce6499e1c693696
+flat  51  S6 cc0cab93b1bfa930350c0b7eab97624c
+flat  66  S6 5f006271fe5c99a33d35996ceb529511
+flat  73  S6 b1350b6ed6fcfc01f634dd6df1195977
+flat  82  S6 46a1239ae5aa343030b784bf4b8b804c
+flat  83  S6 077669bbeb284630c0a957b56281b719
+flat  85  S6 3c11ee75241970220e60c6c03b432167
+flat 104  S6 01a2df40c60feb67f9ea594eb83e1e06
+flat 108  S6 9522ed09db1cb161bcb52e6dbbcd35a3
+flat 118  S6 d6bb04eba9d5592a1a76718ec6dcd9cc  S8 015ce19f9074deecef1c24f32ce7b238
+flat 145  S6 f0f73ee91784c7d2e25a7b8d933f0737  S8 ea33934aa781a7223d5af14f2574b172
+flat 147  S6 0ddd46ba6e81b459d391bdb1c4365ffc
+flat 148  S6 fd3ca8282b8277b31d0dd1b266548cc2
+river   1  S6 c8b8bcf0d3674f87f570b7141564a94e
+river   5  S6 c2240a894bfa6e9129ada41fa1a0be45
+
+THE OTHER 131 FLAT TOWNS: S5's root and S5's whole record equal before and after
+flat   1  S5 ad4a108e42a5bfffc126fa8bb46675df
+flat   2  S5 4b84bb506b89c9099810ab2b036a5149
+flat   3  S5 bddd7268f1e68063a8243c3852450714
+flat   4  S5 3a58a505d5f1ab12f0996115347dbae4
+flat   5  S5 4013661b09284cb3b9097454f656a118
+flat   7  S5 2ded3919e2cd4fab58199e585bf3b356
+flat   8  S5 864f05a460f55537e8f7d5b42b11ca15
+flat   9  S5 42931418dac68243ffbd12cb9dc086b1
+flat  10  S5 5db8b11d8115b44e26486843a612f2e9
+flat  11  S5 4927f7d6110ae51de856389cf61602bc
+flat  12  S5 61e4b0a79c3205115c96202512279541
+flat  13  S5 dcd7661117fdd040b05137c9146bc27b
+flat  14  S5 83990ddef21a1489bf881ad88ec4e5b7
+flat  15  S5 6eee6de86f98b7dd012f337cf08d5b3f
+flat  16  S5 ac0361c0b899e15fc730613f5c8c291e
+flat  18  S5 23cf4890a74d9c02aee131e9c41d0fc6
+flat  19  S5 3b2b38eca8a416eb8c9c993a789bce56
+flat  20  S5 432f9aeab0ded9a72ccb680321e843e0
+flat  21  S5 d16da5d48cf39da37be7f6ff539fa86f
+flat  22  S5 8846217150bb17b447f399a2a6d96676
+flat  23  S5 28428121d3bb89a01ae7b7e676c4be99
+flat  24  S5 71a706eb7e97943edbe5e4d06bd3ebf8
+flat  25  S5 03195ec5e91936c6887dfc2e2adc9210
+flat  26  S5 1f97a0adb54a9dd2224d7e8b94024dee
+flat  28  S5 af5aab291cca2f8150dc63e257349b26
+flat  31  S5 87e23b2d90c48d45d5566c3d4518d647
+flat  32  S5 2fbff7c2fc91b058b40f5f0d99742457
+flat  33  S5 572c7301a5c7ec057c0ab9c0d43fb578
+flat  34  S5 82589710447e0cb0bcdba7db1baf6e5b
+flat  35  S5 0aa4d163c2aff6b7c5450ba9c5a925f2
+flat  36  S5 dcb5aacef5715f590d9d6d10b235264f
+flat  37  S5 c543aba94f1ef9d73daa409f71573250
+flat  38  S5 6c53d288b7a5d3186c659cdec5c40a10
+flat  39  S5 67747cbbfd6bf294c55a346c1b3ab089
+flat  40  S5 a08386503c85854762fc231ba959b997
+flat  41  S5 2a9c78b4a70846503a646da491896fcd
+flat  43  S5 c782ac8f002eb0362d6c67c8d0249f50
+flat  44  S5 6393aaef7b2002c21f05bc9c3b2bab9d
+flat  46  S5 1cad546801f8c81da11de794e7bb4db4
+flat  47  S5 55198320e6b8692f7b4be9e2da65e5b5
+flat  48  S5 c43fb41bd927d3af2e708c60fe30c8b6
+flat  49  S5 ddaeafa51addc50641f0be7d8bfca0de
+flat  50  S5 ceaf0df712e9f83773b972378b52f348
+flat  52  S5 591db30a59dccb15a076ef30292aa3e1
+flat  53  S5 4f23ba32e85aca0aeaf723961343d1bf
+flat  54  S5 38d58831e1dfaeaf8ec5dbb58afeb444
+flat  55  S5 fb15895ab054e9b438fe9bfcdeffcfda
+flat  56  S5 5002cd04a4fb3c9b0d388d29321a9d44
+flat  57  S5 7adf650cd253c5c2eaf0abc0d97f6ecd
+flat  58  S5 089436471c0caa24c332efae6848be48
+flat  59  S5 7a3dfcaea3a013a26020039ceb6da52e
+flat  60  S5 d5f65c65e1106050c4dabd85b20d1a76
+flat  61  S5 1468793add86f04b10667cd0c13c17ef
+flat  62  S5 543d4683bf85693aaaa258e7daed7e92
+flat  63  S5 2a4b4de631dbb891592772cf703b4d8c
+flat  64  S5 a83b09432354d7c9ec435ac470d65f7b
+flat  65  S5 4215f646614d6c8b85a447d2be8e3043
+flat  67  S5 9e450ddf4057b0136eb81e38b5edcc89
+flat  68  S5 68ce6caff6ecbdd4b4f9c492e2a5395b
+flat  69  S5 b0ba21331a91c341aeaee95e43af52f7
+flat  70  S5 49bf4bd1b734117019d964ca3d1e90e9
+flat  71  S5 fffcf65ca3e9fffc9c48a0fca3827dc0
+flat  72  S5 5cb465343e8b8657b09252807a126e04
+flat  74  S5 4aae7e880b3a11f83ac30b0e09c17a3d
+flat  75  S5 dd6bfa0fec5b4732f3f90d3f226c7aea
+flat  76  S5 5221c411d8ea1a3b0a0484736454d429
+flat  77  S5 14f07e972ffc410476d610739fae2920
+flat  78  S5 ab476b5db756df515919a6570358b477
+flat  79  S5 55003503c19dbf195fc9c51e7b8469e8
+flat  80  S5 dd4b95c737e3d8a0bf8b40be3e52d3f8
+flat  81  S5 8c3bde07c77cd9f3e809a037e70293ce
+flat  84  S5 902bec2a835f20e8d48a45a725dc5ba7
+flat  86  S5 a13e6b15d109789d7c6979ffcd2bae75
+flat  87  S5 516d4230abbbb2d9b1c3fb5b5ede72e2
+flat  88  S5 0c8c02776f66923cf53eb09066cdd6e8
+flat  89  S5 b62ecf4e57dfe4bab64de7571b497259
+flat  90  S5 1e76999ac031b79d6d8f6a9aa3303f61
+flat  91  S5 b1c61279bba79af966b15af3718e3613
+flat  92  S5 04abefc798db55283d3d23440e16cfdb
+flat  93  S5 0b1e5e9dad069f9a77b3557fe7d65a85
+flat  94  S5 35bac78a0add3c30adb8e6ad1a158164
+flat  95  S5 d436ac5e365790cbea9132909c6e2aee
+flat  96  S5 8c83a0eae5a469045eb5abd77895978b
+flat  97  S5 be4238876234651847f61e0ef9568c00
+flat  98  S5 8a2b9c8a46063b3449d68d175bda89da
+flat  99  S5 13eb7969c943b6e3c60b7718b944ddfe
+flat 100  S5 eb73c569f659cb54e48e07aa59f07b65
+flat 101  S5 84834f1076628c6dedd1b542447ffe14
+flat 102  S5 a6808a7c245086b1940d15e471cb0c1e
+flat 103  S5 94b961d0d0dde2b2fd4ef49ac3176f2a
+flat 105  S5 c187469938319b3f69bdab2ba27a1a39
+flat 106  S5 c53e8036e738289e201f196017a894bb
+flat 107  S5 e7e14606bc9fe8efd4de98894e36ca69
+flat 109  S5 61a4c0a9bd33be11d76582c8b44b8e8b
+flat 110  S5 10243ac97ec8c02db6a03b264c3911d4
+flat 111  S5 261e102e34944f708881099612845c42
+flat 112  S5 e228c981f0963c1511072e40dd22d4e6
+flat 113  S5 483f287900af45d729f4ba3f96287344
+flat 114  S5 4c7932e4509506148d99080a9d4f9ba5
+flat 115  S5 adf2ffd5adb28277b93bfa7e4f3999c2
+flat 116  S5 f6991453a4072170eec0a9f1983f410a
+flat 117  S5 53e01cec2701db5f2f52b5bbd05ef162
+flat 119  S5 55fa40a8665149c31c0056b71b8087d3
+flat 120  S5 91c68f28a711612641426255a3a908e4
+flat 121  S5 2d6dde007ce924b0cfa36f629aafbe97
+flat 122  S5 51ec5c089e65699fc22d9a268b5cabba
+flat 123  S5 321e64f4c5260ec6be3a9e6a2f2df7ec
+flat 124  S5 b2ec4c00989d5601e3d8b4245ead9408
+flat 125  S5 f14cb67ad87daa0bf5431e962c3ed7c7
+flat 126  S5 1c2a12f2f7d9a9d38cd0f7c275547943
+flat 127  S5 6f525d184b923e48bd066884cd7920d9
+flat 128  S5 9113220268c03a8d7b2523396d8dd666
+flat 129  S5 4a8df2122c51b219c649d5df434f9bd8
+flat 130  S5 c4f944b48ebe5975f0884f1721020adc
+flat 131  S5 c055fb1058178631940bdf55e2e9d053
+flat 132  S5 a66b4395ef1cc0deb27e4560c2e4aa11
+flat 133  S5 52a3230030eb6d7b9864889e9b07e43a
+flat 134  S5 22ab2ac9719432c09b2e887947741856
+flat 135  S5 b89992b21693019b42bcdcd062ca5ac5
+flat 136  S5 4f12d39b1462d3906ceedf6935374200
+flat 137  S5 11101907af710fba4cf507ab289e32b8
+flat 138  S5 8a884d058a704eaaec7e0a0421d9df09
+flat 139  S5 e814bc6b6086745b0f39c69269c5755a
+flat 140  S5 d36979ceed6eef1d42a23601a0aed868
+flat 141  S5 8e92e9ef00c01ed3645a0e9c771f9009
+flat 142  S5 580edc532e694e50d2e2c31b019cac65
+flat 143  S5 1ce23fb8d9bd715b79e6162662efe35e
+flat 144  S5 794d0b6ccc3040eb9487f199bab39ba2
+flat 146  S5 505dd00f174b2533b103bd078973fb0a
+flat 149  S5 2092fa44cd8a9e466f90af1188dc2fa8
+flat 150  S5 85ce4a2b28410268e859bf6fb8c13875
