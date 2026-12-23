@@ -106,29 +106,27 @@ describe('the tolerant second reading validates what the strict reading could no
     }
   });
 
-  it('one work law for both readings: the tolerant reading runs under what the strict one left (E_WORK_LIMIT never exceeded twice over)', () => {
-    // the strict reading runs as it is; the tolerant reading's every event is left unresolved (the work-limit hook), so it
-    // stops at the law less the strict reading's events — the face's downgrade then carries the strict reading's failure
-    let runs = 0;
-    const r = runSkeleton([RIVER], 'spine', {}, {
-      skipResolution: (events) => {
-        if (events === 1) runs += 1;
-        return runs >= 2;
-      },
-    });
+  it('one work law for every reading: the tolerant reading runs under what the strict one left, less the last one’s quarter', () => {
+    // the strict reading runs as it is; every event of the later readings is left unresolved (the work-limit hook), so
+    // the tolerant one stops at its bound, the coalescing one finds nothing left under it and does not run, and the last
+    // stops at the law — the face's downgrade then carries the strict reading's failure
+    const { r, spent } = burn([RIVER], 'spine', [2, 3, 4]);
     if (!r.ok || r.value.kind !== 'downgrade') throw new Error('expected a downgrade');
     expect(r.value.cause.code).toBe('validator');
     // the law's floor of the cleaned ring; the queue charges the event that reaches it, once
-    expect(r.value.events).toBe(law(readings([RIVER], 'spine').graph) + 1);
+    const limit = law(readings([RIVER], 'spine').graph);
+    expect(spent).toEqual([spent[0], limit - limit / 4 - spent[0], limit / 4 - 1]);
+    expect(r.value.events).toBe(limit + 1);
   });
 });
 
-// M0-a-11, hardening round S8 (Q197 (b); N-s7c-1): the test above exhausts the law in the second reading only, so a
-// third reading run under a fresh law (`limit` where the loop passes `limit − spent`) went unseen. The tests below burn
-// the law in the THIRD reading, `coalescing`, through the same `skipResolution` hook: the first two readings run to their
-// end and fail the validator, and every event of the third is charged and left unresolved, so it stops at what the first
-// two left. The face's downgrade then carries the first reading's `validator` cause, and its `events` are the law plus
-// the one event that reaches it — never more (a fresh law would charge the first two readings' events again on top).
+// M0-a-11, hardening rounds S8 (Q197 (b); N-s7c-1) and S9 (Q221): the readings share one work law, §3.8's 4 · (n + r) + 64
+// or a caller's larger one. The tests below burn it in a chosen reading through the `skipResolution` hook: every event of
+// that reading is charged and left unresolved, so it stops at its bound. The strict reading has the whole law and its
+// E_WORK_LIMIT; the tolerant and the coalescing ones run under the law less a quarter of its FLOOR (n + r + 16) less what
+// is spent, and one that reaches that bound, or finds nothing left under it, passes on to the next; the last, `fine`, runs
+// under all that is left. A reading that meets its bound is charged the one event that reaches it, which the hook does not
+// see. A face lost by every reading carries the first one's `validator` cause and never more than the law + 1 events.
 
 /** The law the service runs a face under: the E_WORK_LIMIT cause of a first reading whose every event is left unresolved. */
 function lawOf(rings: LatticePoint[][], use: SkeletonUse): number {
@@ -138,74 +136,109 @@ function lawOf(rings: LatticePoint[][], use: SkeletonUse): number {
 }
 
 /**
- * Runs the service with the third reading's every event left unresolved (and the first two readings' finished output
- * passed to `corrupt` when given); returns the result and the last event count each reading's queue handed to the hook
- * (a reading's count starts at 1, so each `events === 1` opens the next reading): a reading that ran to its end spent
- * exactly that; the third, stopped at the law, one event more (the one that reaches it, charged and not handed over).
+ * Runs the service with every event of the runs in `burnt` left unresolved (1 the first run; `corrupt`, when given, is
+ * applied to the first `corrupted` finished outputs) and returns the result with the last event count each run's queue
+ * handed to the hook (a run's count starts at 1, so each `events === 1` opens the next): a run that ended by itself spent
+ * exactly that, a burnt one, stopped at its bound, one event more.
  */
-function burnThird(rings: LatticePoint[][], use: SkeletonUse, corrupt?: (nodes: RawNode[], arcs: RawArc[]) => void): { r: ReturnType<typeof runSkeleton>; spent: number[] } {
+function burn(rings: LatticePoint[][], use: SkeletonUse, burnt: readonly number[], opts: { maxEvents?: number } = {}, corrupt?: (nodes: RawNode[], arcs: RawArc[]) => void, corrupted = 0): { r: ReturnType<typeof runSkeleton>; spent: number[] } {
   const spent: number[] = [];
   let finished = 0;
-  const r = runSkeleton(rings, use, {}, {
+  const r = runSkeleton(rings, use, opts, {
     skipResolution: (events) => {
       if (events === 1) spent.push(0);
       spent[spent.length - 1] = events;
-      return spent.length >= 3;
+      return burnt.includes(spent.length);
     },
     finished: (nodes, arcs) => {
       finished += 1;
-      if (corrupt !== undefined && finished <= 2) corrupt(nodes, arcs);
+      if (corrupt !== undefined && finished <= corrupted) corrupt(nodes, arcs);
     },
   });
   return { r, spent };
 }
 
-describe('one work law for all three readings: the third runs under what the first two left (hardening round S8; Q197 (b), N-s7c-1)', () => {
-  it('a face of the reported spike class (multi-1#1383): the strict and tolerant readings fail the validator, the third burns the rest of the law', () => {
-    const DATA: { reported: { name: string; uses: SkeletonUse[]; rings: number[][]; cause: Partial<Record<SkeletonUse, { check: string; detail: string }>> }[] } = JSON.parse(
+/** An interior node with no arc: a finished output corrupted by it fails the validator's topology check. */
+const loose = (nodes: RawNode[]): void => void nodes.push({ x: 300, y: 300, t: 250 });
+
+/** The L of downgrade.test.ts: n = 6, r = 1, so §3.8's floor is 4 · 7 + 64 = 92 and its quarter 23. */
+const L_SHAPE = [pt(0, 0), pt(2_000, 0), pt(2_000, 500), pt(500, 500), pt(500, 2_000), pt(0, 2_000)];
+
+describe('one work law for all four readings (hardening rounds S8 and S9; Q197 (b), N-s7c-1, Q221)', () => {
+  it('a face of the spike class (multi-1#1383): the third reading, burnt, stops a quarter short of the law, and the last validates', () => {
+    const DATA: { cured: { name: string; uses: SkeletonUse[]; rings: number[][]; cause: Partial<Record<SkeletonUse, { check: string; detail: string }>> }[] } = JSON.parse(
       readFileSync(new URL('./spike-class.json', import.meta.url), 'utf8'),
     );
-    const face = DATA.reported.find((f) => f.name === 'multi-1#1383');
+    const face = DATA.cured.find((f) => f.name === 'multi-1#1383');
     if (face === undefined) throw new Error('spike-class.json: no multi-1#1383');
     const rings = face.rings.map((flat) => ring(flat));
     for (const use of face.uses) {
       const limit = lawOf(rings, use);
-      const { r, spent } = burnThird(rings, use);
-      if (!r.ok || r.value.kind !== 'downgrade') throw new Error(`${use}: expected a downgrade, got ${JSON.stringify(r).slice(0, 300)}`);
-      // which reading spends what: the strict and the tolerant readings their whole runs (each ended short of the law),
-      // the third what they left — the hook sees each of those events — plus the one event that reaches the law, which
-      // the queue charges and stops at without handing it to the hook
-      expect(spent.length).toBe(3);
-      const [strict, tolerant, third] = spent;
+      const kept = limit / 4;
+      const { r, spent } = burn(rings, use, [3]);
+      expect(spent.length).toBe(4);
+      const [strict, tolerant, third, last] = spent;
       expect(strict).toBeGreaterThan(0);
       expect(tolerant).toBeGreaterThan(0);
-      expect(strict + tolerant).toBeLessThan(limit);
-      expect(third).toBe(limit - strict - tolerant);
-      // the first reading's cause (spike-class.json's, the face's downgrade without the hook), the law's events
-      expect(r.value.cause).toEqual({ code: 'validator', ...face.cause[use] });
-      expect(r.value.events).toBe(limit + 1);
-      expect(r.value.events).toBeLessThanOrEqual(limit + 1);
-      expect(r.warnings).toEqual([{ code: 'W_DOWNGRADE', count: 1 }]);
+      expect(third).toBe(limit - kept - strict - tolerant);
+      if (!r.ok || r.value.kind !== 'skeleton') throw new Error(`${use}: expected a skeleton, got ${JSON.stringify(r).slice(0, 300)}`);
+      expect(validateSkeleton(r.value).ok).toBe(true);
+      expect(r.value.events).toBe(limit - kept + 1 + last);
+      // the last burnt too: it stops at the law, and the downgrade carries the first reading's cause (the fixture's)
+      const all = burn(rings, use, [3, 4]);
+      if (!all.r.ok || all.r.value.kind !== 'downgrade') throw new Error(`${use}: expected a downgrade, got ${JSON.stringify(all.r).slice(0, 300)}`);
+      expect(all.spent).toEqual([strict, tolerant, third, kept - 1]);
+      expect(all.r.value.cause).toEqual({ code: 'validator', ...face.cause[use] });
+      expect(all.r.value.events).toBe(limit + 1);
+      expect(all.r.warnings).toEqual([{ code: 'W_DOWNGRADE', count: 1 }]);
     }
   });
 
-  it('a face the strict reading validates, its first two readings’ finished output corrupted (the validator-failure hook): the same law', () => {
-    // the L of downgrade.test.ts: n = 6, r = 1, so §3.8's floor 4 · 7 + 64 = 92
-    const L = [pt(0, 0), pt(2_000, 0), pt(2_000, 500), pt(500, 500), pt(500, 2_000), pt(0, 2_000)];
-    const limit = lawOf([L], 'roof');
+  it('a face the strict reading validates, its first two readings’ finished output corrupted (the validator-failure hook): the same bounds', () => {
+    const limit = lawOf([L_SHAPE], 'roof');
     expect(limit).toBe(skeletonEventLimit(6, 1));
     for (const use of USES) {
-      // an interior node with no arc: the first two readings fail the validator's topology check
-      const { r, spent } = burnThird([L], use, (nodes) => void nodes.push({ x: 300, y: 300, t: 250 }));
+      const { r, spent } = burn([L_SHAPE], use, [3, 4], {}, loose, 2);
       if (!r.ok || r.value.kind !== 'downgrade') throw new Error(`${use}: expected a downgrade, got ${JSON.stringify(r).slice(0, 300)}`);
-      expect(spent.length).toBe(3);
-      const [strict, tolerant, third] = spent;
+      expect(spent.length).toBe(4);
+      const [strict, tolerant, third, last] = spent;
       expect(strict).toBeGreaterThan(0);
       expect(tolerant).toBeGreaterThan(0);
-      expect(third).toBe(limit - strict - tolerant);
+      expect(third).toBe(limit - 23 - strict - tolerant);
+      expect(last).toBe(22);
       expect(r.value.cause).toMatchObject({ code: 'validator', check: 'topology' });
       expect(r.value.events).toBe(limit + 1);
     }
+  });
+
+  it('the last reading runs under all that the first three left: their outputs corrupted, its every event unresolved', () => {
+    const limit = lawOf([L_SHAPE], 'roof');
+    for (const use of USES) {
+      const { r, spent } = burn([L_SHAPE], use, [4], {}, loose, 3);
+      if (!r.ok || r.value.kind !== 'downgrade') throw new Error(`${use}: expected a downgrade, got ${JSON.stringify(r).slice(0, 300)}`);
+      expect(spent.length).toBe(4);
+      const [strict, tolerant, third, last] = spent;
+      expect(last).toBe(limit - strict - tolerant - third);
+      expect(last).toBeGreaterThan(limit / 4);
+      expect(r.value.cause).toMatchObject({ code: 'validator', check: 'topology' });
+      expect(r.value.events).toBe(limit + 1);
+    }
+  });
+
+  it('a middle reading that meets its bound passes on: the tolerant one burnt, the coalescing one does not run and the last validates', () => {
+    const { r, spent } = burn([L_SHAPE], 'spine', [2], {}, loose, 1);
+    if (!r.ok || r.value.kind !== 'skeleton') throw new Error(`expected a skeleton, got ${JSON.stringify(r).slice(0, 300)}`);
+    expect(r.warnings).toEqual([]);
+    expect(spent.length).toBe(3);
+    expect(spent[1]).toBe(92 - 23 - spent[0]);
+    expect(r.value.events).toBe(92 - 23 + 1 + spent[2]);
+  });
+
+  it('under a caller’s larger law the last reading’s share is still a quarter of the floor', () => {
+    const { r, spent } = burn([L_SHAPE], 'spine', [2, 3, 4], { maxEvents: 501 }, loose, 1);
+    if (!r.ok || r.value.kind !== 'downgrade') throw new Error(`expected a downgrade, got ${JSON.stringify(r).slice(0, 300)}`);
+    expect(spent).toEqual([spent[0], 501 - 23 - spent[0], 22]);
+    expect(r.value.events).toBe(502);
   });
 });
 

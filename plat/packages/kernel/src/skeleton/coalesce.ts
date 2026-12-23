@@ -61,8 +61,8 @@ function fit(L: Lines, lines: readonly number[], px: number, py: number, pt: num
   return [px + qx.value, py + qy.value, pt + qt.value];
 }
 
-/** Does (x, y, t) lie within the height tolerance of every line, and within 1 cm of every node it replaces? */
-function holds(L: Lines, lines: readonly number[], nodes: readonly RawNode[], members: readonly number[], x: number, y: number, t: number): boolean {
+/** Does (x, y, t) lie within the height tolerance of every line, and within the radius of every node it replaces? */
+function holds(L: Lines, lines: readonly number[], nodes: readonly RawNode[], members: readonly number[], radius: number, x: number, y: number, t: number): boolean {
   if (!(t > 0)) return false;
   for (const g of lines) {
     const h = L.nx[g] * x + L.ny[g] * y - L.c[g] - t;
@@ -70,21 +70,22 @@ function holds(L: Lines, lines: readonly number[], nodes: readonly RawNode[], me
   }
   for (const m of members) {
     const q = nodes[m];
-    if (!((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) <= COALESCE_CM * COALESCE_CM)) return false;
+    if (!((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) <= radius * radius)) return false;
   }
   return true;
 }
 
 /**
  * The coalesced graph, or null when nothing merges (or a merge would join two arcs). Nodes 0 … n − 1 (the input
- * vertices) keep their indices; the other nodes are renumbered in their first order.
+ * vertices) keep their indices; the other nodes are renumbered in their first order. `radius` bounds both the cluster and
+ * the merged node's distance to its members: §3.8's 1 cm, or less where the fine reading asks for it (skeleton.ts).
  */
-export function coalesce(g: RawGraph, n: number, L: Lines): RawGraph | null {
+export function coalesce(g: RawGraph, n: number, L: Lines, radius: number = COALESCE_CM): RawGraph | null {
   const { nodes, arcs } = g;
   const near = (a: number, b: number): boolean => {
     const dx = nodes[a].x - nodes[b].x;
     const dy = nodes[a].y - nodes[b].y;
-    return dx * dx + dy * dy <= COALESCE_CM * COALESCE_CM;
+    return dx * dx + dy * dy <= radius * radius;
   };
   const short: number[] = [];
   for (let k = 0; k < arcs.length; k += 1) {
@@ -153,8 +154,8 @@ export function coalesce(g: RawGraph, n: number, L: Lines): RawGraph | null {
     my *= w;
     mt *= w;
     const f = fit(L, facesOf[r], mx, my, mt);
-    if (f !== null && holds(L, facesOf[r], nodes, ms, f[0], f[1], f[2])) merged.set(r, { x: f[0], y: f[1], t: f[2] });
-    else if (holds(L, facesOf[r], nodes, ms, mx, my, mt)) merged.set(r, { x: mx, y: my, t: mt });
+    if (f !== null && holds(L, facesOf[r], nodes, ms, radius, f[0], f[1], f[2])) merged.set(r, { x: f[0], y: f[1], t: f[2] });
+    else if (holds(L, facesOf[r], nodes, ms, radius, mx, my, mt)) merged.set(r, { x: mx, y: my, t: mt });
   }
   if (merged.size === 0) return null;
   // renumber: the input vertices first, then each kept node or merged cluster at its first member

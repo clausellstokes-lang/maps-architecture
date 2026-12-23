@@ -865,3 +865,182 @@ The closing checker's notes. No row here fails the round (N-45, J180). The verdi
 | id | observation | suggested handling | milestone |
 |---|---|---|---|
 | N-s8c-1 | **The new header says "a reflex vertex's splits"; the queue reads straight vertices too.** `engine.ts`'s candidate loop reads every live vertex with `k <= 0` (`if (!v.alive \|\| !(v.k <= 0)) continue;`), so a straight vertex (k = 0) gathers split candidates under the same `c.t > bt + eps` look-ahead; the loop's own comment says "each reflex or straight vertex's first reach of an edge". The header's mechanism (running minimum, one hit per vertex, the join test) is otherwise what the code does (comment-free print and kernel bundle 7be9532b… unchanged). Comment-only; nothing reads it. | Say "a reflex or straight vertex's splits" when the header is next touched (Q197 (a)'s round). | M4 |
+
+## Hardening round S9 (build/M0-a-11-fix-s9, 2026-12-22): the builder's row-by-row outcome (J237 (2), J264, J290 / N-58; Q221, Q197 (a), N-s8c-1; J835, J850)
+
+The round's three lines are queue rows Q221 (the water face loses its medial line on about one town in nine) and Q197 (a)
+(round S7's reported classes (2), (3), (4)), with N-s8c-1's one word. The builder started from the session's own diagnosis
+and prototype (`docs/validation/spec-a11-s9-2026-12-22/`, named in the brief under rule (8)), read every line of it against
+the round's entry, and answers for what stands here. Mutants and probes ran in the lane mirror
+`/home/user/maps-scratch/waves/selfcheck-build-M0-a-11-fix-s9/plat` (a `cp -a` of `plat/` taken before any edit; `find … -type l
+-lname '/home/user/maps-architecture*'` printed nothing; `realpath` of `packages/layout/node_modules/@plat/kernel` and
+`bench/node_modules/@plat/kernel` inside the mirror), which keeps the head's `src/skeleton` beside the round's, so every
+figure below is head against tree in one process, whole results compared by digest.
+
+### Rows
+
+| line | outcome | evidence | pins |
+|---|---|---|---|
+| LINE 1 — Q221, Q197 (a) class (4) / N-s7-3: events that do not coincide are joined | **FIXED** (a declared shift) | `engine.ts`: a fourth reading, `fine`: the strict one with (a) `eps` a constant 1e-7 cm, (b) no near-miss rule, (c) a fold taking both neighbours only where they coincide within `eps`. `skeleton.ts`: `['strict', 'tolerant', 'coalescing', 'fine']`; the two middle readings run under the law less a quarter of its floor (n + r + 16) less what is spent, and one that meets that bound, or finds nothing left under it, passes on; the strict reading keeps the whole law and its `E_WORK_LIMIT`. The law does not grow. No line of the three earlier readings changes value. | `fineclass.test.ts` with `fine-class.json`: (i) the three rivers, relief-60 coarse 321's (iv) and relief-3000 coarse 285's perturbed copy (ii), each for every use, by digest; the harness's river of seed 7 in `spike-class.json` `cured`, and through `runEngine` in `fine` alone, coalesced within 1 cm and valid with no crossing undone; (iii) spike-2#1510, holed-slab-2#1318, spike-1#249 on `runEngine` alone; (v) relief-60 coarse 280 at the origin, 40 km away and at the lattice's far corner, started elsewhere, reversed, mirrored, turned a quarter. `tolerant.test.ts` 'one work law for all four readings …' (five tests) and 'one work law for every reading …' |
+| LINE 2 — Q197 (a) classes (2), (3) / N-s7-1, N-s7-2, N-s7c-2: the grid turns a right skeleton wrong | **FIXED** (declared with LINE 1's) | `uncross.ts` (new; not exported by the index), run only in the `fine` reading, on a run that ended `ok`, after the coalesced graph and the engine's own have both failed: on the graph coalesced within 5 mm (`coalesce`'s new optional radius, bounding cluster and merged node), then within 1 cm, then the engine's own, each judged by the unchanged validator. `validate.ts`: the one word `export` on `orientI`. Where nothing coalesces the three are one graph and it is tried once. | the fourteen stress faces and the sixteen converging ones of `fine-class.json` (the diagnosis's fifteen and regstar-9201#40233, met by the round's own search) by digest for every use the contract admits, each also read from the definitions in plain doubles (connected, one cycle a hole, no two arcs crossing more than 0.5 cm from their ends); `uncross.test.ts` (seven hand graphs); the step called directly on regstar-16920#2928 and conv-2#25861 (5 mm graphs) and conv-2#12776 (the engine's) |
+| LINE 3 — N-s8c-1 and the text; the census | **FIXED** (text) and **MEASURED** | `engine.ts`'s header: 'a reflex or straight vertex's splits', and a paragraph on the fourth reading; `skeleton.ts`'s header names four readings. The census below. | text (rule (2)) |
+
+### What was updated in the same round
+
+* `tolerant.test.ts`: the law tests. A burnt middle reading now stops at the law less its quarter and the last one follows,
+  so the counts are: multi-1#1383, third reading burnt — it stops at the law − n − r − 16 − 36 (strict 23, tolerant 13) and
+  the last validates; third and last burnt — the last has n + r + 15 events, and the downgrade carries the first reading's
+  cause with the law + 1 events. New: the last burnt behind three corrupted outputs; the tolerant one burnt (the coalescing
+  one then does not run); a caller's larger law. The face's first cause is read from `spike-class.json` `cured`.
+* `contract.test.ts` and `downgrade.test.ts`: the `finished` hook is counted 4 times, not 3.
+* `spikeclass.test.ts` and `spike-class.json`: the four `reported` faces moved to `cured`, pinned as validated by digest, with
+  the first reading's `cause` kept; `reported` is empty; the counts asserted follow.
+* No golden digest changed (`golden.test.ts` untouched and green); nothing was re-recorded.
+
+### Mutants (mirror; seven test files first, the whole folder when those are green; each file restored from `plat/` and compared)
+
+| mutant | red on |
+|---|---|
+| `fine` removed | 52 tests: all 35 faces, the four cured, the law tests, the reading counts |
+| (a) `eps` at the extent's scale | the three rivers, the perturbed one, 321, the place and form tests (validity); the seed 7 river through `runEngine` alone (through the service LINE 2's step rescues it, and its digest moves) |
+| (b) the near miss on | relief-3000 coarse 285~1.29 and conv-2#4008 lost; 4 digests |
+| (c) the fold's millimetre on | the three `runEngine` faces, and nothing else |
+| `fine` first in the list | 92 tests: five of `golden.test.ts`'s digests, every spike-class digest |
+| a fresh law for the last reading | five law tests |
+| a fresh law for the third reading (S8's L10) | four law tests, relief-60 coarse 321 |
+| the middle readings given the whole law; a middle bound that ends the face | relief-60 coarse 321 and five law tests, each |
+| the quarter taken of a caller's larger law | the caller's-law test alone |
+| `tolerant` true for `fine` | 45 tests, 32 faces lost |
+| `eps` = 1e-5 cm | **no face lost**: every face measured still validates. Two digests of multi-2#257 move, so the byte pin sees it; validity does not, and the value rests on its ground (the precision of the coordinates), not on a face |
+| the step not run | all 30 |
+| no 5 mm try / no 1 cm try / no engine try | conv-2#19642 and regstar-1#2456 / regstar-16920#8774 / conv-23725#33735 and regstar-2535#10851 lost |
+| `coalesce`'s merged node bounded by 1 cm when the radius is 5 mm | six digests |
+| 0.5 mm for 1.5 | multi-13#231, multi-1#1383, multi-6#52, conv-23725#33735, conv20-13545#9171 lost; the hand graphs |
+| the farthest end; the node's own side | 23 faces lost; 8 faces lost, regstar-1#2456 among them; the hand graphs, each |
+| the last of equals | the hand graph of two equal ends alone |
+| one sweep | regstar-2#12287 and regstar-9#25323 lost |
+| 8 sweeps; unscaled | the direct calls: regstar-16920#2928; conv-2#25861 and conv-2#12776 (and the hand graph of a 0.8 cm arc) |
+| the touch rule dropped | multi2-12120#1880 lost; the hand graph |
+| input vertices moved; input edges not read | multi2-12120#1880 lost and the hand graph of the notch's tip, each |
+| the step in the two middle readings as well | 10 digests: 2 of `spikeclass.test.ts`, 8 of `fineclass.test.ts` |
+| the step in every reading | 66 tests, `golden.test.ts`'s corpus 1144 and 1840 among them |
+| `null` read as 'no graph' | **regstar-9201#40233** alone (its 5 mm graph is valid as it is, and the 1 cm one and the engine's stay lost with the step). No face of the diagnosis kills it: it was found by running the mutant over 409 034 fresh converging draws (`conv`, `regstar`, `conv20`, `convisl`, seed 9201), where it loses four near-regular stars the round validates (#9594, #28069, #40233, #47264; clearances 1.3 to 17.8 m) and six faces of N-s9-1's kind the round loses too |
+| the step on a run that did not end | equivalent: such a run is refused after the validator whatever its graph (cost only) |
+
+### Declared shift (§3.8 *Decision*; J237 rule (3))
+
+A face all three earlier readings lost returns its validated graph with no warning where it returned the reader's downgrade.
+A face that is still lost keeps its downgrade and its cause (the first reading's) but reports other `events`, more for the
+last reading's or fewer where a middle reading met its bound, so the digest of the whole value moves with them. Nothing
+else: no output an earlier reading validates moves. By construction the new reading runs only on a would-be downgrade; the
+middle readings, which now stop earlier, cannot lose a face either, since a run whose events make progress has at most
+n + 2h − 2 of them for h holes and each hole has three reflex vertices or more, which is under a quarter by 18 + h. Only a
+reading that repeats itself meets the bound (relief-60 coarse 321's coalescing reading, one event from its 160th on). That
+is an argument about well-formed events, so the census below measures it.
+**Downstream:** no file of `packages/{site,layout,model,tables}/src` calls the skeleton (`grep -rnE 'skeleton\('`: nothing), so no
+town's arena, model or stage digest moves. What moves is the bench's corpus counts of a town whose river was lost: the
+`waterSpine` / `waterRoof` counts of `summaries/M0-e-06.json` and, for its river fixture, `summaries/M0-c-06.json` — both
+stale until the session's re-run; neither is edited here.
+
+### The census, head → round
+
+The head's `src/skeleton` against the round's in one process, the whole result of every face compared by digest; 160 parts,
+each with exit code 0, and 40 more for the perturbed rivers. The round's code there differs from the tree's in comments only. `moved` is a result the head
+validates that is not byte-equal; `cured` a face the head refuses by the validator and the round validates.
+
+| family | faces | uses | moved | cured | left | validator refusals (spine), before → after | worst share of the law on a cured face |
+|---|---|---|---|---|---|---|---|
+| the 48 towns of `river-spine-cases.json`, the river after S1 and after S3 | 96 | 3 | 0 | 93 | 0 | 93 → 0 | 0.599 |
+| S1 rivers, relief-60 coarse, seeds 1 – 250 | 250 | 3 | 0 | 35 | 0 | 35 → 0 | 0.567 |
+| S1 rivers, relief-60 default, seeds 1 – 250 | 250 | 3 | 0 | 36 | 0 | 36 → 0 | 0.586 |
+| S1 rivers, relief-3000 coarse, seeds 1 – 250 | 250 | 3 | 0 | 4 | 0 | 4 → 0 | 0.654 |
+| S1 rivers, relief-3000 default, seeds 1 – 250 | 250 | 3 | 0 | 4 | 0 | 4 → 0 | 0.524 |
+| `RIVER_BLUEPRINT` at test size, seeds 1 – 200 | 200 | 3 | 0 | 19 | 0 | 19 → 0 | 0.543 |
+| perturbed rivers: 1 to 12 points added to each bank, and in 1 000 of them a bank vertex in twenty moved by up to 3 cm | 3 000 | 2 | 0 | 221 (73 of the 1 000) | 0 | 221 → 0 | 0.673 |
+| stress generator, corners in 1 – 5° (seeds 101 – 112) | 312 000 | 3 | 0 | 10 | 0 | 10 → 0 | 0.365 |
+| stress generator, corners in 5.05 – 9° (seeds 201 – 204) | 104 000 | 3 | 0 | 1 | 0 | 1 → 0 | 0.302 |
+| skeleton corpus | 2 000 | 3 | 0 | 0 | 0 | 0 → 0 | — |
+| fixtures (holed polygons and rotated squares, 3 seeds) | 6 000 | 3 | 0 | 0 | 0 | 0 → 0 | — |
+| face set, seed 1 and seed 2 | 30 000 | 3 | 0 | 0 | 0 | 0 → 0 | — |
+| fusion harness, seeds 1 – 8 | 542 | 3 | 0 | 2 | 0 | 2 → 0 | 0.541 |
+| relief-60 default towns, seeds 1 – 8 | 612 | 3 | 0 | 0 | 0 | 0 → 0 | — |
+| relief-3000 default towns, seeds 1 – 8 | 841 | 3 | 0 | 0 | 0 | 0 → 0 | — |
+
+* **One S1 river in thirteen** took its downgrade on the head (79 of 1 000); none does now. No seed lacks a water face.
+* The one state of the 48 towns' 96 the head validates twice is relief-60 default 203: it loses that river from S5 on. Read
+  through every stage (six states), the head validates three and loses three, the round validates six, and the three are
+  byte-equal. relief-60 coarse 203 fails on the head after S3 only, as the round's entry says.
+* **Contract refusals are equal, family by family, class by class and use by use**: S1 rivers `sharpCorner` roof 7, spine =
+  regions 1; the perturbed rivers spine = regions 3; `RIVER_BLUEPRINT` roof 4; face sets roof 65, spine = regions 6; fusion roof 11, spine = regions 2; relief-60
+  roof 18; relief-3000 roof 48, spine = regions 13; the stress families' large counts are the generator's own unlawful or
+  under-angled draws. So the only counts that move are the validator's, and they go to 0 (J264).
+* `E_WORK_LIMIT`: 0 on every family, before and after. The worst share of the law on a face the fourth reading validates is
+  0.673 over the census and **0.916 on relief-60 coarse 321** (3 695 events of 4 036), whose coalescing reading loops.
+
+The families of the diagnosis's generator, seeds 9101 and 9102, `spine`:
+
+| family | faces | lost by the head | moved | lost by the round | worst share |
+|---|---|---|---|---|---|
+| `conv` | 147 370 | 8 045 | 0 | 3 | 0.517 |
+| `regstar` | 80 016 | 7 772 | 0 | 0 | 0.529 |
+| `conv20` | 27 337 | 5 852 | 0 | 0 | 0.602 |
+| `convisl` | 51 184 | 482 | 0 | 1 | 0.500 |
+| `comb` | 57 807 | 573 | 0 | 0 | 0.514 |
+| `channel` | 5 692 | 10 | 0 | 0 | 0.497 |
+| `taper` | 4 453 | 176 | 0 | 0 | 0.488 |
+| `straight` | 13 936 | 76 | 0 | 0 | 0.499 |
+| `islands` | 10 456 | 13 | 0 | 0 | 0.562 |
+| `close` | 11 042 | 16 | 0 | 0 | 0.517 |
+| `multi2` | 68 001 | 142 | 0 | 0 | 0.500 |
+| `tee` | 204 624 | 1 | 0 | 0 | 0.286 |
+| **total** | **681 918** | **23 158** | **0** | **4** (N-s9-1) | 0.602 |
+
+`E_WORK_LIMIT` is 0 here too. **Determinism:** 11 952 results (every fixture face, the S1 rivers of relief-60 coarse and
+relief-3000 default 1 – 25) written by two runs of one process and by three processes side by side sort to one SHA-256
+(1d858514…). **Cost:** the corpus median per footprint (`roof`, seven passes alternating head and round) is 65.3 µs before
+and 65.0 µs after; informative, this machine is not the timing reference.
+
+### Notes
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s9-1 | **The limit: a corridor the millimetre grid cannot hold.** Four faces of the 681 918 stay lost, for every use, each with `validator.planarity` 'edge … crosses arc 0', and each has a vertex of its own under 1 mm from another of its edges: conv-9101#21975 (n 26, sharpest corner 7.88° reflex, clearance 0.070 cm), conv-9101#50393 (n 21, 13.82°, 0.077 cm), conv-9102#2922 (n 26, 6.07°, 0.057 cm), convisl-9102#5610 (n 31, 5.72°, 0.048 cm); their rings stand below the table. The null mutant's search met six more: conv-9201#29814 (0.094 cm), #52396 (0.056), #64277 (0.072), conv20-9201#4529 (0.033), convisl-9201#63186 (0.071), #101779 (0.082). No face with a clearance of 1 mm or more was lost. On all ten the input edge the validator names is an edge of the closest vertex–edge pair (the pair's edge on nine; on conv-9201#52396 an edge ending at its vertex), so the crossing lies in that corridor: an arc must pass strictly between a vertex and an edge that stand closer than one step of the grid the validator rounds nodes to, and the step's 1.5 mm does not fit there. That is the cause measured on each of the ten, **not a proof** that no other place of the nodes would pass; the round's entry (5) asks for the name, the corner and the clearance of such a face and counts one over 2 mm as a finding, and there is none. | None at M0: §3.6's `attractCm` keeps an arena's vertices 26 cm or more from other edges, so no arena face is one. The face keeps its typed downgrade. Curing it would take a finer grid in the validator, which is §3.8's. | — |
+| N-s9-2 | **Met, another item's:** S3 refuses relief-60 coarse seed 239 (`E_INVARIANT`, "trace: gate gate:2 is not on the committed trace at its point (§4.2 S3 (9))"; the river's face stands after it and validates). The spec's README §7 names four further towns whose S1 ends in an `E_INVARIANT` bug entry. Not traced here. | The session routes it to S3's item. | — |
+
+The rings of N-s9-1's four faces (x0, y0, x1, y1, …; world lattice points):
+
+```
+conv-9101#21975 -1097194, 2378578, -1094509, 2379547, -1097035, 2378218, -1096724, 2376946, -1095419, 2376844, -1094504, 2379548, -1095039, 2376744, -1093850, 2376194, -1092956, 2377151, -1094503, 2379546, -1092641, 2377386, -1091661, 2379268, -1094500, 2379558, -1091649, 2379660, -1091376, 2380941, -1092508, 2381600, -1094504, 2379554, -1092808, 2381854, -1094860, 2382392, -1094507, 2379558, -1095246, 2382316, -1096555, 2382297, -1096945, 2381047, -1094512, 2379562, -1097127, 2380698, -1097928, 2379662
+conv-9101#50393 1630750, -5744070, 1628609, -5744152, 1630669, -5743560, 1630591, -5742539, 1629608, -5742251, 1628605, -5744146, 1629126, -5742067, 1627462, -5742332, 1628598, -5744149, 1627061, -5742657, 1626215, -5743235, 1626459, -5744230, 1628601, -5744152, 1626540, -5744740, 1626617, -5745761, 1627601, -5746048, 1628604, -5744159, 1628083, -5746233, 1629747, -5745968, 1628611, -5744152, 1630147, -5745643
+conv-9102#2922 -220398, -315042, -220187, -318379, -220750, -315083, -222334, -314994, -222931, -316464, -220197, -318382, -223119, -316765, -224177, -317948, -223400, -319331, -220194, -318390, -223281, -319666, -223016, -321230, -221450, -321485, -220188, -318388, -221115, -321601, -219726, -322369, -218550, -321304, -220184, -318385, -218251, -321114, -216784, -320507, -216884, -318923, -220185, -318381, -216846, -318571, -217706, -316137, -220184, -318381, -217958, -315887
+convisl-9102#5610 81169, 92321, 80507, 94498, 81383, 92398, 82253, 92403, 82415, 93258, 80512, 94498, 82530, 93454, 82768, 94776, 80511, 94505, 82729, 95001, 82062, 96166, 80510, 94504, 81888, 96313, 80628, 96778, 80505, 94506, 80400, 96778, 79581, 97072, 79136, 96324, 80503, 94508, 78962, 96178, 78145, 95876, 78286, 95017, 80500, 94504, 78245, 94794, 78473, 93470, 80499, 94498, 78586, 93272, 79612, 92405, 80502, 94495, 79826, 92326, 80495, 91770
+```
+
+### Gates (in the tree, 2026-12-23)
+
+| gate | result |
+|---|---|
+| `corepack pnpm install --frozen-lockfile`, `lint` (probe-red ok), `build` | exit 0, 0, 0 |
+| `corepack pnpm scan` | exit 0, 0 unreviewed |
+| NEAR, full strength: `packages/kernel/test/skeleton` and `test/num/equivalence.test.ts` | exit 0, 16 files, 241 tests |
+| `fixtures.test.ts` at `PLAT_SKELETON_SEED` 2 and 3 | exit 0, 7 tests each |
+| here-bar: `bench/test/skeleton` (the corpus, `roof` and `spine`) | exit 0, 24 tests; 2 000 of 2 000 validated for each use, 0 at the work limit |
+| the 32 kernel tests that read sources from disk, `PLAT_FUZZ_RUNS=1000`, `PLAT_FUZZ_SEED=20261222` | exit 0, 838 tests |
+| RELATED@1000 over the five changed source files, the same seed, 35 chunks, 418 files | 5 488 passed, 1 failed |
+
+The one red is `bench/test/site/summary.test.ts`'s canary (relief-60 coarse seed 46), on the head's declared list (J772 (7)). Run
+alone at the same seed on the head's `src/skeleton` in the mirror it fails with the same digest received (4c9647bf…), so the
+round neither causes nor moves it. No golden outside the item moved. RELATED ran before regstar-9201#40233 was added to
+`fine-class.json`; no source file changed after it, and the two files that did are in NEAR's run above.
+The round changes no bar's threshold and takes no timing: §12.1's reference machine is not this one.
+
+## Closing check S9 (check/M0-a-11-close-s9, 2026-12-23)
+
+The closing checker's notes. No row here fails the round (N-45, J180). The verdict is in `checks/M0-a-11-s9.md`.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s9c-1 | **The step's order between the two segments of a crossing is not pinned.** `uncross.ts` takes the candidates in the order c, d, a, b and moves the first with the least way to go. A mutant that takes them a, b, c, d survives the item's tests: `uncross.test.ts` 'of two ends with equally far to go the first moves: the second segment's ends before the first's' has its tie between the two ends of the SECOND segment only (the 'last of equals' mutant is red on it), so the half of its title after the colon is not held. Not equivalent: on two arcs that are mirror images in x ↔ y, (4000, 5000) → (5000.1, 5000) and (5000, 4000) → (5000, 5000.1) over a 100 m square, the tree moves node 7 to (5000, 4999.85) and the mutant node 5 to (4999.85, 5000); both graphs are valid. It needs two squared distances computed from different nodes to be equal to the last bit: measured, the mutant against the tree by whole-result digest: 0 of 324 240 results differ over 108 080 faces (`conv`, `regstar` and `conv20` 10 000 each, 78 000 stress draws, the 80 fixture faces; 10 473 of those results are ones the head loses and the fourth reading validates). | Add that hand graph to `uncross.test.ts` (expect node 7 alone to move). | M4 |
+| N-s9c-2 | **A reading that starts with exactly nothing left is not pinned.** `skeleton.ts` skips a reading when `left <= 0`; with `left < 0` every test stays green. The two differ only when the readings before spent exactly their bound without meeting it (`left` = 0): the reading is then run, charged one event and stopped, so a face still lost reports one event more and the last reading has one event fewer. A reading that makes progress stays under a quarter and one that loops meets its bound and is charged one event over it, so `left` = 0 needs a reading that ends by itself on the last event it is allowed: measured the same way: 0 of 324 240 results differ over the same 108 080 faces. | A law test with `maxEvents` chosen so that a burnt reading is followed by exactly 0 (the hook can leave a chosen count of events unresolved). | M4 |
+| N-s9c-3 | **Two arcs of a validated graph can cross in plain doubles, under 1 mm deep; the fourth reading's graphs carry such a crossing more often.** Read pair by pair on `conv20` 9331, `conv` 9303 and `regstar` 9312 (10 000 faces each, `spine`; `far.mjs` in the lane's scratch): of the graphs the head validates 301 of 7 877, 216 of 9 436 and 234 of 9 017 have two arcs that cross properly in plain doubles; of the graphs the fourth reading rescues 488 of 2 120, 63 of 560 and 201 of 983. Each is a pair of long arcs running almost along each other: the crossing point can stand centimetres from the four ends (8.475 cm on a graph the head validates, 3.880 cm on a rescued one), but the least distance of an end from the other arc's line is at most 0.092 cm on the head and 0.098 cm on the tree, so none reaches the validator's millimetre. The step undoes what crosses on the grid and leaves what the grid does not see. The same class as Q197 (d) (multi-1#563), which the session closed as §3.8's own millimetre; not a result of the round. The bound of 0.5 cm in `fineclass.test.ts`'s plain-doubles reading holds on the pinned faces (0.431 cm) and is not a law of the families. | The session's, with Q197 (d): keep as §3.8's millimetre, or bound the depth of a crossing in a later round (a reader that needs planarity in doubles would have to say so). No change asked here. | M4 |
+| N-s9c-4 | **Met, another item's:** S1 alone on relief-3000 default seed 317 (CITY size) ends with one bug entry, `E_INVARIANT`, entity `town:10bqcwtcw044g`, key `S1@town:10bqcwtcw044g`, and the plat has no river face (the 499 other seeds of 251 – 375 over both reliefs and configurations give one each). The skeleton is not called at S1. The builder's N-s9-2 names the class (the spec's four towns whose S1 ends in an `E_INVARIANT` entry); this seed is 317. Not traced here. | The session routes it to S1's item with the seed. | — |

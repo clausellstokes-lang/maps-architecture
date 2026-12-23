@@ -1,5 +1,5 @@
 {
- "what": "M0-a-11 hardening round S7 (Q180 (a)): the engine spike class. fixed — faces the coalescing reading (§3.8: events within 1 mm in offset time and 1 cm in position, one multi-edge event) validates, each with its whole result per use (SHA-256 of the JSON with -0 marked, first 16 hex digits); reported — faces of the classes the text does not decide, pinned at their outcome on the round's tree (a validator downgrade). Rings are world lattice points, each ring x0, y0, x1, y1, ..., the outer ring first. Sources: checks/M0-a-11-s6-evidence/stress-rejections.json (band faces), the S6 probes' derivations of N-s6-3 on the round's tree, stress-band.mjs seeds 1-3 at [5.05, 9) degrees (the rest).",
+ "what": "M0-a-11 hardening round S7 (Q180 (a)): the engine spike class. fixed — faces the coalescing reading (§3.8: events within 1 mm in offset time and 1 cm in position, one multi-edge event) validates, each with its whole result per use (SHA-256 of the JSON with -0 marked, first 16 hex digits); cured — the four faces of round S7's reported classes (2), (3), (4), which the fine reading validates since round S9 (Q197 (a)), with their digests and the first reading's cause, the downgrade's until then; reported — empty since. Rings are world lattice points, each ring x0, y0, x1, y1, ..., the outer ring first. Sources: checks/M0-a-11-s6-evidence/stress-rejections.json (band faces), the S6 probes' derivations of N-s6-3 on the round's tree, stress-band.mjs seeds 1-3 at [5.05, 9) degrees (the rest).",
  "fixed": [
   {
    "name": "multi-1#180",
@@ -2835,7 +2835,8 @@
    "events": 25
   }
  ],
- "reported": [
+ "reported": [],
+ "cured": [
   {
    "name": "multi-1#1383",
    "class": "(2)",
@@ -2897,6 +2898,11 @@
      1647917
     ]
    ],
+   "digest": {
+    "spine": "e161093129c6e9ca",
+    "regions": "489b209563a135fb"
+   },
+   "events": 72,
    "cause": {
     "spine": {
      "check": "planarity",
@@ -2969,6 +2975,11 @@
      311493
     ]
    ],
+   "digest": {
+    "spine": "e57145763e50c522",
+    "regions": "9de30efb7d8a8cac"
+   },
+   "events": 86,
    "cause": {
     "spine": {
      "check": "planarity",
@@ -3656,6 +3667,12 @@
      -48467
     ]
    ],
+   "digest": {
+    "roof": "91fd9882d45f5928",
+    "spine": "c240db644b1b468b",
+    "regions": "70c26e0fa88d27ca"
+   },
+   "events": 1111,
    "cause": {
     "roof": {
      "check": "planarity",
@@ -3721,6 +3738,12 @@
      -728539
     ]
    ],
+   "digest": {
+    "roof": "bbe7f446a8579f2b",
+    "spine": "070e0152fedb289d",
+    "regions": "845a78f3ea8749b0"
+   },
+   "events": 60,
    "cause": {
     "roof": {
      "check": "planarity",

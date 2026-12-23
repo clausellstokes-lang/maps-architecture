@@ -140,7 +140,7 @@ describe('the use’s bound: 5° for roof, 1° for spine and regions (§3.8 as a
         nodes.push({ x: 300, y: 26, t: 5 });
       };
       const r = runSkeleton([TRI3], use, { medialAxis: () => 'axis' }, { finished: corrupt });
-      expect(finished).toBe(3); // the face ran in all three readings (hardening round S7): admitted by the bound, rejected by the validator
+      expect(finished).toBe(4); // the face ran in all four readings (hardening round S9): admitted by the bound, rejected by the validator
       if (!r.ok || r.value.kind !== 'downgrade') throw new Error(`${use}: expected a downgrade, got ${JSON.stringify(r).slice(0, 300)}`);
       expect(r.value.cause).toMatchObject({ code: 'validator', check: 'topology' });
       expect(r.value.to).toBe(use === 'spine' ? 'medialAxis' : 'reflexPreCut');
