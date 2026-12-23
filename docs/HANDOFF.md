@@ -29,7 +29,7 @@
 | FP | session_01FE9mEwjVFNuE3VRuCNyfwj | `wip/child-t00s3` | M0-t-00 S3 (three lines, checker opus; the timing evening made fit to be started once; four test files of M0-f-01 on loan) |
 | FS | session_01FE9mEupVZSsyn6dN9TbqT3 | `wip/child-c05s8` | M0-c-05 S8 (two lines: the trim lets go only what no other street needs, and keeps the half that is the street's own; base 4e76525f; checker fable) |
 | FY | session_01FE9mEvMRfqT6KDcEhQYHAJ | `wip/child-e03s7b` | M0-e-03 S7 (five lines: false crossings of parallel banks, true necks, tips under 1 degree, dropped tributaries, water lost at the map's edge; base 4d12cfc1; checker fable; THE LANDING WAITS for the one change) |
-| FZ | session_01FE9mEvKXp8ixfFmA77yKgq | `wip/child-strips` | SPEC: the wall's strip that never closes in very steep towns (Q280): the cause first, then the repair; docs/validation/spec-strips-2026-12-23/brief.md; base 4d12cfc1 |
+| FZ | session_01FE9mEvKXp8ixfFmA77yKgq | `wip/child-strips` | SPEC: the cause of Q280 is found (Q244: each main road cut into the strip twice); makes the merged round M0-c-01 S7 then M0-c-02 S8 ready to bind, with two lines more; docs/validation/spec-strips-2026-12-23/, docs/validation/spec-c02-s8-2026-12-22/; base 4d12cfc1 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
@@ -40,7 +40,6 @@
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
 | G12 | session_01FE9mEvT4VcgN1SKUSX7j5e | gate index2-p1of2 of 4e0feb2e (landings 107 to 109) | running since 00:28Z 2026-12-23 |
-| G13 | session_01FE9mEwJgF1C1WJwGUFqST7 | gate index2-p2of2 of 4e0feb2e | running since 00:28Z 2026-12-23 |
 | G14 | session_01FE9mEtzeEAqEVqaZMLFBuP | gate main4-p1of2 of e3537513 (landings 110 to 112, batch s1-speed-1) | running since 01:27Z 2026-12-23 |
 | G15 | session_01FE9mEuhhnMUNiZDak5VKpw | gate main4-p2of2 of e3537513 (landings 110 to 112, batch s1-speed-1) | running since 01:27Z 2026-12-23 |
 
