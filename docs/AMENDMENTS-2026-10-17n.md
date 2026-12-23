@@ -19,7 +19,7 @@ requests J379–J381 (`docs/PROGRESS.md:438-440`) and J382 (`:441`); J385 (`:444
 gaps 4, 5 and 15 ruled); file m as applied (`docs/AMENDMENTS-2026-10-17m.md`, items 659–779, record
 `docs/validation/coherence/realm-m.md`); `research/sf/fp-realm-review.md` (its rulings J-RR.n and its §5 list); and the
 realm review's completeness critic (`docs/validation/coherence/realm-m-critic.md`, fifteen gaps). The host repository
-(`clausellstokes-lang/settlement-engine` at `origin/master` `81f1cd96`) was not re-read by this seat: every host fact
+(`settlement-engine` at `origin/master` `81f1cd96`) was not re-read by this seat: every host fact
 below is the cited notes', their host citations kept in the *Evidence* lines as the notes give them. The reviser seat
 re-read, read-only at the same commit, the host lines its review record names (the end of this file); those are tagged
 **[OBSERVED host]** in the *Evidence* lines.

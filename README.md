@@ -7,7 +7,7 @@ scripts that produced them, and the code under `plat/`, being built milestone by
 milestone, is in its hardening phase). The engine was first framed as "the settlement map layer"; the owner's word of
 2026-10-25 (`docs/AMENDMENTS-2026-10-25y.md`, item 983) widens the framing to every level.
 
-**Start here:** `docs/HANDOFF.md` — the "RESUME HERE" block says exactly where the program stands and how to continue.
+**Start here:** `docs/HANDOFF.md` — its first block (RUNNING NOW) says exactly where the program stands and how to continue.
 
 | what | where |
 |---|---|
@@ -21,14 +21,15 @@ milestone, is in its hardening phase). The engine was first framed as "the settl
 | Decisions taken under the owner's delegation | `docs/OWNER-DECISIONS-DELEGATED-2026-09-29.md` |
 | Judgment calls and the running log | `docs/PROGRESS.md` |
 | The coherence pass, paused mid-way (inventory, wiring, canon done; base rewrites drafted) | `docs/validation/coherence/` |
-| Research findings (our own analysis) and the SettlementForge survey | `research/findings/`, `research/sf/`, `research/ux/` |
+| Research findings (our own analysis, with quotations from the sources) and the SettlementForge survey | `research/findings/`, `research/sf/`, `research/ux/` |
 | Workflow scripts and their arguments | `workflows/`, `workflows/lane-prompts/` |
 | Tools (progress log, lane tracker, bundler, backups, checks) | `tools/` |
 
 **Kept local only** (see `.gitignore` for the reasons): the recorded sessions of the reference generators and their program
 code (`captures/`), third-party source repositories (`reference/`), copied third-party archives and copyrighted study images
-(`research/patreon/`, `research/devlogs/`, `research/ftg-docs/`, `research/external/`, `research/reference-maps/`), browser
-profiles, installable dependencies and local backup tarballs.
+(`research/patreon/`, `research/devlogs/`, `research/ftg-docs/`, `research/external/`, `research/reference-maps/`), the
+Fantasy Town Generator's preset and request files and the towns made with it (`research/ftg-capture/presets.json`, the two
+`create-request.json` files, `research/baselines/inputs/FTG/`), browser profiles, installable dependencies and local backup tarballs.
 
 Public to read for now (the owner's word of 2026-12-23: "Keep it public for now"), and proprietary: all rights reserved, no licence is granted
 (the owner's ruling of 2026-09-27).

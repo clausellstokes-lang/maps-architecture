@@ -1,5 +1,7 @@
 # os-geometry — watabou TownGeneratorOS: geometry + utility layer
 
+> Contains excerpts of TownGeneratorOS by Oleg Dolya (watabou), quoted for study; the excerpts stay under that program's licence, the GNU GPL v3.
+
 Slice: `reference/TownGeneratorOS/Source/com/watabou/geom/**` and `.../utils/**` (every file read in
 full), plus `reference/TownGeneratorOS/README.md`, `LICENSE`, `project.xml`, and a geometry-only skim of
 `.../coogee/**`. Consumer files (`towngenerator/**`) were read only where needed to pin down the

@@ -1,6 +1,6 @@
 # SettlementForge host ↔ FMG fork integration audit (settlement-engine @ 00b648c, 2026-10-02)
 
-Audit date: 2026-10-16. Host clone: `/home/user/clausellstokes-lang/settlement-engine` (shallow, HEAD 00b648c). Upstream reference: `/home/user/maps-architecture/reference/fmg-src` (HEAD bae507ce, tags to v1.154.1) and the wiki Changelog. All paths below are relative to the settlement-engine root unless prefixed `upstream:`. Tags: [OBSERVED] read in code/schema/tests; [STATED] a host document says it; [INFERRED] reconstruction with reasoning. Clean-room: identifiers are named for citation only; no code is reproduced.
+Audit date: 2026-10-16. Host clone: `settlement-engine` (shallow, HEAD 00b648c). Upstream reference: `/home/user/maps-architecture/reference/fmg-src` (HEAD bae507ce, tags to v1.154.1) and the wiki Changelog. All paths below are relative to the settlement-engine root unless prefixed `upstream:`. Tags: [OBSERVED] read in code/schema/tests; [STATED] a host document says it; [INFERRED] reconstruction with reasoning. Clean-room: identifiers are named for citation only; no code is reproduced.
 
 ---
 

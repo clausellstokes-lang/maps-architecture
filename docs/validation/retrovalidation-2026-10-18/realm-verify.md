@@ -5,7 +5,7 @@ Lane: retrovalidation/realm-verify (opus; J390, Fable-checked). Verifier seat un
 ## Method
 
 - Read `research/sf/fp-realm-review.md` whole (870 lines) before characterizing.
-- Host: `/home/user/clausellstokes-lang/settlement-engine` at 81f1cd96 (read-only; no git command run).
+- Host: `settlement-engine` at 81f1cd96 (read-only; no git command run).
 - Every host `path:line` citation in the note (155 citations, 118 distinct ranges) was opened at 81f1cd96 with a line printer. Counts were recomputed (`grep -c`, Python parses of the note and of file m); quoted phrases were re-found by `grep`.
 - Mechanical cross-checks, parsed with Python from the note and `docs/AMENDMENTS-2026-10-17m.md`: each of the 59 findings' *Targets* item lists against the item's *Requests*/*Evidence* (ranges expanded); the RR → J-RR and J-RR → RR links; the 59 *From* lists against the stated 127 kept findings and 36 missed items; the §10 verdict and severity tallies.
 - Map-side "the document says" claims: the cited line numbers are to the revisions before file m was applied (V13 was 2,988 lines then and is 4,452 now). Each claim's content was re-found in today's file or in file m's quoted *Current text*, which records the pre-application text verbatim.

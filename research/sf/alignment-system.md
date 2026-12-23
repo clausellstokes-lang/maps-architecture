@@ -3,7 +3,7 @@
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — 17 verifier findings accepted (5 wrong, 12 imprecise) and 3 stale passages dated, 30 fragments applied in place; conclusions hold (lane retrovalidation/alignment; J392)
 
 Synthesis seat `research/sf-alignment` (workflows/38-systems-read, subject "alignments"; `docs/PROGRESS.md` J380). Host:
-`/home/user/clausellstokes-lang/settlement-engine` at `origin/master` `81f1cd96` (verified: detached HEAD, clean tree),
+`settlement-engine` at `origin/master` `81f1cd96` (verified: detached HEAD, clean tree),
 read-only — nothing was written there. Two reading seats returned structured readings (the run's
 `alignment-reads.json`, about 137 KB, read whole); this note merges them, settles where they disagreed by re-reading the
 code, and adds my own re-reads at `81f1cd96` (listed in §11.3). Everything is in my own words; no code is copied;

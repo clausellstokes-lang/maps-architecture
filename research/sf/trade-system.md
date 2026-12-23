@@ -2,7 +2,7 @@
 
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — the physics, gating and constants hold; 22 verifier findings and 4 of the validator's own applied in place; two §9 readings amended in fact (boom hysteresis; the culture term's premise), none in design; §9 item 1 superseded by J-V13.63 (lane retrovalidation/trade; J392)
 
-Synthesis seat `research/sf-trade`. Host: `/home/user/clausellstokes-lang/settlement-engine` at `origin/master`
+Synthesis seat `research/sf-trade`. Host: `settlement-engine` at `origin/master`
 `81f1cd96`, read-only (nothing written there). Three reading seats returned structured readings: (A) the trade
 physics, the FP trade and economy volumes and the presets; (B) the generation economy (production, consumption,
 exports, imports, services, prosperity), with scratch probes that ran the host's own generator functions read-only;

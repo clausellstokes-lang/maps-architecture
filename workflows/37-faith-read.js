@@ -9,7 +9,7 @@ export const meta = {
   ],
 }
 
-const HOST = '/home/user/clausellstokes-lang/settlement-engine'
+const HOST = '/home/user/<owner>/settlement-engine'
 const NOTICE = '> PENDING FABLE REVIEW — written by Opus 5.5 standing in for the Fable seat research/sf-faith; to be retrovalidated overall at the next opportunity (owner, 2026-10-17, J375)'
 const COMMON = `
 You are a research seat reading SettlementForge's FAITH AND DEITY SYSTEM. Host repository: ${HOST} at origin/master 81f1cd96, READ-ONLY (never write there). Map-module repository: /home/user/maps-architecture (do not write anything in this seat; return data only). Describe in your own words; cite file:line; copy no code. Tag claims [STATED] (a document says it), [OBSERVED] (you read it in code), [INFERRED] (your reasoning, given). For every mechanism say whether it is LIT (runs in the default preset), LIT in some presets (which), BUILT DARK (behind which flag), or DESIGNED ONLY — check the flag in code, not only the docs (the status of record for FP is ${HOST}/docs/DESIGN_FP_COHERENCE_FOLD.md §2; preset definitions are in the simulation presets / FP_LIT code; grep for them).

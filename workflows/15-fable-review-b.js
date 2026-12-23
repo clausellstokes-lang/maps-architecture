@@ -1,3 +1,4 @@
+// This run is over (stopped on 2026-09-27) and is not run again; the reference generators' programs it names are not opened again (2026-12-23).
 export const meta = {
   name: 'fable-review-b',
   description: 'Fable reviews every PENDING row of docs/FABLE-REVIEW-QUEUE.md — the fix-all, red-team, manager and corpus rows of workflow 05 plus the amendments-b, hand-fix, code-reading, evidence, dossier-survey and Opus-manager families — area by area against the current design; corrections as blocks, scripted assembly, Opus verification, one Fable repair round, Fable close; families selectable by args; max four lanes',

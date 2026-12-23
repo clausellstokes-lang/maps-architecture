@@ -3,7 +3,7 @@
 Lane: `retrovalidation/lenses` (fable; J392). Family "lenses": `research/sf/lens-implications.md` (613 lines; carries the
 J375 notice). Its §4 lens mechanism and §5 host asks became V13 §5.8–§5.9 and §8.5 H23–H30 through amendments n–q. Input:
 the verifier's record `docs/validation/retrovalidation-2026-10-18/lenses-verify.md` (25 findings L1–L25) and
-`lenses.findings.json`, both read whole. Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`,
+`lenses.findings.json`, both read whole. Host: `settlement-engine` at `81f1cd96`,
 read-only; no git command run. This record REPLACES the partial record the first run (wf_f0931b52-ef5) left at 01:20
 UTC when the account's five-hour limit killed it: that record held a method and a progress list and no verdict, so the
 judgement below is made afresh from the sources, not inherited.

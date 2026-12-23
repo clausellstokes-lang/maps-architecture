@@ -445,8 +445,8 @@ Checklist section H gives the signed-in steps for slots 2–5.
 
 ### 9.3 With a premium account (J164; read 2026-10-03 22:43–22:45 UTC by lane `m1/W-02-slot3b`, CONFIRMED)
 
-The owner subscribed to FTG premium between slot 3's stopped attempt and its retry, and signed out and back in (J164,
-about 18:50 EDT). The retry seat read the site before creating anything (session `2026-10-03T22-43-28`, shots 001–005;
+The account became a premium one between slot 3's stopped attempt and its retry (J164).
+The retry seat read the site before creating anything (session `2026-10-03T22-43-28`, shots 001–005;
 read only). The hard limits did not change, and no premium-only option was used: the plan names none for any slot.
 
 | | free account (slots 1, 2) | premium (slot 3 on) |
@@ -470,7 +470,7 @@ Lane `m1/W-02-slot1`. One settlement was created; the create click was the only 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-03T22-04-25` |
-| account | the owner's signed-in free account (J163); counter 1 / 10 before, 2 / 10 after |
+| account | the signed-in free account (J163); counter 1 / 10 before, 2 / 10 after |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 24 500, `nominal`. The account list gives 24 367 (section 9.1; recorded, not used). |
@@ -579,7 +579,7 @@ Lane `m1/W-02-slot2`. One settlement was created, with one create click, by chec
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-03T22-21-00` |
-| account | the owner's signed-in free account (J163); counter 2 / 10 before, 3 / 10 after |
+| account | the signed-in free account (J163); counter 2 / 10 before, 3 / 10 after |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 5 600, `nominal`. The account list gives 5 906 (section 9.1; recorded, not used). |
@@ -675,7 +675,7 @@ is no longer on disk; section 12 and the JSON `stoppedAttempts` entry stand as i
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-03T22-43-28` |
-| account | the owner's signed-in account, premium since J164; the list held 3 settlements before and 4 after (no counter any more) |
+| account | the signed-in account, premium since J164; the list held 3 settlements before and 4 after (no counter any more) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 24 500, `nominal`. The account list gives 24 755 (section 9.1; recorded, not used). |
@@ -768,7 +768,7 @@ settlement existed.
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-03T22-57-34` |
-| account | the owner's signed-in account, premium since J164; the list held 4 settlements before and 5 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 4 settlements before and 5 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 5 600, `nominal`. The account list gives 6 221 (section 9.1; recorded, not used). |
@@ -869,7 +869,7 @@ so no slot-5 settlement existed. This is the last slot of programme 1.
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-03T23-10-37` |
-| account | the owner's signed-in account, premium since J164; the list held 5 settlements before and 6 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 5 settlements before and 6 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 24 500, `nominal`. The account list gives 24 597 (section 9.1; recorded, not used). |
@@ -1010,7 +1010,7 @@ hand (checklist I, slot-6 note).
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T02-55-56` |
-| account | the owner's signed-in account, premium since J164; the list held 6 settlements before and 7 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 6 settlements before and 7 after (no counter) |
 | size / rung | METROPOLIS / METROPOLIS (the premium-only size, plan 2.1b (2)) |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 49 500, `nominal`. The account list gives 49 780 (section 9.1; recorded, not used). |
@@ -1145,7 +1145,7 @@ first reading and 0 again just before the "Home" click, and no hover was on the 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T03-13-14` |
-| account | the owner's signed-in account, premium since J164; the list held 7 settlements before and 8 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 7 settlements before and 8 after (no counter) |
 | size / rung | METROPOLIS / METROPOLIS (the premium-only size, plan 2.1b (2)) |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 49 500, `nominal`. The account list gives 49 184 (section 9.1; recorded, not used). |
@@ -1246,7 +1246,7 @@ first reading and 0 again just before the "Home" click, and no hover was on the 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T03-26-16` |
-| account | the owner's signed-in account, premium since J164; the list held 8 settlements before and 9 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 8 settlements before and 9 after (no counter) |
 | size / rung | METROPOLIS / METROPOLIS (the premium-only size, plan 2.1b (2)) |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 49 500, `nominal`. The account list gives 52 637 (section 9.1; recorded, not used). |
@@ -1350,7 +1350,7 @@ first reading and 0 again just before the "Home" click, and no hover was on the 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T03-40-45` |
-| account | the owner's signed-in account, premium since J164; the list held 9 settlements before and 10 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 9 settlements before and 10 after (no counter) |
 | size / rung | METROPOLIS / METROPOLIS (the premium-only size, plan 2.1b (2)) |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 49 500, `nominal`. The account list gives 48 622 (section 9.1; recorded, not used). |
@@ -1461,7 +1461,7 @@ the first reading and 0 again just before the "Home" click, and no hover was on 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T03-53-59` |
-| account | the owner's signed-in account, premium since J164; the list held 10 settlements before and 11 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 10 settlements before and 11 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 5 600, `nominal`. The account list gives 5 544 (section 9.1; recorded, not used). |
@@ -1514,7 +1514,7 @@ north-east and south-west corners, and no water. The core shot (016) has a 250 m
 1. **The size-dependent values repeat at BIG_TOWN a fourth time (CONFIRMED).** All 17 equal slot 0's, as slots 2 and 4
    found. The 17-value class needed no change (R-41: a size's later captures repeat its first capture's values).
 2. **The signed-in premium flow sends the guest flow's request (CONFIRMED).** Slot 0 was made on day 1 in the guest flow
-   (no account, the temporary-settlement dialog); slot 10 in the owner's premium account. For the same cell the two
+   (no account, the temporary-settlement dialog); slot 10 in the premium account. For the same cell the two
    requests are equal in every value apart from the 45 client-random partner ids. Neither the account nor premium
    changes what the form sends (section 10.3 finding 4 found the same for the wire's shape).
 3. **The same request gives a different town (CONFIRMED).** Against slot 0, the same cell and an equal request: 1 675
@@ -1578,7 +1578,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T04-07-26` |
-| account | the owner's signed-in account, premium since J164; the list held 11 settlements before and 12 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 11 settlements before and 12 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 24 500, `nominal`. The account list gives 24 961 (section 9.1; recorded, not used). |
@@ -1631,7 +1631,7 @@ on every side, hedged fields of crops and pasture all round, a wood at the south
 
 1. **The size-dependent values repeat at BIG_CITY a fourth time (CONFIRMED).** All 17 equal slot 1's, as slots 3 and 5
    found. The 17-value class needed no change (R-41: a size's later captures repeat its first capture's values).
-2. **Premium sends the free account's request (CONFIRMED).** Slot 1 was made in the owner's free account (J163), slot 11
+2. **Premium sends the free account's request (CONFIRMED).** Slot 1 was made in the free account (J163), slot 11
    in the same account after the premium subscription (J164). For the same cell the two requests are equal in every
    value apart from the 45 client-random partner ids, as slot 10 found against the guest flow (section 21.3 finding 2).
 3. **The same request gives a different city (CONFIRMED).** Against slot 1, the same cell and an equal request: 7 376
@@ -1691,7 +1691,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T04-20-04` |
-| account | the owner's signed-in account, premium since J164; the list held 12 settlements before and 13 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 12 settlements before and 13 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 5 600, `nominal`. The account list gives 5 491 (section 9.1; recorded, not used). |
@@ -1814,7 +1814,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T04-35-38` |
-| account | the owner's signed-in account, premium since J164; the list held 13 settlements before and 14 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 13 settlements before and 14 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 24 500, `nominal`. The account list gives 24 436 (section 9.1; recorded, not used). |
@@ -1938,7 +1938,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T04-53-21` |
-| account | the owner's signed-in account, premium since J164; the list held 14 settlements before and 15 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 14 settlements before and 15 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 5 600, `nominal`. The account list gives 6 033 (section 9.1; recorded, not used). |
@@ -2059,7 +2059,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T05-07-56` |
-| account | the owner's signed-in account, premium since J164; the list held 15 settlements before and 16 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 15 settlements before and 16 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 24 500, `nominal`. The account list gives 26 099 (section 9.1; recorded, not used). |
@@ -2191,7 +2191,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T05-24-24` |
-| account | the owner's signed-in account, premium since J164; the list held 16 settlements before and 17 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 16 settlements before and 17 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 5 600, `nominal`. The account list gives 5 552 (section 9.1; recorded, not used). |
@@ -2322,7 +2322,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T05-40-57` |
-| account | the owner's signed-in account, premium since J164; the list held 17 settlements before and 18 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 17 settlements before and 18 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 24 500, `nominal`. The account list gives 24 673 (section 9.1; recorded, not used). |
@@ -2457,7 +2457,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T06-00-29` |
-| account | the owner's signed-in account, premium since J164; the list held 18 settlements before and 19 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 18 settlements before and 19 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 5 600, `nominal`. The account list gives 5 781 (section 9.1; recorded, not used). |
@@ -2586,7 +2586,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T06-30-03` |
-| account | the owner's signed-in account, premium since J164; the list held 19 settlements before and 20 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 19 settlements before and 20 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 24 500, `nominal`. The account list gives 24 614 (section 9.1; recorded, not used). |
@@ -2710,7 +2710,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T06-42-05` |
-| account | the owner's signed-in account, premium since J164; the list held 20 settlements before and 21 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 20 settlements before and 21 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 5 600, `nominal`. The account list gives 5 537 (section 9.1; recorded, not used). |
@@ -2850,7 +2850,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T06-55-42` |
-| account | the owner's signed-in account, premium since J164; the list held 21 settlements before and 22 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 21 settlements before and 22 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 24 500, `nominal`. The account list gives 25 663 (section 9.1; recorded, not used). |
@@ -2992,7 +2992,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T07-07-33` |
-| account | the owner's signed-in account, premium since J164; the list held 22 settlements before and 23 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 22 settlements before and 23 after (no counter) |
 | size / rung | BIG_TOWN / TOWN |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 5 600, `nominal`. The account list gives 6 102 (section 9.1; recorded, not used). |
@@ -3139,7 +3139,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T07-21-10` |
-| account | the owner's signed-in account, premium since J164; the list held 23 settlements before and 24 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 23 settlements before and 24 after (no counter) |
 | size / rung | BIG_CITY / CITY |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 24 500, `nominal`. The account list gives 24 024 (section 9.1; recorded, not used). |
@@ -3287,7 +3287,7 @@ at the first reading and 0 again just before the "Home" click, and no hover was 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T07-34-12` |
-| account | the owner's signed-in account, premium since J164; the list held 24 settlements before and 25 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 24 settlements before and 25 after (no counter) |
 | size / rung | CITY / TOWN (nominal 9 500 people, the size ladder's CITY; plan 2.1b's timed preset) |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 9 500, `nominal`. The account list gives 9 767 (section 9.1; recorded, not used). |
@@ -3461,7 +3461,7 @@ on the page: no sign of another hand.
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T07-50-43` |
-| account | the owner's signed-in account, premium since J164; the list held 25 settlements before and 26 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 25 settlements before and 26 after (no counter) |
 | size / rung | CITY / TOWN (nominal 9 500 people, the size ladder's CITY; plan 2.1b's timed preset) |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 9 500, `nominal`. The account list gives 9 407 (section 9.1; recorded, not used). |
@@ -3622,7 +3622,7 @@ the first reading and 0 again just before the "Home" click, and no hover was on 
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T08-06-17` |
-| account | the owner's signed-in account, premium since J164; the list held 26 settlements before and 27 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 26 settlements before and 27 after (no counter) |
 | size / rung | TOWN / TOWN (nominal 3 625 people, the size ladder's TOWN; FTG's form default) |
 | `WaterSetting` | `none` (the request's coast key empty, rivers false) |
 | population, source | 3 625, `nominal`. The account list gives 3 590 (section 9.1; recorded, not used). |
@@ -3887,7 +3887,7 @@ every slot of both programmes is bound (39.3 finding 9).
 | field (README) | value |
 |---|---|
 | capture id | `2026-10-04T09-33-54` |
-| account | the owner's signed-in account, premium since J164; the list held 27 settlements before and 28 after (no counter) |
+| account | the signed-in account, premium since J164; the list held 27 settlements before and 28 after (no counter) |
 | size / rung | TOWN / TOWN (nominal 3 625 people, the size ladder's TOWN; FTG's form default) |
 | `WaterSetting` | `coast+river` (the request's coast key coastal, rivers true) |
 | population, source | 3 625, `nominal`. The account list gives **5 725** and names the settlement's size **big town** (section 9.1; finding 1). |

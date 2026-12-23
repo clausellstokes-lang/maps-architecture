@@ -128,7 +128,7 @@ described in post **49191011** (outside this slice; 87882877 links it as "simple
   3. *Browser not responding* — the worst case, an unbounded loop; kill the tab/browser.
   In 0.10.1 (98918904): freezes gone, crashes "very occasional", the empty-area glitch remains and is
   "hard to fix"; recovery moved to **ctrl+click** to reroll the corrupted part.
-- **Implementation hint [SHOWN]** — 61026228 comment thread, user Daniel with a reproducing permalink:
+- **Implementation hint [SHOWN]** — 61026228 comment thread, a user with a reproducing permalink:
   `Uncaught TypeError: Cannot read properties of null (reading '0')` in `TownGenerator.js`, and
   *"the variable **`rect`** ends up null"* in the twisted+complex+offset path. **[INFERRED]** the
   twisted-lot routine derives a **rectangle (oriented/minimum-area bounding box) per polygon** and
@@ -168,7 +168,7 @@ selected lots method, not only filters out triangles"* (61026228). Removed in 0.
 better with 'simple' and 'twisted' works better with 'lots' and to highlight these combinations the
 generator auto-switches the display mode."* He calls the whole *Buildings* tab overpopulated and
 admits no single combination is best — which is why 0.11.1 deleted `Lots method`, `Filter lots`,
-`Display mode: Simple` and `Processing: Shrink` outright. A user (sb.works) protested the loss of the
+`Display mode: Simple` and `Processing: Shrink` outright. A user protested the loss of the
 Voronoi+Simple and Bisection+Simple+Shrink+Filter combinations; the creator said he would consider
 restoring them.
 
@@ -411,7 +411,7 @@ around the city green. In 114858238/13 trees also carry a ground shadow.
   but **bays are generated differently now and they're a bit more diverse**. The downside of this
   change is that **'headlands' (inverted bays) no longer happen**. I don't think it's a huge loss,
   because those headlands were ugly. I am going to reintroduce them later and better."*
-- **[STATED]** 61026228 comment, user Daniel: *"The existing bays always seem unusually narrow."*
+- **[STATED]** 61026228 comment, a user: *"The existing bays always seem unusually narrow."*
 - **[STATED]** 101942512 comment (2026-05-05), asked whether a city can sit on an island entirely
   surrounded by water with docks all round: *"**No, but something like that is next on my list.**"*
 - **[SHOWN]** islands *do* occur as sub-features: 109852547/04 has a bay islet carrying two named

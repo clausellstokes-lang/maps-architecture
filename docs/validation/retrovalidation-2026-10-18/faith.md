@@ -3,7 +3,7 @@
 Lane: `retrovalidation/faith` (fable; J392). Seat: Fable 5.1 at high — the validator seat the owner's J390 reserves for
 judgement. Target: `research/sf/faith-system.md` (1,516 lines, read WHOLE, §0–§12 in order), carrying the J375 notice.
 Input: the Opus verifier's record `faith-verify.md` (41 findings F1–F41 over ~590 claims, 941 bounds-checked citations,
-93 line counts). Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`, read-only; no git command run;
+93 line counts). Host: `settlement-engine` at `81f1cd96`, read-only; no git command run;
 nothing written to the host. Rules obeyed: the whole file read before any verdict; the owner's quoted words (J375, J379's
 and J380's questions, J382's "yes", J384's "i leave all judgemtn to you", J391's six answers) are never re-judged — only
 the session's readings, rulings and claims; every finding ends FIXED (a correction fragment, each checked to occur

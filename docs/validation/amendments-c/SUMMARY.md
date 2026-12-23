@@ -7,7 +7,7 @@
 ## Where things stand
 
 This pass folded three sets of changes into the design at once, as you asked ("just bundle all of c, d, and e together now"):
-* **What we learned by reading the reference generators' programs** (items 32–62). This followed your instruction of 27 September: "to read them and to understand their logic, that is another thing entirely."
+* **What we learned by reading the reference generators' programs** (items 32–62). This followed your instruction of 27 September to read them for understanding.
 * **Your ten new rules of 27 September** (items 63–72), and your rule that the dossier is the only fixed truth (item 20 (h)).
 * **The link to SettlementForge's dossier** (items 73–88) and **the authoring toolkit** (item 101).
 

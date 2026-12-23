@@ -2,7 +2,7 @@
 
 Lane: `retrovalidation/alignment` (fable; J392). Target: `research/sf/alignment-system.md` (1,246 lines, read whole),
 carrying the J375 notice. Input: the Opus verifier's record `alignment-verify.md` (17 findings over ~650 claims).
-Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`, read-only; no git command was run; nothing was
+Host: `settlement-engine` at `81f1cd96`, read-only; no git command was run; nothing was
 written to the host. Rules obeyed: the whole file read before any verdict; the owner's quoted words (J380's "now can you
 also do the same for alignments", J382's "yes", J384's "i leave all judgemtn to you", (T1)–(T3)) are never re-judged;
 every finding below ends FIXED (a correction fragment) or INVALID (shown so with evidence); nothing is deferred.
