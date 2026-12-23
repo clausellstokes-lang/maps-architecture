@@ -1,8 +1,32 @@
 diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
-index 61b8b35b..f7765464 100644
+index 61b8b35b..42ae7d3c 100644
 --- a/plat/packages/layout/src/infill/bentCutFabric.ts
 +++ b/plat/packages/layout/src/infill/bentCutFabric.ts
-@@ -1208,21 +1208,29 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+@@ -79,7 +79,7 @@ import {
+   type VertexId,
+ } from '@plat/kernel';
+ import { addressOf, generatedLifecycle, lineageHash, mint, type Block, type District, type Id, type Junction, type LineageKey, type LiveEntry, type Portal, type Seam, type Way } from '@plat/model';
+-import { loadTable, loadWorkLimits, workLimitOf, type PresetId, type Row, type Table, type WorkLimitsTable } from '@plat/tables';
++import { bandCentres, defaultBandCuts, loadTable, loadWorkLimits, workLimitOf, type PresetId, type Row, type Table, type WorkLimitsTable } from '@plat/tables';
+ import { bandPlotDepth, blockDepthRange, minFrontage, type GranularityBands } from './granularityBands.js';
+ import { deepInterior, interiorRow, interiorSpine, localThickness, type DeepInterior, type InteriorRow } from './deepInterior.js';
+ import {
+@@ -1184,6 +1184,14 @@ const FAR_PART: readonly (readonly LatticePoint[])[] = Object.freeze([
+   ] as LatticePoint[]),
+ ]);
+ 
++/** PROBE, form H: `interior.laneFallsToAlley` true for squalid, poor, modest and comfortable; between two bands the one whose centre is nearer (its row weighs more), a tie the poorer. */
++function fallsToAlley(v: number): boolean {
++  const c = bandCentres(defaultBandCuts());
++  let best = 0;
++  for (let i = 1; i < c.length; i += 1) if (Math.abs(c[i] - v) < Math.abs(c[best] - v)) best = i;
++  return best <= 3;
++}
++
+ /** Makes a block of a face that stops (or stands): the deep-interior rule, its record, its residue accounting. */
+ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces['how'], stop: StopUse | null): void {
+   const kerbRings = fv === null ? [] : fv.kf.rings;
+@@ -1208,21 +1216,29 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
    // kernel: a slit would stay inserted as a lane while the block is recorded a court with its pre-slit kerb (N-52 (4),
    // detect-and-refuse; C-0288), so the ways and the blocks' interiors always agree.
    if ((interior === 'back_lane' || interior === 'through_alley') && fv !== null) {
@@ -25,7 +49,7 @@ index 61b8b35b..f7765464 100644
      let view: FaceView = fv;
      for (let i = 0; i < lines.length && !cut && run.stopped === null && run.abandoned === null; i += 1) {
        const cand = spineCandidate(run, view, lines[i], treatment);
-+      const swap = (): void => { if (form !== 'B' || swapped || interior !== 'back_lane' || i + 1 < lines.length || run.interior.shares[2] <= 0) return; swapped = true; treatment = 'through_alley'; lines.push(...alleys()); };
++      const swap = (): void => { if ((form !== 'B' && form !== 'H') || swapped || interior !== 'back_lane' || i + 1 < lines.length || (form === 'B' ? run.interior.shares[2] <= 0 : !fallsToAlley(run.ctx.prosperity))) return; swapped = true; treatment = 'through_alley'; lines.push(...alleys()); };
        if (cand === null) continue;
        const t = tryCandidate(run, view, cand, item.cell, run.faceAddress(item.hash), 0, treatment === 'back_lane' ? 'lane' : 'alley', {}, false);
        if (!t.ok) {
@@ -34,7 +58,7 @@ index 61b8b35b..f7765464 100644
          if (i === 0 && t.why === 'slit') lines.push(...offsetSpines(kerbRings, lines[0], spineWidth(run, treatment) / 2 + 2 * LATTICE.attractCm));
          // A refusal that re-walked the face: its slot again before another line reaches the kernel (C-0243); a face not
          // found as it was takes no further line (the block keeps its court: no kernel call on a face the run cannot see).
-@@ -1235,6 +1243,8 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+@@ -1235,6 +1251,8 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
        }
        if (!t.slit) {
          cut = true;
@@ -43,7 +67,7 @@ index 61b8b35b..f7765464 100644
          // Each child's seed: the pole of the component of kerb(child) that lies inside the parent's kerb at the cut
          // (`kerbRings`, the component the ladder read) — the parent's part on the child's side of the spine, less the
          // spine's band — never a point of another kerb component of the child FACE, even a larger one (J318, C-0338);
-@@ -1249,7 +1259,7 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+@@ -1249,7 +1267,7 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
      }
      if (!cut) {
        run.warn('W_DEEP_SPINE_REFUSED');

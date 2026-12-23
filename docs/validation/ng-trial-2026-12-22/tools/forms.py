@@ -4,7 +4,8 @@ import json,sys,os,math,collections,statistics as st
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); T=sys.argv[1:] or ['integrated-1','integrated-2','integrated-3','integrated-4','fusion-1','fusion-2','fusion-3','river-1','relief-3000-1']; sys.argv=sys.argv[:1]
 from detail import area,ln,q
 from court import box
-W='/home/user/maps-scratch'; D={'plain':W+'/towns/ship','A':W+'/form/A','B':W+'/form/B'}; TG={'modest':(.296,.148),'comfortable':None,'prosperous':(.146,.049)}
+W='/home/user/maps-scratch'; D={'plain':W+'/towns/ship','A':W+'/form/A','B':W+'/form/B','H':W+'/form/H'}
+D={k:v for k,v in D.items() if all(os.path.exists(f'{v}/{t}.json') for t in T)}; TG={'modest':(.296,.148),'comfortable':None,'prosperous':(.146,.049)}
 def inside(x,y,r):
     c=False
     for a,b in zip(r,r[1:]+r[:1]):
