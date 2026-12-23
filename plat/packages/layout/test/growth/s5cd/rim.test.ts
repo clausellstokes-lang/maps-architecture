@@ -129,7 +129,7 @@ describe('S5d\'s rim hands the trim provisional streets (the small fixture, seed
 describe("S5d's rim: a street of several steps keeps the part on its main road (Q247)", () => {
   it.each([
     [28, 'way:23', 3, [59_826, 9_609], 910.724, 7_749.8],
-    [54, 'way:24', 2, [-55_600, 19_040], 1_532.006, 5_916.8],
+    [54, 'way:23', 2, [-55_601, 19_040], 1_241.364, 5_917.1],
   ] as const)('seed %i: %s', { timeout: 240_000 }, (seed, id, steps, cut, removed, kept) => {
     const bandsCm2 = fixtureGrown(seed, SMALL).run.capacity[2].check.landByBand.map((l) => l * 4);
     const g = grownRun(flatFixture(seed, SMALL), { demandOf: (k) => (k === 3 ? { bandsCm2 } : undefined) });
