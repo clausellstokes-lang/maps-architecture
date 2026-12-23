@@ -1342,6 +1342,7 @@
     "plat/packages/kernel/src/arr/buffer.ts",
     "plat/packages/kernel/src/arr/offsetFace.ts",
     "plat/packages/kernel/src/arr/insetRing.ts",
+    "plat/packages/kernel/src/arr/onePass.ts",
     "plat/packages/kernel/test/arr/booleans-buffers/",
     "plat/packages/testkit/test/kernel/arr-booleans-buffers/ (the §3.7 (i) oracle-agreement tests: they import @plat/testkit — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's cases — which only the testkit test project sees; C-0122)",
     "plat/packages/kernel/src/arr/index.ts (the re-export lines of this item's five files; created empty by the scaffold, C-0013; handed over to M0-a-09, which appends its four lines — C-0122, in C-0095's form)"

@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-01",
-  "lane": "build/M0-c-01-fix-s10",
-  "lanes": ["build/M0-c-01", "build/M0-c-01-fix1", "build/M0-c-01-int-g12-fix1", "build/M0-c-01-fix-s1", "build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "session/s1-speed-1", "session/old-texts-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "session/s5-speed-1"],
+  "lane": "session/a08s6-seam-1",
+  "lanes": ["build/M0-c-01", "build/M0-c-01-fix1", "build/M0-c-01-int-g12-fix1", "build/M0-c-01-fix-s1", "build/M0-c-01-consolidate-1", "build/M0-c-01-fix-s2", "build/M0-c-01-fix-s3", "build/M0-c-01-fix-s4", "build/M0-c-01-fix-s5", "build/M0-c-01-fix-s6", "session/notes-rows-1", "session/s1-speed-1", "session/old-texts-1", "build/M0-c-01-fix-s8", "build/M0-c-01-fix-s10", "session/s5-speed-1", "session/a08s6-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T06:33:16.094Z",
+  "date": "2026-12-23T07:08:48.360Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/fixtures/", "plat/packages/layout/src/siting/", "plat/packages/layout/test/siting/"],
   "counts": { "created": 29, "changed": 2, "unchanged": 0, "deleted": 0 },
@@ -31,7 +31,7 @@
     { "path": "plat/packages/layout/test/siting/gates.test.ts", "status": "created", "sha256": "226cc3bb42559fd34d399ae1b46b1b6f96cae85bb39105c733d23e09dc9caa27", "size": 17244 },
     { "path": "plat/packages/layout/test/siting/geom.test.ts", "status": "created", "sha256": "6abc550bc6bb02b8d06db6bb9a0d9cd5bb9755038452d6abf22eeefc2b316079", "size": 6475 },
     { "path": "plat/packages/layout/test/siting/kept-arrays.ts", "status": "created", "sha256": "2ce690de0b89e8de4477f56014c4f755e16bde7abe87b194741035ef85f07785", "size": 11763 },
-    { "path": "plat/packages/layout/test/siting/lattice-rows.test.ts", "status": "created", "sha256": "4dd6a1368a0e36997cec965243666fb864a9268ffc8baa86b2c9bde981e09b56", "size": 17740 },
+    { "path": "plat/packages/layout/test/siting/lattice-rows.test.ts", "status": "created", "sha256": "2fb4089fb2e5a9ecdaf457476b8b49036cc4af1a80d739d0082b586d87892618", "size": 18036 },
     { "path": "plat/packages/layout/test/siting/lattice.test.ts", "status": "created", "sha256": "0bab5c8fd0f4cc29ed071cdaf836a90dbeae02ef4b33f7ff06adf7b83bef6f9a", "size": 17005 },
     { "path": "plat/packages/layout/test/siting/levelset.test.ts", "status": "created", "sha256": "33115e458490723ad2590877fdc26e5552d59ac0a953de1feb4c8d5980016ec3", "size": 11584 },
     { "path": "plat/packages/layout/test/siting/one-selection.test.ts", "status": "created", "sha256": "ca142dc3051a5b9189a36db7aa8b2abb37576ff5a5e984355be7afac0828393d", "size": 6947 },
@@ -45,8 +45,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0167", "L-0172", "L-0280", "L-0364", "L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0932", "L-0942", "L-0959", "L-0960", "L-0964", "L-0966"],
-      "lines": ["24ad4209942dd43c", "48dd76938987d2ef", "2d6fbbcf7a79d2e2", "70ca29aa331d1345", "85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "5b0f7aab16cf507a", "83971be3406bb246", "0b148737c2687a5b", "d75ea99f2a955c04", "2251d8ff403d5840", "42873dbf64f6be68"],
+      "ids": ["L-0167", "L-0172", "L-0280", "L-0364", "L-0460", "L-0601", "L-0603", "L-0816", "L-0818", "L-0886", "L-0908", "L-0932", "L-0942", "L-0959", "L-0960", "L-0964", "L-0966", "L-0972"],
+      "lines": ["24ad4209942dd43c", "48dd76938987d2ef", "2d6fbbcf7a79d2e2", "70ca29aa331d1345", "85273013a94471ad", "b71384e936169233", "3b4d5451faa95234", "3544546819aa6e1c", "a5619ab4d2a1be43", "c85a732f2183d213", "5c0ae5aeb000ed91", "5b0f7aab16cf507a", "83971be3406bb246", "0b148737c2687a5b", "d75ea99f2a955c04", "2251d8ff403d5840", "42873dbf64f6be68", "2907f0318dee4549"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

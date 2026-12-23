@@ -1,19 +1,20 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-08",
-  "lane": "build/M0-a-08-fix-s6",
-  "lanes": ["build/M0-a-08", "build/M0-a-08-fix1", "build/M0-a-08-fix-s1", "build/M0-a-08-fix-s2", "build/M0-a-08-fix-s3", "build/M0-a-08-consolidate-1", "build/M0-a-08-fix-s4", "build/M0-a-08-fix-s5", "build/M0-a-08-fix-s6"],
+  "lane": "session/a08s6-seam-1",
+  "lanes": ["build/M0-a-08", "build/M0-a-08-fix1", "build/M0-a-08-fix-s1", "build/M0-a-08-fix-s2", "build/M0-a-08-fix-s3", "build/M0-a-08-consolidate-1", "build/M0-a-08-fix-s4", "build/M0-a-08-fix-s5", "build/M0-a-08-fix-s6", "session/a08s6-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T06:51:07.690Z",
+  "date": "2026-12-23T07:08:46.921Z",
   "ownsSource": "docs/build/M0-work.json",
-  "owns": ["plat/packages/kernel/src/arr/winding.ts", "plat/packages/kernel/src/arr/booleans.ts", "plat/packages/kernel/src/arr/buffer.ts", "plat/packages/kernel/src/arr/offsetFace.ts", "plat/packages/kernel/src/arr/insetRing.ts", "plat/packages/kernel/test/arr/booleans-buffers/", "plat/packages/testkit/test/kernel/arr-booleans-buffers/ (the §3.7 (i) oracle-agreement tests: they import @plat/testkit — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's cases — which only the testkit test project sees; C-0122)", "plat/packages/kernel/src/arr/index.ts (the re-export lines of this item's five files; created empty by the scaffold, C-0013; handed over to M0-a-09, which appends its four lines — C-0122, in C-0095's form)"],
-  "counts": { "created": 27, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "owns": ["plat/packages/kernel/src/arr/winding.ts", "plat/packages/kernel/src/arr/booleans.ts", "plat/packages/kernel/src/arr/buffer.ts", "plat/packages/kernel/src/arr/offsetFace.ts", "plat/packages/kernel/src/arr/insetRing.ts", "plat/packages/kernel/src/arr/onePass.ts", "plat/packages/kernel/test/arr/booleans-buffers/", "plat/packages/testkit/test/kernel/arr-booleans-buffers/ (the §3.7 (i) oracle-agreement tests: they import @plat/testkit — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's cases — which only the testkit test project sees; C-0122)", "plat/packages/kernel/src/arr/index.ts (the re-export lines of this item's five files; created empty by the scaffold, C-0013; handed over to M0-a-09, which appends its four lines — C-0122, in C-0095's form)"],
+  "counts": { "created": 28, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/packages/kernel/src/arr/booleans.ts", "status": "created", "sha256": "68899925fd5ba1cfb875a856a6555badc56fda971cda344e217074ac6dda1125", "size": 3293 },
     { "path": "plat/packages/kernel/src/arr/buffer.ts", "status": "created", "sha256": "471e74412a5b7dffb15597ce7207031c25389accf6643aa2606ee08ebefd191b", "size": 20269 },
     { "path": "plat/packages/kernel/src/arr/insetRing.ts", "status": "created", "sha256": "cbc8e743a24026b7dbedd35780049f16cf5d2c12141166c6d251032ab41ea8c5", "size": 8813 },
     { "path": "plat/packages/kernel/src/arr/offsetFace.ts", "status": "created", "sha256": "2b2cf8332844c0ff9cb738b2b629dc55b3bbeb9100bdfea486a87877f66ec1ab", "size": 5915 },
+    { "path": "plat/packages/kernel/src/arr/onePass.ts", "status": "created", "sha256": "6c2ca9f4fac901fcde8ca0b3bcf97fc86370371e82eb1927f31fc626961606bc", "size": 21439 },
     { "path": "plat/packages/kernel/src/arr/winding.ts", "status": "created", "sha256": "8b1c94b3acd29979fa3358c2bcb566a75b4dfbddaaa9a05d2a0b5999fb10a578", "size": 35492 },
     { "path": "plat/packages/kernel/test/arr/booleans-buffers/booleans.test.ts", "status": "created", "sha256": "25841aaeb92a61084118cc3a5fcb919da5e456f0f17a143ed57e261a9a17cfc6", "size": 37717 },
     { "path": "plat/packages/kernel/test/arr/booleans-buffers/buffer.test.ts", "status": "created", "sha256": "d420f6b40fccac1cd7278224467fc7f38c2259ab025881903e6185ea6e4311ff", "size": 21121 },
@@ -41,8 +42,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0153", "L-0162", "L-0181", "L-0183", "L-0189", "L-0257", "L-0317", "L-0373", "L-0458", "L-0562", "L-0720", "L-0970", "P-0036"],
-      "lines": ["9b69ac7552cb5c9c", "b4d45d2f7348e6dc", "2047d0a4d7462f56", "284ca1a12910a10e", "e118ffb8e010de45", "a5d40dc6cd21fe3a", "78489bb4858d1c06", "43afdc08791e380b", "0f0f26757cf4d3dd", "dbb0db9199f76ae4", "4a5a45692957fe64", "ff092c2ee603f81c", "1e1384776dc02415"],
+      "ids": ["L-0153", "L-0162", "L-0181", "L-0183", "L-0189", "L-0257", "L-0317", "L-0373", "L-0458", "L-0562", "L-0720", "L-0970", "L-0972", "P-0036"],
+      "lines": ["9b69ac7552cb5c9c", "b4d45d2f7348e6dc", "2047d0a4d7462f56", "284ca1a12910a10e", "e118ffb8e010de45", "a5d40dc6cd21fe3a", "78489bb4858d1c06", "43afdc08791e380b", "0f0f26757cf4d3dd", "dbb0db9199f76ae4", "4a5a45692957fe64", "ff092c2ee603f81c", "2907f0318dee4549", "1e1384776dc02415"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

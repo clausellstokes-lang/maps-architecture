@@ -312,6 +312,10 @@ export type Warning = { code: WarningCode; count: number; at?: LatticePoint }; /
 Constructors (`num/result.ts:51–61`): `ok(value, warnings?)`, `err(code, detail, partial?)`,
 `degenerate(detail, partial?)`.
 
+A commit returns `TxResult<T>` (`tx/types.ts:98`): a `KernelResult<T>` whose refusal by role consistency carries `refused`, the
+role key (role, entity, ordinal) of the chain its text names. No other refusal has the property, and a wrapper typed
+`KernelResult` hides it.
+
 **Error codes** (`KernelError`, `num/result.ts:7`): `E_OUT_OF_RANGE`, `E_DEGENERATE`, `E_LEVEL`, `E_LOCKED`,
 `E_KEPT`, `E_SCOPE`, `E_STRUCTURAL`, `E_NOT_TWO_CROSSINGS`, `E_HOLE_CONTACT`, `E_SELF_INTERSECT`,
 `E_BELOW_MIN_EDGE`, `E_BELOW_MIN_ANGLE`, `E_BELOW_MIN_AREA`, `E_BELOW_MIN_WIDTH`, `E_NON_CONVEX`, `E_NO_PATH`,
@@ -438,22 +442,23 @@ The façade over a set of arenas. Each map entry's key must equal its arena's ke
 them without it throws). The returned object and its `geom` and `index` members are frozen.
 
 ```ts
-export interface Kernel {                                                                   // <!-- src/facade/types.ts:148 -->
-  plat(key: PlatKey): Plat;                                                                 // <!-- :150 -->
-  view(key: ArenaKey, level: Level): LevelView;                                             // <!-- :152 -->
-  resolve(ref: GeomRef, key: PlatKey): Resolved;                                            // <!-- :154 -->
+export interface Kernel {                                                                   // <!-- src/facade/types.ts:157 -->
+  plat(key: PlatKey): Plat;                                                                 // <!-- :159 -->
+  view(key: ArenaKey, level: Level): LevelView;                                             // <!-- :161 -->
+  resolve(ref: GeomRef, key: PlatKey): Resolved;                                            // <!-- :163 -->
   readonly geom: GeomOps;
   readonly index: IndexOps;
-  tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<Committed<T | KernelResult<unknown>[]>>;  // <!-- :161 -->
-  rng(options?: RngOptions): Rng;                                                           // <!-- :163 -->
+  tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): TxResult<Committed<T | KernelResult<unknown>[]>>;  // <!-- :171 -->
+  dryRun<T>(tx: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T>;      // <!-- :181 -->
+  rng(options?: RngOptions): Rng;                                                           // <!-- :183 -->
   readonly pool: NotBuiltStub<'M1'>;
-  assertCurrent(value: unknown, key?: PlatKey): void;                                       // <!-- :171 -->
+  assertCurrent(value: unknown, key?: PlatKey): void;                                       // <!-- :191 -->
 }
 ```
 - `plat(key)` returns the arena (throws for a key the kernel does not hold).
 - `view(key, level)` — a `LevelView` (§7.10).
 - `resolve` — §7.10.
-- `tx` — §7.2.
+- `tx`, `dryRun` — §7.2.
 - `rng(options?)` — a new derivation RNG (`createRng`, §7.13).
 - `pool` — not built (see §8).
 - `assertCurrent` — the debug build's stamp check; a no-op in production builds.
@@ -463,11 +468,12 @@ Related: `isTransientKey(k)` (`facade/kernel.ts:63`), `ArenaKey = PlatKey | Tran
 ### 7.2 Transactions
 
 ```ts
-// Kernel.tx (façade)                                                                       <!-- src/facade/types.ts:161 -->
-tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<Committed<T | KernelResult<unknown>[]>>;
+// Kernel.tx and Kernel.dryRun (façade)                                                     <!-- src/facade/types.ts:171, 181 -->
+tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): TxResult<Committed<T | KernelResult<unknown>[]>>;
+dryRun<T>(tx: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T>;
 // module form, on an arena directly
-export function tx<T>(p: Plat, spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>, env: TxEnv = {}): KernelResult<Committed<T | KernelResult<unknown>[]>> {   // <!-- src/tx/tx.ts:548 -->
-export interface Committed<T> {                                                             // <!-- src/tx/tx.ts:60 -->
+export function tx<T>(p: Plat, spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>, env: TxEnv = {}): TxResult<Committed<T | KernelResult<unknown>[]>> {   // <!-- src/tx/tx.ts:561 -->
+export interface Committed<T> {                                                             // <!-- src/tx/tx.ts:70 -->
   readonly record: CommitRecord | null;
   readonly value: T;
 }
@@ -478,6 +484,12 @@ results in issue order (declared form). Refusals: any op's or the callback's cod
 floors, `E_INVARIANT` for named checks), `E_INVARIANT` for a failed kernel row. Throws: both forms supplied; a
 `TransientKey`, `clearRegion` or `prepared` (not built); a programming error raised inside the batch (after restoring
 the arena).
+
+`dryRun` runs its callback on the overlay of a batch it opens, undoes everything and returns the callback's own result
+(`E_WORK_LIMIT` over `tx.workLimit`). It writes no record, moves no version, calls no listener and runs no commit row, so a
+refusal that only the commit finds does not show in it. A value read in it is dead after it; no level digest is read or
+attached in it. It throws inside an open batch on the same arena. (`arr/kerb.ts` has a private `dryRun` of its own: a
+savepoint of one operation inside a batch.)
 
 Declared ops:
 ```ts
@@ -568,7 +580,10 @@ export function retypeEdges(                                                    
   rekey?: { from: Id; to: Id; profiles?: { from?: AnyProfile; to?: AnyProfile }[] },
 ): KernelResult<RetypeResult> {
 ```
-Refusals: `E_DEGENERATE` `stretch`, `E_LEVEL`, `E_KEPT`, `E_WORK_LIMIT`. Returns both entities' new profiles.
+Refusals: `E_DEGENERATE` `stretch`, `E_LEVEL` (a `rekey` joins chains of one level), `E_KEPT`, `E_WORK_LIMIT`. Returns both
+entities' new profiles. Edges that already carry `to` keep one row, `to`'s profile holding there. The kernel holds no record of
+a scalar profile: where `to`'s is one, give it a knot that carries its constant first and hand that profile in; without it a
+chain moved wholly onto edges of `to` throws.
 
 **clearFiner** — remove finer content inside faces.
 ```ts
@@ -591,7 +606,8 @@ export function pinVertices(o: Overlay, refs: readonly VertexRef[]): KernelResul
 Sets the kernel `pinned` flag (exempt from smoothing moves). Refusals: `E_LEVEL`, `E_WORK_LIMIT`.
 
 Profile helpers (`tx/profile.ts`): `sampleProfile(plat, profile, owner, key, atCm)` (`:265`) samples a chain profile
-at a spacing or per vertex; also `cutKnot`, `joinProfiles`, `renumberKnots`, `routeLines`, `knotLines`,
+at a spacing or per vertex; also `cutKnot`, `joinProfiles` (of more than two knots on a join vertex the first and the last
+stay), `renumberKnots`, `routeLines`, `knotLines`,
 `sampleChain`, `sameValue`, `JOIN_TOLERANCE_CM`. `resolveStretch(p, key, ref)` (`tx/chains.ts:159`) resolves a
 `StretchRef`.
 
@@ -629,18 +645,25 @@ built; the façade types `claimSubFace` with the ring form only (`RingClaim`, `f
 ### 7.5 Booleans, buffers, offsets, insets
 
 These run on a private **scratch arrangement**: every operand segment is inserted through `insertChain` on a
-throw-away one-level arena, faces are labelled by winding number, and the kept region is traced. Output rings obey
-the insertion rules (attraction, `minEdge`, clearance). Outer rings are counter-clockwise, holes clockwise, each
+throw-away one-level arena, faces are labelled by winding number, and the kept region is traced. Such a ring obeys
+the insertion rules (attraction, `minEdge`, clearance). Where that arena refuses (`E_INVARIANT`), the operation is made once
+more in one exact pass over the segments, without an arena (`arr/onePass.ts`, C-0568): its rings are exact within the hot
+pixel, may hold an edge shorter than `minEdge`, and carry no warning. What enters an arena goes through `insertChain`, which
+alone holds those rules. Outer rings are counter-clockwise, holes clockwise, each
 started at its lowest-leftmost vertex. `Ring = Polygon` = `PointCm[]`, closing vertex not repeated
 (`arr/winding.ts:48`).
 
 ```ts
-export type BooleanOp = 'union' | 'intersection' | 'difference' | 'xor';                   // <!-- src/arr/booleans.ts:14 -->
-export type FillRule = 'nonzero' | 'evenodd';                                               // <!-- src/arr/booleans.ts:17 -->
-export function booleans(op: BooleanOp, a: readonly Ring[], b: readonly Ring[], fill: FillRule): KernelResult<Ring[]> {   // <!-- src/arr/booleans.ts:39 -->
+export type BooleanOp = 'union' | 'intersection' | 'difference' | 'xor';                   // <!-- src/arr/booleans.ts:18 -->
+export type FillRule = 'nonzero' | 'evenodd';                                               // <!-- src/arr/booleans.ts:21 -->
+export function booleans(op: BooleanOp, a: readonly Ring[], b: readonly Ring[], fill: FillRule, opts?: { readonly by?: 'overlay' | 'repair' | 'exact' }): KernelResult<Ring[]> {   // <!-- src/arr/booleans.ts:49 -->
 ```
+`opts.by` names the engine: `'overlay'` the scratch arena, its refusal the result; `'repair'`, the absent option, the arena and
+the exact pass where it refuses; `'exact'` the pass alone; any other value is a `RangeError`. The option goes when the scratch
+arena goes.
+
 Refusals: `E_DEGENERATE` `empty` (an empty result; the refusal carries the overlay's warnings, type `EmptyResult`,
-`arr/winding.ts:732`), `E_OUT_OF_RANGE`. Pure: needs no arena or transaction.
+`arr/winding.ts:767`), `E_OUT_OF_RANGE`. Pure: needs no arena or transaction.
 
 ```ts
 // (run)
@@ -652,16 +675,18 @@ booleans('intersection', [sq(0, 0, 100)], [sq(500, 500, 100)], 'nonzero');
 ```
 
 ```ts
-export type JoinKind = 'round' | 'square' | 'miter';                                        // <!-- src/arr/buffer.ts:30 -->
-export type EndKind = 'round' | 'square' | 'flat';                                          // <!-- src/arr/buffer.ts:33 -->
-export function buffer(                                                                     // <!-- src/arr/buffer.ts:345 -->
+export type JoinKind = 'round' | 'square' | 'miter';                                        // <!-- src/arr/buffer.ts:36 -->
+export type EndKind = 'round' | 'square' | 'flat';                                          // <!-- src/arr/buffer.ts:39 -->
+export function buffer(                                                                     // <!-- src/arr/buffer.ts:347 -->
   chains: readonly (readonly LatticePoint[])[],
   halfWidthCm: Cm | number | readonly (Cm | number)[],
   joins: JoinKind,
   ends: EndKind,
+  opts?: { readonly by?: 'overlay' | 'repair' | 'exact' },
 ): KernelResult<Ring[]> {
 ```
-The union of per-segment strips and per-vertex joins. Round joins/ends use chords of at most 2 cm sagitta
+The union of per-segment strips and per-vertex joins (`opts.by` as for `booleans`; in `'repair'` a refusal of any overlay of the
+union gives the whole union by the exact pass). Round joins/ends use chords of at most 2 cm sagitta
 (`SAGITTA_CM`). Half-width is one non-negative number or one per input point; anything else is a `RangeError`.
 Refusals: `E_DEGENERATE` `empty`, `E_OUT_OF_RANGE`. Pure. **(run)**
 `buffer([[P(0,0), P(1000,0)]], 100, 'round', 'flat')` → one 4-point ring. Helpers: `bufferParts`, `ringEdgeParts`,
@@ -984,7 +1009,7 @@ A staged branch throws `notBuilt('<milestone>'): …` when reached. `isNotBuilt(
 - **Version 0.0.0, private, UNLICENSED.** No compatibility promise exists yet.
 - **Façade = intended public surface.** The source designates `createKernel` / `Kernel` / `GeomOps` / `IndexOps` /
   `LevelView` (M0-a-16) plus the types they mention as the surface stages use. Everything else is exported from the
-  same root (the package re-exports every module), including raw arena primitives (`allocVertex`, `allocEdgePair`,
+  same root (the package re-exports every module; `Kernel.dryRun` joined the façade with C-0567), including raw arena primitives (`allocVertex`, `allocEdgePair`,
   `allocFace`, `freeVertex`, `setFaceOwner`, `addRoleRow`, …), index internals (`indexAdd`, `tombstone`,
   `gridInsert`, …) and insertion internals (`snapRound`, `planAttraction`, `rewalk`, …). Calling raw primitives
   bypasses transactions, journals and checks and can corrupt an arena — **treat them as internal**.
