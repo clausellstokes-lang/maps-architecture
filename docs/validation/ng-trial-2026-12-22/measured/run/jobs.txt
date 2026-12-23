@@ -1,3 +1,17 @@
+driftgeo-2	ship	FN_FORM=H npx tsx --conditions=plat-source bench/fn-drift.ts /home/user/maps-scratch/extra/driftgeo-2.json 2
+driftgeo-4	ship	FN_FORM=H npx tsx --conditions=plat-source bench/fn-drift.ts /home/user/maps-scratch/extra/driftgeo-4.json 4
+benta2-ship	ship	FN_RANK=1 FN_FORM=H FN_W=1.75 FN_WA=1.75 npx tsx --conditions=plat-source scripts/bench.mjs -- bentcut-ng --phase a --frame recorded --attempts 3 --workers 1
+bentb-ship	ship	FN_RANK=1 FN_FORM=H FN_W=1.75 FN_WA=1.75 npx tsx --conditions=plat-source scripts/bench.mjs -- bentcut-ng --phase b --frame recorded --attempts 3 --workers 1
+benta-ship	ship	FN_RANK=1 FN_FORM=H FN_W=1.75 FN_WA=1.75 npx tsx --conditions=plat-source scripts/bench.mjs -- bentcut-ng --phase a --workers 1
+flat18-integrated-4	flat	FN_RANK=1 FN_FORM=H FN_W=1.75 FN_WA=1.75 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/flat1.8 integrated:4
+flat18-integrated-1	flat	FN_RANK=1 FN_FORM=H FN_W=1.75 FN_WA=1.75 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/flat1.8 integrated:1
+flat07-integrated-4	ship	FN_RANK=1 FN_FORM=H FN_W=1.75 FN_WA=1.75 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/flat0.7 integrated:4
+drift-H	ship	FN_FORM=H npx vitest run --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/extra/drift-H.json bench/test/fusion/drift.test.ts -t 'base river'
+drift-W	ship	FN_W=1.75 FN_WA=1.75 npx vitest run --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/extra/drift-W.json bench/test/fusion/drift.test.ts -t 'base river'
+drift-R	ship	FN_RANK=1 npx vitest run --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/extra/drift-R.json bench/test/fusion/drift.test.ts -t 'base river'
+drift-HW	ship	FN_FORM=H FN_W=1.75 FN_WA=1.75 npx vitest run --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/extra/drift-HW.json bench/test/fusion/drift.test.ts -t 'base river'
+town-new-integrated-test	step	FN_CELLS=2-3 FN_SHIP=1 FN_STEP=0.6667 FN_FORM=H FN_W=1.75 FN_WA=1.75 FN_RANK=1 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/rank1test integrated:1:test
+tred-data-1b	ship	PLAT_FUZZ_RUNS=200 PLAT_FUZZ_SEED=20261222 npx vitest run -t '^(?!.*holed districts)' --passWithNoTests --maxWorkers=1 --reporter=json --outputFile=/home/user/maps-scratch/tests/tred-data-1b.json bench/test/bentcut-ng/phase-a.test.ts bench/test/bentcut/signature.test.ts bench/test/fusion/drift.test.ts packages/layout/test/infill/fabric/portals.test.ts packages/testkit/test/ladders/rungs-growth.test.ts packages/testkit/test/layout/infill-fabric/relocate.test.ts
 rank1-integrated-4	step	FN_CELLS=2-3 FN_SHIP=1 FN_STEP=0.6667 FN_FORM=H FN_W=1.75 FN_WA=1.75 FN_RANK=1 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/rank1 integrated:4
 rank1-integrated-1	step	FN_CELLS=2-3 FN_SHIP=1 FN_STEP=0.6667 FN_FORM=H FN_W=1.75 FN_WA=1.75 FN_RANK=1 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/rank1 integrated:1
 rank1-integrated-2	step	FN_CELLS=2-3 FN_SHIP=1 FN_STEP=0.6667 FN_FORM=H FN_W=1.75 FN_WA=1.75 FN_RANK=1 npx tsx --conditions=plat-source bench/fn-town.ts /home/user/maps-scratch/rank1 integrated:2
