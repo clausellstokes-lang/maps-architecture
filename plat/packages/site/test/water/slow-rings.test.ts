@@ -21,7 +21,7 @@
 // * (notes 13, 14) the loop river's refusal names its fast ring's own cause; and a body refused on both polygons does
 //   not stop the slow-only retry of a river whose fast ring the kernel refuses (the `fast` flag counts reaches).
 import { readFileSync } from 'node:fs';
-import { attachIndex, checkCI, createKernel, createPlat, createRng, err, rowKey, rowsOn, seedKey, STAGES, type Frame, type Hash128, type Kernel, type LatticePoint, type Ring } from '@plat/kernel';
+import { attachIndex, checkCI, createKernel, createPlat, createRng, rowKey, rowsOn, seedKey, STAGES, type Frame, type Hash128, type Kernel, type LatticePoint, type Ring } from '@plat/kernel';
 import { mintTownRoot, type Cm, type GeomRef, type StageContext, type Terrain, type WaterBody } from '@plat/model';
 import { describe, expect, it } from 'vitest';
 import { baseRivers } from '../../src/hydro/index.js';
@@ -29,7 +29,7 @@ import { baseTerrain, GROUND_KEY, TOWN_ROOT, type SiteEnv } from '../../src/terr
 import { cleanRing, clearRing, isSimple } from '../../src/water/offset.js';
 import { provedRings } from '../../src/water/polygons.js';
 import { insideRings, leftFaces, outerRingBatch, reachOf, ringsDist2, runS1, s1Stage, waterFaces, waterPolygons, type S1Output } from '../../src/water/index.js';
-import { everyL0EdgeShoreOrRing, frameOf, ground, hardFailures, heldRefs, pt, siteContext, SMALL_ARENA, waterBody } from './support.js';
+import { everyL0EdgeShoreOrRing, frameOf, ground, hardFailures, heldRefs, pt, refusingFirstRiverShore, siteContext, SMALL_ARENA, waterBody } from './support.js';
 
 /** A 1 000 m × 600 m arena (frame 500 m × 300 m, margin ½). */
 const { FRAME, REACH, OPTS } = SMALL_ARENA;
@@ -232,22 +232,6 @@ describe('waterPolygons and S1: a body whose kernel ring stays unclear is refuse
 
 /** The registered S1's composition on SMALL_RIVER (EP-01's small river frame: CITY, 30 ha, the river from the west, no mouth). */
 const SMALL_RIVER = { size: { rung: 'CITY', aspect: 1, areaHa: 30 }, site: { relief: 'plain' as const, river: { inflowBearingCdeg: 27_000, mouth: 'none' as const } } };
-
-/** The façade with its first insertion of the river's shore refused (a planted kernel refusal: the batch writes nothing). */
-function refusingFirstRiverShore(kernel: Kernel): Kernel {
-  let refused = false;
-  const geom = {
-    ...kernel.geom,
-    insertChain: ((o, pts, rows, cls, opts) => {
-      if (!refused && rows.some((r) => r.role === 'shore' && r.entity === 'water:river:0')) {
-        refused = true;
-        return err('E_INVARIANT', 'role consistency: (shore, water:river:0) branches (planted)');
-      }
-      return kernel.geom.insertChain(o, pts, rows, cls, opts);
-    }) as Kernel['geom']['insertChain'],
-  };
-  return { ...kernel, geom };
-}
 
 function registeredS1(seed: number): { out: ReturnType<typeof runS1>; plat: ReturnType<typeof createPlat> } {
   // the runner's StageContext for S1 (M0-x-02): the town root's key minted from the seed, one Rng per stage run
