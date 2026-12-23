@@ -37,8 +37,8 @@ neither message a seat nor restart the workflow for it. Tests run at the worker 
 then as the recipe says); it runs across all legs. You are authorised to create and force-push NEW and no other branch.
 
 **IF YOUR CONTAINER RESTARTS** (containers here restart every two to eight hours; /home/user/maps-scratch survives, /tmp
-and every process do not): re-check Node 24.12.0, the install and the machine id, render the briefs again only if the id
-changed, and then — (a) a leg in its FIRST build or FIRST closing check (no lane line of a later round number exists for
+and every process do not): re-check Node 24.12.0, the install and the machine id, render the briefs again only if the id's
+kind, cores or memory changed (another processor name or clock alone is noted and the round goes on, J866), and then — (a) a leg in its FIRST build or FIRST closing check (no lane line of a later round number exists for
 the item): relaunch step 5 for that leg with the same args and the same FROM, restart the snapshot loop and carry on
 without messaging the parent; there is no limit on the number of such relaunches; say it in the hand-back; (b) a FURTHER
 round (a fix round after a failed check): do NOT relaunch that leg — one snapshot, send the parent the LANDED and

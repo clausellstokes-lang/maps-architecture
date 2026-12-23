@@ -5,8 +5,8 @@
 
 Sets args.machine to tools/machine_profile.py's paragraph for this machine, args.machineId to its id, and args.maxLanes to its
 seat count (unless --keep-lanes, or the args ask for fewer). Prints the result path and a one-line summary. Every workflow's
-seats compare python3 tools/machine_profile.py --id with args.machineId and stop if they differ (the args were written for
-another machine). Never commit args fitted to one machine as another's.
+seats compare python3 tools/machine_profile.py --id with args.machineId: another kind, core count or memory stops them (the args
+were written for another machine); another processor name or clock alone is a restarted container, noted and gone on with (J866). Never commit args fitted to one machine as another's.
 """
 import json
 import os
