@@ -299,8 +299,8 @@ export const BAR_DEFS: readonly BarDef[] = Object.freeze([
     kernel: false,
     arrangement: false,
     groups: ['tiers'],
-    entry: "bench/src/tiers/runner.ts runTier (M0-f-02a) over bench/src/tier-jobs/index.ts manifest (M0-f-02a, M0-f-02b): tier:pr batched and whole, tier:nightly and tier:milestone whole",
-    workload: "M0's three tier manifests, each job's status derived at the run (C-0099, C-0121): the PR tier's gating batched sum (C-0097) and one whole run; the projected tiers once whole, one repeat on a > 5 % drift",
+    entry: "bench/src/tiers/runner.ts runTier (M0-f-02a) over bench/src/tier-jobs/index.ts manifest (M0-f-02a, M0-f-02b): tier:pr batched and whole; bench/src/timing-phase/receipts.ts projectSection over the receipts in docs/build/summaries/M0-f-02b.json: tier:nightly and tier:milestone, never run here",
+    workload: "M0's three tier manifests, each job's status derived at the run (C-0099, C-0121): the PR tier's gating batched sum (C-0097 (1)) and one whole run; the projected tiers from their jobs' receipts, each piece's processor time normalised by its own machine's calibrate scores (the session's ruling D6; C-0097 (2) superseded)",
     figures: (t) => [
       fig({ name: 'PR batched sum (gating)', key: 'tiers:pr', unit: 'min', budget: stated(t, /PR ≤ (\d+(?:\.\d+)?) min/, 'PR budget') }),
       fig({ name: 'PR whole run', key: 'tiers:pr:whole', unit: 'min', budget: stated(t, /PR ≤ (\d+(?:\.\d+)?) min/, 'PR budget'), role: 'reported' }),

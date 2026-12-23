@@ -334,7 +334,7 @@ export interface FigureRecord {
   readonly verdict: 'pass' | 'miss' | 'reported' | 'unmeasured';
   /** value ÷ budget. */
   readonly factor: number | null;
-  /** A reported figure above its budget (R12-4's restatement, M0-x-01). */
+  /** A reported figure above its budget (R12-4's restatement, M0-x-01); null when unmeasured, and for a lower bound (`atLeast`) not over it. */
   readonly exceeds: boolean | null;
   /** The samples the figure folds. */
   readonly n: number;
@@ -348,6 +348,10 @@ export interface FigureRecord {
   readonly legBuilds?: { readonly node: readonly string[]; readonly chromium: readonly string[] };
   readonly normalised: boolean;
   readonly why?: string;
+  /** The value is a LOWER BOUND (a projected tier some of whose pieces failed, were stopped or ran in part; S3). */
+  readonly atLeast?: true;
+  /** The figure's range where its pieces' own two scores leave one (a projected tier; S3), in the figure's unit. */
+  readonly range?: { readonly low: number; readonly high: number };
 }
 
 /** Judges a value against its figure's budget (`≈` as `≤` its figure, C-0440 (5)). */
