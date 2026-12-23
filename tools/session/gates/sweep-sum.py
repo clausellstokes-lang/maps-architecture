@@ -30,8 +30,8 @@ DECLARED = [  # (file suffix or folder, substring of the test's full name or '',
     ('bench/test/host/', '', 'J176 (reference machine)'),
     ('bench/test/timing/', '', 'J176 (reference machine)'),
     ('bench/test/site/summary.test.ts', '', 'J772 (7) (the canary)'),
-    ('packages/layout/test/growth/s5ab/q173.test.ts', '', "Q173's old pins (until M0-c-04 S7)"),
-    ('packages/layout/test/growth/s5ab/held.test.ts', '', "Q173's old pins (until M0-c-04 S7)"),
+    ('packages/layout/test/growth/s5cd/trim.test.ts', 'the runs the closing check met', 'Q296 (two named towns)'),
+    ('packages/kernel/test/arr/bands/derived.test.ts', 'straight lanes on B-FUZZ', 'Q295 (full strength, seed 40507)'),
 ]
 
 

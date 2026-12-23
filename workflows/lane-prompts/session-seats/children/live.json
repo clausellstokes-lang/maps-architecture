@@ -28,7 +28,8 @@
     "check/M0-c-02-close-s7",
     "build/M0-c-04-fix-s7",
     "check/M0-c-04-close-s7"
-   ]
+   ],
+   "state": "landed: leg 1 the 114th, leg 2 the 129th landing (23d5c254); archived"
   },
   {
    "letter": "EI",
@@ -424,7 +425,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC. The roads and the ribbon: the strength of the land's grain (1 and 1.5 on eight towns), S3's time, M0-c-01 S11 made final, the picture anew, the side streets' trial, the ribbon (M0-c-04 S10); no new census before the ruling on the walls' shares (Q293)",
+   "round": "SPEC. The roads: 2.5 alone against its own three rules, the rings' draw in the joint tree (Q293), the strength on towns with rings, the picture for the owner, the refuter's review, the census script; the ribbon (M0-c-04 S10) is taken",
    "lanes": []
   },
   {
@@ -508,7 +509,8 @@
    "lanes": [
     "build/M0-c-05-fix-s8",
     "check/M0-c-05-close-s8"
-   ]
+   ],
+   "state": "landed: the 128th landing (5e5e4767) with its seam (0d3a631e); archived"
   },
   {
    "letter": "FY",
@@ -582,7 +584,7 @@
    "session": "session_01FE9mEsZS9QWGaMLyWtVS3a",
    "branch": "wip/child-c02s9d",
    "created": "2026-12-23T05:41Z",
-   "round": "M0-c-02 S9 (the one function that lays a town wall: new file enceinte/course.ts with its tests and five stored inputs; dark; two lines; bound J869 @ a6b71d6d; checker fable; a further round is s13)",
+   "round": "M0-c-02 S9 (the one function that lays a town wall: new file enceinte/course.ts with its tests and five stored inputs; dark; two lines; bound J869 @ a6b71d6d; checker fable; a further round is s13) — ON ITS FINAL WORDING since 09:02Z (specs.json at 33a172bf)",
    "lanes": [
     "build/M0-c-02-fix-s9",
     "check/M0-c-02-close-s9"
@@ -615,7 +617,7 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "READER of the wall group of the one change (docs/validation/read-wall-switch-2026-12-23/brief.md; base a5db35e3): parts 1, 2 and four of six orders of part 3 handed back (bf847e62); left: the cause of the slow S3, the testkit's other reds, what rests on the walls' count, M0-c-01 S11 and M0-c-04 S10 when final",
+   "round": "Writes this seat's patch seams-4 (the rings' draw: dark piece, then the switch with the tests that need two walls); its reading of the wall group is filed (docs/validation/read-wall-switch-2026-12-23/)",
    "lanes": []
   },
   {
@@ -623,7 +625,7 @@
    "session": "session_01FE9mEwKLw4Mur7CMDnQEfJ",
    "branch": "wip/child-kernel-reader",
    "created": "2026-12-23T08:38Z",
-   "round": "READER of the kernel's next four orders (docs/validation/read-a05-rounds-2026-12-23/brief.md; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21, S22, M0-a-06 S13 with M0-a-13 S4",
+   "round": "READER of the kernel's next four orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 is read (ready with sixteen edits); S22, then M0-a-06 S13 with M0-a-13 S4 to come",
    "lanes": []
   }
  ],
@@ -794,7 +796,7 @@
    "name": "G16",
    "session": "session_01FE9mEvmcTgpf7QkBFexw6C",
    "what": "gate main5-p1of2 @ a2be00a5 (landings 113 to 117 with their seams)",
-   "state": "running since 04:38Z"
+   "state": "done 09:04Z: declared reds and the two of Q296 (J876); archived"
   },
   {
    "name": "G17",
@@ -824,7 +826,7 @@
    "name": "G19",
    "session": "session_01FE9mEvXQScGjNVfEmaUVBe",
    "what": "gate main6-p2of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
-   "state": "running since 07:19Z"
+   "state": "done 08:59Z: declared reds and the two of Q296 (J876); archived"
   },
   {
    "name": "G20",
