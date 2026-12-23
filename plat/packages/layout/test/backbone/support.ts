@@ -239,6 +239,26 @@ export function segsMeet(a: { x: number; y: number }, b: { x: number; y: number 
   return (o1 === 0 && on(a, b, c)) || (o2 === 0 && on(a, b, d)) || (o3 === 0 && on(c, d, a)) || (o4 === 0 && on(c, d, b));
 }
 
+/** The pairs of a course's segments (i < j) that meet off an end they share, or run over each other from one (exact; none on a simple course). */
+export function selfContacts(pts: readonly { x: number; y: number }[]): [number, number][] {
+  const out: [number, number][] = [];
+  for (let i = 0; i + 1 < pts.length; i += 1) {
+    for (let j = i + 1; j + 1 < pts.length; j += 1) {
+      const [a, b, c, d] = [pts[i], pts[i + 1], pts[j], pts[j + 1]];
+      if (key(a) === key(b) || key(c) === key(d)) continue;
+      const s = [a, b].find((p) => key(p) === key(c) || key(p) === key(d));
+      if (s === undefined) {
+        if (segsMeet(a, b, c, d)) out.push([i, j]);
+        continue;
+      }
+      const u = key(s) === key(a) ? b : a;
+      const v = key(s) === key(c) ? d : c;
+      if ((u.x - s.x) * (v.y - s.y) === (u.y - s.y) * (v.x - s.x) && (u.x - s.x) * (v.x - s.x) + (u.y - s.y) * (v.y - s.y) > 0) out.push([i, j]);
+    }
+  }
+  return out;
+}
+
 /** The angle (degrees, [0, 180]) between two directions. */
 export function angleDeg(u: { x: number; y: number }, v: { x: number; y: number }): number {
   return (Math.abs(Math.atan2(u.x * v.y - u.y * v.x, u.x * v.x + u.y * v.y)) * 180) / Math.PI;

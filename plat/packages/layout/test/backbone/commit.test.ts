@@ -5,13 +5,14 @@
 // fixture's 0 (backbone.test.ts) is a measurement that can fail; the count is of shares between ways only (a street
 // along the plaza's side is none). The hardening round S3's pins on synthetic routes: the T band's edges, a way whose
 // first chain is not its highest, the junction kinds after a fallback to the lattice courses, and a spur cut before the
-// graph (Q52 A).
+// graph (Q52 A). And c-03 S5's: the spur kept where its shortcut would cut the plaza (N-c3-1), a shortcut that crosses
+// the part's own course, a smoothed course that crosses itself.
 import { describe, expect, it } from 'vitest';
-import { err, STAGES, type Kernel, type KernelTx } from '@plat/kernel';
+import { err, STAGES, type Kernel, type KernelTx, type LatticePoint } from '@plat/kernel';
 import type { Cdeg } from '@plat/model';
 import { tableView } from '@plat/tables';
 import { commitOuterRing, commitRoutes, type RoutePoint, type S4Route } from '../../src/index.js';
-import { edgesWith, kernelFor, P, runSite, segsMeet, smallSite, verticesWith, wayEdges, wayLine } from './support.js';
+import { edgesWith, insideRing, kernelFor, key, P, runSite, segsMeet, selfContacts, smallSite, verticesWith, wayEdges, wayLine } from './support.js';
 
 describe("commitRoutes' validation and fallback (C-0236 (12))", () => {
   it('a smoothed course that would cut into the plaza falls back; the way never meets the plaza ring', () => {
@@ -192,5 +193,123 @@ describe("a route part's spur is cut before the graph: the way stays one simple 
     expect(r.value.graph.routes[0].points.map((p) => p.at)).toEqual([P(2000, 0), P(-2100, -15), P(-2100, -10000), P(-2100, -20000)]);
     const line = wayLine(wayEdges(plat).get('way:0') ?? []);
     expect([line[0], line[line.length - 1]]).toContainEqual(P(2000, 0));
+  });
+
+  // The plaza's corner (0, −12) stands in the spur's sliver: the shortcut (2 000, 0) → (−2 100, −15) runs 5 cm inside it,
+  // the course as given 7 cm outside (N-c3-1).
+  it("keeps the spur point where the shortcut would cut the plaza's corner, and the way clears the plaza; with the corner off the shortcut the spur is cut", { timeout: 60_000 }, () => {
+    const run = (ring: LatticePoint[]): { points: string[]; crossing: number } => {
+      const site = smallSite(1);
+      const { plat, k } = kernelFor(site);
+      expect(commitOuterRing(site, k).ok).toBe(true);
+      const r = commitRoutes([spur], k, { tables: tableView(), rung: 'CITY', spacingCm: 2500, plaza: ring });
+      expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+      if (!r.ok) return { points: [], crossing: -1 };
+      expect(() => wayLine(wayEdges(plat).get('way:0') ?? [])).not.toThrow();
+      // The way's edges meeting a side of the plaza, but the attach point's own edge at the attach point.
+      const attach = spur.points[0].at;
+      let crossing = 0;
+      for (const e of edgesWith(plat, 'way', 'way:0')) {
+        const other = key(e.a) === key(attach) ? e.b : key(e.b) === key(attach) ? e.a : null;
+        ring.forEach((p, i) => {
+          const q = ring[(i + 1) % ring.length];
+          if (segsMeet(e.a, e.b, p, q) && !(other !== null && segsMeet(attach, attach, p, q) && !segsMeet(other, other, p, q) && !insideRing(ring, other))) crossing += 1;
+        });
+      }
+      return { points: r.value.graph.routes[0].points.map((p) => key(p.at)), crossing };
+    };
+    const given = spur.points.map((p) => key(p.at));
+    const corner = [P(0, -12), P(4000, 12), P(4000, 4000), P(0, 4000)];
+    expect(segsMeet(P(2900, -25), P(-2100, -15), corner[0], corner[3])).toBe(false);
+    expect(segsMeet(P(2000, 0), P(-2100, -15), corner[0], corner[3])).toBe(true);
+    expect(run(corner)).toEqual({ points: given, crossing: 0 });
+    // The same corner 12 cm further north: off the shortcut, the attach point still on the plaza's side.
+    expect(run(plaza)).toEqual({ points: [given[0], ...given.slice(2)], crossing: 0 });
+  });
+
+  // The spur (−3 000, 0) between (0, 20) and (15 000, 0); the part comes back to a point 6 cm above the spur's long edge,
+  // in the sliver its shortcut cuts off (c-03 S5).
+  const poked = (b: Partial<RoutePoint> = {}): S4Route => ({
+    ...spur,
+    points: [{ at: P(0, 10000), pin: 'attach', pinId: 'plaza:0' }, { at: P(0, 20) }, { at: P(-3000, 0) }, { at: P(15000, 0) }, { at: P(15000, 5000), ...b }, { at: P(6000, 5000) }, { at: P(5000, 6) }, { at: P(4000, 5000) }, { at: P(4000, 10000), pin: 'gate', pinId: 'gate:a' }],
+  });
+  const graphOf = (r: S4Route): string[] => {
+    const site = smallSite(1);
+    const { k } = kernelFor(site);
+    expect(commitOuterRing(site, k).ok).toBe(true);
+    const c = commitRoutes([r], k, { tables: tableView(), rung: 'CITY', spacingCm: 2500 });
+    expect(c.ok, c.ok ? '' : c.detail).toBe(true);
+    if (!c.ok) return [];
+    expect(selfContacts(c.value.graph.routes[0].points.map((p) => p.at))).toEqual([]);
+    for (const x of c.value.spines) expect(selfContacts(x)).toEqual([]);
+    return c.value.graph.routes[0].points.map((p) => key(p.at));
+  };
+  it("a shortcut that crosses the part's own course is cut there; the part is kept as given where the loop holds a held point", { timeout: 60_000 }, () => {
+    expect(selfContacts(poked().points.map((p) => p.at))).toEqual([]);
+    expect(graphOf(poked())).toEqual(['0,10000', '0,20', '5000,6', '4000,5000', '4000,10000']);
+    expect(graphOf(poked({ held: true }))).toEqual(poked().points.map((p) => key(p.at)));
+  });
+  it('a part given with its segment from the attach point across its own course is cut there too', { timeout: 60_000 }, () => {
+    const across: S4Route = { ...spur, points: [{ at: P(0, 0), pin: 'attach', pinId: 'plaza:0' }, { at: P(5000, 0) }, { at: P(5000, 3000) }, { at: P(2500, 3000) }, { at: P(2500, -3000) }, { at: P(2500, -10000), pin: 'gate', pinId: 'gate:a' }] };
+    expect(graphOf(across)).toEqual(['0,0', '2500,-3000', '2500,-10000']);
+  });
+});
+
+describe('a junction merge whose cut would cross the plaza is not made (c-03 S5)', () => {
+  it('commitRoutes hands the graph its obstacle sides', { timeout: 60_000 }, () => {
+    // graph.test.ts's merge that makes a route cross itself: the cut's new join runs (0, 300) → (3 000, 600).
+    const pt = (x: number, y: number, pin?: RoutePoint['pin'], pinId?: string): RoutePoint => ({ at: P(x, y), ...(pin === undefined ? {} : { pin, pinId }) });
+    const part = (id: string, order: number, points: RoutePoint[]): S4Route => ({ id: `${id}/in`, order, part: 'inward', class: 'primary', points, spans: [], from: { kind: 'plaza', id: 'plaza:0' }, to: { kind: 'gate', id } });
+    const routes = [
+      part('gate:r', 0, [pt(0, 300, 'attach', 'plaza:0'), pt(6000, 300), pt(6000, -2000), pt(4000, -2000), pt(3000, 0), pt(2000, -2000), pt(0, -4000, 'gate', 'gate:r')]),
+      part('gate:c', 1, [pt(3000, 600, 'attach', 'plaza:0'), pt(3000, 3000), pt(5000, 6000, 'gate', 'gate:c')]),
+      part('gate:d', 2, [pt(3000, 0), pt(3000, -3000), pt(3000, -6000, 'gate', 'gate:d')]),
+    ];
+    const merges = (plaza?: LatticePoint[]): number => {
+      const site = smallSite(1);
+      const { k } = kernelFor(site);
+      expect(commitOuterRing(site, k).ok).toBe(true);
+      const r = commitRoutes(routes, k, { tables: tableView(), rung: 'CITY', spacingCm: 2500, ...(plaza === undefined ? {} : { plaza }) });
+      expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+      return r.ok ? r.value.report.merges.length : -1;
+    };
+    expect(merges()).toBe(1);
+    expect(merges([P(1400, 400), P(1600, 400), P(1600, 500), P(1400, 500)])).toBe(0);
+  });
+});
+
+describe('a smoothed course that crosses itself falls back alone (c-03 S5; C-0236 (12))', () => {
+  it('the corner cut across a held point standing in it: that chain keeps its simplified course, the other its smoothed one, in one batch', { timeout: 60_000 }, () => {
+    const part = (id: string, order: number, pts: readonly (readonly [number, number])[], held: number): S4Route => ({
+      id: `${id}/in`,
+      order,
+      part: 'inward',
+      class: 'primary',
+      points: pts.map(([x, y], i): RoutePoint => ({ at: P(x, y), ...(i === 0 ? { pin: 'attach', pinId: 'plaza:0' } : i === pts.length - 1 ? { pin: 'gate', pinId: id } : i === held ? { held: true } : {}) })),
+      spans: [],
+      from: { kind: 'plaza', id: 'plaza:0' },
+      to: { kind: 'gate', id },
+    });
+    // The part turns north at (10 000, 0) and comes back to the held point (9 300, 700) inside that corner, between it
+    // and the curve corner cutting lays there.
+    const a = part('gate:a', 0, [[0, 0], [2500, 0], [5000, 0], [7500, 0], [10000, 0], [10000, 2500], [10000, 5000], [10000, 7500], [10000, 10000], [5000, 10000], [5000, 5000], [9300, 700], [4000, 3000], [-3000, 3000], [-3000, 8000]], 11);
+    const b = part('gate:b', 1, [[-10000, -10000], [-12500, -10000], [-15000, -10000], [-15000, -12500], [-15000, -15000]], -1);
+    expect(selfContacts(a.points.map((p) => p.at))).toEqual([]);
+    const site = smallSite(1);
+    const { plat, k } = kernelFor(site);
+    expect(commitOuterRing(site, k).ok).toBe(true);
+    let batches = 0;
+    const counted: Kernel = { ...k, tx: ((t: KernelTx, fn?: never) => {
+      if (t.stage === STAGES.S4) batches += 1;
+      return k.tx(t, fn);
+    }) as Kernel['tx'] };
+    const r = commitRoutes([a, b], counted, { tables: tableView(), rung: 'CITY', spacingCm: 2500 });
+    expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+    if (!r.ok) return;
+    expect(batches).toBe(1);
+    expect(r.value.report.unsmoothed).toBe(1);
+    for (const x of r.value.spines) expect(selfContacts(x)).toEqual([]);
+    expect(r.value.spines[1].length).toBeGreaterThan(b.points.length);
+    for (const [id, edges] of wayEdges(plat)) expect(() => wayLine(edges), id).not.toThrow();
   });
 });

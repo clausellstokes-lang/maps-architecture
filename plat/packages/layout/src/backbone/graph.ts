@@ -9,8 +9,12 @@
 //   reported (a gate carries exactly its road out and its street in, §4.3 *Routes*);
 // * the routes are rewritten through the merge (a merged point becomes its keeper, a repeated point closes a loop that
 //   is cut out) and the graph rebuilt from them, so every chain is a run of whole route edges; a parallel fold's splice
-//   is cut the same way (c-03 S3), so every route part stays a simple path.
-import type { LatticePoint } from '@plat/kernel';
+//   is cut the same way (c-03 S3);
+// * a splice or a merge that makes a course CROSS itself between two of its points is cut at the crossing as at a point
+//   visited twice (`withoutCrossings`, c-03 S5: the loop goes, unless it holds a pin or a held point or the new join
+//   meets what it may not); where that cannot be, the fold is not taken, the merge not made — so every route part that
+//   comes in as a simple path leaves as one.
+import { orient2d, type LatticePoint } from '@plat/kernel';
 import { distToSegment, segmentsMeet } from '../siting/geom.js';
 import type { ArterialGraph, Chain, GraphEdge, GraphNode, JunctionKeptApart, JunctionMerge, RoutePoint, S4Route } from './types.js';
 
@@ -89,9 +93,9 @@ function isJunction(n: GraphNode): boolean {
 
 /**
  * The junction merge (see the header): which node each node is merged into (itself when kept), the merges made and the
- * pairs kept apart.
+ * pairs kept apart. The nodes of `alone` take part in none.
  */
-function mergePlan(nodes: readonly GraphNode[], mergeCm: number): { rep: Int32Array; merges: JunctionMerge[]; keptApart: JunctionKeptApart[] } {
+function mergePlan(nodes: readonly GraphNode[], mergeCm: number, alone: ReadonlySet<number>): { rep: Int32Array; merges: JunctionMerge[]; keptApart: JunctionKeptApart[] } {
   const rep = new Int32Array(nodes.length);
   for (let i = 0; i < nodes.length; i += 1) rep[i] = i;
   const find = (i: number): number => {
@@ -100,7 +104,7 @@ function mergePlan(nodes: readonly GraphNode[], mergeCm: number): { rep: Int32Ar
     return r;
   };
   const js: number[] = [];
-  for (let i = 0; i < nodes.length; i += 1) if (isJunction(nodes[i])) js.push(i);
+  for (let i = 0; i < nodes.length; i += 1) if (isJunction(nodes[i]) && !alone.has(i)) js.push(i);
   const limit2 = mergeCm * mergeCm;
   const pairs: { i: number; j: number; d2: number }[] = [];
   for (let a = 0; a < js.length; a += 1) {
@@ -175,12 +179,68 @@ function revisits(points: readonly RoutePoint[]): boolean {
   return false;
 }
 
-/** A route rewritten through the merge: points mapped to their keepers, repeats removed, loops cut out, spans re-found. */
-function rewrite(r: S4Route, nodes: readonly GraphNode[], byKey: ReadonlyMap<string, number>, rep: Int32Array): S4Route {
+function samePoint(p: LatticePoint, q: LatticePoint): boolean {
+  return p.x === q.x && p.y === q.y;
+}
+
+/**
+ * Where a course crosses itself (c-03 S5): its segments i < j (from points i and j) that meet off an end they share —
+ * the first j that meets an earlier one and the last such i, so the loop between them holds no other — or null. Exact.
+ * Two segments sharing an end cross only where they run back over each other from it; so a point repeated in place, a
+ * segment of no length, is no crossing (what it lies on, the segments beside it meet).
+ */
+export function crossingOf(course: readonly LatticePoint[]): readonly [number, number] | null {
+  for (let j = 1; j + 1 < course.length; j += 1) {
+    const c = course[j];
+    const d = course[j + 1];
+    const x0 = Math.min(c.x, d.x);
+    const x1 = Math.max(c.x, d.x);
+    const y0 = Math.min(c.y, d.y);
+    const y1 = Math.max(c.y, d.y);
+    for (let i = j - 1; i >= 0; i -= 1) {
+      const a = course[i];
+      const b = course[i + 1];
+      if (Math.max(a.x, b.x) < x0 || Math.min(a.x, b.x) > x1 || Math.max(a.y, b.y) < y0 || Math.min(a.y, b.y) > y1) continue;
+      const atA = samePoint(a, c) || samePoint(a, d);
+      if (atA || samePoint(b, c) || samePoint(b, d)) {
+        const s = atA ? a : b;
+        const u = atA ? b : a;
+        const v = samePoint(c, s) ? d : c;
+        if (orient2d(s.x, s.y, u.x, u.y, v.x, v.y) === 0 && (u.x - s.x) * (v.x - s.x) + (u.y - s.y) * (v.y - s.y) > 0) return [i, j];
+      } else if (segmentsMeet(a, b, c, d)) return [i, j];
+    }
+  }
+  return null;
+}
+
+/**
+ * A course cut at each crossing as `cutLoops` cuts at a point visited twice (c-03 S5): the points between the two
+ * segments go and the course joins the first segment's start to the second's end, until none is left. Lawful only where
+ * the points that go hold no pin and no held point and the new join is `clear`; null where a crossing cannot be cut so.
+ * A course with no crossing is returned as it is; the points kept are the ones given.
+ */
+export function withoutCrossings(points: readonly RoutePoint[], clear: (a: RoutePoint, b: RoutePoint) => boolean): readonly RoutePoint[] | null {
+  let out = points;
+  for (;;) {
+    const at = crossingOf(out.map((p) => p.at));
+    if (at === null) return out;
+    const [i, j] = at;
+    if (out.slice(i + 1, j + 1).some((p) => p.pin !== undefined || p.held === true) || !clear(out[i], out[j + 1])) return null;
+    out = [...out.slice(0, i + 1), ...out.slice(j + 1)];
+  }
+}
+
+/**
+ * A route rewritten through the merge: points mapped to their keepers, repeats removed, loops cut out, spans re-found.
+ * Null where the merge moves a point of it so that it crosses itself and the crossing cannot be cut (`withoutCrossings`).
+ */
+function rewrite(r: S4Route, nodes: readonly GraphNode[], byKey: ReadonlyMap<string, number>, rep: Int32Array, clear: (a: RoutePoint, b: RoutePoint) => boolean): S4Route | null {
+  let moved = false;
   const mapped: RoutePoint[] = r.points.map((p) => {
     const i = byKey.get(pointKey(p.at)) as number;
     const k = rep[i];
     if (k === i) return p;
+    moved = true;
     const n = nodes[k];
     return {
       at: n.at,
@@ -188,7 +248,9 @@ function rewrite(r: S4Route, nodes: readonly GraphNode[], byKey: ReadonlyMap<str
       ...(p.held === true || n.held ? { held: true } : {}),
     };
   });
-  const out = cutLoops(mapped);
+  const cut = cutLoops(mapped);
+  const out = moved ? withoutCrossings(cut, clear) : cut;
+  if (out === null) return null;
   const spans: { at: number; bridge: string }[] = [];
   for (const s of r.spans) {
     const a = pointKey(r.points[s.at].at);
@@ -247,16 +309,35 @@ function chainsOf(nodes: readonly GraphNode[], edges: readonly GraphEdge[]): Cha
 
 /**
  * §4.3's arterial graph of `routes`: their union with each edge's multiplicity, the junctions closer than `mergeCm`
- * merged on the graph (see the header), split into chains.
+ * merged on the graph (see the header), split into chains. A merge that would make a route cross itself where the
+ * crossing cannot be cut — a pin or a held point in the loop, or a new join meeting one of `avoid`'s sides — is not
+ * made: the points of that route it would move take part in no merge, listed neither in `merges` nor in `keptApart`.
  */
-export function arterialGraph(routes: readonly S4Route[], mergeCm: number): ArterialGraph {
+export function arterialGraph(routes: readonly S4Route[], mergeCm: number, avoid: readonly Seg[] = []): ArterialGraph {
   const first = union(routes);
   const byKey = new Map<string, number>();
   first.nodes.forEach((n, i) => byKey.set(pointKey(n.at), i));
-  const plan = mergePlan(first.nodes, mergeCm);
-  const rewritten = plan.merges.length === 0 ? routes.map((r) => ({ ...r })) : routes.map((r) => rewrite(r, first.nodes, byKey, plan.rep));
-  const { nodes, edges } = plan.merges.length === 0 ? first : union(rewritten);
-  return { nodes, edges, chains: chainsOf(nodes, edges), routes: rewritten, merges: plan.merges, keptApart: plan.keptApart };
+  const clear = (a: RoutePoint, b: RoutePoint): boolean => !avoid.some((s) => meets(a.at, b.at, s));
+  const alone = new Set<number>();
+  for (;;) {
+    const plan = mergePlan(first.nodes, mergeCm, alone);
+    if (plan.merges.length === 0) return { ...first, chains: chainsOf(first.nodes, first.edges), routes: routes.map((r) => ({ ...r })), merges: plan.merges, keptApart: plan.keptApart };
+    const rewritten: S4Route[] = [];
+    for (const r of routes) {
+      const w = rewrite(r, first.nodes, byKey, plan.rep, clear);
+      if (w !== null) {
+        rewritten.push(w);
+        continue;
+      }
+      for (const p of r.points) {
+        const i = byKey.get(pointKey(p.at)) as number;
+        if (plan.rep[i] !== i) alone.add(i);
+      }
+    }
+    if (rewritten.length < routes.length) continue;
+    const { nodes, edges } = union(rewritten);
+    return { nodes, edges, chains: chainsOf(nodes, edges), routes: rewritten, merges: plan.merges, keptApart: plan.keptApart };
+  }
 }
 
 /** One fold of a parallel run (C-0236 (16)): the route, the earlier route it now follows, the points replaced. */
@@ -283,7 +364,9 @@ function meets(p: LatticePoint, q: LatticePoint, s: Seg): boolean {
  * kind (inward with inward, outward with outward) — on no point of it — for more than one step along the route is laid
  * along that earlier part instead: its points replaced by the earlier part's points between the vertices nearest the
  * run's two ends, joined by straight segments that meet none of `avoid`'s sides (else the run stays, and the next is
- * tried). ≤ `FOLDS_PER_ROUTE` folds per route part.
+ * tried). A join that crosses the part's own kept course is cut there with the loop it closes; where that cannot be
+ * (`withoutCrossings`, its new joins meeting none of `avoid`'s sides either), the run stays too (c-03 S5): a fold never
+ * leaves a part that crosses itself. ≤ `FOLDS_PER_ROUTE` folds per route part.
  */
 export function foldParallel(routes: readonly S4Route[], sepCm: (r: S4Route) => number, stepCm: number, avoid: readonly Seg[]): { routes: S4Route[]; folds: ParallelFold[] } {
   const out: S4Route[] = routes.map((r) => ({ ...r }));
@@ -353,10 +436,15 @@ export function foldParallel(routes: readonly S4Route[], sepCm: (r: S4Route) => 
           const ok = along.length > 0 && !avoid.some((s) => meets(before, along[0].at, s) || meets(along[along.length - 1].at, after, s));
           if (ok) {
             // The splice can revisit a point (the earlier part doubling back toward this one's kept stretch): the
-            // loop is cut as the merge's rewrite cuts it, so the part stays a simple path (a splice that only repeats
-            // a point in place — its join on the earlier part's vertex — is kept as it is: no loop, no edge).
+            // loop is cut as the merge's rewrite cuts it (a splice that only repeats a point in place — its join on the
+            // earlier part's vertex — is kept as it is: no loop, no edge). And a join can cross the kept stretch
+            // between two points (c-03 S5): cut there too, else the fold is not taken.
             const spliced: RoutePoint[] = [...pts.slice(0, j), ...along.map((x) => ({ at: x.at, ...(x.pin === undefined ? {} : { pin: x.pin }), ...(x.pinId === undefined ? {} : { pinId: x.pinId }), ...(x.pinOrdinal === undefined ? {} : { pinOrdinal: x.pinOrdinal }) })), ...pts.slice(k + 1)];
-            const rewritten = revisits(spliced) ? cutLoops(spliced) : spliced;
+            const rewritten = withoutCrossings(revisits(spliced) ? cutLoops(spliced) : spliced, (a, b) => !avoid.some((s) => meets(a.at, b.at, s)));
+            if (rewritten === null) {
+              j = k + 1;
+              continue;
+            }
             const spans: { at: number; bridge: string }[] = [];
             for (let m = 0; m + 1 < rewritten.length; m += 1) {
               const a = rewritten[m];
