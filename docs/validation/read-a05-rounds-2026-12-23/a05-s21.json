@@ -1,0 +1,157 @@
+{
+ "ready": "with the edits",
+ "edits": [
+  {
+   "place": "this",
+   "old": "TO MEASURE AGAIN on that head, for S16 and S18 change the router and the figures here come from a tree without them: the row counts, the register's kinds, N-23's P3.",
+   "new": "ALL FIVE ARE ON THE HEAD. MEASURED AGAIN there (docs/validation/read-a05-rounds-2026-12-23/README.md): the row counts below, the register's fourteen kinds (all green, nothing to re-record), N-23's P3 (the arena with the third chain gone equals the arena before it).",
+   "why": "The re-measurement this sentence asked for is done on S18's tree."
+  },
+  {
+   "place": "this",
+   "old": "SHOWN by prints with the `shape` rows taken out: equal, base against tree, on integrated seeds 1 and 4, fusion seeds 1 and 4 and relief-60 default seeds 1, 2 and 3, the rows counted per seed. ON THE SESSION'S EMULATION OF THIS VERY WRITE (the level view, nothing for a chain given again): integrated 1 holds 55 rows, relief-60 seeds 1, 2 and 3 hold 139, 63 and 86 (44, 48, 46 and 68 of them by J776's narrower write); on that head without S16 and S18, so measure them again.",
+   "new": "SHOWN by prints with the `shape` rows taken out, equal base against tree at the end of S8, the rows counted per seed. MEASURED on S18's tree with this very write, CITY size: fusion 1, 3 and 4 hold 62, 71 and 68 rows, integrated 1 and 4 hold 62 and 68, relief-60 1, 2 and 3 hold 147, 79 and 85, river 5 holds 84, all of level 1; on the nine every vertex, edge, flag and other row, the records and the report are equal, and the first root that moves is S3's, S4's or S5's. The round repeats four of them (one of each kind).",
+   "why": "New counts on S18's tree (the old: 55; 139, 63, 86); nine towns compared, none differs beyond the rows."
+  },
+  {
+   "place": "this",
+   "old": "Goldens and registers of this item that hold a print are re-recorded in the round, each named with its count of changed cases;",
+   "new": "The one golden of this item that moves is test/insert/step3-5/bfuzz.test.ts, 'N-7: the golden digest of a fixed B-FUZZ slice': re-recorded in the round with its count of changed cases, the slice's prints without the `shape` rows shown equal; a register or golden beside it that moves is a finding, not a re-record;",
+   "why": "On the tree with the write, kernel test/insert, test/tx and test/invariants have exactly 26 reds: this golden and the 25 cases of the loan."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "for each vertex v that is OWN to the chain, `(shape, e)` is added",
+   "new": "for each vertex v of the batch's level or coarser that is OWN to the chain, `(shape, e)` is added",
+   "why": "The entry reads edges and rows in the level view but says nothing of the vertex. An L1 row on an L3 vertex passes every oracle in the arena, and `decodeArena` refuses the saved arena."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "LAID BY THIS INSERTION OR GAINED e's ROW IN IT (ruled:",
+   "new": "LAID BY THIS INSERTION OR GAINED e's ROW IN IT, a row being a (role, entity): a second role of e laid over e's own run gains one there (ruled:",
+   "why": "'e's row' is ambiguous for an entity with two roles. Read by the entity alone, the own point of the second role stays unmarked."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "An edge that is half of a run e already had, split or not, counts as neither.",
+   "new": "An edge that is half of a run e already had, split or not, counts as neither. HOW IT IS KNOWN, exactly and with no geometry: the chain's context keeps its route, the edge pairs laid or shared so far, each with the entities whose row it gained; `addRows` (snapRound.ts) enters a pair, `recordSplit` (stretch.ts) gives the other half of a split pair what the first half has, and each entry has its inverse on `ctx.undo`. The field is optional, for the hand-made contexts of crossings.test.ts, snapRound.test.ts and stretch.test.ts stay as they are.",
+   "why": "The journal names one half of a split pair only (runRetraces' own comment says so), so a builder who reads newPairs and sharedPairs loses edges; the session's prototype guessed by distance within 1 cm. This form was built and run (s21.diff)."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "(ii) THE CHAIN BENDS AT v: between two consecutive own points, the path's vertex farthest from the SEGMENT between them, if farther than 0.71 cm (the hot pixel, exact in integers as `HOT_PIXEL_SQ` is read elsewhere), is a bend;",
+   "new": "(ii) THE CHAIN BENDS AT v: between two consecutive landed points, or a landed point and a vertex the route visits twice, along the route of THIS insertion (never over the entity's older chain), the path's vertex of the batch's level or coarser farthest from the SEGMENT between them, if farther than 0.71 cm (`HOT_PIXEL_SQ`, two distances compared as exact fractions), is a bend; A FINER VERTEX ON THE PATH IS PASSED OVER, never a bend;",
+   "why": "'The path' was not defined where an entity has an older chain or the route meets itself, and a finer vertex can be the farthest: x L1 (400, 2000) (1000, 1996) (2000, 1998) (2600, 2000), an L3 line from (1700, 1997) to (1800, 1100), then C L1 (400, 2000) (2600, 2000): the row lands on the L3 vertex."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "If an ok `run` can still be rolled back on this head, the write's inverse goes on `ctx.undo`: show the case or its absence. `applyLanding` and `ownShapeVertex` are unchanged.",
+   "new": "An ok `run` is never rolled back on this head (READ: `passes`, `inBound` and the fifth pass return or keep the first ok attempt and nothing follows it), so the write needs no inverse; it stands last in `run`, after every check that can refuse. `applyLanding` and `ownShapeVertex` are unchanged.",
+   "why": "The question is answered: the case does not exist after S18."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "the L1 chain over finer geometry inserted twice (no row);",
+   "new": "the L1 chain over finer geometry inserted twice (no row); THE LEVEL VIEW: c0 L1 (200, 2000) – (3800, 2000), c1 L2 (1000, 2000) – (3800, 2000), then c0 under a second role, L1, with an own point at (1000, 2000): no row of c0; A FINER VERTEX: the case above, no row at all; a plain crossing off the line by less than the hot pixel, four of them on one slanted chain: no row; two bends at equal distance 1 cm: one row, at the lower lattice point; three bends on one segment, the middle one the farthest: three rows; two roles of one entity, the second with an own point where another chain crosses the first: one row; BOTH RINGS OF Q236 (probe/ring.mts, 351 points on a radius of 18 m and 287 on 15 m, each crossed by a short line, all lines one entity, then removed): the arena equals the ring inserted alone;",
+   "why": "Q236 says that both rings are pinned here, and the entry had neither. The other cases kill mutants that the listed pins leave alive."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "the level view dropped (the double insertion red);",
+   "new": "the level view dropped (its pin red; THE DOUBLE INSERTION STAYS GREEN under it since the last condition came in); the vertex's level not read (its pin red, and the family's encode and decode); the tie to the higher point; one half of a segment judged, not both;",
+   "why": "Run: with the edge condition of J843 the double insertion lays nothing new, so it no longer kills this mutant."
+  },
+  {
+   "place": "lines[1].evidence",
+   "old": "the clause of M0-a-14 S5 (the converse, in the kernel's own suite once that round has landed).",
+   "new": "`shapeProblem`, the clause of M0-a-14 S5 (the converse, in the kernel's own suite; it has landed).",
+   "why": "Landed; it is on the base."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "that meets LINE 1's condition and has no row. It keeps its own record of the inputs and does not call the code under test.",
+   "new": "that meets LINE 1's condition and has no row. It keeps its own record of the inputs and does not call the code under test: at the insertion it notes the points that are due a row (point, entity, level), reading the edges before and after; after every later commit it first takes off the list those that rules M1 to M3 end (the entity on fewer than two of the vertex's edges in the row's level view, the flag gone, the entity alone there), written there on its own, and only then asks for the row; a rekey renames, a warp step and `clearFiner` start the list anew. A point judged by its state alone gives false reports: a chain given again, or one that met its other chain only later, is due nothing. A ROW TOO MANY: while a sequence holds no second insertion of an entity, no rekey, no warp and no `clearFiner`, a row that is not on the list is reported too.",
+   "why": "The condition speaks of the moment of insertion, the oracle runs after every commit: without this the builder meets false reports. The idle oracle cannot see a row at a plain crossing (every path vertex written; 0.71 read as 0): 177 and 173 of 700 sequences report it with the third direction, none without."
+  },
+  {
+   "place": "lines[1].required_change",
+   "old": "MUTANTS THAT MUST DIE: either oracle off;",
+   "new": "a planted row at a plain crossing is reported as one too many. MUTANTS THAT MUST DIE: any of the three off;",
+   "why": "The pin of the third direction."
+  },
+  {
+   "place": "lines[3].required_change",
+   "old": "one entity in five inserted a second time;",
+   "new": "one entity in five inserted a second time, AT THE LEVEL IT ALREADY HAS (a key at two levels is no case of the kernel, Q232 (b); it is drawn nowhere);",
+   "why": "Drawn at another level, the family goes red on the base as well: 38 of 1 500 sequences throw in a stretch or a rekey, 2 commit an arena whose level-consistency row fails (README, new faults)."
+  },
+  {
+   "place": "lines[3].required_change",
+   "old": "IT DRAWS NO SEQUENCE OF THE KNOWN DEFECTS of the removal (README.md's queue rows 5 and 6, closed by M0-a-06 S13 after this round, and 7), and says so where it skips one.",
+   "new": "IT DRAWS NO SEQUENCE OF THE KNOWN DEFECTS of the removal, and says so where it skips one: Q230 (a coarse chain removed under finer ones; M0-a-06 S14 ends it, and if it is on the head nothing is skipped for it) and Q237 (a removal refused for clearance: counted, never a failure). Q236 is closed by this round and is drawn.",
+   "why": "Row 5 has become M0-a-06 S14; row 6 is healed by this write alone (both rings equal the ring inserted alone)."
+  },
+  {
+   "place": "lines[3].required_change",
+   "old": "a lane ended on an own point of the `pass4` case's last chain and removed leaves the point; the chain removed whole restores the other run exactly.",
+   "new": "a lane ended on the own point (3134, 2551) or (2567, 2363) of the `pass4` case's last chain and removed leaves the arena as before the lane; the chain removed whole restores the other run exactly. ONLY THERE: that chain has 17 own points on split vertices; at two the write heals the case, at one nothing was wrong, and at the other 14 the lane's removal still clears the flag, which is Q181's class (M0-a-06 S13 LINE 1).",
+   "why": "Run at all 17 points, base and tree: as worded the pin is red at 14 of them with this round built."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "blocker",
+   "text": "LINE 1 as worded, and the session's prototype, can put a level-1 `shape` row on a level-3 vertex. The arena passes every oracle and cannot be loaded again (11 of 700 random sequences). Edits: the vertex's level in the condition; a finer vertex is no bend; a pin."
+  },
+  {
+   "grade": "blocker",
+   "text": "LINE 4's lifecycle pin is red at 14 of the 17 points a builder could choose, with the round built right. Edit: the two points where it holds; the rest is M0-a-06 S13's."
+  },
+  {
+   "grade": "should",
+   "text": "The pin of the double insertion no longer kills the mutant 'level view dropped'. Edit: a new pin."
+  },
+  {
+   "grade": "should",
+   "text": "Q236's two rings were in no pin of the entry although the queue row says so. Both are healed by this write alone. Edit: the pin."
+  },
+  {
+   "grade": "should",
+   "text": "LINE 2's oracle reads a condition of the moment of insertion after every commit, and nothing sees a row too many. Edit: a list settled by M1 to M3 and a third direction."
+  },
+  {
+   "grade": "should",
+   "text": "The family must not draw one key at two levels. Edit."
+  },
+  {
+   "grade": "should",
+   "text": "How an edge is known to be new or old is not said, and the journal alone does not tell it (a split names one half). Edit: the route kept in the context."
+  },
+  {
+   "grade": "note",
+   "text": "The write costs nothing that can be measured: S4, S5 and S8 on nine towns, base beside tree, differ by no more than two runs of one tree do (README, table)."
+  },
+  {
+   "grade": "note",
+   "text": "NEW FAULT, class 2: insertChain given a key at a coarser level over that key's own finer run commits an arena whose level-consistency row fails (c0 L1 (200, 2000) – (3800, 2095); c1 L3 (1623, 2038) – (3800, 2095); c1 L2 (200, 2000) – (3800, 2095) through the same points). On the base as on the tree. `addRows` asks whether the edge carries the key at any level."
+  },
+  {
+   "grade": "note",
+   "text": "NEW FAULT, class 2: the remainder of Q233, closed too early. A stretch's removal and a rekey of a key at two levels still throw ('a run has route vertices at its own level', 'lies on no single coarser run'), 38 of 1 500 random sequences, all 38 with such a key. No stage writes one key at two levels."
+  }
+ ],
+ "ran": [
+  "the change written anew (s21.diff), not the prototype; type check clean",
+  "kernel test/insert, test/tx, test/invariants at 200 runs: 26 reds, the N-7 golden and the 25 cases of the loan; green with the loan's edits",
+  "28 pins (ownPoint.test.ts in s21.diff) and 17 mutants: 14 red on a pin; `line instead of segment`, `the split half forgotten` and `the route's undo left out` stay green (the last two concern how it is built)",
+  "one draw of the item's generator into both kernels: 4 048 commits, 3 152 refusals; codes, details, warnings, placed points, work counts and prints without the rows equal in all",
+  "the family of LINE 4 with both oracles and the third direction (op.mts), 3 000 sequences, 23 654 commits: no row missing, none idle, none too many; write off red at sequence 0, the settlement off red at sequence 0",
+  "both rings of Q236 on base and tree; seam.mts; census-ring.mts, 2 500 sequences, no idle row",
+  "nine CITY towns through S8 on the production bundle, base beside tree"
+ ],
+ "not_ran": [
+  "S4a to S4c of the Q181 review with this write alone",
+  "the nightly sizes; the refusal census over 32 seeds",
+  "the tests of the other packages: running, their list comes with part 2"
+ ]
+}
