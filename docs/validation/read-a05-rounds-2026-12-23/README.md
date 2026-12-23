@@ -5,7 +5,7 @@ in its field of the round file. Diffs are relative to plat/. `run/` holds the sc
 
 | part | order | state |
 |---|---|---|
-| 1 | M0-a-05 S21 | read; ready with the 18 edits, once the question on the loader is ruled |
+| 1 | M0-a-05 S21 | read; ready with the 18 edits (the loader's question is ruled: form (a), J877) |
 | 2 | M0-a-05 S22 | read; ready with the 10 edits, on S21's tree |
 | 3 | M0-a-06 S13 (LINES 1, 2) with M0-a-13 S4 | read; ready with 21 and 5 edits, on S22's tree with M0-a-06 S14 merged in |
 
@@ -58,7 +58,7 @@ On all nine every vertex, edge, flag and other row, the records and the report a
 arena). Kernel, bench, site, model and layout: every red but the 26 above and the loader's three is the base's own or declared. Run on the base and
 red there too: the arr/bands cases, `net.test.ts`, `chains.test.ts`, `buffer.test.ts` Q211, `planner-scalars.test.ts`, `trim.test.ts` (two),
 `selection.test.ts` (two). Declared: `q173.test.ts`, `held.test.ts` seed 13, the host and timing tests, `summary.test.ts`. Also red on
-the base: `derived.test.ts` 'Q191's fixed case'. Testkit was still running when this was written.
+the base: `derived.test.ts` 'Q191's fixed case'. Testkit is through and green. The whole run: 631 files, 26 with a red.
 
 ## Part 2: M0-a-05 S22
 
@@ -140,6 +140,14 @@ of 4 000 random sequences on the base, with S21 and with S13 (`bend.mts`).
 
 **Not run in part 3**: the four re-records; layout, site and testkit on this tree; the two new cases that M0-a-13 S4's edits ask for; the count of
 bends between 0.71 and 1.42 cm on relief-60 1.
+
+## A draft beside the four: M0-a-07 S5
+
+The loader's question is ruled (J877): form (a) in S21, and a round of its own that closes the gap before the loader has a caller.
+`round-a07-s5.json` is that round, one line, tried in `a07-s5.diff`. It needs no new field: a cut of the net meets what stood before it only at its
+two ends, and the record already holds each line's edges and the lines' order. Records that break this are refused. With it a loaded plan equals the doors'
+arena, rows included, at 1 000 runs and three seeds. Three hand-made cases of `proveSubdivision.test.ts` need one row set a line. It was not
+built on M0-a-07 S4's tree, and nobody else has read it.
 
 ## Rounds and builders
 
