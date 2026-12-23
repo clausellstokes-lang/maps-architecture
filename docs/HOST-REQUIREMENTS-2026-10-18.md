@@ -1,6 +1,6 @@
 # What the map module needs from SettlementForge
 
-As of 2026-10-18. The owner's document; its live copy is the Claude doc https://claude.ai/code/artifact/ce27743a-1e15-4f51-9c10-066d70a665bb (J391 (6)). Drafted by the workflow session/host-requirements (Opus/high readers, Fable/high drafters, a Fable/xhigh completeness critic; the critic's fourteen corrections and twenty-one additions applied; J390), reviewed and placed by the session. Sources and working files: docs/validation/host-requirements-2026-10-18/.
+As of 2026-10-18. The owner's document; its live copy is a Claude doc (J391 (6)). Drafted by the workflow session/host-requirements (Opus/high readers, Fable/high drafters, a Fable/xhigh completeness critic; the critic's fourteen corrections and twenty-one additions applied; J390), reviewed and placed by the session. Sources and working files: docs/validation/host-requirements-2026-10-18/.
 
 ## Scope
 

@@ -1,13 +1,14 @@
 # Maps program. The repository is public (owner, 2026-12-23: "Keep it public for now"; 2026-09-29: "upload this all to a github repository").
 # Kept LOCAL ONLY, and why:
-#  - captures/              2.5 GB of recorded sessions of the reference generators, including their program bundles
-#                            (third-party code; the clean-room rule forbids handing it to implementers) and session logs
-#  - reference/             third-party source repositories (TownGeneratorOS, a Foundry module) with their own .git
-#  - research/patreon/      995 MB archive of watabou's Patreon posts (third-party, copyrighted)
-#  - research/devlogs/      itch.io devlog copies (third-party)
-#  - research/ftg-docs/     copies of the Fantasy Town Generator's guide pages (third-party)
-#  - research/external/     fetched third-party pages
-#  - research/reference-maps/ copyrighted study images (Wizards of the Coast, Larian)
+#  - captures/              third-party material, not ours to publish
+#  - reference/             third-party material, not ours to publish
+#  - research/patreon/      third-party material, not ours to publish
+#  - research/devlogs/      third-party material, not ours to publish
+#  - research/ftg-docs/     third-party material, not ours to publish
+#  - research/external/     third-party material, not ours to publish
+#  - research/reference-maps/ third-party material, not ours to publish
+#  - research/ftg-capture/ (the three request and preset files below) and research/baselines/inputs/FTG/
+#                            third-party material, not ours to publish
 #  - profiler/.profiles/    browser profiles used for capture (may hold site logins)
 #  - profiler/node_modules/ installable dependencies (npm install restores them)
 #  - backups/               local snapshot tarballs (git history replaces them)
@@ -20,6 +21,10 @@ research/devlogs
 research/ftg-docs
 research/external
 research/reference-maps
+research/ftg-capture/presets.json
+research/ftg-capture/create-request.json
+research/ftg-capture/roadlength100/create-request.json
+research/baselines/inputs/FTG/
 profiler/.profiles/
 profiler/node_modules/
 backups/

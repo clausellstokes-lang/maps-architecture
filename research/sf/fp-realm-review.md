@@ -10,7 +10,7 @@ verified findings of eight dimensions (DT distance/time/scale, RL routes, PS por
 settlement frame and fabric, BA belief/audience/determinism/time, TI transition and import, TR territory) with every
 verifier's amendment and every "missed" item weighed; the map side as it stands (`docs/volumes/V13-world.md`,
 `docs/volumes/V14-sites.md`, `docs/design/proposal-world-native.md`, the owner brief of 2026-10-16, `docs/ARCHITECTURE.md`
-§7.7, §11.4, §14, `plat/docs/build/M0-world-sites-gate.md`). Host: `clausellstokes-lang/settlement-engine` at
+§7.7, §11.4, §14, `plat/docs/build/M0-world-sites-gate.md`). Host: `settlement-engine` at
 `origin/master` `81f1cd96`, read-only; host paths are relative to its root, map paths to this repository's root. Tags:
 [STATED] a document says it (a rule cited); [OBSERVED] code or git, or this repository's own design text read as the object under review (its line citations are to the revisions before file m was applied); [INFERRED] this seat's reasoning, given. Nothing here was copied
 from host code. Every ruling below is the session's under the owner's delegation and is vetoable; the owner's own

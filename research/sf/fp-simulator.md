@@ -3,7 +3,7 @@
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — the laws and the 80-row ledger hold; counts, citations, tags and seven readings corrected in place (lane retrovalidation/fp; J392)
 
 Research seat (read to understand; described in my own words; cited by file, section and line; no code copied). Host:
-`/home/user/clausellstokes-lang/settlement-engine` at `origin/master` `81f1cd96` (2026-10-17 00:49, "Merge pull
+`settlement-engine` at `origin/master` `81f1cd96` (2026-10-17 00:49, "Merge pull
 request #60 … docs/fp-coherence-fold-2026-10-16"), read-only. Tags: [STATED] = the document says it; [OBSERVED] = I
 read code, a test or the git history; [INFERRED] = my reasoning. Line numbers are at `81f1cd96`.
 

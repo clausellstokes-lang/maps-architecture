@@ -15,7 +15,7 @@ as volumes on the existing base rather than a second architecture beside it.
 ## 1 Premises (corrected from the original brief)
 
 1. This repository is PLAT, the map module. SettlementForge is the host, and it exists at
-   `clausellstokes-lang/settlement-engine`: the simulator, the dossier, the world-pulse clock, a vendored FMG fork, a
+   `settlement-engine`: the simulator, the dossier, the world-pulse clock, a vendored FMG fork, a
    frozen spatial digest, and a town-map placeholder. The dossier is the map's only fixed truth and the flow is one way
    (item 20). Every "SettlementForge" in the original brief reads as host, map module or both.
 2. The proposals the original brief asks to reconcile now exist as the three columns of its decision matrix:

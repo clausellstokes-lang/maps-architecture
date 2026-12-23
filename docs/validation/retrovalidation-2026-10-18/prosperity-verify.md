@@ -1,7 +1,7 @@
 # Retrovalidation — prosperity, verifier record
 
 Lane `retrovalidation/prosperity-verify` (opus; J390, Fable-checked). Family "prosperity": `research/sf/prosperity-system.md`
-(1,116 lines; carries the J375 notice). Host `/home/user/clausellstokes-lang/settlement-engine`, `refs/heads/master` =
+(1,116 lines; carries the J375 notice). Host `settlement-engine`, `refs/heads/master` =
 `81f1cd963553f226b222714914ff34584e9911b8` (read from `.git/refs/heads/master`, no git command run). Facts only; design
 soundness is the Fable validator's.
 

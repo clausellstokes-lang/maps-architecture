@@ -4,7 +4,7 @@
 
 Implications seat `research/sf-lenses` (workflows/38-systems-read, the step after the four system reads that J380 names:
 "then research/sf/lens-implications.md"; plague joined from workflows/39, J381). Host:
-`/home/user/clausellstokes-lang/settlement-engine` at `origin/master` `81f1cd96` (HEAD `81f1cd963553`, verified),
+`settlement-engine` at `origin/master` `81f1cd96` (HEAD `81f1cd963553`, verified),
 read-only — nothing was written there. Map module: `/home/user/maps-architecture`; this file is the only file this seat
 writes. The note reads the six system notes (four whole plus plague whole, faith in its named sections), the territory
 rulings (J377–J382), the realm review's pending amendments for the sway and the two earlier simulator notes, and

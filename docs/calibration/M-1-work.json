@@ -1,7 +1,7 @@
 {
  "lane": "catchup/m1-plan (rev 1, 03:51); m1/rulings-1 (rev 2, 2026-10-03 16:59, after wave 1 and the plan check; rulings M-1-rulings-1.md R-01..R-32); m1/rulings-2 (rev 3, 2026-10-03 evening, after plan-check-close-1 and J163 / J164; rulings M-1-rulings-2.md R-33..R-47); m1/plan-fix-3 (rev 3 fix round, 2026-10-03 evening, after the FTG verifiers and plan-check-close-2: docs/calibration/M-1-plan-fix-3.md; plan section 12c); m1/rulings-2b (rev 3 addendum, 2026-10-03 evening, after W-22 returned partial: R-49 and DC-36 in M-1-rulings-2.md section 9)",
  "date": "2026-10-03",
- "status": "wave 1 landed (W-01, W-02 slot 0, W-03 34/35 + W-03-complete, W-04, W-05, W-07, W-10, W-11, W-16 research list); FTG slots 1-5 landed in the owner's signed-in account (J163; premium since J164 from slot 3): programme 1 complete at 19:20, slots 0-5 bound; FTG programme 2 (22 premium slots, J164) planned in plan.py / plan.json; plan revised (rev 3); nothing written into plat/",
+ "status": "wave 1 landed (W-01, W-02 slot 0, W-03 34/35 + W-03-complete, W-04, W-05, W-07, W-10, W-11, W-16 research list); FTG slots 1-5 landed in the signed-in account (J163; premium since J164 from slot 3): programme 1 complete at 19:20, slots 0-5 bound; FTG programme 2 (22 premium slots, J164) planned in plan.py / plan.json; plan revised (rev 3); nothing written into plat/",
  "machine": "MacBook Air, Apple M1 (4P+4E), 16 GB, macOS 14.7.8, Node 24.12.0, Python 3.9.6 with PIL 11.3, Google Chrome, puppeteer-core 25.x (profiler/node_modules)",
  "freeSpaceMB": {
   "at0328": 2700,
@@ -70,7 +70,7 @@
       0,
       6
      ],
-     "rulings": "J159 (slot 0, guest); J163 (slots 1-5, the owner's signed-in account)",
+     "rulings": "J159 (slot 0, guest); J163 (slots 1-5, the signed-in account)",
      "status": "complete: slots 0-5 landed and bound (2026-10-03T17-19-06, 22-04-25, 22-21-00, 22-43-28, 22-57-34, 23-10-37; slot 5 at 19:20 EDT)"
     },
     {
@@ -975,7 +975,7 @@
   },
   {
    "id": "W-02",
-   "title": "FTG programme 1: six slots (slot 0 guest J159; slots 1-5 the owner's signed-in account J163)",
+   "title": "FTG programme 1: six slots (slot 0 guest J159; slots 1-5 the signed-in account J163)",
    "tool": "profiler/session.mjs --target ftg --headful --port 9341 on an isolated runner; profiler/drive.mjs; persistent profile profiler/.profiles/ftg; research/baselines/ftg_capture_checklist.md section H (J163 rules, H12 guarded clicks); ftg_capture_post.py --slot k --signed-in [--premium]; plan.py --bind-ftg",
    "inputs": [
     "the owner's signed-in account (J163)",
@@ -1644,7 +1644,7 @@
   "LANDED: W-01, W-02 day 1, W-03 (34/35), W-04, W-05, W-07, W-10, W-11, W-16 (research list)"
  ],
  "ownerGated": [
-  "FTG programme 1 slots 1-5 in the owner's signed-in account: approved (J163, 'Yes, all five now'); slots 1-5 landed (programme 1 complete at 19:20); anything beyond section H's list stops the seat",
+  "FTG programme 1 slots 1-5 in the signed-in account: approved (J163, 'Yes, all five now'); slots 1-5 landed (programme 1 complete at 19:20); anything beyond section H's list stops the seat",
   "FTG programme 2, 22 premium slots: approved in count (J164: about 20-25; BIG_TOWN and BIG_CITY to about ten, 3-5 metropolises, a few other sizes); the exact list of plan 2.1b (METROPOLIS 4, BIG_TOWN 7, BIG_CITY 7, CITY 2, TOWN 2) is R-33's ruling under J122, VETOABLE (the two TOWN slots drop first; during the run only rows after the last recorded slot, plan.py refusing a change to a recorded one); no further purchase; nothing renews by a seat; settlements stay in the owner's account; the window left alone during a run",
   "MFCG three more loads: approved J161 -- 2 used by W-03-complete (re-export; retry frozen); the third is R-13's extension (W-03b after W-01b)",
   "S-V12-1 fallback +30 loads +60 downloads: not approved",

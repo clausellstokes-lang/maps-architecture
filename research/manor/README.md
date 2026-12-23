@@ -184,7 +184,7 @@ python3 -c "import json; [print(x) for x in json.load(open('research/worklists.j
 
 - **itch.io pages and devlogs of Procgen Mansion (1 devlog: `374538` *2.1.2: permalinks*) and Dwellings (15 devlogs):** not archived.
   This lane's itch scope was FM, and the Patreon side of both generators is archived above.
-  One command archives each generator's page, comments and devlogs into `research/devlogs/<slug>/`: `python3 tools/devlog_scrape.py procgen-mansion dwellings`.
+  The lane's devlog script could archive each generator's page, comments and devlogs into `research/devlogs/<slug>/` in one run.
   Worth doing if `manor-read` finds the Patreon lineage thin, because the FM page itself sends readers to Procgen Mansion.
 - **Other single-building generators (Tiny Pubs, Taverns, Lighthouses):** not selected because none matched the search, except *Taverns* `158074424`, which is tagged `dwellings`. *Taverns and quips* `158953060` is locked.
   They are candidates if stage 3 wants special-building generators (tavern, lighthouse).
@@ -194,7 +194,9 @@ python3 -c "import json; [print(x) for x in json.load(open('research/worklists.j
 
 ## Tool changes made by this lane
 
-**`tools/devlog_scrape.py`:**
+Both scripts have done their work and are no longer in the repository; this section records what the lane changed in them.
+
+**The devlog script, `devlog_scrape.py`:**
 
 - Adds the target `fantasy-manor` and the output alias `OUTDIR` (fantasy-manor → `research/devlogs/manor/`).
 - Adds a game filter on the CLI.
@@ -203,7 +205,7 @@ python3 -c "import json; [print(x) for x in json.load(open('research/worklists.j
 - Replaces the devlog comment parser. The old regex matches **0 of 11** comments on the current itch markup, because of a new `dir="auto"` attribute (CONFIRMED on MFCG devlog 101529). Any devlog archived after that markup change silently lost its comments. The new parser reproduces all 11 comments archived on 2026-09-21, and adds date, reply depth, votes and a creator flag.
 - A run with no arguments behaves as before, plus the new target (404, so 0 devlogs).
 
-**`tools/patreon_scrape.py`:**
+**The Patreon script, `patreon_scrape.py`:**
 
 - Adds the group kind `ids_file` and the group `watabou-manor`.
 - Adds a group filter on the CLI.
@@ -212,8 +214,8 @@ python3 -c "import json; [print(x) for x in json.load(open('research/worklists.j
 ## Fable review (2026-09-27) — B16
 
 **Verdict: CONFIRMED** (`docs/fable-review/main/evidence-captures.md`, row B16). `selection.json` records the 54 hits, 31
-included and 24 excluded with the reasons tabled; the locked post was recorded, not bypassed. `tools/devlog_scrape.py` and
-`tools/patreon_scrape.py` were read whole: `archive()` returns early when `post.md` exists, `archive_post()` reuses `post.json`
+included and 24 excluded with the reasons tabled; the locked post was recorded, not bypassed. `devlog_scrape.py` and
+`patreon_scrape.py` were read whole: `archive()` returns early when `post.md` exists, `archive_post()` reuses `post.json`
 and `comments.json`, and both indexes merge rather than rebuild, so re-runs alter no earlier archive; the five Patreon groups
 (`watabou-extra` 65 posts included) are intact. The "0 of 11 comments" regression is accepted on this lane's check (no network
 in the review seat). Two movements since landing, neither an error of this page: (1) the group `watabou-manor` holds 33 posts

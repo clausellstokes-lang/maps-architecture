@@ -158,6 +158,8 @@ if (ONLY.includes('ftg')) branches.push(async () => {
   const go = await readGo('ftg')
   if (!go || !go.ftg) { log('FTG programme 2: no owner go (owner-go.json); not run in this run'); return }
   const slots = Array.from({ length: 22 }, (_, k) => k + 6)
+  // Finished: programme 2 was complete on 2026-10-04. The recording script this line started (25-ftg-signed-in.js) is
+  // no longer in the repository, so the FTG branch of this script cannot be run again as it stands.
   const p2 = await workflow({ scriptPath: ROOT + '/workflows/25-ftg-signed-in.js' }, { root: ROOT, scratch: SCRATCH + '/ftg', slots, keySuffix: '', programme: 2, premium: true })
   results.ftgProgramme2 = p2
   const took = p2 && p2.results ? p2.results.filter(Boolean) : []

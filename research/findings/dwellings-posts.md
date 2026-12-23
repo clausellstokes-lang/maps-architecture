@@ -695,24 +695,24 @@ Scope: the 83-post itch thread (`_comments.md`, fetched 2026-09-26): 52 user pos
 
 | complaint or request | itch posts (users) | examples, dates | elsewhere | creator's answer |
 |---|---|---|---|---|
-| layouts illogical, "doesn't make any sense" | 4 (3) | Draco18s 2026-04-05, -07; matthewfenn 2025-09-21 ("illogical room layouts - particularly in larger structures"); Jellyfish 2023-10-03 ("wiggly hallway rooms") | — | not CAD, "house-like dungeons"; "Some weirdness and 'maziness' in the game doesn't hurt (much)" (2025-09-22) |
-| too many or redundant corridors | 3 (3) | Rhafaew 2025-03-31; matthewfenn 2025-09-21; Draco18s 2026-04-07 ("useless corridor") | 1 (Patreon `96522502`, "a *lot* of 'corridor' and 'gallery'") | "I don't think there are *too* many corridors, but I'll probably add a tag" (2025-04-01) → `spacious` (1.3.8), default in 1.4.0; dislikes "two corridors run[ning] side by side" (2024-01-17) |
-| rooms reachable only through other rooms / no privacy | 3 (3) | Rhafaew ("you have to go through more than one"); matthewfenn ("bedrooms that lead to other bedrooms"); Draco18s (a room "only accessible via its two neighbors"; upper floors only via a secret passage) | — | "Access to the living room only through the kitchen is a problem, but not a huge one" (2026-04-10) |
-| missing bedrooms or bathrooms | 3 (3) | sitebender 2023-08-08; Jellyfish 2023-10-02; Gilbals 2025-09-29 | — | bedrooms = floors, press Ctrl+Enter (2023-09-01); the method cannot guarantee; rename a room (2025-09-30) |
-| control over the programme (room counts, rooms per floor, bedrooms) | 3 (3) | tmexx 2023-08-28; Ronanry 2024-04-25; Gilbals 2025-09-29 | — | "don't know how to do it 'gracefully'" (2024-04-30); tags per type inelegant (2025-09-30) |
-| no editing (walls, doors, windows, labels, per floor, re-import to modify) | 8 (7) | bklick 2023-10-29; Asgarus 2024-09-13; trekadam30 2025-01-20; oxzidized 2025-01-22; matthewfenn 2025-09-21; Felnors 2025-12-02; Draco18s 2026-04-05, -07 | 1 (devlog `567246`, GoatedwiththeGoat 2026-09-15) | renaming added (1.3.0); walls "conceptually messy" (2025-01-21); "Personally, I'm not interested in editing" (2026-04-10); "not among my priorities", per-floor reroll possible (2026-09-16) |
-| scale or grid fit | 1 (1) | matthewfenn (5 ft vs 10 ft) | 1 (devlog `567246`, roll20 fit, 2024-10-05) | "I don't know what scale this is"; ordinal sizes (2025-09-22); use Advanced export "Dots per cell" (2024-10-07) |
-| entrances, back doors, door placement | 4 (4) | tmexx 2023-08-28 (street side, back doors); Asgarus 2024-09-13; Rhafaew 2025-03-31; matthewfenn 2025-09-21 | 1 (Patreon `86436420`, a rectangular house "to match your town maps") | marked entrance (1.3.8); back doors "on my list" (2023-09-01), "Agree" (2025-09-22); none delivered |
-| typed buildings (taverns, inns, apartments, temples, churches, office) | 4 (4) | tmexx; Ross Burton 2024-09-27 (office via `huge`); LazurianKnight67 2025-06-19; Gilbals 2026-04-12 | 5 (Patreon: two on `86635425`, inn on `86093774`, tower on `88328982`; devlog `567327` user building taverns with it) | see §3: rename rooms (2025) → Taverns (2026) |
-| floors or basement not controllable | 2 (2) | Ross Burton 2024-09-27; Spiderheart 2026-06-29 | — | 50% basement for one storey; stair tags add a floor; no-basement tag "in the future" |
-| size (`huge`, `tiny`) | 3 (2) | Ross Burton ×2; Jellyfish 2023-10-04 | — | refused (unrealistic); use the blueprint editor |
-| JSON / graph / import | 4 (4) | Sinay51 2025-01-24; Hod Publishing 2025-08-03; Cozy TV 2025-11-09; Felnors 2025-12-02 | 1 (Patreon `143565705`) | JSON in 1.4.0; no import |
-| other export (SVG trouble, PDF, VTT, multi-floor bug) | 6 (6) | Urpwnd 2023-08-22; StanislawMalecki 2024-07-06; sqripsiz 2025-01-12; AdventurerMMORPG 2025-08-12; matthewfenn; El Perro Bobby 2026-02-15 | 2 (Patreon `111909860`, `120395768`) | bug fixed 1.3.6; VTT/PDF "on my list" |
-| more loops and interweaving | 1 (1) | Eduardo Reyes 2025-12-11 | — | "does that, but quite rarely"; a tag promised |
+| layouts illogical, "doesn't make any sense" | 4 (3) | a user 2026-04-05, -07; another 2025-09-21 ("illogical room layouts - particularly in larger structures"); another 2023-10-03 ("wiggly hallway rooms") | — | not CAD, "house-like dungeons"; "Some weirdness and 'maziness' in the game doesn't hurt (much)" (2025-09-22) |
+| too many or redundant corridors | 3 (3) | a user 2025-03-31; another 2025-09-21; another 2026-04-07 ("useless corridor") | 1 (Patreon `96522502`, "a *lot* of 'corridor' and 'gallery'") | "I don't think there are *too* many corridors, but I'll probably add a tag" (2025-04-01) → `spacious` (1.3.8), default in 1.4.0; dislikes "two corridors run[ning] side by side" (2024-01-17) |
+| rooms reachable only through other rooms / no privacy | 3 (3) | a user ("you have to go through more than one"); another ("bedrooms that lead to other bedrooms"); another (a room "only accessible via its two neighbors"; upper floors only via a secret passage) | — | "Access to the living room only through the kitchen is a problem, but not a huge one" (2026-04-10) |
+| missing bedrooms or bathrooms | 3 (3) | a user 2023-08-08; another 2023-10-02; another 2025-09-29 | — | bedrooms = floors, press Ctrl+Enter (2023-09-01); the method cannot guarantee; rename a room (2025-09-30) |
+| control over the programme (room counts, rooms per floor, bedrooms) | 3 (3) | a user 2023-08-28; another 2024-04-25; another 2025-09-29 | — | "don't know how to do it 'gracefully'" (2024-04-30); tags per type inelegant (2025-09-30) |
+| no editing (walls, doors, windows, labels, per floor, re-import to modify) | 8 (7) | a user 2023-10-29; another 2024-09-13; another 2025-01-20; another 2025-01-22; another 2025-09-21; another 2025-12-02; another 2026-04-05, -07 | 1 (devlog `567246`, a user 2026-09-15) | renaming added (1.3.0); walls "conceptually messy" (2025-01-21); "Personally, I'm not interested in editing" (2026-04-10); "not among my priorities", per-floor reroll possible (2026-09-16) |
+| scale or grid fit | 1 (1) | a user (5 ft vs 10 ft) | 1 (devlog `567246`, roll20 fit, 2024-10-05) | "I don't know what scale this is"; ordinal sizes (2025-09-22); use Advanced export "Dots per cell" (2024-10-07) |
+| entrances, back doors, door placement | 4 (4) | a user 2023-08-28 (street side, back doors); another 2024-09-13; another 2025-03-31; another 2025-09-21 | 1 (Patreon `86436420`, a rectangular house "to match your town maps") | marked entrance (1.3.8); back doors "on my list" (2023-09-01), "Agree" (2025-09-22); none delivered |
+| typed buildings (taverns, inns, apartments, temples, churches, office) | 4 (4) | a user; another 2024-09-27 (office via `huge`); another 2025-06-19; another 2026-04-12 | 5 (Patreon: two on `86635425`, inn on `86093774`, tower on `88328982`; devlog `567327` user building taverns with it) | see §3: rename rooms (2025) → Taverns (2026) |
+| floors or basement not controllable | 2 (2) | one user 2024-09-27; another 2026-06-29 | — | 50% basement for one storey; stair tags add a floor; no-basement tag "in the future" |
+| size (`huge`, `tiny`) | 3 (2) | one user ×2; another 2023-10-04 | — | refused (unrealistic); use the blueprint editor |
+| JSON / graph / import | 4 (4) | a user 2025-01-24; another 2025-08-03; another 2025-11-09; another 2025-12-02 | 1 (Patreon `143565705`) | JSON in 1.4.0; no import |
+| other export (SVG trouble, PDF, VTT, multi-floor bug) | 6 (6) | a user 2023-08-22; another 2024-07-06; another 2025-01-12; another 2025-08-12; another; another 2026-02-15 | 2 (Patreon `111909860`, `120395768`) | bug fixed 1.3.6; VTT/PDF "on my list" |
+| more loops and interweaving | 1 (1) | a user 2025-12-11 | — | "does that, but quite rarely"; a tag promised |
 | round plans or towers | 0 | — | 1 (Patreon `88328982`) | "apart from the ability to build round floor plans" |
-| UI, help, bugs | 3 (3) | a.human 2023-08-31; Demid Tishin 2024-11-12; halr9000 2026-05-03 | — | help key "excessive" |
-| roofs, elevation, style, furniture, legend | 5 (5) | tmexx (roofs); AdventureBear 2024-01-02 (elevation); bubonicfred 2023-12-12 (style); matthewfenn (furniture); Gog 2025-01-29 (star symbol) | — | elevation 1.3.0, roofs 1.4.1, abstract furniture 1.3.6 |
-| a no-stairs option (floors joined by "magic elevators") | 2 (1) | eva 2025-05-29, 2025-06-07 | — | "Why would you need a house with unconnected floors?"; make each floor as a one-storey blueprint (2025-06-05) |
+| UI, help, bugs | 3 (3) | a user 2023-08-31; another 2024-11-12; another 2026-05-03 | — | help key "excessive" |
+| roofs, elevation, style, furniture, legend | 5 (5) | a user (roofs); another 2024-01-02 (elevation); another 2023-12-12 (style); another (furniture); another 2025-01-29 (star symbol) | — | elevation 1.3.0, roofs 1.4.1, abstract furniture 1.3.6 |
+| a no-stairs option (floors joined by "magic elevators") | 2 (1) | a user 2025-05-29, 2025-06-07 | — | "Why would you need a house with unconnected floors?"; make each floor as a one-storey blueprint (2025-06-05) |
 | praise, thanks, questions only | 14 | — | — | — |
 
 **Declined outright** [STATED]:
@@ -725,7 +725,8 @@ Scope: the 83-post itch thread (`_comments.md`, fetched 2026-09-26): 52 user pos
 - open-sourcing (Patreon comments on `158074424`, 2026-05-22 and 2026-06-11; he objects to people who will "feed the code to Claude or whatever");
 - reselling the generators themselves (output is free to use, "but not the generators themselves", Taverns itch 2026-06-12).
 
-The last two bear directly on this program's clean-room rule [INFERRED].
+The last two bear directly on this program's clean-room rule [INFERRED]. His wish that his code is not given to an AI is
+one the project follows: his programs are not opened again by any seat (2026-12-23).
 
 ### 4.3 Failure modes visible in images [SHOWN]
 

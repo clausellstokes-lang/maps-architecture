@@ -24,7 +24,7 @@ notes —, §6 Q6 the birth canon, which J384 (6) ruled); the lens design as fil
 (`docs/AMENDMENTS-2026-10-17m.md`, items 659–779, record `docs/validation/coherence/realm-m.md`); and the targets as they
 now stand after files m, n and o (V13 md5 `3320f3ca…` and the base `96598bab…`, the critic's own baseline; the index
 `72f97005…`, the summary `f70c63d4…`, the proposal `efc7ce31…`, the brief `234f3895…`). The host repository
-(`clausellstokes-lang/settlement-engine` at `81f1cd96`) was not read by the seat that wrote this file; its reviser read
+(`settlement-engine` at `81f1cd96`) was not read by the seat that wrote this file; its reviser read
 it, read-only, to verify the review's issues (each read named in the review record at the end). The first draft's claim
 that no item rested on a host fact the records do not state was wrong: its small-seat, ratchet and alignment gates
 contradicted the records. Every host fact an item now rests on is one the cited records state, and the reviser's reads

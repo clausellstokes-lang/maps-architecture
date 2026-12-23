@@ -3,7 +3,7 @@
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — sixteen research corrections, no design change (lane retrovalidation/plague; J392)
 
 Synthesis seat for research/sf-plague (workflows/39-plague-read.js). Read to understand; described in my own words; cited by
-file and line; no code copied. Host: `/home/user/clausellstokes-lang/settlement-engine` at `origin/master` `81f1cd96`
+file and line; no code copied. Host: `settlement-engine` at `origin/master` `81f1cd96`
 (detached HEAD, working tree clean), read-only. Map module: `/home/user/maps-architecture`. Two reader seats supplied
 readings; I re-read the core of each claim at `81f1cd96` and corrected the readings where the code disagreed (listed in
 §10.3). Line numbers are at `81f1cd96`.

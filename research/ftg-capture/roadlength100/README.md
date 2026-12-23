@@ -11,7 +11,7 @@ Stage 2 from 60 to 100 moved exactly the two Stage-2 classes (main roads 60.5 �
 ## What was created
 
 - One temporary settlement, **Nevervalley**, PUT sent 2026-09-25 10:21:43.747 UTC (today's single allowance). The PUT
-  answered with Galeiaward's id again (`f4bda786-c69e-4c94-8176-716b090a1d31`). The temporary-settlement id belongs to the
+  answered with Galeiaward's id again (`f4bda786…`). The temporary-settlement id belongs to the
   guest identity in `profiler/.profiles/ftg`, and the new settlement replaced the old one under it.
 - Base identical to Galeiaward (2026-09-21): City (~10000 people), Medieval europe stages, Wood, Generic fantasy,
   Generic religions, Comfortable, Temperate (deciduous trees), Coastal, Rivers + Farms + Forests + Reserve natural
@@ -32,7 +32,7 @@ Stage 2 from 60 to 100 moved exactly the two Stage-2 classes (main roads 60.5 �
 | capture dir | `captures/ftg/2026-09-25T10-13-51/` (`session/` network + console, `steps/` screenshots, profiles, `steps.jsonl`) |
 | layout payload (Fetch-intercepted, 643,546 B) | `captures/ftg/2026-09-25T10-13-51/session/network/bodies/intercept-0054-b39aab95.bin` |
 | PUT response (the settlement id) | `…/session/network/bodies/intercept-0028-f68d6af6.json` |
-| PUT request body | `postData` of row n=29 in `…/session/network/index.jsonl`; saved pretty-printed as `create-request.json` here |
+| PUT request body | `postData` of row n=29 in `…/session/network/index.jsonl`; saved pretty-printed as `create-request.json` here (kept on disk only) |
 | request diff vs Galeiaward | `request-diff.txt` |
 | raw protobuf structure | `structure.md` (`tools/pb_raw.py`) |
 | scripts + outputs (each run on both payloads) | `edge_modes.py`, `spatial_probe.py` (+ `classes_galeiaward-rl60.png`, `classes_nevervalley-rl100.png`), `collinear_probe.py`, `mainroad_probe.py`, `length_precision.py`, `entrance_probe.py`, each with `<name>.out.txt` |
