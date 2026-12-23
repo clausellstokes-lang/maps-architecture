@@ -4,7 +4,7 @@
 
 The launcher's table: which container runs what in a step of the runbook's section 2, with the prompt of each. The plans are kinds.py's
 and the hours costs.json's (measured or estimated: README.md says which). The containers go to the runs so that the longest part is as
-short as it can be. Step 0: R4c (forty seeds of 25 000 cases: at 100 000 one piece of arr/bands takes 2.7 h, all lost with its container), R4d (forty-six seeds of 10 000: at 20 000 offsetFace passes its test's limit of one hour). Step 1: the full pass, on T1. Step 3: the closing wave of D3 (b), on T2, with limits.py's lists.
+short as it can be. Step 0: R4c (forty seeds of 25 000 cases: at 100 000 one piece of arr/bands takes 2.7 h, all lost with its container), R4d (fifty-two seeds of 10 000: one offsetFace case in five has no attraction, and at 20 000 offsetFace passes its test's limit of one hour). Step 1: the full pass, on T1. Step 3: the closing wave of D3 (b), on T2, with limits.py's lists.
 Step 5: R11, R14's dry run and R20, on F. The seed sweep (R10) stays sweep.sh's; R15 to R17 are one child each by hand."""
 import json
 import os
