@@ -17,13 +17,14 @@
 //   two unit directions, as the Y → T rule's line) at 75°–105°, independent of the arms' order (C-0239);
 // * the chains are validated before the batch — none meets another but at a shared end, none meets the water but a
 //   span at its deck ends, the plaza but at its attach end, the wall but at its gate end, and each lies on its side of
-//   the wall — and a chain that fails falls back to its simplified course, then to its lattice course (reported
+//   the wall, and none crosses itself (c-03 S5) — and a chain that fails falls back to its simplified course, then to its lattice course (reported
 //   `unsmoothed`); a batch the kernel refuses is re-run once on every chain's lattice course, else refused;
 // * the water rule is never given up (§2.2 rule 7, C-0076; C-0250): a course that still meets the water off a deck end
 //   after the fallbacks falls to its lattice course, and a lattice course that does is refused (`E_INVARIANT`), never
 //   committed — S4's routes reach here dry (./stage.ts), so the refusal is a fail-safe, not a path;
 // * each route part reaches the graph without a spur (c-03 S3; Q52 A): a point whose neighbour lies within `attractCm`
-//   of its segment to the other neighbour is dropped, so §3.6's attraction never folds a way onto itself;
+//   of its segment to the other neighbour is dropped, so §3.6's attraction never folds a way onto itself; and without a
+//   crossing of its own course (c-03 S5), which the graph's folds and merges then never make;
 // * the junction kinds are read from the courses committed: after a fallback to the lattice courses, from those; the
 //   report's `stretchShared` counts the way edges two or more ways share (c-03 S3).
 import { compareKeys, err, kernelOp, ok, STAGES, type Kernel, type KernelOp, type KernelResult, type LatticePoint, type PlatKey, type Polygon, type StageId } from '@plat/kernel';
@@ -33,7 +34,7 @@ import { TOUCH_CM } from '../enceinte/plane.js';
 import { generated } from '../enceinte/water.js';
 import { distToSegment, insideRing, segmentsMeet } from '../siting/geom.js';
 import { classGeometryCm, classify, classRank } from './classify.js';
-import { arterialGraph, chainPoints, foldParallel, pointKey } from './graph.js';
+import { arterialGraph, chainPoints, crossingOf, foldParallel, pointKey, withoutCrossings } from './graph.js';
 import { angleBetweenCdeg, armsAt, junctionRules, THROUGH_MIN_CDEG } from './junctions.js';
 import { finishChain, simplifyChain, type Simplified } from './smooth.js';
 import type { ArterialGraph, Chain, ChainClass, JunctionRule, Network, RouteClass, RoutePoint, S4Report, S4Result, S4Route } from './types.js';
@@ -300,12 +301,14 @@ function junctionKind(g: ArterialGraph, polys: readonly Simplified[], v: number,
  * attach point's lattice neighbour lying beyond it, the next edge passing the attach point within a few cm): the point
  * is dropped and the course runs straight along the segment it folded onto, until none is left. Pinned points are never
  * dropped, nor a point whose two neighbours' segment would meet one of `avoid`'s sides (the plaza's, the wall's, the
- * water's) but at its own ends; a part with no spur is returned as it is.
+ * water's) but at its own ends. Where the course then crosses itself — a shortcut over a stretch reaching into the
+ * spur's sliver, or the part as given (its segment from the attach point, or its stub to the frame, laid off the
+ * lattice) — it is cut there under the same guard (`withoutCrossings`, c-03 S5); where that cannot be, and where there is
+ * neither spur nor crossing, the part is returned as it is.
  */
 function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
   const pts = r.points;
   const keep = pts.map(() => true);
-  let changed = false;
   for (let guard = 0; guard < pts.length; guard += 1) {
     const live: number[] = [];
     for (let i = 0; i < pts.length; i += 1) if (keep[i]) live.push(i);
@@ -320,17 +323,10 @@ function withoutSpurs(r: S4Route, avoid: readonly Seg[]): S4Route {
     }
     if (cut === -1) break;
     keep[cut] = false;
-    changed = true;
   }
-  if (!changed) return r;
-  const index = new Map<number, number>();
-  const points: RoutePoint[] = [];
-  pts.forEach((p, i) => {
-    if (!keep[i]) return;
-    index.set(i, points.length);
-    points.push(p);
-  });
-  return { ...r, points, spans: r.spans.map((s) => ({ at: index.get(s.at) as number, bridge: s.bridge })) };
+  const points = withoutCrossings(pts.filter((_p, i) => keep[i]), (a, b) => !avoid.some((side) => meetsOff(a.at, b.at, side, [a.at, b.at])));
+  if (points === null || points.length === pts.length) return r;
+  return { ...r, points, spans: r.spans.map((s) => ({ at: points.indexOf(pts[s.at]), bridge: s.bridge })) };
 }
 
 /**
@@ -348,7 +344,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
   // The fold reads each part's class; a part whose chains the betweenness promotes is folded again at the class it
   // took (C-0236 (16)): two passes.
   let folded = foldParallel(sorted, (r) => classGeometryCm(tables, r.class).separationCm, opts.spacingCm, avoid);
-  let g = arterialGraph(folded.routes, mergeCm);
+  let g = arterialGraph(folded.routes, mergeCm, avoid);
   let classes = classify(g, { tables, rung: opts.rung });
   const taken = new Map<string, RouteClass>();
   g.chains.forEach((ch) => {
@@ -360,7 +356,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
   });
   if (taken.size > 0) {
     folded = foldParallel(sorted, (r) => classGeometryCm(tables, taken.get(r.id) ?? r.class).separationCm, opts.spacingCm, avoid);
-    g = arterialGraph(folded.routes, mergeCm);
+    g = arterialGraph(folded.routes, mergeCm, avoid);
     classes = classify(g, { tables, rung: opts.rung });
   }
   const radius = (c: RouteClass): number => classGeometryCm(tables, c).minRadiusCm;
@@ -426,6 +422,13 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
   for (let round = 0; round < 3; round += 1) {
     let changed = false;
     for (let i = 0; i < g.chains.length; i += 1) {
+      // Its own course first (c-03 S5): corner cutting, the curvature limit and a bent arm each may lay a chain across a
+      // held point or a bend of itself; its lattice course is a stretch of a simple route part.
+      if (level[i] < 2 && crossingOf(course(i)) !== null) {
+        level[i] += 1;
+        boxes[i] = box(course(i));
+        changed = true;
+      }
       for (let j = i + 1; j < g.chains.length; j += 1) {
         if (!boxesMeet(boxes[i], boxes[j])) continue;
         if (!chainsMeet(course(i), course(j))) continue;
@@ -630,7 +633,7 @@ export function commitRoutes(routes: readonly S4Route[], k: Kernel, opts: Commit
   let committed = submit(course);
   let spines = g.chains.map((c) => course(c.index));
   if (!committed.ok && committed.code !== 'E_WORK_LIMIT') {
-    // Re-run once on the lattice courses (planar by construction), each of them dry (C-0250).
+    // Re-run once on the lattice courses (planar: a stretch each of a simple route part), each of them dry (C-0250).
     for (const c of g.chains) if (overWater(g, c, raw[c.index], rules)) return err('E_INVARIANT', waterRefusal(g, c));
     const again = submit((ci) => raw[ci]);
     if (!again.ok) return err(again.code, `S4: the spines' batch was refused (${committed.code}: ${committed.detail}); on the lattice courses too: ${again.detail}`);

@@ -3,11 +3,11 @@
 // its one L1 batch of independent insertChain ops (the same arena whatever order they are handed in), and the base
 // NetworkStrategy's S4 part.
 import { describe, expect, it } from 'vitest';
-import { STAGES, type Kernel, type KernelTx } from '@plat/kernel';
+import { STAGES, type Kernel, type KernelTx, type LatticePoint } from '@plat/kernel';
 import { baseNetwork, commitS3Slice, createRegistry, NETWORK_STRATEGY_ID, register, routeGraph, routesFromSlice, runS4, s3Slice, s4Stage, siteContext, type PipelineStage } from '../../src/index.js';
 import { heightsOf, onGateSide } from '../../src/backbone/stage.js';
 import type { RoutePoint } from '../../src/backbone/types.js';
-import { edgesWith, kernelFor, P, smallSite, verticesWith } from './support.js';
+import { edgesWith, kernelFor, P, selfContacts, smallSite, verticesWith } from './support.js';
 
 describe('S4 as a Stage (§4.1, §14)', () => {
   it('declares id S4, the declared op form, F-ROUTE its ladder, the town its lineage unit, route.nodes among its laws', () => {
@@ -158,5 +158,30 @@ describe("onGateSide's hold and its guard (c-03 S3, S4)", () => {
   it("keeps the part as given when the join's far end lies within attractCm of a wall side", () => {
     const pts = [attach(5000, 5000), at(9000, 9985), at(10_100, 5000), gate(10_000, 5000)];
     expect(keys(onGateSide(pts, [], SQUARE, true).points)).toEqual(keys(pts));
+  });
+
+  // The part's node (9 500, 3 500) reaches between the join (8 000, 3 000) → (10 000, 5 000) and the nodes it replaces
+  // (c-03 S5): the join crosses the part's own course there.
+  it("cuts the join's crossing of the part's own course, or keeps the part as given where the loop holds a held point or the new join is not clear", () => {
+    const course = (x: RoutePoint = at(8000, 3000)): RoutePoint[] => [attach(2000, 8000), at(4000, 7500), at(9500, 3500), at(2000, 6000), x, at(10_100, 3000), gate(10_000, 5000)];
+    expect(selfContacts(course().map((p) => p.at))).toEqual([]);
+    expect(keys(onGateSide(course(), [], SQUARE, true).points)).toEqual(['2000,8000', '4000,7500', '9500,3500', '10000,5000']);
+    const held = course({ at: P(8000, 3000), held: true });
+    expect(onGateSide(held, [], SQUARE, true).points).toEqual(held);
+    // A dent of the wall across the new join (9 500, 3 500) → (10 000, 5 000) only; and one 16 cm short of it.
+    const dented = (x: number): LatticePoint[] => [P(0, 0), P(10_000, 0), P(10_000, 4100), P(x, 4200), P(10_000, 4300), P(10_000, 10_000), P(0, 10_000)];
+    for (const x of [9700, 9750]) expect(onGateSide(course(), [], dented(x), true).points, String(x)).toEqual(course());
+    expect(onGateSide(course(), [], dented(9800), true).points).toHaveLength(4);
+    // The outward part alike, from its first point.
+    const out = [gate(10_000, 5000), at(9900, 3000), at(12_000, 3000), at(18_000, 6000), at(10_500, 3500), at(16_000, 7500), { at: P(18_000, 8000), pin: 'frame' as const }];
+    expect(selfContacts(out.map((p) => p.at))).toEqual([]);
+    expect(keys(onGateSide(out, [], SQUARE, false).points)).toEqual(['10000,5000', '10500,3500', '16000,7500', '18000,8000']);
+    expect(onGateSide(out, [], dented(10_250), false).points).toEqual(out);
+    // Its deck spans keep their places: a span before the loop, its two ends pinned.
+    const deck = (x: number, y: number, o: number): RoutePoint => ({ at: P(x, y), pin: 'deck_end', pinId: 'bridge:0', pinOrdinal: o });
+    const over = [attach(2000, 9500), deck(2500, 9000, 0), deck(3000, 8500, 1), ...course().slice(1)];
+    const r = onGateSide(over, [{ at: 1, bridge: 'bridge:0' }], SQUARE, true);
+    expect(keys(r.points)).toEqual(['2000,9500', '2500,9000', '3000,8500', '4000,7500', '9500,3500', '10000,5000']);
+    expect(r.spans).toEqual([{ at: 1, bridge: 'bridge:0' }]);
   });
 });

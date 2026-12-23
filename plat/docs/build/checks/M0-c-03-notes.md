@@ -533,3 +533,151 @@ unchanged before and after the run).
 * **N-s4-2** (for the session) The census, sweep and e-06 figures are quoted from the first part's CHECKPOINT lines
   (their logs went with the stopped container); no source edit is recorded after 12:24 and none was made in the
   second part. A closing checker re-measures them under its own CONFIRM.
+
+## Hardening round S5 (lane `build/M0-c-03-fix-s5`, 2026-12-22): the builder's row-by-row outcome
+
+The session's hardening round S5 (J237 (2), J238, J567, J820) on Q187 (b) and the closing check of S3's rows N-c3-1 and
+N-c3-2. Choices row C-0554, ledger row L-0935. One Claude Code cloud container, linux:Intel(R) Xeon(R) Processor @ 2.30GHz:4cpu:16gib,
+Node 24.12.0. One mirror (`selfcheck-build-M0-c-03-fix-s5`, isolation proved).
+
+**How the towns were compared.** S1 – S3 are not touched by the round, so each town was derived once to S4's entry, S4's
+whole input stashed (the slice, S3's commits, the water, the arena), and S4 run on the stash with the base's sources and
+with the round's. In every stashed cell of the site bench the base S4 ran live in the pipeline too, and its record equals
+the stash's (arena edges and vertices with their rows, network, gates, bridges, spines, classes, report, warnings).
+
+| row | outcome | evidence |
+|---|---|---|
+| LINE 1, Q187 (b): S4 refuses a lawful town because a folded street crosses itself | **FIXED** (make it succeed; the crossing was OUR OWN INTERMEDIATE) | `graph.ts` `crossingOf` and `withoutCrossings` (one helper, exact predicates, not in the index), used by `foldParallel`; the pins and mutants below. relief-3000 seed 109 commits S4, S5 and S6 in both configurations with no bug entry. |
+| LINE 1 (b): the same defect's other doors | **FIXED** at the four that can | the table below |
+| LINE 2, N-c3-1: the spur cut's side guard | **PINNED** (tests only) | `commit.test.ts` 'keeps the spur point where the shortcut would cut the plaza's corner …', with its control; QA1g red there and only there. The fallbacks do not hide it: with the point kept the smoothed way leaves the attach point clear of the corner, with it dropped the lattice course itself runs 5 cm inside the plaza and is committed. |
+| LINE 3, N-c3-2: `partLeavesWall`'s gate edge | **CLOSED by reading** | below; one sentence in the function's comment, no code moved |
+
+**LINE 1, the fix.** After the splice and `cutLoops`, the course's first segment that meets an earlier one off an end they
+share is found, with the last such earlier one (the innermost loop, as `cutLoops` closes the first loop it meets); the
+points between the two go and the first segment's start joins the second's end, when they hold no pin and no held point
+and the new join meets none of `avoid`'s sides; repeated until none is left. Where a crossing cannot be cut so, the fold
+is not taken: the part stays as routed, byte for byte, and the next run is looked at. A shared end is no crossing; two
+segments that run back over each other from a shared end are one (they meet off it), so the property "a way never meets
+itself but at its ends" holds without a special case.
+
+**LINE 1 (b), the doors.** The brief's `mergeShared` is no function of the head; `cutLoops`' other caller is `rewrite`,
+the merge's, and that is the door read here.
+
+| door | can it make a course cross itself? | what the round does |
+|---|---|---|
+| `rewrite` (the junction merge) | Yes. A merged point moves up to `junctionMergeM` (8 m), so its two segments sweep over whatever runs between it and its keeper: (6 000, 300) → the bend at (3 000, 0), its keeper (3 000, 600), the part's own first segment on y = 300 between them (`graph.test.ts` 'a merge that makes a route cross itself'). | Cut by the helper; where it cannot be cut, the merge is not made (the points of that route it would move take part in no merge, and the routes stay as given). `arterialGraph` takes the sides as an optional third argument. |
+| `onGateSide` (the gate-side hold) | Yes. A stretch of the part reaching between the join and the nodes the join replaces: (9 500, 3 500) against the join (8 000, 3 000) → the gate (10 000, 5 000) (`stage.test.ts`). | Cut by the helper, its new join held to the hold's own two tests (`partLeavesWall`, `joinNearWall`); else the part is returned as given, as the hold does already. |
+| `withoutSpurs` | Yes. A stretch reaching into the sliver (at most 26 cm wide) between the spur's long edge and its shortcut: (5 000, 6) (`commit.test.ts`). | Cut by the helper under the spur cut's own guard; else the part is returned as it is. The same call covers a part given with its segment from the attach point, or its stub to the frame, across its own course: these two are laid off the lattice (`routesFromSlice`). |
+| the smoothing | Yes. `simplify` never does (it refuses a removal that touches the chain or changes a side), but Chaikin's corner cutting and the curvature limit know no obstacle, and `junctions.ts` `crosses` leaves the bent arm's own chain out: a held point standing in a corner is crossed by the cut corner (`commit.test.ts` 'the corner cut across a held point …'). | Validated with the others before the batch: a chain whose course crosses itself falls back to its simplified course, then to its lattice course, alone. Before, the kernel refused the batch and every chain of the town went to its lattice course. |
+| the lattice-course fallback | No. A chain's lattice course is a stretch of one route part, simple after the cuts above. | the comment says so |
+
+**The pins** and what each is red under are in the mutant table. The property (`graph.test.ts` 'any two simple lattice
+courses …') draws two self-avoiding walks on a jittered hexagonal lattice, S4's courses in small, at PLAT_FUZZ_RUNS;
+`simple.test.ts` 'at any seed of the small sites and frames' runs the folder's fixtures at random seeds and reads the
+arena, the inserted courses and the graph's; its two relief-3000 seed 109 cells run at full strength only.
+
+**Mutants** (the lane's mirror, W = 1, PLAT_FUZZ_RUNS=1000, seed 20261222, over `graph`, `commit` and `stage.test.ts`
+without `--bail` so every red is named; each file restored from the tree and compared).
+
+| id | the fault | red |
+|---|---|---|
+| C0 | `foldParallel`: the crossing cut left out (the head's code) | 6: every fold pin, seed 109's parts, the property |
+| C1 | `foldParallel`: the new join not tested against `avoid` | 1: 'does not take the fold …' |
+| C2 / C3 | a pin / a held point in the loop ignored | 2 / 5 |
+| C4 | only the first crossing cut | 1: 'cuts two crossings of one fold' |
+| C5 | a shared endpoint taken for a crossing | 24 |
+| C7 / C7b | a run back over a shared end not counted / going straight on through one counted | 1 / 12 |
+| C8 | after a fold not taken the next run is not looked at | 1 |
+| C9 | the outermost loop cut, not the innermost | 3 |
+| M1 / M2 / M3 | the merge: no cut / the crossing course kept where it cannot be cut / the new join not tested | 3 / 2 / 2 |
+| M4 | `commitRoutes` hands the graph no sides | 1 |
+| S1 / S3 | `withoutSpurs`: no crossing cut / a part given crossing itself left alone | 2 / 1 |
+| S2 | the smoothed course's own crossing not looked for | 1 |
+| O1 / O1b | `onGateSide`: the held-loop case joined all the same / no cut at all | 1 / 1 |
+| O2 / O3 | `onGateSide`: the new join not tested by `joinNearWall` / by `partLeavesWall` | 1 / 1 |
+| QA1g | the spur cut's side guard dropped (N-c3-1) | 1: LINE 2's pin, and only there |
+
+No survivor.
+
+**LINE 3, the three call sites** (N-c3-2: a segment from the gate that runs along the gate's own wall edge).
+* *The hold's guard* (`onGateSide`): a join whose far end lies on the edge fails the side test (`sideOfRing` is null
+  there); one that runs past the edge's other vertex meets the next wall side, which does not hold the gate; one within
+  `attractCm` of the edge or of a wall vertex beyond the gate, touching neither, is refused by `joinNearWall` on the next
+  line. None passes. The crossing cut's new joins are held to the same two tests.
+* *The two counts* (`routesFromSlice`, inward and outward): the course's count does pass a segment within `attractCm` of
+  the gate's edge, on its side of it. The report does not: §3.6's step 2 lands a point that near on the wall (held points
+  too: `pinned` exempts from decimation, not from attraction) and step 3 routes a segment through a wall vertex that
+  near, so the committed way carries the wall's row there, and `partsAlongWall` counts it from the arena; `offGate` is
+  the union of the two. A segment that is not within `attractCm` at its far end nor of a vertex does not run along the
+  wall. Measured on the stashes: the site bench's 242 cells, 3 348 route parts, 736 counted by the course, 30 gate segments within
+  `attractCm` of the wall beyond the gate, of those uncounted 0; the 122 NO-SHIFT cases 954 / 4 / 1 / 0; the 180 more 1 915 / 8 / 6 / 0.
+* So no segment along the gate's edge passes uncounted: the row is closed, and the function's comment says who judges it.
+
+**The declared shift (rule (3)).** The site bench's seeds 1 – 60 in relief-60 and relief-3000, default and coarse, and relief-3000
+seed 109 in both: 242 cells, S4 before and after. Four cells move, two towns; the other 238 are identical (arena and record).
+A second run of the round's S4 with every cut printed: `withoutCrossings` finds a crossing in those four cells and in no
+other, always from `foldParallel`, and every one is cut (no fold was given up, and the merge, the hold and the spur cut met none).
+* relief-3000 seed 109, default and coarse: refused at S4 before (`(way, way:13) branches`); after, `gate:6/in`'s fold is cut
+  at the brief's crossing (the points (-10823,32321) and (-13899,32039) go) and S4, S5 and S6 commit.
+* relief-3000 seed 18, default and coarse: `gate:2/in`'s fold crossed its kept course, (-2193,16963) → (-5470,17216)
+  against (-3319,19269) → (-6052,15440); the two points between go. It committed before: `gate:2/in` and `gate:5/in`
+  each crossed themselves once in the graph and the smoothing hid it. Chains, ways, folds and `offGate` are as before; the
+  arena and the courses move. S4, S5 and S6 commit after the round in both configurations, with no refusal and no bug
+  entry (a scratch copy of `simple.test.ts`' cell at seed 18).
+* NO-SHIFT, the item's 122 cases (CITY 1 – 12, `smallSite` 1 – 6, the hand-built river 1 – 3, the small river frame 1 – 30
+  and its 4 registered seeds, the small flat frame 1 – 30 and the 4 census seeds, EP-20 1 – 30 and its 3): 122 / 122 identical. Beyond it,
+  small river 31 – 60, small flat 31 – 60 and EP-20 31 – 150 (180 cases): all identical.
+* No golden or digest in the owns records S4's output; none re-recorded.
+
+**The refusal census (J264, N-58).**
+
+| family | S4 refusals before | after | input kind, verdict |
+|---|---|---|---|
+| the site bench's 242 cells | 2 (relief-3000 seed 109, both configurations) | 0 | LAWFUL town, the crossing OUR OWN INTERMEDIATE: MAKE-IT-SUCCEED, done |
+| the 122 NO-SHIFT cases | 0 | 0 | – |
+| the 180 further small-frame cases | 0 | 0 | – |
+| x-06's class-A fixtures `EP-01/S4/self-touching`, `EP-01/S5a/zero-area`, `EP-01/S6/zero-length`, `EP-05/S5d`, `EP-20/M0`, 1 000 seeds each | as after (below) | 0 of lawful input, 0 throws, 0 problems | `EP-01/S5a/zero-area` is refused by design at all 1 000 (`refused-safe`: UNLAWFUL input, REFUSE; unchanged) |
+
+For x-06 the round's sources ran with a counter in `crossingOf`, to be run again with the cut switched off wherever a
+crossing was found; none was found in the 5 000 runs, so nothing was run twice, and "before" there is by that argument, not by a run of
+the base. The counter is live: each fixture calls it (8 – 29 calls a run), and on seed 109's stash it counts one crossing,
+S4 committing with the cut and refusing with `(way, way:13) branches` with it switched off.
+
+**API (J263 Q1).** `src/backbone/index.ts` and `types.ts` are unchanged. `arterialGraph` gains an optional third argument
+(`avoid`, default none). `crossingOf` and `withoutCrossings` are exported from `graph.ts` for `commit.ts` and `stage.ts`,
+not from the index. No message text changed.
+
+**Gates** (the tree, the final files): `install --frozen-lockfile` 0; `lint` 0 (probe-red ok, 9 whole-tree checks); `build` 0; NEAR
+`packages/layout/test/backbone/` at full strength: 13 files, 141 / 141 (`simple.test.ts` cell by cell, its two seed 109 cells 234 s and 214 s); RELATED@1000 over `graph.ts`, `commit.ts`, `stage.ts`
+(PLAT_FUZZ_SEED=20261222, chunks of 12 files): 280 files, 3 506 passed, 1 failed. The red is `bench/test/site/summary.test.ts`' canary (relief-60 coarse seed 46), on the
+brief's declared list (J772 (7)) and not re-run on the base; S4's record of that very cell is identical before and after this round. The tests that read sources from disk (J812): 13 files, 164 / 164.
+
+**Notes for the session and M4.**
+* **N-s5-1** (M4; fails safe) The cut is exact: a fold's join that passes a kept point or segment within `attractCm`
+  without meeting it is not seen, and §3.6's attraction would lay the way onto itself there (the kernel refuses such a
+  way, typed). Not met: S4 refuses none of the towns above after the round. PLAUSIBLE (by reading).
+* **N-s5-2** (M4) `cutLoops`, unlike the new cut, does not look for a pin or a held point in the loop it cuts. A
+  constructed pair loses one (an earlier part passing through a later part's own held node or gate; the property's
+  generator met it, and the property asserts the pins on the courses that share the attach point alone). In the 6 217 route
+  parts of the stashed towns none was lost to it (six held points were dropped, each by the spur cut). CONFIRMED (the
+  construction), and unchanged by this round.
+* **N-s5-3** (for the session's ruling) A merge not made because its crossing cannot be cut is listed neither in the
+  report's `merges` nor in `keptApart`, whose `why` knows `both_pinned` and `gate` only; a third value is a change of the
+  report's format, so it is documented on `arterialGraph` and left. No town above meets the case.
+* **N-s5-4** (for the session) M0-e-06's summary is stale for the site-bench towns named under the declared shift; its
+  next run re-records them (J772 (7): not edited here).
+## Closing check of S5 (lane `check/M0-c-03-close-s5`, 2026-12-22 and 2026-12-23), for M4 and the session
+
+The verdict is `checks/M0-c-03-s5.md` (PASS). The rows below are this lane's non-blocking findings (its mutants in its own
+mirror `/home/user/maps-scratch/waves/check-M0-c-03/s5`, PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=20261223; ledger row in
+`CLEAN-ROOM.md`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s5c-1 | **The spur door's crossing cut has an unpinned guard (M12 survives).** M12 replaces the `clear` that `withoutSpurs` hands `withoutCrossings` by `() => true`, so the cut is made even where its new join meets the plaza's, the wall's or the water's side. `graph`, `commit`, `stage` and `simple.test.ts` stay 42 / 42. The fold's, the merge's and the hold's guards are each pinned (M02, M23, M14a, M14b red). No honest town reaches it: the base / head twin of S4 is equal on every census cell that is no fold mover (538 of 542), and on the two movers (relief-3000 seeds 109 and 18) every cut is called from `foldParallel`. CONFIRMED (survival, the census); PLAUSIBLE (that a crossing join can be built: LINE 2's corner under `poked()`'s sliver). | A synthetic `commitRoutes` part as `commit.test.ts` 'a shortcut that crosses the part's own course is cut there' with the plaza's corner across the new join (the part kept as given), and its control | M4 |
+| N-s5c-2 | **A deck span's index after a cut before it is unpinned (M21, M22 survive).** M21 keeps `withoutSpurs`' spans at their old indices after a cut, M22 does the same in `onGateSide`; `graph`, `commit`, `stage`, `simple`, `water`, `span`, `spines` and `backbone.test.ts` stay 99 / 99. `stage.test.ts`' span case has its span BEFORE the loop, where the index does not move. The head's `indexOf` is right and the base's index map was as unpinned: no defect, the round rewrote both lines. CONFIRMED (survival); PLAUSIBLE (correct, by reading). | An outward part with a deck span after a hold at its gate, and a part with a span after a spur: the span's `at` moves down by the points cut | M4 |
+| N-s5c-3 | **`rewrite`'s `moved` is unpinned (M24 survives).** M24 hands every route to the cut, moved by the merge or not. With it a route that already crosses itself where the crossing cannot be cut (a part `withoutSpurs` returned as given) would be refused on every pass while adding nothing to `alone`: `arterialGraph`'s retry loop would not end. On the head such a route is never handed to the cut, and each failing pass adds a moved node, so the loop ends. No test holds either. CONFIRMED (survival); PLAUSIBLE (termination, by reading). | A graph test with a merge beside an unmoved route that crosses itself at a held point: the merge is made, the route as given, the call returns | M4 |
+| N-s5c-4 | **The builder's ledger row L-0935 discloses one read-only `git status --short`** by the lane's second seat, against the no-git rule; nothing was changed by it, and nothing it lists lies outside rule 1 of the clean room. Not a clean-room breach by this seat's reading (a working-rule slip, disclosed). | The session's ruling | the session |
+| N-s5c-5 | **relief-3000 seed 109, now reaching S6, fails the bench's `countLaw`, `gateWards` and `corpus` bars** in both configurations (countLaw off by 83, 121 district faces with 10 roof downgrades: 3 `notSimple`, 7 `sharpCorner`). Seed 18 fails the same three bars on the base and on the head alike, so it is the family's state on relief-3000 (M0-e-06's bars, the districts' items'), not the round's; before the round seed 109 left them unobserved. CONFIRMED (the bench's own harness in this seat's mirrors, `--seeds 1 --first 109 / 18 --fixture relief-3000 --config both`). | M0-e-06's next summary run re-records the town (the builder's N-s5-4); the bars' owners read it there | the session |
+| N-s5c-6 | **`simple.test.ts`' coarse cell is not the bench's whole coarse configuration**: it registers the coarse RiverStrategy and runs the base's S6, where the bench's `coarse` also switches S6's second half (`composedS6Run(true)`, `fieldsCoarsen`). S4's input is the same either way, and the bench's own harness commits S6 on seed 109 coarse. A tightening of the claim "in both configurations", not a gap in the fix. CONFIRMED (the test's text, the bench's run). | Say so in the test's header, or compose S6 as the bench does when the layout package may read it | M4 |
+| N-s5c-7 | **RELATED@1000's three reds at PLAT_FUZZ_SEED=20261223, all on the head's declared list, none the round's.** (1) `bench/test/site/summary.test.ts`' canary: 'relief-60 coarse seed 46 moved: re-run the summary (Q36)', derived digest `4c9647bf…` against the summary's `eb2046dd…` — the SAME red with the same derived digest on the round's base (this lane's `mirror-base`), and the canary's town is equal on the base / head twin of S4: the summary was stale before the round (J772 (7)). (2) `bench/test/timing-phase/script.test.ts`' real-detector case named another worker of its chunk ('MainThread … at ≥ 10 % CPU'); alone at one worker and the same seed 19 / 19 (Q209's load flake). (3) `bench/test/ladder-coverage/entry.test.ts`' summary-path assertion, red from a mirror only (the path holds no `/plat/`). CONFIRMED (the three runs and the two re-runs). | (1) M0-e-06's next summary run; (2) M0-t-00 S2, in flight; (3) none | the session |
