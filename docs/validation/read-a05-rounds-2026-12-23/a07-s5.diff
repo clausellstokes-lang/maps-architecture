@@ -1,0 +1,330 @@
+diff --git a/packages/kernel/src/faces/loadSubdivision.ts b/packages/kernel/src/faces/loadSubdivision.ts
+index 4d0da23b..df6f0c6d 100644
+--- a/packages/kernel/src/faces/loadSubdivision.ts
++++ b/packages/kernel/src/faces/loadSubdivision.ts
+@@ -43,9 +43,9 @@ import {
+   isFaceLive,
+   isHalfEdgeLive,
+   isVertexLive,
++  outgoing,
+   LEVELS,
+   MAX_ORDINAL,
+-  outgoing,
+   roleIdOf,
+   roleInfo,
+   rowsOn,
+@@ -202,6 +202,16 @@ function shapeFault(r: SubdivisionRecord): KernelResult<never> | null {
+     const keys = new Set(set.map(rowKeyText));
+     if (set.length === 0 || keys.size !== set.length || !set.every((w) => rowFits(w, 'edge'))) return bad(-1, 'a row set holds no row, one twice, or one no edge can take');
+   }
++  // A line meets what stood before it at its ends alone: between them its vertices are its own (a later line may end there).
++  const first = new Int32Array(nV).fill(r.rowSets.length); // per vertex: the earliest line at it, −1 a standing edge
++  const on = new Map<string, number>(); // `line/vertex` → the line's edges there
++  for (let e = 0; e < nE; e++) {
++    for (const v of [O[2 * e], O[2 * e + 1]]) {
++      first[v] = Math.min(first[v], r.rows[e]);
++      if (r.rows[e] >= 0) on.set(`${r.rows[e]}/${v}`, (on.get(`${r.rows[e]}/${v}`) ?? 0) + 1);
++    }
++  }
++  for (let e = 0; e < nE; e++) for (const v of [O[2 * e], O[2 * e + 1]]) if (r.rows[e] > first[v] && on.get(`${r.rows[e]}/${v}`) !== 1) return bad(e, 'a line meets an earlier edge between its ends');
+   for (let h = 0; h < 2 * nE; h++) if (r.next[h] !== -1 && (!isIndex(r.next[h], 2 * nE) || O[r.next[h]] !== O[h ^ 1])) return bad(h >> 1, 'a link does not leave the vertex its edge reaches');
+   const keepers = r.sources.map(() => 0);
+   for (const f of r.faces) {
+@@ -731,6 +741,43 @@ function ringTakes(r: SubdivisionRecord, start: number): boolean {
+   return false;
+ }
+ 
++/**
++ * The `shape` rows insertChain writes for the plan's lines drawn one after another (§2.2 rule 3), read off the record: a
++ * row set is a line, the sets in the order of the lines, and a line's own points on standing or earlier edges are its two
++ * ends (inside a face it meets nothing, and its bends stand on vertices of its own). At each end that carries the split
++ * flag the line's entity takes the row where it lies on exactly two of the vertex's edges standing by then and another
++ * entity is on one of them.
++ */
++function shapeRowsOf(p: Plat, n: Level, r: SubdivisionRecord, V: readonly VertexId[], along: Int32Array): void {
++  const R = p.roles;
++  const lineOf = new Map<number, number>();
++  const edges: number[][] = r.rowSets.map(() => []);
++  for (let e = 0; e < r.rows.length; e++) {
++    if (r.rows[e] < 0) continue;
++    lineOf.set(along[e] >> 1, r.rows[e]);
++    edges[r.rows[e]].push(e);
++  }
++  edges.forEach((es, line) => {
++    const met = new Map<number, number>();
++    for (const e of es) for (const v of [r.origin[2 * e], r.origin[2 * e + 1]]) met.set(v, (met.get(v) ?? 0) + 1);
++    const ents = new Set(r.rowSets[line].filter((w) => !roleInfo(roleIdOf(w.role)).indexed).map((w) => w.entity));
++    for (const [i, k] of met) {
++      const v = V[i];
++      if (k !== 1 || (p.vertices.flags[v] & VERTEX_SPLIT) === 0) continue;
++      const round = outgoing(p, v)
++        .filter((h) => edgeLevel(p, h) <= n && (lineOf.get(h >> 1) ?? -1) <= line)
++        .map((h) => rowsOn(p, 'edge', h).filter((q) => R.level[q] <= n).map((q) => R.entity[q]));
++      for (const entity of ents) {
++        const e = handleOf(p, entity);
++        if (round.filter((x) => x.includes(e)).length !== 2 || !round.some((x) => x.some((q) => q !== e)) || carriesRow(p, v, roleIdOf(SHAPE), e, 0)) continue;
++        addRole(p, v, { role: SHAPE, entity }, n);
++      }
++    }
++  });
++}
++
++const SHAPE = 'shape' as RoleRow['role'];
++
+ /** The write: nothing here refuses. */
+ function splice(t: OpenTx, r: SubdivisionRecord, beyond: Beyond): SubdivisionLoaded {
+   const p = t.plat;
+@@ -839,6 +886,7 @@ function splice(t: OpenTx, r: SubdivisionRecord, beyond: Beyond): SubdivisionLoa
+     if (g < 0 || p.halfEdges.origin[g] !== v) setVerticesOut(p, v, H(h));
+   }
+   for (const w of r.vertexRows) addRole(p, V[w.vertex], w.row, n);
++  shapeRowsOf(p, n, r, V, along);
+ 
+   // The face records. A source the plan drew nothing in and put no vertex on (a record of rows alone) stays as it is.
+   const touched = new Set<number>();
+diff --git a/packages/kernel/test/faces/netRecord.test.ts b/packages/kernel/test/faces/netRecord.test.ts
+index a891eb4c..5a2b1992 100644
+--- a/packages/kernel/test/faces/netRecord.test.ts
++++ b/packages/kernel/test/faces/netRecord.test.ts
+@@ -6,12 +6,12 @@
+ // PLAT_FUZZ_RUNS / 10 fuzz faces of netSupport.ts (10³ in the PR tier) cut 1 to 20 times.
+ import fc from 'fast-check';
+ import { describe, expect, it } from 'vitest';
+-import { dropShape, shapeRows } from './planned.js';
+-import { outgoing, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
++import { isFaceLive, outgoing, rowKey, rowsOn, type FaceId, type Plat, type RoleRow } from '../../src/arena/index.js';
+ import { connectHole, splitFace } from '../../src/faces/index.js';
+ import { loadSubdivision, proveSubdivision, type SubdivisionRecord } from '../../src/faces/loadSubdivision.js';
+-import { cutNet, readNet, recordOf, undoCut, type FaceNet, type NetCut } from '../../src/faces/net.js';
++import { cutNet, insideNetRing, readNet, recordOf, ringFrom, undoCut, type FaceNet, type NetCut } from '../../src/faces/net.js';
+ import { insertChain, splitThrough } from '../../src/insert/index.js';
++import { removeEdges } from '../../src/tx/index.js';
+ import { err, ok } from '../../src/num/index.js';
+ import { snapshot, TIMEOUT, vertexAtPoint } from '../insert/step3-5/support.js';
+ import { commit, content, faceAt, framed, pt } from './support.js';
+@@ -34,7 +34,6 @@ interface Made {
+ function byOperations(p: Plat, net: FaceNet, made: readonly Made[]): void {
+   const records: FaceId[] = [...net.faceRef];
+   commit<null>(p, 1, (o) => {
+-    const stood = shapeRows(p);
+     for (const m of made) {
+       if (m.parts.kind === 'join') {
+         const r = connectHole(o, records[m.face], lattice(m.cut), { rows: m.rows });
+@@ -53,7 +52,6 @@ function byOperations(p: Plat, net: FaceNet, made: readonly Made[]): void {
+         expect(r.value).toBe(at);
+       }
+     }
+-    dropShape(p, stood);
+     return ok(null);
+   });
+ }
+@@ -175,6 +173,30 @@ function record(build: () => Plat, at: readonly Pt[], cuts: readonly { readonly
+   return { record: equal(one, two, net, made), net, made };
+ }
+ 
++describe('the `shape` rows: a line of an entity that lies on the vertex already', () => {
++  it('three cuts of one entity from one point of the frame: the second marks it, the third leaves the mark', () => {
++
++    const [one, two] = [framed(), framed()];
++    const f = [...Array(one.slots.face[1].top).keys()];
++    const base = (p: Plat): void => { commit(p, 1, (o) => insertChain(o, [pt(0, 3900), pt(4000, 3900)], [{ role: 'way', entity: 'way:1' }], 'mandatory')); };
++    expect(f.length).toBeGreaterThanOrEqual(0); base(one); base(two);
++    const face = [...Array(one.slots.face[1].top).keys()].filter((q) => isFaceLive(one, 1, q));
++    const net = readNet(one, 1, face); const at = net.faces.findIndex((_, i) => insideNetRing(net, ringFrom(net, net.faces[i].outer), 4000, 2000));
++    const rows: RoleRow[] = [{ role: 'plot_line', entity: 'a:1' }, { role: 'invisible', entity: 'b:1' }]; const made: Made[] = [];
++    let where = at; for (const to of [[0, 1000], [1000, 3900], [3000, 3900]] as const) {
++      const cut: [number, number][] = [[2000, 0], [to[0], to[1]]]; const r = cutNet(net, where, lattice(cut), rows); if (!r.ok) throw new Error(`${r.code} ${r.detail}`);
++      made.push({ face: where, cut, rows, parts: r.value, ends: [] });
++      where = [r.value.left, r.value.right].find((q) => insideNetRing(net, ringFrom(net, net.faces[q].outer), 7900, 7000)) as number;
++    }
++    equal(one, two, net, made);
++    const v = [...Array(one.slots.vertex.top).keys()].find((u) => one.vertices.x[u] === 2000 && one.vertices.y[u] === 0) as number;
++    expect(rowsOn(one, 'vertex', v).map((r) => rowKey(one, r))).toEqual([expect.objectContaining({ role: 'shape', entity: 'a:1' }), expect.objectContaining({ role: 'shape', entity: 'b:1' })]);
++    // What a later removal leaves is the same in both: the plot line's own point stays.
++    for (const p of [one, two]) commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'way:1' }), { rederivesFrom: 0 as never });
++    expect(content(one)).toBe(content(two));
++  });
++});
++
+ describe('recordOf: what stands in the record', () => {
+   it('a standing edge split twice, the later split nearer its start: its pieces in order along it', () => {
+     const r = record(() => halves2(), [[1200, 600]], [
+diff --git a/packages/kernel/test/faces/planned.ts b/packages/kernel/test/faces/planned.ts
+index 6d058d63..cfa794ef 100644
+--- a/packages/kernel/test/faces/planned.ts
++++ b/packages/kernel/test/faces/planned.ts
+@@ -82,11 +82,13 @@ export function readBefore(p: Plat, level: Level, sources: readonly FaceId[]): B
+ export interface Trace {
+   readonly splitFrom: ReadonlyMap<number, number>;
+   readonly shared: readonly number[];
++  /** The new pairs in the order they were drawn (the half a later split left under its slot). */
++  readonly drawn: readonly number[];
+ }
+ 
+ export function traceOf(o: Overlay): Trace {
+   const t = openTx(o);
+-  return { splitFrom: new Map(t.journal.pairs.map((e, i) => [e, t.journal.split[i] >> 1])), shared: [...chainJournal(t).sharedPairs] };
++  return { splitFrom: new Map(t.journal.pairs.map((e, i) => [e, t.journal.split[i] >> 1])), shared: [...chainJournal(t).sharedPairs], drawn: [...chainJournal(t).newPairs] };
+ }
+ 
+ /**
+@@ -101,7 +103,7 @@ export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionReco
+     while (!before.pairs.has(x) && trace.splitFrom.has(x)) x = trace.splitFrom.get(x) as number;
+     return x;
+   };
+-  if (trace.shared.some((e) => before.pairs.has(rootOf(e)))) return null;
++  if (trace.shared.length > 0) return null; // a record's lines share no stretch: one row set is one line
+   const made = new Map<number, number[]>(); // a pair that stood → the new pairs cut from it
+   const added: number[] = [];
+   for (let e = 0; e < p.slots.pair.top; e++) {
+@@ -164,11 +166,29 @@ export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionReco
+   if (made.size > 0) return null; // an edge off the outline was split
+   const rowSets: RoleRow[][] = [];
+   const setAt = new Map<string, number>();
+-  for (const e of added) {
++  // One row set a line, in the order the lines were drawn (the loader's `shape` rows read both).
++  const place = new Map(trace.drawn.map((e, i) => [e, i]));
++  const nth = (e: number): number => {
++    for (let x = e; ; x = trace.splitFrom.get(x) as number) {
++      const i = place.get(x);
++      if (i !== undefined) return i;
++    }
++  };
++  const stood = new Set<VertexId>(standing);
++  for (const q of outline) for (const e of q.pieces) stood.add(V[origin[2 * e]]).add(V[origin[2 * e + 1]]);
++  const drawn = added.slice().sort((x, y) => nth(x) - nth(y));
++  const text = (e: number): string => rowsOn(p, 'edge', 2 * e).map((x) => rowText(rowKey(p, x))).join(';');
++  // A record's line meets what stood before it at its ends alone.
++  for (const line of new Set(drawn.map(text))) {
++    const ends = drawn.filter((e) => text(e) === line).flatMap((e) => [O[2 * e], O[2 * e + 1]]);
++    if (ends.some((v) => stood.has(v) && ends.filter((u) => u === v).length !== 1)) return null;
++    ends.forEach((v) => stood.add(v));
++  }
++  for (const e of drawn) {
+     const set = rowsOn(p, 'edge', 2 * e).map((r) => rowKey(p, r));
+-    const text = set.map(rowText).join(';');
+-    if (!setAt.has(text)) setAt.set(text, rowSets.push(set) - 1);
+-    if (put(2 * e, setAt.get(text) as number) < 0) return null;
++    const key = set.map(rowText).join(';');
++    if (!setAt.has(key)) setAt.set(key, rowSets.push(set) - 1);
++    if (put(2 * e, setAt.get(key) as number) < 0) return null;
+   }
+   const inside = (h: number): boolean => {
+     const q = outline.find((x) => x.pieces.includes(h >> 1));
+@@ -210,7 +230,7 @@ export function recordOf(p: Plat, before: Before, trace: Trace): SubdivisionReco
+   const vertexRows: { vertex: number; row: RoleRow }[] = [];
+   V.forEach((v, i) => {
+     const had = i < standing.length ? before.rowsAt.get(v) ?? [] : [];
+-    for (const r of rowsOn(p, 'vertex', v)) if (!had.includes(rowText(rowKey(p, r)))) vertexRows.push({ vertex: i, row: rowKey(p, r) });
++    for (const r of rowsOn(p, 'vertex', v)) if ((rowKey(p, r).role as string) !== 'shape' && !had.includes(rowText(rowKey(p, r)))) vertexRows.push({ vertex: i, row: rowKey(p, r) });
+   });
+   return {
+     sources: before.sources,
+@@ -387,9 +407,7 @@ export function sameAsOracle(p: Plat, level: Level, sources: readonly FaceId[],
+   let changed: string[] = [];
+   let drawn = '';
+   const r = tx(p, spec(level), (o): KernelResult<null> => {
+-    const stood = shapeRows(p);
+     cut(o);
+-    dropShape(p, stood);
+     trace = traceOf(o);
+     changed = changedItems(o, before, false);
+     drawn = journalPrint(o);
+@@ -482,9 +500,7 @@ export function doorsRecord(p: Plat, level: Level, sources: readonly FaceId[], c
+   const before = readBefore(p, level, sources);
+   const out: { record: SubdivisionRecord | null } = { record: null };
+   tx(p, spec(level), (o): KernelResult<null> => {
+-    const stood = shapeRows(p);
+     cut(o);
+-    dropShape(p, stood);
+     if (openTx(o).journal.vertices.length + chainJournal(openTx(o)).newPairs.length > 0) out.record = recordOf(p, before, traceOf(o));
+     read();
+     return err('E_SCOPE', 'read and undone by the test');
+diff --git a/packages/kernel/test/faces/proveSubdivision.test.ts b/packages/kernel/test/faces/proveSubdivision.test.ts
+index f7f5ceab..c4e5137b 100644
+--- a/packages/kernel/test/faces/proveSubdivision.test.ts
++++ b/packages/kernel/test/faces/proveSubdivision.test.ts
+@@ -27,6 +27,15 @@ interface Drawn {
+   readonly holes?: readonly (readonly P[])[];
+ }
+ 
++/** The plan with a row set of its own for each drawn edge, in their order: lines of one edge each. */
++function apart(r: Draft): Draft {
++  let n = 0;
++  const [set] = r.rowSets;
++  r.rows.forEach((s, i) => { if (s >= 0) r.rows[i] = n++; });
++  r.rowSets.splice(0, r.rowSets.length, ...Array.from({ length: n }, () => [...set]));
++  return r;
++}
++
+ /** The record of hand-drawn faces: a point that is an arena vertex of a source stands, a run of new points between two such on one edge splits it. */
+ function plan(p: Plat, sources: readonly FaceId[], faces: readonly Drawn[], split: readonly P[] = []): Draft {
+   const O = p.halfEdges.origin;
+@@ -281,12 +290,12 @@ describe('the proof on the record alone: one planted fault each', () => {
+ 
+   it('source: two sources of one area, all the faces of each counted to the other', () => {
+     const { p, lower, upper } = ownedHalves();
+-    const drawn = (): Draft => plan(p, [lower, upper], [
++    const drawn = (): Draft => apart(plan(p, [lower, upper], [
+       { outer: [[0, 0], [1500, 0], [1500, 2000], [0, 2000]] },
+       { outer: [[1500, 0], [4000, 0], [4000, 2000], [1500, 2000]] },
+       { source: 1, outer: [[0, 2000], [1500, 2000], [1500, 4000], [0, 4000]] },
+       { source: 1, outer: [[1500, 2000], [4000, 2000], [4000, 4000], [1500, 4000]] },
+-    ]);
++    ]));
+     const r = drawn();
+     for (const f of r.faces) f.source = 1 - f.source;
+     // Every sum agrees and no new edge parts two sources: only the outline's sides show it.
+@@ -424,6 +433,11 @@ describe('the proof on the record alone: one planted fault each', () => {
+         if (set >= 0 && ends.includes(cv) && ends.includes(one ? dv : ev)) r.rows[i] = 1;
+         if (set >= 0 && one && ends.includes(cv) && ends.includes(ev)) r.rows[i] = 1;
+       });
++      // A line that ends on another is drawn after it.
++      if (one) {
++        r.rows.forEach((set, i) => { if (set >= 0) r.rows[i] = 1 - set; });
++        r.rowSets.reverse();
++      }
+       return r;
+     };
+     expect(proveSubdivision(drawn([c], false)).ok).toBe(true);
+@@ -442,7 +456,7 @@ describe('the proof on the record alone: one planted fault each', () => {
+       r.rowSets.push([{ role: 'way', entity: 'way:8' }], [{ role: 'way', entity: 'way:9' }]);
+       r.rows.forEach((set, i) => {
+         const [u, v] = [r.x[r.origin[2 * i]], r.x[r.origin[2 * i + 1]]];
+-        if (set >= 0) r.rows[i] = u !== v ? 1 : u === 1500 ? 0 : 2;
++        if (set >= 0) r.rows[i] = u !== v ? 2 : u === 1500 ? 0 : 1; // the rung last: it ends on the other two
+       });
+       return r;
+     };
+@@ -469,6 +483,31 @@ describe('the proof on the record alone: one planted fault each', () => {
+     expect(load(q, r).code).toBe('ok');
+   });
+ 
++  it('shape: a line meets what stood before it at its ends alone; a later line may end between them', () => {
++    const p = halves();
++    const f = faceAt(p, 1, 1000, 1000);
++    const [a, c, d, e]: P[] = [[1500, 0], [1500, 1000], [1500, 2000], [4000, 1000]];
++    const drawn = (later: boolean): Draft => {
++      const r = plan(p, [f], [{ outer: [[0, 0], a, c, d, [0, 2000]] }, { outer: [a, [4000, 0], e, c] }, { outer: [c, e, [4000, 2000], d] }], [c]);
++      const ev = r.x.findIndex((x, i) => x === e[0] && r.y[i] === e[1]);
++      r.rowSets.push([{ role: 'way', entity: 'way:8' }]);
++      r.rows.forEach((set, i) => { if (set >= 0) r.rows[i] = [r.origin[2 * i], r.origin[2 * i + 1]].includes(ev) === later ? 1 : 0; });
++      return r;
++    };
++    expect(proveSubdivision(drawn(true)).ok).toBe(true);
++    expect(faulty(p, drawn(false), 'shape')).toContain('a line meets an earlier edge between its ends');
++    // At a standing edge: one line through the edge that parts two sources.
++    const two = ownedHalves();
++    const r = plan(two.p, [two.lower, two.upper], [
++      { outer: [[0, 0], [1500, 0], [1500, 2000], [0, 2000]] },
++      { outer: [[1500, 0], [4000, 0], [4000, 2000], [1500, 2000]] },
++      { source: 1, outer: [[0, 2000], [1500, 2000], [1500, 4000], [0, 4000]] },
++      { source: 1, outer: [[1500, 2000], [4000, 2000], [4000, 4000], [1500, 4000]] },
++    ]);
++    expect(faulty(two.p, r, 'shape')).toContain('a line meets an earlier edge between its ends');
++    expect(load(two.p, apart(r)).code).toBe('ok');
++  });
++
+   it('rotation: two rings joined across a crossing, their areas and sides whole', () => {
+     const p = halves();
+     const f = faceAt(p, 1, 1000, 1000);

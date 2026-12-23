@@ -5,7 +5,7 @@ in its field of the round file. Diffs are relative to plat/. `run/` holds the sc
 
 | part | order | state |
 |---|---|---|
-| 1 | M0-a-05 S21 | read; ready with the 18 edits, once the question on the loader is ruled |
+| 1 | M0-a-05 S21 | read; ready with the 18 edits (the loader's question is ruled: form (a), J877) |
 | 2 | M0-a-05 S22 | read; ready with the 10 edits, on S21's tree |
 | 3 | M0-a-06 S13 (LINES 1, 2) with M0-a-13 S4 | read; ready with 21 and 5 edits, on S22's tree with M0-a-06 S14 merged in |
 
@@ -58,7 +58,7 @@ On all nine every vertex, edge, flag and other row, the records and the report a
 arena). Kernel, bench, site, model and layout: every red but the 26 above and the loader's three is the base's own or declared. Run on the base and
 red there too: the arr/bands cases, `net.test.ts`, `chains.test.ts`, `buffer.test.ts` Q211, `planner-scalars.test.ts`, `trim.test.ts` (two),
 `selection.test.ts` (two). Declared: `q173.test.ts`, `held.test.ts` seed 13, the host and timing tests, `summary.test.ts`. Also red on
-the base: `derived.test.ts` 'Q191's fixed case'. Testkit was still running when this was written.
+the base: `derived.test.ts` 'Q191's fixed case'. Testkit is through and green. The whole run: 631 files, 26 with a red.
 
 ## Part 2: M0-a-05 S22
 
@@ -141,6 +141,24 @@ of 4 000 random sequences on the base, with S21 and with S13 (`bend.mts`).
 **Not run in part 3**: the four re-records; layout, site and testkit on this tree; the two new cases that M0-a-13 S4's edits ask for; the count of
 bends between 0.71 and 1.42 cm on relief-60 1.
 
+## After the four
+
+**M0-a-07 S5** (`round-a07-s5.json`, `a07-s5.diff`; queue row Q298): the loader writes the `shape` rows. Built on S21, S22 and M0-a-07 S4's branch
+(@ ca9e6168). It needs no new field: a cut of the net meets what stood before it only at its two ends, and the record already holds each line's edges
+and the lines' order. Records that break this are refused. A loaded plan then equals the doors' arena, rows included. Nobody else has read it.
+
+**The design sentence for S13's level rule**: `design-level-rule.json`, one exact replacement. It goes into §2.2 rule 3 (c), where dissolution and
+split restoration are defined, not into §3.6.
+
+**Q303 and Q304 are no lines of S13**: neither has a small cure.
+
+- **Q303** (a restored vertex off its route). The obvious guard, 'restore only within the hot pixel of the route', was built and run (`run/rest2.mts`, 300
+  sequences). It makes the coarse level depend on finer content: level 1's digest then differs from the arena without the finer chains in 22
+  readings, where it differs in none today. It leaves 10 sequences with a vertex too many, and 24 of 36 readings beyond the bound remain. What is open
+  is a design question: §3.10's bound for a restored vertex could be the 1.42 cm that S13 uses for dissolution (the worst seen is 1.17).
+- **Q304** (one row for all roles of an entity). The row does not say whose own point it marks, so nothing at the removal can tell whether the finer
+  role's chain has a point there or was split there. A cure needs a row a role, which means the registry and insertChain. Read, not run.
+
 ## Rounds and builders
 
 Two builders, three rounds:
@@ -159,3 +177,8 @@ stands, and those towns were equal.
 `round-a05-s21.json`, `round-a05-s22.json`, `round-a06-s13.json` (its struck third line left out) and `round-a13-s4.json` hold every edit above, each folded once.
 The question on the loader is ruled: form (a), `loadSubdivision` writes no `shape` row in S21; it learns the rule in M0-a-07 S5 (row Q298). The two new
 faults are rows Q303 and Q304.
+
+`round-a07-s5.json` was read by the managing session (11:15Z), who wrote none of it: the entry, the source part of the diff, and the net's own code on
+M0-a-07 S4's branch. Its claim that the net draws no line the new refusal would meet holds in the code: netLand.ts, `judge`, refuses a cut whose
+two ends land on one vertex and a cut with a point within `attractCm` of the boundary, and net.ts, `recordOf`, gives the parts of a split pair
+their line's number. Two sentences are added to the entry: that reason, and the loader's time before and after.
