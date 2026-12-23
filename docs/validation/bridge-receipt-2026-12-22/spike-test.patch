@@ -1,0 +1,28 @@
+--- a/plat/bench/test/site/spike.test.ts
++++ b/plat/bench/test/site/spike.test.ts
+@@ -133,15 +133,21 @@
+       const way = s4.network.ways.find((w) => w.id === b.way);
+       expect(way?.bridge).toBe(b.id);
+       const [a, z] = endsOf(b);
+-      // The span: the way's L1 edge between the two deck ends, which still carry their deck_end rows (0, then 1).
+-      const span = all.filter((e) => e.rows.some((r) => r.role === 'way' && r.entity === b.way) && ((same(e.a, a) && same(e.b, z)) || (same(e.a, z) && same(e.b, a))));
+-      expect(span).toHaveLength(1);
++      // The span: the way's edges on the straight deck line between the two deck ends (which still carry their deck_end
++      // rows, 0 then 1) are together as long as the deck; they are several where S6's perimeter crosses it, and nothing
++      // but a district bound meets them there (Q258).
++      const L = Math.hypot(z.x - a.x, z.y - a.y);
++      const onDeck = (q: LatticePoint): boolean => ringsDist([[a, z]], q) <= TOLERANCE_CM;
++      const span = all.filter((e) => e.rows.some((r) => r.role === 'way' && r.entity === b.way) && onDeck(e.a) && onDeck(e.b));
++      expect(span.reduce((t, e) => t + Math.hypot(e.b.x - e.a.x, e.b.y - e.a.y), 0)).toBeCloseTo(L, 0);
++      const between = span.flatMap((e) => [e.a, e.b]).filter((q) => !same(q, a) && !same(q, z));
++      for (const q of between) expect([...new Set(incident(p, q).filter((r) => r.role !== 'way' || r.entity !== b.way).map((r) => r.role))]).toEqual(['district_bound']);
+       expect(vertexRows(p, a).some((r) => r.role === 'deck_end' && r.entity === b.id && r.ordinal === 0)).toBe(true);
+       expect(vertexRows(p, z).some((r) => r.role === 'deck_end' && r.entity === b.id && r.ordinal === 1)).toBe(true);
+     }
+     for (const b of sites) {
+       expect(b.way).toBeNull();
+-      for (const q of endsOf(b)) expect(incident(p, q).some((r) => r.role === 'way')).toBe(false);
++      for (const q of endsOf(b)) expect(incident(p, q).some((r) => r.role === 'way' && s4.network.ways.some((w) => w.id === r.entity))).toBe(false); // a street S5c ends on that bank is no use of the site (Q258)
+     }
+     // The harness's receipt reads the same.
+     const water = d.model.data.get('water') as WaterSet;

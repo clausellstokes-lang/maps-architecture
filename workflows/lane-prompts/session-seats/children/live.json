@@ -147,14 +147,15 @@
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
    ],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done (M0-a-08 S7 drafted, refuted, folded; docs/validation/spec-a08-s7-2026-12-23/; archived)"
   },
   {
    "letter": "ES",
    "session": "session_01FE9mEv4USrqwS5SX4sh7mb",
    "branch": "wip/child-b03s9",
    "created": "2026-12-22T16:18:02Z",
-   "round": "M0-x-04 S4 → M0-b-02 S3 → M0-b-03 S9 (all three released J842; legs 2 and 3 share one RELATED run)",
+   "round": "MERGED, last leg: M0-b-03 S9 (six lines; one RELATED run over both legs; fable check). M0-x-04 S4 (bc1ed39e) and M0-b-02 S3 (8ae54c8b) are landed",
    "lanes": [
     "build/M0-x-04-fix-s4",
     "check/M0-x-04-close-s4",
@@ -174,7 +175,7 @@
     "build/M0-a-03-fix-s2",
     "check/M0-a-03-close-s2"
    ],
-   "state": "BOUND J838, running"
+   "state": "landed (4e0feb2e, the 109th; archived)"
   },
   {
    "letter": "EU",
@@ -230,7 +231,7 @@
    "session": "session_01FE9mEvQLHaAtrKcaNTfCtN",
    "branch": "wip/child-s8-plan-first",
    "created": "2026-12-22T16:46:02Z",
-   "round": "THE PLAN-FIRST ROUNDS of S8 (docs/validation/s8-plan-first-2026-12-22/), bound to come since the owner's yes (J848): rounds 3, 4 and 6 cut to be built in the dark; then a steadier cutting (Q241)",
+   "round": "THE PLAN-FIRST ROUNDS of S8 (docs/validation/s8-plan-first-2026-12-22/): first M0-a-07 S2, M0-a-09 S24, M0-a-07 S3, built in the dark (re-cut @ 33498a53, a refuter reads them); then M0-b-03 S10 and on; the steadier cutting is taken (Q241)",
    "lanes": [],
    "silent_minutes": 240
   },
@@ -348,7 +349,8 @@
    "round": "BATCH session/s1-speed-1: towns by the water read by rows, the same map (Q240; docs/validation/s1-s3-speed-2026-12-22/batch-6.md; base 51d88e14; M0-x-04, M0-c-01, M0-e-03; fable check)",
    "lanes": [
     "session/s1-speed-1"
-   ]
+   ],
+   "state": "landed (0375227b, batch s1-speed-1; archived)"
   },
   {
    "letter": "FK",
@@ -398,7 +400,15 @@
    "session": "session_01FE9mEwZhsmqYDaCcjA21ic",
    "branch": "wip/child-c02s9",
    "created": "2026-12-22T23:59:17Z",
-   "round": "SPEC M0-c-02 S9 re-cut: the walls' part of the one change (Q246, decided J854: strips and the wall's repair on the exact engine, and steady; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94, this seat's own branch)",
+   "round": "SPEC M0-c-02 S9 re-cut: the wall laid on the rounded edge, exact and steady (Q246, Q268, Q265; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94)",
+   "lanes": []
+  },
+  {
+   "letter": "FR",
+   "session": "session_01FE9mEtGwivws2rTUvRwFaD",
+   "branch": "wip/child-river-towns",
+   "created": "2026-12-23T00:45:18Z",
+   "round": "SPEC: the edge a wall stands on, rounded (Q268, the owner's word; Q265, Q266), and later main roads that leave in one bundle (Q267); M0-c-01, M0-c-04; docs/validation/spec-river-towns-2026-12-23/brief.md; base 0164e91a",
    "lanes": []
   }
  ],
@@ -503,7 +513,7 @@
    "name": "G6",
    "session": "session_01FE9mEuGGaSkgZ52bbGqRBF",
    "what": "gate of b9601328 (landings 97 to 100, the appendix seam, batch 1)",
-   "state": "running since 20:34Z 2026-12-22"
+   "state": "done: read, declared reds and the two repaired ones only (archived)"
   },
   {
    "name": "G7",
@@ -533,13 +543,25 @@
    "name": "G10",
    "session": "session_01FE9mEwiEak6f6hEk2AAa1o",
    "what": "gate rivers-p1of2 of e732fc78 (landings 105 and 106, session/stub-rows-1)",
-   "state": "running since 22:27Z 2026-12-22"
+   "state": "done: read, declared reds only (archived)"
   },
   {
    "name": "G11",
    "session": "session_01FE9mEwbgSAuWqGCMJz7Dk3",
    "what": "gate rivers-p2of2 of e732fc78",
-   "state": "running since 22:27Z 2026-12-22"
+   "state": "done: read, declared reds only (archived)"
+  },
+  {
+   "name": "G12",
+   "session": "session_01FE9mEvT4VcgN1SKUSX7j5e",
+   "what": "gate index2-p1of2 of 4e0feb2e (landings 107 to 109)",
+   "state": "running since 00:28Z 2026-12-23"
+  },
+  {
+   "name": "G13",
+   "session": "session_01FE9mEwJgF1C1WJwGUFqST7",
+   "what": "gate index2-p2of2 of 4e0feb2e",
+   "state": "running since 00:28Z 2026-12-23"
   }
  ]
 }
