@@ -22,7 +22,7 @@ export function layCourse(inp: CourseIn): Course | { why: string } {
   let at: readonly XY[] = inp.streets.map((g) => g.at); let best: Course | { why: string } = { why: 'none' }; let bk = Infinity;
   const passes: number = O().passes ?? 2;
   for (let r = 0; r < passes; r += 1) {
-    let c = layOnce(inp, at); if (!('line' in c) && c.why.startsWith('wet side')) { const c2 = layOnce(inp, at, false); if ('line' in c2) c = c2; } if (!('line' in c)) { if (!('line' in best)) best = c; break; }
+    let c = layOnce(inp, at); const still = new Set<number>(); for (let g = 0; g < 4 && !('line' in c) && c.by !== undefined && !still.has(c.by); g += 1) { still.add(c.by); c = layOnce(inp, at, still); } if (!('line' in c) && c.by !== undefined) { const c2 = layOnce(inp, at, null); if ('line' in c2) c = c2; } if (!('line' in c)) { if (!('line' in best)) best = c; break; }
     // How far each gate ended beside the place its points were centred on.
     const go = c.gates.map((g, i) => dist(g, at[i])); const k = O().allr === false ? c.held.filter((h) => !h.endsWith('outward')).length : c.held.length; if (k <= bk) { bk = k; best = c; }
     void go; at = c.next ?? c.gates;
@@ -30,7 +30,7 @@ export function layCourse(inp: CourseIn): Course | { why: string } {
   const hook = (globalThis as any).__CHOOK; if (hook !== undefined) { (globalThis as any).__CHOOK = undefined; try { hook(inp, best); } finally { (globalThis as any).__CHOOK = hook; } }
   return best;
 }
-function layOnce(inp: CourseIn, anchorAt: readonly XY[], slides = true): (Course & { side: number[] }) | { why: string } {
+function layOnce(inp: CourseIn, anchorAt: readonly XY[], still: ReadonlySet<number> | null = new Set()): (Course & { side: number[] }) | { why: string; by?: number } {
   const PART: number = O().part ?? 7000, mode: string = O().pull ?? 'turn', slide: number = O().slide ?? 4000;
   const limit = bandLimit(inp.bandCm); const held: string[] = [];
   const edge0 = openRing(inp.edge); const E = area2(edge0) < 0 ? [...edge0].reverse() : edge0;
@@ -46,7 +46,7 @@ function layOnce(inp: CourseIn, anchorAt: readonly XY[], slides = true): (Course
   cr.crossings.forEach((c) => {
     const w = inp.waters.find((x) => x.body === c.body && distToRing(c.entry, x.ring) < 30) ?? inp.waters.find((x) => x.body === c.body);
     const s0 = param(c.entry); let s1 = param(c.exit); if (s1 < s0) s1 += L;
-    let best = c; if (w !== undefined && slide > 0 && slides) {
+    let best = c; if (w !== undefined && slide > 0 && still !== null && !still.has(crossings.length)) {
       const m = w.ring.length; const walk = (p: XY): { q: XY; d: number }[] => { let bi = 0, bf = Infinity, bt = 0; for (let i = 0; i < m; i += 1) { const f = footOn(p, w.ring[i], w.ring[(i + 1) % m]); if (f.d2 < bf) { bf = f.d2; bi = i; bt = f.t; } } const out = [{ q: p, d: 0 }]; for (const sg of [1, -1]) { let i = bi, pos = bt * dist(w.ring[bi], w.ring[(bi + 1) % m]), gone = 0; for (let st = 200; st <= slide; st += 200) { let need = st - gone; for (;;) { const a = w.ring[i], b = w.ring[(i + 1) % m], l = dist(a, b); const room = sg > 0 ? l - pos : pos; if (need <= room) { pos += sg * need; gone = st; const f = l > 0 ? pos / l : 0; out.push({ q: { x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) }, d: st }); break; } need -= room; i = (i + sg + m) % m; pos = sg > 0 ? 0 : dist(w.ring[i], w.ring[(i + 1) % m]); } } } return out; };
       const A = walk(c.entry), B = walk(c.exit); const cand: { a: XY; b: XY; j: number }[] = []; for (const a of A) for (const b of B) cand.push({ a: a.q, b: b.q, j: dist(a.q, b.q) + 0.1 * (a.d + b.d) }); cand.sort((x, y) => x.j - y.j);
       // Every start chord that is lawful and stands 6 m or more from those already tried is slid to its own least price, each step lawful; the least of all is taken.
@@ -186,7 +186,7 @@ function layOnce(inp: CourseIn, anchorAt: readonly XY[], slides = true): (Course
   if (selfTouches(out)) return { why: 'touches itself' };
   crossings.forEach((c, k) => { const i = out.findIndex((q) => k2(q) === k2(c.entry)), M = out.length, j = (i + 1) % M; const t = wrap(head(out[j], out[(j + 1) % M]) - head(out[(i + M - 1) % M], out[i])) / DEG; const sl = slots.findIndex((q) => q.a?.kind === 'water' && q.a.i === k); const nb = (d: number): string => { const v = (sl + d + m) % m; return `${slots[v].a?.kind ?? 'free'}:${String(Math.round(off[v]))}:${pts[v] ? String(Math.round(distToRing(pts[v]!, E))) : '-'}`; }; (globalThis as any).__DIA?.push({ fin: k, t, nb: [nb(-2), nb(-1), nb(1), nb(2)], halved, limit, c: c.course, near: [-3, -2, -1, 0, 1, 2, 3, 4].map((d) => out[(i + d + M) % M]) }); });
   const isCross = (a: XY, b: XY): boolean => crossings.some((c) => k2(c.entry) === k2(a) && k2(c.exit) === k2(b));
-  for (let i = 0; i < out.length; i += 1) { const a = out[i], b = out[(i + 1) % out.length]; if (isCross(a, b)) continue; if (wet.over(a, b)) (globalThis as any).__DIA?.push({ wet: [a, b], out, edge: edge0, waters: inp.waters.map((w) => w.ring), core: inp.core, cross: crossings.map((c) => c.course) }); if (wet.over(a, b)) return { why: `wet side at ${k2(a)}` }; if (coreCut(a, b)) return { why: 'core' }; if (!sideHolds(a, b, E, limit) && sideDeparture(a, b, E, limit) > limit) return { why: `band at ${k2(a)}` }; }
+  for (let i = 0; i < out.length; i += 1) { const a = out[i], b = out[(i + 1) % out.length]; if (isCross(a, b)) continue; if (wet.over(a, b)) (globalThis as any).__DIA?.push({ wet: [a, b], out, edge: edge0, waters: inp.waters.map((w) => w.ring), core: inp.core, cross: crossings.map((c) => c.course) }); if (wet.over(a, b)) { let by = -1, bd = Infinity; crossings.forEach((q, z) => { const e = Math.min(dist(q.entry, a), dist(q.exit, a), dist(q.entry, b), dist(q.exit, b)); if (e < bd) { bd = e; by = z; } }); return { why: `wet side at ${k2(a)}`, by }; } if (coreCut(a, b)) return { why: 'core' }; if (!sideHolds(a, b, E, limit) && sideDeparture(a, b, E, limit) > limit) return { why: `band at ${k2(a)}` }; }
   // Every gate and crossing is read over 70 m arms on the finished line; one outward by more than 10 degrees is told.
   { const M = out.length; const c0 = [0]; for (let i = 0; i < M; i += 1) c0.push(c0[i] + dist(out[i], out[(i + 1) % M])); const T = c0[M]; const on = (s0: number): XY => { let v = s0 % T; if (v < 0) v += T; let lo = 0, hi = M; while (hi - lo > 1) { const mm = (lo + hi) >> 1; if (c0[mm] <= v) lo = mm; else hi = mm; } const A = out[lo], B = out[(lo + 1) % M], l = c0[lo + 1] - c0[lo], f = l > 0 ? (v - c0[lo]) / l : 0; return { x: A.x + f * (B.x - A.x), y: A.y + f * (B.y - A.y) }; };
     const turn = (a: XY, b: XY): number => { const i = out.findIndex((q) => k2(q) === k2(a)), j = out.findIndex((q) => k2(q) === k2(b)); return i < 0 || j < 0 ? 0 : wrap(head(b, on(c0[j] + 7000)) - head(on(c0[i] - 7000), a)) / DEG; };
