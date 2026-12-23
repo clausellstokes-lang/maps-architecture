@@ -1,3 +1,18 @@
+diff --git a/plat/packages/layout/src/infill/planner.ts b/plat/packages/layout/src/infill/planner.ts
+index 825a93f8..8ef8d874 100644
+--- a/plat/packages/layout/src/infill/planner.ts
++++ b/plat/packages/layout/src/infill/planner.ts
+@@ -955,7 +955,9 @@ export function sharpChance(A: XY, K: XY, B: XY, wMinCm: number): { cosDelta: nu
+ 
+ /** Step 6 on the legs A–K–B (§4.6): the fillet decision and the arc, with one cut.arc uniform on a way cut. */
+ function filletOf(sides: FaceSides, A: XY, K: XY, B: XY, ctx: PlanContext, cells: CutCells, wMin: number, draws: Draws): FilletPlan {
+-  const { cosDelta, pSharp } = sharpChance(A, K, B, wMin);
++  const env = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env; // PROBE (child FN): FN_W on the chance, FN_WA on the arc's chord
++  const { cosDelta, pSharp } = sharpChance(A, K, B, wMin * Number(env['FN_W'] ?? 1));
++  wMin *= Number(env['FN_WA'] ?? 1);
+   const floor = Math.max(wMin, LATTICE.minEdgeCm);
+   const sharp = (u: number | null, why: FilletPlan['sharpBecause'], chordCm = floor): FilletPlan => ({ cosDelta, pSharp, u, filleted: false, arc: [], sharpBecause: why, chordCm });
+   if ((ctx.cutKind ?? 'way') === 'plot') return sharp(null, 'plot');
 diff --git a/plat/packages/tables/src/loader/registry.ts b/plat/packages/tables/src/loader/registry.ts
 index 34ee9545..4f1d0000 100644
 --- a/plat/packages/tables/src/loader/registry.ts
