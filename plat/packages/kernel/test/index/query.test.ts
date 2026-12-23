@@ -4,6 +4,7 @@
 // demoted item answering an L2 query not at all and an L3 query once; a query whose box meets nothing returning [] (§3.11);
 // agreement with the brute-force oracle at every level on hand-built and random arenas, all-static, all-grid and mixed,
 // with finer vertices off their coarser routes one level deep (OFFLINE) and three levels deep (CHAIN);
+// a query for faces alone reading its own level alone, every other query levels 0 … n (Q69 (b));
 // the same answers (as lattice positions) under every slot allocation order — no query reads a slot as a tie-break.
 import { describe, expect, it } from 'vitest';
 import { allocEdgePair, commitVersion, createPlat, setDebugAssertions, type Plat } from '../../src/arena/index.js';
@@ -15,6 +16,7 @@ import {
   homeOf,
   indexAdd,
   indexChange,
+  indexOf,
   ITEM_EDGE,
   itemKey,
   levelItems,
@@ -24,6 +26,7 @@ import {
   routeHandlePair,
   type Box,
   type ItemRef,
+  type QueryKinds,
 } from '../../src/index/index.js';
 import type { Level } from '../../src/types/index.js';
 import { linkByAngle } from '../arena/support.js';
@@ -554,6 +557,39 @@ describe('the query surface', () => {
     const v = query(p, GROUND, 4, box(0, 0, 1000, 1000), { vertices: true });
     expect(v.vertices.length).toBeGreaterThan(0);
     expect([v.edges, v.faces]).toEqual([[], []]);
+  });
+
+  it('reads its own level alone for faces alone, and levels 0 … n for every other set of kinds (Q69 (b), Q127)', () => {
+    const p = buildArena(QUARTERS).plat;
+    attachIndex(p, { gridCellCm: CELLS });
+    const idx = indexOf(p);
+    const read = new Set<number>();
+    const levels = new Proxy(idx.levels, {
+      get(t, k): unknown {
+        if (typeof k === 'string' && /^\d+$/.test(k)) read.add(Number(k));
+        return Reflect.get(t, k);
+      },
+    });
+    p.index = { ...idx, levels };
+    const all = box(-50, -50, 1050, 1050);
+    const levelsRead = (n: Level, kinds?: QueryKinds): number[] => {
+      read.clear();
+      query(p, GROUND, n, all, kinds);
+      return [...read].sort((a, b) => a - b);
+    };
+    for (const n of LEVELS) {
+      const upTo = LEVELS.slice(0, n + 1);
+      expect(levelsRead(n, { faces: true }), `L${n} faces`).toEqual([n]);
+      expect(levelsRead(n, { vertices: true }), `L${n} vertices`).toEqual(upTo);
+      expect(levelsRead(n, { edges: true }), `L${n} edges`).toEqual(upTo);
+      expect(levelsRead(n, { vertices: true, faces: true }), `L${n} vertices, faces`).toEqual(upTo);
+      expect(levelsRead(n, { edges: true, faces: true }), `L${n} edges, faces`).toEqual(upTo);
+      expect(levelsRead(n), `L${n} all kinds`).toEqual(upTo);
+      // The same faces either way, and some at every level.
+      const { faces } = query(p, GROUND, n, all);
+      expect(faces.length).toBeGreaterThan(0);
+      expect(query(p, GROUND, n, all, { faces: true }).faces).toEqual(faces);
+    }
   });
 
   it('refuses to insert a live item whose static copy was not tombstoned (no item changes in place)', () => {

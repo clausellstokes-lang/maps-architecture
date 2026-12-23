@@ -238,3 +238,97 @@ rule: one is a further hardening fixture, the other a wording point in another i
 |---|---|---|---|
 | N-s1c-1 | **`pointLocate`'s own-child read at L4 is not pinned: CHAIN cannot reach it.** The checker's mutant P4 reads an own-child record on the L3 route when the query is at L4 (`faceRouteRings(p, lm, slot, Math.min(level, 3))` in `pointLocate`). It survives the round's `test/index` (69 / 69) and the pre-round one (67 / 67). On CHAIN it is equivalent: the L3 / L4 triangle S2 (500, 1002), S3 (800, 1002), S1 (1100, 1003) has area 150 and 302 boundary lattice points, so by Pick's theorem it holds no interior lattice point, and `pointLocate` takes lattice points only. Moving S3 along S2–S1 does not help. Any lattice S3 there within the hot pixel of A–B, A–S1 and S2–S1 has y 1002 or 1003, so one side of the triangle is horizontal and the triangle again holds no interior lattice point. An S3 between S1 and B, for example (1500, 1004), would leave 148 lattice points in its sliver (Pick; PLAUSIBLE, reasoned and not run). The mutant is not equivalent in general. The checker's probe `CHAIN4` kills it: an L0 square 0 … 2000; the L1 run A (0, 1000) → S2 (1000, 1003, L3, on A–B) → S3 (1500, 1005, L4, 0.5 cm above A–B) → B (2000, 1006); lines S2 → (1000, 2000) at L3 and S3 → (1500, 2000) at L4. The sliver above S2–B and below S2–S3–B holds 249 lattice points (Pick). At L4 each lies in the lower L1 record, which is its own child there. The probe is green on the tree's sources. P4 gives `L4 at 1251,1004: expected [ 3, +0 ] to deeply equal [ 1, +0 ]`, and P3 (the round's C2) gives `[ 2, +0 ]`. CONFIRMED (executed in the checker's mirror; the probe was not left in the tree). The round's row N-5 asked for CHAIN as the note gives it, and the round delivered that. The gap comes from the note's own coordinates, not from the round. | Add `CHAIN4` (or an equivalent L4 vertex off a non-horizontal L3 route) to `pointlocate.test.ts` beside CHAIN, judged in the four index states. P4 is its mutant. | M4 (test hardening) |
 | N-s1c-2 (for the session; owner M0-a-02) | **The home's own doc still says "one".** The round reworded `test/index/support.ts` to "the kernel tests' shared seeded generator (T-support-1's home …)". But the home itself, `test/arena/support.ts:52–55`, still reads "the kernel tests' one seeded generator". Five kernel test files besides the home still carry `0x6d2b79f5`: `test/{geom,medial,num,skeleton}/support.ts` and `test/insert/step1-2/support.ts`. That file is M0-a-02's, outside this item's owns. | Reword it as N-c1-5 suggests at M0-a-02's next touch, or leave it once R14 closes the five copies. It is a comment-only change. | M0 (R14) or M4 |
+
+## Hardening round S2 (lane `build/M0-a-03-fix-s2`, flow flow-7, 2026-12-22)
+
+The session's round on Q127, Q69 (b) and (c) and this file's N-s1c-1 (J237 (2), J838). Its choices row is C-0550, its
+builder's CLEAN-ROOM row L-0928. Two source changes in `src/index/`, neither changing an answer, and one test-only line.
+
+### Row by row
+
+| row | outcome | what was done | pin and mutants |
+|---|---|---|---|
+| LINE 1: Q127, Q69 (c), item 987 (c) (ii): a `Set` and a cell array per grid read | **FIXED** | `grid.ts` `gridCandidates` walks the box's cell range directly. It marks each key it reads with the call's number, in one `Float64Array` per item kind, by slot (first length 1024; grown to the larger of twice its length and slot + 1, the old marks kept). The marks and the counter are module state, not exported and not a field of `UniformGrid`. The whole-grid branch and the `large` loop are as before. `cellsOf`, now `gridPut`'s alone, lost its `limit` parameter; both read a cell's key through `packedCell`. **Departure from item 987:** 64-bit marks, not its `Int32Array`; the comment at the array gives the reason and the bound. | `grid.test.ts` "a call that reads sixteen cells of forty items builds no set and no cell array …" (P1: red on the head, `[ 1, 56 ]` for `[ 0, 40 ]`) and "one slot under all three kinds, two grids in turn …" (P2: green on the head, it guards the marks). Mutants 1a – 1h |
+| LINE 2: Q69 (b), Q127, item 987 (c) (iii): a faces-only query reads every coarser level | **FIXED** | `query.ts` `query` starts at the query's own level when neither vertices nor edges are asked for, in both builds. `pointLocate` is untouched. The other half of Q69 (b) already held on the head and nothing was built for it: `gridCandidates` returns at an empty grid (`grid.ts:104` on the head, `:142` now) and `collect` passes a partition without a tree (`query.ts:184`, now `:185`). | `query.test.ts` "reads its own level alone for faces alone, and levels 0 … n for every other set of kinds" (P3, at every level 0 – 4, the faces equal to the full query's and not empty; red on the head's loop, mutant 2a). Mutants 2a – 2c |
+| LINE 3: N-s1c-1: `pointLocate`'s own-child read at L4 | **PINNED** (tests only) | `support.ts` gains `CHAIN4`, with every coordinate of the note, **and one more L3 vertex**, S1 (500, 1002) with its line to (500, 2000). Reason: on the note's coordinates alone S2 stands on A–B exactly, so the L2 and the L3 route are one line, and the required mutant "one level short at L3" is equivalent there (run: it survived the case on the note's exact fixture). S1 lies 0.5 cm above A–B, so the sliver between the L2 and the L3 route holds 249 lattice points, as does the note's own between the L3 and the L4 route. The arena's checks refuse neither. | `pointlocate.test.ts` "reads its own child at L4 on the L4 route and at L3 on the L3 route (CHAIN4) …": all 498 points at L0 – L4 by name, and the oracle along the run, in the four index states. Mutants 3a – 3d |
+
+### Self-check (J183) in the scratch mirror
+
+A real copy at `/home/user/maps-scratch/waves/selfcheck-build-M0-a-03-fix-s2/plat`; no link leaves it. Baseline 10 files,
+73 / 73. Each mutant ran against its pin alone and against the whole `test/index` with `--bail=1` (B-FUZZ at full
+strength, seed 20261222), and was restored `cmp`-equal.
+
+| mutant | its pin | what the pin says | whole folder, first red |
+|---|---|---|---|
+| the head's `grid.ts` | P1 red | `[ 1, 56 ]` for `[ 0, 40 ]` | P1 |
+| 1a the counter never advanced | P2 red | nothing answered | the model test |
+| 1b the kind ignored | P2 red | one kind of three answered | the model test |
+| 1c growth drops the old marks | P2 red | 7, 1023, 1024 … twice | P2 |
+| 1d the mark's answer ignored | P2 red | 336 keys for 21 | the model test |
+| 1e growth left out | P2 red | 1024 and beyond repeated | P2 |
+| 1f growth one slot late (`>`) | P2 red | 1024 repeated | P2 |
+| 1g the cell array built beside the walk | P1 red | 56 pushes for 40 | P1 |
+| 1h (added) the counter kept per grid | P2 red | the second grid's keys lost | P2 |
+| 1i 32-bit marks | **alive**, as the round's text says | needs 2³¹ calls; the comment at the array holds it | 73 / 73 |
+| 2a every level read | P3 red | `L1 faces: [ 0, 1 ]` for `[ 1 ]` | P3 |
+| 2b `wantV` out of the condition | P3 red | `L1 vertices: [ 1 ]` for `[ 0, 1 ]` | P3 |
+| 2c `wantE` out of the condition | P3 red | `L1 edges: [ 1 ]` for `[ 0, 1 ]` | P3 |
+| 3a P4, `Math.min(level, 3)` | CHAIN4 red | `L4 at 1251,1004`: the L3 record for the L1 one | CHAIN4 |
+| 3b one level short at L4 | CHAIN4 red | the same point | CHAIN4 |
+| 3c one level short at L3 | CHAIN4 red | `L3 at 251,1001`: the L2 record for the L1 one | CHAIN |
+| 3d one level short at both | CHAIN4 red | `L4 at 1251,1004` | CHAIN |
+
+### Behaviour, API and refusals
+
+* **NO SHIFT.** CITY by `corepack pnpm bench -- profile --mode plain`, the round's base (the untouched copy) against its
+  tree: model root, every stage root, lanes, blocks and cuts equal on all four runs. No digest, golden or snapshot is
+  re-recorded.
+
+  | run | S1 | S3 | S4 | S5 | S6 | S8 = model root |
+  |---|---|---|---|---|---|---|
+  | fusion 1 | `07b06aba63f5e0b62d0fab33a7685704` | `5b62f2511a9004b182761cfec15e3f42` | `9ad0ddc2d10896f9d6734bcd4c11181e` | `ad4a108e42a5bfffc126fa8bb46675df` | — | `ee1e0f22ad1ee1e6d4464f6e4fa571fb` |
+  | integrated 1 | as fusion 1 | as fusion 1 | as fusion 1 | as fusion 1 | `00b704c91d2e893a8c10940809f51a37` | `be9e88bfa1be0d8d4e207ed36502744f` |
+  | fusion 4 | `07b06aba63f5e0b62d0fab33a7685704` | `48dc9686b618fa4483ddee9aab2ea165` | `be9dc85871c1d8224378a344dfba43ef` | `3a58a505d5f1ab12f0996115347dbae4` | — | `cd2fc2a8a065924978ccbedeca8f87fc` |
+  | integrated 4 | as fusion 4 | as fusion 4 | as fusion 4 | as fusion 4 | `cb3a0a196bae4184d319c35a8aaf35cd` | `e9e96e0e6a2e88e587c968796e0ef03e` |
+
+  Informative only, one run each beside other work: S8 86.6 → 72.7 s, 92.6 → 85.7 s, 92.5 → 79.4 s, 95.8 → 82.7 s.
+* **What a debug build no longer sees** (LINE 2): `collect`'s assertions (no stale static hit, no item in two
+  structures) do not run on the coarser levels during a faces-only query. Every query for vertices or edges still runs
+  them and `checkIndexState` finds the same faults. `checkIndexBatch` does not: it judges only the items the batch
+  names. So a stale coarser face that a faces-only query met by chance is met later, by the next mixed query.
+* **API frozen (J263 Q1).** No folder index or barrel changes; `UniformGrid`, `GridEntry` and `LevelIndex` keep their
+  shape; no message text changes.
+* **Refusal census (J264 / N-58).** The item's families (B-FUZZ at 200 arenas × 40 batches, the fixtures): 0 before, 0
+  after. No refusal is written, moved or removed.
+* **Not built, by the round's text:** item 987's coarse grid for the `large` set, its rebuild after each district's
+  commit, and any change of the grid's cell; measured and left out (`docs/validation/spec-a03-s2-2026-12-22/README.md`).
+  Item 987 (d)'s bars do not judge the round.
+
+### Gates (in the tree, workers from `tools/test_budget.py`: 3)
+
+* `corepack pnpm install --frozen-lockfile`: exit 0. `corepack pnpm lint`: exit 0 ("eslint 1325 files, 0 errors, 0
+  warnings", "lint: probe-red ok", 9 whole-tree checks), and once more after the round's texts. `corepack pnpm build`:
+  exit 0.
+* NEAR at full strength (`PLAT_FUZZ_RUNS` unset, seed 20261222): `packages/kernel/test/index`, 10 files, 73 / 73.
+* The scan tests (J812) at 1000: the 31 files of `packages/kernel/test` that read sources from disk (39 with the
+  `kernel-tiny` project's second run of some), 679 / 679.
+* RELATED at 1000 of `src/index/grid.ts` and `src/index/query.ts`, seed 20261222, in 47 chunks of 12: 561 files, 7691
+  passed, 8 failed, 1 skipped (`tx/cost.test.ts`, "S9 line 5 (d) …"). The eight reds are all on the head's declared
+  list: Q152's six of `kernel/test/arr/bands` (`closing` ×2, `dryrun`, `hardening-s15`, `restage` ×2), Q210's
+  `site/test/terrain/range.test.ts` one-door scan, and the canary of `bench/test/site/summary.test.ts` (J772 (7)).
+  **None is this round's:** the same six files on the round's base (the mirror with the head's `grid.ts` and `query.ts`,
+  the same seed and size) give the same eight reds with the same failure messages, the canary's two digests included.
+* No git command was run. No timing is gated on.
+
+## Closing check S2 (lane `check/M0-a-03-close-s2`, flow flow-7, 2026-12-22 / 23)
+
+The verdict and its evidence are in `checks/M0-a-03-s2.md`. The verdict is PASS. No row below is a blocker under the blocker
+rule: two are further hardening tests on mutants that change no answer, one is a point of clean-room wording for the
+session, one records the head's declared reds that RELATED met.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s2c-1 | **A query that asks for no kind at all: the levels it reads are not pinned.** `query` starts its level loop at `wantV \|\| wantE ? 0 : level`, so `kinds = {}` reads the query's own level alone, as a faces-only query does. The checker's mutant Q5 (`wantV \|\| wantE \|\| !wantF ? 0 : level`: a query for no kind reads every level again) survives the whole `test/index` (73 / 73). It changes no answer: such a query returns three empty lists either way, and only the levels read, and so the debug assertions run, differ. The round's line asks for "neither vertices nor edges" and the code does that; P3 pins faces alone, not the empty set of kinds. CONFIRMED (executed in the checker's mirror, restored). | One more line in P3: `levelsRead(n, {})` equals `[n]`. Or leave it: no caller asks for nothing. | M4 (test hardening) |
+| N-s2c-2 | **The marks' doubling is not pinned.** `firstRead` grows a kind's marks to the larger of twice their length and slot + 1. The checker's mutant G13 (growth to slot + 1 only) survives the whole `test/index` (73 / 73) and changes no answer: it only copies the marks once for every new highest slot, which is quadratic work where slots arrive in rising order, as an arena's do. P2 pins what growth must keep, not how far it grows. CONFIRMED (executed, restored). The same class as the declared 32-bit survivor: a cost or a far bound, held by the comment at the array. | A pin that counts `Float64Array` constructions over rising slots (as P1 counts `Set`s), if the cost is ever seen in a profile; else the comment suffices. | M4 (test hardening) |
+| N-s2c-3 (for the session; the clean room's wording) | **L-0928 lists a file-name listing under `docs/validation/`.** The builder's row says, of the brief-named folder `docs/validation/spec-a03-s2-2026-12-22/`: "the folder's file names listed once; nothing else there opened". The round's rule (8) reads "nothing else under docs/validation/ … is opened, listed or searched". The row opens only the three files the entry names (README.md, probe/final-BC.diff, probe/pins-draft.test.ts.txt), and the README's own table names the folder's other files, so no content outside the permission was read; the listing is disclosed. PLAUSIBLE (read from the row; not reproducible). This checker opened README.md and probe/final-BC.diff by path and listed nothing there. Not judged a breach: no review record, finding or reference material was opened. | The session rules whether a listing of a brief-named folder is inside rule (8); if not, the entry text should say "by path, never listed". | M0 (session ruling) |
+| N-s2c-4 (for the session; the head's declared reds) | **RELATED at 1000, seed 20261223, met eight declared reds and nothing else.** 561 file runs, 7 700 tests: 7 691 passed, 1 skipped (`tx/cost.test.ts`'s size pin under `kernel-tiny`), 8 failed — Q152's six of `packages/kernel/test/arr/bands` (`closing.test.ts` ×2, `dryrun.test.ts`, `hardening-s15.test.ts`, `restage.test.ts` ×2), Q210's one-door scan in `packages/site/test/terrain/range.test.ts`, and the canary of `bench/test/site/summary.test.ts` (`relief-60 coarse seed 46 moved`, re-derived `4c9647bf…`; J772 (7)). CONFIRMED not the round's: the same six files on the round's base mirror (the base's `grid.ts` and `query.ts`), same seed and size, fail in the same eight tests with the same first message lines, the canary's digest included. No seed-dependent row of the list (Q191, Q206, Q211, Q212) and no load flake (Q209 (b)) was met at this seed. | None for this item. Each red stays with its queue row's own round (Q152; Q210 with M0-e-02 S5; the summary's re-run with the session). | M0 (their own rounds) |
