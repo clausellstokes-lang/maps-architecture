@@ -96,6 +96,27 @@ count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lan
 Tree against count over all three, resampled by seed: +7 % [−5, 21]. (Dice 1 of the count is today's; 123 instead of 121 comes from a later build of the prototype.) What they are: nearly always two or three separate T-junctions within 2 m of one another, which the street graph reads as one; only 2 of the 842 are lanes that end on one point. Six in seven lie inside one district or
 at a street's end. The other rows over the three sets: four arms 0.0 % [−1.1, 1.0], alleys −0.2 % [−1.2, 1.0], back lanes +0.3 % [−0.9, 1.6], sharp bends +0.1 % [−0.8, 1.1], blocks +0.1 %. So the tree key moves no row of detail.
 
+## The hill town (Q278)
+
+relief-3000 seed 1 at CITY. Today's two places come out here as FN measured them (1 650.8 and 139.3 cm). With the plan on exact edges:
+
+| | today | the plan |
+|---|---|---|
+| block of 1 364 m², a tip S9 closes | 139 cm | gone; the back streets there are laid anew, so the same block no longer exists |
+| block of 39 036 m², left uncut | 1 651 cm | **still there, the same** |
+
+**The second one is not a reading fault, and one reading for both stages does not cure it.** Its cause lies before S8: the wall's setback line runs 513 m into this block and ends in the open, so the wall strip never closes. No lane may cross the line: every candidate looked at (the last 40) is refused, 32 for `crossing` and 8 for `landing`. The block stays uncut, 459 m long. S9 then follows the loose line (57 of the 101 corners of its block lie on it) and leaves out the 6 830 m² between line and wall, which S8 counts as the block's.
+
+**It is every hill town, and no other** (`tables/hill-towns-loose-setback.txt`; loose setback line, and the blocks left `unresolved`):
+
+| town at CITY | loose line | uncut blocks |
+|---|---|---|
+| relief-3000 seeds 1 – 8 | 0.7 – 3.8 km a town, all eight | 1 – 5 a town, 1.2 – 20 ha each |
+| the same with the exact wall strips | 0.8 – 2.6 km (seeds 1 – 8) | 1 – 4 a town, up to 14 ha |
+| relief-60 seeds 2 – 8, integrated 1 – 5, river 1 – 3 | 0 – 3 m | none |
+
+So the exact strips do not cure it either. Many of the free ends stand 7.0 m from a street, others short of the wall by 0.3 to 15 m. Why the line stops there was not looked for: it belongs to whoever lays the strips.
+
 ## KEEP / MOOT, as sent on 2026-12-22
 
 | | |
@@ -110,7 +131,7 @@ at a street's end. The other rows over the three sets: four arms 0.0 % [−1.1, 
 
 ## Rulings
 
-**Ruled: Q119** (2026-12-23, 01:02Z): a refused back lane or alley leaves `rear_plots`, switched in the one change; child FN's line and measurement (S11 line 7). No street moves by it.
+**Ruled: Q119, Q270** (2026-12-23): a refused spine tries other lines (child FN's text, taken whole) and ends as `rear_plots`, never `court`. Built dark in S11 line 7, read from the switch on.
 
 **Ruled on 2026-12-23, all as advised:** 1 yes, 2 in the kernel, 3 not taken, 4 judged on 240 CITY towns of the built form before the switch lands, sharp bends over all streets deciding, 5 kept until the census shows 0 uses. As asked:
 
