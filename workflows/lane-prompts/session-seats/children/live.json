@@ -648,7 +648,7 @@
    "lanes": [
     "build/M0-c-01-fix-s9"
    ],
-   "state": "rests: its build seat hung on a held-back command (11:34Z to 12:26Z); snapshot 7ef010b8, results on wip/child-c01s9-runs; the round starts again after the reset (same arguments, NEXT 14)"
+   "state": "rests until the reset: all runs ended 13:12Z (wip/child-c01s9-runs @ 4aa49918), tree 7ef010b8; 49 neighbour tests red, six of them to be looked at first (the hand-off, AFTER THE RESET)"
   },
   {
    "letter": "GK",
@@ -890,7 +890,7 @@
    "name": "G21",
    "session": "session_01FE9mExKLxXovmGjjz9ApyC",
    "what": "gate main7-p1of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2)",
-   "state": "running since 10:29Z: all done but the FULL-ONLY tests, declared reds only; the script pushes its summary itself"
+   "state": "done 13:02Z: declared reds only (the FULL-ONLY tests all green); its section in session-gates.md is written after the reset"
   },
   {
    "name": "G22",
