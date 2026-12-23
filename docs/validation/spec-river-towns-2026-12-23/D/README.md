@@ -1,0 +1,3 @@
+# Subject D: FQ's wall line and FR's courses in one tree (in progress)
+`build6.sh` rebuilds the tree: 0164e91a, M0-c-02 S7 as on its child branch, M0-a-08 S6's engine, S8's two prototypes, FQ's old-edge patch, `ringdist.ts` from the s5-s4-speed patch, FQ's line5 patch (every file hash of that patch met but
+siting/slice.ts, merged by hand), then subject C's change by a three-way merge. `both.diff` is the whole of packages/layout/src against 0164e91a. Switches: C={"pull":"turn","mu":1,"nu":1,"cap":1} (FQ), ROUND=15000,KEYED=2,BWIDE=1,BGAP=50,WSHARE=150,NOPULL=1 (the accepted rules), COURSE=1,RADIAL=1,FORK=87 (C).
