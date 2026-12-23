@@ -1,7 +1,8 @@
 // S6 as a Stage on the district fixture (M0-e-04; §4.5; §4.1's S6 row; §5.3's containment row; §6.3; §9.1; C-0046,
 // C-0085): containment 100 % by construction (every land face inside the perimeter a district's, every one outside the
 // hinterland's), the edge test (no district crosses an arterial ≥ primary, the wall or a reservation boundary), the
-// patch test on every patch the grower held, the merge rule's records, the minimal seams and their `district_bound`
+// patch test on every patch the grower held, the merge rule's records — a street or a setback line inside a district is
+// a recorded merge's, never a grower's (Q217) —, the minimal seams and their `district_bound`
 // rows (laid over the edges already there: no geometry added), typing on the stage, the quarter tree, the District
 // records, F-WORK's work_cut, a single coarse face, determinism, and the Stage object itself. The identity laws S6
 // locks in — each grower's seed lineage (its feature's address; a remainder or leftover seed's face after Lloyd),
@@ -11,12 +12,13 @@
 // its output: the band's top to the grower, each district's family to the quarter tree, the run's `s6` table through
 // its tables, the default arena key; and an outside region cut off from the frame by an arterial ring is the
 // hinterland's.
+import { readFileSync } from 'node:fs';
 import { CONCERNS, createRng, entityKey, faceKey, insertChain, seedKey, STAGES, type KernelTx, type LatticePoint, type LineageHash } from '@plat/kernel';
 import { addressOf, lineageHash, TOWN_ROOT, type District, type Id } from '@plat/model';
 import { tableView } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
 import { boundaryLoops, faceGraph, faceLineage, runS6, s6Stage, s6Table, settlementPerimeter, textLineage, typingCells, type S6Input, type S6Output } from '../../src/index.js';
-import { bySeed, edgesL1, GROUND, gridArena, hullArea, insidePoly, layChain, liveL1, ownerAt, ownerOfL1, P, s6Run, s6With, tableWith, town, townS6, wayRecord, withS6, type Town } from './support.js';
+import { bySeed, edgesL1, GROUND, gridArena, growersOwn, hullArea, innerEdges, insidePoly, kernel, layChain, liveL1, ownerAt, ownerOfL1, P, s6Run, s6With, tableWith, town, townS6, wayRecord, withS6, type Town } from './support.js';
 
 const run = bySeed((seed) => townS6(seed));
 
@@ -143,25 +145,40 @@ describe('containment 100 % by construction (§4.5; §5.3)', () => {
   });
 });
 
-describe('the edge test and the patch test (§4.5)', () => {
-  it('no district holds both sides of an arterial ≥ primary, a wall, a reservation boundary, water or the perimeter', { timeout: 120_000 }, () => {
-    for (const seed of SEEDS) {
-      const t = run(seed);
-      const classOf = new Map(t.ways.map((w) => [w.id, w.class]));
-      const ids = new Set(t.out.districts.map((d) => d.id));
-      let inner = 0;
-      for (const e of edgesL1(t.plat)) {
-        const l = ownerOfL1(t.plat, e.left);
-        if (l === null || l !== ownerOfL1(t.plat, e.right) || !ids.has(l)) continue;
-        inner += 1;
-        for (const r of e.rows) {
-          expect(r.role === 'way' && ARTERIAL.has(classOf.get(r.entity) as string)).toBe(false);
-          expect(['wall', 'wall_gate', 'setback', 'reserved', 'shore', 'bank', 'border', 'margin']).not.toContain(r.role);
-          expect(r.role === 'district_bound' && r.entity === t.out.hinterland).toBe(false);
-        }
-      }
-      expect(inner).toBeGreaterThan(50);
+/**
+ * The edge test on a committed run (§4.5; Q217 refining C-0245 (9)): no grower took both sides of a way `barred` holds,
+ * a setback line or any other barrier; a district that holds both sides of such a way holds them by a recorded merge —
+ * the floor's across a street, of a remainder or leftover district below the floor, or the count step's — and one that
+ * holds both sides of a setback line by a scrap's. The wall line, water, a reservation, the frame and the perimeter are
+ * inside no district at all. Returns the inner edges and, of them, those crossing a street.
+ */
+function edgeTestHolds(t: Town & { out: S6Output }, barred: ReadonlySet<string>): { inner: number; crossed: number } {
+  const classOf = new Map(t.ways.map((w) => [w.id, w.class]));
+  const floor = t.out.report.bandHa[0] * 1e8;
+  const kindOf = new Map(t.out.grow.grown.map((d) => [d.seed.order, d.seed.kind]));
+  const inner = innerEdges(t.plat, graphOf(t), t.out);
+  let crossed = 0;
+  for (const { rows, merge } of inner) {
+    const street = rows.some((r) => r.role === 'way' && barred.has(classOf.get(r.entity) as string));
+    const setback = rows.some((r) => r.role === 'setback');
+    for (const r of rows) {
+      expect(['wall', 'wall_gate', 'reserved', 'shore', 'bank', 'border', 'margin']).not.toContain(r.role);
+      expect(r.role === 'district_bound' && r.entity === t.out.hinterland).toBe(false);
     }
+    if (!street && !setback) continue;
+    crossed += 1;
+    expect(merge).not.toBeNull();
+    if (merge === null) continue;
+    expect(setback ? ['scrap'] : ['street', 'scrap', 'count']).toContain(merge.by);
+    if (merge.by !== 'count') expect(merge.areaCm2).toBeLessThan(floor);
+    expect(['remainder', 'leftover']).toContain(kindOf.get(merge.from));
+  }
+  return { inner: inner.length, crossed };
+}
+
+describe('the edge test and the patch test (§4.5)', () => {
+  it('no grower takes both sides of an arterial ≥ primary; a district holds them only by a recorded merge; none holds a wall, a reservation boundary, water or the perimeter inside', { timeout: 120_000 }, () => {
+    for (const seed of SEEDS) expect(edgeTestHolds(run(seed), ARTERIAL).inner).toBeGreaterThan(50);
   });
 
   it('every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole', { timeout: 120_000 }, () => {
@@ -227,7 +244,9 @@ describe('the edge test and the patch test (§4.5)', () => {
       const floor = t.out.report.bandHa[0] * 1e8;
       for (const m of t.out.grow.merges) {
         const d = t.out.grow.grown[m.from];
-        expect(m.areaCm2).toBeLessThan(floor);
+        // the count step's merges (Q217) need not be of small districts; every other one is
+        if (m.by !== 'count') expect(m.areaCm2).toBeLessThan(floor);
+        else expect(['remainder', 'leftover']).toContain(d.seed.kind);
         expect(d.seed.rate).toBe(1);
         expect(t.out.grow.grown[m.into].mergedInto).toBe(-1);
       }
@@ -414,16 +433,9 @@ describe('F-WORK (C-0085), the edges of the input, determinism, the Stage', () =
       if (inside) expect(o !== null && ids.has(o)).toBe(true);
       else expect(o).toBe(t.out.hinterland);
     }
-    // the work-cut districts pass the edge test too: none holds both sides of an arterial ≥ primary or the wall
-    const classOf = new Map(t.ways.map((w) => [w.id, w.class]));
-    for (const e of edgesL1(t.plat)) {
-      const l = ownerOfL1(t.plat, e.left);
-      if (l === null || l !== ownerOfL1(t.plat, e.right) || !ids.has(l)) continue;
-      for (const r of e.rows) {
-        expect(r.role === 'way' && ARTERIAL.has(classOf.get(r.entity) as string)).toBe(false);
-        expect(['wall', 'reserved', 'border']).not.toContain(r.role);
-      }
-    }
+    // the work-cut runs pass the edge test too: none holds both sides of an arterial ≥ primary; the districts do only
+    // where a recorded merge joined them, and here some do
+    expect(edgeTestHolds(t, ARTERIAL).crossed).toBeGreaterThan(0);
     expect(run(SEEDS[0]).out.report.workCut).toBeNull();
   });
 
@@ -575,8 +587,12 @@ describe('S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4)', ()
     };
     const base = run(seed);
     expect(crossed(base, base.out)).toBeGreaterThan(10);
+    // the growers stop at every one of them: each a district holds inside it is a recorded merge's (Q217)
     const t = townS6(seed, {}, { tables: withS6(s6With([['edge', 'minBarrierClass', 'secondary']])) });
-    expect(crossed(t, t.out)).toBe(0);
+    const held = edgeTestHolds(t, new Set([...ARTERIAL, 'secondary']));
+    expect(crossed(t, t.out)).toBeGreaterThan(0);
+    expect(held.crossed).toBeGreaterThanOrEqual(crossed(t, t.out));
+    expect(growersOwn(t.out)).not.toEqual(growersOwn(base.out));
     expect(t.out.report.unowned).toBe(0);
   });
 });
@@ -643,6 +659,33 @@ describe('a bare runS6 signs the perimeter’s buffer rung on its result (Q143 /
     return { kernel: { ...a.k, geom } as typeof a.k, key: GROUND, seedKey: [1, 2, 3, 4], rung: 'CITY', boundary: C, frame: FRAME, ways: a.ways, features: [] };
   };
   const codes = (r: ReturnType<typeof runS6>): string[] => (r.ok ? r.warnings.map((w) => `${w.code} ${String(w.count)}`) : []);
+
+  // an input whose batch warns of itself (W_STRETCH_SHARED): the smallest of q133's captured buffer-rung inputs, its
+  // boundary and frame as S6 received them, on an arena of one coarse face
+  const captured = (): S6Input => {
+    const all = (JSON.parse(readFileSync(new URL('./fixtures/q133-inputs.json', import.meta.url), 'utf8')) as { inputs: { id: string; frame: [number, number][]; boundary: [number, number][] }[] }).inputs;
+    const i = all.find((x) => x.id === 'edge-3009257304');
+    if (i === undefined) throw new Error('no captured input edge-3009257304');
+    const [boundary, frame] = [i.boundary, i.frame].map((r) => r.map(([x, y]) => P(x, y)));
+    const m = 50_000;
+    const [x0, x1, y0, y1] = [Math.min(...frame.map((q) => q.x)) - m, Math.max(...frame.map((q) => q.x)) + m, Math.min(...frame.map((q) => q.y)) - m, Math.max(...frame.map((q) => q.y)) + m];
+    const k = kernel();
+    layChain(k, [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], [{ role: 'margin', entity: 'terrain:t' }], { closed: true, level: 0, stage: STAGES.S1 });
+    layChain(k, frame, [{ role: 'border', entity: 'terrain:t' }], { closed: true, stage: STAGES.S3 });
+    return { kernel: k, key: GROUND, seedKey: [1, 2, 3, 4], rung: 'CITY', boundary, frame, ways: [], features: [] };
+  };
+
+  it('the bare result’s warnings are the batch’s own, entry for entry, followed by the one sign (N-s5c-3)', { timeout: 120_000 }, () => {
+    const sunk: string[] = [];
+    const batch = s6Stage().run(captured(), { report: { warning: (code: string) => sunk.push(code) } } as never);
+    const bare = runS6(captured());
+    expect(batch.ok && bare.ok).toBe(true);
+    if (!batch.ok || !bare.ok) return;
+    // the Stage's result carries the batch's warnings alone, and this batch has some
+    expect(sunk).toEqual(['W_PERIMETER_BUFFER']);
+    expect(batch.warnings.map((w) => w.code)).toEqual(['W_STRETCH_SHARED']);
+    expect(bare.warnings).toEqual([...batch.warnings, { code: 'W_PERIMETER_BUFFER', count: 1 }]);
+  });
 
   it('on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none', { timeout: 120_000 }, () => {
     const rung = runS6(inputOn(true));

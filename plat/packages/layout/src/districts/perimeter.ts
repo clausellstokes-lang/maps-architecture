@@ -349,7 +349,9 @@ const NEAR_HALVINGS = 32;
  * `settlementPerimeterRung` refuses its ring E_WORK_LIMIT, the text pinned verbatim — never trusted and never halved
  * without bound. Set far above every input of the item's families, so none reaches it (round S5's census: at most 3
  * pieces on one ring edge of them; the folder's pins at most 127, a ring edge over 64 near-collinear boundary edges);
- * a ring edge needing more is a constructed pathological one (the pin's 7.2 km ridge needs 5 567).
+ * a ring edge needing more is a constructed pathological one (the pin's 7.2 km ridge needs 5 567). It is a guard of the
+ * geometry like `NEAR_HALVINGS`, never a C-0021 work counter: it bounds the pieces of ONE ring edge, not a batch's work,
+ * so it stays a module constant and has no row in `workLimits.json` (the session's ruling R1, refining C-0471).
  */
 const NEAR_PIECES = 4096;
 

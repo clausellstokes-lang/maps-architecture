@@ -46,6 +46,11 @@ export const BARRIER = Object.freeze({
   FRAME: 32,
   /** The arena's outer ring (`margin`). */
   MARGIN: 64,
+  /**
+   * Beside WALL, the wall line itself (`wall`, `wall_gate`) and no strip's `setback` line, which WALL covers alike. No
+   * bit of the edge test: only the scraps' rule (./grow.ts) and the wards' walk (./seeds.ts) read it.
+   */
+  WALL_LINE: 128,
 });
 
 /** Every bit the edge test refuses (no seed kind is granted an exception at M0, C-0245 (3)). */
@@ -124,6 +129,8 @@ function edgeBarriers(p: Plat, h: HalfEdgeId, o: FaceGraphOptions, minRank: numb
       }
       case 'wall':
       case 'wall_gate':
+        bits |= BARRIER.WALL | BARRIER.WALL_LINE;
+        break;
       case 'setback':
         bits |= BARRIER.WALL;
         break;
@@ -160,6 +167,14 @@ const S1_LAND_OWNER = /^land:(0|[1-9][0-9]*)$/;
  */
 export function isS1LandOwner(owner: Id | null): boolean {
   return owner !== null && S1_LAND_OWNER.test(owner);
+}
+
+/** The wall strips' owner ids, `wall_strip:<enceinte>-<side>` (§4.8; C-0226 (9)). */
+const STRIP_OWNER = /^wall_strip:/;
+
+/** The wall strip owning a face (its id), or null: a scrap beside it takes this owner (./grow.ts). */
+export function stripOwnerOf(f: CoarseFace): Id | null {
+  return f.owner !== null && STRIP_OWNER.test(f.owner) ? f.owner : null;
 }
 
 /**

@@ -1,6 +1,6 @@
 // S6 after the real S3 slice and S4 (M0-c-01 … M0-c-03) and before S8 (M0-b-03) on the flat CITY fixture (§4.1's order;
-// §4.5; §5.3's containment row): the plaza's and the wall strips' faces keep their owners, the gate wards sit at their
-// gates behind the wall (or the gate is dropped and reported, C-0257), the market district at the plaza, every land
+// §4.5; §5.3's containment row): the plaza's and the wall strips' faces keep their owners, the gate wards sit within
+// reach of their gates behind the wall (or the gate is dropped and reported, C-0257, Q217), the market district at the plaza, every land
 // face held; S8's BentCutFabric takes S6's District, Seam and lineage records as they are, its child faces keep their
 // district; and a finer face's district is read through `parent` (containment by construction): corridorUnion's L2
 // faces over a district all descend from its L1 faces.
@@ -8,7 +8,9 @@ import { faceRings, isFaceLive, seedKey, STAGES, type KernelTx } from '@plat/ker
 import type { Bridge, WaterSet, Way } from '@plat/model';
 import { describe, expect, it } from 'vitest';
 import { districtOfFace, faceGraph, RIVER_BLUEPRINT, runBase, runS8, siteFeatures, type BaseBlueprint, type S6Output } from '../../src/index.js';
-import { bySeed, cityRun, edgesL1, GROUND, insidePoly, ownerOfL1, ringDist, s6Run, s6With, withS6, type CityRun } from './support.js';
+import { wardLimit } from '../../src/districts/law.js';
+import { mergeCells } from '../../src/districts/table.js';
+import { bySeed, cityRun, edgesL1, GROUND, insidePoly, landTaken, ownerOfL1, ringDist, s6Run, s6With, wardSeatsOf, withS6, type CityRun } from './support.js';
 
 /** The CITY run at `seed` with S6 on it, and every L1 face owned before S6 (the reservations' and the strips'). */
 const city = bySeed((seed): CityRun & { out: S6Output; strips: Map<number, string> } => {
@@ -35,36 +37,40 @@ describe('S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid)'
       expect(gates.length + dropped.size).toBe(main.length);
       for (const d of c.out.districts.filter((x) => x.kind === 'gate')) expect(d.growthStage).toBe(1);
       expect(Math.abs(c.out.districts.length - c.out.report.nd)).toBeLessThanOrEqual(1);
-      // every gate ward at its gate and behind the wall (C-0257): it holds a side of an edge ending at the gate's
-      // vertex, and every edge it holds off the wall line lies inside the line; a gate whose land faces at its vertex
-      // inside the wall all seed earlier features is dropped and reported (the flat CITY fixture: one per seed)
+      // every gate ward behind the wall (C-0257) and at its gate (Q217): its seat lies within reach of the gate's vertex,
+      // met from it through compartments below the floor, and every edge it holds off the wall line lies inside the
+      // line; a gate is dropped and reported when every such seat is another feature's, or by the wards' limit
       const wall = c.commit.traced.line;
       const edges = edgesL1(c.plat);
       const g = faceGraph(c.plat, { ways: new Map(c.ways.map((w) => [w.id, w.class])), minBarrierClass: 'primary', perimeter: c.out.hinterland, water: new Set() });
+      const land = landTaken(g, c.out);
+      const classOf = new Map(c.ways.map((w) => [w.id, w.class]));
+      const featureSeeds = c.out.grow.grown.map((d) => d.seed).filter((s) => s.feature !== undefined);
+      const taken = new Set(featureSeeds.map((s) => g.faces[s.face].face as number));
+      const largest = Math.max(...gates.map((d) => g.faces[d.seed.face].areaCm2));
+      const limit = wardLimit(c.out.report.nd);
+      expect(gates.length).toBeGreaterThan(0);
+      expect(gates.length).toBeLessThanOrEqual(limit);
+      const inWall = (f: number): boolean => {
+        const q = faceRings(c.plat, 1, f)[0].find((p) => ringDist(wall, p) > 200);
+        return q !== undefined && insidePoly(wall, q);
+      };
       for (const gate of main) {
         const r = c.k.resolve({ role: 'gate', entity: gate.id }, GROUND);
         if (r.view !== 'vertices') throw new Error('no gate vertex');
         const at = { x: c.plat.vertices.x[r.vertices[0]], y: c.plat.vertices.y[r.vertices[0]] };
-        const touching = edges.filter((e) => (e.a.x === at.x && e.a.y === at.y) || (e.b.x === at.x && e.b.y === at.y));
+        const lawful = wardSeatsOf(c.plat, land, classOf, at, inWall, c.out.report.bandHa[0] * 1e8, mergeCells().wardReachCm);
         const ward = c.out.districts.find((x) => x.namingFeature === gate.id);
         if (ward === undefined) {
           expect(dropped.has(gate.id)).toBe(true);
-          const earlier = new Set(c.input.features.slice(0, c.input.features.findIndex((f) => f.id === gate.id)).map((f) => f.id));
-          for (const e of touching) {
-            for (const f of [e.left, e.right]) {
-              const o = ownerOfL1(c.plat, f);
-              if (o === null || !c.out.districts.some((d) => d.id === o)) continue;
-              const ring = faceRings(c.plat, 1, f)[0];
-              const q = ring.find((p) => ringDist(wall, p) > 200);
-              if (q === undefined || !insidePoly(wall, q)) continue;
-              const sd = c.out.grow.grown.map((d) => d.seed).find((s) => g.faces[s.face].face === f);
-              expect(sd?.feature !== undefined && earlier.has(sd.feature)).toBe(true);
-            }
-          }
+          const free = [...lawful].filter((f) => !taken.has(f));
+          expect(free.length === 0 || (gates.length === limit && free.some((f) => (g.faces.find((x) => x.face === f)?.areaCm2 ?? 0) >= largest))).toBe(true);
           continue;
         }
         expect(ward.kind).toBe('gate');
-        expect(touching.some((e) => ownerOfL1(c.plat, e.left) === ward.id || ownerOfL1(c.plat, e.right) === ward.id)).toBe(true);
+        const seat = g.faces[featureSeeds.find((s) => s.feature === gate.id)?.face as number].face;
+        expect(lawful.has(seat)).toBe(true);
+        expect(ownerOfL1(c.plat, seat)).toBe(ward.id);
         for (const e of edges) {
           if (ownerOfL1(c.plat, e.left) !== ward.id && ownerOfL1(c.plat, e.right) !== ward.id) continue;
           const mid = { x: (e.a.x + e.b.x) / 2, y: (e.a.y + e.b.y) / 2 };

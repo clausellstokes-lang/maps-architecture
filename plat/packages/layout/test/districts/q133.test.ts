@@ -108,7 +108,8 @@ describe('Q133: the long run’s eight seeds derive through S6 and commit (the b
       const s6 = d.s6;
       expect(s6, `seed ${String(seed)}`).toBeDefined();
       if (s6 === undefined) continue;
-      expect(s6.districts.length, `seed ${String(seed)}`).toBeGreaterThan(20);
+      // the count law on the integrated run (Q217): N_d ± 1
+      expect(Math.abs(s6.districts.length - s6.report.nd), `seed ${String(seed)}: ${String(s6.districts.length)}`).toBeLessThanOrEqual(1);
       expect(s6.report.unowned, `seed ${String(seed)}`).toBe(0);
       expect(s6.report.landHa, `seed ${String(seed)}`).toBeGreaterThan(200);
       expect(simpleCcw(s6.perimeter), `seed ${String(seed)}`).toBe(true);
