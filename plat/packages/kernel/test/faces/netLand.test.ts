@@ -73,8 +73,9 @@ describe('LINE 2: the net and the insertion speak of the same cuts', () => {
           }
           if (a.kind === 'join') count('join');
           else {
-            // The part that keeps the face is line 2's to compare (Q283 (c)).
+            // C-0192: the record stays with the part of the smaller canonical key, on every split.
             count('keeper');
+            expect(n.value.left === g, `${JSON.stringify(cut)}: the part that keeps the face`).toBe(a.leftKeeps);
           }
           if (!keep) {
             undoCut(net, n.value);

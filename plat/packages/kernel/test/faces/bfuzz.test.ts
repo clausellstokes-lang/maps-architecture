@@ -32,6 +32,7 @@ import {
   ringBand,
   splitFace,
 } from '../../src/faces/index.js';
+import { compareFaceKeys } from '../../src/faces/common.js';
 import { insertChain } from '../../src/insert/index.js';
 import type { KernelResult } from '../../src/num/index.js';
 import { restoreSavepoint, takeSavepoint } from '../../src/tx/savepoint.js';
@@ -273,8 +274,10 @@ function runNarrow(b: NonNullable<ReturnType<typeof build>>, d: Narrow, count: (
       count(`${name} cut`);
       expect([l, r].filter((g) => stood.has(g)), 'a part is a face that stood beside the cut one').toEqual([f]);
       expect(tiles(p, l, r, before), 'the children do not tile the parent').toBe(true);
-      // The cut taken out by its key (the two parts may share the edge from the tip, which no merge deletes): the arena.
+      expect(compareFaceKeys(p, 1, f, l === f ? r : l), 'C-0192: the larger key kept the record').toBeLessThan(0);
+      // The cut taken out by its key (the two parts may share the edge from the tip, which no merge deletes): the arena and the id.
       expect(tx(p, spec(1), (o) => removeEdges(o, { role: 'district_bound', entity: 'd:9' })).ok).toBe(true);
+      expect([isFaceLive(p, 1, f), isFaceLive(p, 1, l === f ? r : l)]).toEqual([true, false]);
       expect(evenPrint(state(p).replace(/#v\d+$/, ''))).toBe(parent);
     });
   };

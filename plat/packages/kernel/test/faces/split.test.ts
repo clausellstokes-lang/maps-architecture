@@ -4,10 +4,12 @@
 // orient2d on lattice points: the ± 1 lattice-unit grazing fixtures are its witnesses (§13.1's geometry classes).
 import { describe, expect, it } from 'vitest';
 import { addRole, faceWalk, isVertexLive, outgoing, type FaceId, type Plat, type VertexId } from '../../src/arena/index.js';
-import { splitFace } from '../../src/faces/index.js';
+import { compareFaceKeys } from '../../src/faces/common.js';
+import { mergeFaces, radialSplit, splitFace } from '../../src/faces/index.js';
 import { insertChain } from '../../src/insert/index.js';
-import { ok } from '../../src/num/index.js';
+import { err, ok } from '../../src/num/index.js';
 import { tx } from '../../src/tx/index.js';
+import { openTx } from '../../src/tx/state.js';
 import type { Level } from '../../src/types/index.js';
 import { attachIndex } from '../../src/index/index.js';
 import { buildArena } from '../arena/support.js';
@@ -431,5 +433,76 @@ describe('splitFace: an end that finds no clear place on its edge (Q283 (a), (b)
       expect([r.ok, said]).toEqual([true, code]);
       content(p);
     }
+  });
+});
+
+describe('splitFace: the record stays with the part of the smaller canonical key where the insertion lands otherwise than judged (Q283 (c), C-0192)', () => {
+  // Two faces of the net family at seed 9001. In the first the cut ends on a vertex the ring passes twice (a spur leaves
+  // it); in the second an end lands on the corner beside where it was judged.
+  const FACES: readonly { readonly why: string; readonly ring: readonly P[]; readonly spur?: readonly P[]; readonly hole?: readonly P[]; readonly cut: readonly P[] }[] = [
+    {
+      why: 'an end on a vertex with a spur',
+      ring: [[1682, 563], [1800, 529], [2037, 461], [2375, 611], [2537, 943], [2448, 1302], [2149, 1519], [1781, 1493], [1515, 1237], [1476, 870]],
+      spur: [[1682, 563], [1714, 607]],
+      cut: [[2537, 949], [1682, 563]],
+    },
+    {
+      why: 'an end beside a corner, in a face with a hole',
+      ring: [[2173, 1385], [2076, 1364], [2110, 1429], [1609, 1779], [1594, 1036], [1760, 671], [2297, 296], [2495, 991], [2219, 1353]],
+      hole: [[1898, 1069], [2057, 1084], [2103, 930], [1891, 841]],
+      cut: [[2165, 1386], [2147, 1154], [2253, 1100], [2302, 322]],
+    },
+  ];
+  function build(k: number): { p: Plat; f: FaceId } {
+    const { ring, spur, hole } = FACES[k];
+    const p = framed();
+    commit(p, 1, (o) => insertChain(o, pts(ring), [{ role: 'district_bound', entity: 'r:1' }], 'mandatory', { closed: true }));
+    if (spur !== undefined) commit(p, 1, (o) => insertChain(o, pts(spur), [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+    if (hole !== undefined) commit(p, 1, (o) => insertChain(o, pts(hole), [{ role: 'district_bound', entity: 'h:1' }], 'mandatory', { closed: true }));
+    return { p, f: faceAt(p, 1, 1700, 1300) };
+  }
+
+  it.each(FACES.map(({ why }, k) => ({ why, k })))('$why: mergeFaces ∘ splitFace restores ring and id', ({ k }) => {
+    const { p, f } = build(k);
+    const before = content(p);
+    const parent = parentOf(p, 1, f);
+    const parts = split(p, f, FACES[k].cut);
+    expect(parts).toContain(f);
+    expect(compareFaceKeys(p, 1, f, parts[0] === f ? parts[1] : parts[0])).toBeLessThan(0);
+    tiles(p, parts[0], parts[1], parent);
+    content(p);
+    expect(commit(p, 1, (o) => mergeFaces(o, ...parts)).value).toBe(f);
+    expect(content(p)).toBe(before);
+  });
+
+  it('in a fan, whose cuts take no savepoint of their own to be atomic by, the record goes to the smaller key as well', () => {
+    const { p, f } = build(0);
+    // One ray from the ring's vertex with the spur, along the same cut.
+    const parts = commit(p, 1, (o) => radialSplit(o, f, pt(1682, 563), [2430], { rows: DB })).value;
+    expect(parts).toHaveLength(2);
+    expect(parts).toContain(f);
+    expect(compareFaceKeys(p, 1, f, parts[0] === f ? parts[1] : parts[0])).toBeLessThan(0);
+    content(p);
+  });
+
+  it('the cut is charged for both insertions; a work limit between the two is E_WORK_LIMIT, never a throw', () => {
+    const { p, f } = build(0);
+    const charged: number[] = [];
+    const ask = (workLimit: number): string => {
+      const r = tx(p, { ...spec(1), workLimit }, (o) => {
+        const s = splitFace(o, f, pts(FACES[0].cut), { rows: DB });
+        charged.push(openTx(o).work.total);
+        return s.ok ? err<null>('E_STRUCTURAL', 'made') : s;
+      });
+      return r.ok ? 'ok' : r.code;
+    };
+    const stood = bits(p);
+    expect(ask(spec(1).workLimit)).toBe('E_STRUCTURAL');
+    const [total] = charged;
+    // From the limit that lets the whole cut through down to nothing: refused by its own code at every one of them.
+    const codes = Array.from({ length: total }, (_, i) => ask(i));
+    expect(new Set(codes)).toEqual(new Set(['E_WORK_LIMIT']));
+    expect(ask(total)).toBe('E_STRUCTURAL');
+    expect(bits(p) === stood).toBe(true);
   });
 });
