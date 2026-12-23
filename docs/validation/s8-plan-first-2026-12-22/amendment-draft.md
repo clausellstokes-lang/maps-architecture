@@ -54,6 +54,8 @@ A shorter formula for the same region exists in the prototype. It is not propose
 
 It answers the thirteen drifted blocks of the 240-town run. A block split by its back lane keeps a seed in every part at least 26 cm thick (M0-b-03 S9, line 4).
 
+(The prototype reads the work limits as each group starts, not at the entry; no town reached one.)
+
 *Why groups are needed.* A lane that ends on a street two districts share leaves a portal there, and the portal gap (N-57) binds the
 neighbour. A district's plan therefore does read its neighbour. Planning all districts from the entry state and repeating the ones that
 clash was tried: 4 of 32 districts (fusion 3) and 16 of 30 (integrated 4) had to be planned again.
