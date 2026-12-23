@@ -1,0 +1,39 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "build-M0-b-03-s10",
+  "lane": "build/M0-b-03-fix-s10",
+  "lanes": ["build/M0-b-03-fix-s10"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T07:54:08.097Z",
+  "ownsSource": "declared",
+  "owns": ["plat/packages/layout/src/infill/plan/parts.ts", "plat/packages/layout/src/infill/plan/town.ts", "plat/packages/layout/test/infill/plan/town.test.ts", "plat/bench/test/plan-first/spy.ts", "plat/bench/test/plan-first/support.ts", "plat/bench/test/plan-first/towns.ts", "plat/bench/test/plan-first/town-fusion.test.ts", "plat/bench/test/plan-first/town-fusion-river.test.ts", "plat/bench/test/plan-first/town-integrated.test.ts", "plat/bench/test/plan-first/town-integrated-river.test.ts", "plat/bench/manifest.json"],
+  "counts": { "created": 11, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/bench/manifest.json", "status": "created", "sha256": "951d306b96851e5a81332592caef0a2a2bbcb6042ddc1d5bab721a257bc2d107", "size": 1340 },
+    { "path": "plat/bench/test/plan-first/spy.ts", "status": "created", "sha256": "a8cc828382b3870e4e6fb0cfdbd5768b82241a651728378912e0e12e2473eac0", "size": 4414 },
+    { "path": "plat/bench/test/plan-first/support.ts", "status": "created", "sha256": "ca0744470bf7088f2c7e52d9df5384c649885f3d89edf60468a12e59238b6a86", "size": 22913 },
+    { "path": "plat/bench/test/plan-first/town-fusion-river.test.ts", "status": "created", "sha256": "c9e8fb74d043f24b5c9c93a763aa571be8ced626036c5aece2d72bd4c40e3422", "size": 765 },
+    { "path": "plat/bench/test/plan-first/town-fusion.test.ts", "status": "created", "sha256": "3a99c6f7b239baf3c17bab946222923afbb0f1d517b07abfc3cbbc3ed3e19e1e", "size": 738 },
+    { "path": "plat/bench/test/plan-first/town-integrated-river.test.ts", "status": "created", "sha256": "a57d4392ccceaef54b2cae10ffee227e43eb274c7304f1f04fa18ace37aa1638", "size": 777 },
+    { "path": "plat/bench/test/plan-first/town-integrated.test.ts", "status": "created", "sha256": "4b219ba83c0f37e090d4bcad7be1c67ee677d3e26f51d84a0b926f194a400fbd", "size": 750 },
+    { "path": "plat/bench/test/plan-first/towns.ts", "status": "created", "sha256": "902b98fde34fafc5e2992de9d9b7b060fb22ba978b70ce266910c70f8fcdad0d", "size": 1745 },
+    { "path": "plat/packages/layout/src/infill/plan/parts.ts", "status": "created", "sha256": "138aa59821ca7e069a0d424d0a89ddb25b2f385dcbc6dc9fb69711e027986ef9", "size": 1024 },
+    { "path": "plat/packages/layout/src/infill/plan/town.ts", "status": "created", "sha256": "92fbb5cd04e51caff69de362f52b70ec763485c972d3e97284b357e20f335af1", "size": 22728 },
+    { "path": "plat/packages/layout/test/infill/plan/town.test.ts", "status": "created", "sha256": "e5232b6ca38dffe79bf280f75f440a5adcf26d57cc24de4562a6cd836263c1c3", "size": 20175 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0982"],
+      "lines": ["76f3adaffaed3fdd"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0572"],
+      "lines": ["c2aabb8a6815d50f"],
+      "removed": []
+    }
+  ]
+}
