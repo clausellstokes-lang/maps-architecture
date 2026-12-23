@@ -21,3 +21,21 @@ prototype was changed, and every figure in the README is from the changed form u
 **Not reached by either of us:** a final face with a hole inside a real town (none met); the Mac; the S5 prototypes beyond four towns.
 
 The changed form has not been given to a second refuter.
+
+# The second refuter: the seven rounds (2026-12-23)
+
+A second fresh agent read the re-cut rounds as their builder would. Its verdict: "none of the three dark layout rounds can be built as written". Checked against the main line and right; the managing seat was asked to hold the rounds, and they were changed:
+
+| # | finding | what was done |
+|---|---|---|
+| 1 | pins on towns and stress faces cannot be reached from a layout test | a lent folder `plat/bench/test/plan-first/` |
+| 2 | S13's 5 s needs the region engine and the scalar judges, which no round built | S11 line 4; S13 depends on M0-a-08 S6, M0-b-02 S4, M0-d-04 S5 |
+| 3 | S10 line 2 calls unexported functions; its oracle does not refuse the 25 – 26 cm step | the functions are handed in as an argument while the parts are dark (no new export, J263); `splitFace` is the oracle; the thinning comes first |
+| 4 | S11's oracle has no seam, and `exactRead` is not the prototype's region | a lent test switch `faults.kerbRead`, with the bare region |
+| 5 | no line pins S8's records | S12 line 1 |
+| 6 | the loader's far face and its work counters unnamed | named in the record and proved; `insert.points`, `tx.facesWalked` |
+| 7 | the coverage row stands in a dark round | moved to S13 |
+| 8 | a group's batch has no scope or limit | written into S13 |
+| 9 | smaller contradictions | the d-04 bar split in two; L_ref in the oracle's setting; "whole copy" made to include the arena's content beside the outline. The pool test waits with the workers. The neck rule lives in the kernel (M0-a-09 S24, ruling 2) |
+
+The corrected rounds have not been refuted again.

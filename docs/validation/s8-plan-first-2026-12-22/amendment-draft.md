@@ -21,17 +21,17 @@ them. These rules are part of the plan and named in the text:
 3. two consecutive points of one lane within 26 cm refuse the cut (the insertion would draw them together);
 4. a lane that comes within 26 cm of any other vertex or edge of its face is refused, by §3.6's contact rules;
 5. an end on a level-0 line (a shore, the frame) keeps its round cap;
-6. a neck of the road edge under 26 cm wide is closed ((c) below), because the insertion closes it when S9 commits the block.
+6. a neck of the road edge at most 26 cm wide is closed ((c) below), because the insertion closes it when S9 commits the block.
 
 **(c) §3.7, the road edge.** *"S8 plans every cut on `kerb(F)` of the current L1 faces … of an open transaction's overlay"* becomes:
 
 > S8 reads `kerb(F)` as X(F), the definition's region computed exactly from the face's outline and the ways' widths, on the
-> plan's copy, with every neck narrower than the attraction distance closed. S9 commits by the ladder of the
+> plan's copy, with every neck no wider than the attraction distance closed. S9 commits by the ladder of the
 > kerb amendment. S8 and S9 then agree within the bound of §13.2 (2√2 × 26 cm = 73.5 cm), and in the NUMBER of
 > blocks: that second half is new, and is the gate's `driftBeyond` = 0.
 
 The closing is one kernel function beside X(F), taken by S8's read and S9's commit, so that no caller has to know the rule. X(F) itself does not change.
-*Its pin:* the drift clause at 0 on integrated 4 at CITY and on fusion 31, 49, 50 and integrated 31, 49, 50 at the test size.
+*Its pin:* hand rings with necks of 25, 26 and 27 cm. The drift clause is read on whole towns at the switch: walls and depths move in the same change, so no named town can be the pin.
 
 A shorter formula for the same region exists in the prototype. It is not proposed: its edge lies up to 2.3 cm off.
 
@@ -45,7 +45,7 @@ A shorter formula for the same region exists in the prototype. It is not propose
 
 *In one sentence, for §4.6:* the districts, in lineage order, each join the first group that holds no district they share an outline vertex with, and the groups are planned and written in order.
 *What it changes:* a district is no longer planned after every earlier one, only after its earlier neighbours' groups. Some lane choices differ from the strict order's; no row of the detail table moves by more than 1.5 %.
-**This is a ruling asked.**
+**Ruled yes on 2026-12-23.**
 
 **(d2) §4.6, a block is judged on a finished net.** New sentence:
 
@@ -53,6 +53,18 @@ A shorter formula for the same region exists in the prototype. It is not propose
 > it. Its recorded road edge and seed are those of the finished map. No new cut is made and nothing is drawn.
 
 It answers the thirteen drifted blocks of the 240-town run. A block split by its back lane keeps a seed in every part at least 26 cm thick (M0-b-03 S9, line 4).
+
+**(d3) §6.1, the draws of a face.** New sentence beside the rows `cut.stop`, `cut.t`, `cut.arc` and `cut.interior`:
+
+> A face's draws are keyed by its place in the cutting tree: its parent face's key and which of the two children it is, the cell's own key at the root. A running count is never part of the key.
+
+Today the key is a count shared with lanes and junctions, so one junction more changes every later block of the cell. Ids keep today's addresses.
+
+**(d4) §4.6, a block with two pieces of land (Q220).** New sentence:
+
+> Every part of a face's land at least the band's lower block area is land of its own: it is judged, cut and stopped like a block, and the block's record names its seed and its stop edge beside the largest part's.
+
+The prototype does not do this; its effect on the map is not measured.
 
 (The prototype reads the work limits as each group starts, not at the entry; no town reached one.)
 
@@ -62,7 +74,7 @@ clash was tried: 4 of 32 districts (fusion 3) and 16 of 30 (integrated 4) had to
 
 ## 2. The writer (§3.4, §4.6 step 7)
 
-**(e) The loader.** A kernel door `loadSubdivision(tx, face set, plan)` splices a planned sub-division into the faces it was planned
+**(e) The loader.** A kernel door `loadSubdivision(o, record)` splices a planned sub-division into the faces it was planned
 on: vertices, edge pairs, links, rows, faces and index items. Only the other side of an outline edge that was split reads the
 arena. It uses no router, snap pass, re-walk or index query.
 **It cannot refuse a bad plan by itself: the insertion's own checks are what it skips.** So its precondition is proved

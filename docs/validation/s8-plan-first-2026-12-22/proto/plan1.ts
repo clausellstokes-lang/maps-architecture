@@ -36,6 +36,11 @@ export interface DistrictPlan { /** per stopped block, its corners that stood be
 const S8 = STAGES.S8; const S6 = STAGES.S6;
 /** L_ref: the district's long extent (the major side of its outlines' box), read once at the stage's entry. */
 export function extentOf(w: World): number { const pts: LatticePoint[] = []; for (const f of w.faces) pts.push(...(canonicalRings([w.pts(w.walk(f.outer))])[0] ?? [])); const b = obb(pts.length >= 3 ? hullOf(pts) : pts); return Math.max(1, b.ok ? b.value.majorCm : 0); }
+/** THE STEADIER CHOICE (trial; off unless a run asks). `path`: a face's draws are keyed by its place in the cutting tree (the parent's key and its side),
+ *  not by the cell's running count of lanes, junctions and faces. `side`: which half is the first is read off the halves' places, not off the cut's direction. */
+export interface Steady { path: boolean; side: boolean; axis: boolean; start: boolean }
+export const steady = (): Steady => ((globalThis as any).__eySteady ??= { path: false, side: false, axis: false, start: false });
+function sideOrder(w: World, c: readonly number[]): [number, number] { const m = c.map((f) => { let a = 0; let x = 0; let y = 0; const r = w.pts(w.walk(w.faces[f].outer)); const o = r[0]; for (let i = 1; i + 1 < r.length; i += 1) { const ux = r[i].x - o.x; const uy = r[i].y - o.y; const vx = r[i + 1].x - o.x; const vy = r[i + 1].y - o.y; const z = ux * vy - uy * vx; a += z; x += z * (ux + vx); y += z * (uy + vy); } return { x: o.x + x / (3 * a), y: o.y + y / (3 * a) }; }); /* along a fixed direction no street grid prefers */ const s = (m[1].x - m[0].x) * 0.8 + (m[1].y - m[0].y) * 0.6; return s >= 0 ? [0, 1] : [1, 0]; }
 export const banKey = (q: readonly { x: number; y: number }[]): string => q.map((a) => `${a.x},${a.y}`).join(' ');
 const ATT = LATTICE.attractCm; const ATT2 = ATT * ATT; const MIN2 = LATTICE.minEdgeCm * LATTICE.minEdgeCm;
 
@@ -284,7 +289,7 @@ export class Planner {
     const rings = fv === null ? [] : (fv.kf.rings as LatticePoint[][]); const area = rings.length > 0 ? Math.abs(area2(rings[0])) / 2 : 0; this.built += area;
     let interior = 'plots'; let depthClass = 'standard'; let reach = 'open'; let centre: XY = { x: 0, y: 0 }; let seeds: LatticePoint[] = []; let faces = [it.face];
     if (how === 'empty' || how === 'court' || rings.length === 0) { if (how === 'court') this.residue += area; interior = how === 'court' ? 'court' : how === 'empty' ? 'empty' : 'plots'; const s = this.g.seed(rings); if (s !== null) seeds.push(s); }
-    else { const k = entityKey(this.c.seedKey, this.hashIn(this.cellHash[it.cell], it.index), this.c.key); const d = this.g.deep({ rings }, this.interior, this.stream(k, 'cut.interior')); interior = d.interior; depthClass = d.depthClass; reach = d.reach; centre = d.centre; if (d.thicknessCm > 0) seeds.push({ x: Math.round(d.centre.x), y: Math.round(d.centre.y) } as LatticePoint); }
+    else { const k = entityKey(this.c.seedKey, steady().path ? it.hash : this.hashIn(this.cellHash[it.cell], it.index), this.c.key); const d = this.g.deep({ rings }, this.interior, this.stream(k, 'cut.interior')); interior = d.interior; depthClass = d.depthClass; reach = d.reach; centre = d.centre; if (d.thicknessCm > 0) seeds.push({ x: Math.round(d.centre.x), y: Math.round(d.centre.y) } as LatticePoint); }
     if ((interior === 'back_lane' || interior === 'through_alley') && fv !== null) {
       const treat = interior as 'back_lane' | 'through_alley'; const sp = this.g.interiorSpine(rings[0], centre, treat); let cut = false; let why = 'none'; const lines = sp === null ? [] : [sp]; const wd = treat === 'back_lane' ? this.wc.bands.lane[1] : this.wc.bands.alley[1];
       for (let i = 0; i < lines.length && !cut && this.stopped === null; i += 1) {
@@ -315,17 +320,17 @@ export class Planner {
     if (this.stopped === null && it.depth >= this.limits.recursionDepth) { if (!this.workCut.includes('cut.recursionDepth')) this.workCut.push('cut.recursionDepth'); this.rungs.push('work/block/cut.recursionDepth'); this.makeBlock(fv, it, 'work'); return []; }
     if (this.stopped !== null) { this.rungs.push(`work/block/${this.stopped}`); this.makeBlock(fv, it, 'work'); return []; }
     const cells = this.cells; const newLane = this.wc.bands.lane[1];
-    const kids = (t: { children: number[] }): Pending[] => t.children.map((c) => { const index = this.counters[it.cell]; this.counters[it.cell] += 1; return { face: c, hash: this.hashIn(this.cellHash[it.cell], index), index, depth: it.depth + 1, cell: it.cell }; });
+    const kids = (t: { children: number[] }): Pending[] => { const Z = steady(); const side = Z.side && t.children.length === 2 ? sideOrder(this.w, t.children) : [0, 1]; const out = t.children.map((c, i) => { const index = this.counters[it.cell]; this.counters[it.cell] += 1; return { face: c, hash: Z.path ? this.hashIn(it.hash, 1 + (side[i] ?? 0)) : this.hashIn(this.cellHash[it.cell], index), index, depth: it.depth + 1, cell: it.cell }; }); return Z.side && side[0] === 1 ? out.reverse() : out; };
     let sides: ReturnType<Geo['faceSides']> | null = null; const S = (): ReturnType<Geo['faceSides']> => (sides ??= g.faceSides(kf.rings, cells.turnTolCdeg, cornerScale(kf), cells.tangentWindowCm));
-    const go = (cand: Candidate, tag: string): Pending[] | null => { const t = this.tryOn(fv, cand, it.cell); if (t.ok) { this.rungs.push(`${tag}/${t.slit ? 'slit' : 'cut'}`); if (cand.slide > 0) this.warn('W_CUT_SLID', cand.slide); return kids(t); } this.why = t.why; this.rungs.push(`${tag}/refused/${t.why}`); return null; };
+    const go = (cand: Candidate, tag: string): Pending[] | null => { const t = this.tryOn(fv, cand, it.cell); (globalThis as any).__eyTry?.(this.c.district, it.index, cand, t.ok ? 'ok' : t.why, it.hash); if (t.ok) { this.rungs.push(`${tag}/${t.slit ? 'slit' : 'cut'}`); if (cand.slide > 0) this.warn('W_CUT_SLID', cand.slide); return kids(t); } this.why = t.why; this.rungs.push(`${tag}/refused/${t.why}`); return null; };
     const pre = g.reflexPreCut(kf, S, this.plotDepth, cells, newLane); if (pre !== null) { const r = go(pre, 'pre'); if (r !== null) return r; }
     if (g.hasAntenna(fv.rings1[0])) { const an = g.antennaCut(kf, S(), fv.rings1[0], cells, newLane); if (an !== null) { const r = go(an, 'antenna'); if (r !== null) return r; } else this.rungs.push('antenna/none'); }
     const st = { rng: this.rng, faceKey: entityKey(this.c.seedKey, it.hash, this.c.key), entity: '', reroll: this.c.reroll, epoch: this.c.epoch };
-    const p0 = g.planCut(kf, this.base, st, S); const plan0 = p0.ok ? p0.value : (p0.partial as CutPlan | undefined);
+    const p0 = g.planCut(kf, this.base, st, S); (globalThis as any).__eyCut?.(this.c.district, it.hash, it.index, 0, p0, kf); const plan0 = p0.ok ? p0.value : (p0.partial as CutPlan | undefined);
     if (plan0 === undefined) { this.rungs.push('unresolved/block'); this.makeBlock(fv, it, 'unresolved'); return []; }
     if (plan0.kind === 'block') { this.makeBlock(fv, it, 'stop'); return []; }
     for (let a = 0; a < cells.maxFrames && this.stopped === null; a += 1) {
-      let plan: CutPlan | null = plan0; if (a > 0) { const pk = g.planCut(kf, { ...this.base, attempt: a, stop: plan0.stop }, st, S); plan = pk.ok ? pk.value : ((pk.partial as CutPlan | undefined) ?? null); }
+      let plan: CutPlan | null = plan0; if (a > 0) { const pk = g.planCut(kf, { ...this.base, attempt: a, stop: plan0.stop }, st, S); (globalThis as any).__eyCut?.(this.c.district, it.hash, it.index, a, pk, kf); plan = pk.ok ? pk.value : ((pk.partial as CutPlan | undefined) ?? null); }
       if (plan !== null && plan.kind === 'cut') { for (const q of plan.alternate === null ? [plan.cut] : [plan.cut, plan.alternate]) { const chain = snapChain(q.chain); if (chain === null) continue; const r = go({ rung: 'a', chain, kerbPoints: q.points, ends: [q.ends[0], q.ends[1]], slide: 0 }, 'a'); if (r !== null) return r; } }
       else { if (!this.charge('candidates')) break; this.rungs.push(`a/none/${plan === null ? 'plan' : plan.kind}`); }
     }

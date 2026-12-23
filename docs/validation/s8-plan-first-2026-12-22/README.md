@@ -104,7 +104,7 @@ All pass in both forms, the six towns of the brief among them. Turn cliffs 0, la
 - **Necks.** The exact edge keeps a neck where two streets' edges almost touch; the insertion closes it. The plan closes every neck up to 26 cm. Today's S9 read was seen to close one of 27.9 cm and to leave some of 26.3 and 26.7 cm open,
   so no rule can match it on every town. When S9 reads the same function, the two agree by construction. That is the reason to put the rule in the kernel.
 - **Open: a block split by its own back lane.** On a few towns (integrated 10 and 17, fusion 36 and 48) one half stands 0.8 – 1.4 m wider than the edge the block stopped on. My reading, not proved: the back lane's end removes the round cap of another
-  street at that corner. The second reading skips split blocks today; line 4 of M0-b-03 S10 asks for it.
+  street at that corner. The second reading skips split blocks today; line 3 of M0-b-03 S11 asks for it.
 
 ## 4. Is the prototype right?
 

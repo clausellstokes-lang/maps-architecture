@@ -24,6 +24,7 @@ import { kerbBoth, kerbCheck, kerbFastOr, kerbStats } from './fastkerb.js';
 async function main(): Promise<void> {
 const A = process.argv.slice(2);
 const get = (n: string, d?: string): string => { const i = A.indexOf(n); if (i < 0) { if (d === undefined) throw new Error(n); return d; } return A[i + 1]; };
+{ const z = get('--steady', '').split(','); (globalThis as any).__eySteady = { path: z.includes('path'), side: z.includes('side'), axis: z.includes('axis'), start: z.includes('start') }; }
 const mode = get('--s8', 'base');
 const G = globalThis as any;
 const nw = Number(get('--workers', '0')); const pool = nw > 0 ? new Pool(nw, process.argv[1], nameOf(mode)) : null; if (pool !== null) await pool.ready();

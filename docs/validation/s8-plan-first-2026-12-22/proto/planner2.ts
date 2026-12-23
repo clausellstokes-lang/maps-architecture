@@ -1,3 +1,4 @@
+import { hull } from '@plat/kernel';
 import { lengthAtKept } from './sides2.js';
 // A working copy of packages/layout/src/infill/planner.ts (M0-b-02) for the trial: the sides handed in, the primitives sides2.ts's.
 // The bent-cut planner, steps 1–7 of §4.6's recipe (M0-b-02; §4.6, §6.1's cut.* rows, §3.4's obb / sideRuns, §3.7's
@@ -427,12 +428,16 @@ export function workingFrame(face: KerbFace, turnCdeg: number, opts: { slope?: F
   return frameOf(rings, turnCdeg, opts.slope, (opts.cells ?? cutCells()).slope);
 }
 
+/** The steadier choice (trial, plan1.ts `Steady`): two sides within 5 degrees of each other's angle to the axis are a tie, taken by place. */
+const START_TIE = (5 * Math.PI) / 180; const STEADY = (): { start: boolean; axis: boolean } => (globalThis as any).__eySteady ?? { start: false, axis: false };
+/** Boxes within 2 % of the smallest are a tie: the long side nearest one fixed direction is taken. */
+function steadyMajor(ring: readonly LatticePoint[], major: XY): XY { const h = hull(ring); if (!h.ok) return major; const H = h.value; const B: { u: XY; ar: number }[] = []; let best = Infinity; for (let i = 0; i < H.length; i += 1) { const e = H[(i + 1) % H.length]; const l = Math.sqrt((e.x - H[i].x) ** 2 + (e.y - H[i].y) ** 2); const u = { x: (e.x - H[i].x) / l, y: (e.y - H[i].y) / l }; let s0 = 0; let s1 = 0; let n1 = 0; for (const p of H) { const x = p.x - H[i].x; const y = p.y - H[i].y; const s = x * u.x + y * u.y; const n = y * u.x - x * u.y; if (s < s0) s0 = s; if (s > s1) s1 = s; if (n > n1) n1 = n; } const ar = (s1 - s0) * n1; if (ar < best) best = ar; B.push({ u: s1 - s0 >= n1 ? u : { x: -u.y, y: u.x }, ar }); } let pick = major; let c = -1; for (const b of B) { if (b.ar > best * 1.02) continue; const z = Math.abs(b.u.x * 0.8 + b.u.y * 0.6); if (z > c) { c = z; pick = b.u; } } return pick.x < 0 || (pick.x === 0 && pick.y < 0) ? { x: -pick.x, y: -pick.y } : pick; }
 function frameOf(rings: readonly (readonly LatticePoint[])[], turnCdeg: number, slope: FaceSlope | undefined, slopeCells: CutCells['slope']): KernelResult<WorkingFrame> {
   if (!Number.isFinite(turnCdeg)) throw new RangeError(`planner: turnCdeg must be finite, got ${String(turnCdeg)}`);
   const box = obb(rings[0]);
   if (!box.ok) return err(box.code, box.detail);
   const w = slope === undefined ? 0 : slopeWeight(slope.meanSlope, slopeCells);
-  let major: XY = w > 0 && slope !== undefined ? towardContour(box.value.major, slope.contour, w) : box.value.major;
+  const own = STEADY().axis ? steadyMajor(rings[0], box.value.major) : box.value.major; let major: XY = w > 0 && slope !== undefined ? towardContour(own, slope.contour, w) : own;
   if (turnCdeg !== 0) major = rotate(major, turnCdeg * RAD_PER_CDEG);
   const centre = box.value.centre;
   let sMin = Infinity;
@@ -689,7 +694,7 @@ export function startOf(sides: FaceSides, frame: WorkingFrame, f: number): Omit<
   };
   const pLo = par(rLo);
   const pHi = par(rHi);
-  const takeHi = pHi < pLo || (pHi === pLo && rHi < rLo);
+  const near = STEADY().start && Math.abs(Math.asin(Math.min(1, Math.sqrt(pLo))) - Math.asin(Math.min(1, Math.sqrt(pHi)))) < START_TIE; const lead = (hi.point.x - lo.point.x) * 0.8 + (hi.point.y - lo.point.y) * 0.6; const takeHi = near ? lead < 0 : pHi < pLo || (pHi === pLo && rHi < rLo);
   const a = takeHi ? hi : lo;
   const b = takeHi ? lo : hi;
   const run = takeHi ? rHi : rLo;

@@ -12,7 +12,8 @@ import { loader } from './load.js';
 import { inWaves } from './par.js';
 import { plantS5 } from './s5.js';
 import { newTimes, serial } from './stage.js';
-const G = globalThis as any; const A = process.argv.slice(2); const get = (n: string, d: string): string => { const i = A.indexOf(n); return i < 0 ? d : A[i + 1]; }; const mode = get('--s8', 'base');
+const G = globalThis as any; const A = process.argv.slice(2); const get = (n: string, d: string): string => { const i = A.indexOf(n); return i < 0 ? d : A[i + 1]; }; { const z = get('--steady', '').split(','); (globalThis as any).__eySteady = { path: z.includes('path'), side: z.includes('side'), axis: z.includes('axis'), start: z.includes('start') }; }
+const mode = get('--s8', 'base');
 if (mode === 'x') G.__eyKerb = (o: Overlay, f: FaceId, w: never) => { const r = exactRegionOfFace(o.plat, f, w); return r.ok ? ok(r.value.region) : err(r.code, r.detail); };
 G.__eyS8 = (input: S8Input, ctx: never) => (mode === 'base' || mode === 'x' ? runS8(input, ctx) : mode.startsWith('wave') ? inWaves(input, ctx, newTimes(), geoNamed(nameOf(mode)), loader({ map: null }), null, true) : serial(input, ctx, newTimes(), geoNamed(nameOf(mode)), loader({ map: null })));
 plantS5(A.includes('--union'), A.includes('--locate'), false);
