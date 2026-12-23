@@ -1,0 +1,3 @@
+import { derive } from './src/fusion/index.js';
+const hex = (h: Iterable<number>): string => [...h].map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('').slice(0, 8);
+for (const s of process.argv.slice(2).map(Number)) { const d = derive('integrated', s, { plant: (r) => { const p = r.products.get('base') as { stages: { id: unknown }[] }; const k = p.stages.slice(0, 4); p.stages.length = 0; p.stages.push(...k); } }); { const g = d.model.data.get("s5.growth") as any; console.log(s, "ways", g.ways.length, "stages", JSON.stringify(g.stages.map((x: any) => [x.k, x.regime, x.walled])));} console.log(s, JSON.stringify([...d.model.stageRoots].map(([k, v]) => [String(k), hex(v)]))); }
