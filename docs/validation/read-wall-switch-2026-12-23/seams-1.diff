@@ -1,0 +1,579 @@
+diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
+index 18cbc0ec..8da3f5ae 100644
+--- a/plat/packages/layout/src/enceinte/commit.ts
++++ b/plat/packages/layout/src/enceinte/commit.ts
+@@ -147,6 +147,8 @@ export interface S3Commit {
+   readonly waterGates: readonly WaterGate[];
+   readonly traced: Traced;
+   readonly strips: StripsLaid;
++  /** The slice as its wall was laid: every later stage reads this one, never the slice the commit was handed. */
++  readonly slice: S3Slice;
+ }
+ 
+ /**
+@@ -164,7 +166,7 @@ export function traceWithStrips(
+   water: WaterSet,
+   costField: CostField | undefined,
+   plaza: Reservation,
+-): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid }> {
++): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid; slice: S3Slice }> {
+   const site = slice.site;
+   const ctx = siteContext(site);
+   const traced = baseEnceinte.trace(
+@@ -216,7 +218,7 @@ export function traceWithStrips(
+   if (!strips.ok) return err(strips.code, strips.detail);
+   return {
+     ok: true,
+-    value: { enceinte: t.enceinte, gates: t.gates, waterGates: t.waterGates, traced: t, strips: strips.value },
++    value: { enceinte: t.enceinte, gates: t.gates, waterGates: t.waterGates, traced: t, strips: strips.value, slice },
+     warnings: [...traced.warnings, ...strips.warnings],
+   };
+ }
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index 31f3a312..7ae2f37d 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -52,7 +52,7 @@ import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, ty
+ import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+ import { layStrips, stripWidths, traceLine } from '../enceinte/strips.js';
+ import { baseEnceinte, l1Spec } from '../enceinte/trace.js';
+-import type { CostField, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
++import type { StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+ import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
+ import { stageThreshold, type WaterPull } from '../siting/field.js';
+ import { area2Of, bearingCdeg, distToSegment2, HA_CM2, insideRing, perimeterOf, quot, ringIsSimple } from '../siting/geom.js';
+@@ -258,10 +258,14 @@ export interface StageTrace {
+   readonly strips: StripsLaid;
+ }
+ 
++/** Stage 1's trace, with the slice as its wall was laid (`S3Commit.slice`). */
++export interface Stage1Trace extends StageTrace {
++  readonly slice: S3Slice;
++}
++
+ /** The options of `traceStage1`. */
+ export interface Stage1Options {
+   readonly water?: WaterSet;
+-  readonly costField?: CostField;
+   readonly key?: PlatKey;
+ }
+ 
+@@ -272,10 +276,10 @@ export interface Stage1Options {
+  * `commitS3Slice` makes after S3's L1 batch (M0-c-02; C-0226 (2), (10)), so the trace committed is S3's, byte for byte
+  * (the item's digest test). A refusal is returned with its code and detail.
+  */
+-export function traceStage1(slice: S3Slice, s3: S3Batch, k: Kernel, opts: Stage1Options = {}): KernelResult<StageTrace> {
++export function traceStage1(slice: S3Slice, s3: S3Batch, k: Kernel, opts: Stage1Options = {}): KernelResult<Stage1Trace> {
+   const arena = opts.key ?? GROUND;
+   const water: WaterSet = opts.water ?? { bodies: [], bridges: [] };
+-  const tail = traceWithStrips(slice, k, arena, water, opts.costField, s3.plaza);
++  const tail = traceWithStrips(slice, k, arena, water, undefined, s3.plaza);
+   if (!tail.ok) return err(tail.code, tail.detail);
+   return ok(tail.value, tail.warnings);
+ }
+@@ -291,7 +295,7 @@ export function commitS3ThenStage1(slice: S3Slice, k: Kernel, opts: Stage1Option
+   const t = traceStage1(slice, s3.value, k, opts);
+   if (!t.ok) return err(t.code, t.detail);
+   const margin: ChainRef = { role: 'margin', entity: slice.site.terrain.id };
+-  return ok({ margin, border: s3.value.border, plaza: s3.value.plaza, enceinte: t.value.enceinte, gates: t.value.gates, waterGates: t.value.waterGates, traced: t.value.traced, strips: t.value.strips }, t.warnings);
++  return ok({ margin, border: s3.value.border, plaza: s3.value.plaza, enceinte: t.value.enceinte, gates: t.value.gates, waterGates: t.value.waterGates, traced: t.value.traced, strips: t.value.strips, slice: t.value.slice }, t.warnings);
+ }
+ 
+ // ---- the ways a boundary crosses -------------------------------------------------------------------------------------------
+@@ -457,7 +461,6 @@ export function insertOnOutline(outline: readonly LatticePoint[], points: readon
+ export interface StageTraceOptions {
+   readonly key?: PlatKey;
+   readonly water?: WaterSet;
+-  readonly costField?: CostField;
+   /** The enceinte's id (default `enceinte:<k>`). */
+   readonly enceinteId?: Id;
+   /** The ordinal the stage's first gate takes (gate ids are `gate:<ordinal>`, after every earlier stage's). */
+@@ -572,7 +575,6 @@ export function traceStage(
+       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
+       core: [previousLine],
+       batchStage: STAGES.S5,
+-      ...(opts.costField === undefined ? {} : { costField: opts.costField }),
+     },
+   );
+   if (!traced.ok) return err(traced.code, traced.detail);
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index 2a9da30f..a186ea86 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -556,7 +556,7 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
+       const commit = commitS3Slice(slice, k, { outerRing: 'present', water: input.water, key: GROUND });
+       if (!commit.ok) return refused(commit);
+       const c = commit.value;
+-      return ok({ s3: { site } satisfies S3Record, 's3.slice': slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
++      return ok({ s3: { site } satisfies S3Record, 's3.slice': c.slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
+     },
+   }) as PipelineStage<S3In | null, Record<string, unknown>>;
+ }
+diff --git a/plat/packages/layout/test/backbone/stage.test.ts b/plat/packages/layout/test/backbone/stage.test.ts
+index 432015fc..cf3d0e80 100644
+--- a/plat/packages/layout/test/backbone/stage.test.ts
++++ b/plat/packages/layout/test/backbone/stage.test.ts
+@@ -52,7 +52,7 @@ describe('S4 as a Stage (§4.1, §14)', () => {
+           return k.tx(t, fn);
+         }) as Kernel['tx'],
+       };
+-      const r = runS4({ slice, commit: c.value, kernel: proxy });
++      const r = runS4({ slice: c.value.slice, commit: c.value, kernel: proxy });
+       if (!r.ok) throw new Error(`S4 refused: ${r.detail}`);
+       const edges = edgesWith(plat, 'way')
+         .map((e) => `${String(e.a.x)},${String(e.a.y)}>${String(e.b.x)},${String(e.b.y)}:${e.rows.map((x) => `${x.role}/${x.entity}`).join()}`)
+@@ -82,11 +82,11 @@ describe('the base NetworkStrategy, its S4 part (§4.12)', () => {
+     if (!c.ok) throw new Error('S3 refused');
+     const water = { bodies: [], bridges: [] };
+     const ctx = siteContext(site) as never;
+-    const later = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 2, ctx, k, { slice, commit: c.value });
++    const later = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 2, ctx, k, { slice: c.value.slice, commit: c.value });
+     expect(later.ok).toBe(false);
+     const bare = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k);
+     expect(bare.ok).toBe(false);
+-    const grown = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k, { slice, commit: c.value });
++    const grown = baseNetwork.grow(site, slice.destinations, site.terrain, water, [c.value.enceinte], null, 1, ctx, k, { slice: c.value.slice, commit: c.value });
+     expect(grown.ok).toBe(true);
+     if (grown.ok) {
+       expect(grown.value.network.ways.length).toBe(2 * slice.gates.length);
+@@ -112,7 +112,7 @@ describe("routesFromSlice's off-gate count (C-0236 (9))", () => {
+     const cy = line.reduce((a, p) => a + p.y, 0) / line.length;
+     const scaled = (f: number): typeof c.value => ({ ...c.value, traced: { ...c.value.traced, line: line.map((p) => ({ x: Math.round(cx + (p.x - cx) * f), y: Math.round(cy + (p.y - cy) * f) }) as typeof p) } });
+     const ids = (part: 'in' | 'out'): string[] => c.value.gates.filter((g) => g.kind === 'main').map((g) => `${g.id}/${part}`).sort();
+-    expect(routesFromSlice(slice, c.value, rg).wallCrossings).toEqual([]);
++    expect(routesFromSlice(c.value.slice, c.value, rg).wallCrossings).toEqual([]);
+     expect(routesFromSlice(slice, scaled(1.02), rg).wallCrossings.slice().sort()).toEqual(ids('out'));
+     expect(routesFromSlice(slice, scaled(0.98), rg).wallCrossings.slice().sort()).toEqual(ids('in'));
+   });
+diff --git a/plat/packages/layout/test/backbone/support.ts b/plat/packages/layout/test/backbone/support.ts
+index f81030bf..aa60422f 100644
+--- a/plat/packages/layout/test/backbone/support.ts
++++ b/plat/packages/layout/test/backbone/support.ts
+@@ -82,9 +82,9 @@ export function runSite(site: Site, opts: { prepare?: (k: Kernel) => WaterSet; s
+   }
+   const c = commitS3Slice(slice, k, opts.prepare === undefined ? {} : { outerRing: 'present', water });
+   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
+-  const r = runS4({ slice, commit: c.value, water, kernel: k }, opts.s4 ?? {});
++  const r = runS4({ slice: c.value.slice, commit: c.value, water, kernel: k }, opts.s4 ?? {});
+   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
+-  return { site, slice, plat, k, commit: c.value, s4: r.value, water };
++  return { site, slice: c.value.slice, plat, k, commit: c.value, s4: r.value, water };
+ }
+ 
+ const CACHE = new Map<string, Run>();
+diff --git a/plat/packages/layout/test/backbone/water.test.ts b/plat/packages/layout/test/backbone/water.test.ts
+index 35e7ddb0..faffb3e0 100644
+--- a/plat/packages/layout/test/backbone/water.test.ts
++++ b/plat/packages/layout/test/backbone/water.test.ts
+@@ -155,8 +155,8 @@ describe('a gate route that revisits a node reaches the commit as a simple path
+     const c = commitS3Slice(slice, k);
+     expect(c.ok).toBe(true);
+     if (!c.ok) return;
+-    const g = slice.gates[0];
+-    const spurred = withSpur(slice, g.ordinal, 2);
++    const g = c.value.slice.gates[0];
++    const spurred = withSpur(c.value.slice, g.ordinal, 2);
+     const r = runS4({ slice: spurred, commit: c.value, kernel: k });
+     expect(r.ok, r.ok ? '' : r.detail).toBe(true);
+     if (!r.ok) return;
+diff --git a/plat/packages/layout/test/districts/support.ts b/plat/packages/layout/test/districts/support.ts
+index 4ba1439d..a7cb41dd 100644
+--- a/plat/packages/layout/test/districts/support.ts
++++ b/plat/packages/layout/test/districts/support.ts
+@@ -367,7 +367,7 @@ export function cityRun(seed: number, gridM = 150, ringM = 180, widths: Map<Id,
+   }
+   const c = commitS3Slice(slice, k, landOwner === undefined ? {} : { outerRing: 'present' });
+   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
+-  const r = runS4({ slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
++  const r = runS4({ slice: c.value.slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
+   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
+   const ways: Way[] = r.value.network.ways.slice();
+   const wall = c.value.traced.line.slice();
+@@ -377,7 +377,7 @@ export function cityRun(seed: number, gridM = 150, ringM = 180, widths: Map<Id,
+   const outline = grown.value;
+   const clear = Math.max(c.value.strips.widthsCm.inner, c.value.strips.widthsCm.outer) + 1500;
+   const plaza = slice.plaza.ring;
+-  const gatesAt = slice.gates.map((g) => g.at);
++  const gatesAt = c.value.slice.gates.map((g) => g.at);
+   const s = gridM * 100;
+   let xmin = Infinity;
+   let xmax = -Infinity;
+@@ -465,7 +465,7 @@ export function cityRun(seed: number, gridM = 150, ringM = 180, widths: Map<Id,
+     reservations: [c.value.plaza],
+     wall,
+   };
+-  return { seed, widths, plat, k, input, ways, slice, commit: c.value };
++  return { seed, widths, plat, k, input, ways, slice: c.value.slice, commit: c.value };
+ }
+ 
+ // ---- the three-stage CITY run: S3, S4, S5a/S5b (M0-c-04) and the stand-in grid, two enceintes --------------------------
+@@ -500,9 +500,9 @@ export function growthRun(seed: number, gridM = 150): GrowthRun {
+   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: spineWidthsOf(widths) });
+   const c = commitS3Slice(slice, k, {});
+   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
+-  const s4 = runS4({ slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
++  const s4 = runS4({ slice: c.value.slice, commit: c.value, water: { bodies: [], bridges: [] }, kernel: k });
+   if (!s4.ok) throw new Error(`support: S4 was refused: ${s4.code} ${s4.detail}`);
+-  const g5 = runS5ab({ slice, commit: c.value, s4: s4.value, kernel: k });
++  const g5 = runS5ab({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
+   if (!g5.ok) throw new Error(`support: S5a/S5b were refused: ${g5.code} ${g5.detail}`);
+   const growth = g5.value;
+   const outlines: LatticePoint[][] = [];
+diff --git a/plat/packages/layout/test/growth/s5ab/proof.test.ts b/plat/packages/layout/test/growth/s5ab/proof.test.ts
+index f3763a1b..93a910ca 100644
+--- a/plat/packages/layout/test/growth/s5ab/proof.test.ts
++++ b/plat/packages/layout/test/growth/s5ab/proof.test.ts
+@@ -111,7 +111,7 @@ function fixture(): { plat: Plat; k: Kernel; water: WaterSet; ways: string[]; si
+   const route: S4Route = { id: 'gate:9/out', order: 0, part: 'outward', class: 'through', points, spans: [{ at: xs.length, bridge: DECK.id }], from: { kind: 'gate', id: 'gate:9' }, to: { kind: 'bearing', bearingCdeg: 9000 as never } };
+   const r = commitRoutes([route], k, { tables: site.tables, rung: 'CITY', spacingCm: 2500, water: [POND], bridges: water.bridges });
+   if (!r.ok) throw new Error(`proof.test: the way was refused: ${r.code} ${r.detail}`);
+-  return { plat, k, water, ways: r.value.network.ways.map((w) => w.id), site, slice, commit: c.value };
++  return { plat, k, water, ways: r.value.network.ways.map((w) => w.id), site, slice: c.value.slice, commit: c.value };
+ }
+ 
+ /** The live vertices on a `setback` edge of `enceinte`. */
+diff --git a/plat/packages/layout/test/growth/s5ab/span.test.ts b/plat/packages/layout/test/growth/s5ab/span.test.ts
+index a61de37d..611d11ed 100644
+--- a/plat/packages/layout/test/growth/s5ab/span.test.ts
++++ b/plat/packages/layout/test/growth/s5ab/span.test.ts
+@@ -136,7 +136,7 @@ function fixture(decks = true, band = false): Fixture {
+     const spec: KernelTx = { ...l0(), level: 1, batch: { kind: 'stage', stage: STAGES.S4 as StageId }, stage: STAGES.S4 as StageId, rederivesFrom: STAGES.S4 as StageId };
+     const w = k.tx(spec, (o) => k.geom.insertChain(o, [P(44_000, 0), P(47_000, 0), P(55_000, 0), P(58_000, 0)], [{ role: 'way', entity: 'way:77' }], 'mandatory', {}));
+     if (!w.ok) throw new Error(`span.test: the bare way was refused: ${w.code} ${w.detail}`);
+-    return { site, slice, plat, k, commit: c.value, water, ways: ['way:77'] };
++    return { site, slice: c.value.slice, plat, k, commit: c.value, water, ways: ['way:77'] };
+   }
+   const xs = [34_000, 36_500, 39_000, 41_500, 44_000, 46_500, 49_000];
+   const points: RoutePoint[] = [
+@@ -162,7 +162,7 @@ function fixture(decks = true, band = false): Fixture {
+   };
+   const r = commitRoutes([route, north], k, { tables: site.tables, rung: 'CITY', spacingCm: 2500, water: [POND], bridges: water.bridges });
+   if (!r.ok) throw new Error(`span.test: the way was refused: ${r.code} ${r.detail}`);
+-  return { site, slice, plat, k, commit: c.value, water, ways: r.value.network.ways.map((w) => w.id) };
++  return { site, slice: c.value.slice, plat, k, commit: c.value, water, ways: r.value.network.ways.map((w) => w.id) };
+ }
+ 
+ /** The live vertex at a point, or −1. */
+diff --git a/plat/packages/layout/test/growth/s5ab/stage1.test.ts b/plat/packages/layout/test/growth/s5ab/stage1.test.ts
+index 93e7eab1..934f2f50 100644
+--- a/plat/packages/layout/test/growth/s5ab/stage1.test.ts
++++ b/plat/packages/layout/test/growth/s5ab/stage1.test.ts
+@@ -82,9 +82,9 @@ describe('S5a, k = 1', () => {
+     const { k } = kernelFor(site);
+     const c = commitS3Slice(slice, k);
+     if (!c.ok) throw new Error(c.detail);
+-    const s4 = runS4({ slice, commit: c.value, kernel: k });
++    const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
+     if (!s4.ok) throw new Error(s4.detail);
+-    const g = growthStart({ slice, commit: c.value, s4: s4.value, kernel: k });
++    const g = growthStart({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
+     expect(g.field).toBe(slice.field);
+     expect(g.enclosure).toBe(slice.levelSet.selected);
+     expect(g.lastWithLand).toBe(1);
+diff --git a/plat/packages/layout/test/growth/s5ab/support.ts b/plat/packages/layout/test/growth/s5ab/support.ts
+index 89bc8719..3305acbe 100644
+--- a/plat/packages/layout/test/growth/s5ab/support.ts
++++ b/plat/packages/layout/test/growth/s5ab/support.ts
+@@ -36,9 +36,9 @@ export function baseRun(site: Site, slice: SliceOptions = {}): Base {
+   const { plat, k } = kernelFor(site);
+   const c = commitS3Slice(s, k);
+   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
+-  const r = runS4({ slice: s, commit: c.value, kernel: k });
++  const r = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
+   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
+-  return { site, slice: s, plat, k, commit: c.value, s4: r.value };
++  return { site, slice: c.value.slice, plat, k, commit: c.value, s4: r.value };
+ }
+ 
+ /** A base run with S5a / S5b over every stage. */
+diff --git a/plat/packages/layout/test/growth/s5cd/support.ts b/plat/packages/layout/test/growth/s5cd/support.ts
+index 8cc9b9d9..d431eada 100644
+--- a/plat/packages/layout/test/growth/s5cd/support.ts
++++ b/plat/packages/layout/test/growth/s5cd/support.ts
+@@ -169,9 +169,9 @@ export function baseRun(site: Site): Base {
+   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: () => null });
+   const c = commitS3Slice(slice, k);
+   if (!c.ok) throw new Error(`support: S3's commits were refused: ${c.code} ${c.detail}`);
+-  const r = runS4({ slice, commit: c.value, kernel: k });
++  const r = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
+   if (!r.ok) throw new Error(`support: S4 was refused: ${r.code} ${r.detail}`);
+-  return { site, slice, plat, k, commit: c.value, s4: r.value };
++  return { site, slice: c.value.slice, plat, k, commit: c.value, s4: r.value };
+ }
+ 
+ /** A base run with all of S5. */
+diff --git a/plat/packages/layout/test/pipeline/base/handed.test.ts b/plat/packages/layout/test/pipeline/base/handed.test.ts
+new file mode 100644
+index 00000000..a77b4bb5
+--- /dev/null
++++ b/plat/packages/layout/test/pipeline/base/handed.test.ts
+@@ -0,0 +1,41 @@
++// M0-x-04 (J868 (5), J873): S3's commit may move the gates (the wall's own line, M0-c-02), so it hands back the slice its
++// wall was laid for, and every later stage reads THAT one. A stage given the slice S3 cut first is not refused: it builds
++// a town whose main roads miss their gates. Here the commit hands back a slice of its own identity (the module replaced);
++// the model's `s3.slice` and S4's input must be that object.
++import { describe, expect, it, vi } from 'vitest';
++import { baseArena, createRegistry, FLAT_BLUEPRINT, registerBase, run, type S3Commit, type S3Slice } from '../../../src/index.js';
++
++const handed: S3Slice[] = [];
++vi.mock('../../../src/enceinte/commit.js', async (original) => {
++  const real = await original<typeof import('../../../src/enceinte/commit.js')>();
++  return {
++    ...real,
++    commitS3Slice: (...args: Parameters<typeof real.commitS3Slice>): ReturnType<typeof real.commitS3Slice> => {
++      const r = real.commitS3Slice(...args);
++      if (!r.ok) return r;
++      const slice = { ...r.value.slice };
++      handed.push(slice);
++      return { ...r, value: { ...r.value, slice } };
++    },
++  };
++});
++
++describe('S4 and every later stage read the slice S3\'s commit hands back', () => {
++  it('the model holds the commit\'s slice, not the one the commit was given', { timeout: 120_000 }, () => {
++    const registry = createRegistry();
++    registerBase(registry);
++    const stages = registry.products.get('base')?.stages ?? [];
++    const at = stages.findIndex((s) => (s.outputs as readonly string[]).includes('s4'));
++    const seen: unknown[] = [];
++    const s4 = stages[at];
++    stages[at] = { ...s4, run: (input: unknown, ctx: never) => (seen.push((input as { slice: unknown }).slice), s4.run(input as never, ctx)) } as never;
++    for (let i = at + 1; i < stages.length; i += 1) stages[i] = { ...stages[i], inputsOf: () => null } as never;
++    const bp = { ...FLAT_BLUEPRINT, seed: 2 };
++    const { model } = run(registry, bp as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
++    expect(handed).toHaveLength(1);
++    expect(model.data.get('s3.slice')).toBe(handed[0]);
++    expect((model.data.get('s3.commit') as S3Commit).slice).toBe(handed[0]);
++    expect(seen).toEqual([handed[0]]);
++    expect(seen[0]).toBe(handed[0]);
++  });
++});
+diff --git a/plat/packages/layout/test/pipeline/base/run.test.ts b/plat/packages/layout/test/pipeline/base/run.test.ts
+index e4d8274d..b1989271 100644
+--- a/plat/packages/layout/test/pipeline/base/run.test.ts
++++ b/plat/packages/layout/test/pipeline/base/run.test.ts
+@@ -234,14 +234,14 @@ describe("the composition equals the items' own through S5 (M0-c-01 … M0-c-05)
+     const c = commitS3Slice(slice, k);
+     expect(c.ok).toBe(true);
+     if (!c.ok) return;
+-    const s4 = runS4({ slice, commit: c.value, kernel: k });
++    const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
+     expect(s4.ok).toBe(true);
+     if (!s4.ok) return;
+-    const s5 = runS5({ slice, commit: c.value, s4: s4.value, kernel: k });
++    const s5 = runS5({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
+     expect(s5.ok).toBe(true);
+     if (!s5.ok) return;
+     const ps = r.model.data.get('s3.slice') as S3Slice;
+-    expect(canonicalText([ps.plaza, ps.gates, ps.gateSites, ps.levelSet.outline, ps.destinations])).toBe(canonicalText([slice.plaza, slice.gates, slice.gateSites, slice.levelSet.outline, slice.destinations]));
++    expect(canonicalText([ps.plaza, ps.gates, ps.gateSites, ps.levelSet.outline, ps.destinations])).toBe(canonicalText([c.value.slice.plaza, c.value.slice.gates, c.value.slice.gateSites, c.value.slice.levelSet.outline, c.value.slice.destinations]));
+     const s4p = r.model.data.get('s4') as typeof s4.value;
+     expect(canonicalText(s4p.network.ways)).toBe(canonicalText(s4.value.network.ways));
+     const s5p = r.model.data.get('s5') as { growth: typeof s5.value.growth; capacity: typeof s5.value.capacity; prune: typeof s5.value.prune };
+diff --git a/plat/packages/tables/data/walls.json b/plat/packages/tables/data/walls.json
+index 7d3d17b6..98bcd628 100644
+--- a/plat/packages/tables/data/walls.json
++++ b/plat/packages/tables/data/walls.json
+@@ -19,7 +19,13 @@
+       "smoothPasses": {"value": 3, "unit": "count", "provenance": "ref:MFCG 12710731 three pinned smoothing passes (code), P12", "calibratable": false},
+       "simplifyMinSegmentM": {"value": 20, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "simplifyMinAngleCdeg": {"value": 10000, "unit": "cdeg", "provenance": "architecture 2026-09-25", "calibratable": false},
+-      "barrierReachM": {"value": 150, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false}
++      "barrierReachM": {"value": 150, "unit": "m", "provenance": "architecture 2026-09-25", "calibratable": false},
++      "edgeReachM": {"value": 150, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach within which a node of a walled stage counts the chosen land around it, measured on 76 cities (docs/validation/spec-river-towns-2026-12-23, 2026-12-23)"},
++      "pointSpacingM": {"value": 70, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
++      "crossingSlideM": {"value": 40, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
++      "turnWeight": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
++      "departureWeight": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"},
++      "heightCapM": {"value": 1, "unit": "m", "provenance": "own", "calibratable": false, "note": "the prices and lengths of the wall's own line, measured on 80 cities and their two walls (docs/validation/spec-c02-s9-2026-12-22, 2026-12-23)"}
+     },
+     "gateLaw": {
+       "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index e1276760..3ddb0a96 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -29,7 +29,7 @@
+   },
+   "walls.json": {
+     "version": 1,
+-    "sha256": "17fdee3c9b57bd028a767b9e0317bf49153b2ff5cc390d4772413f74e3028174"
++    "sha256": "e656794dd1bebf732a842023cbfe0b2e8bdf860b06f0f3fdbee191ab1172488c"
+   },
+   "lattice.json": {
+     "version": 1,
+diff --git a/plat/packages/tables/test/data/tables.test.ts b/plat/packages/tables/test/data/tables.test.ts
+index a5fbeecd..8c2bf297 100644
+--- a/plat/packages/tables/test/data/tables.test.ts
++++ b/plat/packages/tables/test/data/tables.test.ts
+@@ -483,6 +483,9 @@ describe('walls.json, lattice.json, district.json, terrain.json', () => {
+     expect(inside(w.num('era.default', 'innerSetbackM'), w.pair('strip', 'innerSetbackRangeM'))).toBe(true);
+     expect(inside(w.num('era.default', 'outerSetbackGlacisM'), w.pair('strip', 'outerSetbackGlacisRangeM'))).toBe(true);
+     expect(w.num('trace', 'smoothPasses')).toBe(3);
++    // The rounded edge's reach and the wall's own line (J868, J873): a changed one moves every walled town.
++    const line = ['edgeReachM', 'pointSpacingM', 'crossingSlideM', 'turnWeight', 'departureWeight', 'heightCapM'];
++    expect(line.map((c) => w.num('trace', c))).toEqual([150, 70, 40, 1, 1, 1]);
+     expect([w.num('gateLaw', 'intercept'), w.num('gateLaw', 'coefficient')]).toEqual([1, 0.47]);
+   });
+ 
+diff --git a/plat/packages/testkit/baselines/denylist-allow.json b/plat/packages/testkit/baselines/denylist-allow.json
+index b8d1f4c0..3d26fb72 100644
+--- a/plat/packages/testkit/baselines/denylist-allow.json
++++ b/plat/packages/testkit/baselines/denylist-allow.json
+@@ -434,7 +434,7 @@
+   {
+     "check": "list",
+     "file": "packages/testkit/src/ladders/fixtures.ts",
+-    "text": "reflex shaped face district arms wide vertex deep antenna small flat town seed through whose ring carries dead turned frame curved attempt plan refused cuts mean normal round joined three frames rung court within area bound slide foot slides steps work districts under test side recursiondepth floor route another site river from west gate nearest crossing cannot meet class radius slope same with grade limit solve after given relaxes unserved every reaches destination nodes walled slice wall redraw picks node later ranking candidate next drop only that reoffset square notch walls ridge pulls together trace self touches union simplify notched second offset would close over growth propose insertion proposal below edge planted reject intersect proposals budget demand unwalled stage raised built land band accept then shortfall left accepted grower turns fields pass field cells sink north down valley axis crossed carve fails past knot eastward ground falling east course leaves before core hydro kernel closed inserted batch",
++    "text": "reflex shaped face district arms wide vertex deep antenna small flat town seed through whose ring carries dead turned frame curved attempt plan refused cuts mean normal round joined three frames rung court within area bound slide foot slides steps work districts under test side recursiondepth floor route another site river from west gate nearest crossing cannot meet class radius slope same with grade limit solve after given relaxes unserved every reaches destination nodes walled slice wall redraw picks node later ranking candidate next drop only that reoffset square notch walls ridge pulls together trace self touches union simplify notched second offset would close over growth propose insertion proposal below edge planted reject intersect proposals budget demand unwalled stage raised built land band accept then shortfall left accepted grower turns fields pass field cells sink north down valley axis crossed carve fails past knot eastward ground falling east course leaves before core hydro kernel closed inserted batch slot foot smoothing carries wall corner other",
+     "reason": "Lists 10, 66, 108, 147 and 154: the column holds the ids and descriptions of our own ladder fixtures, one for each rung of §5.2 that M0 reaches."
+   },
+   {
+diff --git a/plat/packages/testkit/src/ladders/chain.ts b/plat/packages/testkit/src/ladders/chain.ts
+index 4faa2c9a..6bf23990 100644
+--- a/plat/packages/testkit/src/ladders/chain.ts
++++ b/plat/packages/testkit/src/ladders/chain.ts
+@@ -115,7 +115,7 @@ function s3With(orig: PipelineStage, slice: (site: S3Slice['site']) => SliceOpti
+       const commit = commitS3Slice(sl, ctx.kernel, { outerRing: 'present', water: i.water, key: GROUND });
+       if (!commit.ok) return refused(commit);
+       const c = commit.value;
+-      return ok({ s3: { site }, 's3.slice': sl, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
++      return ok({ s3: { site }, 's3.slice': c.slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
+     },
+   }) as PipelineStage;
+ }
+diff --git a/plat/packages/testkit/src/ladders/fixtures.ts b/plat/packages/testkit/src/ladders/fixtures.ts
+index f90cfd88..602f44a6 100644
+--- a/plat/packages/testkit/src/ladders/fixtures.ts
++++ b/plat/packages/testkit/src/ladders/fixtures.ts
+@@ -113,10 +113,10 @@ export function twoDistricts(seed: number): S8Case {
+ // ---- the trace (F-WALL's trace rungs) ------------------------------------------------------------------------------------
+ 
+ type Corner = readonly [number, number];
+-const NOTCH_TOP = (w: number): Corner[] => [[w / 2, 30_000], [w / 2, 20_000], [-w / 2, 20_000], [-w / 2, 30_000]];
+-const NOTCH_BOTTOM = (w: number): Corner[] => [[-w / 2, -30_000], [-w / 2, -20_000], [w / 2, -20_000], [w / 2, -30_000]];
+-const squareWith = (top: Corner[], bottom: Corner[] = []): Corner[] => [[-30_000, -30_000], ...bottom, [30_000, -30_000], [30_000, 30_000], ...top, [-30_000, 30_000]];
+-/** High ground down the north notch's centre line (a ridge): the pull brings the notch's two walls together. */
++const SQUARE: Corner[] = [[-30_000, -30_000], [30_000, -30_000], [30_000, 30_000], [-30_000, 30_000]];
++/** The square with a 60 m notch down from its north side. */
++const NOTCHED: Corner[] = [...SQUARE.slice(0, 3), [3000, 30_000], [3000, 20_000], [-3000, 20_000], [-3000, 30_000], SQUARE[3]];
++/** High ground down the notch's centre line (a ridge): the pull brings the notch's two walls together. */
+ const RIDGE: CostField = (q) => (Math.abs(q.x) < 6000 && q.y > 15_000 ? Math.abs(q.x) / 100 : 0);
+ 
+ function densify(corners: readonly Corner[], step = 1000) {
+@@ -130,11 +130,27 @@ function densify(corners: readonly Corner[], step = 1000) {
+   return out;
+ }
+ 
++/** The points of an open line through `corners`, one every `step` or nearer, its last corner left out. */
++function along(step: number, ...corners: readonly Corner[]) {
++  return corners.slice(1).flatMap((b, i) => densify([corners[i], b], step).slice(0, Math.max(1, Math.round(Math.hypot(b[0] - corners[i][0], b[1] - corners[i][1]) / step))));
++}
++
++/**
++ * The square with a 6 m wide slot down from its north side that turns east at its foot, one wall of the slot given every
++ * 5 m and the other every 40 m: a lawful boundary, no side nearer another than 6 m, whose own smoothing carries the
++ * coarse wall's corner (its neighbours are far) over the fine wall's.
++ */
++const BENT_SLOT = [
++  ...along(1000, [-300, 30_000], [-30_000, 30_000], [-30_000, -30_000], [30_000, -30_000], [30_000, 30_000], [300, 30_000]),
++  ...along(500, [300, 30_000], [300, 20_300], [11_700, 20_300], [11_700, 19_700]),
++  ...along(4000, [11_700, 19_700], [-300, 19_700], [-300, 30_000]),
++];
++
+ /**
+- * The registered EnceinteStrategy (`baseEnceinte`, M0-c-02) tracing a 600 m square boundary — with notches when given —
++ * The registered EnceinteStrategy (`baseEnceinte`, M0-c-02) tracing a 600 m square boundary — with a notch or a bent slot when given —
+  * on the small flat site (M0-c-02's F-WALL fixtures): the trace's rungs read from its report.
+  */
+-function traceRun(corners: Corner[], gates: Corner[], cost?: CostField): Leaves {
++function traceRun(boundary: ReturnType<typeof densify>, gates: Corner[], cost?: CostField): Leaves {
+   const site = flatFixture(2, { frameAreaHa: 400, walledHa: 30 });
+   const plat = createPlat(GROUND, site.frame);
+   attachIndex(plat, { gridCellCm: 5000 });
+@@ -142,7 +158,7 @@ function traceRun(corners: Corner[], gates: Corner[], cost?: CostField): Leaves
+   const outer = commitOuterRing(site, k);
+   if (!outer.ok) throw new Error(`ladders: the outer ring was refused: ${outer.code}`);
+   const sites: GateSite[] = gates.map(([x, y], i) => ({ ordinal: i, at: P(x, y), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
+-  const r = baseEnceinte.trace(densify(corners), sites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, cost === undefined ? {} : { costField: cost });
++  const r = baseEnceinte.trace(boundary, sites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, cost === undefined ? {} : { costField: cost });
+   if (!r.ok) throw new Error(`ladders: the trace was refused: ${r.code} ${r.detail}`);
+   const t: Tally = {};
+   readTrace(t, r.value.traced.report.rungs);
+@@ -231,8 +247,8 @@ export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
+   // F-WALL's gate rungs on S3's slice, its trace rungs on the registered EnceinteStrategy.
+   { id: 'wall/redraw', forces: 'the small flat town (60 ha walled), S3’s two picks at one node, the later ranking a far candidate next', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S3', override: { S3: { slice: plantedPicks((a, c) => [a, c]) } } }) },
+   { id: 'wall/drop', forces: 'the small flat town (60 ha walled), S3’s two picks at one node, the later ranking only that node', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S3', override: { S3: { slice: plantedPicks((a) => [a, a, a, a]) } } }) },
+-  { id: 'wall/reoffset', forces: 'a 600 m square with a 60 m notch whose walls a ridge pulls together (the trace self-touches)', run: () => traceRun(squareWith(NOTCH_TOP(6000)), SIDES, RIDGE) },
+-  { id: 'wall/union-simplify', forces: 'the notched square with a gate on a second, 70 m notch the re-offset would close over', run: () => traceRun(squareWith(NOTCH_TOP(6000), NOTCH_BOTTOM(7000)), [[-30_000, 0], [30_000, 0], [-3500, -25_000]], RIDGE) },
++  { id: 'wall/reoffset', forces: 'a 600 m square with a 60 m notch whose walls a ridge pulls together (the trace self-touches)', run: () => traceRun(densify(NOTCHED), SIDES, RIDGE) },
++  { id: 'wall/union-simplify', forces: 'a 600 m square with a 6 m slot that turns at its foot, a gate on the slot’s wall: the smoothing carries one wall’s corner over the other’s (the trace self-touches)', run: () => traceRun(BENT_SLOT, [...SIDES, [300, 25_000]]) },
+   // F-NUM's re-propose and reject, F-WORK's queue, F-BUDGET-STAGE on S5's Stage objects.
+   { id: 'growth/re-propose', forces: 'the small flat town (60 ha walled), S5c’s insertion of proposal 2 at attempt 0 refused E_BELOW_MIN_EDGE (planted)', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S5', override: { S5: { growth: (k, kernel) => (k === 1 ? plantedInsert(kernel, 'E_BELOW_MIN_EDGE', (p, a) => p === 2 && a === 0) : {}) } } }) },
+   { id: 'growth/reject', forces: 'the small flat town (60 ha walled), S5c’s insertion of proposal 2 refused E_SELF_INTERSECT at every attempt (planted)', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S5', override: { S5: { growth: (k, kernel) => (k === 1 ? plantedInsert(kernel, 'E_SELF_INTERSECT', (p) => p === 2) : {}) } } }) },
+@@ -260,7 +276,7 @@ export const LADDER_CONTROLS: readonly LadderFixture[] = Object.freeze([
+   { id: 'plain/chain', forces: 'the small flat town at seed 1 through S6 and the fields’ pass 1', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S6' }) },
+   { id: 'plain/s8', forces: 'a 200 m × 150 m rectangle district through S8', run: () => runS8Stage(districtOf([RECT], 1)) },
+   { id: 'plain/s8-convex', forces: 'a regular hexagon district of 110 m radius through S8', run: () => runS8Stage(districtOf([HEXAGON], 1)) },
+-  { id: 'plain/trace', forces: 'a 600 m square traced (no notch)', run: () => traceRun(squareWith([]), SIDES) },
++  { id: 'plain/trace', forces: 'a 600 m square traced (no notch)', run: () => traceRun(densify(SQUARE), SIDES) },
+   { id: 'plain/river', forces: 'a river from the north down a plain valley (100 ha frame)', run: () => chain({ blueprint: smallRiver(VALLEY, 100, NORTH), terrains: { [VALLEY]: heightStrategy(valley) }, seed: 1, until: 'S1' }) },
+   { id: 'plain/kernel', forces: 'the closed ring under an ample work limit', run: () => kernelWork(1_000_000) },
+ ] satisfies LadderFixture[]);
+diff --git a/plat/packages/testkit/test/ladders/rungs-river.test.ts b/plat/packages/testkit/test/ladders/rungs-river.test.ts
+index dc055720..7f5ef1ba 100644
+--- a/plat/packages/testkit/test/ladders/rungs-river.test.ts
++++ b/plat/packages/testkit/test/ladders/rungs-river.test.ts
+@@ -3,7 +3,7 @@
+ // carved deeper, a one-row ridge re-traced from the last good knot, ground falling east moving the inlet) or a low
+ // hydro.cells floor (the coarser grid), each landing in the river report on S1's record and as a ladder use of S1 in the
+ // generation report (§5.4); F-WALL's trace rungs on the registered EnceinteStrategy (a notch the pull closes: the
+-// re-offset; a gate on a second notch: the union-simplify); the kernel's own counter handing E_WORK_LIMIT to its caller.
++// re-offset; a gate on a bent slot its own smoothing closes: the union-simplify); the kernel's own counter handing E_WORK_LIMIT to its caller.
+ // The plain valley, the plain square and the ample limit leave none of them.
+ import type { RiverReport } from '@plat/site';
+ import { describe, expect, it } from 'vitest';
+@@ -91,7 +91,7 @@ describe('F-WALL’s trace rungs on the registered EnceinteStrategy', () => {
+   it('wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds', { timeout: 120_000 }, () => {
+     expect(fixture('wall/reoffset').run()).toEqual({ 'S3/S5a trace F-WALL reoffset': 1 });
+   });
+-  it('wall/union-simplify — a gate on a second notch the re-offset would close over: the re-offset loses the gate, the union-simplify holds', { timeout: 120_000 }, () => {
++  it('wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds', { timeout: 120_000 }, () => {
+     expect(fixture('wall/union-simplify').run()).toEqual({ 'S3/S5a trace F-WALL union_simplify': 1 });
+   });
+   it('plain/trace — the square without a notch takes no rung', { timeout: 120_000 }, () => {
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts b/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
+index add133a2..a1da8b07 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/derivation-unit.test.ts
+@@ -18,10 +18,10 @@ function before(seed: number): { chunks: ReturnType<typeof encodeArena>; area: G
+   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: () => null });
+   const c = commitS3Slice(slice, k);
+   if (!c.ok) throw new Error(c.detail);
+-  const s4 = runS4({ slice, commit: c.value, kernel: k });
++  const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
+   if (!s4.ok) throw new Error(s4.detail);
+-  const state = growthStart({ slice, commit: c.value, s4: s4.value, kernel: k });
+-  return { chunks: encodeArena(plat), area: growthArea(state, 1), slice };
++  const state = growthStart({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
++  return { chunks: encodeArena(plat), area: growthArea(state, 1), slice: c.value.slice };
+ }
+ 
+ function load(chunks: ReturnType<typeof encodeArena>): Plat {
+diff --git a/plat/packages/testkit/test/layout/growth-s5cd/support.ts b/plat/packages/testkit/test/layout/growth-s5cd/support.ts
+index 1f3fe7dc..932df664 100644
+--- a/plat/packages/testkit/test/layout/growth-s5cd/support.ts
++++ b/plat/packages/testkit/test/layout/growth-s5cd/support.ts
+@@ -23,9 +23,9 @@ export function fixtureRun(seed: number, fx: FlatFixtureOptions = {}): FixtureRu
+   const k = createKernel(new Map([[GROUND, plat]]), { spineWidths: () => null });
+   const c = commitS3Slice(slice, k);
+   if (!c.ok) throw new Error(`fixtureRun: S3 refused: ${c.code} ${c.detail}`);
+-  const s4 = runS4({ slice, commit: c.value, kernel: k });
++  const s4 = runS4({ slice: c.value.slice, commit: c.value, kernel: k });
+   if (!s4.ok) throw new Error(`fixtureRun: S4 refused: ${s4.code} ${s4.detail}`);
+-  const run = runS5({ slice, commit: c.value, s4: s4.value, kernel: k });
++  const run = runS5({ slice: c.value.slice, commit: c.value, s4: s4.value, kernel: k });
+   if (!run.ok) throw new Error(`fixtureRun: S5 refused: ${run.code} ${run.detail}`);
+   return { plat, k, run: run.value };
+ }
