@@ -11,7 +11,7 @@
 6. No new refusal in any of the thirty; the streets of step S5 are the same to the byte on all thirty; S8 took 17 % less time (taken on a shared machine, so a direction, not a judged time).
 7. More block land stays in large uncut pieces: 1.56 % of the block land before, 2.00 % after. There are not more pieces (155 and 146); each is larger. In one hill town (relief-3000 2) a fifth of the land is uncut already today (20 to 23 %).
 8. Four clauses still miss with the new set: the spread of the cut's start on ring faces (by a hair, and measured with two different estimators), the rounded corners (against a bar taken from the wrong streets), the T share and the dead ends (another measure than the reference's). And one more value has to move with the depths: `cut.flattenM`.
-9. The new set turns some 40 tests red. Nearly all are pins on the old map. Two are faults: the held alley can leave an arm of a hooked block to nobody, and a face can take 7 cutting calls where 6 are allowed. Today's code has both gaps; the new set meets the first more often. See section E.
+9. The new set turns 36 of 1 316 tests red. Nearly all are pins on the old map. Two are faults: the held alley can leave an arm of a hooked block to nobody, and a face can take 7 cutting calls where 6 are allowed. Today's code has both gaps; the new set meets the first more often. See section E.
 10. The entry that puts the numbers in is `spec-M0-s-02-S2.json`. All town figures were taken before "S8 planned first" and must be taken again on that commit.
 
 ## What "the new set" is
@@ -106,7 +106,7 @@ These falls are the depths and the corner rule. The J827 comparison of the faste
 
 ## E. Which tests move
 `measured/tests.md` has every red test on four trees: today's tables; the design's full fit; the shipped step alone; the whole new set. The 18 files that went red anywhere are green on today's tables, so no red is older than this work.
-On the design's full fit 111 of 124 test files were run and on the new set 112 when this was written; @@LEFT@@
+All 124 files (1 316 tests) were run on the design's full fit and on the new set. **With the new set 36 tests are red**; the table also holds the few that only another tree turns red.
 
 **Pins to be written again** (the code does what it should, the expected number is the old map's):
 | file | tests | why |
@@ -117,6 +117,7 @@ On the design's full fit 111 of 124 test files were run and on the new set 112 w
 | testkit ladders: rungs-s8 (7), plain, coverage | 9 | **the fixtures must grow with the depths.** They no longer reach the rung they exist to reach, so until they are redrawn those rungs are tested by nothing |
 | bench fusion/drift, flat fusion 5 | 1 | it wants a town with a seedless part, and this one has none any more; another seed is needed (fusion 4 or integrated 2 at CITY have one) |
 | layout planner/fillet; pipeline/base/table (3); holes (120 × 45 m) | 5 | the rules, not the depths: the corner factor's new share, the quarter's order (its inputs were stubs without quarters), rear plots for court |
+| layout live-subset (P-c) | 1 | red by the rules alone: it asks for more than 823 one-record mints over its four runs and gets 809. The checks before it (no entry handed twice) pass; its last two were not reached. I take it for a counting pin; the cause was not traced, so the landing must look |
 | bench fusion/hausdorff, integrated 1, test size | 1 | the share of blocks where S8 and S9 agree to the last bit: 0.9375 against 0.95, green again with the whole set. No block is beyond the bound. A small town has too few blocks for this share; over the thirty large towns it is 0.980 against 0.983 today |
 | testkit ladders/rungs-growth | 1 | only with 37 m as the floor of `dense_core`; green at 30 m, so not of this change |
 
