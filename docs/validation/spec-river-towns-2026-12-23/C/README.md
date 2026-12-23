@@ -3,15 +3,16 @@
 The managing session's five points of 05:00Z. Everything here is measured on the prototype of the accepted entries (edge rounded at 150 m, picks by bearing, wide starts), CITY, 76 towns: flat 23, river 23,
 relief-60 15, relief-3000 15. BEFORE is that prototype, AFTER the same with C's rules. The trace is today's; where that matters a third column has it without its pull, which stands in for child FQ's line.
 
-**The entries:** `spec-M0-c-01-S10.json` (two lines: the radius; the turn-backs) and LINE 6 of `spec-M0-c-04-S9.json` (a later road parts out in the open).
-**There is no entry for M0-c-03, against what was asked, and this is why:** S4 commits S3's routes as they stand; the strips are cut along S3's corridors before S4 runs. A course repaired in S4 leaves its corridor. The repair has to be in siting/.
+**The entries:** `spec-M0-c-01-S10.json` (two lines: the radius; the turn-backs), LINE 6 of `spec-M0-c-04-S9.json` (a later road parts out in the open), and `spec-M0-c-03-S7.json`, one small line (a road that ends less than 1 m from the map's edge, an old fault the new courses make
+more frequent: 6 of 499 road ends today, 25 of 542 after).
+**The courses are not M0-c-03's, against what was asked, and this is why:** S4 commits S3's routes as they stand; the strips are cut along S3's corridors before S4 runs. A course repaired in S4 leaves its corridor. The repair has to be in siting/.
 
 ## 1. Answers in short
 
 | | cause | repair | holds? |
 |---|---|---|---|
 | (a) zigzags | the cheapest grade is 10 %; on a steeper slope every zigzag at that grade costs the same, so the path takes the shortest legs | a price on turn-backs, only for a course that needs it | yes on hills of 100 to 400 m; nearly on relief-3000 |
-| (a) streets through a wall off a gate | the trace's PULL of the wall toward its gates, not the streets: 107 with it, 2 without it | child FQ's line | see §5: my README §9.4 blamed the zigzags, and that was wrong |
+| (a) streets through a wall off a gate | the trace's PULL of the wall toward its gates, not the streets: 107 with it, 0 without it, on the same 15 towns before any rule of C | child FQ's line | see §5: my README §9.4 blamed the zigzags, and that was wrong |
 | (b) roads due east and west | a road makes for the frame's NEAREST side, and the frame is a square; the lattice's axis adds little (north and south are no lattice axis, and are as crowded) | each road goes on along its own radius | yes |
 | (c) roads along the wall | the road is laid to a point on the edge first and out from there after | it parts from a standing road out in the open | yes |
 | (d) the turn inside a gate (relief-60 1) | the same as (a), on one course | the same as (a) | yes: hairpins 4 to 1; no turn over 60 degrees at its gates (1 before) |
@@ -28,8 +29,8 @@ Near = metres of street within 40 m of another leg of the same street more than 
 | flat before / after | 23 | 314 / **0** | 106 / 0 | 8 / 5 and 0 / 0 of 161 | 1.05 / 1.04; 1.1 / 1.1 |
 | river | 23 | 220 / **85** | 83 / 3 | 9 / 8 and 0 / 0 of 156 | 1.05 / 1.04; 1.4 / 1.4 |
 | relief-60 (after: with seed 42) | 15 / 16 | 230 / **0** | 58 / 1 | 10 of 99 / 4 of 105; 0 / 0 | 1.05 / 1.04; 1.3 / 1.1 |
-| relief-3000 | 15 / 14 | 18 250 / **809** | 904 / 52 | 83 of 105 / 43 of 98; 80 / 31 | 1.58 / 1.20; 3.9 / 3.2 |
-| relief-3000, after, without the pull | 15 | **927** | 74 | 46 and 42 of 105 | 1.18; 3.2 |
+| relief-3000, without the pull before and after | 15 | 9 903 / **832** | 500 / 78 | 83 / 46 and 83 / 42 of 105 | 1.49 / 1.18; 3.1 / 3.2 |
+| relief-3000, today's trace (one town refused after) | 15 / 14 | 18 250 / 609 | 904 / 55 | 83 of 105 / 43 of 98; 80 / 31 | 1.58 / 1.20; 3.9 / 3.2 |
 | hills of 100, 200, 400 m (seeds 1, 3) | 6 | 2 408 / **0** | 150 / 2 | 22 / 17 and 18 / 5 of 42 | |
 
 **relief-3000 is a hill 3 000 m high on a radius of 1 200 m.** No town stands on such a slope, and no street up it can look right. So I built the same town on hills of 100, 200 and 400 m, which a person knows (`hills.png`: today above, new
@@ -68,9 +69,9 @@ Metres of the last stage's roads within 80 m outside the last wall, beyond their
 | flat | 45 295 m, 112 roads | **0, 0** |
 | river | 46 415 m, 126 | **365 m, 0** |
 | relief-60 | 28 795 m, 80 | **635 m, 2** |
-| relief-3000 | 11 355 m, 18 | **2 285 m, 2** |
+| relief-3000, without the pull | 27 435 m, 72 | **3 290 m, 6** |
 
-A road's start on a standing road costs 0.87 of the way along it, so it parts from it: over 100 m at a median of 50 degrees, 24 to 79 on flat and river towns (on even ground with straight lines it would be 30; the lattice and the 60 m make it wider). No later road enters the town (it crossed the edge once before in 363 of 483 roads; now in 12 of 477, by the old way where no start exists). None is
+A road's start on a standing road costs 0.87 of the way along it, so it parts from it: over 100 m at a median of 50 degrees, 24 to 79 on flat and river towns (on even ground with straight lines it would be 30; the lattice and the 60 m make it wider). No later road enters the town (it crossed the edge once before in 363 of 483 roads; now in 13 of 480, by the old way where no start exists). None is
 short or unserved; the widest empty sector stays (flat 42 to 46 degrees, river 43 to 48). The built land of the last stage is the same within 1 % (flat 1, 2, 3, 7: built 21.1 to 22.0 ha against 21.0 to 21.9; side streets of the stage 5 before, 8 after).
 What it costs: near the fork two roads stand close together, so 'the nearest neighbour 500 m out' of README §3 falls from 247 to 69 m on flat towns. That is the fork, not a bundle: the share of roads in the fullest 30 degrees stays (3 at the most, 21 %).
 
@@ -78,9 +79,11 @@ What it costs: near the fork two roads stand close together, so 'the nearest nei
 
 - **CITY:** nothing refused but relief-3000 15 ('the inserted trace departs from its boundary by more than 40 m'), a fault of today's trace: without its pull it builds. FQ's line has to be run on it.
 - **relief-60, test size, 40 towns:** one refused, seed 12, the same one as before C (FQ's line holds it).
-- **Streets through a later wall off a gate.** relief-3000: before 107, after 175 with today's pulled trace, and **2 without the pull**. Flat 0 and 0; river 0 and 13 on 23 towns, relief-60 3 and 8, all on pulled walls. So the cause is the pull, not the zigzags. FQ's line has
+- **Streets through a later wall off a gate.** relief-3000, 15 towns without the pull: **0 before, 0 after**. With today's pulled trace 107 before and 161 after (14 towns), river 0 and 3, relief-60 3 and 6, flat 0 and 0. So the cause is the pull, not the zigzags, and under today's trace C makes it a little worse. FQ's line has
   no such pull; the count has to be made again on both together before the change lands. I have not run them together.
-- **Time.** S3's mean: flat 3.2 to 2.8 s, river 22.2 to 23.3, relief-60 58.5 to 62.6, relief-3000 21.3 to 25.4; S5: 6.0 to 4.7, 6.9 to 6.4, 7.1 to 8.0, 11.4 to 19.1 s (8.1 without the pull). Four towns ran at once on four cores, so these are good to about 10 %.
+- **Time.** S3's mean: flat 3.2 to 2.8 s, river 22.2 to 23.3, relief-60 58.5 to 62.6, relief-3000 21.3 to 25.4; S5: 6.0 to 4.7, 6.9 to 6.4, 7.1 to 8.0, 11.4 to 19.1 s (without the pull, in one run on a busier machine, 11.4 before and 12.7 after). Several towns ran at once on four cores, so these are good to about 20 %; the time bar has to be read on a quiet machine.
+- **Tests** (test/siting, backbone, enceinte, districts, growth, pipeline, 1 349 tests, every rule on): 98 red with the accepted rules, 98 with C on top. New: gates.test.ts 'takes the first exit when a route leaves, re-enters and leaves again' (its made second exit no longer exists on seed 1) and 'charges route.nodes' (two searches a pick), backbone.test.ts 'seed 2: through-roads run to the frame's edge' (M0-c-03 S7). One more ran out of its 5 seconds on the busy machine. Four that were red are green.
+- **One state was not re-run whole.** The rule that a later gate's straight steps stay was added last; relief and river CITY were run again with it, flat CITY and the small frames not (no course is laid again on flat ground; relief-60 at the test size had 4).
 
 ## 6. (e): the last ring
 
