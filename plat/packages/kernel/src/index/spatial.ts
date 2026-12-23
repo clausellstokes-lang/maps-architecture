@@ -285,10 +285,13 @@ export function indexRelevel(p: Plat, item: ItemRef, from: Level): void {
 /**
  * Rebuilds one partition from the live items that belong to it — its untombstoned static items and the grid's items
  * that join it — writing their home entries, removing them from the grid and emptying its tombstone set. Charges one
- * `index.rebuilds`. Returns the number of items it now holds. The rebuild changes no query's answer (§13.1).
+ * `index.rebuilds`. Returns the number of items it now holds. The rebuild changes no query's answer (§13.1). It runs
+ * between batches: a batch's log names the partition each write tombstoned in or joined, and its undo puts those entries
+ * back, so a rebuild under an open batch would leave neither true. The debug build refuses it.
  */
 export function rebuildPartition(p: Plat, id: number): number {
   const idx = indexOf(p);
+  if (debugAssertions() && idx.log !== null) throw new Error('index: rebuildPartition while a batch is open on the arena (rebuild between batches)');
   const part = partitionById(p, id);
   const L = idx.levels[part.level];
   const dead = L.tombstones[part.pos];

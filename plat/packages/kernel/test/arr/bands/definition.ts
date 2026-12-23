@@ -69,6 +69,11 @@ export interface TruthChain {
   readonly closed: boolean;
   /** Its half-width: a scalar, two knots at its two ends (linear by arc length), or null (no width: no buffer). */
   readonly hw: number | readonly [number, number] | null;
+  /**
+   * Where the two knots of a profiled `hw` stand, as places in `points`, the first before the second; its two ends where
+   * absent. The half-width is constant before the first and past the second (§2.2 rule 5).
+   */
+  readonly knotsAt?: readonly [number, number];
   readonly ends: 'round' | 'square';
   /** Its rows are of level 0 alone (a shore, the frame's content): no line that ends another chain (the end rule). */
   readonly coarse?: boolean;
@@ -171,15 +176,16 @@ export function bufferOf(c: TruthChain): Piece[] {
   const n = pts.length;
   if (n < 2) return [];
   const segs = c.closed ? n : n - 1;
-  // half-widths at the vertices: a scalar, or two knots at the ends linear by arc length
+  // half-widths at the vertices: a scalar, or two knots linear by arc length between them and constant outside them
   const hw: number[] = [];
   if (typeof c.hw === 'number') for (let i = 0; i < n; i += 1) hw.push(c.hw);
   else {
     const len: number[] = [0];
     for (let i = 1; i < n; i += 1) len.push(len[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-    const L = len[n - 1];
+    const [k0, k1] = c.knotsAt ?? [0, n - 1];
+    const L = len[k1] - len[k0];
     const [h0, h1] = c.hw;
-    for (let i = 0; i < n; i += 1) hw.push(L === 0 ? h0 : h0 + ((h1 - h0) * len[i]) / L);
+    for (let i = 0; i < n; i += 1) hw.push(L === 0 || i <= k0 ? h0 : i >= k1 ? h1 : h0 + ((h1 - h0) * (len[i] - len[k0])) / L);
   }
   const unit = (a: XY, b: XY): XY | null => {
     const l = Math.hypot(b.x - a.x, b.y - a.y);

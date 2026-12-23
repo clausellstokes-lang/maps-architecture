@@ -33,8 +33,14 @@
 // comparand (X_U or X_F over the construction's own spines) the oracle finds wrong FAILS where those spines are X's;
 // where the construction's census kept another spine set (J318's reach read on its attracted base, not on X_E), the
 // comparand over X's spines is judged in its place, and only exactRegion's own error on it fails the round — the census's
-// difference is the construction's case, listed. A replay: PLAT_DERIVED_REPLAY=<the input a failure line prints> runs
-// that one network with its reads' details; PLAT_DERIVED_PROBE=all prints line 8's fixtures and the construction's reads.
+// difference is the construction's case, listed; (e) A FOLDED WAY: where a leg of an open way passes within attractCm of
+// one of the way's points that is not its own end, the insertion routes that leg through the point, so the leg lies on
+// the way's other leg and the arena holds one run with a free end where the way was drawn to turn. Such a way's truth is
+// its STORED route (its placed points in the order the run passes them); every other way keeps its placed points. The
+// case is told by the distances between the way's own points and legs (`foldsOnItself`), never by a warning or a read;
+// each network that needs it is counted, and a seeded property allows max(1, networks ⁄ 50) of them (`foldedWithin`).
+// A replay: PLAT_DERIVED_REPLAY=<the input a failure line prints> runs that one network with its reads' details;
+// PLAT_DERIVED_PROBE=all prints line 8's fixtures and the construction's reads.
 import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
@@ -119,6 +125,13 @@ const Q191 = JSON.parse(readFileSync(new URL('./q191-networks.json', import.meta
   readonly lanes: LaneDraw[];
   readonly roots: [number, number];
 }[];
+/** Two networks, whole, each with one way whose leg back is laid on its leg out (reading (e)). */
+const FOLDED = JSON.parse(readFileSync(new URL('./folded-networks.json', import.meta.url), 'utf8')) as {
+  readonly name: string;
+  readonly ways: WideWay[];
+  readonly lanes: LaneDraw[];
+  readonly roots: [number, number];
+}[];
 const HARD = 3_600_000;
 
 // ---- texts, rings, distances ------------------------------------------------------------------------------------------
@@ -173,6 +186,8 @@ interface Net {
   readonly table: Record<string, ChordWidth | { halfWidthCm: number; ends: 'round' | 'square' }>;
   /** The record: each chain's placed points, width and ends (the junction rule is applied per read, `endsOf`). */
   readonly chains: Omit<TruthChain, 'junction'>[];
+  /** The keys of the chains whose record is their stored route (reading (e)). */
+  readonly folded: readonly string[];
 }
 
 /** Every live L1 face owned by district:1 (support.ts `network`'s ownership), the faces returned. */
@@ -215,6 +230,33 @@ function routesTrue(p: Plat, chains: readonly Omit<TruthChain, 'junction'>[]): b
   return chains.every((c) => (at.get(c.key.slice(4)) ?? []).every((q) => polyDist(q, c.points, c.closed) <= HOT_PIXEL_CM));
 }
 
+/** Does an open way's leg pass within attractCm of one of the way's points that is not the leg's own end (reading (e))? */
+function foldsOnItself(pts: readonly XY[]): boolean {
+  for (let k = 0; k + 1 < pts.length; k += 1) for (let j = 0; j < pts.length; j += 1) if (j !== k && j !== k + 1 && segDist(pts[j], pts[k], pts[k + 1]) <= LATTICE.attractCm) return true;
+  return false;
+}
+
+/**
+ * The stored route of an open way: its placed points in the order the run of its L1 edges passes them, the one drawn
+ * first before the one drawn last. Throws where its edges are not one run from end to end through every placed point.
+ */
+function storedRoute(p: Plat, entity: string, placed: readonly XY[]): XY[] {
+  const text = (q: XY): string => `${String(q.x)},${String(q.y)}`;
+  const ends = routeVertices(p, 'way').get(entity) ?? [];
+  const next = new Map<string, string[]>();
+  for (let i = 0; i < ends.length; i += 2) {
+    const [a, b] = [text(ends[i]), text(ends[i + 1])];
+    next.set(a, [...(next.get(a) ?? []), b]);
+    next.set(b, [...(next.get(b) ?? []), a]);
+  }
+  const free = [...next].filter(([, l]) => l.length === 1).map(([q]) => q);
+  const run: string[] = [];
+  for (let at: string | undefined = free[0]; at !== undefined; at = next.get(at)?.find((q) => !run.includes(q))) run.push(at);
+  const on = placed.filter((q) => run.includes(text(q))).sort((a, b) => run.indexOf(text(a)) - run.indexOf(text(b)));
+  if (free.length !== 2 || run.length !== next.size || [...next.values()].some((l) => l.length > 2) || on.length !== placed.length) throw new Error(`test: ${entity} is not stored as one run through its placed points`);
+  return on.indexOf(placed[0]) < on.indexOf(placed[placed.length - 1]) ? on : on.reverse();
+}
+
 /** B-FUZZ's network (support.ts `network`), built by the test's own builder that records each insertion. */
 function chordNet(chords: readonly CorpusChord[]): Net {
   const p = framed();
@@ -235,14 +277,15 @@ function chordNet(chords: readonly CorpusChord[]): Net {
     if (!c.widthless) table[`way:${String(i)}`] = c.knots === null ? { halfWidthCm: c.hw, ends: c.ends } : profile([c.knots[0], c.knots[1]]);
     chains.push({ key: `way:way:${String(i)}`, role: 'way', points: placed, closed: false, hw: c.widthless ? null : c.knots === null ? c.hw : [c.knots[0], c.knots[1]], ends: c.knots === null ? c.ends : 'round' });
   });
-  return { p, faces: setOwnerAll(p), table, chains };
+  return { p, faces: setOwnerAll(p), table, chains, folded: [] };
 }
 
-/** The widened family's network (support.ts `wideNetwork`), recorded. */
+/** The widened family's network (support.ts `wideNetwork`), recorded; a folded way (reading (e)) by its stored route. */
 function wayNet(ways: readonly WideWay[]): Net {
   const p = framed();
   const table: Net['table'] = {};
   const chains: Net['chains'] = [];
+  const folded: string[] = [];
   ways.forEach((c, i) => {
     let pts: [number, number][];
     if (c.kind === 'ring') pts = [[c.x, c.y], [c.x + c.w, c.y], [c.x + c.w, c.y + c.h], [c.x, c.y + c.h]];
@@ -259,9 +302,16 @@ function wayNet(ways: readonly WideWay[]): Net {
     });
     if (!r.ok) return;
     table[`way:${String(i)}`] = profiled ? profile([(c.knots as [number, number])[0], (c.knots as [number, number])[1]]) : { halfWidthCm: c.hw, ends: c.ends };
-    chains.push({ key: `way:way:${String(i)}`, role: 'way', points: placed, closed: c.kind === 'ring', hw: profiled ? [(c.knots as [number, number])[0], (c.knots as [number, number])[1]] : c.hw, ends: profiled ? 'round' : c.ends });
+    // a way whose placed points repeat is runNetwork's to discard, and a ring's sides stand 300 cm apart or more
+    let points = placed;
+    if (c.kind !== 'ring' && new Set(placed.map((q) => `${String(q.x)},${String(q.y)}`)).size === placed.length && foldsOnItself(placed)) {
+      points = storedRoute(p, `way:${String(i)}`, placed);
+      folded.push(`way:way:${String(i)}`);
+    }
+    const knotsAt = profiled && points !== placed ? { knotsAt: [points.indexOf(placed[0]), points.indexOf(placed[placed.length - 1])] as const } : {};
+    chains.push({ key: `way:way:${String(i)}`, role: 'way', points, ...knotsAt, closed: c.kind === 'ring', hw: profiled ? [(c.knots as [number, number])[0], (c.knots as [number, number])[1]] : c.hw, ends: profiled ? 'round' : c.ends });
   });
-  return { p, faces: setOwnerAll(p), table, chains };
+  return { p, faces: setOwnerAll(p), table, chains, folded };
 }
 
 /** The widths of a net (support.ts `widthsOf`'s reading: every `way` chain by its entity, null where the table has none). */
@@ -303,6 +353,8 @@ interface ReadOut {
 interface Figures {
   drawn: number;
   kept: number;
+  /** The kept networks with a way judged by its stored route (reading (e)). */
+  folded: number;
   discards: Record<string, number>;
   cuts: number;
   slits: number;
@@ -342,6 +394,7 @@ interface Figures {
 const newFigures = (): Figures => ({
   drawn: 0,
   kept: 0,
+  folded: 0,
   discards: {},
   cuts: 0,
   slits: 0,
@@ -877,6 +930,7 @@ function runNetwork(n: Net, lanes: readonly LaneDraw[], roots: readonly number[]
     return;
   }
   fig.kept += 1;
+  if (n.folded.length > 0) fig.folded += 1;
   const faces = n.faces;
   if (faces.length === 0) return;
   let li = 0;
@@ -947,7 +1001,7 @@ function report(name: string, fig: Figures): string {
     const ms = fig.xByPoints.filter((r) => r.pts > lo && r.pts <= lim).map((r) => r.ms);
     return `${String(lo)}–${String(lim)} pts: ${String(ms.length)} reads, median ${q(ms, 0.5).toFixed(2)} p90 ${q(ms, 0.9).toFixed(2)} p99 ${q(ms, 0.99).toFixed(2)} ms`;
   });
-  return `DERIVED ${name}: networks drawn ${String(fig.drawn)} kept ${String(fig.kept)}; discards ${JSON.stringify(fig.discards)}; cuts ${String(fig.cuts)} (slits ${String(fig.slits)}); faces judged ${String(fig.judged)}; ` +
+  return `DERIVED ${name}: networks drawn ${String(fig.drawn)} kept ${String(fig.kept)} (${String(fig.folded)} with a folded way); discards ${JSON.stringify(fig.discards)}; cuts ${String(fig.cuts)} (slits ${String(fig.slits)}); faces judged ${String(fig.judged)}; ` +
     `line 7 classes ${JSON.stringify(fig.classes)} (NEAR at a tip ${String(fig.tipNear)}; no-move ${JSON.stringify(fig.noMove)}; served ${JSON.stringify(fig.servedBy)}; moved share ${(1 - (fig.servedBy.first ?? 0) / Math.max(1, fig.judged)).toFixed(3)}); ` +
     `straight-through (X ≠ X_U) ${String(fig.straightUnequal)} reads, max ${fig.straightMaxH.toFixed(2)} cm; keys ${String(fig.keys.size)} for ${String(distinct.size)} distinct non-empty X; ` +
     `lemma ${String(fig.lemmaEqual)}/${String(fig.lemmaReads)} byte-equal, max ${fig.lemmaMaxH.toFixed(2)} cm; identity (line 10) ${String(fig.identity.equal)}/${String(fig.identity.measured)} equal, classes ${JSON.stringify(fig.identity.classes)}; ` +
@@ -991,6 +1045,11 @@ function bars(fig: Figures): void {
 /** The control's power on a FIXED draw: at least one plant left the relation's reach (and, by `bars`, every such one was caught). */
 function caughtSome(fig: Figures): void {
   expect(fig.planted.beyond).toBeGreaterThan(0);
+}
+
+/** A seeded property's bound on the networks judged by a stored route (reading (e)): a rare case, never the rule. */
+function foldedWithin(fig: Figures): void {
+  expect(fig.folded).toBeLessThanOrEqual(Math.max(1, fig.drawn / 50));
 }
 
 /**
@@ -2095,7 +2154,7 @@ describe('line 7: the construction relation — its classes, its locus over whol
       { key: 'way:lane:1', role: 'way', points: l1, route: [l1[0], V, l1[1]], closed: false, hw: 300, ends: 'round' },
       { key: 'way:lane:2', role: 'way', points: l2, closed: false, hw: null, ends: 'round' },
     ];
-    const n: Net = { p, faces: liveL1(p), table: { 'lane:1': { halfWidthCm: 300, ends: 'round' } }, chains };
+    const n: Net = { p, faces: liveL1(p), table: { 'lane:1': { halfWidthCm: 300, ends: 'round' } }, chains, folded: [] };
     const fig = newFigures();
     const want: Record<string, { at: readonly [number, number]; x: string[]; h: number }> = {
       N: { at: [2000, 3000], x: ['0,2000 1700,2000 1700,2003 2000,2000 4000,2000 4000,4000 0,4000'], h: 3 },
@@ -2251,12 +2310,14 @@ describe('line 9: derived.test.ts — the exact kerb on the test’s own S8-styl
   it(`straight lanes on B-FUZZ's chord networks (one chord in four widthless): ${String(NETS)} networks`, { timeout: HARD }, () => {
     const fig = straight({ numRuns: NETS });
     console.info(report('straight', fig));
+    foldedWithin(fig);
     bars(fig);
   });
 
   it(`bent lanes and slits on the widened family's networks (ring ways: faces with holes): ${String(NETS)} networks`, { timeout: HARD }, () => {
     const fig = bent({ numRuns: NETS });
     console.info(report('bent+slits', fig));
+    foldedWithin(fig);
     bars(fig);
   });
 
@@ -2292,6 +2353,55 @@ describe('line 9: derived.test.ts — the exact kerb on the test’s own S8-styl
       expect(fig.planted.failed, q.name).toBe(fig.planted.reads - 1);
       expect(fig.planted.failed, q.name).toBeGreaterThan(0);
     }
+  });
+
+  const xy = (pts: readonly XY[]): [number, number][] => pts.map((q) => [q.x, q.y]);
+  it('a folded way (reading (e)), two networks whole: the arena holds one run with a free end at the drawn bend, the oracle reads that run, and every read of the exact kerb agrees with it', { timeout: HARD }, () => {
+    const WANT: Record<string, { folded: string[]; stored: [number, number][]; counts: number[] }> = {
+      'seed 4': { folded: ['way:way:0'], stored: [[547, 1378], [0, 3749], [0, 3804]], counts: [1, 1, 3, 9] },
+      'seed 2': { folded: ['way:way:1'], stored: [[1083, 405], [59, 0], [0, 0]], counts: [1, 1, 5, 22] },
+    };
+    for (const q of FOLDED) {
+      const fig = newFigures();
+      const n = wayNet(q.ways);
+      expect(n.folded, q.name).toEqual(WANT[q.name].folded);
+      expect(xy(n.chains.find((c) => c.key === n.folded[0])?.points ?? []), q.name).toEqual(WANT[q.name].stored);
+      runNetwork(n, q.lanes, q.roots, true, fig, q.name);
+      expect(fig.failures, q.name).toEqual([]);
+      expect([fig.kept, fig.folded, fig.cuts, fig.judged], q.name).toEqual(WANT[q.name].counts);
+    }
+    expect(FOLDED.map((q) => q.name).sort()).toEqual(Object.keys(WANT).sort());
+  });
+
+  // the frame point the first network's way comes back to, at which its leg passes 26.15 cm from the way's first point
+  const NEAR_MISS_B = 12_129;
+  it('a near miss keeps the drawn truth: the leg back passing just outside attractCm of the way\'s first point is stored as drawn, one centimetre nearer it is laid on the leg out', { timeout: HARD }, () => {
+    const q = FOLDED[0];
+    const legGap = (n: Net): number => segDist({ x: 0, y: 3749 }, { x: 547, y: 1378 }, n.chains[0].points.find((v) => v.x === 0 && v.y !== 3749) as XY);
+    const build = (b: number, knots: [number, number] | null = null): Net => wayNet([{ ...q.ways[0], b, knots }]);
+    const outside = build(NEAR_MISS_B);
+    expect(legGap(outside)).toBeGreaterThan(LATTICE.attractCm);
+    expect(legGap(outside)).toBeLessThan(LATTICE.attractCm + 0.3);
+    expect(outside.folded).toEqual([]);
+    expect(xy(outside.chains[0].points)).toEqual([[0, 3749], [547, 1378], [0, 16_000 - NEAR_MISS_B]]);
+    const inside = build(NEAR_MISS_B + 1);
+    expect(legGap(inside)).toBeLessThanOrEqual(LATTICE.attractCm);
+    expect(inside.folded).toEqual(['way:way:0']);
+    expect(xy(inside.chains[0].points)).toEqual([[547, 1378], [0, 3749], [0, 16_000 - NEAR_MISS_B - 1]]);
+    // the exact kerb agrees with the oracle on either side, and with the way's two knots where the run holds them
+    for (const n of [outside, inside, build(NEAR_MISS_B, [40, 120]), build(NEAR_MISS_B + 1, [40, 120])]) {
+      const fig = newFigures();
+      runNetwork(n, q.lanes, q.roots, true, fig, 'near miss');
+      expect(fig.failures).toEqual([]);
+      expect([fig.kept, fig.folded]).toEqual([1, n.folded.length]);
+      expect(fig.judged).toBeGreaterThan(0);
+    }
+  });
+
+  it('a seeded property allows one network in fifty a stored route, and one in a small run', () => {
+    const of = (drawn: number, folded: number): (() => void) => () => foldedWithin({ ...newFigures(), drawn, folded });
+    for (const [drawn, folded] of [[10, 1], [49, 1], [100, 2], [1000, 20]]) expect(of(drawn, folded), `${String(folded)} of ${String(drawn)}`).not.toThrow();
+    for (const [drawn, folded] of [[10, 2], [99, 2], [100, 3], [1000, 21]]) expect(of(drawn, folded), `${String(folded)} of ${String(drawn)}`).toThrow();
   });
 
   it('round S22\'s line 5 (Q178 (b)): the oracle on X is clean on the networks with a chord along a frame side that S18\'s corpus drops (notes row 181: seed -851511598, both properties, 100 networks each)', { timeout: HARD }, () => {

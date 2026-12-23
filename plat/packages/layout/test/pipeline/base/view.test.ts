@@ -1,14 +1,15 @@
 // M0-x-04 S2: the base reads one tables view (docs/M0-FIX-QUEUE.md Q99, RL8's x-04 line; J480; x-02 note 24; C-0464).
 // The runner gives every stage its registered view, `tableView(TABLE_IDS, [s6Table()])` by default or the view the run
 // is handed (runner.ts, M0-x-02 S3). The base's own readers take that view too: the ground arena's frame (`baseArena`'s
-// default is the registered view, and `runBase` hands it the run's), and S6 with its sited features (`baseS6Input` passes
-// `ctx.tables` to S6's input and to `siteFeatures`). The cells are the same in the bare and the registered view, so no
-// output moves (the census, C-0464); the readers are observed here by wrapping `siteFrame` (the frame's one reader of
-// the view) and M0-e-04's `s6Stage` / `siteFeatures`, each recording the view it was handed.
+// default is the registered view, and `runBase` hands it the run's), S6 with its sited features (`baseS6Input` passes
+// `ctx.tables` to S6's input and to `siteFeatures`), and the fields' first pass. The cells are the same in the bare and
+// the registered view, so no output moves (the census, C-0464); the readers are observed here by wrapping `siteFrame`
+// (the frame's one reader of the view), M0-e-04's `s6Stage` / `siteFeatures` and M0-e-05's `fieldsPass1`, each recording
+// the view it was handed.
 import { describe, expect, it, vi } from 'vitest';
 import type { TableView } from '@plat/tables';
 
-const seen = vi.hoisted(() => ({ frame: [] as unknown[], s6: [] as unknown[], features: [] as unknown[] }));
+const seen = vi.hoisted(() => ({ frame: [] as unknown[], s6: [] as unknown[], features: [] as unknown[], fields: [] as unknown[] }));
 
 vi.mock('@plat/site', async (importOriginal) => {
   const orig = await importOriginal<typeof import('@plat/site')>();
@@ -42,6 +43,17 @@ vi.mock('../../../src/districts/stage.js', async (importOriginal) => {
   };
 });
 
+vi.mock('../../../src/fields/pass1.js', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('../../../src/fields/pass1.js')>();
+  return {
+    ...orig,
+    fieldsPass1: (...args: Parameters<typeof orig.fieldsPass1>) => {
+      seen.fields.push(args[2]);
+      return orig.fieldsPass1(...args);
+    },
+  };
+});
+
 const { TABLE_IDS, tableView } = await import('@plat/tables');
 const { baseArena, FLAT_BLUEPRINT, runBase, s6Table } = await import('../../../src/index.js');
 
@@ -53,6 +65,7 @@ const reset = (): void => {
   seen.frame.length = 0;
   seen.s6.length = 0;
   seen.features.length = 0;
+  seen.fields.length = 0;
 };
 
 describe('the base reads the run\'s one tables view (Q99, J480; x-04 S2, C-0464)', () => {
@@ -69,24 +82,26 @@ describe('the base reads the run\'s one tables view (Q99, J480; x-04 S2, C-0464)
     expect(seen.frame[0]).toBe(BARE);
   });
 
-  it("runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages", { timeout: 900_000 }, () => {
+  it("runBase with no view: the arena, S6, its sited features and the fields' first pass read the registered view the runner gives the stages", { timeout: 900_000 }, () => {
     reset();
     const { report } = runBase(BP, 1, { kind: 'all' });
     expect(report.bugs).toEqual([]);
     expect(seen.s6).toHaveLength(1);
     expect(seen.features).toHaveLength(1);
+    expect(seen.fields).toHaveLength(1);
     expect(seen.frame.length).toBeGreaterThan(0);
-    for (const v of [...seen.frame, ...seen.s6, ...seen.features]) expect(hashOf(v)).toBe(hashOf(REGISTERED));
+    for (const v of [...seen.frame, ...seen.s6, ...seen.features, ...seen.fields]) expect(hashOf(v)).toBe(hashOf(REGISTERED));
   });
 
-  it('runBase handed a view: the arena, S6 and its sited features read that very view', { timeout: 900_000 }, () => {
+  it("runBase handed a view: the arena, S6, its sited features and the fields' first pass read that very view", { timeout: 900_000 }, () => {
     const given = tableView(TABLE_IDS, [s6Table()]);
     reset();
     const { report } = runBase(BP, 1, { kind: 'all' }, { tables: given });
     expect(report.bugs).toEqual([]);
     expect(seen.s6).toHaveLength(1);
     expect(seen.features).toHaveLength(1);
+    expect(seen.fields).toHaveLength(1);
     expect(seen.frame.length).toBeGreaterThan(0);
-    for (const v of [...seen.frame, ...seen.s6, ...seen.features]) expect(v).toBe(given);
+    for (const v of [...seen.frame, ...seen.s6, ...seen.features, ...seen.fields]) expect(v).toBe(given);
   });
 });

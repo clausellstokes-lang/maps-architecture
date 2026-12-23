@@ -2,12 +2,14 @@
 // StageContext (C-0123's pattern) — and S1 (1)'s heightfield mechanism (§4.2 S1 (1)): the stream it draws (`terrain.noise`
 // on the town root's key, §6.1), two runs byte-identical and another seed another terrain, the frame law, the record's
 // fields, the relief class's amplitude, the fine octave inside the frame only, and the refusals.
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { CONCERNS, fbm, noiseStream, streamFromKey } from '@plat/kernel';
-import { generatedLifecycle as modelLifecycle, type Terrain } from '@plat/model';
+import { generatedLifecycle, type Terrain } from '@plat/model';
 import { BASE_WAVELENGTH_M, baseTerrain, buildTerrain, flatTerrain, GROUND_KEY, heightGrid, siteFrame, TERRAIN_ID, TOWN_ROOT, type TerrainBlueprint } from '../../src/terrain/index.js';
 import { rungProfile } from '@plat/tables';
-import { generatedLifecycle } from '../../src/terrain/heightfield.js';
 import { extremes, frame, noiseFor, paramsOf, pt, siteContext, TABLES, terrainOf } from './support.js';
 
 const BP: TerrainBlueprint = {
@@ -63,7 +65,7 @@ describe('baseTerrain.terrain(bp, ctx, k) (§4.12)', { timeout: 60_000 }, () => 
     expect(t.reliefLimitCm).toBe(1_000_000);
     expect(t.wind).toEqual({ bearingCdeg: 27000, strength: 0.4 });
     expect(t.features).toEqual([{ kind: 'hill', at: { x: 0, y: 0 } }]);
-    expect(t.lifecycle).toEqual(modelLifecycle(3)); // the whole stamp on this path, its existence and flags too
+    expect(t.lifecycle).toEqual(generatedLifecycle(3)); // the whole stamp on this path, its existence and flags too
     const calm = run(5, { size: {}, site: { relief: 'plain' } }).t;
     expect(calm.wind).toEqual({ bearingCdeg: 0, strength: 0 });
     expect(calm.datumCm).toBe(0);
@@ -113,10 +115,8 @@ describe('baseTerrain.terrain(bp, ctx, k) (§4.12)', { timeout: 60_000 }, () => 
     }
   });
 
-  it("stamps the record with @plat/model's one lifecycle builder: the same function, −0 written as 0, an unlawful epoch thrown", () => {
-    // Hardening S2, Q87: heightfield.ts's hand-written copy gave way to @plat/model's `generatedLifecycle`; the file-level
-    // name the sibling folders import by path is that very function, and both raw doors and the stage stamp through it.
-    expect(generatedLifecycle).toBe(modelLifecycle);
+  it("stamps the record with @plat/model's one lifecycle builder: −0 written as 0, an unlawful epoch thrown", () => {
+    // Hardening S2, Q87: both raw doors and the stage stamp through `@plat/model`'s `generatedLifecycle`.
     const z = run(5, { size: {}, site: { relief: 'plain' } }, 'TOWN', -0).t;
     expect(Object.is(z.lifecycle.since.epoch, 0)).toBe(true);
     const f = frame(0.2);
@@ -140,7 +140,49 @@ describe('baseTerrain.terrain(bp, ctx, k) (§4.12)', { timeout: 60_000 }, () => 
     }
     // The largest whole epoch the builder takes still stamps through the raw door (the stage's stream takes a u32).
     const top = flatTerrain({ id: 'terrain:f', key: GROUND_KEY, frame: f, params: p, epoch: 2 ** 53 - 1 }, 300);
-    expect(top.ok && top.value.lifecycle).toEqual(modelLifecycle(2 ** 53 - 1));
+    expect(top.ok && top.value.lifecycle).toEqual(generatedLifecycle(2 ** 53 - 1));
+  });
+});
+
+describe("@plat/model's lifecycle builder has one door", () => {
+  const SITE_SRC = fileURLToPath(new URL('../../src/', import.meta.url));
+  const NAME = 'generatedLifecycle';
+  /** The export statements of a source that give out `NAME`: a declaration, a list or a rename, or `@plat/model` whole. */
+  const exportsName = (text: string): string[] => {
+    const sf = ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true);
+    return sf.statements.filter((s) => {
+      if (ts.isExportDeclaration(s)) {
+        if (s.exportClause === undefined) return s.moduleSpecifier !== undefined && ts.isStringLiteral(s.moduleSpecifier) && s.moduleSpecifier.text === '@plat/model';
+        return ts.isNamedExports(s.exportClause) && s.exportClause.elements.some((e) => e.name.text === NAME || e.propertyName?.text === NAME);
+      }
+      if (!ts.canHaveModifiers(s) || ts.getModifiers(s)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword) !== true) return false;
+      if (ts.isFunctionDeclaration(s)) return s.name?.text === NAME;
+      return ts.isVariableStatement(s) && s.declarationList.declarations.some((d) => d.name.getText(sf) === NAME || d.initializer?.getText(sf) === NAME);
+    }).map((s) => s.getText(sf));
+  };
+
+  it('no file of packages/site/src exports it: whoever stamps a record imports it from @plat/model', () => {
+    const files = readdirSync(SITE_SRC, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).sort();
+    const texts = files.map((f) => ({ f, text: readFileSync(`${SITE_SRC}${f}`, 'utf8') }));
+    expect(texts.flatMap(({ f, text }) => exportsName(text).map((s) => `${f}: ${s}`))).toEqual([]);
+    // the reading is not empty: the three files that stamp a record import the name, each from @plat/model
+    const users = texts.filter(({ text }) => text.includes(`${NAME}(`));
+    expect(users.map(({ f }) => f)).toEqual(['hydro/strategy.ts', 'terrain/heightfield.ts', 'water/faces.ts']);
+    for (const { f, text } of users) expect(text, f).toMatch(/^import \{[^}]*\bgeneratedLifecycle\b[^}]*\} from '@plat\/model';$/m);
+  });
+
+  it('the reading sees a planted export in each form, and no import or mention', () => {
+    for (const planted of [
+      `export { ${NAME} };`,
+      `export { ${NAME} } from '@plat/model';`,
+      `export { ${NAME} as stampOf } from '@plat/model';`,
+      `export { stamp as ${NAME} };`,
+      `export function ${NAME}(epoch: number) { return epoch; }`,
+      `export const ${NAME} = (epoch: number) => epoch;`,
+      `export const stampOf = ${NAME};`,
+      "export * from '@plat/model';",
+    ]) expect(exportsName(`const a = 1;\n${planted}\n`), planted).toEqual([planted]);
+    expect(exportsName(`import { ${NAME} } from '@plat/model';\n// export { ${NAME} };\nexport const a = ${NAME}(0);\nexport * from './types.js';\n`)).toEqual([]);
   });
 });
 

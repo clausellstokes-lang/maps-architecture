@@ -9,10 +9,9 @@
 // inlet rung, the concern's default cap): an attempt ≥ 1 draws the inlet's shift along its edge first, then every
 // trace draws its knots' two uniforms per ordinal, the river's first, its tributaries' after it on the same stream.
 import { CONCERNS, dmath, err, keyText, ok, ratio, STAGES, type KernelResult, type Stream, type Warning } from '@plat/kernel';
-import type { Cm, CmArray, HydroGrid, Id, PointCm, StageContext, Terrain, WaterBody, WaterSet } from '@plat/model';
+import { generatedLifecycle, type Cm, type CmArray, type HydroGrid, type Id, type PointCm, type StageContext, type Terrain, type WaterBody, type WaterSet } from '@plat/model';
 import type { BaseRung } from '@plat/tables';
 import { arenaReach, cellCentre, hydroGridOver } from '../terrain/grid.js';
-import { generatedLifecycle } from '../terrain/heightfield.js';
 import { RAD_PER_CDEG } from '../terrain/primitives.js';
 import { isBaseRung, siteFrame, TOWN_ROOT } from '../terrain/strategy.js';
 import type { SiteEnv } from '../terrain/types.js';

@@ -170,7 +170,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
   const spec = { ...SPEC, tokens: [TOKEN, 'plox'] };
 
   it('an entry silences exactly its hit: the other token hit stays and fails the run', () => {
-    const root = tree(files, syntheticList(spec), [{ check: 'token', text: 'ZÉBRUM', reason: 'an invented word of our own' }]);
+    const root = tree(files, syntheticList(spec), [{ check: 'token', file: 'packages/kernel/src/a.ts', text: 'ZÉBRUM', reason: 'an invented word of our own' }]);
     const r = scan(root);
     expect(r.code).toBe(1);
     expect(r.report?.counts.allowed).toBe(1);
@@ -186,13 +186,13 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
 
   it('an entry for every hit, each by its exact text, passes the run (exit 0) and every entry is used', () => {
     const entries = [
-      { check: 'token', text: TOKEN, reason: 'r1' },
+      { check: 'token', file: 'packages/kernel/src/a.ts', text: TOKEN, reason: 'r1' },
       { check: 'token', text: 'plox', reason: 'r2', file: 'packages/model/src/b.ts' },
-      { check: 'trigram', text: RUN8.join(' '), reason: 'r3' },
-      { check: 'colour', text: `#${COLOUR.toUpperCase()}`, reason: 'r4' },
-      { check: 'file', text: 'docs/digest/d.bin', reason: 'r5' },
-      { check: 'list', text: WORDS.slice(0, 5).join(', '), reason: 'r6' },
-      { check: 'colour', text: `0x${COLOUR2}`, reason: 'r7' }, // the 0x form (K6-10)
+      { check: 'trigram', text: RUN8.join(' '), reason: 'r3', file: 'packages/kernel/src/a.ts' },
+      { check: 'colour', text: `#${COLOUR.toUpperCase()}`, reason: 'r4', file: 'packages/kernel/src/a.ts' },
+      { check: 'file', text: 'docs/digest/d.bin', reason: 'r5', file: 'docs/digest/d.bin' },
+      { check: 'list', text: WORDS.slice(0, 5).join(', '), reason: 'r6', file: 'docs/digest/e.md', lists: [41] },
+      { check: 'colour', text: `0x${COLOUR2}`, reason: 'r7', file: 'packages/model/src/c.ts' }, // the 0x form (K6-10)
     ];
     const r = scan(tree({ ...files, 'packages/model/src/c.ts': `const c = '#${COLOUR2.toUpperCase()}';\n` }, syntheticList({ ...spec, colours: [COLOUR, COLOUR2] }), entries));
     expect(r.code).toBe(0);
@@ -202,12 +202,12 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
 
   it('an entry of another check, another file, an altered run or four of the five words silences nothing', () => {
     const entries = [
-      { check: 'trigram', text: `${TOKEN} a b c d`, reason: 'wrong check' },
+      { check: 'trigram', text: `${TOKEN} a b c d`, reason: 'wrong check', file: 'packages/kernel/src/a.ts' },
       { check: 'token', text: 'plox', reason: 'wrong file', file: 'packages/kernel/src/a.ts' },
-      { check: 'trigram', text: RUN8.slice(0, 7).concat(['zzz']).join(' '), reason: 'not the run' },
-      { check: 'list', text: WORDS.slice(0, 4).concat(['other']).join(' '), reason: 'not the words' },
-      { check: 'colour', text: 'c0ffe4', reason: 'another colour' },
-      { check: 'file', text: 'docs/digest/e.md', reason: 'another file' },
+      { check: 'trigram', text: RUN8.slice(0, 7).concat(['zzz']).join(' '), reason: 'not the run', file: 'packages/kernel/src/a.ts' },
+      { check: 'list', text: WORDS.slice(0, 4).concat(['other']).join(' '), reason: 'not the words', file: 'docs/digest/e.md', lists: [41] },
+      { check: 'colour', text: 'c0ffe4', reason: 'another colour', file: 'packages/kernel/src/a.ts' },
+      { check: 'file', text: 'docs/digest/e.md', reason: 'another file', file: 'docs/digest/e.md' },
     ];
     const r = scan(tree(files, syntheticList(spec), entries));
     expect(r.code).toBe(1);
@@ -227,56 +227,56 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
         name: 'sub-run',
         files: { 'docs/digest/a.md': `// ${RUN6.join(' ')}\n` },
         spec: { trigrams: windows6 },
-        miss: { check: 'trigram', text: RUN6.slice(0, 5).join(' '), reason: 'the first five of six' },
-        exact: { check: 'trigram', text: RUN6.join(' '), reason: 'the run' },
+        miss: { check: 'trigram', text: RUN6.slice(0, 5).join(' '), reason: 'the first five of six', file: 'docs/digest/a.md' },
+        exact: { check: 'trigram', text: RUN6.join(' '), reason: 'the run', file: 'docs/digest/a.md' },
         check: 'trigram',
       },
       {
         name: 'super-run',
         files: { 'docs/digest/a.md': `// ${RUN.join(' ')}\n` },
         spec: { trigrams: RUN_WINDOWS },
-        miss: { check: 'trigram', text: RUN6.join(' '), reason: 'six tokens holding the five' },
-        exact: { check: 'trigram', text: RUN.join(' '), reason: 'the run' },
+        miss: { check: 'trigram', text: RUN6.join(' '), reason: 'six tokens holding the five', file: 'docs/digest/a.md' },
+        exact: { check: 'trigram', text: RUN.join(' '), reason: 'the run', file: 'docs/digest/a.md' },
         check: 'trigram',
       },
       {
         name: 'sub-token',
         files: { 'packages/kernel/src/a.ts': `const s = '${TOKEN}x';\n` },
         spec: { tokens: [`${TOKEN}x`] },
-        miss: { check: 'token', text: TOKEN, reason: 'a part of the token' },
-        exact: { check: 'token', text: `${TOKEN}x`, reason: 'the token' },
+        miss: { check: 'token', text: TOKEN, reason: 'a part of the token', file: 'packages/kernel/src/a.ts' },
+        exact: { check: 'token', text: `${TOKEN}x`, reason: 'the token', file: 'packages/kernel/src/a.ts' },
         check: 'token',
       },
       {
         name: 'super-token',
         files: { 'packages/kernel/src/a.ts': `const s = '${TOKEN}';\n` },
         spec: { tokens: [TOKEN] },
-        miss: { check: 'token', text: `${TOKEN}x`, reason: 'a token holding the listed one' },
-        exact: { check: 'token', text: TOKEN, reason: 'the token' },
+        miss: { check: 'token', text: `${TOKEN}x`, reason: 'a token holding the listed one', file: 'packages/kernel/src/a.ts' },
+        exact: { check: 'token', text: TOKEN, reason: 'the token', file: 'packages/kernel/src/a.ts' },
         check: 'token',
       },
       {
         name: 'suffix sub-run',
         files: { 'docs/digest/a.md': `// ${RUN6.join(' ')}\n` },
         spec: { trigrams: windows6 },
-        miss: { check: 'trigram', text: RUN6.slice(1).join(' '), reason: 'the last five of six' },
-        exact: { check: 'trigram', text: RUN6.map((t) => t.toUpperCase()).join(', '), reason: 'the run, upper-cased with punctuation' },
+        miss: { check: 'trigram', text: RUN6.slice(1).join(' '), reason: 'the last five of six', file: 'docs/digest/a.md' },
+        exact: { check: 'trigram', text: RUN6.map((t) => t.toUpperCase()).join(', '), reason: 'the run, upper-cased with punctuation', file: 'docs/digest/a.md' },
         check: 'trigram',
       },
       {
         name: 'reversed run',
         files: { 'docs/digest/a.md': `// ${RUN.join(' ')}\n` },
         spec: { trigrams: RUN_WINDOWS },
-        miss: { check: 'trigram', text: [...RUN].reverse().join(' '), reason: 'the run reversed' },
-        exact: { check: 'trigram', text: RUN.join(' '), reason: 'the run' },
+        miss: { check: 'trigram', text: [...RUN].reverse().join(' '), reason: 'the run reversed', file: 'docs/digest/a.md' },
+        exact: { check: 'trigram', text: RUN.join(' '), reason: 'the run', file: 'docs/digest/a.md' },
         check: 'trigram',
       },
       {
         name: 'file by path suffix',
         files: { 'docs/digest/d.bin': FILE_BYTES },
         spec: { files: [FILE_BYTES] },
-        miss: { check: 'file', text: 'd.bin', reason: 'the file name alone' },
-        exact: { check: 'file', text: 'docs/digest/d.bin', reason: 'the file' },
+        miss: { check: 'file', text: 'd.bin', reason: 'the file name alone', file: 'docs/digest/d.bin' },
+        exact: { check: 'file', text: 'docs/digest/d.bin', reason: 'the file', file: 'docs/digest/d.bin' },
         check: 'file',
       },
       {
@@ -301,7 +301,7 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
   });
 
   it('a malformed entry stops the scan naming the allow file and the entry; so does a missing allow file', () => {
-    const noReason = scan(tree(files, syntheticList(spec), [{ check: 'token', text: TOKEN, reason: ' ' }]));
+    const noReason = scan(tree(files, syntheticList(spec), [{ check: 'token', file: 'packages/kernel/src/a.ts', text: TOKEN, reason: ' ' }]));
     expect(noReason.code).toBe(2);
     expect(noReason.lines.join('\n')).toContain('packages/testkit/baselines/denylist-allow.json: entry 0: a written reason is required');
     expect(noReason.report).toBeUndefined();
@@ -309,17 +309,55 @@ describe('allow entries (§17.1 (5): a hit fails unless a reviewed allow entry w
     expect(missing.code).toBe(2);
     expect(missing.lines.join('\n')).toContain('denylist-allow.json: missing file');
     expect(() => allowsFrom({}, 'f')).toThrow(ScanStop);
-    expect(() => allowsFrom([{ check: 'tokens', text: 'a', reason: 'b' }], 'f')).toThrow(/entry 0: check is not one of/);
-    expect(() => allowsFrom([{ check: 'token', text: 'two words', reason: 'b' }], 'f')).toThrow(/one token/);
-    expect(() => allowsFrom([{ check: 'trigram', text: 'a b c d', reason: 'b' }], 'f')).toThrow(/five or more tokens/);
-    expect(() => allowsFrom([{ check: 'list', text: 'alpha beta gamma delta', reason: 'b' }], 'f')).toThrow(/five or more words/);
-    expect(() => allowsFrom([{ check: 'colour', text: '#12345', reason: 'b' }], 'f')).toThrow(/six hex digits/);
-    expect(() => allowsFrom([{ check: 'token', text: 'a', reason: 'b', extra: 1 }], 'f')).toThrow(/unknown member extra/);
+    expect(() => allowsFrom([{ file: 'x.ts', check: 'tokens', text: 'a', reason: 'b' }], 'f')).toThrow(/entry 0: check is not one of/);
+    expect(() => allowsFrom([{ file: 'x.ts', check: 'token', text: 'two words', reason: 'b' }], 'f')).toThrow(/one token/);
+    expect(() => allowsFrom([{ file: 'x.ts', check: 'trigram', text: 'a b c d', reason: 'b' }], 'f')).toThrow(/five or more tokens/);
+    expect(() => allowsFrom([{ file: 'x.ts', lists: [1], check: 'list', text: 'alpha beta gamma delta', reason: 'b' }], 'f')).toThrow(/five or more words/);
+    expect(() => allowsFrom([{ file: 'x.ts', check: 'colour', text: '#12345', reason: 'b' }], 'f')).toThrow(/six hex digits/);
+    expect(() => allowsFrom([{ file: 'x.ts', check: 'token', text: 'a', reason: 'b', extra: 1 }], 'f')).toThrow(/unknown member extra/);
   });
 
-  it("the committed denylist-allow.json is a valid allow file, each entry with a written reason (M0-k-06 creates it [] for M0-k-07's review)", () => {
+  // K7-8, K7-10: an entry names what it was read for
+  it('an entry without a file, or a list entry without the numbers of its lists, stops the scan and is named', () => {
+    const good = [
+      { check: 'token', file: 'x.ts', text: 'a', reason: 'b' },
+      { check: 'trigram', file: 'x.ts', text: 'a b c d e', reason: 'b' },
+      { check: 'colour', file: 'x.ts', text: '#123456', reason: 'b' },
+      { check: 'file', file: 'x.ts', text: 'x.ts', reason: 'b' },
+      { check: 'list', file: 'x.ts', lists: [0, 41], text: 'alpha beta gamma delta epsilon', reason: 'b' },
+    ];
+    expect(allowsFrom(good, 'f').map((a) => [a.file, [...a.lists]])).toEqual([['x.ts', []], ['x.ts', []], ['x.ts', []], ['x.ts', []], ['x.ts', [0, 41]]]);
+    good.forEach((e, k) => {
+      for (const file of [undefined, '', 7]) expect(() => allowsFrom(good.map((g, m) => (m === k ? { ...e, file } : g)), 'f'), `${e.check}, file ${String(file)}`).toThrow(`scan stopped: f: entry ${k}: file is missing or not a path relative to plat/`);
+    });
+    for (const lists of [undefined, [], [41, 41], ['41'], [4.5], [-1], 41]) expect(() => allowsFrom([{ ...good[4], lists }], 'f'), JSON.stringify(lists)).toThrow(/entry 0: a list entry names in lists the numbers of the lists it was reviewed for, each once/);
+    expect(() => allowsFrom([{ ...good[0], lists: [41] }], 'f')).toThrow(/entry 0: lists belongs to a list entry/);
+    const root = scan(tree(files, syntheticList(spec), [{ check: 'token', text: TOKEN, reason: 'no file' }]));
+    expect([root.code, root.report]).toEqual([2, undefined]);
+    expect(root.lines.join('\n')).toContain('packages/testkit/baselines/denylist-allow.json: entry 0: file is missing');
+  });
+
+  it("a list entry allows the lists it was reviewed for: a later column of the same file, all of its words in the entry's text, that follows another list is unreviewed", () => {
+    const other = ['hulmet', 'jostrin', 'kevrald', 'lumpique', 'nastrel'];
+    const REL = 'packages/kernel/src/a.ts';
+    const col = (name: string, words: readonly string[]): string => `const ${name} = [\n${words.map((x) => `  '${x}',`).join('\n')}\n];\n`;
+    const body = { [REL]: `${col('a', WORDS.slice(0, 5))}${col('b', other)}` };
+    const lists = syntheticList({ lists: [{ id: 41, words: WORDS }, { id: 42, words: other }] });
+    const entry = { check: 'list', file: REL, text: [...WORDS, ...other].join(' '), reason: 'the words of both columns' };
+    const one = scan(tree(body, lists, [{ ...entry, lists: [41] }]));
+    expect([one.code, one.report?.counts.list, one.report?.counts.allowed, one.report?.unusedAllow]).toEqual([1, 2, 1, []]);
+    expect(open(one)).toEqual([{ file: REL, line: 9, check: 'list', where: 'column', list: 42 }]);
+    // the control: reviewed for both numbers, both are allowed; for a third alone, neither
+    const both = scan(tree(body, lists, [{ ...entry, lists: [41, 42] }]));
+    expect([both.code, both.report?.counts.allowed]).toEqual([0, 2]);
+    const third = scan(tree(body, lists, [{ ...entry, lists: [43] }]));
+    expect([third.code, third.report?.counts.allowed, third.report?.unusedAllow]).toEqual([1, 0, [0]]);
+  });
+
+  it("the committed denylist-allow.json is a valid allow file, each entry with its file, a written reason and, for a list, the numbers it was reviewed for (M0-k-06 creates it [] for M0-k-07's review)", () => {
     const text = readFileSync(join(import.meta.dirname, '../../baselines/denylist-allow.json'), 'utf8');
-    expect(() => allowsFrom(JSON.parse(text), 'denylist-allow.json')).not.toThrow();
+    const all = allowsFrom(JSON.parse(text), 'denylist-allow.json');
+    expect(all.filter((a) => a.file === '' || (a.check === 'list') !== (a.lists.size > 0)).map((a) => a.index)).toEqual([]);
   });
 });
 
@@ -502,7 +540,7 @@ describe('the 3-gram run by place (hardening round S2, Q218): a source place nee
     const body = { [rel]: `// ${eight.join(' ')}\n` };
     const list = syntheticList({ trigrams: windowsOf(eight) });
     const withEntry = (text: string): (number | undefined)[] => {
-      const r = scan(tree(body, list, [{ check: 'trigram', text, reason: 'r' }]));
+      const r = scan(tree(body, list, [{ check: 'trigram', file: rel, text, reason: 'r' }]));
       return [r.code, r.report?.counts.trigram, r.report?.counts.allowed];
     };
     expect(withEntry(eight.join(' '))).toEqual([0, 1, 1]);
@@ -754,6 +792,46 @@ describe('the columns of an enum, a union type and an interface (N-s2-2)', () =>
       ["a class's fields", rows('class C {', (x, k) => `m${k} = '${x}';`, '}')],
       ["a class's fields after an enum", rows('enum E { A = 1 }\nclass C {', (x, k) => `m${k} = '${x}';`, '}')],
       ["a class's fields after an interface", rows('interface I { a: 1 }\nclass C {', (x, k) => `m${k} = '${x}';`, '}')],
+    ];
+    for (const [name, body] of none) expect([name, hits(body)]).toEqual([name, []]);
+  });
+
+  // K7-4: one layout for each guard of the reading, beside a control that gives no column. A layout that must give none
+  // stands beside the like one that gives a column, so neither is empty.
+  it('the guards of the reading, each by its layout: a type literal after keyof, a template with a substitution, a word that opens no enum, a default outside an enum', () => {
+    const cases: [string, string, (string | number)[][]][] = [
+      ["keyof { … } in an interface's generics", rows('interface I<T extends keyof { a: 1 }> {', (x) => `'${x}': T;`, '}'), column(2)],
+      ['the same names in a class', rows('class C<T extends keyof { a: 1 }> {', (x) => `'${x}': T;`, '}'), []],
+      ["a union going on after a template's substitution", rows('type T =', (x, k) => (k === 0 ? `| \`\${number}${x}\`` : `| '${x}'`), ';'), column(2)],
+      ['a type between the same members', rows('type T =', (x, k) => (k === 0 ? `| \`\${number}${x}\` | number` : `| '${x}'`), ';'), []],
+      ['a template whose substitutions are strings', `const s = \`${w[0]}\n\${'${w[1]}'}\n${w[2]}\n\${'${w[3]}'}\n${w[4]}\`;\n`, []],
+      ['the same strings joined by bars', `type T =\n  \`${w[0]}\` |\n  '${w[1]}' |\n  \`${w[2]}\` |\n  '${w[3]}' |\n  \`${w[4]}\`;\n`, column(2)],
+      ['a class after enum and interface as property names', rows('const o = { enum: 1 };\nclass C {', (x) => `'${x}' = 1;`, '}'), []],
+      ['a class after interface as a property name', rows('const o = { interface: 1 };\nclass C {', (x) => `'${x}' = 1;`, '}'), []],
+      ['the same names in an enum', rows('const o = { interface: 1 };\nenum E {', (x) => `'${x}' = 1,`, '}'), column(3)],
+      ["a pattern's keys and defaults beside an enum", `enum E {\n  A = 1,\n}\nfunction f({\n  '${w[0]}': a,\n  '${w[1]}': b,\n  c = '${w[2]}',\n  d = '${w[3]}',\n  e = '${w[4]}',\n}) {}\n`, column(5)],
+      ["the same names and values in an enum", `enum E {\n  '${w[0]}' = 1,\n  '${w[1]}' = 2,\n  C = '${w[2]}',\n  D = '${w[3]}',\n  F = '${w[4]}',\n}\n`, []],
+    ];
+    for (const [name, body, want] of cases) expect([name, hits(body)]).toEqual([name, want]);
+  });
+
+  // K7-6: a line end closes an interface member
+  it("an interface's quoted names written without semicolons are one column, and a type that goes on over a line end stays its member's", () => {
+    const layouts: [string, string][] = [
+      ['a word for a type', rows('interface I {', (x) => `'${x}': number`, '}')],
+      ['a literal, an array, a type literal, a function and a type argument', rows('export interface I<T> {', (x, k) => `'${x}'${k === 3 ? '?' : ''}: ${['7', 'T[]', '{ a: 1 }', '(a: 1) => (1)', 'Set<T>'][k]}`, '}')],
+      ['a comment after the type', rows('interface I {', (x, k) => `'${x}': T // m${k}`, '}')],
+      ['a blank line and a block comment between', rows('interface I {', (x) => `'${x}': T\n\n  /* m\n   */`, '}')],
+    ];
+    for (const [name, body] of layouts) for (const src of [body, body.replaceAll('\n', '\r\n')]) expect([name, hits(src)]).toEqual([name, column(2)]);
+    // three names, and two literals in the last one's type past a line end: read as names they would be the fourth and the fifth
+    const last = (type: string): string => `interface I {\n  '${w[0]}': T\n  '${w[1]}': T\n  '${w[2]}': ${type}\n}\n`;
+    const two = `'${w[3]}' | '${w[4]}'`;
+    const none: [string, string][] = [
+      ...['T\n    | $', 'T\n    & $', '(a: 1)\n    => $', 'T extends 1\n    ? $ : 2', 'A\n    .B<$>', '\n    $', 'T |\n    $', '(a: 1) =>\n    $'].map((t): [string, string] => [t, last(t.replace('$', two))]),
+      ...['extends', 'keyof', 'typeof', 'readonly', 'unique', 'infer', 'new', 'is', 'asserts', 'abstract'].map((k): [string, string] => [k, last(`T ${k}\n    ${two}`)]),
+      ['an object literal, whose value goes on after a line end', `const o = {\n  '${w[0]}': 1,\n  '${w[1]}': 1,\n  '${w[2]}': x\n    + '${w[3]}' + '${w[4]}',\n};\n`],
+      ['the same names in a class', rows('class C {', (x) => `'${x}': number`, '}')],
     ];
     for (const [name, body] of none) expect([name, hits(body)]).toEqual([name, []]);
   });

@@ -53,7 +53,8 @@ describe('the lattice (§4.3, §3.4 hexLattice)', () => {
     expect(L.cellAreaCm2).toBeCloseTo(2500 * 2500 * Math.sqrt(3) / 2, 6);
   });
 
-  it('on flat ground away from the plaza each edge costs its length; the graph is symmetric', () => {
+  // Its limit is about ten times the slowest run measured (7 s, a slow container), so a busy machine turns nothing red.
+  it('on flat ground away from the plaza each edge costs its length; the graph is symmetric', { timeout: 60_000 }, () => {
     for (const [u, v, w, len] of edges(L)) {
       if (w === Infinity) continue;
       expect(w).toBe(len);
@@ -64,7 +65,8 @@ describe('the lattice (§4.3, §3.4 hexLattice)', () => {
     expect(L.minCostPerCm).toBe(1);
   });
 
-  it('the plaza is impassable inside and reached only at its attach nodes', () => {
+  // The same limit for the same reason: it runs four fifths as long as the case above.
+  it('the plaza is impassable inside and reached only at its attach nodes', { timeout: 60_000 }, () => {
     const ring = L.costs.reservations[0].ring;
     expect(L.reservedNodes.length).toBeGreaterThan(0);
     for (const i of L.reservedNodes) {
