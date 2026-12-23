@@ -22,7 +22,7 @@
    "session": "session_01FE9mEuKxqRDPfemzh7agh4",
    "branch": "wip/child-c02s7b",
    "created": "2026-12-22T15:46:17Z",
-   "round": "MERGED: M0-c-02 S7, M0-c-04 S7 (J820: leg M0-e-06 S5 moved to EP; resumed from child EC)",
+   "round": "leg 2: M0-c-04 S7 on wip/child-c02s7b (leg 1, M0-c-02 S7, is landed: bd7c883a, the 114th)",
    "lanes": [
     "build/M0-c-02-fix-s7",
     "check/M0-c-02-close-s7",
@@ -512,6 +512,16 @@
    "created": "2026-12-23T02:40Z",
    "round": "SPEC: the cause of Q280 is found (Q244: each main road cut into the strip twice); makes the merged round M0-c-01 S7 then M0-c-02 S8 ready to bind, with two lines more; docs/validation/spec-strips-2026-12-23/, docs/validation/spec-c02-s8-2026-12-22/; base 4d12cfc1",
    "lanes": []
+  },
+  {
+   "letter": "GA",
+   "session": "session_01FE9mEtqy659CqESvLaKXUs",
+   "branch": "wip/child-notes-rows-2",
+   "created": "2026-12-23T03:14Z",
+   "round": "batch session/notes-rows-2: eleven small edits (docs/validation/m0-remaining-2026-12-22/batch-3.md), on 7812b823, checker fable",
+   "lanes": [
+    "session/notes-rows-2"
+   ]
   }
  ],
  "runs": [
@@ -669,7 +679,7 @@
    "name": "G14",
    "session": "session_01FE9mEtzeEAqEVqaZMLFBuP",
    "what": "gate main4-p1of2 of e3537513 (landings 110 to 112, batch s1-speed-1)",
-   "state": "running since 01:27Z 2026-12-23"
+   "state": "done: read 03:20Z, declared reds only (Q152, the canary, J176); archived"
   },
   {
    "name": "G15",

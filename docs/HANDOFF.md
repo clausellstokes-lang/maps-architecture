@@ -8,7 +8,7 @@
 
 | child | session | branch | round |
 |---|---|---|---|
-| EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | MERGED: M0-c-02 S7, M0-c-04 S7 (J820: leg M0-e-06 S5 moved to EP; resumed from child EC) |
+| EH | session_01FE9mEuKxqRDPfemzh7agh4 | `wip/child-c02s7b` | leg 2: M0-c-04 S7 on wip/child-c02s7b (leg 1, M0-c-02 S7, is landed: bd7c883a, the 114th) |
 | ES | session_01FE9mEv4USrqwS5SX4sh7mb | `wip/child-b03s9` | MERGED, last leg: M0-b-03 S9 (six lines; one RELATED run over both legs; fable check). M0-x-04 S4 (bc1ed39e) and M0-b-02 S3 (8ae54c8b) are landed |
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05s18` | M0-a-05 S18, the router's residual, seven lines (bound J842 @ 822cfd93); beside it the study of the 91 open cases (M0-a-05 S24) on wip/child-a05residual |
 | EX | session_01FE9mEx98YjCxLdtnQPt98P | `wip/child-e04s7` | M0-e-04 S7 (Q217: the districts' count, the gate wards; bound J835), RUNNING since 20:30Z on its own base a55c9050 = 0dc914fa with S6's two test files (J843); its spec folder and the base half of the measurement stay on wip/child-e04-districts |
@@ -29,6 +29,7 @@
 | FS | session_01FE9mEupVZSsyn6dN9TbqT3 | `wip/child-c05s8` | M0-c-05 S8 (two lines: the trim lets go only what no other street needs, and keeps the half that is the street's own; base 4e76525f; checker fable) |
 | FY | session_01FE9mEvMRfqT6KDcEhQYHAJ | `wip/child-e03s7b` | M0-e-03 S7 (five lines: false crossings of parallel banks, true necks, tips under 1 degree, dropped tributaries, water lost at the map's edge; base 4d12cfc1; checker fable; THE LANDING WAITS for the one change) |
 | FZ | session_01FE9mEvKXp8ixfFmA77yKgq | `wip/child-strips` | SPEC: the cause of Q280 is found (Q244: each main road cut into the strip twice); makes the merged round M0-c-01 S7 then M0-c-02 S8 ready to bind, with two lines more; docs/validation/spec-strips-2026-12-23/, docs/validation/spec-c02-s8-2026-12-22/; base 4d12cfc1 |
+| GA | session_01FE9mEtqy659CqESvLaKXUs | `wip/child-notes-rows-2` | batch session/notes-rows-2: eleven small edits (docs/validation/m0-remaining-2026-12-22/batch-3.md), on 7812b823, checker fable |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
@@ -38,7 +39,6 @@
 | site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
-| G14 | session_01FE9mEtzeEAqEVqaZMLFBuP | gate main4-p1of2 of e3537513 (landings 110 to 112, batch s1-speed-1) | running since 01:27Z 2026-12-23 |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
 
