@@ -1,0 +1,27 @@
+// for each dropped tributary of a T file: rebuild the kernel path and name the segments that meet the earlier body
+import { readFileSync } from 'node:fs';
+import { chainOf, simplifyChain, waterPolygons } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/polygons.ts';
+import { segDist2, area2, insideRings, onRing, outerRing, ringsDist2 } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/geometry.ts';
+import { cleanRing, clearOf, meetsAny, clearRing, isSimple } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/offset.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/spec-wt/plat/packages/kernel/src/index.ts';
+const [file, max, verbose] = process.argv.slice(2); let cnt = 0;
+for (const l of readFileSync(file, 'utf8').trim().split('\n')) { const r = JSON.parse(l); if (!r.ok || r.dropped.length === 0) continue; if (cnt++ >= Number(max)) break;
+  const reach = { x: 80000, y: 80000 }; const all = r.bodies.map((b: any) => ({ ...b, widthProfile: Int32Array.from(b.widthProfile) }));
+  const xs = all.flatMap((b: any) => b.course.map((q: any) => Math.max(Math.abs(q.x), Math.abs(q.y)))); const R = Math.max(...xs); reach.x = reach.y = R;
+  for (const d of r.dropped) { const at = all.findIndex((b: any) => b.id === d.id); if (at < 0) { console.log(r.id, d.id, 'no body'); continue; }
+    const before = waterPolygons(all.slice(0, at), reach, r.est ? { mouth: 'estuary' } : {}); if (!before.ok) { console.log('x'); continue; }
+    const covered = before.value.reaches.flatMap((q) => q.parts.flatMap((p) => p.rings)); const earlier = before.value.reaches.map((q) => q.body);
+    const chain = chainOf(all[at], reach, all.slice(0, at))!; const s = simplifyChain(chain.pts, chain.half);
+    const buf: any = buffer([s.pts], s.half, 'round', 'round'); const clip: any = booleans('intersection', buf.value, [outerRing(reach)], 'nonzero'); const diff: any = booleans('difference', clip.value, covered, 'nonzero');
+    if (!diff.ok) { console.log(r.id, d.id, d.reason, diff.code); continue; }
+    const fixed = (q: any) => onRing(reach, q) || ringsDist2(covered, q) <= 4;
+    console.log(r.id, d.id, d.reason, 'R', R, 'joined', chain.joined, 'endOut', chain.endOut, 'flowTo', all[at].flowTo, 'rings', diff.value.length);
+    const seen: string[] = [];
+    diff.value.forEach((g: any, gi: number) => { const c = cleanRing(g, fixed); if (c === null) return; const A = Math.round(area2(c) / 2e4); if (area2(g) < 0 && Math.abs(area2(c)) < 80000) return;
+      const bad: any[] = []; const n = c.length; const on = c.map((q) => ringsDist2(covered, q) <= 4);
+      for (let i = 0; i < n; i++) { const a = c[i], b = c[(i + 1) % n]; if (on[i] && on[(i + 1) % n]) continue; if (!clearOf([a, b, a] as any, covered)) { } let ok = true; // single-segment form of clearOf
+        const len = Math.hypot(b.x - a.x, b.y - a.y); let p: any = a, q: any = b; if (len <= 10) { if (on[i] || on[(i + 1) % n]) continue; } else { const ux = (b.x - a.x) * 5 / len, uy = (b.y - a.y) * 5 / len; if (on[i]) p = { x: a.x + ux, y: a.y + uy }; if (on[(i + 1) % n]) q = { x: b.x - ux, y: b.y - uy }; }
+        if (meetsAny([p, q], covered, (k) => k === 1)) bad.push({ i, a, b, on: [on[i], on[(i + 1) % n]], da: +Math.sqrt(ringsDist2(covered, a)).toFixed(2), db: +Math.sqrt(ringsDist2(covered, b)).toFixed(2), rawmeet: 0, len: Math.round(len) }); }
+      const rawOn = g.map((q: any) => ringsDist2(covered, q)); 
+      seen.push(`  ring ${gi} n ${g.length}->${n} area ${A} simple ${isSimple(c)} clear ${clearRing(c)} rawClearOf ${clearOf(g, covered)} bad ${bad.length} on ${on.filter(Boolean).length} ${verbose ? JSON.stringify(bad.slice(0, 3)) : ''}`); });
+    console.log(seen.join('\n')); } }

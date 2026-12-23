@@ -1,0 +1,101 @@
+{
+ "kind": "river",
+ "seed": 303,
+ "s": 93.2,
+ "refusals": [],
+ "gatesTotal": 17,
+ "gateVertices": 19,
+ "walls": [
+  {
+   "wall": "enceinte:1",
+   "stage": 1,
+   "runs": 1,
+   "lengthM": 5204,
+   "alongBankM": 102,
+   "ownOtherSideWithin80M": 0,
+   "gates": 7,
+   "waterGates": 0,
+   "roadCrossings": 4,
+   "crossingsWithoutGate": 4,
+   "without": [
+    {
+     "way": "way:0",
+     "cls": "primary",
+     "at": "-35348,64878",
+     "gate": null,
+     "m": 743
+    },
+    {
+     "way": "way:0",
+     "cls": "primary",
+     "at": "-34186,66365",
+     "gate": null,
+     "m": 760
+    },
+    {
+     "way": "way:12",
+     "cls": "primary",
+     "at": "8343,68384",
+     "gate": null,
+     "m": 733
+    },
+    {
+     "way": "way:12",
+     "cls": "primary",
+     "at": "8142,69984",
+     "gate": null,
+     "m": 762
+    }
+   ],
+   "waysCrossingTwice": [
+    "way:0 x2",
+    "way:12 x2"
+   ],
+   "nearestTwoCrossingsM": [
+    16,
+    16,
+    19,
+    19
+   ],
+   "roadOnWallM": 0
+  },
+  {
+   "wall": "enceinte:2",
+   "stage": 2,
+   "runs": 1,
+   "lengthM": 7530,
+   "alongBankM": 1170,
+   "ownOtherSideWithin80M": 1240,
+   "gates": 10,
+   "waterGates": 2,
+   "roadCrossings": 10,
+   "crossingsWithoutGate": 2,
+   "without": [
+    {
+     "way": "way:75",
+     "cls": "primary",
+     "at": "-65184,49525",
+     "gate": null,
+     "m": 704
+    },
+    {
+     "way": "way:75",
+     "cls": "primary",
+     "at": "-61856,58625",
+     "gate": null,
+     "m": 805
+    }
+   ],
+   "waysCrossingTwice": [
+    "way:75 x3"
+   ],
+   "nearestTwoCrossingsM": [
+    97,
+    97,
+    128,
+    318
+   ],
+   "roadOnWallM": 0
+  }
+ ]
+}

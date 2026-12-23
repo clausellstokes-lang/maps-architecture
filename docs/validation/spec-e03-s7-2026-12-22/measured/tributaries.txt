@@ -1,0 +1,8 @@
+tributaries 2 base {"runs":1296,"ok":1296,"refused":102,"empty":6,"retried":1,"estuaryNotSplit":18,"mended":0}
+tributaries 2 round {"runs":1296,"ok":1296,"refused":5,"empty":7,"retried":1,"estuaryNotSplit":12,"mended":96}
+tributaries 3 base {"runs":1296,"ok":1296,"refused":220,"empty":17,"retried":0,"estuaryNotSplit":18,"mended":0}
+tributaries 3 round {"runs":1296,"ok":1296,"refused":38,"empty":18,"retried":0,"estuaryNotSplit":12,"mended":195}
+  newly dropped basin 160 est coarse 3 water:tributary:2 refused meets an earlier body; the kernel's ring: not clear (meets an earlier body)
+  newly dropped bowlR 160 est default 3 water:tributary:2 refused meets an earlier body; the kernel's ring: not clear (near-touch)
+  newly dropped bowlR 200 none coarse 2 water:tributary:2 refused meets an earlier body; the kernel's ring: not clear (near-touch)
+  newly dropped bowlR 200 est coarse 2 water:tributary:2 refused meets an earlier body; the kernel's ring: not clear (near-touch)

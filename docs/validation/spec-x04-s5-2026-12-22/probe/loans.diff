@@ -1,0 +1,218 @@
+--- a/plat/packages/testkit/src/ladders/chain.ts
++++ b/plat/packages/testkit/src/ladders/chain.ts
+@@ -7,8 +7,8 @@
+ // is reached on the real stages in the base's order and lands in their records and the generation report. The
+ // replacements with no option reproduce the registered adapters exactly: the chain test compares the model digest's
+ // root at every stage end (C-0269).
+-import { CONCERNS, err, ok, stageText, type Kernel, type KernelResult, type Seed, type Warning } from '@plat/kernel';
+-import type { Bridge, Scope, Terrain, WaterSet } from '@plat/model';
++import { CONCERNS, err, idOf, ok, outgoing, resolve, roleInfo, rowsOn, stageText, type Kernel, type KernelResult, type Seed, type Warning } from '@plat/kernel';
++import type { Bridge, Junction, Way, Scope, Terrain, WaterSet } from '@plat/model';
+ import {
+   BASE_ORDER,
+   baseArena,
+@@ -121,6 +121,24 @@
+ }
+ 
+ /** The base S4 adapter with S4's options (base.ts's `stageS4` body). */
++/**
++ * The base's `junction-arms` row as a stage built from a registered S4 or S5 with a run of its own reports it: every arm of
++ * every junction has an edge at the junction's one vertex. Written over the kernel's public functions, apart from base.ts's.
++ */
++export function reportJunctionArms(stage: string, ctx: PipelineContext, junctions: readonly Junction[], ways: readonly Way[]): KernelResult<null> {
++  const p = ctx.kernel.plat(GROUND);
++  const spines = new Map(ways.map((w) => [w.id, w.spine]));
++  const bad: string[] = [];
++  for (const j of junctions) {
++    const at = resolve(p, j.vertex, p.key);
++    if (at.view !== 'vertices' || at.vertices.length !== 1) { bad.push(`${j.id} has no vertex of its own`); continue; }
++    const here = new Set(outgoing(p, at.vertices[0]).flatMap((h) => rowsOn(p, 'edge', h).map((r) => `${roleInfo(p.roles.kind[r]).name}|${idOf(p, p.roles.entity[r])}`)));
++    for (const a of j.arms) { const w = spines.get(a); if (w === undefined) bad.push(`${j.id} names ${a}, no way of the town`); else if (!here.has(`${w.role}|${w.entity}`)) bad.push(`${j.id} names ${a}, which does not pass its vertex`); }
++  }
++  ctx.report.invariant('junction-arms', bad.length === 0);
++  return bad.length === 0 ? ok(null) : err('E_INVARIANT', `junction-arms: ${String(bad.length)} problem(s) at ${stage}'s end: ${bad.slice(0, 3).join('; ')}${bad.length > 3 ? '; …' : ''}`);
++}
++
+ function s4With(orig: PipelineStage, opts: S4Options): PipelineStage {
+   const item = s4Stage(opts);
+   return Object.freeze({
+@@ -131,6 +149,8 @@
+       const r = item.run(item.inputsOf({ slice: i.slice, commit: i.commit, water: i.water, kernel: ctx.kernel } as never, { kind: 'all' }), ctx as never);
+       if (!r.ok) return refused(r);
+       const s4: S4Output = r.value;
++      const arms = reportJunctionArms('S4', ctx, s4.network.junctions, s4.network.ways);
++      if (!arms.ok) return refused(arms);
+       return ok({ s4, ways: s4.network.ways, junctions: s4.network.junctions, bridges: s4.bridges, gates: s4.gates }, r.warnings);
+     },
+   }) as PipelineStage;
+@@ -179,6 +199,8 @@
+       }
+       const enceintes = [i.commit.enceinte, ...state.stages.flatMap((st) => (st.trace === null ? [] : [st.trace.enceinte]))];
+       const gates = state.stages.flatMap((st) => st.gates);
++      const arms = reportJunctionArms('S5', ctx, state.junctions, state.ways);
++      if (!arms.ok) return refused(arms);
+       return ok({ 's5.growth': state, s5: { growth, prune, capacity }, ways: state.ways.slice(), junctions: state.junctions.slice(), enceintes, gates }, warnings);
+     },
+   }) as PipelineStage;
+--- a/plat/packages/testkit/src/edge/chain.ts
++++ b/plat/packages/testkit/src/edge/chain.ts
+@@ -14,6 +14,7 @@
+ // the ground arena's version and slot-free print (M0-d-08's `arenaDigest`) when the stage begins and once the runner is
+ // done with it — so a refusal is judged refused-safe only when the runner's rollback (M0-x-02 s1, N-55 (6)) put the
+ // arena back bit for bit (C-0342 (1)).
++import { reportJunctionArms } from '../ladders/chain.js';
+ import { err, ok, STAGES, type Kernel, type KernelResult, type LatticePoint, type Plat, type Warning } from '@plat/kernel';
+ import type { Scope, WaterSet } from '@plat/model';
+ import {
+@@ -220,6 +221,8 @@
+       const out = (): KernelResult<Record<string, unknown>> => {
+         const enceintes = [i.commit.enceinte, ...state.stages.flatMap((st) => (st.trace === null ? [] : [st.trace.enceinte]))];
+         const gates = state.stages.flatMap((st) => st.gates);
++        const arms = reportJunctionArms('S5', ctx, state.junctions, state.ways);
++        if (!arms.ok) return err(arms.code, arms.detail);
+         return ok({ 's5.growth': state, s5: { growth: log.growth, prune: log.prune, capacity: log.capacity }, ways: state.ways.slice(), junctions: state.junctions.slice(), enceintes, gates }, warnings);
+       };
+       const done = (sub: S5Sub, k: number): boolean => stop !== undefined && stop.sub === sub && stop.k === k;
+--- a/plat/bench/src/fusion/runs.ts
++++ b/plat/bench/src/fusion/runs.ts
+@@ -291,7 +291,7 @@
+     id: item.id,
+     version: item.version,
+     inputs: ['s3.slice', 's5.growth'],
+-    outputs: ['lanes', 'blocks', 'infill', 'fusion.districts'],
++    outputs: ['lanes', 'blocks', 'infill', 'fusion.districts', 'fusion.records'],
+     streamKeys: [...item.streamKeys],
+     invariants: [...item.invariants],
+     ladder: item.ladder,
+@@ -364,7 +364,7 @@
+       const s8in: S8Input = { kernel: k, key: GROUND, seedKey: ctx.seedKey, epoch: 0, rung: 'CITY', districts, ways: state.ways.slice(), seams: [], widths, live };
+       const r = runS8(s8in, ctx as never);
+       if (!r.ok) return { ok: false, code: r.code, detail: r.detail };
+-      return { ok: true, value: { ...r.value, 'fusion.districts': ins.standIns.slice() }, warnings: r.warnings };
++      return { ok: true, value: { ...r.value, 'fusion.records': districts.map((d) => d.district), 'fusion.districts': ins.standIns.slice() }, warnings: r.warnings };
+     },
+   }) as unknown as PipelineStage<{ state: GrowthState } | null, Record<string, unknown>>;
+ }
+--- a/plat/bench/src/fusion-ng/hoods.ts
++++ b/plat/bench/src/fusion-ng/hoods.ts
+@@ -133,7 +133,7 @@
+     id: item.id,
+     version: item.version,
+     inputs: ['s1'],
+-    outputs: ['lanes', 'blocks', 'infill', 'hoods.outline'],
++    outputs: ['lanes', 'blocks', 'infill', 'hoods.outline', 'hoods.records'],
+     streamKeys: [...item.streamKeys],
+     invariants: [...item.invariants],
+     ladder: item.ladder,
+@@ -164,7 +164,7 @@
+       const s8in: S8Input = { kernel: k, key: GROUND, seedKey: ctx.seedKey, epoch: 0, rung: 'CITY', districts: [sd], ways: [], seams: [], widths: new Map(), live, ...(cut === undefined ? {} : { tables: { cut } }) };
+       const r = runS8(s8in, ctx as never);
+       if (!r.ok) return { ok: false, code: r.code, detail: r.detail };
+-      return { ok: true, value: { ...r.value, 'hoods.outline': chainLines(k, 'district_bound', entity) }, warnings: r.warnings };
++      return { ok: true, value: { ...r.value, 'hoods.records': [district, { role: 'district_bound', entity }], 'hoods.outline': chainLines(k, 'district_bound', entity) }, warnings: r.warnings };
+     },
+   }) as unknown as PipelineStage<object | null, Record<string, unknown>>;
+ }
+--- a/plat/packages/layout/test/pipeline/core/support.ts
++++ b/plat/packages/layout/test/pipeline/core/support.ts
+@@ -170,7 +170,7 @@
+         if (blueprint.empty === true) return ok({});
+         const d = draws(townStream(ctx, 'terrain.noise'), 2);
+         must(ctx.batch({ level: 0, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.insertChain(o, [pt(0, 0), pt(SIDE, 0), pt(SIDE, SIDE), pt(0, SIDE)], [{ role: 'margin', entity: 'terrain:ground' }], 'mandatory', { closed: true })), 'S1 ring');
+-        return ok({ terrain: { side: SIDE, draws: d }, water: { bodies: [] } });
++        return ok({ terrain: { side: SIDE, draws: d, rim: { role: 'margin', entity: 'terrain:ground' } }, water: { bodies: [] } });
+       },
+     }),
+     stage({
+@@ -184,7 +184,7 @@
+         const d = draws(townStream(ctx, 'gate.pick'), 2);
+         const ring = [pt(15_000, 15_000), pt(25_000, 15_000), pt(25_000, 25_000), pt(15_000, 25_000)];
+         must(ctx.batch({ level: 1, counter: LAW.counter, counts: COUNTS, ops: [opInsertChain([3, 0], 0, ring, [{ role: 'way', entity: 'reservation:plaza' }], 'mandatory', { closed: true })] }), 'S3 plaza');
+-        return ok({ reservations: { ids: ['reservation:plaza'], draws: d }, gateSites: [{ at: { x: 0, y: 20_000 } }], trace: [] });
++        return ok({ reservations: { ids: ['reservation:plaza'], chains: [{ role: 'way', entity: 'reservation:plaza' }], draws: d }, gateSites: [{ at: { x: 0, y: 20_000 } }], trace: [] });
+       },
+     }),
+     stage({
+@@ -202,7 +202,7 @@
+           opInsertChain([4, 1], 0, [pt(25_000, 20_000), pt(SIDE, 20_000)], [{ role: 'way', entity: 'way:arterial.e' }], 'mandatory'),
+           opInsertChain([4, 0], 0, [pt(0, 20_000), pt(15_000, 20_000)], [{ role: 'way', entity: 'way:arterial.w' }], 'mandatory'),
+         ] }), 'S4 arterial');
+-        return ok({ arterials: { ids: ['way:arterial.w', 'way:arterial.e'], draws: d } });
++        return ok({ arterials: { ids: ['way:arterial.w', 'way:arterial.e'], chains: [{ role: 'way', entity: 'way:arterial.w' }, { role: 'way', entity: 'way:arterial.e' }], draws: d } });
+       },
+     }),
+     stage({
+@@ -218,7 +218,7 @@
+         const x1 = 26_500 + 1_000 * (d[1] % 11);
+         wayBatch(ctx, 'way:g0', pt(x0, 0), pt(x0, 20_000));
+         wayBatch(ctx, 'way:g1', pt(x1, 0), pt(x1, 20_000));
+-        return ok({ network: { ids: ['way:g0', 'way:g1'], draws: d }, enceintes: [] });
++        return ok({ network: { ids: ['way:g0', 'way:g1'], chains: [{ role: 'way', entity: 'way:g0' }, { role: 'way', entity: 'way:g1' }], draws: d }, enceintes: [] });
+       },
+     }),
+     stage({
+@@ -232,7 +232,7 @@
+         // A district bound from the arterial to the ring's north edge, north-west of the plaza.
+         const x = 1_000 + 1_000 * (d[0] % 14);
+         must(ctx.batch({ level: 1, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.insertChain(o, [pt(x, 20_000), pt(x, SIDE)], [{ role: 'district_bound', entity: 'district:a' }], 'mandatory')), 'S6 bound');
+-        return ok({ districts: { ids: ['district:a'], draws: d }, fieldBands: {} });
++        return ok({ districts: { ids: ['district:a'], chains: [{ role: 'district_bound', entity: 'district:a' }], draws: d }, fieldBands: {} });
+       },
+     }),
+     stage({
+@@ -246,7 +246,7 @@
+         // A lane from the arterial to the ring's north edge, north-east of the plaza.
+         const x = 26_000 + 1_000 * (d[0] % 13);
+         wayBatch(ctx, 'way:lane', pt(x, 20_000), pt(x, SIDE));
+-        return ok({ lanes: { ids: ['way:lane'], draws: d }, blocks: [] });
++        return ok({ lanes: { ids: ['way:lane'], chains: [{ role: 'way', entity: 'way:lane' }], draws: d }, blocks: [] });
+       },
+     }),
+   ];
+--- a/plat/packages/layout/test/infill/fabric/seamPortalsRow.test.ts
++++ b/plat/packages/layout/test/infill/fabric/seamPortalsRow.test.ts
+@@ -113,7 +113,8 @@
+   } as unknown as PipelineStage;
+   const registry = createRegistry();
+   register(registry, stage);
+-  return run(registry, { seed: SEED, size: { rung: 'CITY' } }, { kind: 'all' }, { arenas: () => [f.plat], spineWidths: spineWidthsOf(f.widths) });
++  // The fixture's arena stands before the run: its records are handed in with the blueprint, as the stages before S8 would have stored them.
++  return run(registry, { seed: SEED, size: { rung: 'CITY' }, standing: [{ role: 'margin', entity: 'terrain:t' }, f.input.districts, f.input.ways, f.input.seams] } as never, { kind: 'all' }, { arenas: () => [f.plat], spineWidths: spineWidthsOf(f.widths) });
+ }
+ 
+ describe('through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage', () => {
+--- a/plat/packages/testkit/src/edge/ep01.ts
++++ b/plat/packages/testkit/src/edge/ep01.ts
+@@ -415,10 +415,24 @@
+     // doubled trace is absorbed as its run; at 1 000 seeds every one absorbed on its first state (the five once refused,
+     // 1658509524, 3650193777, 3114039644, 2262416935, 57196073, among them; repins.test.ts)
+   },
++  S4: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area arterial as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-03', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded arterial as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-03', rolledBack: true },
++  },
+   S5b: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area main road as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-04', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded main road as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-04', rolledBack: true },
+     'zero-length': { codes: ['E_DEGENERATE'], cause: "the kernel refuses the zero-length main road (empty) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
+     'self-touching': { codes: ['E_INVARIANT'], cause: "the self-touching main road's batch is refused at commit by §3.10 role consistency ((way, way:<n>) branches) and S5b refuses stage 2's main roads", share: '1 000 of 1 000', route: 'M0-c-04' },
+   },
++  S5c: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++  },
++  S5d: {
++    'zero-area': { codes: ['E_INVARIANT'], cause: "the kernel takes the zero-area street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++    collinear: { codes: ['E_INVARIANT'], cause: "the kernel takes the folded street step as one shared stretch and its batch commits; the stage-end row junction-arms refuses (a junction the stage records has no vertex)", share: 'SHARE of 1 000', route: 'M0-c-05', rolledBack: true },
++  },
+   S6: {
+     'zero-area': { codes: ['E_INVARIANT'], cause: "S6 refuses the boundary with an antenna before its batch: settlementPerimeter's sum check (the overlay's outer ring is not the boundary's offset)", share: '996 of 1 000', route: 'M0-e-04' },
+     // self-touching and coincident: RETIRED by the session at the hardening round S1's landing (session/x06-seam-2;
+--- a/plat/packages/testkit/test/edge/handling.test.ts
++++ b/plat/packages/testkit/test/edge/handling.test.ts
+@@ -183,4 +183,4 @@
+ });
+ 
+ /** The cells whose planted batch commits before the stage refuses (re-pinned from the round's 1 000-seed run). */
+-const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area', 'EP-01/S3/collinear', 'EP-01/S3/zero-area', 'EP-01/S5a/collinear', 'EP-01/S5a/zero-area'];
++const ROLLED_BACK = ['EP-01/S1/collinear', 'EP-01/S1/zero-area', 'EP-01/S3/collinear', 'EP-01/S3/zero-area', 'EP-01/S4/collinear', 'EP-01/S4/zero-area', 'EP-01/S5a/collinear', 'EP-01/S5a/zero-area', 'EP-01/S5b/collinear', 'EP-01/S5b/zero-area', 'EP-01/S5c/collinear', 'EP-01/S5c/zero-area', 'EP-01/S5d/collinear', 'EP-01/S5d/zero-area'];

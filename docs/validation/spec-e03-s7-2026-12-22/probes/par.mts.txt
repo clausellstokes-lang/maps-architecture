@@ -1,0 +1,17 @@
+// how many of the fast ring's loop cuts are at a true crossing, how many at a pair whose |den|*1024 lies below ratio's floor
+import { readFileSync, readdirSync, appendFileSync } from 'node:fs';
+import { chainOf, simplifyChain } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/polygons.ts';
+import { segCross } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/offset.ts';
+import { onRing } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/geometry.ts';
+const unit = (v: any) => { const l = Math.sqrt(v.x * v.x + v.y * v.y); return { x: v.x / l, y: v.y / l }; };
+function lines(pts: any[], half: number[]) { const n = pts.length, d = [] as any[]; for (let i = 0; i + 1 < n; i++) d.push(unit({ x: pts[i + 1].x - pts[i].x, y: pts[i + 1].y - pts[i].y })); const L: any[] = [], R: any[] = [];
+  for (let i = 0; i < n; i++) { const h = half[i], p = pts[i]; const a = i > 0 ? { x: -d[i - 1].y, y: d[i - 1].x } : null, b = i < n - 1 ? { x: -d[i].y, y: d[i].x } : null;
+    if (!a || !b) { const m: any = a ?? b; L.push({ x: p.x + m.x * h, y: p.y + m.y * h }); R.push({ x: p.x - m.x * h, y: p.y - m.y * h }); continue; }
+    const s = unit({ x: a.x + b.x, y: a.y + b.y }); const c = s.x * b.x + s.y * b.y; if (!(c >= 0.5)) { L.push({ x: p.x + a.x * h, y: p.y + a.y * h }, { x: p.x + b.x * h, y: p.y + b.y * h }); R.push({ x: p.x - a.x * h, y: p.y - a.y * h }, { x: p.x - b.x * h, y: p.y - b.y * h }); continue; }
+    L.push({ x: p.x + s.x * h / c, y: p.y + s.y * h / c }); R.push({ x: p.x - s.x * h / c, y: p.y - s.y * h / c }); } return [L, R]; }
+const [file, out] = process.argv.slice(2);
+for (const l of readFileSync(file, 'utf8').trim().split('\n')) { const r = JSON.parse(l); const b = r.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile);
+  const chain = chainOf(b, { x: 400000, y: 400000 }, [])!; const s = simplifyChain(chain.pts, chain.half); let fake = 0, real = 0, far = 0;
+  for (const q of lines(s.pts, s.half)) for (let i = 0; i + 1 < q.length; i++) for (let j = i + 2; j + 1 < q.length; j++) { const x = segCross(q[i], q[i + 1], q[j], q[j + 1]); if (!x) continue;
+    const den = (q[i + 1].x - q[i].x) * (q[j + 1].y - q[j].y) - (q[i + 1].y - q[i].y) * (q[j + 1].x - q[j].x); if (Math.abs(den) * 1024 < 1) { fake++; far = Math.max(far, Math.hypot(q[i].x - q[j].x, q[i].y - q[j].y)); } else real++; }
+  appendFileSync(out, JSON.stringify({ id: `${r.f} ${r.c} ${r.s}`, n: s.pts.length, fake, real, far: Math.round(far) }) + '\n'); }

@@ -364,3 +364,161 @@ but no sequence of the item's generator reaches one. The same probe on the pre-f
 B-1 sequences, both at L1 and both cleared by the fix: `260488854/23` (`stretch (rekeyed)`) and `370140117/13`
 (`remove way`). Suggested handling: add the two sequences as regressions and a constructed removal at another level that
 re-parents unlisted children, pinning F1s. Hardening, M4.
+
+## Hardening round S4 (lane `build/M0-d-04-fix-s4`, 2026-12-22; choices C-0553) — the builder's outcome on queue row Q227
+
+One line: a level digest read while a batch is open on the arena is wrong, and can stay wrong afterwards. The source read
+whole: `kernel/src/digest/levelDigest.ts`, its callers, `kernel/src/tx/tx.ts`, `savepoint.ts`, `io/compact.ts`,
+`io/encode.ts`, `index/spatial.ts`. The managing seat's file Q227 names under docs/validation/ was not opened.
+
+**The defect, on the pre-round source** (mirror; the L0 – L4 digests' first eight hex digits; the batch is one L1 way
+across the frame):
+
+| case | L0 | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| (a) no state attached: read inside the batch | 88d6a6fc | 86116848 | 5430dfbe | 1ce66cd0 | b7cdd0e4 |
+| (a) read after the batch was refused | 88d6a6fc | 86116848 | 5430dfbe | 1ce66cd0 | b7cdd0e4 |
+| (a) the twin that never ran the batch, and a fresh reading | 88d6a6fc | ca0e6af4 | b7b8b625 | 4c432604 | 05204291 |
+| (b) a state attached: read inside the batch, after its write | 88d6a6fc | ca0e6af4 | b7b8b625 | 4c432604 | 05204291 |
+| (b) a fresh reading at the same place | 88d6a6fc | 86116848 | 5430dfbe | 1ce66cd0 | b7cdd0e4 |
+
+So (a) serves the undone content as current from then on, and (b) tells the content before the batch. A view taken before
+the batch (`levelDigests(p)`) is worse than old: with one L1 face re-owned to `district:b` inside the batch,
+`ref({ owner: 'district:b', level: 1 })` read `418eec6d…`, neither the answer before the batch (`963ddfe6…`) nor the
+overlay's (`6e52b0ca…`): the reference resolves on the half-made arena, the items hashed are the old ones. After a way
+split the face the same read threw `digest: face 3 at L1 has no item`.
+
+| row | outcome | evidence (pin) | mutant → verdict |
+|---|---|---|---|
+| Q227, the doors | FIXED + PINNED | `betweenBatches(p)`, called first by `attachLevelDigests` and by `current` (so by `levelDigest` and `levelDigests`): a plain throw in every build, the text of the brief verbatim. Kernel pins (P1) every door, before the batch's first write and after it, with and without a state, the arena and index bit for bit, the batch then commits and the read is current; the throw uncaught, rethrown with its place; (P2) the twin; (P5) the debug assertions off; an arena with no index; a second arena read while the first has a batch open | Q1 (dropped from `current`), Q2 (from `attachLevelDigests`), Q3 (debug only), Q7, Q8 (only with, only without a state), Q9 (only after the first write), Q10 (no index refused), Q14 (the text) → killed |
+| Q227, a held view | FIXED + PINNED: the view refuses as well | `levelDigests`'s `level` and `ref` call `betweenBatches` at each read (the reason is the mixed answer above); between batches the view answers as before. Pins: (P1) with a state, and "a view held from before a batch would answer true of neither content …" | Q5 (`level`), Q6 (`ref`) → killed |
+| Q227, the fresh readings | KEPT lawful, PINNED | `recomputeLevelDigest`, `freshLevelDigests`: the comments say so; (P3) they read the overlay as it stands, `hasLevelDigests` false, `levelDigestBuilds` 0 | Q11 (refused), Q12, Q13 (a state kept) → killed |
+| Q227, the listener | KEPT, PINNED | the log is already closed there: `tx.ts` `run` calls `endIndexBatch(p)` and `commitVersion(p)` before `env.onCommit`. (P4) builds stays 1, the digest equal to a fresh one, also when read in the same `onCommit` | Q4a (the listener refuses a state one version behind), Q4c (a state not current refused) → killed; Q4b (`betweenBatches` in `updateLevelDigests`) → survives, EQUIVALENT for every call the transaction makes, the log being closed there |
+| the model tree beside it | FIXED + PINNED (needed by the refusal) | `model/src/digest/model.ts`: a batch on a second registered arena may commit inside the callback of a batch on the first (lawful: the façade's tests commit both). Its listener re-computes the `plats` node, which reads every arena's level digests, and would now throw after the inner commit. The maintenance (`settle`) leaves that node for the next maintenance or read while a batch is open on a registered arena; a read (`layer`, `flush`, `finaliseRoot`) refuses. Pins: "a batch nested in another registered arena's open batch …" (outer committed; outer refused), and "a record written inside a batch, its faces re-owned by it, hashes no leaf there …" (red before: the leaf kept the mixed answer) | Q15 (never waits), Q16, Q17 (a read waits too, so answers without the node) → killed |
+
+19 mutants over both digest folders, `--maxWorkers=1 --bail=1`, one at a time in the lane's mirror (isolation proved),
+each file restored and checked with `cmp`: 18 red, Q4b equivalent. The new tests on the pre-round source of both files
+(rebuilt from the edit, each SHA-256 equal to the S3 record's): 11 of the 14 red; the three green are the controls (P3),
+(P4) and the arena without an index.
+
+**The callers: none reads inside an open batch.** `kernel/src/io/decode.ts` attaches to the arena it has just built;
+`io/compact.ts` and `testkit/src/determinism/renumber.ts` refuse an open batch at entry and attach to their copy;
+`layout/src/pipeline/runner.ts` `rollBack` re-attaches after `restoreSavepoint`, which itself refuses an open batch;
+`model/src/digest/model.ts` reads in the listener (after the log closed) and between batches; `testkit/src/determinism/print.ts`
+uses the fresh reading; `bench/src/determinism/spike.ts` reads in the façade watch, after `tx` returned. The runs below
+are the dynamic half: over RELATED@1000's 476 test files no failure message names the refusal (8 reds, each classed under
+**Gates**), nor does one in NEAR, the consumers or the scan tests, all green.
+
+**No shift.** `bench/src/determinism/spike.ts` `spikeRun` at the determinism tests' size (400 ha, 12 ha walled), seeds 1, 2, 3,
+spikes site and fusion, the oracle after every batch: root, every stage root, report digest and commit count byte-equal
+before and after (site roots `617866b6…`, `cc784eab…`, `218d65a5…`; 103 commits, 0 oracle mismatches). The goldens
+(`roots-golden.json`, `leaf-snapshot.json`) are untouched and green.
+
+**Census (J264, N-58).** Kernel fuzz (39 sequences, 6 880 digest operations) and model fuzz (12 seeds × 3 switch sets,
+686 operations each): refused 0 before, 0 after, mismatches 0 and 0, the probe's output byte-identical; the kernel's own
+batch refusals unchanged (`E_KEPT` 132 and `E_INVARIANT` 4; `E_KEPT` 72 per switch set). The round's new refusal class, a
+kept state asked for inside an open batch, is UNLAWFUL (a programming error) → REFUSE, a throw; the alternative is named
+in its text (a fresh reading) and no §11.4 door reaches it.
+
+**The kernel's other state keyed on the version or the restore generation, inside an open batch** (grep
+`restoreGeneration(` and `.version` over `kernel/src`; no change made; measured where marked with a probe on an L1 way
+inserted in a batch that is then refused):
+
+| where (owner) | what it answers inside an open batch | the fault? |
+|---|---|---|
+| `geom/neighbours.ts`, the half-edge → face maps (M0-a-10) | the overlay's neighbours: a map built or kept there is current by its key, but every claim taken from a kept map is checked against the arena as it is at the query, and a failed claim rebuilds (C-0163). Measured: inside `0:1/3 1:2/0 2:1/3 3:2/0`, after the refusal `0:1 1:0`, the twin's | no |
+| `arena/resolve.ts` `stamp`, `isCurrent`, `assertStamp` (M0-a-02) | a stamp taken inside carries the version the batch started from, so it reads current after the batch is refused, whatever its slots now name | **shares it** |
+| `facade/stamp.ts`'s side table and `assertStamped` (M0-a-16) | the same stamp. The façade re-stamps the values its WRITERS returned (never current after a refusal), not those of `index.query`, `resolve` and the other reads. Measured: a query and a resolve taken inside a refused batch are accepted as current after it, naming vertices 6, 7 and 8 and half-edges 20 and 22 that are gone | **shares it** |
+| `index/query.ts` `stamp` (M0-a-03); the inline stamps of `faceNeighbours` and of the façade's `resolve` and `view` | the key and version written into an answer read at the call: right of the overlay, and the same stale stamp after a refusal. A view's members read the arena at each call and keep nothing | the stamp only, as above |
+| `tx/tx.ts`, `invariants/expect.ts`, `invariants/batch.ts` | the provisional record's version (one more than the arena's), a report's label | no: nothing is kept under it |
+| `tx/savepoint.ts`; `arena/write.ts`'s mark; `io/compact.ts`'s copy | an image's own version, put back between batches only; the mark's, put back by the undo; the copy refused inside a batch | no |
+| `arena/registry.ts`, `registry/index.ts` | a registry file's version, not an arena's | no |
+
+N-s4-1. **For the session: the slot stamps share Q227's fault** (M0-a-02 `arena/resolve.ts`; M0-a-16 `facade/stamp.ts`,
+`facade/kernel.ts`). §3.3 states the case as a rule on readers ("no reader holds a slot stamp across an undo (a stamp read
+inside a frame still reads current after the undo …)"), and the stamps are a debug build's assertion, not an answer, so
+nothing silently wrong is committed by it; but the façade's re-stamping of a refused batch's writer values has no
+counterpart for its reads. **Handling:** the session rules whether the façade lists a batch's reads with its writers'
+values, or §3.3's rule is enough.
+
+N-s4-2. **The listener called by hand inside a batch is not refused** (Q4b's other face). `updateLevelDigests(p, dirty,
+record)` from inside a batch (for instance from `TxEnv.invariants`, with the provisional record) would write the half-made
+items under the next version. No code does it, its contract is `onCommit`, and the brief leaves the listener alone.
+**Handling:** one call of `betweenBatches` there, green on the whole of both folders (Q4b). M4, or the item's next touch.
+
+N-s4-3. **For the session: `packages/kernel/API.md` §7.11's digest entry** (not this item's file) says nothing of the refusal;
+one sentence, "between batches only; inside one use `recomputeLevelDigest` or `freshLevelDigests`", would help a reader. Its
+line references into `levelDigest.ts` have moved.
+
+**Gates** (`PLAT_FUZZ_SEED=20261222` throughout; logs, JSON reports and exit codes in the scratch folder
+`maps-scratch/waves/build-M0-d-04-s4/`; the sources unchanged since before the first run).
+
+| gate | result |
+|---|---|
+| install `--frozen-lockfile`, lint (9 whole-tree checks, `probe-red ok`), build | 0, 0, 0; run again after the last run below: 0, 0, 0 |
+| NEAR, full strength: `packages/kernel/test/digest`, `packages/model/test/digest` | 5 files, 152 / 152 |
+| the consumers, full strength: `packages/testkit/test/determinism`, `packages/layout/test/pipeline` | 16 files, 198 / 198 |
+| the scan tests (J812) @1000: 31 files of `packages/kernel/test` | 679 / 679 (39 suites: 8 of the files run in the project `kernel-tiny` too) |
+| RELATED@1000 over the two sources: 476 files in 40 chunks | 7 046 passed, 8 failed, 1 skipped (509 suites: 33 of the files run in `kernel-tiny` too); 35 chunks exit 0, chunks 04, 06, 07, 08 and 27 exit 1 |
+
+The 8 reds are all on the head's declared list; being declared, they were not re-run alone nor on the round's base:
+
+- Q152, the six of `packages/kernel/test/arr/bands`: `closing.test.ts` ×2, `dryrun.test.ts`, `hardening-s15.test.ts`,
+  `restage.test.ts` ×2.
+- `bench/test/site/summary.test.ts`'s canary (J772 (7)): received `4c9647bf…665ac05d` against the summary's
+  `eb2046dd…6db6b0e2b0`, the received digest that `checks/M0-e-02-notes.md` records on earlier sources; the summary neither
+  re-run nor edited.
+- Q210, `packages/site/test/terrain/range.test.ts`'s one-door scan: three hits, all in `hydro/strategy.ts` (M0-e-02's).
+
+## Closing check of hardening round S4 (closing checker, lane `check/M0-d-04-close-s4`, 2026-12-22; verdict in `M0-d-04-s4.md`)
+
+Q227 confirmed FIXED + PINNED with this seat's own evidence (mirrors and receipts under
+`maps-scratch/waves/check-M0-d-04/s4/`): the defect on the round's sources with the two guards neutralised (after a
+refused batch the digests differ from a twin's at L1 – L4; an attached state tells the content before the batch), gone
+on the tree; a wide probe of 400 sequences / 4 000 batches (10 863 door calls inside callbacks: all answered before, 1 956
+of them not the overlay's and 1 028 batches left the maintained digests unequal to the recomputed ones; all throw the
+text now, 0 unequal); 25 mutants, 23 red; site and fusion roots of seeds 1 – 3 byte-equal; digest refusals over the
+registered families 0 → 0. New rows, none a blocker:
+
+N-s4c-1. **The nested-batch pin holds the model's wait from one side only.** Mutant M22 (`ModelDigest.batchOpen()`
+reading the FIRST registered arena only) survives both digest folders: the two pins open the outer batch on the first
+registered arena and nest the commit on the second. Not equivalent — with the outer batch on the second arena the inner
+commit's listener throws the refusal after the commit stood (this seat's probe, 12 of 48 combinations) — but the tree's
+loop is right there (0 bad of 48: root = recomputed = an un-nested twin's, on either arena, outer committed, refused or
+thrown, four switch sets). Suggested handling: the pin once more with the two arenas' roles exchanged. Hardening, M4.
+
+N-s4c-2. **For the session (it bears on the dry run's documentation): the MODEL tree's own reads are not uniformly refused
+inside an open batch.** `ModelDigest.layer` / `finaliseRoot` there serve every layer node that still stands (the root of
+the last committed content: with no nested commit and nothing pending, `layer('plats')` and `finaliseRoot()` answered in
+this seat's probe), and refuse with the kernel's text only when a node must be re-read (after a nested commit, or with
+deferred leaves pending). Nothing is kept from the half-made content and the tree is current after the batch either way
+(48 of 48), so it fails safe; C-0553 (5)'s "a read … there refuses" is true after a nested commit, not in general.
+Beside it: `put` of a record whose references resolve in the arena with the open batch throws the kernel's text AFTER it
+registered the record (the record is then hashed at the next maintenance or read — the builder's own pin shows the leaf
+equal to a twin's). Suggested handling: the session rules whether the model tree's reads refuse whenever a batch is open
+on a registered arena (one call of `batchOpen()` in `layer`, `flush` and `put`, before any write), or the present
+"serves what stands, refuses what it would have to read" is the contract and is written into §6.2's reading (C-0553).
+Hardening, M4, or with the dry run's round.
+
+N-s4c-3. **A maintained view held across a REBUILD reads the replaced state** (older than this round; PLAUSIBLE, from the
+code). `levelDigests(p)` closes over the state object it was given; `current` replaces that object when a commit ran
+without the listener or a savepoint was put back across committed batches, and the held view is not told. The round's
+view guard checks the open batch only. No `src` caller holds a view (`model.ts` asks afresh at every read). Suggested
+handling: the view fetches `current(p)` at each read, and a pin beside "(P1) … the held view answers again". Hardening, M4.
+
+N-s4c-4. **M15 is equivalent in results** (`batchOpen()` always true: the `plats` node hashed only at a read): the same
+roots, `plats` nodes and oracle verdicts in all 48 combinations; no test owed. And for the session: the builder's ledger
+row L-0933 discloses one read-only `git status --short` by its second seat (nothing written); a working-rule slip, no
+clean-room matter.
+
+This seat agrees with the builder's N-s4-1 (the slot stamps of `arena/resolve.ts` and `facade/stamp.ts` share Q227's
+fault: REPORTED to the session and the owners M0-a-02 / M0-a-16; re-read, no change made here), N-s4-2 (the listener
+called by hand inside a batch) and N-s4-3 (API.md §7.11's entry).
+
+N-s4c-5. **The declared reds this check's RELATED@1000 met** (`PLAT_FUZZ_SEED=22704`, 476 files in 40 chunks, 7 046
+passed, 8 failed, 1 skipped; receipts `maps-scratch/waves/check-M0-d-04/s4/chain/chunk-NN.json`), all on the head's list
+of 2026-12-22 and none this round's — no failure message of the chain names the refusal: Q152's six of
+`packages/kernel/test/arr/bands` (`closing.test.ts` ×2, `dryrun.test.ts`, `hardening-s15.test.ts`, `restage.test.ts`
+×2); `bench/test/site/summary.test.ts`'s canary (relief-60 coarse seed 46, received `4c9647bf…`; J772 (7), not re-run);
+Q210's one-door scan of `packages/site/test/terrain/range.test.ts` (three hits). The seed-dependent ones (Q191 / Q206,
+Q211 / Q212, Q226) did not fall at this seed. Handling: none here; their own rounds.

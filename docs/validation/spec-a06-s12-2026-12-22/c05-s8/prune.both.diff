@@ -1,0 +1,99 @@
+--- a/plat/packages/layout/src/growth/prune.ts
++++ b/plat/packages/layout/src/growth/prune.ts
+@@ -1,12 +1,13 @@
+ // The between-stage prune and trim (M0-c-05; §4.4 S5c *Between stages*, §4.1's S5 row "S5c L1: growth, then L1: the
+ // between-stage prune and trim"; readings C-0254 (8)): one L1 callback batch at S5's rank after a stage's growth —
+ //   * trim: only S5-grown provisional spines that run beyond the stage's boundary (an unwalled stage's streets whose last
+-//     step left it) are cut back where they first leave it, the cut vertex their new dead end — S4 and S5b arterials are
+-//     never trimmed (only S5c's streets are candidates, and a `through` or `primary` way never is);
++//     step left it) are cut back where they first leave it — or, where another chain stands on the part to go within
++//     2 · `attractCm` of that point, on the vertex it stands on — the cut vertex their new dead end; S4 and S5b arterials
++//     are never trimmed (only S5c's streets are candidates, and a `through` or `primary` way never is);
+ //   * prune: a dangling `secondary` street — a dead end that no other way meets but at its origin — shorter than one
+ //     block width (the regime's minimum block depth) is removed with its junctions, children before parents, until none
+ //     is left (a parent left dangling by its pruned children is pruned in turn when short).
+-import { compareKeys, ok, STAGES, type HalfEdgeId, type KernelResult, type LatticePoint, type StageId } from '@plat/kernel';
++import { compareKeys, LATTICE, ok, outgoing, STAGES, type HalfEdgeId, type KernelResult, type LatticePoint, type StageId, type VertexId } from '@plat/kernel';
+ import type { Id, Junction } from '@plat/model';
+ import { crossParams, lat } from '../enceinte/plane.js';
+ import { generated } from '../enceinte/water.js';
+@@ -127,18 +128,38 @@
+             refuse('E_RUNS');
+             continue;
+           }
+-          // The arena's run, read from the street's origin (a chain's run order is the arena's, not the insert's).
++          // The arena's run, read from the street's origin (a chain's run order is the arena's, not the insert's): the end
++          // that stands on the vertex of its `from` junction. The street's first step laid that junction's row on its first
++          // point, and the row goes where the insertion carries the point — onto a standing vertex, or onto the lattice point
++          // beside it on an oblique way (§3.6) — while the record keeps the point asked for, which need be no vertex at all.
+           const run = line.runs[0];
+-          const origin = st.points[0];
+-          const fwd = run.points[0].x === origin.x && run.points[0].y === origin.y;
+-          const pts: readonly XY[] = fwd ? run.points : run.points.slice().reverse();
+-          const halfEdges = fwd ? run.halfEdges : run.halfEdges.slice().reverse();
+-          const exit = firstExit(pts, boundary.set.outline);
+-          if (exit === null) continue;
+-          const cut = lat(exit.at);
++          const p = kernel.plat(key);
++          const row = st.way.from.kind === 'junction' ? junctionOf(st.way.from.id) : undefined;
++          const at = row === undefined ? null : kernel.resolve(row.vertex, key);
++          const origin = at !== null && at.view === 'vertices' && at.vertices.length === 1 ? at.vertices[0] : -1;
++          const pts: XY[] = run.points.slice();
++          const halfEdges = run.halfEdges.slice();
++          const vertices = [...halfEdges, halfEdges[halfEdges.length - 1] ^ 1].map((g) => p.halfEdges.origin[g]);
++          if (vertices[0] !== origin) for (const list of [pts, halfEdges, vertices]) list.reverse();
++          if (vertices[0] !== origin) {
++            refuse('E_RUNS');
++            continue;
++          }
++          const first = firstExit(pts, boundary.set.outline);
++          if (first === null) continue;
+           const endAt = pts[pts.length - 1];
++          // Another chain may stand on the part to be removed: S5c judges a step no further than the boundary, so a
++          // provisional end may run across an arterial, or across another provisional end, and no junction names the
++          // place. With that part gone the chain's edges leave the cut vertex's one-ring, and one within `minEdge` of the
++          // cut refuses the whole batch at its commit (§3.10), or the cut cannot be placed and lands on an end of its
++          // segment, metres away (§3.6's fallback). S5c lets no two ways meet under 30°, so only a chain that stands
++          // within 2 · `attractCm` of the exit can come that near: the street then ends on the vertex that chain stands
++          // on. (Of the half-edges at a vertex of the street two are its own, one at its end.)
++          const stands = (i: number): boolean => outgoing(p, vertices[i] as VertexId).length > (i < pts.length - 1 ? 2 : 1);
++          const met = pts.findIndex((q, i) => i > first.seg && lengthOf([first.at, q]) <= 2 * LATTICE.attractCm && stands(i));
++          const exit = met < 0 ? first : { at: pts[met], seg: met - 1 };
++          const cut = lat(exit.at);
+           // The cut vertex on the way, carrying the new end's junction row.
+-          const p = kernel.plat(key);
+           const h = halfEdges[exit.seg];
+           if (h === undefined) {
+             refuse('E_RUNS');
+@@ -184,8 +205,10 @@
+           const j: Junction = { id: newEnd, vertex: { role: 'junction', entity: newEnd, ordinal: 0 }, arms: [st.way.id], kind: 'end', lifecycle: generated(0) };
+           rec.junctions.push(j);
+           if (state.ways.includes(st.way)) state.junctions.push(j);
++          // The arena's chain from the origin to the cut, each vertex once (the cut may stand on the street's own vertex
++          // before the exit).
+           const kept = pts.slice(0, exit.seg + 1).map((q) => q as LatticePoint);
+-          kept.push(cutAt);
++          if (kept[exit.seg].x !== cutAt.x || kept[exit.seg].y !== cutAt.y) kept.push(cutAt);
+           out.trimmed.push({ way: st.way.id, cutAt, removedCm: lengthOf(pts) - lengthOf(kept) });
+           st.points.splice(0, st.points.length, ...kept);
+           st.way.to = { kind: 'junction', id: newEnd };
+@@ -202,14 +225,17 @@
+         changed = false;
+         for (let i = rec.streets.length - 1; i >= 0; i -= 1) {
+           const st: GrownStreet = rec.streets[i];
+-          if (gone.has(st.way.id) || st.way.class !== 'secondary') continue;
++          if (gone.has(st.way.id)) continue;
++          // Secondaries alone are pruned for their length; a street cut on its own origin has no chain left, and it goes
++          // whatever its class (a lane kept there would be a way without a line).
++          const len = lengthOf(st.points);
++          if (st.way.class !== 'secondary' && len > 0) continue;
+           if (st.ends === 'T' || st.ends === 'snap' || st.ends === null) continue;
+           const from = st.way.from.kind === 'junction' ? st.way.from.id : '';
+           const to = st.way.to.kind === 'junction' ? st.way.to.id : '';
+           // Dangling: no other way meets it but at its origin.
+           const meets = [...state.junctions, ...rec.junctions].some((j) => j.id !== from && j.id !== to && j.arms.includes(st.way.id));
+           if (meets) continue;
+-          const len = lengthOf(st.points);
+           if (!(len < rules.blockDepthCm)) continue;
+           const removed = kernel.geom.removeEdges(o, { role: 'way', entity: st.way.id });
+           if (!removed.ok) {

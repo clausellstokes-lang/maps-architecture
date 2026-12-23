@@ -1,0 +1,50 @@
+## /home/user/maps-scratch/probe/city.jsonl 150 towns; fail [] bugs []
+reference row broken: []
+junction row: [('integrated:2', ["junction-arms: 1 problem(s) at S5's end: junction:159 names way:83, which does not pass its vertex"]), ('integrated:38', ["junction-arms: 1 problem(s) at S5's end: junction:162 names way:82, which does not pass its vertex"]), ('integrated:63', ["junction-arms: 1 problem(s) at S5's end: junction:173 names way:88, which does not pass its vertex"]), ('integrated:138', ["junction-arms: 1 problem(s) at S5's end: junction:180 names way:95, which does not pass its vertex"])]
+oracle: [('integrated:2', 'S5', ['junction:159(T) way:83']), ('integrated:2', 'S6', ['junction:159(T) way:83']), ('integrated:38', 'S5', ['junction:162(T) way:82']), ('integrated:38', 'S6', ['junction:162(T) way:82']), ('integrated:63', 'S5', ['junction:173(T) way:88']), ('integrated:63', 'S6', ['junction:173(T) way:88']), ('integrated:138', 'S5', ['junction:180(T) way:95']), ('integrated:138', 'S6', ['junction:180(T) way:95'])]
+stage | towns | stage ms med | both med / p95 / max | walk med / max | bare med | arms med/max | refs med | live med | subjects min-max | pending
+S1 | 150 | 245 | 0.39 / 3.07 / 16.86 | 0.24 / 5.14 | 0.01 | - | 1.0 | 2.0 | 6 - 6 | 0.0
+S3 | 150 | 2362 | 7.985 / 24.54 / 44.16 | 3.925 / 29.5 | 0.18 | - | 13.0 | 13.0 | 855 - 1026 | 0.0
+S4 | 150 | 413 | 9.35 / 25.33 / 40.09 | 4.905 / 18.6 | 0.28 | (0.13, 6.73) | 47.0 | 48.0 | 2456 - 2660 | 0.0
+S5 | 150 | 4236 | 23.700000000000003 / 46.63 / 81.82 | 7.800000000000001 / 29.04 | 0.635 | (0.48, 16.7) | 245.5 | 254.0 | 5469 - 6277 | 0.0
+S6 | 150 | 971 | 25.795 / 54.91 / 79.35 | 9.774999999999999 / 48.51 | 1.06 | - | 283.0 | 416.5 | 10752 - 12473 | 0.0
+per town ms: med 70.6 max 211.6 of 9227
+trimmed 382 pruned 784
+## /home/user/maps-scratch/probe/site.jsonl 50 towns; fail [] bugs []
+reference row broken: []
+junction row: []
+oracle: []
+stage | towns | stage ms med | both med / p95 / max | walk med / max | bare med | arms med/max | refs med | live med | subjects min-max | pending
+S1 | 50 | 7339 | 5.470000000000001 / 22.56 / 44.8 | 1.395 / 9.1 | 0.24 | - | 52.5 | 28.5 | 28 - 6041 | 0.0
+S3 | 50 | 32463 | 17.845 / 42.3 / 62.88 | 6.1850000000000005 / 22.49 | 0.41 | - | 64.5 | 39.5 | 1313 - 7075 | 0.0
+S4 | 50 | 910 | 11.665 / 33.64 / 70.38 | 5.79 / 29.1 | 0.535 | (0.14, 8.53) | 100.0 | 78.0 | 3525 - 8633 | 0.0
+S5 | 50 | 40572 | 24.735 / 50.29 / 73.02 | 7.300000000000001 / 29.97 | 0.83 | (0.44, 3.4) | 280.0 | 255.5 | 6504 - 13568 | 0.0
+S6 | 50 | 1336 | 29.855 / 88.57 / 184.22 | 11.57 / 50.17 | 1.5950000000000002 | - | 361.5 | 538.0 | 11832 - 22501 | 0.0
+per town ms: med 102.2 max 351.9 of 90257
+trimmed 367 pruned 451
+## /home/user/maps-scratch/probe/s8.jsonl 20 towns; fail [] bugs []
+reference row broken: []
+junction row: [('integrated:2', ["junction-arms: 1 problem(s) at S5's end: junction:159 names way:83, which does not pass its vertex"])]
+oracle: [('integrated:2', 'S5', ['junction:159(T) way:83']), ('integrated:2', 'S6', ['junction:159(T) way:83']), ('integrated:2', 'S8', ['junction:159(T) way:83'])]
+stage | towns | stage ms med | both med / p95 / max | walk med / max | bare med | arms med/max | refs med | live med | subjects min-max | pending
+S1 | 20 | 337 | 0.395 / 2.07 / 6.01 | 0.22 / 8.71 | 0.01 | - | 1.0 | 2.0 | 6 - 6 | 0.0
+S3 | 20 | 3212 | 7.62 / 30.17 / 34.96 | 6.4350000000000005 / 17.72 | 0.14 | - | 13.0 | 13.0 | 888 - 1010 | 0.0
+S4 | 20 | 524 | 9.625 / 23.23 / 23.79 | 6.045 / 17.15 | 0.33499999999999996 | (0.155, 2.17) | 47.5 | 48.0 | 2484 - 2647 | 0.0
+S5 | 20 | 4809 | 33.019999999999996 / 56.82 / 62.63 | 9.375 / 21.22 | 0.815 | (0.54, 4.93) | 247.0 | 255.5 | 5542 - 6218 | 0.0
+S6 | 20 | 1153 | 34.18 / 71.35 / 72.04 | 16.225 / 31.43 | 1.56 | - | 282.5 | 415.5 | 11064 - 12104 | 0.0
+S8 | 20 | 113948 | 169.32999999999998 / 323.86 / 340.43 | 74.98 / 188.43 | 5.074999999999999 | - | 6059.0 | 6199.5 | 32539 - 34442 | 1312.0
+per town ms: med 286.0 max 433.2 of 123570
+trimmed 53 pruned 120
+## /home/user/maps-scratch/probe/s8j.jsonl 8 towns; fail [] bugs []
+reference row broken: []
+junction row: []
+oracle: []
+stage | towns | stage ms med | both med / p95 / max | walk med / max | bare med | arms med/max | refs med | live med | subjects min-max | pending
+S1 | 8 | 1264 | 1.72 / 3 / 10.68 | 0.355 / 2.4 | 0.095 | - | 10.5 | 7.0 | 6 - 1535 | 0.0
+S3 | 8 | 3985 | 4.355 / 7.82 / 12.71 | 2.0300000000000002 / 6.19 | 0.25 | - | 22.5 | 16.0 | 341 - 1962 | 0.0
+S4 | 8 | 190 | 5.02 / 8.73 / 11.09 | 2.0949999999999998 / 5.6 | 0.25 | (0.09, 0.49) | 49.0 | 41.0 | 757 - 2647 | 0.0
+S5 | 8 | 5106 | 9.4 / 20.78 / 22.4 | 4.93 / 16.02 | 0.42500000000000004 | (0.12, 2.81) | 69.5 | 55.5 | 1329 - 6135 | 0.0
+S6 | 8 | 433 | 13.760000000000002 / 21.06 / 34.3 | 3.9799999999999995 / 37.95 | 0.52 | - | 99.0 | 131.5 | 3253 - 11283 | 0.0
+S8 | 8 | 10522 | 43.155 / 52.78 / 134.44 | 9.945 / 48.39 | 1.835 | - | 795.5 | 833.0 | 5711 - 33313 | 176.5
+per town ms: med 79.6 max 190.8 of 24570
+trimmed 0 pruned 2

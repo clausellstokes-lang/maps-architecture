@@ -1,0 +1,16 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "session-gates",
+  "lane": "session/gates-1",
+  "lanes": ["session/gates-1"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T02:30:51.655Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/session-gates.md"],
+  "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/session-gates.md", "status": "created", "sha256": "6cfd0fac2e6f5056287a05772d9e5e4152a25b1bdcd74d435d0f0e66ee0aa0e6", "size": 5284 }
+  ],
+  "appends": []
+}

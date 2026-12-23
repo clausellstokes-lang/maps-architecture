@@ -1,0 +1,7 @@
+base|--s8 base
+cold|--s8 wavep --load --one --guard
+chain|--s8 plan2xp --guard
+load|--s8 plan2xp --load --guard
+warm|--s8 wavep --load --one --guard --warm 2
+warm-w2|--s8 wavep --load --one --guard --warm 2 --workers 2
+warm-w4|--s8 wavep --load --one --guard --warm 2 --workers 4

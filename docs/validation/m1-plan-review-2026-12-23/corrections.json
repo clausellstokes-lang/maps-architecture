@@ -1,0 +1,1110 @@
+[
+ {
+  "id": "PIC-01",
+  "severity": "blocker",
+  "items": [
+   "M1-pic-01"
+  ],
+  "file": "docs/build-prep/M1/work/render.json (M1-pic-01); docs/build-prep/M1/tools/plan/prose.py (sections 6 and 7 of M1.md)",
+  "change": "1. work/render.json, M1-pic-01, tests[0].what: \"seed 101 at CITY, water none and river: an SVG and a PNG\" becomes \"CITY, water none at seed 101 and water river at seed 303: an SVG and a PNG\".\n2. Same item, exitBars[0].bar: \"two pictures (flat and river CITY, seed 101) written\" becomes \"two pictures (flat CITY at seed 101, river CITY at seed 303) written\".\n3. Same item, checker: \"and in the second the river with bridges\" becomes \"and in the second (river, seed 303) the river with at least one built bridge\".\n4. Same item, builds, after the sentence that ends \"(101, 202, 303).\" add: \"The pair filed as the first picture is the flat town of seed 101 and the river town of seed 303: at seed 101 the river runs outside the frame and no bridge is built.\"\n5. tools/plan/prose.py, the paragraph \"What the first picture shows\": \"Two pictures, seed 101: the flat CITY and its river variant.\" becomes \"Two pictures: the flat CITY of seed 101 and the river CITY of seed 303 (at seed 101 the river runs outside the frame).\", and \"in the second, the river with its bridges\" becomes \"in the second, the river with its bridge\".\n6. tools/plan/prose.py, rule 4 of section 7, at its end: \"An item whose picture must show a river or a bridge files it at seed 303 and says so.\"\n7. The README needs no edit: its line 9 names no seed.\n8. One line for the re-read at M0's close: count the built bridges of river seed 303 again on M0's last tree (S3, S4 and S5 are still open, and the rows Q248, Q249 and Q261 move the river's outline). If there is none, name another seed."
+ },
+ {
+  "id": "PIC-02+PIC-17",
+  "severity": "blocker",
+  "items": [
+   "M1-pic-00 (new)",
+   "M1-pic-01",
+   "M1-scaf-01",
+   "M1-kern-05",
+   "M1-time-09",
+   "M1-ren-04",
+   "M1-time-03",
+   "M1-time-06",
+   "M1-exp-02",
+   "M1-exp-03",
+   "M1-zoom-01",
+   "M1-app-01"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/render.json; work/base.json; work/rig.json; work/plots.json; tools/plan/prose.py (rule 4)",
+  "change": "1. New item in M1-index.json: id M1-pic-00, title \"The early picture, and the one function that opens a browser\", package @plat/bench, group render, kind integration, wave 1, hours 5, dependsOn [M1-scaf-01], movesOutput false, firstPicture false, visible \"M0's town in plain tones: streets, blocks, walls, gates, river, bridges\", owns [plat/bench/src/picture/, plat/bench/test/picture/, plat/packages/testkit/src/browser/, plat/packages/testkit/test/browser/]. The scaffold then creates the two new folders with their barrel line, because the folder table of M1.md section 8 is printed from the owns lists.\n2. Its item in work/render.json. builds: (a) openChromium() in testkit/src/browser/: it takes the path in PLAT_CHROMIUM if set, else the pinned build if it is there, else /opt/pw-browsers/chromium_headless_shell; it returns the browser and its version; none found is a named answer, never a throw. (b) `corepack pnpm bench -- picture` draws M0's base run with exported names only: runBase, the kerbs of S8, the way spines with wayWidthCm, the wall traces, each gate at its own vertex (PIC-07), the water faces, the built bridges, as one SVG with one group per slot, and a PNG through openChromium. Both frames, `--set` for the three fixed seeds, picture.json with the counts and the browser's version, a caption that says what is not there yet. tests: the same SVG bytes twice; marks = records less those reported as left out; no browser = exit code 3 with the SVG kept; PLAT_CHROMIUM wins over the other two paths. exitBars: \"2 pictures (flat CITY seed 101, river CITY seed 303) filed as PNG\" (here); \"0 bytes differ between two shots of one page in one browser version\" (pr). checker: open both pictures; take the browser's path away and read exit code 3.\n3. M1-pic-01 (index and work): strike plat/bench/src/picture/ and plat/bench/test/picture/ from owns, add takesOver for both from M1-pic-00, add M1-pic-00 to dependsOn. Its builds: \"rasters that SVG in the installed Chromium through playwright-core\" becomes \"rasters that SVG through openChromium of M1-pic-00\".\n4. Add M1-pic-00 to the dependsOn of M1-ren-04, M1-time-03, M1-time-06, M1-exp-02, M1-exp-03, M1-zoom-01 and M1-app-01 (tried: no item moves, 0 red). Each opens a browser only through openChromium.\n5. M1-kern-05 exitBars[0] and M1-time-09 exitBars[0] and [1] get the time \"after M1-pic-00\" (they stand in the same wave).\n6. M1-scaf-01 builds (8): the harness row `picture` of scripts/bench.mjs names M1-pic-00 as its owner.\n7. tools/plan/prose.py, rule 4: add \"Every harness opens its browser through openChromium of @plat/testkit. The caption and picture.json name the browser's version, and pixels are compared only between runs of one version. The pinned version stays for the cross-host runs. The items of waves 2 and 3 file with the tool of M1-pic-00.\"\n8. At once and outside plat/: one page for the owner under docs/validation/ with the flat town of seed 101 and the river town of seed 303, once before and once after the one change of J848.\n9. The refuter ran this in the index: 0 items move, 0 red."
+ },
+ {
+  "id": "PIC-03",
+  "severity": "blocker",
+  "items": [
+   "M1-lay-00",
+   "M1-con-03",
+   "M1-ren-01"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-lay-00); docs/build-prep/M1/work/base.json (M1-con-03)",
+  "change": "1. work/layout.json, M1-lay-00, builds: \"keyOf gives the cached entity key of an id, revisionOf its leaf digest, nameOf its name when a naming stage has run.\" becomes \"keyOf(id) is words 0 and 1 of entityKey(seed key, lineage, arena) where the model holds a lineage (districts, blocks, lanes), else words 0 and 1 of H128 over the seed key and the id's text. revisionOf(id) is the low 32 bits of the entity's leaf digest by the leaf rule of section 6.2: view.ts computes it with digestLeaf of @plat/model over levelDigests while the model digest holds no leaf for the id, and reads it from the digest once it does (M1-lay-04). Both are pure functions of the seed, the id and the record, so the view of a decoded town gives the same values. nameOf gives its name when a naming stage has run.\"\n2. Same item, extends: add @plat/kernel:entityKey, @plat/kernel:H128, @plat/kernel:levelDigests, @plat/model:digestLeaf.\n3. Same item, tests, new: \"view-keys: flat and river at seeds 1 to 6: keyOf and revisionOf answer for every id of the view; the revision moves when a field of the record moves; the key does not.\" File plat/packages/layout/test/pipeline/view/keys.test.ts.\n4. work/base.json, M1-con-03, builds, where TownView is described: add \"keyOf and revisionOf follow the rule written in M1-lay-00; no reader computes another key.\"\n5. M1-index.json, M1-lay-00: 3 hours become 5 (the writer's estimate, because PIC-07, PIC-09 and PIC-10 add to the same item; tried: the first picture stays at hour 29)."
+ },
+ {
+  "id": "PIC-04",
+  "severity": "blocker",
+  "items": [
+   "M1-lay-04 (new)",
+   "M1-id-01",
+   "M1-lay-02",
+   "M1-host-08",
+   "M1-doc-03",
+   "M1-gold-03",
+   "M1-inv-02 (new)"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/layout.json; work/base.json; work/doc.json; work/exit.json; work/rig.json",
+  "change": "1. New item in M1-index.json: id M1-lay-04, title \"The standing records enter the digest\", package @plat/layout, group layout, kind build, wave 4, hours 6, dependsOn [M1-lay-02, M1-id-01, M1-reg-03], takesOver plat/packages/layout/src/pipeline/runner.ts from M1-lay-02, movesOutput true, owns [plat/packages/layout/src/pipeline/records.ts, plat/packages/layout/test/pipeline/records/].\n2. Its item in work/layout.json. builds: after each stage the runner mints (mintStanding, M1-id-01) and puts every record of that stage's output keys into the model digest, in address order; a stage that is rolled back takes its records back. The model root and the stage roots move once, here, declared, before any golden. tests: for each kind the records in the digest equal the records in the data keys, flat and river, seeds 1 to 6; one changed field of a street, a gate and a district each moves the root; a rolled-back stage leaves the root as it was. exitBars: \"0 kinds whose records differ between the digest and the data keys on 12 of 12 towns\" (here). checker: leave one kind out of the walk in a copy: the first test must fail.\n3. M1-gold-03 gains M1-lay-04 in dependsOn, and its entry conditions (builds, \"Before the act the seat checks the gate\") gain: \"for each kind the records in the digest equal the records in the data keys\".\n4. work/base.json, M1-id-01, builds: \"(terrain, water bodies, enceintes, gates, bridges, plazas)\" becomes \"(terrain, water bodies, ways, junctions, enceintes, gates, bridges, plazas)\".\n5. work/doc.json, M1-host-08: the bar \"identical root and identical display list after snapshot, encode and decode on 12 of 12 towns\" gets the time \"after M1-lay-04\"; so do its tests \"both views\" and \"whole\". M1-doc-03: its tests on whole towns (save-load-save) get the same time.\n6. work/rig.json, M1-inv-02 (new, see A2-18): one more row, \"for each kind the records in the digest equal the records in the data keys\", and an edge on M1-lay-04. Not M1-inv-01: it is full and stands a wave before the records are there.\n7. The refuter ran items and edges in the index: 0 items move, 0 red, both chains unchanged. (As edges of M1-host-08 and M1-doc-03 on M1-lay-02 it would move 34 items.)"
+ },
+ {
+  "id": "PIC-05",
+  "severity": "blocker",
+  "items": [
+   "M1-con-06",
+   "M1-tab-03"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (M1-con-06, restates); docs/build-prep/M1/work/base.json (M1-con-06)",
+  "change": "1. M1-index.json and work/base.json, M1-con-06: restates gains plat/packages/tables/test/data/golden.test.ts.\n2. work/base.json, M1-con-06, builds, add: \"The one assertion of tables/test/data/golden.test.ts on the folder's content is widened: the thirteen tables stay pinned by digest, workLimits.json stays, and the names in M1_TABLE_SOURCES and STYLE_SOURCES and the folders packs and presets are allowed.\"\n3. M1-tab-03 owns the test folder in the same wave: the second of the two to land works on the landed text (rule 10). M1-scaf-01 needs no change.\n4. Tried in the index: 0 red, no item moves."
+ },
+ {
+  "id": "A2-01+PIC-16",
+  "severity": "blocker",
+  "items": [
+   "M1-kern-01",
+   "M1-kern-03",
+   "M1-kern-07",
+   "M1-doc-01",
+   "M1-hard-01"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/base.json (M1-kern-01, M1-kern-03, M1-kern-07); work/doc.json (M1-doc-01); work/exit.json (M1-hard-01); docs/build-prep/M1/m0-deferrals.md l.185; docs/build-prep/M1/wbs-skeleton.md l.69, l.304",
+  "change": "1. work/base.json, M1-kern-01, builds: \"roles.json goes to version 2: one new edge role, passage, id 56, structural, rank 56 at the end so no existing rank moves\" becomes \"roles.json goes to its next version: one new edge role, passage, structural, at the next free id and rank at M0's close (today id 57, rank 57, since 3; version 3, 58 rows), at the end so no existing rank moves\". Add: \"simple is false on shape.\"\n2. Same item, tests[0].what (T-V14-32): \"the ids, names, kinds and ranks of version 1 are the first rows of every registry, unchanged\" becomes \"the ids, names, kinds and ranks of every version M0 closes with (roles: versions 1 and 2, 57 rows) are the first rows of every registry, unchanged\".\n3. M1-index.json and the item: restates gains plat/packages/kernel/test/arena/registry-version.test.ts and plat/packages/kernel/test/io/corrupt.test.ts. The second lies in M1-kern-03's folder, same wave: the second to land works on the landed text (rule 10).\n4. M1-kern-03, exitBars[2].bar: \"0 of their chunk hashes moved\" becomes \"0 of their chunk hashes moved under one registry version\".\n5. M1-kern-07 (it also writes API.md's line \"57 named roles\"), M1-doc-01 and M1-hard-01 read the registry version by its exported name, never as a number.\n6. m0-deferrals.md l.185 and wbs-skeleton.md l.69 and l.304: \"roles.json version 2\" becomes \"roles.json, the next version\"."
+ },
+ {
+  "id": "A2-02+PIC-12",
+  "severity": "blocker",
+  "items": [
+   "M1-kern-00 (new)",
+   "M1-pool-01",
+   "M1-pool-02",
+   "M1-kern-02"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/base.json",
+  "change": "1. New item in M1-index.json: id M1-kern-00, title \"The unit frame: a write log that stays open across commits\", package @plat/kernel, group base, kind build, wave 0, hours 6 (an estimate, at most 8), dependsOn [], movesOutput false, owns [plat/packages/kernel/src/tx/frames.ts, plat/packages/kernel/src/arena/write.ts, plat/packages/kernel/src/index/spatial.ts, plat/packages/kernel/test/unitframe/].\n2. Its item in work/base.json. builds: a frame that stays open across commits: the recorder and the index log are kept, a batch's frame is a mark inside it, an index rebuild inside it is logged by reference; without the outer frame a batch behaves byte for byte as today. Closing it takes everything back and moves the restore generation of the levels it touched. tests: a digest and a stamp kept inside unit 1 are refused after it closes; the frame check of kernel/test/tx/support.ts run over whole units of several batches; a throw half way; every M0 test of the transaction unchanged. exitBars: \"0 bytes of the arena, its index and its version differ after 200 units opened and closed\" (pr); \"0 vectors of M0's transaction tests moved\" (here). checker: leave the generation where it is: the stale-digest test must fail.\n3. M1-kern-02: in owns, plat/packages/kernel/src/tx/ becomes the list chains.ts, index.ts, ops.ts, profile.ts, relevel.ts, savepoint.ts, state.ts, tx.ts, types.ts, writers.ts and the new order.ts, each with the folder's path and without frames.ts (with the folder the validator says \"lies under\"). dependsOn gains M1-kern-00.\n4. M1-pool-01: dependsOn gains M1-kern-00. builds: \"opens an outer frame on the arena's existing write log\" becomes \"opens the unit frame of M1-kern-00\". closeOverlay moves the restore generation; attachBase starts a generation of its own (startCopyGeneration). It stays at 8 hours.\n5. M1-pool-02, builds (3): add \"The merge raises each version once and hands on one commit record.\"\n6. Tried in the index: 0 items move, 0 red, both chains unchanged. No order line between M1-pool-01 and M1-kern-02 is needed."
+ },
+ {
+  "id": "A2-04",
+  "severity": "blocker",
+  "items": [
+   "M1-net-07",
+   "M1-city-03"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-net-07); docs/build-prep/M1/work/exit.json (M1-city-03)",
+  "change": "1. work/layout.json, M1-net-07, exitBars[0].bar: \"Hausdorff 0 between S8's working block and S9's block on 12 of 12 seeds\" becomes \"on 12 of 12 seeds: the same number of blocks in S8 and S9, 0 blocks beyond the bound (2 times the square root of 2 times LATTICE.attractCm), the exact share at or above its floor cell, every block that is not equal listed with its cause; M0's closing count is the ceiling\".\n2. Same item, tests[0].what: \"each S9 block equals S8's working block, Hausdorff 0\" becomes \"each S9 block against S8's working block by the bar's four numbers\". The test computes the bound from LATTICE.attractCm, because the test kit may not import the bench, and holds the floor as a named cell.\n3. Same item, checker: \"Shift one spine width by 2 cm in S9 only: block-equals-s8 must fail.\" becomes \"Shift every spine width by 2 cm in S9 only: the exact share must fall below the floor.\"\n4. work/exit.json, M1-city-03, exitBars[2].bar: \"S8 block equals S9 block, Hausdorff 0 on 50 of 50 towns\" becomes \"S8 block against S9 block on 50 of 50 towns: the same number, 0 beyond S8S9_BOUND_CM, the exact share at least S8S9_EXACT_FLOOR, both read by name from the bench\". In builds, \"S8's working block equals S9's committed block: Hausdorff 0 on every block of 50 towns\" changes the same way.\n5. Same item, tests[3].what: \"a block moved by 1 cm gives Hausdorff 1 and fails\" becomes \"a block moved by 74 cm fails; one moved by 1 cm is counted as not equal and passes\".\n6. Re-read both when M0-a-09 S23 and S8 planned first are in."
+ },
+ {
+  "id": "A2-03+OW-04+A5-F2",
+  "severity": "blocker",
+  "items": [
+   "M1-cnt-02",
+   "M1-ros-01",
+   "M1-ros-02",
+   "M1-cnt-12",
+   "M1-cnt-07",
+   "M1-port-04",
+   "M1-con-02",
+   "M1-con-04",
+   "M1-con-06"
+  ],
+  "file": "docs/build-prep/M1/work/content.json; work/doc.json (M1-port-04); work/base.json (M1-con-02, M1-con-04); docs/build-prep/M1/tools/plan/choices.py (one new row)",
+  "change": "1. work/content.json, M1-cnt-02, builds: the food list gains horsemill after windmill, \"the 52 rows\" becomes \"the 53 rows\"; \"windmill's condition 'where no watermill site' is requires [farmland] and the tag alt.watermill, which the roster run reads as: only when the watermill's own gate fails.\" becomes \"watermill, windmill and horsemill share one count, 1 per 1 500, written on the watermill row alone; the other two take [0, 1]; their requires cells (water; farmland; farmland) gate a form, never the count; there is no alt. tag.\" tests[1].what: \"exactly 14 food rows and 38 craft rows\" becomes \"exactly 15 food rows and 38 craft rows\". tests[2].what: \"the 13 rows with a requires cell\" becomes \"the 14 rows with a requires cell\". exitBars[1].bar: \"52 class rows equal to V11 cell for cell\" becomes \"53 class rows equal to V11 cell for cell\".\n2. M1-ros-01, builds: \"0 when a site gate fails (requires against the site's resource shares) or an alt. tag's class has its own gate open;\" becomes \"0 when a site gate fails (requires against the site's resource shares);\" and add \"Mills: the shared count gives the number of mills. Mill number n draws its form on roster/watermill/<n> with equal chance among the open forms; its ordinal is its place inside the class it takes (0, 1, 2 without a gap), so the prefix rule holds. No form open: no mill, and one line that flour is brought in. The run's input carries three yes/no answers: mill seat, open wind, work stock.\" tests[2].what: \"no water: 0 tanneries, 0 watermills, windmills instead; no farmland: 0 windmills and a line that flour is brought in\" becomes \"no water: 0 tanneries, 0 watermills and the same number of mills; no form open: 0 mills and the line that flour is brought in; all three open: about a third each over 1 000 mill numbers\".\n3. M1-ros-02, builds, add: \"s2Slot fills the three answers from the requires gates at M1 (water; farmland; farmland). A mill added for need takes its form the same way.\" defers, add: \"the tests for a mill seat with a fall, open wind and work stock -> M2b, with the sites of the outside classes\".\n4. M1-cnt-12, tests[2].what: \"each has a producing class of M1 (watermill or windmill; maltings)\" becomes \"each has a producing class of M1 (watermill, windmill or horsemill; maltings)\". supply.json names all three as producers of flour, each with its grain edge.\n5. M1-cnt-07, builds, add: \"A mill takes a water name only when it is a watermill.\"\n6. M1-port-04, builds, add: \"A class cell that joins the three mills by + stands for one of them per member by V11's mills rule, in the kinds and in the absent rows.\"\n7. work/base.json, M1-con-02: RelationRule.kind takes openWind and RelationRule.to takes landuse:workstock (docs/ARCHITECTURE.md l.16628 and l.16633); M1-con-06 re-uses the type. M1-con-04: LandUse takes workStock (l.2388). M1-con-01 needs nothing.\n8. tools/plan/choices.py, one new row (next free id, item M1-ros-02): \"At M1 the three answers are the resource gates water, farmland, farmland; the exact tests of the site come with the outside sites at M2b.\""
+ },
+ {
+  "id": "OW-01",
+  "severity": "blocker",
+  "items": [
+   "M1-city-06",
+   "M1-gold-02",
+   "M1-net-04",
+   "M1-C-0007",
+   "M0-t-01",
+   "M0-t-02",
+   "C-0080"
+  ],
+  "file": "plat/bench/src/fusion/timing.ts l.20 and plat/docs/build/choices.md l.91 (M0, before M0-t-01 runs); docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/rig.json; work/layout.json; tools/plan/choices.py (row 7); tools/plan/prose.py (rule 7); README-2026-12-22.md (question 9); docs/ARCHITECTURE.md l.6919 and l.22180",
+  "change": "1. M0, before M0-t-01 runs: plat/bench/src/fusion/timing.ts l.20, changeOnMiss: \"extramural growth stops at secondary (lanesInfillOnly, regimes.json settings) in a T-fix round and the gate re-runs in T2 (§4.4; C-0080)\" becomes \"the budget is re-declared at the measured p95 (J618 (d)); lanesInfillOnly is measured on three towns and applied only on a new yes of the owner (J848)\". C-0080 in plat/docs/build/choices.md gets one dated line that says the same for the fusion gate.\n2. work/rig.json, M1-city-06, builds step (3), from \"Miss: apply the first pre-decided change\" to \"the bar table's row gets the new number and its date.\" becomes: \"Miss: re-declare the CITY model budget at the measured p95, inside ten seconds, decided by the seat under J618 (d) and told to the owner in one line; the bar table's row gets the new number and its date. The lane switch (settings/lanesInfillOnly) is measured on three towns and shown as a before-and-after pair; it is applied only on a new yes of the owner.\" The last sentence, \"This is the one item that may move the output after the first golden.\", is struck.\n3. Same item: movesOutput becomes false and declaredShift is struck, in M1-index.json and in the work file in one edit (one without the other is red). tests[1] \"declared\" becomes \"the golden check gives 0 moves\". exitBars[2].bar: \"the statistics verdict green again after any changed cell, 3 of 3 configurations\" becomes \"the statistics verdict of M1-city-05 quoted for 3 of 3 configurations\". interfaces: the fallback word 'class boundary' becomes 'class boundary shown'.\n4. work/rig.json, M1-gold-02, builds: \"The class-boundary row names M1-net-04 and the cell settings/lanesInfillOnly of regimes.json.\" gets the addition \"It is applied only on a new yes of the owner.\"\n5. work/layout.json, M1-net-04, builds: \"its cell settings/lanesInfillOnly is the fusion gate's time fallback, which M1-city-06 may set through a fix round here.\" becomes \"its cell settings/lanesInfillOnly stays false; it is set only on a new yes of the owner.\"\n6. tools/plan/choices.py, row 7 (M1-C-0007): \"If the fusion time verdict misses after the class-boundary move, the CITY model budget is re-declared at the measured p95 as a D-18 amendment.\" becomes \"If the fusion time verdict misses, the CITY model budget is re-declared at the measured p95 as a D-18 amendment. No street moves for it: the class-boundary move is shown as a picture pair and applied only on a new yes of the owner.\"\n7. tools/plan/prose.py, rule 7: \"After the golden nothing moves output without a shift record; the index names the one item that may ({{SHIFTITEM}}, `declaredShift`).\" becomes \"After the golden only a declared repair of a fault moves output, with its shift record; no item of the plan does.\"\n8. README, question 9 is worded again: see owner.md.\n9. The design (l.6919, l.22180) at the next design pass."
+ },
+ {
+  "id": "A5-F36",
+  "severity": "blocker",
+  "items": [
+   "M1-plot-12 (new)",
+   "M1-plot-10",
+   "M1-wall-03",
+   "M1-wall-06",
+   "M1-dist-04",
+   "M1-cnt-03",
+   "M1-town-02",
+   "M1-inv-01"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/plots.json; work/layout.json; work/content.json (M1-cnt-03); work/exit.json (M1-town-02); work/rig.json (M1-inv-01); tools/plan/choices.py (one new row)",
+  "change": "1. New item in M1-index.json: id M1-plot-12, title \"Reserved ground: the plot and the building of castle, precinct and institution\", package @plat/plots, group plots, kind build, wave 4, hours 6, dependsOn [M1-con-08, M1-con-09, M1-plot-07, M1-plot-08, M1-plot-09], movesOutput true, visible \"the keep in the castle, the temple or cathedral on its ground beside the main square, and every institution too large for a block\", owns [plat/packages/plots/src/reserved/, plat/packages/plots/test/reserved/, plat/packages/testkit/test/plots/reserved/].\n2. Its item in work/plots.json (with a scopeNote, because validate.py takes the block field `interior` for rooms inside houses, the work of a later milestone). builds: for each reservation of kind castle, precinct or institution: one Block (interior 'reserved'); one plot on its free face, designated with its class (castle; the cathedral or the first church on the precinct; the class of the S7b row); access from its gate or from the square; one S11 building. The castle's building is CastleParts.keep as a fixed wing, the others take the detached plan. Its height comes from the heights table (A5-F20). tests, on the contract fixtures: one block, one plot and one building for each of the three kinds; the keep's ring unchanged; a reservation of kind plaza, market or park gets none; a refused building leaves the plot vacant and reported. exitBars: \"exactly 1 plot and 1 building on every castle, precinct and institution reservation of the fixtures, 0 on the other kinds\" (here).\n3. M1-plot-10: dependsOn gains M1-plot-12; builds, add \"Reserved ground is built by M1-plot-12, called before the built blocks of the district.\"\n4. M1-wall-06, builds: \"Tower, gatehouse and band footprints are L3: the stage hands their rings on as data and S10 (0) cuts them.\" gets the addition \"The keep's ring (CastleParts.keep) is handed on the same way, for M1-plot-12.\"\n5. M1-wall-03, builds: \"`plot` names the reservation's face until S10 makes the plot, `keep` the id S11 will build.\" becomes \"`plot` names the reservation's face until M1-plot-12 makes the plot and the keep's building; `keep` is that building's id.\"\n6. M1-dist-04, builds: after \"claimRequestsOf lists every allocated item larger than one block\" add \"but no class S3 has already reserved ground for (the castle, the cathedral or first church on the precinct)\".\n7. M1-cnt-03, builds: \"its footprint is the claim's\" becomes \"its footprint is CastleParts.keep\".\n8. M1-town-02, builds (3): \"every reservation empty of plots\" becomes \"every square, market and park reservation empty of plots and every castle, precinct and institution reservation with exactly one plot and one building\". The same fact in crossStageFacts of M1-inv-01 (it stays one of the eight). M1-town-02, tests, new: \"landmarks: keep and temple stand in 12 of 12 towns that ask for them\".\n9. tools/plan/choices.py, one new row: who makes the plot and the building of reserved ground (M1-plot-12), because the design names no stage.\n10. The refuter ran item and edge in the index: 0 items move, 0 red."
+ },
+ {
+  "id": "PIC-06",
+  "severity": "fault",
+  "items": [
+   "M1-scaf-01",
+   "M1-con-03",
+   "M1-con-04"
+  ],
+  "file": "docs/build-prep/M1/work/base.json (M1-scaf-01); docs/build-prep/M1/M1-index.json (its restates)",
+  "change": "1. M1-scaf-01, builds, part (12), add: \"The import rule of plat/packages/model/test/types/types.test.ts is widened in this item: beside types, records, schema and stage a file may import view, ground, built, edit, doctypes and the package's own index.ts.\"\n2. M1-scaf-01, restates (index and work file), add: plat/packages/model/test/types/types.test.ts.\nThe one expression today: /^\\.\\.\\/(types|records|schema|stage)\\/index\\.js$/ (l.377)."
+ },
+ {
+  "id": "PIC-07",
+  "severity": "fault",
+  "items": [
+   "M1-con-03",
+   "M1-lay-00",
+   "M1-ren-01"
+  ],
+  "file": "docs/build-prep/M1/work/base.json (M1-con-03); work/layout.json (M1-lay-00)",
+  "change": "Write into the builds of M1-con-03 (at TownView's reader `point`) and of M1-lay-00: \"A gate stands at the vertex { role: gate, entity: its id, ordinal: 0 }; a water gate stands between its two bank vertices (Gate.banks). Its opening is the width of its way; for a water gate the distance between its two banks; for a gate without a way the lane width of the ways table. Its bearing is the normal of the trace at that place. No reader goes from the gate to Gate.junction.\" M1-lay-00, tests, new: \"gates: on flat and river seeds 1 to 6 every gate has a point, an opening above 0 and a bearing\"."
+ },
+ {
+  "id": "PIC-08",
+  "severity": "fault",
+  "items": [
+   "M0-c-02 S9 (its brief)",
+   "M1-net-05",
+   "M1-wall-05",
+   "M1-wall-02",
+   "M1-inv-01",
+   "M1-net-04"
+  ],
+  "file": "docs/validation/spec-c02-s9-2026-12-22/brief.md (M0, now) and docs/M0-FIX-QUEUE.md (one new row); if M0 leaves it: docs/build-prep/M1/M1-index.json, work/layout.json, work/rig.json",
+  "change": "1. Today, on M0's side: one line in the brief of M0-c-02 S9 and one queue row (owner M0-c-02 with M0-c-03): \"Count offGate and the angle of the wall's two arms at every gate, before and after, on the river towns 101, 202, 303, 3 and 6 at CITY. The cure (the gate slides along its street to where the street meets the smoothed line, or the last stretch of the street is solved again inside the committed wall) lands in the one change. Bar: offGate 0 on these towns, or the reason is written down.\"\n2. Only if M0 leaves it: M1-net-05 grows from 6 to 8 hours and gets part (5): \"a stretch of a gate's street that meets the wall off its gate is solved again inside the committed wall; offGate is 0\", with river seeds 101, 202, 303, 3 and 6 pinned. Its test \"m0-path\" and its bar \"0 S4 digests moved where no rung fires\" get the words \"and offGate was 0\". The two later roads that cross the second wall without a gate (seed 101 way:3, seed 303 way:75) become pinned seeds of M1-net-04.\n3. Either way: M1-wall-05, exitBars[1] (\"0 ways across a trace off a gate on 400 seeds of river and coast\"): `when` becomes \"after M1-net-10\". M1-inv-01's row on crossings is judged on river towns from then on. M1-wall-02, builds, add: \"Where the two arms of the wall meet under 60 degrees at a gate, the gatehouse stands square to the street, and the report names the gate.\""
+ },
+ {
+  "id": "PIC-09+A2-20",
+  "severity": "fault",
+  "items": [
+   "M1-lay-00",
+   "M1-ren-01",
+   "M1-net-07",
+   "M1-lay-01"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json",
+  "change": "1. M1-lay-00, builds, add: \"rings(ref, key) looks a block's reference up by its owner in S8's block faces and reads every seed of BlockFaces.seeds. A block of kind empty is reported as empty and is no fault.\"\n2. M1-lay-00, tests[1].what: \"way, block, district, gate and bridge counts equal the model's own\" becomes \"way, block, district, gate and bridge counts equal the model's own less those handed to onMissing\"; one new test on a block in two pieces.\n3. M1-net-07: the same rule for the seeds, with the same test.\n4. M1-lay-01 keeps the batch that M0's S8 stage hands on; the slot that wraps M0's own stage object gives it by itself (M1-con-08, test \"wrapped stages\")."
+ },
+ {
+  "id": "PIC-10",
+  "severity": "fault",
+  "items": [
+   "M1-lay-00",
+   "M1-con-04"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (owns); docs/build-prep/M1/work/layout.json; work/base.json",
+  "change": "1. M1-lay-00, tests[2].file: \"plat/packages/layout/test/pipeline/view/order.test.ts\" becomes plat/packages/testkit/test/layout/view/order.test.ts; owns gains plat/packages/testkit/test/layout/view/.\n2. M1-con-04, tests[0].file: \"plat/packages/model/test/records/reserved/absent.test.ts\" becomes plat/packages/testkit/test/model/reserved/absent.test.ts; owns gains plat/packages/testkit/test/model/reserved/.\n3. M1-con-04, exitBars[0]: \"0 rows of the 12 reserved kinds on an M1 town\" (here) becomes two bars: \"0 rows of the 12 reserved kinds on the M0 flat town\" (here) and \"0 rows of the 12 reserved kinds on an M1 town\" (after M1-town-04)."
+ },
+ {
+  "id": "PIC-11",
+  "severity": "fault",
+  "items": [
+   "M1-ren-07",
+   "M1-ren-01",
+   "M1-lay-00",
+   "M1-ren-05",
+   "M1-ink-01",
+   "M1-con-03"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (one edge); work/render.json; work/content.json; work/base.json; tools/plan/prose.py (order line of wave 2)",
+  "change": "1. M1-ren-07, dependsOn gains M1-con-02.\n2. prose.py, order line of wave 2, add: \"M1-lay-00 first; M1-ren-01 may start beside it on viewFixture and lands after it.\"\n3. M1-ren-05, exitBars[0] (\"every entity mark addressable from the metadata, 100 % of a CITY list\"): `when` becomes \"after M1-ren-01\". Its checker's second sentence and M1-ink-01's checker begin with \"After M1-pic-01:\".\n4. M1-ink-01, checker: \"paper, water, ground, casing, body, river, pier, wall, tower and gate\" becomes \"paper, water, ground, casing, body, river, pier, wall and gate\".\n5. M1-ren-07, checker: the comparison of the two pictures begins with \"After M1-plot-10:\".\n6. M1-con-03, tests[2] (projection): \"the canonical fields of the document hold no view key\" gets \"(after M1-con-05)\"; exitBars[1] \"0 golden digests, logs or exports move with the projection key set or absent\" is struck."
+ },
+ {
+  "id": "PIC-14",
+  "severity": "fault",
+  "items": [
+   "M1-pic-01"
+  ],
+  "file": "docs/build-prep/M1/work/render.json",
+  "change": "1. builds: \"It frames the whole bounds by default, or with --frame town the circle of 1.08 times the outer wall's radius,\" becomes \"It frames the town by default (--frame town): the box of the outer wall plus a margin, or of all blocks plus the same margin where there is no wall. With --frame bounds it frames the whole bounds,\".\n2. tests[3].what: \"the PNG of the flat town\" becomes \"the PNG of the flat town at the town frame\"."
+ },
+ {
+  "id": "PIC-15",
+  "severity": "fault",
+  "items": [
+   "M1-scaf-01"
+  ],
+  "file": "docs/build-prep/M1/work/base.json",
+  "change": "M1-scaf-01, builds, part (13): \"In that trial nothing else of the tree went red.\" becomes \"That trial had no libraries, no harness rows and not the exact dependency rows, so four more pins of tools/scaffold/workspace.test.mjs go red and are restated here: the owner of a harness is an M0 or an M1 item id; the test kit's dev dependencies gain axe-core; the two dependency tests (each shipped package; test kit and bench) read 'the dependencies equal the package's row of M1.md section 2', taken from tools/scaffold/m1-workspace.json.\""
+ },
+ {
+  "id": "A2-05+PIC-13",
+  "severity": "fault",
+  "items": [
+   "M1-det-02",
+   "M1-gold-03",
+   "M1-exit-02",
+   "M1-ink-01",
+   "M1-label-06",
+   "M1-ren-15",
+   "M1-port-06",
+   "M1-rig-06",
+   "M1-tab-02"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (waitsFor); work/rig.json; work/exit.json; work/content.json (M1-ink-01, M1-tab-02); work/doc.json (M1-port-06); work/plots.json (M1-label-06); work/render.json (M1-ren-15); tools/plan/prose.py (BEFORE table, section 11); README-2026-12-22.md (table of waits)",
+  "change": "1. waitsFor, index and work file: M1-det-02 \"crossing: a machine with Node arm64, Firefox and WebKit\"; M1-gold-03 \"crossing: the palette verdict (a hash, one word, a date)\"; M1-exit-02 \"crossing: results.json from the research side\". A line for each in the BEFORE table of prose.py.\n2. The bars of M1-label-06, M1-ren-15, M1-port-06, M1-rig-06 and M1-tab-02 take their other hosts from M1-det-02's run. M1-label-06, exitBars[0]: \"placement digests identical on Node x86 and five engines, 0 differences\" becomes two bars: Node x86 (pr) and five engines (nightly).\n3. M1-ink-01, tests[3].what: \"no three colours within dE2000 2 of a hashed reference palette (corepack pnpm scan)\" becomes \"0 unreviewed hits of the content scan on the file\". Its builds, add: \"The sheet's colour values go out for the audit on the day this item lands.\"\n4. M1-gold-03, builds, at \"Before the act the seat checks the gate:\" add \"the palette verdict is in\". M1-exit-02 only confirms it. A colour that differs in the district sheet (M1-ink-02) goes the same way.\n5. prose.py section 7, rule 13, add: \"The nightly tier runs on this container; its legs on other machines run on the owner's Mac or a rented arm64 runner.\"\n6. The question to the owner is joined with M0's Mac steps (owner.md)."
+ },
+ {
+  "id": "A2-06+OW-05+A4-15",
+  "severity": "fault",
+  "items": [
+   "M1-net-04",
+   "M1-net-05",
+   "M1-net-10",
+   "M1-city-04",
+   "M1-city-05",
+   "M1-city-06",
+   "M1-time-08",
+   "M1-time-07"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (waitsFor); work/*.json (waitsFor of the same items); tools/plan/prose.py (sections 5, 6, 7 rule 8, 11, 13); README-2026-12-22.md lines 11 and 13 to 21",
+  "change": "1. waitsFor becomes empty for M1-net-04, M1-net-05, M1-net-10, M1-city-04, M1-city-05, M1-city-06 and M1-time-08; M1-time-07 keeps its two crossings and loses M0-t-01.\n2. prose.py, section 11, and README: \"M1 starts when M0 has closed: after the final report and the five runs against the reference data. The table holds only what comes from outside the project.\" The first golden then waits for three things: the four font files (which any seat may fetch now), the machine run and the palette verdict.\n3. prose.py, section 11, a second table, headed \"only if the managing seat lets items be built before M0 closes\": M1-net-04 and M1-net-10 rest on M0-c-04 S7 and S8, M0-c-05 S8, the batches s5-speed-1 and s5-speed-2, M0-a-05 S22 and the one change of J848; M1-net-05 on M0-c-03 S5; M1-city-04, -05, -06 and M1-time-08 on the runs named today; every row with the one change on it says that every stored town root moves with it.\n4. \"Nine M0 items have no landed record today\" becomes \"Eight M0 items have no landed record today\", and M0-k-07 leaves the list (also in section 13; README l.48 is replaced as a whole by A2-22).\n5. prose.py, section 7, rule 8: \"For the two M0 rebuilds that is the landed record of the rebuild round, dated after 2026-12-22, not the older record of the stage.\" is struck.\n6. README l.11: \"215 of the 245 items never wait for anything outside M1.\" becomes \"220 of the 245 items never wait for anything from outside the project.\" (print the number again when the new items stand).\n7. An early start stays possible, but \"M0 first\" is the owner's own word (J237, J567): if the managing seat wants it, it rules so and tells them first (J854). 63 of the 74 items of waves 0 to 2 (430 of 501 hours) touch no file an open M0 round still changes; M1-wl-00 is not one of them, and M1-scaf-01's edits of the kernel's API.md and its test are merged by hand after M0-a-06 S11."
+ },
+ {
+  "id": "A2-07",
+  "severity": "fault",
+  "items": [
+   "M1-lay-02",
+   "M1-kern-02",
+   "M1-pool-02",
+   "M1-lad-01",
+   "M1-net-07",
+   "M1-wall-01",
+   "M1-wall-05"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json; work/base.json; tools/plan/prose.py (section 11, second table)",
+  "change": "1. M1-lay-02, builds, words only (the item is full): (3) after \"looks for the one batch of this stage whose commit record names the entity as an owner or in its role keys\" add \"; that batch is put back whole, also when it owns several districts\". (4) \"Per-district stages commit in lineage order, ties by district id.\" becomes \"Per-district stages commit in group order, then in lineage order inside a group, ties by district id; S8 names the portals of the neighbour among its inputs.\"\n2. M1-kern-02, tests[1].what: \"OP_KIND_RANK's 17 values pinned\" becomes \"OP_KIND_RANK's values pinned for every op kind M0 closes with\"; tests[7].what and exitBars[3].bar, and M1-pool-02, tests[2].what: \"the 17 op kinds\" becomes \"every op kind M0 closes with\". The write scope is asked by the new door too.\n3. M1-net-07: one bar, \"0 commits of the second rung (BandResult.rung 2)\" (Q224).\n4. M1-lad-01 gets no new row; it keeps the row and the fixture the one change lands with (Q257), bar 0.\n5. M1-wall-01 and M1-wall-05 are written against the exact strips and the walls' repair as the one change leaves them (M0-c-02 S9, J854).\n6. prose.py, section 11, second table, names the one change (see A2-06)."
+ },
+ {
+  "id": "A2-08",
+  "severity": "fault",
+  "items": [
+   "M1-wall-01",
+   "M1-wall-04",
+   "M1-wall-05",
+   "M1-sit-07",
+   "M1-dist-01",
+   "M1-site-06",
+   "M1-C-0062"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (section 11); tools/plan/choices.py (row of M1-C-0062); tools/validate.py",
+  "change": "1. prose.py, section 11: \"M1-net-04, M1-net-10 and M1-net-05 are the only items that own files inside S5 and S4, because clauses 8 and 113 force it; each takes its files after the M0 rebuild round.\" becomes \"Nine items own files that M0's last rounds change: M1-net-04, M1-net-05 and M1-net-10 (growth/, backbone/), M1-wall-01, M1-wall-04 and M1-wall-05 (enceinte/), M1-sit-07 (siting/), M1-dist-01 (districts/) and M1-site-06 (site/src/water/). Each is re-read against M0's last landing on its folder before its seat starts.\"\n2. choices.py, row of M1-C-0062: the same nine items, in place of \"Two M1 items own files inside S5 and S4\".\n3. validate.py: a small table folder to items for growth/, backbone/, enceinte/, siting/, districts/ and site/src/water/, red when another item owns a path there; or the words \"validator: only these two own a path under growth/ or backbone/\" are struck."
+ },
+ {
+  "id": "A2-09",
+  "severity": "fault",
+  "items": [
+   "M1-wall-01",
+   "M1-net-07",
+   "M1-dist-01",
+   "M1-wall-06"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (after the landing of M0-e-04 S7)",
+  "change": "When M0-e-04 S7 has landed:\n1. M1-wall-01, builds, add: \"Only strip faces that touch the wall's line are checked and adopted; a scrap in the strip stays setback land.\" exitBars[2] \"strip widths equal their table row within 1 cm\" gets \"(faces that touch the line; exact strips of the one change)\".\n2. M1-net-07, test strip-block: scraps are left out.\n3. M1-dist-01, exitBars[1].bar: \"0 coarse faces inside the perimeter without a district on 200 fixture seeds\" becomes \"0 coarse faces inside the perimeter without an owner (a district or a wall strip) on 200 fixture seeds\"; its test count-law allows N_d plus or minus 1, the bar M0 closes with; it goes on passing S7's new options to placeSeeds and grow.\n4. M1-wall-06 reads the same owner rule."
+ },
+ {
+  "id": "A2-10",
+  "severity": "fault",
+  "items": [
+   "M1-reg-03",
+   "M1-doc-03",
+   "M1-lay-02",
+   "M1-inv-02 (new)"
+  ],
+  "file": "docs/build-prep/M1/work/base.json (M1-reg-03); work/doc.json (M1-doc-03); work/layout.json (M1-lay-02); work/rig.json (M1-inv-02)",
+  "change": "1. M1-reg-03 (owns model/src/digest/), tests, new: \"every M1 kind whose record holds a geometry reference answers it through the one walker of the digest\". No list of references in the slots.\n2. M1-lay-02 keeps the call of checkStageEnd that M0-x-04 S5 puts into the runner; it needs no new list.\n3. M1-doc-03 (7 hours, one free), builds, savePlat: \"It calls checkSave with the references of the same walker and refuses by the row's name.\"\n4. The planted breach (one dead reference for each record kind, caught at the stage's end and at save) stands in M1-inv-02, because M1-inv-01 is full."
+ },
+ {
+  "id": "A2-11",
+  "severity": "fault",
+  "items": [
+   "M1-pool-02",
+   "M1-inv-01"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (owns, hours); work/base.json (M1-pool-02); work/rig.json (M1-inv-01)",
+  "change": "1. M1-pool-02 grows from 7 to 8 hours; owns gains plat/packages/kernel/src/invariants/whole.ts and plat/packages/kernel/test/invariants/fixtures.test.ts, on the text M0-a-06 S13 leaves.\n2. Its builds, add: \"(6) The rows frozen-base and pool-scope report what checkFreeze and poolScopeProblems found in this run: the first at the freeze, the second at the merge.\" Its test: a count of 0 is a failure.\n3. M1-inv-01 lists both rows, and M0-a-06 S13's new row one-record-per-face."
+ },
+ {
+  "id": "A2-12",
+  "severity": "fault",
+  "items": [
+   "M1-doc-03",
+   "M1-kern-03",
+   "M1-gold-02"
+  ],
+  "file": "docs/build-prep/M1/work/doc.json (M1-doc-03); work/base.json (M1-kern-03); work/rig.json (M1-gold-02); tools/plan/prose.py (rule 7)",
+  "change": "1. M1-doc-03, step 5: \"because registries only append and the root is checked below\" becomes \"because step 3 has found the running output version\".\n2. M1-doc-03, tests[4].what: \"A cache with an older role registry is used when its root holds and regenerated when it does not;\" becomes \"older registry, same output version, root holds: ready; older registry and older output version: otherVersion, never ready; a root that does not hold: regenerate;\".\n3. M1-kern-03 (3), add: \"Read means that the bytes can be read, not that the content is current (section 3.9).\"\n4. prose.py, rule 7 (and M1-gold-02), add: \"A registry version that adds rows to standing towns moves the output version.\"\n5. Both items say that this settles Q182 (b) and Q215's R17 (b)."
+ },
+ {
+  "id": "A2-13",
+  "severity": "fault",
+  "items": [
+   "M1-net-07",
+   "M1-wl-00",
+   "M0-a-09 S23",
+   "M1-kern-04"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (one edge); work/layout.json (M1-net-07); work/exit.json (M1-wl-00); work/base.json (M1-kern-04, only if M0 leaves it); M0: one line more in the round M0-a-09 S23, before it is bound",
+  "change": "1. M0, now: one more line of M0-a-09 S23 (it builds the ladder and is not bound yet; its owed lines stand in docs/validation/m0-remaining-2026-12-22/README.md section 2): a second optional number beside workLimit of the batch, the first rung's stop, read by corridorUnion and bandUnion.\n2. M1-net-07, dependsOn gains M1-wl-00; builds: \"the kernel counters' laws over the district's faces, as districtTxLimit sums them for S8\" becomes \"the kernel counters' laws over the district's faces, through sharedLimit of M1-wl-00\"; tests, new: \"a first rung that spends its whole law leaves the second its own\".\n3. M1-wl-00, builds: \"S8 takes the function through its own round; no file of S8 is touched here.\" is struck.\n4. If S23 does not take the line, M1-kern-04 (6 hours) adds the number and takes the file of kernel/src/arr/ that holds the ladder into its owns. Without it the bar \"0 of 1 000 batches lost to a first rung (H-092)\" does not hold."
+ },
+ {
+  "id": "A2-14",
+  "severity": "fault",
+  "items": [
+   "M1-wl-00",
+   "M1-wl-01",
+   "M1-wl-02"
+  ],
+  "file": "docs/build-prep/M1/work/exit.json",
+  "change": "M1-wl-00, tests[1].what: \"M0 rows byte-equal to version 2\" becomes \"M0 rows byte-equal to the version M0 closes with, read from the file and not typed\". M1-wl-01 and M1-wl-02 read the fit's method again now, since S2 is in."
+ },
+ {
+  "id": "A2-15",
+  "severity": "fault",
+  "items": [
+   "M1-kern-02",
+   "M1-pool-02",
+   "M1-scaf-04",
+   "M1-fail-01",
+   "M1-wall-04",
+   "M1-inv-02 (new)"
+  ],
+  "file": "docs/build-prep/M1/work/base.json; work/exit.json; work/layout.json; work/rig.json; M1-index.json (owns of M1-kern-02)",
+  "change": "1. M1-kern-02: `row` stands beside `refused` on TxResult in tx/types.ts, and one refusal carries one of the two; interfaces[1] \"num/result.ts: the refusal of KernelResult { code; detail; …; readonly row?: string }, set by tx/tx.ts for a failed expect entry\" moves there, and num/result.ts leaves its owns.\n2. M1-pool-02 and M1-scaf-04: the member list with dryRun is the base.\n3. M1-fail-01: the injector passes dryRun through, and its inserts do not count.\n4. M1-wall-04: planTrace opens no dry run inside withinTraceBatch and keeps bandSlackCm.\n5. One row in M1-inv-02 (M1-inv-01 is full): \"one (role, entity) stands on one level\", judged on every town, in place of six items that each check their writers."
+ },
+ {
+  "id": "A2-16",
+  "severity": "fault",
+  "items": [
+   "M1-net-04",
+   "M1-net-09"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json",
+  "change": "1. M1-net-04, builds: \"A step whose grade exceeds slopeLimitOf its class is deflected along the contour, else rejected (why: slope).\" becomes \"A first step over the grade is rejected (why: slope). A later step over the grade is turned along the contour by at most 30 degrees, else rejected (why: slope).\"\n2. M1-net-09, builds, add: \"ringHeading and gridHeading set the heading when a proposal is made, never as a turn of a laid step.\"\n3. One test for each of the three rules."
+ },
+ {
+  "id": "A2-17",
+  "severity": "fault",
+  "items": [
+   "M1-seam-01"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json",
+  "change": "M1-seam-01, tests[1].what: \"seams the district is not party to are deep-equal\" becomes \"seams whose two districts are both cut before the re-rolled one are deep-equal; every other contract resolves and is complete, 0 problems\". The test names the order it uses: lineage order, or after the one change the group order."
+ },
+ {
+  "id": "A2-18+A4-11+A4-16",
+  "severity": "fault",
+  "items": [
+   "M1-inv-02 (new)",
+   "M1-tier-01",
+   "M1-city-02",
+   "M1-thr-01",
+   "M1-fit-01",
+   "M1-fit-03",
+   "M1-harb-01",
+   "M1-doc-06",
+   "M1-gold-03"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; work/rig.json (new item); work/exit.json; work/plots.json (M1-fit-01, M1-fit-03); work/doc.json (M1-doc-06); tools/plan/prose.py (section 7 rule 4, section 11 second table, section 12)",
+  "change": "1. New item M1-inv-02 (rig, @plat/bench, wave 5, 6 hours, dependsOn M1-town-01 and M1-inv-01, moves nothing), owns plat/bench/src/towncheck/ and plat/bench/test/towncheck/, its row in bench/manifest.json from M1-scaf-01: `corepack pnpm bench -- towncheck --set` makes the towns of the three fixed seeds with the frozen run, the strict view, the facts between stages and the invariant rows of the stages present, and prints the counts; it prints time and memory of one town for each size, METROPOLIS for the first time; it also builds the rows that do not fit into M1-inv-01 (A2-10, A2-15, A5-F13).\n2. prose.py, rule 4, add: \"An item that fills a slot of the town table files the output of `towncheck --set` beside its pictures. A count above that of the tree before it is a failing line.\"\n3. M1-tier-01 reads the size of the lite set from its table and not 600; M1-time-08 step (5) (25 seeds a setting) stays as the later adjustment.\n4. prose.py, section 11, second table: \"M0's one change of J848: M1-city-02, M1-tier-01, the refits, M1-gold-03, M1-time-06, M1-time-08; every tier time rests on it\".\n5. prose.py, section 12: one line of machine hours for these runs, with a town's time today and after the one change.\n6. One run of towns for many readers: M1-city-02, M1-fit-01, M1-fit-03 and M1-thr-01 read the same towns (M1-thr-01's ends of the bands stay a run of their own); M1-doc-06 joins when M1-city-01 also hands on the document; M1-par-01 keeps its own towns; M1-harb-01 stops at S4 and reads the route from S3's record."
+ },
+ {
+  "id": "OW-02+OW-03+OW-15",
+  "severity": "fault",
+  "items": [
+   "M1-look-01 (new)",
+   "M1-gold-03",
+   "M1-thr-01",
+   "M1-dfive-01",
+   "M1-plot-04",
+   "M1-C-0006"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; work/exit.json (new item, M1-gold-03, M1-thr-01, M1-dfive-01); work/plots.json (M1-plot-04); tools/plan/prose.py (rule 4); tools/plan/choices.py (row of M1-C-0006, one new row)",
+  "change": "1. New item M1-look-01, \"The first look: one page for the owner\" (group exit, wave 8, 4 hours, dependsOn M1-town-04, M1-dist-02, M1-app-13; moves nothing; owns plat/docs/build/summaries/M1-look-01.json; its pictures folder needs no row). One page: nine towns (three sizes; no water, river, coast), the references beside them (that half is put together on the research side, outside plat/ and outside this seat), the letter strip in the final faces, one town with the even field and with the varied one, the closer view with and without side fences, the pair of the street switch (OW-01), the owner's start file, and one line that says what can still change.\n2. M1-gold-03, dependsOn gains M1-look-01. The golden waits for the page being sent and for seven days counted from the day the pictures of M1-town-02 and M1-town-03 are sent, not for an answer.\n3. prose.py, rule 4, add: \"The pictures of M1-pic-01, M1-town-02 and M1-town-03 go to the owner the day they land.\"\n4. The strip: M1-look-01 draws it, M1-thr-01 (after M1-look-01) and M1-dfive-01 read the same three files. A pick before the freeze is a fix round on M1-ink-02's cell; without a pick 7 px stands. M1-C-0006: \"The 6, 7 and 8 px cap-height strip is shown at that sitting; 7 px stands without a pick.\" becomes \"The 6, 7 and 8 px cap-height strip is shown at the first look, before the first golden; 7 px stands without a pick.\" Without M1-refit-01 the order turns: M1-look-01 goes to wave 9 after M1-thr-01.\n5. M1-plot-04 (c), builds: \"row: none at the frontage, wall or fence at the rear;\" becomes \"row: treatment none at the frontage and on the yard's sides, wall or fence at the rear;\" (a side edge keeps its record). New test: \"a row of six plots has six drawn rear bounds and no drawn side bound\". One new choices row marked OWNER (visible)."
+ },
+ {
+  "id": "OW-06",
+  "severity": "fault",
+  "items": [
+   "M1-time-07",
+   "M1-city-06",
+   "M1-time-02",
+   "M1-C-0005"
+  ],
+  "file": "docs/build-prep/M1/work/rig.json; tools/plan/choices.py (row of M1-C-0005); README-2026-12-22.md (question 7)",
+  "change": "1. M1-time-07, M1-city-06 and M1-time-02: write an expected machine time, and run all three in one sitting of the machine. First figure: M0's own, 4.5 to 7 idle hours, at most 8 to 12.\n2. M1-C-0005 gains one line for the Mac. README question 7 names both machines and the hours; the evening of A2-05 goes into the same request (owner.md)."
+ },
+ {
+  "id": "OW-07+OW-13+A5-F18",
+  "severity": "fault",
+  "items": [
+   "README questions 1 to 13",
+   "M1-C-0058",
+   "M1-C-0071",
+   "M1-C-0004"
+  ],
+  "file": "docs/build-prep/M1/README-2026-12-22.md (block \"For the owner\"); tools/plan/choices.py (four new rows); tools/plan/prose.py (sections 6 and 10)",
+  "change": "1. README, block \"For the owner\": the thirteen lines are replaced by three asks (a look of about fifteen minutes at the first whole towns; an hour for the blind comparison, with a date; the Mac, with a slow laptop if they can borrow one) and one plain list, \"what the first towns do not show yet\". The text is in /home/user/maps-scratch/m1review/owner.md.\n2. All other rows stay the seat's decisions, open to their veto.\n3. choices.py, four new rows: hills are not drawn although streets follow them; the controls for wealth and greenery are greyed out; one market; no doors. M1-C-0004, add: \"and every building is one rectangle.\"\n4. The page of M1-look-01 also shows the letter faces (M1-C-0058) and the shapes of coasts, islands and lakes (M1-C-0071)."
+ },
+ {
+  "id": "OW-08+A5-F11+A5-F35",
+  "severity": "fault",
+  "items": [
+   "M1-dist-05 (new)",
+   "M1-dist-01",
+   "M1-dist-03",
+   "M1-plot-05",
+   "M1-cnt-05"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; work/layout.json (M1-dist-01, M1-dist-03); work/plots.json (M1-plot-05); work/content.json (new item, M1-cnt-05); work/base.json (file list of M1-con-06)",
+  "change": "1. New item M1-dist-05, \"Relation, affinity and spread scores\" (content package, wave 2, 5 hours, dependsOn M1-con-02, M1-con-06, M1-scaf-03; moves nothing by itself). One reader turns a relation row into a value from 0 to 1: 1 within withinM, linear to 0 at beyondM; for downstream and downwind the land mean of the upstream and upwind values against min; a hard row at 0 shuts the kind out. The affinity term of a kind for a class. The spread term: minus a weight times the share of that trade already in the quarter. Both weights stand in allocation.json with a choices row.\n2. M1-dist-01, M1-dist-03 and M1-plot-05 depend on it; M1-dist-01 and M1-plot-05 also on M1-cnt-05.\n3. M1-dist-03 step (3): \"the score of a district is the sum of its kind's relation rows that hold, minus the load share,\" becomes \"the score of a district is the sum of its kind's relation values, plus the affinity of its kind for the class, minus the spread term, minus the load share,\". Tests: a spread trade of four or more stands in at least three quarters in the median town; tanneries stand in a craft or river quarter where one exists.\n4. M1-dist-01: districtRelations returns these values; M0's rows through the new reader give the old digest; one test: on a river fixture with wind the craft quarter lies downstream and downwind.\n5. M1-plot-05, builds: \"(upstream, downwind, extramural, frontage class)\" becomes \"(downstream, read from the scalar upstream where 1 is downstream; downwind; extramural; frontage class; adjacency)\". Test: on a river fixture the noxious classes that need water lie on the lower half of the course.\n6. M1-cnt-05 (6 hours) types the siting rows of tannery, shambles, dyer, fuller and potter in a roster file of their own, which M1-con-06's file list names."
+ },
+ {
+  "id": "OW-09+A4-02",
+  "severity": "fault",
+  "items": [
+   "M1.md section 7",
+   "all items without a compounding id"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (first paragraph of section 7)",
+  "change": "prose.py, section 7: \"`plat/docs/build/M0.md` section 3 carries over whole: read the brief and the code,\" becomes \"These rules are in force; where `plat/docs/build/M0.md` section 3 says otherwise, they hold. (1) The builder checks their own work before they hand it in and files the list. (2) The first check is the full one. The second closes the item: a new finding fails it only if it is a blocker (a gate that exits non-zero, a missing interface or test id, an undeclared stub, a wrong result, a refusal of lawful input, a town that differs between two runs, a clean-room breach, a path outside plat/). (3) When a fix only adds tests, the re-check plants the named faults again and searches for nothing new. (4) At most two more fix rounds; then the managing seat rules. (5) Test runs: the item's own tests at full size, the related tests at 1 000 seeds, the whole suite only at the end of the milestone. (6) Tests that read source files from disk are run by name. (7) The content scan runs before the hand-in and at the landing. (8) Landings go in groups; each group gets one gate on the merged tree: install, lint, build, content scan, the related tests at 1 000 seeds and the tests that read sources from disk, read against the one list of declared reds. An item without a compounding id takes one full check, one closing check and at most one more fix round; what is left and fails safely is a row in M1-known-issues.md; a blocker still blocks; in doubt, treat the item as compounding. As in M0: read the brief and the code,\""
+ },
+ {
+  "id": "A4-09",
+  "severity": "fault",
+  "items": [
+   "M1.md section 7 rule 2",
+   "M1-C-0063",
+   "M1-hard-01",
+   "M1-hard-02",
+   "M1-hard-03",
+   "M1-hard-04",
+   "M1-gold-03"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (rule 2, section 12); tools/plan/choices.py (row of M1-C-0063); work/exit.json (the four closing passes)",
+  "change": "1. prose.py, rule 2: \"Findings go back as a fix round. Rounds repeat until one finds nothing: that is the closing PASS,\" becomes \"One hardening round for each compounding entry, when the last item that builds a part of it before M1-gold-03 has landed (for CM-21 that is M1-gold-01; CM-27 gets no round, M1-hard-04 judges it): 26 rounds. A second round only when the first found a blocker. What is open after that is a queue row; the golden waits for the rows that are blockers. A closing check that passes on the evidence is the closing PASS,\".\n2. M1-hard-01 to -04, builds: \"until one finds nothing\" goes; exitBars[0] of each, \"closed with PASS after a round that finds nothing\", becomes \"closed with PASS on the evidence\". They read the round records and do not repeat the rounds.\n3. M1-C-0063: \"takes hardening rounds from an independent seat\" becomes \"takes one hardening round for each entry from an independent seat\".\n4. prose.py, section 12: price them, 135 hours for one round each, 270 for two."
+ },
+ {
+  "id": "OW-12+A5-F3",
+  "severity": "fault",
+  "items": [
+   "M1-dist-04",
+   "M1-ren-07",
+   "M1-lay-03",
+   "M1-city-02",
+   "M1-C-0082"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-dist-04, M1-lay-03); work/render.json (M1-ren-07); work/exit.json (M1-city-02); M1-index.json (hours of M1-lay-03); tools/plan/choices.py (row of M1-C-0082)",
+  "change": "1. M1-dist-04, builds, add: \"The park and green quota is 0 at M1; the claim runs on a fixture only.\" The same half-sentence in M1-ren-07 and M1-C-0082. \"No parks\" stands in the owner's list.\n2. M1-lay-03 (5 hours, becomes 6), builds, add: \"It writes the rows of features M1 resolves and does not build itself, from the resolved features and one small table feature to milestone: sewers, greens, shanty, and farms, forests and canals when asked for; each omitted, tier 6, cause staged.\" The type of RequestedRow.cause gains staged. Test: one CITY carries the sewers row.\n3. M1-city-02 leaves these rows out of its count of failures."
+ },
+ {
+  "id": "OW-14",
+  "severity": "fault",
+  "items": [
+   "M1-app-13 (new)",
+   "M1-look-01 (new)",
+   "M1-app-10"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; docs/build-prep/M1/work/render.json",
+  "change": "New item M1-app-13, \"The owner's start file\" (@plat/app, wave 7, 3 hours, dependsOn M1-app-10, moves nothing), owns plat/packages/app/start/ and plat/packages/app/test/startfile/: one file for their Mac that opens the built page in their browser with a double click; a start page that names the browser it was tested in; one test that the four scripted tasks pass through it. M1-look-01 depends on it and sends it with the pictures. It is no public preview, so the silent net need not stand first."
+ },
+ {
+  "id": "A4-01",
+  "severity": "fault",
+  "items": [
+   "M1.md section 7",
+   "M1.md section 12",
+   "M1-docs-02"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (section 7: first paragraph and a new rule 14; section 12: one line)",
+  "change": "1. prose.py, first paragraph of section 7: \"M1 adds thirteen rules.\" becomes \"M1 adds fifteen rules.\" (rule 15 is A4-13).\n2. New rule 14: \"**The notes of a passed check.** Before an item lands, each note of its check ends in one of four ways, written in the check file. (a) Fixed now by the author: own files, text or tests only, at most an hour for all of them. (b) One line in the batch list of its package: the edit, the test that will hold it, the planted break. (c) Handed by id to the later item that takes the file over. (d) Closed, with the reason. A change of output or a new design is a queue row. No item gets a round of its own for notes. From wave 3 on, a package's list runs as one batch, one build and one check, each time the last item of a wave has landed. The record of the wave counts the open notes.\"\n3. Section 12: one line for these batches."
+ },
+ {
+  "id": "A4-03",
+  "severity": "fault",
+  "items": [
+   "M1.md section 5",
+   "M1.md section 12",
+   "README, risk \"The estimate\""
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (sections 5, 12 and 13); README-2026-12-22.md l.41",
+  "change": "1. prose.py, section 12: strike \"How long a check or a fix round took is not recorded.\", strike \"what M0 took is not recorded in the tree, so this plan draws no ratio from it.\", and strike the table line \"the high end: M0's count of rounds, four checks an item at a quarter of a sitting each\".\n2. In their place three lines in lane hours, measured on M0, waits for test runs included, computed on the final sum (256 items, 1 679 hours; print them again from the index): first loops 1 860 to 2 230 (47 to 56 person-weeks); with one joint check for each group 3 040 to 3 530 (76 to 88); if every later round of M0 is repeated about 9 700 to 11 600 (240 to 290). \"Rules 2 and 14 decide between the second and the third. The ratios hold only if these hours are estimated on the scale of M0's.\"\n3. Calendar: \"With twenty seats the first loops take about 196 hours (one run in ten under 162, one in ten over 245); M0 ran 5.7 lanes at once on average, and at that width they take 330 to 390.\"\n4. Sections 5, 12 and 13: strike \"That count is a floor.\", \"That floor has no fix round in it.\" and \"is a floor.\".\n5. README l.41: \"at that rate M1 is about 109, twice the design's figure. The prices of a check and a fix round are assumptions.\" becomes \"measured on M0's log, the first loops are 47 to 56 person-weeks, 76 to 88 with joint checks, and 240 to 290 if M0's later rounds are repeated.\""
+ },
+ {
+  "id": "A4-04+A4-05",
+  "severity": "fault",
+  "items": [
+   "M1-refit-01 (new)",
+   "M1-wl-03 (new)",
+   "M1-thr-01",
+   "M1-fit-01",
+   "M1-fit-03",
+   "M1-harb-01",
+   "M1-wl-01",
+   "M1-gold-03",
+   "M1-host-07"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (items, edges, hours, the text of wave 8); work/exit.json (the two new items, M1-thr-01, M1-harb-01, M1-wl-01, M1-gold-03); work/plots.json (M1-fit-01, M1-fit-03); tools/plan/prose.py (section 5, order in wave 8)",
+  "change": "1. New item M1-refit-01, \"The one refit sitting\" (group exit, wave 8, 8 hours, moves output; owns plat/docs/build/summaries/M1-refit-01.json; dependsOn M1-town-04, M1-city-01, M1-fit-01, M1-fit-03, M1-harb-01, M1-cnt-01, M1-cnt-04, M1-blu-01, M1-sit-06, M1-net-02; takesOver, all under plat/packages/tables/data/, roster/settings.json, roster/families.json, harbour.json and market.json from M1-con-06, ladder.json from M1-tab-03). It runs the harnesses once on the lite towns and the harbour seeds, writes one patch in this order: plot share and budgets, then the frame side from the measured area times the old plot share over the new one, the detour factor, the harbour switch and portRef; then one confirming run. The cell of M1-host-07 goes into the same patch when it has landed, else right after.\n2. M1-fit-01 (8 hours, becomes 6), M1-fit-03 (5, becomes 3) and M1-harb-01 (5, becomes 3) lose M1-town-04, become harnesses with fixture tests in wave 6 and move no output; M1-harb-01 gets edges on M1-sit-06 and M1-net-02.\n3. M1-thr-01 (wave 9) depends on M1-refit-01 and only reads. New item M1-wl-03 (4 hours, wave 6, after M1-city-01 and M1-wl-00) owns plat/bench/src/worklimits/ and plat/bench/test/worklimits/. M1-wl-01 keeps the fit and depends on M1-refit-01 and M1-wl-03 in place of the four. M1-gold-03 depends on M1-refit-01.\n4. prose.py, section 5: \"the refits land one after another: M1-thr-01 (the frame side), M1-fit-01, M1-fit-03, M1-harb-01.\" becomes \"M1-refit-01 is the one refit sitting; M1-thr-01 reads after it.\" The closing sentence of the four items goes; the text of wave 8 in the index changes with it.\nIf this is not wanted: write the order M1-fit-01, M1-thr-01, M1-fit-03, M1-harb-01, add the edges (M1-thr-01 also on M1-town-04), and print 110 hours, 16 items and 16 waves."
+ },
+ {
+  "id": "A4-06",
+  "severity": "fault",
+  "items": [
+   "M1-wl-01",
+   "M1-gold-03",
+   "M1-doc-06",
+   "M1-prop-02",
+   "M1-zoom-02",
+   "M1-zoom-03",
+   "M1-zoom-04",
+   "M1-zoom-05",
+   "M1-det-01",
+   "M1-det-02",
+   "M1-time-05",
+   "M1-city-02",
+   "M1-city-03",
+   "M1-city-04",
+   "M1-ctl-02",
+   "M1-edge-01",
+   "M1-edge-02",
+   "M1-fail-01",
+   "M1-par-01",
+   "M1-wl-02",
+   "M1-port-06"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (dependsOn and hours of M1-wl-01); work/exit.json; work/doc.json; work/plots.json; work/rig.json (the nineteen items, each in its own file)",
+  "change": "1. The nineteen items land on their harness, their planted breaks and a few towns. Their bars on whole towns are timed \"after M1-wl-01\" and run by its seat (section 7 rule 11).\n2. M1-wl-01 depends on sixteen of them (all but M1-par-01, M1-port-06 and M1-city-04) and takes 7 hours: 3 for the fit, 4 for the readings, once M1-wl-03 is split off. The rows of the other three that can run without a crossing are read in the same run when their item is built, as M1-gold-03 says today; the rest when their input lands.\n3. All readings share one run of towns through M1-city-01, that of M1-city-02's exit. M1-wl-01 draws the 36 pictures again if a cell moved.\n4. M1-gold-03, builds: \"When a refit moved a cell after M1-town-04, its 36 pictures are drawn again and the bars of wave 7 run again first.\" goes.\nWithout the split: name one seat and its hours for the second run."
+ },
+ {
+  "id": "A4-07",
+  "severity": "fault",
+  "items": [
+   "M1-ros-01",
+   "M1-ros-03",
+   "M1-cul-01",
+   "M1-name-01",
+   "M1-name-02",
+   "M1-plot-04",
+   "M1-plot-06",
+   "M1-plot-07",
+   "M1-plot-09",
+   "M1-dist-01",
+   "M1-dist-03",
+   "M1-blu-01",
+   "M1-port-04",
+   "M1-cnt-03",
+   "M1-cnt-04",
+   "M1-cnt-08",
+   "M1-cnt-09",
+   "M1-cnt-10",
+   "M1-cnt-12",
+   "M1-cnt-13"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (dependsOn, with the copies in work/<group>.json); work/content.json (times of the test lines)",
+  "change": "1. New edges, from the reader to the rows: M1-ros-01 on M1-cnt-01, -02, -03, -04, -12; M1-ros-03 on M1-cnt-04; M1-cul-01 on M1-cnt-10; M1-name-01 on M1-cnt-07, -08, -09, -13; M1-name-02 on M1-cnt-09, -10; M1-plot-04 and M1-plot-09 on M1-cnt-01, -10; M1-plot-06 on M1-cnt-01, -04; M1-plot-07 on M1-cnt-01, -02, -03, -12; M1-dist-01 and M1-dist-03 on M1-cnt-05; M1-blu-01 on M1-cnt-05, -06; M1-port-04 on M1-cnt-01, -02, -03, -12 (it moves to wave 3).\n2. No edges between the row items. A test line that reads a sibling's rows is timed \"after <that sibling>\"; in a batch (A4-13) it runs once on the whole batch. M1-site-05's line on climate rows is timed \"after M1-cnt-06\".\n3. One small script holds this for the whole plan: for each item, every data file its text or tests read has its writer among the item's ancestors. By word search the refuter found four more: M1-site-01, -02, -03 and -05 read cells of terrain.json that only M1-site-04 types (four edges: seven items move one wave, 0 red; or the tests bring their own row)."
+ },
+ {
+  "id": "A4-08+A5-F23",
+  "severity": "fault",
+  "items": [
+   "M1-cnt-03",
+   "M1-ros-01",
+   "M1-tab-01"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-03, M1-ros-01, M1-tab-01)",
+  "change": "1. M1-cnt-03, test \"seats\": \"every seat, office seat and temple class is a live class id;\" becomes \"every seat, office seat and temple class is a live class id, or a class named in the head of the file as landing later; that list holds harbour_master alone;\".\n2. M1-cnt-03, builds: \"At M1 every one of these classes is built detached with one main wing.\" becomes \"At M1 every class of the institution and compound families is built detached with one main wing.\"\n3. M1-ros-01: an office whose class has no row is left out and reported once; test on a port town under merchant_oligarchy. M1-tab-01's check for dangling ids reads the same list. The item that later writes the row strikes the entry."
+ },
+ {
+  "id": "A4-10",
+  "severity": "fault",
+  "items": [
+   "M1.md section 7 rule 5",
+   "M1-town-02",
+   "M1-town-03",
+   "M1-town-04",
+   "M1-city-02",
+   "M1-gold-03"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (rule 5)",
+  "change": "Rule 5: \"is fixed when found, in the item that owns the code, before that item or the finder's item is passed.\" becomes \"in the item's own code: no pass. If the checker shows that the same input fails on the tree without the item, it is a row in M1-known-issues.md with its repro, written the same day; the item that owns the code is fixed at once, and the finder's item can pass. M1-town-02, M1-town-03, M1-town-04 and M1-city-02, whose bars count faults in whole towns, still wait for the repair, and M1-gold-03 does not start while such a row is open. A refusal of lawful input is a fault like a throw (J264).\" The last sentence of the rule, \"A checker never passes an item with a known throw.\", becomes \"A checker never passes an item with a known throw of its own code.\""
+ },
+ {
+  "id": "A5-F37",
+  "severity": "fault",
+  "items": [
+   "M1-wall-01",
+   "M1-ren-03",
+   "M1-ren-05",
+   "M1-ren-06",
+   "M1-zoom-03",
+   "M1-C-0070"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-wall-01); work/render.json (M1-ren-03, M1-ren-05, M1-ren-06); M1-index.json (restates of M1-wall-01); tools/plan/choices.py (row of M1-C-0070)",
+  "change": "1. M1-wall-01 writes thicknessM 2.5, innerSetbackM 6.75 and outerSetbackGlacisM 13.75. The lines stay at 8 m and 15 m, so no street and no block moves. \"(2 / 2 + 7 = 8 m today)\" becomes \"(2.5 / 2 + 6.75 = 8 m)\". restates gains plat/packages/layout/test/enceinte/trace.test.ts (l.278 expects 200 cm). The three numbers go into M1-C-0070.\n2. M1-ren-06 hands the inner setback line in its column (\"the inner band edge used to clip the symbol on its inner side\" becomes \"the inner setback line, at which the symbol is clipped\"); M1-ren-03 (\"the wall stroke, clipped by its inner band edge\" becomes \"the wall stroke, clipped at the inner setback line\") and M1-ren-05's clip path use it.\n3. M1-ren-03's test: visible wall 6.1 pixels at 0.816 pixels a metre; at the coarsest stop 0 wall pixels past the setback line."
+ },
+ {
+  "id": "A5-F10",
+  "severity": "fault",
+  "items": [
+   "M1-net-10",
+   "M1-net-05",
+   "M1-net-04"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-net-10); M1-index.json (hours, dependsOn, takesOver of M1-net-10)",
+  "change": "M1-net-10 (6 hours, becomes 8) takes plat/packages/layout/src/growth/mainRoads.ts over from M1-net-04, gets an edge on M1-net-05, passes extraBridge at both calls and commits its ground batch before S5b's street batch. Test: a river town at stage 2 with every bridge site given up gets a deck marked over: 'added'."
+ },
+ {
+  "id": "A5-F9",
+  "severity": "fault",
+  "items": [
+   "M1-plot-08",
+   "M1-plot-09",
+   "M1-lad-01"
+  ],
+  "file": "docs/build-prep/M1/work/plots.json (M1-plot-08); work/rig.json (M1-lad-01); tools/plan/choices.py (one new row)",
+  "change": "1. One choices row marked OWNER: \"Houses on steep slopes stay in one piece until M2b.\"\n2. M1-lad-01, builds: \"F-SITEPLAN's stepped, lower coverage,\" becomes \"F-SITEPLAN's lower coverage,\"; the rung goes to DEFERRED_LADDERS with M2b.\n3. M1-plot-08, defers: \"stepped, oval and deck constructions -> M3a\" becomes \"stacked tiers, oval and deck constructions -> M3a\".\n4. A line in the owner's plain list (owner.md has it)."
+ },
+ {
+  "id": "A5-F22",
+  "severity": "fault",
+  "items": [
+   "M1-cnt-01",
+   "M1-cnt-02",
+   "M1-cnt-03",
+   "M1-cnt-12"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-01, M1-cnt-02, M1-cnt-03, M1-cnt-12); tools/plan/choices.py (one new row)",
+  "change": "One choices row, no new code: tower_house by firstAtPopulation 10 000; market_hall and scriptorium by perOther; cloth_hall and guildhall by their rate alone; customs_house by requires harbour; auction_house, assay_office, archive, university, caravanserai and toll_house 0 until M2b. In the bars of the four items \"equal to V11 cell for cell\" becomes \"equal to V11 cell for cell, except the rows that choice names\", and each of the four holds its own rows against it in a test."
+ },
+ {
+  "id": "A5-F24",
+  "severity": "fault",
+  "items": [
+   "M1-ros-01",
+   "M1-tab-01"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-ros-01); tools/plan/choices.py (one new row)",
+  "change": "M1-ros-01, builds: \"at least min once v reaches firstAtPopulation;\" becomes \"at least 1, and at least min, once v reaches firstAtPopulation;\". One choices row with the reason; it adds that first means one building and not a new rate, that the commonness of M1-tab-01 uses the same rule or says why not, and that the principal market is left out, because second markets come with M2b. Test: prison 0 at 4 990, 1 at 5 000 and at 25 000, 2 at 50 000."
+ },
+ {
+  "id": "A5-F15",
+  "severity": "fault",
+  "items": [
+   "M1-ren-07"
+  ],
+  "file": "docs/build-prep/M1/work/render.json (M1-ren-07)",
+  "change": "M1-ren-07, builds: \"When the kernel refuses the closing, or a footprint is thinner than 2r, the footprints stay unmerged.\" becomes \"When the kernel refuses the closing, or the closed mass is thinner than 2r, its footprints stay unmerged; a thin footprint never stops its block.\" Test: six row houses 5 m wide and 10 m deep at 4.2 m a pixel give 1 mass."
+ },
+ {
+  "id": "A5-F25",
+  "severity": "fault",
+  "items": [
+   "M1-pack-01",
+   "M1-cnt-09"
+  ],
+  "file": "docs/build-prep/M1/work/doc.json (M1-pack-01)",
+  "change": "M1-pack-01, builds: \"packHash is H128 of the pack's canonical JSON text,\" becomes \"packHash is H128 of the pack's canonical JSON text with each named slice and corpus replaced by its pinning hash,\". It stays in wave 2 and tests on a fixture pack; the line that pins the shipped pack is timed \"after M1-cnt-09\" and run by whichever lands later. Tests: one changed word moves the hash; a document made before opens read-only and names its pack."
+ },
+ {
+  "id": "A5-F31",
+  "severity": "fault",
+  "items": [
+   "M1-reg-01"
+  ],
+  "file": "docs/build-prep/M1/work/base.json (M1-reg-01)",
+  "change": "M1-reg-01: five more columns; each holds a value or the name of the milestone that fills it, never blank. One mutant for each path. verticalEnds returns { elevationCm, at } at both ends. If that does not fit, registry/vertical.ts with its test goes to M1-reg-02 (5 hours) with a takesOver row."
+ },
+ {
+  "id": "A5-F19",
+  "severity": "fault",
+  "items": [
+   "M1-rig-04",
+   "M1-rig-03",
+   "M1-rig-01",
+   "M1-par-01",
+   "M1-rig-06",
+   "M1-zoom-03"
+  ],
+  "file": "docs/build-prep/M1/work/rig.json (M1-rig-01, M1-rig-03, M1-rig-04, M1-rig-06); work/exit.json (M1-par-01)",
+  "change": "1. M1-rig-04 (5 hours) also measures water.channelWidth.\n2. M1-rig-03 also gives draw.casingLaw, draw.roundJoins, draw.wallsAfterBuildings and draw.widthPx, fed by M1-zoom-03.\n3. M1-rig-01 names castle.area, castle.compact and district.area by id in its group of anchors.\n4. M1-par-01 and M1-rig-06 list as \"unread, later\": plot.moran and plot.cvDistrict (they say nothing on an even field), pop.perBuilding, draw.capSquare, draw.hatchPerWing, draw.shadowQuadsPerWing, tree.* and wealth.*. Any other target row without a measure fails."
+ },
+ {
+  "id": "A5-F8",
+  "severity": "fault",
+  "items": [
+   "M1-blu-01",
+   "M1-C-0068"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-blu-01); tools/plan/choices.py (row of M1-C-0068)",
+  "change": "M1-blu-01, builds: \"The harbour row is read only with a coast or a river.\" becomes \"The harbour row is read only with a coast; a harbour asked for on a river or lake is still answered.\" M1-C-0068: \"harbour (with water) 0.70, 0.85, 0.95\" becomes \"harbour (with a coast) 0.70, 0.85, 0.95\"; the row also says that the axis of eras is left out at M1. The question to the owner stays as it is."
+ },
+ {
+  "id": "A5-F14",
+  "severity": "fault",
+  "items": [
+   "M1-city-03",
+   "M1-id-02"
+  ],
+  "file": "docs/build-prep/M1/work/exit.json (M1-city-03); work/base.json (M1-id-02)",
+  "change": "M1-city-03 (6 hours) adds a fixture: one town made twice from one seed, the second time with one S1 parameter changed in the blueprint, then matched whole, time per entity by kind against the budget. Both items name the match for each partition of the index as the fallback for a missed time row, a declared shift."
+ },
+ {
+  "id": "A5-F4",
+  "severity": "fault",
+  "items": [
+   "M1-site-01"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-site-01); tools/plan/choices.py (one new row)",
+  "change": "One choices row says why the sampled axis is the rule at M1. M1-site-01, step (3): \"sampled medial axis on that side.\" becomes \"sampled medial axis on that side, and for an open arm to 0.8 of the distance to the facing arm or the frame.\" Test: two arms that face each other never cross, for any noise draw."
+ },
+ {
+  "id": "A5-F42",
+  "severity": "fault",
+  "items": [
+   "M1-gold-01",
+   "M1-gold-03",
+   "M1-scaf-01"
+  ],
+  "file": "docs/build-prep/M1/work/rig.json (M1-gold-01); work/exit.json (M1-gold-03); work/base.json (M1-scaf-01)",
+  "change": "1. M1-gold-01: \"stored as chunks named by their hash under store/o<k>/chunks;\" becomes \"stored as chunks named by their hash in one folder for all versions, store/chunks/<hash>;\". It measures the bytes of one real entry and prints the sum for 144. One sentence: the golden check leaves pictures to M1-zoom-01's comparison (SSIM 0.995), never to the hash.\n2. M1-scaf-01 puts chunks and PNGs under large-file storage, or a choices row says where the bytes live.\n3. M1-gold-03 checks the figure against a limit before the act."
+ },
+ {
+  "id": "A5-F32",
+  "severity": "fault",
+  "items": [
+   "M1-port-04",
+   "M1-reg-02"
+  ],
+  "file": "docs/build-prep/M1/work/doc.json (M1-port-04); work/base.json (M1-reg-02)",
+  "change": "M1-port-04: \"chance (one concern name or none)\" becomes \"chance (a list of concern names, each checked, or none)\"; the same in M1-reg-02's DerivationRow. DR1's names are written out one by one (terrain.noise, terrain.controls, water.coast, water.river, water.islands, water.delta). In M1-reg-02's derivationProblems \"a path covered by two rows;\" goes; it becomes a note in the report."
+ },
+ {
+  "id": "A5-F20",
+  "severity": "fault",
+  "items": [
+   "M1-cnt-01",
+   "M1-plot-09",
+   "M1-wall-03"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-01); work/plots.json (M1-plot-09); work/layout.json (M1-wall-03)",
+  "change": "1. M1-cnt-01 names all eight columns: \"roof pitch, tower storeys, attic and parapet,\" becomes \"roof pitch, tower storeys, tower storey height, spire factor, attic and parapet,\".\n2. M1-plot-09: a family without an upper storey has 1 floor. \"towerCm is set only for a class whose row has tower storeys.\" becomes \"towerCm is absent at M1, because no M1 building has a tower wing.\"\n3. M1-wall-03: \"Heights: keep 2.5 times the curtain's height.\" becomes \"Heights: the keep takes the castle row of the heights table.\"\nOne test each."
+ },
+ {
+  "id": "A5-F16",
+  "severity": "fault",
+  "items": [
+   "M1-cnt-01",
+   "M1-con-06",
+   "M1-plot-07",
+   "M1-cnt-10"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-01, M1-cnt-10); work/base.json (M1-con-06); work/plots.json (M1-plot-07); tools/plan/choices.py (one new row)",
+  "change": "1. M1-cnt-01: \"families.json also gives setbackM.front and setbackM.side per band, which M1-plot-07 reads.\" becomes \"families.json also gives setbackM.front per band, which M1-plot-07 reads.\" One choices row, marked OWNER: each value with its reason. M1-con-06's row type carries the column.\n2. M1-cnt-10 types s10.setbackCm and says that no stage reads it at M1."
+ },
+ {
+  "id": "A5-F12",
+  "severity": "fault",
+  "items": [
+   "M1-cnt-10"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-10)",
+  "change": "Test: \"each of the five tables has exactly 1 row, germanic;\" becomes \"culture.ways has one row for each way class, the other four tables one row, germanic;\". The interface line says the same."
+ },
+ {
+  "id": "A5-F28",
+  "severity": "fault",
+  "items": [
+   "M1-tab-04",
+   "M1-net-09",
+   "M1-net-04"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-tab-04); work/layout.json (M1-net-09, M1-net-04); M1-index.json (hours of M1-net-09, takesOver); tools/plan/choices.py (one new row)",
+  "change": "1. M1-tab-04 (6 hours) takes regimes.json over from M1-tab-03 and writes heading.ringed, heading.american, crossing.ringed, crossing.american and the junction rows there; no crossing row in ways.json. M1-net-04 takes the file after it.\n2. M1-net-09 (5 hours, becomes 7) answers stop, cross or deflect and gives the ring branch and the switch for the bias to the destination; M1-net-04 calls them.\n3. One choices row for the numbers, one test for each pattern."
+ },
+ {
+  "id": "A5-F30",
+  "severity": "fault",
+  "items": [
+   "M1-port-05"
+  ],
+  "file": "docs/build-prep/M1/work/doc.json (M1-port-05)",
+  "change": "M1-port-05, builds: \"The schema and the types accept it and the creation bytes are the same.\" becomes \"The schema and the types accept it. For the host context and the call options the creation bytes are the same; a digest field left out takes its fallback.\" The test asks for identical bytes only there."
+ },
+ {
+  "id": "PIC-19+OW-10",
+  "severity": "improvement",
+  "items": [
+   "M1-dist-02",
+   "M1-C-0014",
+   "M1-look-01 (new)",
+   "M1-par-01"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; work/layout.json (M1-dist-02); work/exit.json (M1-par-01); tools/plan/choices.py (row of M1-C-0014); README-2026-12-22.md (question 5)",
+  "change": "1. M1-dist-02, `visible` becomes \"block sizes even out: every district in the middle band\"; exitBars, new: \"pictures of the 3 fixed seeds before and after, side by side\" (after M1-pic-01).\n2. M1-C-0014, add to the choice: \"Blocks, courts and back lanes even out too, because S8 reads the same two fields.\"\n3. README, question 5: \"*Follow the design; compare at the first look.*\" becomes \"*Follow the design; compare on the pair M1-dist-02 files (wave 3) and on the page of M1-look-01.*\"\n4. M1-look-01 (see OW-02) shows this pair and one whole town with the switch on and off.\n5. M1-par-01 prints the spread between towns with the switch on; nobody has checked whether its bar holds then."
+ },
+ {
+  "id": "PIC-20",
+  "severity": "improvement",
+  "items": [
+   "M1-lay-00",
+   "M1-ren-01",
+   "M1-pic-01"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json; work/render.json",
+  "change": "1. M1-lay-00, tests[1], M1-ren-01, tests[3] and [4], and M1-pic-01, tests[0] to [3], add: \"at the small size (areaHa 900, walledHa 30); CITY in the nightly tier through tierSize\". M1-pic-01's filed pictures stay at CITY.\n2. M1-lay-00, checker: \"Run it on RIVER_BLUEPRINT seed 1\" becomes \"Run it on RIVER_BLUEPRINT seed 2 at the small size\"."
+ },
+ {
+  "id": "PIC-21",
+  "severity": "improvement",
+  "items": [
+   "M1-pic-01",
+   "M1-scaf-01",
+   "M1-lay-01",
+   "M1-town-01"
+  ],
+  "file": "docs/build-prep/M1/work/render.json (M1-pic-01); work/base.json (M1-scaf-01); work/layout.json (M1-lay-01); work/doc.json (M1-town-01)",
+  "change": "1. M1-pic-01, builds, add: \"When model.refusals is not empty it draws what stands and names the stage and the code in the caption.\"\n2. M1-scaf-01, part (5): \"model/src/adapters/stub.ts exports refuseStub(item, what), which throws `notBuilt('M1:<item>'): <what>`.\" gets the addition \"The error is of a class of its own, NotBuiltError, with the item's id.\"\n3. M1-pic-01 falls back to m0-base on that class and on the table's own refusal of an absent stage, which M1-lay-01 and M1-town-01 raise under a name of their own; every other throw is passed on."
+ },
+ {
+  "id": "PIC-22",
+  "severity": "improvement",
+  "items": [
+   "M1.md section 5"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (order lines, after the line of wave 0)",
+  "change": "Add: \"Wave 1: M1-con-03, M1-con-06 and M1-pic-00 first, then the rest. Of M1-con-06 and M1-tab-03 the second to land works on the landed data-folder test.\""
+ },
+ {
+  "id": "PIC-24",
+  "severity": "improvement",
+  "items": [
+   "M1-net-04",
+   "M1-net-10",
+   "one new layout item (only if M0 leaves them)"
+  ],
+  "file": "docs/M0-FIX-QUEUE.md (two new rows, now); if M0 leaves them: docs/build-prep/M1/work/layout.json",
+  "change": "1. Two queue rows for S5a and S5b now, while the stages are open: (a) a later main road may also branch from a standing road beyond the thin ring, or is reported as \"short\" instead of bunching; (b) a cap on how far a stage's region may follow a river on both banks, or the wall crosses the water by water gates.\n2. If M0 does not take them: one new item of the layout group (wave 5, after M1-net-04 and M1-net-10), each part with its seed pinned (river 101, river 303). The refuter named M1-net-04 and M1-net-10; with A5-F10, A5-F28 and A2-16 both are full, and M1-wall-04 is full today."
+ },
+ {
+  "id": "PIC-18",
+  "severity": "improvement",
+  "items": [
+   "M1-pic-01",
+   "M1-ren-01",
+   "M1-zoom-01"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; work/render.json; tools/plan/prose.py (section 6)",
+  "change": "Drop M1-con-11 and M1-ren-07 from M1-pic-01's dependsOn and M1-kern-05 from M1-ren-01's. Strike @plat/api:generateTown, @plat/api:GeneratedTown and @plat/render:massesOf from M1-pic-01's extends and @plat/kernel:RH32 from M1-ren-01's. Add the edge M1-zoom-01 on M1-con-11. M1-pic-01 looks both names up on the package at run time. Section 6 then reads 8 items before it, 28 hours."
+ },
+ {
+  "id": "A2-19",
+  "severity": "improvement",
+  "items": [
+   "M1-wall-05",
+   "M1-fail-01",
+   "M1-tier-01"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json; work/exit.json",
+  "change": "M1-wall-05 chooses the seeds for its later rungs after M0-c-02 S8 and S9. M1-fail-01: \"the pinned seeds give their recorded outcome\" gets \"(read from the file M0 closes with, not from numbers in this text)\". M1-tier-01 keeps the switch PLAT_SITE_SEEDS and the list of jobs M0 closes with."
+ },
+ {
+  "id": "A2-21",
+  "severity": "improvement",
+  "items": [
+   "M1-label-01",
+   "M1-city-03"
+  ],
+  "file": "docs/build-prep/M1/work/plots.json (M1-label-01); work/exit.json (M1-city-03)",
+  "change": "M1-label-01, tests[2].what: \"a forced skeleton failure\" becomes \"a skeleton refusal injected by the test\". M1-city-03: the share of downgrades is compared with M0's closing figure, not with today's."
+ },
+ {
+  "id": "A2-22+PIC-23+A5-F1",
+  "severity": "improvement",
+  "items": [
+   "all items",
+   "M1-lay-00"
+  ],
+  "file": "docs/build-prep/M1/work/*.json; M1-index.json; README-2026-12-22.md (last block); tools/show_item.py; tools/plan/prose.py (section 1)",
+  "change": "1. After M0's last design edit one script maps every \"l.<n>\" in items, clauses, shares and bars from 6789ae51 to the commit M1 is bound on (/home/user/maps-scratch/m1review/newline.py maps a line). That commit is written into prose.py section 1, the README and the head of show_item.py's output.\n2. README, last block: \"re-read the nine open M0 items as they land and the export list (`tools/exports.mts`), then run the validator again\" is replaced by the table of re-reads in review.md.\n3. M1-lay-00, restates (index and work file): \"plat/packages/layout/test/pipeline/base/view.test.ts\" is struck."
+ },
+ {
+  "id": "OW-11",
+  "severity": "improvement",
+  "items": [
+   "M1-sit-04",
+   "M1-con-08",
+   "M1-wall-03",
+   "M1-C-0070"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-sit-04, M1-wall-03); work/base.json (M1-con-08); tools/plan/choices.py (row of M1-C-0070)",
+  "change": "1. M1-sit-04: one more uniform for each candidate, drawn last, so that no other draw moves; handed on in one new field of CastleSiteData (M1-con-08).\n2. M1-wall-03, builds: \"(square at TOWN, rect at CITY, octagon at METROPOLIS)\" becomes \"(square, rect or octagon by the weights of the rung's row and the uniform S3 hands on)\". It still reads no stream. castleTemplates.json holds the weights.\n3. Test: each shape with a weight above 0 appears among 300 castles.\n4. M1-C-0070 says \"weights for each size; the shares by era stay M2b\". Before the golden only. If it is not taken: one line in the owner's list."
+ },
+ {
+  "id": "A4-12",
+  "severity": "improvement",
+  "items": [
+   "M1-scaf-05 (new)",
+   "M1-scaf-01",
+   "M1.md section 7 rule 1"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json; work/base.json; tools/plan/prose.py (rule 1)",
+  "change": "1. New item M1-scaf-05, \"Planted breaks\" (base, wave 0, 4 hours, no dependency, moves nothing; owns plat/tools/breaks/; the folder and its line in plat/package.json go into M1-scaf-01's list). `corepack pnpm breaks -- <item>` reads plat/docs/build/breaks/<item>.json: rows of promise, test file, test name, source file, old text, new text. In a copy of the tree it makes each replacement (the old text must occur exactly once), asks that the named test turns red, puts the text back, asks for green, and prints the table.\n2. Rule 1 of section 7 gains: \"The builder files one row for each test that holds a promise before they hand in. The checker first writes down their own breaks, then runs the file, then adds theirs.\"\nIt can be built now as a small edit and serve M0's last rounds."
+ },
+ {
+  "id": "A4-13",
+  "severity": "improvement",
+  "items": [
+   "52 items in 17 groups",
+   "M1.md section 7"
+  ],
+  "file": "docs/build-prep/M1/M1-index.json (a new field \"batch\"); tools/plan/build_md.py (print it); tools/plan/prose.py (rule 15)",
+  "change": "1. Rule 15: \"One independent seat checks a batch in one sitting. It goes through every member's own check lines and writes one section and one verdict for each. A member that fails goes back alone; the others land. The related test run, and the test lines that read a sibling's rows, run once for the batch.\"\n2. ONE AUTHOR AND ONE CHECK (the chain does not grow): names (M1-cnt-07, -08, -09, -13); settings rows (M1-cnt-05, -06, -10, -11); dossier rows (M1-port-04, -10, both in wave 3); drawing measures (M1-rig-03, M1-ink-03); street measures (M1-rig-02, -04); shell cards (M1-app-02 to -05); outline and switches (M1-app-11, -12); file exports (M1-exp-01, -02); timing harness (M1-time-03, -04) and (M1-time-02, -05, -06).\n3. AUTHORS SIDE BY SIDE, ONE CHECK: roster rows (M1-cnt-01, -02, -03, -04, -12); zoom bars (M1-zoom-02 to -05); town readings (M1-city-02, -03, -04, M1-doc-06, M1-par-01); keys, help and open (M1-app-06, -07, -08); edge rows (M1-edge-01, -02, -03); verdicts on the reference machine (M1-time-07, -08, M1-city-06); exit records (M1-exit-02, M1-rig-12).\n4. J841's rule for batches (\"never for a change of output\") needs one exception: rows that no landed stage reads yet."
+ },
+ {
+  "id": "A4-14",
+  "severity": "improvement",
+  "items": [
+   "M1.md section 5"
+  ],
+  "file": "docs/build-prep/M1/tools/plan/prose.py (section 5)",
+  "change": "prose.py, section 5: \"An item starts when the items it depends on have landed.\" becomes \"An item starts when the items it depends on have landed, or when their first check has run and asks for no change of an interface. It then starts on a seed branch that holds their last build. It lands after them, and its closing check runs on the landed tree. M1-refit-01, M1-wl-01 and M1-gold-03 read landed towns only.\""
+ },
+ {
+  "id": "A5-F29",
+  "severity": "improvement",
+  "items": [
+   "M1-sit-01",
+   "M1-net-04",
+   "M1-con-01"
+  ],
+  "file": "docs/build-prep/M1/work/layout.json (M1-sit-01, M1-net-04); tools/plan/choices.py (one new row)",
+  "change": "1. M1-sit-01: \"each at least the separation floor from the earlier:\" becomes \"each between the separation floor and the floor plus 400 m (one cell) from the earlier:\"; both ends are tested.\n2. The input of runS3 gets a member form for tests only, absent on every product path until M3b, with a choices row like M1-C-0075.\n3. M1-net-04 names the regime of the ground between."
+ },
+ {
+  "id": "A5-F33",
+  "severity": "improvement",
+  "items": [
+   "M1-ctl-01"
+  ],
+  "file": "docs/build-prep/M1/work/base.json (M1-ctl-01); tools/plan/choices.py (one new row)",
+  "change": "One choices row, before M1-gold-03: the record names its histograms by quantity, district, band and bin, and each requested feature by tier.<feature>, as patterns and not as a list; M1-ctl-01 fills them. If that does not fit, the row says \"per town until M2b\" and names the shift."
+ },
+ {
+  "id": "A5-F34",
+  "severity": "improvement",
+  "items": [
+   "M1-host-04"
+  ],
+  "file": "docs/build-prep/M1/work/doc.json (M1-host-04)",
+  "change": "M1-host-04, builds: \"text matches names without case, first by prefix, then inside;\" becomes \"text matches without case, first the name, then the label, then the synonyms of the entity's class row, each first by prefix, then inside;\". Test: bakery lists the bakeries."
+ },
+ {
+  "id": "A5-F13",
+  "severity": "improvement",
+  "items": [
+   "M1-inv-01",
+   "M1-inv-02 (new)"
+  ],
+  "file": "docs/build-prep/M1/work/rig.json (M1-inv-01)",
+  "change": "M1-inv-01 names the six rows with their scope; M1-inv-02 (the new item of A2-18 and A4-16, 6 hours) builds them. \"No way crosses a reservation\" leaves out a castle's own paths and ways that end at the reservation. The capacity row calls householdCapacity of M1-ros-03; the trace row reads M1-sit-08's row, the two document rows M1-doc-03's checks."
+ },
+ {
+  "id": "A5-F26",
+  "severity": "improvement",
+  "items": [
+   "M1-cnt-09",
+   "M1-cnt-13"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-09)",
+  "change": "M1-cnt-09, builds: \"lane 18, alley 14, quay 6, steps 6\" becomes \"lane 18, alley 14, quay 6, steps 6, track 6, path 6\"; one line: cul_de_sac reads lane. M1-cnt-08's spell check covers the lists of M1-cnt-09 and M1-cnt-13 too."
+ },
+ {
+  "id": "A5-F27",
+  "severity": "improvement",
+  "items": [
+   "M1-cnt-07",
+   "M1-name-01"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-cnt-07); work/plots.json (M1-name-01); M1-index.json (hours of M1-cnt-07)",
+  "change": "M1-cnt-07 (7 hours, becomes 8) writes the filter row. M1-name-01 treats a hit like a repeat and carries T-V11-15."
+ },
+ {
+  "id": "A5-F41",
+  "severity": "improvement",
+  "items": [
+   "M1-exp-02"
+  ],
+  "file": "docs/build-prep/M1/work/render.json (M1-exp-02); tools/plan/choices.py (one new row)",
+  "change": "One choices row names the seven groups and the reason (at M1 there is only one model layer) and says how exportSeparately acts later."
+ },
+ {
+  "id": "A5-F43",
+  "severity": "improvement",
+  "items": [
+   "M1-exp-02",
+   "M1-host-09"
+  ],
+  "file": "docs/build-prep/M1/work/render.json (M1-exp-02); work/doc.json (M1-host-09)",
+  "change": "report? in PngEnv and in ExportersEnv, handed to both exporters. M1-exp-02's test asks for the line."
+ },
+ {
+  "id": "A5-F38",
+  "severity": "improvement",
+  "items": [
+   "M1-time-04",
+   "M1-time-03"
+  ],
+  "file": "docs/build-prep/M1/work/rig.json (M1-time-04)",
+  "change": "M1-time-04: \"a generate, from the request to a town whose first map can be drawn;\" becomes \"a generate, from the click to the settled picture, read from run (1) of M1-time-03 at the top of TOWN and of CITY, with the worker's own figure as a part of it;\"."
+ },
+ {
+  "id": "A5-F44",
+  "severity": "improvement",
+  "items": [
+   "M1-exit-02",
+   "M1-rig-12"
+  ],
+  "file": "docs/build-prep/M1/work/exit.json (M1-exit-02)",
+  "change": "M1-exit-02: a sixth slot, T-V12-32, with its command (plat measure with the shore split over the five exports) and the expected numbers. Bar: \"5 of 5 checks with a command, an input and a result slot\" becomes \"6 of 6 checks with a command, an input and a result slot\". The palette slot is filled before the first golden (PIC-13)."
+ },
+ {
+  "id": "A5-F17",
+  "severity": "improvement",
+  "items": [
+   "M1-time-07",
+   "M1-ren-13"
+  ],
+  "file": "docs/build-prep/M1/work/rig.json (M1-time-07); work/render.json (M1-ren-13)",
+  "change": "One sentence in M1-time-07 and in M1-ren-13: \"At M1 the step from ratio 2 to 1.5 softens the labels too, because the separate text layer comes with M4; the record files one picture at each ratio.\""
+ },
+ {
+  "id": "A5-F5",
+  "severity": "improvement",
+  "items": [
+   "M1-blu-01"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-blu-01)",
+  "change": "M1-blu-01, one sentence: \"On an arid climate row river, lake and coast read that row's cells water.river, water.lake and water.coast; an absent cell reads the feature table.\" One test beside the oasis test, on a fixture row that sets the three cells. M1-cnt-06 types no value for them."
+ },
+ {
+  "id": "A5-F6",
+  "severity": "improvement",
+  "items": [
+   "M1-site-05",
+   "M1-C-0071"
+  ],
+  "file": "docs/build-prep/M1/work/content.json (M1-site-05); tools/plan/choices.py (row of M1-C-0071)",
+  "change": "choices.py: \"'M1-site-01, M1-site-02, M1-site-03, M1-site-04'\" becomes \"'M1-site-01, M1-site-02, M1-site-03, M1-site-04, M1-site-05'\". M1-C-0071 goes into M1-site-05's list of choices."
+ }
+]

@@ -1,0 +1,25 @@
+// synthetic necks: an omega bend whose two limbs leave a strip of land of width w (cm); base or fixed tree by import path
+import { waterPolygons } from '/home/user/maps-scratch/TREE/plat/packages/site/src/water/polygons.ts';
+import { runS1 } from '/home/user/maps-scratch/TREE/plat/packages/site/src/water/stage.ts';
+import { ground, waterBody, frameOf, siteContext } from '/home/user/maps-scratch/TREE/plat/packages/site/test/water/support.ts';
+import { reachOf, area2 } from '/home/user/maps-scratch/TREE/plat/packages/site/src/water/geometry.ts';
+import { flatTerrain, GROUND_KEY, terrainParams } from '/home/user/maps-scratch/TREE/plat/packages/site/src/terrain/index.ts';
+import { tableView } from '/home/user/maps-scratch/TREE/plat/packages/tables/src/index.ts';
+const frame = frameOf({ areaHa: 100 }); const R = reachOf(frame);
+function omega(w: number, half: number, skew: number, loopR = 9000): { x: number; y: number }[] {
+  const off = half + w / 2; const o: { x: number; y: number }[] = [{ x: -R.x, y: 0 }, { x: -20000, y: 0 }];
+  o.push({ x: -8000, y: 0 }, { x: -off - 1500, y: 1500 }, { x: -off, y: 4000 + skew });
+  // the loop, clockwise from lower left over the top to lower right
+  const cy = 6000 + loopR; const a0 = Math.asin(off / loopR);
+  for (let k = 0; k <= 24; k++) { const a = -Math.PI / 2 - a0 - ((2 * Math.PI - 2 * a0) * k) / 24; o.push({ x: Math.round(loopR * Math.cos(a)), y: Math.round(cy + loopR * Math.sin(a)) }); }
+  o.push({ x: off + (skew === 333 ? 90 : 0), y: 4000 - skew }, { x: off + 1500, y: 1500 }, { x: 8000, y: 0 }, { x: 20000, y: 0 }, { x: R.x, y: 0 });
+  return o.map((q) => ({ x: Math.round(q.x), y: Math.round(q.y) }));
+}
+for (const half of [500, 1200, 2400]) for (const skew of [0, 700, 333]) for (const w of [22, 28, 34, 40, 46, 52, 58, 64, 70]) {
+  const b = waterBody('water:river:0', 'river', omega(w, half, skew), 2 * half);
+  const p: any = waterPolygons([b], R, {}); let line = '';
+  if (!p.ok) line = p.code + ' ' + p.detail; else line = p.value.dropped.map((d: any) => 'DROPPED ' + d.reason).join() + ' ' + p.value.fallbacks.map((f: any) => f.why).join() + ' ' + JSON.stringify(p.value.reaches.map((q: any) => q.parts.map((z: any) => z.rings.map((g: any) => g.length + ':' + Math.round(area2(g) / 2e4)))));
+  let s = '';
+  try { const t: any = flatTerrain({ id: 'terrain:test', key: GROUND_KEY, frame, params: terrainParams(tableView(), 'CITY'), epoch: 0 } as any, 0, 0); const { kernel } = ground(frame); const r: any = runS1({ terrain: t.value, water: { bodies: [b], bridges: [] }, kernel } as any, siteContext(1) as any); s = r.ok ? `S1 ok retried ${r.value.report.retried} land ${r.value.land.length}` : 'S1 ' + r.code + ' ' + r.detail.slice(0, 220); } catch (e) { s = 'threw ' + String(e).slice(0, 150); }
+  console.log('half', half, 'skew', skew, 'w', w, '|', line, '|', s);
+}

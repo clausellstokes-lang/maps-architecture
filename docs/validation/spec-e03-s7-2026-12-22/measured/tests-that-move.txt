@@ -1,0 +1,10 @@
+141 test files that read rivers (grep in probes/pins.sh.txt), the prototype with all five lines, PLAT_FUZZ_RUNS=20, seed 1222: 2 136 tests, 7 red. The same files on the base at the same seed decide whose each red is.
+MOVED BY THIS ROUND (green on the base):
+  packages/site/test/water/rings.test.ts        'a keyhole loop keeps its pocket as a hole': two rings expected, one now (this round's own to re-make)
+  packages/site/test/water/hardening-s4.test.ts Q122, relief-3000 seed 184: a `fallbacks` entry expected, none now (own)
+  packages/site/test/water/exit-bar.test.ts     'three full CITY frames …': two pinned `fallbacks` entries, one now (own)
+  packages/layout/test/growth/s5ab/held.test.ts relief-60 default seed 13 at CITY: T3_SEED13 82 824.218… expected, 82 591.080… now; the assertions after it (OUTLINE3_SEED13 700, WALL2_OUTSIDE_SEED13 6) were not reached (M0-c-04's: a SEAM of the landing)
+RED ON THE BASE TOO, not this round's:
+  packages/kernel/test/arr/bands/hardening-s15.test.ts (Q152)
+  packages/kernel/test/warp/bfuzz.test.ts       a count threshold that 20 runs do not reach
+  bench/test/site/summary.test.ts               the canary: declared stale on the head (J772 (7)); it receives 4c9647bf…, the digest M0-e-02 S5's check already received on its base, so this round does not move it

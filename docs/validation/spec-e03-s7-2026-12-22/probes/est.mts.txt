@@ -1,0 +1,22 @@
+import * as F from '/home/user/maps-scratch/fix-wt/plat/packages/site/test/hydro/fixtures.ts';
+import { terrainFrom, riverBp, siteContext, frameOf } from '/home/user/maps-scratch/fix-wt/plat/packages/site/test/hydro/support.ts';
+import { runRivers } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/hydro/index.ts';
+import { runS1 } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/stage.ts';
+import { waterPolygons } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { ground, waterBody, heldRefs, hardFailures } from '/home/user/maps-scratch/fix-wt/plat/packages/site/test/water/support.ts';
+import { reachOf, area2 } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+const E=process.env; E.SEGFIX='1';
+const frame=frameOf(F.SMALL); const R=reachOf(frame);
+function omega(w:number,half:number,skew:number,loopR=9000){const off=half+w/2;const o:any[]=[{x:-R.x,y:0},{x:-20000,y:0}];o.push({x:-8000,y:0},{x:-off-1500,y:1500},{x:-off,y:4000+skew});const cy=6000+loopR;const a0=Math.asin(off/loopR);for(let k=0;k<=24;k++){const a=-Math.PI/2-a0-((2*Math.PI-2*a0)*k)/24;o.push({x:Math.round(loopR*Math.cos(a)),y:Math.round(cy+loopR*Math.sin(a))});}o.push({x:off+(skew===333?90:0),y:4000-skew},{x:off+1500,y:1500},{x:8000,y:0},{x:20000,y:0},{x:R.x,y:0});return o.map(q=>({x:Math.round(q.x),y:Math.round(q.y)}));}
+const terr=()=>{const t=terrainFrom(F.SMALL,F.valley);const r:any=runRivers(riverBp(F.SMALL,{inflowBearingCdeg:0} as any),t,{bodies:[],bridges:[]} as any,siteContext(1),{});if(!r.ok)throw new Error(r.detail);return t;};
+export function s1(bodies:any[],extra:any={}){const terrain=terr();const {kernel,plat}=ground(frame);const s:any=runS1({terrain,water:{bodies,bridges:[]},kernel,...extra} as any,siteContext(1) as any);if(!s.ok)return s.code+' '+s.detail.slice(0,250);const h=heldRefs(terrain.id,s.value);return `ok land ${s.value.land.length} retried ${s.value.report.retried} dropped ${JSON.stringify(s.value.report.dropped)} fb ${JSON.stringify(s.value.report.fallbacks.map((f:any)=>f.why))} hard ${hardFailures(plat,h.refs,h.live).length}`;}
+// an estuary town: the same river and tributary, mouth estuary; and a grazing outlet with an estuary; and a grazing river, inlet, through runS1
+const Q=(a:number[][])=>a.map(([x,y])=>({x,y}));
+const OFF={NOJOG:'1',NONECK:'1',NOWELD:'1',NOTIP:'1'} as any; const both=(n:string,bs:()=>any[],ex:any={})=>{Object.assign(E,OFF);const o=s1(bs(),ex);const p:any=waterPolygons(bs(),R,ex);for(const q in OFF)delete E[q];const w=s1(bs(),ex);const p2:any=waterPolygons(bs(),R,ex);const sh=(p:any)=>JSON.stringify(p.value.reaches.map((r:any)=>[r.body.kind,r.parts.map((z:any)=>z.rings.map((g:any)=>g.length+':'+Math.round(area2(g)/2e4)+' '+g.filter((v:any)=>Math.abs(v.x)>=R.x-100||Math.abs(v.y)>=R.y-100).map((v:any)=>v.x+','+v.y).join(';')))]));console.log(n,'\n base',o,sh(p),'\n new ',w,sh(p2));};
+both('case70 + estuary',()=>[waterBody('water:river:0','river',Q([[-80000,0],[-30000,0],[0,600],[30000,0],[80000,0]]),2000),waterBody('water:tributary:0','tributary',Q([[-15383,79746],[-13883,6000],[-12383,1602],[-11013,1627],[-9430,1672],[-8078,1684],[-6805,1724],[-5526,1751],[-3810,1787],[-2059,1816],[-127,1861],[1484,1829],[3151,1794],[4577,1336]]),428,{flowTo:'water:river:0'} as any)],{mouth:'estuary'});
+const graz=(w:number)=>[[-R.x,-20000],[-R.x+500,20000],[-60000,40000],[0,40000],[R.x,30000]];
+both('grazing inlet',()=>[waterBody('water:river:0','river',Q(graz(0)),1000)]);
+both('grazing outlet',()=>[waterBody('water:river:0','river',Q(graz(0)).reverse(),1000)]);
+both('grazing outlet, estuary',()=>[waterBody('water:river:0','river',Q(graz(0)).reverse(),1000)],{mouth:'estuary'});
+both('grazing tributary inlet',()=>[waterBody('water:river:0','river',Q([[-R.x,-50000],[R.x,-50000]]),1500),waterBody('water:tributary:0','tributary',Q([[-R.x,60000],[-R.x+500,20000],[-60000,-10000],[-40000,-49500]]),1000,{flowTo:'water:river:0'} as any)]);
+E.M_TIP='10'; both('grazing inlet, cut 10 cm',()=>[waterBody('water:river:0','river',Q(graz(0)),1000)]);

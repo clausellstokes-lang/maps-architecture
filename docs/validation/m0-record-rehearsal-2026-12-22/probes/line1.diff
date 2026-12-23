@@ -1,0 +1,519 @@
+diff --git a/plat/bench/test/calibrate/calibrate.test.ts b/plat/bench/test/calibrate/calibrate.test.ts
+index e885dde2..8a038d74 100644
+--- a/plat/bench/test/calibrate/calibrate.test.ts
++++ b/plat/bench/test/calibrate/calibrate.test.ts
+@@ -24,6 +24,7 @@ import { dijkstra, fbm, flood, floodInput, graphInput, sortInput, sortKernel } f
+ import { NO_REFERENCE_SCORE } from '../../src/host/index.js';
+ import { contention } from '../../src/timing/contention.js';
+ import { LINE_CAP, OUT_CAP_BYTES, writeJson } from '../../src/timing/output.js';
++import { expectReport, stampLine } from '../timing-phase/scoreStates.js';
+ 
+ const CALIBRATE_DIR = fileURLToPath(new URL('../../src/calibrate/', import.meta.url));
+ const KERNELS_TS = fileURLToPath(new URL('../../src/calibrate/kernels.ts', import.meta.url));
+@@ -158,8 +159,7 @@ describe('calibrate() (§12.1)', () => {
+     const stamp = contention({ calibration: { before: a.score, after: b.score } });
+     const others = stamp.reasons.filter((r) => r !== NO_REFERENCE_SCORE && !r.startsWith('calibrate drift'));
+     writeJson(out(), 'reproducibility.json', { scores: [a.score, b.score], drift, idle: others.length === 0, reasons: stamp.reasons });
+-    expect(stamp.reasons).toContain(NO_REFERENCE_SCORE);
+-    expect(stamp.authority).toBe('contended');
++    expectReport(stamp);
+     if (others.length === 0) {
+       expect(drift).toBeLessThanOrEqual(0.05); // CONFIRMED: an idle machine
+     } else {
+@@ -210,7 +210,7 @@ describe('corepack pnpm bench:calibrate (the dispatcher entry run)', () => {
+     vi.restoreAllMocks();
+   });
+ 
+-  it('prints a few capped lines — the scores, the drift, the host, the stamp (contended: no reference score) — and writes the record truncated', () => {
++  it('prints a few capped lines — the scores, the drift, the host, the stamp in the state of the committed score — and writes the record truncated', () => {
+     const lines: string[] = [];
+     vi.spyOn(process.stdout, 'write').mockImplementation((chunk: string | Uint8Array) => {
+       lines.push(...String(chunk).split('\n').filter((l) => l !== ''));
+@@ -224,14 +224,14 @@ describe('corepack pnpm bench:calibrate (the dispatcher entry run)', () => {
+     for (const l of lines) expect(l.length).toBeLessThanOrEqual(LINE_CAP);
+     expect(lines.filter((l) => /^calibrate: run \d score [0-9.]+ ms/.test(l))).toHaveLength(2);
+     expect(lines.some((l) => l.startsWith('calibrate: drift '))).toBe(true);
+-    expect(lines.some((l) => l.startsWith('calibrate: host Apple M1, 8 cores (4P + 4E), 16 GiB, macOS 14.7.8'))).toBe(true);
+-    expect(lines.some((l) => l.startsWith('calibrate: stamp contended') && l.includes(NO_REFERENCE_SCORE))).toBe(true);
++    expect(lines.some((l) => stampLine().test(l))).toBe(true);
+     const text = readFileSync(join(dir, 'calibrate.json'), 'utf8');
+     expect(Buffer.byteLength(text)).toBeLessThanOrEqual(OUT_CAP_BYTES);
+-    const rec = JSON.parse(text) as { runs: { score: number }[]; stamp: { authority: string; reasons: string[] } };
++    const rec = JSON.parse(text) as { runs: { score: number }[]; stamp: { authority: string; reasons: string[]; referenceScore: number | null } };
+     expect(rec.runs).toHaveLength(2);
+-    expect(rec.stamp.authority).toBe('contended');
+-    expect(rec.stamp.reasons).toContain(NO_REFERENCE_SCORE);
++    expectReport(rec.stamp);
++    // the machine's pin (J176) last: on another machine the lines above have been judged when it fails
++    expect(lines.some((l) => l.startsWith('calibrate: host Apple M1, 8 cores (4P + 4E), 16 GiB, macOS 14.7.8'))).toBe(true);
+   }, 60_000);
+ 
+   it('refuses an unknown or out-of-range argument with exit 64', () => {
+diff --git a/plat/bench/test/host/host.test.ts b/plat/bench/test/host/host.test.ts
+index 5846e2c3..d28fe6b7 100644
+--- a/plat/bench/test/host/host.test.ts
++++ b/plat/bench/test/host/host.test.ts
+@@ -1,6 +1,6 @@
+ // M0-f-01's host tests (C-0025, C-0075, C-0114): the host record names §12.1's reference machine on both Node legs
+-// (arm64 natively, x64 under Rosetta 2), and the reference-score file exists at null, is written once and only from an
+-// authoritative run whose stamp was measured (fix round 1: the run's ContentionReport or TimingResult, never built).
++// (arm64 natively, x64 under Rosetta 2), and the reference-score file is the null form or a whole record (Q255), is
++// written once and only from an authoritative run whose stamp was measured (fix round 1: the run's ContentionReport or TimingResult, never built).
+ import { execFileSync } from 'node:child_process';
+ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+@@ -19,6 +19,9 @@ import {
+   type HostRecord,
+ } from '../../src/host/index.js';
+ import { contention } from '../../src/timing/contention.js';
++import { CALIBRATE_VERSION } from '../../src/calibrate/index.js';
++import { scoreFileProblems } from '../../src/timing-phase/scoreFile.js';
++import { NULL_SCORE_TEXT } from '../timing-phase/scoreStates.js';
+ 
+ const RECORD_TS = fileURLToPath(new URL('../../src/host/record.ts', import.meta.url));
+ const GIB = 1024 * 1024 * 1024;
+@@ -71,12 +74,26 @@ describe('the host record (§12.1)', () => {
+ });
+ 
+ describe('the reference score (C-0075)', () => {
+-  it('exists at null in bench/src/host/reference-score.json', () => {
++  it('is the null form or a whole record in bench/src/host/reference-score.json, nothing between', () => {
+     expect(REFERENCE_SCORE_PATH.endsWith(join('bench', 'src', 'host', 'reference-score.json'))).toBe(true);
+-    const raw = JSON.parse(readFileSync(REFERENCE_SCORE_PATH, 'utf8')) as Record<string, unknown>;
+-    expect(raw['score']).toBeNull();
+-    expect(REFERENCE_SCORE.score).toBeNull();
+-    expect(readReferenceScore().score).toBeNull();
++    const text = readFileSync(REFERENCE_SCORE_PATH, 'utf8');
++    expect(scoreFileProblems(text)).toEqual([]);
++    expect(REFERENCE_SCORE).toEqual(readReferenceScore());
++    // half-written files, each refused by the rule (the reader refuses only the null host: M0-f-01's source stays)
++    const whole = { score: 15.837, unit: 'ms', calibrateVersion: CALIBRATE_VERSION, host, measuredAt: '2026-12-29T21:03:11.114Z', writtenBy: 'M0-t-01', calibration: { scores: [15.843, 15.831], drift: 0.0007 } };
++    expect(scoreFileProblems(JSON.stringify(whole))).toEqual([]);
++    expect(scoreFileProblems(NULL_SCORE_TEXT)).toEqual([]);
++    const without = (k: string): string => JSON.stringify(Object.fromEntries(Object.entries(whole).filter(([x]) => x !== k)));
++    const half: [string, string][] = [
++      ['no host', without('host')],
++      ['host null', JSON.stringify({ ...whole, host: null })],
++      ['no calibration', without('calibration')],
++      ['drift 6 %', JSON.stringify({ ...whole, calibration: { scores: [100, 106], drift: 0.06 } })],
++      ['another version', JSON.stringify({ ...whole, calibrateVersion: CALIBRATE_VERSION + 1 })],
++      ['no writer', without('writtenBy')],
++      ['a null score beside a host', JSON.stringify({ ...whole, score: null })],
++    ];
++    for (const [name, text] of half) expect(scoreFileProblems(text), name).not.toEqual([]);
+   });
+ 
+   const host = hostRecord();
+@@ -85,7 +102,7 @@ describe('the reference score (C-0075)', () => {
+     mkdirSync(base, { recursive: true });
+     const dir = mkdtempSync(join(base, 'f01-ref-'));
+     const path = join(dir, 'reference-score.json');
+-    writeFileSync(path, readFileSync(REFERENCE_SCORE_PATH, 'utf8'));
++    writeFileSync(path, NULL_SCORE_TEXT);
+     return { dir, path };
+   };
+ 
+diff --git a/plat/bench/test/timing-phase/fixtures.ts b/plat/bench/test/timing-phase/fixtures.ts
+index b503038b..391a4216 100644
+--- a/plat/bench/test/timing-phase/fixtures.ts
++++ b/plat/bench/test/timing-phase/fixtures.ts
+@@ -7,14 +7,15 @@
+ // RL10) and its Chromium batches a production leg build, so the ± 15 % rule judges as before; its launch seams refuse,
+ // so no test builds or spawns the real bundle by accident (bundle.test.ts plants its own).
+ import { createHash, randomUUID } from 'node:crypto';
+-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { dirname, join } from 'node:path';
+-import { hostRecord, REFERENCE_SCORE_PATH, type HostRecord } from '../../src/host/index.js';
++import { hostRecord, type HostRecord } from '../../src/host/index.js';
+ import { judgeContention, type ContentionReport, type MachineSample, type ProcessRow } from '../../src/timing/contention.js';
+ import type { TimingResult } from '../../src/timing/harness.js';
+ import type { Sampler } from '../../src/timing/sampler.js';
+ import type { Executor, Job, TierManifest, TierName, Unit, UnitRun } from '../../src/tiers/types.js';
++import { NULL_SCORE_TEXT } from './scoreStates.js';
+ import { CHROMIUM, RECIPE, type BatchOutput, type BatchPlan, type BuildBlock, type Group, type LegBuild, type PhaseContext, type Samples, type DetectOptions } from '../../src/timing-phase/index.js';
+ 
+ /** A production measuring process, planted (RL10 (iv)): the build block a production child hands the script. */
+@@ -58,10 +59,10 @@ export function removeScratch(): void {
+ 
+ export const sha256 = (path: string): string => createHash('sha256').update(readFileSync(path)).digest('hex');
+ 
+-/** A scratch copy of the committed reference-score.json (score null) in `dir`. */
++/** A scratch reference-score.json in the null form in `dir`, whatever the committed file holds. */
+ export function scoreCopy(dir: string): string {
+   const p = join(dir, 'reference-score.json');
+-  copyFileSync(REFERENCE_SCORE_PATH, p);
++  writeFileSync(p, NULL_SCORE_TEXT);
+   return p;
+ }
+ 
+diff --git a/plat/bench/test/timing-phase/tiers.test.ts b/plat/bench/test/timing-phase/tiers.test.ts
+index 91084fc5..ba6699b3 100644
+--- a/plat/bench/test/timing-phase/tiers.test.ts
++++ b/plat/bench/test/timing-phase/tiers.test.ts
+@@ -15,13 +15,13 @@ import type { TierManifest, TierName, TierReport } from '../../src/tiers/types.j
+ import { IDLE_MS } from '../../src/timing/harness.js';
+ import { SAMPLE_EVERY_MS } from '../../src/timing/sampler.js';
+ import { NO_CALIBRATE_SCORES, PLAT_ROOT, timeTiers, timingPhase, type TierContext, type TierRecord } from '../../src/timing-phase/index.js';
+-import { fixtureContext, job, removeScratch, scratch, sleeper, tierSeams, watcher } from './fixtures.js';
++import { fixtureContext, job, removeScratch, scoreCopy, scratch, sleeper, tierSeams, watcher } from './fixtures.js';
+ 
+ afterAll(() => removeScratch());
+ 
+ async function tiersWith(drift?: (unit: string, n: number) => number | null, extra: Parameters<typeof tierSeams>[1] = [], watchLog: string[] = [], sleeps: number[] = []): Promise<{ records: TierRecord[]; units: string[] }> {
+   const s = tierSeams(drift, extra);
+-  const c: TierContext = { root: s.tiers.root as string, out: scratch(), ...s.tiers, sleep: sleeper(sleeps), watch: watcher(watchLog) };
++  const c: TierContext = { root: s.tiers.root as string, out: scratch(), ...s.tiers, sleep: sleeper(sleeps), watch: watcher(watchLog), referenceScorePath: scoreCopy(scratch()) };
+   const records = await timeTiers(c);
+   return { records, units: s.calls.map((u) => u.name) };
+ }
+diff --git a/plat/bench/test/timing/contention.test.ts b/plat/bench/test/timing/contention.test.ts
+index 7adb2069..5555470f 100644
+--- a/plat/bench/test/timing/contention.test.ts
++++ b/plat/bench/test/timing/contention.test.ts
+@@ -29,6 +29,7 @@ import {
+   type MachineSample,
+   type ProcessRow,
+ } from '../../src/timing/contention.js';
++import { expectReport, foundScore } from '../timing-phase/scoreStates.js';
+ 
+ // ------------------------------------------------------------------------------------------------------------ helpers
+ 
+@@ -429,14 +430,13 @@ describe('the detector over every process on this machine (C-0103)', () => {
+     expect(m.loadAverage).toBeGreaterThanOrEqual(0);
+   });
+ 
+-  it('with reference-score.json at null every stamp is contended with the reason "no reference score"', () => {
++  it('a stamp taken with the committed reference-score.json: at null contended with the reason "no reference score"; written, its score and no such reason', () => {
+     const r = contention();
+-    expect(r.authority).toBe('contended');
+     expect(r.readings).toBe('measured');
+-    expect(r.reasons[0]).toBe(NO_REFERENCE_SCORE);
+-    expect(r.referenceScore).toBeNull();
++    expectReport(r);
+     const q = contention({ machine: quiet(sampleMachine(), []), calibration: { before: 100, after: 100 } });
+-    expect(q.reasons).toEqual([NO_REFERENCE_SCORE]);
++    expect(q.reasons).toEqual(foundScore() === null ? [NO_REFERENCE_SCORE] : []);
++    expectReport(q);
+     expect(q.readings).toBe('built');
+   });
+ 
+diff --git a/plat/bench/test/timing/harness.test.ts b/plat/bench/test/timing/harness.test.ts
+index 91e07774..87c729cf 100644
+--- a/plat/bench/test/timing/harness.test.ts
++++ b/plat/bench/test/timing/harness.test.ts
+@@ -19,6 +19,7 @@ import { IDLE_MS, MAX_BATCH_MS, MAX_REPEATS, judge, timeBatch, type RegisterRow,
+ import { run } from '../../src/timing/index.js';
+ import { LINE_CAP, OUT_CAP_BYTES, outDir } from '../../src/timing/output.js';
+ import { SAMPLE_EVERY_MS, SAMPLER_WORKER_SOURCE, startSampler, type Sampler } from '../../src/timing/sampler.js';
++import { expectReport, expectResult, machineLine, probeLine } from '../timing-phase/scoreStates.js';
+ 
+ const HOST = hostRecord();
+ 
+@@ -309,16 +310,15 @@ describe('timeBatch on this machine', () => {
+     expect(r.authority).toBe('contended');
+   }, 30_000);
+ 
+-  it('with the real calibrate and reference-score.json at null, no result is authoritative (C-0075)', async () => {
++  it('with the real calibrate and the committed reference-score.json: at null no result is authoritative (C-0075); written, the normalisation is the run\'s mean over it', async () => {
+     const r = await timeBatch(() => busy(5), { idleMs: 0, sampleEveryMs: 30_000 });
+-    expect(r.authority).toBe('contended');
+-    expect(r.reasons[0]).toBe(NO_REFERENCE_SCORE);
+-    expect(r.normalisation).toBeNull();
++    expectResult(r);
+     expect(r.calibration.before).toBeGreaterThan(0);
+     expect(r.calibration.after).toBeGreaterThan(0);
+-    expect(r.host.kind).toBe('native-arm64');
+     expect(r.readings).toBe('measured');
+-    expect(judge(r, { row: 'probe', budget: 1e9, unit: 'ms', measuredAt: 'test', pass: '≤ budget', changeOnMiss: 'none' }).verdict).toBe('requeue');
++    const j = judge(r, { row: 'probe', budget: 1e9, unit: 'ms', measuredAt: 'test', pass: '≤ budget', changeOnMiss: 'none' });
++    expect(j.verdict).toBe(r.authority === 'authoritative' ? 'pass' : 'requeue');
++    expect(r.host.kind).toBe('native-arm64'); // the machine's pin (J176) last
+   }, 60_000);
+ 
+   it('a host passed by the caller makes the result built and never judged: a score names the machine the harness read (fix round 2, note N-r1-1)', async () => {
+@@ -393,11 +393,11 @@ describe('corepack pnpm bench -- timing (the dispatcher entry run)', () => {
+     expect(await run([], { out: dir })).toBe(0);
+     vi.restoreAllMocks();
+     expect(lines).toHaveLength(2);
+-    expect(lines[0]).toMatch(/^timing: machine contended — \d+ reason\(s\) over \d+ processes: no reference score/);
++    expect(lines[0]).toMatch(machineLine());
+     for (const l of lines) expect(l.length).toBeLessThanOrEqual(LINE_CAP);
+     const text = readFileSync(join(dir, 'timing-contention.json'), 'utf8');
+     expect(Buffer.byteLength(text)).toBeLessThanOrEqual(OUT_CAP_BYTES);
+-    expect((JSON.parse(text) as { reasons: string[] }).reasons).toContain(NO_REFERENCE_SCORE);
++    expectReport(JSON.parse(text) as Parameters<typeof expectReport>[0]);
+   });
+ 
+   it('with no --idle-ms the probe batch waits timeBatch\'s own 30 s idle: the command keeps no default of its own (fake timers)', async () => {
+@@ -431,7 +431,7 @@ describe('corepack pnpm bench -- timing (the dispatcher entry run)', () => {
+       vi.restoreAllMocks();
+     }
+     expect(await p).toBe(0);
+-    expect(lines[0]).toMatch(/^timing: probe: fbm × 10 [0-9.]+ ms; contended; /);
++    expect(lines[0]).toMatch(probeLine());
+   }, 90_000);
+ 
+   it('times a probe batch and writes the stamped TimingResult; bad arguments exit 64', async () => {
+@@ -443,10 +443,9 @@ describe('corepack pnpm bench -- timing (the dispatcher entry run)', () => {
+     expect(await run(['--batch', '--every-ms', '0'], { out: dir })).toBe(64);
+     vi.restoreAllMocks();
+     expect(lines.length).toBeLessThanOrEqual(6);
+-    expect(lines[0]).toMatch(/^timing: probe: fbm × 10 [0-9.]+ ms; contended; normalisation null; pool 0; calibrate /);
++    expect(lines[0]).toMatch(probeLine());
+     const rec = JSON.parse(readFileSync(join(dir, 'timing-batch.json'), 'utf8')) as TimingResult;
+-    expect(rec.authority).toBe('contended');
+-    expect(rec.reasons).toContain(NO_REFERENCE_SCORE);
+-    expect(rec.host.cpu).toBe('Apple M1');
++    expectResult(rec);
++    expect(rec.host.cpu).toBe('Apple M1'); // the machine's pin (J176) last
+   }, 60_000);
+ });
+--- /dev/null
++++ b/plat/bench/src/timing-phase/scoreFile.ts
+@@ -0,0 +1,35 @@
++// The two lawful forms of the committed reference-score file (C-0075, Q255): the null form until the timing phase's first
++// act, a whole record after it, nothing between. M0-f-01's reader refuses less (of the seven half-written files of the
++// state test only the one with a null host) and its source stays; this rule is the timing phase's own, for the state test
++// (bench/test/host/host.test.ts) and for the check of the tree before the first act.
++import { CALIBRATE_VERSION, scoreDrift } from '../calibrate/index.js';
++import { DRIFT_LIMIT } from '../timing/contention.js';
++
++const positive = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x) && x > 0;
++const named = (x: unknown): boolean => typeof x === 'string' && x !== '';
++
++/** What is wrong with a reference-score file's text: [] for the null form and for a whole record. */
++export function scoreFileProblems(text: string): string[] {
++  let r: Record<string, unknown>;
++  try {
++    r = JSON.parse(text) as Record<string, unknown>;
++  } catch {
++    return ['not JSON'];
++  }
++  if (typeof r !== 'object' || r === null) return ['not an object'];
++  const p: string[] = [];
++  if (r['unit'] !== 'ms') p.push('unit: not ms');
++  if (r['score'] === null) {
++    for (const k of ['calibrateVersion', 'host', 'measuredAt', 'writtenBy', 'calibration']) if (r[k] !== null) p.push(`${k}: not null beside a null score`);
++    return p;
++  }
++  if (!positive(r['score'])) p.push('score: no finite number above 0');
++  const s = (r['calibration'] as { scores?: unknown } | null | undefined)?.scores;
++  if (!Array.isArray(s) || s.length !== 2 || !positive(s[0]) || !positive(s[1])) p.push('calibration: not two scores above 0');
++  else if (scoreDrift(s[0], s[1]) > DRIFT_LIMIT) p.push('calibration: two scores more than 5 % apart');
++  if (r['calibrateVersion'] !== CALIBRATE_VERSION) p.push('calibrateVersion: not the source\'s');
++  if (!named((r['host'] as { cpu?: unknown } | null | undefined)?.cpu)) p.push('host: no host record');
++  if (!named(r['measuredAt'])) p.push('measuredAt: absent');
++  if (!named(r['writtenBy'])) p.push('writtenBy: absent');
++  return p;
++}
+--- /dev/null
++++ b/plat/bench/test/timing-phase/scoreStates.test.ts
+@@ -0,0 +1,134 @@
++// The committed reference-score.json in its two lawful states (C-0075, Q255). BY SOURCE: which test files name the
++// committed file's score at all, and how often. BY RUNNING: the detector, the harness and the two commands with their
++// DEFAULT file planted, once at null and once written through the writer, held to the same words (scoreStates.ts) as the
++// tests that read the committed file, so the branch the committed file is not in is run too, on every machine.
++import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
++import { join } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import ts from 'typescript';
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
++
++const planted = vi.hoisted(() => ({ path: '' }));
++vi.mock('../../src/host/reference.js', async (importOriginal) => {
++  const m = await importOriginal<typeof import('../../src/host/reference.js')>();
++  return { ...m, readReferenceScore: (p: string = planted.path) => m.readReferenceScore(p) };
++});
++
++import { CALIBRATE_VERSION, run as calibrateRun } from '../../src/calibrate/index.js';
++import { hostRecord, NO_REFERENCE_SCORE, writeReferenceScore } from '../../src/host/index.js';
++import { contention } from '../../src/timing/contention.js';
++import { timeBatch } from '../../src/timing/harness.js';
++import { run as timingRun } from '../../src/timing/index.js';
++import { machine, removeScratch, scratch, watcher } from './fixtures.js';
++import { expectReport, expectResult, foundScore, machineLine, NULL_SCORE_TEXT, probeLine, stampLine } from './scoreStates.js';
++
++afterAll(() => removeScratch());
++afterEach(() => void vi.restoreAllMocks());
++
++const BENCH_TEST = fileURLToPath(new URL('..', import.meta.url));
++
++/** The uses of the committed score's names in the CODE of a test file (never its comments, strings or import clauses). */
++function uses(text: string): string[] {
++  const out: string[] = [];
++  const visit = (x: ts.Node): void => {
++    if (ts.isImportDeclaration(x)) return;
++    if (ts.isIdentifier(x) && (x.text === 'REFERENCE_SCORE_PATH' || x.text === 'REFERENCE_SCORE')) out.push(x.text);
++    if (ts.isCallExpression(x) && x.expression.getText().split('.').pop() === 'readReferenceScore' && x.arguments.length === 0) out.push('readReferenceScore()');
++    ts.forEachChild(x, visit);
++  };
++  visit(ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, true));
++  return out.sort();
++}
++
++/** The uses under a test root, by file; a file without one is not listed. */
++function usesUnder(root: string): Record<string, string[]> {
++  const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => /\.m?ts$/.test(f));
++  return Object.fromEntries(files.map((f): [string, string[]] => [f, uses(readFileSync(join(root, f), 'utf8'))]).filter(([, u]) => u.length > 0));
++}
++
++/** The lawful uses: the two guards (the file's sha256 before and after), the one state test, the helper's reader. */
++const LAWFUL: Record<string, string[]> = {
++  'host/host.test.ts': ['REFERENCE_SCORE', 'REFERENCE_SCORE_PATH', 'REFERENCE_SCORE_PATH', 'readReferenceScore()'],
++  'timing-phase/bundle.test.ts': ['REFERENCE_SCORE_PATH', 'REFERENCE_SCORE_PATH'],
++  'timing-phase/scoreStates.ts': ['readReferenceScore()'],
++  'timing-phase/script.test.ts': ['REFERENCE_SCORE_PATH', 'REFERENCE_SCORE_PATH'],
++};
++
++describe('by source: the committed score is named by its guards, its state test and the helper alone', () => {
++  it('no other file under bench/test names it', () => {
++    expect(usesUnder(BENCH_TEST)).toEqual(LAWFUL);
++  });
++
++  it("a planted use of each name is seen; an import clause, a comment, a string and a call with the caller's own path are none", () => {
++    const root = scratch();
++    const plants: Record<string, [text: string, uses: string[]]> = {
++      'path.test.ts': ["import { REFERENCE_SCORE_PATH } from 'x';\ncopyFileSync(REFERENCE_SCORE_PATH, p);\n", ['REFERENCE_SCORE_PATH']],
++      'value.test.ts': ["import { REFERENCE_SCORE } from 'x';\nexpect(REFERENCE_SCORE.score).toBeNull();\n", ['REFERENCE_SCORE']],
++      'read.test.ts': ["import * as h from 'x';\nexpect(h.readReferenceScore().score).toBeNull();\n", ['readReferenceScore()']],
++      'none.test.ts': ["import { REFERENCE_SCORE_PATH, readReferenceScore } from 'x';\n// REFERENCE_SCORE_PATH\nconst s = 'REFERENCE_SCORE_PATH readReferenceScore()';\nreadReferenceScore(p);\n", []],
++    };
++    for (const [f, [text]] of Object.entries(plants)) writeFileSync(join(root, f), text);
++    expect(usesUnder(root)).toEqual(Object.fromEntries(Object.entries(plants).filter(([, [, u]]) => u.length > 0).map(([f, [, u]]) => [f, u])));
++  });
++});
++
++function capture(): string[] {
++  const lines: string[] = [];
++  vi.spyOn(process.stdout, 'write').mockImplementation((c: string | Uint8Array) => {
++    lines.push(...String(c).split('\n').filter((l) => l !== ''));
++    return true;
++  });
++  return lines;
++}
++
++describe.each(['null', 'written'] as const)('by running: the default file %s', (state) => {
++  let dir = '';
++  const json = <T>(name: string): T => JSON.parse(readFileSync(join(dir, name), 'utf8')) as T;
++  beforeAll(() => {
++    dir = scratch();
++    planted.path = join(dir, 'reference-score.json');
++    writeFileSync(planted.path, NULL_SCORE_TEXT);
++    if (state === 'written') writeReferenceScore({ scores: [20.4, 20.6], calibrateVersion: CALIBRATE_VERSION, host: hostRecord(), stamp: { readings: 'measured', reasons: [NO_REFERENCE_SCORE] } }, { writtenBy: 'test', path: planted.path });
++  });
++
++  it('the planted file is the one found', () => {
++    expect(foundScore()?.score ?? null).toBe(state === 'null' ? null : 20.5);
++  });
++
++  // On a planted quiet machine too: there the written state is `authoritative`, which no container reads from its own.
++  const authority = state === 'null' ? 'contended' : 'authoritative';
++
++  it('the detector, on this machine and on a planted quiet one', () => {
++    expectReport(contention());
++    const quiet = contention({ machine: machine(), calibration: { before: 100, after: 100 } });
++    expectReport(quiet);
++    expect(quiet.authority).toBe(authority);
++  });
++
++  it('the harness, on this machine and on a planted quiet one', async () => {
++    expectResult(await timeBatch(() => undefined, { idleMs: 0, sampleEveryMs: 30_000 }));
++    const quiet = await timeBatch(() => undefined, { idleMs: 0, machine: () => machine(), sampler: watcher(), calibrate: () => 41 });
++    expectResult(quiet);
++    expect([quiet.authority, quiet.normalisation]).toEqual([authority, state === 'null' ? null : 2]);
++  }, 60_000);
++
++  it('bench -- timing, with and without --batch', async () => {
++    const lines = capture();
++    expect(await timingRun([], { out: dir })).toBe(0);
++    const batch = lines.length;
++    expect(await timingRun(['--batch', '--idle-ms', '0', '--every-ms', '200'], { out: dir })).toBe(0);
++    vi.restoreAllMocks();
++    expect(lines[0]).toMatch(machineLine());
++    expectReport(json('timing-contention.json'));
++    expect(lines[batch]).toMatch(probeLine());
++    expectResult(json('timing-batch.json'));
++  }, 60_000);
++
++  it('bench:calibrate', () => {
++    const lines = capture();
++    expect(calibrateRun(['--runs', '2', '--rounds', '2', '--warmup', '0'], { out: dir })).toBe(0);
++    vi.restoreAllMocks();
++    expect(lines.filter((l) => stampLine().test(l))).toHaveLength(1);
++    expectReport(json<{ stamp: Parameters<typeof expectReport>[0] }>('calibrate.json').stamp);
++  }, 60_000);
++});
+--- /dev/null
++++ b/plat/bench/test/timing-phase/scoreStates.ts
+@@ -0,0 +1,69 @@
++// The two lawful states of the committed bench/src/host/reference-score.json (C-0075): the null form until the timing
++// phase's first act, a whole record after it. The null form as a text for a test that needs a null file of its own,
++// and what a stamp taken with the committed file must say in the state the file is found in.
++import { expect } from 'vitest';
++import { NO_REFERENCE_SCORE, readReferenceScore, type ReferenceScore } from '../../src/host/index.js';
++
++/** The null form (M0-f-01's fields, C-0075), written out here and never read from the committed file. */
++export const NULL_SCORE_TEXT = `${JSON.stringify(
++  { $comment: 'the null form; M0-t-01 writes the score once', score: null, unit: 'ms', calibrateVersion: null, host: null, measuredAt: null, writtenBy: null, calibration: null },
++  null,
++  2,
++)}\n`;
++
++/** The state the committed file is found in: null, or the whole record. */
++export function foundScore(): (ReferenceScore & { score: number }) | null {
++  const s = readReferenceScore();
++  return s.score === null ? null : { ...s, score: s.score };
++}
++
++const authorityOf = (reasons: readonly string[]): string => (reasons.length === 0 ? 'authoritative' : 'contended');
++
++/** A detector report taken with the committed file. It carries the score and no normalisation. */
++export function expectReport(r: { authority: string; reasons: string[]; referenceScore: number | null }): void {
++  const f = foundScore();
++  if (f === null) {
++    expect(r.authority).toBe('contended');
++    expect(r.reasons[0]).toBe(NO_REFERENCE_SCORE);
++    expect(r.referenceScore).toBeNull();
++    return;
++  }
++  expect(r.referenceScore).toBe(f.score);
++  expect(r.reasons).not.toContain(NO_REFERENCE_SCORE);
++  expect(r.authority).toBe(authorityOf(r.reasons));
++}
++
++/** A harness result taken with the committed file. It carries a normalisation and not the score. */
++export function expectResult(r: { authority: string; reasons: string[]; normalisation: number | null; calibration: { before: number; after: number } }): void {
++  const f = foundScore();
++  if (f === null) {
++    expect(r.authority).toBe('contended');
++    expect(r.reasons[0]).toBe(NO_REFERENCE_SCORE);
++    expect(r.normalisation).toBeNull();
++    return;
++  }
++  expect(r.normalisation).toBeCloseTo((r.calibration.before + r.calibration.after) / 2 / f.score, 12);
++  expect(r.reasons).not.toContain(NO_REFERENCE_SCORE);
++  expect(r.authority).toBe(authorityOf(r.reasons));
++}
++
++// The printed lines. At null today's patterns; written, `authoritative` stands beside 0 reasons and `contended` beside
++// one or more, none of them "no reference score", and the normalisation is a number.
++
++/** The first line of `bench -- timing`. */
++export const machineLine = (): RegExp =>
++  foundScore() === null
++    ? /^timing: machine contended — \d+ reason\(s\) over \d+ processes: no reference score/
++    : /^timing: machine (?:authoritative — 0|contended — [1-9]\d*) reason\(s\) over \d+ processes: (?!.*no reference score)/;
++
++/** The first line of `bench -- timing --batch`. */
++export const probeLine = (): RegExp =>
++  foundScore() === null
++    ? /^timing: probe: fbm × 10 [0-9.]+ ms; contended; normalisation null; pool 0; calibrate /
++    : /^timing: probe: fbm × 10 [0-9.]+ ms; (?:authoritative|contended); normalisation \d+(?:\.\d+)?; pool 0; calibrate /;
++
++/** The stamp's line of `bench:calibrate`. */
++export const stampLine = (): RegExp =>
++  foundScore() === null
++    ? /^calibrate: stamp contended — .*no reference score/
++    : /^calibrate: stamp (?:authoritative — 0|contended — [1-9]\d*) reason\(s\): (?!.*no reference score)/;

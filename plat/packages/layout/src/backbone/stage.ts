@@ -42,6 +42,7 @@ import type { EnceinteEnv } from '../enceinte/types.js';
 import { bearingCdeg, distToSegment2, insideRing, segmentMeetsRing, segmentsMeet } from '../siting/geom.js';
 import type { Gate as SliceGate, GateRoute, S3Slice, Site } from '../siting/types.js';
 import { classGeometryCm } from './classify.js';
+import { withoutCrossings } from './graph.js';
 import { commitRoutes, GROUND_PART0, meetsWaterOff, S4_COUNTERS, waterSides, type Seg } from './commit.js';
 import { approachUsable, crossingsOf, routeGraph, routeLadder, type Crossing, type RouteGraph } from './route.js';
 import type { RouteClass, RoutePoint, RouteRung, S4Result, S4Route } from './types.js';
@@ -136,7 +137,9 @@ function sideOfRing(ring: readonly LatticePoint[], p: LatticePoint): boolean | n
 
 /**
  * Does a route part meet the wall anywhere but at its gate (C-0236 (9))? Every point but the gate on its side, and no
- * segment meeting the wall but at the gate.
+ * segment meeting the wall but at the gate. A segment from the gate that runs along the gate's own wall edge without
+ * touching it again is not judged here: `joinNearWall` refuses it to the hold, and once committed `partsAlongWall` counts
+ * it from the arena, where §3.6's attraction has laid it on the wall (N-c3-2; c-03 S5).
  */
 export function partLeavesWall(points: readonly RoutePoint[], wall: readonly LatticePoint[], inward: boolean): boolean {
   for (const p of points) {
@@ -187,7 +190,9 @@ function joinNearWall(g: LatticePoint, p: LatticePoint, wall: readonly LatticePo
  * dropped and the gate joined to the first point on its side, when that segment meets the wall at the gate only and
  * keeps `attractCm` clear of it beyond the gate (`joinNearWall`; c-03 S4, B-N1, B-N2); so the split at the gate
  * (C-0236 (1)) holds against the committed trace and the spine never runs along the wall there. Pinned points are
- * never dropped; a part that needs no change, or that the rule cannot repair, is returned as given.
+ * never dropped; a part that needs no change, or that the rule cannot repair, is returned as given. A join that crosses
+ * the part's own course is cut there, its new join held to the same two tests, or the part is returned as given
+ * (`withoutCrossings`, c-03 S5).
  */
 export function onGateSide(points: readonly RoutePoint[], spans: readonly { at: number; bridge: Id }[], wall: readonly LatticePoint[], inward: boolean): { points: RoutePoint[]; spans: { at: number; bridge: Id }[] } {
   const keep = points.map(() => true);
@@ -204,14 +209,12 @@ export function onGateSide(points: readonly RoutePoint[], spans: readonly { at: 
     for (let m = gi + step; m !== j; m += step) keep[m] = false;
   }
   if (keep.every((x) => x)) return { points: points.slice(), spans: spans.slice() };
-  const index = new Map<number, number>();
-  const out: RoutePoint[] = [];
-  points.forEach((p, i) => {
-    if (!keep[i]) return;
-    index.set(i, out.length);
-    out.push(p);
+  const out = withoutCrossings(points.filter((_p, i) => keep[i]), (a, b) => {
+    if (partLeavesWall([a, b], wall, inward)) return false;
+    return a.pin === 'gate' ? !joinNearWall(a.at, b.at, wall) : b.pin !== 'gate' || !joinNearWall(b.at, a.at, wall);
   });
-  return { points: out, spans: spans.map((x) => ({ at: index.get(x.at) as number, bridge: x.bridge })) };
+  if (out === null) return { points: points.slice(), spans: spans.slice() };
+  return { points: out.slice(), spans: spans.map((x) => ({ at: out.indexOf(points[x.at]), bridge: x.bridge })) };
 }
 
 /** The routes S4 commits from the slice (see the header), with F-ROUTE's rungs, route.nodes charged and the parts unserved. */

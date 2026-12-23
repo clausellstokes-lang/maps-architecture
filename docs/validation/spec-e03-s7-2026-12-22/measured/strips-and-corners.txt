@@ -1,0 +1,14 @@
+{ ok: 3951, 'near the edge': 45, 'not simple': 1, 'near-touch': 3 } []
+best strip <100,<150,<200 land [ 1, 2, 2 ] water [ 0, 0, 2 ]
+corners 102 <1 4 1-1.2 2 1-5 37
+relief-60 default 708,0.59,true,-400000,-48838
+relief-60 coarse 412,0.604,true,-400000,31646
+relief-60 default 126,0.812,true,-400000,-146761
+relief-60 coarse 708,0.899,true,-400000,-31052
+relief-3000 default 251,1.159,true,-400000,-162319
+relief-60 default 298,1.175,true,-400000,-83975
+relief-60 default 205,1.21,true,-400000,-42185
+relief-60 default 816,1.537,true,-400000,-56634
+relief-3000 coarse 725,1.555,true,-400000,-213404
+relief-3000 default 257,1.593,true,-400000,-119271
+kernel path 49

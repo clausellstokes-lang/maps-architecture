@@ -1,0 +1,30 @@
+// the kernel path of a census town's river: provedRings' cause, and the near pairs of each cleaned ring (d < 200), 'jog' = two places apart, else by the arc between
+import { readFileSync, appendFileSync, existsSync } from 'node:fs';
+import { chainOf, simplifyChain, provedRings } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/polygons.ts';
+import { segDist2, area2, insideRings, onRing, outerRing } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/geometry.ts';
+import { cleanRing } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/offset.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/spec-wt/plat/packages/kernel/src/index.ts';
+const [list, k, m, out] = process.argv.slice(2); const reach = { x: 400000, y: 400000 };
+const done = new Set(existsSync(out) ? readFileSync(out, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : []);
+const todo = JSON.parse(readFileSync(list, 'utf8')) as { id: string; file: string }[];
+const files = new Map<string, any[]>();
+todo.forEach((t, i) => { if (i % Number(m) !== Number(k) || done.has(t.id)) return;
+  if (!files.has(t.file)) files.set(t.file, readFileSync(t.file, 'utf8').trim().split('\n').map((l) => JSON.parse(l)));
+  const row = files.get(t.file)!.find((r) => `${r.f} ${r.c} ${r.s}` === t.id); const b = row.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile);
+  const chain = chainOf(b, reach, [])!; const simple = simplifyChain(chain.pts, chain.half); const t0 = Date.now();
+  const buf = buffer([simple.pts], simple.half, 'round', 'round'); if (!buf.ok) { appendFileSync(out, JSON.stringify({ id: t.id, buf: buf.code, d: buf.detail }) + '\n'); return; }
+  const clip = booleans('intersection', buf.value, [outerRing(reach)], 'nonzero'); if (!clip.ok) { appendFileSync(out, JSON.stringify({ id: t.id, clip: clip.code, d: clip.detail }) + '\n'); return; }
+  const ms = Date.now() - t0; const p = provedRings(clip.value, reach, []); const near: any[] = [];
+  const cl = clip.value.map((r) => cleanRing(r, (q) => onRing(reach, q))).filter((r) => r !== null && Math.abs(area2(r)) >= 80000) as any[][];
+  for (let ri = 0; ri < cl.length; ri++) for (let rj = 0; rj < cl.length; rj++) { const r = cl[rj], n = r.length, c = cl[ri];
+    for (let v = 0; v < c.length; v++) for (let s = 0; s < n; s++) { const a = r[s], e = r[(s + 1) % n], q = c[v];
+      if (Math.min(a.x, e.x) - 200 > q.x || Math.max(a.x, e.x) + 200 < q.x || Math.min(a.y, e.y) - 200 > q.y || Math.max(a.y, e.y) + 200 < q.y) continue;
+      if (ri === rj && (s === v || (s + 1) % n === v || s === (v + 1) % n || (s + 2) % n === v)) continue;
+      const d = Math.sqrt(segDist2(q, a, e)); if (d >= 200) continue;
+      let gap = Infinity; if (ri === rj) { gap = Math.min((s - v + n) % n, (v - s - 1 + n) % n); if (gap > 8 ? false : d >= 60) continue; }
+      const L = (e.x - a.x) ** 2 + (e.y - a.y) ** 2; const u = Math.max(0, Math.min(1, ((q.x - a.x) * (e.x - a.x) + (q.y - a.y) * (e.y - a.y)) / L));
+      const mid = { x: (q.x + a.x + (e.x - a.x) * u) / 2, y: (q.y + a.y + (e.y - a.y) * u) / 2 };
+      near.push({ d: +d.toFixed(1), gap: gap === Infinity ? 'ring' : gap, k: insideRings(cl, mid) ? 'water' : 'land', u: +u.toFixed(2), x: q.x, y: q.y }); } }
+  near.sort((a, b) => a.d - b.d);
+  appendFileSync(out, JSON.stringify({ id: t.id, ms, rings: cl.length, res: typeof p === 'string' ? p : 'ok', near: near.slice(0, 6), nn: near.length }) + '\n');
+});

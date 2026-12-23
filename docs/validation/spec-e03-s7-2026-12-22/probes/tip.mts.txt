@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { waterPolygons } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { area2, onRing } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+import { clearRing, isSimple } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/offset.ts';
+import { skeleton } from '/home/user/maps-scratch/fix-wt/plat/packages/kernel/src/index.ts';
+const reach = { x: 400000, y: 400000 };
+for (const l of readFileSync('b4.jsonl', 'utf8').trim().split('\n')) { const r = JSON.parse(l); const b = r.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile);
+  for (const m of ['1', '0']) { process.env.NOTIP = m; const p: any = waterPolygons([b], reach, {}); const rings = p.value.reaches[0].parts[0].rings; const t = Date.now(); const s: any = skeleton(rings, 'spine');
+    const g = rings[0]; const fr: string[] = []; let along = 0; for (let i = 0; i < g.length; i++) { const q = g[(i + 1) % g.length]; if (g[i].x === -400000 && q.x === -400000) along += Math.abs(q.y - g[i].y); if (g[i].x === -400000) fr.push([g[(i + g.length - 1) % g.length], g[i], q].map((z: any) => `${z.x},${z.y}`).join(' > ')); }
+    console.log(r.f, r.c, r.s, m === '1' ? 'base' : 'cut ', 'n', g.length, 'm2', area2(g) / 2e4, 'inlet along edge m', along / 100, 'clear', clearRing(g), isSimple(g), 'spine', s.ok ? (s.value.kind === 'downgrade' ? JSON.stringify(s.value.cause) : s.value.kind) : s.code, Date.now() - t, 'ms', m === '0' ? fr.join(' | ') : ''); } }
