@@ -36,5 +36,24 @@ The owner, 11:25Z: "Walls shouldn't be the end of a settlement buildings and lot
 ## Seen before building
 `placeSeeds` would hand some of the law's seeds to a suburb above 7 ha, and the walled town would lose quarters. Cured in M0-e-04 S9's text and in the trial: the seeds stand inside alone, and the floor's stop does not hold small pieces outside.
 
+## The queue is through (12:33Z)
+**70 more seeds** (21 to 40 of flat, river, relief-60; relief-3000 6 to 15): none refused, none short. Largest road's part 0.54 (0.39-0.74), two largest 0.78 (0.64-0.90), three of eight gates bare, largest suburb 726 m out (513-1 248; one of 1 910 on relief-3000), wards right on 68 of 70. With the first 65: 135 towns, none refused, wards right on 126.
+
+**S8, twelve towns, 30 to 69 ha outside:** no district refused, 153 to 421 blocks outside a town, their middle 1 220 to 1 420 m2, the largest 6 215; no block outside over 7 000 m2, none without a road. Inside nine such blocks, six of them on relief-3000 1 (Q305's town). **One uncut place:** relief-60 4 keeps 1.5 ha in no block beside the wall at (-518, 781), with one face the cutter left `unresolved`: Q305's kind, on a gentle town.
+
+**A larger share, ten towns with one wall** (flat 2, 4, 5, 10, 11, river 2, 4, 5, relief-60 2, 5), three of them through S8:
+
+| s fixed at | 0.30 | 0.35 |
+|---|---|---|
+| ha outside | 94 | 118 |
+| refused, short | 0, 0 | 0, 0 |
+| largest suburb out, m | 1 182 (966-1 507) | 1 334 (1 083-1 735) |
+| within 100 m of a main road | 0.66 | 0.61 |
+| quarters outside, the largest | 9, 26.6 ha | 10, 28.4 ha |
+| blocks outside, middle, largest (3 towns) | 541 to 563, 1 260, 6 990 m2 | 680 to 703, 1 280, 6 388 m2 |
+| blocks outside over 7 000 m2, without a road, uncut land | 0, 0, 0 | 0, 0, 0 |
+
+Both are sound ground. At 0.30 the great suburb stays within the 1 to 1.5 km of the longest ones known; at 0.35 some pass it. So 0.30 is the highest end I would take before suburbs have lanes of their own. Tried with one wall only.
+
 ## Not proven
-The type check of `seams-k.diff` over all packages; TOWN and METROPOLIS; the pins as tests. S8 and the larger shares: see `results/` when the queue has reached them.
+The type check of `seams-k.diff` over all packages; TOWN and METROPOLIS; the pins as tests.

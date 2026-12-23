@@ -5,7 +5,7 @@
   {
    "place": "§1.1, row CITY",
    "old": "3 stages; 0.55 / 0.33 walled, ribbon 0.12",
-   "new": "2 or 3 stages; walled in one ring or two, a ribbon of 0.05 to 0.25 outside (§4.2 S2)",
+   "new": "2 or 3 stages; walled in one ring or two, a ribbon of 0.05 to 0.30 outside (§4.2 S2)",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
@@ -17,7 +17,7 @@
   {
    "place": "§4.2 S2, the same paragraph, after METROPOLIS",
    "old": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. FTG",
-   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls, then `g`, then the share `s`\nof the town's land outside its last wall, once a town, from `stages.rings` (§6.1), always all three; `s` is uniform in\n`outsideShare` ([0.05, 0.25]) and the ribbon is the walled land × `s` ÷ (1 − `s`), the walled land staying as it is. So a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
+   "new": "inner 0.30, middle 0.30, outer 0.28 (all walled), ribbon 0.12. S2 draws the number of walls, then `g`, then the share `s`\nof the town's land outside its last wall, once a town, from `stages.rings` (§6.1), always all three; `s` is uniform in\n`outsideShare` ([0.05, 0.30]) and the ribbon is the walled land × `s` ÷ (1 − `s`), the walled land staying as it is. So a town keeps its `g` when the share of one-walled cities changes; a creation\nsetting (*wall rings*, §7.7) sets either by hand. FTG",
    "lands_with": "the rings (Q293), with the switch"
   },
   {

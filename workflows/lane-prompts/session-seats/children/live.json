@@ -425,10 +425,10 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC, subject K: handed back 12:03Z (8a3e519e): form, picture, text and seams of the houses outside the walls; its runs go on alone (70 more towns, S8 on twelve, shares 0.30 and 0.35), pushed to K/results/",
+   "round": "SPEC: all subjects handed back, K whole at 87e670ae (12:33Z); its trial tree and scripts may be asked again at the chain's end",
    "lanes": [],
    "silent_minutes": 120,
-   "state": "rests: runs go on alone"
+   "state": "rests: nothing runs"
   },
   {
    "letter": "FT",
