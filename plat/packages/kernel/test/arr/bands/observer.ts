@@ -1,5 +1,5 @@
 // THE OBSERVER the shadow's pins and the CITY probe install (M0-a-09 hardening round S20, line 6 (c); lines 7 and 10):
-// an ExactObserver (arr/kerbExact.ts `setExactShadow`) that judges every served read the shadow hands it, writing
+// a ShadowObserver (shadow.ts `setShadow`) that judges every served read the shadow hands it, writing
 // nothing of the kernel's. It loads WITHOUT vitest (a tsx process imports it). Per read:
 //   * the SERVICE (relation.ts `servedOfRead`: first / faithful / other, no-move by the served read's warnings);
 //   * (k1): per distinct key its first read's X; a later read of the key with another X THROWS (recorded first);
@@ -26,12 +26,12 @@
 // read (the runner's `--plant-relation 10`: X-WRONG must follow). A seed where more than half its DIFFERENT reads are
 // UNDECIDED or THIN prints the column VOID; a seed with no read holding a decided witness fails the floor.
 import type { FaceId, Plat } from '../../../src/arena/index.js';
-import { bridgesOf, DRY_MOVE_CM, kerbParts, ringCrosses, splitsOn, type Spine } from '../../../src/arr/kerb.js';
-import { exactKeyContentOfRead, exactRegion, type ExactKeyContent, type ExactObserver, type ExactShadowRead } from '../../../src/arr/kerbExact.js';
+import { bridgesOf, DRY_MOVE_CM, exactKeyContentOfRead, exactRegion, kerbParts, ringCrosses, splitsOn, type ExactKeyContent, type Spine } from '../../../src/arr/kerb.js';
 import type { Ring } from '../../../src/arr/winding.js';
 import { ok, type KernelResult } from '../../../src/num/index.js';
 import type { LatticePoint } from '../../../src/types/index.js';
 import { judgeCapped, truthAtOf, truthOfFace, type ArenaTruth, type ArenaWidths, type TruthChain, type Unjudged, type Verdict, type XY } from './definition.js';
+import type { ReadObserver, ShadowRead } from './shadow.js';
 import { arbitrate, arbitrateLocal, hausdorff, NEAR_CM, relateRead, relateX, samples, segDist, servedOfRead, T, witnessesOf, xRightBy, type LocalClass, type RelClass, type Served, type Witness } from './relation.js';
 
 /** The observer's options: the plants (cm) and the clock. */
@@ -148,7 +148,7 @@ function withinSpine(s: Spine, q: XY, extra: number): boolean {
  * the record — its half-width where every sample of it is one value, else a profile ('profile reading') — and its ends;
  * none for a chain with no spine there.
  */
-export function widthsFromRead(f: ExactShadowRead['f']): ArenaWidths {
+export function widthsFromRead(f: ShadowRead['f']): ArenaWidths {
   const by = new Map<string, Spine>();
   for (const [k, s] of f.spines) by.set(k, s);
   for (const s of f.through) by.set(s.key, s);
@@ -239,7 +239,7 @@ export interface Evidence {
 }
 
 /** THE OBSERVER (the module comment). */
-export class ShadowObserver implements ExactObserver {
+export class ShadowObserver implements ReadObserver {
   readonly clock?: () => number;
   private readonly opts: ObserverOptions;
   private readonly keep: number;
@@ -349,7 +349,7 @@ export class ShadowObserver implements ExactObserver {
     this.exceptions.push(`X threw on face ${String(face)}: ${String(e)}`);
   }
 
-  read(r: ExactShadowRead): void {
+  read(r: ShadowRead): void {
     try {
       this.take(r);
     } catch (e) {
@@ -367,7 +367,7 @@ export class ShadowObserver implements ExactObserver {
   }
 
   /** One served read, judged (the module comment). */
-  private take(r: ExactShadowRead): void {
+  private take(r: ShadowRead): void {
     this.reads += 1;
     const tag = `read ${String(this.reads)} face ${String(r.face)}`;
     const pts = r.f.rings.reduce((s, q) => s + q.length, 0);
@@ -480,7 +480,7 @@ export class ShadowObserver implements ExactObserver {
   }
 
   /** THE LOCAL ARBITRATION of one read (J785 (2); the module comment). */
-  private local(r: ExactShadowRead, tag: string, entry: (typeof this.perRead)[number], region: Ring[], X0: Ring[], key: string, truthOf: () => ReturnType<typeof truthOfFace>): void {
+  private local(r: ShadowRead, tag: string, entry: (typeof this.perRead)[number], region: Ring[], X0: Ring[], key: string, truthOf: () => ReturnType<typeof truthOfFace>): void {
     const d = this.opts.plantLocal;
     let X = X0;
     if (d !== undefined && X0.length > 0) {
@@ -532,7 +532,7 @@ export class ShadowObserver implements ExactObserver {
   }
 
   /** A BEYOND read, arbitrated on a judged face, listed by class on an unjudged one. */
-  private beyond(r: ExactShadowRead, tag: string, served: Served, region: Ring[], comparand: Ring[], truthOf: () => ReturnType<typeof truthOfFace>, exempt: (q: readonly LatticePoint[]) => boolean | null, content: KernelResult<ExactKeyContent>): void {
+  private beyond(r: ShadowRead, tag: string, served: Served, region: Ring[], comparand: Ring[], truthOf: () => ReturnType<typeof truthOfFace>, exempt: (q: readonly LatticePoint[]) => boolean | null, content: KernelResult<ExactKeyContent>): void {
     const truth = truthOf();
     if (!truth.ok) {
       this.unjudgedBeyondByClass[truth.unjudged] = (this.unjudgedBeyondByClass[truth.unjudged] ?? 0) + 1;
@@ -567,13 +567,12 @@ export class ShadowObserver implements ExactObserver {
   }
 
   /** The first read of a distinct key: the oracle, the lineage and the identity, P against H. */
-  private firstOfKey(r: ExactShadowRead, tag: string, pts: number, key: string, X: Ring[], xText: string, content: ExactKeyContent, truthOf: () => ReturnType<typeof truthOfFace>, exempt: (q: readonly LatticePoint[]) => boolean | null): { parent: number | null; identity: string | null } {
+  private firstOfKey(r: ShadowRead, tag: string, pts: number, key: string, X: Ring[], xText: string, content: ExactKeyContent, truthOf: () => ReturnType<typeof truthOfFace>, exempt: (q: readonly LatticePoint[]) => boolean | null): { parent: number | null; identity: string | null } {
     let identity: string | null = null;
     // THE ORACLE (once per distinct key)
     const truth = truthOf();
     if (!truth.ok) {
       this.unjudged[truth.unjudged] = (this.unjudged[truth.unjudged] ?? 0) + 1;
-      if (truth.unjudged === 'frame-side end') this.list(this.ev.frameSideEnds, `${tag}: ${truth.detail} | F ${JSON.stringify(T(r.f.rings))} | X ${JSON.stringify(T(X))}`, 3);
     } else {
       const t: ArenaTruth = truth.value;
       const d = this.opts.plantOracle;

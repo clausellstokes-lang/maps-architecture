@@ -3420,3 +3420,684 @@ Verdict PASS (`checks/M0-a-09-s21.md`): F1 fixed test-side and pinned; the resta
      'record verdict = arena verdict', which the restated pin counts. The restatement stands on that alone; the row's
      wording could name which clause went red. Suggested handling: a bracketed clarification in row 239 at the next
      touch of the notes. Hardening pass (M4) or the next round that edits the section.
+
+## Hardening round S22 — builder (lane `build/M0-a-09-fix-s22`, 2026-12-22 on the container's clock)
+
+ROUND 2B-A of amendment z (item 986): THE LADDER BUILT UNSERVED AND MEASURED. NO-SHIFT: `kerb()`, `readKerb`, `corridorUnion`,
+`bandUnion`, S8, S9, the façade and the bench are served as on the base in every build (row 255). Base mirror
+`/home/user/maps-scratch/waves/base-build-M0-a-09-fix-s22/plat` (never written). Scratch: `/home/user/maps-scratch/waves/s22/`.
+THE CLAIM, as restated (U-3): the ladder refuses no network the base commits BY CONSTRUCTION only for a network's FIRST
+operation within the batch's work limit; for every later operation, every later district batch and S8's shifted trajectory it is a
+MEASURED FACT at the seeds of rows 252 and 253; at a finite work limit the first rung's work stays charged (Q5), so a first
+rung that exhausts the batch makes the operation refuse where the base commits — a declared class for round 2B-B.
+
+247. **LINE 1 — FIXED (THE FOLD, W2).** `arr/kerbExact.ts` is deleted; its code is the last section of `arr/kerb.ts`.
+     `setExactShadow`, `ExactShadowRead`, `ExactObserver` and the `anyBuild` option left the kernel (J759 (3) Q2 discharged); the
+     test-side `shadow.ts` (`setShadow`, `ShadowRead`, `ReadObserver`) installs S20's observer through `setReadShadow`.
+     Re-pointed (imports and installations alone; every assertion kept): shadow.test.ts, observer.ts, observer.test.ts,
+     relation.ts, definition.ts, derived.test.ts. RETIRED: shadow-prod.test.ts — what it pinned (`setExactShadow` refusing in a
+     production build unless `anyBuild`) no longer exists; switch-prod.test.ts pins the round's own hooks there and that
+     kerb.ts exports no such setter. THE MOVED-BODY DIFF (`bodies.mjs`: each top-level declaration's text by the TypeScript AST,
+     the base's kerbExact.ts against the tree's kerb.ts), on the fold ALONE: `35 of 39` byte-identical; `exactKeyContentOfRead`
+     differs by its one call (`kerbParts(f.rings, new Map([[s.key, s]]), true)` → `spineParts(s, boxOf(f.rings), true)`, the
+     same call `kerbParts` makes for one spine — the import and its noun went); three deleted; kerb.ts's own declarations 115 of
+     115 identical. On the FINAL tree 34 of 39: `exactRegion` gained line 2 (v)'s test-only third parameter (`withheld:
+     LatticePoint | null = null` and `const hot = withheld === null ? new Map() : new WithheldPixel(withheld)`; no other token),
+     and of kerb.ts's own 115 two differ: `ReadShadow` (the optional `on` member) and `kerb` (the guarded block of line 4).
+     PINS, on the fold alone: (i) derived.test.ts at PLAT_FUZZ_SEED=20261222, full strength, base and fold: every DERIVED line
+     figure for figure (the ms columns aside), both exit 0; observer.test.ts's 'arena form' at 1696442892 and 101 – 135, base and
+     fold: 72 runs, all 0. (ii) above. (iii) row 257. (iv) no file of the tree imports './kerbExact.js'. (v) row 255 (4).
+248. **LINE 2 — FIXED (THE EXACT READ).** `exactRead` (kerb.ts). Pins, exactread.test.ts 6 / 6: (i) – (v) as the line gives
+     them; under (v) ten withheld crossings over the fixtures refuse typed, none throws. EVERY `check` REACHABLE FROM IT:
+     | check (message) | where | on this path |
+     |---|---|---|
+     | `exactRegion: a crossing with a zero denominator` | the crossing's rounding | TYPED (`EXACT_REFUSALS`) |
+     | `exactRegion: a rounded crossing outside the lattice` | the snap of a crossing | TYPED |
+     | `exactRegion: a face cycle that does not close` | the face walk's guard | TYPED |
+     | `exactRegion: the kept boundary does not close` (two sites) | the boundary walk's guards | TYPED |
+     | `exactRegion: two rounded pieces cross at no vertex (…)` | after the snap-rounding pass | TYPED (what (v) meets) |
+     | `exactRegion: two rounded pieces still cross after the snap-rounding pass` | the same | TYPED |
+     | `kerb: face … is not a live L1 face` | `readFace` | a CALLER'S error, thrown by `readKerb` alike; unreachable from lawful input |
+     | `kerb: an L1 ring has at least two route vertices` | `readFace` | an arena invariant, thrown by `readKerb` alike |
+     | the six width checks (`kerb: a half-width is a finite number ≥ 0 …`, the profile's, the ends') | the spine's half-widths | the width table's contract (a caller's error), thrown by `readKerb` alike |
+     The typed form catches by the message's exact text after `check`'s `tx: ` prefix and re-throws everything else;
+     `exactRegion` itself throws as before (S18's unit pins read it so).
+249. **LINE 3 — FIXED (THE LAY).** `layOne`, `viewOf`, `walkRings`, `LayRecord`, `setLayHook` (bandUnion.ts; no town noun in a
+     new name). The view is `{ ...t, <its own eight fields> }`, never minted (`isOpenTx` false); `VIEW_KEYS_CLASSED` fails the
+     BUILD when OpenTx gains or loses a field (mutant S3). Pins, lay.test.ts 11 / 11. REPORTED, per lay: B-FUZZ main 41.82 work
+     units and 1.29 insertions, widened 95.42 and 1.99, CITY fusion 3 261.99 and 6.31; ms a read in row 253.
+250. **LINE 4 — FIXED (THE LADDERS AND THE SWITCH).** `ladderRead`, `ladderCore`, `setServedMode`, `LadderLog`; ladder.test.ts
+     9 / 9 and switch-prod.test.ts 2 / 2. (i) ON THE POPULATION: every operation of the seed-20261112 run that reached rung 2 (46
+     main, 1 widened) made again beside a copy of its arena (`secondRungProblems`): 0 problems; and THE BASE MIRROR'S OWN COMMIT of
+     every such FIRST operation (16 corridorUnion: 13 commit, 3 refuse — networks 1940, 6925, 9494), BandResult, faces' rings and
+     encoded arena: 16 of 16 byte-identical (`probe-s22/zz-noshift-second.test.ts`, `second-basework.txt` = `second-tree2.txt`).
+     (v) one run an operation, unswitched: 18 688 of 18 688 and 3 987 of 3 987 operations of B-FUZZ (refused ones included); and
+     over the whole bands folder at the PR size, on a mirror whose engine throws where an unswitched operation runs other than once or a served call reaches the exact read: 24 724 operations and 31 709 `kerb` reads, 0 such (`6 failed | 298 passed (304)`, Q152's six).
+     THE GUARDS are written out at `kerb()` and `bandCore` as `typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !==
+     false`: esbuild folds only that form without minification (a cross-module or a local constant leaves the ladders reachable).
+251. **LINE 5 — FIXED (THE FRAME-SIDE END).** definition.ts `endsOf`: an end on another chain's level-1 line is a junction end
+     also where that line lies along the frame; the cap is kept where only level-0 content passes the end; the 'frame-side end'
+     UNJUDGED class is retired (the ends are counted: `frameSideEnds`). Both literals green at half-widths 150 and, ADDED, 50 cm —
+     at 150 the neighbour's band hides the difference between a flat end and a cap, at 50 it shows. Row 181's fifteen frame-side
+     networks (seed −851511598) judge clean. No test outside the folder imports definition.ts (importers: derived.test.ts,
+     observer.ts and through it population.ts, watch.ts and their tests), no router test among them.
+     Frame-side ends met at CITY: 0 / 0 (fusion 3 / integrated 4).
+252. **LINE 6 (A) — MEASURED; ITS THIN BAR REPORTED FOR THE SESSION (ruling (n)).** B-FUZZ's own arbitraries at seed 20261112
+     (10 000 main + 2 000 widened), ladderfuzz.test.ts with population.ts; the literals in `s22-rungs.json`.
+     | | unswitched (= the base) | the ladder AS BUILT | step 11 |
+     |---|---|---|---|
+     | committed, main / widened | 9 984 / 1 987 | **9 997 / 2 000** | 9 997 / 2 000 |
+     | networks with a refused read or operation (of them, networks the base commits) | 34 | **4 (0)** | 4 (0) |
+     | reads, rung 1 / 2 / both refused, main | – | 22 999 / 8 / 0 | } 28 673 / 9 / 0 |
+     | reads, widened | – | 5 674 / 1 / 0 | } |
+     | operations, rung 1 / 2 / both refused, main | – | 18 655 / 42 / 4 | } 22 654 / 44 / 4 |
+     | operations, widened | – | 3 999 / 1 / 0 | } |
+     | mixed faces (read and commit on different rungs) | – | 46 in 15 networks: 44 read 1 / commit 2, 2 the reverse | 46 (44 + 2) |
+     | … of them not thin | – | **0** | 0 |
+     | … beyond 73.5 cm | – | 3: 514.05, 299.00, 406.67 cm | the same three |
+     THE BARS: no network the base commits is refused; per operation and family at or below the base's; second-rung reads 9 (≤ 9),
+     operations 43 (≤ 44), refused on both 4 (≤ 4), all above 0 — MET. The population counted: the property's own reads and
+     operations, bfuzz's replays of refused cases NOT included (step 11 included them: its 44 is this 43 and one replay).
+     THE FOUR REFUSED ON BOTH RUNGS (all refused by the base too): main 1940 corridorUnion KEPT_DEEP, a DISPLACED run end
+     ((3513, 3977) → (3513, 3952), 25 cm onto a vertex it made) = Q90's class; main 4059 bandUnion UNLAID_DEEP, no-route from
+     (2370, 1640); main 6925 and 9494 corridorUnion 'no route … keeps clearance' (N-43, class E, notBuilt #2). None unclassed.
+     **Q90 — NOT CLOSED: A FIX LINE OF ROUND 2B-B (M0-a-09 S23).** Its class (KEPT_DEEP, the held cause 'displaced'), per run:
+     | seed, 10⁴ networks | the single rung | the ladder |
+     |---|---|---|
+     | 20261112 (main; widened 2 000) | 17; 2 | **1**; 0 |
+     | 1012 | 12 | **2** |
+     | 20261011 | 8 | 0 |
+     At 1012 the ladder commits 9 997 (the single rung 9 990), at 20261011 9 995 (9 989), no network the base commits refused at
+     either. THE THREE CASES WHOLE (the input as `network()` takes it, the refusal, the evidence) stand below as Q90-1 to Q90-3.
+     THE THIN BAR'S POPULATION RESULT — **20 FACES HAVE A DIFFERENCE PIECE THAT IS NOT THIN** (12 main, 8 widened; of 28 670 faces
+     compared), every one read AND committed on rung 1: not a mixed face, not the second rung — the lone lay against the district's
+     commit, each the first rung's. The BASE ITSELF has the class: unswitched, 5 main and 6 widened faces of the same
+     population, in other networks but one (widened 393) (6 at seed 1012, 5 at 20261011; the ladder there 10 and 16). Table 'THICK'
+     below: 19 with a cause from the closed list, ONE WITHOUT — main 7793 face 1, 1 165.23 cm, UNCLASSED (its input in `s22-rungs.json`);
+     main 6544 face 2 has one side empty (the read or the commit leaves nothing there). By ruling (n) the line stops here: a declared class or a defect is the session's to rule.
+     BOUND PLUS CAUSES ON THE FIRST-RUNG FACES (U-9; `causes`: faces), main: 22229 exact, `UNCLASSED` within the bound: 15, `(i) (iii)` within the bound: 681, `(iv)` within the bound: 2, `(i) (iii) (iv)` within the bound: 42, `(i) (iv)` within the bound: 2, `UNCLASSED` beyond the bound: 2, `(i)` within the bound: 3, `(i)` beyond the bound: 1; widened: 5292 exact, `(i) (iii) (iv)` within the bound: 21, `(i) (iii)` within the bound: 356, `(i) (iii)` beyond the bound: 4. Causes as (B)'s closed list names them; a face may carry several.
+     The run takes the second rung's whole population beside a copy (row 250 (i)).
+253. **LINE 6 (B) — MEASURED; EVERY FAILING BAR MET.** The runner of row 263 on a snapshot of the tree.
+     | seed | cuts / blocks (base) | exact share (base) | max cm | reads, rungs 1 / 2 / both | operations | non-exact blocks (all classed) | oracle: keys clean (uncapped) | S8 ms a cut (base) |
+     |---|---|---|---|---|---|---|---|---|
+     | fusion 1 TEST | 105 / 103 (105 / 103) | 0.9732 (0.9643) | 20.62 (19.21) | 344 / 0 / 0 | 7 / 0 / 0 | bz9accnftq4f6 20.62 (ii) (iii); 4tcyysa2pjw37 1.41 (ii) (iii); ajgw6pd6x7wxa 0.80 (ii) (iii) (iv) | 272 of 272 (100) | 31.3 (112.0) |
+     | fusion 2 TEST | 105 / 99 (108 / 103) | 1.0000 (0.9913) | 0.00 (1.00) | 352 / 0 / 0 | 7 / 0 / 0 | none | 275 of 275 (100) | 36.8 (100.0) |
+     | integrated 1 TEST | 167 / 174 (170 / 176) | 0.9831 (0.9613) | 19.75 (18.44) | 554 / 0 / 0 | 11 / 0 / 0 | 7rcep04waf4zz 1.13 (ii) (iii); arwexc9jr6hr4 19.75 (ii) (iii); 5n4dj7k2avcpd 0.80 (ii) (iii) (iv) | 414 of 414 (100) | 30.7 (88.6) |
+     | integrated 2 TEST | 166 / 171 (166 / 170) | 1.0000 (0.9888) | 0.00 (1.00) | 563 / 0 / 0 | 12 / 0 / 0 | none | 408 of 408 (100) | 25.5 (122.3) |
+     | fusion 3 CITY | 1203 / 1051 (1207 / 1057) | 0.9984 (0.9871) | 3.61 (28.94) | 3982 / 0 / 0 | 32 / 0 / 0 | 83e99n49a18tv 3.61 (ii) (iii); 48hrv6xt8h2e0 1.00 (ii) (iii) (iv) | 3117 of 3117 (300) | 38.0 (81.9) |
+     | integrated 4 CITY | 1373 / 1303 (1373 / 1310) | 0.9993 (0.9888) | 2.15 (25.46) | 4555 / 0 / 0 | 30 / 0 / 0 | 837bernbadxhq 2.15 (ii) (iii) | 3557 of 3557 (300) | 35.7 (91.2) |
+     Every cut, block, share, maximum and non-exact block equals step 11 §2's. `beyond` 0, every seed alone in its own block, S8's
+     and S9's refusals 0, 'unresolved' 0, seedless kerb parts 0 at every seed; 0 lays at S8 time with a finer record within attractCm
+     of their outline, contacts or splits; every lay's difference from X thin on every read of these runs. Q90's class: 0 at every seed on
+     both runs (no read is refused by either). U-16: with no read on rung 2 no face is read on two rungs within one S8 run.
+     READS OF A LANE TAKEN OUT AGAIN (UNJUDGED in the run's own width table, listed): fusion 3 one key, integrated 2 two,
+     integrated 4 2: a lane S8 cut, read a child with, and undid by its needle rule, then tried again under the same id at another
+     width. No more such lanes than needle refusals (a bar of the runner), and each read's X clean on the width that lane had. SAID
+     PLAINLY: the runner's first runs of fusion 3 (`L7/ladder-fusion3.log`) and integrated 2 (`L8/ladder-integrated2.log`) FAILED on these
+     very reads (oracle faults 1 and 2); the class was added to watch.ts and the runner after them, and the table is the runs since.
+     THE CONTROLS all FAIL: `--plant-refusal` (reads [0, 342, 2]), `--plant-block` (one block unclassed), `--plant-oracle 10` (272
+     faults of 272); S20's own runner re-pointed (`city-s20.ts`), `--plant-relation 10`: FAIL, FAIL 450 of 456 reads, `--plant-oracle 10`: FAIL, 239 oracle faults,
+     unplanted: PASS, its T1 – T7 S20's figure for figure; the second-rung commit moved 30 cm (ladderfuzz.test.ts 'the thin bar has
+     teeth'): both mixed faces that have a block thick.
+     REPORTED on the ABSENT run at fusion 3 (the base's trajectory, no bar there): 7 of 5 242 lays' difference pieces from X not thin,
+     all one wedge, (33568, 52609) (34434, 54749) (34408, 54760), 28.2 cm at its mouth — inside the measure's declared tolerance
+     (27.5 – 28.5 cm); integrated 4: 0 of 13542 pieces. In B-FUZZ's unswitched run 412 (main) and 790 (widened) lay pieces off X are not thin: half-bands
+     of ways narrower than about 29 – 36 cm, folded onto their centreline by the insertion.
+     COST a read (ms, debug build, source mode, with others running): exact 4.53 and lay 9.55 against 34.93 served (fusion 3).
+254. **THE THIN MEASURE** (thin.ts, thin.test.ts 9 / 9; ruling (h)). Pins as the line gives them, at 0°, 17°, 45°. ONE DEVIATION:
+     the ruling's residue test read literally refuses its own sliver pin — a needle's TIP has no edge near it but the two incident to
+     it (the sliver's residue (1217, 2225) (2169, 3987) (2168, 3987): its tip stands 2 002 cm from the third edge) — so a vertex passes
+     also where its nearer neighbour lies within 2 cm of its other edge: THE TIP CLAUSE. Mutants T1 (a second buffer at 1 cm: the 27.8 cm
+     strip at 38°, whose residue is √5 cm wide) and T2 (the residue clause dropped) red.
+255. **LINE 7 — NO-SHIFT HOLDS.** (1), (2) `zz-noshift.test.ts` on the base and on the tree: 16 840 lines (23 559 reads, 5 863 commits;
+     the bands fixtures, S18's corpus and 100 chord networks with three S8-style cuts), the two files equal byte for byte (sha256
+     a672518d…); B-FUZZ's census lines at 20261112: 3 lines, base and tree IDENTICAL. One run an operation: row 250 (v). (3) The six seeds'
+     SeedRecords, base file against tree file: byte-identical at all six; OFF and ON byte-identical at all six, roots 5ca73bb6…, 5860f66d…, 6770012c…, 63a5d584…,
+     db72c0bf0fa021ca873fd7f5f6f30d7b (fusion 3), e9e96e0e6a2e88e587c968796e0ef03e (integrated 4) = S20's; report.json: fusion3 byte-identical (sha256 43d9a12a…), integrated4 byte-identical (sha256 68fa9866…); S8's
+     counts at fusion 3: readKerb 2764, kerb 2764, insertChain 104151, opSave 3993, mark 383920, undoTo 2783 on both. (4) THE BUNDLE (each top-level declaration resolved to its file by the bundle's own source
+     map): code part 1 760 929 B → 1 761 569 B (+640), whole 8 619 432 B → 8 698 672 B (the source map's text); no declaration gone; NEW
+     `engineRun` (bandCore's old body, moved whole under that name: bandCore now a guard and its call); CHANGED `kerb` (a dead `if
+     (false)` block), `bandCore`, `readOn` (`spec.reads?.get(f)` and `spec.readBy?.read ?? readKerb`: both undefined when served),
+     `writeOutlines` (`if (spec.quiet !== true)` before the closings diagnostic); NONE of the round's names in it — exactRead,
+     ladderRead, ladderCore, layOne, viewOf, walkRings, setServedMode, switchedOn, switchedRead, SERVED, LadderLog, setLayHook, exactRegion,
+     anyBuild, setExactShadow 0 each. (5) The bands folder and testkit's arr-bands folder at the PR size, seed 20261222: tree
+     `6 failed | 331 passed (337)`; base `6 failed | 264 passed (270)`.
+256. **LINE 8 — FIXED (Q191).** derived.test.ts: `fig.planted` counts reads, beyond, failed and absorbed by rule; `bars()` asserts
+     failed === beyond, beyond + absorbed === reads, every absorption by the tip rule; `beyond > 0` and the power floors only on the fixed cases
+     where they are facts of a known draw. Fixed cases (their seed in the test): straight 146129014 / 10, 279049297 / 100, 1794532576 / 10,
+     284554526 / 10; bent 284554526 / 10. THE BENT CASE'S ABSORBED PLANT: 'cut lane:0 child 1', region `1627,0 3038,0 2318,115 1999,62`,
+     absorbed BY THE TIP RULE (not a defect of the arbitration). Three literal networks (q191-networks.json), two tip hand cases and
+     one on `relate`. (5) THE SEED COUNT, both tests of `bars()`, drawn / kept / cuts / judged / planted reads / beyond / absorbed by the tip:
+     | seed | straight | bent |
+     |---|---|---|
+     | @1 000, seed 1 (`57 passed (57)`) | 10 / 7 / 39 / 151; planted control (X_U + 5 cm on no-move reads) 14/14 failed; beyond the relation's reach 14, absorbed [] | 10 / 9 / 44 / 172; planted control (X_U + 5 cm on no-move reads) 8/8 failed; beyond the relation's reach 8, absorbed [] |
+     | @1 000, seed 2 (`57 passed (57)`) | 10 / 8 / 40 / 159; planted control (X_U + 5 cm on no-move reads) 19/19 failed; beyond the relation's reach 19, absorbed [] | 10 / 8 / 33 / 132; planted control (X_U + 5 cm on no-move reads) 2/2 failed; beyond the relation's reach 2, absorbed [] |
+     | @1 000, seed 3 (`57 passed (57)`) | 10 / 8 / 34 / 137; planted control (X_U + 5 cm on no-move reads) 9/9 failed; beyond the relation's reach 9, absorbed [] | 10 / 8 / 38 / 145; planted control (X_U + 5 cm on no-move reads) 6/6 failed; beyond the relation's reach 6, absorbed [] |
+     | @1 000, seed 4 (`1 failed | 56 passed (57)`) | 10 / 8 / 44 / 191; planted control (X_U + 5 cm on no-move reads) 17/17 failed; beyond the relation's reach 17, absorbed [] | 10 / 8 / 42 / 180; planted control (X_U + 5 cm on no-move reads) 0/0 failed; beyond the relation's reach 0, absorbed [] |
+     | @1 000, seed 5 (`57 passed (57)`) | 10 / 10 / 46 / 188; planted control (X_U + 5 cm on no-move reads) 14/14 failed; beyond the relation's reach 14, absorbed [] | 10 / 8 / 38 / 150; planted control (X_U + 5 cm on no-move reads) 10/10 failed; beyond the relation's reach 10, absorbed [] |
+     | @1 000, seed 6 (`57 passed (57)`) | 10 / 9 / 42 / 171; planted control (X_U + 5 cm on no-move reads) 20/20 failed; beyond the relation's reach 20, absorbed [] | 10 / 8 / 38 / 150; planted control (X_U + 5 cm on no-move reads) 5/5 failed; beyond the relation's reach 5, absorbed [] |
+     | @1 000, seed 7 (`57 passed (57)`) | 10 / 9 / 26 / 111; planted control (X_U + 5 cm on no-move reads) 14/14 failed; beyond the relation's reach 14, absorbed [] | 10 / 7 / 34 / 144; planted control (X_U + 5 cm on no-move reads) 8/8 failed; beyond the relation's reach 8, absorbed [] |
+     | @1 000, seed 8 (`57 passed (57)`) | 10 / 8 / 35 / 147; planted control (X_U + 5 cm on no-move reads) 13/13 failed; beyond the relation's reach 13, absorbed [] | 10 / 10 / 43 / 171; planted control (X_U + 5 cm on no-move reads) 5/5 failed; beyond the relation's reach 5, absorbed [] |
+     | @1 000, seed 9 (`57 passed (57)`) | 10 / 9 / 45 / 189; planted control (X_U + 5 cm on no-move reads) 24/24 failed; beyond the relation's reach 24, absorbed [] | 10 / 9 / 37 / 156; planted control (X_U + 5 cm on no-move reads) 6/6 failed; beyond the relation's reach 6, absorbed [] |
+     | @1 000, seed 10 (`57 passed (57)`) | 10 / 8 / 42 / 175; planted control (X_U + 5 cm on no-move reads) 26/26 failed; beyond the relation's reach 26, absorbed [] | 10 / 9 / 44 / 174; planted control (X_U + 5 cm on no-move reads) 10/10 failed; beyond the relation's reach 10, absorbed [] |
+     | @1 000, seed 11 (`57 passed (57)`) | 10 / 10 / 56 / 224; planted control (X_U + 5 cm on no-move reads) 41/41 failed; beyond the relation's reach 41, absorbed [] | 10 / 9 / 46 / 190; planted control (X_U + 5 cm on no-move reads) 7/7 failed; beyond the relation's reach 7, absorbed [] |
+     | @1 000, seed 12 (`57 passed (57)`) | 10 / 9 / 41 / 175; planted control (X_U + 5 cm on no-move reads) 18/18 failed; beyond the relation's reach 18, absorbed [] | 10 / 8 / 46 / 195; planted control (X_U + 5 cm on no-move reads) 6/6 failed; beyond the relation's reach 6, absorbed [] |
+     | full, seed 1 (`57 passed (57)`) | 100 / 78 / 371 / 1504; planted control (X_U + 5 cm on no-move reads) 237/237 failed; beyond the relation's reach 237, absorbed [] | 100 / 94 / 465 / 1896; planted control (X_U + 5 cm on no-move reads) 80/80 failed; beyond the relation's reach 80, absorbed [] |
+     | full, seed 2 (`1 failed | 56 passed (57)`) | 100 / 79 / 372 / 1532; planted control (X_U + 5 cm on no-move reads) 190/190 failed; beyond the relation's reach 190, absorbed [] | 100 / 92 / 455 / 1830; planted control (X_U + 5 cm on no-move reads) 104/104 failed; beyond the relation's reach 104, absorbed [] |
+     | full, seed 3 (`57 passed (57)`) | 100 / 80 / 338 / 1380; planted control (X_U + 5 cm on no-move reads) 180/180 failed; beyond the relation's reach 180, absorbed [] | 100 / 93 / 448 / 1831; planted control (X_U + 5 cm on no-move reads) 68/68 failed; beyond the relation's reach 68, absorbed [] |
+     | full, seed 4 (`1 failed | 56 passed (57)`) | 100 / 84 / 419 / 1724; planted control (X_U + 5 cm on no-move reads) 220/220 failed; beyond the relation's reach 220, absorbed [] | 100 / 91 / 434 / 1786; planted control (X_U + 5 cm on no-move reads) 84/84 failed; beyond the relation's reach 84, absorbed [] |
+     | full, seed 5 (`57 passed (57)`) | 100 / 80 / 347 / 1409; planted control (X_U + 5 cm on no-move reads) 175/175 failed; beyond the relation's reach 175, absorbed [] | 100 / 96 / 476 / 1932; planted control (X_U + 5 cm on no-move reads) 101/101 failed; beyond the relation's reach 101, absorbed [] |
+     | full, seed 6 (`57 passed (57)`) | 100 / 83 / 397 / 1631; planted control (X_U + 5 cm on no-move reads) 181/181 failed; beyond the relation's reach 181, absorbed [] | 100 / 97 / 479 / 1930; planted control (X_U + 5 cm on no-move reads) 100/100 failed; beyond the relation's reach 100, absorbed [] |
+     | full, seed 20261222 (`57 passed (57)`) | 100 / 82 / 355 / 1444; planted control (X_U + 5 cm on no-move reads) 164/164 failed; beyond the relation's reach 164, absorbed [] | 100 / 87 / 423 / 1703; planted control (X_U + 5 cm on no-move reads) 102/102 failed; beyond the relation's reach 102, absorbed [] |
+     THE STRAIGHT TEST IS GREEN AT ALL NINETEEN. THE BENT TEST WAS RED AT THREE, each red on the base mirror too:
+     — @1 000, seed 4 ('expected 0 to be greater than 0'): every no-move read of the draw is of an empty kerb, so nothing is planted (0 / 0) and
+     `beyond > 0` — the entry's own assertion, on the base `reads > 0` — is no fact of every run: the third over-assertion of the class.
+     DEVIATION FROM THE ENTRY'S TEXT, by its own rule ((3): at a random seed only what every run gives): `beyond > 0` is asserted on the
+     five fixed cases (`caughtSome`), and a run with a vacuous control prints so. After it: the file whole at @1 000 seed 4 `57 passed (57)`, @1 000 seed 20261222 `57 passed (57)`, full strength seed 20261222 `57 passed (57)`. Q191-M1 to M5
+     killed again on the changed test (C1 – C5, row 258).
+     — full strength, seeds 2 and 4 (6 failing reads each, one network each): THE ORACLE ON X, not `bars()`' control. **NOT FIXED: A FINDING
+     FOR THE SESSION.** Replayed on the base and on the tree (`PLAT_DERIVED_REPLAY`): the same twelve failure lines, byte for byte. Cause:
+     a bent way whose two ends stand 51 and 55 cm apart on one frame side; its second leg is drawn through the first's end, so its ROUTE
+     runs out and back over one edge (F `59,0 1083,405 59,0 …`; `0,3749 547,1378 0,3749 …`) while the oracle judges the two-legged way
+     of its placed points. That is row 181's class 'a chain retracing its route', which the corpus filter means to drop and finds by
+     REPEATED PLACED POINTS alone; here none repeats. X follows the arena's route. The filter is neither the control nor a floor, so this
+     entry gives no leave to change it: owed is a filter that reads the route (definition.ts already does: 'retracing route'). UNTIL
+     THEN A PLAIN FULL-STRENGTH RUN OF THE BENT TEST IS RED AT SUCH SEEDS (2 of the 7 run here), as on the base. The two inputs: `M0-a-09-s22-evidence/bent-retracing.json`.
+257. **LINE 9 — FIXED ON THE JUDGE'S BRANCH (Q206).** The drawn case reproduced on the base at PLAT_FUZZ_SEED=279049297 (1 failed (1)), its
+     four rings equal to the fixture's (`q206-rings.json`). THE SERIES (the corner (−1119, −8002) moved along ring 2's edge normal):
+     | the corner, cm outside the edge | `tileRings` | W_ATTRACTED at the corner | allowed by |
+     |---|---|---|---|
+     | −30 (inside) | refused 'overlap' at ring 2 | no (an unattracted hole) | the oracle's piece has a hole, as today |
+     | 0 (on it) | refused | yes | as today |
+     | 17.5, 21.46 (the drawn case), 25.5 | refused | yes | THE ATTRACTED INPUT (new) |
+     | 26.5, 31.5, 51.5 | committed, compared with both oracles | – | – |
+     All of the line's criteria hold, so the refusal is the attraction's own hole (§3.6, §3.4) and the judge's allowance was short.
+     support.ts `attractedInput` (each vertex of an earlier ring outside ring i within attractCm of one of its edges inserted into that
+     edge), `allowedBy` naming the clause. agreement-tilerings.test.ts at full strength: seed 279049297 1 passed (1), seed 20261222 1 passed (1), seed 20261112 1 passed (1).
+258. **THE MUTANTS** (the lane's mirror, one at a time, `--bail=1`, each file restored and compared; `mut/mutants.py`,
+     `mut/script_mutants.py`):
+     | id | verdict | by |
+     |---|---|---|
+     | E1 | KILLED | (iii) DESIGN-10: a face with one reaching vertex-only spine and no edge spine holds that spine in its map |
+     | E2 | SURVIVED |  |
+     | E2b | KILLED | (i), (ii), (iv) every live L1 face of line 8's fixtures |
+     | E3 | KILLED | (v) R-14: a rounded crossing withheld from the hot pixels — exactRegion throws its planarity check; the read r |
+     | E4 | KILLED | (i), (ii), (iv) every live L1 face of line 8's fixtures |
+     | L1 | KILLED | (i), (v) nothing left behind on line 8's fixtures, one unit under the batch's work limit |
+     | L2 | KILLED | (i), (v) nothing left behind on 100 B-FUZZ chord networks with three S8-style cuts each |
+     | L3 | KILLED | (ii) S-2: a face whose every outline piece collapses is read back as its own L1 rings, never X |
+     | L4 | KILLED | (iii) S-3: an unowned face lays ok, its rows naming the placeholder; an owned one its owner |
+     | L5 | KILLED | (i), (v) nothing left behind on line 8's fixtures, one unit under the batch's work limit |
+     | L6 | KILLED | (vi) a built face whose hole touches its outer ring at a vertex reads back as two simple loops |
+     | L7 | KILLED | (iv) S-8: every ring of a lay is a ring of a face its BandResult.blocks names, or of F where whole |
+     | L8 | KILLED | (i), (v) nothing left behind on line 8's fixtures, one unit under the batch's work limit |
+     | L9 | KILLED | (i), (v) nothing left behind on line 8's fixtures, one unit under the batch's work limit |
+     | L10 | KILLED | (i), (v) nothing left behind on line 8's fixtures, one unit under the batch's work limit |
+     | M1 | KILLED | every operation the round's B-FUZZ run sent to the second rung |
+     | M2 | KILLED | (ii) dropSpurs past the limit on rung 1: E_WORK_LIMIT, the batch doomed as on the base, rung 2 never entered 5 |
+     | M3 | KILLED | a lay planted past its view's work limit falls to the construction; so does one planted to refuse; the batch i |
+     | M4 | KILLED | (iv) two arenas in one process: the one switched is laddered, the other served the construction; null serves i |
+     | M5 | KILLED | every operation the round's B-FUZZ run sent to the second rung |
+     | M6 | SURVIVED |  |
+     | M6b | KILLED | a planted first-rung refusal: draw 1109 of seed 20261011, and draw 72, whose construction closes an end along  |
+     | M7 | KILLED | (v) absent: one run an operation, refused ones included, no exact read and no lay — the fixtures, the corpus,  |
+     | M8 | KILLED | (vi) a first rung refused after its closings, a second refused at its entry: bandClosings holds none |
+     | P1 | KILLED | way:f of half-width 150: X flat at the end's square line, the oracle agreeing in both its forms |
+     | P2 | KILLED | way:f of half-width 50: X flat at the end's square line, the oracle agreeing in both its forms |
+     | T1 | KILLED | the residue is judged itself, never by a second buffer: a residue √5 cm wide holds a disc of 1 cm radius, though its own erosion by 1 cm leaves nothing on the lattice |
+     | T2 | KILLED | strips 26 and 27 cm wide are thin, 29 and 30 cm are not (0°) |
+     | T3 | KILLED | THE CONTROL: a block 2 cm off, near no other face and no closed contact, has no cause |
+     | S1 | KILLED | (iv) two arenas in one process: the one switched is laddered, the other served the construction; null serves i |
+     | S2 | KILLED | setServedMode returns false and the arena is served the construction, reads and commit; no diagnostic, no lay  |
+     | C1 | KILLED | Q191's fixed case: straight lanes at seed 146129014, 10 networks |
+     | C2 | KILLED | Q191's fixed case: straight lanes at seed 146129014, 10 networks |
+     | C3 | KILLED | tipNear at a corner of 10°: a point inside the bound is near, a point 1 cm beyond it is not |
+     | C4 | KILLED | Q191's fixed case: straight lanes at seed 146129014, 10 networks |
+     | C5 | KILLED | tipNear at a corner of 10°: a point inside the bound is near, a point 1 cm beyond it is not |
+     | W1 | KILLED | the allowance licenses no other attracted refusal: one planted where the corner stands 51.5 or 26.5 cm off is  |
+     | W2 | KILLED | the drawn case: refused overlap at ring 2, W_ATTRACTED at the corner; judged with no kept line, allowed by the |
+     | W3 | KILLED | the series: the corner 25.5 cm outside the edge — refused, attracted at the corner |
+     | F1 | KILLED | a moved helper renamed with a noun: the lint red ("kerb" 27 idents, the row caps 24) |
+     | F2 | KILLED | the `kerbParts` call kept: the lint red (25 idents, the row caps 24) |
+     | F3 | KILLED | one token of a moved body changed (`d < 0n` to `d <= 0n` in roundQuotientHalfAway): the moved-body diff 33 of 39, the function named |
+     | F4 | KILLED | setExactShadow and its anyBuild kept: switch-prod.test.ts 'arr/kerb.ts exports no setExactShadow' |
+     | F5 | KILLED | anyBuild honoured by the switch: switch-prod.test.ts 'setServedMode returns false …' |
+     | S2b | KILLED | both inline guards dropped: the bundle holds exactRead, ladderRead, ladderCore, layOne, viewOf, walkRings, switchedRead, SERVED and twelve more of the round's names |
+     | S3 | KILLED | OpenTx gains a field: tsc red at VIEW_KEYS_CLASSED |
+     TWO SURVIVE BECAUSE THEY ARE EQUIVALENT, each with its non-equivalent form killed: E2 (`splitsOn` over the edge spines
+     only: `junctionsOf` looks up only the keys an edge carries, so the reaching spine is never read there) — E2b (`splitsOn` over
+     X_E instead of X) killed; M6 (`offRead` reading `readKerb` directly: the first rung's `readBy.again` is false, so `offRead` runs
+     on the second rung alone, whose source IS `readKerb`) — M6b (what `offRead` reads emptied) killed.
+259. **THE REFUSAL CENSUS (rule (4); J264, N-58).** SERVED: before = after (row 255 (2); the lines whole in `M0-a-09-s22-evidence/bfuzz-census.txt`):
+     `B-FUZZ bands: 10000 networks, 9984 committed; refusals per operation {"kerb":{"insertChain":11,"own":0},"corridorUnion":{"insertChain":16,"own":0},"bandUnion":{"insertChain":5,"own":0}}; by cause {"kerb":{"no-route":2,"displaced":7,"merged":2},"corridorUnion":{"no-route":2,"replays":5,"displaced":7,"merged":2},"bandUnion":{"displaced":3,"no-route":1,"replays":1}}; closings {"chord":0,"along":6,"pinned":0,"folded":0,"longestChordCm":0}`; `B-FUZZ bands (widened): 2000 networks, 1987 committed, 732 faces with a hole; refusals per operation {"kerb":{"insertChain":12,"own":0},"corridorUnion":{"insertChain":12,"own":1},"bandUnion":{"insertChain":0,"own":0}}; by cause {"kerb":{"no-route":11,"displaced":1},"corridorUnion":{"no-route":11,"own":1,"displaced":1}}; closings {"chord":0,"along":0,"pinned":0,"folded":0,"longestChordCm":0}`. The served refusals'
+     classes are the base's, all of LAWFUL input, verdict MAKE-IT-SUCCEED, each routed by the earlier rounds (row 207): 34 networks at
+     the seed. UNDER THE LADDER (unserved) 30 of the 34 commit; the four left are Q90's displaced run end (S23's line), UNLAID_DEEP / no-route and N-43's class E (notBuilt #2, M4).
+260. **THE GATES (on the tree).** `corepack pnpm install --frozen-lockfile` 0; `corepack pnpm build` 0; `corepack pnpm lint` **1 IN THE TREE, by
+     kernel-boundary alone** — exactly the rows ruling (e) pre-authorises for the session's seam (bandUnion.ts `band` ident 31, `block` ident 6,
+     `kerb` string 7; kerb.ts `kerb` ident 24 and the new `band` string 1; kerbExact.ts's two rows matching nothing) — and **0 IN THE
+     MIRROR with those seven rows applied** (`kernel-boundary ok`, `probe-red ok`): the rows verbatim in
+     `M0-a-09-s22-evidence/kernel-boundary-rows.json`. kernel/test/num/api-surface.test.ts: 4 passed. RELATED@1000 over
+     arr/kerb.ts and arr/bandUnion.ts (434 files, 37 chunks of 12, PLAT_FUZZ_SEED=20261222): `8 failed | 5612 passed | 1 skipped` — the eight all on the declared list: Q152's six, bench
+     test/site/summary.test.ts's canary (J772 (7)) and site test/terrain/range.test.ts's one-door scan (Q210). THE SCAN TESTS (34 files,
+     @1000): `848 passed (848)`.
+     THE ORDER: NEAR, RELATED and the scan tests ran before row 256's last change (derived.test.ts's `bars()`, the only file edited after
+     them; no source moved); that file was run again whole, as row 256 quotes, and lint, build and install after it.
+     LINT COUNTS (the lint's own scanText; ident / string), base → tree: bandUnion.ts kerb 14 / 6 → 14 / 7, band 28 / 12 → 31 / 12,
+     block 5 → 6, corridor string 2 → 2; kerb.ts kerb 20 / 8 → 24 / 8 (after the fold alone 20 / 8), band string 0 → 1; kerbExact.ts
+     kerb 2 / 1 → gone; corridorUnion.ts, tileRings.ts, index.ts unchanged.
+261. **THE INTERFACE ROUND 2B-B WILL CALL** (kernel-internal, by path; nothing in arr/index.ts or the barrel; none is reached by a served
+     call). kerb.ts:
+```ts
+export const EXACT_REFUSALS: readonly string[];
+export function exactRead(o: Overlay, face: FaceId, widths: SpineWidths, cache?: Map<string, Spine | null>, vertexContacts?: boolean, withheld?: LatticePoint | null): KernelResult<KerbRead>;
+export interface LadderPlant { layLimit?(face): number | undefined; layRefuses?(face): boolean; firstRungRefuses?(faces): boolean; betweenRungs?(t: OpenTx): void }
+export function ladderRead(o: Overlay, face: FaceId, widths: SpineWidths, plant?: LadderPlant): KernelResult<Ring[]>;
+export interface RungRecord { readonly rung: 0 | 1 | 2; readonly why: string | null }
+export class LadderLog { reads; ops; doomed; operations; runs; mostRuns; exactReads; lays; lastRead; lastOp }
+export function ladderLog(p: Plat): LadderLog | null;
+export function openLadderLog(p: Plat): LadderLog | null;
+export function setServedMode(p: Plat, mode: 'ladder' | null, plant?: LadderPlant): boolean;
+export function switchedOn(t: OpenTx, widths: SpineWidths): LadderPlant | null;
+export function exactRegion(rings, parts, withheld?: LatticePoint | null): Ring[];   // and the rest of S18 - S20's exact code, folded
+```
+     bandUnion.ts:
+```ts
+export function ladderCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec, plant?: LadderPlant): KernelResult<BandResult>;
+export function layOne(o: Overlay, face: FaceId, read: Read, widths: SpineWidths, plant?: { readonly workLimit?: number; readonly refuse?: string }): KernelResult<Ring[]>;
+export const VIEW_SHARED, VIEW_OWN: readonly string[]; export type ViewKey; export type SameKeys<A, B>; export const VIEW_KEYS_CLASSED: SameKeys<keyof OpenTx, ViewKey>;
+export const UNOWNED = 'lay:unowned';
+export interface LayRecord { readonly face: FaceId; readonly read: Read; readonly view: OpenTx; readonly rings: readonly Ring[] | null; readonly result: KernelResult<BandResult> }
+export function setLayHook(h: ((r: LayRecord) => void) | null): boolean;
+// EngineSpec gained: reads?, quiet?, readBy?: { read: typeof exactRead; again: boolean }, refuse? (all undefined on the served path)
+```
+262. **THE TABLES OF ROW 252.** THICK — every face of a corridorUnion commit under the ladder with a difference piece that is not thin (seed
+     20261112; the input of each in `s22-rungs.json`; Hausdorff in cm):
+     | network | face | cm | pieces (not thin) | causes |
+     |---|---|---|---|---|
+     | main 1173 | 1 | 58.52 | 1 (1) | (i) face 0 of the commit laid (3743, 589); (iii) the commit's vertex (3743, 589) stands on face 0's laid edge (3743, 589) – (3630, 649) |
+     | main 1253 | 3 | 36 | 1 (1) | (i) face 2 of the commit laid (2465, 3669); (iii) the commit's vertex (2465, 3669) stands on face 2's laid edge (377, 0) – (2465, 3669) |
+     | main 1526 | 1 | 39.01 | 1 (1) | (i) face 2 of the commit laid (22, 389); (iii) the commit's vertex (22, 389) stands on face 2's laid edge (0, 367) – (22, 389) |
+     | main 2386 | 0 | 33.45 | 1 (1) | (i) face 4 of the commit laid (1459, 3446); (iii) the commit's vertex (1459, 3446) stands on face 4's laid edge (1459, 3446) – (107, 3221) |
+     | main 2404 | 4 | 29.59 | 3 (1) | (i) face 1 of the commit laid (41, 43); (iii) the commit's vertex (41, 43) stands on face 1's laid edge (0, 0) – (41, 43) |
+     | main 2508 | 2 | 29.32 | 1 (1) | (i) face 0 of the commit laid (2200, 364); (iii) the commit's vertex (2200, 364) stands on face 0's laid edge (2200, 364) – (138, 0) |
+     | main 3030 | 3 | 31.78 | 1 (1) | (i) face 1 of the commit laid (56, 0); (iii) the commit's vertex (56, 0) stands on face 1's laid edge (56, 0) – (0, 1082) |
+     | main 6544 | 2 | one side empty | 1 (1) | (i) face 1 of the commit laid (3936, 3887) |
+     | main 7220 | 1 | 29.19 | 1 (1) | (i) face 2 of the commit laid (2066, 206); (iii) the commit's vertex (2050, 175) stands on face 0's laid edge (2050, 175) – (318, 0) |
+     | main 7793 | 1 | 1165.23 | 1 (1) | UNCLASSED |
+     | main 8598 | 4 | 52.04 | 2 (1) | (i) face 1 of the commit laid (20, 851); (iii) the commit's vertex (886, 2006) stands on face 0's laid edge (2177, 0) – (886, 2006) |
+     | main 9517 | 0 | 63.05 | 1 (1) | (i) face 1 of the commit laid (33, 0); (iii) the commit's vertex (10, 2572) stands on face 1's laid edge (10, 2572) – (0, 2549) |
+     | widened 43 | 1 | 30.51 | 4 (2) | (i) face 2 of the commit laid (1672, 1599); (iii) the commit's vertex (1672, 1599) stands on face 2's laid edge (2752, 0) – (1672, 1599) |
+     | widened 157 | 2 | 32.99 | 1 (1) | (i) face 1 of the commit laid (1498, 2495); (iii) the commit's vertex (1465, 3700) stands on face 1's laid edge (485, 3700) – (1465, 3700) |
+     | widened 374 | 3 | 34.19 | 1 (1) | (i) face 0 of the commit laid (572, 2980); (iii) the commit's vertex (572, 3015) stands on face 1's laid edge (0, 3119) – (572, 3015) |
+     | widened 393 | 5 | 34.24 | 1 (1) | (i) face 0 of the commit laid (3537, 2998); (iii) the commit's vertex (3455, 3518) stands on face 4's laid edge (3466, 3425) – (3455, 3518) |
+     | widened 733 | 0 | 43.31 | 2 (1) | (i) face 1 of the commit laid (2618, 2507); (iii) the commit's vertex (2448, 2380) stands on face 1's laid edge (2448, 2380) – (2448, 1044) |
+     | widened 1545 | 2 | 32.56 | 1 (1) | (i) face 0 of the commit laid (3033, 2087); (iii) the commit's vertex (3033, 2087) stands on face 0's laid edge (4000, 405) – (3033, 2087) |
+     | widened 1719 | 1 | 28.12 | 1 (1) | (i) face 0 of the commit laid (2302, 3161); (iii) the commit's vertex (2615, 3700) stands on face 3's laid edge (2759, 4000) – (2615, 3700) |
+     | widened 1777 | 3 | 30.75 | 1 (1) | (i) face 0 of the commit laid (3231, 2411); (iii) the commit's vertex (3231, 2411) stands on face 0's laid edge (3231, 2411) – (3200, 2221) |
+     THE Q90 CASES under the ladder, whole:
+     Q90-1: seed 20261112 network 1940 corridorUnion: `E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45)`; displaced part 0: displaced (3513, 3977) -> (3513, 3952) 25 cm onto a vertex it made; the first rung: `E_INVARIANT insert: no route from (1442, 4000) to (4000, 3973) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (1442, 4000), 784.0 cm off`; INPUT `[{"a":15055,"b":7973,"hw":15,"knots":[552,276],"ends":"square"},{"a":10993,"b":7973,"hw":11,"knots":null,"ends":"round"},{"a":10558,"b":54,"hw":349,"knots":[439,477],"ends":"round"}]`
+     Q90-2: seed 1012 network 3340 corridorUnion: `E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45)`; displaced part 4: displaced (2849, 3577) -> (2850, 3577) 1 cm onto a vertex it made; displaced (3989, 3849) -> (3963, 3849) 26 cm onto a vertex it made; the first rung: `E_INVARIANT insert: no route from (4000, 3960) to (3848, 1976) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (4000, 3960), 138.0 cm off`; INPUT `[{"a":5331,"b":9367,"hw":98,"knots":[57,550],"ends":"square"},{"a":3699,"b":7994,"hw":5,"knots":null,"ends":"square"},{"a":9182,"b":7960,"hw":14,"knots":[430,138],"ends":"round"}]`
+     Q90-3: seed 1012 network 6166 corridorUnion: `E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45)`; displaced part 2: displaced (3468, 3982) -> (3468, 3957) 25 cm onto a vertex it made; the first rung: `E_INVARIANT insert: no route from (0, 3866) to (4000, 4000) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (4000, 4000), 299.0 cm off`; INPUT `[{"a":12134,"b":7995,"hw":10,"knots":null,"ends":"square"},{"a":2302,"b":7969,"hw":1,"knots":[401,499],"ends":"square"},{"a":12765,"b":23,"hw":1,"knots":null,"ends":"square"}]`
+     The mixed faces, the second-rung reads and operations and the refused networks, each with its input: `s22-rungs.json` (the test's
+     literals); the whole runs' lists, unswitched and laddered, at the three seeds: `M0-a-09-s22-evidence/`.
+263. **THE RUNNER OF LINE 6 (B) AND LINE 7 (3), VERBATIM** (`/home/user/maps-scratch/waves/s22/probe-s22/harness.ts`, beside a `package.json`
+     `{"type":"module"}`; run from a checkout's `plat/`: `corepack pnpm exec tsx --conditions=plat-source <file> --mode
+     ladder|absent|record --run fusion|integrated --seed N [--frame-ha 900 --walled-ha 30] [--plant-refusal | --plant-block |
+     --plant-oracle 10] [--record <file>]`; the test-side logic it loads is committed: watch.ts, closedlist.ts, thin.ts):
+```ts
+// M0-a-09 hardening round S22, LINE 6 (B) and LINE 7 (3)'s runner (a scratch probe; bench/ and layout/ are read, never written).
+// One process, one seed, no worker thread. Modes (--mode):
+//   absent   (line 7): OFF — runTask in this thread, no hook; ON — runTask with watch.ts's LadderWatch installed (beside every
+//            read the construction serves: the exact read, its lay, the ladder's rung). The two SeedRecords byte-identical
+//            (stampsMs aside), the roots equal; the record written with --record <file> for the base mirror's comparison.
+//   record   : OFF alone, its SeedRecord written with --record (what the BASE mirror can run: it has no ladder).
+//   ladder   (line 6 (B)): the arenas switched (kerb.ts `setServedMode`, set as each batch opens on them by the frame
+//            observer): (1) runTask, no other hook — the harness's own SeedRecord and S8's times; (2) derive, then this file's
+//            own S8 ≡ S9 (measure.ts `s8s9`'s reading: the kerb at each block seed, corridorUnion per district, the L2 face at
+//            the seed) with every non-exact block classed from the closed list (closedlist.ts), the lays watched (watch.ts
+//            LayWatch) and the oracle on every distinct X with the run's own width table.
+// Plants (each must FAIL): --plant-refusal (the lay of every read of the first block's face refuses), --plant-oracle <cm>
+// (X translated before the oracle), --plant-block (the first exact block's committed ring moved 2 cm on one side).
+// Usage (from <mirror>/plat): corepack pnpm exec tsx --conditions=plat-source <this file> --mode <m> --run <fusion|integrated>
+//   --seed N [--frame-ha 900 --walled-ha 30] [--evidence <dir>] [--record <file>]
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+type Rec = Record<string, any>;
+const arg = (n: string): string | undefined => {
+  const i = process.argv.indexOf(n);
+  return i < 0 ? undefined : (process.argv[i + 1] ?? '');
+};
+const has = (n: string): boolean => process.argv.includes(n);
+
+async function main(): Promise<number> {
+  const root = process.cwd();
+  const load = async (p: string): Promise<Rec> => (await import(pathToFileURL(join(root, p)).href)) as Rec;
+  const run = arg('--run') ?? 'fusion';
+  const seed = Number(arg('--seed') ?? '1');
+  const mode = arg('--mode') ?? 'ladder';
+  const frameHa = arg('--frame-ha');
+  const walledHa = arg('--walled-ha');
+  const size = frameHa === undefined ? {} : { frameHa: Number(frameHa), walledHa: Number(walledHa) };
+  const label = `${run} ${String(seed)} at ${frameHa === undefined ? 'CITY' : `TEST_SIZE ${frameHa} / ${String(walledHa)} ha`}`;
+  const fusion = await load('bench/src/fusion/index.ts');
+  const task = { run, seed, ...size };
+  const clock = (): number => Number(process.hrtime.bigint()) / 1e6;
+  const strip = (r: Rec): string => JSON.stringify({ ...r, stampsMs: undefined });
+  const h = (r: Rec): string => `blocks ${String(r.blocks)}, compared ${String(r.compared)}, exact ${String(r.zero)} (${(r.zero / r.compared).toFixed(4)}), within1cm ${String(r.within1cm)}, beyond ${String(r.beyond)}, max ${Number(r.maxCm).toFixed(2)} cm, S9 refused ${String(r.s9Refused)}, reads refused ${String(r.kerbReads)}, seedless kerb parts ${String(r.driftSeedless)}, drift beyond ${String(r.driftBeyond)}`;
+  const s8 = (r: Rec): string => `S8 ${String(Math.round(r.stampsMs?.S8 ?? NaN))} ms, ${String(r.faces.cuts)} cuts, ${((r.stampsMs?.S8 ?? NaN) / r.faces.cuts).toFixed(1)} ms a cut; rungs ${JSON.stringify(Object.fromEntries(Object.entries(r.ladder as Rec).filter(([k]) => k.startsWith('S8'))))}`;
+  const save = (r: Rec): void => {
+    const f = arg('--record');
+    if (f !== undefined) writeFileSync(f, strip(r));
+  };
+
+  if (mode === 'record' || mode === 'absent') {
+    const t0 = clock();
+    const off = fusion.runTask(task) as Rec;
+    save(off);
+    console.log(`ABSENT ${label} OFF: ${((clock() - t0) / 1000).toFixed(1)} s; root ${String(off.root)}; ${h(off.hausdorff)}; ${s8(off)}`);
+    if (mode === 'record') return 0;
+    const { LadderWatch } = await load('packages/kernel/test/arr/bands/watch.ts');
+    const refused: string[] = [];
+    const w = new LadderWatch({ clock, onRead: (r: Rec) => { if (!r.served) refused.push(JSON.stringify({ ...r, rings: undefined })); } });
+    w.install();
+    const t1 = clock();
+    const on = fusion.runTask(task) as Rec;
+    w.uninstall();
+    const same = strip(off) === strip(on);
+    console.log(`ABSENT ${label} ON: ${((clock() - t1) / 1000).toFixed(1)} s; root ${String(on.root)}`);
+    console.log(`WATCH ${label}: ${String(w.line())}; reads the construction refused ${String(refused.length)} ${refused.slice(0, 5).join(' ')}`);
+    for (const q of w.thick) console.log(`WATCH thick ${String(q)}`);
+    const ok = same && w.reads > 0 && off.root === on.root;
+    console.log(`VERDICT ABSENT ${label}: ${ok ? 'PASS' : 'FAIL'} — SeedRecords OFF / ON ${same ? 'byte-identical' : 'DIFFER'}; roots ${String(off.root)} / ${String(on.root)}`);
+    return ok ? 0 : 1;
+  }
+
+  // ---- the ladder ---------------------------------------------------------------------------------------------------------
+  const K = await load('packages/kernel/src/arr/kerb.ts');
+  const F = await load('packages/kernel/src/tx/frames.ts');
+  const B = await load('packages/kernel/src/arr/bandUnion.ts');
+  const C = await load('packages/kernel/src/arr/corridorUnion.ts');
+  const A = await load('packages/kernel/src/arena/index.ts');
+  const M = await load('bench/src/fusion/measure.ts');
+  const H = await load('bench/src/fusion/hausdorff.ts');
+  const R = await load('bench/src/fusion/runs.ts');
+  const L = await load('packages/layout/src/infill/bentCutFabric.ts');
+  const I = await load('packages/kernel/src/index/index.ts');
+  const S8 = (await load('packages/kernel/src/registry/ids.ts')).STAGES.S8 as number;
+  const { LayWatch } = await load('packages/kernel/test/arr/bands/watch.ts');
+  const { causesOf, laidEdges } = await load('packages/kernel/test/arr/bands/closedlist.ts');
+  const { thinDifference } = await load('packages/kernel/test/arr/bands/thin.ts');
+  const plats = new Set<any>();
+  let plant: Rec = {};
+  const switchOn = (): void => {
+    plats.clear();
+    F.setFrameObserver({
+      batchMarked(p: any) {
+        if (plats.has(p)) return;
+        plats.add(p);
+        if (!K.setServedMode(p, 'ladder', plant)) throw new Error('harness: the switch was not honoured (a debug build was expected)');
+      },
+      marked() {}, beforeUndo() {}, afterUndo() {}, commit() {},
+    });
+  };
+  const logs = (): { reads: number[]; ops: number[]; doomed: number } => {
+    const out = { reads: [0, 0, 0], ops: [0, 0, 0], doomed: 0 };
+    for (const p of plats) {
+      const l = K.ladderLog(p);
+      for (const i of [0, 1, 2]) { out.reads[i] += l.reads[i]; out.ops[i] += l.ops[i]; }
+      out.doomed += l.doomed;
+    }
+    return out;
+  };
+  const fails: string[] = [];
+  const need = (ok: boolean, what: string): void => { if (!ok) fails.push(what); };
+  const share = (r: Rec): number => r.zero / r.compared;
+
+  // (1) the harness's own record, laddered
+  let rec: Rec | null = null;
+  if (!has('--plant-refusal') && !has('--plant-block') && !has('--plant-oracle')) {
+    switchOn();
+    const t0 = clock();
+    rec = fusion.runTask(task) as Rec;
+    F.setFrameObserver(null);
+    const l = logs();
+    save(rec);
+    const unresolved = Object.entries(rec.ladder as Rec).filter(([k]) => k.includes('unresolved')).reduce((s, [, v]) => s + Number(v), 0);
+    console.log(`LADDER ${label}: ${((clock() - t0) / 1000).toFixed(1)} s; root ${String(rec.root)}; ${h(rec.hausdorff)}; reads rung 1 / 2 / both refused ${String(l.reads[1])} / ${String(l.reads[2])} / ${String(l.reads[0])}; operations ${String(l.ops[1])} / ${String(l.ops[2])} / ${String(l.ops[0])}; ${s8(rec)}; refusals ${JSON.stringify(rec.refusals)}`);
+    need(l.reads[2] + l.reads[0] === 0, `reads off rung 1: ${JSON.stringify(l.reads)}`);
+    need(l.ops[2] + l.ops[0] + l.doomed === 0, `operations off rung 1: ${JSON.stringify(l.ops)}`);
+    need(rec.hausdorff.beyond === 0, `beyond ${String(rec.hausdorff.beyond)}`);
+    need(share(rec.hausdorff) >= 0.95, `exact share ${share(rec.hausdorff).toFixed(4)}`);
+    need(rec.hausdorff.s9Refused === 0 && rec.hausdorff.kerbReads === 0, 'S9 refusals or refused reads');
+    need(unresolved === 0, `unresolved rungs ${String(unresolved)}`);
+  }
+
+  // (2) this file's own S8 ≡ S9 over a second derivation, the lays watched
+  const lw = new LayWatch();
+  const perFace = new Map<string, Set<number>>();
+  if (has('--plant-refusal')) {
+    // the first face laid is the planted one, by its slot, for the whole run
+    let first: number | null = null;
+    plant = { layRefuses: (f: number) => { first ??= f; return f === first; } };
+  }
+  lw.install();
+  switchOn();
+  const d = fusion.derive(run, seed, { ...size, watch: true }) as Rec;
+  const afterS8 = logs();
+  const p = d.model.kernel.plat(R.GROUND);
+  const infill = d.model.data.get('infill') as Rec;
+  const table = L.spineWidthsOf(M.widthMap(d));
+  const districts: string[] = d.kind === 'integrated' ? (d.model.data.get('districts') as Rec[]).map((x) => x.id) : d.ins.standIns.map((x: Rec) => x.id);
+  const spec = (level: 1 | 2): Rec => ({ key: R.GROUND, level, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: S8 }, stage: S8, rederivesFrom: S8, workLimit: 1_000_000_000 });
+  type Seed = { block: string; seed: any; face: number; rings: any[][]; working: any[]; holes: any[][]; rung: number };
+  const seeds: Seed[] = [];
+  const refusedReads: string[] = [];
+  const reads = d.model.kernel.tx(spec(1), (o: any) => {
+    for (const b of infill.blockFaces) for (const s of b.seeds) {
+      const at = I.pointLocate(p, R.GROUND, 1, s);
+      if (at.on !== 'face') { refusedReads.push(`${String(b.block)}: the seed on an ${String(at.on)}`); continue; }
+      const kr = K.kerb(o, at.face, table);
+      if (!kr.ok) { refusedReads.push(`${String(b.block)} face ${String(at.face)}: ${String(kr.code)} ${String(kr.detail)}`); continue; }
+      const working = kr.value.find((r: any[]) => r.length >= 3 && H.area2(r) > 0 && R.sideOfRing(s, r) === 'in') ?? [];
+      const holes = working.length < 3 ? [] : kr.value.filter((r: any[]) => H.area2(r) < 0 && r.some((q) => R.sideOfRing(q, working) === 'in'));
+      const rung = K.ladderLog(p).lastRead.rung as number;
+      seeds.push({ block: b.block, seed: s, face: at.face, rings: kr.value, working, holes, rung });
+    }
+    return { ok: true, value: undefined, warnings: [] };
+  });
+  if (!reads.ok) throw new Error('harness: the L1 reads batch refused');
+  // each district's commit, with what the closed list reads of it
+  const commits = new Map<number, { faces: Set<number>; blocks: Set<number>; whole: Set<number>; closings: any[]; rung: number }>();
+  const refusedOps: string[] = [];
+  let loneOk = 0;
+  for (const id of districts) {
+    const faces: number[] = B.l1FacesOf(p, { owner: id, level: 1 });
+    const r = d.model.kernel.tx(spec(2), (o: any) => C.corridorUnion(o, { owner: id, level: 1 }, table));
+    const rung = K.ladderLog(p).lastOp?.rung ?? -1;
+    if (!r.ok) { refusedOps.push(`${id}: ${String(r.code)} ${String(r.detail)}`); continue; }
+    loneOk += 1;
+    const v = (r.value.value ?? r.value) as Rec;
+    const c = { faces: new Set(faces), blocks: new Set<number>(v.blocks), whole: new Set<number>(v.whole), closings: [...B.bandClosings(p)], rung };
+    for (const f of faces) commits.set(f, c);
+  }
+  lw.uninstall();
+  F.setFrameObserver(null);
+  const l = logs();
+  const laid = laidEdges(p);
+  const lines: string[] = [];
+  let exact = 0;
+  let unclassed = 0;
+  let beyond = 0;
+  let notBlock = 0;
+  let thick = 0;
+  const seedsIn = new Map<string, number>();
+  const at2 = seeds.map((s) => I.pointLocate(p, R.GROUND, 2, s.seed));
+  for (const a of at2) if (a.on === 'face') seedsIn.set(`${String(a.level)}:${String(a.face)}`, (seedsIn.get(`${String(a.level)}:${String(a.face)}`) ?? 0) + 1);
+  const ringsAt = (level: number, f: number): any[][] => A.faceWalk(p, level, f).map((w: number[]) => w.map((hh) => ({ x: p.vertices.x[p.halfEdges.origin[hh]], y: p.vertices.y[p.halfEdges.origin[hh]] })));
+  let planted = !has('--plant-block');
+  for (const [i, s] of seeds.entries()) {
+    const c = commits.get(s.face);
+    const a = at2[i];
+    if (c === undefined || a.on !== 'face' || s.working.length < 3) { notBlock += 1; lines.push(`NO BLOCK ${s.block}`); continue; }
+    if (seedsIn.get(`${String(a.level)}:${String(a.face)}`) !== 1 || !(a.level === 2 ? c.blocks.has(a.face) : c.whole.has(a.face))) { notBlock += 1; lines.push(`NOT ITS OWN BLOCK ${s.block}: L${String(a.level)} face ${String(a.face)}`); }
+    let s9 = ringsAt(a.level, a.face);
+    let mine = laid;
+    if (!planted && H.compareBoundaries([s.working, ...s.holes], s9, M.S8S9_BOUND_SQ).cm === 0) {
+      // the planted control: the block's longest side moved 2 cm out, and no other face's edge left near to blame
+      planted = true;
+      const r = s9[0].slice();
+      let k = 0;
+      for (let j = 0; j < r.length; j += 1) if (Math.hypot(r[(j + 1) % r.length].x - r[j].x, r[(j + 1) % r.length].y - r[j].y) > Math.hypot(r[(k + 1) % r.length].x - r[k].x, r[(k + 1) % r.length].y - r[k].y)) k = j;
+      const u = r[k];
+      const w = r[(k + 1) % r.length];
+      const len = Math.hypot(w.x - u.x, w.y - u.y);
+      const off = { x: Math.round((2 * (w.y - u.y)) / len), y: Math.round((-2 * (w.x - u.x)) / len) };
+      r[k] = { x: u.x + off.x, y: u.y + off.y };
+      r[(k + 1) % r.length] = { x: w.x + off.x, y: w.y + off.y };
+      s9 = [r, ...s9.slice(1)];
+      mine = laid.filter((e: any) => e.face === s.face);
+      lines.push(`PLANTED block ${s.block}`);
+    }
+    const cmp = H.compareBoundaries([s.working, ...s.holes], s9, M.S8S9_BOUND_SQ);
+    if (cmp.cm === 0) { exact += 1; continue; }
+    if (!cmp.within) beyond += 1;
+    const causes = causesOf({ face: s.face, planned: [s.working, ...s.holes], committed: s9 }, { laid: mine, mine: c.faces, closings: c.closings }) as string[];
+    const td = thinDifference([s.working, ...s.holes], s9) as Rec;
+    if (td.thick.length > 0) thick += 1;
+    if (causes.length === 0) unclassed += 1;
+    lines.push(`NON-EXACT ${s.block} ${cmp.cm.toFixed(2)} cm, ${String(td.pieces)} piece(s), ${td.thick.length > 0 ? 'NOT THIN' : 'thin'}; read rung ${String(s.rung)}, commit rung ${String(c.rung)}: ${causes.length === 0 ? 'UNCLASSED' : causes.join('; ')}`);
+  }
+  // the faces read on different rungs within the S8 run (U-16): the read log keeps counts alone, so any second-rung read lists here
+  const plantCm = Number(arg('--plant-oracle') ?? '0');
+  const t2 = clock();
+  const v = lw.judgeAll(table, frameHa === undefined ? 300 : 100, plantCm) as Rec;
+  const per = (x: number, n: number): string => (x / Math.max(1, n)).toFixed(2);
+  console.log(`OWN ${label}: ${String(seeds.length)} seeds, exact ${String(exact)} (${(exact / seeds.length).toFixed(4)}), beyond ${String(beyond)}, not a block of its commit ${String(notBlock)}, unclassed ${String(unclassed)}, not thin ${String(thick)}; reads ${JSON.stringify(l.reads)} (S8's ${JSON.stringify(afterS8.reads)}), operations ${JSON.stringify(l.ops)}, doomed ${String(l.doomed)}; reads refused ${String(refusedReads.length)}, districts refused ${String(refusedOps.length)} of ${String(districts.length)}`);
+  for (const x of [...lines, ...refusedReads.map((q) => `REFUSED READ ${q}`), ...refusedOps.map((q) => `REFUSED DISTRICT ${q}`)]) console.log(`  ${x}`);
+  console.log(`LAYS ${label}: ${String(lw.lays)} lays, refused ${String(lw.refused)}; off X ${String(lw.offX)} (${String(lw.offXPieces)} pieces, ${String(lw.thickPieces)} not thin); S8-time lays with a finer record within attractCm ${String(lw.finerReads)} of ${String(lw.l1)} (${String(lw.finerNear)}); a lay: ${per(lw.work, lw.lays)} work units, ${per(lw.insertions, lw.lays)} insertions, ${per(lw.layVertices, lw.lays - lw.refused)} vertices against X's ${per(lw.xVertices, lw.lays - lw.refused)}; frame-side ends ${String(lw.frameSideEnds.length)}`);
+  for (const q of lw.thick) console.log(`  LAY NOT THIN AGAINST X ${String(q)}`);
+  console.log(`ORACLE ${label}: ${String(v.keys)} distinct (F, X), clean ${String(v.clean)}, ${String(v.uncapped)} of them at the uncapped 20 cm grid, unjudged ${JSON.stringify(lw.unjudged)}; widths and ends from widthMap (${((clock() - t2) / 1000).toFixed(1)} s)${plantCm === 0 ? '' : `; PLANTED X +${String(plantCm)} cm`}`);
+  for (const q of lw.takenOut) console.log(`  A LANE TAKEN OUT AGAIN ${String(q)}`);
+  for (const q of v.faults.slice(0, 10)) console.log(`  FAULT ${String(q).slice(0, 600)}`);
+  const needle = (infill.report.districts as Rec[]).flatMap((x) => x.rungs as Rec[]).filter((x) => x.why === 'needle').length;
+  const stopsUnresolved = (infill.report.districts as Rec[]).flatMap((x) => x.rungs as Rec[]).filter((x) => x.rung === 'unresolved');
+  console.log(`S8 ${label}: needle refusals ${String(needle)}; 'unresolved' rungs ${String(stopsUnresolved.length)} ${JSON.stringify(stopsUnresolved.slice(0, 5))}`);
+  need(l.reads[2] + l.reads[0] === 0, `reads off rung 1: ${JSON.stringify(l.reads)}`);
+  need(l.ops[2] + l.ops[0] + l.doomed === 0, `operations off rung 1: ${JSON.stringify(l.ops)}`);
+  need(beyond === 0 && notBlock === 0, `beyond ${String(beyond)}, not its own block ${String(notBlock)}`);
+  need(exact / seeds.length >= 0.95, `exact share ${(exact / seeds.length).toFixed(4)}`);
+  need(unclassed === 0, `unclassed non-exact blocks ${String(unclassed)}`);
+  need(refusedReads.length + refusedOps.length + stopsUnresolved.length === 0, 'refused reads, districts or unresolved rungs');
+  need(lw.finerReads === 0, `S8-time lays with a finer record near ${String(lw.finerReads)}`);
+  need(lw.thickPieces === 0, `lay against X: ${String(lw.thickPieces)} pieces not thin`);
+  const judged = v.keys + Object.values(lw.unjudged as Rec).reduce((s: number, x) => s + Number(x), 0);
+  // a read made while a lane stood that S8 took out again: no more such lanes than S8's needle refusals, each read clean on its width
+  if (lw.takenOut.length > 0) console.log(`  lanes taken out again ${String(lw.takenOutLanes.size)} (needle refusals ${String(needle)}); their reads clean on the lane's own width ${String(lw.takenOutClean)} of ${String(lw.takenOut.length)}`);
+  need(lw.takenOutLanes.size <= needle, `lanes taken out again ${String(lw.takenOutLanes.size)}, needle refusals ${String(needle)}`);
+  need(plantCm !== 0 || lw.takenOutClean === lw.takenOut.length, `a taken-out lane's read not clean ${String(lw.takenOut.length - lw.takenOutClean)}`);
+  need(v.clean === v.keys, `oracle faults ${String(v.keys - v.clean)}`);
+  need(v.keys * 2 > judged, 'the oracle VOID');
+  need(frameHa !== undefined || v.uncapped >= 300, `uncapped keys ${String(v.uncapped)}`);
+  void perFace;
+  const plantName = has('--plant-refusal') ? ' (PLANTED lay refusal)' : has('--plant-block') ? ' (PLANTED block)' : plantCm !== 0 ? ` (PLANTED oracle +${String(plantCm)} cm)` : '';
+  console.log(`VERDICT LADDER ${label}${plantName}: ${fails.length === 0 ? 'PASS' : `FAIL — ${fails.join('; ')}`}`);
+  const ev = arg('--evidence');
+  if (ev !== undefined) mkdirSync(ev, { recursive: true });
+  return fails.length === 0 ? 0 : 1;
+}
+
+main().then((rc) => { process.exitCode = rc; }, (e: unknown) => { console.error(e); process.exitCode = 2; });
+```
+     LINE 6 (A) and the extra seeds: `PLAT_S22_SEEDS=<seed> PLAT_S22_FULL=1 [PLAT_S22_WATCH=0] PLAT_S22_OUT=<dir> corepack pnpm exec vitest
+     run --maxWorkers=1 --silent=false packages/kernel/test/arr/bands/ladderfuzz.test.ts`.
+264. **DEVIATIONS AND DISCLOSURES.** (1) THE TIP CLAUSE of the thin measure (row 254). (2) `exactRead` types its refusals by catching the
+     listed messages (`exactTyped`) — the exact code has no result channel and its unit pins read the throw; `exactRegion`'s third
+     parameter `withheld` and `WithheldPixel` are line 2 (v)'s plant. (3) `ReadShadow` gained an optional `on(t, widths)`: the observer needs
+     the open transaction and the widths to lay beside a read; the served path calls it nowhere but in the guarded block. (4) The two
+     guards written inline (row 250). (5) `ladderCore` also takes no second rung where the batch's work is past its limit though `t.failed` is
+     not set: an insertion that stops at the limit returns typed without dooming the batch, and the base refuses there. (6) Line 5's
+     added 50 cm literal. (7) Reads of a lane S8 took out again are UNJUDGED in the run's final width table and judged apart on the
+     width that lane had, with their number barred by the needle refusals (row 253). (8) The faces' distances are corridorUnion's alone
+     (bandUnion has no read ladder: its faces are the band's). (9) SCRATCH MIRRORS beside the base and self-check mirrors, all under
+     /home/user/maps-scratch/waves/s22/: fold/ (line 1 alone), run/, tree2/ (snapshots of the tree the long runs read; run/ later
+     with the one-run counters of row 250 (v)), basework/ (a copy of the base mirror for probes that write a file). The base mirror was
+     only read and run. (9a) `beyond > 0` left `bars()` for the
+     fixed cases (row 256). (10) CLEAN ROOM: the brief orders the reading of docs/validation/2b-spec-2026-11-12/ and
+     docs/validation/j801-seed279-2026-11-13/, which the clean-room line of the same brief lists among the folders never opened; this seat
+     read in those two folders alone, only the files the brief names (listed in its CLEAN-ROOM row), as S18's seat did (row 177).
+265. **NOTES FOR THE SESSION.** (a) THE THIN BAR (row 252) waits for a ruling: 20 of 28 670 first-rung faces at the seed; the base has 11. (b)
+     Q90 is not closed: S23's fix line, with its three cases. (c) The seam owes kernel-boundary.allow.json's seven rows and the kerbExact.ts
+     line of M0-work.json. (d) Lines 7 and 6 ran on this tree (M0-a-02 S4 and M0-a-06 S10 not in it): `VIEW_KEYS_CLASSED` fails the build at
+     the merge if either changes OpenTx's fields. (e) `ladderRead` still reads the construction only where rung 1 refuses: at CITY no read
+     needs it, so S8's cost a cut falls to the figures of row 253. (f) THE BENT TEST OF derived.test.ts IS
+     RED AT FULL STRENGTH AT PLAT_FUZZ_SEED 2 AND 4, on the base alike (row 256): a declared red to add, or a corpus-filter line for S23.
+
+## Closing check of hardening round S22 (lane `check/M0-a-09-close-s22`, 2026-12-22 / 23 on the container's clock)
+
+Rows of the closing checker (verdict `checks/M0-a-09-s22.md`: PASS; no blocker). Each row: id, observation, suggested handling, milestone.
+
+266. **KI — LINE 3's pin (i) kills its listed mutant L2 only at some seeds.** With `quiet: true` dropped from `layOne`'s spec (the lay
+     then sets CLOSINGS), lay.test.ts is red only where the 100-network property draws a lay that logs a closing; that property has
+     no seed of its own (`fc.assert(…, { numRuns: 100 })`). Killed at PLAT_FUZZ_SEED=20261222, 7, 14; green at 1 – 6, 8 – 13, 15 – 22,
+     20261223 and one plain run (3 of 25). The fix itself is in and right (`if (spec.quiet !== true) CLOSINGS.set(p, log)`).
+     SUGGESTED: a fixed case of pin (i) — network `[{"a":7192,"b":0,"hw":30,"knots":[328,5],"ends":"round"}]`, cuts
+     `[{"e0":381,"e1":0,"t0":85,"t1":20,"hw":1,"ends":"round","pick":813},{"e0":0,"e1":0,"t0":6,"t1":52,"hw":220,"ends":"round","pick":611},{"e0":0,"e1":0,"t0":5,"t1":5,"hw":1,"ends":"round","pick":0}]`,
+     face 3 (the lay there logs a closing), and a seed of its own for the property. Round 2B-B (S23), which serves the lay; not M4.
+267. **KI — no test tells a second rung that skips `offRead`'s second look from the built one** (the checker's mutant M6b:
+     `engineRun(t, faces, { ...spec, readBy: { read: readKerb, again: false } })` as rung 2 — ladder.test.ts 9 / 9 green). In draws 1109
+     and 72 and in the run's 47 second-rung operations the second look finds its far end on the kerb and asks for no pin. The wrong
+     SOURCE is caught (M6d: offRead reading the exact read on rung 2 — red on the B-CLOSE network), so U-12's pin has teeth; and as built
+     rung 2 is `engineRun(t, faces, spec)`, the unswitched call verbatim. SUGGESTED: closing.test.ts's planted outline of 'seed 1012
+     draw 3369' (pinned first, then folded) run through the commit ladder with its first rung planted to refuse. S23.
+268. **KI — 'both rungs refuse: the construction's refusal verbatim' has no case for the READ ladder** (the checker's mutant M9:
+     `ladderRead` returning the first rung's code and detail where both refuse — ladder.test.ts and ladderfuzz's main ladder run green):
+     no read of the seed-20261112 run is refused on both rungs and no test plants one. As built: `err(r.code, r.detail)` of the
+     construction. SUGGESTED: a base-refused read (a network of `s22-rungs.json` `base.main.kerb`) with `layRefuses` planted. S23.
+269. **NOTE — `EngineSpec.refuse` (a test's plant) is read by `engineRun` in every build** (`if (spec.refuse !== undefined) return
+     rollback(…)`: in the production bundle's code part). No served caller can set it — EngineSpec is made in corridorUnion.ts and
+     bandUnion.ts alone, both unchanged — so it is inert; ruling (f)'s 'no debug hook can be forced in a production build' holds for
+     every exported hook (switch-prod.test.ts). SUGGESTED: put the plant behind the inline debug guard, or hand it through
+     `LadderPlant` to `ladderCore` alone, when S23 serves the ladder.
+270. **NOTE — line 7 (4)'s sentence 'differs from the base's only by what line 1's fold and deletion leave' cannot hold as written**:
+     lines 3 and 4 put `reads`, `quiet` and `readBy` into the engine every build runs. The production code part grows by 640 B
+     (1 760 929 → 1 761 569): `kerb` and `bandCore` gain a dead `if (false)` block, `engineRun` is bandCore's old body with
+     `spec.readBy?.again === false ||`, the `refuse` plant and a dead `if (false)`, `readOn` reads `spec.reads?.get(f)` and
+     `spec.readBy?.read ?? readKerb`, `writeOutlines` tests `spec.quiet !== true`; NONE of the round's functions is declared there.
+     For the session's binding of round 2B-B. (The names `switchedRead`, `switchedOn`, `ladderLog`, `ladderCore` stand as text in
+     the dead blocks: a text count is not 0; a declaration count is.)
+271. **NOTE (the builder's finding, row 256 / 265 (f), CONFIRMED by this seat's own runs) — the bent test of derived.test.ts is
+     red at FULL strength at PLAT_FUZZ_SEED=2 on the base and on the tree ALIKE** (`bent lanes and slits on the widened family's
+     networks …: 100 networks`, `expect(fig.failures.slice(0, 10)).toEqual([])`: the same six failure lines on both, one network —
+     ways `{"kind":"bent","a":6611,"b":6894,"x":406,"y":402,…}`, `{"kind":"bent","a":59,"b":8,"x":1083,"y":405,…,"hw":177}`; diffed:
+     identical). The oracle on X of a network whose bent way retraces its route (its ends 51 cm apart on one frame side), a class
+     the corpus filter means to drop. Red on the base: not round S22's change and none of line 8's three assertions. SUGGESTED: a
+     declared seed-dependent red of the head until S23's corpus filter reads the route (definition.ts's 'retracing route').
+272. **NOTE FOR THE SESSION (a seed-dependent red of the head, met by this check's NEAR; J264 / N-58) — testkit's
+     agreement-corridor.test.ts 'the built blocks and the bands, by attraction' is red at PLAT_FUZZ_SEED=20261223 at full
+     strength, on the base and on the tree ALIKE**: `expected 2 to be less than or equal to 1` (support.ts `verdict`: corridorUnion's
+     OWN refusals capped at 1 per 10⁴ cases). The run draws TWO lawful cases that corridorUnion refuses with `E_INVARIANT arr: a part
+     edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45)` (UNLAID_DEEP); the census line
+     `drawn 9989 (unattracted 2922 …; attracted 7067); passed 2922 + 7067; … settled {"input-refused":9,"refused-own":2}` and both
+     REFUSAL lines are identical base and tree (the test file is byte-identical; the round moved no served output). INPUT KIND:
+     LAWFUL (the judge's own arbitrary: a face-set ring and a chord, half-widths 600 and 543). VERDICT: MAKE-IT-SUCCEED — not this
+     round's (no-shift); until then a declared seed-dependent red beside Q211 / Q212. Replay: `PLAT_FUZZ_SEED=20261223 corepack
+     pnpm exec vitest run --maxWorkers=1 --silent=false packages/testkit/test/kernel/arr-bands/agreement-corridor.test.ts -t 'the
+     built blocks and the bands, by attraction'` (about 8 minutes). The two inputs, whole:
+     `{"ring":[{"x":217978,"y":-119915},{"x":233486,"y":-108893},{"x":230676,"y":-110541},{"x":227908,"y":-112224},{"x":225222,"y":-113975},{"x":220231,"y":-117799},{"x":222653,"y":-115825},{"x":228374,"y":-107825},{"x":223262,"y":-106970},{"x":218150,"y":-106497},{"x":213039,"y":-106500},{"x":207928,"y":-106981},{"x":202817,"y":-107843},{"x":197706,"y":-108918},{"x":199137,"y":-112924},{"x":200504,"y":-116945},{"x":201754,"y":-120995},{"x":202853,"y":-125082},{"x":203785,"y":-129211},{"x":204566,"y":-133377},{"x":205230,"y":-137572},{"x":212329,"y":-127196},{"x":210800,"y":-129921},{"x":209419,"y":-132769},{"x":208154,"y":-135716},{"x":214027,"y":-124614},{"x":206971,"y":-138732},{"x":205830,"y":-141783},{"x":215909,"y":-122185}],"chord":[{"x":240647,"y":-119239},{"x":190545,"y":-129041}],"hw":600,"role":"way","key":{"layer":"ground","part":0},"source":"faceSet-curved+chord"}`
+     `{"ring":[{"x":-229299,"y":238884},{"x":-229443,"y":239014},{"x":-229567,"y":239096},{"x":-229671,"y":239132},{"x":-229756,"y":239121},{"x":-229820,"y":239063},{"x":-229864,"y":238958},{"x":-229889,"y":238805},{"x":-229893,"y":238606},{"x":-229510,"y":223077},{"x":-229489,"y":222806},{"x":-229440,"y":222590},{"x":-229364,"y":222431},{"x":-229261,"y":222328},{"x":-229130,"y":222281},{"x":-228971,"y":222290},{"x":-228786,"y":222356},{"x":-219455,"y":226718},{"x":-219062,"y":226952},{"x":-218802,"y":227223},{"x":-218677,"y":227532},{"x":-218685,"y":227877},{"x":-218828,"y":228260},{"x":-219104,"y":228680},{"x":-219515,"y":229137}],"chord":[{"x":-226002,"y":220326},{"x":-222568,"y":241087}],"hw":543,"role":"way","key":{"layer":"ground","part":0},"source":"faceSet-round-joined+chord"}`
+     Whether the ladder (S23) commits them was not measured here.
+273. **KI — the runner of line 6 (B) judges the reads 'of a lane taken out again' on the half-width THE READ carries** (watch.ts
+     `judgeAll`: `goneOf` puts every read whose spine half-width differs from the run's final width table into `apart`, judged
+     with `was = c.spines`), held only by a count (`takenOutLanes.size <= needle`): 1 read at fusion 3 (face 370, way
+     3nedfkxz6d5ym, half-width 158.01), 2 at integrated 2 (faces 12, 113), 2 at integrated 4 (faces 527, 969); needle refusals 1,
+     2, 2. The line's R-7 clause ('never from the read') is not met for these five reads of about 7 000 keys. The reason is sound
+     (S8's needle rule cuts a lane, reads a child, undoes it and tries the same id at another width: the end table has no truth
+     for the earlier read), but a read carrying a WRONG width would fall into the same class. SUGGESTED: the lane's width at read
+     time from the stage's own rung record (or the lane's id matched with the needle rung's id), S23's runner.
+274. **DISCLOSED — the machine id changed during this check**: the first seat's machine check printed `linux:Intel(R) Xeon(R)
+     Processor @ 2.10GHz:4cpu:16gib` (the brief's); after the container's restart of 2026-12-23 01:33 the same call prints `… @
+     2.30GHz:4cpu:16gib` (the same kind, cores, memory and scratch volume). The lane went on under the workflow's re-entry text
+     ('the same machine'); no figure of the check is a timing. At re-entry 2 (02:51) the brief as rendered
+     names the 2.30GHz id and the check prints it.

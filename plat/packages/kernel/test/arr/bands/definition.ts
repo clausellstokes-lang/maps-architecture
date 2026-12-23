@@ -1,9 +1,9 @@
 // THE DEFINITION ORACLE of M0-a-09's hardening round S18 (line 6): §3.7's kerb judged from its definition alone —
 // "kerb(F) = F − ⋃ buffer(spineᵢ, half-widthᵢ) … round joins … square ends where declared", with round S15's end rule
 // (an end on another chain's line stops flat on the line through the end square to its last segment, unless another
-// chain of the same role also ends there; an end on the frame keeps its declared end). Written here from those words and
+// chain of the same role also ends there; an end on level-0 content alone — the frame, a shore — keeps its declared end). Written here from those words and
 // from nothing of the code under test: it never calls readFace, readSpine, junctionEnd, reaches, straightRun, spineParts,
-// kerbParts, capped, bufferParts or kerbExact.ts — only two constants of the kernel are read (HOT_PIXEL_CM, SAGITTA_CM).
+// kerbParts, capped, bufferParts or exactRegion — only two constants of the kernel are read (HOT_PIXEL_CM, SAGITTA_CM).
 //
 // ITS TRUTH is the test's own insertion record (refute-s18-r2 S18R-2): each chain's PLACED points (what insertChain
 // placed, read from the arena right after the insertion), the half-width the test gave it (a scalar, or two knots at its
@@ -70,6 +70,8 @@ export interface TruthChain {
   /** Its half-width: a scalar, two knots at its two ends (linear by arc length), or null (no width: no buffer). */
   readonly hw: number | readonly [number, number] | null;
   readonly ends: 'round' | 'square';
+  /** Its rows are of level 0 alone (a shore, the frame's content): no line that ends another chain (the end rule). */
+  readonly coarse?: boolean;
   /** Its ends' junction-ness (`endsOf`): a junction end stops flat. */
   readonly junction: readonly [boolean, boolean];
 }
@@ -118,7 +120,10 @@ export function toRings(rings: readonly (readonly XY[])[], q: XY): number {
 /**
  * The END RULE (round S15's, from the test's record): per chain, per open end, is it a junction end — another chain's
  * line passes through the end point (it lies on that chain's route within HOT_PIXEL_CM, not at one of its own open ends)
- * while no other chain of the same role ends there? An end on the frame (`onFrame`) keeps its declared end.
+ * while no other chain of the same role ends there? THE FRAME CLAUSE (round S22, the session's ruling (g), Q178 (b)): an
+ * end on the frame (`onFrame`) keeps its declared end only where no other chain's LEVEL-1 line passes it — a way laid along
+ * the frame is a line like any other, and the end on it is flat (kerb.ts `junctionEnd`); a chain of level-0 rows alone
+ * (`coarse`: a shore, the frame's own content) is no such line anywhere.
  */
 export function endsOf(chains: readonly Omit<TruthChain, 'junction'>[], onFrame: (q: XY) => boolean): TruthChain[] {
   const near = (a: XY, b: XY): boolean => Math.hypot(a.x - b.x, a.y - b.y) <= HOT_PIXEL_CM;
@@ -126,17 +131,18 @@ export function endsOf(chains: readonly Omit<TruthChain, 'junction'>[], onFrame:
   const routeOf = (c: Omit<TruthChain, 'junction'>): readonly XY[] => c.route ?? c.points;
   return chains.map((c) => {
     const flag = (q: XY): boolean => {
-      if (c.closed || onFrame(q)) return false;
+      if (c.closed) return false;
       let passes = false;
       for (const o of chains) {
-        if (o === c) continue;
+        if (o === c || o.coarse === true) continue;
         if (endsAt(o, q)) {
           if (o.role === c.role) return false;
           continue;
         }
         if (toPolyline(q, routeOf(o), o.closed) <= HOT_PIXEL_CM) passes = true;
       }
-      return passes;
+      const capped = onFrame(q) && !passes;
+      return passes && !capped;
     };
     const junction: [boolean, boolean] = c.closed ? [false, false] : [flag(c.points[0]), flag(c.points[c.points.length - 1])];
     return { ...c, junction };
@@ -395,15 +401,15 @@ export function judge(F: readonly (readonly XY[])[], chains: readonly TruthChain
 // step max(GRID_CM, √(area ⁄ CAP_SAMPLES))). It imports nothing of arr/ beyond the two constants above.
 // A face is UNJUDGED — never a pass, never a fault — where: a widths answer is not a scalar ('profile reading'); an
 // incident chain's rows do not walk as one run ('not one run'), or walk as one only by passing a vertex twice
-// ('retracing route'); the arena has no frame ring ('unreadable frame'); or an incident chain ends on the frame ring
-// where another chain's level-1 row runs along the frame through that end ('frame-side end': the end rule the session
-// has not ruled — `endsOf` keeps the declared end there, the construction's junction rule makes it flat).
+// ('retracing route'); or the arena has no frame ring ('unreadable frame'). An incident chain that ends on the frame ring
+// where another chain's level-1 row runs along the frame through that end — unjudged until round S22 — is judged by the
+// ruled end rule (`endsOf`'s frame clause: the end is flat) and named in the truth (`frameSideEnds`).
 
 /** The samples per face the arena form judges at most (the step grows above GRID_CM to keep under it). */
 export const CAP_SAMPLES = 4000;
 
 /** Why the arena form leaves a face unjudged. */
-export type Unjudged = 'profile reading' | 'frame-side end' | 'retracing route' | 'not one run' | 'unreadable frame';
+export type Unjudged = 'profile reading' | 'retracing route' | 'not one run' | 'unreadable frame';
 
 /** A chain as the caller's widths read it (SpineWidths' shape, typed here so this module imports nothing of arr/). */
 export type ArenaWidths = (chain: { readonly role: string; readonly entity: string }) => { readonly halfWidthCm: unknown; readonly ends?: 'round' | 'square' } | null | undefined;
@@ -414,6 +420,8 @@ export interface ArenaTruth {
   readonly F: XY[][];
   /** The chains incident to F, with their junction ends. */
   readonly chains: TruthChain[];
+  /** The incident chains' ends on the frame ring that another chain's level-1 row passes (round S22: flat, reported). */
+  readonly frameSideEnds: string[];
   /** The sample step and F's area (cm²). */
   readonly step: number;
   readonly area: number;
@@ -461,6 +469,12 @@ function chainKeysOn(p: Plat, h: number): Map<string, { kind: number; entity: nu
     out.set(`${name}:${idOf(p, p.roles.entity[r])}`, { kind: p.roles.kind[r], entity: p.roles.entity[r] });
   }
   return out;
+}
+
+/** Is the chain's row on the edge of half-edge h of level 0 (a chain's rows share their level)? */
+function isCoarse(p: Plat, key: string, h: number): boolean {
+  for (const r of edgeRows(p, h)) if (p.roles.ordinal[r] === 0 && `${roleInfo(p.roles.kind[r]).name}:${idOf(p, p.roles.entity[r])}` === key) return p.roles.level[r] === 0;
+  return false;
 }
 
 /** One chain walked from the arena: its route vertices in order and closedness, or why it does not walk as one run. */
@@ -561,6 +575,7 @@ export function truthOfFace(p: Plat, face: FaceId, widths: ArenaWidths): { ok: t
   };
   const chains: Omit<TruthChain, 'junction'>[] = [];
   const frameAt = new Map<string, boolean>();
+  const frameSideEnds = new Set<string>();
   const context = new Map<string, number>();
   for (const k of [...incident.keys()].sort()) {
     const w = walkOf(k, incident.get(k) as number);
@@ -575,7 +590,7 @@ export function truthOfFace(p: Plat, face: FaceId, widths: ArenaWidths): { ok: t
       hw = ans.halfWidthCm > 0 ? ans.halfWidthCm : null;
     }
     const pts = w.verts.map(xy);
-    chains.push({ key: k, role, points: pts, route: pts, closed: w.closed, hw, ends: ans?.ends ?? 'round' });
+    chains.push({ key: k, role, points: pts, route: pts, closed: w.closed, hw, ends: ans?.ends ?? 'round', coarse: isCoarse(p, k, incident.get(k) as number) });
     if (!w.closed) {
       for (const v of [w.verts[0], w.verts[w.verts.length - 1]]) {
         const fr = onFrameRing(p, v);
@@ -586,7 +601,7 @@ export function truthOfFace(p: Plat, face: FaceId, widths: ArenaWidths): { ok: t
           for (const [k2] of on) {
             if (k2 === k) continue;
             // THE FRAME-SIDE END: another chain's level-1 row runs along the frame through this end
-            if (fr && p.halfEdges.level[g >> 1] === 0 && edgeRows(p, g).some((r) => roleInfo(p.roles.kind[r]).name === 'margin')) return { ok: false, unjudged: 'frame-side end', detail: `${k}: its end (${String(X[v])}, ${String(Y[v])}) on the frame, ${k2} along the frame through it` };
+            if (fr && !isCoarse(p, k2, g) && p.halfEdges.level[g >> 1] === 0 && edgeRows(p, g).some((r) => roleInfo(p.roles.kind[r]).name === 'margin')) frameSideEnds.add(`${k}: its end (${String(X[v])}, ${String(Y[v])}) on the frame, ${k2} along the frame through it`);
             if (!incident.has(k2) && !context.has(k2)) context.set(k2, g);
           }
         }
@@ -599,14 +614,14 @@ export function truthOfFace(p: Plat, face: FaceId, widths: ArenaWidths): { ok: t
     if (!w.ok) continue;
     const sep = k.indexOf(':');
     const pts = w.verts.map(xy);
-    ctx.push({ key: k, role: k.slice(0, sep), points: pts, route: pts, closed: w.closed, hw: null, ends: 'round' });
+    ctx.push({ key: k, role: k.slice(0, sep), points: pts, route: pts, closed: w.closed, hw: null, ends: 'round', coarse: isCoarse(p, k, context.get(k) as number) });
   }
   const all = endsOf([...chains, ...ctx], (q) => frameAt.get(`${String(q.x)},${String(q.y)}`) ?? false);
   const truth = all.slice(0, chains.length);
   let area = 0;
   for (const r of F) for (let i = 0; i < r.length; i += 1) area += r[i].x * r[(i + 1) % r.length].y - r[(i + 1) % r.length].x * r[i].y;
   area = Math.abs(area) / 2;
-  return { ok: true, value: { F, chains: truth, step: Math.max(GRID_CM, Math.sqrt(area / CAP_SAMPLES)), area } };
+  return { ok: true, value: { F, chains: truth, frameSideEnds: [...frameSideEnds], step: Math.max(GRID_CM, Math.sqrt(area / CAP_SAMPLES)), area } };
 }
 
 /** A uniform grid of boxes: the items whose box lies within r of a point. */

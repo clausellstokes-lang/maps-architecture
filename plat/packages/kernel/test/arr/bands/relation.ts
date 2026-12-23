@@ -15,8 +15,7 @@
 // (`arbitrateLocal`), an X-RIGHT read by what the construction did there (`xRightBy`). J785 (1) withdrew the CITY
 // no-move reading (`servedOfRead`'s NO-MOVE, `relateRead`'s `cityMoved`) at CITY and at the test size; the corpus keeps it.
 // It loads in a plain tsx process: it imports definition.ts (whose simpleRing is simple.ts's) and the kernel's sources.
-import { DRY_MOVE_CM, kerbParts, type Spine } from '../../../src/arr/kerb.js';
-import { exactRegion, type ExactKeyContent } from '../../../src/arr/kerbExact.js';
+import { DRY_MOVE_CM, exactRegion, kerbParts, type ExactKeyContent, type Spine } from '../../../src/arr/kerb.js';
 import { HOT_PIXEL_CM } from '../../../src/index/index.js';
 import type { KernelResult } from '../../../src/num/index.js';
 import type { LatticePoint } from '../../../src/types/index.js';

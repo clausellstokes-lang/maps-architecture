@@ -1,0 +1,57 @@
+{
+  "schema": "plat-landed-record/1",
+  "item": "build-M0-a-09-s22-notes",
+  "lane": "build/M0-a-09-fix-s22",
+  "lanes": ["build/M0-a-09-fix-s22"],
+  "wave": "flow-7",
+  "snapshotTaken": "2026-10-04T20:46:52.985Z",
+  "date": "2026-12-23T03:02:37.412Z",
+  "ownsSource": "declared",
+  "owns": ["plat/docs/build/checks/M0-a-09-notes.md", "plat/docs/build/checks/M0-a-09-s22-evidence/absent-fusion1.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/absent-fusion2.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/absent-fusion3.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/absent-integrated1.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/absent-integrated2.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/absent-integrated4.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/bent-retracing.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-census.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-1012-ladder.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-1012-unswitched.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261011-ladder.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261011-unswitched.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261112-ladder.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261112-unswitched.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-widened-20261112-ladder.json", "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-widened-20261112-unswitched.json", "plat/docs/build/checks/M0-a-09-s22-evidence/control-block.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/control-oracle.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/control-refusal.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/kernel-boundary-rows.json", "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-fusion1.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-fusion2.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-fusion3.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-integrated1.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-integrated2.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-integrated4.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/second-rungs-first-operations.txt", "plat/docs/build/checks/M0-a-09-s22-evidence/zz-noshift.test.ts.txt"],
+  "counts": { "created": 29, "changed": 0, "unchanged": 0, "deleted": 0 },
+  "files": [
+    { "path": "plat/docs/build/checks/M0-a-09-notes.md", "status": "created", "sha256": "807db25f7a09aa45227c01f3c636807138d85fd0ff5754decbbed03ca9ef0ce2", "size": 441981 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/absent-fusion1.txt", "status": "created", "sha256": "6434aa8c57185be4d50d2a141b27da3ebb325c5da4a31f62f7167ba722819e89", "size": 1074 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/absent-fusion2.txt", "status": "created", "sha256": "0baed20037df18c5175f63b97ee476edbf085bca99b491d43a267865c44a606b", "size": 1054 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/absent-fusion3.txt", "status": "created", "sha256": "7b6c67d1fb399500e705d3429441726193f9cdae6861f30401aadabecc574f8f", "size": 1467 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/absent-integrated1.txt", "status": "created", "sha256": "08f1102ad8ae3a4058eca88af10d4695ca1d613453d0c024c5e2eb0f305f81ef", "size": 1079 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/absent-integrated2.txt", "status": "created", "sha256": "00380d766f9d0cd8f7a1878e53f91ad9ca5609879803875e9fe41c7ca053533a", "size": 1071 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/absent-integrated4.txt", "status": "created", "sha256": "2d0e8718601241d539b24a70aa0dc8dea325ba5c2a255421a482e1bf5f81acc6", "size": 1045 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bent-retracing.json", "status": "created", "sha256": "4702b74a371523576c74801c586a7008eb8f57eba869529306c36d864a497593", "size": 7208 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-census.txt", "status": "created", "sha256": "b1dadc7e3503f0522fb7a2ff646d13c4ebe637d5a415589e514d61ab167c3f6c", "size": 2274 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-1012-ladder.json", "status": "created", "sha256": "f17b260c3d3dce17107101814bea0e345ac9b1c02d75f614ec50c0a30399b83a", "size": 31592 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-1012-unswitched.json", "status": "created", "sha256": "0cfd5088475b68ea23da6b44a5ca82b137bb65360b9c4480786de4202a4c02a7", "size": 18890 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261011-ladder.json", "status": "created", "sha256": "a98a19966c8205c1e361e219a5db313e20c4f2a8318ae769ab6a5bafc770ca61", "size": 40741 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261011-unswitched.json", "status": "created", "sha256": "0c77fd521fde120a80e710e97ec31e0ff7c44381878694c04a480c4d90d50677", "size": 21505 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261112-ladder.json", "status": "created", "sha256": "4f6357ae6c4706c2706cefc324664d4734cf633040942b288d31c139bcbf396e", "size": 44424 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-main-20261112-unswitched.json", "status": "created", "sha256": "43c29a6014952b0a430a58ee2c4a33925182aa5cb7402b284cc619b7d0dd0471", "size": 24258 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-widened-20261112-ladder.json", "status": "created", "sha256": "19e6ae36f7c6d1f630bafceb8656e7a1a34fff8e5f940e81582b94d755f57590", "size": 8170 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/bfuzz-widened-20261112-unswitched.json", "status": "created", "sha256": "1bceee8367b6ccea3aec4a046192bc5c4ced70c01954c78289961fad8e715e46", "size": 24525 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/control-block.txt", "status": "created", "sha256": "b6642c0bd13ae999b8c05df59298640c467fcb73069423e326489b9409028787", "size": 1846 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/control-oracle.txt", "status": "created", "sha256": "33c8c29d127afa1bf0b7c9a2a048b768d13a238f0a12feec0895c476769dfa3e", "size": 7736 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/control-refusal.txt", "status": "created", "sha256": "7863433575acf8feccdb1fe4e78e322faeef0c69480fb7547a79864094b199c9", "size": 1845 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/kernel-boundary-rows.json", "status": "created", "sha256": "a6f3642e5f2343e7957d9a2ff022fe5447bc0c4192234e3f27e61e32809d61ae", "size": 1305 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-fusion1.txt", "status": "created", "sha256": "b09a0892461550d5a979a041e47735de0115976d367125c9b4773262481c996b", "size": 2281 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-fusion2.txt", "status": "created", "sha256": "a9327274bb1f24b32af4d5a6abf2bd161f0ce3005c5b4a5a47f5e0ed72091400", "size": 1391 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-fusion3.txt", "status": "created", "sha256": "0a4aa32e7e81eac929014cdcc3432d312898f37be11c4c586b6b843c9b2e2d81", "size": 2125 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-integrated1.txt", "status": "created", "sha256": "5c455bcfe6714595caf252cdb070c81193ad7895f52c974448d8c69750de35f0", "size": 2296 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-integrated2.txt", "status": "created", "sha256": "7d94d8509503ffaff12874c27a8920cc3db2ee6d2bb6076e6520b601146748e2", "size": 1719 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/ladder-integrated4.txt", "status": "created", "sha256": "9608d3932b943a39d95263641b330d3cf482272fd809d5035bd86f9de27354f5", "size": 1945 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/second-rungs-first-operations.txt", "status": "created", "sha256": "d3018ee19324b587319bc82d5bb03685bd2662a9378428f19438d4a1d7f85d70", "size": 2179 },
+    { "path": "plat/docs/build/checks/M0-a-09-s22-evidence/zz-noshift.test.ts.txt", "status": "created", "sha256": "f028c7d925c9e52ee395fa14fe8d59b01349678f3ed9646814320c6185f44e05", "size": 4998 }
+  ],
+  "appends": [
+    {
+      "file": "plat/CLEAN-ROOM.md",
+      "ids": ["L-0937"],
+      "lines": ["aa8e6d1695afb35e"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
+    },
+    {
+      "file": "plat/docs/build/choices.md",
+      "ids": ["C-0555"],
+      "lines": ["7ecb7988bc7bd91b"],
+      "removed": []
+    }
+  ]
+}
