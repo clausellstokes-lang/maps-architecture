@@ -637,6 +637,17 @@
    "lanes": [
     "build/M0-c-01-fix-s9"
    ]
+  },
+  {
+   "letter": "GK",
+   "session": "session_01FE9mEwZTF7z647qP7ANztF",
+   "branch": "wip/child-c03s6",
+   "created": "2026-12-23T10:44Z",
+   "round": "M0-c-03 S6 (Q274, Q275: the first wall's water gates keep their records at S4; a street that passes itself or comes back to a held point; six lines; bound J879 @ da7db6ea, this seat's own branch; checker fable; a further round is s8)",
+   "lanes": [
+    "build/M0-c-03-fix-s6",
+    "check/M0-c-03-close-s6"
+   ]
   }
  ],
  "runs": [

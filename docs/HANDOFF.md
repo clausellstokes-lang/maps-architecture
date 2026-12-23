@@ -20,6 +20,7 @@
 | GH | session_01FE9mEx43T15XD4LymYxxaG | `wip/child-wall-reader` | seams-5 stands (wip/child-wall-reader @ 8b1e7817; four files, seams-5.md says which round takes which). NOW seams-4 (b), the switch of the rings with the tests that need two walls |
 | GI | session_01FE9mEwKLw4Mur7CMDnQEfJ | `wip/child-kernel-reader` | READER of the kernel's next orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 (18 edits) and S22 (10) are read; now M0-a-13 S4 and M0-a-06 S13, then the draft of M0-a-07 S5 (Q298) |
 | GJ | session_01FE9mEtSRV4kgnWYY121hxC | `wip/child-c01s9` | M0-c-01 S9, first link of the wall chain (BUILDONLY; base wip/wall-group @ bc285321) |
+| GK | session_01FE9mEwZTF7z647qP7ANztF | `wip/child-c03s6` | M0-c-03 S6 (Q274, Q275: the first wall's water gates keep their records at S4; a street that passes itself or comes back to a held point; six lines; bound J879 @ da7db6ea, this seat's own branch; checker fable; a further round is s8) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 
