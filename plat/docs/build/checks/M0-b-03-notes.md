@@ -465,3 +465,132 @@ district refusals 0. **Timing** (Q70, KI-12): none taken; the seam adds one comp
 
 **The closing check's other rows (S7-1 – S7-6).** Not this round's lines (none a blocker). S7-4 and S7-6 ask for a
 restatement in the next round's row; C-0427 (4) restates both.
+
+## Hardening round S9 — the builder's notes (lane `build/M0-b-03-fix-s9`, 2026-12-23)
+
+The session's hardening round S9 of M0-b-03 (J237 (2), J238, J567; J832), the third leg of the merged round M0-x-04 S4 →
+M0-b-02 S3 → M0-b-03 S9: queue rows Q39 (the fabric half, RL3), Q108 (the fabric half, RL7), Q199, Q102 with Q117's two
+(i) cases (RL6), Q109, Q92 (a) and Q176 (b). Sources changed: `bentCutFabric.ts`, `ladder.ts`, `portals.ts`; `index.ts`
+and every barrel untouched. Choices row C-0526.
+
+| line | outcome | the change | pin (red without it) |
+|---|---|---|---|
+| **1 — Q39** S8's batches past the runner's door | **FIXED + PINNED** | `partition` sends the district batch through `sc.batch` when the stage's context carries the runner's door (`FabricStageContext.batch`, an optional member of the type), else to `k.tx` as before; the door takes the batch's own `workLimit` and charges it under `cut.kernelCalls`; a refusal restores the width map on both ways | `batchDoor.test.ts` (new, 6 tests; the two-district fixture under the runner's `run`): with a floor for `block` the row reads pass, count 2 = the committed batches; with a floor no face meets both districts are refused `E_BELOW_MIN_AREA`, nothing committed, the row reads failed, count 2 (x-02 note 32); door and façade give equal output, root and stage roots, S8's faces alone carrying S8's rank; the batch's own limit passed is two counted hits; the base run flat 1; a door that runs the callback and refuses leaves the width map entry for entry |
+| **2 — Q108** (a) the distance past the vertex; (b) the ladder's own-gap rounding | **FIXED + PINNED** | (a) `spinePortals` writes `pastCm`, `at` stays the vertex; `slideEnd` and `tipInPortalGap` (ladder.ts) read M0-b-02's `portalReach`; (b) `slideEnd` tests an edge against the other gaps only (C-0406 (3)). `portalGapBreach` and the stage-end row untouched | `sharedVertex.test.ts`: the five cases re-recorded on the rule — the distance from the end TO THE PORTAL, through V, is the gap within 2 cm for an end that slid and never less for any; the tip 970 cm along with `pastCm` 44 free, refused without it; a portal 990 cm past V: an end planned 5 cm before V slides to 28 cm, S8 lays no lane at V (seeds 7, 13) and the row holds; 600 straight cuts beside a portal 76 – 81 m along a sloped spine all take the nearer edge |
+| **3 — Q199** a refused kerb read taken for no needle | **FIXED + PINNED** | the cut is refused under its own cause, `kerb-unread`, the lane taken out, the ladder going on; the abandonment names it. A deep block's own spine goes through the same function: its block then keeps a court, as for any refused spine (0 cases on the registered seeds). Test-side fault `needleReadFailsAt` | `needle.test.ts`: the needle wedge with the second read refused — one rung line differs, by its cause; records, L1 digest, ways, widths equal the fault-free run's; with `takeOutFails` the district is refused `E_INVARIANT` with the cause in its text |
+| **4 — Q102, Q117 (i)** a split child in two parts, one seed | **FIXED + PINNED** | `partSeeds(rings, parent, floor = LATTICE.attractCm)`: the pole of every component of the child's kerb inside the block's at the cut, the largest first, none thinner than 26 cm; `kerbSeeds` reads the kerb once (the one `const kr = kerb(o, face, …)` of the file) and `makeBlock` records them all; `kerbSeed` is its first. Both exported by path only | `partSeeds.test.ts` (new, 5 tests): the hand face at seed 263 — three seeds, each part of a child's kerb inside the block holding exactly one; hand rings: crumbs of 1 × 200 and 5 × 33 cm none, another block's part none, two parts both, the larger first. `splitSeeds.test.ts`'s `noParentPart` cases stay |
+| **4 — Q109** the recount | **DONE (text)** | seedless parts of split children on the 16 CITY derivations: four before (fusion 25 `block:ebxh7bh5a96d2` 172 m² and `block:9gc9nk37y8egh` 47 m², fusion 6 `block:dqhgx522t7094` 29 m², integrated 38 `block:4wrpx01r22ktq` 200 m²), **0 after**; components under the floor 0 before and after on the served read; no split child lost its last seed. C-0426 (13) now reads: *seen on integrated CITY 5 before round S7; four on the 16 CITY derivations before round S9; 0 after it* | — |
+| **5 — Q92 (a)** does a holed face with a refused plan end its ladder? | **PINNED; one FINDING FIXED** | yes: over this seat's own draw every such face ended cut, slit or court (below). The finding: a face left `unresolved` for another reason — see "The finding" | `holedStars.test.ts` (new, 3 tests): eleven stars under both contexts, `planCut` seen through `vi.mock`; star 281 by a test of its own |
+| **6 — Q176 (b)** the order `LiveIndex.relevant` hands over | **PINNED, no source change** | — | `live-subset.test.ts` (P-c): every one-record mint's list equals the first-reach order, worked out in the test from the live list as it stands at that call (the same run under `wholeLiveMint`), entry by entry; a fifth case, survivors with the next address held by a stranger, gives lists with an entry on each chain ALONE, which tell the chain that leads |
+
+**The finding of LINE 5 (rule (4): shown, made to succeed).** Star 281 of this seat's draw, under the MFCG preset: a slit
+onto the hole and one cut leave a face lying round the slit like a C, 8 812 m², above rung (d)'s bound (8 502 m²). Rungs
+(a) and (b) are refused `kerb-arrival` (they end on the district's bound, no spine there, not square); every foot of the
+slide on the longest run leaves a child under the floor's width; none is refused for its arrival, so C-0426 (2)'s squared
+ends had nothing to square, and the face stood `unresolved`. On the base too. Fix: when the slide and its squared feet
+leave a face above the bound uncut, rung (b)'s cut and then rung (a)'s, refused only for their arrival, are tried ending
+square by the same `squaredFarEnd`. Only a face that would otherwise stand unresolved reaches this, so nothing the ladder
+settles today moves (0 such faces on every registered family).
+
+**REPORTED for the session's ruling, not built — the judge reads a landing on a doubled ring edge on the wrong walk half the
+time.** A slit lane, or an antenna, is walked twice by its face's L1 ring. `judge` (ladder.ts) takes the first nearest
+edge, so a cut landing on one from the other side is judged with its children's rings swapped across it: lawful cuts
+refused `width`, and unlawful ones passed on to the kernel, which refuses them `floor` and takes the lane out again (2
+calls each). It fails safe — the floor is read again on the real children — but it costs cuts and calls: star 340 (MFCG)
+took 87 kernel calls on one face, star 281 19, against F-CUT's 6 (the registered F-CUT faces stay within the bar). Reading
+the edge with the cut on its left (a 15-line helper, tried in a mirror as vJ) brings both to 1 call. It moves output:
+flat 1 – 6 and river 1 – 3 (900 ha) identical, fusion CITY 25 from 1 141 to 1 142 lanes, integrated CITY 20 from 1 396 to
+1 394 lanes and 1 314 to 1 311 blocks. LINE 5 asks for no shift and nothing is left refused by it, so it is left as it is
+and routed: a row for this item's next round, with a declared shift.
+
+**DECLARED SHIFTS.** (a) LINE 1: S8's L1 faces carry S8's rank, 5, where they inherited S6's 4 (flat 1: L1 ranks
+`{0:1, 1:1, 3:14, 4:185}` → `{0:1, 1:1, 3:14, 4:15, 5:170}`); no root or stage root moves, a saved arena's bytes do.
+(b) `stages[S8].work['cut.kernelCalls']` is the batches' charged kernel work (flat 1, 2, river 1, 2: 0 → 11 203, 10 832,
+11 369, 12 712); it is NOT in the unit the law is fitted in — the district report's `work.kernelCalls` stays the count of
+cuts — and a hit is reported against `districtTxLimit`. (c) A work-limit hit of S8 is now counted. (d) An S8 commit's
+kernel warnings are counted in `kernel.warnings` (0 on the measured runs) and `RunOptions.observe` sees S8's commits. With
+no floor injected the block-floor count stays 0: the kernel evaluates no such row. (e) LINE 2, on the integrated CITY runs
+alone (a fusion run has no seam): table below. (f) LINE 4: the infill record's seeds of the four blocks above.
+
+| CITY integrated | lanes | blocks | what moves |
+|---|---|---|---|
+| 1 | 1 376 → 1 377 | 1 299 → 1 298 | roots, records |
+| 3 | 1 356 = 1 356 | 1 300 = 1 300 | roots, records (one slide shorter) |
+| 4 | 1 373 → 1 375 | 1 310 = 1 310 | roots, records |
+| 20 | 1 396 = 1 396 | 1 314 = 1 314 | roots, records |
+| 38 | 1 381 → 1 379 | 1 310 → 1 308 | roots, records |
+| 2, 5, 23 | equal | equal | roots and records equal; one deep spine's refusal line, `none` → `width` |
+| 6 | equal | equal | nothing |
+
+Fusion CITY 1 – 6 and 25: roots, lanes, blocks and rungs identical; the seeds of 25's two blocks and of 6's one. Flat, river W
+and river N × seeds 1 – 6 (900 ha, 30 ha walled): everything identical but S8's entry of the report and the ranks.
+
+**The refusal census (J264, N-58), before → after.** Before = the tree before the round's first edit, in a mirror
+(`waves/b03-s9-work/base`), M0-a-05's router files in it; after = the round's sources; probe `probe/census.mts`, one record per
+run in `before/` and `after-vF/`.
+
+* 16 CITY derivations (integrated 1 – 6, 20, 23, 38; fusion 1 – 6, 25; 19 084 → 19 081 blocks, 2 296 → 2 300 split) and 18
+  base runs (flat, river W, river N × 1 – 6): stage refusals 0 → 0, districts refused 0 → 0, `unresolved` 0 → 0, the
+  seam-portals row failed 0 → 0, `portal-gap` and `portal-two-portals` 0 → 0, `needle` 61 → 61, `floor` 3 → 3,
+  `kerb-unread` – → 0. The harness's reading: S8 ≡ S9 beyond 0 → 0, `driftBeyond` 4 → 0 (fusion 25, integrated 38),
+  `driftSeedless` 2 → 0 (fusion 25, fusion 6), S9 refused and kerb reads refused 0 → 0.
+* `bench bentcut` (seed 1; F-CUT 20 000 faces, 1 000 whole districts, 500 signature faces, T34-1 on 10 000 draws): the two
+  reports equal but for their times; `unresolved` 0 → 0, ≤ 5 kernel calls, every bar holds.
+* This seat's holed stars (1 000 stars × two contexts, a family of no register): faces with a hole refused `flatten` 65
+  (18 cut, 27 slit, 20 court), `far run` 227 (54 cut, 154 slit, 19 court); `unresolved` **1 → 0**; districts refused 0 → 0.
+  Input LAWFUL, verdict MAKE-IT-SUCCEED, done. More than 6 kernel calls on one face: stars 47, 281, 340, 799 and 985, all
+  under MFCG, before and after (the REPORTED row above).
+
+**Self-check (J183).** One mirror, `/home/user/maps-scratch/waves/selfcheck-build-M0-b-03-fix-s9/plat` (`cp -a`; no link out of
+it; `@plat/kernel` resolves inside it; removed). `b03-s9-work/mutants.py` restores the five sources and both test folders
+from the tree, compared, before each mutant, and runs the pin's file at one worker, `--bail=1`; L2-M6
+and L4 were run again after `partSeeds`' own-part test was simplified and the 990 cm case added. L6-M2 SURVIVED its first run
+(in every case of (P-c) each listed entry stood on the `~k` chain, so leading with that chain's entries changed no list); the
+fifth case was added for it, and L6-M1 – M3 were run on the final test. Control: the item's two folders, 207 / 207.
+
+| mutant | the fault | first red |
+|---|---|---|
+| L1-M1 | the door never taken | the row's count: 0 commits seen |
+| L1-M2, M2b | the batch's own limit dropped; 1 000 times it | the law asked for a count it has not; `E_WORK_LIMIT` never met |
+| L1-M3 | the width map not restored on the door's refusal | 66 entries for 1 after the unmet floor |
+| L1-M4 | the door hands the kernel an empty `expect` (x-02 note 32; runner.ts) | no district refused |
+| L2-M1 | `pastCm` not written | the bend's `spinePortals` |
+| L2-M2 | the ladder's slide on the full gap | the slid end 1 044 cm from the portal |
+| L2-M3 | the tip on the full gap | the tip at 970 cm |
+| L2-M4 | the `own` exemption dropped | the sloped spine: 75 of 600 lose the nearer edge |
+| L2-M5 | the distance counted twice | the bend's `spinePortals` |
+| L2-M6 | M0-b-02's floor dropped (planner.ts) | the portal 990 cm past V |
+| L3-M1 – M3 | the refused read passed; the cause written `needle`; the lane left in | the wedge's rung line, twice; the district gone |
+| L4-M1 – M5 | the first component only; the parent's test dropped; the component's own dropped (at floor 0, the 1 cm triangle — with the shipped floor equivalent: a pole 13 cm deep cannot round out); the order reversed; the floor dropped | the hand face; another block's part; the triangle; the order; the 5 × 33 cm crumb |
+| L5-M1, M2 | the ladder ended after rung (a) on a failed plan; `flatten` turned into an ok cut (planner.ts) | `unresolved`; the case no longer met |
+| L5-M3 | the planned cuts not squared | star 281 `unresolved` |
+| L6-M1 – M3 | an entry met again moved last; the `~k` chain's entries put before the others; the `~k` chain walked first | (P-c)'s order, all three |
+
+**For other items (nothing here is built).** M0-c-06: `bench/test/fusion/drift.test.ts` 'flat fusion seed 5 (test size): a
+seedless stop part counted …' asserts at least one seedless part and now reads 0 — a DECLARED foreign red, to be
+re-recorded at the landing. `bench/src/profile/analyse.ts` `NAMED_FNS`: the function on S8's path is now `kerbSeeds` (with
+`partSeeds`); `kerbSeed` is called by tests only; the driver's one armed statement still stands on S8's path.
+`kerbSeeds`' own refused read (a split child then records no seed) is REPORTED as asked: 0 refused of the 4 600 reads of the 2 300 split blocks' children on the 16 CITY derivations after the round (4 592 before), read back at the stage's end.
+
+**Gates on the final files** (`tools/test_budget.py` read before each run): `install --frozen-lockfile` 0; `build` 0; `lint` 0
+(eslint 1 330 files, 0 errors, 0 warnings, `probe-red ok`); NEAR — `packages/layout/test/infill/fabric` and
+`packages/testkit/test/layout/infill-fabric` at the PR size (seed -1404737885; before the fifth case, seed 272726738, the same) — 207 / 207, exit 0; the scan tests of
+`test/infill` (J812; `PLAT_FUZZ_RUNS=1000`) 6 files 34 / 34, exit 0. RELATED@1000, once for M0-b-02 S3 and this round, over
+`planner.ts`, `bentCutFabric.ts`, `ladder.ts` and `portals.ts` (`PLAT_FUZZ_SEED=709314526`, 25 chunks of 12 files):
+293 files, 3 653 passed, 2 failed, both on the declared list and neither from M0-b-02's `planner.ts`: (i)
+`bench/test/fusion/drift.test.ts` 'flat fusion seed 5 (test size): a seedless stop part counted …', 0 where it asks for at
+least 1 — LINE 4's declared shift, M0-c-06's pin (27 / 27 on the round's base in a mirror); (ii)
+`bench/test/site/summary.test.ts`'s canary (relief-60 coarse seed 46; J772 (7)), FOREIGN: red on the round's base too, with
+the same record hash `4c9647bf1591…`. After it `live-subset.test.ts` alone was changed (LINE 6's fifth case): NEAR is the run
+on the final files, that file was run again at 1 000 under the same seed (5 / 5), and so was `lint`. Logs, stores and exit codes in `/home/user/maps-scratch/waves/b03-s9-work/` (`D/` the final runs).
+
+## Hardening round S9 — the closing check's notes (lane `check/M0-b-03-close-s9`, 2026-12-23)
+
+The verdict is `checks/M0-b-03-s9.md` (PASS). The rows below are the check's new findings; none is a blocker under the
+brief's rule. "Survivor" means a targeted mutant of this check that the item's NEAR set (28 files, 207 tests) left green.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S9-c1 | **LINE 3's pin holds the fault seam, not a real refused read (survivor L3-M5).** `tryCandidate` reads `const unread = !kc.ok \|\| run.faults.needleReadFailsAt === run.needleReads`. With the real branch put back to the old line (`if (!kc.ok) continue;`) and only the test fault refusing, `needle.test.ts` (15 / 15) and NEAR (207 / 207) stay green: no test makes a child's kerb read really refuse inside the needle floor. The source line is right by reading, and the brief prescribes the seam as the pin's form (no stage, runner or bench sets it; a real refusal is met 0 times in 5 008 needle reads at CITY), so this is a deliberate-writer escape, not a fail. | A case whose child's kerb read really refuses in the needle floor (round 2B's lay makes the refusal the door's own, so a construction that refuses on demand comes with it): the cut refused `kerb-unread`. | with round 2B (M0-a-09 S22 / S23), else M4 |
+| S9-c2 | **Integrated CITY 4 moves under LINE 2, beyond the brief's prototype list (1, 3, 20, 38).** Lanes 1 373 → 1 375, blocks 1 310 = 1 310, root and records moved (`deep:cut` 113 → 115, `deep:refused:none` 13 → 11); S8 refused nowhere, `unresolved` 0, the seam-portals row holds. C-0526 (2) declares it. The check's attribution (one sub-change off per mirror): with the `own` exemption of the ladder's `slideEnd` alone dropped the run equals the before; with `pastCm` not written, or the tip read on the full gap, it equals the after — the move is LINE 2 (b), a deep spine that lost its rung to the rounding keeping it. With `ladder.ts` and `portals.ts` of the base under the round's `bentCutFabric.ts`, integrated 1, 2, 3, 4, 5, 20 and 23 equal the before in every field and 38 in all but its seeds. Rung (a)'s `refused:E_NOT_TWO_CROSSINGS` reads 68 → 70 over the 24 runs (one more on integrated 1 and on 4, in the moved layouts; the ladder goes on, no face left uncut). | None in the item. For the session's re-recording at the landing: the CITY seeds whose roots move are integrated 1, 3, 4, 20 and 38; 2, 5 and 23 move one rung line each. | — (the landing) |
+| S9-c3 | **The components under LINE 4's floor are counted by the round's census only.** `partSeeds` drops a component thinner than `LATTICE.attractCm` in silence; the builder's census and this check's own recount read 0 such components inside a split block's stop kerb before and after on the served read (16 CITY derivations), and no child lost its last seed (no split block under 2 seeds; `partSeeds.test.ts` holds the floor on hand rings). No test and no field of a report counts them on a run, and round 2B's exact region is where the brief expects them (crumbs of 0.004 – 0.028 m² on 7 of the 16 seeds). | Round 2B's census of the fabric counts the components under the floor per seed and asserts that no split child loses its last seed to it (a census reading, or a count in the district report if the session rules a report field). | with round 2B (M0-a-09 S22 / S23), else M4 |
