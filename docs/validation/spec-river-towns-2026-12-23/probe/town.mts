@@ -14,7 +14,7 @@ if (r > 0) (globalThis as any).__ROUND = Math.round(r * 100);
 for (const kv of tag.split(',')) { const [k, v] = kv.split('='); if (v !== undefined) (globalThis as any)['__' + k] = Number(v); }
 const base: BaseBlueprint = kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : { ...riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
 for (const seed of seeds) {
-  (globalThis as any).__SPAWN = [];
+  (globalThis as any).__SPAWN = []; (globalThis as any).__DUMP = (x: any) => appendFileSync('/home/user/maps-scratch/out/dump.jsonl', JSON.stringify({ kind, seed, r, tag, ...x }) + '\n');
   const t0 = performance.now(); const ms: Record<string, number> = {}; const log: any[] = [];
   let last: any = null; const seen: Record<string, any> = {};
   try {
@@ -26,7 +26,7 @@ for (const seed of seeds) {
       else { const f = s.run; stages[i] = { ...s, run: (inp: any, ctx: any) => { const a = performance.now(); try { const o = f(inp, ctx); if (!o.ok) log.push(`${id} ${o.code} ${String(o.detail).slice(0, 220)}`); return o; } finally { ms[id] = Math.round((ms[id] ?? 0) + performance.now() - a); last = inp; seen[id] = inp; } } } as never; }
     });
     let model: any, report: any, thrown = '';
-    try { ({ model, report } = run(registry, { ...base, ...((globalThis as any).__HA ? { walledHa: (globalThis as any).__HA } : {}), seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base)] }) as any); } catch (e) { thrown = String((e as Error).message).slice(0, 300); }
+    try { ({ model, report } = run(registry, { ...base, ...((globalThis as any).__HA ? { walledHa: (globalThis as any).__HA } : {}), ...((globalThis as any).__FRAME ? { size: { ...base.size, areaHa: (globalThis as any).__FRAME } } : {}), seed } as never, { kind: 'all' }, { arenas: () => [baseArena(base)] }) as any); } catch (e) { thrown = String((e as Error).message).slice(0, 300); }
     if (model === undefined) { appendFileSync(outFile, JSON.stringify({ kind, seed, r, tag, thrown, ms, log }) + '\n'); console.log(kind, seed, r, 'THROWN', thrown); continue; }
     const p: Plat = model.kernel.plat(KEY);
     const get = (k: string): any => model.data.get(k as never);
@@ -49,7 +49,7 @@ for (const seed of seeds) {
     const g = get('s5.growth'); const s3 = get('s3.slice') ?? g?.slice;
     const st = (g?.stages ?? []).map((s: any) => { const b = s.boundary; return { k: s.k, walled: s.walled, n: s.count.n, short: s.short, picks: s.picks.map((q: any) => Math.round(q.bearingCdeg / 100)), pickN: s.picks.map((q: any) => q.alternatives.length), crossings: s.crossings.map((c: any) => Math.round(c.bearingCdeg / 100)), roads: s.roads.map((q: any) => ({ id: q.way.id, pick: Math.round(q.pick.bearingCdeg / 100) })), unserved: s.unserved.map((q: any) => q.why), outline: b?.set.outline.map((q: Q) => [q.x, q.y]), rings: b?.set.rings, passes: b?.set.smoothPasses, landHa: b ? +(b.landCm2 / 1e10 * 100).toFixed(2) / 1 : null, selHa: b ? b.set.landCm2 / 1e8 : null, askHa: b ? b.askedCm2 / 1e8 : null, capped: b?.capped }; });
     const water = (g?.slice.lattice.costs.water.faces ?? []).map((f: Q[]) => f.map((q) => [q.x, q.y]));
-    const rec = { cands: (globalThis as any).__SPAWN, ways0: (get('ways') ?? []).length, kind, seed, r, tag, ms, log, walls, stages: st, ways: lines.map((l: any) => ({ id: l.id, stage: l.stage, pts: l.vs.map(xy) })), water, frame: g?.slice.site.frameRing.map((q: Q) => [q.x, q.y]), centre: g ? [g.slice.site.centre.x, g.slice.site.centre.y] : null, s3: g ? { rungs: g.slice.report.gateRungs.length, dropped: g.slice.report.gatesDropped, unserved: g.slice.report.unserved.length } : null, failures: (report?.failures ?? []).length, warnings: (report?.warnings ?? []).length };
+    const rec = { cands: (globalThis as any).__SPAWN, ways0: (get('ways') ?? []).length, kind, seed, r, tag, ms, log, walls, stages: st, ways: lines.map((l: any) => ({ id: l.id, stage: l.stage, pts: l.vs.map(xy) })), water, frame: g?.slice.site.frameRing.map((q: Q) => [q.x, q.y]), centre: g ? [g.slice.site.centre.x, g.slice.site.centre.y] : null, s3: g ? { rungs: g.slice.report.gateRungs.length, dropped: g.slice.report.gatesDropped, unserved: g.slice.report.unserved.length } : null, rep: { auto: (report?.autoResolved ?? []).map((q: any) => `${q.cause}/${q.code ?? ''}/${q.rung}`), unserved: (report?.unserved ?? []).length, bugs: (report?.bugs ?? []).length, kernel: JSON.parse(JSON.stringify(report?.kernel ?? null)), rvb: (report?.requestedVsBuilt ?? []).length } };
     appendFileSync(outFile, JSON.stringify(rec) + '\n');
     console.log(kind, seed, r, tag, `${((performance.now() - t0) / 1000).toFixed(1)}s`, JSON.stringify(ms), 'walls', walls.map((w) => `${w.main.length}+${w.water.length} off${w.off}`).join(' '), log.join('|'));
   } catch (err) { appendFileSync(outFile, JSON.stringify({ kind, seed, r, tag, thrown: String((err as Error).stack).slice(0, 500), ms, log }) + '\n'); console.log(kind, seed, r, 'PROBE', String((err as Error).stack).slice(0, 500)); }

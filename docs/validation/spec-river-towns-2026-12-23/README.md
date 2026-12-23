@@ -1,5 +1,7 @@
 # The edge a wall stands on, rounded; and the bundle of roads (child FR, 2026-12-23)
 
+**STATE 03:10Z: the refuter's changes are folded into the rounds and the prototype; the lists are being run again. The road figures of section 3 and the gate counts below are from BEFORE that and will change.**
+
 **The rounding works on all 76 towns tried.** No walled stage's edge has an outward corner over 60 degrees any more (835 today), no town is refused that
 is not refused today, and the land inside is what it was. The corners that remain are on the WALL, not on the edge: the trace makes them when its pull
 moves the wall off the edge between gates that may not move (child FQ's part). Later main roads no longer leave in one bundle on river towns. On the
@@ -98,11 +100,21 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 
 | town | today | rounded |
 |---|---|---|
-@@FIX@@
+| relief-60 coarse 239 | S3 refused (gate 24.7 cm from a shore) | builds, S1 to S5 |
+| relief-60 default 42 | S5 refused (touches itself) | builds |
+| relief-60 coarse 242 | S3 refused (touches itself) | first wall builds; S5 refused, the second wall crosses the first (not the pull's doing: the next edge held only dry ground, and cut the first wall in mid-river; held with the water, it builds) |
+| relief-60 coarse 67, 91, 290, default 67, 203, 242; relief-3000 26 | build | build |
+
+**Line by line.** The rounding makes the three seeds miss the faults; it does not take the faults out, and other seeds can still meet them.
+- M0-c-01 S7 line 1 (a gate too near a shore): **still needed.** A rounded gate can stand 25 cm from a shore as a midpoint could, and now that gates slide it is asked more often. Its place becomes the crossing, no longer the midpoint.
+- M0-c-02 S8 line 1 (the chord settled onto the wrong bank): **still needed**; on 242 only the refused place has changed. Line 2 (a walk back over shore already followed): still needed until child FQ's crossing step replaces that walk.
+- M0-c-02 S8 line 3 (an acute corner 32 cm long): **much less likely, still right**; its fixture, default 42, stops being red once the switch lands and must be frozen as an input before that. Lines 4 and 5 are tests and are not touched.
+- M0-c-02 S8 lines 6 and 7 (the band's half metre; one corridor a road): not about the edge, nothing here speaks for or against them.
 
 ## 7. Costs, and what depends on other rows
 
-@@TIME@@
+- **Time**, one run at a time, each town's best of three: flat 1-6, S3 15.2 → 11.4 s and S5 31.2 → 23.9 s (sums); river 2 and 6, S3 54.6 → 5.0 s and S5 41.5 → 11.9 s. The rounding makes the trace's work
+  easier than it costs. Other work ran beside these; the lists' own times (four at a time) point the same way but for flat S3, which read 2.2 → 2.6 s there.
 - Refusals over the 76 towns: none, before or after; warnings none; gates dropped none.
 - **Q261** (river outlines cut wrongly): every river and hill figure stands on today's outlines; those in 5 most of all. **Q244** (one corridor a gate): the strips only; no figure here reads them.
 
@@ -120,4 +132,5 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 
 1. **Does the edge or the trace square a river crossing?** I recommend the trace, for the reason in 5.
 2. **Where does the reach live?** I recommend walls.json `trace.edgeReachM` = 150, laid by the session before leg 1; the table is M0-s-02's.
-3. **Gate slide.** Both switch entries hold a line open for child FQ's function; the session writes it in when M0-c-02 S9 names it.
+3. **Who hands S4 the slice with the moved gates?** pipeline/base.ts makes S3's record and is neither item's (M0-x-04's). I recommend a one-line seam the session lays with leg 1. The two lines on the
+   slide (leg 1 LINE 3, leg 2 LINE 5) follow child FQ's prototype of 02:35Z and must be read against M0-c-02 S9's entry before they are bound.
