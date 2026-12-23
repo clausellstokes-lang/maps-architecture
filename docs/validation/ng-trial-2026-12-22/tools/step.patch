@@ -1,3 +1,57 @@
+diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
+index 61b8b35b..f7765464 100644
+--- a/plat/packages/layout/src/infill/bentCutFabric.ts
++++ b/plat/packages/layout/src/infill/bentCutFabric.ts
+@@ -1208,21 +1208,29 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+   // kernel: a slit would stay inserted as a lane while the block is recorded a court with its pre-slit kerb (N-52 (4),
+   // detect-and-refuse; C-0288), so the ways and the blocks' interiors always agree.
+   if ((interior === 'back_lane' || interior === 'through_alley') && fv !== null) {
+-    const treatment = interior;
++    let treatment: 'back_lane' | 'through_alley' = interior;
++    // PROBE (child FN), FN_FORM: A = an alley's line runs through the box's centre first, then through the inscribed circle's; B = A, and a back
++    // lane refused for `width` tries A's alley lines next where the band row's alley share is above 0. Unset: the shipped code. A and B: refused, rear plots.
++    const form = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_FORM'];
++    const alleys = (): { origin: XY; dir: XY }[] => { const b = obb(kerbRings[0]); const l = interiorSpine(kerbRings[0], d.centre, 'through_alley'); return l === null || !b.ok ? [] : [...(insideFace([kerbRings[0]], b.value.centre) ? [{ origin: b.value.centre, dir: l.dir }] : []), l]; };
+     const sp = interiorSpine(kerbRings[0], d.centre, treatment);
+     let cut = false;
+     let why = 'none';
+     // The spine through the block's centre first; when the judge reads it as a slit (it runs onto a hole of the block),
+     // the same spine offset clear of the hole, one try each side, the nearer first (notes N-21; C-0426) — so a hole a
+     // parallel spine can pass no longer leaves the block a court. Each line draws nothing.
+-    const lines: { origin: XY; dir: XY }[] = sp === null ? [] : [sp];
++    const lines: { origin: XY; dir: XY }[] = sp === null ? [] : form !== undefined && interior === 'through_alley' ? alleys() : [sp];
++    const first = lines.length;
++    let swapped = false;
+     let view: FaceView = fv;
+     for (let i = 0; i < lines.length && !cut && run.stopped === null && run.abandoned === null; i += 1) {
+       const cand = spineCandidate(run, view, lines[i], treatment);
++      const swap = (): void => { if (form !== 'B' || swapped || interior !== 'back_lane' || i + 1 < lines.length || run.interior.shares[2] <= 0) return; swapped = true; treatment = 'through_alley'; lines.push(...alleys()); };
+       if (cand === null) continue;
+       const t = tryCandidate(run, view, cand, item.cell, run.faceAddress(item.hash), 0, treatment === 'back_lane' ? 'lane' : 'alley', {}, false);
+       if (!t.ok) {
+         if (i === 0) why = t.why;
++        if (t.why === 'width') swap();
+         if (i === 0 && t.why === 'slit') lines.push(...offsetSpines(kerbRings, lines[0], spineWidth(run, treatment) / 2 + 2 * LATTICE.attractCm));
+         // A refusal that re-walked the face: its slot again before another line reaches the kernel (C-0243); a face not
+         // found as it was takes no further line (the block keeps its court: no kernel call on a face the run cannot see).
+@@ -1235,6 +1243,8 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+       }
+       if (!t.slit) {
+         cut = true;
++        if (swapped) { interior = 'through_alley'; run.warn('W_FN_SWAPPED'); }
++        if (form !== undefined && treatment === 'through_alley' && (swapped ? i === lines.length - 2 : i === 0 && first === 2)) run.warn('W_FN_BOX_CENTRE');
+         // Each child's seed: the pole of the component of kerb(child) that lies inside the parent's kerb at the cut
+         // (`kerbRings`, the component the ladder read) — the parent's part on the child's side of the spine, less the
+         // spine's band — never a point of another kerb component of the child FACE, even a larger one (J318, C-0338);
+@@ -1249,7 +1259,7 @@ function makeBlock(run: Run, fv: FaceView | null, item: Pending, how: BlockFaces
+     }
+     if (!cut) {
+       run.warn('W_DEEP_SPINE_REFUSED');
+-      interior = 'court';
++      interior = form === undefined ? 'court' : 'rear_plots';
+     }
+     if (!cut) run.rungs.push({ face: run.faceAddress(item.hash), rung: 'deep', attempt: 0, outcome: 'refused', why });
+   }
 diff --git a/plat/packages/layout/src/infill/planner.ts b/plat/packages/layout/src/infill/planner.ts
 index 825a93f8..8ef8d874 100644
 --- a/plat/packages/layout/src/infill/planner.ts
