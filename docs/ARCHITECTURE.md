@@ -951,8 +951,10 @@ Rules that make it the single spatial truth:
      never two edges and never an overwrite. A way's class, width profile and surface are attributes of the `Way`
      entity, not of its edges (FTG's 14 wire types generalised); a `wall` chain may be open, its ends anchored on typed
      vertices (a shore, a cliff, a castle; `Enceinte.anchors`, §2.7).
-   * **The deck.** A `Bridge`'s deck span is the way's own L1 edge between the bridge's two `deck_end` bank vertices,
-     carrying `deck` beside the way's `way` role — `ChainRef('deck', bridgeId)`; a site no way uses keeps its two bank
+   * **The deck.** A `Bridge`'s deck span is the way's own L1 edges between the bridge's two `deck_end` bank vertices,
+     straight from the one to the other and carrying `deck` beside the way's `way` role — `ChainRef('deck', bridgeId)`:
+     one edge as the way's stage lays it, more where a district's bound has since crossed it (J855; J-I12); nothing but a
+     `district_bound` chain ever meets a deck between its ends; a site no way uses keeps its two bank
      vertices and no span (`Bridge.state = 'site'`, §2.7). Which batch places a deck's bank vertices, at which level and
      before or after its water, is §4.2 S1 (5)'s; in every case no L0 edge crosses water and no deck splits a water
      body's L0 faces (LC-7, J-I12).
@@ -6096,7 +6098,7 @@ same form and the same two states.
 * **A site becomes a bridge only when a way uses it** — as FTG turns only its crossing road proposals into bridges,
   gated by its 40 m minimum distance, and MFCG draws one bridge per street crossing (1–4 per city;
   `research/findings/ftg-docs-params.md`, `profile-mfcg.md`). The way S4 or S5 routes through the two vertices lays the
-  span — its own L1 edge between them, carrying the structural `deck` role beside `way` — the `Bridge` becomes `built`
+  span — its own L1 edge between them (its edges, once S6's perimeter has crossed it: §2.2 rule 7), carrying the structural `deck` role beside `way` — the `Bridge` becomes `built`
   with that way, and S7 builds its furniture (§2.7, §4.8). No L0 edge crosses the water, no deck splits a reach's L0
   face, and every bridge has one structure (§2.2 rule 7; J-I12). S4 routes to a site's ends as a fixed graph edge
   (§4.3), so "bridges within ± 10° of the channel normal" holds on the way itself by construction.
@@ -6932,8 +6934,9 @@ its prosperity kernel (§4.5), never its growth.
 ### 4.5 S6 Districts, quarters and fields · S7b Allocation and district claims
 
 **Perimeter and margin band.** S6's one L1 batch first inserts the **settlement perimeter** — the last stage's boundary
-offset outward by the ribbon regime's block-depth band top (50 m) and rounded (FTG C17) — as a chain carrying
-`district_bound`, closed against the arterials, shores and frame it meets. Every coarse face outside it belongs to the
+offset outward by the ribbon regime's block-depth band top (50 m) and rounded (FTG C17) — as one closed ring carrying
+`district_bound`, clipped to the frame; it crosses the arterials, the shores and the decks it meets, the arena splitting
+both sides at each crossing (J855; C-0245 (1), (2)). Every coarse face outside it belongs to the
 hinterland pseudo-district and every face inside to a grown district, so the hinterland's faces are fixed before any
 district is typed and no later stage splits a district face to make hinterland (§4.9). **The margin band (J-I9):** along
 every L1 edge two face sets share without a way — the perimeter, and any reservation boundary two districts share (a
@@ -24231,7 +24234,7 @@ one mark, *superseded by* or *amended by*, and the governing row keeps the reaso
 | J-P37 | a `reserve` seam type for a way-less shared reservation boundary | II.1 |
 | J-P38 | the neighbour step: one `corridor_split` in the neighbour's strip | II.1, §4.6 |
 | J-P39 | a `quad` wing's four corner indices stored | §2.6, §4.7 |
-| J-P40 | a carve's kept-way deck is the way's own L1 edge between its bank vertices | §4.11, §7.3 |
+| J-P40 | a carve's kept-way deck is the way's own L1 edges between its bank vertices (one, unless a district's bound crosses it) | §4.11, §7.3 |
 | J-P41 | wall-strip faces excluded from S7b's claim candidates | §4.5 |
 | J-P42 | a building's stored wing rings carried with its footprint face | §2.6, §4.7 |
 | J-P43 | each land face of a carve's footprint takes the typing of its pre-edit L1 cell | §4.5, §4.11 |
@@ -24352,7 +24355,7 @@ one mark, *superseded by* or *amended by*, and the governing row keeps the reaso
 | J-I9 | one eager shared-edge band step (S10 (0)) before the pool's freeze | §3.3, §4.1, §4.5 |
 | J-I10 | the pipeline's local coarse insertion adopted as the kernel's clear regions | §3.3, §4.4, §4.11 |
 | J-I11 | only split-flagged degree-2 vertices dissolve after an edge removal | §2.2, §3.4 |
-| J-I12 | every bridge's deck is its way's own L1 edge between two `deck_end` vertices | §2.2, §4.1, §4.11 |
+| J-I12 | every bridge's deck is its way's own L1 edges between two `deck_end` vertices: one as laid, more where a district's bound crosses it (J855) | §2.2, §4.1, §4.11 |
 | J-I13 | one preparation list for every coarse insertion | §3.3, §4.11, §7.3 |
 | J-I14 | load verification's replay model counted in place of the pool's frozen copies | §2.9, §12.8, §16 |
 | J-I15 | the kernel's naming for water gates and transient contact names | §2.2, §7.3 |

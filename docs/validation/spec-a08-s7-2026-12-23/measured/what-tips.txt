@@ -1,0 +1,13 @@
+Probe build, CITY, slowRings alone against today (probes/tip.ts, tip-cmp.py, bend.ts).
+
+The candidates of gatePicks (layout/src/siting/gates.ts:69 draws one number of the stream per candidate, so a count that changes re-draws every gate):
+  relief-60 12: 176 today, 178 exact; relief-60 15: 183 and 189; all seven picks differ in both. Lattice points equal; T differs at 3 155 and 19 502 of 46 202 nodes.
+  relief-60 9: the same seven picks; one of the seven gates stands 63 m further (its route's path changes).
+  relief-60 25: picks and gates equal; S4's spines are the first lines that go elsewhere (three of them by 1.9 to 3.3 km).
+
+The two outlines of the river against section 3.4's definition (the nonzero union of bufferParts, a 2 m grid within 80 m of every vertex only one outline has; points where the two disagree):
+  relief-3000 35: 78 points, the definition with the exact outline at 78
+  relief-60 9, 12, 15, 25: with the exact one at 96, 130, 183, 90; with today's at 4, 3, 5, 4
+
+relief-3000 35, the 86 m: today's clipped ring stands at x = -400014 on the arena's edge x = -400000 (two vertices); the clean that keeps edge vertices keeps neither as such, and one is dropped,
+  so today's river lacks the corner (-400000, -4306) of its mouth. The exact ring stands on the edge and keeps both corners. Elsewhere the two outlines agree within 0.5 m.

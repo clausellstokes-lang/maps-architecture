@@ -2,7 +2,8 @@
 // route edge (named as a query names it), inside a level-n face, or — where level n holds no record there — inside the
 // coarser record that is its own child at n (§2.2 rule 2), or outside every face; judged against a brute-force oracle
 // on hand-built and random arenas, with the index all static and all in the grid — finer vertices off their coarser
-// routes one level deep (OFFLINE) and three levels deep (CHAIN, also rebuilt and mixed); a foreign key refused by name.
+// routes one level deep (OFFLINE) and three levels deep (CHAIN, also rebuilt and mixed), and at L4 and L3 each on its
+// own route (CHAIN4, the same four states); a foreign key refused by name.
 import { describe, expect, it } from 'vitest';
 import { isFaceLive, isVertexLive, type Plat } from '../../src/arena/index.js';
 import { attachIndex, indexChange, levelItems, pointLocate, rebuildAtStageEnd, type Location } from '../../src/index/index.js';
@@ -11,6 +12,7 @@ import {
   buildArena,
   CELLS,
   CHAIN,
+  CHAIN4,
   cmpV,
   faceAt,
   generator,
@@ -222,5 +224,46 @@ describe('pointLocate (§3.4)', () => {
     for (const level of LEVELS) for (const item of levelItems(p, level)) if (i++ % 2 === 0) indexChange(p, item);
     n += judge(p, 2000, 10, extra);
     expect(n).toBeGreaterThan(4 * 5 * extra.length);
+  }, SLOW);
+
+  it('reads its own child at L4 on the L4 route and at L3 on the L3 route (CHAIN4): static, grid, rebuilt, mixed (N-s1c-1)', () => {
+    const b = buildArena(CHAIN4);
+    const p = b.plat;
+    attachIndex(p, { gridCellCm: CELLS });
+    const lower = faceAt(b, 1, pt(1000, 500));
+    const above = { on: 'face', level: 2, face: faceAt(b, 2, pt(1000, 1500)) } as const;
+    const l0l1: Expected[] = [{ on: 'face', level: 0, face: faceAt(b, 0, pt(1000, 500)) }, { on: 'face', level: 1, face: faceAt(b, 1, pt(1000, 1500)) }];
+    const own = { on: 'face', level: 1, face: lower } as const;
+    // Every lattice point between the L3 route S2–B and the L4 route S2–S3–B, and between the L2 route A–B and the L3
+    // route A–S1–S2: above the first (the coarser), below the second.
+    const l3l4: [number, number][] = [];
+    const l2l3: [number, number][] = [];
+    for (let x = 1; x < 2000; x++) {
+      for (let y = 1000; y <= 1006; y++) {
+        if (1000 * (y - 1000) - 3 * x <= 0) continue; // on or below A–B
+        if (x < 1000 && (x < 500 ? 500 * (y - 1000) - 2 * x : 500 * (y - 1002) - (x - 500)) < 0) l2l3.push([x, y]);
+        if (x > 1000 && (x < 1500 ? 500 * (y - 1003) - 2 * (x - 1000) : 500 * (y - 1005) - (x - 1500)) < 0) l3l4.push([x, y]);
+      }
+    }
+    expect([l2l3.length, l3l4.length]).toEqual([249, 249]);
+    const inL3L4: Expected[] = [...l0l1, above, { on: 'face', level: 3, face: faceAt(b, 3, pt(1500, 1500)) }, own];
+    const inL2L3: Expected[] = [...l0l1, above, own, own];
+    // Points along the run, on and off its routes.
+    const near: [number, number][] = [];
+    for (let x = 0; x <= 2000; x += 20) for (let y = 998; y <= 1009; y++) near.push([x, y]);
+    const check = (seed: number): void => {
+      for (const [sliver, expected] of [[l3l4, inL3L4], [l2l3, inL2L3]] as const) {
+        for (const n of LEVELS) for (const [x, y] of sliver) expect(strip(pointLocate(p, GROUND, n, pt(x, y))), `L${n} at ${x},${y}`).toEqual(expected[n]);
+      }
+      judge(p, 2000, seed, near);
+    };
+    check(11);
+    for (const level of LEVELS) for (const item of levelItems(p, level)) indexChange(p, item);
+    check(12);
+    rebuildAtStageEnd(p);
+    check(13);
+    let i = 0;
+    for (const level of LEVELS) for (const item of levelItems(p, level)) if (i++ % 2 === 0) indexChange(p, item);
+    check(14);
   }, SLOW);
 });

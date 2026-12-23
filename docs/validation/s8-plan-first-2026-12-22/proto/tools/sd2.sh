@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /home/user/maps-scratch/ey; export PATH=/opt/node24/bin:$PATH; cp run.mjs runs.mjs
+for s in $(seq 5 24); do for r in integrated fusion; do for v in "now " "path --steady path" "ps --steady path,side" "s3 --steady path,side,start" "s4 --steady path,side,start,axis"; do echo "$r $s $v"; done; done; done | xargs -P 3 -L1 sh -c 'r=$0; s=$1; n=$2; shift 2; [ $# -gt 0 ] || true; Z="--test-size --frame-ha 900 --walled-ha 30"; for u in a b; do x=; [ $u = b ] && x=--union; node runs.mjs --s8 wavexp --load --one "$@" --run $r --seed $s $Z $x --out sd2/$n-$r-$s-$u.json >/dev/null 2>&1; done; node iou.mjs sd2/$n-$r-$s-a.json sd2/$n-$r-$s-b.json > sd2/$n-$r-$s.iou'; touch sd2/done

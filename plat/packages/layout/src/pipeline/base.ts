@@ -26,7 +26,7 @@
 // the base registered, the ground arena over the blueprint's frame, M0-x-02's `run`. M0 builds the flat fixture and its
 // river variant at CITY (`FLAT_BLUEPRINT`, `RIVER_BLUEPRINT`); S0's expansion — any other rung, population or aspect — is
 // M1's and refused by name.
-import { attachIndex, CONCERNS, createPlat, err, faceRings, handleOf, idOf, isFaceLive, compareFaces, ok, pointLocate, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
+import { attachIndex, CONCERNS, createPlat, err, faceRings, faceWalk, handleOf, idOf, isFaceLive, compareFaces, ok, orient2d, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
 import { mintTownRoot, type Bridge, type DataKey, type District, type Gate, type Id, type Invariant, type Ladder, type Rung, type Scope, type StageContext, type Terrain, type WaterSet, type Way, type WorkLimitLaw } from '@plat/model';
 import { baseTerrain, cellCount, centreX, centreY, flatTerrain, GROUND_KEY, hydroGridOver, hydroParams, LAND_CELL, rasterGeom, resourceGrid, riverStrategy, s1Stage, siteFrame, siteResources, terrainParams, terrainSampler, TERRAIN_ID, TOWN_ROOT, WATER_CELL, type RiverReport, type SiteResources, type TerrainParams, type RiverRequest, type RiverStrategy, type S1Output, type SiteRequest, type TerrainBlueprint, type TerrainStrategy } from '@plat/site';
 import { loadWorkLimits, rungProfile, TABLE_IDS, tableView, workLimitOf, type BaseRung, type TableView, type WorkLimitsTable } from '@plat/tables';
@@ -366,6 +366,62 @@ export function waterPlanOf(k: Kernel, water: WaterSet): KernelResult<WaterPlan>
 }
 
 /**
+ * Writes WATER_CELL into `out` for each cell of `g` whose centre (rounded to the lattice) lies strictly inside an L0
+ * face one of `owners` owns. The centres of a row share one y, so an edge can bear on a row only where its closed span
+ * of heights holds that y: each face is walked once, its edges listed by the rows they span, and a centre reads its own
+ * row's list. A centre on a listed edge or vertex is on a shore and stays as it is; elsewhere the parity of the edges to
+ * one side of it decides, half-open in y, so a vertex level with the centre counts once where the ring passes through
+ * that height. The faces share one parity: they have no inner point in common, and an edge two of them share is listed
+ * twice and cancels. As in the level-0 view, a face's ring is its walk's vertices of level 0. Every test is exact.
+ */
+function markWaterCells(p: Plat, owners: ReadonlySet<number>, g: ReturnType<typeof resourceGrid>, out: Uint8Array): void {
+  const { x: X, y: Y, level } = p.vertices;
+  const O = p.halfEdges.origin;
+  const ys = Array.from({ length: g.rows }, (_, j) => Math.round(centreY(g, j)));
+  /** Per row, the listed edges' ends: a0, b0, a1, b1, … (vertices). */
+  const rows: number[][] = ys.map(() => []);
+  const list = (a: number, b: number): void => {
+    const top = Math.max(Y[a], Y[b]);
+    const bottom = Math.min(Y[a], Y[b]);
+    // the first row at or above the edge's lower end (`ys` ascends)
+    let j = 0;
+    for (let end = g.rows; j < end; ) {
+      const mid = (j + end) >> 1;
+      if (ys[mid] < bottom) j = mid + 1;
+      else end = mid;
+    }
+    for (; j < g.rows && ys[j] <= top; j += 1) rows[j].push(a, b);
+  };
+  for (let f = 0; f < p.slots.face[0].top; f += 1) {
+    if (!isFaceLive(p, 0, f) || !owners.has(p.faces[0].owner[f])) continue;
+    for (const walk of faceWalk(p, 0, f)) {
+      const ring = walk.map((h) => O[h]).filter((v) => level[v] === 0);
+      for (let i = 0; i < ring.length; i += 1) list(ring[i], ring[i + 1 === ring.length ? 0 : i + 1]);
+    }
+  }
+  for (let j = 0; j < g.rows; j += 1) {
+    const row = rows[j];
+    if (row.length === 0) continue;
+    const y = ys[j];
+    for (let i = 0; i < g.cols; i += 1) {
+      const x = Math.round(centreX(g, i));
+      let inside = false;
+      for (let e = 0; e < row.length; e += 2) {
+        const a = row[e];
+        const b = row[e + 1];
+        const o = orient2d(X[a], Y[a], X[b], Y[b], x, y);
+        if (o === 0 && Math.min(X[a], X[b]) <= x && x <= Math.max(X[a], X[b])) {
+          inside = false;
+          break;
+        }
+        if (Y[a] > y !== Y[b] > y && (Y[b] > Y[a] ? o > 0 : o < 0)) inside = !inside;
+      }
+      if (inside) out[j * g.cols + i] = WATER_CELL;
+    }
+  }
+}
+
+/**
  * S1 (10)'s water mask (C-0165 (5)): per resource cell, WATER_CELL where its centre lies in an L0 face a water body of
  * `water` owns, LAND_CELL elsewhere (a centre on a shore edge or vertex is land); undefined with no water (every cell
  * land). M0 has no dry riverbed (lake typing's dry beds are M1's).
@@ -380,13 +436,7 @@ export function waterMask(k: Kernel, terrain: Terrain, params: TerrainParams, wa
   }
   const g = resourceGrid(terrain, params);
   const out = new Uint8Array(g.cols * g.rows).fill(LAND_CELL);
-  for (let j = 0; j < g.rows; j += 1) {
-    const y = Math.round(centreY(g, j));
-    for (let i = 0; i < g.cols; i += 1) {
-      const loc = pointLocate(p, GROUND, 0, { x: Math.round(centreX(g, i)), y } as LatticePoint);
-      if (loc.on === 'face' && bodies.has(p.faces[loc.level].owner[loc.face])) out[j * g.cols + i] = WATER_CELL;
-    }
-  }
+  markWaterCells(p, bodies, g, out);
   return out;
 }
 

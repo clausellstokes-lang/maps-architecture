@@ -1,0 +1,65 @@
+{
+ "kind": "river",
+ "seed": 101,
+ "s": 89.2,
+ "refusals": [],
+ "gatesTotal": 15,
+ "gateVertices": 15,
+ "walls": [
+  {
+   "wall": "enceinte:1",
+   "stage": 1,
+   "runs": 1,
+   "lengthM": 5014,
+   "alongBankM": 0,
+   "ownOtherSideWithin80M": 0,
+   "gates": 7,
+   "waterGates": 0,
+   "roadCrossings": 1,
+   "crossingsWithoutGate": 1,
+   "without": [
+    {
+     "way": "way:12",
+     "cls": "primary",
+     "at": "-58293,34819",
+     "gate": null,
+     "m": 733
+    }
+   ],
+   "waysCrossingTwice": [],
+   "nearestTwoCrossingsM": [
+    null
+   ],
+   "roadOnWallM": 0
+  },
+  {
+   "wall": "enceinte:2",
+   "stage": 2,
+   "runs": 1,
+   "lengthM": 6192,
+   "alongBankM": 0,
+   "ownOtherSideWithin80M": 0,
+   "gates": 8,
+   "waterGates": 0,
+   "roadCrossings": 8,
+   "crossingsWithoutGate": 1,
+   "without": [
+    {
+     "way": "way:3",
+     "cls": "through",
+     "at": "-91990,-10617",
+     "gate": null,
+     "m": 182
+    }
+   ],
+   "waysCrossingTwice": [],
+   "nearestTwoCrossingsM": [
+    459,
+    459,
+    464,
+    465
+   ],
+   "roadOnWallM": 0
+  }
+ ]
+}

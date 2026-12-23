@@ -1,0 +1,81 @@
+half 500 skew 0 w 22 |  near-touch [[["46:44608","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 28 |  near-touch; the kernel's ring mended (neck) [[["44:44700","28:-22354"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 34 |  near-touch; the kernel's ring mended (neck) [[["44:44702","28:-22356"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 40 |  near-touch; the kernel's ring mended (neck) [[["44:44703","29:-22355"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 46 |  near-touch; the kernel's ring mended (neck) [[["44:44705","29:-22356"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 52 |  near-touch; the kernel's ring mended (neck) [[["44:44707","29:-22357"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 58 |  near-touch; the kernel's ring mended (neck) [[["46:44705","28:-22358"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 64 |   [[["66:22151"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 70 |   [[["66:22149"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 22 |  near-touch [[["45:44715","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 28 |  near-touch; the kernel's ring mended (neck) [[["46:44847","28:-22354"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 34 |  near-touch; the kernel's ring mended (neck) [[["46:44849","28:-22356"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 40 |  near-touch; the kernel's ring mended (neck) [[["45:44795","29:-22355"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 46 |  near-touch; the kernel's ring mended (neck) [[["45:44797","29:-22356"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 52 |  near-touch; the kernel's ring mended (neck) [[["45:44800","29:-22357"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 58 |  near-touch; the kernel's ring mended (neck) [[["45:44801","28:-22358"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 64 |   [[["66:22156"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 70 |   [[["66:22155"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 22 |  near-touch [[["45:44588","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 28 |  near-touch; the kernel's ring mended (neck) [[["46:44705","28:-22354"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 34 |  near-touch; the kernel's ring mended (neck) [[["46:44706","28:-22355"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 40 |  near-touch; the kernel's ring mended (neck) [[["46:44707","28:-22355"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 46 |  near-touch; the kernel's ring mended (neck) [[["46:44708","29:-22356"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 52 |  near-touch; the kernel's ring mended (neck) [[["46:44711","29:-22357"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 58 |  near-touch; the kernel's ring mended (neck) [[["46:44711","28:-22358"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 64 |  near-touch [[["77:22189"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 70 |  near-touch [[["77:22187"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 22 |  near-touch [[["58:71383","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 28 |  near-touch; the kernel's ring mended (neck) [[["57:71560","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 34 |  near-touch; the kernel's ring mended (neck) [[["57:71560","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 40 |  near-touch; the kernel's ring mended (neck) [[["57:71561","34:-18880"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 46 |  near-touch; the kernel's ring mended (neck) [[["58:71558","34:-18880"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 52 |  near-touch; the kernel's ring mended (neck) [[["58:71559","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 58 |  near-touch; the kernel's ring mended (neck) [[["57:71559","34:-18881"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 64 |   [[["66:52534"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 70 |   [[["66:52530"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 22 |  near-touch [[["58:71400","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 28 |  near-touch; the kernel's ring mended (neck) [[["57:71611","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 34 |  near-touch; the kernel's ring mended (neck) [[["57:71612","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 40 |  near-touch; the kernel's ring mended (neck) [[["57:71613","34:-18880"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 46 |  near-touch; the kernel's ring mended (neck) [[["57:71613","34:-18880"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 52 |  near-touch; the kernel's ring mended (neck) [[["57:71614","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 58 |  near-touch; the kernel's ring mended (neck) [[["57:71615","34:-18881"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 64 |   [[["66:52545"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 70 |   [[["66:52542"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 22 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 28 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 34 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 40 |  near-touch; the kernel's ring mended (neck) [[["56:71461","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 46 |  near-touch; the kernel's ring mended (neck) [[["56:71459","34:-18880"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 52 |  near-touch; the kernel's ring mended (neck) [[["56:71460","34:-18879"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 58 |  near-touch; the kernel's ring mended (neck) [[["56:71460","34:-18881"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 64 |  near-touch [[["95:52437"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 70 |  near-touch [[["94:52434"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 22 |  near-touch [[["77:116551","34:-13664"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 28 |  near-touch; the kernel's ring mended (neck) [[["76:116705","34:-13604"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 34 |  near-touch; the kernel's ring mended (neck) [[["76:116702","34:-13604"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 40 |  near-touch; the kernel's ring mended (neck) [[["76:116700","33:-13601"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 46 |  near-touch; the kernel's ring mended (neck) [[["76:116698","33:-13602"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 52 |  near-touch; the kernel's ring mended (neck) [[["76:116668","33:-13622"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 58 |  near-touch; the kernel's ring mended (neck) [[["78:116670","33:-13622"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 64 |   [[["66:103042"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 70 |   [[["66:103039"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 22 |  near-touch [[["76:116581","34:-13664"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 28 |  near-touch; the kernel's ring mended (neck) [[["77:116690","34:-13604"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 34 |  near-touch; the kernel's ring mended (neck) [[["77:116687","34:-13604"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 40 |  near-touch; the kernel's ring mended (neck) [[["77:116680","33:-13601"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 46 |  near-touch; the kernel's ring mended (neck) [[["77:116678","33:-13602"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 52 |  near-touch; the kernel's ring mended (neck) [[["77:116677","33:-13603"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 58 |  near-touch [[["115:102905"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 64 |   [[["65:103060"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 70 |   [[["65:103057"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 22 |   [[["40:116642","24:-13568"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 28 |   [[["40:116643","24:-13569"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 34 |   [[["40:116641","24:-13569"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 40 |   [[["40:116637","24:-13570"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 46 |   [[["40:116636","24:-13571"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 52 |   [[["40:116636","24:-13572"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 58 |  near-touch [[["116:102866"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 64 |  near-touch [[["114:102858"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 70 |  near-touch [[["115:102856"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid

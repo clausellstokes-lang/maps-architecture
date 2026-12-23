@@ -1,0 +1,29 @@
+// per river: the fast ring's outcome, its narrow strips (<= 200 cm, the two banks > 5 m apart along the ring), and its corners on the frame
+import { readFileSync, appendFileSync } from 'node:fs';
+import { chainOf, simplifyChain, fastRings } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/polygons.ts';
+import { segDist2, area2, insideRings, onRing } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/geometry.ts';
+const [file, out] = process.argv.slice(2); const reach = { x: 400000, y: 400000 };
+for (const l of readFileSync(file, 'utf8').trim().split('\n')) {
+  const row = JSON.parse(l); const id = `${row.f} ${row.c} ${row.s}`;
+  if (!row.bodies || row.bodies.length === 0) { appendFileSync(out, JSON.stringify({ id, none: row.why }) + '\n'); continue; }
+  const b = row.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile);
+  const chain = chainOf(b, reach, [])!; const simple = simplifyChain(chain.pts, chain.half);
+  const t0 = performance.now(); const fast = fastRings(b, simple, chain, [b], reach, []); const ms = performance.now() - t0;
+  if (typeof fast === 'string') { appendFileSync(out, JSON.stringify({ id, fast, n: simple.pts.length, ms: Math.round(ms) }) + '\n'); continue; }
+  const strips: any[] = [], corners: any[] = [];
+  const cum = fast.map((r) => { const a = [0]; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a.push(a[i] + Math.hypot(q.x - r[i].x, q.y - r[i].y)); } return a; });
+  for (let ri = 0; ri < fast.length; ri++) for (let v = 0; v < fast[ri].length; v++) { const q = fast[ri][v];
+    for (let rj = 0; rj < fast.length; rj++) { const r = fast[rj], n = r.length;
+      for (let s = 0; s < n; s++) { const a = r[s], e = r[(s + 1) % n];
+        if (Math.min(a.x, e.x) - 200 > q.x || Math.max(a.x, e.x) + 200 < q.x || Math.min(a.y, e.y) - 200 > q.y || Math.max(a.y, e.y) + 200 < q.y) continue;
+        const d2 = segDist2(q, a, e); if (d2 >= 40000 || d2 === 0) continue;
+        if (ri === rj) { const T = cum[ri][n]; let g = Math.min(Math.abs(cum[ri][v] - cum[ri][s]), Math.abs(cum[ri][v] - cum[ri][s + 1])); g = Math.min(g, T - g); if (g < 500) continue; }
+        const L = (e.x - a.x) ** 2 + (e.y - a.y) ** 2; const t = Math.max(0, Math.min(1, ((q.x - a.x) * (e.x - a.x) + (q.y - a.y) * (e.y - a.y)) / L));
+        const m = { x: (q.x + a.x + (e.x - a.x) * t) / 2, y: (q.y + a.y + (e.y - a.y) * t) / 2 };
+        strips.push({ d: Math.round(Math.sqrt(d2)), k: insideRings(fast, m) ? 'water' : 'land', ri, rj, x: q.x, y: q.y }); } } }
+  for (const r of fast) for (let i = 0; i < r.length; i++) { const v = r[i], p = r[(i + r.length - 1) % r.length], q = r[(i + 1) % r.length];
+    const ux = p.x - v.x, uy = p.y - v.y, wx = q.x - v.x, wy = q.y - v.y; const ang = Math.abs(Math.atan2(ux * wy - uy * wx, ux * wx + uy * wy)) * 180 / Math.PI;
+    if (onRing(reach, v) ? ang < 10 : ang < 5) corners.push({ ang: +ang.toFixed(3), on: onRing(reach, v), v, p, q }); }
+  strips.sort((a, b) => a.d - b.d);
+  appendFileSync(out, JSON.stringify({ id, n: simple.pts.length, ms: Math.round(ms), rings: fast.length, strips: strips.length, best: strips[0], corners }) + '\n');
+}

@@ -1,6 +1,6 @@
 # Maps — PLAT, the map engine for SettlementForge's levels: world, settlement and site (design program)
 
-Private repository of the Maps program: the architecture of the map engine that becomes SettlementForge's map module —
+Repository of the Maps program: the architecture of the map engine that becomes SettlementForge's map module —
 one engine tuned for all of SettlementForge's levels: the world level (volume 13), the settlement level (towns, cities and
 villages; the base design) and the site level (volume 14) — with the design's research and review records, the workflow
 scripts that produced them, and the code under `plat/`, being built milestone by milestone (M0, the risk-retirement
@@ -30,4 +30,5 @@ code (`captures/`), third-party source repositories (`reference/`), copied third
 (`research/patreon/`, `research/devlogs/`, `research/ftg-docs/`, `research/external/`, `research/reference-maps/`), browser
 profiles, installable dependencies and local backup tarballs.
 
-Private and proprietary for now (owner ruling of 2026-09-27).
+Public to read for now (the owner's word of 2026-12-23: "Keep it public for now"), and proprietary: all rights reserved, no licence is granted
+(the owner's ruling of 2026-09-27).

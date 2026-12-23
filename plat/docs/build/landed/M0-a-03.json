@@ -1,46 +1,46 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-03",
-  "lane": "session/a06s9-scope-1",
-  "lanes": ["build/M0-a-03-consolidate-1", "build/M0-a-03-fix-s1", "session/a06-s8-lenders-1", "session/a06s9-scope-1"],
+  "lane": "build/M0-a-03-fix-s2",
+  "lanes": ["build/M0-a-03-consolidate-1", "build/M0-a-03-fix-s1", "session/a06-s8-lenders-1", "session/a06s9-scope-1", "build/M0-a-03-fix-s2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-11-11T21:19:53.728Z",
+  "date": "2026-12-23T00:25:55.396Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/index/", "plat/packages/kernel/src/adapters/flatbush.ts", "plat/packages/kernel/test/index/"],
-  "counts": { "created": 0, "changed": 9, "unchanged": 10, "deleted": 0 },
+  "counts": { "created": 0, "changed": 10, "unchanged": 9, "deleted": 0 },
   "files": [
     { "path": "plat/packages/kernel/src/adapters/flatbush.ts", "status": "unchanged", "sha256": "fac13a53e5d7883f7dde74e49f25dd9753bdaca5b034e338381911b3a354ea20", "size": 2763 },
     { "path": "plat/packages/kernel/src/index/fresh.ts", "status": "unchanged", "sha256": "32ef6dc77dbd2d52c2602001fbd5e87ea7ef28f15087f8238a395bb79ff6b5cc", "size": 7789 },
-    { "path": "plat/packages/kernel/src/index/grid.ts", "status": "unchanged", "sha256": "531f1810eefa9d4c2489cb444e2d0a0c99ad2fbcde1af9a919a07d9f25ca3e20", "size": 5126 },
+    { "path": "plat/packages/kernel/src/index/grid.ts", "status": "changed", "sha256": "56634179c2f7b5b13246ade13d111fb43af19f5e0357b51776b1fb543c59d407", "size": 7041 },
     { "path": "plat/packages/kernel/src/index/index.ts", "status": "changed", "sha256": "1f4405778411607c8e1280dcc4ba1e1fef884b2cd75005fae3e697da95cc9a26", "size": 1754 },
     { "path": "plat/packages/kernel/src/index/items.ts", "status": "changed", "sha256": "56965b948e1eaf31c9a7a1abd9d338ebf657091a53fe4c36853ff564cc4830d6", "size": 14731 },
-    { "path": "plat/packages/kernel/src/index/query.ts", "status": "changed", "sha256": "636233f6949884987b4e7ec7df1a352b16f24b87383e4af74199d5f547a87067", "size": 13386 },
+    { "path": "plat/packages/kernel/src/index/query.ts", "status": "changed", "sha256": "9d13a5a7e06f88689603ed00d2e1de2a6ce85659156cb3c60face56c588089b8", "size": 13761 },
     { "path": "plat/packages/kernel/src/index/spatial.ts", "status": "changed", "sha256": "4dc52819d2ecdfad651d23a3ac03fc2f92da95290621f12adba84e6e656fe1b2", "size": 17892 },
     { "path": "plat/packages/kernel/test/index/adapter.test.ts", "status": "unchanged", "sha256": "a75b76bb436316970fab407cbbd9ce044a9ec2d86ed6b4fb4b5d9cc43d9a1518", "size": 2849 },
     { "path": "plat/packages/kernel/test/index/batches.ts", "status": "unchanged", "sha256": "be320617e689ab8181b23998f726dc49881b2487d4f3326628ba999d43a1325b", "size": 10321 },
     { "path": "plat/packages/kernel/test/index/checks.test.ts", "status": "unchanged", "sha256": "90e15c32407697414c594303ac1ead2c97e61b8ea65ba81f55072dd96400f189", "size": 13359 },
     { "path": "plat/packages/kernel/test/index/fuzz.test.ts", "status": "unchanged", "sha256": "a51a7abc38b8eee6e2030791be1a246cda0c15711c4bc1a9988d54107f6baf84", "size": 6221 },
-    { "path": "plat/packages/kernel/test/index/grid.test.ts", "status": "changed", "sha256": "9803c099c19380ae95caa3c0c0809c86de940c333f421032c68f2a1e635d1cfc", "size": 3446 },
+    { "path": "plat/packages/kernel/test/index/grid.test.ts", "status": "changed", "sha256": "90d3d28f6fa4ee8cf37001e0ddd8a9ba841393c651544a6e7b94ebf1d55ad4c4", "size": 6526 },
     { "path": "plat/packages/kernel/test/index/items.test.ts", "status": "changed", "sha256": "7248268f6ad9b6ba473acb75c7b80aa65aaa31942a8167bcf9130b99beb76b89", "size": 10928 },
-    { "path": "plat/packages/kernel/test/index/pointlocate.test.ts", "status": "changed", "sha256": "3cbaa6d231f3c14878f1f8b10562ae05de9889126fc139149643cf5544b6a297", "size": 12232 },
-    { "path": "plat/packages/kernel/test/index/query.test.ts", "status": "changed", "sha256": "b0afe6846019e5b808138c7fe97e6ba6e04c3140f71a1accbd7613ff9ee24da3", "size": 26334 },
+    { "path": "plat/packages/kernel/test/index/pointlocate.test.ts", "status": "changed", "sha256": "17d8d43644aae9cfd4754f825cecbd57d5da6f822deaf82387343d0e120a8ebe", "size": 14675 },
+    { "path": "plat/packages/kernel/test/index/query.test.ts", "status": "changed", "sha256": "317236462a8ffcd3db5cc3d54cc38d5d5b8786c31a7c9dcc5d66f566826a900b", "size": 27999 },
     { "path": "plat/packages/kernel/test/index/rates.test.ts", "status": "unchanged", "sha256": "0ee300f13d26577c7ec341020121b644b7152685259656f4bee52bebd721ed5d", "size": 2228 },
     { "path": "plat/packages/kernel/test/index/rebuild.test.ts", "status": "unchanged", "sha256": "1b29c62c4dffebfddf4e20db0853c1532b13221df1e6f31b51f566f5bab25140", "size": 14569 },
     { "path": "plat/packages/kernel/test/index/source.test.ts", "status": "unchanged", "sha256": "a5ffb846148071081e2b59e431388bc96a98ce66253701aa546d37657e25a317", "size": 2201 },
-    { "path": "plat/packages/kernel/test/index/support.ts", "status": "changed", "sha256": "29dbccae20a595ae2847395cd047c2a2586b38c829577d291072707d1ce72d50", "size": 37474 }
+    { "path": "plat/packages/kernel/test/index/support.ts", "status": "changed", "sha256": "9bfae2f567b8e873fae6e74e09b13f4ab5bf0c714603631b2d2b4b76a7c602b0", "size": 39096 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0491", "L-0532"],
-      "lines": ["827f95b29a9e0b0d", "62c987e871d74302"],
-      "removed": []
+      "ids": ["L-0491", "L-0532", "L-0928"],
+      "lines": ["827f95b29a9e0b0d", "62c987e871d74302", "81e7cb5ab786f10f"],
+      "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0345", "C-0362"],
-      "lines": ["4eec79e0b7b40032", "7792c147b49266dd"],
+      "ids": ["C-0345", "C-0362", "C-0550"],
+      "lines": ["4eec79e0b7b40032", "7792c147b49266dd", "1a3ff0ed9bddaca0"],
       "removed": []
     }
   ]

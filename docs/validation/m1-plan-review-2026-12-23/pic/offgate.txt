@@ -1,0 +1,20 @@
+{"kind":"river","seed":101,"s":35.6,"gates":7,"offGateInReport":1,"crossingsBesideAGate":["way:12 55 m from gate:6"],"wallAngleAtGates":[32,42,137,149,161,167,169]}
+{"kind":"river","seed":202,"s":56.1,"gates":7,"offGateInReport":1,"crossingsBesideAGate":["way:8 46 m from gate:4"],"wallAngleAtGates":[18,46,55,60,75,95,145]}
+{"kind":"river","seed":303,"s":87.6,"gates":7,"offGateInReport":2,"crossingsBesideAGate":["way:0 36 m from gate:0","way:0 17 m from gate:0","way:12 45 m from gate:6","way:12 29 m from gate:6"],"wallAngleAtGates":[29,29,48,54,126,150,173]}
+{"kind":"river","seed":1,"s":59.2,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[104,108,122,141,141,146,177]}
+{"kind":"river","seed":2,"s":30.1,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[32,121,133,149,171,171,180]}
+{"kind":"river","seed":3,"s":32.6,"gates":7,"offGateInReport":1,"crossingsBesideAGate":["way:10 33 m from gate:5"],"wallAngleAtGates":[44,50,51,63,93,103,163]}
+{"kind":"river","seed":4,"s":41,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[36,80,85,97,144,172,174]}
+{"kind":"river","seed":5,"s":25.6,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[23,25,28,54,100,138,152]}
+{"kind":"river","seed":6,"s":30.9,"gates":7,"offGateInReport":3,"crossingsBesideAGate":["way:0 18 m from gate:0","way:0 47 m from gate:0","way:2 34 m from gate:1","way:4 46 m from gate:2"],"wallAngleAtGates":[20,58,77,83,88,149,150]}
+{"kind":"river","seed":7,"s":29.6,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[49,53,63,77,104,113,174]}
+{"kind":"flat","seed":101,"s":3.2,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[53,69,110,118,124,131,135]}
+{"kind":"flat","seed":202,"s":3.6,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[82,86,89,121,122,142,168]}
+{"kind":"flat","seed":303,"s":3.8,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[60,75,96,102,103,105,105]}
+{"kind":"flat","seed":1,"s":3.5,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[56,82,101,111,121,134,143]}
+{"kind":"flat","seed":2,"s":3.6,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[57,84,103,114,126,127,152]}
+{"kind":"flat","seed":3,"s":3.4,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[63,82,109,114,121,129,151]}
+{"kind":"flat","seed":4,"s":3.4,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[111,111,115,120,122,134,143]}
+{"kind":"flat","seed":5,"s":3.7,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[86,86,102,108,112,112,146]}
+{"kind":"flat","seed":6,"s":3.9,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[78,108,109,112,128,131,140]}
+{"kind":"flat","seed":7,"s":3.3,"gates":7,"offGateInReport":0,"crossingsBesideAGate":[],"wallAngleAtGates":[60,83,94,100,116,117,122]}

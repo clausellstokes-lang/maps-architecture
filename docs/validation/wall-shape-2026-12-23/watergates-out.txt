@@ -1,0 +1,7 @@
+integrated river CITY, seeds 303, 1, 2, 3, 4, 5, 6, 7, 101: water gates of both walls (turn in degrees, + = outward; bank0, bank1 = turn at each bank; outM = how far the crossing stands beyond the line between the arms' far ends)
+seed wall gate width_m | arm 35: whole bank0 bank1 outM | arm 70: whole bank0 bank1 outM
+303 1 gate:w0 38 | 1 -53 54 10.9 | 12 -43 54 18.8
+303 1 gate:w1 45 | -7 24 -31 4.3 | 21 42 -21 20.1
+303 2 gate:w2 37 | 147 72 75 33.6 | 155 72 83 68.1
+303 2 gate:w3 59 | 175 154 21 16.6 | 177 153 24 35.7
+the other eight towns: no wall crosses a river

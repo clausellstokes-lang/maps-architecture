@@ -1,0 +1,6 @@
+S4-OFF RED 1 ['S4: an arm whose way stands elsewhere refuses S4, S5 has not']
+S5-OFF RED 1 ['S5: the same, an arm that is no way of the town, and a junct']
+RESOLVES-ONLY RED 2 ['S4: an arm whose way stands elsewhere refuses S4, S5 has not', 'S5: the same, an arm that is no way of the town, and a junct']
+NO-RECORD RED 1 ['S5: the same, an arm that is no way of the town, and a junct']
+NO-VERTEX RED 1 ['S5: the same, an arm that is no way of the town, and a junct']
+NOT-REPORTED RED 1 ['S4: an arm whose way stands elsewhere refuses S4, S5 has not']

@@ -1,0 +1,9 @@
+import { chainOf, simplifyChain, waterPolygons } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { waterBody } from '/home/user/maps-scratch/fix-wt/plat/packages/site/test/water/support.ts';
+import { area2, outerRing } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/fix-wt/plat/packages/kernel/src/index.ts';
+process.env.SEGFIX='1';const R={x:80000,y:80000} as any;
+for(const [w,sl] of [[1000,0.0125],[1000,0.016]]){const b=waterBody('water:river:0','river',[[-80000,-20000],[-80000+40000*sl,20000],[-60000,40000],[0,40000],[80000,30000]].map(([x,y])=>({x,y})),w);
+const c:any=chainOf(b,R,[]);const s=simplifyChain(c.pts,c.half);console.log(JSON.stringify(s.pts.map((q:any)=>[q.x,q.y])),s.half);
+const bu:any=buffer([s.pts],s.half,'round','round');console.log('buffer',bu.ok&&bu.value.map((r:any)=>r.length+':'+area2(r)/2e4));const cl:any=booleans('intersection',bu.value,[outerRing(R)],'nonzero');console.log('clip',cl.ok?cl.value.map((r:any)=>area2(r)/2e4+' '+JSON.stringify(r.map((q:any)=>[q.x,q.y]))):cl);
+const p:any=waterPolygons([b],R,{slowOnly:true});console.log('parts',p.value.reaches.map((r:any)=>r.parts.map((z:any)=>area2(z.rings[0])/2e4)));}

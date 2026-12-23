@@ -1,0 +1,44 @@
+--- a/plat/packages/layout/test/growth/s5cd/trim.test.ts
++++ b/plat/packages/layout/test/growth/s5cd/trim.test.ts
+@@ -15,7 +15,7 @@
+ // makes a provisional street without its own one-armed `end` row (`prune.test.ts` holds that on the stage's runs), so its
+ // refusal is pinned here on streets built by hand.
+ import { describe, expect, it } from 'vitest';
+-import { recomputeLevelDigest, type LatticePoint } from '@plat/kernel';
++import { recomputeLevelDigest, type Kernel, type LatticePoint } from '@plat/kernel';
+ import type { Id, Junction, Way } from '@plat/model';
+ import { RIVER_BLUEPRINT } from '../../../src/index.js';
+ import { generated } from '../../../src/enceinte/water.js';
+@@ -28,6 +28,14 @@
+ const jn = (id: Id, arms: Id[], kind: Junction['kind']): Junction => ({ id, vertex: { role: 'junction', entity: id, ordinal: 0 }, arms, kind, lifecycle: generated(0) });
+ const wayOf = (id: Id, cls: Way['class'], from: Id, to: Id, provisional = false): Way => ({ id, class: cls, spine: { role: 'way', entity: id }, width: 600 as Way['width'], from: { kind: 'junction', id: from }, to: { kind: 'junction', id: to }, growthStage: 3, epoch: 0, provisional, lifecycle: generated(0) });
+ 
++/** A street as the stage lays it: its two junction rows as knots on its own ends (proposals.ts insertDefault). */
++function layStreet(k: Kernel, pts: readonly LatticePoint[], entity: string, from: string): void {
++  const r = k.tx({ key: GROUND, level: 1, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 4 as never }, stage: 4 as never, rederivesFrom: 4 as never, workLimit: 10_000_000 }, (o) =>
++    k.geom.insertChain(o, pts, [{ role: 'way' as never, entity }], 'mandatory', { knots: [{ index: 0, role: 'junction', ordinal: 0, entity: from }] as never }),
++  );
++  if (!r.ok) throw new Error(`layStreet: ${r.code} ${r.detail}`);
++}
++
+ /**
+  * The ribbon's stage 3 on a hand-built arena: the arterial `way:10` along y = 0, the provisional secondary `way:3` north
+  * from (0, 0) to (0, `endY`) — its origin a T (`junction:0`), its end an `end` row (`junction:1`) — and the stage's
+@@ -36,7 +44,7 @@
+ function ribbonCase(endY: number, edgeY: number): { state: GrowthState; rec: S5cRecord; street: GrownStreet; k: ReturnType<typeof squareArena>['k'] } {
+   const { k } = squareArena();
+   lay(k, [P(-50_000, 0), P(50_000, 0)], 'way', 'way:10');
+-  lay(k, [P(0, 0), P(0, endY)], 'way', 'way:3');
++  layStreet(k, [P(0, 0), P(0, endY)], 'way:3', 'junction:0');
+   const meet = jn('junction:0', ['way:10', 'way:3'], 'T');
+   const end = jn('junction:1', ['way:3'], 'end');
+   const way = wayOf('way:3', 'secondary', 'junction:0', 'junction:1', true);
+@@ -148,7 +156,7 @@
+   // `junction:4`, the next after the arena's rows 0 – 3 (the pre-round trim, which refused `way:3`, gave it the same).
+   it('a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8)', () => {
+     const { state, rec, street, k } = ribbonCase(5_000, 4_998);
+-    lay(k, [P(10_000, 0), P(10_000, 6_000)], 'way', 'way:4');
++    layStreet(k, [P(10_000, 0), P(10_000, 6_000)], 'way:4', 'junction:2');
+     const meet4 = jn('junction:2', ['way:10', 'way:4'], 'T');
+     const end4 = jn('junction:3', ['way:4'], 'end');
+     const way4 = wayOf('way:4', 'secondary', 'junction:2', 'junction:3', true);

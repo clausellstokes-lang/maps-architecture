@@ -9,7 +9,8 @@
 // ring (`faceKey`). In a mixed reading vertices come before edges and edges before faces. Every answer is filtered
 // exactly against the live geometry of the level-n route — a vertex's point in the closed box, a piece's segment
 // meeting it, a face's route rings meeting it — with exact integer predicates, so it never depends on a stored box,
-// on which structure holds an item, on whether a finer level has been derived, or on a slot's number (C-0160).
+// on which structure holds an item, on whether a finer level has been derived, or on a slot's number (C-0160). A query
+// for faces alone reads level n alone: a coarser record answers no level-n query (Q69 (b), C-0550).
 import { searchPacked, type PackedTree } from '../adapters/flatbush.js';
 import {
   compareVertices,
@@ -230,7 +231,9 @@ export function query(p: Plat, key: PlatKey, level: Level, box: Box, kinds: Quer
   const vertices = new Set<VertexId>();
   const pieces = new Map<HalfEdgeId, RoutePiece>();
   const faces = new Set<FaceId>();
-  for (let m = 0; m <= level; m++) {
+  // A face answers at its own level only, so a query for neither vertices nor edges reads the query's level alone — in a
+  // debug build too: `collect`'s assertions on the coarser levels then run at the next query for vertices or edges.
+  for (let m = wantV || wantE ? 0 : level; m <= level; m++) {
     const lm = m as Level;
     collect(p, idx, lm, box, (kind, slot) => {
       if (kind === ITEM_VERTEX) {

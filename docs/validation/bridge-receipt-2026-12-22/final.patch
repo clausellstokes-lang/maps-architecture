@@ -1,0 +1,84 @@
+--- a/plat/bench/src/site/receipts.ts
++++ b/plat/bench/src/site/receipts.ts
+@@ -162,11 +162,11 @@
+ export interface BridgeReceipt {
+   readonly sites: number;
+   readonly built: number;
+-  /** Built bridges whose way has an L1 edge between their two deck_end vertices (the span). */
++  /** Built bridges whose way runs straight along the deck between their two deck_end vertices (the span, `spanEdges`). */
+   readonly builtWithSpan: number;
+   /** Built bridges whose way's `bridge` names them. */
+   readonly builtWayNamed: number;
+-  /** Sites still sites whose deck ends meet no way edge. */
++  /** Sites still sites whose deck ends meet none of S4's ways (a street S5c ends on that bank is no use of the site). */
+   readonly sitesClear: number;
+   /** Way edges over water that are not a span (0: routes cross water only at decks). */
+   readonly wayOverWaterOffSpan: number;
+@@ -711,7 +711,39 @@
+ 
+ // ---- S4: the spans ------------------------------------------------------------------------------------------------------------
+ 
+-/** C-0076's receipt: a built bridge's way spans its two deck ends; a site no route uses meets no way. */
++/**
++ * The span of `way` over the deck a–z: its edges from one deck end to the other, straight along the deck (within the
++ * harness's 2 cm) — one L1 edge, or its pieces where a district bound crosses it (S6's settlement perimeter, §4.5; §5.3's
++ * crossing row: "the edges between its two deck vertices"). A vertex between the ends is such a crossing and nothing
++ * else: every other row on its edges is a `district_bound`, at least one, and it carries no row but the kernel's own
++ * `shape` (§2.2 rule 3: a line's own point). A bare vertex, a bend, a wall, its gate or its strips, another way break
++ * the span (N-54 (3)). Null where the way lays no such path.
++ */
++function spanEdges(p: Plat, ways: readonly EdgeRow[], a: LatticePoint, z: LatticePoint, way: string): number[] | null {
++  const own = (r: { role: string; entity: string }): boolean => r.role === 'way' && r.entity === way;
++  // whole numbers, exact: the place along the deck measured as a length would lose a span by its last bit
++  const along = (q: LatticePoint): number => (q.x - a.x) * (z.x - a.x) + (q.y - a.y) * (z.y - a.y);
++  const near = (q: LatticePoint): boolean => Math.abs((q.x - a.x) * (z.y - a.y) - (q.y - a.y) * (z.x - a.x)) <= WET_DEPTH_CM * Math.hypot(z.x - a.x, z.y - a.y);
++  const on: { i: number; u: LatticePoint; v: LatticePoint }[] = [];
++  ways.forEach((e, i) => {
++    if (!e.rows.some(own)) return;
++    const [u, v] = along(e.a) < along(e.b) ? [e.a, e.b] : [e.b, e.a];
++    if (along(u) >= 0 && along(u) < along(v) && along(v) <= along(z) && near(u) && near(v)) on.push({ i, u, v });
++  });
++  on.sort((s, t) => along(s.u) - along(t.u));
++  if (on.length === 0 || !same(on[0].u, a) || !same(on[on.length - 1].v, z)) return null;
++  for (let n = 1; n < on.length; n += 1) {
++    if (!same(on[n - 1].v, on[n].u)) return null;
++    const v = vertexAt(p, on[n].u);
++    const lines = outgoing(p, v).map((h) => rowsOn(p, 'edge', h).map((r) => rowKey(p, r) as { role: string; entity: string }));
++    const others = lines.flatMap((rs) => rs.filter((r) => !own(r)));
++    if (rowsOn(p, 'vertex', v).some((r) => rowKey(p, r).role !== 'shape')) return null;
++    if (lines.some((rs) => rs.length === 0) || others.length === 0 || others.some((r) => r.role !== 'district_bound')) return null;
++  }
++  return on.map((e) => e.i);
++}
++
++/** C-0076's receipt: a built bridge's way spans its two deck ends; a site no route uses meets none of S4's ways. */
+ export function bridgeReceipt(k: Kernel, p: Plat, water: WaterSet, s4: S4Output): BridgeReceipt {
+   const w = waterIndex(p, water);
+   const ways = edgesWith(p, 'way');
+@@ -728,21 +760,22 @@
+   let named = 0;
+   let clear = 0;
+   const spans = new Set<number>();
++  const routed = new Set<string>(s4.network.ways.map((x) => x.id));
+   for (const b of s4.bridges) {
+     const de = ends(b);
+     if (b.state === 'built') {
+       built += 1;
+       const way = s4.network.ways.find((w) => w.id === b.way);
+       if (way?.bridge === b.id) named += 1;
+-      const i = de.length === 2 ? ways.findIndex((e) => e.rows.some((r) => r.role === 'way' && r.entity === b.way) && ((same(e.a, de[0]) && same(e.b, de[1])) || (same(e.a, de[1]) && same(e.b, de[0])))) : -1;
+-      if (i >= 0) {
++      const path = de.length === 2 && b.way !== null ? spanEdges(p, ways, de[0], de[1], b.way) : null;
++      if (path !== null) {
+         span += 1;
+-        spans.add(i);
++        for (const i of path) spans.add(i);
+       }
+     } else if (de.length === 2) {
+       const touched = de.some((q) => {
+         const v = vertexAt(p, q);
+-        return v >= 0 && incidentRows(p, v).some((r) => r.role === 'way');
++        return v >= 0 && incidentRows(p, v).some((r) => r.role === 'way' && routed.has(r.entity));
+       });
+       if (!touched && b.way === null) clear += 1;
+     }

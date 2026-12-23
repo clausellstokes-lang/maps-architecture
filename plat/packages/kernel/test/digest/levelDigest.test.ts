@@ -4,13 +4,15 @@
 // derivation never changes a coarser level's digest (§3.3's canonical key); promotion then demotion restores the
 // coarser level's digest exactly; no digest depends on slots. Round s1 (N-56 (5), C-0305): the maintained state is keyed
 // on the arena's (restore generation, version), so a savepoint put back across committed batches never leaves a state
-// that reads current again once the version comes back.
+// that reads current again once the version comes back. Round s4 (Q227): no maintained state is built, attached or served
+// while a batch is open on the arena (the last describe).
 import { describe, expect, it } from 'vitest';
-import { faceWalk, facesOfOwner, handleOf, isFaceLive, type Plat } from '../../src/arena/index.js';
+import { createPlat, debugAssertions, faceWalk, facesOfOwner, handleOf, isFaceLive, setDebugAssertions, type Plat } from '../../src/arena/index.js';
 import {
   attachLevelDigests,
   changedEntities,
   freshLevelDigests,
+  hasLevelDigests,
   levelDigest,
   levelDigestBuilds,
   levelDigests,
@@ -23,7 +25,7 @@ import { insertChain } from '../../src/insert/index.js';
 import { removeEdges, restoreGeneration, restoreSavepoint, setOwner, takeSavepoint, tx, type CommitRecord, type DirtySet, type Overlay, type TxEnv } from '../../src/tx/index.js';
 import type { Level } from '../../src/types/index.js';
 import { ALONG_MIX, DEFAULT_MIX, randomBatch, rng, type Live, type Mix } from '../tx/fuzzgen.js';
-import { commit, framed, must, pt, S6, spec, vertexAtPoint } from '../tx/support.js';
+import { bits, commit, framed, must, pt, S6, spec, vertexAtPoint } from '../tx/support.js';
 
 const ENV: TxEnv = { onCommit: updateLevelDigests };
 const LV: Level[] = [0, 1, 2, 3, 4];
@@ -553,5 +555,190 @@ describe('reach and lanes the fuzz families cover only together', () => {
     expect(() => recomputeLevelDigest(p, 1)).toThrow('digest: two L1 face items share the sort key 0,0,0,0 (§3.3: the key is total; a degenerate face)');
     // A FaceRef over both (district:a owns them) reads them in the same order, so it is refused alike.
     expect(() => freshLevelDigests(p).ref(DISTRICT)).toThrow('digest: two L1 face items share the sort key 0,0,0,0 (§3.3: the key is total; a degenerate face)');
+  });
+});
+
+// The key (restore generation, version) names an arena state between batches only: an open batch has moved neither yet.
+describe('Q227: no maintained state is built, attached or served while a batch is open on the arena', () => {
+  const OPEN_BATCH = 'digest: the level digests are read or attached while a batch is open on the arena (between batches only; a fresh reading keeps nothing)';
+  const REFUSE = { ok: false as const, code: 'E_INVARIANT' as const, detail: 'refused by the test' };
+  const DONE = { ok: true as const, value: null, warnings: [] };
+  const street = (o: Overlay) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory');
+
+  /** What `f` throws, or null. */
+  const thrown = (f: () => unknown): string | null => {
+    try {
+      f();
+      return null;
+    } catch (e) {
+      return (e as Error).message;
+    }
+  };
+
+  /** Every door that keeps a state or serves a kept one, `view` a maintained view taken before the batch (null: none). */
+  const doors = (p: Plat, view: ReturnType<typeof levelDigests> | null): [string, () => unknown][] => [
+    ['attachLevelDigests', () => attachLevelDigests(p)],
+    ...LV.map((n): [string, () => unknown] => [`levelDigest ${n}`, () => levelDigest(p, n)]),
+    ['levelDigests', () => levelDigests(p)],
+    ...(view === null ? [] : [
+      ...LV.map((n): [string, () => unknown] => [`a held view's level ${n}`, () => view.level(n)]),
+      ['a held view\'s FaceRef', () => view.ref(DISTRICT)] as [string, () => unknown],
+      ['a held view\'s ChainRef', () => view.ref(WAY)] as [string, () => unknown],
+    ]),
+  ];
+
+  /** Every door refuses with the pinned text and writes nothing: the arena and its index stand bit for bit. */
+  function refusesAll(p: Plat, view: ReturnType<typeof levelDigests> | null): void {
+    const before = bits(p);
+    for (const [name, door] of doors(p, view)) expect(thrown(door), name).toBe(OPEN_BATCH);
+    expect(bits(p)).toBe(before);
+  }
+
+  for (const attached of [false, true]) {
+    it(`(P1) every door refuses inside a batch, before its first write and after it; the batch commits; the next read is current (a state ${attached ? 'attached' : 'not attached'})`, () => {
+      const p = framed();
+      if (attached) attachLevelDigests(p);
+      const view = attached ? levelDigests(p) : null;
+      commit(p, 1, (o) => {
+        refusesAll(p, view);
+        must(street(o));
+        refusesAll(p, view);
+        expect(hasLevelDigests(p)).toBe(attached);
+        return DONE;
+      }, {}, ENV);
+      expect(all(p)).toEqual(fresh(p));
+      expect(levelDigestBuilds(p)).toBe(1);
+      // Between batches the held view answers again, of the state the commit moved.
+      if (view !== null) expect(LV.map((n) => hex(view.level(n)))).toEqual(fresh(p));
+    });
+  }
+
+  it('(P1) a door\'s throw left uncaught is a programming error like any other: rethrown with its place, the arena as before the batch', () => {
+    const p = framed();
+    const before = bits(p);
+    expect(thrown(() => tx(p, spec(1), (o) => {
+      must(street(o));
+      levelDigest(p, 1);
+      return DONE;
+    }, ENV))).toBe(`tx 8/L1/callback/fn: ${OPEN_BATCH}`);
+    expect(bits(p)).toBe(before);
+    expect(all(p)).toEqual(all(framed()));
+  });
+
+  for (const attached of [false, true]) {
+    it(`(P2) a read tried inside a batch that is then refused leaves nothing behind: the digest after it equals a twin's that never ran it (a state ${attached ? 'attached' : 'not attached'})`, () => {
+      const p = framed();
+      const twin = framed();
+      if (attached) attachLevelDigests(p);
+      let half: string[] = [];
+      const r = tx(p, spec(1), (o) => {
+        must(street(o));
+        for (const [, door] of doors(p, null)) thrown(door);
+        half = fresh(p);
+        return REFUSE;
+      }, ENV);
+      expect(r.ok).toBe(false);
+      expect(all(p)).toEqual(all(twin));
+      expect(all(p)).toEqual(fresh(p));
+      expect(levelDigestBuilds(p)).toBe(1);
+      // The control: the half-made content reads otherwise from L1 on, so a state kept inside the batch would show.
+      expect(half[0]).toBe(all(twin)[0]);
+      for (let m = 1; m <= 4; m++) expect(half[m], `L${m}`).not.toBe(all(twin)[m]);
+    });
+  }
+
+  it('(P3) the two fresh readings answer inside a batch, of the overlay as it stands, and keep nothing', () => {
+    const p = framed();
+    const done = framed();
+    commit(done, 1, street);
+    commit(p, 1, (o) => {
+      expect(fresh(p)).toEqual(fresh(framed()));
+      must(street(o));
+      expect(fresh(p)).toEqual(fresh(done));
+      const v = freshLevelDigests(p);
+      expect(LV.map((n) => hex(v.level(n)))).toEqual(fresh(done));
+      expect(hex(v.ref(WAY))).toBe(hex(freshLevelDigests(done).ref(WAY)));
+      expect(hasLevelDigests(p)).toBe(false);
+      expect(levelDigestBuilds(p)).toBe(0);
+      return DONE;
+    }, {}, ENV);
+    expect(hasLevelDigests(p)).toBe(false);
+    expect(levelDigestBuilds(p)).toBe(0);
+  });
+
+  it('(P4) the listener is no such read: an attached state follows each committed batch, and is read right after its update in the same onCommit', () => {
+    const p = framed();
+    attachLevelDigests(p);
+    const read: string[][] = [];
+    const env: TxEnv = {
+      onCommit: (q, dirty, record) => {
+        updateLevelDigests(q, dirty, record);
+        read.push(all(q));
+      },
+    };
+    commit(p, 1, street, {}, env);
+    expect(all(p)).toEqual(fresh(p));
+    expect(read).toEqual([fresh(p)]);
+    commit(p, 3, (o) => insertChain(o, [pt(2000, 3500), pt(2000, 2000)], [{ role: 'plot_line', entity: 'plot:1' }], 'mandatory'), {}, env);
+    expect(all(p)).toEqual(fresh(p));
+    expect(read[1]).toEqual(fresh(p));
+    expect(levelDigestBuilds(p)).toBe(1);
+  });
+
+  it('(P5) the refusal holds with the debug assertions off (a production build): it is no assertion', () => {
+    const p = framed();
+    attachLevelDigests(p);
+    const view = levelDigests(p);
+    const was = debugAssertions();
+    try {
+      setDebugAssertions(false);
+      commit(p, 1, (o) => {
+        must(street(o));
+        refusesAll(p, view);
+        return DONE;
+      }, {}, ENV);
+    } finally {
+      setDebugAssertions(was);
+    }
+    expect(all(p)).toEqual(fresh(p));
+  });
+
+  it('a view held from before a batch would answer true of neither content: its reference resolves on the half-made arena, its items are the old ones', () => {
+    // district:a owns both L1 faces; the batch hands one to district:b, which then owns it on the overlay only.
+    const p = streetArena(2000);
+    const view = levelDigests(p);
+    const other = { owner: 'district:b', level: 1 as Level };
+    const before = hex(view.ref(other));
+    const r = tx(p, spec(1, { stage: S6, rederivesFrom: S6 }), (o) => {
+      must(setOwner(o, [facesOfOwner(p, 1, handleOf(p, 'district:a'))[0]], 'district:b'));
+      expect(thrown(() => view.ref(other))).toBe(OPEN_BATCH);
+      expect(hex(freshLevelDigests(p).ref(other))).not.toBe(before);
+      return REFUSE;
+    }, ENV);
+    expect(r.ok).toBe(false);
+    expect(hex(view.ref(other))).toBe(before);
+  });
+
+  it('an arena with no index has no batch: its digests read and attach as before', () => {
+    const p = framed();
+    const bare = createPlat({ layer: 'ground', part: 0 }, p.frame);
+    expect(bare.index).toBeUndefined();
+    attachLevelDigests(bare);
+    expect(all(bare)).toEqual(fresh(bare));
+    expect(LV.map((n) => hex(levelDigests(bare).level(n)))).toEqual(fresh(bare));
+  });
+
+  it('a batch open on one arena refuses no read of another', () => {
+    const a = framed();
+    const b = framed();
+    commit(a, 1, (o) => {
+      must(street(o));
+      attachLevelDigests(b);
+      commit(b, 1, street, {}, ENV);
+      expect(all(b)).toEqual(fresh(b));
+      expect(thrown(() => levelDigest(a, 1))).toBe(OPEN_BATCH);
+      return DONE;
+    }, {}, ENV);
+    expect(all(a)).toEqual(all(b));
   });
 });

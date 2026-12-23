@@ -1,0 +1,21 @@
+// an independent judge: the kernel's own buffer of the same course (clipped), against the fast ring before and after; area and Hausdorff distance
+import { readFileSync, appendFileSync, existsSync } from 'node:fs';
+import { chainOf, simplifyChain, fastRings, provedRings } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { area2, outerRing } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/fix-wt/plat/packages/kernel/src/index.ts';
+const [list, k, m, out] = process.argv.slice(2); const reach = { x: 400000, y: 400000 };
+const done = new Set(existsSync(out) ? readFileSync(out, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l).id) : []);
+const todo = readFileSync(list, 'utf8').trim().split('\n');
+type P = { x: number; y: number };
+function grid(R: P[][]) { const G = new Map<number, [P, P][]>(); const C = 2000; for (const r of R) for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; for (let X = Math.floor(Math.min(a.x, b.x) / C) - 1; X <= Math.floor(Math.max(a.x, b.x) / C) + 1; X++) for (let Y = Math.floor(Math.min(a.y, b.y) / C) - 1; Y <= Math.floor(Math.max(a.y, b.y) / C) + 1; Y++) { const q = (X + 500) * 2000 + Y + 500; (G.get(q) ?? G.set(q, []).get(q)!).push([a, b]); } } return (p: P) => { const s = G.get((Math.floor(p.x / C) + 500) * 2000 + Math.floor(p.y / C) + 500); let d = Infinity; if (s) for (const [a, b] of s) { const dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy; const t = L ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L)) : 0; d = Math.min(d, Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y)); } return Math.min(d, 2000); }; }
+const dist = (A: P[][], B: P[][]) => { const g = grid(B); const o: number[] = []; for (const r of A) for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 200)); for (let t = 0; t < n; t++) o.push(g({ x: a.x + (b.x - a.x) * t / n, y: a.y + (b.y - a.y) * t / n })); } return o; };
+const st = (A: P[][], B: P[][]) => { const o = [...dist(A, B), ...dist(B, A)].sort((x, y) => x - y); return { med: +o[o.length >> 1].toFixed(1), p95: +o[Math.floor(o.length * 0.95)].toFixed(1), max: +o[o.length - 1].toFixed(1) }; };
+const A = (R: readonly (readonly P[])[]) => Math.round(R.reduce((q, r) => q + area2(r), 0) / 2e4);
+const cache = new Map<string, any[]>();
+todo.forEach((id, i) => { if (i % Number(m) !== Number(k) || done.has(id)) return; const [f, c, s] = id.split(' '); const file = `cap/${f}-${c}-${Number(s) % 3}.jsonl`; if (!cache.has(file)) { cache.clear(); cache.set(file, readFileSync(file, 'utf8').trim().split('\n')); }
+  const row = cache.get(file)!.map((l) => l.startsWith(`{"f":"${f}","c":"${c}","s":${s},`) ? JSON.parse(l) : null).find(Boolean); const b = row.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile);
+  const chain = chainOf(b, reach, [])!; const p = simplifyChain(chain.pts, chain.half); const F: any = {}; for (const e of ['0', '1']) { process.env.SEGFIX = e; F[e] = fastRings(b, p, chain, [b], reach, []); }
+  const t = Date.now(); const buf: any = buffer([p.pts], p.half, 'round', 'round'); const clip: any = booleans('intersection', buf.value, [outerRing(reach)], 'nonzero'); const ms = Date.now() - t; const J = clip.value as P[][]; const old = typeof F[0] === 'string' ? provedRings(clip.value, reach, []) : F[0];
+  const rec: any = { id, ms, judge: A(J), n: p.pts.length, was: typeof F[0] === 'string' ? F[0] : 'fast' };
+  if (typeof old !== 'string') rec.old = { a: A(old), rings: old.length, ...st(old as any, J) }; if (typeof F[1] !== 'string') { rec.new = { a: A(F[1]), rings: F[1].length, ...st(F[1], J) }; if (typeof old !== 'string') rec.move = st(old as any, F[1]); } else rec.new = F[1];
+  appendFileSync(out, JSON.stringify(rec) + '\n'); });

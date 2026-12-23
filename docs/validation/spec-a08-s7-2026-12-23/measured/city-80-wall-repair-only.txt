@@ -1,0 +1,6 @@
+k_none -> k_rungs towns 80 first stage that moves {'S3': 63, None: 8, 'S5': 9} refusals changed []
+   wall 1 lines moved 63 in towns 63 median m 1.32 max m 39.92 gone 0
+   main ways lines moved 24 in towns 17 median m 49.32 max m 793.64 gone 0
+   wall 2+ lines moved 51 in towns 51 median m 1.3 max m 49.37 gone 0
+   S6 perimeter lines moved 2 in towns 2 median m 43.06 max m 43.06 gone 0
+   ms {'corridorRings': [262478, 274296], 'reoffset': [2999427, 63645], 'unionOuter': [17091, 290], 'lines': [226168, 235468], 'slowRings': [243995, 228793], 'overlayRing': [120896, 117852]} stages {'S1': [771074, 718405], 'S3': [2597433, 1475358], 'S4': [66255, 61659], 'S5': [3403173, 1673293], 'S6': [203099, 193719]}

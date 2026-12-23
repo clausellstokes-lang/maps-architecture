@@ -1,0 +1,44 @@
+// The base's junction row (Q247's lesson; Q242): at S4's and S5's end each junction names only ways that meet at its vertex.
+import { ok, type KernelResult } from '@plat/kernel';
+import type { Junction, Way } from '@plat/model';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const plant = vi.hoisted(() => ({ s4: null as null | ((js: unknown[], ws: unknown[]) => void), s5: null as null | ((s: { junctions: unknown[]; ways: unknown[] }) => void) }));
+vi.mock('../../../src/backbone/stage.js', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('../../../src/backbone/stage.js')>();
+  return { ...orig, s4Stage: () => { const s = orig.s4Stage(); return { ...s, run: (i: never, c: never) => { const r = s.run(i, c); if (r.ok) plant.s4?.(r.value.network.junctions as unknown[], r.value.network.ways as unknown[]); return r; } }; } };
+});
+vi.mock('../../../src/growth/prune.js', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('../../../src/growth/prune.js')>();
+  return { ...orig, pruneAndTrim: (i: { k: number; state: never }) => { const r = orig.pruneAndTrim(i as never); if (i.k === 3) plant.s5?.(i.state); return r; } };
+});
+const { FLAT_BLUEPRINT, runBase } = await import('../../../src/index.js');
+const BP = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
+/** A fresh junction that names, beside its own ways, one way that does not meet it. */
+const far = (js: Junction[], ws: Way[]): { i: number; way: string } => { for (let i = 0; i < js.length; i += 1) for (const w of ws) if (!js[i].arms.includes(w.id) && !js.some((j) => j.id !== js[i].id && false)) return { i, way: w.id }; throw new Error('no plant'); };
+const reached = new Error('S6 reached');
+const go = () => runBase(BP, 1, { kind: 'all' }, { onBatch: (b) => { if (b.stage === 'S6') throw reached; } });
+afterEach(() => { plant.s4 = null; plant.s5 = null; });
+void ok; type _K = KernelResult<never>;
+
+describe('junction-arms (Q247): a junction names only ways that meet at its vertex', () => {
+  it('S4: an arm whose way stands elsewhere refuses S4, S5 has nothing to grow on', { timeout: 300_000 }, () => {
+    let text = '';
+    plant.s4 = (js, ws) => { const f = far(js as Junction[], ws as Way[]); const j = (js as Junction[])[f.i]; js[f.i] = { ...j, arms: [...j.arms, f.way] }; text = `${j.id} names ${f.way}, which does not pass its vertex`; };
+    const r = go();
+    expect(r.model.refusals.get('S4')).toEqual({ code: 'E_INVARIANT', detail: `junction-arms: 1 problem(s) at S4's end: ${text}` });
+    expect(r.report.stages.find((s) => s.name === 'S4')?.invariants[0]).toEqual({ name: 'junction-arms', scope: 'stage', pass: false, count: 1 });
+    expect(r.model.data.has('ways')).toBe(false);
+  });
+  it('S5: the same, an arm that is no way of the town, and a junction without a vertex, all named', { timeout: 300_000 }, () => {
+    let text = '';
+    plant.s5 = (s) => { const js = s.junctions as Junction[]; const f = far(js, s.ways as Way[]); const a = js[f.i]; const g = f.i === 0 ? 1 : 0; const b = js[g]; const h = js.length - 1; const c = js[h];
+      js[f.i] = { ...a, arms: [...a.arms, f.way] }; js[g] = { ...b, arms: [...b.arms, 'way:none'] }; js[h] = { ...c, vertex: { ...c.vertex, entity: 'junction:none' } };
+      const at = [[f.i, `${a.id} names ${f.way}, which does not pass its vertex`], [g, `${b.id} names way:none, no way of the town`], [h, `${c.id} has no vertex of its own`]] as [number, string][]; text = at.sort((x, y) => x[0] - y[0]).map((x) => x[1]).join('; '); };
+    const r = go();
+    expect(r.model.refusals.get('S5')).toEqual({ code: 'E_INVARIANT', detail: `junction-arms: 3 problem(s) at S5's end: ${text}` });
+    expect(r.model.data.has('s5')).toBe(false);
+    expect((r.model.data.get('junctions') as Junction[]).length).toBeGreaterThan(0); // S4's stand
+  });
+  it('the town as it is: the row holds once at S4 and at S5', { timeout: 300_000 }, () => { expect(go).toThrow(reached); });
+});
