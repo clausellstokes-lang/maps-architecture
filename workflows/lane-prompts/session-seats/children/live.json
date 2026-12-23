@@ -573,13 +573,13 @@
    "name": "site-301",
    "session": "session_01FE9mEtZ8KX2C3sah7Euccv",
    "what": "site bench, CITY, seeds 301-350",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "state": "done: replaced by site7-301 and site7-351 on a2be00a5 (J868); archived"
   },
   {
    "name": "site-351",
    "session": "session_01FE9mEugW6ufzyniTMbPTEo",
    "what": "site bench, CITY, seeds 351-400",
-   "state": "archived 16:30Z: unarchive and message when a place is free"
+   "state": "done: replaced by site7-301 and site7-351 on a2be00a5 (J868); archived"
   },
   {
    "name": "fusion-001",
@@ -700,6 +700,30 @@
    "session": "session_01FE9mEuhhnMUNiZDak5VKpw",
    "what": "gate main4-p2of2 of e3537513 (landings 110 to 112, batch s1-speed-1)",
    "state": "done: read 03:07Z, declared reds only (Q152, Q202); archived"
+  },
+  {
+   "name": "G16",
+   "session": "session_01FE9mEvmcTgpf7QkBFexw6C",
+   "what": "gate main5-p1of2 @ a2be00a5 (landings 113 to 117 with their seams)",
+   "state": "running since 04:38Z"
+  },
+  {
+   "name": "G17",
+   "session": "session_01FE9mExDG65XjcmvneiW2KH",
+   "what": "gate main5-p2of2 @ a2be00a5 (landings 113 to 117 with their seams)",
+   "state": "running since 04:38Z"
+  },
+  {
+   "name": "site7-301",
+   "session": "session_01FE9mEvE693mvGAW13HK1WS",
+   "what": "site bench, CITY, seeds 301-350, on a2be00a5 (walls after the 114th landing)",
+   "state": "running since 04:49Z"
+  },
+  {
+   "name": "site7-351",
+   "session": "session_01FE9mEwr1uHyZVz8SqAdErp",
+   "what": "site bench, CITY, seeds 351-400, on a2be00a5 (walls after the 114th landing)",
+   "state": "running since 04:49Z"
   }
  ]
 }

@@ -33,10 +33,12 @@
 
 | run | session | what | state |
 |---|---|---|---|
-| site-301 | session_01FE9mEtZ8KX2C3sah7Euccv | site bench, CITY, seeds 301-350 | archived 16:30Z: unarchive and message when a place is free |
-| site-351 | session_01FE9mEugW6ufzyniTMbPTEo | site bench, CITY, seeds 351-400 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
+| G16 | session_01FE9mEvmcTgpf7QkBFexw6C | gate main5-p1of2 @ a2be00a5 (landings 113 to 117 with their seams) | running since 04:38Z |
+| G17 | session_01FE9mExDG65XjcmvneiW2KH | gate main5-p2of2 @ a2be00a5 (landings 113 to 117 with their seams) | running since 04:38Z |
+| site7-301 | session_01FE9mEvE693mvGAW13HK1WS | site bench, CITY, seeds 301-350, on a2be00a5 (walls after the 114th landing) | running since 04:49Z |
+| site7-351 | session_01FE9mEwr1uHyZVz8SqAdErp | site bench, CITY, seeds 351-400, on a2be00a5 (walls after the 114th landing) | running since 04:49Z |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
 
@@ -50,7 +52,7 @@
 
 **The watch:** the watch seat session_01FE9mEt6Ri36PocYFCKDNzL (hourly task trig_017DQypPSutkNfq8QhGJ4jcm at :43) and this seat's hourly heartbeat trig_013F31oN91cv5Skku1LyMTef at :47. A child's message only queues while the seat is inside a long turn: call `ReadNotifications` yourself (tools/session/takeover-settings.md §4).
 
-**The allowance (J867):** the seven-day window read 0.57 at 02:33Z and 0.72 at 04:24Z on 2026-12-23 (field `utilization` of a session's `rate_limit_event`; `list_events` with kinds ["rate_limit_event"]), about 0.08 an hour with twenty-two children; it resets on 2026-12-25 09:00Z and there is no overage. RULE until then: running rounds finish and land; a new round only on the critical path of the one change, and none at all from 0.85 on; at 0.92 everything that would not end by itself is brought to a snapshot and rests; the rest belongs to the owner's own use and to landings.
+**The allowance (J868, THE OWNER'S WORD of 2026-12-23 04:47Z: "Keep going until 98%"):** the seven-day window read 0.57 at 02:33Z and 0.72 at 04:24Z on 2026-12-23 (field `utilization` of a session's `rate_limit_event`; `list_events` with kinds ["rate_limit_event"]), about 0.08 an hour with twenty-two children; it resets on 2026-12-25 09:00Z and there is no overage. So rounds are launched and landed until it reads 0.98; J867's reserve is withdrawn. From about 0.93 on this seat keeps every branch, the ledger, live.json and this file current after each step, for the stop can come inside a turn; what is unfinished then stands on its `wip/` branch (a snapshot every few minutes) and is resumed after the reset.
 
 **The limit (J821):** the account runs about thirty-two CONTAINERS at once ("Too many tasks at once", org_container_limit). Past it a new session is created but not started, AND AN IDLE CHILD CANNOT WAKE: a message to it is delivered and nothing happens until a place is free and a second message comes. So never fill the account: keep SIX places free (the watch seat's hourly wake, the next gate child, children whose container restarts). The compute children give way first: seven were archived at 16:30Z (`live.json`, `runs`, `state`) and are started again, by `unarchive_session` and one message, when rounds have landed. Archive a round child when its round is landed and gated.
 
