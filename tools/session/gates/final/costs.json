@@ -123,7 +123,7 @@
  "agreeMs": {
   "arr-booleans-buffers/agreement-booleans.test.ts": 38.2,
   "arr-booleans-buffers/agreement-buffer.test.ts": 108.2,
-  "arr-booleans-buffers/agreement-faces.test.ts": 218,
+  "arr-booleans-buffers/agreement-faces.test.ts": 249,
   "arr-bands/agreement-corridor.test.ts": 53.6,
   "arr-bands/agreement-tilerings.test.ts": 10.7
  },

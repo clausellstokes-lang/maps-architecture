@@ -25,7 +25,7 @@ One driver runs a share of any final run in one container; one fold turns the pi
 | `edge` | R3 | one fixture, 100 seeds | none (all fixtures, 1 000 seeds) |
 | `fuzz` | R4 | one primitive, a slice of about 20 minutes | none (all primitives, 10^6) |
 | `props` | R4c | one test file at one seed, 25 000 cases a property | `runs=25000 seeds=<forty fresh ones>` |
-| `agree` | R4d | one agreement test file at one seed, 10 000 cases | `runs=10000 seeds=<fifty-two fresh ones>` |
+| `agree` | R4d | one agreement test file at one seed, 5 000 cases | `runs=5000 seeds=<104 fresh ones>` |
 | `determinism` | R9 | one seed: the legs' cells, for seeds 1 to 20 the pair, for 1 and 2 the checks | `seeds=1-100 pairs=20 checks=2` |
 | `suite` | R11 | up to twelve test files of one project; s3seeds and s5seeds by cell | none |
 | `cmd` | R4b, R5 to R8, R14, R18 to R20 | one command, run alone | `jobs=<names>` (kinds.py, `COMMANDS`) |
