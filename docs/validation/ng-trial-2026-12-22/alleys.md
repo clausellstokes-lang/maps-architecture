@@ -14,7 +14,7 @@ outer kerb), then today's line through the inscribed circle's centre.
 RULE 2, the exchange. A `back_lane` whose last try is refused for `width` takes rule 1's tries as an alley, once, where the district's flag allows it. When one
 stands the block records `through_alley`, reach `open`. No draw is added.
 THE FLAG: a cell of its own, `interior.laneFallsToAlley`, on every band row: squalid, poor, modest and comfortable true; prosperous and rich false. A district
-between two bands takes the flag of the band whose row weighs more in its interpolation (the nearer band centre), a tie the poorer one. No band name stands
+between two bands takes the flag of the band whose row weighs more in its interpolation (the nearer band centre), a tie the poorer one. **(Withdrawn 2026-12-23: section 4.5 has one law for a discrete cell, `discreteCell`: the quarter's own band, so the switch is at the cut 0.674 and not at 0.6195. In twenty towns 892 of 18 431 blocks lie between the two. The probe ran with the nearer centre.)** No band name stands
 in the code. At the default cuts the edge lies at prosperity 0.6195, midway between the centres of comfortable (0.4565) and prosperous (0.7825).
 Not calibratable. The cell is new, so M0-s-02's hand-over law and census must admit it.
 RULE 3, refused at the end: `rear_plots`, by the earlier ruling.
