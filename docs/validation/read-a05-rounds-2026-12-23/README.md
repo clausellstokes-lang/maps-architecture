@@ -57,7 +57,7 @@ On all nine every vertex, edge, flag and other row, the records and the report a
 **The other packages' tests** at 100 runs, seed 7, on S21's tree (S22 and S21's last edits came in while it ran; both are without effect on the
 arena). Kernel, bench, site, model and layout: every red but the 26 above and the loader's three is the base's own or declared. Run on the base and
 red there too: the arr/bands cases, `net.test.ts`, `chains.test.ts`, `buffer.test.ts` Q211, `planner-scalars.test.ts`, `trim.test.ts` (two),
-`selection.test.ts` (two). Declared: `q173.test.ts`, `held.test.ts` seed 13, the host and timing tests, `summary.test.ts`. Not compared with
+`selection.test.ts` (two). Declared: `q173.test.ts`, `held.test.ts` seed 13, the host and timing tests, `summary.test.ts`. Also red on
 the base: `derived.test.ts` 'Q191's fixed case'. Testkit was still running when this was written.
 
 ## Part 2: M0-a-05 S22
