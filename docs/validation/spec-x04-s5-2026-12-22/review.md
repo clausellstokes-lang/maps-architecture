@@ -113,12 +113,15 @@ Or (b) mended with a cycle of two in the pin.
 - The prototype's own pins: junctions.test.ts 3 of 3 green. The session's mutant runs (21 on the runner and report, 6 on the junctions)
   each show a red; I did not repeat them.
 - Test files run with the prototype and green: pipeline/base/table, guard and view; backbone/frame; enceinte/corridor;
-  ladders/plain and chain-bugs; fusion/restart. table.test.ts pins no `invariants` of S4 or S5, and reads S6's outputs by
+  ladders/plain and chain-bugs; bench site/compose, determinism/spike and fusion/restart. table.test.ts pins no `invariants` of S4 or S5, and reads S6's outputs by
   `arrayContaining`, so the new row and the key `hinterland` do not turn it.
-- Stages idled with `{...s, run: () => ok({})}` (through.ts, held, frame): they produce nothing, so neither guard refuses them.
+- Stages idled with `{...s, run: () => ok({})}` (through.ts, held, frame): they produce nothing, so neither guard refuses them (read;
+  run for frame).
 - S6 replaced without the key `hinterland` (bench/src/site/compose.ts, testkit ladders `s6With`): relief-60 seed 1, coarse, test size,
   commits. On integrated flat and river at 900 ha, seed 1, a seam names the hinterland, so it is live without the key. A town where no
   seam does would be refused in those two drivers; I found none.
+- NOT RUN to an end by me, so no word on them: pipeline/base/run, growth/s5ab/held, districts/q133, worklimits/fit, testkit crosshost
+  and the rest of testkit's edge suite, RELATED as a whole.
 - The key `hinterland` and digests: the model root and stage roots are of the arenas; run.test.ts's record text reads a fixed list of
   keys. I found no reader of all keys.
 - The 'due once its level is laid' rule: no L2 face stands at S8's end at 900 ha, flat and river, and both commit.
