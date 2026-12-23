@@ -1,0 +1,10 @@
+spec dumps | as built {"towns":31,"count":31,"below":30,"miss":"60-coarse-1 "}
+spec dumps | wards last in the floor merge {"towns":31,"count":31,"below":30,"miss":"60-coarse-1 "}
+spec dumps | limit N_d/4 {"towns":31,"count":31,"below":29,"miss":"3000-default-9 60-coarse-1 "}
+spec dumps | limit N_d/6 {"towns":31,"count":31,"below":29,"miss":"3000-default-9 60-coarse-1 "}
+spec dumps | N_d/4 and wards last {"towns":31,"count":31,"below":29,"miss":"3000-default-9 60-coarse-1 "}
+later seeds | as built {"towns":12,"count":12,"below":0,"miss":"3000-default-13 3000-default-15 3000-default-20 3000-default-29 3000-default-30 3000-default-33 3000-default-38 60-default-12 60-default-13 60-default-14 60-default-16 60-default-33 "}
+later seeds | wards last in the floor merge {"towns":12,"count":12,"below":3,"miss":"3000-default-20 3000-default-29 3000-default-30 3000-default-33 3000-default-38 60-default-13 60-default-14 60-default-16 60-default-33 "}
+later seeds | limit N_d/4 {"towns":12,"count":12,"below":8,"miss":"3000-default-30 3000-default-33 60-default-13 60-default-14 "}
+later seeds | limit N_d/6 {"towns":12,"count":12,"below":11,"miss":"60-default-13 "}
+later seeds | N_d/4 and wards last {"towns":12,"count":12,"below":8,"miss":"3000-default-30 3000-default-33 60-default-13 60-default-14 "}
