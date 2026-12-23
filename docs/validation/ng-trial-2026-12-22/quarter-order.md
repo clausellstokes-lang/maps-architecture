@@ -19,12 +19,25 @@ their definition the values at those shares, so "p between the shares" and "v(p)
 ## The design sentence (section 4.5, *Bands*, after "... never moves them.")
 > **A quarter is read by its place, not by its mean.** Where a rule reads one value for a whole quarter (S8's plot depths, frontages, deep-block shares and reach weights), the value is p, the share of the quarters' land that is
 > poorer than the quarter: every quarter's land counts through a linear ramp over the difference of the two mean values, from 0 at -0.02 to 1 at +0.02 (the bands' hysteresis), so its own land counts half. The rows are read at p between cuts at the
-> bands' cumulative shares. A mean lies inside the values it is taken from, so a quarter's mean between the cells' cuts would leave the end bands without a quarter. p is computed once per town with the cuts, and the quarters' means and land it was taken from are
-> recorded beside them; a brush that moves one quarter moves that quarter's p along the record and no other quarter's.
+> bands' cumulative shares. A mean lies inside the values it is taken from, so a quarter's mean between the cells' cuts would leave the end bands without a quarter. The quarters' mean values and
+> land stand beside the cuts in the town's `FieldBands`, taken once per town. They move only by the acts that move the cuts: an explicit `setAttr` on that record, or an epoch. A field brush moves the p of its own quarter alone, along the record:
+> the quarter's present mean is read against the other quarters' recorded means, and its own land still counts half. So a replay and a rebuild from the log give the same p.
 
-The last clause is mine and needs a ruling: without a record, a stroke on one quarter moves the p of every quarter whose mean lies within 0.04 of the old or new value, and those would have to be cut again.
+**The ramp when quarters lie close (ruling J866, c).** p is a sum of the recorded lands, each times a ramp that never falls as the quarter's mean rises, plus half its own land, over all the land: so p stays within 0 and 1 and never falls when the mean
+rises, however close the recorded means lie and whichever of them the quarter is brushed past. (At a stretch with no quarter within 0.02 it stands still.) A quarter that is not in the record (split off or drawn later) is read the same way, without a land of its own.
+
+## The names (ruling J866, b)
+- `FieldBands.order?: { district: Id; mean: number; land: number }[]`, on the prosperity record only, sorted by the district's id; `mean` is `districtValue`'s number, `land` the field cells of the quarter (a whole number). model/src/records/districts.ts:287.
+  It is optional so that density and greenery stay as they are. The record is an M0 kind (schema/kinds.ts:34, digest group `content`): the schema order, the record tests and the content digest move, once, in the one change. That file is the model package's, a seam for S13.
+- `placeInOrder(mean, district, order, hysteresis)`: the pure function, in layout/src/fields/cuts.ts beside `holdBand`, imported by base.ts through its path. Not exported from the package.
+- bench/src/fusion/runs.ts:443 stands in another package. It computes p itself from the recorded `order` (five lines), which also makes it a second reading of the rule; no export.
+- M1, with the roster's shares: `FieldBands.shareCuts?: number[]`, the cumulative shares S8's rows are read between. Not needed at M0, where they are bands.json's.
 
 ## The line for the round
-PIN: (1) three quarters of land 1, 2, 1 with means 0.04 apart or more: p = 0.125, 0.5, 0.875; (2) two equal means: the same p; (3) a quarter without a land cell gets a p and takes no land; (4) one whole city: every band's land within one quarter of its share.
-MUTANTS: own land counted whole or not at all; the ramp a step; the ramp over ranks in place of means; the count of quarters in place of land; the town's cuts handed on as well.
+PIN: (1) three quarters of land 1, 2, 1 with means 0.04 apart or more: p = 0.125, 0.5, 0.875; (2) two equal means: the same p; (3) a quarter without a land cell gets a p and takes no land; (4) one whole city: every band's land within one quarter of its share;
+(5) the record, now, on the pure function: means and land in, p out; one mean moved across a cut: its own p moves, every other quarter's p is the same to the last bit; the moved mean swept from 0 to 1 in small steps past close neighbours: p never falls and stays within 0 and 1;
+(6) the record, at M2a (the log, `setField` and the replay are M2a's; at M0 S6 makes `FieldBands` as an output, base.ts:798, and no edit exists): brush one quarter across a cut; `order` is the same to the byte, every other quarter's p and rows too; the rebuild from the log gives the same town.
+ **Not "every other quarter's blocks to the byte".** The brushed quarter is cut anew, so its lanes' portals on the shared streets move, and the design lets a neighbour's kerb and the `Seam` record follow (section 4.6 step 7's seam exception, section 7.3 item 1). The pin on blocks:
+ to the byte for every quarter that shares no street with the brushed one; for a neighbour, all but that exception, as the locality oracle already computes it.
+MUTANTS: own land counted whole or not at all; the ramp a step; the ramp over ranks in place of means; the count of quarters in place of land; the town's cuts handed on as well; the brushed mean written into `order`; the brushed quarter read against its own old entry too (its land then counts whole or not at all).
 DECLARED SHIFT: every map.
