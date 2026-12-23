@@ -1,0 +1,45 @@
+--- /home/user/maps-architecture/plat/tools/scaffold/m0-work.test.mjs	2026-12-22 18:15:32.053406733 +0000
++++ /home/user/maps-scratch/batch/mirror-fix/tools/scaffold/m0-work.test.mjs	2026-12-23 05:10:12.475467688 +0000
+@@ -17,7 +17,7 @@
+ //       <package> owns a folder there (C-0122's reserved folders);
+ //   V2  a dependency's code is importable from a package the item writes or visible from a test folder it owns
+ //       (§14's order kernel ← model ← tables ← site ← layout; the test kit sees every package, the bench every package
+-//       and the test kit);
++//       and the test kit); the record item M0-x-01 is outside it while it writes no code: its tests read files;
+ //   V3  a test-kit item named in a package item's tests is its dependency, or depends on it (the hand-off: it runs the
+ //       clause later).
+ // The scaffold (M0-s-01) is no test-kit item for V1 – V3: its test-kit files are the placeholders it hands over.
+@@ -208,7 +208,7 @@
+         if (!(it.dependsOn ?? []).includes(k) && !handOff) problems.push(`V3 ${it.id}'s tests name ${k}, neither its dependency nor a hand-off to it`);
+       }
+     }
+-    if (code.size === 0 && tests.length === 0) continue;
++    if (code.size === 0 && (tests.length === 0 || it.id === 'M0-x-01')) continue;
+     const sees = new Set([...[...code].flatMap(visibleFrom), ...tests.flatMap((t) => visibleFrom(t.pkg))]);
+     for (const d of it.dependsOn ?? []) {
+       const dep = byId.get(d);
+@@ -361,6 +361,12 @@
+     expect(planted((w, item) => { item('M0-x-01').owns.push('plat/packages/model/src/record/'); })).toEqual([
+       'V2 M0-x-01 depends on M0-e-01, whose code (site) no package it writes and no test folder it owns can import',
+     ]);
++    // the record's own test folder claims no import while the record writes no code; another item's folder does
++    const bench = (w, item) => { item('M0-e-01').owns = ['plat/bench/src/site/']; };
++    expect(planted((w, item) => { bench(w, item); item('M0-x-01').owns.push('plat/packages/testkit/test/record/'); })).toEqual([]);
++    expect(planted((w, item) => { bench(w, item); item('M0-b-05b').owns = ['plat/packages/testkit/test/cut/']; item('M0-b-05b').dependsOn.push('M0-e-01'); item('M0-c-07b').owns = []; })).toEqual([
++      'V2 M0-b-05b depends on M0-e-01, whose code (bench) no package it writes and no test folder it owns can import',
++    ]);
+   });
+ 
+   it('V3: names a test-kit item a package item\'s tests rely on that is neither its dependency nor a hand-off', () => {
+--- /home/user/maps-architecture/plat/docs/build/M0-work.json	2026-12-23 05:09:22.930013830 +0000
++++ /home/user/maps-scratch/batch/mirror-fix/docs/build/M0-work.json	2026-12-23 05:10:11.290147937 +0000
+@@ -4428,7 +4428,8 @@
+    "estHours": "4–6",
+    "owns": [
+     "plat/docs/build/M0-record.md",
+-    "plat/docs/build/M0-record.json"
++    "plat/docs/build/M0-record.json",
++    "plat/packages/testkit/test/record/"
+    ],
+    "handsOver": [
+     "plat/docs/build/M0-record.json → M0-x-03 (the AFTER-M-1 bars appended)"

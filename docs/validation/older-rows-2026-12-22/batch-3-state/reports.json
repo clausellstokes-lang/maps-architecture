@@ -1,0 +1,288 @@
+{
+ "build": {
+  "edits": [
+   {
+    "n": 1,
+    "done": true,
+    "what": "view.test.ts: a third wrapper (vi.mock of ../../../src/fields/pass1.js) records the third argument of fieldsPass1; both runBase cases judge it.",
+    "pin_and_mutant": "PIN: the two runBase cases (one call; the registered view's hash with no view given, that very object with one given). Green, 3 passed. MUTANT K16a (tableView() at base.ts's fieldsPass1 call): red, 2 failed. 'AssertionError: expected '[3142915123,597354915,394476638,13838…' to be '[3583497132,961889844,1541159756,4477…' // Object.is equality' and 'expected { Object (hash, tables) } to be { Object (hash, tables) }'."
+   },
+   {
+    "n": 2,
+    "done": true,
+    "what": "hydro/strategy.ts and one import line of water/faces.ts take generatedLifecycle from @plat/model; the re-export and its comment leave terrain/heightfield.ts, its mention leaves terrain/index.ts; strategy.test.ts loses its path import and the identity assertion and keeps the epoch assertions.",
+    "pin_and_mutant": "PIN: 'no file of packages/site/src exports it' (a syntax-tree reading of every source; the three files that stamp a record import the name from @plat/model) and 'the reading sees a planted export in each form' (8 forms). Green, 15 passed. MUTANT re-export put back in heightfield.ts: red. '× no file of packages/site/src exports it: whoever stamps a record imports it from @plat/model', 'AssertionError: expected [ Array(1) ] to deeply equal []'."
+   },
+   {
+    "n": 3,
+    "done": true,
+    "what": "spatial.ts rebuildPartition throws 'index: rebuildPartition while a batch is open on the arena (rebuild between batches)' in the debug build, before it reads or writes; C-0556. Callers read one by one: runner stage end, S1, S6, S8, the constructive set's rebuild and editing-session steps, the determinism harness, the fuzz runner's query case; all run between batches, and their test folders are green with the assertion on (72 files, PLAT_FUZZ_RUNS=1000).",
+    "pin_and_mutant": "PIN: rebuild.test.ts 'a rebuild runs between batches: …' (message verbatim by the partition and by three moments, arena, index, work and log unchanged, the batch commits, the rebuild runs afterwards, nothing thrown with the assertions off). Green, 10 passed. MUTANT assertion dropped: red, 'Error: tx 8/L1/callback/fn: expected 'no throw' to be 'index: rebuildPartition while a batch…''. MUTANT (own) thrown outside the debug build too: red, 'expected 'index: rebuildPartition while a batch…' to be 'no throw''."
+   },
+   {
+    "n": 4,
+    "done": true,
+    "what": "derived.test.ts: a way whose own leg passes within attractCm of another of its points gets its STORED route as the oracle's truth (foldsOnItself on the way's own points; storedRoute reads the run); counted per network (fig.folded, printed), seeded parts bounded by max(1, networks/50) (foldedWithin). definition.ts: optional knotsAt, so a folded way with two width knots is judged too. Both networks in the new folded-networks.json; C-0557.",
+    "pin_and_mutant": "PINS, green: 'a folded way (reading (e)), two networks whole' (stored routes, 3 cuts / 9 faces and 5 / 22, 0 failing reads), 'a near miss keeps the drawn truth' (26.15 cm keeps it, 25.94 cm folds; scalar and with knots), 'a seeded property allows one network in fifty a stored route'. MUTANT replacement dropped: red, 'AssertionError: seed 4: expected [] to deeply equal [ 'way:way:0' ]'; with those two set-up assertions taken out in the mirror the reads themselves fail: 'seed 4 failing reads: expected 6 to be +0', 'seed 2 failing reads: expected 6 to be +0', the diagnosis's 6 and 6. MUTANT stored route for every way: red, 2 failed, the near miss among them ('× a near miss keeps the drawn truth …') and 'seed 2: expected [ 'way:way:0', 'way:way:1' ] to deeply equal [ 'way:way:1' ]'. MUTANT bound dropped: red, 'AssertionError: 2 of 10: expected [Function] to throw an error'. MUTANT (own) knotsAt ignored: red, near miss, 'expected [ …(10) ] to deeply equal []'. The file alone, all 60 passed each: seeds 2, 4, 20261113 at 1 000; seeds 2, 4, 2463717669, 2410415815 at full size."
+   },
+   {
+    "n": 6,
+    "done": true,
+    "what": "A limit of { timeout: 60_000 } with a one-line reason for the two named tests, and for their one neighbour above 2 s under load, lattice.test.ts 'the plaza is impassable inside and reached only at its attach nodes' (2 337 ms beside three busy loops).",
+    "pin_and_mutant": "No pin: a limit is no promise about the code. Both files green beside three busy loops, 28 passed; slowest measured here 2 919 ms, 2 337 ms and 2 224 ms."
+   },
+   {
+    "n": 7,
+    "done": true,
+    "what": "lexer.ts: a line end closes an interface's member unless its type goes on (after an operator, keyword or arrow, or before | & ? => .); scanner.test.ts: one layout for each of the five guards, each beside a control, and the K7-6 layouts. The scan's hits are the same set before and after.",
+    "pin_and_mutant": "PINS: 'the guards of the reading, each by its layout …' and 'an interface's quoted names written without semicolons are one column …'. Green, 80 passed. MUTANTS, each red in the guards case (AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]) at its own layout: LF 'a template whose substitutions are strings'; LK 'keyof { … } in an interface's generics'; LM 'a class after enum and interface as property names'; LN 'a pattern's keys and defaults beside an enum'; LQ 'a union going on after a template's substitution'. K7-6's rule dropped: red, 'expected [ 'a word for a type', [] ] to deeply equal [ 'a word for a type', [ [ …(5) ] ] ]'. Own mutants of the rule (each of the five continuing characters, the keyword set, the arrow, the interface-only test): all red. No hit added."
+   },
+   {
+    "n": 8,
+    "done": true,
+    "what": "allow.ts, scan.ts, types.ts: a list entry must hold lists (numbers, each once); a list hit is allowed only for one of them; file is required in every entry. The 23 list entries filled from today's report; C-0558.",
+    "pin_and_mutant": "PINS: 'an entry without a file, or a list entry without the numbers of its lists, stops the scan and is named', 'a list entry allows the lists it was reviewed for: a later column …', the committed file's case. Green, 80 passed; scan 119 hits, 119 allowed, 0 unreviewed, no unused entry. MUTANT number not compared: red, 'expected [ +0, 2, 2, [] ] to deeply equal [ 1, 2, 1, [] ]'. MUTANT lists optional: red, 'expected [Function] to throw an error'. MUTANT file test dropped: red, 'token, file undefined: expected [Function] to throw an error'."
+   },
+   {
+    "n": 9,
+    "done": false,
+    "what": "denylist-allow.json: the reasons of entries 1, 18 and 45 corrected. The fourth (54 in the note, index 53 today) is LEFT as it is: its correction would be untrue, see deviations.",
+    "pin_and_mutant": "None (sentences). The scan's counts are unchanged."
+   },
+   {
+    "n": 11,
+    "done": false,
+    "what": "choices C-0559 (nightly half), C-0560 (the record's form and the registries' freeze), C-0561 (receipts and order); item M0-x-01 in M0-work.json (builds, tests, choices) and its line in M0.md. NOT done: the folder's line in the item's owns, see deviations.",
+    "pin_and_mutant": "No pin for the sentences; the disk-reading tests are green. The ownership check, by tools/landed's ownersAt on a planted plat/packages/testkit/test/record/ path: M0-x-01 with the folder's line, no owner without it. So the committed file, which lacks the line, has no owner for that path today. With the line, tools/scaffold/m0-work.test.mjs is red with seven V2 problems ('V2 M0-x-01 depends on M0-t-01, whose code (bench) no package it writes and no test folder it owns can import', …)."
+   },
+   {
+    "n": 12,
+    "done": true,
+    "what": "bench/src/fusion/timing.ts changeOnMiss: the budget is re-declared at the measured p95 (J618 (d)); lanesInfillOnly is measured on three towns and applied only on a new yes of the owner (J848; C-0562). C-0562 refines C-0080 and says the same of §16 M0 (c). The test's title and match follow.",
+    "pin_and_mutant": "PIN: bench/test/fusion/timing.test.ts, the register row's case, matches the re-declared budget, and lanesInfillOnly together with the owner's yes. Green. No mutant (a sentence)."
+   },
+   {
+    "n": 13,
+    "done": true,
+    "what": "watermask.test.ts: 'a side of a water face runs straight between its level-0 vertices …': a level-1 way ends on a lake's side and that end is moved by hand 30 m off the side's line; the mask equals maskByLocate's and the mask before.",
+    "pin_and_mutant": "PIN: that case. Green, 10 passed. MUTANT the level-0 filter dropped: red, 'AssertionError: expected Uint8Array[ 0, 0, 0, 0, 0, 0, 0, …(6001) ] to deeply equal Uint8Array[ …(6001) ]'."
+   }
+  ],
+  "tests": [
+   {
+    "command": "corepack pnpm lint",
+    "result": "exit 0: 1355 files, 0 errors, 0 warnings, 9 whole-tree checks"
+   },
+   {
+    "command": "corepack pnpm build",
+    "result": "exit 0"
+   },
+   {
+    "command": "near.sh … /home/user/maps-scratch/batch/near-build-1 (started with 1 process, beside the seed runs)",
+    "result": "near rc=0: 74 of 74 files, 1075 tests passed, 0 failed, seed 875132264, strength full. While it ran, one comment of scanner/scan.ts was re-wrapped; after it, one sentence of choices.md changed. The scanner and the disk-reading tests were run again (last line)"
+   },
+   {
+    "command": "corepack pnpm scan",
+    "result": "exit 0: 119 hits (token 8, 3-gram 50, colour 0, file 0, list 61); 119 allowed, 0 unreviewed, none unused"
+   },
+   {
+    "command": "derived.test.ts alone, --maxWorkers=1, seven runs (/home/user/maps-scratch/batch/seeds/)",
+    "result": "exit 0 each, 60 passed: 2, 4 and 20261113 at PLAT_FUZZ_RUNS=1000 (199 to 217 s); 2, 4, 2463717669 and 2410415815 at full size (592 to 601 s)"
+   },
+   {
+    "command": "vitest run (PLAT_FUZZ_RUNS=1000) packages/testkit/test/{constructive,determinism,runner} packages/kernel/test/{tx,invariants} packages/layout/test/pipeline/core packages/layout/test/districts/stage*",
+    "result": "72 files passed, 2061 tests passed, 1 skipped (row 3's callers)"
+   },
+   {
+    "command": "vitest run stubs, worklimit, index/rates, tables, match/synthetic, base/run, timing-phase, bench scan and tier-jobs, testkit scanner, tools (on the finished tree)",
+    "result": "48 files passed, 924 tests passed"
+   }
+  ],
+  "files_changed": [
+   "/home/user/maps-architecture/plat/CLEAN-ROOM.md",
+   "/home/user/maps-architecture/plat/bench/src/fusion/timing.ts",
+   "/home/user/maps-architecture/plat/bench/test/fusion/timing.test.ts",
+   "/home/user/maps-architecture/plat/bench/test/scan/scan.test.ts",
+   "/home/user/maps-architecture/plat/docs/build/M0-work.json",
+   "/home/user/maps-architecture/plat/docs/build/M0.md",
+   "/home/user/maps-architecture/plat/docs/build/choices.md",
+   "/home/user/maps-architecture/plat/packages/kernel/src/index/spatial.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/definition.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/derived.test.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/folded-networks.json",
+   "/home/user/maps-architecture/plat/packages/kernel/test/facade/stubs.test.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/index/rebuild.test.ts",
+   "/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/view.test.ts",
+   "/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/watermask.test.ts",
+   "/home/user/maps-architecture/plat/packages/layout/test/siting/lattice.test.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/hydro/strategy.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/terrain/heightfield.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/terrain/index.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/water/faces.ts",
+   "/home/user/maps-architecture/plat/packages/site/test/terrain/strategy.test.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/baselines/denylist-allow.json",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/allow.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/lexer.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/scan.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/types.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/test/scanner/scanner.test.ts"
+  ],
+  "deviations": "LEFT UNDONE (2).\n(a) Row 11, the folder in M0-x-01's owns. With \"plat/packages/testkit/test/record/ (the record's own tests; C-0560)\" in the list, tools/scaffold/m0-work.test.mjs goes red: its rule V2 reads a test folder in the test kit as a claim to import the code of every dependency, and seven of the item's dependencies lie in the bench. That validator is no file of this brief. The session has to rule: exempt an item that writes no code from V2, then add the line. C-0560 says the folder is the item's and that the line waits.\n(b) Row 9, the fourth reason. Note K7-7 says two vertex roles stand the other way round in §2.2 rule 7. Compared by script, the 28 vertex roles of roles.json stand in the table's order (the first mention of one of them inside another role's bracket is probably what was read). The committed reason is true and stays. The entry is index 53 today, not 54: one entry has gone since the note.\n\nA FINDING, NOT CURED: Q191 HAS A SECOND FORM. In 2 000 draws of 100 networks (186 362 kept), 170 networks needed the stored route, never more than 2 in a draw, so the bound is safe. Six more are stored as one run although no leg passes within attractCm of the other point (26.8 to 55 cm). The brief's rule excludes them; replayed, each fails 5 to 17 reads. That is about one full-size draw in 300 still red. Networks: /home/user/maps-scratch/batch/hist-1000003.txt; placed and stored points: yprobe.txt there. All six came from one of two blocks of 1 000 seeds, so the rate is rough.\n\nDEPARTURES.\n- Row 4: the case is recognised on the way's PLACED points (the insertion's record), not on the points asked for. An end can move onto another way's vertex; over 150 000 networks 5 ways fold as placed and not as asked, 4 the other way round. A way whose placed points repeat stays discarded as before. definition.ts gained knotsAt, needed because the rule also meets ways with two width knots.\n- Row 8: bench/test/scan/scan.test.ts, not named by the brief, got a file in its one allow entry; without it the new refusal turns that test red.\n- Row 11: the registries stand at packages/kernel/src/registry/{concerns,stages}.json, as you said (version 1, 93 rows, cbc419de…; version 1, 25 rows, ea6a832e…).\n- Row 12: M0-work.json (the timingBars row and M0-c-06's bar) and M0.md:197-199 still name the switch as the act on a miss. The brief gives row 12 only the source line and a choices row, so I left them; C-0562 says how they are to be read.\n- Row 6: a third test got the limit, as the brief's look at neighbours asks.\n- Row 2: faces.ts now has two import lines from @plat/model, because only one line there might change.\n- CLEAN-ROOM row: my search of HANDOFF.md for the named section also printed the neighbouring paragraphs on open work; the row says so."
+ },
+ "check-1": {
+  "verdict": "fail",
+  "failing_lines": [
+   {
+    "edit": 11,
+    "evidence": "Row B of the brief asks that M0-x-01 own plat/packages/testkit/test/record/ in its `owns`, and names as its pin that a planted record test without that line has no owner. On the tree the item's owns is still only M0-record.md and M0-record.json. My run of /home/user/maps-scratch/batch/check-1/owners.mjs (the landed tool's own ownersAt and anyOwners over the committed plat/docs/build/M0-work.json) gives [] for plat/packages/testkit/test/record/schema.test.ts, and [\"M0-x-01\"] once the line is added in memory. So the brief's ownership check is red on the committed file. At the same time three new texts already call the folder the item's: tests[0] of M0-x-01 in M0-work.json, M0.md lines 616-617, and C-0560 (1) in choices.md. The builder's reason holds: with the line added in my mirror, tools/scaffold/m0-work.test.mjs 'passes the committed docs/build/M0-work.json' is red with seven V2 lines ('V2 M0-x-01 depends on M0-t-01, whose code (bench) no package it writes and no test folder it owns can import', likewise M0-f-03b, M0-c-06, M0-e-06, M0-d-09, M0-b-04 and one more); log check-1/mut/owns.log.",
+    "required_change": "This needs the managing session's word, since the brief and the validator's rule V2 contradict each other. Either (a) add \"plat/packages/testkit/test/record/\" to M0-x-01's owns and bring tools/scaffold/m0-work.test.mjs in step so the committed file validates (a file outside the brief's table, to be declared, with its own planted case), or (b) amend row B to a folder V2 already accepts (bench/test/ sees every package and the bench) and bring M0-work.json tests[0], M0.md 616-617 and C-0560 (1) in step. Until one is done, the three texts must not say the folder is the item's while no item owns it."
+   }
+  ],
+  "evidence": [
+   "GATES (logs in /home/user/maps-scratch/batch/check-1/). lint: exit 0, 'eslint 1355 files, 0 errors, 0 warnings', 9 whole-tree checks ok. build: exit 0. near.sh (folder near-check-1, 2 processes, started first): 'near rc=0: 74 of 74 files, 1075 tests passed, 0 failed, seed 557247525, strength full'. scan: exit 0, 119 hits (token 8, 3-gram 50, colour 0, file 0, list 61), 119 allowed, 0 unreviewed, unusedAllow []. The base copy gives the same counts, and the two reports hold the same hits at the same file, line, check and list number. The exported names of the six bundles are the same sets in the tree and in a build of the base copy (kernel 422, model 68, tables 47, site 129, layout 375, testkit 335). diff -rq at the end equals the one at the start; the mirror holds no mutant.",
+   "EDIT 1. Read view.test.ts and base.ts:868: the third wrapper records args[2] of fieldsPass1, and both runBase cases ask for one call and judge its view. Mutant K16a (tableView() at that call) in my mirror: red, 2 failed | 1 passed: 'expected [3142915123,...] to be [3583497132,...]' and 'expected { Object (hash, tables) } to be { Object (hash, tables) }'. Green on the tree in near.",
+   "EDIT 2. Diffs read: hydro/strategy.ts and one import line of water/faces.ts take the name from @plat/model; the re-export and its comment are gone from terrain/heightfield.ts and its mention from terrain/index.ts; water/ differs from the base by that one line only. Mutant 're-export put back': red, 'no file of packages/site/src exports it ...: expected [ Array(1) ] to deeply equal []' (1 failed | 14 passed). Own planted forms the reading does not see, all green: export * as model from '@plat/model'; export default of the name; an exported object holding it.",
+   "EDIT 3. Read every call site of the rebuild family. All run between batches: runner.ts:414 after a stage's run, infill/stage.ts:143 after the districts' loop, districts/stage.ts:505 after kernel.tx returns, site water/stage.ts:160, and the testkit's stepRebuild, editing-session loop, queryEqualsRebuild, primitives.ts:666 and the determinism harness's build (called before runBatch). Their tests with the assertion on, PLAT_FUZZ_RUNS=1000: 71 files, 1332 passed, 1 skipped (kernel tx and invariants, layout pipeline/core, districts/stage, infill/fabric) and 20 files, 887 passed (testkit constructive, determinism, runner). Mutants: assertion dropped, red ('expected 'no throw' to be 'index: rebuildPartition while a batch…''); own, thrown with the assertions off too, red; own, message shortened, red.",
+   "EDIT 4. derived.test.ts alone, 60 passed each time: seeds 2, 4 and 20261113 at PLAT_FUZZ_RUNS=1000 (208, 232, 202 s); seeds 2 and 4 at full size (614, 608 s); my own fresh seeds 1597334677 and 3266489917 at full size (715, 575 s); near's own full-size seed 557247525 green too. folded-networks.json equals the diagnosis's two networks field for field. The near-miss distances recomputed by hand: 26.15 cm and 25.94 cm against attractCm 26. Mutants (the three named cases, seed 4): replacement dropped, red ('seed 4: expected [] to deeply equal [ 'way:way:0' ]'); folded listed but points kept and the stored-route assertion removed, red on the reads ('seed 4: expected [ …(6) ] to deeply equal []'); stored route for every way, red (seed 2 and the near miss); bound's expectation removed, red ('2 of 10: expected [Function] to throw'); bound at drawn/25, red ('2 of 99'); own: knotsAt ignored, red in the near miss; folded count not incremented, red; recognition radius attractCm + 1, red in the near miss. Own mutant GREEN: the foldedWithin(fig) call removed from the bent property. Mirror probe over 30 000 drawn networks (seed 12345): 25 with a folded way, at most 2 in any block of 100, none above the bound, 0 ways stored other than as placed without being recognised.",
+   "EDIT 6. The three limits read; no other test of the two files is above 2 s (near's report: 2329, 2009 and 1386 ms, the next 475 ms). The two files beside three busy loops of my own, nothing else running: exit 0, 28 passed; 2242, 1687 and 1378 ms. No pin, as the brief says.",
+   "EDIT 7. Lexer diff read. The five survivors, each red in 'the guards of the reading' at its own layout: LF 'a template whose substitutions are strings'; LK 'keyof { … } in an interface's generics'; LM 'a class after enum and interface as property names' (split by word: the enum half red there, the interface half red at 'a class after interface as a property name'); LN 'a pattern's keys and defaults beside an enum'; LQ 'a union going on after a template's substitution'. K7-6's rule dropped: red ('expected [ 'a word for a type', [] ] to deeply equal [ ..., [ [ …(5) ] ] ]'). Own: rule applied in every brace, red; the arrow test dropped, red; the line test dropped, red. The scan's hit set is unchanged.",
+   "EDIT 8. Mutants, run one at a time: number not compared, red ('expected [ +0, 2, 2, [] ] to deeply equal [ 1, 2, 1, [] ]'); lists optional, red; file test dropped, red ('token, file undefined: expected [Function] to throw'); own: lists accepted in a non-list entry, red; own: file compared for list entries only, red; own: file never compared, red. Own mutant GREEN: the file of a LIST entry not compared with the hit's file (89 passed). The 23 list entries' numbers equal exactly the list numbers of the hits each allows in my report; every entry has a file. bench/test/scan/scan.test.ts with its base entry (no file) is red in the mirror ('expected 2 to be +0'), so that one-line change outside the table is needed; the CLEAN-ROOM row names it.",
+   "EDIT 9. 76 entries; only the reasons at index 1, 18 and 45 changed, plus the lists of 23 entries; the scan's counts are unchanged. Index 1 against C-0034 and bench/src/fusion/ramp.ts, index 18 against the head of frozen.test.ts (§3.3 pool step 1), index 45 against fuzz/field.ts: each new sentence holds. The fourth (index 53, the role registry's file) is left, and rightly: docs/ARCHITECTURE.md:944-945 give all 29 edge roles and the vertex roles they name in the registry's own order, the two roles of the note among them, so the entry's sentence is true as it stands.",
+   "EDIT 11. Recomputed from the tree: concerns.json version 1, 93 rows, sha256 cbc419de050e93e4901e0b263d97e37db700f4ded93f2514dced5d388b570206; stages.json version 1, 25 rows, ea6a832e291e247cddf7fde5a0db57c44dd5e466c9d0f3bd679c7877a32aff49; both at packages/kernel/src/registry/, as C-0560 and M0-work.json say. In M0-work.json only item M0-x-01 changed (builds, tests, choices); afterM1Needs exists; 24 primitives (bench/test/fuzz-bar/entry.test.ts:91). C-0559 to C-0561 say what rows A, B and C ask and agree with C-0020, C-0042, C-0067, C-0097, C-0121, C-0122, N-14, N-16 and the rehearsal's README. The disk readers are green: near, plus tools, bench tiers, scan, tier-jobs, worklimits and timing/output, testkit scaffold (36 files, 618 passed). The owns line is missing: see the failing line.",
+   "EDIT 12. timing.ts:20 holds the brief's sentence plus '; C-0562'. The test's title and two matches follow it and are green in near. Own mutant (the owner's yes replaced by a T-fix round): red. C-0562's claim about the unchanged lines is true: timingBars' miss column of the fusion bar, M0-c-06's bar (M0-work.json:3197) and M0.md:196-198 still name the switch as the act on a miss. No other copy or reader of the old sentence in plat/.",
+   "EDIT 13. The new case read against markWaterCells (base.ts:377-409). Mutant (the level-0 filter made to keep every vertex): red, 1 failed | 9 passed, 'expected Uint8Array[ 0, 0, 0, …(6001) ] to deeply equal Uint8Array[ …(6001) ]'. Green on the tree in near.",
+   "PROVENANCE. C-0556 to C-0562 are seven rows of nine cells each, as their neighbours; L-0940 follows L-0939 with eight cells and discloses the seeds' folder, the rehearsal's README and the hand-off section."
+  ],
+  "notes": "The task text reached me cut off inside files_changed, so I did not see the builder's deviations or anything after them; I judged rows 9 and 11 from the tree and my own runs, and did not open the builder's report file.\n\nNot failing, for the managing session:\n\n1. Row 9: the brief asks for four corrected reasons and three were made. The fourth point of K7-7 does not hold on today's design text, so the row should be read as three.\n\n2. Row 4, placed against drawn points: the recognition runs on the PLACED points (the insertion's record), not the drawn ones the brief names. It is the test's own arithmetic, uses no warning and not the read under test, and the oracle already took placed points as its truth; C-0557 (1) says so. I accept it; the session may want to confirm.\n\n3. Row 4, a red class left open: C-0557 (5) declares that some ways are stored as one run although no leg passes within attractCm of the other point, that they keep their placed points, and that their reads still fail in about one full-size draw in three hundred. I could not recompute C-0557's counts (no seed is given); my probe of 30 000 networks agrees in rate (25 folded, 0 of the uncovered kind).\n\n4. Row 4, unpinned call: the bound is pinned in its helper only. Removing the foldedWithin(fig) call from the bent property stays green. The promise holds on the tree.\n\n5. Row 4, definition.ts: the last vertex of every profiled chain now takes h1 itself instead of h0 + (h1 − h0)·L/L. That can differ by one rounding step for every user of the oracle, far inside its margins.\n\n6. Row 8, unpinned: a list entry's file match is true in scan.ts and stated in C-0558 and allow.ts, but no test sees it dropped for the list check alone.\n\n7. Row 2: the reading does not see a namespace re-export of @plat/model, a default export of the name, or an exported object holding it. None is on the tree.\n\n8. Row 7, outside the brief's 'interface': the same names without semicolons in a type literal (a type alias, or nested in an interface) still split into two columns, so five words give four cells. In an interface, a type continued on a next line that starts with a word, '[' or '<' is closed early (my probe: `extends` at the line start reads the first literal after it as a name). The tree writes semicolons and the scan's hits did not move.\n\n9. Row 12: M0-work.json (timingBars, M0-c-06's bar) and M0.md:196-198 still say the switch is set on a miss; only C-0562 tells a reader otherwise. The brief limits the edit to the register row and the choices row.\n\n10. Row 3: under an open batch, rebuildDirty and the three moments throw only when a partition is dirty; with none dirty they return quietly. The test's title says 'every moment that meets a dirty one', but rebuildOverflowing is not among the four it tries.\n\n11. CLEAN-ROOM L-0940 discloses that a search of the hand-off printed paragraphs of its open-work section beside the one named, none used. The row names a model for the seat, which I could not check from the tree.\n\n12. My first runs of the five allow-file mutants overlapped in the mirror and were discarded; the results reported are from the second, serial runs."
+ },
+ "fix-1": {
+  "edits": [
+   {
+    "n": 1,
+    "done": true,
+    "what": "Unchanged in this round. view.test.ts: a third wrapper (vi.mock of ../../../src/fields/pass1.js) records the third argument of fieldsPass1; both runBase cases judge it.",
+    "pin_and_mutant": "NOT RE-RUN in this round; from the build seat's report. PIN: the two runBase cases, green. MUTANT K16a: red, 2 failed, 'expected '[3142915123,597354915,394476638,13838…' to be '[3583497132,961889844,1541159756,4477…''."
+   },
+   {
+    "n": 2,
+    "done": true,
+    "what": "Unchanged in this round. generatedLifecycle is imported from @plat/model by hydro/strategy.ts and water/faces.ts; the re-export and its comments are gone; strategy.test.ts keeps the epoch assertions.",
+    "pin_and_mutant": "NOT RE-RUN in this round; from the build seat's report. PIN: 'no file of packages/site/src exports it' and 'the reading sees a planted export in each form', green. MUTANT re-export put back: red, 'AssertionError: expected [ Array(1) ] to deeply equal []'."
+   },
+   {
+    "n": 3,
+    "done": true,
+    "what": "rebuildPartition refuses under an open batch in the debug build (C-0556). THIS ROUND: only the test's title. It now names what it tries (the partition, rebuildDirty, the stage end, the freeze) and no longer says 'every moment' (checker's note 10).",
+    "pin_and_mutant": "PIN: rebuild.test.ts 'a rebuild runs between batches: …', re-run green. The mutants were not re-run, since no assertion changed; from the build seat's report: assertion dropped is red, 'expected 'no throw' to be 'index: rebuildPartition while a batch…''; thrown outside the debug build too is red."
+   },
+   {
+    "n": 4,
+    "done": true,
+    "what": "Unchanged in this round. A way that folds onto itself takes its stored route as the oracle's truth, counted and bounded (C-0557); definition.ts knotsAt; folded-networks.json.",
+    "pin_and_mutant": "NOT RE-RUN in this round; from the build seat's report. PINS green: the two networks whole, the near miss, the bound. MUTANTS red: replacement dropped ('seed 4: expected [] to deeply equal [ 'way:way:0' ]'); stored route for every way (the near miss red); bound dropped ('2 of 10: expected [Function] to throw an error')."
+   },
+   {
+    "n": 6,
+    "done": true,
+    "what": "Unchanged in this round. { timeout: 60_000 } with a one-line reason for the two named tests and one neighbour above 2 s in lattice.test.ts.",
+    "pin_and_mutant": "None: a limit is no promise about the code. The build seat had both files green beside three busy loops; in this round stubs.test.ts was re-run green, lattice.test.ts was not re-run."
+   },
+   {
+    "n": 7,
+    "done": true,
+    "what": "Unchanged in this round. lexer.ts: a line end closes an interface member; one layout for each of the five guards, each beside a control.",
+    "pin_and_mutant": "PINS re-run green with the whole scanner folder. The mutants were not re-run; from the build seat's report: LF, LK, LM, LN and LQ and the K7-6 rule dropped are each red."
+   },
+   {
+    "n": 8,
+    "done": true,
+    "what": "A list entry holds `lists`; `file` is required in every entry; the 23 list entries are filled (C-0558). THIS ROUND: one assertion and its comment in scanner.test.ts, that a list entry read in another file allows nothing (checker's note 6).",
+    "pin_and_mutant": "PIN: 'a list entry allows the lists it was reviewed for: …' with the added assertion, green (80 passed in the file). NEW MUTANT, run in the mirror: the file comparison in scan.ts dropped for the list check alone is red, 1 failed of 80, 'AssertionError: expected 2 to be +0 // Object.is equality'. The brief's three mutants were not re-run; the build seat reports each red."
+   },
+   {
+    "n": 9,
+    "done": false,
+    "what": "Unchanged in this round. Three of the four reasons are corrected (entries 1, 18, 45). The fourth stays as committed: the note's point does not hold on today's design text, which the checker confirmed (its note 1). The row reads as three.",
+    "pin_and_mutant": "None (sentences). Scan re-run: 119 hits, 119 allowed, 0 unreviewed."
+   },
+   {
+    "n": 11,
+    "done": false,
+    "what": "The failing line is closed only in its interim form, 'until one is done the three texts must not say the folder is the item's'. M0-work.json tests[0] now reads '(a schema test in testkit; its folder is open, C-0560 (1))'. M0.md says 'the folder of its own tests open'. C-0560 (1) says the folder is the one proposed, no item owns it, and no file is written there before one does; its reason and test cells follow. STILL OPEN: the folder's line in M0-x-01's `owns`, which waits for the managing session's choice between (a) and (b), see deviations.",
+    "pin_and_mutant": "THE BRIEF'S OWNERSHIP CHECK IS STILL RED on the committed file: check-1/owners.mjs gives [] for plat/packages/testkit/test/record/schema.test.ts, and [\"M0-x-01\"] with the line added in memory. With the line alone added in the mirror, tools/scaffold/m0-work.test.mjs is red with seven V2 lines ('V2 M0-x-01 depends on M0-t-01, whose code (bench) no package it writes and no test folder it owns can import', …). On the tree that test is green, because the line is absent."
+   },
+   {
+    "n": 12,
+    "done": true,
+    "what": "Unchanged in this round. The fusion gate's changeOnMiss and C-0562; the test's title and match follow.",
+    "pin_and_mutant": "PIN: bench/test/fusion/timing.test.ts, re-run green. No mutant (a sentence)."
+   },
+   {
+    "n": 13,
+    "done": true,
+    "what": "Unchanged in this round. watermask.test.ts: a level-1 end moved off a lake side's straight line; the mask equals the old function's.",
+    "pin_and_mutant": "NOT RE-RUN in this round; from the build seat's report. PIN green. MUTANT the level-0 filter dropped: red, 'expected Uint8Array[ 0, 0, … ] to deeply equal Uint8Array[ …(6001) ]'."
+   }
+  ],
+  "tests": [
+   {
+    "command": "corepack pnpm exec vitest run --maxWorkers=3 packages/testkit/test/scanner packages/kernel/test/index/rebuild.test.ts tools/scaffold tools/landed",
+    "result": "exit 0, 209 passed"
+   },
+   {
+    "command": "corepack pnpm exec vitest run --maxWorkers=3 packages/kernel/test/facade/stubs.test.ts packages/kernel/test/skeleton/worklimit.test.ts packages/kernel/test/index packages/tables/test packages/model/test/match/synthetic.test.ts packages/layout/test/pipeline/base/run.test.ts bench/test/timing-phase bench/test/fusion/timing.test.ts bench/test/scan packages/testkit/test/scanner tools",
+    "result": "exit 0, 54 files, 930 tests passed (the tests that read the changed texts, and the two changed test files); log /home/user/maps-scratch/batch/fix-1/disk.log"
+   },
+   {
+    "command": "corepack pnpm lint",
+    "result": "exit 0, 9 whole-tree checks"
+   },
+   {
+    "command": "corepack pnpm scan",
+    "result": "exit 0: 119 hits, 119 allowed, 0 unreviewed"
+   },
+   {
+    "command": "corepack pnpm build",
+    "result": "exit 0"
+   },
+   {
+    "command": "near.sh, the full near tests",
+    "result": "NOT RUN in this round: the changes are texts, one test title and one test assertion. The last full run is the check's, near rc=0, 74 of 74 files, 1075 passed (check-1/near.out), taken before this round's edits"
+   },
+   {
+    "command": "node /home/user/maps-scratch/batch/check-1/owners.mjs /home/user/maps-architecture/plat",
+    "result": "as committed []; with the folder's line [\"M0-x-01\"]: the ownership check is still red on the committed file"
+   }
+  ],
+  "files_changed": [
+   "/home/user/maps-architecture/plat/CLEAN-ROOM.md",
+   "/home/user/maps-architecture/plat/bench/src/fusion/timing.ts",
+   "/home/user/maps-architecture/plat/bench/test/fusion/timing.test.ts",
+   "/home/user/maps-architecture/plat/bench/test/scan/scan.test.ts",
+   "/home/user/maps-architecture/plat/docs/build/M0-work.json",
+   "/home/user/maps-architecture/plat/docs/build/M0.md",
+   "/home/user/maps-architecture/plat/docs/build/choices.md",
+   "/home/user/maps-architecture/plat/packages/kernel/src/index/spatial.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/definition.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/derived.test.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/arr/bands/folded-networks.json",
+   "/home/user/maps-architecture/plat/packages/kernel/test/facade/stubs.test.ts",
+   "/home/user/maps-architecture/plat/packages/kernel/test/index/rebuild.test.ts",
+   "/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/view.test.ts",
+   "/home/user/maps-architecture/plat/packages/layout/test/pipeline/base/watermask.test.ts",
+   "/home/user/maps-architecture/plat/packages/layout/test/siting/lattice.test.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/hydro/strategy.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/terrain/heightfield.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/terrain/index.ts",
+   "/home/user/maps-architecture/plat/packages/site/src/water/faces.ts",
+   "/home/user/maps-architecture/plat/packages/site/test/terrain/strategy.test.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/baselines/denylist-allow.json",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/allow.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/lexer.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/scan.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/src/scanner/types.ts",
+   "/home/user/maps-architecture/plat/packages/testkit/test/scanner/scanner.test.ts"
+  ],
+  "deviations": "ROW 11 STILL NEEDS THE MANAGING SESSION'S WORD. The failing line leaves the choice between (a) and (b) to the managing session, and I had no ruling. (a) loosens a validator outside the brief's files; (b) amends the brief. So I did neither on the tree and only made the three texts true. I tried both in the mirror (/home/user/maps-scratch/batch/mirror-fix; logs in /home/user/maps-scratch/batch/fix-1/).\n\n(a) READY AS A PATCH: /home/user/maps-scratch/batch/fix-1/option-a.diff. It adds the folder's line to M0-x-01's owns and exempts M0-x-01 alone from V2 while it writes no code, with a planted case for it and one for another item. In the mirror the validator is green (10 passed) and the folder's owner is M0-x-01. Exemption dropped: red, 2 failed. Exemption given to every item that writes no code: red, 1 failed.\n(b) \"plat/bench/test/record/\" in owns passes the validator as it stands (10 passed); no validator change is needed.\nEither way tests[0] of M0-x-01, the line in M0.md and C-0560 (its (1) and its last cell) must then name the ruled folder. The patch does not contain those three texts.\n\nROW 9 stays at three reasons of four: the fourth correction would be untrue (the checker's note 1 agrees).\n\nCHECKER'S NOTES TAKEN: 6 (one assertion, with its mutant red) and 10 (the test's title). The others were left: they are no one-line improvement, or the brief limits the edit, or they are for the session to confirm. That includes the second form of Q191 (note 3), which still fails in about one full-size draw in three hundred.\n\nCLEAN-ROOM L-0940 now names the build seat and its fix seat; no new row was added.\n\nDEPARTURES OF THE BUILD SEAT THAT STILL STAND: row 4 recognises the fold on the placed points; bench/test/scan/scan.test.ts is outside the brief's table (its one allow entry needed a file); the registries are at packages/kernel/src/registry/, not packages/tables/data/ as the brief says; for row 12, M0-work.json and M0.md still name the switch as the act on a miss, and only C-0562 says how to read them; row 6 gave a third test the limit.\n\nThe mutants of rows 1, 2, 4, 7 and 13, and the brief's own mutants of rows 3 and 8, were not re-run here: their results are quoted from the build seat's report."
+ }
+}

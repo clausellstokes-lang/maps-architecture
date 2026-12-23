@@ -1,0 +1,14 @@
+way:way:2 placed [{"x":238,"y":0},{"x":3594,"y":407},{"x":0,"y":0}] stored [{"x":3594,"y":407},{"x":238,"y":0},{"x":0,"y":0}]  d 26.8 238.0
+   kept 1 judged 25 failing reads 10
+way:way:2 placed [{"x":3141,"y":0},{"x":404,"y":1038},{"x":3223,"y":0}] stored [{"x":404,"y":1038},{"x":3141,"y":0},{"x":3223,"y":0}]  d 28.3 82.0
+   kept 1 judged 31 failing reads 17
+way:way:1 placed [{"x":0,"y":0},{"x":2011,"y":3599},{"x":63,"y":0}] stored [{"x":2011,"y":3599},{"x":0,"y":0},{"x":63,"y":0}]  d 63.0 55.0
+   kept 1 judged 27 failing reads 12
+way:way:2 placed [{"x":0,"y":0},{"x":3589,"y":401},{"x":0,"y":29}] stored [{"x":3589,"y":401},{"x":0,"y":0},{"x":0,"y":29}]  d 29.0 28.8
+   kept 1 judged 27 failing reads 10
+way:way:2 placed [{"x":0,"y":61},{"x":401,"y":406},{"x":0,"y":0}] stored [{"x":0,"y":61},{"x":0,"y":0},{"x":401,"y":406}]  d 42.9 61.0
+   kept 1 judged 23 failing reads 5
+way:way:2 placed [{"x":0,"y":52},{"x":3425,"y":403},{"x":0,"y":0}] stored [{"x":0,"y":52},{"x":0,"y":0},{"x":3425,"y":403}]  d 51.6 52.0
+   kept 1 judged 25 failing reads 9
+way:way:2 placed [{"x":0,"y":44},{"x":3143,"y":424},{"x":0,"y":0}] stored [{"x":0,"y":44},{"x":0,"y":0},{"x":3143,"y":424}]  d 43.6 44.0
+   kept 1 judged 24 failing reads 9
