@@ -78,6 +78,8 @@ export class Planner {
     this.contCos = dmath.cos((cutT.cell('settings', 'continuationCdeg').value as number) * RAD_PER_CDEG);
     let widest = this.wc.bands.secondary[1]; if (c.widestCm > widest) widest = c.widestCm; this.widestHalf = widest / 2;
   }
+  /** a trial's second set of dice: the same keys, salted */
+  salted(h: LineageHash): LineageHash { const z = ((globalThis as any).__eySalt ?? 0) as number; return z === 0 ? h : this.hashIn(h, 1000 + z); }
   hashIn(unit: LineageHash, index: number): LineageHash { const c = this.c; return lineageHash({ arena: c.key, unit, stage: S8 as StageId, epoch: c.epoch, index, reroll: c.reroll }); }
   stream(k: Readonly<Hash128>, concern: keyof typeof CONCERNS): Stream { return this.rng.stream(k, S8, CONCERNS[concern], { reroll: this.c.reroll, attempt: 0, epoch: this.c.epoch, salt: 0 }); }
   charge(k: 'kernelCalls' | 'candidates'): boolean { if (this.stopped !== null) return false; this.work[k] += 1; if (this.work[k] > this.limits[k]) { this.stopped = `cut.${k}`; this.workCut.push(this.stopped); return false; } return true; }
@@ -289,7 +291,7 @@ export class Planner {
     const rings = fv === null ? [] : (fv.kf.rings as LatticePoint[][]); const area = rings.length > 0 ? Math.abs(area2(rings[0])) / 2 : 0; this.built += area;
     let interior = 'plots'; let depthClass = 'standard'; let reach = 'open'; let centre: XY = { x: 0, y: 0 }; let seeds: LatticePoint[] = []; let faces = [it.face];
     if (how === 'empty' || how === 'court' || rings.length === 0) { if (how === 'court') this.residue += area; interior = how === 'court' ? 'court' : how === 'empty' ? 'empty' : 'plots'; const s = this.g.seed(rings); if (s !== null) seeds.push(s); }
-    else { const k = entityKey(this.c.seedKey, steady().path ? it.hash : this.hashIn(this.cellHash[it.cell], it.index), this.c.key); const d = this.g.deep({ rings }, this.interior, this.stream(k, 'cut.interior')); interior = d.interior; depthClass = d.depthClass; reach = d.reach; centre = d.centre; if (d.thicknessCm > 0) seeds.push({ x: Math.round(d.centre.x), y: Math.round(d.centre.y) } as LatticePoint); }
+    else { const k = entityKey(this.c.seedKey, this.salted(steady().path ? it.hash : this.hashIn(this.cellHash[it.cell], it.index)), this.c.key); const d = this.g.deep({ rings }, this.interior, this.stream(k, 'cut.interior')); interior = d.interior; depthClass = d.depthClass; reach = d.reach; centre = d.centre; if (d.thicknessCm > 0) seeds.push({ x: Math.round(d.centre.x), y: Math.round(d.centre.y) } as LatticePoint); }
     if ((interior === 'back_lane' || interior === 'through_alley') && fv !== null) {
       const treat = interior as 'back_lane' | 'through_alley'; const sp = this.g.interiorSpine(rings[0], centre, treat); let cut = false; let why = 'none'; const lines = sp === null ? [] : [sp]; const wd = treat === 'back_lane' ? this.wc.bands.lane[1] : this.wc.bands.alley[1];
       for (let i = 0; i < lines.length && !cut && this.stopped === null; i += 1) {
@@ -325,7 +327,7 @@ export class Planner {
     const go = (cand: Candidate, tag: string): Pending[] | null => { const t = this.tryOn(fv, cand, it.cell); (globalThis as any).__eyTry?.(this.c.district, it.index, cand, t.ok ? 'ok' : t.why, it.hash); if (t.ok) { this.rungs.push(`${tag}/${t.slit ? 'slit' : 'cut'}`); if (cand.slide > 0) this.warn('W_CUT_SLID', cand.slide); return kids(t); } this.why = t.why; this.rungs.push(`${tag}/refused/${t.why}`); return null; };
     const pre = g.reflexPreCut(kf, S, this.plotDepth, cells, newLane); if (pre !== null) { const r = go(pre, 'pre'); if (r !== null) return r; }
     if (g.hasAntenna(fv.rings1[0])) { const an = g.antennaCut(kf, S(), fv.rings1[0], cells, newLane); if (an !== null) { const r = go(an, 'antenna'); if (r !== null) return r; } else this.rungs.push('antenna/none'); }
-    const st = { rng: this.rng, faceKey: entityKey(this.c.seedKey, it.hash, this.c.key), entity: '', reroll: this.c.reroll, epoch: this.c.epoch };
+    const st = { rng: this.rng, faceKey: entityKey(this.c.seedKey, this.salted(it.hash), this.c.key), entity: '', reroll: this.c.reroll, epoch: this.c.epoch };
     const p0 = g.planCut(kf, this.base, st, S); (globalThis as any).__eyCut?.(this.c.district, it.hash, it.index, 0, p0, kf); const plan0 = p0.ok ? p0.value : (p0.partial as CutPlan | undefined);
     if (plan0 === undefined) { this.rungs.push('unresolved/block'); this.makeBlock(fv, it, 'unresolved'); return []; }
     if (plan0.kind === 'block') { this.makeBlock(fv, it, 'stop'); return []; }

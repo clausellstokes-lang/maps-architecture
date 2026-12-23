@@ -54,3 +54,5 @@ The corrected rounds have not been refuted again.
 | S24, 6 | "the clause reads 0" contradicts the README | reworded |
 | S10 | the manifest line; the proof needs the ladder's lists | brought by S10; the proof is the kernel's now, the block test S12's |
 | S11, 5 – 6 | `cut.interior` hangs on the block's id; the table holds no lower block area; a dark round edits standing files | draws and ids move together; the square of the lower block depth; that half moved to S13 |
+
+**Second reading (the same refuter, at 33498a53):** every earlier finding resolved; S2, S24, S3, S10 and S11 lines 5 and 6 stand with wordings, all taken over. The two that mattered: rule (3) of `closeNecks` left out the wrong point ("equals r[i]" for "equals q"; the prototype and the trial had it right), and the net did not hold a vertex standing free inside a face, which `splitFace` refuses a cut near. Rounding half away from zero is the kernel's rule; the trial used the usual rounding, and the two differ only at exact halves.

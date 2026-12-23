@@ -17,7 +17,7 @@
 | **M0-b-03 S12** | the write with the stage's records; the commit rung | `plan/{write,commit}.ts` | S11, M0-a-07 S2 | no |
 | **M0-b-03 S13** | THE SWITCH, small; the exports; the coverage row (Q257) | none | all of these, with M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
 
-- **Why the kernel owns the net, the landing, the proof and the loader:** their oracles are its own, and the first cut of the rounds had the proof written twice, once in each package. One text of attraction and placement stays: the landing CALLS the insertion's functions. What would catch a drift is M0-a-07 S3 line 2's pin, `splitFace` and `connectHole` against the net on 10^4 cuts.
+- **Why the kernel owns the net, the landing, the proof and the loader:** their oracles are its own, and the first cut of the rounds had the proof written twice, once in each package. The landing calls the insertion's four pure functions; the doors round them take a transaction and an arena, so the walk over the net is a second text. What would catch a drift is M0-a-07 S3 line 2's pin, `splitFace` and `connectHole` against the net on 10^4 cuts.
 - **No early export is needed (J263).** The layout's dark code gets the kernel functions as one argument, `PlanParts`; the tests fill it by path import, which the type check resolves and the linter counts as the kernel (precedent: bench/test/scaffold/smoke.test.ts:8).
 - **Names to rule on once, at the switch:** in faces/index.ts `readNet`, `cutNet`, `undoCut`, `recordOf`, `proveSubdivision`, `loadSubdivision` (this one also a write door in facade/kernel.ts, facade/types.ts and tx/types.ts); in arr/index.ts `exactRegionOfRecord`, `closeNecks`; their types. Signatures in the entries. `placementCandidates` and the three others of the last list are no longer needed.
 - **Loans asked of the session:** (1) `plat/bench/test/plan-first/` with its line in bench/manifest.json, both brought by S10. (2) arr/exactPlain.ts and arr/necks.ts added to M0-a-09's owns. (3) One test-side switch in `bentCutFabric.ts` for S11, after M0-b-03 S9. (4) M0-x-05's ladder files for S13.
@@ -92,7 +92,7 @@ count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lan
 |---|---|
 | M0-a-09 S22 | KEEP IN PART: the exact read, its refusals, the end rule, S9's engine on exact regions. The lay of ONE face for S8's read is moot. My answer on the drift places: the plan does not need that lay either |
 | M0-a-09 S23 | KEEP IN PART: S9's commit ladder and the S8 = S9 bars. Serving it to S8 is moot. It lands with M0-b-03 S13 |
-| M0-a-03 S2 | KEEP, for S3, S4, S5 and S9; the loader makes no index query |
+| M0-a-03 S2 | KEEP, for S3, S4, S5 and S9; the loader makes one index query, for an outline edge with no face beyond it |
 | M0-b-03 S9 | KEEP all five lines, landed FIRST |
 | item 988, M0-a-10 S3, the cost halves of M0-b-03 S10 and M0-b-02 S4 as first planned | MOOT; two of the tags are used above for new content |
 | item 989 | KEEP the re-declaration; the exit bar becomes the rounds' |

@@ -56,7 +56,7 @@ It answers the thirteen drifted blocks of the 240-town run. A block split by its
 
 **(d3) §6.1, the draws of a face.** New sentence beside the rows `cut.stop`, `cut.t`, `cut.arc` and `cut.interior`:
 
-> A face's draws are keyed by its place in the cutting tree: its parent face's key and which of the two children it is, the cell's own key at the root. A running count is never part of the key.
+> A face's draws are keyed by its place in the cutting tree: its parent face's key and which of the two children it is, the root face's key (the cell's, index 0) at the root. A running count is never part of the key.
 
 Today the key is a count shared with lanes and junctions, so one junction more changes every later block of the cell.
 
@@ -80,7 +80,7 @@ clash was tried: 4 of 32 districts (fusion 3) and 16 of 30 (integrated 4) had to
 
 **(e) The loader.** A kernel door `loadSubdivision(o, record)` splices a planned sub-division into the faces it was planned
 on: vertices, edge pairs, links, rows, faces and index items. Only the other side of an outline edge that was split reads the
-arena. It uses no router, snap pass, re-walk or index query.
+arena. It uses no router, snap pass or re-walk, and one index query for an outline edge with no face beyond it.
 **It cannot refuse a bad plan by itself: the insertion's own checks are what it skips.** So its precondition is proved
 before it writes, in integers: every ring has positive area (holes negative), no half-edge lies on two rings, the faces' areas sum to the
 outline's exactly, no two edges meet except at a shared vertex, no two consecutive points of a lane lie within 26 cm, every new vertex and edge keeps §3.10's clearance, and the outline still stands in the
@@ -102,8 +102,8 @@ would have inserted, so a district that runs out stops at the same cut. Without 
 
 ## 4. Determinism (§6.5, §3.3)
 
-**(i)** The plan holds only integers and the doubles today's planner holds; no worker sends a slot number that another reads. The identities are the
-addresses of today. The portal ordinals run per district, a refused lane's ordinal staying used.
+**(i)** The plan holds only integers and the doubles today's planner holds; no worker sends a slot number that another reads. The identities hang on the
+cutting tree ((d3)), those of the portals too; a refused lane uses none.
 **(j)** Pool sizes 0, 1, 2 and 3 give one root. This is a test beside the pool-size test of §13.2.
 **(k)** A declared shift (§6.5 (7)): the exact road edge moves most blocks, and the grouping changes some lane choices on top. Both should land in the
 same round as the kerb's shift, so that the golden maps move once.
