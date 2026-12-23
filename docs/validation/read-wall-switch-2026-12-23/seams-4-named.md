@@ -21,6 +21,6 @@ Nothing was mended here: the seeds are chosen once, on the chain's last tree. Ba
 | growth/s5ab/growth | none left | |
 | pipeline/base/run, two bridges | river from the south, CITY 5 | two bridges built on two ways |
 
-testkit: layout/growth-s5cd/intermediates (flat CITY 9, 17, 20, 23: an unmarked dead end each, a reject on two); ladders/plain (flat CITY 1); layout/growth-s5cd, 'its record - ways keyed by the growth stage' (small towns 2, 3). bench: site, 60 m relief from the north, seed 3 (one bridge built with its span), and the check beside it that reads the same town.
+testkit: layout/growth-s5cd/intermediates (flat CITY 9, 17, 20, 23: an unmarked dead end each, a reject on two); ladders/plain (flat CITY 1). bench: site, 60 m relief from the north, seed 3 (one bridge built with its span), and the check beside it that reads the same town.
 
 **Red on the base as well, not from the rings:** siting/selection.test.ts, 2 (`this.x = a()` in infill/planner.ts); growth/s5cd/trim.test.ts, 2 (the site fixture, seeds 5 and 8: [14, 11] for [13, 11] and [8, 6] for [9, 9]).

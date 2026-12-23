@@ -32,10 +32,19 @@ Base 5a0b6558; `seams-4a.diff` also applies on seams-1.
 | test/enceinte/{bend, commit, corridor, strips, q173sites, s5seeds, s3seeds}.test.ts | stage 2's strips and water gates; refusals found on first walls of 0.55; a town that overfills its frame | M0-c-02 |
 | testkit src/edge/{chain,rows}.ts | the matrix' frames plant at stages 2 and 3; on 6 ha a growth of 5 leaves 1.2 ha | M0-x-06 |
 | testkit src/ladders/support.ts | rungs forced at stage 3 | M0-x-05 |
-| bench src/fusion/runs.ts, src/determinism/spike.ts | comments | the two benches |
+| bench determinism: src/spike.ts (a comment), src/stages.ts, src/sizes/test.json, test/support.ts, stages.test.ts | the size file takes `rings`; on 12 ha a smaller first wall grows no side street, and the pair's re-draw of S5 then moves nothing | M0-d-09 |
+| bench fusion: src/runs.ts (a comment), test/support.ts, stagework.test.ts | the test size, for the same reason; stagework compares with the harness, whose sizes name no walls, so it stays on the drawn ones | M0-c-06 |
+| bench site: src/fixtures.ts | the test size | M0-e-06 |
+| testkit test/layout/growth-s5cd/{bar.ts, derivation-unit.test.ts} | the bar asked for stages 1, 2, 3: a town with one wall has two | M0-c-05 |
 
 **Places the option does not reach**
-- the command lines of bench (`--frame-ha`, `--walled-ha`: fusion, fusion-ng, profile) and the size file of bench/src/determinism/stages.ts: they take the drawn rings, as a town does. A probe on the old land needs a new flag.
+- the command lines of bench (`--frame-ha`, `--walled-ha`: fusion, fusion-ng, profile): they take the drawn rings, as a town does. A probe on the old land needs a new flag.
 - the edge matrix and the ladders no longer see a drawn town, by the choice above; runBase on the plain blueprints does.
 
 **One rule that is wrong with a small first wall, not mended.** S5d's stand-in prosperity (C-0034: 1 - d / R, R the reach of stage 1's edge; `stageOneReach`) is 0 beyond R. With a growth of 2 to 5 most of stage 2 has the value 0, so its cut points do not split it by the household shares (flat 1, growth 2.08: 48 ha of built land off, where one face, 17 ha, is allowed). bench/src/fusion/runs.ts reads the same reach for S8's bands. Cure: R the reach of the last stage's edge. Inside the first wall the order of the values stays, so its bands stay. It touches C-0034 and moves the bench, so it is not in this patch.
+
+**Runs, with the rings drawn.** Layout: siting, growth, enceinte, backbone, districts, pipeline, but for the files below. Testkit: ladders rungs (four files), layout, edge/repins. Bench: site, fusion, fusion-ng, determinism, plan-first, ladder-coverage. The last run: 366 of 373 green; one of the seven was mended after it (stagework, 6 of 6), the other six are on the list of named towns. Types, lint and the word scan are clean.
+**Not run on this patch.** layout: held, held-coarse, site, q173 (growth/s5ab), q173sites, s5seeds, s3seeds (enceinte): they ask for the old split and get the old land to the last bit. growth/s5ab/bar-1 (flat CITY with the drawn rings): stopped unfinished, so NOBODY HAS SEEN IT. testkit: the edge matrix whole, crosshost, constructive, oracles, ladders/coverage, lifecycle and chain. testkit kernel/dmath.kat ran into its 5 s limit twice on the busy machine and was not run alone.
+**bench/test/site/summary.test.ts** is red as after every shift: the stored summary wants a new run.
+
+**Laying it.** It applies on c35e6d36 and on a708164b (the head at 12:05Z). On M0-c-01 S9's tree (a1205096) one file does not: test/siting/levelset.test.ts, where that round wrote the same lines. The change there is one of sense: the land of stage 1 is `s.site.land.stagesHa[0]`, not 137.5 ha.
