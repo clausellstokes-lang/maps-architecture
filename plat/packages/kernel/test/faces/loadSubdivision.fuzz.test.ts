@@ -46,25 +46,15 @@ function onRing(p: Plat, ring: readonly HalfEdgeId[], rnd: Rnd): P {
 
 const jitter = (q: P, r: P, rnd: Rnd, spread: number): P => [Math.round((q[0] + r[0]) / 2) + intIn(rnd, -spread, spread), Math.round((q[1] + r[1]) / 2) + intIn(rnd, -spread, spread)];
 
-/** splitFace's own throw on a rare cut of a very thin face (N-s2-1). */
-const THIN = 'tx: a judged cut splits its face in two';
-
 /**
  * One random line through a door on one of the parts. A refused one is undone to a frame of its own: a door's own undo puts the
  * geometry back but may leave a standing item in the grid (its static copy tombstoned), which no lawful plan leaves.
- * splitFace itself throws on a rare cut of a face a few decimetres thin (checks/M0-a-07-notes.md N-s2-1, reported, not this
- * module's): that one line is undone and counted like a refusal; any other throw fails the property.
+ * Any throw fails the property (splitFace's own on a very thin face, N-s2-1, is a refusal since hardening round S4).
  */
 function drawLine(o: Overlay, parts: readonly FaceId[], rnd: Rnd, k: number): void {
   const t = openTx(o);
   const save = opSave(t);
-  let r: KernelResult<unknown>;
-  try {
-    r = drawOne(o, parts, rnd, k);
-  } catch (e) {
-    if (!(e instanceof Error) || e.message !== THIN) throw e;
-    r = err('E_INVARIANT', THIN);
-  }
+  const r = drawOne(o, parts, rnd, k);
   if (!r.ok) rollback(t, save, r);
 }
 

@@ -482,3 +482,146 @@ C1 – C10) these are. Seeds: `PLAT_FUZZ_SEED` 2026122307 and 9001 – 9006, ful
 | N-s3c-1 | **No fixture holds `placeOn`'s clause 'every vertex at least `minEdge` from the new one' (`netLand.ts` 150) by itself.** The mutant without it (B9) survives the three pins. Judged equivalent in effect, not a blocker: for a vertex not joined to both ends of the split pair the clause after it refuses the same candidate; for one joined to both, the second landing (`landAgain`) and `clearOn` refuse what the clause would have moved, with the same code and detail. | The closing check's hand case (CONFIRMED): outer ring (900, 100), (3200, 100), (3200, 1000), (900, 1000); the triangle (1000, 500), (3000, 500), (3000, 900) as a hole; chains (1150, 500) – (1150, 300) and (1100, 520) – (1100, 800); the cut (1100, 520) – (1150, 500) of the triangle's face, which `splitFace` makes. The triangle (1000, 500), (1150, 500), (1100, 520) then has its third vertex 20 cm from the pair (1000, 500) – (1150, 500). Cuts from the face round it, from (x, y) to (x, 100) and back, for (x, y) in (1100, 500), (1090, 500), (1110, 500), (1125, 500), (1100, 474), (1100, 476), (1100, 480), (1095, 475), (1105, 475), (1090, 474): the arena and the net agree on each, and so does the net under B9. For (1100, 474) the arena says 'the insertion bent the judged cut between (1085, 500) and (1100, 100)': the kernel's clause moved the end 15 cm, and the insertion bent it. B9x (the test throws where the clause alone decides) at three seeds of `netLand.test.ts` and `netRecord.test.ts`: never reached. The swept wedge (B8) likewise never decides (B8x, three seeds); no door builds an edge within 1.6° of another at its vertex (PLAUSIBLE). | M4, the hardening pass: the hand case above as a fixture of `netLand.test.ts` (b), with a line that the end comes to rest where the arena's does; nothing to change in the source. |
 | N-s3c-2 | **The net refuses lawful cuts the arena makes, in four named kinds** (the builder's S3-2, S3-3; J264: routed with seeds). Seven seeds of the oracle pin, 82 128 cuts: `OFF_RINGS` 10 (seeds 2026122307: 3; 9001: 2; 9003: 1; 9004: 2; 9005: 2), `ACROSS_TIP` 1 (2026122307), `SHORT_END` 0, `OUTSIDE_JOIN` 0; two faults in one cut, both refusing, 1 (9005). In each the net is the one to refuse; the pin is red wherever the net cuts and the arena does not (`compare`, read; mutants B1, B1b, B11 – B16). | CONFIRMED by the pin's own counts at those seeds. A second hand case of `OUTSIDE_JOIN` (CONFIRMED), simpler than seed 103's: N-s3c-1's arena, the cut (1075, 500) – (1075, 100) of the face round the triangle. The arena answers ok (a slit, by `connectHole`); the net refuses `OUTSIDE_JOIN`, for the part (1075, 500) – (1150, 500) stands 20 cm from (1100, 520), which only the cut (1100, 520) – (1150, 500) — an edge of the NEIGHBOURING face, standing before the reading — joins to its end. So the class is met wherever a face beside the one cut was itself cut to a thin triangle; a planner that reads one face of a pair may meet it more often than the fuzz does (PLAUSIBLE). | The session. N-58: LAWFUL input; REFUSE at M0 by a named, typed detail in code without a caller, the planner's alternative being another cut. MAKE-IT-SUCCEED: S2's proof for `SHORT_END` and `OUTSIDE_JOIN` (N-s3-3), the switch for `OFF_RINGS` and `ACROSS_TIP`; the switch's census is to count all four per CITY before `splitFace` is replaced. |
 | N-s3c-3 | **The builder's N-s3-1 is confirmed: the standing `splitFace` answers ok with nothing cut, or throws.** 13 of 82 128 cuts at the seven seeds (3, 2, 3, 2, 3, 0, 0); the two hand cases of `netLand.test.ts` ('where the standing operation slips, the net refuses') are green in NEAR: the arena's answer is `ok` with a face that stood beside the cut one, and `throw` ('a judged cut splits its face in two'). The net refuses each. The fault is in `split.ts`, which stood before this round and which the round was told not to open (no file on `splitFace`'s import path changed: the census of the registered families is byte for byte the base's). The registered B-FUZZ family does not draw such a face (0 crashes of 10 000 at this seed); `netSupport.ts`'s family does. | CONFIRMED (NEAR's log; the pin's `slip` counts at each seed). | The session, NOW (N-45: a throw on a valid input and a wrong committed result are fail-safety, not hardening): a FIX row for M0-a-07 on `split.ts` `insertCut`, with the builder's shape or a better one, the two hand cases as its pin, and the registered family widened by an acute corner with an edge from its tip so that the census sees the class. Until then every caller of `splitFace` can meet it. |
+
+## Hardening round S4 (lane `build/M0-a-07-fix-s4`, flow flow-7, 2026-12-23)
+
+The session's round on queue rows Q283 and Q284 (this item's own notes N-s2-1, N-s2-2, N-s2-4, N-s3-1 to N-s3-3, N-s2c-1,
+N-s3c-1, N-s3c-2) and on the second reading of `loadSubdivision.ts`: seven lines, all **FIXED** or **PINNED**. The lane key is
+the one the re-run of round S2 carried earlier the same day (section 'pins for guards that had none'); the two are different
+rounds. Source: `split.ts` (lines 1 and 2, which runs the maps today), `loadSubdivision.ts` and `netLand.ts` (lines 3 to 5, no
+caller outside the tests). The spec seat's tried diffs applied clean and are the source as built, but for comments. The
+choices row is C-0569.
+
+### Line by line
+
+| line | outcome | what changed | the pin | mutants |
+|---|---|---|---|---|
+| 1, Q283 (a), (b): a slip answered ok, or thrown | **FIXED**, **PINNED** | `split.ts` `insertCut`: a segment is made only if its edge is one this insertion drew (`chainJournal(t).newPairs` from its length before the insertion on). Else E_NOT_TWO_CROSSINGS, undone; where an edge that is not the insertion's stands between the two landings the detail ends 'an end found no clear place on its edge and fell back along the boundary (§3.6 (2); C-0214)'. | `netLand.test.ts` 'where an end finds no clear place, both refuse' (both hand faces) and `compare`, which has no 'slip' answer left; `split.test.ts` N-s2-1's thin face, alone and in a batch that goes on; the face whose edges the SAME batch drew; `loadSubdivision.fuzz.test.ts` without its `THIN` branch; `bfuzz.test.ts`'s narrow places | M1 the pairs not asked: 6 tests red; M2 the length read after the insertion: 20 red; M3 no rollback: the batch that goes on, red; the old text kept: 4 red; `from` left out (any pair of the batch counts): the same-batch face, red |
+| 2, Q283 (c): the record with the part of the larger key | **FIXED**, **PINNED** | `split.ts` `splitCore`: where the record is on the part of the larger key, the first insertion is undone and the cut inserted once more, the record stored on the lowest slot of the standing ring's half-edges that lie on the other part. One savepoint a split; the second insertion's refusal is returned. | `netLand.test.ts` compares the part on EVERY split (`keepsExactly` is gone); `split.test.ts`: two faces of the family at seed 9001 (an end on a vertex with a spur; an end beside a corner, with a hole), `mergeFaces ∘ splitFace` restores ring and id; the same in a fan; the work limit at every value from 0 to the whole charge | M1 the comparison turned: 6 red; the line taken out: 4 red; M2 the highest slot: **equivalent**, as the line says (three files green); M3 no rollback: 4 red; M4 the refusal asserted: the work-limit pin, red; the savepoint taken only where `atomic`: the fan, red |
+| 3, Q284 (a) `SHORT_END` | **FIXED**, **PINNED** | `loadSubdivision.ts` `spacingFault`: `attract` refuses an edge between two new vertices only where neither is a landing. `netLand.ts` `landAgain`: the clause is gone; the name stays, no code returns it. | `netLand.test.ts` 'from a landing to the bend …' (cut by both, 25 to 26 cm); `netRecord.test.ts` the same three cuts proved, loaded, equal to the doors'; `proveSubdivision.test.ts` the three `attract` cases turned, each loaded, every oracle green | M1 `\|\|` back: 4 red; M2 `attract` dropped: 3 red; M3 the clause back in `landAgain`: 2 red |
+| 4, Q284 (a) `OUTSIDE_JOIN` | **FIXED**, **PINNED** | `spacingFault` hands the pair (standing vertex, end part of a split standing edge) to the door; `joinFault` reads in the arena whether an edge the record leaves whole joins them. `outsideJoin` asks every edge of the net. | `netRecord.test.ts` (both orders cut, proved, loaded, equal); `proveSubdivision.test.ts` one arena, four records; `netLand.test.ts` (1075, 500) | M1 `joinFault` silent: 2 red; M2 a part with no standing end left to the door: 1 red; M3 the faces' own edges asked: 2 red; M4 the split edges not left out: 1 red |
+| 5 (A), a vertex past an edge at the split edge's end | **FIXED**, **PINNED** | `outlineFault`: the swept wedge of §3.6 at both ends, by the rule's own `inSweptWedge`, read in the arena: `subdivision bend: a vertex put into a standing edge passes an edge that leaves its end` | `proveSubdivision.test.ts` 'bend: it passes …' (either end, on the leaving edge's own line, 1 cm nearer loads) and 'beside the same edge …' (equal to `splitFace`'s) | M1, M2 an end not read: 1 and 2 red; M3 open on the line: 1 red |
+| 5 (B), the commit's clearance row blind to a load | **FIXED**, **PINNED** | `splice` notes each split outline edge's ends, new vertices and pieces in the batch's log | the same file: 'the commit reads what the load split', 'clearance: a new vertex within minEdge …' (24 cm bent, 24.5 cm not) | M4 the ends, M5 the pieces, M6 the new vertices not noted: 1 red each, each its own record |
+| 6, Q284 (b): each side of the `source` guard | **PINNED**, no source change | — | `proveSubdivision.test.ts` 'source: each side of the outline's edges by itself …' (two strips, as they come and turned; the owners after the lawful load) | Z1 the left sides only, Z2 the right sides only: red |
+| 7, Q284 (c): the thin triangle | **PINNED**, no source change | — | `netLand.test.ts` '(b) a thin triangle beside a split pair', eleven cuts both ways round, each with its reason | B9, `placeOn` without 'every vertex at least minEdge from the new one': lives here too, **equivalent in effect** (N-s3c-1); the fixture is where a later change of the placement would show |
+
+27 mutants in the lane's mirror (`PLAT_FUZZ_SEED=9001`, 4 000 cases), each file restored byte for byte: 25 killed, L2-M2 and
+L7-B9 equivalent.
+
+### Contract points (for the switch, and for the planner's ladder)
+
+* E_NOT_TWO_CROSSINGS has a second ending of its bent-cut detail (line 1). A cut of several points whose neighbours an
+  edge of the boundary joins takes it as well (2 of 103 056 cuts, refused before with the old ending).
+* `attract` passes an edge of 25 to 26 cm whichever end is the landing, though the doors make it only where the landing is the
+  later point: the record does not hold the order (N-s2-2 closes with that). `landAgain` keeps a planner to the doors' order.
+* One class of `clearance` is the door's and not the pure proof's (N-s2-4 closes): `proveSubdivision` passes a record the door
+  may refuse, before its first write.
+* A load can be refused AT THE BATCH'S COMMIT: E_INVARIANT, `clearance: …`, no `subdivision` tag, no lane named; a dry run runs no
+  commit row and does not show it. M0-b-03 S12's ladder must take it there. Its pin that moves a point to 25 cm from its
+  neighbour must take a neighbour that is no landing.
+* A split that is inserted twice is charged twice: the counters are not undone (`OpSavepoint`).
+
+**What the round rests on in other items' files**, for the landing to hold against M0-a-06 S14 and M0-a-05 S18: `chainJournal(t).newPairs`
+lists the pairs an insertion DREW, in order, cut back to its old length by `rollback`, and no piece of a split standing edge
+(that is `t.journal.pairs`); `inSweptWedge(from, to, edge)` is true on the new direction itself and strictly inside the wedge, false on
+the old one; the commit's clearance row reads `t.log.vertices` and `t.log.pairs` and nothing else of a batch, skips what is no
+longer live, and `rollback` cuts both back; a frame is undone at most once, so the second insertion marks a new one.
+
+### Refusals (J264 / N-58)
+
+| family | before | after |
+|---|---|---|
+| B-FUZZ, seed 424242 × 4 000, the draws that stood | 22 583 (main 10 699, iso 11 884) | the same, count for count |
+| the same at seed 73 | 22 449 (main 10 639, iso 11 810) | the same |
+| B-FUZZ's new narrow places, 424242 (1 978 cuts across a tip, 1 978 across a thin face) | 1 380 refused; **221 ok with a neighbouring face as a part, nothing cut**; 52 with the record on the larger key | 1 601 refused, the 221 among them; 0; 0 |
+| the same at seed 73 | 1 404; 276; 52 | 1 680; 0; 0 |
+| the net family (`netSupport.ts`), seeds 9001 on, 103 056 cuts | 158 of 18 785 splits on the larger key, 13 of them slips; 1 slip more | 0; 16 cuts with the new ending; 145 inserted twice; **0 with no standing half-edge on the part of the smaller key**, 0 left on the larger one |
+
+The registered family is wider by its narrow places (`arbNarrow`, a second argument of the property, so the draws that stood are the
+same): a DECLARED move of the census, answers that were wrong and are refusals now. Verdict (N-58): LAWFUL input, REFUSE — the
+place asked for does not exist once the first end stands —, the alternative being the ladder's next cut (§3.6 (2), §4.6);
+N-s4-1 names a cheaper one. `SHORT_END` and `OUTSIDE_JOIN` SUCCEED now; `OFF_RINGS` and `ACROSS_TIP` stay (Q284 stays open
+for these two, J871).
+
+### No town moves: the census of 48
+
+`derive` of `bench/src/fusion/runs.ts` at the test size, fusion and integrated, seeds 1 to 12, with and without `{ river: true }`:
+**48 of 48 towns derived, no error, every stage root (S1, S3, S4, S5, S6, S8) and the model root equal**. So line 2 stays in the
+round. One run a town was made on the tree's `split.ts` with counters added (taken out again; the two files differ by them and by
+comments alone); a town with a count ran a second time on the base's `split.ts` and its roots were compared.
+
+| count, over the 48 towns | |
+|---|---|
+| cuts (every call of `insertCut`: splits, slits, fans, bands) | 62 430 |
+| refused with line 1's new ending | **0** |
+| inserted a second time (line 2) | **87**, in 36 towns, 1 to 5 a town |
+| of these: no standing half-edge on the part of the smaller key; the record left on the larger; the second insertion refused | 0; 0; 0 |
+| towns run again on the base | 36, every root equal; the other 12 have both counts at 0 and ran the base's writes |
+
+Each town below as cuts · second insertions.
+
+| seed | integrated | integrated, river | fusion | fusion, river |
+|---|---|---|---|---|
+| 1 | 1378 · 0 | 1395 · 1 | 1203 · 0 | 1236 · 0 |
+| 2 | 1396 · 0 | 1368 · 2 | 1221 · 1 | 1280 · 3 |
+| 3 | 1398 · 2 | 1359 · 2 | 1217 · 2 | 1172 · 3 |
+| 4 | 1375 · 2 | 1365 · 1 | 1212 · 3 | 1149 · 0 |
+| 5 | 1385 · 1 | 1387 · 1 | 1176 · 1 | 1226 · 2 |
+| 6 | 1375 · 1 | 1433 · 2 | 1187 · 1 | 1242 · 4 |
+| 7 | 1407 · 4 | 1377 · 3 | 1221 · 3 | 1263 · 4 |
+| 8 | 1377 · 3 | 1417 · 0 | 1158 · 5 | 1225 · 0 |
+| 9 | 1388 · 5 | 1469 · 2 | 1224 · 3 | 1168 · 3 |
+| 10 | 1406 · 0 | 1391 · 1 | 1189 · 0 | 1086 · 4 |
+| 11 | 1409 · 3 | 1431 · 2 | 1208 · 3 | 1203 · 3 |
+| 12 | 1401 · 0 | 1419 · 0 | 1183 · 0 | 1275 · 1 |
+| all | 16695 · 21 | 16811 · 17 | 14399 · 22 | 14525 · 27 |
+
+The towns without a river meet line 2 as well (17 of 24, against 19 of 24 with one), so the
+spec seat's reading from five towns, that the river brings it, does not hold. The records are one JSON file a town in the lane's scratch folder, `census/rec/`.
+
+### Gates (in the tree, 2026-12-23)
+
+| gate | command | result |
+|---|---|---|
+| install | `corepack pnpm install --frozen-lockfile` | exit 0 |
+| lint | `corepack pnpm lint` | exit 0: `eslint 1400 files, 0 errors, 0 warnings`, `probe-red ok`, `9 whole-tree checks` |
+| build | `corepack pnpm build` | exit 0 |
+| NEAR (full strength, 10⁴, seed 20261224) | `tools/session/near.sh` over `packages/kernel/test/faces` | exit 0: 17 files, 282 tests (`netLand` 46, `proveSubdivision` 45, `split` 33, `netRecord` 10) |
+| scans (PLAT_FUZZ_RUNS=1000) | the folder's files that read sources: two | exit 0: 22 tests |
+| RELATED (PLAT_FUZZ_RUNS=1000, seed 20261224) | the files `vitest related` finds for `split.ts`, `loadSubdivision.ts`, `netLand.ts`, 39 chunks | 455 files, 6 073 passed, **10 red, none of the round's** (below) |
+| content scan | `corepack pnpm scan` | exit 0, 0 unreviewed |
+
+**The ten reds** are in six files. Each file was run again alone, one worker, the same seed and strength, in the tree and on the
+round's base in a mirror: every test of the six gives the same answer on both, the ten the same first line of failure.
+
+| file | reds | whose |
+|---|---|---|
+| `bench/test/site/summary.test.ts` | 1, the canary | on the head's declared list (J772 (7)) |
+| `layout/test/growth/s5ab/q173.test.ts`, `held.test.ts` | 2 and 1 | declared: Q173's old pins, M0-c-04 S7 |
+| `layout/test/districts/q133.test.ts` | 3, the overlay rung where the pin says buffer | **not on the list**; C-0568 declares them (M0-a-08 S6), M0-e-04 re-pins |
+| `layout/test/growth/s5cd/trim.test.ts` | 2, counts of prunes and trims at seeds 5 and 8 | **not on the list**, red on the base: N-s4-4 |
+| `layout/test/siting/lattice-rows.test.ts` | 1, the count of orientation tests on rolling ground (156 153, the pin asks for more than 1 000 000) | **not on the list**, red on the base: N-s4-4 |
+
+### Notes (round S4; none fails the item)
+
+| # | finding | evidence | handling |
+|---|---|---|---|
+| N-s4-1 | **About half of the cuts line 1 refuses are made when drawn from their other end.** Which end lands first decides whether the other finds a clear place. | The narrow places at seed 424242: of 221 refused with the new ending, 101 are ok with the points reversed (each tiles its face, the arena healthy). `split.test.ts` holds one both ways: (1591, 856) – (1628, 836) refused, (1628, 836) – (1591, 856) made. | The session, a queue row: MAKE-IT-SUCCEED by a second try with the points reversed, its two parts exchanged, or the planner's ladder asking so. Not built: the line asks for the refusal, and the net would have to follow. No town of the census meets the class. |
+| N-s4-2 | The detail `OUTSIDE_JOIN` still says 'that only an edge outside the faces cut joins to it'; since line 4 it is returned where NO edge of the net does. | Read. The module comment is right; no test quotes the text; nothing the families draw reaches it now. | The switch, with the names. |
+| N-s4-3 | Each split now compares two canonical face keys, a walk of both parts' rings, beside the insertion's own. | Read; no timing is taken on this machine. | §12.4's S8 row (≈ 12 µs a cut) reads it in the timing phase. |
+| N-s4-4 | Three reds of RELATED stand on the round's base and on no declared list: `trim.test.ts` seeds 5 and 8 ([14, 11] for [13, 11]; [8, 6] for [9, 9]) and `lattice-rows.test.ts` 'the river on rolling ground' (156 153 orientation tests, the pin asks for over 1 000 000 in the plain reading). | Both files run alone in the tree and on the base: the same answers, test for test. Their cause was not looked for. | The session: the owner of `test/growth/s5cd` and `test/siting` re-pins or reads them; the declared list gains them, with `q133.test.ts`'s three (C-0568). |
+
+## Hardening round S4 — the closing check's notes (lane `check/M0-a-07-close-s4`, flow flow-7, 2026-12-23)
+
+None of these notes fails the item; the verdict is in `checks/M0-a-07-s4.md`, whose mutant ids (L1-… to L7-…) these are.
+Seeds: NEAR 31072 at full strength; the family census 20261223 × 4 000; the net family 5150 and 77001. RELATED at 1 000 under seed 31072.
+D is the lane's scratch folder `/home/user/maps-scratch/waves/check-M0-a-07/s4`.
+
+| # | finding | evidence | handling |
+|---|---|---|---|
+| N-s4c-1 | **No test holds the word 'of a split standing edge' in line 4's hand-over to the door** (`loadSubdivision.ts` `spacingFault`, `r.rows[e] === -1`). Without it (mutant L4-K2) a NEW edge with a standing end, beside a standing vertex that no edge of the record joins to it, is no longer refused by the pure proof but left to `joinFault`, which lets it stand where an edge outside the sources joins the two. The source is right. | L4-K2 survives the whole folder at 1 000 cases (282 / 282, seed 31072). The pin 'clearance: a new edge past a standing vertex …' takes an edge with no standing end. Built here: `halves()`, the chain (2000, 0)–(2000, 1000)–(4000, 1000), the L-shaped face cut by the line (0, 0)–(3900, 2000), which passes 23 cm above the standing vertex (2000, 1000). The tree: `proveSubdivision` answers `subdivision clearance: the vertex (2000, 1000) stands within minEdge of an edge it does not meet at the edge (3900, 2000)–(0, 0)`; under L4-K2 it answers ok and only the door refuses (the same text, `bits` equal). The line to (3800, 2000) loads on both. | Round S5, before M0-b-03 S12 calls the loader (else M4): one record in `proveSubdivision.test.ts` — a line from a standing vertex of the outline that passes within `minEdge` of another standing vertex — `faulty(…, 'clearance')` asked of `proveSubdivision` itself (the door refuses it with the same text either way, so only the pure proof tells the mutant). |
+| N-s4c-2 | **No test holds 'the origin of the LAST piece' at the end b of line 5 (A)'s wedge**: every pin splits its outline edge once, where the first vertex put in is the last. Asked with the first one (mutant L5-K1) a twice-split edge whose last vertex is bent past an edge that leaves its end loads and commits a crossing. The source is right. | L5-K1 survives the whole folder (282 / 282). Built here: `halves()`, the chain (0, 2000)–(1000, 2087), the lower half cut at x = 26 and at x = 3000 (three faces), the vertex (26, 2000) moved to y = 2003. The tree: `subdivision bend: a vertex put into a standing edge passes an edge that leaves its end at the edge (26, 2003)–(0, 2000)`, `bits` equal; at y = 2002 and 2000 it loads, `content` green. Under L5-K1 the record at 2003 loads and `content` is red. | Round S5 (a planner's record splits one outline edge more than once as a rule): that record as a pin beside 'bend: it passes an edge that leaves the end of the split edge', with its 2002 twin. |
+| N-s4c-3 | **Line 1's refusals are refusals of LAWFUL cuts** (J264 / N-58; routed with the seed). The registered family's narrow places at seed 20261223 × 4 000: 242 cuts across a corner's tip that the base answered ok with nothing cut are E_NOT_TWO_CROSSINGS with the new ending now (948 refused of 2 006, the base 706); the net family at seed 5150: 1 of 3 118 cuts that reach the insertion. No town of the 48 meets one (the builder's count, and this check's four). | `D/chain/census-mb.json`, `census-mt.json`; `D/fam.jsonl`. The builder's N-s4-1 (about half are made with their points reversed) was not measured again here. | The session: the queue row N-s4-1 asks for (MAKE-IT-SUCCEED by the reversed cut, or the ladder's next cut); the census of the switch (M0-b-03 S13) counts them per city. |
+| N-s4c-4 | `tools/session/near.sh` reads file names after `/plat/`; run on a mirror whose folder has another name its last line is `near rc=1: 0 of N files` and `file not run:` for every file, though each chunk is green. | This check's NEAR: three chunks exit 0, 282 / 282 by the JSON reports, the script's exit code 1. | The session's tool (outside plat/): name the mirror `…/plat`, or split on the mirror's own path. |
+| N-s4c-5 | Where line 2 finds no standing half-edge on the part of the smaller key the record stays on the larger one and nothing says so. Not met: 0 in the builder's 103 056 family cuts and 62 430 town cuts, 0 in this check's two family seeds, four towns and 368 corner cuts at the ring's lowest vertex (the one place reasoning leaves for it; there `keeperHalf` foretells the part and no second insertion is needed). | `D/corner.txt`, `D/corner2.txt`, `D/fam.jsonl`, the towns' counters. | M4: a counter or a `check` on that branch, so that a family that meets it is red and not silent. |
+| N-s4c-6 | **Six reds of RELATED stand on no declared list of this round**: `layout/test/districts/q133.test.ts` (3: the overlay rung where the pin says buffer, and the long run's seeds), `layout/test/growth/s5cd/trim.test.ts` (2: [14, 11] for [13, 11]; [8, 6] for [9, 9]) and `layout/test/siting/lattice-rows.test.ts` (1: 156 153 orientation tests where the pin asks for more than 1 000 000). None is the round's. | RELATED at 1 000, seed 31072, 446 files in 38 chunks: 6 072 passed, 11 red. Each of the three files run again ALONE, one worker, the same seed and strength, in a mirror of the tree and in the same mirror with the base's `split.ts`, `loadSubdivision.ts` and `netLand.ts`: every test gives the same answer and the same first line of failure on both sides (`D/reds/*.json`, `D/reds/cmp.py`). The other five reds are named by the brief: the summary's canary (J772 (7)), Q173's old pins (`q173.test.ts` 2, `held.test.ts` seed 13), and `bench/test/ladder-coverage/entry.test.ts`, red only for the mirror's folder name (green 6 / 6 in a copy under a folder named `plat`). The builder's N-s4-4 reports the same six from its own run. Their cause was not looked for here. | The session: the head's declared list gains the six; `q133.test.ts` is C-0568's declared move (M0-a-08 S6), for M0-e-04 to re-pin; the owners of `test/growth/s5cd` and `test/siting` read the other three. |
