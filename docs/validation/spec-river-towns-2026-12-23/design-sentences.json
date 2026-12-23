@@ -119,7 +119,7 @@
   {
    "place": "§4.4 S5b, where a road starts",
    "old": "(never through an inner wall) to the frame at its\nbearing; when",
-   "new": "(never through an inner wall) to the frame at its\nbearing; in an unwalled stage a road parts from a standing primary OUTSIDE the boundary, at least 60 m beyond it, on the\nleast-cost course to the frame at its bearing, the way along the standing road counted at 0.87 of open ground, and does not\nenter the town; where there is no such primary it starts inside, as in a walled stage; no road crosses its stage's boundary\nmore than once. In an unwalled stage a destination stands at least half the even spacing (360° ÷ `N_k`) from every crossing\nand every other destination; where none is left the road is not laid and is reported (`short`). In a walled stage the same\nspacing is a preference and never costs a gate. When",
+   "new": "(never through an inner wall) to the frame at its\nbearing; in an unwalled stage a road parts from a standing primary OUTSIDE the boundary, at least 60 m beyond it and, where such a place exists, 500 m from the frame, on the\nleast-cost course to the frame at its bearing, the way along the standing road counted at 0.87 of open ground, and does not\nenter the town; where there is no such primary it starts inside, as in a walled stage; no road crosses its stage's boundary\nmore than once. In an unwalled stage a destination stands at least half the even spacing (360° ÷ `N_k`) from every crossing\nand every other destination; where none is left the road is not laid and is reported (`short`). In a walled stage the same\nspacing is a preference and never costs a gate. When",
    "lands_with": "M0-c-04 S9"
   },
   {

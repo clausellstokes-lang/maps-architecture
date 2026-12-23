@@ -1,0 +1,467 @@
+diff --git a/plat/bench/src/determinism/spike.ts b/plat/bench/src/determinism/spike.ts
+index 40ad080e..738e4c9a 100644
+--- a/plat/bench/src/determinism/spike.ts
++++ b/plat/bench/src/determinism/spike.ts
+@@ -43,6 +43,8 @@ export type SpikeName = (typeof SPIKES)[number];
+ export interface SpikeSize {
+   readonly areaHa?: number;
+   readonly walledHa?: number;
++  /** The town's walls; default the rung's row (`BaseBlueprint.rings`). */
++  readonly rings?: BaseBlueprint['rings'];
+ }
+ 
+ /** The spike city's size at CITY (the bench's default): the blueprints' own frame and walled land. */
+@@ -55,6 +57,7 @@ export function spikeBlueprint(spike: SpikeName, size: SpikeSize = CITY_SIZE): B
+     ...base,
+     size: { ...base.size, ...(size.areaHa === undefined ? {} : { areaHa: size.areaHa }) },
+     ...(size.walledHa === undefined ? {} : { walledHa: size.walledHa }),
++    ...(size.rings === undefined ? {} : { rings: size.rings }),
+   };
+ }
+ 
+diff --git a/plat/bench/src/fusion/runs.ts b/plat/bench/src/fusion/runs.ts
+index 7ac2cc55..19c652b2 100644
+--- a/plat/bench/src/fusion/runs.ts
++++ b/plat/bench/src/fusion/runs.ts
+@@ -66,6 +66,8 @@ export interface FixtureSize {
+   readonly frameHa?: number;
+   /** The walled land (ha); default §12.2's 220. */
+   readonly walledHa?: number;
++  /** The town's walls; default the rung's row (`BaseBlueprint.rings`). */
++  readonly rings?: BaseBlueprint['rings'];
+   /** The base's river fixture (M0-x-04's RIVER_BLUEPRINT site and terrain) in place of the flat one — a probe's and a
+    * test's reading of the harness on water and bridge faces (N-59; C-0437 (4)); the gate's runs are flat (C-0264 (3)). */
+   readonly river?: boolean;
+@@ -77,6 +79,7 @@ export function fixtureBlueprint(size: FixtureSize = {}): BaseBlueprint {
+     ...(size.river === true ? RIVER_BLUEPRINT : FLAT_BLUEPRINT),
+     size: { ...FLAT_BLUEPRINT.size, ...(size.frameHa === undefined ? {} : { areaHa: size.frameHa }) },
+     ...(size.walledHa === undefined ? {} : { walledHa: size.walledHa }),
++    ...(size.rings === undefined ? {} : { rings: size.rings }),
+   };
+ }
+ 
+diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
+index 7d82e973..999d4a0d 100644
+--- a/plat/packages/kernel/src/registry/concerns.json
++++ b/plat/packages/kernel/src/registry/concerns.json
+@@ -1,7 +1,7 @@
+ {
+   "$comment": "The concern registry of §6.1 (G-P6) — versioned data inside @plat/kernel (C-0005), append-only: each row keeps the u16 id it was appended with; ids are never renumbered or reused; a new concern is a reviewed change appended at the end (C-0020). Rows in §6.1's table order, one per concern; `row` is the table row it shares; `cap` the attempt cap as the table writes it (\"default\" or a number; null for a retired id); `keyedBy` the table cell verbatim, the one statement of how its draws are keyed; `readers` the reader stages or programs the cell names; `reservedUntil` the milestone whose item lands the first reader (no field: read at M0). ConcernId constants are generated from this file into ids.ts (test/rng/gen-registry.ts). Item M0-d-01.",
+   "registry": "concerns",
+-  "version": 1,
++  "version": 2,
+   "rows": [
+     {
+       "id": 0,
+@@ -1195,6 +1195,30 @@
+       ],
+       "keyedBy": "view only; non-rerollable. The weather timeline (item 124; *The weather stream*, below): keyed from the session seed by the spell index, never from the seed key; the spell's marks (§8.2's *Weather effects*: positions, lengths and sways) on further keys of the same concern — the spell's entity key folded through the one mixer with the frame's world-aligned cell as structured components — so a mark stays put while its spell lasts; read by §8.4's per-frame weather layer and §8.2's effect marks, which §8.8 places above the tiles — never by a stage, a digest, a tile key or an export",
+       "reservedUntil": "M3b"
++    },
++    {
++      "id": 93,
++      "name": "site.land",
++      "row": 66,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S3"
++      ],
++      "keyedBy": "S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the town root's key — drawn once a town, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of ways.json's `graph` row are 0"
++    },
++    {
++      "id": 94,
++      "name": "stages.walls",
++      "row": 67,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S2"
++      ],
++      "keyedBy": "S2's walls of a CITY (§1.1's stage rows), keyed by the town root's key — two uniforms once a town, always both and in this order: the first says one wall or two (`stageRows.oneWallShare`), the second how much the walled land grew between them (`stageRows.wallGrowth`); neither reads the town's size. The site fixture draws them at M0 under S2's stage id"
+     }
+   ]
+ }
+diff --git a/plat/packages/kernel/src/registry/ids.ts b/plat/packages/kernel/src/registry/ids.ts
+index 996d9a34..40ee0dc4 100644
+--- a/plat/packages/kernel/src/registry/ids.ts
++++ b/plat/packages/kernel/src/registry/ids.ts
+@@ -1,4 +1,4 @@
+-// GENERATED from concerns.json (version 1) and stages.json (version 1) by
++// GENERATED from concerns.json (version 2) and stages.json (version 1) by
+ // packages/kernel/test/rng/gen-registry.ts — do not edit by hand: change the registry (append-only, C-0020) and run
+ // `node packages/kernel/test/rng/gen-registry.ts` from plat/; test/rng/registry.test.ts fails while this file is stale.
+ // The typed constants of the kernel's two registries (§6.1; §14: "ConcernId … generated as typed constants — never a
+@@ -100,6 +100,8 @@ export const CONCERNS = Object.freeze({
+   'walls.condition': 90 as ConcernId,
+   'plan.damage': 91 as ConcernId,
+   'view.weather': 92 as ConcernId,
++  'site.land': 93 as ConcernId,
++  'stages.walls': 94 as ConcernId,
+ });
+ 
+ /** A registered concern's name. */
+diff --git a/plat/packages/kernel/test/rng/registry.snapshot.json b/plat/packages/kernel/test/rng/registry.snapshot.json
+index af637462..26af70bc 100644
+--- a/plat/packages/kernel/test/rng/registry.snapshot.json
++++ b/plat/packages/kernel/test/rng/registry.snapshot.json
+@@ -1,7 +1,7 @@
+ {
+   "$comment": "The registries as committed at M0 (item M0-d-01; C-0020): every row id with its name. registry.test.ts holds the live registries append-only against it — every row here keeps its id and name, rows are only appended; the ids freeze at M0's exit. A new row is appended to the registry, never here, unless a choices row re-records the snapshot.",
+   "concerns": {
+-    "version": 1,
++    "version": 2,
+     "rows": [
+       [0, "terrain.noise"],
+       [1, "terrain.controls"],
+@@ -95,7 +95,9 @@
+       [89, "village.fields"],
+       [90, "walls.condition"],
+       [91, "plan.damage"],
+-      [92, "view.weather"]
++      [92, "view.weather"],
++      [93, "site.land"],
++      [94, "stages.walls"]
+     ]
+   },
+   "stages": {
+diff --git a/plat/packages/kernel/test/rng/registry.test.ts b/plat/packages/kernel/test/rng/registry.test.ts
+index 183c5b4c..3e92252b 100644
+--- a/plat/packages/kernel/test/rng/registry.test.ts
++++ b/plat/packages/kernel/test/rng/registry.test.ts
+@@ -107,6 +107,8 @@ const TABLE: [string[], 'default' | number | '—'][] = [
+   [['walls.condition'], 0],
+   [['plan.damage'], 0],
+   [['view.weather'], 0],
++  [['site.land'], 'default'],
++  [['stages.walls'], 'default'],
+ ];
+ 
+ /** §6.1: "The registry marks which are [rerollable]: exactly …". */
+@@ -243,7 +245,8 @@ describe('the concern registry: every §6.1 row present with its cap, in row ord
+   it('generates CONCERNS from the table: ConcernId constants equal to the rows\' ids', () => {
+     for (const row of CONCERN_REGISTRY.rows) expect(concernRow(row.id)).toBe(row);
+     expect(CONCERNS['terrain.noise']).toBe(0);
+-    expect(CONCERNS['view.weather']).toBe(CONCERN_COUNT - 1);
++    expect([CONCERNS['site.land'], CONCERNS['stages.walls']]).toEqual([93, 94]);
++    expect(CONCERNS['stages.walls']).toBe(CONCERN_COUNT - 1);
+     expect(concernRow(CONCERN_COUNT)).toBeUndefined();
+   });
+ });
+diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
+index a1d01b89..fbbe8ee5 100644
+--- a/plat/packages/layout/src/fixtures/flat.ts
++++ b/plat/packages/layout/src/fixtures/flat.ts
+@@ -6,10 +6,11 @@
+ // fixture writes no arena; S3's streams are keyed by the town root (§6.1) under S3's stage id. Its tables view is, by
+ // default, the registered one the runner gives every stage — M0's shipped tables and layout's own `s6`,
+ // `tableView(TABLE_IDS, [s6Table()])` (Q99, RL8; C-0496) — so a bare fixture and a run read one view.
+-import { createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type LatticePoint, type Stream } from '@plat/kernel';
++import { CONCERNS, createRng, entityKey, ratio, seedKey, STAGES, type ConcernId, type Hash128, type LatticePoint, type Stream } from '@plat/kernel';
+ import { flatTerrain, GROUND_KEY, siteFrame, terrainParams, TERRAIN_ID } from '@plat/site';
+-import { rungProfile, TABLE_IDS, tableView, type BaseRung, type TableView } from '@plat/tables';
++import { rungProfile, TABLE_IDS, tableView, type BaseRung, type StageRowRef, type TableView } from '@plat/tables';
+ import { s6Table } from '../districts/table.js';
++import { quot } from '../siting/geom.js';
+ import type { Site, WaterPlan } from '../siting/types.js';
+ 
+ /**
+@@ -18,12 +19,20 @@ import type { Site, WaterPlan } from '../siting/types.js';
+  */
+ export const CITY_MATCHED_WALLED_HA = 220;
+ 
++/** A town's walls: one, or two with the factor by which the walled land grew from the first to the second. */
++export type Rings = { readonly walls: 1 } | { readonly walls: 2; readonly growth: number };
++
+ /** The flat fixture's options: a smaller frame (§4.13 EP-20's capped case), another walled area, an empty water plan. */
+ export interface FlatFixtureOptions {
+   /** The frame's area (ha) in place of the rung's target (2 500 ha at CITY). */
+   frameAreaHa?: number;
+   /** The walled area the stage shares split (ha); default §12.2's 220. */
+   walledHa?: number;
++  /**
++   * The town's walls: given, or `drawn` for the town's own (`drawRings`: one wall or two, by the rung's row). Absent, the
++   * rung's row as it stands: two walls, 0.55 and 0.33 of the whole at CITY — what `{ walls: 2, growth: 1.6 }` gives too.
++   */
++  rings?: Rings | 'drawn';
+   /** Planned water and crossing sites (default none: the flat fixture has no water). */
+   water?: WaterPlan;
+   /** The terrain's constant height (cm above datum); default 0. */
+@@ -37,9 +46,37 @@ function hectares(v: number): number {
+   return Math.round(v * 1_000_000) / 1_000_000;
+ }
+ 
++/**
++ * A town's walls drawn (Q293): two uniforms of the concern `stages.walls` under S2 and the town's key, always both and in
++ * this order — the first below the row's `oneWallShare` is one wall, the second the growth, even over `wallGrowth`. The
++ * draw reads the key alone, so a town keeps its walls whatever its size and its frame.
++ */
++export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
++  const { oneWallShare, wallGrowth } = rows;
++  if (oneWallShare === undefined || wallGrowth === undefined) throw new RangeError('drawRings: the rung\'s row draws no walls (CITY\'s alone does)');
++  const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.walls'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
++  const one = s.float01() < oneWallShare;
++  const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
++  return one ? { walls: 1 } : { walls: 2, growth };
++}
++
++/**
++ * The stage lands and regimes of a town with these walls, `walledHa` inside the last of them and `totalHa` in all: with one
++ * wall the core is the whole walled land; with two it is that land ÷ the growth, and the second wall takes the rest. The
++ * ribbon keeps its share of the whole.
++ */
++export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows: StageRowRef): { stagesHa: number[]; regimes: string[] } {
++  const ribbon = hectares(rows.ribbonShare * totalHa);
++  const last = rows.regimes[rows.regimes.length - 1];
++  if (rings.walls === 1) return { stagesHa: [hectares(walledHa), ribbon], regimes: [rows.regimes[0], last] };
++  if (!(Number.isFinite(rings.growth) && rings.growth > 1)) throw new RangeError(`ringStages: the walled land grows by a factor above 1, got ${String(rings.growth)}`);
++  const first = hectares(quot(walledHa, rings.growth, 'count', 'the growth between two walls'));
++  return { stagesHa: [first, hectares(walledHa - first), ribbon], regimes: [rows.regimes[0], rows.regimes[1], last] };
++}
++
+ /**
+  * The flat fixture at `seed` (C-0016, C-0032): CITY, a 25 km² frame at aspect 1 with the 30 % margin, a constant height
+- * raster, no water, 220 ha walled split 137.5 / 82.5 / 30 ha, one nucleus at the frame's centre.
++ * raster, no water, 220 ha walled split 137.5 / 82.5 / 30 ha (another way with `rings`), one nucleus at the frame's centre.
+  */
+ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+   if (!Number.isSafeInteger(seed)) throw new RangeError(`flatFixture: the seed is a safe integer, got ${String(seed)}`);
+@@ -60,9 +97,10 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+   const whole = ratio(walledHa * 10_000, Math.round(walledShare * 10_000), 'count');
+   if (!whole.ok) throw new RangeError('flatFixture: the walled shares sum below one basis point');
+   const totalHa = whole.value;
+-  const stagesHa: number[] = [];
+-  for (const s of rows.walledShares) stagesHa.push(hectares(s * totalHa));
+-  stagesHa.push(hectares(rows.ribbonShare * totalHa));
++  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
++  let land: { stagesHa: number[]; regimes: string[] };
++  if (opts.rings === undefined) land = { stagesHa: [...rows.walledShares, rows.ribbonShare].map((s) => hectares(s * totalHa)), regimes: [...rows.regimes] };
++  else land = ringStages(opts.rings === 'drawn' ? drawRings(townKey, rows) : opts.rings, walledHa, totalHa, rows);
+ 
+   const w = frame.value.widthCm;
+   const h = frame.value.heightCm;
+@@ -72,7 +110,6 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+   const x1 = x0 + w;
+   const y1 = y0 + h;
+   const frameRing = [pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1)];
+-  const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
+   return {
+     seed,
+     rung,
+@@ -83,7 +120,7 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+     terrain: made.value,
+     water: opts.water ?? { faces: [], decks: [] },
+     centre: pt(0, 0),
+-    land: { walledHa, stagesHa, regimes: [...rows.regimes] },
++    land: { walledHa, ...land },
+     townKey,
+     stream(concern: ConcernId, attempt = 0): Stream {
+       // A fresh derivation per call: the same concern asked twice starts its stream afresh, so each S3 step is a
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index 2a9da30f..9a2f1a12 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -40,7 +40,7 @@ import { fieldDriverSources, fieldFaces } from '../fields/sources.js';
+ import { fieldsPass1, type FieldsPass1 } from '../fields/pass1.js';
+ import { fieldsOwnTable } from '../fields/table.js';
+ import type { ScalarField } from '../fields/types.js';
+-import { flatFixture } from '../fixtures/flat.js';
++import { flatFixture, type Rings } from '../fixtures/flat.js';
+ import { s5dStage, type S5dRecord } from '../growth/capacity.js';
+ import { growthStart, s5aStage, s5bStage, type GrowthState } from '../growth/mainRoads.js';
+ import { s5cStage, type S5cRecord } from '../growth/proposals.js';
+@@ -146,6 +146,8 @@ export interface BaseBlueprint {
+   readonly terrain?: string;
+   readonly river?: string;
+   readonly walledHa?: number;
++  /** The town's walls (the flat fixture's `rings`: given, or drawn by the town's key); absent, the rung's row. */
++  readonly rings?: Rings | 'drawn';
+ }
+ 
+ /** The blueprint as the runner holds it (under 'blueprint'): the base blueprint and the run's seed. */
+@@ -509,7 +511,7 @@ export interface S3Record {
+  * streams (the town root under S3).
+  */
+ export function baseSite(bp: BaseRunBlueprint, terrain: Terrain, water: WaterPlan, ctx: Pick<PipelineContext, 'stream' | 'streamOpts' | 'tables' | 'seedKey'>): Site {
+-  const fixture = flatFixture(bp.seed, { ...(bp.size.areaHa === undefined ? {} : { frameAreaHa: bp.size.areaHa }), ...(bp.walledHa === undefined ? {} : { walledHa: bp.walledHa }), water, tables: ctx.tables });
++  const fixture = flatFixture(bp.seed, { ...(bp.size.areaHa === undefined ? {} : { frameAreaHa: bp.size.areaHa }), ...(bp.walledHa === undefined ? {} : { walledHa: bp.walledHa }), ...(bp.rings === undefined ? {} : { rings: bp.rings }), water, tables: ctx.tables });
+   return {
+     ...fixture,
+     terrain,
+diff --git a/plat/packages/layout/test/siting/rings.test.ts b/plat/packages/layout/test/siting/rings.test.ts
+new file mode 100644
+index 00000000..01c00a2f
+--- /dev/null
++++ b/plat/packages/layout/test/siting/rings.test.ts
+@@ -0,0 +1,82 @@
++// The town's walls (Q293; §1.1's CITY row; C-0016): one wall in one town of three, else two between which the walled land
++// grew two to five times. The option gives them, `drawn` draws them by the town's key, and without it the row stands.
++import { describe, expect, it } from 'vitest';
++import { entityKey, seedKey } from '@plat/kernel';
++import { GROUND_KEY } from '@plat/site';
++import { rungProfile } from '@plat/tables';
++import { drawRings, ringStages, type Rings } from '../../src/fixtures/flat.js';
++import { baseArena, createRegistry, FLAT_BLUEPRINT, flatFixture, registerBase, run, type S3Slice } from '../../src/index.js';
++
++const ROWS = rungProfile('CITY').stageRows;
++const keyOf = (seed: number) => entityKey(seedKey(seed), [0, 0], GROUND_KEY);
++
++describe('the walls of a town by the option', () => {
++  it("without it the CITY row stands to the last bit; two walls and a growth of 1.6 give the same land", () => {
++    expect(flatFixture(1).land).toEqual({ walledHa: 220, stagesHa: [137.5, 82.5, 30], regimes: ['dense_core', 'walled_rings', 'ribbon'] });
++    for (const walledHa of [6, 30, 40, 58, 60, 100, 220, 333.3]) {
++      expect(flatFixture(1, { walledHa, rings: { walls: 2, growth: 1.6 } }).land).toEqual(flatFixture(1, { walledHa }).land);
++    }
++  });
++
++  it('one wall: the core is all the walled land and the ribbon follows it', () => {
++    expect(flatFixture(1, { rings: { walls: 1 } }).land).toEqual({ walledHa: 220, stagesHa: [220, 30], regimes: ['dense_core', 'ribbon'] });
++  });
++
++  it('the walled stages hold the walled land and all of them the whole, whatever the growth; a growth of 1 or less is refused', () => {
++    for (const walledHa of [6, 30, 220]) {
++      for (const rings of [{ walls: 1 }, ...[1.6, 2, 2.9, 3.7, 5].map((growth) => ({ walls: 2, growth }))] as Rings[]) {
++        const { stagesHa, regimes } = flatFixture(1, { walledHa, rings }).land;
++        expect(regimes).toHaveLength(stagesHa.length);
++        const walled = stagesHa.slice(0, -1).reduce((a, b) => a + b, 0);
++        expect(walled).toBeCloseTo(walledHa, 5);
++        expect(walled + stagesHa[stagesHa.length - 1]).toBeCloseTo(walledHa / 0.88, 5);
++        if (rings.walls === 2) expect(stagesHa[0]).toBeCloseTo(walledHa / rings.growth, 5);
++      }
++    }
++    for (const growth of [1, 0.5, 0, -2, Number.NaN, Infinity]) expect(() => ringStages({ walls: 2, growth }, 220, 250, ROWS)).toThrow(/grows by a factor above 1/);
++  });
++});
++
++describe("the walls drawn by the town's key", () => {
++  it('one wall in one town of three, and the growth even over two to five', { timeout: 60_000 }, () => {
++    const N = 10_000;
++    let one = 0;
++    const bins = new Array<number>(6).fill(0);
++    for (let seed = 1; seed <= N; seed += 1) {
++      const r = drawRings(keyOf(seed), ROWS);
++      if (r.walls === 1) {
++        one += 1;
++        continue;
++      }
++      expect(r.growth >= 2 && r.growth < 5).toBe(true);
++      bins[Math.floor((r.growth - 2) * 2)] += 1;
++    }
++    expect(one / N).toBeGreaterThan(0.32);
++    expect(one / N).toBeLessThan(0.35);
++    // Six bins of half a unit: each its sixth of the towns with two walls, within a tenth (over three standard deviations).
++    for (const b of bins) expect(Math.abs(b / ((N - one) / 6) - 1)).toBeLessThan(0.1);
++  });
++
++  it('holds the first towns: the order of the two uniforms and the row they are read by', () => {
++    const say = (r: Rings): string => (r.walls === 1 ? 'one' : r.growth.toFixed(4));
++    expect([1, 2, 3, 4, 5, 6, 7, 8].map((s) => say(drawRings(keyOf(s), ROWS)))).toEqual(['2.0785', 'one', '4.0348', 'one', 'one', '4.1825', '4.0456', '2.1362']);
++  });
++
++  it("is the town's own whatever its size and its frame, and the run's as the bare fixture's", { timeout: 60_000 }, () => {
++    for (const seed of [1, 2, 3, 4, 5, 6]) {
++      const r = drawRings(keyOf(seed), ROWS);
++      for (const o of [{}, { walledHa: 30, frameAreaHa: 900 }, { walledHa: 6, frameAreaHa: 30 }]) expect(flatFixture(seed, { ...o, rings: 'drawn' }).land).toEqual(flatFixture(seed, { ...o, rings: r }).land);
++      const registry = createRegistry();
++      registerBase(registry);
++      const stages = registry.products.get('base')?.stages ?? [];
++      for (let i = 0; i < stages.length; i += 1) if (!(stages[i].outputs as readonly string[]).some((x) => x === 's3' || x === 's1')) stages[i] = { ...stages[i], inputsOf: () => null } as never;
++      const bp = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: 400 }, walledHa: 30, rings: 'drawn' as const, seed };
++      const { model } = run(registry, bp as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] });
++      expect((model.data.get('s3.slice') as S3Slice).site.land).toEqual(flatFixture(seed, { walledHa: 30, rings: 'drawn' }).land);
++    }
++  });
++
++  it('a rung whose row has no draw refuses it', () => {
++    expect(() => drawRings(keyOf(1), rungProfile('TOWN').stageRows)).toThrow(/draws no walls/);
++  });
++});
+diff --git a/plat/packages/tables/data/ladder.json b/plat/packages/tables/data/ladder.json
+index 12cf6c8e..55e3f083 100644
+--- a/plat/packages/tables/data/ladder.json
++++ b/plat/packages/tables/data/ladder.json
+@@ -49,6 +49,8 @@
+       "stageRows.walledShares": {"value": [0.55, 0.33], "unit": "share", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "stageRows.ribbonShare": {"value": 0.12, "unit": "share", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "stageRows.regimes": {"value": ["dense_core", "walled_rings", "ribbon"], "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
++      "stageRows.oneWallShare": {"value": 0.3333333333333333, "unit": "share", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/); one third to the last bit of a double"},
++      "stageRows.wallGrowth": {"value": [2, 5], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/)"},
+       "budgets": {"value": "budgets.CITY", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
+       "granularity.frontageScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+       "granularity.depthScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
+diff --git a/plat/packages/tables/src/loader/ladder.ts b/plat/packages/tables/src/loader/ladder.ts
+index d20e14f0..2185d2fc 100644
+--- a/plat/packages/tables/src/loader/ladder.ts
++++ b/plat/packages/tables/src/loader/ladder.ts
+@@ -25,6 +25,10 @@ export interface StageRowRef {
+   ribbonShare: number;
+   /** regimes.json's row key of each stage, in stage order (the ribbon last). */
+   regimes: readonly string[];
++  /** The share of the rung's towns with one wall (CITY alone; absent: the rung's row stands as it is). */
++  oneWallShare?: number;
++  /** With two walls, the least and the largest factor by which the walled land grew between them (CITY alone). */
++  wallGrowth?: readonly [number, number];
+ }
+ 
+ /** A row key of the budget register (§12.10; M1 — the register itself is not built at M0). */
+@@ -140,6 +144,8 @@ export function rungProfile(rung: Rung, table?: Table): RungProfile {
+       walledShares: t.nums(rung, 'stageRows.walledShares'),
+       ribbonShare: t.num(rung, 'stageRows.ribbonShare'),
+       regimes: t.strs(rung, 'stageRows.regimes'),
++      ...(t.has(rung, 'stageRows.oneWallShare') ? { oneWallShare: t.num(rung, 'stageRows.oneWallShare') } : {}),
++      ...(t.has(rung, 'stageRows.wallGrowth') ? { wallGrowth: t.pair(rung, 'stageRows.wallGrowth') } : {}),
+     },
+     budgets: t.str(rung, 'budgets'),
+     granularity: {
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index e1276760..bd202f32 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -1,7 +1,7 @@
+ {
+   "ladder.json": {
+     "version": 1,
+-    "sha256": "781027a7719ee0f9c17e464c2664db385b732041fd366f76667fc89adab918ac"
++    "sha256": "28fafcba4cdab352638afeb0f65aa1d0065f440dc62752e6cce59f2b28936fe8"
+   },
+   "granularity.json": {
+     "version": 1,
+diff --git a/plat/packages/tables/test/loader/ladder.test.ts b/plat/packages/tables/test/loader/ladder.test.ts
+index eef85704..5b79bcb4 100644
+--- a/plat/packages/tables/test/loader/ladder.test.ts
++++ b/plat/packages/tables/test/loader/ladder.test.ts
+@@ -45,7 +45,7 @@ describe("ladder.json's three base rows", () => {
+     expect(city.populationBand).toEqual([10000, 30000]);
+     expect(city.populationTarget).toBe(20000);
+     expect(city.frameAreaKm2AtTarget).toBe(25);
+-    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'] });
++    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5] });
+     expect(city.granularity.frontageScale).toBe(1);
+     expect(city.greenery).toEqual({ parkPer1000Scale: 1, edgeGreenProb: 0.6, privateGreenShift: 0 });
+     expect(city.matched).toEqual({ mfcgSize: 80, ftgSize: 'BIG_CITY' });
+@@ -56,6 +56,8 @@ describe("ladder.json's three base rows", () => {
+     expect(metro.frameAreaKm2AtTarget).toBe(64);
+     expect(metro.stageRows.walledShares).toEqual([0.3, 0.3, 0.28]);
+     expect(metro.stageRows.regimes).toEqual(['dense_core', 'walled_rings', 'walled_rings', 'ribbon']);
++    // The walls' draw is CITY's: the other rungs' rows carry neither cell.
++    for (const s of [town.stageRows, metro.stageRows]) expect(['oneWallShare' in s, 'wallGrowth' in s]).toEqual([false, false]);
+     expect(metro.granularity.frontageScale).toBe(0.9);
+     expect(metro.granularity.depthScale).toBe(0.95);
+     expect(metro.granularity.joinMaxDelta.rich).toBe(1);
+diff --git a/plat/packages/testkit/baselines/denylist-allow.json b/plat/packages/testkit/baselines/denylist-allow.json
+index b8d1f4c0..7013ff17 100644
+--- a/plat/packages/testkit/baselines/denylist-allow.json
++++ b/plat/packages/testkit/baselines/denylist-allow.json
+@@ -332,8 +332,8 @@
+   {
+     "check": "list",
+     "file": "packages/kernel/src/registry/concerns.json",
+-    "text": "terrain noise default town root controls water coast river islands delta site centre siting blueprint features rung feature draws then appended after them this order geology flag uniform item relief toggle auto pick reads class each drawn whether ignores draw setting either moves other sewer layer existence intent surprise fresh seed gate picks trade partner bearing where gives none host input binding hashed derivation unit never when unrelated facts change reserve plaza reservations castle precinct roster with ordinal keyed route router growth heading branch mainroad curvature district seeds grower turn skips absorbed neighbour lineage remainder first face number creation index operator grows scoped regroup exactly type typing alloc allocation including edge green orchard choice dispersal controlled random share block relaxation pass field chance prosperity bent items twice attempt step position bell corner three uniforms turned frames component side retired start deterministic rule reserved reader reused keeps lane street fillet predictor test stage ring courses shared phase vertex jitter spacing factor width exponent through dmath farsidealt plot plots fusion splitting from members buildings keeping their streams because continues vacancy bounds join joins cluster wholeblock fractional bonus concealed institution mode cover residential building request post build placement assign dossier event positive relocation causing collective record status reaches assignment siteplan front recession packing template heights material greenery fields crop forest hinterland outside listed deposit which staged decor decoration centrepiece pins stall neighbourhood tier weight decay people deriveperson content relations naming rerollable epoch rename case renaming quarter names emblem generator warp kernel transform strike pool entity dwell spans conversions reclamation silting course shift body land churn extra more carried scaled years kind island place count slot reason outline underside access kinds indices network routing connection basement lottery every systems system part arena element source undercity size settlement links underground closure generators edited lifeline target concerns they call same fixed above neighbourhoods ordinary pseudo style paint programs compass furniture crowns render instances instance function setstyle stamptiles stamp tile library constant four finalisers over words domain reference tiles border band view reroll salt read plat poisson builder tools builds shipped asset worker only fallback rebuild whose hash differs mutate geometry designation mutator added main relocate stream entrance rear yard door decision deriving entrances mutation disturbs plan program buildinggenerator counters roles derives what hangs window demand furnish layout wings stair core market convergence term interior deep treatment reach pair stop threshold retried frame plans steps works starts week offset within span duration inside workstable range second dated scheduled edit given alone light sources flicker pure time raised raisedreasonkey aqueduct viaduct elevated generation pier pitch spanspacingcm support open vault stations gates here fabric select drawing nothing before hood dispatch primitives redraw massing that compose dormers porch rooms village product stages track density palisade walls condition enceinte stretch along trace dismantlestretchm choosing shares patched among patchmaterials rows admitted culture while atgeneration false under history replay damage free thresholds carry counter entering life state exports panel lines exterior cellars crypts weather timeline below session spell marks effects positions lengths sways further keys concern folded mixer world aligned cell structured components mark stays lasts effect places digest export",
+-    "reason": "Lists 8, 10, 32, 43, 66, 102, 108 and 154: the column holds the string values of our concern registry, whose 93 names stand in the order of §6.1's table with that table's key texts."
++    "text": "terrain noise default town root controls water coast river islands delta site centre siting blueprint features rung feature draws then appended after them this order geology flag uniform item relief toggle auto pick reads class each drawn whether ignores draw setting either moves other sewer layer existence intent surprise fresh seed gate picks trade partner bearing where gives none host input binding hashed derivation unit never when unrelated facts change reserve plaza reservations castle precinct roster with ordinal keyed route router growth heading branch mainroad curvature district seeds grower turn skips absorbed neighbour lineage remainder first face number creation index operator grows scoped regroup exactly type typing alloc allocation including edge green orchard choice dispersal controlled random share block relaxation pass field chance prosperity bent items twice attempt step position bell corner three uniforms turned frames component side retired start deterministic rule reserved reader reused keeps lane street fillet predictor test stage ring courses shared phase vertex jitter spacing factor width exponent through dmath farsidealt plot plots fusion splitting from members buildings keeping their streams because continues vacancy bounds join joins cluster wholeblock fractional bonus concealed institution mode cover residential building request post build placement assign dossier event positive relocation causing collective record status reaches assignment siteplan front recession packing template heights material greenery fields crop forest hinterland outside listed deposit which staged decor decoration centrepiece pins stall neighbourhood tier weight decay people deriveperson content relations naming rerollable epoch rename case renaming quarter names emblem generator warp kernel transform strike pool entity dwell spans conversions reclamation silting course shift body land churn extra more carried scaled years kind island place count slot reason outline underside access kinds indices network routing connection basement lottery every systems system part arena element source undercity size settlement links underground closure generators edited lifeline target concerns they call same fixed above neighbourhoods ordinary pseudo style paint programs compass furniture crowns render instances instance function setstyle stamptiles stamp tile library constant four finalisers over words domain reference tiles border band view reroll salt read plat poisson builder tools builds shipped asset worker only fallback rebuild whose hash differs mutate geometry designation mutator added main relocate stream entrance rear yard door decision deriving entrances mutation disturbs plan program buildinggenerator counters roles derives what hangs window demand furnish layout wings stair core market convergence term interior deep treatment reach pair stop threshold retried frame plans steps works starts week offset within span duration inside workstable range second dated scheduled edit given alone light sources flicker pure time raised raisedreasonkey aqueduct viaduct elevated generation pier pitch spanspacingcm support open vault stations gates here fabric select drawing nothing before hood dispatch primitives redraw massing that compose dormers porch rooms village product stages track density palisade walls condition enceinte stretch along trace dismantlestretchm choosing shares patched among patchmaterials rows admitted culture while atgeneration false under history replay damage free thresholds carry counter entering life state exports panel lines exterior cellars crypts weather timeline below session spell marks effects positions lengths sways further keys concern folded mixer world aligned cell structured components mark stays lasts effect places digest export lattice and costs the grain quality ground cost multiplied key once one set both strengths ways json graph row are city two always says wall stagerows onewallshare how much walled grew between wallgrowth neither fixture",
++    "reason": "Lists 8, 10, 32, 43, 66, 102, 108 and 154: the column holds the string values of our concern registry, whose 95 names stand in the order of §6.1's table with that table's key texts."
+   },
+   {
+     "check": "list",

@@ -425,7 +425,7 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC. The roads: 2.5 alone against its own three rules, the rings' draw in the joint tree (Q293), the strength on towns with rings, the picture for the owner, the refuter's review, the census script; the ribbon (M0-c-04 S10) is taken",
+   "round": "SPEC. Its texts for the wall group are final and filed (5b3c3be0). NOW subject H: what S6 and S8 make of the new towns on its joint tree, and the wards' round M0-e-04 S9 (Q217)",
    "lanes": []
   },
   {
@@ -617,7 +617,7 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "Writes this seat's patch seams-4 (the rings' draw: dark piece, then the switch with the tests that need two walls); its reading of the wall group is filed (docs/validation/read-wall-switch-2026-12-23/)",
+   "round": "Its reading of the seven final texts is filed (docs/validation/read-wall-switch-2026-12-23/last/). NOW seams-4 (b), the switch of the rings with the tests that need two walls, then the small seams of the chain (seams-5)",
    "lanes": []
   },
   {
@@ -625,7 +625,7 @@
    "session": "session_01FE9mEwKLw4Mur7CMDnQEfJ",
    "branch": "wip/child-kernel-reader",
    "created": "2026-12-23T08:38Z",
-   "round": "READER of the kernel's next four orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 is read (ready with sixteen edits); S22, then M0-a-06 S13 with M0-a-13 S4 to come",
+   "round": "READER of the kernel's next orders (docs/validation/read-a05-rounds-2026-12-23/; base wip/read-base-a05s18 @ 667e6177): M0-a-05 S21 (18 edits) and S22 (10) are read; now M0-a-13 S4 and M0-a-06 S13, then the draft of M0-a-07 S5 (Q298)",
    "lanes": []
   }
  ],
@@ -833,6 +833,24 @@
    "session": "session_01FE9mEw3zwhonvmg3rzdWTo",
    "what": "gate main6-p3of3 @ fdc2be31 (landings 118 to 122 with their seams, batch s5-speed-1)",
    "state": "done 08:30Z: declared reds only (J875); archived"
+  },
+  {
+   "name": "census-strength",
+   "session": "session_01FE9mEvZibYFQvya3jHAb5V",
+   "what": "the wall group's trial tree: 150 flat towns, five strengths of the land",
+   "state": "running since 10:09Z; pushes wip/run-census-strength"
+  },
+  {
+   "name": "census-open",
+   "session": "session_01FE9mEuS4gbeGKw8tnL2HxD",
+   "what": "the same tree: 115 towns, flat, river, low hills, small frames",
+   "state": "running since 10:09Z; pushes wip/run-census-open"
+  },
+  {
+   "name": "census-hills",
+   "session": "session_01FE9mEwFn7rCifT48JyUBcR",
+   "what": "the same tree: 90 towns, relief-60 and relief-3000",
+   "state": "running since 10:09Z; pushes wip/run-census-hills"
   }
  ]
 }

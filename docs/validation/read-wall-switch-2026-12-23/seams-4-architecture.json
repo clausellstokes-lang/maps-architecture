@@ -1,0 +1,10 @@
+{
+ "file": "docs/ARCHITECTURE.md",
+ "what": "§6.1's concern table: two rows after `view.weather`, the table's last; `old` stands once",
+ "edits": [
+  {
+   "old": "never by a stage, a digest, a tile key or an export |\n",
+   "new": "never by a stage, a digest, a tile key or an export |\n| `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the town root's key — drawn once a town, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of ways.json's `graph` row are 0 |\n| `stages.walls` | default | S2's walls of a CITY (§1.1's stage rows), keyed by the town root's key — two uniforms once a town, always both and in this order: the first says one wall or two (`stageRows.oneWallShare`), the second how much the walled land grew between them (`stageRows.wallGrowth`); neither reads the town's size. The site fixture draws them at M0 under S2's stage id |\n"
+  }
+ ]
+}
