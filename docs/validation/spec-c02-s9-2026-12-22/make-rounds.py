@@ -1,4 +1,4 @@
-"""Writes round-c02-s9.json (compose_entry.py's input). Run from this folder: python3 make-round.py"""
+"""Writes round-c02-s9.json (the function, dark) and round-c02-s10.json (the switch), compose_entry.py's input. Run from this folder: python3 make-rounds.py"""
 import json
 D = "docs/validation/spec-c02-s9-2026-12-22/"
 R = {"id": "M0-c-02", "tag": "s9", "scan": "packages/layout/test/enceinte",
@@ -60,7 +60,51 @@ def fill(o):
     if isinstance(o, dict): return {k: fill(v) for k, v in o.items()}
     return o
 R = fill(R)
-json.dump(R, open('round-c02-s9.json', 'w'), indent=1, ensure_ascii=False)
+L = R['lines']; course = L.pop(2)
+req = course['required_change']; cut = req.index('PINS. (P1)'); form, pins = req[:cut].rstrip(), req[cut:]
+mut = pins.index('MUTANTS THAT MUST DIE'); 
+def sub(t, *ps):
+    for a, b in ps:
+        assert a in t, a[:70]
+        t = t.replace(a, b)
+    return t
+P6 = ("(P6) THE BAR on the five stored CITY edges (line5/fixtures/edge-*.json, copied into the test folder), EVERY point of the edge moved by -1, 0 or 1 cm in x and y, eight fixed draws: no place of the wall moves by more than 10 cm. Measured: 8 cm at the most; without the Newton step 36 to 64 cm and 10.6 m, with the turns counted three times 45 cm (flat 1), 59 cm (relief-60 5), 1.8 m (river 9) and 10.6 m (relief-3000 7). ")
+a = pins.index('(P6)'); b = pins.index('(P7)'); pins = pins[:a] + P6 + pins[b:]
+pins = sub(pins, ("(seed 42's, as a fixture) is laid", "(relief-60 42's second wall, edge-relief-60-42-wall2.json) is laid, and is a `why` when the second laying is left out"),
+  ('no Newton step (P6)', 'no Newton step (P6, all five)'), ('(P6, relief-3000 7)', '(P6, the four named)'))
+form = sub(form, ("A new file src/enceinte/course.ts exports `layCourse(input)`:", "A NEW FILE src/enceinte/course.ts exports `layCourse(input)` and `heightAt(terrain)`; enceinte/index.ts is not touched, callers will import the file. THE ONE EDIT OF A STANDING FILE: in src/enceinte/water.ts the word `export` before `chordInWater` and before `settleChord` (two words, no behaviour; a copy of either in course.ts would be a second truth about the same water). The kernel's façade is not called. `layCourse`:"),
+  ("the five cells of walls.json named above (inputs, so that this line can land before the table has them)", "five numbers (`pointSpacingCm` 7 000, `crossingSlideCm` 4 000, `turnWeight` 1, `departureWeight` 1, `heightCapM` 1: inputs, the tests hand them in; the table's cells come with M0-c-02 S10)"))
+S9 = {"id": "M0-c-02", "tag": "s9", "scan": "packages/layout/test/enceinte",
+"rows": "on rows Q246, Q268 and Q265 of docs/M0-FIX-QUEUE.md, on J855, J857, J858, J865 and J868 (every walled town's walls are laid anew ONE time, rounded and steady, with no gate on an outward bend), measured in " + D + "README.md (the session's own; a seat may open that file and, in the same folder, line5/course.ts, line5/fixtures/, line5/fx.ts.txt and line5/made.ts.txt, and nothing else there).",
+"this": ("WHAT THIS ROUND IS: THE FUNCTION THAT LAYS A WALL, BUILT IN THE DARK. `layCourse` takes a stage's edge, its streets, the water and the ground and gives the whole wall's line. Nothing in plat/ calls it when this round lands, so NO MAP MOVES: every golden, root and digest stays as it is, and one that changes is a fault of this round. The switch is M0-c-02 S10, with M0-c-01 S9 and M0-c-04 S9, which import this file. "
+"IT WAITS FOR NOTHING: it stands on the head as it is. Its water steps use `crossWater`, `chordInWater` and `settleChord` as they are today; it was run on today's water.ts over 43 river and hill towns at CITY, the five hardest among them, and gave the same line to the byte as with M0-c-02 S8's repairs of that file. S8 edits water.ts beside this round: only the two words `export` may meet. "
+"THE EDGES IT IS MADE FOR ARE ROUNDED (M0-c-01 S8's function, a reach of 150 m); the stored fixtures are such edges. On today's unrounded edge it need not hold. "
+"THE PROTOTYPE (line5/course.ts) proves the form and is not the code to land: it reads switches (`O()`, `__C`), writes probe logs (`__DIA`, `__TR`, `__DBG`, `__CHOOK`), holds a form that was tried and left (`mode` 'taper') and uses `Math.atan2`; none of these may reach plat/. Real functions through the kernel's dmath only (`atan2` is there); no clock, no random draw, no running count enters a choice. SPEED IS PINNED BY COUNTS, NEVER BY A CLOCK (C-0047); one laying takes about half a second."),
+"lines": [
+{"line": "LINE 1 — THE COURSE OF A WALL, ONE FUNCTION." + course['line'].split('(dark).', 1)[1], "evidence": course['evidence'], "required_change": form},
+{"line": "LINE 2 — WHAT HOLDS IT: THE PINS, THE STORED EDGES, THE MUTANTS.", "evidence": D + "line5/fixtures/edge-*.json: the first walls of flat 1 and relief-3000 7, the second walls of relief-60 5 and 42 and of river 9, each the whole input of one laying on the rounded edge, its ground as a grid of 20 m cells; line5/fx.ts.txt reads them; line5/made.ts.txt has the made cases of the reader who tried to refute this.", "required_change": "A new file test/enceinte/course.test.ts (and its fixtures). " + pins}]}
+S10 = json.loads(json.dumps(R)); S10['tag'] = 's10'
+def deep(o, f):
+    if isinstance(o, str): return f(o)
+    if isinstance(o, list): return [deep(x, f) for x in o]
+    if isinstance(o, dict): return {k: deep(v, f) for k, v in o.items()}
+    return o
+def ten(t):
+    t = t.replace("LINES 1 and 3 are DARK (nothing calls them; no map moves) and may land first, as soon as M0-a-08 S6 and M0-c-02 S8 are on the tree: M0-c-01 S9 and M0-c-04 S9 need LINE 3's function to be there. LINES 2, 4, 5 and 6 land in ONE merged round with those two legs,", "The function stands already: M0-c-02 S9 built it in the dark. This round needs it, M0-a-08 S6 and M0-c-02 S8 on the tree, and lands in ONE merged round with M0-c-01 S9 and M0-c-04 S9,")
+    t = t.replace("on today's unrounded edge LINE 4 must not run", "on today's unrounded edge LINE 3 must not run")
+    t = t.replace("from LINE 3 on, and both rounds", "from M0-c-02 S9 on, and both rounds")
+    t = t.replace("(this line asks for it, J263 Q1)", "(this line asks for it, J263 Q1)")
+    return t
+S10 = deep(S10, ten)
+# this round's own numbers: the old lines 1, 2, 4, 5, 6 are 1 to 5 (other rounds' lines keep theirs)
 import re
-left = sorted(set(re.findall(r'@[A-Z0-9]+@', json.dumps(R))))
-print('open marks:', left)
+def renum(t):
+    keep = ["M0-c-04 S9 LINE 5", "M0-c-01 S9 LINE 3", "(its LINE 3)", "(its LINE 5)", "S8 LINE 3's", "LINE 3 must not run"]
+    for n, k in enumerate(keep): t = t.replace(k, '\x00%d\x01' % n)
+    t = re.sub(r'\bLINE ([456])\b', lambda m: 'LINE %d' % (int(m.group(1)) - 1), t)
+    for n, k in enumerate(keep): t = t.replace('\x00%d\x01' % n, k)
+    return t
+S10 = deep(S10, renum)
+for tag, r_ in (('s9', S9), ('s10', S10)):
+    json.dump(r_, open('round-c02-%s.json' % tag, 'w'), indent=1, ensure_ascii=False)
+    print(tag, 'open marks:', sorted(set(re.findall(r'@[A-Z0-9]+@', json.dumps(r_)))))

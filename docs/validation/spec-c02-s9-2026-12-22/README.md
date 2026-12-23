@@ -8,7 +8,9 @@ Measured on 0164e91a with M0-c-02 S7, M0-a-08 S6's engine and S8's prototypes, o
 
 | file | what it is |
 |---|---|
-| `spec-M0-c-02-S9.json`, `round-c02-s9.json`, `make-round.py` | the entry, its source, what writes it |
+| `spec-M0-c-02-S9.json`, `round-c02-s9.json` | the function, built in the dark (LINES 1 and 2) |
+| `spec-M0-c-02-S10.json`, `round-c02-s10.json` | the switch: old LINES 1, 2, 4, 5, 6, now 1 to 5 |
+| `make-rounds.py` | writes both; this README speaks of the lines by their OLD numbers |
 | `review.md` | the refuter's changes and what became of each |
 | `pictures/` | flat 101 and river 303, today and new |
 | `evidence/` | every wall's figures, the exceptions, the item's tests |
