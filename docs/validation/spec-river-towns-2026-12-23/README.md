@@ -1,6 +1,6 @@
 # The edge a wall stands on, rounded; and the bundle of roads (child FR, 2026-12-23)
 
-**The rounding works on all 76 towns tried.** No walled stage's edge has an outward corner over 60 degrees any more (835 today), no town is refused that
+**The rounding works on all 76 CITY towns of the lists.** No walled stage's edge has an outward corner over 60 degrees any more (835 today), no town is refused that
 is not refused today, and the land inside is what it was. The corners that remain are on the WALL, not on the edge: the trace makes them when its pull
 moves the wall off the edge between gates that may not move (child FQ's part). Later main roads no longer leave in one bundle. On the 3 000 m hills their
 gates are spread now, and the roads still run together outside the town.
@@ -120,7 +120,13 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
   **0 of 60 runs now** (seeds 1-30, the rounding alone and every rule): the first wall's edge stops a little earlier at the frame than a later one, so the two do not run together. Frames of 300 and 400 ha: none of 20 refused (the first form; not run again on the last).
 - **Kernel warnings** on 19 of the towns (flat 6, river 5, relief-60 4, relief-3000 4; the run before the refuter's changes), today → new: `W_ACUTE_CORNER` 35 → 20, `W_ATTRACTED` 306 → 273, `W_STRETCH_SHARED` 496 → 417, `W_PLACED` 1 → 0.
   One `W_ACUTE_CORNER` is new on the six flat towns, which have none today. No work limit hit and no bug row either way.
-- **Tests on the prototype** with every rule on: being run (03:55Z).
+- **Tests on the prototype.** The layout tests (129 of 134 files gave a report; the 100-seed bars of `s5ab` left out; property tests at 10 runs), every rule on, the state of 7765fce2: 97 of 1 348 tests red, in 30 files. By item:
+  - M0-c-01 `siting/`: clear 14, levelset 9, gates 3, fwall 3, picks 2, one-selection 2, decks 1. M0-c-04 `growth/s5ab/`: held 5, growth 4, q173 2, spawn 2, boundary 1, held-coarse 1, held-unit 1.
+  - **Not this round's items**: M0-c-02 `enceinte/`: strips 4, water 3, commit 2, bend 1, corridor 1, trace 1, and `s5seeds` reported a failure with no test named. M0-c-03 `backbone/`: spines 12, frame 3, backbone 2. M0-c-05 `growth/s5cd/`: seeds 3, capacity 2, rim 2, trim 2, draws 1. `pipeline/base/run` 7. `districts/q133` 1.
+  - Most hold one town by its numbers, or need a town that has a certain fault (a spur, a wall crossed, a crossing of the river at a given gate), and the new towns do not have it. I read each message, not each test. **Three were towns refused on my edge that build today**:
+    relief-60 156 at CITY (cured: a later edge keeps its clearance from the wall before it), relief-60 `coarse` 197 at CITY and relief-60 12 at the test size. The last two stay refused under today's trace, and **child FQ's new line holds both** (its report of 04:27Z; not run by me): so the legs and M0-c-02 S9 must land together.
+  - `testkit/` and `bench/` were not run.
+- **At the test size** (relief-60 1-40, 900 ha frame, 30 ha walled): 0 of 40 refused today, 1 of 40 new (seed 12, above).
 - **Q261** (river outlines cut wrongly): every river and hill figure stands on today's outlines; those in 5 most of all. **Q244** (one corridor a gate): the strips only; no figure here reads them.
 
 ## 8. What else a person would call wrong (no cure proposed)
@@ -135,6 +141,7 @@ Seeds of M0-c-01 S7 and M0-c-02 S8 run at CITY with the rounding ALONE (none of 
 
 ## 9. Questions
 
+0. **The legs and M0-c-02 S9 land together.** Today's trace refuses two hard towns on the rounded edge that child FQ's line holds; FQ reports that its line refuses four hard towns on today's unrounded edge.
 1. **Does the edge or the trace square a river crossing?** I recommend the trace, for the reason in 5.
 2. **Where does the reach live?** I recommend walls.json `trace.edgeReachM` = 150, laid by the session before leg 1; the table is M0-s-02's.
 3. **Who hands S4 the slice with the moved gates?** pipeline/base.ts makes S3's record and is neither item's (M0-x-04's). I recommend a one-line seam the session lays with leg 1. The two lines on the
