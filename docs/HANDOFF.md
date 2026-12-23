@@ -27,6 +27,9 @@
 |---|---|---|---|
 | fusion-121 | session_01FE9mEsbvDV4f3TcktTCrf6 | fusion bench, CITY, seeds 121-180 | archived 16:30Z: unarchive and message when a place is free |
 | fusion-181 | session_01FE9mEttA4RgUS7GobDpvMh | fusion bench, CITY, seeds 181-240 | archived 16:30Z: unarchive and message when a place is free |
+| G21 | session_01FE9mExKLxXovmGjjz9ApyC | gate main7-p1of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2) | running since 10:29Z; pushes its summary to wip/gate-main7-p1of3 |
+| G22 | session_01FE9mEtPPfuvCfV28E7b2Sq | gate main7-p2of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2) | running since 10:29Z; pushes its summary to wip/gate-main7-p2of3 |
+| G23 | session_01FE9mEu6gNuKQv8kfXvCd7E | gate main7-p3of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2) | running since 10:29Z; pushes its summary to wip/gate-main7-p3of3 |
 
 **The seed branch** `wip/seed-router` @ 00a132cf = the design head plus the router round's files before its closing check ended. ER, EV and EW build on it. It is never merged; when the router lands, compare its landed files with the seed's and re-read what was built on them.
 
