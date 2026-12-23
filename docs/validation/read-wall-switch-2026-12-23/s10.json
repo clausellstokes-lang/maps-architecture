@@ -83,6 +83,12 @@
   },
   {
    "place": "this",
+   "old": "lands in ONE merged round with M0-c-01 S9 and M0-c-04 S9, with M0-a-08 S7 and with the seams below:",
+   "new": "lands in ONE merged round with M0-c-01 S9, S10 and S11, M0-c-03 S7 and M0-c-04 S9 and with the seams below, M0-a-08 S7 following as a piece of its own:",
+   "why": "Ruled by the managing seat, 08:21Z and 08:35Z."
+  },
+  {
+   "place": "this",
    "old": "else the built row 'union_simplify' is reached by nothing (coverage.test.ts, rungs-river.test.ts, rungs-route.test.ts `RIVER_BASE`);",
    "new": "else the built row 'union_simplify' is reached by nothing (coverage.test.ts, rungs-river.test.ts, rungs-route.test.ts `RIVER_BASE`); that case is written and holds before and after this round (seams-2, 'a bent slot'); six more fixtures of that folder stand on named towns that the one change moves and need new seeds: cut/antenna, growth/re-propose, route/another-site, route/slope, route/unserved, work/route-s4, and plain.test.ts's list;",
    "why": "Run on the joint tree: these are red for the moved towns, not for the rung."
@@ -91,7 +97,7 @@
  "findings": [
   {
    "grade": "blocker",
-   "text": "THE WALL LEAVES THE MAP. `layCourse` is not told where the map ends. Where the town fills its map the turn price and the rounding of corners push points outward past the border: EP20_BLUEPRINT (12 ha), 2 of 12 seeds, 2.42 m (seed 3675333415) and 0.33 m (seed 8) outside; all twelve have less than the 15 m the outer strip needs, the edge itself always has it (15.7 to 18.6 m). testkit's cell/wall x frame is red with it. Cure tried in the joint tree: a candidate or moved point nearer to the border than the outer strip counts as one in water: twelve of twelve walls then stand 15.00 m or more inside. It needs an input in M0-c-02 S9, which is being built: s9-frame.json. Class 1. Not measured: the steadiness bar with the new law, larger frames that a hill town fills."
+   "text": "THE WALL LEAVES THE MAP. `layCourse` is not told where the map ends. Where the town fills its map the turn price and the rounding of corners push points outward past the border: EP20_BLUEPRINT (12 ha), 2 of 12 seeds, 2.42 m (seed 3675333415) and 0.33 m (seed 8) outside; all twelve have less than the 15 m the outer strip needs, the edge itself always has it (15.7 to 18.6 m). testkit's cell/wall x frame is red with it. Cure tried in the joint tree: a candidate or moved point nearer to the border than the outer strip counts as one in water: twelve of twelve walls then stand 15.00 m or more inside. It needs an input in M0-c-02 S9, which is being built: s9-frame.json. Class 1. Steadiness with the law: steady.md. Not measured: larger frames that a hill town fills."
   },
   {
    "grade": "blocker",
@@ -123,7 +129,7 @@
   },
   {
    "grade": "note",
-   "text": "TIME on the prototype: S3 of river 9 took 47 s and of relief-60 13 86 s here (flat 1: 2.4 s, river 2: 3.2 s), two runs side by side. Not divided into course, courses of streets and lattice; the prototype reads the old lattice code. To be looked at when S9 is on the tree."
+   "text": "TIME: the 47 and 86 s first reported here were a fault of the measurement; S3 takes 2.2 and 2.6 s on those towns, S5 3 s. See time.md."
   },
   {
    "grade": "note",
