@@ -28,6 +28,8 @@
 | FX | session_01FE9mExCoYhiiWztrM9N5h4 | `wip/child-d04s5` | M0-d-04 S5 (the level digest's upkeep with at most half the work; the model tree's doors closed while a batch is open, Q245's rest; two lines; bound J857 @ a753e37d; fable check; no root moves) |
 | FP | session_01FE9mEwjVFNuE3VRuCNyfwj | `wip/child-t00s3` | M0-t-00 S3 (three lines, checker opus; the timing evening made fit to be started once; four test files of M0-f-01 on loan) |
 | FS | session_01FE9mEupVZSsyn6dN9TbqT3 | `wip/child-c05s8` | M0-c-05 S8 (two lines: the trim lets go only what no other street needs, and keeps the half that is the street's own; base 4e76525f; checker fable) |
+| FY | session_01FE9mEvMRfqT6KDcEhQYHAJ | `wip/child-e03s7b` | M0-e-03 S7 (five lines: false crossings of parallel banks, true necks, tips under 1 degree, dropped tributaries, water lost at the map's edge; base 4d12cfc1; checker fable; THE LANDING WAITS for the one change) |
+| FZ | session_01FE9mEvKXp8ixfFmA77yKgq | `wip/child-strips` | SPEC: the wall's strip that never closes in very steep towns (Q280): the cause first, then the repair; docs/validation/spec-strips-2026-12-23/brief.md; base 4d12cfc1 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

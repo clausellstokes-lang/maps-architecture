@@ -492,6 +492,25 @@
     "build/M0-c-05-fix-s8",
     "check/M0-c-05-close-s8"
    ]
+  },
+  {
+   "letter": "FY",
+   "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
+   "branch": "wip/child-e03s7b",
+   "created": "2026-12-23T02:40Z",
+   "round": "M0-e-03 S7 (five lines: false crossings of parallel banks, true necks, tips under 1 degree, dropped tributaries, water lost at the map's edge; base 4d12cfc1; checker fable; THE LANDING WAITS for the one change)",
+   "lanes": [
+    "build/M0-e-03-fix-s7",
+    "check/M0-e-03-close-s7"
+   ]
+  },
+  {
+   "letter": "FZ",
+   "session": "session_01FE9mEvKXp8ixfFmA77yKgq",
+   "branch": "wip/child-strips",
+   "created": "2026-12-23T02:40Z",
+   "round": "SPEC: the wall's strip that never closes in very steep towns (Q280): the cause first, then the repair; docs/validation/spec-strips-2026-12-23/brief.md; base 4d12cfc1",
+   "lanes": []
   }
  ],
  "runs": [
