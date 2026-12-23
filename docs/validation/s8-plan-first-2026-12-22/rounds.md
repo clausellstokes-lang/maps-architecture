@@ -105,7 +105,7 @@ relief-3000 seed 1 at CITY. Today's two places come out here as FN measured them
 | block of 1 364 m², a tip S9 closes | 139 cm | gone; the back streets there are laid anew, so the same block no longer exists |
 | block of 39 036 m², left uncut | 1 651 cm | **still there, the same** |
 
-**The second one is not a reading fault, and one reading for both stages does not cure it.** Its cause lies before S8: the wall's setback line runs 513 m into this block and ends in the open, so the wall strip never closes. No lane may cross the line: every candidate looked at (the last 40) is refused, 32 for `crossing` and 8 for `landing`. The block stays uncut, 459 m long. S9 then follows the loose line (57 of the 101 corners of its block lie on it) and leaves out the 6 830 m² between line and wall, which S8 counts as the block's.
+**The second one is not a reading fault, and one reading for both stages does not cure it.** Its cause lies before S8: the wall's setback line runs 513 m into this block and ends in the open, so the wall strip never closes. No lane may cross the line: every candidate looked at (the last 40) is refused, 31 for `crossing` and 9 for `landing`. The block stays uncut, 459 m long. S9 then follows the loose line (57 of the 101 corners of its block lie on it) and leaves out the 6 830 m² between line and wall, which S8 counts as the block's.
 
 **It is every hill town, and no other** (`tables/hill-towns-loose-setback.txt`; loose setback line, and the blocks left `unresolved`):
 
