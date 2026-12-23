@@ -21,10 +21,10 @@
   "built on S21, S22 and M0-a-07 S4 (a07-s5.diff); type check and lint of the source clean",
   "kernel test/faces: proveSubdivision and netRecord at 1 000 runs (seed 7), loadSubdivision.fuzz at 1 000 (seed 8), split, netLand, loadSubdivision, net and source at 200 (seed 9): green; one new pin was then mended (a row's role) and is green",
   "before S4 was merged in: the two oracles at 1 000 runs, seeds 7, 8 and 9",
-  "eight mutants at 200 runs: seven red, 'another entity not asked' green"
+  "eight mutants at 200 runs: seven red, 'another entity not asked' green",
+  "the whole of test/faces at 100 runs, seed 9: 283 of 284; the red one, net.test.ts 'the same content in other slots …', is the base's own at so few runs"
  ],
  "not_ran": [
-  "bfuzz.test.ts and the rest of test/faces on the merged tree with this diff",
   "a second reader: this text is by the seat that built it (J869 (6) asks for one before it is bound)"
  ]
 }
