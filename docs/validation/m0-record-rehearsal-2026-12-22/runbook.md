@@ -20,8 +20,8 @@ F = T2 with the final summaries landed: the frozen tree.
 **Three cases.** J846 splits the speed work. *Today* = the tree as it is. *No* = only the changes that keep every map land
 (s5-speed-1, s5-speed-2). *Yes* = also the one landing that re-lays back streets (S8 planned first with the exact edge, exact
 strips, the engine exchange, round 2B-B). (merge) THE OWNER SAID YES on 2026-12-22 (J848), so *yes* is the plan, and *no* only
-shows the cost for as long as that landing is not in. The exact repair of the town WALL is not part of the yes (J849, Q246): it is
-a question of its own to the owner, to be answered before T1 (question 6 of README.md). The *yes* figures were made before J849 and not made again.
+shows the cost for as long as that landing is not in. The exact repair of the town WALL is part of it since
+J854 (Q246: the owner left it to this seat; the walls move once, in the same landing), as the *yes* figures assumed when they were made.
 
 ## 1. In short
 

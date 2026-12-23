@@ -142,7 +142,7 @@
    "session": "session_01FE9mEwGUHh7P3B2vyjcz89",
    "branch": "wip/child-a08s6",
    "created": "2026-12-22T16:17:59Z",
-   "round": "M0-a-08 S7, the switch: region operations through the exact engine, caller by caller, only where back streets are laid (S6 is bound: child FK); a draft for the one change",
+   "round": "M0-a-08 S7, the switch: EVERY caller of the region operations through the exact engine, walls included (J854), and the overlay's engine deleted (S6 is bound: child FK); a draft for the one change",
    "lanes": [
     "build/M0-a-08-fix-s6",
     "check/M0-a-08-close-s6"
@@ -392,6 +392,14 @@
    "created": "2026-12-22T23:02:20Z",
    "round": "THE TOOLS OF THE FINAL RUNS (folds, resumable drivers, the launch table; tools/session/gates/final/; docs/validation/m0-record-rehearsal-2026-12-22/tools-brief.md; base f6669d51)",
    "lanes": []
+  },
+  {
+   "letter": "FQ",
+   "session": "session_01FE9mEwZhsmqYDaCcjA21ic",
+   "branch": "wip/child-c02s9",
+   "created": "2026-12-22T23:59:17Z",
+   "round": "SPEC M0-c-02 S9 re-cut: the walls' part of the one change (Q246, decided J854: strips and the wall's repair on the exact engine, and steady; docs/validation/spec-c02-s9-2026-12-22/brief.md; base 2859ae94, this seat's own branch)",
+   "lanes": []
   }
  ],
  "runs": [
@@ -411,7 +419,7 @@
    "name": "swg",
    "session": "session_01FE9mEuZKzkkSEgMuoFsTSN",
    "what": "property sweep, full strength, 2 seeds (743920581, 1290557316), on my branch @ 3606a8e8 (the router, the siting round and the first batch landed)",
-   "state": "running since 20:2xZ 2026-12-22"
+   "state": "done 23:30Z: no property fails at full strength; filed in plat/docs/build/checks/session-runs.md; archived"
   },
   {
    "name": "site-201",
@@ -513,7 +521,7 @@
    "name": "G9",
    "session": "session_01FE9mEvd32YmBQXtbykiaoJ",
    "what": "gate role2-p2of2 of 38818d11",
-   "state": "running since 21:57Z 2026-12-22"
+   "state": "done: read 23:55Z, only declared reds, range.test.ts (repaired 2706a59e) and one new, older than the gate: Q263; archived"
   },
   {
    "name": "k07",
