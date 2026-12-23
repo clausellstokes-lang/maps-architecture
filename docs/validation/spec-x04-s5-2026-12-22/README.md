@@ -27,7 +27,7 @@ Three owners have no record of their own: wall strips, S1's land components, the
 | relief-60 and relief-3000 CITY, seeds 1 to 25 each | S1 to S6 | holds in all | holds in all |
 | integrated CITY, seeds 1 to 20 | S1 to S8 | holds in all | seed 2 |
 
-M0 has no S7. The junction row was read two ways (the edges at the vertex; each arm's whole chain): they agree everywhere. WITH THE TRIM'S FIX of M0-c-05 S8 (LINE 2's one line, `probe/build2fix.mjs`) FIXROW
+M0 has no S7. The junction row was read two ways (the edges at the vertex; each arm's whole chain): they agree everywhere. WITH THE TRIM'S FIX of M0-c-05 S8 (LINE 2's one line, `probe/build2fix.mjs`) all four towns hold both rows at every stage's end.
 S8's own junctions (`infill.junctions`, no row in this round): 0 breaches in 8 towns, one of them at CITY with 4 996 arms.
 
 **No shift**: every stage root equal, base against prototype, in 60 towns: 54 at CITY through S6, 6 at the test size through S8 (`evidence/roots.txt`).
@@ -59,9 +59,9 @@ Every test file that calls the runner was run with the prototype, at 20 fuzz run
 | bench fusion/runs.ts, fusion-ng/hoods.ts | stand-in districts without a record: S8 refused in every such town | the refuter |
 | testkit ladders/chain.ts, edge/chain.ts | a copied stage inherits the declared row and never reports it | the refuter |
 | layout infill/fabric/seamPortalsRow.test.ts | S8 alone on an arena drawn before the run | this seat, after the review |
-| testkit edge/ep01.ts, handling.test.ts | eight planted cells change from silent to refused | this seat, after the review |
+| testkit edge/ep01.ts, handling.test.ts, repins.test.ts | eight planted cells change from silent to refused | this seat, after the review |
 
-The first four rows are proved green with the prototype except pipeline/core, whose 18 remaining cases the round rewrites. PINROW
+The first four rows are proved green with the prototype except pipeline/core, whose 18 remaining cases the round rewrites. The eight pinned cells are green with the prototype; one cell stays red until M0-c-05 S8 is on the base (S5d by zero-length, seed 1834149218: Q247's fault on another town, mended by the same line). repins.test.ts then asks for a seed for each new pin and a measured share: the round's.
 
 ## The review
 
