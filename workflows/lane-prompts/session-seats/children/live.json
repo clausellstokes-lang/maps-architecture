@@ -425,9 +425,9 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC, done @ 68484dc3 (folder H/ filed): Q299's three rules, S8 on ten towns, the wards' order M0-e-04 S9",
+   "round": "SPEC, subject K (11:52Z): houses outside the walls, uneven by gate (each road draws u, its land goes with u^4) and a share drawn per town (one wall 12 to 25 %, two walls 3 to 15 %): built on the trial tree, measured on some 65 towns, a picture for the owner, then the text for M0-c-04 S10 and two seams. Everything of subject H is handed back @ 68484dc3",
    "lanes": [],
-   "state": "rests since 11:18Z: everything asked is handed back; keeps the trial tree for questions about the wall group"
+   "silent_minutes": 120
   },
   {
    "letter": "FT",
@@ -572,7 +572,7 @@
    "session": "session_01FE9mEvFViU3BLSrMFKQ1Qy",
    "branch": "wip/child-c02s8",
    "created": "2026-12-23T05:41Z",
-   "round": "MERGED: M0-c-01 S7 (a gate beside a shore), then M0-c-02 S8 (the wall at the water, one corridor a road, later strips read the standing road, the guard; nine lines); bound J869 @ a6b71d6d, this seat's own branch; checker fable; a further round of leg 1 is s12, of leg 2 s11; THE LANDING WAITS for the one change",
+   "round": "MERGED: M0-c-01 S7 (a gate beside a shore) PASSED its closing check @ c44aa8c2 (11:25Z), now M0-c-02 S8 (the wall at the water, one corridor a road, later strips read the standing road, the guard; nine lines); bound J869 @ a6b71d6d, this seat's own branch; checker fable; a further round of leg 1 is s12, of leg 2 s11; THE LANDING WAITS for the one change",
    "lanes": [
     "build/M0-c-01-fix-s7",
     "check/M0-c-01-close-s7",
@@ -618,7 +618,7 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "FIRST the edits on the twin gates (Q299) against the code, with the seam of two cells; THEN round-e04-s9.json; then seams-4 (b), the switch of the rings with the tests that need two walls. seams-5 stands (wip/child-wall-reader @ 8b1e7817; seams-5.md says which round takes which)",
+   "round": "(B) and (C) of Q299 handed back @ 7f3ab54a and folded (871d78ff); now seams-4 (b), the switch of the rings with the tests that need two walls (the patch stands on the branch, NOT ready to lay: testkit and bench still to run)",
    "lanes": []
   },
   {
@@ -879,19 +879,19 @@
    "name": "G21",
    "session": "session_01FE9mExKLxXovmGjjz9ApyC",
    "what": "gate main7-p1of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2)",
-   "state": "running since 10:29Z; pushes its summary to wip/gate-main7-p1of3"
+   "state": "running since 10:29Z: lint, scan, build, verify and NEAR done (two trim tests of Q296, two of selection.test.ts cured since by a373bd0e), RELATED running"
   },
   {
    "name": "G22",
    "session": "session_01FE9mEtPPfuvCfV28E7b2Sq",
    "what": "gate main7-p2of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2)",
-   "state": "running since 10:29Z; pushes its summary to wip/gate-main7-p2of3"
+   "state": "done 11:39Z: only declared reds; archived"
   },
   {
    "name": "G23",
    "session": "session_01FE9mEu6gNuKQv8kfXvCd7E",
    "what": "gate main7-p3of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2)",
-   "state": "running since 10:29Z; pushes its summary to wip/gate-main7-p3of3"
+   "state": "done 11:39Z: only declared reds; archived"
   }
  ]
 }
