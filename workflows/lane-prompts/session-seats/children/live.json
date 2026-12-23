@@ -483,7 +483,8 @@
    "lanes": [
     "build/M0-t-00-fix-s3",
     "check/M0-t-00-close-s3"
-   ]
+   ],
+   "state": "landed 1b66f890 (the 117th landing); archived"
   },
   {
    "letter": "FS",
@@ -520,9 +521,20 @@
    "session": "session_01FE9mEtqy659CqESvLaKXUs",
    "branch": "wip/child-notes-rows-2",
    "created": "2026-12-23T03:14Z",
-   "round": "batch session/notes-rows-2: eleven small edits (docs/validation/m0-remaining-2026-12-22/batch-3.md), on 7812b823, checker fable",
+   "round": "batch session/notes-rows-2: eleven small edits (docs/validation/older-rows-2026-12-22/batch-3.md), on 7812b823, checker fable",
    "lanes": [
     "session/notes-rows-2"
+   ]
+  },
+  {
+   "letter": "GB",
+   "session": "session_01FE9mEwoTNHH7nYcppmAKw1",
+   "branch": "wip/child-b03s10",
+   "created": "2026-12-23T04:28Z",
+   "round": "M0-b-03 S10 (the layout's side of the block plan: widths, whole streets, seams, portals; dark; one line; bound J866 @ b6a7a6ca, this seat's own branch; new folders src/infill/plan/, test/infill/plan/ and the lent plat/bench/test/plan-first/; checker fable)",
+   "lanes": [
+    "build/M0-b-03-fix-s10",
+    "check/M0-b-03-close-s10"
    ]
   }
  ],

@@ -1,15 +1,16 @@
 // M0-x-05: F-CUT's rungs and F-WORK's cut rung on S8's real Stage (§4.6 step 8, §5.2 F-CUT and F-WORK; C-0085,
 // C-0269): each rung reached by exactly its fixture and leaving its report code — the reflex pre-cut, the antenna split,
-// rung (a)'s turned frame, (b)'s mean normal, (c)'s slid foot with W_CUT_SLID (in S8's record and in the generation
+// rung (a)'s turned frame, (b)'s mean normal, (c)'s slid foot with W_CUT_SLID (in S8's record and in a generation
 // report), (d)'s court — and the recursion stopped at a low cut.recursionDepth floor, `work_cut` with the count; the
 // plain rectangle district leaves none of them. The reader counts a rung only where it took. Hardening round S1: a face
 // above (d)'s area bound is cut by (c), never a court (M0-b-03 N-3); the slid face is above the bound too; a second
-// plain control, a hexagon (notes row 8).
-import { cutCells, s8Stage, type DistrictReport, type S8Output } from '@plat/layout';
+// plain control, a hexagon (notes row 8). S8's warnings reach the generation report of a whole town's run, the district
+// read from the run.
+import { cutCells, ReportBuilder, s8Stage, type DistrictReport, type ReportSink, type S8Output } from '@plat/layout';
 import { loadTable } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
-import { LADDER_ANTENNA_DISTRICT, LADDER_CONTROLS, LADDER_FIXTURES, LADDER_SLID_DISTRICT, ladderChain, ladderLowFloor, ladderReadS8, ladderSmallFlat } from '@plat/testkit';
-import { ABOVE_BOUND_FACE, familyFace, fcutConcave, HEXAGON, L_SHAPE, RECT, twoDistricts } from '../../src/ladders/fixtures.js';
+import { LADDER_ANTENNA_DISTRICT, LADDER_CONTROLS, LADDER_FIXTURES, ladderChain, ladderLowFloor, ladderReadS8, ladderSmallFlat } from '@plat/testkit';
+import { ABOVE_BOUND_FACE, familyFace, fcutConcave, HEXAGON, L_SHAPE, PADDED_YARD, RECT, twoDistricts } from '../../src/ladders/fixtures.js';
 import { districtOf, type S8Case } from '../../src/ladders/support.js';
 
 /** The shoelace area of a ring (cm²). */
@@ -37,9 +38,9 @@ const fixture = (id: string) => {
   return f;
 };
 
-function s8Of(c: S8Case, patch: Record<string, unknown> = {}): S8Output {
+function s8Of(c: S8Case, patch: Record<string, unknown> = {}, report?: ReportSink): S8Output {
   const st = s8Stage();
-  const r = st.run(st.inputsOf({ ...c.input, ...patch }, { kind: 'all' }), { report: undefined } as never);
+  const r = st.run(st.inputsOf({ ...c.input, ...patch }, { kind: 'all' }), { report } as never);
   if (!r.ok) throw new Error(`S8 refused: ${r.code} ${r.detail}`);
   return r.value as S8Output;
 }
@@ -129,24 +130,33 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
     expect(rep.faces.some((x) => x.outcome === 'unresolved')).toBe(false);
   });
 
-  it('cut/slide — the small flat town (seed 2) through the base chain: (c)’s foot slid 30 steps, W_CUT_SLID 30 in S8’s record and the generation report', { timeout: 300_000 }, () => {
-    expect(fixture('cut/slide').run()).toEqual({ 'S8 F-CUT W_CUT_SLID': 30, 'S8 F-CUT a@attempt>=1': 1, 'S8 F-CUT d': 1, 'S8 F-CUT pre': 1 });
-    const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 2, until: 'S8', override: { S8: { districts: [LADDER_SLID_DISTRICT] } } });
-    expect(run.report.bugs).toEqual([]);
-    const infill = run.model.data.get('infill') as S8Output['infill'];
-    expect(infill.report.districts.map((d) => d.district)).toEqual([LADDER_SLID_DISTRICT]);
-    const rep = infill.report.districts[0];
+  it('cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report', { timeout: 120_000 }, () => {
+    expect(fixture('cut/slide').run()).toEqual({ 'S8 F-CUT W_CUT_SLID': 3 });
+    // The run writes through a generation report's own sink, as the runner hands it to the stage.
+    const st = s8Stage();
+    const report = new ReportBuilder('test', { seed: 1, rung: 'CITY' }, () => 'district:x');
+    const sink = report.sinkFor(report.openStage(st.id, st.workLimits.map((l) => l.counter), st.invariants), st.id);
+    const rep = only(s8Of(districtOf(PADDED_YARD, 1), {}, sink));
     const c = rep.rungs.filter((r) => r.rung === 'c' && r.outcome === 'cut');
-    expect(c.map((r) => r.slide)).toEqual([30]);
-    // The slid face is above (d)'s bound (M0-b-03 N-3): its slide ran on past refused feet, no substitution line.
+    expect(c.map((r) => r.slide)).toEqual([3]);
+    // The slid face's whole ladder: every rung before (c) refused, then the slide's feet in order.
     const slid = rep.rungs.filter((r) => r.face === c[0].face);
-    expect(slid.filter((r) => r.rung === 'c' && r.outcome === 'refused').length).toBeGreaterThan(1);
-    expect(slid.some((r) => r.rung === 'd')).toBe(false);
-    expect(rep.faces.find((f) => f.face === c[0].face)?.outcome).toBe('cut');
-    expect(rep.warnings['W_CUT_SLID']).toBe(30);
-    // §5.4: the warning reaches the generation report through the stage's sink, under S8.
-    expect(run.report.stages.find((s) => s.name === 'S8')?.warnings['W_CUT_SLID']).toBe(30);
-    expect(run.report.stages.filter((s) => s.name !== 'S8').every((s) => s.warnings['W_CUT_SLID'] === undefined)).toBe(true);
+    expect(slid.map((r) => [r.rung, r.attempt, r.outcome, r.slide])).toEqual([
+      ['a', 0, 'refused', undefined],
+      ['a', 1, 'refused', undefined],
+      ['a', 2, 'refused', undefined],
+      ['b', 0, 'refused', undefined],
+      ['c', 0, 'refused', 0],
+      ['c', 0, 'refused', 1],
+      ['c', 0, 'refused', 2],
+      ['c', 0, 'cut', 3],
+    ]);
+    // The slid face is above (d)'s bound (M0-b-03 N-3): its slide ran on past refused feet, no substitution line.
+    expect(areaOf(PADDED_YARD[0])).toBeGreaterThan(boundOf(rep, c[0].face));
+    expect(rep.faces.find((f) => f.face === c[0].face)).toMatchObject({ depth: 0, outcome: 'cut', facesAfter: 2 });
+    expect(rep.warnings).toEqual({ W_CUT_SLID: 3 });
+    // §5.4: the sink takes the code with its step count, and the report's S8 entry holds it.
+    expect(report.finish().stages.map((s) => [s.name, s.warnings])).toEqual([['S8', { W_CUT_SLID: 3 }]]);
   });
 
   it('cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip', { timeout: 300_000 }, () => {
@@ -162,6 +172,36 @@ describe('each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8)',
       ['antenna', 'cut'],
     ]);
     expect(rep.faces.find((f) => f.face === an[0].face)).toMatchObject({ outcome: 'cut', facesAfter: 2 });
+  });
+});
+
+describe('S8’s warnings in the generation report (§5.4)', () => {
+  it('the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them', { timeout: 900_000 }, () => {
+    const town = { blueprint: ladderSmallFlat(), seed: 2 };
+    const s8On = (id: string) => {
+      const run = ladderChain({ ...town, until: 'S8', override: { S8: { districts: [id] } } });
+      return { id, report: run.report, records: (run.model.data.get('infill') as S8Output['infill']).report.districts };
+    };
+    // The district is the run's own, never a stored id (the stages before S8 move the districts): of those S6 leaves,
+    // the first whose S8 record holds a warning code.
+    const districts = ladderChain({ ...town, until: 'S6' }).model.data.get('districts') as { readonly id: string }[];
+    let found: ReturnType<typeof s8On> | undefined;
+    for (const d of districts) {
+      const r = s8On(d.id);
+      if (Object.keys(r.records[0]?.warnings ?? {}).length === 0) continue;
+      found = r;
+      break;
+    }
+    if (found === undefined) throw new Error(`no district of ${String(districts.length)} leaves a warning code`);
+    const { id, report, records } = found;
+    expect(report.bugs).toEqual([]);
+    expect(records.map((d) => d.district)).toEqual([id]);
+    // The record's codes and counts reach the report through the stage's sink, under S8 and under no other stage.
+    const held = records[0].warnings;
+    expect(report.stages.find((s) => s.name === 'S8')?.warnings).toEqual(held);
+    const others = report.stages.filter((s) => s.name !== 'S8');
+    expect(others.length).toBeGreaterThan(0);
+    for (const s of others) expect([s.name, Object.keys(held).filter((code) => s.warnings[code] !== undefined)]).toEqual([s.name, []]);
   });
 });
 

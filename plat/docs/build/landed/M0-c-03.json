@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-03",
-  "lane": "build/M0-c-03-fix-s5",
-  "lanes": ["build/M0-c-03", "build/M0-c-03-fix1", "build/M0-c-03-fix2", "build/M0-c-03-int-g12-fix1", "build/M0-c-03-fix-s1", "build/M0-c-03-fix-s2", "build/M0-c-03-consolidate-1", "build/M0-c-03-fix-s3", "build/M0-c-03-fix-s4", "build/M0-c-03-fix-s5"],
+  "lane": "session/c02s7-seam-1",
+  "lanes": ["build/M0-c-03", "build/M0-c-03-fix1", "build/M0-c-03-fix2", "build/M0-c-03-int-g12-fix1", "build/M0-c-03-fix-s1", "build/M0-c-03-fix-s2", "build/M0-c-03-consolidate-1", "build/M0-c-03-fix-s3", "build/M0-c-03-fix-s4", "build/M0-c-03-fix-s5", "session/c02s7-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T01:25:05.855Z",
+  "date": "2026-12-23T04:36:21.406Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/backbone/", "plat/packages/layout/test/backbone/"],
   "counts": { "created": 23, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -30,7 +30,7 @@
     { "path": "plat/packages/layout/test/backbone/simple.test.ts", "status": "created", "sha256": "5e83b8b19c9a00787f5915afa458918b70fd68bce5053ebe1bb15bf6d4ec192c", "size": 8401 },
     { "path": "plat/packages/layout/test/backbone/smooth.test.ts", "status": "created", "sha256": "75caf4dc33af4c32b693d5b3794c2ce1c3b7bea356f5ba13855952b325d8a498", "size": 4938 },
     { "path": "plat/packages/layout/test/backbone/span.test.ts", "status": "created", "sha256": "db3874cda14d5c50b718ec0f130cec7b6088b6ddf650e51d454f3355445c7a4f", "size": 5255 },
-    { "path": "plat/packages/layout/test/backbone/spines.test.ts", "status": "created", "sha256": "11ce4d149b2ab22b00dd2f579367e20f56a44179df9e441c69eef4ffd7c934c0", "size": 12108 },
+    { "path": "plat/packages/layout/test/backbone/spines.test.ts", "status": "created", "sha256": "8722d5cebb21eb6048071009cc2b04d830b3f653ab0b99a98b3ffb080e862b94", "size": 13208 },
     { "path": "plat/packages/layout/test/backbone/stage.test.ts", "status": "created", "sha256": "e23b1924ac8a78954ae053b2e344b7ad6038d22bbad270af43460d003e5843d5", "size": 12503 },
     { "path": "plat/packages/layout/test/backbone/support.ts", "status": "created", "sha256": "e76ebf1c2199996d19f2fafa49d28dfc52f87494c263f0707f0ce2a7b06cb321", "size": 15705 },
     { "path": "plat/packages/layout/test/backbone/water.test.ts", "status": "created", "sha256": "8f62e85ae4122bbab82de083974dfc503a426be2ee839e96c700aa78aced95c4", "size": 13921 }
@@ -38,8 +38,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0252", "L-0256", "L-0260", "L-0284", "L-0384", "L-0396", "L-0485", "L-0613", "L-0615", "L-0935"],
-      "lines": ["3f41a305868958e9", "69cda9ca22ee4477", "a6bceb905a9cbdf4", "6b0313419c6888da", "7040d17ef80fee02", "7b7ecd8711b012b9", "0f48b9a5af202049", "a6fa2e877f025ff3", "0631e1e944c779c3", "99cec3e91b697a62"],
+      "ids": ["L-0252", "L-0256", "L-0260", "L-0284", "L-0384", "L-0396", "L-0485", "L-0613", "L-0615", "L-0935", "L-0953"],
+      "lines": ["3f41a305868958e9", "69cda9ca22ee4477", "a6bceb905a9cbdf4", "6b0313419c6888da", "7040d17ef80fee02", "7b7ecd8711b012b9", "0f48b9a5af202049", "a6fa2e877f025ff3", "0631e1e944c779c3", "99cec3e91b697a62", "d0119b58336fd6fe"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
