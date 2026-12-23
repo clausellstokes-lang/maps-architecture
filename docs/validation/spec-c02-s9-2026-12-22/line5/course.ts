@@ -66,7 +66,7 @@ function layOnce(inp: CourseIn, anchorAt: readonly XY[], slideOf?: number): (Cou
   const slots: Slot[] = [];
   if (anchors.length === 0) { const N = Math.ceil(L / PART); for (let i = 0; i < N; i += 1) slots.push({ s: (i * L) / N }); }
   anchors.forEach((a, i) => { slots.push({ s: a.s0, a }); const b = anchors[(i + 1) % anchors.length]; let D = b.s0 - a.s1; while (D < 0) D += L; if (anchors.length === 1) D = L - (a.s1 - a.s0);
-    if (D < 2 * PART) { if (D > (a.kind === 'gate' && b.kind === 'gate' ? 5000 : (O().wgap ?? PART))) { const N = a.kind === 'gate' && b.kind === 'gate' ? 2 : Math.max(2, Math.ceil(D / PART)); for (let j = 1; j < N; j += 1) slots.push({ s: a.s1 + (j * D) / N }); } return; }
+    if (D < 2 * PART) { if (D > (O().ggap ?? PART)) { const N = a.kind === 'gate' && b.kind === 'gate' ? 2 : Math.max(2, Math.ceil(D / PART)); for (let j = 1; j < N; j += 1) slots.push({ s: a.s1 + (j * D) / N }); } return; }
     const N = Math.ceil((D - 2 * PART) / PART - 1e-9); for (let j = 0; j <= N; j += 1) slots.push({ s: a.s1 + PART + (N === 0 ? 0 : (j * (D - 2 * PART)) / N) }); });
   const m = slots.length; if (m < 4) return { why: 'few points' };
   // The pull: each free point off the edge along its normal. A side's gain is the mean height it stands on.
