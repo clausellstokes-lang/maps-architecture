@@ -945,7 +945,7 @@ index 1003d1d6..61729fa2 100644
      expect(s.threshold.capped).toBe(true);
      expect(s.threshold.shortfallCm2).toBeGreaterThan(0);
 diff --git a/plat/packages/layout/test/siting/rings.test.ts b/plat/packages/layout/test/siting/rings.test.ts
-index 01c00a2f..b0fd845a 100644
+index 01c00a2f..4ffb1541 100644
 --- a/plat/packages/layout/test/siting/rings.test.ts
 +++ b/plat/packages/layout/test/siting/rings.test.ts
 @@ -1,5 +1,5 @@
@@ -982,13 +982,13 @@ index 01c00a2f..b0fd845a 100644
 +    for (let seed = 1; seed <= N; seed += 1) {
 +      const r = drawRings(keyOf(seed), ROWS);
 +      const s = r.outside as number;
-+      expect(s >= 0.05 && s < 0.25).toBe(true);
-+      sum[r.walls - 1] += (s - 0.05) / 0.2;
++      expect(s >= 0.05 && s < 0.3).toBe(true);
++      sum[r.walls - 1] += (s - 0.05) / 0.25;
 +      n[r.walls - 1] += 1;
 +    }
 +    // One range whatever the walls: each half of the towns has its middle at the middle of it.
 +    for (const k of [0, 1]) expect(Math.abs(sum[k] / n[k] - 0.5)).toBeLessThan(0.02);
-+    for (const rings of [{ walls: 1 }, { walls: 2, growth: 3 }] as Rings[]) for (const outside of [0.05, 0.12, 0.25]) {
++    for (const rings of [{ walls: 1 }, { walls: 2, growth: 3 }] as Rings[]) for (const outside of [0.05, 0.12, 0.3]) {
 +      const drawn = ringStages({ ...rings, outside }, 220, 250, ROWS).stagesHa;
 +      const plain = ringStages(rings, 220, 250, ROWS).stagesHa;
 +      expect(drawn.slice(0, -1)).toEqual(plain.slice(0, -1));
@@ -1001,14 +1001,14 @@ index 01c00a2f..b0fd845a 100644
      for (const seed of [1, 2, 3, 4, 5, 6]) {
        const r = drawRings(keyOf(seed), ROWS);
 diff --git a/plat/packages/tables/data/ladder.json b/plat/packages/tables/data/ladder.json
-index 55e3f083..bd16416a 100644
+index 55e3f083..d73b95a0 100644
 --- a/plat/packages/tables/data/ladder.json
 +++ b/plat/packages/tables/data/ladder.json
 @@ -51,6 +51,7 @@
        "stageRows.regimes": {"value": ["dense_core", "walled_rings", "ribbon"], "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
        "stageRows.oneWallShare": {"value": 0.3333333333333333, "unit": "share", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/); one third to the last bit of a double"},
        "stageRows.wallGrowth": {"value": [2, 5], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the count of walls and the growth of the walled land between two of them, read from walled towns of the time (docs/validation/wall-rings-2026-12-23/)"},
-+      "stageRows.outsideShare": {"value": [0.05, 0.25], "unit": "share", "provenance": "own", "calibratable": false, "note": "the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)"},
++      "stageRows.outsideShare": {"value": [0.05, 0.3], "unit": "share", "provenance": "own", "calibratable": false, "note": "the share of a city's land outside its last wall, drawn a town; read from old towns, its upper end held down until large suburbs have lanes of their own (docs/validation/outside-the-walls-2026-12-23/)"},
        "budgets": {"value": "budgets.CITY", "unit": "none", "provenance": "architecture 2026-09-25", "calibratable": false},
        "granularity.frontageScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
        "granularity.depthScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
@@ -1034,7 +1034,7 @@ index 2185d2fc..e540c371 100644
      budgets: t.str(rung, 'budgets'),
      granularity: {
 diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
-index cf67ef76..c577333f 100644
+index cf67ef76..9928752e 100644
 --- a/plat/packages/tables/test/data/golden.json
 +++ b/plat/packages/tables/test/data/golden.json
 @@ -1,7 +1,7 @@
@@ -1042,12 +1042,12 @@ index cf67ef76..c577333f 100644
    "ladder.json": {
      "version": 1,
 -    "sha256": "28fafcba4cdab352638afeb0f65aa1d0065f440dc62752e6cce59f2b28936fe8"
-+    "sha256": "192105c626b33eae18d475bc18cdb87a017234f1163fff53784c8be06d2e4d14"
++    "sha256": "ada3a2999b0d762dd7e8048e3786755b36f534eb765f0ad8d5f0799fe5e23316"
    },
    "granularity.json": {
      "version": 1,
 diff --git a/plat/packages/tables/test/loader/ladder.test.ts b/plat/packages/tables/test/loader/ladder.test.ts
-index 5b79bcb4..14d8b420 100644
+index 5b79bcb4..4de3fe15 100644
 --- a/plat/packages/tables/test/loader/ladder.test.ts
 +++ b/plat/packages/tables/test/loader/ladder.test.ts
 @@ -45,7 +45,7 @@ describe("ladder.json's three base rows", () => {
@@ -1055,7 +1055,7 @@ index 5b79bcb4..14d8b420 100644
      expect(city.populationTarget).toBe(20000);
      expect(city.frameAreaKm2AtTarget).toBe(25);
 -    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5] });
-+    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5], outsideShare: [0.05, 0.25] });
++    expect(city.stageRows).toEqual({ count: 3, walledShares: [0.55, 0.33], ribbonShare: 0.12, regimes: ['dense_core', 'walled_rings', 'ribbon'], oneWallShare: 1 / 3, wallGrowth: [2, 5], outsideShare: [0.05, 0.3] });
      expect(city.granularity.frontageScale).toBe(1);
      expect(city.greenery).toEqual({ parkPer1000Scale: 1, edgeGreenProb: 0.6, privateGreenShift: 0 });
      expect(city.matched).toEqual({ mfcgSize: 80, ftgSize: 'BIG_CITY' });

@@ -1,5 +1,7 @@
 # LINES 1 to 3 of M0-c-04 S10 built from the text alone (child GH, 2026-12-23)
 
+Run with the share outside drawn from [0.05, 0.25], before J884 widened it to 0.30.
+
 `k-build.diff`: on 2d9b3dad with seams-7 and seams-4b. Written before FR's tree was opened. The tree has neither M0-c-01 S9 to S11 nor M0-c-04 S9: the edges are today's, the outward courses are S3's (`S4Output.outward` does not exist yet), the ground is even but for slope.
 
 | town | ha asked outside | r | ha by rank | bare | largest | within 100 m of a road, equal / drawn |
