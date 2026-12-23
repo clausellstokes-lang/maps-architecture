@@ -27,6 +27,7 @@
 | FZ | session_01FE9mEvKXp8ixfFmA77yKgq | `wip/child-strips` | SPEC: the cause of Q280 is found (Q244: each main road cut into the strip twice); makes the merged round M0-c-01 S7 then M0-c-02 S8 ready to bind, with two lines more; docs/validation/spec-strips-2026-12-23/, docs/validation/spec-c02-s8-2026-12-22/; base 4d12cfc1 |
 | GA | session_01FE9mEtqy659CqESvLaKXUs | `wip/child-notes-rows-2` | batch session/notes-rows-2: eleven small edits (docs/validation/older-rows-2026-12-22/batch-3.md), on 7812b823, checker fable |
 | GB | session_01FE9mEwoTNHH7nYcppmAKw1 | `wip/child-b03s10` | M0-b-03 S10 (the layout's side of the block plan: widths, whole streets, seams, portals; dark; one line; bound J866 @ b6a7a6ca, this seat's own branch; new folders src/infill/plan/, test/infill/plan/ and the lent plat/bench/test/plan-first/; checker fable) |
+| GC | session_01FE9mEx2eMvDb1spbreNe2C | `wip/child-c01s8` | M0-c-01 S8 (the edge a wall stands on, rounded: one new file siting/rounded.ts with its tests; dark; one line; bound J868 @ 02035654, this seat's own branch; checker fable; a further round is s10) |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

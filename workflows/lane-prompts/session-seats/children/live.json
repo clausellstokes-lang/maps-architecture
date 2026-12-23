@@ -537,6 +537,17 @@
     "build/M0-b-03-fix-s10",
     "check/M0-b-03-close-s10"
    ]
+  },
+  {
+   "letter": "GC",
+   "session": "session_01FE9mEx2eMvDb1spbreNe2C",
+   "branch": "wip/child-c01s8",
+   "created": "2026-12-23T05:15Z",
+   "round": "M0-c-01 S8 (the edge a wall stands on, rounded: one new file siting/rounded.ts with its tests; dark; one line; bound J868 @ 02035654, this seat's own branch; checker fable; a further round is s10)",
+   "lanes": [
+    "build/M0-c-01-fix-s8",
+    "check/M0-c-01-close-s8"
+   ]
   }
  ],
  "runs": [
