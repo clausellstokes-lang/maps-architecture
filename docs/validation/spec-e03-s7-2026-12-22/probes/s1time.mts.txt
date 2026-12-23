@@ -1,0 +1,8 @@
+import { spikeRegistry } from '/home/user/maps-scratch/fix-wt/plat/bench/src/site/compose.ts';
+import { fixtureNamed, sized } from '/home/user/maps-scratch/fix-wt/plat/bench/src/site/fixtures.ts';
+import { run, baseArena } from '/home/user/maps-scratch/fix-wt/plat/packages/layout/src/index.ts';
+import { appendFileSync } from 'node:fs';
+const [fx, c, seed] = process.argv.slice(2); const bp0 = sized(fixtureNamed(fx)!.blueprint, 'city'); const bp: any = c === 'coarse' ? { ...bp0, river: 'coarse' } : bp0;
+const cap: any = { stageMs: new Map(), batches: [], commits: new Map(), terrainWarnings: [], river: null }; const reg: any = spikeRegistry({ config: c as any }, cap); const p = reg.products.get('base'); p.stages.splice(1);
+const o: any = run(reg, { ...bp, seed: Number(seed) } as any, { kind: 'all' } as any, { arenas: () => [baseArena(bp)] } as any);
+appendFileSync('s1time.jsonl', JSON.stringify({ id: `${fx} ${c} ${seed}`, fix: process.env.SEGFIX ?? '0', s1: Math.round(cap.stageMs.get('S1')), refusals: [...o.model.refusals] }) + '\n');
