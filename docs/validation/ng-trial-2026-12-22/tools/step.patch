@@ -1,5 +1,5 @@
 diff --git a/plat/packages/layout/src/infill/bentCutFabric.ts b/plat/packages/layout/src/infill/bentCutFabric.ts
-index 61b8b35b..adcc6e17 100644
+index 61b8b35b..602d4d53 100644
 --- a/plat/packages/layout/src/infill/bentCutFabric.ts
 +++ b/plat/packages/layout/src/infill/bentCutFabric.ts
 @@ -79,7 +79,7 @@ import {
@@ -76,7 +76,7 @@ index 61b8b35b..adcc6e17 100644
        const cand = spineCandidate(run, view, lines[i], treatment);
 +      const swap = (): void => { if ((form !== 'B' && form !== 'H') || swapped || interior !== 'back_lane' || i + 1 < lines.length || (form === 'B' ? run.interior.shares[2] <= 0 : !fallsToAlley(run.ctx.prosperity))) return; swapped = true; treatment = 'through_alley'; lines.push(...alleys()); };
        if (cand === null) continue;
-+      if (form === 'H' && besideRoundEnd(view, cand, spineWidth(run, treatment) / 2)) { run.warn('W_FN_RULE4'); if (i === 0) why = 'landing'; continue; }
++      if ((form === 'H' || (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env['FN_R4'] === '1') && besideRoundEnd(view, cand, spineWidth(run, treatment) / 2)) { run.warn('W_FN_RULE4'); if (i === 0) why = 'landing'; continue; }
        const t = tryCandidate(run, view, cand, item.cell, run.faceAddress(item.hash), 0, treatment === 'back_lane' ? 'lane' : 'alley', {}, false);
        if (!t.ok) {
          if (i === 0) why = t.why;
