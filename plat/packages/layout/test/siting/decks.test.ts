@@ -24,7 +24,7 @@ import {
 } from '../../src/index.js';
 import { inWater, meetsWater } from '../../src/siting/lattice.js';
 import { resolveOffDecks } from '../../src/siting/routes.js';
-import { P, smallSite } from './support.js';
+import { digestOf, P, smallSite } from './support.js';
 
 /** M0-x-06's small river frame (CITY, 30 ha frame, 6 ha walled, the river from the west, no mouth, the base terrain). */
 const SMALL_RIVER: BaseBlueprint = {
@@ -37,18 +37,19 @@ const SMALL_RIVER: BaseBlueprint = {
 /** M0-x-04's river test frame (900 ha, 30 ha walled; C-0264 (10)). */
 const RIVER_900: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
 
-const CASES: readonly { name: string; bp: BaseBlueprint; seed: number }[] = [
-  { name: 'the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)', bp: SMALL_RIVER, seed: 1409296145 },
-  { name: 'the small river frame at seed 27 (M0-c-03 N-c1c-3)', bp: SMALL_RIVER, seed: 27 },
-  { name: 'the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)', bp: RIVER_900, seed: 12 },
-  { name: 'the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)', bp: SMALL_RIVER, seed: 396602230 },
-  { name: 'the small river frame at seed 765046355 (Q52 D)', bp: SMALL_RIVER, seed: 765046355 },
-  { name: 'the small river frame at seed 914597522 (Q52 D)', bp: SMALL_RIVER, seed: 914597522 },
-  { name: 'the small river frame at seed 3484178840 (Q52 D)', bp: SMALL_RIVER, seed: 3484178840 },
+const CASES: readonly { name: string; bp: BaseBlueprint; seed: number; digest: string }[] = [
+  { name: 'the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C)', bp: SMALL_RIVER, seed: 1409296145, digest: '0bf0e0f903732fb8' },
+  { name: 'the small river frame at seed 27 (M0-c-03 N-c1c-3)', bp: SMALL_RIVER, seed: 27, digest: 'c314f35b12aa9db6' },
+  { name: 'the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2)', bp: RIVER_900, seed: 12, digest: 'af8c91fd2899e18c' },
+  { name: 'the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water)', bp: SMALL_RIVER, seed: 396602230, digest: '3c22bcc5aa8008f9' },
+  { name: 'the small river frame at seed 765046355 (Q52 D)', bp: SMALL_RIVER, seed: 765046355, digest: '25842293d197bc73' },
+  { name: 'the small river frame at seed 914597522 (Q52 D)', bp: SMALL_RIVER, seed: 914597522, digest: 'b1902d64724c98da' },
+  { name: 'the small river frame at seed 3484178840 (Q52 D)', bp: SMALL_RIVER, seed: 3484178840, digest: '491f020a5ed107bb' },
 ];
 
 describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397)", () => {
-  for (const { name, bp, seed } of CASES) {
+  // The digests are the slices' before round S7 (C-0566): no gate of these cells stands beside a shore, so none moves.
+  for (const { name, bp, seed, digest } of CASES) {
     it(name, { timeout: 600_000 }, () => {
       const out = runBase(bp, seed, { kind: 'all' });
       expect(out.report.bugs.filter((b) => b.stage === 'S3' || b.stage === 'S1')).toEqual([]);
@@ -63,6 +64,7 @@ describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on th
         expect(meetsWater(L, L.points[u], L.points[v])).toBe(false);
         for (const f of L.costs.water.faces) expect(insideRing(f, g.at, true)).toBe(false);
       }
+      expect(digestOf(slice)).toBe(digest);
     });
   }
 });
