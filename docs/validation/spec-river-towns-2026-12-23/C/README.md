@@ -70,8 +70,8 @@ Metres of the last stage's roads within 80 m outside the last wall, beyond their
 | relief-60 | 28 795 m, 80 | **635 m, 2** |
 | relief-3000 | 11 355 m, 18 | **2 285 m, 2** |
 
-A road's start on a standing road costs 0.87 of the way along it, so it parts at about 30 degrees. No later road enters the town (it crossed the edge once before in 363 of 483 roads; now in 12 of 477, by the old way where no start exists). None is
-short or unserved; the widest empty sector stays (flat 42 to 46 degrees, river 43 to 48). The land and streets of the last stage are the same within 1 % (flat 1, 2, 3, 7: built 21.1 to 22.0 ha against 21.0 to 21.9; streets of the stage 5 before, 8 after).
+A road's start on a standing road costs 0.87 of the way along it, so it parts from it: over 100 m at a median of 50 degrees, 24 to 79 on flat and river towns (on even ground with straight lines it would be 30; the lattice and the 60 m make it wider). No later road enters the town (it crossed the edge once before in 363 of 483 roads; now in 12 of 477, by the old way where no start exists). None is
+short or unserved; the widest empty sector stays (flat 42 to 46 degrees, river 43 to 48). The built land of the last stage is the same within 1 % (flat 1, 2, 3, 7: built 21.1 to 22.0 ha against 21.0 to 21.9; side streets of the stage 5 before, 8 after).
 What it costs: near the fork two roads stand close together, so 'the nearest neighbour 500 m out' of README §3 falls from 247 to 69 m on flat towns. That is the fork, not a bundle: the share of roads in the fullest 30 degrees stays (3 at the most, 21 %).
 
 ## 5. Refusals, streets off a gate, time
@@ -84,26 +84,32 @@ What it costs: near the fork two roads stand close together, so 'the nearest nei
 
 ## 6. (e): the last ring
 
-The last ring is 12 % of 220 ha (ladder.json, CITY, `stageRows.ribbonShare` = 0.12), spread evenly round the wall: 52 m wide by calculation. **But the cell that makes it a RING is another one.** regimes.json gives each stage a ratio `a`, how much further the
+The last ring is 12 % of the town's 250 ha, so 30 ha (ladder.json, CITY, `stageRows.ribbonShare` = 0.12; the walled land is 220 ha), spread evenly round the wall: 55 m wide by calculation. **But the cell that makes it a RING is another one.** regimes.json gives each stage a ratio `a`, how much further the
 town reaches along a road than across open ground: 1.3 the core, 1.8 the walled rings, **4 the ribbon**. Only stage 1's is ever read (`stageA(site, 0)`; §4.4: '`T` is one field'), so the ribbon grows with 1.3 and lies round the wall like a collar.
 
-- **If `ribbon.a` = 4 were read** for the last stage, the same 26 ha would lie along the seven gate roads: by calculation about 390 m out along each and 190 m wide at the gate. A person would call that a suburb. No share changes. It needs a second field from the wall outward, against the design's one-field sentence.
-- **If the ring is to stay a ring**, 100 m wants a share of 0.21, 120 m 0.25, 150 m 0.30, with the walled land kept (246, 257, 275 ha in all).
+- **If `ribbon.a` = 4 were read** for the last stage, the same 30 ha would lie along the seven gate roads: by calculation about 410 m out along each and 210 m wide at the gate. A person would call that a suburb. No share changes. It needs a second field, measured from the GATES outward (from the whole wall it would give a collar again), against the design's one-field sentence.
+- **If the ring is to stay a ring**, 100 m wants a share of 0.20, 120 m 0.24, 150 m 0.28, with the 220 ha of walled land kept (276, 288, 306 ha in all).
 
 I recommend the first. These are calculations, not runs.
 
 ## 7. What I did not do
 
-The two prototypes, FQ's and mine, were not run together. The hills are six towns. The 0.87, 1.5, 0.7 and 4 / 2.5 / 2 are single values that worked, not the best of a search; 150 m and the free 60 degree turn were chosen from three tries each (a price on the 60 degree turn made six-sided streets).
+The two prototypes, FQ's and mine, were not run together. Two main streets may meet, part and meet again on steep ground, more often than before (refuter's count, relief-3000 1, 2, 3: 2, 1, 2 pairs before, 6, 15, 14 after; the 200 m hill 3: 1 and 4); always at a point, so they are joined, but a small island of land stands between them. Counted, not cured. The later stages grow by the FIRST courses' field, not by the courses laid again (`solvedRoutes` in the entry). The hills are six towns. The 0.87, 1.5, 0.7 and 4 / 2.5 / 2 are single values that worked, not the best of a search; 150 m and the free 60 degree turn were chosen from three tries each (a price on the 60 degree turn made six-sided streets).
 
 ## 8. The design's sentences, drafted
 
 **§4.2 S3 (4)**, in place of "the least-cost outward direction from the pick to the frame":
 > the direction from the nucleus through the pick, when at least 500 m of open ground lie beyond the pick and the way out along it costs no more than 1.5 times as much a metre as the cheapest way to the frame; else that cheapest way's
 
+**§4.2 S3 (5)**, in place of "S4 commits exactly these routes":
+> S4 commits these routes, those laid again by (7) in their new course
+
+**§4.2 S3 (6)**, where `T`'s road set is named:
+> `T`'s road set is (5)'s routes as solved, and stays so when (7) lays a course again; the slice keeps both
+
 **§4.2 S3 (7)**, at its end:
 > A gate route that comes within 40 m of another leg of itself, or turns back on itself, is then laid again inside its two sides of the boundary, its gate and the gate's edge fixed, at least cost with a price on every turn-back (150 m of the course's own mean cost, doubled at most twice
-> while legs stay nearer than 40 m). `T`, the boundary and the gates stay those of the first routes. What still stands nearer is reported.
+> while legs stay nearer than 40 m). `T`, the boundary and the gates stay those of the first routes. What still stands nearer is reported by gate.
 
 **§4.4 S5b**, in place of README §10's sentence "in an unwalled stage a road whose destination no junction reaches inside the stage leaves a standing primary OUTSIDE the boundary instead":
 > in an unwalled stage a road parts from a standing primary OUTSIDE the boundary, at least 60 m beyond it, on the least-cost course to the frame at its bearing, the way along the standing road counted at 0.87 of open ground; where there is no such primary it starts inside, as in a walled stage

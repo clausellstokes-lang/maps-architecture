@@ -69,7 +69,7 @@ index 31f3a312..24a47328 100644
  
  /** The re-settled field and the nodes the new roads lowered. */
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..6e8be74b 100644
+index 3a8a8ea3..1da5b15b 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -47,10 +47,11 @@ import { stripWidths, toFrame } from '../enceinte/strips.js';
@@ -339,7 +339,7 @@ index 3a8a8ea3..6e8be74b 100644
      if (!found.ok || found.value === null) return { why: 'inner' };
      const inner = { value: { nodes: [...found.value.nodes, ...approach.slice(0, -1).reverse()] } };
      // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
-@@ -814,22 +925,37 @@ function courses(
+@@ -814,22 +925,41 @@ function courses(
      let outer = ladder([rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], 'out');
      if (outer.ok && outer.value === null) outer = ladder(rims, 'out-frame');
      if (!outer.ok || outer.value === null) return { why: 'outer' };
@@ -354,7 +354,11 @@ index 3a8a8ea3..6e8be74b 100644
 +    if ((globalThis as { __COURSE?: number }).__COURSE !== undefined) {
 +      // A braided course laid again with a price on its turns; its first and last nodes stay.
 +      const within = (m: Uint8Array) => (e: number, _u: number, w: number): number => (m[w] === 1 && rg.deckOf[e] === -1 ? weights[e] : Infinity);
-+      inNodes = calmCourse(lattice, within(side ? outside : mask), inNodes, -1, side ? outNodes[1] ?? -1 : v).nodes;
++      // A walled stage's road keeps its straight steps before the gate: only the way to them is laid again.
++      const kept = side ? 0 : approach.length - 1;
++      const free = inNodes.slice(0, inNodes.length - kept);
++      const tail = inNodes.slice(inNodes.length - kept);
++      inNodes = [...calmCourse(lattice, within(side ? outside : innerMask), free, -1, side ? outNodes[1] ?? -1 : tail[0] ?? v).nodes, ...tail];
 +      outNodes = calmCourse(lattice, within(outside), outNodes, side ? inNodes[inNodes.length - 2] ?? -1 : u, -1).nodes;
 +      if (side && new Set([...inNodes, ...outNodes.slice(1)]).size !== inNodes.length + outNodes.length - 1) {
 +        inNodes = inWas;
@@ -385,7 +389,7 @@ index 3a8a8ea3..6e8be74b 100644
      }
      const last = line[line.length - 1];
      const prev = line[line.length - 2];
-@@ -853,24 +979,34 @@ function courses(
+@@ -853,24 +983,34 @@ function courses(
      // short one beside the way).
      const lat1 = inNodes.length > 1 && !same(from.at, pts[inNodes[0]]) ? [lat0[0], pts[inNodes[0]], ...lat0.slice(1)] : lat0;
      const ways = [...standing, ...out.flatMap((x) => segsOf(x.points, false))];
@@ -424,7 +428,7 @@ index 3a8a8ea3..6e8be74b 100644
        if (!edgeOpenNow(alt.edge[0], alt.edge[1])) {
          miss = { why: 'invalid', faults: ['way'] };
          continue;
-@@ -880,6 +1016,7 @@ function courses(
+@@ -880,6 +1020,7 @@ function courses(
        const outline = !walled ? null : a === 0 ? boundary.set.outline : outlineOf([...pins, alt.at]);
        const r = attempt(tried, outline);
        if ('why' in r) {
@@ -432,7 +436,7 @@ index 3a8a8ea3..6e8be74b 100644
          miss = r;
          continue;
        }
-@@ -894,6 +1031,7 @@ function courses(
+@@ -894,6 +1035,7 @@ function courses(
        miss = null;
        break;
      }
@@ -440,7 +444,7 @@ index 3a8a8ea3..6e8be74b 100644
      if (miss !== null) unserved.push({ stage: k, pick: pick.ordinal, ...miss });
    }
    state.report.work['route.nodes'] += work.n;
-@@ -1022,7 +1160,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1022,7 +1164,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
    const T = state.field.T;
    let held: Uint8Array | null = null;
    for (let u = 0; u < sel.length; u += 1) {
@@ -451,7 +455,7 @@ index 3a8a8ea3..6e8be74b 100644
      if (clearOf(lattice.points[u])) continue;
      held ??= sel.slice();
      held[u] = 1;
-@@ -1042,11 +1182,12 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1042,11 +1186,12 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
   */
  function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
    const land = state.slice.site.land;
@@ -467,7 +471,7 @@ index 3a8a8ea3..6e8be74b 100644
    if (held === state.enclosure) return b;
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
-@@ -1102,13 +1243,14 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+@@ -1102,13 +1247,14 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
      for (let d = 0; d < 6; d += 1) if (lat.adjacency[6 * u + d] === v) return lat.slot[6 * u + d] !== -1 && ctx.weights[lat.slot[6 * u + d]] < Infinity;
      return false;
    };
