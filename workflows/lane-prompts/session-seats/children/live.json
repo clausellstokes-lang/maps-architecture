@@ -234,7 +234,8 @@
    "created": "2026-12-22T16:46:02Z",
    "round": "THE PLAN-FIRST ROUNDS of S8 (docs/validation/s8-plan-first-2026-12-22/): the first three are bound (FT, FU, FV); M0-b-02 S4, M0-d-04 S5, M0-b-03 S10 before its refuter; the cause of the five-armed junctions, then S11 to S13",
    "lanes": [],
-   "silent_minutes": 240
+   "silent_minutes": 240,
+   "state": "done 02:37Z: nine rounds of S8 drafted and read (three are building, M0-b-03 S10 to S13 stand ready); archived; owes the identity check on M0-b-03 S9 after its landing"
   },
   {
    "letter": "EZ",
@@ -371,7 +372,8 @@
    "branch": "wip/child-e03s7",
    "created": "2026-12-22T22:40:56Z",
    "round": "SPEC M0-e-03 S7 (four hill towns refused at a tight river bend, Q248; four rivers without a middle line, Q249; tributaries left out, N-s5c-4; base 3d9361aa, this seat's own branch)",
-   "lanes": []
+   "lanes": [],
+   "state": "done 02:29Z: M0-e-03 S7 handed over and bound (child FY); archived"
   },
   {
    "letter": "FM",
@@ -478,6 +480,17 @@
    "lanes": [
     "build/M0-t-00-fix-s3",
     "check/M0-t-00-close-s3"
+   ]
+  },
+  {
+   "letter": "FS",
+   "session": "session_01FE9mEupVZSsyn6dN9TbqT3",
+   "branch": "wip/child-c05s8",
+   "created": "2026-12-23T02:35Z",
+   "round": "M0-c-05 S8 (two lines: the trim lets go only what no other street needs, and keeps the half that is the street's own; base 4e76525f; checker fable)",
+   "lanes": [
+    "build/M0-c-05-fix-s8",
+    "check/M0-c-05-close-s8"
    ]
   }
  ],

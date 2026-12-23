@@ -1,0 +1,4 @@
+import { readFileSync } from 'node:fs';
+import { waterPolygons } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { area2 } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+const row = readFileSync('cap/relief-3000-default-2.jsonl', 'utf8').split('\n').find((l) => l.startsWith('{"f":"relief-3000","c":"default","s":854,'))!; const b = JSON.parse(row).bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile); const p: any = waterPolygons([b], { x: 400000, y: 400000 }, {}); console.log('854', p.value.dropped, p.value.fallbacks, p.value.reaches.map((r: any) => r.parts.map((q: any) => q.rings.map((g: any) => area2(g) / 2e4))));

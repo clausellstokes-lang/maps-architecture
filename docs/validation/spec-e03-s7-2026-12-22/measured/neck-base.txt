@@ -1,0 +1,81 @@
+half 500 skew 0 w 22 |  hole outside [[["46:44608","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 28 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a pocke
+half 500 skew 0 w 34 | DROPPED refused hole at the edge; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: hole at the edge); no further r
+half 500 skew 0 w 40 |   [[["41:44600","25:-22434"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 46 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a pocke
+half 500 skew 0 w 52 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a pocke
+half 500 skew 0 w 58 |   [[["41:44603","25:-22435"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 64 |  offset: a pocket inside a pocket [[["76:22189"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 0 w 70 |  offset: a pocket inside a pocket [[["76:22188"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 22 |  hole outside [[["45:44715","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 28 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a poc
+half 500 skew 700 w 34 |   [[["40:44732","25:-22435"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 40 |   [[["40:44733","25:-22434"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 46 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a poc
+half 500 skew 700 w 52 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a poc
+half 500 skew 700 w 58 |   [[["40:44738","25:-22435"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 64 |  offset: a pocket inside a pocket [[["78:22201"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 700 w 70 |  offset: a pocket inside a pocket [[["78:22199"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 22 |  near-touch [[["45:44588","29:-22403"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 28 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a poc
+half 500 skew 333 w 34 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — th
+half 500 skew 333 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — th
+half 500 skew 333 w 46 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a poc
+half 500 skew 333 w 52 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a poc
+half 500 skew 333 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — th
+half 500 skew 333 w 64 |  offset: a pocket inside a pocket [[["77:22189"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 500 skew 333 w 70 |  offset: a pocket inside a pocket [[["77:22187"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 22 |  hole at the edge [[["58:71383","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 28 |   [[["40:71460","24:-18895"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 34 |   [[["41:71456","25:-18896"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — the
+half 1200 skew 0 w 46 |   [[["41:71453","25:-18896"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 52 |   [[["41:71453","25:-18896"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 58 |   [[["41:71453","25:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 64 |  hole at the edge [[["95:52448"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 0 w 70 |   [[["66:52530"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 22 |  hole at the edge [[["58:71400","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 28 |   [[["40:71616","24:-18895"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 34 |   [[["40:71617","25:-18896"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 1200 skew 700 w 46 |   [[["40:71618","25:-18896"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 52 |   [[["40:71619","25:-18896"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 58 |   [[["40:71620","25:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 64 |  hole at the edge [[["96:52458"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 700 w 70 |   [[["66:52542"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 22 |  hole at the edge [[["58:71359","33:-18930"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 28 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 34 |   [[["41:71455","24:-18897"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 40 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 1200 skew 333 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 1200 skew 333 w 52 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 1200 skew 333 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 1200 skew 333 w 64 |  hole at the edge [[["95:52437"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 1200 skew 333 w 70 |  near-touch [[["94:52434"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 22 |  hole outside [[["77:116551","34:-13664"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — the
+half 2400 skew 0 w 34 |   [[["41:116650","25:-13567"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 40 | DROPPED refused hole at the edge; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: hole at the edge); no further 
+half 2400 skew 0 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — the
+half 2400 skew 0 w 52 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a pock
+half 2400 skew 0 w 58 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — the
+half 2400 skew 0 w 64 |  offset: a pocket inside a pocket [[["115:102883"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 0 w 70 |   [[["66:103039"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 22 |   [[["39:116860","24:-13565"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 28 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 2400 skew 700 w 34 |   [[["39:116861","25:-13567"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 40 | DROPPED refused hole at the edge; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: hole at the edge); no furthe
+half 2400 skew 700 w 46 | DROPPED refused near-touch; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: near-touch); no further rung — t
+half 2400 skew 700 w 52 | DROPPED refused offset: a pocket inside a pocket; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a po
+half 2400 skew 700 w 58 |  near-touch [[["115:102905"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 64 |  offset: a pocket inside a pocket [[["115:102900"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 700 w 70 |   [[["65:103057"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 22 |   [[["40:116642","24:-13568"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 28 |   [[["40:116643","24:-13569"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 34 |   [[["40:116641","24:-13569"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 40 | DROPPED refused hole at the edge; the kernel's ring: not clear (near-touch) [] | S1 E_INVARIANT S1 water: the river's ring was refused on the kernel's polygons (the fast ring: hole at the edge); no furthe
+half 2400 skew 333 w 46 |   [[["40:116636","24:-13571"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 52 |  offset: a pocket inside a pocket [[["114:102866"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 58 |  near-touch [[["116:102866"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 64 |  offset: a pocket inside a pocket [[["114:102858"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid
+half 2400 skew 333 w 70 |  near-touch [[["115:102856"]]] | threw RangeError: outfalls: the terrain carries no hydrology for its grid

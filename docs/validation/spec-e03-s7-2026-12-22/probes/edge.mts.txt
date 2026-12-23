@@ -1,0 +1,11 @@
+// the rivers that stay on the kernel's ring after LINE 1: kept area without and with the edge step (NOEDGE), against the clip's own
+import { readFileSync, appendFileSync } from 'node:fs';
+import { chainOf, simplifyChain, provedRings, squareTips } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { area2, outerRing } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/fix-wt/plat/packages/kernel/src/index.ts';
+const [k, m] = process.argv.slice(2).map(Number); const reach = { x: 400000, y: 400000 }; const todo = JSON.parse(readFileSync('todoF.json', 'utf8')); const A = (R: any) => Math.round(R.reduce((q: number, r: any) => q + area2(r), 0) / 2e4);
+todo.forEach((t: any, i: number) => { if (i % m !== k) return; const row = readFileSync(t.file.replace('/ff/', '/cap/'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((r) => `${r.f} ${r.c} ${r.s}` === t.id); const b = row.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile); const c = chainOf(b, reach, [])!; const p = simplifyChain(c.pts, c.half);
+  const buf: any = buffer([p.pts], p.half, 'round', 'round'); const clip: any = booleans('intersection', buf.value, [outerRing(reach)], 'nonzero');
+  const to = (q: number) => Math.abs(q) !== 400000 && 400000 - Math.abs(q) <= 37 ? Math.sign(q) * 400000 : q; const snap = clip.value.map((r: any) => r.map((q: any) => ({ x: to(q.x), y: to(q.y) })).filter((q: any, j: number, a: any) => j === 0 || q.x !== a[j - 1].x || q.y !== a[j - 1].y));
+  const o = provedRings(clip.value, reach, []), n = provedRings(snap, reach, []); const on = (R: any) => typeof R === 'string' ? -1 : R.flat().filter((q: any) => Math.abs(q.x) === 400000 || Math.abs(q.y) === 400000).length;
+  appendFileSync('edge.jsonl', JSON.stringify({ id: t.id, clip: A(clip.value), kept: typeof o === 'string' ? o : A(o), snapped: typeof n === 'string' ? n : A(n), on: [on(o), on(n)], same: JSON.stringify(o) === JSON.stringify(n) }) + '\n'); });

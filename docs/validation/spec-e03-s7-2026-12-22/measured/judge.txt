@@ -1,0 +1,12 @@
+fast->fast 154
+ farthest from judge before med/p95/max cm 1029.7 2000 2000 after 83 302 692.5
+ area off % before max 0.108 11.89 after 0.052 0.20
+ farther after than before by >50cm: 0 area worse by >0.2% 
+ outline moves: per-river median med 0 p95 med 0 largest: med 1031.2 p95 2000 max 2000
+ worst after [["relief-60 coarse 146",134930,{"a":132811,"rings":1,"med":0.5,"p95":268.6,"max":2000},{"a":135055,"rings":1,"med":0.5,"p95":11.2,"max":692.5}],["relief-3000 default 295",211726,{"a":206140,"rings":1,"med":0.6,"p95":2000,"max":2000},{"a":211897,"rings":1,"med":0.5,"p95":14.9,"max":601.4}],["relief-60 coarse 102",383962,{"a":384081,"rings":1,"med":0.5,"p95":10.6,"max":500},{"a":384095,"rings":1,"med":0.5,"p95":10.2,"max":500}]]
+kernel->fast 1223
+ farthest from judge before med/p95/max cm 19.9 26.4 2000 after 87.5 369.9 2000
+ area off % before max 0.227 1.19 after 0.043 0.27
+ farther after than before by >50cm: 701 area worse by >0.2% 
+ outline moves: per-river median med 3.2 p95 med 15.1 largest: med 89.9 p95 382.6 max 2000
+ worst after [["relief-3000 default 776",142311,{"a":141899,"rings":2,"med":0.8,"p95":10.7,"max":19.9},{"a":142297,"rings":1,"med":0.5,"p95":12.5,"max":2000}],["relief-3000 default 184",244126,{"a":243669,"rings":1,"med":1.7,"p95":13.6,"max":2000},{"a":244455,"rings":1,"med":0.6,"p95":21.6,"max":2000}],["relief-3000 default 648",272967,{"a":272323,"rings":1,"med":1.7,"p95":13.7,"max":1960.7},{"a":273087,"rings":1,"med":0.5,"p95":15.2,"max":1966.4}]]

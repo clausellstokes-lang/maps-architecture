@@ -1,0 +1,26 @@
+relief-3000 coarse 166 city m: river 0.48 wall 0.00 roads 0.19 gates 0.00 n 15,15,2,2,16,16 S1 ms 20103->9173
+relief-3000 coarse 352 city m: river 0.39 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,15,15 S1 ms 5226->3435
+relief-3000 coarse 482 city m: river 0.47 wall 0.00 roads 0.08 gates 0.00 n 15,15,2,2,19,19 S1 ms 9855->4900
+relief-3000 coarse 682 city m: river 2.14 wall 0.00 roads 0.09 gates 0.00 n 15,15,2,2,14,14 S1 ms 12468->7281
+relief-3000 coarse 843 city m: river 0.51 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,15,15 S1 ms 21340->10574
+relief-3000 default 105 city m: river 1.25 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,15,15 S1 ms 32611->16063
+relief-3000 default 22 city m: river 0.52 wall 0.00 roads 0.10 gates 0.00 n 15,15,2,2,19,19 S1 ms 30848->14976
+relief-3000 default 343 city m: river 0.97 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,15,15 S1 ms 49534->27167
+relief-3000 default 460 city m: river 1.19 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,15,15 S1 ms 44716->22087
+relief-3000 default 591 city m: river 0.72 wall 0.00 roads 0.00 gates 0.00 n 13,13,2,2,15,15 S1 ms 12796->6194
+relief-3000 default 703 city m: river 1.73 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 27877->16282
+relief-3000 default 822 city m: river 1.10 wall 0.00 roads 0.00 gates 0.00 n 12,12,2,2,15,15 S1 ms 17062->7884
+relief-3000 default 96 city m: river 1.80 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 11888->6162
+relief-60 coarse 237 city m: river 33.08 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 8222->8531
+relief-60 coarse 443 city m: river 11.58 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 7200->6171
+relief-60 coarse 654 city m: river 0.70 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 17731->8655
+relief-60 coarse 846 city m: river 17.64 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 4741->5740
+relief-60 default 23 city m: river 32.63 wall 0.00 roads 0.01 gates 0.00 n 17,17,2,2,10,10 S1 ms 13451->13802
+relief-60 default 531 city m: river 0.61 wall 50.42 roads 521.86 gates 260.36 n 15,15,2,2,15,14 S1 ms 55820->30555
+relief-60 default 841 city m: river 1.93 wall 0.00 roads 0.00 gates 0.00 n 15,15,2,2,14,14 S1 ms 9455->6531
+TOWNS 20
+river same bytes-like(0) 0 >35.6cm 20 of 20 among those m: median 1.19 largest 33.08
+wall same bytes-like(0) 0 >35.6cm 1 of 20 among those m: median 50.42 largest 50.42
+roads same bytes-like(0) 0 >35.6cm 1 of 20 among those m: median 521.86 largest 521.86
+gates same bytes-like(0) 19 >35.6cm 1 of 20 among those m: median 260.36 largest 260.36
+any of wall/roads/gates >35.6cm: 1

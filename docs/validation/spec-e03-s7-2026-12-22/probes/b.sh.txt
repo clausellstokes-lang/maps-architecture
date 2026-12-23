@@ -1,0 +1,3 @@
+#!/bin/bash
+# b.sh in.mts -> in.mjs (bundled from the worktree's source)
+cd /home/user/maps-scratch/spec-wt/plat && /home/user/maps-scratch/spec-wt/plat/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/bin/esbuild "$1" --bundle --platform=node --format=esm --conditions=plat-source --outfile="${1%.mts}.mjs" --log-level=error --banner:js="import{createRequire as __c}from'module';const require=__c(import.meta.url);"

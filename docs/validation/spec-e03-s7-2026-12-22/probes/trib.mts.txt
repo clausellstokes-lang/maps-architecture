@@ -1,0 +1,26 @@
+import * as F from '/home/user/maps-scratch/spec-wt/plat/packages/site/test/hydro/fixtures.ts';
+import { terrainFrom, riverBp, siteContext } from '/home/user/maps-scratch/spec-wt/plat/packages/site/test/hydro/support.ts';
+import { runRivers } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/hydro/index.ts';
+import { runS1 } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/stage.ts';
+import { ground } from '/home/user/maps-scratch/spec-wt/plat/packages/site/test/water/support.ts';
+import { appendFileSync } from 'node:fs';
+const [k, m, out, form] = process.argv.slice(2);
+const dome = (x: number, y: number) => 60 - 0.00005 * ((x / 100) ** 2 + (y / 100) ** 2);
+const bowlR = (x: number, y: number) => 30 + 0.05 * Math.sqrt((x / 100) ** 2 + (y / 100) ** 2);
+const fx: Record<string, any> = { valley: F.valley, valleyWithSink: F.valleyWithSink, valleyWithCrater: F.valleyWithCrater, valleyWithRidge: F.valleyWithRidge, valleyFallingEast: F.valleyFallingEast, eastward: F.eastward, valleyWithSide: F.valleyWithSide, gully: F.gully, basin: F.basin, valleyWithGully: F.valleyWithGully, dome, bowlR };
+let i = 0;
+for (const [name, h] of Object.entries(fx)) for (let b = 0; b < 36000; b += 4000) for (const est of [false, true]) for (const hc of [false, true]) for (const seed of [1, 2, 3]) {
+  if (i++ % Number(m) !== Number(k)) continue;
+  const at = (d: number) => ({ inflowBearingCdeg: (b + d + 36000) % 36000 });
+  const river: any = { inflowBearingCdeg: b, ...(est ? { mouth: 'estuary' } : {}), tributaries: form === '3' ? [at(9000), at(-9000), at(18000)] : [at(9000), at(-9000)] };
+  const id = [name, b / 100, est ? 'est' : 'none', hc ? 'coarse' : 'default', seed].join(' ');
+  try {
+    const terrain = terrainFrom(F.SMALL, h); const ctx = siteContext(seed);
+    const r = runRivers(riverBp(F.SMALL, river), terrain, { bodies: [], bridges: [] }, ctx, hc ? { hydroCoarsen: true } : {});
+    if (!r.ok) { appendFileSync(out, JSON.stringify({ id, err: r.detail }) + '\n'); continue; }
+    const bodies = r.value.water.bodies.map((x: any) => ({ ...x, widthProfile: Array.from(x.widthProfile) }));
+    const t0 = Date.now(); const { kernel } = ground(terrain.frame ?? (await import('/home/user/maps-scratch/spec-wt/plat/packages/site/test/hydro/support.ts')).frameOf(F.SMALL));
+    const s = runS1({ terrain, water: r.value.water, kernel, ...(est ? { mouth: 'estuary' } : {}) } as any, ctx as any);
+    appendFileSync(out, JSON.stringify({ id, ms: Date.now() - t0, est, ok: s.ok, ...(s.ok ? { dropped: s.value.report.dropped, fallbacks: s.value.report.fallbacks, retried: s.value.report.retried } : { err: s.detail }), bodies }) + '\n');
+  } catch (e) { appendFileSync(out, JSON.stringify({ id, threw: String(e).slice(0, 300) }) + '\n'); }
+}

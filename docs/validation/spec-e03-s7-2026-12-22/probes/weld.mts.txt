@@ -1,0 +1,11 @@
+// how far off the earlier shore the kernel's difference leaves the mouth's vertices (raw rings of refused tributaries), and town-independent reach
+import { readFileSync } from 'node:fs';
+import { chainOf, simplifyChain, waterPolygons } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/polygons.ts';
+import { ringsDist2, outerRing, onRing } from '/home/user/maps-scratch/spec-wt/plat/packages/site/src/water/geometry.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/spec-wt/plat/packages/kernel/src/index.ts';
+const reach = { x: 80000, y: 80000 }; const h: number[] = new Array(12).fill(0); let n = 0, max = 0;
+for (const l of readFileSync('T2.jsonl', 'utf8').trim().split('\n')) { const r = JSON.parse(l); if (!r.ok || !r.dropped.length || n++ % 3) continue; const all = r.bodies.map((b: any) => ({ ...b, widthProfile: Int32Array.from(b.widthProfile) }));
+  for (const d of r.dropped) { const at = all.findIndex((b: any) => b.id === d.id); if (at <= 0) continue; const p: any = waterPolygons(all.slice(0, at), reach, r.est ? { mouth: 'estuary' } : {}); const cov = p.value.reaches.flatMap((q: any) => q.parts.flatMap((z: any) => z.rings));
+    const c = chainOf(all[at], reach, all.slice(0, at))!; const s = simplifyChain(c.pts, c.half); const b: any = buffer([s.pts], s.half, 'round', 'round'); const k: any = booleans('intersection', b.value, [outerRing(reach)], 'nonzero'); const f: any = booleans('difference', k.value, cov, 'nonzero'); if (!f.ok) continue;
+    for (const g of f.value) for (const q of g) { if (onRing(reach, q)) continue; const e = Math.sqrt(ringsDist2(cov, q)); if (e < 60) { h[Math.floor(e / 5)]++; if (e < 45) max = Math.max(max, e); } } } }
+console.log('raw vertices by distance to the earlier shore, 5 cm bins from 0 to 60:', h.join(' '), 'max under 45:', max.toFixed(1));

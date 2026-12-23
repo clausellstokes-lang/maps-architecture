@@ -1,0 +1,248 @@
+diff --git a/plat/packages/site/src/water/offset.ts b/plat/packages/site/src/water/offset.ts
+index 1358cfb8..92b0c8b5 100644
+--- a/plat/packages/site/src/water/offset.ts
++++ b/plat/packages/site/src/water/offset.ts
+@@ -37,6 +37,7 @@ export function segCross(a: XY, b: XY, c: XY, d: XY): { t: number; at: XY } | nu
+   const qx = c.x - a.x;
+   const qy = c.y - a.y;
+   if (den === 0) return null;
++  if ((globalThis as any).process?.env?.SEGFIX === '1' && !(Math.abs(den * 1024) >= 1)) return null;
+   // scaled so the divisor clears ratio's floor whatever the segments' lengths
+   const t = quot((qx * sy - qy * sx) * 1024, den * 1024);
+   const u = quot((qx * ry - qy * rx) * 1024, den * 1024);
+diff --git a/plat/packages/site/src/water/polygons.ts b/plat/packages/site/src/water/polygons.ts
+index 6683a553..40a2b5a7 100644
+--- a/plat/packages/site/src/water/polygons.ts
++++ b/plat/packages/site/src/water/polygons.ts
+@@ -28,7 +28,7 @@
+ import { booleans, buffer, err, ok, type KernelResult, type LatticePoint, type Ring, type Warning } from '@plat/kernel';
+ import type { CmArray, Id, PointCm, WaterBody } from '@plat/model';
+ import { arcLengths, pointAtArc, type XY } from '../hydro/course.js';
+-import { area2, insideRings, lineOf, lp, nearestOnLine, onRing, outerRing, quot, rayHit, ringGap, ringsDist2, segDist2, type Reach } from './geometry.js';
++import { area2, footOn, insideRings, lineOf, lp, nearestOnLine, onRing, outerRing, quot, rayHit, ringGap, ringsDist2, segDist2, type Reach } from './geometry.js';
+ import { ESTUARY_SPLIT_M, SEED_DEPTH_CM, SLIVER_AREA_CM2 } from './params.js';
+ import { cleanRing, clearOf, clearRing, clipToArena, isSimple, mouthRing, offsetRing, RING_CLEAR_CM, ringsApart, snapRing, unitOf, type Cap } from './offset.js';
+ import type { DroppedBody, WaterPart, WaterReach } from './types.js';
+@@ -421,7 +421,9 @@ export function waterPolygons(
+   let covered: Ring[] = [];
+   const earlier: WaterBody[] = [];
+   const split = splitEstuary(bodies, reach, opts.mouth);
+-  const keep = (body: WaterBody, rings: readonly Ring[]): boolean => {
++  const keep = (body: WaterBody, made: readonly Ring[]): boolean => {
++    const cut = SW('NOTIP') ? made : made.map((r) => squareTips(r, reach));
++    const rings = cut.some((r, i) => r !== made[i]) && proveRings(cut, covered) === null ? cut : made;
+     const { parts, lost } = partsWithSeeds(body, rings);
+     if (parts.length === 0) {
+       dropped.push({ id: body.id, reason: 'empty' });
+@@ -482,7 +484,19 @@ export function waterPolygons(
+       warnings.push(...slow.warnings);
+       // the kernel's rings cleaned and proved as the fast ring is (C-0307): a ring the clean cannot make clear is a
+       // refused body, its cause beside the fast ring's in `fallbacks`
+-      const proved = provedRings(slow.value, reach, covered);
++      // LINE 5: the rings with their vertices on the edge first; where they fail, the rings as the overlay left them
++      const edged = slow.value.map((r) => edgeRing(r, frameRing));
++      let proved = provedRings(edged, reach, covered);
++      let plain: Ring[] | string = proved;
++      if (typeof proved === 'string') plain = provedRings(slow.value, reach, covered);
++      if (typeof plain !== 'string') proved = plain;
++      if (typeof proved === 'string') {
++        const m = mendedRings(edged, proved, simple, frameRing, reach, covered) ?? mendedRings(slow.value, plain as string, simple, frameRing, reach, covered);
++        if (m !== null) {
++          fallbacks.push({ id: body.id, why: `the kernel's ring mended: ${m.how}` });
++          proved = m.rings;
++        }
++      }
+       if (typeof proved === 'string') {
+         fallbacks[fallbacks.length - 1] = { id: body.id, why: `${fast}${KERNEL_RING}${proved}` };
+         dropped.push({ id: body.id, reason: 'refused' });
+@@ -558,6 +572,173 @@ export function provedRings(rings: readonly Ring[], reach: Reach, covered: reado
+   return cause === null ? out : `not clear (${cause})`;
+ }
+ 
++/** PROTOTYPE switches (the round has none). */
++const SW = (k: string): boolean => (globalThis as any).process?.env?.[k] === '1';
++
++/** The kernel's rings refused `near-touch` or `meets an earlier body`, mended, or null (the refusal stands as it was). */
++function mendedRings(made: readonly Ring[], cause: string, simple: { pts: LatticePoint[]; half: number[] }, frameRing: Ring[], reach: Reach, covered: readonly Ring[]): { rings: Ring[]; how: string } | null {
++  if (cause !== 'not clear (near-touch)' && cause !== 'not clear (meets an earlier body)') return null;
++  const local = (rings: readonly Ring[]): Ring[] => {
++    const fixed = fixedVertices(reach, covered);
++    const out: Ring[] = [];
++    for (const r of rings) {
++      const c = cleanRing(r, fixed);
++      if (c === null || (area2(r) < 0 && Math.abs(area2(c)) < 2 * SLIVER_AREA_CM2)) continue;
++      const w = covered.length > 0 && !SW('NOWELD') ? dropFolds(weldRing(c, covered, reach), reach) : c;
++      out.push(SW('NOJOG') ? w : dropJogs(w, fixed));
++    }
++    return out;
++  };
++  const a = local(made);
++  const left = proveRings(a, covered);
++  if (left === null) return { rings: a, how: 'jog or shore' };
++  if (left !== 'near-touch' || SW('NONECK')) return null;
++  const half = neckHalf(simple, a);
++  if (half === null) return null;
++  const again = slowRings({ pts: simple.pts, half }, frameRing, covered.slice());
++  if (!again.ok) return null;
++  const b = local(again.value);
++  return proveRings(b, covered) === null ? { rings: b, how: 'neck' } : null;
++}
++
++/** The half-widths with the chain beside every strip of land under RING_CLEAR_CM widened by it, so the buffer closes the strip; null when there is none. */
++function neckHalf(simple: { pts: LatticePoint[]; half: number[] }, rings: readonly Ring[]): number[] | null {
++  const mark = new Uint8Array(simple.pts.length);
++  let any = false;
++  const c2 = RING_CLEAR_CM * RING_CLEAR_CM;
++  for (const r of rings) {
++    const n = r.length;
++    for (let v = 0; v < n; v += 1) {
++      for (let s = 0; s < n; s += 1) {
++        if (s === v || (s + 1) % n === v || s === (v + 1) % n || (s + 2) % n === v) continue;
++        const f = footOn(r[v], r[s], r[(s + 1) % n]);
++        if ((f.x - r[v].x) * (f.x - r[v].x) + (f.y - r[v].y) * (f.y - r[v].y) >= c2) continue;
++        const m = { x: (f.x + r[v].x) * 0.5, y: (f.y + r[v].y) * 0.5 };
++        if (insideRings(rings, m)) continue;
++        any = true;
++        for (let i = 0; i + 1 < simple.pts.length; i += 1) {
++          const d = Math.max(simple.half[i], simple.half[i + 1]) + 2 * RING_CLEAR_CM;
++          if (segDist2(m, simple.pts[i], simple.pts[i + 1]) <= d * d) mark[i] = mark[i + 1] = 1;
++        }
++      }
++    }
++  }
++  return any ? simple.half.map((h, i) => (mark[i] === 1 ? h + RING_CLEAR_CM : h)) : null;
++}
++
++/** How far the kernel's overlay may leave a mouth's vertex off the shore it lies on (cm): attractCm √2, on the lattice. */
++const WELD_CM = 37;
++
++/** A ring with each vertex within WELD_CM of an earlier ring, off it, drawn onto its nearest point there; repeats dropped. */
++export function weldRing(ring: Ring, covered: readonly Ring[], reach: Reach): Ring {
++  const out: LatticePoint[] = [];
++  for (const q of ring) {
++    let best: XY | null = null;
++    let bd = WELD_CM * WELD_CM;
++    if (!onRing(reach, q)) {
++      for (const r of covered) {
++        for (let i = 0; i < r.length; i += 1) {
++          const f = footOn(q, r[i], r[i + 1 === r.length ? 0 : i + 1]);
++          const d = (f.x - q.x) * (f.x - q.x) + (f.y - q.y) * (f.y - q.y);
++          if (d <= bd && (best === null || d < bd)) {
++            bd = d;
++            best = f;
++          }
++        }
++      }
++    }
++    const p = best === null || bd <= FIXED_BAND_CM * FIXED_BAND_CM ? q : lp(best);
++    const last = out[out.length - 1];
++    if (last !== undefined && last.x === p.x && last.y === p.y) continue;
++    out.push(p);
++  }
++  while (out.length > 1 && out[0].x === out[out.length - 1].x && out[0].y === out[out.length - 1].y) out.pop();
++  return out.length >= 3 ? out : ring.slice();
++}
++
++/** A ring with each fold the weld left dropped: a vertex off the arena's edge whose two edges fold back within 30°, on a shore or not. */
++export function dropFolds(ring: Ring, reach: Reach): Ring {
++  const out = ring.slice();
++  for (let i = 0; i < out.length && out.length > 4; i += 1) {
++    const n = out.length;
++    const v = out[i];
++    if (onRing(reach, v)) continue;
++    const a = out[(i + n - 1) % n];
++    const b = out[(i + 1) % n];
++    const ax = a.x - v.x;
++    const ay = a.y - v.y;
++    const bx = b.x - v.x;
++    const by = b.y - v.y;
++    const dot = ax * bx + ay * by;
++    if (!(dot > 0 && dot * dot > 0.75 * (ax * ax + ay * ay) * (bx * bx + by * by))) continue;
++    out.splice(i, 1);
++    i = -1;
++  }
++  return out;
++}
++
++/** A ring with each jog dropped: a vertex whose two neighbours stand within RING_CLEAR_CM of each other's far segment, itself within it of their chord; a fixed vertex stays. */
++export function dropJogs(ring: Ring, fixed: (q: XY) => boolean): Ring {
++  const out = ring.slice();
++  const c2 = RING_CLEAR_CM * RING_CLEAR_CM;
++  for (let i = 0; i < out.length && out.length > 5; i += 1) {
++    const n = out.length;
++    const a = out[i];
++    const m = out[(i + 1) % n];
++    const b = out[(i + 2) % n];
++    const near = segDist2(a, b, out[(i + 3) % n]) < c2 || segDist2(b, out[(i + n - 1) % n], a) < c2;
++    if (!near || fixed(m) || segDist2(m, a, b) > c2) continue;
++    out.splice((i + 1) % n, 1);
++    i = Math.max(-1, i - 3);
++  }
++  return out;
++}
++
++/** tan 1°: the corner bound the skeleton's contract sets for `spine` and `regions` (§3.8). */
++const TIP_TAN = 0.017455064928217585;
++
++/** A grazing tip is cut off where it is this deep (cm). */
++const TIP_CM = 100;
++
++/** A ring with each water tip under 1° between a bank and the arena's edge cut off where it is TIP_CM deep, square to the edge; the same array when there is none. */
++export function squareTips(ring: Ring, reach: Reach): Ring {
++  let out = ring;
++  for (const turned of [false, true]) {
++    let r = turned ? out.slice().reverse() : out;
++    const before = r;
++    for (let i = 0; i < r.length; i += 1) {
++      const n = r.length;
++      const q = r[(i + n - 1) % n];
++      const v = r[i];
++      const p = r[(i + 1) % n];
++      const ax = Math.abs(v.x) === reach.x && q.x === v.x ? 'x' : Math.abs(v.y) === reach.y && q.y === v.y ? 'y' : null;
++      if (ax === null || p[ax] === v[ax]) continue;
++      const ux = q.x - v.x;
++      const uy = q.y - v.y;
++      const wx = p.x - v.x;
++      const wy = p.y - v.y;
++      const dot = ux * wx + uy * wy;
++      if (!(dot > 0 && Math.abs(ux * wy - uy * wx) < TIP_TAN * dot)) continue;
++      const o = ax === 'x' ? 'y' : 'x';
++      let steps = 0;
++      while (steps < n - 3 && Math.abs(r[(i + 1 + steps) % n][ax] - v[ax]) <= TIP_CM) steps += 1;
++      const a = r[(i + steps) % n];
++      const b = r[(i + 1 + steps) % n];
++      const g0 = Math.abs(a[ax] - v[ax]);
++      const g1 = Math.abs(b[ax] - v[ax]);
++      if (g1 <= TIP_CM) continue;
++      const along = Math.round(a[o] + (b[o] - a[o]) * quot(TIP_CM - g0, g1 - g0));
++      if ((along - v[o]) * (q[o] - v[o]) <= 0 || Math.abs(q[o] - along) < TIP_CM || (q[o] - v[o]) * (q[o] - along) <= 0) continue;
++      const foot = { ...v, [o]: along } as LatticePoint;
++      const c = { ...foot, [ax]: v[ax] - Math.sign(v[ax]) * TIP_CM } as LatticePoint;
++      const at = i;
++      r = r.flatMap((z, k) => (k === at ? [foot, c] : (k - at + n) % n <= steps ? [] : [z]));
++    }
++    if (r !== before) out = turned ? r.slice().reverse() : r;
++  }
++  return out;
++}
++
+ /** §3.4's buffer of the simplified chain (round joins and ends), clipped to the arena, less the earlier bodies. */
+ function slowRings(simple: { pts: LatticePoint[]; half: number[] }, frameRing: Ring[], covered: Ring[]): KernelResult<Ring[]> {
+   const warnings: Warning[] = [];
+@@ -574,6 +755,16 @@ function slowRings(simple: { pts: LatticePoint[]; half: number[] }, frameRing: R
+   return ok(diff.value, warnings);
+ }
+ 
++/** A ring with each vertex within WELD_CM of the arena's edge, off it, drawn onto it; repeats dropped. */
++function edgeRing(ring: Ring, frameRing: Ring[]): Ring {
++  if (SW('NOEDGE')) return ring;
++  const X = frameRing[0][2].x;
++  const Y = frameRing[0][2].y;
++  const to = (q: number, lim: number): number => (Math.abs(q) !== lim && lim - Math.abs(q) <= WELD_CM ? Math.sign(q) * lim : q);
++  const out = ring.map((q) => ({ x: to(q.x, X), y: to(q.y, Y) }) as LatticePoint).filter((q, i, a) => i === 0 || q.x !== a[i - 1].x || q.y !== a[i - 1].y);
++  return out.length >= 3 ? out : ring;
++}
++
+ /** The left normal of the direction from a to b. */
+ function leftNormal(a: XY, b: XY): XY | undefined {
+   const u = unit(a, b);

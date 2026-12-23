@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { chainOf, simplifyChain, fastRings, provedRings } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/polygons.ts';
+import { area2, outerRing, segDist2, ringsDist2 } from '/home/user/maps-scratch/fix-wt/plat/packages/site/src/water/geometry.ts';
+import { buffer, booleans } from '/home/user/maps-scratch/fix-wt/plat/packages/kernel/src/index.ts';
+process.env.SEGFIX = '1'; const reach = { x: 400000, y: 400000 };
+for (const id of readFileSync('far.txt', 'utf8').trim().split('\n').slice(0, Number(process.argv[2]))) { const [f, c, s] = id.split(' '); const row = JSON.parse(readFileSync(`cap/${f}-${c}-${Number(s) % 3}.jsonl`, 'utf8').split('\n').find((l) => l.startsWith(`{"f":"${f}","c":"${c}","s":${s},`))!); const b = row.bodies[0]; b.widthProfile = Int32Array.from(b.widthProfile); const ch = chainOf(b, reach, [])!; const p = simplifyChain(ch.pts, ch.half);
+  const F = fastRings(b, p, ch, [b], reach, []) as any[]; const buf: any = buffer([p.pts], p.half, 'round', 'round'); const J: any = booleans('intersection', buf.value, [outerRing(reach)], 'nonzero'); const O: any = provedRings(J.value, reach, []); const A = (r: any) => Math.round(area2(r) / 2e3) / 10;
+  const worst = (P: any[][], Q: any[][]) => { let m = 0, at: any; for (const r of P) for (const q of r) { const d = ringsDist2(Q, q); if (d > m) { m = d; at = q; } } return [Math.round(Math.sqrt(m)), at]; }; const w1 = worst(F, J.value), w2 = worst(J.value, F); const at: any = (w1[0] as number) > (w2[0] as number) ? w1[1] : w2[1];
+  let k = 0, bd = 1e18; for (let i = 0; i + 1 < p.pts.length; i++) { const d = segDist2(at, p.pts[i], p.pts[i + 1]); if (d < bd) { bd = d; k = i; } }
+  console.log(id, 'fast holes', F.slice(1).map(A).join() || '-', '| judge holes', J.value.filter((r: any) => area2(r) < 0).map(A).join() || '-', '| kept holes', typeof O === 'string' ? O : O.slice(1).map(A).join() || '-', '| fast->judge', w1[0], 'judge->fast', w2[0], '| there: course dist', Math.round(Math.sqrt(bd)), 'half', p.half[k], 'edge gap', Math.min(400000 - Math.abs(at.x), 400000 - Math.abs(at.y))); }

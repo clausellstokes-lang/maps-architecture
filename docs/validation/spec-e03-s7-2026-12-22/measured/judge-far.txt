@@ -1,0 +1,6 @@
+The farthest rivers of measured/judge.txt, kernel's ring -> fast ring (probes/far.mts.txt; areas in m2, distances in cm):
+relief-3000 default 776: judge holes -4.5, fast none; the farthest point of the judge lies ON the course (distance 0, half-width 23.6 m): a false islet of the kernel's buffer
+relief-3000 default 184: judge holes -1 and -3.3; on the course (half-width 29.7 m): the same
+relief-3000 default 648: judge hole -2.8; on the course (half-width 19.7 m): the same
+relief-3000 default 142: a fast-ring vertex 13.3 m from the course where the half-width is 30 m: a tight inner bend, the bank cut short by up to 16.8 m
+relief-3000 default 175: 9.9 m of 21.5 m, 11.5 m short;  351: 16.5 of 26.4, 9.9 m;  449: 20.4 of 30, 9.6 m
