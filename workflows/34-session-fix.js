@@ -7,7 +7,7 @@ export const meta = {
   ],
 }
 
-// args: { id, briefs, maxRounds (default 3), from (default 1: the first round's number; a later session round on the same item starts after the earlier one's, J192),
+// args: { id, briefs, buildOnly (J878: true = stop after the build seat; the closing check is another session's, with fromDisk on the bound round), maxRounds (default 3), from (default 1: the first round's number; a later session round on the same item starts after the earlier one's, J192),
 //         seats: { build: { model, effort }, fix: { model, effort }, check: { model, effort } } (J252, the owner on 2026-10-10: the most efficient and effective
 //         combination of models and effort — defaults opus/high (J187), a confirm-only re-check ('recheck') opus/medium (J254); the session sets build to sonnet/low when the first build seat only returns from disk
 //         under the RESUME RULE, and check to fable/high where the verdict is mostly judgment on the bedrock; a further fix round is a real build and uses 'fix') }
@@ -83,6 +83,7 @@ const opts = (label, phase, schema, kind) => { const s = SEAT(kind || (phase ===
 args.build += BUILD_HANDOFF
 let built = await settleBuild(await agent(args.build, opts(LANE.build(FROM), 'Build', BUILD_SCHEMA, 'build')), LANE.build(FROM), 'build')
 if (!built || built.status === 'blocked') return { id: ID, ok: false, why: 'blocked', built }
+if (args.buildOnly) return { id: ID, ok: built.status === 'ready-for-check', buildOnly: true, built } // J878: a leg of a chain; its closing check runs in a session of its own while the next leg is built
 args.check += HANDOFF
 let check = await settle(await agent(args.check, opts(LANE.check(FROM), 'Check', CHECK_SCHEMA)), LANE.check(FROM))
 let round = FROM

@@ -33,6 +33,13 @@ leg launches when the one before it has ENDED, passed or not, unless the prompt 
 explicit go-ahead to run it. The seats wait in four-minute chunks and hand a long wait to the workflow's waiter: you
 neither message a seat nor restart the workflow for it. Tests run at the worker count tools/test_budget.py prints (J819).
 
+**A chain of rounds (J878): BUILDONLY and CHECKONLY.** Where the prompt says BUILDONLY = yes, the args of step 5 get `"buildOnly": true`: the
+workflow ends after the build seat, and the hand-back names the build's status, its LANDED line, its records and what its near tests showed; there is no
+verdict, because the parent starts the closing check in a session of its own while the next round of the chain is built. Where the prompt says CHECKONLY =
+yes, the base commit already holds the finished build: FROMDISK = yes (`"fromDisk": true` on the bound round, step 4), `corepack pnpm landed:verify --
+flow-7 --item <ID>` must print ok, and the workflow goes from the seat that only returns the build from disk to the closing check and, if that fails,
+to its further rounds. In both cases run `corepack pnpm build` before step 5 (a tree restored from a branch has no `dist/`).
+
 **Step 6.** The snapshot loop to NEW runs from right after the launch until the hand-back is sent (one snapshot at once,
 then as the recipe says); it runs across all legs. You are authorised to create and force-push NEW and no other branch.
 
