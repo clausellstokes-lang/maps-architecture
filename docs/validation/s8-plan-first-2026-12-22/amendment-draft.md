@@ -58,7 +58,11 @@ It answers the thirteen drifted blocks of the 240-town run. A block split by its
 
 > A face's draws are keyed by its place in the cutting tree: its parent face's key and which of the two children it is, the cell's own key at the root. A running count is never part of the key.
 
-Today the key is a count shared with lanes and junctions, so one junction more changes every later block of the cell. Ids keep today's addresses.
+Today the key is a count shared with lanes and junctions, so one junction more changes every later block of the cell.
+
+> *§6.3, the derivation unit of S8:* the face of the cell's cutting tree instead of the cell. A block's key is its face's; the lane, the junctions and the portals an accepted cut makes take the face's key as their unit and their place in the cut as the creation index.
+
+Draws and ids move together: with the draws alone moved, 27.8 % of the unchanged blocks would lose their id (rounds.md).
 
 **(d4) §4.6, a block with two pieces of land (Q220).** New sentence:
 

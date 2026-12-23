@@ -7,19 +7,21 @@
 
 | round | what | new files | must be landed first | tonight? |
 |---|---|---|---|---|
-| **M0-a-07 S2** | the loader and the proof of its input | `kernel/src/faces/loadSubdivision.ts` and its tests | nothing | **yes, FIRST** |
-| **M0-a-09 S24** | the exact region of a plain record, without an arena; the closing of necks | `kernel/src/arr/{exactPlain,necks}.ts` and their tests | nothing (it opens no standing file) | **yes** |
-| **M0-b-03 S10** | the district's copy, the landing held against `splitFace`, the proof | `layout/src/infill/plan/{parts,copy,land,proof}.ts` | nothing | **yes, with loan 1** |
+| **M0-a-07 S2** | the kernel's family, 1: the loader and the proof of its input | `kernel/src/faces/loadSubdivision.ts` | nothing | **yes** |
+| **M0-a-07 S3** | the kernel's family, 2: read whole faces into a plain net; cut, land and undo on it; hand over a record | `kernel/src/faces/{net,netLand}.ts` | S2 before its line 3 | **yes, beside S2; lands after it** |
+| **M0-a-09 S24** | the exact region of a plain record, without an arena; the closing of necks | `kernel/src/arr/{exactPlain,necks}.ts` | nothing | **yes** |
+| **M0-b-03 S10** | the layout's side of the net: widths, whole streets, seams, portals | `layout/src/infill/plan/{parts,town}.ts`, `bench/test/plan-first/` | M0-a-07 S3 | after S3 |
 | **M0-b-02 S4** | the planner's inner loops, bit for bit | none: it edits the served `planner.ts`, `sides.ts`; no root moves | M0-b-02 S3 | when S3 has landed |
 | **M0-d-04 S5** | the level digest's upkeep; Q245 | none; no root moves | M0-d-04 S4 (child FD) | after S4 |
-| **M0-b-03 S11** | the ladder on the copy; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; the steadier draws (Q241); a block's second piece of land (Q220); Q119 waits for a ruling | `plan/{ladder,groups,settle,judge}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
-| **M0-b-03 S12** | the write with the stage's records; the commit rung | `plan/{write,commit}.ts` | S11 | no |
-| **M0-b-03 S13** | THE SWITCH, small; the exports; the coverage row (Q257) | none | all of these, with M0-a-08 S6, M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
+| **M0-b-03 S11** | the ladder; groups; the second reading (Q117, the thirteen drift blocks); the judges on scalars; draws and ids by the tree (Q241); a block's second piece of land (Q220); a count for Q119 | `plan/{ladder,groups,settle,judge}.ts` | S10, M0-a-09 S24, **M0-b-03 S9** | no |
+| **M0-b-03 S12** | the write with the stage's records; the commit rung | `plan/{write,commit}.ts` | S11, M0-a-07 S2 | no |
+| **M0-b-03 S13** | THE SWITCH, small; the exports; the coverage row (Q257) | none | all of these, with M0-a-09 S23, S5's switch and the new depths (Q250) | with the one change |
 
-- **No new export while dark (J263).** The dark layout code gets the kernel functions it lacks as one argument, `PlanParts`; the bench tests fill it by path import. I tried such an import: the type check resolves it; the linter did not run in my scratch tree, so that is open.
-- **Exports to rule on once, at the switch:** `loadSubdivision(o: Overlay, record: SubdivisionRecord): KernelResult<SubdivisionLoaded>` (faces/index.ts, and as a write door in facade/kernel.ts, facade/types.ts and tx/types.ts); `exactRegionOfRecord(r: RegionRecord): KernelResult<Ring[]>` and `closeNecks(rings: readonly Ring[]): Ring[]` (arr/index.ts); `placementCandidates`, `inSweptWedge`, `segmentCloserThan`, `segmentsMeet`.
-- **Loans asked of the session:** (1) `plat/bench/test/plan-first/`, a new folder for the pins on towns and stress faces, because a layout test may not import the bench; S10 to S13. It needs its line in bench/manifest.json. (2) One test-side switch in `bentCutFabric.ts` for S11, after M0-b-03 S9. (3) M0-x-05's ladder files for S13.
-- **Record lanes:** S10 opens no file that M0-b-03 S9 (child ES) touches, so the two can be built side by side; their notes files need the session's order of landing.
+- **Why the kernel owns the net, the landing, the proof and the loader:** their oracles are its own, and the first cut of the rounds had the proof written twice, once in each package. One text of attraction and placement stays: the landing CALLS the insertion's functions. What would catch a drift is M0-a-07 S3 line 2's pin, `splitFace` and `connectHole` against the net on 10^4 cuts.
+- **No early export is needed (J263).** The layout's dark code gets the kernel functions as one argument, `PlanParts`; the tests fill it by path import, which the type check resolves and the linter counts as the kernel (precedent: bench/test/scaffold/smoke.test.ts:8).
+- **Names to rule on once, at the switch:** in faces/index.ts `readNet`, `cutNet`, `undoCut`, `recordOf`, `proveSubdivision`, `loadSubdivision` (this one also a write door in facade/kernel.ts, facade/types.ts and tx/types.ts); in arr/index.ts `exactRegionOfRecord`, `closeNecks`; their types. Signatures in the entries. `placementCandidates` and the three others of the last list are no longer needed.
+- **Loans asked of the session:** (1) `plat/bench/test/plan-first/` with its line in bench/manifest.json, both brought by S10. (2) arr/exactPlain.ts and arr/necks.ts added to M0-a-09's owns. (3) One test-side switch in `bentCutFabric.ts` for S11, after M0-b-03 S9. (4) M0-x-05's ladder files for S13.
+- **Record lanes:** S2 and S3 both add a line to the module list of test/faces/source.test.ts; S3 merges it. S10 opens no file that M0-b-03 S9 (child ES) touches.
 - **Plot depths (Q250):** every round reads them from the table. By reading, the prototype holds no depth of its own (it takes `bands` from S8's input and the floors through `blockDepthRange`), so it should run with other cells unedited; I have not run it so. No pin rests on where a wall or a depth stands today. To be looked for again when they move: the towns named in S11 line 3. To be written again: the goldens and roots of S13, and the numbers in this item's older tests.
 - **The engines** of S6's and S5's regions (M0-a-08 S6, child ER; child FA) are not drafted here. M0-a-09 S24 builds on ER's arrangement if it has landed.
 - **Workers wait for M1's pool.** What to carry over: planning a group side by side saves about 0.5 s of a warm city on two real cores and nothing cold; send the three work limits as numbers, not the table; a silent or failed worker must be an error; `proto/pool.ts`.
@@ -70,6 +72,16 @@ junction anywhere, and every later block in the cell gets other numbers.
 On the CITY towns the tree alone passes the bar clearly; on the small towns by its best estimate, with an interval that reaches past the half. The three additions cannot be told from chance and are not proposed. Nearly as many districts still
 change somewhere (172 of 394 against 190); what falls is how far the change spreads. 
 
+**The ids have the same fault, and must move at the same time.** Lanes, junctions and blocks take their ids from the same running count, portals from one of the district. On the same 12 CITY towns, of the blocks that did *not* change:
+
+| | blocks that lose their id |
+|---|---|
+| draws and ids on the count (today) | 3.9 % |
+| draws on the tree, ids left on the count | 27.8 % |
+| **draws and ids on the tree** | **1.4 %** |
+
+(Today's figure is low because most districts either change wholly or not at all.) A face's own key is a hash with its parent's key as the unit, so the ids need no wider index: the lane, its junctions and its portals take the face's key and their place in the cut. Every id of 14 269 blocks is unique. Tried for blocks only; lanes, junctions and portals are S11 line 5's to show. §6.3 needs one sentence.
+
 **The bars.** *Time:* five runs of each in turn, cold: fusion 3 2.88 s with the count and 2.79 s with the tree; integrated 4 3.41 and 3.47 s. Inside the spread of the runs. The load was 1.3 – 2.8, a refuter's session working beside them.
 *Detail,* 240 CITY towns against today's (`tables/steady-240-city.txt`): blocks +0.7 %, lanes +0.6 %, junctions +0.5 %, four-arm junctions +0.3 % [−1.5, 2.1]; the row that falls most is the size of the largest blocks, −1.1 %. No lane is refused. Today's towns carry no count of alleys. Against the same plan with the running
 count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lanes +0.3 %. Two things to watch at the switch: alleys had already −3 % on the smaller sample, and junctions of five or more arms go from 121 to 164 on 240 towns (against the same plan; one row of about seventy, so it may be chance).
@@ -88,7 +100,7 @@ count: sharp bends +0.4 % [−1.2, 2.0], alleys −1.3 % [−3.3, 0.7], back lan
 
 ## Rulings
 
-**Asked now: Q119, what a refused back lane or alley leaves.** Recommended: nothing changes in the one change. Most of the refusals (3 668 of 4 573) hang on the lower plot depth, which moves in the same change; count the courts again on the new depths, then decide (S11 line 7).
+**Ruled: Q119,** nothing changes in the one change; the kinds are counted again on the new depths and decided after (S11 line 7).
 
 **Ruled on 2026-12-23, all as advised:** 1 yes, 2 in the kernel, 3 not taken, 4 judged on 240 CITY towns of the built form before the switch lands, sharp bends over all streets deciding, 5 kept until the census shows 0 uses. As asked:
 

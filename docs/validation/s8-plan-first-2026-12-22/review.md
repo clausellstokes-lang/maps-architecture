@@ -39,3 +39,18 @@ A second fresh agent read the re-cut rounds as their builder would. Its verdict:
 | 9 | smaller contradictions | the d-04 bar split in two; L_ref in the oracle's setting; "whole copy" made to include the arena's content beside the outline. The pool test waits with the workers. The neck rule lives in the kernel (M0-a-09 S24, ruling 2) |
 
 The corrected rounds have not been refuted again.
+
+# The third refuter: the rounds meant to start first (2026-12-23)
+
+| # | finding | what was done |
+|---|---|---|
+| a-07 S2, 1 | a far face does not exist beyond a frame | -1 in the record, proved by one `recordLeftOf` |
+| 2 | the folder's module list is pinned by a standing test | named as the one other file opened |
+| 3 | `insertChain` does not refuse a 25 – 26 cm step, it draws the points together (run) | the line says so; `splitFace` refuses |
+| 4 – 6 | closed error union; counters unpinned; the digest sees no flag, index item or journal | detail tags; two counter pins; `contentPrint` and the index check |
+| 7, S24 1 | the kernel's lint refuses town nouns, an import of `kerb.js` included | said in every kernel entry; S24 writes three small helpers again, held by its pin |
+| S24, 2 – 3 | the record's fields unnamed; the files owned by nobody | named; a loan |
+| S24, 4 – 5 | **`closeNecks` was not determined by its words** | eight rules, tried against the prototype on 164 towns: every neck the same |
+| S24, 6 | "the clause reads 0" contradicts the README | reworded |
+| S10 | the manifest line; the proof needs the ladder's lists | brought by S10; the proof is the kernel's now, the block test S12's |
+| S11, 5 – 6 | `cut.interior` hangs on the block's id; the table holds no lower block area; a dark round edits standing files | draws and ids move together; the square of the lower block depth; that half moved to S13 |

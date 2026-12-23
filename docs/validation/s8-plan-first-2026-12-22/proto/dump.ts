@@ -15,7 +15,7 @@ export function dumpS8(v: S8Output, k: Kernel): Record<string, unknown> {
   return {
     refused: v.infill.report.refused,
     districts: dist, rungs,
-    blocks: v.blocks.map((b, i) => ({ id: b.id, d: b.district, how: v.infill.blockFaces[i].how, interior: b.interior, reach: b.reach, depth: b.depthClass, kerb: flat(v.infill.blockFaces[i].kerb), seeds: flat(v.infill.blockFaces[i].seeds) })),
+    blocks: v.blocks.map((b, i) => ({ id: b.id, tid: (v.infill.blockFaces[i] as any).tid, d: b.district, how: v.infill.blockFaces[i].how, interior: b.interior, reach: b.reach, depth: b.depthClass, kerb: flat(v.infill.blockFaces[i].kerb), seeds: flat(v.infill.blockFaces[i].seeds) })),
     lanes: v.lanes.map((w) => ({ id: w.id, cls: w.class, w: w.width, pts: chainRuns(p, GROUND, { role: 'way', entity: w.id }).map(flat) })),
     portals: v.infill.seams.reduce((s, x) => s + x.portals.length, 0),
     junctions: v.infill.junctions.length,

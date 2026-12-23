@@ -300,7 +300,7 @@ export class Planner {
       if (!cut) { this.warn('W_DEEP_SPINE_REFUSED'); interior = 'court'; this.rungs.push(`deep/refused/${why}`); }
     }
     if (how === 'stop' && faces.length === 1) { const vs: number[] = []; for (const f of [this.w.faces[it.face]]) for (const h of [f.outer, ...f.holes]) for (const g of this.w.walk(h)) vs.push(this.w.org[g]); this.stood.push({ b: this.blocks.length, vs, n: vs.map((v) => this.w.vout[v].length) }); }
-    this.blocks.push({ cell: it.cell, index: it.index, kerb: rings[0] ?? [], how, depthClass, interior, reach: interior === 'court' || interior === 'rear_plots' ? reach : 'open', seeds, depth: it.depth, face: it.face, faces });
+    this.blocks.push({ cell: it.cell, index: it.index, kerb: rings[0] ?? [], how, depthClass, interior, reach: interior === 'court' || interior === 'rear_plots' ? reach : 'open', seeds, depth: it.depth, face: it.face, faces, ...(steady().path ? { tid: addressOf('block', it.hash, this.c.key) } : {}) } as PlanBlock);
     if (it.depth > this.work.recursionDepth) this.work.recursionDepth = it.depth;
   }
   /** The blocks that stopped, with the streets at each corner as they stood then. */
