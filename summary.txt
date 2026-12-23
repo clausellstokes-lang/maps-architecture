@@ -1,0 +1,14 @@
+install rc=0
+run: site 301..350 step 3 workers 3 size city tree a2be00a5e start 2026-12-23T04:50:56Z
+site: 17 chunks, 200 runs, 7 with a refused stage or a bug entry
+  S3 E_SELF_INTERSECT x2: F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBui
+      relief-60 coarse 305; relief-60 coarse 330
+  S5 E_INVARIANT x2: (wall, enceinte:#) branches: a linear role forms simple chains or rings (§# role consistency)
+      relief-3000 default 307; relief-3000 coarse 307
+  S5 E_SELF_INTERSECT x1: F-WALL: the trace touches itself after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBui
+      relief-60 coarse 307
+  S1 E_INVARIANT x1: S# water: the river's ring was refused on the kernel's polygons (the fast ring: offset: a pocket inside a pocket); no further rung — the kernel's ring not clear (near-tou
+      relief-3000 default 317
+  S5 E_INVARIANT x1: water: the trace's side #,# → #,# lies over water or a reservation and is no water gate's course (§# *Water and the waterfront*; N# (#))
+      relief-60 coarse 343
+end 2026-12-23T06:38:58Z
