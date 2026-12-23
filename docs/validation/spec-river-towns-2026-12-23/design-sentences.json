@@ -1,6 +1,6 @@
 {
  "file": "docs/ARCHITECTURE.md",
- "at": "b44bf118",
+ "at": "c35e6d36",
  "edits": [
   {
    "place": "§1.1, row CITY",
@@ -11,7 +11,7 @@
   {
    "place": "§4.2 S2, Stages and the walled share, CITY",
    "old": "**CITY** 3 — inner walled 0.55, outer walled 0.33, ribbon 0.12;",
-   "new": "**CITY** 3 or 2 — walled 0.88, ribbon 0.12: in `oneWallShare` of the cities (a third; our own estimate, no\nsource counts it for large towns) one wall holds all of the walled share, as at TOWN; in the others the walled land has\ngrown by a factor `g` between the first wall and the second, `g` uniform in `wallGrowth` ([2, 5]), so the inner stage\nholds 0.88 ÷ `g` and the outer the rest (where an old town built a new wall most of the way round, the walled land mostly\ngrew two to five times, about three being typical; docs/validation/wall-rings-2026-12-23);",
+   "new": "**CITY** 3 or 2 — walled 0.88, ribbon 0.12: in `oneWallShare` of the cities (a third; our own estimate, no\nsource counts it for large towns) one wall holds all of the walled share, as at TOWN; in the others the walled land has\ngrown by a factor `g` between the first wall and the second, `g` uniform in `wallGrowth` ([2, 5]), so the inner stage\nholds 0.88 ÷ `g` and the outer the rest (of 31 new walls that ran round all or most of an old town\n18 held two to five times the land of the wall before and 11 more than that; the middle was four times, for all 64 steps\ncounted three; docs/validation/wall-rings-2026-12-23);",
    "lands_with": "the rings (Q293), with the switch"
   },
   {
