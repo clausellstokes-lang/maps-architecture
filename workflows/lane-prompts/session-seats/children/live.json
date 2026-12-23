@@ -205,7 +205,8 @@
    "lanes": [
     "build/M0-a-05-fix-s18",
     "check/M0-a-05-close-s18"
-   ]
+   ],
+   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; closing check, 206 of 269 jobs done, its chain runs on; wip/child-a05s18 @ 6c045f3f"
   },
   {
    "letter": "EW",
@@ -428,7 +429,7 @@
    "round": "SPEC: all subjects handed back, K whole at 87e670ae (12:33Z); its trial tree and scripts may be asked again at the chain's end",
    "lanes": [],
    "silent_minutes": 120,
-   "state": "rests: nothing runs"
+   "state": "rests as a seat; its machine hunts rare towns with the whole new form over the pause (findings.txt on wip/child-river-towns-runs)"
   },
   {
    "letter": "FT",
@@ -519,11 +520,12 @@
    "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
    "branch": "wip/child-e02s6",
    "created": "2026-12-23T02:40Z",
-   "round": "leg 2, IN ITS CLOSING CHECK since 11:00Z: M0-e-02 S6 (a river's width grows gently where a larger arm drains in; one line; bound 83ae43dd on the tree of its own M0-e-03 S7; checker fable; a further round is s7); leg 1, M0-e-03 S7, PASSED (270529a8 on wip/child-e03s7b); both land with the one change",
+   "round": "both legs handed back: M0-e-03 S7 PASS (270529a8, wip/child-e03s7b) and M0-e-02 S6 PASS (cab35db1, wip/child-e02s6)",
    "lanes": [
     "build/M0-e-02-fix-s6",
     "check/M0-e-02-close-s6"
-   ]
+   ],
+   "state": "rests: both wait for the one change"
   },
   {
    "letter": "FZ",
@@ -554,7 +556,8 @@
    "lanes": [
     "build/M0-b-03-fix-s11",
     "check/M0-b-03-close-s11"
-   ]
+   ],
+   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; closing check begun, wip/child-b03s11 @ b7034d75, the checker's chain runs on"
   },
   {
    "letter": "GC",
@@ -579,7 +582,8 @@
     "check/M0-c-01-close-s7",
     "build/M0-c-02-fix-s8",
     "check/M0-c-02-close-s8"
-   ]
+   ],
+   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; leg 2 built whole (nine lines, 51 of 51 mutants red), the census and the sweep run on; wip/child-c02s8 @ c0c95532"
   },
   {
    "letter": "GE",
@@ -590,7 +594,8 @@
    "lanes": [
     "build/M0-c-02-fix-s9",
     "check/M0-c-02-close-s9"
-   ]
+   ],
+   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; BUILD LANDED 12:55Z, its closing check begins after the reset; wip/child-c02s9d @ a462c659, nothing runs"
   },
   {
    "letter": "GG",
@@ -613,7 +618,8 @@
    "lanes": [
     "build/M0-a-06-fix-s14",
     "check/M0-a-06-close-s14"
-   ]
+   ],
+   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; closing check begun at 12:44Z, wip/child-a06s14 @ 57f760b0, nothing runs"
   },
   {
    "letter": "GH",
@@ -622,7 +628,7 @@
    "created": "2026-12-23T08:05Z",
    "round": "READER: all three tasks handed back 12:45Z (3caeb3a4): seams-7, seams-4b (the share outside 0.05 to 0.30, the wealth ramp's reach), LINE 3 of M0-c-04 S10 built from its text",
    "lanes": [],
-   "state": "rests: nothing runs; asked again when the switch is laid"
+   "state": "rests as a seat; its machine completes the list of named towns for the rings' switch over the pause (named.txt on wip/child-wall-reader-runs)"
   },
   {
    "letter": "GI",
@@ -631,7 +637,7 @@
    "created": "2026-12-23T08:38Z",
    "round": "READER, done @ d1543517 (docs/validation/read-a05-rounds-2026-12-23/): M0-a-05 S21 and S22, M0-a-06 S13 with M0-a-13 S4, and the order of M0-a-07 S5",
    "lanes": [],
-   "state": "rests since 11:11Z: archived when M0-a-05 S18 has landed with its source unchanged; else it reads S21 and S22 again"
+   "state": "rests as a seat; its machine runs the near tests on its prototype over the pause (named.txt on wip/child-kernel-reader-runs); archived when M0-a-05 S18 has landed"
   },
   {
    "letter": "GJ",
@@ -653,7 +659,8 @@
    "lanes": [
     "build/M0-c-03-fix-s6",
     "check/M0-c-03-close-s6"
-   ]
+   ],
+   "state": "rests: the allowance reads 98 % (12:54Z); starts again after 2026-12-25 09:00Z with the same arguments; build, wip/child-c03s6 @ 9ef3dbb1, all runs done, three declared reds to be judged"
   }
  ],
  "runs": [
@@ -883,7 +890,7 @@
    "name": "G21",
    "session": "session_01FE9mExKLxXovmGjjz9ApyC",
    "what": "gate main7-p1of3 @ f5194b3e (landings 123 to 129 with session/wall-seams-1 and -2)",
-   "state": "running since 10:29Z: lint, scan, build, verify and NEAR done (two trim tests of Q296, two of selection.test.ts cured since by a373bd0e), RELATED running"
+   "state": "running since 10:29Z: all done but the FULL-ONLY tests, declared reds only; the script pushes its summary itself"
   },
   {
    "name": "G22",
