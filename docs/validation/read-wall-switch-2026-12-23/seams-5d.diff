@@ -1,5 +1,5 @@
 diff --git a/plat/packages/tables/data/ways.json b/plat/packages/tables/data/ways.json
-index 2cd3c730..92662b74 100644
+index 2cd3c730..620edfc1 100644
 --- a/plat/packages/tables/data/ways.json
 +++ b/plat/packages/tables/data/ways.json
 @@ -48,7 +48,12 @@
@@ -8,7 +8,7 @@ index 2cd3c730..92662b74 100644
        "chaikinPasses": {"value": 2, "unit": "count", "provenance": "architecture 2026-09-25", "calibratable": false},
 -      "kSlope": {"value": 100, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"}
 +      "kSlope": {"value": 100, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "M0-s-02 pick: the design names this table value without giving it (C-0158, lane build/M0-s-02)"},
-+      "grainAcross": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how much dearer a way across the older field lines is than one along them (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
++      "grainAcross": {"value": 1, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how much dearer a way across the older field lines is than one along them, within [0, 1]: 1 + k sin² of the angle to the furlong is convex in the direction up to k = 1; above it a road across the furlongs is cheaper as a zigzag (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
 +      "grainFurlongM": {"value": 250, "unit": "m", "provenance": "own", "calibratable": false, "note": "the size of a furlong, the ground of one direction (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
 +      "grainTurnM": {"value": 3600, "unit": "m", "provenance": "own", "calibratable": false, "note": "the reach over which the furlongs' direction turns (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
 +      "groundVary": {"value": 0.3, "unit": "ratio", "provenance": "own", "calibratable": true, "note": "how far good and poor building ground part, the exponent's half swing (docs/validation/spec-river-towns-2026-12-23/F, 2026-12-23)"},
@@ -16,6 +16,44 @@ index 2cd3c730..92662b74 100644
      }
    }
  }
+diff --git a/plat/packages/tables/src/loader/table.ts b/plat/packages/tables/src/loader/table.ts
+index b3ffc37d..1aebde0d 100644
+--- a/plat/packages/tables/src/loader/table.ts
++++ b/plat/packages/tables/src/loader/table.ts
+@@ -44,6 +44,24 @@ const TOP_FIELDS: ReadonlySet<string> = new Set(['table', 'version', 'section',
+ /** A row key: a stable key that may also begin with a digit. */
+ const ROW_KEY = /^[A-Za-z0-9][A-Za-z0-9_.\-]*$/;
+ 
++/** The number cells a table takes within bounds only, by `table/row/cell`, each with its reason. */
++const BOUNDS: Readonly<Record<string, { readonly lo: number; readonly hi: number; readonly why: string }>> = {
++  'ways/graph/grainAcross': {
++    lo: 0,
++    hi: 1,
++    why: '1 + k sin² of the angle to the furlong is convex in the direction up to k = 1; above it a road across the furlongs is cheaper as a zigzag',
++  },
++};
++
++/** The bound a cell's value, or a preset's, breaks: its reason, or null. */
++function boundIssue(key: string, raw: unknown): string | null {
++  const b = Object.hasOwn(BOUNDS, key) ? BOUNDS[key] : undefined;
++  if (b === undefined || !isRecord(raw)) return null;
++  const presets = isRecord(raw.presets) ? Object.values(raw.presets).map((p) => (isRecord(p) ? p.value : undefined)) : [];
++  const out = [raw.value, ...presets].find((v) => typeof v === 'number' && !(v >= b.lo && v <= b.hi));
++  return out === undefined ? null : `${String(out)} lies outside [${String(b.lo)}, ${String(b.hi)}]: ${b.why}`;
++}
++
+ /** Every issue of one raw table file (none: it loads). */
+ export function checkTable(id: string, raw: unknown): TableIssue[] {
+   const issues: TableIssue[] = [];
+@@ -75,6 +93,8 @@ export function checkTable(id: string, raw: unknown): TableIssue[] {
+     for (const ck of sortedKeys(row)) {
+       if (!STABLE_KEY.test(ck)) issue(`cell key '${ck}' is not a stable key`, rk, ck);
+       issues.push(...checkCell(row[ck], { table: id, row: rk, cell: ck }));
++      const bound = boundIssue(`${id}/${rk}/${ck}`, row[ck]);
++      if (bound !== null) issue(bound, rk, ck);
+     }
+   }
+   return issues;
 diff --git a/plat/packages/tables/test/data/calibratable-census.json b/plat/packages/tables/test/data/calibratable-census.json
 index 7985631a..23df8b4d 100644
 --- a/plat/packages/tables/test/data/calibratable-census.json
@@ -50,7 +88,7 @@ index f34e1f97..9a606714 100644
  
    it("past a table's golden version a hand-over may add a calibratable cell and never lose one; at it the snapshot is exact (N2)", () => {
 diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
-index ff8fdeed..710f4311 100644
+index ff8fdeed..4ab42eda 100644
 --- a/plat/packages/tables/test/data/golden.json
 +++ b/plat/packages/tables/test/data/golden.json
 @@ -17,7 +17,7 @@
@@ -58,7 +96,32 @@ index ff8fdeed..710f4311 100644
    "ways.json": {
      "version": 1,
 -    "sha256": "eabc022b72476f70e2acf110a44d6e73141deec51535911c810d77de938c1d26"
-+    "sha256": "07eb3939f04b1466c5ba5fca3ddc15a3a9c9de308c76d12d8902343dfa94d21e"
++    "sha256": "ae284c61111dcae6d9b8f07c6c0c53250f728a5ef9edf6d914cbd0c9165035f0"
    },
    "cut.json": {
      "version": 1,
+diff --git a/plat/packages/tables/test/loader/loader.test.ts b/plat/packages/tables/test/loader/loader.test.ts
+index 6cd67ac1..4a0b5fed 100644
+--- a/plat/packages/tables/test/loader/loader.test.ts
++++ b/plat/packages/tables/test/loader/loader.test.ts
+@@ -55,6 +55,20 @@ describe('every shipped table loads', () => {
+ });
+ 
+ describe('a malformed table file is refused, naming where', () => {
++  it('ways.json takes a strength of the grain from 0 to 1 and no other, as its value or a preset, with the reason', () => {
++    const at = (value: number, preset?: number): unknown => {
++      const raw = deepCopy(TABLE_SOURCES.ways) as unknown as { rows: { graph: { grainAcross: Record<string, unknown> } } };
++      const c = raw.rows.graph.grainAcross;
++      c.value = value;
++      if (preset !== undefined) c.presets = { MFCG: { value: preset, provenance: 'own' } };
++      return raw;
++    };
++    for (const v of [0, 0.5, 1]) expect(parseTable('ways', at(v)).num('graph', 'grainAcross')).toBe(v);
++    for (const raw of [at(1.01), at(1.5), at(-0.1), at(1, 1.5)]) {
++      expect(checkTable('ways', raw)).toMatchObject([{ table: 'ways', row: 'graph', cell: 'grainAcross', reason: expect.stringMatching(/outside \[0, 1\]: .*zigzag/) as unknown }]);
++    }
++  });
++
+   const cases: [string, (raw: Record<string, unknown>) => void, string][] = [
+     ['a file naming another table', (r) => (r.table = 'u'), "the file names table 'u', not 't'"],
+     ['version 0', (r) => (r.version = 0), 'version must be a positive integer'],
