@@ -1,0 +1,76 @@
+
+== A30k15 flat: 30 towns, 0 refused
+   detour   1.12 (1.09-1.16)
+   swing    0.13 (0.11-0.16)
+   through  1.10 (1.07-1.13)
+   round    0.83 (0.78-0.87)
+   long     1.43 (1.28-1.72)
+   off      0.18 (0.09-0.26)
+   order    0.08 (0.06-0.11)
+   worst    1.42 (1.32-1.61)
+   T        0.99 (0.98-1.00)
+   axis     country 0.33, in town 0.27
+   gap      middle 313.00 (283.00-343.00)  least 128
+   walls 51  gates 338  one-walled 9
+   S3 ms    3057.50 (2889.75-4048.25)  most 6200
+
+== A40 flat: 30 towns, 0 refused
+   detour   1.09 (1.07-1.12)
+   swing    0.12 (0.10-0.13)
+   through  1.10 (1.07-1.13)
+   round    0.84 (0.81-0.88)
+   long     1.28 (1.15-1.66)
+   off      0.25 (0.15-0.35)
+   order    0.08 (0.06-0.12)
+   worst    1.44 (1.19-1.61)
+   T        0.98 (0.98-0.99)
+   axis     country 0.35, in town 0.27
+   gap      middle 336.00 (286.00-361.00)  least 110
+   walls 51  gates 338  one-walled 9
+   S3 ms    3025.50 (2775.25-3940.75)  most 4403
+
+== A40k15 flat: 30 towns, 0 refused
+   detour   1.12 (1.08-1.17)
+   swing    0.13 (0.11-0.18)
+   through  1.12 (1.09-1.15)
+   round    0.82 (0.78-0.87)
+   long     1.45 (1.18-1.69)
+   off      0.21 (0.13-0.39)
+   order    0.07 (0.05-0.09)
+   worst    1.46 (1.33-1.82)
+   T        0.99 (0.98-0.99)
+   axis     country 0.34, in town 0.30
+   gap      middle 308.00 (269.00-334.00)  least 110
+   walls 51  gates 338  one-walled 9
+   S3 ms    3405.00 (3055.00-4292.25)  most 6287
+
+== A50 flat: 30 towns, 0 refused
+   detour   1.09 (1.07-1.14)
+   swing    0.12 (0.09-0.15)
+   through  1.09 (1.07-1.12)
+   round    0.84 (0.79-0.88)
+   long     1.33 (1.19-1.59)
+   off      0.30 (0.17-0.40)
+   order    0.09 (0.07-0.11)
+   worst    1.54 (1.26-1.91)
+   T        0.98 (0.98-0.99)
+   axis     country 0.36, in town 0.29
+   gap      middle 317.00 (270.00-354.00)  least 97
+   walls 51  gates 338  one-walled 9
+   S3 ms    3151.50 (2828.00-4253.25)  most 5281
+
+== Z flat: 30 towns, 0 refused
+   detour   1.09 (1.06-1.12)
+   swing    0.12 (0.09-0.13)
+   through  1.10 (1.07-1.15)
+   round    0.86 (0.82-0.88)
+   long     1.31 (1.12-1.46)
+   off      0.22 (0.15-0.29)
+   order    0.08 (0.05-0.10)
+   worst    1.35 (1.22-1.53)
+   T        0.98 (0.96-0.99)
+   axis     country 0.34, in town 0.28
+   gap      middle 329.00 (293.00-363.00)  least 128
+   walls 51  gates 338  one-walled 9
+   S3 ms    2987.50 (2895.75-4249.75)  most 4819
+   street off a gate: 1 towns: flat 6 1
