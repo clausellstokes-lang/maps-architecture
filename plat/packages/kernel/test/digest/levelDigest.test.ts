@@ -5,7 +5,7 @@
 // coarser level's digest exactly; no digest depends on slots. Round s1 (N-56 (5), C-0305): the maintained state is keyed
 // on the arena's (restore generation, version), so a savepoint put back across committed batches never leaves a state
 // that reads current again once the version comes back. Round s4 (Q227): no maintained state is built, attached or served
-// while a batch is open on the arena (the last describe).
+// while a batch is open on the arena. Round s5 (C-0569): the update works on slots, and a held view follows the state.
 import { describe, expect, it } from 'vitest';
 import { createPlat, debugAssertions, faceWalk, facesOfOwner, handleOf, isFaceLive, setDebugAssertions, type Plat } from '../../src/arena/index.js';
 import {
@@ -21,11 +21,13 @@ import {
 } from '../../src/digest/index.js';
 import { FACE_KIND_RESIDUE } from '../../src/faces/index.js';
 import type { Hash128 } from '../../src/hash/index.js';
+import { attachIndex } from '../../src/index/index.js';
 import { insertChain } from '../../src/insert/index.js';
 import { removeEdges, restoreGeneration, restoreSavepoint, setOwner, takeSavepoint, tx, type CommitRecord, type DirtySet, type Overlay, type TxEnv } from '../../src/tx/index.js';
 import type { Level } from '../../src/types/index.js';
 import { ALONG_MIX, DEFAULT_MIX, randomBatch, rng, type Live, type Mix } from '../tx/fuzzgen.js';
 import { bits, commit, framed, must, pt, S6, spec, vertexAtPoint } from '../tx/support.js';
+import { cutLane, streetArena as laneArena } from './lanes.js';
 
 const ENV: TxEnv = { onCommit: updateLevelDigests };
 const LV: Level[] = [0, 1, 2, 3, 4];
@@ -740,5 +742,217 @@ describe('Q227: no maintained state is built, attached or served while a batch i
       return DONE;
     }, {}, ENV);
     expect(all(a)).toEqual(all(b));
+  });
+});
+
+// The update's loops work on slots (round s5, line 1): a slot freed and taken again within one batch is one dirty slot.
+describe('the update on slots: many operations in one batch, slots freed and taken again (C-0569)', () => {
+  const DONE = { ok: true as const, value: null, warnings: [] };
+  const way = (o: Overlay, id: string, a: [number, number], b: [number, number]): void => {
+    must(insertChain(o, [pt(...a), pt(...b)], [{ role: 'way', entity: id }], 'mandatory'));
+  };
+  const read = (p: Plat, f: number) => faceWalk(p, 1, f)[0];
+
+  /** A street along y = 2000 and way:a up to it at x = 2000: three L1 faces, each owned by its own district. */
+  function threeFaces(): { p: Plat; last: () => { dirty: DirtySet; record: CommitRecord }; env: TxEnv } {
+    let seen: { dirty: DirtySet; record: CommitRecord } | null = null;
+    const env: TxEnv = {
+      onCommit: (q, dirty, record) => {
+        seen = { dirty, record };
+        updateLevelDigests(q, dirty, record);
+      },
+    };
+    const p = framed();
+    attachLevelDigests(p);
+    commit(p, 1, (o) => (way(o, 'way:w', [0, 2000], [4000, 2000]), DONE), {}, env);
+    commit(p, 1, (o) => (way(o, 'way:a', [2000, 0], [2000, 2000]), DONE), {}, env);
+    for (let f = 0; f < 3; f++) commit(p, 1, (o) => setOwner(o, [f], `district:${f}`), { stage: S6, rederivesFrom: S6 }, env);
+    expect(all(p)).toEqual(fresh(p));
+    return { p, env, last: () => seen as unknown as { dirty: DirtySet; record: CommitRecord } };
+  }
+
+  /** Later commits beside the place the batch wrote: a registration left on a slot, or missing from one, would show here. */
+  function goesOn(p: Plat, env: TxEnv): void {
+    const steps: [Level, (o: Overlay) => void][] = [
+      [1, (o) => way(o, 'way:z', [3300, 0], [3300, 4000])],
+      [3, (o) => must(insertChain(o, [pt(1000, 700), pt(1000, 2000)], [{ role: 'plot_line', entity: 'plot:1' }], 'mandatory'))],
+      [2, (o) => must(insertChain(o, [pt(1015, 3000), pt(1015, 2010)], [{ role: 'kerb', entity: 'lane:1' }], 'mandatory'))],
+      [2, (o) => must(removeEdges(o, { role: 'kerb', entity: 'lane:1' }))],
+      [1, (o) => must(removeEdges(o, { role: 'way', entity: 'way:z' }))],
+    ];
+    for (const [level, op] of steps) {
+      commit(p, level, (o) => (op(o), DONE), {}, env);
+      expect(all(p)).toEqual(fresh(p));
+    }
+    expect(levelDigestBuilds(p)).toBe(1);
+  }
+
+  it('a face removed and made again within one batch, on the very slots it was read from: its item is read again, not kept', () => {
+    const { p, env, last } = threeFaces();
+    const slots = (f: number): number[] => read(p, f).map((h) => h >> 1).sort((a, b) => a - b);
+    const before = [0, 1, 2].map(slots);
+    const digests = all(p);
+    commit(p, 1, (o) => {
+      must(removeEdges(o, { role: 'way', entity: 'way:a' }));
+      expect([0, 1, 2].filter((f) => isFaceLive(p, 1, f))).toHaveLength(2);
+      way(o, 'way:a', [2600, 0], [2600, 2000]);
+      return DONE;
+    }, {}, env);
+    // The batch freed one face record and took its slot again: the record lists it as changed, neither created nor removed;
+    // the face west of way:a stands on the same pair slots as before it, 6 m wider.
+    expect(last().record.faces[0].created).toEqual([]);
+    expect(last().record.faces[0].removed).toEqual([]);
+    expect(last().record.faces[0].changed.slice().sort()).toEqual([0, 1, 2]);
+    expect([0, 1, 2].some((f) => slots(f).join() === before[f].join())).toBe(true);
+    expect(all(p)).toEqual(fresh(p));
+    expect(all(p)[1]).not.toBe(digests[1]);
+    expect(changedEntities(p, p.version)).toEqual(['district:0', 'district:1', 'district:2', 'way:a', 'way:w']);
+    // And back, in one batch again.
+    commit(p, 1, (o) => {
+      must(removeEdges(o, { role: 'way', entity: 'way:a' }));
+      way(o, 'way:a', [2000, 0], [2000, 2000]);
+      return DONE;
+    }, {}, env);
+    expect(all(p)).toEqual(fresh(p));
+    goesOn(p, env);
+  });
+
+  it('a face removed and its slot taken by a face elsewhere within one batch: the item follows the slot, its old readers let go', () => {
+    const { p, env, last } = threeFaces();
+    commit(p, 1, (o) => {
+      must(removeEdges(o, { role: 'way', entity: 'way:a' }));
+      way(o, 'way:c', [1500, 2000], [1500, 4000]);
+      return DONE;
+    }, {}, env);
+    expect(last().record.faces[0].created).toEqual([]);
+    expect(last().record.faces[0].removed).toEqual([]);
+    // Two faces of the three now lie north of the street, where one lay.
+    const north = [0, 1, 2].filter((f) => read(p, f).some((h) => p.vertices.y[p.halfEdges.origin[h]] === 4000));
+    expect(north).toHaveLength(2);
+    expect(all(p)).toEqual(fresh(p));
+    expect(changedEntities(p, p.version)).toContain('way:c');
+    expect(changedEntities(p, p.version)).toContain('way:a');
+    for (const d of [0, 1, 2]) expect(hex(levelDigests(p).ref({ owner: `district:${d}`, level: 1 }))).toBe(hex(freshLevelDigests(p).ref({ owner: `district:${d}`, level: 1 })));
+    goesOn(p, env);
+  });
+
+  for (let seed = 1; seed <= 12; seed++) {
+    it(`fuzz seed ${seed}: batches of up to five operations of one level equal the recomputation at every level`, () => {
+      const r = rng(seed * 104_729);
+      const p = framed();
+      attachLevelDigests(p);
+      let live: Live = { ways: [], kerbs: [], next: 0 };
+      let operations = 0;
+      let committed = 0;
+      for (let step = 0; step < 16; step++) {
+        const before: Live = { ways: live.ways.slice(), kerbs: live.kerbs.slice(), next: live.next };
+        const level: Level = r() < 0.7 ? 1 : 2;
+        const n = 1 + Math.floor(r() * 5);
+        const res = tx(p, spec(level, { rederivesFrom: 0 as never }), (o) => {
+          for (let k = 0; k < n; k++) {
+            const b = randomBatch(p, live, r, seed % 2 === 0 ? DEFAULT_MIX : ALONG_MIX);
+            if (b.level !== level) continue;
+            const x = b.fn(o);
+            if (!x.ok) return x;
+            operations++;
+          }
+          return DONE;
+        }, ENV);
+        if (!res.ok) live = before;
+        else if (res.value.record !== null) committed++;
+        expect(all(p), `seed ${seed} step ${step}`).toEqual(fresh(p));
+        expect(levelDigestBuilds(p)).toBe(1);
+      }
+      expect(committed).toBeGreaterThan(0);
+      expect(operations).toBeGreaterThan(committed);
+    }, 120_000);
+  }
+
+  it('a closed chain with no vertex of its level reads from its lowest-then-leftmost point, wherever its slots start', () => {
+    // The frame's L0 ring laid from each corner; then every vertex written finer than L0 in place, so the margin's one run
+    // closes on itself with no vertex to break it. (No lawful arena holds such a ring: the reading is total all the same.)
+    const laid = [0, 1, 2, 3].map((from) => {
+      const corners = [pt(0, 0), pt(4000, 0), pt(4000, 4000), pt(0, 4000)];
+      const p = createPlat({ layer: 'ground', part: 0 }, framed().frame);
+      attachIndex(p, { gridCellCm: [800, 400, 200, 100, 50] });
+      commit(p, 0, (o) => insertChain(o, [...corners.slice(from), ...corners.slice(0, from)], [{ role: 'margin', entity: 'terrain:1' }], 'mandatory', { closed: true }));
+      const open = hex(freshLevelDigests(p).ref({ role: 'margin', entity: 'terrain:1' }));
+      for (let v = 0; v < p.slots.vertex.top; v++) p.vertices.level[v] = 4;
+      return { open, closed: hex(freshLevelDigests(p).ref({ role: 'margin', entity: 'terrain:1' })) };
+    });
+    expect(new Set(laid.map((x) => x.open)).size).toBe(1);
+    expect(new Set(laid.map((x) => x.closed)).size).toBe(1);
+    expect(laid[0].closed).not.toBe(laid[0].open);
+  });
+
+  it('200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other\'s', () => {
+    const one = laneArena(ENV);
+    const many = laneArena(ENV);
+    attachLevelDigests(one.p);
+    attachLevelDigests(many.p);
+    commit(one.p, 1, (o) => {
+      for (let i = 0; i < 200; i++) cutLane(o, one.p, one.faces, i);
+      return DONE;
+    }, { workLimit: 1e9 }, ENV);
+    for (let i = 0; i < 200; i++) {
+      commit(many.p, 1, (o) => (cutLane(o, many.p, many.faces, i), DONE), { workLimit: 1e9 }, ENV);
+      if (i % 20 === 0) expect(all(many.p), `lane ${i}`).toEqual(fresh(many.p));
+    }
+    expect(one.faces).toHaveLength(204);
+    expect(all(one.p)).toEqual(fresh(one.p));
+    expect(all(many.p)).toEqual(fresh(many.p));
+    expect(all(many.p)).toEqual(all(one.p));
+    expect(changedEntities(one.p, one.p.version)).toHaveLength(206);
+    expect(levelDigestBuilds(one.p)).toBe(1);
+    expect(levelDigestBuilds(many.p)).toBe(1);
+  }, 120_000);
+});
+
+// Round s5, line 2 (b): the view holds no state; it asks for the current one at each read (N-s4c-3).
+describe('a maintained view held across a rebuild answers of the arena as it stands (C-0569)', () => {
+  /** Everything the view answers, against a fresh view's answers taken now. */
+  function answersNow(p: Plat, view: ReturnType<typeof levelDigests>): void {
+    const now = freshLevelDigests(p);
+    for (const n of LV) expect(hex(view.level(n)), `L${n}`).toBe(hex(recomputeLevelDigest(p, n)));
+    for (const ref of [DISTRICT, WAY, { role: 'way', entity: 'way:2' }]) expect(hex(view.ref(ref)), JSON.stringify(ref)).toBe(hex(now.ref(ref)));
+  }
+  const second = (o: Overlay) => insertChain(o, [pt(1000, 0), pt(1000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory');
+
+  it('a commit made without the listener: the held view\'s next read rebuilds, and is counted once', () => {
+    const p = streetArena(2000);
+    const view = levelDigests(p);
+    const before = hex(view.level(1));
+    commit(p, 1, second);
+    expect(hex(view.level(1))).not.toBe(before);
+    answersNow(p, view);
+    expect(levelDigestBuilds(p)).toBe(2);
+    // Maintained from the rebuilt state on, the view still held.
+    commit(p, 1, (o) => insertChain(o, [pt(3000, 0), pt(3000, 4000)], [{ role: 'way', entity: 'way:3' }], 'mandatory'), {}, ENV);
+    answersNow(p, view);
+    expect(levelDigestBuilds(p)).toBe(2);
+  });
+
+  it('a savepoint put back over a committed batch: the held view never tells the rolled-back content, whichever of its reads comes first', () => {
+    for (const first of ['level', 'ref'] as const) {
+      const p = streetArena(2000);
+      const image = takeSavepoint(p);
+      commit(p, 1, second, {}, ENV);
+      const view = levelDigests(p);
+      const gone = { level: hex(view.level(1)), ref: hex(view.ref({ role: 'way', entity: 'way:2' })) };
+      restoreSavepoint(image);
+      if (first === 'level') expect(hex(view.level(1))).not.toBe(gone.level);
+      else expect(hex(view.ref({ role: 'way', entity: 'way:2' }))).not.toBe(gone.ref);
+      answersNow(p, view);
+      expect(levelDigestBuilds(p)).toBe(2);
+    }
+  });
+
+  it('a state attached anew: the held view answers of it', () => {
+    const p = streetArena(2000);
+    const view = levelDigests(p);
+    commit(p, 1, second);
+    attachLevelDigests(p);
+    answersNow(p, view);
+    expect(levelDigestBuilds(p)).toBe(1);
   });
 });

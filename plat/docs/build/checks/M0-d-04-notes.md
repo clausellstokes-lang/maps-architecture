@@ -522,3 +522,216 @@ of 2026-12-22 and none this round's — no failure message of the chain names th
 ×2); `bench/test/site/summary.test.ts`'s canary (relief-60 coarse seed 46, received `4c9647bf…`; J772 (7), not re-run);
 Q210's one-door scan of `packages/site/test/terrain/range.test.ts` (three hits). The seed-dependent ones (Q191 / Q206,
 Q211 / Q212, Q226) did not fall at this seed. Handling: none here; their own rounds.
+
+## Hardening round S5 (lane `build/M0-d-04-fix-s5`, 2026-12-23; choices C-0569) — the builder's outcome on its two lines
+
+Line 1: the level digest's upkeep is 13 to 19 % of S8 in the plan-first form. Line 2: what S4 left of Q245. The base is the
+main line with S4. Of the plan-first folder `docs/validation/s8-plan-first-2026-12-22/` only its `README.md` and files of
+its `proto/` were opened. No root moves.
+
+### Line 1 — the profile on the base, and the form taken
+
+The hand arena (`packages/kernel/test/digest/lanes.ts`): an L0 frame, two crossing L1 streets, 200 bent L1 lanes, each cut
+by `splitFace` across the largest face (204 faces, 733 vertices). Production bundle (`PLAT_DEBUG_BUILD` false), Node
+24.12, this container: informative figures, never a gate. Where `updateLevelDigests` spent its time before the round:
+
+| share of the update (self time) | one batch of 200 lanes | 200 batches of one lane | fusion 3 and integrated 3 at CITY, whole runs |
+|---|---|---|---|
+| the registration by text (`register`, `unregister`: a Set of strings per pair and vertex) | 17 % | 31 % | 29 % |
+| the update's own loops (four Sets per dirty face, a string per face and key, `take`) | 22 % | 17 % | 20 % |
+| `chainItem` (a Set, a Map and tuples per key and level) | 13 % | 12 % | 13 % |
+| `setChain`, `refreshKey` (five texts and five lookups per key, whatever its rows) | 14 % | 13 % | 13 % |
+| `setFace`, `refreshFace`, `faceItem`, `placeFace`, the children | 10 % | 11 % | 9 % |
+| the ring walks | 2 % | 2 % | 1 % |
+| the hash itself (blocks, words, UTF-8) | 8 % | 5 % | 4 % |
+
+So the walks and the hashing, which the digest needs, are a tenth or less; most of the rest is bookkeeping by text.
+
+**Form (a): the update's own loops on slots.** Why not (b), a fold of several commits: it moves the point where the digest is
+computed, so the model tree's `plats` node, `changedEntities` and the restore rule would each need a second state ("folded,
+not yet read"), and line 2's refusals a third; it saves nothing where a stage reads between commits; and the cost it
+folds away is mostly the text above, which (a) removes for every caller. (a) changes no contract and no point of reading.
+
+Built in `kernel/src/digest/levelDigest.ts`: the tables are arrays by slot; a chain key is one entry found by its numbers
+(handle, role, ordinal), its address id read once; sets of slots are marks under a serial; a registration is moved by its
+difference, not taken out and put back; an item whose hash did not change leaves its bucket's digest standing; a key the
+record names is read once. The reach is the one before the round, clause for clause. The items, words, trees and texts of
+refusal are unchanged.
+
+| measured, base and round on the same commits, in turn; ms | base | round | share |
+|---|---|---|---|
+| one batch of 200 lanes, warm median of 30, three runs | 3.94 / 3.80 / 3.82 | 1.58 / 1.55 / 1.54 | 0.40 – 0.41 |
+| the same, the first call of a process | 14.6 / 18.4 / 19.2 | 8.0 / 7.9 / 8.4 | 0.43 – 0.55 |
+| 200 batches of one lane, summed, warm median | 120.8 / 114.0 / 117.3 | 33.0 / 31.6 / 32.1 | 0.27 – 0.28 |
+| the reads of L4 after each of the 200 | 13.6 / 12.6 / 12.6 | 6.6 / 6.3 / 6.3 | 0.49 – 0.50 |
+| fusion 3 at CITY, S8's 32 commits: update (reads) | 594.7 (89.2) | 179.3 (48.0) | 0.30 (0.54) |
+| integrated 4 at CITY, all 43 commits: update (reads) | 1 150.8 (103.8) | 322.7 (61.0) | 0.28 (0.59) |
+
+The bar (one batch of 200 lanes at most half the base's time) is met warm in every run; other runs of the same bench, while
+the machine was busier, read 0.35 – 0.46. The first call of a process, which compiles, lies on both sides of a half.
+S8's 150 ms at CITY is M0-b-03 S13's figure. The harness (`bench.ts`, `lanes.ts`, `s8.ts`, `build.mjs`) and the base's two
+sources are kept in the scratch folder `maps-scratch/waves/build-M0-d-04-s5/` for the closing check.
+
+**No shift.** `spikeRun` at the determinism tests' size, site and fusion, seeds 1, 2, 3, the oracle after every batch: root,
+every stage root, report digest and commit count byte-equal between the base's two sources and the round's (site roots
+`617866b6…`, `cc784eab…`, `218d65a5…`, S4's); so are the stage roots of 24 small towns (fusion and integrated, seeds 1 –
+12). On the two CITY towns above the five level digests and `changedEntities` were compared at every commit: equal. The
+goldens are untouched and green.
+
+**Wide probe** (the kernel's generator, up to five operations of one level in one batch, base and round listening to the same
+commits, the recomputation as the judge): 16 000 sequences, 177 888 committed batches, 375 087 operations, 0 mismatches, 0
+differing `changedEntities`, 0 throws, 1 build each. The last 6 000 sequences ran on the final source, the 10 000 before
+them on a form before the keys were read at once.
+
+### Line 2 — the doors of the model tree, and the held view
+
+(a) Every door of `ModelDigest` that writes the tree or serves a maintained node asks first, before any write, whether a batch
+is open on ANY registered arena, and refuses by calling `levelDigests` of that arena (the kernel's text; no export added):
+`addArena` (the arena handed in as well), `put`, `remove`, `putTombstone`, `removeTombstone`, `setEvents`, `flush`, `layer`,
+and through them `finaliseRoot`, `oracle`, and `stageEnd` where it finalises. Not asked, and why: the listener (a commit is
+no read); `recomputeRoot` (reads from nothing, keeps nothing); `leaf` and `size` (they hand out what is stored and compute
+nothing); `batch` (its writes ask for themselves); `stageEnd` under fallback (ii) (reads nothing). No caller in the tree
+uses a door inside a batch. S4's pin is rewritten: after the refused `put`, `leaf(id)` is undefined.
+
+(b) The view of `levelDigests(p)` holds no state: each `level` and `ref` asks `current(p)`.
+
+**Found on the way, fixed: a lawful commit's listener threw.** A savepoint put back over a committed batch of arena A, no read
+of the tree after it, a batch opened on A, and a commit on arena B nested in it: the tree's maintenance met A's new restore
+generation, re-hashed A's leaves there and threw the open-batch text after B's commit stood (reproduced on S4's source).
+Now a pending leaf that resolves in an open arena waits, as the `plats` node does, for the next maintenance or read.
+
+### The rows
+
+| row | outcome | evidence (pin) | mutant → verdict |
+|---|---|---|---|
+| line 1, the update on slots | FIXED + PINNED | kernel "a face removed and made again within one batch, on the very slots it was read from …", "a face removed and its slot taken by a face elsewhere …", 12 seeds "batches of up to five operations of one level …", "200 lanes cut by splitFace …", "a closed chain with no vertex of its level …"; the existing oracle fuzz | R1, R3 (a re-made face kept when its slots, owner and parent are the old ones), R2 (changed slots not read), S1, S4 – S10, S12, P1 → killed |
+| line 2 (a), the nested commit, roles exchanged (N-s4c-1) | PINNED | model "a batch nested in another registered arena's open batch … (the outer batch on the arena registered second)" | M22 (the first registered arena only) → killed |
+| line 2 (a), the doors (N-s4c-2, Q245) | FIXED + PINNED | model "… every door refuses inside a batch open on the arena registered first / second, with nothing pending …" (three switch sets, committed and refused, against a twin never asked); "an arena with a batch open on it is not registered …"; S4's `put` pin rewritten | D1 (the first arena only), D2 (`put` does not ask), D2b (asks after registering), D3 – D9 (each door), D10 (the arena handed in) → killed |
+| line 2 (b), the held view (N-s4c-3) | FIXED + PINNED | kernel "a maintained view held across a rebuild …" (a commit without the listener; a savepoint put back, `level` first and `ref` first; a state attached anew) | V1 (`level` closes over the state), V2 (`ref`) → killed |
+| the throwing listener | FIXED + PINNED | model "a commit nested in the open batch of an arena a savepoint was put back on …" | W1 (no wait: S4's form), W2 (the waiting leaf forgotten) → killed |
+| the pin with a DRY RUN | OWED | M0-a-06 S11 has not landed (its record's last lane is S10): no dry run exists to pin against. When it lands: each door of the kernel and of the tree refused inside a dry run, and the digests after its undo equal to a twin's | – |
+
+36 mutants, one at a time in the lane's mirror (isolation proved, removed at the end) over both digest folders,
+`--maxWorkers=1 --bail=1`, on the final source; the unmutated control green; 29 red, 7 survive, each a margin of the reach
+rather than a hole a pin could show:
+
+- S2, S3, S23 (the pairs and vertices a dirty face gained or lost not touched) and P2 (a named key's old pairs and vertices not
+  touched) each cover the other; S11 (a key's vertices not registered) is N-2's K5 again. S23 and S11 also gave 0
+  mismatches in 53 494 batches of the wide probe.
+- F1m (a removed record's children not re-read, S3's B-1): `kernel/src/tx/relevel.ts` lists the children it re-parents now
+  (N-s2c-2's kernel half is in), so step (1a) is a margin.
+- P3 (a row's key taken as met when only its entity is among the slot's readers): a row not registered on its slot is a new
+  one, and the record names its key.
+
+**Census** (J264, N-58). Digest refusals over the registered families (the kernel's and the model's oracle fuzz): 0 before, 0
+after; the wide probe 0 and 0. A lawful class made to succeed: the throwing listener above (1 → 0). The doors' new refusal is
+of UNLAWFUL use (a programming error) → REFUSE, a throw whose text names the alternative; no §11.4 door reaches it. The
+kernel's own batch refusals cannot move: no writer is touched.
+
+### Notes
+
+N-s5-1. **For the session: the update still reads far more than changes.** Over S8's 32 commits of fusion 3 at CITY it reads 6 073
+faces for 1 486 dirty ones, and 11 870 keys for 3 737 named, of which 3 913 entities changed: a street or a wall trace a
+batch splits is a named key, and every pair and vertex of it, up to 900, reaches the faces and keys beside it. The survivors
+above say that the difference alone would do while the kernel's record is complete. Not taken: B-1 was a wrong digest that
+only this reach had any chance to hide or to heal, and the bar is met without it. **Handling:** if S13's 150 ms needs more,
+narrow step (3) to the named keys' differences, with a check of each re-read vertex's place and level against the last
+reading (a slot taken again keeps its number), judged by the wide probe.
+
+N-s5-2. `keyCode` holds a key exactly up to 2²² address ids in one arena, and throws beyond (METROPOLIS has some 10⁵).
+
+N-s5-3. N-s4-3 stands (`packages/kernel/API.md` §7.11 names no refusal). For the seats of later stages: a record written from
+inside a batch callback is refused at once now, where before S4's text came only from some writes; records are written
+between batches.
+
+**Gates** (`PLAT_FUZZ_SEED=20261223` throughout; logs, JSON reports and exit codes in the scratch folder
+`maps-scratch/waves/build-M0-d-04-s5/chain/`; the sources unchanged since before the first run). A container restart cut the
+chain once, inside RELATED's chunk 04: that chunk was run again whole, no finished part was.
+
+| gate | result |
+|---|---|
+| install `--frozen-lockfile`, lint (9 whole-tree checks, `probe-red ok`), build | 0, 0, 0; lint and build run again after the last run below: 0, 0 |
+| NEAR, full strength: `packages/kernel/test/digest`, `packages/model/test/digest` | 5 files, 187 / 187 |
+| the consumers, full strength: `packages/testkit/test/determinism`, `packages/layout/test/pipeline` | 209 / 209 (18 suites) |
+| the scan tests (J812) @1000: 31 files of `packages/kernel/test` that read sources, none of them in `test/digest` | 789 / 789 (39 suites: 8 of the files run in the project `kernel-tiny` too) |
+| RELATED@1000 over the two sources: 487 files in 41 chunks | 7 611 passed, 7 failed, 1 skipped (522 suites: 35 of the files run in `kernel-tiny` too); 38 chunks exit 0, chunks 04, 07 and 08 exit 1 |
+| the content scan (J844) | 0 unreviewed |
+
+The 7 reds are all on the head's declared list; being declared, they were not re-run alone nor on the round's base:
+
+- Q152, the six of `packages/kernel/test/arr/bands`: `closing.test.ts` ×2, `dryrun.test.ts`, `hardening-s15.test.ts`,
+  `restage.test.ts` ×2.
+- `bench/test/site/summary.test.ts`'s canary (J772 (7)): received `4c9647bf…` against the summary's `eb2046dd…`, the received
+  digest of round S4 and of `checks/M0-e-02-notes.md`; the summary neither re-run nor edited.
+
+No failure message names the refusal of the open batch, here or in NEAR, the consumers or the scan tests.
+
+## Closing check of hardening round S5 (closing checker, lane `check/M0-d-04-close-s5`, 2026-12-23; verdict in `M0-d-04-s5.md`)
+
+Both lines confirmed with this seat's own evidence (mirrors and receipts under `maps-scratch/waves/check-M0-d-04/s5/`).
+Line 1: the tree's module against the recomputation and against the base's module on the same commits, 1 500 sequences
+/ 19 854 committed batches, 0 mismatches in levels, references and `changedEntities`; the spike roots byte-equal to the
+base mirror's and to S4's verdict's; the bar met warm (one batch of 200 lanes 0.45 – 0.49 of the base's time in four
+measurements). Line 2: 25 056 door calls inside open batches on the tree, 24 840 the kernel's text and 216 `stageEnd`
+under fallback (ii), none answered, 0 of 324 runs unequal to a twin never asked (the base: 6 183 answered); the held view
+right across 612 restores and 602 commits without the listener. 45 mutants: 34 red in NEAR, all 15 of line 2 among them;
+of line 1's eleven NEAR survivors K27 is red in RELATED and ten are margins of the reach. The DRY RUN pin stays owed
+(M0-a-06 S11 has not landed). Digest refusals over the registered families 0 → 0. New rows, none a blocker:
+
+N-s5c-1. **For the session, with its seed (J264): a sequence of the kernel's own generator leaves an arena the digest
+refuses — on the base and on the tree alike, maintained and recomputed.** `rng(1401663)` (= 177 × 7919), `ALONG_MIX`, one
+operation a batch (`test/tx/fuzzgen.ts`'s `randomBatch` on `framed()`): step 17, a committed L1 'remove way', leaves two
+L2 records on one view face — L2 f0 and f1, both children of L1 f1, both reading the frame's ring, f0 with the hole and
+f1 without — and the kernel's own oracle says so (`allProblems`: "two L2 records share one view face", "L2 face 1's holes
+are not its view face's (0 recorded, 1 in the view)", "L3 face 0's holes are not its view face's"). Every level digest
+from L2 up then throws `digest: two L2 face items share the sort key 0,0,0,4000 (§3.3: the key is total; a degenerate
+face)` (N-6's refusal, doing its work: a digest that depended on history would be worse). Input kind OUR OWN
+INTERMEDIATE (the transaction's removal and re-level made it from lawful operations); verdict MAKE-IT-SUCCEED upstream,
+in the kernel's removal (M0-a-06's files), not in the digest. Outside the item's registered families (those are 14 – 16
+steps at other seeds; this is step 17 of 24); not this round's (base = tree, 4 refused reads each). Replay:
+`s5/probe/diag-seed-1401663.out`. Handling: a queue row for M0-a-06; the digest's side needs nothing.
+
+N-s5c-2. **Line 1's reach: ten clauses no test of the item's folders holds, each a margin; and K27's pin lies in another
+item's test.** Dropped one at a time, these survive NEAR and give 0 mismatches in 19 854 commits against the
+recomputation and the base's module: the touch of a pair or vertex a dirty face gained (K06a) or lost (K06b); `meetRow`
+told a row's key is met when another entity's key of the role is on the slot (K07b); step (1a), the children of a
+removed record (K08: `relevel` lists them now, so S3's B-1 pin no longer needs the clause); the moved (K10) and the
+demoted (K10c) vertices of step (2); a named key's old pairs and vertices (K11); the edges at a touched vertex (K12); a
+key's registration on its pairs (K24a) or on its vertices (K24b). Each is in the base word for word, so the round kept
+the reach as it said; each is equivalent in results while the kernel's commit record is as complete as it is today
+(this seat's judgement, on its own probe; it agrees with the builder's S2, S3, S23, P2, P3, S11, F1m and adds K10, K10c,
+K12). K27 (the ordinal left out of `keyCode`: two ordinals of one (role, entity) share one entry) is NOT equivalent —
+a bridge's two `deck_end` rows are such keys — and is red only in RELATED (`packages/layout/test/pipeline/base/run.test.ts`
+"river: equal roots …"), not in the item's own folders: the oracle cannot see it, since the recomputation finds its
+keys by the same code. Suggested handling: a pin in `kernel/test/digest` — a way whose two ends are deck ends 0 and 1 of
+one bridge; each ordinal's reference answers for itself, moving end 1 moves `ordinal: 1` and the level digest and leaves
+`ordinal: 0`, removing end 1 leaves end 0 (this seat's `s5/probe/zzord.test.ts` is that test: green on the tree, red
+under K27) — and N-s5-1's narrowing only together with the wide differential. Hardening, M4.
+
+N-s5c-3. **The bar's margin on this container.** One batch of 200 lanes, the kernel half of the listener alone, base
+module and tree in turn under vitest: 0.49 and 0.47 of the base's median with the debug assertions on, 0.45 and 0.45 with
+them off (31 reps after 8 warm-ups, twice); a first run of 15 reps after 3 warm-ups read 0.58. The builder's bundle read
+0.40 – 0.41. Met warm, thinly; 200 batches of one lane read 0.31 – 0.34. Informative only (this is not §12.1's machine);
+S8's 150 ms at CITY is M0-b-03 S13's figure. Handling: none.
+
+N-s5c-4. **For the session: a round's base cannot be attested without git.** The item's landed record is overwritten by
+each round and no other record on disk keeps the previous round's hashes, so this check's base sources are the builder's
+own copies (`build-M0-d-04-s5/base/`), read against the tree but not attested; *no shift* rests independently on the
+goldens' dates and on the roots S4's verdict quotes. Suggested handling: the session's stage tool keeps the superseded
+record (or its file hashes) beside the new one, so that a closing checker can verify a base copy by its SHA-256.
+
+N-s5c-5. **For the session:** the builder's ledger row L-0973 discloses two read-only git commands by its second seat
+(`git status --short`, `git log --oneline`), run before it had read the no-git rule; nothing written. The same
+working-rule slip as N-s4c-4's, no clean-room matter. This seat agrees with the builder's N-s5-1 (the update reads more
+than changes; narrow it only with a differential as the judge), N-s5-2 (`keyCode` throws above 2²² address ids in one
+arena: a size no M0 arena comes near; the text `entity handle … is above the digest's key range` has no pin and no line
+in `packages/kernel/API.md`) and N-s5-3.
+
+N-s5c-6. **The declared reds this check's RELATED@1000 met** (`PLAT_FUZZ_SEED=51223`; 487 files in 41 chunks, 7 619
+tests, 7 611 passed, 7 failed, 1 skipped; `maps-scratch/waves/check-M0-d-04/s5/chain/`, `python3 chain/sum.py`): Q152's
+six of `packages/kernel/test/arr/bands` (`closing.test.ts` × 2, `dryrun.test.ts`, `hardening-s15.test.ts`,
+`restage.test.ts` × 2) and the canary of `bench/test/site/summary.test.ts` ("relief-60 coarse seed 46 moved"). All on
+the head's list, the same seven the builder's chain met; none names the digest. The canary run once on the round's base
+(mirror `m3`, `s5/re1/canary-base.log`) is red with the same received digest as in the tree (`4c9647bf…c05d`), so the
+canary's red is the head's and that CITY record is equal on base and tree. Seed-dependent declared reds (Q191, Q206,
+Q211, Q212, Q226, Q263) did not show at this seed. Handling: none for this item.

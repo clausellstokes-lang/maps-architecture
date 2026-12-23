@@ -20,6 +20,11 @@
 // the next maintenance or read of this tree re-hashes every leaf resolving in that arena and re-reads the `plats` node —
 // the leaves read geometry the rolled-back commits wrote, and no commit record names it. The runner's re-attach and
 // `addArena` after a restore (C-0287 (2), C-0295) do the same at once.
+// Between batches only (Q227, Q245): while a batch is open on ANY registered arena every door of this tree that writes it or
+// serves a maintained node — `addArena`, `put`, `remove`, `putTombstone`, `removeTombstone`, `setEvents`, `flush`, `layer`,
+// `finaliseRoot`, and `stageEnd` and `oracle` through it — refuses before it writes anything, with the kernel's own text.
+// The listener is no such door: a commit nested in another arena's open batch is maintained, and what would read the
+// open arena waits. `recomputeRoot` reads from nothing and keeps nothing, so it is lawful at any time.
 import {
   changedEntities,
   compareKeys,
@@ -96,6 +101,16 @@ function geometryWith(arenas: ReadonlyMap<string, Plat>, view: (p: Plat) => Leve
     const p = arenas.get(arenaKey(key));
     return p === undefined ? unresolved(ref, key) : view(p).ref(ref);
   };
+}
+
+/** Is a batch open on `plat` (its index's batch log is open; an arena without an index has none)? */
+function isOpen(plat: Plat): boolean {
+  return plat.index !== undefined && plat.index.log !== null;
+}
+
+/** Throws while a batch is open on `plat`: the kernel's own refusal, by the door that makes it (`levelDigests`). */
+function refuseOpen(plat: Plat): void {
+  if (isOpen(plat)) levelDigests(plat);
 }
 
 /** node(entity) from its leaf and its children's nodes (already in address-id order). */
@@ -194,8 +209,13 @@ export class ModelDigest {
 
   // ---- arenas, records, identity ------------------------------------------------------------------------------------
 
-  /** Registers an arena (its level digests attached if they are not); its records' references resolve in it. */
+  /**
+   * Registers an arena (its level digests attached if they are not); its records' references resolve in it. Between
+   * batches only, of the arena itself and of every registered one.
+   */
   addArena(plat: Plat): void {
+    this.betweenBatches();
+    refuseOpen(plat);
     if (!hasLevelDigests(plat)) attachLevelDigests(plat);
     this.arenas.set(arenaKey(plat.key), plat);
     this.generations.set(arenaKey(plat.key), restoreGeneration(plat));
@@ -225,8 +245,12 @@ export class ModelDigest {
     return out;
   }
 
-  /** Writes (or rewrites) a record: its leaf re-hashed and the nodes on its path to its layer node. */
+  /**
+   * Writes (or rewrites) a record: its leaf re-hashed and the nodes on its path to its layer node. Between batches only: a
+   * refused `put` has registered nothing.
+   */
   put(entry: DigestEntry): void {
+    this.betweenBatches();
     const refs = leafRefs(entry); // checks the entry
     const layer = LAYER_OF[entry.kind];
     const old = this.leaves.get(entry.id);
@@ -262,6 +286,7 @@ export class ModelDigest {
 
   /** Removes a record (a demolished or superseded entity leaves the working set, §2.8). */
   remove(id: Id): void {
+    this.betweenBatches();
     const old = this.leaves.get(id);
     if (old === undefined) return;
     this.detach(id, old);
@@ -333,18 +358,21 @@ export class ModelDigest {
 
   /** Writes a tombstone's id and supersededBy link into the identity layer (§2.8). */
   putTombstone(t: Pick<Tombstone, 'id' | 'supersededBy'>): void {
+    this.betweenBatches();
     this.tombstones.set(t.id, t.supersededBy ?? null);
     this.layers.delete('identity');
     this.settle();
   }
 
   removeTombstone(id: Id): void {
+    this.betweenBatches();
     if (this.tombstones.delete(id)) this.layers.delete('identity');
     this.settle();
   }
 
   /** Sets an entity's entries of the lifecycle event block (ordered by `seq`, §2.8); [] removes them. */
   setEvents(id: Id, events: readonly LifecycleEvent[]): void {
+    this.betweenBatches();
     for (const e of events) if (e.id !== id) throw new RangeError(`digest: an event of ${e.id} under ${id}`);
     for (let i = 1; i < events.length; i++) if (events[i].seq < events[i - 1].seq) throw new RangeError(`digest: ${id}'s events are not in seq order`);
     if (events.length === 0) this.events.delete(id);
@@ -386,32 +414,47 @@ export class ModelDigest {
 
   /** Fallback (i)'s boundary: re-hashes the leaves deferred since the last one (a no-op when nothing is deferred). */
   flush(): void {
+    this.betweenBatches();
     this.syncGenerations();
     this.rehashPending();
     this.settleNodes();
   }
 
-  private rehashPending(): void {
+  /**
+   * Re-hashes the pending leaves. With `wait` — the maintenance of a commit nested in another arena's open batch — a leaf
+   * that resolves in an open arena stays pending (it is there when that arena was put back by a savepoint and not read
+   * since): the next maintenance or read after the batch hashes it.
+   */
+  private rehashPending(wait = false): void {
     for (const id of this.pending) {
       const st = this.leaves.get(id);
-      if (st === undefined) continue;
-      st.leaf = digestLeaf(st.entry, this.geometry);
-      this.markPath(id);
+      if (st !== undefined) {
+        const plat = wait ? this.arenas.get(arenaKey(st.entry.identity.key)) : undefined;
+        if (plat !== undefined && isOpen(plat)) continue;
+        st.leaf = digestLeaf(st.entry, this.geometry);
+        this.markPath(id);
+      }
+      this.pending.delete(id);
     }
-    this.pending.clear();
   }
 
   private settle(): void {
     this.syncGenerations();
     if (this.depth > 0) return;
-    if (!this.switches.deferLeaves) this.rehashPending();
-    this.settleNodes(this.batchOpen());
+    const wait = this.batchOpen();
+    if (!this.switches.deferLeaves) this.rehashPending(wait);
+    this.settleNodes(wait);
   }
 
-  /** Is a batch open on a registered arena? Its maintained level digests are refused until it ends (levelDigest.ts, Q227). */
+  /** Is a batch open on any registered arena? Its maintained level digests are refused until it ends (levelDigest.ts, Q227). */
   private batchOpen(): boolean {
-    for (const plat of this.arenas.values()) if (plat.index !== undefined && plat.index.log !== null) return true;
+    for (const plat of this.arenas.values()) if (isOpen(plat)) return true;
     return false;
+  }
+
+  /** Refuses, in the kernel's words, while a batch is open on a registered arena: asked first by every door of the tree. */
+  private betweenBatches(): void {
+    for (const plat of this.arenas.values()) refuseOpen(plat);
   }
 
   private nodeOf(id: Id, guard = 0): Hash128 {
@@ -440,7 +483,8 @@ export class ModelDigest {
   /**
    * Computes every layer node not standing. With `plats` to wait — the maintenance of a commit nested in another
    * registered arena's open batch (a lawful transaction of its own) — that node, which reads every arena's level digests,
-   * is left for the next maintenance or read; a read (`layer`, `flush`, `finaliseRoot`) never waits: it computes, or refuses.
+   * is left for the next maintenance or read; a read (`layer`, `flush`, `finaliseRoot`) never waits: it computes, or has
+   * refused before it came here.
    */
   private settleNodes(platsWait = false): void {
     for (const layer of DIGEST_LAYERS) {
@@ -470,6 +514,7 @@ export class ModelDigest {
 
   /** The maintained node of a layer. */
   layer(name: DigestLayer): Hash128 {
+    this.betweenBatches();
     this.syncGenerations();
     if (!this.switches.deferLeaves) this.rehashPending();
     this.settleNodes();
