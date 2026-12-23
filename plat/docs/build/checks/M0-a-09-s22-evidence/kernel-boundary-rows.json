@@ -1,0 +1,67 @@
+{
+ "$comment": "round S22's rows of plat/tools/lint/kernel-boundary.allow.json, for the session's seam (rulings Q12, ruling (e)); nothing else of that file changes",
+ "rows": [
+  {
+   "set": {
+    "file": "arr/bandUnion.ts",
+    "kind": "ident",
+    "noun": "band",
+    "max": 31
+   },
+   "was": 28
+  },
+  {
+   "set": {
+    "file": "arr/bandUnion.ts",
+    "kind": "ident",
+    "noun": "block",
+    "max": 6
+   },
+   "was": 5
+  },
+  {
+   "set": {
+    "file": "arr/bandUnion.ts",
+    "kind": "string",
+    "noun": "kerb",
+    "max": 7
+   },
+   "was": 6
+  },
+  {
+   "set": {
+    "file": "arr/kerb.ts",
+    "kind": "ident",
+    "noun": "kerb",
+    "max": 24
+   },
+   "was": 20
+  },
+  {
+   "add": {
+    "file": "arr/kerb.ts",
+    "kind": "string",
+    "noun": "band",
+    "max": 1,
+    "class": "a-geometry",
+    "reason": "the module specifier './bandUnion.js': the exact read's lay (`layOne`, amendment z item 986, round 2B-A) lives beside the commit engine it runs and the read ladder of arr/kerb.ts calls it (GEO-20); added by the session's seam with round S22"
+   }
+  },
+  {
+   "remove": {
+    "file": "arr/kerbExact.ts",
+    "kind": "ident",
+    "noun": "kerb",
+    "max": 2
+   }
+  },
+  {
+   "remove": {
+    "file": "arr/kerbExact.ts",
+    "kind": "string",
+    "noun": "kerb",
+    "max": 1
+   }
+  }
+ ]
+}

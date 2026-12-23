@@ -64,8 +64,8 @@ vi.mock('../../../src/insert/insertChain.js', async (importOriginal) => {
 });
 
 import type { FaceId, Plat } from '../../../src/arena/index.js';
-import { bridgesOf, kerbCensus, kerbParts, readFace, readKerb, ringCrosses, type SpineWidths } from '../../../src/arr/kerb.js';
-import { exactRegion, exactRegionOfFace, setExactShadow } from '../../../src/arr/kerbExact.js';
+import { bridgesOf, exactRegion, exactRegionOfFace, kerbCensus, kerbParts, readFace, readKerb, ringCrosses, type SpineWidths } from '../../../src/arr/kerb.js';
+import { setShadow } from './shadow.js';
 import { connectHole, splitFace } from '../../../src/faces/index.js';
 import { insertChain } from '../../../src/insert/index.js';
 import { err, ok } from '../../../src/num/index.js';
@@ -81,7 +81,7 @@ const NETS = Math.max(10, Math.floor(RUNS / 100));
 const HARD = 3_600_000;
 
 afterEach(() => {
-  setExactShadow(null);
+  setShadow(null);
 });
 
 /** The live L1 faces. */
@@ -272,7 +272,7 @@ interface Pair {
 /** Every face of a case read once with the observer installed and the wrapper recording: the two readings side by side. */
 function readPairs(c: Case, faces: readonly FaceId[], o: ShadowObserver, label: string): Pair[] {
   const out: Pair[] = [];
-  setExactShadow(o);
+  setShadow(o);
   for (const f of faces) {
     const n0 = o.perRead.length;
     let warnings: string[] = [];
@@ -299,7 +299,7 @@ function readPairs(c: Case, faces: readonly FaceId[], o: ShadowObserver, label: 
     }
     out.push({ at: `${label} face ${String(f)}`, derived, city: { by: city.by, noMove: city.noMove, cls: city.cls, warnings, xcls: city.xcls, local: city.local, witnesses: city.witnesses.map((w) => `${w.cls}${w.note === undefined ? '' : `/${w.note}`}@${w.gap.toFixed(1)}`) } });
   }
-  setExactShadow(null);
+  setShadow(null);
   return out;
 }
 
@@ -531,7 +531,7 @@ describe('line 6 (c): the lineage, the identity and the plants', () => {
     b.own();
     const c0 = b.done();
     const o = new ShadowObserver();
-    setExactShadow(o);
+    setShadow(o);
     const readAll = (): void => {
       for (const f of liveL1(c0.p)) readIn(c0.p, 1, (t) => readKerb(t, f, c0.ws));
     };
@@ -547,7 +547,7 @@ describe('line 6 (c): the lineage, the identity and the plants', () => {
     const g2 = faceAtXY(c0.p, [3500, 1000]);
     const n2 = o.perRead.length;
     readAll();
-    setExactShadow(null);
+    setShadow(null);
     const index = (q: (typeof o.perRead)[number]): number => o.perRead.indexOf(q) + 1;
     expect(rootIndex).not.toBe(undefined);
     expect(rightRead).not.toBe(undefined);
@@ -566,12 +566,12 @@ describe('line 6 (c): the lineage, the identity and the plants', () => {
 
   it('both plants FAIL: the comparand +5 cm on every no-move read fails the relation; X +10 cm before the oracle fails the oracle', { timeout: HARD }, () => {
     const run = (o: ShadowObserver): ShadowObserver => {
-      setExactShadow(o);
+      setShadow(o);
       for (const [, build] of Object.entries(FIXTURES)) {
         const c = build();
         for (const f of liveL1(c.p)) readIn(c.p, 1, (t) => readKerb(t, f, c.ws));
       }
-      setExactShadow(null);
+      setShadow(null);
       return o;
     };
     const clean0 = run(new ShadowObserver());

@@ -62,7 +62,17 @@
 // The op is atomic (M0-a-07's op savepoint): a refusal of any insertion — E_KEPT where an edge would cross kept finer
 // content or come within `attractCm` of it (§3.7; the insertion's own test, §3.3), E_LEVEL, E_OUT_OF_RANGE, E_WORK_LIMIT,
 // E_INVARIANT — puts the batch back as the op found it. Readings: C-0212.
-import { compareFaces, faceWalk, facesOfOwner, handleOf, isFaceLive, isVertexLive, outgoing, pointOf, roleIdOf, rowsOn, type FaceId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
+//
+// THE LAY AND THE COMMIT LADDER (hardening round S22, round 2B-A of the kernel amendment z, item 986). THEY SERVE NOTHING
+// UNTIL ROUND 2B-B: `bandCore` runs the engine once on the construction's readings, as before, on every arena no debug switch
+// names. `layOne` runs the engine on ONE face at L2 (or the batch's finer level) inside the open batch — an L1 batch
+// included, which `corridorUnion` refuses — on a VIEW of the transaction (`viewOf`: the batch's arena, frames and index
+// shared; work, warnings, journals, log, `failed`, `closed` and `op` its own; its keys classed by a compiled pin), with the
+// face's reading handed in, reads the built faces back and puts everything back: nothing of it is left on the arena, the
+// batch or the diagnostics. `ladderCore` is an operation in two rungs: the engine on the exact readings of kerb.ts
+// (`exactRead`); where that refuses, undone, the same operation on the construction's. It is served on an arena
+// `setServedMode` (kerb.ts) switched, in a debug build alone; a production bundle holds neither function.
+import { compareFaces, faceWalk, facesOfOwner, handleOf, idOf, isFaceLive, isVertexLive, outgoing, pointOf, roleIdOf, rowsOn, type FaceId, type HalfEdgeId, type Plat, type RoleRow, type VertexId } from '../arena/index.js';
 import { query } from '../index/index.js';
 import { enter, opSave, overLimit, refuse, rollback } from '../faces/common.js';
 import { insertChain } from '../insert/insertChain.js';
@@ -70,15 +80,19 @@ import { nearestRoutePiece } from '../insert/attractVertex.js';
 import { applySplitPlan, planSplitThrough, TX_FACES_WALKED } from '../insert/index.js';
 import { planPoint } from '../insert/splitThrough.js';
 import { HOT_PIXEL_CM } from '../index/index.js';
-import { dist2, err, LATTICE, ok, type KernelResult, type Warning } from '../num/index.js';
+import { DEBUG_BUILD } from '../invariants/debug.js';
+import { area2, dist2, err, LATTICE, ok, type KernelResult, type Warning } from '../num/index.js';
 import { windingNumber } from '../num/exact.js';
-import { chargeTx, check, noteRow, type OpenTx } from '../tx/state.js';
+import { chargeTx, check, emptyLog, noteRow, openTx, type OpenTx } from '../tx/state.js';
 import { rewriteRows } from '../tx/relevel.js';
 import { kernelOp, setOwner, type KernelOp, type Overlay } from '../tx/index.js';
 import type { LineageHash } from '../hash/index.js';
 import type { ChainProfile, ChainRef, Cm, FaceRef, Id, LatticePoint, Level, PlatKey } from '../types/index.js';
-import { bridgesOf, div, interiorPoint, nearestOn, outlineCrosses, readKerb, RING_CROSSES, spineKey, type KerbRead, type Spine, type SpineEnd, type SpineWidths, type XY } from './kerb.js';
-import type { Ring } from './winding.js';
+import { bridgesOf, div, exactRead, interiorPoint, ladderLog, nearestOn, outlineCrosses, readKerb, RING_CROSSES, spineKey, switchedOn, unspiked, type KerbRead, type LadderPlant, type Spine, type SpineEnd, type SpineWidths, type XY } from './kerb.js';
+import { canonicalRing, compareRings, simpleLoops, type Ring } from './winding.js';
+
+/** The build flag (invariants/debug.ts): spelt out at the guards below so that a production bundle drops what they guard. */
+declare const PLAT_DEBUG_BUILD: boolean | undefined;
 
 /**
  * §3.4's `BandResult`: the faces a band op leaves at the batch's level, each list in canonical face order. Slots, valid
@@ -543,11 +557,169 @@ interface EngineSpec {
    * `kerb` S8 reads — true; bandUnion's per-side parts — false (a face touching the chain at a vertex holds no side of it).
    */
   readonly vertexContacts: boolean;
+  /** Faces whose reading is handed in (round S22, the lay): the engine reads them no other way. */
+  readonly reads?: ReadonlyMap<FaceId, Read>;
+  /** The run leaves the arena's closings diagnostic (`bandClosings`) alone (round S22, the lay). */
+  readonly quiet?: boolean;
+  /** Where every reading the engine makes comes from (round S22); none given: the construction's (`readKerb`), read again by `offRead`. */
+  readonly readBy?: ReadSource;
+  /** A test's plant (round S22): the run refused with this detail once it has written and read back. */
+  readonly refuse?: string;
 }
 
-/** The engine on the open transaction (see the module comment). */
+/**
+ * A read source of the engine: the function every face is read with, and whether a face is read AGAIN on the arena the run
+ * left (`offRead`) — the construction's reading meets what an L2 operation wrote; the exact one reads L1 content alone, so
+ * it cannot change and is not asked again.
+ */
+interface ReadSource {
+  readonly read: typeof exactRead;
+  readonly again: boolean;
+}
+
+/**
+ * The engine on the open transaction (see the module comment): one run of the operation on the construction's readings. In a
+ * debug build, on an arena `setServedMode` switched, the commit ladder instead (`ladderCore`).
+ */
 export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec): KernelResult<BandResult> {
+  if (typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false) {
+    const plant = switchedOn(t, spec.widths);
+    ladderLog(t.plat)?.enters();
+    if (plant !== null) return ladderCore(t, faces, spec, plant);
+  }
+  return engineRun(t, faces, spec);
+}
+
+/**
+ * THE COMMIT LADDER (round S22; unserved): rung 1 — the operation with every face read by the exact read; where it refuses,
+ * every write of it put back by the operation's own savepoint, rung 2 — the SAME operation with every face read by the
+ * construction (`offRead`'s second look among those reads): exactly the operation an unswitched arena is served. No second
+ * rung where the batch is doomed after the first: `t.failed` set (the work-limit exit after `dropSpurs`, the one exit
+ * that returns with no rollback) or its work past its limit, so the batch refuses as it does in one rung. The first rung's work stays charged. The
+ * closings diagnostic is cleared as each rung starts, so it never holds a refused first rung's. The rung is recorded
+ * beside the arena (`ladderLog`).
+ */
+export function ladderCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec, plant: LadderPlant = {}): KernelResult<BandResult> {
   const p = t.plat;
+  CLOSINGS.delete(p);
+  const refuse = plant.firstRungRefuses?.(faces) === true ? { refuse: 'planted: the first rung refuses' } : {};
+  const first = engineRun(t, faces, { ...spec, readBy: { read: exactRead, again: false }, ...refuse });
+  if (first.ok) {
+    ladderLog(p)?.op({ rung: 1, why: null });
+    return first;
+  }
+  if (t.failed !== null || t.work.total > t.workLimit) {
+    ladderLog(p)?.count('doomed');
+    return first;
+  }
+  plant.betweenRungs?.(t);
+  CLOSINGS.delete(p);
+  const second = engineRun(t, faces, spec);
+  ladderLog(p)?.op({ rung: second.ok ? 2 : 0, why: `${first.code} ${first.detail}` });
+  return second;
+}
+
+/** The fields of an open transaction a lay's view shares with its batch. */
+export const VIEW_SHARED = ['open', 'plat', 'key', 'spec', 'env', 'stageRank', 'keptBelow', 'batch', 'indexLog', 'workLimit', 'prepared'] as const;
+/** The fields of an open transaction a lay's view holds of its own. */
+export const VIEW_OWN = ['level', 'work', 'warnings', 'journal', 'log', 'failed', 'closed', 'op'] as const;
+/** Every classed field. */
+export type ViewKey = (typeof VIEW_SHARED)[number] | (typeof VIEW_OWN)[number];
+/** true where the two unions are one, else false. */
+export type SameKeys<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+/** THE KEY-LIST PIN: a field `OpenTx` gains or loses fails the build here until it is classed as shared or own above. */
+export const VIEW_KEYS_CLASSED: SameKeys<keyof OpenTx, ViewKey> = true;
+
+/**
+ * A lay's VIEW of the open transaction `t` — the one transaction-shaped object made outside tx/ (a declared exception to "a
+ * transaction is made only in tx/", until M0-a-06's round moves this constructor there): the batch's arena, key, spec,
+ * environment, ranks, frames, index log and declared work limit, with a level of at least 2 and work, warnings, journals,
+ * log, `failed`, `closed` and `op` of its own. Never minted: `isOpenTx` of it is false, and no writer that asks for an open
+ * transaction takes it.
+ */
+function viewOf(t: OpenTx, op: string, workLimit: number = t.workLimit): OpenTx {
+  return {
+    ...t,
+    workLimit,
+    level: t.level < 2 ? 2 : t.level,
+    work: { total: 0, counts: new Map() },
+    warnings: [],
+    journal: { vertices: [], pairs: [], split: [], steiner: 0, changed: [] },
+    log: emptyLog(),
+    failed: null,
+    closed: false,
+    op,
+  };
+}
+
+/** The rows' entity where a laid face has no owner (its rows are undone with the rest of the lay). */
+export const UNOWNED = 'lay:unowned';
+
+/** What a debug build's lay hook is told, before anything is undone: the face, its reading, the view, the engine's result, the rings read back (null: refused). */
+export interface LayRecord {
+  readonly face: FaceId;
+  readonly read: Read;
+  readonly view: OpenTx;
+  readonly rings: readonly Ring[] | null;
+  readonly result: KernelResult<BandResult>;
+}
+
+let layHook: ((r: LayRecord) => void) | null = null;
+
+/** Installs (null: removes) the lay's debug hook; returns whether it is installed (never outside a debug build). */
+export function setLayHook(h: ((r: LayRecord) => void) | null): boolean {
+  layHook = DEBUG_BUILD ? h : null;
+  return layHook !== null;
+}
+
+/** A face walk as simple rings: its loops at repeated vertices, spikes dropped, those of area kept, each canonical. */
+function walkRings(p: Plat, walks: readonly (readonly HalfEdgeId[])[]): Ring[] {
+  const X = p.vertices.x;
+  const Y = p.vertices.y;
+  const out: Ring[] = [];
+  for (const walk of walks) {
+    for (const loop of simpleLoops(walk.map((h) => p.halfEdges.origin[h]))) {
+      const ring = unspiked(loop.map((v) => ({ x: X[v] as Cm, y: Y[v] as Cm })));
+      if (ring.length >= 3 && area2(ring) !== 0) out.push(canonicalRing(ring));
+    }
+  }
+  return out;
+}
+
+/**
+ * THE LAY (round S22; unserved): what the commit's own engine makes of one face's reading, read back and undone. On a view
+ * of the open transaction (`viewOf`), under an op savepoint, the engine runs on [face] as corridorUnion runs it — the
+ * outline's role, vertex-only contacts, the face's owner naming the rows, a fixed placeholder where it has none — with
+ * `read` handed in (no face is read here) and the closings diagnostic left alone; the faces it leaves outside the band are
+ * read back as rings (a walk cut into simple loops, spikes dropped, outer rings counter-clockwise and holes clockwise, in
+ * `compareRings` order), and a face it leaves whole gives its own L1 walk's. Then everything is put back and the view
+ * closed: the batch's arena, index, frames, work, warnings, journals, log, `failed` and `op` are as they were. The
+ * engine's refusal is the lay's, its own work limit's included. `plant`: a test's (the view's work limit; a refusal).
+ */
+export function layOne(o: Overlay, face: FaceId, read: Read, widths: SpineWidths, plant: { readonly workLimit?: number; readonly refuse?: string } = {}): KernelResult<Ring[]> {
+  const t = openTx(o);
+  const p = t.plat;
+  ladderLog(p)?.count('lays');
+  const v = viewOf(t, 'lay', plant.workLimit);
+  const h = p.faces[1].owner[face];
+  const entity = h >= 0 ? idOf(p, h) : UNOWNED;
+  const save = opSave(v);
+  try {
+    const r = engineRun(v, [face], { widths, edgeRole: 'kerb', entityOf: () => entity, owner: null, vertexContacts: true, reads: new Map([[face, read]]), quiet: true, readBy: { read: exactRead, again: false }, refuse: plant.refuse });
+    const rings: Ring[] = [];
+    if (r.ok) rings.push(...walkRings(p, r.value.whole.includes(face) ? faceWalk(p, 1, face) : r.value.blocks.flatMap((c) => faceWalk(p, v.level, c))).sort(compareRings));
+    if (layHook !== null) layHook({ face, read, view: v, rings: r.ok ? rings : null, result: r });
+    return r.ok ? ok(rings, r.warnings) : err(r.code, r.detail);
+  } finally {
+    rollback(v, save, err('E_INVARIANT', 'lay: put back'));
+    v.closed = true;
+  }
+}
+
+/** One run of the engine on the open transaction (see the module comment). */
+function engineRun(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec): KernelResult<BandResult> {
+  const p = t.plat;
+  if ((typeof PLAT_DEBUG_BUILD === 'undefined' || PLAT_DEBUG_BUILD !== false) && spec.quiet !== true) ladderLog(p)?.ran();
   const unique = [...new Set(faces)];
   for (const f of unique) check(isFaceLive(p, 1, f), `band: face ${String(f)} is not a live L1 face`);
   unique.sort((a, b) => compareFaces(p, 1, a, b));
@@ -559,7 +731,7 @@ export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec):
     const save = opSave(t);
     const run = writeOutlines(t, unique, spec, pinned);
     if (!run.ok) return rollback(t, save, run);
-    const retry = run.value.retry.length > 0 ? run.value.retry : offRead(t, spec, run.value.alongs);
+    const retry = run.value.retry.length > 0 || spec.readBy?.again === false ? run.value.retry : offRead(t, spec, run.value.alongs);
     if (retry.length > 0) {
       rollback(t, save, err('E_INVARIANT', 'outline: an end to pin first'));
       for (const k of retry) pinned.add(k);
@@ -576,13 +748,18 @@ export function bandCore(t: OpenTx, faces: readonly FaceId[], spec: EngineSpec):
       continue;
     }
     if (!done.ok) return rollback(t, save, done);
+    if (spec.refuse !== undefined) return rollback(t, save, err('E_INVARIANT', spec.refuse));
     return ok(done.value, [...run.warnings, ...done.warnings]);
   }
 }
 
-/** A face's reading on the open transaction, with the engine's widths and contacts (the one function, kerb.ts). */
+/**
+ * A face's reading on the open transaction, with the engine's widths and contacts: the one handed in, else the engine's
+ * read source's (none given: the one function, kerb.ts `readKerb`). Every reading of the engine is made here.
+ */
 function readOn(t: OpenTx, f: FaceId, spec: EngineSpec, cache: Map<string, Spine | null> = new Map()): KernelResult<Read> {
-  return readKerb(t, f, spec.widths, cache, spec.vertexContacts);
+  const given = spec.reads?.get(f);
+  return given !== undefined ? ok(given) : (spec.readBy?.read ?? readKerb)(t, f, spec.widths, cache, spec.vertexContacts);
 }
 
 /**
@@ -622,7 +799,7 @@ function writeOutlines(t: OpenTx, unique: readonly FaceId[], spec: EngineSpec, p
   const openEnds: { read: Read; piece: number; points: LatticePoint[]; v: VertexId }[] = [];
   // a sliver piece (within attractCm of F's boundary) whose end no closing could close is folded on the next run
   const foldable = (read: Read, i: number, piece: Piece): boolean => !pinned.has(foldKey(read.face, i)) && pieceWidth(read.rings, piece.points) <= LATTICE.attractCm;
-  CLOSINGS.set(p, log);
+  if (spec.quiet !== true) CLOSINGS.set(p, log);
   const cache = new Map<string, Spine | null>();
   const reads: Read[] = [];
   for (const f of unique) {

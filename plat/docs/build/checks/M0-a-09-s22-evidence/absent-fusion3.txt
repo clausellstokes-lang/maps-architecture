@@ -1,0 +1,11 @@
+ABSENT fusion 3 at CITY OFF: 235.3 s; root db72c0bf0fa021ca873fd7f5f6f30d7b; blocks 1057, compared 1239, exact 1223 (0.9871), within1cm 1232, beyond 0, max 28.94 cm, S9 refused 0, reads refused 0, seedless kerb parts 0, drift beyond 0; S8 132378 ms, 1207 cuts, 109.7 ms a cut; rungs {"S8/F-CUT/pre":145,"S8/F-CUT/a":1033,"S8/F-CUT/deep":423,"S8/F-CUT/antenna":81,"S8/F-CUT/b":8,"S8/F-CUT/c":7,"S8/F-CUT/d":3}
+ABSENT fusion 3 at CITY ON: 326.6 s; root db72c0bf0fa021ca873fd7f5f6f30d7b
+WATCH fusion 3 at CITY: reads 5242 (bandUnion's 0); rungs 1 / 2 / refused on both 5242 / 0 / 0; first rung refused {}; lays off X 4146 (11699 pieces, 7 not thin); L1 lays with a finer record within attractCm 0 of 4003 (0 records); a lay: 249.39 work units, 6.30 insertions, 22.69 vertices against X's 32.35; ms a read: exact 4.53, lay 9.55, served 34.93; reads the construction refused 0 
+WATCH thick face 546 (L1): 33568,52609 34434,54749 34408,54760
+WATCH thick face 551 (L1): 33568,52609 34434,54749 34408,54760
+WATCH thick face 552 (L1): 33568,52609 34434,54749 34408,54760
+WATCH thick face 552 (L1): 33568,52609 34434,54749 34408,54760
+WATCH thick face 554 (L1): 33568,52609 34434,54749 34408,54760
+WATCH thick face 554 (L1): 33568,52609 34434,54749 34408,54760
+WATCH thick face 554 (L2): 33568,52609 34434,54749 34408,54760
+VERDICT ABSENT fusion 3 at CITY: PASS — SeedRecords OFF / ON byte-identical; roots db72c0bf0fa021ca873fd7f5f6f30d7b / db72c0bf0fa021ca873fd7f5f6f30d7b
