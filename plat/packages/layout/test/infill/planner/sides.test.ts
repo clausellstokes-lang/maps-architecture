@@ -3,11 +3,11 @@
 // `arcMaxCm`, which the planner passes — M0-a-10's check note N-1; C-0159 (4)), "perpendicular to a side" read against
 // the run's chord or, on a curved run, its tangent over ± 5 m — never one short segment of a round-joined kerb; the
 // canonical rings, the line and ray tests.
-import { LATTICE } from '@plat/kernel';
+import { LATTICE, ratio } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { cornerScale, planCut, TOUCH_CM } from '../../../src/infill/planner.js';
-import { canonicalRings, faceSides, insideFace, lineCrossings, rayHit, runAt, sideDir } from '../../../src/infill/sides.js';
-import { arc, asCut, CTX, dot, FACES, ring, spineBeside, streamsFor } from './support.js';
+import { canonicalRings, faceSides, insideFace, lengthAt, lengthAtKept, lineCrossings, quotient, rayHit, runAt, sideDir, sidesOf, type XY } from '../../../src/infill/sides.js';
+import { arc, asCut, CTX, dot, FACE_NAMES, FACES, ring, spineBeside, streamsFor } from './support.js';
 
 describe('the runs the planner reads', () => {
   it('passes the kerb\'s corner scale: a round-joined kerb reads as four runs meeting at virtual corners', () => {
@@ -144,5 +144,73 @@ describe('the line and ray tests', () => {
     expect(runAt(sides, 0, { x: 12000, y: 0 })).toBe(0);
     expect(sides.runs[runAt(sides, 1, { x: 5500, y: 4000 })].ring).toBe(1);
     expect(runAt(sides, 5, { x: 0, y: 0 })).toBe(-1);
+  });
+});
+
+describe('the scalar forms (round S4)', () => {
+  it('`quotient` is ratio()\'s quotient for a length and an area, and the given number under its floor', () => {
+    for (const den of [1, -1, 0.999_999, -0.999_999, 0, 3, -7.25, 1e9, NaN, Infinity]) {
+      for (const n of [0, -0, 1, -5.5, 1e12]) {
+        for (const kind of ['length', 'area'] as const) {
+          const r = ratio(n, den, kind);
+          expect(quotient(n, den, 0.5)).toBe(r.ok ? r.value : 0.5);
+        }
+      }
+    }
+  });
+
+  it('`sidesOf` over canonical rings is `faceSides` over the rings', () => {
+    for (const name of FACE_NAMES) {
+      const rings = FACES[name].rings;
+      expect(sidesOf(canonicalRings(rings), 1000, 300, 500)).toEqual(faceSides(rings, 1000, 300, 500));
+    }
+  });
+});
+
+describe('`lengthAtKept`: a portal\'s length along its street, kept per array', () => {
+  const P = (x: number, y: number): XY => ({ x, y });
+
+  /** The line with every read of a point counted. */
+  function counted(line: readonly XY[]): { line: readonly XY[]; reads: () => number } {
+    let n = 0;
+    const l = line.map((p) => ({
+      get x() {
+        n += 1;
+        return p.x;
+      },
+      get y() {
+        n += 1;
+        return p.y;
+      },
+    }));
+    return { line: l, reads: () => n };
+  }
+
+  it('is `lengthAt`, and asks a line about one lattice point once', () => {
+    const c = counted([P(0, 0), P(5000, 137), P(9000, 2411)]);
+    const at = P(6003, 709);
+    const want = lengthAt([P(0, 0), P(5000, 137), P(9000, 2411)], at);
+    expect(lengthAtKept(c.line, at)).toBe(want);
+    const once = c.reads();
+    expect(once).toBeGreaterThan(0);
+    expect(lengthAtKept(c.line, at)).toBe(want);
+    expect(lengthAtKept(c.line, P(6003, 709))).toBe(want);
+    expect(c.reads()).toBe(once);
+    // Its neighbours are points of their own, as is its mirror.
+    for (const q of [P(6004, 709), P(6003, 710), P(709, 6003), P(-6003, 709), P(6003, -709)]) expect(lengthAtKept(c.line, q)).toBe(lengthAt(c.line, q));
+  });
+
+  it('keeps nothing of a point off the lattice', () => {
+    const line = [P(0, 0), P(5000, 137)];
+    for (const q of [P(100.25, 3), P(100, 3.5), P(100.75, 3), P(2 ** 23, 0), P(NaN, 0)]) expect(lengthAtKept(line, q)).toBe(lengthAt(line, q));
+  });
+
+  it('is kept by the array and by nothing about it: a split street, with the same ends, is measured again', () => {
+    const at = P(6003, 709);
+    const whole = [P(0, 0), P(9000, 2411)];
+    const split = [P(0, 0), P(3000, 1400), P(9000, 2411)];
+    const other = [P(0, 0), P(3000, -900), P(9000, 2411)];
+    for (const line of [whole, split, other, whole, split, other]) expect(lengthAtKept(line, at)).toBe(lengthAt(line, at));
+    expect(new Set([whole, split, other].map((l) => lengthAtKept(l, at))).size).toBe(3);
   });
 });

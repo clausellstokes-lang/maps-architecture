@@ -276,3 +276,106 @@ from the tree with a byte compare before each mutant and after the last, and ran
 round and the three pins); the scan tests of `test/infill` (J812; `PLAT_FUZZ_RUNS=1000`, seed 1922404217) 5 files 28 / 28,
 exit 0. **RELATED@1000 is not run in this round**, by its brief: it runs once in M0-b-03 S9's chain, over the changed sources
 of both legs. Logs, stores and exit codes in `/home/user/maps-scratch/waves/b02-s3-work/`.
+
+## Hardening round S4 — the builder's notes (lane `build/M0-b-02-fix-s4`, 2026-12-23)
+
+The session's hardening round S4 of M0-b-02 (J237 (2), J238, J567) for the plan-first form of S8 (J824): the planner's own
+cost. One line. Sources: `planner.ts` (`bb928fa2…` → `d0cd7bfb…`) and `sides.ts` (`5f3d1339…` → `37d2b2c4…`); tests:
+`corner.test.ts`, `ends.test.ts`, `sides.test.ts`; by loan `bench/test/bentcut/planner-scalars.test.ts` and its support
+`planner-old/`. No index, signature, message text or type of an exported function changes. The choices row is C-0554.
+
+| row | outcome | the change | pin (red without the fix) | mutants |
+|---|---|---|---|---|
+| LINE 1: an object per point, every ring scanned per question | **FIXED + PINNED; NO SHIFT** | (a) `sides.ts`: `unit`, `nearestOnSegment`, `runAt`, `lineCrossings`, `rayHit`, `insideFace`, `segmentClear`, `pointAtLength`, `lineLength` and `lengthAt` run on scalars; `quotient(n, d, below)` is `ratio()`'s test and quotient with no result object. (b) `planner.ts`: `footOn` walks a run on flat arrays (`RunWalk`), the segments' lengths and directions taken once per run; `spineHit`, `centroid` and the frame's extent on scalars. (c) `lengthAtKept`: a portal's length along its street, kept per `KerbSpine.points` ARRAY (a WeakMap), read by `slideEnd`. (d) Work done twice is done once: the OBB, and the canonical rings (`sidesOf`) | loaned: old form against new, bit for bit, on 2 × 10⁴ faces of each of `M0B_KINDS` with streets and portals under five contexts, a second attempt, and every function of `sides.ts` at drawn and degenerate points; a hand face replanned with its street split; every `planCut` and `faceSides` call of fusion 3 and integrated 4 at CITY. Lasting, in the planner folder: `farSide` against its definition through `pointAtLength` and `sideDir`; the split street; the portals measured once; `quotient` against `ratio()`; the first of two spines met at one distance | table below |
+
+**What is skipped, and why it is exact.** Nothing is rounded or skipped by a tolerance. Three steps are left out because
+they cannot change an answer: (1) the bisection stops when its midpoint is one of its two ends, whose signs are known, so
+no later halving moves either; (2) a straight run that does not face the first leg is passed over before its foot is
+sought, the facing test reading one direction wherever the foot falls; (3) a bisection's search for its segment starts at
+the segment before the one it is on (an arc length at a vertex is read as the end of the earlier one, as before).
+
+**Where the code goes past the prototype's reading, or stops short of it.** The prototype skips a street segment outside
+the reach's box: not taken, since a hit's distance is rounded and the box would be a tolerance. It keeps a run's line per
+`Run`: not needed, a walk loads each run once per far side. It keeps the table's cells between plans: not taken, they do
+not show in the profile. The kept length gains little under today's S8, which reads each street anew for every face; the
+plan-first form hands the same arrays over.
+
+**Cost, reported** (replay of the recorded calls, one process, warm passes of `planCut`; informative, not a timing gate):
+
+| `planCut` | before: median (least – most) | after: median (least – most) |
+|---|---|---|
+| fusion 3, 2 087 plans | 646 ms (535 – 1 013) | 110 ms (93 – 168) |
+| integrated 4, 2 682 plans | 992 ms (738 – 1 345) | 154 ms (124 – 214) |
+
+Eight pairs of processes, old and new in turn, nine warm passes each (72 a cell) with nothing else running
+(`cost-idle.log`). The container is noisy: the old form's passes spread by 1.8 times, so the least values (5.8 and 6.0 times
+apart) are the steadier ratio and no single figure is exact. An earlier series of the same length (`cost-final.log`) is not
+used, its last part having run beside the lint; it reads 613 → 107 ms and 819 → 138 ms. **`faceSides` alone is no faster**:
+its medians are 32 → 33 ms (5 513 calls over both towns) and 51 → 42 ms with the least value 33 ms in both forms, since its
+time is the kernel's `sideRuns` (S4-2). The whole derivation's wall time was not measured.
+
+**Self-check (J183).** One mirror, `/home/user/maps-scratch/waves/selfcheck-build-M0-b-02-fix-s4/plat` (no link out of it;
+`@plat/kernel` resolves inside it; removed). Each mutant ran the planner folder and the loaned test's faces and hand face at
+`PLAT_FUZZ_RUNS=1000` (2 000 faces a kind), seed 20261223; files restored and compared before each and after the last.
+
+| mutant | the fault | planner folder | loaned test |
+|---|---|---|---|
+| control | none | green | green |
+| M1b | sum order: the tangent's chord | **RED** | **RED** |
+| M2 | sum order: the ray's vector without its far end's rounding | green | **RED** |
+| M3 | sum order: K · d less p · d | **RED** | **RED** |
+| M4 | sum order: the frame's extent | green | **RED** |
+| M14 | sum order: a crossing's point from the far vertex | **RED** | **RED** |
+| M18b | sum order: `lengthAt`'s length measured back from the segment's end | green | **RED** |
+| M20 | the centroid taken about the origin | **RED** | **RED** |
+| M22 | sum order: `nearestOnSegment`'s distance | green | **RED** |
+| M5 | the kept length keyed by the street's end points | **RED** (3) | **RED** (the hand face) |
+| M6, M25 | nothing kept; `slideEnd` measures afresh | **RED** | green (the same doubles) |
+| M7, M8 | the kept key drops y; the kept length rounded to 10⁻⁶ cm | **RED** | **RED** |
+| M10 | the bisection stopped by a tolerance | **RED** | **RED** |
+| M11 | `ratio()`'s floor open at 1 | **RED** | **RED** |
+| M12 | the straight run's facing test turned | **RED** | **RED** |
+| M15 | a point at a segment's end read on the next | green | **RED** |
+| M19 | the tangent's window by the segment's length, not the difference of the sums | **RED** | **RED** |
+| M21 | two spines met at one distance: the later | **RED** (a pin this round adds) | green |
+| M16 | a ray's length × 2²⁵ before the division | green | green: EQUIVALENT, a power of two is exact |
+| M1, M13, M17, M18, M23 | an order swapped inside a value that is only compared (a nearest segment's distance, a clear or inside test) | green | green: the value never leaves the function, so the swap shows only where the comparison turns on a last bit; none did |
+| M9 | an arc length at a vertex read on the segment after it | green | green: 1 185 feet of 48 000 aimed at vertices ended there, all at the same point |
+| M24 | of two feet at one distance, the later | green | green: no tie to the last bit in 448 symmetrical cases |
+
+**NO SHIFT and the refusal census (J264, N-58).** Before = the base's files, after = the tree.
+
+* The planner's registered families (`b02-s4-work/families.mts`): the eight faces × seeds 1 – 200 × three contexts, attempts 1
+  and 2 and reroll 3 / epoch 2 on seeds 1 – 60, portals at seven offsets of each spine end and at both, seeds 1 – 40:
+  **12 952 of 12 952 plans identical to the bit**. E_* **6 → 6** (`far run`, attempts: R5-1 / N14's LAWFUL class, step 8's
+  ladder takes the face); `nextRung` 2 680 → 2 680. The portal family is this seat's rebuild, so its size is not S3's.
+* Thirty derivations: CITY fusion 1, 2, 3 and integrated 1, 4, 20; flat and river × fusion and integrated × seeds 1 – 6 at 900 ha,
+  30 ha walled: model root, stage roots, report and S8's report equal on **30 of 30**; bugs 0 → 0.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S4-1 | `ladder.ts` (`slideEnd`, `tipInPortalGap`) and `portals.ts` (`spinePortals`, `portalGapBreach`, `portalInvariant`) measure a portal's length with `lengthAt` and divide through result objects. `lengthAtKept` and `quotient` are exported by path for them. | M0-b-03 S11 (line 4, the judges) reads both. | M0-b-03 |
+| S4-2 | What is left of a plan's time is the kernel's `sideRuns` (its `atan2` per edge) and `obb`; the fabric also calls `faceSides` for each face that `planCut` reads again. | The plan-first form hands the sides in; the signature would be its own change. | M0-b-03 S11 |
+
+**Gates on the final files**: `install --frozen-lockfile` 0; `lint` 0 (eslint 1344 files, 0 errors, `probe-red ok`, 9 whole-tree checks); `build` 0;
+`scan` 0 (119 hits, all allowed, 0 unreviewed). NEAR `packages/layout/test/infill/planner/` at the PR size (fast-check seed -326238294): 10 files
+141 / 141, exit 0. The loaned `bench/test/bentcut/planner-scalars.test.ts` at full strength (seed 20261223): 8 / 8, exit 0, 772 s:
+100 000 faces, and fusion 3 and integrated 4 at CITY. The scan tests of `test/infill` (J812; `PLAT_FUZZ_RUNS=1000`, seed
+20261223): 5 files 28 / 28, exit 0. **RELATED@1000** over `planner.ts` and `sides.ts` (RELATED's own list of 295 files, 25 chunks
+of 12, `PLAT_FUZZ_SEED=20261223`): **3 707 of 3 708 pass, one red**, `bench/test/site/summary.test.ts`'s canary (chunk 04) — the
+head's declared red (J772 (7)): relief-60 coarse seed 46 reads `4c9647bf…` against the summary's `eb2046dd…`, the received digest
+that `checks/M0-a-03-s2.md` and `checks/M0-e-02-notes.md` record on their bases, so this round did not move it; the summary is
+neither re-run nor edited. Logs, stores and exit codes in `/home/user/maps-scratch/waves/b02-s4-work/`.
+
+## Hardening round S4 — the closing check's notes (lane `check/M0-b-02-close-s4`, 2026-12-23)
+
+These rows come from the closing check of round S4 (verdict and evidence in `checks/M0-b-02-s4.md`: PASS). None is a blocker.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| S4-c1 | **A run with a segment under 2⁻²⁰ cm: the two forms part.** `RunWalk.load` gives no foot for the whole run; the old `pointAtLength` skipped the one segment and went on. A run's points are a canonical ring's lattice vertices, so no input the planner is handed reaches it (and `sideRuns` over rings with repeats is not the planner's call: `planCut` hands `sidesOf` canonical rings). The same holds for `pointAtLength`'s pre-check `l · 2²⁰ ≥ 1` against a coordinate near 10¹⁵⁰, where the old `unit` overflowed. | A line in `RunWalk.load`'s comment is there; a hand test of a run with a repeated point through `farSide` would pin the reading if `farSide` is ever handed foreign sides. | M4 |
+| S4-c2 | **`lengthAtKept` rests on a `points` array never being edited in place** (C-0554 (3) says so). Today every caller builds a new array per face (`bentCutFabric.kerbFace` through `chainRuns`; `bench/src/bentcut/signature.ts`), and no file of `infill`, `bench/src/bentcut` or `bench/src/fusion` edits one; `readonly` is the type's word only. The plan-first form keeps arrays between plans: an in-place edit there would be read stale, silently. | When S8 turns to the plan-first form (M0-b-03 S11), the seat that makes arrays persist freezes them (`Object.freeze`) where it builds them, or pins with a test that a split builds a new array. | M0-b-03 S11 |
+| S4-c3 | **`quotient` reads `RATIO_FLOOR.length` for a length and for an area.** Both floors are 1 today; `sides.test.ts` holds `quotient` to `ratio()` for both kinds, so a floor that moves in the kernel turns that test red. | None now; the test is the guard. | — |
+| S4-c4 | **A working rule, for the session:** the builder's ledger row L-0935 discloses one read-only `git status --short` at its start, against "run no git command". Nothing was written and no reference file read: not a clean-room breach. | The session's to rule; no file of the item is affected. | session |
+| S4-c5 | **Nine of this seat's thirty mutants stay green under the folder and the loaned test, at 1000 and at full size.** Three are equivalent on honest input: × 2²⁵ before `rayHit`'s division (a power of two); the centroid's product distributed (whole numbers, exact below 2⁵³ — a ring of radius up to 1 200 m never differs); `pointAtLength` skipping a segment under 1 cm (a lattice line has none). Six swap an order inside a value that is only compared — the distance in `lengthAt`, `runAt` and `RunWalk.tangent`, the product before the division in `segmentClear` and `insideFace` — or turn `footOn`'s tie to the later foot. None changes a plan: the item's own sweep at full size is green under all nine, and this lane's own old-against-new sweep run with each mutant in place (31 500 plans and a town) agrees wherever it ran whole. Four are told apart only by a direct question of `sides.ts` on an input the planner never hands it: a line that runs back over itself (`lengthAt`), a point off the boundary on an edge's own line past its end, or a ring that overlaps itself (`runAt`), a tolerance of 0 (`segmentClear`), a line with a segment between 2⁻²⁰ and 1 cm (`pointAtLength`). The tie honest input does make (a nearest point that is a vertex two segments share) gives one answer under either order. | A further hardening test, where the order inside these comparisons should be held past the loaned test's life: four fixed vectors in `sides.test.ts`, each the old form's answer written out — `lengthAt` on a retraced line, `runAt` at a point on an edge's line past its corner, `segmentClear` at tolerance 0 along an edge, `pointAtLength` on a line with a 0.5 cm segment. The loaned test and `planner-old/` go at the plan-first switch (M0-b-03 S11); the seat that deletes them carries over, as fixed vectors, whichever of its side questions the folder does not hold (the builder's table lists five mutants that only the loaned test turns red: M2, M4, M15, M18b, M22). | M4; the carry-over at M0-b-03 S11 |
+| S4-c6 | **RELATED@1000 of this check** (295 files, 25 chunks of 12, `PLAT_FUZZ_SEED=915527`): 3 707 of 3 708 pass. The one red is `bench/test/site/summary.test.ts`'s canary, the head's declared red (J772 (7)), with the received digest `4c9647bf…` that earlier checks record on their bases. No load flake and no other red at this seed. | None for the item; the summary is the session's to re-run. | session |

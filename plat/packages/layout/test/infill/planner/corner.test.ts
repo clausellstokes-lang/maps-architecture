@@ -7,10 +7,65 @@
 // E_NOT_TWO_CROSSINGS when no far run qualifies.
 import { describe, expect, it } from 'vitest';
 import { cutCells, farSide, planCut } from '../../../src/infill/planner.js';
-import { faceSides, isCurved } from '../../../src/infill/sides.js';
+import { faceSides, isCurved, leftOf, lineLength, pointAtLength, segmentClear, sideDir, type FaceSides, type XY } from '../../../src/infill/sides.js';
 import { asCut, checkGeometry, cross, CTX, dot, FACE_NAMES, FACES, farDirAt, latticeTol, norm, ring, streamsFor, sub, unitV } from './support.js';
 
 const SEEDS = 120;
+
+/**
+ * §4.6 step 5's perpendicular foot as C-0222 (8) states it, through `pointAtLength` and `sideDir`, one object a question:
+ * the form `farSide`'s walk on flat arrays replaced (hardening round S4) and is held to.
+ */
+function footOf(sides: FaceSides, r: number, K: XY): { foot: XY; dir: XY } | null {
+  const run = sides.runs[r];
+  const total = lineLength(run.points);
+  const at = (s: number): { p: XY; d: XY; g: number } => {
+    const q = pointAtLength(run.points, s);
+    if (q === null) throw new Error('a run with no point');
+    const d = sideDir(sides, run, q.p);
+    return { p: q.p, d, g: dot(sub(K, q.p), d) };
+  };
+  const samples: number[] = [];
+  let acc = 0;
+  for (let i = 0; i + 1 < run.points.length; i += 1) {
+    const l = lineLength(run.points.slice(i, i + 2));
+    samples.push(acc, acc + l / 2);
+    acc += l;
+  }
+  samples.push(total);
+  let best: { foot: XY; dir: XY; d2: number } | null = null;
+  for (let i = 1; i < samples.length; i += 1) {
+    const up = at(samples[i - 1]).g > 0;
+    if (at(samples[i]).g > 0 === up) continue;
+    let [lo, hi] = [samples[i - 1], samples[i]];
+    for (let k = 0; k < 60; k += 1) {
+      const mid = (lo + hi) / 2;
+      if (at(mid).g > 0 === up) lo = mid;
+      else hi = mid;
+    }
+    const s = (lo + hi) / 2;
+    const root = at(s);
+    const e = sub(K, root.p);
+    if (s > 0.5 && s < total - 0.5 && (best === null || dot(e, e) < best.d2)) best = { foot: root.p, dir: root.d, d2: dot(e, e) };
+  }
+  return best === null ? null : { foot: best.foot, dir: best.dir };
+}
+
+/** Step 5's far run over `footOf`. */
+function farOf(sides: FaceSides, K: XY, u1: XY): { run: number; foot: XY; dir: XY; outward: XY } | null {
+  let far: { run: number; foot: XY; dir: XY; outward: XY } | null = null;
+  let score = -1;
+  for (let r = 0; r < sides.runs.length; r += 1) {
+    const f = footOf(sides, r, K);
+    if (f === null) continue;
+    const n = leftOf(f.dir);
+    const c = cross(u1, f.dir) ** 2;
+    if (!(dot(n, u1) < 0) || norm(sub(f.foot, K)) < 0.5 || !segmentClear(sides.rings, K, f.foot, 0.5) || c <= score) continue;
+    score = c;
+    far = { run: r, ...f, outward: { x: -n.x, y: -n.y } };
+  }
+  return far;
+}
 
 describe('T37-1: the corner K', () => {
   it('sits at o + (λ − 2o) · b from A on the first leg — at least o from both ends — with b the corner draw', () => {
@@ -113,6 +168,42 @@ describe('T37-1: the far run and the second leg', () => {
     }
     // The curved cases are reached: the curved, Chaikin and round-joined faces each meet a curved far run.
     for (const name of ['curved', 'chaikin', 'roundJoined']) expect(curvedFar.get(name) ?? 0).toBeGreaterThan(SEEDS / 4);
+  });
+
+  it('is found as the definition reads, to the bit: `pointAtLength`\'s point, `sideDir`\'s direction, sixty halvings', () => {
+    let curved = 0;
+    let none = 0;
+    for (const name of FACE_NAMES) {
+      const { sides } = asCut(planCut(FACES[name], CTX, streamsFor(1)));
+      for (let k = 0; k < 40; k += 1) {
+        const K = { x: 900 + ((k * 3617) % 11_000) + k / 7, y: 700 + ((k * 2411) % 6000) + k / 11 };
+        const u1 = unitV({ x: Math.cos(k), y: Math.sin(k) });
+        const got = farSide(sides, K, u1);
+        expect(got).toEqual(farOf(sides, K, u1));
+        if (got === null) none += 1;
+        else if (isCurved(sides.runs[got.run])) curved += 1;
+      }
+    }
+    expect(curved).toBeGreaterThan(40);
+    expect(none).toBeGreaterThan(0);
+  });
+
+  it('is found so at a vertex of the run too, where two of its segments meet', () => {
+    // A leaning straight north side of four segments, K square under each of its inner vertices at many distances.
+    const vs = [1, 2, 3].map((k) => ({ x: 12_000 - 3001 * k, y: 7000 - 137 * k }));
+    const sides = faceSides([ring([[0, 0], [12_000, 0], [12_000, 7000], ...vs.map((v) => [v.x, v.y] as [number, number]), [12_000 - 3001 * 4, 7000 - 137 * 4]])], 1000, 0, 500);
+    let at = 0;
+    for (const v of vs) {
+      for (let k = 1; k <= 400; k += 1) {
+        const d = 7 * k;
+        const n = unitV({ x: 137, y: -3001 });
+        const K = { x: v.x + n.x * d, y: v.y + n.y * d };
+        const got = farSide(sides, K, { x: 0, y: 1 });
+        expect(got).toEqual(farOf(sides, K, { x: 0, y: 1 }));
+        if (got !== null && norm(sub(got.foot, v)) < 1e-6) at += 1;
+      }
+    }
+    expect(at).toBe(1200);
   });
 
   it('returns E_NOT_TWO_CROSSINGS when no run qualifies, with the steps found so far', () => {
