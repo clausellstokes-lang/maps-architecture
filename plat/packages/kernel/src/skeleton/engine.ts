@@ -42,19 +42,36 @@
 // the candidate events the queue gathers: a gathered event within 1 mm in offset time and 1 cm in position of the
 // earliest joins it (its vertices and its split target), and a split whose point lies within 1 cm of an end of the edge
 // it splits is that end vertex's event (the end joins; nothing is split). The queue gathers every edge collapse of the
-// wavefront, but a reflex vertex's splits only in time order up to the earliest event found so far plus `eps`, the
-// rounding scale (the edge collapses are read first, then the vertices in order; one split per vertex, its first hit).
+// wavefront, but a reflex or straight vertex's splits only in time order up to the earliest event found so far plus
+// `eps`, the coincidence scale (the edge collapses are read first, then the vertices in order; one split per vertex, its
+// first hit).
 // So every edge collapse within the millimetre joins, while a split is gathered only within `eps` of the earliest event
 // found by the time its vertex is read: a split later than the final earliest by more than `eps` and less than 1 mm
 // joins only when the earlier event was found after its vertex was read, and is otherwise no candidate and does not join
-// (hardening round S8; Q197 (c), N-s7c-3). The wider
-// look-ahead — split candidates read up to 1 mm past the earliest — is not taken: tried in round S7, it moved no face of
-// the 57 measured (checks/M0-a-11-notes.md 'Hardening round S7'); widening it is Q197 (a)'s decision. Without this
+// (hardening round S8; Q197 (c), N-s7c-3). The wider look-ahead — split candidates read up to 1 mm past the earliest — is
+// not taken: tried in round S7, it moved no face of the 57 measured (checks/M0-a-11-notes.md 'Hardening round S7'), and
+// the fourth reading below validates the faces left without it (round S9; Q197 (a)). Without the third
 // reading a sharp spike's tip meeting both of its base vertices within a fraction of a millimetre leaves a sub-millimetre
 // wavefront edge that collapses late, a split taken alone just past the end of its edge cannot alternate, and two reflex
 // vertices meeting split an edge a millimetre from its end — the spike class the validator rejects (checks/M0-a-11-notes.md
 // 'Hardening round S7'). `skeleton()` takes it only when the strict and the tolerant readings both give no validated
 // graph, under what is left of the same law, so no output either of them validates moves.
+//
+// A fourth reading, `fine` (hardening round S9; Q221, Q197 (a)), is the strict one with a coincidence scale that is a
+// rounding scale. The other three join every event within `eps` of the one taken, 10⁻⁹ of the rings' extent: 2 · 10⁻⁴
+// to 6.5 · 10⁻⁴ cm on a town's river. The two banks of a river are offsets of one course, antiparallel to within the
+// lattice's rounding, so the ridge vertex between them has k = tan(θ / 2) of 1 000 to 500 000: that many centimetres
+// along the channel per centimetre of offset time. Where a bank bends, two such vertices reach the bend 10⁻⁵ to 3 ·
+// 10⁻⁴ apart; they are different events, and joined as one they lose an edge of one bank from the order at the node,
+// which then fails to alternate there or later, or leaves two arcs crossing. The fine reading joins only what coincides
+// to the precision of the coordinates (`EPS_FINE`, whatever the extent). The two millimetre rules above are off in it:
+// a near miss does not join (the ridge vertex born there would start up to 1 mm off its lines, decimetres along the
+// channel at k = 800), and a fold takes both its neighbours only where they coincide. The 1 mrad fold order, the
+// anchored start, the crack and the two-vertex ring act as in the strict reading, and §3.8's 1 cm acts on the finished
+// graph alone (coalesce.ts, and uncross.ts after it). It is taken last because only there can it move no output an
+// earlier reading validates: what it gives for a face they validate differs from theirs in the sub-millimetre
+// structure. `skeleton()` keeps a quarter of the law's floor for it, since the coalescing reading can resolve one event
+// over and over to the end of its law.
 import { ratio } from '../num/index.js';
 import { halfPlaneOf } from '../num/exact.js';
 
@@ -64,6 +81,11 @@ const SCALE = 1_099_511_627_776;
 /** The coincidence scale: 10⁻⁹ of the rings' extent, at least 10⁻⁵ cm — far above rounding, far below 1 mm. */
 const EPS_REL = 1e-9;
 const EPS_MIN = 1e-5;
+/**
+ * The fine reading's coincidence scale, whatever the extent: 10⁻⁷ cm, some 27 units in the last place of 2²⁴ cm, the
+ * largest coordinate a face read from its own bounding-box corner can have.
+ */
+const EPS_FINE = 1e-7;
 
 /** The millimetre rules' 1 mm (C-0168 (4)): in position, and in offset time for the near miss's moment. */
 const NEAR_CM = 0.1;
@@ -250,17 +272,19 @@ function turnK(L: Lines, a: number, b: number): number {
  * The engine's readings of near-coincident structure (the header above): `strict` resolves only events coincident to
  * the coordinates' rounding scale; `tolerant`, taken by `skeleton()` only after a strict run gives no validated graph,
  * joins a neighbouring vertex within 1 cm of an event and reads an order within 1° by alternation; `coalescing`, taken
- * only after both give none, is the tolerant reading with §3.8's 1 mm / 1 cm coalescing of events applied at the event.
+ * only after both give none, is the tolerant reading with §3.8's 1 mm / 1 cm coalescing of events applied at the event;
+ * `fine`, taken only after all three give none, is the strict reading with only coincident events joined.
  */
-export type EngineReading = 'strict' | 'tolerant' | 'coalescing';
+export type EngineReading = 'strict' | 'tolerant' | 'coalescing' | 'fine';
 
 /**
  * Runs the wavefront to its end. `limit` is the event law (the caller passes §3.8's 4 · (n + r) + 64, or a larger
  * table law, less what an earlier reading of the same rings spent); the result is complete only with status `ok`.
  */
 export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks = {}, reading: EngineReading = 'strict'): EngineResult {
-  const tolerant = reading !== 'strict';
   const coalescing = reading === 'coalescing';
+  const tolerant = reading === 'tolerant' || coalescing;
+  const fine = reading === 'fine';
   const L = buildLines(inp);
   const n = inp.xs.length;
   let extent = 0;
@@ -268,7 +292,8 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks = 
     if (inp.xs[i] > extent) extent = inp.xs[i];
     if (inp.ys[i] > extent) extent = inp.ys[i];
   }
-  const eps = extent * EPS_REL > EPS_MIN ? extent * EPS_REL : EPS_MIN;
+  const scale = extent * EPS_REL > EPS_MIN ? extent * EPS_REL : EPS_MIN;
+  const eps = fine ? EPS_FINE : scale;
   const nodes: RawNode[] = [];
   const arcs: RawArc[] = [];
   for (let i = 0; i < n; i += 1) nodes.push({ x: inp.xs[i], y: inp.ys[i], t: 0 });
@@ -631,7 +656,7 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks = 
       const dp = Math.sqrt((ppx - x.x0) * (ppx - x.x0) + (ppy - x.y0) * (ppy - x.y0));
       const dq = Math.sqrt((qpx - x.x0) * (qpx - x.x0) + (qpy - x.y0) * (qpy - x.y0));
       let ok: boolean;
-      if (Math.abs(dp - dq) <= eps || (Math.abs(dp - dq) <= NEAR_CM && !crack(p.a, q.b))) ok = resolve(T, (ppx + qpx) * 0.5, (ppy + qpy) * 0.5, [x, p, q], []);
+      if (Math.abs(dp - dq) <= eps || (!fine && Math.abs(dp - dq) <= NEAR_CM && !crack(p.a, q.b))) ok = resolve(T, (ppx + qpx) * 0.5, (ppy + qpy) * 0.5, [x, p, q], []);
       else if (dp < dq) ok = resolve(T, ppx, ppy, [x, p], []);
       else ok = resolve(T, qpx, qpy, [x, q], []);
       if (!ok) return result('pairing');
@@ -675,6 +700,7 @@ export function runEngine(inp: EngineInput, limit: number, hooks: EngineHooks = 
             hit = u;
             break;
           }
+          if (fine) continue; // the fine reading joins only what coincides
           // just past an end: a near miss of the end vertex, kept aside
           if (sq < sa && sq >= sa - NEAR_CM) near.push({ t: te, x: c.qx, y: c.qy, u: v, v: null, target: u });
           else if (sq > sb && sq <= sb + NEAR_CM) near.push({ t: te, x: c.qx, y: c.qy, u: v, v: null, target: u.next });

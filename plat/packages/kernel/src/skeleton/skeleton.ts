@@ -3,16 +3,18 @@
 // as every geometry service refuses it). Every other outcome is ok: the validated skeleton, or — when the numeric
 // contract refuses the rings (without running), the queue reaches its work law (E_WORK_LIMIT), or the validator fails
 // the output — the reader's typed downgrade, reported W_DOWNGRADE (§3.8, §5.2 F-SKELETON). Never a crash, never
-// unvalidated output; nothing stored. The engine reads the rings strictly first; only when that gives no validated
-// graph does it read them again tolerantly (engine.ts's two readings), under what is left of the same work law, so
-// every input the strict reading validates keeps its output and the second reading only rescues a would-be downgrade.
-// A third reading, `coalescing` (§3.8's 1 mm / 1 cm coalescing of events at the event; hardening round S7), is taken
-// only when the first two give none, under what is left of the same law: no output either validates moves.
+// unvalidated output; nothing stored. The engine reads the rings in turn, four readings at most (engine.ts): `strict`
+// first; `tolerant` only when that gives no validated graph; `coalescing` (§3.8's 1 mm / 1 cm coalescing of events at the
+// event; hardening round S7) only when neither does; and `fine` (only coincident events joined, and then the crossings
+// that the validator's millimetre grid makes undone, uncross.ts; hardening round S9) only when none of the three does. So
+// a later reading only rescues a would-be downgrade. All four share one work law, each running under what the earlier ones
+// left; the two middle readings also leave the last a quarter of the law's floor, n + r + 16. A reading whose events make
+// progress has at most n + 2h − 2 of them for h holes, under a quarter, so only one that repeats itself is cut off there.
 import { offLattice } from '../geom/common.js';
 import { ok, type KernelResult } from '../num/index.js';
 import type { Cm, Polygon } from '../types/index.js';
 import { coalesce, type RawGraph } from './coalesce.js';
-import { buildLines, runEngine, skeletonEventLimit, type EngineHooks, type EngineReading } from './engine.js';
+import { buildLines, runEngine, skeletonEventLimit, type EngineHooks, type EngineReading, type Lines } from './engine.js';
 import { prepareRings } from './prepare.js';
 import type {
   DowngradePath,
@@ -23,7 +25,11 @@ import type {
   SkeletonOptions,
   SkeletonUse,
 } from './types.js';
+import { uncross } from './uncross.js';
 import { validateSkeleton } from './validate.js';
+
+/** Half of §3.8's 1 cm: what the fine reading coalesces within first, since a wider merge puts more nodes across the arcs beside them. */
+const HALF_CM = 0.5;
 
 /** Each reader's downgrade (§3.8). */
 export const DOWNGRADE_OF: Readonly<Record<SkeletonUse, DowngradePath>> = Object.freeze({
@@ -43,6 +49,20 @@ function downgrade<A>(
   if (use === 'spine' && opts.medialAxis !== undefined) value.axis = opts.medialAxis(rings);
   const at = cause.code === 'contract' ? cause.at : undefined;
   return ok(value, [at === undefined ? { code: 'W_DOWNGRADE', count: 1 } : { code: 'W_DOWNGRADE', count: 1, at }]);
+}
+
+/**
+ * The graphs of a finished run in the order the validator judges them: coalesced (§3.8, C-0168 (4)), then the engine's own.
+ * The fine reading adds, once both have failed, the graph coalesced within 5 mm, the one within 1 cm and the engine's own,
+ * each with the crossings on the validator's grid undone (as it is when there is nothing to undo).
+ */
+function* graphsOf(raw: RawGraph, n: number, ringStart: Int32Array, lines: Lines, fine: boolean): Generator<RawGraph> {
+  const merged = coalesce(raw, n, lines);
+  if (merged !== null) yield merged;
+  yield raw;
+  if (!fine) return;
+  // a set: where nothing coalesces the three are one graph, tried once
+  for (const g of new Set([coalesce(raw, n, lines, HALF_CM) ?? raw, merged ?? raw, raw])) yield uncross(g, n, ringStart) ?? g;
 }
 
 /**
@@ -92,13 +112,17 @@ export function runSkeleton<A = unknown>(
   const lines = buildLines(input);
   let first: SkeletonFailure | null = null;
   let spent = 0;
-  for (const reading of ['strict', 'tolerant', 'coalescing'] as readonly EngineReading[]) {
-    // one law for every reading of the rings: a later reading runs under what the earlier ones left
-    const run = runEngine(input, limit - spent, hooks, reading);
+  for (const reading of ['strict', 'tolerant', 'coalescing', 'fine'] as readonly EngineReading[]) {
+    // one law for every reading of the rings: a later reading runs under what the earlier ones left, the middle two less
+    // the last one's quarter of the floor (a whole number: the floor is 4 · (n + r) + 64)
+    const middle = reading === 'tolerant' || reading === 'coalescing';
+    const left = limit - spent - (middle ? floor / 4 : 0);
+    if (left <= 0) continue;
+    const run = runEngine(input, left, hooks, reading);
     spent += run.events;
     if (run.status === 'workLimit') {
       if (first === null) return downgrade(rings, use, { code: 'E_WORK_LIMIT', count: spent, limit }, spent, opts);
-      break;
+      continue; // a middle reading that met its bound: the next one runs
     }
     const graphOf = (g: RawGraph): SkeletonGraph => ({
       kind: 'skeleton',
@@ -110,10 +134,8 @@ export function runSkeleton<A = unknown>(
       faces: [],
       events: spent,
     });
-    // §3.8's coalescing first (C-0168 (4)); the engine's own graph when the coalesced one does not validate
     const raw: RawGraph = { nodes: run.nodes, arcs: run.arcs };
-    const merged = run.status === 'ok' ? coalesce(raw, n, lines) : null;
-    for (const g of merged === null ? [raw] : [merged, raw]) {
+    for (const g of run.status === 'ok' ? graphsOf(raw, n, ringStart, lines, reading === 'fine') : [raw]) {
       const graph = graphOf(g);
       const verdict = validateSkeleton(graph);
       if (!verdict.ok) {

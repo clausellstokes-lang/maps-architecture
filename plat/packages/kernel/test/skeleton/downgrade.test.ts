@@ -2,8 +2,8 @@
 // numeric contract refuses takes the reader's downgrade, reported W_DOWNGRADE … Never a crash, never a roof line
 // outside its footprint and never unvalidated output" — on the validator's path: the engine finished (its wavefront
 // collapsed, status ok) and its output fails the validator. The engine reads the rings strictly and, only when that
-// gives no validated graph, tolerantly (engine.ts's two readings): a validator failure is the reader's downgrade when
-// neither reading validates, its cause the first failure. Two inputs show it: (a) a natural one, a 14-vertex rotated
+// gives no validated graph, in its three later readings (engine.ts): a validator failure is the reader's downgrade when
+// no reading validates, its cause the first failure. Two inputs show it: (a) a natural one, a 14-vertex rotated
 // orthogonal ring whose strict skeleton has two arcs crossing — the tolerant reading validates it (the hardening round
 // S3's declared shift: a downgrade before the round) — and (b) the engine's finished output corrupted through the test
 // hook `EngineHooks.finished` in every reading the way each of the four checks guards against, so the path stays
@@ -53,7 +53,7 @@ function validatorDowngrade(rings: LatticePoint[][], use: SkeletonUse, corrupt: 
       corrupt(nodes, arcs);
     },
   });
-  expect(finished).toBe(3); // the wavefront collapsed in all three readings (the third, coalescing, since hardening round S7): status ok, no work limit, no stall
+  expect(finished).toBe(4); // the wavefront collapsed in all four readings (the third, coalescing, since hardening round S7; the last, fine, since S9): status ok, no work limit, no stall
   expect(r.ok).toBe(true);
   if (!r.ok || r.value.kind !== 'downgrade') throw new Error(`expected a downgrade, got ${JSON.stringify(r).slice(0, 200)}`);
   const v = r.value;
