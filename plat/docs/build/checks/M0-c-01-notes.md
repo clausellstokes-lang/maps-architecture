@@ -686,3 +686,121 @@ census did not rise (0 → 0); every gate exits 0. The rows below fail nothing.
 | N-s6c-2 | Text, the builder's notes only (not C-0523): 'Hardening round S6' says of seed 2643 "its land 1.718 cells over the stage-1 share, T's own 0.718". T's own land there is 0.282 cells UNDER the share: the stage-1 land is T's plus two cells (the round's own pin on 2643, `(levelSet.landCm2 − threshold.landCm2) / cellAreaCm2` = 2) and 1.718 cells over the share, so T's own is 1.718 − 2 = −0.282 (measured so by this lane's first sitting on flat30 2643 and 19818 and on the cell family's index 256; seed 81: −0.282 → +0.718). C-0523's own sentences ("1.718 cells over the share"; T's selection "within one cell of the share") are right. | none (a later round touching that section may correct the parenthesis) | M4 |
 | N-s6c-3 | For the session (not this item's files): the author's ledger row L-0886 discloses one non-recursive `ls` of the project root and one of `docs/` (names only, piped to `head`) while locating the lane log. No forbidden folder was entered, listed or searched and no name was used; the brief's rule names recursive searches from the root and listing the forbidden folders themselves — disclosed, judged no breach. | the session may name the lane log's path in the brief so no seat looks for it | M0 (the session's) |
 | N-s6c-4 | For the session — RELATED@1000 over `siting/slice.ts` (this check's run in the tree: 25 chunks, 275 files, 3 478 tests, `PLAT_FUZZ_SEED=713061127`, three workers for chunks 01 – 24): 3 475 passed, 3 red. One is the head's declared red (bench/test/site/summary.test.ts's canary, J772 (7): relief-60 coarse seed 46 `4c9647bf…` vs the summary's `eb2046dd…`). Two are off the declared list and are NOT reds — each replayed ALONE at one worker under the same seed and green: (a) bench/test/timing-phase/script.test.ts "the detector (C-0103) … a real python3 child …" — "process: MainThread (pid 4325) at ≥ 10 % CPU: named, yet neither the child, the launch chain nor a prior offender": the detector saw a sibling vitest worker of the same three-worker run; alone 19 / 19 — a load flake; (b) packages/testkit/test/runner/constructive.test.ts "the static reading from the built bundle (N-7) …" — "packages/testkit/dist/index.js — run corepack pnpm build first": the container had come back from disk without the build's outputs (no `dist/` under any package; the build gate had exited 0 on 2026-11-13 and the tree is byte-identical since); after `corepack pnpm build` (rc 0, the same six bundle sizes) alone 154 / 154 — an artefact of the restored container, not of the tree. Neither is a test of this item nor fails for a reason on `slice.ts`'s path. | (a) the detector test is sensitive to sibling workers at W > 1 — the session may add it to the head's known load flakes beside Q153; (b) a seat that resumes after a return from disk runs `corepack pnpm build` before any chunk that reads a `dist/` bundle | M0 (the session's) |
+
+## Hardening round S8 (lane `build/M0-c-01-fix-s8`, 2026-12-23) — the builder's outcome
+
+The session's round on queue row Q268 (J855), one line, built in the dark (J848): a new file,
+`packages/layout/src/siting/rounded.ts`, and its test, `packages/layout/test/siting/rounded.test.ts`. No stage calls the
+file and no index exports it. Choices row C-0562; ledger row L-0959, which discloses what this seat opened beyond the
+brief. Probes, logs and mutants: `/home/user/maps-scratch/waves/build-M0-c-01-s8/`.
+
+### LINE 1 (Q268, the rounded selection): FIXED (new file, NO SHIFT), PINNED
+
+* **What stands.** `landShare`, `spannedWater`, `roundSelection` and `crossingAt`, by the line's rules, with what the
+  rules left open decided in C-0562. The level is not searched for: two walks over the lattice give each node the level
+  at which it joins the seeds and the level at which it is inside, so the land at every level is a count.
+* **On the 76 CITY towns** the line names (flat and river seeds 1 – 20, 101, 202, 303; relief-60 and relief-3000 1 – 15;
+  the reach 150 m, walls 1 and 2, 152 selections; `probe/towns2.mts`, `towns2/`): the land is the land asked, to the
+  cell, on all 152, in one ring each, and 1.03 % of the land changes sides at the median, 1.93 % at most. The nodes, the
+  shares and the level are those of the trial in the folder the brief names, bit for bit, on all 152.
+* **The corners there.** Read along the marching line before it is thinned and smoothed, with arms of 25 m, outward turns
+  over 60 degrees go from 2 903 to 2; after the thinning and the smoothing (no gate pinned) to 1. **One tooth is left:**
+  relief-60 seed 1, wall 1, 80 degrees at (503, −306) m, one node wide, where the line comes down to a river bank between
+  dry nodes at 0.490 and wet ones at 0.474 about a level of 0.482. The second place (relief-60 seed 12, wall 1, 64
+  degrees) goes with the smoothing. The session's figure of 0 on its own outlines was not reproduced on this one town;
+  its base, its gates and its measure are others, and the shares are the same, so it is the rule's and not this file's.
+* **On made lattices** corners of 60 to 129 degrees stand where a town on one bank ENDS at its bank, the line leaving the
+  shore for dry ground, and a few of 61 to 78 degrees along the shore, where one node of the lattice stands out (36
+  banks tried, `probe/banks.mts`, `banks2.mts`). The pin reads the 800 m of the shore amid the town. See N-s8-1.
+* **The pins and their mutants** (one mirror, the item's file restored after each; `rounded.test.ts` is the only test that
+  reaches the file, so each mutant ran against it alone, whole, seed 20261223): 30 of 30 red, the unmutated file 23 / 23.
+
+| mutant | the fault | red |
+|---|---|---|
+| M01 | a plain count for a weight | the hand values of `landShare`; the jump; the tie; the notch; the wide neck; the bank; the flat fixture |
+| M02 | water counted as unchosen land in the land share | the hand value beside water; −1 over a lake; the river 75 m wide on one bank |
+| M03 | the rim counted as ground | the hand value beside the rim |
+| M04 | the seeds ignored | the 200 choices; the jump; the two discs; the held part apart |
+| M05 | `spannedWater` with one bank enough | its own two tests; the river 75 m wide on one bank; the bank that curves |
+| M06 | the second water value left out: open water never taken | the bank that curves |
+| M07 | the land share alone over open water | the island; the river 75 m wide on one bank |
+| M08 | `keep` dropped | the held finger; the crossing beside a held node |
+| M09 | `crossingAt` always 0.5 | nine tests, its own first |
+| M10, M11 | one stop towards the rim for both stages: 0.1, or 0.5 | towards the rim, a first and a later stage |
+| M12, M13 | the larger miss at the jump: always more land, or always less | the 200 choices; the jump; the tie |
+| M14 | of two equally near the smaller land | the tie; the jump; the 200 choices |
+| M15 | the land asked ignored for the land chosen | the 200 choices; the jump; the tie |
+| M16 | the pockets left open | the 200 choices |
+| M17 | the level at the next value, not midway | the island; the bank that curves |
+| M18 | a held node chosen, its value not 1 | the crossing beside a held node; the 200 choices |
+| M19, M20 | `spannedWater` at once the reach; on one axis | its own two tests |
+| M21, M22 | no lower, no upper bound of a crossing | the hand values of `crossingAt` |
+| M23 | a filled node interpolated | the hand values of `crossingAt` |
+| M24 | sums that are not whole numbers | the same nodes in another order |
+| M25 | the reach unguarded | the refused reaches |
+| M26 | `filled` not counted | the 200 choices |
+| M27 | selected water counted as chosen land | the hand value beside water |
+| M28 | the short cut taken on water beyond any ground | −1 over a lake |
+| M29 | cells narrower than the reach | six tests, the finger first |
+| M30 | spanned water read as open water | the rivers taken from both banks |
+
+  The eleven mutants the line names are M01, M02, M03, M04, M05, M06, M07, M08, M09, M10 with M11, and M12 with M13.
+* **Time**, one call at CITY, the median of 20, on this container (linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib;
+  informative, no gate): 21.8 ms on the flat fixture seed 1 (46 201 nodes; the first call 58.6 ms), 60.8 ms with a river
+  80 m wide laid across it.
+
+### Census, behaviour, notes
+
+* **Refusal census (J264, N-58), before → after:** nothing calls the file, so the item's families are what they were: no
+  test of `test/siting` changed and all are green (0 → 0). `roundSelection` refuses no selection; a reach that is no
+  whole number of centimetres from 1 up is a RangeError, a programming error.
+* **Behaviour:** NO SHIFT. No export added, removed or renamed; no message changed; `levelset.ts`, `gates.ts`,
+  `slice.ts` and `index.ts` untouched.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8-1 | Where the line reaches or leaves a bank the value changes from the land's rule to the water's within one lattice edge, and a tooth one node wide can stand there: 1 of 152 CITY lines (relief-60 seed 1, wall 1, 80 degrees). It fails safely: one ring, the land asked. | the switch's round (this item with M0-c-04) reads the outline of relief-60 seed 1 with its gates pinned; if the tooth stands, the trace moves the crossing, as the README recommends for rivers | the switch |
+| N-s8-2 | A town on both banks of a river about twice the reach wide or wider loses its far bank whole, by the rule's own words (`spannedWater`): with the reach at 150 m a town of 500 m radius keeps both banks at 290 m of water, in one ring and with the land asked, and at 300 m only the bank with the seeds, 812 of 909 cells (`probe/wide.mts`). M0's rivers are far narrower. | a ruling before a town stands on so wide a water: the far bank held, or a town of its own | M1 |
+
+### The round's gates (this machine, three workers; after the last source edit; one fuzz seed, 748120923)
+
+`install --frozen-lockfile` 0; `lint` 0 (probe-red ok, 9 whole-tree checks); `build` 0. NEAR `packages/layout/test/siting`,
+full strength: 13 files, 169 / 169 (161 s). RELATED@1000 (`vitest related packages/layout/src/siting/rounded.ts`): one file,
+23 / 23: nothing else reaches it. The scan tests of the folder at 1 000 (`one-selection.test.ts`, the one that reads
+sources): 2 / 2. `scan`: 119 hits, 119 allowed, 0 unreviewed.
+
+## Closing check of hardening round S8 (lane `check/M0-c-01-close-s8`, 2026-12-23) — the blocker in the verdict, the notes here
+
+Verdict `checks/M0-c-01-s8.md`: LINE 1 confirmed (own oracles, 12 000 drawn cases and 9 192 selections of derived
+towns, 0 faults; the line's eleven mutants red; gates green; census 0 → 0); FAIL on B1 alone, the reads L-0959
+discloses under `docs/validation/` beyond the files the brief names, which is the session's to rule. Evidence under
+`/home/user/maps-scratch/waves/check-M0-c-01/s8/` (`mutants.md`, `figures-*.txt`, `probe/`). None of the rows below
+fails the item.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s8c-1 | **The value towards water beyond the reach of all land is unpinned.** There the land share reads −1, so the lesser value of `roundSelection` is −1 and not the all-ground share's 0. My mutant X1 (the all-ground share alone on water that is not spanned) survives `rounded.test.ts` whole (23 / 23): the selection, the land and `filled` are the same at every level, and only `crossingAt` from a spanned or held node towards such a node moves, (s − level) / (s + 1) against (s − level) / s. No such crossing on 9 192 selections of derived towns (flat and river CITY, 30 ha, 400 ha, the full frame); 42 975 of 984 348 crossings on drawn lattices, most at a reach near the spacing. It needs a river about twice the reach wide. | the switch's round says which end value a crossing reads there (0 reads as a share; −1 is a mark) and pins `crossingAt` towards such a node by hand | the switch (this item with M0-c-04) |
+| N-s8c-2 | **No test hands seeds in two parts.** My mutant C36 (`roundSelection` joins from the first seed only) survives: every test hands one seed, or the flat fixture's sources, which stand together about the plaza. The file is right — 800 of my 12 000 drawn cases have several parts, each with its seed and its ring, all as two floods give them. | a pin: two discs apart with a seed in each, both stay, two rings; and one disc without a seed goes | M1 (the second nucleus), earlier if the switch hands several sources that can stand apart |
+| N-s8c-3 | **A second town of N-s8-1's kind.** River CITY seed 23, wall 1: an outward turn of 64° at (−451, 351) m, 29 m from the nearest water node, where the line meets the river (the raw crossing line, arms of 25 m, read every 5 m). The land is exact, one ring, 104 water nodes taken, 103 of them spanned. The other 25 river towns stay at or under 52° on wall 1 and 49° on an emulated wall 2; 40 flat CITY towns under 29°. | with N-s8-1: the switch's round reads this outline with its gates pinned; if the corner stands the trace moves the crossing | the switch |
+| N-s8c-4 | **A town that fills its frame keeps the frame's corners.** Flat, 240 ha frame, 220 ha walled, seeds 1 – 30: the rounded line runs along the rim (19 first lines and all 30 later ones cross towards rim nodes, at 0.1 and 0.5 as the rule says) and turns there by up to 96° on a first line and 117° on a later one — the frame's own corners, not the roads' points. The land is exact and each line one ring. | the switch's round reads whether the trace wants those corners eased where §4.2 S3 (6) runs the boundary along the frame's inner line; no change of this file | the switch |
+
+## Fix round S10 (lane `build/M0-c-01-fix-s10`, 2026-12-23) — the one failing line of `checks/M0-c-01-s8.md`
+
+### B1 (the clean room, ledger row L-0959): REPORTED, not fixed — it waits on the managing session's ruling
+
+* **Why no change.** The line is about what the build seat of round S8 read, not about its code; its own required change
+  says that nothing inside the item's owns clears it. `rounded.ts` and `rounded.test.ts` were NOT edited: their SHA-256
+  are those of round S8's record (`e54982c1…`, `f9bf1ea1…`). There is no pin and no mutant, because there is no
+  behaviour to pin.
+* **What this seat does not say.** It does not rule the reading lawful, and it did not open the two files or the folder
+  to see. That they are the session's own measuring scripts, with no reference data in them, is still L-0959's word alone.
+* **What is owed, by the session.** Read `probe/turn.py` and `probe/town.mts`, then either (a) rule L-0959's disclosure
+  lawful, on which the closing check's technical findings stand with no run repeated; or (b) rule it a breach, on which
+  the two files of round S8 are written again by a seat that has read neither those scripts nor, it follows, the two
+  files as they stand. This seat has read L-0959 and parts of round S8's notes, so it is not the seat for (b).
+* **Census, behaviour.** No source changed: the refusal census is what it was (0 → 0, not measured again), NO SHIFT. No
+  choices row: nothing was decided and no row is closed.
+* **Gates**, run again on the unchanged files (three workers): `install --frozen-lockfile` 0; `lint` 0 with its
+  probe-red lines; `build` 0; NEAR `packages/layout/test/siting` at full strength 13 files, 169 / 169, seed 811598309;
+  RELATED@1000 over `rounded.ts` one file, 23 / 23; the scan tests at 1 000, 2 / 2. Logs:
+  `/home/user/maps-scratch/waves/build-M0-c-01-s10/gates/`.
