@@ -425,9 +425,10 @@
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC, subject K (11:52Z): houses outside the walls, uneven by gate (each road draws u, its land goes with u^4) and a share drawn per town (one wall 12 to 25 %, two walls 3 to 15 %): built on the trial tree, measured on some 65 towns, a picture for the owner, then the text for M0-c-04 S10 and two seams. Everything of subject H is handed back @ 68484dc3",
+   "round": "SPEC, subject K: handed back 12:03Z (8a3e519e): form, picture, text and seams of the houses outside the walls; its runs go on alone (70 more towns, S8 on twelve, shares 0.30 and 0.35), pushed to K/results/",
    "lanes": [],
-   "silent_minutes": 120
+   "silent_minutes": 120,
+   "state": "rests: runs go on alone"
   },
   {
    "letter": "FT",
@@ -600,7 +601,8 @@
    "lanes": [
     "build/M0-a-07-fix-s4",
     "check/M0-a-07-close-s4"
-   ]
+   ],
+   "state": "landed a98ee63b (the 130th)"
   },
   {
    "letter": "GF",
@@ -618,7 +620,7 @@
    "session": "session_01FE9mEx43T15XD4LymYxxaG",
    "branch": "wip/child-wall-reader",
    "created": "2026-12-23T08:05Z",
-   "round": "(B) and (C) of Q299 handed back @ 7f3ab54a and folded (871d78ff); now seams-4 (b), the switch of the rings with the tests that need two walls (the patch stands on the branch, NOT ready to lay: testkit and bench still to run)",
+   "round": "READER (12:12Z): the rings' switch is written (07cc4d03); now the reach of the wealth ramp and the share outside into seams-4b, the two cells and the concern as seams-7, then LINE 3 of M0-c-04 S10 read and built from its text alone",
    "lanes": []
   },
   {
