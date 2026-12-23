@@ -10,9 +10,10 @@ median is below the town's on 30 of 31 (3 today; the bar asks 90 %). It needed f
 | `leftovers.txt`, `pockets.txt`, `corpus.txt` | what the small compartments are; the thin ones without a partner; the skeleton downgrades by kind of face |
 | `ablation.txt` | both bars with the rule whole and with each part left out |
 | `relief-60-default-1.png`, `relief-3000-default-1.png` | two towns, today and with the four lines |
-| `prototype.diff`, `q217.test.ts`, `mutants.txt` | the tried form, its pins, 29 mutants (all red) |
+| `prototype.diff`, `q217.test.ts`, `mutants.txt` | the tried form, its pins, 32 mutants (all red) |
 | `probes/` | the scripts |
-| `review.md` | the refuter's report |
+| `review.md`, `review-2.md` | the refuter's report; the second reader's, on the corrected entry |
+| `line4/` | LINE 4's measurement: the script and the base half's store |
 
 ## Is the row still real?
 
@@ -122,8 +123,12 @@ Two rows I suggest beside the round: **`corpus`** as a queue row of its own, and
 
 The refuter found six blocking faults, and all six stood: wards with no reach, scraps given to the wrong side's strip, a stop
 that counted scraps about to vanish, M0-x-05's tests unnamed, the setback crossing without a ruling, the survivor of a merge
-unsaid. All are corrected in the entry, the prototype and the pins. The eight smaller findings are folded too. The review
-itself is on the draft before those corrections; no second reader has seen the corrected entry.
+unsaid. All are corrected in the entry, the prototype and the pins. The eight smaller findings are folded too.
+
+A second reader then read the corrected entry against the prototype (`review-2.md`). The six are gone. Three places in the
+**wording** would have led a builder to other districts, and all are rewritten: which strips a scrap may go to (235 of 457 are
+met across a street, not a setback line), that scraps and small districts share one walk, and the order in which wards pick.
+Nine smaller points are folded as well, with three more mutants. The prototype did not change.
 
 ## What is not proven
 

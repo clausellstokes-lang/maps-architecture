@@ -13,11 +13,12 @@ const OPEN: GrowOptions = { bandCm2: [0, 1e15], compactnessMin: 0.5, turnLimit: 
 describe('Q217', () => {
   it('street: a remainder district below the floor with no neighbour across a passing edge merges across a primary, along the longest edge', () => {
     // widths 100, 20, 200 m by heights 100: the middle cell (0.2 ha) between two primaries
-    const a = rectArena([0, 100, 120, 320], [0, 60, 100], (d, i) => (d === 'x' ? 'primary' : 'secondary'));
+    const a = rectArena([0, 100, 120, 320], [0, 60, 100], (d) => (d === 'x' ? 'primary' : 'secondary'), [{ i: 0, j: 1, owner: 'plaza:0' }]);
     const g = graphOf(a);
     const s = [seed(0, cell(a, g, 0, 0)), seed(1, cell(a, g, 1, 0)), seed(2, cell(a, g, 2, 0))];
     const r = grow(s, { graph: g, claimable: claimableOf(g) }, stream, { ...OPEN, bandCm2: [0.5 * HA, 1e15], count: 2 });
-    expect(r.merges.map((m) => [m.from, m.into])).toEqual([[1, 0]]);
+    // 60 m of street on its left, 100 m on its right
+    expect(r.merges.map((m) => [m.from, m.into])).toEqual([[1, 2]]);
     expect(r.belowFloor).toEqual([]);
     // no other barrier is crossed: a bank round the middle cell keeps it, reported
     const w = rectArena([0, 100, 120, 320], [0, 60, 100], (d) => (d === 'x' ? 'secondary' : 'secondary'));
@@ -57,6 +58,16 @@ describe('Q217', () => {
     const g = graphOf(a);
     const r = grow([seed(0, cell(a, g, 1, 0)), seed(1, cell(a, g, 2, 0))], { graph: g, claimable: claimableOf(g) }, stream, { ...OPEN, compactnessMin: 0, bandCm2: [0.3 * HA, 1e15], count: 9, pocketWidthCm: 2000, isStrip: () => false });
     expect(r.merges.map((m) => [m.from, m.into])).toEqual([[0, 1]]);
+  });
+  it('pocket: a strip on its own side goes before a district across the setback line, and a strip across a street is one', () => {
+    for (const street of [false, true]) {
+      const a = rectArena([0, 100, 110, 210], [0, 100], (d, i) => (street && d === 'x' && i === 1 ? 'primary' : 'secondary'), [{ i: 0, j: 0, owner: 'wall_strip:1-inner' }]);
+      layChain(a.k, [P(11_000, 0), P(11_000, 10_000)], [{ role: 'setback', entity: 'enceinte:0' }]);
+      const g = graphOf(a);
+      const r = grow([seed(0, cell(a, g, 1, 0)), seed(1, cell(a, g, 2, 0))], { graph: g, claimable: claimableOf(g) }, stream, { ...OPEN, bandCm2: [0.3 * HA, 1e15], count: 9, pocketWidthCm: 2000, isStrip: (k) => (g.faces[k].owner ?? '').startsWith('wall_strip:') });
+      expect(r.pockets, String(street)).toEqual([0]);
+      expect(r.merges).toEqual([]);
+    }
   });
   it('seat: a gate touching a speck seats its ward in the land behind it, the smallest face that will do', () => {
     // the gate at (0, 5): cell 0 is a 10 × 10 m speck cut off by primaries; right of it the land, two faces of 1 and 2 ha
