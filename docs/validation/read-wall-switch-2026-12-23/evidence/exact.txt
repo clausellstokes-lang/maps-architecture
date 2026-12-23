@@ -1,0 +1,35 @@
+square 800 out n86 a99801 d798.30..800.57 touchtrue | in n4 a-80656 d800.00..800.00 touchfalse
+square 1500 out n114 a108706 d1497.65..1500.63 touchfalse | in n4 a-72900 d1500.00..1500.00 touchfalse
+notch 800 out n99 a99795 d798.30..800.57 touchtrue | in n32 a-78084 d799.79..800.44 touchfalse
+notch 1500 out n123 a108703 d1497.65..1500.63 touchfalse | in n40 a-68997 d1499.48..1500.63 touchfalse
+notchWide 800 out n114 a99373 d798.30..800.57 touchtrue | in n32 a-77084 d799.79..800.44 touchfalse
+notchWide 1500 out n131 a108682 d1497.65..1500.63 touchfalse | in n40 a-67997 d1499.48..1500.63 touchfalse
+corner30 800 out n84 a29748 d798.03..800.63 touchtrue | in n3 a-17623 d799.88..800.00 touchfalse
+corner30 1500 out n118 a35645 d1497.75..1500.53 touchtrue | in n3 a-13253 d1499.42..1499.89 touchfalse
+pocket 800 out n101 a131390 d798.30..800.57 touchtrue | in n60 a-89143 d799.79..800.44 touchfalse | out n19 a-11866 d798.58..800.44 touchfalse
+pocket 1500 out n125 a141701 d1497.65..1500.63 touchfalse | in n48 a-77500 d1497.91..1500.63 touchfalse | out n15 a-9005 d1499.29..1500.22 touchfalse
+12 case,today,points,line
+{"case":"relief-3000-coarse-2-city.t2","today":"insert: no route from (54329, -73196) to (58055, -74652) keeps clearance (§3.10) within the fidelity bound (N-43 overlay ok 9
+{"case":"relief-3000-coarse-2-city.t2","today":"insert: no route from (54329, -73196) to (58055, -74652) keeps clearance (§3.10) within the fidelity bound (N-43 exact ok 12
+{"case":"relief-3000-coarse-8-city.t1","today":"insert: no route from (-59560, -14746) to (-59466, -18745) keeps clearance (§3.10) within the fidelity bound (N- overlay ok 6
+{"case":"relief-3000-coarse-8-city.t1","today":"insert: no route from (-59560, -14746) to (-59466, -18745) keeps clearance (§3.10) within the fidelity bound (N- exact ok 6
+{"case":"relief-3000-default-2-city.t2","today":"insert: no route from (54329, -73196) to (58055, -74652) keeps clearance (§3.10) within the fidelity bound (N-4 overlay ok 9
+{"case":"relief-3000-default-2-city.t2","today":"insert: no route from (54329, -73196) to (58055, -74652) keeps clearance (§3.10) within the fidelity bound (N-4 exact ok 12
+{"case":"relief-3000-default-8-city.t1","today":"insert: no route from (-59560, -14746) to (-59466, -18745) keeps clearance (§3.10) within the fidelity bound (N overlay ok 6
+{"case":"relief-3000-default-8-city.t1","today":"insert: no route from (-59560, -14746) to (-59466, -18745) keeps clearance (§3.10) within the fidelity bound (N exact ok 6
+{"case":"relief-60-coarse-10-city.t2","today":"insert: no route from (25051, -86530) to (21269, -87815) keeps clearance (§3.10) within the fidelity bound (N-43) overlay ok 3
+{"case":"relief-60-coarse-10-city.t2","today":"insert: no route from (25051, -86530) to (21269, -87815) keeps clearance (§3.10) within the fidelity bound (N-43) exact ok 4
+{"case":"relief-60-default-1-city.t2","today":"insert: no route from (26320, 93632) to (27630, 97411) keeps clearance (§3.10) within the fidelity bound (N-43);  overlay ok 1
+{"case":"relief-60-default-1-city.t2","today":"insert: no route from (26320, 93632) to (27630, 97411) keeps clearance (§3.10) within the fidelity bound (N-43);  exact ok 1
+{"case":"relief-60-default-10-city.t2","today":"insert: no route from (25051, -86530) to (21269, -87815) keeps clearance (§3.10) within the fidelity bound (N-43 overlay ok 3
+{"case":"relief-60-default-10-city.t2","today":"insert: no route from (25051, -86530) to (21269, -87815) keeps clearance (§3.10) within the fidelity bound (N-43 exact ok 4
+{"case":"relief-60-default-11-city.t2","today":"insert: no route from (68232, 54343) to (71606, 52195) keeps clearance (§3.10) within the fidelity bound (N-43); overlay ok 1
+{"case":"relief-60-default-11-city.t2","today":"insert: no route from (68232, 54343) to (71606, 52195) keeps clearance (§3.10) within the fidelity bound (N-43); exact ok 1
+{"case":"relief-60-default-11-city.t2","today":"insert: no route from (68232, 54343) to (71606, 52195) keeps clearance (§3.10) within the fidelity bound (N-43); overlay ok 1
+{"case":"relief-60-default-11-city.t2","today":"insert: no route from (68232, 54343) to (71606, 52195) keeps clearance (§3.10) within the fidelity bound (N-43); exact ok 1
+{"case":"river-default-1-city.t2","today":"insert: no route from (3099, -91994) to (2200, -95891) keeps clearance (§3.10) within the fidelity bound (N-43); clas overlay ok 2
+{"case":"river-default-1-city.t2","today":"insert: no route from (3099, -91994) to (2200, -95891) keeps clearance (§3.10) within the fidelity bound (N-43); clas exact ok 3
+{"case":"river-default-12-city.t1","today":"insert: no route from (-65342, 37627) to (-67324, 41101) keeps clearance (§3.10) within the fidelity bound (N-43); c overlay ok 3
+{"case":"river-default-12-city.t1","today":"insert: no route from (-65342, 37627) to (-67324, 41101) keeps clearance (§3.10) within the fidelity bound (N-43); c exact ok 3
+{"case":"river-default-5-city.t1","today":"insert: no route from (-23929, 52769) to (-27606, 54345) keeps clearance (§3.10) within the fidelity bound (N-43); cl overlay ok 6
+{"case":"river-default-5-city.t1","today":"insert: no route from (-23929, 52769) to (-27606, 54345) keeps clearance (§3.10) within the fidelity bound (N-43); cl exact ok 6

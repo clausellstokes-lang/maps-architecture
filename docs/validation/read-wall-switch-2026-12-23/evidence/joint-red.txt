@@ -1,0 +1,25 @@
+     × EP-01/S3/collinear 3602ms
+     × EP-01/S3/self-touching 3774ms
+     × EP-01/S3/zero-area 3740ms
+     × EP-01/S3/zero-length 4324ms
+     × EP-01/S5a/collinear 6373ms
+     × EP-01/S5a/self-touching 7638ms
+     × EP-01/S5a/zero-area 8036ms
+     × EP-01/S5a/zero-length 10462ms
+     × S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture 4679ms
+     × cell/wall×frame 8524ms
+     × cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 7070ms
+     × every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 114813ms
+     × flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 19465ms
+     × growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 2615ms
+     × reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 139088ms
+     × river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 19793ms
+     × river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 17801ms
+     × river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 21463ms
+     × route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 7199ms
+     × route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 6892ms
+     × route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 5375ms
+     × the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name 70188ms
+     × wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 68ms
+     × wall/union-simplify — a gate on a second notch the re-offset would close over: the re-offset loses the gate, the union-simplify holds 46ms
+     × work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 5130ms

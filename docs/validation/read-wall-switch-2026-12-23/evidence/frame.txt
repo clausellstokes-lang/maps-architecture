@@ -1,0 +1,15 @@
+EP20_BLUEPRINT, seeds 0 (= 3675333415) and 1 to 11; first wall's least distance to the border in cm, today's prototype (no border law):
+-242 711 410 385 1353 103 1254 434 -33 983 517 390
+inset in cm of edge and wall from the border; with the border as a law (15 m):
+0 frame 17321x17321 edge1 1669 wall1 1502 out 0 | later  refused []
+1 frame 17321x17321 edge1 1783 wall1 1661 out 0 | later  refused []
+2 frame 17321x17321 edge1 1701 wall1 1502 out 0 | later  refused []
+3 frame 17321x17321 edge1 1700 wall1 1500 out 0 | later  refused []
+4 frame 17321x17321 edge1 1702 wall1 1513 out 0 | later  refused []
+5 frame 17321x17321 edge1 1857 wall1 1501 out 0 | later  refused []
+6 frame 17321x17321 edge1 1828 wall1 1502 out 0 | later  refused []
+7 frame 17321x17321 edge1 1809 wall1 1502 out 0 | later  refused []
+8 frame 17321x17321 edge1 1572 wall1 1500 out 0 | later  refused []
+9 frame 17321x17321 edge1 1623 wall1 1692 out 0 | later  refused []
+10 frame 17321x17321 edge1 1590 wall1 1503 out 0 | later  refused []
+11 frame 17321x17321 edge1 1629 wall1 1501 out 0 | later  refused []
