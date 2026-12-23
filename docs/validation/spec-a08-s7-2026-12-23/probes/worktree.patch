@@ -1,0 +1,207 @@
+diff --git a/plat/bench/src/site/compose.ts b/plat/bench/src/site/compose.ts
+index 0be74909..4cf96da1 100644
+--- a/plat/bench/src/site/compose.ts
++++ b/plat/bench/src/site/compose.ts
+@@ -153,6 +153,7 @@ function timed(stage: PipelineStage, cap: RunCapture): PipelineStage {
+     run(input: unknown, ctx: PipelineContext): KernelResult<unknown> {
+       const kernel = watchedKernel(ctx.kernel, name, cap);
+       if (name === 'S6') cap.s6Faces = liveL1Faces(ctx.kernel);
++      if ((globalThis as any).__b2) (globalThis as any).__b2.stage = name;
+       const t0 = process.hrtime.bigint();
+       const r = stage.run(input, { ...ctx, kernel });
+       const t1 = process.hrtime.bigint();
+diff --git a/plat/packages/kernel/src/arr/buffer.ts b/plat/packages/kernel/src/arr/buffer.ts
+index 3e391322..3157fcdc 100644
+--- a/plat/packages/kernel/src/arr/buffer.ts
++++ b/plat/packages/kernel/src/arr/buffer.ts
+@@ -25,7 +25,8 @@ import { foldWarnings } from '../insert/classes.js';
+ import type { Cm, LatticePoint } from '../types/index.js';
+ import { offLattice, PI, unitOf, type XY } from '../geom/common.js';
+ import { divScaled } from '../num/exact.js';
+-import { emptyResult, overlayRegion, type Ring } from './winding.js';
++import { plainRegionBy } from './plain.js';
++import { callerOf, emptyResult, overlayRegion, type Ring } from './winding.js';
+ 
+ /** §3.4's joins. */
+ export type JoinKind = 'round' | 'square' | 'miter';
+@@ -363,6 +364,15 @@ export const UNION_FAN_IN = 8;
+  * of every overlay are folded by code. The grouping is fixed by the input order alone.
+  */
+ export function unionParts(parts: readonly Ring[]): KernelResult<Ring[]> {
++  const G1 = (globalThis as any).__b2; if (G1?.callers && !G1.inner) { const c = callerOf(); const ex = G1.exactFor.includes(c); const was = G1.plain; G1.plain = ex; G1.inner = true; const shWas = G1.shape; if (G1.voteFor?.includes(c)) G1.shape = 'fin'; const t = performance.now(); try { return unionParts1(parts); } finally { G1.shape = shWas; G1.plain = was; G1.inner = false; const q = (G1.callers[c] ??= { n: 0, ms: 0, segs: 0 }); q.n += 1; q.ms += performance.now() - t; for (const r of parts) q.segs += r.length; } }
++  return unionParts1(parts);
++}
++function unionParts1(parts: readonly Ring[]): KernelResult<Ring[]> {
++  const G = ((globalThis as any).__b2 ??= process.env.B2 ? { plain: process.env.B2 === 'plain', second: process.env.B2 === 'second', shape: process.env.B2 === 'second' ? 'base' : process.env.B2, reorder: 4, joins: false, retry: false, rows: [] } : undefined); if (G?.plain) { const o = overlayRegion([parts], (w) => w[0] !== 0); return o; } if (G?.second) { G.hold = true; const q = unionParts0(parts); G.hold = false; if (q.ok || q.code !== 'E_INVARIANT') return q; G.seconds = (G.seconds ?? 0) + 1; const t = performance.now(); const o = plainRegionBy([parts], (w) => w[0] !== 0); G.sms = (G.sms ?? 0) + performance.now() - t; return ok(o, []); } const r = unionParts0(parts);
++  if (r.ok || !G?.retry || G.shape === 'base') return r;
++  const s = G.shape; G.shape = 'base'; const q = unionParts0(parts); G.shape = s; G.retries = (G.retries ?? 0) + 1; if (q.ok) G.rescued = (G.rescued ?? 0) + 1; return q.ok ? q : r;
++}
++function unionParts0(parts: readonly Ring[]): KernelResult<Ring[]> {
+   const warnings: Warning[] = [];
+   let level: Ring[][] = parts.map((p) => [p]);
+   // every part enters an overlay at the first level — a raw part never reaches the result without the insertion rules;
+diff --git a/plat/packages/kernel/src/arr/tileRings.ts b/plat/packages/kernel/src/arr/tileRings.ts
+index e63a77ff..ff3c478b 100644
+--- a/plat/packages/kernel/src/arr/tileRings.ts
++++ b/plat/packages/kernel/src/arr/tileRings.ts
+@@ -19,6 +19,8 @@
+ import { isHalfEdgeLive, type FaceId, type Plat, type VertexId } from '../arena/index.js';
+ import { area2, err, ok, type KernelResult, type Warning } from '../num/index.js';
+ import type { Cm, LatticePoint } from '../types/index.js';
++import { offLattice } from '../geom/common.js';
++import { plainRegionsBy } from './plainK.js';
+ import { buildOverlay, canonicalRing, compareRings, dropStraight, simpleLoops, windingLabels, type Ring } from './winding.js';
+ 
+ /** tileRings' refusal of a piece with a hole: E_DEGENERATE `overlap`, the ring and a vertex of the hole (§3.4). */
+@@ -94,6 +96,8 @@ function trace(p: Plat, faceOf: Int32Array, mine: (f: FaceId) => boolean, deg: R
+  */
+ export function tileRings(rings: readonly (readonly LatticePoint[])[]): KernelResult<Ring[][]> {
+   if (rings.length === 0) return ok([]);
++  const G = ((globalThis as any).__b2 ??= process.env.B2 ? { plain: process.env.B2 === 'plain', second: process.env.B2 === 'second', shape: process.env.B2 === 'second' ? 'base' : process.env.B2, reorder: 4, joins: false, retry: false, rows: [] } : undefined);
++  if (G?.plain) { for (const r of rings) { const bad = offLattice<Ring[][]>(r); if (bad !== null) return bad; } const out = plainRegionsBy(rings.map((r) => [r]), rings.map((_, i) => (w: readonly number[]) => w.findIndex((x) => x !== 0) === i)); for (let i = 0; i < out.length; i += 1) { const hole = out[i].find((r) => area2(r) < 0); if (hole !== undefined) { const at = canonicalRing(hole)[0]; return { ok: false, code: 'E_DEGENERATE', detail: 'overlap', ring: i, at: { x: at.x, y: at.y }, warnings: [] } as TileOverlap; } } return ok(out, []); }
+   const ov = buildOverlay(rings.map((r) => [r]));
+   if (!ov.ok) return err(ov.code, ov.detail);
+   const labels = windingLabels(ov.value);
+diff --git a/plat/packages/kernel/src/arr/winding.ts b/plat/packages/kernel/src/arr/winding.ts
+index 82aa2a83..744101a3 100644
+--- a/plat/packages/kernel/src/arr/winding.ts
++++ b/plat/packages/kernel/src/arr/winding.ts
+@@ -44,6 +44,8 @@ import { area2, degenerate, err, LATTICE, ok, orient2d, type KernelResult, type
+ import type { Cm, LatticePoint, PlatKey, Polygon } from '../types/index.js';
+ import { distinctRing, offLattice } from '../geom/common.js';
+ import { BinaryHeap } from '../geom/heap.js';
++import { relabel } from './b2probe.js';
++import { plainRegionBy } from './plain.js';
+ 
+ /** One ring (§2.8's `Polygon`): lattice points, the closing vertex not repeated; outer rings counter-clockwise, holes clockwise. */
+ export type Ring = Polygon;
+@@ -110,6 +112,15 @@ function gridCellFor(minX: number, minY: number, maxX: number, maxY: number, seg
+  * scratch arena has one level, no kept content and no work limit).
+  */
+ export function buildOverlay(operands: readonly (readonly (readonly LatticePoint[])[])[]): KernelResult<ScratchOverlay> {
++  const G = (globalThis as any).__b2; const R = G?.reorder ?? 0; let first: any = null; const front: number[] = [];
++  const joins: number[][] = [];
++  for (let k = 0; k <= R; k += 1) { ORD.front = front; ORD.joins = joins; ORD.at = -1; ORD.bridge = null; const r = buildOverlay0(operands); if (r.ok) { if (k > 0) { G.reordered = (G.reordered ?? 0) + 1; (G.log ??= []).push(joins.length ? k + 100 * joins.length : k); } ORD.front = []; ORD.joins = []; return r; } first ??= r; if (r.code !== 'E_INVARIANT') break;
++    if (ORD.at >= 0) { const at = ORD.at; if (at >= ORD.n) break; const i = front.indexOf(at); if (i === 0) break; if (i > 0) front.splice(i, 1); front.unshift(at); } else if (ORD.bridge !== null && G.joins !== false) { joins.push(ORD.bridge); } else break; }
++  ORD.front = []; ORD.joins = []; return first;
++}
++export function callerOf(): string { const s = new Error().stack ?? ''; const m = /\b(slowRings|reoffset|unionOuter|corridorRings|lines|overlayRing|bufferRing|settlementPerimeterRung)\b/.exec(s); return m === null ? 'other' : m[1]; }
++const ORD: { front: number[]; at: number; n: number; joins: number[][]; bridge: number[] | null } = { front: [], at: -1, n: 0, joins: [], bridge: null };
++function buildOverlay0(operands: readonly (readonly (readonly LatticePoint[])[])[]): KernelResult<ScratchOverlay> {
+   const k = operands.length;
+   const segments: Segment[] = [];
+   const byKey = new Map<string, number>();
+@@ -153,6 +164,10 @@ export function buildOverlay(operands: readonly (readonly (readonly LatticePoint
+       }
+     }
+   }
++  ORD.n = segments.length; const joined: number[] = [];
++  for (const [w, st, nx] of ORD.joins) { const wk = walks[w]; const m = wk.steps.length; const i0 = wk.steps.indexOf(st); if (i0 < 0) continue; const run: number[] = []; let q = (i0 + 1) % m; while (wk.steps[q] !== nx && run.length < m) { run.push(q); q = (q + 1) % m; } if (run.length >= m - 1) continue;
++    const sa = segments[Math.abs(st) - 1]; const sb = segments[Math.abs(nx) - 1]; const a = st > 0 ? sa.b : sa.a; const b = nx > 0 ? sb.a : sb.b; if (a.x === b.x && a.y === b.y) continue; for (const p of run) { const v = wk.steps[p]; segments[Math.abs(v) - 1].mult[wk.operand] -= v > 0 ? 1 : -1; }
++    const mult = new Int32Array(k); mult[wk.operand] = 1; const id = segments.length; segments.push({ a, b, mult }); joined.push(id); const drop = new Set(run); const out: number[] = []; wk.steps.forEach((v, p) => { if (!drop.has(p)) out.push(v); if (p === i0) out.push(id + 1); }); wk.steps = out; }
+   const plat = createPlat(SCRATCH_KEY, { widthCm: (2 * LATTICE.rangeCm) as Cm, heightCm: (2 * LATTICE.rangeCm) as Cm, aspect: 1, marginShare: 0 });
+   attachIndex(plat, { gridCellCm: segments.length === 0 ? 64 : gridCellFor(minX, minY, maxX, maxY, segments.length) });
+   const tx: InsertTx = insertTx(plat, 0);
+@@ -176,7 +191,8 @@ export function buildOverlay(operands: readonly (readonly (readonly LatticePoint
+   }
+   const starts: VertexId[] = new Array<VertexId>(segments.length).fill(-1);
+   const ends: VertexId[] = new Array<VertexId>(segments.length).fill(-1);
+-  for (let s = 0; s < segments.length; s += 1) {
++  const fr = new Set(ORD.front); for (const i of joined) fr.add(i); const order = [...joined, ...ORD.front, ...segments.map((_, i) => i).filter((i) => !fr.has(i))];
++  for (const s of order) {
+     const seg = segments[s];
+     const r = insertChain(tx, [seg.a, seg.b], [{ role: SCRATCH_ROLE, entity: `arr:s${s}` }], 'mandatory');
+     if (r.ok) {
+@@ -186,7 +202,7 @@ export function buildOverlay(operands: readonly (readonly (readonly LatticePoint
+       // Step 1's collapse: the segment's two distinct points became one vertex — attraction folded it away, a move
+       // beyond the hot pixel, so the overlay reports it (W_ATTRACTED) and §3.7's split reads the case as attracted.
+       addWarning(tx.warnings, 'W_ATTRACTED', seg.a);
+-    } else return err(r.code, r.detail);
++    } else { ORD.at = s; return err(r.code, r.detail); }
+   }
+   const bridged = bridgeGaps(tx, segments, walks, starts, ends, k);
+   if (bridged !== null) return bridged;
+@@ -253,7 +269,7 @@ export function bridgeGaps(
+       } else if (r.code === 'E_DEGENERATE' && r.detail === 'empty') {
+         starts.push(-1);
+         ends.push(-1);
+-      } else return err(r.code, r.detail);
++      } else { ORD.bridge = [walks.indexOf(walk), st, nx]; return err(r.code, r.detail); }
+     }
+     walk.steps = out;
+   }
+@@ -707,13 +723,24 @@ export function overlayRegion(
+   operands: readonly (readonly (readonly LatticePoint[])[])[],
+   keep: (w: readonly number[]) => boolean,
+ ): KernelResult<Ring[]> {
++  const G1 = (globalThis as any).__b2; if (G1?.callers && !G1.inner) { const c = callerOf(); const ex = G1.exactFor.includes(c); const was = G1.plain; G1.plain = ex; G1.inner = true; const shWas = G1.shape; if (G1.voteFor?.includes(c)) G1.shape = 'fin'; const t = performance.now(); try { return overlayRegion1(operands, keep); } finally { G1.shape = shWas; G1.plain = was; G1.inner = false; const q = (G1.callers[c] ??= { n: 0, ms: 0, segs: 0 }); q.n += 1; q.ms += performance.now() - t; for (const o of operands) for (const r of o) q.segs += r.length; } }
++  return overlayRegion1(operands, keep);
++}
++function overlayRegion1(operands: readonly (readonly (readonly LatticePoint[])[])[], keep: (w: readonly number[]) => boolean): KernelResult<Ring[]> {
++  const G = ((globalThis as any).__b2 ??= process.env.B2 ? { plain: process.env.B2 === 'plain', second: process.env.B2 === 'second', shape: process.env.B2 === 'second' ? 'base' : process.env.B2, reorder: 4, joins: false, retry: false, rows: [] } : undefined);
++  if (G?.cap) G.cap(operands, keep);
++  if (G?.plain) { for (const o of operands) for (const r of o) { const bad = offLattice<Ring[]>(r); if (bad !== null) return bad; } const t = performance.now(); const out = plainRegionBy(operands, keep); G.pms = (G.pms ?? 0) + performance.now() - t; G.pn = (G.pn ?? 0) + 1; return ok(out, []); }
++  const t9 = G?.time ? performance.now() : 0; try {
+   const ov = buildOverlay(operands);
+-  if (!ov.ok) return err(ov.code, ov.detail);
+-  const labels = windingLabels(ov.value);
++  if (!ov.ok) { if (G) G.refusedOv = (G.refusedOv ?? 0) + 1; if (G?.note) G.note(); if (G?.second && !G.hold && ov.code === 'E_INVARIANT') { const t = performance.now(); const out = plainRegionBy(operands, keep); G.sms = (G.sms ?? 0) + performance.now() - t; G.seconds = (G.seconds ?? 0) + 1; return ok(out, []); } return err(ov.code, ov.detail); }
++  let labels = windingLabels(ov.value);
++  if (G?.proved && labels.consistent) { const keepShape = G.shape; G.shape = 'fin'; const f0 = G.flips ?? 0; relabel(ov.value, labels, operands, keep, (l) => traceKept(ov.value, l, keep)); G.shape = keepShape; if ((G.flips ?? 0) > f0) { G.provedN = (G.provedN ?? 0) + 1; return ok(plainRegionBy(operands, keep), []); } }
++  else if (G && labels.consistent) labels = relabel(ov.value, labels, operands, keep, (l) => traceKept(ov.value, l, keep));
+   if (!labels.consistent) return { ...err<Ring[]>('E_INVARIANT', 'winding'), warnings: ov.value.warnings.map((w) => ({ ...w })) } as KernelResult<Ring[]>;
+   const traced = traceKept(ov.value, labels, keep);
+   if (!traced.ok) return { ...traced, warnings: ov.value.warnings.map((w) => ({ ...w })) } as KernelResult<Ring[]>;
+   return ok(traced.value, ov.value.warnings);
++  } finally { if (G?.time) { G.pms = (G.pms ?? 0) + performance.now() - t9; G.pn = (G.pn ?? 0) + 1; } }
+ }
+ 
+ /**
+diff --git a/plat/packages/kernel/src/insert/insertChain.ts b/plat/packages/kernel/src/insert/insertChain.ts
+index 602fba1d..e420401f 100644
+--- a/plat/packages/kernel/src/insert/insertChain.ts
++++ b/plat/packages/kernel/src/insert/insertChain.ts
+@@ -1367,6 +1367,9 @@ function refusalClass(ctx: ChainCtx, m: Pick<Mark, 'newPairs' | 'shared'>, a: Ve
+  * new and shared edge gaining each at the batch's level; `opts.knots` its vertex rows.
+  */
+ export function insertChain(tx: InsertTx, points: readonly { readonly x: number; readonly y: number }[], roles: readonly RoleRow[], cls: ChainClass, opts: InsertChainOpts = {}): KernelResult<ChainInsert> {
++  const G = (globalThis as any).__b2; const r = insertChain0(tx, points, roles, cls, opts); if (G && G.ic && !(roles[0]?.entity ?? '').startsWith('arr:')) { const k = `${G.stage ?? '?'}/${cls}/${r.ok ? 'ok' : `${r.code} ${r.detail.replace(/[-\d., ()]+/g, '#').slice(0, 60)}`}`; G.ic[k] = (G.ic[k] ?? 0) + 1; } return r;
++}
++function insertChain0(tx: InsertTx, points: readonly { readonly x: number; readonly y: number }[], roles: readonly RoleRow[], cls: ChainClass, opts: InsertChainOpts = {}): KernelResult<ChainInsert> {
+   // A stale overlay (its batch committed, rejected or rolled back by a throw) is a programming error: thrown here, before
+   // anything is read, charged or written — never a silent write outside a transaction (C-0294 (1), C-0302).
+   check(tx.closed !== true, 'the transaction is closed (committed or rejected)');
+diff --git a/plat/packages/layout/src/districts/perimeter.ts b/plat/packages/layout/src/districts/perimeter.ts
+index 2bda6175..9f9ee322 100644
+--- a/plat/packages/layout/src/districts/perimeter.ts
++++ b/plat/packages/layout/src/districts/perimeter.ts
+@@ -86,6 +86,7 @@ export function settlementPerimeterRung(boundary: readonly LatticePoint[], k: Ke
+   const offsetCm = opts.offsetCm ?? Math.round(districtCells(opts.tables).perimeterOffsetM * 100);
+   if (!(offsetCm >= 0 && Number.isFinite(offsetCm))) throw new RangeError(`settlementPerimeter: the offset is a finite length ≥ 0, got ${String(offsetCm)}`);
+   // The boundary as a region: its exactly collinear vertices merged (a copy, unchanged, when it has none).
++  if ((globalThis as any).__b2 && 'cap6' in (globalThis as any).__b2) (globalThis as any).__b2.cap6 = boundary.map((q) => [q.x, q.y]);
+   const b = mergeCollinear(boundary);
+   let ring: LatticePoint[] = b;
+   let rung: PerimeterRung = 'none';
+diff --git a/plat/packages/layout/src/enceinte/strips.ts b/plat/packages/layout/src/enceinte/strips.ts
+index af83e4a7..ec26942f 100644
+--- a/plat/packages/layout/src/enceinte/strips.ts
++++ b/plat/packages/layout/src/enceinte/strips.ts
+@@ -456,6 +456,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+     if (!intrudes(x, trace, widths, regions, opts.frame)) continue;
+     const c = corridorRings(x);
+     if (!c.ok) return err(c.code, c.detail);
++    if ((globalThis as any).__b2?.unite) { const at = [...corridors.entries()].find(([, v]) => v.stop.gate === x.gate); if (at !== undefined) { const u = (k as any).geom.booleans('union', at[1].rings.map((r) => r.map((q) => lat(q))), c.value.map((r) => r.map((q) => lat(q))), 'nonzero'); if (!u.ok) return err(u.code, u.detail); const rings = u.value.map((r: any) => openRing(r)); corridors.set(at[0], { stop: at[1].stop, rings }); regions[at[0]] = rings; continue; } }
+     corridors.set(regions.length, { stop: x, rings: c.value });
+     regions.push(c.value);
+   }
+@@ -673,6 +674,9 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+     }
+     // The candidates (see the module comment): the faces the probes meet, in probe order, then every L1 face holding a
+     // vertex of the trace or of the chains laid that lies on land inside the frame and has no owner yet.
++    if ((globalThis as any).__b2?.dbg) { const p = k.plat(key); const O = p.halfEdges.origin; const deg = new Map<string, number>(); for (let h = 0; h < O.length; h += 1) { if ((p.halfEdges as any).next[h] === undefined) continue; } for (const f of k.view(key, 1).faces()) for (const r of k.view(key, 1).rings(f)) for (let i = 0; i < r.length; i += 1) { const u = r[i], w = r[(i + 1) % r.length]; const kk = keyOf(u); deg.set(kk, (deg.get(kk) ?? 0) + 1); void w; }
++      const near = (q: XY): string => { let b = ''; let bd = Infinity; for (const v of k.view(key, 1).faces()) for (const r of k.view(key, 1).rings(v)) for (const u of r) { const dd = Math.sqrt(d2(u, q)); if (dd < bd && dd > 0) { bd = dd; b = keyOf(u); } } return `${b}@${bd.toFixed(1)}`; }; console.log('trace', trace.length, 'regions', regions.length, 'corridors', [...corridors.entries()].map(([i, c]) => `${i}:${c.stop.gate} hw${c.stop.halfWidthCm} rings ${c.rings.map((r) => r.length)} caps ${caps[i].map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ')}`).join(' | '));
++      for (const [n, L] of [['inner', innerChains], ['outer', outerChains], ['border', borderCaps], ['free', freePieces]] as const) L.forEach((c, i) => { const a0 = c.points[0], z = c.points[c.points.length - 1]; console.log(n, i, c.closed ? 'closed' : 'open', c.points.length, 'len', Math.round(chainLength(c)), 'from', keyOf(a0), 'deg', deg.get(keyOf(a0)), near(a0), 'dtrace', distToRing(a0, trace).toFixed(1), 'to', keyOf(z), 'deg', deg.get(keyOf(z)), near(z), 'dtrace', distToRing(z, trace).toFixed(1)); }); }
+     const view = k.view(key, 1);
+     const cm = (d: number): string => String(Math.round(d));
+     // A face's rings — its outer ring and its holes (an annulus where a line runs uncut round the trace) — read whole.

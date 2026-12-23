@@ -1,0 +1,4 @@
+wall 1: samples 138487, over 0.356 m 16.26 % in 38 towns, over 1 m 9.57 %, over 5 m 2.72 %, farthest 154.1 m (relief-60-12.json)
+walls 2+: samples 178438, over 0.356 m 12.54 % in 37 towns, over 1 m 8.81 %, over 5 m 3.96 %, farthest 180.0 m (relief-60-15.json)
+setback lines: samples 797700, over 0.356 m 14.27 % in 62 towns, over 1 m 9.79 %, over 5 m 3.78 %, farthest 179.9 m (relief-60-15.json)
+main ways: samples 978871, over 0.356 m 3.65 % in 23 towns, over 1 m 3.56 %, over 5 m 3.31 %, farthest 10000000.0 m (relief-3000-25.json)

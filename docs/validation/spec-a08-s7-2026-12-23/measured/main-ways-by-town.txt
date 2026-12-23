@@ -1,0 +1,13 @@
+(72.0, 'relief-60-12', 'S1', 'lines', 26, 27, 'length m', 46321, 49488, 'median', 67.96)
+(69.2, 'relief-60-15', 'S1', 'lines', 27, 26, 'length m', 44475, 46805, 'median', 49.4)
+(38.3, 'relief-60-25', 'S1', 'lines', 24, 24, 'length m', 35799, 36381, 'median', 0.0)
+(27.2, 'relief-60-9', 'S1', 'lines', 25, 24, 'length m', 36818, 37194, 'median', 0.0)
+(4.0, 'relief-3000-25', 'S1', 'lines', 38, 37, 'length m', 36867, 37230, 'median', 0.0)
+(3.0, 'relief-3000-15', 'S1', 'lines', 33, 33, 'length m', 35867, 35518, 'median', 0.0)
+(2.8, 'relief-3000-37', 'S3', 'lines', 30, 30, 'length m', 39199, 39002, 'median', 0.0)
+(2.6, 'relief-3000-33', 'S3', 'lines', 33, 34, 'length m', 34259, 35986, 'median', 0.0)
+(1.9, 'relief-3000-19', 'S1', 'lines', 26, 26, 'length m', 29313, 29988, 'median', 0.0)
+(1.7, 'relief-3000-21', 'S1', 'lines', 35, 35, 'length m', 38873, 38230, 'median', 0.0)
+(1.7, 'relief-3000-13', 'S1', 'lines', 33, 33, 'length m', 31772, 32222, 'median', 0.0)
+(1.7, 'relief-3000-12', 'S1', 'lines', 32, 32, 'length m', 36048, 36626, 'median', 0.0)
+24 towns with a main way moved; over 5 m of >1 % of length: 16
