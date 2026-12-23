@@ -1,0 +1,28 @@
+diff --git a/plat/packages/tables/data/walls.json b/plat/packages/tables/data/walls.json
+index 98bcd628..109aee2b 100644
+--- a/plat/packages/tables/data/walls.json
++++ b/plat/packages/tables/data/walls.json
+@@ -30,7 +30,9 @@
+     "gateLaw": {
+       "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
+       "coefficient": {"value": 0.47, "unit": "ratio", "provenance": "ref:MFCG gate law", "calibratable": false},
+-      "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true}
++      "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
++      "apartM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": false, "note": "the least distance between a wall's gates, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"},
++      "joinM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": false, "note": "nearer than this two country roads go on as one, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"}
+     }
+   }
+ }
+diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
+index ff8fdeed..0334e6e8 100644
+--- a/plat/packages/tables/test/data/golden.json
++++ b/plat/packages/tables/test/data/golden.json
+@@ -29,7 +29,7 @@
+   },
+   "walls.json": {
+     "version": 1,
+-    "sha256": "e656794dd1bebf732a842023cbfe0b2e8bdf860b06f0f3fdbee191ab1172488c"
++    "sha256": "600ed96a72b2cd571b0cef692d324ecea08a61fd6ab35525353d51e3158d8d66"
+   },
+   "lattice.json": {
+     "version": 1,

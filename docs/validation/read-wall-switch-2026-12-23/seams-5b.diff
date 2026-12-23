@@ -1,0 +1,53 @@
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index 0e92e4b9..0ee7c1df 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -689,8 +689,11 @@ interface S6In {
+   readonly resources?: SiteResources;
+ }
+ 
+-/** The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's, and the wall lines. */
+-function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; walls: WallLine[] } | null {
++/**
++ * The stages' outlines k = 1 … K (a folded stage's is the stage before's), the last with land's and whether that one is a
++ * ribbon outside a wall, and the wall lines.
++ */
++function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: LatticePoint[][]; boundary: LatticePoint[]; ribbon: boolean; walls: WallLine[] } | null {
+   const outlines: LatticePoint[][] = [];
+   for (const st of state.stages) {
+     if (st.boundary !== null) outlines.push(st.boundary.set.outline.slice());
+@@ -699,7 +702,7 @@ function growthOutlines(state: GrowthState, commit: S3Commit): { outlines: Latti
+   const last = state.stages[state.lastWithLand - 1]?.boundary ?? null;
+   if (last === null) return null;
+   const walls: WallLine[] = state.stages.filter((st) => st.wall !== null).map((st) => ({ enceinte: st.trace === null ? commit.enceinte.id : st.trace.enceinte.id, line: (st.wall as LatticePoint[]).slice() }));
+-  return { outlines, boundary: last.set.outline.slice(), walls };
++  return { outlines, boundary: last.set.outline.slice(), ribbon: last.ribbon === true, walls };
+ }
+ 
+ /**
+@@ -726,6 +729,7 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
+     reroll: ctx.streamOpts(CONCERNS['district.seed'], TOWN_ROOT).reroll,
+     rung: input.slice.site.rung,
+     boundary: o.boundary,
++    ...(o.ribbon ? { ribbon: true } : {}),
+     frame: input.slice.site.frameRing,
+     stageBoundaries: o.outlines,
+     ways,
+diff --git a/plat/packages/layout/test/pipeline/base/run.test.ts b/plat/packages/layout/test/pipeline/base/run.test.ts
+index b1989271..225075ff 100644
+--- a/plat/packages/layout/test/pipeline/base/run.test.ts
++++ b/plat/packages/layout/test/pipeline/base/run.test.ts
+@@ -328,6 +328,13 @@ describe("S3's planned water and S6's input are composed from what S1 and S5 com
+     const last = state.stages[state.lastWithLand - 1].boundary;
+     expect(last).not.toBeNull();
+     expect(inp.boundary).toEqual(last?.set.outline);
++    // S6 is told of a ribbon by the last boundary's own word, and of nothing else (M0-e-04 S8).
++    expect(inp.ribbon).toBe(last?.ribbon === true ? true : undefined);
++    for (const ribbon of [true, false]) {
++      const stages = state.stages.map((st, i) => (i !== state.lastWithLand - 1 || st.boundary === null ? st : { ...st, boundary: { ...st.boundary, ribbon } }));
++      const told = baseS6Input({ bp: { ...FLAT, seed: 1 }, slice, commit, state: { ...state, stages }, water: { bodies: [], bridges: [] }, terrain: slice.site.terrain }, r.model.kernel, ctx);
++      expect(told.ok && told.value.ribbon).toBe(ribbon ? true : undefined);
++    }
+     expect(inp.stageBoundaries).toHaveLength(state.stages.length);
+     state.stages.forEach((st, i) => {
+       if (st.boundary !== null) expect(inp.stageBoundaries?.[i]).toEqual(st.boundary.set.outline);
