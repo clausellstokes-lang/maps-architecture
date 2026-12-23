@@ -1,0 +1,14 @@
+{
+ "id": "M0-e-04",
+ "tag": "s8",
+ "scan": "packages/layout/test/districts",
+ "rows": "on the managing session's ruling of 2026-12-23 that S6 adds no strip round a ribbon (part of THE ONE CHANGE of J848). docs/validation/spec-river-towns-2026-12-23/E/README.md is the session's own measurement; a seat may open that file and, in the same folder, ribbon.diff (a trial for the measurements, with trial switches: not code to land), and nothing else there.",
+ "this": "WHAT THIS ROUND IS: one line, a leg of the merged round on the same tree, landing with M0-c-04 S10 and not without it. A DECLARED SHIFT of the districts outside a wall. Its owns are packages/layout/src/districts/ and packages/layout/test/districts/. ONE SEAM for the session: pipeline/base.ts `baseS6Input` hands on whether the last stage is a ribbon outside a wall. Tag and item are the session's to change.",
+ "lines": [
+  {
+   "line": "LINE 1 — THE PERIMETER ROUND A RIBBON IS THE RIBBON'S OWN EDGE.",
+   "evidence": "packages/layout/src/districts/perimeter.ts: the settlement's perimeter is the last stage's boundary offset outward by `district.perimeter.offsetM`, 50 m, 'the ribbon regime's block-depth band top': it stood for the depth of the plots when that boundary was a ring round the wall. M0-c-04 S10's ribbons hold that depth themselves (about 165 m wide at 50 m from the gate). With the strip the last stage's districts hold 78 ha for the 30 ha the stage asks, and a strip 50 m wide runs along the whole wall between the ribbons; without it 31 ha, and open ground lies between them (flat CITY 1; E/ribbons.png).",
+   "required_change": "`settlementPerimeter` is called with an offset of 0 (its option `offsetCm` stands) when the last stage with land is unwalled and has a wall before it; every other town keeps the cell's 50 m. An offset of 0 returns the boundary itself, its collinear vertices merged and clipped to the frame, and takes no overlay. SLIVERS: where the boundary runs beside the wall's strip it cuts off scraps of a few square metres (8 on flat CITY 1 and 11 on river CITY 9 in the trial, each a district of its own there): a connected part of the last stage's land under 1 000 m² is claimed by no district and seeds none; it stays open ground, counted in the soft check's report. The trial does not have this. The soft check that S6's land holds all the land under S5's last boundary is unchanged. PINS: flat CITY 1: the area of the last stage's districts within 5 % of the stage's land less strips, water and reservations (red today: 2.5 times it); no district touches the wall's outer strip between two ribbons; no district is smaller than 1 000 m²; a town whose last stage has no wall before it is byte-identical; a ribbon crossed by the river gives its two banks to two districts, as any land. MUTANTS: 0 for every town; the 50 m kept."
+  }
+ ]
+}

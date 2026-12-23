@@ -51,6 +51,28 @@ index 491b03e0..46c99e20 100644
      if (inward !== null && inNodes !== null) {
        const nodes = inNodes;
        const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), heldNode);
+diff --git a/plat/packages/layout/src/districts/perimeter.ts b/plat/packages/layout/src/districts/perimeter.ts
+index 2bda6175..619abd9d 100644
+--- a/plat/packages/layout/src/districts/perimeter.ts
++++ b/plat/packages/layout/src/districts/perimeter.ts
+@@ -83,7 +83,7 @@ export type PerimeterRung = 'none' | 'fast' | 'onSegments' | 'overlay' | 'buffer
+  */
+ export function settlementPerimeterRung(boundary: readonly LatticePoint[], k: Kernel, opts: PerimeterOptions = {}): KernelResult<{ ring: LatticePoint[]; rung: PerimeterRung }> {
+   if (boundary.length < 3 || area2(boundary as LatticePoint[]) <= 0) return err('E_DEGENERATE', 'settlementPerimeter: the boundary is no counter-clockwise ring of area above zero');
+-  const offsetCm = opts.offsetCm ?? Math.round(districtCells(opts.tables).perimeterOffsetM * 100);
++  const offsetCm = opts.offsetCm ?? (globalThis as { __ROFF?: number }).__ROFF ?? Math.round(districtCells(opts.tables).perimeterOffsetM * 100);
+   if (!(offsetCm >= 0 && Number.isFinite(offsetCm))) throw new RangeError(`settlementPerimeter: the offset is a finite length ≥ 0, got ${String(offsetCm)}`);
+   // The boundary as a region: its exactly collinear vertices merged (a copy, unchanged, when it has none).
+   const b = mergeCollinear(boundary);
+@@ -485,7 +485,7 @@ function sumVerdict(given: readonly LatticePoint[], ring: readonly LatticePoint[
+  */
+ export function settlementPerimeterByBuffer(boundary: readonly LatticePoint[], k: Kernel, opts: PerimeterOptions = {}): KernelResult<LatticePoint[]> {
+   if (boundary.length < 3 || area2(boundary as LatticePoint[]) <= 0) return err('E_DEGENERATE', 'settlementPerimeter: the boundary is no counter-clockwise ring of area above zero');
+-  const offsetCm = opts.offsetCm ?? Math.round(districtCells(opts.tables).perimeterOffsetM * 100);
++  const offsetCm = opts.offsetCm ?? (globalThis as { __ROFF?: number }).__ROFF ?? Math.round(districtCells(opts.tables).perimeterOffsetM * 100);
+   const b = k.geom.buffer([[...boundary, boundary[0]]], offsetCm, 'round', 'round');
+   if (!b.ok) return err(b.code, b.detail);
+   const u = k.geom.booleans('union', [boundary.slice()], b.value, 'nonzero');
 diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
 index 18cbc0ec..d03dd2d2 100644
 --- a/plat/packages/layout/src/enceinte/commit.ts
@@ -1725,10 +1747,10 @@ index 1c5d5e3f..a729edf5 100644
    // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..b633befc 100644
+index 3a8a8ea3..be896b5a 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
-@@ -41,16 +41,19 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
+@@ -41,16 +41,20 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
  import { finishChain, simplifyChain } from '../backbone/smooth.js';
  import { heightsOf, type S4Output } from '../backbone/stage.js';
  import type { RouteRung } from '../backbone/types.js';
@@ -1747,12 +1769,13 @@ index 3a8a8ea3..b633befc 100644
  import { boxOf } from '../siting/lattice.js';
  import { rimAtBearing } from '../siting/routes.js';
 -import { GATE_REDRAWS } from '../siting/slice.js';
++import { fieldT } from '../siting/field.js';
 +import { calmCourse, forkCourse } from '../siting/course.js';
 +import { GATE_REDRAWS, roundRadius } from '../siting/slice.js';
  import { angularGap, bearingCdeg, distToSegment2, insideRing, quot, segmentsMeet } from '../siting/geom.js';
  import type { Field, Lattice, S3Slice } from '../siting/types.js';
  import {
-@@ -60,6 +63,7 @@ import {
+@@ -60,6 +64,7 @@ import {
    landOf,
    outlineMeasures,
    resettleT,
@@ -1760,7 +1783,7 @@ index 3a8a8ea3..b633befc 100644
    stageBoundary,
    traceStage,
    wayLines,
-@@ -124,6 +128,11 @@ export interface SpawnOptions {
+@@ -124,6 +129,11 @@ export interface SpawnOptions {
    readonly mask?: Uint8Array;
    /** Per node, 1 where a destination's outside node may lie (the outside nodes that reach the frame). */
    readonly outerMask?: Uint8Array;
@@ -1772,7 +1795,7 @@ index 3a8a8ea3..b633befc 100644
    /** Is the lattice edge from the inside node to the outside node open (no way crosses it)? Default: every edge. */
    readonly edgeOpen?: (u: number, v: number) => boolean;
  }
-@@ -144,7 +153,10 @@ export const RADIAL_COS = 0.8191520442889918;
+@@ -144,7 +154,10 @@ export const RADIAL_COS = 0.8191520442889918;
  export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: readonly Pick<BoundaryCrossing, 'bearingCdeg'>[], stream: Stream, opts: SpawnOptions = {}): MainRoadPick[] {
    if (!(Number.isInteger(n) && n >= 0)) throw new RangeError(`spawnPrimaries: N_k is a whole number ≥ 0, got ${String(n)}`);
    const want = n - crossings.length;
@@ -1784,7 +1807,7 @@ index 3a8a8ea3..b633befc 100644
    const set = boundary.set;
    const lattice = set.field.lattice;
    const centre = opts.centre ?? { x: 0, y: 0 };
-@@ -152,7 +164,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+@@ -152,7 +165,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
    const cands: { u: number; v: number; at: LatticePoint; bearing: number }[] = [];
    set.contourEdges.forEach(([u, v], i) => {
      if (lattice.interior[u] !== 1 || lattice.water[u] !== 0) return;
@@ -1793,7 +1816,7 @@ index 3a8a8ea3..b633befc 100644
      if (opts.outerMask !== undefined && opts.outerMask[v] !== 1) return;
      if (opts.edgeOpen !== undefined && !opts.edgeOpen(u, v)) return;
      // The road leaves along its edge: an edge within RADIAL_COS of the outward radial direction (the hexagonal lattice
-@@ -170,13 +182,24 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+@@ -170,13 +183,24 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
      cands.push({ u, v, at, bearing: bearingCdeg(at.x - centre.x, at.y - centre.y) });
    });
    cands.sort((a, b) => a.u - b.u || a.v - b.v);
@@ -1819,7 +1842,7 @@ index 3a8a8ea3..b633befc 100644
        let gap = 1;
        if (taken.length > 0) {
          let g = 18_000;
-@@ -184,9 +207,17 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+@@ -184,9 +208,17 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
          gap = g / 18_000;
        }
        let score = gap + PICK_JITTER * u - PICK_SLOPE_WEIGHT * lattice.slope[cands[c].u];
@@ -1838,7 +1861,7 @@ index 3a8a8ea3..b633befc 100644
      scored.sort((a, b) => b.score - a.score || cands[a.c].u - cands[b.c].u || cands[a.c].v - cands[b.c].v);
      if (scored.length === 0 || scored[0].score === -Infinity) break;
      const best = cands[scored[0].c];
-@@ -199,7 +230,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
+@@ -199,7 +231,7 @@ export function spawnPrimaries(boundary: StageBoundary, n: number, crossings: re
        edge: [best.u, best.v],
        bearingCdeg: best.bearing,
        ranked: top.slice(0, PICK_RANKED).map((c) => c.u),
@@ -1847,7 +1870,7 @@ index 3a8a8ea3..b633befc 100644
      });
    }
    return picks;
-@@ -555,10 +586,11 @@ function onSeg(p: XY, s: Seg): boolean {
+@@ -555,10 +587,11 @@ function onSeg(p: XY, s: Seg): boolean {
   * keeps them is taken, its level 0 (smoothed), 1 (simplified) or 2 (a lattice course), else none, with each level's
   * fault — the destination left out, reported `invalid`. File-level, for its unit fixtures (C-0452 (3)).
   */
@@ -1861,7 +1884,7 @@ index 3a8a8ea3..b633befc 100644
      if (fault === null) return { points: levels[l], level: Math.min(l, 2) as 0 | 1 | 2, faults };
      faults.push(fault);
    }
-@@ -642,6 +674,10 @@ interface Routing {
+@@ -642,6 +675,10 @@ interface Routing {
    readonly innerReach: Uint8Array;
    /** 1 on the outside nodes that reach the frame without crossing a way. */
    readonly outerReach: Uint8Array;
@@ -1872,7 +1895,7 @@ index 3a8a8ea3..b633befc 100644
  }
  
  /** The nodes reachable from `from` over finite edges between nodes of `mask`. */
-@@ -692,7 +728,9 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+@@ -692,7 +729,9 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
    // The ring nodes within one spacing of a candidate (on either side of its way) are the searches' sources; a node
    // keeps its nearest candidate (ties: the earlier).
    const grid0 = nodeGrid(lattice);
@@ -1882,7 +1905,7 @@ index 3a8a8ea3..b633befc 100644
      const s = lattice.spacingCm;
      for (let i = from; i < cand.length; i += 1) {
        const c = cand[i].at;
-@@ -724,9 +762,35 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
+@@ -724,9 +763,35 @@ function routing(state: GrowthState, boundary: StageBoundary, lines: readonly Wa
    const rg: RouteGraph = { ...state.rg, lattice: { ...lattice, graph: { ...lattice.graph, weights } } };
    const rims: number[] = [];
    for (let i = 0; i < lattice.points.length; i += 1) if (lattice.rim[i] === 1) rims.push(i);
@@ -1921,7 +1944,7 @@ index 3a8a8ea3..b633befc 100644
  }
  
  /**
-@@ -747,11 +811,13 @@ function courses(
+@@ -747,11 +812,13 @@ function courses(
    ctx: Routing,
    unserved: Unserved[],
    outlineOf: (pins: readonly LatticePoint[]) => readonly XY[],
@@ -1936,7 +1959,7 @@ index 3a8a8ea3..b633befc 100644
    const clearOf = wallClearance(state);
    let wayN = 0;
    for (const w of state.ways) wayN = Math.max(wayN, idNumber(w.id, 'way:') + 1);
-@@ -766,6 +832,8 @@ function courses(
+@@ -766,6 +833,8 @@ function courses(
    const obstacleRings = [...lattice.costs.water.faces.map((r) => r.slice()), slice.plaza.ring.slice(), ...walls(state).map((w) => w.slice())];
    const obstacles: Seg[] = [...lattice.costs.water.faces.flatMap((r) => segsOf(r, true)), ...segsOf(slice.plaza.ring, true), ...walls(state).flatMap((w) => segsOf(w, true))];
    const out: Course[] = [];
@@ -1945,7 +1968,7 @@ index 3a8a8ea3..b633befc 100644
    const pts = lattice.points;
    const centre = site.centre;
    /** From the inside node `u`, up to APPROACH_NODES steps inward: each the open ring neighbour most toward the nucleus. */
-@@ -794,19 +862,65 @@ function courses(
+@@ -794,19 +863,81 @@ function courses(
      }
      return out0;
    };
@@ -1953,14 +1976,11 @@ index 3a8a8ea3..b633befc 100644
 +  const forks: { node: number; cost: number }[] = [];
 +  if (!walled && (globalThis as { __FORK?: number }).__FORK !== undefined) {
 +    const share = (globalThis as { __FORK?: number }).__FORK as number;
++    // The cheapest way on from the node, a metre: a standing road was laid along it.
 +    const density = (v: number): number => {
-+      let c = 0;
-+      let l = 0;
-+      for (let e = lattice.graph.offsets[v]; e < lattice.graph.offsets[v + 1]; e += 1) if (lattice.graph.weights[e] < Infinity) {
-+        c += lattice.graph.weights[e];
-+        l += lattice.length[e];
-+      }
-+      return l > 0 ? c / l : lattice.minCostPerCm;
++      let best = Infinity;
++      for (let e = lattice.graph.offsets[v]; e < lattice.graph.offsets[v + 1]; e += 1) if (lattice.graph.weights[e] < Infinity) best = Math.min(best, lattice.graph.weights[e] / lattice.length[e]);
++      return best < Infinity ? best : lattice.minCostPerCm;
 +    };
 +    // How far outside the edge each standing vertex lies, along its road.
 +    const arcOf = new Map<string, number>();
@@ -1985,6 +2005,25 @@ index 3a8a8ea3..b633befc 100644
 +    }
 +  }
    /** One candidate's course, or why it has none. */
++  // Trial: ground within three steps of a road, a standing one or one laid in this stage, costs more, so a new road leaves it soon.
++  const aside = ((globalThis as { __ASIDE?: number }).__ASIDE ?? 100) * 0.01;
++  const beside = new Uint8Array(lattice.points.length);
++  const markBeside = (nodes: Iterable<number>): void => {
++    let ring = new Set(nodes);
++    for (const u of ring) beside[u] = 1;
++    for (let k = 0; k < 3; k += 1) {
++      const next = new Set<number>();
++      for (const u of ring) for (let d = 0; d < 6; d += 1) {
++        const v = lattice.adjacency[6 * u + d];
++        if (v !== -1 && beside[v] === 0) {
++          beside[v] = 1;
++          next.add(v);
++        }
++      }
++      ring = next;
++    }
++  };
++  if (aside !== 1) markBeside([...outsideSourceOf.keys()]);
    const attempt = (pick: MainRoadPick, outline: readonly XY[] | null): Course | Omit<Unserved, 'stage' | 'pick'> => {
      const name = `s5b:${String(k)}/${String(pick.ordinal)}`;
      const sources = [...sourceOf.keys()].sort((a, b) => a - b);
@@ -1993,7 +2032,7 @@ index 3a8a8ea3..b633befc 100644
 +    const u = pick.edge[0];
 +    let v = pick.edge[1];
 +    // Reached only from outside: the course runs from a standing road outside the edge to v and on to the frame.
-+    const parted = forks.length === 0 ? null : forkCourse(lattice, (e, _a, w) => (outside[w] === 1 && rg.deckOf[e] === -1 ? weights[e] : Infinity), forks, rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg));
++    const parted = forks.length === 0 ? null : forkCourse(lattice, (e, _a, w) => (outside[w] === 1 && rg.deckOf[e] === -1 ? weights[e] * (beside[w] === 1 ? aside : 1) : Infinity), forks, rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg));
 +    const side = parted !== null || (!walled && innerReach[u] !== 1 && outsideSourceOf.size > 0);
      // A walled stage's road reaches its gate square to the boundary: its last `APPROACH_NODES` steps run straight in
      // from the destination's inside node, each the most inward open neighbour in the ring (C-0244), so the wall,
@@ -2013,7 +2052,7 @@ index 3a8a8ea3..b633befc 100644
      if (!found.ok || found.value === null) return { why: 'inner' };
      const inner = { value: { nodes: [...found.value.nodes, ...approach.slice(0, -1).reverse()] } };
      // Outward at the radial bearing, else to the nearest frame (S3 (5)'s least-cost outward direction).
-@@ -814,22 +928,41 @@ function courses(
+@@ -814,22 +945,48 @@ function courses(
      let outer = ladder([rimAtBearing(lattice, pick.at.x, pick.at.y, pick.bearingCdeg)], 'out');
      if (outer.ok && outer.value === null) outer = ladder(rims, 'out-frame');
      if (!outer.ok || outer.value === null) return { why: 'outer' };
@@ -2042,28 +2081,37 @@ index 3a8a8ea3..b633befc 100644
 +    const from = cand[(side ? outsideSourceOf : sourceOf).get(inNodes[0]) as number];
      // The polyline: the way vertex in place of the course's first node (the node beside it), the rest of the inner
      // course, the destination, the outer course, the frame.
++    // A long step's middle node stands on the step's line; near the edge the nodes keep their places.
++    const laid = (c: readonly number[], i: number): LatticePoint => {
++      const u = c[i - 1];
++      const z = c[i + 1];
++      if (i === 0 || i === c.length - 1 || lattice.mids?.has(`${String(u)},${String(c[i])},${String(z)}`) !== true || (parted === null && (i < WAY_SPAN_NODES || c.length - 1 - i < WAY_SPAN_NODES))) return pts[c[i]];
++      return { x: Math.round((pts[u].x + pts[z].x) / 2), y: Math.round((pts[u].y + pts[z].y) / 2) } as LatticePoint;
++    };
      const line: LatticePoint[] = [from.at];
      const held: boolean[] = [true];
      for (let i = inNodes.length > 1 ? 1 : 0; i < inNodes.length; i += 1) {
-       line.push(pts[inNodes[i]]);
+-      line.push(pts[inNodes[i]]);
 -      held.push(inNodes.length - 1 - i < WAY_SPAN_NODES);
++      line.push(laid(inNodes, i));
 +      held.push(parted === null && inNodes.length - 1 - i < WAY_SPAN_NODES);
      }
 -    line.push(pick.at);
 -    held.push(true);
 -    for (let i = 0; i < outNodes.length; i += 1) {
+-      line.push(pts[outNodes[i]]);
+-      held.push(i < WAY_SPAN_NODES);
 +    if (!side) {
 +      line.push(pick.at);
 +      held.push(true);
 +    }
 +    for (let i = side ? 1 : 0; i < outNodes.length; i += 1) {
-       line.push(pts[outNodes[i]]);
--      held.push(i < WAY_SPAN_NODES);
++      line.push(laid(outNodes, i));
 +      held.push(parted === null && i < WAY_SPAN_NODES);
      }
      const last = line[line.length - 1];
      const prev = line[line.length - 2];
-@@ -853,24 +986,34 @@ function courses(
+@@ -853,24 +1010,34 @@ function courses(
      // short one beside the way).
      const lat1 = inNodes.length > 1 && !same(from.at, pts[inNodes[0]]) ? [lat0[0], pts[inNodes[0]], ...lat0.slice(1)] : lat0;
      const ways = [...standing, ...out.flatMap((x) => segsOf(x.points, false))];
@@ -2102,7 +2150,7 @@ index 3a8a8ea3..b633befc 100644
        if (!edgeOpenNow(alt.edge[0], alt.edge[1])) {
          miss = { why: 'invalid', faults: ['way'] };
          continue;
-@@ -880,6 +1023,7 @@ function courses(
+@@ -880,10 +1047,12 @@ function courses(
        const outline = !walled ? null : a === 0 ? boundary.set.outline : outlineOf([...pins, alt.at]);
        const r = attempt(tried, outline);
        if ('why' in r) {
@@ -2110,7 +2158,12 @@ index 3a8a8ea3..b633befc 100644
          miss = r;
          continue;
        }
-@@ -894,6 +1038,7 @@ function courses(
+       if (a > 0) pins.push(alt.at);
++      if (aside !== 1) markBeside(r.nodes);
+       const course: Course = { ...r, redraw: a };
+       out.push(course);
+       blockEdges(weights, lattice, grid, segsOf(course.points, false));
+@@ -894,6 +1063,7 @@ function courses(
        miss = null;
        break;
      }
@@ -2118,7 +2171,7 @@ index 3a8a8ea3..b633befc 100644
      if (miss !== null) unserved.push({ stage: k, pick: pick.ordinal, ...miss });
    }
    state.report.work['route.nodes'] += work.n;
-@@ -1022,7 +1167,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1022,7 +1192,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
    const T = state.field.T;
    let held: Uint8Array | null = null;
    for (let u = 0; u < sel.length; u += 1) {
@@ -2129,7 +2182,7 @@ index 3a8a8ea3..b633befc 100644
      if (clearOf(lattice.points[u])) continue;
      held ??= sel.slice();
      held[u] = 1;
-@@ -1042,11 +1189,14 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1042,11 +1214,51 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
   */
  function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
    const land = state.slice.site.land;
@@ -2137,7 +2190,44 @@ index 3a8a8ea3..b633befc 100644
 +  // Trial (subject E): an unwalled stage outside a wall takes its land along the gate roads, by its own regime's ratio.
 +  const along = !walled && lastWall(state) !== null && (globalThis as { __RIBBON?: number }).__RIBBON !== undefined;
 +  const field = along ? ribbonField(state.field, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a')) : state.field;
-+  const plain = stageBoundary(field, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
++  let plain = stageBoundary(field, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
++  if (k === 2 && (globalThis as { __S4N?: number[][] }).__S4N !== undefined) {
++    // Measurement: S4's outward courses against S3's, and the next edge with the field taken from S4's.
++    const P = state.slice.lattice.points;
++    const own = (globalThis as { __S4N?: number[][] }).__S4N as number[][];
++    const dev = own.map((c) => {
++      const r = state.slice.routes.map((q) => q.nodes).find((q) => q.includes(c[0])) ?? c;
++      let far = 0;
++      for (const u of c) {
++        let d = Infinity;
++        for (let i = 1; i < r.length; i += 1) d = Math.min(d, distToSegment2(P[u], P[r[i - 1]], P[r[i]]));
++        far = Math.max(far, Math.sqrt(d) / 100);
++      }
++      return Math.round(far);
++    });
++    const inner = state.slice.gates.map((g) => (state.slice.routes.find((q) => q.ordinal === g.ordinal)?.nodes ?? []).slice(0, g.routeIndex + 1));
++    const f4 = fieldT(state.field.lattice, [...inner, ...own].map((nodes) => ({ nodes })), state.field.a, state.pull === undefined ? {} : { pull: state.pull });
++    const f3 = fieldT(state.field.lattice, state.slice.routes, state.field.a, state.pull === undefined ? {} : { pull: state.pull });
++    const line = (t: typeof f4): readonly LatticePoint[] => stageBoundary(t, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null }).set.outline;
++    const gap = (a: readonly LatticePoint[], b: readonly LatticePoint[]): number => {
++      let far = 0;
++      for (const p of a) {
++        let d = Infinity;
++        for (let i = 0; i < b.length; i += 1) d = Math.min(d, distToSegment2(p, b[i], b[i + 1 === b.length ? 0 : i + 1]));
++        far = Math.max(far, d);
++      }
++      return Math.round(Math.sqrt(far) / 100);
++    };
++    const l0 = plain.set.outline;
++    const l3 = line(f3);
++    const l4 = line(f4);
++    (globalThis as { __T4?: unknown }).__T4 = { dev, first: Math.max(gap(l0, l3), gap(l3, l0)), bulge: Math.max(gap(l3, l4), gap(l4, l3)), today: Math.max(gap(l0, l4), gap(l4, l0)) };
++    if ((globalThis as { __TREAL?: number }).__TREAL !== undefined) {
++      // Trial: from stage 2 on the field is made of the roads that stand (S3's laid again, S4's solved again).
++      state.field = f4;
++      plain = stageBoundary(f4, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
++    }
++  }
    const wall = walled ? lastWall(state) : null;
 -  if (wall === null || state.enclosure === null || !crossesCore(plain.set.outline, [wall])) return plain;
 +  if (wall === null || state.enclosure === null || (roundRadius() === null && !crossesCore(plain.set.outline, [wall]))) return plain;
@@ -2147,7 +2237,7 @@ index 3a8a8ea3..b633befc 100644
    if (held === state.enclosure) return b;
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
-@@ -1096,19 +1246,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+@@ -1096,19 +1308,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
    const c0 = crossingsThrough(b0.set.outline, lines, centre);
    rec.crossings = c0;
    rec.count = mainRoadCount(site, k, b0);
@@ -2175,7 +2265,7 @@ index 3a8a8ea3..b633befc 100644
    const cs = routed.courses;
    // A re-drawn destination is kept as an outline vertex too (the selection unchanged).
    if (routed.pins.length > picks.length) rec.boundary = withPins(b0, routed.pins);
-@@ -1143,12 +1299,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
+@@ -1143,12 +1361,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
      if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
      // The stage's water gates take the lowest gate:w<i> no earlier enceinte holds (C-0324 (3)): no count is handed on.
      // The strips read every arena way they meet at its own local width from its Way record (Q132; C-0474).
@@ -2206,18 +2296,65 @@ index 3a8a8ea3..b633befc 100644
    }
    state.enclosure = b.set.selected;
    state.lastWithLand = k;
+diff --git a/plat/packages/layout/src/growth/proposals.ts b/plat/packages/layout/src/growth/proposals.ts
+index e55c716f..e2f53b74 100644
+--- a/plat/packages/layout/src/growth/proposals.ts
++++ b/plat/packages/layout/src/growth/proposals.ts
+@@ -572,7 +572,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+         origin,
+         heading: wrapAngle(heading),
+         curvature: initialCurvature(rules.model, streams.curvature),
+-        goalHeading: wrapAngle(heading),
++        goalHeading: (globalThis as { __SIDE?: number }).__SIDE !== undefined ? landGoal(origin.at, heading) : wrapAngle(heading),
+         class: cls,
+         remainingSegments: remaining,
+         branchCounter: 0,
+@@ -590,7 +590,10 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+     // The seeds' proposals, in seed order: one each, square to its arterial on the seed's side (C-0254 (3)).
+     for (const s of area.seeds) {
+       const base = dmath.atan2(s.along.y, s.along.x);
+-      make({ at: s.at, way: s.way }, base + s.side * PI * 0.5, 'secondary', area.maxSegments, 0);
++      const square = base + s.side * PI * 0.5;
++      // Trial (SIDE = 2): the street sets off along the land, at most 30 degrees off the square.
++      const off = (globalThis as { __SIDE?: number }).__SIDE === 2 ? Math.max(-PI / 6, Math.min(PI / 6, wrapAngle(landGoal(s.at, square) - square))) : 0;
++      make({ at: s.at, way: s.way }, square + off, 'secondary', area.maxSegments, 0);
+     }
+     const widthOf = (c: GrowthClass): number => rules.widthCm(c);
+     /** The way a proposal's street left and its side there, once its first step has read it (C-0263 (1)). */
+@@ -789,6 +792,7 @@ export function growthBatch(kernel: Kernel, area: GrowthArea, streams: GrowthStr
+       P.heading = v.heading;
+       if (v.deflected) P.goalHeading = v.heading;
+       P.at = v.to;
++      if ((globalThis as { __SIDE?: number }).__SIDE !== undefined) P.goalHeading = landGoal(P.at, v.heading);
+       if (v.provisional) {
+         st.provisional = true;
+         st.way.provisional = true;
+@@ -1023,3 +1027,12 @@ export function s5cStage(k: number, opts: StreetGrowOptions = {}): Stage<S5cInpu
+ }
+ 
+ export type { GrowthStage };
++
++/** Trial: of the land's direction at a point, its opposite and its two normals, the one nearest to a heading. */
++function landGoal(at: { x: number; y: number }, heading: number): number {
++  const dirAt = (globalThis as { __LDIR?: (x: number, y: number) => number }).__LDIR;
++  if (dirAt === undefined) return wrapAngle(heading);
++  const t = dirAt(at.x, at.y);
++  const k = Math.round((heading - t) / (PI / 2));
++  return wrapAngle(t + (k * PI) / 2);
++}
 diff --git a/plat/packages/layout/src/siting/course.ts b/plat/packages/layout/src/siting/course.ts
 new file mode 100644
-index 00000000..c737b31f
+index 00000000..19763bd3
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/course.ts
-@@ -0,0 +1,277 @@
+@@ -0,0 +1,355 @@
 +// Trial (subject C): the course of a gate route laid with a price on its turns. A slope is climbed cheapest at one grade, so on
 +// steep ground a least-cost path has the choice among countless zigzags of one length, and takes legs one lattice step apart. With
 +// a price on each turn it takes the fewest: long legs, a hairpin where the ground asks for one. Only a course that needs it is
 +// laid again: T, the edge and the gate stay as (5) to (7) made them.
 +import { BinaryHeap, type LatticePoint } from '@plat/kernel';
 +import { meetsWater } from './lattice.js';
++import { wideCourse, wideToGo } from './wide.js';
 +import type { Gate, GateRoute, Lattice } from './types.js';
 +
 +const sw = (k: string, d: number): number => (globalThis as Record<string, unknown>)[`__${k}`] as number ?? d;
@@ -2385,8 +2522,28 @@ index 00000000..c737b31f
 +  }
 +  const M = (cost / len) * 100;
 +  const p120 = sw('P120', 150);
++  // The factors of this part's weights, once, and the exact cost to go without turns as the search's bound.
++  let step: Float64Array | null = null;
++  let togo: Float64Array | null = null;
++  if (lattice.wide !== undefined) {
++    step = new Float64Array(6 * g.n).fill(Infinity);
++    for (let u = 0; u < g.n; u += 1) for (let d = 0; d < 6; d += 1) {
++      const e = lattice.slot[6 * u + d];
++      if (e === -1 || !(g.weights[e] < Infinity)) continue;
++      const w = weight(e, u, lattice.adjacency[6 * u + d]);
++      if (w < Infinity) step[6 * u + d] = w / g.weights[e];
++    }
++    togo = wideToGo(lattice, part[part.length - 1], part[0], step);
++  }
 +  for (const p of [p120, 2 * p120, 4 * p120]) {
-+    const nodes = turnCourse(lattice, {
++    const wide = lattice.wide === undefined ? undefined : wideCourse(lattice, {
++      sources: [{ node: part[0], cost: 0, dir: before === -1 ? -1 : dirOf(lattice, before, part[0]) }],
++      target: part[part.length - 1],
++      step: step as Float64Array,
++      bound: (u) => (togo as Float64Array)[u],
++      turn: { price: p * M, toDir: after === -1 ? -1 : dirOf(lattice, part[part.length - 1], after) },
++    });
++    const nodes = wide !== undefined ? wide?.nodes ?? null : turnCourse(lattice, {
 +      weight,
 +      from: part[0],
 +      fromDir: before === -1 ? -1 : dirOf(lattice, before, part[0]),
@@ -2449,6 +2606,7 @@ index 00000000..c737b31f
 +    outR[at] = { ...r, nodes: [...inner, ...outer], pickAt: Math.min(r.pickAt, inner.length - 1) };
 +    outG[gi0] = { ...gate, routeIndex: inner.length - 1 };
 +  });
++  if ((globalThis as { __MEET?: number }).__MEET !== undefined) stayMet(lattice, outR, outG);
 +  return { routes: outR, gates: outG, redone, left };
 +}
 +
@@ -2458,6 +2616,15 @@ index 00000000..c737b31f
 + * whose cosine is that share, neither running beside it nor square off it.
 + */
 +export function forkCourse(lattice: Lattice, weight: (e: number, u: number, v: number) => number, sources: readonly { node: number; cost: number }[], to: number): number[] | null {
++  if (lattice.wide !== undefined) {
++    const G = lattice.graph;
++    const c = wideCourse(lattice, { sources, target: to, factor: (u, v) => {
++      const e = lattice.slot[6 * u + dirOf(lattice, u, v)];
++      const w = weight(e, u, v);
++      return w < Infinity ? w / G.weights[e] : Infinity;
++    } });
++    return c === null ? null : c.nodes;
++  }
 +  const g = lattice.graph;
 +  const dist = new Float64Array(g.n).fill(Infinity);
 +  const prev = new Int32Array(g.n).fill(-1);
@@ -2489,6 +2656,95 @@ index 00000000..c737b31f
 +  for (let v = to; v !== -1; v = prev[v]) out.push(v);
 +  return out.reverse();
 +}
++
++/**
++ * Two streets that meet on their way in stay one to the plaza: from the gate inward, the first node an earlier street took is where a
++ * street joins it. Outside, a road that meets an earlier one and meets it again takes the earlier one's way between the two.
++ */
++function stayMet(lattice: Lattice, routes: GateRoute[], gates: Gate[]): void {
++  const inn: { nodes: number[]; r: GateRoute }[] = [];
++  const out: number[][] = [];
++  gates.forEach((gate, k) => {
++    const at = routes.findIndex((q) => q.ordinal === gate.ordinal);
++    const r = routes[at];
++    const gi = gate.routeIndex;
++    let a = r.nodes.slice(0, gi + 1);
++    let from = r;
++    // Met: on a node of an earlier street; or beside it: a neighbour of one of its nodes, away from the gate and the plaza.
++    search: for (let i = a.length - 1; i > 0; i -= 1) for (const q of inn) {
++      let p = q.nodes.indexOf(a[i]);
++      const with_ = i;
++      if (p < 0 && i < a.length - 6) {
++        for (let k = 6; k < q.nodes.length - 1 && p < 0; k += 1) if (dirOf(lattice, q.nodes[k], a[i]) !== -1) p = k + 1;
++        if (p < 0) continue;
++      } else if (p < 0) continue;
++      const next = [...q.nodes.slice(0, p), ...a.slice(with_)];
++      if (new Set(next).size !== next.length) continue;
++      a = next;
++      from = q.r;
++      break search;
++    }
++    let b = r.nodes.slice(gi + 1);
++    for (const q of out) {
++      const i = b.findIndex((n) => q.includes(n));
++      if (i < 0) continue;
++      let j = b.length - 1;
++      while (j > i && !q.includes(b[j])) j -= 1;
++      const p = q.indexOf(b[i]);
++      const e = q.indexOf(b[j]);
++      if (j <= i || e <= p) continue;
++      const c = [...b.slice(0, i), ...q.slice(p, e), ...b.slice(j)];
++      if (new Set(c).size === c.length) b = c;
++    }
++    const next: GateRoute = { ...r, attach: from.attach, attachIndex: from.attachIndex, nodes: [...a, ...b], pickAt: Math.min(r.pickAt, a.length - 1) };
++    routes[at] = next;
++    gates[k] = { ...gate, routeIndex: a.length - 1 };
++    inn.push({ nodes: a, r: next });
++    out.push(b);
++  });
++}
+diff --git a/plat/packages/layout/src/siting/field.ts b/plat/packages/layout/src/siting/field.ts
+index f4e0c9c2..b23930bf 100644
+--- a/plat/packages/layout/src/siting/field.ts
++++ b/plat/packages/layout/src/siting/field.ts
+@@ -7,6 +7,7 @@
+ // threshold t sorts the land nodes by T (ties by index) and accumulates their cell areas to the stage's land, exact to
+ // one cell; capped at the largest T the nucleus reaches inside the frame (the shortfall reported). A node inside water
+ // is never land (a deck's nodes included). Choices: C-0201.
++import { wideOn } from './wide.js';
+ import { dijkstraTree } from '@plat/kernel';
+ import { quot, type XY } from './geom.js';
+ import type { Field, GateRoute, Lattice, Threshold } from './types.js';
+@@ -83,6 +84,29 @@ export function fieldT(lattice: Lattice, routes: readonly Pick<GateRoute, 'nodes
+       weights[e] = w;
+     }
+   }
++  if (wideOn() >= 2 && lattice.wide !== undefined && pull === undefined) {
++    const W = lattice.wide;
++    const m = 12 * g.n;
++    const offsets = new Int32Array(g.n + 1);
++    const targets = new Int32Array(m);
++    const w12 = new Float64Array(m);
++    const onRoad = (u: number, v: number): boolean => {
++      for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] === v) return lattice.slot[6 * u + d] !== -1 && road[lattice.slot[6 * u + d]] === 1;
++      return false;
++    };
++    for (let u = 0; u < g.n; u += 1) {
++      offsets[u] = 12 * u;
++      for (let k = 0; k < 12; k += 1) {
++        const q = 12 * u + k;
++        const v = W.to[q];
++        targets[q] = v === -1 ? u : v;
++        const along = v !== -1 && (k < 6 ? onRoad(u, v) : (onRoad(u, W.mid[2 * q]) && onRoad(W.mid[2 * q], v)) || (onRoad(u, W.mid[2 * q + 1]) && onRoad(W.mid[2 * q + 1], v)));
++        w12[q] = v === -1 ? Infinity : W.w[q] * (along ? roadFactor : 1);
++      }
++    }
++    offsets[g.n] = m;
++    return { lattice, T: dijkstraTree({ n: g.n, offsets, targets, weights: w12 }, fieldSources(lattice)).dist, road, a };
++  }
+   const tree = dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, fieldSources(lattice));
+   return { lattice, T: tree.dist, road, a };
+ }
 diff --git a/plat/packages/layout/src/siting/gates.ts b/plat/packages/layout/src/siting/gates.ts
 index dfee8434..2e4cd582 100644
 --- a/plat/packages/layout/src/siting/gates.ts
@@ -2576,6 +2832,122 @@ index dfee8434..2e4cd582 100644
            edge: [u, v] as [number, number],
            routeIndex: k - 1,
            bearingCdeg: r.bearingCdeg,
+diff --git a/plat/packages/layout/src/siting/lattice.ts b/plat/packages/layout/src/siting/lattice.ts
+index 653b7318..49f01700 100644
+--- a/plat/packages/layout/src/siting/lattice.ts
++++ b/plat/packages/layout/src/siting/lattice.ts
+@@ -5,6 +5,7 @@
+ // only at its attach points. The wall, existing-fabric and land-value factors are 1 at S3 at epoch 0 (no wall, no
+ // fabric yet; the land value's rows are M1's), and the water pull multiplies the field T only, never a route (§4.3).
+ // Choices: C-0201.
++import { buildWide, wideOn } from './wide.js';
+ import { CONCERNS, hexLattice, type LatticePoint, type SearchGraph, type Stream } from '@plat/kernel';
+ import { terrainSampler } from '@plat/site';
+ import { distToSegment, insideRing, quot, segmentMeetsRing, type XY } from './geom.js';
+@@ -142,6 +143,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+     heights[i] = sampler.heightAt(points[i]);
+     slope[i] = sampler.slopeAt(points[i]);
+   }
++  const land = landFactor(points);
+   const boxes = { water: costs.water.faces.map(boxOf), reserved: costs.reservations.map((r) => boxOf(r.ring)) };
+ 
+   const interior = new Uint8Array(n);
+@@ -162,7 +164,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+       degree += 1;
+       const a = points[i];
+       const b = points[j];
+-      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes);
++      const w = edgeCost(costs, a, b, heights[i], heights[j], spacingCm, boxes) * land(a, b);
+       const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
+       slot[6 * i + d] = targets.length;
+       targets.push(j);
+@@ -237,6 +239,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+     }
+   }
+   const attachNodes = costs.reservations.map((r) => attachNodesOf(points, passable, r, near));
++  const wide = wideOn() === 0 ? undefined : buildWide(points, adjacency, slot, weights, (u, v) => edgeCost(costs, points[u], points[v], heights[u], heights[v], spacingCm, boxes) * land(points[u], points[v]), (u, v) => costs.water.decks.length === 0 || !alongDeck(costs, points[u], points[v], spacingCm));
+   return {
+     spacingCm,
+     jitterCm,
+@@ -256,6 +259,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
+     reservedNodes,
+     attachNodes,
+     costs,
++    ...(wide === undefined ? {} : { wide, mids: new Set<string>() }),
+   };
+ }
+ 
+@@ -285,3 +289,70 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
+   for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * i + d] === j) return lattice.slot[6 * i + d];
+   return -1;
+ }
++
++/**
++ * Trial (subject F): what the land adds to the cost of an edge. LANDF = 1: a smooth random factor (wavelength LANDW metres);
++ * LANDF = 2: the grain of the land, furlongs of LANDW metres, each with a direction that turns slowly from one to the next, an edge
++ * along it at its bare cost and one across it at (1 + strength). LANDS is the strength in hundredths; absent, the factor is 1.
++ */
++function landFactor(points: readonly LatticePoint[]): (a: LatticePoint, b: LatticePoint) => number {
++  const G = globalThis as { __LANDF?: number; __LANDS?: number; __LANDW?: number; __LANDL?: number };
++  const slow = ((G as { __LANDG?: number }).__LANDG ?? 0) * 0.01;
++  if ((G.__LANDF === undefined || !G.__LANDS) && slow === 0) return () => 1;
++  const s = (G.__LANDS ?? 0) * 0.01;
++  const w = (G.__LANDW ?? 250) * 100;
++  let h0 = 2166136261;
++  for (let i = 0; i < 40; i += 1) h0 = Math.imul(h0 ^ (points[i * 7].x * 31 + points[i * 7].y), 16777619) >>> 0;
++  const rnd = (ix: number, iy: number, k: number): number => {
++    let h = Math.imul(h0 ^ Math.imul(ix + 5000, 374761393) ^ Math.imul(iy + 5000, 668265263) ^ Math.imul(k + 1, 2147483647), 1274126177) >>> 0;
++    h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
++    h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0;
++    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
++  };
++  // Smooth value noise in [-1, 1] at cell size c, layer k.
++  const noise = (x: number, y: number, c: number, k: number): number => {
++    const gx = Math.floor(x / c);
++    const gy = Math.floor(y / c);
++    const q = (t: number): number => t * t * t * (t * (t * 6 - 15) + 10);
++    const u = q(x / c - gx);
++    const v = q(y / c - gy);
++    const at = (i: number, j: number): number => 2 * rnd(gx + i, gy + j, k) - 1;
++    return (at(0, 0) * (1 - u) + at(1, 0) * u) * (1 - v) + (at(0, 1) * (1 - u) + at(1, 1) * u) * v;
++  };
++  // Measurement only: a slow change of the land's quality across the whole town (cells of 1 500 m).
++  const far = slow === 0 ? () => 1 : (a: LatticePoint, b: LatticePoint): number => Math.exp(slow * 2 * noise((a.x + b.x) / 2 + 40_000, (a.y + b.y) / 2 + 40_000, 150_000, 7));
++  if (G.__LANDF === undefined) return far;
++  if (G.__LANDF === 1) return (a, b) => far(a, b) * Math.exp(s * 2 * noise((a.x + b.x) / 2, (a.y + b.y) / 2, w / 2, 0));
++  // The furlong a point lies in: the nearest of the jittered cell centres; its direction, read at that centre.
++  const big = (G.__LANDL ?? 1200) * 100;
++  const memo = new Map<number, number>();
++  const dirAt = (x: number, y: number): number => {
++    const gx = Math.floor(x / w);
++    const gy = Math.floor(y / w);
++    let best = Infinity;
++    let th = 0;
++    for (let j = -1; j <= 1; j += 1) for (let i = -1; i <= 1; i += 1) {
++      const cx = (gx + i + 0.15 + 0.7 * rnd(gx + i, gy + j, 1)) * w;
++      const cy = (gy + j + 0.15 + 0.7 * rnd(gx + i, gy + j, 2)) * w;
++      const d = (cx - x) * (cx - x) + (cy - y) * (cy - y);
++      if (d >= best) continue;
++      best = d;
++      const key = (gx + i + 5000) * 10000 + gy + j + 5000;
++      let t = memo.get(key);
++      if (t === undefined) {
++        t = Math.PI * (1.6 * noise(cx, cy, big, 3) + 0.12 * (2 * rnd(gx + i, gy + j, 4) - 1));
++        memo.set(key, t);
++      }
++      th = t;
++    }
++    return th;
++  };
++  (globalThis as { __LDIR?: unknown }).__LDIR = dirAt;
++  return (a, b) => {
++    const t = dirAt((a.x + b.x) / 2, (a.y + b.y) / 2);
++    const dx = b.x - a.x;
++    const dy = b.y - a.y;
++    const across = -Math.sin(t) * dx + Math.cos(t) * dy;
++    return far(a, b) * (1 + (s * across * across) / (dx * dx + dy * dy));
++  };
++}
 diff --git a/plat/packages/layout/src/siting/levelset.ts b/plat/packages/layout/src/siting/levelset.ts
 index 21ce7445..c42bd4d0 100644
 --- a/plat/packages/layout/src/siting/levelset.ts
@@ -2955,10 +3327,68 @@ index 00000000..3a3dff9c
 +  return { selected: best.sel, share: value, level: best.level, rimAt: opts.first === true ? CROSS_MIN : 0.5, filled: best.filled };
 +}
 diff --git a/plat/packages/layout/src/siting/routes.ts b/plat/packages/layout/src/siting/routes.ts
-index c434004f..cf28b3d4 100644
+index c434004f..324a7aea 100644
 --- a/plat/packages/layout/src/siting/routes.ts
 +++ b/plat/packages/layout/src/siting/routes.ts
-@@ -168,7 +168,27 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
+@@ -8,6 +8,7 @@
+ // A route is a simple path (S4 commits it as one way, §4.3): when the least-cost outward path steps back onto the
+ // inward part (an A → pick → A spur), the A* beyond the pick is solved again with the inward nodes before the pick
+ // impassable, so the route still runs through the pick; with no such path the route is `unserved` (C-0249).
++import { wideCourse } from './wide.js';
+ import { astar, dijkstraTree, dmath } from '@plat/kernel';
+ import { bearingCdeg, PI, type XY } from './geom.js';
+ import { meetsWater } from './lattice.js';
+@@ -27,6 +28,8 @@ export function plazaTree(lattice: Lattice, reservation = 0): PlazaTree {
+ export interface RouteOptions {
+   nodeLimit?: number;
+   reservation?: number;
++  /** Trial: the gate routes that stand already (a pick drawn again). */
++  others?: readonly (readonly number[])[];
+ }
+ 
+ /** A search stopped at the work limit (F-WORK): the A*'s heuristic throws it once the labelled count reaches the limit. */
+@@ -130,6 +133,28 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
+   const routes: GateRoute[] = [];
+   const unserved: UnservedRoute[] = [];
+   let charged = 0;
++  // Trial: ground within three steps of an earlier gate road costs more, but for the 250 m round the plaza.
++  const aside = ((globalThis as { __APART?: number }).__APART ?? 100) * 0.01;
++  const beside = new Uint8Array(lattice.points.length);
++  const plaza0 = lattice.points[roots[0]];
++  const markBeside = (nodes: readonly number[]): void => {
++    if (aside === 1) return;
++    let ring = nodes.filter((u) => (lattice.points[u].x - plaza0.x) ** 2 + (lattice.points[u].y - plaza0.y) ** 2 > 25_000 * 25_000);
++    for (const u of ring) beside[u] = 1;
++    for (let k = 0; k < 3; k += 1) {
++      const next: number[] = [];
++      for (const u of ring) for (let d = 0; d < 6; d += 1) {
++        const v = lattice.adjacency[6 * u + d];
++        if (v !== -1 && beside[v] === 0) {
++          beside[v] = 1;
++          next.push(v);
++        }
++      }
++      ring = next;
++    }
++  };
++  for (const o of opts.others ?? []) markBeside(o);
++  const apart = aside === 1 ? {} : { factor: (_u: number, v: number): number => (beside[v] === 1 ? aside : 1) };
+   for (const pick of picks) {
+     if (!(tree.dist[pick.node] < Infinity)) {
+       unserved.push({ ordinal: pick.ordinal, code: 'unserved', count: 0, limit });
+@@ -139,6 +164,11 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
+     const inward: number[] = [];
+     for (let v = pick.node; v !== -1; v = tree.prev[v]) inward.push(v);
+     inward.reverse();
++    if (lattice.wide !== undefined) {
++      // Twelve directions: the way to the pick from any attach node, on the same costs.
++      const c = wideCourse(lattice, { sources: roots.map((node) => ({ node, cost: 0 })), target: pick.node, ...apart });
++      if (c !== null) inward.splice(0, inward.length, ...c.nodes);
++    }
+     const attachIndex = roots.indexOf(inward[0]);
+     // Heap A* beyond the pick to the frame (to the rim node at the requested bearing when there is one).
+     const req = pick.requestedBearingCdeg;
+@@ -168,10 +198,53 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
        unserved.push({ ordinal: pick.ordinal, code: 'unserved', count: search.count, limit });
        continue;
      }
@@ -2982,12 +3412,38 @@ index c434004f..cf28b3d4 100644
 +      }
 +      charged += s2.count;
 +      const far = (k: number): number => Math.sqrt((lattice.points[k].x - p0.x) ** 2 + (lattice.points[k].y - p0.y) ** 2);
-+      if (rad !== null && rad.ok && rad.value.cost * far(outward[outward.length - 1]) <= 1.5 * out.value.cost * far(to)) outward = rad.value.nodes;
++      if (lattice.wide !== undefined && (globalThis as { __SECTOR?: number }).__SECTOR !== undefined) {
++        // Trial: a road never turns back into the town (nearer the nucleus than four fifths of its pick), and leaves on its own side.
++        const away = (u: number): number => Math.sqrt((lattice.points[u].x - c.x) ** 2 + (lattice.points[u].y - c.y) ** 2);
++        const r0 = away(pick.node) * 0.8;
++        const open = (u: number): boolean => u === pick.node || (blocked[u] === 0 && away(u) >= r0);
++        const own = bearingCdeg(p0.x - c.x, p0.y - c.y);
++        const side = (u: number): boolean => {
++          if (lattice.rim[u] !== 1) return false;
++          const g = Math.abs(bearingCdeg(lattice.points[u].x - c.x, lattice.points[u].y - c.y) - own) % 36_000;
++          return Math.min(g, 36_000 - g) <= 4_500;
++        };
++        const low = lattice.wide.min;
++        const straight = wideCourse(lattice, { sources: [{ node: pick.node, cost: 0 }], target: to, open, ...apart });
++        const cheap = wideCourse(lattice, { sources: [{ node: pick.node, cost: 0 }], target: side, open, ...apart, bound: (u) => low * Math.max(0, toFrame(lattice, lattice.points[u].x, lattice.points[u].y) - lattice.rimInsetCm) });
++        if (straight !== null && (cheap === null || straight.cost * far(cheap.nodes[cheap.nodes.length - 1]) <= 1.5 * cheap.cost * far(to))) outward = straight.nodes;
++        else if (cheap !== null) outward = cheap.nodes;
++        else if (rad !== null && rad.ok) outward = rad.value.nodes;
++      } else {
++      const w = lattice.wide === undefined ? null : wideCourse(lattice, { sources: [{ node: pick.node, cost: 0 }], target: to, open: (u) => blocked[u] === 0 || u === pick.node, ...apart });
++      const radNodes = w !== null ? w.nodes : rad !== null && rad.ok ? rad.value.nodes : null;
++      const radCost = w !== null ? w.cost : rad !== null && rad.ok ? rad.value.cost : Infinity;
++      if (radNodes !== null && radCost * far(outward[outward.length - 1]) <= 1.5 * out.value.cost * far(to)) outward = radNodes;
++      }
 +    }
      const end = lattice.points[outward[outward.length - 1]];
      const bearing = req ?? bearingCdeg(end.x - p0.x, end.y - p0.y);
      const nodes = inward.concat(outward.slice(1));
-@@ -202,8 +222,10 @@ export function rerouteOutside(
++    markBeside(nodes);
+     routes.push({
+       ordinal: pick.ordinal,
+       attach: lattice.costs.reservations[opts.reservation ?? 0].attach[attachIndex],
+@@ -202,8 +275,10 @@ export function rerouteOutside(
  ): { route: GateRoute; charged: number } | null {
    const g = lattice.graph;
    const from = route.nodes[gateIndex + 1];
@@ -3000,15 +3456,35 @@ index c434004f..cf28b3d4 100644
    let out;
    try {
      out = astar(blockedGraph(lattice, selected), from, targets, search.h);
+@@ -212,7 +287,8 @@ export function rerouteOutside(
+     throw e;
+   }
+   if (!out.ok) return null;
+-  const outward = out.value.nodes;
++  const w = own === -1 || lattice.wide === undefined ? null : wideCourse(lattice, { sources: [{ node: from, cost: 0 }], target: own, open: (u) => selected[u] === 0 });
++  const outward = w === null ? out.value.nodes : w.nodes;
+   const end = lattice.points[outward[outward.length - 1]];
+   const nodes = route.nodes.slice(0, gateIndex + 1).concat(outward);
+   let cost = 0;
+@@ -244,7 +320,7 @@ export function resolveOffDecks(lattice: Lattice, pick: GatePick, selected: Uint
+       if (selected[u] !== selected[v] && weights[e] < Infinity && meetsWater(lattice, lattice.points[u], lattice.points[v])) weights[e] = Infinity;
+     }
+   }
+-  const tree = plazaTree({ ...lattice, graph: { ...g, weights } });
++  const tree = plazaTree({ ...lattice, wide: undefined, graph: { ...g, weights } } as Lattice);
+   const solved = gateRoutes(tree, [pick], { nodeLimit: limit });
+   return { routes: solved.routes, unserved: solved.unserved, charged: tree.settled + solved.charged };
+ }
 diff --git a/plat/packages/layout/src/siting/slice.ts b/plat/packages/layout/src/siting/slice.ts
-index ac5652ee..53d4bbe7 100644
+index ac5652ee..2f13466d 100644
 --- a/plat/packages/layout/src/siting/slice.ts
 +++ b/plat/packages/layout/src/siting/slice.ts
-@@ -20,12 +20,13 @@
+@@ -20,12 +20,14 @@
  // the attraction distance of the reservation are selected whole, so the boundary S3's trace pins never crosses the core
  // it must enclose (§4.2 S3 (9), F-WALL) — where T alone already holds them (every flat CITY seed), nothing moves. The
  // gates and the committed outline read that set from one derivation (`stageOneSet`; round S6, N-s4c-1).
 -import { CONCERNS, STAGES, type LatticePoint } from '@plat/kernel';
++import { straighten } from './wide.js';
 +import { LATTICE, CONCERNS, STAGES, type LatticePoint } from '@plat/kernel';
  import type { Destination, GateSite } from '@plat/model';
  import { workLimitOf, loadWorkLimits } from '@plat/tables';
@@ -3020,7 +3496,7 @@ index ac5652ee..53d4bbe7 100644
  import { buildLattice, inWater, siteCosts } from './lattice.js';
  import { levelSet } from './levelset.js';
  import { plaza as drawPlaza } from './plaza.js';
-@@ -69,7 +70,13 @@ function reservedRings(lattice: Lattice): LatticePoint[][] {
+@@ -69,7 +71,13 @@ function reservedRings(lattice: Lattice): LatticePoint[][] {
   * two always carry the rings kept clear (`reservedRings`) and never read two selections. No pins is the pins absent.
   */
  function stageOneSet(lattice: Lattice, field: Field, t: number, pins: readonly LatticePoint[] = []): LevelSet {
@@ -3035,7 +3511,41 @@ index ac5652ee..53d4bbe7 100644
  }
  
  /** The first pair of gates at one point, as [earlier, later] route positions, or null. */
-@@ -235,9 +242,24 @@ function finish(
+@@ -79,7 +87,8 @@ function coincidence(gates: readonly (Gate | null)[]): [number, number] | null {
+     if (b === null) continue;
+     for (let i = 0; i < j; i += 1) {
+       const a = gates[i];
+-      if (a !== null && a.at.x === b.at.x && a.at.y === b.at.y) return [i, j];
++      const near = ((globalThis as { __GGAP?: number }).__GGAP ?? 0) * 100;
++      if (a !== null && (a.at.x - b.at.x) * (a.at.x - b.at.x) + (a.at.y - b.at.y) * (a.at.y - b.at.y) <= near * near) return [i, j];
+     }
+   }
+   return null;
+@@ -152,10 +161,21 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
+       let solved: GateRoute | null = null;
+       if (tried < GATE_REDRAWS && tried + 1 < p.ranked.length) {
+         attempts.set(later, tried + 1);
+-        const to = p.ranked[tried + 1];
++        let to = p.ranked[tried + 1];
++        if ((globalThis as { __GGAP?: number }).__GGAP !== undefined) {
++          // Trial: the best candidate at least half the even spacing from every gate that stands.
++          const c = site.centre;
++          const bear = (q: { x: number; y: number }): number => bearingCdeg(q.x - c.x, q.y - c.y);
++          const stand = b.gates.filter((q, i) => q !== null && i !== hit[1]).map((q) => bear((q as Gate).at));
++          const free = p.ranked.filter((u) => u !== p.node && stand.every((v) => {
++            const g = Math.abs(bear(lattice.points[u]) - v) % 36_000;
++            return Math.min(g, 36_000 - g) * n * 2 >= 36_000;
++          }));
++          if (free.length > tried) to = free[tried];
++        }
+         rungs.push({ rung: 'redraw', ordinal: later, with: earlier, attempt: tried + 1, from: p.node, to });
+         const moved = { ...p, node: to, at: lattice.points[to] };
+-        const again = gateRoutes(tree, [moved], { nodeLimit: limit });
++        const again = gateRoutes(tree, [moved], { nodeLimit: limit, others: routes.filter((q) => q.ordinal !== later).map((q) => q.nodes) });
+         work += again.charged;
+         unserved.push(...again.unserved);
+         if (again.routes.length === 1) {
+@@ -235,9 +255,35 @@ function finish(
  ): S3Slice {
    // The gates (a route that never leaves the selection gives none: reported with the unserved).
    const gates: Gate[] = [];
@@ -3058,10 +3568,21 @@ index ac5652ee..53d4bbe7 100644
 +    set.outline = set.outline.map((q) => (q.x === from.x && q.y === from.y ? to : q));
 +    for (const g of gates) if (g.at === from) g.at = to;
 +  }
++  if (lattice.wide !== undefined) {
++    // The long steps' middle nodes onto their lines, away from the edge and the gates (the set above is read before it).
++    const near = new Uint8Array(lattice.points.length);
++    for (let u = 0; u < near.length; u += 1) for (let d = 0; d < 6; d += 1) {
++      const v = lattice.adjacency[6 * u + d];
++      if (v !== -1 && b.set.selected[v] !== b.set.selected[u]) near[u] = 1;
++    }
++    const hold = Uint8Array.from(near);
++    for (let u = 0; u < near.length; u += 1) if (near[u] === 1) for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * u + d] !== -1) hold[lattice.adjacency[6 * u + d]] = 1;
++    (globalThis as { __MOVED?: number }).__MOVED = straighten(lattice, routes.map((q) => q.nodes), (u) => hold[u] === 1);
++  }
    const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
    const destinations: Destination[] = [];
    thePlaza.ring.forEach((p: LatticePoint, i: number) => destinations.push({ id: `plaza:0/attach:${String(i)}`, kind: 'plaza_attach', at: p }));
-@@ -266,3 +288,24 @@ function finish(
+@@ -266,3 +312,24 @@ function finish(
      },
    };
  }
@@ -3087,10 +3608,20 @@ index ac5652ee..53d4bbe7 100644
 +  return g.at;
 +}
 diff --git a/plat/packages/layout/src/siting/types.ts b/plat/packages/layout/src/siting/types.ts
-index 6ec54ed9..65743dcd 100644
+index 6ec54ed9..58f602e3 100644
 --- a/plat/packages/layout/src/siting/types.ts
 +++ b/plat/packages/layout/src/siting/types.ts
-@@ -194,6 +194,8 @@ export interface LevelSet {
+@@ -96,6 +96,9 @@ export interface Lattice {
+   length: Float64Array;
+   /** The least cost per cm of any passable edge (the A* heuristic's factor). */
+   minCostPerCm: number;
++  /** Trial: the graph of twelve directions, and the long steps' middles. */
++  wide?: import('./wide.js').Wide;
++  mids?: Set<string>;
+   /** The largest distance of a rim node from the frame's edge (cm): the heuristic's slack. */
+   rimInsetCm: number;
+   /** The frame rectangle the lattice covers. */
+@@ -194,6 +197,8 @@ export interface LevelSet {
    outline: LatticePoint[];
    /** The Chaikin passes the outline kept (a pass that would move a node across it is not applied, C-0201). */
    smoothPasses: number;
@@ -3099,3 +3630,269 @@ index 6ec54ed9..65743dcd 100644
  }
  
  /** A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. */
+diff --git a/plat/packages/layout/src/siting/wide.ts b/plat/packages/layout/src/siting/wide.ts
+new file mode 100644
+index 00000000..9e39fc85
+--- /dev/null
++++ b/plat/packages/layout/src/siting/wide.ts
+@@ -0,0 +1,260 @@
++// Trial (subject F): courses searched over twelve directions. A step may go to a second neighbour, across the short edge between the two
++// nodes it passes; the course is kept as lattice steps through one of them (its middle node), so every reader of a route finds
++// neighbours, and `straighten` lays that middle node onto the long step's line.
++import { BinaryHeap, type LatticePoint } from '@plat/kernel';
++import type { Lattice } from './types.js';
++
++export const wideOn = (): number => (globalThis as { __WIDE?: number }).__WIDE ?? 0;
++
++export interface Wide {
++  /** Per node twelve targets (0 to 5 the neighbours, 6 + d the second neighbour between directions d and d + 1), -1 for none. */
++  readonly to: Int32Array;
++  readonly w: Float64Array;
++  /** The two middle nodes of a long step, by 12 u + k (k >= 6), the cheaper way first. */
++  readonly mid: Int32Array;
++  readonly min: number;
++}
++
++export function buildWide(points: readonly LatticePoint[], adjacency: Int32Array | readonly number[], slot: Int32Array, weights: ArrayLike<number>, cost: (u: number, v: number) => number, dry: (u: number, v: number) => boolean): Wide {
++  const n = points.length;
++  const to = new Int32Array(12 * n).fill(-1);
++  const w = new Float64Array(12 * n).fill(Infinity);
++  const mid = new Int32Array(24 * n).fill(-1);
++  let min = Infinity;
++  const edge = (u: number, d: number): number => (slot[6 * u + d] === -1 ? Infinity : weights[slot[6 * u + d]]);
++  const len = (u: number, v: number): number => Math.sqrt((points[u].x - points[v].x) ** 2 + (points[u].y - points[v].y) ** 2);
++  for (let u = 0; u < n; u += 1) for (let d = 0; d < 6; d += 1) {
++    const a = adjacency[6 * u + d];
++    if (a === -1) continue;
++    to[12 * u + d] = a;
++    w[12 * u + d] = edge(u, d);
++    if (w[12 * u + d] < Infinity) min = Math.min(min, w[12 * u + d] / len(u, a));
++    const e = (d + 1) % 6;
++    const b = adjacency[6 * u + e];
++    if (b === -1) continue;
++    const z = adjacency[6 * a + e];
++    if (z === -1 || z !== adjacency[6 * b + d]) continue;
++    const va = edge(u, d) + edge(a, e);
++    const vb = edge(u, e) + edge(b, d);
++    // Both ways round have to be open and dry: a long step never passes over water, nor beside a closed node.
++    if (!(va < Infinity && vb < Infinity) || !dry(u, a) || !dry(a, z) || !dry(u, b) || !dry(b, z)) continue;
++    const c = cost(u, z);
++    if (!(c < Infinity)) continue;
++    const k = 12 * u + 6 + d;
++    to[k] = z;
++    w[k] = c;
++    mid[2 * k] = va <= vb ? a : b;
++    mid[2 * k + 1] = va <= vb ? b : a;
++    min = Math.min(min, c / len(u, z));
++  }
++  return { to, w, mid, min };
++}
++
++export interface WideSearch {
++  readonly sources: readonly { readonly node: number; readonly cost: number; readonly dir?: number }[];
++  readonly target: number | ((u: number) => boolean);
++  readonly open?: (u: number) => boolean;
++  /** A factor on a step into a node, or on a step over lattice edges (the node before, the node after). */
++  readonly factor?: (u: number, v: number) => number;
++  readonly factorMin?: number;
++  /** With a price on turns: the direction (0 to 5) the course leaves the target by, and the price of a turn back. */
++  readonly turn?: { readonly price: number; readonly toDir: number };
++  readonly bound?: (u: number) => number;
++  /** The short steps' factors in slot order (6 u + d), in place of `open` and `factor`. */
++  readonly step?: Float64Array;
++}
++
++const step30 = (a: number, b: number): number => {
++  const t = Math.abs(a - b) % 12;
++  return t > 6 ? 12 - t : t;
++};
++/** The heading of slot k in twelfths of a circle, in the lattice's own order. */
++const headOf = (k: number): number => (k < 6 ? 2 * k : 2 * (k - 6) + 1);
++
++export function wideCourse(lattice: Lattice, s: WideSearch): { nodes: number[]; cost: number; count: number } | null {
++  const W = lattice.wide as Wide;
++  const n = lattice.points.length;
++  const S = s.turn === undefined ? 1 : 12;
++  const dist = new Float64Array(S * n).fill(Infinity);
++  const prev = new Int32Array(S * n).fill(-1);
++  const via = new Int8Array(S * n).fill(-1);
++  const heap = new BinaryHeap();
++  const goal = typeof s.target === 'number' ? lattice.points[s.target] : null;
++  const m = Math.min(W.min, lattice.minCostPerCm) * (s.factorMin ?? 1);
++  const h = s.bound ?? ((u: number): number => (goal === null ? 0 : m * Math.sqrt((lattice.points[u].x - goal.x) ** 2 + (lattice.points[u].y - goal.y) ** 2)));
++  const hit = (u: number): boolean => (typeof s.target === 'number' ? u === s.target : s.target(u));
++  const open = s.open ?? (() => true);
++  const price = (a: number, b: number): number => {
++    const t = step30(a, b);
++    return t <= 2 ? 0 : t === 3 ? (s.turn as { price: number }).price / 2 : t === 4 ? (s.turn as { price: number }).price : Infinity;
++  };
++  const relax = (q: number, u: number, base: number, dir: number): void => {
++    for (let k = 0; k < 12; k += 1) {
++      const v = W.to[12 * u + k];
++      if (v === -1) continue;
++      if (s.step !== undefined) {
++        let c = wideStep(W, lattice.adjacency, s.step, u, k);
++        if (!(c < Infinity)) continue;
++        if (dir >= 0) c += price(dir, headOf(k));
++        const t = S === 1 ? v : 12 * v + headOf(k);
++        if (!(base + c < dist[t])) continue;
++        dist[t] = base + c;
++        prev[t] = q;
++        via[t] = k;
++        heap.push(t, base + c + h(v));
++        continue;
++      }
++      if (!open(v)) continue;
++      if (k >= 6 && (!open(W.mid[2 * (12 * u + k)]) || !open(W.mid[2 * (12 * u + k) + 1]))) continue;
++      let c = W.w[12 * u + k];
++      if (!(c < Infinity)) continue;
++      if (s.factor !== undefined) c *= k < 6 ? s.factor(u, v) : 0.5 * (s.factor(u, W.mid[2 * (12 * u + k)]) + s.factor(W.mid[2 * (12 * u + k)], v));
++      if (dir >= 0) c += price(dir, headOf(k));
++      const t = S === 1 ? v : 12 * v + headOf(k);
++      if (!(base + c < dist[t])) continue;
++      dist[t] = base + c;
++      prev[t] = q;
++      via[t] = k;
++      heap.push(t, base + c + h(v));
++    }
++  };
++  let count = 0;
++  const done = new Uint8Array(S * n);
++  const first = new Set<number>();
++  for (const q of s.sources) {
++    if (S === 12) {
++      relax(-2 - q.node, q.node, q.cost, q.dir === undefined || q.dir < 0 ? -1 : 2 * q.dir);
++      first.add(q.node);
++    } else if (q.cost < dist[q.node]) {
++      dist[q.node] = q.cost;
++      prev[q.node] = -1;
++      heap.push(q.node, q.cost + h(q.node));
++    }
++  }
++  let end = -1;
++  let best = Infinity;
++  while (heap.size > 0) {
++    const q = heap.pop();
++    if (done[q] === 1) continue;
++    done[q] = 1;
++    count += 1;
++    const u = S === 1 ? q : Math.floor(q / 12);
++    if (dist[q] >= best) break;
++    if (hit(u)) {
++      const c = dist[q] + (s.turn === undefined || s.turn.toDir < 0 ? 0 : price(q - 12 * u, 2 * s.turn.toDir));
++      if (c < best) {
++        best = c;
++        end = q;
++      }
++      if (S === 1) break;
++      continue;
++    }
++    relax(q, u, dist[q], S === 1 ? -1 : q - 12 * u);
++  }
++  if (end === -1) return null;
++  const out: number[] = [];
++  let q = end;
++  for (;;) {
++    const u = S === 1 ? q : Math.floor(q / 12);
++    out.push(u);
++    const p = prev[q];
++    if (p === -1) break;
++    const from = p < -1 ? -2 - p : S === 1 ? p : Math.floor(p / 12);
++    if (via[q] >= 6) {
++      const m0 = W.mid[2 * (12 * from + via[q])];
++      out.push(m0);
++      lattice.mids?.add(`${String(from)},${String(m0)},${String(u)}`);
++      lattice.mids?.add(`${String(u)},${String(m0)},${String(from)}`);
++    }
++    if (p < -1) {
++      out.push(from);
++      break;
++    }
++    q = p;
++  }
++  const nodes = out.reverse();
++  return { nodes, cost: best, count };
++}
++
++/**
++ * The least cost from every node to `target` over the twelve directions, with no price on turns: the exact bound of the search that has
++ * one. Stops once `until` is settled (a node not settled then costs at least what `until` does). `into[v]` is the factor of a step
++ * into v (Infinity: closed), `step` the factor of a short step in slot order.
++ */
++export function wideToGo(lattice: Lattice, target: number, until: number, step: Float64Array): Float64Array {
++  const W = lattice.wide as Wide;
++  const n = lattice.points.length;
++  const A = lattice.adjacency;
++  const dist = new Float64Array(n).fill(Infinity);
++  const done = new Uint8Array(n);
++  const heap = new BinaryHeap();
++  dist[target] = 0;
++  heap.push(target, 0);
++  let end = Infinity;
++  while (heap.size > 0) {
++    const v = heap.pop();
++    if (done[v] === 1) continue;
++    done[v] = 1;
++    if (dist[v] > end) break;
++    // A little past `until`, so that the turning course's own detours are bounded too.
++    if (v === until) end = dist[v] * 1.15;
++    for (let k = 0; k < 12; k += 1) {
++      const u = W.to[12 * v + k];
++      if (u === -1) continue;
++      const c = wideStep(W, A, step, u, k < 6 ? (k + 3) % 6 : 6 + ((k - 6 + 3) % 6));
++      if (!(dist[v] + c < dist[u])) continue;
++      dist[u] = dist[v] + c;
++      heap.push(u, dist[u]);
++    }
++  }
++  const floor = end < Infinity ? end : 0;
++  for (let u = 0; u < n; u += 1) if (done[u] === 0 && end < Infinity) dist[u] = floor;
++  return dist;
++}
++
++/** The cost of the step from u in slot k under the short steps' factors. */
++export function wideStep(W: Wide, A: Int32Array | readonly number[], step: Float64Array, u: number, k: number): number {
++  const c = W.w[12 * u + k];
++  if (k < 6) return c * step[6 * u + k];
++  const d = k - 6;
++  const e = (d + 1) % 6;
++  const a = A[6 * u + d];
++  const b = A[6 * u + e];
++  const f = W.mid[2 * (12 * u + k)] === a ? step[6 * u + d] + step[6 * a + e] : step[6 * u + e] + step[6 * b + d];
++  // Both nodes beside the step have to be open.
++  return step[6 * u + d] < Infinity && step[6 * u + e] < Infinity ? c * 0.5 * f : Infinity;
++}
++
++/** The middle nodes of the courses' long steps laid onto their lines (whole centimetres), where nothing folds and no node is held. */
++export function straighten(lattice: Lattice, courses: readonly (readonly number[])[], held: (u: number) => boolean): number {
++  const P = lattice.points as LatticePoint[];
++  const A = lattice.adjacency;
++  const twice = new Map<number, Set<string>>();
++  for (const c of courses) for (let i = 1; i + 1 < c.length; i += 1) {
++    const s = twice.get(c[i]) ?? new Set<string>();
++    s.add(`${String(Math.min(c[i - 1], c[i + 1]))},${String(Math.max(c[i - 1], c[i + 1]))}`);
++    twice.set(c[i], s);
++  }
++  let moved = 0;
++  const cross = (a: LatticePoint, b: LatticePoint, c: LatticePoint): number => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
++  for (const c of courses) for (let i = 1; i + 1 < c.length; i += 1) {
++    const [u, v, z] = [c[i - 1], c[i], c[i + 1]];
++    if (held(v) || (twice.get(v)?.size ?? 0) > 1 || lattice.mids?.has(`${String(u)},${String(v)},${String(z)}`) !== true) continue;
++    const at = { x: Math.round((P[u].x + P[z].x) / 2), y: Math.round((P[u].y + P[z].y) / 2) } as LatticePoint;
++    let fine = true;
++    for (let k = 0; k < 6 && fine; k += 1) {
++      const a = A[6 * v + k];
++      const b = A[6 * v + ((k + 1) % 6)];
++      if (a === -1 || b === -1) fine = false;
++      else {
++        const s0 = cross(P[v], P[a], P[b]);
++        const s1 = cross(at, P[a], P[b]);
++        if (s0 * s1 <= 0 || Math.abs(s1) < 1_000_000) fine = false;
++      }
++    }
++    if (!fine) continue;
++    P[v] = at;
++    moved += 1;
++  }
++  return moved;
++}
