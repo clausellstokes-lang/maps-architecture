@@ -5583,7 +5583,11 @@ where the angular order at a node does not alternate, two edges within 1° of on
 parallel pair first, if that makes it alternate. *Coalescing:* besides, both tolerances are read at the event itself —
 every edge collapse that close to the earliest event joins it, and a split whose point lies within 1 cm of an end of the
 edge it meets is that end vertex's event; a split is a candidate only up to the earliest event found so far plus that
-scale. A face no reading validates reports the first reading's failure, and all its readings share one work limit, each
+scale. *Fine:* a ring set for which that reading gives no validated graph is read a last time, under a quarter of the work
+limit's floor kept for it, with only coincident events joined and the coalescing acting on the finished graph alone;
+where that graph, coalesced within 1 cm or less, crosses itself on the validator's millimetre grid, the nearest interior
+node is moved back across, to 1.5 mm, where that can be done in a bounded number of sweeps. No arc or face label is
+changed by the move, and the validator, unchanged, judges the result. A face no reading validates reports the first reading's failure, and all its readings share one work limit, each
 running under what the earlier ones left.
 The event queue runs under a work limit of 4 · (n + r) + 64 events
 for n vertices and r reflex vertices — a correct run needs at most about n + r — and exceeding it is `E_WORK_LIMIT`, a

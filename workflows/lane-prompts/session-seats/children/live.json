@@ -164,7 +164,8 @@
     "check/M0-b-02-close-s3",
     "build/M0-b-03-fix-s9",
     "check/M0-b-03-close-s9"
-   ]
+   ],
+   "state": "landed c37005a8 (the 124th landing); archived"
   },
   {
    "letter": "ET",
@@ -346,7 +347,8 @@
    "lanes": [
     "build/M0-a-11-fix-s9",
     "check/M0-a-11-close-s9"
-   ]
+   ],
+   "state": "landed 5fa02d25 (the 125th landing); archived"
   },
   {
    "letter": "FJ",
@@ -395,7 +397,8 @@
    "branch": "wip/child-ng-trial",
    "created": "2026-12-22T23:02:17Z",
    "round": "SPEC: the comparisons with the reference data (docs/validation/ng-trial-2026-12-22/brief.md). The step is decided at 2/3 on the towns' own bands (Q250, J865); now the alley numbers at 2/3 on nine cities (Q270), then thirty towns, two short looks, fusion-ng phase a, the closing report",
-   "lanes": []
+   "lanes": [],
+   "state": "done 07:28Z: thirty towns with the new depths, the order M0-s-02 S2 drafted (docs/validation/ng-trial-2026-12-22/); archived"
   },
   {
    "letter": "FO",
@@ -412,14 +415,15 @@
    "branch": "wip/child-c02s9",
    "created": "2026-12-22T23:59:17Z",
    "round": "SPEC M0-c-02: the wall laid on the rounded edge by one function (Q246, Q268, Q265). Its final amendment of S9 (6a652b07) lies with a fresh reader; now the six refused towns of Q287, then S10 (the switch) with its refuter and the closing report",
-   "lanes": []
+   "lanes": [],
+   "state": "done 07:36Z: M0-c-02 S9 amended, S10 (the switch) ready for one fresh reader (docs/validation/spec-c02-s9-2026-12-22/); rests, archived"
   },
   {
    "letter": "FR",
    "session": "session_01FE9mEtGwivws2rTUvRwFaD",
    "branch": "wip/child-river-towns",
    "created": "2026-12-23T00:45:18Z",
-   "round": "SPEC: the edge rounded and the roads spread, the courses of main streets (both taken over). D: the new wall and the new courses in one tree (twelve hard towns through, the 76 towns run), a measurement of how even our roads and walls are (Q288); E: the ribbon (M0-c-04 S10); F: a trial of a land factor on the lattice's cost (Q288)",
+   "round": "SPEC. D: the new wall and the new courses in one tree (twelve hard towns through, the 76 towns run); then Q288: our roads, outlines and centres against the study's figures, F: two trial forms on the lattice's cost (a smooth factor; the grain of older fields) with a picture; E: the ribbon (M0-c-04 S10)",
    "lanes": []
   },
   {
@@ -478,7 +482,8 @@
    "lanes": [
     "build/M0-d-04-fix-s5",
     "check/M0-d-04-close-s5"
-   ]
+   ],
+   "state": "landed 8e6dafbe (the 123rd landing); archived"
   },
   {
    "letter": "FP",
@@ -508,11 +513,8 @@
    "session": "session_01FE9mEvMRfqT6KDcEhQYHAJ",
    "branch": "wip/child-e03s7b",
    "created": "2026-12-23T02:40Z",
-   "round": "M0-e-03 S7 (five lines: false crossings of parallel banks, true necks, tips under 1 degree, dropped tributaries, water lost at the map's edge; base 4d12cfc1; checker fable; THE LANDING WAITS for the one change)",
-   "lanes": [
-    "build/M0-e-03-fix-s7",
-    "check/M0-e-03-close-s7"
-   ]
+   "round": "M0-e-03 S7 PASSED (270529a8); lands with the one change. Now one measurement: steps in a river's width (Q281)",
+   "lanes": []
   },
   {
    "letter": "FZ",
@@ -590,6 +592,17 @@
    "lanes": [
     "build/M0-a-07-fix-s4",
     "check/M0-a-07-close-s4"
+   ]
+  },
+  {
+   "letter": "GF",
+   "session": "session_01FE9mEtRWRmWZ8jJ9MhB6SV",
+   "branch": "wip/child-a06s14",
+   "created": "2026-12-23T07:31Z",
+   "round": "M0-a-06 S14 (Q230, Q231: the one way a removal commits a damaged map; two lines; bound J873 @ 19e02cf7, this seat's own branch; checker fable; a further round is s15)",
+   "lanes": [
+    "build/M0-a-06-fix-s14",
+    "check/M0-a-06-close-s14"
    ]
   }
  ],
