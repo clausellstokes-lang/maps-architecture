@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-c-06",
-  "lane": "session/older-rows-1",
-  "lanes": ["build/M0-c-06", "session/fusion-1000-1", "build/M0-c-06-fix-s1", "build/M0-c-06-fix-s2", "session/older-rows-1"],
+  "lane": "session/b03s9-seam-1",
+  "lanes": ["build/M0-c-06", "session/fusion-1000-1", "build/M0-c-06-fix-s1", "build/M0-c-06-fix-s2", "session/older-rows-1", "session/b03s9-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T20:14:24.798Z",
+  "date": "2026-12-23T07:41:31.020Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/bench/src/fusion/", "plat/bench/test/fusion/", "plat/docs/build/summaries/M0-c-06.json"],
   "counts": { "created": 23, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -22,7 +22,7 @@
     { "path": "plat/bench/src/fusion/worker.ts", "status": "created", "sha256": "5f05c68d39bc34ca1836b86315cf11450055a32cdabdad46c3bc6f77f9f0d692", "size": 341 },
     { "path": "plat/bench/test/fusion/derive.test.ts", "status": "created", "sha256": "9b80577f5bd689633ae4fd2581354bcdb30a32a9a85500e6c1ccf46e33a6cb64", "size": 10608 },
     { "path": "plat/bench/test/fusion/drift-fixtures.json", "status": "created", "sha256": "8e65bf8f93e7a35beead1fa20685bb52149723a3712bd4a391649109f568cee6", "size": 30767 },
-    { "path": "plat/bench/test/fusion/drift.test.ts", "status": "created", "sha256": "91da6d9b46ed19314df8288b483d8729534798253348a55f9449725a43747f1d", "size": 41104 },
+    { "path": "plat/bench/test/fusion/drift.test.ts", "status": "created", "sha256": "4938c33b31a895364dcdfc950156208a6403f2a5ac31b1721bd0d8ea594e2256", "size": 41284 },
     { "path": "plat/bench/test/fusion/entry.test.ts", "status": "created", "sha256": "a02bbff57782c5d48e0ccd81cae439f71536521d8548504ed0bb281b68e5744b", "size": 6325 },
     { "path": "plat/bench/test/fusion/hausdorff.test.ts", "status": "created", "sha256": "07b27f0a43977ee6ef303ae510de4cb5946b8e6b242f74e54625bc8e9bc22268", "size": 21955 },
     { "path": "plat/bench/test/fusion/lifecycle.test.ts", "status": "created", "sha256": "ce7d9508aa19e7241b71a27bad7d8d56acfdd5c20ad0b6df4b2cddce9e12b42c", "size": 3928 },
@@ -38,8 +38,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0332", "L-0338", "L-0435", "L-0679", "L-0680", "L-0681", "L-0748", "L-0750", "L-0903"],
-      "lines": ["c921b0af47898da1", "6cecf07c1b8f02ad", "8b02a4e30001c277", "59a748d2df3f0e93", "fefb006b80333486", "1355041880300062", "acbfa48e6bcba1c2", "b61a91a832f63b85", "cd8db05f2ef3279d"],
+      "ids": ["L-0332", "L-0338", "L-0435", "L-0679", "L-0680", "L-0681", "L-0748", "L-0750", "L-0903", "L-0977"],
+      "lines": ["c921b0af47898da1", "6cecf07c1b8f02ad", "8b02a4e30001c277", "59a748d2df3f0e93", "fefb006b80333486", "1355041880300062", "acbfa48e6bcba1c2", "b61a91a832f63b85", "cd8db05f2ef3279d", "034a8b47585d2a25"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
