@@ -1,0 +1,114 @@
+diff --git a/plat/packages/layout/src/enceinte/strips.ts b/plat/packages/layout/src/enceinte/strips.ts
+index af83e4a7..4db49aec 100644
+--- a/plat/packages/layout/src/enceinte/strips.ts
++++ b/plat/packages/layout/src/enceinte/strips.ts
+@@ -456,6 +456,13 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+     if (!intrudes(x, trace, widths, regions, opts.frame)) continue;
+     const c = corridorRings(x);
+     if (!c.ok) return err(c.code, c.detail);
++    // LINE 7 (Q244): the whole route takes the place of the given stop's window
++    const own = arenaExtras.has(x) ? undefined : [...corridors].find(([, w]) => given.includes(w.stop) && w.stop.gate === x.gate);
++    if (own !== undefined) {
++      regions[own[0]] = c.value;
++      corridors.set(own[0], { stop: { ...own[1].stop, path: x.path }, rings: c.value });
++      continue;
++    }
+     corridors.set(regions.length, { stop: x, rings: c.value });
+     regions.push(c.value);
+   }
+@@ -794,6 +801,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+       faces,
+       lines: { inner: innerChains.map((c) => c.points), outer: [...outerChains.map((c) => c.points), ...borderCaps.map((c) => c.points), ...freePieces.map((c) => c.points)] },
+       widthsCm: widths,
++      loose: looseSetback(k, key, enceinte.id),
+     },
+     warnings: committed.warnings,
+   };
+@@ -849,6 +857,38 @@ export function localStretches(k: Kernel, key: PlatKey, way: Pick<Way, 'id' | 'w
+   return out;
+ }
+ 
++/**
++ * The enceinte's setback line that bounds nothing (Q280): every run of its setback edges with one L1 face on both sides,
++ * as its edges and its length (cm), the longest first. A strip's boundary holds none; what is left by right is a tip
++ * where the line meets a corridor at so sharp an angle that the insertion lays its two sides on one edge.
++ */
++export function looseSetback(k: Kernel, key: PlatKey, entity: Id): { edges: (readonly [LatticePoint, LatticePoint])[]; lengthCm: number }[] {
++  const view = k.view(key, 1);
++  const sideKey = (a: XY, b: XY): string => `${keyOf(a)};${keyOf(b)}`;
++  // Each side of each L1 face, as its ring walks it: an edge with one face on both sides is walked both ways by one face.
++  const faceOf = new Map<string, number>();
++  for (const f of view.faces()) for (const ring of view.rings(f)) ring.forEach((a, i) => faceOf.set(sideKey(a, ring[i + 1 === ring.length ? 0 : i + 1]), f));
++  const runs: { edges: (readonly [LatticePoint, LatticePoint])[]; lengthCm: number; at: Set<string> }[] = [];
++  for (const run of runPoints(k, key, { role: 'setback', entity })) {
++    for (let i = 0; i + 1 < run.length; i += 1) {
++      const a = run[i] as LatticePoint;
++      const b = run[i + 1] as LatticePoint;
++      const f = faceOf.get(sideKey(a, b));
++      if (f === undefined || f !== faceOf.get(sideKey(b, a))) continue;
++      const into = { edges: [[a, b] as const], lengthCm: dist(a, b), at: new Set([keyOf(a), keyOf(b)]) };
++      for (let j = runs.length - 1; j >= 0; j -= 1) {
++        if (!runs[j].at.has(keyOf(a)) && !runs[j].at.has(keyOf(b))) continue;
++        const [r] = runs.splice(j, 1);
++        into.edges.push(...r.edges);
++        into.lengthCm += r.lengthCm;
++        for (const q of r.at) into.at.add(q);
++      }
++      runs.push(into);
++    }
++  }
++  return runs.sort((p, q) => q.lengthCm - p.lengthCm).map(({ edges, lengthCm }) => ({ edges, lengthCm }));
++}
++
+ /** Does every side of the open piece lie within a centimetre of the trace or of one of the lines (its middle and its ends)? */
+ function alongBoundary(pts: readonly XY[], trace: readonly XY[], lines: readonly (readonly XY[])[]): boolean {
+   const on = (q: XY): boolean => distToRing(q, trace) <= 1 || lines.some((l) => distToRing(q, l) <= 1);
+diff --git a/plat/packages/layout/src/enceinte/types.ts b/plat/packages/layout/src/enceinte/types.ts
+index fc10b06c..99a1dbea 100644
+--- a/plat/packages/layout/src/enceinte/types.ts
++++ b/plat/packages/layout/src/enceinte/types.ts
+@@ -155,4 +155,6 @@ export interface StripsLaid {
+   readonly lines: { readonly inner: readonly (readonly LatticePoint[])[]; readonly outer: readonly (readonly LatticePoint[])[] };
+   /** The strip widths read from the era row (cm): band half + inner setback, band half + outer setback and glacis. */
+   readonly widthsCm: { readonly inner: number; readonly outer: number };
++  /** The setback line that bounds nothing, run by run, the longest first (Q280). */
++  readonly loose: readonly { readonly edges: readonly (readonly [LatticePoint, LatticePoint])[]; readonly lengthCm: number }[];
+ }
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index 2a9da30f..3b6a61d1 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -556,6 +556,8 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
+       const commit = commitS3Slice(slice, k, { outerRing: 'present', water: input.water, key: GROUND });
+       if (!commit.ok) return refused(commit);
+       const c = commit.value;
++      const loose = looseRuns(c.strips);
++      if (loose > 0) ctx.report.warning(W_SETBACK_LOOSE, loose);
+       return ok({ s3: { site } satisfies S3Record, 's3.slice': slice, 's3.commit': c, reservations: [c.plaza], enceintes: [c.enceinte], gates: c.gates.slice() }, commit.warnings);
+     },
+   }) as PipelineStage<S3In | null, Record<string, unknown>>;
+@@ -652,6 +654,9 @@ function stageS5(opts: BaseOptions): PipelineStage<S5In | null, Record<string, u
+           const sa = s5aStage(k);
+           const t = step('S5a', k, () => sa.run(sa.inputsOf({ growth: state }, { kind: 'all' }), sctx));
+           if (!t.ok) return refused(t);
++          const laid = state.stages[k - 1]?.trace?.strips;
++          const loose = laid === undefined ? 0 : looseRuns(laid);
++          if (loose > 0) ctx.report.warning(W_SETBACK_LOOSE, loose);
+         }
+         const sc = s5cStage(k);
+         const g = step('S5c', k, () => sc.run(sc.inputsOf({ growth: state }, { kind: 'all' }), sctx));
+@@ -742,6 +747,14 @@ export function baseS6Input(input: S6In, kernel: Kernel, ctx: Pick<PipelineConte
+  */
+ export const W_LAND_UNCLAIMED = 'W_LAND_UNCLAIMED';
+ 
++/** Counted once per run of an enceinte's setback line that bounds no strip and is longer than the inner strip is wide (Q280). */
++const W_SETBACK_LOOSE = 'W_SETBACK_LOOSE';
++
++/** The runs of loose setback line long enough to be reported (`StripsLaid.loose`; a shorter one is a sharp tip). */
++function looseRuns(strips: { readonly loose: readonly { readonly lengthCm: number }[]; readonly widthsCm: { readonly inner: number } }): number {
++  return strips.loose.filter((r) => r.lengthCm > strips.widthsCm.inner).length;
++}
++
+ /** The owners of the live L1 faces whose centroid lies inside `ring` and which name an S1 land component (`land:<n>`). */
+ function landOwnersInside(p: Plat, ring: readonly LatticePoint[]): string[] {
+   const out = new Set<string>();

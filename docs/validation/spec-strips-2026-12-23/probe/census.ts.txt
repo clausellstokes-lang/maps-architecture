@@ -1,0 +1,25 @@
+// node census.mjs --kind relief-3000|relief-60|flat|river --seed N [--test-size] : one whole town (S1 to S8), one JSON line
+import { createHash } from 'node:crypto';
+import { faceWalk, idOf, isFaceLive, roleInfo, rowsOn } from '@plat/kernel';
+import { baseArena, run } from '@plat/layout';
+import { newInstruments, runRegistry } from '../fusion/index.js';
+import { GROUND as GR } from '../../../packages/layout/src/enceinte/water.js';
+import { fixtureNamed, sized } from '../site/fixtures.js';
+import { fixtureBlueprint } from '../fusion/runs.js';
+const G = globalThis as any; const A = process.argv.slice(2); const get = (n: string, d: string): string => { const i = A.indexOf(n); return i < 0 ? d : A[i + 1]; };
+const kind = get('--kind', 'relief-3000'); const seed = Number(get('--seed', '1')); const t0 = Date.now();
+const bp: any = kind.startsWith('relief') ? sized((fixtureNamed(kind) as any).blueprint, A.includes('--test-size') ? 'test' : 'city') : fixtureBlueprint(kind === 'river' ? { river: true } : {});
+const strips: any[] = []; G.__fzStrips = (r: any) => strips.push(r); let kern: any = null; G.__fzBatch = (k: any) => { kern = k; };
+const sha = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 10);
+const out: any = { kind, seed };
+try {
+  const { model, report } = run(runRegistry('integrated', newInstruments(), {}), { ...bp, seed } as never, { kind: 'all' }, { arenas: () => [baseArena(bp)] } as never); kern = (model as any).kernel;
+  const p = kern.plat(GR); const T = p.halfEdges; const V = p.vertices; const face = new Map<number, number>(); for (let f = 0; f < p.slots.face[1].top; f += 1) if (isFaceLive(p, 1, f as never)) for (const r of faceWalk(p, 1, f as never)) for (const h of r) face.set(h, f);
+  let all = 0; let loose = 0; const ed: any[] = []; const wy: any[] = []; const sb: any[] = []; const wl: any[] = [];
+  for (const [h, f] of face) { if ((h & 1) !== 0) continue; const names = rowsOn(p, 'edge', h as never).map((x) => roleInfo(p.roles.kind[x]).name); const a = T.origin[h]; const b = T.origin[h ^ 1]; const q = [V.x[a], V.y[a], V.x[b], V.y[b]]; if (names.includes('way')) wy.push(q); if (names.includes('wall')) wl.push(q); if (!names.includes('setback')) continue; sb.push(q); const l = Math.hypot(q[0] - q[2], q[1] - q[3]) / 100; all += l; if (face.get(h ^ 1) === f) { loose += l; ed.push([a, b, l]); } }
+  const par = new Map<number, number>(); const find = (x: number): number => { let r = x; while ((par.get(r) ?? r) !== r) r = par.get(r)!; return r; }; for (const [a, b] of ed) par.set(find(a), find(b)); const comp = new Map<number, number>(); for (const [a, , l] of ed) comp.set(find(a), (comp.get(find(a)) ?? 0) + l);
+  const inf = model.data.get('infill') as any; const area = (r: any[]) => { let s = 0; r.forEach((q, i) => { const n = r[(i + 1) % r.length]; s += q.x * n.y - n.x * q.y; }); return Math.abs(s) / 2 / 1e8; }; const un = (inf?.blockFaces ?? []).filter((b: any) => b.how === 'unresolved').map((b: any) => +area(b.kerb).toFixed(2)); let strip = 0; for (let f = 0; f < p.slots.face[1].top; f += 1) if (isFaceLive(p, 1, f as never) && p.faces[1].owner[f] >= 0 && idOf(p, p.faces[1].owner[f]).startsWith('wall_strip')) strip += 1;
+  Object.assign(out, { all: Math.round(all), loose: +loose.toFixed(1), comps: comp.size, worst: +Math.max(0, ...comp.values()).toFixed(1), unresolved: un.length, unHa: un, stripFaces: strip, blocks: (model.data.get('blocks') as any[] | undefined)?.length, s8refused: inf?.report?.refused?.length ?? inf?.report?.refused, bad: ((report as any).stages ?? []).filter((s: any) => s.outcome !== undefined && s.outcome !== 'ok' && s.outcome !== 'committed').map((s: any) => [s.name, s.outcome, s.code]), warnings: Object.fromEntries(((report as any).stages ?? []).filter((s: any) => Object.keys(s.warnings ?? {}).length > 0).map((s: any) => [s.name, s.warnings])), stages: ['s3.commit', 's4', 's5', 's6', 'infill'].filter((q) => !(model as any).data.has(q)), bugs: (report as any).bugs, codes: (report as any).kernel, walls: sha(wl.sort()), ways: sha(wy.sort()), setback: sha(sb.sort()) });
+} catch (e) { out.error = String((e as Error).message).slice(0, 300); }
+out.doubled = strips.map((s) => s.corridors.filter((c: any) => c.extra && !c.arena).length); out.wholes = strips.map((s) => s.corridors.length); out.replaced = strips.map((s) => s.corridors.filter((c: any) => !c.extra && !c.arena && c.path.length > 10).length); out.dropped = strips.map((s) => s.dropped.length); out.s = Math.round((Date.now() - t0) / 1000);
+console.log(JSON.stringify(out));
