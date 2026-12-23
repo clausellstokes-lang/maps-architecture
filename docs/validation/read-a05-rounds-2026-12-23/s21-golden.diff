@@ -1,0 +1,13 @@
+diff --git a/packages/kernel/test/insert/step3-5/bfuzz.test.ts b/packages/kernel/test/insert/step3-5/bfuzz.test.ts
+index 302890e4..3c54aa69 100644
+--- a/packages/kernel/test/insert/step3-5/bfuzz.test.ts
++++ b/packages/kernel/test/insert/step3-5/bfuzz.test.ts
+@@ -498,7 +498,7 @@ describe('§13.1: mandatory chains never rejected for precision over 10⁶ rando
+ // open chain's end whose placement falls back beyond the bound stays on the edge it meets, the end rule W; S9's was
+ // 3e8ec437…).
+ describe('N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row)', () => {
+-  const GOLDEN = '045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712';
++  const GOLDEN = 'd70d95c80f463161d1cdbcfcd56cb4e5f220bc290ec4d3bfca9c4939e17f0951';
+   it('400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena', () => {
+     const h = createHash('sha256');
+     const one = (p: Plat, c: Case, entity: string): void => {

@@ -405,7 +405,7 @@
 +  });
 +  it('knots refuse shape', () => {
 +    const p = framed();
-+    expect(() => tx(p, { key: { layer: 'ground', part: 0 }, level: 2, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 8 }, stage: 8, rederivesFrom: 0, workLimit: 1e6 } as never, (o: never) => insertChain(o, [pt(200, 200), pt(900, 200)], [{ role: 'invisible', entity: 'e' }], 'mandatory', { knots: [{ index: 0, role: 'shape' as never, ordinal: 0 }] }))).toThrow('insert: a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
++    expect(() => tx(p, { key: { layer: 'ground', part: 0 }, level: 2, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 8 }, stage: 8, rederivesFrom: 0, workLimit: 1e6 } as never, (o) => insertChain(o, [pt(200, 200), pt(900, 200)], [{ role: 'invisible', entity: 'e' }], 'mandatory', { knots: [{ index: 0, role: 'shape' as never, ordinal: 0 }] }))).toThrow('insert: a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
 +  });
 +});
 --- a/packages/kernel/test/tx/removals.test.ts

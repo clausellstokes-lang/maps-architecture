@@ -44,7 +44,7 @@ index 3f2a56f7..ad93ac4a 100644
  
 +describe('the band on a vertical route: the steep branch is taken there, for the other divides by nothing (N-s3c-1)', () => {
 +  it('the junction dragged (0, −1 990) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)', () => {
-+    const arena = (): Plat => {
++    const arena = (): ReturnType<typeof framed> => {
 +      const p = framed();
 +      commit(p, 0, (o) => insertChain(o, [pt(2000, 0), pt(2000, 4000)], [{ role: 'shore', entity: 'water:1' }], 'mandatory'));
 +      commit(p, 1, (o) => {

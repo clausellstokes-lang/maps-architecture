@@ -138,8 +138,7 @@ of 4 000 random sequences on the base, with S21 and with S13 (`bend.mts`).
 4. One `shape` row serves all roles of an entity at a vertex. Where an entity runs under two roles at two levels, removing the coarser role strips the
    row, and the finer chain's own point there can go later (4 of 3 000 sequences).
 
-**Not run in part 3**: the four re-records; layout, site and testkit on this tree; the two new cases that M0-a-13 S4's edits ask for; the count of
-bends between 0.71 and 1.42 cm on relief-60 1.
+**Not run in part 3**: the two new cases that M0-a-13 S4's edits ask for. The rest was run later, see 'The long runs'.
 
 ## After the four
 
@@ -158,6 +157,18 @@ split restoration are defined, not into §3.6.
   is a design question: §3.10's bound for a restored vertex could be the 1.42 cm that S13 uses for dissolution (the worst seen is 1.17).
 - **Q304** (one row for all roles of an entity). The row does not say whose own point it marks, so nothing at the removal can tell whether the finer
   role's chain has a point there or was split there. A cure needs a row a role, which means the registry and insertChain. Read, not run.
+
+## The long runs (23 December, after the reading)
+
+**All patches together against the base**: `run/` of the branch wip/child-kernel-reader-runs. The tree holds S21, S22, S13, M0-a-13 S4 and M0-a-07 S5; both
+sides hold M0-a-06 S14 and M0-a-07 S4. At PLAT_FUZZ_RUNS=10, seed 20261223, over kernel, layout, site, testkit, model and two bench folders: 28 tests red on the tree, the same
+28 red on the base, none by the patches. The kernel's tests at 1 000 runs: 15 red on the tree, 14 of them among those 28; the fifteenth
+(`arr/bands/ladderfuzz.test.ts`, seed 20261112) is being run on the base at the same strength.
+
+**The re-records** are made: S13's four (`s13-re-records.diff`) and M0-a-05's N-7 golden (`s21-golden.diff`). `s21.diff`, `s22.diff` and `s4.diff` each lost a
+type error in a test file that failed the build.
+
+**Bends between 0.71 and 1.42 cm** (`run/bends.txt`), at the end of S8: relief-60 1, 2, 3 have 0, 2 and 1, river 5 none, integrated 4 one; the farthest is 0.78 cm.
 
 ## Rounds and builders
 
