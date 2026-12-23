@@ -1,11 +1,11 @@
-// tsx fn-drift.ts <out.json> <seed> : river town at the test size; the blocks beyond the bound, with the kerb at the stop, S9's outline and the L1 face
+// tsx fn-drift.ts <out.json> <seed> [fusion|integrated] : river town at the test size; the blocks beyond the bound, with the kerb at the stop, S9's outline and the L1 face
 import { writeFileSync } from 'node:fs';
 import { faceRings, pointLocate, isFaceLive } from '@plat/kernel';
 import { type S8Output } from '@plat/layout';
 import { derive, measure } from './src/fusion/index.js';
 import { GROUND } from './src/fusion/runs.js';
-const [out, seedS] = process.argv.slice(2); const seed = Number(seedS);
-const d = derive('integrated', seed, { frameHa: 900, walledHa: 30, river: true } as never); const { model } = d;
+const [out, seedS, kind] = process.argv.slice(2); const seed = Number(seedS);
+const d = derive((kind ?? 'fusion') as 'fusion', seed, { frameHa: 900, walledHa: 30, river: true } as never); const { model } = d;
 
 const r = measure(d); const p = (model as never as { kernel: { plat(k: unknown): never } }).kernel.plat(GROUND); const inf = model.data.get('infill') as S8Output['infill'];
 const blocks = model.data.get('blocks') as { id: string; district: string; interior: string }[];

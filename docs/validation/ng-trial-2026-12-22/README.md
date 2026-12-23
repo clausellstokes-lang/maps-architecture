@@ -10,8 +10,8 @@
 5. So a town does have less in it, by design. That is not the loss J827 forbids: J827 compares two methods at the same depths.
 6. No new refusal in any of the thirty; the streets of step S5 are the same to the byte on all thirty; S8 took 17 % less time (taken on a shared machine, so a direction, not a judged time).
 7. More block land stays in large uncut pieces: 1.56 % of the block land before, 2.00 % after. There are not more pieces (155 and 146); each is larger. In one hill town (relief-3000 2) a fifth of the land is uncut already today (20 to 23 %).
-8. Four clauses of the harnesses still miss with the new set or are measured on the wrong thing: the spread of the cut's start on ring faces, the rounded corners, the T share, the dead ends. Each has its row below.
-9. The new depths turn tests red. Nearly all are pins on the old depths. One is a real gap in the code that today's depths also have; two more need a look at the landing. See section E.
+8. Four clauses still miss with the new set: the spread of the cut's start on ring faces (by a hair, and measured with two different estimators), the rounded corners (against a bar taken from the wrong streets), the T share and the dead ends (another measure than the reference's). And one more value has to move with the depths: `cut.flattenM`.
+9. The new set turns some 40 tests red. Nearly all are pins on the old map. Two are faults: the held alley can leave an arm of a hooked block to nobody, and a face can take 7 cutting calls where 6 are allowed. Today's code has both gaps; the new set meets the first more often. See section E.
 10. The entry that puts the numbers in is `spec-M0-s-02-S2.json`. All town figures were taken before "S8 planned first" and must be taken again on that commit.
 
 ## What "the new set" is
@@ -36,7 +36,17 @@ The floor of `walled_rings` also stays; what the reference would ask of it is an
 | fusion-ng b (100 hoods): all gates | – | pass | pass | not run |
 | T34-1 to T41-1, corner, arrival, replay | – | pass | pass | pass |
 
-The harness's four runs were not repeated at two thirds. What was: the ring spread by step (`measured/sigma.md`: 0.0763 today, 0.0741 at half, 0.0730 at three quarters, over five seeds), the hood sweep (`measured/sweep.md`) and the town sweep (`measured/townsweep-town-bands.md`).
+**bentcut-ng with the whole new set at two thirds** (`measured/bentcut-ng-a-new-set.txt`, `-b-new-set.txt`), no refusal:
+| clause | band | new set |
+|---|---|---|
+| a: spread, plain / ring | 0.064–0.104 / 0.074–0.114 | 0.085 pass / 0.0742 pass, barely |
+| b: spread, plain / ring | the same | 0.085 pass / **0.0697 fail** |
+| b: rounded corners | 0.488–0.588 as coded; 0.414–0.514 with the right bar | 0.461: **fail** as coded, pass with the right bar |
+| b: cut length, area template | up to 0.303 | 0.252 pass |
+| b: block area, all | up to 1.024 | 0.067 (0.321 today): the areas now fit the reference |
+| b: smoothing | | passes only at 1.6 m, see below |
+
+Also measured by step: the ring spread by step (`measured/sigma.md`: 0.0763 today, 0.0741 at half, 0.0730 at three quarters, over five seeds), the hood sweep (`measured/sweep.md`) and the town sweep (`measured/townsweep-town-bands.md`).
 
 **fusion-ng phase a, ten whole cities:**
 | clause | band | today | the new set |
@@ -94,7 +104,25 @@ These falls are the depths and the corner rule. The J827 comparison of the faste
 
 **Hill towns, S8 against S9 (Q278).** `measured/s8-s9-hills.md`. Beyond the 73.5 cm bound: 4 of 6 towns, 51 blocks today and 31 with the new set; the same four towns both times. 45 and 26 of these stand in relief-3000 3, which holds one district whose S9 outline is refused, today as well. The measuring run lists eight blocks a town at most, so that town's others are counted, not named. The new depths do not make it worse; one block there is of another kind (a drift of 15.1 m along a needle, 36 cm one way).
 
-@@TESTS@@
+## E. Which tests move
+`measured/tests.md` has every red test on four trees: today's tables; the design's full fit; the shipped step alone; the whole new set. The 18 files that went red anywhere are green on today's tables, so no red is older than this work.
+On the design's full fit 111 of 124 test files were run and on the new set 112 when this was written; @@LEFT@@
+
+**Pins to be written again** (the code does what it should, the expected number is the old map's):
+| file | tests | why |
+|---|---|---|
+| bench bentcut-ng: cells, entry, phase-a (2), phase-b | 5 | they expect table version 1, the old hand-over date or a verdict at the old depths |
+| bench fusion-ng: tables (2), phase-a | 3 | table version; the court share 0.45 is now 0.457 |
+| bench bentcut: fcut (2), signature; testkit fabric: squared (6), relocate (2), abandon (2); layout: splitSeeds (2), holes (120 × 48 m), portals | 17 | drawn faces now stop one cut earlier or are cut by another rung |
+| testkit ladders: rungs-s8 (7), plain, coverage | 9 | **the fixtures must grow with the depths.** They no longer reach the rung they exist to reach, so until they are redrawn those rungs are tested by nothing |
+| bench fusion/drift, flat fusion 5 | 1 | it wants a town with a seedless part, and this one has none any more; another seed is needed (fusion 4 or integrated 2 at CITY have one) |
+| layout planner/fillet; pipeline/base/table (3); holes (120 × 45 m) | 5 | the rules, not the depths: the corner factor's new share, the quarter's order (its inputs were stubs without quarters), rear plots for court |
+| bench fusion/hausdorff, integrated 1, test size | 1 | the share of blocks where S8 and S9 agree to the last bit: 0.9375 against 0.95, green again with the whole set. No block is beyond the bound. A small town has too few blocks for this share; over the thirty large towns it is 0.980 against 0.983 today |
+| testkit ladders/rungs-growth | 1 | only with 37 m as the floor of `dense_core`; green at 30 m, so not of this change |
+
+**Faults**
+1. **The held alley can leave part of a block to nobody.** bench fusion/drift, the river town's fusion run, seed 2: block 6as10njkpyf8c is a hook, the alley through its box's centre cuts off one arm, the arm lies in no block and carries no seed (`measured/drift-fusion-river-2.png`). The held alley alone does it; depths, corner factor and order do not. The code before it has the same gap (the test's own comment tells of this very block), but the line through the box's centre meets it more often: blocks with such a part in the thirty towns 3 today, 6 with the new set. Smallest repair, M0-b-03 S11: when a child's kerb falls into two parts and the second is as wide as the block floor, refuse that line and try the next.
+2. **A face can take 7 kernel calls where F-CUT allows 6.** testkit relocate, "holed districts", with the shipped depths alone (green with the whole set). A lane refused for a needle costs two calls, the cut and the taking back; the last-resort slide met three of them before it cut. Nothing in the code limits it, today's included. Smallest repair, M0-b-03: read the needle before the kernel call, or stop the slide at the limit. With PLAT_FUZZ settings the failing property also shrinks for an hour; give it an end.
 
 ## F. The entry
 `spec-M0-s-02-S2.json` (four lines: depths, shares, the alley switch, the corner factor) and `choices-row-M0-s-02-S2.json`; written by `tools/entry.py`. The generic text was copied from a bound entry, not written anew.
@@ -104,7 +132,10 @@ These falls are the depths and the corner rule. The J827 comparison of the faste
 ## G. Picture data
 `picture/`: integrated 1 at the test size and integrated 4 at CITY, `-today` and `-new`; metres; blocks as rings with their interior and band, ways as lines with a mark for lanes.
 
-@@FLATTEN@@
+## One more value belongs in this change: `cut.flattenM` (my recommendation, not in the entry)
+Phase b searches how strongly a cut is smoothed, and the shipped 0.7 m no longer passes with deeper blocks: with the new set the share of cuts with one bend is 0.763 against 0.702 ± 0.027, and the search asks for **1.6 m**.
+The plan gives the value to M0-b-05b, after the change. Written then, it lays lanes a second time: with 1.8 m in place of 0.7 m, 4 % of the lane length of integrated 4 and 12 % of integrated 1 lies more than 1 m from any lane of the town before (`tools/laneshift.py`; a second run of the same town at 0.7 m gives 0 %). Blocks change by less than 1.5 %.
+Recommended: a fifth line in M0-s-02 S2, `cut.settings.flattenM` 1.6 m, searched once more on the commit of S8 planned first, and M0-b-05b then only confirms it. Only 1.8 m was tried on towns, 1.6 m was not.
 
 ## Findings for the queue
 | what is broken | where | owner item | smallest repair |
@@ -150,4 +181,4 @@ These falls are the depths and the corner rule. The J827 comparison of the faste
 
 ## What this rests on, and what was left out
 Design-wide runs: `measured/`, each file named after its run; per-town records: `measured/run/*.json.gz`; probe code: `tools/step.patch`, applied in worktrees of my own. The towns ran one derivation each. The ranges come from drawing the towns again with replacement, so they cover the choice of towns, not the four rules one by one.
-Left out: the harness runs at exactly two thirds; C and D on EY's prototype; a cause for the hill towns' differences (not asked).
+Left out: phase b of fusion-ng with the new set (it judges hoods, which carry no quarter order); C and D on EY's prototype; a cause for the hill towns' differences (not asked).
