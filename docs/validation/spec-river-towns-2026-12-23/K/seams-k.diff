@@ -1,5 +1,5 @@
 diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
-index 5204f271..3b81dcc0 100644
+index 5204f271..5b399a81 100644
 --- a/docs/ARCHITECTURE.md
 +++ b/docs/ARCHITECTURE.md
 @@ -10831,7 +10831,8 @@ every building, plot and district has a permanent address that follows it, separ
@@ -8,12 +8,12 @@ index 5204f271..3b81dcc0 100644
  | `site.land` | default | S3's land (§4.3 *Lattice and costs*): the grain and the quality of the ground that an edge's cost is multiplied by, keyed by the root's key — drawn once, before the lattice's first edge and in one fixed order, their count set by the frame alone; no draw while both strengths of the `graph` row are 0 |
 -| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id |
 +| `stages.rings` | default | S2's enclosing rings (§1.1's stage rows), keyed by the root's key — three uniforms once, always all and in this order: the first says one ring or two, the second how much the enclosed land grew between them, the third what share of the whole stands outside the last; none reads the size. The site fixture draws them at M0 under S2's stage id |
-+| `growth.weight` | default | S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each main road that leaves it draws the stage's land, keyed by the root's key — a block of 64 uniforms, road i reads number i, so that one road more moves no other's number |
++| `growth.weight` | default | S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each main road that leaves it draws the stage's land, keyed by the root's key — one uniform of the town, then a block of 64 more, road i reading number i, so that one road more moves no other's number |
  | `world.recipe` | default | V13: W0's template draw by the world root and the op ordinal; W1's noise by the op index and the cell position (from M-W1) |
  | `world.climate` | default | V13: W3's moisture start jitter by the coarse row |
  | `world.resources` | default | V13: W5's per-cell draws by the rule ordinal and the cell |
 diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
-index afe2704e..86c9da12 100644
+index afe2704e..238f6b6f 100644
 --- a/plat/packages/kernel/src/registry/concerns.json
 +++ b/plat/packages/kernel/src/registry/concerns.json
 @@ -1218,7 +1218,19 @@
@@ -33,7 +33,7 @@ index afe2704e..86c9da12 100644
 +      "readers": [
 +        "S5"
 +      ],
-+      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each main road that leaves it draws the stage's land, keyed by the root's key — a block of 64 uniforms, road i reads number i, so that one road more moves no other's number"
++      "keyedBy": "S5's last stage outside the enclosure (§4.4 S5a *Boundary*): how strongly each main road that leaves it draws the stage's land, keyed by the root's key — one uniform of the town, then a block of 64 more, road i reading number i, so that one road more moves no other's number"
      }
    ]
  }
@@ -195,14 +195,14 @@ index 55e3f083..9ac1d381 100644
        "granularity.frontageScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
        "granularity.depthScale": {"value": 1.0, "unit": "ratio", "provenance": "architecture 2026-09-25", "calibratable": true},
 diff --git a/plat/packages/tables/data/walls.json b/plat/packages/tables/data/walls.json
-index 109aee2b..6099053b 100644
+index 109aee2b..c4543f92 100644
 --- a/plat/packages/tables/data/walls.json
 +++ b/plat/packages/tables/data/walls.json
 @@ -31,6 +31,8 @@
        "intercept": {"value": 1, "unit": "count", "provenance": "ref:MFCG gate law", "calibratable": false},
        "coefficient": {"value": 0.47, "unit": "ratio", "provenance": "ref:MFCG gate law", "calibratable": false},
        "waterfrontShare": {"value": 0.1, "unit": "share", "provenance": "own", "calibratable": true},
-+      "outsidePower": {"value": 4, "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the land along a gate road outside goes with the road's uniform to this power: the largest of eight takes about four tenths, as at towns whose suburbs were counted gate by gate (the study of the suburbs, 2026-12-23)"},
++      "outsideRatio": {"value": [0.4, 0.75], "unit": "ratio", "provenance": "own", "calibratable": false, "note": "the land outside along one gate road against the next larger one's; a town draws one ratio in this range: at eight gates the largest holds 0.44 of it at the middle, as at towns whose suburbs were counted gate by gate (the study of the suburbs, 2026-12-23)"},
 +      "outsideLeastShare": {"value": 0.02, "unit": "share", "provenance": "own", "calibratable": false, "note": "a gate road whose share would be under this has no land outside: small gates stood bare"},
        "apartM": {"value": 100, "unit": "m", "provenance": "own", "calibratable": false, "note": "the least distance between a wall's gates, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"},
        "joinM": {"value": 60, "unit": "m", "provenance": "own", "calibratable": false, "note": "nearer than this two country roads go on as one, measured on 151 towns (docs/validation/spec-river-towns-2026-12-23/H, 2026-12-23)"}
@@ -231,7 +231,7 @@ index 2185d2fc..9acfdde8 100644
      budgets: t.str(rung, 'budgets'),
      granularity: {
 diff --git a/plat/packages/tables/test/data/golden.json b/plat/packages/tables/test/data/golden.json
-index 3047f310..1dee5c8f 100644
+index 3047f310..70964f5f 100644
 --- a/plat/packages/tables/test/data/golden.json
 +++ b/plat/packages/tables/test/data/golden.json
 @@ -1,7 +1,7 @@
@@ -248,7 +248,7 @@ index 3047f310..1dee5c8f 100644
    "walls.json": {
      "version": 1,
 -    "sha256": "600ed96a72b2cd571b0cef692d324ecea08a61fd6ab35525353d51e3158d8d66"
-+    "sha256": "33f9bd3727fad433a6530d32a754334599744d7ca38b551ed3323a4abcf15122"
++    "sha256": "93a3967b922a65aa9756ec98dc67139a192ed942b696e67aa070546c3571a347"
    },
    "lattice.json": {
      "version": 1,

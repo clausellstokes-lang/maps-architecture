@@ -1560,7 +1560,7 @@ index fca9f927..9c223d0e 100644
  
  /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */
 diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
-index 1fc9511e..b93b9e98 100644
+index 1fc9511e..a873460a 100644
 --- a/plat/packages/layout/src/fixtures/flat.ts
 +++ b/plat/packages/layout/src/fixtures/flat.ts
 @@ -57,6 +57,11 @@ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
@@ -1570,7 +1570,7 @@ index 1fc9511e..b93b9e98 100644
 +  if ((globalThis as { __RSHARE?: number }).__RSHARE !== undefined) {
 +    // Subject K: a third uniform, after the two: the share of the whole that stands outside the last wall.
 +    const u = s.float01();
-+    (globalThis as { __OUT?: number }).__OUT = one ? 0.12 + 0.13 * u : 0.03 + 0.12 * u;
++    (globalThis as { __OUT?: number }).__OUT = (globalThis as { __OUTS?: number }).__OUTS !== undefined ? ((globalThis as { __OUTS?: number }).__OUTS as number) / 100 : one ? 0.12 + 0.13 * u : 0.03 + 0.12 * u;
 +  }
    return one ? { walls: 1 } : { walls: 2, growth };
  }
@@ -1599,7 +1599,7 @@ index 1fc9511e..b93b9e98 100644
    const w = frame.value.widthCm;
    const h = frame.value.heightCm;
 diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
-index f8d807ff..cfa181ae 100644
+index f8d807ff..2b8bc8d1 100644
 --- a/plat/packages/layout/src/growth/boundary.ts
 +++ b/plat/packages/layout/src/growth/boundary.ts
 @@ -1,3 +1,5 @@
@@ -1729,7 +1729,7 @@ index f8d807ff..cfa181ae 100644
    if (!traced.ok) return err(traced.code, traced.detail);
    // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
    if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
-@@ -943,3 +975,72 @@ export const MAINROAD_CONCERN = CONCERNS['growth.mainroad'];
+@@ -943,3 +975,85 @@ export const MAINROAD_CONCERN = CONCERNS['growth.mainroad'];
  export const S5_STAGE = STAGES.S5 as StageId;
  
  export { PLAZA_ID };
@@ -1738,7 +1738,7 @@ index f8d807ff..cfa181ae 100644
 + * Trial (subject E): the field an unwalled stage takes its land by. Least cost from the last wall's gates outward, over the ground
 + * outside the enclosure alone, a standing road's edge at 1/a of its cost, `a` the stage's own regime row.
 + */
-+export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly (readonly number[])[], a: number, draws: Float64Array | null = null): Field {
++export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly (readonly number[])[], a: number, draws: Float64Array | null = null, old = -1): Field {
 +  const lattice = T.lattice;
 +  const g = lattice.graph;
 +  const road = new Uint8Array(g.targets.length);
@@ -1770,7 +1770,20 @@ index f8d807ff..cfa181ae 100644
 +  const graph = { n: g.n, offsets: g.offsets, targets: g.targets, weights };
 +  if (draws !== null) {
 +    // Subject K: road i's cost is divided by u_i squared, so its land goes with u_i to the fourth; a road under 2 % of the sum has none.
-+    const w = gates.map((_, i) => draws[i] * draws[i]);
++    let w = gates.map((_, i) => draws[i] * draws[i]);
++    if (old >= 0) {
++      // By rank: the roads that stood before the first wall, then the later ones, each group by its uniform, the larger first; the k-th
++      // road's land goes with r to the k (r the block's first number, in [0.40, 0.75]), so its cost is divided by sqrt(r) k times over.
++      const r = 0.4 + 0.35 * draws[0];
++      const by = gates.map((q, i) => ({ i, late: q.road < old ? 0 : 1, u: draws[1 + q.road], road: q.road })).sort((p, q) => p.late - q.late || q.u - p.u || p.road - q.road);
++      const step = Math.sqrt(r);
++      w = gates.map(() => 0);
++      let x = 1;
++      for (const q of by) {
++        w[q.i] = x;
++        x *= step;
++      }
++    }
 +    const sum = w.reduce((s, x) => s + x * x, 0);
 +    const on = w.map((x) => x * x >= 0.02 * sum);
 +    const best = new Float64Array(g.n).fill(Infinity);
@@ -1795,7 +1808,7 @@ index f8d807ff..cfa181ae 100644
 +      for (let u = 0; u < g.n; u += 1) if (t[u] / w[i] < best[u]) { best[u] = t[u] / w[i]; gate[u] = i; }
 +    });
 +    for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) best[u] = 0;
-+    return { lattice, T: best, road, a, gate, gateU: gates.map((_, i) => draws[i]), gateOn: on, gateAt: gates.map((q) => q.at[0]) } as Field;
++    return { lattice, T: best, road, a, gate, gateU: old >= 0 ? w.map((x) => x * x) : gates.map((_, i) => draws[i]), gateOn: on, gateAt: gates.map((q) => q.at[0]) } as Field;
 +  }
 +  const tree = dijkstraTree(graph, [...sources].sort((p, q) => p - q));
 +  const dist = Float64Array.from(tree.dist);
@@ -1816,7 +1829,7 @@ index 32efe2e0..ba00bae3 100644
    // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..20703d9a 100644
+index 3a8a8ea3..0a234d34 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -41,16 +41,20 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
@@ -2280,7 +2293,7 @@ index 3a8a8ea3..20703d9a 100644
 -  const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure });
 +  // Trial (subject E): an unwalled stage outside a wall takes its land along the gate roads, by its own regime's ratio.
 +  const along = !walled && lastWall(state) !== null && (globalThis as { __RIBBON?: number }).__RIBBON !== undefined;
-+  const landOn = (t: Field): Field => along ? ribbonField(t, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a'), (globalThis as { __UNEVEN?: number }).__UNEVEN === undefined ? null : unevenDraws(state.slice)) : t;
++  const landOn = (t: Field): Field => along ? ribbonField(t, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a'), (globalThis as { __UNEVEN?: number }).__UNEVEN === undefined ? null : unevenDraws(state.slice), (globalThis as { __UNEVEN?: number }).__UNEVEN === 3 ? ((globalThis as { __S4N?: number[][] }).__S4N ?? []).length : -1) : t;
 +  const field = landOn(state.field);
 +  let plain = stageBoundary(field, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
 +  if (k === 2 && (globalThis as { __S4N?: number[][] }).__S4N !== undefined) {
