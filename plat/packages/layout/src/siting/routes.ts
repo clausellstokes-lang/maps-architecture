@@ -234,7 +234,7 @@ export function rerouteOutside(
  * so its first exit is a ground edge and its gate stands on land. The tree is the blocked graph's own (its settled
  * nodes charged with the A*'s, route.nodes, C-0201 (6)); a pick the re-solve cannot serve is `unserved` (F-ROUTE,
  * §5.2), or `work_cut` at `limit`. C-0397. The edges of `shut` are excluded too, in both directions: those on which a
- * gate of this route found no point clear of a shore, dry edges the deck rule alone would leave open (C-0566).
+ * gate of this route found no point clear of a shore, dry edges the deck rule alone would leave open (C-0601).
  */
 export function resolveOffDecks(lattice: Lattice, pick: GatePick, selected: Uint8Array, limit = Infinity, shut: readonly (readonly [number, number])[] = []): { routes: GateRoute[]; unserved: UnservedRoute[]; charged: number } {
   const g = lattice.graph;

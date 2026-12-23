@@ -808,8 +808,8 @@ fails the item.
 ## Hardening round S7 (lane `build/M0-c-01-fix-s7`, 2026-12-23) — the builder's outcome
 
 The session's hardening round S7 of the item (J237 (2), J238, J567): one line, a gate within the attraction distance of a
-shore, found on relief-60 `coarse` seed 239, a lawful town whose first wall S3 refused. Choices row C-0566; ledger row
-L-0963. The source read is `docs/validation/spec-c02-s8-2026-12-22/` (README, the siting part of `probe/prototype.diff`,
+shore, found on relief-60 `coarse` seed 239, a lawful town whose first wall S3 refused. Choices row C-0601; ledger row
+L-1102. The source read is `docs/validation/spec-c02-s8-2026-12-22/` (README, the siting part of `probe/prototype.diff`,
 `probe/pins-gate-draft.test.ts.txt`), named by the brief. Mutants and probes ran only in the lane's mirror; logs and
 stores are kept in `/home/user/maps-scratch/waves/build-M0-c-01-s7/`.
 

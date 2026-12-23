@@ -48,7 +48,7 @@ const CASES: readonly { name: string; bp: BaseBlueprint; seed: number; digest: s
 ];
 
 describe("§4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397)", () => {
-  // The digests are the slices' before round S7 (C-0566): no gate of these cells stands beside a shore, so none moves.
+  // The digests are the slices' before round S7 (C-0601): no gate of these cells stands beside a shore, so none moves.
   for (const { name, bp, seed, digest } of CASES) {
     it(name, { timeout: 600_000 }, () => {
       const out = runBase(bp, seed, { kind: 'all' });

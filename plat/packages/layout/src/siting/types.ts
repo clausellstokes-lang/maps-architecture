@@ -198,7 +198,7 @@ export interface LevelSet {
 
 /**
  * A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. In a slice, a gate whose
- * point stood too near a shore for a wall vertex is moved along its own edge, and the outline's vertex with it (C-0566).
+ * point stood too near a shore for a wall vertex is moved along its own edge, and the outline's vertex with it (C-0601).
  */
 export interface Gate {
   ordinal: number;

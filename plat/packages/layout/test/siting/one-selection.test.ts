@@ -1,6 +1,6 @@
 // The stage-1 selection has one derivation (`stageOneSet`, src/siting/slice.ts; C-0523, notes N-s6c-1): `boundaryOf` (the
 // gates, the deck rule's and the reroute's selection) and `pinGates` (the committed outline, which `finish` takes from it;
-// C-0566) both read the level set at t₁ from it, with the plaza's rings kept clear whether pins are given or not. A second derivation without the rings gives
+// C-0601) both read the level set at t₁ from it, with the plaza's rings kept clear whether pins are given or not. A second derivation without the rings gives
 // the same slice on every site measured, so no slice shows the fault; this file reads the shape of the source instead,
 // as the parser gives it, and plants each fault in the source's own text to show that the reading finds it.
 import { readFileSync } from 'node:fs';

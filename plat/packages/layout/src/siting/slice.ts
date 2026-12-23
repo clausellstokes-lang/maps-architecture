@@ -16,7 +16,7 @@
 // (F-ROUTE, §5.2). A gate on a deck edge whose point is dry stands as before: the rule's fuller reach (a gate anywhere
 // on a raised stretch, or nearer it than the gatehouse's foot) reads §2.7's laws' gatehouse and band rows, M1's. The
 // loop ends because every round re-draws, drops, re-solves or reroutes within those caps. C-0397.
-// A gate beside a shore (C-0566): a wall vertex within the attraction distance of a planned shore is laid on the shore
+// A gate beside a shore (C-0601): a wall vertex within the attraction distance of a planned shore is laid on the shore
 // (§3.6 step 2), so the trace cannot hold a gate there at its point (§4.2 S3 (9)). Such a gate moves along its own route
 // edge to the nearest point that is clear (`clearPoint`), and the outline's vertex, the gate site and the destination
 // with it (`pinGates`, made in `finish`); where no point of the edge holds, the deck rule's re-solve runs with that edge
@@ -78,7 +78,7 @@ function stageOneSet(lattice: Lattice, field: Field, t: number, pins: readonly L
 }
 
 /**
- * The stage-1 boundary with `gates` its pins, and the gates as they stand on it (C-0566): one within `GATE_CLEAR_CM` of a
+ * The stage-1 boundary with `gates` its pins, and the gates as they stand on it (C-0601): one within `GATE_CLEAR_CM` of a
  * planned shore moves along its own edge to the nearest point that holds, the outline's vertex with it, the outline
  * checked with every earlier gate moved. `stuck` is the first gate whose edge has no such point (null: none), and the
  * boundary and the gates are then not to be used.
@@ -162,7 +162,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
   // (7)'s deck rule: per re-solved route, the route as (5) solved it (T and the boundary read it), and its re-solves.
   const solvedAs = new Map<number, GateRoute>();
   const resolves = new Map<number, number>();
-  // The edges shut for a route: those on which its gate found no point clear of a shore (C-0566).
+  // The edges shut for a route: those on which its gate found no point clear of a shore (C-0601).
   const shut = new Map<number, [number, number][]>();
   let work = tree.settled;
   const first = gateRoutes(tree, picks, { nodeLimit: limit });

@@ -1,4 +1,4 @@
-// A gate beside a shore (§4.2 S3 (7), (9); C-0566; hardening round S7). The insertion lays a wall vertex that stands within
+// A gate beside a shore (§4.2 S3 (7), (9); C-0601; hardening round S7). The insertion lays a wall vertex that stands within
 // the attraction distance (26 cm) of the shore on the shore itself (§3.6 step 2), so the trace refused a slice whose gate
 // stood there (relief-60 `coarse` seed 239: `trace: gate gate:2 is not on the committed trace at its point`, 24.7 cm). The
 // slice now moves such a gate along its own route edge to the nearest point farther than 27 cm from every shore, the
@@ -96,7 +96,7 @@ function expectOnlyMoved(dry: S3Slice, s: S3Slice, g: Gate): void {
   expect(s.levelSet.outline).toEqual(swapped(dry.levelSet.outline, g.at, to));
 }
 
-describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0566)', () => {
+describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7), (9); C-0601)', () => {
   // Each gate of the small site at seed 2, a pond's corner 20 – 24 cm beside it, its shore leaving the road on the side
   // named: the nearest clear point lies that way. Before the round the trace refused all three (two with seed 239's own
   // message, one with F-WALL's).
@@ -180,7 +180,7 @@ describe('a gate within 27 cm of a shore moves along its own edge (§4.2 S3 (7),
   });
 });
 
-describe("the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0566)", () => {
+describe("the outline keeps every node on its side with the gate moved (levelset.ts `keepsSides`; C-0601)", () => {
   it('small site 7, gate 1: the nearest clear point would carry a node across the outline, so the gate takes the next that holds', { timeout: 120_000 }, () => {
     const dry = s3Slice(smallSite(7));
     const g = gateOf(dry, 1);
@@ -216,7 +216,7 @@ function gapToOutside(s: S3Slice, g: Gate): number {
   return Math.hypot(g.at.x - v.x, g.at.y - v.y);
 }
 
-describe('an edge that hugs the shore from end to end is shut and the route solved again (C-0566)', () => {
+describe('an edge that hugs the shore from end to end is shut and the route solved again (C-0601)', () => {
   it('small site 2, gate 0: the gate stands on another edge, no gate is lost, T and the boundary keep the route as (5) solved it', { timeout: 120_000 }, () => {
     const dry = s3Slice(smallSite(2));
     const g = gateOf(dry, 0);
@@ -263,7 +263,7 @@ describe('an edge that hugs the shore from end to end is shut and the route solv
   });
 });
 
-describe('every gate of a small site with a random pond beside a gate (C-0566)', () => {
+describe('every gate of a small site with a random pond beside a gate (C-0601)', () => {
   it('stands clear of the shore, strictly between the nodes of its own edge, at one point in every record', () => {
     fc.assert(
       fc.property(fc.integer({ min: 1, max: 2_000_000 }), fc.nat(20), fc.integer({ min: -900, max: 300 }), fc.integer({ min: 60, max: 900 }), fc.integer({ min: 1, max: 30 }), fc.boolean(), (seed, pick, from, length, off, left) => {
@@ -309,7 +309,7 @@ const AS_BEFORE: readonly { name: string; site: () => Site; opts?: SliceOptions;
   { name: 'river site 25', site: () => smallSite(25, { water: river(20_000, 4_000, 0) }), opts: { requestedN: 3 }, digest: '6ec6c570d5ebaa71' },
 ];
 
-describe('a slice with no gate beside a shore is the slice it was, byte for byte (C-0566)', () => {
+describe('a slice with no gate beside a shore is the slice it was, byte for byte (C-0601)', () => {
   for (const { name, site, opts, digest } of AS_BEFORE) {
     it(name, () => {
       expect(digestOf(s3Slice(site(), opts))).toBe(digest);
