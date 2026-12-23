@@ -149,7 +149,7 @@ function agree(town: Town, now: Now, out: Outcome, where: string): void {
     l.runs.forEach((run, i) => {
       const a = runPortals(town, li, i, REACH);
       const b = spinePortals(p, GROUND, seams, l.id, run.points, now.extra, REACH);
-      const text = (x: typeof b): unknown => [x.bounding, x.portals.map((q) => `${point(q.at as LatticePoint)} ${String(q.laneWidthCm)}`)];
+      const text = (x: typeof b): unknown => [x.bounding, x.portals.map((q) => `${point(q.at as LatticePoint)} ${String(q.laneWidthCm)} past ${String((q as { pastCm?: number }).pastCm)}`)];
       same(`the portals of ${l.id}`, text(a), text(b));
       tally.runs += 1;
       tally.runPortals += b.portals.length;
@@ -369,7 +369,8 @@ export function watchTown(kind: RunKind, seed: number, river: boolean): Outcome 
           widths = new Map(state.ways.map((w) => [w.id, wayWidthCm(w)]));
           seams = s6?.seams ?? [];
           const tx = ((spec, fn) => (spec.batch.kind === 'district' ? turn(ctx.kernel, spec, () => ctx.kernel.tx(spec, fn as never)) : ctx.kernel.tx(spec, fn as never))) as Kernel['tx'];
-          return s8.run.call(s8, input, { ...ctx, kernel: Object.freeze({ ...ctx.kernel, tx }) });
+          const batch = ((spec: never, fn: never) => ((spec as { batch?: { kind: string } }).batch?.kind === 'district' ? turn(ctx.kernel, spec, () => ctx.batch(spec, fn) as never) : ctx.batch(spec, fn))) as never;
+          return s8.run.call(s8, input, { ...ctx, batch, kernel: Object.freeze({ ...ctx.kernel, tx }) });
         },
       };
     },

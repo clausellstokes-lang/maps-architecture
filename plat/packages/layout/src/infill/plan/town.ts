@@ -300,8 +300,9 @@ export function runPortals(town: Town, line: number, run: number, reachCm: (lane
       const whole = town.lines[o].runs.flatMap((r) => r.points);
       const sv = lengthAt(whole, q);
       for (const kp of portalsOnLine(town, o)) {
-        if (!(Math.abs(lengthAt(whole, kp.at) - sv) < reachCm(kp.widthCm))) continue;
-        portals.push({ at: { x: q.x, y: q.y }, laneWidthCm: kp.widthCm });
+        const pastCm = Math.abs(lengthAt(whole, kp.at) - sv);
+        if (!(pastCm < reachCm(kp.widthCm))) continue;
+        portals.push({ at: { x: q.x, y: q.y }, laneWidthCm: kp.widthCm, pastCm });
         across += 1;
       }
     }

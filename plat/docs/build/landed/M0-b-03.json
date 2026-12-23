@@ -1,17 +1,17 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-b-03",
-  "lane": "session/b03s10-seam-1",
-  "lanes": ["build/M0-b-03", "build/M0-b-03-fix-s1", "build/M0-b-03-fix-s2", "build/M0-b-03-fix-s3", "build/M0-b-03-fix-s4", "build/M0-b-03-fix-s5", "build/M0-b-03-fix-s6", "build/M0-b-03-consolidate-1", "build/M0-b-03-fix-s7", "build/M0-b-03-fix-s8", "session/d05as2-scope-1", "build/M0-b-03-fix-s9", "session/b03s10-seam-1"],
+  "lane": "session/b03s10-seam-2",
+  "lanes": ["build/M0-b-03", "build/M0-b-03-fix-s1", "build/M0-b-03-fix-s2", "build/M0-b-03-fix-s3", "build/M0-b-03-fix-s4", "build/M0-b-03-fix-s5", "build/M0-b-03-fix-s6", "build/M0-b-03-consolidate-1", "build/M0-b-03-fix-s7", "build/M0-b-03-fix-s8", "session/d05as2-scope-1", "build/M0-b-03-fix-s9", "session/b03s10-seam-1", "session/b03s10-seam-2"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T08:00:36.362Z",
+  "date": "2026-12-23T08:20:41.234Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/layout/src/infill/bentCutFabric.ts", "plat/packages/layout/src/infill/ladder.ts", "plat/packages/layout/src/infill/width.ts", "plat/packages/layout/src/infill/deepInterior.ts", "plat/packages/layout/src/infill/portals.ts", "plat/packages/layout/src/infill/stage.ts", "plat/packages/layout/src/infill/index.ts", "plat/packages/layout/src/infill/plan/", "plat/packages/layout/test/infill/plan/", "plat/bench/test/plan-first/", "plat/packages/layout/test/infill/fabric/", "plat/packages/testkit/test/layout/infill-fabric/ (T34-1's commit clause over M0-k-01's face set and the derivation-unit re-run through M0-d-08's harness; C-0122)"],
   "counts": { "created": 48, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/bench/test/plan-first/spy.ts", "status": "created", "sha256": "a8cc828382b3870e4e6fb0cfdbd5768b82241a651728378912e0e12e2473eac0", "size": 4414 },
-    { "path": "plat/bench/test/plan-first/support.ts", "status": "created", "sha256": "ca0744470bf7088f2c7e52d9df5384c649885f3d89edf60468a12e59238b6a86", "size": 22913 },
+    { "path": "plat/bench/test/plan-first/support.ts", "status": "created", "sha256": "7e0a4073ae3d59fe1b2b487743b5d30c1cd535237ad045fd9d40ca76465ddaa3", "size": 23185 },
     { "path": "plat/bench/test/plan-first/town-fusion-river.test.ts", "status": "created", "sha256": "c9e8fb74d043f24b5c9c93a763aa571be8ced626036c5aece2d72bd4c40e3422", "size": 765 },
     { "path": "plat/bench/test/plan-first/town-fusion.test.ts", "status": "created", "sha256": "3a99c6f7b239baf3c17bab946222923afbb0f1d517b07abfc3cbbc3ed3e19e1e", "size": 738 },
     { "path": "plat/bench/test/plan-first/town-integrated-river.test.ts", "status": "created", "sha256": "a57d4392ccceaef54b2cae10ffee227e43eb274c7304f1f04fa18ace37aa1638", "size": 777 },
@@ -22,7 +22,7 @@
     { "path": "plat/packages/layout/src/infill/index.ts", "status": "changed", "sha256": "214be044963814fc81647d25adfaf44b1bc0c8fa39d7bc54fea653e7a9c8e8ae", "size": 2637 },
     { "path": "plat/packages/layout/src/infill/ladder.ts", "status": "created", "sha256": "1056acca47aeb9a625b21884ca629e7a5178cdce7bc9319791ebb92d5b5806c6", "size": 40410 },
     { "path": "plat/packages/layout/src/infill/plan/parts.ts", "status": "created", "sha256": "138aa59821ca7e069a0d424d0a89ddb25b2f385dcbc6dc9fb69711e027986ef9", "size": 1024 },
-    { "path": "plat/packages/layout/src/infill/plan/town.ts", "status": "created", "sha256": "92fbb5cd04e51caff69de362f52b70ec763485c972d3e97284b357e20f335af1", "size": 22728 },
+    { "path": "plat/packages/layout/src/infill/plan/town.ts", "status": "created", "sha256": "a022f4224dc2ed4c1d564a275e4041e3be2c50caf5135ca5ee21bfa5667e5f20", "size": 22767 },
     { "path": "plat/packages/layout/src/infill/portals.ts", "status": "created", "sha256": "db6174461766c8c5acb2ff84557b5d4d6451400b779edec6c196f26e01b46539", "size": 21865 },
     { "path": "plat/packages/layout/src/infill/stage.ts", "status": "created", "sha256": "8c1cda195805d70540985931033fde0c158a5e3b6685d35db7f2d8c5f84a7afe", "size": 13481 },
     { "path": "plat/packages/layout/src/infill/width.ts", "status": "created", "sha256": "4d9755172189d9fd0daacb8dafec8c2408c6c3ba228a3b3bbae6a83e11c4abe7", "size": 6528 },
@@ -63,8 +63,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0249", "L-0267", "L-0363", "L-0385", "L-0452", "L-0489", "L-0560", "L-0657", "L-0659", "L-0975", "L-0986", "P-0032", "P-0033"],
-      "lines": ["4edf80263d4a5712", "f56a33ba86d71b64", "f0bb00affe827152", "3860bbe62f249bce", "d24bc4f2c05c019b", "e3bc71bcc77a5470", "1ea9f06a6d4746db", "062d5e0e476ae057", "bf360b3785a18f63", "9474616fefc3275c", "08f8222b08208736", "1f731d1afac7265a", "826b55c6830152b1"],
+      "ids": ["L-0249", "L-0267", "L-0363", "L-0385", "L-0452", "L-0489", "L-0560", "L-0657", "L-0659", "L-0975", "L-0986", "L-0987", "P-0032", "P-0033"],
+      "lines": ["4edf80263d4a5712", "f56a33ba86d71b64", "f0bb00affe827152", "3860bbe62f249bce", "d24bc4f2c05c019b", "e3bc71bcc77a5470", "1ea9f06a6d4746db", "062d5e0e476ae057", "bf360b3785a18f63", "9474616fefc3275c", "08f8222b08208736", "f4b4c9ced2aa25e5", "1f731d1afac7265a", "826b55c6830152b1"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
