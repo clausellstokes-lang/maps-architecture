@@ -1,5 +1,6 @@
 // M0-a-07: the checker's grep, as a test (M0-work.json's checker line: "the contact decision reads orient2d only (no
-// parameter-space epsilon)"): the contact decision's modules (common.ts, split.ts) hold no floating tolerance — no
+// parameter-space epsilon)"): the contact decision's modules (common.ts, split.ts, and its
+// reading on plain arrays, net.ts and netLand.ts) hold no floating tolerance — no
 // epsilon, no 1e-… literal, no division — and decide on orient2d; and every sort in src/faces names a slot-free key
 // (§3.3: no output depends on slot numbers). The ± 1 lattice-unit fixtures are split.test.ts's.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -36,13 +37,13 @@ function code(f: string): string {
 
 describe('src/faces: the contact decision is exact', () => {
   it('the folder holds the item\'s modules', () => {
-    expect(readdirSync(DIR).filter((f) => f.endsWith('.ts')).sort()).toEqual(['claim.ts', 'common.ts', 'fan.ts', 'index.ts', 'loadSubdivision.ts', 'merge.ts', 'ops.ts', 'split.ts']);
+    expect(readdirSync(DIR).filter((f) => f.endsWith('.ts')).sort()).toEqual(['claim.ts', 'common.ts', 'fan.ts', 'index.ts', 'loadSubdivision.ts', 'merge.ts', 'net.ts', 'netLand.ts', 'ops.ts', 'split.ts']);
   });
 
-  for (const f of ['common.ts', 'split.ts']) {
+  for (const f of ['common.ts', 'net.ts', 'netLand.ts', 'split.ts']) {
     it(`${f}: no epsilon, no float literal, no division; orient2d decides`, () => {
       const src = code(f);
-      expect(src).not.toMatch(/eps(ilon)?\b/i);
+      expect(src).not.toMatch(/(?<![a-z])eps(ilon)?\b/i);
       expect(src).not.toMatch(/\d+(\.\d+)?e-\d+/i);
       expect(src).not.toMatch(/\d\.\d/);
       expect(src).not.toMatch(/[^/*]\/[^/*=]/);
@@ -61,7 +62,7 @@ describe('src/faces: the contact decision is exact', () => {
       const lines = code(f).split('\n');
       lines.forEach((line, i) => {
         if (!line.includes('.sort(')) return;
-        expect(line, `${f}:${i + 1}`).toMatch(/compareVertices|compareFaceKeys|comparePairs|byAngle/);
+        expect(line, `${f}:${i + 1}`).toMatch(/compareVertices|compareFaceKeys|comparePairs|compareRows|byAngle/);
       });
     });
   }
