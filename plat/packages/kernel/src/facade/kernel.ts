@@ -14,6 +14,8 @@
 // rejected or thrown (`tx/state.ts`'s `isOpenTx`) — and refuses any other, in every build (§3.3; C-0290; RQ4): a closed
 // overlay and a fabricated shell alike, so no writer ever writes outside a transaction. A value a writer returns inside a
 // batch is re-stamped at that batch's commit whichever kernel's writer returned it (the batch's list is the overlay's).
+// A dry run (`dryRun`: a batch always undone) moves no version, so what was read in it would pass as current after it: its
+// writers' values and every value a service of this kernel returns on its arena while it is open are re-stamped dead.
 import {
   compareFaces,
   idOf,
@@ -41,6 +43,8 @@ import { skeleton } from '../skeleton/index.js';
 import { clearFiner, removeEdges, resolveStretch, retypeEdges, sampleProfile, setOwner, tx as txOn, type Committed, type KernelOp, type KernelTx, type Overlay, type TxEnv } from '../tx/index.js';
 import type { GeomRef, Level, PlatKey, StretchRef } from '../types/index.js';
 import { isOpenTx } from '../tx/state.js';
+import { dryRun as dryRunOn } from '../tx/tx.js';
+import type { TxResult } from '../tx/types.js';
 import { simplify, warp } from '../warp/index.js';
 import { notBuilt, refuseNotBuilt } from './notBuilt.js';
 import { assertStamped, stamp, stampNow, stampOf, stampWith } from './stamp.js';
@@ -89,8 +93,8 @@ const UNMINTED_OVERLAY = 'the overlay is no open transaction: no transaction min
  * The values each open batch's writers returned, by the batch's overlay: the kernel whose `tx` minted the overlay
  * registers its frame's list when its first op or its callback runs, any kernel's writer handed that overlay pushes to
  * it, and that kernel's commit re-stamps the list (C-0220 (3); note 13: a writer of another kernel no longer leaves its
- * value at the in-batch version). An overlay the module's `tx` minted has no list: its values keep the in-batch stamp,
- * stale after the commit (the debug build's assertion, loud).
+ * value at the in-batch version); a dry run's end re-stamps its own dead. An overlay the module's `tx` minted has no list:
+ * its values keep the in-batch stamp, stale after the commit (the debug build's assertion, loud).
  */
 const batchLists = new WeakMap<object, object[]>();
 
@@ -109,10 +113,12 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
   const env: TxEnv = options.env ?? {};
   const widths = options.spineWidths;
   /**
-   * The transactions this kernel has open, innermost last: each its overlay (set when its first op or its callback
-   * runs) and the values its ops returned, which the commit re-stamps (C-0220 (3)).
+   * The transactions and dry runs this kernel has open, innermost last: each its overlay (set when its first op or its
+   * callback runs) and the values its ops returned, which the commit re-stamps (C-0220 (3)). A dry run's frame names the
+   * arena it is open on (`dry`): its list also takes what the services return on that arena (`served`), and its end stamps
+   * the whole list dead.
    */
-  const frames: { o: Overlay | null; readonly stamped: object[] }[] = [];
+  const frames: { o: Overlay | null; readonly stamped: object[]; readonly dry?: Plat }[] = [];
 
   const platOf = (key: ArenaKey): Plat => {
     if (isTransientKey(key)) refuseNotBuilt('M6-P', 'a transient arena (§3.4; C-0041)');
@@ -162,6 +168,15 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
   };
 
   /**
+   * A value a service returns, read on arena `p`: in the debug build, kept in the list of the dry run this kernel has open
+   * on `p`, if any (at most one is: a second batch on an arena is refused), whatever is nested inside it.
+   */
+  const served = <R>(p: Plat, value: R): R => {
+    if (debugMode() && typeof value === 'object' && value !== null) frames.find((f) => f.dry === p)?.stamped.push(value);
+    return value;
+  };
+
+  /**
    * A writer: the overlay checked — on this kernel's arena (the debug build) and an open transaction (every build: one a
    * transaction minted and not closed, `isOpenTx`; C-0290, RQ4) — before the module's op is called; its result stamped.
    */
@@ -184,11 +199,11 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
 
   const resolve = (ref: GeomRef, key: PlatKey): Resolved => {
     const p = platOf(key);
-    if (!isStretchRef(ref)) return resolveOn(p, ref, key);
+    if (!isStretchRef(ref)) return served(p, resolveOn(p, ref, key));
     // A StretchRef (batch-local, §2.2 rule 5) resolves to its one run of half-edges; one that finds no stretch, empty.
     const s = resolveStretch(p, key, ref);
     // Its inline stamp keeps its shape; the debug build's side-table stamp carries the restore generation (C-0313 (1)).
-    return stamp(p, { key: { layer: p.key.layer, part: p.key.part }, version: p.version, view: 'edges', runs: s.ok ? [s.value.half] : [] });
+    return served(p, stamp(p, { key: { layer: p.key.layer, part: p.key.part }, version: p.version, view: 'edges', runs: s.ok ? [s.value.half] : [] }));
   };
 
   const geom: GeomOps = {
@@ -254,11 +269,11 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
     // (C-0313 (5)(a)); their own fields are untouched.
     pointLocate: (key, level, at) => {
       const p = platOf(key);
-      return stamp(p, locateOn(p, p.key, level, at));
+      return served(p, stamp(p, locateOn(p, p.key, level, at)));
     },
     faceNeighbours: (key, face, level) => {
       const p = platOf(key);
-      return stamp(p, faceNeighbours(p, p.key, face, level));
+      return served(p, stamp(p, faceNeighbours(p, p.key, face, level)));
     },
     area2,
     area2Big,
@@ -274,7 +289,7 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
   const index: IndexOps = {
     query: (key, level, box, kinds) => {
       const p = platOf(key);
-      return stamp(p, queryOn(p, key, level, box, kinds));
+      return served(p, stamp(p, queryOn(p, key, level, box, kinds)));
     },
     pointLocate: geom.pointLocate,
     rebuildAtStageEnd: (key, district) => rebuildOn(platOf(key), district),
@@ -309,22 +324,22 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
       },
       query: (box, kinds) => {
         assertStamped(p, v);
-        return stamp(p, queryOn(p, k, level, box, kinds));
+        return served(p, stamp(p, queryOn(p, k, level, box, kinds)));
       },
       pointLocate: (at) => {
         assertStamped(p, v);
-        return stamp(p, locateOn(p, k, level, at));
+        return served(p, stamp(p, locateOn(p, k, level, at)));
       },
       neighbours: (face) => {
         assertStamped(p, v);
-        return stamp(p, faceNeighbours(p, k, face, level));
+        return served(p, stamp(p, faceNeighbours(p, k, face, level)));
       },
     };
     // The view's inline stamp keeps its shape; the side table carries the restore generation (C-0313 (1)).
-    return stamp(p, Object.freeze(v));
+    return served(p, stamp(p, Object.freeze(v)));
   };
 
-  const runTx = <T>(spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<Committed<T | KernelResult<unknown>[]>> => {
+  const runTx = <T>(spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): TxResult<Committed<T | KernelResult<unknown>[]>> => {
     if (fn !== undefined && spec.ops.length > 0) fail('a transaction supplies its ops or a callback, never both (§3.3 *Two op forms*)');
     const p = platOf(spec.key as ArenaKey);
     // Each declared op and the callback run with their overlay as this kernel's open transaction.
@@ -336,7 +351,7 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
     const call = fn === undefined ? undefined : (o: Overlay): KernelResult<T> => within(o, () => fn(o));
     const frame = { o: null as Overlay | null, stamped: [] as object[] };
     frames.push(frame);
-    let r: KernelResult<Committed<T | KernelResult<unknown>[]>> | undefined;
+    let r: TxResult<Committed<T | KernelResult<unknown>[]>> | undefined;
     try {
       r = txOn(p, ops.length === 0 ? spec : { ...spec, ops }, call, env);
     } finally {
@@ -355,6 +370,20 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
     return stamp(p, r);
   };
 
+  const dryRun = <T>(spec: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T> => {
+    const p = platOf(spec.key as ArenaKey);
+    const frame = { o: null as Overlay | null, stamped: [] as object[], dry: p };
+    frames.push(frame);
+    // Dead: the version did not move, but the slots read in the run are gone (as a rejected batch's values, in `runTx`).
+    const dead = { key: p.key, version: -1 };
+    try {
+      return stampWith(dead, dryRunOn(p, spec, (o) => within(o, () => fn(o)), env));
+    } finally {
+      frames.pop();
+      for (const v of frame.stamped) stampWith(dead, v);
+    }
+  };
+
   const kernel: Kernel = {
     plat: (key: PlatKey) => platOf(key),
     view,
@@ -362,6 +391,7 @@ export function createKernel(plats: ReadonlyMap<PlatKey, Plat>, options: KernelO
     geom,
     index,
     tx: runTx,
+    dryRun,
     rng: createRng,
     pool: notBuilt('M1', 'pool', 'the derivation pool\'s overlays and merge are M1\'s; pool size 0 runs in the generation worker (§3.3; §4b)'),
     assertCurrent: (value: unknown, key?: PlatKey) => {

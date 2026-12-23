@@ -368,6 +368,96 @@ function cell(): { p: Plat; before: ReturnType<typeof snapshot> } {
   return { p, before };
 }
 
+describe('S11 line 11: a rekey of one role of an entity leaves the entity\'s shape row where another of its roles passes', () => {
+  // A at L1 along y = 2000; e at (1000), (2000), (3000) on it, under `invisible` and under `kerb`: e's point (2000, 2000)
+  // stands on A's edge, guarded by (shape, e). The kerb is rekeyed to K.
+  const LONG: readonly XY[] = [[200, 2000], [3800, 2000]];
+  const E: readonly XY[] = [[1000, 2000], [2000, 2000], [3000, 2000]];
+  const AT: XY = E[1];
+  const both = (kerb: Level): Plat => {
+    const p = framed();
+    put(p, LONG, 'base:A', 1);
+    put(p, E, 'base:e', 2);
+    put(p, E, 'base:e', kerb, ['kerb']);
+    if (shapes(p, AT).length === 0) plant(p, 'base:e', [AT], 2);
+    expect(shapeRows(p)).toEqual(['base:e L2']);
+    return p;
+  };
+  /** The `shape` rows at (2000, 2000) as "entity L<level>", sorted. */
+  const shapeRows = (p: Plat): string[] => rowsOn(p, 'vertex', vertex(p, AT)).filter((r) => roleInfo(p.roles.kind[r]).name === 'shape').map((r) => `${idOf(p, p.roles.entity[r])} L${p.roles.level[r]}`).sort();
+  const rekeyed = (p: Plat, level: Level, role: string): void => {
+    commit(p, level, (o) => retypeEdges(o, { role, entity: 'base:e' }, [], [], { from: 'base:e', to: 'base:K' }), { rederivesFrom: 0 as never });
+    valid(p);
+  };
+
+  it('the kerb finer than the row: the L3 batch strips no L2 row — e keeps it, K has its own at L3', () => {
+    const p = both(3);
+    rekeyed(p, 3, 'kerb');
+    expect(shapeRows(p)).toEqual(['base:K L3', 'base:e L2']);
+  });
+
+  it('both roles at one level: e keeps the row, K has its own; K and then A removed: e\'s point stands as its own, flag and rows gone', () => {
+    const p = both(2);
+    rekeyed(p, 2, 'kerb');
+    expect(shapeRows(p)).toEqual(['base:K L2', 'base:e L2']);
+    drop(p, 'base:K', 2, 'kerb');
+    expect(shapeRows(p)).toEqual(['base:e L2']);
+    drop(p, 'base:A', 1);
+    expect(shapes(p, AT)).toEqual([]);
+    expect(gone(p, AT)).toBe(false);
+    expect(split(p, AT)).toBe(false);
+    // e's own three points stand, as e inserted alone (its vertices keep the Steiner flag of the edge they split)
+    expect(snapshot(p).digests).toBe(alone([[E, 'base:e', 2]]).digests);
+  });
+
+  it('a batch coarser than the chain it moves: K\'s row is of the chain\'s level, so it guards K\'s point when e and A go', () => {
+    const p = both(3);
+    rekeyed(p, 2, 'kerb');
+    expect(shapeRows(p)).toEqual(['base:K L3', 'base:e L2']);
+    drop(p, 'base:e', 2);
+    expect(shapeRows(p)).toEqual(['base:K L3']);
+    drop(p, 'base:A', 1);
+    const q = framed();
+    put(q, E, 'base:K', 3, ['kerb']);
+    expect(gone(p, AT)).toBe(false);
+    expect(snapshot(p).digests).toBe(snapshot(q).digests);
+  });
+
+  it('a point of the finer role alone, on the straight edge of the one rekeyed: K gets no row there', () => {
+    const p = framed();
+    put(p, LONG, 'base:A', 1);
+    put(p, [E[0], E[2]], 'base:e', 2);
+    put(p, E, 'base:e', 3, ['kerb']);
+    if (shapes(p, AT).length === 0) plant(p, 'base:e', [AT], 3);
+    expect(p.vertices.level[vertex(p, AT)]).toBe(3);
+    rekeyed(p, 2, ROLE);
+    expect(shapeRows(p)).toEqual(['base:e L3']);
+    drop(p, 'base:e', 3, 'kerb');
+    expect(gone(p, AT)).toBe(true);
+  });
+
+  it('a row of a level at which no other chain of e passes is not e\'s to keep: it moves, so an L3 batch refuses it (E_LEVEL)', () => {
+    // Such a row stands on no arena a stage makes (rule M1 strips it); planted here, it shows which rows the reading counts.
+    const p = framed();
+    put(p, LONG, 'base:A', 1);
+    put(p, [[2000, 1000], AT, [2000, 3000]], 'base:D', 2);
+    put(p, E, 'base:e', 3);
+    put(p, E, 'base:e', 3, ['kerb']);
+    if (shapes(p, AT).length > 0) return; // once insertChain writes the row (M0-a-05 S21) it stands at L3
+    plant(p, 'base:e', [AT], 2);
+    const before = state(p);
+    const r = tx(p, spec(3, { rederivesFrom: 0 as never }), (o) => retypeEdges(o, { role: 'kerb', entity: 'base:e' }, [], [], { from: 'base:e', to: 'base:K' }));
+    expect(!r.ok && `${r.code} ${r.detail}`).toBe('E_LEVEL an L3 batch strips no L2 row (§3.3: one level per transaction)');
+    expect(state(p)).toBe(before);
+  });
+
+  it('read in the row\'s level view: e stays on a finer role alone — the row moves with the coarser one, as before', () => {
+    const p = both(3);
+    rekeyed(p, 2, ROLE);
+    expect(shapeRows(p)).toEqual(['base:K L2']);
+  });
+});
+
 describe('S10 line 2: a shape row names no feature — it neither keeps a kernel pin nor drops one (§2.2 rule 3 (b))', () => {
   it('PIN-SHAPE: a pinned junction with a shape row beside it, the junction stripped — the pin goes, the row stays', () => {
     const p = guarded();

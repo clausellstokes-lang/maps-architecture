@@ -14,6 +14,11 @@
 //   (role, from) rows, knot rows and vertex roles to `to`, cutting each profile at the cut vertices and joining it
 //   where the moved edges meet `to`'s, renumbering each entity's knots from 0 in chain order, and returns both
 //   entities' new profiles (§2.2 rule 5, J-K23).
+// * What a cut or a join keeps (hardening round S11): every sample inside every edge that keeps its chain or joins another
+//   reads as before (`linear` within an interpolation's rounding). A stretch's ends count as route vertices in every route
+//   planned, though finer: they are promoted when the plan is written. A part whose chain order turns round has its knots
+//   read the other way (`readAlong`); each side of a join brings its own sample to it; where a moved edge already carries
+//   `to`'s row, one row stands for both and `to`'s profile holds there.
 // * setOwner(tx, faces, owner) re-owns faces of the batch's level and gives them the batch's stage rank (§2.2's
 //   `LevelFaces.stage`: "created or last re-owned").
 import {
@@ -44,7 +49,7 @@ import { err, ok, type KernelResult, type Warning } from '../num/index.js';
 import type { RoleRow } from '../arena/index.js';
 import type { ChainRef, EdgeSetRef, FaceRef, Id, Level, RoleName, StretchRef, VertexRef } from '../types/index.js';
 import { linesOfRuns, pairsOfKey, resolveStretch, runsOfPairs, type Span } from './chains.js';
-import { chainLevel, cutKnot, JOIN_TOLERANCE_CM, knotLines, profileOut, routeLines, sameValue, type AnyProfile, type KnotLine, type RouteLine } from './profile.js';
+import { chainLevel, cutKnot, JOIN_TOLERANCE_CM, jointKnots, knotLines, profileOut, sameValue, type AnyProfile, type KnotLine, type RouteLine } from './profile.js';
 import { recordLeftOf, rewriteRows, type AddRow } from './relevel.js';
 import { asOp, chargeTx, check, enterWriter, noteRole, overLimit, roleId, type OpenTx } from './state.js';
 import type { Conflict, Overlay, ProfileOut, ProfileValue, RemoveResult, RetypeResult } from './types.js';
@@ -107,6 +112,23 @@ function verticesOf(p: Plat, pairs: Iterable<number>): Set<VertexId> {
 
 // ---- planning a profile over the chains a writer leaves ----------------------------------------------------------
 
+/** The chain a set of edges forms: its runs, and each run's route at the chain's level. */
+interface Routes {
+  readonly runs: readonly HalfEdgeId[][];
+  readonly lines: readonly RouteLine[];
+}
+
+/** A profile as the batch found it: its chain's routes and, per run, its knots on them. */
+interface Found extends Routes {
+  readonly kls: readonly KnotLine[];
+}
+
+/** The routes of edge pairs at `level` (`ends`: a cut's two ends, route vertices though finer; chains.ts `linesOfRuns`). */
+function routesOf(p: Plat, pairs: readonly number[], level: Level, ends: readonly VertexId[]): Routes {
+  const runs = runsOfPairs(p, pairs);
+  return { runs, lines: linesOfRuns(p, runs, level, ends) };
+}
+
 /** A knot a plan places: on a vertex, with its value. */
 interface Placed {
   readonly vertex: VertexId;
@@ -114,10 +136,10 @@ interface Placed {
 }
 
 /** The sample of the old profile at a vertex of the old chain: the value a cut knot there carries (§2.2 rule 5). */
-function sampleAtVertex(lines: readonly RouteLine[], kls: readonly KnotLine[], v: VertexId): ProfileValue {
-  for (let i = 0; i < lines.length; i++) {
-    const k = lines[i].vertices.indexOf(v);
-    if (k >= 0) return cutKnot(kls[i], lines[i].pos[k]);
+function sampleAtVertex(old: Found, v: VertexId): ProfileValue {
+  for (let i = 0; i < old.lines.length; i++) {
+    const k = old.lines[i].vertices.indexOf(v);
+    if (k >= 0) return cutKnot(old.kls[i], old.lines[i].pos[k]);
   }
   return check(false, 'a cut vertex lies on the own-level route of the chain it cuts') as never;
 }
@@ -145,9 +167,9 @@ function assemble(lines: readonly RouteLine[], at: ReadonlyMap<VertexId, readonl
   for (const ln of lines) {
     const ks: { vertex: VertexId; pos: number; value: ProfileValue; join: boolean }[] = [];
     ln.vertices.forEach((v, i) => {
-      const merged: ProfileValue[] = [];
-      for (const x of at.get(v) ?? []) if (merged.length === 0 || !sameValue(merged[merged.length - 1], x)) merged.push(x);
-      for (const x of merged) ks.push({ vertex: v, pos: ln.pos[i], value: x, join: joins.has(v) && merged.length === 1 });
+      const all = (at.get(v) ?? []).map((value) => ({ value }));
+      const merged = joins.has(v) ? jointKnots(all) : all.filter((x, k) => k === 0 || !sameValue(all[k - 1].value, x.value));
+      for (const x of merged) ks.push({ vertex: v, pos: ln.pos[i], value: x.value, join: joins.has(v) && merged.length === 1 });
     });
     const keep = ks.map(() => true);
     ks.forEach((k, i) => {
@@ -205,12 +227,12 @@ function knotRewrite(p: Plat, knotRole: number, entity: Id, placed: readonly Pla
  * The constant a part takes as a scalar (§2.2 rule 5): when it lies wholly before the first or after the last knot of
  * its open run (no knot strictly inside it), that knot's value; else null.
  */
-function scalarOfPart(lines: readonly RouteLine[], kls: readonly KnotLine[], part: readonly VertexId[]): ProfileValue | null {
-  for (let i = 0; i < lines.length; i++) {
-    const ln = lines[i];
+function scalarOfPart(old: Found, part: readonly VertexId[]): ProfileValue | null {
+  for (let i = 0; i < old.lines.length; i++) {
+    const ln = old.lines[i];
     const idx = part.map((v) => ln.vertices.indexOf(v)).filter((k) => k >= 0);
     if (idx.length === 0) continue;
-    const ks = kls[i].knots;
+    const ks = old.kls[i].knots;
     if (ln.closed || ks.length === 0) return null;
     const ps = idx.map((k) => ln.pos[k]);
     const s0 = Math.min(...ps);
@@ -222,29 +244,80 @@ function scalarOfPart(lines: readonly RouteLine[], kls: readonly KnotLine[], par
   return null;
 }
 
+/** A profile's knots over the part(s) an entity keeps, by vertex along the OLD chain; or the constant they all read. */
+interface Part {
+  readonly at: Map<VertexId, ProfileValue[]>;
+  readonly scalar: ProfileValue | null;
+}
+
 /**
- * One entity's profile over the part(s) it keeps (`lines`), from the old profile (`oldLines`, `kls`): its knots on the
- * kept vertices, a cut knot at each cut vertex the parts reach (a knot standing there is kept, and copied where the
- * other part takes it too), extra knots (`extra`, a join's other side), or — every part lying wholly before the first or
- * after the last knot — the constant as a scalar.
+ * One entity's profile over the part(s) it keeps (`lines`), from the profile the batch found: its knots on the kept
+ * vertices, a cut knot at each cut vertex the parts reach (a knot standing there is kept, and copied where the other part
+ * takes it too), or — every part lying wholly before the first or after the last knot, all at one constant — that constant
+ * as a scalar. Two parts at two constants take their cut knots, as any other cut does.
  */
-function planPart(
-  lines: readonly RouteLine[],
-  oldLines: readonly RouteLine[],
-  kls: readonly KnotLine[],
-  keepVertex: (v: VertexId) => boolean,
-  cuts: Iterable<VertexId>,
-): { at: Map<VertexId, ProfileValue[]>; scalar: ProfileValue | null } {
-  const old = knotsByVertex(kls);
+function planPart(lines: readonly RouteLine[], old: Found, keepVertex: (v: VertexId) => boolean, cuts: Iterable<VertexId>): Part {
   const at = new Map<VertexId, ProfileValue[]>();
-  for (const [v, vals] of old) if (keepVertex(v)) at.set(v, vals.slice());
-  const scalars = lines.map((ln) => (ln.vertices.some((v) => at.has(v)) ? null : scalarOfPart(oldLines, kls, ln.vertices)));
-  if (lines.length > 0 && scalars.every((s) => s !== null)) return { at: new Map(), scalar: scalars[0] };
+  for (const [v, vals] of knotsByVertex(old.kls)) if (keepVertex(v)) at.set(v, vals.slice());
+  const scalars = lines.map((ln) => (ln.vertices.some((v) => at.has(v)) ? null : scalarOfPart(old, ln.vertices)));
+  const one = scalars.length > 0 ? scalars[0] : null;
+  if (one !== null && scalars.every((s) => s !== null && sameValue(s, one))) return { at: new Map(), scalar: one };
   for (const c of cuts) {
     if (at.has(c) || !lines.some((ln) => ln.vertices.includes(c))) continue;
-    at.set(c, [sampleAtVertex(oldLines, kls, c)]);
+    at.set(c, [sampleAtVertex(old, c)]);
   }
   return { at, scalar: null };
+}
+
+/** The value a `step` profile holds just before arc position `s`: the last knot's before it (§2.2 rule 5). */
+function heldBefore(line: KnotLine, s: number): ProfileValue {
+  const ks = line.knots;
+  let last = line.closed ? ks[ks.length - 1].value : ks[0].value;
+  for (const k of ks) if (k.pos < s) last = k.value;
+  return last;
+}
+
+/**
+ * A side's knots (`at`, each vertex's in the order of the chain the batch found, `old`) read along the chain the write
+ * leaves (`now`), of which `side` are the side's own edges. An open run goes from its lower (y, x) end and a ring
+ * counter-clockwise, so a part cut from a chain, or a chain joined to another, may run against the chain it was. There:
+ *   - `linear`: a vertex's knots change places (a step of two ordinals);
+ *   - `step`: each knot's vertex takes the value held on the side the new order puts after it, and the part's first vertex
+ *     takes the value held beside it, knot or not.
+ * Decided run by run on the FINAL chain, edge by edge: a half-edge of the new run whose twin is of the old run. No knot is
+ * dropped here. A side with no knot (a scalar part) has nothing to turn.
+ */
+function readAlong(p: Plat, at: ReadonlyMap<VertexId, ProfileValue[]>, old: Found, side: ReadonlySet<number>, now: Routes): Map<VertexId, ProfileValue[]> {
+  const out = new Map(at);
+  if (at.size === 0) return out;
+  const O = p.halfEdges.origin;
+  old.runs.forEach((was, i) => {
+    const line = old.kls[i];
+    if (line.knots.length === 0) return;
+    const inOld = new Set(was);
+    const turned = (h: HalfEdgeId): boolean => side.has(h >> 1) && inOld.has(h ^ 1);
+    for (const run of now.runs) {
+      const closed = O[run[0]] === dest(p, run[run.length - 1]);
+      const vs = new Set<VertexId>();
+      const first = new Set<VertexId>();
+      run.forEach((h, k) => {
+        if (!turned(h)) return;
+        vs.add(O[h]).add(dest(p, h));
+        if (k > 0 ? !turned(run[k - 1]) : !closed || !turned(run[run.length - 1])) first.add(O[h]);
+      });
+      for (const v of vs) {
+        const k = old.lines[i].vertices.indexOf(v);
+        if (k < 0) continue; // finer than the chain
+        const had = at.get(v);
+        if (line.interp === 'step') {
+          if (had !== undefined || first.has(v)) out.set(v, [heldBefore(line, old.lines[i].pos[k])]);
+        } else if (had !== undefined) {
+          out.set(v, had.slice().reverse());
+        }
+      }
+    }
+  });
+  return out;
 }
 
 // ---- removeEdges -----------------------------------------------------------------------------------------------------
@@ -311,20 +384,22 @@ function removeEdgesIn(o: Overlay, ref: ChainRef | EdgeSetRef | StretchRef | Ver
     check(profiles.some((x) => roleId(x.knotRole) === kr), `removeEdges on a profiled chain needs its ${roleInfo(kr).name} profile (C-0185 (9))`);
   }
   const restPairs = oldPairs.filter((e) => !stretchPairs.has(e));
-  const oldLines = routeLines(p, ref.chain, t.key);
-  const newLines = linesOfRuns(p, runsOfPairs(p, restPairs), n);
+  const ends = [span.from, span.to];
+  const old = routesOf(p, oldPairs, n, ends);
+  const rest = routesOf(p, restPairs, n, ends);
+  const restSet = new Set(restPairs);
   const keptVs = verticesOf(p, restPairs);
   const add: AddRow[] = [];
   const result: { knotRole: RoleName; value?: ProfileOut }[] = [];
   for (const prof of profiles) {
     const kr = roleId(prof.knotRole);
-    const kls = knotLines(p, prof, ref.chain.entity, oldLines);
-    const plan = planPart(newLines, oldLines, kls, (v) => keptVs.has(v) && !interior.has(v), [span.from, span.to]);
-    const placed = plan.scalar !== null ? [] : assemble(newLines, plan.at, new Set(), prof.interp);
+    const found: Found = { ...old, kls: knotLines(p, prof, ref.chain.entity, old.lines) };
+    const plan = planPart(rest.lines, found, (v) => keptVs.has(v) && !interior.has(v), ends);
+    const placed = plan.scalar !== null ? [] : assemble(rest.lines, readAlong(p, plan.at, found, restSet, rest), new Set(), prof.interp);
     const rw = knotRewrite(p, kr, ref.chain.entity, placed, t.level);
     for (const r of rw.strip) strip.add(r);
     add.push(...rw.add);
-    result.push(newLines.length === 0 ? { knotRole: prof.knotRole } : { knotRole: prof.knotRole, value: profileOut(prof.knotRole, prof.interp, placed.map((k) => k.value), plan.scalar) });
+    result.push(rest.lines.length === 0 ? { knotRole: prof.knotRole } : { knotRole: prof.knotRole, value: profileOut(prof.knotRole, prof.interp, placed.map((k) => k.value), plan.scalar) });
   }
   if (t.work.total > t.workLimit) return overLimit(t);
   // Writes: the ends promoted to the chain's level (W_PROMOTED; their split flags cleared), then the rows.
@@ -358,6 +433,14 @@ function promoteEnds(t: OpenTx, span: Span, n: Level, warnings: Warning[]): void
  * renumbered from 0 in chain order; returns both entities' new profiles (a scalar where a part has no knot left;
  * `from` absent where `from` keeps no edge). Refusals write nothing: E_DEGENERATE `stretch`, E_LEVEL, E_KEPT,
  * E_WORK_LIMIT.
+ *
+ * A JOIN. The two chains are of one level: a `to` whose (role, to) rows are of another level than the ref's chain is
+ * E_LEVEL. Where a moved edge already carries (role, to), one row stands for both, and on that shared stretch `to`'s
+ * profile holds: `from`'s knots go but where `from` runs on. At a vertex where an edge `to` did not have meets one it had,
+ * each side with no knot there brings its own sample — the constant before its first knot or after its last one ends at
+ * the join —, the side that enters the vertex first, and the join rule drops a knot that changes nothing. Every other
+ * knot of `to` stays. A SIDE WHOSE PROFILE IS A SCALAR IS NOT SEEN HERE (it has no knot, and the kernel holds no record):
+ * where the other side is profiled, the caller first gives it a knot carrying its constant and hands that profile in.
  */
 export function retypeEdges(
   o: Overlay,
@@ -426,16 +509,26 @@ function retypeEdgesIn(
     for (const e of pairs) check(fromPairs.includes(e), 'every edge rekey moves carries the ref\'s (role, from) row');
     const hTo = handleOf(p, rekey.to);
     const toPairs = hTo < 0 ? [] : [...new Set(rowsOfKey(p, role, hTo, 0).map((r) => rowElement(p, r)))];
+    if (toPairs.length > 0) {
+      const m = chainLevel(p, { role: chain.role, entity: rekey.to });
+      if (m !== n) return err('E_LEVEL', `a rekey joins chains of one level: (${chain.role}, ${rekey.from}) is L${n}, (${chain.role}, ${rekey.to}) L${m} (§3.4)`);
+    }
+    const toSet = new Set(toPairs);
     const restPairs = fromPairs.filter((e) => !pairSet.has(e));
+    // The edges `to` gains: a moved edge that already carries `to`'s row is `to`'s, and its profile holds there.
+    const gained = pairs.filter((e) => !toSet.has(e));
+    const gainedSet = new Set(gained);
     const movedVs = verticesOf(p, pairs);
+    const gainedVs = verticesOf(p, gained);
     const restVs = verticesOf(p, restPairs);
     const toVs = verticesOf(p, toPairs);
     const cuts = [...movedVs].filter((v) => restVs.has(v));
-    const joins = new Set<VertexId>([...movedVs].filter((v) => toVs.has(v)));
-    // The moved rows: (role, from) → (role, to), each at its own level.
+    const joins = new Set<VertexId>([...gainedVs].filter((v) => toVs.has(v)));
+    // The moved rows: (role, from) → (role, to), each at its own level; on an edge the two chains share one row stands.
     for (const r of fromRows) {
       if (!pairSet.has(rowElement(p, r))) continue;
       strip.add(r);
+      if (!gainedSet.has(rowElement(p, r))) continue;
       adds.push({ element: 2 * rowElement(p, r), role, entity: rekey.to, ordinal: 0, level: R.level[r] as Level });
     }
     // Vertex roles of `from` on the moved part's vertices other than the cut vertices (knot rows go by the profiles).
@@ -444,9 +537,20 @@ function retypeEdgesIn(
       if (cutSet.has(v)) continue;
       for (const r of rowsOn(p, 'vertex', v)) {
         if (R.entity[r] !== hFrom || roleInfo(R.kind[r]).knot) continue;
+        if (R.kind[r] === roleId('shape')) {
+          // The row is the entity's, not the role's: it stays where another chain of `from` still passes the vertex (read
+          // in the row's level view), and `to` gets one of its own at the moved chain's level where the vertex is one of
+          // that chain's route, the settlement stripping what guards nothing. A row `to` already holds there (its own point
+          // where the two chains cross) stands for its own.
+          const m = R.level[r];
+          const passes = outgoing(p, v).filter((h) => T.level[h >> 1] <= m && rowsOn(p, 'edge', h).some((q) => R.entity[q] === hFrom && R.level[q] <= m && !strip.has(q))).length >= 2;
+          if (!passes) strip.add(r);
+          else if (p.vertices.level[v] > n) continue;
+          if (hTo >= 0 && rowsOfKey(p, R.kind[r], hTo, 0).some((q) => rowElement(p, q) === v)) continue;
+          adds.push({ element: v, role: R.kind[r], entity: rekey.to, ordinal: R.ordinal[r], level: passes ? n : (R.level[r] as Level) });
+          continue;
+        }
         strip.add(r);
-        // A `shape` row `to` already holds there (its own point where the two chains cross) stands for both.
-        if (R.kind[r] === roleId('shape') && hTo >= 0 && rowsOfKey(p, R.kind[r], hTo, 0).some((q) => rowElement(p, q) === v)) continue;
         adds.push({ element: v, role: R.kind[r], entity: rekey.to, ordinal: R.ordinal[r], level: R.level[r] as Level });
       }
     }
@@ -460,18 +564,19 @@ function retypeEdgesIn(
     for (const kr of [...knotRolesOn(p, verticesOf(p, fromPairs), hFrom), ...knotRolesOn(p, toVs, hTo)]) {
       check(given.includes(kr), `rekey across a profiled chain needs its ${roleInfo(kr).name} profiles (§3.4)`);
     }
-    const fromLines = routeLines(p, chain, t.key);
-    const toLines = toPairs.length === 0 ? [] : routeLines(p, { role: chain.role, entity: rekey.to }, t.key);
-    const newFromLines = linesOfRuns(p, runsOfPairs(p, restPairs), n);
-    const newToRuns = runsOfPairs(p, [...toPairs, ...pairs]);
-    const newToLines = linesOfRuns(p, newToRuns, n);
-    const movedLines = linesOfRuns(p, runsOfPairs(p, pairs), n);
+    const ends = span === null ? [] : [span.from, span.to];
+    const oldFrom = routesOf(p, fromPairs, n, ends);
+    const oldTo = routesOf(p, toPairs, n, ends);
+    const newFrom = routesOf(p, restPairs, n, ends);
+    const newTo = routesOf(p, [...toPairs, ...gained], n, ends);
+    const gainedLines = routesOf(p, gained, n, ends).lines;
+    const restSet = new Set(restPairs);
     // At a join vertex the side whose edge enters it along the new `to` chain comes first in chain order.
     const enteredByMoved = (v: VertexId): boolean => {
-      for (const run of newToRuns) {
+      for (const run of newTo.runs) {
         const closed = T.origin[run[0]] === dest(p, run[run.length - 1]);
         for (let i = 0; i < run.length; i++) {
-          if (dest(p, run[i]) === v && (i + 1 < run.length || closed)) return pairSet.has(run[i] >> 1);
+          if (dest(p, run[i]) === v && (i + 1 < run.length || closed)) return gainedSet.has(run[i] >> 1);
         }
       }
       return false;
@@ -480,30 +585,43 @@ function retypeEdgesIn(
       const any = (pr.from ?? pr.to) as AnyProfile;
       const kr = roleId(any.knotRole);
       const interp = any.interp;
-      const fromKls = pr.from === undefined ? null : knotLines(p, pr.from, chain.entity, fromLines);
-      const toKls = pr.to === undefined || toLines.length === 0 ? null : knotLines(p, pr.to, rekey.to, toLines);
-      // The from-entity's remaining part, and the part it hands over.
-      const rest = fromKls === null ? null : planPart(newFromLines, fromLines, fromKls, (v) => restVs.has(v), cuts);
-      const moved = fromKls === null ? null : planPart(movedLines, fromLines, fromKls, (v) => movedVs.has(v), cuts);
-      // The `to` chain after the move: its own knots and the moved part's, both at a join vertex.
-      const toAt = toKls === null ? new Map<VertexId, ProfileValue[]>() : knotsByVertex(toKls);
+      const from: Found | null = pr.from === undefined ? null : { ...oldFrom, kls: knotLines(p, pr.from, chain.entity, oldFrom.lines) };
+      const to: Found | null = pr.to === undefined || toPairs.length === 0 ? null : { ...oldTo, kls: knotLines(p, pr.to, rekey.to, oldTo.lines) };
+      // The from-entity's remaining part, and the part `to` gains.
+      const rest = from === null ? null : planPart(newFrom.lines, from, (v) => restVs.has(v), cuts);
+      const moved = from === null ? null : planPart(gainedLines, from, (v) => gainedVs.has(v), [...cuts, ...joins]);
+      // The `to` chain after the move: its own knots and the moved part's, each side's sample at a join.
+      const toAt = to === null ? new Map<VertexId, ProfileValue[]>() : knotsByVertex(to.kls);
       const movedAt = moved === null ? new Map<VertexId, ProfileValue[]>() : moved.at;
+      if (to !== null && moved !== null) {
+        if (moved.scalar !== null) {
+          // A part at one constant takes it at its joins (one that meets no edge of `to`: at its first vertex).
+          for (const ln of gainedLines) {
+            const met = ln.vertices.filter((v) => joins.has(v));
+            for (const v of met.length > 0 ? met : [ln.vertices[0]]) movedAt.set(v, [moved.scalar]);
+          }
+        }
+        for (const v of joins) if (!toAt.has(v)) toAt.set(v, [sampleAtVertex(to, v)]);
+      }
+      const ofTo = to === null ? toAt : readAlong(p, toAt, to, toSet, newTo);
+      const ofMoved = from === null ? movedAt : readAlong(p, movedAt, from, gainedSet, newTo);
       const newToAt = new Map<VertexId, ProfileValue[]>();
-      for (const v of new Set<VertexId>([...toAt.keys(), ...movedAt.keys()])) {
-        const a = toAt.get(v) ?? [];
-        const b = movedAt.get(v) ?? [];
+      for (const v of new Set<VertexId>([...ofTo.keys(), ...ofMoved.keys()])) {
+        const a = ofTo.get(v) ?? [];
+        const b = ofMoved.get(v) ?? [];
         newToAt.set(v, joins.has(v) && enteredByMoved(v) ? [...b, ...a] : [...a, ...b]);
       }
-      const toPlaced = assemble(newToLines, newToAt, joins, interp);
-      const restPlaced = rest === null || rest.scalar !== null ? [] : assemble(newFromLines, rest.at, new Set(), interp);
+      const toPlaced = assemble(newTo.lines, newToAt, joins, interp);
+      const restPlaced = rest === null || rest.scalar !== null ? [] : assemble(newFrom.lines, readAlong(p, rest.at, from as Found, restSet, newFrom), new Set(), interp);
       const rwFrom = knotRewrite(p, kr, chain.entity, restPlaced, t.level);
       const rwTo = knotRewrite(p, kr, rekey.to, toPlaced, t.level);
       for (const r of [...rwFrom.strip, ...rwTo.strip]) strip.add(r);
       adds.push(...rwFrom.add, ...rwTo.add);
-      const toScalar = toPlaced.length > 0 ? null : (moved?.scalar ?? constantOf(pr.to) ?? constantOf(pr.from));
+      const toScalar = toPlaced.length > 0 ? null : (moved?.scalar ?? constantOf(pr.to) ?? (gained.length > 0 ? constantOf(pr.from) : null));
+      // `to` gains no edge and its profile was not handed in: `from`'s says nothing of it.
       check(toPlaced.length > 0 || toScalar !== null, 'a part with no knot takes the constant of its profile');
       const toOut = profileOut(any.knotRole, interp, toPlaced.map((k) => k.value), toScalar);
-      if (pr.from === undefined || newFromLines.length === 0) {
+      if (pr.from === undefined || restPairs.length === 0) {
         result.push({ knotRole: any.knotRole, to: toOut });
       } else {
         const fromScalar = restPlaced.length > 0 ? null : (rest?.scalar ?? constantOf(pr.from));

@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { faceKey, idOf, roleIdOf, rowsOn, VERTEX_SPLIT, VERTEX_STEINER } from '../../src/arena/index.js';
 import { insertChain, splitThrough } from '../../src/insert/index.js';
-import { clearFiner, removeEdges, retypeEdges, routeLines, setOwner, tx } from '../../src/tx/index.js';
+import type { KernelResult } from '../../src/num/index.js';
+import { clearFiner, removeEdges, retypeEdges, routeLines, setOwner, tx, type RemoveResult, type RetypeResult } from '../../src/tx/index.js';
 import type { Level, StageId } from '../../src/types/index.js';
 import { between, commit, degreeAt, edgeRows, framed, healthy, must, pt, readable, S4, S8, S10, spec, state, vertexAtPoint } from './support.js';
 
@@ -443,7 +444,7 @@ describe('§2.2 rule 3 (a) + rule 2, C-0185 (3): an edge demoted to a level whos
       for (const how of ['removeEdges', 'retypeEdges remove'] as const) {
         it(`an L1 way carrying an L${lv} ${role} row, ${cross ? 'crossing the frame' : 'dangling'}: ${how} commits a valid arena`, () => {
           const p = carried(cross, lv, role);
-          const r = tx(p, spec(1), (o) => (how === 'removeEdges'
+          const r = tx(p, spec(1), (o): KernelResult<RemoveResult | RetypeResult> => (how === 'removeEdges'
             ? removeEdges(o, { role: 'way', entity: 'w:1' })
             : retypeEdges(o, { role: 'way', entity: 'w:1' }, [], ['way'])));
           expect(r.ok).toBe(true);
