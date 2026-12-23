@@ -77,6 +77,12 @@
   },
   {
    "place": "this",
+   "old": "M0-c-04 S9 ITSELF, not the session, takes 'reoffset' out of the `ladder` of growth/mainRoads.ts and `costField` out of growth/boundary.ts (two option types, two calls);",
+   "new": "the session's patches (docs/validation/read-wall-switch-2026-12-23/seams.md) take `costField` out of growth/boundary.ts before this round and 'reoffset' out of the `ladder` of growth/mainRoads.ts in the same commit with it, not M0-c-04 S9;",
+   "why": "The brief of part 2 gives both edits to the managing seat; c04-s9.json changes the other side."
+  },
+  {
+   "place": "this",
    "old": "else the built row 'union_simplify' is reached by nothing (coverage.test.ts, rungs-river.test.ts, rungs-route.test.ts `RIVER_BASE`);",
    "new": "else the built row 'union_simplify' is reached by nothing (coverage.test.ts, rungs-river.test.ts, rungs-route.test.ts `RIVER_BASE`); that case is written and holds before and after this round (seams-2, 'a bent slot'); six more fixtures of that folder stand on named towns that the one change moves and need new seeds: cut/antenna, growth/re-propose, route/another-site, route/slope, route/unserved, work/route-s4, and plain.test.ts's list;",
    "why": "Run on the joint tree: these are red for the moved towns, not for the rung."

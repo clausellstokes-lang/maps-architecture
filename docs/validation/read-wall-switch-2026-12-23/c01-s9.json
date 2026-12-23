@@ -1,0 +1,63 @@
+{
+ "ready": true,
+ "why": "ready with these edits",
+ "reads": "wip/child-river-towns @ 0e6da19c",
+ "edits": [
+  {
+   "place": "lines[0].required_change",
+   "old": "byte-identical on the same field. MUTANTS:",
+   "new": "byte-identical on the same field, ALSO WHEN IT IS ASKED AFTER A ROUNDED ONE AT THE SAME THRESHOLD, and the other way about. THE ONE REMEMBERED SELECTION: since 62cc35a8 `selectionOf` keeps a field's last selection (`LAST`) and hands it out again where the threshold and the clear rings are the same; with this line its key gains the rounding (the reach, the held nodes by identity, first or later) and with LINE 4 `spanReachCm`. MUTANTS: the memory's key without the rounding;",
+   "why": "The memory landed after the tree this entry and its prototype were written on; the text does not name it. A plain set asked after a rounded one, or the reverse, gets the wrong edge."
+  },
+  {
+   "place": "lines[0].required_change",
+   "old": "`LevelSetOptions` gains an optional `round` (the reach and the held nodes)",
+   "new": "`LevelSetOptions` gains an optional `round` (`reachCm`, `keep`, `first`: the reach, the held nodes, whether this is the first walled stage)",
+   "why": "`roundSelection` needs `first`, and a later stage uses the same option; `levelSet` cannot tell them apart. The names are rounded.ts's."
+  },
+  {
+   "place": "lines[2].required_change",
+   "old": "the `gate:<n>` destination's `at` the same point.",
+   "new": "the `gate:<n>` destination's `at` the same point. `bearingCdeg` stays: it is the route's, not the place's.",
+   "why": "Three records carry it beside `at`; the text is silent."
+  },
+  {
+   "place": "this",
+   "old": "TWO SEAMS, laid by the session before the leg: walls.json's cell `trace.edgeReachM` = 150 (the table is M0-s-02's), and pipeline/base.ts handing S4 the slice with the moved gates (M0-x-04's; LINE 3).",
+   "new": "TWO SEAMS, laid by the session before the leg (seams-1 of docs/validation/read-wall-switch-2026-12-23/): walls.json's cell `trace.edgeReachM` = 150 (the table is M0-s-02's), and pipeline/base.ts handing S4 `S3Commit.slice` (M0-x-04's; LINE 3).",
+   "why": "One name for one thing in all entries."
+  },
+  {
+   "place": "this",
+   "old": "packages/layout/src/fixtures/ and packages/layout/test/siting/. WHAT IT IS NOT:",
+   "new": "packages/layout/src/fixtures/ and packages/layout/test/siting/. BY ITSELF THIS LEG LEAVES RED TESTS OF OTHER ITEMS THAT HOLD NAMED TOWNS: M0-c-04 S9's list and, in packages/testkit/test/ladders/, cut/antenna, growth/re-propose, the four of rungs-route.test.ts and plain.test.ts: the session's. WHAT IT IS NOT:",
+   "why": "No entry names testkit; run on the joint tree."
+  }
+ ],
+ "findings": [
+  {
+   "grade": "should",
+   "text": "The remembered selection of levelset.ts (62cc35a8, session batch s5-speed-1) is unknown to the entry. Within one town's run today no field is asked both ways, so no wrong map is shown; the pin 'byte-identical on the same field' would find it only if asked in that order. Class 2."
+  },
+  {
+   "grade": "note",
+   "text": "FQ's replacements for this entry stand, each in its place, and mean what S10 says. S10's seam paragraph says a little more in (iii) and (v); no contradiction."
+  },
+  {
+   "grade": "note",
+   "text": "`gatesOnBoundary` and `marchingRings` must round the crossing by the same `latticeAt` of the same expression, or a gate is no vertex of the contour; the pin 'each gate of boundaryOf is a vertex of the contour' holds it."
+  },
+  {
+   "grade": "note",
+   "text": "A gate moved by LINE 3 whose point stands exactly on a node of its route: 'the lower index' decides, and `routeIndex` then names the node inside; S4 reads four nodes to each side of it, enough."
+  }
+ ],
+ "ran": [
+  "every named symbol and test file looked up in the tree at a5db35e3: all there but the two new names (layCourse, spanReachCm)",
+  "the joint tree: seams.md (moved gates on both their ways, 5 towns)"
+ ],
+ "not_ran": [
+  "its pins and mutants: no code of it",
+  "the refusal census"
+ ]
+}
