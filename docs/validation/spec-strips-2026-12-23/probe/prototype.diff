@@ -1,8 +1,30 @@
 diff --git a/plat/packages/layout/src/enceinte/strips.ts b/plat/packages/layout/src/enceinte/strips.ts
-index af83e4a7..4db49aec 100644
+index af83e4a7..702badd4 100644
 --- a/plat/packages/layout/src/enceinte/strips.ts
 +++ b/plat/packages/layout/src/enceinte/strips.ts
-@@ -456,6 +456,13 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+@@ -289,10 +289,10 @@ function ringKey(ring: readonly XY[]): string {
+ }
+ 
+ /** The run of the arena's way chain through the vertex at q (the first way, in arena order, one of whose runs passes it). */
+-function wayThrough(k: Kernel, key: PlatKey, q: XY): XY[] | null {
++export function wayThrough(k: Kernel, key: PlatKey, q: XY): XY[] | null {
+   for (const w of arenaWays(k, key)) {
+     for (const run of runPoints(k, key, { role: 'way', entity: w })) {
+-      if (run.some((r) => r.x === q.x && r.y === q.y)) return run;
++      if (run.some((r, i) => i > 0 && i + 1 < run.length && r.x === q.x && r.y === q.y)) return run;
+     }
+   }
+   return null;
+@@ -423,6 +423,8 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+       regions.push([[...s.ring]]);
+       continue;
+     }
++    // LINE 8: one road through several gates is one corridor
++    if ([...corridors.values()].some((x) => x.stop.path.length === s.path.length && x.stop.path.every((u, i) => u.x === s.path[i].x && u.y === s.path[i].y))) continue;
+     const c = corridorRings(s);
+     if (!c.ok) return err(c.code, c.detail);
+     corridors.set(regions.length, { stop: s, rings: c.value });
+@@ -456,6 +458,13 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
      if (!intrudes(x, trace, widths, regions, opts.frame)) continue;
      const c = corridorRings(x);
      if (!c.ok) return err(c.code, c.detail);
@@ -16,7 +38,19 @@ index af83e4a7..4db49aec 100644
      corridors.set(regions.length, { stop: x, rings: c.value });
      regions.push(c.value);
    }
-@@ -794,6 +801,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+@@ -588,7 +597,10 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+       for (const t of caps[i]) {
+         const T = lat(t);
+         if (used.has(keyOf(T))) continue;
+-        const F = toFrame(T, outwardOf(c.stop.path, T), opts.frame);
++        // LINE 8: a road read from the arena may run either way
++        let d = outwardOf(c.stop.path, T);
++        if (inside(trace, { x: t.x + d.x * 100, y: t.y + d.y * 100 })) d = { x: -d.x, y: -d.y };
++        const F = toFrame(T, d, opts.frame);
+         if (F !== null && d2(T, F) <= reach * reach && d2(T, F) >= 1) borderCaps.push({ points: [T, lat(F)], closed: false });
+       }
+     }
+@@ -794,6 +806,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
        faces,
        lines: { inner: innerChains.map((c) => c.points), outer: [...outerChains.map((c) => c.points), ...borderCaps.map((c) => c.points), ...freePieces.map((c) => c.points)] },
        widthsCm: widths,
@@ -24,7 +58,7 @@ index af83e4a7..4db49aec 100644
      },
      warnings: committed.warnings,
    };
-@@ -849,6 +857,38 @@ export function localStretches(k: Kernel, key: PlatKey, way: Pick<Way, 'id' | 'w
+@@ -849,6 +862,38 @@ export function localStretches(k: Kernel, key: PlatKey, way: Pick<Way, 'id' | 'w
    return out;
  }
  
@@ -33,7 +67,7 @@ index af83e4a7..4db49aec 100644
 + * as its edges and its length (cm), the longest first. A strip's boundary holds none; what is left by right is a tip
 + * where the line meets a corridor at so sharp an angle that the insertion lays its two sides on one edge.
 + */
-+export function looseSetback(k: Kernel, key: PlatKey, entity: Id): { edges: (readonly [LatticePoint, LatticePoint])[]; lengthCm: number }[] {
++function looseSetback(k: Kernel, key: PlatKey, entity: Id): { edges: (readonly [LatticePoint, LatticePoint])[]; lengthCm: number }[] {
 +  const view = k.view(key, 1);
 +  const sideKey = (a: XY, b: XY): string => `${keyOf(a)};${keyOf(b)}`;
 +  // Each side of each L1 face, as its ring walks it: an edge with one face on both sides is walked both ways by one face.
@@ -74,8 +108,39 @@ index fc10b06c..99a1dbea 100644
 +  /** The setback line that bounds nothing, run by run, the longest first (Q280). */
 +  readonly loose: readonly { readonly edges: readonly (readonly [LatticePoint, LatticePoint])[]; readonly lengthCm: number }[];
  }
+diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
+index 31f3a312..71a64c4c 100644
+--- a/plat/packages/layout/src/growth/boundary.ts
++++ b/plat/packages/layout/src/growth/boundary.ts
+@@ -50,7 +50,7 @@ import {
+ import type { ChainRef, Enceinte, Gate, GateSite, Id, Reservation, WaterSet, Way } from '@plat/model';
+ import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, type S3Commit } from '../enceinte/commit.js';
+ import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
+-import { layStrips, stripWidths, traceLine } from '../enceinte/strips.js';
++import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strips.js';
+ import { baseEnceinte, l1Spec } from '../enceinte/trace.js';
+ import type { CostField, StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
+ import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
+@@ -592,7 +592,7 @@ export function traceStage(
+     if (!s.ok) return err(s.code, `S5a's strips: ${s.detail}`);
+     return wetSetback(kernel, arena, t.enceinte.id, rings);
+   }, "S5a's strips");
+-  const strips = layStrips(t.enceinte, era, proved.kernel, { key: arena, stops, frame: site.frameRing, ...(opts.ways === undefined ? {} : { ways: opts.ways }) });
++  const strips = layStrips(t.enceinte, era, proved.kernel, { key: arena, stops, wayHalfWidthCm: half, frame: site.frameRing, ...(opts.ways === undefined ? {} : { ways: opts.ways }) });
+   if (!strips.ok) return err(strips.code, strips.detail);
+   const gateWays = crossings.map((c) => c.way);
+   const gates: Gate[] = t.gates.map((g) => {
+@@ -761,6 +761,8 @@ function stageStops(enceinte: Enceinte, kernel: Kernel, key: PlatKey, halfWidthC
+     if (r.view !== 'vertices' || r.vertices.length !== 1) continue;
+     const v = r.vertices[0];
+     const q = { x: p.vertices.x[v], y: p.vertices.y[v] };
++    // LINE 8: a standing road through the gate is the stop, whole; `layStrips` reads it from the arena
++    if (wayThrough(kernel, key, q) !== null) continue;
+     const i = trace.findIndex((u) => u.x === q.x && u.y === q.y);
+     const a = trace[i <= 0 ? trace.length - 1 : i - 1];
+     const b = trace[i + 1 >= trace.length ? 0 : i + 1];
 diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
-index 2a9da30f..3b6a61d1 100644
+index 2a9da30f..003b0049 100644
 --- a/plat/packages/layout/src/pipeline/base.ts
 +++ b/plat/packages/layout/src/pipeline/base.ts
 @@ -556,6 +556,8 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
@@ -101,12 +166,12 @@ index 2a9da30f..3b6a61d1 100644
   */
  export const W_LAND_UNCLAIMED = 'W_LAND_UNCLAIMED';
  
-+/** Counted once per run of an enceinte's setback line that bounds no strip and is longer than the inner strip is wide (Q280). */
++/** Counted once per run of an enceinte's setback line that bounds no strip and is longer than the outer strip is wide (Q280). */
 +const W_SETBACK_LOOSE = 'W_SETBACK_LOOSE';
 +
 +/** The runs of loose setback line long enough to be reported (`StripsLaid.loose`; a shorter one is a sharp tip). */
-+function looseRuns(strips: { readonly loose: readonly { readonly lengthCm: number }[]; readonly widthsCm: { readonly inner: number } }): number {
-+  return strips.loose.filter((r) => r.lengthCm > strips.widthsCm.inner).length;
++function looseRuns(strips: { readonly loose: readonly { readonly lengthCm: number }[]; readonly widthsCm: { readonly outer: number } }): number {
++  return strips.loose.filter((r) => r.lengthCm > strips.widthsCm.outer).length;
 +}
 +
  /** The owners of the live L1 faces whose centroid lies inside `ring` and which name an S1 land component (`land:<n>`). */
