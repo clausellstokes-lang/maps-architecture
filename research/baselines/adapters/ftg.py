@@ -65,7 +65,12 @@ CAPS_DEFAULT = ['2026-09-21T05-23-58', '2026-09-25T10-13-51']
 # a capture whose settlement was created (PUT) in an earlier session folder of the same guest identity: the
 # 2026-09-21 payload is the 05:24 re-load of the settlement the 05:17 PUT created (same settlement id, no PUT between)
 PUT_SESSION = {'2026-09-21T05-23-58': '2026-09-21T05-08-07'}
-PRESETS = os.path.join(ROOT, 'research', 'ftg-capture', 'presets.json')
+# FTG's own size ladder: size key -> (nominal population, map width in metres); BLANK has no width of its own (-1)
+SIZES = {
+    'METROPOLIS': (49500, 6000), 'BIG_CITY': (24500, 5500), 'CITY': (9500, 5000), 'SMALL_CITY': (7600, 4500),
+    'BIG_TOWN': (5600, 4000), 'TOWN': (3625, 3500), 'SMALL_TOWN': (2400, 3000), 'BIG_VILLAGE': (900, 2500),
+    'VILLAGE': (450, 2000), 'HAMLET': (90, 1500), 'BLANK': (0, -1),
+}
 
 # edge-type numbers (code-ftg-client.md section 2 item 2)
 ARTERIAL_TYPES = {1}
@@ -475,10 +480,9 @@ def adapt(stamp):
     coastal = lp.get('coastType') is not None
     rivers = bool(lp.get('rivers'))
     water = 'coast+river' if coastal and rivers else 'coast' if coastal else 'river' if rivers else 'none'
-    sizes = {s['size']: s for s in json.load(open(PRESETS))['sizes']}
     size = req.get('size')
     stages = (req.get('layoutParameters') or {}).get('stages') or []
-    options = {'coastal': coastal, 'rivers': rivers, 'mapWidthM': sizes[size]['width'] if size in sizes else -1}
+    options = {'coastal': coastal, 'rivers': rivers, 'mapWidthM': SIZES[size][1] if size in SIZES else -1}
     for i, st in enumerate(stages):
         if isinstance(st, dict) and isinstance(st.get('roadLength'), (int, float)):
             options['stage%dRoadLengthM' % (i + 1)] = st['roadLength']
@@ -497,7 +501,7 @@ def adapt(stamp):
     mi = {
         'schema': SCHEMA,
         'header': {'source': 'FTG', 'build': prov['referenceBuild'], 'scale': 'metric', 'centre': centre,
-                   'population': sizes[size]['roughPopulation'] if size in sizes else None, 'water': water,
+                   'population': SIZES[size][0] if size in SIZES else None, 'water': water,
                    'options': options},
         'features': feats,
         'research': {

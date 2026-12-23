@@ -1,7 +1,7 @@
 # Retrovalidation — plague family, verifier seat
 
 Lane: `retrovalidation/plague-verify` (opus; J390, Fable-checked). Target: `research/sf/plague-system.md` (1,085 lines, read whole).
-Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`, read-only.
+Host: `settlement-engine` at `81f1cd96`, read-only.
 
 Status: DONE — 11 findings (1 WRONG in part, 0 UNSUPPORTED, 10 IMPRECISE) out of about 780 checkable claims checked; every finding carries its fix. No conclusion of the note changes; the owner's words quoted in it (J381 "and plague", J375, J377–J382) were re-found verbatim at `docs/PROGRESS.md:434-441` and are not judged.
 

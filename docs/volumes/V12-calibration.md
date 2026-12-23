@@ -108,7 +108,7 @@ record among them; and the edges of every mechanism here (V12 §3.16).
 | §6.4 | table versions, output versions, retention, stage isolation |
 | §11.1 (item 447) | the neutral measurement profile `MeasureInput` (V12 §2.2) |
 | §14 (item 521) | where the code lives |
-| D-2, D-5, D-30, D-31 | the historical packs' keys (V12 §3.10.3); the gates; METROPOLIS against MFCG and, from the owner's premium month, FTG (J164) |
+| D-2, D-5, D-30, D-31 | the historical packs' keys (V12 §3.10.3); the gates; METROPOLIS against MFCG and, from the premium month, FTG (J164) |
 | §2.7 `Enceinte.closure` and `.condition` (items 575, 114); II.7.3, II.7.5, II.7.6 (item 109); §4.11 | the enclosure, the underground profile, the crypt, catacomb and sweep metrics (V12 §2.2, V12 §3.4.2) |
 | §2.7 and §3.4 with item 110's `RetainingWall`, raised ways and deck plots (items 244, 245); §5.3's deck invariant | the profile's item-110 kinds; the `raised.*`, `retaining.*`, `deck.*`, `tier.*` metrics |
 | §13.2's T101-6 | the known-city fixtures' engine (V12 §3.14) |
@@ -157,7 +157,7 @@ T-V4-50, V06's T-V6-40, V11's T-V11-25), and item 110 (f)'s:
 Also out of scope: an editor sitting on the application itself (V09 §7.4 reuses only the protocol's shape); the game-master
 trial's running and its `TrialRecord` (V09 §7.6 — this volume enters its findings into the calibration record, V12 §2.14); SettlementForge's inputs (V08) — calibration
 never *targets* a dossier fact, reads dossier fields only as fixture inputs of its bars and guards (V12 §1b), and never
-re-signs the dossier row sets (§13.9 (7)); any FTG purchase beyond the owner's one premium month (D-31; J164, Q-V12-1).
+re-signs the dossier row sets (§13.9 (7)); any FTG purchase beyond the one premium month (D-31; J164, Q-V12-1).
 
 ## 1b Wiring table
 
@@ -1009,7 +1009,7 @@ buildings are its sample as recorded (V02 §7.4). The plan at M-1:
 | reference | settings | per setting | cost | note |
 |---|---|---|---|---|
 | MFCG (build 12710731) | sizes 40 / 80 / 130 with §13.5's plain options; size 80 with river and coast (stress, descriptive) | 10 plain (J-V12.3); 5 stress | ≈ 35 exports × ≈ 7 s wall | one load per seed (the JSON fetched by its URL key, the SVG saved from the app's export window); JSON, SVG and screenshot per seed |
-| FTG (server of the capture date) | the owner's signed-in account, slots in capture order: programme 1, BIG_TOWN and BIG_CITY, one capture with water options nearest `none` and two nearest `coast+river` each (§13.6 (2); J159, J163); programme 2, the premium month's 22 slots (J164); and the recorded family `capture/FTG/CITY`, the two earlier CITY payloads, one usable and one at a declared non-default setting in `sample.failed` | BIG_TOWN and BIG_CITY 10 each (4 `none`, 6 `coast+river`), METROPOLIS 4 (1 / 3), CITY 2 planned and 2 recorded, TOWN 2 (research-side numbers, no row) | 28 slots, one create each | each capture's resident count recorded |
+| FTG (server of the capture date) | the signed-in account, slots in capture order: programme 1, BIG_TOWN and BIG_CITY, one capture with water options nearest `none` and two nearest `coast+river` each (§13.6 (2); J159, J163); programme 2, the premium month's 22 slots (J164); and the recorded family `capture/FTG/CITY`, the two earlier CITY payloads, one usable and one at a declared non-default setting in `sample.failed` | BIG_TOWN and BIG_CITY 10 each (4 `none`, 6 `coast+river`), METROPOLIS 4 (1 / 3), CITY 2 planned and 2 recorded, TOWN 2 (research-side numbers, no row) | 28 slots, one create each | each capture's resident count recorded |
 | NG 1.2.2 | `medium`, templates area / street / square / ring | 5 | the vertex-capture sessions of `docs/CONFIDENCE.md` §6 #2 | declared, 0.35 m a model unit (V12 §2.2) |
 | VG 1.6.9 | V07 §7's tag sets | V07's counts | V07's recordings | V07's rows |
 | Fantasy Manor 1.0.0 (build 890) | the free frame | 41 buildings (as captured) | none new | counts only (V02 §7.4) |
@@ -1252,7 +1252,7 @@ report reads the rows whose `metricVersion` equals the running registry's.
 | reference and pinned build | our setting | rungs | what gates (role as §13.5 or the volume states) | tier |
 |---|---|---|---|---|
 | MFCG 12710731 | the matched population (V12 §3.5.5), water `none`, parity preset `MFCG` for P rows; stress rows at `coast+river` | TOWN (size 40), CITY (80), METROPOLIS (130) | street signature, walled and ribbon shares, anchors, gates, recoverability and streetwall ⟨M-1⟩, markets ⟨M-1⟩, draw style (`ink`), labels (weakness), variety (floor); cover, footprints and time descriptive | nightly; milestone |
-| FTG (server of each capture, request hash) | per rung and water setting at the size's nominal population (V12 §3.5.5), parity preset `FTG` | TOWN (BIG_TOWN), CITY (BIG_CITY), METROPOLIS (METROPOLIS, the owner's premium month; D-31, J164) | turning, junctions, runs, footprints, outline, towers and gates, water, trees (weakness), time (weakness), variety (floor); population and wealth descriptive | nightly; milestone |
+| FTG (server of each capture, request hash) | per rung and water setting at the size's nominal population (V12 §3.5.5), parity preset `FTG` | TOWN (BIG_TOWN), CITY (BIG_CITY), METROPOLIS (METROPOLIS, the premium month; D-31, J164) | turning, junctions, runs, footprints, outline, towers and gates, water, trees (weakness), time (weakness), variety (floor); population and wealth descriptive | nightly; milestone |
 | NG 1.2.2 (itch 11441280) | the base's bent cut on the same face shapes (M0, M1); a district opened at neighbourhood LOD (M5, §13.6 (2)'s search) | the neighbourhood band | bent-cut signature, junction angles (organic), blocks and template counts, court share, party walls, Moran (weakness), hood time | M0 spike; nightly from M1; M5 |
 | VG 1.6.9 (19365073) | V07's settings under the `VG` preset | THORP, HAMLET, VILLAGE | V07 §7's rows | V07's tiers from V-M4 |
 | Fantasy Manor (build 890) | the free frame, `FM` preset | the building band | V02 T-V2-31 | V02's tiers from M6c |
@@ -3257,7 +3257,7 @@ V-M4), and before the SettlementForge stage M-SF (V08, J-V8.39; item 529); its l
 
 ### 8.3 Risks, spikes and their pre-decided outcomes
 
-1. **Small reference samples make noisy bands** (FTG had three captures per size before the owner's premium month; ten
+1. **Small reference samples make noisy bands** (FTG had three captures per size before the premium month; ten
    per matched size and four at METROPOLIS after it). *Spike S-V12-1 (M-1, 1–2 days):*
    bootstrap the ten MFCG seeds per size — draw ten with replacement 1 000 times, recompute each target band, and count how
    often a fixed candidate value's verdict flips. *Pre-decided:* above 10 % of target rows flipping in over 5 % of draws,

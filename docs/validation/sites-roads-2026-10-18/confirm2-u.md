@@ -3,7 +3,7 @@
 Lane: sites-roads/confirm2-u (Opus/high, the confirming re-check; J394), 2026-10-18 16:29–16:33 UTC. Scope: file u whole
 (`docs/AMENDMENTS-2026-10-18u.md`, items 949–953, 23 fragments), `apply-u.md`, and `fix-u.md` (the first round's one
 FAIL, `confirm-u.md` §6). Edited only this record and the lane log; no target, amendment file or journal touched; no git
-command run; the host repository (`/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96`) read only. Scripts and
+command run; the host repository (`settlement-engine` at `81f1cd96`) read only. Scripts and
 outputs in `/tmp/claude-0/-home-user-maps-architecture/4291a60d-8240-5d49-a54e-2b2a213d093f/scratchpad/sites-roads/confirm2-u/`
 (`parse2.py`, `u.json`, `v.json`, `check2.py`, `check2.out`, `greps.txt`).
 

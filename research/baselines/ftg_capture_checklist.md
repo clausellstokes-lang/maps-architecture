@@ -147,7 +147,7 @@ when all 8 checks pass. Run it with `--check-only` first: that writes nothing.
 
 Written by lane `m1/W-02-slot1` after slot 1 (`captures/ftg/2026-10-03T22-04-25`; record: E02 sections 9 and 10). Owner
 ruling J163 replaces J159's "no account" rule for FTG only. Slots 1–5 are created one after another, the same day, in
-the owner's signed-in free account in `profiler/.profiles/ftg`. Every rule of sections A–G still holds unless this section
+the signed-in free account in `profiler/.profiles/ftg`. Every rule of sections A–G still holds unless this section
 says otherwise. The table in section "The day's slot" still gives each slot's size, coast and rivers.
 
 **Never click or open:** "Sign out" / "Logout" (on the landing at its foot, on the settlements view at the top right,

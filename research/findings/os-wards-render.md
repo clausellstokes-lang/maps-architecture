@@ -1,5 +1,7 @@
 # Slice `os-wards-render` — TownGeneratorOS ward geometry + rendering
 
+> Contains excerpts of TownGeneratorOS by Oleg Dolya (watabou), quoted for study; the excerpts stay under that program's licence, the GNU GPL v3.
+
 **Scope.** Every file under `reference/TownGeneratorOS/Source/com/watabou/towngenerator/wards/`,
 `.../mapping/`, `.../ui/`, plus `building/Cutter.hx`, every `geom/Polygon.hx` method those files call,
 and the supporting files needed to read them correctly (`building/Model.hx`, `Patch.hx`,

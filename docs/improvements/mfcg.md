@@ -46,7 +46,7 @@ VAR variety/control, EDT editing/locality, PERF scale/performance, REN rendering
 SIM simulation/content, UX workflow.
 
 **Who says so:** **CR** = the creator (Oleg Dolya / watabou) in a post, devlog, comment reply or in-code comment ·
-**US×n** = n distinct named commenters in the raw threads (names and posts in Appendix B) · **REC** = our recordings of the
+**US×n** = n distinct named commenters in the raw threads (posts in Appendix B) · **REC** = our recordings of the
 live build `12710731` (every MFCG capture is this build) · **OS** = visible in the 2017 open-source ancestor (root-cause
 evidence only; the live build replaced most internals, `os-model.md` §14).
 
@@ -135,7 +135,7 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Evidence:** twisted bisection — "For complex concave shapes it often produces far from perfect results and such
   defects as collapsed or intersecting edges can easily break it completely", with a published failure ladder from
   empty areas to "Browser not responding" (87882877); a user's reproducible crash, "the variable `rect` ends up null",
-  answered "since the 'twisted' method is very new, I'm sure there will be more" (Daniel, 61026228); Voronoi lots
+  answered "since the 'twisted' method is very new, I'm sure there will be more" (a user, 61026228); Voronoi lots
   "crashes the generator occasionally" (41711473); straight skeleton "glitches in special cases and I hate dealing with
   special cases" (101173551); bisection with holes "still pretty glitchy" (70917627); 0.7.3 was released mainly to
   fix "an ugly bug which occasionally caused a pretty serious computer freeze" (112574). REC: 3 bad-poly restarts and
@@ -157,8 +157,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** REC · US×3 · CR · OS.
 - **Evidence:** Enter drops explicit parameters (`gates=4` → `gates=-1`) and rolls size and flags from a non-seeded
   source (EG-3); tree crowns are re-picked and gable counts differ between two renders of one city (ST-2, ST-3); a
-  permalink round trip "subtly changed the city geometry" (Silent Observer, 102377277); a custom URL "always just
-  generates a new map" (Killians, 494692); FMG World→City→World loaded a different world (Distraction Tactics, 46967);
+  permalink round trip "subtly changed the city geometry" (a user, 102377277); a custom URL "always just
+  generates a new map" (a user, 494692); FMG World→City→World loaded a different world (a user, 46967);
   the printed attempt seed, not the user's seed, identifies the delivered city (EG-3). 2017: the size button draws from
   `Math.random()`, and breadth-first tie-breaks follow the runtime's hash-map key order (`_critic-os.md` rows 15, 140).
 - **User impact:** cities can't be reliably re-created, shared or versioned across sessions and updates.
@@ -184,8 +184,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   streets are breadth-first paths on the cell-edge graph with pure length cost, no terrain or turn cost; outer roads aim
   at a phantom point 1000 units out (`os-model.md` §6.1–6.3, §15.9). REC: roads end at the crop, and with forests on
   "stop at the forest edge" (ST-2). Users: T-junctions everywhere and a request for planned wide streets crossing in X
-  with organic infill (Heath Rezabek, 49191011); "more road based … much more realistic" (PoochieMoo, 31287); roads
-  should line up with the region map (Jonathon Hadley, 79147510 — creator: "For inland settlements it doesn't work").
+  with organic infill (a user, 49191011); "more road based … much more realistic" (a user, 31287); roads
+  should line up with the region map (a user, 79147510 — creator: "For inland settlements it doesn't work").
 - **User impact:** a realism ceiling; planned, linear and bridge towns are impossible; roads lead nowhere; the street
   pattern cannot explain the town.
 - **Root cause:** the block-centric paradigm — areas first, streets as residual gaps and cell-edge paths (CR 31287).
@@ -211,7 +211,7 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   eye" than plain bisection's, yet they spawn "very weird ones which need to be filtered out" (58808794);
   twisted-bisection artefacts are "more obvious" at streetwall scale (141198168). 2017: area-only stop test, no aspect
   floor, frontage "an emergent side effect" (`os-wards-render.md` §4.5, §13.9). Users: triangular lot as a fence
-  around a rectangular house (agnate, 1367); regularity by town size (Falderol, Ti Munro, 1367).
+  around a rectangular house (a user, 1367); regularity by town size (two users, 1367).
 - **User impact:** implausible plots, and no stable input for per-building generation (stage 3 needs lots with access
   edges).
 - **Root cause:** recursive area bisection with no notion of access, depth or plot type.
@@ -232,7 +232,7 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   'sawtooths'" (38048182). REC: at size 80 the wall "no longer encloses the city" and the castle shrinks to "a tiny walled
   parcel" (`profile-mfcg.md` §10.6); a tower on every non-gate vertex (EG2-3; 2017 `os-model.md` §5.4). The creator's
   later walls "looked wrong" for a long time — a judgement problem, not an algorithmic one (139540343). Users: castle
-  size, keep and grounds (Allen Varney, 41711473); castle placement (Quenten Walker, 34822131); drawing walls (BCS, 91172).
+  size, keep and grounds (a user, 41711473); castle placement (a user, 34822131); drawing walls (a user, 91172).
 - **User impact:** implausible defences — tower spacing unrelated to anything, walls not on defensible lines, no outer
   curtain round the grown town.
 - **Root cause:** the wall is the circumference of the "inner" cell set, the castle is a cell, and walls are built once
@@ -256,9 +256,9 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   "People have been asking for river confluences and islands for a long time" (98918904); headlands removed as ugly
   (109852547); curvilinear rivers made "buildings overlap the river" (40345972); `deltaRiver` is a widened mouth, not a
   delta (`_critic.md` C15). REC: water is one flat polygon — "no beach, no ripple, no depth ramp" (visual-spec §1.5).
-  Users: an island city (Nik Balson, 101942512 — "next on my list" in 2026), a river delta (Steve Mangione, 165462094), a
-  river reliably through the city (supernal, 34104), bays "unusually narrow" (Daniel, 61026228), a harbour/dock button
-  (sectorbob, 1206), surrounding the city with water (stintles, 22794).
+  Users: an island city (a user, 101942512 — "next on my list" in 2026), a river delta (a user, 165462094), a
+  river reliably through the city (a user, 34104), bays "unusually narrow" (a user, 61026228), a harbour/dock button
+  (a user, 1206), surrounding the city with water (a user, 22794).
 - **User impact:** common historical sites — confluence towns, river-island cores, estuary ports, moated castles, lake
   shores, island cities — cannot be made.
 - **Root cause:** water added as exceptions to a land mesh — a region "marked as water" before the city, a river as one
@@ -276,8 +276,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Evidence:** elevation declined because "such features are rarely present on city maps anyway" (41711473); the 0.6.0
   "gradient field" only nudges alleys — "Some people on Twitter say that they don't see the difference" (67134); height
   maps kept internally but never exported (37407181). REC: noise is sampled only for coasts (`Noise.get` only with
-  `coast=1`, `profile-mfcg.md` §4.1); 2017 has no terrain. Users: hills and cliffs (Allen Varney, 41711473), a hill with
-  contour lines (Quenten, 123268), non-flat ground (bindusara, 123268), terrain (T Mexx, 123268).
+  `coast=1`, `profile-mfcg.md` §4.1); 2017 has no terrain. Users: hills and cliffs (a user, 41711473), a hill with
+  contour lines (a user, 123268), non-flat ground (a user, 123268), terrain (a user, 123268).
 - **User impact:** street patterns and castle sites cannot respond to relief; there is no data for drainage, defence or
   views.
 - **Beat it:** a heightfield as first-class input — slope-aware street costs and lot orientation, castle and church
@@ -290,10 +290,10 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** CR · US×6 · REC · OS.
 - **Evidence:** "Dimensions are a mess in all my generators. Don't use them for planning anything real" (79147510); "The
   scale in the generator is probably wrong. Buildings often seem way too large", answering a user's > 25 m trees
-  (Quenten, 345262). REC: buildings ≈ 13–14 m across at the measured scale and a factor-2 ambiguity in the unit
+  (a user, 345262). REC: buildings ≈ 13–14 m across at the measured scale and a factor-2 ambiguity in the unit
   (visual-spec §1.4, §7.10). `size` counts cells while the UI reports buildings, and population ≈ 6.1 × buildings
-  (`_critic.md` C1); FMG passes `size = population / 1000`, "a little overcrowded" (bindusara, 123268); users find
-  "size=60" by trial (Steve Davies, 121415691); a 100 000-person town "can't load" (PliscoFlisco1893, 711706). 2017: no
+  (`_critic.md` C1); FMG passes `size = population / 1000`, "a little overcrowded" (a user, 123268); users find
+  "size=60" by trial (a user, 121415691); a 100 000-person town "can't load" (a user, 711706). 2017: no
   units at all (`os-model.md` §15.10).
 - **User impact:** the maps can't be used for distances, travel times, populations or battle scale, and integrations
   mis-size towns.
@@ -314,10 +314,10 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   for the minimum and maximum street widths, the average building and block size" (70917627 comments). Seams: "on one
   side of a street buildings are tiny and on the opposite side buildings are huge"; the `Continuous` blend that fixed it
   (34104 comments, itch 422446) was removed in 0.5.5 — "I think nobody cared about it anyway" (59798). Users: gate
-  wards "show up in the center of town, or there are more than seems right", fixed by rerolling until they vanish (Colt
-  Hack, 46967); adjacent, non-rectangular plazas
-  (llynglas, 3091 — creator: "I can change it to discard such layouts but it will increase generation time"); district
-  colours random and not settable (MrKella, 494692).
+  wards "show up in the center of town, or there are more than seems right", fixed by rerolling until they vanish (a user,
+  46967); adjacent, non-rectangular plazas
+  (a user, 3091 — creator: "I can change it to discard such layouts but it will increase generation time"); district
+  colours random and not settable (a user, 494692).
 - **User impact:** quarters do not read as functional; seams look wrong.
 - **Beat it:** land use from explicit rules (access and distance gradients to market, main streets, gates and water;
   nuisance trades downstream or at the edge; religious precincts; elite frontages), with layout parameters as smooth
@@ -331,12 +331,12 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 ### GEO-8 · The hinterland is decoration: few fields, forests fill the rest [BASE]
 - **Who:** US×1 in MFCG threads (+2 on VG fields) · CR · REC.
 - **Evidence:** "I wish it generated more farms … It never feels like there are enough to support the population"
-  (Justa Badge, 47063541), answered "In reality cities should be surrounded by farms, but it just doesn't look
+  (a user, 47063541), answered "In reality cities should be surrounded by farms, but it just doesn't look
   interesting" (47063541); "If you think they are drawn incorrectly, then you are not alone" (59798); the crowd's fixes —
   smaller, more varied, grouped fields with visible borders (Reddit a1wx6h); sawtooth farmland borders (62336213);
   forests "fill all available space", with edges "too straight" on large maps (114184619). REC: fields have no outline
-  and degrade to stipple at metropolis zoom (visual-spec §1.6). VG threads: field size vs population density (Moritz
-  Hackl, 38498864), fields pushing back trees (Allen Varney, 42521165).
+  and degrade to stipple at metropolis zoom (visual-spec §1.6). VG threads: field size vs population density (a user,
+  38498864), fields pushing back trees (a user, 42521165).
 - **Beat it:** a hinterland sized to the population (arable per capita, meadows, commons, orchards and woods by
   distance, field patterns tied to roads and settlement form), with a view-extent choice for how much of it to show.
 - **Measure:** farmland per capita within plausible bounds; field size and shape distributions; forest-edge
@@ -349,12 +349,12 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 ### VAR-1 · Control is a pile of checkboxes plus hidden URL keys; intent cannot be expressed [BASE]
 - **Who:** CR · US×6 · REC.
 - **Evidence:** the Buildings tab has "too many of them … I don't see a single combination … which would be definitely
-  the best" (61026228); four options were deleted and a user lost favourite combinations (sb.works, 102377277); "there
+  the best" (61026228); four options were deleted and a user lost favourite combinations (a user, 102377277); "there
   are too many parameters in this generator as it is" (61026228); users hack the URL to aim the harbour or exceed Large
-  (Silent Observer, 102377277 and 106975409); `sea` is an undocumented angle (`profile-mfcg.md` §2.1) and there is no
-  `farms` key (EG-2); Enter forgets the road count (Tubal, 47063541 — still true in 2026, EG-3) and "That piece of logic
+  (a user, 102377277 and 106975409); `sea` is an undocumented angle (`profile-mfcg.md` §2.1) and there is no
+  `farms` key (EG-2); Enter forgets the road count (a user, 47063541 — still true in 2026, EG-3) and "That piece of logic
   with the number of roads and rebuilding etc is very confusing" (creator, 47063541); a chaotic-vs-orderly control asked
-  for (Ti Munro, 1367); fonts not selectable (Ransom Planet Games, 47063541).
+  for (a user, 1367); fonts not selectable (a user, 47063541).
 - **User impact:** users can't say what they want; power users reverse-engineer the URL; everyone loses settings on Enter.
 - **Beat it:** a small intent vocabulary (tags or presets: planned↔organic, wealth, era, density, defence, water setting)
   that expands deterministically into the full internal parameter vector (the creator's own 3 → ~20 expansion,
@@ -370,8 +370,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** CR · US×4.
 - **Evidence:** City Painter lists what MFCG cannot make — any-shape or multi-cluster cities, non-radial roads, several
   walls, several castles, islands, confluences, ponds (39697187); wall-less layouts "look … like settlements, but
-  layouts are wrong — the borders are too well defined" (Reddit 6cg1ol); users ask for an island city (Nik Balson), a
-  delta (Steve Mangione), planned X-crossings (Heath Rezabek) and railroads for non-medieval play (Sherevar, 22717).
+  layouts are wrong — the borders are too well defined" (Reddit 6cg1ol); users ask for an island city (a user), a
+  delta (a user), planned X-crossings (a user) and railroads for non-medieval play (a user, 22717).
 - **Beat it:** forms emerge from constraints plus a small set of archetype rules (river crossing → bridge town; road
   junction → market cross; charter → planned grid; spur → hill town; lagoon → island city), selectable or sampled.
 - **Measure:** archetype catalogue producible; morphology metrics (elongation, radiality, grid index) separate the
@@ -387,7 +387,7 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   are encoded into its URL (apart from the city name) … currently there is no way to save those changes" (102377277);
   exported JSON "can't be imported back" (62336213, 494692); save/load waits "before the architecture is stable
   (currently it is not)" (32650629 comments); points of interest are lost on regeneration (219273). The user workaround:
-  export SVG twice (labels on and off) and keep editing in Inkscape (Silent Observer, 102377277).
+  export SVG twice (labels on and off) and keep editing in Inkscape (a user, 102377277).
 - **User impact:** multi-session work — the campaign city — is impossible inside the tool; users move to vector editors.
 - **Beat it:** a document model — blueprint + ordered edit log + stable entity ids — that saves, loads and re-imports
   our own export; edits are recorded events (the same event model the evolution program needs).
@@ -416,11 +416,10 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   island or add a new road … applying too much distortion may cause glitches" (22794); drawing over a coarse mesh was
   "not user friendly at all" (40345972); hand placement of farms, bridges and buildings reserved "for the desktop
   version (but not for the web version)" (91172); user-placed castles blocked by architecture churn (34822131 comments).
-  Twelve users asked (B6): add districts (SaintB), draw farms/bridges/buildings/walls (BCS), add or remove roads
-  (Dragonzofdeath), delete a district (harpymarpy — "No. What would be on its place?"), move labels (VampriruM), remove
-  labels (LionHeart5), set district colours (MrKella), add/delete vertices (Rocketman Dan), more drag points in the sea
-  (stintles), castle placement (Quenten Walker), castle size and grounds (Allen Varney), farms in chosen areas (Justa
-  Badge).
+  Twelve users asked (B6): add districts (a user), draw farms/bridges/buildings/walls (a user), add or remove roads
+  (a user), delete a district (a user — "No. What would be on its place?"), move labels (a user), remove
+  labels (a user), set district colours (a user), add/delete vertices (a user), more drag points in the sea
+  (a user), castle placement (a user), castle size and grounds (a user), farms in chosen areas (a user).
 - **Beat it:** constraint editing — pin, add, remove or move gates, roads, districts, castle, landmarks, labels and
   colours; the generator re-solves downstream while honouring pins (the owner's assignment/constraint input); undo and
   redo; warp kept for shape.
@@ -432,7 +431,7 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** REC · US×1 · CR.
 - **Evidence:** size-80 cities whose wall no longer encloses the town (`profile-mfcg.md` §10.6); suburbs exist only as
   extramural sprawl and shanty towns, with no defences or absorption; ruined buildings requested, answered "in MFCG
-  everything is pretty abstract" (Rocky Weaver, 64375271); no entity carries a date or state.
+  everything is pretty abstract" (a user, 64375271); no entity carries a date or state.
 - **Beat it (hooks only):** a lifecycle history per entity; a pipeline that can extend an existing settlement; first-class
   conversions (wall → ring road, gate → junction, suburb → district); circumstances as time-varying inputs.
 - **Measure:** after an epoch step every changed entity traces to a recorded event and every other entity is identical;
@@ -457,10 +456,10 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 
 ### PERF-2 · Large cities hit ceilings: 100 000 inhabitants, 8 MP bitmaps, no building index [BASE; S3-hook]
 - **Who:** US×4 · CR · REC.
-- **Evidence:** "Cant Load Town Of Over 100K People" (PliscoFlisco1893, 711706); bitmaps "larger than ~8MP" are
+- **Evidence:** "Cant Load Town Of Over 100K People" (a user, 711706); bitmaps "larger than ~8MP" are
   problematic (11802); numbering every building rejected on performance — "A large town may consist of hundreds houses,
-  so it would affect performance badly" (Sherevar, 11802; EltharinFireDragon, 153064); City Viewer struggles at size
-  100–200 (Quenten Walker, 34061942). REC: buildings grow ≈ size^2.9 with sprawl (EG-3); maps with forests export at a
+  so it would affect performance badly" (a user, 11802; another user, 153064); City Viewer struggles at size
+  100–200 (a user, 34061942). REC: buildings grow ≈ size^2.9 with sprawl (EG-3); maps with forests export at a
   lower PNG resolution (121415691; the 6133×5988 forest canvas, ST-2).
 - **Beat it:** building detail generated lazily per lot on demand (the stage-3 interface), tiled export at any
   resolution, vector export as the archival default, and a gazetteer that indexes every building without drawing it.
@@ -479,8 +478,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   (100431269); wheel zoom disabled in 2017 after crash reports (1367). REC: fixed 1500×1100 canvas at 1× DPR (visual-spec
   §1.1); outline width fixed in screen pixels while features scale (`profile-mfcg.md` §10.3); at size 80 buildings "read as
   texture rather than as individual houses" (§10.6); roof ridges look right only on medium maps (101173551). Users (B1):
-  Callum, Tubal ("I sometimes don't want an entire town, just a local map"), Nelian, QM, T Mexx ("Cities really seem to
-  need two different levels of Zoom"), Quenten Walker, Tom (export viewport).
+  seven users, among them one ("I sometimes don't want an entire town, just a local map"), another ("Cities really seem to
+  need two different levels of Zoom") and a third (export viewport).
 - **User impact:** large cities are illegible; local maps can't be made; the city and the neighbourhood become separate
   products.
 - **Root cause:** a scale-baked raster pipeline (CR + INF).
@@ -495,8 +494,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 ### REN-2 · Streets are not drawn objects, and one ink outlines everything [BASE]
 - **Who:** CR · US×3 · REC.
 - **Evidence:** "Currently roads are drawn only outside a city, inside a city they are just gaps between buildings"
-  (30234656, answering Xariun's request for a separate road colour); a street-colour request filed again on Reddit
-  (T Mexx, 87882877); "everything is outlined in the same 'Dark' colour", so water outlines can't differ (Will, 61026228).
+  (30234656, answering a user's request for a separate road colour); a street-colour request filed again on Reddit
+  (a user, 87882877); "everything is outlined in the same 'Dark' colour", so water outlines can't differ (a user, 61026228).
   REC: only roads, piers and bridges are stroked, intramural streets are gaps (EG-4), and "Show alleys" draws only the
   shanty-town alleys — in the walled core no pixel changes (ST-4).
 - **Beat it:** streets as geometry (centreline, width, class, surface) with style roles per class and per layer; the
@@ -508,10 +507,10 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 ### REN-3 · Style defects, silent option interactions and export regressions [BASE]
 - **Who:** CR · REC · US×3.
 - **Evidence:** gable roofs with Raised "look like greenhouses" (101942512); roofs "too smooth, like plastic" (114858238);
-  secondary plazas "look ugly" (79147510); PNG export broke on maps with water (Allen Varney, 40345972); forest maps export
+  secondary plazas "look ugly" (79147510); PNG export broke on maps with water (a user, 40345972); forest maps export
   at lower resolution, the fix "based on some assumptions which I can't really verify" (121415691); screen and SVG are
   separate code paths — "all the 'drawing' needs to be implemented two times" (85275); users lost option combinations
-  (sb.works, 102377277) and asked for shadows to stay optional (Johnn & Jochen, 114858238). REC: the shipped default
+  (a user, 102377277) and asked for shadows to stay optional (a user, 114858238). REC: the shipped default
   scheme says Brightness but the app runs Spectrum; Block mode silently drops trees and forests; forests are greyed out
   until trees are on; the Districts dropdown reads "Hidden" while curved labels are drawn (ST-0, ST-2, ST-6); default
   buildings are flat grey blocks with no function styling (visual-spec §1.4).
@@ -534,8 +533,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   (rarely) … simply drawn incorrectly" (109092851); no multi-line labels
   (27776897); "currently labels can only be placed automatically" (494692). REC: labels cover gate blocks and the keep and
   straddle the wall (EG-1, EG2-1, EG2-4); district glyphs are fixed 27 px (`profile-mfcg.md` §10.2). Users: labels
-  "interfere with seeing the map" (LionHeart5, 494692); move labels (VampriruM, 494692); in a 100 000+ city "the lettering
-  covers up buildings" (Silent Observer, 102377277).
+  "interfere with seeing the map" (a user, 494692); move labels (a user, 494692); in a 100 000+ city "the lettering
+  covers up buildings" (a user, 102377277).
 - **Beat it:** a placement optimiser with protected features (gates, landmarks, bridges), hole-aware spines, multi-line
   labels sized by area and importance, street names along centrelines, user pinning, and per-zoom label sets.
 - **Measure:** overlap with protected features = 0; share of labels wholly inside their area; label–label collisions = 0;
@@ -546,7 +545,7 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** CR · US×1.
 - **Evidence:** district names are random — "Quite often it produces silly names" (85275); after the rework "Not sure they
   got better" (100431269); names reroll only as a whole set (91172); district names are not kept in the URL (91172) — a
-  user who renamed every district lost them on reload (Silent Observer, 102377277); no street names exist. A strength to
+  user who renamed every district lost them on reload (a user, 102377277); no street names exist. A strength to
   keep: the grammar is conditioned on the city's own features (castle, walls, coast, river guards; `profile-mfcg.md` §9).
 - **Beat it:** names grounded in the model (a quarter named after its church, gate, trade, family or landform; streets
   after destinations, trades and institutions), per-entity reroll, edit and persistence, and name sets as data of our own
@@ -560,12 +559,12 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** CR · US×15 · REC.
 - **Evidence:** GeoJSON abandoned — "My discontent with GeoJSON is just too strong to keep struggling" (37407181); "now it
   just resembles GeoJSON without being compatible with anything", QGIS could not read it and a third-party PHP converter
-  exists (HuguesGauthier, 576591); schema drift broke City Viewer at `addWall` (smallfish, 114184619); OBJ holds only
+  exists (a user, 576591); schema drift broke City Viewer at `addWall` (a user, 114184619); OBJ holds only
   buildings and walls merged into one mesh (34061942); height maps are not exported (37407181); District View exports the
-  whole city as JSON (101942512). Users (B8): standards and CityJSON (Tom, saikofish), QGIS (HuguesGauthier), STL
-  (SpaceDiceMan), UE4 (LDOG), resolution (Ealiom), transparent PNG (Hubert Marceau), SVG framing (Tom), water-outline and
-  street colours (Will, Xariun, T Mexx), per-building objects, masks and UV-mapped OBJ (Javin Bond), machine-readable
-  vectors (buckle2000), an open format exposing cells and neighbours (Glidias), printing (Aktane, cedarwolf).
+  whole city as JSON (101942512). Users (B8): standards and CityJSON (two users), QGIS (a user), STL
+  (a user), UE4 (a user), resolution (a user), transparent PNG (a user), SVG framing (a user), water-outline and
+  street colours (three users), per-building objects, masks and UV-mapped OBJ (a user), machine-readable
+  vectors (a user), an open format exposing cells and neighbours (a user), printing (two users).
 - **Beat it:** one documented, versioned schema — a standards-conformant GeoJSON profile in metres with a local CRS for
   2-D, an optional 3-D export — carrying stable ids, entity classes, functions and lifecycle, the layer (underground /
   ground / sky) and z-order; per-layer export (e.g. VTT levels); schema migrations; import of our own export.
@@ -576,9 +575,9 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 
 ### DAT-2 · The city cannot take or give context; overworld links are lossy [BASE API]
 - **Who:** US×4 · CR.
-- **Evidence:** "the roads and coastlines don't tally exactly with the overworld" (Glidias, 46967); the round trip loads a
-  different world (Distraction Tactics, 46967); FMG sends `size = population / 1000` (bindusara, 123268); inland roads do
-  not line up with the region map — "For inland settlements it doesn't work" (Jonathon Hadley and creator, 79147510); map
+- **Evidence:** "the roads and coastlines don't tally exactly with the overworld" (a user, 46967); the round trip loads a
+  different world (a user, 46967); FMG sends `size = population / 1000` (a user, 123268); inland roads do
+  not line up with the region map — "For inland settlements it doesn't work" (a user and creator, 79147510); map
   orientation is derived from the coast only.
 - **Beat it:** an embeddable library API with explicit context inputs (bearings and destinations of external roads,
   water, terrain, population, era) and outputs (road endpoints, footprint, gazetteer) — per the owner's ruling a clean
@@ -591,8 +590,8 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Who:** US×9 · CR.
 - **Evidence:** a request repeated by nine users across five posts (the largest single-feature request in the threads;
   broader themes such as export fidelity collect more distinct voices, Appendix B) — districts at NG fidelity stitched
-  into a whole city with roads matching across the seams (B3: Matt Wallis, T Mexx ×3 posts, Moritz Hackl, Rin Vindor,
-  Simen Lande, Robert Conley's "slices", C.R. Shelidon's "collage", Javin Bond, Pinguid; 58808794, 59046807, 70917627,
+  into a whole city with roads matching across the seams (B3: nine users, one of them ×3 posts,
+  one with assembled "slices", another with a "collage"; 58808794, 59046807, 70917627,
   100431269, 103335095). Creator:
   passing a shape is easy but NG lacks rivers and walls, "I lost interest in NG to be honest" (100431269); "Most likely,
   it won't be possible to reproduce a district in Neighbourhood Generator exactly as it looks in MFCG, and it really
@@ -613,10 +612,10 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
   (46967), a venue mix with residents (1579); landmarks are "not generated", a user list is "distributed across a city
   randomly" (38048182, 219273); the ward taxonomy collapsed to `Alleys` plus specials (`profile-mfcg.md` §4.7).
   Contrast: FTG decides buildings and people before any geometry (`_critic.md` C12). Users (B5): a demographics
-  generator tied to city size (LionHeart5, 22717), shop inventories (Agustín Molina, 79147510), socio-economic classes
-  (T Mexx, 70917627), stores and services matched to the map (Allen Call, 59046807), commerce generators (Vicky
-  Radcliffe, 58808794), enough farms for the population (Justa Badge, 47063541), numbered buildings (Sherevar, 11802;
-  EltharinFireDragon, 153064), building counts per district to estimate population (Hubert Marceau, 28088976).
+  generator tied to city size (a user, 22717), shop inventories (a user, 79147510), socio-economic classes
+  (a user, 70917627), stores and services matched to the map (a user, 59046807), commerce generators (a user,
+  58808794), enough farms for the population (a user, 47063541), numbered buildings (a user, 11802;
+  another user, 153064), building counts per district to estimate population (a user, 28088976).
 - **Beat it:** adopt FTG's content-first stance — households, trades, institutions and venues assigned to lots by rules
   over the per-lot context vector (lot area and shape, frontage and street class, district type and venue mix, wealth
   gradient, distances to centre/market/gate/water, terrain); population derived bottom-up; a gazetteer with every
@@ -631,9 +630,9 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 - **Evidence:** default buildings are flat grey blocks with no function styling (visual-spec §1.4); Procgen Mansion
   integration requested repeatedly and declined — "Procgen Mansion was initially created more or less for this purpose"
   (101529), "it's not easy to implement and performance is just one of the problems" (123268); right-click-to-mansion
-  exists but "buildings are smaller on a city map" (100431269). Users (B4): arlechinu, Hubert Marceau, Navylegokid,
-  headzombie, Marius, Kevin Cork, T Mexx ("right click in ANY building for its floor plan"), Javin Bond, Quenten Walker
-  (farmhouse with an adjacent barn); ruins (Rocky Weaver, 64375271). REC: `Complex` display mode already assembles
+  exists but "buildings are smaller on a city map" (100431269). Users (B4): nine users,
+  among them one ("right click in ANY building for its floor plan") and another
+  (farmhouse with an adjacent barn); ruins (a user, 64375271). REC: `Complex` display mode already assembles
   buildings from rectangles (ST-7).
 - **Beat it (hooks only):** a building is a composition generated lazily from the lot's own sub-seed behind a
   building-generator interface; class rules as data read from the per-lot context vector; level of detail outline →
@@ -646,11 +645,11 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 
 ### UX-1 · Hidden features, confusing state and fragile web delivery [BASE]
 - **Who:** US×12 · CR · REC.
-- **Evidence (B10):** SVG export hidden under Settlement (sehrgut42, 219273; SophieNicole, 494692); City Viewer drag-and-drop
-  import failed repeatedly, "this one causes too much confusion" (Quenten, psotos, 123268); the `~` key unfindable
-  (Alresu, 123268); Chrome breakage (Cassilas, Merkron, youseef22, 101529); Enter vs Rebuild vs URL confusion (Tubal,
-  47063541; Killians, 494692); the display-mode auto-switch "confused me" (Daniel, 61026228); fonts not selectable (Ransom
-  Planet Games, 47063541); compass, legend and scale bar could not be repositioned (Allen Varney, 40345972); Copy URL
+- **Evidence (B10):** SVG export hidden under Settlement (a user, 219273; another user, 494692); City Viewer drag-and-drop
+  import failed repeatedly, "this one causes too much confusion" (two users, 123268); the `~` key unfindable
+  (a user, 123268); Chrome breakage (three users, 101529); Enter vs Rebuild vs URL confusion (a user,
+  47063541; another user, 494692); the display-mode auto-switch "confused me" (a user, 61026228); fonts not selectable (a user,
+  47063541); compass, legend and scale bar could not be repositioned (a user, 40345972); Copy URL
   shipped unable to reach the clipboard (47063541); permalinks impossible inside the itch iframe (2062). REC: option
   couplings (ST-0, ST-2) and style state leaking between sessions through localStorage (ST-11 hazard); no undo outside the
   warp commit (22717 roadmap).
@@ -663,11 +662,11 @@ ledger is one of the relabelled rows; console lines, timings and draw data are u
 
 ### UX-2 · Users finish their maps in other programs, and the exports fight them [BASE]
 - **Who:** US×8 · CR.
-- **Evidence:** workflows through Inkscape (Silent Observer, 102377277; BadgerFiend, 219273), Affinity Designer (John
-  Doty, 55050649), Wonderdraft and Krita (Hubert Marceau, 29538966; Will, 61026228), Wonderdraft/Dungeondraft/Inkarnate
-  (Fotis Stamatelopoulos, 87882877), Photoshop, Campaign Cartographer and Inkarnate (voters on 43602231), Blender and Unity
-  via OBJ (headzombie, 123268), assembled "slices" (Robert Conley, 59046807); asks for transparent backgrounds, separate
-  outline colours, a street layer, masks and correct SVG framing (Tom, 91172: "editing every exported file manually").
+- **Evidence:** workflows through Inkscape (a user, 102377277; another user, 219273), Affinity Designer (a user,
+  55050649), Wonderdraft and Krita (a user, 29538966; another user, 61026228), Wonderdraft/Dungeondraft/Inkarnate
+  (a user, 87882877), Photoshop, Campaign Cartographer and Inkarnate (voters on 43602231), Blender and Unity
+  via OBJ (a user, 123268), assembled "slices" (a user, 59046807); asks for transparent backgrounds, separate
+  outline colours, a street layer, masks and correct SVG framing (a user, 91172: "editing every exported file manually").
 - **Beat it:** layered, semantically grouped SVG (one group per layer and class, with ids), a transparent-background
   option, per-role colours, correct framing and crop.
 - **Measure:** every layer and class separable in the export; export presets for common editors; zero manual re-framing.
@@ -919,15 +918,15 @@ Tags: [CR] creator says so · [US×n] users say so (n distinct commenters) · [R
 * **Triangular buildings = "the single most-discussed defect of the first year"**: "I can't eliminate them completely"
   (1367); "unfortunate and unintentional … a rather silly algorithm" (1579); Block view offered "for those of you who
   are annoyed by triangular houses" (2062); "an obligatory item of every change log" (22794) [CR + US×many]. Fix
-  arrived via lots-then-buildings (0.5.3) [CR]. A user (`agnate`, 1367) proposed the fix: triangular lot as fence,
+  arrived via lots-then-buildings (0.5.3) [CR]. A user (1367) proposed the fix: triangular lot as fence,
   rectangular building inside [US×1].
-* **Constraint relaxation instead of rejection, for speed**: adjacent plazas / non-rectangular plazas (`llynglas`, 3091)
+* **Constraint relaxation instead of rejection, for speed**: adjacent plazas / non-rectangular plazas (a user, 3091)
   — "I can change it to discard such layouts but it will increase generation time"; "with the current algorithm there
   is not much I can do" (3091) [US×1, CR]. Plaza = a mesh cell, so it is only as rectangular as the cell [INF].
 * **Abrupt parameter jumps across a street**: "on one side of a street buildings are tiny and on the opposite side
   buildings are huge" (34104 comment, itch 422446) — "Continuous" option blended parameters, then removed in 0.5.5
   ("I think nobody cared about it anyway", 59798) [CR]. → a measurable seam defect with a known remedy.
-* **Gate wards in the centre of town / too many** (`Colt Hack`, 46967) [US×1]; creator: "replace them all with
+* **Gate wards in the centre of town / too many** (a user, 46967) [US×1]; creator: "replace them all with
   something more subtle in the future" [CR].
 * **Coast**: "far from perfect — sometimes not suitable for a real coastal settlement and almost always lacking
   interesting features such as bays and peninsulas" (4923) [CR]; "bitten apple" shape [CR]; water had "a serious
@@ -937,8 +936,8 @@ Tags: [CR] creator says so · [US×n] users say so (n distinct commenters) · [R
   (22717) [CR]; rivers often missed the town before 0.6.0 [CR].
 * **Warp**: "you can't create an island or add a new road … applying too much distortion may cause glitches" (22794)
   [CR]; undo history was a roadmap item for a desktop app (22717) [CR].
-* **FMG interop defects**: "the roads and coastlines don't tally exactly with the overworld" (`Glidias`) and a
-  World→City→World round trip loads a different world (`Distraction Tactics`, 46967) [US×2]; the boundary is a lossy
+* **FMG interop defects**: "the roads and coastlines don't tally exactly with the overworld" (a user) and a
+  World→City→World round trip loads a different world (a user, 46967) [US×2]; the boundary is a lossy
   URL vector [INF].
 * **Road-centric experiment rejected** (31287): "Many things are much harder to implement with it … performance …
   Merging these two techniques also seems problematic" [CR] — the creator's own verdict on fusing growth-based and
@@ -958,7 +957,7 @@ Tags: [CR] creator says so · [US×n] users say so (n distinct commenters) · [R
 * **Wall-less towns**: "the borders are too well defined" (Reddit 6cg1ol) [CR].
 * **Community demand signal** (22717 comments): editable/named districts, POI marking with icons and descriptions, a
   demographics generator tied to city size, an open export format [US×many]; a JSON export exposing "the voronoi
-  structure/neighbours" (`Glidias`) [US×1]. Creator roadmap items never shipped: multiple nested/independent wall sets,
+  structure/neighbours" (a user) [US×1]. Creator roadmap items never shipped: multiple nested/independent wall sets,
   flexible castle placement / multiple castles, looped rivers, topography/topology editors, custom ward lists, POI
   generation (22717) [CR].
 * **Permalinks impossible on itch** (iframe cannot reach the address bar, 2062) [CR] — a hosting constraint that shaped
@@ -976,7 +975,7 @@ Tags: [CR] creator says so · [US×n] users say so (n distinct commenters) · [R
   zooming" (91172); "technical issues" (219273, 494692); **three separate users asked over ~4 years** (§5) [CR, US×3].
   Framing therefore had to be solved at generation time (§2.4) [INF].
 * **Framing/export page**: "the SVG is always portrait and includes a lot of empty space. That means editing every
-  exported file manually" (`Tom`, 91172) [US×1]; 0.7.2 "chooses a 'window' … more correctly" [CR].
+  exported file manually" (a user, 91172) [US×1]; 0.7.2 "chooses a 'window' … more correctly" [CR].
 * **Edit model gaps (§5)**: districts cannot be added ("I can't say how far this future is") or deleted ("No. What would
   be on its place?"); roads cannot be added or removed after generation; labels cannot be moved ("currently labels can
   only be placed automatically", 494692); district names not persisted in the URL (91172); a city cannot be re-imported
@@ -1120,7 +1119,7 @@ Data model [REC]:
   for MFCG in 2021 (58808794) [CR]; "occasionally they spawn very weird ones which need to be filtered out" (58808794)
   [CR].
 * **T-junctions dominate**; user critique asks for planned wide streets crossing in X-shapes with organic infill
-  (Heath Rezabek, 49191011 comments) [US×1] — the reference cannot express a planned street hierarchy.
+  (a user, 49191011 comments) [US×1] — the reference cannot express a planned street hierarchy.
 * **Lots at arbitrary angles**: the creator is "no longer content" with 2018 building generation and wants "side walls
   … perpendicular to the street" (28088976) [CR].
 * **Curved streets task "much, much more than just drawing curves"**, "too risky" to retrofit → moved to a separate
@@ -1162,9 +1161,9 @@ Data model [REC]:
 * **Integration expected to be lossy**: "Most likely, it won't be possible to reproduce a district in Neighbourhood
   Generator exactly as it looks in MFCG, and it really bother me" (70917627 comments) [CR]; a power user's wishlist:
   per-building objects in JSON so a mansion can be dropped into a neighbourhood, neighbourhoods into cities, cities
-  into the realm map, SVG masks per layer, layered UV-mapped OBJs (103335095, Javin Bond) [US×1].
+  into the realm map, SVG masks per layer, layered UV-mapped OBJs (103335095, a user) [US×1].
 * **Economic character requested twice, unanswered**: tags changing density, building size, proximity and alley
-  frequency (141198168, T Mexx) and socio-economic neighbourhood classes (70917627) — "there aren't many tools for
+  frequency (141198168, a user) and socio-economic neighbourhood classes (70917627) — "there aren't many tools for
   this: it can only choose different values for the minimum and maximum street widths, the average building and block
   size" [US×2, CR].
 * **River-delta MFCG option** asked again in 2026, still unbuilt (165462094) [US×1].
@@ -1183,21 +1182,21 @@ are **distinct named commenters** per theme; one person can appear under several
 
 | # | theme | distinct commenters (post) | n | creator's answer | user workaround seen |
 |---|---|---|---|---|---|
-| B1 | zoom, pan, local view | Callum (27564017), Tubal (47063541), Nelian (219273), QM (494692), T Mexx (100431269), Quenten Walker (34061942), Tom (91172, export viewport) | 7 | "big flaw … technical reasons"; OpenFL; "harder to implement than it seems"; District View instead | crop SVG exports |
-| B2 | save/load, persist edits and landmarks, import own JSON | iamdum (153064), Daniel Gill (46685301), Christov (219273), Silent Observer (102377277), Philipp Schlesinger (32650629), Robert Conley (62336213), "no problem!" (494692), maurosson15 (494692), Killians (494692) | 9 | "no way to save those changes"; JSON "can't be imported back"; waits for a stable architecture | SVG → Inkscape; hand-written POI JSON |
-| B3 | NG-fidelity districts stitched into the city, detail levels | Matt Wallis, Rin Vindor, Simen Lande, Pinguid (58808794); Moritz Hackl, Robert Conley, C.R. Shelidon (59046807); T Mexx (58808794, 70917627, 100431269); Javin Bond (103335095) | 9 | "too visually noisy"; "lost interest in NG"; exact reproduction "won't be possible … it really bother me" | assemble "slices" / collage by hand |
-| B4 | building detail, mansion/floor-plan links | arlechinu (101529), Hubert Marceau (29538966), Navylegokid, headzombie (123268), Marius (64375271), Kevin Cork (86093774), T Mexx (100431269), Javin Bond (103335095), Quenten Walker (37407181) | 9 | "not easy … performance is just one of the problems"; right-click to Procgen Mansion exists | — |
-| B5 | content: demographics, shops, class, counts, numbering | LionHeart5 (22717), Agustín Molina (79147510), T Mexx (70917627), Allen Call (59046807), Vicky Radcliffe (58808794), Justa Badge (47063541), Sherevar (11802), EltharinFireDragon (153064), Hubert Marceau (28088976) | 9 | numbering "would affect performance badly"; "why?"; class = "different values for … street widths … building and block size" | external spreadsheets and population generators |
-| B6 | edit operations | SaintB, BCS (91172); Dragonzofdeath, harpymarpy, VampriruM, LionHeart5, MrKella (494692); Rocketman Dan (22717); stintles (22794); Quenten Walker (34822131); Allen Varney (41711473); Justa Badge (47063541) | 12 | "No. What would be on its place?"; roads only via a new map; desktop-only; blocked by architecture | reroll; warp/bloat |
-| B7 | water configurations | Nik Balson (101942512), Steve Mangione (165462094), supernal (34104), Daniel (61026228), sectorbob (1206), stintles (22794) | 6 | "next on my list" (island, 2026); confluences/islands requested "for a long time" | warp the coast by hand |
-| B8 | export formats and fidelity | Tom (37407181, 91172), saikofish, SpaceDiceMan, LDOG (123268), HuguesGauthier (576591), Ealiom (11802), Hubert Marceau (29538966), Will (61026228), Xariun (30234656), T Mexx (87882877), Javin Bond (103335095), buckle2000, Aktane (3091), Glidias (22717), cedarwolf (34104) | 15 | "discontent with GeoJSON"; "too much code to maintain"; 8 MP limit → SVG | third-party GeoJSON converter; Krita/Inkscape post-processing |
-| B9 | overworld / region alignment | Glidias, Distraction Tactics (46967), bindusara (123268), Jonathon Hadley (79147510, 68936414) | 4 | "For inland settlements it doesn't work" | set `size` by hand |
-| B10 | discoverability, UI state, browser reliability | sehrgut42 (219273), SophieNicole (494692), Quenten, psotos, Alresu (123268), Cassilas, Merkron, youseef22 (101529), Tubal (47063541), Ransom Planet Games (47063541), Killians (494692), Daniel (61026228) | 12 | "causes too much confusion"; "very confusing, but I think I've fixed it" | switch browser; forum hunting |
-| B11 | size and scale semantics | bindusara (123268), Steve Davies (121415691), Quenten (345262), PliscoFlisco1893 (711706), Silent Observer (102377277), Na-chans-comics (79147510) | 6 | "Dimensions are a mess"; "scale … probably wrong" | trial-and-error `size` values |
-| B12 | terrain and elevation | Allen Varney (41711473), Quenten, bindusara, T Mexx (123268) | 4 | "rarely present on city maps anyway" | — |
-| B13 | style and control regressions | sb.works (102377277), Johnn & Jochen (114858238), Allen Varney (40345972), Ransom Planet Games (47063541), Ti Munro, Falderol (1367), PoochieMoo (31287) | 7 | "I will consider this"; shadows optional | old desktop builds to recover removed options |
-| B14 | planning and realism critiques | Heath Rezabek (49191011), llynglas (3091), Colt Hack (46967), Rocky Weaver (64375271) | 4 | T vs X not adopted; rejection "will increase generation time"; gate wards "a hint" | reroll until gate wards vanish, warp them away |
-| B15 | non-medieval / abstract use | Misteradd (27564017), Sherevar (22717), Ransom Planet Games (47063541), Heath Rezabek (45360377) | 4 | "I do want to keep it abstract" (22717) | Photoshop repaint |
+| B1 | zoom, pan, local view | a user (27564017), a user (47063541), a user (219273), a user (494692), a user (100431269), a user (34061942), a user (91172, export viewport) | 7 | "big flaw … technical reasons"; OpenFL; "harder to implement than it seems"; District View instead | crop SVG exports |
+| B2 | save/load, persist edits and landmarks, import own JSON | a user (153064), a user (46685301), a user (219273), a user (102377277), a user (32650629), a user (62336213), a user (494692), a user (494692), a user (494692) | 9 | "no way to save those changes"; JSON "can't be imported back"; waits for a stable architecture | SVG → Inkscape; hand-written POI JSON |
+| B3 | NG-fidelity districts stitched into the city, detail levels | four users (58808794); three users (59046807); a user (58808794, 70917627, 100431269); a user (103335095) | 9 | "too visually noisy"; "lost interest in NG"; exact reproduction "won't be possible … it really bother me" | assemble "slices" / collage by hand |
+| B4 | building detail, mansion/floor-plan links | a user (101529), a user (29538966), two users (123268), a user (64375271), a user (86093774), a user (100431269), a user (103335095), a user (37407181) | 9 | "not easy … performance is just one of the problems"; right-click to Procgen Mansion exists | — |
+| B5 | content: demographics, shops, class, counts, numbering | a user (22717), a user (79147510), a user (70917627), a user (59046807), a user (58808794), a user (47063541), a user (11802), a user (153064), a user (28088976) | 9 | numbering "would affect performance badly"; "why?"; class = "different values for … street widths … building and block size" | external spreadsheets and population generators |
+| B6 | edit operations | two users (91172); five users (494692); a user (22717); a user (22794); a user (34822131); a user (41711473); a user (47063541) | 12 | "No. What would be on its place?"; roads only via a new map; desktop-only; blocked by architecture | reroll; warp/bloat |
+| B7 | water configurations | a user (101942512), a user (165462094), a user (34104), a user (61026228), a user (1206), a user (22794) | 6 | "next on my list" (island, 2026); confluences/islands requested "for a long time" | warp the coast by hand |
+| B8 | export formats and fidelity | a user (37407181, 91172), three users (123268), a user (576591), a user (11802), a user (29538966), a user (61026228), a user (30234656), a user (87882877), a user (103335095), two users (3091), a user (22717), a user (34104) | 15 | "discontent with GeoJSON"; "too much code to maintain"; 8 MP limit → SVG | third-party GeoJSON converter; Krita/Inkscape post-processing |
+| B9 | overworld / region alignment | two users (46967), a user (123268), a user (79147510, 68936414) | 4 | "For inland settlements it doesn't work" | set `size` by hand |
+| B10 | discoverability, UI state, browser reliability | a user (219273), a user (494692), three users (123268), three users (101529), a user (47063541), a user (47063541), a user (494692), a user (61026228) | 12 | "causes too much confusion"; "very confusing, but I think I've fixed it" | switch browser; forum hunting |
+| B11 | size and scale semantics | a user (123268), a user (121415691), a user (345262), a user (711706), a user (102377277), a user (79147510) | 6 | "Dimensions are a mess"; "scale … probably wrong" | trial-and-error `size` values |
+| B12 | terrain and elevation | a user (41711473), three users (123268) | 4 | "rarely present on city maps anyway" | — |
+| B13 | style and control regressions | a user (102377277), a user (114858238), a user (40345972), a user (47063541), two users (1367), a user (31287) | 7 | "I will consider this"; shadows optional | old desktop builds to recover removed options |
+| B14 | planning and realism critiques | a user (49191011), a user (3091), a user (46967), a user (64375271) | 4 | T vs X not adopted; rejection "will increase generation time"; gate wards "a hint" | reroll until gate wards vanish, warp them away |
+| B15 | non-medieval / abstract use | a user (27564017), a user (22717), a user (47063541), a user (45360377) | 4 | "I do want to keep it abstract" (22717) | Photoshop repaint |
 
 What the tally says (PLAUSIBLE reading of CONFIRMED counts): the loudest *unmet* demands are export fidelity and
 interop (15), editing operations (12), UX clarity (12), persistence (9), neighbourhood-scale detail (9), building detail
@@ -1237,7 +1236,7 @@ class terms. All 31 matching lines were read, and every commenter name was check
     Trees later fill these "shared courtyards" (62336213).
   - CR: in 2017 the creator planned to treat small shapes as plots and place buildings of the desired shape inside them
     (Reddit 6cg1ol, paraphrased in `mfcg-devlogs-a.md` E1.4). A user proposed the same thing: a triangular lot as a fence
-    with a rectangular house inside (agnate, 1367). It shipped only as the Complex display mode (0.5.3, 34104).
+    with a rectangular house inside (a user, 1367). It shipped only as the Complex display mode (0.5.3, 34104).
   - OS: 2017 `createAlleys` returns the houses themselves. A garden is a leaf dropped with probability `emptyProb`: 0.03
     for Slum, 0.04 by default, 0.15 for Merchant, 0.2 for Patriciate and 0.25 for Military. So a garden is a missing
     house, not part of anyone's plot (`os-wards-render.md` §4.4, §6.2).
@@ -1246,9 +1245,9 @@ class terms. All 31 matching lines were read, and every commenter name was check
     ward, built 40 % of the time as a hollow ring and 60 % as an orthogonal block (§6.4). The castle "always occupies one
     cell" (41711473). There is nothing in between: no inn with a yard and stables, no manor with outbuildings, no
     workshop court.
-  - Users: "Create each individual building as a unique 'object' … A general 'dwelling' generator" (Javin Bond,
-    103335095); "using the footprint of the generated building as a starting point" for mansions (Hubert Marceau,
-    29538966); the lot as a fence (agnate, 1367). The B4 mansion-integration asks are already counted in SIM-2.
+  - Users: "Create each individual building as a unique 'object' … A general 'dwelling' generator" (a user,
+    103335095); "using the footprint of the generated building as a starting point" for mansions (a user,
+    29538966); the lot as a fence (a user, 1367). The B4 mansion-integration asks are already counted in SIM-2.
 - **User impact:** at city zoom every block reads either as a solid terrace or as evenly spaced detached houses. There
   are no gardens behind the frontage, no inn yards and no estates. The map cannot say who holds a piece of ground or what
   lies behind a frontage. The stage-3 building generator has no parcel to fit into. FTG-class content has nothing to
@@ -1318,7 +1317,7 @@ class terms. All 31 matching lines were read, and every commenter name was check
   - What works: outskirts filtering "decreases the density of streets there, while keeping the density of buildings
     along those streets relatively high" (87882877). This rule changes granularity with distance from the centre, and it
     reproduces ribbon development.
-  - Users: T Mexx asked twice.
+  - Users: one user asked twice.
     - 2022, on NG: "wealthy, clean, large homes spaced out more, while a poorer part of town might be smaller, dense,
       squalid shacks" (70917627).
     - 2025, on UP, unanswered: "economic tags that could change the density, size, and proximity of the buildings and
@@ -1327,7 +1326,7 @@ class terms. All 31 matching lines were read, and every commenter name was check
 
     The creator's 2022 answer: "there aren't many tools for this: it can only choose different values for the minimum
     and maximum street widths, the average building and block size, and some other variables." Related voices ask for a
-    selectable "Population Density" (LionHeart5, 22717) and say "if streets and alleyways are sized up" (Matt Wallis,
+    selectable "Population Density" (a user, 22717) and say "if streets and alleyways are sized up" (a user,
     58808794).
   - Correction to Appendix A.12: its "US×2" counts requests. It is one commenter asking twice, as Appendix B (B5)
     already lists.
@@ -1379,7 +1378,7 @@ class terms. All 31 matching lines were read, and every commenter name was check
   - 11. A continuous streetwall on dense frontages, with the yards behind it rather than gaps along the street
     (141198168).
   - 12. Random variety around the mean, so that wealth never makes a quarter monotonous (`os-wards-render.md` §6.2).
-- **CONFIRMED vs PLAUSIBLE:** every count, constant, quote and commenter name above was read or executed, so it is
+- **CONFIRMED vs PLAUSIBLE:** every count, constant and quote above, and the commenter behind each quote, was read or executed, so it is
   CONFIRMED. That the live build has no wealth axis is PLAUSIBLE: it is inferred from the district-type list, because the
   per-district parameters cannot be observed. That `Block.filterInner` removes lots without frontage is an inference in
   `profile-mfcg.md` §4.9, drawn from exact call counts and the screenshots.

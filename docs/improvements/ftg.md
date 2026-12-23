@@ -1,5 +1,15 @@
 # improvements/ftg — weakness ledger for Thomas Allerton's Fantasy Town Generator
 
+> **Note of 2026-12-23.** The passages below were written before three claims about other makers' programs were
+> withdrawn on 2026-09-27 (`docs/AMENDMENTS-2026-09-27c.md`, items 42, 49 and 50). Where a passage still states one of
+> them, this is true instead:
+> (1) NG does not lose 42 % of its lot leaves by a failure. It builds a lot only when the lot has frontage, passes a shape
+> test and stays clear of the neighbourhood's outline; the leaves without frontage are the court, by design (item 42).
+> (2) What we called FTG's lots (441 m² in every class, 53 % of the buildings inside one) are lawn patches. FTG never sends
+> lots or plots, so there is no evidence here that its plot areas lack a gradient (item 49).
+> (3) What we called FTG's entrance (2.99 m from the road; absent on 3.9 % and 10.0 % of the buildings) is the point where a
+> building's night light is drawn. FTG sends no doors, so there is no evidence here of buildings without one (item 50).
+
 Lane `improvements/ftg` (Opus weakness-miner seat), 2026-09-25. Purpose: the raw material for designing something
 BETTER than FTG. Every entry names the weakness, who says so, the evidence, the user impact, the root cause as far as
 knowable, how a new design could beat it, how the win would be MEASURED, and what the reference gets right that a fix
@@ -56,7 +66,7 @@ geometry/realism, VAR variety/control, EDT editing/locality, PERF scale/performa
 DAT data/export, SIM simulation/content, UX workflow.
 
 **Who says so:** **CR** = the creator (Thomas Allerton) in a post, the user guide, or a comment reply. **US×n** = n
-distinct named commenters in the raw FTG threads (names, posts and dates in Appendix B). **REC** = our recordings: the
+distinct named commenters in the raw FTG threads (posts and dates in Appendix B). **REC** = our recordings: the
 two decoded settlement payloads (Galeiaward 2026-09-21, Nevervalley 2026-09-25), the create request, and the client
 profiles. FTG emits no console trace, so there are no retry or discard logs to count, unlike MFCG.
 
@@ -151,11 +161,11 @@ CONFIRMED by execution.
   regularity.
 
 ### ROB-2 · Planarity and identity are enforced piecemeal, so generated streets break the tools built on them [BASE]
-- **Who:** CR (four posts) · US×1 (Sazra) · REC.
+- **Who:** CR (four posts) · US×1 · REC.
 - **Evidence:**
   - A road or wall drawn over a road "breaks"; it is "supposed to snap so it splits the existing road in two"
     (CR, 75844005, 2023-02-19).
-  - The fill tool "sometimes just fills half of the town", with "problems with generated streets but works for self-drawn streets" (US Sazra, 2023-02-20).
+  - The fill tool "sometimes just fills half of the town", with "problems with generated streets but works for self-drawn streets" (a user, 2023-02-20).
   - Snapping "depend[ed] on the camera angle" (103668405).
   - "Two different intersections could have the same world position … this breaks things". This stopped district
     re-roll from working. "I *think* I've found the root cause", and existing settlements were repaired server-side
@@ -217,7 +227,7 @@ CONFIRMED by execution.
   the town: the river through the centre is a feature.
 
 ### ROB-4 · No seed, no determinism, no replay: every change is a new town [BASE; EVO-hook]
-- **Who:** REC · CR · US×4 (Apophenic Realms, Kole D, Peter Hawkins, leo cameron).
+- **Who:** REC · CR · US×4.
 - **Evidence:**
   - `seed: null` in both captured requests (`ftg-docs-params.md` §5.14).
   - Changing one leaf changed the whole geography: 4 → 3 districts and 17 → 29 towers (§2).
@@ -225,8 +235,8 @@ CONFIRMED by execution.
     render (`useSettlements__map.md`). Determinism is untested (`_critic-ftg.md` §6.4).
   - Users: a reproducible "generate on first link, load the same town on each successive link" was asked for, with
     watabou's `?seed=` URL given as the model; the answer was "no plans for a direct API" (75844005, 2023-02-11). "Render
-    a bunch of maps till I get one on the side I want" (Kole D, 130937474). "Generate 3 layouts before" populating was
-    refused (127128581). "Time to regen all my northern settlements" (leo cameron, 147332188) meant regenerating to get
+    a bunch of maps till I get one on the side I want" (a user, 130937474). "Generate 3 layouts before" populating was
+    refused (127128581). "Time to regen all my northern settlements" (a user, 147332188) meant regenerating to get
     new features.
 - **User impact:** no controlled tweaking (change the coast, keep the town), no shareable recipe, no reproducible bug
   reports, and every experiment costs the authored details.
@@ -325,9 +335,9 @@ CONFIRMED by execution.
   - A height map was prototyped as a Perlin/simplex raster (106664214), then shelved: "not entirely sure how to display it on the 2-D map", and fitting it into the road algorithm "will be … interesting" (120828892).
   - "Mountains aren't properly supported yet" (147332188, 2026-01-07); "No options for mountains or cliffs/ravines at
     the moment" (137812814, 2026-04-01).
-  - Users (Appendix B): Kyle, Thomas Bendesen, Will Lillard, Peter Hawkins, Bri Rowland, leo cameron ("Helms Deep type
-    style") and 5H4P35H1F7 ("a town on a mountain or at the bottom of a cliff or ravine").
-  - Underground: "dwarf city built within the mountains or a drow colony in the underdark", where the "colors and building type aren't convincing" (Freddy Hewitt, 133016301), "darker stone texture, mushroom farms" (Deahal, 137812814). The
+  - Users (Appendix B): seven users, among them one ("Helms Deep type
+    style") and another ("a town on a mountain or at the bottom of a cliff or ravine").
+  - Underground: "dwarf city built within the mountains or a drow colony in the underdark", where the "colors and building type aren't convincing" (a user, 133016301), "darker stone texture, mushroom farms" (a user, 137812814). The
     creator: "At the moment that isn't possible".
 - **User impact:** the most-requested map feature in the threads is absent. Hill towns, acropolis sites, river-cliff
   towns and valley towns cannot be made. Walls, castles and roads cannot respond to ground.
@@ -353,7 +363,7 @@ CONFIRMED by execution.
   "rolling countryside" default should remain the default rendering tier.
 
 ### GEO-4 · Fortifications are thin: the wall is a tower chain, gates are not objects, and the castle is a fitted template [BASE; EVO-hook]
-- **Who:** CR · REC · US×1 (Jason DeGonia).
+- **Who:** CR · REC · US×1.
 - **Evidence:**
   - Recorded: the wall is serialised only as tower points: 17 in Galeiaward, all of them vertices of one district ring,
     median spacing 39 m, an open 473 m chain from river bank to coast (`_critic-ftg.md` §4 row 19; F15); 29 in
@@ -366,7 +376,7 @@ CONFIRMED by execution.
   - The castle is "a random wall layout" fitted into its district lot (137812814), and is only generated with a
     king/queen government (144226579).
   - A castle-centred ringed city is "tricky"; "it might be easier to manually place a castle after generation"
-    (CR to Jason DeGonia, 144226579).
+    (CR to a user, 144226579).
 - **User impact:** walls do not govern movement (roads cross anywhere), gates cannot be named, used or converted, and
   castles are decorative stamps whose siting ignores defensibility.
 - **Root cause:** the wall is a by-product ("place wall after" a stage) traced over existing lots. It is not a
@@ -388,7 +398,7 @@ CONFIRMED by execution.
   grows outside it (120828892/09; stage 1 = 20 % of buildings, walled). So does configurable multi-ring walling.
 
 ### GEO-5 · Water is heuristic: two-arm coasts, rivers that can loop into the sea, border-touch typing, faceted outlines, template harbours [BASE]
-- **Who:** CR · REC · US×2 (Kole D, 5H4P35H1F7).
+- **Who:** CR · REC · US×2.
 - **Evidence:**
   - Coasts grow "in two arms … until it hits the edge of the map". Detail is "etched" as bays or headlands
     (`createSettlement__water.md`).
@@ -397,7 +407,7 @@ CONFIRMED by execution.
   - Harbours are one of six template polygons "carve[d] out of a waterfront district" (`ftg-docs-params.md` §4.3). The
     12 recorded piers are identical: 75.6 m long, 15 m apart (F11).
   - Water cannot be drawn through a red exclusion circle at the origin.
-  - Coast side: "render a bunch of maps till I get one on the side I want" (Kole D, 2025-06). The compass-direction
+  - Coast side: "render a bunch of maps till I get one on the side I want" (a user, 2025-06). The compass-direction
     control shipped only in 2026-05 (157283634).
   - Earlier: "buildings and farmland always ended up too close to the ocean edge", and the coast was "pretty smooth
     with no interesting details" (CR, 130937474); now fixed by beach, cliff and rock bands.
@@ -420,7 +430,7 @@ CONFIRMED by execution.
   hard legality rule (rivers bridged, oceans terminate roads).
 
 ### GEO-6 · Land use is emergent, not rule-based: resources, noxious trades, factions and class geography do not shape the map [BASE; S3-hook context]
-- **Who:** CR · US×1 (IronWithinIronWithout).
+- **Who:** CR · US×1.
 - **Evidence:**
   - Resources: "This doesn't affect generation, but does affect the settlement simulation" (`createSettlement__overview.md`).
   - District type comes from "the remaining unplaced buildings, and what the lot is next to", with the scoring unstated
@@ -476,7 +486,7 @@ CONFIRMED by execution.
 ## 5. Variety and control
 
 ### VAR-1 · Controls act on the growth process, not on outcomes; intent is reached by redrawing or re-rolling [BASE]
-- **Who:** CR · US×6 (Kole D, 5H4P35H1F7, Jason DeGonia, The LoreMaster's Workshop, Peter Hawkins, Kyle).
+- **Who:** CR · US×6.
 - **Evidence:**
   - A stage has 14 fields and the suburb stage 16, and some are not exposed at all (`roundedEdges`,
     `createPerimeterSpokes`, `perimeterSpokeDistanceMultiplier`; `ftg-docs-params.md` §1.3–1.4).
@@ -485,11 +495,11 @@ CONFIRMED by execution.
     segments give larger lots, "but … this isn't guaranteed".
   - The form spans 12 sections (149103655).
   - Users reach intent indirectly:
-    - coast side by re-rolling or drawing water (Kole D; 5H4P35H1F7);
-    - a castle-centred ringed city is "tricky … easier to manually place a castle" (Jason DeGonia);
-    - a valley town with only through-roads needed a new option (LoreMaster's Workshop, shipped 2025-03);
-    - a layout preview before population was refused (Peter Hawkins);
-    - walls and district boundaries cannot be drawn first (Kyle, VAR-2).
+    - coast side by re-rolling or drawing water (a user; another user);
+    - a castle-centred ringed city is "tricky … easier to manually place a castle" (a user);
+    - a valley town with only through-roads needed a new option (a user, shipped 2025-03);
+    - a layout preview before population was refused (a user);
+    - walls and district boundaries cannot be drawn first (a user, VAR-2).
 - **User impact:** power users learn the growth machine, casual users re-roll, and neither can say "three gates, one
   wall ring, market by the river, coast to the west" and get it.
 - **Root cause:** parameters are the internal agent's knobs exposed one-to-one (the UI "is a direct window onto internal
@@ -510,11 +520,11 @@ CONFIRMED by execution.
   presets. Intent targets must not become a mandatory questionnaire.
 
 ### VAR-2 · Authored constraints cannot be generator input: only water can be pre-drawn [BASE; ASSIGN-hook]
-- **Who:** US×1 FTG (Kyle) + US×1 in the MFCG devlog threads (BCS) · CR.
+- **Who:** US×1 FTG + US×1 in the MFCG devlog threads · CR.
 - **Evidence:**
   - It would be "really handy" to "lay down some initial walls and district boundaries" before the generator fills in the
-    rest (Kyle, 103668405, 2024-06-01).
-  - "draw out the placements of farms, bridges, and certain buildings, walls" (BCS, MFCG
+    rest (a user, 103668405, 2024-06-01).
+  - "draw out the placements of farms, bridges, and certain buildings, walls" (a user, MFCG
     devlog 91172).
   - FTG's only pre-generation authoring is the initial water state (river path, ocean shape, ponds, islands via two
     ocean shapes) (153121107, `createSettlement__water.md`).
@@ -567,13 +577,13 @@ CONFIRMED by execution.
 ## 6. Editing and regeneration locality
 
 ### EDT-1 · Regeneration destroys authored work and people, and the generator cannot tell edited from generated [BASE; EVO-hook; ASSIGN-hook]
-- **Who:** CR (guide + posts) · US×2 (Dylan Kennedy, Deahal).
+- **Who:** CR (guide + posts) · US×2.
 - **Evidence:**
   - Re-roll district "will delete any existing buildings + decoration" and create a new district "filled with buildings + new people" (84680671).
   - Bulk regenerate: "Regenerating buildings will delete any residents" … "This action cannot be undone" ([SHOWN] 159738553/19).
   - The guide on jobs: existing buildings keep unfilled postings because "the generator doesn't know which ones you are happy to have edited" (`editSettlement__regenerate_area.md` L80).
   - Re-rolling a building to a type without jobs makes its workers unemployed (`editSettlement__buildings.md`).
-  - Users: Dylan Kennedy doesn't want to re-roll the district: it holds "custom locations I already baked in" (120828892). Deahal: a regenerated area comes out "too snug" (denser than the original
+  - Users: a user doesn't want to re-roll the district: it holds "custom locations I already baked in" (120828892). A user: a regenerated area comes out "too snug" (denser than the original
     with the same settings, lining invisible edges), and there is no density or road-padding control (157283634; the
     invisible-edge bug fixed the same day).
   - An accidental person deletion needed the creator's backups: "I store backups of settlements so I'll make a copy
@@ -596,18 +606,18 @@ CONFIRMED by execution.
   - Entities touched outside the scope = 0.
   - Undo coverage = all operations.
   - People lost by a regeneration (reported, and 0 unless requested).
-- **Over-correction risk:** FTG's dual workflow is the most praised thing in the threads: "I can use the generation's broad strokes or get super specific whenever I want!"; other tools are "basically one or the other" (Deahal, 157283634).
+- **Over-correction risk:** FTG's dual workflow is the most praised thing in the threads: "I can use the generation's broad strokes or get super specific whenever I want!"; other tools are "basically one or the other" (a user, 157283634).
   Locks must not make regeneration timid by default. The scope is the user's choice.
 
 ### EDT-2 · Existing towns are frozen: new features and fixes never reach them [BASE; EVO-hook]
-- **Who:** CR · US×3 (Kole D, yingfortheking, leo cameron).
+- **Who:** CR · US×3.
 - **Evidence:**
   - New coast and harbour features "need to be manually added to existing settlements"; "the new generation only
     applies to new settlements" (CR reply, 130937474).
   - "There is no way to automatically regenerate settlements with these features" (151265004, 2026-03-13).
   - The half-elf description fix applies "only for new settlements" (86856028).
   - Only data repairs are retroactive (the duplicate-intersection repair, 153121107).
-  - leo cameron: "Time To regen all my northern settlements" (147332188) — the workaround costs their edits.
+  - A user: "Time To regen all my northern settlements" (147332188) — the workaround costs their edits.
 - **User impact:** long campaigns are stuck on the generator version they started with, and upgrading means rebuilding.
 - **Root cause:** the persisted object is the materialised output with baked text ("persistence is sacred",
   `ftg-posts-a.md` §4.5). The recipe that produced it is not stored, so it cannot be replayed.
@@ -623,17 +633,17 @@ CONFIRMED by execution.
   the upgrade must stay explicit and reversible.
 
 ### EDT-3 · Semantic and bulk editing came late and stays coarse [BASE; EVO-hook]
-- **Who:** US×6 (Chris Wilson, Fraser Macdonald, Dylan Kennedy, peter ngo, Jason DeGonia, Hunter Pritt) · CR.
+- **Who:** US×6 · CR.
 - **Evidence:**
   - Bulk edit and regenerate for buildings arrived only in 2026-06 (159738553), and "people linked to the buildings are
-    not updated in any way". Before that: "If I could re roll many buildings at once that would be huge"; one by one "in a big city is very slow" (Dylan Kennedy, 120828892, 2025-03-06).
-  - Ruins: asked in 2023 and 2024 (Chris Wilson; "still on the to do list"). "Rubble-ize" a lassoed part of the city for
-    campaign devastation (Fraser Macdonald, 91451446).
-  - No post-generation religion redistribution and "no easy way to change whole families" (peter ngo, 79527117).
+    not updated in any way". Before that: "If I could re roll many buildings at once that would be huge"; one by one "in a big city is very slow" (a user, 120828892, 2025-03-06).
+  - Ruins: asked in 2023 and 2024 (a user; "still on the to do list"). "Rubble-ize" a lassoed part of the city for
+    campaign devastation (a user, 91451446).
+  - No post-generation religion redistribution and "no easy way to change whole families" (a user, 79527117).
   - Races, religions and genders can be added but never deleted "as people or buildings may still be linked to them"
     (101576411).
-  - The roof bulk brush "does miss spots" (Jason DeGonia, 144226579). Players cannot colour their favourite buildings, only
-    pin them (Hunter Pritt, 149103655).
+  - The roof bulk brush "does miss spots" (a user, 144226579). Players cannot colour their favourite buildings, only
+    pin them (a user, 149103655).
 - **User impact:** campaign-driven changes (a fire, a siege, a new guild) are hand work at metropolis scale.
 - **Root cause:** edits operate on records and brushes, not on queries over a typed model. Referential integrity is
   kept by forbidding deletion.
@@ -648,10 +658,10 @@ CONFIRMED by execution.
   something equally safe.
 
 ### EDT-4 · A town exists only in hours and days: no years, no ageing, no growth or ruin [EVO-hook]
-- **Who:** US×3 (Mr. Malice, Chris Wilson, Fraser Macdonald) · CR.
+- **Who:** US×3 · CR.
 - **Evidence:**
   - A user asked for "character age with the map", or a way to "add a year manually" to everyone
-    (Mr. Malice, 65223067, 2026-08-03). The creator: "that currently isn't possible"; "year increases in the time simulation" would be "cool" someday.
+    (a user, 65223067, 2026-08-03). The creator: "that currently isn't possible"; "year increases in the time simulation" would be "cool" someday.
   - The calendar is hours/days/rest days (123982784), and the simulation is an hourly query (`ftg-posts-b.md` §T-08).
   - Ruins and devastation are wanted (EDT-3).
   - The 2023 wall rows ("estimate percentage of buildings within wall") show the growth metaphor was already in the
@@ -704,7 +714,7 @@ CONFIRMED by execution.
   - Load time p50/p95 for 50 k and 200 k.
   - Memory ceiling.
   - Derivation stability: the same person on every view, 100 % across sessions and machines.
-- **Over-correction risk:** the "consistent answer" (Kitt Schlatter, 79527117) is the product. A lazily derived person
+- **Over-correction risk:** the "consistent answer" (a user, 79527117) is the product. A lazily derived person
   must never change once seen: pin anyone a user has looked at or edited. FTG's own race-edit drift (DAT-2) shows what
   happens when derivation is not pinned.
 
@@ -740,7 +750,7 @@ CONFIRMED by execution.
   them; the aim is to make the top tier cheap, not to force it.
 
 ### PERF-3 · A server-bound product: generation, storage and embedding all run through FTG's servers and an iframe [BASE API]
-- **Who:** CR · REC · US×3 (Apophenic Realms, Zips, passivedragon).
+- **Who:** CR · REC · US×3.
 - **Evidence:**
   - Generation is a server call (PUT answered in ≈ 3 s) returning a protobuf (`roadlength100/README.md`,
     `ftg-posts-c.md` §2.21).
@@ -767,10 +777,10 @@ CONFIRMED by execution.
 ## 8. Rendering and style
 
 ### REN-1 · Semantic glyph conflicts and features that look present but cannot be read or clicked [BASE]
-- **Who:** REC/findings · US×1 (Jason DeGonia) · CR.
+- **Who:** REC/findings · US×1 · CR.
 - **Evidence:**
   - Market stalls and shanty-town tents share one saturated cone glyph (F16).
-  - Fenced yards render as outline-only boxes users take for broken buildings: "what are the empty spaces for?" — a box "you cant click on" (Jason DeGonia, 144226579).
+  - Fenced yards render as outline-only boxes users take for broken buildings: "what are the empty spaces for?" — a box "you cant click on" (a user, 144226579).
   - The district label "Ashton is small and nearly hidden" (`ftg-payload-visual.md` §8.8).
   - Grid lines are "too thin and won't be rendered" when zoomed out (159738553).
   - There is no compass or north arrow (`visual-spec.md` §4.5).
@@ -789,11 +799,11 @@ CONFIRMED by execution.
   - Share of visible features that are clickable = 100 %.
   - Label visibility, defined as the share of district labels whose on-screen height reaches the legibility floor at
     default zoom.
-- **Over-correction risk:** FTG's colourful, lit look is praised ("as soon as I saw the lighting changes … I knew I had to subscribe", Teagan, 147332188). Its thematic layers desaturate the base and add a legend
+- **Over-correction risk:** FTG's colourful, lit look is praised ("as soon as I saw the lighting changes … I knew I had to subscribe", a user, 147332188). Its thematic layers desaturate the base and add a legend
   (159738553). Keep both.
 
 ### REN-2 · One lit style plus post-process filters; no print/ink cartography, no underground or biome palettes, lossy SVG [BASE; LAYER-hook]
-- **Who:** CR · US×2 underground (Freddy Hewitt, Deahal) · REC.
+- **Who:** CR · US×2 underground · REC.
 - **Evidence:**
   - The map is a lit three.js scene: normal-mapped canopies and walls, tiled 64² land-use textures, no ink outlines
     (`visual-spec.md` §4.1–4.2, §5).
@@ -852,8 +862,8 @@ CONFIRMED by execution.
 ## 9. Labels and typography
 
 ### LAB-1 · Only district names are drawn; roads are not entities, so there are no street names or addresses [BASE]
-- **Who:** US×2 FTG (Pablo David Gaytan Rodriguez, rumyrrh) + US×2 in the MFCG devlog threads (Sherevar,
-  EltharinFireDragon) · CR · REC.
+- **Who:** US×2 FTG + US×2 in the MFCG devlog threads
+  · CR · REC.
 - **Evidence:**
   - "Have you considered adding names to roads?" (2024-11-29) and "Is there a way to add road names" (2025-06-10); both
     times "on the to-do list" (112861635, 130937474).
@@ -861,7 +871,7 @@ CONFIRMED by execution.
     (`ftg-payload-visual.md` §8.8).
   - Recorded: 62 % of road nodes have degree 2; "a 'road' is an emergent run of edges, not a first-class object"
     (`ftg-payload-visual.md` §5.1).
-  - MFCG users ask to "number all buildings" (Sherevar, devlog 11802; EltharinFireDragon, devlog 153064). FTG answers
+  - MFCG users ask to "number all buildings" (a user, devlog 11802; another user, devlog 153064). FTG answers
     with search and dialogs, not addresses.
 - **User impact:** players cannot say "meet me on Tanners' Row". DMs cannot give directions or hand out a labelled map.
 - **Root cause:** the road store is an edge graph (for the fill tool) without a *way* entity carrying identity, class
@@ -880,16 +890,16 @@ CONFIRMED by execution.
   and remain toggleable.
 
 ### LAB-2 · Names and generated text: random contractions, grammar bugs baked into the file [BASE]
-- **Who:** CR · US×4 (Lucy Jones, Gabriella Galvez, Bri Rowland, Brett).
+- **Who:** CR · US×4.
 - **Evidence:**
   - District names erode by contraction (Rustic Village → Ticwick, Hamlet Tower → Hamower). This is charming, but
     readability needed a syllable budget (≤ 3 syllables for nicknames) added in 2026-05 (157283634).
   - The appearance template produced "Has Is clean shaven." and pronoun agreement bugs; the fix applies to new
-    settlements only (Lucy Jones, 86856028).
-  - Female characters in beard lines outside bearded races (Gabriella Galvez, 120828892). Missing is/are agreement (Bri
-    Rowland, 144226579).
-  - Re-rolled households share surnames (Brett, 79527117; expected by design, reported as a bug).
-  - Event texts were largely LLM-authored ("I used it to come up with a lot of the events I programmed", 79527117).
+    settlements only (a user, 86856028).
+  - Female characters in beard lines outside bearded races (a user, 120828892). Missing is/are agreement (a user,
+    144226579).
+  - Re-rolled households share surnames (a user, 79527117; expected by design, reported as a bug).
+  - The creator writes that he used ChatGPT to come up with many of his events ("I used it to come up with a lot of the events I programmed", 79527117).
 - **User impact:** broken sentences break immersion at the table, and the fixes never reach existing towns.
 - **Root cause:** string-template concatenation with untyped slots; text baked into persisted records.
 - **Beat it:**
@@ -907,7 +917,7 @@ CONFIRMED by execution.
 ## 10. Data model, export and interop
 
 ### DAT-1 · Exports are one-way and lossy, and there is no API or public schema [BASE API; LAYER-hook]
-- **Who:** US×5 (Apophenic Realms, DarkEspeon, Dylan Kennedy, Kitt Schlatter, Scott Franzitta) · CR.
+- **Who:** US×5 · CR.
 - **Evidence:**
   - GeoJSON omits districts: asked 2025-01-12 and "added … to the to-do list" (112861635). They are still absent from
     the 2026-09 guide ("backgrounds, edges, buildings, and their outlines", `useSettlements__export.md`; F26).
@@ -915,7 +925,7 @@ CONFIRMED by execution.
   - The building JSON export is "quite different to the building edit request format", and the creator does not "want to maintain that as an API" (120828892), so no round trip.
   - "Currently there are no plans for a direct API" (75844005).
   - Settings lived in cookies/localStorage, "which users were losing" (`ftg-posts-b.md` §T-33). One user copied
-    localStorage through the browser console as a workaround (Scott Franzitta, 79527117). A settings file arrived in
+    localStorage through the browser console as a workaround (a user, 79527117). A settings file arrived in
     2025-04, and the reason the full settings were not stored server-side was: "Some of those things I don't want to
     commit making backwards compatible".
   - Edge types are undocumented on the wire (14 types identified only by our measurement, F9–F11).
@@ -939,7 +949,7 @@ CONFIRMED by execution.
   integer centimetres; zig-zag sint32) is efficient. Keep a compact binary encoding of the same schema.
 
 ### DAT-2 · The model is incomplete and inconsistently keyed: unserialised lots, districtless buildings, index-keyed references [BASE; S2; S3-hook; ASSIGN-hook]
-- **Who:** REC · CR (guide) · US×2 (Daniel Watson, NeutronTaboo: reference consistency via the guild bug).
+- **Who:** REC · CR (guide) · US×2 (reference consistency via the guild bug).
 - **Evidence:**
   - Recorded containment gaps. District-stage lots are not serialised, so only 53 % of buildings lie in any lot. 49 %
     and 36 % of buildings lie in no district ring (§2). The forest is stored twice (as a lot and as a tree region). The
@@ -974,16 +984,16 @@ CONFIRMED by execution.
   (relations 30 % → 10 % of the file, 95869798) are the right economy; key them properly.
 
 ### DAT-3 · VTT integration is an iframe: no tokens, no walls or doors, and the real workflow is a PNG plus manual fixes [BASE; LAYER-hook]
-- **Who:** US×3 (Zips, passivedragon, The LoreMaster's Workshop) + US×2 install friction (Dustybin, Jacob Kerpan) · CR.
+- **Who:** US×3 + US×2 install friction · CR.
 - **Evidence:**
   - Missing token support is "a really big problem"; "Combat on these fantastic maps is flat out impossible"
-    (passivedragon, 120828892, 2025-04-04).
-  - Zips' workflow: generate in FTG, then "exporting to PNG, tweaking resolution for tokens to fit the paths", then add trigger tiles (2025-02-02).
+    (a user, 120828892, 2025-04-04).
+  - A user's workflow: generate in FTG, then "exporting to PNG, tweaking resolution for tokens to fit the paths", then add trigger tiles (2025-02-02).
   - The creator: rewriting the rendering for Foundry "would double all future front-end work"
     (120828892). He recommends "just exporting the map as an image", with FTG "in another window".
   - Roll20 needs a browser extension that every player installs (127128581).
-  - Install friction: the Foundry module folder must be renamed (Dustybin, 81472775), and the origin URL goes into FTG,
-    not Foundry (Jacob Kerpan, 81472775).
+  - Install friction: the Foundry module folder must be renamed (a user, 81472775), and the origin URL goes into FTG,
+    not Foundry (a user, 81472775).
   - The Foundry scene is 5000 × 5000 with `tokenVision: false`, hosting the iframe only (`ftg-payload-visual.md` §7.1).
 - **User impact:** the tool's richest use (a living town at the table) cannot coexist with tactical play; users lose
   interactivity or tokens, never keep both.
@@ -1004,13 +1014,13 @@ CONFIRMED by execution.
 ## 11. Simulation and content (the FTG-class layer)
 
 ### SIM-1 · The content → map handoff is one-way: the map cannot push back on the roster [BASE]
-- **Who:** CR · US×3 (Peter Hawkins, IronWithinIronWithout, Kole D).
+- **Who:** CR · US×3.
 - **Evidence:**
   - The creator: FTG "generates the details before the layout … I don't see this ever changing" (127128581;
     C12/F14). Consequences:
     - Factions cannot shape the map ("generated before buildings are placed", 84680671).
-    - A layout preview before population was refused (Peter Hawkins).
-    - Layout-side needs (a castle-centred ring, coast side) are worked around by hand or by re-rolls (Kole D).
+    - A layout preview before population was refused (a user).
+    - Layout-side needs (a castle-centred ring, coast side) are worked around by hand or by re-rolls (a user).
   - The reverse leak: empty-space backfill "randomly pick[s] buildings to fill in the space", creating new people, and
     re-rolls make it "very easy to make a settlement much larger". The settlement list's population went stale and was
     replaced by a classification (84680671, 88558259).
@@ -1032,17 +1042,17 @@ CONFIRMED by execution.
   - The layout-first preview path works (user test).
   - Reconciliation converges in ≤ k iterations (bounded).
 - **Over-correction risk:** FTG's guarantee that every building has a purpose and people is exactly why users call it
-  "almost … a fully featured back end … I'd almost compare it to Dwarf Fortress" (Zips, 120828892). Do not regress to
+  "almost … a fully featured back end … I'd almost compare it to Dwarf Fortress" (a user, 120828892). Do not regress to
   watabou's "ward names are hints".
 
 ### SIM-2 · Roster and economy counts are implausible or hard to control [BASE]
-- **Who:** US×4 (Chris Wilson, Dylan Kennedy, Daniel Watson, NeutronTaboo) · CR.
+- **Who:** US×4 · CR.
 - **Evidence:**
   - Asked for a way "to exclude … buildings of a particular type" or cap them: "I'm currently seeing to many schools"
-    (Chris Wilson, 66499838, 2022).
-  - "There are more tanners than I would want" in a metropolis (Dylan Kennedy, 120828892).
-  - "Having 20 adventurers in a small village of 100 people doesn't make sense to me" (NeutronTaboo, 153121107; Daniel
-    Watson, 151265004). The guild template "will always create 22 people" (fixed 2026-03-22).
+    (a user, 66499838, 2022).
+  - "There are more tanners than I would want" in a metropolis (a user, 120828892).
+  - "Having 20 adventurers in a small village of 100 people doesn't make sense to me" (a user, 153121107; another user,
+    151265004). The guild template "will always create 22 people" (fixed 2026-03-22).
   - The old demand model gave 6:3:1 from a config meant to give 4:2:1 and left buildings unplaced (91451446).
   - The current graph "prioritises minimising the unemployment". To match the configured ratios the user must disable
     `Always place workplace` (`createSettlement__dependency_graph.md`).
@@ -1071,7 +1081,7 @@ CONFIRMED by execution.
   legibility; add the constraints.
 
 ### SIM-3 · A building is a single footprint; complexes, custom types and context-driven classes are missing [S3-hook]
-- **Who:** CR · US×1 (Callum Wilson) + MFCG-thread demand (arlechinu, Navylegokid, headzombie, T. Hill-Hand).
+- **Who:** CR · US×1 + MFCG-thread demand (four users).
 - **Evidence:**
   - Buildings are 90 % quads, ≈ 10 × 10 m, with 5 sub-locations each (`_critic-ftg.md` §4; `ftg-payload-visual.md`
     §3.3).
@@ -1079,10 +1089,10 @@ CONFIRMED by execution.
   - Castle districts are to be filled "with more things". "Special landmark districts … groups of buildings to create a
     larger complex" is a stated wish (106664214).
   - Interiors are in development as one footprint with a "very basic room splitting algorithm" (164816716).
-  - Asked for "custom Building types, from scratch … with a job included" (Callum Wilson,
+  - Asked for "custom Building types, from scratch … with a job included" (a user,
     130937474).
   - In the watabou threads, users repeatedly ask to integrate the mansion generator into the city (devlogs 101529,
-    123268) and for procedural floor plans from building outlines (T. Hill-Hand, 22717).
+    123268) and for procedural floor plans from building outlines (a user, 22717).
 - **User impact:** a manor looks like a hovel with a bigger rectangle. Monasteries, colleges, inns with yards and castle
   wards cannot be represented, and custom content is capped by the built-in type list.
 - **Root cause:** the building is a record plus one polygon. Its class comes from the content phase, not from its lot's
@@ -1107,18 +1117,18 @@ CONFIRMED by execution.
 ## 12. UX and workflow
 
 ### UX-1 · No generation feedback, no user-side undo, and accidents are easy [BASE]
-- **Who:** REC · US×4 (anonymous, Chris Wilson, Bri Rowland, Peter Hawkins) · CR.
+- **Who:** REC · US×4 (anonymous, three users) · CR.
 - **Evidence:**
   - Generation shows a spinner; FTG "emits no stage/progress trace at all" (`ftg-payload-visual.md` §1). The server
     answers in ≈ 3 s, the full layout is in hand ≤ 7 s after the click, and the client's heavy script bursts end at
     8.3 s / 15.7 s (§2).
   - "I have made 6 half finished city's" in two days and asked for "an are you sure
     box" (anonymous, 127128581). The workaround is the home button.
-  - A raw server error surfaced as `Unexpected token 'N', "Non consec"... is not valid JSON` (Chris Wilson, 106664214).
+  - A raw server error surfaced as `Unexpected token 'N', "Non consec"... is not valid JSON` (a user, 106664214).
   - An accidental person deletion was restored from the creator's backups (EDT-1).
-  - Asked for a preview "without having to generate an entire world" (Bri Rowland,
+  - Asked for a preview "without having to generate an entire world" (a user,
     144226579): "a nice to have".
-  - "Generate 3 layouts BEFORE" (Peter Hawkins) was refused (SIM-1).
+  - "Generate 3 layouts BEFORE" (a user) was refused (SIM-1).
 - **User impact:** users burn settlements while learning; mistakes need support; content settings (races, appearance)
   are tuned by full regenerations.
 - **Root cause:** the creation flow commits a whole server-side object at once. There is no draft state, no undo log
@@ -1139,16 +1149,16 @@ CONFIRMED by execution.
   street, building, and resident — ready in seconds"). Previews and drafts must not add steps to the fast path.
 
 ### UX-2 · Discoverability, device and install friction around an enormous surface [BASE]
-- **Who:** US×7 (Chris Wilson, Jason DeGonia, William O'Braidislee, Deahal, Dustybin, Jacob Kerpan, ByTheTentacles) ·
+- **Who:** US×7 ·
   CR.
 - **Evidence:**
-  - The view-only share link already existed but a long-time user could not find it (Chris Wilson, 88558259).
+  - The view-only share link already existed but a long-time user could not find it (a user, 88558259).
   - Roof-colour settings: the creator himself first pointed to the wrong place ("maybe I'm misremembering then",
     144226579).
-  - "What's a gender partner?" (William O'Braidislee, 149103655).
-  - The map editor is disabled below ≈ 900 px width and needs a page reload after maximising (Deahal, 151265004).
+  - "What's a gender partner?" (a user, 149103655).
+  - The map editor is disabled below ≈ 900 px width and needs a page reload after maximising (a user, 151265004).
   - Foundry setup: rename the module folder; the origin goes into FTG, not Foundry (81472775).
-  - People search was capped at 50 results, so lists came via CSV export (ByTheTentacles, 95869798); advanced search
+  - People search was capped at 50 results, so lists came via CSV export (a user, 95869798); advanced search
     arrived in 2026-02.
   - Twelve form sections with ten save units (149103655).
 - **User impact:** features exist but go unused, and support load goes to the creator's comment threads.
@@ -1196,11 +1206,11 @@ style and underground palettes (REN-2); the S3 building-composition interface (S
 
 ## 14. Restraint list: what FTG gets right, and a better design must keep
 
-1. **Every building has a purpose, occupants and workers**, and the answers stay consistent: "a consistent answer … 'If I see it, I can go there'" (Kitt Schlatter, 79527117). This is the content-first
+1. **Every building has a purpose, occupants and workers**, and the answers stay consistent: "a consistent answer … 'If I see it, I can go there'" (a user, 79527117). This is the content-first
    guarantee; any reconciliation (SIM-1) must preserve it.
 2. **Towns are durable, editable, shareable objects** with public view links, public pins and multi-client sync (the
    `stateId` token). A seed complements this persistence; it does not replace it.
-3. **Broad strokes and fine control in one tool**: "Other tools are basically one or the other" (Deahal, 157283634).
+3. **Broad strokes and fine control in one tool**: "Other tools are basically one or the other" (a user, 157283634).
    Generation, hand editing, regenerate-area and bulk edits coexist.
 4. **Real units everywhere**: metre-labelled parameters, ruler, scale bar, 2 m / 5 ft grid, unit toggle, and integer
    centimetres centred on (0,0) in storage.
@@ -1270,7 +1280,7 @@ style and underground palettes (REN-2); the S3 building-composition interface (S
 ### A.2 `ftg-posts-a.md` (Patreon 2022-04 → 2023-12, incl. Critic-2 addendum) — read in full
 
 Candidates (source ids in brackets; US = user comment, CR = creator):
-- **Generated topology not clean enough for its own tools** — fill tool "sometimes just fills half of the town", with "problems with generated streets but works for self-drawn streets" (US Sazra, 75844005, 2023-02-20; CR "I'll take a look");
+- **Generated topology not clean enough for its own tools** — fill tool "sometimes just fills half of the town", with "problems with generated streets but works for self-drawn streets" (a user, 75844005, 2023-02-20; CR "I'll take a look");
   drawing a road/wall over a road "breaks — it's supposed to snap so it splits the existing road in two" (CR, 75844005,
   2023-02-19); "too much walls at once it will not save changes" (US). Root cause: crossing → split-both-edges invariant
   not enforced at write time for generated or edited edges (§2.4). → ROB/EDT.
@@ -1532,48 +1542,48 @@ read in full and harvested for FTG-class asks (cross-reference only, marked ⟂)
 
 | theme | distinct users | who (post id, date) | status per the latest source | ledger |
 |---|---|---|---|---|
-| **Terrain: mountains, hills, cliffs, ravines, elevation** | **7** | Kyle (103668405, 2024-06-01); Thomas Bendesen (103668405, 2025-01-31); Will Lillard (103668405, 2025-02-22, + rock decorations); Peter Hawkins (127128581, 2025-05-13); Bri Rowland (144226579, 2025-11-30, + deserts); leo cameron (147332188, 2026-01-07, "Helms Deep"); 5H4P35H1F7 (137812814, 2026-04-01, "town on a mountain … cliff or ravine") | not supported (CR 2026-01-07, 2026-04-01) | GEO-3 |
-| **Layout intent / pre-generation control** (coast side, walls and districts first, castle-centred rings, valley town, layout choice first) | **6** | Kyle (103668405, 2024-06-01); The LoreMaster's Workshop (112861635, 2024-11-03); Peter Hawkins (127128581, 2025-05-13); Kole D (130937474, 2025-06-07); Jason DeGonia (144226579, 2025-12-03); 5H4P35H1F7 (137812814, 2026-04-01) | valley town and water direction shipped; the rest refused or "tricky" | VAR-1, VAR-2, SIM-1 |
-| **Data export / API / reproducibility** | **5** | Apophenic Realms (75844005, 2023-02-11: API, same town on every link, cf. watabou URLs); Kitt Schlatter (79527117, 2023-03-04: settings JSON); Scott Franzitta (79527117, 2025-04-15: settings download; copied localStorage via console); DarkEspeon (112861635, 2025-01-12: GeoJSON districts); Dylan Kennedy (120828892, 2025-03-05: JSON round trip) | settings file shipped 2025-04; districts in GeoJSON still missing; no API | DAT-1, ROB-4 |
-| **Content counts and control** (too many X, adventurer-guild size) | **4** | Chris Wilson (66499838, 2022-07-14: schools; exclude/max types); Dylan Kennedy (120828892, 2025-03-06: tanners); Daniel Watson (151265004, 2026-03-07: 22 adventurers); NeutronTaboo (153121107, 2026-03-22: 20 adventurers in a village of 100) | guild fixed 2026-03; bulk building edit 2026-06 | SIM-2, EDT-3 |
-| **Generated-text quality** | **4** | Lucy Jones (86856028, 2023-07-29: "Has Is clean shaven", pronouns); Brett (79527117, 2023-03-10: same surnames); Gabriella Galvez (120828892, 2025-01-30: beards on women); Bri Rowland (144226579, 2025-11-30: is/are) | fixes for new settlements only | LAB-2 |
-| **VTT: tokens, Roll20** | **3** (+2 install) | Zips (120828892, 2025-02-02/03); The LoreMaster's Workshop (120828892, 2025-02-26: Roll20); passivedragon (120828892, 2025-04-04: "Combat … flat out impossible"); install friction: Dustybin (81472775, 2023-07-24), Jacob Kerpan (81472775, 2023-08-06) | Roll20 extension shipped; tokens declined ("double all future front-end work") | DAT-3, PERF-3 |
-| **Old towns do not get new features** | **3** | Kole D (130937474, 2025-06-07); yingfortheking (151265004, 2026-03-13); leo cameron (147332188, 2026-01-07: "Time To regen all my northern settlements") | "no way to automatically regenerate" | EDT-2 |
-| **Destruction, ruins, ageing, calendar** | **4** | Chris Wilson (91451446, 2023-10-22 and 106664214, 2024-06-22: ruins); Fraser Macdonald (91451446, 2023-11-07: lasso to "rubble-ize"); Mr. Malice (65223067, 2026-08-03: add a year, age everyone); Wolffie (79527117, 2023-04-09: 6-day week) | calendar shipped 2025-03; ruins are an outside decoration only (2026-01); no years | EDT-3, EDT-4 |
-| **Regeneration fidelity and preservation** | **2** | Dylan Kennedy (120828892, 2025-03-06: won't re-roll a district and lose custom locations); Deahal (157283634, 2026-05-04: denser than the original, no gap or padding control, invisible-edge lining) | invisible-edge bug fixed; density control "can look into" | EDT-1 |
-| **Road names** | **2** | Pablo David Gaytan Rodriguez (112861635, 2024-11-29); rumyrrh (130937474, 2025-06-10) | "on the to-do list" | LAB-1 |
-| **Underground / Underdark / biomes** | **2** | Freddy Hewitt (133016301, 2025-08-11); Deahal (137812814, 2025-10-11: darker stone, mushroom farms/forests) | "isn't possible" | GEO-3, REN-2 |
-| **Custom content** (types, presets, per-race weights, post-hoc redistribution) | **5** | Callum Wilson (130937474, 2025-06-07: custom building types with jobs); William Matthews (84680671, 2023-07-26: PF2e prices); ByTheTentacles (95869798, 2024-01-07: gender weights per race); peter ngo (79527117, 2023-03-04: redistribute religion, change families); Chris Wilson (66499838, 2022-07-14: custom religion ignored, a bug) | partly: presets 2026-02; custom building types absent | SIM-3, EDT-3 |
-| **Finding and marking things** | **4** | ByTheTentacles (95869798, 2024-01-08: list by race; search capped at 50); Peter Hawkins (120828892, 2025-01-29: search residents by more fields); Hunter Pritt (149103655, 2026-02-15: colour favourite buildings); Jason DeGonia (144226579, 2025-12-03: roof-colour variety; the bulk brush misses) | advanced search 2026-02; custom layers 2026-06; players can pin but not colour | UX-2, EDT-3, REN-1 |
-| **UX friction** | **5** | anonymous (127128581, 2025-05-31: 6 half-finished cities, wants a confirm step); Chris Wilson (88558259, 2023-09-25: could not find public link); William O'Braidislee (149103655, 2026-01-26: "What's a gender partner?"); Deahal (151265004, 2026-03-14: editor disabled on a large laptop); Jason DeGonia (144226579, 2025-12-04: empty fenced boxes) | partly answered in comments | UX-1, UX-2, REN-1 |
-| **Faction turf on the map** | 1 | IronWithinIronWithout (84680671, 2023-07-23) | "would need some thought" | SIM-1, GEO-6 |
-| **Visible moving people** | 1 | Alexander Briggs (112861635, 2025-01-14) | not implemented (render on demand) | PERF-2 |
-| **Imperial units** | 1 | Tales from the Pythian (137812814, 2025-11-18) | shipped 2026-05 | — |
-| **Race-settings preview** | 1 | Bri Rowland (144226579, 2025-11-30) | "nice to have" | UX-1 |
-| **LLM dialogue** | 1 | Allen Call (81472775, 2023-04-13) | investigated only | — |
+| **Terrain: mountains, hills, cliffs, ravines, elevation** | **7** | a user (103668405, 2024-06-01); a user (103668405, 2025-01-31); a user (103668405, 2025-02-22, + rock decorations); a user (127128581, 2025-05-13); a user (144226579, 2025-11-30, + deserts); a user (147332188, 2026-01-07, "Helms Deep"); a user (137812814, 2026-04-01, "town on a mountain … cliff or ravine") | not supported (CR 2026-01-07, 2026-04-01) | GEO-3 |
+| **Layout intent / pre-generation control** (coast side, walls and districts first, castle-centred rings, valley town, layout choice first) | **6** | a user (103668405, 2024-06-01); a user (112861635, 2024-11-03); a user (127128581, 2025-05-13); a user (130937474, 2025-06-07); a user (144226579, 2025-12-03); a user (137812814, 2026-04-01) | valley town and water direction shipped; the rest refused or "tricky" | VAR-1, VAR-2, SIM-1 |
+| **Data export / API / reproducibility** | **5** | a user (75844005, 2023-02-11: API, same town on every link, cf. watabou URLs); a user (79527117, 2023-03-04: settings JSON); a user (79527117, 2025-04-15: settings download; copied localStorage via console); a user (112861635, 2025-01-12: GeoJSON districts); a user (120828892, 2025-03-05: JSON round trip) | settings file shipped 2025-04; districts in GeoJSON still missing; no API | DAT-1, ROB-4 |
+| **Content counts and control** (too many X, adventurer-guild size) | **4** | a user (66499838, 2022-07-14: schools; exclude/max types); a user (120828892, 2025-03-06: tanners); a user (151265004, 2026-03-07: 22 adventurers); a user (153121107, 2026-03-22: 20 adventurers in a village of 100) | guild fixed 2026-03; bulk building edit 2026-06 | SIM-2, EDT-3 |
+| **Generated-text quality** | **4** | a user (86856028, 2023-07-29: "Has Is clean shaven", pronouns); a user (79527117, 2023-03-10: same surnames); a user (120828892, 2025-01-30: beards on women); a user (144226579, 2025-11-30: is/are) | fixes for new settlements only | LAB-2 |
+| **VTT: tokens, Roll20** | **3** (+2 install) | a user (120828892, 2025-02-02/03); a user (120828892, 2025-02-26: Roll20); a user (120828892, 2025-04-04: "Combat … flat out impossible"); install friction: a user (81472775, 2023-07-24), a user (81472775, 2023-08-06) | Roll20 extension shipped; tokens declined ("double all future front-end work") | DAT-3, PERF-3 |
+| **Old towns do not get new features** | **3** | a user (130937474, 2025-06-07); a user (151265004, 2026-03-13); a user (147332188, 2026-01-07: "Time To regen all my northern settlements") | "no way to automatically regenerate" | EDT-2 |
+| **Destruction, ruins, ageing, calendar** | **4** | a user (91451446, 2023-10-22 and 106664214, 2024-06-22: ruins); a user (91451446, 2023-11-07: lasso to "rubble-ize"); a user (65223067, 2026-08-03: add a year, age everyone); a user (79527117, 2023-04-09: 6-day week) | calendar shipped 2025-03; ruins are an outside decoration only (2026-01); no years | EDT-3, EDT-4 |
+| **Regeneration fidelity and preservation** | **2** | a user (120828892, 2025-03-06: won't re-roll a district and lose custom locations); a user (157283634, 2026-05-04: denser than the original, no gap or padding control, invisible-edge lining) | invisible-edge bug fixed; density control "can look into" | EDT-1 |
+| **Road names** | **2** | a user (112861635, 2024-11-29); a user (130937474, 2025-06-10) | "on the to-do list" | LAB-1 |
+| **Underground / Underdark / biomes** | **2** | a user (133016301, 2025-08-11); a user (137812814, 2025-10-11: darker stone, mushroom farms/forests) | "isn't possible" | GEO-3, REN-2 |
+| **Custom content** (types, presets, per-race weights, post-hoc redistribution) | **5** | a user (130937474, 2025-06-07: custom building types with jobs); a user (84680671, 2023-07-26: PF2e prices); a user (95869798, 2024-01-07: gender weights per race); a user (79527117, 2023-03-04: redistribute religion, change families); a user (66499838, 2022-07-14: custom religion ignored, a bug) | partly: presets 2026-02; custom building types absent | SIM-3, EDT-3 |
+| **Finding and marking things** | **4** | a user (95869798, 2024-01-08: list by race; search capped at 50); a user (120828892, 2025-01-29: search residents by more fields); a user (149103655, 2026-02-15: colour favourite buildings); a user (144226579, 2025-12-03: roof-colour variety; the bulk brush misses) | advanced search 2026-02; custom layers 2026-06; players can pin but not colour | UX-2, EDT-3, REN-1 |
+| **UX friction** | **5** | anonymous (127128581, 2025-05-31: 6 half-finished cities, wants a confirm step); a user (88558259, 2023-09-25: could not find public link); a user (149103655, 2026-01-26: "What's a gender partner?"); a user (151265004, 2026-03-14: editor disabled on a large laptop); a user (144226579, 2025-12-04: empty fenced boxes) | partly answered in comments | UX-1, UX-2, REN-1 |
+| **Faction turf on the map** | 1 | a user (84680671, 2023-07-23) | "would need some thought" | SIM-1, GEO-6 |
+| **Visible moving people** | 1 | a user (112861635, 2025-01-14) | not implemented (render on demand) | PERF-2 |
+| **Imperial units** | 1 | a user (137812814, 2025-11-18) | shipped 2026-05 | — |
+| **Race-settings preview** | 1 | a user (144226579, 2025-11-30) | "nice to have" | UX-1 |
+| **LLM dialogue** | 1 | a user (81472775, 2023-04-13) | investigated only | — |
 
 **⟂ Cross-reference: FTG-class asks in watabou's threads.** These are demand for exactly what FTG adds, and they support
 the fusion thesis:
-- a "demographics generator" listing "the number of each type of establishment", integrated "with an actual map" (LionHeart5, MFCG devlog 22717).
+- a "demographics generator" listing "the number of each type of establishment", integrated "with an actual map" (a user, MFCG devlog 22717).
 - "Automatic POI generation — taverns, shops, local temples"; "Marking individual buildings with icons, labels, colours,
-  and descriptions"; "a procedural floor plan" from a building outline (T. Hill-Hand, 22717).
-- "Number all buildings" (Sherevar, 11802; EltharinFireDragon, 153064).
-- "Draw out the placements of farms, bridges, and certain buildings, walls" first (BCS, 91172).
-- Integrate the mansion generator into the city (arlechinu, 101529; Navylegokid and headzombie, 123268).
-- Biomes, seasons and day/night dropdowns (RKB81Labs, VG 613514); wells, livestock and a less tidy village (scott2020,
+  and descriptions"; "a procedural floor plan" from a building outline (a user, 22717).
+- "Number all buildings" (a user, 11802; another user, 153064).
+- "Draw out the placements of farms, bridges, and certain buildings, walls" first (a user, 91172).
+- Integrate the mansion generator into the city (a user, 101529; two users, 123268).
+- Biomes, seasons and day/night dropdowns (a user, VG 613514); wells, livestock and a less tidy village (a user,
   VG 426543).
 - Scale doubts ("trees … more than 25 m"; watabou: "The scale in the generator is probably wrong", devlog 345262).
-- JSON that "resembles GeoJSON without being compatible", and a request for CityJSON (HuguesGauthier, 576591;
-  saikofish, 123268).
+- JSON that "resembles GeoJSON without being compatible", and a request for CityJSON (a user, 576591;
+  another user, 123268).
 
 **Praise worth protecting** (the restraint evidence):
-- "It takes care of the details so I can focus on the broader strokes"; "a consistent answer … 'If I see it, I can go there'" (Kitt Schlatter, 79527117).
-- "I can use the generations broad strokes or get super specific whenever I want!"; other tools are "basically one or the other" (Deahal, 157283634).
-- "a fully featured back end … I'd almost compare it to Dwarf Fortress"; other map tools "took 8x effort and gave you 20% of the function" (Zips, 120828892).
-- "The GIS component of this, and the granularity, is really neat" (IronWithinIronWithout, 84680671).
-- "As soon as I saw the lighting changes … I knew I had to subscribe" (Teagan, 147332188).
-- "By far my preferred town mapper" (Chris Wilson, 66499838).
-- "All 30 or so towns/cities I need" (Alexander Briggs, 101576411). Volume use means one-click speed matters.
+- "It takes care of the details so I can focus on the broader strokes"; "a consistent answer … 'If I see it, I can go there'" (a user, 79527117).
+- "I can use the generations broad strokes or get super specific whenever I want!"; other tools are "basically one or the other" (a user, 157283634).
+- "a fully featured back end … I'd almost compare it to Dwarf Fortress"; other map tools "took 8x effort and gave you 20% of the function" (a user, 120828892).
+- "The GIS component of this, and the granularity, is really neat" (a user, 84680671).
+- "As soon as I saw the lighting changes … I knew I had to subscribe" (a user, 147332188).
+- "By far my preferred town mapper" (a user, 66499838).
+- "All 30 or so towns/cities I need" (a user, 101576411). Volume use means one-click speed matters.
 
 ## Addendum 1 (2026-09-25) — plot model and plot granularity
 
@@ -1598,7 +1608,7 @@ line.
 - Raw sources: `research/ftg-docs/createSettlement__districts.md` L1–70, `editSettlement__regenerate_area.md` L85–130
   and `editSettlement__map.md` L1–80. A script searched the `## Comments` section of all 30 `research/patreon/ftg/*/post.md`
   for plot, lot, yard, garden, court, alley, lane, wealth, rich/poor, slum, density, spacing, gap, padding, merge and
-  size terms. All 11 matching lines were read, plus the whole 157283634 thread. The two T Mexx comments cited below were
+  size terms. All 11 matching lines were read, plus the whole 157283634 thread. The two comments by one user cited below were
   checked in `research/patreon/watabou-extra/70917627/post.md` and `research/patreon/watabou-extra/141198168/post.md`.
 - `research/ftg-capture/create-request.json`: the key structure of `districtsParameters`, listed by script.
 - Executed: `research/ftg-capture/improvements-ftg/plot_granularity_census.py` on both decoded payloads, output
@@ -1655,7 +1665,7 @@ its lower class filled a ring district (Turnpike Dale) while its upper class fil
 zonal rather than a class rule is PLAUSIBLE: the class configs carry no grain field, so no class rule can produce it.
 
 ### GEO-8 · Wealth is decoration, not grain: in the same zone every class gets the same plot, gap and coverage, and plots never join [BASE; S2]
-- **Who:** REC (primary, A1.1) · CR · US×1 (Deahal) · ⟂ US×1 in watabou's threads (T Mexx, asking twice).
+- **Who:** REC (primary, A1.1) · CR · US×1 · ⟂ US×1 in watabou's threads (a user, asking twice).
 - **Evidence:**
   - Schema (CONFIRMED): in the captured request the lower-, middle- and upper-class district configs carry only a
     `decoration` block. Placement mode, road segment length, suburb plot density and lot-division area live on the stages
@@ -1679,10 +1689,10 @@ zonal rather than a class rule is PLAUSIBLE: the class configs carry no grain fi
   - The only per-area grain controls sit in the regenerate tool. Its modifier halves or doubles building size or makes
     small tents, its anywhere-in-lot switch fills lot interiors, and its lot-division area sets the maximum lot size
     (`editSettlement__regenerate_area.md` L95–121).
-  - Users: Deahal wanted a regenerated area as spread out as the original village. Drawing smaller lots to cap the
+  - One user wanted a regenerated area as spread out as the original village. Drawing smaller lots to cap the
     building count left too little room between the roads to place any building. The creator confirmed that area
     regeneration has no density control and offered to look into one (157283634, 2026-05-04).
-  - ⟂ T Mexx asked watabou twice for class- or wealth-driven grain, with larger and more spaced-out homes for the wealthy
+  - ⟂ One user asked watabou twice for class- or wealth-driven grain, with larger and more spaced-out homes for the wealthy
     and dense, adjoining buildings with more alleys in the slums (70917627, 2022-09-04; 141198168, 2025-10-15).
 - **User impact:**
   - A rich quarter and a poor one differ only in fences, lawns and trees.
@@ -1730,7 +1740,7 @@ zonal rather than a class rule is PLAUSIBLE: the class configs carry no grain fi
   - Keep one-click defaults. The rules must derive all of this from the lifestyle distribution without extra questions.
 
 ### GEO-9 · No alleys or back lanes: every gap is the same 1.5 m slot, lot interiors are unreachable, and the street is the only way in [BASE; S2]
-- **Who:** REC (primary, A1.1) · CR (guide) · US×2 (Deahal on gap size, Jason DeGonia on the fenced boxes) · ⟂ T Mexx.
+- **Who:** REC (primary, A1.1) · CR (guide) · US×2 (a user on gap size, another user on the fenced boxes) · ⟂ a user.
 - **Evidence:**
   - Measured: 81 % and 84 % of all nearest-neighbour gaps lie within 1.45–1.55 m, and the median gap is 1.50 m in every
     residential class in both cities. The Gaps mode is therefore a fixed inset of about 0.75 m per side, the same for a
@@ -1748,11 +1758,11 @@ zonal rather than a class rule is PLAUSIBLE: the class configs carry no grain fi
     - The 2026 shrink-then-split adds an inset ring whose interior core has no stated use (`ftg-posts-c.md` §2.2).
     - Unused plots are decorated with lawn, trees, fences or a single well or statue, and empty lots (26 % and 29 % of
       in-town serialised lots) become parks, plazas or dirt (`ftg-docs-params.md` §4.10).
-    - A user took the fenced plots for unfinished buildings (Jason DeGonia, 144226579; REN-1).
+    - A user took the fenced plots for unfinished buildings (144226579; REN-1).
   - The anywhere-in-lot option, and the 2023 dense re-roll that tiled a whole lot ([SHOWN] 84680671/12), put buildings in
     lot interiors. No access edge type exists to reach them. That they stay landlocked is inferred; the mode was not
     captured.
-  - Deahal asked for control over the gap between buildings and over the padding between buildings and roads. The
+  - A user asked for control over the gap between buildings and over the padding between buildings and roads. The
     creator replied that road padding cannot be changed and asked why it was wanted (157283634, 2026-05-04).
 - **User impact:**
   - Dense quarters have no courts and passages. Rich ones have no lanes to stables and back yards.
@@ -1887,8 +1897,8 @@ zonal rather than a class rule is PLAUSIBLE: the class configs carry no grain fi
    - The buildings crossed by a centreline are crossed by streets (a medium inn and a market square in both cities)
      and, in Nevervalley, by a type-10 edge (a farm). The wall crosses none (census section [O]).
 
-**Appendix B addition (not recounted).** Plot grain and gaps: Deahal (157283634, 2026-05-04) and Jason DeGonia
-(144226579, 2025-12-04). Appendix B already counts both, under regeneration fidelity and UX friction. ⟂ T Mexx
+**Appendix B addition (not recounted).** Plot grain and gaps: a user (157283634, 2026-05-04) and another user
+(144226579, 2025-12-04). Appendix B already counts both, under regeneration fidelity and UX friction. ⟂ a user
 (watabou-extra 70917627, 2022-09-04; 141198168, 2025-10-15).
 
 **CONFIRMED vs PLAUSIBLE.** Every number in A1.1, the entries and the errata is CONFIRMED, either by executing the census

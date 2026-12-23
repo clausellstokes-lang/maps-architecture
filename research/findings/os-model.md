@@ -1,5 +1,7 @@
 # os-model — the generation pipeline of TownGeneratorOS (watabou, 2017/2019)
 
+> Contains excerpts of TownGeneratorOS by Oleg Dolya (watabou), quoted for study; the excerpts stay under that program's licence, the GNU GPL v3.
+
 Slice: `reference/TownGeneratorOS/Source/com/watabou/towngenerator/building/{Model,Patch,Topology,CurtainWall,Cutter}.hx`,
 `towngenerator/{TownScene,StateManager,Main}.hx`, with `geom/{Voronoi,Polygon,Graph,Segment,GeomUtils,Spline}.hx`,
 `utils/{Random,ArrayExtender,PointExtender,MathUtils}.hx`, `wards/*.hx` and `mapping/*.hx` consulted to resolve calls.

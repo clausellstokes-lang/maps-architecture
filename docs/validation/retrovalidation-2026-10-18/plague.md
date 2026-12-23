@@ -2,7 +2,7 @@
 
 Lane: `retrovalidation/plague` (fable; J392). Target: `research/sf/plague-system.md` (1,085 lines, read whole by this seat before any ruling).
 Input: `docs/validation/retrovalidation-2026-10-18/plague-verify.md` (45 lines, read whole; 11 findings F1–F11).
-Host: `/home/user/clausellstokes-lang/settlement-engine` at `81f1cd96` (HEAD read from `.git/HEAD` → `refs/heads/master` = `81f1cd963553f226b222714914ff34584e9911b8`), read-only; no git command run.
+Host: `settlement-engine` at `81f1cd96` (HEAD read from `.git/HEAD` → `refs/heads/master` = `81f1cd963553f226b222714914ff34584e9911b8`), read-only; no git command run.
 
 Status: DONE (started 2026-10-18 01:10 UTC; landed 01:20 UTC). Verdict **PASS-WITH-CORRECTIONS**.
 

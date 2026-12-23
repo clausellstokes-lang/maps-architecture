@@ -305,7 +305,7 @@ CONFIRMED]
   - The creator flagged the 1.6.1 density rewrite as a behaviour shift that made villages denser, "not sure it's a
     good thing" (105215836).
   - The URL is only `?seed=&tags=&trees=` (profile-village §3.1).
-  - A user asked for a preserved "benchmark build" before any rewrite (Heath Rezabek, 117634240).
+  - A user asked for a preserved "benchmark build" before any rewrite (117634240).
 - **User impact:** shared permalinks and campaign maps silently change.
 - **Root cause:** the generator version is not part of the state, and random-number consumption is shared across
   stages (only six re-seed points, Critic-2 item 4).
@@ -321,7 +321,7 @@ CONFIRMED]
 - **Evidence:**
   - The creator: "I was expecting bug reports related to palisades, but instead I found a whole chunk of
     functionality missing: those palisades weren't exported to JSON and weren't displayed in City Viewer" (740285).
-  - A user: the exporter still reported "version 1.5.4" in 1.6.0 (Sylvain Donnet, 104796798).
+  - A user: the exporter still reported "version 1.5.4" in 1.6.0 (104796798).
   - Towers could not be numbered or opened, and house marks were not stored in permalinks until 1.6.5 (116745476,
     117634240).
 - **User impact:** features on screen vanish in export, in 3-D and in saved links.
@@ -372,9 +372,9 @@ CONFIRMED]
   - "Better buildings … more diverse in size and shape … I'll have to abandon the 'fake perspective' style"
     (117634240); non-rectangular houses are planned (169696051).
   - VG needs no skeleton roofs because its buildings are strictly rectangular (101173551).
-  - Users asked for: roundhouses and whole Celtic villages (Maezar, 50688261; the creator's "I'll give it a try" never
-    shipped); roof variety (scott2020, 426543); a manor or small castle (Varpilah Chase, 91692684); a farmhouse with an
-    adjacent barn (Quenten Walker, 37407181).
+  - Users asked for: roundhouses and whole Celtic villages (a user, 50688261; the creator's "I'll give it a try" never
+    shipped); roof variety (a user, 426543); a manor or small castle (a user, 91692684); a farmhouse with an
+    adjacent barn (a user, 37407181).
 - **User impact:** every building looks alike. There are no halls, barns, courtyards or manors.
 - **Root cause:**
   - The renderer draws obliquely extruded rectangles.
@@ -398,8 +398,8 @@ CONFIRMED]
 **VG-G3. The settlement is not organised by water.** [BASE · CONFIRMED]
 
 - **Evidence:**
-  - A user: "all these villages seem aloof from the water, like the people didn't even know it was there" (Allen
-    Varney, 36199609).
+  - A user: "all these villages seem aloof from the water, like the people didn't even know it was there"
+    (36199609).
   - The creator: "the water and the 'potential village area' are created independently" (36199609).
   - The square's centrepiece is suppressed if the square overlaps water, which is a downstream veto rather than a
     water-aware density field (80494491; vg-ng-devlogs A2.1).
@@ -451,7 +451,7 @@ PLAUSIBLE]
     - roads that prefer contour lines (isohypses): "not 100% sure if they look better/more correct" (104226049);
     - cliffs need "all map objects [to] interact with them", so they stayed unimplemented from 2023 to 2026 (90033685,
       117634240, 169696051).
-  - Users: Moritz Hackl and Fotis Stamatelopoulos (90033685) ask for serpentines, because roads "appear to kind of
+  - Two users (90033685) ask for serpentines, because roads "appear to kind of
     ignore the terrain". The creator declined: slopes are "not steep enough".
   - Recorded: `Elevation.g` is called 1–5 times against 130–372 tracker steps (Critic-2 V3).
 - **User impact:** roads look arbitrary on hills. Steep sites and cliffs are impossible, so the terrain is kept gentle.
@@ -498,8 +498,8 @@ CONFIRMED]
     - no keeps or ditches (613514 reply).
   - Recorded: `ConvexHull.ofSet` → a 32-segment cubic → 1 463 raster tests to push the wall off buildings (§4.9,
     Critic-2 item 5).
-  - Users: Andonome (motte-and-bailey); Maseiken (settlements "that have expanded beyond their walls for farmland or
-    dwellings", walled orchards); Roger Bron (a stake texture); Sylvain Donnet (the wall as a polygon).
+  - Users: a user (motte-and-bailey); a user (settlements "that have expanded beyond their walls for farmland or
+    dwellings", walled orchards); a user (a stake texture); a user (the wall as a polygon).
 - **User impact:**
   - Walls ignore terrain, water and defence.
   - Gates are generic houses.
@@ -531,8 +531,8 @@ VILLAGE-LATER · CONFIRMED]
       sure" (57968729);
     - "The part of the generator which is responsible for creating fields was (and still is) quite messy"; the
       sectors are "probably not a very realistic layout, but it looks nice" (88749133).
-  - Users: Moritz Hackl (Rundling layouts, commons, gardens and paddocks near the centre, woods and meadows further out,
-    38498864); Allen Varney (fields should push back the trees, 42521165); Quenten Walker (a barn beside the fields,
+  - Users: a user (Rundling layouts, commons, gardens and paddocks near the centre, woods and meadows further out,
+    38498864); a user (fields should push back the trees, 42521165); a user (a barn beside the fields,
     37407181).
 - **User impact:** the farmland doesn't express land-use logic, which is visible to anyone who knows villages.
 - **Root cause:** the tiling is Voronoi cells of the land, recursively bisected along their oriented bounding boxes,
@@ -553,11 +553,11 @@ VILLAGE-LATER · CONFIRMED]
 
 - **Who says so:** two users (five comments); the creator.
 - **Evidence:**
-  - Allen Varney, three times:
+  - A user, three times:
     - "creeping way close … I'd prefer larger (or configurable) clearings" (42144467);
     - trees "encroach on the village layout to a disturbing degree" (42521165);
     - "Trees > Some … the whole map is thickly blanketed" (50688261).
-  - Eric Scheid: "gigantic trees" (42144467).
+  - Another user: "gigantic trees" (42144467).
   - The creator: "In reality the trees are this close because it looks kind of more dramatic", with no clearing option
     (42144467).
   - Contrast: the creator on MFCG forests, "historically incorrect anyway since they were cut down around settlements
@@ -617,7 +617,7 @@ VILLAGE-LATER · CONFIRMED]
 
 - **Evidence:**
   - "villages with zero population", with the planned fix being to retry (35854256).
-  - A user: "Oakfont, population 0" (Jog Brogzin, 35854256).
+  - A user: "Oakfont, population 0" (35854256).
   - "you still can't request a village with a specific number of villagers" (56941736).
   - Recorded: 3.6–6.9 people per building; the settlement type is a threshold on building count (profile-village
     §3.3).
@@ -631,7 +631,7 @@ VILLAGE-LATER · CONFIRMED]
 **VG-V2. Controls are opaque or discontinuous, and tag resolution is silent.** [BASE · CONFIRMED]
 
 - **Evidence:**
-  - "I can't tell the difference between 'Some' and 'Many' trees" (Allen Varney, 42521165). A second complaint
+  - "I can't tell the difference between 'Some' and 'Many' trees" (a user, 42521165). A second complaint
     followed (50688261).
   - The creator: "Some" is random and "sometimes its result is indistinguishable from 'many'" (42521165).
   - "Setting this parameter to 1 and to 0.999 may produce very different results!" (169696051).
@@ -652,12 +652,12 @@ VILLAGE-LATER · CONFIRMED]
 - **Evidence:**
   - Users asked for:
     - "dirty up the place … built around big rocks or large trees … Where are all the cows and horses kept? … wells …
-      roof types … tree types" (scott2020, 426543);
-    - separate biome, season and day/night drop-downs (RKB81Labs, 613514);
-    - a ruin slider (Tubal, 91692684);
-    - a manor or fiefdom (Varpilah Chase, 91692684);
-    - Celtic roundhouse villages (Maezar, 50688261);
-    - economic tags that change density, building size and alleys (T Mexx, Urban Places 141198168).
+      roof types … tree types" (a user, 426543);
+    - separate biome, season and day/night drop-downs (a user, 613514);
+    - a ruin slider (a user, 91692684);
+    - a manor or fiefdom (a user, 91692684);
+    - Celtic roundhouse villages (a user, 50688261);
+    - economic tags that change density, building size and alleys (a user, Urban Places 141198168).
   - The creator avoids "assumptions about technological level, social organization" (38498864).
 - **User impact:** villages differ in layout but not in era, economy or character.
 - **Root cause:** there is no model of circumstances; tags are layout switches.
@@ -684,8 +684,8 @@ VILLAGE-LATER · CONFIRMED]
 
 - **Evidence:**
   - What can be edited: the name (38498864), the population text (56941736) and house marks (116745476).
-  - A user asks for "a JSON output of a granular view of the data … a picking UI and query/edit API" (John Wheeler,
-    169696051).
+  - A user asks for "a JSON output of a granular view of the data … a picking UI and query/edit API"
+    (169696051).
   - In sister generators: custom names can't be saved (Perilous Shores, 93887809); "the only thing about the place
     you can currently change" is its name (Urban Places, 145997186); saving and loading is deferred "before the
     architecture is stable (currently it is not)" (32650629).
@@ -723,7 +723,7 @@ VILLAGE-LATER · CONFIRMED]
 - **Beat it:** separate "regenerate without X" from "hide X", and add per-layer export presets (GM and player).
 - **Measure:** "without X" leaves no X-induced artefacts; exports respect layer visibility 100 %.
 - **Risk of over-correcting:** the cheap hide toggles are valued ("I also didn't even know I wanted a village free map",
-  Brian Korten, 66544756). Keep them.
+  a user, 66544756). Keep them.
 
 **VG-E4. There is no stable identity; house numbers follow creation order.** [BASE (ASSIGNMENT hook) · CONFIRMED]
 
@@ -749,7 +749,7 @@ VILLAGE-LATER · CONFIRMED]
     - "Trees are still VERY slow" (50688261);
     - still "not fast enough" (80494491);
     - trees were off by default for years.
-  - A user: "gigantic trees as compared to the buildings" (Eric Scheid, 42144467).
+  - A user: "gigantic trees as compared to the buildings" (42144467).
   - Recorded:
     - 546–751 crowns per map, each with its own gradient and six draw operations;
     - `ForestView` 1.5–40.8 ms;
@@ -867,8 +867,8 @@ CONFIRMED]
   - "I am sick and tired of implementing the legend in my every generator" (57968729).
   - Recorded: two POIs per village, console-only, in both 2026 builds (profile-village §4.11; vg-posts-a Critic-2
     item 4).
-  - A user proposed pins with hover text, labels revealed on zoom, and the legend exported as a separate file (Allen
-    Varney, 38498864).
+  - A user proposed pins with hover text, labels revealed on zoom, and the legend exported as a separate file
+    (38498864).
 - **User impact:** the promised "One Page Dungeon for towns" never arrived, so GMs annotate by hand.
 - **Root cause:** annotation was treated as a legend problem on a fixed one-page canvas.
 - **Beat it:**
@@ -886,9 +886,9 @@ CONFIRMED]
 - **Evidence:**
   - None of these exist in VG (visual-spec §2.8).
   - The 1.6.8 grid is in "abstract units; I might replace them with meters or feet later" (169696051).
-  - Users ask "What scale in miles …?" (Johnn & Jochen, 84106820) and "is a 300x300 map what 300 meters?" (Murlynd,
+  - Users ask "What scale in miles …?" (a user, 84106820) and "is a 300x300 map what 300 meters?" (a user,
     613514).
-  - A cyan grid for GM handouts (Heath Rezabek, 56941736).
+  - A cyan grid for GM handouts (a user, 56941736).
   - Urban Places later added a scale bar and a 25 m grid (145997186): the creator's own later fix.
 - **User impact:** GMs can't measure distance or movement.
 - **Beat it:** a metric model, with a scale bar, a grid in metres, feet or squares, and a compass. Grid colour and grid
@@ -926,12 +926,12 @@ PLAUSIBLE]
 
 - **Evidence:**
   - Strict GeoJSON was abandoned for "GeoJSON-like" (37407181).
-  - User Tom (37407181) wrote his own converter and asked for CityJSON. The creator: two formats would be "too much
+  - A user (37407181) wrote his own converter and asked for CityJSON. The creator: two formats would be "too much
     code to maintain".
   - The palisade is "just another list of polylines" (105215836). A user asked "A new kind of 'walls'
     (GeometryCollection/Polygon)?" and got no reply (104796798).
   - Height-maps are not exported, so City Viewer is flat (37407181).
-  - John Wheeler asks for granular JSON and an API (169696051).
+  - A user asks for granular JSON and an API (169696051).
 - **User impact:** users write converters; 3-D views are flat; walls are not areas.
 - **Beat it:** one canonical model with standard exports: GeoJSON (RFC 7946, metric), CityJSON or glTF, layered SVG,
   and a terrain model. All are generated from one schema.
@@ -956,7 +956,7 @@ PLAUSIBLE]
 
 - **Evidence:**
   - Permalinks took "5 days" in VG (56941736).
-  - "so far all the integration users requested could be implemented via GET method requests" (reply to BoJustBo,
+  - "so far all the integration users requested could be implemented via GET method requests" (reply to a user,
     382428).
   - Perilous Shores permalinks don't save legend edits (watabou-extra-a §2.21).
 - **User impact:** edits, marks and assignments can't be saved or passed between tools, and URL length caps what can be
@@ -970,10 +970,10 @@ PLAUSIBLE]
 
 - **Evidence:**
   - A cyan grid "so that the DM could read them but then photocopy it in B&W and have those features disappear"
-    (Heath Rezabek, 56941736).
-  - "hide from players but show to DM" (John Wheeler, 169696051).
+    (a user, 56941736).
+  - "hide from players but show to DM" (a user, 169696051).
   - The export → hide → export workaround (93887809).
-  - SVG masks for every layer and OBJ export (Javin Bond, 103335095).
+  - SVG masks for every layer and OBJ export (a user, 103335095).
 - **Beat it:** layers with per-layer export and visibility presets.
 - **Measure:** a player export excludes GM layers 100 %; per-layer SVG groups and PNG masks.
 - **Risk of over-correcting:** none.
@@ -982,7 +982,7 @@ PLAUSIBLE]
 
 - **Evidence:**
   - A user wants per-building objects "so a mansion can be dropped into a neighbourhood", neighbourhoods into cities,
-    and cities into the realm map (Javin Bond, 103335095).
+    and cities into the realm map (a user, 103335095).
   - The Procgen Mansion hand-off passes only dimensions, later a shape, through the URL (66544756, 70917627).
   - "Most likely, it won't be possible to reproduce a district in Neighbourhood Generator exactly as it looks in MFCG"
     (70917627 comment).
@@ -1014,8 +1014,8 @@ PLAUSIBLE]
 **VG-C2. There is no lordship or land-tenure structure.** [BASE / STAGE-3 · CONFIRMED]
 
 - **Evidence:**
-  - Users: a manor or fiefdom (Varpilah Chase, 91692684); motte-and-bailey (Andonome, 613514); fortress layouts
-    (Sandbox Construction Kit, 84106820); walled orchards (Maseiken, 613514).
+  - Users: a manor or fiefdom (a user, 91692684); motte-and-bailey (a user, 613514); fortress layouts
+    (a user, 84106820); walled orchards (a user, 613514).
   - The creator provides a palisade only (613514).
 - **Beat it:** manor, church and demesne as building classes and land uses, drawn from circumstances.
 - **Measure:** presets with a lordship produce a manor complex and its demesne in ≥ 90 % of seeds.
@@ -1024,8 +1024,8 @@ PLAUSIBLE]
 **VG-C3. Each map is a static snapshot with no history.** [BASE (EVOLUTION hook) · CONFIRMED]
 
 - **Evidence:**
-  - Maseiken: "settlements that have expanded beyond their walls" (613514).
-  - Tubal: a ruin slider (91692684).
+  - A user: "settlements that have expanded beyond their walls" (613514).
+  - A user: a ruin slider (91692684).
   - "Ruin" exists only as a roof style (91692684, 426543).
 - **Beat it:** entity lifecycles (built, altered, ruined), and epochs driven by circumstances. Ruin becomes a state,
   not a style.
@@ -1037,10 +1037,10 @@ PLAUSIBLE]
 **VG-U1. Features are hard to discover.** [BASE · CONFIRMED]
 
 - **Evidence:**
-  - "How do you use the 'custom' palette - I didn't know anything about it" (Quenten Walker, 37407181).
-  - "I did not know about styles" (Johnn & Jochen, 117634240).
-  - In 2026: "is this a usable software currently? if so, where do I download?" (killjinx, 117634240).
-  - The itch devlogs are teasers, and a user's request for the algorithm went unanswered (RKB81Labs, 613514).
+  - "How do you use the 'custom' palette - I didn't know anything about it" (a user, 37407181).
+  - "I did not know about styles" (a user, 117634240).
+  - In 2026: "is this a usable software currently? if so, where do I download?" (a user, 117634240).
+  - The itch devlogs are teasers, and a user's request for the algorithm went unanswered (613514).
 - **Beat it:** discoverable menus and tooltips, an in-app gallery, an offline package, and documentation.
 - **Measure:** a usability test measuring time to find style import and export (qualitative).
 - **Risk of over-correcting:** keep the minimal interface.
@@ -1048,9 +1048,9 @@ PLAUSIBLE]
 **VG-U2. Integration means linking many small apps.** [BASE · CONFIRMED]
 
 - **Evidence:**
-  - A user asked whether all the generators would become one program (BoJustBo, 382428). The creator: "Developing one
+  - A user asked whether all the generators would become one program (382428). The creator: "Developing one
     giant … application is significantly more difficult for me than several smaller ones".
-  - A power user's wish list (Javin Bond, 103335095).
+  - A power user's wish list (103335095).
 - **Beat it:** an embeddable library API with a clean boundary (the owner's roadmap), usable headless.
 - **Measure:** a headless API run produces the same model and exports as the interface.
 - **Risk of over-correcting:** keep small, focused front-ends.
@@ -1067,7 +1067,7 @@ PLAUSIBLE]
    connecting all "looked wrong, like modern suburbia" (104226049). The `organic` tag and road merging are also valued.
 5. **Style as data.** Twelve styles over one seed prove the separation of style and geometry. The renderer survives
    having no fills and having no outlines (635140). Colour formulas are closed (profile-village §7.4). Selective
-   outlining is "gorgeous" (Heath Rezabek, 169696051).
+   outlining is "gorgeous" (a user, 169696051).
 6. **Repair over rejection, where cheap.**
    - A trail truncated at a field moves its house to the new end and re-aligns it (57968729).
    - "Make the rejection unit small where rejection is likely": small fields where density is high (57968729).
@@ -1205,7 +1205,7 @@ corpus.
 ### H1. From `vg-posts-a.md` (14 Patreon posts 2020-04 → 2023-06, with the Critic-2 addendum)
 
 - H1.1 Zero-population villages (35854256): planned fix = whole-map retry "until its population is larger than zero"; users joke "Oakfont, population 0" (§6). Population is an OUTPUT; "you still can't request a village with a specific number of villagers" (56941736) — only a textual override.
-- H1.2 Water and "potential village area" generated independently → villages "weirdly detached" (creator reply, 36199609); user Allen Varney: villages "aloof from the water". Greenchurch exhibit.
+- H1.2 Water and "potential village area" generated independently → villages "weirdly detached" (creator reply, 36199609); a user: villages "aloof from the water". Greenchurch exhibit.
 - H1.3 Water quality self-assessed: rivers "more difficult than I expected … kind of works, but not perfectly" (36199609); "too many rivers are boring or weird" (38498864); islands "not very realistic, but … cute" (42521165); waterbody code optimized but "most computationally expensive piece … found too late" (50688261).
 - H1.4 Earth-bounds bug: with a river, fields only on one bank or none (50688261), diagnosed as the land polygon being computed as one region (57968729). → multi-component land from day one.
 - H1.5 Field "thorn" defects from the creator's own polygon-Boolean library (50688261).
@@ -1214,11 +1214,11 @@ corpus.
 - H1.8 "Lonely houses" = unplanned by-product; "too many of them and it looked odd"; fix distributional (fewer/longer trails) (57968729).
 - H1.9 Piers "surprisingly tricky … expect occasional glitches" (38498864); after fixes piers still "spawned at odd locations" (50688261).
 - H1.10 Crossroads of two highways attempted and abandoned as "more difficult than I expected" (84106820); single-highway model; `isolated`/`dead end` tags; creator thinks a through-highway is not the typical case.
-- H1.11 Trees: "inconvenient middle scale" (42144467); "VERY slow" (50688261); off by default for years; "drawn faster, but still not fast enough" (80494491); trees vs tiny buildings (Eric Scheid ↔ "buildings being tiny!"); 3 of 4 tree methods deleted (1.4.0). "Some" vs "Many" trees confusion raised twice by the same user (42521165, 50688261).
+- H1.11 Trees: "inconvenient middle scale" (42144467); "VERY slow" (50688261); off by default for years; "drawn faster, but still not fast enough" (80494491); trees vs tiny buildings (a user ↔ "buildings being tiny!"); 3 of 4 tree methods deleted (1.4.0). "Some" vs "Many" trees confusion raised twice by the same user (42521165, 50688261).
 - H1.12 Performance: generation "ridiculously long, up to a couple of seconds" → fixed; "Generation itself is quite fast but drawing is not" (66544756).
 - H1.13 POIs never shipped: blocker is annotation — no room for a legend, "all the results of generation on a single screen/printed page", "sick and tired of implementing the legend in my every generator" (38498864, 57968729); still console-only in the 2026 builds (Critic-2 item 4).
 - H1.14 All buildings rectangles → "boring floor plans" in Procgen Mansion (66544756); roundhouse request declined: "would look unnatural with grid-like road patterns" (50688261 comments).
-- H1.15 Export: height map not exported → City Viewer flat (37407181); "nothing exists beyond the map border" — roads/water end at the edge (37407181); strict GeoJSON abandoned for "GeoJSON-like"; user Tom asks for GeoJSON then CityJSON and wrote his own converter; "two formats … too much code to maintain" (37407181).
+- H1.15 Export: height map not exported → City Viewer flat (37407181); "nothing exists beyond the map border" — roads/water end at the edge (37407181); strict GeoJSON abandoned for "GeoJSON-like"; a user asks for GeoJSON then CityJSON and wrote his own converter; "two formats … too much code to maintain" (37407181).
 - H1.16 SVG export first missed title, lights and non-default trees (44111493); fixed by a draw-list-style rewrite ~1K lines shorter (56941736).
 - H1.17 Styles removed after a poll and "printer-unfriendliness" complaints (44111493); palettes are per-style schemas, so a palette for another style "won't cause much effect" (42521165).
 - H1.18 Map rotation removed (1.3.0) to unlock non-square maps — a feature traded away.
@@ -1228,7 +1228,7 @@ corpus.
 - H1.22 Permalinks took "5 days" in VG vs 5 minutes in PS (56941736) — determinism retro-fitted.
 - H1.23 Wilderness = render filter; the village-shaped forest clearing remains (66544756/04) — hide ≠ regenerate.
 - H1.24 Good patterns to keep: tree coverage rerollable alone (Shift+T, own stream); stroke width decoupled from geometric street width (80494491); tag vs hide distinction (`uncultivated` ≠ hide fields); repair rules (trail truncated at a field, house moved and re-aligned); "no empty roads".
-- H1.25 User asks: cyan non-photo-blue grid/numbers for GM handouts (Heath Rezabek, 56941736); Rundling/vegetable gardens/woodland-further-out field proposal (Moritz Hackl, 38498864); 2-D castle schematics (84106820).
+- H1.25 User asks: cyan non-photo-blue grid/numbers for GM handouts (a user, 56941736); Rundling/vegetable gardens/woodland-further-out field proposal (a user, 38498864); 2-D castle schematics (84106820).
 _(reading log: `vg-posts-b.md` (995 lines incl. Critic-2 addendum) — read in full.)_
 
 ### H2. From `vg-posts-b.md` (14 Patreon posts 2023-09 → 2026-09, VG 1.5.1 → 1.6.8)
@@ -1261,9 +1261,9 @@ _(reading log: `vg-ng-devlogs.md` (1 038 lines incl. Critic-2 addendum) — read
 - H3.2 Non-square maps "took much time to implement and debug it. Too much time — after all a map of unequal width and height is not such a wild idea" (541652) — aspect independence retro-fitted.
 - H3.3 Palisade shipped with no JSON export and no City Viewer support: "I was expecting bug reports related to palisades, but instead I found a whole chunk of functionality missing" (740285) — the write that survives one lifecycle path and ghosts another.
 - H3.4 Square centrepiece vetoed only by a downstream water-overlap test (507254) — the density field is not water-aware; the square does not scale with population (1 700-pop Alberven still has one small plaza, 1667364).
-- H3.5 Fortification scope deliberately minimal: "not planning to implement keeps, bridges, ditches or anything like that"; villages "quite often placed on top of (or next to) a hill" (613514 reply to Andonome).
-- H3.6 Cross-generator integration only through GET parameters; "Developing one giant … application is significantly more difficult for me than several smaller ones" (382428 reply to BoJustBo) — payload bounded by URL length; no shared runtime.
-- H3.7 User asks left unanswered: scott2020 (426543) — dirt/wear, villages built around rocks and big trees, livestock enclosures, wells, roof-type variety, tree-type/colour variety (wells/tree colours later shipped; livestock and wear never); RKB81Labs (613514) — the algorithm, separate biome/season/day-night drop-downs; Maseiken (613514) — walled orchards. jgkane (541652) uses VG output as a base for 3-D landscape work.
+- H3.5 Fortification scope deliberately minimal: "not planning to implement keeps, bridges, ditches or anything like that"; villages "quite often placed on top of (or next to) a hill" (613514 reply to a user).
+- H3.6 Cross-generator integration only through GET parameters; "Developing one giant … application is significantly more difficult for me than several smaller ones" (382428 reply to a user) — payload bounded by URL length; no shared runtime.
+- H3.7 User asks left unanswered: a user (426543) — dirt/wear, villages built around rocks and big trees, livestock enclosures, wells, roof-type variety, tree-type/colour variety (wells/tree colours later shipped; livestock and wear never); a user (613514) — the algorithm, separate biome/season/day-night drop-downs; a user (613514) — walled orchards. A user (541652) uses VG output as a base for 3-D landscape work.
 - H3.8 Style collection hosting: "It doesn't look great and I can't make the browser download files instead of opening them" (635140).
 - H3.9 Elevation apparently not in the JSON (City Viewer shows a flat plane, 740285 image).
 - H3.10 Good patterns to keep: 12 independent layer toggles (426543) = the layer architecture; `Ctrl+T` tree reroll and `Shift+Enter` reroll-current vs `Enter` new village (two RNG scopes); 12 styles over one seed prove style/geometry separation and a renderer that survives no-fill (`bw`, `subtle`) and no-outline (`minimal`) extremes (635140); selective outlining; NG's "substitute a landmark when a subdivision target is too small" fallback (419786).
@@ -1317,8 +1317,8 @@ _(reading log: `watabou-extra-b.md` (996 lines) — read in full.)_
 - H7.1 The creator's own critique of VG's house placement (Urban Places, 141198168): "The old method places rectangular houses at slightly varying distances from each other along a street (similarly to Village Generator). Even when these distances are very small (they can't be zero), gaps are visible where the street turns or bends. As a result, the old buildings fail to form a streetwall" — fixed in UP by wall-to-wall frontage-band plots; the VG method kept as a rarer "semi-rural" block type (141879891).
 - H7.2 VG buildings are strictly rectangular, so VG "needs nothing" from straight skeletons (101173551); UP's non-rectangular plots force skeleton roofs; roof detail is scale-dependent (ridges good on medium maps, noise on large, flaws visible on small).
 - H7.3 Style collections: VG's lives on itch and is "inconvenient to use" (T30); PS cannot save custom names — the GM/player workaround is export → hide → export (93887809); no "uninhabited region" tag, workaround = hide layers (109092851).
-- H7.4 Economic/social character requests unanswered or declined: socio-economic neighbourhood classes (70917627 — "there aren't many tools for this: it can only choose different values for the minimum and maximum street widths, the average building and block size"), economic tags changing density/building size/alleys (T Mexx, 141198168).
-- H7.5 Power-user integration wish list (Javin Bond, 103335095, unanswered): per-building objects in the JSON so a mansion can drop into a neighbourhood, neighbourhoods into cities, cities into the realm map; SVG masks for every layer; OBJ for shadow maps; layered UV-mapped OBJs.
+- H7.4 Economic/social character requests unanswered or declined: socio-economic neighbourhood classes (70917627 — "there aren't many tools for this: it can only choose different values for the minimum and maximum street widths, the average building and block size"), economic tags changing density/building size/alleys (a user, 141198168).
+- H7.5 Power-user integration wish list (103335095, unanswered): per-building objects in the JSON so a mansion can drop into a neighbourhood, neighbourhoods into cities, cities into the realm map; SVG masks for every layer; OBJ for shadow maps; layered UV-mapped OBJs.
 - H7.6 Label lessons: PS curved labels are hole-blind ("a village inside a forest gets overlapped by the forest's label … quite difficult to fix"), sometimes curve too wildly, sometimes mis-draw (109092851); compass placed to avoid features but not the legend, so they "more often overlap each other than they don't" (68936414); "automatic notes placement is far from perfect" → draggable notes (78826680); toponyms "pretty terrible. The more names there are, the more obvious it gets" — a bigger vocabulary does not fix it (77490818).
 - H7.7 "There's nothing special about the algorithms, but for a long time, all the results looked wrong" — UP city wall (139540343): wall routing is a judgement problem. UP added a scale bar and a metric grid (~25 m) (145997186) — VG still has neither.
 - H7.8 Editability is bolted on late and expensive: in UP the name is "the only thing about the place you can currently change" (145997186); "Most likely, it won't be possible to reproduce a district in Neighbourhood Generator exactly as it looks in MFCG" (70917627 comment).
@@ -1338,22 +1338,22 @@ _(reading log: `visual-spec.md` (743 lines) — read in full.)_
 Coverage note: Patreon API counts 114 comments on these 28 posts, 110 archived (35854256 and 38498864 each miss 2). Only 5 of the 21 devlog pages carry parsed comments; the VG itch GAME-PAGE comment board (the usual home of bug reports) was never archived (`research/devlogs/village-generator/` has no `_comments.md`, unlike dwellings/manor/procgen-mansion) — a real gap in the user-voice evidence, recorded, not filled (standalone rule).
 
 User asks / complaints / workarounds, by theme (user × count; creator replies noted):
-- Trees encroach / density control unclear — Allen Varney ×3 (42144467 "forest is creeping way close … I'd prefer larger (or configurable) clearings"; 42521165 trees "encroach on the village layout to a disturbing degree. I can't tell the difference between 'Some' and 'Many'"; 50688261 "I choose 'Trees > Some,' and the whole map is thickly blanketed"), Eric Scheid ×2 (42144467 "gigantic trees as compared to the buildings"; "back off the stroke on the trees" to reduce visual noise). Creator: no clearing option, "Some" is random and "sometimes … indistinguishable from 'many'"; added Shift+T reroll. Cross-reference: of MFCG forests the creator said "historically incorrect anyway since they were cut down around settlements for timber" (Reddit a1wx6h, `research/external/raw/wayback-old-a1wx6h-01fc604279.comments.txt`).
-- Settlement ignores water — Allen Varney ×1 (36199609 "aloof from the water"; asks for docks, mills).
-- Fields / rural economy — Moritz Hackl ×2 (38498864 long proposal: density↔plot size, Rundling, commons, vegetable gardens/orchards/paddocks near centre, woods/meadows further out; 80494491 orchards), Allen Varney ×1 (42521165 fields should push back the trees), Quenten Walker ×1 (37407181 farmhouses bigger, with an adjacent barn, beside rather than in fields), Jack ×1 praises houses-on-fields.
-- POIs / labels — Allen Varney ×1 (38498864: Google-Maps pins with hover text, labels at closer zoom, legend exported as a separate file).
-- Building shape variety — Maezar ×1 (50688261 roundhouses, whole Celtic villages; creator "I'll give it a try" — never shipped in any later changelog); scott2020 ×1 (426543 roof-type variety).
-- Lordly / defensive structures — Varpilah Chase (91692684 manor or small castle, "how a fiefdom could look"), Andonome (613514 motte-and-bailey), Maseiken (613514 settlements expanded beyond their walls; walled orchards), Sandbox Construction Kit (84106820 overhead fortress layouts) — ×4 users; creator: palisade only, "not planning to implement keeps, bridges, ditches".
-- Terrain-aware roads — Moritz Hackl, Fotis Stamatelopoulos ×2 (90033685 serpentines; roads "appear to kind of ignore the terrain"); creator: slopes "not steep enough".
-- Scale — Johnn & Jochen (84106820 "What scale in miles …?"), Murlynd (613514 "is a 300x300 map what 300 meters?") ×2; creator: "very… vague", "about 300 or maybe 200 meters".
-- Grid / GM-handout — Heath Rezabek ×1 (56941736 numbered grid in cyan so a B&W photocopy drops it for players).
-- Data / export / integration — Tom ×1 (37407181 standard GeoJSON, then CityJSON; wrote his own converter), Sylvain Donnet ×1 (104796798 exporter still "1.5.4", palisade missing; "A new kind of 'walls' (GeometryCollection/Polygon)?"), John Wheeler ×1 (169696051 granular JSON + picking UI + query/edit API, hide-from-players/show-DM), BoJustBo ×1 (382428 one integrated program), jgkane ×1 (541652 uses VG as a base for 3-D landscapes).
-- Discoverability — Quenten Walker (37407181 did not know how to use custom palettes), Johnn & Jochen (117634240 "I did not know about styles"), killjinx (117634240, 2026: "is this a usable software currently? if so, where do I download?") ×3.
-- Content richness — scott2020 ×1 (426543: "dirty up the place", villages built around big rocks or large trees, dusty roads, where are cows and horses kept, wells, roof and tree variety); RKB81Labs ×1 (613514 separate biome / season / day-night drop-downs; asks for the algorithm — unanswered); Tubal ×1 (91692684 a ruin slider for partial ruination); Roger Bron ×1 (105215836 stake texture on the palisade).
-- Fear of losing what works — Heath Rezabek ×1 (117634240: if VG is rebuilt "and lose features (like false perspective), would you archive … some sort of benchmark build"); rizen ×1 (110526365) values a generator that neither does "so little" nor "too much".
-- Unclear — Rivaldo carmo (169696051 "fixed a natural barriers!").
+- Trees encroach / density control unclear — a user ×3 (42144467 "forest is creeping way close … I'd prefer larger (or configurable) clearings"; 42521165 trees "encroach on the village layout to a disturbing degree. I can't tell the difference between 'Some' and 'Many'"; 50688261 "I choose 'Trees > Some,' and the whole map is thickly blanketed"), a user ×2 (42144467 "gigantic trees as compared to the buildings"; "back off the stroke on the trees" to reduce visual noise). Creator: no clearing option, "Some" is random and "sometimes … indistinguishable from 'many'"; added Shift+T reroll. Cross-reference: of MFCG forests the creator said "historically incorrect anyway since they were cut down around settlements for timber" (Reddit a1wx6h, `research/external/raw/wayback-old-a1wx6h-01fc604279.comments.txt`).
+- Settlement ignores water — a user ×1 (36199609 "aloof from the water"; asks for docks, mills).
+- Fields / rural economy — a user ×2 (38498864 long proposal: density↔plot size, Rundling, commons, vegetable gardens/orchards/paddocks near centre, woods/meadows further out; 80494491 orchards), a user ×1 (42521165 fields should push back the trees), a user ×1 (37407181 farmhouses bigger, with an adjacent barn, beside rather than in fields), a user ×1 praises houses-on-fields.
+- POIs / labels — a user ×1 (38498864: Google-Maps pins with hover text, labels at closer zoom, legend exported as a separate file).
+- Building shape variety — a user ×1 (50688261 roundhouses, whole Celtic villages; creator "I'll give it a try" — never shipped in any later changelog); a user ×1 (426543 roof-type variety).
+- Lordly / defensive structures — a user (91692684 manor or small castle, "how a fiefdom could look"), a user (613514 motte-and-bailey), a user (613514 settlements expanded beyond their walls; walled orchards), a user (84106820 overhead fortress layouts) — ×4 users; creator: palisade only, "not planning to implement keeps, bridges, ditches".
+- Terrain-aware roads — two users ×2 (90033685 serpentines; roads "appear to kind of ignore the terrain"); creator: slopes "not steep enough".
+- Scale — a user (84106820 "What scale in miles …?"), a user (613514 "is a 300x300 map what 300 meters?") ×2; creator: "very… vague", "about 300 or maybe 200 meters".
+- Grid / GM-handout — a user ×1 (56941736 numbered grid in cyan so a B&W photocopy drops it for players).
+- Data / export / integration — a user ×1 (37407181 standard GeoJSON, then CityJSON; wrote his own converter), a user ×1 (104796798 exporter still "1.5.4", palisade missing; "A new kind of 'walls' (GeometryCollection/Polygon)?"), a user ×1 (169696051 granular JSON + picking UI + query/edit API, hide-from-players/show-DM), a user ×1 (382428 one integrated program), a user ×1 (541652 uses VG as a base for 3-D landscapes).
+- Discoverability — a user (37407181 did not know how to use custom palettes), a user (117634240 "I did not know about styles"), a user (117634240, 2026: "is this a usable software currently? if so, where do I download?") ×3.
+- Content richness — a user ×1 (426543: "dirty up the place", villages built around big rocks or large trees, dusty roads, where are cows and horses kept, wells, roof and tree variety); a user ×1 (613514 separate biome / season / day-night drop-downs; asks for the algorithm — unanswered); a user ×1 (91692684 a ruin slider for partial ruination); a user ×1 (105215836 stake texture on the palisade).
+- Fear of losing what works — a user ×1 (117634240: if VG is rebuilt "and lose features (like false perspective), would you archive … some sort of benchmark build"); a user ×1 (110526365) values a generator that neither does "so little" nor "too much".
+- Unclear — a user (169696051 "fixed a natural barriers!").
 
-Praise that marks what must NOT be lost: "adorable" villages and steady progress (Allen Varney), selective outlining "gorgeous … verisimilitude" (Heath Rezabek), gate shadows showing the arch (Steve Davies), wilderness mode useful between sessions (Brian Korten), "finally have a reason to start printing colour maps" (Dale Poole), "a one stop shop for every map … for FREE" (CitznSnips), merging roads and driveways (Roger Bron).
+Praise that marks what must NOT be lost: "adorable" villages and steady progress (a user), selective outlining "gorgeous … verisimilitude" (a user), gate shadows showing the arch (a user), wilderness mode useful between sessions (a user), "finally have a reason to start printing colour maps" (a user), "a one stop shop for every map … for FREE" (a user), merging roads and driveways (a user).
 
 ### H10. Our recordings, re-counted for this ledger (captures/village/*, console.jsonl + meta.json; no bundle opened)
 

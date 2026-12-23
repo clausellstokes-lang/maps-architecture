@@ -1,6 +1,6 @@
 # Retrovalidation 2026-10-18 — lane retrovalidation/fp (Fable, validator)
 
-Lane: retrovalidation/fp (fable; J392). Seat: Fable 5.1, the validator. Staffing rule J390 (Fable judges and validates; Opus verifies and applies). Host: /home/user/clausellstokes-lang/settlement-engine at 81f1cd96, read-only. No git command run. Started 00:56Z; CHECKPOINT 01:02Z; the record below was written as the lane proceeded and closed at the LANDED line.
+Lane: retrovalidation/fp (fable; J392). Seat: Fable 5.1, the validator. Staffing rule J390 (Fable judges and validates; Opus verifies and applies). Host: settlement-engine at 81f1cd96, read-only. No git command run. Started 00:56Z; CHECKPOINT 01:02Z; the record below was written as the lane proceeded and closed at the LANDED line.
 
 ## 1. What I read (whole, never sampled)
 

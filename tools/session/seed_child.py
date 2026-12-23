@@ -27,6 +27,7 @@ import argparse, json, os, re, subprocess, sys, time
 
 R = '/home/user/maps-architecture'
 NOTE = ' Renumbered from {old} (collision) by the session at the cloud transplant. |'
+SETTLED = '2026-12-01'  # rows and log lines older than this may be reworded on main without coming back (as land_child.py)
 LEDGERS = (('plat/CLEAN-ROOM.md', 'L'), ('plat/docs/build/choices.md', 'C'))
 
 
@@ -67,6 +68,27 @@ def item_row(line, item):
     return any(lane_re(item).search(c) for c in cells[1:4])
 
 
+def new_rows(mine, theirs, prefix, item):
+    """The item's ledger rows main lacks. A row main has reworded since the branch began is the same row: same id, same
+    seat, same date (J866, as in land_child.py). Only rows older than SETTLED are compared so."""
+    mine_lines = set(rows_of(mine, prefix))
+    head = lambda l: tuple(c.strip() for c in l.split('|')[1:4])
+    old = {head(l) for l in mine_lines}
+    dated = lambda l: any(re.fullmatch(r'20\d\d-\d\d-\d\d', c) and c < SETTLED for c in head(l))
+    return [l for l in rows_of(theirs, prefix)
+            if item_row(l, item) and l not in mine_lines and not (dated(l) and head(l) in old)]
+
+
+def new_log_lines(mine, theirs):
+    """The lane lines the log lacks. A settled line main has reworded is the same line: same time and lane (J866, as in
+    land_child.py)."""
+    have = set(mine)
+    stamped = lambda l: re.match(r'(20\d\d-\d\d-\d\d[T ][\d:]+Z?) +(\S+)', l)
+    key = lambda l: stamped(l).groups() if stamped(l) else l
+    old = {key(l) for l in have if l[:10] < SETTLED}
+    return [l for l in theirs if l and l not in have and not (l[:10] < SETTLED and key(l) in old)]
+
+
 def next_free(text, prefix):
     ids = [int(row_id(l).split('-')[1]) for l in rows_of(text, prefix)]
     return max(ids) + 1
@@ -87,9 +109,12 @@ def insert_rows(path, prefix, rows):
     open(path, 'w', encoding='utf-8').write(''.join(lines))
 
 
-def drop_item_rows(path, prefix, item):
-    lines = open(path, encoding='utf-8').read().splitlines(keepends=True)
-    keep = [l for l in lines if not (l.startswith(f'| {prefix}-') and item_row(l, item))]
+def drop_item_rows(path, prefix, item, base):
+    """Drop the item's rows the base ledger lacks (the stale ones); a row the base holds stays, since the seed's rows leave it out."""
+    text = open(path, encoding='utf-8').read()
+    lines = text.splitlines(keepends=True)
+    stale = set(new_rows(base, text, prefix, item))
+    keep = [l for l in lines if l not in stale]
     open(path, 'w', encoding='utf-8').write(''.join(keep))
     return len(lines) - len(keep)
 
@@ -150,11 +175,13 @@ def main():
     # 3. the item's ledger rows
     renamed = []
     seed_rows = {}
+    base_text = {}
     for path, prefix in LEDGERS:
         mine = open(os.path.join(W, path), encoding='utf-8').read()
+        base_text[path] = mine
         mine_lines = set(rows_of(mine, prefix))
         mine_ids = {row_id(l) for l in mine_lines}
-        theirs = [l for l in rows_of(show(f'origin/{b}', path).decode('utf-8'), prefix) if item_row(l, item) and l not in mine_lines]
+        theirs = new_rows(mine, show(f'origin/{b}', path).decode('utf-8'), prefix, item)
         if not theirs:
             seed_rows[path] = []
             continue
@@ -197,8 +224,8 @@ def main():
 
     # 4. lane lines
     log_w = os.path.join(W, 'docs/lane-events.log')
-    mine_log = set(open(log_w, encoding='utf-8').read().splitlines())
-    theirs_log = [l for l in show(f'origin/{b}', 'docs/lane-events.log').decode('utf-8').splitlines() if l and l not in mine_log and lane_re(item).search(l)]
+    mine_log = open(log_w, encoding='utf-8').read().splitlines()
+    theirs_log = [l for l in new_log_lines(mine_log, show(f'origin/{b}', 'docs/lane-events.log').decode('utf-8').splitlines()) if lane_re(item).search(l)]
     stamp = time.strftime('%Y-%m-%d %H:%M', time.gmtime())
     ren_s = '; '.join(f'{o} -> {n}' for o, n in renamed) or 'none'
     session_line = (f'{stamp} {rec["lane"]} CHECKPOINT (the session, seeding the next continuation; the ID RULE) the item\'s files '
@@ -250,19 +277,16 @@ def main():
             if os.path.exists(os.path.join(R, p)):
                 os.remove(os.path.join(R, p))
         for path, prefix in LEDGERS:
-            dropped = drop_item_rows(os.path.join(R, path), prefix, item)
+            dropped = drop_item_rows(os.path.join(R, path), prefix, item, base_text[path])
             if seed_rows.get(path):
                 insert_rows(os.path.join(R, path), prefix, seed_rows[path])
             print(f'live {path}: dropped {dropped} stale rows, inserted {len(seed_rows.get(path, []))}')
         live_log = f'{R}/docs/lane-events.log'
-        have = set(open(live_log, encoding='utf-8').read().splitlines())
+        add = new_log_lines(open(live_log, encoding='utf-8').read().splitlines(), theirs_log + [session_line])
         with open(live_log, 'a', encoding='utf-8') as fh:
-            n = 0
-            for l in theirs_log + [session_line]:
-                if l not in have:
-                    fh.write(l + '\n')
-                    n += 1
-        print('live lane lines appended', n)
+            for l in add:
+                fh.write(l + '\n')
+        print('live lane lines appended', len(add))
         out = sh(f'node tools/landed/verify.mjs flow-7 --item {item}', cwd=f'{R}/plat', check=False)
         print('live verify |', out.strip().splitlines()[-1][:200] if out.strip() else '(no output)')
     git('worktree', 'remove', '--force', W, check=False)

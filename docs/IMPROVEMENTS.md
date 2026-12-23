@@ -1,5 +1,15 @@
 # IMPROVEMENTS — cross-reference improvement opportunities for the base town/city generator (MFCG ⊕ FTG), stage-2 neighbourhood composition, and the later village
 
+> **Note of 2026-12-23.** The passages below were written before three claims about other makers' programs were
+> withdrawn on 2026-09-27 (`docs/AMENDMENTS-2026-09-27c.md`, items 42, 49 and 50). Where a passage still states one of
+> them, this is true instead:
+> (1) NG does not lose 42 % of its lot leaves by a failure. It builds a lot only when the lot has frontage, passes a shape
+> test and stays clear of the neighbourhood's outline; the leaves without frontage are the court, by design (item 42).
+> (2) What we called FTG's lots (441 m² in every class, 53 % of the buildings inside one) are lawn patches. FTG never sends
+> lots or plots, so there is no evidence here that its plot areas lack a gradient (item 49).
+> (3) What we called FTG's entrance (2.99 m from the road; absent on 3.9 % and 10.0 % of the buildings) is the point where a
+> building's night light is drawn. FTG sends no doors, so there is no evidence here of buildings without one (item 50).
+
 Lane `IMPROVEMENTS` (Fable synthesis seat), 2026-09-25. STATUS: COMPLETE (2026-09-25, second seat). §0–§3 up to O12 were written by an earlier seat that was cut off before landing (file mtime 10:32; the 10:36 stop and the 11:12 interrupt); a fourth seat resumed at 11:45, re-read the inputs, folded in the three plot-model addenda (O17–O19) and the greenery / height / prosperity / defaults amendments, and completed O16, O10, O3, O8, O13, O14, §3.2–§3.3, §4–§7 and Appendix A.
 
 Purpose: merge the four weakness ledgers into the cross-cutting opportunities the architects will be held to. Every
@@ -270,8 +280,8 @@ derivation of people from building ids), O12 (seeded decoration), and the EVO ho
   exporting SVG twice and editing in Inkscape.
 - FTG EDT-1, EDT-2, EDT-3: re-roll district "will delete any existing buildings + decoration"; bulk regenerate "cannot
   be undone"; the generator "doesn't know which ones you are happy to have edited" (guide, verified); a user will not
-  re-roll a district because of "custom locations I already baked in" (US Dylan Kennedy, 120828892, verified);
-  regenerated areas come out denser than the original with the same settings (US Deahal, 157283634); new features
+  re-roll a district because of "custom locations I already baked in" (a user, 120828892, verified);
+  regenerated areas come out denser than the original with the same settings (a user, 157283634); new features
   never reach existing towns ("no way to automatically regenerate settlements with these features", 151265004);
   accidental deletions were restored from the creator's backups.
 - NG ED-1, ED-3: "there is no incremental update path"; the whole model and view rebuild on every Enter; state =
@@ -302,7 +312,7 @@ in the sea) are each expressible as an event with a locality guarantee — 12/12
 
 **Restraint clause.** Keep the one-line permalink for unedited seeds (all three watabou generators) and the one-click
 whole-town reroll. Do not make regeneration timid: the scope is the user's choice, and FTG's "broad strokes or super
-specific whenever I want" (US Deahal, 157283634, verified) is the most praised property in its threads. Never change
+specific whenever I want" (a user, 157283634, verified) is the most praised property in its threads. Never change
 a user's town silently (FTG's rule); upgrades are explicit and reversible. Keep the cheap "hide layer X" toggles beside
 "regenerate without X" (VG E3).
 
@@ -325,7 +335,7 @@ a user's town silently (FTG's rule); upgrades are explicit and reversible. Keep 
   "Currently there are no plans for a direct API" (CR, 75844005, verified); the wall exists only as tower points, only
   53 % of buildings lie in any serialised lot and 49 % / 36 % in no district ring (REC); appearance options stored by
   index so renaming 'brown' to 'red' recolours edited people; dangling references broke the simulation; VTT use is an
-  iframe — tokens "flat out impossible" (US passivedragon, 120828892, verified), rewriting the renderer for Foundry
+  iframe — tokens "flat out impossible" (a user, 120828892, verified), rewriting the renderer for Foundry
   "would double all future front-end work" (CR, verified).
 - NG DM-1, DM-3, DM-4, UX-3: integration "via GET method requests"; the Procgen Mansion handoff "approximates irregular
   polygons with squares"; the family shares code by manual transplant so a district looks different in each product
@@ -437,7 +447,7 @@ functions to lots), the S3 interface, O13 (addresses).
   grow "in two arms"; water outlines resampled at a uniform 50 m.
 - NG GQ-6: no terrain, water, walls or context; the creator's own reason for abandoning composition ("rivers, city
   walls", 100431269) and for moving to a base mesh in Urban Places.
-- VG G3, G4, G5, G12, P2, R4, R5: "all these villages seem aloof from the water" (US Allen Varney, 36199609, verified);
+- VG G3, G4, G5, G12, P2, R4, R5: "all these villages seem aloof from the water" (a user, 36199609, verified);
   "the water and the 'potential village area' are created independently" (CR, verified); rivers are decorative curves
   with no flow direction, bed slope or outfall; roads "appear to kind of ignore the terrain" and cliffs stayed
   unimplemented 2023–2026; fields on one bank only; piers never solved; the terrain grid is 128² at every map size;
@@ -604,7 +614,7 @@ clutter ("maps that look better but don't provide more information per square un
 mixed-use wards as venue mixes and hints — "a craftsmen ward doesn't consist entirely of workshops" (devlog 1579) — never
 modern single-use zoning; rules stay probabilistic enough to surprise. Keep FTG's legible ratio rules ("1 farm per
 25 people"), lifestyle-banded pools with rare outliers, sub-locations with purposes (the simulation needs rooms), and
-its "consistent answer — if I see it, I can go there" (US Kitt Schlatter, 79527117). Keep watabou's deliberate refusal
+its "consistent answer — if I see it, I can go there" (a user, 79527117). Keep watabou's deliberate refusal
 of forced social assumptions: content is optional and data-driven, and one click never requires a questionnaire.
 Keep random size as a default; honour tolerance bands, not exact counts.
 
@@ -682,25 +692,25 @@ zoom). Enables S5 (close-up tier), O13 (label LOD), the LAYER hook, and the stag
 ### O16 · Workflow feedback: generation report in the UI, previews, regenerate-vs-new, discoverability, honest controls [BASE] — score 6.0
 
 **Answers.**
-- MFCG UX-1 (US×12, B10), ROB-2: SVG export hidden under Settlement (sehrgut42, 219273; SophieNicole, 494692); City
-  Viewer drag-and-drop "causes too much confusion" (123268); Enter vs Rebuild vs URL confusion (Tubal, 47063541 —
-  creator: "very confusing"; Killians, 494692); the display-mode auto-switch "confused me" (Daniel, 61026228); Copy URL
+- MFCG UX-1 (US×12, B10), ROB-2: SVG export hidden under Settlement (a user, 219273; another user, 494692); City
+  Viewer drag-and-drop "causes too much confusion" (123268); Enter vs Rebuild vs URL confusion (a user, 47063541 —
+  creator: "very confusing"; another user, 494692); the display-mode auto-switch "confused me" (a user, 61026228); Copy URL
   shipped unable to reach the clipboard; option couplings and style state leaking between sessions through
   localStorage (ST-0, ST-2, ST-11); no undo outside the warp commit; partial failures ship silently — 28 street failures
   in 13 of 34 recorded cities, seed 777002 delivered with 0 outer roads and 0 farms (§2 census, EG-2), "Empty areas
   where they clearly shouldn't be" with a reroll as the only recovery (87882877, 98918904).
 - FTG UX-1, UX-2 (US×4 + US×7): a spinner and "no stage/progress trace at all" (`ftg-payload-visual.md` §1); "I have
   made 6 half finished city's" and a request for "an are you sure box" (anonymous, 127128581, verified); a raw server
-  error surfaced as `Unexpected token 'N' … is not valid JSON` (Chris Wilson, 106664214, verified); a preview "without
-  having to generate an entire world" (Bri Rowland, 144226579) — "a nice to have"; "Generate 3 layouts BEFORE" refused
-  (Peter Hawkins); a long-time user could not find the share link (Chris Wilson, 88558259); the creator pointed to the
-  wrong place for roof colours; "What's a gender partner?" (149103655); the editor disabled below ≈ 900 px (Deahal,
+  error surfaced as `Unexpected token 'N' … is not valid JSON` (a user, 106664214, verified); a preview "without
+  having to generate an entire world" (a user, 144226579) — "a nice to have"; "Generate 3 layouts BEFORE" refused;
+  a long-time user could not find the share link (88558259); the creator pointed to the
+  wrong place for roof colours; "What's a gender partner?" (149103655); the editor disabled below ≈ 900 px (a user,
   151265004); twelve form sections with ten save units.
 - NG RB-4, ED-4, UX-2: failures leave two console lines and "nothing reaches the user or the export"; Enter with random
   tags re-rolls the template, so variants of one kind need a Tags-dialog or URL detour (H10.3); the wheel rotates.
-- VG U1 (US×3), V2, R1: "How do you use the 'custom' palette" (Quenten Walker, 37407181); "I did not know about styles"
-  (Johnn & Jochen, 117634240); "is this a usable software currently? if so, where do I download?" (killjinx, 2026);
-  "I can't tell the difference between 'Some' and 'Many' trees" (Allen Varney, 42521165) — the creator: "sometimes its
+- VG U1 (US×3), V2, R1: "How do you use the 'custom' palette" (a user, 37407181); "I did not know about styles"
+  (a user, 117634240); "is this a usable software currently? if so, where do I download?" (a user, 2026);
+  "I can't tell the difference between 'Some' and 'Many' trees" (a user, 42521165) — the creator: "sometimes its
   result is indistinguishable from 'many'"; "Setting this parameter to 1 and to 0.999 may produce very different
   results!" (169696051); `tags=river` silently came back as `river,isolated` (REC, R6); a failed highway silently
   swaps the user's seed (4 of 27 attempts, H10.1).
@@ -745,30 +755,30 @@ controls need feedback to be usable) and S6.
 **Answers.**
 - MFCG VAR-1 (US×6), VAR-2 (US×4), EDT-3 (US×12), GEO-7: the Buildings tab has "too many of them … I don't see a
   single combination … which would be definitely the best" and "there are too many parameters in this generator as it
-  is" (61026228, verified); four options deleted and a user's favourite combinations lost (sb.works, 102377277); the
-  harbour aimed and "Large" exceeded by hacking the URL (Silent Observer, 102377277, 106975409); `sea` an undocumented
-  angle and no `farms` key (EG-2); Enter forgets the road count (Tubal, 47063541); a chaotic-vs-orderly control asked
-  for (Ti Munro, 1367); City Painter lists what MFCG cannot make — any-shape or multi-cluster cities, non-radial roads,
-  several walls or castles, islands, confluences (39697187); an island city (Nik Balson), a delta (Steve Mangione),
-  planned X-crossings (Heath Rezabek, 49191011, verified); twelve users' edit asks (B6) that are constraints in
+  is" (61026228, verified); four options deleted and a user's favourite combinations lost (102377277); the
+  harbour aimed and "Large" exceeded by hacking the URL (a user, 102377277, 106975409); `sea` an undocumented
+  angle and no `farms` key (EG-2); Enter forgets the road count (a user, 47063541); a chaotic-vs-orderly control asked
+  for (a user, 1367); City Painter lists what MFCG cannot make — any-shape or multi-cluster cities, non-radial roads,
+  several walls or castles, islands, confluences (39697187); an island city (one user), a delta (another),
+  planned X-crossings (a third, 49191011, verified); twelve users' edit asks (B6) that are constraints in
   disguise — place the castle, draw walls and bridges, farms in chosen areas, add or delete a district ("No. What would
-  be on its place?"); district colours random and not settable (MrKella).
+  be on its place?"); district colours random and not settable (a user).
 - FTG VAR-1 (US×6), VAR-2, VAR-3, SIM-2: 14–16 fields per stage, some never exposed (`roundedEdges`,
   `createPerimeterSpokes`); opaque knobs (`Number of districts` = Less/Normal/More with no stated effect; "this isn't
   guaranteed"); the form spans 12 sections; coast side reached by re-rolling — "render a bunch of maps till I get one
-  on the side I want" (Kole D, 130937474); a castle-centred ringed city "tricky … it might be easier to manually place a
-  castle" (CR to Jason DeGonia, 144226579, verified); a layout preview refused (Peter Hawkins); "lay down some initial
-  walls and district boundaries" before generation (Kyle, 103668405, verified) — only water can be pre-drawn; "most of
+  on the side I want" (a user, 130937474); a castle-centred ringed city "tricky … it might be easier to manually place a
+  castle" (CR to a user, 144226579, verified); a layout preview refused; "lay down some initial
+  walls and district boundaries" before generation (a user, 103668405, verified) — only water can be pre-drawn; "most of
   the settlements in FTG look similar" (112861635) with six presets and no hill, bridge, port or monastic forms; the
   roster's trade-offs (ratios vs unemployment) hidden.
 - NG VC-1, VC-2, VC-3, VC-5: "there aren't many tools for this: it can only choose different values for the minimum and
   maximum street widths, the average building and block size" (70917627, verified); "wealthy, clean, large homes spaced
-  out more … squalid shacks" (T Mexx, twice, verified); `large` = `medium` (762 vs 736–779 buildings); the planned
+  out more … squalid shacks" (a user, twice, verified); `large` = `medium` (762 vs 736–779 buildings); the planned
   Junction / Park / River bank / Bridge / Port templates never shipped (64375271); green share 23–58 % at identical tags.
 - VG V1, V2, V3 (US×6), C2, C3: "you still can't request a village with a specific number of villagers" (56941736,
-  verified); "Some" vs "Many"; "dirty up the place … Where are all the cows and horses kept?" (scott2020, 426543); biome,
-  season and day/night drop-downs (RKB81Labs, 613514); a ruin slider (Tubal); a manor or fiefdom (Varpilah Chase);
-  roundhouse villages (Maezar); economic tags (T Mexx); the creator: "I'm not sure that adding a bazillion of parameters
+  verified); "Some" vs "Many"; "dirty up the place … Where are all the cows and horses kept?" (a user, 426543); biome,
+  season and day/night drop-downs (a user, 613514); a ruin slider; a manor or fiefdom;
+  roundhouse villages; economic tags (one user each); the creator: "I'm not sure that adding a bazillion of parameters
   to customize is a good idea" (53482923).
 - The owner's rulings: the assignment hook (one building, one neighbourhood as one assignment with internal diversity,
   N dispersed buildings via a placement solver; precedence over class rules within drift bounds); "everything is
@@ -828,7 +838,7 @@ hook in full, the EVO circumstance inputs, S4 (templates chosen by context) and 
   + 3 bad-poly), and a geometry exception restarts the WHOLE city, wards included (Styles addendum ST-8); "For complex
   concave shapes it often produces far from perfect results and such defects as collapsed or intersecting edges can
   easily break it completely", with a failure ladder up to "Browser not responding" (87882877, verified); "the variable
-  `rect` ends up null" (Daniel, 61026228); Voronoi lots "crashes the generator occasionally" (41711473); straight
+  `rect` ends up null" (a user, 61026228); Voronoi lots "crashes the generator occasionally" (41711473); straight
   skeleton "glitches in special cases and I hate dealing with special cases" (101173551); bisection with holes "still
   pretty glitchy" (70917627, verified); 0.7.3 released mainly to fix "a pretty serious computer freeze" (112574); 19
   skipped cuts, 4 empty alley groups, 2 hole splits, 178 citadel equalize passes and 11 bloats in the census; 2017:
@@ -838,7 +848,7 @@ hook in full, the EVO circumstance inputs, S4 (templates chosen by context) and 
   footprints, 9–14 road edges shorter than 1 m (shortest 0.05 m), 3.9 % / 10.0 % of buildings without an entrance, 2–3
   buildings crossed by a road centreline (§2 census, executed); the heuristics "do not detect everything (e.g.
   hourglass shaped buildings)" (133016301, verified); a road drawn over a road "breaks" instead of snapping (75844005);
-  the fill tool "sometimes just fills half of the town" on generated streets (Sazra); "Two different intersections could
+  the fill tool "sometimes just fills half of the town" on generated streets (a user); "Two different intersections could
   have the same world position … this breaks things" (153121107); a self-intersecting ocean "broke some of the logic in
   the server"; V1 "would regularly give up" (106664214, verified); shrink-then-split fails "if the area is too small to
   shrink, or there is an odd corner shape" with no fallback (164816716).
@@ -907,20 +917,20 @@ O18, O17, O8, O9 (transactions that preserve planarity) — and the S1 seam cont
   objects" (40345972); "sawtooths" (38048182); at size 80 the wall "no longer encloses the city" and the castle shrinks to
   "a tiny walled parcel" (`profile-mfcg.md` §10.6); a tower on every non-gate vertex (EG2-3); `gates=0` yields a sealed
   city with no fallback and a `gates` change re-rolls everything (EG2-4, EG2-5); the creator's later walls "looked wrong"
-  for a long time (139540343, verified); castle size, keep and grounds (Allen Varney), castle placement (Quenten
-  Walker), drawing walls (BCS); walls stranded by sprawl with no history.
+  for a long time (139540343, verified); castle size, keep and grounds, castle placement,
+  drawing walls (one user each); walls stranded by sprawl with no history.
 - FTG GEO-4 and the Addendum-1 errata (REC, CR, US×1): the wall is a chain of edges in the planar graph (wire type 7)
   with every tower on one of its nodes (17/17, 29/29), median spacing 39 m, an open 473 m chain from river bank to coast
   (F15); gates are not objects — streets pass through the wall at 6 and 2 nodes with no gate marked, and the client
   draws the band and crenellation; wall placement is `Around all lots` / `Around stage lots` only; moats and bypasses
   "planned" (120828892); the castle is "a random wall layout" fitted into its district lot and generated only with a
   king or queen (137812814, 144226579); a castle-centred ringed city is "tricky … it might be easier to manually place a
-  castle after generation" (CR to Jason DeGonia, 144226579, verified).
+  castle after generation" (CR to a user, 144226579, verified).
 - VG G7, C2 (CR ×3, US×4 + US×4, REC): a convex hull wrapped around the finished village, 1 463 raster tests to push it
   off buildings (§4.9); "no real gates … regular houses placed where roads cross the wall" and the JSON "just another
   list of polylines" (105215836, verified); the wall cuts woods and fields overlap (104796798); no keeps or ditches;
-  motte-and-bailey (Andonome), settlements "that have expanded beyond their walls" (Maseiken), the wall as a polygon
-  (Sylvain Donnet), a manor or small castle (Varpilah Chase), fortress layouts (Sandbox Construction Kit).
+  motte-and-bailey, settlements "that have expanded beyond their walls", the wall as a polygon,
+  a manor or small castle, fortress layouts (one user each).
 - NG GQ-6: no walls at all — a gate quarter without a gate; Urban Places' wall: "There's nothing special about the
   algorithms, but for a long time, all the results looked wrong" (139540343).
 - The owner's evolution hook (wall → ring road, gate → junction, an outer curtain around the grown town), the
@@ -976,22 +986,22 @@ boundary edges with gates).
   (101173551); the sibling's curved labels don't "take holes into account", "curve too wildly" and are "sometimes
   (rarely) … simply drawn incorrectly" (109092851); no multi-line labels (27776897); "labels can only be placed
   automatically" (494692); labels cover gate blocks and the keep and straddle the wall (EG-1, EG2-1, EG2-4); "the
-  lettering covers up buildings" in a 100 000+ city (Silent Observer, 102377277); move or remove labels (VampriruM,
-  LionHeart5); "Quite often it produces silly names" (85275), "Not sure they got better" (100431269); names reroll only as
+  lettering covers up buildings" in a 100 000+ city (a user, 102377277); move or remove labels (two users);
+  "Quite often it produces silly names" (85275), "Not sure they got better" (100431269); names reroll only as
   a set; a user who renamed every district lost them on reload (102377277); no street names exist.
-- FTG LAB-1, LAB-2 (US×2 + US×2 MFCG, US×4, CR, REC): "Have you considered adding names to roads?" (Pablo David Gaytan
-  Rodriguez, 112861635, verified) and again in 2025 (rumyrrh) — "on the to-do list" both times; "No street names, no
+- FTG LAB-1, LAB-2 (US×2 + US×2 MFCG, US×4, CR, REC): "Have you considered adding names to roads?" (a user,
+  112861635, verified) and again in 2025 (a user) — "on the to-do list" both times; "No street names, no
   building labels on the map"; 62 % of road nodes have degree 2 — a road is an emergent run of edges; "Ashton is small and
   nearly hidden"; grid lines "too thin and won't be rendered" zoomed out (159738553); no compass; "Has Is clean shaven."
-  and pronoun and is/are bugs whose fixes reach new settlements only (Lucy Jones, Gabriella Galvez, Bri Rowland);
+  and pronoun and is/are bugs whose fixes reach new settlements only (three users);
   contraction erosion needed a ≤ 3-syllable budget (157283634).
 - NG LT-1, LT-2 (CR, US×3, REC): exactly one `fillText` per map; "street names, POIs etc." promised (53106327) and never
-  shipped; "where every baker is located" (Allen Call); names "generated purely randomly" here against MFCG's
+  shipped; "where every baker is located" (a user); names "generated purely randomly" here against MFCG's
   feature-conditioned ones (58808794); the grammar offers "Narrow Bridge" on water-free maps (H3.23); the regional-map
   lesson — labels "got too noisy", so the creator used a legend (44405211).
 - VG L1 (CR ×4, US×1, REC), L3, L4: POIs were the reason VG was started, yet "I don't know where to place their
   descriptions on a map without obscuring too much" (38498864, verified) and "I am sick and tired of implementing the
-  legend in my every generator" (57968729) — two POIs per village, console-only, in the 2026 builds; Allen Varney's
+  legend in my every generator" (57968729) — two POIs per village, console-only, in the 2026 builds; a user's
   pins, hover text, labels revealed on zoom and a separately exported legend (38498864); a title plate only; `JUCTION`
   and "Nothern" in the shipped word lists; `amelriceing` → Amelceing (2 of 23 generations); toponyms "pretty terrible.
   The more names there are, the more obvious it gets" (77490818).
@@ -1039,7 +1049,7 @@ sub-stream), O12 (LOD), O6 (scale bar), O9 (persisted edits). Enables the gazett
 
 **Answers.**
 - MFCG GEO-8, VAR-2 (US×1 + 2, CR, REC): "I wish it generated more farms … It never feels like there are enough to
-  support the population" (Justa Badge, 47063541, verified); "In reality cities should be surrounded by farms, but it
+  support the population" (a user, 47063541, verified); "In reality cities should be surrounded by farms, but it
   just doesn't look interesting" (47063541, verified); "If you think they are drawn incorrectly, then you are not alone"
   (59798); forests "fill all available space" with edges "too straight" (114184619); fields degrade to stipple at
   metropolis zoom; roads end at the crop and stop at the forest edge (ST-2); without walls "the borders are too well
@@ -1053,10 +1063,10 @@ sub-stream), O12 (LOD), O6 (scale bar), O9 (persisted edits). Enables the gazett
   hedgerow rows.
 - VG G8, G9, G11, R4, R6, S4 (CR ×4, US×3 + US×2, REC): "The part of the generator which is responsible for creating
   fields was (and still is) quite messy" and the sectors are "probably not a very realistic layout, but it looks nice"
-  (88749133, verified); fields adjoin only the main road (50688261); Moritz Hackl's rings — gardens, paddocks and
-  orchards near the centre, woods and meadows further out (38498864); fields should push back the trees (Allen Varney,
-  42521165); a barn beside the fields (Quenten Walker); forests "creeping way close … I'd prefer larger (or
-  configurable) clearings" (Allen Varney, 42144467, verified) — "it looks kind of more dramatic" (CR, verified);
+  (88749133, verified); fields adjoin only the main road (50688261); a user's rings — gardens, paddocks and
+  orchards near the centre, woods and meadows further out (38498864); fields should push back the trees (a user,
+  42521165); a barn beside the fields (a user); forests "creeping way close … I'd prefer larger (or
+  configurable) clearings" (a user, 42144467, verified) — "it looks kind of more dramatic" (CR, verified);
   "roads, waterbodies end right where the original map ends" (37407181, verified) and the missing "bigger world …
   looks very silly" in City Viewer (45360377, verified); fields on one bank only; "lonely houses" an unplanned
   by-product tuned statistically (57968729); empty space fought with a vignette — "some kind of ground clutter would help
@@ -1109,8 +1119,8 @@ demand), O6 (metres, per-capita tables), O19 (edge greenery). Enables VILLAGE-LA
   every lot, so the lot/building split is a global display switch (ST-7); a 2017 garden is a leaf dropped with
   `emptyProb` — "a missing house, not part of anyone's plot" (`os-wards-render.md` §4.4, §6.2); the creator planned
   plots with buildings inside them in 2017 (Reddit 6cg1ol) and it shipped only as Complex (0.5.3); a user proposed "a
-  triangular lot as a fence around a rectangular house" (agnate, devlog 1367, verified); "Create each individual
-  building as a unique 'object'" (Javin Bond, 103335095, verified); nothing between a local church with its small
+  triangular lot as a fence around a rectangular house" (a user, devlog 1367, verified); "Create each individual
+  building as a unique 'object'" (a user, 103335095, verified); nothing between a local church with its small
   square and a whole-ward cathedral — no inn with a yard and stables, no manor with outbuildings, no workshop court;
   mansion integration declined because "buildings are smaller on a city map" (100431269).
 - FTG GEO-10, SIM-3 (owner, REC, CR): a lot → plot → building hierarchy exists (keep), but the wire lot has no owner,
@@ -1130,7 +1140,7 @@ demand), O6 (metres, per-capita tables), O19 (edge greenery). Enables VILLAGE-LA
   rectangle; the Procgen Mansion handoff "approximates irregular polygons with squares".
 - VG G1, G2 (CR ×3, US×4): no lots and no streetwall — "the old buildings fail to form a streetwall" (141198168,
   verified); one rectangular archetype ("boring floor plans" in the sibling, 66544756); a farmhouse with an adjacent
-  barn (Quenten Walker), a manor (Varpilah Chase), roundhouses (Maezar).
+  barn, a manor, roundhouses (one user each).
 
 **Design idea.** The plot is the parcel entity of the schema (O11): owner (a household, business or institution from
 the roster, O7), use, frontage edges, access edges, depth, party-wall flags, lifecycle, and the per-plot context vector.
@@ -1189,10 +1199,10 @@ Enables stage 3 (the interface), S5 (close-up), the ASSIGN hook (a plot of the r
   across districts — "on one side of a street buildings are tiny and on the opposite side buildings are huge" (34104,
   verified) — was removed in 0.5.5 ("nobody cared", 59798); outskirts filtering that "decreases the density of streets
   there, while keeping the density of buildings along those streets relatively high" (87882877) is the one rule that
-  varies grain with distance (keep); T Mexx twice — "wealthy, clean, large homes spaced out more, while a poorer part of
+  varies grain with distance (keep); a user twice — "wealthy, clean, large homes spaced out more, while a poorer part of
   town might be smaller, dense, squalid shacks" (70917627, verified) and "impoverished slums would be quite dense with
   adjacent buildings and more alleys than green space between streets" (141198168, verified, unanswered); a selectable
-  "Population Density" (LionHeart5, 22717); "if streets and alleyways are sized up" (Matt Wallis, 58808794).
+  "Population Density" (a user, 22717); "if streets and alleyways are sized up" (a user, 58808794).
 - FTG GEO-8, GEO-9, GEO-6, EDT-1 (REC A1.1 executed, CR, US×2): the residential class configs carry only a
   `decoration` block; in the suburb every class gets a 14.7 × 30 m lot of 441 m² with two ≈ 120 m² buildings, a 1.5 m
   gap (81–84 % of all gaps within 1.45–1.55 m) and 0.34 coverage; Spearman(wealth, footprint) is −0.06 and +0.38; the
@@ -1200,10 +1210,10 @@ Enables stage 3 (the interface), S5 (close-up), the ASSIGN hook (a plot of the r
   default; an order option only since 2026-05); the 2023 rule that made "poor districts to be super dense" (84680671,
   verified) was lost in V2; no merge step — V1 "would regularly give up" on temples and mansions and V2 answered with
   landmark-first placement; the regenerate tool's only grain control is a ×0.5 / ×2 modifier; a regenerated area comes
-  out "too snug" with buildings "lining invisible" edges and no density or padding control (Deahal, 157283634,
+  out "too snug" with buildings "lining invisible" edges and no density or padding control (a user, 157283634,
   verified); resources "don't affect generation" (guide, verified); no alley class — streets 323–332 m/ha, the wall
   19–21, no lane; 0 residences reached through a lane or court; lot interiors are leftovers (26–29 % of in-town lots
-  empty → parks or dirt) and fenced boxes read as broken buildings — "what are the empty spaces for?" (Jason DeGonia,
+  empty → parks or dirt) and fenced boxes read as broken buildings — "what are the empty spaces for?" (a user,
   144226579, verified).
 - NG PG-1, PG-2, PG-3, VC-1, VC-6 (REC, CR, US×1 twice): one granularity constant per hood — Spearman(distance to
   centre, footprint area) −0.06 to +0.02 and Moran's I −0.04 to +0.03 across eight captures (PG-A1, executed); "there
@@ -1292,9 +1302,9 @@ ASSIGN hook, S1 and S3 (seams), the sewer hook (alleys carry flow) and the EVO s
 - NG VC-5, K12, K14 (REC, CR): `createGreen` on 23–58 % of Normal blocks with no target — a 35-point swing at identical
   tags; the grove around an oversized landmark (70917627).
 - VG G9, G8, P1, V2 (US×2 with five comments, CR ×4, REC): "the forest is creeping way close … I'd prefer larger (or
-  configurable) clearings" (Allen Varney, 42144467, verified), trees "encroach on the village layout to a disturbing
+  configurable) clearings" (a user, 42144467, verified), trees "encroach on the village layout to a disturbing
   degree" (42521165), "the whole map is thickly blanketed" (50688261) — "it looks kind of more dramatic" (CR, verified);
-  gardens, paddocks and orchards near the centre (Moritz Hackl, 38498864); walled orchards (Maseiken, 613514); trees
+  gardens, paddocks and orchards near the centre (a user, 38498864); walled orchards (a user, 613514); trees
   dominated cost for years — 546–751 crowns each with its own gradient, "Trees are still VERY slow" (50688261);
   "Some" vs "Many" indistinguishable.
 
@@ -1348,7 +1358,7 @@ generator that is built after the base.
 **S1 · Boundary and seam contract.** *Answers:* two NG hoods can never share a street — `<template>.createShape` owns
 the outline and nothing is fixed at the edge (NG GQ-5); ring radials are staggered and truncated by "an
 independently-generated patch outline" (RA-4, vnd B2.3); "I can generate a 'district' of any shape this way" (CR,
-49191011); districts "that can congruently fit together … and all the roads would connect" (Matt Wallis, 58808794,
+49191011); districts "that can congruently fit together … and all the roads would connect" (a user, 58808794,
 verified) and ten more commenters; "Most likely, it won't be possible to reproduce a district in Neighbourhood Generator
 exactly as it looks in MFCG, and it really bother me" (70917627, verified); FTG's districts are rings whose lots are not
 serialised (F13). *Design idea:* the neighbourhood generator's input is a boundary polygon with holes whose edges are
@@ -1390,7 +1400,7 @@ patrician square beside a tanners' lane) — keep hard seams where the city mode
 street, square and ring execute (NG VC-3); squares are shapes, not places — Urban Places needed "more right angles" and
 a monument at the "nexus" "to look more like planned features rather than random empty spaces" (139540343); landmarks
 "look like temples more than I'd like. Also their shapes are not diverse enough" (64375271, verified); "generate areas
-around a central landmark" (Tubal); VG's one distorted circle — "I didn't actually know how village squares were
+around a central landmark" (a user); VG's one distorted circle — "I didn't actually know how village squares were
 supposed to look" (80494491). *Design idea:* templates as data — seed features (spine street, plaza, ring, bridgehead,
 gate approach, quay, market crossroads, "around a landmark") plus constraints — chosen automatically from the district's
 context or requested; squares typed by function (market, church forecourt, well square, bridgehead, crossroads) placed
@@ -1419,7 +1429,7 @@ polygons", 114858238). *Depends on:* O12, O17, O19.
 
 **S6 · Stage-2 workflow.** *Answers:* Enter with random tags re-rolls the template (H10.3); nothing but the name can
 be edited and the whole model and view rebuild on every Enter (ED-1); users hop generators for a region → city → floor
-plan "zoom" with lossy hand-offs — "Cities really seem to need two different levels of Zoom" (T Mexx), Procgen Mansion
+plan "zoom" with lossy hand-offs — "Cities really seem to need two different levels of Zoom" (a user), Procgen Mansion
 "approximates irregular polygons with squares" (70917627); NG was abandoned because "I can't see how it can be useful
 for anything" (58808794) while nine users described campaigns run in it (H9 U9). *Design idea:* "same kind, new seed"
 as the default regeneration and "surprise me" as a separate action; per-district and per-block reroll with the entity's
@@ -1443,11 +1453,11 @@ farmsteads (57968729); MFCG VAR-2 and FTG VAR-3 carry the VG-np tag. *Not-preclu
 network admits a backbone of one road with deliberately partial driveways (VG's "like modern suburbia" rule, 104226049);
 the O17 class tables include cottage, farmstead and detached-in-yard; the O6 size ladder is open below TOWN and the
 one-click default at small sizes is not a walled circle; model time is near-linear in building count (VG P3). *Restraint:*
-the village feel must survive the city machine — a generator that neither does "so little" nor "too much" (rizen,
+the village feel must survive the city machine — a generator that neither does "so little" nor "too much" (a user,
 110526365).
 
 **V2 · Rural land-use detail.** *Answers:* VG G8 ("quite messy", verified), G9, R4, S4, V3 (livestock, wells, "dirty up
-the place", scott2020), Moritz Hackl's Rundling, commons and paddocks (38498864). *Not-precluded check:* O14's land-use
+the place", a user), another user's Rundling, commons and paddocks (38498864). *Not-precluded check:* O14's land-use
 rings, field-system presets, farmstead-by-fields rule and typed ground cover are the substrate; the per-capita tables
 are keyed by era and region with provenance, so a village preset is a data file.
 
@@ -1867,53 +1877,53 @@ which the VG ledger does not say; the first run missed it for that reason only.)
 | M6 | creator: no zoom, big flaw | mfcg REN-1 | FOUND | `research/patreon/watabou-city/27564017/post.md:L39` |
 | M7 | creator: discontent with GeoJSON | mfcg DAT-1 | FOUND | `research/patreon/watabou-city/37407181/post.md:L90` |
 | M8 | creator: seam problem / Continuous option | mfcg GEO-7 / ng VC-6 | FOUND | `research/devlogs/medieval-fantasy-city-generator/34104-053-neighbourhoods-alleys-and-buildings/post.md:L65` |
-| M9 | user Heath Rezabek: X crossings | mfcg GEO-1 / ng GQ-1 | FOUND | `research/patreon/watabou-extra/49191011/post.md:L79` |
+| M9 | a user: X crossings | mfcg GEO-1 / ng GQ-1 | FOUND | `research/patreon/watabou-extra/49191011/post.md:L79` |
 | F1 | creator: details before layout, never changing | ftg SIM-1 | FOUND | `research/patreon/ftg/127128581/post.md:L111` |
 | F2 | creator: double all future front-end work | ftg DAT-3 | FOUND | `research/patreon/ftg/120828892/post.md:L175` |
-| F2b | user Dylan Kennedy: custom locations baked in | ftg EDT-1 | FOUND | `research/patreon/ftg/120828892/post.md:L188` |
-| F2c | user passivedragon: combat impossible | ftg DAT-3 | FOUND | `research/patreon/ftg/120828892/post.md:L192` |
+| F2b | a user: custom locations baked in | ftg EDT-1 | FOUND | `research/patreon/ftg/120828892/post.md:L188` |
+| F2c | a user: combat impossible | ftg DAT-3 | FOUND | `research/patreon/ftg/120828892/post.md:L192` |
 | F3 | creator: hourglass buildings not detected | ftg ROB-1 | FOUND | `research/patreon/ftg/133016301/post.md:L33` |
 | F4 | creator: would regularly give up | ftg ROB-3 | FOUND | `research/patreon/ftg/106664214/post.md:L75` |
-| F5 | user Deahal: broad strokes or super specific | ftg restraint 3 | FOUND | `research/patreon/ftg/157283634/post.md:L82` |
+| F5 | a user: broad strokes or super specific | ftg restraint 3 | FOUND | `research/patreon/ftg/157283634/post.md:L82` |
 | F6 | creator: no plans for a direct API | ftg DAT-1 / PERF-3 | FOUND | `research/patreon/ftg/75844005/post.md:L80` |
 | F7 | creator: mountains not properly supported | ftg GEO-3 | FOUND | `research/patreon/ftg/147332188/post.md:L201` |
 | F8 | guide: generator does not know which are edited | ftg EDT-1 | FOUND | `research/ftg-docs/editSettlement__regenerate_area.md:L81` |
 | F9 | guide: river bending back into the ocean | ftg ROB-3 / GEO-5 | FOUND | `research/ftg-docs/createSettlement__water.md:L174` |
 | N1 | creator: lost interest in NG | ng UX-1 / mfcg DAT-3 | FOUND | `research/patreon/watabou-city/100431269/post.md:L61` |
 | N2 | creator: too visually noisy | ng SP-2 restraint | FOUND | `research/patreon/watabou-extra/58808794/post.md:L67` |
-| N2b | user Matt Wallis: congruently fit together | ng GQ-5 | FOUND | `research/patreon/watabou-extra/58808794/post.md:L70` |
+| N2b | a user: congruently fit together | ng GQ-5 | FOUND | `research/patreon/watabou-extra/58808794/post.md:L70` |
 | N3 | creator: not many tools for character | ng VC-1 | FOUND | `research/patreon/watabou-extra/70917627/post.md:L115` |
 | N3b | creator: cannot reproduce a district exactly | ng DM-3 | FOUND | `research/patreon/watabou-extra/70917627/post.md:L116` |
-| V1 | user Allen Varney: aloof from the water | vg G3 | FOUND | `research/patreon/watabou-village/36199609/post.md:L57` |
+| V1 | a user: aloof from the water | vg G3 | FOUND | `research/patreon/watabou-village/36199609/post.md:L57` |
 | V1b | creator: created independently | vg G3 | FOUND | `research/patreon/watabou-village/36199609/post.md:L59` |
 | V2 | creator: fail to form a streetwall | vg G1 / ng GQ-4 | FOUND | `research/patreon/watabou-extra/141198168/post.md:L21` |
 | V3 | creator: trees close because more dramatic | vg G9 | FOUND | `research/patreon/watabou-village/42144467/post.md:L68` |
 | V4 | creator: scale very vague | vg D2 | FOUND | `research/patreon/watabou-village/84106820/post.md:L85` |
 | V5 | creator: fields overlapping (palisade) | vg R2 | FOUND | `research/patreon/watabou-village/104796798/post.md:L22` |
 | V6 | creator: nothing special about the algorithms, results looked wrong | vg G7 / mfcg GEO-3 | FOUND | `research/patreon/watabou-extra/139540343/post.md:L37` |
-| X1 | user T Mexx: squalid shacks (wealth grain) | ng VC-1 / PG-1 -> O18 | FOUND | `research/patreon/watabou-extra/70917627/post.md:L114` |
-| X2 | user T Mexx: more alleys than green space | ng PG-1 / ftg GEO-8 -> O18 | FOUND | `research/patreon/watabou-extra/141198168/post.md:L55` |
-| X3 | user Deahal: regenerated buildings too close, lining invisible edges | ftg GEO-8 / EDT-1 -> O18, O9 | FOUND | `research/patreon/ftg/157283634/post.md:L82` |
+| X1 | a user: squalid shacks (wealth grain) | ng VC-1 / PG-1 -> O18 | FOUND | `research/patreon/watabou-extra/70917627/post.md:L114` |
+| X2 | a user: more alleys than green space | ng PG-1 / ftg GEO-8 -> O18 | FOUND | `research/patreon/watabou-extra/141198168/post.md:L55` |
+| X3 | a user: regenerated buildings too close, lining invisible edges | ftg GEO-8 / EDT-1 -> O18, O9 | FOUND | `research/patreon/ftg/157283634/post.md:L82` |
 | X4 | creator FTG: poor districts super dense | ftg GEO-8 -> O18 | FOUND | `research/patreon/ftg/84680671/post.md:L66` |
 | X5 | creator NG: large building takes a whole block | ng PG-2 -> O18, O17 | FOUND | `research/patreon/watabou-extra/64375271/post.md:L37` |
 | X6 | creator NG: trees planted around a large building | ng PG-2 -> O17 restraint | FOUND | `research/patreon/watabou-extra/70917627/post.md:L64` |
-| X7 | user Allen Varney: forest creeping way close | vg G9 -> O19, O14 | FOUND | `research/patreon/watabou-village/42144467/post.md:L64` |
-| X8 | user Justa Badge: never enough farms | mfcg GEO-8 -> O14 | FOUND | `research/patreon/watabou-city/47063541/post.md:L63` |
+| X7 | a user: forest creeping way close | vg G9 -> O19, O14 | FOUND | `research/patreon/watabou-village/42144467/post.md:L64` |
+| X8 | a user: never enough farms | mfcg GEO-8 -> O14 | FOUND | `research/patreon/watabou-city/47063541/post.md:L63` |
 | X9 | creator VG: roads and water end where the map ends | vg G11 -> O14 | FOUND | `research/patreon/watabou-village/37407181/post.md:L40` |
-| X10 | user Kyle: lay down initial walls and district boundaries | ftg VAR-2 -> O10 | FOUND | `research/patreon/ftg/103668405/post.md:L129` |
+| X10 | a user: lay down initial walls and district boundaries | ftg VAR-2 -> O10 | FOUND | `research/patreon/ftg/103668405/post.md:L129` |
 | X11 | creator FTG: easier to manually place a castle | ftg GEO-4 -> O8 | FOUND | `research/patreon/ftg/144226579/post.md:L139` |
 | X12 | creator VG: no real gates | vg G7 -> O8 | FOUND | `research/patreon/watabou-village/105215836/post.md:L25` |
 | X13 | creator MFCG: castle always occupies one cell | mfcg GEO-3 -> O8 | FOUND | `research/patreon/watabou-city/41711473/post.md:L57` |
-| X14 | user anonymous: 6 half finished cities | ftg UX-1 -> O16 | FOUND | `research/patreon/ftg/127128581/post.md:L112` |
-| X15 | user Chris Wilson: raw JSON error surfaced | ftg UX-1 -> O16 | FOUND | `research/patreon/ftg/106664214/post.md:L160` |
+| X14 | an anonymous user: 6 half finished cities | ftg UX-1 -> O16 | FOUND | `research/patreon/ftg/127128581/post.md:L112` |
+| X15 | a user: raw JSON error surfaced | ftg UX-1 -> O16 | FOUND | `research/patreon/ftg/106664214/post.md:L160` |
 | X16 | creator MFCG: labels beyond the borders of their areas | mfcg LAB-1 -> O13 | FOUND | `research/patreon/watabou-city/102377277/post.md:L17` |
 | X17 | creator VG: POI descriptions would obscure too much | vg L1 -> O13 | FOUND | `research/patreon/watabou-village/38498864/post.md:L62` |
-| X18 | user Pablo: names to roads | ftg LAB-1 -> O13 | FOUND | `research/patreon/ftg/112861635/post.md:L126` |
+| X18 | a user: names to roads | ftg LAB-1 -> O13 | FOUND | `research/patreon/ftg/112861635/post.md:L126` |
 | X19 | creator MFCG: too many parameters | mfcg VAR-1 -> O10 | FOUND | `research/patreon/watabou-city/61026228/post.md:L25` |
 | X20 | creator MFCG devlog: walls make a pile of polygons | mfcg restraint 3 -> §4 | FOUND | `research/devlogs/medieval-fantasy-city-generator/1579-some-answers-and-comments/post.md:L11` |
 | X21 | creator VG: cannot request a specific number of villagers | vg V1 -> O7, O10 | FOUND | `research/patreon/watabou-village/56941736/post.md:L29` |
-| X22 | user Javin Bond: each building a unique object | mfcg GEO-9 -> O17 | FOUND | `research/patreon/watabou-extra/103335095/post.md:L58` |
-| X23 | user agnate: triangular lot as a fence | mfcg GEO-9 -> O17 | FOUND | `research/devlogs/medieval-fantasy-city-generator/1367-tiny-fixes-and-preview-of-hatching/post.md:L23` |
+| X22 | a user: each building a unique object | mfcg GEO-9 -> O17 | FOUND | `research/patreon/watabou-extra/103335095/post.md:L58` |
+| X23 | a user: triangular lot as a fence | mfcg GEO-9 -> O17 | FOUND | `research/devlogs/medieval-fantasy-city-generator/1367-tiny-fixes-and-preview-of-hatching/post.md:L23` |
 | X24 | creator VG: field code quite messy | vg G8 -> O14 | FOUND | `research/patreon/watabou-village/88749133/post.md:L27` |
 | X25 | creator VG (post filed under watabou-extra, not watabou-village): missing bigger world looks very silly | vg G11 -> O14 | FOUND | `research/patreon/watabou-extra/45360377/post.md:L23` |
 | X26 | creator FTG: farmstead driveway | ftg GEO-10 -> O17 restraint | FOUND | `research/patreon/ftg/144226579/post.md:L49` |
@@ -1923,10 +1933,10 @@ which the VG ledger does not say; the first run missed it for that reason only.)
 | X30 | FTG guide: resources do not affect generation | ftg GEO-6 -> O7, O18 | FOUND | `research/ftg-docs/createSettlement__overview.md:L294` |
 | X31 | creator MFCG: continuous streetwall / not so urban | mfcg GEO-9 / ng PG-1 restraint -> O17 | FOUND | `research/patreon/watabou-extra/141198168/post.md:L21` |
 | X32 | creator UP: semi-rural blocks spawned sparingly | ng PG-1 restraint -> O18 | FOUND | `research/patreon/watabou-extra/141198168/post.md:L28` |
-| X33 | user Jason DeGonia: empty fenced boxes | ftg REN-1 / GEO-9 -> O18, O12 | FOUND | `research/patreon/ftg/144226579/post.md:L149` |
+| X33 | a user: empty fenced boxes | ftg REN-1 / GEO-9 -> O18, O12 | FOUND | `research/patreon/ftg/144226579/post.md:L149` |
 | X34 | creator NG: nothing to add water/walls -> lost interest (composition) | ng GQ-6 -> S2 | FOUND | `research/patreon/watabou-city/100431269/post.md:L61` |
 | X35 | creator FTG: no way to automatically regenerate settlements with new features | ftg EDT-2 -> O9 | FOUND | `research/patreon/ftg/151265004/post.md:L123` |
-| X36 | user Heath Rezabek VG: benchmark build before rewrite | vg R7 -> O2 | FOUND | `research/patreon/watabou-village/117634240/post.md:L59` |
+| X36 | a user, VG: benchmark build before rewrite | vg R7 -> O2 | FOUND | `research/patreon/watabou-village/117634240/post.md:L59` |
 
 **Recorded-count re-derivations (this seat, executed).** MFCG raw console lines across all 15 captures, not
 de-duplicated by (seed, size): `Unable to build a street` 50, `Unable to build a canal` 35, `Failed to make a cut` 19,

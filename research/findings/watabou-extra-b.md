@@ -937,15 +937,15 @@ texture primitive (roof rafters, furrows, hatching, grass tufts, merlons).
   export → hide landmarks → export again.
 - **109092851, uninhabited regions:** no tag exists; the workaround is to hide settlements, roads and sea
   routes via the `Details` submenu.
-- **103335095, a power user's integration wishlist** (Javin Bond): per-building objects in the JSON so a
+- **103335095, a power user's integration wishlist**: per-building objects in the JSON so a
   mansion can be dropped into a neighbourhood; neighbourhoods droppable into cities; cities droppable into the
   realm map; SVG masks for every layer; simple OBJ export for shadow maps; layered, UV-mapped OBJs. Unanswered,
   but it is the clearest external statement of what the cross-generator data model would need to be.
-- **141198168, T Mexx** asks for economic tags changing density, building size, proximity and alley frequency —
+- **141198168, a user** asks for economic tags changing density, building size, proximity and alley frequency —
   unanswered, and the same request as the 2022 NG one above.
-- **165462094, Steve Mangione** asks whether the previously-mentioned **river-delta option for MFCG** is still
+- **165462094, a user** asks whether the previously-mentioned **river-delta option for MFCG** is still
   planned — unanswered here; recorded as an announced-but-unbuilt MFCG feature.
-- **136013772, Ash Nazg** compares UP to Campaign Cartographer's City Designer 3; watabou has never used it.
+- **136013772, a user** compares UP to Campaign Cartographer's City Designer 3; watabou has never used it.
 - **86093774**, readers suggest inns, ziggurats, labelled+furnished rooms, and linking small plans to the city
   and neighbourhood generators; watabou judges the plans "a little too chaotic or just too small to be inns"
   and says furniture "may be a problem".

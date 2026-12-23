@@ -2,7 +2,7 @@
 
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — conclusions hold; citations, quotes and the "strongest carrier" overstatement corrected in place (lane retrovalidation/faith; J392)
 
-Synthesis seat `research/sf-faith`. Host: `/home/user/clausellstokes-lang/settlement-engine` at `origin/master`
+Synthesis seat `research/sf-faith`. Host: `settlement-engine` at `origin/master`
 `81f1cd96`, read-only (nothing written there). Six reading seats returned structured readings (documents; architecture
 and history volumes; state and ranking code; spread and conversion code; UI, map and data code; faith across the rest
 of the simulator); this note merges them, settles their disagreements, and adds a set of my own re-reads of the code

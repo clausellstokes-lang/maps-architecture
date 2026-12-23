@@ -2,7 +2,7 @@
 
 > Fable-reviewed 2026-10-18: PASS-WITH-CORRECTIONS — the conclusions hold; 18 verifier and 6 validator findings fixed by 45 fragments (lane retrovalidation/population; J392)
 
-Synthesis seat `research/sf-population`. Host: `/home/user/clausellstokes-lang/settlement-engine` at `origin/master`
+Synthesis seat `research/sf-population`. Host: `settlement-engine` at `origin/master`
 `81f1cd96` (HEAD verified `81f1cd963553`, clean), read-only — nothing was written there. Two reading seats returned
 structured readings (one led with the design volumes and the legacy movers, one with the whole Wave P code); this note
 merges them, settles their disagreements by re-reading the code myself (listed in §11.3), and adds findings of my own

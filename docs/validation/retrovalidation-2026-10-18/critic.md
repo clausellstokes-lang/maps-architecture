@@ -94,7 +94,7 @@ named), `docs/HANDOFF.md` :145–146, `plat/docs/build/checks/M0-world-sites-gat
   cite them are bracketed (B-14–B-16); the JSONs stay.
 - **The three host-requirements validation drafts** (`final-s4.md:100`, `draft-s4.md:85`, `extract-defects-a.md:69`)
   carrying faith V1's sentence: records of that workflow, dated; the live document gets the fix (B-3).
-- **The Claude-doc mirror of HOST-REQUIREMENTS** (https://claude.ai/code/artifact/ce27743a-…): outside the
+- **The Claude-doc mirror of HOST-REQUIREMENTS**: outside the
   repository; the prosperity verdict's summary and confirm-prosperity name it as the session's to re-place after
   C43–C46 and B-3/B-19 land. In §5.
 - **The ten `NOTICE` constants** and **file n `:1954`**: records of what was fed and who revised; the scripts and
