@@ -69,7 +69,7 @@ export interface FaceCase {
   readonly cm: number;
   readonly pieces: number;
   readonly thick: number;
-  /** The closed list's causes, where both rungs are the first and the face is not exact. */
+  /** Why a face served and committed on rung 1 is not exact, by the closed list. */
   readonly causes: readonly string[];
   readonly input: unknown;
 }

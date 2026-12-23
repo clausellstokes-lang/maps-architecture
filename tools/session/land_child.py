@@ -312,7 +312,11 @@ def land(args):
         sys.exit('flow_stage --stage reports problems')
     # L24: a file the round deleted that the flow-7 snapshot never held is absent from the record's deleted list, so
     # flow_stage cannot stage its deletion — the session stages it (git add -u on the path) before the commit.
+    # One the snapshot did hold is staged by then and gone from the index: nothing is left to add (M0-a-09 S22's landing).
     for f in removed_paths:
+        if not git('ls-files', '--', f).strip():
+            print('deletion staged by flow_stage:', f)
+            continue
         git('add', '-u', '--', f)
         print('deletion staged (L24):', f)
     open(args.busy_file, 'w').write(busy_s + '\n')

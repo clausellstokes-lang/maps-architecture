@@ -1,20 +1,19 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-09",
-  "lane": "build/M0-a-09-fix-s22",
-  "lanes": ["build/M0-a-09", "build/M0-a-09-fix1", "build/M0-a-09-int-g10-fix1", "build/M0-a-09-fix-s1", "build/M0-a-09-fix-s2", "build/M0-a-09-fix-s3", "build/M0-a-09-fix-s4", "build/M0-a-09-fix-s5", "build/M0-a-09-fix-s6", "build/M0-a-09-fix-s7", "build/M0-a-09-fix-s8", "build/M0-a-09-fix-s9", "build/M0-a-09-fix-s10", "build/M0-a-09-fix-s12", "build/M0-a-09-fix-s13", "build/M0-a-09-fix-s11", "build/M0-a-09-fix-s14", "build/M0-a-09-fix-s15", "build/M0-a-09-fix-s16", "build/M0-a-09-fix-s17", "build/M0-a-09-fix-s18", "build/M0-a-09-fix-s19", "build/M0-a-09-fix-s20", "build/M0-a-09-fix-s21", "build/M0-a-09-fix-s22"],
+  "lane": "session/a09s22-seam-1",
+  "lanes": ["build/M0-a-09", "build/M0-a-09-fix1", "build/M0-a-09-int-g10-fix1", "build/M0-a-09-fix-s1", "build/M0-a-09-fix-s2", "build/M0-a-09-fix-s3", "build/M0-a-09-fix-s4", "build/M0-a-09-fix-s5", "build/M0-a-09-fix-s6", "build/M0-a-09-fix-s7", "build/M0-a-09-fix-s8", "build/M0-a-09-fix-s9", "build/M0-a-09-fix-s10", "build/M0-a-09-fix-s12", "build/M0-a-09-fix-s13", "build/M0-a-09-fix-s11", "build/M0-a-09-fix-s14", "build/M0-a-09-fix-s15", "build/M0-a-09-fix-s16", "build/M0-a-09-fix-s17", "build/M0-a-09-fix-s18", "build/M0-a-09-fix-s19", "build/M0-a-09-fix-s20", "build/M0-a-09-fix-s21", "build/M0-a-09-fix-s22", "session/a09s22-seam-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T03:02:35.258Z",
+  "date": "2026-12-23T03:05:25.954Z",
   "ownsSource": "docs/build/M0-work.json",
-  "owns": ["plat/packages/kernel/src/arr/kerb.ts", "plat/packages/kernel/src/arr/corridorUnion.ts", "plat/packages/kernel/src/arr/bandUnion.ts", "plat/packages/kernel/src/arr/tileRings.ts", "plat/packages/kernel/src/arr/kerbExact.ts (new at hardening round S18, J744: §3.7's exact kerb as a pure function and its content key — round 2A of the kernel amendment z, item 986; a by-path module, no line of arr/index.ts)", "plat/packages/kernel/src/arr/index.ts (handed over from M0-a-08: this item appends its four re-export lines — kerb, corridorUnion, bandUnion, tileRings — C-0122)", "plat/packages/kernel/test/arr/bands/", "plat/packages/testkit/test/kernel/arr-bands/ (the tileRings and corridorUnion oracle comparisons — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's band cases; C-0122)"],
-  "counts": { "created": 59, "changed": 1, "unchanged": 0, "deleted": 2 },
+  "owns": ["plat/packages/kernel/src/arr/kerb.ts", "plat/packages/kernel/src/arr/corridorUnion.ts", "plat/packages/kernel/src/arr/bandUnion.ts", "plat/packages/kernel/src/arr/tileRings.ts", "plat/packages/kernel/src/arr/index.ts (handed over from M0-a-08: this item appends its four re-export lines — kerb, corridorUnion, bandUnion, tileRings — C-0122)", "plat/packages/kernel/test/arr/bands/", "plat/packages/testkit/test/kernel/arr-bands/ (the tileRings and corridorUnion oracle comparisons — M0-k-03's oracles, M0-k-01's arbitraries, M0-k-02's band cases; C-0122)"],
+  "counts": { "created": 59, "changed": 1, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/packages/kernel/src/arr/bandUnion.ts", "status": "created", "sha256": "eeb47224b403a5c702eb263e479e9022ea776665b8305ecf3b348c2d7fc4dba0", "size": 67320 },
     { "path": "plat/packages/kernel/src/arr/corridorUnion.ts", "status": "created", "sha256": "62c837bf68cfed2022c7bc6f171e209d0f578aaa456bf09ee5fb2578ad6a86ff", "size": 3788 },
     { "path": "plat/packages/kernel/src/arr/index.ts", "status": "changed", "sha256": "c6f8b083befdc5dbf706481ac9962c4bee8761f4c3d94e4f0a56d8b77b2ac60e", "size": 1118 },
     { "path": "plat/packages/kernel/src/arr/kerb.ts", "status": "created", "sha256": "ea082243f62f90e7a245d49e397cb3dfedb90c35f2354271ad8b7a3b889b4e50", "size": 187634 },
-    { "path": "plat/packages/kernel/src/arr/kerbExact.ts", "status": "deleted", "sha256": null, "was": "11829a303ad987b7b959e3e78e592b29d8cb88151d7bab79aeb21afa0f2cf26a" },
     { "path": "plat/packages/kernel/src/arr/tileRings.ts", "status": "created", "sha256": "796e9cbe2d07dfebb023f941cb8bd66bc017d2ea07a34bbda233f2ef0c9a9089", "size": 6684 },
     { "path": "plat/packages/kernel/test/arr/bands/band.test.ts", "status": "created", "sha256": "d07e1f93c0a0e04b96fa923e995c00e9fc400fe855e88e07fc92f1cc11ae33ab", "size": 5745 },
     { "path": "plat/packages/kernel/test/arr/bands/bfuzz.test.ts", "status": "created", "sha256": "94ea44bb74176edf95b2eaf4c7e74342ea323a54e158c12e9933c28b5394c5c4", "size": 18584 },
@@ -41,7 +40,7 @@
     { "path": "plat/packages/kernel/test/arr/bands/lay.test.ts", "status": "created", "sha256": "634d11910d13f1558eee953db968214c79082c88172edea9d7ba00dce6c79a1a", "size": 19052 },
     { "path": "plat/packages/kernel/test/arr/bands/observer.test.ts", "status": "created", "sha256": "74e2a398d9130b9fe8d6402c5d94ae8d8008644d263ecb8c83886a1e1698e735", "size": 40277 },
     { "path": "plat/packages/kernel/test/arr/bands/observer.ts", "status": "created", "sha256": "f06e98e0061eb67696128dd00cc9c5ba29d8bf705c60a38c5e8c4fb1f115ddfe", "size": 40891 },
-    { "path": "plat/packages/kernel/test/arr/bands/population.ts", "status": "created", "sha256": "6eda88c63b2af48e9a100b92ee554a0992b207b55eea03023fc035bbda180ecf", "size": 19351 },
+    { "path": "plat/packages/kernel/test/arr/bands/population.ts", "status": "created", "sha256": "a4db9e3ac1f5db430241c924175c40d46deead5774135733f810787d1d3b4e08", "size": 19343 },
     { "path": "plat/packages/kernel/test/arr/bands/q191-networks.json", "status": "created", "sha256": "cdce29ffc6babea341dac968775bce8beb4bdada90e2cecaccb516488bc97192", "size": 10964 },
     { "path": "plat/packages/kernel/test/arr/bands/refusals.json", "status": "created", "sha256": "a3eed5e7605c8f306a9f81cd8bc23c04fba20be8f4021d02f7d6768cb7a23a83", "size": 185969 },
     { "path": "plat/packages/kernel/test/arr/bands/register.test.ts", "status": "created", "sha256": "513752805f76ed7bb3c6505dd352f696a63750220dc7f9995e939baa51f5a88a", "size": 8710 },
@@ -51,7 +50,6 @@
     { "path": "plat/packages/kernel/test/arr/bands/restage.test.ts", "status": "created", "sha256": "def9d881eb880075fda645a91ab30f29df1c4654656ec9119399adaaa63ae8fd", "size": 10634 },
     { "path": "plat/packages/kernel/test/arr/bands/s15-faces.json", "status": "created", "sha256": "416d6dacb1fd997b55e86a1901b690172397923f9735bf5a728b1595678429e5", "size": 37371 },
     { "path": "plat/packages/kernel/test/arr/bands/s22-rungs.json", "status": "created", "sha256": "8bba391312305243b374917d81e13436816a1eeeddbd33b4e2d1712006a7a1fe", "size": 32976 },
-    { "path": "plat/packages/kernel/test/arr/bands/shadow-prod.test.ts", "status": "deleted", "sha256": null, "was": "f93c902a5bfe47844118592459945013435801fd3f8a6d42ef501b4a14a7d88a" },
     { "path": "plat/packages/kernel/test/arr/bands/shadow.test.ts", "status": "created", "sha256": "76222c56f10664f367bcfe1ed788b1219140e0bd73abc6418fa1da3820f2f01f", "size": 27804 },
     { "path": "plat/packages/kernel/test/arr/bands/shadow.ts", "status": "created", "sha256": "36e5943e26636df5a5ee95dd6caca7e7d7a7ce14f63be890391e2a1586991e26", "size": 5460 },
     { "path": "plat/packages/kernel/test/arr/bands/simple.ts", "status": "created", "sha256": "8faecfe5c39c746a52231e7de5e4685ef9a362025ffe0f077b6e99908b1ff31a", "size": 1819 },
@@ -76,8 +74,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0195", "L-0198", "L-0200", "L-0228", "L-0344", "L-0350", "L-0448", "L-0496", "L-0569", "L-0571", "L-0573", "L-0641", "L-0642", "L-0644", "L-0646", "L-0647", "L-0649", "L-0661", "L-0663", "L-0665", "L-0667", "L-0780", "L-0782", "L-0841", "L-0842", "L-0844", "L-0937", "P-0034"],
-      "lines": ["98bd64b81786b0c7", "59a63b2ab9ed8174", "b504a10f4e5c3145", "86afe5dd7300e8a0", "7bb7ec988840bfb2", "0266a4d442b1a291", "4b9b1f2bbe8ded46", "7d48ba8bb1f6020c", "ebc65fe946b5cdcb", "a563b113275be40c", "7189ee699e40b0af", "dd5a20a91168f902", "b788fe7b70c8f90f", "51433931e054eed4", "981c33ae2b67e3f9", "eef765e144e87343", "619714a2ba5cfc1a", "d8ba019b18e27dcf", "cf065ecbd48160ba", "5f628793310a0340", "ae693b97f3634f21", "34f211a2b200dd9c", "cc89df04f4c1f1c1", "d4c427355b047658", "461b5d5cbfabbb29", "3ca000d59ecabd0b", "aa8e6d1695afb35e", "0a526d07ea5da7a7"],
+      "ids": ["L-0195", "L-0198", "L-0200", "L-0228", "L-0344", "L-0350", "L-0448", "L-0496", "L-0569", "L-0571", "L-0573", "L-0641", "L-0642", "L-0644", "L-0646", "L-0647", "L-0649", "L-0661", "L-0663", "L-0665", "L-0667", "L-0780", "L-0782", "L-0841", "L-0842", "L-0844", "L-0937", "L-0939", "P-0034"],
+      "lines": ["98bd64b81786b0c7", "59a63b2ab9ed8174", "b504a10f4e5c3145", "86afe5dd7300e8a0", "7bb7ec988840bfb2", "0266a4d442b1a291", "4b9b1f2bbe8ded46", "7d48ba8bb1f6020c", "ebc65fe946b5cdcb", "a563b113275be40c", "7189ee699e40b0af", "dd5a20a91168f902", "b788fe7b70c8f90f", "51433931e054eed4", "981c33ae2b67e3f9", "eef765e144e87343", "619714a2ba5cfc1a", "d8ba019b18e27dcf", "cf065ecbd48160ba", "5f628793310a0340", "ae693b97f3634f21", "34f211a2b200dd9c", "cc89df04f4c1f1c1", "d4c427355b047658", "461b5d5cbfabbb29", "3ca000d59ecabd0b", "aa8e6d1695afb35e", "7c270fbdeef3b51d", "0a526d07ea5da7a7"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
