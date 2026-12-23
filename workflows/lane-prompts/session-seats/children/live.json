@@ -551,6 +551,30 @@
     "build/M0-c-01-fix-s8",
     "check/M0-c-01-close-s8"
    ]
+  },
+  {
+   "letter": "GD",
+   "session": "session_01FE9mEvFViU3BLSrMFKQ1Qy",
+   "branch": "wip/child-c02s8",
+   "created": "2026-12-23T05:41Z",
+   "round": "MERGED: M0-c-01 S7 (a gate beside a shore), then M0-c-02 S8 (the wall at the water, one corridor a road, later strips read the standing road, the guard; nine lines); bound J869 @ a6b71d6d, this seat's own branch; checker fable; a further round of leg 1 is s12, of leg 2 s11; THE LANDING WAITS for the one change",
+   "lanes": [
+    "build/M0-c-01-fix-s7",
+    "check/M0-c-01-close-s7",
+    "build/M0-c-02-fix-s8",
+    "check/M0-c-02-close-s8"
+   ]
+  },
+  {
+   "letter": "GE",
+   "session": "session_01FE9mEsZS9QWGaMLyWtVS3a",
+   "branch": "wip/child-c02s9d",
+   "created": "2026-12-23T05:41Z",
+   "round": "M0-c-02 S9 (the one function that lays a town wall: new file enceinte/course.ts with its tests and five stored inputs; dark; two lines; bound J869 @ a6b71d6d; checker fable; a further round is s13)",
+   "lanes": [
+    "build/M0-c-02-fix-s9",
+    "check/M0-c-02-close-s9"
+   ]
   }
  ],
  "runs": [
