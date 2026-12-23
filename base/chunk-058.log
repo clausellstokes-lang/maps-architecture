@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 274ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 165ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 517ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 27ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 124ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 390ms
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  14:44:04
+   Duration  8.00s (transform 46%, import 30%, tests 21%, setup 3%)
+
+     Import  |layout| 241 modules were evaluated 1406 times · 2.10s total, 30% of tracked time
+             ~1.74s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-058.json

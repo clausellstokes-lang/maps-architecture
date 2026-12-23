@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 281ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 94ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 416ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 9560ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 6989ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 2567ms
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 6340ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 3506ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2832ms
+ ✓ |layout| test/pipeline/base/order.test.ts (2 tests) 12ms
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  14:44:07
+   Duration  25.04s (tests 69%, transform 19%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-059.json

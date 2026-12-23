@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 3376ms
+   ✓ N-55 (6): takeSavepoint / restoreSavepoint / Savepoint through @plat/kernel (3)
+     ✓ take → committed batches on two levels (tables grown, handles interned, faces re-owned, a removal) → restore: the arena bit for bit as at the image 341ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2303ms
+ ✓ |kernel| test/tx/runs.test.ts (37 tests) 1831ms
+   ✓ LINE 2: the row decides, within a bound, beside a guard (25)
+     ✓ Q228's recipe, every removal order of six arrangements: A alone 1009ms
+ ✓ |kernel| test/tx/shape.test.ts (30 tests) 701ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 8910ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 8226ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 680ms
+ ✓ |kernel| test/types/types.test.ts (7 tests) 88ms
+ ✓ |kernel| test/tx/source.test.ts (12 tests) 10ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 3148ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 2284ms
+ ✓ |kernel-tiny| test/tx/shape.test.ts (30 tests) 682ms
+ ✓ |kernel-tiny| test/tx/runs.test.ts (37 tests) 1534ms
+   ✓ LINE 2: the row decides, within a bound, beside a guard (25)
+     ✓ Q228's recipe, every removal order of six arrangements: A alone 832ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 587 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 7234ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 6648ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 582ms
+ ✓ |kernel-tiny| test/tx/source.test.ts (12 tests) 9ms
+
+ Test Files  11 passed (11)
+      Tests  265 passed (265)
+   Start at  15:14:39
+   Duration  39.22s (tests 74%, transform 16%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-035.json

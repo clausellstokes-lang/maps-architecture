@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1331ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1183ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 18ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (5 tests) 19991ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741) (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 2396ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 2134ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry 11018ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 4437ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 719ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 681ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 3794ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 2628ms
+     ✓ the MFCG preset: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 972ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 2016ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1610ms
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  13:38:44
+   Duration  43.25s (tests 66%, import 24%, transform 10%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-055.json

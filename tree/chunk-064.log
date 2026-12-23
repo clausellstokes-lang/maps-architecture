@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 6130ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 641ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1237ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2459ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1074ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 760ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 373ms
+ ❯ |layout| test/siting/selection.test.ts (9 tests | 2 failed) 17723ms
+   ✓ levelSet answers as on a fresh field, whatever it was asked before (7)
+     ✓ with pins A, then B, then A 153ms
+     ✓ with another threshold between 122ms
+     ✓ with other rings kept clear between: none, one on the edge of the selection, another there, both; and a ring added to the list handed in 212ms
+     ✓ with a second field between, on the same lattice object, at the same threshold, with other costs 68ms
+     ✓ an empty selection, asked twice 43ms
+     ✓ two calls that differ in pins alone take the selection once 13ms
+     ✓ after S3 to S5 of the small fixture every stage holds the level set a fresh field gives 4594ms
+   ❯ no source of the package writes what a kept selection stands on (2)
+     × no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved 6543ms
+     × it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none 5774ms
+ ✓ |layout| test/siting/threshold.test.ts (5 tests) 840ms
+   ✓ stageThreshold equals the reading by node numbers (5)
+     ✓ the flat fixture's own field, at its stages' lands and beyond them 578ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2922ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1835ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 491ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > no write to a field's T, a lattice's points, adjacency, water and interior, a ring kept clear or a level set's arrays; no point moved
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
++ ]
+
+ ❯ test/siting/selection.test.ts:136:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |layout| test/siting/selection.test.ts > no source of the package writes what a kept selection stands on > it finds each planted write, by element, alias, parameter, pattern, loop, method, property and returned name; a copy written is none
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "siting/levelset.ts: f.lattice.points[0].x = 1 as Cm",
++   "infill/planner.ts: this.x = a()",
++   "infill/planner.ts: this.y = a()",
+  ]
+
+ ❯ test/siting/selection.test.ts:163:21
+    161|       'z8(s).reverse()', 's.contour.length = 0', 'f.lattice.costs.rese…
+    162|     ]));
+    163|     expect(r.moved).toEqual(at(['f.lattice.points[0].x = 1 as Cm']));
+       |                     ^
+    164|   });
+    165| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 56 passed (58)
+   Start at  13:41:39
+   Duration  39.73s (tests 73%, transform 17%, import 9%, setup 1%)
+
+  Transform  |model| transforming modules took 2.10s · 84% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-064.json

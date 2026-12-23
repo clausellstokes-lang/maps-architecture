@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |model| test/identity/mint.test.ts (25 tests) 70ms
+ ✓ |model| test/match/assign.test.ts (17 tests) 343ms
+   ✓ the greedy one-to-one assignment (§6.3) (7)
+     ✓ equals a brute-force reference on 10⁴ random anchor sets (coincident anchors, two families, radius-edge distances) 304ms
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids
+[M0-d-05b] district: {"survive":0,"succeed":433,"tombstone":17,"fresh":17}
+[M0-d-05b] city: {"survive":0,"succeed":28494,"tombstone":1506,"fresh":1506}
+[M0-d-05b] city-unrelated: {"survive":0,"succeed":136,"tombstone":29864,"fresh":29864}
+[M0-d-05b] metropolis: {"survive":0,"succeed":75958,"tombstone":4042,"fresh":4042}
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time)
+[M0-d-05b contended] district: point 2.710 µs × 450 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: building 2.710
+[M0-d-05b contended] city: point 4.559 µs × 29000 (budget 2), overlap 12.924 µs × 1000 (budget 20); per kind: water 8.613, enceinte 13.374, junction 4.089, block 4.113, cell 4.629, building 4.733
+[M0-d-05b contended] city-unrelated: point 3.308 µs × 29000 (budget 2), overlap 5.643 µs × 1000 (budget 20); per kind: water 3.808, enceinte 6.102, junction 3.107, block 2.606, cell 2.685, building 2.929
+[M0-d-05b contended] metropolis: point 5.254 µs × 80000 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: block 5.254
+
+ ✓ |model| test/match/synthetic.test.ts (7 tests) 3984ms
+   ✓ §6.3's synthetic anchor sets (reported here; gating in the timing phase) (7)
+     ✓ the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids 1138ms
+     ✓ runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time) 2229ms
+     ✓ the classes add up to the whole call on a real set under an irregular clock 318ms
+ ✓ |model| test/match/carry.test.ts (4 tests) 337ms
+ ✓ |model| test/match/source.test.ts (3 tests) 109ms
+ ✓ |model| test/match/split.test.ts (6 tests) 12ms
+
+ Test Files  6 passed (6)
+      Tests  62 passed (62)
+   Start at  13:42:36
+   Duration  10.35s (tests 51%, transform 28%, import 18%, setup 2%)
+
+  Transform  |model| transforming modules took 2.68s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-066.json

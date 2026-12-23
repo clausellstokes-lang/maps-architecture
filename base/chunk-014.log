@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch
+B-FUZZ faces: 10 built of 10; commits [["absorb",10],["claim",9],["hole",3],["merge",10],["pin",10],["radial",3],["split",3],["thin",4],["thin cut",2],["tip",4],["tip cut",3]]
+
+stdout | test/faces/bfuzz.test.ts > B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces > with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated
+B-FUZZ faces, isolated points: 10 built of 10, 8 holding a point inside the face; commits [["absorb",10],["claim",9],["hole",1],["merge",10],["pin",10],["radial",2],["split",2]]
+
+ ✓ |kernel| test/faces/bfuzz.test.ts (2 tests) 905ms
+   ✓ B-FUZZ (§13.1): every partitioner on PLAT_FUZZ_RUNS random concave and holed faces (2)
+     ✓ 0 crashes, 0 hangs, 0 invalid outputs; splitFace never bends a cut into a pinch 586ms
+     ✓ with isolated vertex-role points inside the face (integration g8 B-1): 0 crashes, every point left isolated 316ms
+ ✓ |kernel| test/faces/isolated.test.ts (17 tests) 372ms
+ ✓ |kernel| test/faces/fan.test.ts (14 tests) 329ms
+ ✓ |kernel| test/faces/claim.test.ts (11 tests) 201ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 192ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 267ms
+
+ Test Files  6 passed (6)
+      Tests  63 passed (63)
+   Start at  14:10:09
+   Duration  6.72s (tests 39%, transform 36%, import 21%, setup 4%, worker 1%)
+
+  Transform  |kernel| transforming modules took 2.06s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-014.json

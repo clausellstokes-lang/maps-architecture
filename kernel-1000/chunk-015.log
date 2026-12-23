@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/geom/lir.test.ts (7 tests) 1245ms
+   ✓ lir (§3.1, §3.4, §13.1) (7)
+     ✓ LIR inside the face: on random simple rings, the rectangle lies strictly inside and has positive extents 789ms
+ ✓ |kernel| test/geom/hex-lattice.test.ts (11 tests) 1056ms
+   ✓ hexLattice (§3.4, §4.3) (7)
+     ✓ the asserts fire on bad cells: spacing below minEdge, jitter at or above half the spacing, negative or not finite 306ms
+     ✓ is a function of the region, the cells and the stream key; random regions keep every property 378ms
+ ✓ |kernel| test/geom/side-runs.test.ts (9 tests) 25ms
+ ✓ |kernel| test/geom/hull-obb.test.ts (9 tests) 563ms
+ ✓ |kernel| test/geom/path.test.ts (5 tests) 360ms
+ ✓ |kernel| test/geom/regular-fit.test.ts (7 tests) 638ms
+   ✓ regularFit — item 45 (§3.4, §13.1) (7)
+     ✓ every rotation of the vertex order and its reversal give identical targets, centre, radius and phase, bit for bit 370ms
+
+ Test Files  6 passed (6)
+      Tests  48 passed (48)
+   Start at  15:09:43
+   Duration  7.49s (tests 59%, transform 23%, import 13%, setup 4%, worker 1%)
+
+    Isolate  6 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~632ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-015.json

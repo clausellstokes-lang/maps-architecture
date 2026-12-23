@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 2964ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 965ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1061ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 872ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 277ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 59ms
+ ✓ |testkit| test/oracles/isolation.test.ts (13 tests) 176ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 30ms
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 54ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  13:56:13
+   Duration  8.59s (tests 46%, transform 33%, import 19%, setup 3%)
+
+  Transform  |testkit| transforming modules took 2.55s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-089.json

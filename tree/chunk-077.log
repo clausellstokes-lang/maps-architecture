@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 11596ms
+   ✓ renumberSlots(plat, seed): the same arena under other slot numbers (9)
+     ✓ permutes every slot table (vertex, pair, face per level, role row), moving slots (vertices, pairs, faces of some level), and leaves the original unchanged 314ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 7418ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 938ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 722ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 713ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 575ms
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 16750ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 15990ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 590ms
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 64ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 38937ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 950ms
+     ✓ EP-01/S1/zero-area 442ms
+     ✓ EP-01/S1/self-touching 3052ms
+     ✓ EP-01/S1/collinear 412ms
+     ✓ EP-01/S1/coincident 327ms
+     ✓ EP-01/S3/zero-length 4655ms
+     ✓ EP-01/S3/zero-area 3600ms
+     ✓ EP-01/S3/self-touching 3785ms
+     ✓ EP-01/S3/collinear 3213ms
+     ✓ EP-01/S3/coincident 3358ms
+     ✓ EP-01/S4/zero-length 2976ms
+     ✓ EP-01/S4/zero-area 2818ms
+     ✓ EP-01/S4/self-touching 3118ms
+     ✓ EP-01/S4/collinear 3238ms
+     ✓ EP-01/S4/coincident 2983ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 3719ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 670ms
+     ✓ class/F-WORK/zero-area 630ms
+     ✓ class/F-WORK/self-touching 814ms
+     ✓ class/F-WORK/collinear 428ms
+     ✓ class/F-WORK/coincident 417ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 30760ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 781ms
+     ✓ cell/river×frame 422ms
+     ✓ cell/bridge×frame 23099ms
+     ✓ cell/wall×frame 6448ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  13:45:30
+   Duration  113.39s (tests 91%, transform 6%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-077.json

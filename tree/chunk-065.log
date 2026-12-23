@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |model| test/digest/model.test.ts (64 tests) 1202ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 37ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 10110ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 4406ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 2828ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 2579ms
+ ✓ |model| test/identity/address.test.ts (9 tests) 34ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 21ms
+ ✓ |model| test/identity/city.test.ts (3 tests) 3777ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 2317ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1419ms
+
+ Test Files  6 passed (6)
+      Tests  115 passed (115)
+   Start at  13:42:19
+   Duration  20.96s (tests 76%, transform 14%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-065.json

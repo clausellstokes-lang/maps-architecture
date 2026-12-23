@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/arena/resolve.test.ts (31 tests) 639ms
+   ✓ edgeRuns: the one run ordering (C-0146 (5); exported by path) (4)
+     ✓ on the tx fuzz arenas (random batches of ways, lanes, removals, re-owns, clears): every pair subset and every live chain gives the oracle's runs 494ms
+ ✓ |kernel| test/arena/malformed.test.ts (18 tests) 136ms
+ ✓ |kernel| test/arena/levels.test.ts (8 tests) 59ms
+ ✓ |kernel| test/arena/roles.test.ts (7 tests) 36ms
+ ✓ |kernel| test/arena/registry-version.test.ts (8 tests) 33ms
+ ✓ |kernel| test/arena/keys.test.ts (5 tests) 17ms
+
+ Test Files  6 passed (6)
+      Tests  77 passed (77)
+   Start at  14:05:02
+   Duration  4.50s (transform 45%, tests 25%, import 23%, setup 6%, worker 1%)
+
+    Isolate  6 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~629ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-004.json

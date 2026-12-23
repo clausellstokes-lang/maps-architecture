@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 65814ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 2815ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 49855ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 3474ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 589ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 8087ms
+ ✓ |kernel| test/noise/fbm.test.ts (13 tests) 731ms
+   ✓ fbm, its octaves and its batch forms (5)
+     ✓ fbmRow and octaveRow equal the single calls to the bit 343ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 26ms
+ ✓ |kernel| test/medial/delaunay.test.ts (7 tests) 489ms
+   ✓ delaunay(points) — the adapter of delaunator 5.1.0 (§3.1) (7)
+     ✓ returns a valid Delaunay triangulation: counter-clockwise triangles, involutive half-edges, empty circumcircles 410ms
+ ✓ |kernel| test/medial/dual.test.ts (6 tests) 110ms
+ ✓ |kernel| test/noise/adapter.test.ts (5 tests) 403ms
+   ✓ the simplex-noise adapter (§14: one adapter file; C-0065) (5)
+     ✓ takes values in [−1, 1] and is 0 on the lattice corners (simplex noise's own property) 314ms
+
+ Test Files  6 passed (6)
+      Tests  62 passed (62)
+   Start at  13:12:22
+   Duration  72.26s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-028.json

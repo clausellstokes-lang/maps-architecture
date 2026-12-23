@@ -1,0 +1,3 @@
+PLAT_FUZZ_RUNS=10; tree: 101 of 101 jobs reported; base: 101 of 101 jobs reported; 28 red on the tree, 28 of them red on the base too; 0 below
+kernel at PLAT_FUZZ_RUNS=1000: 15 red on the tree, the same 15 red on the base; 0 by the patches
+

@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 697ms
+ ✓ |layout| test/backbone/graph.test.ts (18 tests) 115ms
+ ✓ |layout| test/backbone/commit.test.ts (13 tests) 2527ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 2228ms
+ ✓ |layout| test/backbone/frame.test.ts (6 tests) 6959ms
+   ✓ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     ✓ 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 1306ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 3179ms
+     ✓ 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 578ms
+     ✓ 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 594ms
+     ✓ 22: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 644ms
+     ✓ 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 653ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 14ms
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 12ms
+
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  14:14:39
+   Duration  18.81s (tests 58%, transform 23%, import 18%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-040.json

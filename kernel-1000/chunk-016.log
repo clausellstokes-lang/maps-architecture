@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/index/checks.test.ts (16 tests) 69ms
+ ✓ |kernel| test/hash/murmur3.test.ts (11 tests) 108ms
+ ✓ |kernel| test/hash/lanes.test.ts (10 tests) 412ms
+   ✓ LaneWriter (§6.2, C-0132) (10)
+     ✓ incremental = one-shot on 10⁴ random lane streams 366ms
+ ✓ |kernel| test/hash/h32.test.ts (7 tests) 977ms
+   ✓ H32 (§13.6 (2)) (3)
+     ✓ is h1 of H128 over the UTF-8 bytes, a u32 898ms
+ ✓ |kernel| test/index/adapter.test.ts (3 tests) 105ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 5ms
+
+ Test Files  6 passed (6)
+      Tests  49 passed (49)
+   Start at  15:09:49
+   Duration  6.05s (transform 38%, tests 33%, import 24%, setup 5%, worker 1%)
+
+    Isolate  6 workers spawned · ~131ms startup each (spawn + environment, per file)
+             at least ~657ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-016.json

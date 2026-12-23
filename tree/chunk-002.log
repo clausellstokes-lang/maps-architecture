@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |bench| test/fusion/report.test.ts (19 tests) 112750ms
+   ✓ the harness reproduces its report byte for byte (seeded) (1)
+     ✓ two runs of seed 1 (both runs, the test size) give the same report bytes; seed 2 another 112692ms
+ ✓ |bench| test/fusion/hausdorff.test.ts (12 tests) 141036ms
+   ✓ S8 ≡ S9 on the flat fixture (the test size) (5)
+     ✓ a planted 1 cm shift of one vertex of every working block fails the check (exact share 0 < the floor); a 1 m shift breaks the bound 57410ms
+     ✓ the census’s positive control (hardening round S1, notes row 3): a refused S9 union and a kerb read off every face are each counted where the run met them, and every block they touch reads beyond the bound 15124ms
+ ✓ |bench| test/fusion/measure.test.ts (5 tests) 13ms
+ ✓ |bench| test/fusion/lifecycle.test.ts (2 tests) 588ms
+   ✓ the generated lifecycle is the model's in every harness (§2.8) (2)
+     ✓ no source under bench/src spells an object with existence: 'generated' 583ms
+ ✓ |bench| test/fusion/ramp.test.ts (4 tests) 14ms
+ ✓ |bench| test/fusion/restart.test.ts (2 tests) 42681ms
+   ✓ the restart assertion (2)
+     ✓ a plain run counts 0 restarts: every registered stage ran once, S5 once per growth stage 17182ms
+     ✓ fires on a planted restart: a scratch stage that derives the whole map again 25496ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  13:01:49
+   Duration  309.38s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-002.json

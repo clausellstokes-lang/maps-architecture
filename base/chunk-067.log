@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |model| test/types/types.test.ts (15 tests) 5019ms
+   ✓ the re-export of the kernel's types (C-0112) (4)
+     ✓ reflection over the list: each name is exported by model/src/index.ts and resolves to its declaration in kernel/src/types or kernel/src/hash 4853ms
+ ✓ |model| test/stage/stage.test.ts (16 tests) 18ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 17ms
+ ✓ |model| test/types/dom.test.ts (3 tests) 732ms
+   ✓ @plat/model compiles without the DOM lib and without Node globals (3)
+     ✓ the control: with the DOM lib added the DOM names resolve (the probe tells the configurations apart) 448ms
+ ✓ |site| test/hydro/relief-bar.test.ts (9 tests) 75502ms
+   ✓ §13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margin, 60 m and 3 000 m relief (the exit bar) (9)
+     ✓ CITY: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1404ms
+     ✓ TOWN: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 472ms
+     ✓ METROPOLIS: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 2344ms
+     ✓ CITY: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 8660ms
+     ✓ CITY with hydroCoarsen: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 8393ms
+     ✓ CITY: a river along a valley on its bearing (S1 (1)) reaches the core and leaves by the frame on the 60 m relief — full, every bar 11285ms
+     ✓ the switch changes only the cell size: the same request and seed give the same kinds of output on the coarser grid 3574ms
+     ✓ Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt's inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2) 31142ms
+     ✓ Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third's cause; its carve uses are the line's own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5) 8216ms
+ ✓ |site| test/hydro/pipeline.test.ts (16 tests) 2144ms
+   ✓ priorityFlood (§4.2 S1 (3)) (3)
+     ✓ equals the exact minimal depression-free surface on random grids (integers in, integers out) 488ms
+   ✓ resolveFlats and d8 (§2.3 Flats) (6)
+     ✓ every flat drains to its spill point through flatRank: rank falls strictly at equal height to a 0 that drains 915ms
+   ✓ accumulate (2)
+     ✓ each cell counts itself and every cell draining through it; the off-grid outlets carry every cell 607ms
+
+ Test Files  6 passed (6)
+      Tests  64 passed (64)
+   Start at  14:48:03
+   Duration  92.29s (tests 91%, transform 6%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-067.json

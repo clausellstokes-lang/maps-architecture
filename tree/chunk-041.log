@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |layout| test/backbone/route.test.ts (18 tests) 566ms
+ ✓ |layout| test/backbone/graph.test.ts (18 tests) 83ms
+ ✓ |layout| test/backbone/simple.test.ts (1 test) 17390ms
+   ✓ no committed S4 way meets itself except at its ends (c-03 S5) (1)
+     ✓ at any seed of the small sites and frames; and S4 refuses none of them for a way that branches 17388ms
+ ✓ |layout| test/backbone/junctions.test.ts (5 tests) 12ms
+ ✓ |layout| test/backbone/span.test.ts (4 tests) 4186ms
+   ✓ a route through a crossing site lays the span and the Bridge becomes built (C-0076) (4)
+     ✓ seed 1: the span through the two deck_end vertices, the Bridge built, the far site still a site 1657ms
+     ✓ seed 2: the span through the two deck_end vertices, the Bridge built, the far site still a site 1026ms
+     ✓ seed 3: the span through the two deck_end vertices, the Bridge built, the far site still a site 1389ms
+ ✓ |layout| test/backbone/smooth.test.ts (5 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  51 passed (51)
+   Start at  13:14:27
+   Duration  29.94s (tests 76%, transform 14%, import 9%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-041.json

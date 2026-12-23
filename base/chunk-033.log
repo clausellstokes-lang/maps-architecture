@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+stdout | test/skeleton/spur.test.ts > property: exact spurs anywhere change nothing but the edge map (N-52 (3)) > rectangles, L, T and notched shapes and holed polygons with 1 – 4 random spurs, reseated
+[M0-a-11 spur property] 530 faces, 1312 spurs: 530 validated, 0 downgraded (each as its spur-free face)
+
+ ✓ |kernel| test/skeleton/spur.test.ts (18 tests) 4363ms
+   ✓ property: exact spurs anywhere change nothing but the edge map (N-52 (3)) (1)
+     ✓ rectangles, L, T and notched shapes and holed polygons with 1 – 4 random spurs, reseated 4293ms
+ ✓ |kernel| test/skeleton/tolerant.test.ts (10 tests) 276ms
+stdout | test/skeleton/roof.test.ts > the GEO-8 case: a 1 cm edit never flips a ridge on a convex near-rectangle > every snapped rotated square takes one apex on the exact path (the skeleton path’s count reported)
+[M0-a-11 GEO-8] snapped rotated squares with one apex: exact path 2000/2000, skeleton path 2000/2000 (descriptive)
+
+ ✓ |kernel| test/skeleton/roof.test.ts (16 tests) 554ms
+   ✓ the GEO-8 case: a 1 cm edit never flips a ridge on a convex near-rectangle (2)
+     ✓ every 1 cm move of every vertex of rotated squares and rectangles: the ridge keeps its axis, an apex stays an apex 308ms
+stdout | test/skeleton/translation.test.ts > bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) > the same rings near the origin and near the lattice’s four far corners give the same skeleton
+[M0-a-11 translation] face sets 417, moved runs validated 1664, downgrades 4, max |Δ| 4.656612873077393e-10 cm
+
+ ✓ |kernel| test/skeleton/translation.test.ts (2 tests) 5367ms
+   ✓ bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) (2)
+     ✓ the same rings near the origin and near the lattice’s four far corners give the same skeleton 3239ms
+     ✓ the engine reads the rings less their bounding-box corner: its input vertices span from (0, 0) 2125ms
+ ✓ |kernel| test/skeleton/uncross.test.ts (7 tests) 7ms
+ ✓ |kernel| test/skeleton/spikeclass.test.ts (46 tests) 956ms
+   ✓ the spike class: events within 1 mm and 1 cm coalesced at the event validate (§3.8; Q180 (a), hardening round S7) (46)
+     ✓ fusion river seed 7 water #0 (4): validates for every use it failed on, byte for byte 405ms
+
+ Test Files  6 passed (6)
+      Tests  99 passed (99)
+   Start at  14:13:12
+   Duration  15.08s (tests 81%, transform 12%, import 6%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-033.json

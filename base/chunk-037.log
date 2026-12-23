@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 4927ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1796ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 2029ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 634ms
+ ✓ |kernel| test/tx/removals.test.ts (32 tests) 420ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel| test/tx/records.test.ts (101 tests) 2872ms
+ ✓ |kernel| test/tx/refused.test.ts (10 tests) 122ms
+ ✓ |kernel| test/tx/record.test.ts (3 tests) 115ms
+ ✓ |kernel| test/tx/readable.test.ts (21 tests) 1477ms
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 5129ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1575ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 2326ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 675ms
+ ✓ |kernel-tiny| test/tx/removals.test.ts (32 tests) 420ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel-tiny| test/tx/records.test.ts (101 tests) 2729ms
+ ✓ |kernel-tiny| test/tx/refused.test.ts (10 tests) 151ms
+ ✓ |kernel-tiny| test/tx/record.test.ts (3 tests) 134ms
+ ✓ |kernel-tiny| test/tx/readable.test.ts (21 tests) 1340ms
+
+ Test Files  12 passed (12)
+      Tests  380 passed (380)
+   Start at  14:14:08
+   Duration  29.59s (tests 71%, transform 18%, import 9%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-037.json

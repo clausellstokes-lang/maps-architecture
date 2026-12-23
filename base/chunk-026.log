@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/invariants/fixtures.test.ts (145 tests) 1399ms
+ ✓ |kernel| test/io/corrupt.test.ts (16 tests) 89ms
+ ✓ |kernel| test/invariants/fuzz.test.ts (16 tests) 3070ms
+   ✓ B-FUZZ: the suite on every batch of the fuzz runs (12)
+     ✓ seed 10: no batch the oracles accept is refused by the suite; every arena passes the CI sweep 519ms
+   ✓ §13.2 cost model: the faces the suite reads stay within a constant × touched faces (1)
+     ✓ every checked batch of 12 fuzz runs reads ≤ 12 × max(1, touched) faces 308ms
+   ✓ §13.2 cost model: a count that grows with the arena fails (2)
+     ✓ an L2 lane inside the corner block, then its removal: the same checked counts at k = 4, 8, 12, 16 (an interior block in each) 416ms
+   ✓ B-FUZZ: the suite on warp steps (M0-a-13's moves), the held set and the moved vertices as its context (1)
+     ✓ 48 warp cases over random arrangements: no valid step refused by the suite; every arena passes the CI sweep 494ms
+ ✓ |kernel| test/invariants/expect.test.ts (10 tests) 193ms
+ ✓ |kernel| test/io/compact.test.ts (5 tests) 2409ms
+   ✓ compactSlots (§3.9, §3.3) (5)
+     ✓ is dense, keeps the arena as it is, and leaves the original untouched 650ms
+     ✓ keeps every stored start, renamed: each vertex's out, each face's outer half-edge and hole entries (C-0207 (10)) 696ms
+     ✓ the next random batch does the same on the compacted copy as on the original 550ms
+ ✓ |kernel| test/invariants/debug.test.ts (7 tests) 170ms
+
+ Test Files  6 passed (6)
+      Tests  199 passed (199)
+   Start at  14:12:13
+   Duration  12.18s (tests 65%, transform 19%, import 14%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-026.json

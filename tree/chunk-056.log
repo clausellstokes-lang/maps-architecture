@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |layout| test/infill/fabric/seamPortalsRow.test.ts (16 tests) 8372ms
+   ✓ runS8 evaluates the seam-portal row at its end (standalone, a context with a report sink) (4)
+     ✓ the honest run: the row is evaluated once and holds; the seams carry baseLane portals and the row’s check finds no problem 1211ms
+     ✓ a planted breach (drop): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1295ms
+     ✓ a planted breach (repoint): the row is evaluated once and fails, and S8 is refused E_INVARIANT naming the row 1003ms
+     ✓ a context with no sink still evaluates the row: the breach is refused all the same 1051ms
+   ✓ through the runner: the report line of seam-portals counts its evaluation; a breach is a refused stage (2)
+     ✓ the honest twin: S8’s seam-portals line passes with its evaluation counted (count 1), no bug, the lanes written 1072ms
+     ✓ the planted breach: the line fails with its evaluation counted, one bug entry for S8, no output written, and nothing of S8 stays in the arena 1097ms
+   ✓ the planner’s portal gap reads every seam holding a spine, not the first one only (C-0298) (1)
+     ✓ portals of an earlier stage every 15 m along the arterial, recorded in its SECOND seam, keep every lane end off it; the row holds 739ms
+   ✓ a lane end on a way that is other districts’ boundary run, never its own district’s: no portal record (C-0298) (1)
+     ✓ the cross street’s west half bounds the north-west district and unowned land, its east half the two east districts: the north-west lanes end on it with no portal, and the row holds 881ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (15 tests) 7447ms
+   ✓ a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199) (2)
+     ✓ the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does 7038ms
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 139ms
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (5 tests) 459ms
+   ✓ S8 on a face whose back lane cuts one child’s kerb in two (Q102) (1)
+     ✓ three seeds: one in each of the two parts, one in the other child; each strictly inside its own part and the block, outside the spine’s band, and every part of a child’s kerb inside the block holds exactly one 354ms
+ ✓ |layout| test/infill/fabric/mint.test.ts (7 tests) 13856ms
+   ✓ the run’s mint against a live list that already holds the run’s own identities (queue row Q70) (4)
+     ✓ the same run again beside its own entities (same lineages, same addresses): every entity takes a free dup, none reuses a lineage or an address 1381ms
+     ✓ a third time beside both earlier runs (the lineages of dup 0 and dup 1 both taken): every entity walks the dup chain on to a free one 2364ms
+     ✓ beside entities holding the run’s addresses under other lineages: every entity keeps its lineage and takes the free ~k address 1143ms
+   ✓ a run that takes a lane out again mints exactly what the whole-list mint gives (queue row Q70, NO-SHIFT) (1)
+     ✓ the needle wedge: a take-out then a re-mint at the same index; every identity, lane and block equal to the run whose every mint reads the whole live list 6624ms
+   ✓ the lifecycle stamp S8 writes is the model’s one builder’s (queue row Q87) (2)
+     ✓ at epoch 0: every lane, block and junction carries generatedLifecycle(0) 1227ms
+     ✓ at epoch 3: every lane, block and junction carries generatedLifecycle(3) 1108ms
+ ✓ |layout| test/infill/fabric/registry.test.ts (7 tests) 14ms
+
+ Test Files  6 passed (6)
+      Tests  57 passed (57)
+   Start at  13:39:11
+   Duration  50.90s (tests 61%, import 30%, transform 8%, setup 1%)
+
+     Import  |layout| 345 modules were evaluated 2029 times · 15.21s total, 30% of tracked time
+             ~12.63s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-056.json

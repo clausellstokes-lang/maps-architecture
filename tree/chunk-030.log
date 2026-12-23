@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/num/orient.test.ts (7 tests) 12ms
+ ✓ |kernel| test/num/orient2d.test.ts (3 tests) 869ms
+   ✓ orient2d (§3.2 (1), §13.1) (3)
+     ✓ equals the BigInt reference exactly on 10⁶ adversarial random triples 743ms
+ ✓ |kernel| test/num/snap.test.ts (6 tests) 11ms
+ ✓ |kernel| test/num/incircle.test.ts (4 tests) 52ms
+ ✓ |kernel| test/num/result.test.ts (4 tests) 5ms
+ ✓ |kernel| test/num/ratio.test.ts (3 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  27 passed (27)
+   Start at  13:12:44
+   Duration  2.41s (tests 58%, transform 18%, setup 13%, import 9%, worker 2%)
+
+    Isolate  6 workers spawned · ~110ms startup each (spawn + environment, per file)
+             at least ~548ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-030.json

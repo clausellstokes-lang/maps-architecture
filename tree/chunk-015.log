@@ -1,0 +1,142 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_NOT_TWO_CROSSINGS",11],["built",1],["cuts",12],["keeper",1],["ok",1],["same",12]]
+
+ ❯ |kernel| test/faces/netLand.test.ts (46 tests | 1 failed) 1124ms
+   ❯ LINE 2: the net and the insertion speak of the same cuts (1)
+     × PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 70ms
+   ✓ (a) an end takes the nearest vertex, else the nearest edge, of the whole net (6)
+     ✓ within attractCm of the outline it is drawn onto it; a centimetre farther it is on no boundary 26ms
+     ✓ a vertex within attractCm wins over a nearer edge 14ms
+     ✓ of two edges equally near it takes the one whose ends come first by position 8ms
+     ✓ beside another face's edge it lands there, and the cut is refused — by the nearer of the two, not by the rings 10ms
+     ✓ a vertex of another face 40 cm from the outline takes an end 20 cm from both: what is read reaches past attractCm 15ms
+     ✓ an end on an edge that leaves the outline at an acute angle: refused by name where the arena goes along it to the corner 25ms
+   ✓ (b) on an edge it is placed by the placement rule (4)
+     ✓ on slanted edges, at every quarter of a metre 198ms
+     ✓ on a coarser edge already split, it is placed on the run's own route 447ms
+     ✓ where no point of the edge is clear it falls back onto the nearer end 15ms
+     ✓ two ends across the tip of an acute corner: refused by name where a later pass of the insertion seats the second 41ms
+   ✓ (b) a thin triangle beside a split pair (checks/M0-a-07-notes.md, N-s3c-1, N-s3c-2) (11)
+     ✓ from (1100, 500) straight down: refused alike, both ways round 2ms
+     ✓ from (1090, 500) straight down: refused alike, both ways round 5ms
+     ✓ from (1110, 500) straight down: refused alike, both ways round 2ms
+     ✓ from (1125, 500) straight down: refused alike, both ways round 1ms
+     ✓ from (1100, 474) straight down: refused alike, both ways round 8ms
+     ✓ from (1100, 476) straight down: refused alike, both ways round 8ms
+     ✓ from (1100, 480) straight down: refused alike, both ways round 4ms
+     ✓ from (1095, 475) straight down: refused alike, both ways round 4ms
+     ✓ from (1105, 475) straight down: refused alike, both ways round 5ms
+     ✓ from (1090, 474) straight down: refused alike, both ways round 11ms
+     ✓ from (1075, 500): cut alike, though the part beside the triangle's third vertex is joined to it by an edge of the triangle alone 10ms
+   ✓ where an end finds no clear place, both refuse (Q283; checks/M0-a-07-notes.md, N-s3-1) (2)
+     ✓ the edge just split has another face behind it: E_NOT_TWO_CROSSINGS, nothing written 11ms
+     ✓ the edge just split has the same face on both sides: E_NOT_TWO_CROSSINGS, nothing written 4ms
+   ✓ (c) the points are thinned, and then two consecutive ones within attractCm refuse the cut (6)
+     ✓ a step of 24 cm: ok 6ms
+     ✓ a step of 25 cm: E_NOT_TWO_CROSSINGS 12ms
+     ✓ a step of 26 cm: E_NOT_TWO_CROSSINGS 10ms
+     ✓ a step of 27 cm: ok 9ms
+     ✓ points the thinning drops refuse nothing, though each stands within attractCm of the next 5ms
+     ✓ a cut of two points drawn into one is a chain of one vertex 7ms
+   ✓ a last segment of 25 to 26 cm between new vertices (4)
+     ✓ two landings, each placed on its edge: the cut stands, as the insertion and the loader have it ([[2045,829],[2040,890],[1947,947]]) 6ms
+     ✓ two landings, each placed on its edge: the cut stands, as the insertion and the loader have it ([[2530,1165],[2636,1183],[2622,1213]]) 9ms
+     ✓ two landings, each placed on its edge: the cut stands, as the insertion and the loader have it ([[2463,688],[2634,690],[2523,727],[2446,739]]) 4ms
+     ✓ from a landing to the bend of an earlier cut: cut by both, for the loader's proof lets it stand (Q284; netRecord.test.ts loads it) 11ms
+   ✓ (d) the contact rules of planCut on the face's rings (12)
+     ✓ a reflex vertex 25 cm from the cut: E_NOT_TWO_CROSSINGS 2ms
+     ✓ a reflex vertex 26 cm from the cut: E_NOT_TWO_CROSSINGS 2ms
+     ✓ a reflex vertex 27 cm from the cut: ok 11ms
+     ✓ a notch's tip 25 cm from the cut, far from both its ends: E_NOT_TWO_CROSSINGS 4ms
+     ✓ a notch's tip 26 cm from the cut, far from both its ends: E_NOT_TWO_CROSSINGS 3ms
+     ✓ a notch's tip 27 cm from the cut, far from both its ends: ok 7ms
+     ✓ a cut outside, along an edge, on one edge, of one point, crossing or folding on itself, doubling back 11ms
+     ✓ an antenna is boundary: a cut ends on it, never crosses it 12ms
+     ✓ holes: a slit joins one to the outline, a cut between two is E_HOLE_CONTACT, a pocket is cut off one 24ms
+     ✓ a vertex on no ring 0 cm from the cut: E_NOT_TWO_CROSSINGS 9ms
+     ✓ a vertex on no ring 26 cm from the cut: E_NOT_TWO_CROSSINGS 4ms
+     ✓ a vertex on no ring 27 cm from the cut: ok 7ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 1 readings, 2 faces, 1 with a hole, 0 on a coarser star; 0 hold 0 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 20 sequences, 20 cuts made and undone, at most 3 deep
+
+ ❯ |kernel| test/faces/net.test.ts (8 tests | 2 failed) 339ms
+   ❯ LINE 1: the net holds what the arena holds (2)
+     × on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 118ms
+     ✓ the same content in other slots is the same net 60ms
+   ❯ LINE 1: cuts taken back leave the net a fresh one (1)
+     × PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 69ms
+   ✓ readNet: levels, rows, refusals (4)
+     ✓ a coarser edge keeps its level, its run and every row with the level that added it 13ms
+     ✓ a cut's rows stand by the kernel's order of rows, each key once 6ms
+     ✓ content finer than the level refuses the reading: a vertex on a ring, an edge inside from the outline or clear of it, a chain across 38ms
+     ✓ a face named twice, none, or a dead one is a programming error; so is an undo out of order 9ms
+   ✓ cutNet: what goes to which part (1)
+     ✓ each hole and each vertex on no ring to the part that holds it; the cut face's index to the smaller key 23ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":2,"cuts":11,"joins":2,"splits":7,"twice":0,"shared":1,"uncut":0,"rows":7,"coarse":0,"wanted":2,"most":8}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (11 tests) 568ms
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":9,"loaded":6,"holes":3,"slits":0,"coarse":5,"level1":4,"spurs":5,"inner":6,"finer":1,"rows":5,"two":0}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":26,"loaded":6}, refused by [["shape",22],["outline",3],["twice",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 34195ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 437ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 33640ms
+ ✓ |kernel| test/faces/merge.test.ts (23 tests) 275ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (21 tests) 604ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+AssertionError: expected 0 to be greater than 0
+ ❯ test/faces/net.test.ts:154:54
+    152|     console.log(`net: ${built} readings, ${faces} faces, ${holed} with…
+    153|     expect(built).toBeGreaterThan(RUNS / 20);
+    154|     for (const n of [holed, coarse, held]) expect(n).toBeGreaterThan(0…
+       |                                                      ^
+    155|   }, HARD);
+    156|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+AssertionError: expected 3 to be greater than 3
+ ❯ test/faces/net.test.ts:226:21
+    224|     expect(sequences).toBeGreaterThanOrEqual(RUNS);
+    225|     expect(cuts).toBeGreaterThan(RUNS / 2);
+    226|     expect(deepest).toBeGreaterThan(3);
+       |                     ^
+    227|   }, HARD);
+    228| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+AssertionError: expected 1 to be greater than 1.2
+ ❯ test/faces/netLand.test.ts:111:22
+    109|     expect(of('offRings') + of('acrossTip') + of('outsideJoin') + of('…
+    110|     // The families were met.
+    111|     expect(of('ok')).toBeGreaterThan(of('cuts') / 10);
+       |                      ^
+    112|     for (const k of ['join', 'kept', 'keeper', 'E_NOT_TWO_CROSSINGS'])…
+    113|     if (RUNS >= 10_000) for (const k of ['E_HOLE_CONTACT', 'E_KEPT']) …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 109 passed (112)
+   Start at  13:09:57
+   Duration  41.32s (tests 92%, transform 5%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-015.json

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 9839ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 9232ms
+
+ Test Files  1 passed (1)
+      Tests  76 passed (76)
+   Start at  15:04:48
+   Duration  16.14s (tests 62%, transform 32%, import 6%)
+
+  Transform  |testkit| transforming modules took 5.13s · 32% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-092.json

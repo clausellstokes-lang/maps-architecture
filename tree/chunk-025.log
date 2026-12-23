@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 11298ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound 313ms
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 354ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 386ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 343ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 383ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 423ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 506ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 496ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 449ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 532ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 444ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 1101ms
+ ✓ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests) 156ms
+ ✓ |kernel| test/insert/step3-5/sliver.test.ts (6 tests) 605ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 559ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 754ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 310ms
+stdout | test/insert/step3-5/shortWay.test.ts > S22 > counts
+{"short":{"all":135,"faces":12},"long":{"all":1705,"faces":303},"one":{"all":228,"faces":105}}
+
+ ✓ |kernel| test/insert/step3-5/shortWay.test.ts (1 test) 89ms
+ ✓ |kernel-tiny| test/insert/step3-5/router.test.ts (127 tests) 12177ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 379ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 465ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 364ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 486ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 381ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 645ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 494ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 339ms
+     ✓ flat-11 (the flat CITY fixture's outline 11 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 320ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 558ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 452ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (57 tests) 1127ms
+ ✓ |kernel-tiny| test/insert/step3-5/rewalk.test.ts (12 tests) 140ms
+ ✓ |kernel-tiny| test/insert/step3-5/sliver.test.ts (6 tests) 691ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 644ms
+ ✓ |kernel-tiny| test/insert/step3-5/register.test.ts (5 tests) 695ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 315ms
+stdout | test/insert/step3-5/shortWay.test.ts > S22 > counts
+{"short":{"all":135,"faces":12},"long":{"all":1705,"faces":303},"one":{"all":228,"faces":105}}
+
+ ✓ |kernel-tiny| test/insert/step3-5/shortWay.test.ts (1 test) 102ms
+
+ Test Files  12 passed (12)
+      Tests  416 passed (416)
+   Start at  13:11:40
+   Duration  37.87s (tests 80%, transform 13%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-025.json

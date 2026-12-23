@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/arena/slots.test.ts (17 tests) 1594ms
+   ✓ the tiny-tables mode and growth that preserves content (N-53 (4)) (4)
+     ✓ a capacity-1 arena and a roomy one fed the same operations hold the same content after every operation, while every table of the first grows, again and again 1473ms
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > kerb, corridorUnion and bandUnion on random street networks: 0 crashes, 0 invalid outputs
+B-FUZZ bands: 1000 networks, 1000 committed; refusals per operation {"kerb":{"insertChain":0,"own":0},"corridorUnion":{"insertChain":0,"own":0},"bandUnion":{"insertChain":0,"own":0}} (insertChain's counted against its measured cap; own capped at 1); by cause {}; closings {"chord":0,"along":0,"pinned":0,"folded":1,"longestChordCm":0}
+
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > the widened family (notes row 13): bent chords, dead-end antennae and ring ways (islands: faces with holes) — 0 crashes, 0 invalid outputs
+B-FUZZ bands (widened): 200 networks, 200 committed, 70 faces with a hole; refusals per operation {"kerb":{"insertChain":0,"own":0},"corridorUnion":{"insertChain":0,"own":0},"bandUnion":{"insertChain":0,"own":0}} (counted and logged, uncapped: the session's ruling, notes row 13 of round S14); by cause {}; closings {"chord":0,"along":1,"pinned":0,"folded":0,"longestChordCm":0}
+
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > tileRings on random ring lists: 0 crashes, every piece simple and counter-clockwise, or the overlap refusal
+B-FUZZ tileRings: 1000 cases, 23 overlap results; refusals {"insertChain":0,"own":0} (insertChain's counted against its measured cap; own capped at 1)
+
+ ✓ |kernel| test/arr/bands/bfuzz.test.ts (3 tests) 64916ms
+   ✓ B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each (3)
+     ✓ kerb, corridorUnion and bandUnion on random street networks: 0 crashes, 0 invalid outputs 31982ms
+     ✓ the widened family (notes row 13): bent chords, dead-end antennae and ring ways (islands: faces with holes) — 0 crashes, 0 invalid outputs 28734ms
+     ✓ tileRings on random ring lists: 0 crashes, every piece simple and counter-clockwise, or the overlap refusal 4197ms
+ ✓ |kernel| test/arena/tables.test.ts (9 tests) 14990ms
+   ✓ RoleHeadTable (§2.2: open addressing, load ≤ 0.5, backward-shift deletion) (6)
+     ✓ agrees with a Map over 10⁶ random insert / lookup / delete operations, its invariants holding throughout 13281ms
+   ✓ OwnerTable (§2.2) (2)
+     ✓ agrees with a Map over 2 · 10⁵ random operations 1695ms
+ ✓ |kernel| test/arr/bands/cause.test.ts (5 tests) 64ms
+ ✓ |kernel| test/arr/bands/band.test.ts (4 tests) 298ms
+ ✓ |kernel| test/arena/support.test.ts (5 tests) 26ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  15:05:51
+   Duration  86.16s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-002.json

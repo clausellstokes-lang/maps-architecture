@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 67ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 451ms
+   ✓ R4 on block OBB axes (C-0018) (3)
+     ✓ uniformly random orientations give ≈ 0 370ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 73ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 49719ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 1317ms
+     ✓ limit/cap-rebuild-threshold 42657ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 962ms
+ ✓ |testkit| test/oracles/split.test.ts (10 tests) 12182ms
+   ✓ the split decision reads the warning list only (7)
+     ✓ gives the verdict the split of its warnings whatever the geometry, ours and the oracle 7531ms
+   ✓ a planted 2 cm shift in ours fails the unattracted comparison (3)
+     ✓ booleans: ours with every boundary point moved 2 cm out or in fails; ours unshifted passes 2074ms
+     ✓ buffers: ours buffered 2 cm wider fails; the other oracle’s buffer passes 2546ms
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 29ms
+
+ Test Files  6 passed (6)
+      Tests  251 passed (251)
+   Start at  15:04:13
+   Duration  73.38s (tests 86%, transform 8%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-090.json

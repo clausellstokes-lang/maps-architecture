@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 267ms
+ ✓ |layout| test/infill/plan/town.test.ts (8 tests) 1137ms
+   ✓ lanes on the copy (4)
+     ✓ PLAT_FUZZ_RUNS random sequences of lanes, taken out again: the copy as it was at each step 1017ms
+ ✓ |layout| test/infill/planner/corner.test.ts (15 tests) 805ms
+   ✓ T37-1: the corner K (3)
+     ✓ sits at o + (λ − 2o) · b from A on the first leg — at least o from both ends — with b the corner draw 342ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 69ms
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 136ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 533ms
+
+ Test Files  6 passed (6)
+      Tests  73 passed (73)
+   Start at  13:40:03
+   Duration  14.01s (import 38%, transform 37%, tests 23%, setup 2%)
+
+     Import  |layout| 350 modules were evaluated 1617 times · 4.95s total, 38% of tracked time
+             ~3.88s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-058.json

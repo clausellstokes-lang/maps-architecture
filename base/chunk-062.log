@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 10054ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 871ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 369ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: an edge is held against under a twentieth of the sides of the rings its box meets 8565ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1606ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 335ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 1971ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 355ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 558ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 718ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 351ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 436ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 637ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 518ms
+
+ Test Files  6 passed (6)
+      Tests  67 passed (67)
+   Start at  14:46:23
+   Duration  23.53s (tests 66%, transform 17%, import 15%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-062.json

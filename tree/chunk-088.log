@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 190ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 428ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 6763ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 3585ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1363ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1810ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 18842ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 687ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2243ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 15908ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 20261223 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261223); face counts equal on 9982; worst |Δ| ÷ perimeter 0.0892 cm
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 20261223 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261223); face counts equal on 10000; worst |Δ| ÷ perimeter 0.3121 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 90151ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 50865ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 39266ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 215ms
+
+ Test Files  6 passed (6)
+      Tests  61 passed (61)
+   Start at  13:54:53
+   Duration  124.54s (tests 94%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-088.json

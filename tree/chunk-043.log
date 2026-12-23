@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 30470ms
+   ✓ the perimeter: the boundary offset outward by 50 m and rounded (§4.5) (6)
+     ✓ equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries) 2186ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ ribbon-finger seed 7 and notched-star seed 9: the mitred curve, folds cut, is simple yet no sum — the check refuses it, the perimeter holds the land 1202ms
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 10853ms
+     ✓ agrees with §3.4’s buffer form on them: the two regions differ by at most a 10 cm strip along the perimeter 10592ms
+   ✓ the overlay’s ring is held to simplicity before the sum check (note 15) (1)
+     ✓ an overlay handing back a ring that retraces an edge is never returned: the buffer rung stands, or with its ring retraced too the perimeter is refused E_INVARIANT 720ms
+   ✓ the buffer rung: where the overlay of the full convolution fails, §3.4’s buffer form stands, checked (Q133; C-0458) (5)
+     ✓ the overlay refused (Q133 A): the buffer’s ring of the boundary united with it stands — the sum by its check, the reference form’s region 727ms
+     ✓ a boundary with a vertex given twice (the same region) takes the rung; one that touches itself keeps the overlay’s refusal, no buffer built 301ms
+     ✓ a boundary pinched at a vertex it visits twice into counter-clockwise lobes (x-06’s self-touching plant) takes the rung, read as the lobes’ union; an antenna or a clockwise lobe keeps the overlay’s refusal 419ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 613ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 756ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 1007ms
+ ✓ |layout| test/districts/q217.test.ts (33 tests) 38412ms
+   ✓ the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e)) (3)
+     ✓ growthRun seed 1: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 12561ms
+     ✓ growthRun seed 2: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 10354ms
+     ✓ growthRun seed 3: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 12520ms
+   ✓ a scrap at the stage: its strip owns it, no seam names it, S8 cuts nothing in it (3)
+     ✓ the strip of its own side, else the one across the wall line; counted with its faces, those across the wall apart; `unowned` 0 and containment 100 % 592ms
+     ✓ S8 on every district: none refused, lanes and blocks laid, and neither in the scrap 1726ms
+ ✓ |layout| test/districts/integration.test.ts (4 tests) 69161ms
+   ✓ S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid) (3)
+     ✓ every land face held; reservation and strip faces keep their owners; the market at the plaza; gate wards at their gates behind the wall 25592ms
+     ✓ S8 cuts S6’s districts as they are (District, Seam, lineage); its child faces keep their district 8109ms
+     ✓ containment through parent: every L2 face corridorUnion lays over a district descends from that district’s L1 faces 1360ms
+   ✓ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     ✓ river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 34097ms
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 180230ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 11552ms
+     ✓ A on the site spike (relief-60 183 in both configurations, relief-3000 77): the refused overlay is made in one exact pass — the overlay rung 3829ms
+     ✓ A and B2 on the long run (751: A’s bridge over collapsed segments, the overlay rung; 253: B2’s 9° spike, the buffer rung) 21030ms
+     ✓ x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the buffer rung stands, the lobes’ union offset 1319ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 26923ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood 115571ms
+ ✓ |layout| test/districts/land.test.ts (8 tests) 13686ms
+   ✓ S6 takes the L1 faces S1’s land components own (N-51; C-0265) (4)
+     ✓ the fixture is S1’s: before S6 every L1 face but the plaza’s inherits land:0 from its L0 face 724ms
+   ✓ the wall strips keep their owners under S1’s land owner (C-0245 (2), C-0265; note 16) (1)
+     ✓ the CITY run with land:0: every strip face keeps its owner through S6, beside the land S6 re-owns 12948ms
+ ✓ |layout| test/districts/law.test.ts (8 tests) 25ms
+
+ Test Files  6 passed (6)
+      Tests  92 passed (92)
+   Start at  13:14:58
+   Duration  339.90s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-043.json

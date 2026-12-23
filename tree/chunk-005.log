@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/arena/slots.test.ts (17 tests) 1548ms
+   ✓ the tiny-tables mode and growth that preserves content (N-53 (4)) (4)
+     ✓ a capacity-1 arena and a roomy one fed the same operations hold the same content after every operation, while every table of the first grows, again and again 1449ms
+ ✓ |kernel| test/arena/rows.test.ts (7 tests) 263ms
+ ✓ |kernel| test/arena/tables.test.ts (9 tests) 10468ms
+   ✓ RoleHeadTable (§2.2: open addressing, load ≤ 0.5, backward-shift deletion) (6)
+     ✓ agrees with a Map over 10⁶ random insert / lookup / delete operations, its invariants holding throughout 9178ms
+   ✓ OwnerTable (§2.2) (2)
+     ✓ agrees with a Map over 2 · 10⁵ random operations 1275ms
+ ✓ |kernel| test/arr/bands/band.test.ts (4 tests) 330ms
+ ✓ |kernel| test/arena/support.test.ts (5 tests) 21ms
+stdout | test/arena/size.test.ts > the arena's size at CITY (§2.2 Size; PLAUSIBLE until M1) > sized to its counts: the tables within ≈ 12 MB (≤ 12 MiB), the index home ≈ 0.5 MB
+M0-a-02 size (PLAUSIBLE until M1): arena tables 10.76 MiB, index home 0.53 MiB, interned ids 1.99 MiB
+
+stdout | test/arena/size.test.ts > the arena's size at CITY (§2.2 Size; PLAUSIBLE until M1) > grown from the default sizes by doubling: at most twice the sized arena (slots are compacted on save, §3.9)
+M0-a-02 size grown by doubling: arena tables 14.63 MiB
+
+ ✓ |kernel| test/arena/size.test.ts (2 tests) 798ms
+   ✓ the arena's size at CITY (§2.2 Size; PLAUSIBLE until M1) (2)
+     ✓ grown from the default sizes by doubling: at most twice the sized arena (slots are compacted on save, §3.9) 517ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  13:05:23
+   Duration  17.18s (tests 82%, transform 12%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-005.json

@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 176ms
+ ❯ |kernel| test/tx/chains.test.ts (4 tests | 1 failed) 57ms
+   ❯ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ the pool holds every source: hand-built arenas in six orders, the fixture sequences, 24 fuzz arenas with their chains 2ms
+     ✓ every keyed chain of every arena of the pool, and every arena's whole edge set, gives one answer from the three 18ms
+     × property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 9ms
+     ✓ L10: the property is seeded — two runs draw the same cases (a tally read off a run is the run's, not noise) 25ms
+stdout | test/skeleton/translation.test.ts > bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) > the same rings near the origin and near the lattice’s four far corners give the same skeleton
+[M0-a-11 translation] face sets 417, moved runs validated 1664, downgrades 4, max |Δ| 4.656612873077393e-10 cm
+
+ ✓ |kernel| test/skeleton/translation.test.ts (2 tests) 5015ms
+   ✓ bounding-box-relative coordinates: the skeleton does not depend on where the face lies (§3.8) (2)
+     ✓ the same rings near the origin and near the lattice’s four far corners give the same skeleton 2995ms
+     ✓ the engine reads the rings less their bounding-box corner: its input vertices span from (0, 0) 2017ms
+ ✓ |kernel| test/skeleton/validator.test.ts (12 tests) 24ms
+ ✓ |kernel| test/skeleton/uncross.test.ts (7 tests) 6ms
+ ✓ |kernel| test/skeleton/worklimit.test.ts (6 tests) 1938ms
+   ✓ the work limit: 4 · (n + r) + 64 events (§3.8, F-WORK) (6)
+     ✓ inputs built for many events stay inside the law: combs of reflex teeth and holed polygons 1926ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 180ms
+ ❯ |kernel-tiny| test/tx/chains.test.ts (4 tests | 1 failed) 65ms
+   ❯ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ the pool holds every source: hand-built arenas in six orders, the fixture sequences, 24 fuzz arenas with their chains 3ms
+     ✓ every keyed chain of every arena of the pool, and every arena's whole edge set, gives one answer from the three 20ms
+     × property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 9ms
+     ✓ L10: the property is seeded — two runs draw the same cases (a tally read off a run is the run's, not noise) 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/chains.test.ts > T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) > property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three
+AssertionError: expected 0 to be greater than 0
+ ❯ test/tx/chains.test.ts:228:23
+    226|     expect(seen.open).toBeGreaterThan(0);
+    227|     expect(seen.ring).toBeGreaterThan(0);
+    228|     expect(seen.loop).toBeGreaterThan(0);
+       |                       ^
+    229|   }, 600_000);
+    230|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel-tiny| test/tx/chains.test.ts > T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) > property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three
+AssertionError: expected 0 to be greater than 0
+ ❯ test/tx/chains.test.ts:228:23
+    226|     expect(seen.open).toBeGreaterThan(0);
+    227|     expect(seen.ring).toBeGreaterThan(0);
+    228|     expect(seen.loop).toBeGreaterThan(0);
+       |                       ^
+    229|   }, 600_000);
+    230|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 6 passed (8)
+      Tests  2 failed | 65 passed (67)
+   Start at  13:13:15
+   Duration  13.63s (tests 59%, transform 20%, import 19%, setup 2%)
+
+    Isolate  8 workers spawned · ~106ms startup each (spawn + environment, per file)
+             at least ~743ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-034.json

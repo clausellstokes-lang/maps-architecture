@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (31 tests) 2956ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 437ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 531ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 583ms
+ ✓ |kernel| test/insert/step3-5/q104.test.ts (14 tests) 2926ms
+   ✓ the end rule W stays on the edge it meets and replaces only a free spot (C-0456 (1)) (2)
+     ✓ the widened family's network at 20261011 (a dead end round (400, 402)): kerb(F) read on every face, corridorUnion commits — healthy, tiling, no spur, every closing by kerb(F) 335ms
+   ✓ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     ✓ case (a) (unseeded NEAR #2, a-09 S14): no seat on F = 3's boundary within 2 · √2 · attractCm of the contact (13, 1218) — corridorUnion refused N-57 (2), nothing written 324ms
+     ✓ seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 428ms
+     ✓ seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 332ms
+     ✓ seed 14, draw 8 616: no seat on F = 0's boundary within 2 · √2 · attractCm of the contact (3988, 1933) — corridorUnion refused N-57 (2), nothing written 383ms
+     ✓ Q58's partner, seed 20261011 draw 1 524: no seat on F = 1's boundary within the bound of (3 044, 3 977) — kerb(F), refused UNLAID_DEEP before round S18, reads its bands; the arena as it was 337ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1866.0 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 4380ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 381ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3865ms
+ ✓ |kernel| test/insert/step3-5/promote.test.ts (9 tests) 244ms
+ ✓ |kernel| test/insert/step3-5/ownPoint.test.ts (28 tests) 44944ms
+   ✓ S21 (28)
+     ✓ the ring of Q236: 351 and 287 points, each crossed: the ring is as inserted alone 44341ms
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (23 tests) 4691ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 450ms
+     ✓ ladder: a fan of three rungs: flat-11 484ms
+     ✓ landing: flat-16 336ms
+     ✓ landing on the frame: 5501/mandatory/3455/way:m 337ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 542ms
+     ✓ past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written 305ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (31 tests) 2848ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 401ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 490ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 618ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 377ms
+ ✓ |kernel-tiny| test/insert/step3-5/q104.test.ts (14 tests) 2764ms
+   ✓ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     ✓ case (a) (unseeded NEAR #2, a-09 S14): no seat on F = 3's boundary within 2 · √2 · attractCm of the contact (13, 1218) — corridorUnion refused N-57 (2), nothing written 334ms
+     ✓ seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 401ms
+     ✓ seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 327ms
+     ✓ seed 14, draw 8 616: no seat on F = 0's boundary within 2 · √2 · attractCm of the contact (3988, 1933) — corridorUnion refused N-57 (2), nothing written 316ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1919.3 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel-tiny| test/insert/step3-5/insertChain.test.ts (18 tests) 4526ms
+   ✓ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 452ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3944ms
+ ✓ |kernel-tiny| test/insert/step3-5/promote.test.ts (9 tests) 223ms
+ ✓ |kernel-tiny| test/insert/step3-5/ownPoint.test.ts (28 tests) 41766ms
+   ✓ S21 (28)
+     ✓ the ring of Q236: 351 and 287 points, each crossed: the ring is as inserted alone 41168ms
+ ✓ |kernel-tiny| test/insert/step3-5/gates.test.ts (23 tests) 3774ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 369ms
+     ✓ ladder: a fan of three rungs: flat-11 502ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 367ms
+
+ Test Files  12 passed (12)
+      Tests  246 passed (246)
+   Start at  13:10:59
+   Duration  126.26s (tests 93%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-024.json

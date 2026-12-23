@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 15114ms
+   ✓ renumberSlots(plat, seed): the same arena under other slot numbers (9)
+     ✓ permutes every slot table (vertex, pair, face per level, role row), moving slots (vertices, pairs, faces of some level), and leaves the original unchanged 350ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 9438ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 1241ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 890ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 1144ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 815ms
+   ✓ the record's canonical orders and the kernel's tie-breaks, met by renumbering (hardening round S1, N-2, N-3) (2)
+     ✓ a batch listing two promoted vertices, two demoted edges, several role keys: each list as the record keeps it, identical on every renumbered arena 358ms
+ ✓ |testkit| test/determinism/permute.test.ts (10 tests) 15805ms
+   ✓ the bar: op permutation on every declared-form fixture of M0-a-06 and M0-a-07 gives identical results (6)
+     ✓ M0-a-06's batch fixtures (sequences.json): every declared batch, reversed and in 8 random orders 842ms
+     ✓ crowded ends (attraction, the order-sensitive rule): six declared batches of 6 – 16 chains, 24 orders each 2587ms
+     ✓ M0-a-07's partitioners as declared ops: splitFace, radialSplit, ringBand, claimSubFace; mergeFaces with splitFace 578ms
+     ✓ M0-a-07's inline declared fixture (claim.test: pinVertices + splitFace) and its other ops declared: connectHole, absorbSliver (hardening round S1, N-6) 881ms
+     ✓ the constructive set in the declared form: each case's run of same-level insertions one declared batch, reversed and in 8 random orders (hardening round S1, N-7) 10425ms
+ ✓ |testkit| test/determinism/print.test.ts (6 tests) 382ms
+ ✓ |testkit| test/determinism/permute-control.test.ts (4 tests) 2146ms
+   ✓ permutationCompare reports a declared batch whose result follows the order its ops were issued in (4)
+     ✓ the true kernel (canonical order): the crowded declared batches are identical under every permutation 1368ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 5307ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 905ms
+     ✓ class/F-WORK/zero-area 841ms
+     ✓ class/F-WORK/self-touching 1219ms
+     ✓ class/F-WORK/collinear 671ms
+     ✓ class/F-WORK/coincident 623ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 38364ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 1067ms
+     ✓ cell/river×frame 700ms
+     ✓ cell/bridge×frame 29029ms
+     ✓ cell/wall×frame 7558ms
+
+ Test Files  6 passed (6)
+      Tests  61 passed (61)
+   Start at  14:50:50
+   Duration  91.61s (tests 85%, transform 9%, import 6%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-076.json

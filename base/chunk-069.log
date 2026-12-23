@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 472ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 125ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2544ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1547ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 414ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 360ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 196ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 928ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 466ms
+
+ Test Files  6 passed (6)
+      Tests  62 passed (62)
+   Start at  14:48:31
+   Duration  11.07s (tests 46%, transform 29%, import 23%, setup 3%)
+
+  Transform  |site| transforming modules took 2.90s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-069.json

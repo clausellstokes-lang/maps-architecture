@@ -1,0 +1,114 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/tx/cuts.test.ts (31 tests) 3914ms
+   ✓ S11 line 6: a stretch cut at a vertex finer than its chain (21)
+     ✓ property: chains of L1 to L3 along one line, any stretch between two vertices of a chain rekeyed: no writer throws 2470ms
+   ✓ S11 line 8: a part whose chain order turns round keeps what every edge reads (7)
+     ✓ property: open chains and rings cut anywhere, step and linear, one or two knots a vertex: no sample inside a kept edge changes 1027ms
+ ✓ |kernel| test/tx/clauses.test.ts (16 tests) 172ms
+stdout | test/tx/cost.test.ts > S9 line 5 (d): an op frame's undo log does not grow with the arena (the size pin) > the corner block's kerb read and its bent splitFace at k = 2, 4, 8, 12: no replacement, the column and index entries within ±10 % of k = 2
+size pin:
+k 2: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 4: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 8: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+k 12: read {"undos":1,"column":750,"replacement":0,"index":58} split {"undos":1,"column":146,"replacement":0,"index":12}
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs > every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 160
+bar (6): 249 commits, the worst undo-log entries per touched face 124.0 (≤ 160)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), default: 4016 commits, the worst undo-log entries per touched face 182.0 (≤ 190)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), along: 4195 commits, the worst undo-log entries per touched face 182.0 (≤ 190)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), heavy: 3536 commits, the worst undo-log entries per touched face 183.0 (≤ 190)
+
+ ✓ |kernel| test/tx/cost.test.ts (6 tests) 13662ms
+   ✓ §13.2 batch cost: a count that grows with the arena fails (1)
+     ✓ a lane across the corner block, then its removal: the same work and counts at k = 2, 4, 8, 12 525ms
+   ✓ §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs (1)
+     ✓ every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 160 480ms
+   ✓ §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants (3)
+     ✓ default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4635ms
+     ✓ along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4783ms
+     ✓ heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 190 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 2945ms
+ ❯ |kernel| test/tx/chains.test.ts (4 tests | 1 failed) 67ms
+   ❯ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ the pool holds every source: hand-built arenas in six orders, the fixture sequences, 24 fuzz arenas with their chains 2ms
+     ✓ every keyed chain of every arena of the pool, and every arena's whole edge set, gives one answer from the three 22ms
+     × property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 9ms
+     ✓ L10: the property is seeded — two runs draw the same cases (a tally read off a run is the run's, not noise) 30ms
+ ✓ |kernel| test/skeleton/validator.test.ts (12 tests) 31ms
+ ✓ |kernel| test/skeleton/worklimit.test.ts (6 tests) 2594ms
+   ✓ the work limit: 4 · (n + r) + 64 events (§3.8, F-WORK) (6)
+     ✓ inputs built for many events stay inside the law: combs of reflex teeth and holed polygons 2571ms
+ ✓ |kernel-tiny| test/tx/cuts.test.ts (31 tests) 4570ms
+   ✓ S11 line 6: a stretch cut at a vertex finer than its chain (21)
+     ✓ property: chains of L1 to L3 along one line, any stretch between two vertices of a chain rekeyed: no writer throws 2790ms
+   ✓ S11 line 8: a part whose chain order turns round keeps what every edge reads (7)
+     ✓ property: open chains and rings cut anywhere, step and linear, one or two knots a vertex: no sample inside a kept edge changes 1278ms
+ ✓ |kernel-tiny| test/tx/clauses.test.ts (16 tests) 238ms
+stdout | test/tx/cost.test.ts > §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs > every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 280 — REPORTED: 160 is exceeded in the tiny-tables mode (worst 169), N-s9-2
+bar (6): 249 commits, the worst undo-log entries per touched face 169.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), default: 4016 commits, the worst undo-log entries per touched face 244.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), along: 4195 commits, the worst undo-log entries per touched face 264.0 (≤ 280)
+
+stdout | test/tx/cost.test.ts > §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants > heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2)
+bar (6), heavy: 3536 commits, the worst undo-log entries per touched face 269.0 (≤ 280)
+
+ ✓ |kernel-tiny| test/tx/cost.test.ts (6 tests | 1 skipped) 14819ms
+   ✓ §13.2 batch cost: a count that grows with the arena fails (1)
+     ✓ a lane across the corner block, then its removal: the same work and counts at k = 2, 4, 8, 12 661ms
+   ✓ §13.2 batch cost: work and counts within a constant × touched faces on the fuzz runs (1)
+     ✓ every committed record of 24 fuzz runs: work and each count ≤ 160 × max(1, touched faces); the undo log (S9 bar (6)) ≤ 280 — REPORTED: 160 is exceeded in the tiny-tables mode (worst 169), N-s9-2 688ms
+   ✓ §13.2 batch cost on the wide families (N-9): the worst cases quoted with the constants (3)
+     ✓ default: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 5834ms
+     ✓ along: seeds 1 – 400, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 4372ms
+     ✓ heavy: seeds 1 – 270, work ≤ 200 and each count ≤ 10 per touched face; the undo log ≤ 280 (S9 bar (6) — REPORTED: above 160 on the wide families, N-s9-2) 3258ms
+ ❯ |kernel-tiny| test/tx/chains.test.ts (4 tests | 1 failed) 73ms
+   ❯ T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) (4)
+     ✓ the pool holds every source: hand-built arenas in six orders, the fixture sequences, 24 fuzz arenas with their chains 2ms
+     ✓ every keyed chain of every arena of the pool, and every arena's whole edge set, gives one answer from the three 25ms
+     × property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three 8ms
+     ✓ L10: the property is seeded — two runs draw the same cases (a tally read off a run is the run's, not noise) 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/tx/chains.test.ts > T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) > property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three
+AssertionError: expected 0 to be greater than 0
+ ❯ test/tx/chains.test.ts:228:23
+    226|     expect(seen.open).toBeGreaterThan(0);
+    227|     expect(seen.ring).toBeGreaterThan(0);
+    228|     expect(seen.loop).toBeGreaterThan(0);
+       |                       ^
+    229|   }, 600_000);
+    230|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel-tiny| test/tx/chains.test.ts > T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction's walk (C-0146 (5)) > property: any pair subset of a pool arena (repeats and listing order aside) gives one answer from the three
+AssertionError: expected 0 to be greater than 0
+ ❯ test/tx/chains.test.ts:228:23
+    226|     expect(seen.open).toBeGreaterThan(0);
+    227|     expect(seen.ring).toBeGreaterThan(0);
+    228|     expect(seen.loop).toBeGreaterThan(0);
+       |                       ^
+    229|   }, 600_000);
+    230|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  2 failed | 129 passed | 1 skipped (132)
+   Start at  14:13:28
+   Duration  49.71s (tests 83%, transform 9%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-034.json

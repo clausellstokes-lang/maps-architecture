@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |testkit| test/fuzz/shapes.test.ts (33 tests) 524ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 51ms
+
+§13.1 (1) random input classes — coverage of the fuzz generators (M0-k-01)
+class             | shape   | arbitrary                                      | drawn | hits | share | floor | verdict
+------------------|---------|------------------------------------------------|-------|------|-------|-------|--------
+concave           | polygon | arb.polygon()                                  | 200   | 158  | 0.790 | 0.60  | pass   
+concave           | chain   | arb.chain()                                    | 200   | 148  | 0.740 | 0.50  | pass   
+holed             | polygon | arb.holedPolygon()                             | 200   | 200  | 1.000 | 1.00  | pass   
+holed             | chain   | — (a chain bounds no area, so it has no holes) | —     | —    | —     | —     | n/a    
+thin              | polygon | arb.thin()                                     | 200   | 200  | 1.000 | 1.00  | pass   
+thin              | chain   | arb.thin({ shape: 'chain' })                   | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | polygon | arb.nearCollinear()                            | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | chain   | arb.nearCollinear({ shape: 'chain' })          | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | polygon | arb.selfTouching()                             | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | chain   | arb.selfTouching({ shape: 'chain' })           | 200   | 200  | 1.000 | 1.00  | pass   
+snapped           | polygon | arb.regularSnapped()                           | 200   | 186  | 0.930 | 0.90  | pass   
+snapped           | chain   | arb.regularSnapped({ shape: 'chain' })         | 200   | 187  | 0.935 | 0.90  | pass   
+duplicated-vertex | polygon | arb.duplicated()                               | 200   | 200  | 1.000 | 1.00  | pass   
+duplicated-vertex | chain   | arb.duplicated({ shape: 'chain' })             | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | polygon | arb.large()                                    | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | chain   | arb.large({ shape: 'chain' })                  | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | polygon | arb.zeroArea()                                 | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | chain   | arb.zeroArea({ shape: 'chain' })               | 200   | 200  | 1.000 | 1.00  | pass   
+
+ ✓ |testkit| test/fuzz/coverage.test.ts (11 tests) 153ms
+ ✓ |testkit| test/edge/standing.test.ts (10 tests) 9632ms
+   ✓ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     ✓ EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 2629ms
+     ✓ EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 2041ms
+     ✓ EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 1723ms
+     ✓ cell/bridge×frame at seed 430280188 (no crossing site beyond the frame) 3222ms
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 34ms
+ ✓ |testkit| test/fuzz/lattice.test.ts (79 tests) 34922ms
+   ✓ shrinking terminates on every arbitrary, at a value it could have drawn (39)
+     ✓ arb.large() 361ms
+     ✓ arb.large({ shape: 'chain' }) 34247ms
+
+ Test Files  6 passed (6)
+      Tests  151 passed (151)
+   Start at  13:47:25
+   Duration  55.99s (tests 82%, transform 10%, import 8%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-080.json

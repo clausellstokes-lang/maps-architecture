@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/warp/fixtures.test.ts (48 tests) 684ms
+ ✓ |kernel| test/warp/simplify-oracle.test.ts (9 tests) 5483ms
+   ✓ simplify equals its plain form on families of chains (3)
+     ✓ walks of up to 40 points, open and closed, with obstacles and pins 946ms
+     ✓ walks on a few lattice points: repeated points, folds, touches, and ties of area at every step 956ms
+   ✓ simplify equals its plain form, case by case (6)
+     ✓ a ring of 2 000 vertices among 5 000 obstacle vertices, with under a hundredth of the exact tests 3443ms
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 156ms
+ ✓ |kernel| test/warp/bfuzz.test.ts (3 tests) 6679ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (3)
+     ✓ 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 6638ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 144ms
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 81ms
+
+ Test Files  6 passed (6)
+      Tests  92 passed (92)
+   Start at  15:15:10
+   Duration  17.83s (tests 78%, transform 14%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-036.json

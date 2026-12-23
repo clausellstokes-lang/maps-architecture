@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 2023ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 442ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2837ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 390ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1513ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 4935ms
+   ✓ every M0 case's generator, 1000 draws (139)
+     ✓ limit/cap-rebuild-threshold yields lattice input snap accepts, its witness holding 472ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 126ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 52ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 555ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 495ms
+
+ Test Files  6 passed (6)
+      Tests  428 passed (428)
+   Start at  13:44:40
+   Duration  22.32s (tests 49%, transform 33%, import 17%, setup 1%)
+
+  Transform  |site| transforming modules took 2.12s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 4.95s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-072.json

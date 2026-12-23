@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (46 tests) 568ms
+stdout | test/faces/netLand.test.ts > LINE 2: the net and the insertion speak of the same cuts > PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings
+netLand: [["E_HOLE_CONTACT",2],["E_KEPT",1],["E_NOT_TWO_CROSSINGS",958],["built",99],["cuts",1188],["join",38],["keeper",189],["kept",115],["ok",227],["same",1188]]
+
+ ✓ |kernel| test/faces/netLand.test.ts (46 tests) 2725ms
+   ✓ LINE 2: the net and the insertion speak of the same cuts (1)
+     ✓ PLAT_FUZZ_RUNS cuts on fuzz faces: the same refusal, or the same vertices and rings 1929ms
+   ✓ (b) on an edge it is placed by the placement rule (4)
+     ✓ on a coarser edge already split, it is placed on the run's own route 310ms
+stdout | test/faces/net.test.ts > LINE 1: the net holds what the arena holds > on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit
+net: 99 readings, 218 faces, 70 with a hole, 50 on a coarser star; 15 hold 20 vertices on no ring
+
+stdout | test/faces/net.test.ts > LINE 1: cuts taken back leave the net a fresh one > PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched
+net: 1080 sequences, 1325 cuts made and undone, at most 6 deep
+
+ ✓ |kernel| test/faces/net.test.ts (8 tests) 3832ms
+   ✓ LINE 1: the net holds what the arena holds (2)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces with holes and spurs, the arena untouched bit for bit 1745ms
+     ✓ the same content in other slots is the same net 312ms
+   ✓ LINE 1: cuts taken back leave the net a fresh one (1)
+     ✓ PLAT_FUZZ_RUNS random sequences of cuts, all undone, field for field; the arena untouched 1745ms
+stdout | test/faces/netRecord.test.ts > LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one > on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times
+netRecord: {"records":110,"cuts":801,"joins":64,"splits":795,"twice":58,"shared":66,"uncut":12,"rows":495,"coarse":44,"wanted":71,"most":18}
+
+ ✓ |kernel| test/faces/netRecord.test.ts (11 tests) 5347ms
+   ✓ LINE 3: the record of a net's cuts, loaded, is the same cuts made one by one (1)
+     ✓ on PLAT_FUZZ_RUNS / 10 fuzz faces cut 1 to 20 times 5176ms
+ ✓ |kernel| test/faces/merge.test.ts (23 tests) 252ms
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1468ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1299ms
+
+ Test Files  6 passed (6)
+      Tests  140 passed (140)
+   Start at  15:09:22
+   Duration  18.38s (tests 81%, transform 10%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-012.json

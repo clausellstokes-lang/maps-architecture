@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 570ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 15483ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 4640ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 831ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 4812ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 4757ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 141ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 70530ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 7928ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 13137ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 23237ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 5626ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 7676ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 5115ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 7721ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 14033ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 14016ms
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  98 passed (98)
+   Start at  14:44:33
+   Duration  108.62s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-061.json

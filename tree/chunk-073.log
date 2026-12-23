@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2168ms
+   ✓ the fixtures insertion could erase survive their insertion prefix on M0-a-04 / 05's insertChain (6)
+     ✓ move/warp-kerb-near-vertex: the named geometry stands at the fixture’s step 331ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 912ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 646ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1596ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 504ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 781ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 524ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1202ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 476ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 719ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1829ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1515ms
+
+ Test Files  6 passed (6)
+      Tests  193 passed (193)
+   Start at  13:44:50
+   Duration  19.38s (tests 44%, transform 31%, import 23%, setup 1%)
+
+  Transform  |testkit| transforming modules took 5.69s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-073.json

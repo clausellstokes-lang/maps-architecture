@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/rng/rng.test.ts (16 tests) 1150ms
+   ✓ Rng.stream: one derivation, one stream per key, continued (8)
+     ✓ finds every stream again across the shared buckets 10⁵ entities fall into naturally 808ms
+ ✓ |kernel| test/rng/no-string.test.ts (7 tests) 743ms
+   ✓ the mixer: no string reaches it (§6.1, §14) (5)
+     ✓ compiles cleanly for the checker that reads it 303ms
+     ✓ finds a planted string in a mixer-shaped source (the scan can fail) 408ms
+ ✓ |kernel| test/rng/stream.test.ts (26 tests) 216ms
+ ✓ |kernel| test/rng/registry.test.ts (24 tests) 109ms
+ ✓ |kernel| test/skeleton/contract.test.ts (18 tests) 46ms
+ ✓ |kernel| test/scaffold/smoke.test.ts (2 tests) 13ms
+
+ Test Files  6 passed (6)
+      Tests  93 passed (93)
+   Start at  15:13:14
+   Duration  6.94s (tests 38%, transform 36%, import 21%, setup 4%, worker 1%)
+
+  Transform  |kernel| transforming modules took 2.15s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-028.json

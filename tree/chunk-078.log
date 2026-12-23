@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |testkit| test/edge/handling.test.ts (8 tests) 893ms
+   ✓ the six rolled-back cells (C-0278 (1)'s residue cells; C-0342 (1), (4)) (1)
+     ✓ S1, S3 and S5a × zero-area and collinear are pinned refused-safe with their codes, rolledBack, under a KI line naming the rollback; no cell allows a residue 883ms
+ ✓ |testkit| test/edge/ep01-s6-s8.test.ts (11 tests) 57463ms
+   ✓ EP-01 at S6 and S8 (B-EDGE, PLAT_EDGE_SEEDS = 10) (11)
+     ✓ EP-01/S6/zero-length 10848ms
+     ✓ EP-01/S6/zero-area 17432ms
+     ✓ EP-01/S6/self-touching 9119ms
+     ✓ EP-01/S6/collinear 7277ms
+     ✓ EP-01/S6/coincident 8518ms
+     ✓ EP-01/S8/zero-length 796ms
+     ✓ EP-01/S8/zero-area 1071ms
+     ✓ EP-01/S8/self-touching 912ms
+     ✓ EP-01/S8/collinear 908ms
+     ✓ EP-01/S8/coincident 572ms
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 45068ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 10195ms
+     ✓ EP-01/S5a/zero-area 9624ms
+     ✓ EP-01/S5a/self-touching 8954ms
+     ✓ EP-01/S5a/collinear 10154ms
+     ✓ EP-01/S5a/coincident 6134ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 76310ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 22496ms
+     ✓ EP-01/S5b/zero-area 10066ms
+     ✓ EP-01/S5b/self-touching 22261ms
+     ✓ EP-01/S5b/collinear 11550ms
+     ✓ EP-01/S5b/coincident 9932ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 54638ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 13143ms
+     ✓ EP-01/S5c/zero-area 11162ms
+     ✓ EP-01/S5c/self-touching 11267ms
+     ✓ EP-01/S5c/collinear 9683ms
+     ✓ EP-01/S5c/coincident 9376ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 107811ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 23292ms
+     ✓ EP-01/S5d/zero-area 20945ms
+     ✓ EP-01/S5d/self-touching 20774ms
+     ✓ EP-01/S5d/collinear 20867ms
+     ✓ EP-01/S5d/coincident 21925ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  13:45:59
+   Duration  351.67s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-078.json

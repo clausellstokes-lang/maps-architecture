@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 24099ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 23140ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 745ms
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 84ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 48662ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 1046ms
+     ✓ EP-01/S1/zero-area 538ms
+     ✓ EP-01/S1/self-touching 3144ms
+     ✓ EP-01/S1/collinear 582ms
+     ✓ EP-01/S1/coincident 448ms
+     ✓ EP-01/S3/zero-length 5445ms
+     ✓ EP-01/S3/zero-area 4985ms
+     ✓ EP-01/S3/self-touching 4735ms
+     ✓ EP-01/S3/collinear 4602ms
+     ✓ EP-01/S3/coincident 4164ms
+     ✓ EP-01/S4/zero-length 4050ms
+     ✓ EP-01/S4/zero-area 3567ms
+     ✓ EP-01/S4/self-touching 3759ms
+     ✓ EP-01/S4/collinear 3648ms
+     ✓ EP-01/S4/coincident 3931ms
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 64398ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 14051ms
+     ✓ EP-01/S5a/zero-area 13943ms
+     ✓ EP-01/S5a/self-touching 13001ms
+     ✓ EP-01/S5a/collinear 13519ms
+     ✓ EP-01/S5a/coincident 9876ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 92901ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 26887ms
+     ✓ EP-01/S5b/zero-area 13181ms
+     ✓ EP-01/S5b/self-touching 26276ms
+     ✓ EP-01/S5b/collinear 13151ms
+     ✓ EP-01/S5b/coincident 13395ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 71500ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 15793ms
+     ✓ EP-01/S5c/zero-area 13824ms
+     ✓ EP-01/S5c/self-touching 14121ms
+     ✓ EP-01/S5c/collinear 14228ms
+     ✓ EP-01/S5c/coincident 13527ms
+
+ Test Files  6 passed (6)
+      Tests  55 passed (55)
+   Start at  14:51:01
+   Duration  315.45s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-077.json

@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 1165ms
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (31 tests) 3313ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 422ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 590ms
+     ✓ split-route (constructive, pass 2, 6 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 302ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 745ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 336ms
+ ✓ |kernel| test/insert/step3-5/q104.test.ts (14 tests) 3016ms
+   ✓ the end rule W stays on the edge it meets and replaces only a free spot (C-0456 (1)) (2)
+     ✓ the widened family's network at 20261011 (a dead end round (400, 402)): kerb(F) read on every face, corridorUnion commits — healthy, tiling, no spur, every closing by kerb(F) 332ms
+   ✓ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     ✓ seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 395ms
+     ✓ seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 346ms
+     ✓ seed 14, draw 8 616: no seat on F = 0's boundary within 2 · √2 · attractCm of the contact (3988, 1933) — corridorUnion refused N-57 (2), nothing written 372ms
+     ✓ Q58's partner, seed 20261011 draw 1 524: no seat on F = 1's boundary within the bound of (3 044, 3 977) — kerb(F), refused UNLAID_DEEP before round S18, reads its bands; the arena as it was 367ms
+ ✓ |kernel| test/insert/step3-5/promote.test.ts (9 tests) 271ms
+ ✓ |kernel| test/insert/step3-5/ownPoint.test.ts (28 tests) 46256ms
+   ✓ S21 (28)
+     ✓ the ring of Q236: 351 and 287 points, each crossed: the ring is as inserted alone 45654ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 672ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 303ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (57 tests) 1114ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (31 tests) 3479ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 412ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 571ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 807ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 443ms
+ ✓ |kernel-tiny| test/insert/step3-5/q104.test.ts (14 tests) 3022ms
+   ✓ the end rule W stays on the edge it meets and replaces only a free spot (C-0456 (1)) (2)
+     ✓ the widened family's network at 20261011 (a dead end round (400, 402)): kerb(F) read on every face, corridorUnion commits — healthy, tiling, no spur, every closing by kerb(F) 414ms
+   ✓ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     ✓ case (a) (unseeded NEAR #2, a-09 S14): no seat on F = 3's boundary within 2 · √2 · attractCm of the contact (13, 1218) — corridorUnion refused N-57 (2), nothing written 398ms
+     ✓ seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 483ms
+     ✓ seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 408ms
+ ✓ |kernel-tiny| test/insert/step3-5/promote.test.ts (9 tests) 237ms
+ ✓ |kernel-tiny| test/insert/step3-5/ownPoint.test.ts (28 tests) 47491ms
+   ✓ S21 (28)
+     ✓ the ring of Q236: 351 and 287 points, each crossed: the ring is as inserted alone 46809ms
+ ✓ |kernel-tiny| test/insert/step3-5/register.test.ts (5 tests) 857ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 333ms
+
+ Test Files  12 passed (12)
+      Tests  288 passed (288)
+   Start at  15:10:29
+   Duration  120.21s (tests 94%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-021.json

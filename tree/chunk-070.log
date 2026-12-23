@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |site| test/water/crossings.test.ts (12 tests) 119ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 551ms
+   ✓ §4.2 S1 (8): water faces with shore and bank edges; land components by flood fill (7)
+     ✓ note 4: a part holding no course point deep inside it is seeded from an interior point; a part with no point 1 m inside is dropped and reported, never silent 399ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 16325ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 406ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 409ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 15046ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 2124ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 1310ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 353ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 81022ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 17444ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 63574ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 218ms
+
+ Test Files  6 passed (6)
+      Tests  48 passed (48)
+   Start at  13:43:02
+   Duration  106.74s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-070.json

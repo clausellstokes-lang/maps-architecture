@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/geom/hex-lattice.test.ts (11 tests) 1154ms
+   ✓ hexLattice (§3.4, §4.3) (7)
+     ✓ the asserts fire on bad cells: spacing below minEdge, jitter at or above half the spacing, negative or not finite 361ms
+     ✓ is a function of the region, the cells and the stream key; random regions keep every property 395ms
+ ✓ |kernel| test/geom/hull-obb.test.ts (9 tests) 609ms
+ ✓ |kernel| test/geom/path.test.ts (5 tests) 398ms
+ ✓ |kernel| test/geom/curves.test.ts (7 tests) 206ms
+ ✓ |kernel| test/geom/lir.test.ts (7 tests) 1522ms
+   ✓ lir (§3.1, §3.4, §13.1) (7)
+     ✓ the convex path finds the general slabs' rectangle on convex rings (the same slab, the same area to 10⁻⁹) 428ms
+     ✓ LIR inside the face: on random simple rings, the rectangle lies strictly inside and has positive extents 917ms
+ ✓ |kernel| test/geom/dmath-only.test.ts (2 tests) 8ms
+
+ Test Files  6 passed (6)
+      Tests  41 passed (41)
+   Start at  14:10:32
+   Duration  7.62s (tests 58%, transform 25%, import 13%, setup 4%)
+
+    Isolate  6 workers spawned · ~140ms startup each (spawn + environment, per file)
+             at least ~702ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-018.json

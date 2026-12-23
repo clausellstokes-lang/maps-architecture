@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/noise/fbm.test.ts (13 tests) 700ms
+   ✓ fbm, its octaves and its batch forms (5)
+     ✓ fbmRow and octaveRow equal the single calls to the bit 314ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 19ms
+ ✓ |kernel| test/num/bfuzz.test.ts (9 tests) 110ms
+ ✓ |kernel| test/medial/dual.test.ts (6 tests) 114ms
+ ✓ |kernel| test/num/area2.test.ts (5 tests) 186ms
+ ✓ |kernel| test/noise/adapter.test.ts (5 tests) 436ms
+   ✓ the simplex-noise adapter (§14: one adapter file; C-0065) (5)
+     ✓ takes values in [−1, 1] and is 0 on the lattice corners (simplex noise's own property) 341ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  15:12:51
+   Duration  6.03s (transform 38%, tests 30%, import 27%, setup 4%, worker 1%)
+
+    Isolate  6 workers spawned · ~130ms startup each (spawn + environment, per file)
+             at least ~649ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-025.json

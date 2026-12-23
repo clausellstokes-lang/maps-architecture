@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |model| test/identity/mint.test.ts (25 tests) 53ms
+ ✓ |model| test/match/assign.test.ts (17 tests) 322ms
+ ✓ |model| test/match/carry.test.ts (4 tests) 301ms
+ ✓ |model| test/identity/address.test.ts (9 tests) 24ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 19ms
+ ✓ |model| test/identity/city.test.ts (3 tests) 3355ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 1810ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1508ms
+
+ Test Files  6 passed (6)
+      Tests  70 passed (70)
+   Start at  14:47:53
+   Duration  9.04s (tests 49%, transform 28%, import 19%, setup 3%)
+
+  Transform  |model| transforming modules took 2.34s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-065.json

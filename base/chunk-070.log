@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |site| test/water/outfalls-rows.test.ts (8 tests) 8669ms
+   ✓ a body's cells by rows give the outfalls the reading of every side gives: hand-built water (5)
+     ✓ a square whose four sides pass through centres: a centre on a side is land 353ms
+     ✓ a square with a square hole, a diamond with a diamond hole: every vertex on a centre, centres level with each 335ms
+     ✓ two bodies one over the other: the first in body order holds the cells both cover 382ms
+     ✓ a body no centre lies in, one off the grid, one of two parts, and none at all 441ms
+     ✓ rings drawn on the half-cell lattice, crossing themselves or not 1694ms
+   ✓ the river fixtures' outfalls (3)
+     ✓ seed 1, rolling: the same list, no centre read against every side 306ms
+     ✓ seed 2, rolling: the same list, no centre read against every side 1275ms
+     ✓ seed 5, hilly: the same list, no centre read against every side 3876ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 490ms
+   ✓ §4.2 S1 (8): water faces with shore and bank edges; land components by flood fill (7)
+     ✓ note 4: a part holding no course point deep inside it is seeded from an interior point; a part with no point 1 m inside is dropped and reported, never silent 360ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 17784ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 455ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 450ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 16407ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 89614ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 18715ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 70896ms
+ ✓ |site| test/water/one-door.test.ts (2 tests) 2490ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 2289ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  30 passed (30)
+   Start at  14:48:43
+   Duration  125.99s (tests 95%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-070.json

@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+stdout | test/oracles/report.test.ts > the comparison harness reports both shares and the draw count > end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation
+oracles/report: {"unattractedDrawMin":100000,"ops":{"buffer":{"draws":500,"unattracted":341,"attracted":159,"unattractedPass":341,"attractedPass":39,"unattractedShare":0.682,"attractedShare":0.318,"failures":{"invalid":120},"refusals":{},"unjudged":0},"difference":{"draws":507,"unattracted":320,"attracted":187,"unattractedPass":320,"attractedPass":87,"unattractedShare":0.631163708086785,"attractedShare":0.368836291913215,"failures":{"invalid":100},"refusals":{},"unjudged":0},"intersection":{"draws":504,"unattracted":352,"attracted":152,"unattractedPass":352,"attractedPass":61,"unattractedShare":0.6984126984126984,"attractedShare":0.30158730158730157,"failures":{"invalid":91},"refusals":{},"unjudged":0},"union":{"draws":493,"unattracted":329,"attracted":164,"unattractedPass":329,"attractedPass":76,"unattractedShare":0.6673427991886409,"attractedShare":0.332657200811359,"failures":{"invalid":88},"refusals":{},"unjudged":0},"xor":{"draws":496,"unattracted":328,"attracted":168,"unattractedPass":328,"attractedPass":38,"unattractedShare":0.6612903225806451,"attractedShare":0.3387096774193548,"failures":{"invalid":130},"refusals":{},"unjudged":0}}}
+
+ ✓ |testkit| test/oracles/report.test.ts (5 tests) 18903ms
+   ✓ the comparison harness reports both shares and the draw count (5)
+     ✓ end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation 18811ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 317ms
+ ✓ |testkit| test/oracles/regression.test.ts (11 tests) 115ms
+ ✓ |testkit| test/oracles/isolation.test.ts (13 tests) 215ms
+ ✓ |testkit| test/oracles/rings.test.ts (10 tests) 450ms
+   ✓ the face count after snapping (§3.7) (4)
+     ✓ agrees with the loop count on simple rings 398ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 37ms
+
+ Test Files  6 passed (6)
+      Tests  52 passed (52)
+   Start at  15:03:47
+   Duration  25.30s (tests 82%, transform 10%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-089.json

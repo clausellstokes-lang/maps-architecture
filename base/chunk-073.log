@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 2989ms
+   ✓ the fixtures insertion could erase survive their insertion prefix on M0-a-04 / 05's insertChain (6)
+     ✓ move/warp-kerb-near-vertex: the named geometry stands at the fixture’s step 384ms
+     ✓ remove/promotion-near-finer-vertex: the named geometry stands at the fixture’s step 331ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 702ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 617ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 1238ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ plans each browser leg blocked, naming the absent executable inside the empty cache 399ms
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 830ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1839ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1515ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 9ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1943ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 705ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 1235ms
+
+ Test Files  6 passed (6)
+      Tests  159 passed (159)
+   Start at  14:50:18
+   Duration  20.83s (tests 44%, transform 31%, import 23%, setup 1%)
+
+  Transform  |testkit| transforming modules took 6.20s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-073.json

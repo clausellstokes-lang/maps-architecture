@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 77405ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 2712ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 58049ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 4553ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 807ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 10197ms
+ ✓ |kernel| test/io/roundtrip.test.ts (13 tests) 8404ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1897ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 1104ms
+     ✓ a load gives each face record its key's half-edge as `outer` (and each hole entry its ring key's), and each vertex as `out` its first outgoing half-edge counter-clockwise from +x (C-0207 (5); checks/M0-a-15-notes.md note 2) 446ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2989ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1876ms
+ ✓ |kernel| test/medial/delaunay.test.ts (7 tests) 755ms
+   ✓ delaunay(points) — the adapter of delaunator 5.1.0 (§3.1) (7)
+     ✓ returns a valid Delaunay triangulation: counter-clockwise triangles, involutive half-edges, empty circumcircles 624ms
+ ✓ |kernel| test/io/digests.test.ts (2 tests) 1056ms
+   ✓ the loaded arena's per-level route digests (§3.9, M0-d-04) (2)
+     ✓ equal the original's on every level, recomputed and maintained, over random arenas 994ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 93ms
+ ✓ |kernel| test/io/format.test.ts (4 tests) 80ms
+
+ Test Files  6 passed (6)
+      Tests  56 passed (56)
+   Start at  15:12:44
+   Duration  92.32s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-024.json

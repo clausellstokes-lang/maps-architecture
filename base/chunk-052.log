@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 51ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 40165ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 11119ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 10201ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 8732ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 10104ms
+ ✓ |layout| test/growth/s5cd/seeds.test.ts (3 tests) 22239ms
+   ✓ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     ✓ seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 8374ms
+     ✓ seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7221ms
+     ✓ seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 6641ms
+ ✓ |layout| test/growth/s5cd/locator.test.ts (8 tests) 33592ms
+   ✓ faceLocator equals pointLocate on the CITY fixture (2)
+     ✓ for every cell and its three neighbour points 29818ms
+     ✓ every vertex of level 1 or coarser lies on an edge of level 1 or coarser 3544ms
+ ✓ |layout| test/growth/s5cd/rim.test.ts (2 tests) 8032ms
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 99ms
+
+ Test Files  6 passed (6)
+      Tests  68 passed (68)
+   Start at  14:39:50
+   Duration  113.09s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-052.json

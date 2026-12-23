@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/geom/side-runs.test.ts (9 tests) 50ms
+ ✓ |kernel| test/geom/regular-fit.test.ts (7 tests) 639ms
+   ✓ regularFit — item 45 (§3.4, §13.1) (7)
+     ✓ every rotation of the vertex order and its reversal give identical targets, centre, radius and phase, bit for bit 360ms
+ ✓ |kernel| test/hash/murmur3.test.ts (11 tests) 41ms
+ ✓ |kernel| test/hash/lanes.test.ts (10 tests) 521ms
+   ✓ LaneWriter (§6.2, C-0132) (10)
+     ✓ incremental = one-shot on 10⁴ random lane streams 480ms
+ ✓ |kernel| test/hash/h32.test.ts (7 tests) 899ms
+   ✓ H32 (§13.6 (2)) (3)
+     ✓ is h1 of H128 over the UTF-8 bytes, a u32 884ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  46 passed (46)
+   Start at  14:10:34
+   Duration  7.31s (transform 36%, tests 34%, import 25%, setup 4%, worker 1%)
+
+  Transform  |kernel| transforming modules took 2.30s · 36% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-019.json

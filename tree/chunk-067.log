@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |model| test/stage/stage.test.ts (16 tests) 28ms
+ ✓ |model| test/match/way.test.ts (10 tests) 20ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 20ms
+ ✓ |model| test/records/records.test.ts (5 tests) 8ms
+ ✓ |model| test/types/dom.test.ts (3 tests) 714ms
+   ✓ @plat/model compiles without the DOM lib and without Node globals (3)
+     ✓ the control: with the DOM lib added the DOM names resolve (the probe tells the configurations apart) 450ms
+ ✓ |model| test/scaffold/smoke.test.ts (3 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  42 passed (42)
+   Start at  13:42:41
+   Duration  6.11s (transform 46%, import 34%, tests 15%, setup 4%, worker 1%)
+
+  Transform  |model| transforming modules took 2.48s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-067.json

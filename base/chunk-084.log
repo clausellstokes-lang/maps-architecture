@@ -1,0 +1,47 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 180293ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 179940ms
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 58638ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 7993ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 2963ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 3034ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 2386ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 5800ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 5147ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 5446ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 5304ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 5670ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 2691ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 5993ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 6200ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 6478ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 523ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 417ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 2166ms
+     ✓ wall/union-simplify — a gate on a second notch the re-offset would close over: the re-offset loses the gate, the union-simplify holds 2658ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 53651ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 21501ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 9846ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 11034ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 11264ms
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 83ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 134708ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 134705ms
+
+ Test Files  6 passed (6)
+      Tests  45 passed (45)
+   Start at  14:56:18
+   Duration  447.47s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-084.json

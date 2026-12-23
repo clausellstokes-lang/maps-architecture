@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/num/exact.test.ts (30 tests) 331ms
+ ✓ |kernel| test/num/equivalence.test.ts (25 tests) 2723ms
+   ✓ N-3: the crossing-number sites ≡ exact.ts's reading for each (open / closed / strict; even–odd / non-zero; lattice / doubled) (4)
+     ✓ on 3 000 small random ring sets against every lattice and doubled query of their box 1268ms
+     ✓ on the fuzz arenas: every level's face rings, alone and as one ring set, against vertices, doubled vertices and edge midpoints 617ms
+   ✓ N-4: every spelt constant holds its one home's value; every div is divScaled (3)
+     ✓ each site's constant equals its home's, or the site imports the name 382ms
+ ✓ |kernel| test/num/bfuzz.test.ts (9 tests) 19ms
+ ✓ |kernel| test/num/frame.test.ts (5 tests) 11ms
+ ✓ |kernel| test/num/area2.test.ts (5 tests) 139ms
+ ✓ |kernel| test/num/direction.test.ts (7 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  81 passed (81)
+   Start at  13:12:34
+   Duration  9.34s (tests 38%, import 36%, transform 24%, setup 2%)
+
+     Import  |kernel| 183 modules were evaluated 381 times · 3.05s total, 36% of tracked time
+             ~1.59s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-029.json

@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/crosshost/production.test.ts (5 tests) 4910ms
+   ✓ the cross-host bundler's production option (hardening round S2) (5)
+     ✓ (a) the production bundles hold no free PLAT_DEBUG_BUILD; the default bundles do 503ms
+     ✓ (a) the browser bundle observes its build: DEBUG_BUILD false in production, true by default 449ms
+     ✓ (a) every Node leg run here observes its build through the runner's bundles option, workers off and on 744ms
+     ✓ (b) the default call is byte-identical to the before image (no option, {}, { production: false }) 2181ms
+     ✓ (c) the production call is the before image plus the define PLAT_DEBUG_BUILD=false and nothing else 1030ms
+ ✓ |testkit| test/crosshost/kat-anchor.test.ts (8 tests) 4486ms
+   ✓ the known-answer stages digest computed values, not the expected columns (8)
+     ✓ dmath.kat: every expected value altered leaves the digest unchanged and moves the expected-column digest 434ms
+     ✓ xoshiro.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 421ms
+     ✓ dmath.kat: each of its vector files altered alone, every line of it, leaves the digest unchanged 1559ms
+     ✓ on every Node leg here, workers off and on: the altered inputs give the clean cells, which differ from the altered expected digests 1775ms
+crosshost kernel: node-arm64/off:blocked node-arm64/on:blocked node-x64-rosetta/off:ran node-x64-rosetta/on:ran chromium/off:blocked chromium/on:blocked firefox/off:blocked firefox/on:blocked webkit/off:blocked webkit/on:blocked → incomplete
+ ✓ |testkit| test/crosshost/legs.test.ts (7 tests) 4838ms
+   ✓ the five legs × workers on / off on the kernel fixtures (7)
+     ✓ the runner's own Node (vitest's, in process) gives the same cells as the legs 1046ms
+ ✓ |testkit| test/crosshost/plans.test.ts (6 tests) 7ms
+ ✓ |testkit| test/crosshost/planted.test.ts (2 tests) 895ms
+   ✓ a planted Math.random is detected and named by leg, stage and seed (2)
+     ✓ every run differs from the compared run first at stage planted, seed 7, in the model digest 476ms
+     ✓ the same table without the planted stage agrees on every run, and an error thrown alike on every leg agrees too 416ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 42ms
+
+ Test Files  6 passed (6)
+      Tests  31 passed (31)
+   Start at  14:50:31
+   Duration  28.68s (tests 55%, transform 25%, import 18%, setup 1%)
+
+  Transform  |testkit| transforming modules took 7.00s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-074.json

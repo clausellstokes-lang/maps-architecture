@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/geom/boundary.test.ts (17 tests) 417ms
+   ✓ faceNeighbours (§3.4) (4)
+     ✓ on grids in any allocation order: exactly the faces sharing a side, by canonical key 327ms
+ ✓ |kernel| test/geom/bfuzz.test.ts (11 tests) 99ms
+ ✓ |kernel| test/gate/parts.test.ts (5 tests) 237ms
+ ✓ |kernel| test/gate/roles.test.ts (4 tests) 60ms
+ ✓ |kernel| test/gate/registries.test.ts (3 tests) 62ms
+ ✓ |kernel| test/geom/common.test.ts (3 tests) 48ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  13:10:05
+   Duration  5.49s (transform 56%, tests 20%, import 19%, setup 5%, worker 1%)
+
+  Transform  |kernel| transforming modules took 2.57s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-017.json

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals
+loadSubdivision on random planned faces: {"drawn":929,"loaded":587,"holes":335,"slits":54,"coarse":345,"level1":320,"spurs":298,"inner":481,"finer":187,"rows":468,"two":98}
+
+stdout | test/faces/loadSubdivision.fuzz.test.ts > random planned faces > a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults
+changed records: {"refused":4270,"loaded":690}, refused by [["shape",2887],["outline",801],["bend",224],["twice",126],["area",92],["sign",49],["meet",48],["rotation",13],["far",11],["open",7],["nesting",6],["clearance",5],["attract",1]]
+
+ ✓ |kernel| test/faces/loadSubdivision.fuzz.test.ts (3 tests) 51082ms
+   ✓ random planned faces (3)
+     ✓ a record read off the doors' result is proved, loaded, and leaves the same arena: 0 refusals 9658ms
+     ✓ a lawful record with one or two of its numbers changed is refused, writing nothing, or leaves a valid arena: 0 throws, 0 silent faults 6812ms
+     ✓ 10³ loads one after another into one arena: the whole-arena checks after them, the listener's digests as recomputed 34608ms
+ ✓ |kernel| test/faces/loadSubdivision.test.ts (21 tests) 667ms
+ ✓ |kernel| test/faces/isolated.test.ts (17 tests) 266ms
+ ✓ |kernel| test/faces/fan.test.ts (14 tests) 330ms
+ ✓ |kernel| test/faces/hole.test.ts (8 tests) 248ms
+ ✓ |kernel| test/faces/limits.test.ts (11 tests) 147ms
+
+ Test Files  6 passed (6)
+      Tests  74 passed (74)
+   Start at  15:08:38
+   Duration  56.96s (tests 94%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-011.json

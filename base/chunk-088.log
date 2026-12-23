@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 227ms
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 3755ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 879ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1845ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 948ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 94ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 478ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 20261223 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261223); face counts equal on 9982; worst |Δ| ÷ perimeter 0.0892 cm
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 20261223 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261223); face counts equal on 10000; worst |Δ| ÷ perimeter 0.3121 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 93413ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 53431ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 39967ms
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 52ms
+
+ Test Files  6 passed (6)
+      Tests  67 passed (67)
+   Start at  15:03:02
+   Duration  105.70s (tests 93%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-088.json

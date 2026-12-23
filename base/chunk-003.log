@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |bench| test/fusion/stagework.test.ts (6 tests) 93043ms
+ ✓ |bench| test/fusion/timing.test.ts (3 tests) 23038ms
+   ✓ the fusion gate’s time clause: the harness and its record (judged only in the timing phase) (3)
+     ✓ times the fusion run in one stamped batch: the median S4 + S5 + S8 and the R12-4 rows; built readings are re-queued 12054ms
+     ✓ a contended result (no reference score) is re-queued, never a pass or a miss 10976ms
+ ✓ |kernel| test/arena/fixtures.test.ts (2 tests) 25ms
+ ✓ |kernel| test/arena/handles.test.ts (6 tests) 350ms
+   ✓ the interned-handle table (§2.1) (6)
+     ✓ round-trips 20 000 ids through growth of every column (units, offsets, index) 322ms
+ ✓ |kernel| test/arena/frozen.test.ts (3 tests) 49ms
+ ✓ |kernel| test/arena/debug-flag.test.ts (2 tests) 269ms
+
+ Test Files  6 passed (6)
+      Tests  22 passed (22)
+   Start at  14:02:54
+   Duration  126.82s (tests 93%, transform 5%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-003.json

@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/warp/fixtures.test.ts (47 tests) 601ms
+ ✓ |kernel| test/warp/simplify-oracle.test.ts (9 tests) 4858ms
+   ✓ simplify equals its plain form on families of chains (3)
+     ✓ walks of up to 40 points, open and closed, with obstacles and pins 979ms
+     ✓ walks on a few lattice points: repeated points, folds, touches, and ties of area at every step 809ms
+   ✓ simplify equals its plain form, case by case (6)
+     ✓ a ring of 2 000 vertices among 5 000 obstacle vertices, with under a hundredth of the exact tests 2952ms
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 217ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 29ms
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 106ms
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 33673ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5799ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1412ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5486ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1743ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5138ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 1527ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 5002ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 2257ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 4829ms
+
+ Test Files  6 passed (6)
+      Tests  122 passed (122)
+   Start at  14:14:22
+   Duration  48.20s (tests 84%, transform 12%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-039.json

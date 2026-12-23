@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/tx/profiles.test.ts (16 tests) 150ms
+ ✓ |kernel| test/tx/order.test.ts (14 tests) 836ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel| test/tx/records.test.ts (101 tests) 2479ms
+ ✓ |kernel| test/tx/refused.test.ts (10 tests) 109ms
+ ✓ |kernel| test/tx/record.test.ts (3 tests) 133ms
+ ✓ |kernel| test/tx/readable.test.ts (21 tests) 1410ms
+ ✓ |kernel-tiny| test/tx/profiles.test.ts (16 tests) 183ms
+ ✓ |kernel-tiny| test/tx/order.test.ts (14 tests) 978ms
+stdout | test/tx/records.test.ts > S10 line 4 (Q78): between two ops of a batch each level's live records own disjoint rings
+S10 line 4: ops 940, refused 200, between two ops 19
+
+ ✓ |kernel-tiny| test/tx/records.test.ts (101 tests) 2630ms
+ ✓ |kernel-tiny| test/tx/refused.test.ts (10 tests) 102ms
+ ✓ |kernel-tiny| test/tx/record.test.ts (3 tests) 113ms
+ ✓ |kernel-tiny| test/tx/readable.test.ts (21 tests) 1312ms
+
+ Test Files  12 passed (12)
+      Tests  330 passed (330)
+   Start at  13:13:35
+   Duration  19.09s (tests 60%, transform 25%, import 12%, setup 3%)
+
+  Transform  |kernel| transforming modules took 2.38s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-037.json

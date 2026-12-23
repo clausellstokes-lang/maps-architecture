@@ -1,0 +1,110 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 6 committed, 4 refused; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 1, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 1, collinear 4, endpoint 2, graze 6, random 15, ring 3, shallow 4, vee 3, zigzag 3; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 1, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 1, E_KEPT 2, ok 7
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 1, N-46 (3), C-0221)
+
+ ✓ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests) 8273ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 580ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 6434ms
+ ✓ |kernel| test/insert/step3-5/crossings.test.ts (29 tests) 419ms
+ ✓ |kernel| test/insert/step1-2/splitThrough.test.ts (20 tests) 486ms
+   ✓ the exported helpers: footOnSegment, nearerVertex, carriesRow (C-0321) (4)
+     ✓ footOnSegment and nearerVertex answer as an exact BigInt oracle on random lattice inputs, ties and the clamp included (N-c2-1: stretch.ts re-exports them) 304ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 3835ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 1087ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 530ms
+     ✓ red under P5-INSIDE behind an alias 494ms
+     ✓ red under P5-NOEXT: extended false 406ms
+     ✓ red under P5-ENDRULES: the end rule off 379ms
+     ✓ a comment naming a fifth attempt inside passes is not one 416ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 426ms
+ ✓ |kernel| test/insert/step3-5/certificate.test.ts (23 tests) 15057ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off 312ms
+     ✓ T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 439ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1367ms
+     ✓ trio-classC-capture: connected before the gate route commits it 322ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 346ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 2357ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1370ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1468ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 2437ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 456ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 980ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 654ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 835ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 50 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); 
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 223ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 6 committed, 4 refused; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 1, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 1, collinear 4, endpoint 2, graze 6, random 15, ring 3, shallow 4, vee 3, zigzag 3; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 1, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 1, E_KEPT 2, ok 7
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 1, N-46 (3), C-0221)
+
+ ✓ |kernel-tiny| test/insert/step3-5/bfuzz.test.ts (15 tests) 9494ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 613ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 7462ms
+ ✓ |kernel-tiny| test/insert/step3-5/crossings.test.ts (29 tests) 356ms
+ ✓ |kernel-tiny| test/insert/step1-2/splitThrough.test.ts (20 tests) 461ms
+   ✓ the exported helpers: footOnSegment, nearerVertex, carriesRow (C-0321) (4)
+     ✓ footOnSegment and nearerVertex answer as an exact BigInt oracle on random lattice inputs, ties and the clamp included (N-c2-1: stretch.ts re-exports them) 304ms
+ ✓ |kernel-tiny| test/insert/step3-5/fifthPass.test.ts (11 tests) 3797ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 979ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 616ms
+     ✓ red under P5-INSIDE behind an alias 508ms
+     ✓ red under P5-NOEXT: extended false 437ms
+     ✓ red under P5-ENDRULES: the end rule off 402ms
+     ✓ a comment naming a fifth attempt inside passes is not one 339ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 417ms
+ ✓ |kernel-tiny| test/insert/step3-5/certificate.test.ts (23 tests) 15362ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off 341ms
+     ✓ T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 398ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1915ms
+     ✓ trio-classC-capture: connected before the gate route commits it 396ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 336ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 2254ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1429ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1446ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 2093ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 410ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 1063ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 663ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 694ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 50 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); 
+
+ ✓ |kernel-tiny| test/insert/step3-5/fidelity.test.ts (1 test) 238ms
+
+ Test Files  12 passed (12)
+      Tests  198 passed (198)
+   Start at  13:10:39
+   Duration  66.91s (tests 89%, transform 6%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-023.json

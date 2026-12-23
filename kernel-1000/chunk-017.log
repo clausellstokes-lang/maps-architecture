@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/index/query.test.ts (20 tests) 24947ms
+   ✓ queries agree with the oracle (§3.3) (6)
+     ✓ on the hand-built arenas at every level: all static, all in the grid, after a rebuild, and mixed 324ms
+     ✓ around a finer vertex off its coarser route (OFFLINE): points and small boxes, all static, all in the grid, rebuilt 465ms
+     ✓ along a run with finer vertices off their coarser routes three levels deep (CHAIN): static, grid, rebuilt, mixed 21995ms
+     ✓ on random rectilinear arenas with holes, all static and all in the grid 986ms
+     ✓ answers identically before and after a rebuild of the partitions it reads (§13.1) 484ms
+ ✓ |kernel| test/index/pointlocate.test.ts (7 tests) 3102ms
+   ✓ pointLocate (§3.4) (7)
+     ✓ reads every coarser record on the level-n route three levels deep (CHAIN): static, grid, rebuilt, mixed 1366ms
+     ✓ reads its own child at L4 on the L4 route and at L3 on the L3 route (CHAIN4): static, grid, rebuilt, mixed (N-s1c-1) 1026ms
+ ✓ |kernel| test/index/grid.test.ts (4 tests) 2025ms
+   ✓ the dynamic uniform grid (§3.3) (4)
+     ✓ agrees with a model under 20 000 random puts, takes and replacements; candidates exact and each once 2005ms
+ ✓ |kernel| test/index/items.test.ts (8 tests) 696ms
+   ✓ faceArea2 (§3.10’s area measure, homed beside faceRouteRings; C-0345) (1)
+     ✓ equals the faces’ and the invariant suite’s copies on every face of the fixtures and of the fuzz arenas 633ms
+stdout | test/index/fuzz.test.ts > the index levels and freshness row on every fuzz batch (§3.10; the exit bar) > holds on 20 random arenas × 40 batches, the index agreeing with the arena and the oracle after each
+fuzz: 720 batches on 20 arenas; ops [["promote",76],["rewalk",81],["split",267],["reuse",50],["slide",61],["demote",65],["dissolve",45],["regroup",75]]; tombstoned 2488, re-levelled 179, deleted 81, reused 50, rebuild moments 177
+
+ ✓ |kernel| test/index/fuzz.test.ts (3 tests) 1886ms
+   ✓ the index levels and freshness row on every fuzz batch (§3.10; the exit bar) (3)
+     ✓ holds on 20 random arenas × 40 batches, the index agreeing with the arena and the oracle after each 1862ms
+stdout | test/index/rates.test.ts > flatbush construction rates (§3.3; reported, CONTENDED) > packs 1 000 and 8 000 boxes, and rebuilds partitions of those sizes
+construction rates (CONTENDED, reported, not gating):
+  1000 items: pack 0.265 ms, partition rebuild 0.978 ms (design: 0.24 ms)
+  8000 items: pack 1.054 ms, partition rebuild 4.767 ms (design: 2.3 ms)
+
+ ✓ |kernel| test/index/rates.test.ts (1 test) 339ms
+   ✓ flatbush construction rates (§3.3; reported, CONTENDED) (1)
+     ✓ packs 1 000 and 8 000 boxes, and rebuilds partitions of those sizes 336ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+   Start at  15:09:52
+   Duration  36.74s (tests 92%, transform 5%, import 2%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-017.json

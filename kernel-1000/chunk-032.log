@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/tx/forms.test.ts (39 tests) 410ms
+ ✓ |kernel| test/tx/demotion.test.ts (21 tests) 6442ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1365ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 1178ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 3142ms
+ ✓ |kernel| test/tx/dryrun.test.ts (13 tests) 369ms
+ ✓ |kernel| test/tx/door.test.ts (10 tests) 225ms
+ ✓ |kernel| test/tx/expect.test.ts (9 tests) 107ms
+ ✓ |kernel| test/tx/fixtures.test.ts (5 tests) 287ms
+ ✓ |kernel-tiny| test/tx/forms.test.ts (39 tests) 463ms
+ ✓ |kernel-tiny| test/tx/demotion.test.ts (21 tests) 6730ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1273ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 923ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 3775ms
+ ✓ |kernel-tiny| test/tx/dryrun.test.ts (13 tests) 422ms
+ ✓ |kernel-tiny| test/tx/door.test.ts (10 tests) 220ms
+ ✓ |kernel-tiny| test/tx/expect.test.ts (9 tests) 153ms
+ ✓ |kernel-tiny| test/tx/fixtures.test.ts (5 tests) 423ms
+
+ Test Files  12 passed (12)
+      Tests  194 passed (194)
+   Start at  15:14:09
+   Duration  26.72s (tests 65%, transform 21%, import 11%, setup 2%)
+
+    Isolate  12 workers spawned · ~133ms startup each (spawn + environment, per file)
+             at least ~1.47s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-032.json

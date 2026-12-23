@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/insert/step1-2/attract.test.ts (25 tests) 153ms
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) > never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route
+B-FUZZ attractVertex: 951 written cases; placement fallbacks 0
+
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) > never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing
+B-FUZZ near-frame splits: 6259 splits, 2945 written, 3238 on an edge whose ends cannot clear once split
+
+ ✓ |kernel| test/insert/step1-2/bfuzz.test.ts (4 tests) 4503ms
+   ✓ B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) (1)
+     ✓ never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route 937ms
+   ✓ B-FUZZ: splitThrough (sequences of splits; the listed placement property) (1)
+     ✓ never throws; every placed vertex lies within 0.71 cm of its edge’s route and ≥ minEdge from the edge’s endpoints; a refusal writes nothing 875ms
+   ✓ B-FUZZ: placePoint (the placement rule; crossings included) (1)
+     ✓ never throws, writes nothing, and every answer keeps (i) and (ii) 589ms
+   ✓ B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) (1)
+     ✓ never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing 2098ms
+stdout | test/index/rebuild.test.ts > rebuild work never grows with the number of commits (§13.2’s cost-model claim; the exit bar) > a stage’s 240 edits in 1, 8, 60 or 240 commits: no rebuild per commit, the same rebuild work at its end
+cost model (index.rebuilds, items rebuilt):
+  generation, 1 commits: 0 + 9 rebuilds, 0 + 409 items
+  generation, 8 commits: 0 + 9 rebuilds, 0 + 409 items
+  generation, 60 commits: 0 + 9 rebuilds, 0 + 409 items
+  generation, 240 commits: 0 + 9 rebuilds, 0 + 409 items
+  a rebuild per commit, 24 commits: 157 rebuilds, 5024 items
+  a rebuild per commit, 240 commits: 502 rebuilds, 17913 items
+
+stdout | test/index/rebuild.test.ts > rebuild work never grows with the number of commits (§13.2’s cost-model claim; the exit bar) > an editing session: rebuild moment (2) keeps the rebuild work per commit flat as the commits grow
+editing session (n = 2000, threshold 500): 1000 commits → 1 rebuilds, 2.00 items per commit; 4000 commits → 7 rebuilds, 3.50 items per commit
+
+ ✓ |kernel| test/index/rebuild.test.ts (9 tests) 9840ms
+   ✓ rebuild work never grows with the number of commits (§13.2’s cost-model claim; the exit bar) (2)
+     ✓ a stage’s 240 edits in 1, 8, 60 or 240 commits: no rebuild per commit, the same rebuild work at its end 9585ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 192ms
+ ✓ |kernel| test/insert/step1-2/classes.test.ts (18 tests) 18ms
+ ✓ |kernel| test/index/source.test.ts (2 tests) 99ms
+ ✓ |kernel-tiny| test/insert/step1-2/attract.test.ts (25 tests) 107ms
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) > never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route
+B-FUZZ attractVertex: 951 written cases; placement fallbacks 0
+
+stdout | test/insert/step1-2/bfuzz.test.ts > B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) > never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing
+B-FUZZ near-frame splits: 6259 splits, 2945 written, 3238 on an edge whose ends cannot clear once split
+
+ ✓ |kernel-tiny| test/insert/step1-2/bfuzz.test.ts (4 tests) 5951ms
+   ✓ B-FUZZ: attractVertex (the attraction class; the bound of §3.6 Existing geometry wins) (1)
+     ✓ never throws; the arena keeps §3.10’s rows; an incoming vertex moves at most √2 · attractCm but by the placement’s fallback, which lands on the nearer endpoint of its exact position’s sub-edge; a split vertex lies on its route 1141ms
+   ✓ B-FUZZ: splitThrough (sequences of splits; the listed placement property) (1)
+     ✓ never throws; every placed vertex lies within 0.71 cm of its edge’s route and ≥ minEdge from the edge’s endpoints; a refusal writes nothing 1118ms
+   ✓ B-FUZZ: placePoint (the placement rule; crossings included) (1)
+     ✓ never throws, writes nothing, and every answer keeps (i) and (ii) 765ms
+   ✓ B-FUZZ: near-frame split sequences (§3.10 after every split; the split’s own ends, C-0284) (1)
+     ✓ never throws; after every split of a chord meeting the frame at a shallow corner §3.10 holds; a split whose ends cannot clear lands on an end, writing nothing; a refusal writes nothing 2922ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 229ms
+ ✓ |kernel-tiny| test/insert/step1-2/classes.test.ts (18 tests) 19ms
+
+ Test Files  10 passed (10)
+      Tests  139 passed (139)
+   Start at  15:09:56
+   Duration  27.24s (tests 82%, transform 12%, import 4%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-018.json

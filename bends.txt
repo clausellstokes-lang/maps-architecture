@@ -1,0 +1,8 @@
+relief-60-1 flagged 2977 | in the band 0 {} | beyond it 0 | farthest 0.655
+relief-60-2 flagged 2717 | in the band 3 {('-6674,52715', 'way:9gmwnv4hyxhv2'): 0.712, ('552,-46210', 'way:22'): 0.723, ('552,-46210', 'seam:83zezngrq37qz'): 0.723} | beyond it 0 | farthest 0.723
+relief-60-3 flagged 2805 | in the band 1 {('46655,-87497', 'way:ak5jjn821a65j'): 0.714} | beyond it 0 | farthest 0.714
+river-5 flagged 2754 | in the band 0 {} | beyond it 0 | farthest 0.661
+fusion-1 flagged 2692 | in the band 0 {} | beyond it 0 | farthest 0.655
+fusion-3 flagged 2733 | in the band 0 {} | beyond it 0 | farthest 0.634
+integrated-1 flagged 2692 | in the band 0 {} | beyond it 0 | farthest 0.655
+integrated-4 flagged 2688 | in the band 2 {('55240,32230', 'seam:5wzn2c8bqtjcw'): 0.782, ('55240,32230', 'enceinte:1'): 0.782} | beyond it 0 | farthest 0.782

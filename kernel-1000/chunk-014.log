@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/geom/boundary.test.ts (17 tests) 435ms
+   ✓ faceNeighbours (§3.4) (4)
+     ✓ on grids in any allocation order: exactly the faces sharing a side, by canonical key 361ms
+ ✓ |kernel| test/geom/curves.test.ts (7 tests) 180ms
+ ✓ |kernel| test/geom/bfuzz.test.ts (11 tests) 2152ms
+   ✓ B-FUZZ: the geometry services (§13.1) (11)
+     ✓ lir: positive finite extents strictly inside the ring (even–odd), or `collinear` / `empty` 499ms
+     ✓ sampleBoundary: every vertex sampled, consecutive samples at most a step apart 747ms
+ ✓ |kernel| test/gate/roles.test.ts (4 tests) 64ms
+ ✓ |kernel| test/geom/common.test.ts (3 tests) 53ms
+ ✓ |kernel| test/geom/dmath-only.test.ts (2 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  15:09:41
+   Duration  6.38s (tests 52%, transform 31%, import 13%, setup 4%)
+
+    Isolate  6 workers spawned · ~128ms startup each (spawn + environment, per file)
+             at least ~640ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-014.json

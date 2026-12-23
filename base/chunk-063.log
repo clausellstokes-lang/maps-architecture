@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |layout| test/siting/rounded.test.ts (23 tests) 5369ms
+   ✓ landShare: the weight of the chosen land over the weight of the ground (4)
+     ✓ the same nodes in another order of indices give the same shares, bit for bit 544ms
+   ✓ the land is the nearest any level gives (4)
+     ✓ over 200 drawn connected choices, with water, held nodes and land asked beside what was chosen 1176ms
+     ✓ at the jump, where a part cut off joins again whole, the smaller miss is taken: less land or more 2013ms
+   ✓ the shapes, flat ground, a reach of 150 m (9)
+     ✓ the flat fixture's stage 1: the same land, and the points on the roads gone 1072ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4506ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 380ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 323ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 2238ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1167ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 608ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 303ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 2352ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 895ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 495ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 434ms
+ ✓ |layout| test/siting/one-selection.test.ts (2 tests) 146ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2657ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1590ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 434ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  14:46:48
+   Duration  24.29s (tests 67%, transform 17%, import 15%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-063.json

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |kernel| test/tx/forms.test.ts (39 tests) 451ms
+ ✓ |kernel| test/tx/door.test.ts (10 tests) 216ms
+ ✓ |kernel| test/tx/dryrun.test.ts (13 tests) 401ms
+ ✓ |kernel| test/tx/demotion.test.ts (21 tests) 5803ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1314ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 942ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 2859ms
+ ✓ |kernel| test/tx/expect.test.ts (9 tests) 112ms
+ ✓ |kernel| test/tx/fixtures.test.ts (5 tests) 291ms
+ ✓ |kernel-tiny| test/tx/forms.test.ts (39 tests) 488ms
+ ✓ |kernel-tiny| test/tx/door.test.ts (10 tests) 169ms
+ ✓ |kernel-tiny| test/tx/dryrun.test.ts (13 tests) 350ms
+ ✓ |kernel-tiny| test/tx/demotion.test.ts (21 tests) 6455ms
+   ✓ Q230: the charge of a large removal grows with its sides, no faster (4)
+     ✓ each side in a record of its own, 120 squares: committed at 1802 1201ms
+     ✓ closed squares in one face, 120 squares: committed at 5410 1065ms
+   ✓ Q230: nested shapes of a few entities, riders on them, whole entities removed (1)
+     ✓ 40 drawn sequences: every commit sound; batches that demote, one of them eight edges or more 3448ms
+ ✓ |kernel-tiny| test/tx/expect.test.ts (9 tests) 155ms
+ ✓ |kernel-tiny| test/tx/fixtures.test.ts (5 tests) 387ms
+
+ Test Files  12 passed (12)
+      Tests  194 passed (194)
+   Start at  14:13:41
+   Duration  26.00s (tests 63%, transform 23%, import 11%, setup 2%)
+
+  Transform  |kernel| transforming modules took 3.06s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-035.json

@@ -1,0 +1,39 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 5000ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 781ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 3930ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 8003ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 4401ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1443ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 2153ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 5655ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1659ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1373ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 1207ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 867ms
+     ✓ holed: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 544ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 21188ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 1017ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 2647ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 17520ms
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 48141ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 13666ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 12056ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 11665ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 10750ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 261ms
+
+ Test Files  6 passed (6)
+      Tests  26 passed (26)
+   Start at  15:01:22
+   Duration  98.36s (tests 91%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-087.json

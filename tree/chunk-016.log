@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/faces/proveSubdivision.test.ts (46 tests) 551ms
+ ✓ |kernel| test/faces/split.test.ts (33 tests) 417ms
+ ✓ |kernel| test/faces/shared.test.ts (6 tests) 1414ms
+   ✓ src/faces: the shared predicates (kernel-plan.md §1.6) (6)
+     ✓ insideRing equals the folder's own ring test on random star faces, off the rings and at their vertices' heights 1253ms
+ ✓ |kernel| test/gate/no-elevation.test.ts (3 tests) 57ms
+ ✓ |kernel| test/gate/layers.test.ts (5 tests) 148ms
+ ✓ |kernel| test/faces/source.test.ts (16 tests) 38ms
+
+ Test Files  6 passed (6)
+      Tests  109 passed (109)
+   Start at  13:09:57
+   Duration  6.82s (tests 44%, transform 37%, import 15%, setup 4%)
+
+  Transform  |kernel| transforming modules took 2.19s · 37% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-016.json

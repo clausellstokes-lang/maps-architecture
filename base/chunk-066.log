@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-base/plat
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids
+[M0-d-05b] district: {"survive":0,"succeed":433,"tombstone":17,"fresh":17}
+[M0-d-05b] city: {"survive":0,"succeed":28494,"tombstone":1506,"fresh":1506}
+[M0-d-05b] city-unrelated: {"survive":0,"succeed":136,"tombstone":29864,"fresh":29864}
+[M0-d-05b] metropolis: {"survive":0,"succeed":75958,"tombstone":4042,"fresh":4042}
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time)
+[M0-d-05b contended] district: point 3.540 µs × 450 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: building 3.540
+[M0-d-05b contended] city: point 4.448 µs × 29000 (budget 2), overlap 37.735 µs × 1000 (budget 20); per kind: water 9.320, enceinte 38.040, junction 4.356, block 3.893, cell 3.760, building 4.750
+[M0-d-05b contended] city-unrelated: point 3.882 µs × 29000 (budget 2), overlap 5.946 µs × 1000 (budget 20); per kind: water 4.620, enceinte 6.277, junction 2.812, block 3.074, cell 2.976, building 3.962
+[M0-d-05b contended] metropolis: point 5.573 µs × 80000 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: block 5.573
+
+ ✓ |model| test/match/synthetic.test.ts (7 tests) 4124ms
+   ✓ §6.3's synthetic anchor sets (reported here; gating in the timing phase) (7)
+     ✓ the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids 1234ms
+     ✓ runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time) 2255ms
+     ✓ the classes add up to the whole call on a real set under an irregular clock 465ms
+ ✓ |model| test/match/way.test.ts (10 tests) 31ms
+ ✓ |model| test/records/records.test.ts (5 tests) 8ms
+ ✓ |model| test/match/source.test.ts (3 tests) 148ms
+ ✓ |model| test/match/split.test.ts (6 tests) 13ms
+ ✓ |model| test/scaffold/smoke.test.ts (3 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  34 passed (34)
+   Start at  14:48:00
+   Duration  9.89s (tests 48%, transform 29%, import 19%, setup 3%)
+
+  Transform  |model| transforming modules took 2.60s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/base/chunk-066.json

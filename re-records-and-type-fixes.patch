@@ -1,0 +1,135 @@
+diff --git a/packages/kernel/test/insert/step3-5/bfuzz.test.ts b/packages/kernel/test/insert/step3-5/bfuzz.test.ts
+index 302890e4..3c54aa69 100644
+--- a/packages/kernel/test/insert/step3-5/bfuzz.test.ts
++++ b/packages/kernel/test/insert/step3-5/bfuzz.test.ts
+@@ -498,7 +498,7 @@ describe('§13.1: mandatory chains never rejected for precision over 10⁶ rando
+ // open chain's end whose placement falls back beyond the bound stays on the edge it meets, the end rule W; S9's was
+ // 3e8ec437…).
+ describe('N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row)', () => {
+-  const GOLDEN = '045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712';
++  const GOLDEN = 'd70d95c80f463161d1cdbcfcd56cb4e5f220bc290ec4d3bfca9c4939e17f0951';
+   it('400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena', () => {
+     const h = createHash('sha256');
+     const one = (p: Plat, c: Case, entity: string): void => {
+diff --git a/packages/kernel/test/insert/step3-5/ownPoint.test.ts b/packages/kernel/test/insert/step3-5/ownPoint.test.ts
+index 3db7d8f6..29f2bca9 100644
+--- a/packages/kernel/test/insert/step3-5/ownPoint.test.ts
++++ b/packages/kernel/test/insert/step3-5/ownPoint.test.ts
+@@ -125,6 +125,6 @@ describe('S21', () => {
+   });
+   it('knots refuse shape', () => {
+     const p = framed();
+-    expect(() => tx(p, { key: { layer: 'ground', part: 0 }, level: 2, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 8 }, stage: 8, rederivesFrom: 0, workLimit: 1e6 } as never, (o: never) => insertChain(o, [pt(200, 200), pt(900, 200)], [{ role: 'invisible', entity: 'e' }], 'mandatory', { knots: [{ index: 0, role: 'shape' as never, ordinal: 0 }] }))).toThrow('insert: a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
++    expect(() => tx(p, { key: { layer: 'ground', part: 0 }, level: 2, ops: [], expect: [], onFail: 'reject', batch: { kind: 'stage', stage: 8 }, stage: 8, rederivesFrom: 0, workLimit: 1e6 } as never, (o) => insertChain(o, [pt(200, 200), pt(900, 200)], [{ role: 'invisible', entity: 'e' }], 'mandatory', { knots: [{ index: 0, role: 'shape' as never, ordinal: 0 }] }))).toThrow('insert: a knot row is no shape row: the role is kernel-internal (§2.2 rule 3)');
+   });
+ });
+diff --git a/packages/kernel/test/insert/step3-5/shortWay.test.ts b/packages/kernel/test/insert/step3-5/shortWay.test.ts
+index 975db120..bd541910 100644
+--- a/packages/kernel/test/insert/step3-5/shortWay.test.ts
++++ b/packages/kernel/test/insert/step3-5/shortWay.test.ts
+@@ -1,6 +1,6 @@
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+ const n = vi.hoisted(() => ({ all: 0, faces: 0 }));
+-vi.mock('../../../src/index/query.js', async (orig) => { const m = await orig<typeof import('../../../src/index/query.js')>(); return { ...m, query: (...a: Parameters<typeof m.query>) => { n.all++; if (a[4].faces === true) n.faces++; return m.query(...a); } }; });
++vi.mock('../../../src/index/query.js', async (orig) => { const m = await orig<typeof import('../../../src/index/query.js')>(); return { ...m, query: (...a: Parameters<typeof m.query>) => { n.all++; if (a[4]?.faces === true) n.faces++; return m.query(...a); } }; });
+ import { insertChain, setShortWay } from '../../../src/insert/insertChain.js';
+ import { setAskedTogether } from '../../../src/insert/rewalk.js';
+ import { framed, pt, tx } from './support.js';
+diff --git a/packages/kernel/test/tx/hardening.test.ts b/packages/kernel/test/tx/hardening.test.ts
+index 4ea5885b..d99768e2 100644
+--- a/packages/kernel/test/tx/hardening.test.ts
++++ b/packages/kernel/test/tx/hardening.test.ts
+@@ -200,13 +200,13 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
+     expect(edgeRows(p, [0, 3341], [3290, 2468])).toEqual(['way/way:6']);
+   });
+ 
+-  it('X09 — the second on-run reading is offered only to a vertex of its pair\'s level: default × 7919 seed 437, batch 12 (clear) clears (561, 1428)\'s split flag', () => {
++  it('X09 — default × 7919 seed 437, batch 12 (clear): (561, 1428) splits way:1, whose run survives, and keeps its split flag', () => {
+     const { p, kinds } = replayTo(437, 7919, DEFAULT_MIX, 12);
+     expect(kinds[12]).toBe('clear');
+     const v = vertexAtPoint(p, 561, 1428);
+     expect(v).toBeGreaterThanOrEqual(0);
+     expect(p.vertices.level[v]).toBe(2);
+-    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
++    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
+   });
+ 
+   it('X10 — a vertex beyond its neighbours\' segment (a spike tip within the hot pixel of the line, not of the segment) is no run: kept, its flag cleared', () => {
+@@ -229,9 +229,9 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
+     expect(c.record?.unflagged).toContain(v[6]);
+   });
+ 
+-  it('X11 — the stretch walk passes only vertices the dissolution would remove (identical rows): v, 1 cm off its piece, is no run — kept', () => {
++  it('X11 — a vertex without a `shape` row, 1 cm off the piece that is left, split the way by the rows: dissolved', () => {
+     // a = (1000, 1000), v = (1500, 1000), u = (2500, 1003) (an L2 Steiner vertex where a kerb along u–w ends), w = (3000,
+-    // 1000). v stands 1 cm off a–u, on a–w; u's two edges differ (the kerb), so the walk stops at u and v is no run.
++    // 1000). v stands 1 cm off a–u, on a–w; u's two edges differ (the kerb), and v goes all the same: within twice the hot pixel of a–u, no row says it is the way's own.
+     const S = VERTEX_STEINER | VERTEX_SPLIT;
+     const { p, v } = built(
+       [...FRAME_V, [1000, 1000, 1], [1500, 1000, 1, VERTEX_SPLIT], [2500, 1003, 2, S], [3000, 1000, 1], [1500, 3000, 1]],
+@@ -247,9 +247,8 @@ describe('N-16: the on-run readings of round S2 (C-0223, C-0225), each pinned wh
+     expect(allProblems(p)).toEqual([]);
+     const c = commit(p, 1, (o) => removeEdges(o, { role: 'way', entity: 'way:t' }), { rederivesFrom: 0 as never });
+     expect(allProblems(p)).toEqual([]);
+-    expect(vertexAtPoint(p, 1500, 1000)).toBe(v[5]);
+-    expect(degreeAt(p, 1500, 1000)).toBe(2);
+-    expect(c.record?.unflagged).toContain(v[5]);
++    expect(vertexAtPoint(p, 1500, 1000)).toBe(-1);
++    expect(c.record?.unflagged).not.toContain(v[5]);
+   });
+ });
+ 
+diff --git a/packages/kernel/test/tx/joins.test.ts b/packages/kernel/test/tx/joins.test.ts
+index e29d876c..2bf91c77 100644
+--- a/packages/kernel/test/tx/joins.test.ts
++++ b/packages/kernel/test/tx/joins.test.ts
+@@ -112,8 +112,8 @@ describe('S11 line 10: a rekey onto an entity that shares edges with the chain m
+       put(p, 1, 'way', 'way:1', line(500, 3000));
+       put(p, 1, 'way', 'way:2', line(1500, 3500));
+       rekey(p, 1, { role: 'way', entity: from }, to);
+-      // On this head the second rekey leaves way:1 without its own vertex at 1500; once M0-a-06 S13 is in, both give it.
+-      const xs = to === 'way:2' ? [500, 1500, 3000, 3500] : [500, 3000, 3500];
++      // way:2's end at 1500 splits way:1 and is no point of the joined chain: it goes both ways (round S13).
++      const xs = [500, 3000, 3500];
+       expect(route(p, 'way', to)).toEqual([line(...xs)]);
+       expect(route(p, 'way', from)).toEqual([]);
+       for (let i = 1; i < xs.length; i++) expect(edgeRows(p, [xs[i - 1], 2000], [xs[i], 2000])).toEqual([`way/${to}`]);
+diff --git a/packages/kernel/test/tx/removals.test.ts b/packages/kernel/test/tx/removals.test.ts
+index c1cf00ba..f917395a 100644
+--- a/packages/kernel/test/tx/removals.test.ts
++++ b/packages/kernel/test/tx/removals.test.ts
+@@ -296,8 +296,8 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
+     expect(noVersion(state(p))).toBe(spine);
+   });
+ 
+-  it('N-19: a split vertex whose run the batch retypes on one side only (a shore row east of it): no run survives whole with identical rows, so (b) clears its flag and lists it', () => {
+-    // checks/M0-a-06-notes.md N-19 (mutant S06: rule 3 (b)'s survival test without the after-batch row identity).
++  it('N-19: a split vertex whose run the batch retypes on one side only (a shore row east of it): the run survives with its own row in common, so the flag stands', () => {
++    // checks/M0-a-06-notes.md N-19, re-recorded by round S13 (Q181): what rides along on one side breaks no run.
+     const p = framed();
+     commit(p, 0, (o) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
+     commit(p, 0, (o) => insertChain(o, [pt(2000, 2000), pt(2000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));
+@@ -306,8 +306,8 @@ describe('C-0185 (4): which identical-row pairs are runs', () => {
+     const c = commit(p, 0, (o) => retypeEdges(o, { chain: { role: 'way', entity: 'way:1' }, from: pt(2000, 2000), to: pt(4000, 2000) }, [{ role: 'shore', entity: 'water:1' }], []));
+     healthy(p);
+     expect(vertexAtPoint(p, 2000, 2000)).toBe(v);
+-    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(0);
+-    expect(c.record?.unflagged).toEqual([v]);
++    expect(p.vertices.flags[v] & VERTEX_SPLIT).toBe(VERTEX_SPLIT);
++    expect(c.record?.unflagged).toEqual([]);
+     expect(edgeRows(p, [0, 2000], [2000, 2000])).toEqual(['way/way:1']);
+     expect(edgeRows(p, [2000, 2000], [4000, 2000])).toEqual(['shore/water:1', 'way/way:1']);
+   });
+diff --git a/packages/kernel/test/warp/fixtures.test.ts b/packages/kernel/test/warp/fixtures.test.ts
+index ad93ac4a..00b8705d 100644
+--- a/packages/kernel/test/warp/fixtures.test.ts
++++ b/packages/kernel/test/warp/fixtures.test.ts
+@@ -899,7 +899,7 @@ describe('the placement rule\'s band reaches attractCm inclusive: a slide seated
+ 
+ describe('the band on a vertical route: the steep branch is taken there, for the other divides by nothing (N-s3c-1)', () => {
+   it('the junction dragged (0, −1 990) beside an unlocked foot at (2 000, 27) slides to (2 000, 52)', () => {
+-    const arena = (): Plat => {
++    const arena = (): ReturnType<typeof framed> => {
+       const p = framed();
+       commit(p, 0, (o) => insertChain(o, [pt(2000, 0), pt(2000, 4000)], [{ role: 'shore', entity: 'water:1' }], 'mandatory'));
+       commit(p, 1, (o) => {

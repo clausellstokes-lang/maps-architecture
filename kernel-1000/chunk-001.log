@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/arena/resolve.test.ts (31 tests) 1098ms
+   ✓ Q33: the stamp carries the restore generation (C-0313) (9)
+     ✓ property: a stamp is current exactly when no commit and no restore across commits has happened since it was read 377ms
+   ✓ edgeRuns: the one run ordering (C-0146 (5); exported by path) (4)
+     ✓ on the tx fuzz arenas (random batches of ways, lanes, removals, re-owns, clears): every pair subset and every live chain gives the oracle's runs 389ms
+ ✓ |kernel| test/arena/malformed.test.ts (18 tests) 119ms
+ ✓ |kernel| test/arena/rows.test.ts (7 tests) 300ms
+ ✓ |kernel| test/arena/roles.test.ts (7 tests) 29ms
+ ✓ |kernel| test/arena/registry-version.test.ts (8 tests) 37ms
+stdout | test/arena/size.test.ts > the arena's size at CITY (§2.2 Size; PLAUSIBLE until M1) > sized to its counts: the tables within ≈ 12 MB (≤ 12 MiB), the index home ≈ 0.5 MB
+M0-a-02 size (PLAUSIBLE until M1): arena tables 10.76 MiB, index home 0.53 MiB, interned ids 1.99 MiB
+
+stdout | test/arena/size.test.ts > the arena's size at CITY (§2.2 Size; PLAUSIBLE until M1) > grown from the default sizes by doubling: at most twice the sized arena (slots are compacted on save, §3.9)
+M0-a-02 size grown by doubling: arena tables 14.63 MiB
+
+ ✓ |kernel| test/arena/size.test.ts (2 tests) 870ms
+   ✓ the arena's size at CITY (§2.2 Size; PLAUSIBLE until M1) (2)
+     ✓ sized to its counts: the tables within ≈ 12 MB (≤ 12 MiB), the index home ≈ 0.5 MB 413ms
+     ✓ grown from the default sizes by doubling: at most twice the sized arena (slots are compacted on save, §3.9) 455ms
+
+ Test Files  6 passed (6)
+      Tests  73 passed (73)
+   Start at  15:05:51
+   Duration  6.12s (tests 47%, transform 32%, import 16%, setup 5%, worker 1%)
+
+    Isolate  6 workers spawned · ~125ms startup each (spawn + environment, per file)
+             at least ~624ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-001.json

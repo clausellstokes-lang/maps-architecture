@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 461ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 491ms
+ ✓ |site| test/terrain/primitives.test.ts (11 tests) 209ms
+ ✓ |site| test/terrain/range.test.ts (8 tests) 2469ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 2449ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 912ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 525ms
+ ✓ |site| test/scaffold/smoke.test.ts (3 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  52 passed (52)
+   Start at  13:42:49
+   Duration  11.91s (tests 41%, transform 33%, import 24%, setup 2%)
+
+  Transform  |site| transforming modules took 3.59s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-069.json

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/digest/levelDigest.test.ts (94 tests) 3686ms
+   ✓ the update on slots: many operations in one batch, slots freed and taken again (C-0569) (16)
+     ✓ 200 lanes cut by splitFace: in one batch, and in 200 batches, the digests are the recomputed ones and each other's 897ms
+ ✓ |kernel| test/arr/booleans-buffers/second-try.test.ts (11 tests) 3300ms
+   ✓ the overlay first: a region it gives is its own, and the engine is never called (2)
+     ✓ booleans, buffer, offsetFace and insetRing on inputs the overlay commits 491ms
+   ✓ Q222: S6’s overlay at relief-60 seed 183 (1)
+     ✓ the overlay refuses for want of a route; booleans commits, its ring 50 m from the boundary at every vertex 2429ms
+ ✓ |kernel| test/dmath/properties.test.ts (7 tests) 17ms
+ ✓ |kernel| test/dmath/readers.test.ts (6 tests) 15ms
+ ✓ |kernel| test/dmath/lint.test.ts (3 tests) 1637ms
+   ✓ the lint refuses the engine transcendentals in a model package (M0-d-03 with M0-d-07) (3)
+     ✓ reports Math.pow, Math.exp and Math.sin (math-allowlist) and a ** power (no-exponent-operator) in the kernel sources 1622ms
+ ✓ |kernel| test/dmath/kat.test.ts (23 tests) 345ms
+
+ Test Files  6 passed (6)
+      Tests  144 passed (144)
+   Start at  13:09:28
+   Duration  13.79s (tests 70%, transform 20%, import 9%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/tree/chunk-012.json

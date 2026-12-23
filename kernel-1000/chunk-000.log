@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/run-tree/plat
+
+ ✓ |kernel| test/arena/levels.test.ts (8 tests) 59ms
+ ✓ |kernel| test/arena/fixtures.test.ts (2 tests) 30ms
+ ✓ |kernel| test/arena/handles.test.ts (6 tests) 399ms
+   ✓ the interned-handle table (§2.1) (6)
+     ✓ round-trips 20 000 ids through growth of every column (units, offsets, index) 319ms
+ ✓ |kernel| test/arena/frozen.test.ts (3 tests) 38ms
+ ✓ |kernel| test/arena/keys.test.ts (5 tests) 92ms
+ ✓ |kernel| test/arena/debug-flag.test.ts (2 tests) 301ms
+
+ Test Files  6 passed (6)
+      Tests  26 passed (26)
+   Start at  15:05:51
+   Duration  4.09s (transform 50%, tests 28%, import 15%, setup 6%, worker 1%)
+
+    Isolate  6 workers spawned · ~115ms startup each (spawn + environment, per file)
+             at least ~576ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /home/user/maps-scratch/waves/gi-runs/kernel-1000/chunk-000.json
