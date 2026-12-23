@@ -1,0 +1,11 @@
+// draw.mjs <arms.jsonl> <dir of the S4 runs> <out dir>: the three pictures, from the arena's committed water faces
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [arms, q, out] = process.argv.slice(2); const row = (f) => JSON.parse(readFileSync(f, 'utf8').trim().split('\n')[0]);
+const br = await chromium.launch(); const pg = await br.newPage({ viewport: { width: 1240, height: 720 }, deviceScaleFactor: 2 });
+for (const l of readFileSync(arms, 'utf8').trim().split('\n')) { const r = JSON.parse(l); const s = r.steps.reduce((a, b) => (b.q > a.q ? b : a)); const [cx, cy] = s.at; const R = 30000;
+  const panel = (e) => { const g = row(`${q}/s4-${e}-${r.f}-${r.c}-${r.s}.jsonl`).geo[0]; const pt = (p) => `${((p[0] - cx + R) / (2 * R) * 600).toFixed(2)},${((cy + R - p[1]) / (2 * R) * 600).toFixed(2)}`;
+    return `<div><h2>${e ? 'Width eased (scratch change)' : 'As drawn today'}</h2><svg width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#efe9da"/>${g.rings.map((x) => `<polygon points="${x.map(pt).join(' ')}" fill="#8fb6cf" stroke="#33566b" stroke-width="1.2"/>`).join('')}<polyline points="${g.course.map(pt).join(' ')}" fill="none" stroke="#173a52" stroke-width="1" stroke-dasharray="6 4"/><polyline points="${s.armLine.map(pt).join(' ')}" fill="none" stroke="#b4472b" stroke-width="1.6" stroke-dasharray="2 4"/><g transform="translate(24,572)"><path d="M0,-6V0H100V-6" fill="none" stroke="#222" stroke-width="2"/><text x="50" y="-10" text-anchor="middle" font-size="14">100 m</text></g></svg></div>`; };
+  await pg.setContent(`<style>body{margin:0;padding:12px 14px;font:14px sans-serif;background:#fff;color:#222}h1{font-size:18px;margin:0 0 6px}h2{font-size:15px;margin:0 0 4px}.r{display:flex;gap:12px}p{margin:6px 0 0}</style><h1>${r.f} ${r.c}, seed ${r.s}: the river grows from ${(2 * s.h0 / 100).toFixed(0)} m to ${(2 * s.h1 / 100).toFixed(0)} m wide in one step</h1><div class="r">${panel(0)}${panel(1)}</div><p>Dark dashes: the river's course. Red dots: the arm that joins in the ground's flow (not drawn on the map). No tributary is drawn in these towns.</p>`);
+  await pg.screenshot({ path: `${out}/${r.f}-${r.c}-${r.s}.png` }); }
+await br.close();
