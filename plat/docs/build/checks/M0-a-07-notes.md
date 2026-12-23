@@ -245,3 +245,159 @@ None of these notes fails the item; the verdict is in `checks/M0-a-07-s1.md`, wh
 | # | finding | evidence | handling |
 |---|---|---|---|
 | N-s1c-1 | **`tileDefect` (`test/faces/support.ts`) does not bound a landing's move.** It subtracts each split landing's exact move (the area2 of the chain u, a₁ … aₖ, w that bends a parent edge u–w) whatever its size, so a landing placed far from the edge it splits still tiles. N-1's fix shape speaks of the hot-pixel moves; the bound is not checked. Not a blocker: the parent comparison the row asked for is in place (Z06b is killed by it where the old sum was blind), and `planCut`'s tests and the arena oracles hold the landings. | Probe `td` in the closing check's mirror (CONFIRMED): the 30 cm shallow-corner split (cut [(2966, 3985), (4000, 3000)]), then the split vertex (2966, 3983) moved 40 cm off P–E into the face by a direct write: `tileDefect 0` before and `tileDefect 0` after. | M4: in `tileDefect`, require every new vertex of a chain within the hot pixel of u–w (placement (i)'s `orient² ≤ 0.71² · \|uw\|²`), so a move is at most the hot pixel's sliver; a fixture with a landing moved off its edge must then throw or give a non-zero defect. |
+
+## Hardening round S2 (lane `build/M0-a-07-fix-s2`, flow flow-7, 2026-12-23)
+
+The session's round for the plan-first form of the face cutting (J824, J848 "in the dark"): one new source file,
+`packages/kernel/src/faces/loadSubdivision.ts`, with its tests. Nothing outside the tests imports it, no index, facade or
+API file names it, no standing source file changed, so **no root, digest, golden or report moves**. Decisions: C-0554.
+
+| line | outcome | evidence |
+|---|---|---|
+| LINE 1 — `loadSubdivision(o, record)` | **FIXED and PINNED.** The record (plain arrays) is spliced in as it is: vertices with their flags, edge pairs with their rows, a split edge's pieces with that edge's rows, links, vertex rows on new and standing vertices, face records, index items, the journal. The far side of each split outline edge is the record's `far`: a face proved by walking the ring beyond the edge (one walk per distinct ring), −1 by one `recordLeftOf`. No map is kept between batches. Charged: `insert.points` per new vertex, `tx.facesWalked` per ring walked, all before the first write. | `loadSubdivision.test.ts` (19 tests: seven fixtures run twice, the second time with the standing items packed in the static index, and five more) and the random family of `loadSubdivision.fuzz.test.ts`, each through `planned.ts`: the doors run, their result read as a record, the arena put back, the record loaded; then equal level digests (maintained by the listener and recomputed), equal content print, a fresh index, equal journal and commit record, exact charges, E_WORK_LIMIT one operation short with nothing written, undo bit for bit. 10³ loads in one arena, the whole-arena checks after them, one attached digest state that missed none. |
+| LINE 2 — `proveSubdivision(record)` | **FIXED and PINNED.** Pure, exact, called by the door. One tag per test, code E_INVARIANT: `sign`, `twice`, `area`, `meet`, `clearance`, `attract`, and in the arena `outline`, `far`. It proves more than the line asked, because each gap let a wrong arena in: `shape`, `bend`, `open`, `source`, `rotation`, `nesting`, `row`; and E_KEPT for a source that holds a finer record. | `proveSubdivision.test.ts` (29 cases, records built by hand): each planted fault refused with its tag and the edge it names, the arena bit for bit as it was, the lawful record beside it loaded. The property 'a lawful record with one or two of its numbers changed …': 8 changed records a case, 0 throws, 0 loaded records that leave an invalid arena (seeds 21 – 23: 148 125 refused, 23 243 loaded, every tag of the pure proof among the refusals but `source`, one source a record there). |
+
+Readings the source made different from the line's wording:
+
+- **`area`.** The prototype's sum compares the faces with their own boundary, which holds for any set of closed rings (note
+  N-1's tautology). Here the outline's area comes from the record's standing edges and the side each source lies on.
+- **`attract`.** "Two consecutive new points of one line" excludes two short edges the insertion itself keeps: one with an end
+  where another line lands on this one, and one between two landings, each placed on its edge (N-s2-2).
+- **The doors.** §3.4 names `insertChain` "the only door for new edges in a plat". This is a second, asked for by the round's
+  entry; the prose is the session's to amend with the switch (N-s2-5).
+- **`bend` in the door.** A vertex put into a coarser edge must keep to the hot pixel of that edge's route (§3.6 (i)): no
+  coarser index item is re-read by a split, so a farther one left the L0 boxes wrong. The changed-record property found it.
+
+### Refusals of the registered families, before = after (J264 (5), J290)
+
+No source file that existed before the round changed, so before and after are one measurement: a probe copy of
+`bfuzz.test.ts` in the lane's mirror at `PLAT_FUZZ_SEED=424242 PLAT_FUZZ_RUNS=4000` counts **22 583** (main 10 699, iso
+11 884). Round S1's table holds count for count except `claimSubFace` E_DEGENERATE `collapsed`, 124 / 124 against 133 / 135:
+rounds of other items since. The verdicts are N-c1-4's, unchanged. **The new door:** over the random family it refuses no
+record of a lawful plan (seeds 11, 12, 14, 21, 22, 23 and 20261223 at 10⁴ cases each, about 7 300 of them loaded and compared); N-s2-2 names the one class it
+refuses. The first run at 10⁴ refused one (case seed 1284312992, a line of one edge between two landings 25.6 cm apart); the
+`attract` test passes it since. Its other refusals are of UNLAWFUL input, typed and visible; the planner's next plan is the alternative.
+
+### Self-check (J183): 61 faults in the lane's mirror
+
+Each fault ran over the files that import the module, the hand-made cases first; every one is KILLED by a hand-made case (the
+random family was not needed). The older files of the folder do not import the module, so they were not re-run per fault. Eight
+faults lived through the first draft of the tests and were given their pins: the limit read before the write, the second row,
+the new face's owner, the journalled vertices, the outer ring's sign, the outline's edges, the edge on no ring, the outline
+landing; an idle source listed was first killed by the random family alone. After the comparison's last edits the six faults it
+bears on were run again, KILLED. One mirror, proved isolated, restored and compared after each fault, removed at the end.
+
+| fault | mutants | first case that fails |
+|---|---|---|
+| LINE 1: a far face, or the finer record under it, not re-indexed | 2 | finer records beyond the outline: re-indexed with their split edge, a…; one cut between two standing edges: a coarse edge split beyond the fra… |
+| LINE 1: a split coarse edge's handle end swapped; the level-1 run not re-read | 2 | one cut between two standing edges: a coarse edge split beyond the fra… |
+| LINE 1: the split flag left off (on a planned line; on a standing edge); the `steiner` flag; the Steiner count | 4 | one cut between two standing edges: a coarse edge split beyond the fra…; several lines: junctions on earlier lines, a crossing face, dead ends,… |
+| LINE 1: one ring walk not charged (a source's, the far ring's, a finer record's); the points; the limit not read before the write | 5 | finer records beyond the outline: re-indexed with their split edge, a…; one cut between two standing edges: a coarse edge split beyond the fra… |
+| LINE 1: a row of a split edge not copied (every row; all but the first) | 2 | an owned source, an edge that carries two rows: the parts inherit owne…; one cut between two standing edges: a coarse edge split beyond the fra… |
+| LINE 1: a vertex row dropped (on a standing vertex; on a new one) | 2 | vertex rows: on new vertices, and on a standing vertex of the outline… |
+| LINE 1: a finer vertex not promoted; a far link to the old neighbour; `out` left stale; a stale table | 4 | every table replaced under the writer (the tiny-tables mode): the spli…; finer records beyond the outline: re-indexed with their split edge, a…; one cut between two standing edges: a coarse edge split beyond the fra…; several lines: junctions on earlier lines, a crossing face, dead ends,… |
+| LINE 1: a new face without its owner; an idle source listed as changed | 2 | a record of vertex rows alone leaves its face, and the index's item of…; an owned source, an edge that carries two rows: the parts inherit owne… |
+| LINE 1: new edges, splits or vertices not journalled | 3 | one cut between two standing edges: a coarse edge split beyond the fra… |
+| LINE 2: `sign` dropped (outer; hole) | 2 | sign: a hole ring taken for a face of its own; sign: a hole ring that turns left |
+| LINE 2: `twice` dropped | 1 | twice: a ring two faces name |
+| LINE 2: `area` dropped | 1 | area: a face left out |
+| LINE 2: `meet` dropped (off a vertex; along each other) | 2 | meet: a corner on another line, and two edges along each other from on…; meet: a line drawn across another |
+| LINE 2: `clearance` dropped; at 24 cm; for a new vertex alone; for a new edge alone; the short edge | 5 | clearance: a new edge past a standing vertex, and an edge shorter than…; clearance: a new vertex 24 cm from an edge it does not meet; 25 cm is… |
+| LINE 2: `attract` dropped; exclusive at 26 cm; each reading of a landing | 7 | attract: a landing of another line near a point of this one passes; th…; attract: a line of one edge between its two landings, 26 cm apart, pas…; attract: two consecutive new points of one line 26 cm apart, which ins… |
+| LINE 2: `outline` dropped (vertex; edge; a ring's edge; an edge on no ring) | 4 | outline: an edge of it split since, a line drawn into the source since…; outline: the face inside a standing ring given as a part of the source…; outline: two edges of it in each other's place |
+| LINE 1 / 2: `far` dropped (none; a face; a second edge of the ring) | 3 | far: a face where none stands, none where a face stands, another face; far: every split edge of one ring is held to the face proved on it |
+| the tests this round adds beyond the line: `shape`, `bend` (pure; the door's), `open`, `source`, `rotation`, `nesting`, `row` (dropped; the kernel's own `shape` role let in), E_KEPT | 10 | a finer face inside the source is kept content: E_KEPT, as insertChain…; bend: a split vertex off its standing edge, or before the one it follo…; nesting: a hole counted to the face beside its own; open: a line inside a face that the face does not name as a hole; rotation: two rings joined across a crossing, their areas and sides wh…; row: a key the vertex carries already, one given twice, a role of edge…; shape: arrays that do not hold together; source: two faces of one area, each counted to the other's source |
+
+### Gates (in the tree, 2026-12-23, three workers, PLAT_FUZZ_SEED=20261223)
+
+| gate | command | result |
+|---|---|---|
+| install | `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 corepack pnpm install --frozen-lockfile` | exit 0 |
+| lint | `corepack pnpm lint` | exit 0: `lint: eslint 1346 files, 0 errors, 0 warnings`, `lint: probe-red ok`, `lint: kernel-boundary ok`, `lint: 9 whole-tree checks` |
+| build | `corepack pnpm build` | exit 0 |
+| NEAR (full strength, 10⁴) | `corepack pnpm exec vitest run --maxWorkers=3 packages/kernel/test/faces` | exit 0: `Test Files 14 passed (14)`, `Tests 189 passed (189)` |
+| the scan tests (J812; PLAT_FUZZ_RUNS=1000) | `test/faces/source.test.ts`, `shared.test.ts` and 14 more of `packages/kernel/test` that read sources or the export surface from disk, `tx/write-door.test.ts` among them | exit 0: `Test Files 19 passed (19)`, `Tests 147 passed (147)` |
+| RELATED (PLAT_FUZZ_RUNS=1000) | `corepack pnpm exec vitest related --run --maxWorkers=3 packages/kernel/src/faces/loadSubdivision.ts` (the one source file of the round; only its own tests reach it) | exit 0: `Test Files 3 passed (3)`, `Tests 51 passed (51)` |
+| content scan (J844) | `corepack pnpm scan` | 119 hits, 119 allowed, 0 unreviewed |
+
+### Notes (round S2; none fails the item)
+
+| # | note | handling |
+|---|---|---|
+| N-s2-1 | **`splitFace` throws on a judged cut of a very thin face** (a defect that stood before the round; no line of it): `tx: a judged cut splits its face in two`. Frame [0, 4000]², level-1 lines (4000, 0)–(0, 1472) and (0, 1354)–(32, 1460); in the triangle they leave, the cut (0, 1420)–(12, 1394). Nothing is committed (the batch is undone), but a lawful input meets a throw where C-0214 (2) promises a typed refusal. My reading (PLAUSIBLE): `insertCut` takes a split landing as landed wherever its point went, so a cut whose two ends come to rest on one standing edge passes the unbent test. | **Reported to the session**: `faces/split.ts` was closed to this round. LAWFUL → MAKE-IT-SUCCEED or a typed E_NOT_TWO_CROSSINGS. The random family undoes that one line and counts it as a refusal (`THIN`), any other throw fails it; the round that fixes it drops the branch. |
+| N-s2-2 | **One rare doors' result the proof refuses (`attract`).** A line's own point stands 26 cm or a little more from an edge, the line's next point lands on that edge, and the placement brings the landing within 26 cm of it. The insertion keeps the edge; given the record's own two points it would draw them together, and the record cannot tell the two histories apart. | Refused, typed, nothing written: fails safely (N-45). `planned.ts` `drawnTogether` recognises the class by itself and holds the refusal to it. A planner that lands its lines (S3) meets it in its own plan and draws the points together there. |
+| N-s2-3 | **What the door does not see.** An isolated vertex inside a source (C-0214) is on no ring, so no walk meets it; and what stands outside the sources beside a split vertex is the placement rule's to judge, not the record's. | The planner's reader and landing (S3) read both in the arena. The commit's clearance row (`env.invariants`) refuses whatever stands within `minEdge`. |
+| N-s2-4 | **A clearance the arena would excuse.** The one-ring exemption is read in the record; two outline vertices joined only by an edge outside the sources are not neighbours there. A new edge at one of them that passes within 25 cm of the other is refused though §3.10 excuses it. Not met in the runs above. | Fails safely; a KI for the hardening pass, should a planner meet it. |
+| N-s2-5 | **For the switch (M0-b-03 S13)**, as the round's entry sets it out: `loadSubdivision(o: Overlay, record: SubdivisionRecord): KernelResult<SubdivisionLoaded>` with its two types in `faces/index.ts` beside `splitFace`, and as a write door in `facade/kernel.ts`, `facade/types.ts` and the list of `tx/types.ts`. A face the plan does not cut is no source: a source that holds a finer record is refused E_KEPT. | The session's ruling. |
+
+## Hardening round S2 — the re-run without a finding (lane `build/M0-a-07-fix-s3`, flow flow-7, 2026-12-23)
+
+This lane was opened as a fix round on the closing check's failing lines, but its list was empty and no verdict existed: the
+check (lane `check/M0-a-07-close-s2`) stopped at the machine check after a restart, with 21 of its 44 faults run, all killed.
+**So nothing was fixed and nothing changed**: every file under `src/faces/` and `test/faces/` has the hash the S2 record
+gives it; the outcomes, C-0554 and N-s2-1 … N-s2-5 above stand as they were written. This is the author's side running its own
+tests again, not a closing check: that check is still owed. No fault was planted and the refusal census was not repeated.
+
+| gate (in the tree, three workers) | result |
+|---|---|
+| install, lint (`probe-red ok`, `kernel-boundary ok`), build | exit 0 each |
+| NEAR, 10⁴, at a new seed (PLAT_FUZZ_SEED=731902245) | exit 0: 14 files, 189 tests; changed records: 49 262 refused, 7 906 loaded, 0 throws |
+| the scan tests (PLAT_FUZZ_RUNS=1000, the same seed) | exit 0: 19 files, 147 tests |
+| RELATED (PLAT_FUZZ_RUNS=1000, the same seed) | exit 0: 3 files, 51 tests |
+
+For the closing check: its own table names two faults that only the random family kills, no hand-made case — the far-side link to a
+neighbour that is split too (its K15), and a kept face that only gains a hole (its K19b). It calls this a note; it is left to it.
+
+## Hardening round S2 — pins for guards that had none (lane `build/M0-a-07-fix-s4`, flow flow-7, 2026-12-23)
+
+The closing check (`check/M0-a-07-close-s3`, stopped by a restart before its verdict) found one guard of the proof that no test
+held: its fault K29. **Tests only: `src/faces/loadSubdivision.ts` is unchanged** (sha256 6d3858e0…), so no root, digest, golden
+or report moves, C-0554 stands as written, and the refusals of the registered families are the round's 22 583 before and
+after (the check's own census at seed 424242 reads the same: 10 699 + 11 884).
+
+| line | outcome | evidence |
+|---|---|---|
+| the machine check | not this lane's: this container prints the id the brief names | `tools/machine_profile.py --id`: …@ 2.10GHz:4cpu:16gib |
+| LINE 2, the `source` guard on outline edges (K29) | **PINNED** | `proveSubdivision.test.ts` 'source: two sources of one area, all the faces of each counted to the other': two owned sources of equal area, their indices exchanged, are refused `source` by the proof and the door, the arena bit for bit and both owners as they were; the lawful record beside it loads and keeps the owners. With the guard false: 1 of 57 red, `expected 'proved' to be 'E_INVARIANT'`. |
+
+The check's three unjudged survivors (Y02b, Y03, Y04), the faults it had not run, and 22 further half-clauses of the proof were
+run here too. **Every guard was right; several had no pin.** Without it, each of these let a wrong record through:
+
+| guard | what passed without it | fault | new case |
+|---|---|---|---|
+| `bend`, past the far end | at a reflex corner of the source a split vertex beyond its edge's end lies inside the source: proved | Y02b | 'bend: a split vertex past the far end …' |
+| `rotation`, a link that turns back | one line given as two rings: proved | Y03 | 'rotation: one line given as two rings …' |
+| `outline`, an edge named twice | each side of the edge split at a point of its own: the splice tore the walk | Y04b | 'outline: one edge named twice …' |
+| `outline`, an edge's two ends | two dead ends at one vertex, each given as the other: loaded | S16, S17 | 'outline: two standing dead ends …' |
+| `outline`, a dead vertex | a freed slot whose point is still in the table: loaded | S19 | 'outline: a standing vertex that is gone …' |
+| `shape`: links against sides, a standing vertex twice, a y off the lattice, a piece in two edges or with a row set, an empty row set, an entity without a name | proved, or a throw in the proof | Y06, S01, S03, S04, S05, S09, S12 | 'shape: …', the second table and the dead end |
+| `row`: an ordinal past a u16, one on a plain role | a throw in the splice | S13, S14 | 'row: …' |
+| `outline`, y alone moved | loaded | Y10 | 'outline: an edge of it split since …' |
+
+Also pinned, where another test of the proof still refused or only the random family saw the fault: a ring that leaves the plan
+(Y08), `shape`'s order, self-edge, open-side and no-ring clauses (S06, S07, S08, S10, S11), the far-side link to a neighbour split
+too (K15) and a kept face that only gains a hole (K19b).
+
+Fault table: 40 faults in one mirror (proved isolated, restored after each, removed at the end), the two hand-made files alone, 57 tests, the unchanged source
+green. **37 KILLED, 3 equivalent**:
+
+- **Y04** (a finer edge in the outline) and **S18** (a dead edge): every outline edge names a side in a source, and neither kind is ever
+  on a ring of the batch's level, so the ring walk after it refuses with the same code and tag ('an edge is on no ring of its source').
+- **Y09** (a far face reached by two split edges listed twice): the second entry repeats the first, and the comparison finds equal
+  digests, content, index and commit record, the standing items packed or not. The guard saves work.
+
+| gate (in the tree, three workers) | result |
+|---|---|
+| install, lint (`probe-red ok`, `kernel-boundary ok`), build | exit 0 each |
+| content scan | 119 hits, 119 allowed, 0 unreviewed |
+| NEAR, 10⁴, PLAT_FUZZ_SEED=408811273 | exit 0: 14 files, 198 tests |
+| the scan tests (PLAT_FUZZ_RUNS=1000, the same seed) | exit 0: 19 files, 147 tests |
+| RELATED (PLAT_FUZZ_RUNS=1000, the same seed) | exit 0: 3 files, 60 tests |
+
+## Closing check of hardening round S2 (lane `check/M0-a-07-close-s4`, flow flow-7, 2026-12-23)
+
+Verdict PASS, `checks/M0-a-07-s2.md`. One new note; it does not fail the item.
+
+| # | note | handling |
+|---|---|---|
+| N-s2c-1 | **No test holds each side of the `source` guard on outline edges by itself** (`loadSubdivision.ts`, `ringFault`, `for (const s of [0, 1] as const) … sourceOf(2 * e + s) !== q.sides[s]`). The guard is right. Reading the left sides only (this check's Z1) or the right sides only (Z2) passes all 57 hand-made cases and the random family, since the pinned record has sources on both. Z1 is not equivalent: two owned sources of equal area that share no edge, every outline edge directed with its source on the right, the indices exchanged, load and change owners; the shipped guard refuses them `source`. | A further test for the hardening pass (M4), or the next round that opens the file: that record, once with its sources on the left of every outline edge and once on the right. Probe: `/home/user/maps-scratch/waves/check-M0-a-07/s4/zzR/zz-right.test.ts` (its last block). |
