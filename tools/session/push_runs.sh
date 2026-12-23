@@ -36,14 +36,15 @@ for d, dirs, files in os.walk(root):
     dirs[:] = [x for x in dirs if x not in skip and not os.path.islink(os.path.join(d, x))]
     for f in files:
         p = os.path.join(d, f)
-        if 'scan' in f.lower() or os.path.splitext(f)[1] not in ext or os.path.islink(p): continue
+        if ('scan' in f.lower() and not f.endswith('.rc')) or os.path.splitext(f)[1] not in ext or os.path.islink(p): continue
         try: n = os.path.getsize(p)
         except OSError: continue
         if n > 5_000_000 and not f.endswith('.log'): continue
-        found.append((min(n, 200_000) if f.endswith('.log') else n, p))
+        found.append((-os.path.getmtime(p), min(n, 200_000) if f.endswith('.log') else n, p))
 total = 0
-for n, p in sorted(found):
-    if total + n > 60_000_000: break
+left = 0
+for _, n, p in sorted(found): # the newest first: a finished leg's stores go last
+    if total + n > 60_000_000: left += 1; continue
     total += n
     q = os.path.join(t, os.path.relpath(p, root)); os.makedirs(os.path.dirname(q), exist_ok=True)
     try:
@@ -51,7 +52,7 @@ for n, p in sorted(found):
             if p.endswith('.log') and os.path.getsize(p) > 200_000: a.seek(-200_000, 2)
             shutil.copyfileobj(a, b)
     except OSError: pass
-print(len(found), 'files,', total, 'bytes')
+print(len(found), 'files found,', left, 'left out for room,', total, 'bytes')
 P
   mkdir -p "$T/stage"
   export GIT_INDEX_FILE=$T/index
