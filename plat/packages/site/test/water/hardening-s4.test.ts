@@ -22,6 +22,9 @@
 //   `partsOf` drops from the body and the fast ring never keeps as a hole), and seed 184 commits. (Round S5, N-s4c-1:
 //   the made-area clause withdrawn — a hole the clean leaves under SLIVER_AREA_CM2 is dropped whatever area the kernel
 //   made it, the measure `partsOf` drops by; hardening-s5.test.ts pins the band. This file's pins stand unchanged.)
+//   (Round S7, Q248: the pocket inside a pocket was a crossing of two parallel banks that does not exist; the river's
+//   fast ring stands now. The kernel's ring is reached by refusing the fast ring's insertion once — a planted refusal on
+//   the façade — and its two islets still refuse the stage under Q122's mutant.)
 //   An outer ring is proved
 //   whatever its area: slow-rings.test.ts's loop river (50 cm wide across its own course: the kernel's buffer gives
 //   four small outer rings, one of 2.4 m²) stays refused with its cause, never dropped `empty`; and here a small outer
@@ -39,7 +42,7 @@ import { baseRivers } from '../../src/hydro/index.js';
 import { baseTerrain, GROUND_KEY, TOWN_ROOT, type SiteEnv } from '../../src/terrain/index.js';
 import { provedRings } from '../../src/water/polygons.js';
 import { reachOf, runS1, s1Stage, type S1Output } from '../../src/water/index.js';
-import { frameOf, ground, hardFailures, heldRefs, pointSegGap, pt, riverFixture, siteContext, SMALL_ARENA } from './support.js';
+import { frameOf, ground, hardFailures, heldRefs, pointSegGap, pt, refusingFirstRiverShore, riverFixture, siteContext, SMALL_ARENA } from './support.js';
 
 /** The hydro cell holding (x, y): the test's own floor arithmetic on the grid, clamped (§2.3's "the cell containing"). */
 function cellHolding(g: { cellCm: number; cols: number; rows: number; originX: number; originY: number }, x: number, y: number): number {
@@ -105,8 +108,11 @@ describe('Q114: a bank outfall the snap moves across a hydro cell edge takes the
   });
 });
 
-/** The registered S1's composition (see the header) on `bp` at `seed`: its output, the arena and the S1 input's water. */
-function registeredS1(bp: { size: { rung: 'CITY'; aspect: number; areaHa?: number }; site: Record<string, unknown> & { river: unknown } }, seed: number): { out: ReturnType<typeof runS1>; plat: Plat; course: readonly { x: number; y: number }[]; widths: Int32Array } {
+/**
+ * The registered S1's composition (see the header) on `bp` at `seed`: its output, the arena and the S1 input's water; with
+ * `slow`, the fast ring's insertion refused once, so the stage takes the kernel's own rings.
+ */
+function registeredS1(bp: { size: { rung: 'CITY'; aspect: number; areaHa?: number }; site: Record<string, unknown> & { river: unknown } }, seed: number, slow = false): { out: ReturnType<typeof runS1>; plat: Plat; course: readonly { x: number; y: number }[]; widths: Int32Array } {
   const base = siteContext(seed, 'CITY');
   const rng = createRng();
   const key = mintTownRoot(seedKey(seed)).entityKey as Hash128;
@@ -125,7 +131,8 @@ function registeredS1(bp: { size: { rung: 'CITY'; aspect: number; areaHa?: numbe
   // the base arena (layout's baseArena): the frame, one index cell of 50 m
   const plat = createPlat(GROUND_KEY, frameOf(bp.size as never));
   attachIndex(plat, { gridCellCm: 5000 });
-  const kernel = createKernel(new Map([[GROUND_KEY, plat]]));
+  const facade = createKernel(new Map([[GROUND_KEY, plat]]));
+  const kernel = slow ? refusingFirstRiverShore(facade) : facade;
   const stage = s1Stage();
   const out = stage.run(stage.inputsOf({ terrain: terrain.value, water: water.value, mouth: 'none', kernel } as never, { kind: 'all' }), ctx);
   return { out, plat, course: river?.course ?? [], widths: river?.widthProfile ?? new Int32Array() };
@@ -185,13 +192,14 @@ describe('Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped be
     expect(provedRings([outer, pocket(3.3).reverse()], REACH, [])).toBe('not clear (rings meet)');
   });
 
-  it('relief-3000 (default configuration) seed 184: the river\'s fast ring refused `a pocket inside a pocket`, the kernel\'s ring commits — S1 no longer refuses the lawful river', () => {
-    const { out, plat, course } = registeredS1(RELIEF_3000, 184);
+  it('relief-3000 (default configuration) seed 184: the river\'s fast ring refused once, the kernel\'s ring with its two islets commits — S1 no longer refuses the lawful river', () => {
+    const { out, plat, course } = registeredS1(RELIEF_3000, 184, true);
     if (!out.ok) throw new Error(`${out.code} ${out.detail}`);
     // the composition traced the spike's river (its course as the runner's capture holds it: 1 672 points)
     expect(course.length).toBe(1672);
     const o: S1Output = out.value;
-    expect(o.report.fallbacks).toEqual([{ id: 'water:river:0', why: 'offset: a pocket inside a pocket' }]);
+    expect(o.report.retried).toBe(true);
+    expect(o.report.fallbacks).toEqual([{ id: 'water:river:0', why: 'slow only' }]);
     expect(o.report.dropped).toEqual([]);
     expect(o.water.bodies.map((b) => b.id)).toEqual(['water:river:0']);
     const { refs, live } = heldRefs(o.terrain.id, o);

@@ -715,3 +715,319 @@ New findings of the closing check, none a blocker (the brief's rule (3); N-45). 
 | N-s5c-3 | **For the session: the round's queue row is not in this tree.** `docs/M0-FIX-QUEUE.md` ends at Q191 (`grep '^\| Q193 '`: no row) and `docs/PROGRESS.md` holds no J786; the builder (its section above) and this check read the row's substance — N-s4c-1 and `checks/M0-e-03-s4.md` "Judgments" — whole instead. | The session's docs at the merged round's landing. | session |
 | N-s5c-4 | **For the session: the closing checker's disclosure.** Its first `grep` of `docs/lane-events.log` for the item's lanes also printed the builder's waiter lines (14033 – 14048, one with the builder's census and RELATED figures), and a heading `grep` of this file printed the builder's row outcome and two mutant names, before its probe plan was written. None of it is used as evidence (every figure in the verdict is the checker's own run; six of its eleven mutants are not the builder's). The check ran on three seats of the lane (J714's hand-off; a machine restart on 2026-11-13 about 00:07Z killed the first chain of long runs, and a second seat restarted the unfinished part). | The session's ruling, if any; a lane-key grep anchored on ` check/` avoids it. | session |
 | N-s5c-5 | **For the session: RELATED@1000's one red is the head's declared canary, not the round's.** `PLAT_FUZZ_RUNS=1000 … vitest related --run --maxWorkers=1 packages/site/src/water/polygons.ts` on the tree: 286 files, 3561 / 3562, seed −1993692886; the one red `bench/test/site/summary.test.ts` "the canary CITY record re-derived on this tree is the run's …" — "relief-60 coarse seed 46 moved: re-run the summary (Q36)", expected `eb2046dd…b0e2b0`, received `4c9647bf…5ac05d` (J772 (7)). The same file on the checker's before-image (the pre-round `polygons.ts`, leg 1's hydrology) is red on the same title with the same received digest `4c9647bf15914e6d5f21b2986131f1600cb44744cd09d8b591589937665ac05d`: round S5 did not move the record. No other red: Q152's bands tests, J176's reference-machine tests and Q153's flake were not red in this run. | The session's re-run of the site summary (J772 (7)); nothing for the item. | session |
+
+## Hardening round S7 (lane `build/M0-e-03-fix-s7`, 2026-12-23; the session's round: J237 (2), J238, J567, J820, J862, J186, J192, J263 Q1 / Q6, J264 / N-58, J290, N-45; queue rows Q248, Q249, Q261, note N-s5c-4 of `checks/M0-e-02-notes.md`; choices C-0555) — the builder's row-by-row outcome
+
+Inside the item's owns only. Source changed: `water/offset.ts` (LINE 1; `NEEDLE_COS` exported, `nearMiddles` added),
+`water/polygons.ts` (LINES 2 to 5), and comments of `water/types.ts` and `water/index.ts`. Tests: new
+`hardening-s7.test.ts` (46 tests), `mouths.test.ts` (11, LINE 4), their builders `s7.ts`, four fixtures (`jog-slices.json`
+and `tip-slices.json` copied from the round's entry, `jog-rings.json`, `s7-courses.json`); re-made: `rings.test.ts`,
+`hardening-s4.test.ts`, `exit-bar.test.ts` (below); `slow-rings.test.ts`'s façade with the first shore refused moved to
+`support.ts`, no assertion changed. No export of an index or the barrel changed. `provedRings`, `stage.ts`, `faces.ts` and
+`outfalls.ts` are byte for byte the base's. **The tree is one WITHOUT round S6.** LINES 1 and 2 are both in: neither is to be
+taken without the other.
+
+### Row by row
+
+| line | outcome | what changed | pins | mutants |
+|---|---|---|---|---|
+| LINE 1 (Q248's cause, Q261) | **FIXED** | `segCross`: a pair whose scaled divisor `ratio` would refuse (`\|den · 1024\| < 1`) has no crossing, read before either quotient; the comment corrected | hardening-s7 'LINE 1' (6): four pairs parallel up to rounding, two of them with a determinant that is not 0; the 0.06° crossing (determinant 0.4); the river back along itself at a slant with 3 m of land between (area = course × width within 1 %; on the base under half of it, silently, on the fast ring); town 980 (one of the four): no `fallbacks`, 99 040 m²; relief-3000 `coarse` 947: 108 729 m² (95 740 before); the folds | M1a, M1b, M1c |
+| LINE 2 (Q248) | **FIXED — MAKE IT SUCCEED** | the declared rung in `waterPolygons` after `provedRings`' refusal (`mendedRings`): step 1 `mendStep` with `dropJogs`; step 2 `neckHalf` and `slowRings` once more | hardening-s7 'LINE 2' (3 blocks): both slices; both refused rings as literals; the edge vertex; 59 against 61 cm; three necks through `runS1` (one hole, three land components, every hard row); 70 cm not cut; 40 cm and 70 cm on one river; the stage's detail; the loop river's text; `rings meet` by hand never mended | M2a – M2h |
+| LINE 3 (Q249) | **FIXED** (three of the four rivers have their line; the fourth passes the contract) | `squareTips` in `tipsCut`, at `keep`'s door | hardening-s7 'LINE 3': slices 708 and 126 (`sharpCorner` before, a skeleton after); 251 and 298 byte-equal; the grazing river through `runS1` on every side, inlet and outlet (10 runs), the edge under the old tip `margin` alone; by hand 99 / 100 / 101 cm, both ways round, a blunt corner, a short stretch, a cut that fails the proofs | M3a – M3h |
+| LINE 4 (N-s5c-4) | **FIXED** | in `mendStep`, where an earlier body stands: `weldRing` (37 cm), `dropFolds`; after the proofs `throughWater` | mouths.test.ts (11) | M4a – M4i |
+| LINE 5 | **FIXED** | `provedOnEdge`: `edgeRings` before the clean; where the proofs then fail, the rings as the overlay left them | hardening-s7 'LINE 5': the river entering at 0.0125 (16 833 of 20 735 m² before, 20 684 now), its inlet edge `margin` and `shore`; ± 26 cm moved and 45 cm left on all four sides; a square crossing byte-equal; the guard by hand | M5a – M5e |
+
+**Where the code differs from the round's text, and why.**
+* The brief expected the kernel's ring on the base for two slanted parallel limbs. On this course the base's fast ring
+  STANDS, with 4 543 of 11 188 m² (the false loop reads as covered): the pin reads the area, not `fallbacks`.
+* LINE 5's step sits beside `slowRings`, not in it, because its guard needs both ring sets. The rung tries the set on the
+  edge, then the overlay's own; `slowRings` runs once more at most for a neck. A refusal that stands carries the cause of
+  the overlay's own rings: today's text.
+* Folds go wherever an earlier body stands, not only after a weld. With `dropFolds` tied to a weld, eight tributaries more
+  stayed refused in the three-tributary family (46 in place of 38): the overlay leaves folds along the shore too.
+* `cutTip` walks on past vertices of the edge stretch nearer than 1 m to the cut; a stretch counts by its end, not by its next vertex.
+* 'The weld run before the first proof on every body' is not equivalent: on standing bodies it moves bytes (pin: `basin` 0°
+  `coarse` 3, one vertex within the weld's reach and the proofs passing).
+
+**The other uses of `quot`, read one by one: no second fault.** `unitOf` returns null under 1 cm first; crossings.ts's flow
+skips `len < 1` and its window divides by the band (`siteCrossings` throws under 1 cm); `offsets` divides by `cosHalf · 1024`,
+at least 512; `cap` by a half-width (25 cm in the smallest test river, metres in a town); `clearOf` by a length over 10;
+`splitEstuary` and `simplifyChain` test ≥ 1; outfalls.ts divides by the stretch, a table's constant. `clipToArena`'s
+divisor can be refused, when both ends lie within a thousandth of a centimetre of the side: t = 0 is then as true as any
+other. This round's own use, in `cutTip`, divides by a difference of whole centimetres that is at least 1.
+
+### The tests re-made (LINE 1)
+
+* `rings.test.ts` 'a keyhole loop keeps its pocket as a hole': the pinned hole was the false cut (the neck has 2 m of open
+  land). The keyhole now closes: its limbs run 9 m apart over 15 m on a 10 m river, and the hole is a real one; the second
+  half (`meets an earlier body`) is on that hole. A new test holds the old course: one ring, no hole, both banks there.
+* `hardening-s4.test.ts` Q122, relief-3000 seed 184: before `fallbacks` `offset: a pocket inside a pocket`; now the fast ring
+  stands, so the test refuses its insertion once (planted) and reads `retried` true, `slow only`. Q122's mutant (the sliver
+  drop removed) is still red, there and on the 3.3 m² pocket.
+* `exit-bar.test.ts`, the CITY frames: frame 4 `['water:river:0: offset: a pocket inside a pocket', 'water:tributary:0: offset:
+  a pocket inside a pocket']` → `['water:tributary:0: meets an earlier body']`; frame 10 the same two → `[]`; frame 3 `[]`.
+
+### The declared shift, measured (the 4 000 census towns: relief-60 and relief-3000, `default` and `coarse`, seeds 0 to 999)
+
+| | before | after |
+|---|---|---|
+| rivers that leave the fast ring for the kernel's | 1 663 | 49 (45 `near the edge`, 3 `near-touch`, 1 `not simple`) |
+| fast rings that stood (2 337) | | 2 183 byte-equal, 154 moved, 16 of them by more than 1 % of the area |
+| rivers that go from the fast ring to the kernel's, at the polygons | | 0 |
+| the same at the commit: a fast ring the kernel's insertion refuses, S1 made again on the kernel's ring (`retried`) | 0 (S1 run on the 154) | 1: relief-3000 `default` 683 (below, 'FOR THE SESSION') |
+| rivers refused (the four towns) | 4 | 0 |
+| fast rings with a tip cut (LINE 3) | | 4, exactly those named: 47.4, 31.9, 35.3 and 48.5 m² (`coarse` 412, 708, `default` 126, 708) |
+
+So LINE 1 moves 1 768 rivers. **The judge** (the kernel's own buffer of the same course, clipped; every one of the 1 768;
+outlines sampled every 2 m, distances not capped):
+
+| | before | after |
+|---|---|---|
+| the 154: area off the judge's, median / worst | 0.104 % / 11.89 % | 0.052 % / 0.20 % |
+| the 154: farthest point, median / p95 / worst | 10.2 m / 73 m / 128 m | 0.82 m / 3.0 m / 6.9 m |
+| the 1 614: area, median / worst (four refused before) | 0.216 % / 1.19 % | 0.040 % / 0.27 % |
+| the 1 614: farthest point, median / p95 / worst | 0.20 m / 0.27 m / 413 m | 0.85 m / 3.3 m / 29.7 m |
+| the 1 614: along a river, median of the p95 | 10 cm | 12 cm |
+
+None of the 154 ends farther from the judge at its farthest point than before (ten equal, the rest nearer), and no river's
+area ends more than 0.5 % from it. At single points the fast ring is the coarser outline: 922 of the 1 614 have a farthest
+point more than 50 cm worse than the kernel's ring had.
+
+**The site sample** (relief-60 and relief-3000, both configurations, seeds 1 to 8 at the test size, S1 through the runner):
+LINE 1 alone against the whole round, 32 of 32 equal in report and in the print of L0; 9 of 32 move by LINE 1.
+
+**LINE 3 on the whole rivers** (`skeleton`, use `spine`): the stretch on the edge shortens 584.8 → 490.0 m (`coarse` 412), 424.8 →
+361.1 (`coarse` 708), 436.0 → 365.5 (`default` 126), 588.2 → 491.2 (`default` 708). `coarse` 708, `default` 126 and 708 answer
+a skeleton. `coarse` 412 passes the contract and fails the validator, 'face 392 is open at node 393' (M0-a-11, its round
+S9). `default` 251 and 298 keep every byte. One river on the kernel's ring is cut as well, now that LINE 5 gives it a
+vertex on the edge: relief-60 `default` 528, 62.5 m².
+
+**LINE 5 on the 49 rivers that stay slow**: 31 gain vertices on the edge; the kept ring lacked up to 2.21 % of the clip's
+area (over 0.5 % in 6 rivers), now at most 0.54 % (relief-60 `default` 409). 15 keep every byte: relief-3000 `coarse` 315, relief-3000 `default` 200, relief-3000 `default` 392, relief-3000 `default` 854, relief-60 `coarse` 450, relief-60 `coarse` 301, relief-60 `coarse` 856, relief-60 `coarse` 728, relief-60 `default` 96, relief-60 `default` 285, relief-60 `default` 319, relief-60 `default` 889, relief-60 `default` 116, relief-60 `default` 215, relief-60 `default` 653. `default`
+854 is the guard's: refused `not simple` with the step, standing without it. The 34 that move, in m²:
+
+| river | the fast ring | the clip | kept before | kept now | vertices on the edge |
+|---|---|---|---|---|---|
+| relief-60 `default` 528 | near the edge | 350 902 | 348 386 | 350 482 | 0 → 4 |
+| relief-60 `default` 409 | near the edge | 302 466 | 300 838 | 300 842 | 2 → 4 |
+| relief-60 `default` 184 | near the edge | 74 527 | 72 920 | 74 377 | 2 → 3 |
+| relief-60 `default` 448 | near the edge | 187 797 | 186 566 | 187 595 | 2 → 16 |
+| relief-3000 `default` 938 | near the edge | 258 177 | 257 055 | 257 641 | 2 → 4 |
+| relief-60 `coarse` 420 | near the edge | 153 910 | 152 834 | 153 707 | 2 → 3 |
+| relief-60 `default` 982 | near the edge | 258 238 | 257 347 | 257 918 | 2 → 3 |
+| relief-60 `coarse` 210 | near the edge | 188 587 | 187 699 | 188 310 | 2 → 5 |
+| relief-60 `default` 946 | near the edge | 251 393 | 250 562 | 250 943 | 2 → 7 |
+| relief-60 `coarse` 946 | near the edge | 251 632 | 250 822 | 250 721 | 0 → 5 |
+| relief-60 `default` 789 | near the edge | 446 268 | 445 556 | 445 557 | 4 → 4 |
+| relief-3000 `coarse` 712 | near the edge | 30 349 | 29 680 | 30 287 | 2 → 4 |
+| relief-60 `coarse` 196 | near the edge | 496 568 | 495 956 | 495 956 | 2 → 7 |
+| relief-60 `default` 863 | near the edge | 454 356 | 453 765 | 453 777 | 4 → 6 |
+| relief-60 `default` 296 | near the edge | 121 567 | 120 982 | 121 381 | 2 → 10 |
+| relief-60 `default` 400 | near the edge | 174 818 | 174 280 | 174 576 | 2 → 7 |
+| relief-60 `default` 601 | near the edge | 321 595 | 321 100 | 321 112 | 2 → 4 |
+| relief-60 `default` 152 | near the edge | 292 879 | 292 480 | 292 488 | 2 → 9 |
+| relief-60 `default` 558 | near the edge | 206 848 | 206 514 | 206 519 | 2 → 7 |
+| relief-60 `default` 555 | near the edge | 214 951 | 214 622 | 214 625 | 2 → 8 |
+| relief-60 `default` 351 | near the edge | 185 224 | 184 903 | 184 904 | 4 → 4 |
+| relief-3000 `default` 816 | near the edge | 166 639 | 166 319 | 166 320 | 4 → 4 |
+| relief-60 `default` 392 | near the edge | 269 506 | 269 189 | 269 200 | 2 → 7 |
+| relief-60 `default` 187 | near the edge | 300 249 | 299 960 | 299 968 | 2 → 6 |
+| relief-3000 `coarse` 797 | near the edge | 117 364 | 117 103 | 117 101 | 2 → 4 |
+| relief-60 `coarse` 969 | near the edge | 169 498 | 169 273 | 169 276 | 2 → 10 |
+| relief-60 `default` 551 | near the edge | 149 408 | 149 210 | 149 209 | 2 → 9 |
+| relief-60 `default` 609 | near the edge | 142 369 | 142 183 | 142 184 | 4 → 8 |
+| relief-60 `coarse` 551 | near the edge | 146 330 | 146 150 | 146 151 | 2 → 7 |
+| relief-60 `coarse` 272 | near the edge | 159 272 | 159 121 | 159 138 | 2 → 7 |
+| relief-60 `default` 892 | near the edge | 101 422 | 101 272 | 101 268 | 2 → 8 |
+| relief-60 `default` 639 | near the edge | 105 946 | 105 808 | 105 969 | 2 → 6 |
+| relief-3000 `coarse` 309 | near the edge | 39 925 | 39 825 | 39 826 | 4 → 5 |
+| relief-60 `default` 962 | near the edge | 71 822 | 71 734 | 71 732 | 2 → 9 |
+
+`coarse` 946 ends 101 m² under what it kept before, 0.36 % under the clip.
+
+### LINE 2: necks, and the four towns
+
+81 synthetic omega courses (half-widths 5, 12, 24 m; 22 to 70 cm of land; three skews): refused 29 on the base, 45 on LINE 1
+alone, **0** on the round; every one commits through `runS1` with no hard row broken. The four towns S1 to S6
+(`bench/src/site/compose.ts`, CITY): refusals 4 on the base, 0 on LINE 1 alone, 0 on the round, and 0 with LINE 1 switched
+off, where each stands on 'mended on the kernel's rings: a jog of the bank dropped'.
+
+### LINE 4: the family (twelve small terrains, nine bearings, no mouth and estuary, both cells, seeds 1 to 3; 1 296 runs each)
+
+| | two tributaries, before → after | three, before → after |
+|---|---|---|
+| S1's refusals; hard rows broken | 0 → 0; 0 → 0 | 0 → 0; 0 → 0 |
+| tributaries `refused` | 102 → 5 | 220 → 38 |
+| `empty` | 6 → 7 | 17 → 18 |
+| `retried` | 1 → 1 | 0 → 0 |
+| estuary not split | 18 → 12 | 18 → 12 |
+| bodies mended | 96 | 195 (two by a neck) |
+
+LINE 1 alone leaves 100 refused with two tributaries, so it does not cure this class. The body that goes from `refused` to
+`empty` in each family is `bowlR` 280° estuary `default` 3, tributary 0: mended, then nowhere 1 m deep. Bodies that stood
+and are dropped now: none with two; four with three, each tributary 2 with an earlier tributary now in its way: `basin` 160°
+estuary `coarse` 3 (`meets an earlier body`), `bowlR` 160° estuary `default` 3, `bowlR` 200° `coarse` 2 with and without a mouth
+(`near-touch`). What is left is on `bowlR` for two tributaries: banks laid on one another, and bodies whole inside the
+river's channel (C-0229 (2): the drop is lawful, and reported). Against LINE 1 alone, two tributaries: 3 925 standing
+bodies keep every byte and 172 move — 157 on the kernel's ring `near the edge` (LINE 5), 11 on fast rings (a tip cut, or a
+neighbour that stands now), and four beside a mended body or with a vertex at the edge.
+
+### The refusal census (J264 (4), N-58) and verdicts (J290)
+
+| family | runs | before | after |
+|---|---|---|---|
+| the exit bar's 100 seeds and CITY frames 4, 10, 3 | 103 | refusals 0, dropped 0, retried 0, fallbacks 17 | 0, 0, 0, fallbacks 7 (`near the edge` 3, `meets an earlier body` 2, estuary not split 2); hard rows broken 0 |
+| relief-3000 `default`, S1 through the runner, seeds 1 to 200 | 200 | refusals 0, dropped 0, retried 0, fallbacks 128; S1 3.7 s a town | 0, 0, 0, fallbacks 1 (`near the edge`); 1.0 s a town (four processes beside it: informative only) |
+| the census towns' rivers, at the polygons | 4 000 | 4 refused | 0 |
+| those of them that move or stay slow, S1 through the runner at CITY | 1 817 | 4 refused; `retried` 0 (read on the 154 with a fast ring) | 0 refused, 0 dropped, `retried` 1 (relief-3000 `default` 683), every stage-end row holding |
+| omega necks | 81 | 29 refused | 0 |
+| tributaries, two and three | 2 592 | 322 refused, 23 empty | 43, 25 |
+
+Verdicts: a jog, a neck and a mouth beside its shore are LAWFUL input spoiled by OUR OWN INTERMEDIATE — MAKE IT SUCCEED,
+done. The 43 tributaries and 25 empties left are courses laid on one another; C-0229 (2) drops the later one and reports it.
+
+### The mutant table (J169, J183)
+
+34 mutants in the lane's mirror (deleted), each on hardening-s7, mouths, rings, slow-rings and hardening-s5 at 1 000 fuzz runs
+(Q122 on hardening-s4); every one red, the unmutated mirror green.
+
+| id | mutation | red |
+|---|---|---|
+| M1a | `den === 0` restored | hardening-s7 8, rings 1: 'two segments 8 m apart, parallel but for the rounding of their coordinates, have none; the …' |
+| M1b | the floor a thousand times higher | hardening-s7 1: 'a true crossing at a very small angle is still found: two 20 cm segments 0.06° apart, their …' |
+| M1c | `meets`' four `on(…)` readings removed | hardening-s7 1: 'a ring that folds back on itself, or runs twice along one line, is not simple; a course …' |
+| M2a | step 1 removed | hardening-s7 5: 'the slice of town 980, on the kernel's ring only: the body stands on the refused ring less …' |
+| M2b | the jog under 30 cm | hardening-s7 6: 'the slice of town 980, on the kernel's ring only: the body stands on the refused ring less …' |
+| M2c | step 2 removed | hardening-s7 5: 'half-width 500 cm, 46 cm of land between the limbs: S1 commits the river cut through its …' |
+| M2d | a near pair 80 cm | hardening-s7 1: 'two bends on one river, 40 cm of land in the first neck and 70 cm in the second: the first …' |
+| M2e | a fixed vertex may go | hardening-s7 1: 'a vertex on the arena's edge is never the one dropped: a river that touches the edge at one …' |
+| M2f | the rung for every cause | hardening-s7 1: 'by hand: rings refused `rings meet` are not mended, though dropping a hole's jog would part …' |
+| M2g | the mend not reported | hardening-s7 6, mouths 4: 'the slice of town 980, on the kernel's ring only: the body stands on the refused ring less …' |
+| M2h | the jog under 80 cm | hardening-s7 1: 'a jog is measured as `clearRing` measures: neighbours 59 cm apart lose the vertex between …' |
+| M3a | no cut | hardening-s7 12: 'relief-60 default 708: the ring with its tip has no middle line (`sharpCorner`), the …' |
+| M3b | the bound 5° | hardening-s7 3: 'relief-3000 default 251: a tip of 1.16° or 1.18° is lawful and keeps every byte' |
+| M3c | one direction of the ring | hardening-s7 7: 'a river that grazes the edge, mirrored in x, the east side, at its inlet: one cut, 1 m deep …' |
+| M3c2 | the other direction only | hardening-s7 7: 'relief-60 default 708: the ring with its tip has no middle line (`sharpCorner`), the …' |
+| M3d | one axis | hardening-s7 4: 'a river that grazes the edge, turned, the south side, at its inlet: one cut, 1 m deep and …' |
+| M3e | the cut 10 cm deep | hardening-s7 14: 'relief-60 default 708: the ring with its tip has no middle line (`sharpCorner`), the …' |
+| M3f | the vertex at the depth kept | hardening-s7 1: 'by hand: a bank with a vertex 99, 100 or 101 cm deep is cut at the same place within a …' |
+| M3g | any stretch on the edge is long enough | hardening-s7 1: 'by hand: a corner over 1° stays, the ring returned as it came; so does a tip whose stretch …' |
+| M3h | the cut without the proofs | hardening-s7 1: 'by hand: where the cut ring fails the proofs, the uncut rings stand — the cut's inner …' |
+| M4a | the weld removed | mouths 6: 'valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before …' |
+| M4b | its reach 2 cm | mouths 8: 'valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before …' |
+| M4c | its reach 100 cm | mouths 1: 'by hand: the weld reaches 37 cm on either side of the shore and no farther — a vertex 45 cm …' |
+| M4d | the weld before the first proof on every body | mouths 5: 'valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before …' |
+| M4e | the fold step removed | mouths 2: 'by hand: a fold that lies along the shore as the overlay left it goes too, no vertex drawn' |
+| M4i | the fold step only after a weld | mouths 1: 'by hand: a fold that lies along the shore as the overlay left it goes too, no vertex drawn' |
+| M4f | the chord check removed | mouths 1: 'by hand: a segment with both ends on an earlier body's shore that runs through its water …' |
+| M4g | the weld moves the arena's edge | mouths 1: 'by hand: the weld reaches 37 cm on either side of the shore and no farther — a vertex 45 cm …' |
+| M5a | the step removed | hardening-s7 1: 'a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the …' |
+| M5b | the guard removed | hardening-s7 1: 'the step never makes a refusal: a ring that folds back along the edge once its vertex is on …' |
+| M5c | its reach 100 cm | hardening-s7 6: 'by hand, the west side: a vertex 26 cm inside the edge and one 26 cm outside it are moved …' |
+| M5d | one axis | hardening-s7 2: 'by hand, turned, the south side: a vertex 26 cm inside the edge and one 26 cm outside it …' |
+| M5e | inside only | hardening-s7 5: 'by hand, the west side: a vertex 26 cm inside the edge and one 26 cm outside it are moved …' |
+| Q122 | C-0512's sliver drop removed | hardening-s4 2: 'a pocket (a hole) of 3.3 m² 10 cm off the outer ring is an islet below the sliver area: …' |
+
+### FOR THE SESSION
+
+* **Q248: closed** by LINES 1 and 2. **Q261: closed** by LINE 1. **Q249:** three rivers closed; `coarse` 412 waits on M0-a-11 S9.
+  **N-s5c-4: closed**; the rest of its family is the lawful overlap above.
+* **Q281, the list.** Of the 1 768 rivers that move, 39 stand more than 5 m from the kernel's buffer at a point, 6 of them more than 10 m (three of those six are islets of the judge's own); 47 places:
+
+| town | which outline | at (x, y), cm | off by, m | from the course, m | half-width near by, m | reason |
+|---|---|---|---|---|---|---|
+| relief-3000 `default` 184 | the judge | (-351607, 268158) | 29.7 | 0.0 | 29.665 to 29.675 | an islet of the judge's own on the course (3.3 m²) |
+| relief-3000 `default` 776 | the judge | (-157212, -393358) | 23.6 | 0.0 | 23.575 to 23.575 | an islet of the judge's own on the course (4.5 m²) |
+| relief-3000 `default` 648 | the judge | (-160027, 321018) | 19.7 | 0.0 | 19.66 to 19.685 | an islet of the judge's own on the course (2.8 m²) |
+| relief-3000 `default` 142 | the fast ring | (23906, 363907) | 16.8 | 13.3 | 15.535 to 30 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 175 | the fast ring | (-161151, 266835) | 11.5 | 9.9 | 8.91 to 21.465 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 351 | the fast ring | (-301671, 233370) | 10.0 | 16.3 | 8.935 to 26.35 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 449 | the fast ring | (-180070, -307188) | 9.8 | 20.1 | 13.145 to 30 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 56 | the fast ring | (-203354, 343715) | 9.7 | 13.7 | 11.105 to 23.42 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `coarse` 166 | the fast ring | (-110113, -259864) | 8.6 | 18.1 | 14.22 to 26.7 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 776 | the fast ring | (-171420, -375696) | 8.2 | 15.3 | 10.795 to 23.535 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `coarse` 676 | the fast ring | (-241067, -360762) | 8.1 | 17.2 | 11.885 to 25.33 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 425 | the fast ring | (44287, -384396) | 7.7 | 18.4 | 10.47 to 26.6 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 239 | the fast ring | (120319, 8976) | 7.7 | 17.7 | 18.025 to 25.31 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 225 | the fast ring | (39821, 343234) | 7.6 | 17.4 | 13.36 to 25.005 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 701 | the fast ring | (-230717, 302302) | 7.3 | 16.9 | 8.22 to 24.235 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 381 | the fast ring | (21733, -346834) | 7.2 | 18.4 | 12.25 to 25.455 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 593 | the fast ring | (-400000, -19729) | 7.1 | 5.0 | 5 to 5 | the arena's edge, a bank that meets it at a grazing angle: the fast ring's end is at the half-width, the judge's clip beside it |
+| relief-60 `coarse` 146 | the fast ring | (-400000, -13796) | 6.9 | 5.0 | 5 to 5 | the arena's edge, a bank that meets it at a grazing angle: the fast ring's end is at the half-width, the judge's clip beside it |
+| relief-3000 `coarse` 580 | the judge | (-246509, 300762) | 6.8 | 17.0 | 7.655 to 24.62 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 902 | the fast ring | (-317469, 333852) | 6.7 | 28.6 | 21.935 to 21.965 | a mitre at an outer bend |
+| relief-3000 `coarse` 554 | the fast ring | (-143424, 192057) | 6.6 | 15.4 | 10.295 to 22.155 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 478 | the fast ring | (-232172, 242401) | 6.6 | 7.0 | 7.005 to 17.025 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 884 | the fast ring | (71726, 95847) | 6.6 | 17.2 | 17.41 to 23.9 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 257 | the fast ring | (-400000, -119271) | 6.5 | 5.0 | 5 to 5 | the arena's edge, a bank that meets it at a grazing angle: the fast ring's end is at the half-width, the judge's clip beside it |
+| relief-3000 `default` 528 | the fast ring | (-201814, -386724) | 6.4 | 18.4 | 17.12 to 25.04 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 719 | the fast ring | (26667, -1756) | 6.3 | 18.3 | 15.11 to 24.5 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 498 | the judge | (-166844, 111809) | 6.3 | 19.6 | 10.03 to 26.945 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 692 | the fast ring | (-208305, -74117) | 6.3 | 17.1 | 13.52 to 23.52 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 295 | the fast ring | (-133531, 271709) | 6.0 | 21.5 | 11.05 to 27.595 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 295 | the judge | (-133821, 270921) | 6.0 | 17.1 | 11.05 to 27.505 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 672 | the fast ring | (27249, 390946) | 6.0 | 13.3 | 14.4 to 19.31 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `coarse` 768 | the fast ring | (-400000, -11104) | 5.8 | 5.0 | 5 to 5 | the arena's edge, a bank that meets it at a grazing angle: the fast ring's end is at the half-width, the judge's clip beside it |
+| relief-3000 `default` 351 | the judge | (-303114, 233116) | 5.8 | 15.6 | 8.935 to 26.35 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 760 | the fast ring | (-213527, -336922) | 5.7 | 13.3 | 12.785 to 19.25 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 608 | the fast ring | (-25859, -329234) | 5.7 | 18.3 | 16.38 to 24.215 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 776 | the judge | (-172675, -375472) | 5.7 | 16.6 | 10.795 to 23.53 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 452 | the judge | (-339110, -288069) | 5.6 | 15.9 | 8.65 to 23.86 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 855 | the fast ring | (-200389, 305980) | 5.5 | 14.0 | 10.32 to 19.33 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 498 | the fast ring | (-166207, 112158) | 5.5 | 21.3 | 10.03 to 26.955 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 135 | the judge | (-194358, 250757) | 5.4 | 19.3 | 13.505 to 25.815 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `coarse` 154 | the judge | (-266358, -374478) | 5.4 | 20.8 | 7.885 to 24.585 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 452 | the fast ring | (-339223, -289151) | 5.4 | 18.4 | 8.905 to 23.865 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `coarse` 580 | the fast ring | (-246411, 301463) | 5.3 | 18.9 | 7.655 to 24.625 | a bank cut short at a bend, beside a step of the width |
+| relief-60 `default` 554 | the judge | (-153376, -44656) | 5.3 | 14.8 | 14.785 to 14.8 | a bank cut short at a bend |
+| relief-3000 `default` 655 | the fast ring | (-79594, 373794) | 5.2 | 34.9 | 29.725 to 29.76 | a mitre at an outer bend |
+| relief-3000 `default` 507 | the fast ring | (-251524, 311614) | 5.1 | 17.0 | 10.425 to 22.21 | a bank cut short at a bend, beside a step of the width |
+| relief-3000 `default` 701 | the judge | (-231104, 301125) | 5.0 | 14.6 | 8.19 to 24.225 | a bank cut short at a bend, beside a step of the width |
+
+  What the list shows beyond the round's text: in 37 of the 47 places the half-width changes by more than 1.3 times within two half-widths along the
+  course, and only 3 are a bend alone. The width profile steps where the river's flow grows (town 980's slice: 10 m to
+  26.5 m between two neighbouring course points), and the fast ring joins the two widths by one mitre. A repair there would
+  read the step, in the ring (this item) or in the width law (M0-e-02's). A pattern read from the list; no repair was tried.
+* **One town spends S1's rung that did not before, no refusal: relief-3000 `default` 683.** On the base its fast ring stood, on a
+  false cut. The corrected ring passes `proveRings`, and the insertion refuses it: '(shore, water:river:0) branches'; S1 then
+  stands on the kernel's ring (LINE 1 alone does the same). The place: at (-162095, -348058) the bank has an edge of 41.2 cm, then a corner of 33.5°, so
+  the edge's first vertex lies 22.7 cm from the segment after the corner. `clearRing` does not read that pair (the segment touches
+  the vertex's neighbour, §3.10's one-ring), and the kernel's attraction is 26 cm: the shore branches at that vertex
+  and leaves the edge as a spur. With either end of the edge dropped before the crossings are sited, the fast ring commits, `retried` false. So a short edge at a sharp corner is a class the
+  proofs let through. It fails safely on a fast ring; a kernel's ring of that shape would have no rung left, and none
+  of the 1 817 towns is refused for one. A hardening row for the session (N-45), outside the five lines: nothing was changed for it.
+* **The seams of the landing** (nothing edited): `packages/layout/test/growth/s5ab/held.test.ts`, relief-60 `default` seed 13 at CITY, all three constants:
+  `T3_SEED13` 82824.21830212144 → 82591.08012701783, `OUTLINE3_SEED13` 700 → 177, `WALL2_OUTSIDE_SEED13` 6 → 4 (read in a
+  mirror with the assertions replaced by a print).
+  RELATED at 1 000 runs shows no other. The site summary's canary (`bench/test/site/summary.test.ts`, relief-60 `coarse` seed 46) is no
+  seam: the base re-derives the same digest as the tree (`4c9647bf…`).
+* The fast ring's cause in `fallbacks` moves for bodies that still take the kernel's ring (`hole outside` → `meets an earlier
+  body`, for example): the false crossings no longer mask the true cause.
+
+### Gates
+
+On the final tree, 2026-12-23, Node 24.12.0: `install --frozen-lockfile` 0; `lint` 0, its probe-red lines printed; `build` 0; `scan` 0 with
+0 unreviewed. **NEAR**, `packages/site/test/water` at full strength: 14 files, 157 of 157 (seed 1335463925); after it only one
+comment of `polygons.ts` changed (03:56, while the first three RELATED chunks ran; the code bundled before and after is byte for byte the same). **The scan tests** (hardening-s7, one-door, stage, slow-rings)
+at 1 000 runs: 77 of 77 (seed -316892054). **RELATED@1000** over the four changed sources: 299 files in 25 chunks, seed 758625468,
+3 732 of 3 734 passed, two reds:
+* `packages/layout/test/growth/s5ab/held.test.ts`, relief-60 `default` seed 13 at CITY: the seam above (82591.08012701783 for the
+  pinned 82824.21830212144);
+* `bench/test/site/summary.test.ts`'s canary: on the head's declared list (J772 (7)), and red in the base mirror at the same seed
+  with the same digest, so not moved by this round.
+
+## Closing check of hardening round S7 (`check/M0-e-03-close-s7`, 2026-12-23; the verdict is `checks/M0-e-03-s7.md`)
+
+New findings of the closing check, none a blocker (the entry's rule (3); N-45). Mutant ids are the verdict's table; the
+probes and their records lie in the lane's scratch, `/home/user/maps-scratch/waves/check-M0-e-03/s7/` (`probes/`, `chain/`, `fin/`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s7c-1 | **The jog's chord bound is unpinned.** `dropJogs` drops the middle vertex only when it lies within RING_CLEAR_CM of its neighbours' chord (`segDist2(m, a, b) > c2` keeps it), C-0555's "itself within 60 cm of their chord". Mutant M2g (the bound removed) passes the whole folder (157 / 157). It is not equivalent: a notch 59 cm wide and 61 to 110 cm deep survives the clean (its apex is over 30°); the code keeps its vertex and takes step 2, the mutant drops it and moves the bank by up to 1.1 m. The checker's probe (`probes/spike.mts`): depth 50 and 60 cm dropped, 61, 80 and 100 cm kept — the tree's code is right at the value. Either form ends in rings the proofs pass. | One assertion in hardening-s7's 'a jog is measured as `clearRing` measures': `dropJogs` on the bank (5059, 3000) (5029, 2939) (5000, 3000) keeps every vertex, and drops the middle one at (5029, 2940). | M4 |
+| N-s7c-2 | **A standing refusal's text is held for one try only.** Where the kernel's rings are refused both with their vertices on the edge and as the overlay left them, `waterPolygons` writes the LAST try's cause, the overlay's own (the base's text). Mutant M2h (the first try's cause) passes the whole folder: no test has a body refused both ways with two different causes. In the two tributary families (1 296 runs each, the tree against the base-like mirror) the bodies refused on both carry the same kernel-ring cause in 5 of 5 and 33 of 34; the one that differs (`bowlR` 320° no mouth `default` 3, tributary 2: `meets an earlier body` base-like, `near-touch` on the tree) stands behind a tributary that base-like was dropped and now stands, so it is another input, not another reading. | A pin when such a body is met; or a by-hand reading of `provedOnEdge`'s `tries` order (the edged set first, the overlay's own last) on a ring refused both ways. | M4 |
+| N-s7c-3 | **FOR THE SESSION — LINE 5's defect past its reach: a river that runs ALONG the arena's edge.** Six of the 4 000 census rivers, all on the kernel's ring (`near the edge`), all entering on the west side with their first 150 to 950 m along it, half of the river outside. There the kernel's clip ends its side 'on' the edge at one vertex 18 to 35 cm beside the edge and one 41 to 57 cm inside it (the entry measured up to 26 cm); `edgeRings` moves the first (OVERLAY_REACH_CM = 37) and not the second. (a) relief-60 `coarse` 420, `default` 184, 982, 639: the bank that should lie on the edge is ONE segment of 227, 541, 153 and 950 m from a vertex on the edge to one 46, 41, 57 and 42 cm inside — 0.03° to 0.21° off the edge; the water touches the ring at that single vertex, no edge is shared there, and a blade of land under half a metre wide lies between river and frame; the area is whole (within 0.20 % of the clip). (b) relief-60 `default` 409 and `coarse` 946: the far vertex (42 cm; 45 and 48 cm) is not moved and the clean drops it as a needle with the water behind it: 409 lacks 1 279 m² — a wedge 405 m long beside the edge from y −29 461 to 11 065, the first 110 m of its course among it, 0.54 % of the clip before the round and after; 946 lacks 389 m², the first 258 m of its course (and keeps 101 m² less than with LINE 1 alone). Measured over the 49 slow rivers (`probes/ends.mts`): of their 97 course ends on the edge, the kept ring holds a stretch of that side round the end at 67 with LINE 1 alone and at 91 on the tree; these six are the rest. It fails safely: S1 ok with every stage-end row holding, S1 to S6 without a refusal and `bugs` [] in all six towns (`fin/edge-town-*`). The closing check's own grazing course (8 m wide, rising 60 cm in 100 m, `probes/hand.mts` P3c) is the same class: its kernel's ring keeps 14 990 of the clip's 16 374 m², its vertices 54 cm and more inside. Not a blocker by this lane's judgment (the verdict's section 3 gives the reasons, and what speaks against them). | For the item's next hardening round (M0 is the bedrock, J238): at the arena's edge nothing lawful stands within RING_CLEAR_CM of it without lying on it (`fastRings` refuses `near the edge` by that measure), so `edgeRings` may reach as far as the design's bound for a committed chain (2 · √2 · attractCm, some 74 cm) or RING_CLEAR_CM, the guard as it is; the weld beside a shore keeps 37 cm. Pins: a ring by hand whose edge side runs from a vertex 26 cm inside to one 46 cm inside over 200 m; the six census courses as slices. Census: the 97 ends, 91 → 97; the kept area of 409 and 946. | the item's next hardening round (session) |
+| N-s7c-4 | **For the session: relief-3000 `default` 683 spends S1's own rung after the round** (the builder's 'FOR THE SESSION' says so; re-measured here among the 1 821 towns through the runner: S1 ok, `retried` true, `fallbacks` ['slow only']). No refusal. | The builder's row stands: a short edge at a sharp corner is a class the proofs let through. | session |
+| N-s7c-5 | **For the session: the builder's ledger row L-0937 discloses one git command** (`git status --short`, read-only, by the lane's second seat before it had read the rule). A working-rule slip, disclosed by its author; no clean-room matter. | The session's ruling, if any. | session |
+| N-s7c-6 | **For the session: the closing checker's disclosures** (the verdict's head). The builder's CHECKPOINT and LANDED lines were printed by the first grep of the lane log before the plan was written; the builder's scratch was listed for a before-image (none there); three mutant mirrors ran at once where `--mutants` printed 2; "before" is made by switching the round's lines off in a mirror, there being no before-image and no git; the first seat listed the names of the entry's folder under `docs/validation/` (rule (8) allows the named files only). The check ran on two seats of the lane (J714's hand-off). None of the builder's figures is used as evidence. | — | session |
+| N-s7c-7 | **For the session: L-0937 lists two files of the entry's folder that the entry does not name.** Of `docs/validation/spec-e03-s7-2026-12-22/measured/` the builder read `strips-and-corners` and `eleven-towns-s1-s6` beside the files the entry names (and three lines of `edge.jsonl`, which it names). Rule (8) of the round: the files this entry names, 'nothing else under docs/validation/'. Both lie in the one folder the entry hands over as the managing seat's own measurements of `plat/`; the row discloses them; this lane did not open them. Judged an overreach of rule (8) inside the entry's folder, not a breach of §17.1 (1), and not a blocker. | The session wrote the folder and knows what the two files hold: its ruling. | session |
+| N-s7c-8 | **For the session (J264): what the tributary families still drop on the tree.** No stage refuses (2 592 runs, S1 ok, every stage-end row holding). Two tributaries: 5 `refused`, all `bowlR`, all with the kernel-ring cause `meets an earlier body` (0° no mouth `default` 3 tributary 1; 200° `default` 2 tributary 1 with and without a mouth; 240° estuary `default` 3 tributary 0; 40° estuary `default` 1 tributary 0), and 7 `empty`, all `bowlR`. Three tributaries: 38 `refused` — `bowlR` 27 (18 third tributaries `near-touch`, 9 `meets an earlier body`), `basin` 11 (third tributaries, `meets an earlier body`) — and 18 `empty` (`bowlR` 7, the valleys 11). The entry reads them as courses laid in or along another body's channel, which C-0229 (2) drops and reports; this lane counted them and did not look at their geometry. | If a later round wants them: the run ids are in `chain/parts/trib-tree-{2,3}-*.jsonl` of the lane's scratch, each with its `fallbacks`. | session |

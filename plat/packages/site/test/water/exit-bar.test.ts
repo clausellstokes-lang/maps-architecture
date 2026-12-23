@@ -141,10 +141,12 @@ describe('the exit bar: S1\'s L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9
     // declared shift (C-0510: one joint bed; a join that would cut past the cap is a failing attempt) delivers frame 4's
     // tributary on the same course but degraded, joining nothing (no `flowTo`), so S1 no longer prolongs it to the river
     // and its fast ring is the offset ring, refused by the same proof (`a pocket inside a pocket`) in place of the
-    // mouth's — the same fallback, the kernel's buffer takes it, refused stays 0
+    // mouth's — the same fallback, the kernel's buffer takes it, refused stays 0. Re-pinned by M0-e-03 S7 (Q248): every
+    // pocket inside a pocket here was a crossing of two parallel banks that does not exist; both rivers and frame 10's
+    // tributary stand on their fast rings, and frame 4's tributary, whose ring crosses the river's, takes the kernel's
     const fallbacks: Record<number, string[]> = {
-      4: ['water:river:0: offset: a pocket inside a pocket', 'water:tributary:0: offset: a pocket inside a pocket'],
-      10: ['water:river:0: offset: a pocket inside a pocket', 'water:tributary:0: offset: a pocket inside a pocket'],
+      4: ['water:tributary:0: meets an earlier body'],
+      10: [],
       3: [],
     };
     for (const seed of [4, 10, 3]) {

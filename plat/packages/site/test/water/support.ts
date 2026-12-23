@@ -5,7 +5,7 @@
 // arena, the stage-end subject list, the CI sweep's failing hard rows, the L0 edge property and the segment distances
 // (L27 (c)). Each states its expectation on its own terms (the test's oracle), never by calling the code under test
 // for it.
-import { attachIndex, checkCI, createKernel, createPlat, createRng, entityKey, rowKey, rowsOn, seedKey, STAGES, streamFromKey, type Frame, type Hash128, type Kernel, type LatticePoint, type Plat } from '@plat/kernel';
+import { attachIndex, checkCI, createKernel, createPlat, createRng, entityKey, err, rowKey, rowsOn, seedKey, STAGES, streamFromKey, type Frame, type Hash128, type Kernel, type LatticePoint, type Plat } from '@plat/kernel';
 import type { Cm, CmArray, GeomRef, StageContext, Terrain, WaterBody, WaterSet } from '@plat/model';
 import { rungProfile, tableView, type BaseRung, type TableView } from '@plat/tables';
 import { expect } from 'vitest';
@@ -209,4 +209,20 @@ export function segGap(a: { x: number; y: number }, b: { x: number; y: number },
   const side = (p: { x: number; y: number }, q: { x: number; y: number }, r: { x: number; y: number }): number => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
   if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0) return 0;
   return Math.min(pointSegGap(a, c, d), pointSegGap(b, c, d), pointSegGap(c, a, b), pointSegGap(d, a, b));
+}
+
+/** The façade with its first insertion of the river's shore refused (a planted kernel refusal: the batch writes nothing). */
+export function refusingFirstRiverShore(kernel: Kernel): Kernel {
+  let refused = false;
+  const geom = {
+    ...kernel.geom,
+    insertChain: ((o, pts, rows, cls, opts) => {
+      if (!refused && rows.some((r) => r.role === 'shore' && r.entity === 'water:river:0')) {
+        refused = true;
+        return err('E_INVARIANT', 'role consistency: (shore, water:river:0) branches (planted)');
+      }
+      return kernel.geom.insertChain(o, pts, rows, cls, opts);
+    }) as Kernel['geom']['insertChain'],
+  };
+  return { ...kernel, geom };
 }

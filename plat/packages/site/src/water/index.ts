@@ -5,7 +5,9 @@
 // M0-e-03's. Its files also export, at file level, helpers for the sibling files to import by path; they are not part
 // of the package's API and so are not listed here (J263 Q1): geometry.ts `lp`, `quot`; offset.ts `unitOf`, `offsetRing`,
 // `mouthRing` and the ring tools (`cleanRing`, `clearRing`, `isSimple`, `ringsApart`, `clearOf` …); polygons.ts
-// `KERNEL_RING`, `PART_DROPPED`, `provedRings`, `fastRings`, `chainOf`, `simplifyChain`, `SIMPLIFY_CM`.
+// `KERNEL_RING`, `PART_DROPPED`, `MENDED`, `provedRings`, `fastRings`, `chainOf`, `simplifyChain`, `SIMPLIFY_CM`, and
+// round S7's steps on the rings (`edgeRings`, `provedOnEdge`, `mendStep`, `mendedRings`, `weldRing`,
+// `dropFolds`, `dropJogs`, `throughWater`, `squareTips`, `tipsCut`).
 export {
   DECK_CLEARANCE_CM,
   DECK_SPAN_SHARE_MAX,

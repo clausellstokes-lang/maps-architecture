@@ -38,8 +38,24 @@ function u(y0: number): [number, number][] {
   ];
 }
 
-/** A keyhole: east along y = 0, up a 12 m neck into a diamond loop 160 m tall and back down, then east — 10 m wide. */
+/**
+ * A keyhole that closes, 10 m wide: east along y = 0, up x = 0 for 160 m, round a loop and back to within 9 m of that
+ * limb, a metre less than the width, over the 15 m from y = 4 500 to 3 000 — the two banks overlap there and the land
+ * inside is cut off — then east.
+ */
 const KEYHOLE: [number, number][] = [
+  [-30_000, 0],
+  [0, 0],
+  [0, 16_000],
+  [12_000, 16_000],
+  [12_000, 8000],
+  [900, 4500],
+  [900, 3000],
+  [9000, 0],
+  [30_000, 0],
+];
+/** The keyhole of an open neck: its two limbs 12 m apart, so 2 m of land lie between the banks. */
+const OPEN_KEYHOLE: [number, number][] = [
   [-30_000, 0],
   [-600, 0],
   [-600, 1000],
@@ -89,11 +105,21 @@ describe('the fast ring\'s proofs, over every ring, after its edge test (N-c1-4,
     const k = fast(river(KEYHOLE, 1000));
     if (typeof k === 'string') throw new Error(k);
     expect(k).toHaveLength(2);
-    // the hole: the diamond's inside, 5 m in from the course's inner side
-    expect(k[1]).toContainEqual(pt(0, 16_293));
-    // a 2 m square across the hole's north-west side (its midpoint (−3 653, 12 640)), 8 m and more from the outer ring
-    const square = [pt(-3753, 12_540), pt(-3553, 12_540), pt(-3553, 12_740), pt(-3753, 12_740)];
+    // the hole: the loop's inside, 5 m in from the course
+    expect(k[1]).toContainEqual(pt(500, 15_500));
+    expect(k[1]).toContainEqual(pt(11_500, 15_500));
+    // a 2 m square across the hole's north side (its middle (6 000, 15 500)), 9 m from the outer ring
+    const square = [pt(5900, 15_400), pt(6100, 15_400), pt(6100, 15_600), pt(5900, 15_600)];
     expect(fast(river(KEYHOLE, 1000), [square])).toBe('meets an earlier body');
+  });
+
+  it('a keyhole whose neck is open, 2 m of land between its banks, has no hole: the land inside is joined to the land outside (round S7: the neck was cut at a crossing of two parallel banks that does not exist)', () => {
+    const k = fast(river(OPEN_KEYHOLE, 1000));
+    if (typeof k === 'string') throw new Error(k);
+    expect(k).toHaveLength(1);
+    // the neck's two inner banks, 2 m apart, are both there
+    expect(k[0]).toContainEqual(pt(-100, -500));
+    expect(k[0]).toContainEqual(pt(100, -500));
   });
 });
 
