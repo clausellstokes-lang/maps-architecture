@@ -4101,3 +4101,355 @@ Rows of the closing checker (verdict `checks/M0-a-09-s22.md`: PASS; no blocker).
      2.30GHz:4cpu:16gib` (the same kind, cores, memory and scratch volume). The lane went on under the workflow's re-entry text
      ('the same machine'); no figure of the check is a timing. At re-entry 2 (02:51) the brief as rendered
      names the 2.30GHz id and the check prints it.
+
+## Hardening round S24 — builder (lane `build/M0-a-09-fix-s24`, 2026-12-23)
+
+**The numbers 247 to 267 stand twice in this file** (a line of the session's, at the landing): this round was built beside S22, on a
+base without S22's rows. In the sections of S24 and S25 below, in `M0-a-09-s24.md`, `M0-a-09-s25.md`, the two choices rows and the CLEAN-ROOM rows of these lanes, a row number means the row of these sections.
+
+Two lines, IN THE DARK (J848), for the plan-first rounds of S8 (J824, J827): two new files, `packages/kernel/src/arr/exactPlain.ts`
+(`exactRegionOfRecord`) and `arr/necks.ts` (`closeNecks`), and their tests `packages/kernel/test/arr/bands/exactPlain.test.ts`
+and `necks.test.ts`. No standing file is opened (kerb.ts sha256 6129f43b…, kerbExact.ts 11829a30…, bandUnion.ts 15f9b698…,
+corridorUnion.ts 62c837bf…, tileRings.ts 796e9cbe…, arr/index.ts c6f8b083…: S21's record's), nothing calls the new files, no
+export of an index or the barrel moves, NO ROOT MOVES. `arr/onePass.ts` (M0-a-08 S6) was not in the tree, so line 1 brings its
+own arrangement. Choices row C-0554.
+
+247. **LINE 1 — FIXED, PINNED.** `exactRegionOfRecord(r: RegionRecord): KernelResult<readonly Ring[]>` reads the record the
+     line names (`rings`; per spine `key`, `ends`, `runs` of `points`, `hw`, `closed`, `junction`; `through`) and gives the
+     `region` of `exactRegionOfRead(read, true)`. The arrangement is on typed arrays with the same hot pixels, windings and ring
+     order; the small readers are written again under neutral names. **Pin** (seed 1696442892, PR size): 14 511 random faces of
+     L1 networks, each where it stands and moved round the origin (29 022 reads), and 10 000 synthetic reads on small
+     coordinates, equal point for point and refusal for refusal; 0 thrown checks. Among the faces: 355 with holes, 2 015 with a
+     vertex-only spine, 3 438 with a ring way, 4 410 with a junction end, 892 networks with a way along another's stretch; of
+     the one face in ten asked, the ring rule left vertices out on 203 and a `through` spine reached on 95. Also equal on the
+     63 faces of the recorded fixtures, and on five reads at the lattice's edge (four refused alike, E_OUT_OF_RANGE `buffer`).
+     WHERE IT DEPARTS IN FORM, never in result:
+     (a) the region of the edge spines alone is computed only where the record holds a `through` spine, and is the answer
+     itself where none reaches and the ring rule leaves nothing out (the arrangement reads its parts as a set);
+     (b) the older form asks, on every rounded piece, for further hot centres lying on it; there are none, by the proof in the
+     module comment, so the search is not carried (its mutant survived 1 000 faces and 1 000 synthetic reads before the
+     search was taken out);
+     (c) the left winding is one ray a connected part, then across the edges, and every edge is read back: a disagreement is a
+     failed `check`; the older form's four repeats for a crossing left over are not carried (Hobby's theorem: there is none);
+     its test for one is, and a crossing found is a failed `check`, never a traced region.
+     **COST** (informative; this container, one worker; the pin's 29 022 reads): median 0.66 ms against 2.37, worst 19.8
+     against 32.1, sum 22.5 s against 85.4. On the 63 recorded faces, each at two places: median 1.79 against 4.32, worst
+     70.3 against 140.6 (first reads, not warmed). Warm, bundled, the 59 faces of the contact, dead-end and smoke fixtures:
+     1.9 ms a read against 5.0 – 6.6.
+     The second host, the final files, three workers: the pin 0.31 against 1.12 (median) and 6.0 against 17.7 (worst), sum
+     10.3 s against 39.2; the recorded faces 0.67 against 1.74 and 23.6 against 48.5; the synthetic reads 0.33 against 0.88
+     and 5.8 against 17.3.
+248. **LINE 2 — FIXED, PINNED, with ONE DECLARED ADDITION to rule (3).** `closeNecks(rings: readonly Ring[]): NecksClosed`
+     (`{ rings, closed, dropped, towardsHole }`), rules (1) – (8) as the line gives them, every comparison exact. **THE
+     RULES' LETTER CAN GIVE A RING THAT CROSSES ITSELF.** The sliver r[i], q, r[j + 1] that rule (3) gives up may hold another
+     vertex of the ring (a tail beyond the tip, too thin to be a part of its own, runs along the same stretch) or a hole; then
+     part two's new edge r[i] → r[j + 1] crosses the ring, or the hole ends up in neither part. Measured with a probe (not kept)
+     that runs the prototype's double form beside the function on 60 000 boxes less random spines, 34 424 necks: 106 regions
+     where the prototype's rule leaves such a crossing or such a hole. There, and only there, q goes to BOTH parts and nothing
+     is given up; the number of necks cut is the prototype's on all 60 000 but 6 of those 106 (where its crossing ring was
+     searched on). Where even then a new
+     edge would meet the ring or a hole off its ends, the pair is no neck (a hole that lies on the cut itself: the passage is
+     counted by `towardsHole`). Hand case: (0, 0), (2600, 0), (2200, 4), (2000, 600), (1800, 600), (1500, 20), (1400, 1000),
+     (0, 1000). **COMPLETED IN FIX ROUND S25 (rows 260, 262):** this addition did not reach the foot that is the stretch's
+     END — the new edge was not asked against the stretch, and a sliver that turns right was given up —, so the result could
+     still cross itself (row 254); nor a foot rounded onto a neighbouring ring's ground. Besides, 3 of the 60 000 differ from the prototype in a tie between two pairs in a part already cut once:
+     rule (5) counts from the canonical start of the ring searched, the prototype from the part's own first point.
+     **A HOLE OF A CRUMB goes with it** (the line says 'holes pass through', of a cut): without the ring round it, it would be
+     a hole of nothing. **`towardsHole`** is read on the result; a hole is of the outer ring of least area that holds it.
+     **Pins:** the hand rings the line lists, each result written out; 2 500 random regions at the PR size against the
+     rules' letter written apart in the test (exact fractions), wherever the letter's result is a region at all (6 were not at
+     seed 1696442892): equal; no two edges of a result cross, no hole lies outside, and the result a second time through is
+     itself, the same object. Cost (warm, the 59 recorded regions): 0.03 ms a region.
+     NOT RE-RUN HERE: the 164 towns the line's text was held against (the prototype's harness is not in `plat/`).
+249. **REPORTED — a neck in a ring of FIVE vertices stays open.** Rule (1) searches only rings of six vertices or more. Two
+     triangles or quadrangles that meet at a neck can be one ring of five: (0, 0), (3000, 0), (3000, 1000), (1500, 20),
+     (0, 1000) has a neck of 20 cm that would give two wide parts, and it is left (pinned as the rule has it). The insertion
+     closes it (measured: the same outline laid at L1, the side as one way and the rest as another, gives two faces of three
+     vertices), so S8 would stop on one block where S9 commits two, the class line 2 is there to end. Suggested: 'five vertices
+     or more' at the switch (M0-b-03 S13), after a count on the towns. The session's to rule: the line binds the number.
+250. **Mutants** (one mirror, 1 000 runs, `PLAT_FUZZ_SEED` 20261223; shrinking off in the mirror's setup file). The seven the
+     lines name are marked *.
+
+     | mutant | result |
+     |---|---|
+     | E1-crossing-pixel-dropped * | KILLED: THE PIN |
+     | E2-ray-half-open-turned * | KILLED: THE PIN |
+     | E3-ring-order * | KILLED: the recorded faces of derived towns |
+     | E3b-ring-order-reversed | KILLED: THE PIN |
+     | E3c-own-rings-order | KILLED: no spine: the rings verbatim, straight-through vertices kept, holes after the outer ring; no ring: nothing |
+     | E4-pixel-one-sided | KILLED: THE PIN |
+     | E5-half-by-double | KILLED: synthetic reads round the origin |
+     | E7-ring-rule-dropped | KILLED: synthetic reads round the origin |
+     | E7b-ring-rule-no-part-test | KILLED: THE PIN |
+     | E8-through-always | KILLED: synthetic reads round the origin |
+     | E8b-through-never | KILLED: THE PIN |
+     | E9-junction-flags-unread | KILLED: THE PIN |
+     | E10-flat-ends-first | KILLED: a part off the lattice refuses alike, whichever spine it is of, and also where the only part off it is a ca… |
+     | E11-square-end-reach | KILLED: synthetic reads round the origin |
+     | E12-ring-rule-from-0 | KILLED: a straight-through vertex a narrow part holds is no vertex of the arrangement: it bends no edge of the region |
+     | E13-touch-not-kept | KILLED: where the region meets itself a ring keeps the vertex, though it runs straight on there |
+     | E14-unspiked-dropped | SURVIVED, equivalent (below) |
+     | E15-straight-run-width-unread | KILLED: THE PIN |
+     | E16-reuse-though-ring-rule | KILLED: synthetic reads round the origin |
+     | E17-planar-dropped | SURVIVED, equivalent (below) |
+     | E18-own-winding-dropped | KILLED: THE PIN |
+     | E19-straight-through-kept | KILLED: THE PIN |
+     | N1-left-side-dropped * | SURVIVED here, NOT equivalent (row 255); KILLED since fix round S25 by hand ring L1 (row 261) |
+     | N1b-left-and-clear-dropped | KILLED: a hole on the cut itself: no neck, the passage to the hole counted |
+     | N1c-left-and-clear-of-the-ring-dropped | SURVIVED here, NOT equivalent; KILLED since S25 (row 261) |
+     | N1d-clear-of-the-ring-dropped | SURVIVED here, NOT equivalent; KILLED since S25 (row 262) |
+     | N2-bound-twice * | KILLED: necks of 25 and 26 cm are cut, one of 27 cm is not; the foot stands inside the stretch |
+     | N3-first-neck * | KILLED: two necks: the narrower first, though the wider comes first round the ring (cut there first, the pocket fal… |
+     | N4-crumb-dropped * | KILLED: crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin; the sizes next to them stay |
+     | N4b-thin-crumb-dropped | KILLED: crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin; the sizes next to them stay |
+     | N4c-small-crumb-dropped | KILLED: crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin; the sizes next to them stay |
+     | N4d-small-crumb-exclusive | KILLED: crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin; the sizes next to them stay |
+     | N5-bound-exclusive | KILLED: necks of 25 and 26 cm are cut, one of 27 cm is not; the foot stands inside the stretch |
+     | N6-start-as-given | KILLED: a tie: the lowest vertex from the canonical start, wherever the given ring starts |
+     | N7-tie-last | KILLED: a foot at a stretch’s end: tip to tip, the end belongs to part one alone |
+     | N8-new-edge-unread | KILLED: a sliver that is not free: a vertex of the ring stands under the new edge — the foot belongs to both parts |
+     | N9-hole-in-sliver-unread | KILLED: a sliver that is not free: a hole stands in it — the foot belongs to both parts, and the hole to one |
+     | N10-cut-edge-unread | KILLED: a hole on the cut itself: no neck, the passage to the hole counted |
+     | N11-crumbs-hole-kept | KILLED: a crumb’s hole goes with it, the hole of a ring round both stays |
+     | N12-parts-not-wide | KILLED: two necks: the narrower first, though the wider comes first round the ring (cut there first, the pocket fal… |
+     | N13-gate-six | KILLED: a ring of five vertices is not searched (rule (1)), one of six is |
+     | N14-foot-to-both | KILLED: necks of 25 and 26 cm are cut, one of 27 cm is not; the foot stands inside the stretch |
+     | N15-any-hole-any-ring | KILLED: a neck towards a hole is counted, not closed: 26 cm yes, 27 cm no |
+     | N16-first-outer-that-holds | KILLED: a crumb’s hole goes with it, the hole of a ring round both stays |
+     | N17-parts-not-searched-again | KILLED: the random regions |
+     | N18-a-copy-where-nothing-changes | KILLED: necks of 25 and 26 cm are cut, one of 27 cm is not; the foot stands inside the stretch |
+     | N19-edge-after-the-end-not-gone | KILLED: a room of 3.4 m² beyond a neck is kept |
+
+     EQUIVALENT, no test possible (corrected in S25: two of the 47, not five): *`unspiked` left out* — in the arrangement two pieces never leave a vertex in one
+     direction, so no trace turns back on itself; carried because the line asks for it. *`planar` left out* — a guard on a
+     theorem. **WRONG HERE UNTIL S25:** this paragraph also held *the left-side test dropped* equivalent, on the ground that a
+     cut through the outside gives a part of negative area. It does where both parts keep q; rule (3) gives the sliver up, and
+     from the outside that sliver counts the other way, so part two can come out positive and wide (row 255's L1). And it held
+     *`clear` of the ring for p → q* a mere guard: a foot rounded past the next side of its own ring needs it (row 262).
+251. **Refusal census (J264, N-58): before = after.** No registered family's code path is touched (hashes above). The new
+     function's own refusals on its pin: 0 of 39 022 reads inside the lattice's range; at the edge E_OUT_OF_RANGE as the
+     oracle — input kind UNLAWFUL (a buffer beyond §3.2's range), verdict REFUSE (the arena's frame keeps a town from it).
+252. **RUNS** (on the tree; the container restarted once at 02:12, a step cut short was run again, no finished step was).
+     **NEAR, full strength** (`PLAT_FUZZ_SEED=1696442892`, PR size; one file a part, three side by side at one worker each):
+     the two new files `25 passed (25)`; the 23 standing files of `packages/kernel/test/arr/bands/` `6 failed | 241 passed
+     (247)`, S21's counts (row 242), the six being Q152's (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts,
+     restage.test.ts ×2), declared at the head; the five files of `packages/testkit/test/kernel/arr-bands/` `23 passed`.
+     **The census, before = after** (row 242's two lines): `10000 networks, 9993 committed`, insertChain's refusals kerb 4,
+     corridorUnion 7, bandUnion 3, own 0; widened `2000 networks, 1991 committed, 792 faces with a hole`, 5 / 5 + 4 own / 0.
+     **RELATED@1000** over the two new sources: `vitest related` selects the two new test files alone (nothing else imports
+     them), `25 passed`. **The scan tests** (J812; register, deadend, observer, vertexcontact) at 1 000 runs `43 passed`;
+     besides them eleven files of kernel, testkit and tools/lint that read sources from disk or guard a boundary, `137
+     passed`. **Gates** on the final files: `install --frozen-lockfile` 0, `lint` 0 (1 345 files, probe-red ok,
+     kernel-boundary ok), `build` 0, `tsc -p test --noEmit` in packages/kernel 0, `scan` 0 (0 unreviewed). Disclosed: one
+     early run of the first seat's with a misplaced flag lost its file filter and ran other projects' tests for about two
+     minutes until stopped; no result of it is used.
+253. **For the session.** (a) `docs/build/M0-work.json`'s `owns` of M0-a-09 does not name `arr/exactPlain.ts` and
+     `arr/necks.ts` yet, so the item's record cannot list them: they stand, with these notes, in the record
+     `build-M0-a-09-s24-notes`. (b) At the switch (`arr/index.ts`): the two signatures above with the types `RegionRecord`,
+     `RegionSpine`, `RegionRun` and `NecksClosed`. (c) A key names one spine: a record that gives one key twice is read as two
+     spines (their buffers united), where a read's map cannot hold it.
+
+## Closing check of hardening round S24 (lane `check/M0-a-09-close-s24`, 2026-12-23)
+
+Verdict FAIL (`checks/M0-a-09-s24.md`): LINE 1 confirmed (fixed, pinned; the three named mutants and 18 more red, three
+equivalent by this seat's differential). LINE 2 fails on two points, rows 254 and 255; both are small and local to
+`arr/necks.ts` and `necks.test.ts`. The gates, NEAR, RELATED@1000 and the scan tests are green but for the head's
+declared reds; the census is unchanged. Rows 256 – 259 are notes, none a fail.
+
+254. **FAIL — LINE 2: `closeNecks` gives two rings that CROSS where the foot is the stretch's END and the vertex after it
+     stands beyond the new edge.** In `cutAt` the sliver test reads `clear(p, rest[0], r, j, gone2)`: edge j, the stretch,
+     is left out as 'gone'. Where the foot is inside the stretch that is right (the new edge p → r[j + 1] ends on it). Where
+     the foot is r[j + 1] itself (`atEnd`), only the edge after it is gone: the stretch r[j] → q stays whole in part one,
+     and part two's new edge p → r[j + 2] is never asked against it. If the triangle p, q, r[j + 2] turns clockwise (q is
+     a reflex corner of part two as cut), the stretch enters that triangle at q and leaves it through the new edge: the
+     two parts cross and overlap. **Hand ring H** (a room on the left joined to the hall through a gap of 10 cm in a wall
+     that bends by 1.4° at the gap): (0, 10), (−100, 200), (−300, 0), (−100, −200), (0, 0), (−50, −2000), (2000, −2000),
+     (2000, 2000), (0, 2000). `closeNecks([H])` = `closed 1`, rings (−50, −2000), (2000, −2000), (2000, 2000), (0, 2000),
+     (0, 10) and (−100, −200), (0, 0), (0, 10), (−100, 200), (−300, 0): the first ring's edge (0, 10) → (−50, −2000)
+     crosses the second's (−100, −200) → (0, 0) at about (−0.26, −0.52); the test file's own `faults` reads 1. (H turned by
+     180° the same; H mirrored in x or in y is cut at the other vertex of the tie and comes out right: rule (5)'s tie
+     decides which of the two pairs is taken.) **On regions of `exactRegionOfRecord`** (this seat's star family, seed
+     77002: 3 737 regions that are regions, 277 necks): 5 wrong results — 3 with a crossing (one with a point covered
+     twice) and 2 where the crossed part was then dropped as a crumb and the other part covers ground outside the ring
+     (460 cm² in the one traced) — all five this case (two traced: `atEnd`, the triangle clockwise; the fix shape below,
+     which touches nothing else, changes exactly these five). On the test file's own family (boxes less spines of 20 – 300 cm) it does not occur:
+     0 of 30 000 regions, 20 940 necks (seed 88001), which is why the pin 'never a crossing' is green. The rule's letter
+     (and the prototype's `cut`) crosses there too, so this is the case C-0554's addition to rule (3) is for ('the sliver is
+     not free … the foot goes to both parts'), not reached by its test of the new edge. **Shape of a fix, measured, not
+     prescribed:** where `atEnd`, ask the new edge against the stretch as well (leave out only the edge after it) and take
+     the sliver as given up only where p, q, r[j + 2] turns left; else the foot goes to both parts. With that
+     (a copy in this seat's mirror, `zzNecksFix.ts`): at seed 77002 exactly those 5 results change and 0 faults are left;
+     at seed 77009 (3 736 regions, 266 necks) 0 faults but row 257's rounding; on 7 065 combs nothing changes. **Wanted:** the fix in `cutAt`; H pinned with its result written
+     out (and a second time through); the random family widened so that 'never a crossing' meets the case (thin spines,
+     or regions of records with vertex-to-vertex necks), with the count of `atEnd` cuts of a clockwise sliver asserted
+     above 0 at the PR size; the mutant 'the stretch left out of the new edge's test where the foot is its end' red.
+     Logs: `/home/user/maps-scratch/waves/check-M0-a-09/s24/logs/probe-cross.log`, `probe-own3.log`.
+255. **FAIL — LINE 2: the named mutant 'the left-side test dropped' is NOT equivalent and no test kills it.** Row 250
+     holds it equivalent ('a cut through the outside gives one part of negative area'). It is not: rule (3) gives the
+     sliver p, q, r[j + 1] up, and seen from the outside that sliver is counted the other way, so part two can come out
+     positive and wide. **Hand ring L1** (a hairline slit outside, 0.7 cm, along a diagonal stretch): (0, 0), (1000, 1000),
+     (501, 500), (518, 482), (3000, 482), (3000, 3000), (−1000, 3000), (−1000, 0). `closeNecks` leaves it (closed 0); with
+     `|| orient2d(…) <= 0` removed it is cut at (518, 482) and the stretch (0, 0) → (1000, 1000) into (−1000, 0), (0, 0),
+     (500, 500), (518, 482), (3000, 482), (3000, 3000), (−1000, 3000) and (518, 482), (1000, 1000), (501, 500) — two rings
+     that overlap. **Hand ring L2** (strictness: the vertex on the stretch's own line beyond its end): (0, 0), (1000, 1000),
+     (300, 1700), (1000, 1001), (1018, 1018), (3000, 1018), (3000, 3000), (−1000, 3000), (−1000, 0): left as it is by the
+     function, cut into two by `<= 0` → `< 0` and by the test dropped. Both mutants pass `necks.test.ts` at 1 000 runs and at
+     the PR size (seed 20261223: `16 passed`, 2 500 regions, 1 695 necks), and on 4 000 regions of the test's family they
+     never differ from the function — the test 'a slot of 20 cm OUTSIDE the ring is left alone' is left alone by rule (4)
+     with or without the left-side test. **Wanted:** L1 and L2 (or rings of their kind) in `necks.test.ts`, each with its
+     result written out; row 250's table and its 'EQUIVALENT, no test possible' paragraph and C-0554's count ('five
+     equivalent') corrected; both mutants red. Logs: `logs/probe-n1.log`, `probe-equiv.log`, `mutlogs/N1-pr.log`,
+     `N1b-pr.log`.
+256. **A −0 in a record comes out +0; the older form hands it back as −0.** This seat's first family drew coordinates
+     with `Math.round` (−0 for −0.3): `exactRegionOfRecord` gives `385,0` where `exactRegionOfRead` gives `385,-0` (2 of
+     6 000 reads; no other difference, and none once the family draws no −0). The arena holds no −0 (typed integer
+     arrays), so no read of a face differs; a planner that makes its outline with `Math.round` can hand one in, and +0 is
+     the better answer. Suggested handling: say in `RegionRecord`'s comment that coordinates are read as numbers (−0 as
+     0), or normalise at the door, at the switch (M0-b-03 S13).
+257. **The sliver rule (3) gives up, and what a part may hold outside the ring.** By the letter the triangle p, q,
+     r[j + 1] belongs to neither part; with the foot inside a long stretch it is up to 13 cm × the rest of the stretch
+     (1.3 m² on 10 m). And q is the foot rounded to the lattice, so part one may reach up to a pixel's half-diagonal
+     outside the ring along r[j] → q (seen at seed 77009: q = (577, −745) stands 0.32 cm right of its stretch (563, −731) →
+     (688, −852); inherent in the rule). Both are the round's rule as bound, and the
+     line's text was held against 164 towns by the session; recorded for the switch, where the planner's areas are read.
+258. **Row 253 (a) stands for the session.** `M0-work.json`'s `owns` of M0-a-09 does not name `arr/exactPlain.ts` and
+     `arr/necks.ts` (the brief: 'the session adds them'), so `landed/M0-a-09.json` lists the two tests but not the two
+     sources; they are attributed by `landed/build-M0-a-09-s24-notes.json` (declared owns). `landed:verify -- flow-7
+     --item M0-a-09` reads the item's record alone. Suggested handling: the owns line at the session's next edit of the
+     work file, then a re-landing of the item's record.
+259. **Equivalent survivors of this seat's sweep, judged by differential, not by label.** X4 (the trace not started in
+     lattice order), X17 (`unspiked` left out): 0 of 6 000 reads of the star family differ from the function (and from the
+     oracle), and green at the PR size. X15 (the spines in the caller's order): the parts are read as a set and
+     `bufferParts` refuses with one code and detail only (`E_OUT_OF_RANGE buffer`), and this seat's family hands the spines
+     over in reverse key order against the oracle: 0 of 6 000 differ. No test is owed.
+
+## Fix round S25 of hardening round S24 — builder (lane `build/M0-a-09-fix-s25`, 2026-12-23)
+
+The two lines the closing check failed (rows 254, 255), both of LINE 2. Changed: `packages/kernel/src/arr/necks.ts` and
+`packages/kernel/test/arr/bands/necks.test.ts`; LINE 1's two files stand as they were (exactPlain.ts sha256 bf550be1…, its test
+0aaaed57…). Still in the dark: no caller, no export, NO ROOT MOVES. Choices row C-0555 (completes C-0554).
+
+260. **F1 (row 254) — FIXED, PINNED.** In `cutAt`, where the foot q is the stretch's end, (a) part two's new edge p → r[j + 2] is
+     asked against every edge of the ring, the stretch included, and (b) the sliver p, q, r[j + 2] is given up only where it
+     turns left; else q goes to both parts. **Pins:** ring H from every start and turned by 180°, its result written out: the
+     hall (−50, −2000), (2000, −2000), (2000, 2000), (0, 2000), (0, 10), (0, 0) and the room (−100, −200), (0, 0), (0, 10),
+     (−100, 200), (−300, 0). A second hand ring where (b) alone decides: a closet 300 long inside the wall, wholly under the new
+     edge, so that no edge crosses it and the parts would lie one on the other. **A second random family**, as many as the
+     first: two rooms joined through a gap of 4 – 34 cm between two corners, the walls bending there either way; no crossing, a
+     second pass the same object, and the rules' letter (the test's own, now with rule (3)'s word on that sliver). At the PR
+     size, seed 1696442892: 1 946 regions, 1 274 necks, 191 cuts with the foot at the end and the sliver turning left, **216
+     turning right**; the counts asserted above 0. On row 254's star family (seed 77002) exactly the check's 5 results change
+     against S24's file, 0 faults left; seed 77025 0 faults; seed 77009 row 257's rounding alone; 21 250 combs unchanged.
+     ONE STANDING HAND RESULT GAINS A POINT (declared): 'a room of 3.4 m²' — p, q, r[j + 2] in line, so nothing is given up and
+     q = (1000, 460) stays a straight-through point of the other part (the required change's words: given up only where it
+     turns left). The ground covered is the same.
+     **THE NAMED MUTANT** 'the stretch left out of the new edge's test where the foot is its end' is S24's form of the test (F1
+     below): red on H, the closet, the room of 3.4 m² and the second family. F1a (the turn not asked, the stretch asked): red on the closet. F1c
+     (the turn asked, the stretch left out) is EQUIVALENT: p stands left of the stretch, so seen from q the stretch leaves
+     beyond p, less than a half turn on; where p, q, r[j + 2] turns left, r[j + 2] is on p's other side, less than a half turn
+     off, so the stretch starts at the triangle's corner q away from it and cannot meet the edge opposite. F1b (a flat
+     sliver given up) is equivalent too: q then lies on the new edge, and the stretch, asked, refuses it. Both parts of the test
+     are kept, as the required change has them.
+261. **F2 (row 255) — PINNED; no source change for it.** L1 and L2 are in `necks.test.ts`, each left as it is, the input itself.
+     *The left-side test dropped* (N1): red on L1. **L2 no longer tells 'left of the stretch, not strictly' (N1b) from the
+     function:** with F1 fixed, a cut at a vertex beyond the stretch's end through the outside has its sliver turn right, q in both
+     parts, and then one part has negative area; through the inside it is the neighbouring stretch's own cut. What tells them
+     apart is a vertex ON the stretch: the notch whose tip touches the side, (0, 0), (3000, 0), (3000, 1000), (1600, 1000),
+     (1500, 0), (1400, 1000), (0, 1000) — a ring that touches itself, handed back as it is. N1b: red on it. L2 stays as a pin of
+     the result. Row 250's table and paragraph and C-0554's count are corrected.
+262. **FOUND WHILE PINNING F1, FIXED: a foot rounded onto a neighbour's ground.** 'Never a crossing', run on 100 000 regions of
+     the second family, met one more (1 in 85 000 there; 0 in 200 000 of the first): q is rounded, up to 0.7 cm off its
+     stretch, and the new edges at q were asked against the ring and the holes, not against the region's other rings (an
+     earlier cut's other part, say). Ring (−90, −155), (153, 158), (8, 150), (9, 2), (−34, 146), (−190, 522), (−9, −2): S24's file cuts
+     twice, and (−9, −2) – (9, 3) crosses (8, 150) – (9, 2). Now a pair is no neck where a new edge at q, of a part that is no crumb, would
+     cross another ring as the region then stands; another pair closes the neck there. So that a second pass gives the same
+     object, all rings go through once more after any cut or drop (a neighbour in the way may have been a crumb). Pins: that
+     ring; a hall and a room, a crumb, or a corner under either half of the stretch, whichever ring comes first; a hole's corner
+     over it. Beside them, a foot rounded past the next side of its OWN ring, which S24's code already refused with no pin (row
+     250's N1d). After: 3 × 100 000 regions of either family (seeds 501, 503, 505; the first two before a last simplification that changes no result), 0 crossings, 0 second passes that differ.
+     A neck whose only pair is refused so stays open (the hall beside the room): the rounding of rule (3) leaves no lawful cut.
+263. **Mutants** (one mirror; `PLAT_FUZZ_RUNS=1000`, seed 20261223; N0, N1, N1b, F1, F1b, F1c again at the PR size, the same).
+
+     | mutant | the fault (* named by a line) | result (the first red test) |
+     |---|---|---|
+     | N1 | the left-side test dropped * | KILLED (1 red): a vertex across the OUTSIDE is no neck, however near (rule (2): strict |
+     | N1b | left of the stretch, not strictly | KILLED (1 red): a vertex across the OUTSIDE is no neck, however near (rule (2): strict |
+     | N1c | the left-side test dropped and p - q not asked against the ring | KILLED (3 red): a foot rounded off its stretch past the next side of its own ring is n |
+     | N2 | the bound at 2 x attractCm * | KILLED (4 red): necks of 25 and 26 cm are cut, one of 27 cm is not |
+     | N3 | the first neck instead of the narrowest * | KILLED (3 red): two necks: the narrower first, though the wider comes first round the |
+     | N4 | the crumb rule dropped * | KILLED (4 red): crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin |
+     | N4a | crumb: the thin half dropped | KILLED (3 red): crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin |
+     | N4b | crumb: the size half dropped | KILLED (4 red): crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin |
+     | N4c | crumb: 2 704 cm2 excluded | KILLED (1 red): crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin |
+     | N4d | crumb: 2 m2 included | KILLED (1 red): crumbs: at most 2 704 cm² whatever the form, or under 2 m² and thin |
+     | N5 | 26 cm excluded | KILLED (4 red): necks of 25 and 26 cm are cut, one of 27 cm is not |
+     | N6 | five vertices searched | KILLED (1 red): a ring of five vertices is not searched (rule (1)), one of six is |
+     | N6b | six vertices not searched | KILLED (4 red): a ring of five vertices is not searched (rule (1)), one of six is |
+     | N7 | wide: equality counts | KILLED (1 red): 250 boxes less random spines: the rules' letter wherever that is a reg |
+     | N7b | wide asked of part one alone | KILLED (10 red): two necks: the narrower first, though the wider comes first round the |
+     | N8 | a tie goes to the last pair | KILLED (6 red): a foot at a stretch’s end: tip to tip, the end belongs to part one alo |
+     | N9 | the foot rounded half up (Math.round), not half away | KILLED (3 red): a foot at an exact half goes away from zero, on either side of the ori |
+     | N10 | the foot always in both parts (no sliver given up) | KILLED (11 red): necks of 25 and 26 cm are cut, one of 27 cm is not |
+     | N10b | no neck where the sliver is not free | KILLED (6 red): a room of 3.4 m² beyond a neck is kept |
+     | N10c | a hole in the sliver not looked for | KILLED (2 red): a sliver that is not free: a hole stands in it — the foot belongs to b |
+     | F1 | the stretch left out of the new edge's test where the foot is its end * (S24's form) | KILLED (4 red): a room of 3.4 m² beyond a neck is kept |
+     | F1a | the turn of the sliver not asked, the stretch asked | KILLED (1 red): a sliver that turns right and holds the whole of part one: no edge cro |
+     | F1b | the sliver may be flat, the stretch asked | SURVIVED, equivalent (row 260) |
+     | F1c | the stretch left out, the turn asked | SURVIVED, equivalent (row 260) |
+     | N20 | the new edge p - q not asked | KILLED (3 red): a hole on the cut itself: no neck, the passage to the hole counted |
+     | N20b | the new edge p - q not asked against the ring | KILLED (2 red): a foot rounded off its stretch past the next side of its own ring is n |
+     | N21 | the shortened stretch not asked | KILLED (1 red): a stretch cut at a rounded foot is moved, too: a neighbour’s corner un |
+     | O1 | a new edge not asked against the region's other rings | KILLED (2 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O1a | part one's new edges not asked against the other rings | KILLED (2 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O1b | part two's new edges, q in both, not asked against the other rings | KILLED (1 red): a stretch cut at a rounded foot is moved, too: a neighbour’s corner un |
+     | O1c | a crumb's new edges asked too | KILLED (1 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O1d | p - q not asked against the other rings | KILLED (1 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O1e | r[j] - q not asked against the other rings | KILLED (1 red): a stretch cut at a rounded foot is moved, too: a neighbour’s corner un |
+     | O2 | the rings go through once only | KILLED (1 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O3 | the rings already done not asked | KILLED (2 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O4 | the rings still to do not asked | KILLED (2 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | O5 | once more only after a cut | KILLED (1 red): a foot rounded off its stretch onto a neighbour’s ground is not taken: |
+     | N11 | holes searched and cut too | KILLED (6 red): a crumb’s hole goes with it, the hole of a ring round both stays |
+     | N12b | towardsHole: every hole counted | KILLED (2 red): a crumb’s hole goes with it, the hole of a ring round both stays |
+     | N12c | towardsHole: the outer ring's vertices only | KILLED (3 red): a neck towards a hole is counted, not closed: 26 cm yes, 27 cm no |
+     | N12d | towardsHole: the hole's vertices only | KILLED (1 red): a neck towards a hole is counted, not closed: 26 cm yes, 27 cm no |
+     | N12e | a hole is of the LARGEST outer ring that holds it | KILLED (1 red): a crumb’s hole goes with it, the hole of a ring round both stays |
+     | N13 | a crumb's hole stays | KILLED (1 red): a crumb’s hole goes with it, the hole of a ring round both stays |
+     | N14 | the result not in the ring order | KILLED (12 red): necks of 25 and 26 cm are cut, one of 27 cm is not |
+     | N15 | nothing changed returns a copy | KILLED (23 red): necks of 25 and 26 cm are cut, one of 27 cm is not |
+     | N16 | the canonical start not taken | KILLED (2 red): a tie: the lowest vertex from the canonical start, wherever the given |
+     | N17 | a new edge never checked against the ring or a hole | KILLED (6 red): a sliver that is not free: a vertex of the ring stands under the new e |
+
+     47 mutants of `necks.ts`: 45 red, F1b and F1c equivalent (row 260). LINE 1's files did not change, so its mutants (row 250, the
+     check's X rows) were not run again.
+264. **Refusal census (J264, N-58): before = after.** No registered family's code path is touched. Re-measured in NEAR's run:
+     `10000 networks, 9993 committed`, insertChain's refusals kerb 4, corridorUnion 7, bandUnion 3, own 0; widened `2000 networks,
+     1991 committed, 792 faces with a hole`, kerb 5, corridorUnion 5 + 4 own, bandUnion 0: row 252's two lines, figure for figure.
+     `closeNecks` refuses nothing.
+265. **RUNS** (on the tree). **NEAR, full strength** (`PLAT_FUZZ_SEED=1696442892`): the round's two test files on
+     their final text `32 passed (32)`; the 23 standing files of `packages/kernel/test/arr/bands/` `6 failed | 241 passed (247)`, the
+     six being Q152's, declared at the head (closing.test.ts ×2, dryrun.test.ts, hardening-s15.test.ts, restage.test.ts ×2);
+     `packages/testkit/test/kernel/arr-bands/` `23 passed`. **RELATED@1000** over the two sources of the item's round: `vitest
+     related` selects the two test files alone, `32 passed`. **The scan tests** (J812; deadend, observer, register, vertexcontact)
+     at 1 000 runs `43 passed`. **Gates** on the final files: `install --frozen-lockfile` 0, `lint` 0 (probe-red ok,
+     kernel-boundary ok), `build` 0, `tsc -p test --noEmit` in packages/kernel 0, `scan` 0 (0 unreviewed). Logs:
+     `/home/user/maps-scratch/waves/s25/`. Row 253 (a) and row 258 stand: `necks.ts` is attributed by the record
+     `build-M0-a-09-s24-notes`, re-landed by this lane with every path it owns. C-0554 is corrected in place, as the failing lines ask
+     (it is uncommitted and this item's); `landed` finds a row by its seat cell and its line hash, so both records were landed
+     once under C-0554's own lane, `build/M0-a-09-fix-s24`, to take the corrected line up, and then under this lane.
+
+## Re-check 25 of hardening round S24 (lane `check/M0-a-09-close-s25`, 2026-12-23)
+
+Verdict PASS (`checks/M0-a-09-s25.md`): F1 fixed and pinned, F2 pinned; 0 crossings and 0 overlaps on 76 692 pinched polygons of
+the seat's own; on the star family at 77002 exactly the five wrong results change; 23 mutants, 20 red, three
+equivalent; NEAR at seed 1696442892 `6 failed | 273 passed (279)`, Q152's six; the census identical; the gates
+green. The rows below are notes, none a fail.
+
+266. **What the rounded foot leaves outside the input, measured.** On 536 of 76 692 pinched polygons (0.7 %) a new edge at a rounded
+     foot leaves the input's ground beside the foot; no point so covered stands farther than 0.71 cm from the ring. It is rule (3) as
+     bound (row 257). Suggested handling: a reader at the switch (M0-b-03 S13) that asks 'inside the region' of a cut's part allows
+     for it. Hardening pass (M4).
+267. **A neck left open is not counted.** Where every pair of a neck is refused because a new edge would stand on another ring's ground
+     (C-0555 (2)), the neck stays open and `NecksClosed` does not say so; the insertion may close it. Row 262 has it at one crossing in 85 000
+     regions of an adversarial family. It fails safely (the region is lawful, one block where there may be two). Suggested handling:
+     a count beside `towardsHole` at the switch, or none if the towns never meet it. Hardening pass (M4).
