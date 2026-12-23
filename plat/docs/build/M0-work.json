@@ -691,7 +691,7 @@
     "C-0122",
     "C-0124"
    ],
-   "checker": "runs every command of M0.md §4 as corepack pnpm …; confirms the lockfile is committed and the store is the default; confirms df -h /Users/cstokes before and after the install (footprint reported); after the fix round: confirms testkit's manifest has no runtime third-party dependency, kernel's lists simplex-noise, the three folders' index lines exist, and the prefix-overlap ownership check of M0.md §3 passes over the scaffold's actual files",
+   "checker": "runs every command of M0.md §4 as corepack pnpm …; confirms the lockfile is committed and the store is the default; confirms df -h /Users/owner before and after the install (footprint reported); after the fix round: confirms testkit's manifest has no runtime third-party dependency, kernel's lists simplex-noise, the three folders' index lines exist, and the prefix-overlap ownership check of M0.md §3 passes over the scaffold's actual files",
    "fixRound": {
     "key": "build/m0-scaffold-fix1",
     "wave": "before wave 1 (it edits only scaffold-owned files; M0-d-07 may run beside it)",

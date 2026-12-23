@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-k-04",
-  "lane": "session/older-rows-1",
-  "lanes": ["build/M0-k-04", "build/M0-k-04-fix1", "build/M0-k-04-fix-s1", "session/older-rows-1"],
+  "lane": "session/old-texts-1",
+  "lanes": ["build/M0-k-04", "build/M0-k-04-fix1", "build/M0-k-04-fix-s1", "session/older-rows-1", "session/old-texts-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T20:14:18.963Z",
+  "date": "2026-12-23T04:13:21.798Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/testkit/src/invariants/", "plat/bench/src/fuzz-bar/", "plat/packages/testkit/test/runner/", "plat/docs/build/summaries/M0-k-04.json", "plat/bench/src/fuzz-bar/s11Workload.ts (the synthetic per-plot S11 workload, C-0107 — inside the owned folder, named for the checker)", "plat/bench/test/fuzz-bar/"],
   "counts": { "created": 20, "changed": 2, "unchanged": 0, "deleted": 0 },
@@ -36,8 +36,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0233", "L-0258", "L-0581", "L-0903"],
-      "lines": ["acc816f008ad286c", "b01582fd66f78ebe", "423b49ef8aeaab65", "cd8db05f2ef3279d"],
+      "ids": ["L-0233", "L-0258", "L-0581", "L-0903", "L-0942"],
+      "lines": ["5f2a8e23fbc4ebdc", "92faa2fbe975d608", "423b49ef8aeaab65", "cd8db05f2ef3279d", "83971be3406bb246"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
