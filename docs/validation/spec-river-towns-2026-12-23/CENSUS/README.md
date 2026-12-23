@@ -21,3 +21,7 @@ prints one JSON line. `final` is the form without the ribbon. A refused town is 
 | `s3_ms` | S3's time; it means something only with a core to itself |
 
 The land comes from the stream `site.land` (93) and the walls from `stages.rings` (94), as Q293 rules them, so a seed here is the seed of the built round. `--set RINGS=0` gives one wall, `--set RINGS=1.6` two with that growth (today's shares), `--set LANDG=40` a quality of 0.4.
+
+## The census of 2026-12-23
+
+`bash run.sh <tree of setup.sh> <out dir> <NAME> lists/<list>.txt [workers]` runs a work list, one town a process; it can be stopped and started again, and it pushes what it has every ten minutes to wip/run-NAME. `python3 fold.py <out dir>` prints the figures by part and fixture and names every refusal, every wall on the plain trace and every town that misses a bar. The lists: `strength.txt` (Z = the form as it stands, A40 and A50 = quality 0.4 and 0.5, A30k15 and A40k15 = the grain half as strong again, all with a grain that turns over 3.6 km, on the same thirty flat towns), `open.txt` and `hills.txt` (205 towns nobody had looked at).

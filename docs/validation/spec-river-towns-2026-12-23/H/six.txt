@@ -1,0 +1,25 @@
+today flat: towns 32 refused 0 | districts med 19, off the law by over 1: 0 (worst 1) | wards below town 31 of 32 (med 7.2 vs 15.3 ha) | below the band's floor 93 | largest over mean med 1.56 worst 2.29 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 4.0
+today river: towns 9 refused 0 | districts med 19, off the law by over 1: 0 (worst 1) | wards below town 9 of 9 (med 6.6 vs 15.3 ha) | below the band's floor 25 | largest over mean med 1.56 worst 2.19 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 3
+today relief-60: towns 9 refused 0 | districts med 19, off the law by over 1: 0 (worst 1) | wards below town 9 of 9 (med 7.4 vs 14.2 ha) | below the band's floor 27 | largest over mean med 1.70 worst 2.06 | on both sides of a wall 0 | under 1000 m2 1 | land kept free 0 parts 0.0 ha | outside the last wall med 4
+today ALL: towns 50 refused 0 | districts med 19, off the law by over 1: 0 (worst 1) | wards below town 49 of 50 (med 7.3 vs 15.2 ha) | below the band's floor 145 | largest over mean med 1.56 worst 2.29 | on both sides of a wall 0 | under 1000 m2 1 | land kept free 0 parts 0.0 ha | outside the last wall med 4.0
+   by stage (n a town, median, smallest, largest ha): {1: (10.4, 15.5, 0.671, 31.1), 2: (5.1, 15.5, 0.906, 27.4), 3: (3.6, 14.2, 0.018, 27.1)}
+   both sides: []
+   free: []
+   smallest: [(180, 'relief-60', 3)]
+new flat: towns 32 refused 0 | districts med 18, off the law by over 1: 0 (worst 1) | wards below town 0 of 32 (med 19.1 vs 11.6 ha) | below the band's floor 256 | largest over mean med 2.37 worst 3.29 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 8.0
+new river: towns 10 refused 0 | districts med 18, off the law by over 1: 0 (worst 1) | wards below town 0 of 10 (med 21.3 vs 11.9 ha) | below the band's floor 78 | largest over mean med 2.22 worst 2.80 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 8.0
+new relief-60: towns 10 refused 0 | districts med 18, off the law by over 1: 0 (worst 1) | wards below town 0 of 10 (med 22.9 vs 11.8 ha) | below the band's floor 81 | largest over mean med 2.36 worst 3.28 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 8.0
+new relief-3000: towns 5 refused 0 | districts med 16, off the law by over 1: 0 (worst -1) | wards below town 4 of 5 (med 9.7 vs 13.0 ha) | below the band's floor 27 | largest over mean med 3.37 worst 6.30 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 3
+new ALL: towns 57 refused 0 | districts med 18, off the law by over 1: 0 (worst 1) | wards below town 4 of 57 (med 19.7 vs 11.7 ha) | below the band's floor 442 | largest over mean med 2.38 worst 6.30 | on both sides of a wall 0 | under 1000 m2 0 | land kept free 0 parts 0.0 ha | outside the last wall med 8
+   by stage (n a town, median, smallest, largest ha): {1: (6.3, 19.8, 0.817, 92.5), 2: (6.6, 14.9, 0.371, 43.5), 3: (4.9, 3.5, 0.941, 15.4)}
+   as it is      : wards below the town 4 of 57, below the walled town 40 (19.7 vs 21.3 ha) | inside the wall med 10 | off its law over 1: 0 (worst 1) | inside below floor 40 | largest over mean inside 1.51, worst 6.29
+   last          : wards below the town 45 of 57, below the walled town 56 (2.5 vs 17.7 ha) | inside the wall med 10 | off its law over 1: 0 (worst 1) | inside below floor 204 | largest over mean inside 2.44, worst 6.29
+   quarter       : wards below the town 4 of 57, below the walled town 39 (18.8 vs 20.9 ha) | inside the wall med 10 | off its law over 1: 0 (worst 1) | inside below floor 32 | largest over mean inside 1.48, worst 6.29
+   both          : wards below the town 48 of 57, below the walled town 56 (2.3 vs 23.7 ha) | inside the wall med 10 | off its law over 1: 0 (worst 1) | inside below floor 185 | largest over mean inside 2.16, worst 6.29
+   apart         : wards below the town 45 of 57, below the walled town 54 (4.2 vs 12.9 ha) | inside the wall med 16 | off its law over 1: 0 (worst 1) | inside below floor 194 | largest over mean inside 2.14, worst 6.74
+   apart-last    : wards below the town 45 of 57, below the walled town 53 (4.3 vs 12.7 ha) | inside the wall med 16 | off its law over 1: 0 (worst 1) | inside below floor 193 | largest over mean inside 2.14, worst 6.74
+   apart-quarter : wards below the town 50 of 57, below the walled town 53 (3.8 vs 13.0 ha) | inside the wall med 16 | off its law over 1: 0 (worst 1) | inside below floor 184 | largest over mean inside 2.10, worst 6.61
+   apart-both    : wards below the town 49 of 57, below the walled town 55 (3.5 vs 12.7 ha) | inside the wall med 16 | off its law over 1: 0 (worst -1) | inside below floor 182 | largest over mean inside 2.12, worst 6.61
+   both sides: []
+   free: []
+   smallest: []
