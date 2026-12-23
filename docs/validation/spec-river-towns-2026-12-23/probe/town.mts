@@ -3,6 +3,7 @@
 import { FLAT_BLUEPRINT, RIVER_BLUEPRINT, createRegistry, registerBase, run, baseArena, type BaseBlueprint } from '@plat/layout';
 import { stageText, type Plat } from '@plat/kernel';
 import { appendFileSync } from 'node:fs';
+import { coarseRiverStrategy } from '../src/site/compose.ts';
 import { RELIEF_60, RELIEF_3000, riverOn } from '../src/site/fixtures.ts';
 const KEY = { layer: 'ground', part: 0 } as const;
 const [kind, seedsText, rText, outFile, tag = '', only = ''] = process.argv.slice(2);
@@ -11,13 +12,13 @@ const seeds = seedsText.split(',').flatMap((s) => { const [a, b] = s.split('-').
 const r = Number(rText);
 if (r > 0) (globalThis as any).__ROUND = Math.round(r * 100);
 for (const kv of tag.split(',')) { const [k, v] = kv.split('='); if (v !== undefined) (globalThis as any)['__' + k] = Number(v); }
-const base: BaseBlueprint = kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : riverOn(kind === 'relief-60' ? RELIEF_60 : RELIEF_3000);
+const base: BaseBlueprint = kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : { ...riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
 for (const seed of seeds) {
   (globalThis as any).__SPAWN = [];
   const t0 = performance.now(); const ms: Record<string, number> = {}; const log: any[] = [];
   let last: any = null; const seen: Record<string, any> = {};
   try {
-    const registry = createRegistry(); registerBase(registry);
+    const registry = createRegistry(); registerBase(registry); if (kind.endsWith('c')) registry.river.set('coarse', coarseRiverStrategy({} as never));
     const stages = registry.products.get('base')?.stages ?? [];
     stages.forEach((s: any, i) => {
       const id = stageText(s.id);

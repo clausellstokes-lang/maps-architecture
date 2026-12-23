@@ -12,7 +12,7 @@ index 622c68bc..1a7a433b 100644
          continue;
        }
 diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
-index 31f3a312..b63c8e1f 100644
+index 31f3a312..24a47328 100644
 --- a/plat/packages/layout/src/growth/boundary.ts
 +++ b/plat/packages/layout/src/growth/boundary.ts
 @@ -94,6 +94,8 @@ export interface StageBoundaryOptions {
@@ -39,7 +39,7 @@ index 31f3a312..b63c8e1f 100644
    const threshold = stageThreshold(field, asked);
 -  const set = levelSet(field, threshold.t, opts.pins === undefined ? {} : { pins: opts.pins });
 +  const round = opts.roundCm === undefined || opts.roundCm === null ? null : { radiusCm: opts.roundCm, keep: k >= 2 ? enclosure : null };
-+  const set = levelSet(field, threshold.t, { ...(opts.pins === undefined ? {} : { pins: opts.pins }), ...(round === null ? {} : { round }) });
++  const set = levelSet(field, threshold.t, { ...(opts.pins === undefined ? {} : { pins: opts.pins }), ...(round === null ? {} : { round }), ...spanOf(k, round !== null) });
    const enclosureCm2 = enclosure === null || k === 1 ? 0 : landOf(T, enclosure);
    const added = threshold.landCm2 - enclosureCm2;
    return {
@@ -51,12 +51,20 @@ index 31f3a312..b63c8e1f 100644
      addedCm2: added,
      capped: threshold.capped,
      shortfallCm2: threshold.shortfallCm2,
-@@ -154,7 +160,7 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+@@ -152,9 +158,15 @@ export function stageBoundary(T: Field, k: number, quotas: StageQuotas, opts: St
+   };
+ }
  
++/** The trial of Q266: an unwalled stage k >= 2 takes water between two chosen banks alone. */
++function spanOf(k: number, rounded: boolean): { spanWaterM?: number } {
++  const ws = (globalThis as { __WSHARE?: number }).__WSHARE;
++  return ws === undefined || rounded || k < 2 ? {} : { spanWaterM: ws };
++}
++
  /** The outline of a stage boundary with more contour vertices kept (the selection unchanged). */
  export function withPins(b: StageBoundary, pins: readonly LatticePoint[]): StageBoundary {
 -  return { ...b, set: levelSet(b.field, b.threshold.t, { pins }) };
-+  return { ...b, set: levelSet(b.field, b.threshold.t, { pins, ...(b.round === undefined ? {} : { round: b.round }) }) };
++  return { ...b, set: levelSet(b.field, b.threshold.t, { pins, ...(b.round === undefined ? {} : { round: b.round }), ...spanOf(b.k, b.round !== undefined) }) };
  }
  
  /** The re-settled field and the nodes the new roads lowered. */
@@ -225,7 +233,7 @@ index dfee8434..2e4cd582 100644
            routeIndex: k - 1,
            bearingCdeg: r.bearingCdeg,
 diff --git a/plat/packages/layout/src/siting/levelset.ts b/plat/packages/layout/src/siting/levelset.ts
-index 21ce7445..daeee560 100644
+index 21ce7445..86524fd8 100644
 --- a/plat/packages/layout/src/siting/levelset.ts
 +++ b/plat/packages/layout/src/siting/levelset.ts
 @@ -11,6 +11,8 @@
@@ -233,20 +241,22 @@ index 21ce7445..daeee560 100644
  import { BinaryHeap, chaikin, LATTICE, simplify, type Cm, type LatticePoint, type Polygon } from '@plat/kernel';
  import { area2Of, distToSegment2, insideRing, latticeAt, ringIsSimple, segmentsMeet, type XY } from './geom.js';
 +import { fieldSources } from './field.js';
-+import { crossingAt, landShare, roundSelection, type Rounded } from './rounded.js';
++import { crossingAt, landShare, roundSelection, spannedWater, type Rounded } from './rounded.js';
  import type { Field, LevelSet } from './types.js';
  
  /** The Chaikin passes the outline is smoothed with (C-0201 (5): §4.3's two passes of a way's chain, read for the line). */
-@@ -24,6 +26,8 @@ export interface LevelSetOptions {
+@@ -24,6 +26,10 @@ export interface LevelSetOptions {
     * reservations; Q122, C-0496): absent, the selection is T's alone.
     */
    keepClear?: readonly (readonly XY[])[];
 +  /** A walled stage's rounding (J855): the radius and the nodes held whatever their share. */
++  /** An unwalled stage's water: only between two chosen banks within this many metres of the node. */
++  spanWaterM?: number;
 +  round?: { readonly radiusCm: number; readonly keep?: Uint8Array | null };
  }
  
  /** The clearance (cm) the outline keeps from a `keepClear` ring: §3.6's attraction distance (LATTICE.attractCm). */
-@@ -185,7 +189,7 @@ function spreadOverWater(field: Field, t: number, selected: Uint8Array): void {
+@@ -185,7 +191,7 @@ function spreadOverWater(field: Field, t: number, selected: Uint8Array): void {
   * its two mixed edges, oriented with the selection on its left; segments link at shared midpoints into
   * counter-clockwise rings. Each ring's vertices carry their lattice edge as [inside node, outside node].
   */
@@ -255,7 +265,7 @@ index 21ce7445..daeee560 100644
    const { lattice } = field;
    const { points, adjacency } = lattice;
    const n = points.length;
-@@ -240,7 +244,8 @@ export function marchingRings(field: Field, selected: Uint8Array): { ring: Latti
+@@ -240,7 +246,8 @@ export function marchingRings(field: Field, selected: Uint8Array): { ring: Latti
        used.add(k);
        const [u, v] = ends.get(k) as [number, number];
        edges.push([u, v]);
@@ -265,7 +275,7 @@ index 21ce7445..daeee560 100644
        const nk = next.get(k);
        if (nk === undefined) throw new RangeError('marchingRings: an open contour (a selected node on the rim)');
        k = nk;
-@@ -337,13 +342,30 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
+@@ -337,13 +344,31 @@ function pinIndices(ring: readonly LatticePoint[], pins: readonly LatticePoint[]
  export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
    const { lattice } = field;
    const clear = opts.keepClear ?? [];
@@ -274,11 +284,12 @@ index 21ce7445..daeee560 100644
 +  let selected = first.selected;
 +  let filled = first.filled;
 +  let rounded: Rounded | null = null;
-+  const ws = (globalThis as { __WSHARE?: number }).__WSHARE;
++  const ws = opts.spanWaterM;
 +  if (opts.round === undefined && ws !== undefined) {
 +    const share = landShare(field, selected, ws * 100);
 +    const next = selected.slice();
-+    for (let i = 0; i < next.length; i += 1) if (lattice.water[i] === 1 && field.T[i] !== 0) next[i] = lattice.interior[i] === 1 && share[i] >= 0.5 ? 1 : 0;
++    const span = spannedWater(field, selected, ws * 100);
++    for (let i = 0; i < next.length; i += 1) if (lattice.water[i] === 1 && field.T[i] !== 0) next[i] = span[i] === 1 && share[i] >= 0.5 ? 1 : 0;
 +    selected = next;
 +  }
 +  if (opts.round !== undefined) {
@@ -299,7 +310,7 @@ index 21ce7445..daeee560 100644
    }
    let best = rings[0];
    let bestA = area2Of(best.ring);
-@@ -376,5 +398,5 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
+@@ -376,5 +401,5 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
    const smooth = smoothOutline(simplified, pinIndices(simplified, opts.pins ?? []), lattice.points, g, clear);
    const outline = smooth.outline;
    const passes = smooth.passes;
@@ -308,10 +319,10 @@ index 21ce7445..daeee560 100644
  }
 diff --git a/plat/packages/layout/src/siting/rounded.ts b/plat/packages/layout/src/siting/rounded.ts
 new file mode 100644
-index 00000000..3cf23164
+index 00000000..18448286
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/rounded.ts
-@@ -0,0 +1,206 @@
+@@ -0,0 +1,236 @@
 +// The rounded edge of a walled stage (J855; §4.2 S3 (6), §4.4 S5a; docs/validation/wall-shape-2026-12-23): each lattice
 +// node's SHARE is the weight of the chosen land nodes within the rounding radius over the weight of all land nodes there,
 +// a node at distance d weighing r² − d² (whole numbers of cm², so the share is the same on every machine); water nodes
@@ -354,7 +365,7 @@ index 00000000..3cf23164
 +}
 +
 +/** Each node's share of `chosen` land within the radius (−1 where no land lies within it). */
-+export function landShare(field: Field, chosen: Uint8Array, radiusCm: number): Float64Array {
++export function landShare(field: Field, chosen: Uint8Array, radiusCm: number, overWater = false): Float64Array {
 +  const { points, interior, water, adjacency } = field.lattice;
 +  const n = points.length;
 +  const cell = radiusCm;
@@ -374,7 +385,7 @@ index 00000000..3cf23164
 +  for (let i = 0; i < n; i += 1) {
 +    col[i] = Math.floor(quot(points[i].x - x0, cell, 'length', 'grid')) + 1;
 +    row[i] = Math.floor(quot(points[i].y - y0, cell, 'length', 'grid')) + 1;
-+    if (interior[i] !== 1 || water[i] === 1) continue;
++    if (interior[i] !== 1 || (water[i] === 1 && !overWater)) continue;
 +    land[i] = 1;
 +    const k = row[i] * cols + col[i];
 +    const b = buckets.get(k);
@@ -405,7 +416,7 @@ index 00000000..3cf23164
 +  const kind = new Map<number, number>();
 +  for (const [k, b] of buckets) {
 +    let s = 0;
-+    for (const i of b) s += chosen[i];
++    for (const i of b) s += water[i] === 1 ? 0 : chosen[i];
 +    kind.set(k, s === 0 ? 0 : s === b.length ? 1 : 2);
 +  }
 +  for (let i = 0; i < n; i += 1) {
@@ -435,11 +446,37 @@ index 00000000..3cf23164
 +          const w = r2 - ex * ex - ey * ey;
 +          if (w <= 0) continue;
 +          den += w;
-+          if (chosen[j] === 1) num += w;
++          if (chosen[j] === 1 && water[j] === 0) num += w;
 +        }
 +      }
 +    }
 +    out[i] = den > 0 ? quot(num, den, 'area', 'land share') : -1;
++  }
++  return out;
++}
++
++/**
++ * The water between two chosen banks: on one of the lattice's three axes the first land node each way is chosen and stands
++ * within the radius. Water with a chosen bank on one side alone is no part of the stage, so a shore stays its edge.
++ */
++export function spannedWater(field: Field, chosen: Uint8Array, radiusCm: number): Uint8Array {
++  const { points, water, interior, adjacency } = field.lattice;
++  const r2 = radiusCm * radiusCm;
++  const out = new Uint8Array(water.length);
++  const bank = (i: number, d: number): boolean => {
++    let v = adjacency[6 * i + d];
++    while (v !== -1) {
++      const dx = points[v].x - points[i].x;
++      const dy = points[v].y - points[i].y;
++      if (dx * dx + dy * dy > r2) return false;
++      if (water[v] === 0) return chosen[v] === 1;
++      v = adjacency[6 * v + d];
++    }
++    return false;
++  };
++  for (let i = 0; i < out.length; i += 1) {
++    if (water[i] !== 1 || interior[i] !== 1) continue;
++    for (let d = 0; d < 3 && out[i] === 0; d += 1) if (bank(i, d) && bank(i, d + 3)) out[i] = 1;
 +  }
 +  return out;
 +}
@@ -450,7 +487,11 @@ index 00000000..3cf23164
 +  const { interior, water, rim, adjacency } = lattice;
 +  const n = interior.length;
 +  const keep = opts.keep ?? null;
-+  let share = landShare(field, chosen, opts.radiusCm);
++  const share = landShare(field, chosen, opts.radiusCm);
++  // Over open water (no chosen bank beyond): the share of all the ground there, so the line follows the shore, smoothed.
++  const open = landShare(field, chosen, opts.radiusCm, true);
++  const between = spannedWater(field, chosen, opts.radiusCm);
++  for (let i = 0; i < n; i += 1) if (water[i] === 1 && between[i] === 0) share[i] = Math.min(share[i], open[i]);
 +  const isLand = (i: number): boolean => interior[i] === 1 && water[i] === 0;
 +  let want = 0;
 +  for (let i = 0; i < n; i += 1) if (isLand(i) && chosen[i] === 1) want += 1;
