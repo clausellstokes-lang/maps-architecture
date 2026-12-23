@@ -1,5 +1,5 @@
 diff --git a/plat/packages/layout/src/siting/lattice.ts b/plat/packages/layout/src/siting/lattice.ts
-index 653b7318..fc626125 100644
+index 653b7318..30a268a1 100644
 --- a/plat/packages/layout/src/siting/lattice.ts
 +++ b/plat/packages/layout/src/siting/lattice.ts
 @@ -142,6 +142,7 @@ export function buildLattice(site: Site, given: Costs, stream?: Stream): Lattice
@@ -19,7 +19,7 @@ index 653b7318..fc626125 100644
        const len = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
        slot[6 * i + d] = targets.length;
        targets.push(j);
-@@ -285,3 +286,65 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
+@@ -285,3 +286,69 @@ export function edgeBetween(lattice: Lattice, i: number, j: number): number {
    for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * i + d] === j) return lattice.slot[6 * i + d];
    return -1;
  }
@@ -31,8 +31,9 @@ index 653b7318..fc626125 100644
 + */
 +function landFactor(points: readonly LatticePoint[]): (a: LatticePoint, b: LatticePoint) => number {
 +  const G = globalThis as { __LANDF?: number; __LANDS?: number; __LANDW?: number; __LANDL?: number };
-+  if (G.__LANDF === undefined || !G.__LANDS) return () => 1;
-+  const s = G.__LANDS * 0.01;
++  const slow = ((G as { __LANDG?: number }).__LANDG ?? 0) * 0.01;
++  if ((G.__LANDF === undefined || !G.__LANDS) && slow === 0) return () => 1;
++  const s = (G.__LANDS ?? 0) * 0.01;
 +  const w = (G.__LANDW ?? 250) * 100;
 +  let h0 = 2166136261;
 +  for (let i = 0; i < 40; i += 1) h0 = Math.imul(h0 ^ (points[i * 7].x * 31 + points[i * 7].y), 16777619) >>> 0;
@@ -52,7 +53,10 @@ index 653b7318..fc626125 100644
 +    const at = (i: number, j: number): number => 2 * rnd(gx + i, gy + j, k) - 1;
 +    return (at(0, 0) * (1 - u) + at(1, 0) * u) * (1 - v) + (at(0, 1) * (1 - u) + at(1, 1) * u) * v;
 +  };
-+  if (G.__LANDF === 1) return (a, b) => Math.exp(s * 2 * noise((a.x + b.x) / 2, (a.y + b.y) / 2, w / 2, 0));
++  // Measurement only: a slow change of the land's quality across the whole town (cells of 1 500 m).
++  const far = slow === 0 ? () => 1 : (a: LatticePoint, b: LatticePoint): number => Math.exp(slow * 2 * noise((a.x + b.x) / 2 + 40_000, (a.y + b.y) / 2 + 40_000, 150_000, 7));
++  if (G.__LANDF === undefined) return far;
++  if (G.__LANDF === 1) return (a, b) => far(a, b) * Math.exp(s * 2 * noise((a.x + b.x) / 2, (a.y + b.y) / 2, w / 2, 0));
 +  // The furlong a point lies in: the nearest of the jittered cell centres; its direction, read at that centre.
 +  const big = (G.__LANDL ?? 1200) * 100;
 +  const memo = new Map<number, number>();
@@ -82,6 +86,6 @@ index 653b7318..fc626125 100644
 +    const dx = b.x - a.x;
 +    const dy = b.y - a.y;
 +    const across = -Math.sin(t) * dx + Math.cos(t) * dy;
-+    return 1 + (s * across * across) / (dx * dx + dy * dy);
++    return far(a, b) * (1 + (s * across * across) / (dx * dx + dy * dy));
 +  };
 +}
