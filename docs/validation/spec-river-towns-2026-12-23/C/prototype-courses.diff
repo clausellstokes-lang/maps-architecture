@@ -486,7 +486,7 @@ index 3a8a8ea3..6e8be74b 100644
    if (routed.pins.length > picks.length) rec.boundary = withPins(b0, routed.pins);
 diff --git a/plat/packages/layout/src/siting/course.ts b/plat/packages/layout/src/siting/course.ts
 new file mode 100644
-index 00000000..360a8d3f
+index 00000000..3fc6d29a
 --- /dev/null
 +++ b/plat/packages/layout/src/siting/course.ts
 @@ -0,0 +1,267 @@
@@ -669,7 +669,7 @@ index 00000000..360a8d3f
 +      fromDir: before === -1 ? -1 : dirOf(lattice, before, part[0]),
 +      to: part[part.length - 1],
 +      toDir: after === -1 ? -1 : dirOf(lattice, part[part.length - 1], after),
-+      p60: sw('P60', 0.02) * p * M,
++      p60: sw('P60', 0) * p * M,
 +      p120: p * M,
 +    });
 +    if (nodes === null || new Set(nodes).size !== nodes.length) continue;
@@ -1223,7 +1223,7 @@ index 00000000..3a3dff9c
 +  return { selected: best.sel, share: value, level: best.level, rimAt: opts.first === true ? CROSS_MIN : 0.5, filled: best.filled };
 +}
 diff --git a/plat/packages/layout/src/siting/routes.ts b/plat/packages/layout/src/siting/routes.ts
-index c434004f..a54f162c 100644
+index c434004f..2d6e21a4 100644
 --- a/plat/packages/layout/src/siting/routes.ts
 +++ b/plat/packages/layout/src/siting/routes.ts
 @@ -168,7 +168,25 @@ export function gateRoutes(tree: PlazaTree, picks: readonly GatePick[], opts: Ro
@@ -1253,6 +1253,19 @@ index c434004f..a54f162c 100644
      const end = lattice.points[outward[outward.length - 1]];
      const bearing = req ?? bearingCdeg(end.x - p0.x, end.y - p0.y);
      const nodes = inward.concat(outward.slice(1));
+@@ -202,8 +220,10 @@ export function rerouteOutside(
+ ): { route: GateRoute; charged: number } | null {
+   const g = lattice.graph;
+   const from = route.nodes[gateIndex + 1];
+-  const targets = rimNodes(lattice);
+-  const search = outwardHeuristic(lattice, null, limit);
++  // Trial: the road keeps the rim node its first course left by, so that it goes on along its own radius.
++  const own = (globalThis as { __RADIAL?: number }).__RADIAL !== undefined ? route.nodes[route.nodes.length - 1] : -1;
++  const targets = own === -1 ? rimNodes(lattice) : [own];
++  const search = outwardHeuristic(lattice, own === -1 ? null : lattice.points[own], limit);
+   let out;
+   try {
+     out = astar(blockedGraph(lattice, selected), from, targets, search.h);
 diff --git a/plat/packages/layout/src/siting/slice.ts b/plat/packages/layout/src/siting/slice.ts
 index ac5652ee..b08665e0 100644
 --- a/plat/packages/layout/src/siting/slice.ts

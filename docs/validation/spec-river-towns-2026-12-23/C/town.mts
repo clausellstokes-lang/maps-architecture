@@ -12,7 +12,7 @@ const seeds = seedsText.split(',').flatMap((s) => { const [a, b] = s.split('-').
 const r = Number(rText);
 if (r > 0) (globalThis as any).__ROUND = Math.round(r * 100);
 for (const kv of tag.split(',')) { const [k, v] = kv.split('='); if (v !== undefined) (globalThis as any)['__' + k] = Number(v); }
-const base: BaseBlueprint = kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : { ...riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
+const base: BaseBlueprint = kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : kind.startsWith('hill') ? { ...riverOn({ ...RELIEF_3000, primitives: [{ ...(RELIEF_3000 as any).primitives[0], heightM: Number(kind.slice(4)) }] } as any) } : { ...riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
 for (const seed of seeds) {
   (globalThis as any).__SPAWN = []; (globalThis as any).__DUMP = (x: any) => appendFileSync('/home/user/maps-scratch/out/dump.jsonl', JSON.stringify({ kind, seed, r, tag, ...x }) + '\n');
   const t0 = performance.now(); const ms: Record<string, number> = {}; const log: any[] = [];
