@@ -1,0 +1,123 @@
+// The kernel's stage-end rows at every stage's end (§3.10, §5.3; Q242): the runner reads them once a stage that produced
+// something returns ok, over the data stored so far with the stage's outputs, and refuses the stage on a hard one that fails.
+import { addRole, ok, err, STAGES, KERNEL_ROWS, type GeomRef, type InvariantResult, type Plat, type WholeContext } from '@plat/kernel';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+const extra = vi.hoisted(() => ({ rows: null as null | ((n: number) => unknown[]), calls: [] as { p: unknown; ctx: unknown }[], n: 0 }));
+vi.mock('@plat/kernel', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('@plat/kernel')>();
+  return { ...orig, checkStageEnd: (p: Plat, ctx: WholeContext) => { extra.calls.push({ p, ctx }); extra.n += 1; return [...orig.checkStageEnd(p, ctx), ...((extra.rows?.(extra.n) ?? []) as InvariantResult[])]; } };
+});
+const { createRegistry, run } = await import('../../../src/index.js');
+const { stageEndRows, storedRefs } = await import('../../../src/pipeline/runner.js');
+const { arena, bp, COUNTS, GROUND, LAW, pt, registerAll, SIDE, stage } = await import('./support.js');
+type Ctx = import('../../../src/index.js').PipelineContext;
+
+const LINES = ['references-resolve', 'frozen-base', 'pool-scope'];
+const RING = { role: 'margin', entity: 'terrain:ground' };
+const ring = (ctx: Ctx, key = GROUND): void => { const r = ctx.batch({ key, level: 0, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.insertChain(o, [pt(0, 0), pt(SIDE, 0), pt(SIDE, SIDE), pt(0, SIDE)], [RING], 'mandatory', { closed: true })); if (!r.ok) throw new Error(r.detail); };
+const way = (ctx: Ctx, entity: string, x: number, key = GROUND): void => { const r = ctx.batch({ key, level: 1, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.insertChain(o, [pt(x, 0), pt(x, SIDE)], [{ role: 'way', entity }], 'mandatory')); if (!r.ok) throw new Error(r.detail); };
+const S1 = stage({ id: STAGES.S1, outputs: ['land'], run: (_i, ctx) => { ring(ctx); return ok({ land: { id: 'terrain:ground', rim: RING } }); } });
+/** S1's ring, then an S3 of the test's, then an S4 that reads S3's output. */
+function town(s3: (ctx: Ctx) => unknown, more: { s4?: (ctx: Ctx) => unknown; arenas?: () => Plat[]; s1?: typeof S1 } = {}) {
+  const r = createRegistry(); let seen: unknown = 'none';
+  registerAll(r, [more.s1 ?? S1, stage({ id: STAGES.S3, inputs: ['land'], outputs: ['roads'], run: (_i, ctx) => s3(ctx) as never }), stage({ id: STAGES.S4, inputs: ['roads'], outputs: ['more', 'roads2'], run: (i, ctx) => { seen = i.roads; return (more.s4?.(ctx) ?? ok({})) as never; } })]);
+  const out = run(r, bp(1), { kind: 'all' }, { arenas: more.arenas ?? (() => [arena()]) });
+  return { ...out, seen, lines: (s: number) => out.report.stages[s].invariants.map((l) => [l.name, l.pass, l.count]) };
+}
+const W = (entity: string, ...refs: GeomRef[]) => ({ id: entity, spine: { role: 'way', entity }, refs });
+afterEach(() => { extra.rows = null; extra.calls.length = 0; extra.n = 0; });
+
+describe('the kernel’s stage-end rows run at every stage’s end (Q242)', () => {
+  it('a clean town: each stage that produced something carries the kernel’s rows, the vacuous ones at 0', () => {
+    const t = town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: [W('way:a')] }); });
+    expect(t.report.bugs).toEqual([]);
+    for (const s of [0, 1]) expect(t.lines(s)).toEqual([['references-resolve', true, 1], ['frozen-base', true, 0], ['pool-scope', true, 0]]);
+    expect(t.lines(2)).toEqual([]); // S4 returned ok and produced nothing: no stage end
+    expect(extra.calls).toHaveLength(2);
+    expect(LINES.every((n) => KERNEL_ROWS.some((k) => k.name === n && k.scope === 'stage'))).toBe(true);
+  });
+  const PLANTS: [string, GeomRef, string][] = [
+    ['a face', { owner: 'way:none', level: 1 }, '{"owner":"way:none","level":1}'],
+    ['a chain', { role: 'way', entity: 'way:none' }, '{"role":"way","entity":"way:none"}'],
+    ['a vertex', { role: 'junction', entity: 'junction:none', ordinal: 0 }, '{"role":"junction","entity":"junction:none","ordinal":0}'],
+  ];
+  for (const [what, ref, text] of PLANTS) it(`a stored reference to ${what} that does not stand refuses the stage, rolled back whole`, () => {
+    const t = town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: [W('way:a', ref)] }); });
+    expect(t.model.refusals.get('S3')).toEqual({ code: 'E_INVARIANT', detail: `references-resolve: 1 problem(s) at S3's end: the stored reference ${text} finds no geometry` });
+    expect(t.report.bugs.map((b) => [b.stage, b.cls])).toEqual([['S3', 'E_INVARIANT']]);
+    expect(t.lines(1)[0]).toEqual(['references-resolve', false, 1]);
+    expect(t.model.data.has('roads')).toBe(false); expect(t.seen).toBeUndefined();
+    const idle = town(() => ok({}));
+    expect([...t.model.root]).toEqual([...idle.model.root]);
+  });
+  it('a shape row that guards nothing refuses the stage', () => {
+    const t = town((ctx) => { way(ctx, 'way:a', 9_000); const p = ctx.kernel.plat(GROUND); const r = ctx.kernel.resolve({ role: 'way', entity: 'way:a' }, GROUND); addRole(p, p.halfEdges.origin[(r as { runs: number[][] }).runs[0][0]], { role: 'shape', entity: 'way:a' }, 1); return ok({ roads: [W('way:a')] }); });
+    expect(t.model.refusals.get('S3')?.detail).toMatch(/^references-resolve: 1 problem\(s\) at S3's end: the shape row of way:a at \(9000, .*guards nothing/);
+  });
+  it('a later stage that removes geometry an earlier record names is the one refused', () => {
+    const t = town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: [W('way:a')] }); }, { s4: (ctx) => { const p = ctx.kernel.plat(GROUND); const r = ctx.kernel.resolve({ role: 'way', entity: 'way:a' }, GROUND) as { runs: number[][] }; const b = ctx.batch({ level: 1, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.removeEdges(o, { role: "way", entity: "way:a" } as never)); if (!b.ok) throw new Error(b.detail); void p; return ok({ more: 1 }); } });
+    expect([...t.model.refusals.keys()]).toEqual(['S4']);
+    expect(t.model.refusals.get('S4')?.detail).toContain('{"role":"way","entity":"way:a"} finds no geometry');
+    expect(t.model.kernel.resolve({ role: 'way', entity: 'way:a' }, GROUND)).toMatchObject({ view: 'edges' });
+  });
+  it('geometry of an entity no stored record holds or names refuses the stage; a dropped id in a report keeps nothing live; a reference that names it does', () => {
+    const dead = town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: { dropped: [{ id: 'way:a', reason: 'refused' }] } }); });
+    expect(dead.model.refusals.get('S3')?.detail).toBe("references-resolve: 1 problem(s) at S3's end: geometry carries the dead entity way:a");
+    expect(town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: { spine: { role: 'way', entity: 'way:a' } } }); }).report.bugs).toEqual([]);
+    expect(town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: new Map([['a', { id: 'way:a', lifecycle: {} }]]) }); }).report.bugs).toEqual([]);
+  });
+  it('a stage its own run refused, and one with an unreported declared row, keep their own words; no kernel row is read', () => {
+    const own = town((ctx) => { way(ctx, 'way:a', 9_000); return err('E_DEGENERATE', 'mine'); });
+    expect(own.model.refusals.get('S3')).toEqual({ code: 'E_DEGENERATE', detail: 'mine' }); expect(own.lines(1)).toEqual([]);
+    expect(extra.calls).toHaveLength(1);
+    extra.calls.length = 0;
+    const row = { name: 'fx.end', scope: 'stage' as const, class: 'hard' as const, kind: 'check' as const, check: 'fx.end' };
+    const reg = createRegistry(); registerAll(reg, [S1, stage({ id: STAGES.S3, inputs: ['land'], outputs: ['roads'], invariants: [row], run: () => ok({ roads: W('way:a', { role: 'way', entity: 'way:none' }) }) })]);
+    const mute = run(reg, bp(1), { kind: 'all' }, { arenas: () => [arena()] });
+    expect(mute.model.refusals.get('S3')).toEqual({ code: 'E_INVARIANT', detail: 'row fx.end declared but never evaluated' });
+    expect(mute.report.stages[1].invariants.map((l) => [l.name, l.pass, l.count])).toEqual([['fx.end', false, 0]]);
+    expect(extra.calls).toHaveLength(1);
+  });
+  it('a key the stage writes again is read as the stage wrote it, the old value not at all', () => {
+    const again = (value: unknown) => { const reg = createRegistry(); registerAll(reg, [S1, stage({ id: STAGES.S3, inputs: ['land'], outputs: ['roads', 'x'], run: (_i, ctx) => { way(ctx, 'way:a', 9_000); return ok({ x: 1, roads: [W('way:a')] }); } }), stage({ id: STAGES.S4, inputs: ['x'], outputs: ['roads'], run: (_i, ctx) => { const b = ctx.batch({ level: 1, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.removeEdges(o, { role: 'way', entity: 'way:a' } as never)); if (!b.ok) throw new Error(b.detail); return ok({ roads: value }); } })]); return run(reg, bp(1), { kind: 'all' }, { arenas: () => [arena()] }); };
+    expect(again([]).report.bugs).toEqual([]);
+    expect(again([W('way:b')]).model.refusals.get('S4')?.detail).toBe("references-resolve: 1 problem(s) at S4's end: the stored reference {\"role\":\"way\",\"entity\":\"way:b\"} finds no geometry");
+  });
+  it('a FaceRef is due once its level is laid: a block’s L2 face waits while no L2 face stands, an L1 face that is missing does not', () => {
+    expect(town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: [W('way:a', { owner: 'block:1', level: 2 })] }); }).report.bugs).toEqual([]);
+    const laid = town((ctx) => { way(ctx, 'way:a', 9_000); const b = ctx.batch({ level: 2, counter: LAW.counter, counts: COUNTS }, (o) => ctx.kernel.geom.insertChain(o, [pt(20_000, 0), pt(20_000, SIDE)], [{ role: 'kerb', entity: 'way:a' }], 'mandatory')); if (!b.ok) throw new Error(b.detail); return ok({ roads: [W('way:a', { owner: 'block:1', level: 2 })] }); });
+    expect(laid.model.refusals.get('S3')?.detail).toContain('{"owner":"block:1","level":2} finds no geometry');
+  });
+  it('the rows are the ones the kernel returns: a new hard row that fails refuses, a soft one is only reported', () => {
+    const mk = (cls: string) => (n: number) => n === 2 ? [{ name: 'fx.new', scope: 'stage', class: cls, holds: false, subjects: 3, problems: ['fx.new: a', 'fx.new: b', 'fx.new: c', 'fx.new: d'], checked: { faces: 0, vertices: 0, edges: 0 } }] : [];
+    extra.rows = mk('hard');
+    const h = town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: [W('way:a')] }); });
+    expect(h.model.refusals.get('S3')?.detail).toBe("fx.new: 4 problem(s) at S3's end: a; b; c; …"); expect(h.lines(1)).toContainEqual(['fx.new', false, 1]);
+    extra.rows = mk('soft'); extra.n = 0;
+    const s = town((ctx) => { way(ctx, 'way:a', 9_000); return ok({ roads: [W('way:a')] }); });
+    expect(s.report.bugs).toEqual([]); expect(s.lines(1)).toContainEqual(['fx.new', false, 1]);
+  });
+  it('every arena of the run is read; a reference that stands in the second is no breach, one that stands in none is one', () => {
+    const SECOND = { layer: 'ground' as const, part: 1 };
+    const s1 = stage({ id: STAGES.S1, outputs: ['land'], run: (_i, ctx) => { ring(ctx); ring(ctx, SECOND); return ok({ land: { id: 'terrain:ground', rim: RING } }); } });
+    const arenas = (): Plat[] => [arena(), arena(SECOND)];
+    expect(town((ctx) => { way(ctx, 'way:b', 9_000, SECOND); return ok({ roads: [W('way:b')] }); }, { s1, arenas }).report.bugs).toEqual([]);
+    const both = town((ctx) => { way(ctx, 'way:a', 9_000); way(ctx, 'way:b', 9_000, SECOND); return ok({ roads: 1 }); }, { s1, arenas });
+    expect(both.model.refusals.get('S3')?.detail).toBe("references-resolve: 1 problem(s) at S3's end: geometry carries the dead entity way:a | references-resolve: 1 problem(s) at S3's end: geometry carries the dead entity way:b");
+    expect(both.lines(0)[0]).toEqual(['references-resolve', true, 2]); expect(both.lines(1)[0]).toEqual(['references-resolve', false, 2]);
+    expect(town((ctx) => { way(ctx, 'way:b', 9_000, SECOND); return ok({ roads: 1 }); }, { s1, arenas }).model.refusals.get('S3')?.detail).toContain('dead entity way:b');
+    expect(town((ctx) => { way(ctx, 'way:b', 9_000, SECOND); return ok({ roads: [W('way:b'), W('way:c')] }); }, { s1, arenas }).model.refusals.get('S3')?.detail).toContain('way:c');
+  });
+});
+
+describe('storedRefs', () => {
+  it('finds a reference at any depth, in lists, Maps and Sets, each once; reads a shared or cyclic value once; a plain point, a typed array, a class instance hold none', () => {
+    const shared = { id: 'e:s', at: { role: 'way', entity: 'way:s' } }; const loop: Record<string, unknown> = { id: 'e:l', shared }; loop.self = loop;
+    class Box { ref = { role: 'way', entity: 'way:box' }; }
+    const s = storedRefs([[shared, { x: 1, y: 2 }], new Map([['k', [{ owner: 'f:1', level: 1 }]]]), new Set([{ role: 'junction', entity: 'j:1', ordinal: 0 }]), loop, new Float64Array(3), new Box(), { id: 'dropped', reason: 'r' }, { x: 1, y: 2, on: { role: 'way', entity: 'way:pt' } }, [1, { role: 'way', entity: 'way:mixed' }]]);
+    expect(s.refs).toEqual([{ role: 'way', entity: 'way:s' }, { owner: 'f:1', level: 1 }, { role: 'junction', entity: 'j:1', ordinal: 0 }, { role: 'way', entity: 'way:pt' }, { role: 'way', entity: 'way:mixed' }]);
+    expect([...s.live].sort()).toEqual(['e:l', 'e:s', 'f:1', 'j:1', 'way:mixed', 'way:pt', 'way:s']);
+  });
+  it('no arena, no row', () => expect(stageEndRows([], [{ role: 'way', entity: 'way:x' }])).toEqual([]));
+});

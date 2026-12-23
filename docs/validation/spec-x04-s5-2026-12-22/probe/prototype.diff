@@ -1,0 +1,310 @@
+diff --git a/plat/packages/layout/src/pipeline/base.ts b/plat/packages/layout/src/pipeline/base.ts
+index ff070a22..288aff00 100644
+--- a/plat/packages/layout/src/pipeline/base.ts
++++ b/plat/packages/layout/src/pipeline/base.ts
+@@ -26,8 +26,8 @@
+ // the base registered, the ground arena over the blueprint's frame, M0-x-02's `run`. M0 builds the flat fixture and its
+ // river variant at CITY (`FLAT_BLUEPRINT`, `RIVER_BLUEPRINT`); S0's expansion — any other rung, population or aspect — is
+ // M1's and refused by name.
+-import { attachIndex, CONCERNS, createPlat, err, faceRings, handleOf, idOf, isFaceLive, compareFaces, ok, pointLocate, ratio, stageText, STAGES, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
+-import { mintTownRoot, type Bridge, type DataKey, type District, type Gate, type Id, type Invariant, type Ladder, type Rung, type Scope, type StageContext, type Terrain, type WaterSet, type Way, type WorkLimitLaw } from '@plat/model';
++import { attachIndex, CONCERNS, createPlat, err, faceRings, handleOf, idOf, isFaceLive, compareFaces, ok, outgoing, pointLocate, ratio, resolve, roleInfo, rowsOn, stageText, STAGES, type ChainRef, type Committed, type Hash128, type Kernel, type KernelError, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type Plat, type Seed, type StageId, type Warning } from '@plat/kernel';
++import { mintTownRoot, type Bridge, type DataKey, type District, type Gate, type Id, type Invariant, type Junction, type Ladder, type Rung, type Scope, type StageContext, type Terrain, type WaterSet, type Way, type WorkLimitLaw } from '@plat/model';
+ import { baseTerrain, cellCount, centreX, centreY, flatTerrain, GROUND_KEY, hydroGridOver, hydroParams, LAND_CELL, rasterGeom, resourceGrid, riverStrategy, s1Stage, siteFrame, siteResources, terrainParams, terrainSampler, TERRAIN_ID, TOWN_ROOT, WATER_CELL, type RiverReport, type SiteResources, type TerrainParams, type RiverRequest, type RiverStrategy, type S1Output, type SiteRequest, type TerrainBlueprint, type TerrainStrategy } from '@plat/site';
+ import { loadWorkLimits, rungProfile, TABLE_IDS, tableView, workLimitOf, type BaseRung, type TableView, type WorkLimitsTable } from '@plat/tables';
+ import { baseNetwork, NETWORK_STRATEGY_ID, s4Stage, type S4Output } from '../backbone/stage.js';
+@@ -511,6 +511,44 @@ function stageS3(opts: BaseOptions): PipelineStage<S3In | null, Record<string, u
+   }) as PipelineStage<S3In | null, Record<string, unknown>>;
+ }
+ 
++// ---- the junctions' row ---------------------------------------------------------------------------------------------------
++
++/** The stage-end row of the stages that write the junctions (S4, S5): a junction names only ways that meet at its vertex. */
++const JUNCTION_ARMS: Invariant = Object.freeze({ name: 'junction-arms', scope: 'stage', class: 'hard', kind: 'check', check: 'junction-arms' });
++
++/**
++ * What breaks the row (§2.4's Junction: its arms are the ways meeting there): a junction without its one vertex, an arm that
++ * is no way of `ways`, an arm whose spine has no edge at the vertex. A reference of such an arm still resolves (the way
++ * stands elsewhere), so §3.10's stored-reference row cannot see it. Reads the edges at each vertex, no chain.
++ */
++function junctionArmProblems(p: Plat, junctions: readonly Junction[], ways: readonly Way[]): string[] {
++  const spines = new Map(ways.map((w) => [w.id, w.spine]));
++  const out: string[] = [];
++  for (const j of junctions) {
++    const at = resolve(p, j.vertex, p.key);
++    if (at.view !== 'vertices' || at.vertices.length !== 1) {
++      out.push(`${j.id} has no vertex of its own`);
++      continue;
++    }
++    const here = new Set<string>();
++    for (const h of outgoing(p, at.vertices[0])) for (const r of rowsOn(p, 'edge', h)) here.add(`${roleInfo(p.roles.kind[r]).name}|${idOf(p, p.roles.entity[r])}`);
++    for (const arm of j.arms) {
++      const spine = spines.get(arm);
++      if (spine === undefined) out.push(`${j.id} names ${arm}, no way of the town`);
++      else if (!here.has(`${spine.role}|${spine.entity}`)) out.push(`${j.id} names ${arm}, which does not pass its vertex`);
++    }
++  }
++  return out;
++}
++
++/** The row evaluated at a stage's end, reported through its sink; a breach is the stage's refusal, its first three problems named. */
++function junctionRow(stage: string, ctx: PipelineContext, junctions: readonly Junction[], ways: readonly Way[]): KernelResult<null> {
++  const problems = junctionArmProblems(ctx.kernel.plat(GROUND), junctions, ways);
++  ctx.report.invariant(JUNCTION_ARMS.name, problems.length === 0);
++  if (problems.length === 0) return ok(null);
++  return err('E_INVARIANT', `${JUNCTION_ARMS.name}: ${String(problems.length)} problem(s) at ${stage}'s end: ${problems.slice(0, 3).join('; ')}${problems.length > 3 ? '; …' : ''}`);
++}
++
+ // ---- S4 -------------------------------------------------------------------------------------------------------------------
+ 
+ interface S4In {
+@@ -523,6 +561,7 @@ function stageS4(opts: BaseOptions): PipelineStage<S4In | null, Record<string, u
+   const item = s4Stage();
+   return Object.freeze({
+     ...declOf(item),
++    invariants: [...item.invariants, JUNCTION_ARMS],
+     inputs: strs(item.inputs, ['s3.slice', 's3.commit', 'water']),
+     outputs: strs(item.outputs, ['s4']),
+     inputsOf(model: ModelView, _scope: Scope): S4In | null {
+@@ -537,6 +576,8 @@ function stageS4(opts: BaseOptions): PipelineStage<S4In | null, Record<string, u
+       const r = item.run(item.inputsOf({ slice: input.slice, commit: input.commit, water: input.water, kernel: k } as never, { kind: 'all' }), ctx as never);
+       if (!r.ok) return refused(r);
+       const s4: S4Output = r.value;
++      const arms = junctionRow('S4', ctx, s4.network.junctions, s4.network.ways);
++      if (!arms.ok) return refused(arms);
+       return ok({ s4, ways: s4.network.ways, junctions: s4.network.junctions, bridges: s4.bridges, gates: s4.gates }, r.warnings);
+     },
+   }) as PipelineStage<S4In | null, Record<string, unknown>>;
+@@ -559,7 +600,7 @@ function stageS5(opts: BaseOptions): PipelineStage<S5In | null, Record<string, u
+     inputs: strs(['s3.slice', 's3.commit', 's4', 'water'], b.inputs, a.inputs, c.inputs, d.inputs),
+     outputs: strs(b.outputs, a.outputs, c.outputs, d.outputs, ['s5']),
+     streamKeys: strs(b.streamKeys, a.streamKeys, c.streamKeys, d.streamKeys),
+-    invariants: [] as Invariant[],
++    invariants: [JUNCTION_ARMS],
+     ladder: laddersOf(b.ladder, a.ladder, c.ladder, d.ladder),
+     workLimits: lawsOf(b.workLimits, a.workLimits, c.workLimits, d.workLimits),
+     budgetMs: b.budgetMs,
+@@ -615,6 +656,8 @@ function stageS5(opts: BaseOptions): PipelineStage<S5In | null, Record<string, u
+         if (!cap.ok) return refused(cap);
+         capacity.push(cap.value);
+       }
++      const arms = junctionRow('S5', ctx, state.junctions, state.ways);
++      if (!arms.ok) return refused(arms);
+       const enceintes = [input.commit.enceinte, ...state.stages.flatMap((st) => (st.trace === null ? [] : [st.trace.enceinte]))];
+       const gates = state.stages.flatMap((st) => st.gates);
+       const s5: S5Record = { growth, prune, capacity };
+@@ -774,7 +817,7 @@ function stageS6(opts: BaseOptions): PipelineStage<S6In | null, Record<string, u
+   return Object.freeze({
+     ...declOf(item),
+     inputs: strs(item.inputs, ['blueprint', 'terrain', 'resources', 's3.slice', 's3.commit', 's5.growth']),
+-    outputs: strs(item.outputs, ['fieldBands', 'fields', 's6']),
++    outputs: strs(item.outputs, ['fieldBands', 'fields', 'hinterland', 's6']),
+     streamKeys: strs(item.streamKeys, ['field.chance']),
+     inputsOf(model: ModelView, _scope: Scope): S6In | null {
+       const bp = read<BaseRunBlueprint>(model, 'blueprint');
+@@ -819,7 +862,7 @@ function stageS6(opts: BaseOptions): PipelineStage<S6In | null, Record<string, u
+       if (!fields.ok) return refused(fields);
+       const f = fields.value;
+       return ok(
+-        { s6, districts: s6.districts, seams: s6.seams, quarters: s6.quarters, typing: s6.typing, fields: f, fieldBands: [f.prosperity.bands, f.density.bands, f.greenery.bands] },
++        { s6, hinterland: { role: 'district_bound', entity: s6.hinterland } satisfies ChainRef, districts: s6.districts, seams: s6.seams, quarters: s6.quarters, typing: s6.typing, fields: f, fieldBands: [f.prosperity.bands, f.density.bands, f.greenery.bands] },
+         [...r.warnings, ...fields.warnings],
+       );
+     },
+diff --git a/plat/packages/layout/src/pipeline/report.ts b/plat/packages/layout/src/pipeline/report.ts
+index 62fd01a5..30496f56 100644
+--- a/plat/packages/layout/src/pipeline/report.ts
++++ b/plat/packages/layout/src/pipeline/report.ts
+@@ -25,7 +25,7 @@
+ //   objects, so they enumerate in JavaScript's key order: an integer-like name (`'9'`, `'10'`) comes first, in numeric
+ //   order, then the other names in `compareKeys` order — still one order for every insertion order (no M0 code or counter
+ //   is integer-like; C-0454).
+-import { compareKeys, ENGINE_ID, keyText, stageText, type ConcernId, type Handle, type Id, type Invariant, type StageId, type StreamOpts, type Warning } from '@plat/kernel';
++import { compareKeys, ENGINE_ID, keyText, stageText, type ConcernId, type Handle, type Id, type Invariant, type InvariantResult, type StageId, type StreamOpts, type Warning } from '@plat/kernel';
+ import type { Rung, Seed } from '@plat/model';
+ 
+ /** A failure class id (§5.2's rows; a volume's own class): a string. */
+@@ -344,6 +344,15 @@ export class ReportBuilder {
+     rowOf(s, name).failures += 1;
+   }
+ 
++  /**
++   * One of the kernel's stage-end rows, as `checkStageEnd` returned it at the stage's end (§3.10): counted in the row's
++   * line, opened here when the stage does not declare the row. A row without a subject holds with a count of 0 (§5.3).
++   */
++  kernelRow(s: StageState, r: InvariantResult): void {
++    if (!s.rows.some((x) => x.row.name === r.name)) s.rows.push({ row: { name: r.name, scope: r.scope, class: r.class, kind: 'check', check: r.name }, evaluations: 0, failures: 0 });
++    if (r.subjects > 0 || !r.holds) this.evaluate(s, r.name, r.holds);
++  }
++
+   /** A committed batch's work under its counter (§5.1 (5)). */
+   work(s: StageState, counter: string, ops: number): void {
+     checkCount(ops, `work ${counter}`);
+diff --git a/plat/packages/layout/src/pipeline/runner.ts b/plat/packages/layout/src/pipeline/runner.ts
+index a37a73e1..8297a886 100644
+--- a/plat/packages/layout/src/pipeline/runner.ts
++++ b/plat/packages/layout/src/pipeline/runner.ts
+@@ -30,13 +30,16 @@
+ // is the edit log's (M2a) and an epoch's is M4's, refused here by name (C-0224 (8)).
+ import {
+   attachLevelDigests,
++  checkStageEnd,
+   concernRow,
+   createHandleTable,
+   createKernel,
+   createRng,
++  handleOf,
+   hasLevelDigests,
+   idOfHandle,
+   internId,
++  resolve,
+   restoreSavepoint,
+   seedKey as seedKeyOf,
+   sortedKeys,
+@@ -45,8 +48,11 @@ import {
+   type CommitRecord,
+   type ConcernId,
+   type Hash128,
++  type GeomRef,
+   type Handle,
++  type Id,
+   type Invariant,
++  type InvariantResult,
+   type Kernel,
+   type KernelTx,
+   type KeyCensus,
+@@ -58,7 +64,7 @@ import {
+   type StreamOpts,
+   type TxEnv,
+ } from '@plat/kernel';
+-import { mintTownRoot, ModelDigest, type DataKey, type Minted, type Rung, type Scope, type Seed } from '@plat/model';
++import { geomRefOf, mintTownRoot, ModelDigest, type DataKey, type Minted, type Rung, type Scope, type Seed } from '@plat/model';
+ import { TOWN_ROOT } from '@plat/site';
+ import { rungProfile, TABLE_IDS, tableView, workLimitOf, type TableView } from '@plat/tables';
+ import { s6Table } from '../districts/table.js';
+@@ -224,6 +230,104 @@ function rollBack(images: readonly Savepoint[], digest: ModelDigest): void {
+   }
+ }
+ 
++// ---- the kernel's stage-end rows (§3.10, §5.3) --------------------------------------------------------------------------
++
++/** What the stored data hold for the kernel's stage-end rows: the geometry references and the live entities. */
++export interface StoredRefs {
++  readonly refs: readonly GeomRef[];
++  readonly live: ReadonlySet<Id>;
++}
++
++/**
++ * Every geometry reference the values hold, each once, and the entities they keep live. The form of a reference is
++ * `geomRefOf`'s (@plat/model's digest: the one place that knows it), so no list of record fields stands here. An entity is
++ * live when a record of it is stored — an object with a string `id` that has a lifecycle or holds a reference — or when a
++ * stored reference names it (a wall strip, the hinterland: owners without a record of their own). An id beside neither (a
++ * dropped body in a stage's report) keeps nothing live. A plain point holds nothing; a class instance is no record.
++ */
++export function storedRefs(values: Iterable<unknown>): StoredRefs {
++  const refs = new Map<string, GeomRef>();
++  const live = new Set<Id>();
++  const seen = new Map<object, boolean>();
++  const visit = (v: unknown): boolean => {
++    if (v === null || typeof v !== 'object') return false;
++    const had = seen.get(v);
++    if (had !== undefined) return had;
++    if (Array.isArray(v) || v instanceof Set) {
++      seen.set(v, false);
++      let held = false;
++      for (const x of v as Iterable<unknown>) if (typeof x === 'object' && visit(x)) held = true;
++      seen.set(v, held);
++      return held;
++    }
++    if (v instanceof Map) {
++      seen.set(v, false);
++      let held = false;
++      for (const [k, x] of v) {
++        if (visit(k)) held = true;
++        if (visit(x)) held = true;
++      }
++      seen.set(v, held);
++      return held;
++    }
++    const proto = Object.getPrototypeOf(v) as unknown;
++    if (proto !== Object.prototype && proto !== null) return false;
++    const o = v as Record<string, unknown>;
++    const keys = Object.keys(o);
++    if (keys.length === 2 && typeof o.x === 'number' && typeof o.y === 'number') return false;
++    if (typeof o.entity === 'string' || typeof o.owner === 'string') {
++      const ref = geomRefOf(o);
++      if (ref !== null) {
++        const entity = 'owner' in ref ? ref.owner : ref.entity;
++        const text = 'owner' in ref ? `${String(ref.level)}|${entity}` : `${ref.role}|${entity}|${'ordinal' in ref ? String(ref.ordinal) : '*'}`;
++        if (!refs.has(text)) refs.set(text, ref);
++        live.add(entity);
++        return true;
++      }
++    }
++    seen.set(v, false);
++    let held = false;
++    for (const k of keys) if (typeof o[k] === 'object' && visit(o[k])) held = true;
++    if (typeof o.id === 'string' && (held || (typeof o.lifecycle === 'object' && o.lifecycle !== null))) live.add(o.id);
++    seen.set(v, held);
++    return held;
++  };
++  for (const v of values) visit(v);
++  return { refs: [...refs.values()], live };
++}
++
++/** Whether `ref` finds geometry in `p`. */
++function finds(p: Plat, ref: GeomRef): boolean {
++  if ('chain' in ref || handleOf(p, 'owner' in ref ? ref.owner : ref.entity) < 0) return false;
++  const r = resolve(p, ref, p.key);
++  return r.view === 'faces' ? r.faces.length > 0 : r.view === 'edges' ? r.runs.length > 0 : r.vertices.length > 0;
++}
++
++/**
++ * The kernel's stage-end rows over every arena of the run (§3.10, §5.3), each row as `checkStageEnd` returns it: no row is
++ * named here. A FaceRef is due once its level has been laid (a face of it stands): a Block's L2 face is S9's. A record
++ * carries no arena key, so in a run of several arenas a reference is judged in the first arena that finds it, and in the
++ * first arena when none does.
++ */
++export function stageEndRows(arenas: readonly Plat[], values: Iterable<unknown>): InvariantResult[] {
++  if (arenas.length === 0) return [];
++  const stored = storedRefs(values);
++  const isLive = (id: Id): boolean => stored.live.has(id);
++  const due = stored.refs.filter((ref) => !('owner' in ref) || arenas.some((p) => p.slots.face[ref.level].live > 0));
++  const at = arenas.length === 1 ? null : due.map((ref) => Math.max(0, arenas.findIndex((p) => finds(p, ref))));
++  return arenas.flatMap((p, i) => checkStageEnd(p, { refs: at === null ? due : due.filter((_, j) => at[j] === i), isLive }));
++}
++
++/** The refusal's detail: each failing hard row by name, its problem count and its first three problems (S1's form, C-0310). */
++export function stageEndDetail(stage: string, failed: readonly InvariantResult[]): string {
++  return failed
++    .map((r) => {
++      const shown = r.problems.slice(0, 3).map((q) => (q.startsWith(`${r.name}: `) ? q.slice(r.name.length + 2) : q));
++      return `${r.name}: ${String(r.problems.length)} problem(s) at ${stage}'s end: ${shown.join('; ')}${r.problems.length > shown.length ? '; …' : ''}`;
++    })
++    .join(' | ');
++}
++
+ /** The codes a failed `expect` entry returns (§3.3 *Expectations*): a batch-scope hard row the batch did not hold. */
+ const EXPECT_CODES: ReadonlySet<string> = new Set(['E_INVARIANT', 'E_BELOW_MIN_WIDTH', 'E_BELOW_MIN_AREA', 'E_BELOW_MIN_ANGLE']);
+ 
+@@ -401,14 +505,18 @@ export function run(registry: StrategyRegistry, blueprint: RunBlueprint, scope:
+     // own run refused is judged by its own code.
+     const produced = written.length > 0 || images.some((image) => image.plat.version !== image.version);
+     const unreported = r.ok && produced ? builder.unevaluated(state, doorCommits > 0) : [];
+-    if (r.ok && unreported.length === 0) {
++    // The kernel's stage-end rows (§3.10, §5.3): over the data stored so far with the stage's outputs over them.
++    const rows = r.ok && produced && unreported.length === 0 ? stageEndRows(arenas, new Map([...data, ...written]).values()) : [];
++    for (const row of rows) builder.kernelRow(state, row);
++    const failed = rows.filter((row) => row.class === 'hard' && !row.holds);
++    if (r.ok && unreported.length === 0 && failed.length === 0) {
+       for (const [key, value] of written) data.set(key, value);
+       builder.kernelWarnings(r.warnings);
+     } else {
+       rollBack(images, digest);
+       for (const row of unreported) builder.neverEvaluated(state, row);
+       const code = r.ok ? 'E_INVARIANT' : r.code;
+-      refusals.set(name, { code, detail: r.ok ? neverEvaluatedDetail(unreported) : r.detail });
++      refusals.set(name, { code, detail: !r.ok ? r.detail : failed.length > 0 ? stageEndDetail(name, failed) : neverEvaluatedDetail(unreported) });
+       builder.stageRefused(state, code, town.identity.id);
+     }
+     for (const p of arenas) kernel.index.rebuildAtStageEnd(p.key);
