@@ -59,7 +59,9 @@ Also measured by step: the ring spread by step (`measured/sigma.md`: 0.0763 toda
 | dead ends a km | reference 1.43 | **3.54 fail** | **3.80 fail** |
 | refusals | 0 | 0 | 0 |
 
-@@TWENTY@@
+**The same on twenty cities** (integrated 1–20, `measured/fusion-ng-a20-*.txt`) gives the same verdicts: blocks a hectare 4.50 to 2.86, courts 0.787 to 0.532, four arms 0.036 to 0.041, p5 angle 86.0 to 84.1°, T share 0.978 to 0.975, dead ends 3.45 to 3.76, refusals 0 and 0.
+Among cities 11 to 20 one block on each side lies just beyond the S8–S9 bound (integrated 11 today, 139 cm; integrated 15 new, 77 cm, bound 73.5).
+Quarters by band over the twenty cities: 6 squalid, 18 poor, 195 modest, 339 comfortable, 69 prosperous, 34 rich.
 
 The court SHARE falls because of a naming rule: a deep block whose back lane was refused used to be written down as a court and is now written as rear plots (0.786 to 0.529 on today's towns by that rule alone, `measured/court.txt`). The NUMBER of courts falls for real as well, by 30 % under one rule, because there are fewer deep blocks.
 The T share and the dead ends compare two different things: the reference reads a street graph drawn from building outlines, ours the true ways. They are reported at M0 and gate at M1 (`texts-street-rows.md`).
@@ -183,3 +185,7 @@ Recommended: a fifth line in M0-s-02 S2, `cut.settings.flattenM` 1.6 m, searched
 ## What this rests on, and what was left out
 Design-wide runs: `measured/`, each file named after its run; per-town records: `measured/run/*.json.gz`; probe code: `tools/step.patch`, applied in worktrees of my own. The towns ran one derivation each. The ranges come from drawing the towns again with replacement, so they cover the choice of towns, not the four rules one by one.
 Left out: phase b of fusion-ng with the new set (it judges hoods, which carry no quarter order); C and D on EY's prototype; a cause for the hill towns' differences (not asked).
+
+## The refuter's report
+`review.md`, one fresh reader, thirteen findings on the first draft. All were taken over; I checked findings 1, 3, 4 and 5 myself before I did. What changed: the uncut land (the unsolved pieces were missing), the cause of the fewer refusals, the smoothing value, lines 3 and 4 of the entry, the courts, the curved lanes, the slivers, the page's count, the wording on the full fit, both references named.
+Not followed to the letter: finding 3 offers two ways out; I recommend the first (the value goes into this change) and leave the choice to the managing session. Finding 5: the towns were not run again with the switch at 0.674; it moves 892 of 18 431 blocks between the two rules at most, and D is taken again on the next commit anyway.
