@@ -14,7 +14,7 @@ if (r > 0) (globalThis as any).__ROUND = Math.round(r * 100);
 for (const kv of tag.split(',')) { const [k, v] = kv.split('='); if (v !== undefined) (globalThis as any)['__' + k] = Number(v); }
 const base: BaseBlueprint = kind === 'river' ? RIVER_BLUEPRINT : kind === 'flat' ? FLAT_BLUEPRINT : { ...riverOn(kind.startsWith('relief-60') ? RELIEF_60 : RELIEF_3000), ...(kind.endsWith('c') ? { river: 'coarse' } : {}) };
 for (const seed of seeds) {
-  (globalThis as any).__SPAWN = []; (globalThis as any).__DUMP = (x: any) => appendFileSync('/home/user/maps-scratch/out/dump.jsonl', JSON.stringify({ kind, seed, r, tag, ...x }) + '\n');
+  (globalThis as any).__SPAWN = [];
   const t0 = performance.now(); const ms: Record<string, number> = {}; const log: any[] = [];
   let last: any = null; const seen: Record<string, any> = {};
   try {

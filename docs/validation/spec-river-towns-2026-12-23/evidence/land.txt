@@ -5,14 +5,14 @@ flat 150  2 | n 23 | moved % med 6.5 max 9.4 | land over asked % min 0.01 max 0.
 relief-3000 0  1 | n 15 | moved % med 0.0 max 0.0 | land over asked % min -0.01 max -0.01 | rings>1 0 | fewer than 2 smooth passes 1
 relief-3000 0  2 | n 15 | moved % med 0.0 max 0.0 | land over asked % min 0.01 max 0.01 | rings>1 0 | fewer than 2 smooth passes 1
 relief-3000 150  1 | n 15 | moved % med 0.9 max 2.5 | land over asked % min -0.01 max -0.01 | rings>1 0 | fewer than 2 smooth passes 5
-relief-3000 150  2 | n 15 | moved % med 1.0 max 1.5 | land over asked % min 0.01 max 0.01 | rings>1 0 | fewer than 2 smooth passes 10
+relief-3000 150  2 | n 15 | moved % med 1.0 max 1.5 | land over asked % min 0.01 max 0.01 | rings>1 0 | fewer than 2 smooth passes 9
 relief-60 0  1 | n 15 | moved % med 0.0 max 0.0 | land over asked % min -0.01 max -0.01 | rings>1 0 | fewer than 2 smooth passes 4
 relief-60 0  2 | n 15 | moved % med 0.0 max 0.0 | land over asked % min 0.01 max 3.01 | rings>1 0 | fewer than 2 smooth passes 3
-relief-60 150  1 | n 15 | moved % med 8.2 max 9.8 | land over asked % min -0.01 max 0.03 | rings>1 0 | fewer than 2 smooth passes 13
-relief-60 150  2 | n 15 | moved % med 8.4 max 9.1 | land over asked % min 0.01 max 2.13 | rings>1 0 | fewer than 2 smooth passes 13
+relief-60 150  1 | n 15 | moved % med 8.2 max 9.8 | land over asked % min -0.01 max -0.01 | rings>1 0 | fewer than 2 smooth passes 13
+relief-60 150  2 | n 15 | moved % med 8.5 max 9.1 | land over asked % min 0.01 max 0.01 | rings>1 0 | fewer than 2 smooth passes 13
 river 0  1 | n 23 | moved % med 0.0 max 0.0 | land over asked % min -0.01 max 0.03 | rings>1 0 | fewer than 2 smooth passes 2
 river 0  2 | n 23 | moved % med 0.0 max 0.0 | land over asked % min 0.01 max 0.06 | rings>1 0 | fewer than 2 smooth passes 4
-river 150  1 | n 23 | moved % med 7.4 max 9.1 | land over asked % min -0.01 max 0.03 | rings>1 0 | fewer than 2 smooth passes 21
+river 150  1 | n 23 | moved % med 7.4 max 9.1 | land over asked % min -0.01 max -0.01 | rings>1 0 | fewer than 2 smooth passes 21
 river 150  2 | n 23 | moved % med 7.3 max 9.0 | land over asked % min 0.01 max 0.01 | rings>1 0 | fewer than 2 smooth passes 20
 # rounding alone
 flat 0  1 | n 10 | moved % med 0.0 max 0.0 | land over asked % min -0.01 max -0.01 | rings>1 0 | fewer than 2 smooth passes 0

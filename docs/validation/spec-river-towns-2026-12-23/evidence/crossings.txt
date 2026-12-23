@@ -2,7 +2,7 @@
 relief-60 0 1 | crossings 10 towns 5 | over 10 out 4 | turn med 2 worst 145 | square: med 35 worst 11 under 60: 8 | length med 62 max 168 | dips 13 | within the band: square med 87 worst 15 under 60: 1
 relief-60 0 2 | crossings 14 towns 6 | over 10 out 10 | turn med 23 worst 172 | square: med 72 worst 23 under 60: 5 | length med 30 max 46 | dips 90 | within the band: square med 87 worst 80 under 60: 0
 relief-60 150 1 | crossings 10 towns 5 | over 10 out 2 | turn med -9 worst 29 | square: med 62 worst 11 under 60: 5 | length med 38 max 131 | dips 2 | within the band: square med 86 worst 26 under 60: 1
-relief-60 150 2 | crossings 16 towns 6 | over 10 out 1 | turn med -21 worst 52 | square: med 40 worst 14 under 60: 14 | length med 40 max 222 | dips 12 | within the band: square med 87 worst 21 under 60: 3
+relief-60 150 2 | crossings 16 towns 6 | over 10 out 1 | turn med -20 worst 52 | square: med 53 worst 10 under 60: 14 | length med 38 max 197 | dips 12 | within the band: square med 86 worst 24 under 60: 2
 river 0 1 | crossings 8 towns 4 | over 10 out 6 | turn med 39 worst 90 | square: med 56 worst 17 under 60: 5 | length med 31 max 61 | dips 12 | within the band: square med 86 worst 84 under 60: 0
 river 0 2 | crossings 14 towns 6 | over 10 out 14 | turn med 52 worst 179 | square: med 29 worst 4 under 60: 13 | length med 55 max 131 | dips 31 | within the band: square med 87 worst 29 under 60: 2
 river 150 1 | crossings 8 towns 4 | over 10 out 2 | turn med -14 worst 32 | square: med 65 worst 20 under 60: 4 | length med 26 max 108 | dips 1 | within the band: square med 87 worst 58 under 60: 1
@@ -11,7 +11,7 @@ river 150 2 | crossings 12 towns 6 | over 10 out 2 | turn med -10 worst 11 | squ
 relief-60 0 1 | crossings 10 towns 5 | over 10 out 8 | turn med 28 worst 124 | square: med 35 worst 18 under 60: 8 | length med 62 max 120 | dips 20 | within the band: square med 87 worst 35 under 60: 1
 relief-60 0 2 | crossings 14 towns 6 | over 10 out 14 | turn med 115 worst 177 | square: med 69 worst 23 under 60: 5 | length med 30 max 46 | dips 299 | within the band: square med 86 worst 80 under 60: 0
 relief-60 150 1 | crossings 10 towns 5 | over 10 out 3 | turn med -25 worst 43 | square: med 62 worst 11 under 60: 5 | length med 38 max 131 | dips 14 | within the band: square med 86 worst 26 under 60: 1
-relief-60 150 2 | crossings 16 towns 6 | over 10 out 4 | turn med -11 worst 59 | square: med 40 worst 14 under 60: 14 | length med 40 max 222 | dips 77 | within the band: square med 88 worst 21 under 60: 3
+relief-60 150 2 | crossings 16 towns 6 | over 10 out 4 | turn med -9 worst 59 | square: med 51 worst 10 under 60: 13 | length med 38 max 197 | dips 76 | within the band: square med 86 worst 24 under 60: 2
 river 0 1 | crossings 8 towns 4 | over 10 out 5 | turn med 16 worst 88 | square: med 56 worst 17 under 60: 5 | length med 31 max 60 | dips 20 | within the band: square med 87 worst 84 under 60: 0
 river 0 2 | crossings 14 towns 6 | over 10 out 13 | turn med 69 worst 170 | square: med 33 worst 6 under 60: 13 | length med 51 max 117 | dips 72 | within the band: square med 87 worst 39 under 60: 2
 river 150 1 | crossings 8 towns 4 | over 10 out 3 | turn med -5 worst 43 | square: med 65 worst 20 under 60: 4 | length med 26 max 108 | dips 6 | within the band: square med 87 worst 58 under 60: 1
@@ -63,32 +63,6 @@ river 0 1 seed 303 turn 34 squareness 72 length m 38 | ends moved 40 m at most: 
 river 0 1 seed 303 turn 56 squareness 52 length m 45 | ends moved 40 m at most: squareness 86 length 36
 river 0 2 seed 303 turn 173 squareness 78 length m 37 | ends moved 40 m at most: squareness 90 length 37
 river 0 2 seed 303 turn 179 squareness 26 length m 59 | ends moved 40 m at most: squareness 86 length 26
-relief-60 150 1 seed 1 turn -50 squareness 24 length m 95 | ends moved 40 m at most: squareness 71 length 39
-relief-60 150 1 seed 1 turn -6 squareness 75 length m 40 | ends moved 40 m at most: squareness 85 length 38
-relief-60 150 2 seed 1 turn -4 squareness 16 length m 222 | ends moved 40 m at most: squareness 21 length 147
-relief-60 150 2 seed 1 turn -8 squareness 80 length m 23 | ends moved 40 m at most: squareness 85 length 23
-relief-60 150 2 seed 1 turn -4 squareness 57 length m 25 | ends moved 40 m at most: squareness 84 length 22
-relief-60 150 2 seed 1 turn -33 squareness 57 length m 45 | ends moved 40 m at most: squareness 88 length 38
-relief-60 150 2 seed 9 turn 4 squareness 29 length m 38 | ends moved 40 m at most: squareness 85 length 22
-relief-60 150 2 seed 9 turn -9 squareness 16 length m 58 | ends moved 40 m at most: squareness 87 length 23
-relief-60 150 1 seed 11 turn 0 squareness 46 length m 39 | ends moved 40 m at most: squareness 84 length 29
-relief-60 150 1 seed 11 turn -29 squareness 87 length m 27 | ends moved 40 m at most: squareness 88 length 27
-relief-60 150 2 seed 11 turn -20 squareness 57 length m 34 | ends moved 40 m at most: squareness 90 length 29
-relief-60 150 2 seed 11 turn -29 squareness 50 length m 35 | ends moved 40 m at most: squareness 90 length 27
-relief-60 150 1 seed 12 turn -38 squareness 65 length m 33 | ends moved 40 m at most: squareness 88 length 30
-relief-60 150 1 seed 12 turn 18 squareness 48 length m 47 | ends moved 40 m at most: squareness 89 length 32
-relief-60 150 2 seed 12 turn -32 squareness 27 length m 50 | ends moved 40 m at most: squareness 88 length 30
-relief-60 150 2 seed 12 turn -21 squareness 55 length m 39 | ends moved 40 m at most: squareness 89 length 33
-relief-60 150 1 seed 13 turn -27 squareness 11 length m 131 | ends moved 40 m at most: squareness 26 length 54
-relief-60 150 1 seed 13 turn 29 squareness 74 length m 25 | ends moved 40 m at most: squareness 81 length 25
-relief-60 150 2 seed 13 turn 52 squareness 59 length m 28 | ends moved 40 m at most: squareness 82 length 24
-relief-60 150 2 seed 13 turn -49 squareness 27 length m 42 | ends moved 40 m at most: squareness 88 length 25
-relief-60 150 1 seed 15 turn -8 squareness 86 length m 36 | ends moved 40 m at most: squareness 88 length 35
-relief-60 150 1 seed 15 turn -11 squareness 58 length m 37 | ends moved 40 m at most: squareness 88 length 31
-relief-60 150 2 seed 15 turn -28 squareness 74 length m 37 | ends moved 40 m at most: squareness 88 length 36
-relief-60 150 2 seed 15 turn -39 squareness 23 length m 170 | ends moved 40 m at most: squareness 29 length 100
-relief-60 150 2 seed 15 turn -25 squareness 14 length m 113 | ends moved 40 m at most: squareness 47 length 43
-relief-60 150 2 seed 15 turn -9 squareness 30 length m 48 | ends moved 40 m at most: squareness 88 length 30
 river 150 2 seed 9 turn 10 squareness 13 length m 107 | ends moved 40 m at most: squareness 46 length 35
 river 150 2 seed 9 turn -1 squareness 48 length m 36 | ends moved 40 m at most: squareness 86 length 26
 river 150 1 seed 11 turn -17 squareness 58 length m 25 | ends moved 40 m at most: squareness 89 length 21
@@ -99,13 +73,39 @@ river 150 1 seed 13 turn -21 squareness 87 length m 26 | ends moved 40 m at most
 river 150 1 seed 13 turn -25 squareness 73 length m 28 | ends moved 40 m at most: squareness 87 length 27
 river 150 2 seed 13 turn -24 squareness 55 length m 33 | ends moved 40 m at most: squareness 87 length 26
 river 150 2 seed 13 turn -36 squareness 68 length m 30 | ends moved 40 m at most: squareness 86 length 27
+relief-60 150 1 seed 1 turn -50 squareness 24 length m 95 | ends moved 40 m at most: squareness 71 length 39
+relief-60 150 1 seed 1 turn -6 squareness 75 length m 40 | ends moved 40 m at most: squareness 85 length 38
+relief-60 150 2 seed 1 turn 4 squareness 17 length m 197 | ends moved 40 m at most: squareness 24 length 124
+relief-60 150 2 seed 1 turn -1 squareness 81 length m 23 | ends moved 40 m at most: squareness 84 length 23
+relief-60 150 2 seed 1 turn -4 squareness 59 length m 25 | ends moved 40 m at most: squareness 85 length 22
+relief-60 150 2 seed 1 turn -29 squareness 57 length m 46 | ends moved 40 m at most: squareness 88 length 38
 river 150 2 seed 16 turn 11 squareness 37 length m 44 | ends moved 40 m at most: squareness 86 length 28
 river 150 2 seed 16 turn -25 squareness 52 length m 32 | ends moved 40 m at most: squareness 84 length 28
-river 150 1 seed 20 turn 15 squareness 88 length m 22 | ends moved 40 m at most: squareness 85 length 22
-river 150 1 seed 20 turn 32 squareness 87 length m 21 | ends moved 40 m at most: squareness 86 length 21
-river 150 2 seed 20 turn -7 squareness 52 length m 29 | ends moved 40 m at most: squareness 89 length 22
-river 150 2 seed 20 turn -6 squareness 43 length m 30 | ends moved 40 m at most: squareness 89 length 20
 river 150 1 seed 303 turn -20 squareness 20 length m 108 | ends moved 40 m at most: squareness 58 length 43
 river 150 1 seed 303 turn -5 squareness 28 length m 71 | ends moved 40 m at most: squareness 86 length 36
 river 150 2 seed 303 turn -27 squareness 19 length m 161 | ends moved 40 m at most: squareness 27 length 86
 river 150 2 seed 303 turn -12 squareness 82 length m 37 | ends moved 40 m at most: squareness 87 length 36
+river 150 1 seed 20 turn 15 squareness 88 length m 22 | ends moved 40 m at most: squareness 85 length 22
+river 150 1 seed 20 turn 32 squareness 87 length m 21 | ends moved 40 m at most: squareness 86 length 21
+river 150 2 seed 20 turn -7 squareness 52 length m 29 | ends moved 40 m at most: squareness 89 length 22
+river 150 2 seed 20 turn -6 squareness 43 length m 30 | ends moved 40 m at most: squareness 89 length 20
+relief-60 150 2 seed 9 turn 4 squareness 29 length m 38 | ends moved 40 m at most: squareness 85 length 22
+relief-60 150 2 seed 9 turn -9 squareness 16 length m 58 | ends moved 40 m at most: squareness 87 length 23
+relief-60 150 1 seed 13 turn -27 squareness 11 length m 131 | ends moved 40 m at most: squareness 26 length 54
+relief-60 150 1 seed 13 turn 29 squareness 74 length m 25 | ends moved 40 m at most: squareness 81 length 25
+relief-60 150 2 seed 13 turn 52 squareness 59 length m 28 | ends moved 40 m at most: squareness 82 length 24
+relief-60 150 2 seed 13 turn -49 squareness 27 length m 42 | ends moved 40 m at most: squareness 88 length 25
+relief-60 150 1 seed 12 turn -38 squareness 65 length m 33 | ends moved 40 m at most: squareness 88 length 30
+relief-60 150 1 seed 12 turn 18 squareness 48 length m 47 | ends moved 40 m at most: squareness 89 length 32
+relief-60 150 2 seed 12 turn -32 squareness 27 length m 50 | ends moved 40 m at most: squareness 88 length 30
+relief-60 150 2 seed 12 turn -21 squareness 55 length m 39 | ends moved 40 m at most: squareness 89 length 33
+relief-60 150 1 seed 11 turn 0 squareness 46 length m 39 | ends moved 40 m at most: squareness 84 length 29
+relief-60 150 1 seed 11 turn -26 squareness 82 length m 28 | ends moved 40 m at most: squareness 87 length 27
+relief-60 150 2 seed 11 turn -20 squareness 57 length m 34 | ends moved 40 m at most: squareness 90 length 29
+relief-60 150 2 seed 11 turn -29 squareness 50 length m 35 | ends moved 40 m at most: squareness 90 length 27
+relief-60 150 1 seed 15 turn -8 squareness 86 length m 36 | ends moved 40 m at most: squareness 88 length 35
+relief-60 150 1 seed 15 turn -11 squareness 58 length m 37 | ends moved 40 m at most: squareness 88 length 31
+relief-60 150 2 seed 15 turn -21 squareness 71 length m 37 | ends moved 40 m at most: squareness 87 length 36
+relief-60 150 2 seed 15 turn -35 squareness 58 length m 33 | ends moved 40 m at most: squareness 82 length 31
+relief-60 150 2 seed 15 turn -32 squareness 10 length m 109 | ends moved 40 m at most: squareness 52 length 39
+relief-60 150 2 seed 15 turn 1 squareness 21 length m 56 | ends moved 40 m at most: squareness 85 length 30
