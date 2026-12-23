@@ -64,7 +64,7 @@ import { COL_ROLES_ENTITY, COL_ROLES_KIND, COL_ROLES_LEVEL, COL_ROLES_ORDINAL } 
 import { beforeView, endBatch, markBatch, observeCommit, undoBatch } from './frames.js';
 import { settleUnflagged } from './relevel.js';
 import { check, emptyLog, markOpen, notBuilt, noteRow, roleKeyText, type OpenTx } from './state.js';
-import { OP_KINDS, type ClassFloor, type CommitRecord, type DirtySet, type KernelOp, type KernelTx, type LevelDirt, type Overlay, type TxEnv } from './types.js';
+import { OP_KINDS, type ClassFloor, type CommitRecord, type DirtySet, type KernelOp, type KernelTx, type LevelDirt, type Overlay, type TxEnv, type TxResult } from './types.js';
 
 /** What a committed batch returns: its commit record (null when it wrote nothing) and the ops' or the callback's value. */
 export interface Committed<T> {
@@ -138,11 +138,14 @@ function workDetail(t: OpenTx, fallback: string): string {
   return f === null ? fallback : f.detail;
 }
 
-/** Rejects: the batch undone to its frame (its index log closed, its recorder detached), the batch closed. */
-function reject<T>(t: OpenTx, code: KernelError, detail: string): KernelResult<T> {
+/**
+ * Rejects: the batch undone to its frame (its index log closed, its recorder detached), the batch closed. `refused`, the
+ * key of the chain a role-consistency problem names, goes on the refusal; without one the refusal has no such property.
+ */
+function reject<T>(t: OpenTx, code: KernelError, detail: string, refused?: RoleKey): TxResult<T> {
   undoBatch(t.batch);
   t.closed = true;
-  return err<T>(code, detail);
+  return refused === undefined ? err<T>(code, detail) : { ok: false, code, detail, refused };
 }
 
 /** Two lineage keys (Hash64: words low first) as unsigned 64-bit numbers. */
@@ -185,16 +188,15 @@ function wroteAnything(t: OpenTx): boolean {
     || L.owners.size + L.roles.size > 0;
 }
 
-/** The role-row order the sweep visits rows in (slot order — the order its whole-table loop visited them before S9). */
-const byRoleRowOrder = (a: number, b: number): number => a - b;
-
 /**
  * Vertex role rows a writer added without journaling their vertex — splitThrough landing on an existing vertex, which
  * takes its row (M0-a-04's `applySplitPlan`) — found against the batch frame's before-values: their keys are noted and
  * their vertices logged, so a batch whose only write is such a row (a contact name on an existing vertex) commits it and
  * the record lists its key (C-0189). O(entries) (hardening round S9): only the rows the batch's log names in a row-key
- * column and those at or above the frame's role top are walked — in increasing row order, the order the whole-table loop
- * visited them, since levelProblems and clearanceProblems read t.log.vertices in its order (a refusal names the first).
+ * column and those at or above the frame's role top are walked. The rows it keeps are visited by their vertex's lattice
+ * point, the role's rank, the entity's address id and the ordinal, never by their slots (hardening round S11):
+ * levelProblems and clearanceProblems read t.log.vertices in this order, and a refusal names the first problem (§3.3: no
+ * output depends on slot numbers).
  */
 function sweepVertexRows(t: OpenTx): void {
   const p = t.plat;
@@ -203,11 +205,14 @@ function sweepVertexRows(t: OpenTx): void {
   const topBefore = before.roleTop;
   const rows = new Set<number>(before.rolesLogged);
   for (let r = topBefore; r < p.slots.role.top; r++) rows.add(r);
-  const list = [...rows].sort(byRoleRowOrder);
-  for (const r of list) {
-    if (r >= p.slots.role.top) continue;
-    if (R.kind[r] === FREE_KIND || roleInfo(R.kind[r]).kind !== 'vertex') continue;
-    if (r < topBefore && before.role(COL_ROLES_KIND, r) === R.kind[r] && before.role(COL_ROLES_ENTITY, r) === R.entity[r] && before.role(COL_ROLES_ORDINAL, r) === R.ordinal[r] && before.role(COL_ROLES_LEVEL, r) === R.level[r]) continue;
+  const written = [...rows].filter((r) => {
+    if (r >= p.slots.role.top) return false;
+    if (R.kind[r] === FREE_KIND || roleInfo(R.kind[r]).kind !== 'vertex') return false;
+    return !(r < topBefore && before.role(COL_ROLES_KIND, r) === R.kind[r] && before.role(COL_ROLES_ENTITY, r) === R.entity[r] && before.role(COL_ROLES_ORDINAL, r) === R.ordinal[r] && before.role(COL_ROLES_LEVEL, r) === R.level[r]);
+  });
+  const rank = (r: number): number => roleInfo(R.kind[r]).rank;
+  written.sort((a, b) => compareVertices(p, rowElement(p, a), rowElement(p, b)) || rank(a) - rank(b) || compareKeys(idOf(p, R.entity[a]), idOf(p, R.entity[b])) || R.ordinal[a] - R.ordinal[b]);
+  for (const r of written) {
     t.log.vertices.push(rowElement(p, r));
     noteRow(t, R.kind[r], R.entity[r], R.ordinal[r]);
   }
@@ -431,10 +436,16 @@ export const LINEAR_PARTS: Readonly<Record<string, number | null>> = Object.free
   way: 1, wall: 1, tunnel: 1, gallery: 1, rim: 1, chamber_wall: 1, deck: 1, shore: null, bank: null, margin: null, border: null,
 });
 
+/** A problem that refuses the commit: its detail and, where it is a chain's (role consistency), that chain's key. */
+interface Problem {
+  readonly detail: string;
+  readonly key?: RoleKey;
+}
+
 /** Role consistency on the batch's role keys: each linear key's edges simple (degree ≤ 2) and in at most its declared parts. */
-function roleProblems(t: OpenTx, keys: readonly RoleKey[]): string[] {
+function roleProblems(t: OpenTx, keys: readonly RoleKey[]): Problem[] {
   const p = t.plat;
-  const out: string[] = [];
+  const out: Problem[] = [];
   for (const k of keys) {
     if (!(k.role in LINEAR_PARTS) || roleInfo(roleIdOf(k.role)).kind !== 'edge') continue;
     const declared = t.env.chainParts !== undefined ? t.env.chainParts(k.role, k.entity) : LINEAR_PARTS[k.role];
@@ -457,8 +468,9 @@ function roleProblems(t: OpenTx, keys: readonly RoleKey[]): string[] {
     }
     const branch = [...deg.values()].some((d) => d > 2);
     const parts = new Set([...parent.keys()].map(find)).size;
-    if (branch) out.push(`(${k.role}, ${k.entity}) branches: a linear role forms simple chains or rings (§3.10 role consistency)`);
-    if (declared !== null && parts > declared) out.push(`(${k.role}, ${k.entity}) lies in ${parts} parts, more than the ${declared} it declares (§3.10 role consistency; split it by rekey first, §3.4)`);
+    const key: RoleKey = { role: k.role, entity: k.entity, ordinal: k.ordinal };
+    if (branch) out.push({ detail: `(${k.role}, ${k.entity}) branches: a linear role forms simple chains or rings (§3.10 role consistency)`, key });
+    if (declared !== null && parts > declared) out.push({ detail: `(${k.role}, ${k.entity}) lies in ${parts} parts, more than the ${declared} it declares (§3.10 role consistency; split it by rekey first, §3.4)`, key });
   }
   return out;
 }
@@ -543,9 +555,10 @@ function clearanceProblems(t: OpenTx): string[] {
  * §14's `tx(tx, fn?)` on arena `p` (the façade maps the key to its arena, M0-a-16): exactly one form — `tx.ops`
  * (declared) or `fn` (callback). Returns the commit record and the ops' values in issue order (declared) or `fn`'s value
  * (callback); a refusal — an op's, `fn`'s, E_WORK_LIMIT, a failed expectation or a failed kernel row — leaves the arena
- * at its prior version. `env` carries the injected services (types.ts `TxEnv`).
+ * at its prior version, and one by role consistency carries the refused chain's key (types.ts `TxResult`). `env` carries
+ * the injected services (types.ts `TxEnv`).
  */
-export function tx<T>(p: Plat, spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>, env: TxEnv = {}): KernelResult<Committed<T | KernelResult<unknown>[]>> {
+export function tx<T>(p: Plat, spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>, env: TxEnv = {}): TxResult<Committed<T | KernelResult<unknown>[]>> {
   check(!(fn !== undefined && spec.ops.length > 0), 'a transaction supplies its ops or a callback, never both (§3.3 *Two op forms*)');
   const t = open(p, spec, env);
   try {
@@ -563,14 +576,49 @@ export function tx<T>(p: Plat, spec: KernelTx, fn?: (overlay: Overlay) => Kernel
   }
 }
 
+/**
+ * A dry run (Q135): opens a batch on arena `p` as `tx` does — every check of `open` made, so it throws where another batch
+ * is open on the arena —, runs `fn` on its overlay, undoes everything and returns what `fn` returned: a plan of a sequence
+ * of ops, each reading the arena as the ones before it left it. `spec` carries no op and no expectation. Undone exactly as a
+ * rejected batch is (§3.3's frames), whatever `fn` returned; over its work limit it returns E_WORK_LIMIT, else `fn`'s own
+ * result object. No commit row runs, no record is made, `env.onCommit` is not called, the version does not move, and the
+ * overlay is closed. A throw is undone and rethrown as `tx` rethrows it, its form `dry`.
+ *
+ * FOUR THINGS BESIDE THE ARENA ARE NOT UNDONE, as they are not for a rejected batch: the kerb's last read (`kerbCensus`),
+ * `bandUnion`'s closings (`bandClosings`), the neighbour maps (geom/neighbours.ts) and the level-digest states
+ * (digest/levelDigest.ts). THE LAST HAS A CONSEQUENCE: read or attach no level digest inside a dry run, nor inside any open
+ * batch — the state built there stays keyed to the restore generation and version the undo returns to, and would be served
+ * afterwards as current. (The neighbour maps re-check their answers against the arena and are safe.)
+ *
+ * Read by path (the façade's `Kernel.dryRun`). Not the op-level savepoint of the same name in arr/kerb.ts, which runs inside
+ * an open batch.
+ */
+export function dryRun<T>(p: Plat, spec: KernelTx, fn: (overlay: Overlay) => KernelResult<T>, env: TxEnv = {}): KernelResult<T> {
+  check(spec.ops.length === 0, 'a dry run runs its callback alone: its spec carries no ops');
+  check(spec.expect.length === 0, 'a dry run checks no expectation: its spec carries no expect entries');
+  const t = open(p, spec, env);
+  try {
+    t.op = 'fn';
+    const r = fn(t);
+    const over = overWork(t);
+    undoBatch(t.batch);
+    t.closed = true;
+    return over ? err('E_WORK_LIMIT', workDetail(t, 'the dry run exceeded its work limit')) : r;
+  } catch (e) {
+    undoBatch(t.batch);
+    t.closed = true;
+    throw rethrown(t, 'dry', e);
+  }
+}
+
 /** The error a throw inside a batch is rethrown as: `tx <stage>/L<level>/<form>/<op>: <message>`, the original its cause. */
-function rethrown(t: OpenTx, form: 'declared' | 'callback', e: unknown): Error {
+function rethrown(t: OpenTx, form: 'declared' | 'callback' | 'dry', e: unknown): Error {
   const message = e instanceof Error ? e.message : String(e);
   return new Error(`tx ${String(t.spec.stage)}/L${t.level}/${form}/${t.op}: ${message}`, { cause: e });
 }
 
 /** The batch on its open overlay: the ops or the callback, the expectations, the kernel rows, the commit. */
-function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefined): KernelResult<Committed<T | KernelResult<unknown>[]>> {
+function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefined): TxResult<Committed<T | KernelResult<unknown>[]>> {
   const p = t.plat;
   const spec = t.spec;
   const env = t.env;
@@ -627,7 +675,8 @@ function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefin
   if (failed.length > 0) return reject(t, failed[0].code, failed[0].detail);
   // The kernel rows this item owns, then the suite's.
   const provisional = assemble(t, p.version + 1);
-  const problems = [...roleProblems(t, provisional.roles), ...levelProblems(t), ...clearanceProblems(t)];
+  const plain = (details: readonly string[]): Problem[] => details.map((detail) => ({ detail }));
+  const problems: Problem[] = [...roleProblems(t, provisional.roles), ...plain(levelProblems(t)), ...plain(clearanceProblems(t))];
   if (t.indexLog !== null) {
     // §3.10's freshness row allows a batch's coarser index writes for its promotions and demotions; the own children
     // §2.2 rule 2 materialises for a finer level's records (the re-walk's, and a demoted edge's) are new records of a
@@ -639,10 +688,10 @@ function run<T>(t: OpenTx, fn: ((overlay: Overlay) => KernelResult<T>) | undefin
     const writes = t.indexLog.writes.filter((w) => !(w.kind === ITEM_FACE && own.has(`${w.level}:${w.slot}`)));
     // The journal is a log over the batch's ops: an item an earlier op changed and a later one deleted answers as deleted.
     const changed = t.journal.changed.map((c) => (c.successor !== null && !isItemLive(p, c.successor) ? { ...c, successor: null } : c));
-    problems.push(...checkIndexBatch(p, { level: t.indexLog.level, writes }, { promoted: provisional.promoted, demoted: provisional.demoted, changed }));
+    problems.push(...plain(checkIndexBatch(p, { level: t.indexLog.level, writes }, { promoted: provisional.promoted, demoted: provisional.demoted, changed })));
   }
-  if (env.invariants !== undefined) problems.push(...env.invariants(p, provisional));
-  if (problems.length > 0) return reject(t, 'E_INVARIANT', problems[0]);
+  if (env.invariants !== undefined) problems.push(...plain(env.invariants(p, provisional)));
+  if (problems.length > 0) return reject(t, 'E_INVARIANT', problems[0].detail, problems[0].key);
   // Commit.
   observeCommit(t.batch);
   endIndexBatch(p);

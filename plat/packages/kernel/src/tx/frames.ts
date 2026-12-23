@@ -19,11 +19,11 @@
 // (it puts back the version the mark saved, which is the batch's) nor the restore generation (C-0299, C-0313).
 //
 // THE BATCH FRAME is the stack's floor: `markBatch` (tx.ts `open`, before the index's batch log opens) attaches the
-// arena's recorder and saves the batch's mark; `undoBatch` (the three undo paths: a rejection, a throw, a batch that
-// wrote nothing) undoes to it and closes the index's batch log, as the before-image's put-back did; `endBatch` (the
-// commit) discards the frames. Every path ends with the recorder detached. The commit record reads the before-values from
-// the batch frame (`beforeView`): a slot at or above the frame's saved counter is fresh; below it, a column's FIRST logged
-// old value in the batch's surviving log, or its current value where no entry names it.
+// arena's recorder and saves the batch's mark; `undoBatch` (the four undo paths: a rejection, a throw, a batch that
+// wrote nothing, a dry run's end) undoes to it and closes the index's batch log, as the before-image's put-back did;
+// `endBatch` (the commit) discards the frames. Every path ends with the recorder detached. The commit record reads the
+// before-values from the batch frame (`beforeView`): a slot at or above the frame's saved counter is fresh; below it, a
+// column's FIRST logged old value in the batch's surviving log, or its current value where no entry names it.
 //
 // THE OBSERVER. A test-side hook (null in production) called at each frame point: the batch frame marked, an op frame
 // marked, a frame about to be undone and just undone, the commit. Only the test-side observer installs one
@@ -238,7 +238,7 @@ function undoIndex(idx: SpatialIndex, m: IndexMark): number {
   return undone;
 }
 
-// ---- the batch frame (tx.ts only: `open`, the three undo paths, the commit) --------------------------------------------
+// ---- the batch frame (tx.ts only: `open`, the four undo paths, the commit) ---------------------------------------------
 
 /**
  * The batch frame of a batch opening on `p` (tx.ts `open`, BEFORE the index's batch log opens): the arena's recorder
@@ -258,10 +258,10 @@ function discardAbove(b: BatchFrame, pos: number): void {
 }
 
 /**
- * Undoes the batch to its frame (a rejection, a throw, a batch that wrote nothing): every op frame discarded, the arena
- * half and the index half undone to the batch's mark, the index's batch log CLOSED (idx.log = null, as the image's
+ * Undoes the batch to its frame (a rejection, a throw, a batch that wrote nothing, a dry run's end): every op frame
+ * discarded, the arena half and the index half undone to the batch's mark, the index's batch log CLOSED (idx.log = null, as the image's
  * put-back closed it: a log left open would refuse the next batch and compactSlots), the recorder detached. Called only
- * from tx.ts's three undo paths. Resumable: a throw inside it leaves every entry not yet undone in the logs, and a second
+ * from tx.ts's four undo paths. Resumable: a throw inside it leaves every entry not yet undone in the logs, and a second
  * call (the catch path's) resumes.
  */
 export function undoBatch(b: BatchFrame): void {

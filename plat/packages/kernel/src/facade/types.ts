@@ -21,6 +21,7 @@ import type { area2, area2Big, KernelResult, orient } from '../num/index.js';
 import type { Rng, RngOptions } from '../rng/index.js';
 import type { skeleton } from '../skeleton/index.js';
 import type { AnyProfile, clearFiner, Committed, KernelTx, Overlay, removeEdges, retypeEdges, setOwner } from '../tx/index.js';
+import type { TxResult } from '../tx/types.js';
 import type { Cm, FaceRef, GeomRef, Id, LatticePoint, Level, PlatKey, VertexRef, VertexSig } from '../types/index.js';
 import type { simplify, warp } from '../warp/index.js';
 
@@ -164,9 +165,20 @@ export interface Kernel {
   readonly index: IndexOps;
   /**
    * §14's `tx(tx, fn?)`: exactly one form — `tx.ops` (declared) or `fn` (callback), never both (an assertion, §3.3).
-   * Returns the commit (its record, null when nothing was written, and the ops' or the callback's value).
+   * Returns the commit (its record, null when nothing was written, and the ops' or the callback's value); a refusal by
+   * role consistency at the commit carries the refused chain's key (`TxResult`'s `refused`).
    */
-  tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<Committed<T | KernelResult<unknown>[]>>;
+  tx<T>(tx: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): TxResult<Committed<T | KernelResult<unknown>[]>>;
+  /**
+   * A dry run: `fn` runs on an overlay of the arena `tx.key` names, everything it wrote is undone, and what it returned is
+   * returned (E_WORK_LIMIT over `tx.workLimit`). `tx.ops` and `tx.expect` are empty. No batch: no record, no `onCommit`,
+   * seen by no watcher of `tx`; it throws inside an open batch on the same arena. Inside it the services read its overlay as
+   * the innermost transaction. Every stamped value read in it on its arena is dead after it (the debug build's
+   * `assertCurrent` throws), its result among them. Undone exactly as a rejected batch is (§3.3's frames), so four things
+   * beside the arena stand: the kerb's last read, `bandUnion`'s closings, the neighbour maps, the level-digest states — read
+   * or attach no level digest inside it (`tx/tx.ts` `dryRun`).
+   */
+  dryRun<T>(tx: KernelTx, fn: (overlay: Overlay) => KernelResult<T>): KernelResult<T>;
   /** A derivation's `Rng` (§14): M0-d-01's one mixer, created per stage run or scope it derives (§6.1). */
   rng(options?: RngOptions): Rng;
   /** The derivation pool's overlays (§3.3): M1's (§4b). */
