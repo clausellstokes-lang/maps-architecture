@@ -1,0 +1,8 @@
+[
+ {
+  "place": "this",
+  "old": "it takes the stage's own field from its boundary (`b.source`) instead, by name, in the same commit.",
+  "new": "for a stage LINE 1 speaks of it takes the stage's own field from its boundary (`b.source`) instead, in the same commit and on top of seams-3, whose line it changes; every other unwalled stage keeps `state.field`. `StageBoundary` says which it is by an optional field `ribbon` (true, or absent).",
+  "why": "`b.source` is T as it stood when the stage BEGAN; `state.field` is T after the stage's own roads re-settled it. Taken for every unwalled stage, the top-up of a town with no wall before it changes, against this entry's own 'keeps T: byte-identical'."
+ }
+]

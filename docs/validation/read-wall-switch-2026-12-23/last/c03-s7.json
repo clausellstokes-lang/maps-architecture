@@ -1,0 +1,8 @@
+[
+ {
+  "place": "lines[1].required_change",
+  "old": "S4's record gains, for each gate, the lattice nodes of the outward course it committed, the last node inside the edge first (without it the field made from the record lacks the gate's own edge): M0-c-04 S10 reads the standing roads there and not in S3's slice.",
+  "new": "`S4Output` gains `outward`, one row for each gate with an outward course, in ordinal order: `ordinal`, and `nodes`, the lattice nodes of the outward course S4 committed, the last node inside the edge first (without it the field made from the record lacks the gate's own edge). M0-c-04 S9 LINE 7 and M0-c-04 S10 read the standing roads there and not in S3's slice.",
+  "why": "The two later entries read it by this name and form (`S4Output.outward`, one row a gate: `ordinal`, `nodes`); this entry, which makes it, does not say them. S9 LINE 7 is its first reader."
+ }
+]

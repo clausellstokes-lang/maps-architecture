@@ -1,0 +1,14 @@
+[
+ {
+  "place": "lines[1].required_change",
+  "old": "beside the walled one's `roundReachCm`;",
+  "new": "beside the walled one's `roundReachCm` (`heldBoundary` hands both, and both are walls.json's `trace.edgeReachM`, 150 m: there is no second cell);",
+  "why": "No line says how far the span reaches; the figures were made at 150 m."
+ },
+ {
+  "place": "lines[5].required_change",
+  "old": "the last stage's built land within 1 % of LINE 3's alone and its shortfall no more than 1 % larger (flat 1, 2, 3, 7 in C/README §4); ",
+  "new": "",
+  "why": "Cannot be a pin: the landed code has no switch back to LINE 3's course for these towns, so there is nothing to compare with; and M0-c-04 S10 gives the last stage other land in the same landing. The comparison stands in C/README §4."
+ }
+]

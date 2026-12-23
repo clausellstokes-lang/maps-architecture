@@ -1,0 +1,14 @@
+[
+ {
+  "place": "rows",
+  "old": "land.diff (a trial for the measurements, with trial switches: not code to land), and nothing else there",
+  "new": "../CENSUS/joint.diff (the trial of the whole change, with trial switches: not code to land), and nothing else there",
+  "why": "There is no F/land.diff at d38ae6fc: a seat is sent to a file that is not there. The trial's land and its long steps stand in CENSUS/joint.diff."
+ },
+ {
+  "place": "this",
+  "old": "(ii) the kernel's concern registry gains one row at its end, 'site.land', id 93 (M0-d-01's: concerns.json, ids.ts generated from it, test/rng/registry.snapshot.json, and registry.test.ts's 'view.weather is the last'), with its line in the table of docs/ARCHITECTURE.md §6.1; and pipeline/base.ts (M0-x-04) names it in S3's `streamKeys`,",
+  "new": "(ii) the concern 'site.land', id 93, stands in the kernel's registry and in docs/ARCHITECTURE.md §6.1 already (session/wall-seams-2; 'stages.rings', id 94, is the last row): nothing is added there; what is left is that pipeline/base.ts (M0-x-04) names it in S3's `streamKeys`,",
+  "why": "Laid at c35e6d36. A second row would be id 95 or a red registry test."
+ }
+]
