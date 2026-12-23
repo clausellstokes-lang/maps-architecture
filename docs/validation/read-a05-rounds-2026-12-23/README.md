@@ -141,13 +141,23 @@ of 4 000 random sequences on the base, with S21 and with S13 (`bend.mts`).
 **Not run in part 3**: the four re-records; layout, site and testkit on this tree; the two new cases that M0-a-13 S4's edits ask for; the count of
 bends between 0.71 and 1.42 cm on relief-60 1.
 
-## A draft beside the four: M0-a-07 S5
+## After the four
 
-The loader's question is ruled (J877): form (a) in S21, and a round of its own that closes the gap before the loader has a caller.
-`round-a07-s5.json` is that round, one line, tried in `a07-s5.diff`. It needs no new field: a cut of the net meets what stood before it only at its
-two ends, and the record already holds each line's edges and the lines' order. Records that break this are refused. With it a loaded plan equals the doors'
-arena, rows included, at 1 000 runs and three seeds. Three hand-made cases of `proveSubdivision.test.ts` need one row set a line. It was not
-built on M0-a-07 S4's tree, and nobody else has read it.
+**M0-a-07 S5** (`round-a07-s5.json`, `a07-s5.diff`; queue row Q298): the loader writes the `shape` rows. Built on S21, S22 and M0-a-07 S4's branch
+(@ ca9e6168). It needs no new field: a cut of the net meets what stood before it only at its two ends, and the record already holds each line's edges
+and the lines' order. Records that break this are refused. A loaded plan then equals the doors' arena, rows included. Nobody else has read it.
+
+**The design sentence for S13's level rule**: `design-level-rule.json`, one exact replacement. It goes into §2.2 rule 3 (c), where dissolution and
+split restoration are defined, not into §3.6.
+
+**Q303 and Q304 are no lines of S13**: neither has a small cure.
+
+- **Q303** (a restored vertex off its route). The obvious guard, 'restore only within the hot pixel of the route', was built and run (`run/rest2.mts`, 300
+  sequences). It makes the coarse level depend on finer content: level 1's digest then differs from the arena without the finer chains in 22
+  readings, where it differs in none today. It leaves 10 sequences with a vertex too many, and 24 of 36 readings beyond the bound remain. What is open
+  is a design question: §3.10's bound for a restored vertex could be the 1.42 cm that S13 uses for dissolution (the worst seen is 1.17).
+- **Q304** (one row for all roles of an entity). The row does not say whose own point it marks, so nothing at the removal can tell whether the finer
+  role's chain has a point there or was split there. A cure needs a row a role, which means the registry and insertChain. Read, not run.
 
 ## Rounds and builders
 
