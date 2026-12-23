@@ -1,1 +1,8 @@
-[]
+[
+ {
+  "place": "edits, §4.4 S5b, where a road starts: new",
+  "old": "at least 60 m beyond it,",
+  "new": "at least 60 m beyond it and, where such a place exists, 500 m from the frame,",
+  "why": "M0-c-04 S9 LINE 6 with the floor of c04-s9.json."
+ }
+]

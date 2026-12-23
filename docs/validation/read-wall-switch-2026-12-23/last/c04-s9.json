@@ -10,5 +10,29 @@
   "old": "the last stage's built land within 1 % of LINE 3's alone and its shortfall no more than 1 % larger (flat 1, 2, 3, 7 in C/README §4); ",
   "new": "",
   "why": "Cannot be a pin: the landed code has no switch back to LINE 3's course for these towns, so there is nothing to compare with; and M0-c-04 S10 gives the last stage other land in the same landing. The comparison stands in C/README §4."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "river CITY 16's second wall has 8 gates; relief-3000 CITY 1's three spawned gates stand at least the floor from every other;",
+  "new": "with `rings: { walls: 2, growth: 1.6 }` river CITY 16's second wall has 8 gates, and on relief-3000 CITY 1 every spawned gate stands at least the floor from every other (four are spawned on the joint tree, the nearest 44 degrees from another);",
+  "why": "Both were counted on today's shares. With the rings drawn river 16's second wall has 7 gates (one pick unserved), and relief-3000 1 spawns none: it has 2 gates and 6 short. Measured on CENSUS/joint.diff."
+ },
+ {
+  "place": "lines[5].required_change",
+  "old": "and lies at least 60 m beyond the edge, measured along its road from that road's last VERTEX inside.",
+  "new": "and lies at least 60 m beyond the edge, measured along its road from that road's last VERTEX inside, and at least 500 m from the frame's nearest side (where no vertex of any standing road lies so far in, as on a 240 ha frame, this second floor is dropped).",
+  "why": "Without it a new road follows the old one almost to the map's border and then runs along the border: on nine towns (flat 1 to 4, 7 to 10, river 16) 7 of 29 later roads part less than 300 m from it; flat 2 has one that parts 69 m from it and runs 1 670 m beside it, flat 3 and 4 have stubs of 80 m. With the floor none of the 29 does, and as many roads are laid. Pricing the way along the standing road piece by piece does not cure it (7 again): tried."
+ },
+ {
+  "place": "lines[5].required_change",
+  "old": "PINS: flat CITY 1, no later road within 80 m outside the last wall beyond its first 60 m (red today);",
+  "new": "PINS: flat CITY 1 to 4, no forked road starts nearer than 500 m to the frame (red without the floor); on a frame of 240 ha forked roads are still laid where they are without it; flat CITY 1, no later road within 80 m outside the last wall beyond its first 60 m (red today);",
+  "why": "Its pins."
+ },
+ {
+  "place": "lines[5].required_change",
+  "old": "the 60 m dropped;",
+  "new": "the 60 m dropped; the 500 m from the frame dropped;",
+  "why": "Its mutant."
  }
 ]
