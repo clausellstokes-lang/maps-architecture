@@ -17,7 +17,7 @@
   },
   "ways.json": {
     "version": 1,
-    "sha256": "eabc022b72476f70e2acf110a44d6e73141deec51535911c810d77de938c1d26"
+    "sha256": "ae284c61111dcae6d9b8f07c6c0c53250f728a5ef9edf6d914cbd0c9165035f0"
   },
   "cut.json": {
     "version": 1,
@@ -29,7 +29,7 @@
   },
   "walls.json": {
     "version": 1,
-    "sha256": "e656794dd1bebf732a842023cbfe0b2e8bdf860b06f0f3fdbee191ab1172488c"
+    "sha256": "600ed96a72b2cd571b0cef692d324ecea08a61fd6ab35525353d51e3158d8d66"
   },
   "lattice.json": {
     "version": 1,
