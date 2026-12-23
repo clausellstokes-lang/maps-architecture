@@ -12,3 +12,15 @@ main streets cross and no junction stands there (row Q301).
 
 Not done: the counts over 459 towns were made before the 36.8 cm came in; 403 of them were derived again and came out the same. The builder counts once more on
 its own base.
+
+## A finer LINE 3 for the item's next round (row Q308)
+
+A third seat went on with the text after the round was bound and was stopped at 11:36Z, its counts over whole towns unfinished. It found that LINE 3 as bound
+misses some pairs of streets that share an end and have a point 20 to 60 cm from it: of 2 284 made pairs of that kind that the kernel refuses, the bound
+reading names all but 29. No street that S4 made was of that kind. The finer reading follows the insertion's two steps exactly and names every one.
+
+- `next-line3.json`: the line's text in that form, with its evidence and its mutants.
+- `next-line3.patch`: the change on top of the bound form, source and tests.
+
+Run on it: the item's graph tests, 17 of its mutants (all red), 15 000 made pairs. Not run: the 366 whole towns (58 done, no difference found so far), the
+rest of the mutants. It is class 2 (rare or hidden) and goes with the round that answers Q301.
