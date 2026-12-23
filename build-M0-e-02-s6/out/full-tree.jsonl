@@ -1,0 +1,7 @@
+{"id":"relief-3000 default 13","refusals":[],"fallbacks":[],"dropped":[],"stageMs":[["S1",619],["S3",34960],["S4",626],["S5",42790],["S6",626]]}
+{"id":"relief-60 coarse 5","refusals":[],"fallbacks":[],"dropped":[],"stageMs":[["S1",422],["S3",2055],["S4",306],["S5",29422],["S6",540]]}
+{"id":"relief-60 default 20","refusals":[],"fallbacks":[],"dropped":[],"stageMs":[["S1",1173],["S3",19394],["S4",408],["S5",3154],["S6",600]]}
+{"id":"relief-60 default 96","refusals":[],"fallbacks":[{"id":"water:river:0","why":"near the edge"}],"dropped":[],"stageMs":[["S1",11325],["S3",17670],["S4",619],["S5",30608],["S6",7163]]}
+{"id":"relief-3000 default 351","refusals":[],"fallbacks":[{"id":"water:river:0","why":"near-touch"}],"dropped":[],"stageMs":[["S1",12261],["S3",31671],["S4",735],["S5",27444],["S6",723]]}
+{"id":"relief-3000 coarse 7","refusals":[],"fallbacks":[],"dropped":[],"stageMs":[["S1",601],["S3",46512],["S4",607],["S5",50689],["S6",594]]}
+{"id":"relief-60 default 5","refusals":[],"fallbacks":[],"dropped":[],"stageMs":[["S1",436],["S3",2102],["S4",310],["S5",27765],["S6",540]]}

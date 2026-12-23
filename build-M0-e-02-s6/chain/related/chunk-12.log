@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/growth/s5cd/heading.test.ts (9 tests) 124ms
+ ✓ |layout| test/growth/s5cd/legality.test.ts (40 tests) 210ms
+ ✓ |layout| test/growth/s5cd/rim.test.ts (2 tests) 8055ms
+ ✓ |layout| test/growth/s5cd/standing.test.ts (3 tests) 74ms
+ ✓ |layout| test/growth/s5cd/seeds.test.ts (3 tests) 19053ms
+   ✓ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     ✓ seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7128ms
+     ✓ seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 6316ms
+     ✓ seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 5606ms
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 1526ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1481ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 4510ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 1441ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 1374ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 887ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 806ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 1051ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 1008ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 1596ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1256ms
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 33159ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 9417ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 8192ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 7671ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 7870ms
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1058ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 960ms
+ ✓ |layout| test/growth/s5cd/trim.test.ts (14 tests) 120124ms
+   ✓ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     ✓ the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 54475ms
+     ✓ the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 65514ms
+
+ Test Files  12 passed (12)
+      Tests  104 passed (104)
+   Start at  10:18:36
+   Duration  132.14s (tests 94%, import 3%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-e-02-s6/chain/related/chunk-12.json

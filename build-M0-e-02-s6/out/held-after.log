@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-e-02-s6/before/plat
+
+stdout | test/growth/s5ab/heldprobe.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+PROBE 82591.08012701783 177 195 4
+
+ ❯ |layout| test/growth/s5ab/heldprobe.test.ts (7 tests | 1 failed | 6 skipped) 51902ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     × relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 51900ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/heldprobe.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected 82591.08012701783 to be 82824.21830212144 // Object.is equality
+
+- Expected
++ Received
+
+- 82824.21830212144
++ 82591.08012701783
+
+ ❯ test/growth/s5ab/heldprobe.test.ts:151:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  10:40:30
+   Duration  53.92s (tests 96%, transform 3%, import 1%)
+

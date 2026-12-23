@@ -1,0 +1,21 @@
+M0 CONTROL: no change (must be green) applied to /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ ✓ |site| test/hydro/widths.test.ts (16 tests) 4082ms
+   ✓ easeWidths at random (hardening round S6, Q281) (1)
+     ✓ monotone profiles over random courses: never below the input nor falling downstream, the last width kept, each growth within a quarter of the course and half a centimetre — and the smallest such whole-centimetre profile 1144ms
+   ✓ the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) (8)
+     ✓ the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between two vertices 515 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 616ms
+     ✓ the same river with an estuary, default cells: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 553ms
+     ✓ the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between two vertices 388 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 354ms
+     ✓ the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 355ms
+     ✓ no river and no tributary widens in one step: the ten small fixtures, each with a tributary at +90°, and the 3 000 m relief, both cells 988ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  10:51:53
+   Duration  5.55s (tests 75%, transform 21%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/mut/M0.json
+restored m1

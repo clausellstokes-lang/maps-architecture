@@ -1,0 +1,19 @@
+processes at once: 3
+     16 0
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-3000-coarse-B.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-3000-coarse-T.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-3000-default-B.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-3000-default-T.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-60-coarse-B.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-60-coarse-T.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-60-default-B.jsonl
+     100 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/census/relief-60-default-T.jsonl
+       4 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-3000-coarse-B.jsonl
+       4 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-3000-coarse-T.jsonl
+      26 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-3000-default-B.jsonl
+      26 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-3000-default-T.jsonl
+       3 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-60-coarse-B.jsonl
+       3 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-60-coarse-T.jsonl
+       6 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-60-default-B.jsonl
+       6 /home/user/maps-scratch/waves/check-M0-e-02/s6/out/q281/relief-60-default-T.jsonl
+     878 total

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/mB/plat
+
+ ✓ |site| test/water/mouths.test.ts (11 tests) 5355ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 789ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 1983ms
+     ✓ basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 404ms
+     ✓ eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 1057ms
+     ✓ a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered 1067ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  12:45:20
+   Duration  7.02s (tests 78%, transform 19%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/replay/3-base.json

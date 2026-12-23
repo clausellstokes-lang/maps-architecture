@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 657ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 577ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 401ms
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1948ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 468ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 371ms
+     ✓ seed 20251005: N gates, each on the level set at its route's first point at T = t₁, none shared 348ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 388ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 3417ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 527ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 997ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 1269ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 3610ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 303ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 347ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1437ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1137ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 5321ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1171ms
+     ✓ seed 1: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 569ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 990ms
+     ✓ seed 7: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 563ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 910ms
+     ✓ seed 20251005: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 575ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 823ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 447ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2483ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1253ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 448ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 386ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 336ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 18099ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1120ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 504ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a twentieth of the orientation tests every side takes 16195ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 21ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 3232ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 55305ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 6393ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 9916ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 17476ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 4382ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 7011ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 4157ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 5855ms
+
+ Test Files  12 passed (12)
+      Tests  460 passed (460)
+   Start at  12:21:28
+   Duration  57.60s (tests 86%, transform 8%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/related/chunk-017.json

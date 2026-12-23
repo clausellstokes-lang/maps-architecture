@@ -1,0 +1,29 @@
+M7 the carve handed the law's profile, the body the eased one applied to /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ ❯ |site| test/hydro/widths.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/hydro/widths.test.ts [ packages/site/test/hydro/widths.test.ts ]
+Error: Failed to resolve entry for package "simplex-noise". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ ../kernel/src/adapters/simplex-noise.ts:8:1
+      6| // is made: its permutation table is drawn once, in the constructor, f…
+      7| // arithmetic is + − × and Math.floor on doubles, the same on every IE…
+      8| import { createNoise2D } from 'simplex-noise';
+       | ^
+      9| import type { Stream } from '../rng/index.js';
+     10|
+ ❯ ../kernel/src/noise/index.ts:14:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:50:36
+   Duration  1.31s (setup 51%, transform 43%, worker 6%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/mut/M7.json
+restored m1

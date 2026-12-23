@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 577ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 565ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 10ms
+ ✓ |testkit| test/runner/planted.test.ts (12 tests) 2522ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 412ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 408ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 448ms
+     ✓ negative controls: nothing planted, nothing counted 314ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 6823ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 6537ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 9281ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 567ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1965ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1756ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 753ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 863ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1139ms
+
+ Test Files  5 passed (5)
+      Tests  131 passed (131)
+   Start at  12:32:30
+   Duration  12.15s (tests 67%, transform 25%, import 8%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/related/chunk-025.json

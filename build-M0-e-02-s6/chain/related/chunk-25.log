@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 556ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 543ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 9ms
+ ✓ |testkit| test/runner/planted.test.ts (12 tests) 2559ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 399ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 418ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 454ms
+     ✓ negative controls: nothing planted, nothing counted 331ms
+ ✓ |testkit| test/scanner/scanner.test.ts (76 tests) 6338ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 6102ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 9035ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 533ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1868ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1703ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 753ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 883ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1115ms
+
+ Test Files  5 passed (5)
+      Tests  131 passed (131)
+   Start at  10:37:21
+   Duration  11.83s (tests 66%, transform 25%, import 8%)
+
+  Transform  |testkit| transforming modules took 7.02s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-e-02-s6/chain/related/chunk-25.json

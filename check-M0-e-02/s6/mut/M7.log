@@ -1,0 +1,55 @@
+M7 the carve handed the law's profile, the body the eased one applied to /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ ❯ |site| test/hydro/widths.test.ts (16 tests | 2 failed) 4171ms
+   ✓ easeWidths by hand (hardening round S6, Q281) (7)
+     ✓ one step on even spacing: the widths above it fall away by a quarter of the course, an eighth on each bank; everything from the step down stays 2ms
+     ✓ two steps, the lower one ending above the upper one’s own easing: both are eased, past the vertices between that need nothing 0ms
+     ✓ a lower step whose easing runs on above an upper one: the larger of the two holds at each vertex 0ms
+     ✓ uneven spacing: each vertex reads the course to the next 0ms
+     ✓ a profile without a step is returned as it is, in a new array; the input is never written 0ms
+     ✓ one vertex and two 0ms
+     ✓ each vertex is rounded to the centimetre, a half up, and the next one up reads the rounded width 0ms
+   ✓ easeWidths at random (hardening round S6, Q281) (1)
+     ✓ monotone profiles over random courses: never below the input nor falling downstream, the last width kept, each growth within a quarter of the course and half a centimetre — and the smallest such whole-centimetre profile 1160ms
+   ❯ the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) (8)
+     ✓ the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between two vertices 515 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 623ms
+     × the same river, default cells: the ground is carved to the eased widths, cell for cell 15ms
+     ✓ the same river with an estuary, default cells: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 547ms
+     ✓ the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between two vertices 388 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 386ms
+     × the same river, hydroCoarsen: the ground is carved to the eased widths, cell for cell 12ms
+     ✓ the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 361ms
+     ✓ a tributary by the same rule: basin, river 320°, tributary 50°, seed 1 — the law steps from 759 to 1 083 cm, the tributary joins, its widths are the law eased; so are the river’s 38ms
+     ✓ no river and no tributary widens in one step: the ten small fixtures, each with a tributary at +90°, and the 3 000 m relief, both cells 1020ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > the same river, default cells: the ground is carved to the eased widths, cell for cell
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > the same river, hydroCoarsen: the ground is carved to the eased widths, cell for cell
+AssertionError: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ test/hydro/widths.test.ts:239:56
+    237|       };
+    238|       const differing = (a: Int32Array): number => a.reduce((n, h, c) …
+    239|       expect(differing(carved(widthsOf(r.bodies[0])))).toBe(0);
+       |                                                        ^
+    240|       // The law's own widths carve another raster: the comparison can…
+    241|       expect(differing(carved(lawOf(r, 0)))).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  10:52:36
+   Duration  5.70s (tests 75%, transform 21%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/mut/M7.json
+restored m1

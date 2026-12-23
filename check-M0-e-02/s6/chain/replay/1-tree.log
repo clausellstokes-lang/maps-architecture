@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+stderr | test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing)
+summaries/M0-e-06.json: the derivation's sources moved since the run (350 → 351 files); the canary judges the summary, the session's Q36 procedure decides a re-run
+
+ ❯ |bench| test/site/summary.test.ts (13 tests | 1 failed) 64187ms
+   ✓ the committed summary is the full CITY run (note 1) (4)
+     ✓ CITY, seeds 1 … DEFAULT_SEEDS, both fixtures × both configurations: every group holds every seed 2ms
+     ✓ each stage accounts for every derivation, and each work counter's quantiles span the derivations that reached its stage 1ms
+     ✓ it is this code's fold (the Q36-class re-run on the round's receipts): the bed observed on fitting rivers, the shared wet sides counted, the corpus downgrades by cause 2ms
+     ✓ its verdicts are its groups' folded (fail if any group fails, else pass if any observed), and pass only when every bar passed 0ms
+   ✓ the refusal census names its seeds (hardening round S3, Q122) and each text with its seeds (S4, note 25) (1)
+     ✓ every refusal class of every group: stage × code → the sorted seeds, their count the stage's refused count, the message once, every distinct text with its seeds 2ms
+   ✓ the per-stage work blocks (hardening round S3, Q118) (3)
+     ✓ STAGE_WORK is M0-f-03b's STAGE_CHARGES for every stage the spike runs 0ms
+     ✓ every stage that ran in a group has a block of n > 0 for every counter it charges, in the reader's form with the table's unit 8ms
+     ✓ read in M0-f-03b's reader form, one stage per group, the blocks leave no e-06 row unbounded (the reader's one-loop change, REPORTED) 29ms
+   ❯ the summary is anchored to what it was derived on (hardening round S3, Q36) (5)
+     ✓ the anchor names the tree, the harness's and the derivation's sources, and the canary 1ms
+     ✓ the harness (bench/src/site) is byte for byte the code the summary was derived and folded with: a changed harness re-runs the summary 2ms
+     ✓ hardening round S4 (Q137): a citation renumber in a copy of the harness keeps its digest; an edit of its code moves it 17ms
+     × the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36) 64109ms
+     ✓ the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing) 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |bench| test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected '4c9647bf15914e6d5f21b2986131f1600cb44…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+Expected: "eb2046ddce3ce2c1d605e075f6b0228c8d28d3a4d3d5fd743ac9bd6db6b0e2b0"
+Received: "4c9647bf15914e6d5f21b2986131f1600cb44744cd09d8b591589937665ac05d"
+
+ ❯ test/site/summary.test.ts:258:119
+    256|     const r = runSpikeTask({ fixture: c.fixture, config: c.config as '…
+    257|     expect(Object.values(r.record.stages).every((o) => o === 'ok'), JS…
+    258|     expect(recordDigest(r.record), `${c.fixture} ${c.config} seed ${St…
+       |                                                                                                                       ^
+    259|   });
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  12:32:43
+   Duration  67.04s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/replay/1-tree.json

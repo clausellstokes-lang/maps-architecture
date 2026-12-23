@@ -1,0 +1,42 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/m3/plat
+
+ ✓ |site| test/hydro/pipeline.test.ts (16 tests) 1881ms
+   ✓ priorityFlood (§4.2 S1 (3)) (3)
+     ✓ equals the exact minimal depression-free surface on random grids (integers in, integers out) 411ms
+   ✓ resolveFlats and d8 (§2.3 Flats) (6)
+     ✓ every flat drains to its spill point through flatRank: rank falls strictly at equal height to a 0 that drains 900ms
+   ✓ accumulate (2)
+     ✓ each cell counts itself and every cell draining through it; the off-grid outlets carry every cell 434ms
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 431ms
+   ✓ baseRivers.rivers(bp, terrain, water, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; the water and the terrain arrays alike 307ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 887ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 847ms
+ ✓ |site| test/hydro/river.test.ts (39 tests) 5516ms
+   ✓ F-RIVER and F-WORK: each M0 rung reached by a fixture and reported (§5.2; C-0085) (12)
+     ✓ re-trace at its limit (rung 2): when no halving of the offsets cures the course, the descent line itself is re-traced from the inlet and delivered if it fits — a gully (hardening round S2, Q123) 390ms
+   ✓ tributaries, by the same rule from secondary inlets (11)
+     ✓ a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4) 585ms
+     ✓ a joining tributary digs no pit in the river: both beds descend on the final raster, the tributary arrives at or above the river at the joined cell, the river carries the confluence on — valleyWithSide, river 90°, tributary 180° (hardening round S3, N-s2c-1) 434ms
+     ✓ no course’s channel lowers another course’s centreline: where a channel reaches the other course’s centreline cells, both beds still descend on the final raster and a joining tributary arrives at or above the receiving bed at the joined cell (hardening round S4, N-s3c-1) 686ms
+     ✓ a tributary received by another tributary arrives at or above that tributary’s bed at the joined cell; both tributaries’ beds descend on the final raster — eastward, river 160°, tributaries 250° and 70° (hardening round S4, N-s3c-2) 458ms
+ ✓ |site| test/hydro/relief-bar.test.ts (9 tests) 47640ms
+   ✓ §13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margin, 60 m and 3 000 m relief (the exit bar) (9)
+     ✓ CITY: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1115ms
+     ✓ TOWN: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 336ms
+     ✓ METROPOLIS: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1452ms
+     ✓ CITY: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 6463ms
+     ✓ CITY with hydroCoarsen: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 5467ms
+     ✓ CITY: a river along a valley on its bearing (S1 (1)) reaches the core and leaves by the frame on the 60 m relief — full, every bar 5383ms
+     ✓ the switch changes only the cell size: the same request and seed give the same kinds of output on the coarser grid 2158ms
+     ✓ Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt's inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2) 18915ms
+     ✓ Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third's cause; its carve uses are the line's own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5) 6346ms
+
+ Test Files  5 passed (5)
+      Tests  80 passed (80)
+   Start at  11:23:27
+   Duration  49.53s (tests 91%, transform 7%, import 2%)
+
+JSON report written to /08-cross.json

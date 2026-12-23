@@ -1,0 +1,1 @@
+no stage refuses before or after, no body dropped (S2 is not registered there).

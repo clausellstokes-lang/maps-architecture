@@ -1,0 +1,107 @@
+== relief-60 default: 100 before, 100 after; ids equal True
+ not ok [] threw []
+  before dropped 0 retried 0 [] rows hold True bodies on the kernel ring 1 river warnings 0 stage warnings 119
+  after dropped 0 retried 0 [] rows hold True bodies on the kernel ring 1 river warnings 0 stage warnings 119
+  DIFFERS nOut relief-60 default 9 446 445
+  DIFFERS nOut relief-60 default 12 592 591
+  DIFFERS nOut relief-60 default 13 602 603
+  DIFFERS nOut relief-60 default 28 362 361
+  DIFFERS nOut relief-60 default 31 479 478
+  DIFFERS nOut relief-60 default 68 256 255
+  rivers moved 94 of 100 ; unmoved ones equal in ground, sites, outfalls and area: 6
+  bank m median/max 4.5 18.3 (max relief-60 default 5) course touched m median/max 62 155 area % median/max/min 0.10 1.43 0.00 (max relief-60 default 5)
+  largest step before 2.059 after 1.124; rivers >1.3 33 -> 0, >1.6 10 -> 0
+  sites 3321 -> 3321 appear 0 go 0 change type 0 same 3232 moved in place 89
+== relief-60 coarse: 100 before, 100 after; ids equal True
+ not ok [] threw []
+  before dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 113
+  after dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 112
+  DIFFERS nOut relief-60 coarse 0 500 499
+  DIFFERS nOut relief-60 coarse 3 472 471
+  DIFFERS nOut relief-60 coarse 4 248 249
+  DIFFERS nOut relief-60 coarse 8 413 414
+  DIFFERS nOut relief-60 coarse 16 434 433
+  DIFFERS nOut relief-60 coarse 79 285 284
+  DIFFERS nOut relief-60 coarse 93 345 346
+  rivers moved 91 of 100 ; unmoved ones equal in ground, sites, outfalls and area: 9
+  bank m median/max 4.2 19.7 (max relief-60 coarse 5) course touched m median/max 59 175 area % median/max/min 0.10 1.59 -0.00 (max relief-60 coarse 5)
+  largest step before 3.125 after 1.125; rivers >1.3 31 -> 0, >1.6 6 -> 0
+  sites 3308 -> 3308 appear 0 go 0 change type 0 same 3238 moved in place 70
+== relief-3000 default: 100 before, 100 after; ids equal True
+ not ok [] threw []
+  before dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 101
+  after dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 101
+  DIFFERS nOut relief-3000 default 25 294 295
+  DIFFERS nOut relief-3000 default 41 320 319
+  DIFFERS nOut relief-3000 default 51 194 192
+  DIFFERS nOut relief-3000 default 93 275 276
+  rivers moved 85 of 100 ; unmoved ones equal in ground, sites, outfalls and area: 15
+  bank m median/max 3.1 15.5 (max relief-3000 default 51) course touched m median/max 46 142 area % median/max/min 0.11 4.59 -0.01 (max relief-3000 default 13)
+  largest step before 3.510 after 1.125; rivers >1.3 49 -> 0, >1.6 26 -> 0
+  sites 1859 -> 1859 appear 0 go 0 change type 0 same 1802 moved in place 57
+== relief-3000 coarse: 100 before, 100 after; ids equal True
+ not ok [] threw []
+  before dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 100
+  after dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 100
+  DIFFERS nOut relief-3000 coarse 18 212 211
+  DIFFERS nOut relief-3000 coarse 51 151 152
+  DIFFERS nOut relief-3000 coarse 55 144 145
+  DIFFERS nOut relief-3000 coarse 58 159 158
+  DIFFERS nOut relief-3000 coarse 83 121 122
+  DIFFERS nOut relief-3000 coarse 91 154 155
+  rivers moved 69 of 100 ; unmoved ones equal in ground, sites, outfalls and area: 31
+  bank m median/max 3.0 21.1 (max relief-3000 coarse 7) course touched m median/max 39 172 area % median/max/min 0.15 4.52 0.00 (max relief-3000 coarse 13)
+  largest step before 3.361 after 1.125; rivers >1.3 37 -> 0, >1.6 22 -> 0
+  sites 1325 -> 1325 appear 0 go 0 change type 0 same 1285 moved in place 40
+== all 400: 400 before, 400 after; ids equal True
+ not ok [] threw []
+  before dropped 0 retried 0 [] rows hold True bodies on the kernel ring 1 river warnings 0 stage warnings 433
+  after dropped 0 retried 0 [] rows hold True bodies on the kernel ring 1 river warnings 0 stage warnings 432
+  DIFFERS nOut relief-60 default 9 446 445
+  DIFFERS nOut relief-60 default 12 592 591
+  DIFFERS nOut relief-60 default 13 602 603
+  DIFFERS nOut relief-60 default 28 362 361
+  DIFFERS nOut relief-60 default 31 479 478
+  DIFFERS nOut relief-60 default 68 256 255
+  DIFFERS nOut relief-60 coarse 0 500 499
+  DIFFERS nOut relief-60 coarse 3 472 471
+  DIFFERS nOut relief-60 coarse 4 248 249
+  DIFFERS nOut relief-60 coarse 8 413 414
+  DIFFERS nOut relief-60 coarse 16 434 433
+  DIFFERS nOut relief-60 coarse 79 285 284
+  DIFFERS nOut relief-60 coarse 93 345 346
+  DIFFERS nOut relief-3000 default 25 294 295
+  DIFFERS nOut relief-3000 default 41 320 319
+  DIFFERS nOut relief-3000 default 51 194 192
+  DIFFERS nOut relief-3000 default 93 275 276
+  DIFFERS nOut relief-3000 coarse 18 212 211
+  DIFFERS nOut relief-3000 coarse 51 151 152
+  DIFFERS nOut relief-3000 coarse 55 144 145
+  DIFFERS nOut relief-3000 coarse 58 159 158
+  DIFFERS nOut relief-3000 coarse 83 121 122
+  DIFFERS nOut relief-3000 coarse 91 154 155
+  rivers moved 339 of 400 ; unmoved ones equal in ground, sites, outfalls and area: 61
+  bank m median/max 3.9 21.1 (max relief-3000 coarse 7) course touched m median/max 53 175 area % median/max/min 0.11 4.59 -0.01 (max relief-3000 default 13)
+  largest step before 3.510 after 1.125; rivers >1.3 150 -> 0, >1.6 64 -> 0
+  sites 9813 -> 9813 appear 0 go 0 change type 0 same 9557 moved in place 256
+== q281: 39 before, 39 after; ids equal True
+ not ok [] threw []
+  before dropped 0 retried 0 [] rows hold True bodies on the kernel ring 0 river warnings 0 stage warnings 44
+  after dropped 0 retried 0 [] rows hold True bodies on the kernel ring 1 river warnings 0 stage warnings 49
+  DIFFERS nOut relief-3000 coarse 676 191 190
+  DIFFERS nOut relief-3000 coarse 580 159 160
+  DIFFERS nOut relief-3000 default 776 231 230
+  DIFFERS nOut relief-3000 default 142 273 272
+  DIFFERS nOut relief-3000 default 351 265 266
+  DIFFERS nOut relief-3000 default 449 282 281
+  DIFFERS nOut relief-3000 default 381 229 228
+  DIFFERS nOut relief-3000 default 593 281 282
+  DIFFERS nOut relief-3000 default 655 244 245
+  DIFFERS nOut relief-60 coarse 166 276 277
+  DIFFERS nOut relief-60 default 884 530 529
+  DIFFERS nOut relief-60 default 498 640 639
+  rivers moved 39 of 39 ; unmoved ones equal in ground, sites, outfalls and area: 0
+  bank m median/max 11.7 21.7 (max relief-3000 default 184) course touched m median/max 116 174 area % median/max/min 0.52 3.19 0.08 (max relief-3000 coarse 154)
+  largest step before 3.999 after 1.125; rivers >1.3 39 -> 0, >1.6 32 -> 0
+  sites 1144 -> 1144 appear 0 go 0 change type 0 same 1067 moved in place 77
+  RING relief-3000 default 351 [] -> [{'id': 'water:river:0', 'why': 'near-touch'}]

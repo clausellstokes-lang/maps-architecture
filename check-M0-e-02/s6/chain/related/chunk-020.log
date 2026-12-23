@@ -1,0 +1,87 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/determinism/print.test.ts (6 tests) 256ms
+ ✓ |testkit| test/determinism/permute.test.ts (10 tests) 9487ms
+   ✓ the bar: op permutation on every declared-form fixture of M0-a-06 and M0-a-07 gives identical results (6)
+     ✓ M0-a-06's batch fixtures (sequences.json): every declared batch, reversed and in 8 random orders 619ms
+     ✓ crowded ends (attraction, the order-sensitive rule): six declared batches of 6 – 16 chains, 24 orders each 1424ms
+     ✓ M0-a-07's partitioners as declared ops: splitFace, radialSplit, ringBand, claimSubFace; mergeFaces with splitFace 336ms
+     ✓ M0-a-07's inline declared fixture (claim.test: pinVertices + splitFace) and its other ops declared: connectHole, absorbSliver (hardening round S1, N-6) 377ms
+     ✓ the constructive set in the declared form: each case's run of same-level insertions one declared batch, reversed and in 8 random orders (hardening round S1, N-7) 6537ms
+ ✓ |testkit| test/determinism/renumber.test.ts (20 tests) 9661ms
+   ✓ the bar: renumbering + next op gives identical output on every constructive arena (§13.1, §16 M0 (a)) (5)
+     ✓ every M0 constructive case that builds an arena, two draws each: fresh, again, reversed and renumbered slots before every batch 6065ms
+     ✓ a case's later steps run whole under renumbering: removals, inserts after a rebuild, a query or an S9 step, district rebuilds (hardening round S1, N-4) 838ms
+     ✓ geom/cut-through-vertex reaches its own refusal (the face found off the cut, N-5), and no constructive batch throws in the harness 735ms
+     ✓ the constructive arenas commit: most next ops write, and none differs from its renumbered run 717ms
+     ✓ with the stored starts re-drawn too (past the clause, C-0199 (2)): the arena after every batch is identical 388ms
+ ✓ |testkit| test/edge/classes.test.ts (16 tests) 3535ms
+   ✓ §13.1's per-class degenerate inputs (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ class/F-WORK/zero-length 694ms
+     ✓ class/F-WORK/zero-area 619ms
+     ✓ class/F-WORK/self-touching 701ms
+     ✓ class/F-WORK/collinear 498ms
+     ✓ class/F-WORK/coincident 446ms
+ ✓ |testkit| test/edge/coverage.test.ts (8 tests) 43ms
+ ✓ |testkit| test/edge/control.test.ts (13 tests) 13866ms
+   ✓ the harness's pieces leave the base's run unchanged (the real stages, no mock stage) (2)
+     ✓ the S5 driver reproduces the registered S5 adapter: the same stage-end digests, report and S5 outputs 13269ms
+     ✓ an unplanted façade (a plant that never fires) leaves every stage-end digest as the plain chain 458ms
+ ✓ |testkit| test/edge/cells.test.ts (5 tests) 25568ms
+   ✓ the frame column's cells (B-EDGE, PLAT_EDGE_SEEDS = 10) (5)
+     ✓ cell/cliff×frame 702ms
+     ✓ cell/river×frame 469ms
+     ✓ cell/bridge×frame 19019ms
+     ✓ cell/wall×frame 5373ms
+ ✓ |testkit| test/edge/ep01-s1-s3-s4.test.ts (16 tests) 29745ms
+   ✓ EP-01 at S1's L0 batch, the S3 slice's commits and S4 (B-EDGE, PLAT_EDGE_SEEDS = 10) (16)
+     ✓ EP-01/S1/zero-length 746ms
+     ✓ EP-01/S1/zero-area 375ms
+     ✓ EP-01/S1/self-touching 1749ms
+     ✓ EP-01/S1/collinear 328ms
+     ✓ EP-01/S3/zero-length 3105ms
+     ✓ EP-01/S3/zero-area 2657ms
+     ✓ EP-01/S3/self-touching 2870ms
+     ✓ EP-01/S3/collinear 2944ms
+     ✓ EP-01/S3/coincident 2431ms
+     ✓ EP-01/S4/zero-length 2414ms
+     ✓ EP-01/S4/zero-area 2342ms
+     ✓ EP-01/S4/self-touching 2525ms
+     ✓ EP-01/S4/collinear 2469ms
+     ✓ EP-01/S4/coincident 2554ms
+ ✓ |testkit| test/edge/ep01-s5a.test.ts (6 tests) 36461ms
+   ✓ EP-01 at S5a (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5a/zero-length 8749ms
+     ✓ EP-01/S5a/zero-area 7690ms
+     ✓ EP-01/S5a/self-touching 7720ms
+     ✓ EP-01/S5a/collinear 7391ms
+     ✓ EP-01/S5a/coincident 4906ms
+ ✓ |testkit| test/edge/ep01-s5c.test.ts (6 tests) 37477ms
+   ✓ EP-01 at S5c (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5c/zero-length 8400ms
+     ✓ EP-01/S5c/zero-area 7329ms
+     ✓ EP-01/S5c/self-touching 7298ms
+     ✓ EP-01/S5c/collinear 7223ms
+     ✓ EP-01/S5c/coincident 7223ms
+ ✓ |testkit| test/edge/ep01-s5b.test.ts (6 tests) 56946ms
+   ✓ EP-01 at S5b (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5b/zero-length 17572ms
+     ✓ EP-01/S5b/zero-area 8117ms
+     ✓ EP-01/S5b/self-touching 15644ms
+     ✓ EP-01/S5b/collinear 7746ms
+     ✓ EP-01/S5b/coincident 7862ms
+ ✓ |testkit| test/edge/ep01-s5d.test.ts (6 tests) 94140ms
+   ✓ EP-01 at S5d (B-EDGE, PLAT_EDGE_SEEDS = 10) (6)
+     ✓ EP-01/S5d/zero-length 20232ms
+     ✓ EP-01/S5d/zero-area 18815ms
+     ✓ EP-01/S5d/self-touching 17916ms
+     ✓ EP-01/S5d/collinear 18875ms
+     ✓ EP-01/S5d/coincident 18298ms
+
+ Test Files  12 passed (12)
+      Tests  118 passed (118)
+   Start at  12:22:50
+   Duration  158.84s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/related/chunk-020.json

@@ -1,0 +1,41 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/mB/plat
+
+ ❯ |layout| test/growth/s5ab/held.test.ts (7 tests | 1 failed) 307936ms
+   ❯ the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) (7)
+     ✓ relief-60 default at the test size, seed 12 (Q88's class; seed 2 until M0-e-02 S2 moved its river): stage 2's boundary holds stage 1's wall (was nine points up to 5.4 m outside), the handed boundary clear of it 7008ms
+     ✓ relief-60 default at CITY, seed 1 (Q88's CITY reading): stage 2's boundary holds stage 1's wall (was nine points up to 2.3 m outside), the handed boundary clear of it 12778ms
+     ✓ a boundary that already holds the wall before it is the plain one (the repair's trigger): RIVER 900 ha / 30 ha seed 2, its wall 6.6 m inside 6495ms
+     × relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 47243ms
+     ✓ relief-60 default seed 84 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 53650ms
+     ✓ relief-60 default seed 156 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 97878ms
+     ✓ relief-60 default seed 162 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it 82880ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/held.test.ts > the enclosure of stage k − 1 is held with the standing wall (C-0475 (2)) > relief-60 default seed 13 at CITY: S5 commits (was E_SELF_INTERSECT, F-WALL), every walled stage's boundary holding the wall before it
+AssertionError: expected 82591.08012701783 to be 82824.21830212144 // Object.is equality
+
+- Expected
++ Received
+
+- 82824.21830212144
++ 82591.08012701783
+
+ ❯ test/growth/s5ab/held.test.ts:150:41
+    148|         expect(s3.boundary).not.toBeNull();
+    149|         if (s3.boundary === null) return;
+    150|         expect(s3.boundary.threshold.t).toBe(T3_SEED13);
+       |                                         ^
+    151|         expect(s3.boundary.set.outline.length).toBe(OUTLINE3_SEED13);
+    152|         const wall2 = d.growth.stages[1].wall ?? [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  12:40:01
+   Duration  309.94s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/replay/2-base.json

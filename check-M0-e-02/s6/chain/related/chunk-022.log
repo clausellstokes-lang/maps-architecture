@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 313ms
+ ✓ |testkit| test/fuzz/shapes.test.ts (33 tests) 2854ms
+ ✓ |testkit| test/ladders/chain-bugs.test.ts (1 test) 3161ms
+   ✓ a chain fixture’s run carries its chain’s bugs (hardening round S2, notes row 2) (1)
+     ✓ wall/redraw’s run leaves bugs 1 beside its rung leaf; stageLadderCoverage over that row alone reports bugs 1, not covered 3159ms
+ ✓ |testkit| test/ladders/lifecycle.test.ts (2 tests) 77ms
+ ✓ |testkit| test/ladders/chain.test.ts (6 tests) 56440ms
+   ✓ the replaced adapters reproduce the registered ones (no option) (2)
+     ✓ the small flat town (60 ha walled, seed 1) through S8: S3, S4, S5, S6 with the fields, S8 replaced — the same digests and report 40343ms
+     ✓ the small river town (seed 2) through S4: S3 and S4 replaced over S1’s river and crossing sites — the same digests and report 13126ms
+   ✓ the cut and the overrides (3)
+     ✓ cut after S3: every base stage stays in the order, S4 – S8 write nothing, their stage-end digests S3’s 986ms
+     ✓ S8’s district filter keeps the named district alone 1980ms
+ ✓ |testkit| test/ladders/plain.test.ts (1 test) 91069ms
+   ✓ the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) (1)
+     ✓ reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty 91067ms
+ ✓ |testkit| test/ladders/rungs-growth.test.ts (12 tests) 41862ms
+   ✓ the plain chain (1)
+     ✓ plain/chain — the small flat town through S6 and the fields: no stage code at all 5609ms
+   ✓ F-WALL’s gate rungs and F-WORK on S3’s slice (3)
+     ✓ wall/redraw — two picks at one node: the later is re-drawn from its next candidate, and both stand 1895ms
+     ✓ wall/drop — the later pick ranks only the same node: three re-draws, then dropped and reported 1819ms
+     ✓ work/route-s3 — route.nodes’ limit 1: every gate route unserved, work_cut with the count 1341ms
+   ✓ F-NUM, F-WORK and F-BUDGET-STAGE on S5’s Stage objects (6)
+     ✓ growth/re-propose — proposal 2 refused E_BELOW_MIN_EDGE at attempt 0: re-proposed from the next attempt stream, and it stands 4068ms
+     ✓ growth/reject — proposal 2 refused at every attempt: re-proposed once, then rejected with a report line 3986ms
+     ✓ work/growth — growth.proposals floor 12: the queue closes at 12, work_cut with the count 3912ms
+     ✓ budget/top-up — stage 3 (unwalled) short by 30 %: one top-up, its shortfall reported 4187ms
+     ✓ budget/accept — stage 3 (unwalled) short by 75 %: one top-up, then the shortfall left accepted and reported (§5.2’s order; notes row 3) 4258ms
+     ✓ budget/accept, the walled form — stage 1 (walled) short by 50 %: its top-up is M1’s, the shortfall accepted and reported 1961ms
+   ✓ F-WORK on S6’s Stage object and the fields’ pass 1 (2)
+     ✓ work/grower — grower.turns floor 5: the grower stops at 5 turns, the leftover rule assigns the rest, work_cut 4411ms
+     ✓ work/fields — field.cells floor 1 000: the fields one step coarser, work_cut with the count 4406ms
+ ✓ |testkit| test/ladders/rungs-river.test.ts (9 tests) 4112ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 321ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 333ms
+   ✓ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     ✓ wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 1368ms
+     ✓ wall/union-simplify — a gate on a second notch the re-offset would close over: the re-offset loses the gate, the union-simplify holds 1642ms
+ ✓ |testkit| test/ladders/rungs-s8.test.ts (11 tests) 13807ms
+   ✓ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 1130ms
+     ✓ cut/slide — the small flat town (seed 2) through the base chain: (c)’s foot slid 30 steps, W_CUT_SLID 30 in S8’s record and the generation report 4912ms
+     ✓ cut/antenna — the small flat town (seed 6): a face whose ring carries a dead-end way’s antenna is split from its tip 5447ms
+   ✓ F-WORK on S8’s cut counters (C-0085) (1)
+     ✓ work/cut — two districts under cut.recursionDepth floor 2: the recursion stops at depth 2, work_cut with the count, the faces there blocks 389ms
+   ✓ the plain district and the reader (3)
+     ✓ plain/s8 — a 200 m × 150 m rectangle district takes no F-CUT rung beyond (a) at attempt 0, no work_cut 399ms
+     ✓ plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8) 1074ms
+ ✓ |testkit| test/ladders/table.test.ts (15 tests) 25ms
+ ✓ |testkit| test/ladders/coverage.test.ts (17 tests) 115230ms
+   ✓ the combined report (C-0109) (5)
+     ✓ every built stage rung is reached by its fixture (≥ 1) and left nowhere on the controls (0); covered 114992ms
+ ✓ |testkit| test/ladders/rungs-route.test.ts (4 tests) 31830ms
+   ✓ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     ✓ route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 13792ms
+     ✓ route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 6101ms
+     ✓ route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 6033ms
+     ✓ work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 5902ms
+
+ Test Files  12 passed (12)
+      Tests  120 passed (120)
+   Start at  12:26:22
+   Duration  135.56s (tests 96%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/related/chunk-022.json

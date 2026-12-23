@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ❯ |site| test/water/mouths.test.ts (11 tests | 1 failed) 5349ms
+   ❯ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 795ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 1968ms
+     ✓ basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 418ms
+     ✓ eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 1039ms
+     × a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered 1074ms
+     ✓ by hand: a tributary's two mouth vertices 23 cm inside the river's water are refused `meets an earlier body`, and mended on its shore 1ms
+     ✓ by hand: the weld reaches 37 cm on either side of the shore and no farther — a vertex 45 cm off it stays where it is — and leaves a vertex within 2 cm, and one on the arena's edge, alone 1ms
+     ✓ by hand: a fold the weld leaves goes, a vertex on the shore included; one on the arena's edge stays 1ms
+     ✓ by hand: a fold that lies along the shore as the overlay left it goes too, no vertex drawn 0ms
+     ✓ a tributary running 40 cm beside the river's shore: river, tributary and estuary stand on the first attempt — the fold along the shore never reaches the kernel 50ms
+     ✓ by hand: a segment with both ends on an earlier body's shore that runs through its water refuses the mend; one along the shore, or a shortcut under 37 cm deep, does not 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered
+AssertionError: expected [ { x: 80000, y: -361 }, …(48) ] to have a length of 48 but got 49
+
+- Expected
++ Received
+
+- 48
++ 49
+
+ ❯ test/water/mouths.test.ts:84:18
+     82|     expect(weldRing(ring, river, REACH_800)).not.toEqual(ring);
+     83|     // the ring as it was before the round (its count and its bytes' d…
+     84|     expect(ring).toHaveLength(48);
+       |                  ^
+     85|     expect(createHash('sha256').update(JSON.stringify([ring])).digest(…
+     86|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  12:45:12
+   Duration  6.97s (tests 78%, transform 18%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/replay/3-tree.json

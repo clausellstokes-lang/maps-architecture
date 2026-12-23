@@ -1,0 +1,321 @@
+M4b the pass stopped at the first vertex that needs nothing after a raise applied to /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-e-02/s6/m1/plat
+
+ ❯ |site| test/hydro/widths.test.ts (16 tests | 5 failed) 3075ms
+   ❯ easeWidths by hand (hardening round S6, Q281) (7)
+     ✓ one step on even spacing: the widths above it fall away by a quarter of the course, an eighth on each bank; everything from the step down stays 2ms
+     × two steps, the lower one ending above the upper one’s own easing: both are eased, past the vertices between that need nothing 6ms
+     ✓ a lower step whose easing runs on above an upper one: the larger of the two holds at each vertex 0ms
+     ✓ uneven spacing: each vertex reads the course to the next 0ms
+     ✓ a profile without a step is returned as it is, in a new array; the input is never written 1ms
+     ✓ one vertex and two 0ms
+     ✓ each vertex is rounded to the centimetre, a half up, and the next one up reads the rounded width 0ms
+   ❯ easeWidths at random (hardening round S6, Q281) (1)
+     × monotone profiles over random courses: never below the input nor falling downstream, the last width kept, each growth within a quarter of the course and half a centimetre — and the smallest such whole-centimetre profile 75ms
+   ❯ the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) (8)
+     × the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between two vertices 515 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 664ms
+     ✓ the same river, default cells: the ground is carved to the eased widths, cell for cell 23ms
+     ✓ the same river with an estuary, default cells: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 565ms
+     × the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between two vertices 388 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 359ms
+     ✓ the same river, hydroCoarsen: the ground is carved to the eased widths, cell for cell 23ms
+     ✓ the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 350ms
+     ✓ a tributary by the same rule: basin, river 320°, tributary 50°, seed 1 — the law steps from 759 to 1 083 cm, the tributary joins, its widths are the law eased; so are the river’s 23ms
+     × no river and no tributary widens in one step: the ten small fixtures, each with a tributary at +90°, and the 3 000 m relief, both cells 982ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > easeWidths by hand (hardening round S6, Q281) > two steps, the lower one ending above the upper one’s own easing: both are eased, past the vertices between that need nothing
+AssertionError: expected [ 1000, 1000, 1600, 1600, 1750, …(2) ] to deeply equal [ 1100, 1350, 1600, 1600, 1750, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+-   1100,
+-   1350,
++   1000,
++   1000,
+    1600,
+    1600,
+    1750,
+    2000,
+    2000,
+
+ ❯ test/hydro/widths.test.ts:125:110
+    123|
+    124|   it('two steps, the lower one ending above the upper one’s own easing…
+    125|     expect(easeWidths([1000, 1000, 1600, 1600, 1600, 2000, 2000], line…
+       |                                                                                                              ^
+    126|     expect(easeWidths([1000, 1000, 1600, 1600, 1600, 2000], line(1000,…
+    127|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > easeWidths at random (hardening round S6, Q281) > monotone profiles over random courses: never below the input nor falling downstream, the last width kept, each growth within a quarter of the course and half a centimetre — and the smallest such whole-centimetre profile
+Error: Property failed after 29 tests
+{ seed: 1223202601, path: "28:2:1:2:2:6:5:7:6:5:8:5:5:5:5:5:7:9:5:5:6:5:6:5:5:5:5:5:5:5:5:6:7:6:5:5:11:5:5:5:5:5:8:5:6:7:8:5:5:6:5:6:6:6:7:5:6:5:6:5:5:5:6:5:5:10:5:6:15", endOnFailure: true }
+Counterexample: [[{"growth":0,"dx":0,"dy":0},{"growth":1,"dx":0,"dy":0},{"growth":0,"dx":0,"dy":-3},{"growth":355,"dx":1026,"dy":973}]]
+Shrunk 68 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/hydro/widths.test.ts:170:8
+
+
+Caused by: AssertionError: expected 1 to be less than or equal to 0.500001
+ ❯ test/hydro/widths.test.ts:195:41
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/hydro/widths.test.ts:170:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between two vertices 515 cm apart; its widths are the law eased, vertex for vertex, and the end's stays
+AssertionError: expected [ 1000, 1000, 1000, 1000, …(1140) ] to deeply equal [ 1000, 1000, 1000, 1000, …(1140) ]
+
+- Expected
++ Received
+
+@@ -110,11 +110,11 @@
+    1000,
+    1000,
+    1000,
+    1000,
+    1000,
+-   1080,
++   1000,
+    1349,
+    1349,
+    1352,
+    1354,
+    1354,
+@@ -214,11 +214,11 @@
+    1437,
+    1437,
+    1437,
+    1438,
+    1438,
+-   1499,
++   1438,
+    1678,
+    1678,
+    1691,
+    1691,
+    1691,
+@@ -382,11 +382,11 @@
+    1830,
+    1830,
+    1830,
+    1830,
+    1830,
+-   1900,
++   1830,
+    2036,
+    2036,
+    2036,
+    2036,
+    2064,
+@@ -490,11 +490,11 @@
+    2135,
+    2139,
+    2140,
+    2140,
+    2140,
+-   2328,
++   2140,
+    2543,
+    2543,
+    2543,
+    2543,
+    2544,
+@@ -782,17 +782,17 @@
+    2655,
+    2655,
+    2655,
+    2655,
+    2655,
++   2656,
+    2656,
+    2656,
+    2656,
+    2656,
+    2656,
+    2656,
+-   2685,
+    2770,
+    2770,
+    2770,
+    2770,
+    2770,
+
+ ❯ test/hydro/widths.test.ts:224:17
+    222|       expect([law[at - 1], law[at], Math.round(arcs[at] - arcs[at - 1]…
+    223|       const w = widthsOf(r.bodies[0]);
+    224|       expect(w).toEqual(eased(law, arcs));
+       |                 ^
+    225|       expect(w.slice(at)).toEqual(law.slice(at));
+    226|     }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between two vertices 388 cm apart; its widths are the law eased, vertex for vertex, and the end's stays
+AssertionError: expected [ 1000, 1000, 1000, 1000, …(1564) ] to deeply equal [ 1000, 1000, 1000, 1000, …(1564) ]
+
+- Expected
++ Received
+
+@@ -987,11 +987,11 @@
+    2163,
+    2163,
+    2163,
+    2163,
+    2163,
+-   2250,
++   2163,
+    2347,
+    2347,
+    2347,
+    2347,
+    2347,
+@@ -1261,10 +1261,11 @@
+    2410,
+    2410,
+    2410,
+    2410,
+    2410,
++   2411,
+    2411,
+    2411,
+    2411,
+    2411,
+    2411,
+@@ -1276,11 +1277,10 @@
+    2411,
+    2411,
+    2411,
+    2411,
+    2411,
+-   2431,
+    2542,
+    2542,
+    2542,
+    2542,
+    2542,
+
+ ❯ test/hydro/widths.test.ts:224:17
+    222|       expect([law[at - 1], law[at], Math.round(arcs[at] - arcs[at - 1]…
+    223|       const w = widthsOf(r.bodies[0]);
+    224|       expect(w).toEqual(eased(law, arcs));
+       |                 ^
+    225|       expect(w.slice(at)).toEqual(law.slice(at));
+    226|     }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > no river and no tributary widens in one step: the ten small fixtures, each with a tributary at +90°, and the 3 000 m relief, both cells
+AssertionError: expected [ 'relief-3000 default', …(2) ] to deeply equal [ 'relief-3000 default', …(2) ]
+
+- Expected
++ Received
+
+@@ -113,11 +113,11 @@
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+-     1080,
++     1000,
+      1349,
+      1349,
+      1352,
+      1354,
+      1354,
+@@ -217,11 +217,11 @@
+      1437,
+      1437,
+      1437,
+      1438,
+      1438,
+-     1499,
++     1438,
+      1678,
+      1678,
+      1691,
+      1691,
+      1691,
+@@ -385,11 +385,11 @@
+      1830,
+      1830,
+      1830,
+      1830,
+      1830,
+-     1900,
++     1830,
+      2036,
+      2036,
+      2036,
+      2036,
+      2064,
+@@ -493,11 +493,11 @@
+      2135,
+      2139,
+      2140,
+      2140,
+      2140,
+-     2328,
++     2140,
+      2543,
+      2543,
+      2543,
+      2543,
+      2544,
+@@ -785,17 +785,17 @@
+      2655,
+      2655,
+      2655,
+      2655,
+      2655,
++     2656,
+      2656,
+      2656,
+      2656,
+      2656,
+      2656,
+      2656,
+-     2685,
+      2770,
+      2770,
+      2770,
+      2770,
+      2770,
+
+ ❯ test/hydro/widths.test.ts:287:33
+    285|         if (shouldered(law, arcs)) before.shouldered += 1;
+    286|         const w = widthsOf(b);
+    287|         expect([name, b.id, w]).toEqual([name, b.id, eased(law, arcs)]…
+       |                                 ^
+    288|         expect([name, b.id, jumps(w, arcs), shouldered(w, arcs)]).toEq…
+    289|       });
+ ❯ test/hydro/widths.test.ts:280:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 11 passed (16)
+   Start at  10:52:21
+   Duration  4.72s (tests 67%, transform 28%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/mut/M4b.json
+restored m1

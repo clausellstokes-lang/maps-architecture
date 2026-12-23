@@ -1,0 +1,66 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 14ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 212ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 6462ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 4597ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 1864ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 10686ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 10677ms
+ ✓ |layout| test/pipeline/base/order.test.ts (2 tests) 12ms
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 4606ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 2405ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2199ms
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 138ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 20784ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 11107ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 9672ms
+ ✓ |layout| test/pipeline/base/watermask.test.ts (9 tests) 11455ms
+   ✓ the water mask by rows, on hand-built water (5)
+     ✓ equals it on star-shaped lakes with an island, every vertex on the half-cell lattice 1991ms
+   ✓ the water mask by rows, on the registered S1's water (4)
+     ✓ the river on plain ground, seed 1: the same array, no point located, one walk a face 1540ms
+     ✓ the river with an estuary, seed 2: the same array, no point located, one walk a face 1728ms
+     ✓ the river on rolling ground, seed 1: the same array, no point located, one walk a face 1909ms
+     ✓ the river and a tributary on hilly ground, seed 3: the same array, no point located, one walk a face 4213ms
+ ✓ |layout| test/infill/fabric/strips.test.ts (4 tests) 226ms
+ ✓ |layout| test/infill/fabric/width.test.ts (8 tests) 35ms
+ ✓ |layout| test/pipeline/base/run.test.ts (20 tests) 217920ms
+   ✓ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     ✓ flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 11029ms
+     ✓ river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 20508ms
+   ✓ two runs of the flat fixture and the river fixture at one seed give identical model digests (the item’s test) (3)
+     ✓ flat: equal roots, stage roots, level digests, records and reports 8844ms
+     ✓ river: equal roots, stage roots, level digests, records and reports 19094ms
+     ✓ the digest tells the fixtures and the seeds apart (a constant root would pass the equality above) 9367ms
+   ✓ the composition equals the items' own through S5 (M0-c-01 … M0-c-05) (1)
+     ✓ S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture 2965ms
+   ✓ the run option `rerolls` reaches the stage it names (C-0090) and no stage before it (1)
+     ✓ rerolls { S3: 1 } moves S3 on; { S5: 1 } moves S5 on and leaves S1 – S4 as they were 18179ms
+   ✓ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     ✓ river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 15550ms
+     ✓ the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and S6 seeds their deck ends in S4’s order 47760ms
+   ✓ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     ✓ river at seed 5: S4 builds bridge:8 on a through way, both deck ends seed S6 as bridgeheads; withholding S4’s bridges moves S6 and only S6 15779ms
+   ✓ S6's second half: pass 1 over the arena S6 left, from the run's records (C-0255 (12); C-0264 (5), (11)) (2)
+     ✓ flat: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 2152ms
+     ✓ river: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 11442ms
+   ✓ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     ✓ river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 25606ms
+   ✓ the river stage's F-WORK limit and report reach the run (C-0173 (8)) (2)
+     ✓ a hydro.cells limit below the grid coarsens it once: work_cut on S1’s record and an F-WORK ladder use on the town root’s water.river 8616ms
+   ✓ S1 (10) runs in the registered S1, after the water (C-0165 (5); C-0264 (11)) (1)
+     ✓ the resources cover the resource grid; on the river fixture the water's cells hold nothing and fish lie beside them; none on the flat 1016ms
+
+ Test Files  12 passed (12)
+      Tests  99 passed (99)
+   Start at  10:21:22
+   Duration  232.30s (tests 95%, import 3%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-e-02-s6/chain/related/chunk-14.json

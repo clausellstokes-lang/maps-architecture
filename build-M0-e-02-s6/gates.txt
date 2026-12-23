@@ -1,0 +1,15 @@
+`install --frozen-lockfile`, `build`, `lint` (its probe-red lines printed; run again over the finished documents) and `scan`
+(0 unreviewed): exit 0. NEAR, `packages/site/test/hydro` at full strength: 6 files, 96 / 96, seed 1223202602 (80 before the
+round). The scan tests (J812: `terrain/range`, `water/{hardening-s7,one-door,stage,slow-rings}`) at 1 000 runs: 5 files,
+85 / 85. RELATED@1000 over `strategy.ts`, `params.ts` and `index.ts`: 305 files in 26 chunks, 3 827 of 3 830, seed 1223202602.
+Its three reds, none of a test of this item:
+
+* `packages/site/test/water/mouths.test.ts`, the seam above.
+* `packages/layout/test/growth/s5ab/held.test.ts`, relief-60 `default` seed 13 at CITY: the seam M0-e-03 S7 declared, and this
+  round leaves its three values where S7 put them, though this town's river moves (by up to 5.24 m of width): `T3_SEED13`
+  82591.08012701783, `OUTLINE3_SEED13` 177, `WALL2_OUTSIDE_SEED13` 4, read alike on the tree before the round and after it.
+* `bench/test/site/summary.test.ts`'s canary, on the head's declared list (J772 (7)): the same digest `4c9647bf…` before the round
+  and after it; the river of relief-60 `coarse` seed 46 is one of the 61 that do not move.
+
+The last two were run again alone, at one worker and the same seed, on the tree before the round and on the round's sources.
+The landed records are written after this section, and `landed:verify` after them.

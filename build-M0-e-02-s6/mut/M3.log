@@ -1,0 +1,361 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-e-02-fix-s6/plat
+
+ ❯ |site| test/hydro/widths.test.ts (16 tests | 2 failed) 4090ms
+   ✓ easeWidths by hand (hardening round S6, Q281) (7)
+     ✓ one step on even spacing: the widths above it fall away by a quarter of the course, an eighth on each bank; everything from the step down stays 2ms
+     ✓ two steps, the lower one ending above the upper one’s own easing: both are eased, past the vertices between that need nothing 1ms
+     ✓ a lower step whose easing runs on above an upper one: the larger of the two holds at each vertex 0ms
+     ✓ uneven spacing: each vertex reads the course to the next 0ms
+     ✓ a profile without a step is returned as it is, in a new array; the input is never written 0ms
+     ✓ one vertex and two 0ms
+     ✓ each vertex is rounded to the centimetre, a half up, and the next one up reads the rounded width 0ms
+   ✓ easeWidths at random (hardening round S6, Q281) (1)
+     ✓ monotone profiles over random courses: never below the input nor falling downstream, the last width kept, each growth within a quarter of the course and half a centimetre — and the smallest such whole-centimetre profile 200ms
+   ❯ the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) (8)
+     ✓ the river of the 3 000 m relief, default cells: the law steps from 2822 to 5217 cm between two vertices 515 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 848ms
+     ✓ the same river, default cells: the ground is carved to the eased widths, cell for cell 25ms
+     × the same river with an estuary, default cells: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 710ms
+     ✓ the river of the 3 000 m relief, hydroCoarsen: the law steps from 2593 to 5217 cm between two vertices 388 cm apart; its widths are the law eased, vertex for vertex, and the end's stays 468ms
+     ✓ the same river, hydroCoarsen: the ground is carved to the eased widths, cell for cell 41ms
+     × the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there 549ms
+     ✓ a tributary by the same rule: basin, river 320°, tributary 50°, seed 1 — the law steps from 759 to 1 083 cm, the tributary joins, its widths are the law eased; so are the river’s 36ms
+     ✓ no river and no tributary widens in one step: the ten small fixtures, each with a tributary at +90°, and the 3 000 m relief, both cells 1201ms
+ ✓ |site| test/hydro/relief-bar.test.ts (9 tests) 51193ms
+   ✓ §13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margin, 60 m and 3 000 m relief (the exit bar) (9)
+     ✓ CITY: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1096ms
+     ✓ TOWN: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 348ms
+     ✓ METROPOLIS: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1412ms
+     ✓ CITY: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 7014ms
+     ✓ CITY with hydroCoarsen: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 5846ms
+     ✓ CITY: a river along a valley on its bearing (S1 (1)) reaches the core and leaves by the frame on the 60 m relief — full, every bar 5658ms
+     ✓ the switch changes only the cell size: the same request and seed give the same kinds of output on the coarser grid 2300ms
+     ✓ Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt's inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2) 20609ms
+     ✓ Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third's cause; its carve uses are the line's own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5) 6905ms
+ ✓ |site| test/hydro/river.test.ts (39 tests) 5412ms
+   ✓ F-RIVER and F-WORK: each M0 rung reached by a fixture and reported (§5.2; C-0085) (12)
+     ✓ re-trace at its limit (rung 2): when no halving of the offsets cures the course, the descent line itself is re-traced from the inlet and delivered if it fits — a gully (hardening round S2, Q123) 384ms
+   ✓ tributaries, by the same rule from secondary inlets (11)
+     ✓ a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4) 612ms
+     ✓ a joining tributary digs no pit in the river: both beds descend on the final raster, the tributary arrives at or above the river at the joined cell, the river carries the confluence on — valleyWithSide, river 90°, tributary 180° (hardening round S3, N-s2c-1) 433ms
+     ✓ no course’s channel lowers another course’s centreline: where a channel reaches the other course’s centreline cells, both beds still descend on the final raster and a joining tributary arrives at or above the receiving bed at the joined cell (hardening round S4, N-s3c-1) 598ms
+     ✓ a tributary received by another tributary arrives at or above that tributary’s bed at the joined cell; both tributaries’ beds descend on the final raster — eastward, river 160°, tributaries 250° and 70° (hardening round S4, N-s3c-2) 588ms
+ ✓ |site| test/hydro/pipeline.test.ts (16 tests) 2111ms
+   ✓ priorityFlood (§4.2 S1 (3)) (3)
+     ✓ equals the exact minimal depression-free surface on random grids (integers in, integers out) 394ms
+   ✓ resolveFlats and d8 (§2.3 Flats) (6)
+     ✓ every flat drains to its spill point through flatRank: rank falls strictly at equal height to a 0 that drains 968ms
+   ✓ accumulate (2)
+     ✓ each cell counts itself and every cell draining through it; the off-grid outlets carry every cell 635ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 774ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 727ms
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 463ms
+   ✓ baseRivers.rivers(bp, terrain, water, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; the water and the terrain arrays alike 332ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > the same river with an estuary, default cells: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there
+AssertionError: expected [ 1000, 1000, 1000, 1000, …(1140) ] to deeply equal [ 1000, 1000, 1000, 1000, …(1140) ]
+
+- Expected
++ Received
+
+@@ -1010,69 +1010,69 @@
+    2815,
+    2815,
+    2815,
+    2815,
+    2815,
+-   2815,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2816,
+-   2819,
+-   2819,
+-   2819,
+-   2846,
+-   2893,
+-   2940,
+-   2987,
+-   3037,
+-   3089,
+-   3136,
+-   3178,
+-   3218,
++   2880,
++   2972,
++   3065,
++   3160,
+    3256,
+-   3292,
+-   3328,
+-   3366,
+-   3405,
+-   3446,
+-   3484,
+-   3522,
+-   3559,
+-   3604,
+-   3751,
+-   3899,
+-   4047,
+-   4203,
+-   4364,
+-   4532,
+-   4705,
+-   4886,
+-   5074,
+-   5270,
+-   5473,
+-   5666,
+-   5852,
+-   6030,
+-   6200,
+-   6361,
+-   6517,
+-   6668,
+-   6817,
+-   6964,
+-   7120,
+-   7288,
+-   7479,
+-   7692,
+-   7935,
+-   8209,
++   3355,
++   3456,
++   3560,
++   3668,
++   3780,
++   3897,
++   4019,
++   4136,
++   4249,
++   4360,
++   4470,
++   4581,
++   4694,
++   4811,
++   4932,
++   5043,
++   5144,
++   5238,
++   5327,
++   5413,
++   5499,
++   5588,
++   5682,
++   5774,
++   5864,
++   5953,
++   6041,
++   6128,
++   6214,
++   6299,
++   6383,
++   6470,
++   6559,
++   6650,
++   6743,
++   6838,
++   6936,
++   7036,
++   7138,
++   7234,
++   7325,
++   7411,
++   7492,
++   7568,
++   7641,
++   7711,
++   7779,
++   7846,
++   7916,
++   7991,
++   8075,
++   8168,
++   8272,
++   8388,
+    8517,
+    8607,
+    8685,
+    8756,
+    8825,
+@@ -1115,11 +1115,11 @@
+    11573,
+    11645,
+    11718,
+    11793,
+    11869,
+-   11945,
++   11954,
+    12053,
+    12132,
+    12208,
+    12281,
+    12350,
+
+ ❯ test/hydro/widths.test.ts:253:31
+    251|       const at = stepAt(law);
+    252|       expect(Math.round((total - arcs[at]) / 100)).toBe(coarse ? 242 :…
+    253|       expect(widthsOf(mouth)).toEqual(widthsOf(plain).map((w, v) => Ma…
+       |                               ^
+    254|     }, HEAVY);
+    255|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |site| test/hydro/widths.test.ts > the eased widths of whole runs (hardening round S6, Q281; refines C-0173 (7)) > the same river with an estuary, hydroCoarsen: the step lies in the last 400 m, and every width is the eased one times the estuary's factor there
+AssertionError: expected [ 1000, 1000, 1000, 1000, …(1564) ] to deeply equal [ 1000, 1000, 1000, 1000, …(1564) ]
+
+- Expected
++ Received
+
+@@ -1452,58 +1452,58 @@
+    2583,
+    2583,
+    2583,
+    2583,
+    2583,
+-   2583,
+-   2584,
+-   2584,
+-   2584,
+-   2584,
+-   2584,
+-   2584,
+-   2584,
+-   2584,
+-   2586,
+-   2588,
+-   2588,
+-   2588,
+-   2588,
+-   2612,
+-   2669,
+-   2726,
+-   2785,
+-   2839,
+-   2890,
+-   2939,
+-   2985,
+-   3029,
+-   3069,
+-   3120,
+-   3267,
+-   3417,
+-   3569,
+-   3725,
+-   3886,
+-   4053,
+-   4227,
+-   4411,
+-   4605,
+-   4808,
+-   5020,
+-   5243,
+-   5477,
+-   5722,
+-   5979,
++   2619,
++   2727,
++   2827,
++   2924,
++   3022,
++   3126,
++   3240,
++   3367,
++   3509,
++   3668,
++   3823,
++   3976,
++   4126,
++   4274,
++   4421,
++   4567,
++   4713,
++   4859,
++   4998,
++   5130,
++   5256,
++   5375,
++   5487,
++   5592,
++   5691,
++   5783,
++   5875,
++   5967,
++   6059,
++   6153,
+    6249,
+-   6531,
+-   6807,
+-   7077,
+-   7340,
+-   7594,
+-   7841,
+-   8079,
++   6347,
++   6449,
++   6555,
++   6664,
++   6776,
++   6891,
++   7010,
++   7132,
++   7258,
++   7388,
++   7521,
++   7649,
++   7772,
++   7890,
++   8002,
++   8109,
++   8211,
+    8308,
+    8380,
+    8451,
+    8522,
+    8593,
+@@ -1539,12 +1539,12 @@
+    11235,
+    11319,
+    11401,
+    11482,
+    11562,
+-   11641,
+-   11719,
++   11656,
++   11756,
+    11856,
+    11935,
+    12014,
+    12094,
+    12174,
+
+ ❯ test/hydro/widths.test.ts:253:31
+    251|       const at = stepAt(law);
+    252|       expect(Math.round((total - arcs[at]) / 100)).toBe(coarse ? 242 :…
+    253|       expect(widthsOf(mouth)).toEqual(widthsOf(plain).map((w, v) => Ma…
+       |                               ^
+    254|     }, HEAVY);
+    255|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 94 passed (96)
+   Start at  09:02:16
+   Duration  68.90s (tests 94%, transform 3%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-e-02-s6/mut/M3.json

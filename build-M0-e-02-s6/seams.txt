@@ -1,0 +1,3 @@
+| test | cause | before | after |
+|---|---|---|---|
+| `packages/site/test/water/mouths.test.ts` 'a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 …' (M0-e-03 S7's) | the river's and the tributary's eased widths; the case is still the one the title names (a vertex within the weld's reach, `fallbacks` `meets an earlier body` alone) | 48 points, digest `d5ac166a47fd…` | 49 points, digest `06e2916be872…` |

@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/parity/ngfaces.test.ts (9 tests) 16ms
+ ✓ |testkit| test/parity/check.test.ts (16 tests) 40ms
+ ✓ |testkit| test/parity/metrics.test.ts (27 tests) 321ms
+ ✓ |testkit| test/parity/parity.test.ts (35 tests) 46ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 4051ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 319ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 3238ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 2869ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 895ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 716ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 529ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 481ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 5544ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2701ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1032ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1809ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 13435ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 374ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1485ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2062ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1271ms
+     ✓ a permutation divergence is caught on every sampled input 1213ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 2538ms
+     ✓ kerb (kerb planted) 1113ms
+     ✓ query (query planted) 348ms
+     ✓ encodeArena (encodeArena planted) 415ms
+     ✓ tileRings (tileRings planted) 364ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 165ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 344ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 12330ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 493ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 1487ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 10348ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 34526ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/no-input-offsetface-empty 1046ms
+     ✓ limit/cap-rebuild-threshold 29784ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 499ms
+
+ Test Files  12 passed (12)
+      Tests  304 passed (304)
+   Start at  12:31:51
+   Duration  37.96s (tests 86%, transform 9%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/related/chunk-024.json

@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |bench| test/tiers/status.test.ts (18 tests) 94ms
+ ✓ |bench| test/timing-phase/groups.test.ts (15 tests) 60ms
+ ✓ |bench| test/timing-phase/rules.test.ts (21 tests) 91ms
+ ✓ |bench| test/timing-phase/tiers.test.ts (17 tests) 43ms
+bundle.test: built the production bundle in 723 ms (16629478 bytes); its --list ran in 327 ms
+ ✓ |bench| test/timing-phase/bundle.test.ts (13 tests) 1194ms
+   ✓ (a) the production bundle: built by the recipe, its --list answers production (RL10 (a); Q8: no bar runs) (1)
+     ✓ builds with no error, no __name and the flag defined; 'node <bundle> --list' from outside plat/ exits 0 with the thirteen ids and its build line 'production' 1143ms
+script.test: the live table's other named processes (listed, not judged): the real detector: process: MainThread (pid 841) at ≥ 10 % CPU; process: MainThread (pid 848) at ≥ 10 % CPU; the second table: process: MainThread (pid 841) at ≥ 10 % CPU; process: MainThread (pid 848) at ≥ 10 % CPU
+ ✓ |bench| test/timing-phase/script.test.ts (22 tests) 278ms
+wiring.test: the gate table's Chromium bundle (production option): {"build":"production","from":"the Chromium worker's bundle (M0-d-06's buildCrossHostBundles with { production: true }, C-0466), scanned","debugFlagLeft":false,"keepNames":0}, 1877473 bytes
+ ✓ |bench| test/timing-phase/wiring.test.ts (9 tests) 789ms
+   ✓ the Chromium leg's stage table (C-0082): the gates' calls, bundled for the browser by M0-d-06's bundler (3)
+     ✓ the table bundles for the node and browser legs (esbuild only; no browser is launched) 361ms
+     ✓ the timing phase's Chromium bundle (bundleCache: M0-d-06's production option, C-0466) scans production: the free flag gone, no __name 396ms
+ ✓ |bench| test/worklimits/fit.test.ts (47 tests) 1366ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 8ms
+ ✓ |layout| test/backbone/commit.test.ts (13 tests) 1738ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1555ms
+ ✓ |layout| test/backbone/frame.test.ts (6 tests) 4326ms
+   ✓ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     ✓ 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 869ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 2006ms
+     ✓ 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 324ms
+     ✓ 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 387ms
+     ✓ 22: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 385ms
+     ✓ 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 353ms
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 22400ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4126ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1021ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3412ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1072ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3253ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 1068ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3289ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1432ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 3454ms
+
+ Test Files  12 passed (12)
+      Tests  221 passed (221)
+   Start at  11:43:03
+   Duration  29.42s (tests 66%, transform 23%, import 10%, setup 1%)
+
+  Transform  |bench| transforming modules took 7.94s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-e-02/s6/chain/related/chunk-007.json
