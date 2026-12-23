@@ -1,0 +1,5 @@
+  new flat 3: districts 24 refused [] | blocks 1334 {'stop': 1333, 'court': 1} med 1566 m2 | over 7000: 1, 0.7 ha, largest 7377 | no road within 15 m 0 | uncut 1: [(1634, 'ribbon', (-1423, 672))] | residue 0.22 ha built 229 ha | S8 1.9 min
+  new flat 5: districts 25 refused [] | blocks 1445 {'stop': 1442, 'court': 3} med 1491 m2 | over 7000: 0, 0.0 ha, largest 5491 | no road within 15 m 0 | uncut 0: [] | residue 0.81 ha built 231 ha | S8 2.1 min
+  new river 9: districts 22 refused [] | blocks 1175 {'stop': 1171, 'court': 4, 'empty': 1} med 1627 m2 | over 7000: 0, 0.0 ha, largest 6215 | no road within 15 m 0 | uncut 0: [] | residue 0.74 ha built 208 ha | S8 1.7 min
+  new relief-60 4: districts 22 refused [] | blocks 1332 {'stop': 1324, 'unresolved': 1, 'court': 8} med 1422 m2 | over 7000: 0, 0.0 ha, largest 6166 | no road within 15 m 0 | uncut 1: [(14855, 'beside a wall', (-518, 781))] | residue 1.41 ha built 207 ha | S8 2.1 min
+new {'n': 4, 'b': 5286, 'big': 1, 'bigha': 0.7, 'noroad': 0, 'uncut': 2, 'uncutha': 1.6, 'ref': 0, 'worst': (7377, 'flat 3')} minutes a town 2.2
