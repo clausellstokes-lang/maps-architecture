@@ -6,7 +6,7 @@
 // fixtures), each in several allocation orders, with repeated pairs and in any listing order. Its size is PLAT_FUZZ_RUNS
 // (10⁴ unset).
 import fc from 'fast-check';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   addRole,
   compareVertices,
@@ -27,6 +27,11 @@ import { buildArena, dressQuarters, LAKE, permutation, QUARTERS, rng, type Arena
 import { runSequence, SEQUENCES } from './fixtures.js';
 import { ALONG_MIX, DEFAULT_MIX, randomBatch, type Live } from './fuzzgen.js';
 import { framed, seeded, spec } from './support.js';
+
+/** The property's parameters, `extra` over them: its seed (`seeded`: PLAT_FUZZ_SEED's, else the name's own). */
+function pairSubsetParams(extra: { numRuns?: number } = {}): { seed: number; numRuns?: number } {
+  return { ...seeded('tx/chains: pair subsets'), ...extra };
+}
 
 /**
  * The reference: the runs a set of edge pairs forms, in `resolve`'s order (C-0146 (5)) — the transaction's walk, verbatim:
@@ -210,7 +215,7 @@ describe('T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction\'s walk (C-01
           else seen.loop++;
         }
       }),
-      { ...seeded('tx/chains: pair subsets'), ...extra },
+      pairSubsetParams(extra),
     );
     return seen;
   };
@@ -224,6 +229,15 @@ describe('T-tx-new-1: runsOfPairs ≡ edgeRuns ≡ the transaction\'s walk (C-01
   }, 600_000);
 
   it('L10: the property is seeded — two runs draw the same cases (a tally read off a run is the run\'s, not noise)', () => {
+    // The parameters themselves: the run's setup seeds every property that has no seed, so two runs alike prove nothing alone.
+    try {
+      vi.stubEnv('PLAT_FUZZ_SEED', '');
+      expect(pairSubsetParams()).toEqual({ seed: 656_881_049 });
+      vi.stubEnv('PLAT_FUZZ_SEED', '1595');
+      expect(pairSubsetParams()).toEqual({ seed: 1595 });
+    } finally {
+      vi.unstubAllEnvs();
+    }
     expect(subsets({ numRuns: 200 })).toEqual(subsets({ numRuns: 200 }));
   }, 120_000);
 });

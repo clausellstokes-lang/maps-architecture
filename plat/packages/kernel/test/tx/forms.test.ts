@@ -9,7 +9,7 @@ import { insertChain } from '../../src/insert/index.js';
 import { insertTx } from '../../src/insert/classes.js';
 import { isOpenTx } from '../../src/tx/state.js';
 import { setHalfEdgesNext } from '../../src/arena/write.js';
-import type { KernelError } from '../../src/num/index.js';
+import type { KernelError, KernelResult } from '../../src/num/index.js';
 import { clearFiner, kernelOp, opInsertChain, opRemoveEdges, removeEdges, retypeEdges, setOwner, tx, type Overlay } from '../../src/tx/index.js';
 import type { Polygon } from '../../src/types/index.js';
 import { between, bits, commit, declared, framed, healthy, lin, must, pt, spec, state } from './support.js';
@@ -239,7 +239,7 @@ function staleOverlay(how: 'committed' | 'rejected' | 'threw' | 'noop'): { p: Re
   const p = framed();
   commit(p, 1, (o) => insertChain(o, [pt(0, 2000), pt(4000, 2000)], [{ role: 'way', entity: 'way:1' }], 'mandatory'));
   let kept: Overlay | null = null;
-  const run = (): unknown => tx(p, spec(1), (o) => {
+  const run = (): unknown => tx(p, spec(1), (o): KernelResult<null> => {
     kept = o;
     if (how === 'noop') return { ok: true as const, value: null, warnings: [] };
     must(insertChain(o, [pt(2000, 0), pt(2000, 4000)], [{ role: 'way', entity: 'way:2' }], 'mandatory'));

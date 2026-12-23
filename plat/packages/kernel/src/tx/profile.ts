@@ -86,6 +86,18 @@ export function cutKnot<T extends ProfileValue>(line: KnotLine<T>, s: number): T
 }
 
 /**
+ * The knots standing on one join vertex, in chain order (each side's, the entering side's first): equal neighbours are one,
+ * and of more than two — a cut at a step of two ordinals copied the step to both sides — the first and the last stay, since
+ * the profile reads the first up to the vertex and the last from it, and samples identically without the others.
+ */
+export function jointKnots<K extends { readonly value: ProfileValue }>(knots: readonly K[]): K[] {
+  const one = knots.filter((k, i) => i === 0 || !sameValue(knots[i - 1].value, k.value));
+  if (one.length <= 2) return one;
+  const last = one[one.length - 1];
+  return sameValue(one[0].value, last.value) ? [one[0]] : [one[0], last];
+}
+
+/**
  * The knots of a join (§2.2 rule 5, J-K23): `a`'s knots, then `b`'s shifted by `a`'s length, in chain order; at the join
  * vertex (position `a.length`) two equal knots become one, and a knot there drops only where the joined profile samples
  * identically without it — its value within 1e-9 cm of the interpolation between its neighbouring knots (`linear`,
@@ -99,8 +111,7 @@ export function joinProfiles<T extends ProfileValue>(a: KnotLine<T>, b: KnotLine
   const before = a.knots.filter((k) => k.pos < at);
   const after = b.knots.filter((k) => k.pos > 0).map((k) => ({ pos: k.pos + at, value: k.value, ordinal: k.ordinal }));
   const atJoin: ProfileKnot<T>[] = [...a.knots.filter((k) => k.pos >= at), ...b.knots.filter((k) => k.pos <= 0).map((k) => ({ pos: at, value: k.value, ordinal: k.ordinal }))];
-  const joint: ProfileKnot<T>[] = [];
-  for (const k of atJoin) if (joint.length === 0 || !sameValue(joint[joint.length - 1].value, k.value)) joint.push({ pos: at, value: k.value, ordinal: k.ordinal });
+  const joint: ProfileKnot<T>[] = jointKnots(atJoin).map((k) => ({ pos: at, value: k.value, ordinal: k.ordinal }));
   let keep = joint;
   if (joint.length === 1) {
     const v = joint[0].value;

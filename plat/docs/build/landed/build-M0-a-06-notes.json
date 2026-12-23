@@ -1,28 +1,28 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-a-06-notes",
-  "lane": "build/M0-a-06-fix-s10",
-  "lanes": ["build/M0-a-06-consolidate-1", "build/M0-a-06-fix-s6", "build/M0-a-06-fix-s7", "build/M0-a-06-fix-s8", "build/M0-a-06-fix-s9", "build/M0-a-06-fix-s10"],
+  "lane": "build/M0-a-06-fix-s11",
+  "lanes": ["build/M0-a-06-consolidate-1", "build/M0-a-06-fix-s6", "build/M0-a-06-fix-s7", "build/M0-a-06-fix-s8", "build/M0-a-06-fix-s9", "build/M0-a-06-fix-s10", "build/M0-a-06-fix-s11"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-22T21:41:27.923Z",
+  "date": "2026-12-23T03:27:40.945Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-a-06-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-a-06-notes.md", "status": "created", "sha256": "d7c020c70f589d78adef49307aa7aa76700a659fa8ae93cc89de41c16591885f", "size": 243131 }
+    { "path": "plat/docs/build/checks/M0-a-06-notes.md", "status": "created", "sha256": "e6944fb8087e90a058498ad9158375ceeb7a6435cc7fd2483e504703ea0d17d3", "size": 261823 }
   ],
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0503", "L-0514", "L-0554", "L-0742", "L-0794", "L-0911", "L-0912"],
-      "lines": ["ba6dfb3f8adc8585", "6333690c2ec778e8", "da609cb69ee68786", "ffcb305fd633b104", "04b4ff1f0841bf79", "692a4ea1bd29616d", "7328936f6c4970f6"],
+      "ids": ["L-0503", "L-0514", "L-0554", "L-0742", "L-0794", "L-0911", "L-0912", "L-0917", "L-0918"],
+      "lines": ["ba6dfb3f8adc8585", "6333690c2ec778e8", "da609cb69ee68786", "ffcb305fd633b104", "04b4ff1f0841bf79", "692a4ea1bd29616d", "7328936f6c4970f6", "cd547cea5b7b5e9e", "4edf98986d537625"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0350", "C-0356", "C-0372", "C-0465", "C-0488", "C-0538"],
-      "lines": ["2e7b1e7046d41d78", "3f55293adef42548", "8b62a36f17857cad", "7f7a1e010ffe3b08", "2b48b26dfdd8a67e", "bc70bd0c9f556850"],
+      "ids": ["C-0350", "C-0356", "C-0372", "C-0465", "C-0488", "C-0538", "C-0545"],
+      "lines": ["2e7b1e7046d41d78", "3f55293adef42548", "8b62a36f17857cad", "7f7a1e010ffe3b08", "2b48b26dfdd8a67e", "bc70bd0c9f556850", "bd43e7ca6db41330"],
       "removed": []
     }
   ]
