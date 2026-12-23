@@ -22,6 +22,12 @@
    "why": "'By name' names nothing; three places in two items must agree."
   },
   {
+   "place": "lines[3].required_change",
+   "old": "PINS: one crossing more in stage 2",
+   "new": "ANOTHER ITEM'S PROMISE CHANGES WITH IT: testkit/src/edge/rows.ts, EP-04/S5b (M0-x-06), 'the stream not drawn' where no pick is owed; the session's patch seams-3 makes it 'the one block, no more and no less', in the same commit. PINS: one crossing more in stage 2",
+   "why": "Red on the joint tree, 0 draws demanded, 11 520 taken."
+  },
+  {
    "place": "lines[4].required_change",
    "old": "`traceStep` calls `layCourse` with the stage's edge and the streets at `boundaryCrossings` of that edge,",
    "new": "`traceStep` calls `layCourse` with the stage's edge, the streets at `boundaryCrossings` of that edge (each with its road's line for at least 150 m to either side: a gate may move 120 m), every standing way whole, `waterRings`, the core (the plaza's ring AND the wall before), `heightAt`, `arenaVertices`, the band and the five numbers of walls.json, and `frame` (the map's border with the outer strip's width: without it a wall can leave the map, s10.json's first finding),",
@@ -78,6 +84,10 @@
   {
    "grade": "should",
    "text": "LINE 5 leaves three things to guess: which crossings traceStage is given, how the gate plan gets out of the open batch, and layCourse's inputs for a later wall."
+  },
+  {
+   "grade": "should",
+   "text": "LINE 4's block of draws, taken also when no pick is wanted, breaks a stated promise of another item: testkit's EP-04/S5b (M0-x-06) demands 0 draws there and finds 11 520, ten seeds of ten. No entry names it; it is re-stated in seams-3."
   },
   {
    "grade": "note",

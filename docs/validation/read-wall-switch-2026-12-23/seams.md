@@ -26,11 +26,13 @@ M0-c-04 S9's text says that IT takes 'reoffset' out of mainRoads.ts and `costFie
 ## seams-3, with M0-c-04 S9
 The top-up hands on the reach the stage's boundary carries. **It needs two names that M0-c-04 S9 leaves open:** `spanReachCm` as an option of `stageBoundary` AND as a field of `StageBoundary`. Test: growth/s5cd/reach.test.ts, on the joint tree green with the line, red without.
 
+**EP-04/S5b** (testkit/src/edge/rows.ts, M0-x-06) demands today that a stage with no new road owed does not draw from its stream; M0-c-04 S9 LINE 4 makes every call draw its block of 11 520. The row now asks for exactly that block. Ten of ten seeds red before, green after, on the joint tree.
+
 ## Tried on the joint tree
 FR's D on this base, its commit made to COPY the slice and hand the moved one back, base.ts reading `commit.slice`, the map's border as a law: flat 1 and 2, river 2 and 3, relief-3000 7 build; every first main gate stands on both its ways (7 of 7 in each), every later gate on its way, no street off a gate. With base.ts handing on the old slice, flat 1 builds WITHOUT A REFUSAL and 7 of 7 first gates miss their outward road. relief-60 5 and 13 were built before the border law only.
 
 ## Not in the patch, and owed
-- New seeds for tests that hold named towns (red on the joint tree): testkit ladders cut/antenna, growth/re-propose, route/another-site, route/slope, route/unserved, work/route-s4, plain.test.ts's list; testkit edge/repins.test.ts 'cell/bridge x frame at 22' (no bridge there any more); pipeline/base/run.test.ts lines 151, 251, 379, 425, 549. They depend on the final towns.
+- New seeds for tests that hold named towns (red on the joint tree): testkit ladders cut/antenna, growth/re-propose, route/another-site, route/slope, route/unserved, work/route-s4, plain.test.ts's list; testkit edge/repins.test.ts 'cell/bridge x frame at 22' (no bridge there any more); testkit test/layout: districts/collinear-chain.test.ts (3) and growth-s5cd/intermediates.test.ts (4), which count things on named seeds; pipeline/base/run.test.ts lines 151, 251, 379, 425, 549. They depend on the final towns.
 - docs/build/summaries/M0-x-05.json still holds the 'reoffset' row: it is a run's output, to be made anew.
 - docs/ARCHITECTURE.md's sentences (FQ's README section 8).
 - (testkit's baselines/denylist-allow.json is IN seams-1: seven words of the new case; `pnpm scan` reads 0 unreviewed after each piece.)
