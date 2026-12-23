@@ -3,7 +3,7 @@
 The managing session's five points of 05:00Z. Everything here is measured on the prototype of the accepted entries (edge rounded at 150 m, picks by bearing, wide starts), CITY, 76 towns: flat 23, river 23,
 relief-60 15, relief-3000 15. BEFORE is that prototype, AFTER the same with C's rules. The trace is today's; where that matters a third column has it without its pull, which stands in for child FQ's line.
 
-**The entries:** `spec-M0-c-01-S10.json` (two lines: the radius; the turn-backs), LINE 6 of `spec-M0-c-04-S9.json` (a later road parts out in the open), and `spec-M0-c-03-S7.json`, one small line (a road that ends less than 1 m from the map's edge, an old fault the new courses make
+**The entries:** `spec-M0-c-01-S10.json` (two lines: the radius; the turn-backs), LINE 6 of `spec-M0-c-04-S9.json` (a later road parts out in the open), and `spec-M0-c-03-S7.json`, two small lines (LINE 2, added with subject D: a road S4 solves again keeps its own end; LINE 1: a road that ends less than 1 m from the map's edge, an old fault the new courses make
 more frequent: 6 of 499 road ends today, 25 of 542 after).
 **The courses are not M0-c-03's, against what was asked, and this is why:** S4 commits S3's routes as they stand; the strips are cut along S3's corridors before S4 runs. A course repaired in S4 leaves its corridor. The repair has to be in siting/.
 
@@ -56,7 +56,7 @@ Within 5 degrees of an axis, stage-1 roads. An even spread gives 5.6 % for east-
 | relief-60 | 107 / 114 | 55 / **7** | 30 / **9** | 6 each | 21 / 1 |
 | relief-3000 | 113 / 174 | 16 / 12 | 18 / 11 | 6 to 10 | 27 / 65: they wind |
 
-The river's 18 and 16 are still twice the even share: where a radius is dear (the river lies across it) the old course stays.
+The river's 18 and 16 are still twice the even share. CORRECTED (subject D): I wrote that the radius is too dear there. It is S4: where a road's bridge approach is too tight, S4 solves the road again to the frame's nearest side. M0-c-03 S7 LINE 2 cures it.
 **A floor of 500 m.** The first form refused 5 of 30 flat towns on the 240 ha frame, all in S5's second wall: the town fills 92 % of that frame and a road into its corner draws the land there. A road now keeps the nearest side where less than 500 m of
 open ground lies beyond its pick. With the floor none of 30 is refused at 240 ha, nor any of 15 at 300 and 15 at 400 ha (before: none of 15 and 15).
 
