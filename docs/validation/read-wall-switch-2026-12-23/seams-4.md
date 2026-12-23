@@ -18,3 +18,24 @@ Base 5a0b6558; `seams-4a.diff` also applies on seams-1.
 **Which key.** The fixture's own, `entityKey(seedKey(seed), [0, 0], GROUND_KEY)`, in a run too: `baseSite` takes the fixture's land. So a bare fixture and a run of one seed have the same walls, and a re-roll of a stage does not change them.
 
 **No map moves.** Three small flat and three small river towns, S1 to S6: equal arena digests before and after. `tables.hash` moves.
+
+## (b) the switch: `seams-4b.diff`, base c35e6d36
+
+`rings` absent now reads 'drawn'. `{ walls: 2, growth: 1.6 }` gives the land of the old row to the last bit at every size a test uses (3, 6, 12, 20, 30, 40, 50, 60, 90, 160, 220 ha), so a test that asks for it keeps its old town.
+
+| file | what it needs | item |
+|---|---|---|
+| src/fixtures/flat.ts, test/siting/{rings,fixture,levelset,field}.test.ts | the default; four tests read the town's own land and gates in place of 137.5 ha and seven | M0-c-01 |
+| src/pipeline/base.ts (a comment), test/pipeline/base/run.test.ts | the test size: at 30 ha a smaller first wall grows no side street | M0-x-04 |
+| test/growth/s5ab/{sitefix.ts, growth, held-unit, boundary}.test.ts | a second wall, a third stage, refusals found at the second wall (site, held, held-coarse, q173 read sitefix.ts) | M0-c-04 |
+| test/growth/s5cd/{support.ts, through.ts, capacity, prune, trim}.test.ts | a third stage | M0-c-05 |
+| test/enceinte/{bend, commit, corridor, strips, q173sites, s5seeds, s3seeds}.test.ts | stage 2's strips and water gates; refusals found on first walls of 0.55; a town that overfills its frame | M0-c-02 |
+| testkit src/edge/{chain,rows}.ts | the matrix' frames plant at stages 2 and 3; on 6 ha a growth of 5 leaves 1.2 ha | M0-x-06 |
+| testkit src/ladders/support.ts | rungs forced at stage 3 | M0-x-05 |
+| bench src/fusion/runs.ts, src/determinism/spike.ts | comments | the two benches |
+
+**Places the option does not reach**
+- the command lines of bench (`--frame-ha`, `--walled-ha`: fusion, fusion-ng, profile) and the size file of bench/src/determinism/stages.ts: they take the drawn rings, as a town does. A probe on the old land needs a new flag.
+- the edge matrix and the ladders no longer see a drawn town, by the choice above; runBase on the plain blueprints does.
+
+**One rule that is wrong with a small first wall, not mended.** S5d's stand-in prosperity (C-0034: 1 - d / R, R the reach of stage 1's edge; `stageOneReach`) is 0 beyond R. With a growth of 2 to 5 most of stage 2 has the value 0, so its cut points do not split it by the household shares (flat 1, growth 2.08: 48 ha of built land off, where one face, 17 ha, is allowed). bench/src/fusion/runs.ts reads the same reach for S8's bands. Cure: R the reach of the last stage's edge. Inside the first wall the order of the values stays, so its bands stay. It touches C-0034 and moves the bench, so it is not in this patch.

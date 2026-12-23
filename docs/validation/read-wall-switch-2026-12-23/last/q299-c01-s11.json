@@ -1,0 +1,14 @@
+[
+ {
+  "place": "lines[2].required_change",
+  "old": "a course that comes within 60 m (`gateLaw.joinM`, a new cell of walls.json) of a node of an earlier outward course, and reaches that node by one or two lattice steps that are open and touch no street inside, ends its own way there and goes on as the earlier one to the frame; of several nodes the farthest along the earlier course. The rule is the last of this line's.",
+  "new": "a course whose node stands within 60 m (`gateLaw.joinM`, laid in walls.json with M0-c-01 S10's seam) of a node of an earlier outward course, and is that node or reaches it by one or two open lattice steps (the node between, where there is one, outside the edge and on no street inside, its own among them; of several the lowest direction), ends its own way there and goes on as the earlier one to the frame. Walked outward the FIRST such node counts; of several earlier courses the one of the lowest ordinal, and on it of several nodes the farthest along. One join a course. From there on it takes the earlier one's nodes and with them the middle nodes of its long steps; its gate keeps its own `bearingCdeg`, though the road's end is now the other's. The rule is the last of this line's.",
+  "why": "What the trial does and the text leaves open: a road that crosses the other at one node (nought steps) is joined too; which course wins; that it happens once; that the node between may not lie inside the edge, or the street crosses it twice (S10: once, at its gate); what becomes of the bearing, which gates and destinations carry."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "one that crosses twice outside parts once;",
+  "new": "one that crosses twice outside parts once; IN THE LAND: a made pair that comes within 50 m of one another 600 m beyond the gates has the same nodes from there to the frame (red without the rule), a pair that stays 80 m apart keeps two roads, a pair within 60 m only over the first four nodes beyond the gates keeps two unless it comes near again, and a pair with water between the two is not joined; every course still crosses the edge once, at its gate;",
+  "why": "The rule has two mutants and no pin: neither would die. The second wall's gates cannot be the pin here, for later walls are not judged in this round."
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "place": "lines[0].required_change",
+  "old": "pipeline/base.ts's soft check (`landLeftUnder`) then passes them by itself, for it counts only faces with no owner or S1's.",
+  "new": "pipeline/base.ts's soft check (`landLeftUnder`) then passes them by itself, for it counts only faces with no owner or S1's. A SEAM for the session, in bench/src/site/receipts.ts (M0-e-06): its containment counts a sample inside the perimeter on the hinterland's id as not contained; on a ribbon town the scraps' faces are taken out of the samples, or a sample that falls on one turns the bar red.",
+  "why": "My own edit of 10:13Z gave the scraps the hinterland's id and overlooked this reader."
+ }
+]

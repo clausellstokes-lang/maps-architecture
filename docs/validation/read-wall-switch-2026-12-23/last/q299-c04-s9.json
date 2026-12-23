@@ -1,0 +1,20 @@
+[
+ {
+  "place": "lines[2].required_change",
+  "old": "in a walled stage no pick and no re-draw is taken whose point on the edge lies within 100 m (`gateLaw.apartM`, M0-c-01 S10 LINE 1) of a crossing of an older road or of a gate this stage has laid, in the first pass or the second; it is passed over like a candidate whose edge another road has taken, and does not count as a re-draw. A pick left without one is `unserved` with the reason `twin`, and the wall is one gate short by name.",
+  "new": "in a walled stage no pick and no re-draw is taken whose point on the edge lies at most 100 m (`gateLaw.apartM`, M0-c-01 S10 LINE 1), in a straight line, from a crossing of an older road or from a gate this stage has laid, neither while candidates outside the floor are tried nor when those inside it are. It is asked in `courses`, where a pick's candidates are tried one after another, the pick itself the first; `spawnPrimaries` does not ask it. Such a candidate is passed over like one whose edge another road has taken, and does not count as a re-draw. A pick of whose candidates none was routed, and at least one passed over for this, is `unserved` with a new `why`, 'twin' (`Unserved.why` gains it; no `faults`); one that was routed and failed keeps the reason of its first failure, as today. The wall is then one gate short, by name.",
+  "why": "Three things a builder would guess: where the question is asked (in `spawnPrimaries` the pick would be `short`, not `unserved`); what 'reason' is, for `Unserved` has a closed list `why` and a list `faults` (the trial writes 'invalid' with a fault 'twin'); and which reason wins when some candidates were routed and failed. 'At most', as in S10."
+ },
+ {
+  "place": "lines[2].required_change",
+  "old": "the hill of 200 m, seed 3, and relief-60 CITY 9: no two gates of the second wall nearer than 60 m (red without the rule: 19 and 38 m).",
+  "new": "with `rings: 'drawn'`, the hill of 200 m, seed 3 (M0-e-06's relief-3000 fixture with `heightM` 200), and relief-60 CITY 9: no two gates of the second wall nearer than 60 m (red without the rule: 19 and 38 m); checks.ts gains it for every walled stage: no gate this stage laid stands at most `gateLaw.apartM` from another gate or crossing on the stage's edge.",
+  "why": "Measured with the drawn rings (growth 4.03 and 4.46); on the old shares nobody knows. The hill's fixture is named nowhere. And without checks.ts the rule is held on two towns only."
+ },
+ {
+  "place": "lines[4].line",
+  "old": "THE CALL'S FORM IS CHILD FQ'S AND WAS STILL A PROTOTYPE WHEN THIS WAS WRITTEN: the session reads this line against M0-c-02 S10's entry before the round is bound.",
+  "new": "THE FUNCTION STANDS (enceinte/course.ts, M0-c-02 S9), AND ITS FIRST CALL IS BUILT: `traceWithStrips` of M0-c-02 S10, the round before this one, for stage 1. This line makes the same call for the later stages; where a name or a form below differs from that call in the tree, the tree's stands and the difference is reported.",
+  "why": "The line was held against round-c02-s10.json LINE 3: the inputs (edge, streets with 150 m of line, ways whole, water rings, core, height, arena vertices, frame, band and the five numbers), `laid`, `partsOfBatch`, the plan made before the batch, the fall-back and `report.course` say the same in both. The one difference is meant: the core here is the plaza AND the wall before."
+ }
+]
