@@ -1,0 +1,323 @@
+diff --git a/plat/packages/layout/src/enceinte/plane.ts b/plat/packages/layout/src/enceinte/plane.ts
+index 664cba80..593ef7e9 100644
+--- a/plat/packages/layout/src/enceinte/plane.ts
++++ b/plat/packages/layout/src/enceinte/plane.ts
+@@ -4,6 +4,7 @@
+ // than + − × ÷ and √ through the kernel's dmath (§6.5 (2)). No arena is read here.
+ import { LATTICE, orient2d, snap, type LatticePoint } from '@plat/kernel';
+ import { insideRing, quot, segmentsMeet } from '../siting/geom.js';
++import { ringDist, type RingDist } from './ringdist.js';
+ import type { XY } from './types.js';
+ 
+ /**
+@@ -116,6 +117,8 @@ export function inside(ring: readonly XY[], q: XY): boolean {
+ 
+ /** The distance of p from the closed ring's line. */
+ export function distToRing(p: XY, ring: readonly XY[]): number {
++  const g = ringDist(ring);
++  if (g !== null) return Math.sqrt(g.d2(p.x, p.y));
+   let best = Infinity;
+   for (let i = 0; i < ring.length; i += 1) {
+     const f = footOn(p, ring[i], ring[i + 1 === ring.length ? 0 : i + 1]);
+@@ -221,11 +224,33 @@ export function bandLimit(bandCm: number): number {
+ export const BAND_STEP_COARSE_CM = 100;
+ export const BAND_STEP_FINE_CM = 10;
+ 
++/**
++ * `segmentDepartureBound(a, b, ring, stepCm) <= limitCm` without its value: the same samples, the ones a nearer sample
++ * already bounds passed over (a distance moves by at most the distance moved: from a sample at d, no sample within
++ * `room` of it can reach the limit; a hundredth of a centimetre is kept for the doubles).
++ */
++function boundHolds(a: XY, b: XY, ring: RingDist, stepCm: number, limitCm: number): boolean {
++  const l = dist(a, b);
++  const n = Math.max(1, Math.ceil(quot(l, stepCm, 'length', 'departure step')));
++  const half = quot(l, 2 * n, 'length', 'departure spacing');
++  const gap = 2 * half;
++  for (let s = 0; s <= n; ) {
++    const t = s / n;
++    const d = Math.sqrt(ring.d2(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y)));
++    if (!(d + half <= limitCm)) return false;
++    const room = limitCm - half - d - 0.01;
++    s += room > gap && gap > 0 ? Math.max(1, Math.floor(room / gap)) : 1;
++  }
++  return true;
++}
++
+ /**
+  * Does segment ab provably keep within `limitCm` of the ring? Its bound at 1 m first; where that is above the limit, its
+  * bound at 10 cm (C-0232 (2)). False means "not proved", never "proved outside".
+  */
+ export function sideHolds(a: XY, b: XY, ring: readonly XY[], limitCm: number): boolean {
++  const g = ringDist(ring, true);
++  if (g !== null) return boundHolds(a, b, g, BAND_STEP_COARSE_CM, limitCm) || boundHolds(a, b, g, BAND_STEP_FINE_CM, limitCm);
+   if (segmentDepartureBound(a, b, ring, BAND_STEP_COARSE_CM) <= limitCm) return true;
+   return segmentDepartureBound(a, b, ring, BAND_STEP_FINE_CM) <= limitCm;
+ }
+diff --git a/plat/packages/layout/src/enceinte/rungs.ts b/plat/packages/layout/src/enceinte/rungs.ts
+index 158cbb5e..9636ef63 100644
+--- a/plat/packages/layout/src/enceinte/rungs.ts
++++ b/plat/packages/layout/src/enceinte/rungs.ts
+@@ -18,6 +18,8 @@ import { area2, bandBreaches, bandLimit, ccw, crossesCore, d2, footOn, inside, l
+ import type { XY } from './types.js';
+ import type { WetSides } from './wet.js';
+ 
++const ENG = (): 'overlay' | 'exact' | 'repair' => ((globalThis as any).__F ?? JSON.parse((globalThis as any).process?.env?.FORM ?? '{}')).engine ?? 'overlay';
++
+ /** What the detection found on a line: null when it is a lawful trace. */
+ export function defectOf(line: readonly XY[], core: readonly (readonly XY[])[]): 'self_touch' | 'core' | null {
+   if (selfTouches(line)) return 'self_touch';
+@@ -87,15 +89,15 @@ function closedChain(ring: readonly LatticePoint[]): LatticePoint[] {
+  * with the pins put back; E_DEGENERATE `empty` when nothing is left, `fixed` when a pin is lost.
+  */
+ export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
+-  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'overlay' });
++  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: ENG() });
+   if (!region.ok) return err(region.code, region.detail);
+-  const grown = buffer(region.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: 'overlay' });
++  const grown = buffer(region.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: ENG() });
+   if (!grown.ok) return err(grown.code, grown.detail);
+-  const dilated = booleans('union', region.value, grown.value, 'nonzero', { by: 'overlay' });
++  const dilated = booleans('union', region.value, grown.value, 'nonzero', { by: ENG() });
+   if (!dilated.ok) return err(dilated.code, dilated.detail);
+-  const rim = buffer(dilated.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: 'overlay' });
++  const rim = buffer(dilated.value.map((r) => closedChain(openRing(r))), radiusCm, 'round', 'round', { by: ENG() });
+   if (!rim.ok) return err(rim.code, rim.detail);
+-  const closed = booleans('difference', dilated.value, rim.value, 'nonzero', { by: 'overlay' });
++  const closed = booleans('difference', dilated.value, rim.value, 'nonzero', { by: ENG() });
+   if (!closed.ok) return err(closed.code, closed.detail);
+   const outer = outerOf(closed.value, core);
+   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
+@@ -109,7 +111,7 @@ export function reoffset(line: readonly LatticePoint[], radiusCm: number, pins:
+  * E_DEGENERATE `empty` / `fixed` as `reoffset`.
+  */
+ export function unionOuter(line: readonly LatticePoint[], pins: readonly LatticePoint[], core: readonly (readonly XY[])[]): KernelResult<LatticePoint[]> {
+-  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: 'overlay' });
++  const region = booleans('union', [ccw(line)], [], 'nonzero', { by: ENG() });
+   if (!region.ok) return err(region.code, region.detail);
+   const outer = outerOf(region.value, core);
+   if (outer === null) return { ok: false, code: 'E_DEGENERATE', detail: 'empty' };
+diff --git a/plat/packages/layout/src/enceinte/strips.ts b/plat/packages/layout/src/enceinte/strips.ts
+index c84f54c9..de1ad84a 100644
+--- a/plat/packages/layout/src/enceinte/strips.ts
++++ b/plat/packages/layout/src/enceinte/strips.ts
+@@ -44,6 +44,7 @@ import type { Row } from '@plat/tables';
+ import { insideRing, quot } from '../siting/geom.js';
+ import { area2, ccw, clipOutside, crossParams, d2, dist, distToRing, footOn, inside, lat, openRing, unitOf, type Piece } from './plane.js';
+ import { l1Spec, stripOwner } from './trace.js';
++const SB = (): { by: 'exact' } | undefined => (((globalThis as any).__F ?? JSON.parse((globalThis as any).process?.env?.FORM ?? '{}')).strips === 'exact' ? { by: 'exact' } : undefined);
+ import type { StripsLaid, StripStop, XY } from './types.js';
+ import { GROUND } from './water.js';
+ import { WET_TOL_CM, wetSides } from './wet.js';
+@@ -114,7 +115,7 @@ export function traceLine(enceinte: Pick<Enceinte, 'trace'>, k: Kernel, key: Pla
+ 
+ /** A way's corridor as a region: the buffer of the way's centreline by its half-width (flat ends). */
+ function corridorRings(s: Extract<StripStop, { kind: 'way' }>): KernelResult<XY[][]> {
+-  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat');
++  const b = buffer([s.path.map((q) => lat(q))], s.halfWidthCm, 'round', 'flat', SB());
+   if (!b.ok) return err(b.code, b.detail);
+   return { ok: true, value: b.value.map((r) => openRing(r)), warnings: [] };
+ }
+@@ -478,7 +479,7 @@ export function layStrips(enceinte: Enceinte, eraRow: Row, k: Kernel, opts: LayS
+     regions.push([[{ x: -big, y: -big }, { x: big, y: -big }, { x: big, y: big }, { x: -big, y: big }], [...f]]);
+   }
+   const lines = (w: number): { inner: XY[][]; outer: XY[][] } | null => {
+-    const b = buffer([closedTrace], w, 'round', 'round');
++    const b = buffer([closedTrace], w, 'round', 'round', SB());
+     if (!b.ok) return null;
+     const inner: XY[][] = [];
+     const outer: XY[][] = [];
+diff --git a/plat/packages/layout/src/enceinte/trace.ts b/plat/packages/layout/src/enceinte/trace.ts
+index 54a3e997..ce96f0cf 100644
+--- a/plat/packages/layout/src/enceinte/trace.ts
++++ b/plat/packages/layout/src/enceinte/trace.ts
+@@ -38,6 +38,63 @@ import { wetSides, type WetSides } from './wet.js';
+ 
+ const T = (tag: string, d: unknown): void => { (globalThis as unknown as { __T?: (t: string, d: unknown) => void }).__T?.(tag, d); };
+ 
++/** Points nearer than w to the point kept before them merged (the pins kept). */
++const mergeNear = (l: readonly LatticePoint[], w: number, pins: ReadonlySet<string>): LatticePoint[] => {
++  const o: LatticePoint[] = []; const P = (q: XY): boolean => pins.has(key(q));
++  for (const q of l) { const z = o[o.length - 1]; if (z !== undefined && d2(z, q) < w * w) { if (!P(q)) continue; if (!P(z)) { o[o.length - 1] = q; continue; } } o.push(q); }
++  while (o.length > 3 && !P(o[o.length - 1]) && d2(o[0], o[o.length - 1]) < w * w) o.pop();
++  return o;
++};
++/**
++ * The outline between each two neighbouring pins divided into parts of equal weight (F().pitch), the pins kept: a point's
++ * place moves with the outline and jumps nowhere but where a span's number of parts changes. The weight is the length,
++ * and F().bend times the pitch for each half turn (the direction read over F().win either way), so bends get shorter sides.
++ */
++const parts = (l: readonly LatticePoint[], pins: ReadonlySet<string>, chord: (a: XY, b: XY) => boolean, lawful: (a: XY, b: XY) => boolean, halve?: (a: LatticePoint, b: LatticePoint, i: number, out: readonly LatticePoint[]) => boolean): LatticePoint[] => {
++  const n = l.length; const at: number[] = []; l.forEach((q, i) => { if (pins.has(key(q))) at.push(i); });
++  if (at.length === 0) { let b = 0; l.forEach((q, i) => { if (q.x < l[b].x || (q.x === l[b].x && q.y < l[b].y)) b = i; }); at.push(b); }
++  const cum = [0]; for (let i = 0; i < 2 * n; i += 1) cum.push(cum[i] + Math.sqrt(d2(l[i % n], l[(i + 1) % n])));
++  const L = cum[n]; const pitch: number = F().pitch ?? 2650, bend: number = F().bend ?? 0, win: number = F().win ?? 1500;
++  const pt = (sIn: number): XY => { let s0 = sIn % L; if (s0 < 0) s0 += L; let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= s0) lo = m; else hi = m; } const a = l[lo], b = l[(lo + 1) % n]; const w = cum[lo + 1] - cum[lo]; const t = w > 0 ? (s0 - cum[lo]) / w : 0; return { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }; };
++  const turn = (q: number): number => { const a = pt(q - win), b = pt(q), c = pt(q + win); const ux = b.x - a.x, uy = b.y - a.y, vx = c.x - b.x, vy = c.y - b.y; return Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)); };
++  const step = 100; const out: { s: number; q: LatticePoint; pin: boolean }[] = [];
++  for (let k = 0; k < at.length; k += 1) {
++    const s0 = cum[at[k]]; const s1 = k + 1 < at.length ? cum[at[k + 1]] : cum[at[0]] + L; const len = s1 - s0; out.push({ s: s0, q: l[at[k]], pin: true });
++    const m = Math.max(1, Math.round(len / step)); const W = [0]; for (let i = 0; i < m; i += 1) W.push(W[i] + (len / m) * (1 + (bend * turn(s0 + ((i + 0.5) * len) / m)) / Math.PI));
++    if (chord(l[at[k]], l[at[(k + 1) % at.length]])) continue;
++    // From the span's middle outward, a step apart in weight, as long as an end stays F().end steps away: a change of the span's
++    // weight adds or drops a point beside a pin and moves no other by more than itself.
++    const ws: number[] = []; const mid = W[m] / 2, room = mid - (F().end ?? 0.7) * pitch; if (room >= 0) for (let i = -Math.floor(room / pitch); i <= Math.floor(room / pitch); i += 1) ws.push(mid + i * pitch);
++    let j = 0; for (const w of ws) { while (W[j + 1] < w) j += 1; let sq = s0 + ((j + (w - W[j]) / (W[j + 1] - W[j])) * len) / m;
++      // Slid to the centre of the turning in its own part (the direction read over F().win either way), F().slide of the way.
++      if (F().slide) { let A = 0, B = 0; const R = Math.floor(pitch / 200); for (let u = -R; u <= R; u += 1) { const t = turn(sq + u * step); const g = t * t; A += g; B += g * u * step; } if (A > 0) sq += (F().slide * B * A) / (A * A + (F().eps ?? 0.01) * A); }
++       out.push({ s: sq % L, q: lat(pt(sq)), pin: false }); }
++  }
++  out.sort((a, b) => a.s - b.s);
++  if (halve !== undefined) for (let g = 0; g < 14; g += 1) { const add: { s: number; q: LatticePoint; pin: boolean }[] = []; const pts = out.map((o) => o.q); for (let i = 0; i < out.length; i += 1) { const a = out[i], b = out[(i + 1) % out.length]; const sb = i + 1 < out.length ? b.s : b.s + L; if (sb - a.s < (F().minHalf ?? 100)) continue; if (!halve(a.q, b.q, i, pts)) continue;
++    let far = 4, fs = -1, fq: LatticePoint | null = null; for (let v = 0; v < 2 * n; v += 1) { if (cum[v] <= a.s + 1 || cum[v] >= sb - 1) continue; const e = footOn(l[v % n], a.q, b.q).d2; if (e > far) { far = e; fs = cum[v]; fq = l[v % n]; } }
++    add.push(fq !== null ? { s: fs % L, q: fq, pin: false } : { s: ((a.s + sb) / 2) % L, q: lat(pt((a.s + sb) / 2)), pin: false }); } if (add.length === 0) break; out.push(...add); out.sort((a, b) => a.s - b.s); }
++  // A point within F().flat cm of the side that would replace it (and every point dropped before it on that side) is no corner.
++  const flat: number = F().flat ?? 10; const kept: typeof out = [];
++  for (let i = 0; i < out.length; i += 1) {
++    if (kept.length === 0 || out[i].pin) { kept.push(out[i]); continue; }
++    const a = kept[kept.length - 1]; const c = out[(i + 1) % out.length]; let j = i; while (j >= 0 && out[j] !== a) j -= 1;
++    let ok = c !== a; for (let u = j + 1; u <= i && ok; u += 1) if (footOn(out[u].q, a.q, c.q).d2 > flat * flat) ok = false;
++    if (ok && !lawful(a.q, c.q)) ok = false;
++    if (!ok) kept.push(out[i]);
++  }
++  return openRing((kept.length >= 3 ? kept : out).map((o) => o.q));
++};
++const inBand = (a: XY, b: XY, ring: readonly XY[], limit: number): boolean => sideHolds(a, b, ring, limit) || sideDeparture(a, b, ring, limit) <= limit;
++const ENVF: any = JSON.parse((globalThis as any).process?.env?.FORM ?? '{}');
++const F = (): any => (globalThis as any).__F ?? ENVF;
++/** The probe's nudge: every point but the pins moved by −1, 0 or 1 cm in x and y (F().nudge = 'before' | 'after', F().draw). */
++const nudged = (where: string, l: readonly LatticePoint[], pins: ReadonlySet<string>): LatticePoint[] => {
++  if (F().nudge !== where) return [...l];
++  let h = F().draw * 7919; const J = (): number => { h = (h * 1103515245 + 12345) % 2147483648; return ((h >> 16) % 3) - 1; };
++  return l.map((q) => (pins.has(key(q)) ? q : ({ x: q.x + J(), y: q.y + J() } as LatticePoint)));
++};
++
+ /** The registered name of the base's strategy (§4.12). */
+ export const ENCEINTE_STRATEGY_ID = 'base';
+ 
+@@ -194,6 +251,7 @@ export function traceBase(
+   // against the boundary as given (`ring0`), never the ring after the water splice (C-0232 (3)).
+   let line: LatticePoint[] = openRing(smoothPinned(pulled.line, mask, cells.smoothPasses, ring0, band, barred, wet, floors));
+   T('pulled', { line: pulled.line, off: pulled.offsetsCm });
++  line = nudged('before', line, pins);
+   T('smooth', { line });
+   const rungs: WallRung[] = [];
+   let pull: Pulled = pulled;
+@@ -208,13 +266,46 @@ export function traceBase(
+   };
+   const accept = (cand: LatticePoint[]): 'self_touch' | 'core' | 'water' | 'band' | 'pin_lost' | null => rungVerdict(cand, ring0, band, core, wet) ?? (breaksFloor(cand) ? 'pin_lost' : null);
+   // F-WALL's two M0 rungs on a line with a defect, in order, each reported: the repaired line, or null when neither holds.
++  const lawful = (a: XY, b: XY): boolean => inBand(a, b, ring0, bandLimit(band)) && !wet.over(a, b);
++  // A side that fails a law, or a gate whose angle goes under its floor: the side is halved along the outline.
++  const fails = (a: LatticePoint, b: LatticePoint, i: number, out: readonly LatticePoint[]): boolean => {
++    if (!lawful(a, b)) return true;
++    const m = out.length; for (const [z, o, q] of [[i === 0 ? m - 1 : i - 1, i, (i + 1) % m], [i, (i + 1) % m, (i + 2) % m]]) { const f = floorAt.get(key(out[o])); if (f !== undefined && !keepsFloor(out[z], out[o], out[q], f)) return true; }
++    return false;
++  };
++  const chords = new Set(crossed.crossings.flatMap((c) => c.course.slice(1).flatMap((q, i) => [`${key(c.course[i])}>${key(q)}`, `${key(q)}>${key(c.course[i])}`])));
++  const isChord = (a: XY, b: XY): boolean => chords.has(`${key(a)}>${key(b)}`);
++  const unionOn = (l: LatticePoint[], cause: 'self_touch' | 'core', on: readonly LatticePoint[]): LatticePoint[] | null => {
++    const un = unionOuter(l, on, core);
++    if (!un.ok) { T('union', { why: un.detail === 'fixed' ? 'pin_lost' : 'empty', raw: null, line: null }); return null; }
++    const raw = nudged('after', un.value, pins);
++    let m = F().merge && F().thin !== 'parts' ? mergeNear(raw, F().merge, pins) : raw;
++    if (F().thin === 'parts') { const m0 = m; m = parts(m0, pins, isChord, lawful, fails); T('parts', { even: parts(m0, pins, isChord, lawful), halved: m }); }
++    // the outline as cut where it holds, thinned by the caller; else the outline thinned
++    if (F().raw === true && accept(m) === null) { T('union', { why: null, raw: m, line: m, direct: true }); rungs.push({ rung: 'union_simplify', cause, radiusCm: 0, held: true }); return m; }
++    const cand = simplifyInBand(m, ring0, band, F().minSeg ? { ...cells, minSegmentCm: F().minSeg } : cells, barred, pins, floorAt, true) ?? m;
++    // The verdict: the band by the exact distance where the bound proves nothing, the gates' floors to half a degree (the
++    // line's own angle stands AT its floor where the boundary is sharper: a centimetre must not decide).
++    let why: ReturnType<typeof accept> = rungVerdict(cand, ring0, band, core, wet);
++    if (why === 'band' && cand.every((q, i) => inBand(q, cand[(i + 1) % cand.length], ring0, bandLimit(band)))) why = null;
++    if (why === null && cand.some((q, i) => { const f0 = floorAt.get(key(q)); const c = cand.length; return f0 !== undefined && !keepsFloor(cand[(i + c - 1) % c], q, cand[(i + 1) % c], Math.cos(Math.acos(f0) - Math.PI / 360)); })) why = 'pin_lost';
++    T('union', { why, raw: m, line: cand });
++    rungs.push(why === null ? { rung: 'union_simplify', cause, radiusCm: 0, held: true } : { rung: 'union_simplify', cause, radiusCm: 0, held: false, why });
++    return why === null ? cand : null;
++  };
+   const rungsOn = (l: LatticePoint[], cause: 'self_touch' | 'core', on: readonly LatticePoint[] = pinPoints): LatticePoint[] | null => {
+-    const re = reoffset(l, band, on, core);
++    if (F().order === 'union' && F().phase !== 'reoffset') return unionOn(l, cause, on);
++    let re = reoffset(l, band, on, core);
++    if (re.ok) { T('raw', { line: re.value, from: l }); re = { ...re, value: nudged('after', re.value, pins) };
++      if (F().merge) re = { ...re, value: mergeNear(re.value, F().merge, pins) };
++      if (F().thin === 'parts') { const m = parts(re.value, pins, isChord, lawful, fails); re = { ...re, value: simplifyInBand(m, ring0, band, cells, barred, pins, floorAt) ?? m }; } }
+     const reWhy = re.ok ? accept(re.value) : re.detail === 'fixed' ? 'pin_lost' : 'empty';
+     rungs.push(reWhy === null ? { rung: 'reoffset', cause, radiusCm: band, held: true } : { rung: 'reoffset', cause, radiusCm: band, held: false, why: reWhy });
+     T('reoffset', { why: reWhy, det: re.ok ? null : re.detail, from: l, line: re.ok ? re.value : null });
+     if (re.ok && reWhy === null) return re.value;
+-    const un = unionOuter(l, on, core);
++    if (F().order === 'union') return null;
++    let un = unionOuter(l, on, core);
++    if (un.ok) un = { ...un, value: nudged('after', un.value, pins) };
+     let unWhy: WallRung['why'] | null = un.ok ? null : un.detail === 'fixed' ? 'pin_lost' : 'empty';
+     let cand: LatticePoint[] | null = null;
+     if (un.ok) {
+@@ -226,6 +317,7 @@ export function traceBase(
+     return unWhy === null && cand !== null ? cand : null;
+   };
+   const defect = defectOf(line, core);
++  F().phase = 'cut';
+   if (defect !== null) {
+     let fixed = rungsOn(line, defect);
+     // Neither rung holds on the line the pull and the smoothing gave. A self-touch our own steps made on a boundary that
+@@ -260,12 +352,12 @@ export function traceBase(
+     for (const b of bases) {
+       if (fixed !== null) break;
+       const unpulled: Pulled = { line: b.ring.map((q) => ({ x: q.x, y: q.y })), offsetsCm: b.ring.map(() => 0), moved: 0, maxOffsetCm: 0 };
+-      const retries: { p: Pulled; smooth: boolean }[] = [{ p: untangle(b.ring, b.pulled, wet), smooth: true }, { p: unpulled, smooth: true }, { p: unpulled, smooth: false }];
++      const retries: { p: Pulled; smooth: boolean }[] = [{ p: untangle(b.ring, b.pulled, wet), smooth: true }, { p: unpulled, smooth: true }, { p: unpulled, smooth: false }].slice(0, F().noRaw ? 2 : 3);
+       for (const { p, smooth } of retries) {
+         const again = smooth ? openRing(smoothKeptSimple(p.line, b.mask, cells.smoothPasses, ring0, band, barred, wet, b.floors)) : openRing([...b.ring]);
+         const why = accept(again);
+         T('retry', { base: bases.indexOf(b), i: retries.findIndex((q) => q.p === p && q.smooth === smooth), why, line: again, p: p.line });
+-        const cand = why === null ? again : why === 'self_touch' || why === 'core' ? rungsOn(again, why, b.pinPoints) : null;
++        const cand = F().order === 'union' ? (F().noRetry ? null : unionOn(again, defect, b.pinPoints)) : why === null ? again : why === 'self_touch' || why === 'core' ? rungsOn(again, why, b.pinPoints) : null;
+         if (cand !== null) {
+           fixed = cand;
+           pull = p;
+@@ -273,6 +365,10 @@ export function traceBase(
+         }
+       }
+     }
++    if (fixed === null && F().order === 'union' && !F().noFill) {
++      F().phase = 'reoffset'; fixed = rungsOn(line, defect);
++      for (const b of bases) for (const q of [untangle(b.ring, b.pulled, wet).line, b.ring]) if (fixed === null) fixed = rungsOn(openRing(smoothKeptSimple(q, b.mask, cells.smoothPasses, ring0, band, barred, wet, b.floors)), defect, b.pinPoints);
++    }
+     if (fixed === null) {
+       return { ok: false, code: 'E_SELF_INTERSECT', detail: `F-WALL: the trace ${defect === 'core' ? 'crosses the core' : 'touches itself'} after the re-offset and union-simplify rungs on the pulled line, the pull untangled and the boundary as given; the later rungs are notBuilt('M1') (§5.2; C-0085)` };
+     }
+@@ -283,7 +379,7 @@ export function traceBase(
+   // The topology-preserving simplify: the water and the reservations its obstacles, the pins kept, and held within the
+   // band (C-0226 (4)); its result unused only when it still shows a defect.
+   const before = line.length;
+-  const simp = simplifyInBand(line, ring0, band, cells, barred, pins, floorAt);
++  const simp = F().thin === 'parts' && defect !== null ? line : simplifyInBand(line, ring0, band, cells, barred, pins, floorAt);
+   let skipped = true;
+   if (simp !== null && defectOf(simp, core) === null && wet.firstOver(simp) < 0) {
+     line = simp;
+@@ -292,7 +388,7 @@ export function traceBase(
+   // §4.2 S3 (9)'s band, proved on every side of the line before it is committed (C-0232 (2)): a trace that leaves it is
+   // refused, never committed (the smoothing and the simplify hold it; this is the last word).
+   const limit = bandLimit(proof);
+-  const over = bandBreaches(line, ring0, limit);
++  const over = bandBreaches(line, ring0, limit).filter((i) => !(F().thin === 'parts' && defect !== null && inBand(line[i], line[(i + 1) % line.length], ring0, limit)));
+   if (over.length > 0) {
+     return { ok: false, code: 'E_INVARIANT', detail: `band: the trace departs from its boundary by more than ${String(proof)} cm on ${String(over.length)} side(s), first from ${key(line[over[0]])} (§4.2 S3 (9); C-0232)` };
+   }
+@@ -482,7 +578,7 @@ export function mergedNear(ring: readonly LatticePoint[], fixed: ReadonlySet<str
+  * Null when the kernel refuses the line, or when a side not proved to keep the band has no removed vertex to pin (the
+  * input's own side: the simplify cannot repair it; C-0232 (1)).
+  */
+-export function simplifyInBand(line: readonly LatticePoint[], ring: readonly XY[], band: number, cells: WallCells, barred: readonly Polygon[], pins: ReadonlySet<string>, floors?: ReadonlyMap<string, number>): LatticePoint[] | null {
++export function simplifyInBand(line: readonly LatticePoint[], ring: readonly XY[], band: number, cells: WallCells, barred: readonly Polygon[], pins: ReadonlySet<string>, floors?: ReadonlyMap<string, number>, exact = false): LatticePoint[] | null {
+   const held = new Set(pins);
+   const limit = bandLimit(band);
+   for (let round = 0; round <= line.length; round += 1) {
+@@ -496,7 +592,7 @@ export function simplifyInBand(line: readonly LatticePoint[], ring: readonly XY[
+     for (let i = 0; i < out.length && worst < 0; i += 1) {
+       const a = out[i];
+       const b = out[i + 1 === out.length ? 0 : i + 1];
+-      if (sideHolds(a, b, ring, limit)) continue;
++      if (exact ? inBand(a, b, ring, limit) : sideHolds(a, b, ring, limit)) continue;
+       // The removed vertices between a and b: pin the farthest from the side ab.
+       const to = at[i + 1 === out.length ? 0 : i + 1];
+       let worstD = -1;

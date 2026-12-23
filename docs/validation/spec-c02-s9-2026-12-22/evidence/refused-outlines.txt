@@ -1,0 +1,132 @@
+fusion-default-3-city.t1          
+fusion-default-3-city.t2          
+integrated-default-4-city.t1      
+integrated-default-4-city.t2      
+relief-3000-coarse-1-city.t1     held 
+relief-3000-coarse-1-city.t2     band 1 sides, worst 3995.9; the line before 3993.8 
+relief-3000-coarse-10-city.t1     
+relief-3000-coarse-10-city.t2     
+relief-3000-coarse-11-city.t1    held 
+relief-3000-coarse-11-city.t2    pin_lost from 551 
+relief-3000-coarse-2-city.t1     pin_lost 
+relief-3000-coarse-2-city.t2     held 
+relief-3000-coarse-3-city.t1     held 
+relief-3000-coarse-3-city.t2     held 
+relief-3000-coarse-4-city.t1     held 
+relief-3000-coarse-4-city.t2     held 
+relief-3000-coarse-5-city.t1     held 
+relief-3000-coarse-5-city.t2     held 
+relief-3000-coarse-6-city.t1     held 
+relief-3000-coarse-6-city.t2     held 
+relief-3000-coarse-7-city.t1     held 
+relief-3000-coarse-7-city.t2     pin_lost from 573 
+relief-3000-coarse-8-city.t1     band 1 sides, worst 3994.9; the line before 3992.8 
+relief-3000-coarse-8-city.t2     pin_lost from 546 
+relief-3000-coarse-9-city.t1     held 
+relief-3000-coarse-9-city.t2     pin_lost from 589 
+relief-3000-default-1-city.t1    held 
+relief-3000-default-1-city.t2    band 1 sides, worst 3995.9; the line before 3993.8 
+relief-3000-default-10-city.t1    
+relief-3000-default-10-city.t2    
+relief-3000-default-11-city.t1   held 
+relief-3000-default-11-city.t2   pin_lost from 551 
+relief-3000-default-2-city.t1    pin_lost 
+relief-3000-default-2-city.t2    held 
+relief-3000-default-3-city.t1    held 
+relief-3000-default-3-city.t2    held 
+relief-3000-default-4-city.t1    held 
+relief-3000-default-4-city.t2    held 
+relief-3000-default-5-city.t1    held 
+relief-3000-default-5-city.t2    held 
+relief-3000-default-6-city.t1    held 
+relief-3000-default-6-city.t2    held 
+relief-3000-default-7-city.t1    held 
+relief-3000-default-7-city.t2    pin_lost from 573 
+relief-3000-default-8-city.t1    band 1 sides, worst 3994.9; the line before 3992.8 
+relief-3000-default-8-city.t2    pin_lost from 546 
+relief-3000-default-9-city.t1    held 
+relief-3000-default-9-city.t2    pin_lost from 589 
+relief-60-coarse-1-city.t1       pin_lost from 528 
+relief-60-coarse-1-city.t2       pin_lost from 423 
+relief-60-coarse-10-city.t1      band 10 sides, worst 4236.9; the line before 3985.2 
+relief-60-coarse-10-city.t2      pin_lost from 664 
+relief-60-coarse-11-city.t1      pin_lost from 511 
+relief-60-coarse-11-city.t2       
+relief-60-coarse-2-city.t1       pin_lost from 479 
+relief-60-coarse-2-city.t2       pin_lost from 626 
+relief-60-coarse-3-city.t1       held 
+relief-60-coarse-3-city.t2       pin_lost from 644 
+relief-60-coarse-4-city.t1       pin_lost from 499 
+relief-60-coarse-4-city.t2       pin_lost from 621 
+relief-60-coarse-5-city.t1        
+relief-60-coarse-5-city.t2       pin_lost from 642 
+relief-60-coarse-6-city.t1       pin_lost from 507 
+relief-60-coarse-6-city.t2       pin_lost from 601 
+relief-60-coarse-7-city.t1       pin_lost from 519 
+relief-60-coarse-7-city.t2       pin_lost from 646 
+relief-60-coarse-8-city.t1       pin_lost from 483 
+relief-60-coarse-8-city.t2       pin_lost from 620 
+relief-60-coarse-9-city.t1       band 7 sides, worst 4069.0; the line before 3978.3 
+relief-60-coarse-9-city.t2       pin_lost from 205 
+relief-60-default-1-city.t1       
+relief-60-default-1-city.t2      pin_lost from 807 
+relief-60-default-10-city.t1     band 10 sides, worst 4236.9; the line before 3985.2 
+relief-60-default-10-city.t2     pin_lost from 664 
+relief-60-default-11-city.t1     pin_lost from 522 
+relief-60-default-11-city.t2     pin_lost from 330 
+relief-60-default-2-city.t1      pin_lost from 479 
+relief-60-default-2-city.t2      pin_lost from 626 
+relief-60-default-3-city.t1      held 
+relief-60-default-3-city.t2      pin_lost from 658 
+relief-60-default-4-city.t1      pin_lost from 499 
+relief-60-default-4-city.t2      pin_lost from 621 
+relief-60-default-5-city.t1       
+relief-60-default-5-city.t2      pin_lost from 642 
+relief-60-default-6-city.t1      pin_lost from 507 
+relief-60-default-6-city.t2      pin_lost from 601 
+relief-60-default-7-city.t1      pin_lost from 519 
+relief-60-default-7-city.t2      pin_lost from 646 
+relief-60-default-8-city.t1      pin_lost from 479 
+relief-60-default-8-city.t2      pin_lost from 619 
+relief-60-default-9-city.t1      band 7 sides, worst 4069.0; the line before 3977.0 
+relief-60-default-9-city.t2       
+river-default-1-city.t1          band 34 sides, worst 4131.6; the line before 3991.5 
+river-default-1-city.t2          pin_lost from 641 
+river-default-10-city.t1         band 7 sides, worst 4109.2; the line before 3991.5 
+river-default-10-city.t2         pin_lost from 633 
+river-default-11-city.t1         pin_lost from 529 
+river-default-11-city.t2         pin_lost from 652 
+river-default-12-city.t1         pin_lost from 483 
+river-default-12-city.t2         pin_lost from 601 
+river-default-13-city.t1         pin_lost from 153 
+river-default-13-city.t2         pin_lost from 791 
+river-default-14-city.t1         band 9 sides, worst 4075.6; the line before 3993.0 
+river-default-14-city.t2         pin_lost from 646 
+river-default-15-city.t1         band 18 sides, worst 4350.3; the line before 3991.7 
+river-default-15-city.t2          
+river-default-16-city.t1         pin_lost from 495 
+river-default-16-city.t2         pin_lost from 624 
+river-default-17-city.t1         pin_lost from 491 
+river-default-17-city.t2         pin_lost from 641 
+river-default-18-city.t1         band 11 sides, worst 4099.3; the line before 3980.2 
+river-default-18-city.t2         pin_lost from 613 
+river-default-19-city.t1         pin_lost from 491 
+river-default-19-city.t2         pin_lost from 658 
+river-default-2-city.t1          band 49 sides, worst 4347.9; the line before 3990.8 
+river-default-2-city.t2          pin_lost from 182 
+river-default-20-city.t1          
+river-default-20-city.t2         pin_lost from 661 
+river-default-3-city.t1          pin_lost from 475 
+river-default-3-city.t2           
+river-default-4-city.t1          pin_lost from 523 
+river-default-4-city.t2          pin_lost from 618 
+river-default-5-city.t1          band 8 sides, worst 4121.1; the line before 3978.7 
+river-default-5-city.t2          pin_lost from 671 
+river-default-6-city.t1          pin_lost from 479 
+river-default-6-city.t2          pin_lost from 622 
+river-default-7-city.t1          band 19 sides, worst 4508.6; the line before 3980.6 
+river-default-7-city.t2          band 54 sides, worst 4465.0; the line before 3987.9 
+river-default-8-city.t1          band 17 sides, worst 4205.7; the line before 3990.3 
+river-default-8-city.t2          pin_lost from 633 
+river-default-9-city.t1          band 13 sides, worst 4112.3; the line before 3991.6 
+river-default-9-city.t2          pin_lost from 591 

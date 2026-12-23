@@ -1,0 +1,2 @@
+import { replay } from './rep.ts'; (globalThis as any).__F = JSON.parse(process.env.FORM ?? '{"engine":"exact","merge":100}'); let inp: any, smooth: any, raw: any = null; try { replay(process.argv[2], (t, d) => { if (t === 'in') inp = d; if (t === 'smooth') smooth = d.line; if (t === 'raw' && raw === null) raw = d.line; if (t === 'final') throw new Error('stop'); }); } catch (e) { if (!String(e).includes('stop')) throw e; }
+console.log(JSON.stringify({ ring0: inp.ring0, gates: inp.gates.map((g: any) => g.at), waters: inp.waters.map((w: any) => w.ring), smooth, raw }));

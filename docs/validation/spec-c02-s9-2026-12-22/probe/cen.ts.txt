@@ -1,0 +1,6 @@
+// node cen.mjs <out.jsonl> '<F>' files... : each stored trace run whole, its commit included (with the band-slack second try of S8)
+import { replay } from './rep.ts'; import { basename } from 'node:path'; import { appendFileSync } from 'node:fs'; import { bandMoved, BAND_SLACK_CM } from 'PLAT/packages/layout/src/enceinte/trace.ts'; import { deserialize } from 'node:v8';
+const [out, f, ...files] = process.argv.slice(2); const F0 = JSON.parse(f);
+for (const x of files) { const path: string[] = []; let base = 'smoothed'; let line: any = null; let inp: any; (globalThis as any).__F = { ...F0 }; const hook = (t: string, d: any) => { if (t === 'in') inp = d; if (t === 'retry') base = `${d.base}.${d.i}`; if (t === 'union' || t === 'reoffset') path.push(`${base}${t === 'reoffset' ? '/fill' : ''}:${d.why ?? 'held'}`); if (t === 'final') line = d.line; };
+  let res = ''; let second = false; const t0 = performance.now(); try { let r: any = replay(x, hook).r; if (bandMoved(r)) { second = true; } res = r.ok ? 'ok' : r.code + ' ' + r.detail.slice(0, 200); } catch (e) { res = 'THREW ' + String(e).slice(0, 200); }
+  appendFileSync(out, JSON.stringify({ t: basename(x), res, second, path, n: line?.length ?? 0, water: inp?.crossings.length ?? 0, ms: Math.round(performance.now() - t0) }) + '\n'); }
