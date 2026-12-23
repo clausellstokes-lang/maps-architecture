@@ -15,10 +15,10 @@ index 00000000..92f4bd05
 +export function stats(r: P[]): { len: number; area: number; v: number; sharp: number; minSide: number } { let len = 0, area = 0, sharp = 0, ms = Infinity; const n = r.length; for (let i = 0; i < n; i++) { const o = r[(i + n - 1) % n], p = r[i], q = r[(i + 1) % n]; const l = Math.hypot(q.x - p.x, q.y - p.y); len += l; ms = Math.min(ms, l); area += p.x * q.y - q.x * p.y; const ux = p.x - o.x, uy = p.y - o.y, vx = q.x - p.x, vy = q.y - p.y; if (Math.abs(Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)) > (80 * Math.PI) / 180) sharp++; } return { len: Math.round(len), area: Math.round(area / 2e4), v: n, sharp, minSide: Math.round(ms) }; }
 diff --git a/plat/bench/fr/town.mts b/plat/bench/fr/town.mts
 new file mode 100644
-index 00000000..2560fac1
+index 00000000..3bfe84c6
 --- /dev/null
 +++ b/plat/bench/fr/town.mts
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,69 @@
 +// One town, S1 to S5 (S6 and S8 are handed nothing), today's edge or the rounded one: one JSON line a town.
 +// usage: node --conditions=plat-source --import tsx town.mts <kind> <seeds> <radius m | 0> <out file> [tag] [stopAfterS3]
 +import { FLAT_BLUEPRINT, RIVER_BLUEPRINT, createRegistry, registerBase, run, baseArena, type BaseBlueprint } from '@plat/layout';
@@ -82,11 +82,47 @@ index 00000000..2560fac1
 +    { const sl = get('s3.slice') ?? g?.slice; if (sl && (globalThis as any).__DBGM) { const inn = sl.gates.map((q: any) => sl.routes.find((z: any) => z.ordinal === q.ordinal).nodes.slice(0, q.routeIndex + 1)); inn.forEach((a: number[], i: number) => inn.slice(0, i).forEach((b: number[], j: number) => { const S = new Set(b); const f = a.map((n) => (S.has(n) ? 1 : 0)).join(''); if (/1/.test(f)) console.log('PAIR', j, i, a.length, b.length, f); })); } }
 +    const inf: any = (globalThis as any).__FULL === undefined ? undefined : get('infill') ?? get('s8.infill');
 +    const s8 = inf === undefined ? undefined : { lanes: (get('lanes') ?? []).map((w: any) => { const l = lineOf(w); return l.vs.map(xy); }), refused: inf.report.refused, blocks: inf.blockFaces.map((b: any) => ({ how: b.how, parts: b.seeds.length, kerb: b.kerb.map((q: Q) => [q.x, q.y]) })), dis: inf.report.districts.map((d: any) => ({ id: d.district, blocks: d.blocks, res: d.residueAreaCm2, built: d.builtAreaCm2, cut: d.workCut.length, warn: d.warnings })) };
-+    const rec = { s8, six, t4: (globalThis as any).__T4, net: (get('ways') ?? []).map((w: any) => { const l = lineOf(w); return { c: w.class, s: w.growthStage, pts: l.vs.map(xy) }; }), full, cap: (get('s5')?.capacity ?? []).map((q: any) => ({ k: q.k, top: q.topUp, short: q.shortfallCm2, land: q.check?.landCm2, built: q.check?.builtCm2 })), grown: (get('ways') ?? []).filter((w: any) => (w.growthStage ?? 1) === 3 && w.class !== 'primary').length, c1: (globalThis as any).__C1, frame: g?.slice.site.frameRing.map((q: Q) => [q.x, q.y]), rep: { kernel: JSON.parse(JSON.stringify(report?.kernel ?? null)), unserved: (report?.unserved ?? []).length }, dia: process.env.DIA ? (globalThis as any).__DIA : undefined, rungs: (g?.stages ?? []).map((s: any) => (s.k === 1 ? get('s3.commit')?.traced : s.trace?.traced)?.report.rungs.map((q: any) => q.rung + ':' + (q.held ? 'held' : q.why)).join(' ')), nud, clog: (globalThis as any).__CLOG, ter: g ? undefined : undefined, cands: (globalThis as any).__SPAWN, ways0: (get('ways') ?? []).length, kind, seed, r, tag, ms, log, walls, stages: st, ways: lines.map((l: any) => ({ id: l.id, stage: l.stage, pts: l.vs.map(xy) })), water, centre: g ? [g.slice.site.centre.x, g.slice.site.centre.y] : null, s3: g ? { rungs: g.slice.report.gateRungs.length, dropped: g.slice.report.gatesDropped, unserved: g.slice.report.unserved.length } : null, failures: (report?.failures ?? []).length, warnings: (report?.warnings ?? []).length };
++    const kk = (() => { const ss = (g?.stages ?? []).filter((q: any) => q.boundary !== null); const b = ss[ss.length - 1]?.boundary; const f: any = b?.source; if (f?.gate === undefined || ss.length < 2) return undefined; const en = ss[ss.length - 2].boundary.set.selected; const la = f.lattice; const G = f.gateU.map((u: number, i: number) => ({ u, on: f.gateOn[i], at: [la.points[f.gateAt[i]].x, la.points[f.gateAt[i]].y], n: 0, far: 0 })); let lost = 0; for (let i = 0; i < f.gate.length; i += 1) { if (b.set.selected[i] !== 1 || en[i] === 1 || la.water[i] === 1 || la.interior[i] !== 1) continue; const q = G[f.gate[i]]; if (q === undefined) { lost += 1; continue; } q.n += 1; q.far = Math.max(q.far, Math.hypot(la.points[i].x - q.at[0], la.points[i].y - q.at[1]) / 100); } const c = la.cellAreaCm2 / 1e8; return { ask: g.slice.site.land.stagesHa, short: b.shortfallCm2 / 1e8, lost: lost * c, gates: G.map((q: any) => ({ u: q.u, on: q.on, at: q.at, ha: q.n * c, far: Math.round(q.far) })) }; })();
++    const rec = { kk, s8, six, t4: (globalThis as any).__T4, net: (get('ways') ?? []).map((w: any) => { const l = lineOf(w); return { c: w.class, s: w.growthStage, pts: l.vs.map(xy) }; }), full, cap: (get('s5')?.capacity ?? []).map((q: any) => ({ k: q.k, top: q.topUp, short: q.shortfallCm2, land: q.check?.landCm2, built: q.check?.builtCm2 })), grown: (get('ways') ?? []).filter((w: any) => (w.growthStage ?? 1) === 3 && w.class !== 'primary').length, c1: (globalThis as any).__C1, frame: g?.slice.site.frameRing.map((q: Q) => [q.x, q.y]), rep: { kernel: JSON.parse(JSON.stringify(report?.kernel ?? null)), unserved: (report?.unserved ?? []).length }, dia: process.env.DIA ? (globalThis as any).__DIA : undefined, rungs: (g?.stages ?? []).map((s: any) => (s.k === 1 ? get('s3.commit')?.traced : s.trace?.traced)?.report.rungs.map((q: any) => q.rung + ':' + (q.held ? 'held' : q.why)).join(' ')), nud, clog: (globalThis as any).__CLOG, ter: g ? undefined : undefined, cands: (globalThis as any).__SPAWN, ways0: (get('ways') ?? []).length, kind, seed, r, tag, ms, log, walls, stages: st, ways: lines.map((l: any) => ({ id: l.id, stage: l.stage, pts: l.vs.map(xy) })), water, centre: g ? [g.slice.site.centre.x, g.slice.site.centre.y] : null, s3: g ? { rungs: g.slice.report.gateRungs.length, dropped: g.slice.report.gatesDropped, unserved: g.slice.report.unserved.length } : null, failures: (report?.failures ?? []).length, warnings: (report?.warnings ?? []).length };
 +    appendFileSync(outFile, JSON.stringify(rec) + '\n');
 +    console.log(kind, seed, r, tag, `${((performance.now() - t0) / 1000).toFixed(1)}s`, JSON.stringify(ms), 'walls', walls.map((w) => `${w.main.length}+${w.water.length} off${w.off}`).join(' '), log.join('|'));
 +  } catch (err) { appendFileSync(outFile, JSON.stringify({ kind, seed, r, tag, thrown: String((err as Error).stack).slice(0, 500), ms, log }) + '\n'); console.log(kind, seed, r, 'PROBE', String((err as Error).stack).slice(0, 500)); }
 +}
+diff --git a/plat/packages/kernel/src/registry/concerns.json b/plat/packages/kernel/src/registry/concerns.json
+index afe2704e..917e0925 100644
+--- a/plat/packages/kernel/src/registry/concerns.json
++++ b/plat/packages/kernel/src/registry/concerns.json
+@@ -1219,6 +1219,18 @@
+         "S2"
+       ],
+       "keyedBy": "S2's enclosing rings (§1.1's stage rows), keyed by the root's key — two uniforms once, always both and in this order: the first says one ring or two, the second how much the enclosed land grew between them; neither reads the size. The site fixture draws them at M0 under S2's stage id"
++    },
++    {
++      "id": 95,
++      "name": "growth.weight",
++      "row": 68,
++      "cap": "default",
++      "rerollable": false,
++      "retired": false,
++      "readers": [
++        "S5"
++      ],
++      "keyedBy": "trial: how strongly each road draws the last stage"
+     }
+   ]
+ }
+diff --git a/plat/packages/kernel/src/registry/ids.ts b/plat/packages/kernel/src/registry/ids.ts
+index 7202c1d4..98c688b2 100644
+--- a/plat/packages/kernel/src/registry/ids.ts
++++ b/plat/packages/kernel/src/registry/ids.ts
+@@ -102,6 +102,7 @@ export const CONCERNS = Object.freeze({
+   'view.weather': 92 as ConcernId,
+   'site.land': 93 as ConcernId,
+   'stages.rings': 94 as ConcernId,
++  'growth.weight': 95 as ConcernId,
+ });
+ 
+ /** A registered concern's name. */
 diff --git a/plat/packages/layout/src/backbone/stage.ts b/plat/packages/layout/src/backbone/stage.ts
 index fa70c206..52dfc25d 100644
 --- a/plat/packages/layout/src/backbone/stage.ts
@@ -141,7 +177,7 @@ index fa70c206..52dfc25d 100644
        const nodes = inNodes;
        const made = pointsOf(rg, nodes, crossingsOf(rg, nodes), heldNode);
 diff --git a/plat/packages/layout/src/districts/grow.ts b/plat/packages/layout/src/districts/grow.ts
-index 8119bd3a..dd46aabd 100644
+index 8119bd3a..5f99851f 100644
 --- a/plat/packages/layout/src/districts/grow.ts
 +++ b/plat/packages/layout/src/districts/grow.ts
 @@ -61,6 +61,8 @@ export interface GrowOptions {
@@ -192,7 +228,8 @@ index 8119bd3a..dd46aabd 100644
 +    const solid = standing.filter((d) => !isScrap(d) && !isApart(d)).length;
      const small = standing.filter((d) => d.seed.rate >= 1 && d.areaCm2 < floor).sort((a, b) => a.areaCm2 - b.areaCm2 || a.seed.order - b.seed.order);
      const stopped = opts.count !== undefined && solid <= opts.count - 1;
-     if (!small.some((d) => (!stopped || isScrap(d)) && goes(d))) break;
+-    if (!small.some((d) => (!stopped || isScrap(d)) && goes(d))) break;
++    if (!small.some((d) => (!stopped || isScrap(d) || isApart(d)) && goes(d))) break;
    }
    // The count step: beyond N_d + 1 one pair merges at a time.
 -  while (opts.count !== undefined && alive().length > opts.count + 1) {
@@ -247,10 +284,10 @@ index 6c2354c8..f857c7a0 100644
    if (!b.ok) return err(b.code, b.detail);
    const u = k.geom.booleans('union', [boundary.slice()], b.value, 'nonzero');
 diff --git a/plat/packages/layout/src/districts/stage.ts b/plat/packages/layout/src/districts/stage.ts
-index 88d6e829..07d0fb46 100644
+index 88d6e829..c66cd193 100644
 --- a/plat/packages/layout/src/districts/stage.ts
 +++ b/plat/packages/layout/src/districts/stage.ts
-@@ -296,7 +296,15 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
+@@ -296,10 +296,18 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
        if (claimable[i]) landCm2 += f.areaCm2;
      });
      const landHa = landCm2 / HA_CM2;
@@ -266,7 +303,11 @@ index 88d6e829..07d0fb46 100644
 +    const law = countLaw(apartOn && in0 > 0 ? in0 / HA_CM2 : landHa, cells);
      // 3. Seeds and growth.
      const small = mergeCells(s6t);
-     const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
+-    const placed = placeSeeds(g, claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
++    const placed = placeSeeds(g, apartOn && in0 > 0 ? inside0 : claimable, input.features, law.n, cells.rate, law.bandHa[0] * HA_CM2, { reachCm: small.wardReachCm, limit: wardLimit(law.n, cells) });
+     const turnStream = (lineage: Readonly<LineageHash>, turn: number) => {
+       const tl = lineageHash({ arena: key, unit: lineage, stage: S6, epoch, index: turn, reroll });
+       return rng.stream(entityKey(input.seedKey, tl, key), S6, CONCERNS['district.seed'], { reroll, attempt: 0, epoch, salt: 0 });
 @@ -312,8 +320,30 @@ export function s6Batch(p: Plat, input: Omit<S6Input, 'kernel'>, perimeter: read
        count: law.n,
        scrapWidthCm: small.scrapWidthCm,
@@ -1519,10 +1560,32 @@ index fca9f927..9c223d0e 100644
  
  /** The water gate record of crossing `i` (C-0087): kind `water`, way null, its banks the two `gate_end` vertices. */
 diff --git a/plat/packages/layout/src/fixtures/flat.ts b/plat/packages/layout/src/fixtures/flat.ts
-index 1fc9511e..23c8c47d 100644
+index 1fc9511e..70732f45 100644
 --- a/plat/packages/layout/src/fixtures/flat.ts
 +++ b/plat/packages/layout/src/fixtures/flat.ts
-@@ -99,8 +99,10 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
+@@ -57,6 +57,11 @@ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+   const s = createRng().stream(townKey, STAGES.S2, CONCERNS['stages.rings'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+   const one = s.float01() < oneWallShare;
+   const growth = wallGrowth[0] + (wallGrowth[1] - wallGrowth[0]) * s.float01();
++  if ((globalThis as { __RSHARE?: number }).__RSHARE !== undefined) {
++    // Subject K: a third uniform, after the two: the share of the whole that stands outside the last wall.
++    const u = s.float01();
++    (globalThis as { __OUT?: number }).__OUT = (globalThis as { __OUTS?: number }).__OUTS !== undefined ? ((globalThis as { __OUTS?: number }).__OUTS as number) / 100 : 0.05 + 0.2 * u;
++  }
+   return one ? { walls: 1 } : { walls: 2, growth };
+ }
+ 
+@@ -66,7 +71,8 @@ export function drawRings(townKey: Hash128, rows: StageRowRef): Rings {
+  * ribbon keeps its share of the whole.
+  */
+ export function ringStages(rings: Rings, walledHa: number, totalHa: number, rows: StageRowRef): { stagesHa: number[]; regimes: string[] } {
+-  const ribbon = hectares(rows.ribbonShare * totalHa);
++  const out = (globalThis as { __RSHARE?: number; __OUT?: number }).__RSHARE === undefined ? undefined : (globalThis as { __OUT?: number }).__OUT;
++  const ribbon = out === undefined ? hectares(rows.ribbonShare * totalHa) : hectares(quot(walledHa * out * 1_000_000, Math.round((1 - out) * 1_000_000), 'count', 'the land outside'));
+   const last = rows.regimes[rows.regimes.length - 1];
+   if (rings.walls === 1) return { stagesHa: [hectares(walledHa), ribbon], regimes: [rows.regimes[0], last] };
+   if (!(Number.isFinite(rings.growth) && rings.growth > 1)) throw new RangeError(`ringStages: the walled land grows by a factor above 1, got ${String(rings.growth)}`);
+@@ -99,8 +105,10 @@ export function flatFixture(seed: number, opts: FlatFixtureOptions = {}): Site {
    const totalHa = whole.value;
    const townKey = entityKey(seedKey(seed), [0, 0], GROUND_KEY);
    let land: { stagesHa: number[]; regimes: string[] };
@@ -1536,7 +1599,7 @@ index 1fc9511e..23c8c47d 100644
    const w = frame.value.widthCm;
    const h = frame.value.heightCm;
 diff --git a/plat/packages/layout/src/growth/boundary.ts b/plat/packages/layout/src/growth/boundary.ts
-index f8d807ff..e02d32b9 100644
+index f8d807ff..6651f9d1 100644
 --- a/plat/packages/layout/src/growth/boundary.ts
 +++ b/plat/packages/layout/src/growth/boundary.ts
 @@ -1,3 +1,5 @@
@@ -1666,7 +1729,7 @@ index f8d807ff..e02d32b9 100644
    if (!traced.ok) return err(traced.code, traced.detail);
    // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
    if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
-@@ -943,3 +975,32 @@ export const MAINROAD_CONCERN = CONCERNS['growth.mainroad'];
+@@ -943,3 +975,92 @@ export const MAINROAD_CONCERN = CONCERNS['growth.mainroad'];
  export const S5_STAGE = STAGES.S5 as StageId;
  
  export { PLAZA_ID };
@@ -1675,26 +1738,86 @@ index f8d807ff..e02d32b9 100644
 + * Trial (subject E): the field an unwalled stage takes its land by. Least cost from the last wall's gates outward, over the ground
 + * outside the enclosure alone, a standing road's edge at 1/a of its cost, `a` the stage's own regime row.
 + */
-+export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly (readonly number[])[], a: number): Field {
++export function ribbonField(T: Field, enclosure: Uint8Array, roads: readonly (readonly number[])[], a: number, draws: Float64Array | null = null, old = -1, askHa = 0): Field {
 +  const lattice = T.lattice;
 +  const g = lattice.graph;
 +  const road = new Uint8Array(g.targets.length);
 +  const sources = new Set<number>();
-+  for (const nodes of roads) for (let k = 1; k < nodes.length; k += 1) {
++  // Subject K: each road that leaves the enclosure, by its place in the list, with the nodes it leaves by.
++  const gates: { road: number; at: number[] }[] = [];
++  roads.forEach((nodes, ri) => { for (let k = 1; k < nodes.length; k += 1) {
 +    const u = nodes[k - 1];
 +    const v = nodes[k];
 +    for (const [p, q] of [[u, v], [v, u]]) for (let d = 0; d < 6; d += 1) if (lattice.adjacency[6 * p + d] === q) {
 +      const e = lattice.slot[6 * p + d];
 +      if (e !== -1) road[e] = 1;
 +    }
-+    if (enclosure[u] !== enclosure[v]) sources.add(enclosure[u] === 1 ? v : u);
-+  }
++    if (enclosure[u] !== enclosure[v]) {
++      const s = enclosure[u] === 1 ? v : u;
++      if (!sources.has(s)) {
++        sources.add(s);
++        const last = gates[gates.length - 1];
++        if (last !== undefined && last.road === ri) last.at.push(s);
++        else gates.push({ road: ri, at: [s] });
++      }
++    }
++  } });
 +  const weights = new Float64Array(g.weights.length);
 +  const f = quot(1, a, 'count', 'road multiplier');
 +  for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
 +    weights[e] = enclosure[u] === 1 || enclosure[g.targets[e]] === 1 ? Infinity : g.weights[e] * (road[e] === 1 ? f : 1);
 +  }
-+  const tree = dijkstraTree({ n: g.n, offsets: g.offsets, targets: g.targets, weights }, [...sources].sort((p, q) => p - q));
++  const graph = { n: g.n, offsets: g.offsets, targets: g.targets, weights };
++  if (draws !== null) {
++    // Subject K: road i's cost is divided by u_i squared, so its land goes with u_i to the fourth; a road under 2 % of the sum has none.
++    let w = gates.map((_, i) => draws[i] * draws[i]);
++    if (old >= 0) {
++      // By rank: the roads that stood before the first wall, then the later ones, each group by its uniform, the larger first; the k-th
++      // road's land goes with r to the k (r the block's first number, in [0.40, 0.75]), so its cost is divided by sqrt(r) k times over.
++      const r = 0.4 + 0.35 * draws[0];
++      const by = gates.map((q, i) => ({ i, late: q.road < old ? 0 : 1, u: draws[1 + q.road], road: q.road })).sort((p, q) => p.late - q.late || q.u - p.u || p.road - q.road);
++      const step = Math.sqrt(r);
++      w = gates.map(() => 0);
++      let x = 1;
++      for (const q of by) {
++        w[q.i] = x;
++        x *= step;
++      }
++      // The floor: while the last road's part of the asked land is under a hectare it stands bare and the others share it.
++      for (let left = by.length; left > 1; left -= 1) {
++        const all = w.reduce((s, y) => s + y * y, 0);
++        const last = by[left - 1].i;
++        if (w[last] * w[last] * askHa >= all) break;
++        w[last] = 0;
++      }
++    }
++    const sum = w.reduce((s, x) => s + x * x, 0);
++    const on = w.map((x) => (old >= 0 ? x > 0 : x * x >= 0.02 * sum));
++    const best = new Float64Array(g.n).fill(Infinity);
++    const gate = new Int32Array(g.n).fill(-1);
++    if ((globalThis as { __KONE?: number }).__KONE !== undefined) {
++      const heap = new BinaryHeap();
++      gates.forEach((q, i) => { if (on[i]) for (const s of q.at) { best[s] = 0; gate[s] = i; heap.push(s, 0); } });
++      const done = new Uint8Array(g.n);
++      while (heap.size > 0) {
++        const u = heap.pop();
++        if (done[u] === 1) continue;
++        done[u] = 1;
++        for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
++          const v = g.targets[e];
++          const c = best[u] + weights[e] / w[gate[u]];
++          if (c < best[v]) { best[v] = c; gate[v] = gate[u]; heap.push(v, c); }
++        }
++      }
++    } else gates.forEach((q, i) => {
++      if (!on[i]) return;
++      const t = dijkstraTree(graph, q.at.slice().sort((x, y) => x - y)).dist;
++      for (let u = 0; u < g.n; u += 1) if (t[u] / w[i] < best[u]) { best[u] = t[u] / w[i]; gate[u] = i; }
++    });
++    for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) best[u] = 0;
++    return { lattice, T: best, road, a, gate, gateU: old >= 0 ? w.map((x) => x * x) : gates.map((_, i) => draws[i]), gateOn: on, gateAt: gates.map((q) => q.at[0]) } as Field;
++  }
++  const tree = dijkstraTree(graph, [...sources].sort((p, q) => p - q));
 +  const dist = Float64Array.from(tree.dist);
 +  for (let u = 0; u < g.n; u += 1) if (enclosure[u] === 1) dist[u] = 0;
 +  return { lattice, T: dist, road, a };
@@ -1713,7 +1836,7 @@ index 32efe2e0..ba00bae3 100644
    // The rim's streets continue the stage's acceptance index (§6.3; no lineage key reused).
    const rim = growthStep(state, k, streams, { ...opts, boundary: grown, inner: b.set.outline, firstIndex: acceptedStreets(state, k) });
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..700d3fd4 100644
+index 3a8a8ea3..2c19663b 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -41,16 +41,20 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
@@ -2145,7 +2268,21 @@ index 3a8a8ea3..700d3fd4 100644
      if (miss !== null) unserved.push({ stage: k, pick: pick.ordinal, ...miss });
    }
    state.report.work['route.nodes'] += work.n;
-@@ -1022,7 +1200,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1004,6 +1182,13 @@ export function mainRoadStream(slice: S3Slice): Stream {
+   return createRng().stream(slice.site.townKey, STAGES.S5 as StageId, CONCERNS['growth.mainroad'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
+ }
+ 
++/** Subject K: one uniform a road that leaves the last wall, a block of 64 so that one road more moves no other's number. */
++function unevenDraws(slice: S3Slice): Float64Array {
++  if ((globalThis as { __UNEVEN?: number }).__UNEVEN === 2) return new Float64Array(64).fill(1);
++  const s = createRng().stream(slice.site.townKey, STAGES.S5 as StageId, CONCERNS['growth.weight'], { reroll: 0, attempt: 0, epoch: 0, salt: 0 });
++  return Float64Array.from({ length: 64 }, () => s.float01());
++}
++
+ /**
+  * The enclosure of stage k − 1 that a walled stage k's boundary holds where the selection alone lets it cross the wall
+  * standing before it (C-0475 (2); §4.4 S5a *Boundary*: "the union keeps
+@@ -1022,7 +1207,9 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
    const T = state.field.T;
    let held: Uint8Array | null = null;
    for (let u = 0; u < sel.length; u += 1) {
@@ -2156,14 +2293,14 @@ index 3a8a8ea3..700d3fd4 100644
      if (clearOf(lattice.points[u])) continue;
      held ??= sel.slice();
      held[u] = 1;
-@@ -1042,11 +1222,52 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
+@@ -1042,11 +1229,52 @@ function heldEnclosure(state: GrowthState): Uint8Array | null {
   */
  function heldBoundary(state: GrowthState, k: number, walled: boolean): StageBoundary {
    const land = state.slice.site.land;
 -  const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure });
 +  // Trial (subject E): an unwalled stage outside a wall takes its land along the gate roads, by its own regime's ratio.
 +  const along = !walled && lastWall(state) !== null && (globalThis as { __RIBBON?: number }).__RIBBON !== undefined;
-+  const landOn = (t: Field): Field => along ? ribbonField(t, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a')) : t;
++  const landOn = (t: Field): Field => along ? ribbonField(t, state.enclosure, [...((globalThis as { __S4N?: number[][] }).__S4N ?? []), ...state.stages.flatMap((q) => q.roads.map((w) => w.nodes))], state.slice.site.tables.table('regimes').num(state.slice.site.land.regimes[k - 1], 'a'), (globalThis as { __UNEVEN?: number }).__UNEVEN === undefined ? null : unevenDraws(state.slice), (globalThis as { __UNEVEN?: number }).__UNEVEN === 3 ? ((globalThis as { __S4N?: number[][] }).__S4N ?? []).length : -1, land.stagesHa[k - 1] + (state.folded[k - 1] ?? 0)) : t;
 +  const field = landOn(state.field);
 +  let plain = stageBoundary(field, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
 +  if (k === 2 && (globalThis as { __S4N?: number[][] }).__S4N !== undefined) {
@@ -2212,7 +2349,7 @@ index 3a8a8ea3..700d3fd4 100644
    if (held === state.enclosure) return b;
    const enclosureCm2 = landOf(state.field, state.enclosure);
    const addedCm2 = b.landCm2 - enclosureCm2;
-@@ -1096,19 +1317,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
+@@ -1096,19 +1324,25 @@ export function mainRoadsStep(state: GrowthState, k: number, stream: Stream): Ke
    const c0 = crossingsThrough(b0.set.outline, lines, centre);
    rec.crossings = c0;
    rec.count = mainRoadCount(site, k, b0);
@@ -2240,7 +2377,7 @@ index 3a8a8ea3..700d3fd4 100644
    const cs = routed.courses;
    // A re-drawn destination is kept as an outline vertex too (the selection unchanged).
    if (routed.pins.length > picks.length) rec.boundary = withPins(b0, routed.pins);
-@@ -1143,12 +1370,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
+@@ -1143,12 +1377,28 @@ export function traceStep(state: GrowthState, k: number): KernelResult<GrowthSta
      if (prev === null) return err('E_INVARIANT', `S5a: stage ${String(k)} is walled with no earlier enceinte standing`);
      // The stage's water gates take the lowest gate:w<i> no earlier enceinte holds (C-0324 (3)): no count is handed on.
      // The strips read every arena way they meet at its own local width from its Way record (Q132; C-0474).
