@@ -1,3 +1,52 @@
+diff --git a/plat/packages/layout/src/backbone/stage.ts b/plat/packages/layout/src/backbone/stage.ts
+index 491b03e0..bc732cc1 100644
+--- a/plat/packages/layout/src/backbone/stage.ts
++++ b/plat/packages/layout/src/backbone/stage.ts
+@@ -267,6 +267,32 @@ export function routesFromSlice(
+     unserved.push(part.id);
+     return false;
+   };
++  // Trial: the frame's point nearest to `end` that dry ground alone reaches from `from`.
++  const nearestReached = (end: number, from: number, mask: Uint8Array): number => {
++    const g = lattice.graph;
++    const seen = new Uint8Array(g.n);
++    const stack = [from];
++    seen[from] = 1;
++    let best = from;
++    let bestD = Infinity;
++    while (stack.length > 0) {
++      const u = stack.pop() as number;
++      if (lattice.rim[u] === 1) {
++        const d = (pts[u].x - pts[end].x) ** 2 + (pts[u].y - pts[end].y) ** 2;
++        if (d < bestD || (d === bestD && u < best)) {
++          best = u;
++          bestD = d;
++        }
++      }
++      for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
++        const v = g.targets[e];
++        if (seen[v] === 1 || !(g.weights[e] < Infinity) || rg.deckOf[e] !== -1 || (mask[v] !== 1 && v !== from)) continue;
++        seen[v] = 1;
++        stack.push(v);
++      }
++    }
++    return best;
++  };
+   const order = slice.gates.map((g, i) => ({ g, i })).sort((a, b) => a.g.ordinal - b.g.ordinal);
+   order.forEach(({ g, i }, rank) => {
+     const r = slice.routes.find((q) => q.ordinal === g.ordinal) as GateRoute | undefined;
+@@ -282,7 +308,10 @@ export function routesFromSlice(
+     const keepIn = Math.max(0, gi - WAY_SPAN_NODES);
+     const inward = laddered(rg, r.nodes.slice(0, keepIn + 1), [r.nodes[0]], [r.nodes[keepIn]], without(inside, r.nodes.slice(keepIn + 1, gi + 1)), 'primary', `${gate.id}/in`);
+     const outFrom = Math.min(r.nodes.length - 1, gi + 1 + WAY_SPAN_NODES);
+-    const outward = laddered(rg, r.nodes.slice(outFrom), [r.nodes[outFrom]], rim, without(outside, r.nodes.slice(gi + 1, outFrom)), 'through', `${gate.id}/out`);
++    // Trial (subject C): a road solved again keeps its own end at the frame; the frame's nearest point only where that end is not reached.
++    const own = (globalThis as { __RADIAL?: number }).__RADIAL !== undefined ? [r.nodes[r.nodes.length - 1]] : rim;
++    const outMask = without(outside, r.nodes.slice(gi + 1, outFrom));
++    const outward = laddered(rg, r.nodes.slice(outFrom), [r.nodes[outFrom]], own, outMask, 'through', `${gate.id}/out`) ?? (own === rim ? null : laddered(rg, r.nodes.slice(outFrom), [r.nodes[outFrom]], [nearestReached(own[0], r.nodes[outFrom], outMask)], outMask, 'through', `${gate.id}/out`) ?? laddered(rg, r.nodes.slice(outFrom), [r.nodes[outFrom]], rim, outMask, 'through', `${gate.id}/out`));
+     const inNodes = inward === null ? null : simple([...inward.nodes, ...r.nodes.slice(keepIn + 1, gi + 1)], inward.class, `${gate.id}/in`);
+     const outNodes = outward === null ? null : simple([...r.nodes.slice(gi + 1, outFrom), ...outward.nodes], outward.class, `${gate.id}/out`);
+     if (inward !== null && inNodes !== null) {
 diff --git a/plat/packages/layout/src/enceinte/commit.ts b/plat/packages/layout/src/enceinte/commit.ts
 index 18cbc0ec..d03dd2d2 100644
 --- a/plat/packages/layout/src/enceinte/commit.ts
@@ -1618,7 +1667,7 @@ index 31f3a312..0a39e7c4 100644
    // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
    if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
 diff --git a/plat/packages/layout/src/growth/mainRoads.ts b/plat/packages/layout/src/growth/mainRoads.ts
-index 3a8a8ea3..bfa325a2 100644
+index 3a8a8ea3..0fdc8282 100644
 --- a/plat/packages/layout/src/growth/mainRoads.ts
 +++ b/plat/packages/layout/src/growth/mainRoads.ts
 @@ -41,16 +41,19 @@ import { routeGraph, routeLadder, type RouteGraph } from '../backbone/route.js';
@@ -2021,7 +2070,8 @@ index 3a8a8ea3..bfa325a2 100644
 -  const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure });
 +  const plain = stageBoundary(state.field, k, land, { enclosure: state.enclosure, roundCm: walled ? roundRadius() : null });
    const wall = walled ? lastWall(state) : null;
-   if (wall === null || state.enclosure === null || !crossesCore(plain.set.outline, [wall])) return plain;
+-  if (wall === null || state.enclosure === null || !crossesCore(plain.set.outline, [wall])) return plain;
++  if (wall === null || state.enclosure === null || (roundRadius() === null && !crossesCore(plain.set.outline, [wall]))) return plain;
    const held = heldEnclosure(state);
 -  const b = stageBoundary(state.field, k, land, { enclosure: held });
 +  const b = stageBoundary(state.field, k, land, { enclosure: held, roundCm: roundRadius() });
