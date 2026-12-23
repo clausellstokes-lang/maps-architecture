@@ -1,0 +1,74 @@
+[
+ {
+  "file": "round-c01-s9.json",
+  "place": "this",
+  "old": " LEGS LAND TOGETHER WITH M0-c-02 S9 (child FQ's",
+  "new": " LEGS LAND TOGETHER WITH M0-c-02 S10 (child FQ's"
+ },
+ {
+  "file": "round-c01-s9.json",
+  "place": "this",
+  "old": "0-c-02 S9. THE SEAM WITH M0-c-02 S9 (child FQ's",
+  "new": "0-c-02 S9. THE SEAM WITH M0-c-02 S10 (child FQ's"
+ },
+ {
+  "file": "round-c01-s9.json",
+  "place": "this",
+  "old": "is traced on its edge as M0-c-02 S9's LINE 5",
+  "new": "is traced on its edge as M0-c-02 S10's LINE 4"
+ },
+ {
+  "file": "round-c01-s9.json",
+  "place": "lines[2].line",
+  "old": " reads this line against M0-c-02 S9's entry bef",
+  "new": " reads this line against M0-c-02 S10's entry bef"
+ },
+ {
+  "file": "round-c01-s9.json",
+  "place": "lines[2].required_change",
+  "old": " and no index one unless M0-c-02 S9 needs it th",
+  "new": " and no index one unless M0-c-02 S10 needs it th"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "this",
+  "old": "h, landing together with M0-c-02 S9 (as leg 1 s",
+  "new": "h, landing together with M0-c-02 S10 (as leg 1 s"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "this",
+  "old": " 60 runs). THE SEAM WITH M0-c-02 S9 (child FQ's",
+  "new": " 60 runs). THE SEAM WITH M0-c-02 S10 (child FQ's"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "this",
+  "old": "is traced on its edge as M0-c-02 S9's LINE 5",
+  "new": "is traced on its edge as M0-c-02 S10's LINE 4"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "lines[4].line",
+  "old": " reads this line against M0-c-02 S9's entry bef",
+  "new": " reads this line against M0-c-02 S10's entry bef"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "lines[4].required_change",
+  "old": " handed the line through M0-c-02 S9's option `l",
+  "new": " handed the line through M0-c-02 S10's option `l"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "lines[4].required_change",
+  "old": "is traced on its edge as M0-c-02 S9's LINE 5",
+  "new": "is traced on its edge as M0-c-02 S10's LINE 4"
+ },
+ {
+  "file": "round-c04-s9.json",
+  "place": "lines[4].required_change",
+  "old": "o not change. ALSO, with M0-c-02 S9's LINE 5",
+  "new": "o not change. ALSO, with M0-c-02 S10's LINE 4"
+ }
+]
