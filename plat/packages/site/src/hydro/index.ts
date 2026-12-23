@@ -6,8 +6,8 @@
 // F-RIVER's carve / re-trace / inlet rungs, F-WORK's coarser grid and R12-5's `hydroCoarsen` switch. This index and
 // its folder are M0-e-02's. Its files also export, at file level, helpers shared by path inside `@plat/site`; they are
 // not part of the package's API and so are not listed here (J263 Q1): course.ts `segParam` (read by the water folder's
-// geometry.ts) and `cellIndexAt` (its outfalls.ts), `lengthQuotient`; field.ts `invOfCols`, `rowOf`; d8.ts `slopeKey`
-// (the last four read by this folder's files).
+// geometry.ts) and `cellIndexAt` (its outfalls.ts), `lengthQuotient`; field.ts `invOfCols`, `rowOf`; d8.ts `slopeKey`;
+// strategy.ts `easeWidths`; params.ts `BANK_EASE_SHARE` (the last six read by this folder's files).
 export {
   cellCount,
   codeOf,

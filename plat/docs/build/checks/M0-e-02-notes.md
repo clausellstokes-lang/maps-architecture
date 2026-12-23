@@ -976,3 +976,155 @@ base's hydro sources in the checker's `mirrorB` — the round does not move the 
 `bench/test/timing-phase/script.test.ts`'s real-detector case (Q209's load flake: green alone at one worker and the
 same seed, 19 / 19). Two seats of the one lane (J714's long-wait hand-off); every mutant restored, the mirrors
 `cmp`-checked against the tree.
+
+## Hardening round S6 (lane `build/M0-e-02-fix-s6`, 2026-12-23; the session's round on queue row Q281, one part of the change M0-e-03 S7 belongs to and landing with it; J237 (2), J238, J263 Q1, J264, J290, J567, N-45, N-58; choices C-0556) — the builder's row-by-row outcome
+
+Inside the item's owns only. Source: `hydro/strategy.ts` (`easeWidths`, new, file-level; `widthProfile` calls it),
+`hydro/params.ts` (`BANK_EASE_SHARE` = 0.125, file-level), `hydro/index.ts` (the header names the two; no export line
+changes). Tests: `widths.test.ts`, new, 16 tests; `RELIEF_60`, `RELIEF_3000` and `terrainOf` moved unchanged from
+`relief-bar.test.ts` to `support.ts`, no assertion touched. Built on M0-e-03 S7's tree. In what follows BEFORE is that tree.
+
+| row | outcome | what changed | pins | mutants |
+|---|---|---|---|---|
+| LINE 1 (Q281) | **FIXED**, a declared shift | After the law is read, one pass from the last vertex but one up to the first: a full width becomes the larger of its own and the eased width of the next vertex less a quarter of the course between them (an eighth on each bank), rounded. The estuary then widens the eased profile by its own rule. River and tributary alike | `widths.test.ts`: (a) seven by hand; (b) one at random; (c) seven on whole runs; (d) one bar over 162 bodies | M0 to M12, all red |
+
+**The pins on whole runs.** The river of the 3 000 m relief steps from 28.22 to 52.17 m between two vertices 5.15 m apart
+(default cells) and from 25.93 to 52.17 m, 3.88 m apart (`hydroCoarsen`). Its recorded widths equal the test's own easing of
+the test's own reading of the law, vertex for vertex; the raster carved again from the raster before equals the run's cell
+for cell, and one carved to the law's own widths does not; with an estuary (the step 231 and 242 m before the end) every
+width is the eased one times the factor there. The tributary is `basin`, river 320°, tributary 50°, seed 1: 7.59 to 10.83 m.
+The bar (d): of 162 bodies (the ten small fixtures, four bearings, both cells, each with a tributary, and the relief's two
+rivers) **26 grew from one vertex to the next by more than a quarter of the course and half a centimetre, now none**; two
+places at most a half-width apart differed by more than 1.3 times on 3, now on none.
+
+### The mutants (J169, J183)
+
+In the lane's mirror (deleted), each alone, `packages/site/test/hydro` whole at 1 000 fuzz runs, seed 1223202601, no bail;
+the clean mirror 96 / 96. M0 is the fault itself.
+
+| id | mutation | red | among them |
+|---|---|---|---|
+| M0 | no easing | 6 | (c) both cells, the ground, the tributary, (d) |
+| M1 | an eighth of the course taken from the full width | 12 | (a), (b), (c), (d) |
+| M2 | the pass run downstream, the lower width lowered | 12 | (a), (b), (c), (d) |
+| M3 | the estuary before the easing | 2 | 'the same river with an estuary', both cells, alone |
+| M4 | the pass stopped at the first vertex that needs nothing | 9 | 'one step', 'two steps', (b), (c), (d) |
+| M4b | the pass stopped where the rounded width falls under a level profile's | 7 | (b), (c), (d) |
+| M5 | the law's width of the next vertex read | 12 | (a), (b), (c), (d) |
+| M6 | a floor in place of the rounding | 6 | the rounding by hand, (b), (c), (d) |
+| M7 | the carve handed the law's profile, the body the eased one | 2 | 'the ground is carved to the eased widths', both cells, alone |
+| M7b | the body handed the law's profile, the carve the eased one | 9 | (c), (d), and `river.test.ts`'s estuary |
+| M8 | a tributary left out | 2 | the tributary, (d) |
+| M9 | the river left out | 5 | (c), (d) |
+| M10 | a quarter of the course for each bank | 12 | (a), (b), (c), (d) |
+| M11 | the input written in place | 2 | 'a profile without a step …', (b) |
+| M12 | the rounding at the end alone | 5 | the rounding by hand, (b), (c), (d) |
+
+### The declared shift: the 400 census towns (CITY, seeds 0 to 99 of each family), S1 through the runner, before and after
+
+| | relief-60 `default` | relief-60 `coarse` | relief-3000 `default` | relief-3000 `coarse` | all |
+|---|---|---|---|---|---|
+| rivers that move | 94 | 91 | 85 | 69 | 339 of 400 |
+| a bank's move: middle / largest, m | 4.5 / 18.3 | 4.2 / 19.7 | 3.1 / 15.5 | 3.0 / 21.1 | 3.9 / 21.1 |
+| the course beside which a bank moves by over 10 cm: middle / largest, m | 62 / 155 | 59 / 175 | 46 / 142 | 39 / 172 | 53 / 175 |
+| the committed water's area: middle / largest, % | 0.10 / 1.43 | 0.10 / 1.59 | 0.11 / 4.59 | 0.15 / 4.52 | 0.11 / 4.59 |
+| rivers with a step over 1.3 times (one half-width of course) | 33 → 0 | 31 → 0 | 49 → 0 | 37 → 0 | 150 → 0 |
+| over 1.6 times | 10 → 0 | 6 → 0 | 26 → 0 | 22 → 0 | 64 → 0 |
+| the largest step | 2.059 → 1.124 | 3.125 → 1.125 | 3.510 → 1.125 | 3.361 → 1.125 | 3.510 → 1.125 |
+| crossing sites | 3 321 → 3 321 | 3 308 → 3 308 | 1 859 → 1 859 | 1 325 → 1 325 | 9 813 → 9 813 |
+| S1 refused; bodies dropped; `retried` | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0, before and after |
+
+Equal on all 400: every course, its control knots and `nextControl`; the river report's rows (attempt, `fits`,
+`reachesCore`, the outfall, the deepest cut, the corridor), its requested rows, ladder uses and warnings (none);
+`flowAccum`; the frame's outfalls. Every recorded width is the easing of the one before. **No crossing site appears, goes or
+changes its type** (matched by search window); 256 stand elsewhere in their window, in 189 towns, by 4.8 m of course in the
+middle and 245 m at most (relief-3000 `default` 98). S1 (9) finds one bank outfall more or fewer in 22 towns and two fewer in
+one, relief-3000 `default` 51, because the banks move. The 61 rivers that do not move keep their ground, sites, outfalls and area.
+
+**The fast ring and the kernel's.** In the 400 none changes: relief-60 `default` 96 stands on the kernel's before and
+after. Of the 39 rivers of `q281.list` one leaves the fast ring, relief-3000 `default` 351, `near-touch`; S1 commits it, nothing
+dropped, every stage-end row holding.
+
+**Q281's places** (the 39 rivers, the widths of this tree; M0-e-03 S7's fast ring against the kernel's buffer of the same
+course, clipped): 44 places over 5 m → **7**, none over 7.1 m: relief-3000 `default` 593 (7.1), 902 (6.7), 257 (6.5), 655 (5.2),
+relief-60 `coarse` 146 (6.9), 768 (5.8), relief-60 `default` 554 (5.3). `default` 351 is not in the second count (no fast ring).
+The entry's own figures are reproduced river for river. The 39 rivers' sites: 1 144 → 1 144, none appears, goes or changes type.
+
+**Seven towns S1 to S6** (relief-3000 `default` 13, 351, `coarse` 7; relief-60 `default` 5, 20, 96, `coarse` 5): no stage refuses before or after, no body dropped (S2 is not registered there).
+
+**S1's time** on ten river towns, before and after by turns, three rounds, the middle one summed: 6.09 s → 5.99 s, no
+town slower by more than 16 ms. Informative only: this is not the reference machine.
+
+### The small fixtures: two tributaries, an estuary (twelve terrains, nine bearings, both cells, seeds 1 to 3; 648 runs a column)
+
+| | no tributary, no mouth | no tributary, estuary | two tributaries, no mouth | two tributaries, estuary |
+|---|---|---|---|---|
+| runs in which a width moves | 76 | 76 | 273 | 273 |
+| rivers / tributaries that move | 76 / 0 | 76 / 0 | 78 / 327 | 78 / 327 |
+| S1 refused; hard rows broken | 0 → 0; 0 → 0 | 0 → 0; 0 → 0 | 0 → 0; 0 → 0 | 0 → 0; 0 → 0 |
+| bodies dropped `refused` / `empty` | 0 / 0 | 0 / 0 | 2 / 0, the same | 3 / 7, the same |
+| `retried` | 0 → 0 | 0 → 0 | 0 → 0 | 1 → 1 |
+| estuary not split | | 13 → 12 | | 12 → 11 |
+| crossing sites that appear / go / change type | 0 / 0 / 0 | 2 / 2 / 0 | 0 / 0 / 0 | 2 / 3 / 0 |
+
+Every river report's rows are equal. From the kernel's ring to the fast one: `eastward` 240° estuary `default`, seed 3 without and
+seed 1 with tributaries (`near the edge`; the estuary is now split off). None the other way. Three tributaries on the kernel's
+ring now need M0-e-03 S7's mend: `gully` 80° estuary `coarse` 2 (tributary 0), `bowlR` 200° `default` 1 without and with an
+estuary (tributary 1). The dropped bodies are the same bodies for the same reasons.
+
+### The refusal census (J264 (4), N-58) and verdicts (J290)
+
+3 031 towns and runs above through S1: **0 refused before, 0 after**; dropped bodies 12 → 12, `retried` 1 → 1. `runRivers` itself
+refuses nothing there, before or after; no refusal of its own reads a width. The 12 are courses laid on one another (OUR OWN
+INTERMEDIATE; C-0229 (2) drops the later one and reports it): M0-e-03's, unmoved by this round.
+
+### What moves in other items' tests — REPORTED, for the session's joint landing (nothing edited)
+
+| test | cause | before | after |
+|---|---|---|---|
+| `packages/site/test/water/mouths.test.ts` 'a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 …' (M0-e-03 S7's) | the river's and the tributary's eased widths; the case is still the one the title names (a vertex within the weld's reach, `fallbacks` `meets an earlier body` alone) | 48 points, digest `d5ac166a47fd…` | 49 points, digest `06e2916be872…` |
+
+### Not this round's
+
+The river still doubles over some 100 to 250 m with nothing drawn joining it; to draw the arm, or follow it, is the wish the
+entry names for after M1 (J156). No source was written for it.
+
+### Gates
+
+`install --frozen-lockfile`, `build`, `lint` (its probe-red lines printed; run again over the finished documents) and `scan`
+(0 unreviewed): exit 0. NEAR, `packages/site/test/hydro` at full strength: 6 files, 96 / 96, seed 1223202602 (80 before the
+round). The scan tests (J812: `terrain/range`, `water/{hardening-s7,one-door,stage,slow-rings}`) at 1 000 runs: 5 files,
+85 / 85. RELATED@1000 over `strategy.ts`, `params.ts` and `index.ts`: 305 files in 26 chunks, 3 827 of 3 830, seed 1223202602.
+Its three reds, none of a test of this item:
+
+* `packages/site/test/water/mouths.test.ts`, the seam above.
+* `packages/layout/test/growth/s5ab/held.test.ts`, relief-60 `default` seed 13 at CITY: the seam M0-e-03 S7 declared, and this
+  round leaves its three values where S7 put them, though this town's river moves (by up to 5.24 m of width): `T3_SEED13`
+  82591.08012701783, `OUTLINE3_SEED13` 177, `WALL2_OUTSIDE_SEED13` 4, read alike on the tree before the round and after it.
+* `bench/test/site/summary.test.ts`'s canary, on the head's declared list (J772 (7)): the same digest `4c9647bf…` before the round
+  and after it; the river of relief-60 `coarse` seed 46 is one of the 61 that do not move.
+
+The last two were run again alone, at one worker and the same seed, on the tree before the round and on the round's sources.
+The landed records are written after this section, and `landed:verify` after them.
+
+## Closing check of hardening round S6 (lane `check/M0-e-02-close-s6`, 2026-12-23) — the checker's notes
+
+The verdict is `checks/M0-e-02-s6.md` (**PASS**). Probes and mutants were the checker's own (its mirrors under
+`maps-scratch/waves/check-M0-e-02/s6/`: `m1` – `m3` the round's sources, `mB` the three hydro sources of the tree before
+the round — the sibling item's checker mirror of 02:40, its `strategy.ts` the `11da3ee6…` this file's S5 section
+records; 20 mutants on `widths.test.ts`, all red, a clean control green; the 400 census towns and Q281's 39 rivers to
+S1 from two bundles, the towns again with `terrain.outfalls`; the small fixtures through `runRivers` and `runS1` on
+three forms — the registered pattern, 2 592 runs a side, and two wider ones of 2 880 and 6 400). RELATED at 1 000 runs (305 files in
+26 chunks, seed 1223202602): 3 827 of 3 830; its three reds, each run again alone on the tree and on `mB` at that seed, are
+the seam the builder REPORTED (`water/mouths.test.ts` '… keeps every byte …', 48 → 49 points: red on the tree, green on
+`mB`) and two of the head's declared list, red on both sides with the same figures (`layout` `growth/s5ab/held.test.ts`
+seed 13; `bench` `site/summary.test.ts`'s canary). Two seats of the one lane (J714's long-wait hand-off between them).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | **One tributary stub that stood on a mended ring is dropped after the round** — beyond the registered pattern (there: dropped 12 → 12, the same bodies). `valleyWithCrater`, default cells, river from 270°, tributaries from 0° and 180°, seed 1, with and without an estuary (two runs of this lane's form A: the item's ten fixtures × eight bearings at 45° × no / one / two tributaries × no mouth / estuary × both cells × seeds 1 – 3): `runRivers` equal before and after; `water:tributary:1` is a two-vertex course of 64 m from the south edge, 12.5 m beside `water:tributary:0`'s exit, joining it, both 1 217 cm wide. Before: `fallbacks` 'mouth: no mouth' then 'mended on the kernel's rings: its banks drawn onto the shore they lie beside' — it stood. After: tributary 0's widths above its last growth are eased (901 → 1 061, 901 → 1 139 cm), `fallbacks` 'mouth: no mouth; the kernel's ring: not clear (meets an earlier body)', `dropped` `refused`; S1 ok, every stage-end row holding. Form A: dropped 12 → 14; form B (sixteen bearings, seeds 4 – 8, 6 400 runs): 22 → 22, the same bodies; none the other way. So C-0556's 'dropped bodies 12 → 12, the same ones' and this file's 'unmoved by this round' hold on the pattern, not beyond it | **The session's ruling at the joint landing with M0-e-03 S7.** J290: OUR OWN INTERMEDIATE (a later course laid in an earlier body's channel; C-0229 (2) drops and reports it), MAKE-IT-SUCCEED at its owner — M0-e-03's mend beside a receiver whose bank the easing moved, or `inletOf`'s choice of a tributary inlet beside a delivered course's exit (M0-e-02's, not this round's). Replay: `maps-scratch/waves/check-M0-e-02/s6/out/small/{B,T}.jsonl`, id `valleyWithCrater default 27000 t2 none 1`; `probes/small.mts`. The next writer of C-0556's line states the count's form | the joint landing / M0-e-03's next hardening round (before M4) |
+| N-s6c-2 | **S1's kernel notices differ in 3 of the 400 census towns** (relief-60 `default` 12: one `W_ATTRACTED` more; `default` 96: one `W_PLACED` fewer; relief-60 `coarse` 62: one `W_ATTRACTED` fewer): the water stage's insertion notices on the moved banks. The RIVER report's warnings are equal on all 400, which is what the entry asks and what C-0556 says | none; one clause in the declared shift when the row is next written | M4 |
+| N-s6c-3 | **C-0556 does not name S1 (9)'s bank outfalls**; this file's S6 section does, and its figures are re-measured to the town: `terrain.outfalls` 109 962 → 109 958 on the 400 towns, the frame's 18 339 → 18 339, the count of bank outfalls different in 23 towns (+1 in 10, −1 in 12, −2 in relief-3000 `default` 51), in none whose river does not move | one clause in the row at its next writer (the session's joint re-recording reads `terrain.outfalls`) | the joint landing |
+| N-s6c-4 | **The header of `hydro/index.ts` lists the file-level helpers but not `carve.ts`'s `carveJoint` and `JointBed`** (read by path by `strategy.ts` since S3 and now by `widths.test.ts`); older than this round, which kept the header's list right for its own two names | one clause in the header at the item's next round | M4 |
+| N-s6c-5 | **A question on the builder's ledger row L-0939 (J825 (3), J871)**: beside the folder the entry names it reports 'one `ls` of the folder `spec-e03-s7-2026-12-22`' under `docs/validation/` 'with its output thrown away: no name was seen'. No file was opened and nothing of it is used; by rule (8) a listing outside the named folder is a question for the managing seat, not a failing line. This lane opened of `docs/validation/` only `river-width-steps-2026-12-23/` (README.md, the scripts, lists and tables; no picture, not `round-e02-s6.json` beyond its keys) | the managing seat reads the row | — |
+| N-s6c-6 | **Two figures of the declared shift depend on the measure, which neither C-0556 nor this file's S6 table states.** (1) 'The course beside which a bank moves by over 10 cm: 53 m in the middle, 175 m at most' (and C-0556's 'beside no river is more than 175 m of course touched') is reproduced to the figure in all four families when a stretch between two vertices is counted with its UPPER vertex alone (62 / 155, 59 / 175, 46 / 142, 39 / 172); counted whenever either end moves it is 72 m in the middle and 192 m at most (relief-60 `coarse` 5), six rivers over 175 m. (2) Crossing sites that stand elsewhere: 256 in 189 towns matched by search window (the builder's) against 246 in 183 towns compared place by place in the report's order (point, arc or span; this lane's). None appears, goes or changes its type on either measure | one clause naming the measure when the row or the table is next written | M4 |

@@ -22,7 +22,7 @@ import { accumulate, d8, recomputeCorridors, type Corridor, type D8Result } from
 import { cellCount, D8_DX, D8_DY, hydroField, invCols, invOfCols, onBorder, rowOf, type HydroField } from './field.js';
 import { resolveFlats, type FlatsResult } from './flats.js';
 import { priorityFlood, type FloodResult } from './flood.js';
-import { CORE_SHARE, ESTUARY_FACTOR, ESTUARY_LENGTH_M, hydroParams, type HydroParams } from './params.js';
+import { BANK_EASE_SHARE, CORE_SHARE, ESTUARY_FACTOR, ESTUARY_LENGTH_M, hydroParams, type HydroParams } from './params.js';
 import { riverSurface, surfaceCapCm, type RiverSurface } from './surface.js';
 import { descentLine, edgePoint, inletMasks, knotVertices, MeanderDraws, traceRiver, type Inlet, type RiverTrace } from './trace.js';
 import type { RiverBlueprint, RiverLadderUse, RiverOptions, RiverOutcome, RiverReport, RiverRequest, RiverRequested, RiverRun, RiverStrategy } from './types.js';
@@ -696,15 +696,34 @@ function runningMin(field: HydroField, cells: readonly number[]): number[] {
 }
 
 /**
+ * A width profile eased upstream of its growths (hardening round S6, Q281): from the last vertex but one up to the first,
+ * each full width becomes the larger of its own and the eased width of the next vertex less BANK_EASE_SHARE of the course
+ * between the two for each bank, rounded to the centimetre. `arcs` is the course's arc length at each vertex. The last
+ * width stays; none falls, and none passes the largest width downstream of it, so a profile that never narrows downstream
+ * still never does, and one inside a band stays inside it. A new array; `widths` is left as it is. File-level: shared by
+ * path, not part of the package's API (J263 Q1's convention).
+ */
+export function easeWidths(widths: readonly number[], arcs: ArrayLike<number>): number[] {
+  const out = [...widths];
+  for (let v = out.length - 2; v >= 0; v -= 1) {
+    const eased = Math.round(out[v + 1] - 2 * BANK_EASE_SHARE * (arcs[v + 1] - arcs[v]));
+    if (eased > out[v]) out[v] = eased;
+  }
+  return out;
+}
+
+/**
  * The width profile (§4.2 S1 (3)): at each course vertex w0 · acc^0.4 from the accumulation of its hydrology cell
  * (on a corridor, the corridor cell's), never narrower than upstream (O1 (b): width never decreases downstream),
- * clamped to the class band; the basic estuary widens the last ESTUARY_LENGTH_M to ESTUARY_FACTOR times.
+ * clamped to the class band. Where that law steps up, the course upstream of the step widens towards it, each bank by at
+ * most BANK_EASE_SHARE of the course gone (`easeWidths`). Last, the basic estuary widens the last ESTUARY_LENGTH_M of the
+ * eased profile to ESTUARY_FACTOR times.
  */
 export function widthProfile(field: HydroField, params: HydroParams, course: readonly XY[], corridor: readonly number[] | null, band: readonly [number, number], cellCm: number, estuary: boolean): number[] {
   const g = field.grid;
   const onCorridor = new Map<number, number>();
   if (corridor !== null) corridor.forEach((c, k) => onCorridor.set(c, k));
-  const out: number[] = [];
+  const law: number[] = [];
   let acc = 1;
   let lastK = -1;
   for (const p of course) {
@@ -717,10 +736,11 @@ export function widthProfile(field: HydroField, params: HydroParams, course: rea
       if (field.flowAccum[c] > acc) acc = field.flowAccum[c];
     }
     const w = widthCm(params, acc, cellCm, band);
-    out.push(out.length > 0 && out[out.length - 1] > w ? out[out.length - 1] : w);
+    law.push(law.length > 0 && law[law.length - 1] > w ? law[law.length - 1] : w);
   }
+  const arcs = arcLengths(course);
+  const out = easeWidths(law, arcs);
   if (estuary && course.length > 1) {
-    const arcs = arcLengths(course);
     const total = arcs[arcs.length - 1];
     const e = ESTUARY_LENGTH_M * 100;
     for (let v = 0; v < course.length; v += 1) {

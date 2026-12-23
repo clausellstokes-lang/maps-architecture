@@ -4,11 +4,11 @@
 // accumulation — on the hydrology grid over frame and margin at each rung's cell (§12.4's ≈ 102 000 cells at CITY),
 // with a river from the highest edge carved into the same terrains; then the same bars with R12-5's hydroCoarsen
 // switch (the cell one step coarser, nothing else changed — every bar still holds at the coarser cell).
-import { CONCERNS, streamFromKey } from '@plat/kernel';
+import { CONCERNS } from '@plat/kernel';
 import type { Cdeg, Cm, Terrain, WaterBody } from '@plat/model';
 import { rungProfile, type BaseRung } from '@plat/tables';
 import { describe, expect, it } from 'vitest';
-import { arenaReach, buildTerrain, GROUND_KEY, hydroGridOver, siteFrame, terrainParams, TOWN_ROOT, type SiteRequest } from '../../src/terrain/index.js';
+import { arenaReach, hydroGridOver, siteFrame, TOWN_ROOT } from '../../src/terrain/index.js';
 import {
   accumulate,
   chaikin,
@@ -36,23 +36,10 @@ import {
   type RiverSurface,
   type XY,
 } from '../../src/hydro/index.js';
-import { bedAlong, carveBars, courseOf, D8_STEPS, drainPath, nonIncreasing, siteContext, TABLES } from './support.js';
-
-/** The 60 m relief fixture: S0's rolling class (amplitude 60 m). */
-const RELIEF_60: SiteRequest = { relief: 'rolling' };
-/** The 3 000 m relief fixture: a hill-acropolis site, a 3 000 m hill under the town's centre on hilly ground. */
-const RELIEF_3000: SiteRequest = { relief: 'hilly', primitives: [{ kind: 'hill', at: { x: 0 as Cm, y: 0 as Cm }, radiusM: 1200, heightM: 3000 }] };
+import { bedAlong, carveBars, courseOf, D8_STEPS, drainPath, nonIncreasing, RELIEF_3000, RELIEF_60, siteContext, TABLES, terrainOf } from './support.js';
 
 /** These fixtures build rasters of 0.4 – 1.6 × 10⁶ cells: a generous timeout for a contended machine. */
 const HEAVY = 240_000;
-
-function terrainOf(rung: BaseRung, request: SiteRequest, key: number): Terrain {
-  const f = siteFrame({}, rungProfile(rung), TABLES);
-  if (!f.ok) throw new Error(f.detail);
-  const r = buildTerrain({ id: 'terrain:relief', key: GROUND_KEY, frame: f.value, params: terrainParams(TABLES, rung), epoch: 0 }, request, streamFromKey([key, 0, 0, 0]));
-  if (!r.ok) throw new Error(r.detail);
-  return r.value;
-}
 
 function clone(t: Terrain): Terrain {
   return { ...t, heightCm: Int32Array.from(t.heightCm), hydro: { ...t.hydro } };
