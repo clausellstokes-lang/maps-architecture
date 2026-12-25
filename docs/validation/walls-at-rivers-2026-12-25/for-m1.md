@@ -20,5 +20,7 @@ M0 builds: the town's limit, one bank, the quay strip, the reduced count, the br
 
 **M2b.**
 - A walled part on the far bank, in about one river town in four (19 of 73). It needs land for a stage on two banks (a second nucleus at the bridge's far end is the nearest thing the design has), a second ring, and end towers with a chain or a fortified bridge between the two.
+- The old river wall taken down and replaced by one farther out (Mirecourt, Ulm): the older wall's later life, M4 and M6.
+- The double defence: a low outer wall close in front of the old one, on purpose (Metz, Strasbourg): with the castles.
 - A fort at the bridge's far end: a small reservation on the far node of the bridge's road.
 - Towns set back from their river (a dozen in the study): a siting choice and no wall rule.

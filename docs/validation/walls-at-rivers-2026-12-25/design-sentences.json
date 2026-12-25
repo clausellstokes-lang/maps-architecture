@@ -31,7 +31,7 @@
   "id": "GY-9",
   "file": "docs/ARCHITECTURE.md",
   "old": "*Trace (GEO-18, FTG-8).* For a walled stage the trace is fixed",
-  "new": "*Two walls (J897).* Between two walls lies a whole neighbourhood, or nothing. Where a later wall would stand nearer to the one\nbefore it than `gateLaw.wallsApartM` (150 m: four rows of houses, two streets and both walls' strips), over 200 m or more, it\nruns along the older wall's own line: one wall carrying both enceintes' `wall` roles, as `Castle.cityWeld` has it. It meets and leaves\nthat line at a clear angle, stretches parted by less than 150 m are one, its strips are laid where it runs alone and end on\nthe older wall's, and a gate of the older wall on the shared stretch serves both and counts for both. Every piece of land\nbetween two walls has a gate of each.\n\n*Trace (GEO-18, FTG-8).* For a walled stage the trace is fixed",
+  "new": "*Two walls (J897).* A later wall runs on along the older one's line, or stands clear of it with used\nground between. Where a later wall would stand nearer to the one\nbefore it than `gateLaw.wallsApartM` (150 m: four rows of houses, two streets and both walls' strips), over 200 m or more, it\nruns along the older wall's own line: one wall carrying both enceintes' `wall` roles, as `Castle.cityWeld` has it. It meets and leaves\nthat line at a clear angle, stretches parted by less than 150 m are one, its strips are laid where it runs alone and end on\nthe older wall's, and a gate of the older wall on the shared stretch serves both and counts for both. Every piece of land\nbetween two walls has a gate of each.\n\n*Trace (GEO-18, FTG-8).* For a walled stage the trace is fixed",
   "why": "S5a: two walls share one line or have town between them"
  },
  {
