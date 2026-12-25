@@ -9,7 +9,7 @@
 | child | session | branch | round |
 |---|---|---|---|
 | EV | session_01FE9mEtNsRPqemtUcj6TeeC | `wip/child-a05s18` | M0-a-05 S18, the router's residual, seven lines (bound J842 @ 822cfd93); beside it the study of the 91 open cases (M0-a-05 S24) on wip/child-a05residual |
-| FR | session_01FE9mEtGwivws2rTUvRwFaD | `wip/child-river-towns` | SPEC: subjects A to L handed back (2ab76361); subject L (rows of plots along the wall) is taken (J889) |
+| FR | session_01FE9mEtGwivws2rTUvRwFaD | `wip/child-river-towns` | subject M: the towns the hunt finds without a map (Q316, Q317, Q318; class 1): a line for M0-c-01 S11 first |
 | FY | session_01FE9mEvMRfqT6KDcEhQYHAJ | `wip/child-e02s6` | both legs handed back: M0-e-03 S7 PASS (270529a8, wip/child-e03s7b) and M0-e-02 S6 PASS (cab35db1, wip/child-e02s6) |
 | GA | session_01FE9mEtqy659CqESvLaKXUs | `wip/child-notes-rows-2` | batch session/notes-rows-2: eleven small edits (docs/validation/older-rows-2026-12-22/batch-3.md), on 7812b823, checker fable |
 | GB | session_01FE9mEwoTNHH7nYcppmAKw1 | `wip/child-b03s11` | leg 2: M0-b-03 S11 (the ladder of block cutting on the plain copy of a district; seven lines; dark; base 427d1276, this seat's own branch; checker fable; a further round is s14); leg 1, M0-b-03 S10, is landed: 2f986a03, the 126th |
