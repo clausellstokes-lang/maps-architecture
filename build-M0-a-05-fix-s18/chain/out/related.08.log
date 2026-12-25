@@ -1,0 +1,138 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ❯ |kernel| test/arr/bands/vertexcontact.test.ts (17 tests | 1 failed) 2962ms
+   ✓ J318: kerb(F) subtracts every spine incident to F, through a route vertex of it as on a route edge (7)
+     ✓ a face touching a wide way at one vertex, two narrow lanes leaving it: the corner clipped on the wide band’s edge; corridorUnion commits that kerb 186ms
+     ✓ the mirror: a vertex-only contact whose band stops 66 cm short of kerb(F) (lanes 400 cm) is left out — nothing changes 103ms
+     ✓ the mirror: a vertex-only contact whose band stops 23 cm short of kerb(F) (lanes 370 cm) is left out — nothing changes 76ms
+     ✓ a square end ON F’s spine — a T-junction — takes no cap (round S15’s start-cap rule): its corner no longer reaches F; the census still reads the square cap’s reach (a superset of the band) 41ms
+     ✓ bandUnion’s per-side parts read the chain’s edge faces only (C-0380): a face touching the chain at a vertex holds no part of it 21ms
+     ✓ a way through a vertex of F that declares no half-width adds nothing (the census keys a spine by its declaration) 4ms
+     ✓ the vertex census reads the route (§2.2 rule 3): a finer chain leaving a finer vertex on F’s boundary adds nothing 26ms
+   ✓ J318 on the fusion fixture (CITY seeds 3, 33, 44 of M0-c-06’s smoke; class B): a block never overlaps a corridor (3)
+     ✓ fusion 3 block:3wge6h37j1r7q: F touches way:3 at (-970, -76050) only — inside its band before, kerb(F) and S9's block clear of every way's band after 155ms
+     ✓ fusion 33 block:58dw3agfevyfv: F touches way:11 at (83013, -23567) only — inside its band before, kerb(F) and S9's block clear of every way's band after 110ms
+     ✓ fusion 44 block:c6dsjshfeg8cc: F touches way:8 at (2503, 2829) only — inside its band before, kerb(F) and S9's block clear of every way's band after 184ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 1251ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 469ms
+     ✓ the staged read’s post-condition (clearOf): a vertex deeper into a band than an overlay’s move (√2 · attractCm + the chords) is refused; the half-width read along a profile and at an end 1ms
+   ❯ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (4)
+     ✓ B-FUZZ seed 20261011 draw 1000 face 1 (pre-S9: the edge spines’ kerb refused 'no route'): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 72ms
+     ✓ B-FUZZ seed 20261011 draw 4776 face 0 (pre-S9: the edge spines’ kerb refused 'no route'): read now, kerb(F) clear of the vertex-only band, corridorUnion commits 18ms
+     × B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band) 206ms
+     ✓ a profile band (14 → 479 cm) passing through F’s vertex and reaching kerb(F) only by its wider end is subtracted — kerb(F) and corridorUnion’s block clear of it (round S15: B-FUZZ seed 1012 draw 4102’s band reached F by its wider END, a junction end that takes no cap now) 26ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (30 tests) 3839ms
+   ✓ a property over random rectangles (inclusion–exclusion within the split tolerance of §3.7) (1)
+     ✓ area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection 3310ms
+stdout | test/arr/bands/shadow.test.ts > LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted > a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network
+SHADOW corpus: 10 networks, 102 reads compared off / on, 24 cut children
+
+ ✓ |kernel| test/arr/bands/shadow.test.ts (9 tests) 2570ms
+   ✓ LINE 1: the hook — one start, then one done, per read (kerb.ts setReadShadow; a recording ReadShadow, no kerbExact.ts) (5)
+     ✓ every read of line 8's fixtures: start, then done (readKerb and kerb()) 469ms
+     ✓ a FAITHFUL-TAKEN read (hardening-s17.test.ts's MQ2 network, face 3; and row 127's network of hardening-s16.test.ts): done's read.k is the returned KerbRead.region, its census 'taken' 328ms
+   ✓ LINES 3 – 5: the shadow serves nothing — each read off and on, equal in all it served, wrote and counted (4)
+     ✓ every live L1 face of line 8's fixtures 537ms
+     ✓ a corpus slice: B-FUZZ chord networks (10), every live L1 face, and the children of three S8-style cuts per network 1166ms
+stdout | test/arr/bands/widthstep.test.ts > N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through > §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block
+width-step sweep: 93 cases, 54 left turns, wedges at ["dy 1608, hw 163 → 300","dy 1608, hw 300 → 163","dy 2183, hw 163 → 300","dy 2183, hw 300 → 163"]
+
+ ✓ |kernel| test/arr/bands/widthstep.test.ts (10 tests) 6024ms
+   ✓ N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through (4)
+     ✓ §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block 3694ms
+   ✓ each target of a junction pinned (checks/M0-a-09-s1.md lines 1–3; C-0277 (2)–(4), C-0281) (5)
+     ✓ a near-straight width step of nearly equal half-widths (1°–4°, both turns): the two-point split at J, no wedge — meet’s near-parallel tolerance 1597ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (22 tests) 3804ms
+   ✓ §13.1 properties (2)
+     ✓ insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 982ms
+     ✓ offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm; within perimeter × √2 · attractCm where a step moved a feature, §3.7 — the perimeter of both sets) 2225ms
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (26 tests) 4857ms
+   ✓ a property over random chains: valid output covering every chain point, inside the half-width (2)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 4591ms
+ ❯ |kernel| test/arr/bands/restage.test.ts (3 tests | 2 failed) 564ms
+   ❯ the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) (3)
+     × N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end 260ms
+     × N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it 262ms
+     ✓ accepted only within the bound: where the restaged region is deep too, the census’s refusal and its place stand (B-FUZZ seed 20261011 draw 1425) 40ms
+ ✓ |kernel| test/arr/bands/tileRings.test.ts (7 tests) 1573ms
+   ✓ tileRings (§3.4 the seed clip) (7)
+     ✓ random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 1409ms
+ ✓ |kernel| test/arr/bands/representation.test.ts (2 tests) 332ms
+ ✓ |kernel| test/arr/booleans-buffers/growth.test.ts (3 tests) 516ms
+   ✓ the scratch overlay reads the vertex columns after its last allocation (N-53 (5)) (3)
+     ✓ booleans, buffer, offsetFace and insetRing under planted growth equal their default-size results 446ms
+ ✓ |kernel| test/arr/booleans-buffers/inset-bisection.test.ts (3 tests) 68ms
+ ✓ |kernel| test/arr/bands/shadow-prod.test.ts (1 test) 62ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N1 (round S11 NEAR, random seed): face 2’s tip stands on way:1’s band edge, not 84 cm inside its round end
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "449,0 712,0 2390,92 2425,85 2455,65 2475,35 2482,0 4000,0 4000,2553 447,72",
++   "2482,0 4000,0 4000,2553 447,69 448,15 2390,92 2425,85 2455,65 2475,35",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:104:21
+    102|     const f2 = r.reads.get(2) as Read;
+    103|     // the census refused (one savepoint) and the restaged read was ac…
+    104|     expect(f2.kerb).toEqual(['449,0 712,0 2390,92 2425,85 2455,65 2475…
+       |                     ^
+    105|     // round S16 (C-0430): its region holds a vertex deeper than attra…
+    106|     // third savepoint); that read is not shallower, so the restaged r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/arr/bands/restage.test.ts > the restaged read: a lawful read the census refused succeeds within the bound (C-0420; J264, N-58) > N2 (round S11 NEAR, random seed): face 0’s kerb leaves way:2’s end cap whole, not its sliver kept 492 cm into it
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "0,0 4000,0 4000,71 3972,71 3972,99 3948,3321 3915,3341 3878,3374 3854,3416 3843,3464 3452,3971 3453,4000 0,4000",
++   "0,0 4000,0 4000,71 3972,71 3972,150 3971,202 3971,253 3970,304 3970,407 3969,458 3969,561 3968,612 3968,664 3967,715 3967,818 3966,869 3966,972 3965,1023 3965,1074 3964,1126 3964,1228 3963,1280 3963,1331 3962,1382 3962,1485 3961,1536 3961,1639 3960,1690 3960,1742 3959,1793 3959,1896 3958,1947 3958,2050 3957,2101 3957,2152 3956,2203 3956,2306 3955,2357 3955,2409 3954,2460 3954,2563 3953,2614 3953,2717 3952,2768 3952,2819 3951,2871 3951,2973 3950,3025 3950,3076 3949,3127 3949,3230 3948,3281 3947,3330 3915,3341 3878,3374 3854,3416 3843,3464 3482,3932 3452,3971 3453,4000 0,4000",
+  ]
+
+ ❯ test/arr/bands/restage.test.ts:134:21
+    132|     // savepoint) — the corner where way:1's strip edge (x = 3948 at y…
+    133|     // where the restaged read of round S11 left it on way:1's CENTREL…
+    134|     expect(f0.kerb).toEqual(['0,0 4000,0 4000,71 3972,71 3972,99 3948,…
+       |                     ^
+    135|     expect(f0.saves).toBe(1);
+    136|     expect(f0.census).toEqual({ face: 0, reaching: ['way:way:2'], refu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/arr/bands/vertexcontact.test.ts > C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end > B-FUZZ seed 20261011 draw 1525 face 1: the edge spines’ kerb refuses, so kerb(F) refuses with it (never ok([])) and corridorUnion refuses, nothing written (never F all band)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/arr/bands/vertexcontact.test.ts:633:21
+    631|     // the edge spines' kerb refuses (a run the insertion could not la…
+    632|     const base = readIn(p, 1, (o) => readKerb(o, face, ws, undefined, …
+    633|     expect(base.ok).toBe(false);
+       |                     ^
+    634|     const detail = base.ok ? '' : base.detail;
+    635|     expect(detail).toBe(UNLAID_DEEP);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  3 failed | 130 passed (133)
+   Start at  03:58:25
+   Duration  33.65s (tests 85%, transform 8%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.08.json

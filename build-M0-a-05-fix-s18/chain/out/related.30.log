@@ -1,0 +1,85 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |site| test/hydro/river.test.ts (36 tests) 4980ms
+   ✓ F-RIVER and F-WORK: each M0 rung reached by a fixture and reported (§5.2; C-0085) (12)
+     ✓ re-trace at its limit (rung 2): when no halving of the offsets cures the course, the descent line itself is re-traced from the inlet and delivered if it fits — a gully (hardening round S2, Q123) 416ms
+   ✓ tributaries, by the same rule from secondary inlets (8)
+     ✓ a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4) 598ms
+     ✓ a joining tributary digs no pit in the river: both beds descend on the final raster, the tributary arrives at or above the river at the joined cell, the river carries the confluence on — valleyWithSide, river 90°, tributary 180° (hardening round S3, N-s2c-1) 461ms
+     ✓ no course’s channel lowers another course’s centreline: where a channel reaches the other course’s centreline cells, both beds still descend on the final raster and a joining tributary arrives at or above the receiving bed at the joined cell (hardening round S4, N-s3c-1) 608ms
+     ✓ a tributary received by another tributary arrives at or above that tributary’s bed at the joined cell; both tributaries’ beds descend on the final raster — eastward, river 160°, tributaries 250° and 70° (hardening round S4, N-s3c-2) 485ms
+ ✓ |site| test/hydro/relief-bar.test.ts (9 tests) 47862ms
+   ✓ §13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margin, 60 m and 3 000 m relief (the exit bar) (9)
+     ✓ CITY: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 913ms
+     ✓ TOWN: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 319ms
+     ✓ METROPOLIS: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1370ms
+     ✓ CITY: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 6002ms
+     ✓ CITY with hydroCoarsen: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 5516ms
+     ✓ CITY: a river along a valley on its bearing (S1 (1)) reaches the core and leaves by the frame on the 60 m relief — full, every bar 5383ms
+     ✓ the switch changes only the cell size: the same request and seed give the same kinds of output on the coarser grid 2159ms
+     ✓ Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt's inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2) 19699ms
+     ✓ Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third's cause; its carve uses are the line's own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5) 6497ms
+ ✓ |site| test/terrain/resources.test.ts (17 tests) 335ms
+ ✓ |site| test/hydro/pipeline.test.ts (16 tests) 1581ms
+   ✓ priorityFlood (§4.2 S1 (3)) (3)
+     ✓ equals the exact minimal depression-free surface on random grids (integers in, integers out) 342ms
+   ✓ resolveFlats and d8 (§2.3 Flats) (6)
+     ✓ every flat drains to its spill point through flatRank: rank falls strictly at equal height to a 0 that drains 749ms
+   ✓ accumulate (2)
+     ✓ each cell counts itself and every cell draining through it; the off-grid outlets carry every cell 398ms
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 370ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 526ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 496ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 260ms
+ ✓ |site| test/terrain/primitives.test.ts (11 tests) 142ms
+ ❯ |site| test/terrain/range.test.ts (8 tests | 1 failed) 1610ms
+   ✓ the range check (heightWriter) (6)
+     ✓ rounds to the centimetre and stores a value within ± the limit unchanged, uncounted 30ms
+     ✓ clamps a value beyond the limit to ± the limit and counts it — 40 000 m, 2³¹ cm and ±∞ included, never wrapping 0ms
+     ✓ the limit is inclusive: ± the limit stores as itself, uncounted; one centimetre beyond clamps and counts 0ms
+     ✓ a NaN is no height: stored as 0 and counted 0ms
+     ✓ writeRow writes each value as write does, and counts the same 44ms
+     ✓ refuses a cell outside the raster and a limit that is not an integer in 1 … 2³¹ − 1 1ms
+   ❯ the one door (the checker's source facts) (2)
+     × no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 1531ms
+     ✓ @plat/site imports no vendored library: only its own files and @plat/kernel, @plat/model, @plat/tables 2ms
+ ✓ |site| test/terrain/sampler.test.ts (7 tests) 153ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 604ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 312ms
+ ✓ |site| test/scaffold/smoke.test.ts (3 tests) 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/terrain/range.test.ts > the one door (the checker's source facts) > no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "hydro/strategy.ts: new Int32Array(cellCount(field.grid)).fill()",
++   "hydro/strategy.ts: corridorOwner[c]",
++   "hydro/strategy.ts: corridorOwner[c]",
++ ]
+
+ ❯ test/terrain/range.test.ts:139:69
+    137|       visit(sf);
+    138|     }
+    139|     expect(found.filter((f) => !f.startsWith('terrain/range.ts:'))).to…
+       |                                                                     ^
+    140|     expect(found.filter((f) => f.startsWith('terrain/range.ts:')).leng…
+    141|     expect(files.some((f) => f.endsWith(join('terrain', 'heightfield.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 135 passed (136)
+   Start at  04:32:45
+   Duration  65.93s (tests 90%, import 5%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.30.json

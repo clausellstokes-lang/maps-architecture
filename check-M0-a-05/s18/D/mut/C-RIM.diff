@@ -1,0 +1,7 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/certificate.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/certificate.ts
+327,328c327,328
+<   const grow = rules.rim === false ? 0 : RIM;
+<   const ground2 = rules.rim === false ? BOUND2 : GROUND2;
+---
+>   const grow = 0;
+>   const ground2 = BOUND2;

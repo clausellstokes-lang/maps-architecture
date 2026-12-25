@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/consolidated.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/corridor.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/deadend.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/derived.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/dryrun.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/hardening-s15.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/hardening-s16.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/hardening-s17.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/hardening.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/kerb.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/observer.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/register.test.ts

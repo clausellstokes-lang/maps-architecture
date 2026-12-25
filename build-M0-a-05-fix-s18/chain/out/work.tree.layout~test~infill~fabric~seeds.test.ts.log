@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1538550400 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1538550400 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/seeds.test.ts (4 tests) 3664ms
+   ✓ a block’s seed is the pole of its L1 face’s kerb, split or not (N-57 (3)) (4)
+     ✓ property (two districts, seed 7): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 2011ms
+     ✓ property (two districts, seed 11): every recorded seed lies strictly inside one ring of kerb(its L1 face), the split blocks’ two among them 1547ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:21:39
+   Duration  5.95s (tests 63%, transform 31%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~infill~fabric~seeds.test.ts.json

@@ -1,0 +1,46 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1430090881 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1430090881 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 1 failed) 3418ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     × a path refused and searched past: -6803/constructive/1466/way:5 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > a path refused and searched past: -6803/constructive/1466/way:5
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "at": {
+-       "x": 1275,
+-       "y": 2534,
++       "x": 1259,
++       "y": 2569,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 149 passed (150)
+   Start at  22:03:09
+   Duration  13.96s (tests 89%, transform 8%, import 2%)
+

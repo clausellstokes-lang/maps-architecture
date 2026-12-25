@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1195060391 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1195060391 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/bend.test.ts (14 tests) 73973ms
+   ✓ a crossing whose chord would leave the water is routed along its banks within the band (Q40 (1); C-0324 (1)) (9)
+     ✓ crossWater with the band: the oblique crossing walks the shore to the inner corner and crosses there as one clear chord; without the band it is left as before 389ms
+     ✓ crossWater: a pair whose chord leaves the band is no route (the inner corner's chord 18.6 m from the boundary under a 15 m band, its walk 11.7 m) 324ms
+     ✓ crossWater: a chord through a thin land needle between its nine samples is not clear — another pair is taken, its chord crossing no shore 372ms
+     ✓ through the strategy: the L-bend commits, each water gate one wall_gate edge across the water joining its two gate_end vertices on the shores, no other wall edge over water 556ms
+     ✓ a routed chord settles as every chord does (Y12): a way's vertex in the water 10 cm off it, no shore's, leaves it not clear — refused before the pull, named, nothing written 374ms
+   ✓ water gate ids across enceintes (Q40 (2); C-0324 (3)) (1)
+     ✓ a second trace crossing the river where the first holds gate:w0 and gate:w1 takes gate:w2 and gate:w3, each gate_end resolving to one vertex 349ms
+   ✓ the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled (KI-10; Q46; C-0292 (2)) (1)
+     ✓ runBase commits every stage with no bug; no setback vertex of either enceinte lies in the water 30111ms
+   ✓ the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b)) (1)
+     ✓ runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run 41037ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  22:13:17
+   Duration  77.68s (tests 95%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~enceinte~bend.test.ts.json

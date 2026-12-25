@@ -1,0 +1,595 @@
+E-TIES-Y in /home/user/maps-scratch/waves/check-M0-a-05/s18/m1
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (23 tests) 2968ms
+   ✓ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 311ms
+     ✓ ladder: a fan of three rungs: flat-11 328ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 305ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 595 committed, 405 refused; bound-caused counted 2 (E_INVARIANT 2, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 1) (cap 3, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 449, collinear 520, endpoint 336, graze 499, random 1322, ring 369, shallow 406, vee 309, zigzag 254; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 0) (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 51, E_KEPT 121, E_LEVEL 60, E_OUT_OF_RANGE 69, ok 699
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 2, N-46 (3), C-0221)
+
+ ✓ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests) 34612ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 20029ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 5623ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 3360ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 4953ms
+ ✓ |kernel| test/insert/step3-5/certificate.test.ts (23 tests) 10466ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 997ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1623ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1082ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1125ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1491ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 357ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 686ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 501ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 474ms
+ ❯ |kernel| test/insert/step3-5/router.test.ts (127 tests | 2 failed) 7736ms
+   ✓ N-43 B: the fidelity bound insertChain judges every route by (inFidelity, C-0215) (6)
+     ✓ the bound is 2 · √2 · attractCm, squared exactly: 8 · 26² = 5 408 (≈ 73.54 cm) 1ms
+     ✓ a route vertex 73 cm off: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 14ms
+     ✓ a route vertex 74 cm off: beyond the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 4ms
+     ✓ a route stopping 60 cm short of the segment's end: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 3ms
+     ✓ a route stopping 100 cm short of the segment's end: beyond the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 2ms
+     ✓ a route starting 70 cm before the segment: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 2ms
+   ✓ LINE 4 V (round S14): the fifth pass decides the segment-to-route half exactly, a tie at a rational breakpoint within (3)
+     ✓ a route whose start stands exactly at the bound beyond the input point: within the bound in the fifth pass, within it in passes 1 – 4 8ms
+     ✓ a route whose start stands 1 cm further: beyond the bound in the fifth pass, beyond it in passes 1 – 4 2ms
+     ✓ exactlyWithin reads a double t exactly: the input point (1 000, 1 000) at t = 0 is within the bound of the vertex (1 052, 1 052), at a hair past t = 0 nearer still, and (1 053, 1 052) is beyond 0ms
+   ✓ LINE 4 V (round S15): a shallow tie at a rational breakpoint — the exact half within, the bisection beyond (V-BUDGET, V-2X) (4)
+     ✓ the segment (2 500, 1 000) → (2470, 1031), the route (52, 52) off it and parallel 4ms
+     ✓ the segment (2 500, 1 000) → (2400, 1101), the route (52, 52) off it and parallel 7ms
+     ✓ the segment (2 500, 1 000) → (2200, 1301), the route (52, 52) off it and parallel 2ms
+     ✓ the segment (2 500, 1 000) → (1500, 2001), the route (52, 52) off it and parallel 4ms
+   ✓ LINE 2 E (round S16): a noSeat-certified class-E end with a seat in (bound, √2 · bound] stays refused with the base's exact detail (E-WIDE) (4)
+     ✓ the arena is valid; noSeat TRUE at c, FALSE at the control (the chain's other end); within √2 · bound the piece's end and V 96ms
+     ✓ the chain c → (2 600, 1 922): refused E_INVARIANT class E, the base's detail, writing nothing 76ms
+     ✓ the chain (2 600, 1 922) → c: refused E_INVARIANT class E, the base's detail, writing nothing 28ms
+     ✓ pass 5's step-2 landing list at c is empty (count 0): c keeps the endpoint fallback, V (beyond the bound) never a landing 3ms
+   ✓ LINE 2 E (round S16): pass 5's step-2 landings in turn — nearest first, ties y then x (E-TIES) (4)
+     ✓ landing 0 of the list: (1100, 2025) 5ms
+     ✓ landing 1 of the list: (1055, 2052) 3ms
+     ✓ landing 2 of the list: (1145, 2052) 3ms
+     ✓ landing 3 of the list: none (the list has 3), the endpoint fallback s 3ms
+   ❯ LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) (3)
+     ✓ landing 0 of the list: (2025, 1100) 3ms
+     × landing 1 of the list: (2052, 1055) 15ms
+     × landing 2 of the list: (2052, 1145) 3ms
+   ✓ N-37: the router's endpoint-fallback route before any refusal (3)
+     ✓ the seven two-point chains of M0-a-08's self-crossing ring all commit, one by one, the arena valid after each (§3.10); the seventh lands its crossing on an existing vertex (W_PLACED) 25ms
+     ✓ the seventh chain's endpoint route lands its crossing on the nearer end of the crossed sub-edge, (−48450, 45728), and the chain stays within √2 · attractCm of its segment 12ms
+     ✓ inserted as one closed mandatory chain, the same ring commits and the arena is valid 20ms
+   ✓ RQ1 (item 130 (d)): a chain's committed rows never retrace an edge — the route is cut back to a vertex it would re-enter (2)
+     ✓ N-8's ring under `invisible`: s6's rows form a simple path (its two ends of degree 1, every other vertex 2); the spur P–Q carries s4 alone; one W_PLACED at P 17ms
+     ✓ N-8's ring under `way` keys, the seven chains in one L0 batch of M0-a-06's transaction (the suite wired in): the batch commits — no linear key branches 18ms
+   ✓ N-37: a stretch whose join point's route split the piece before its leave point is walked along the run (2)
+     ✓ M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), the arena valid; the 29th, beyond the fidelity bound on every route of the first two passes, commits within it on the third (C-0217) 79ms
+     ✓ the same 28 chains, then the 29th 10 cm west, (24 050, 58 576) → (24 915, 60 373): it commits within the fidelity bound, the arena valid, sharing a stretch by the run walk (W_STRETCH_SHARED 3, W_ATTRACTED 5) 13ms
+   ✓ N-42 (a): a crossing on the near side of a sliver is placed across it (10)
+     ✓ the premise: after the eighth chain the ninth segment meets the edges (31868, 35406)–(30183, 35876) and (31926, 35390)–(30615, 35718) 19.4 cm apart, both standing in the arena 4ms
+     ✓ placeAcross: the near crossing qualifies only with the far side's sub-edge left out of (iii) — (31656, 35465), W_PLACED; with any other partner no point qualifies (the far edge stands 19.4 cm off) 4ms
+     ✓ grid 64 cm, without the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 15ms
+     ✓ grid 64 cm, without the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 15ms
+     ✓ grid 64 cm, with the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 18ms
+     ✓ grid 64 cm, with the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 19ms
+     ✓ grid 512 cm, without the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 13ms
+     ✓ grid 512 cm, without the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 13ms
+     ✓ grid 512 cm, with the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 16ms
+     ✓ grid 512 cm, with the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 17ms
+   ✓ C-0209's sliver partner: the next crossing on another piece closer than minEdge (mutant KF) (1)
+     ✓ a segment down x = 1 100 crosses the two arms 15.3 cm apart: a sliver, its far crossing the partner; down x = 2 500, 26.1 cm apart: none 1ms
+   ✓ C-0209's across placement: the nearest qualifying point within attractCm of the exact crossing, else none (mutant KG) (2)
+     ✓ no vertex beside it: the exact crossing (2 000, 2 000), W_PLACED 0ms
+     ✓ a vertex at (2 000, 2 100): no point within attractCm qualifies — none (the first at 38 cm is not taken) 0ms
+   ✓ C-0209: the step across a sliver applies only where the placement fell back on its endpoint (mutant KE) (1)
+     ✓ a fallback landing: yes; a landing on a piece's end within attractCm, on a finer vertex, or a split: no 0ms
+   ✓ N-42 (b): a free end no route reaches with clearance is re-landed (3)
+     ✓ the shrunk walk (301 points) commits on the framed arena, valid (§3.10); its last point lands on (361, 234), 26.2 cm off — within √2 · attractCm — reported W_PLACED there 26ms
+     ✓ the start re-landed: after the walk without its last point, a chain from the free point (341, 251) to the walk's (313, 244) commits valid, its start on (361, 234) (W_PLACED) 20ms
+     ✓ the same walk reversed commits valid with no fallback (the router reaches (341, 251) first, as a start) 15ms
+   ✓ C-0209's bounds on N-42 (b)'s re-landing: candidates within √2 · attractCm, of level ≤ n, nearest first (mutants KA, KP) (1)
+     ✓ round (2 000, 2 000) at L0: (2 036, 2 000) at 36 cm and (2 030, 2 020) at 36.06 cm are candidates; (2 037, 2 000) at 37 cm and (2 000, 2 050) are beyond √2 · 26 ≈ 36.77 cm; the L1 vertex (1 990, 2 000) at 10 cm is finer 1ms
+   ✓ C-0209's "free": a vertex the op placed with no edge yet — not a vertex it placed that has edges (mutant KC) (1)
+     ✓ the vertices a committed chain placed have edges: not free; a vertex the op placed alone is 4ms
+   ✓ C-0209: E_WORK_LIMIT ends the op, the re-landing's candidate routes included (mutant KN) (1)
+     ✓ the shrunk walk under each work limit inside its re-landing: E_WORK_LIMIT, the work stopping within 2 units of the limit 164ms
+   ✓ C-0210: a route that would run back over an edge of its own path shares it (3)
+     ✓ grid 64 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+     ✓ grid 256 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+     ✓ grid 512 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 1ms
+   ✓ N-44 (1): an invariant failure inside insertChain is a typed refusal, never a throw (2)
+     ✓ the final clearance check: a breach round the chain's writes refuses the op E_INVARIANT with the check's message 14ms
+     ✓ an invariant check's throw inside the op is refused E_INVARIANT with the check's message, writing nothing 6ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound 160ms
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 280ms
+     ✓ the split route (the segment halved at its input midpoint, a half halved again): an L2 mandatory chain of 11 points commits within the bound, the split points reported W_PLACED 11ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 287ms
+   ✓ S5: the bound of the input segment and the strip's far side (4)
+     ✓ inInputBound is N-43 B's bound, 8 · 26² = 5 408 squared: a point 73 cm off the input segment is within it, 74 cm is not; so are the ends' discs 0ms
+     ✓ a segment crossing the strip at 45°: the placement rule falls back on arm 1's end; no sliver partner; stripPartner names arm 2; placed with arm 2 left out of (iii), the crossing lands on arm 1 beside its exact position 2ms
+     ✓ the chain itself, (1 300, 900) → (1 550, 1 150), mandatory: S4 refused it (its crossing fell back 400 cm along arm 1); the third pass commits it within the bound, across the strip (W_PLACED), the arena valid 15ms
+     ✓ step 2 inside the strip: a chain from (1 300, 1 008), 8 cm above arm 1, to (1 300, 1 200) across arm 2 — its first point's placement falls back on A, 300 cm off — lands on arm 1 across the strip (the far side the chain crosses left out of (iii)) and commits within the bound 7ms
+   ✓ F4: the third pass's free spot (C-0217: "keeping minEdge from every vertex and edge and the kept-content rule") (2)
+     ✓ the free spot keeps minEdge from every vertex: a vertex 5 cm from the point moves the spot ≥ 25 cm from it, as near the point as the 16 directions allow 1ms
+     ✓ the free spot keeps the kept-content rule's face records: inside a finer ring whose edges stand beyond attractCm of the point, no spot within the bound qualifies 10ms
+   ✓ F4: the third pass's step-2 landing (insertChain `land`, C-0217) (3)
+     ✓ reading 0 lands the point across the strip on arm 1, a split at (1 300, 1 000) reported W_PLACED; without the third pass it takes the far fallback 1ms
+     ✓ an in-bound landing within minEdge of the previous vertex merges into it (W_ATTRACTED), writing nothing 1ms
+     ✓ reading 1 lands the point at a free spot outside the strip, within the bound, keeping minEdge from both arms — a new vertex in the journal, W_PLACED 1ms
+   ✓ S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid (9)
+     ✓ x-strip: seed -16180, mandatory case 3452 (1 chain) 21ms
+     ✓ 2-strip: seed 31415, constructive case 8926 (3 chains) 6ms
+     ✓ 2-free: seed 17320, random case 3351 (1 chain) 9ms
+     ✓ 2-free+variant1: seed 30000, constructive case 5187 (4 chains) 6ms
+     ✓ 2-vertex: seed -16180, constructive case 2080 (5 chains) 20ms
+     ✓ 2-bound: seed 38729, constructive case 3675 (8 chains) 18ms
+     ✓ x-bound: seed 26457, random case 4571 (2 chains) 26ms
+     ✓ x-vertex: seed -33166, constructive case 3131 (5 chains) 21ms
+     ✓ wedge-skip: seed -33166, random case 9814 (2 chains) 19ms
+   ✓ S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid (10)
+     ✓ class D: seed -5203, mandatory case 7499 (2 chains) 62ms
+     ✓ class D: seed -6203, constructive case 5217 (7 chains) 100ms
+     ✓ class D: seed -8009, constructive case 1418 (8 chains) 100ms
+     ✓ class E: seed 5309, constructive case 1390 (5 chains) 46ms
+     ✓ class S: seed 6907, random case 8147 (4 chains) 114ms
+     ✓ class V: seed 5903, fidelity case 3426 (7 chains) 47ms
+     ✓ class D: seed 5903, fidelity case 4185 (7 chains) 53ms
+     ✓ class S: M0-a-08 overlay, 24 segments 105ms
+     ✓ class D: M0-a-08 overlay, 20 segments 86ms
+     ✓ class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments 164ms
+   ✓ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     ✓ M0-a-08 overlay, class S: the last segment reversed commits within the bound, the arena valid 101ms
+     ✓ M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 199ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ the register holds the set: 73, 243, 310, 751, 999, relief-60 183 ×2, relief-3000 77, the six flat outlines 0ms
+     ✓ integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base 171ms
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 238ms
+     ✓ integrated-310 (CITY integrated seed 310 (S6, 50 m)): class S, committed by the gate route 172ms
+     ✓ integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, committed by the gate route 76ms
+     ✓ integrated-999 (CITY integrated seed 999 (S6, 50 m)): class S, refused as on the base 194ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 296ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 297ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 429ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 327ms
+     ✓ flat-8 (the flat CITY fixture's outline 8 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 88ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 249ms
+     ✓ flat-10 (the flat CITY fixture's outline 10 at 180 m (cityRun's settlementPerimeter)): class W, committed by the gate route 145ms
+     ✓ flat-11 (the flat CITY fixture's outline 11 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 188ms
+     ✓ flat-16 (the flat CITY fixture's outline 16 at 180 m (cityRun's settlementPerimeter)): class E, committed by the gate route 178ms
+     ✓ noSeat's control: a chain point beside a lone L0 edge in an empty square has seats; noSeat with the bound doubled sees more 11ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:crossing-fallback: random seed 51961 case 6288 — insert: no route from (3475, 506) to (3374, 3459) keeps clea… 138ms
+     ✓ oob:crossing-fallback: constructive seed -22360 case 680 — insert: no route from (767, 1433) to (543, 1708) keeps clear… 191ms
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 327ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 282ms
+     ✓ fid-cov: mandatory seed -41231 case 5762 — insert: no route from (2870, 1827) to (3474, 1582) keeps cle… 39ms
+   ✓ N-46 (3): a refusal N-43 B's bound caused is one class, whatever its code (1)
+     ✓ boundRefusal (the router's gate) and countedRefusal (B-FUZZ's tally) agree: E_INVARIANT and an optional chain's E_BELOW_MIN_EDGE naming N-43; no other precision refusal 0ms
+   ✓ F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now commit within it (register/s6-lifecycle.json) (2)
+     ✓ pass2-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 110ms
+     ✓ pass3-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 44ms
+   ✓ N-44 (4): S6's register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted, or since round S18 committed by the gate route (4)
+     ✓ random seed 5309 case 7977: every route from (2247, 2237) to (1769, 2634) keeping clearance leaves… 75ms
+     ✓ constructive seed 5501 case 4581: every route from (30, 2505) to (1089, 2593) keeping clearance leaves t… 38ms
+     ✓ random seed -6007 case 2007: every route from (1783, 2185) to (3734, 4080) keeping clearance leaves… 68ms
+     ✓ mandatory seed 5701 case 4115: every route from (463, 1258) to (2050, 1150) keeping clearance leaves … 58ms
+   ✓ C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded (5)
+     ✓ strict-first: random seed -5203 (2 chains) — commits 173ms
+     ✓ strict-refused: random seed -6421 (2 chains) — refused E_BELOW_MIN_ANGLE 82ms
+     ✓ endpoint-refused: random seed -5407 (2 chains) — refused E_BELOW_MIN_ANGLE 11ms
+     ✓ passover-rescue: constructive seed 5309 (4 chains) — commits 54ms
+     ✓ cut-to-end: constructive seed 6101 (5 chains) — commits 6ms
+   ✓ N-12: a failing B-FUZZ property reports its first failing case unshrunk (FUZZ_PARAMS) (1)
+     ✓ a property over 300-point walks failing at its third case stops there: no shrink step, the case and its seed reported 3ms
+   ✓ N-44 (3) as J207 / J208 apply it, N-46 (3) – (4) (caps.ts, C-0217, C-0221): each property's cap is N-46's cap per family plus one run's noise (3)
+     ✓ poissonCap is the 99.9 % point of a Poisson count, at least 1 0ms
+     ✓ N-46 (4)'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S18's measure, C-0530; S14's, C-0527, before it): 2.84 (random), 0.99 (constructive), 1.33 (mandatory-only), 0 (fidelity) 0ms
+     ✓ the caps at the PR size are 9 (random), 5 (constructive), 6 (mandatory-only) and 1 (the fidelity property), each above the most any of the 31 measured seeds refused (6, 2, 3, 0); 3, 2, 2 and 1 at 10³; 337, 131, 170 and 1 nightly (round S18's measure, C-0530) 0ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel| test/insert/step3-5/snapRound.test.ts (25 tests) 6787ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 953ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 3938ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 1844ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5853 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 5
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 4162ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 4161ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1305.6 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 2950ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 2676ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 2456ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 674ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 310ms
+     ✓ red under P5-INSIDE behind an alias 320ms
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (31 tests) 1928ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 341ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 457ms
+ ✓ |kernel| test/insert/step3-5/q104.test.ts (14 tests) 1780ms
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 751ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 455ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 734ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 488ms
+ ✓ |kernel| test/insert/step3-5/sliver.test.ts (6 tests) 412ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 375ms
+ ✓ |kernel| test/insert/step3-5/crossings.test.ts (29 tests) 232ms
+ ✓ |kernel| test/insert/step3-5/promote.test.ts (9 tests) 130ms
+ ✓ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests) 89ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) > landing 1 of the list: (2052, 1055)
+AssertionError: expected [ 2052, 1145 ] to deeply equal [ 2052, 1055 ]
+
+- Expected
++ Received
+
+  [
+    2052,
+-   1055,
++   1145,
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:371:37
+    369|       if (!l.ok) return;
+    370|       expect(pick.count).toBe(3);
+    371|       expect(at(p, l.value.vertex)).toEqual(xy);
+       |                                     ^
+    372|     });
+    373|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) > landing 2 of the list: (2052, 1145)
+AssertionError: expected [ 2052, 1055 ] to deeply equal [ 2052, 1145 ]
+
+- Expected
++ Received
+
+  [
+    2052,
+-   1145,
++   1055,
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:371:37
+    369|       if (!l.ok) return;
+    370|       expect(pick.count).toBe(3);
+    371|       expect(at(p, l.value.vertex)).toEqual(xy);
+       |                                     ^
+    372|     });
+    373|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  2 failed | 464 passed (466)
+   Start at  05:44:13
+   Duration  85.46s (tests 94%, import 3%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/E-TIES-Y.kernel.json
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+ ❯ |kernel-tiny| test/insert/step3-5/router.test.ts (127 tests | 2 failed) 8189ms
+   ✓ N-43 B: the fidelity bound insertChain judges every route by (inFidelity, C-0215) (6)
+     ✓ the bound is 2 · √2 · attractCm, squared exactly: 8 · 26² = 5 408 (≈ 73.54 cm) 1ms
+     ✓ a route vertex 73 cm off: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 16ms
+     ✓ a route vertex 74 cm off: beyond the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 5ms
+     ✓ a route stopping 60 cm short of the segment's end: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 3ms
+     ✓ a route stopping 100 cm short of the segment's end: beyond the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 3ms
+     ✓ a route starting 70 cm before the segment: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 2ms
+   ✓ LINE 4 V (round S14): the fifth pass decides the segment-to-route half exactly, a tie at a rational breakpoint within (3)
+     ✓ a route whose start stands exactly at the bound beyond the input point: within the bound in the fifth pass, within it in passes 1 – 4 3ms
+     ✓ a route whose start stands 1 cm further: beyond the bound in the fifth pass, beyond it in passes 1 – 4 2ms
+     ✓ exactlyWithin reads a double t exactly: the input point (1 000, 1 000) at t = 0 is within the bound of the vertex (1 052, 1 052), at a hair past t = 0 nearer still, and (1 053, 1 052) is beyond 0ms
+   ✓ LINE 4 V (round S15): a shallow tie at a rational breakpoint — the exact half within, the bisection beyond (V-BUDGET, V-2X) (4)
+     ✓ the segment (2 500, 1 000) → (2470, 1031), the route (52, 52) off it and parallel 5ms
+     ✓ the segment (2 500, 1 000) → (2400, 1101), the route (52, 52) off it and parallel 8ms
+     ✓ the segment (2 500, 1 000) → (2200, 1301), the route (52, 52) off it and parallel 3ms
+     ✓ the segment (2 500, 1 000) → (1500, 2001), the route (52, 52) off it and parallel 3ms
+   ✓ LINE 2 E (round S16): a noSeat-certified class-E end with a seat in (bound, √2 · bound] stays refused with the base's exact detail (E-WIDE) (4)
+     ✓ the arena is valid; noSeat TRUE at c, FALSE at the control (the chain's other end); within √2 · bound the piece's end and V 81ms
+     ✓ the chain c → (2 600, 1 922): refused E_INVARIANT class E, the base's detail, writing nothing 78ms
+     ✓ the chain (2 600, 1 922) → c: refused E_INVARIANT class E, the base's detail, writing nothing 36ms
+     ✓ pass 5's step-2 landing list at c is empty (count 0): c keeps the endpoint fallback, V (beyond the bound) never a landing 6ms
+   ✓ LINE 2 E (round S16): pass 5's step-2 landings in turn — nearest first, ties y then x (E-TIES) (4)
+     ✓ landing 0 of the list: (1100, 2025) 5ms
+     ✓ landing 1 of the list: (1055, 2052) 4ms
+     ✓ landing 2 of the list: (1145, 2052) 3ms
+     ✓ landing 3 of the list: none (the list has 3), the endpoint fallback s 3ms
+   ❯ LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) (3)
+     ✓ landing 0 of the list: (2025, 1100) 4ms
+     × landing 1 of the list: (2052, 1055) 12ms
+     × landing 2 of the list: (2052, 1145) 4ms
+   ✓ N-37: the router's endpoint-fallback route before any refusal (3)
+     ✓ the seven two-point chains of M0-a-08's self-crossing ring all commit, one by one, the arena valid after each (§3.10); the seventh lands its crossing on an existing vertex (W_PLACED) 20ms
+     ✓ the seventh chain's endpoint route lands its crossing on the nearer end of the crossed sub-edge, (−48450, 45728), and the chain stays within √2 · attractCm of its segment 13ms
+     ✓ inserted as one closed mandatory chain, the same ring commits and the arena is valid 18ms
+   ✓ RQ1 (item 130 (d)): a chain's committed rows never retrace an edge — the route is cut back to a vertex it would re-enter (2)
+     ✓ N-8's ring under `invisible`: s6's rows form a simple path (its two ends of degree 1, every other vertex 2); the spur P–Q carries s4 alone; one W_PLACED at P 10ms
+     ✓ N-8's ring under `way` keys, the seven chains in one L0 batch of M0-a-06's transaction (the suite wired in): the batch commits — no linear key branches 20ms
+   ✓ N-37: a stretch whose join point's route split the piece before its leave point is walked along the run (2)
+     ✓ M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), the arena valid; the 29th, beyond the fidelity bound on every route of the first two passes, commits within it on the third (C-0217) 92ms
+     ✓ the same 28 chains, then the 29th 10 cm west, (24 050, 58 576) → (24 915, 60 373): it commits within the fidelity bound, the arena valid, sharing a stretch by the run walk (W_STRETCH_SHARED 3, W_ATTRACTED 5) 15ms
+   ✓ N-42 (a): a crossing on the near side of a sliver is placed across it (10)
+     ✓ the premise: after the eighth chain the ninth segment meets the edges (31868, 35406)–(30183, 35876) and (31926, 35390)–(30615, 35718) 19.4 cm apart, both standing in the arena 5ms
+     ✓ placeAcross: the near crossing qualifies only with the far side's sub-edge left out of (iii) — (31656, 35465), W_PLACED; with any other partner no point qualifies (the far edge stands 19.4 cm off) 6ms
+     ✓ grid 64 cm, without the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 19ms
+     ✓ grid 64 cm, without the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 17ms
+     ✓ grid 64 cm, with the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 22ms
+     ✓ grid 64 cm, with the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 21ms
+     ✓ grid 512 cm, without the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 16ms
+     ✓ grid 512 cm, without the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 16ms
+     ✓ grid 512 cm, with the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 20ms
+     ✓ grid 512 cm, with the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 20ms
+   ✓ C-0209's sliver partner: the next crossing on another piece closer than minEdge (mutant KF) (1)
+     ✓ a segment down x = 1 100 crosses the two arms 15.3 cm apart: a sliver, its far crossing the partner; down x = 2 500, 26.1 cm apart: none 1ms
+   ✓ C-0209's across placement: the nearest qualifying point within attractCm of the exact crossing, else none (mutant KG) (2)
+     ✓ no vertex beside it: the exact crossing (2 000, 2 000), W_PLACED 1ms
+     ✓ a vertex at (2 000, 2 100): no point within attractCm qualifies — none (the first at 38 cm is not taken) 1ms
+   ✓ C-0209: the step across a sliver applies only where the placement fell back on its endpoint (mutant KE) (1)
+     ✓ a fallback landing: yes; a landing on a piece's end within attractCm, on a finer vertex, or a split: no 0ms
+   ✓ N-42 (b): a free end no route reaches with clearance is re-landed (3)
+     ✓ the shrunk walk (301 points) commits on the framed arena, valid (§3.10); its last point lands on (361, 234), 26.2 cm off — within √2 · attractCm — reported W_PLACED there 26ms
+     ✓ the start re-landed: after the walk without its last point, a chain from the free point (341, 251) to the walk's (313, 244) commits valid, its start on (361, 234) (W_PLACED) 21ms
+     ✓ the same walk reversed commits valid with no fallback (the router reaches (341, 251) first, as a start) 18ms
+   ✓ C-0209's bounds on N-42 (b)'s re-landing: candidates within √2 · attractCm, of level ≤ n, nearest first (mutants KA, KP) (1)
+     ✓ round (2 000, 2 000) at L0: (2 036, 2 000) at 36 cm and (2 030, 2 020) at 36.06 cm are candidates; (2 037, 2 000) at 37 cm and (2 000, 2 050) are beyond √2 · 26 ≈ 36.77 cm; the L1 vertex (1 990, 2 000) at 10 cm is finer 1ms
+   ✓ C-0209's "free": a vertex the op placed with no edge yet — not a vertex it placed that has edges (mutant KC) (1)
+     ✓ the vertices a committed chain placed have edges: not free; a vertex the op placed alone is 2ms
+   ✓ C-0209: E_WORK_LIMIT ends the op, the re-landing's candidate routes included (mutant KN) (1)
+     ✓ the shrunk walk under each work limit inside its re-landing: E_WORK_LIMIT, the work stopping within 2 units of the limit 187ms
+   ✓ C-0210: a route that would run back over an edge of its own path shares it (3)
+     ✓ grid 64 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 3ms
+     ✓ grid 256 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+     ✓ grid 512 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+   ✓ N-44 (1): an invariant failure inside insertChain is a typed refusal, never a throw (2)
+     ✓ the final clearance check: a breach round the chain's writes refuses the op E_INVARIANT with the check's message 14ms
+     ✓ an invariant check's throw inside the op is refused E_INVARIANT with the check's message, writing nothing 7ms
+   ✓ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     ✓ the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound 163ms
+     ✓ the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 269ms
+     ✓ the split route (the segment halved at its input midpoint, a half halved again): an L2 mandatory chain of 11 points commits within the bound, the split points reported W_PLACED 13ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 313ms
+   ✓ S5: the bound of the input segment and the strip's far side (4)
+     ✓ inInputBound is N-43 B's bound, 8 · 26² = 5 408 squared: a point 73 cm off the input segment is within it, 74 cm is not; so are the ends' discs 0ms
+     ✓ a segment crossing the strip at 45°: the placement rule falls back on arm 1's end; no sliver partner; stripPartner names arm 2; placed with arm 2 left out of (iii), the crossing lands on arm 1 beside its exact position 3ms
+     ✓ the chain itself, (1 300, 900) → (1 550, 1 150), mandatory: S4 refused it (its crossing fell back 400 cm along arm 1); the third pass commits it within the bound, across the strip (W_PLACED), the arena valid 18ms
+     ✓ step 2 inside the strip: a chain from (1 300, 1 008), 8 cm above arm 1, to (1 300, 1 200) across arm 2 — its first point's placement falls back on A, 300 cm off — lands on arm 1 across the strip (the far side the chain crosses left out of (iii)) and commits within the bound 7ms
+   ✓ F4: the third pass's free spot (C-0217: "keeping minEdge from every vertex and edge and the kept-content rule") (2)
+     ✓ the free spot keeps minEdge from every vertex: a vertex 5 cm from the point moves the spot ≥ 25 cm from it, as near the point as the 16 directions allow 1ms
+     ✓ the free spot keeps the kept-content rule's face records: inside a finer ring whose edges stand beyond attractCm of the point, no spot within the bound qualifies 10ms
+   ✓ F4: the third pass's step-2 landing (insertChain `land`, C-0217) (3)
+     ✓ reading 0 lands the point across the strip on arm 1, a split at (1 300, 1 000) reported W_PLACED; without the third pass it takes the far fallback 2ms
+     ✓ an in-bound landing within minEdge of the previous vertex merges into it (W_ATTRACTED), writing nothing 1ms
+     ✓ reading 1 lands the point at a free spot outside the strip, within the bound, keeping minEdge from both arms — a new vertex in the journal, W_PLACED 2ms
+   ✓ S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid (9)
+     ✓ x-strip: seed -16180, mandatory case 3452 (1 chain) 24ms
+     ✓ 2-strip: seed 31415, constructive case 8926 (3 chains) 8ms
+     ✓ 2-free: seed 17320, random case 3351 (1 chain) 10ms
+     ✓ 2-free+variant1: seed 30000, constructive case 5187 (4 chains) 7ms
+     ✓ 2-vertex: seed -16180, constructive case 2080 (5 chains) 24ms
+     ✓ 2-bound: seed 38729, constructive case 3675 (8 chains) 22ms
+     ✓ x-bound: seed 26457, random case 4571 (2 chains) 30ms
+     ✓ x-vertex: seed -33166, constructive case 3131 (5 chains) 25ms
+     ✓ wedge-skip: seed -33166, random case 9814 (2 chains) 16ms
+   ✓ S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid (10)
+     ✓ class D: seed -5203, mandatory case 7499 (2 chains) 69ms
+     ✓ class D: seed -6203, constructive case 5217 (7 chains) 75ms
+     ✓ class D: seed -8009, constructive case 1418 (8 chains) 113ms
+     ✓ class E: seed 5309, constructive case 1390 (5 chains) 50ms
+     ✓ class S: seed 6907, random case 8147 (4 chains) 119ms
+     ✓ class V: seed 5903, fidelity case 3426 (7 chains) 49ms
+     ✓ class D: seed 5903, fidelity case 4185 (7 chains) 60ms
+     ✓ class S: M0-a-08 overlay, 24 segments 122ms
+     ✓ class D: M0-a-08 overlay, 20 segments 99ms
+     ✓ class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments 211ms
+   ✓ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     ✓ M0-a-08 overlay, class S: the last segment reversed commits within the bound, the arena valid 124ms
+     ✓ M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 225ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ the register holds the set: 73, 243, 310, 751, 999, relief-60 183 ×2, relief-3000 77, the six flat outlines 0ms
+     ✓ integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base 174ms
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 261ms
+     ✓ integrated-310 (CITY integrated seed 310 (S6, 50 m)): class S, committed by the gate route 185ms
+     ✓ integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, committed by the gate route 84ms
+     ✓ integrated-999 (CITY integrated seed 999 (S6, 50 m)): class S, refused as on the base 205ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 300ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 295ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 414ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 336ms
+     ✓ flat-8 (the flat CITY fixture's outline 8 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 91ms
+     ✓ flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 248ms
+     ✓ flat-10 (the flat CITY fixture's outline 10 at 180 m (cityRun's settlementPerimeter)): class W, committed by the gate route 134ms
+     ✓ flat-11 (the flat CITY fixture's outline 11 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 184ms
+     ✓ flat-16 (the flat CITY fixture's outline 16 at 180 m (cityRun's settlementPerimeter)): class E, committed by the gate route 205ms
+     ✓ noSeat's control: a chain point beside a lone L0 edge in an empty square has seats; noSeat with the bound doubled sees more 14ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:crossing-fallback: random seed 51961 case 6288 — insert: no route from (3475, 506) to (3374, 3459) keeps clea… 160ms
+     ✓ oob:crossing-fallback: constructive seed -22360 case 680 — insert: no route from (767, 1433) to (543, 1708) keeps clear… 174ms
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 372ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 325ms
+     ✓ fid-cov: mandatory seed -41231 case 5762 — insert: no route from (2870, 1827) to (3474, 1582) keeps cle… 41ms
+   ✓ N-46 (3): a refusal N-43 B's bound caused is one class, whatever its code (1)
+     ✓ boundRefusal (the router's gate) and countedRefusal (B-FUZZ's tally) agree: E_INVARIANT and an optional chain's E_BELOW_MIN_EDGE naming N-43; no other precision refusal 0ms
+   ✓ F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now commit within it (register/s6-lifecycle.json) (2)
+     ✓ pass2-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 116ms
+     ✓ pass3-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 49ms
+   ✓ N-44 (4): S6's register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted, or since round S18 committed by the gate route (4)
+     ✓ random seed 5309 case 7977: every route from (2247, 2237) to (1769, 2634) keeping clearance leaves… 86ms
+     ✓ constructive seed 5501 case 4581: every route from (30, 2505) to (1089, 2593) keeping clearance leaves t… 30ms
+     ✓ random seed -6007 case 2007: every route from (1783, 2185) to (3734, 4080) keeping clearance leaves… 68ms
+     ✓ mandatory seed 5701 case 4115: every route from (463, 1258) to (2050, 1150) keeping clearance leaves … 62ms
+   ✓ C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded (5)
+     ✓ strict-first: random seed -5203 (2 chains) — commits 187ms
+     ✓ strict-refused: random seed -6421 (2 chains) — refused E_BELOW_MIN_ANGLE 85ms
+     ✓ endpoint-refused: random seed -5407 (2 chains) — refused E_BELOW_MIN_ANGLE 12ms
+     ✓ passover-rescue: constructive seed 5309 (4 chains) — commits 57ms
+     ✓ cut-to-end: constructive seed 6101 (5 chains) — commits 6ms
+   ✓ N-12: a failing B-FUZZ property reports its first failing case unshrunk (FUZZ_PARAMS) (1)
+     ✓ a property over 300-point walks failing at its third case stops there: no shrink step, the case and its seed reported 3ms
+   ✓ N-44 (3) as J207 / J208 apply it, N-46 (3) – (4) (caps.ts, C-0217, C-0221): each property's cap is N-46's cap per family plus one run's noise (3)
+     ✓ poissonCap is the 99.9 % point of a Poisson count, at least 1 0ms
+     ✓ N-46 (4)'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S18's measure, C-0530; S14's, C-0527, before it): 2.84 (random), 0.99 (constructive), 1.33 (mandatory-only), 0 (fidelity) 0ms
+     ✓ the caps at the PR size are 9 (random), 5 (constructive), 6 (mandatory-only) and 1 (the fidelity property), each above the most any of the 31 measured seeds refused (6, 2, 3, 0); 3, 2, 2 and 1 at 10³; 337, 131, 170 and 1 nightly (round S18's measure, C-0530) 0ms
+ ✓ |kernel-tiny| test/insert/step3-5/stretch.test.ts (60 tests) 663ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 425ms
+ ✓ |kernel-tiny| test/insert/step3-5/reentry.test.ts (57 tests) 610ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 595 committed, 405 refused; bound-caused counted 2 (E_INVARIANT 2, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 1) (cap 3, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 449, collinear 520, endpoint 336, graze 499, random 1322, ring 369, shallow 406, vee 309, zigzag 254; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 0) (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 51, E_KEPT 121, E_LEVEL 60, E_OUT_OF_RANGE 69, ok 699
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 2, N-46 (3), C-0221)
+
+ ✓ |kernel-tiny| test/insert/step3-5/bfuzz.test.ts (15 tests) 33727ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 19137ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 5502ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 3341ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 5086ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel-tiny| test/insert/step3-5/snapRound.test.ts (25 tests) 6834ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 872ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 4008ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 1903ms
+ ✓ |kernel-tiny| test/insert/step3-5/crossings.test.ts (29 tests) 185ms
+ ✓ |kernel-tiny| test/insert/step3-5/lifecycle.test.ts (31 tests) 1732ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 410ms
+ ✓ |kernel-tiny| test/insert/step3-5/q104.test.ts (14 tests) 1474ms
+ ✓ |kernel-tiny| test/insert/step3-5/rewalk.test.ts (12 tests) 102ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1434.4 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel-tiny| test/insert/step3-5/insertChain.test.ts (18 tests) 3231ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 2915ms
+ ✓ |kernel-tiny| test/insert/step3-5/sliver.test.ts (6 tests) 355ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 321ms
+ ✓ |kernel-tiny| test/insert/step3-5/promote.test.ts (9 tests) 133ms
+ ✓ |kernel-tiny| test/insert/step3-5/fifthPass.test.ts (11 tests) 2120ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 562ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 319ms
+ ✓ |kernel-tiny| test/insert/step3-5/gates.test.ts (23 tests) 2653ms
+ ✓ |kernel-tiny| test/insert/step3-5/certificate.test.ts (23 tests) 10835ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1196ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1659ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1124ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1184ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1549ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 316ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 726ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 505ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 488ms
+ ✓ |kernel-tiny| test/insert/step3-5/register.test.ts (5 tests) 436ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5853 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 5
+
+ ✓ |kernel-tiny| test/insert/step3-5/fidelity.test.ts (1 test) 4823ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 4822ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel-tiny| test/insert/step3-5/router.test.ts > LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) > landing 1 of the list: (2052, 1055)
+AssertionError: expected [ 2052, 1145 ] to deeply equal [ 2052, 1055 ]
+
+- Expected
++ Received
+
+  [
+    2052,
+-   1055,
++   1145,
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:371:37
+    369|       if (!l.ok) return;
+    370|       expect(pick.count).toBe(3);
+    371|       expect(at(p, l.value.vertex)).toEqual(xy);
+       |                                     ^
+    372|     });
+    373|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel-tiny| test/insert/step3-5/router.test.ts > LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) > landing 2 of the list: (2052, 1145)
+AssertionError: expected [ 2052, 1055 ] to deeply equal [ 2052, 1145 ]
+
+- Expected
++ Received
+
+  [
+    2052,
+-   1145,
++   1055,
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:371:37
+    369|       if (!l.ok) return;
+    370|       expect(pick.count).toBe(3);
+    371|       expect(at(p, l.value.vertex)).toEqual(xy);
+       |                                     ^
+    372|     });
+    373|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  2 failed | 464 passed (466)
+   Start at  05:45:40
+   Duration  84.40s (tests 94%, import 3%, transform 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/E-TIES-Y.kernel-tiny.json

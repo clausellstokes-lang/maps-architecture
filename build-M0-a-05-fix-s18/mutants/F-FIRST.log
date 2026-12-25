@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -449467422 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-449467422 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 1 failed) 6952ms
+   ❯ LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it (2)
+     × the case is in bound: A and B are one group, the steps between the two groups judged by every pair (mutant F-FIRST: A – C alone, red) 79ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it > the case is in bound: A and B are one group, the steps between the two groups judged by every pair (mutant F-FIRST: A – C alone, red)
+AssertionError: expected [ [ [ [ 2933, 2422 ], …(1) ] ], …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -8,39 +8,19 @@
+        [
+          2409,
+          3950,
+        ],
+      ],
+-     [
+-       [
+-         2951,
+-         2404,
+-       ],
+-       [
+-         2409,
+-         3950,
+-       ],
+-     ],
+    ],
+    [
+      [
+        [
+          2409,
+          3950,
+        ],
+        [
+          2933,
+          2422,
+-       ],
+-     ],
+-     [
+-       [
+-         2409,
+-         3950,
+-       ],
+-       [
+-         2951,
+-         2404,
+        ],
+      ],
+    ],
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:100:42
+     98|     const { p, last, placed } = committed();
+     99|     const [run] = routedRuns(p, last.level, last.cls, last.points, opt…
+    100|     expect(run.steps.map((s) => s.segs)).toEqual([
+       |                                          ^
+    101|       [[[2933, 2422], [2409, 3950]], [[2951, 2404], [2409, 3950]]],
+    102|       [[[2409, 3950], [2933, 2422]], [[2409, 3950], [2951, 2404]]],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  21:54:38
+   Duration  9.87s (tests 73%, transform 23%, import 3%, setup 1%)
+

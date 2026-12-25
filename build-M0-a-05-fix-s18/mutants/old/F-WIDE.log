@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1022765206 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1022765206 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 1 failed) 7961ms
+   ❯ LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it (2)
+     × a planted breach stays one: A and B moved 10 cm in −x against the same arena, (2 947, 2 613) beyond the bound of every pair (mutant F-WIDE: green) 162ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it > a planted breach stays one: A and B moved 10 cm in −x against the same arena, (2 947, 2 613) beyond the bound of every pair (mutant F-WIDE: green)
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m",
+- ]
++ []
+
+ ❯ test/insert/step3-5/gates.test.ts:110:97
+    108|     const { p, last, placed } = committed();
+    109|     const moved = last.points.map(([x, y], i) => (i < 2 ? [x - 10, y] …
+    110|     expect(fidelityProblems(p, last.level, last.cls, moved, optsOf(las…
+       |                                                                                                 ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  21:45:10
+   Duration  10.89s (tests 76%, transform 20%, import 3%)
+

@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 347292809 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=347292809 draws the same cases (Q96, C-0057)
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 12717ms
+   ✓ Q114: a bank outfall the snap moves across a hydro cell edge takes the cell holding its moved point (2)
+     ✓ seed 1 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 325ms
+     ✓ seed 2 (100 ha): the shores committed 1.2 m off the polygon, every bank outfall on its committed shore in the cell holding it — and some moved across a cell edge 310ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 11766ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:36:08
+   Duration  14.56s (tests 88%, transform 10%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.site~test~water~hardening-s4.test.ts.json

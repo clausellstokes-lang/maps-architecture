@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -823018601 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-823018601 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (23 tests | 1 failed) 16497ms
+   ❯ LINE 3 (round S18): what the certificate leaves open (1)
+     × a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 57ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate leaves open > a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut)
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      1889,
+      2292,
+    ],
+    [
+      2216,
+      1404,
+    ],
+  ],
+  "walls": [
+    "(2078, 1995)–(2366, 1901) L0 no seat",
+    "(2078, 1995)–(1868, 2063) L0 unsplittable",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:82:56
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  21:56:43
+   Duration  18.03s (tests 92%, transform 6%, import 1%)
+

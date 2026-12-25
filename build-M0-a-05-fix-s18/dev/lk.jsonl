@@ -1,0 +1,18 @@
+{"at":"sliver/0","totals":{"n":0}}
+{"at":"sliver/100","totals":{"n":9}}
+{"at":"sliver/200","totals":{"n":18}}
+{"at":"sliver/300","totals":{"n":28,"base":2,"leak":2,"rim":2}}
+{"at":"sliver/400","totals":{"n":42,"base":3,"leak":3,"rim":3}}
+{"at":"sliver/500","totals":{"n":50,"base":5,"leak":5,"rim":5}}
+{"at":"sliver/600","totals":{"n":64,"base":7,"leak":7,"rim":7}}
+{"key":"sliver/679","i":6,"cuts":["leak"],"detail":"E_INVARIANT insert: no route from (1889, 2292) to (2216, 1404) keeps clearance (§3.10) within the fidelity bound (N-43); class P (notBuilt #2, M4): the design route's farthest vertex (2087, 1971), 74.9 cm off","steps":[[{"level":0,"cls":"mandatory","closed":false,"points":[[1868,2063],[2518,1792]],"entity":"way:d0","role":"invisible"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1872,2059],[2366,1901]],"entity":"way:d1","role":"way"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1855,2056],[2083,2009]],"entity":"way:d2","role":"invisible"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1938,2241],[2068,1525]],"entity":"way:d3","role":"invisible"},"E_INVARIANT"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1962,2105],[2032,1861]],"entity":"way:d4","role":"invisible"},"E_INVARIANT"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1889,2292],[2216,1404]],"entity":"way:d5","role":"way"},"E_INVARIANT"]]}
+{"at":"sliver/700","totals":{"n":81,"base":8,"leak":9,"rim":8}}
+{"at":"sliver/800","totals":{"n":89,"base":8,"leak":9,"rim":8}}
+{"at":"sliver/900","totals":{"n":101,"base":8,"leak":9,"rim":8}}
+{"key":"sliver/927","i":8,"cuts":["leak"],"detail":"E_INVARIANT insert: no route from (1737, 2291) to (2143, 1905) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (1990, 2152), 73.6 cm off","steps":[[{"level":0,"cls":"mandatory","closed":false,"points":[[2172,1978],[1541,2579]],"entity":"way:d0","role":"way"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1995,2157],[1686,2427]],"entity":"way:d1","role":"invisible"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[2007,2141],[1333,2741]],"entity":"way:d2","role":"way"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[2470,2319],[1596,2025]],"entity":"way:d3","role":"invisible"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[2293,2274],[1172,1849]],"entity":"way:d4","role":"invisible"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[2000,2157],[1670,2021]],"entity":"way:d5","role":"invisible"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[2402,2366],[1742,2030]],"entity":"way:d6","role":"way"},"ok"],[{"level":0,"cls":"mandatory","closed":false,"points":[[1737,2291],[2143,1905],[1879,2050]],"entity":"way:d7","role":"way"},"E_INVARIANT"]]}
+{"at":"sliver/1000","totals":{"n":115,"base":8,"leak":10,"rim":8}}
+{"at":"sliver/1100","totals":{"n":125,"base":9,"leak":11,"rim":9}}
+{"at":"sliver/1200","totals":{"n":133,"base":11,"leak":13,"rim":11}}
+{"at":"sliver/1300","totals":{"n":142,"base":11,"leak":13,"rim":11}}
+{"at":"sliver/1400","totals":{"n":149,"base":11,"leak":13,"rim":11}}
+{"totals":{"n":167,"base":14,"leak":16,"rim":14},"evs":{"n":167,"base":14,"leak":16,"rim":14}}

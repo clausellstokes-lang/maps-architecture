@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -516499372 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-516499372 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/sharedVertex.test.ts (20 tests) 13200ms
+   ✓ the gap a spine’s end slides by reads the portals of every seam chain through its end vertices (N-57 (1)(a)) (5)
+     ✓ S8 on the bend (seed 7): every lane end near V keeps the gap of the portal 44 cm past it (before this round: ends 48–49 cm from V on way:a), and the row holds 3368ms
+     ✓ S8 on the bend (seed 13): every lane end near V keeps the gap of the portal 44 cm past it (before this round: ends 48–49 cm from V on way:a), and the row holds 2296ms
+   ✓ the antenna split keeps the portal gap at its tip (N-57 (1)(a); the smoke’s seeds 20, 39, 44, 23 (i)) (3)
+     ✓ S8 commits and its row holds (before this round: refused, a gap of 44 cm): the tip is refused, no lane starts there 1348ms
+     ✓ with no portal near the tip the antenna split starts at the tip and names the earlier stage’s junction there 1302ms
+   ✓ an end on the junction of an interior way and a boundary arterial reads the arterial (N-57 (1)(b); seed 23 (ii)) (5)
+     ✓ S8 on it commits and its row holds 998ms
+   ✓ the gap readings sized by both lanes, and the insertion read reached (N-23 (c), (d); queue row L25) (3)
+     ✓ with the planner’s and the ladder’s portal readings switched off (a test seam), only the insertion read keeps the gap: the tip’s lane is taken out again, S8 commits and its row holds (K12, K22) 1414ms
+   ✓ a lane end on a vertex two seam chains of the district share goes under the planned spine’s seam (N-23 (b), K21) (1)
+     ✓ the antenna’s lane ends on V and its portal is in way:b’s seam (the planned spine first), not way:a’s; the row holds 2357ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  23:21:56
+   Duration  15.87s (tests 84%, transform 13%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~infill~fabric~sharedVertex.test.ts.json

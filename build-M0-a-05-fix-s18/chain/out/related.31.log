@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1898ms
+   ✓ Q20 class A: the lawful SMALL_RIVER river commits on the seeds S1 refused (N-56 (1)) (7)
+     ✓ seed 2651453823: S1 commits the river on the kernel's proved ring, every hard row green, its shore clear 444ms
+ ✓ |site| test/water/crossings.test.ts (12 tests) 96ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2298ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 349ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1034ms
+ ✓ |site| test/water/faces.test.ts (8 tests) 357ms
+ ✓ |site| test/water/hardening-s4.test.ts (6 tests) 12945ms
+   ✓ Q122 (S1): a ring the clean leaves under SLIVER_AREA_CM2 is dropped before the proofs — relief-3000 seed 184 commits (2)
+     ✓ relief-3000 (default configuration) seed 184: the river's fast ring refused `a pocket inside a pocket`, the kernel's ring commits — S1 no longer refuses the lawful river 12150ms
+ ✓ |site| test/terrain/strategy.test.ts (13 tests) 1458ms
+   ✓ baseTerrain.terrain(bp, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; another seed gives another terrain 850ms
+   ✓ S1 (1)'s heightfield mechanism (§4.2 S1 (1)) (5)
+     ✓ adds the fine octave inside the frame (the built extent at S1) only: the margin is the coarse grid's bilinear refinement 312ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1157ms
+ ✓ |site| test/water/rings.test.ts (12 tests) 20ms
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 69648ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 15716ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 53930ms
+ ✓ |site| test/water/outfalls.test.ts (7 tests) 17ms
+ ✓ |site| test/water/hardening-s5.test.ts (4 tests) 5ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 37ms
+
+ Test Files  12 passed (12)
+      Tests  177 passed (177)
+   Start at  04:33:29
+   Duration  98.47s (tests 93%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.31.json

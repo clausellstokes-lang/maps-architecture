@@ -1,0 +1,12 @@
+
+> plat-workspace@0.0.0 bench /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+> tsx --conditions=plat-source scripts/bench.mjs -- profile --seed 310 --run integrated --mode plain --load-max 99 --load-wait 0
+
+profile: bundle /tmp/plat-bench/profile/integrated-310-S8-plain/driver.mjs: 8744099 bytes, errors 0, warnings 0, __name 0, PLAT_DEBUG_BUILD defined false
+profile: 2026-12-23T09:10:42.097Z load before 1.24 1.93 2.10; running integrated seed 310, S8 plain (one child process)
+profile: load before 1.24 1.93 2.10 → max during 1.24 → after 1.08 1.75 2.02 (one-minute; /tmp/plat-bench/profile/integrated-310-S8-plain/integrated-310-S8-plain.loadlog)
+profile: integrated-310-S8-plain (CITY; node v24.12.0; production bundle: true) root b4cea2bd356d79c270fbf61f0fddf4a0; lanes 1403, blocks 1339
+profile: stages ms (plain: hrtime marks around the stage, no profiler): S1 130 · S3 1384 · S4 250 · S5 2399 · S6 3755 · S8 60070
+profile: logpoints armed 2: split@driver.mjs:42939:4, hole@driver.mjs:42931:4; hits {"split":1409}
+profile: S8 60070 ms wall-clock (plain: hrtime marks around the stage, no profiler); cuts 1409 (splitFace + connectHole calls, logpoints); 42.6 ms a cut (plain)
+profile: files in /tmp/plat-bench/profile/integrated-310-S8-plain

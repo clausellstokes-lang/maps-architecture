@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1914275542 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1914275542 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1065ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 967ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  23:19:23
+   Duration  3.95s (transform 47%, tests 28%, import 24%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~infill~fabric~holes.test.ts.json

@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1398740572 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1398740572 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 551ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  23:23:52
+   Duration  2.65s (transform 66%, tests 22%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~infill~planner~faceset.test.ts.json

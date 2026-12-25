@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/certificate.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/crossings.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/fidelity.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/fifthPass.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/gates.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/insertChain.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/lifecycle.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/promote.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/q104.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/reentry.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/register.test.ts

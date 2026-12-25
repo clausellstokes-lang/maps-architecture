@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |testkit| test/constructive/replay.test.ts (140 tests) 1754ms
+ ✓ |testkit| test/constructive/profiles.test.ts (15 tests) 618ms
+   ✓ remove/split-rejoin-profile composed with the kernel (integration-g7 B-1) (2)
+     ✓ split then re-joined, the original profile bit for bit on 200 draws 471ms
+ ✓ |testkit| test/constructive/indexes.test.ts (13 tests) 1133ms
+   ✓ index/slot-reuse-stage reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 391ms
+   ✓ index/slot-reuse-districts reuses a slot (N-12) (3)
+     ✓ is green on the kernel, slot-reused included, on seeds 0 … 39 526ms
+ ✓ |testkit| test/constructive/numeric.test.ts (17 tests) 302ms
+ ✓ |testkit| test/constructive/deferred.test.ts (60 tests) 58ms
+ ✓ |testkit| test/crosshost/browser-stub.test.ts (4 tests) 690ms
+   ✓ the browser leg's time limit bounds the page's answer (row 5) (3)
+     ✓ an answer that never comes fails the run at timeoutMs, workers off and on, and the page is closed 614ms
+ ✓ |testkit| test/crosshost/blocked.test.ts (5 tests) 801ms
+   ✓ a browser absent from the cache is blocked by the no-download rule, never faked (5)
+     ✓ a run with the empty cache: the browser runs blocked with no cells, the Node legs ran, the folder still empty, verdict incomplete 527ms
+ ✓ |testkit| test/crosshost/answers.test.ts (3 tests) 1696ms
+   ✓ the runner checks the thread a Node leg's answer names (3)
+     ✓ a leg that never answers is killed at the time limit and failed with "no answer within <ms> ms" 1511ms
+ ✓ |testkit| test/crosshost/fixture.test.ts (3 tests) 12ms
+ ✓ |testkit| test/constructive/halvings.test.ts (3 tests) 353ms
+   ✓ limit/cap-move-halvings: p beyond attractCm, every halving failing (N-2) (3)
+     ✓ is green on the kernel: a no-op after exactly 8 halvings, on seeds 0 … 39 318ms
+ ✓ |testkit| test/crosshost/digest.test.ts (5 tests) 8ms
+ ✓ |testkit| test/crosshost/carried.test.ts (2 tests) 1355ms
+   ✓ carried cross-architecture clauses (2)
+     ✓ M0-d-02's lanes: the same lane counts and H128s on every Node leg, workers off and on, equal to the arm64-written vectors 540ms
+     ✓ M0-a-10's regularFit doubles and M0-a-12's circumcentres: bit-identical on every leg that runs here, the others blocked with their reason 813ms
+
+ Test Files  12 passed (12)
+      Tests  270 passed (270)
+   Start at  04:34:15
+   Duration  19.73s (tests 48%, import 31%, transform 20%, setup 2%)
+
+     Import  |testkit| 488 modules were evaluated 5642 times · 5.75s total, 31% of tracked time
+             ~5.26s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.33.json

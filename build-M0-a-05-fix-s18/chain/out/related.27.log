@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 494ms
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 137ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 14062ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 3383ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 1154ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 4388ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 4658ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 109ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 247ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 69559ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 7845ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 10675ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 24607ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 4816ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 9392ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 4848ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 7266ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 13ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 370ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 584ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 501ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 25854ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 13642ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 12205ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 12202ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 12194ms
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 7ms
+
+ Test Files  12 passed (12)
+      Tests  167 passed (167)
+   Start at  04:29:32
+   Duration  133.41s (tests 94%, import 4%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.27.json

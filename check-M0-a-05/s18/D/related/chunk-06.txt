@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/timing-phase/script.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/timing-phase/tiers.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/timing-phase/wiring.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/worklimits/entry.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/worklimits/fit.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/worklimits/live.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arena/resolve.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arena/support.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/band.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/bfuzz.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/cause.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/closing.test.ts

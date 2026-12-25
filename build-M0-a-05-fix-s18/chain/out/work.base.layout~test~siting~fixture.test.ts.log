@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1437976969 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1437976969 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 537ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 457ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  23:31:14
+   Duration  2.94s (transform 68%, tests 19%, import 12%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~siting~fixture.test.ts.json

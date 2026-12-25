@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1860893630 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1860893630 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/s3seeds.test.ts (6 tests) 364151ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (6)
+     ✓ F-WALL — relief-60 default (32 seeds) (1)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 59377ms
+     ✓ F-WALL — relief-60 coarse (32 seeds) (1)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 75358ms
+     ✓ F-WALL — relief-3000 default (4 seeds) (1)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 51639ms
+     ✓ F-WALL — relief-3000 coarse (4 seeds) (1)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 50220ms
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (1)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 68219ms
+     ✓ E_DEGENERATE — relief-3000 coarse (25 seeds) (1)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 59333ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  08:33:13
+   Duration  367.18s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/work/s3seeds.base.json

@@ -1,0 +1,9 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/fidelity.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/fidelity.ts
+29c29
+< const FIDELITY_SQ = 8 * 26 * 26;
+---
+> const FIDELITY_SQ = (2 * Math.SQRT2 * 26 + 26) ** 2;
+173c173
+<     if (far > FIDELITY_CM + 1e-9) out.push(`(B) the segment (${a[0]}, ${a[1]})–(${b[0]}, ${b[1]}) of ${entity} reaches ${far.toFixed(1)} cm from its route`);
+---
+>     if (far > FIDELITY_CM + 26 + 1e-9) out.push(`(B) the segment (${a[0]}, ${a[1]})–(${b[0]}, ${b[1]}) of ${entity} reaches ${far.toFixed(1)} cm from its route`);

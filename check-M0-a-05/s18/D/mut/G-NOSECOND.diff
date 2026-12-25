@@ -1,0 +1,3 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/src/insert/insertChain.ts
+2146d2145
+<     if (!fifth.ok && (!reentered(fifth) || ctx.fifth?.viaPorts === true) && fifth.code !== 'E_WORK_LIMIT') fifth = attempt(true, null, true, true);

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -729438627 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-729438627 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 1 failed) 6712ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     × a path refused and searched past: -6803/constructive/1466/way:5 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > a path refused and searched past: -6803/constructive/1466/way:5
+AssertionError: E_BELOW_MIN_EDGE every route from (1285, 2558) to (1061, 2057) keeping clearance leaves the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (1061, 2057), 233.2 cm off; the in-bound passes stop at the class's precision rules: E_BELOW_MIN_ANGLE a corner below minFaceAngle at (1285, 2558)–(1140, 2277) | E_BELOW_MIN_ANGLE a corner below minFaceAngle at (1285, 2558)–(1180, 2260): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  21:38:51
+   Duration  9.50s (tests 73%, transform 23%, import 3%)
+

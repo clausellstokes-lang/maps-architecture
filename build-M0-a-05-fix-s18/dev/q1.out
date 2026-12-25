@@ -1,0 +1,3 @@
+{"key":"sliver/20379","event":{"far3":1}}
+{"key":"sliver/20379","m":"FAR2","i":7,"base":"way:d7 ok W_ATTRACTED2 2027,2268 1904,2253 1944,2309","got":"way:d7 ok W_ATTRACTED5 W_PLACED2 W_STRETCH_SHARED3 2027,2268 1834,2244 1944,2309","ev":{"far3":1}}
+{"totals":{"ran":1,"FAR2":1},"evs":{"far3":1}}

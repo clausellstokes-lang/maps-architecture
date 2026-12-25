@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1487814834 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1487814834 draws the same cases (Q96, C-0057)
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 543ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 513ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  23:33:56
+   Duration  2.44s (transform 64%, tests 24%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.site~test~hydro~surface.test.ts.json

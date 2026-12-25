@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1779537854 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1779537854 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5cd/prune.test.ts (6 tests) 35731ms
+   ✓ the prune and trim on the CITY town (frame 900 ha) (5)
+     ✓ seed 1: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 9675ms
+     ✓ seed 2: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 9239ms
+     ✓ seed 3: arterials untouched; trims at the boundary; prunes exactly the short dangling secondaries 8842ms
+     ✓ an arterial handed to the trim as a provisional street is never trimmed 7964ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:13:11
+   Duration  38.28s (tests 94%, transform 5%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~growth~s5cd~prune.test.ts.json

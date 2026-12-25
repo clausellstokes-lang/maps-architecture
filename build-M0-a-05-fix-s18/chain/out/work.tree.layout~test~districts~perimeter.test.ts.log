@@ -1,0 +1,25 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1564026462 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1564026462 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/districts/perimeter.test.ts (30 tests) 32149ms
+   ✓ the perimeter: the boundary offset outward by 50 m and rounded (§4.5) (6)
+     ✓ equals §3.4’s buffer of the closed ring united with the boundary (the synthetic towns’ last boundaries) 1517ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ ribbon-finger seed 7 and notched-star seed 9: the mitred curve, folds cut, is simple yet no sum — the check refuses it, the perimeter holds the land 1104ms
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 9904ms
+     ✓ agrees with §3.4’s buffer form on them: the two regions differ by at most a 10 cm strip along the perimeter 10294ms
+   ✓ the overlay’s ring is held to simplicity before the sum check (note 15) (1)
+     ✓ an overlay handing back a ring that retraces an edge is never returned: the buffer rung stands, or with its ring retraced too the perimeter is refused E_INVARIANT 664ms
+   ✓ the buffer rung: where the overlay of the full convolution fails, §3.4’s buffer form stands, checked (Q133; C-0458) (5)
+     ✓ the overlay refused (Q133 A): the buffer’s ring of the boundary united with it stands — the sum by its check, the reference form’s region 644ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (2)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 526ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 6029ms
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  22:07:15
+   Duration  34.92s (tests 92%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~districts~perimeter.test.ts.json

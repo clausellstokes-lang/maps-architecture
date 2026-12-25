@@ -1,0 +1,4 @@
+{"property":"random","seed":"6703","runs":10000,"invariant":3,"optional":1,"counted":4,"cap":12,"classes":{"D":1,"S":3},"unclassed":[]}
+{"property":"constructive","seed":"6703","runs":10000,"invariant":2,"optional":0,"counted":2,"cap":7,"classes":{"S":2},"unclassed":[]}
+{"property":"mandatory","seed":"6703","runs":10000,"invariant":0,"optional":0,"counted":0,"cap":8,"classes":{},"unclassed":[]}
+{"property":"fidelity","seed":"6703","runs":10000,"invariant":0,"optional":0,"counted":0,"cap":2,"classes":{},"unclassed":[]}

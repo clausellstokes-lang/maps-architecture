@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  00:19:55
+   Duration  6.11s (tests 81%, transform 16%, import 2%)
+

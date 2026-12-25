@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -805472999 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-805472999 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 3021ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 1217ms
+     ✓ given the frame, a setback vertex beyond it refuses the strips (E_INVARIANT), nothing written 1187ms
+   ✓ EP-20 seed 496296019 (wall × frame; N-54 (1) Q6) (1)
+     ✓ the seed's trace, stops and frame: the strips laid, every setback vertex inside the frame (it was 125 cm beyond) 600ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  22:15:03
+   Duration  6.14s (tests 50%, transform 42%, import 8%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.49s · 42% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~enceinte~frame.test.ts.json

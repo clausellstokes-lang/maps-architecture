@@ -1,0 +1,5 @@
+{"n":2,"cls":"mandatory","code":"E_INVARIANT","work":20250,"fifth":1,"fifthOk":0,"spend":9650,"gates":2,"gateOk":0,"gateSpend":3852,"gateWorst":1926}
+{"n":2,"cls":"mandatory","code":"E_INVARIANT","work":40613,"fifth":1,"fifthOk":0,"spend":20136,"gates":2,"gateOk":0,"gateSpend":4380,"gateWorst":2190}
+{"n":2,"cls":"mandatory","code":"ok","work":40189,"fifth":1,"fifthOk":1,"spend":15529,"gates":1,"gateOk":1,"gateSpend":2025,"gateWorst":2025}
+{"n":2,"cls":"mandatory","code":"ok","work":9192,"fifth":1,"fifthOk":1,"spend":4730,"gates":1,"gateOk":1,"gateSpend":2635,"gateWorst":2635}
+{"n":2,"cls":"mandatory","code":"E_INVARIANT","work":35860,"fifth":1,"fifthOk":0,"spend":15145,"gates":2,"gateOk":0,"gateSpend":3100,"gateWorst":1550}

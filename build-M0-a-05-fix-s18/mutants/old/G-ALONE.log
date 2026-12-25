@@ -1,0 +1,242 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1051494333 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1051494333 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 7 failed) 7971ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     × ladder: two rungs: 5501/random/3980/way:x 758ms
+     × ladder: a fan of three rungs: flat-11 736ms
+     × ladder: an end on a rung: trio-classC-capture 307ms
+     × landing on the frame: 5501/mandatory/3455/way:m 642ms
+     × the pass read again, gates first: -6203/mandatory/299/way:b0 935ms
+     × the pass read again, gates first: 7507/constructive/6368/way:0 536ms
+     × landing on the frame: 20261013/mandatory/7785/way:b1 452ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: two rungs: 5501/random/3980/way:x
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 2634,
+        "y": 1869,
+      },
+      "code": "W_PLACED",
+-     "count": 16,
++     "count": 14,
+    },
+    {
+      "at": {
+        "x": 1302,
+        "y": 3858,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: a fan of three rungs: flat-11
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,18 +3,10 @@
+      "at": {
+        "x": -49941,
+        "y": -70532,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": -49539,
+-       "y": -70852,
+-     },
+-     "code": "W_ACUTE_CORNER",
+      "count": 2,
+    },
+    {
+      "at": {
+        "x": -49524,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: an end on a rung: trio-classC-capture
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 9637,
+        "y": -10510,
+      },
+      "code": "W_PLACED",
+-     "count": 5,
++     "count": 4,
+    },
+    {
+      "at": {
+        "x": 10953,
+        "y": -12836,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing on the frame: 5501/mandatory/3455/way:m
+AssertionError: E_INVARIANT insert: no route from (4046, 595) to (210, 2394) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (2590, 1402), 112.4 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: -6203/mandatory/299/way:b0
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 3455,
+        "y": 87,
+      },
+      "code": "W_PLACED",
+-     "count": 20,
++     "count": 19,
+    },
+    {
+      "at": {
+        "x": 3367,
+        "y": 3641,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: 7507/constructive/6368/way:0
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(3) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 1544,
+        "y": 3786,
+      },
+      "code": "W_PLACED",
+-     "count": 12,
++     "count": 9,
+    },
+    {
+      "at": {
+        "x": 2063,
+        "y": 3018,
+@@ -23,12 +23,12 @@
+      "code": "W_ATTRACTED",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": 1953,
+-       "y": 3180,
++       "x": 1952,
++       "y": 3182,
+      },
+      "code": "W_STRETCH_SHARED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing on the frame: 20261013/mandatory/7785/way:b1
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 603,
+        "y": 1354,
+      },
+      "code": "W_PLACED",
+-     "count": 18,
++     "count": 13,
+    },
+    {
+      "at": {
+        "x": 3583,
+        "y": -71,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 16 passed (23)
+   Start at  21:37:50
+   Duration  10.16s (tests 81%, transform 14%, import 3%, setup 1%)
+

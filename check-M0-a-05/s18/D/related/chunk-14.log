@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+ ✓ |kernel| test/io/format.test.ts (4 tests) 49ms
+ ✓ |kernel| test/io/outer-ring.test.ts (3 tests) 56ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 17ms
+ ✓ |kernel| test/num/equivalence.test.ts (25 tests) 1866ms
+   ✓ N-3: the crossing-number sites ≡ exact.ts's reading for each (open / closed / strict; even–odd / non-zero; lattice / doubled) (4)
+     ✓ on 3 000 small random ring sets against every lattice and doubled query of their box 909ms
+     ✓ on the fuzz arenas: every level's face rings, alone and as one ring set, against vertices, doubled vertices and edge midpoints 382ms
+ ✓ |kernel| test/io/roundtrip.test.ts (12 tests) 5731ms
+   ✓ the arena block round trip (§13.1, §3.9) (10)
+     ✓ loads the chunks in any order: partitions are taken level by level, key by key (§3.9 *Load*) 1297ms
+     ✓ a loaded arena takes further batches as the original does: same arena after each, and round-trips again 736ms
+     ✓ random batch arenas (default mix): save → load → save byte-identical, equal, every hard invariant 2031ms
+     ✓ random batch arenas (along mix): save → load → save byte-identical, equal, every hard invariant 1429ms
+ ✓ |kernel| test/num/exact.test.ts (30 tests) 369ms
+ ✓ |kernel| test/scaffold/smoke.test.ts (2 tests) 7ms
+ ✓ |kernel| test/skeleton/downgrade.test.ts (4 tests) 21ms
+ ✓ |kernel| test/skeleton/contract.test.ts (18 tests) 39ms
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > squares and rectangles at every centidegree 0°–90°
+[M0-a-11 fixture bar] squares and rectangles, 0°–90° by 0.01°: runs 18002, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.50
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > regular n-gons n = 3 … 64 (several radii, phases and centres)
+[M0-a-11 fixture bar] regular n-gons 3 … 64: runs 744, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.97
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > equal-width strips (straight, L, Z, U and meander paths; widths 3, 5 and 8 m; every 7.3°)
+[M0-a-11 fixture bar] equal-width strips: runs 750, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.63
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > rotated L, T and U shapes (every 3.1°, three arm proportions)
+[M0-a-11 fixture bar] rotated L, T and U shapes: runs 1053, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.60
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > near-rectangles with a notch on a long side — the 20 × 10 m rectangle with a 3 × 2 m notch among them
+[M0-a-11 fixture bar] notched near-rectangles: runs 848, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.60
+
+ ✓ |kernel| test/skeleton/golden.test.ts (11 tests) 4710ms
+   ✓ §3.8 *Decision*: the tolerant reading’s water class pinned by a whole face on every reader (hardening round S4) (3)
+     ✓ relief-60 seed 3’s water face, roof: only the tolerant reading finishes, and its validated skeleton is byte for byte 1745ms
+     ✓ relief-60 seed 3’s water face, spine: only the tolerant reading finishes, and its validated skeleton is byte for byte 1468ms
+     ✓ relief-60 seed 3’s water face, regions: only the tolerant reading finishes, and its validated skeleton is byte for byte 1473ms
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > 1 000 holed polygons (seed PLAT_SKELETON_SEED)
+[M0-a-11 fixture bar] 1 000 holed polygons at seed 1: runs 1000, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.85
+
+stdout | test/skeleton/fixtures.test.ts > §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) > snapped rotated squares (3 000, sides 3 – 30 m)
+[M0-a-11 fixture bar] snapped rotated squares: runs 3000, crashes 0, validator failures 0, arcs outside 0, over the work law 0, max events per (n + r) 0.50
+
+ ✓ |kernel| test/skeleton/fixtures.test.ts (7 tests) 13189ms
+   ✓ §13.1 straight-skeleton fixtures (M0): 0 crashes, 0 validator failures (§3.8, §16 M0 (a)) (7)
+     ✓ squares and rectangles at every centidegree 0°–90° 410ms
+     ✓ regular n-gons n = 3 … 64 (several radii, phases and centres) 533ms
+     ✓ 1 000 holed polygons (seed PLAT_SKELETON_SEED) 11942ms
+ ✓ |kernel| test/medial/axis.test.ts (27 tests) 49583ms
+   ✓ medialAxis — a holed face is a graph with h cycles (5)
+     ✓ h = 1 … 4 holes, rotated and placed anywhere, holes in either orientation: connected, exactly h independent cycles 1987ms
+     ✓ M0-a-11's §13.1 holed polygons at seeds 1, 2 and 3 (1 000 each; holes 50 cm and more from the other rings, corners ≥ 6°): resolved, connected, exactly h cycles 37622ms
+     ✓ every face whose rings keep 8 – 60 cm from each other (holes and a slot of one ring), rotated anywhere: resolved, connected, exactly h cycles 2294ms
+   ✓ medialAxis — narrow passages (the pieces near another ring refined, C-0176 (1)) (4)
+     ✓ below the bound the construction cannot resolve the passage (C-0176 (4)): a hole 2 – 4 cm from the outer ring (pieces stuck at the 8 cm floor), or 5 – 7 cm from it all round (the refinement's bound reached), is answered, unresolved, every node inside and no arc meeting a ring 418ms
+   ✓ medialAxis — §3.11 and the refusals (7)
+     ✓ never throws on random lattice ring sets (self-crossing, repeated, touching): every node inside by the even–odd rule, no arc meeting a ring 6576ms
+
+ Test Files  12 passed (12)
+      Tests  147 passed (147)
+   Start at  10:07:01
+   Duration  50.93s (tests 92%, import 5%, transform 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/related/chunk-14.json

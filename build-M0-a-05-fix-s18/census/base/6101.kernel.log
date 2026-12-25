@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/basemirror/plat
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 6026 committed, 3974 refused; bound-caused counted 3 (E_INVARIANT 2, optional E_BELOW_MIN_EDGE N-43 1) (cap 12, N-44, N-46 (3), C-0221)
+
+ ❯ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests | 1 failed) 894481ms
+   ❯ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     × random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 612128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+Error: Test timed out in 600000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/insert/step3-5/bfuzz.test.ts:255:3
+    253|
+    254| describe('B-FUZZ: insertChain (§13.1, the item\'s exit bar here)', () …
+    255|   it('random chains into arenas holding up to three earlier random cha…
+       |   ^
+    256|     let commits = 0;
+    257|     let refusals = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 15 passed (16)
+   Start at  21:24:14
+   Duration  1022.46s (tests 100%)
+

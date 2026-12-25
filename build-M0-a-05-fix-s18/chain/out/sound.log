@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 579 committed, 421 refused; bound-caused counted 1 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 1; certified 0, open 1); certificate sound on 1675 commits so far (cap 3, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 462, collinear 563, endpoint 352, graze 475, random 1383, ring 368, shallow 416, vee 275, zigzag 263; bound-caused counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0); certificate sound on 5681 commits so far (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 46, E_KEPT 123, E_LEVEL 65, E_OUT_OF_RANGE 69, ok 697
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0); certificate sound on 7126 commits so far (cap 3, N-46 (3), C-0221)
+
+ ❯ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests | 3 failed) 2373740ms
+   ❯ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     × random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 991445ms
+     × the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 708164ms
+   ❯ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     × a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 650051ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+Error: Test timed out in 600000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/insert/step3-5/bfuzz.test.ts:265:3
+    263|
+    264| describe('B-FUZZ: insertChain (§13.1, the item\'s exit bar here)', () …
+    265|   it('random chains into arenas holding up to three earlier random cha…
+       |   ^
+    266|     let commits = 0;
+    267|     let refusals = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+Error: Test timed out in 600000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/insert/step3-5/bfuzz.test.ts:426:3
+    424|   });
+    425|
+    426|   it('the constructive classes (gen.ts) in multi-level sequences of 1 …
+       |   ^
+    427|     const kinds = new Map<string, number>();
+    428|     const bound = new Tally();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+Error: Test timed out in 600000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/insert/step3-5/bfuzz.test.ts:459:3
+    457|
+    458| describe('§13.1: mandatory chains never rejected for precision over 10…
+    459|   it('a mandatory random chain into an arena holding up to two earlier…
+       |   ^
+    460|     const codes = new Map<string, number>();
+    461|     const bound = new Tally();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 13 passed (16)
+   Start at  00:23:57
+   Duration  2535.39s (tests 100%)
+

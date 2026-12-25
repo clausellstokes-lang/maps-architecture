@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/digest/levelDigest.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/dmath/properties.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/dmath/readers.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/facade/facade.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/facade/mixer.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/facade/reflection.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/facade/stamps.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/facade/stubs.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/faces/bent.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/faces/bfuzz.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/faces/claim.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/faces/fan.test.ts

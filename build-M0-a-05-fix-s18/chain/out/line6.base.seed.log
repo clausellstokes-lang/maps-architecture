@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/line6-base/plat
+
+ ❯ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests | 1 failed) 35078ms
+   ❯ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     × a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 290ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+Error: Property failed after 61 tests
+{ seed: 1816164111, path: "60", endOnFailure: true }
+Counterexample: [[{"level":0,"cls":"mandatory","points":[[3941.25,3239.499999],[1918.499999,1966],[1699.5,2166.5],[3663,3245],[904,812],[3977.5,865],[981,342]],"closed":true},{"level":1,"cls":"mandatory","points":[[1487,3706],[1206,1734]],"closed":false}],{"level":2,"cls":"mandatory","points":[[2933,2422],[2951,2404],[2409,3950.25],[2409,3950.25]],"closed":true}]
+Shrunk 0 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/insert/step3-5/bfuzz.test.ts:454:8
+    452|     caseLog.begin('mandatory');
+    453|     try {
+    454|     fc.assert(
+       |        ^
+    455|       fc.property(fc.array(chainCase(coarseLevel, 0), { maxLength: 2 }…
+    456|         caseLog.nextCase();
+
+Caused by: AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m",
++ ]
+
+ ❯ insertJudged test/insert/step3-5/bfuzz.test.ts:121:89
+ ❯ test/insert/step3-5/bfuzz.test.ts:462:19
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/insert/step3-5/bfuzz.test.ts:454:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  03:44:14
+   Duration  36.55s (tests 96%, transform 3%, import 1%)
+

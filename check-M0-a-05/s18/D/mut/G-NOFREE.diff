@@ -1,0 +1,7 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/src/insert/insertChain.ts
+1736,1737c1736,1737
+<       const aFree = a >= 0 ? ok([]) : freeSpots(ctx, pa, raysFrom(pa), PORT_SPOTS, true);
+<       const bFree = b >= 0 ? ok([]) : freeSpots(ctx, pb, raysFrom(pb), PORT_SPOTS, true);
+---
+>       const aFree = a >= 0 ? ok([]) : ok([] as LatticePoint[]);
+>       const bFree = b >= 0 ? ok([]) : ok([] as LatticePoint[]);

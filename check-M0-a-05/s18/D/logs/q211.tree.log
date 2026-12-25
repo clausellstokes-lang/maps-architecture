@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (26 tests) 4743ms
+   ✓ a property over random chains: valid output covering every chain point, inside the half-width (2)
+     ✓ every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 4559ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  09:29:53
+   Duration  5.72s (tests 85%, transform 13%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/logs/q211.tree.json

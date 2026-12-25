@@ -1,0 +1,2703 @@
+G-EARLY in /home/user/maps-scratch/waves/check-M0-a-05/s18/m1
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 640 committed, 360 refused; bound-caused counted 2 (E_INVARIANT 2, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 1) (cap 3, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 449, collinear 520, endpoint 336, graze 499, random 1322, ring 369, shallow 406, vee 309, zigzag 254; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 0) (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 51, E_KEPT 131, E_LEVEL 60, E_OUT_OF_RANGE 69, ok 689
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 2, N-46 (3), C-0221)
+
+ ❯ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests | 2 failed) 52399ms
+   ❯ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 29311ms
+     ✓ the random family's seed −1863295922, its 8 346th case replayed (N-42 (b)): 0 crashes, 0 invalid outputs 115ms
+     ✓ the random family's seed 13, its 7 265th case replayed (N-42 (b)): 0 crashes, 0 invalid outputs 79ms
+     ✓ the random family's seed 5309, its 9 852nd case replayed (round S9): the retrace cut unwinds, no crash, every chain judged 63ms
+     ✓ the random family's seed 7507, its 6 789th case replayed (round S9): the strict route before its second reading — committed, every chain judged 70ms
+     ✓ the constructive family's seed 5309 case 9 765 replayed (round S9): a retrace cut that would leave a vertex the route placed goes on from it instead 23ms
+     ✓ the census's seed −5801 case 21302 (round S9): a second re-entry refuses that reading, a later one commits, every chain judged 28ms
+     ✓ the census's seed −6607 case 20686 (round S9): a second re-entry refuses that reading, a later one commits, every chain judged 10ms
+     ✓ the census's seed −6607 case 29156 (round S9): a second re-entry refuses that reading, a later one commits, every chain judged 8ms
+     ✓ the random family's seed 31337, its 3 624th case replayed (N-43 A, C-0215): 0 crashes, 0 invalid outputs, every chain committed in bound 490ms
+     × register: seed 777's 421st case — its S1 – S3 commit 244.9 cm off its segment, refused by S4 (N-43 B) — commits within the bound on the third pass (C-0217) 65ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 8105ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 5943ms
+   ❯ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     × 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 7964ms
+   ✓ B-FUZZ constructive (item 130 (e)): a chain given again under its own key is absorbed as its run (1)
+     ✓ a mandatory way polyline given again, each point moved up to 36 cm off its placed vertex: committed, nothing added 120ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5853 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 5
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 4479ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 4478ms
+ ✓ |kernel| test/insert/step3-5/certificate.test.ts (23 tests) 10755ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1169ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 306ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1527ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1079ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1086ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1481ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 377ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 811ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 595ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 535ms
+ ❯ |kernel| test/insert/step3-5/router.test.ts (127 tests | 31 failed) 6138ms
+   ✓ N-43 B: the fidelity bound insertChain judges every route by (inFidelity, C-0215) (6)
+     ✓ the bound is 2 · √2 · attractCm, squared exactly: 8 · 26² = 5 408 (≈ 73.54 cm) 1ms
+     ✓ a route vertex 73 cm off: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 14ms
+     ✓ a route vertex 74 cm off: beyond the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 4ms
+     ✓ a route stopping 60 cm short of the segment's end: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 3ms
+     ✓ a route stopping 100 cm short of the segment's end: beyond the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 2ms
+     ✓ a route starting 70 cm before the segment: within the bound of the input segment (1 000, 1 000) → (2 000, 1 000) 2ms
+   ✓ LINE 4 V (round S14): the fifth pass decides the segment-to-route half exactly, a tie at a rational breakpoint within (3)
+     ✓ a route whose start stands exactly at the bound beyond the input point: within the bound in the fifth pass, within it in passes 1 – 4 3ms
+     ✓ a route whose start stands 1 cm further: beyond the bound in the fifth pass, beyond it in passes 1 – 4 2ms
+     ✓ exactlyWithin reads a double t exactly: the input point (1 000, 1 000) at t = 0 is within the bound of the vertex (1 052, 1 052), at a hair past t = 0 nearer still, and (1 053, 1 052) is beyond 0ms
+   ✓ LINE 4 V (round S15): a shallow tie at a rational breakpoint — the exact half within, the bisection beyond (V-BUDGET, V-2X) (4)
+     ✓ the segment (2 500, 1 000) → (2470, 1031), the route (52, 52) off it and parallel 4ms
+     ✓ the segment (2 500, 1 000) → (2400, 1101), the route (52, 52) off it and parallel 9ms
+     ✓ the segment (2 500, 1 000) → (2200, 1301), the route (52, 52) off it and parallel 3ms
+     ✓ the segment (2 500, 1 000) → (1500, 2001), the route (52, 52) off it and parallel 2ms
+   ✓ LINE 2 E (round S16): a noSeat-certified class-E end with a seat in (bound, √2 · bound] stays refused with the base's exact detail (E-WIDE) (4)
+     ✓ the arena is valid; noSeat TRUE at c, FALSE at the control (the chain's other end); within √2 · bound the piece's end and V 81ms
+     ✓ the chain c → (2 600, 1 922): refused E_INVARIANT class E, the base's detail, writing nothing 78ms
+     ✓ the chain (2 600, 1 922) → c: refused E_INVARIANT class E, the base's detail, writing nothing 42ms
+     ✓ pass 5's step-2 landing list at c is empty (count 0): c keeps the endpoint fallback, V (beyond the bound) never a landing 3ms
+   ✓ LINE 2 E (round S16): pass 5's step-2 landings in turn — nearest first, ties y then x (E-TIES) (4)
+     ✓ landing 0 of the list: (1100, 2025) 3ms
+     ✓ landing 1 of the list: (1055, 2052) 3ms
+     ✓ landing 2 of the list: (1145, 2052) 3ms
+     ✓ landing 3 of the list: none (the list has 3), the endpoint fallback s 2ms
+   ✓ LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) (3)
+     ✓ landing 0 of the list: (2025, 1100) 3ms
+     ✓ landing 1 of the list: (2052, 1055) 4ms
+     ✓ landing 2 of the list: (2052, 1145) 2ms
+   ✓ N-37: the router's endpoint-fallback route before any refusal (3)
+     ✓ the seven two-point chains of M0-a-08's self-crossing ring all commit, one by one, the arena valid after each (§3.10); the seventh lands its crossing on an existing vertex (W_PLACED) 27ms
+     ✓ the seventh chain's endpoint route lands its crossing on the nearer end of the crossed sub-edge, (−48450, 45728), and the chain stays within √2 · attractCm of its segment 10ms
+     ✓ inserted as one closed mandatory chain, the same ring commits and the arena is valid 22ms
+   ✓ RQ1 (item 130 (d)): a chain's committed rows never retrace an edge — the route is cut back to a vertex it would re-enter (2)
+     ✓ N-8's ring under `invisible`: s6's rows form a simple path (its two ends of degree 1, every other vertex 2); the spur P–Q carries s4 alone; one W_PLACED at P 11ms
+     ✓ N-8's ring under `way` keys, the seven chains in one L0 batch of M0-a-06's transaction (the suite wired in): the batch commits — no linear key branches 16ms
+   ❯ N-37: a stretch whose join point's route split the piece before its leave point is walked along the run (2)
+     × M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), the arena valid; the 29th, beyond the fidelity bound on every route of the first two passes, commits within it on the third (C-0217) 142ms
+     ✓ the same 28 chains, then the 29th 10 cm west, (24 050, 58 576) → (24 915, 60 373): it commits within the fidelity bound, the arena valid, sharing a stretch by the run walk (W_STRETCH_SHARED 3, W_ATTRACTED 5) 23ms
+   ✓ N-42 (a): a crossing on the near side of a sliver is placed across it (10)
+     ✓ the premise: after the eighth chain the ninth segment meets the edges (31868, 35406)–(30183, 35876) and (31926, 35390)–(30615, 35718) 19.4 cm apart, both standing in the arena 6ms
+     ✓ placeAcross: the near crossing qualifies only with the far side's sub-edge left out of (iii) — (31656, 35465), W_PLACED; with any other partner no point qualifies (the far edge stands 19.4 cm off) 5ms
+     ✓ grid 64 cm, without the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 17ms
+     ✓ grid 64 cm, without the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 15ms
+     ✓ grid 64 cm, with the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 16ms
+     ✓ grid 64 cm, with the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 18ms
+     ✓ grid 512 cm, without the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 17ms
+     ✓ grid 512 cm, without the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 14ms
+     ✓ grid 512 cm, with the frame, the ninth chain as drawn: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 19ms
+     ✓ grid 512 cm, with the frame, the ninth chain reversed: all nine commit, the arena valid after each (§3.10); the ninth reports W_PLACED, first at its crossing placed across the sliver, and stays within √2 · attractCm of its segment 16ms
+   ✓ C-0209's sliver partner: the next crossing on another piece closer than minEdge (mutant KF) (1)
+     ✓ a segment down x = 1 100 crosses the two arms 15.3 cm apart: a sliver, its far crossing the partner; down x = 2 500, 26.1 cm apart: none 1ms
+   ✓ C-0209's across placement: the nearest qualifying point within attractCm of the exact crossing, else none (mutant KG) (2)
+     ✓ no vertex beside it: the exact crossing (2 000, 2 000), W_PLACED 0ms
+     ✓ a vertex at (2 000, 2 100): no point within attractCm qualifies — none (the first at 38 cm is not taken) 0ms
+   ✓ C-0209: the step across a sliver applies only where the placement fell back on its endpoint (mutant KE) (1)
+     ✓ a fallback landing: yes; a landing on a piece's end within attractCm, on a finer vertex, or a split: no 0ms
+   ✓ N-42 (b): a free end no route reaches with clearance is re-landed (3)
+     ✓ the shrunk walk (301 points) commits on the framed arena, valid (§3.10); its last point lands on (361, 234), 26.2 cm off — within √2 · attractCm — reported W_PLACED there 25ms
+     ✓ the start re-landed: after the walk without its last point, a chain from the free point (341, 251) to the walk's (313, 244) commits valid, its start on (361, 234) (W_PLACED) 18ms
+     ✓ the same walk reversed commits valid with no fallback (the router reaches (341, 251) first, as a start) 16ms
+   ✓ C-0209's bounds on N-42 (b)'s re-landing: candidates within √2 · attractCm, of level ≤ n, nearest first (mutants KA, KP) (1)
+     ✓ round (2 000, 2 000) at L0: (2 036, 2 000) at 36 cm and (2 030, 2 020) at 36.06 cm are candidates; (2 037, 2 000) at 37 cm and (2 000, 2 050) are beyond √2 · 26 ≈ 36.77 cm; the L1 vertex (1 990, 2 000) at 10 cm is finer 1ms
+   ✓ C-0209's "free": a vertex the op placed with no edge yet — not a vertex it placed that has edges (mutant KC) (1)
+     ✓ the vertices a committed chain placed have edges: not free; a vertex the op placed alone is 4ms
+   ✓ C-0209: E_WORK_LIMIT ends the op, the re-landing's candidate routes included (mutant KN) (1)
+     ✓ the shrunk walk under each work limit inside its re-landing: E_WORK_LIMIT, the work stopping within 2 units of the limit 163ms
+   ✓ C-0210: a route that would run back over an edge of its own path shares it (3)
+     ✓ grid 64 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+     ✓ grid 256 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+     ✓ grid 512 cm: the four chains commit, the arena valid after each (§3.10); the fourth shares (−64728, −64387)–(−64737, −64362) and writes one edge on to its end, never out and back over (−64719, −64412)–(−64728, −64387) (RQ1) 2ms
+   ✓ N-44 (1): an invariant failure inside insertChain is a typed refusal, never a throw (2)
+     ✓ the final clearance check: a breach round the chain's writes refuses the op E_INVARIANT with the check's message 8ms
+     ✓ an invariant check's throw inside the op is refused E_INVARIANT with the check's message, writing nothing 5ms
+   ❯ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     × the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound 133ms
+     × the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 230ms
+     × the split route (the segment halved at its input midpoint, a half halved again): an L2 mandatory chain of 11 points commits within the bound, the split points reported W_PLACED 13ms
+     ✓ an optional chain whose every route of the first readings leaves the bound — refused E_BELOW_MIN_EDGE 'N-43' by S4 and S5 — commits within the bound on S6's split route (C-0221) 299ms
+   ✓ S5: the bound of the input segment and the strip's far side (4)
+     ✓ inInputBound is N-43 B's bound, 8 · 26² = 5 408 squared: a point 73 cm off the input segment is within it, 74 cm is not; so are the ends' discs 0ms
+     ✓ a segment crossing the strip at 45°: the placement rule falls back on arm 1's end; no sliver partner; stripPartner names arm 2; placed with arm 2 left out of (iii), the crossing lands on arm 1 beside its exact position 6ms
+     ✓ the chain itself, (1 300, 900) → (1 550, 1 150), mandatory: S4 refused it (its crossing fell back 400 cm along arm 1); the third pass commits it within the bound, across the strip (W_PLACED), the arena valid 14ms
+     ✓ step 2 inside the strip: a chain from (1 300, 1 008), 8 cm above arm 1, to (1 300, 1 200) across arm 2 — its first point's placement falls back on A, 300 cm off — lands on arm 1 across the strip (the far side the chain crosses left out of (iii)) and commits within the bound 4ms
+   ✓ F4: the third pass's free spot (C-0217: "keeping minEdge from every vertex and edge and the kept-content rule") (2)
+     ✓ the free spot keeps minEdge from every vertex: a vertex 5 cm from the point moves the spot ≥ 25 cm from it, as near the point as the 16 directions allow 1ms
+     ✓ the free spot keeps the kept-content rule's face records: inside a finer ring whose edges stand beyond attractCm of the point, no spot within the bound qualifies 8ms
+   ✓ F4: the third pass's step-2 landing (insertChain `land`, C-0217) (3)
+     ✓ reading 0 lands the point across the strip on arm 1, a split at (1 300, 1 000) reported W_PLACED; without the third pass it takes the far fallback 1ms
+     ✓ an in-bound landing within minEdge of the previous vertex merges into it (W_ATTRACTED), writing nothing 1ms
+     ✓ reading 1 lands the point at a free spot outside the strip, within the bound, keeping minEdge from both arms — a new vertex in the journal, W_PLACED 1ms
+   ❯ S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid (9)
+     × x-strip: seed -16180, mandatory case 3452 (1 chain) 12ms
+     × 2-strip: seed 31415, constructive case 8926 (3 chains) 9ms
+     ✓ 2-free: seed 17320, random case 3351 (1 chain) 7ms
+     × 2-free+variant1: seed 30000, constructive case 5187 (4 chains) 12ms
+     × 2-vertex: seed -16180, constructive case 2080 (5 chains) 15ms
+     × 2-bound: seed 38729, constructive case 3675 (8 chains) 39ms
+     × x-bound: seed 26457, random case 4571 (2 chains) 19ms
+     × x-vertex: seed -33166, constructive case 3131 (5 chains) 34ms
+     × wedge-skip: seed -33166, random case 9814 (2 chains) 36ms
+   ❯ S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid (10)
+     × class D: seed -5203, mandatory case 7499 (2 chains) 38ms
+     × class D: seed -6203, constructive case 5217 (7 chains) 31ms
+     × class D: seed -8009, constructive case 1418 (8 chains) 43ms
+     × class E: seed 5309, constructive case 1390 (5 chains) 116ms
+     × class S: seed 6907, random case 8147 (4 chains) 36ms
+     × class V: seed 5903, fidelity case 3426 (7 chains) 40ms
+     × class D: seed 5903, fidelity case 4185 (7 chains) 20ms
+     × class S: M0-a-08 overlay, 24 segments 24ms
+     × class D: M0-a-08 overlay, 20 segments 23ms
+     × class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments 51ms
+   ❯ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     × M0-a-08 overlay, class S: the last segment reversed commits within the bound, the arena valid 22ms
+     × M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 48ms
+   ❯ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ the register holds the set: 73, 243, 310, 751, 999, relief-60 183 ×2, relief-3000 77, the six flat outlines 0ms
+     × integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base 224ms
+     ✓ integrated-243 (CITY integrated seed 243 (S6, 50 m)): class S, refused as on the base 273ms
+     ✓ integrated-310 (CITY integrated seed 310 (S6, 50 m)): class S, committed by the gate route 43ms
+     ✓ integrated-751 (CITY integrated seed 751 (S6, 50 m)): class S, committed by the gate route 40ms
+     ✓ integrated-999 (CITY integrated seed 999 (S6, 50 m)): class S, refused as on the base 217ms
+     ✓ site-relief-60-default-183 (site spike relief-60 seed 183, default (S6, 50 m)): class W, refused as on the base 326ms
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 446ms
+     × site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 80ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 51ms
+     ✓ flat-8 (the flat CITY fixture's outline 8 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 36ms
+     × flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 46ms
+     ✓ flat-10 (the flat CITY fixture's outline 10 at 180 m (cityRun's settlementPerimeter)): class W, committed by the gate route 39ms
+     ✓ flat-11 (the flat CITY fixture's outline 11 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 34ms
+     ✓ flat-16 (the flat CITY fixture's outline 16 at 180 m (cityRun's settlementPerimeter)): class E, committed by the gate route 46ms
+     ✓ noSeat's control: a chain point beside a lone L0 edge in an empty square has seats; noSeat with the bound doubled sees more 11ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:crossing-fallback: random seed 51961 case 6288 — insert: no route from (3475, 506) to (3374, 3459) keeps clea… 143ms
+     ✓ oob:crossing-fallback: constructive seed -22360 case 680 — insert: no route from (767, 1433) to (543, 1708) keeps clear… 259ms
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 389ms
+     ✓ oob:crossing-placed: random seed -33166 case 3615 — insert: no route from (3238, 2261) to (3153, 3396) keeps cle… 281ms
+     ✓ fid-cov: mandatory seed -41231 case 5762 — insert: no route from (2870, 1827) to (3474, 1582) keeps cle… 14ms
+   ✓ N-46 (3): a refusal N-43 B's bound caused is one class, whatever its code (1)
+     ✓ boundRefusal (the router's gate) and countedRefusal (B-FUZZ's tally) agree: E_INVARIANT and an optional chain's E_BELOW_MIN_EDGE naming N-43; no other precision refusal 0ms
+   ❯ F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now commit within it (register/s6-lifecycle.json) (2)
+     ✓ pass2-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 111ms
+     × pass3-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 35ms
+   ✓ N-44 (4): S6's register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted, or since round S18 committed by the gate route (4)
+     ✓ random seed 5309 case 7977: every route from (2247, 2237) to (1769, 2634) keeping clearance leaves… 36ms
+     ✓ constructive seed 5501 case 4581: every route from (30, 2505) to (1089, 2593) keeping clearance leaves t… 14ms
+     ✓ random seed -6007 case 2007: every route from (1783, 2185) to (3734, 4080) keeping clearance leaves… 205ms
+     ✓ mandatory seed 5701 case 4115: every route from (463, 1258) to (2050, 1150) keeping clearance leaves … 18ms
+   ❯ C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded (5)
+     × strict-first: random seed -5203 (2 chains) — commits 172ms
+     ✓ strict-refused: random seed -6421 (2 chains) — refused E_BELOW_MIN_ANGLE 146ms
+     × endpoint-refused: random seed -5407 (2 chains) — refused E_BELOW_MIN_ANGLE 46ms
+     × passover-rescue: constructive seed 5309 (4 chains) — commits 26ms
+     ✓ cut-to-end: constructive seed 6101 (5 chains) — commits 10ms
+   ✓ N-12: a failing B-FUZZ property reports its first failing case unshrunk (FUZZ_PARAMS) (1)
+     ✓ a property over 300-point walks failing at its third case stops there: no shrink step, the case and its seed reported 5ms
+   ✓ N-44 (3) as J207 / J208 apply it, N-46 (3) – (4) (caps.ts, C-0217, C-0221): each property's cap is N-46's cap per family plus one run's noise (3)
+     ✓ poissonCap is the 99.9 % point of a Poisson count, at least 1 0ms
+     ✓ N-46 (4)'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S18's measure, C-0530; S14's, C-0527, before it): 2.84 (random), 0.99 (constructive), 1.33 (mandatory-only), 0 (fidelity) 0ms
+     ✓ the caps at the PR size are 9 (random), 5 (constructive), 6 (mandatory-only) and 1 (the fidelity property), each above the most any of the 31 measured seeds refused (6, 2, 3, 0); 3, 2, 2 and 1 at 10³; 337, 131, 170 and 1 nightly (round S18's measure, C-0530) 0ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 5124 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ❯ |kernel| test/insert/step3-5/snapRound.test.ts (25 tests | 3 failed) 9783ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 1347ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 6290ms
+   ✓ §3.6 Existing geometry wins: the four edge kinds a batch creates, each at least minEdge (the checker's line) (4)
+     ✓ (a) a chain segment between consecutive chain vertices: two free points 27 cm apart make one 27 cm edge; 25.5 cm apart they merge (attraction), never a shorter edge 6ms
+     ✓ (b) a sub-edge of a split existing edge: a chain ending 27 cm along a street from its vertex splits it, both sub-edges ≥ minEdge 3ms
+     ✓ (c) a chain segment ending at a split point or a crossing: a chain vertex 30 cm past a street, the chain crossing it — the segment to the crossing ≥ minEdge 2ms
+     ✓ (d) the span between two crossings: resolved at the acute corner when shorter than minEdge, else ≥ minEdge 14ms
+   ❯ face corners below minFaceAngle (§3.6 Chain classes) (1)
+     × a chain leaving a street's vertex at 3° along it: a mandatory chain commits with W_ACUTE_CORNER; an optional one is refused E_BELOW_MIN_ANGLE and writes nothing 11ms
+   ✓ an acute corner's twin vertices take no new edge (C-0177 (7)) (2)
+     ✓ two antenna tips 10 cm apart: a chain landing on one leaves along its arm, the arena valid 8ms
+     ✓ two consecutive chain points 42.6 cm apart, attracted onto the two tips (10 cm apart), merge, the later into the earlier (§3.6 step 2), either way round 8ms
+   ❯ the router's regressions from B-FUZZ (≥ 300-vertex self-touching walks; C-0177 (5), (13)) — each arena valid (4)
+     × a crossing closer than minEdge to the segment's own end is the corner beside that end: routed through it (W_WEDGE_ROUTED); an optional chain moved 26.0 cm > attractCm is refused, nothing written 14ms
+     × the same corner beside the segment's own end: a last segment ending on one arm crosses the other 15 cm before its end — routed through the corner (W_WEDGE_ROUTED), the arm unsplit; optional: refused 7ms
+     ✓ a design route that leaves clearance broken is undone; with the strict route broken too, the chain follows existing edges (W_STRETCH_SHARED) 6ms
+     ✓ where the design route leaves clearance broken and the strict route keeps it, the strict route stands: through the vertex 24.98 cm off it, not the one 25.9 cm off 7ms
+   ✓ routeAlongExisting: the route along existing edges (C-0177 (13)) (2)
+     ✓ a mandatory chain from one end to the other shares the dog-leg (W_STRETCH_SHARED), however far it bends 3ms
+     ✓ an optional chain it would move 40 cm > attractCm is refused E_BELOW_MIN_EDGE, nothing written; with no path in reach: false 2ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2043ms
+   ✓ LINE 4 W (round S15): the fifth pass's twin exit — an exit beyond the bound of the input segment is not taken (fifthExit, W-EXIT) (2)
+     ✓ passes 1 – 4: V is left by E2 (the exit nearer the target), a new edge E2 – B 1ms
+     ✓ the fifth pass: V is left by E1 (on the input segment), a new edge E1 – B 1ms
+   ✓ LINE 4 D (round S15): the fifth pass's contact landing beyond the bound of the input segment is no contact (D-RC) (2)
+     ✓ passes 1 – 4: the contact lands on W — a → W → b 3ms
+     ✓ the fifth pass, input (1 000, 2 000) → (1 628, 2 000): no contact — the segment routed straight 1ms
+   ✓ LINE 4 D (round S16): the fifth pass's leave landed after the join beyond the bound refuses the route (D-RL) (3)
+     ✓ the arena is valid; S and the planned leave (2 385, 1 974) within the bound of the input segment, (2 385, 1 975) beyond 1ms
+     ✓ passes 1 – 4: the stretch shared, S joined and (2 385, 1 975) left — a → S, (2 385, 1 975) → b new 2ms
+     ✓ the fifth pass: E_INVARIANT "a stretch's leave at (2385, 1975) lands beyond the fidelity bound" 0ms
+   ✓ LINE 7 (round S16): recordHolding reads the finer record WALK_REACH_CM past the point (ML) (2)
+     ✓ the L1 square's walk through z strictly holds (950, −2.5), 2.5 cm below its route's box: recordHolding finds it at L1 (and the frame face at L0) 1ms
+     ✓ the new L0 edge (0, 0) → (1 900, −5): snapRound refuses E_KEPT — it would split the finer L1 face at its midpoint 0ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1409.4 µs per proposal over 2 000 (1965 committed) under vitest's transform
+
+ ❯ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests | 2 failed) 3223ms
+   ✓ the interfaces M0-a-05 lists, under the design's names through @plat/kernel (1)
+     ✓ insertChain, attractStretch, resolveCrossings, snapRound, rewalk, promote (ChainInsert is a type) 2ms
+   ✓ ChainInsert.placed: per input point, in input order, the vertex it became (1)
+     ✓ free points, a point attracted onto an existing vertex, a point decimated into its neighbour, a point merged 24ms
+   ✓ the knot rows (opts.knots): placed on the vertices their points became, carried by attraction (3)
+     ✓ a width knot on each end and the middle; one end attracted onto an existing vertex carries its knot there; a deck_end row on another entity 15ms
+     ✓ a knot point that vertex attraction lands on an EXISTING vertex (the street's end, not a vertex this op made) carries its knot there (§3.4, §2.2 rule 5) 5ms
+     ✓ two pinned knot points 10 cm apart merge at the first, which carries both ordinals (a step) 2ms
+   ❯ step 1's W_ATTRACTED goes into the transaction once when the chain goes on; a refused chain reports none (N-7) (3)
+     ✓ a merge of two exempt points: W_ATTRACTED count 1 in tx.warnings and in the result 2ms
+     × the same merge in a chain refused later (an optional chain's acute corner): the transaction's warnings as they were 28ms
+     ✓ a refusal in step 1 itself (the class code) leaves the transaction's warnings and the arena as they were 2ms
+   ✓ §13.1: a self-touching or self-crossing chain is split into simple runs (3)
+     ✓ a figure eight: inserted run by run, its crossing a vertex the runs share, every edge carrying the chain's row, the arena valid 4ms
+     ✓ a chain that touches itself at a vertex (passes through its own earlier point): one vertex there, valid 3ms
+     ✓ a chain doubling back near itself attracts onto itself (its earlier part is existing geometry) 7ms
+   ✓ the chain's rows and knots are checked (programming errors throw) (1)
+     ✓ a vertex role among the edge rows, an unknown role, an indexed row without its ordinal, a knot on an edge role 2ms
+   ❯ the op is atomic: a refusal writes nothing (C-0177 (8)) (3)
+     ✓ E_WORK_LIMIT at every point of a long chain's insertion: each refusal leaves the content as it was and the arena valid 222ms
+     ✓ a work limit below the points: refused in step 1, the arena byte for byte as it was 3ms
+     × remove(insert(x)) ≡ id on the topology, in the form the op runs itself: a chain refused at its last check after writing every edge leaves the content as it was (removeEdges' form: M0-a-06, wave 7) 16ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 2880ms
+   ✓ item 130 (e): oneChainRole reads LINEAR_PARTS' roles of one chain per entity (2)
+     ✓ equals LINEAR_PARTS' rows of one part over the whole registry 0ms
+     ✓ way and wall are; shore, kerb, corridor_split and invisible are not 0ms
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 5 failed) 1503ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     ✓ ladder: two rungs: 5501/random/3980/way:x 261ms
+     ✓ ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4 25ms
+     ✓ ladder: a fan of three rungs: flat-11 64ms
+     ✓ ladder: an end on a rung: trio-classC-capture 43ms
+     ✓ landing: q211-capture 17ms
+     × landing: integrated-751 49ms
+     ✓ landing: flat-16 79ms
+     ✓ landing: -6007/random/2617/way:b1 29ms
+     ✓ seats and vertices: flat-10 45ms
+     × landing on the frame: 5501/mandatory/3455/way:m 80ms
+     ✓ a path refused and searched past: -6803/constructive/1466/way:5 33ms
+     ✓ the pass read again, gates first: -6203/mandatory/299/way:b0 333ms
+     × the pass read again, gates first: 7507/constructive/6368/way:0 9ms
+     ✓ landing on the frame: 20261013/mandatory/7785/way:b1 131ms
+     × past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written 9ms
+   ✓ LINE 2 (round S18): a chain above L0 with a point farther than the bound outside every L0 face is refused E_LEVEL, not for the bound (§2.2 rule 2) (3)
+     ✓ -6421/mandatory/5222/way:m: E_LEVEL with the re-walk's text, writing nothing (the base: E_INVARIANT) 69ms
+     ✓ -5203/random/3439/way:x: E_LEVEL with the re-walk's text, writing nothing (the base: E_INVARIANT) 18ms
+     ✓ the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not refused by this test 163ms
+   ❯ LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it (2)
+     × the case is in bound: A and B are one group, the steps between the two groups judged by every pair (mutant F-FIRST: A – C alone, red) 16ms
+     ✓ a planted breach stays one: A and B moved 10 cm in −x against the same arena, (2 947, 2 613) beyond the bound of every pair (mutant F-WIDE: green) 14ms
+   ✓ walk.ts (round S18): a run that meets a vertex of its own path twice, or ends on it, is a problem (3)
+     ✓ a run ending on its own path (degree 3 at its end) 2ms
+     ✓ a run meeting a vertex of its path twice (degree 4: every degree even but the two ends') 5ms
+     ✓ the control: the same path without the return is simple; a spur left on it is not 1ms
+ ❯ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests | 1 failed) 2320ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 586ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 296ms
+     ✓ red under P5-INSIDE behind an alias 327ms
+     ✓ red under P5-NOEXT: extended false 241ms
+     ✓ red under P5-ENDRULES: the end rule off 389ms
+     ✓ a comment naming a fifth attempt inside passes is not one 307ms
+   ❯ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     × eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 101ms
+   ✓ LINE 5 (round S18): the in-bound passes' tighter recursion guard holds in the fifth pass as in the third and fourth (DEPTH) (2)
+     ✓ the guard reads strip or fifth, before anything else 9ms
+     ✓ red under DEPTH: the guard on ctx.strip alone 8ms
+   ✓ LINE 7 (b) (round S18): tryCuts reads p.vertices at each access (C-0286 (4)) (2)
+     ✓ the source binds none 23ms
+     ✓ red under the cached form 29ms
+ ❯ |kernel| test/insert/step3-5/lifecycle.test.ts (31 tests | 5 failed) 2472ms
+   ❯ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ the register holds one case per kind 1ms
+     ✓ plain (random, pass 1, 1 chain): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 47ms
+     ✓ control-faces (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 30ms
+     ✓ control-content (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 15ms
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 420ms
+     ✓ stretch (random, pass 1, 1 chain): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 12ms
+     ✓ placed-pass1 (random, pass 1, 1 chain): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 56ms
+     ✓ sliver-route (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 79ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 524ms
+     × split-route (constructive, pass 2, 6 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 169ms
+     × pass3 (constructive, pass 3, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 55ms
+     × pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 382ms
+     × pass3-optional (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 141ms
+     ✓ pass2-optional (random, pass 2, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 388ms
+     × pass3-free (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 67ms
+   ✓ N-55 (5): insertChain on a closed transaction throws — the overlay of a committed or a rejected batch (C-0302) (2)
+     ✓ on a committed batch's overlay: throws "the transaction is closed"; the arena bit for bit and its version as they were 8ms
+     ✓ on a rejected batch's overlay: throws "the transaction is closed"; the arena bit for bit and its version as they were 5ms
+   ✓ N-55 (2), Q10: a chain's own fold-back point carries no split flag (§2.2 rule 3; C-0302) (5)
+     ✓ case 5317's kerb: placed[2] is a live degree-2 vertex at (2431, 2890) on the kerb's own edges, carrying no VERTEX_SPLIT; no dissolvable vertex 3ms
+     ✓ a later chain attached at the fold-back's vertex and removed in a later batch restores the arena exactly (print, chunk refs, level digests); the vertex stays 7ms
+     ✓ the control: the same point landing on ANOTHER chain's edge splits it with the flag kept, and that chain's removal dissolves the split — the edge as before 7ms
+     ✓ the second control: a chain [[1000,1500],[1500,2500],[2000,1500]] crossing one base edge twice keeps both crossings' flags; its removal dissolves both 11ms
+     ✓ the second control: a chain [[2000,1500],[1500,2500],[1000,1500]] crossing one base edge twice keeps both crossings' flags; its removal dissolves both 9ms
+   ✓ N-22: ownShapeVertex on a second op of the chain's key — the pair and the level clauses keep the split flag (§2.2 rule 3; C-0302) (3)
+     ✓ the pair clause: a second `base:0` op landing on the first op's edge at (2431, 2890) splits it with the flag kept 4ms
+     ✓ the level clause, east to west: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags 5ms
+     ✓ the level clause, west to east: an L2 `base:0` V crossing the key's L1 run twice keeps both crossings' split flags 5ms
+   ✓ C-0284 (3): a split's own-end breach is refused by the placement rule before insertChain's retired wrappers could see it (C-0302) (6)
+     ✓ splitBreaksClearance is the placement rule's (iii) at the split's ends: equal to splitEndsBreachClearance on every edge, both ways, of the shallow corner and its control 6ms
+     ✓ step 3's landing at L1 (planLanding, the contact, join or leave point door): a position on P–E lands on P by the placement's own fallback, W_PLACED — no split planned 3ms
+     ✓ step 2 at L1 (insertChain's land, the attraction door): a chain point 6 cm off P–E lands on P, W_PLACED; no vertex written on P–E; §3.10 holds 3ms
+     ✓ step 3's landing at L2 (planLanding, the contact, join or leave point door): a position on P–E lands on P by the placement's own fallback, W_PLACED — no split planned 2ms
+     ✓ step 2 at L2 (insertChain's land, the attraction door): a chain point 6 cm off P–E lands on P, W_PLACED; no vertex written on P–E; §3.10 holds 2ms
+     ✓ the control: P 30 cm inside the frame — the same chain point splits P–E (the placement places it), §3.10 holds 2ms
+ ❯ |kernel| test/insert/step3-5/q104.test.ts (14 tests | 9 failed) 1653ms
+   ✓ Q104 (N-63 (2)): the networks whose contact the placement fell back from now commit (the end rule W) (2)
+     ✓ case (b) (unseeded NEAR #2, a-09 S14): corridorUnion commits — healthy, tiling, no spur, every closing by kerb(F); F = 3's blocks within the fidelity bound of kerb(F) 206ms
+     ✓ Q58: seed 20261011, draw 8 897: corridorUnion commits — healthy, tiling, no spur, every closing by kerb(F) 89ms
+   ❯ the end rule W stays on the edge it meets and replaces only a free spot (C-0456 (1)) (2)
+     ✓ the widened family's network at 20261011 (a dead end round (400, 402)): kerb(F) read on every face, corridorUnion commits — healthy, tiling, no spur, every closing by kerb(F) 276ms
+     × the chord family's network at seed 4: corridorUnion commits (the strip reading's seat of a kerb piece's end kept before the edge landing) — healthy, tiling, no spur, every closing by kerb(F) 114ms
+   ❯ Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact (7)
+     × case (a) (unseeded NEAR #2, a-09 S14): no seat on F = 3's boundary within 2 · √2 · attractCm of the contact (13, 1218) — corridorUnion refused N-57 (2), nothing written 161ms
+     × seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written 194ms
+     × seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written 274ms
+     × seed 3, draw 7 294: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (9, 2563) — corridorUnion refused N-57 (2), nothing written 144ms
+     × seed 14, draw 8 616: no seat on F = 0's boundary within 2 · √2 · attractCm of the contact (3988, 1933) — corridorUnion refused N-57 (2), nothing written 129ms
+     ✓ Q58's partner, seed 20261011 draw 1 524: no seat on F = 1's boundary within the bound of (3 044, 3 977) — kerb(F), refused UNLAID_DEEP before round S18, reads its bands; the arena as it was 25ms
+     ✓ the control: case (b) has a seat within the bound (committed by W) 10ms
+   ❯ the end rule's retry (C-0456 (1)): a pass it led to a refusal runs again as before (2)
+     × fidelity property, seed −6421, generator seed 697 907 617: the fifth two-point chain (1 717, 1 785) → (1 728, 1 857) commits as on S11 — its end at (1 733, 1 853), W_PLACED 5ms
+     × constructive property, seed 6521, generator seed 470 462 672: step 3's optional endpoint chain (2 462, 3 944) → (2 878, 337) commits as on S11 — its first point at (2 462, 3 924), W_PLACED 11ms
+   ❯ the end rule A withdrawn (C-0456 (1)): an end is never moved beyond the fidelity bound (1)
+     × constructive property, seed 7307, generator seed 1 102 909 027: the mandatory collinear chain way:4 commits within the bound — its first point at (3 265, 75), W_PLACED 10ms
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 853ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 595ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 1097ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 627ms
+   ✓ N-43: the S3 closing check's repros, on the S4 router (and S5's third pass, C-0217) (3)
+     ✓ N-43 A (n43a-buffer, the buffer group of s3-inflight seed 770804368): all 161 chains commit within the bound, the arena valid — s157 no longer leaves a vertex within minEdge of a split edge, s160 no longer throws 320ms
+ ✓ |kernel| test/insert/step3-5/sliver.test.ts (6 tests) 841ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 810ms
+ ❯ |kernel| test/insert/step3-5/crossings.test.ts (29 tests | 6 failed) 333ms
+   ✓ step 4: exact crossings placed by the placement rule (2)
+     ✓ a steep crossing makes one vertex on the crossed edge, within its hot pixel and at least minEdge from every end; insert.crossings charged 29ms
+     ✓ a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it leaves no edge below minEdge (the placement rule through insertChain) 75ms
+   ❯ wedge routing at the arrangement's acute corner (two crossings along one new segment closer than minEdge) (5)
+     ✓ a mandatory chain 40 cm from the 30° corner (crossings 21.4 cm apart) is routed through the corner: W_WEDGE_ROUTED, moved ≤ minEdge / (2 tan 15°) 6ms
+     × an optional chain that would move more than attractCm is rejected E_BELOW_MIN_EDGE and writes nothing 22ms
+     ✓ at 20 cm the corner stands within attractCm of the chain: step 3 routes through it (W_ATTRACTED, no wedge) 6ms
+     ✓ at 60 cm the crossings stand 32 cm apart: two crossing vertices, the span between them at least minEdge (the fourth edge kind) 4ms
+     ✓ wedgeBound: 0.47 m at the 30° junction floor, 1.2 m at the 12° plot floor (§3.6) 1ms
+   ❯ wedge routing at the chain's own acute corner (two crossings along one existing edge closer than minEdge) (7)
+     ✓ a V whose tip stands 60 cm past the street, its arms crossing it 17 cm apart: the tip moves onto the street at its foot (W_WEDGE_ROUTED), ≤ the bound; the corner charges one insert.crossings 3ms
+     × the same V as an optional chain moves 60 cm > attractCm: E_BELOW_MIN_EDGE, nothing written 15ms
+     ✓ a V whose arms cross the street 24.91 cm apart (s = 220) is a wedge: its tip moves onto the street 3ms
+     ✓ a V whose arms cross the street 25.58 cm apart (s = 226) is no wedge: the second arm routed through the first crossing (step 3), the tip cut back onto it (round S12) 5ms
+     ✓ a V whose arms cross the street 30.00 cm apart (s = 265) is no wedge: two crossings, its tip free 4ms
+     ✓ a V whose arms cross the street 33.96 cm apart (s = 300) is no wedge: two crossings, its tip free 4ms
+     ✓ a wide V (arms crossing 120 cm apart) is no wedge: two crossings, its tip free 4ms
+   ✓ every edge a crossing makes is at least minEdge long (the arena after a dense crossing grid) 57ms
+   ❯ N-38/N-40: no wedge route beyond 2 · √2 · attractCm (the arrangement's sliver corner) (4)
+     ✓ a 0.12° sliver with 200 m arms crossed 100 m from its corner: the mandatory chain moves ≤ attractCm, keeps §3.10's invariants and the attracted bound; the corner is not on it 4ms
+     × a 0.12° sliver with 200 m arms crossed 100 m from its corner: negative control — the optional twin is refused E_BELOW_MIN_EDGE, the wedge route it reports moving the chain 100 m (the route taken before N-38), nothing written 22ms
+     ✓ a 0.5° sliver with 200 m arms crossed 25 m from its corner: the mandatory chain moves ≤ attractCm, keeps §3.10's invariants and the attracted bound; the corner is not on it 5ms
+     × a 0.5° sliver with 200 m arms crossed 25 m from its corner: negative control — the optional twin is refused E_BELOW_MIN_EDGE, the wedge route it reports moving the chain 25 m (the route taken before N-38), nothing written 12ms
+   ❯ N-38/N-40 at the chain's own corner: a V whose tip stands 100 m past a street, its arms crossing it 13 cm apart (2)
+     ✓ the mandatory V keeps its tip (no wedge route); its crossings are placed in turn — the second arm routed through the first crossing; the chain moves ≤ attractCm 5ms
+     × negative control: the optional twin reports a wedge route moving the tip 100 m (the route taken before N-38) and is refused E_BELOW_MIN_EDGE 19ms
+   ✓ N-38/N-40: a wedge route moving the chain at most attractCm is unchanged (1)
+     ✓ a segment leaving a vertex 26 cm along one arm of a 30° corner crosses the other arm 15 cm from its start: routed through the corner (W_WEDGE_ROUTED, a move of 26 cm), the arm unsplit 2ms
+   ❯ N-40 at the cap: a 73 cm wedge move keeps its route, a 74 cm move is placed in turn (2)
+     × d = 73 cm (≤ the cap): the mandatory chain is routed through the corner (W_WEDGE_ROUTED), the arms unsplit; the optional twin is refused E_BELOW_MIN_EDGE (73 > attractCm, unchanged) 9ms
+     ✓ d = 74 cm (> the cap): the mandatory chain has its crossings placed in turn — no wedge route, the corner not on it, every edge ≥ minEdge, the chain within the attracted bound 4ms
+   ✓ N-2: the wedge cap's equality — a move of exactly √5 408 cm keeps its wedge route (C-0202 (3)) (2)
+     ✓ mandatory: √5 408 (its square exactly 5 408) is routed, W_WEDGE_ROUTED at the corner; the next double above is placed in turn 3ms
+     ✓ optional: beyond attractCm refused E_BELOW_MIN_EDGE at the cap as below it 1ms
+   ✓ N-c2-3 PO1: placeOnRun at an unsplittable sub-edge — null without passOver, the next sub-edge with it (1)
+     ✓ the nearest qualifying point (1 975, 2 000) lies on s – t: null; passing over, (2 025, 2 000) on t – u 2ms
+   ✓ Q77 (round S14): stripPartner's 51 cm test past 2⁵³ on a lattice crossing (pinned, a-01's shape) (2)
+     ✓ a lattice point with o² = 51² · |ab|² − 2 beside a 30 km sub-edge, the doubles tied: closer than 51 cm 0ms
+     ✓ through stripPartner: a lattice crossing a hair inside 51 cm of a 30 km far sub-edge, the doubles tied — the far side found (Q77-219) 2ms
+ ❯ |kernel| test/insert/step3-5/promote.test.ts (9 tests | 1 failed) 126ms
+   ✓ candidate (b): a coarser chain ending beside a finer vertex on its route promotes it (3)
+     ✓ an L2 chain from the south ending 18 cm from the plot line's end: that L3 vertex is promoted to L2 (W_PROMOTED, its split flag kept, still finer than the L1 street), every finer ring unchanged 30ms
+     ✓ one ending 60 cm from it splits the street instead (an L2 Steiner vertex): each finer ring beside it is its prior ring with the vertex added 13ms
+     ✓ promote(vertex, level) directly: to a level still finer than its run keeps the steiner flag; to its run's own level clears it and cuts the run in two route items (the index stays exact) 5ms
+   ✓ finer geometry off every coarser route is kept content (E_KEPT, nothing written) (4)
+     ✓ an L2 chain into the north face, which holds L3 records: E_KEPT 6ms
+     ✓ an L2 chain between two coarser points across the north face — its ends on the street and the frame, its edge through an L3 record but crossing no finer edge: E_KEPT 25ms
+     ✓ an L1 chain crossing the L3 plot line: E_KEPT 4ms
+     ✓ an L1 chain from the south ending 18 cm from the L3 vertex promotes it to L1 (its run's own level): the street cut in two route items 4ms
+   ❯ the placement's fallback onto the nearer end of the sub-edge, on a run with a finer vertex (the M0-a-04 closing check's N-6) (1)
+     × a chain ending at (314, 3 190) at L1 – L4 — whose end falls back onto S, 139.9 cm off — lands instead on the nearest vertex within the bound, (287, 3 214), on the third pass (C-0217); S keeps its level, nothing is promoted 27ms
+   ✓ N-c2-1: a finer vertex step 3 routes a segment through is promoted (§3.6 candidate (b), §2.2 rule 3) (1)
+     ✓ an L2 mandatory chain passing the plot line's end 20 cm off commits through it, W_PROMOTED, the vertex at L2 with its split flag 10ms
+ ✓ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests) 145ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 65 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > register: seed 777's 421st case — its S1 – S3 commit 244.9 cm off its segment, refused by S4 (N-43 B) — commits within the bound on the third pass (C-0217)
+AssertionError: expected [ [ true, [ …(3) ] ] ] to deeply equal [ [ true, [ …(3) ] ] ]
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+          "W_WEDGE_ROUTED",
+          1,
+        ],
+        [
+          "W_PLACED",
+-         7,
++         9,
+        ],
+        [
+          "W_ATTRACTED",
+          2,
+        ],
+
+ ❯ test/insert/step3-5/bfuzz.test.ts:424:80
+    422|     const seen: Outcome[] = [];
+    423|     fc.assert(randomFamily((o) => seen.push(o)), { seed: 777, path: '4…
+    424|     expect(seen.map((o) => [o.ok, o.warnings?.map((w) => [w.code, w.co…
+       |                                                                                ^
+    425|   });
+    426|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) > 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena
+AssertionError: expected '4f9cee75fe23347bba7143952f3d617c4d121…' to be '045e8cc2c427ffc2248274f9a587bfb639413…' // Object.is equality
+
+Expected: "045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712"
+Received: "4f9cee75fe23347bba7143952f3d617c4d121760ce54accda98ab8d6c20d7f17"
+
+ ❯ test/insert/step3-5/bfuzz.test.ts:537:29
+    535|       caseLog.end();
+    536|     }
+    537|     expect(h.digest('hex')).toBe(GOLDEN);
+       |                             ^
+    538|   }, TIMEOUT);
+    539| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/crossings.test.ts > wedge routing at the arrangement's acute corner (two crossings along one new segment closer than minEdge) > an optional chain that would move more than attractCm is rejected E_BELOW_MIN_EDGE and writes nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/crossings.test.ts:92:18
+     90|     const t = tx(p, 2);
+     91|     const r = ins(t, [[1500, 1040], [2500, 1040]], [{ role: 'kerb', en…
+     92|     expect(r.ok).toBe(false);
+       |                  ^
+     93|     if (r.ok) return;
+     94|     expect(r.code).toBe('E_BELOW_MIN_EDGE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/crossings.test.ts > wedge routing at the chain's own acute corner (two crossings along one existing edge closer than minEdge) > the same V as an optional chain moves 60 cm > attractCm: E_BELOW_MIN_EDGE, nothing written
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/crossings.test.ts:165:18
+    163|     const before = contentPrint(p);
+    164|     const r = ins(tx(p, 2), [[1850, 1000], [2000, 2060], [2150, 1000]]…
+    165|     expect(r.ok).toBe(false);
+       |                  ^
+    166|     if (!r.ok) expect(r.code).toBe('E_BELOW_MIN_EDGE');
+    167|     expect(contentPrint(p)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/crossings.test.ts > N-38/N-40: no wedge route beyond 2 · √2 · attractCm (the arrangement's sliver corner) > a 0.12° sliver with 200 m arms crossed 100 m from its corner: negative control — the optional twin is refused E_BELOW_MIN_EDGE, the wedge route it reports moving the chain 100 m (the route taken before N-38), nothing written
+ FAIL  |kernel| test/insert/step3-5/crossings.test.ts > N-38/N-40: no wedge route beyond 2 · √2 · attractCm (the arrangement's sliver corner) > a 0.5° sliver with 200 m arms crossed 25 m from its corner: negative control — the optional twin is refused E_BELOW_MIN_EDGE, the wedge route it reports moving the chain 25 m (the route taken before N-38), nothing written
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/crossings.test.ts:323:20
+    321|       const before = contentPrint(p);
+    322|       const r = ins(tx(p, 1), input, [{ role: 'way', entity: 'way:c' }…
+    323|       expect(r.ok).toBe(false);
+       |                    ^
+    324|       if (r.ok) return;
+    325|       expect(r.code).toBe('E_BELOW_MIN_EDGE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/crossings.test.ts > N-38/N-40 at the chain's own corner: a V whose tip stands 100 m past a street, its arms crossing it 13 cm apart > negative control: the optional twin reports a wedge route moving the tip 100 m (the route taken before N-38) and is refused E_BELOW_MIN_EDGE
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/crossings.test.ts:358:18
+    356|     const before = contentPrint(p);
+    357|     const r = ins(tx(p, 1), input, [{ role: 'way', entity: 'way:v' }],…
+    358|     expect(r.ok).toBe(false);
+       |                  ^
+    359|     if (r.ok) return;
+    360|     expect(r.code).toBe('E_BELOW_MIN_EDGE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/crossings.test.ts > N-40 at the cap: a 73 cm wedge move keeps its route, a 74 cm move is placed in turn > d = 73 cm (≤ the cap): the mandatory chain is routed through the corner (W_WEDGE_ROUTED), the arms unsplit; the optional twin is refused E_BELOW_MIN_EDGE (73 > attractCm, unchanged)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/crossings.test.ts:420:18
+    418|     const before = contentPrint(q);
+    419|     const o = ins(tx(q, 1), input, [{ role: 'way', entity: 'way:c' }],…
+    420|     expect(o.ok).toBe(false);
+       |                  ^
+    421|     if (o.ok) return;
+    422|     expect(o.code).toBe('E_BELOW_MIN_EDGE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) > eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071)
+AssertionError: expected [ Array(5) ] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+@@ -14,9 +14,9 @@
+    [
+      1979,
+      2000,
+    ],
+    [
+-     1962,
+-     2071,
++     1937,
++     2066,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:119:75
+    117|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    118|     if (!r.ok) return;
+    119|     expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[v]…
+       |                                                                           ^
+    120|     expect(fidelityProblems(p, 0, 'mandatory', chain, {}, r.value.plac…
+    121|     expect(walkProblems(p, 0, 'mandatory', chain, {}, r.value.placed, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: integrated-751
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,19 @@
+      "at": {
+        "x": 57853,
+        "y": 80850,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 3,
++   },
++   {
++     "at": {
++       "x": 57871,
++       "y": 80832,
++     },
++     "code": "W_ACUTE_CORNER",
++     "count": 1,
+    },
+    {
+      "at": {
+        "x": 57875,
+        "y": 80875,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing on the frame: 5501/mandatory/3455/way:m
+AssertionError: E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: 7507/constructive/6368/way:0
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:0: no walk of its runs is simple and covers the chain's 12 edges (a vertex met twice, or a run ending on its own path)",
++ ]
+
+ ❯ judge test/insert/step3-5/gates.test.ts:23:82
+     21|   expect(allProblems(p)).toEqual([]);
+     22|   expect(dissolvableProblems(p)).toEqual([]);
+     23|   expect(walkProblems(p, k.level, k.cls, k.points, optsOf(k), placed, …
+       |                                                                                  ^
+     24| }
+     25|
+ ❯ test/insert/step3-5/gates.test.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written
+AssertionError: expected 'E_WORK_LIMIT tx.facesWalked' to be 'E_INVARIANT insert: no route from (10…' // Object.is equality
+
+Expected: "E_INVARIANT insert: no route from (10338, -413) to (10415, 0) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (10338, -413), 174.3 cm off"
+Received: "E_WORK_LIMIT tx.facesWalked"
+
+ ❯ test/insert/step3-5/gates.test.ts:48:51
+     46|     const t = tx(p, 0, free.work.total - 1);
+     47|     const r = ins(t, last.points, [{ role: last.role, entity: last.ent…
+     48|     expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(c.refusedOnBase…
+       |                                                   ^
+     49|     expect(contentPrint(p)).toBe(before);
+     50|     expect(t.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it > the case is in bound: A and B are one group, the steps between the two groups judged by every pair (mutant F-FIRST: A – C alone, red)
+AssertionError: expected [ [ [ [ 2933, 2422 ], …(1) ] ], …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -4,16 +4,18 @@
+        [
+          2933,
+          2422,
+        ],
+        [
+-         2409,
+-         3950,
++         2951,
++         2404,
++       ],
+      ],
+    ],
+    [
+      [
++       [
+          2951,
+          2404,
+        ],
+        [
+          2409,
+@@ -28,19 +30,9 @@
+          3950,
+        ],
+        [
+          2933,
+          2422,
+-       ],
+-     ],
+-     [
+-       [
+-         2409,
+-         3950,
+-       ],
+-       [
+-         2951,
+-         2404,
+        ],
+      ],
+    ],
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:100:42
+     98|     const { p, last, placed } = committed();
+     99|     const [run] = routedRuns(p, last.level, last.cls, last.points, opt…
+    100|     expect(run.steps.map((s) => s.segs)).toEqual([
+       |                                          ^
+    101|       [[[2933, 2422], [2409, 3950]], [[2951, 2404], [2409, 3950]]],
+    102|       [[[2409, 3950], [2933, 2422]], [[2409, 3950], [2951, 2404]]],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/insertChain.test.ts > step 1's W_ATTRACTED goes into the transaction once when the chain goes on; a refused chain reports none (N-7) > the same merge in a chain refused later (an optional chain's acute corner): the transaction's warnings as they were
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/insertChain.test.ts:133:18
+    131|     const before = contentPrint(p);
+    132|     const r = ins(t, [[600, 1000], [600, 1010], [1000, 2000], [1600, 2…
+    133|     expect(r.ok).toBe(false);
+       |                  ^
+    134|     if (!r.ok) expect(r.code).toBe('E_BELOW_MIN_ANGLE');
+    135|     expect(t.warnings).toEqual([{ code: 'W_PLACED', count: 2 }]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/insertChain.test.ts > the op is atomic: a refusal writes nothing (C-0177 (8)) > remove(insert(x)) ≡ id on the topology, in the form the op runs itself: a chain refused at its last check after writing every edge leaves the content as it was (removeEdges' form: M0-a-06, wave 7)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/insertChain.test.ts:235:18
+    233|     // A long optional chain crossing everything, whose last segment l…
+    234|     const r = ins(tx(p, 2), [[200, 3500], [3800, 2600], [300, 900], [1…
+    235|     expect(r.ok).toBe(false);
+       |                  ^
+    236|     if (!r.ok) expect(r.code).toBe('E_BELOW_MIN_ANGLE');
+    237|     expect(contentPrint(p)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > split-route (constructive, pass 2, 6 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 3792,
+-       "y": 3429,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 3581,
+-       "y": 3488,
++       "x": 3341,
++       "y": 3573,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
++     "count": 6,
+    },
+    {
+      "at": {
+-       "x": 3701,
+-       "y": 3445,
++       "x": 3334,
++       "y": 3552,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 5,
++     "count": 3,
+    },
+    {
+      "at": {
+-       "x": 3792,
+-       "y": 3429,
++       "x": 3744,
++       "y": 3456,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 5,
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:133:28
+    131|       if (!res.ok) return;
+    132|       const out = res.value as unknown as { value: { placed: number[] …
+    133|       expect(res.warnings).toEqual(c.warnings);
+       |                            ^
+    134|       expect(fidelityProblems(p, last.level, last.cls, last.points, op…
+    135|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass3 (constructive, pass 3, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -7,23 +7,15 @@
+      "code": "W_ATTRACTED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 2615,
+-       "y": 1115,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 2523,
+-       "y": 1126,
++       "x": 2541,
++       "y": 1108,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 5,
+    },
+    {
+      "at": {
+        "x": 2696,
+        "y": 3890,
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:133:28
+    131|       if (!res.ok) return;
+    132|       const out = res.value as unknown as { value: { placed: number[] …
+    133|       expect(res.warnings).toEqual(c.warnings);
+       |                            ^
+    134|       expect(fidelityProblems(p, last.level, last.cls, last.points, op…
+    135|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -3,32 +3,24 @@
+      "at": {
+        "x": 2797,
+        "y": 2648,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 193,
++     "count": 192,
+    },
+    {
+      "at": {
+        "x": 2774,
+        "y": 2700,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 129,
++     "count": 125,
+    },
+    {
+      "at": {
+-       "x": 2784,
+-       "y": 2257,
++       "x": 2727,
++       "y": 2189,
+      },
+-     "code": "W_WEDGE_ROUTED",
++     "code": "W_PLACED",
+      "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": 2708,
+-       "y": 2226,
+-     },
+-     "code": "W_PLACED",
+-     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:133:28
+    131|       if (!res.ok) return;
+    132|       const out = res.value as unknown as { value: { placed: number[] …
+    133|       expect(res.warnings).toEqual(c.warnings);
+       |                            ^
+    134|       expect(fidelityProblems(p, last.level, last.cls, last.points, op…
+    135|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass3-optional (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 1765,
+-       "y": 2248,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1217,
+-       "y": 2789,
++       "x": 1756,
++       "y": 2304,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 8,
+    },
+  ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:133:28
+    131|       if (!res.ok) return;
+    132|       const out = res.value as unknown as { value: { placed: number[] …
+    133|       expect(res.warnings).toEqual(c.warnings);
+       |                            ^
+    134|       expect(fidelityProblems(p, last.level, last.cls, last.points, op…
+    135|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/lifecycle.test.ts > N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) > pass3-free (constructive, pass 3, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(3) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 1780,
+        "y": 2360,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
++     "count": 5,
+    },
+    {
+      "at": {
+        "x": 2506,
+        "y": 1721,
+@@ -19,16 +19,16 @@
+      "at": {
+        "x": 2524,
+        "y": 1739,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 1,
++     "count": 2,
+    },
+    {
+      "at": {
+-       "x": 2540,
+-       "y": 1789,
++       "x": 2817,
++       "y": 2665,
+      },
+      "code": "W_ACUTE_CORNER",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/lifecycle.test.ts:133:28
+    131|       if (!res.ok) return;
+    132|       const out = res.value as unknown as { value: { placed: number[] …
+    133|       expect(res.warnings).toEqual(c.warnings);
+       |                            ^
+    134|       expect(fidelityProblems(p, last.level, last.cls, last.points, op…
+    135|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/promote.test.ts > the placement's fallback onto the nearer end of the sub-edge, on a run with a finer vertex (the M0-a-04 closing check's N-6) > a chain ending at (314, 3 190) at L1 – L4 — whose end falls back onto S, 139.9 cm off — lands instead on the nearest vertex within the bound, (287, 3 214), on the third pass (C-0217); S keeps its level, nothing is promoted
+AssertionError: expected [ [ 1500, 2000 ], [ 314, 3173 ] ] to deeply equal [ [ 1500, 2000 ], [ 287, 3214 ] ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    [
+      1500,
+      2000,
+    ],
+    [
+-     287,
+-     3214,
++     314,
++     3173,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/promote.test.ts:187:77
+    185|       if (!r.ok) continue;
+    186|       expect(contentPrint(p)).not.toBe(before);
+    187|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+       |                                                                             ^
+    188|       expect(r.warnings).toEqual([{ code: 'W_PLACED', count: 2, at: { …
+    189|       expect(fidelityProblems(p, level, 'mandatory', [[1500, 2000], [3…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > the end rule W stays on the edge it meets and replaces only a free spot (C-0456 (1)) > the chord family's network at seed 4: corridorUnion commits (the strip reading's seat of a kerb piece's end kept before the edge landing) — healthy, tiling, no spur, every closing by kerb(F)
+AssertionError: E_INVARIANT arr: a vertex of the region lies deeper in a vertex-only buffer than an insertion moves a boundary point (C-0381): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/q104.test.ts:143:55
+    141|     };
+    142|     const r = tx(n.p, spec(2, AT_S9), (o) => corridorUnion(o, n.faces,…
+    143|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                       ^
+    144|     if (!r.ok) return;
+    145|     healthy(n.p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact > case (a) (unseeded NEAR #2, a-09 S14): no seat on F = 3's boundary within 2 · √2 · attractCm of the contact (13, 1218) — corridorUnion refused N-57 (2), nothing written
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact > seed 4, draw 9 373: no seat on F = 5's boundary within 2 · √2 · attractCm of the contact (3984, 2017) — corridorUnion refused N-57 (2), nothing written
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/q104.test.ts:232:20
+    230|       const b0 = state(n.p);
+    231|       const r = tx(n.p, spec(2, AT_S9), (o) => corridorUnion(o, n.face…
+    232|       expect(r.ok).toBe(false);
+       |                    ^
+    233|       if (r.ok) return;
+    234|       expect([r.code, r.detail]).toEqual(['E_INVARIANT', c.refusal]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact > seed 1, draw 8 419: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (20, 2116) — corridorUnion refused N-57 (2), nothing written
+AssertionError: expected [ 'E_INVARIANT', …(1) ] to deeply equal [ 'E_INVARIANT', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "E_INVARIANT",
+-   "outline: piece 0 of the face 1 cannot pin its contact at (20, 2116) within attractCm on the face's boundary (N-57 (2))",
++   "outline: piece 0 of the face 1 cannot pin its contact at (20, 2131) within attractCm on the face's boundary (N-57 (2))",
+  ]
+
+ ❯ test/insert/step3-5/q104.test.ts:234:34
+    232|       expect(r.ok).toBe(false);
+    233|       if (r.ok) return;
+    234|       expect([r.code, r.detail]).toEqual(['E_INVARIANT', c.refusal]);
+       |                                  ^
+    235|       expect(state(n.p)).toBe(b0);
+    236|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact > seed 3, draw 7 294: no seat on F = 1's boundary within 2 · √2 · attractCm of the contact (9, 2563) — corridorUnion refused N-57 (2), nothing written
+AssertionError: expected [ 'E_INVARIANT', …(1) ] to deeply equal [ 'E_INVARIANT', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "E_INVARIANT",
+-   "outline: piece 0 of the face 1 cannot pin its contact at (9, 2563) within attractCm on the face's boundary (N-57 (2))",
++   "outline: piece 0 of the face 1 cannot pin its contact at (9, 2569) within attractCm on the face's boundary (N-57 (2))",
+  ]
+
+ ❯ test/insert/step3-5/q104.test.ts:234:34
+    232|       expect(r.ok).toBe(false);
+    233|       if (r.ok) return;
+    234|       expect([r.code, r.detail]).toEqual(['E_INVARIANT', c.refusal]);
+       |                                  ^
+    235|       expect(state(n.p)).toBe(b0);
+    236|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > Q104's residual, sub-classes A and B (notBuilt #4, C-0456; REPORTED): no vertex can stand on F's boundary within the fidelity bound of the contact > seed 14, draw 8 616: no seat on F = 0's boundary within 2 · √2 · attractCm of the contact (3988, 1933) — corridorUnion refused N-57 (2), nothing written
+AssertionError: expected [ 'E_INVARIANT', …(1) ] to deeply equal [ 'E_INVARIANT', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "E_INVARIANT",
+-   "outline: piece 0 of the face 0 cannot pin its contact at (3988, 1933) within attractCm on the face's boundary (N-57 (2))",
++   "outline: piece 0 of the face 0 cannot pin its contact at (3988, 1985) within attractCm on the face's boundary (N-57 (2))",
+  ]
+
+ ❯ test/insert/step3-5/q104.test.ts:234:34
+    232|       expect(r.ok).toBe(false);
+    233|       if (r.ok) return;
+    234|       expect([r.code, r.detail]).toEqual(['E_INVARIANT', c.refusal]);
+       |                                  ^
+    235|       expect(state(n.p)).toBe(b0);
+    236|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > the end rule's retry (C-0456 (1)): a pass it led to a refusal runs again as before > fidelity property, seed −6421, generator seed 697 907 617: the fifth two-point chain (1 717, 1 785) → (1 728, 1 857) commits as on S11 — its end at (1 733, 1 853), W_PLACED
+AssertionError: expected [ '1698,1797', '1732,1853' ] to deeply equal [ '1700,1800', '1733,1853' ]
+
+- Expected
++ Received
+
+  [
+-   "1700,1800",
+-   "1733,1853",
++   "1698,1797",
++   "1732,1853",
+  ]
+
+ ❯ test/insert/step3-5/q104.test.ts:278:96
+    276|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    277|     if (!r.ok) return;
+    278|     expect(r.value.placed.map((v) => `${String(p.vertices.x[v])},${Str…
+       |                                                                                                ^
+    279|     expect(r.warnings).toEqual([{ code: 'W_ATTRACTED', count: 2, at: {…
+    280|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > the end rule's retry (C-0456 (1)): a pass it led to a refusal runs again as before > constructive property, seed 6521, generator seed 470 462 672: step 3's optional endpoint chain (2 462, 3 944) → (2 878, 337) commits as on S11 — its first point at (2 462, 3 924), W_PLACED
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 2462,
+        "y": 3924,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 3,
+    },
+    {
+      "at": {
+        "x": 2462,
+        "y": 3944,
+
+ ❯ test/insert/step3-5/q104.test.ts:298:26
+    296|       if (!r.ok) return;
+    297|       expect(r.value.placed.map((v) => `${String(p.vertices.x[v])},${S…
+    298|       expect(r.warnings).toEqual([{ code: 'W_PLACED', count: 1, at: { …
+       |                          ^
+    299|       expect(allProblems(p)).toEqual([]);
+    300|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/q104.test.ts > the end rule A withdrawn (C-0456 (1)): an end is never moved beyond the fidelity bound > constructive property, seed 7307, generator seed 1 102 909 027: the mandatory collinear chain way:4 commits within the bound — its first point at (3 265, 75), W_PLACED
+AssertionError: expected [ '3265,30', '3431,30', '2006,2232' ] to deeply equal [ '3265,75', '3431,30', '2006,2232' ]
+
+- Expected
++ Received
+
+  [
+-   "3265,75",
++   "3265,30",
+    "3431,30",
+    "2006,2232",
+  ]
+
+ ❯ test/insert/step3-5/q104.test.ts:326:98
+    324|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    325|       if (!r.ok) return;
+    326|       expect(r.value.placed.map((v) => `${String(p.vertices.x[v])},${S…
+       |                                                                                                  ^
+    327|       expect(r.warnings).toEqual([{ code: 'W_PLACED', count: 1, at: { …
+    328|       expect(fidelityProblems(p, lv, g.cls, g.points, opts, r.value.pl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > N-37: a stretch whose join point's route split the piece before its leave point is walked along the run > M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), the arena valid; the 29th, beyond the fidelity bound on every route of the first two passes, commits within it on the third (C-0217)
+AssertionError: expected [ [ 'W_PLACED', 4 ], …(2) ] to deeply equal [ [ 'W_PLACED', 4 ], …(3) ]
+
+- Expected
++ Received
+
+@@ -2,17 +2,13 @@
+    [
+      "W_PLACED",
+      4,
+    ],
+    [
+-     "W_ATTRACTED",
+-     3,
+-   ],
+-   [
+      "W_ACUTE_CORNER",
+-     5,
++     4,
+    ],
+    [
+-     "W_STRETCH_SHARED",
+-     2,
++     "W_ATTRACTED",
++     1,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:551:56
+    549|       if (!r.ok) return;
+    550|       expect(before.length).toBeGreaterThan(0);
+    551|       expect(r.warnings.map((w) => [w.code, w.count])).toEqual([['W_PL…
+       |                                                        ^
+    552|       expect(fidelityProblems(p, 0, 'mandatory', c, {}, r.value.placed…
+    553|     });
+ ❯ test/insert/step3-5/router.test.ts:540:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route > the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound
+AssertionError: expected [ [ 'W_PLACED', 7 ], …(3) ] to deeply equal [ [ 'W_ATTRACTED', 12 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "W_ATTRACTED",
+-     12,
++     "W_PLACED",
++     7,
+    ],
+    [
+-     "W_STRETCH_SHARED",
++     "W_ATTRACTED",
+      5,
+    ],
+    [
+      "W_ACUTE_CORNER",
+      1,
++   ],
++   [
++     "W_STRETCH_SHARED",
++     2,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:989:22
+    987|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    988|     if (!r.ok) return;
+    989|     expect(codes(r)).toEqual([['W_ATTRACTED', 12], ['W_STRETCH_SHARED'…
+       |                      ^
+    990|     expect(fidelityProblems(p, c.level, c.cls, c.points, { closed: c.c…
+    991|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route > the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound
+AssertionError: expected [ [ 'W_ATTRACTED', 23 ], …(2) ] to deeply equal [ [ 'W_ATTRACTED', 35 ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "W_ATTRACTED",
+-     35,
++     23,
+    ],
+    [
+      "W_STRETCH_SHARED",
+-     24,
++     17,
++   ],
++   [
++     "W_PLACED",
++     9,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:998:22
+    996|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    997|     if (!r.ok) return;
+    998|     expect(codes(r)).toEqual([['W_ATTRACTED', 35], ['W_STRETCH_SHARED'…
+       |                      ^
+    999|     expect(fidelityProblems(p, c.level, c.cls, c.points, { closed: c.c…
+    1000|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route > the split route (the segment halved at its input midpoint, a half halved again): an L2 mandatory chain of 11 points commits within the bound, the split points reported W_PLACED
+AssertionError: expected [ [ 'W_ATTRACTED', 3 ], …(2) ] to deeply equal [ [ 'W_ATTRACTED', 3 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -7,8 +7,8 @@
+      "W_ACUTE_CORNER",
+      1,
+    ],
+    [
+      "W_PLACED",
+-     2,
++     3,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1007:22
+    1005|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1006|     if (!r.ok) return;
+    1007|     expect(codes(r)).toEqual([['W_ATTRACTED', 3], ['W_ACUTE_CORNER', 1…
+       |                      ^
+    1008|     expect(fidelityProblems(p, c.level, c.cls, c.points, { closed: c.c…
+    1009|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > x-strip: seed -16180, mandatory case 3452 (1 chain)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -11,8 +11,8 @@
+      "at": {
+        "x": 1070,
+        "y": 1485,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 4,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-strip: seed 31415, constructive case 8926 (3 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+        "x": 3180,
+-       "y": 3954,
++       "y": 3950,
+      },
+-     "code": "W_ATTRACTED",
++     "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": 3461,
+-       "y": 4000,
++       "x": 3180,
++       "y": 3950,
+      },
+-     "code": "W_PLACED",
++     "code": "W_ACUTE_CORNER",
++     "count": 2,
++   },
++   {
++     "at": {
++       "x": 3180,
++       "y": 3954,
++     },
++     "code": "W_ATTRACTED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-free+variant1: seed 30000, constructive case 5187 (4 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 3922,
+-       "y": 3526,
++       "x": 3970,
++       "y": 3692,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 2,
+    },
+    {
+      "at": {
+        "x": 3970,
+-       "y": 3526,
++       "y": 3692,
+      },
+-     "code": "W_ATTRACTED",
++     "code": "W_ACUTE_CORNER",
+      "count": 1,
+    },
+    {
+      "at": {
+        "x": 3970,
+-       "y": 3719,
++       "y": 3526,
+      },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 3970,
+-       "y": 3692,
+-     },
+-     "code": "W_STRETCH_SHARED",
++     "code": "W_ATTRACTED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-vertex: seed -16180, constructive case 2080 (5 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -11,16 +11,16 @@
+      "at": {
+        "x": 981,
+        "y": 3079,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 2,
++     "count": 1,
+    },
+    {
+      "at": {
+-       "x": 951,
+-       "y": 3033,
++       "x": 981,
++       "y": 3080,
+      },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 2,
++     "code": "W_ACUTE_CORNER",
++     "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-bound: seed 38729, constructive case 3675 (8 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 1463,
+-       "y": 2363,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 1382,
+-       "y": 2633,
++       "x": 1477,
++       "y": 2370,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 3,
+    },
+    {
+      "at": {
+-       "x": 1460,
+-       "y": 2480,
++       "x": 1463,
++       "y": 2363,
+      },
+-     "code": "W_STRETCH_SHARED",
++     "code": "W_ATTRACTED",
+      "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > x-bound: seed 26457, random case 4571 (2 chains)
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2686,
+-       "y": 722,
++       "x": 3068,
++       "y": 753,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > x-vertex: seed -33166, constructive case 3131 (5 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(3) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 3064,
+-       "y": 144,
++       "x": 3325,
++       "y": 411,
++     },
++     "code": "W_PLACED",
++     "count": 4,
++   },
++   {
++     "at": {
++       "x": 3166,
++       "y": 248,
+      },
+      "code": "W_ATTRACTED",
+      "count": 1,
+    },
+    {
+      "at": {
+        "x": 3176,
+        "y": 213,
++     },
++     "code": "W_WEDGE_ROUTED",
++     "count": 1,
+    },
+-     "code": "W_PLACED",
+-     "count": 3,
++   {
++     "at": {
++       "x": 3064,
++       "y": 144,
++     },
++     "code": "W_STRETCH_SHARED",
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > wedge-skip: seed -33166, random case 9814 (2 chains)
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -15,20 +15,12 @@
+      "code": "W_STRETCH_SHARED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 3661,
+-       "y": 3057,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+        "x": 3657,
+-       "y": 2963,
++       "y": 2954,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 4,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed -5203, mandatory case 7499 (2 chains)
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -7,23 +7,15 @@
+      "code": "W_ATTRACTED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 1260,
+-       "y": 1742,
++       "x": 1214,
++       "y": 1721,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": 1260,
+-       "y": 1742,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "count": 7,
+    },
+    {
+      "at": {
+        "x": 3302,
+        "y": 1075,
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed -6203, constructive case 5217 (7 chains)
+AssertionError: expected [ …(3) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(4) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2192,
+-       "y": 1479,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 1425,
+-       "y": 2942,
+-     },
+-     "code": "W_ACUTE_CORNER",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 2192,
+-       "y": 1479,
++       "x": 2145,
++       "y": 1443,
+      },
+      "code": "W_WEDGE_ROUTED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 2210,
+-       "y": 1393,
++       "x": 2074,
++       "y": 1591,
+      },
+-     "code": "W_PLACED",
+-     "count": 1,
++     "code": "W_ATTRACTED",
++     "count": 5,
+    },
+    {
+      "at": {
+-       "x": 2230,
+-       "y": 1408,
++       "x": 1425,
++       "y": 2942,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 1,
++     "count": 3,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed -8009, constructive case 1418 (8 chains)
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,8 @@
+      "at": {
+        "x": 2732,
+        "y": 2642,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 2732,
+-       "y": 2642,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "count": 8,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class E: seed 5309, constructive case 1390 (5 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(4) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -11,16 +11,32 @@
+      "at": {
+        "x": 3970,
+        "y": 2277,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 3,
++     "count": 2,
+    },
+    {
+      "at": {
+        "x": 3970,
+        "y": 2835,
+      },
+      "code": "W_ACUTE_CORNER",
+      "count": 2,
++   },
++   {
++     "at": {
++       "x": 3958,
++       "y": 2277,
++     },
++     "code": "W_WEDGE_ROUTED",
++     "count": 1,
++   },
++   {
++     "at": {
++       "x": 3970,
++       "y": 2333,
++     },
++     "code": "W_STRETCH_SHARED",
++     "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class S: seed 6907, random case 8147 (4 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,16 @@
+      "at": {
+        "x": 2473,
+        "y": 2234,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
++     "count": 7,
+    },
+    {
+      "at": {
+-       "x": 3804,
+-       "y": 3496,
++       "x": 3795,
++       "y": 800,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 2,
++     "count": 3,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class V: seed 5903, fidelity case 3426 (7 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2244,
+-       "y": 1681,
++       "x": 2310,
++       "y": 2380,
+      },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "code": "W_PLACED",
++     "count": 4,
+    },
+    {
+      "at": {
+        "x": 2370,
+        "y": 2249,
+      },
+      "code": "W_ATTRACTED",
++     "count": 2,
++   },
++   {
++     "at": {
++       "x": 2272,
++       "y": 1613,
++     },
++     "code": "W_STRETCH_SHARED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed 5903, fidelity case 4185 (7 chains)
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2129,
+-       "y": 1933,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1979,
+-       "y": 2023,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 2129,
+-       "y": 1933,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1960,
+-       "y": 2063,
++       "x": 2284,
++       "y": 1761,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 5,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class S: M0-a-08 overlay, 24 segments
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -52252,
+-       "y": -21091,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 3,
+-   },
+-   {
+-     "at": {
+-       "x": -51940,
+-       "y": -21430,
++       "x": -52288,
++       "y": -21095,
+      },
+      "code": "W_PLACED",
+      "count": 3,
+    },
+    {
+      "at": {
+        "x": -52280,
+        "y": -21119,
+      },
+-     "code": "W_STRETCH_SHARED",
++     "code": "W_ACUTE_CORNER",
+      "count": 1,
++   },
++   {
++     "at": {
++       "x": -52252,
++       "y": -21091,
++     },
++     "code": "W_ATTRACTED",
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1284:28
+    1282|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1283|         if (!r.ok) return;
+    1284|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1285|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+    1286|       });
+ ❯ test/insert/step3-5/router.test.ts:1276:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: M0-a-08 overlay, 20 segments
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -58456,
+-       "y": 6181,
++       "x": -58387,
++       "y": 5520,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": -58456,
+-       "y": 6127,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": -58387,
+-       "y": 6055,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": -58462,
+-       "y": 6206,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1284:28
+    1282|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1283|         if (!r.ok) return;
+    1284|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1285|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+    1286|       });
+ ❯ test/insert/step3-5/router.test.ts:1276:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "at": {
+        "x": -55334,
+-       "y": 1176,
++       "y": 1177,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+
+ ❯ test/insert/step3-5/router.test.ts:1284:28
+    1282|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1283|         if (!r.ok) return;
+    1284|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1285|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+    1286|       });
+ ❯ test/insert/step3-5/router.test.ts:1276:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) > M0-a-08 overlay, class S: the last segment reversed commits within the bound, the arena valid
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -51940,
+-       "y": -21430,
++       "x": -51979,
++       "y": -21428,
+      },
+      "code": "W_PLACED",
+      "count": 3,
+    },
+    {
+      "at": {
+-       "x": -51970,
+-       "y": -21424,
++       "x": -51979,
++       "y": -21428,
+      },
+-     "code": "W_ATTRACTED",
+-     "count": 3,
++     "code": "W_ACUTE_CORNER",
++     "count": 1,
+    },
+    {
+      "at": {
+-       "x": -51940,
+-       "y": -21430,
++       "x": -51970,
++       "y": -21424,
+      },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 1,
++     "code": "W_ATTRACTED",
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1320:28
+    1318|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1319|         if (!r.ok) return;
+    1320|         expect(r.warnings).toEqual(want[c.class].warnings);
+       |                            ^
+    1321|         expect(r.value.placed.map((v) => at(p, v))).toEqual(want[c.cla…
+    1322|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+ ❯ test/insert/step3-5/router.test.ts:1311:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) > M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "at": {
+-       "x": -55333,
+-       "y": 1151,
++       "x": -55331,
++       "y": 1234,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+
+ ❯ test/insert/step3-5/router.test.ts:1320:28
+    1318|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1319|         if (!r.ok) return;
+    1320|         expect(r.warnings).toEqual(want[c.class].warnings);
+       |                            ^
+    1321|         expect(r.value.placed.map((v) => at(p, v))).toEqual(want[c.cla…
+    1322|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+ ❯ test/insert/step3-5/router.test.ts:1311:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing > integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base
+AssertionError: expected 'E_INVARIANT insert: no route from (-8…' to be 'E_INVARIANT insert: no route from (-8…' // Object.is equality
+
+Expected: "E_INVARIANT insert: no route from (-8530, 87011) to (-9283, 87375) keeps clearance (§3.10) within the fidelity bound (N-43); class W (notBuilt #2, M4): the design route's farthest vertex (-9157, 87405), 81.8 cm off"
+Received: "E_INVARIANT insert: no route from (-8530, 87011) to (-9283, 87375) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (-9157, 87405), 81.8 cm off"
+
+ ❯ test/insert/step3-5/router.test.ts:1380:41
+    1378|         expect(r.ok).toBe(false);
+    1379|         if (r.ok) return;
+    1380|         expect(`${r.code} ${r.detail}`).toBe(c.refused);
+       |                                         ^
+    1381|         expect(r.detail).toContain(`class ${c.class} (notBuilt #2, M4)…
+    1382|         expect(contentPrint(p)).toBe(before);
+ ❯ test/insert/step3-5/router.test.ts:1358:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing > site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing > flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/router.test.ts:1378:22
+    1376|           return;
+    1377|         }
+    1378|         expect(r.ok).toBe(false);
+       |                      ^
+    1379|         if (r.ok) return;
+    1380|         expect(`${r.code} ${r.detail}`).toBe(c.refused);
+ ❯ test/insert/step3-5/router.test.ts:1358:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now commit within it (register/s6-lifecycle.json) > pass3-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 1765,
+-       "y": 2248,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1217,
+-       "y": 2789,
++       "x": 1756,
++       "y": 2304,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 8,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1508:26
+    1506|       if (!r.ok) return;
+    1507|       expect(c.log[c.log.length - 1].cls).toBe('optional');
+    1508|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1509|       // pass2-optional commits from round S9 on the first pass's stri…
+    1510|       // pass3-optional still reports the in-bound landing's W_PLACED.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded > strict-first: random seed -5203 (2 chains) — commits
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,24 @@
+      "at": {
+        "x": 2846,
+        "y": 3193,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 27,
++     "count": 20,
+    },
+    {
+      "at": {
+        "x": 3224,
+        "y": 3001,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 16,
++     "count": 12,
++   },
++   {
++     "at": {
++       "x": 2878,
++       "y": 3091,
++     },
++     "code": "W_PLACED",
++     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1560:38
+    1558|       if (c.code === undefined) {
+    1559|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1560|         if (r.ok) expect(r.warnings).toEqual(c.warnings);
+       |                                      ^
+    1561|         return;
+    1562|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded > endpoint-refused: random seed -5407 (2 chains) — refused E_BELOW_MIN_ANGLE
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/router.test.ts:1563:20
+    1561|         return;
+    1562|       }
+    1563|       expect(r.ok).toBe(false);
+       |                    ^
+    1564|       if (r.ok) return;
+    1565|       expect([r.code, r.detail]).toEqual([c.code, c.detail]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded > passover-rescue: constructive seed 5309 (4 chains) — commits
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -3,32 +3,16 @@
+      "at": {
+        "x": 3311,
+        "y": 2386,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 7,
+-   },
+-   {
+-     "at": {
+-       "x": 3308,
+-       "y": 2415,
+-     },
+-     "code": "W_PLACED",
+      "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 3309,
+-       "y": 2149,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 2,
+    },
+    {
+      "at": {
+        "x": 3244,
+        "y": 2259,
+      },
+-     "code": "W_ACUTE_CORNER",
++     "code": "W_PLACED",
+      "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1560:38
+    1558|       if (c.code === undefined) {
+    1559|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1560|         if (r.ok) expect(r.warnings).toEqual(c.warnings);
+       |                                      ^
+    1561|         return;
+    1562|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/snapRound.test.ts > face corners below minFaceAngle (§3.6 Chain classes) > a chain leaving a street's vertex at 3° along it: a mandatory chain commits with W_ACUTE_CORNER; an optional one is refused E_BELOW_MIN_ANGLE and writes nothing
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/snapRound.test.ts:156:22
+    154|         expect(allProblems(p)).toEqual([]);
+    155|       } else {
+    156|         expect(r.ok).toBe(false);
+       |                      ^
+    157|         if (!r.ok) expect(r.code).toBe('E_BELOW_MIN_ANGLE');
+    158|         expect(contentPrint(p)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/snapRound.test.ts > the router's regressions from B-FUZZ (≥ 300-vertex self-touching walks; C-0177 (5), (13)) — each arena valid > a crossing closer than minEdge to the segment's own end is the corner beside that end: routed through it (W_WEDGE_ROUTED); an optional chain moved 26.0 cm > attractCm is refused, nothing written
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/snapRound.test.ts:223:20
+    221|     expect(edgeRows(m.p, [2997, 3812], [3053, 3772])).toEqual(['way/wa…
+    222|     const o = run(pts, 'optional');
+    223|     expect(o.r.ok).toBe(false);
+       |                    ^
+    224|     if (!o.r.ok) expect(o.r.code).toBe('E_BELOW_MIN_EDGE');
+    225|     expect(contentPrint(o.p)).toBe(contentPrint(framed()));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/65]⎯
+
+ FAIL  |kernel| test/insert/step3-5/snapRound.test.ts > the router's regressions from B-FUZZ (≥ 300-vertex self-touching walks; C-0177 (5), (13)) — each arena valid > the same corner beside the segment's own end: a last segment ending on one arm crosses the other 15 cm before its end — routed through the corner (W_WEDGE_ROUTED), the arm unsplit; optional: refused
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/snapRound.test.ts:237:20
+    235|     expect(edgeRows(m.p, [2997, 3812], [3053, 3772])).toEqual(['way/wa…
+    236|     const o = run(pts, 'optional');
+    237|     expect(o.r.ok).toBe(false);
+       |                    ^
+    238|     if (!o.r.ok) expect(o.r.code).toBe('E_BELOW_MIN_EDGE');
+    239|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/65]⎯
+
+
+ Test Files  10 failed | 7 passed (17)
+      Tests  65 failed | 401 passed (466)
+   Start at  06:08:23
+   Duration  106.90s (tests 94%, import 3%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/G-EARLY.kernel.json
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+ ❯ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests | 2 failed) 390882ms
+   ❯ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     × register: seed 777's 421st case — its S1 – S3 commit 244.9 cm off its segment, refused by S4 (N-43 B) — commits within the bound on the third pass (C-0217) 54ms
+   ❯ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     × 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 6662ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > register: seed 777's 421st case — its S1 – S3 commit 244.9 cm off its segment, refused by S4 (N-43 B) — commits within the bound on the third pass (C-0217)
+AssertionError: expected [ [ true, [ …(3) ] ] ] to deeply equal [ [ true, [ …(3) ] ] ]
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+          "W_WEDGE_ROUTED",
+          1,
+        ],
+        [
+          "W_PLACED",
+-         7,
++         9,
+        ],
+        [
+          "W_ATTRACTED",
+          2,
+        ],
+
+ ❯ test/insert/step3-5/bfuzz.test.ts:424:80
+    422|     const seen: Outcome[] = [];
+    423|     fc.assert(randomFamily((o) => seen.push(o)), { seed: 777, path: '4…
+    424|     expect(seen.map((o) => [o.ok, o.warnings?.map((w) => [w.code, w.co…
+       |                                                                                ^
+    425|   });
+    426|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) > 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena
+AssertionError: expected '4f9cee75fe23347bba7143952f3d617c4d121…' to be '045e8cc2c427ffc2248274f9a587bfb639413…' // Object.is equality
+
+Expected: "045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712"
+Received: "4f9cee75fe23347bba7143952f3d617c4d121760ce54accda98ab8d6c20d7f17"
+
+ ❯ test/insert/step3-5/bfuzz.test.ts:537:29
+    535|       caseLog.end();
+    536|     }
+    537|     expect(h.digest('hex')).toBe(GOLDEN);
+       |                             ^
+    538|   }, TIMEOUT);
+    539| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 14 passed (16)
+   Start at  06:10:11
+   Duration  433.09s (tests 100%)
+
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+ ❯ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests | 2 failed) 363648ms
+   ❯ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     × register: seed 777's 421st case — its S1 – S3 commit 244.9 cm off its segment, refused by S4 (N-43 B) — commits within the bound on the third pass (C-0217) 62ms
+   ❯ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     × 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 6759ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > register: seed 777's 421st case — its S1 – S3 commit 244.9 cm off its segment, refused by S4 (N-43 B) — commits within the bound on the third pass (C-0217)
+AssertionError: expected [ [ true, [ …(3) ] ] ] to deeply equal [ [ true, [ …(3) ] ] ]
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+          "W_WEDGE_ROUTED",
+          1,
+        ],
+        [
+          "W_PLACED",
+-         7,
++         9,
+        ],
+        [
+          "W_ATTRACTED",
+          2,
+        ],
+
+ ❯ test/insert/step3-5/bfuzz.test.ts:424:80
+    422|     const seen: Outcome[] = [];
+    423|     fc.assert(randomFamily((o) => seen.push(o)), { seed: 777, path: '4…
+    424|     expect(seen.map((o) => [o.ok, o.warnings?.map((w) => [w.code, w.co…
+       |                                                                                ^
+    425|   });
+    426|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/bfuzz.test.ts > N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) > 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena
+AssertionError: expected '4f9cee75fe23347bba7143952f3d617c4d121…' to be '045e8cc2c427ffc2248274f9a587bfb639413…' // Object.is equality
+
+Expected: "045e8cc2c427ffc2248274f9a587bfb6394130ac1011d4a7263ffebf1fe5d712"
+Received: "4f9cee75fe23347bba7143952f3d617c4d121760ce54accda98ab8d6c20d7f17"
+
+ ❯ test/insert/step3-5/bfuzz.test.ts:537:29
+    535|       caseLog.end();
+    536|     }
+    537|     expect(h.digest('hex')).toBe(GOLDEN);
+       |                             ^
+    538|   }, TIMEOUT);
+    539| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 14 passed (16)
+   Start at  06:17:25
+   Duration  404.24s (tests 100%)
+

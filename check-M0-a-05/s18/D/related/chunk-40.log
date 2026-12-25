@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 31ms
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 176ms
+ ✓ |testkit| test/layout/growth-s5cd/drift.test.ts (7 tests) 569ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"dense_core","windows":192,"p50":20.334041099244185,"p90":47.406326220593165,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests) 35855ms
+   ✓ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 10059ms
+     ✓ plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 8771ms
+     ✓ plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 8469ms
+     ✓ plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 8553ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 1223181 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=1223181); face counts equal on 9979; worst |Δ| ÷ perimeter 0.0844 cm
+
+ ✓ |testkit| test/layout/infill-fabric/abandon.test.ts (5 tests) 3177ms
+   ✓ an end row that cannot be written is a touched refusal: the ladder goes on on the live face (notes N-16) (2)
+     ✓ F-CUT holed #330, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 496ms
+     ✓ F-CUT holed #464, the first end rows failing: no throw, the district commits, the face is cut by a later candidate 2518ms
+ ✓ |testkit| test/layout/infill-fabric/commit-clause.test.ts (5 tests) 2944ms
+   ✓ T34-1’s commit clause on the M0 (b) face set (5)
+     ✓ curved: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 839ms
+     ✓ round-joined: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 745ms
+     ✓ triangular: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 620ms
+     ✓ C-shaped: blocks below τ, cut faces at or above it, replayed from the cut.stop draws 477ms
+ ✓ |testkit| test/layout/infill-fabric/derivation-unit.test.ts (3 tests) 5292ms
+   ✓ one district’s S8 transaction through the issue-order harness (1)
+     ✓ reproduces its lanes bit for bit: fresh, again, slots reversed, slots renumbered 2721ms
+   ✓ blocks and lanes keyed by the cell (§6.3) (2)
+     ✓ every lane, block and S8 junction’s address is its kind’s token of a lineage whose unit is one of the district’s cells 1092ms
+     ✓ a district’s lanes and blocks do not depend on a district after it in lineage order 1477ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 188ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 14292ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 481ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 1678ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 12131ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 309ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 1223181 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=1223181); face counts equal on 10000; worst |Δ| ÷ perimeter 0.2111 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 73630ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 40844ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 32774ms
+stdout | test/layout/growth-s5cd/drift-grown.test.ts > §13.5 growth drift on S5c’s grown streets (a pool that can fail) > ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows
+{"regime":"ribbon","windows":644,"p50":17.334206294378852,"p90":45.89565793086854,"over90":0}
+
+ ✓ |testkit| test/layout/growth-s5cd/drift-grown.test.ts (2 tests) 144618ms
+   ✓ §13.5 growth drift on S5c’s grown streets (a pool that can fail) (2)
+     ✓ dense_core: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 10681ms
+     ✓ ribbon: net turn over 600 m p50 in 15–30°, > 90° on ≤ 1 %, over ≥ 100 windows 133935ms
+
+ Test Files  12 passed (12)
+      Tests  87 passed (87)
+   Start at  11:06:50
+   Duration  147.29s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/related/chunk-40.json

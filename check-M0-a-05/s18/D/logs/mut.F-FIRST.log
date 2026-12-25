@@ -1,0 +1,3 @@
+## kernel: rc 1, passed/total (465, 466), red 1
+gates.test.ts :: LINE 6 (round S18; Q226): the fidelity judge reads a merged group by every member of it the case is in bound: A and B are one group, the steps between the two groups judged by every pair (mutant F-FIRST: A – C alone, red) :: AssertionError: expected [ [ [ [ 2933, 2422 ], …(1) ] ], …(1) ] to deeply equal [ …(2) ]     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/test/insert/step3-5/gates.test.ts:100:42     at file:///home/user/maps-scratch/waves/check-M
+slot restored: clean

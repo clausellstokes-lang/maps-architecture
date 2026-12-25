@@ -1,0 +1,90 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -877954058 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-877954058 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests | 2 failed) 6892ms
+   ❯ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     × the source 1783ms
+     × a comment naming a fifth attempt inside passes is not one 595ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) > the source
+AssertionError: expected { calls: [ …(7) ], others: [], …(1) } to deeply equal { calls: [ …(6) ], others: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": [
+-     "if (!result.ok && boundRefusal(result) && !reentered(result))",
++     "if (!result.ok && boundRefusal(result))",
++     "const third = inBound(0);",
++     "if (reentered(third) || third.ok) return third;",
++     "const fourth = inBound(1);",
++     "if (reentered(fourth) || fourth.ok) return fourth;",
+      "ctx.chainPath = 'back';",
+-     "ctx.endRules = true;",
+    ],
+    "calls": [
+      "inBound: (true, strip)",
+      "inBound: (true, strip)",
+      "passes: (false)",
+      "passes: (true)",
++     "passes: (true, null, true)",
+      "insertChain: (true, null, true)",
+      "insertChain: (true, null, true, true)",
+    ],
+    "others": [],
+  }
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:82:29
+     80|   const source = ts.sys.readFile(FILE) as string;
+     81|   it('the source', () => {
+     82|     expect(reachOf(source)).toEqual(WANT);
+       |                             ^
+     83|   }, TIMEOUT);
+     84|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) > a comment naming a fifth attempt inside passes is not one
+AssertionError: expected { calls: [ …(7) ], others: [], …(1) } to deeply equal { calls: [ …(6) ], others: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "before": [
+-     "if (!result.ok && boundRefusal(result) && !reentered(result))",
++     "if (!result.ok && boundRefusal(result))",
++     "const third = inBound(0);",
++     "if (reentered(third) || third.ok) return third;",
++     "const fourth = inBound(1);",
++     "if (reentered(fourth) || fourth.ok) return fourth;",
+      "ctx.chainPath = 'back';",
+-     "ctx.endRules = true;",
+    ],
+    "calls": [
+      "inBound: (true, strip)",
+      "inBound: (true, strip)",
+      "passes: (false)",
+      "passes: (true)",
++     "passes: (true, null, true)",
+      "insertChain: (true, null, true)",
+      "insertChain: (true, null, true, true)",
+    ],
+    "others": [],
+  }
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:100:188
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  21:53:37
+   Duration  10.40s (tests 68%, transform 20%, import 11%, setup 1%)
+

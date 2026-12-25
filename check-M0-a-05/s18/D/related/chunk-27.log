@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+ ✓ |layout| test/scaffold/smoke.test.ts (3 tests) 8ms
+ ✓ |layout| test/siting/field.test.ts (8 tests) 334ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 605ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 534ms
+ ✓ |layout| test/pipeline/base/table.test.ts (22 tests) 125ms
+ ✓ |layout| test/siting/clear.test.ts (20 tests) 13556ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 3464ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear: no boundary point, no gate, inside the reservation 1194ms
+   ✓ the clearing on the registered family's slices (C-0496's declared +1 node; round S5's pins of the s4 check's F1 / F2) (3)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ plus exactly one node, the plaza kept clear 4303ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ plus exactly one node, the plaza kept clear 4118ms
+ ✓ |layout| test/pipeline/core/order.test.ts (13 tests) 190ms
+ ✓ |layout| test/pipeline/core/registry.test.ts (12 tests) 10ms
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 23143ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 12380ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 10757ms
+ ✓ |layout| test/pipeline/core/rows-base.test.ts (2 tests) 11874ms
+   ✓ the base table declares no row without an evaluator (Q32 walker) (2)
+     ✓ on the flat fixture every declared stage-end row of every base stage is reported at its end, and the guard refuses nothing 11866ms
+ ✓ |layout| test/pipeline/core/rows.test.ts (13 tests) 90ms
+ ✓ |layout| test/pipeline/core/runner.test.ts (52 tests) 384ms
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 62336ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 6612ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 10539ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 23049ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 4610ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 7095ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 4284ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 6056ms
+
+ Test Files  12 passed (12)
+      Tests  167 passed (167)
+   Start at  10:51:26
+   Duration  64.27s (tests 92%, transform 4%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/related/chunk-27.json

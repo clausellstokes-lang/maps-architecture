@@ -1,0 +1,5 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/snapRound.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/src/insert/snapRound.ts
+1170c1170
+<           if (needs.length > 2) open = false;
+---
+>           if (needs.length > 1) open = false;

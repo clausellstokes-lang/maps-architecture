@@ -1,0 +1,22 @@
+{"key":"sliver/18822","event":{"far3":1}}
+{"key":"sliver/20379","event":{"far3":1}}
+{"key":"sliver/20379","m":"FAR2","i":7,"base":"way:d7 ok W_ATTRACTED2 2027,2268 1904,2253 1944,2309","got":"way:d7 ok W_ATTRACTED5 W_PLACED2 W_STRETCH_SHARED3 2027,2268 1834,2244 1944,2309","ev":{"far3":1}}
+{"key":"sliver/20766","event":{"far3":1}}
+{"key":"sliver/20766","m":"FAR2","i":8,"base":"way:d8 ok W_ATTRACTED3 W_STRETCH_SHARED1 2263,2132 2143,2126 2145,2226 1899,1638 2045,1622","got":"way:d8 ok W_ATTRACTED9 W_STRETCH_SHARED7 2263,2132 2143,2126 2166,2300 1899,1638 2045,1622","ev":{"far3":1}}
+{"key":"sliver/27388","event":{"far3":1}}
+{"key":"sliver/27388","m":"FAR2","i":8,"base":"way:d8 ok W_ATTRACTED3 W_STRETCH_SHARED1 1916,2077 1916,2077 2074,2192 1903,1948","got":"way:d8 ok W_ATTRACTED9 W_STRETCH_SHARED7 1916,2077 1916,2077 2063,2267 1903,1948","ev":{"far3":1}}
+{"key":"sliver/30619","event":{"fifth":1,"fifthok":1,"far3":1}}
+{"key":"sliver/30619","m":"FAR2","i":6,"base":"way:d6 ok W_ATTRACTED3 W_WEDGE_ROUTED2 W_STRETCH_SHARED1 2229,2057 2279,2302 2026,2120 1875,2258","got":"way:d6 ok W_ATTRACTED4 W_PLACED3 W_STRETCH_SHARED3 2229,2057 2279,2302 1975,2065 1875,2258","ev":{"fifth":1,"fifthok":1,"far3":1}}
+{"key":"sliver/41422","event":{"far3":1}}
+{"key":"sliver/41422","m":"FAR2","i":8,"base":"way:d8 ok W_ATTRACTED2 W_STRETCH_SHARED1 W_PLACED1 1789,2088 2128,2335 1884,2044 1814,1995","got":"way:d8 ok W_ATTRACTED7 W_PLACED1 W_STRETCH_SHARED6 1789,2088 2128,2335 1884,2044 1792,1929","ev":{"far3":1}}
+{"key":"sliver/50404","event":{"far3":1}}
+{"key":"sliver/50404","m":"FAR2","i":7,"base":"way:d7 ok W_ATTRACTED6 W_STRETCH_SHARED3 2156,1648 2082,2026 2086,2231 2051,2115 2027,2320","got":"way:d7 ok W_ATTRACTED7 W_STRETCH_SHARED4 2156,1648 2082,2026 2086,2231 2032,2052 2027,2320","ev":{"far3":1}}
+{"key":"sliver/53103","event":{"far3":1}}
+{"key":"sliver/53103","m":"FAR2","i":9,"base":"way:d9 ok W_ATTRACTED4 W_STRETCH_SHARED2 2069,1993 2131,1935 2166,1961","got":"way:d9 ok W_ATTRACTED6 W_STRETCH_SHARED6 W_WEDGE_ROUTED1 2069,1993 2186,1909 2166,1961","ev":{"far3":1}}
+{"key":"sliver/53375","event":{"far3":1}}
+{"key":"sliver/53375","m":"FAR2","i":4,"base":"way:d4 ok W_ATTRACTED6 W_STRETCH_SHARED2 W_PLACED1 2043,2246 1925,2387 1999,2086 2030,2131 2019,2220","got":"way:d4 ok W_ATTRACTED6 W_STRETCH_SHARED2 W_PLACED1 2043,2246 1925,2387 1999,2086 2068,2188 2047,2156","ev":{"far3":1}}
+{"key":"sliver/55244","event":{"fifth":1,"far3":1,"fifthok":1}}
+{"key":"sliver/55244","m":"FAR2","i":3,"base":"way:d3 ok W_PLACED2 W_ATTRACTED1 1685,2254 1715,2223 1854,1658 1858,2068 1770,2018","got":"way:d3 ok W_PLACED6 W_ATTRACTED1 1685,2254 1715,2223 1854,1658 1858,2068 1770,2018","ev":{"fifth":1,"far3":1,"fifthok":1}}
+{"key":"sliver/55972","event":{"far3":1}}
+{"key":"sliver/55972","m":"FAR2","i":4,"base":"way:d4 ok W_ATTRACTED3 W_PLACED2 W_STRETCH_SHARED1 1793,2058 1773,2091 1904,2022 1899,1840 1791,2001","got":"way:d4 ok W_ATTRACTED2 W_STRETCH_SHARED2 W_PLACED3 1796,2123 1801,2076 1904,2022 1899,1840 1791,2001","ev":{"far3":1}}
+{"totals":{"ran":1022,"FAR2":10},"evs":{"fifth":1013,"fifthok":303,"split":7,"far3":11,"r8plain":1}}

@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -894330622 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-894330622 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5cd/capacity.test.ts (12 tests) 76632ms
+   ✓ the plain fixture takes no top-up (the stand-in demand, C-0016) (6)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 4796ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 3904ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 10895ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 12173ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 21073ms
+     ✓ a stage within 5 % takes none 10073ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 4261ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 9269ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  23:08:29
+   Duration  79.58s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~growth~s5cd~capacity.test.ts.json

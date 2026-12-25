@@ -1,0 +1,943 @@
+diff -ru base/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts tree/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts	2026-12-23 05:09:23.566747676 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts	2026-12-23 01:25:12.000000000 +0000
+@@ -42,6 +42,7 @@
+ import type { Warning } from '../../../src/num/index.js';
+ import type { Level } from '../../../src/types/index.js';
+ import { CaseLog, ClassTally, countedRefusal, FUZZ_PARAMS, recordCounts, refusalCap, refusalClassOf } from './caps.js';
++import { asked, CERTIFY_COMMITS, certifyChain, cutText, soundness } from './certifyChain.js';
+ import { genChain } from './gen.js';
+ import { fidelityProblems } from './fidelity.js';
+ import { allProblems, contentPrint, dissolvableProblems, framed, generator, ins, intIn, TIMEOUT, tx } from './support.js';
+@@ -56,9 +57,10 @@
+ /**
+  * The hard timeout of each property (0 hangs): M0-a-04's 600 s, or more where PLAT_FUZZ_RUNS makes the run longer — a
+  * few times the CONTENDED cost per case measured at 10⁴ (≈ 17, 5 and 3 ms), so a hang still fails at the nightly size.
++ * With PLAT_CERTIFY_COMMITS every chain's certificate is asked too, about a second a case under load: 3 s a case then.
+  */
+ const RUNS = fc.readConfigureGlobal().numRuns ?? 10_000;
+-const hardTimeout = (msPerCase: number): number => Math.max(TIMEOUT, RUNS * msPerCase);
++const hardTimeout = (msPerCase: number): number => Math.max(TIMEOUT, RUNS * (CERTIFY_COMMITS ? 3000 : msPerCase));
+ 
+ /** N-44 (3): the cap on E_INVARIANT refusals per property — the family's measured residual plus seed noise (caps.ts, C-0217). */
+ const CAP = { random: refusalCap('random', RUNS), constructive: refusalCap('constructive', RUNS), mandatory: refusalCap('mandatory', RUNS) };
+@@ -84,6 +86,8 @@
+   readonly code?: string;
+   /** A refusal's detail. */
+   readonly detail?: string;
++  /** A counted refusal's band certificate: does it prove that no lawful route exists (certificate.ts)? */
++  readonly certified?: boolean;
+   /** A commit's warnings (the same-seed pins read them). */
+   readonly warnings?: readonly Warning[];
+ }
+@@ -100,7 +104,10 @@
+   t.warnings.push({ code: 'W_PLACED', count: 1 }); // a warning an earlier op of the batch reported: a refusal keeps it
+   const warningsBefore = copy(t.warnings);
+   const before = validate ? contentPrint(p) : '';
+-  const r = ins(t, c.points, [{ role: 'way', entity }], c.cls, { closed: c.closed, ...(c.pinned === undefined ? {} : { pinned: c.pinned }) });
++  const opts = { closed: c.closed, ...(c.pinned === undefined ? {} : { pinned: c.pinned }) };
++  const sound = soundness(p, c.level, c.cls, c.points, opts);
++  const r = ins(t, c.points, [{ role: 'way', entity }], c.cls, opts);
++  sound(r.ok);
+   if (caseLog.logging) {
+     const outcome = r.ok ? `ok ${JSON.stringify(r.warnings)} ${r.value.placed.map((v) => `${p.vertices.x[v]},${p.vertices.y[v]}`).join(' ')}` : `${r.code} ${r.detail}`;
+     const cls = !r.ok && countedRefusal(r.code, r.detail) ? refusalClassOf(r.detail) : '-';
+@@ -117,12 +124,16 @@
+       expect(isVertexLive(p, v)).toBe(true);
+       expect(p.vertices.level[v]).toBeLessThanOrEqual(c.level);
+     }
+-    const opts = { closed: c.closed, ...(c.pinned === undefined ? {} : { pinned: c.pinned }) };
+     expect(fidelityProblems(p, c.level, c.cls, c.points, opts, r.value.placed, entity)).toEqual([]);
+     expect(dissolvableProblems(p), 'no dissolvable vertex after a commit (N-55 (2))').toEqual([]);
+   }
+   if (validate) expect(allProblems(p)).toEqual([]);
+-  return r.ok ? { ok: true, warnings: r.warnings } : { ok: false, code: r.code, detail: r.detail };
++  if (r.ok) return { ok: true, warnings: r.warnings };
++  if (!countedRefusal(r.code, r.detail)) return { ok: false, code: r.code, detail: r.detail };
++  // A refusal the bound caused (round S18, LINE 3; N-58): proven by the band certificate, or open.
++  const cut = certifyChain(p, c.level, c.cls, c.points, opts);
++  caseLog.refused(entity, r.code, r.detail, cutText(cut));
++  return { ok: false, code: r.code, detail: r.detail, certified: cut !== null };
+ }
+ 
+ /**
+@@ -139,14 +150,14 @@
+     if (o.ok || !countedRefusal(o.code ?? '', o.detail ?? '')) return false;
+     if (o.code === 'E_INVARIANT') this.invariant += 1;
+     else this.optional += 1;
+-    this.classes.add(o.detail ?? '');
++    this.classes.add(o.detail ?? '', o.certified === true);
+     return true;
+   }
+   get total(): number {
+     return this.invariant + this.optional;
+   }
+   toString(): string {
+-    return `counted ${this.total} (E_INVARIANT ${this.invariant}, optional E_BELOW_MIN_EDGE N-43 ${this.optional})`;
++    return `counted ${this.total} (E_INVARIANT ${this.invariant}, optional E_BELOW_MIN_EDGE N-43 ${this.optional}; certified ${this.classes.certified}, open ${this.classes.open})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits so far` : ''}`;
+   }
+ }
+ 
+diff -ru base/plat/packages/kernel/test/insert/step3-5/caps.ts tree/plat/packages/kernel/test/insert/step3-5/caps.ts
+--- base/plat/packages/kernel/test/insert/step3-5/caps.ts	2026-12-23 05:09:32.025298453 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/caps.ts	2026-12-23 01:49:32.000000000 +0000
+@@ -14,34 +14,28 @@
+ // raising one is the session's call, never a seat's.
+ //
+ // The table (per property per seed, 10⁴ cases each; 'a+b' = a E_INVARIANT + b optional E_BELOW_MIN_EDGE 'N-43'),
+-// lowered by the hardening round S9 (C-0423; J207's ratchet) to its own measure — the same 31 seeds at the PR size on
+-// the round's final sources (the retrace cut, the own-run landing, the strict route's second reading); no count rose,
+-// seed by seed and property by property — and its constructive row by round S12 (C-0456; the ratchet again: 6907
+-// 0+2 → 0+1, 7507 2 → 1 on the round's final sources, every other cell of the four rows equal):
++// lowered by the hardening round S18 (C-0530; J207's ratchet) to its own measure — the same 31 seeds at the PR size on
++// the round's final sources (the gate route in the fifth pass; E_LEVEL in place of the bound's refusal for a point outside
++// every L0 face, an uncounted code). No cell rose, seed by seed and property by property:
+ //
+ //   seeds         5101 −5203 5309 −5407 5501 −5623 5701 −5801 5903 −6007 6101 −6203 6301 −6421 6521 −6607 6703 −6803
+ //                 6907 −7001 7103 −7207 7307 −7411 7507 −7603 7703 −7817 7901 −8009 8101
+-//   random        2+4 2+1 4+3 3+1 2+1 3 0 1+1 1+1 2+2 2+1 2+3 1+2 1 1 2+2 3+1 4 1+4 2+3 3+1 1+1 1+1 4+1 0+3 1 0+1 1
+-//                 0+2 0+4 4+4                                                     → 54 + 48 = 102 in 31 seeds, max 8
+-//   constructive  3 2+1 2 1 1+1 0 1+1 2 1+1 1 0 2 2+1 0+1 1 1 2 0+1 0+1 1 0 1+1 0 0+1 1 0+1 0+1 2 0 0+1 0
+-//                                                                                 → 27 + 13 = 40, max 3
+-//   mandatory     3 0 2 1 2 2 1+1 0 2 1 4 2 2+1 3 1 1 0 0 1 2 1 4 1 2 0 0 1 2 0 3 2  → 46 + 2 = 48, max 4
+-//   fidelity      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0    → 1, max 1
++//   random        2+4 0+1 2+1 1+1 1+1 2 0 1+1 1+1 1+1 0 1+2 1+1 1 0 0+2 1 4 1+3 2+3 3+1 1+1 1+1 2+1 0 1 0+1 0
++//                 0+1 0+4 1+1                                                     → 31 + 33 = 64 in 31 seeds, max 6
++//   constructive  2 2 2 0 1 0 1 2 1 0 0 1 2 0 1 0 1 0 0 1 0 0 0 0 0 0 0 1 0 0 0      → 18, max 2
++//   mandatory     1 0 1 1 0 2 1 0 1 1 2 0 1+1 1 1 1 0 0 0 1 0 3 1 0 0 0 1 2 0 2 1    → 25 + 1 = 26, max 3
++//   fidelity      0 in every seed                                                 → 0
+ //
+-// Lowered by the hardening round S14 (C-0527; J207's ratchet) to its own measure — the same 31 seeds (and 20261013,
+-// equal: 0+2 / 0+1 / 2 / 0) at the PR size on the round's final sources (the fifth pass: notBuilt #2's classes E, S, D, W,
+-// P, V read in an in-bound pass after the watch / back / null sequence): seven cells fell, none rose — random 6907 2+4 →
+-// 1+4 (class S); constructive 5309 3 → 2 (E), −6203 3 → 2 (D), −8009 1+1 → 0+1 (D); mandatory −5203 1 → 0 (D);
+-// fidelity 5903 2 → 0 (V, D). S12's table, before it: random 55 + 48 = 103, constructive 30 + 13 = 43, mandatory
+-// 47 + 2 = 49, fidelity 3 (max 8, 3, 4, 2).
++// (and 20261013: 0+2 / 0 / 2 / 0). The band certificate (certificate.ts) proves 35 of the 108 — random 11, constructive 12,
++// mandatory 12: no lawful route exists —; 73 are open. The caps read the sum of both.
+ //
+-// (S6's measure on the same seeds, C-0221, before this round: random 58 + 49 = 107, max 9 — 5309 5+3, −6803 4+1, −7603
+-// 2, 8101 5+4 —; constructive 31 + 15 = 46 — 6907 0+3 —; mandatory 47 + 2 = 49; fidelity 3. The S5 closing check's
+-// measure: random 58 + 96, constructive 31 + 51, mandatory-only 47 + 6, fidelity 3.) Rate / cap per 10⁴ (S14's
+-// measure): random 3.29 / 4.27, constructive 1.29 / 1.90, mandatory-only 1.55 / 2.22, fidelity 0.03 / 0.13. At the PR
+-// size the caps are 12, 7, 8 and 2; at 10³ 3, 2, 3 and 1; at the nightly 10⁶ 492, 234, 269 and 25 (S12's: 12, 8, 8, 3;
+-// 4, 3, 3, 1; 496, 247, 274, 44). Every refusal these count names its
+-// class in its detail ('class S' … 'class C', each '(notBuilt #2, M4)': KI-1's residual, C-0423).
++// The measures before it, on the same seeds (random, constructive, mandatory-only, fidelity): S14 (C-0527) 54 + 48 = 102,
++// 27 + 13 = 40, 46 + 2 = 48, 1 (max 8, 3, 4, 1); S12 (C-0456) 103, 43, 49, 3; S9 (C-0423) 103, 45, 49, 3; S6 (C-0221) 107,
++// 46, 49, 3; the S5 closing check 58 + 96, 31 + 51, 47 + 6, 3. Rate / cap per 10⁴ (S18's measure): random 2.06 / 2.84,
++// constructive 0.58 / 0.99, mandatory-only 0.84 / 1.33, fidelity 0 / 0. At the PR size the caps are 9, 5, 6 and 1; at 10³ 3,
++// 2, 2 and 1; at the nightly 10⁶ 337, 131, 170 and 1 (S14's: 12, 7, 8, 2; 3, 2, 3, 1; 492, 234, 269, 25): a family measured
++// at 0 keeps `poissonCap`'s floor of 1 at every size. Every refusal these count names its class in its detail ('class S' …
++// 'class C', each '(notBuilt #2, M4)': the class's name, J697).
+ 
+ import { createHash } from 'node:crypto';
+ import { appendFileSync } from 'node:fs';
+@@ -60,7 +54,12 @@
+ export class ClassTally {
+   readonly byClass = new Map<string, number>();
+   readonly unclassed: string[] = [];
+-  add(detail: string): void {
++  /** The refusals the band certificate proves (no lawful route exists, certificate.ts), and the rest (round S18, LINE 3). */
++  certified = 0;
++  open = 0;
++  add(detail: string, certified: boolean): void {
++    if (certified) this.certified += 1;
++    else this.open += 1;
+     const k = refusalClassOf(detail);
+     this.byClass.set(k, (this.byClass.get(k) ?? 0) + 1);
+     if (k === 'unclassed') this.unclassed.push(detail);
+@@ -77,12 +76,13 @@
+  * The counts a run of a capped property gives (the spec note N-15: a passing run prints nothing): when PLAT_FUZZ_COUNTS
+  * names a file, one JSON line per property — its name, the seed (PLAT_FUZZ_SEED), the run size, the E_INVARIANT and the
+  * optional N-43 refusals, their sum and the cap, and (round S14, LINE 5 (i)) the counted refusals by class with every
+- * unclassed one's detail listed — so a re-measure reads real counts. Nothing written otherwise.
++ * unclassed one's detail listed, and (round S18, LINE 3) how many of them the band certificate proves and how many are
++ * open — the cap and the ratchet read their sum — so a re-measure reads real counts. Nothing written otherwise.
+  */
+ export function recordCounts(property: string, runs: number, invariant: number, optional: number, cap: number, classes?: ClassTally): void {
+   const file = process.env.PLAT_FUZZ_COUNTS;
+   if (file === undefined || file === '') return;
+-  const byClass = classes === undefined ? {} : { classes: classes.toJSON(), unclassed: classes.unclassed };
++  const byClass = classes === undefined ? {} : { classes: classes.toJSON(), unclassed: classes.unclassed, certified: classes.certified, open: classes.open };
+   appendFileSync(file, `${JSON.stringify({ property, seed: process.env.PLAT_FUZZ_SEED ?? null, runs, invariant, optional, counted: invariant + optional, cap, ...byClass })}\n`);
+ }
+ 
+@@ -97,6 +97,8 @@
+  */
+ export class CaseLog {
+   private readonly file = process.env.PLAT_FUZZ_CASELOG ?? '';
++  private readonly certificates = process.env.PLAT_FUZZ_CERTIFICATES ?? '';
++  private readonly refusals: string[] = [];
+   private property: string | null = null;
+   private caseNo = -1;
+   private chain = 0;
+@@ -126,9 +128,19 @@
+     this.lines.push([process.env.PLAT_FUZZ_SEED ?? '-', this.property, this.caseNo, this.chain, code, cls, h, detail.replace(/[\t\n]/g, ' ')].join('\t'));
+     this.chain += 1;
+   }
++  /**
++   * One counted refusal with its band certificate (round S18, LINE 3): with PLAT_FUZZ_CERTIFICATES naming a file, one line
++   * — seed, property, case, entity, class, code, detail, 'open' or 'certified: …' (certifyChain.ts `cutText`).
++   */
++  refused(entity: string, code: string, detail: string, certificate: string): void {
++    if (this.certificates === '' || this.property === null) return;
++    this.refusals.push([process.env.PLAT_FUZZ_SEED ?? '-', this.property, this.caseNo, entity, refusalClassOf(detail), code, detail, certificate].map((v) => String(v).replace(/[\t\n]/g, ' ')).join('\t'));
++  }
+   /** Appends the property's lines (called in a `finally`, so a failing property's lines are kept too). */
+   end(): void {
+     if (this.on && this.lines.length > 0) appendFileSync(this.file, `${this.lines.join('\n')}\n`);
++    if (this.refusals.length > 0) appendFileSync(this.certificates, `${this.refusals.join('\n')}\n`);
++    this.refusals.length = 0;
+     this.lines.length = 0;
+     this.property = null;
+   }
+@@ -145,16 +157,16 @@
+   return code === 'E_INVARIANT' || (code === 'E_BELOW_MIN_EDGE' && detail.includes('(N-43)'));
+ }
+ 
+-/** The refusals N-43 B's bound caused (N-46 (3)) per 10⁴ cases, per property: the table's sums over its 31 seeds (S9, C-0423; constructive S12, C-0456; all four S14, C-0527). */
++/** The refusals N-43 B's bound caused (N-46 (3)) per 10⁴ cases, per property: the table's sums over its 31 seeds (S18, C-0530). */
+ export const MEASURED_PER_1E4 = {
+-  random: 102 / 31,
+-  constructive: 40 / 31,
+-  mandatory: 48 / 31,
+-  fidelity: 1 / 31,
++  random: 64 / 31,
++  constructive: 18 / 31,
++  mandatory: 26 / 31,
++  fidelity: 0 / 31,
+ } as const;
+ 
+ /** The 31-seed counts behind MEASURED_PER_1E4 (N-46 (4)'s 3 · √count reads them). */
+-export const MEASURED_COUNT = { random: 102, constructive: 40, mandatory: 48, fidelity: 1 } as const;
++export const MEASURED_COUNT = { random: 64, constructive: 18, mandatory: 26, fidelity: 0 } as const;
+ 
+ /** N-46 (4)'s cap per family, per 10⁴ cases: the measured rate plus 3 · √count on the 31-seed total — the ratchet's baseline. */
+ export function capPer1e4(family: keyof typeof MEASURED_COUNT): number {
+Only in tree/plat/packages/kernel/test/insert/step3-5: certificate.test.ts
+Only in tree/plat/packages/kernel/test/insert/step3-5: certificate.ts
+Only in tree/plat/packages/kernel/test/insert/step3-5: certifyChain.ts
+diff -ru base/plat/packages/kernel/test/insert/step3-5/fidelity.test.ts tree/plat/packages/kernel/test/insert/step3-5/fidelity.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/fidelity.test.ts	2026-12-23 05:09:23.566801728 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/fidelity.test.ts	2026-12-23 01:25:12.000000000 +0000
+@@ -11,6 +11,7 @@
+ import { describe, expect, it } from 'vitest';
+ import type { Level } from '../../../src/types/index.js';
+ import { CaseLog, ClassTally, countedRefusal, FUZZ_PARAMS, recordCounts, refusalCap, refusalClassOf } from './caps.js';
++import { asked, CERTIFY_COMMITS, certifyChain, cutText, soundness } from './certifyChain.js';
+ import { fidelityProblems } from './fidelity.js';
+ import { allProblems, contentPrint, framed, generator, ins, intIn, TIMEOUT, tx } from './support.js';
+ 
+@@ -45,7 +46,9 @@
+           const entity = `arr:s${i}`;
+           const t = tx(p, level);
+           const before = contentPrint(p);
++          const sound = soundness(p, level, 'mandatory', c, {});
+           const r = ins(t, c, [{ role: 'invisible', entity }]);
++          sound(r.ok);
+           if (caseLog.logging) {
+             const outcome = r.ok ? `ok ${JSON.stringify(r.warnings)} ${r.value.placed.map((v) => `${p.vertices.x[v]},${p.vertices.y[v]}`).join(' ')}` : `${r.code} ${r.detail}`;
+             caseLog.add(r.ok ? 'ok' : r.code, !r.ok && countedRefusal(r.code, r.detail) ? refusalClassOf(r.detail) : '-', outcome, contentPrint(p), r.ok ? '' : r.detail);
+@@ -56,7 +59,9 @@
+           } else {
+             if (countedRefusal(r.code, r.detail)) {
+               invariant += 1;
+-              classes.add(r.detail);
++              const cut = certifyChain(p, level, 'mandatory', c, {});
++              caseLog.refused(entity, r.code, r.detail, cutText(cut));
++              classes.add(r.detail, cut !== null);
+             }
+             else other.set(r.code, (other.get(r.code) ?? 0) + 1);
+             expect(['E_INVARIANT', 'E_DEGENERATE', 'E_KEPT']).toContain(r.code);
+@@ -71,9 +76,9 @@
+     } finally {
+       caseLog.end();
+     }
+-    console.log(`fidelity property: ${commits} committed; E_INVARIANT ${invariant} (cap ${CAP}); ${[...other].map(([c, n]) => `${c} ${n}`).join(', ')}`);
++    console.log(`fidelity property: ${commits} committed; E_INVARIANT ${invariant} (certified ${classes.certified}, open ${classes.open}; cap ${CAP})${CERTIFY_COMMITS ? `; certificate sound on ${asked.commits} commits` : ''}; ${[...other].map(([c, n]) => `${c} ${n}`).join(', ')}`);
+     recordCounts('fidelity', RUNS, invariant, 0, CAP, classes);
+     expect(commits).toBeGreaterThan(0);
+     expect(invariant, 'chains refused E_INVARIANT (N-44 (3): the property\'s cap, caps.ts)').toBeLessThanOrEqual(CAP);
+-  }, Math.max(TIMEOUT, RUNS * 40));
++  }, Math.max(TIMEOUT, RUNS * (CERTIFY_COMMITS ? 3000 : 40)));
+ });
+diff -ru base/plat/packages/kernel/test/insert/step3-5/fidelity.ts tree/plat/packages/kernel/test/insert/step3-5/fidelity.ts
+--- base/plat/packages/kernel/test/insert/step3-5/fidelity.ts	2026-12-23 05:09:23.573066822 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/fidelity.ts	2026-12-22 20:42:51.000000000 +0000
+@@ -8,8 +8,14 @@
+ //   (B) every point of every segment the op routed lies within the bound of the edges carrying the chain's row.
+ //
+ // Both follow from the per-segment bound (each route lies inside its segment's band, and covers it), so a breach of
+-// either is a commit out of bound. The segments the op routed are step 1's points taken run by run, a point whose
+-// vertex equals the previous one's skipped (step 2's merge), a closed run closed (§3.6 steps 1 – 2). (A) is exact on
++// either is a commit out of bound. The segments the op routed are step 1's points taken run by run, a closed run closed
++// (§3.6 steps 1 – 2). Consecutive points of a run whose vertices are equal are a GROUP (step 2's merge, or an attraction
++// of one point onto another's vertex; a closed run's last group joined to its first when they are one vertex): the op's
++// steps are the consecutive group pairs, and a closed run's last to first when it has more than one group. The committed
++// arena does not say from which member of a group the op routed, so (Q226, round S18) (A) takes a route vertex as in
++// bound when it is within the bound of a segment between ANY member of one group and ANY member of the next, and (B)
++// calls a step a breach only when EVERY such segment of it is one (the least-far named): the tightest reading that never
++// calls a lawful commit a breach. A chain with no merged group is judged by its segments as they are. (A) is exact on
+ // lattice points (integer squares and dot products); (B) samples the segment, refining an interval until the distance's
+ // Lipschitz bound clears it (|d(s) − d(s′)| ≤ |s − s′|) or it is 0.01 cm long, and fails only on a sampled point beyond
+ // the bound (1e-9 cm of float noise allowed) — a necessary condition, never stricter than the ruling.
+@@ -38,12 +44,20 @@
+   return out;
+ }
+ 
++/** One step the op routed: from one group of a run's points to the next, each group on one vertex (the file comment). */
++export interface RoutedStep {
++  readonly from: VertexId;
++  readonly to: VertexId;
++  /** The input segments between any point of the first group and any of the second, in the points' order. */
++  readonly segs: readonly (readonly [P2, P2])[];
++}
++
+ /**
+- * The input segments a committed chain's op routed: step 1's points (`decimate`) run by run, each segment between two
+- * consecutive points whose vertices (`placed`, per input point) differ — a point on the previous point's vertex merged
+- * into it — and a closed run's closing segment.
++ * The steps a committed chain's op routed, run by run: step 1's points (`decimate`), the consecutive ones whose vertices
++ * (`placed`, per input point) are equal one group, and the steps between the groups in order — a closed run's last group
++ * joined to its first when they are one vertex, and its closing step when it has more than one group.
+  */
+-export function routedSegments(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[]): [P2, P2][] {
++export function routedRuns(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[]): { readonly closed: boolean; readonly steps: RoutedStep[] }[] {
+   const d = decimate(insertTx(p, level), points.map(([x, y]) => ({ x, y })), cls, opts);
+   if (!d.ok) throw new Error(`fidelity: step 1 refused a committed chain (${d.code})`);
+   const dec = d.value;
+@@ -51,21 +65,26 @@
+   dec.of.forEach((j, i) => {
+     vertexOf[j] = placed[i];
+   });
+-  const out: [P2, P2][] = [];
+-  const at = (j: number): P2 => [dec.points[j].x, dec.points[j].y];
+-  for (const run of dec.runs) {
+-    let prev = -1;
+-    let prevIdx = -1;
++  return dec.runs.map((run) => {
++    const groups: { v: VertexId; pts: P2[] }[] = [];
+     for (const j of run.vertices) {
+-      const v = vertexOf[j];
+-      if (prev >= 0 && v === prev) continue;
+-      if (prev >= 0) out.push([at(prevIdx), at(j)]);
+-      prev = v;
+-      prevIdx = j;
++      const at: P2 = [dec.points[j].x, dec.points[j].y];
++      const last = groups[groups.length - 1];
++      if (last !== undefined && last.v === vertexOf[j]) last.pts.push(at);
++      else groups.push({ v: vertexOf[j], pts: [at] });
+     }
+-    if (run.closed && prev >= 0 && prev !== vertexOf[run.vertices[0]]) out.push([at(prevIdx), at(run.vertices[0])]);
+-  }
+-  return out;
++    if (run.closed && groups.length > 1 && groups[0].v === groups[groups.length - 1].v) {
++      const tail = groups.pop() as { v: VertexId; pts: P2[] };
++      groups[0].pts.unshift(...tail.pts);
++    }
++    const steps: RoutedStep[] = [];
++    for (let i = 0; i < groups.length - (run.closed && groups.length > 1 ? 0 : 1); i++) {
++      const g = groups[i];
++      const h = groups[(i + 1) % groups.length];
++      steps.push({ from: g.v, to: h.v, segs: g.pts.flatMap((a) => h.pts.map((b) => [a, b] as const)) });
++    }
++    return { closed: run.closed, steps };
++  });
+ }
+ 
+ /** Is the lattice point q within the bound of the segment a–b (exact)? */
+@@ -121,10 +140,12 @@
+ 
+ /**
+  * The fidelity bound's breaches on a committed chain (empty when it holds): (A) a vertex of the chain's edges beyond the
+- * bound of every routed segment, (B) a routed segment with a sampled point beyond the bound of the chain's edges.
++ * bound of every segment of every routed step, (B) a routed step every segment of which has a sampled point beyond the
++ * bound of the chain's edges, its least-far segment named.
+  */
+ export function fidelityProblems(p: Plat, level: Level, cls: 'mandatory' | 'optional', points: readonly P2[], opts: { closed?: boolean; pinned?: readonly number[] }, placed: readonly VertexId[], entity: string): string[] {
+-  const segs = routedSegments(p, level, cls, points, opts, placed);
++  const steps = routedRuns(p, level, cls, points, opts, placed).flatMap((run) => run.steps);
++  const segs = steps.flatMap((st) => st.segs);
+   const edges = chainEdges(p, entity);
+   const out: string[] = [];
+   if (segs.length === 0) return out;
+@@ -137,8 +158,18 @@
+       if (!segs.some(([a, b]) => pointWithin(x, y, a, b))) out.push(`(A) the route vertex (${x}, ${y}) stands beyond ${FIDELITY_CM.toFixed(2)} cm of every segment of ${entity}`);
+     }
+   }
+-  for (const [a, b] of segs) {
+-    const far = farthestFromEdges(a, b, edges);
++  for (const st of steps) {
++    let least: readonly [P2, P2] = st.segs[0];
++    let far = Infinity;
++    for (const seg of st.segs) {
++      const d = farthestFromEdges(seg[0], seg[1], edges);
++      if (d < far) {
++        far = d;
++        least = seg;
++      }
++      if (far <= FIDELITY_CM + 1e-9) break;
++    }
++    const [a, b] = least;
+     if (far > FIDELITY_CM + 1e-9) out.push(`(B) the segment (${a[0]}, ${a[1]})–(${b[0]}, ${b[1]}) of ${entity} reaches ${far.toFixed(1)} cm from its route`);
+   }
+   return out;
+Only in tree/plat/packages/kernel/test/insert/step3-5: fifthPass.test.ts
+Only in tree/plat/packages/kernel/test/insert/step3-5: gateCases.ts
+Only in tree/plat/packages/kernel/test/insert/step3-5: gates.test.ts
+diff -ru base/plat/packages/kernel/test/insert/step3-5/noseat.ts tree/plat/packages/kernel/test/insert/step3-5/noseat.ts
+--- base/plat/packages/kernel/test/insert/step3-5/noseat.ts	2026-12-23 05:09:23.566866495 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/noseat.ts	2026-12-22 21:39:52.000000000 +0000
+@@ -12,10 +12,8 @@
+ //   All three empty, no landing of c keeps the bound: the endpoint fallback is the only landing step 2 has, and a route
+ //   from it leaves the bound — the refusal is the design's own (§3.6 *The fidelity bound*: "no route keeps clearance").
+ //
+-// noSeatS (class S): for a chain segment a → b crossing level-≤ n runs, every crossed run spans the bound region of the
+-//   segment (both its ends beyond the bound of the segment) and holds no seat within the bound of the SEGMENT (a lattice
+-//   point on it keeping (ii) / (iii), as (a)), and no vertex of any level on a route of level ≤ n lies within that bound —
+-//   so every in-bound route must cross each such run and no crossing can be placed within the bound.
++// (Round S15's second certificate, noSeatS over one segment's crossed runs, was withdrawn in round S18: it read TRUE on
++// integrated-751 and flat-16, which have a lawful route. certificate.ts / certifyChain.ts certify a chain.)
+ import { edgeLevel, isHalfEdgeLive, isVertexLive, outgoing, type Plat } from '../../../src/arena/index.js';
+ import { LATTICE } from '../../../src/num/index.js';
+ 
+@@ -119,80 +117,3 @@
+   const s = seatsOf(p, n, c, bound2);
+   return s.seats.length === 0 && s.free.length === 0 && s.vertices.length === 0;
+ }
+-
+-export interface SeatReportS {
+-  /** The level-≤ n edges the input segment crosses properly. */
+-  readonly crossed: number;
+-  /** Crossed edges with an end within the bound of the segment (the run does not span the bound region). */
+-  readonly notSpanning: string[];
+-  /** Lattice points on a crossed edge within the bound of the segment keeping (ii) / (iii). */
+-  readonly seats: string[];
+-  /** Vertices of any level on a route of level ≤ n within the bound of the segment. */
+-  readonly vertices: string[];
+-}
+-
+-/**
+- * The class-S certificate's measures for the input segment a → b at level n (`noSeatS`: crossed > 0 and the three lists
+- * empty): every crossed run spans the bound region and holds no seat within it, and no route vertex lies within it.
+- */
+-export function seatsOfSegment(p: Plat, n: number, a: P2, b: P2, bound2: number = BOUND_SQ): SeatReportS {
+-  const X = p.vertices.x;
+-  const Y = p.vertices.y;
+-  const { verts, edges } = live(p);
+-  const at = (v: number): P2 => ({ x: X[v], y: Y[v] });
+-  const within = (q: P2): boolean => segD2(q, a, b) <= bound2;
+-  const orient = (u: P2, w: P2, q: P2): number => (w.x - u.x) * (q.y - u.y) - (w.y - u.y) * (q.x - u.x);
+-  const crosses = (u: P2, w: P2): boolean => {
+-    const o1 = orient(u, w, a);
+-    const o2 = orient(u, w, b);
+-    const o3 = orient(a, b, u);
+-    const o4 = orient(a, b, w);
+-    return ((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0));
+-  };
+-  const crossed = edges.filter((e) => e.level <= n && crosses(at(e.u), at(e.w)));
+-  const notSpanning = crossed.filter((e) => within(at(e.u)) || within(at(e.w))).map((e) => `${X[e.u]},${Y[e.u]}-${X[e.w]},${Y[e.w]}`);
+-  const R = Math.ceil(Math.sqrt(bound2));
+-  const reach2 = (R + MIN + 2) * (R + MIN + 2);
+-  const nearV = verts.filter((v) => segD2(at(v), a, b) <= reach2);
+-  const nearE = edges.filter((e) => Math.min(segD2(at(e.u), a, b), segD2(at(e.w), a, b), segD2(a, at(e.u), at(e.w)), segD2(b, at(e.u), at(e.w))) <= reach2 || crosses(at(e.u), at(e.w)));
+-  const seats: string[] = [];
+-  for (const e of crossed) {
+-    const u = at(e.u);
+-    const w = at(e.w);
+-    const dx = w.x - u.x;
+-    const dy = w.y - u.y;
+-    const l2 = dx * dx + dy * dy;
+-    const steps = Math.ceil(Math.sqrt(l2));
+-    const seen = new Set<string>();
+-    for (let k = 1; k < steps; k += 1) {
+-      const fx = u.x + (dx * k) / steps;
+-      const fy = u.y + (dy * k) / steps;
+-      for (const x of [Math.floor(fx), Math.ceil(fx)]) {
+-        for (const y of [Math.floor(fy), Math.ceil(fy)]) {
+-          const key = `${x},${y}`;
+-          if (seen.has(key)) continue;
+-          seen.add(key);
+-          const q = { x, y };
+-          if (!within(q)) continue;
+-          const dot = (x - u.x) * dx + (y - u.y) * dy;
+-          if (dot <= 0 || dot >= l2) continue;
+-          const o = dx * (y - u.y) - dy * (x - u.x);
+-          if (o * o > HOT * HOT * l2) continue;
+-          if ((x - u.x) ** 2 + (y - u.y) ** 2 < MIN * MIN || (x - w.x) ** 2 + (y - w.y) ** 2 < MIN * MIN) continue;
+-          if (!nearV.every((v) => v === e.u || v === e.w || (X[v] - x) ** 2 + (Y[v] - y) ** 2 >= MIN * MIN)) continue;
+-          if (!nearE.every((f) => f === e || f.u === e.u || f.u === e.w || f.w === e.u || f.w === e.w || segD2(q, at(f.u), at(f.w)) >= MIN * MIN)) continue;
+-          seats.push(key);
+-        }
+-      }
+-    }
+-  }
+-  const onRoute = (v: number): boolean => outgoing(p, v).some((h) => edgeLevel(p, h) <= n);
+-  const vertices = nearV.filter((v) => within(at(v)) && onRoute(v) && !((X[v] === a.x && Y[v] === a.y) || (X[v] === b.x && Y[v] === b.y))).map((v) => `${X[v]},${Y[v]}`);
+-  return { crossed: crossed.length, notSpanning, seats, vertices };
+-}
+-
+-/** noSeatS: the input segment crosses at least one level-≤ n run, every crossed run spans the bound region and has no seat within it, and no route vertex stands within it. */
+-export function noSeatS(p: Plat, n: number, a: P2, b: P2, bound2: number = BOUND_SQ): boolean {
+-  const s = seatsOfSegment(p, n, a, b, bound2);
+-  return s.crossed > 0 && s.notSpanning.length === 0 && s.seats.length === 0 && s.vertices.length === 0;
+-}
+diff -ru base/plat/packages/kernel/test/insert/step3-5/q104.test.ts tree/plat/packages/kernel/test/insert/step3-5/q104.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/q104.test.ts	2026-12-23 05:09:23.566888776 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/q104.test.ts	2026-12-22 20:47:03.000000000 +0000
+@@ -238,15 +238,15 @@
+ 
+   // Q58's partner (seed 20261011 draw 1 524, 0-based): kerb(F)'s dry-run lays a part from (3 044, 3 977) on way:0's
+   // centreline, 22.5 cm below the frame y = 4 000 — the same class at the kerb's read (UNLAID_DEEP, insertChain's 'no
+-  // route'): no seat on F's boundary within the bound of that point.
+-  it('Q58\'s partner, seed 20261011 draw 1 524: no seat on F = 1\'s boundary within the bound of (3 044, 3 977) — kerb(F) refused UNLAID_DEEP, nothing written', () => {
++  // route'): no seat on F's boundary within the bound of that point. Refused through round S16; round S18's gate route
++  // lays the part in bound, off F's boundary, and the kerb reads.
++  it('Q58\'s partner, seed 20261011 draw 1 524: no seat on F = 1\'s boundary within the bound of (3 044, 3 977) — kerb(F), refused UNLAID_DEEP before round S18, reads its bands; the arena as it was', () => {
+     const n = network(chords([[10_550, 7964, 3, [75, 14], 'square'], [9525, 7966, 595, [580, 270], 'square'], [14_872, 8030, 26, [549, 567], 'square']]));
+     expect(seatsNear(n.p, 1, { x: 3044, y: 3977 })).toEqual({ seats: [], vertices: [] });
+     const ws = widthsOf(n.table);
+     const b0 = state(n.p);
+     const k = readIn(n.p, 1, (o) => readKerb(o, 1, ws));
+-    expect(k.ok).toBe(false);
+-    if (!k.ok) expect(k.detail).toBe(UNLAID_DEEP);
++    expect(k.ok, k.ok ? '' : `${k.code} ${k.detail}`).toBe(true);
+     expect(state(n.p)).toBe(b0);
+   });
+ 
+diff -ru base/plat/packages/kernel/test/insert/step3-5/reentry.test.ts tree/plat/packages/kernel/test/insert/step3-5/reentry.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/reentry.test.ts	2026-12-23 05:09:23.566902620 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/reentry.test.ts	2026-12-22 21:15:38.000000000 +0000
+@@ -290,7 +290,7 @@
+ // Cut back onto X, the chain does not route; onto W, it does: the corner's point lands on W (W_ATTRACTED at V's input
+ // point) and the chain commits A – W – B, a simple path, under `invisible` and under a `way` key through M0-a-06's
+ // transaction (kernel and kernel-tiny alike). Red under FAR1 (the far tier cut to its nearest candidate). FAR2 (cut to
+-// two) holds these two and survives: no case of the regenerated family routes through a third far candidate (stated).
++// two) holds these two; the pin after them is its own (round S18).
+ interface FarCase {
+   readonly seed: number;
+   readonly ways: readonly (readonly (readonly [number, number])[])[];
+@@ -353,6 +353,43 @@
+   }
+ });
+ 
++// FAR2 (round S18, LINE 5): a cut back that routes through the THIRD candidate of the far tier — the nearest two route
++// nothing — so the tier cut to two (`.slice(0, 2)`) moves the outcome: round S15 stated FAR2 a survivor, no case of
++// family T routing through a third. Found by a search over fans of small angles and strips (the notes' 'Hardening round
++// S18', case 20 379 of its family). Seven ways and lines near (1 900, 2 250), then A (2 014, 2 256) → V (1 845, 2 242) →
++// B (1 944, 2 309): the second arm re-enters the first; the corner's point lands on (1 904, 2 253), 60.0 cm off, a simple
++// path. Under FAR2 the pass refuses and the chain is routed as before, with a branch.
++describe('FAR2 (round S18): the cut back\'s far tier tries a third candidate where the nearest two route nothing', () => {
++  const standing: readonly (readonly (readonly [number, number])[])[] = [
++    [[2018, 1910], [1857, 2396]], [[1953, 2119], [1646, 2801]], [[2036, 1946], [1522, 2885]], [[1808, 2068], [1876, 2468]], [[1839, 2179], [1870, 2653]], [[1817, 2180], [1825, 2590]],
++    [[1936, 2087], [1969, 2044], [2250, 2018], [1978, 2323]],
++  ];
++  const chain: readonly (readonly [number, number])[] = [[2014, 2256], [1845, 2242], [1944, 2309]];
++  const arena = (): Plat => {
++    const p = framed(4000);
++    standing.forEach((e, i) => expect(ins(tx(p, 0), e, [{ role: 'invisible', entity: `s:${i}` }]).ok).toBe(true));
++    return p;
++  };
++  it('under `invisible`: commits with the corner on (1 904, 2 253), a simple path', () => {
++    const p = arena();
++    const r = ins(tx(p, 0), chain, [{ role: 'invisible', entity: 'c1' }]);
++    expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
++    if (!r.ok) return;
++    expect(r.value.placed.map((u) => at(p, u))).toEqual(['2027,2268', '1904,2253', '1944,2309']);
++    expect(Math.hypot(1904 - 1845, 2253 - 2242)).toBeCloseTo(60.0, 1);
++    expect(simpleOpen(rowDegrees(p, 'invisible/c1'))).toBe(true);
++    expect(allProblems(p)).toEqual([]);
++    expect(dissolvableProblems(p)).toEqual([]);
++  });
++  it('under a `way` key through M0-a-06\'s transaction: the batch commits, the key a simple run', () => {
++    const p = arena();
++    const r = throughTx(p, 0, chain, 'mandatory', false);
++    expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
++    expect(simpleOpen(rowDegrees(p, 'way/way:c1'))).toBe(true);
++    expect(allProblems(p)).toEqual([]);
++  });
++});
++
+ // Form (1′), kept (C-0456): a corner beyond the corner bound of every vertex of the path it re-enters — W 80 cm from the
+ // corner of a narrow V (arms at ±14°, both passing 19.4 cm from W). A cut back there would move the corner beyond the
+ // fidelity bound; keeping the corner (the segment routed with the path left out of step 3) measured a census rise at
+Only in tree/plat/packages/kernel/test/insert/step3-5/register: s18-gates.json
+diff -ru base/plat/packages/kernel/test/insert/step3-5/router.test.ts tree/plat/packages/kernel/test/insert/step3-5/router.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/router.test.ts	2026-12-23 05:09:32.027339970 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/router.test.ts	2026-12-23 01:49:32.000000000 +0000
+@@ -25,8 +25,9 @@
+ import type { ArenaSpec } from '../step1-2/support.js';
+ import { capPer1e4, countedRefusal, FUZZ_PARAMS, MEASURED_COUNT, MEASURED_PER_1E4, poissonCap, refusalCap } from './caps.js';
+ import { FIDELITY_CM, fidelityProblems } from './fidelity.js';
+-import { noSeat, noSeatS, seatsOf } from './noseat.js';
++import { noSeat, seatsOf } from './noseat.js';
+ import { allProblems, contentPrint, dissolvableProblems, edgeRows, framed, indexed, ins, liveEdges, pt, segDist, TIMEOUT, tx, wideArena } from './support.js';
++import { walkProblems } from './walk.js';
+ 
+ // ---- the fixtures and helpers the readings share --------------------------------------------------------------------
+ 
+@@ -349,6 +350,29 @@
+   }
+ });
+ 
++// Round S18 (LINE 7 (a), N-s16c-2: mutant E-TIES-Y, the list's y key alone descending, survived the pair above, which
++// shares y). The same arena turned a quarter — (x, y) → (y, x) — so V1 (2 052, 1 055) and V2 (2 052, 1 145) stand at one
++// distance from the chain point (2 012, 1 100) and differ in y alone: V1 first.
++describe('LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y)', () => {
++  const want: [number, [number, number]][] = [[0, [2025, 1100]], [1, [2052, 1055]], [2, [2052, 1145]]];
++  for (const [k, xy] of want) {
++    it(`landing ${k} of the list: (${xy[0]}, ${xy[1]})`, () => {
++      const p = indexed({
++        vertices: [[0, 0, 0], [4000, 0, 0], [4000, 4000, 0], [0, 4000, 0], [2000, 1000, 0], [2000, 1200, 0], [1960, 1400, 0], [2052, 1055, 0], [2052, 1145, 0], [2400, 1055, 0], [2400, 1145, 0]],
++        edges: [[0, 1, 0], [1, 2, 0], [2, 3, 0], [3, 0, 0], [4, 5, 0], [4, 6, 0], [7, 9, 0], [8, 10, 0]],
++      }).plat;
++      expect(allProblems(p)).toEqual([]);
++      expect(d2(pt(2052, 1055), pt(2012, 1100))).toBe(d2(pt(2052, 1145), pt(2012, 1100)));
++      const { ctx, pick } = fifthCtx(p, k);
++      const l = land(ctx, pt(2012, 1100), -1, null, null);
++      expect(l.ok).toBe(true);
++      if (!l.ok) return;
++      expect(pick.count).toBe(3);
++      expect(at(p, l.value.vertex)).toEqual(xy);
++    });
++  }
++});
++
+ // ---- the endpoint route and the stretch walk (C-0202) -------------------------------------------------------------------
+ //
+ // M0-a-05 fix round S1: the session's ruling N-37 (J186; C-0202). The placement rule's clearance test (iii) exempts the
+@@ -895,17 +919,20 @@
+   // the edge (978, 900)–(978, 1 100), not joined to it. A chain whose end lands on the edge (1 000, 1 000)–(3 000, 1 000)
+   // by a split at (2 000, 1 000) makes (1 000, 1 000) a neighbour of a new vertex, so the op's final clearance check,
+   // round everything it wrote, reads the old breach: the S1 – S3 op threw there (as N-43 A's s160 did on the arena s157
+-  // had broken); now it refuses E_INVARIANT and writes nothing.
++  // had broken); now it refuses E_INVARIANT and writes nothing. Four more edges, 41 – 51 cm apart on both sides and with
++  // the same breach at their ends, leave the chain no other landing within the bound (round S18: the gate route lands an
++  // end wherever one stands), so the breach is what every pass meets.
+   it('the final clearance check: a breach round the chain\'s writes refuses the op E_INVARIANT with the check\'s message', () => {
+-    const b = indexed(square([[1000, 1000, 0], [3000, 1000, 0], [978, 900, 0], [978, 1100, 0]], [[4, 5, 0], [6, 7, 0]]));
++    const rows = [910, 951, 1000, 1049, 1090];
++    const b = indexed(square([...rows.flatMap((y): [number, number, Level][] => [[1000, y, 0], [3000, y, 0]]), [978, 700, 0], [978, 1300, 0]], [...rows.map((_, i): [number, number, Level] => [4 + 2 * i, 5 + 2 * i, 0]), [14, 15, 0]]));
+     const p = b.plat;
+     expect(allProblems(p).some((s) => s.includes('(1000, 1000)'))).toBe(true);
+     const before = contentPrint(p);
+-    const r = ins(tx(p, 0), [[2000, 2000], [2000, 1010]], [{ role: 'way', entity: 'way:x' }]);
++    const r = ins(tx(p, 0), [[2500, 1010], [2000, 1010]], [{ role: 'way', entity: 'way:x' }]);
+     expect(r.ok).toBe(false);
+     if (r.ok) return;
+     expect(r.code).toBe('E_INVARIANT');
+-    expect(r.detail).toMatch(/^insert: the vertex \(1000, 1000\) stands within minEdge of the edge \(978, (900|1100)\)–\(978, (900|1100)\)$/);
++    expect(r.detail).toMatch(/^insert: the vertex \(1000, 1000\) stands within minEdge of the edge \(978, (700|1300)\)–\(978, (700|1300)\)$/);
+     expect(contentPrint(p)).toBe(before);
+   });
+ 
+@@ -1314,36 +1341,45 @@
+ 
+ // Round S15 (LINES 3 – 5; J697 (4)): the router's set — CITY 73, 243, 310, 751, 999; relief-60 183 in both
+ // configurations; relief-3000 77; the flat outlines 3, 8, 9, 10, 11, 16 at 180 m — each input's overlay union captured
+-// as the base inserts it (register/s15-routerset.json, its source names the probe). The fifth pass does not commit any of
+-// them: each refused chain stays refused with the base's exact detail, writing nothing — pinned refused and REPORTED to
+-// the session (the notes' 'Hardening round S15'), never carried; e-04's buffer rung carries every one of them.
+-describe('S15: the router\'s set (register/s15-routerset.json) — each overlay chain the base refused stays refused with the base\'s exact detail, writing nothing (J697 (4): REPORTED)', () => {
++// as the base inserts it (register/s15-routerset.json, its source names the probe). S14's fifth pass committed none of
++// them. Round S18's gate route commits seven (GATED: 310, 751, flat 3, 8, 10, 11, 16), each judged whole; the seven others
++// stay refused with the base's exact detail, writing nothing: 999 and relief-60 183 ×2 provably unroutable (the band
++// certificate, certificate.test.ts), 73, 243, relief-3000 77 and flat 9 open.
++const GATED: ReadonlySet<string> = new Set(['integrated-310', 'integrated-751', 'flat-3', 'flat-8', 'flat-10', 'flat-11', 'flat-16']);
++describe('S15: the router\'s set (register/s15-routerset.json) — the seven inputs round S18\'s gate route commits, judged; the seven others refused with the base\'s exact detail, writing nothing', () => {
+   it('the register holds the set: 73, 243, 310, 751, 999, relief-60 183 ×2, relief-3000 77, the six flat outlines', () => {
+     expect(ROUTER_SET.map((c) => c.id)).toEqual(['integrated-73', 'integrated-243', 'integrated-310', 'integrated-751', 'integrated-999', 'site-relief-60-default-183', 'site-relief-60-coarse-183', 'site-relief-3000-default-77', 'flat-3', 'flat-8', 'flat-9', 'flat-10', 'flat-11', 'flat-16']);
+   });
+   for (const c of ROUTER_SET) {
+-    it(`${c.id} (${c.run}): class ${c.class}, refused as on the base`, () => {
++    it(`${c.id} (${c.run}): class ${c.class}, ${GATED.has(c.id) ? 'committed by the gate route' : 'refused as on the base'}`, () => {
+       const p = wideArena(c.gridCellCm);
+       const t = tx(p, 0);
+       expect(ins(t, c.frame, [{ role: 'invisible', entity: 'arr:frame' }], 'mandatory', { closed: true }).ok).toBe(true);
+       c.segments.forEach((seg, i) => {
+         const before = contentPrint(p);
++        // The residual certificate of round S15 (noseat.ts, test-side): noSeat at the input segment's two points — FALSE on
++        // every case (each has a seat, a free spot or a vertex within the bound). Its segment form, noSeatS, read TRUE on
++        // integrated-751 and flat-16, both of which route (the end lands on the near side of the run "every in-bound route
++        // must cross"): withdrawn in round S18, the band certificate in its place (certificate.ts).
++        if (i === c.segments.length - 1) for (const q of seg) expect(noSeat(p, 0, { x: q[0], y: q[1] }), `${c.id} noSeat at (${q[0]}, ${q[1]})`).toBe(false);
+         const r = ins(t, seg, [{ role: 'invisible', entity: `arr:s${i}` }]);
+         if (i < c.segments.length - 1) {
+           if (!r.ok) expect(`${r.code} ${r.detail}`).toBe('E_DEGENERATE empty');
+           return;
+         }
++        if (GATED.has(c.id)) {
++          expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
++          if (!r.ok) return;
++          expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.placed, `arr:s${i}`)).toEqual([]);
++          expect(walkProblems(p, 0, 'mandatory', seg, {}, r.value.placed, `arr:s${i}`)).toEqual([]);
++          expect(dissolvableProblems(p)).toEqual([]);
++          return;
++        }
+         expect(r.ok).toBe(false);
+         if (r.ok) return;
+         expect(`${r.code} ${r.detail}`).toBe(c.refused);
+         expect(r.detail).toContain(`class ${c.class} (notBuilt #2, M4)`);
+         expect(contentPrint(p)).toBe(before);
+-        // The residual certificates (noseat.ts, test-side): noSeat at the input segment's two points — FALSE on every
+-        // case (each has a seat, a free spot or a vertex within the bound); noSeatS of the input segment — TRUE on
+-        // integrated-751 (S) and flat-16 (E) only (one / three crossed runs, each spanning the bound region, no seat on
+-        // them within it, no route vertex within it), FALSE elsewhere (round S15's measure, LINES 2 – 3).
+-        for (const q of seg) expect(noSeat(p, 0, { x: q[0], y: q[1] }), `${c.id} noSeat at (${q[0]}, ${q[1]})`).toBe(false);
+-        expect(noSeatS(p, 0, { x: seg[0][0], y: seg[0][1] }, { x: seg[1][0], y: seg[1][1] }), `${c.id} noSeatS`).toBe(NOSEAT_S.has(c.id));
+       });
+       expect(allProblems(p)).toEqual([]);
+     }, TIMEOUT);
+@@ -1358,14 +1394,35 @@
+     expect(seatsOf(p, 0, { x: 2000, y: 2010 }, 2 * FIDELITY_SQ).seats.length).toBeGreaterThan(s.seats.length);
+   });
+ });
+-/** Round S15's measure: the router-set cases noSeatS certifies (LINE 3's certificate; the notes' 'Hardening round S15'). */
+-const NOSEAT_S: ReadonlySet<string> = new Set(['integrated-751', 'flat-16']);
+ 
+-describe('N-44 (4): S5\'s residual register (register/s5-register.json) — one case per remaining cause class, each refused E_INVARIANT, writing nothing', () => {
++/** Is the last chain of a replayed case, committed by round S18's gate route, a simple walk with no dissolvable vertex left (`replay` judges the bound and the arena)? */
++function judgeGated(c: FuzzCase, p: Plat, r: ReturnType<typeof ins>, role = 'way'): void {
++  expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
++  if (!r.ok) return;
++  const k = c.log[c.log.length - 1];
++  expect(dissolvableProblems(p)).toEqual([]);
++  expect(walkProblems(p, k.level, k.cls, k.points, { closed: k.closed, ...(k.pinned === undefined ? {} : { pinned: k.pinned }) }, r.value.placed, k.entity), role).toEqual([]);
++}
++
++/** The cases of S5's and S6's residual registers round S18's gate route commits (seed/family/case); every other stays refused. */
++const GATED_RESIDUAL: ReadonlySet<string> = new Set(['51961/random/6288', '-33166/random/3615', '5309/random/7977', '5501/constructive/4581', '5701/mandatory/4115']);
++/** … and those with a point farther than the bound outside every L0 face, refused E_LEVEL since round S18 (LINE 2). */
++const OUTSIDE_RESIDUAL: ReadonlySet<string> = new Set(['-41231/mandatory/5762', '-6007/random/2007']);
++
++describe('N-44 (4): S5\'s residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route', () => {
+   for (const c of RESIDUAL) {
+     it(`${c.class}: ${c.family}${c.seed === undefined ? '' : ` seed ${c.seed} case ${c.case}`} — ${c.detail.slice(0, 60)}…`, () => {
+       if (c.log !== undefined) {
+-        const { r } = replay({ seed: c.seed ?? '', family: c.family, case: c.case ?? 0, log: c.log });
++        const k = { seed: c.seed ?? '', family: c.family, case: c.case ?? 0, log: c.log };
++        const { p, r } = replay(k);
++        if (GATED_RESIDUAL.has(`${k.seed}/${k.family}/${k.case}`)) {
++          judgeGated(k, p, r);
++          return;
++        }
++        if (OUTSIDE_RESIDUAL.has(`${k.seed}/${k.family}/${k.case}`)) {
++          expect(r.ok ? 'ok' : r.code).toBe('E_LEVEL');
++          return;
++        }
+         expect(r.ok).toBe(false);
+         if (r.ok) return;
+         expect(r.code).toBe('E_INVARIANT');
+@@ -1456,13 +1513,22 @@
+   }
+ });
+ 
+-describe('N-44 (4): S6\'s register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted', () => {
++describe('N-44 (4): S6\'s register of the optional N-43 class (register/s6-register.json) — each refused E_BELOW_MIN_EDGE for the bound, cleanly, and counted, or since round S18 committed by the gate route', () => {
+   for (const c of REGISTER) {
+     it(`${c.family} seed ${c.seed} case ${c.case}: ${(c.detail ?? '').slice(0, 70)}…`, () => {
+       const { p, r, before } = replay(c, 'way');
++      expect(c.log[c.log.length - 1].cls).toBe('optional');
++      if (GATED_RESIDUAL.has(`${c.seed}/${c.family}/${c.case}`)) {
++        judgeGated(c, p, r);
++        return;
++      }
++      if (OUTSIDE_RESIDUAL.has(`${c.seed}/${c.family}/${c.case}`)) {
++        expect(r.ok ? 'ok' : r.code).toBe('E_LEVEL');
++        expect(contentPrint(p)).toBe(before);
++        return;
++      }
+       expect(r.ok).toBe(false);
+       if (r.ok) return;
+-      expect(c.log[c.log.length - 1].cls).toBe('optional');
+       expect([r.code, r.detail]).toEqual([c.code, c.detail]);
+       expect(countedRefusal(r.code, r.detail)).toBe(true);
+       expect(contentPrint(p)).toBe(before);
+@@ -1529,27 +1595,29 @@
+     expect(poissonCap(10)).toBe(21);
+   });
+ 
+-  it('N-46 (4)\'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S14\'s measure, C-0527; S9\'s, C-0423, and S12\'s, C-0456, before it): 4.27 (random), 1.90 (constructive), 2.22 (mandatory-only), 0.13 (fidelity)', () => {
++  it('N-46 (4)\'s cap per 10⁴ is the measured rate plus 3 · √count on the 31 seeds (S18\'s measure, C-0530; S14\'s, C-0527, before it): 2.84 (random), 0.99 (constructive), 1.33 (mandatory-only), 0 (fidelity)', () => {
+     const fams = ['random', 'constructive', 'mandatory', 'fidelity'] as const;
+-    expect(fams.map((f) => Math.round(capPer1e4(f) * 100) / 100)).toEqual([4.27, 1.9, 2.22, 0.13]);
++    expect(fams.map((f) => Math.round(capPer1e4(f) * 100) / 100)).toEqual([2.84, 0.99, 1.33, 0]);
+     for (const f of fams) expect(MEASURED_PER_1E4[f]).toBe(MEASURED_COUNT[f] / 31);
+   });
+ 
+-  it('the caps at the PR size are 12 (random), 7 (constructive), 8 (mandatory-only) and 2 (the fidelity property), each above the most any of the 31 measured seeds refused (8, 3, 4, 1); 3, 2, 3 and 1 at 10³; 492, 234, 269 and 25 nightly (round S14\'s measure, C-0527)', () => {
++  it('the caps at the PR size are 9 (random), 5 (constructive), 6 (mandatory-only) and 1 (the fidelity property), each above the most any of the 31 measured seeds refused (6, 2, 3, 0); 3, 2, 2 and 1 at 10³; 337, 131, 170 and 1 nightly (round S18\'s measure, C-0530)', () => {
+     const fams = ['random', 'constructive', 'mandatory', 'fidelity'] as const;
+-    expect(fams.map((f) => refusalCap(f, 10_000))).toEqual([12, 7, 8, 2]);
+-    expect(fams.map((f) => refusalCap(f, 1_000))).toEqual([3, 2, 3, 1]);
+-    expect(fams.map((f) => refusalCap(f, 1_000_000))).toEqual([492, 234, 269, 25]);
+-    const most = [8, 3, 4, 1];
++    expect(fams.map((f) => refusalCap(f, 10_000))).toEqual([9, 5, 6, 1]);
++    expect(fams.map((f) => refusalCap(f, 1_000))).toEqual([3, 2, 2, 1]);
++    expect(fams.map((f) => refusalCap(f, 1_000_000))).toEqual([337, 131, 170, 1]);
++    const most = [6, 2, 3, 0];
+     // J207's ratchet: S9's counts never rise over S6's (C-0221: 107, 46, 49, 3), nor S12's over S9's (C-0423: 103, 45,
+     // 49, 3; C-0456 lowered the constructive family's).
+     // Round S14's ratchet (C-0527): the fifth pass lowered seven cells, none rose — 103 → 102, 43 → 40, 49 → 48, 3 → 1.
+-    expect(fams.map((f) => MEASURED_COUNT[f])).toEqual([102, 40, 48, 1]);
++    // Round S18's (C-0530): the gate route and E_LEVEL's place lowered every family, no cell rose — 64, 18, 26, 0.
++    expect(fams.map((f) => MEASURED_COUNT[f])).toEqual([64, 18, 26, 0]);
++    fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([102, 40, 48, 1][i]));
+     fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([103, 43, 49, 3][i]));
+     fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([107, 46, 49, 3][i]));
+     fams.forEach((f, i) => expect(MEASURED_COUNT[f]).toBeLessThanOrEqual([103, 45, 49, 3][i]));
+     fams.forEach((f, i) => expect(refusalCap(f, 10_000)).toBeGreaterThan(most[i]));
+-    // The target stays 1 per 10⁴ (KI-1): every measured mean is above it, none is below 0.
+-    for (const f of fams) expect(MEASURED_PER_1E4[f]).toBeGreaterThan(0);
++    // The target of N-44 (3), 1 per 10⁴: met by every family but the random one.
++    expect(fams.filter((f) => MEASURED_PER_1E4[f] > 1)).toEqual(['random']);
+   });
+ });
+diff -ru base/plat/packages/kernel/test/insert/step3-5/sliver.test.ts tree/plat/packages/kernel/test/insert/step3-5/sliver.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/sliver.test.ts	2026-12-23 05:09:23.567137404 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/sliver.test.ts	2026-12-22 20:49:26.000000000 +0000
+@@ -151,6 +151,40 @@
+     expect(chainJournal(t).faces[1].created).toEqual([]);
+     expect(chainJournal(t).faces[2].created).toEqual([]);
+   });
++
++  /**
++   * `recordUnder`'s own reach (round S18, LINE 7 (d); N-s16c-6, mutant MK-2: that box alone at 1 cm): the same lost
++   * eastern record, the L2 edge now an antenna from (4 000, 1 000) whose tip (2 003, 1 000) stands 3 cm short of the
++   * western record's route x = 2 000. The box round the new edge meets that record only within `WALK_REACH_CM` of it, and
++   * the re-walk refuses as above; at 1 cm it is missed and a phantom L1 record is materialised from the frame face.
++   */
++  it('the record under the coarser face stands 3 cm past the new edge: E_INVARIANT, the text pinned, nothing written (MK-2)', () => {
++    const b = indexed({
++      vertices: [
++        [0, 0, 0], [4000, 0, 0], [4000, 4000, 0], [0, 4000, 0],
++        [2000, 0, 1], [2000, 4000, 1], [2003, 1000, 2], [4000, 1000, 2],
++      ],
++      edges: [
++        [0, 4, 0], [4, 1, 0], [1, 7, 0], [7, 2, 0], [2, 5, 0], [5, 3, 0], [3, 0, 0],
++        [4, 5, 1],
++      ],
++    });
++    const p = b.plat;
++    const l1 = facesAt(p, 1 as Level);
++    expect(l1).toHaveLength(2);
++    const F1 = p.faces[1];
++    const west = l1.find((f) => faceWalk(p, 1, f)[0].some((g) => p.vertices.x[p.halfEdges.origin[g]] === 0)) as number;
++    const east = l1.find((f) => f !== west) as number;
++    F1.outer[east] = F1.outer[west];
++    const h = linkEdge(p, vertexAtPoint(p, 2003, 1000), vertexAtPoint(p, 4000, 1000), 2);
++    indexAdd(p, { kind: ITEM_EDGE, level: 2, slot: h >> 1 });
++    const before = contentPrint(p);
++    const t = insertTx(p, 2);
++    const r = rewalk(t, { pairs: [h >> 1] });
++    expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(`E_INVARIANT insert: the L1 record ${String(west)} lies under the L0 face 0 that a region of the L2 batch would be materialised from (§2.2 rule 2)`);
++    expect(contentPrint(p)).toBe(before);
++    expect(chainJournal(t).materialised).toEqual([]);
++  });
+ });
+ 
+ // N-s8-3 (the hardening round S9): the reach of the midpoint fallback (`holderAt`, a cycle of new edges alone). A
+diff -ru base/plat/packages/kernel/test/insert/step3-5/snapRound.test.ts tree/plat/packages/kernel/test/insert/step3-5/snapRound.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/snapRound.test.ts	2026-12-23 05:09:23.567148933 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/snapRound.test.ts	2026-12-22 21:21:18.000000000 +0000
+@@ -362,13 +362,15 @@
+       const s = ins(tx(p, 1), spinePts.map((q) => [q.x, q.y] as [number, number]), [{ role: 'way', entity: `way:spine${seed}` }]);
+       expect(s.ok).toBe(true);
+       if (!s.ok) continue;
+-      const X = p.vertices.x;
+-      const Y = p.vertices.y;
++      // The columns read at each access: the cuts' `ins` calls below may grow the vertex table, which replaces them
++      // (C-0286 (4); round S18, LINE 7 (c)).
++      const X = (v: number): number => p.vertices.x[v];
++      const Y = (v: number): number => p.vertices.y[v];
+       const spine = spineVertices(s.value.placed);
+-      const before = new Set<string>(spine.map((v) => `${X[v]},${Y[v]}`));
++      const before = new Set<string>(spine.map((v) => `${X(v)},${Y(v)}`));
+       const cum: number[] = [0];
+       for (let i = 1; i < spine.length; i++) {
+-        const d = Math.sqrt((X[spine[i]] - X[spine[i - 1]]) ** 2 + (Y[spine[i]] - Y[spine[i - 1]]) ** 2);
++        const d = Math.sqrt((X(spine[i]) - X(spine[i - 1])) ** 2 + (Y(spine[i]) - Y(spine[i - 1])) ** 2);
+         segs.push(d);
+         cum.push(cum[i - 1] + d);
+       }
+@@ -382,11 +384,11 @@
+         const a = spine[i - 1];
+         const b = spine[i];
+         const t = (at - cum[i - 1]) / (cum[i] - cum[i - 1]);
+-        const ex = X[a] + t * (X[b] - X[a]);
+-        const ey = Y[a] + t * (Y[b] - Y[a]);
++        const ex = X(a) + t * (X(b) - X(a));
++        const ey = Y(a) + t * (Y(b) - Y(a));
+         const len = cum[i] - cum[i - 1];
+-        const nx = (-(Y[b] - Y[a]) / len) * side;
+-        const ny = ((X[b] - X[a]) / len) * side;
++        const nx = (-(Y(b) - Y(a)) / len) * side;
++        const ny = ((X(b) - X(a)) / len) * side;
+         side = -side;
+         const c = ins(tx(p, 2), [[ex + 600 * nx + 37 * (rnd() - 0.5), ey + 600 * ny + 37 * (rnd() - 0.5)], [ex, ey]], [{ role: 'way', entity: `way:cut${seed}:${endpoints}` }]);
+         expect(c.ok).toBe(true);
+@@ -394,7 +396,7 @@
+         endpoints += 1;
+         const v = c.value.placed[1];
+         expect(isVertexLive(p, v)).toBe(true);
+-        if (before.has(`${X[v]},${Y[v]}`)) moves.push(Math.sqrt((X[v] - ex) ** 2 + (Y[v] - ey) ** 2));
++        if (before.has(`${X(v)},${Y(v)}`)) moves.push(Math.sqrt((X(v) - ex) ** 2 + (Y(v) - ey) ** 2));
+         shortest = Math.min(shortest, shortestAt(p, v));
+       }
+       expect(allProblems(p)).toEqual([]);
+diff -ru base/plat/packages/kernel/test/insert/step3-5/stretch.test.ts tree/plat/packages/kernel/test/insert/step3-5/stretch.test.ts
+--- base/plat/packages/kernel/test/insert/step3-5/stretch.test.ts	2026-12-23 05:09:23.567164270 +0000
++++ tree/plat/packages/kernel/test/insert/step3-5/stretch.test.ts	2026-12-22 21:24:20.000000000 +0000
+@@ -18,7 +18,7 @@
+ import { suiteEnv, suiteReport } from '../../../src/invariants/index.js';
+ import { tx as txn } from '../../../src/tx/index.js';
+ import { spec } from '../../tx/support.js';
+-import { allProblems, contentPrint, edgeRows, framed, halfEdgeBetween, indexed, ins, liveEdges, liveVertices, pt, rowTexts, tx, vertexAtPoint } from './support.js';
++import { allProblems, contentPrint, edgeRows, framed, generator, halfEdgeBetween, indexed, ins, intIn, liveEdges, liveVertices, pt, rowTexts, tx, vertexAtPoint } from './support.js';
+ 
+ /** How many live edges join the two lattice points (never more than one, §3.10). */
+ function edgesBetween(p: Plat, a: [number, number], b: [number, number]): number {
+@@ -646,3 +646,41 @@
+     expect(kindOf(attractStretch(ctxAt(p, r8(a)), a, b, new Set()))).toBe('none');
+   });
+ });
++
++// Round S18 (LINE 5, S-ANCH / S-PLAIN): r8's second reading was r8 anchored to the input segment with the bound's reach. In
++// the fifth pass step 3 passes over every contact beyond the bound of the input segment already (`beyondFifth`, at each of
++// `attractStretch`'s three contacts: a vertex, a stretch's join and leave, a contact point), and an anchor of that reach
++// makes the same test at the same three places, so the two readings were one and the anchored was removed. Held here: over
++// random arenas and segments, each with an input segment of its own, the anchor changes no answer in the fifth pass —
++// and does outside it, where nothing else reads the input segment (the control).
++describe('LINE 5 (round S18): in the fifth pass an anchor of the bound\'s reach changes no step-3 contact (r8 read once)', () => {
++  it('2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass', () => {
++    let contacts = 0;
++    let moved = 0;
++    for (let seed = 1; seed <= 40; seed++) {
++      const rnd = generator(seed * 7919);
++      const p = framed(4000);
++      const near = (): [number, number] => [intIn(rnd, 1500, 2500), intIn(rnd, 1500, 2500)];
++      for (let i = 0; i < 8; i++) ins(tx(p, 0), [near(), near()], [{ role: 'invisible', entity: `arr:s${i}` }]);
++      const vs = liveVertices(p).filter((v) => p.vertices.x[v] > 0 && p.vertices.x[v] < 4000);
++      for (let k = 0; k < 50; k++) {
++        const a = vs[intIn(rnd, 0, vs.length - 1)];
++        const b = vs[intIn(rnd, 0, vs.length - 1)];
++        if (a === b) continue;
++        const t = tx(p, 0);
++        const off = (v: VertexId): { x: number; y: number } => ({ x: p.vertices.x[v] + intIn(rnd, -70, 70), y: p.vertices.y[v] + intIn(rnd, -70, 70) });
++        const seg = { a: lattice(off(a).x, off(a).y), b: lattice(off(b).x, off(b).y) };
++        const c: ChainCtx = { tx: t, p, n: 0, cls: 'mandatory', rows: [], warnings: [], journal: chainJournal(t), pairsFrom: 0, txPairsFrom: 0, maxPass: 0, strict: false, undo: [] };
++        const answer = (over: Partial<ChainCtx>): string => JSON.stringify(attractStretch({ ...c, ...over }, a, b, new Set()));
++        const anchor = { ...seg, reach: Math.sqrt(FIDELITY_SQ) };
++        const plain = answer({ fifth: { ...seg } });
++        expect(answer({ fifth: { ...seg }, anchor })).toBe(plain);
++        if (plain !== answer({ fifth: null })) moved += 1;
++        if (!plain.includes('null')) contacts += 1;
++        expect(answer({ anchor })).toBe(plain);
++      }
++    }
++    expect(contacts).toBeGreaterThan(200);
++    expect(moved).toBeGreaterThan(20);
++  });
++});
+Only in tree/plat/packages/kernel/test/insert/step3-5: walk.ts

@@ -1,0 +1,5 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/src/insert/insertChain.ts
+1752c1752
+<           const breach = wholeBreach(ctx, from, [va, vb]);
+---
+>           const breach = null as ClearanceBreach | null;

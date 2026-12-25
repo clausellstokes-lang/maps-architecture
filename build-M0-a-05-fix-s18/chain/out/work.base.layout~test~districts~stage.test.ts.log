@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1607870411 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1607870411 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/districts/stage.test.ts (28 tests) 5497ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 1700ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 447ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 542ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 344ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 337ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 401ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 311ms
+   ✓ a bare runS6 signs the perimeter’s buffer rung on its result (Q143 / N-s4c-3; the session’s ruling R11; C-0471) (2)
+     ✓ on the buffer rung the bare result carries W_PERIMETER_BUFFER once; on the overlay it carries none 362ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  22:12:13
+   Duration  8.25s (tests 68%, transform 27%, import 5%)
+
+  Transform  |layout| transforming modules took 2.23s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~districts~stage.test.ts.json

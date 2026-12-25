@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 992599104 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=992599104 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/router.test.ts (127 tests | 2 failed) 14023ms
+   ❯ LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) (3)
+     × landing 1 of the list: (2052, 1055) 44ms
+     × landing 2 of the list: (2052, 1145) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) > landing 1 of the list: (2052, 1055)
+AssertionError: expected [ 2052, 1145 ] to deeply equal [ 2052, 1055 ]
+
+- Expected
++ Received
+
+  [
+    2052,
+-   1055,
++   1145,
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:371:37
+    369|       if (!l.ok) return;
+    370|       expect(pick.count).toBe(3);
+    371|       expect(at(p, l.value.vertex)).toEqual(xy);
+       |                                     ^
+    372|     });
+    373|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 7 (a) (round S18): a tie at one distance and different y — y ascending decides (E-TIES-Y) > landing 2 of the list: (2052, 1145)
+AssertionError: expected [ 2052, 1055 ] to deeply equal [ 2052, 1145 ]
+
+- Expected
++ Received
+
+  [
+    2052,
+-   1145,
++   1055,
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:371:37
+    369|       if (!l.ok) return;
+    370|       expect(pick.count).toBe(3);
+    371|       expect(at(p, l.value.vertex)).toEqual(xy);
+       |                                     ^
+    372|     });
+    373|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 125 passed (127)
+   Start at  21:54:59
+   Duration  15.98s (tests 89%, transform 10%, import 2%)
+

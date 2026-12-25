@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 158085823 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=158085823 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/backbone/spines.test.ts (12 tests) 13079ms
+   ✓ the attach end: a spur past the attach point is cut (Q52 A on the small flat frame) (4)
+     ✓ 4078456246: S4 commits, every way one simple path, the spur's node not on the committed course 790ms
+     ✓ 1104735897: S4 commits, every way one simple path, the spur's node not on the committed course 432ms
+     ✓ 2787492733: S4 commits, every way one simple path, the spur's node not on the committed course 430ms
+     ✓ 1625622056: S4 commits, every way one simple path, the spur's node not on the committed course 346ms
+   ✓ the gate end: a corridor node beyond the committed wall is dropped (Q52 A on EP-20's frame) (3)
+     ✓ 1334794515: S4 commits, every way one simple path, each inward part's points inside the wall 630ms
+     ✓ 3068986432: S4 commits, every way one simple path, each inward part's points inside the wall 601ms
+     ✓ 3296267945: S4 commits, every way one simple path, each inward part's points inside the wall 505ms
+   ✓ the gate end's hold never lays a way along the wall uncounted (c-03 S4; C-0236 (9)) (5)
+     ✓ small river 9: the join along the spike is refused, the part kept as given — no way on the wall, the part counted 3396ms
+     ✓ small river 1192931101: a join crossing the wall elsewhere is refused, the part kept as given and counted 2281ms
+     ✓ EP-20 3068986432: the outward way the insertion lays along the wall is read from the arena and counted 534ms
+     ✓ small river 36: a way laid along the wall against its direction is counted from the arena 2453ms
+     ✓ EP-20 121: a way laid along the wall against its direction is counted from the arena 674ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:02:57
+   Duration  16.21s (tests 81%, transform 16%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~backbone~spines.test.ts.json

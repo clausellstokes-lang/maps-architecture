@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2132031777 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2132031777 draws the same cases (Q96, C-0057)
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1473ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  23:37:10
+   Duration  3.10s (tests 49%, transform 42%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.site~test~water~slow-rings.test.ts.json

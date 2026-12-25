@@ -1,0 +1,7 @@
+{"file":"router.test.ts","judged":113,"grouped":3,"oldRed":0,"newRed":0,"changed":[]}
+{"file":"q104.test.ts","judged":1,"grouped":0,"oldRed":0,"newRed":0,"changed":[]}
+{"file":"bfuzz.test.ts","judged":70679,"grouped":1865,"oldRed":0,"newRed":0,"changed":[]}
+{"file":"fidelity.test.ts","judged":59063,"grouped":8,"oldRed":0,"newRed":0,"changed":[]}
+{"file":"lifecycle.test.ts","judged":14,"grouped":2,"oldRed":0,"newRed":0,"changed":[]}
+{"file":"register.test.ts","judged":305,"grouped":0,"oldRed":0,"newRed":0,"changed":[]}
+{"file":"promote.test.ts","judged":4,"grouped":0,"oldRed":0,"newRed":0,"changed":[]}

@@ -1,0 +1,150 @@
+C-SPLIT in /home/user/maps-scratch/waves/check-M0-a-05/s18/m0
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat
+
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (23 tests | 6 failed) 9122ms
+   ❯ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off 233ms
+     × T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 279ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1034ms
+     ✓ 7507/fidelity/837/arr:s4: connected before the gate route commits it 78ms
+     ✓ flat-11: connected before the gate route commits it 129ms
+     ✓ trio-classC-capture: connected before the gate route commits it 208ms
+     ✓ q211-capture: connected before the gate route commits it 13ms
+     ✓ integrated-751: connected before the gate route commits it 133ms
+     ✓ flat-16: connected before the gate route commits it 165ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 271ms
+     ✓ flat-10: connected before the gate route commits it 113ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1647ms
+     ✓ -6803/constructive/1466/way:5: connected before the gate route commits it 67ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1153ms
+     ✓ 7507/constructive/6368/way:0: connected before the gate route commits it 137ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1201ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1537ms
+   ❯ LINE 3 (round S18): what the certificate leaves open (1)
+     × a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 58ms
+   ❯ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected) 197ms
+     × -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 182ms
+     × integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 33ms
+     × site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 133ms
+     × site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 115ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off
+AssertionError: expected null not to be null
+ ❯ test/insert/step3-5/certificate.test.ts:54:33
+     52|     it(`${name}: connected, and the chain commits, judged; cut with th…
+     53|       expect(cutOf(c)).toBeNull();
+     54|       expect(cutOf(c, off)).not.toBeNull();
+       |                                 ^
+     55|       const p = c.arena();
+     56|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate leaves open > a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut)
+AssertionError: expected null not to be null
+ ❯ test/insert/step3-5/certificate.test.ts:83:77
+     81|     const chain = [[1889, 2292], [2216, 1404]] as const;
+     82|     expect(certifyChain(p, 0, 'mandatory', chain, {})).toBeNull();
+     83|     expect(certifyChain(p, 0, 'mandatory', chain, {}, { leak: false })…
+       |                                                                             ^
+     84|     const r = ins(tx(p, 0), chain, [{ role: 'way', entity: 'way:c' }]);
+     85|     expect(r.ok ? 'ok' : countedRefusal(r.code, r.detail)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound
+AssertionError: expected undefined to deeply equal [ [ 1484, 2425 ], [ 2041, 597 ] ]
+
+- Expected:
+[
+  [
+    1484,
+    2425,
+  ],
+  [
+    2041,
+    597,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:113:28
+    111|       const { p, last } = standing(c);
+    112|       const cut = certifyChain(p, last.level, last.cls, last.points, o…
+    113|       expect(cut?.segment).toEqual(segment);
+       |                            ^
+    114|       expect(cut?.walls).toContain(wall);
+    115|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound
+AssertionError: expected undefined to deeply equal [ Array(2) ]
+
+- Expected:
+[
+  [
+    -80536,
+    37333,
+  ],
+  [
+    -80509,
+    37588,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:113:28
+    111|       const { p, last } = standing(c);
+    112|       const cut = certifyChain(p, last.level, last.cls, last.points, o…
+    113|       expect(cut?.segment).toEqual(segment);
+       |                            ^
+    114|       expect(cut?.walls).toContain(wall);
+    115|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound
+AssertionError: expected undefined to deeply equal [ [ 84990, 17737 ], [ 85629, 18941 ] ]
+
+- Expected:
+[
+  [
+    84990,
+    17737,
+  ],
+  [
+    85629,
+    18941,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:113:28
+    111|       const { p, last } = standing(c);
+    112|       const cut = certifyChain(p, last.level, last.cls, last.points, o…
+    113|       expect(cut?.segment).toEqual(segment);
+       |                            ^
+    114|       expect(cut?.walls).toContain(wall);
+    115|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 17 passed (23)
+   Start at  05:42:02
+   Duration  10.32s (tests 90%, transform 9%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/C-SPLIT.kernel.json

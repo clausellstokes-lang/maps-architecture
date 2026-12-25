@@ -1,0 +1,8 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/runner/constructive.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/runner/deferred.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/runner/judges.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/runner/ladders.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/runner/planted.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/runner/primitives.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/scaffold/smoke.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/scanner/scanner.test.ts

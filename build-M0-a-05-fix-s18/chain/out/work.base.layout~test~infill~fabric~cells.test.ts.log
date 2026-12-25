@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1294763117 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1294763117 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 1650ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 1602ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:18:21
+   Duration  3.97s (transform 48%, tests 43%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~infill~fabric~cells.test.ts.json

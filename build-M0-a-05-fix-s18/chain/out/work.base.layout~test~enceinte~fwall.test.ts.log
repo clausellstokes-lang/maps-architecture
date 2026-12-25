@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1220387316 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1220387316 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/fwall.test.ts (12 tests) 20073ms
+   ✓ F-WALL's trace rungs (C-0085) (8)
+     ✓ a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 1665ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 2051ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 4312ms
+     ✓ a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 6895ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1013ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 4006ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:15:31
+   Duration  22.76s (tests 89%, transform 10%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~enceinte~fwall.test.ts.json

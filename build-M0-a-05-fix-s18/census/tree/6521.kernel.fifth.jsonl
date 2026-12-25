@@ -1,0 +1,3 @@
+{"n":7,"cls":"mandatory","code":"ok","work":41119,"fifth":1,"fifthOk":1,"spend":22125,"gates":8,"gateOk":7,"gateSpend":11256,"gateWorst":9156}
+{"n":6,"cls":"mandatory","code":"E_INVARIANT","work":60088,"fifth":1,"fifthOk":0,"spend":38753,"gates":4,"gateOk":1,"gateSpend":15113,"gateWorst":4374}
+{"n":9,"cls":"mandatory","code":"E_INVARIANT","work":3260,"fifth":1,"fifthOk":0,"spend":60,"gates":0,"gateOk":0,"gateSpend":0,"gateWorst":0}

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 505868440 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=505868440 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5cd/draws.test.ts (15 tests) 325289ms
+   ✓ Q150: the growth stage draws at every seed of the site fixture from the sweep's boundary frame (1 100 ha, 50 ha walled) (12)
+     ✓ seed 1: S5c seeds stage 1 and draws from the growth stage's own streams 24701ms
+     ✓ seed 2: S5c seeds stage 1 and draws from the growth stage's own streams 35731ms
+     ✓ seed 3: S5c seeds stage 1 and draws from the growth stage's own streams 23233ms
+     ✓ seed 4: S5c seeds stage 1 and draws from the growth stage's own streams 28128ms
+     ✓ seed 5: S5c seeds stage 1 and draws from the growth stage's own streams 20663ms
+     ✓ seed 6: S5c seeds stage 1 and draws from the growth stage's own streams 22820ms
+     ✓ seed 7: S5c seeds stage 1 and draws from the growth stage's own streams 21783ms
+     ✓ seed 8: S5c seeds stage 1 and draws from the growth stage's own streams 22145ms
+     ✓ seed 9: S5c seeds stage 1 and draws from the growth stage's own streams 22236ms
+     ✓ seed 10: S5c seeds stage 1 and draws from the growth stage's own streams 25214ms
+     ✓ seed 11: S5c seeds stage 1 and draws from the growth stage's own streams 35246ms
+     ✓ seed 12: S5c seeds stage 1 and draws from the growth stage's own streams 18325ms
+   ✓ Q150: below the boundary, at M0-d-09's test frame (400 ha, 12 ha walled), the growth stage has nothing to draw for (3)
+     ✓ seed 1: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 7347ms
+     ✓ seed 4: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 11681ms
+     ✓ seed 9: no stage holds a seed, so neither S5c nor S5d draws (the {S5: 1} pair's moves there are S5b's) 6027ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  23:11:53
+   Duration  328.22s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~growth~s5cd~draws.test.ts.json

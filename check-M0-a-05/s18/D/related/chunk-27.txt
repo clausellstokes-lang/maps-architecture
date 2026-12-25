@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/base/table.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/base/view.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/core/order.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/core/registry.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/core/rows-base.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/core/rows.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/pipeline/core/runner.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/scaffold/smoke.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/siting/clear.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/siting/decks.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/siting/field.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/siting/fixture.test.ts

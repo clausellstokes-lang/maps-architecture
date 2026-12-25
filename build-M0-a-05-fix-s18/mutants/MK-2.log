@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1661849244 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1661849244 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/sliver.test.ts (6 tests | 1 failed) 851ms
+   ❯ the premise of a region materialised from a coarser record is checked (C-0349 (2)) (2)
+     × the record under the coarser face stands 3 cm past the new edge: E_INVARIANT, the text pinned, nothing written (MK-2) 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/sliver.test.ts > the premise of a region materialised from a coarser record is checked (C-0349 (2)) > the record under the coarser face stands 3 cm past the new edge: E_INVARIANT, the text pinned, nothing written (MK-2)
+AssertionError: expected 'ok' to be 'E_INVARIANT insert: the L1 record 0 l…' // Object.is equality
+
+Expected: "E_INVARIANT insert: the L1 record 0 lies under the L0 face 0 that a region of the L2 batch would be materialised from (§2.2 rule 2)"
+Received: "ok"
+
+ ❯ test/insert/step3-5/sliver.test.ts:184:51
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:55:26
+   Duration  2.73s (transform 54%, tests 34%, import 10%, setup 2%)
+

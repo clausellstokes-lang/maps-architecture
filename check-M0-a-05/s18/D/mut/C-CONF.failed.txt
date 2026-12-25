@@ -1,0 +1,2 @@
+## kernel: rc 1, passed/total (22, 23), red 1
+certificate.test.ts :: LINE 3 (round S18): what the certificate cuts a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected) :: AssertionError: expected undefined to deeply equal [ [ 1000, 1500 ], [ 1000, 2500 ] ]     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/test/insert/step3-5/certificate.test.ts:92:26     at file:///home/user/maps-scratch/waves/check

@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 788131499 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=788131499 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5cd/city.test.ts (11 tests) 47972ms
+   ✓ S5 on the flat fixture (5)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 4631ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: streets in their stage, no wall crossed, records = arena 3563ms
+     ✓ seed 1 {}: streets in their stage, no wall crossed, records = arena 12117ms
+     ✓ is deterministic: two runs give the same records and the same level digests 7173ms
+   ✓ the seeds (C-0254 (3)) (4)
+     ✓ lie on the arterials inside stage 1’s wall, half a seed spacing apart along each, their sides alternating, clear of the bands 1433ms
+     ✓ each seed’s side follows its position along its run — left at an even n, right at an odd one — never the count of seeds kept (C-0260 (2)) 9388ms
+     ✓ seed 2 {}: S5c's streets leave their arterials on both sides 9658ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  23:10:47
+   Duration  51.62s (tests 93%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~growth~s5cd~city.test.ts.json

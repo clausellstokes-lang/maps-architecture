@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 885670400 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=885670400 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (22 tests | 1 failed) 20931ms
+   ❯ LINE 3 (round S18): what the certificate cuts (5)
+     × a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected) 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected)
+AssertionError: expected undefined to deeply equal [ [ 1000, 1500 ], [ 1000, 2500 ] ]
+
+- Expected:
+[
+  [
+    1000,
+    1500,
+  ],
+  [
+    1000,
+    2500,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:79:26
+     77|   it('a conflict pair: three runs of one apex within minEdge of one an…
+     78|     const cut = cutOf(CONFLICT);
+     79|     expect(cut?.segment).toEqual([[1000, 1500], [1000, 2500]]);
+       |                          ^
+     80|     expect(cut?.walls.some((w) => w.endsWith('conflict'))).toBe(true);
+     81|     expect(cutOf(CONFLICT, { conflict: false })).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  21:51:15
+   Duration  22.83s (tests 93%, transform 5%, import 1%)
+

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1873250334 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1873250334 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 1 failed) 6734ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     × the pass read again, gates first: 7507/constructive/6368/way:0 366ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: 7507/constructive/6368/way:0
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "way:0: no walk of its runs is simple and covers the chain's 12 edges (a vertex met twice, or a run ending on its own path)",
++ ]
+
+ ❯ judge test/insert/step3-5/gates.test.ts:23:82
+     21|   expect(allProblems(p)).toEqual([]);
+     22|   expect(dissolvableProblems(p)).toEqual([]);
+     23|   expect(walkProblems(p, k.level, k.cls, k.points, optsOf(k), placed, …
+       |                                                                                  ^
+     24| }
+     25|
+ ❯ test/insert/step3-5/gates.test.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  21:39:31
+   Duration  9.60s (tests 73%, transform 24%, import 3%)
+

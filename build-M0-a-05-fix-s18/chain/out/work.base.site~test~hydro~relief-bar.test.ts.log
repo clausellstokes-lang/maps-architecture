@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1488702290 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1488702290 draws the same cases (Q96, C-0057)
+ ✓ |site| test/hydro/relief-bar.test.ts (9 tests) 49147ms
+   ✓ §13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margin, 60 m and 3 000 m relief (the exit bar) (9)
+     ✓ CITY: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 914ms
+     ✓ TOWN: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 319ms
+     ✓ METROPOLIS: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1354ms
+     ✓ CITY: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 6168ms
+     ✓ CITY with hydroCoarsen: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 6054ms
+     ✓ CITY: a river along a valley on its bearing (S1 (1)) reaches the core and leaves by the frame on the 60 m relief — full, every bar 5789ms
+     ✓ the switch changes only the cell size: the same request and seed give the same kinds of output on the coarser grid 2222ms
+     ✓ Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt's inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2) 19628ms
+     ✓ Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third's cause; its carve uses are the line's own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5) 6695ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  23:33:08
+   Duration  50.77s (tests 97%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.site~test~hydro~relief-bar.test.ts.json

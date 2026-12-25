@@ -1,0 +1,5 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/certificate.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/certificate.ts
+345c345
+<   const leaks = (v: number): boolean => rules.leak !== false && (usable[v] || nb[v].some((w) => usable[w])) && within(x[v], y[v], pa, pb, GROUND2);
+---
+>   const leaks = (v: number): boolean => rules.leak === 0 && (usable[v] || nb[v].some((w) => usable[w])) && within(x[v], y[v], pa, pb, GROUND2);

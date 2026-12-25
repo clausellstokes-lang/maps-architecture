@@ -1,0 +1,5 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/rewalk.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/src/insert/rewalk.ts
+377c377
+<     const box = segmentBox(X[a], Y[a], X[b], Y[b], REACH);
+---
+>     const box = segmentBox(X[a], Y[a], X[b], Y[b], 1);

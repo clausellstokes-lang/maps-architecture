@@ -1,0 +1,62 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1732774144 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1732774144 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests | 2 failed) 6625ms
+   ❯ LINE 7 (b) (round S18): tryCuts reads p.vertices at each access (C-0286 (4)) (2)
+     × the source binds none 70ms
+     × red under the cached form 76ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 7 (b) (round S18): tryCuts reads p.vertices at each access (C-0286 (4)) > the source binds none
+AssertionError: expected [ 'X', 'Y' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "X",
++   "Y",
++ ]
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:174:30
+    172|   const source = ts.sys.readFile(FILE) as string;
+    173|   it('the source binds none', () => {
+    174|     expect(cachedIn(source)).toEqual([]);
+       |                              ^
+    175|   });
+    176|   it('red under the cached form', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/fifthPass.test.ts > LINE 7 (b) (round S18): tryCuts reads p.vertices at each access (C-0286 (4)) > red under the cached form
+AssertionError: expected [ 'X', 'Y', 'X', 'Y' ] to deeply equal [ 'X', 'Y' ]
+
+- Expected
++ Received
+
+  [
+    "X",
+    "Y",
++   "X",
++   "Y",
+  ]
+
+ ❯ test/insert/step3-5/fifthPass.test.ts:179:113
+    177|     const at = '      // Every column read is `p.vertices`\' as it sta…
+    178|     expect(source.split(at)).toHaveLength(2);
+    179|     expect(cachedIn(source.replace(at, `      const X = p.vertices.x;\…
+       |                                                                                                                 ^
+    180|   });
+    181| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  21:45:48
+   Duration  9.53s (tests 72%, transform 17%, import 10%, setup 1%)
+

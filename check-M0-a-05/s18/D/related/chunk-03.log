@@ -1,0 +1,470 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+ ✓ |bench| test/fusion/ramp.test.ts (4 tests) 8ms
+ ✓ |bench| test/fusion/measure.test.ts (5 tests) 10ms
+ ✓ |bench| test/fusion/restart.test.ts (2 tests) 39309ms
+   ✓ the restart assertion (2)
+     ✓ a plain run counts 0 restarts: every registered stage ran once, S5 once per growth stage 16459ms
+     ✓ fires on a planted restart: a scratch stage that derives the whole map again 22849ms
+ ✓ |bench| test/fusion/report.test.ts (19 tests) 97382ms
+   ✓ the harness reproduces its report byte for byte (seeded) (1)
+     ✓ two runs of seed 1 (both runs, the test size) give the same report bytes; seed 2 another 97337ms
+ ✓ |bench| test/fusion/stagework.test.ts (6 tests) 68168ms
+fuzz-bar: unknown argument "--nope"; usage: corepack pnpm bench -- fuzz-bar [--runs N] [--first I] [--primitive NAME] [--constructive-seeds N] [--s11 N] [--s11-timing] [--no-sweeps] [--no-summary] [--no-ladders] [--no-s11] (--no-ladders and --no-s11 with --primitive only)
+fuzz-bar: bad argument (primitives: insertChain, splitFace, warp, corridorUnion, offsetFace, insetRing, kerb, query, encodeArena, snap, orient, area2, hull, obb, lir, regularFit, skeleton, simplify, hexLattice, delaunay, sideRuns, booleans, buffer, tileRings); usage: corepack pnpm bench -- fuzz-bar [--runs N] [--first I] [--primitive NAME] [--constructive-seeds N] [--s11 N] [--s11-timing] [--no-s…
+fuzz-bar: bad argument (primitives: insertChain, splitFace, warp, corridorUnion, offsetFace, insetRing, kerb, query, encodeArena, snap, orient, area2, hull, obb, lir, regularFit, skeleton, simplify, hexLattice, delaunay, sideRuns, booleans, buffer, tileRings); usage: corepack pnpm bench -- fuzz-bar [--runs N] [--first I] [--primitive NAME] [--constructive-seeds N] [--s11 N] [--s11-timing] [--no-s…
+fuzz-bar: obb            20 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 2 plots, call lists as listed
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 1 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 1 plots, call lists as listed
+fuzz-bar: bar FAILS — 1 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 1 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 1 plots, call lists as listed
+fuzz-bar: bar FAILS — 0 crashes, 1 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 1 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 1 plots, call lists as listed
+fuzz-bar: bar FAILS — 0 crashes, 0 hangs, 1 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 1 plots, call lists as listed
+fuzz-bar: bar FAILS — 0 crashes, 0 hangs, 0 invalid outputs, 1 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 1 plots, call lists as listed
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders not run (--no-ladders: the whole-set unit runs them)
+fuzz-bar: S11 workload not run (--no-s11: the whole-set unit runs it)
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 1 plots, call lists as listed
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: --no-ladders and --no-s11 leave a partition unit's per-process work out; a whole run's bar reads the ladders and the S11 call lists, so it refuses them; usage: corepack pnpm bench -- fuzz-bar [--runs N] [--first I] [--primitive NAME] [--constructive-seeds N] [--s11 N] [--s11-timing] [--no-sweeps] [--no-summary] [--no-ladders] [--no-s11] (--no-ladders and --no-s11 with --primitive only)
+fuzz-bar: --no-ladders and --no-s11 leave a partition unit's per-process work out; a whole run's bar reads the ladders and the S11 call lists, so it refuses them; usage: corepack pnpm bench -- fuzz-bar [--runs N] [--first I] [--primitive NAME] [--constructive-seeds N] [--s11 N] [--s11-timing] [--no-sweeps] [--no-summary] [--no-ladders] [--no-s11] (--no-ladders and --no-s11 with --primitive only)
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 2 plots, call lists off on 1 plots
+fuzz-bar: bar FAILS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: constructive set 51 cases (134 M0): 0 judged over 0 draws, 0 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (0.0 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 2 plots, call lists as listed
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: insertChain    1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; judged {"remove∘insert L1":0,"remove∘insert L2":0,"remove∘insert L3":0}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: splitFace      1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_NOT_TWO_CROSSINGS":1}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: warp           1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: corridorUnion  1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.1 s CONTENDED)
+fuzz-bar: offsetFace     1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":1}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: insetRing      1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: kerb           1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.3 s CONTENDED)
+fuzz-bar: query          1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: encodeArena    1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: snap           1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: orient         1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: area2          1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: hull           1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: obb            1 inputs: 1 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: lir            1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: regularFit     1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: skeleton       1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: simplify       1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: hexLattice     1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: delaunay       1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: sideRuns       1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: booleans       1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":0,"attracted":1,"refused":0}; §13.1's ≥ 100000 unattracted: not met (0 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: buffer         1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":1}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":0,"attracted":1,"refused":0}; §13.1's ≥ 100000 unattracted: not met (0 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: tileRings      1 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":0,"attracted":1,"refused":0}; §13.1's ≥ 100000 unattracted: not met (0 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+ ✓ |bench| test/fusion/hausdorff.test.ts (12 tests) 116442ms
+   ✓ S8 ≡ S9 on the flat fixture (the test size) (5)
+     ✓ a planted 1 cm shift of one vertex of every working block fails the check (exact share 0 < the floor); a 1 m shift breaks the bound 42612ms
+     ✓ the census’s positive control (hardening round S1, notes row 3): a refused S9 union and a kerb read off every face are each counted where the run met them, and every block they touch reads beyond the bound 13610ms
+ ✓ |bench| test/fusion/timing.test.ts (3 tests) 18166ms
+   ✓ the fusion gate’s time clause: the harness and its record (judged only in the timing phase) (3)
+     ✓ times the fusion run in one stamped batch: the median S4 + S5 + S8 and the R12-4 rows; built readings are re-queued 9768ms
+     ✓ a contended result (no reference score) is re-queued, never a pass or a miss 8392ms
+ladder-coverage: unknown argument "--nope"
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --plain takes a seed (a whole number)
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --plain takes a seed (a whole number)
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --kernel-draws takes a whole number ≥ 1
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --kernel-draws takes a whole number ≥ 1
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 0, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered true; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered false
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 40; kernel rows 16 covered false; stage rows 73 (45 deferred); table problems 0; control bugs 0; covered false
+ ✓ |bench| test/ladder-coverage/entry.test.ts (6 tests) 382ms
+   ✓ bench -- ladder-coverage (6)
+     ✓ a whole run on the fixture registry: the plain baseline asked for at seed 1, the report written, the summary the same bytes twice, exit 0 361ms
+fuzz-bar: constructive set 185 cases (134 M0): 134 judged over 134 draws, 134 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (3.2 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1605 bytes)
+fuzz-bar: S11 workload 1 plots, call lists as listed
+parity: 4 rows — pass 1, fail 2, reported 0, notApplicable 0, missingBaseline 1; unread 0
+  fail junction.share4 syn/junction.share4/NG/medium/all
+  fail block.area syn/block.area/NG/medium/all
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1589 bytes)
+fuzz-bar: summary ../../../../../../../../tmp/fuzz-bar-Cg5tpz/crash.json
+fuzz-bar: bar FAILS — 1 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+parity stopped: /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/parity/fixtures/absent/baselines.json: missing file (T-RIG-1)
+parity stopped: /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/parity/fixtures/stop/baselines.json: row "syn/sgd.tShare/MFCG/80/plain/all": unreadable row: lacks capture (T-RIG-1)
+parity stopped: bench/test/parity/fixtures/none.json: missing file (T-RIG-1)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity stopped: /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/parity/fixtures/empty/baselines.json: empty: the file holds no row — an empty baseline file fails, never passes vacuously (§13.8 Edges; C-0099)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity stopped: bench/test/parity/fixtures/ours-empty.json: empty seed family: setting.seeds is 0 — a run over no seed fails, never passes vacuously (§13.8 Edges; C-0099)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity stopped: /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/bench/test/parity/fixtures/stop/baselines.json: row "syn/sgd.tShare/MFCG/80/plain/all": unreadable row: lacks capture (T-RIG-1)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+fuzz-bar: insertChain    3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; judged {"remove∘insert L1":0,"remove∘insert L2":1,"remove∘insert L3":0}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+parity: unknown arguments ["--ours"]; usage: corepack pnpm parity -- --ours <file inside plat/> (our side, a plat.parity-ours/1 object or a summary holding one as parityOurs)
+parity: 4 rows — pass 3, fail 0, reported 0, notApplicable 0, missingBaseline 1; unread 0
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1606 bytes)
+parity: 4 rows — pass 1, fail 2, reported 0, notApplicable 0, missingBaseline 1; unread 0
+  fail junction.share4 syn/junction.share4/NG/medium/all
+  fail block.area syn/block.area/NG/medium/all
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (1589 bytes)
+fuzz-bar: splitFace      3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_NOT_TWO_CROSSINGS":2}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+parity: 4 rows — pass 3, fail 0, reported 1, notApplicable 0, missingBaseline 0; unread 360
+parity: report /tmp/plat-k05-parity-out-pzVtiN/parity-report.json (36607 bytes)
+parity: --ours <file> is required at M0 (B-CITY's run is M1's); usage: corepack pnpm parity -- --ours <file inside plat/> (our side, a plat.parity-ours/1 object or a summary holding one as parityOurs)
+parity: unknown arguments ["--ours"]; usage: corepack pnpm parity -- --ours <file inside plat/> (our side, a plat.parity-ours/1 object or a summary holding one as parityOurs)
+parity: unknown arguments ["--baselines","x.json"]; usage: corepack pnpm parity -- --ours <file inside plat/> (our side, a plat.parity-ours/1 object or a summary holding one as parityOurs)
+parity: /tmp/ours.json lies outside plat/ (§17.1 (3), C-0067); usage: corepack pnpm parity -- --ours <file inside plat/> (our side, a plat.parity-ours/1 object or a summary holding one as parityOurs)
+parity: /tmp/baselines.json lies outside plat/ (§17.1 (3), C-0067); usage: corepack pnpm parity -- --ours <file inside plat/> (our side, a plat.parity-ours/1 object or a summary holding one as parityOurs)
+ ✓ |bench| test/parity/parity.test.ts (9 tests) 46ms
+fuzz-bar: warp           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: corridorUnion  3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.2 s CONTENDED)
+fuzz-bar: offsetFace     3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":2}; notes {}; 0 downgrades; 0 work-limit hits (0.1 s CONTENDED)
+fuzz-bar: insetRing      3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: kerb           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.3 s CONTENDED)
+fuzz-bar: query          3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: encodeArena    3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: snap           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_OUT_OF_RANGE":2}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: orient         3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: area2          3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: hull           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: lir            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: regularFit     3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":1}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: skeleton       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 1 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: simplify       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: hexLattice     3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: delaunay       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: sideRuns       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: booleans       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":1,"attracted":2,"refused":0}; §13.1's ≥ 100000 unattracted: not met (333333 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: buffer         3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":1}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":1,"attracted":2,"refused":0}; §13.1's ≥ 100000 unattracted: not met (333333 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: tileRings      3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":0,"attracted":3,"refused":0}; §13.1's ≥ 100000 unattracted: not met (0 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+ ✓ |bench| test/profile/analysers.test.ts (11 tests) 9ms
+fuzz-bar: constructive set 185 cases (134 M0): 134 judged over 134 draws, 134 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (2.8 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 3 plots, call lists as listed
+fuzz-bar: summary ../../../../../../../../tmp/fuzz-bar-Cg5tpz/whole.json
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+fuzz-bar: insertChain    3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; judged {"remove∘insert L1":0,"remove∘insert L2":1,"remove∘insert L3":0}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: splitFace      3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_NOT_TWO_CROSSINGS":2}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: warp           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: corridorUnion  3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.2 s CONTENDED)
+fuzz-bar: offsetFace     3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":2}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: insetRing      3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: kerb           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.3 s CONTENDED)
+fuzz-bar: query          3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: encodeArena    3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: snap           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_OUT_OF_RANGE":2}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: orient         3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: area2          3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: hull           3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: obb            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: lir            3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: regularFit     3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":1}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: skeleton       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 1 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: simplify       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: hexLattice     3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: delaunay       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: sideRuns       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits (0.0 s CONTENDED)
+fuzz-bar: booleans       3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":1,"attracted":2,"refused":0}; §13.1's ≥ 100000 unattracted: not met (333333 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: buffer         3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {"E_DEGENERATE":1}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":1,"attracted":2,"refused":0}; §13.1's ≥ 100000 unattracted: not met (333333 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: tileRings      3 inputs: 0 crashes, 0 hangs, 0 invalid; refused {}; notes {}; 0 downgrades; 0 work-limit hits; oracle split {"unattracted":0,"attracted":3,"refused":0}; §13.1's ≥ 100000 unattracted: not met (0 projected at 10⁶, reported, not gated) (0.0 s CONTENDED)
+fuzz-bar: constructive set 185 cases (134 M0): 134 judged over 134 draws, 134 green, 0 failing, 0 known findings (), 0 stale, 0 pending; deferred {"M0":0,"M1":8,"M2a":2,"M2b":3,"M3a":14,"M4":5,"M5":5,"M6-P":9,"M6-U":5} (2.8 s)
+fuzz-bar: kernel ladders 16 rows, covered true
+fuzz-bar: S11 workload 3 plots, call lists as listed
+fuzz-bar: summary ../../../../../../../../tmp/fuzz-bar-Cg5tpz/whole.json
+fuzz-bar: bar HOLDS — 0 crashes, 0 hangs, 0 invalid outputs, 0 bugs; full report /tmp/fuzz-bar-Cg5tpz/fuzz-bar/report.json
+ ✓ |bench| test/fuzz-bar/entry.test.ts (7 tests) 17528ms
+   ✓ bench -- fuzz-bar (7)
+     ✓ one primitive alone: its counts, no summary written, exit 0 on a clean run 1067ms
+     ✓ exits 1 on a primitive report with 1 crash, 1 hang, 1 invalid output or 1 bugs entry, each on its own (a planted runFuzz) 2503ms
+     ✓ a partition unit leaves the ladders and the S11 workload out with --no-ladders --no-s11; a whole run refuses both (exit 64) (M0-f-02a N-5) 524ms
+     ✓ the exit reads the S11 call-list check: a planted call list with a missing lir exits 1 (N-5) 930ms
+     ✓ a whole run exits 1 on a planted crash in one primitive report, its summary failing the bar (N-16) 4383ms
+     ✓ a whole toy run: the counts report, the numbers-only summary (the same bytes twice), the bar decided 8115ms
+ ✓ |bench| test/fuzz-bar/s11.test.ts (5 tests) 11061ms
+   ✓ the synthetic per-plot S11 workload (C-0107) (5)
+     ✓ makes exactly the listed calls per plot, counted by a façade spy: one offsetFace, obb and lir, ≥ 1 splitFace and one insertChain at L4 2543ms
+     ✓ reproduces its call list run to run 7322ms
+     ✓ times through M0-f-01’s harness: a stamped result, its figure the median per-plot µs of the S11 calls 910ms
+
+ Test Files  12 passed (12)
+      Tests  89 passed (89)
+   Start at  09:45:14
+   Duration  131.68s (tests 96%, transform 2%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/related/chunk-03.json

@@ -1,0 +1,13 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/src/insert/insertChain.ts
+1868c1868
+<             const g = ctx.fifth != null && prev >= 0 && l.code !== 'E_WORK_LIMIT' ? byPorts(j, before, -1) : null;
+---
+>             const g = prev >= 0 && l.code !== 'E_WORK_LIMIT' ? byPorts(j, before, -1) : null;
+1908c1908
+<               if (ctx.fifth == null || re.code === 'E_WORK_LIMIT' || byPorts(j, landMark ?? segMark, landMark === null ? v : -1) === null) return refuse(re);
+---
+>               if (re.code === 'E_WORK_LIMIT' || byPorts(j, landMark ?? segMark, landMark === null ? v : -1) === null) return refuse(re);
+1946c1946
+<         if (!r.ok && (ctx.fifth == null || r.code === 'E_WORK_LIMIT' || portRoute(closeMark, prev, prevIdx, landed[vs[0]], vs[0]) === null)) return refuse(r);
+---
+>         if (!r.ok && (r.code === 'E_WORK_LIMIT' || portRoute(closeMark, prev, prevIdx, landed[vs[0]], vs[0]) === null)) return refuse(r);

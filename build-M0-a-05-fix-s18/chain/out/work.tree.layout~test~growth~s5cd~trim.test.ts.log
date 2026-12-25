@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1401080300 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1401080300 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5cd/trim.test.ts (14 tests) 161611ms
+   ✓ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     ✓ the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 70690ms
+     ✓ the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 90775ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  23:15:29
+   Duration  164.47s (tests 98%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~growth~s5cd~trim.test.ts.json

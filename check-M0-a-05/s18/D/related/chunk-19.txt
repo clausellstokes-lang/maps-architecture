@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/land.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/law.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/perimeter.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/q133.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/quarters.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/seeds.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/stage.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/typing.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/districts/walls.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/bend.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/chord.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/commit.test.ts

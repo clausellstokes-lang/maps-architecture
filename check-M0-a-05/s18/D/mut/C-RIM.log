@@ -1,0 +1,22 @@
+C-RIM in /home/user/maps-scratch/waves/check-M0-a-05/s18/m0
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat
+
+ ✓ |kernel| test/insert/step3-5/certificate.test.ts (23 tests) 10832ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1164ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1677ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1049ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1090ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1609ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 702ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 532ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 492ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  05:42:44
+   Duration  12.04s (tests 91%, transform 8%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/C-RIM.kernel.json

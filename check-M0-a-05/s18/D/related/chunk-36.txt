@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/ep01-s6-s8.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/handling.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/hardening.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/kinds.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/repins.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/rows.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/s8kind.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/seeds.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/standing.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/fuzz/contacts.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/fuzz/coverage.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/fuzz/lattice.test.ts

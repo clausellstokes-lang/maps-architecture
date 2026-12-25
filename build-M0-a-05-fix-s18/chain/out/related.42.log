@@ -1,0 +1,229 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |testkit| test/scanner/scanner.test.ts (69 tests) 8156ms
+   ✓ a deny-list at the committed size (N-36: one load per run, every class a digest-keyed set) (1)
+     ✓ a synthetic list at the committed counts loads and the planted hits are found on it 7943ms
+ ❯ |testkit| test/runner/constructive.test.ts (154 tests | 1 failed) 39226ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ the set holds the M0 cases the judge runs, and the known findings name M0 cases 1ms
+     ✓ geom/on-segment-gcd 3ms
+     ✓ geom/collinear-triple 1ms
+     ✓ geom/star-ring-max-radius 2ms
+     ✓ geom/on-segment-split 95ms
+     ✓ geom/collinear-overlap-same 71ms
+     ✓ geom/collinear-overlap-opposite 56ms
+     ✓ geom/cut-through-vertex 50ms
+     ✓ geom/cut-ends-at-vertex 51ms
+     ✓ geom/cut-graze-reflex 41ms
+     ✓ geom/cut-graze-reflex-plus1 34ms
+     ✓ geom/cut-graze-reflex-minus1 25ms
+     ✓ geom/antenna 46ms
+     ✓ geom/one-point-touch 38ms
+     ✓ geom/coincident-typed-chains 25ms
+     ✓ geom/rotated-rectangle 31ms
+     ✓ geom/rotated-square 24ms
+     ✓ geom/rotated-ngon 31ms
+     ✓ geom/hole-touch-outer-vertex 31ms
+     ✓ geom/hole-touch-outer-edge 33ms
+     ✓ geom/holes-touch-each-other 35ms
+     ✓ geom/skeleton-simultaneous-events 15ms
+     ✓ quant/half-ties 1ms
+     ✓ quant/range-edge 0ms
+     ✓ quant/refuse-out-of-range 0ms
+     ✓ quant/refuse-non-finite 0ms
+     ✓ move/vertex-near-endpoint 17ms
+     ✓ move/crossing-near-vertex 47ms
+     ✓ move/stretch-join-near-endpoint 32ms
+     ✓ move/pinch-halves 25ms
+     ✓ move/coincide-halves 21ms
+     ✓ move/warp-junction-on-shore 38ms
+     ✓ move/warp-kerb-near-vertex 65ms
+     ✓ move/warp-steiner-pair-renumbering 76ms
+     ✓ move/warp-held-corners 69ms
+     ✓ move/warp-finished-fabric 70ms
+     ✓ move/warp-water-gates 54ms
+     ✓ move/warp-spine-tjunction 19ms
+     ✓ move/warp-reseat-clearfiner 35ms
+     ✓ remove/lane-from-spine 41ms
+     ✓ remove/tjunction-profiled-spine 29ms
+     ✓ remove/split-rejoin-profile 39ms
+     ✓ remove/stretch-way 48ms
+     ✓ remove/stretch-ring 29ms
+     ✓ remove/two-part-way-refused 26ms
+     ✓ remove/promotion-near-finer-vertex 37ms
+     ✓ index/slot-reuse-stage 35ms
+     ✓ index/slot-reuse-districts 53ms
+     ✓ index/regroup-block 65ms
+     ✓ index/l3-order-after-l4 32ms
+     ✓ skel/square-every-cdeg 10ms
+     ✓ skel/rectangle-every-cdeg 7ms
+     ✓ skel/regular-ngon 7ms
+     ✓ skel/equal-width-strip 8ms
+     ✓ skel/rotated-l 9ms
+     ✓ skel/rotated-t 10ms
+     ✓ skel/rotated-u 11ms
+     ✓ skel/notched-rectangle 20ms
+     ✓ skel/holed-polygons 15ms
+     ✓ skel/snapped-rotated-square 8ms
+     ✓ skel/degenerate-zero-length 7ms
+     ✓ skel/degenerate-zero-area 6ms
+     ✓ skel/degenerate-self-touching 5ms
+     ✓ skel/degenerate-collinear 8ms
+     ✓ skel/degenerate-coincident 8ms
+     ✓ limit/no-input-query 11ms
+     ✓ limit/no-input-hexlattice 6ms
+     ✓ limit/no-input-tilerings 9ms
+     ✓ limit/no-input-delaunay 4ms
+     ✓ limit/no-input-booleans-empty 26ms
+     ✓ limit/no-input-buffer-empty 6ms
+     ✓ limit/no-input-offsetface-empty 1176ms
+     ✓ limit/no-input-insetring-empty 53ms
+     ✓ limit/no-input-empty-tx 14ms
+     ✓ limit/no-input-sampleprofile 22ms
+     ✓ limit/one-item-chain-optional 8ms
+     ✓ limit/one-item-chain-mandatory 8ms
+     ✓ limit/one-item-obb 8ms
+     ✓ limit/one-item-hull 8ms
+     ✓ limit/one-item-lir 8ms
+     ✓ limit/one-item-regularfit 7ms
+     ✓ limit/one-item-cut 16ms
+     ✓ limit/one-item-profile-knot 22ms
+     ✓ limit/one-item-kerb-no-spine 16ms
+     ✓ limit/cap-tx-work-limit 8ms
+     ✓ limit/cap-skeleton-events 82ms
+     ✓ limit/cap-snap-passes 84ms
+     ✓ limit/cap-move-halvings 19ms
+     ✓ limit/cap-held-closure 28ms
+     ✓ limit/cap-placement-search 14ms
+     ✓ limit/cap-rebuild-threshold 33601ms
+     ✓ limit/cap-largest-arena 28ms
+     ✓ limit/degen-coincident-points 16ms
+     ✓ limit/degen-self-touching-chain 24ms
+     ✓ limit/degen-collinear-chain 19ms
+     ✓ limit/degen-decimate 17ms
+     ✓ limit/degen-zero-area-face 11ms
+     ✓ limit/degen-pinched-face 12ms
+     ✓ limit/degen-skeleton-hole-touch 8ms
+     ✓ limit/degen-skeleton-sharp-corner 6ms
+     ✓ limit/degen-hexlattice-assert 6ms
+     ✓ limit/data-no-dossier 7ms
+     ✓ limit/data-ref-no-geometry 19ms
+     ✓ limit/data-stretchref-parts 15ms
+     ✓ limit/data-stale-slot 16ms
+     ✓ limit/data-corrupt-chunk 25ms
+     ✓ limit/every-rung 25ms
+     ✓ limit/every-toggle-preset 0ms
+     ✓ limit/save-load-round-trip 38ms
+     ✓ limit/regenerate-same 57ms
+     ✓ expect/reject-min-width 17ms
+     ✓ expect/reject-min-area 20ms
+     ✓ expect/reject-min-angle 20ms
+     ✓ expect/repair-sliver-width 24ms
+     ✓ expect/repair-sliver-area 22ms
+     ✓ expect/repair-angle-rejected 14ms
+     ✓ expect/downgrade 23ms
+     ✓ expect/non-floor-invariant 16ms
+     ✓ further/buffer-miter-joins 118ms
+     ✓ further/buffer-square-joins 84ms
+     ✓ further/buffer-flat-ends 52ms
+     ✓ further/inset-zero 19ms
+     ✓ further/inset-negative 17ms
+     ✓ further/inset-non-convex 15ms
+     ✓ further/outer-ring-only 20ms
+     ✓ fix/tunnel-corridor 124ms
+     ✓ fix/seed-clip-rotated-t 19ms
+     ✓ fix/tilerings-covered 14ms
+     ✓ fix/tilerings-cut-in-two 29ms
+     ✓ fix/tilerings-hole-refused 15ms
+     ✓ fix/regularfit-ngon 11ms
+     ✓ fix/regularfit-rotation-reversal 12ms
+     ✓ fix/regularfit-thin-rectangle 7ms
+     ✓ fix/regularfit-split-side 16ms
+     ✓ fix/regularfit-degenerate 17ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 726ms
+   ✓ the known findings are counted as known only for their own reason (C-0227 (14)) (1)
+     ✓ a listed case failing for its pattern is known; for another reason it fails; a listed green case is stale 14ms
+   ✓ negative controls: the judge fails what is not the stated outcome (12)
+     ✓ a refusal judged against ok, and against another code, fails 8ms
+     ✓ the whole-arena sweep after every writer step catches a write behind a step (a case whose final properties never look) 11ms
+     ✓ version-kept fails where the last step moved the arena (an empty transaction's case given a committing step) 6ms
+     ✓ held-unmoved fails when a named point moved (every named point is checked, not the first) 17ms
+     ✓ a property checked on geometry that does not hold it fails (the target moved one centimetre) 4ms
+     ✓ lands-on-target fails where a vertex stands at the target but the incoming chain's end does not (it ends 1 m short) 4ms
+     ✓ §3.6 (2)'s graze pre-emption needs the draw's geometry: a 'runs along' refusal of a cut that does not graze fails 51ms
+     ✓ the role-consistency reading needs the case's simple-runs: a role-consistency refusal of an ok insertion without it fails 4ms
+     ✓ children-tile-parent fails on a child and an unrelated face given as the split (C-0240 (1)) 22ms
+     ✓ a child shrunk behind the split (a parent vertex moved 1 cm) fails the judge 5ms
+     ✓ a child changed inside the split step, after its commit, by a real transaction (a closed ring inserted in it, the sweep clean) fails children-tile-parent: the parent is the one read before the split, never one read after it (N-15) 60ms
+     ✓ an ok case whose outcome is a downgrade fails where the skeleton path is due (skel/notched-rectangle holds skeleton-valid) 2ms
+   ❯ the static reading from the built bundle (N-7) (1)
+     × kernel-reads-no-model resolves @plat/kernel through the package, from testkit's dist/index.js as from its source 7ms
+   ✓ the runner's own fixtures for clauses the case data cannot reach (4)
+     ✓ §3.3 reject: a child corner of 7° under a 10° class floor → E_BELOW_MIN_ANGLE, the version kept 4ms
+     ✓ §3.3 repair: a face below its angle floor is still rejected after the repair → E_BELOW_MIN_ANGLE 4ms
+     ✓ control: the same cut under a 5° floor commits 4ms
+     ✓ §3.11 the caps: a move every halving of which would shorten an edge below minEdge — 8 halvings, then a reported no-op 4ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 14667ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 312ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1413ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 304ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2332ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1397ms
+     ✓ a permutation divergence is caught on every sampled input 1303ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 3252ms
+     ✓ kerb (kerb planted) 1282ms
+     ✓ encodeArena (encodeArena planted) 336ms
+     ✓ tileRings (tileRings planted) 360ms
+ ✓ |testkit| test/runner/planted.test.ts (12 tests) 2721ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 489ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 471ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 437ms
+     ✓ negative controls: nothing planted, nothing counted 378ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 4260ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 3517ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 454ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 443ms
+ ✓ |testkit| test/runner/primitives.test.ts (31 tests) 11554ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (31)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 578ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2234ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2419ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1030ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 301ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1089ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1349ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 410ms
+ ✓ |testkit| test/scaffold/smoke.test.ts (3 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/constructive.test.ts > the static reading from the built bundle (N-7) > kernel-reads-no-model resolves @plat/kernel through the package, from testkit's dist/index.js as from its source
+AssertionError: packages/testkit/dist/index.js — run corepack pnpm build first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/runner/constructive.test.ts:305:98
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 317 passed (318)
+   Start at  04:50:47
+   Duration  90.91s (tests 90%, transform 5%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.42.json

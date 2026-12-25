@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |model| test/identity/mint.test.ts (25 tests) 465ms
+   ✓ §6.3: collisions resolved identically under any input order, by the batch’s lineage hashes (1)
+     ✓ equals the oracle and is unmoved by any permutation of the records, the live set and the tombstones 444ms
+ ✓ |model| test/match/assign.test.ts (17 tests) 301ms
+ ✓ |model| test/stage/stage.test.ts (16 tests) 58ms
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids
+[M0-d-05b] district: {"survive":0,"succeed":433,"tombstone":17,"fresh":17}
+[M0-d-05b] city: {"survive":0,"succeed":28494,"tombstone":1506,"fresh":1506}
+[M0-d-05b] city-unrelated: {"survive":0,"succeed":136,"tombstone":29864,"fresh":29864}
+[M0-d-05b] metropolis: {"survive":0,"succeed":75958,"tombstone":4042,"fresh":4042}
+
+stdout | test/match/synthetic.test.ts > §6.3's synthetic anchor sets (reported here; gating in the timing phase) > runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time)
+[M0-d-05b contended] district: point 2.850 µs × 450 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: building 2.850
+[M0-d-05b contended] city: point 3.537 µs × 29000 (budget 2), overlap 26.141 µs × 1000 (budget 20); per kind: water 6.846, enceinte 30.965, junction 3.428, block 3.798, cell 3.141, building 3.208
+[M0-d-05b contended] city-unrelated: point 2.820 µs × 29000 (budget 2), overlap 5.363 µs × 1000 (budget 20); per kind: water 4.012, enceinte 5.701, junction 3.081, block 2.583, cell 2.645, building 2.817
+[M0-d-05b contended] metropolis: point 3.600 µs × 80000 (budget 2), overlap 0.000 µs × 0 (budget 20); per kind: block 3.600
+
+ ✓ |model| test/match/synthetic.test.ts (7 tests) 3222ms
+   ✓ §6.3's synthetic anchor sets (reported here; gating in the timing phase) (7)
+     ✓ the outcomes: a related re-derivation hands on all but the churned share; an unrelated town hands on next to nothing; 0 duplicate ids 939ms
+     ✓ runs each set through the harness and reports per-entity time in the record shape (CONTENDED; nothing asserted on a time) 1754ms
+     ✓ the classes add up to the whole call on a real set under an irregular clock 354ms
+ ✓ |model| test/match/way.test.ts (10 tests) 59ms
+ ✓ |model| test/schema/schema.test.ts (5 tests) 11ms
+ ✓ |model| test/records/records.test.ts (5 tests) 5ms
+ ✓ |model| test/match/carry.test.ts (4 tests) 209ms
+ ✓ |model| test/identity/lineage.test.ts (12 tests) 58ms
+ ✓ |model| test/match/source.test.ts (3 tests) 76ms
+ ✓ |model| test/match/split.test.ts (6 tests) 9ms
+ ✓ |model| test/scaffold/smoke.test.ts (3 tests) 10ms
+
+ Test Files  12 passed (12)
+      Tests  113 passed (113)
+   Start at  04:32:31
+   Duration  10.48s (tests 49%, import 27%, transform 21%, setup 3%)
+
+     Import  |model| 210 modules were evaluated 2360 times · 2.49s total, 27% of tracked time
+             ~2.26s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.29.json

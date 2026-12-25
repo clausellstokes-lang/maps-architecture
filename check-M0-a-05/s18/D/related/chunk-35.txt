@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/determinism/permute.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/determinism/print.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/determinism/renumber.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/cells.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/classes.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/control.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/coverage.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/ep01-s1-s3-s4.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/ep01-s5a.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/ep01-s5b.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/ep01-s5c.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/edge/ep01-s5d.test.ts

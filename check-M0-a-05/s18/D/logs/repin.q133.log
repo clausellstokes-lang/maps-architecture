@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/repin/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -974944468 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-974944468 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/districts/q133.test.ts (7 tests) 195448ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (6)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 9148ms
+     ✓ A and B2 on the site spike (relief-60 183 in both configurations, relief-3000 77): the buffer rung stands 22423ms
+     ✓ A and B2 on the long run (integrated 253: B2’s 9° spike; 751: A’s bridge over collapsed segments): the buffer rung stands 22104ms
+     ✓ x-06’s self-touching plant (3009257304, unlawful input: two counter-clockwise lobes meeting at one vertex): the buffer rung stands, the lobes’ union offset 1150ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood 140617ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  09:29:53
+   Duration  198.16s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/logs/repin.q133.json

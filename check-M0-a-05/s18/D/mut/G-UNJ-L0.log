@@ -1,0 +1,99 @@
+G-UNJ-L0 in /home/user/maps-scratch/waves/check-M0-a-05/s18/m0
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat
+
+ ✓ |kernel| test/insert/step3-5/gates.test.ts (23 tests) 2672ms
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain random: 595 committed, 405 refused; bound-caused counted 2 (E_INVARIANT 2, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 1) (cap 3, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > B-FUZZ: insertChain (§13.1, the item's exit bar here) > the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing
+B-FUZZ insertChain constructive: coincident 449, collinear 520, endpoint 336, graze 499, random 1322, ring 369, shallow 406, vee 309, zigzag 254; bound-caused counted 1 (E_INVARIANT 1, optional E_BELOW_MIN_EDGE N-43 0; certified 1, open 0) (cap 2, N-44, N-46 (3), C-0221)
+
+stdout | test/insert/step3-5/bfuzz.test.ts > §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) > a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid
+mandatory chains: E_DEGENERATE 51, E_KEPT 121, E_LEVEL 60, E_OUT_OF_RANGE 69, ok 699
+chains refused for N-43 B's bound (no route in bound, N-37, N-43, N-44; its own line, N-40): counted 0 (E_INVARIANT 0, optional E_BELOW_MIN_EDGE N-43 0; certified 0, open 0) (cap 2, N-46 (3), C-0221)
+
+ ✓ |kernel| test/insert/step3-5/bfuzz.test.ts (15 tests) 34843ms
+   ✓ B-FUZZ: insertChain (§13.1, the item's exit bar here) (12)
+     ✓ random chains into arenas holding up to three earlier random chains: 0 crashes, 0 invalid outputs, refusals write nothing 19338ms
+     ✓ the constructive classes (gen.ts) in multi-level sequences of 1 – 8 chains: 0 crashes, 0 invalid outputs, refusals write nothing 5878ms
+   ✓ §13.1: mandatory chains never rejected for precision over 10⁶ random chains (PLAT_FUZZ_RUNS: 10⁴ PR, 10⁶ nightly) (1)
+     ✓ a mandatory random chain into an arena holding up to two earlier chains: refused only for a non-precision code, never a throw; the arena valid 3613ms
+   ✓ N-7: the golden digest of a fixed B-FUZZ slice (re-recorded only with a choices row) (1)
+     ✓ 400 random cases (seed 4242) and 200 constructive sequences (seeds 1 – 200): the digest of every outcome and arena 5306ms
+ ✓ |kernel| test/insert/step3-5/certificate.test.ts (23 tests) 11272ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1076ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1779ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1254ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1296ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1729ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 304ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 706ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 514ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 480ms
+ ✓ |kernel| test/insert/step3-5/router.test.ts (127 tests) 7788ms
+   ✓ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     ✓ site-relief-60-coarse-183 (site spike relief-60 seed 183, coarse (S6, 50 m)): class W, refused as on the base 338ms
+     ✓ site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 410ms
+     ✓ flat-3 (the flat CITY fixture's outline 3 at 180 m (cityRun's settlementPerimeter)): class S, committed by the gate route 324ms
+   ✓ N-44 (4): S5's residual register (register/s5-register.json) — one case per cause class, refused E_INVARIANT, writing nothing, or since round S18 committed by the gate route (5)
+     ✓ oob:step3-vertex-drift: mandatory seed -33166 case 3337 — insert: no route from (4000, 3587) to (1628, 1549) keeps cle… 331ms
+stdout | test/insert/step3-5/snapRound.test.ts > §13.1: snap rounding idempotent and terminating within 3 passes > every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas
+snap rounding: the most passes any segment took 2; 4694 crossings resolved
+
+stdout | test/insert/step3-5/snapRound.test.ts > the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order > ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm
+Chaikin×2 spines: median segment 8.06 m over 2596; 2930 cut endpoints, 6.55 % attracted, displaced p50 13.3 cm, at most 25.6 cm; shortest resulting edge 26.02 cm (§3.6: 7.9 m, 6.38 %, 12.9 cm, 26 cm, 25.6 cm)
+
+ ✓ |kernel| test/insert/step3-5/snapRound.test.ts (25 tests) 7402ms
+   ✓ §13.1: snap rounding idempotent and terminating within 3 passes (2)
+     ✓ re-inserting a chain's rounded output (each run of its edges) into the arena it made changes nothing (content, slots and index alike), over 400 random arenas 947ms
+     ✓ every segment's routing ends within 3 passes (W_SNAP_PASSES never reported), over 1 500 random multi-chain arenas 4362ms
+   ✓ the Chaikin×2 spine cut-endpoint fixture (§3.6 Existing geometry wins), reproduced in order (1)
+     ✓ ≈ 6.4 % of cut endpoints attracted, displaced p50 ≈ 13 cm and at most attractCm; every resulting edge ≥ 25.5 cm 2031ms
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 5853 committed; E_INVARIANT 0 (certified 0, open 0; cap 1); E_DEGENERATE 5
+
+ ✓ |kernel| test/insert/step3-5/fidelity.test.ts (1 test) 4721ms
+   ✓ N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) (1)
+     ✓ two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped 4719ms
+stdout | test/insert/step3-5/insertChain.test.ts > insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) > prints a contended figure over 2 000 two-point proposals into a street grid
+CONTENDED (informative, never a gate; §12.1): 1598.2 µs per proposal over 2 000 (1953 committed) under vitest's transform
+
+ ✓ |kernel| test/insert/step3-5/insertChain.test.ts (18 tests) 3575ms
+   ✓ insert + snap + attract + re-walk per growth proposal: the timing bar's workload (CONTENDED, informative; the bar is measured by M0-t-01) (1)
+     ✓ prints a contended figure over 2 000 two-point proposals into a street grid 3258ms
+ ✓ |kernel| test/insert/step3-5/fifthPass.test.ts (11 tests) 2865ms
+   ✓ LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) (6)
+     ✓ the source 769ms
+     ✓ red under P5-INSIDE: a fifth attempt planted inside passes 420ms
+     ✓ red under P5-INSIDE behind an alias 395ms
+     ✓ red under P5-ENDRULES: the end rule off 342ms
+   ✓ LINE 5 (round S18): the fifth pass reads the split route (P5-NOEXT) (1)
+     ✓ eight lines crossing near (1 950, 1 950), then a five-point chain: its last segment split at its midpoint, its end on (1 962, 2 071) 314ms
+ ✓ |kernel| test/insert/step3-5/lifecycle.test.ts (31 tests) 2164ms
+   ✓ N-46 (6) (e), N-55: the undo and remove paths of every kind of fallback-made commit restore the arena exactly (register/s6-lifecycle.json) (15)
+     ✓ control-refused (random, pass 1, 2 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 306ms
+     ✓ relanded (random, pass 1, 4 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 378ms
+     ✓ pass4 (random, pass 4, 3 chains): undo restores the arena exactly; remove restores it exactly (print, chunk refs, level digests) 508ms
+ ✓ |kernel| test/insert/step3-5/q104.test.ts (14 tests) 1964ms
+ ✓ |kernel| test/insert/step3-5/reentry.test.ts (57 tests) 775ms
+ ✓ |kernel| test/insert/step3-5/stretch.test.ts (60 tests) 769ms
+   ✓ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     ✓ 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 463ms
+ ✓ |kernel| test/insert/step3-5/sliver.test.ts (6 tests) 428ms
+   ✓ a first L2 edge inside an L1 face thinner than the hot pixel: its records hang from that face (Q53) (3)
+     ✓ Q53: corridorUnion over the three-chord sliver commits healthy — L2 f4 and f5 under L1 f4 (district:1, its stage), no phantom L1 record, no duplicate L2 record 383ms
+ ✓ |kernel| test/insert/step3-5/register.test.ts (5 tests) 484ms
+ ✓ |kernel| test/insert/step3-5/crossings.test.ts (29 tests) 235ms
+ ✓ |kernel| test/insert/step3-5/promote.test.ts (9 tests) 135ms
+ ✓ |kernel| test/insert/step3-5/rewalk.test.ts (12 tests) 98ms
+
+ Test Files  17 passed (17)
+      Tests  466 passed (466)
+   Start at  05:53:01
+   Duration  89.15s (tests 94%, import 3%, transform 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/G-UNJ-L0.kernel.json

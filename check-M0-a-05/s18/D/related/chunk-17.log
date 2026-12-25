@@ -1,0 +1,102 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+ ✓ |kernel| test/tx/savepoint.test.ts (42 tests) 2059ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1483ms
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel| test/tx/restore.test.ts (23 tests) 3767ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1255ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 1810ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 427ms
+ ✓ |kernel| test/warp/fixtures.test.ts (47 tests) 430ms
+ ✓ |kernel| test/warp/simplify.test.ts (12 tests) 133ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 573 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel| test/warp/smooth.test.ts (5 tests) 82ms
+ ✓ |kernel| test/tx/write-door.test.ts (3 tests) 4848ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 4500ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 345ms
+ ✓ |kernel| test/warp/validate.test.ts (15 tests) 135ms
+ ✓ |kernel| test/warp/bfuzz.test.ts (3 tests) 5353ms
+   ✓ B-FUZZ: random fields over random arrangements (warp) (3)
+     ✓ 1000 cases: every committed step valid, held vertices unmoved, ≤ 8 halvings, a no-op writes nothing 5325ms
+stdout | test/tx/restore.test.ts > N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena > the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before
+N-47 property: {"cases":250,"inserted":178,"refusedInsert":72,"refusedRemove":0,"exact":175,"rotated":3,"sharedEnd":0,"foldedBase":0,"ownChildren":65,"coarserBatch":27,"threeSegments":53,"byLevel":[10,27,36,48,57],"baseLevels":[73,70,69,112,0]}
+
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (42 tests) 1908ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1438ms
+stdout | test/tx/restore.test.ts > B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena > the records per level, the encoded chunk refs, the level digests and the content print as before the insert
+B-1 zigzag property: {"cases":200,"inserted":191,"refusedInsert":9,"refusedRemove":0,"threePlus":166,"exact":191,"rotated":0,"sharedEnd":0,"foldedBase":0,"coarserBatch":52,"lifo":21,"byLevel":[7,18,31,70,65]}
+
+stdout | test/tx/restore.test.ts > B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena > every kept case restores the records per level, the encoded chunk refs, the level digests and the content print
+B-1 targeted property: {"HARD":12,"INNER":2,"candidates":170192,"nearEnd":12,"inner":2,"realised":12,"refused":0,"sharedEnd":0,"foldedBase":0,"exact":14,"coarserBatch":6}
+
+ ✓ |kernel-tiny| test/tx/restore.test.ts (23 tests) 3707ms
+   ✓ N-47 property: 250 random insertions at every level, each removed by a later batch, restore the arena (1)
+     ✓ the content print (rings at their least rotation), the records per level, the encoded chunk refs and the level digests as before 1310ms
+   ✓ B-1 zigzag property: 200 chains crossing one base edge repeatedly, each removed by a later batch, restore the arena (1)
+     ✓ the records per level, the encoded chunk refs, the level digests and the content print as before the insert 1666ms
+   ✓ B-1 targeted property: 12 chains whose crossings lie only on the piece they split, removed, restore the arena (1)
+     ✓ every kept case restores the records per level, the encoded chunk refs, the level digests and the content print 410ms
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 9ms
+stdout | test/tx/write-door.test.ts > the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts > every store into a column is the door's or an allowlisted one, and no allowlist entry is stale
+write-door guard: 573 files, 169 column stores; allowlisted by function: 
+packages/kernel/src/index/spatial.ts:204 [bulk] (attachIndex) p.indexHome.vertex.fill(-1)
+packages/kernel/src/index/spatial.ts:205 [bulk] (attachIndex) p.indexHome.edge.fill(-1)
+packages/kernel/src/index/spatial.ts:206 [bulk] (attachIndex) col.fill(-1)
+packages/layout/src/pipeline/runner.ts:379 [store] (run > batch) p.faces[lv.level].stage[f] = rank
+
+ ✓ |kernel-tiny| test/tx/write-door.test.ts (3 tests) 4587ms
+   ✓ the write door's guard (S8 line 3): no store into an arena column outside arena/write.ts (2)
+     ✓ every store into a column is the door's or an allowlisted one, and no allowlist entry is stale 4230ms
+   ✓ the guard's mutants: a planted probe read through the same compiler host (1)
+     ✓ names every form — dotted, compound, ++, chained index, alias, destructured alias, for-of alias, bulk, subarray view, a column passed to a storing helper, replacement, and a store under a non-kernel package — and never a door call or a count 355ms
+ ✓ |layout| test/backbone/commit.test.ts (8 tests) 1695ms
+   ✓ commitRoutes' validation and fallback (C-0236 (12)) (3)
+     ✓ counts only the shares between ways: a street laid along the plaza's side next to its attach point is no braid (smallSite 5; c-03 S3) 1556ms
+ ✓ |layout| test/backbone/frame.test.ts (6 tests) 4421ms
+   ✓ S4 on the small river town where the frame cuts the band (Q24; N-54 (2), C-0289) (6)
+     ✓ 3535584350: gate:0/out's site given up with no other site in the band — re-solved round it, served dry to the frame 764ms
+     ✓ 1192931101: no deck beyond the frame in the graph; the ladder never fires and every part is laid with no span 2058ms
+     ✓ 3207739920: gate:1/out's site given up, the band's other site unusable, no path — unserved by rule, and S4's report lists it 376ms
+     ✓ 3418200249: gate:0/out spans bridge:1 on the deck's wet edges only — 11 points, the span after the third 408ms
+     ✓ 22: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 414ms
+     ✓ 3418200249: every deck's way — its span — within ± 10° of the channel normal (§4.3 *Test*) 398ms
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 22631ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4245ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 960ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3570ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1035ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3307ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 972ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3352ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1403ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 3528ms
+
+ Test Files  15 passed (15)
+      Tests  272 passed (272)
+   Start at  10:08:26
+   Duration  34.87s (tests 83%, transform 11%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/related/chunk-17.json

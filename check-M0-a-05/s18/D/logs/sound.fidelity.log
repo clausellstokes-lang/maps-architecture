@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+stdout | test/insert/step3-5/fidelity.test.ts > N-43 B: the fidelity bound on overlay-like mandatory chains (a property of its own) > two-point mandatory chains crossing in a 1 200 cm square, then a mandatory polyline across them: every commit within 2 · √2 · attractCm of its input, the arena valid, E_INVARIANT refusals writing nothing and capped
+fidelity property: 6002 committed; E_INVARIANT 1 (certified 1, open 0; cap 1); certificate sound on 6002 commits; E_DEGENERATE 7
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:45:03
+   Duration  166.97s (tests 99%, transform 1%)
+

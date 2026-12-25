@@ -1,0 +1,36 @@
+119
+('kernel', 'certified', '-') 36
+('kernel', 'open', '(ii*)') 2
+('kernel', 'open', '-') 64
+('kernel', 'open', 'form (1′)') 9
+('kernel', 'open', 'later chain of a rescued sequence') 1
+('set', 'certified') 3
+('set', 'open') 4
+('kernel', 'constructive', 'D', 'open') 1
+('kernel', 'constructive', 'P', 'certified') 1
+('kernel', 'constructive', 'S', 'certified') 10
+('kernel', 'constructive', 'S', 'open') 4
+('kernel', 'constructive', 'W', 'certified') 1
+('kernel', 'constructive', 'W', 'open') 1
+('kernel', 'mandatory', 'D', 'certified') 1
+('kernel', 'mandatory', 'D', 'open') 4
+('kernel', 'mandatory', 'E', 'certified') 1
+('kernel', 'mandatory', 'P', 'open') 1
+('kernel', 'mandatory', 'S', 'certified') 9
+('kernel', 'mandatory', 'S', 'open') 9
+('kernel', 'mandatory', 'W', 'certified') 2
+('kernel', 'mandatory', 'W', 'open') 1
+('kernel', 'random', 'D', 'certified') 1
+('kernel', 'random', 'D', 'open') 1
+('kernel', 'random', 'E', 'open') 36
+('kernel', 'random', 'P', 'certified') 1
+('kernel', 'random', 'S', 'certified') 8
+('kernel', 'random', 'S', 'open') 12
+('kernel', 'random', 'V', 'open') 3
+('kernel', 'random', 'W', 'certified') 1
+('kernel', 'random', 'W', 'open') 3
+('kernel', 'router set', 'D', 'open') 1
+('kernel', 'router set', 'S', 'certified') 1
+('kernel', 'router set', 'S', 'open') 2
+('kernel', 'router set', 'W', 'certified') 2
+('kernel', 'router set', 'W', 'open') 1

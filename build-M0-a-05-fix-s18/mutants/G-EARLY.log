@@ -1,0 +1,1288 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1353618047 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1353618047 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/router.test.ts (127 tests | 31 failed) 6914ms
+   ❯ N-37: a stretch whose join point's route split the piece before its leave point is walked along the run (2)
+     × M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), the arena valid; the 29th, beyond the fidelity bound on every route of the first two passes, commits within it on the third (C-0217) 188ms
+   ❯ insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route (4)
+     × the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound 203ms
+     × the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound 295ms
+     × the split route (the segment halved at its input midpoint, a half halved again): an L2 mandatory chain of 11 points commits within the bound, the split points reported W_PLACED 21ms
+   ❯ S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid (9)
+     × x-strip: seed -16180, mandatory case 3452 (1 chain) 15ms
+     × 2-strip: seed 31415, constructive case 8926 (3 chains) 11ms
+     × 2-free+variant1: seed 30000, constructive case 5187 (4 chains) 16ms
+     × 2-vertex: seed -16180, constructive case 2080 (5 chains) 21ms
+     × 2-bound: seed 38729, constructive case 3675 (8 chains) 41ms
+     × x-bound: seed 26457, random case 4571 (2 chains) 20ms
+     × x-vertex: seed -33166, constructive case 3131 (5 chains) 30ms
+     × wedge-skip: seed -33166, random case 9814 (2 chains) 52ms
+   ❯ S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid (10)
+     × class D: seed -5203, mandatory case 7499 (2 chains) 51ms
+     × class D: seed -6203, constructive case 5217 (7 chains) 38ms
+     × class D: seed -8009, constructive case 1418 (8 chains) 58ms
+     × class E: seed 5309, constructive case 1390 (5 chains) 123ms
+     × class S: seed 6907, random case 8147 (4 chains) 42ms
+     × class V: seed 5903, fidelity case 3426 (7 chains) 43ms
+     × class D: seed 5903, fidelity case 4185 (7 chains) 28ms
+     × class S: M0-a-08 overlay, 24 segments 29ms
+     × class D: M0-a-08 overlay, 20 segments 22ms
+     × class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments 55ms
+   ❯ LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) (2)
+     × M0-a-08 overlay, class S: the last segment reversed commits within the bound, the arena valid 20ms
+     × M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid 57ms
+   ❯ S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing (16)
+     × integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base 201ms
+     × site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base 85ms
+     × flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base 58ms
+   ❯ F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now commit within it (register/s6-lifecycle.json) (2)
+     × pass3-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded 48ms
+   ❯ C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded (5)
+     × strict-first: random seed -5203 (2 chains) — commits 162ms
+     × endpoint-refused: random seed -5407 (2 chains) — refused E_BELOW_MIN_ANGLE 32ms
+     × passover-rescue: constructive seed 5309 (4 chains) — commits 18ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > N-37: a stretch whose join point's route split the piece before its leave point is walked along the run > M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), the arena valid; the 29th, beyond the fidelity bound on every route of the first two passes, commits within it on the third (C-0217)
+AssertionError: expected [ [ 'W_PLACED', 4 ], …(2) ] to deeply equal [ [ 'W_PLACED', 4 ], …(3) ]
+
+- Expected
++ Received
+
+@@ -2,17 +2,13 @@
+    [
+      "W_PLACED",
+      4,
+    ],
+    [
+-     "W_ATTRACTED",
+-     3,
+-   ],
+-   [
+      "W_ACUTE_CORNER",
+-     5,
++     4,
+    ],
+    [
+-     "W_STRETCH_SHARED",
+-     2,
++     "W_ATTRACTED",
++     1,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:551:56
+    549|       if (!r.ok) return;
+    550|       expect(before.length).toBeGreaterThan(0);
+    551|       expect(r.warnings.map((w) => [w.code, w.count])).toEqual([['W_PL…
+       |                                                        ^
+    552|       expect(fidelityProblems(p, 0, 'mandatory', c, {}, r.value.placed…
+    553|     });
+ ❯ test/insert/step3-5/router.test.ts:540:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route > the anchored route (step 3's contacts within attractCm of the input segment): an L1 mandatory ring of 8 points commits within the bound
+AssertionError: expected [ [ 'W_PLACED', 7 ], …(3) ] to deeply equal [ [ 'W_ATTRACTED', 12 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "W_ATTRACTED",
+-     12,
++     "W_PLACED",
++     7,
+    ],
+    [
+-     "W_STRETCH_SHARED",
++     "W_ATTRACTED",
+      5,
+    ],
+    [
+      "W_ACUTE_CORNER",
+      1,
++   ],
++   [
++     "W_STRETCH_SHARED",
++     2,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:989:22
+    987|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    988|     if (!r.ok) return;
+    989|     expect(codes(r)).toEqual([['W_ATTRACTED', 12], ['W_STRETCH_SHARED'…
+       |                      ^
+    990|     expect(fidelityProblems(p, c.level, c.cls, c.points, { closed: c.c…
+    991|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route > the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the input segment): an L4 mandatory chain of 9 points commits within the bound
+AssertionError: expected [ [ 'W_ATTRACTED', 23 ], …(2) ] to deeply equal [ [ 'W_ATTRACTED', 35 ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "W_ATTRACTED",
+-     35,
++     23,
+    ],
+    [
+      "W_STRETCH_SHARED",
+-     24,
++     17,
++   ],
++   [
++     "W_PLACED",
++     9,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:998:22
+    996|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    997|     if (!r.ok) return;
+    998|     expect(codes(r)).toEqual([['W_ATTRACTED', 35], ['W_STRETCH_SHARED'…
+       |                      ^
+    999|     expect(fidelityProblems(p, c.level, c.cls, c.points, { closed: c.c…
+    1000|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > insertChain's second pass (C-0215): a chain the first pass refuses E_INVARIANT is tried with the anchored routes and the split route > the split route (the segment halved at its input midpoint, a half halved again): an L2 mandatory chain of 11 points commits within the bound, the split points reported W_PLACED
+AssertionError: expected [ [ 'W_ATTRACTED', 3 ], …(2) ] to deeply equal [ [ 'W_ATTRACTED', 3 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -7,8 +7,8 @@
+      "W_ACUTE_CORNER",
+      1,
+    ],
+    [
+      "W_PLACED",
+-     2,
++     3,
+    ],
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1007:22
+    1005|     expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1006|     if (!r.ok) return;
+    1007|     expect(codes(r)).toEqual([['W_ATTRACTED', 3], ['W_ACUTE_CORNER', 1…
+       |                      ^
+    1008|     expect(fidelityProblems(p, c.level, c.cls, c.points, { closed: c.c…
+    1009|     expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > x-strip: seed -16180, mandatory case 3452 (1 chain)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -11,8 +11,8 @@
+      "at": {
+        "x": 1070,
+        "y": 1485,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 4,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-strip: seed 31415, constructive case 8926 (3 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+        "x": 3180,
+-       "y": 3954,
++       "y": 3950,
+      },
+-     "code": "W_ATTRACTED",
++     "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": 3461,
+-       "y": 4000,
++       "x": 3180,
++       "y": 3950,
+      },
+-     "code": "W_PLACED",
++     "code": "W_ACUTE_CORNER",
++     "count": 2,
++   },
++   {
++     "at": {
++       "x": 3180,
++       "y": 3954,
++     },
++     "code": "W_ATTRACTED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-free+variant1: seed 30000, constructive case 5187 (4 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 3922,
+-       "y": 3526,
++       "x": 3970,
++       "y": 3692,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 2,
+    },
+    {
+      "at": {
+        "x": 3970,
+-       "y": 3526,
++       "y": 3692,
+      },
+-     "code": "W_ATTRACTED",
++     "code": "W_ACUTE_CORNER",
+      "count": 1,
+    },
+    {
+      "at": {
+        "x": 3970,
+-       "y": 3719,
++       "y": 3526,
+      },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 3970,
+-       "y": 3692,
+-     },
+-     "code": "W_STRETCH_SHARED",
++     "code": "W_ATTRACTED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-vertex: seed -16180, constructive case 2080 (5 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -11,16 +11,16 @@
+      "at": {
+        "x": 981,
+        "y": 3079,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 2,
++     "count": 1,
+    },
+    {
+      "at": {
+-       "x": 951,
+-       "y": 3033,
++       "x": 981,
++       "y": 3080,
+      },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 2,
++     "code": "W_ACUTE_CORNER",
++     "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > 2-bound: seed 38729, constructive case 3675 (8 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 1463,
+-       "y": 2363,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 1382,
+-       "y": 2633,
++       "x": 1477,
++       "y": 2370,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 3,
+    },
+    {
+      "at": {
+-       "x": 1460,
+-       "y": 2480,
++       "x": 1463,
++       "y": 2363,
+      },
+-     "code": "W_STRETCH_SHARED",
++     "code": "W_ATTRACTED",
+      "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > x-bound: seed 26457, random case 4571 (2 chains)
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2686,
+-       "y": 722,
++       "x": 3068,
++       "y": 753,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > x-vertex: seed -33166, constructive case 3131 (5 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(3) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 3064,
+-       "y": 144,
++       "x": 3325,
++       "y": 411,
++     },
++     "code": "W_PLACED",
++     "count": 4,
++   },
++   {
++     "at": {
++       "x": 3166,
++       "y": 248,
+      },
+      "code": "W_ATTRACTED",
+      "count": 1,
+    },
+    {
+      "at": {
+        "x": 3176,
+        "y": 213,
++     },
++     "code": "W_WEDGE_ROUTED",
++     "count": 1,
+    },
+-     "code": "W_PLACED",
+-     "count": 3,
++   {
++     "at": {
++       "x": 3064,
++       "y": 144,
++     },
++     "code": "W_STRETCH_SHARED",
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S5's third pass on the B-FUZZ cases S4 refused (register/s5-rescues.json): each commits within the bound, the arena valid > wedge-skip: seed -33166, random case 9814 (2 chains)
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -15,20 +15,12 @@
+      "code": "W_STRETCH_SHARED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 3661,
+-       "y": 3057,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+        "x": 3657,
+-       "y": 2963,
++       "y": 2954,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 4,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1233:26
+    1231|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1232|       if (!r.ok) return;
+    1233|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1234|     }, TIMEOUT);
+    1235|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed -5203, mandatory case 7499 (2 chains)
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -7,23 +7,15 @@
+      "code": "W_ATTRACTED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 1260,
+-       "y": 1742,
++       "x": 1214,
++       "y": 1721,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": 1260,
+-       "y": 1742,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "count": 7,
+    },
+    {
+      "at": {
+        "x": 3302,
+        "y": 1075,
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed -6203, constructive case 5217 (7 chains)
+AssertionError: expected [ …(3) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(4) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2192,
+-       "y": 1479,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 1425,
+-       "y": 2942,
+-     },
+-     "code": "W_ACUTE_CORNER",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 2192,
+-       "y": 1479,
++       "x": 2145,
++       "y": 1443,
+      },
+      "code": "W_WEDGE_ROUTED",
+      "count": 1,
+    },
+    {
+      "at": {
+-       "x": 2210,
+-       "y": 1393,
++       "x": 2074,
++       "y": 1591,
+      },
+-     "code": "W_PLACED",
+-     "count": 1,
++     "code": "W_ATTRACTED",
++     "count": 5,
+    },
+    {
+      "at": {
+-       "x": 2230,
+-       "y": 1408,
++       "x": 1425,
++       "y": 2942,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 1,
++     "count": 3,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed -8009, constructive case 1418 (8 chains)
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,8 @@
+      "at": {
+        "x": 2732,
+        "y": 2642,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 2732,
+-       "y": 2642,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "count": 8,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class E: seed 5309, constructive case 1390 (5 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(4) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -11,16 +11,32 @@
+      "at": {
+        "x": 3970,
+        "y": 2277,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 3,
++     "count": 2,
+    },
+    {
+      "at": {
+        "x": 3970,
+        "y": 2835,
+      },
+      "code": "W_ACUTE_CORNER",
+      "count": 2,
++   },
++   {
++     "at": {
++       "x": 3958,
++       "y": 2277,
++     },
++     "code": "W_WEDGE_ROUTED",
++     "count": 1,
++   },
++   {
++     "at": {
++       "x": 3970,
++       "y": 2333,
++     },
++     "code": "W_STRETCH_SHARED",
++     "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class S: seed 6907, random case 8147 (4 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,16 @@
+      "at": {
+        "x": 2473,
+        "y": 2234,
+      },
+      "code": "W_PLACED",
+-     "count": 4,
++     "count": 7,
+    },
+    {
+      "at": {
+-       "x": 3804,
+-       "y": 3496,
++       "x": 3795,
++       "y": 800,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 2,
++     "count": 3,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class V: seed 5903, fidelity case 3426 (7 chains)
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2244,
+-       "y": 1681,
++       "x": 2310,
++       "y": 2380,
+      },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "code": "W_PLACED",
++     "count": 4,
+    },
+    {
+      "at": {
+        "x": 2370,
+        "y": 2249,
+      },
+      "code": "W_ATTRACTED",
++     "count": 2,
++   },
++   {
++     "at": {
++       "x": 2272,
++       "y": 1613,
++     },
++     "code": "W_STRETCH_SHARED",
+      "count": 1,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: seed 5903, fidelity case 4185 (7 chains)
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 2129,
+-       "y": 1933,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1979,
+-       "y": 2023,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 2129,
+-       "y": 1933,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1960,
+-       "y": 2063,
++       "x": 2284,
++       "y": 1761,
+      },
+      "code": "W_PLACED",
+-     "count": 1,
++     "count": 5,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1268:28
+    1266|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1267|         if (!r.ok) return;
+    1268|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1269|         expect(dissolvableProblems(p)).toEqual([]);
+    1270|         return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class S: M0-a-08 overlay, 24 segments
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -52252,
+-       "y": -21091,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 3,
+-   },
+-   {
+-     "at": {
+-       "x": -51940,
+-       "y": -21430,
++       "x": -52288,
++       "y": -21095,
+      },
+      "code": "W_PLACED",
+      "count": 3,
+    },
+    {
+      "at": {
+        "x": -52280,
+        "y": -21119,
+      },
+-     "code": "W_STRETCH_SHARED",
++     "code": "W_ACUTE_CORNER",
+      "count": 1,
++   },
++   {
++     "at": {
++       "x": -52252,
++       "y": -21091,
++     },
++     "code": "W_ATTRACTED",
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1284:28
+    1282|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1283|         if (!r.ok) return;
+    1284|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1285|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+    1286|       });
+ ❯ test/insert/step3-5/router.test.ts:1276:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class D: M0-a-08 overlay, 20 segments
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -58456,
+-       "y": 6181,
++       "x": -58387,
++       "y": 5520,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": -58456,
+-       "y": 6127,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": -58387,
+-       "y": 6055,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": -58462,
+-       "y": 6206,
+-     },
+-     "code": "W_WEDGE_ROUTED",
+-     "count": 1,
++     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1284:28
+    1282|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1283|         if (!r.ok) return;
+    1284|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1285|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+    1286|       });
+ ❯ test/insert/step3-5/router.test.ts:1276:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S14's fifth pass on the cases the RESUME head refused for the bound (register/s14-rescues.json): each commits within the bound, the arena valid > class E: M0-a-08 trio (buffer arb-stroke, seed 8611), 102 segments
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "at": {
+        "x": -55334,
+-       "y": 1176,
++       "y": 1177,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+
+ ❯ test/insert/step3-5/router.test.ts:1284:28
+    1282|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1283|         if (!r.ok) return;
+    1284|         expect(r.warnings).toEqual(c.warnings);
+       |                            ^
+    1285|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+    1286|       });
+ ❯ test/insert/step3-5/router.test.ts:1276:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) > M0-a-08 overlay, class S: the last segment reversed commits within the bound, the arena valid
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -51940,
+-       "y": -21430,
++       "x": -51979,
++       "y": -21428,
+      },
+      "code": "W_PLACED",
+      "count": 3,
+    },
+    {
+      "at": {
+-       "x": -51970,
+-       "y": -21424,
++       "x": -51979,
++       "y": -21428,
+      },
+-     "code": "W_ATTRACTED",
+-     "count": 3,
++     "code": "W_ACUTE_CORNER",
++     "count": 1,
+    },
+    {
+      "at": {
+-       "x": -51940,
+-       "y": -21430,
++       "x": -51970,
++       "y": -21424,
+      },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 1,
++     "code": "W_ATTRACTED",
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1320:28
+    1318|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1319|         if (!r.ok) return;
+    1320|         expect(r.warnings).toEqual(want[c.class].warnings);
+       |                            ^
+    1321|         expect(r.value.placed.map((v) => at(p, v))).toEqual(want[c.cla…
+    1322|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+ ❯ test/insert/step3-5/router.test.ts:1311:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > LINE 2 E (round S16): a two-point chain's ends jointly — the start landed again on a later landing (E-JOINT) > M0-a-08 trio (buffer arb-stroke, seed 8611), class E: the last segment reversed commits within the bound, the arena valid
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "at": {
+-       "x": -55333,
+-       "y": 1151,
++       "x": -55331,
++       "y": 1234,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+
+ ❯ test/insert/step3-5/router.test.ts:1320:28
+    1318|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1319|         if (!r.ok) return;
+    1320|         expect(r.warnings).toEqual(want[c.class].warnings);
+       |                            ^
+    1321|         expect(r.value.placed.map((v) => at(p, v))).toEqual(want[c.cla…
+    1322|         expect(fidelityProblems(p, 0, 'mandatory', seg, {}, r.value.pl…
+ ❯ test/insert/step3-5/router.test.ts:1311:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing > integrated-73 (CITY integrated seed 73 (S6, 50 m)): class W, refused as on the base
+AssertionError: expected 'E_INVARIANT insert: no route from (-8…' to be 'E_INVARIANT insert: no route from (-8…' // Object.is equality
+
+Expected: "E_INVARIANT insert: no route from (-8530, 87011) to (-9283, 87375) keeps clearance (§3.10) within the fidelity bound (N-43); class W (notBuilt #2, M4): the design route's farthest vertex (-9157, 87405), 81.8 cm off"
+Received: "E_INVARIANT insert: no route from (-8530, 87011) to (-9283, 87375) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (-9157, 87405), 81.8 cm off"
+
+ ❯ test/insert/step3-5/router.test.ts:1380:41
+    1378|         expect(r.ok).toBe(false);
+    1379|         if (r.ok) return;
+    1380|         expect(`${r.code} ${r.detail}`).toBe(c.refused);
+       |                                         ^
+    1381|         expect(r.detail).toContain(`class ${c.class} (notBuilt #2, M4)…
+    1382|         expect(contentPrint(p)).toBe(before);
+ ❯ test/insert/step3-5/router.test.ts:1358:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing > site-relief-3000-default-77 (site spike relief-3000 seed 77, default and coarse (one input; S6, 50 m)): class D, refused as on the base
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > S15: the router's set (register/s15-routerset.json) — the seven inputs round S18's gate route commits, judged; the seven others refused with the base's exact detail, writing nothing > flat-9 (the flat CITY fixture's outline 9 at 180 m (cityRun's settlementPerimeter)): class S, refused as on the base
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/router.test.ts:1378:22
+    1376|           return;
+    1377|         }
+    1378|         expect(r.ok).toBe(false);
+       |                      ^
+    1379|         if (r.ok) return;
+    1380|         expect(`${r.code} ${r.detail}`).toBe(c.refused);
+ ❯ test/insert/step3-5/router.test.ts:1358:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > F2: optional chains S5 refused E_BELOW_MIN_EDGE for the bound now commit within it (register/s6-lifecycle.json) > pass3-optional: the optional chain commits within the bound, the arena valid, its warnings as recorded
+AssertionError: expected [ Array(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 1765,
+-       "y": 2248,
+-     },
+-     "code": "W_ATTRACTED",
+-     "count": 1,
+-   },
+-   {
+-     "at": {
+-       "x": 1217,
+-       "y": 2789,
++       "x": 1756,
++       "y": 2304,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 8,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1508:26
+    1506|       if (!r.ok) return;
+    1507|       expect(c.log[c.log.length - 1].cls).toBe('optional');
+    1508|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+    1509|       // pass2-optional commits from round S9 on the first pass's stri…
+    1510|       // pass3-optional still reports the in-bound landing's W_PLACED.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded > strict-first: random seed -5203 (2 chains) — commits
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(2) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,24 @@
+      "at": {
+        "x": 2846,
+        "y": 3193,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 27,
++     "count": 20,
+    },
+    {
+      "at": {
+        "x": 3224,
+        "y": 3001,
+      },
+      "code": "W_STRETCH_SHARED",
+-     "count": 16,
++     "count": 12,
++   },
++   {
++     "at": {
++       "x": 2878,
++       "y": 3091,
++     },
++     "code": "W_PLACED",
++     "count": 6,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1560:38
+    1558|       if (c.code === undefined) {
+    1559|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1560|         if (r.ok) expect(r.warnings).toEqual(c.warnings);
+       |                                      ^
+    1561|         return;
+    1562|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded > endpoint-refused: random seed -5407 (2 chains) — refused E_BELOW_MIN_ANGLE
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/insert/step3-5/router.test.ts:1563:20
+    1561|         return;
+    1562|       }
+    1563|       expect(r.ok).toBe(false);
+       |                    ^
+    1564|       if (r.ok) return;
+    1565|       expect([r.code, r.detail]).toEqual([c.code, c.detail]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/31]⎯
+
+ FAIL  |kernel| test/insert/step3-5/router.test.ts > C-0423, N-4, N-11, N-14: the hardening round S9's register (register/s9-register.json) — each last chain's outcome as recorded > passover-rescue: constructive seed 5309 (4 chains) — commits
+AssertionError: expected [ { code: 'W_ATTRACTED', …(2) }, …(1) ] to deeply equal [ { code: 'W_ATTRACTED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -3,32 +3,16 @@
+      "at": {
+        "x": 3311,
+        "y": 2386,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 7,
+-   },
+-   {
+-     "at": {
+-       "x": 3308,
+-       "y": 2415,
+-     },
+-     "code": "W_PLACED",
+      "count": 4,
+-   },
+-   {
+-     "at": {
+-       "x": 3309,
+-       "y": 2149,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 2,
+    },
+    {
+      "at": {
+        "x": 3244,
+        "y": 2259,
+      },
+-     "code": "W_ACUTE_CORNER",
++     "code": "W_PLACED",
+      "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/router.test.ts:1560:38
+    1558|       if (c.code === undefined) {
+    1559|         expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    1560|         if (r.ok) expect(r.warnings).toEqual(c.warnings);
+       |                                      ^
+    1561|         return;
+    1562|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/31]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  31 failed | 96 passed (127)
+   Start at  22:02:44
+   Duration  8.39s (tests 84%, transform 13%, import 2%)
+

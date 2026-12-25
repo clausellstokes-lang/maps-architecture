@@ -1,0 +1,5 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/insert/step3-5/certificate.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/certificate.ts
+234c234
+<     if (level > n || rules.split === false) continue;
+---
+>     if (level > n || rules.split !== 0) continue;

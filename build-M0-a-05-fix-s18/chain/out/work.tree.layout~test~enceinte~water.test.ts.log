@@ -1,0 +1,18 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -341026746 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-341026746 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/water.test.ts (18 tests) 33525ms
+   ✓ the water gate on a synthetic river (C-0087) (8)
+     ✓ seed 1: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 4818ms
+     ✓ seed 4: one water gate per crossing, its gate_end vertices on the shores, banks set, way null, N unchanged 3678ms
+     ✓ the pull keeps each water crossing where the boundary crosses: under a field pulling the vertices about the crossings out, the bank points stay on the shores 24480ms
+   ✓ a crossing whose chord would leave the water (C-0226 (7); §2.2 rule 7) (2)
+     ✓ through the strategy: the oblique crossing is routed along its banks to a clear chord and commits, each water gate one wall_gate edge (C-0324; was refused E_INVARIANT `water` under C-0300) 496ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  22:20:15
+   Duration  36.06s (tests 93%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~enceinte~water.test.ts.json

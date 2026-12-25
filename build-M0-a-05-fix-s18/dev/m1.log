@@ -1,0 +1,10 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/mutmirror/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1684600827 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1684600827 draws the same cases (Q96, C-0057)
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  20:45:15
+   Duration  403.28s (tests 100%)
+

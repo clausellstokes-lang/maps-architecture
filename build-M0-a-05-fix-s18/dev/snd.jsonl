@@ -1,0 +1,16 @@
+{"at":"sliver/0","totals":{"ok":4}}
+{"at":"sliver/50","totals":{"ok":324,"E_BELOW_MIN_EDGE":4,"E_DEGENERATE":1}}
+{"at":"sliver/100","totals":{"ok":631,"E_BELOW_MIN_EDGE":9,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1}}
+{"at":"sliver/150","totals":{"ok":950,"E_BELOW_MIN_EDGE":12,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":1}}
+{"at":"sliver/200","totals":{"ok":1229,"E_BELOW_MIN_EDGE":17,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":1}}
+{"at":"sliver/250","totals":{"ok":1560,"E_BELOW_MIN_EDGE":22,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":1,"E_BELOW_MIN_ANGLE":1}}
+{"at":"sliver/300","totals":{"ok":1865,"E_BELOW_MIN_EDGE":25,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":3,"E_BELOW_MIN_ANGLE":1,"E_INVARIANT base":2,"E_INVARIANT leak":2,"E_INVARIANT rim":2,"E_INVARIANT pair":2,"E_INVARIANT share":2,"E_INVARIANT joint":2}}
+{"at":"sliver/350","totals":{"ok":2168,"E_BELOW_MIN_EDGE":31,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":6,"E_BELOW_MIN_ANGLE":1,"E_INVARIANT base":3,"E_INVARIANT leak":3,"E_INVARIANT rim":3,"E_INVARIANT pair":3,"E_INVARIANT share":3,"E_INVARIANT joint":4}}
+{"key":"sliver/360","i":9,"c":"pair","points":[[1903,1855],[2281,1876],[2042,2012],[2164,1990],[1955,1862]]}
+{"at":"sliver/400","totals":{"ok":2492,"E_BELOW_MIN_EDGE":36,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":6,"E_BELOW_MIN_ANGLE":1,"E_INVARIANT base":3,"E_INVARIANT leak":3,"E_INVARIANT rim":3,"E_INVARIANT pair":3,"E_INVARIANT share":3,"E_INVARIANT joint":4,"ok pair":1}}
+{"at":"sliver/450","totals":{"ok":2807,"E_BELOW_MIN_EDGE":39,"E_DEGENERATE":5,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":7,"E_BELOW_MIN_ANGLE":1,"E_INVARIANT base":3,"E_INVARIANT leak":3,"E_INVARIANT rim":3,"E_INVARIANT pair":3,"E_INVARIANT share":3,"E_INVARIANT joint":4,"ok pair":1}}
+{"at":"sliver/500","totals":{"ok":3109,"E_BELOW_MIN_EDGE":40,"E_DEGENERATE":6,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":10,"E_BELOW_MIN_ANGLE":1,"E_INVARIANT base":5,"E_INVARIANT leak":5,"E_INVARIANT rim":5,"E_INVARIANT pair":5,"E_INVARIANT share":5,"E_INVARIANT joint":6,"ok pair":1}}
+{"at":"sliver/550","totals":{"ok":3407,"E_BELOW_MIN_EDGE":49,"E_DEGENERATE":6,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":11,"E_BELOW_MIN_ANGLE":2,"E_INVARIANT base":6,"E_INVARIANT leak":6,"E_INVARIANT rim":6,"E_INVARIANT pair":6,"E_INVARIANT share":6,"E_INVARIANT joint":7,"ok pair":1}}
+{"at":"sliver/600","totals":{"ok":3725,"E_BELOW_MIN_EDGE":52,"E_DEGENERATE":6,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":12,"E_BELOW_MIN_ANGLE":2,"E_INVARIANT base":7,"E_INVARIANT leak":7,"E_INVARIANT rim":7,"E_INVARIANT pair":7,"E_INVARIANT share":7,"E_INVARIANT joint":8,"ok pair":1}}
+{"at":"sliver/650","totals":{"ok":4056,"E_BELOW_MIN_EDGE":60,"E_DEGENERATE":7,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":12,"E_BELOW_MIN_ANGLE":2,"E_INVARIANT base":7,"E_INVARIANT leak":7,"E_INVARIANT rim":7,"E_INVARIANT pair":7,"E_INVARIANT share":7,"E_INVARIANT joint":8,"ok pair":1}}
+{"at":"sliver/700","totals":{"ok":4381,"E_BELOW_MIN_EDGE":66,"E_DEGENERATE":8,"E_BELOW_MIN_EDGE joint":1,"E_INVARIANT":15,"E_BELOW_MIN_ANGLE":2,"E_INVARIANT base":8,"E_INVARIANT leak":9,"E_INVARIANT rim":8,"E_INVARIANT pair":8,"E_INVARIANT share":8,"E_INVARIANT joint":9,"ok pair":1}}

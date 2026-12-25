@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1561926311 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1561926311 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2278ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1164ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 373ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 354ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 324ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  23:32:38
+   Duration  4.49s (tests 52%, transform 40%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~siting~plaza.test.ts.json

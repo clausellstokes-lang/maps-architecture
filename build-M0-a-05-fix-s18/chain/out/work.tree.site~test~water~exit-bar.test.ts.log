@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2139343357 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2139343357 draws the same cases (Q96, C-0057)
+ ✓ |site| test/water/exit-bar.test.ts (2 tests) 71338ms
+   ✓ the exit bar: S1's L0 batch on 100 river seeds (§4.2 S1 (5), (8), (9); §16 M0 (e)) (2)
+     ✓ 100 seeds on the CITY rung (100 ha frame): every commit holds every hard invariant, every deck_end resolves, sites ≥ 40 m apart, every deck within ±10° of the averaged flow's normal 14444ms
+     ✓ three full CITY frames, among them a ring the fast path refuses (the kernel's buffer takes it): the same checks 56892ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:35:16
+   Duration  72.92s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.site~test~water~exit-bar.test.ts.json

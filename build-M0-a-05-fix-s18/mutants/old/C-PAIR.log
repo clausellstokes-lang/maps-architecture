@@ -1,0 +1,50 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1281757465 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1281757465 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (22 tests | 1 failed) 21735ms
+   ❯ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     × 5501/mandatory/3455/way:m: connected before the gate route commits it 3574ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > 5501/mandatory/3455/way:m: connected before the gate route commits it
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      2612,
+      1944,
+    ],
+    [
+      2113,
+      230,
+    ],
+  ],
+  "walls": [
+    "(2613, 1413)–(1899, 1492) L1 no seat",
+    "(2613, 1413)–(2814, 3280) L1",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:67:80
+     65|     it(`${c.name}: connected before the gate route commits it`, () => {
+     66|       const { p, last } = standing(c);
+     67|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+       |                                                                                ^
+     68|     }, TIMEOUT);
+     69|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  21:42:30
+   Duration  23.82s (tests 92%, transform 6%, import 1%)
+

@@ -1,0 +1,69 @@
+C-CONF in /home/user/maps-scratch/waves/check-M0-a-05/s18/m1
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (23 tests | 1 failed) 11035ms
+   ✓ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     ✓ T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off 232ms
+     ✓ T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 293ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1119ms
+     ✓ 7507/fidelity/837/arr:s4: connected before the gate route commits it 88ms
+     ✓ flat-11: connected before the gate route commits it 137ms
+     ✓ trio-classC-capture: connected before the gate route commits it 200ms
+     ✓ q211-capture: connected before the gate route commits it 30ms
+     ✓ integrated-751: connected before the gate route commits it 126ms
+     ✓ flat-16: connected before the gate route commits it 149ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 240ms
+     ✓ flat-10: connected before the gate route commits it 113ms
+     ✓ 5501/mandatory/3455/way:m: connected before the gate route commits it 1748ms
+     ✓ -6803/constructive/1466/way:5: connected before the gate route commits it 71ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1159ms
+     ✓ 7507/constructive/6368/way:0: connected before the gate route commits it 140ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1201ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1608ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 343ms
+   ❯ LINE 3 (round S18): what the certificate cuts (5)
+     × a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected) 33ms
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 737ms
+     ✓ integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 213ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 552ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 491ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected)
+AssertionError: expected undefined to deeply equal [ [ 1000, 1500 ], [ 1000, 2500 ] ]
+
+- Expected:
+[
+  [
+    1000,
+    1500,
+  ],
+  [
+    1000,
+    2500,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:92:26
+     90|   it('a conflict pair: three runs of one apex within minEdge of one an…
+     91|     const cut = cutOf(CONFLICT);
+     92|     expect(cut?.segment).toEqual([[1000, 1500], [1000, 2500]]);
+       |                          ^
+     93|     expect(cut?.walls.some((w) => w.endsWith('conflict'))).toBe(true);
+     94|     expect(cutOf(CONFLICT, { conflict: false })).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  05:42:02
+   Duration  12.18s (tests 92%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/C-CONF.kernel.json

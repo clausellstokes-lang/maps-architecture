@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 746420044 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=746420044 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/chord.test.ts (12 tests) 5790ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay: gate:w0's chord from pin to pin (N-54 (1) residual) (3)
+     ✓ commits with every water gate's chord one wall edge from gate_end 0 to gate_end 1: 0 ungated wet sides under the strict reading 2545ms
+     ✓ the twin with the pin withheld — a stage-1 wall vertex in the water 10 cm off the chord, no shore vertex to settle on — is refused E_INVARIANT `water` before the pull, nothing written 1011ms
+     ✓ the twin whose chord the insertion splits — a stage-1 wall stub crossing gate:w0's chord in the water, 3 m each side — is refused inside the batch (the wall_gate run is 2 edges), nothing written 2114ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:13:53
+   Duration  8.98s (tests 66%, transform 29%, import 5%)
+
+  Transform  |layout| transforming modules took 2.58s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~enceinte~chord.test.ts.json

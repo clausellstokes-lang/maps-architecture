@@ -1,0 +1,7 @@
+
+> plat-workspace@0.0.0 build /home/user/maps-scratch/waves/check-M0-a-05/s18/base/plat
+> node scripts/build.mjs
+
+packages/kernel/src/adapters/simplex-noise.ts(8,31): error TS2307: Cannot find module 'simplex-noise' or its corresponding type declarations.
+build: tsc -b failed (exit 2)
+ ELIFECYCLE  Command failed with exit code 2.

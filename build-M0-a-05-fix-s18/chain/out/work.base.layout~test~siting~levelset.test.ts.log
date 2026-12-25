@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2104961486 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2104961486 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 5164ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1096ms
+     ✓ seed 1: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 565ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 948ms
+     ✓ seed 7: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 564ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 904ms
+     ✓ seed 20251005: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 570ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  23:32:20
+   Duration  7.32s (tests 72%, transform 24%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~siting~levelset.test.ts.json

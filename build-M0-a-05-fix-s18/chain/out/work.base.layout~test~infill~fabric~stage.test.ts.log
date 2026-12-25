@@ -1,0 +1,21 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1682127758 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1682127758 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/stage.test.ts (8 tests) 2903ms
+   ✓ S8 over two districts sharing an arterial (7)
+     ✓ each lane’s width reaches the kerb: the width map holds it, and every block’s kerb keeps half of it off the lane’s centreline 778ms
+     ✓ two runs of one input give equal outputs and equal arenas 1536ms
+   ✓ a district whose fabric no strategy is registered for (1)
+     ✓ is refused, reported not_built, and the others are cut 541ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  23:22:44
+   Duration  7.30s (tests 41%, transform 30%, import 29%)
+
+  Transform  |layout| transforming modules took 2.15s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~infill~fabric~stage.test.ts.json

@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/representation.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/restage.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/shadow-prod.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/shadow.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/tileRings.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/vertexcontact.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/bands/widthstep.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/booleans-buffers/booleans.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/booleans-buffers/buffer.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/booleans-buffers/growth.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/booleans-buffers/inset-bisection.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/test/arr/booleans-buffers/offset-inset.test.ts

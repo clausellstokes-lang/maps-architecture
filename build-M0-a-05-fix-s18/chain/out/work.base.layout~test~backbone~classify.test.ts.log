@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2008434579 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2008434579 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/backbone/classify.test.ts (6 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  21:58:16
+   Duration  2.67s (transform 83%, import 16%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.10s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~backbone~classify.test.ts.json

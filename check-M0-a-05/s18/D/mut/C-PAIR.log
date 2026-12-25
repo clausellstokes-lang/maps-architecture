@@ -1,0 +1,103 @@
+C-PAIR in /home/user/maps-scratch/waves/check-M0-a-05/s18/m1
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat
+
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (23 tests | 2 failed) 10954ms
+   ❯ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     × T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off 110ms
+     ✓ T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 242ms
+     ✓ 5501/random/3980/way:x: connected before the gate route commits it 1185ms
+     ✓ 7507/fidelity/837/arr:s4: connected before the gate route commits it 80ms
+     ✓ flat-11: connected before the gate route commits it 79ms
+     ✓ trio-classC-capture: connected before the gate route commits it 252ms
+     ✓ q211-capture: connected before the gate route commits it 25ms
+     ✓ integrated-751: connected before the gate route commits it 92ms
+     ✓ flat-16: connected before the gate route commits it 119ms
+     ✓ -6007/random/2617/way:b1: connected before the gate route commits it 228ms
+     ✓ flat-10: connected before the gate route commits it 73ms
+     × 5501/mandatory/3455/way:m: connected before the gate route commits it 1603ms
+     ✓ -6803/constructive/1466/way:5: connected before the gate route commits it 72ms
+     ✓ -6203/mandatory/299/way:b0: connected before the gate route commits it 1051ms
+     ✓ 7507/constructive/6368/way:0: connected before the gate route commits it 132ms
+     ✓ 20261013/mandatory/7785/way:b1: connected before the gate route commits it 1224ms
+     ✓ 5501/mandatory/3455/way:m again with no seat admitted by a partner: cut (mutant C-PAIR) 1676ms
+   ✓ LINE 3 (round S18): what the certificate leaves open (1)
+     ✓ a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) 370ms
+   ✓ LINE 3 (round S18): what the certificate cuts (5)
+     ✓ a conflict pair: three runs of one apex within minEdge of one another across the band of a two-point chain; the chain is refused for the bound (mutant C-CONF: connected) 208ms
+     ✓ -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 765ms
+     ✓ integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 230ms
+     ✓ site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 594ms
+     ✓ site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 536ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain commits, judged; cut with that rule off
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      2000,
+      1000,
+    ],
+    [
+      2010,
+      3000,
+    ],
+  ],
+  "walls": [
+    "(100, 2000)–(3900, 2000) L0 no seat",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:53:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > 5501/mandatory/3455/way:m: connected before the gate route commits it
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      2612,
+      1944,
+    ],
+    [
+      2113,
+      230,
+    ],
+  ],
+  "walls": [
+    "(2613, 1413)–(1899, 1492) L1 no seat",
+    "(2613, 1413)–(2814, 3280) L1",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:68:80
+     66|     it(`${c.name}: connected before the gate route commits it`, () => {
+     67|       const { p, last } = standing(c);
+     68|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+       |                                                                                ^
+     69|     }, TIMEOUT);
+     70|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 21 passed (23)
+   Start at  05:42:30
+   Duration  12.13s (tests 92%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/mut/C-PAIR.kernel.json

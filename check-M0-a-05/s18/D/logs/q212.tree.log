@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+stdout | test/kernel/arr-booleans-buffers/agreement-buffer.test.ts > buffer agrees with both oracles, split by attraction (§3.7, §13.1) > buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths
+arr/buffer: seed 1186406395 — 1000 cases — drawn 992 (unattracted 284, share 0.286; attracted 708, share 0.714); passed 284 + 708; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; W_PLACED cases 161 (failed 0); stretch beyond √2·attractCm 92 (failed 0, farthest 1996.1 cm); snap-rounded {}; sources {"arb-near-collinear":79,"arb-chain-sparse":407,"arb-thin":64,"arb-chain":265,"arb-stroke":131,"limit/no-input-buffer-empty":16,"further/buffer-flat-ends":11,"further/buffer-square-joins":7,"further/buffer-miter-joins":12}; guard 100; refused by our engine: insertChain's 8 (setup 0; cap 17), own 0 (cap 1) {"insertChain/E_INVARIANT":8} (seed 1186406395; replay with PLAT_FUZZ_SEED=1186406395)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-buffer.test.ts (1 test) 79521ms
+   ✓ buffer agrees with both oracles, split by attraction (§3.7, §13.1) (1)
+     ✓ buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths 79508ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:33:13
+   Duration  81.50s (tests 98%, transform 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/logs/q212.tree.json

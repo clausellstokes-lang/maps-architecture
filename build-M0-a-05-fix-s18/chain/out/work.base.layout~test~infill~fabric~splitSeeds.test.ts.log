@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1172047692 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1172047692 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/splitSeeds.test.ts (11 tests) 7380ms
+   ✓ a split child’s seed lies inside the parent’s kerb at the cut, on its side of the spine (J318, C-0338) (5)
+     ✓ fixture seed 4: the face splits; each child's seed lies in the block's part on its side, never in the other component 1591ms
+     ✓ fixture seed 2: the face splits; each child's seed lies in the block's part on its side, never in the other component 1933ms
+   ✓ the CITY reproductions: integrated 4 and 7, fusion 3 (J318) — red before, green after (4)
+     ✓ fusion 3 block:9hfkbahxmkdbk: each side's part of the kerb at the cut holds exactly one seed — the recorded ones after, not before; kerbSeed with the parent on the rebuilt arena 319ms
+   ✓ a split child whose kerb holds no part of the parent’s records no seed — fewer seeds than L1 faces, never a wrong one (notes N-26 C11; queue row L25) (2)
+     ✓ fixture seed 4: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1176ms
+     ✓ fixture seed 2: every back-lane / through-alley block records no seed, every other block its one; S8 commits 1666ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  23:22:26
+   Duration  9.85s (tests 76%, transform 20%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~infill~fabric~splitSeeds.test.ts.json

@@ -1,0 +1,10 @@
+{"key":"sliver/18822","event":{"far3":1}}
+{"key":"sliver/20379","event":{"far3":1}}
+{"key":"sliver/20379","m":"FAR2","i":7,"base":"way:d7 ok W_ATTRACTED2 2027,2268 1904,2253 1944,2309","got":"way:d7 ok W_ATTRACTED5 W_PLACED2 W_STRETCH_SHARED3 2027,2268 1834,2244 1944,2309","ev":{"far3":1}}
+{"key":"sliver/20766","event":{"far3":1}}
+{"key":"sliver/20766","m":"FAR2","i":8,"base":"way:d8 ok W_ATTRACTED3 W_STRETCH_SHARED1 2263,2132 2143,2126 2145,2226 1899,1638 2045,1622","got":"way:d8 ok W_ATTRACTED9 W_STRETCH_SHARED7 2263,2132 2143,2126 2166,2300 1899,1638 2045,1622","ev":{"far3":1}}
+{"key":"sliver/27388","event":{"far3":1}}
+{"key":"sliver/27388","m":"FAR2","i":8,"base":"way:d8 ok W_ATTRACTED3 W_STRETCH_SHARED1 1916,2077 1916,2077 2074,2192 1903,1948","got":"way:d8 ok W_ATTRACTED9 W_STRETCH_SHARED7 1916,2077 1916,2077 2063,2267 1903,1948","ev":{"far3":1}}
+{"key":"sliver/30619","event":{"fifth":1,"fifthok":1,"far3":1}}
+{"key":"sliver/30619","m":"FAR2","i":6,"base":"way:d6 ok W_ATTRACTED3 W_WEDGE_ROUTED2 W_STRETCH_SHARED1 2229,2057 2279,2302 2026,2120 1875,2258","got":"way:d6 ok W_ATTRACTED4 W_PLACED3 W_STRETCH_SHARED3 2229,2057 2279,2302 1975,2065 1875,2258","ev":{"fifth":1,"fifthok":1,"far3":1}}
+{"key":"sliver/30828","m":"P5-NOEXT","i":8,"base":"way:d8 ok W_ATTRACTED4 W_PLACED6 W_ACUTE_CORNER2 1780,1948 1924,1791 2049,2018 1979,2000 1962,2071","got":"way:d8 ok W_ATTRACTED3 W_PLACED5 W_ACUTE_CORNER2 1780,1948 1924,1791 2049,2018 1979,2000 1937,2066","ev":{"fifth":1,"fifthok":1}}

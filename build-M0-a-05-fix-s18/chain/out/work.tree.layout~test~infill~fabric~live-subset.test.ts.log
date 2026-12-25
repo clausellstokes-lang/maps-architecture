@@ -1,0 +1,17 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1242622232 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1242622232 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (5 tests) 12335ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741) (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 2216ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 2068ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, and some are handed a retired entry 3995ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 4053ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:19:51
+   Duration  17.44s (tests 71%, import 18%, transform 11%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~infill~fabric~live-subset.test.ts.json

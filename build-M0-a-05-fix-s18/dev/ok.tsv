@@ -1,0 +1,66 @@
+-5407/constructive/1421/way:1	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6007/constructive/9870/way:7	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6203/mandatory/3206/way:m	W	mandatory	E_INVARIANT	OPEN	certificate connected, no build
+-6421/constructive/1908/way:6	D	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7207/constructive/7564/way:7	S	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7207/mandatory/5947/way:m	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7411/mandatory/1905/way:m	S	mandatory	E_INVARIANT	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_INVARIANT insert: no route from (127, 2221) to (3715, 3615) keeps cl
+-7817/constructive/223/way:2	S	mandatory	E_INVARIANT	OPEN	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule — review-2 S3: the build re-enters a vertex of its own path (the walk judge)
+20261013/mandatory/7785/way:b1	P	mandatory	retrace	OPEN (form (1') by the kernel's cut back)	fifth pass: cut back at the corner (3021, 956); path vertices besides pprev 5, the nearest 1041.8 cm off; pprev 3128.6 cm off — a §3.10-clean build with no retrace exists — review-2 S1, S2: C-0456 (3) is a conflict of rules, not a proof that no route exists; not certified here
+5309/random/6041/way:b1	S	mandatory	E_LEVEL	OPEN	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_LEVEL a new edge of an L2 batch lies outside every L0 face: no paren — review-2 S3: the build re-enters a vertex of its own path (the walk judge)
+5501/constructive/4580/way:4	V	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5501/random/3980/way:x	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5701/mandatory/4114/way:b1	S	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5903/mandatory/6439/way:b1	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6101/random/4165/way:b0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6703/constructive/6605/way:5	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6703/random/5201/way:x	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7507/fidelity/837/arr:s4	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7507/random/646/way:x	V	optional	E_BELOW_MIN_EDGE	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (1065
+8101/random/5432/way:b1	E	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+8101/random/6954/way:b2	S	mandatory	E_LEVEL	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+8101/random/942/way:b1	E	optional	E_BELOW_MIN_EDGE	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (100.
+-5203/random/3817/way:b2	D	mandatory	E_LEVEL	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_LEVEL a new edge of an L1 batch lies outside every L0 face: no paren
+-5407/random/8316/way:b2	S	mandatory	E_LEVEL	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-5623/random/5182/way:b1	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6007/random/2617/way:b1	E	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6203/constructive/5756/way:4	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6203/random/3512/way:b1	E	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7207/constructive/9021/way:0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7603/constructive/8552/way:3	D	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7817/random/3181/way:b1	S	mandatory	E_LEVEL	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+20261013/constructive/2232/way:5	S	optional	E_BELOW_MIN_EDGE	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (180.
+5309/random/2776/way:x	S	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5309/random/7976/way:b2	V	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5501/mandatory/3455/way:m	S	mandatory	E_LEVEL	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5701/constructive/9719/way:5	E	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6101/mandatory/4165/way:m	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6101/random/6480/way:b2	D	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6301/random/978/way:b2	D	optional	E_BELOW_MIN_EDGE	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (32.6
+6521/random/9487/way:b1	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6703/random/5515/way:x	D	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6907/random/1341/way:b2	S	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7507/random/5466/way:b2	W	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7703/constructive/3993/way:5	V	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7901/random/3102/way:b1	S	optional	E_BELOW_MIN_EDGE	OPEN	R2: connected once the gates of the chain's other segments are admitted — unproven
+8101/mandatory/9213/way:m	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-5203/constructive/8328/way:5	V	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6203/mandatory/299/way:b0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6203/random/299/way:b0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6607/constructive/2298/way:5	W	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-6803/constructive/1466/way:5	E	optional	E_BELOW_MIN_ANGLE	OPEN	certificate connected, no build
+-7411/constructive/2122/way:6	E	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+-7411/random/14/way:b1	W	mandatory	E_INVARIANT	OPEN	certificate connected, no build
+-8009/constructive/802/way:2	E	optional	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5101/constructive/6421/way:4	E	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5101/mandatory/3523/way:b1	S	mandatory	E_LEVEL	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5309/random/3193/way:b0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5501/mandatory/3980/way:m	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+5903/constructive/6870/way:7	D	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6301/constructive/7010/way:3	E	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6301/mandatory/3156/way:m	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6703/random/4112/way:b0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+6907/constructive/287/way:5	E	optional	E_BELOW_MIN_ANGLE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7507/constructive/6368/way:0	E	mandatory	E_INVARIANT	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_INVARIANT insert: no route from (2069, 3810) to (1921, 3168) keeps c
+7507/random/5900/way:x	S	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+8101/random/4373/way:x	E	optional	E_BELOW_MIN_EDGE	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule

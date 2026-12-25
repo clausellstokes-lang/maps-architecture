@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1274112411 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1274112411 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5cd/seeds.test.ts (3 tests) 19730ms
+   ✓ Q149: no secondary street at flat seeds 2, 3 and 6 on the 900 ha / 30 ha walled frame — the frame, not a defect (3)
+     ✓ seed 2: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 7296ms
+     ✓ seed 3: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 6272ms
+     ✓ seed 6: no stage holds a seed, each for its stated reason; S5c draws nothing and grows nothing 6160ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:15:03
+   Duration  22.55s (tests 88%, transform 10%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~growth~s5cd~seeds.test.ts.json

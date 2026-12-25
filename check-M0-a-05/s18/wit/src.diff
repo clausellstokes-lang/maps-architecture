@@ -1,0 +1,1214 @@
+diff -ru base/plat/packages/kernel/src/insert/insertChain.ts tree/plat/packages/kernel/src/insert/insertChain.ts
+--- base/plat/packages/kernel/src/insert/insertChain.ts	2026-12-23 05:09:23.571902690 +0000
++++ tree/plat/packages/kernel/src/insert/insertChain.ts	2026-12-22 22:01:56.000000000 +0000
+@@ -32,7 +32,11 @@
+ // landings keep a far endpoint fallback within the bound (`ctx.strip`; the fourth tries step 2's free spot first). The
+ // first pass's refusal other than E_INVARIANT, and the second pass's other than one for the bound, are final; otherwise
+ // only a later pass's commit replaces the refusal before it, so a chain the third and fourth passes refuse too keeps the
+-// second pass's code. A refusal for the bound names its class (§13.1 (3): the provenance of the design route's
++// second pass's code. A chain still refused for the bound then gets the fifth pass (round S14: every reading held to the
++// bound of the segment's own input), whose last reading of a segment is the port route (round S18, `portRoute`): a search
++// over the vertices, the seats and the ends' landings within the bound, seats nearer than `minEdge` to another run placed
++// together with their neighbours on it. A chain above L0 with a point farther than the bound outside every L0 face is
++// refused E_LEVEL instead (`beyondL0`; §2.2 rule 2). A refusal for the bound names its class (§13.1 (3): the provenance of the design route's
+ // farthest vertex, `refusalClass`; KI-1's residual, notBuilt #2 at M4), and an optional chain's names the class's
+ // precision rules that stopped the in-bound passes. A route never re-enters a vertex already on its path (item 130
+ // (d): cut back there, snapRound.ts); a later segment whose route retraces an edge of the chain's path before it is cut
+@@ -58,8 +62,6 @@
+ // Rulings: N-37 – N-46, N-53, N-55, N-61 (checks/M0-spec-notes.md).
+ import {
+   addRole,
+-  allocVertex,
+-  freeVertex,
+   handleOf,
+   isHalfEdgeLive,
+   isVertexLive,
+@@ -73,7 +75,7 @@
+   type RoleRow,
+   type VertexId,
+ } from '../arena/index.js';
+-import { beginIndexBatch, endIndexBatch, indexAdd, indexChange, indexDelete, indexOf, isItemLive, ITEM_VERTEX, query } from '../index/index.js';
++import { beginIndexBatch, endIndexBatch, indexChange, indexDelete, indexOf, isItemLive, query } from '../index/index.js';
+ import { belowMinEdge, err, LATTICE, ok, ratio, type KernelResult, type Warning } from '../num/index.js';
+ import type { LatticePoint, Level } from '../types/index.js';
+ import { applyAttraction, planAttraction } from './attractVertex.js';
+@@ -82,8 +84,8 @@
+ import { segmentCloserThan } from './placement.js';
+ import { decimate, segmentsMeet, type Knot } from './decimate.js';
+ import { carriesRow } from './splitThrough.js';
+-import { rewalk, TX_FACES_WALKED } from './rewalk.js';
+-import { clearanceProblem, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound } from './snapRound.js';
++import { outsideDetail, rewalk, TX_FACES_WALKED } from './rewalk.js';
++import { clearanceBreach, crowded, portSearch, OVER_LIMIT, recordHolding, RETRACE_DETAIL, routeAlongExisting, share, snapRound, writePorts, type ClearanceBreach, type Port } from './snapRound.js';
+ import {
+   applyLanding,
+   carriesOwnKey,
+@@ -99,6 +101,7 @@
+   ownShapeVertex,
+   pieceFrom,
+   pieceOf,
++  placeFree,
+   planLanding,
+   recordSplit,
+   routeBetween,
+@@ -112,7 +115,6 @@
+   type Provenance,
+ } from './stretch.js';
+ import { chainCorner, wedgeOutcome } from './wedge.js';
+-import { setVerticesOut } from '../arena/write.js';
+ 
+ const ATTRACT = LATTICE.attractCm;
+ const ATTRACT_SQ = LATTICE.attractCm * LATTICE.attractCm;
+@@ -169,14 +171,7 @@
+     if (merges(l.kind === 'free' ? l.at : landingPoint(p, l))) return merged();
+     let v: VertexId;
+     if (l.kind === 'free') {
+-      v = allocVertex(p, l.at, n, 0);
+-      const fresh = v;
+-      ctx.undo.push(() => {
+-        setVerticesOut(p, fresh, -1);
+-        freeVertex(p, fresh);
+-      });
+-      indexAdd(p, { kind: ITEM_VERTEX, level: n, slot: v });
+-      tx.journal.vertices.push(v);
++      v = placeFree(ctx, l.at);
+       warn(tx, ctx.warnings, 'W_PLACED', l.at);
+     } else v = applyLanding(ctx, l);
+     warn(tx, ctx.warnings, 'W_ATTRACTED', pt);
+@@ -258,14 +253,7 @@
+     warn(tx, ctx.warnings, 'W_ATTRACTED', pt);
+     return ok({ vertex: kept.value, merged: false });
+   }
+-  const v = allocVertex(p, pt, n, 0);
+-  ctx.undo.push(() => {
+-    setVerticesOut(p, v, -1);
+-    freeVertex(p, v);
+-  });
+-  indexAdd(p, { kind: ITEM_VERTEX, level: n, slot: v });
+-  tx.journal.vertices.push(v);
+-  return ok({ vertex: v, merged: false });
++  return ok({ vertex: placeFree(ctx, pt), merged: false });
+ }
+ 
+ /**
+@@ -414,19 +402,18 @@
+  * Nothing written.
+  */
+ export function freeSpot(ctx: ChainCtx, pt: LatticePoint): KernelResult<LatticePoint | null> {
+-  const { tx, p, n } = ctx;
+-  const X = p.vertices.x;
+-  const Y = p.vertices.y;
+-  const L = p.vertices.level;
+-  const O = p.halfEdges.origin;
+-  const r = Math.floor(BOUND);
+-  if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) return workLimitHit(INSERT_ATTRACT_QUERIES);
+-  const near = query(p, tx.key, 4, segmentBox(pt.x, pt.y, pt.x, pt.y, r + ATTRACT), { vertices: true, edges: true });
+   // The points tried: pt itself, then along 16 directions every centimetre out to the bound — nearest first (ties y then
+   // x), each once — so a spot just beyond a strip's far side is found without testing every lattice point of the disc.
++  const spots = freeSpots(ctx, pt, raysFrom(pt), 1);
++  if (!spots.ok) return passOn(spots);
++  return ok(spots.value.length > 0 ? spots.value[0] : null);
++}
++
++/** The lattice points along FREE_DIRS from pt, every centimetre out to the bound, nearest first (ties y then x), each once. */
++function raysFrom(pt: LatticePoint): readonly LatticePoint[] {
+   const seen = new Set<string>();
+   const pts: { x: number; y: number; d: number }[] = [];
+-  for (let k = 0; k <= r; k++) {
++  for (let k = 0; k <= Math.floor(BOUND); k++) {
+     for (const [ux, uy] of FREE_DIRS) {
+       const len = Math.sqrt(ux * ux + uy * uy);
+       const sx = ratio(k * ux, len, 'length');
+@@ -442,8 +429,28 @@
+     }
+   }
+   pts.sort((u, w) => u.d - w.d || u.y - w.y || u.x - w.x);
++  return pts.map((q) => lattice(q.x, q.y));
++}
++
++/**
++ * `freeSpot`'s test over a list of points round `pt` (within the bound of it), in its order: the first `most` where a free
++ * vertex of the chain's own keeps clearance and the kept-content rule; with `thin`, none stands `crowded` by those before it
++ * (the port route's landings, thinner away from pt).
++ */
++function freeSpots(ctx: ChainCtx, pt: LatticePoint, pts: readonly LatticePoint[], most: number, thin = false): KernelResult<LatticePoint[]> {
++  const { tx, p, n } = ctx;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const L = p.vertices.level;
++  const O = p.halfEdges.origin;
++  const r = Math.floor(BOUND);
++  if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) return workLimitHit(INSERT_ATTRACT_QUERIES);
++  const near = query(p, tx.key, 4, segmentBox(pt.x, pt.y, pt.x, pt.y, r + ATTRACT), { vertices: true, edges: true });
+   const edges = near.edges.map((h) => [O[h], O[h ^ 1], p.halfEdges.level[h >> 1]] as const);
++  const out: LatticePoint[] = [];
+   for (const q of pts) {
++    if (out.length >= most) break;
++    if (thin && crowded(out, q, Math.sqrt((q.x - pt.x) * (q.x - pt.x) + (q.y - pt.y) * (q.y - pt.y)))) continue;
+     if (!charge(tx, INSERT_PLACEMENT_CANDIDATES, 1)) return workLimitHit(INSERT_PLACEMENT_CANDIDATES);
+     let fine = true;
+     for (const v of near.vertices) {
+@@ -466,9 +473,9 @@
+       if (held === OVER_LIMIT) return workLimitHit(TX_FACES_WALKED);
+       if (held >= 0) continue;
+     }
+-    return ok(lattice(q.x, q.y));
++    out.push(lattice(q.x, q.y));
+   }
+-  return ok(null);
++  return ok(out);
+ }
+ 
+ /** The reach of the third pass's in-bound placements: the fidelity bound, 2 · √2 · `attractCm`. */
+@@ -761,6 +768,9 @@
+ }
+ /** How many re-landing candidates one free end tries (nearest first), bounding a last resort's work. */
+ const RELAND_MAX = 8;
++/** The port route's caps (round S18, LINE 1): an end's free landings, the paths written and judged. */
++const PORT_SPOTS = 96;
++const PORT_PATHS = 60;
+ 
+ /**
+  * The re-landing candidates (C-0209) for a free chain vertex at the input point `pt` that no route reaches with clearance kept: the
+@@ -879,6 +889,11 @@
+  * neighbour) is judged too, not only the chain's own new edges. The first problem found, or null.
+  */
+ function wholeProblem(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = []): string | null {
++  return wholeBreach(ctx, m, also)?.text ?? null;
++}
++
++/** `wholeProblem`'s problem as the vertex and the edge it names. */
++function wholeBreach(ctx: ChainCtx, m: Mark, also: readonly VertexId[] = []): ClearanceBreach | null {
+   const p = ctx.p;
+   const pairs = new Set<number>(ctx.journal.newPairs.slice(m.newPairs));
+   const ends: VertexId[] = [...also];
+@@ -890,7 +905,7 @@
+       ends.push(p.halfEdges.origin[h ^ 1]);
+     }
+   }
+-  return clearanceProblem(ctx, [...pairs], ends);
++  return clearanceBreach(ctx, [...pairs], ends);
+ }
+ 
+ export { FIDELITY_SQ };
+@@ -1121,6 +1136,10 @@
+  *   r5  the route across a sliver (`ctx.acrossSlivers`, `placeAcross`; W_PLACED)        every pass       C-0209
+  *   r6  the anchored route, reach `attractCm` (`ctx.anchor`)                          from pass 2      C-0215
+  *   r7  the anchored route, reach the fidelity bound                                  from pass 2      C-0215
++ *   r8  the design route, a near-parallel piece at its ends shared (`ctx.endStretch`) pass 5          C-0527
++ *
++ * Pass 5's last reading of a segment, the port route (`portRoute` in insertChain, round S18), is not one of these: it
++ * lands the segment's ends itself, after `turns`, the re-landing and the split route have kept nothing.
+  *
+  * In the third and fourth passes every reading also reads `ctx.strip`, and the segment's two ends are judged with it (a
+  * vertex step 2 placed across a strip keeps clearance only once a route joins it to the strip's far side). A refusal of
+@@ -1162,6 +1181,21 @@
+   return rs === null ? new Set() : new Set([...ctx.journal.newPairs.slice(rs.newPairs), ...ctx.journal.sharedPairs.slice(rs.shared)]);
+ }
+ 
++/**
++ * Is the run just walked, from vertex `a` to vertex `b`, anything but a simple path — a simple ring for a closed one (§3.6
++ * step 4: a route never re-enters a vertex already on the chain's path)? Read on the edges it wrote and shared
++ * (`priorPairs`): its two ends on one edge of it each, every other vertex on two. A vertex met twice stands on four, an
++ * end on the run's own path on three, a spur walked out and back leaves a tip on one. An edge of the run that a later
++ * landing of it split is named by one half alone, and the vertex it was split at stands on one edge too many all the same.
++ */
++function runRetraces(ctx: ChainCtx, a: VertexId, b: VertexId, closed: boolean): boolean {
++  const O = ctx.p.halfEdges.origin;
++  const degree = new Map<VertexId, number>();
++  for (const e of priorPairs(ctx)) for (const v of [O[2 * e], O[2 * e + 1]]) degree.set(v, (degree.get(v) ?? 0) + 1);
++  for (const [v, d] of degree) if (d !== (!closed && (v === a || v === b) ? 1 : 2)) return true;
++  return false;
++}
++
+ /** The router (`snapRound`) on a → b with a fresh path (item 130 (d): the route never re-enters a vertex of it). */
+ function routed(ctx: ChainCtx, log: IndexLog, a: VertexId, b: VertexId): KernelResult<null> {
+   const J = ctx.tx.journal;
+@@ -1202,6 +1236,23 @@
+   return !r.ok && r.code === 'E_INVARIANT' && r.detail.startsWith(RETRACE_DETAIL);
+ }
+ 
++/**
++ * Does a new edge written since the mark lie outside every L0 face (a batch above L0; its midpoint in no L0 record, as the
++ * re-walk reads it: §2.2 rule 2)? The fifth pass keeps no such reading: the re-walk would refuse the whole chain E_LEVEL
++ * once it is routed, so no commit of the pass is lost by it, and the segment goes on to its next reading (round S18).
++ * A walk past the work limit answers yes (the charge that follows ends the op).
++ */
++function outsideL0(ctx: ChainCtx, m: Pick<Mark, 'newPairs'>): boolean {
++  if (ctx.n === 0) return false;
++  const p = ctx.p;
++  for (const e of ctx.journal.newPairs.slice(m.newPairs)) {
++    const a = p.halfEdges.origin[2 * e];
++    const b = p.halfEdges.origin[2 * e + 1];
++    if (recordHolding(ctx, 0, p.vertices.x[a] + p.vertices.x[b], p.vertices.y[a] + p.vertices.y[b]) < 0) return true;
++  }
++  return false;
++}
++
+ /** `routeOne`'s readings in order (see there). */
+ function readings(ctx: ChainCtx, log: IndexLog, a: VertexId, b: VertexId, pa: LatticePoint, pb: LatticePoint): KernelResult<null> {
+   const m = markOf(ctx, log);
+@@ -1221,6 +1272,7 @@
+   const kept = (): boolean => {
+     problem = wholeProblem(ctx, m, ends);
+     if (problem !== null) return false;
++    if (ctx.fifth != null && outsideL0(ctx, m)) return false;
+     if (inFidelity(ctx, m, pa, pb)) {
+       if (retraces()) ctx.reentry = true;
+       return true;
+@@ -1296,19 +1348,17 @@
+     rollback(ctx, log, m);
+   }
+   // r8 (the fifth pass alone, round S14, LINE 3; J697): the design route with a near-parallel piece at the segment's
+-  // own ends, or at an end on the endpoint fallback, shared as the cut back shares it (`ctx.endStretch`), then the same
+-  // anchored to the input segment within the bound.
++  // own ends, or at an end on the endpoint fallback, shared as the cut back shares it (`ctx.endStretch`). It is anchored to
++  // the input segment as it stands: in the fifth pass step 3 passes over every contact beyond the bound of that segment
++  // (stretch.ts `beyondFifth`), the very test an anchor of the bound's reach makes (round S18, LINE 5: S14's second,
++  // anchored reading was this one again, and is gone).
+   if (ctx.fifth != null) {
+-    for (const anchored of [false, true]) {
+-      ctx.endStretch = true;
+-      ctx.anchor = anchored ? { a: pa, b: pb, reach: FIDELITY } : null;
+-      const r8 = routed(ctx, log, a, b);
+-      ctx.endStretch = false;
+-      ctx.anchor = null;
+-      if (r8.ok && kept()) return r8;
+-      rollback(ctx, log, m);
+-      if (!r8.ok && r8.code === 'E_WORK_LIMIT') return r8;
+-    }
++    ctx.endStretch = true;
++    const r8 = routed(ctx, log, a, b);
++    ctx.endStretch = false;
++    if (r8.ok && kept()) return r8;
++    rollback(ctx, log, m);
++    if (!r8.ok && r8.code === 'E_WORK_LIMIT') return r8;
+   }
+   if (!r4.ok && r4.code !== 'E_INVARIANT') return r4;
+   const X = ctx.p.vertices.x;
+@@ -1563,15 +1613,15 @@
+      * when none routes (everything back as it was).
+      */
+     const tryCuts = (pp: VertexId, ppIdx: number, at: LatticePoint, idx: number, nextPt: LatticePoint | null, tried: readonly { x: VertexId; at: LatticePoint }[], bound2: number): KernelResult<{ x: VertexId; v: VertexId; landMark: Mark }> | null => {
+-      const X = p.vertices.x;
+-      const Y = p.vertices.y;
++      // Every column read is `p.vertices`' as it stands: `land` may allocate, and an allocation that grows the vertex table
++      // replaces it (C-0286 (4)'s re-read rule; round S18, LINE 7 (b)).
+       for (const { x: x0, at: was } of tried) {
+         const m1 = markOf(ctx, log);
+         let x = x0;
+-        if (!isVertexLive(p, x0) || X[x0] !== was.x || Y[x0] !== was.y) {
++        if (!isVertexLive(p, x0) || p.vertices.x[x0] !== was.x || p.vertices.y[x0] !== was.y) {
+           const rl = land(ctx, was, pp, pointOf(p, pp), at);
+           if (!rl.ok && rl.code === 'E_WORK_LIMIT') return passOn(rl);
+-          const ok1 = rl.ok && !rl.value.merged && rl.value.vertex !== pp && (X[rl.value.vertex] - at.x) * (X[rl.value.vertex] - at.x) + (Y[rl.value.vertex] - at.y) * (Y[rl.value.vertex] - at.y) <= bound2;
++          const ok1 = rl.ok && !rl.value.merged && rl.value.vertex !== pp && (p.vertices.x[rl.value.vertex] - at.x) * (p.vertices.x[rl.value.vertex] - at.x) + (p.vertices.y[rl.value.vertex] - at.y) * (p.vertices.y[rl.value.vertex] - at.y) <= bound2;
+           if (!ok1) {
+             rollback(ctx, log, m1);
+             continue;
+@@ -1669,6 +1719,77 @@
+       return null;
+     };
+ 
++    /**
++     * THE PORT ROUTE (round S18, LINE 1; the fifth pass's last reading, for a segment it is refusing): the segment from
++     * the point of input index `aIdx` to that of `idx`, everything undone back to `from` first, routed through the ports
++     * of its band (`portSearch`) — `a` the start's vertex, or −1 when it is landed again with the segment (the run's first
++     * segment); `b` the end's, or −1. Each path the search gives is written (`writePorts`) and judged as every reading is
++     * — §3.10's clearance whole with both ends, the fidelity bound with the exact half, no edge outside every L0 face —;
++     * one refused is undone and the search goes on without the port behind the refusal (`portBehind`), at most PORT_PATHS
++     * paths. Returns the two ends and the mark before the end's part of the segment, or null when it keeps nothing (a cap
++     * or the work limit reached included), everything back to `from`: the pass's refusal then stands.
++     */
++    const portRoute = (from: Mark, a: VertexId, aIdx: number, b: VertexId, idx: number): { a: VertexId; b: VertexId; landMark: Mark } | null => {
++      rollback(ctx, log, from);
++      const pa = dec.points[aIdx];
++      const pb = dec.points[idx];
++      const aFree = a >= 0 ? ok([]) : freeSpots(ctx, pa, raysFrom(pa), PORT_SPOTS, true);
++      const bFree = b >= 0 ? ok([]) : freeSpots(ctx, pb, raysFrom(pb), PORT_SPOTS, true);
++      if (!aFree.ok || !bFree.ok) return null;
++      const search = portSearch(ctx, { pa, pb, a, b, aFree: aFree.value, bFree: bFree.value, ownPairs: priorPairs(ctx), ownVertices: priorPath(ctx, a, b) });
++      if (!search.ok || search.value === null) return null;
++      for (let tried = 0; tried < PORT_PATHS; tried++) {
++        const path = search.value.next();
++        if (path === null) return null;
++        let landMark = from;
++        const w = writePorts(ctx, path, a, b, () => {
++          landMark = markOf(ctx, log);
++        });
++        let blame: { readonly port: number; readonly host: boolean } | null;
++        if (w.ok) {
++          const va = w.vertices[0];
++          const vb = w.vertices[w.vertices.length - 1];
++          const breach = wholeBreach(ctx, from, [va, vb]);
++          if (breach === null && !outsideL0(ctx, from) && inFidelity(ctx, from, pa, pb)) {
++            if (a < 0) warnMoved(pa, path[0]);
++            if (b < 0) warnMoved(pb, path[path.length - 1]);
++            if (ctx.fifth != null) ctx.fifth.viaPorts = true;
++            return { a: va, b: vb, landMark };
++          }
++          blame = breach === null ? null : portBehind(path, w.vertices, breach);
++        } else {
++          if (w.refusal.code === 'E_WORK_LIMIT') break;
++          blame = { port: w.at, host: false };
++        }
++        rollback(ctx, log, from);
++        // A joined end is never given up: the nearest port to it is, or, on a path of joined ends alone, nothing is left.
++        const free = (i: number): boolean => i >= 0 && i < path.length && !(i === 0 && a >= 0) && !(i === path.length - 1 && b >= 0);
++        const start = blame === null ? path.length - 1 : blame.port;
++        const port = [start, start - 1, start + 1, ...path.keys()].find(free);
++        if (port === undefined) return null;
++        search.value.giveUp(path[port], blame !== null && blame.host && port === blame.port);
++      }
++      rollback(ctx, log, from);
++      return null;
++    };
++    /** W_ATTRACTED at an input point the port route landed elsewhere. */
++    const warnMoved = (pt: LatticePoint, g: Port): void => {
++      if (g.x !== pt.x || g.y !== pt.y) warn(tx, ctx.warnings, 'W_ATTRACTED', pt);
++    };
++    /**
++     * The port behind a breach of a written path (`portRoute`): the breach's vertex when it is a port of the path; else
++     * the later port of its edge; else — two standing geometries a split took out of each other's one-ring — the seat
++     * whose host ends at the vertex, its host given up whole; else none.
++     */
++    const portBehind = (path: readonly Port[], vertices: readonly VertexId[], breach: ClearanceBreach): { readonly port: number; readonly host: boolean } | null => {
++      const at = vertices.indexOf(breach.vertex);
++      if (at >= 0) return { port: at, host: false };
++      const ends = Math.max(vertices.indexOf(breach.edge[0]), vertices.indexOf(breach.edge[1]));
++      if (ends >= 0) return { port: ends, host: false };
++      const seat = path.findIndex((g) => g.host !== null && (g.host[0] === breach.vertex || g.host[1] === breach.vertex));
++      return seat >= 0 ? { port: seat, host: true } : null;
++    };
++
+     // The chain's two ends (an open chain's first and last input points, as decimated): Q104's end rule reads them.
+     const firstEnd = opts.closed === true ? -1 : dec.of[0];
+     const lastEnd = opts.closed === true ? -1 : dec.of[dec.of.length - 1];
+@@ -1694,6 +1815,29 @@
+       let prevLand: Mark | null = null;
+       // The fifth pass (round S14, LINE 2): how many in-bound landings step 2 found for prev (`ctx.fifthPick`).
+       let prevPicks = 0;
++      /**
++       * The segment into the run's point `j` by the port route (`portRoute`; the fifth pass alone), and the walk moved on
++       * to it: from the mark before the end's own landing (`end` −1: landed again) or before the segment (its end joined
++       * already, `end`), the start landed again too where this loop landed it and no segment has reached it (the run's
++       * first). Null when the route keeps nothing.
++       */
++      const byPorts = (j: number, from: Mark, end: VertexId): true | null => {
++        const idx = vs[j];
++        const joint = pprev < 0 && prevLand !== null;
++        const onPrev = vs.slice(0, j).filter((i) => landed[i] === prev);
++        const g = portRoute(joint ? (prevLand as Mark) : from, joint ? -1 : prev, prevIdx, end, idx);
++        if (g === null) return null;
++        for (const i of onPrev) landed[i] = g.a;
++        landed[idx] = g.b;
++        pprev = g.a;
++        pprevIdx = prevIdx;
++        prevLand = end < 0 ? g.landMark : null;
++        prevPicks = 0;
++        prev = g.b;
++        prevIdx = idx;
++        prevMark = null;
++        return true;
++      };
+       for (let j = 0; j < k; j++) {
+         const idx = vs[j];
+         let v = landed[idx];
+@@ -1703,6 +1847,13 @@
+         let picks = 0;
+         const nextIdx = j + 1 < k ? vs[j + 1] : run.closed ? vs[0] : -1;
+         const nextPt = nextIdx >= 0 ? (landed[nextIdx] >= 0 ? pointOf(p, landed[nextIdx]) : dec.points[nextIdx]) : null;
++        // The fifth pass's second reading (round S18): every segment by the port route first.
++        if (ctx.fifth?.ports === true && prev >= 0 && v !== prev) {
++          const joint = pprev < 0 && prevLand !== null;
++          if (byPorts(j, markOf(ctx, log), v) !== null) continue;
++          // The start landed again with the segment is undone with it: nothing stands to route on from.
++          if (joint) return refuse({ code: 'E_INVARIANT', detail: 'insert: no port route from the run\'s first point' });
++        }
+         if (v < 0) {
+           const pt = dec.points[idx];
+           const prevPt = prev >= 0 ? pointOf(p, prev) : null;
+@@ -1713,7 +1864,11 @@
+           picks = ctx.fifthPick?.count ?? 0;
+           ctx.fifthPick = null;
+           ctx.chainEnd = false;
+-          if (!l.ok) return refuse(l);
++          if (!l.ok) {
++            const g = ctx.fifth != null && prev >= 0 && l.code !== 'E_WORK_LIMIT' ? byPorts(j, before, -1) : null;
++            if (g === null) return refuse(l);
++            continue;
++          }
+           v = l.value.vertex;
+           landed[idx] = v;
+           if (l.value.merged) continue;
+@@ -1731,7 +1886,10 @@
+           if (!r.ok && ctx.fifth != null && boundRefusal(r) && landedNow && landMark !== null && (picks > 1 || joint)) {
+             const onPrev = vs.slice(0, j).filter((i) => landed[i] === prev);
+             const t = turns(joint ? (prevLand as Mark) : landMark, joint, joint ? prevPicks : 1, prevIdx, prev, idx, nextPt, picks);
+-            if (t === null) return refuse(r);
++            if (t === null) {
++              if (byPorts(j, landMark, -1) === null) return refuse(r);
++              continue;
++            }
+             if (!t.ok) return refuse(t);
+             for (const i of onPrev) landed[i] = t.value.a;
+             prev = t.value.a;
+@@ -1744,9 +1902,12 @@
+           if (!r.ok) {
+             // The re-landing serves E_INVARIANT alone; an optional chain's refusal for the bound goes to the split route
+             // and the later passes (C-0221).
+-            if (r.code !== 'E_INVARIANT' || !landedNow || (mark === null && prevMark === null)) return refuse(r);
+-            const re = reland(prev, prevIdx, prevMark, idx, mark, nextPt, r);
+-            if (!re.ok) return refuse(re);
++            const re = r.code !== 'E_INVARIANT' || !landedNow || (mark === null && prevMark === null) ? passOn<{ a: VertexId; b: VertexId }>(r) : reland(prev, prevIdx, prevMark, idx, mark, nextPt, r);
++            if (!re.ok) {
++              // The fifth pass's last reading (round S18, LINE 1): the port route of the segment it is refusing.
++              if (ctx.fifth == null || re.code === 'E_WORK_LIMIT' || byPorts(j, landMark ?? segMark, landMark === null ? v : -1) === null) return refuse(re);
++              continue;
++            }
+             v = re.value.b;
+             landMark = null;
+           } else if (ctx.chainPath === 'back' && retracedNow(ctx) && !segMark.reentry) {
+@@ -1782,9 +1943,11 @@
+         const closeMark = markOf(ctx, log);
+         const r0 = routeSegment(ctx, log, prev, landed[vs[0]], dec.points[prevIdx], dec.points[vs[0]]);
+         const r = r0.ok || !boundRefusal(r0) || ctx.extended !== true ? r0 : splitRoute(prev, dec.points[prevIdx], landed[vs[0]], dec.points[vs[0]], SPLIT_DEPTH, r0);
+-        if (!r.ok) return refuse(r);
++        if (!r.ok && (ctx.fifth == null || r.code === 'E_WORK_LIMIT' || portRoute(closeMark, prev, prevIdx, landed[vs[0]], vs[0]) === null)) return refuse(r);
+         if (ctx.chainPath === 'back' && retracedNow(ctx) && !closeMark.reentry) return SEAM;
+       }
++      // Read for the port route's rule below: is the run a simple path or ring?
++      if (ctx.fifth != null && prev >= 0 && runRetraces(ctx, landed[vs[0]], prev, run.closed)) ctx.fifth.twisted = true;
+       return null;
+     };
+     for (const run of dec.runs) {
+@@ -1814,6 +1977,9 @@
+       if (w !== null) return w;
+     }
+     ctx.runStart = null;
++    // The port route commits no chain with a run that is not a simple path or ring (round S18): a retrace the readings
++    // before it left unseen — an edge of the path walked, split and walked again — ends the pass as any other.
++    if (ctx.fifth?.viaPorts === true && ctx.fifth.twisted === true) return refuse({ code: 'E_INVARIANT', detail: REENTRY_DETAIL });
+     const placed = dec.of.map((i) => landed[i]);
+     // A chain that attraction collapsed onto one vertex is left with fewer than two distinct points: the class's code, as
+     // step 1's (C-0177 (12)) — nothing written.
+@@ -1845,7 +2011,7 @@
+     return ok({ placed }, ctx.warnings);
+   };
+   // One pass of the op from its start: step 1's merges go on with the chain (C-0170 (2)), then `run`.
+-  const attempt = (extended: boolean, strip: 0 | 1 | null = null, fifth = false): KernelResult<ChainInsert> => {
++  const attempt = (extended: boolean, strip: 0 | 1 | null = null, fifth = false, ports = false): KernelResult<ChainInsert> => {
+     ctx.extended = extended;
+     // Every pass starts from §3.6's own readings (a throw caught below may have left a route's reading set).
+     ctx.strict = false;
+@@ -1860,7 +2026,7 @@
+     ctx.cutStretch = null;
+     ctx.strip = strip === null ? null : { variant: strip, a: null, b: null };
+     // The fifth pass's field (round S14): set by its attempt alone, reset by every other.
+-    ctx.fifth = fifth ? { a: null, b: null } : null;
++    ctx.fifth = fifth ? { a: null, b: null, ports, viaPorts: false, twisted: false } : null;
+     ctx.endStretch = false;
+     ctx.fifthPick = null;
+     landed.fill(-1);
+@@ -1873,6 +2039,28 @@
+       throw e;
+     }
+   };
++  /**
++   * Does a point of the chain (step 1's) of a batch above L0 stand farther than the fidelity bound outside every L0 face —
++   * in no L0 record and farther than the bound from every L0 edge (round S18, LINE 2)? Every route of the chain passes
++   * within the bound of that point, so an edge of it lies outside every L0 face and no commit is lawful (§2.2 rule 2).
++   * One index query per point outside the records, charged; past the work limit the answer is no.
++   */
++  const beyondL0 = (): boolean => {
++    if (n === 0) return false;
++    for (const q of dec.points) {
++      const held = recordHolding(ctx, 0, 2 * q.x, 2 * q.y);
++      if (held === OVER_LIMIT) return false;
++      if (held >= 0) continue;
++      if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) return false;
++      const near = query(p, tx.key, 0, segmentBox(q.x, q.y, q.x, q.y, Math.ceil(FIDELITY)), { edges: true }).edges;
++      const inBound = near.some((h) => {
++        const pc = pieceOf(p, h, 0);
++        return inInputBound(pointOf(p, pc.a), pointOf(p, pc.b), q.x, q.y);
++      });
++      if (!inBound) return true;
++    }
++    return false;
++  };
+   // The passes. Pass 1: the router, every route judged by §3.10 whole and the fidelity bound. Pass 2: the anchored and
+   // split readings, for a chain pass 1 refused E_INVARIANT (C-0215). Passes 3 and 4: the in-bound landings (`ctx.strip`,
+   // reading 0, then reading 1 with step 2's free spot first), for a chain pass 2 refused for the bound — E_INVARIANT, or
+@@ -1944,10 +2132,18 @@
+   // discarded, its writes undone, and the base's refusal is returned with its code and full detail as they were. The work
+   // it charged stays charged (insert/classes.ts `charge`; a named shift source of the round). A chain the base commits
+   // never reaches it.
++  //
++  // Round S18: the pass's last reading of a segment it is refusing is THE PORT ROUTE (`portRoute`); a pass that ends on a
++  // segment all the same is run once more with the port route first on every segment (`ctx.fifth.ports`), as the route
++  // of an earlier segment may be what closes the refused one in. A pass that ends at a retrace no port route has part in
++  // is not run again. Before it, a chain above L0 with a point farther than the bound outside every L0 face is refused
++  // E_LEVEL (`beyondL0`): no route of it can be lawful, and its refusal names the rule, not the bound (LINE 2).
++  if (!result.ok && boundRefusal(result) && !reentered(result) && beyondL0()) result = err('E_LEVEL', outsideDetail(n));
+   if (!result.ok && boundRefusal(result) && !reentered(result)) {
+     ctx.chainPath = 'back';
+     ctx.endRules = true;
+-    const fifth = attempt(true, null, true);
++    let fifth = attempt(true, null, true);
++    if (!fifth.ok && (!reentered(fifth) || ctx.fifth?.viaPorts === true) && fifth.code !== 'E_WORK_LIMIT') fifth = attempt(true, null, true, true);
+     ctx.fifth = null;
+     ctx.chainPath = null;
+     if (fifth.ok) result = fifth;
+diff -ru base/plat/packages/kernel/src/insert/rewalk.ts tree/plat/packages/kernel/src/insert/rewalk.ts
+--- base/plat/packages/kernel/src/insert/rewalk.ts	2026-12-23 05:09:23.565501503 +0000
++++ tree/plat/packages/kernel/src/insert/rewalk.ts	2026-12-22 21:59:43.000000000 +0000
+@@ -109,6 +109,11 @@
+   return inside;
+ }
+ 
++/** The detail of the E_LEVEL refusal of a batch above L0 whose new edge lies outside every L0 face (§2.2 rule 2): a text tests pin. */
++export function outsideDetail(n: Level): string {
++  return `a new edge of an L${n} batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)`;
++}
++
+ /**
+  * `rewalk(touched)` (§3.6 step 5) on the transaction's arena at its level (see the module comment). It reads only the
+  * rings the new edges touch — an untouched ring of a region is walked only where the region splits into several faces
+@@ -475,7 +480,7 @@
+     // (6) A split record's finer children go to the part that holds them (kept faces re-parented, §3.3).
+     if (r.kind === 'record' && n < 4 && parts.length > 1) reparent(tx, r.rec, parts, undo);
+   }
+-  if (outside) return err('E_LEVEL', `a new edge of an L${n} batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)`);
++  if (outside) return err('E_LEVEL', outsideDetail(n));
+   // The re-parenting walks the children of a split record as it writes: past the limit now, the op refuses (its writes
+   // are undone by the chain, C-0177 (8)).
+   if (tx.work.total > tx.workLimit) return workLimitHit(TX_FACES_WALKED);
+diff -ru base/plat/packages/kernel/src/insert/snapRound.ts tree/plat/packages/kernel/src/insert/snapRound.ts
+--- base/plat/packages/kernel/src/insert/snapRound.ts	2026-12-23 05:09:23.565515162 +0000
++++ tree/plat/packages/kernel/src/insert/snapRound.ts	2026-12-22 22:00:04.000000000 +0000
+@@ -27,7 +27,9 @@
+ // where the move is at most 2 · √2 · `attractCm` (`wedgeOutcome`, C-0202 (3)). A route never re-enters a vertex
+ // already on its path: a landing or an attraction that would lead it back through one cuts the path back to that vertex
+ // and routes on from it (§3.6 step 4, item 130 (d); `ctx.path`). Each vertex the route comes to is tagged with why
+-// (`ctx.provenance`), for the class a refusal names. Readings: C-0177 (1), (2), (5) – (7), (13); C-0202; C-0209;
++// (`ctx.provenance`), for the class a refusal names. The port route's own half stands at the end of the file (round S18):
++// the band of an input segment read as ports and arcs (`portSearch`), and a path of them written (`writePorts`); insertChain
++// judges it and asks for the next. Readings: C-0177 (1), (2), (5) – (7), (13); C-0202; C-0209;
+ // C-0215; C-0217; C-0423.
+ import {
+   addRole,
+@@ -47,12 +49,12 @@
+   type RoleRow,
+   type VertexId,
+ } from '../arena/index.js';
+-import { indexAdd, ITEM_EDGE, query } from '../index/index.js';
+-import { err, LATTICE, ok, orient2d, type KernelResult } from '../num/index.js';
+-import type { Level } from '../types/index.js';
+-import { charge, check, classOutcome, INSERT_ATTRACT_QUERIES, passOn, warn, workLimitHit } from './classes.js';
++import { HOT_PIXEL_CM, indexAdd, ITEM_EDGE, query, routeRun } from '../index/index.js';
++import { belowMinEdge, err, LATTICE, ok, orient2d, ratio, type KernelResult, type Warning } from '../num/index.js';
++import type { LatticePoint, Level } from '../types/index.js';
++import { charge, check, classOutcome, INSERT_ATTRACT_QUERIES, INSERT_PLACEMENT_CANDIDATES, passOn, warn, workLimitHit } from './classes.js';
+ import { segmentsMeet } from './decimate.js';
+-import { segmentCloserThan } from './placement.js';
++import { HOT_PIXEL_SQ, segmentCloserThan, splitEndsBreachClearance } from './placement.js';
+ import { acrossApplies, placeAcross, placeOnRun, resolveCrossings, sliverPartner, stripPartner, subEdgeOf, type ExactCrossing } from './crossings.js';
+ import {
+   applyLanding,
+@@ -67,6 +69,7 @@
+   nearerVertex,
+   onRouteOfLevel,
+   pieceFrom,
++  placeFree,
+   planLanding,
+   promote,
+   routeBetween,
+@@ -295,6 +298,9 @@
+ /** Why a planned edge cannot be written: a refusal for the chain, or a gap in the router (a programming error). */
+ type EdgeCheck = { readonly ok: true; readonly acute: number } | { readonly ok: false; readonly code: 'E_KEPT' | 'E_BELOW_MIN_ANGLE' | 'E_WORK_LIMIT'; readonly detail: string };
+ 
++/** `EdgeCheck`, or a hard row the planned edge breaks (`edgeVerdict`: the router's gap, or a port path not to be written). */
++type EdgeVerdict = EdgeCheck | { readonly ok: false; readonly code: 'broken'; readonly detail: string };
++
+ /**
+  * The checks of a new edge a → b of the batch's level before it is written: `minEdge`; no edge crossing or overlapping
+  * it but at a shared end; clearance (every vertex outside its one-ring at least `minEdge` from it); finer geometry kept
+@@ -303,6 +309,14 @@
+  * E_BELOW_MIN_ANGLE for an optional chain). A failed hard row is a gap in the router and throws.
+  */
+ function checkEdge(ctx: ChainCtx, a: VertexId, b: VertexId): EdgeCheck {
++  const v = edgeVerdict(ctx, a, b);
++  if (!v.ok && v.code === 'broken') check(false, v.detail);
++  return v as EdgeCheck;
++}
++
++/** `checkEdge`'s rows in its order, a failed hard row given as 'broken' instead of thrown (the port route's paths are tried, not planned). */
++function edgeVerdict(ctx: ChainCtx, a: VertexId, b: VertexId): EdgeVerdict {
++  const broken = (detail: string): EdgeVerdict => ({ ok: false, code: 'broken', detail });
+   const { tx, p, n } = ctx;
+   const X = p.vertices.x;
+   const Y = p.vertices.y;
+@@ -312,7 +326,7 @@
+   const ay = Y[a];
+   const bx = X[b];
+   const by = Y[b];
+-  check((bx - ax) * (bx - ax) + (by - ay) * (by - ay) >= MIN_EDGE_SQ, `the router planned an edge (${ax}, ${ay})–(${bx}, ${by}) shorter than minEdge`);
++  if ((bx - ax) * (bx - ax) + (by - ay) * (by - ay) < MIN_EDGE_SQ) return broken(`the router planned an edge (${ax}, ${ay})–(${bx}, ${by}) shorter than minEdge`);
+   if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) return { ok: false, code: 'E_WORK_LIMIT', detail: INSERT_ATTRACT_QUERIES };
+   const near = query(p, tx.key, 4, segmentBox(ax, ay, bx, by, ATTRACT), { vertices: true, edges: true });
+   const na = neighbours(p, a);
+@@ -323,7 +337,7 @@
+     const finer = edgeLevel(p, h) > n;
+     const shared = [u, w].filter((v) => v === a || v === b).length;
+     if (shared === 2) {
+-      check(finer, 'the router planned an edge that already exists');
++      if (!finer) return broken('the router planned an edge that already exists');
+       return { ok: false, code: 'E_KEPT', detail: `the chain would share a finer edge at (${ax}, ${ay})–(${bx}, ${by}) (kept content)` };
+     }
+     if (shared === 1) {
+@@ -332,13 +346,13 @@
+       const o = s === a ? b : a;
+       const overlap = orient2d(X[s], Y[s], X[o], Y[o], X[t], Y[t]) === 0 && (X[o] - X[s]) * (X[t] - X[s]) + (Y[o] - Y[s]) * (Y[t] - Y[s]) > 0;
+       if (overlap) {
+-        check(finer, `the router planned an edge overlapping an edge at (${X[s]}, ${Y[s]})`);
++        if (!finer) return broken(`the router planned an edge overlapping an edge at (${X[s]}, ${Y[s]})`);
+         return { ok: false, code: 'E_KEPT', detail: `the chain would run along a finer edge at (${X[s]}, ${Y[s]}) (kept content)` };
+       }
+       continue;
+     }
+     if (segmentsMeet(ax, ay, bx, by, X[u], Y[u], X[w], Y[w])) {
+-      check(finer, `the router planned an edge (${ax}, ${ay})–(${bx}, ${by}) crossing (${X[u]}, ${Y[u]})–(${X[w]}, ${Y[w]})`);
++      if (!finer) return broken(`the router planned an edge (${ax}, ${ay})–(${bx}, ${by}) crossing (${X[u]}, ${Y[u]})–(${X[w]}, ${Y[w]})`);
+       return { ok: false, code: 'E_KEPT', detail: `the chain would cross a finer edge at (${X[u]}, ${Y[u]})–(${X[w]}, ${Y[w]}) (kept content)` };
+     }
+     if (finer && (withinSegment(X[u], Y[u], ax, ay, bx, by, ATTRACT) || withinSegment(X[w], Y[w], ax, ay, bx, by, ATTRACT)
+@@ -390,6 +404,18 @@
+  * outside its one-ring. The first problem found, or null.
+  */
+ export function clearanceProblem(ctx: ChainCtx, pairs: readonly number[], splitEnds: readonly VertexId[]): string | null {
++  return clearanceBreach(ctx, pairs, splitEnds)?.text ?? null;
++}
++
++/** A breach of §3.10's clearance row: the vertex, the edge it stands within `minEdge` of, and the text. */
++export interface ClearanceBreach {
++  readonly vertex: VertexId;
++  readonly edge: readonly [VertexId, VertexId];
++  readonly text: string;
++}
++
++/** `clearanceProblem`'s first problem as the vertex and the edge it names (the port route gives up the port behind it). */
++export function clearanceBreach(ctx: ChainCtx, pairs: readonly number[], splitEnds: readonly VertexId[]): ClearanceBreach | null {
+   const { tx, p } = ctx;
+   const X = p.vertices.x;
+   const Y = p.vertices.y;
+@@ -404,7 +430,7 @@
+     const nb = neighbours(p, b);
+     for (const v of query(p, tx.key, 4, segmentBox(X[a], Y[a], X[b], Y[b], MIN_EDGE), { vertices: true }).vertices) {
+       if (v === a || v === b || na.has(v) || nb.has(v)) continue;
+-      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], MIN_EDGE)) return `the chain's edge (${X[a]}, ${Y[a]})–(${X[b]}, ${Y[b]}) stands within minEdge of the vertex (${X[v]}, ${Y[v]})`;
++      if (segmentCloserThan(X[v], Y[v], X[a], Y[a], X[b], Y[b], MIN_EDGE)) return { vertex: v, edge: [a, b], text: `the chain's edge (${X[a]}, ${Y[a]})–(${X[b]}, ${Y[b]}) stands within minEdge of the vertex (${X[v]}, ${Y[v]})` };
+     }
+   }
+   for (const v of at) {
+@@ -413,7 +439,7 @@
+       const u = O[h];
+       const w = O[h ^ 1];
+       if (u === v || w === v || nv.has(u) || nv.has(w)) continue;
+-      if (segmentCloserThan(X[v], Y[v], X[u], Y[u], X[w], Y[w], MIN_EDGE)) return `the vertex (${X[v]}, ${Y[v]}) stands within minEdge of the edge (${X[u]}, ${Y[u]})–(${X[w]}, ${Y[w]})`;
++      if (segmentCloserThan(X[v], Y[v], X[u], Y[u], X[w], Y[w], MIN_EDGE)) return { vertex: v, edge: [u, w], text: `the vertex (${X[v]}, ${Y[v]}) stands within minEdge of the edge (${X[u]}, ${Y[u]})–(${X[w]}, ${Y[w]})` };
+     }
+   }
+   return null;
+@@ -795,7 +821,8 @@
+ }
+ 
+ /** How far off its run's own-level route a vertex the stretch walk steps onto may stand: J-K32's ≈ 1.49 cm, rounded up. */
+-const WALK_BAND_CM = 2;
++const WALK_OFF_CM = 2;
++const WALK_BAND_CM = WALK_OFF_CM;
+ 
+ /**
+  * The stretch walk (C-0202 (2)) along a stretch's run from its join point j to its leave point k, for when the route to j has split or
+@@ -985,3 +1012,437 @@
+   const j = tq > tv ? i + 1 : i - 1;
+   return j >= 0 && j < vs.length ? vs[j] : -1;
+ }
++
++// ---- the port route (round S18, LINE 1) ---------------------------------------------------------------------------------
++
++/**
++ * A port of an input segment's band — a GATE in the round's notes and tests (this package names no town thing) —: a point
++ * within the fidelity bound where a route may meet what stands there, or end. Kinds: a vertex of level ≤ n, or a finer
++ * one on a route of level ≤ n (`vertex` ≥ 0); a seat — a lattice point of a run of level ≤ n that keeps the placement
++ * rule, `host` the physical sub-edge s – t it splits; a free landing of an end (neither). `needs`: the edges of the band
++ * (their places in its list) nearer than `minEdge` to a seat, which §3.10's one-ring exempts only at a route neighbour:
++ * the seat is entered or left through a port on each.
++ */
++export interface Port {
++  readonly x: number;
++  readonly y: number;
++  readonly vertex: VertexId;
++  readonly host: readonly [VertexId, VertexId] | null;
++  /** The host's place in the band's edges, −1 for a vertex or a free landing. */
++  readonly on: number;
++  readonly needs: readonly number[];
++  /** The distance to the input segment, cm (the order of the search). */
++  readonly off: number;
++}
++
++/** The band of one input segment: its ports, and the search for the next path between its ends. */
++export interface PortSearch {
++  /** The next path, its ports from the start to the end; null when none is left, or a cap or the work limit is reached. */
++  readonly next: () => readonly Port[] | null;
++  /** Gives up a port (never used again), or a host (never split again) — the one a refused path is charged to. */
++  readonly giveUp: (g: Port, host: boolean) => void;
++}
++
++/** What the port route reads: the input segment, its two ends — a vertex already joined, or −1 and the end's free landings —, and the chain's own path, never shared, split or met again. */
++export interface PortEnds {
++  readonly pa: LatticePoint;
++  readonly pb: LatticePoint;
++  readonly a: VertexId;
++  readonly b: VertexId;
++  readonly aFree: readonly LatticePoint[];
++  readonly bFree: readonly LatticePoint[];
++  readonly ownPairs: ReadonlySet<number>;
++  readonly ownVertices: ReadonlySet<VertexId>;
++}
++
++/** The most arcs one segment's port route tests (each charged to `insert.attractQueries`): past it the reading keeps nothing. */
++export const PORT_ARCS = 262_144;
++/** The most ports a band holds: a band with more keeps nothing. */
++const PORT_MAX = 2_048;
++/** How far apart the ports of one kind stand, by how far off they are (cm): PORT_APART near the input, wider away from it. */
++const PORT_APART = 1;
++const PORT_WIDEN = 0.5;
++
++/** Does a port already taken stand nearer to q, itself `off` cm off the input, than the ports' spacing there? */
++export function crowded(taken: readonly { readonly x: number; readonly y: number }[], q: { readonly x: number; readonly y: number }, off: number): boolean {
++  const apart = PORT_APART + off * PORT_WIDEN;
++  return taken.some((w) => (w.x - q.x) * (w.x - q.x) + (w.y - q.y) * (w.y - q.y) < apart * apart);
++}
++/** The rings round an end's input point its landing is looked for in, in turn: the point itself, √2 · `attractCm`, the bound (squared). */
++const PORT_RINGS: readonly number[] = [0, 2 * LATTICE.attractCm * LATTICE.attractCm, FIDELITY_SQ];
++
++/**
++ * The band of the input segment pa → pb read off the arena as it stands (round S18, LINE 1; C-0217's in-bound landings
++ * taken together): its ports and the arcs between them, for insertChain's port route.
++ *
++ * Ports (`Port`): every vertex within the bound a chain of level n may route through; every seat within it — (i) within
++ * the hot pixel of the run's own-level route, (ii) at least `minEdge` from the sub-edge's ends, on no sub-edge a split
++ * leaves in breach of clearance (`splitEndsBreachClearance`), (iii) at least `minEdge` from every other vertex, and from
++ * every edge outside its one-ring but at most two, its `needs`; the ends' free landings (the caller's lists). An arc
++ * joins two ports along a level-≤ n sub-edge both stand on, or by a new edge that keeps §3.10 and §3.3's kept content
++ * read on the arena before the route (`openArc`). `next` searches breadth-first by edge count from the start's ports to
++ * the end's, the ports in the order of their distance from the input segment, then y, then x; the ends' landings ring by
++ * ring (PORT_RINGS), the start's ring outermost, the end's nearest its input point taken first, each pair of rings given
++ * its share of PORT_ARCS beside what the pairs before it left. A path is a proposal: what
++ * the arcs cannot see — a split that ends an exemption, two seats of one path beside one another — the caller judges on
++ * the written route, and gives up the port behind it (`giveUp`). Refuses only E_WORK_LIMIT; null when the band holds
++ * more ports than PORT_MAX. Nothing written.
++ */
++export function portSearch(ctx: ChainCtx, ends: PortEnds): KernelResult<PortSearch | null> {
++  const { tx, p, n } = ctx;
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const L = p.vertices.level;
++  const O = p.halfEdges.origin;
++  const { pa, pb } = ends;
++  if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) return workLimitHit(INSERT_ATTRACT_QUERIES);
++  // Everything within `attractCm` of the band: what a port or an arc inside it is judged against.
++  const near = query(p, tx.key, 4, segmentBox(pa.x, pa.y, pb.x, pb.y, Math.ceil(BOUND) + ATTRACT), { vertices: true, edges: true });
++  const verts = near.vertices;
++  const usable = new Set<VertexId>(verts.filter((v) => L[v] <= n || onRouteOfLevel(p, v, n)));
++  const edges = near.edges.map((h) => {
++    const s = O[h];
++    const t = O[h ^ 1];
++    return { h, s, t, level: edgeLevel(p, h), own: ends.ownPairs.has(h >> 1), x0: Math.min(X[s], X[t]), x1: Math.max(X[s], X[t]), y0: Math.min(Y[s], Y[t]), y1: Math.max(Y[s], Y[t]) };
++  });
++  const nbs = new Map<VertexId, Set<VertexId>>();
++  const nb = (v: VertexId): Set<VertexId> => {
++    let set = nbs.get(v);
++    if (set === undefined) {
++      set = neighbours(p, v);
++      nbs.set(v, set);
++    }
++    return set;
++  };
++  const ports: Port[] = [];
++  const add = (g: Omit<Port, 'off'>): void => {
++    ports.push({ ...g, off: segmentDistance(g.x, g.y, pa.x, pa.y, pb.x, pb.y) });
++  };
++  for (const v of verts) {
++    if (v !== ends.a && v !== ends.b && (!usable.has(v) || ends.ownVertices.has(v) || !inInputBound(pa, pb, X[v], Y[v]))) continue;
++    add({ x: X[v], y: Y[v], vertex: v, host: null, on: -1, needs: [] });
++  }
++  for (let e = 0; e < edges.length; e++) {
++    const { h, s, t, level, own } = edges[e];
++    if (level > n || own || splitEndsBreachClearance(p, s, t)) continue;
++    // The run's own-level route A – B, and the hot-pixel band's lattice points between s and t, along its major axis.
++    const run = routeRun(p, h).halfEdges;
++    const ax = X[O[run[0]]];
++    const ay = Y[O[run[0]]];
++    const ux = X[O[run[run.length - 1] ^ 1]] - ax;
++    const uy = Y[O[run[run.length - 1] ^ 1]] - ay;
++    const len2 = ux * ux + uy * uy;
++    const ts = (X[s] - ax) * ux + (Y[s] - ay) * uy;
++    const tt = (X[t] - ax) * ux + (Y[t] - ay) * uy;
++    const shallow = Math.abs(ux) >= Math.abs(uy);
++    const slope = ratio(shallow ? uy : ux, shallow ? ux : uy, 'length');
++    const half = ratio(HOT_PIXEL_CM * Math.sqrt(len2), Math.abs(shallow ? ux : uy), 'length');
++    check(slope.ok && half.ok, 'an edge spans at least minEdge');
++    const r = Math.ceil(BOUND);
++    const lo = shallow ? Math.max(edges[e].x0, Math.min(pa.x, pb.x) - r) : Math.max(edges[e].y0, Math.min(pa.y, pb.y) - r);
++    const hi = shallow ? Math.min(edges[e].x1, Math.max(pa.x, pb.x) + r) : Math.min(edges[e].y1, Math.max(pa.y, pb.y) + r);
++    const seats: Omit<Port, 'off'>[] = [];
++    for (let i = Math.ceil(lo); i <= Math.floor(hi); i++) {
++      const mid = (shallow ? ay : ax) + (i - (shallow ? ax : ay)) * slope.value;
++      for (let j = Math.ceil(mid - half.value); j <= Math.floor(mid + half.value); j++) {
++        const qx = (shallow ? i : j) + 0;
++        const qy = (shallow ? j : i) + 0;
++        if (!inInputBound(pa, pb, qx, qy)) continue;
++        const tq = (qx - ax) * ux + (qy - ay) * uy;
++        if (tq <= Math.min(ts, tt) || tq >= Math.max(ts, tt)) continue;
++        const o = orient2d(ax, ay, ax + ux, ay + uy, qx, qy);
++        if (o * o > HOT_PIXEL_SQ * len2) continue; // (i)
++        if (belowMinEdge(qx, qy, X[s], Y[s]) || belowMinEdge(qx, qy, X[t], Y[t])) continue; // (ii)
++        if (!charge(tx, INSERT_PLACEMENT_CANDIDATES, 1)) return workLimitHit(INSERT_PLACEMENT_CANDIDATES);
++        // (iii): every other vertex, and every edge outside its one-ring but its needs — an edge at the host's own end
++        // among them where the input segment crosses it too, as the route then splits it.
++        if (verts.some((v) => v !== s && v !== t && belowMinEdge(qx, qy, X[v], Y[v]))) continue;
++        const needs: number[] = [];
++        let open = true;
++        for (let k = 0; k < edges.length && open; k++) {
++          const f = edges[k];
++          if (k === e || f.x0 > qx + MIN_EDGE || f.x1 < qx - MIN_EDGE || f.y0 > qy + MIN_EDGE || f.y1 < qy - MIN_EDGE) continue;
++          if (!segmentCloserThan(qx, qy, X[f.s], Y[f.s], X[f.t], Y[f.t], MIN_EDGE)) continue;
++          if (f.s === s || f.s === t || f.t === s || f.t === t) {
++            if (f.level <= n && segmentsMeet(pa.x, pa.y, pb.x, pb.y, X[f.s], Y[f.s], X[f.t], Y[f.t])) needs.push(k);
++          } else if (f.level > n) open = false;
++          else needs.push(k);
++          if (needs.length > 2) open = false;
++        }
++        if (!open) continue;
++        seats.push({ x: qx, y: qy, vertex: -1, host: [s, t], on: e, needs });
++      }
++    }
++    // Of the seats with the same needs, the nearest the input segment first and the rest thinned out away from it.
++    const offOf = (q: { readonly x: number; readonly y: number }): number => segmentDistance(q.x, q.y, pa.x, pa.y, pb.x, pb.y);
++    const order = seats.map((g) => ({ g, off: offOf(g) })).sort((u, w) => u.off - w.off || u.g.y - w.g.y || u.g.x - w.g.x);
++    const taken = new Map<string, Omit<Port, 'off'>[]>();
++    for (const { g, off } of order) {
++      const key = g.needs.join(',');
++      const like = taken.get(key) ?? [];
++      if (crowded(like, g, off)) continue;
++      like.push(g);
++      taken.set(key, like);
++      add(g);
++    }
++  }
++  if (ends.a < 0) for (const q of ends.aFree) add({ x: q.x, y: q.y, vertex: -1, host: null, on: -1, needs: [] });
++  if (ends.b < 0) for (const q of ends.bFree) if (ends.a >= 0 || !ends.aFree.some((w) => w.x === q.x && w.y === q.y)) add({ x: q.x, y: q.y, vertex: -1, host: null, on: -1, needs: [] });
++  if (ports.length > PORT_MAX) return ok(null);
++  ports.sort((u, w) => u.off - w.off || u.y - w.y || u.x - w.x);
++
++  const onEdge = (g: Port, k: number): boolean => g.on === k || (g.vertex >= 0 && (edges[k].s === g.vertex || edges[k].t === g.vertex));
++  /** The arc along an existing level-≤ n sub-edge both ports stand on, never the chain's own (null: they stand on no common edge). */
++  const along = (u: Port, w: Port): boolean | null => {
++    for (let k = 0; k < edges.length; k++) {
++      if (!onEdge(u, k) || !onEdge(w, k)) continue;
++      return edges[k].level <= n && !edges[k].own && !belowMinEdge(u.x, u.y, w.x, w.y);
++    }
++    return null;
++  };
++  const optional = 'refuse' in classOutcome(ctx.cls, 'acuteCorner');
++  const acute = (ux: number, uy: number, vx: number, vy: number): boolean => {
++    const dot = ux * vx + uy * vy;
++    return dot > 0 && Math.abs(ux * vy - uy * vx) * COS_MIN_ANGLE < SIN_MIN_ANGLE * dot;
++  };
++  let over = false;
++  /**
++   * A new edge u → w on the arena before the route: at least `minEdge` long; crossing and overlapping no edge; every vertex
++   * outside the one-ring of its ends at least `minEdge` from it; no finer edge or vertex off the coarser routes within
++   * `attractCm`; no finer record round it, and an L0 record round it above L0; for an optional chain no corner below
++   * `minFaceAngle` with an edge it meets.
++   */
++  const openArc = (u: Port, w: Port): boolean => {
++    if (belowMinEdge(u.x, u.y, w.x, w.y)) return false;
++    const x0 = Math.min(u.x, w.x) - ATTRACT;
++    const x1 = Math.max(u.x, w.x) + ATTRACT;
++    const y0 = Math.min(u.y, w.y) - ATTRACT;
++    const y1 = Math.max(u.y, w.y) + ATTRACT;
++    for (let k = 0; k < edges.length; k++) {
++      const f = edges[k];
++      if (f.x0 > x1 || f.x1 < x0 || f.y0 > y1 || f.y1 < y0) continue;
++      const atU = onEdge(u, k);
++      if (atU || onEdge(w, k)) {
++        const g = atU ? u : w;
++        const far = atU ? w : u;
++        for (const v of g.vertex < 0 ? [f.s, f.t] : [f.s === g.vertex ? f.t : f.s]) {
++          const ex = X[v] - g.x;
++          const ey = Y[v] - g.y;
++          const dx = far.x - g.x;
++          const dy = far.y - g.y;
++          if (ex * dx + ey * dy > 0 && ex * dy - ey * dx === 0) return false;
++          if (optional && acute(ex, ey, dx, dy)) return false;
++        }
++        continue;
++      }
++      if (segmentsMeet(u.x, u.y, w.x, w.y, X[f.s], Y[f.s], X[f.t], Y[f.t])) return false;
++      if (f.level > n && (withinSegment(X[f.s], Y[f.s], u.x, u.y, w.x, w.y, ATTRACT) || withinSegment(X[f.t], Y[f.t], u.x, u.y, w.x, w.y, ATTRACT)
++        || withinSegment(u.x, u.y, X[f.s], Y[f.s], X[f.t], Y[f.t], ATTRACT) || withinSegment(w.x, w.y, X[f.s], Y[f.s], X[f.t], Y[f.t], ATTRACT))) return false;
++    }
++    const inRing = (g: Port, v: VertexId): boolean => (g.vertex >= 0 ? g.vertex === v || nb(g.vertex).has(v) : g.host !== null && (g.host[0] === v || g.host[1] === v));
++    for (const v of verts) {
++      if (X[v] < x0 || X[v] > x1 || Y[v] < y0 || Y[v] > y1 || v === u.vertex || v === w.vertex) continue;
++      if (!usable.has(v)) {
++        if (withinSegment(X[v], Y[v], u.x, u.y, w.x, w.y, ATTRACT)) return false;
++      } else if (!inRing(u, v) && !inRing(w, v) && segmentCloserThan(X[v], Y[v], u.x, u.y, w.x, w.y, MIN_EDGE)) return false;
++    }
++    if (n < 4) {
++      const held = recordHolding(ctx, n + 1, u.x + w.x, u.y + w.y);
++      if (held === OVER_LIMIT) over = true;
++      if (held >= 0) return false;
++    }
++    if (n > 0) {
++      const held = recordHolding(ctx, 0, u.x + w.x, u.y + w.y);
++      if (held === OVER_LIMIT) over = true;
++      if (held < 0) return false;
++    }
++    return true;
++  };
++  // Each pair of ports is tested once: 0 untested, 1 joined, 2 not.
++  const N = ports.length;
++  const tested = new Uint8Array(N * N);
++  let arcs = 0;
++  // The pairs of rings searched so far, this one among them, of how many: together they may test that share of the arcs.
++  let ring = 1;
++  let rings = 1;
++  const joined = (i: number, j: number): boolean => {
++    const at = i < j ? i * N + j : j * N + i;
++    if (tested[at] === 0) {
++      if (arcs * rings >= PORT_ARCS * ring) return false;
++      arcs += 1;
++      if (!charge(tx, INSERT_ATTRACT_QUERIES, 1)) {
++        over = true;
++        return false;
++      }
++      tested[at] = (along(ports[i], ports[j]) ?? openArc(ports[i], ports[j])) ? 1 : 2;
++    }
++    return tested[at] === 1;
++  };
++  const lost = new Uint8Array(N);
++  const giveUp = (g: Port, host: boolean): void => {
++    for (let i = 0; i < N; i++) if (ports[i] === g || (host && g.on >= 0 && ports[i].on === g.on)) lost[i] = 1;
++  };
++  const d2 = (g: Port, q: LatticePoint): number => (g.x - q.x) * (g.x - q.x) + (g.y - q.y) * (g.y - q.y);
++  const next = (): readonly Port[] | null => {
++    const pairs = (ends.a >= 0 ? [-1] : PORT_RINGS).flatMap((ra) => (ends.b >= 0 ? [-1] : PORT_RINGS).map((rb) => [ra, rb] as const));
++    rings = pairs.length;
++    ring = 0;
++    for (const [ra, rb] of pairs) {
++      ring += 1;
++      const isStart = (g: Port): boolean => (ra < 0 ? g.vertex === ends.a : d2(g, pa) <= ra && (ends.b < 0 || g.vertex !== ends.b));
++      const isEnd = (g: Port): boolean => (rb < 0 ? g.vertex === ends.b : d2(g, pb) <= rb && (ends.a < 0 || g.vertex !== ends.a));
++      // A state is a port and which of its needs the port before it covers; each state is reached once.
++      const from = new Int32Array(4 * N).fill(-2);
++      const queue: number[] = [];
++      let target = false;
++      for (let i = 0; i < N; i++) {
++        if (lost[i] !== 0) continue;
++        if (isStart(ports[i])) queue.push(4 * i);
++        if (isEnd(ports[i])) target = true;
++      }
++      if (!target) continue;
++      queue.sort((i, j) => d2(ports[i >> 2], pa) - d2(ports[j >> 2], pa) || i - j);
++      for (const q of queue) from[q] = -1;
++      for (let head = 0; head < queue.length; head++) {
++        const at = queue[head];
++        const i = at >> 2;
++        const u = ports[i];
++        const before = from[at] >= 0 ? ports[from[at] >> 2] : null;
++        let best = -1;
++        for (let j = 0; j < N; j++) {
++          if (j === i || lost[j] !== 0) continue;
++          const w = ports[j];
++          let mask = 0;
++          for (let k = 0; k < w.needs.length; k++) if (onEdge(u, w.needs[k])) mask |= 1 << k;
++          const to = 4 * j + mask;
++          if (from[to] !== -2) continue;
++          if (u.needs.some((k, b) => (at & (1 << b)) === 0 && !onEdge(w, k))) continue;
++          if (optional && before !== null && acute(before.x - u.x, before.y - u.y, w.x - u.x, w.y - u.y)) continue;
++          if (!joined(i, j)) {
++            if (over) return null;
++            continue;
++          }
++          let met = false;
++          for (let q = from[at]; q >= 0 && !met; q = from[q]) met = q >> 2 === j;
++          if (met) continue;
++          from[to] = at;
++          if (isEnd(w) && mask === (1 << w.needs.length) - 1) {
++            if (best < 0 || d2(w, pb) < d2(ports[best >> 2], pb)) best = to;
++          }
++          queue.push(to);
++        }
++        if (best >= 0) {
++          const path: Port[] = [];
++          for (let q = best; q >= 0; q = from[q]) path.push(ports[q >> 2]);
++          return path.reverse();
++        }
++      }
++    }
++    return null;
++  };
++  return ok({ next, giveUp });
++}
++
++/** A port path not written (its port and the refusal), or the two ends' vertices as written and every port's vertex. */
++export type PortWrite = { readonly ok: true; readonly vertices: readonly VertexId[] } | { readonly ok: false; readonly at: number; readonly refusal: { readonly code: 'E_KEPT' | 'E_BELOW_MIN_ANGLE' | 'E_WORK_LIMIT' | 'E_INVARIANT'; readonly detail: string } };
++
++/**
++ * Writes a port path with the op's own writers (round S18, LINE 1): its start landed (a vertex promoted when finer, a seat
++ * split off its host as it stands now, a free vertex of the chain's own) and `started` called, then port by port each
++ * landed and joined to the one before — along the level-≤ n sub-edge between them, shared (consecutive ones one stretch,
++ * W_STRETCH_SHARED), or by a new edge under the hard rows of `checkEdge`. A finer vertex the path only passes along one
++ * run is shared through, not promoted. Every seat, free landing and vertex landed on reports W_PLACED. A port it cannot
++ * write stops it, the writes so far left for the caller to undo.
++ */
++export function writePorts(ctx: ChainCtx, path: readonly Port[], a: VertexId, b: VertexId, started: () => void): PortWrite {
++  const p = ctx.p;
++  const n = ctx.n;
++  const refuse = (at: number, code: 'E_KEPT' | 'E_BELOW_MIN_ANGLE' | 'E_WORK_LIMIT' | 'E_INVARIANT', detail: string): PortWrite => ({ ok: false, at, refusal: { code, detail } });
++  const direct = (u: VertexId, w: VertexId): HalfEdgeId => outgoing(p, u).find((h) => p.halfEdges.origin[h ^ 1] === w) ?? -1;
++  // A finer vertex between two ports it shares an edge of one run with: passed through.
++  const passes = (i: number): boolean => {
++    const g = path[i];
++    if (g.vertex < 0 || p.vertices.level[g.vertex] <= n || i === 0 || i === path.length - 1) return false;
++    return path[i - 1].vertex >= 0 && path[i + 1].vertex >= 0 && [path[i - 1], path[i + 1]].every((q) => {
++      const h = direct(g.vertex, q.vertex);
++      return h >= 0 && edgeLevel(p, h) <= n;
++    });
++  };
++  const landPort = (i: number): VertexId => {
++    const g = path[i];
++    const at = { x: g.x, y: g.y } as LatticePoint;
++    const warnings: Warning[] = [{ code: 'W_PLACED', count: 1, at }];
++    if (g.vertex >= 0) return applyLanding(ctx, { kind: 'vertex', vertex: g.vertex, onto: 'fallback', warnings });
++    if (g.host === null) {
++      const v = placeFree(ctx, at);
++      warn(ctx.tx, ctx.warnings, 'W_PLACED', at);
++      return v;
++    }
++    const sub = subEdgeAt(ctx, g);
++    return sub < 0 ? -1 : applyLanding(ctx, { kind: 'split', plan: { kind: 'new', at, sub, row: null, warnings }, warnings });
++  };
++  const vertices: VertexId[] = [a >= 0 ? a : landPort(0)];
++  if (vertices[0] < 0) return refuse(0, 'E_INVARIANT', 'insert: no sub-edge holds the seat');
++  started();
++  let stretch: HalfEdgeId[] = [];
++  const flush = (): void => {
++    if (stretch.length > 0) share(ctx, stretch);
++    stretch = [];
++  };
++  for (let i = 1; i < path.length; i++) {
++    const v = i === path.length - 1 && b >= 0 ? b : passes(i) ? path[i].vertex : landPort(i);
++    if (v < 0) return refuse(i, 'E_INVARIANT', 'insert: no sub-edge holds the seat');
++    const u = vertices[i - 1];
++    vertices.push(v);
++    const h = direct(u, v);
++    if (h >= 0) {
++      if (edgeLevel(p, h) > n) return refuse(i, 'E_KEPT', 'the chain would share a finer edge (kept content)');
++      stretch.push(h);
++      continue;
++    }
++    flush();
++    const c = edgeVerdict(ctx, u, v);
++    if (!c.ok) return refuse(i, c.code === 'broken' ? 'E_INVARIANT' : c.code, c.detail);
++    writeEdge(ctx, u, v, c.acute);
++  }
++  flush();
++  return { ok: true, vertices };
++}
++
++/** The sub-edge of a seat's host s – t that holds the seat as the arena stands now (an earlier seat of the path may have split it), or −1. */
++function subEdgeAt(ctx: ChainCtx, g: Port): HalfEdgeId {
++  const p = ctx.p;
++  const [s, t] = g.host as readonly [VertexId, VertexId];
++  const X = p.vertices.x;
++  const Y = p.vertices.y;
++  const O = p.halfEdges.origin;
++  const ux = X[t] - X[s];
++  const uy = Y[t] - Y[s];
++  const tq = (g.x - X[s]) * ux + (g.y - Y[s]) * uy;
++  const l2 = ux * ux + uy * uy;
++  let best = -1;
++  let bestO = 0;
++  for (const h of query(p, ctx.tx.key, 4, segmentBox(g.x, g.y, g.x, g.y, WALK_OFF_CM), { edges: true }).edges) {
++    if (edgeLevel(p, h) > ctx.n) continue;
++    let off = 0;
++    let holds = true;
++    for (const v of [O[h], O[h ^ 1]]) {
++      const o = orient2d(X[s], Y[s], X[t], Y[t], X[v], Y[v]);
++      const tv = (X[v] - X[s]) * ux + (Y[v] - Y[s]) * uy;
++      if (o * o > WALK_OFF_CM * WALK_OFF_CM * l2 || tv < 0 || tv > l2) holds = false;
++      off = Math.max(off, o * o);
++    }
++    const t0 = (X[O[h]] - X[s]) * ux + (Y[O[h]] - Y[s]) * uy;
++    const t1 = (X[O[h ^ 1]] - X[s]) * ux + (Y[O[h ^ 1]] - Y[s]) * uy;
++    if (!holds || tq <= Math.min(t0, t1) || tq >= Math.max(t0, t1)) continue;
++    if (belowMinEdge(g.x, g.y, X[O[h]], Y[O[h]]) || belowMinEdge(g.x, g.y, X[O[h ^ 1]], Y[O[h ^ 1]])) return -1;
++    if (best < 0 || off < bestO) {
++      best = h;
++      bestO = off;
++    }
++  }
++  if (best < 0) return -1;
++  // Directed along its run from the run's handle end (the split plan's own reading).
++  const run = routeRun(p, best).halfEdges;
++  return run.includes(best) ? best : best ^ 1;
++}
+diff -ru base/plat/packages/kernel/src/insert/stretch.ts tree/plat/packages/kernel/src/insert/stretch.ts
+--- base/plat/packages/kernel/src/insert/stretch.ts	2026-12-23 05:09:23.565545460 +0000
++++ tree/plat/packages/kernel/src/insert/stretch.ts	2026-12-22 21:59:50.000000000 +0000
+@@ -23,6 +23,7 @@
+ // C-0302. Every distance test here uses + − × ÷ √ only (§3.2 (3)); every tie breaks on lattice positions (y, then x) or
+ // canonical keys, never on a slot (§3.3).
+ import {
++  allocVertex,
+   edgeLevel,
+   freeEdgePair,
+   freeVertex,
+@@ -199,9 +200,11 @@
+    * are. Pass 5 runs at most once per chain, after the watch / back / null sequence has ended refused for the bound, and
+    * only its clean commit counts. Set, every site the third and fourth passes gate on `strip` reads `strip ?? fifth`
+    * (step 2's in-bound landings, the segment's two ends judged, the wedge corner's bound, a crossing's in-bound landing),
+-   * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2).
++   * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2). `ports` (round
++   * S18): the pass read a second time, every segment by the port route first; `viaPorts` that a segment of this pass stands by
++   * the port route, `twisted` that a run of it is no simple path or ring — together they end the pass (insertChain).
+    */
+-  fifth?: { a: LatticePoint | null; b: LatticePoint | null } | null;
++  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
+   /**
+    * Pass 5's reading r8 (round S14, LINE 3; J697: a re-reading of C-0177 (2) under §3.6 step 3's own sentence, which
+    * excludes no piece at an end): set by insertChain's `readings` for that reading alone, inside the fifth pass. Set, a
+@@ -744,6 +747,19 @@
+   return l.vertex;
+ }
+ 
++/** A free vertex of the chain's own at the lattice point `at`, at the batch's level: allocated, indexed, journalled, its undo kept. */
++export function placeFree(ctx: ChainCtx, at: LatticePoint): VertexId {
++  const p = ctx.p;
++  const v = allocVertex(p, at, ctx.n, 0);
++  ctx.undo.push(() => {
++    setVerticesOut(p, v, -1);
++    freeVertex(p, v);
++  });
++  indexAdd(p, { kind: ITEM_VERTEX, level: ctx.n, slot: v });
++  ctx.tx.journal.vertices.push(v);
++  return v;
++}
++
+ /**
+  * §2.2 rule 3: "a chain's own shape vertices never carry [the split flag]". A vertex this op made by splitting the chain's
+  * OWN edge — a pair this op wrote (`ctx.pairsFrom`, `ctx.txPairsFrom`) carrying no row but the chain's own at the

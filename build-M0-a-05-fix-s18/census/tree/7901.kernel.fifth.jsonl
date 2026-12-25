@@ -1,0 +1,2 @@
+{"n":323,"cls":"optional","code":"E_BELOW_MIN_EDGE","work":5311,"fifth":1,"fifthOk":0,"spend":30,"gates":0,"gateOk":0,"gateSpend":0,"gateWorst":0}
+{"n":7,"cls":"optional","code":"ok","work":44664,"fifth":1,"fifthOk":1,"spend":20335,"gates":2,"gateOk":2,"gateSpend":7170,"gateWorst":5463}

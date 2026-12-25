@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 17838213 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=17838213 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/seedless.test.ts (2 tests) 1641ms
+   ✓ a split block’s seedless part, named and counted (notes N-25; the KI of C-0344 corrected by C-0426) (2)
+     ✓ an ordinary split (the two-district fixture’s back lanes and through alleys): every part holds a seed 1623ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:21:27
+   Duration  3.95s (transform 48%, tests 43%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~infill~fabric~seedless.test.ts.json

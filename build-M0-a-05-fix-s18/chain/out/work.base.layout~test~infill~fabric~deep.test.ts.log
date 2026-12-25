@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1866911972 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1866911972 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 918ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 890ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:18:59
+   Duration  4.34s (transform 40%, import 38%, tests 22%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~infill~fabric~deep.test.ts.json

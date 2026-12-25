@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/data/census.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/data/golden.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/data/tables.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/loader/bands.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/loader/ladder.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/loader/loader.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/scaffold/smoke.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/workLimits/law.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/workLimits/report.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/tables/test/workLimits/table.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/constructive/cases.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/constructive/coverage.test.ts

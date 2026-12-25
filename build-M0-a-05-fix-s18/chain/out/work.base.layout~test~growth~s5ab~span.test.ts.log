@@ -1,0 +1,28 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 188037539 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=188037539 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/span.test.ts (15 tests) 29767ms
+   ✓ S5a: a stage boundary crossing a bridge's span (N-54 (3)) (15)
+     ✓ the gate is the bridgehead on the stage's side, the span stays one edge between its deck ends 2685ms
+     ✓ a refused trace leaves the arena as it found it: no gate split, the span whole, the version unchanged 5337ms
+     ✓ a boundary crossing the span twice (no single deck end on the stage's side) is refused, nothing written 1170ms
+     ✓ a finger of the boundary across the span with neither deck end inside is refused, named verbatim, nothing written (carried: the trace beneath a deck is M3a's) 1034ms
+     ✓ a crossing in the water off every span is refused, nothing written 1070ms
+     ✓ a trace whose wall crosses a span over the water is refused in its own batch by the chord proof, nothing written 1216ms
+     ✓ a trace whose wall would put a vertex on a span is refused in its own batch by the span proof, nothing written (the pond withheld: a caller's miss) 1241ms
+     ✓ an outline crossing the dry approach edge 3 m before the bridgehead: the gate split at the crossing, the strips off the pond, the span whole 2009ms
+     ✓ an outline crossing the way 20 m before the bridge: the strips end at the banks, none in the pond 2038ms
+     ✓ the trace makes one callback batch and the strips one, after the gate plan; nothing else is opened 1956ms
+     ✓ two gates at one bridgehead are refused, named, nothing written 1058ms
+     ✓ a crossing 20 cm from the far deck end gates at that deck end (the vertex snap first), the span whole 2010ms
+     ✓ a crossing 40 cm from a way vertex takes that vertex as its gate; nothing split beside it 1905ms
+     ✓ a stage-3 trace over the water after stage 2's water gates commits with the lowest free ones, gate:w2 and gate:w3 2806ms
+     ✓ strips that would break a span are refused in their own batch, no setback line written (the pond withheld: a caller's miss) 2223ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  23:05:07
+   Duration  32.34s (tests 92%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~growth~s5ab~span.test.ts.json

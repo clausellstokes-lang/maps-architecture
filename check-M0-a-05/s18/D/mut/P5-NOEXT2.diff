@@ -1,0 +1,7 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/src/insert/insertChain.ts
+2145,2146c2145,2146
+<     let fifth = attempt(true, null, true);
+<     if (!fifth.ok && (!reentered(fifth) || ctx.fifth?.viaPorts === true) && fifth.code !== 'E_WORK_LIMIT') fifth = attempt(true, null, true, true);
+---
+>     let fifth = attempt(false, null, true);
+>     if (!fifth.ok && (!reentered(fifth) || ctx.fifth?.viaPorts === true) && fifth.code !== 'E_WORK_LIMIT') fifth = attempt(false, null, true, true);

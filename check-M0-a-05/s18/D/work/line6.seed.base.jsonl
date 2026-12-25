@@ -1,0 +1,1 @@
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts","project":"kernel","judged":5749,"group":167,"redOld":1,"redNew":0,"changed":1,"cases":["way:m L2 mandatory old=[\"(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m\"] new=[]"]}

@@ -1,0 +1,7 @@
+## kernel: rc 1, passed/total (463, 466), red 3
+fifthPass.test.ts :: LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) the source :: AssertionError: expected { calls: [ …(8) ], others: [], …(1) } to deeply equal { calls: [ …(6) ], others: [], …(1) }     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/test/insert/step3-5/fifthPass.test.ts:82:29     at file:///home/
+fifthPass.test.ts :: LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) red under P5-NOEXT: extended false :: AssertionError: expected [ …(3) ] to have a length of 2 but got 3     at Proxy.<anonymous> (file:///home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/node_modules/.pnpm/vitest@5.0.3_@types+node@24.12.4_vite@8.3.2_@types+node@24.12.4_esbuild@0.28.2_tsx@4.2
+fifthPass.test.ts :: LINE 5 (round S18): the fifth pass is reached from insertChain's own block after the passes, set up as C-0489 (1) states (a type-checked scan) a comment naming a fifth attempt inside passes is not one :: AssertionError: expected { calls: [ …(8) ], others: [], …(1) } to deeply equal { calls: [ …(6) ], others: [], …(1) }     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/test/insert/step3-5/fifthPass.test.ts:100:188     at file:///hom
+## census 5501: rc 0
+## census -6203: rc 0
+slot restored: clean

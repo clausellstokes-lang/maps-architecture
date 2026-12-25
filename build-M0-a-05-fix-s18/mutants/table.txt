@@ -1,0 +1,35 @@
+G-OFF KILLED 16 ladder: two rungs: 5501/random/3980/way:x 382ms | ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4 264ms | ladder: a fan of three rungs: flat-11 550ms
+G-ALONE KILLED 7 ladder: two rungs: 5501/random/3980/way:x 553ms | ladder: a fan of three rungs: flat-11 646ms | ladder: an end on a rung: trio-classC-capture 179ms
+G-ONE KILLED 1 ladder: a fan of three rungs: flat-11 686ms
+G-NEAR KILLED 6 ladder: a fan of three rungs: flat-11 1040ms | ladder: an end on a rung: trio-classC-capture 413ms | seats and vertices: flat-10 199ms
+G-NOFREE KILLED 13 ladder: two rungs: 5501/random/3980/way:x 393ms | ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4 279ms | ladder: an end on a rung: trio-classC-capture 248ms
+G-NOVERT KILLED 7 ladder: a fan of three rungs: flat-11 698ms | ladder: an end on a rung: trio-classC-capture 233ms | landing: integrated-751 180ms
+G-UNJUDGED KILLED 1 a path refused and searched past: -6803/constructive/1466/way:5 123ms
+G-EARLY KILLED 31 M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), | the anchored route (step 3's contacts within attractCm of the input segment): an L1 mand | the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the inp
+G-FIRST KILLED 5 ladder: two rungs: 5501/random/3980/way:x 538ms | the pass read again, gates first: -6203/mandatory/299/way:b0 393ms | the pass read again, gates first: 7507/constructive/6368/way:0 407ms
+G-TWIST KILLED 1 the pass read again, gates first: 7507/constructive/6368/way:0 321ms
+G-L0 KILLED 3 landing on the frame: 5501/mandatory/3455/way:m 1112ms | landing on the frame: 20261013/mandatory/7785/way:b1 188ms | the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not
+G-CLASS KILLED 1 a path refused and searched past: -6803/constructive/1466/way:5 108ms
+LVL-OFF KILLED 2 -6421/mandatory/5222/way:m: E_LEVEL with the re-walk's text, writing nothing (the base:  | -5203/random/3439/way:x: E_LEVEL with the re-walk's text, writing nothing (the base: E_I
+LVL-NEAR KILLED 3 landing on the frame: 5501/mandatory/3455/way:m 240ms | landing on the frame: 20261013/mandatory/7785/way:b1 224ms | the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not
+C-SPLIT KILLED 5 T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected,  | -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 uns | integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplitta
+C-CONF KILLED 1 a conflict pair: three runs of one apex within minEdge of one another across the band of
+C-SHARE KILLED 1 T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain
+C-ALONE KILLED 1 T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, 
+C-PAIR KILLED 2 T1 (two runs that share no vertex, 1 cm apart; mutant C-SHARE): connected, and the chain | 5501/mandatory/3455/way:m: connected before the gate route commits it 2950ms
+C-LEAK SURVIVES 0 
+C-RIM SURVIVES 0 
+P5-INSIDE KILLED 2 the source 1783ms | a comment naming a fifth attempt inside passes is not one 595ms
+P5-NOEXT KILLED 4 the source 1934ms | red under P5-NOEXT: extended false 6ms | a comment naming a fifth attempt inside passes is not one 703ms
+P5-ENDRULES KILLED 3 the source 1324ms | red under P5-ENDRULES: the end rule off 5ms | a comment naming a fifth attempt inside passes is not one 773ms
+DEPTH KILLED 1 the guard reads strip or fifth, before anything else 39ms
+FAR2 KILLED 2 under `invisible`: commits with the corner on (1 904, 2 253), a simple path 78ms | under a `way` key through M0-a-06's transaction: the batch commits, the key a simple run
+ANCHOR-V KILLED 2 D-SC: the piece (1 400, 2 050) – (1 700, 2 025) at 4.6° comes within attractCm only over | 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the
+ANCHOR-J KILLED 2 D-SJ: the piece (800, 2 040) – (2 200, 1 960) crossing a → b (1 000, 2 000) → (2 000, 2  | 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the
+F-FIRST KILLED 1 the case is in bound: A and B are one group, the steps between the two groups judged by 
+F-WIDE KILLED 1 a planted breach stays one: A and B moved 10 cm in −x against the same arena, (2 947, 2 
+E-TIES-Y KILLED 2 landing 1 of the list: (2052, 1055) 44ms | landing 2 of the list: (2052, 1145) 3ms
+STALE-CUT KILLED 2 the source binds none 42ms | red under the cached form 59ms
+MK-2 KILLED 1 the record under the coarser face stands 3 cm past the new edge: E_INVARIANT, the text p
+WALK-DEG KILLED 5 ladder: two rungs: 5501/random/3980/way:x 471ms | the pass read again, gates first: -6203/mandatory/299/way:b0 508ms | landing on the frame: 20261013/mandatory/7785/way:b1 222ms
+C-LEAK KILLED 1 a refusal cut only without the leak join — a cell joined past a route vertex an arc may 

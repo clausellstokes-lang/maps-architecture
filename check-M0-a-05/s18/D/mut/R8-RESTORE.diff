@@ -1,0 +1,19 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/src/insert/insertChain.ts
+1356,1361c1356,1365
+<     ctx.endStretch = true;
+<     const r8 = routed(ctx, log, a, b);
+<     ctx.endStretch = false;
+<     if (r8.ok && kept()) return r8;
+<     rollback(ctx, log, m);
+<     if (!r8.ok && r8.code === 'E_WORK_LIMIT') return r8;
+---
+>     for (const anchored of [false, true]) {
+>       ctx.endStretch = true;
+>       ctx.anchor = anchored ? { a: pa, b: pb, reach: FIDELITY } : null;
+>       const r8 = routed(ctx, log, a, b);
+>       ctx.endStretch = false;
+>       ctx.anchor = null;
+>       if (r8.ok && kept()) return r8;
+>       rollback(ctx, log, m);
+>       if (!r8.ok && r8.code === 'E_WORK_LIMIT') return r8;
+>     }

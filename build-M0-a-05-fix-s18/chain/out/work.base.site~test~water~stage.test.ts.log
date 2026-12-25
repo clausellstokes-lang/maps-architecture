@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2127534407 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2127534407 draws the same cases (Q96, C-0057)
+ ✓ |site| test/water/stage.test.ts (10 tests) 2176ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 1088ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  23:37:24
+   Duration  3.98s (tests 56%, transform 37%, import 6%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.site~test~water~stage.test.ts.json

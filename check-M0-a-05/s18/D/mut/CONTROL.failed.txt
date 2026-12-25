@@ -1,0 +1,4 @@
+## kernel: rc 0, passed/total (466, 466), red 0
+## kernel-tiny: rc 0, passed/total (466, 466), red 0
+## census 5501: rc 0
+## census -6203: rc 0

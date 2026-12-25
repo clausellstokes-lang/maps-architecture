@@ -1,0 +1,23 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1281087896 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1281087896 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 5472ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1982ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1230ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 1101ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 1137ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  22:03:39
+   Duration  8.61s (tests 65%, transform 30%, import 5%)
+
+  Transform  |layout| transforming modules took 2.52s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~backbone~water.test.ts.json

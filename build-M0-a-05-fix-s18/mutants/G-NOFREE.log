@@ -1,0 +1,320 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1864088190 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1864088190 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 13 failed) 3852ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     × ladder: two rungs: 5501/random/3980/way:x 327ms
+     × ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4 242ms
+     × ladder: an end on a rung: trio-classC-capture 211ms
+     × landing: q211-capture 261ms
+     × landing: integrated-751 122ms
+     × landing: flat-16 297ms
+     × landing: -6007/random/2617/way:b1 193ms
+     × a path refused and searched past: -6803/constructive/1466/way:5 50ms
+     × the pass read again, gates first: -6203/mandatory/299/way:b0 253ms
+     × the pass read again, gates first: 7507/constructive/6368/way:0 224ms
+     × landing on the frame: 20261013/mandatory/7785/way:b1 121ms
+     × past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written 111ms
+   ❯ LINE 2 (round S18): a chain above L0 with a point farther than the bound outside every L0 face is refused E_LEVEL, not for the bound (§2.2 rule 2) (3)
+     × the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not refused by this test 113ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: two rungs: 5501/random/3980/way:x
+AssertionError: E_INVARIANT insert: no route from (1615, 3607) to (1244, 1666) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (1302, 3858), 401.2 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4
+AssertionError: E_INVARIANT insert: no route from (1839, 1451) to (2559, 2567) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (2547, 2392), 84.8 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: an end on a rung: trio-classC-capture
+AssertionError: E_INVARIANT insert: no route from (9637, -10510) to (10952, -12837) keeps clearance (§3.10) within the fidelity bound (N-43); class C (notBuilt #2, M4): the design route breaks clearance — the vertex (10937, -12804) stands within minEdge of the edge (10952, -12837)–(10866, -12801): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: q211-capture
+AssertionError: E_INVARIANT insert: no route from (10338, -413) to (10415, 0) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (10338, -413), 174.3 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: integrated-751
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 57853,
+-       "y": 80850,
++       "x": 57893,
++       "y": 80893,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": 57875,
+-       "y": 80875,
++       "x": 57853,
++       "y": 80850,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 1,
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: flat-16
+AssertionError: E_INVARIANT insert: no route from (-73441, 29637) to (-73927, 29366) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (-73927, 29366), 124.0 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: -6007/random/2617/way:b1
+AssertionError: E_INVARIANT insert: no route from (520, 1480) to (2442, 2178) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (2442, 2178), 935.9 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > a path refused and searched past: -6803/constructive/1466/way:5
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,21 @@
+  [
+    {
+      "at": {
+-       "x": 1275,
+-       "y": 2534,
++       "x": 1285,
++       "y": 2557,
+      },
+      "code": "W_PLACED",
+-     "count": 2,
++     "count": 3,
++   },
++   {
++     "at": {
++       "x": 1285,
++       "y": 2557,
++     },
++     "code": "W_STRETCH_SHARED",
++     "count": 1,
+    },
+    {
+      "at": {
+        "x": 1292,
+        "y": 2555,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: -6203/mandatory/299/way:b0
+AssertionError: E_INVARIANT insert: no route from (3072, 3390) to (3455, 87) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (2974, 3233), 115.4 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: 7507/constructive/6368/way:0
+AssertionError: E_INVARIANT insert: no route from (2069, 3810) to (2063, 3018) keeps clearance (§3.10) within the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (2063, 3018), 198.4 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing on the frame: 20261013/mandatory/7785/way:b1
+AssertionError: E_INVARIANT insert: no route from (3177, 3084) to (874, 920) keeps clearance (§3.10) within the fidelity bound (N-43); class P (notBuilt #2, M4): the design route's farthest vertex (2442, 1875), 377.8 cm off: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:31:57
+     29|       const { p, last } = standing(c);
+     30|       const r = insert(p, last);
+     31|       expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+       |                                                         ^
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > past the work limit inside it the reading keeps nothing: the base's refusal stands, its code and detail, nothing written
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:43:98
+     41|     const full = standing(c);
+     42|     const free = tx(full.p, 0);
+     43|     expect(ins(free, full.last.points, [{ role: full.last.role, entity…
+       |                                                                                                  ^
+     44|     const { p, last } = standing(c);
+     45|     const before = contentPrint(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 2 (round S18): a chain above L0 with a point farther than the bound outside every L0 face is refused E_LEVEL, not for the bound (§2.2 rule 2) > the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not refused by this test
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/insert/step3-5/gates.test.ts:73:32
+     71|     const outside = last.points.map(([x, y]) => Math.max(-x, -y, x - 4…
+     72|     expect(Math.max(...outside)).toBe(70.5); // (4 070.5, …), snapped …
+     73|     expect(insert(p, last).ok).toBe(true);
+       |                                ^
+     74|   }, TIMEOUT);
+     75| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 10 passed (23)
+   Start at  22:02:24
+   Duration  5.79s (tests 69%, transform 26%, import 4%, setup 1%)
+

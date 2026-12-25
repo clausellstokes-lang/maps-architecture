@@ -1,0 +1,1 @@
+cd /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat; rm -f /tmp/one.txt; ZZ_OUT=/tmp/one.txt ZZ_KEY=$1 corepack pnpm exec vitest run --project kernel packages/kernel/test/insert/step3-5/zzone.test.ts > /tmp/one.log 2>&1; cut -c1-${2:-3000} /tmp/one.txt

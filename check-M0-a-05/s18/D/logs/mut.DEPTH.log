@@ -1,0 +1,5 @@
+## kernel: rc 1, passed/total (465, 466), red 1
+fifthPass.test.ts :: LINE 5 (round S18): the in-bound passes' tighter recursion guard holds in the fifth pass as in the third and fourth (DEPTH) the guard reads strip or fifth, before anything else :: AssertionError: expected 'check(depth <= ((ctx.strip ?? null) !…' to be 'check(depth <= ((ctx.strip ?? ctx.fif…' // Object.is equality     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/fifthPass.test.ts:139:29  
+## census 5501: rc 0
+## census -6203: rc 0
+slot restored: clean

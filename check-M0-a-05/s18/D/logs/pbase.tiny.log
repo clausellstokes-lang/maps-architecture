@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -68810350 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-68810350 draws the same cases (Q96, C-0057)
+ ✓ |kernel-tiny| test/insert/step3-5/zzpbase.test.ts (17 tests) 2408ms
+   ✓ P-BASE (17)
+     ✓ -8009/mandatory/9892/way:m: refused on the base with its recorded detail, nothing written 339ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  07:00:57
+   Duration  3.49s (tests 71%, transform 24%, import 4%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/logs/pbase.tiny.json

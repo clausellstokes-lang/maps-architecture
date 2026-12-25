@@ -1,0 +1,2 @@
+D=/home/user/maps-scratch/waves/build-M0-a-05-fix-s18/dev; M=/home/user/maps-scratch/waves/build-M0-a-05-fix-s18/basemirror/plat; cp $D/zzreg.test.ts $M/packages/kernel/test/insert/step3-5/; rm -f $D/reg3.jsonl
+cd $M; ZZ_KEYS="-8009/mandatory/9892/way:m" ZZ_IDS="" ZZ_OUT=$D/reg3.jsonl corepack pnpm exec vitest run --project kernel --maxWorkers=1 packages/kernel/test/insert/step3-5/zzreg.test.ts >/dev/null 2>&1

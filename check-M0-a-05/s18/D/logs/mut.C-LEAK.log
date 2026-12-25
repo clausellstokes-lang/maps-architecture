@@ -1,0 +1,3 @@
+## kernel: rc 1, passed/total (22, 23), red 1
+certificate.test.ts :: LINE 3 (round S18): what the certificate leaves open a refusal cut only without the leak join — a cell joined past a route vertex an arc may pass — stays open (mutant C-LEAK: cut) :: AssertionError: expected { …(2) } to be null     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/certificate.test.ts:82:56     at file:///home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/node_modules/.pnpm/v
+slot restored: clean

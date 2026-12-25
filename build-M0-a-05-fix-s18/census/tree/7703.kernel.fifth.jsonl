@@ -1,0 +1,3 @@
+{"n":320,"cls":"optional","code":"E_BELOW_MIN_EDGE","work":3085,"fifth":1,"fifthOk":0,"spend":76,"gates":0,"gateOk":0,"gateSpend":0,"gateWorst":0}
+{"n":2,"cls":"optional","code":"ok","work":9899,"fifth":1,"fifthOk":1,"spend":8248,"gates":1,"gateOk":1,"gateSpend":7751,"gateWorst":7751}
+{"n":5,"cls":"mandatory","code":"E_INVARIANT","work":70702,"fifth":1,"fifthOk":0,"spend":41870,"gates":2,"gateOk":0,"gateSpend":27388,"gateWorst":13694}

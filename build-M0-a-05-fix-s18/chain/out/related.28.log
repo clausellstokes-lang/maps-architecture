@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1637ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 364ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 316ms
+     ✓ seed 20251005: N gates, each on the level set at its route's first point at T = t₁, none shared 312ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 330ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 3473ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 1476ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1110ms
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 814ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 445ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 3135ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 484ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 919ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 1213ms
+ ✓ |layout| test/siting/levelset.test.ts (18 tests) 6254ms
+   ✓ the stage-1 level set (C-0017) (18)
+     ✓ seed 1: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1116ms
+     ✓ seed 1: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 568ms
+     ✓ seed 7: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 918ms
+     ✓ seed 7: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 572ms
+     ✓ seed 20251005: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 1343ms
+     ✓ seed 20251005: the outline is simplified and smoothed, simple, keeps every node on its side and pins the gates 1007ms
+ ✓ |layout| test/siting/plaza.test.ts (8 tests) 2610ms
+   ✓ the main plaza (§4.2 S3 (2)) (8)
+     ✓ draws both vertex counts and spreads its area over the band 1364ms
+     ✓ seed 1: the slice's plaza is at the nucleus and its vertices are the attach points 518ms
+     ✓ seed 7: the slice's plaza is at the nucleus and its vertices are the attach points 335ms
+     ✓ seed 20251005: the slice's plaza is at the nucleus and its vertices are the attach points 317ms
+ ✓ |model| test/digest/model.test.ts (45 tests) 782ms
+ ✓ |model| test/digest/leaf.test.ts (18 tests) 29ms
+ ✓ |model| test/digest/records.test.ts (9 tests) 7140ms
+   ✓ the synthetic schema-shaped CITY workload (C-0015) (2)
+     ✓ runs: both trees built, finalised and recomputed, equal 3020ms
+   ✓ the bars' harness and record shape (timing phase only) (1)
+     ✓ emits its record, stamped contended here, with the oracle run alongside 1932ms
+   ✓ naming records and the persisted roots (2)
+     ✓ the persisted roots of syntheticCity(1) are the golden's: the model root and layers, the records root and nodes (N-c1-3) 1932ms
+ ✓ |model| test/identity/address.test.ts (9 tests) 123ms
+ ✓ |model| test/identity/city.test.ts (3 tests) 2636ms
+   ✓ §6.1 distinctness: lineage hashes distinct over a synthetic city of more than 10⁵ entities (3)
+     ✓ mints more than 10⁵ entities with 0 lineage-hash collisions in the census 1571ms
+     ✓ holds a pair differing in each lane alone, so the census guards every lane of the encoder 1041ms
+ ✓ |model| test/digest/canonical.test.ts (2 tests) 4ms
+
+ Test Files  12 passed (12)
+      Tests  171 passed (171)
+   Start at  04:31:49
+   Duration  39.20s (tests 76%, import 12%, transform 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.28.json

@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1543881509 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1543881509 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/districts/collinear.test.ts (4 tests) 13542ms
+   ✓ the perimeter is invariant under collinear splitting (N-56 (2); Q21) (3)
+     ✓ seed 1165799859: the outline with its collinear vertices (31 → 42 points, simple, CCW) gives the clean outline’s perimeter byte for byte — the committed one 1362ms
+     ✓ the 100 count-law seeds: perimeter(ring) === perimeter(collinear(ring)), the kind’s midpoints and drawn runs; the 100 perimeters unchanged by the round 12132ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  22:04:27
+   Duration  16.99s (tests 81%, transform 16%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~districts~collinear.test.ts.json

@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1269190863 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1269190863 draws the same cases (Q96, C-0057)
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 589ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 309ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:34:40
+   Duration  2.36s (transform 62%, tests 26%, import 11%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.site~test~terrain~relief-bar.test.ts.json

@@ -1,0 +1,5 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/src/insert/insertChain.ts
+1753c1753
+<           if (breach === null && !outsideL0(ctx, from) && inFidelity(ctx, from, pa, pb)) {
+---
+>           if (breach === null && inFidelity(ctx, from, pa, pb)) {

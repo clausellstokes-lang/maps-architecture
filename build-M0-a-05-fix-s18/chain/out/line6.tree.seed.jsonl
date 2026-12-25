@@ -1,0 +1,1 @@
+{"file":"bfuzz.test.ts","judged":7088,"grouped":193,"oldRed":1,"newRed":0,"changed":[{"points":[[2933,2422],[2951,2404],[2409,3950.25],[2409,3950.25]],"old":["(A) the route vertex (2947, 2613) stands beyond 73.54 cm of every segment of way:m"],"new":[]}]}

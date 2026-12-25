@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1677649861 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1677649861 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/backbone/backbone.test.ts (34 tests) 25644ms
+   ✓ S4 on the CITY flat fixture (§4.3; §16 M0 (c)) (33)
+     ✓ seed 1: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4360ms
+     ✓ seed 1: §13.2 — no two spines run closer than their class separation for more than one step length 1131ms
+     ✓ seed 2: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4332ms
+     ✓ seed 2: §13.2 — no two spines run closer than their class separation for more than one step length 1274ms
+     ✓ seed 3: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 3867ms
+     ✓ seed 3: §13.2 — no two spines run closer than their class separation for more than one step length 1202ms
+     ✓ seed 5: roads leaving the walled stage = N, each route committed through its gate (§13.2; §4.3 *Routes*) 4048ms
+     ✓ seed 5: §13.2 — no two spines run closer than their class separation for more than one step length 1156ms
+     ✓ is deterministic: a second run of a seed commits the same spines and records 3972ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  21:56:02
+   Duration  28.27s (tests 91%, transform 7%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~backbone~backbone.test.ts.json

@@ -1,0 +1,14 @@
+G-OFF KILLED 16 ladder: two rungs: 5501/random/3980/way:x 349ms | ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4 197ms | ladder: a fan of three rungs: flat-11 336ms
+G-ALONE KILLED 7 ladder: two rungs: 5501/random/3980/way:x 373ms | ladder: a fan of three rungs: flat-11 424ms | ladder: an end on a rung: trio-classC-capture 152ms
+G-ONE KILLED 1 ladder: a fan of three rungs: flat-11 615ms
+G-NEAR KILLED 6 ladder: a fan of three rungs: flat-11 699ms | ladder: an end on a rung: trio-classC-capture 357ms | seats and vertices: flat-10 218ms
+G-NOFREE KILLED 13 ladder: two rungs: 5501/random/3980/way:x 327ms | ladder: a rung, then a vertex: 7507/fidelity/837/arr:s4 242ms | ladder: an end on a rung: trio-classC-capture 211ms
+G-NOVERT KILLED 7 ladder: a fan of three rungs: flat-11 472ms | ladder: an end on a rung: trio-classC-capture 199ms | landing: integrated-751 113ms
+G-UNJUDGED KILLED 1 a path refused and searched past: -6803/constructive/1466/way:5 64ms
+G-EARLY KILLED 31 M0-a-08's buffer case 391: the first 28 chains commit (or collapse, E_DEGENERATE empty), | the anchored route (step 3's contacts within attractCm of the input segment): an L1 mand | the anchored route with the bound's reach (contacts within 2 · √2 · attractCm of the inp
+G-FIRST KILLED 5 ladder: two rungs: 5501/random/3980/way:x 200ms | the pass read again, gates first: -6203/mandatory/299/way:b0 159ms | the pass read again, gates first: 7507/constructive/6368/way:0 128ms
+G-TWIST KILLED 1 the pass read again, gates first: 7507/constructive/6368/way:0 163ms
+G-L0 KILLED 3 landing on the frame: 5501/mandatory/3455/way:m 273ms | landing on the frame: 20261013/mandatory/7785/way:b1 186ms | the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not
+G-CLASS KILLED 1 a path refused and searched past: -6803/constructive/1466/way:5 53ms
+LVL-OFF KILLED 2 -6421/mandatory/5222/way:m: E_LEVEL with the re-walk's text, writing nothing (the base:  | -5203/random/3439/way:x: E_LEVEL with the re-walk's text, writing nothing (the base: E_I
+LVL-NEAR KILLED 3 landing on the frame: 5501/mandatory/3455/way:m 117ms | landing on the frame: 20261013/mandatory/7785/way:b1 97ms | the control: 20261013 mandatory 7785 way:b1, a point 71 cm outside every L0 face, is not

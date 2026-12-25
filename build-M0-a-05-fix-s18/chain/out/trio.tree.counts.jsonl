@@ -1,0 +1,7 @@
+{"op":"union","seed":"8611","runs":1000,"drawn":1000,"insertChain":0,"own":0,"setup":0,"byCode":{},"failures":0}
+{"op":"intersection","seed":"8611","runs":1000,"drawn":1000,"insertChain":0,"own":0,"setup":0,"byCode":{},"failures":0}
+{"op":"difference","seed":"8611","runs":1000,"drawn":1000,"insertChain":0,"own":0,"setup":0,"byCode":{},"failures":0}
+{"op":"xor","seed":"8611","runs":1000,"drawn":1000,"insertChain":0,"own":0,"setup":0,"byCode":{},"failures":0}
+{"op":"buffer","seed":"8611","runs":1000,"drawn":996,"insertChain":4,"own":0,"setup":0,"byCode":{"insertChain/E_INVARIANT":4},"failures":0}
+{"op":"offsetFace","seed":"8611","runs":1000,"drawn":995,"insertChain":2,"own":0,"setup":0,"byCode":{"insertChain/E_INVARIANT":2},"failures":0}
+{"op":"insetRing","seed":"8611","runs":1000,"drawn":938,"insertChain":0,"own":0,"setup":0,"byCode":{},"failures":0}

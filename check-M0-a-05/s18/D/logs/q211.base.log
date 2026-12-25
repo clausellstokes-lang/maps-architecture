@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/base/plat
+
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (26 tests | 1 failed) 170770ms
+   ✓ buffer: strips and ends on one straight segment (4)
+     ✓ a flat end stops the strip at its end point: the exact rectangle 31ms
+     ✓ a square end extends the strip by the half-width beyond its end point 13ms
+     ✓ a round end is a fan of chords on the circle (every vertex within the half-width, none beyond it by more than the snap) 22ms
+     ✓ reports no move warning: nothing moved beyond the hot pixel (an unattracted case of §3.7) 5ms
+   ✓ the round chords: the sagitta rule (§3.7) (3)
+     ✓ ≈ 27 chords per full circle at a 3 m radius (27 or 28, the ceiling of 2π ÷ 2·acos(1 − 2 ÷ 300)) 0ms
+     ✓ every step keeps a sagitta of at most 2 cm, and one step fewer would not 0ms
+     ✓ a round end of 3 m takes half a circle of chords: 13–15 arc vertices beyond the end point 17ms
+   ✓ buffer: joins (§3.7; §13.1 further limits) (9)
+     ✓ a miter join extends the two outer edges to their meeting point 10ms
+     ✓ a square join cuts the corner square at the half-width from the vertex 6ms
+     ✓ a round join keeps every vertex within the half-width of the chain 6ms
+     ✓ the miter limit: a sharp turn is cut square at twice the half-width from the vertex 10ms
+     ✓ a miter within the limit (a right angle: √2 · w < 2 w) is not cut 10ms
+     ✓ a reversal (a 180° turn) joins ahead of the vertex under every join kind 14ms
+     ✓ the miter limit on both sides of its bound: a 110° turn keeps its miter point (w ÷ cos 55° ≈ 1.74 w), a 125° turn is cut at 2 w 12ms
+     ✓ with per-point half-widths a join uses its vertex’s own half-width (C-0196 (2)) 7ms
+     ✓ a straight-on vertex has no join: the strip is the one rectangle 3ms
+   ✓ buffer: half-widths (4)
+     ✓ per-point half-widths make each segment a trapezoid (§3.7: sampled at each end) 2ms
+     ✓ one half-width per input point of every chain, in order 3ms
+     ✓ a list of another length, a negative or a non-finite half-width is the caller’s error 0ms
+     ✓ a coordinate off the lattice is E_OUT_OF_RANGE 0ms
+   ✓ buffer: the empty result (§3.11) (2)
+     ✓ no chain, a zero half-width and a chain of one distinct point are E_DEGENERATE empty 0ms
+     ✓ a part the first union level would leave alone still passes the insertion rules: a 3 cm buffer collapses to empty, no sub-minEdge ring 4ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (2)
+     × every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain 170571ms
+     ✓ bufferParts gives counter-clockwise lattice parts only 0ms
+   ✓ the scaled quotient: buffer and insetRing divide through num/exact.ts divScaled (§3.2 (8), C-0044) (2)
+     ✓ the same value — or the same null — on the boundary values (negative, half, the floor 2⁻²⁰, max, infinite, NaN) 5ms
+     ✓ the same value on the quotients the folder’s constructions take: sagitta, arc steps, miter, cut legs, clips 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > every output ring simple, outer rings counter-clockwise, every vertex within 2 w (+ √2 · attractCm when attracted) of the chain
+Error: Property failed after 28 tests
+{ seed: 1368891952, path: "27:7:1:2:1:5:6:1:6:1:1:1:1:1:3:1:2:1:5:2:1:2:1:1:2:1:2:1:7:1:1:2:3:2:1:1:8:1:1:2:1:1:1:2:1:9:1:1:1:3:2:1:10:1:1:2:1:2:1:11:1:1:1:2:1:1:11:4:1:4:2:1:2:1:14:1:2:1:14:6:1:1:5:1:2:2:1:1:1:1:2:1:1:6:1:1:1:4:1:2:1:1:7:1:1:1:1:1:1:1:2:1:1:7:5:3:1:1:1:1:9:1:1:1:1:1:1:2:1:9:4:1:2:1:1:10:4:2:1:1:12:1:1:1:2:1:13:1:1:2:1:13:2:1:1:1:15:13:6:1:1:1:5:1:1:2:1:1:1:2:1:2:1:5:5:1:1:2:1:2:1:6:3:3:3:1:1:1:1:7:3:2:2:2:1:8:3:2:1:2:1:9:3:1:1:2:1:1:10:3:1:2:1:11:4:1:2:2:1:13:2:1:1:15:13:1:6:1:4:4:4:1:2:1:1:1:5:3:1:1:2:2:2:1:6:2:2:2:1:2:1:1:7:2:1:4:1:1:1:1:1:8:3:1:2:2:1:9:2:1:1:2:1:1:10:2:1:1:2:1:11:1:2:2:1:12:1:2:1:1:14:12:6:1:1:1:4:2:4:1:2:2:1:1:5:1:5:3:1:1:1:1:6:1:2:3:2:1:1:1:7:1:1:5:1:1:1:1:1:1:8:2:2:2:1:1:9:1:1:3:1:1:1:1:10:1:3:1:1:1:1:12:1:2:1:11:3:1:1:2:1:1:18:4:1:2:4:1:1:1:2:1:4:6:1:1:1:2:1:5:3:2:1:1:2:1:1:6:2:5:1:1:1:1:1:1:8:1:2:1:2:1:1:8:2:1:2:1:1:1:9:2:2:1:1:1:10:3:1:2:1:1:1:13:11:6:1:1:1:3:3:1:2:1:2:1:2:1:4:1:2:1:1:1:1:2:1:1:4:4:1:1:2:1:1:1:5:2:5:1:1:1:1:1:1:7:1:1:3:1:1:1:1:7:2:3:1:1:1:8:4:1:1:1:1:2:1:10:2:1:1:12:10:1:6:1:2:2:2:1:3:2:1:1:1:1:1:1:1:1:1:1:1:1:4:3:2:2:1:11:1:1:5:2:1:2:5:1:1:1:1:10:7:1:1:1:1:11:5:4:5:5:7:1:1:1:6:1:2:1:2:3:1:20:1:7:16:1:1:1:1:1:1:1:3:4:1:1:1:1:5:1:1:1:9:2:1:4:4:4:1:7:1:1:5:5:5:3:20:1:9:2:1:18:1:9:20:36:1:1:1:1", endOnFailure: true }
+Counterexample: [[{"x":0,"y":1926},{"x":10415,"y":0},{"x":0,"y":2579},{"x":8393,"y":3}],1994,"round","round"]
+Shrunk 601 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/buffer.test.ts:249:8
+    247|   const end = fc.constantFrom('round', 'square', 'flat' as const);
+    248|   it('every output ring simple, outer rings counter-clockwise, every v…
+    249|     fc.assert(
+       |        ^
+    250|       fc.property(chain, fc.integer({ min: 30, max: 3000 }), join, end…
+    251|         const r = buffer([c], w, j as 'round', e as 'round');
+
+Caused by: Error: Property failed by returning false
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1325:66
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/buffer.test.ts:249:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  09:33:13
+   Duration  171.82s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/logs/q211.base.json

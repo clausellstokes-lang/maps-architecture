@@ -1,0 +1,118 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -2039132772 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-2039132772 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (22 tests | 5 failed) 20444ms
+   ❯ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     × T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 703ms
+   ❯ LINE 3 (round S18): what the certificate cuts (5)
+     × -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound 501ms
+     × integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound 100ms
+     × site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 329ms
+     × site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound 377ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off
+AssertionError: expected null not to be null
+ ❯ test/insert/step3-5/certificate.test.ts:53:33
+     51|     it(`${name}: connected, and the chain commits, judged; cut with th…
+     52|       expect(cutOf(c)).toBeNull();
+     53|       expect(cutOf(c, off)).not.toBeNull();
+       |                                 ^
+     54|       const p = c.arena();
+     55|       expect(allProblems(p)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > -8009/mandatory/9892/way:m: cut by the unsplittable arm (1673, 1343)–(3144, 2538) L0 unsplittable, and refused for the bound
+AssertionError: expected undefined to deeply equal [ [ 1484, 2425 ], [ 2041, 597 ] ]
+
+- Expected:
+[
+  [
+    1484,
+    2425,
+  ],
+  [
+    2041,
+    597,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:100:28
+     98|       const { p, last } = standing(c);
+     99|       const cut = certifyChain(p, last.level, last.cls, last.points, o…
+    100|       expect(cut?.segment).toEqual(segment);
+       |                            ^
+    101|       expect(cut?.walls).toContain(wall);
+    102|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > integrated-999: cut by the unsplittable arm (-80450, 37397)–(-80658, 37491) L0 unsplittable, and refused for the bound
+AssertionError: expected undefined to deeply equal [ Array(2) ]
+
+- Expected:
+[
+  [
+    -80536,
+    37333,
+  ],
+  [
+    -80509,
+    37588,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:100:28
+     98|       const { p, last } = standing(c);
+     99|       const cut = certifyChain(p, last.level, last.cls, last.points, o…
+    100|       expect(cut?.segment).toEqual(segment);
+       |                            ^
+    101|       expect(cut?.walls).toContain(wall);
+    102|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > site-relief-60-default-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): what the certificate cuts > site-relief-60-coarse-183: cut by the unsplittable arm (85442, 18765)–(85637, 18699) L0 unsplittable, and refused for the bound
+AssertionError: expected undefined to deeply equal [ [ 84990, 17737 ], [ 85629, 18941 ] ]
+
+- Expected:
+[
+  [
+    84990,
+    17737,
+  ],
+  [
+    85629,
+    18941,
+  ],
+]
+
++ Received:
+undefined
+
+ ❯ test/insert/step3-5/certificate.test.ts:100:28
+     98|       const { p, last } = standing(c);
+     99|       const cut = certifyChain(p, last.level, last.cls, last.points, o…
+    100|       expect(cut?.segment).toEqual(segment);
+       |                            ^
+    101|       expect(cut?.walls).toContain(wall);
+    102|       expect(certifyChain(p, last.level, last.cls, last.points, optsOf…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 17 passed (22)
+   Start at  21:50:49
+   Duration  24.10s (tests 87%, transform 11%, import 1%)
+

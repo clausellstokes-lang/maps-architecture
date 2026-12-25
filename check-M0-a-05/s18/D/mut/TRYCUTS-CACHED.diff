@@ -1,0 +1,12 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/src/insert/insertChain.ts
+1617a1618,1619
+>       const X = p.vertices.x;
+>       const Y = p.vertices.y;
+1621c1623
+<         if (!isVertexLive(p, x0) || p.vertices.x[x0] !== was.x || p.vertices.y[x0] !== was.y) {
+---
+>         if (!isVertexLive(p, x0) || X[x0] !== was.x || Y[x0] !== was.y) {
+1624c1626
+<           const ok1 = rl.ok && !rl.value.merged && rl.value.vertex !== pp && (p.vertices.x[rl.value.vertex] - at.x) * (p.vertices.x[rl.value.vertex] - at.x) + (p.vertices.y[rl.value.vertex] - at.y) * (p.vertices.y[rl.value.vertex] - at.y) <= bound2;
+---
+>           const ok1 = rl.ok && !rl.value.merged && rl.value.vertex !== pp && (X[rl.value.vertex] - at.x) * (X[rl.value.vertex] - at.x) + (Y[rl.value.vertex] - at.y) * (Y[rl.value.vertex] - at.y) <= bound2;

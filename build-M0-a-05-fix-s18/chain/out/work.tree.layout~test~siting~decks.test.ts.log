@@ -1,0 +1,20 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1122894315 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1122894315 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/siting/decks.test.ts (8 tests) 71061ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (7)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 6992ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 11417ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 26965ms
+     ✓ the small river frame at seed 396602230 (M0-x-06 cell/bridge×frame, Q52 D: a main gate in the water) 5571ms
+     ✓ the small river frame at seed 765046355 (Q52 D) 8401ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 4837ms
+     ✓ the small river frame at seed 3484178840 (Q52 D) 6774ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  23:29:16
+   Duration  73.68s (tests 97%, transform 3%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~siting~decks.test.ts.json

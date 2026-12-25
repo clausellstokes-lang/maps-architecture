@@ -1,0 +1,3 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/snapRound.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/src/insert/snapRound.ts
+1150a1151
+>         { const zd = (pb.x - pa.x) * (Y[t] - Y[s]) - (pb.y - pa.y) * (X[t] - X[s]); if (zd === 0) continue; const z1 = ((X[s] - pa.x) * (Y[t] - Y[s]) - (Y[s] - pa.y) * (X[t] - X[s])) / zd; const z2 = ((X[s] - pa.x) * (pb.y - pa.y) - (Y[s] - pa.y) * (pb.x - pa.x)) / zd; if (z1 < 0 || z1 > 1 || z2 < 0 || z2 > 1) continue; const zx = pa.x + z1 * (pb.x - pa.x); const zy = pa.y + z1 * (pb.y - pa.y); if ((qx - zx) * (qx - zx) + (qy - zy) * (qy - zy) > ATTRACT * ATTRACT) continue; }

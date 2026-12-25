@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/final/plat
+
+stdout | test/insert/step1-2/placement.test.ts > §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it > the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge)
+placement fixture: 200000 crossings, V 25.0 – 25.7 cm from the line (25.000 – 25.700); plain nearest-point rounding leaves 1545 short edges; the rule: 0 short, 0 off the hot pixel, 0 fallbacks, 1545 non-nearest, largest displacement 0.8456 cm (2 above 0.84 cm)
+
+ ✓ |kernel| test/insert/step1-2/placement.test.ts (27 tests) 8132ms
+   ✓ §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it (1)
+     ✓ the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge) 7431ms
+ ✓ |kernel| test/geom/hex-lattice.test.ts (11 tests) 957ms
+   ✓ hexLattice (§3.4, §4.3) (7)
+     ✓ the asserts fire on bad cells: spacing below minEdge, jitter at or above half the spacing, negative or not finite 421ms
+ ✓ |kernel| test/insert/step1-2/closed.test.ts (17 tests) 190ms
+ ✓ |kernel| test/geom/side-runs.test.ts (9 tests) 42ms
+ ✓ |kernel| test/index/items.test.ts (8 tests) 755ms
+   ✓ faceArea2 (§3.10’s area measure, homed beside faceRouteRings; C-0345) (1)
+     ✓ equals the faces’ and the invariant suite’s copies on every face of the fixtures and of the fuzz arenas 696ms
+ ✓ |kernel| test/insert/step1-2/growth.test.ts (6 tests) 3057ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 2992ms
+ ✓ |kernel| test/insert/step1-2/splitThrough.test.ts (19 tests) 479ms
+   ✓ the exported helpers: footOnSegment, nearerVertex, carriesRow (C-0321) (4)
+     ✓ footOnSegment and nearerVertex answer as an exact BigInt oracle on random lattice inputs, ties and the clamp included (N-c2-1: stretch.ts re-exports them) 313ms
+ ✓ |kernel| test/geom/hull-obb.test.ts (9 tests) 464ms
+ ✓ |kernel| test/geom/path.test.ts (5 tests) 339ms
+ ✓ |kernel| test/geom/regular-fit.test.ts (7 tests) 588ms
+   ✓ regularFit — item 45 (§3.4, §13.1) (7)
+     ✓ every rotation of the vertex order and its reversal give identical targets, centre, radius and phase, bit for bit 304ms
+ ✓ |kernel| test/geom/lir.test.ts (7 tests) 1449ms
+   ✓ lir (§3.1, §3.4, §13.1) (7)
+     ✓ the convex path finds the general slabs' rectangle on convex rings (the same slab, the same area to 10⁻⁹) 310ms
+     ✓ LIR inside the face: on random simple rings, the rectangle lies strictly inside and has positive extents 931ms
+ ✓ |kernel| test/hash/types.test.ts (2 tests) 7ms
+stdout | test/insert/step1-2/placement.test.ts > §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it > the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge)
+placement fixture: 200000 crossings, V 25.0 – 25.7 cm from the line (25.000 – 25.700); plain nearest-point rounding leaves 1545 short edges; the rule: 0 short, 0 off the hot pixel, 0 fallbacks, 1545 non-nearest, largest displacement 0.8456 cm (2 above 0.84 cm)
+
+ ✓ |kernel-tiny| test/insert/step1-2/placement.test.ts (27 tests) 42733ms
+   ✓ §13.1: a chain crossing an edge next to a vertex standing 25.0 – 25.7 cm from it (1)
+     ✓ the placement rule leaves no edge below minEdge over 200000 crossings (displacement under 1 cm, within 0.71 cm of the crossed edge) 42077ms
+ ✓ |kernel-tiny| test/insert/step1-2/growth.test.ts (6 tests) 1642ms
+   ✓ a split at a table’s doubling (N-53 (1)) (6)
+     ✓ property: a run of splits from full tables through two doublings equals the same run at large capacity, split by split 1589ms
+ ✓ |kernel-tiny| test/insert/step1-2/splitThrough.test.ts (19 tests) 317ms
+ ✓ |kernel-tiny| test/insert/step1-2/closed.test.ts (17 tests) 148ms
+
+ Test Files  16 passed (16)
+      Tests  196 passed (196)
+   Start at  04:00:08
+   Duration  70.36s (tests 90%, transform 5%, import 3%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/related.11.json

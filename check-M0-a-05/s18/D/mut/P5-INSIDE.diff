@@ -1,0 +1,7 @@
+diff -r /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/kernel/src/insert/insertChain.ts /home/user/maps-scratch/waves/check-M0-a-05/s18/m1/plat/packages/kernel/src/insert/insertChain.ts
+2094a2095
+>       { const zcp = ctx.chainPath; ctx.chainPath = 'back'; ctx.endRules = true; let fifth = attempt(true, null, true); if (!fifth.ok && (!reentered(fifth) || ctx.fifth?.viaPorts === true) && fifth.code !== 'E_WORK_LIMIT') fifth = attempt(true, null, true, true); ctx.fifth = null; ctx.chainPath = zcp; if (fifth.ok) return fifth; }
+2142c2143
+<   if (!result.ok && boundRefusal(result) && !reentered(result)) {
+---
+>   if (false) {

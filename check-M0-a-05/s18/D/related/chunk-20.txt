@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/corridor.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/frame.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/fwall.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/pull.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/s3seeds.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/s5seeds.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/sides.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/simplify.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/strips.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/trace.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/water.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/layout/test/enceinte/ways.test.ts

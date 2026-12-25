@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 673302753 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=673302753 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 2 failed) 7787ms
+   ❯ LINE 2 (round S18): a chain above L0 with a point farther than the bound outside every L0 face is refused E_LEVEL, not for the bound (§2.2 rule 2) (3)
+     × -6421/mandatory/5222/way:m: E_LEVEL with the re-walk's text, writing nothing (the base: E_INVARIANT) 310ms
+     × -5203/random/3439/way:x: E_LEVEL with the re-walk's text, writing nothing (the base: E_INVARIANT) 240ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 2 (round S18): a chain above L0 with a point farther than the bound outside every L0 face is refused E_LEVEL, not for the bound (§2.2 rule 2) > -6421/mandatory/5222/way:m: E_LEVEL with the re-walk's text, writing nothing (the base: E_INVARIANT)
+AssertionError: expected 'E_INVARIANT insert: no route from (30…' to be 'E_LEVEL a new edge of an L2 batch lie…' // Object.is equality
+
+Expected: "E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)"
+Received: "E_INVARIANT insert: no route from (3082, 273) to (938, 3317) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (2731, 2213), 830.2 cm off"
+
+ ❯ test/insert/step3-5/gates.test.ts:61:53
+     59|       const t = tx(p, last.level);
+     60|       const r = ins(t, last.points, [{ role: last.role, entity: last.e…
+     61|       expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(`E_LEVEL a ne…
+       |                                                     ^
+     62|       expect(contentPrint(p)).toBe(before);
+     63|       expect(t.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 2 (round S18): a chain above L0 with a point farther than the bound outside every L0 face is refused E_LEVEL, not for the bound (§2.2 rule 2) > -5203/random/3439/way:x: E_LEVEL with the re-walk's text, writing nothing (the base: E_INVARIANT)
+AssertionError: expected 'E_INVARIANT insert: no route from (33…' to be 'E_LEVEL a new edge of an L2 batch lie…' // Object.is equality
+
+Expected: "E_LEVEL a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)"
+Received: "E_INVARIANT insert: no route from (3353, 3946) to (1782, 1722) keeps clearance (§3.10) within the fidelity bound (N-43); class S (notBuilt #2, M4): the design route's farthest vertex (3475, 3877), 140.2 cm off"
+
+ ❯ test/insert/step3-5/gates.test.ts:61:53
+     59|       const t = tx(p, last.level);
+     60|       const r = ins(t, last.points, [{ role: last.role, entity: last.e…
+     61|       expect(r.ok ? 'ok' : `${r.code} ${r.detail}`).toBe(`E_LEVEL a ne…
+       |                                                     ^
+     62|       expect(contentPrint(p)).toBe(before);
+     63|       expect(t.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 21 passed (23)
+   Start at  21:40:33
+   Duration  10.79s (tests 74%, transform 21%, import 3%, setup 1%)
+

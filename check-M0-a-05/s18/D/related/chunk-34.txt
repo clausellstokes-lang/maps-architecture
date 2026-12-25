@@ -1,0 +1,12 @@
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/kat-anchor.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/legs.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/plans.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/planted.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/production.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/report.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/stages.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/timing.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/crosshost/workers.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/determinism/dilation.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/determinism/issue.test.ts
+/home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat/packages/testkit/test/determinism/permute-control.test.ts

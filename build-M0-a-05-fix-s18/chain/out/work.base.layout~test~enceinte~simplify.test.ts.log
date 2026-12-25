@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1950731958 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1950731958 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 3088ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 437ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 825ms
+     ✓ a removal that would enter a reservation (the core) is refused 344ms
+     ✓ a removal that would cross the water is refused 349ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 330ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 797ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  22:18:45
+   Duration  5.76s (tests 55%, transform 38%, import 7%)
+
+  Transform  |layout| transforming modules took 2.11s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~enceinte~simplify.test.ts.json

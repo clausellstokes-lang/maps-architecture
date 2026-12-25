@@ -1,0 +1,3 @@
+## kernel: rc 1, passed/total (465, 466), red 1
+sliver.test.ts :: the premise of a region materialised from a coarser record is checked (C-0349 (2)) the record under the coarser face stands 3 cm past the new edge: E_INVARIANT, the text pinned, nothing written (MK-2) :: AssertionError: expected 'ok' to be 'E_INVARIANT insert: the L1 record 0 l…' // Object.is equality     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/sliver.test.ts:184:51     at file:///home/user/maps-scratch/wa
+slot restored: clean

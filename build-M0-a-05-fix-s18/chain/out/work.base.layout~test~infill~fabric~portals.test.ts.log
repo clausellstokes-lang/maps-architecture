@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -845860835 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-845860835 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/infill/fabric/portals.test.ts (7 tests) 83ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  23:20:53
+   Duration  3.96s (transform 52%, import 45%, tests 2%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~infill~fabric~portals.test.ts.json

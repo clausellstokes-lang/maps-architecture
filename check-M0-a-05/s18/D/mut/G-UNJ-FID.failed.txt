@@ -1,0 +1,1 @@
+## kernel: rc 0, passed/total (466, 466), red 0

@@ -1,0 +1,54 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1125365612 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1125365612 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/stretch.test.ts (60 tests | 2 failed) 546ms
+   ❯ S15: step 3's fifth-pass gates on constructed arenas (attractStretch; D-SJ, D-SC, S-SEGEND, S-FOLD, S-ANGLE) (5)
+     × D-SC: the piece (1 400, 2 050) – (1 700, 2 025) at 4.6° comes within attractCm only over 12 cm — a contact; with the input segment (1 000, 2 000) → (1 600, 2 000) the contact point and the piece's end lie beyond the bound — none 20ms
+   ❯ LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) (1)
+     × 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/stretch.test.ts > S15: step 3's fifth-pass gates on constructed arenas (attractStretch; D-SJ, D-SC, S-SEGEND, S-FOLD, S-ANGLE) > D-SC: the piece (1 400, 2 050) – (1 700, 2 025) at 4.6° comes within attractCm only over 12 cm — a contact; with the input segment (1 000, 2 000) → (1 600, 2 000) the contact point and the piece's end lie beyond the bound — none
+AssertionError: expected 'vertex' to be 'none' // Object.is equality
+
+Expected: "none"
+Received: "vertex"
+
+ ❯ test/insert/step3-5/stretch.test.ts:617:116
+    615|     expect(kindOf(attractStretch(ctxAt(p, { fifth: { a: pt(1000, 2000)…
+    616|     expect(inInputBound(pt(1000, 2000), pt(1600, 2000), 1688, 2026)).t…
+    617|     expect(kindOf(attractStretch(ctxAt(p, { fifth: { a: pt(1000, 2000)…
+       |                                                                                                                    ^
+    618|   });
+    619|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/insert/step3-5/stretch.test.ts > LINE 5 (round S18): in the fifth pass an anchor of the bound's reach changes no step-3 contact (r8 read once) > 2 000 segments over 40 random arenas: the same obstacle with and without the anchor; the anchor alone moves some outside the fifth pass
+AssertionError: expected '{"ok":true,"value":null,"warnings":[]}' to be '{"ok":true,"value":{"kind":"vertex","…' // Object.is equality
+
+Expected: "{"ok":true,"value":{"kind":"vertex","vertex":14,"t":0.8766010211524434},"warnings":[]}"
+Received: "{"ok":true,"value":null,"warnings":[]}"
+
+ ❯ test/insert/step3-5/stretch.test.ts:677:55
+    675|         const anchor = { ...seg, reach: Math.sqrt(FIDELITY_SQ) };
+    676|         const plain = answer({ fifth: { ...seg } });
+    677|         expect(answer({ fifth: { ...seg }, anchor })).toBe(plain);
+       |                                                       ^
+    678|         if (plain !== answer({ fifth: null })) moved += 1;
+    679|         if (!plain.includes('null')) contacts += 1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 58 passed (60)
+   Start at  21:44:49
+   Duration  4.00s (transform 73%, tests 15%, import 10%, setup 2%)
+
+  Transform  |kernel| transforming modules took 2.59s · 73% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

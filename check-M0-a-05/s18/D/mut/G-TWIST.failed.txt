@@ -1,0 +1,2 @@
+## kernel: rc 1, passed/total (465, 466), red 1
+gates.test.ts :: LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) the pass read again, gates first: 7507/constructive/6368/way:0 :: AssertionError: expected [ Array(1) ] to deeply equal []     at judge (/home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kernel/test/insert/step3-5/gates.test.ts:23:82)     at /home/user/maps-scratch/waves/check-M0-a-05/s18/m0/plat/packages/kern

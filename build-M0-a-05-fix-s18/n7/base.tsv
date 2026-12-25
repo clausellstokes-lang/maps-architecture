@@ -1,0 +1,1862 @@
+-	n7	0	0	ok	-	0ae47c74799e7d2c	
+-	n7	0	1	ok	-	cbe7a016a2fa2113	
+-	n7	1	0	E_BELOW_MIN_ANGLE	-	af42e6a45992f106	a corner below minFaceAngle at (4050, 831)–(4000, 1606)
+-	n7	2	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	2	1	ok	-	0de3cc6406bbaf60	
+-	n7	2	2	ok	-	da38e72b0fc5310c	
+-	n7	2	3	ok	-	f2ff9a9fafe17646	
+-	n7	3	0	ok	-	10f9d9ff7dffaaf0	
+-	n7	3	1	E_LEVEL	-	3cf05d2fed335111	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	3	2	ok	-	be9e3a57c2731ee8	
+-	n7	3	3	E_LEVEL	-	5fe813a7815b96a4	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	4	0	ok	-	e8727235d2b93522	
+-	n7	4	1	ok	-	605944029eed5114	
+-	n7	4	2	E_KEPT	-	0a47fdb0e694c109	a chain vertex inside a finer face at (2392, 44) (kept content)
+-	n7	5	0	ok	-	97e003c514979f6d	
+-	n7	6	0	ok	-	39fb387b8c6f7430	
+-	n7	6	1	E_OUT_OF_RANGE	-	c5fbcf4d6f010fd4	point 2 x
+-	n7	6	2	ok	-	89b6638f45279366	
+-	n7	6	3	ok	-	9ad55357f4d06f45	
+-	n7	7	0	ok	-	3eef28d0036c71af	
+-	n7	7	1	E_LEVEL	-	ea8af5d562f6abb2	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	7	2	ok	-	9e35d4d3df10c3ad	
+-	n7	7	3	E_KEPT	-	420e0bd0192cbdc3	a chain vertex inside a finer face at (1311, 1557) (kept content)
+-	n7	8	0	E_BELOW_MIN_EDGE	-	79c452590f53d810	wedge routing would move it more than attractCm (69.0 cm)
+-	n7	9	0	ok	-	650689d35f926834	
+-	n7	10	0	ok	-	44ad85ee646101af	
+-	n7	10	1	E_BELOW_MIN_ANGLE	-	a52bebb876abf3a9	a corner below minFaceAngle at (2831, 766)–(0, 1106)
+-	n7	11	0	E_BELOW_MIN_ANGLE	-	5080a1d74c8aa9b6	a corner below minFaceAngle at (2259, 1364)–(3638, 149)
+-	n7	11	1	ok	-	5f9d29552298fdf9	
+-	n7	11	2	E_KEPT	-	5bb666e20d24b005	a chain vertex inside a finer face at (51, 45) (kept content)
+-	n7	12	0	E_BELOW_MIN_ANGLE	-	cd41e9d968906512	a corner below minFaceAngle at (1906, 1932)–(4000, 4000)
+-	n7	12	1	ok	-	64f1ed095579725f	
+-	n7	13	0	ok	-	0e9dc2f7564bc6fb	
+-	n7	13	1	ok	-	60ec35cd05c8e40e	
+-	n7	13	2	ok	-	2b4d5f8d82755f7c	
+-	n7	13	3	ok	-	7dfdfb0f62cd2357	
+-	n7	14	0	ok	-	7da356590c26606f	
+-	n7	14	1	ok	-	dbbc5a4f204a2eb7	
+-	n7	15	0	ok	-	cfae6f62f2d3f7de	
+-	n7	15	1	E_KEPT	-	c1d1fa2297a0d237	a chain vertex inside a finer face at (3960, 48) (kept content)
+-	n7	16	0	ok	-	fc6b6cba5c122ec8	
+-	n7	16	1	ok	-	921c1e6fe15e7a84	
+-	n7	16	2	E_LEVEL	-	96fadfffd4316fff	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	17	0	ok	-	c2edbe08a9e1b883	
+-	n7	17	1	ok	-	f32adc5146b85bbc	
+-	n7	18	0	E_BELOW_MIN_ANGLE	-	2646a7b78b7f3904	a corner below minFaceAngle at (3417, 0)–(3669, 291)
+-	n7	18	1	ok	-	e6eafd0f2ed4399a	
+-	n7	18	2	ok	-	21ed92cd42fce110	
+-	n7	19	0	ok	-	02871afa2b1af190	
+-	n7	20	0	ok	-	668009e850769ca8	
+-	n7	21	0	ok	-	450ff330eead0a3b	
+-	n7	21	1	E_LEVEL	-	054248e3dd962a80	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	22	0	ok	-	31e9d834910dcbce	
+-	n7	23	0	ok	-	e4d0ea585fb49b1f	
+-	n7	23	1	ok	-	0bd8e4d860971f58	
+-	n7	23	2	ok	-	38de757ca8e93fa6	
+-	n7	23	3	ok	-	b27ea0286adca8f4	
+-	n7	24	0	ok	-	833e48d74af5922a	
+-	n7	24	1	ok	-	58fc49a6ce03f157	
+-	n7	24	2	ok	-	c87141bda5f4b44a	
+-	n7	25	0	ok	-	a1f4e3bc96f080e7	
+-	n7	25	1	ok	-	8699193868230134	
+-	n7	25	2	E_KEPT	-	1308cad8d5518446	a chain vertex inside a finer face at (1551, 3666) (kept content)
+-	n7	26	0	ok	-	4dafe0a93ec170be	
+-	n7	26	1	ok	-	aa2ac0d48ddac128	
+-	n7	26	2	ok	-	6310d8dc0687bcf2	
+-	n7	26	3	ok	-	7aa0dda64642076b	
+-	n7	27	0	ok	-	8e86c7ef590a1a6c	
+-	n7	27	1	ok	-	f1d595dc0081fbf9	
+-	n7	27	2	ok	-	583fbd1f2c2453aa	
+-	n7	28	0	ok	-	cd634654790f3bf9	
+-	n7	29	0	ok	-	a54dc319c953e05f	
+-	n7	29	1	ok	-	d99e8bfb22a68b93	
+-	n7	30	0	ok	-	4103dcb3e7a137ca	
+-	n7	30	1	ok	-	88c454fb751e1c89	
+-	n7	31	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	31	1	ok	-	e7bbd096eb61af88	
+-	n7	32	0	ok	-	5f51f9e5a7028b62	
+-	n7	32	1	E_LEVEL	-	0ca4696fa870633d	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	32	2	ok	-	19f46f1d7d20ec00	
+-	n7	32	3	E_BELOW_MIN_EDGE	-	29bb6de5430c5249	fewer than two distinct points after decimation
+-	n7	33	0	ok	-	3b9028626e37898e	
+-	n7	33	1	E_KEPT	-	057d6397db87845e	a chain vertex within attractCm of a finer vertex at (51, 3233) (kept content)
+-	n7	34	0	ok	-	4c255cf6247e68bf	
+-	n7	34	1	E_BELOW_MIN_ANGLE	-	cb85cd640a8ccdf9	a corner below minFaceAngle at (1116, 499)–(2650, 863)
+-	n7	35	0	ok	-	b41e7da1ed4120ae	
+-	n7	35	1	ok	-	2375c7e062dedcdf	
+-	n7	35	2	E_KEPT	-	6f28be24cce2f35f	a chain vertex inside a finer face at (1108, 1989) (kept content)
+-	n7	36	0	ok	-	72450ac079d72e72	
+-	n7	36	1	E_DEGENERATE	-	55ba494343f91c53	empty
+-	n7	36	2	E_LEVEL	-	d6893de87da71720	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	37	0	ok	-	dcf6d1221cdb6f5b	
+-	n7	37	1	ok	-	0de60d3254b84912	
+-	n7	38	0	ok	-	da2748c3168c140c	
+-	n7	39	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	39	1	E_BELOW_MIN_ANGLE	-	2b293636266cc36e	a corner below minFaceAngle at (159, 2309)–(1304, 1817)
+-	n7	40	0	ok	-	6940158b49fe1387	
+-	n7	40	1	E_OUT_OF_RANGE	-	f1418b27dfbefb55	point 1 x
+-	n7	41	0	ok	-	d6a936a680469477	
+-	n7	41	1	ok	-	7e7906dc1e2c2177	
+-	n7	41	2	E_BELOW_MIN_EDGE	-	4c9d4513ce4a3946	fewer than two distinct points after decimation
+-	n7	42	0	ok	-	ef921ce0d4e1ee5c	
+-	n7	42	1	ok	-	cc5485e093f50b72	
+-	n7	42	2	ok	-	659f430e60e313c5	
+-	n7	42	3	ok	-	2a25f4025aa37a33	
+-	n7	43	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	44	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	44	1	ok	-	99eef81ac3bdfe99	
+-	n7	44	2	ok	-	f5c6cedc7f38f81b	
+-	n7	45	0	ok	-	9b832bcf3c57e505	
+-	n7	46	0	ok	-	b4424d913ef16e09	
+-	n7	46	1	E_BELOW_MIN_EDGE	-	c2350fda34613285	wedge routing would move it more than attractCm (28.4 cm)
+-	n7	47	0	ok	-	e04cb34c6e521871	
+-	n7	47	1	ok	-	ca12d3a21a1946d2	
+-	n7	48	0	ok	-	f55b4bb416878504	
+-	n7	49	0	ok	-	418d467d8ca7ef5b	
+-	n7	49	1	ok	-	84344e74bb25068b	
+-	n7	50	0	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	51	0	ok	-	62e349640c44621e	
+-	n7	51	1	ok	-	76b0073666678eee	
+-	n7	51	2	E_BELOW_MIN_EDGE	-	a423788f80853f0e	wedge routing would move it more than attractCm (27.2 cm)
+-	n7	51	3	ok	-	035e35c6a2c0a103	
+-	n7	52	0	ok	-	c457292196141ed2	
+-	n7	53	0	ok	-	b611050ca6a64620	
+-	n7	53	1	ok	-	3e13735797c869aa	
+-	n7	53	2	ok	-	6e3275dc2a4fa7b0	
+-	n7	53	3	E_KEPT	-	4ac770238c1f0b9e	a chain vertex inside a finer face at (1186, 136) (kept content)
+-	n7	54	0	ok	-	f2cf98607d0009a2	
+-	n7	54	1	E_DEGENERATE	-	83c40e3cbcf25364	empty
+-	n7	55	0	ok	-	b74fd79dea36c282	
+-	n7	55	1	ok	-	6ae74d953037f517	
+-	n7	56	0	ok	-	aecc56c2ba4ce6cf	
+-	n7	56	1	ok	-	c5a894698a557921	
+-	n7	56	2	ok	-	6965f5fe913657bb	
+-	n7	56	3	E_KEPT	-	f7600a1cb6b6f593	a chain vertex inside a finer face at (3056, 1241) (kept content)
+-	n7	57	0	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	57	1	ok	-	c8d6230c87d0e3ec	
+-	n7	57	2	ok	-	5b12b1219be76495	
+-	n7	57	3	ok	-	813200d1f79d73e8	
+-	n7	58	0	ok	-	619f15239db81409	
+-	n7	58	1	ok	-	7e3553d37f805621	
+-	n7	59	0	ok	-	c40b94167eeef539	
+-	n7	59	1	ok	-	ae88aa2132ea67f6	
+-	n7	59	2	ok	-	8715999d2bebbd83	
+-	n7	60	0	E_BELOW_MIN_ANGLE	-	e554b4df4addd4c7	a corner below minFaceAngle at (2979, 2007)–(4000, 3423)
+-	n7	61	0	ok	-	0eaae004c974e020	
+-	n7	61	1	ok	-	7eccb5d580c42f51	
+-	n7	62	0	E_BELOW_MIN_ANGLE	-	80d5d245dd51c53d	a corner below minFaceAngle at (44, 1768)–(2168, 3816)
+-	n7	63	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	63	1	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	64	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	64	1	ok	-	3cbc532cf65bf54e	
+-	n7	65	0	ok	-	3432e2dc4dc69d80	
+-	n7	66	0	ok	-	1d7fb80e2c1651ac	
+-	n7	66	1	ok	-	775f4b421c3090bf	
+-	n7	66	2	ok	-	b8e922396f69bdb3	
+-	n7	66	3	ok	-	96b923906953509a	
+-	n7	67	0	ok	-	4b382f2dd58e2175	
+-	n7	67	1	ok	-	3d596bf858ee6416	
+-	n7	67	2	ok	-	1b8ba1b94339eb15	
+-	n7	67	3	ok	-	dfe71e0dde457b6d	
+-	n7	68	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	68	1	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	68	2	ok	-	cb484c59ea21d9bf	
+-	n7	69	0	ok	-	db4cd977b0d7ce98	
+-	n7	70	0	ok	-	5098743e11903dd2	
+-	n7	70	1	E_DEGENERATE	-	174112e18b29bb84	empty
+-	n7	71	0	ok	-	a3bfdc86c9098b79	
+-	n7	71	1	ok	-	afc56c2ba2ed69bd	
+-	n7	71	2	ok	-	6bc55e4439536832	
+-	n7	72	0	ok	-	ef748b2b35a853d7	
+-	n7	72	1	ok	-	21cb475f5fc8cb70	
+-	n7	72	2	E_LEVEL	-	64491a3f48b17ff9	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	72	3	ok	-	ff8b2c442a27a9ec	
+-	n7	73	0	ok	-	2c8f909559d669ee	
+-	n7	73	1	ok	-	f1985f460812ab70	
+-	n7	74	0	ok	-	4f7794575121bdbb	
+-	n7	74	1	ok	-	23dc5e4cc3793509	
+-	n7	74	2	E_KEPT	-	64656060803d20cf	a chain vertex inside a finer face at (2123, 1807) (kept content)
+-	n7	75	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	76	0	ok	-	f17c5aee3d0100bd	
+-	n7	77	0	E_BELOW_MIN_ANGLE	-	046dd5cf0288b803	a corner below minFaceAngle at (453, 3840)–(1036, 1540)
+-	n7	77	1	ok	-	1404eeec2eadbd4b	
+-	n7	78	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	78	1	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	79	0	ok	-	1a7780fae867ffe1	
+-	n7	79	1	ok	-	3d376c1dcada2046	
+-	n7	79	2	ok	-	13e6236f915c839f	
+-	n7	79	3	E_KEPT	-	611f0b29ac4e4e25	a chain vertex inside a finer face at (3710, 47) (kept content)
+-	n7	80	0	ok	-	d04eb738818afb75	
+-	n7	80	1	E_LEVEL	-	983604c86fdab9a5	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	80	2	E_BELOW_MIN_EDGE	-	eb7aafb347d00f62	fewer than two distinct points after decimation
+-	n7	80	3	ok	-	7016b505466036df	
+-	n7	81	0	ok	-	0165ef39c17ed31c	
+-	n7	81	1	E_DEGENERATE	-	ea09149043831348	empty
+-	n7	81	2	ok	-	67adca3ee7e82620	
+-	n7	81	3	ok	-	adfd8557e94fb2f5	
+-	n7	82	0	ok	-	c75ab93407c7dd9e	
+-	n7	82	1	ok	-	56e7f7d2a7afd5d7	
+-	n7	82	2	ok	-	9661d32c500484f8	
+-	n7	82	3	E_KEPT	-	d00047e64d78e8d9	a chain vertex inside a finer face at (3304, 3811) (kept content)
+-	n7	83	0	E_BELOW_MIN_ANGLE	-	fd36d194e7b5b493	a corner below minFaceAngle at (1149, 1595)–(51, 3635)
+-	n7	83	1	E_BELOW_MIN_ANGLE	-	9a87f880a186a787	a corner below minFaceAngle at (0, 42)–(41, 3324)
+-	n7	84	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	84	1	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	84	2	ok	-	4e4638436c46402d	
+-	n7	84	3	E_KEPT	-	36fe43e5c36dcabd	a chain vertex inside a finer face at (2583, 1499) (kept content)
+-	n7	85	0	E_BELOW_MIN_ANGLE	-	876cf1692ab10bdc	a corner below minFaceAngle at (3362, 1400)–(3049, 1665)
+-	n7	85	1	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	85	2	ok	-	f022ce38e4109c70	
+-	n7	86	0	ok	-	ce8cc6b6d0afc263	
+-	n7	86	1	E_KEPT	-	6575bc52ae36ff78	a chain vertex inside a finer face at (275, 3821) (kept content)
+-	n7	87	0	ok	-	235e0f3dce6b773a	
+-	n7	87	1	ok	-	48147cf5905589d4	
+-	n7	88	0	ok	-	4d7d76b7889c3e08	
+-	n7	88	1	ok	-	3add5e01735077ce	
+-	n7	89	0	ok	-	1cb16814fc9ad2c9	
+-	n7	90	0	ok	-	fbc6a0afb40cbbec	
+-	n7	91	0	E_BELOW_MIN_ANGLE	-	431c52099e3fc23d	a corner below minFaceAngle at (502, 1629)–(3086, 688)
+-	n7	92	0	ok	-	a4e200d942586978	
+-	n7	92	1	ok	-	6bc9c5ae16e1da3c	
+-	n7	92	2	E_BELOW_MIN_EDGE	-	2c408984db68b53d	wedge routing would move it more than attractCm (649.0 cm)
+-	n7	92	3	E_KEPT	-	c32368014109dbbf	a chain vertex inside a finer face at (2879, 1099) (kept content)
+-	n7	93	0	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	93	1	ok	-	92a8c90299cffe65	
+-	n7	94	0	ok	-	56b5332986630801	
+-	n7	94	1	ok	-	abbe90debb3678ac	
+-	n7	94	2	ok	-	9b47b1506a93a2b7	
+-	n7	94	3	E_KEPT	-	ff50dbf1f5f3275f	a chain vertex inside a finer face at (3399, 2671) (kept content)
+-	n7	95	0	ok	-	0e88661826d19c3b	
+-	n7	95	1	ok	-	8d0ed18737655ff5	
+-	n7	95	2	ok	-	2ecd33d445cd126c	
+-	n7	96	0	ok	-	440198d66ec29a38	
+-	n7	96	1	ok	-	8d901f2a35cb8946	
+-	n7	96	2	ok	-	fbc8cfdb68252641	
+-	n7	96	3	ok	-	5eb8dd635f572dde	
+-	n7	97	0	ok	-	3b1380e1e9ce5bb8	
+-	n7	97	1	E_BELOW_MIN_ANGLE	-	4160064237e5e951	a corner below minFaceAngle at (1495, 47)–(3051, 4000)
+-	n7	97	2	ok	-	4a702b40562006f6	
+-	n7	98	0	ok	-	f480591d61ecbbad	
+-	n7	98	1	E_KEPT	-	65d56c3200f74d7b	a chain vertex inside a finer face at (1140, 1548) (kept content)
+-	n7	99	0	ok	-	2b4ef05d3a67ea17	
+-	n7	99	1	ok	-	0a231a442cdca7e2	
+-	n7	100	0	ok	-	a0b3b90fa8b9c359	
+-	n7	101	0	ok	-	c3ceeee158ddbf82	
+-	n7	101	1	ok	-	bba77f32d231957a	
+-	n7	102	0	ok	-	f9de0cb5c771f761	
+-	n7	102	1	E_BELOW_MIN_EDGE	-	6db9fd5b30352439	wedge routing would move it more than attractCm (136.1 cm)
+-	n7	102	2	E_LEVEL	-	229f2c8f18e898bc	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	102	3	ok	-	40034d887b640ba0	
+-	n7	103	0	ok	-	c689988d52a3bba8	
+-	n7	103	1	ok	-	32835164fb2c71ab	
+-	n7	104	0	ok	-	1a28ba67e7c4b1c3	
+-	n7	104	1	E_BELOW_MIN_EDGE	-	a7f67280185e3d97	wedge routing would move it more than attractCm (1267.4 cm)
+-	n7	104	2	ok	-	cf7f16017570e1b4	
+-	n7	104	3	E_KEPT	-	aa0ae7e63634bfdc	a chain vertex inside a finer face at (1103, 1983) (kept content)
+-	n7	105	0	ok	-	afb497d5b04172e5	
+-	n7	105	1	ok	-	f33cbb17a2d5c581	
+-	n7	105	2	ok	-	fa6c95c54a2175b9	
+-	n7	105	3	E_BELOW_MIN_EDGE	-	72fb5080865b1ba4	wedge routing would move it more than attractCm (690.5 cm)
+-	n7	106	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	107	0	ok	-	fc27c654597d97b4	
+-	n7	107	1	ok	-	21a6b0207893c57a	
+-	n7	107	2	ok	-	ee6fbddf441b0262	
+-	n7	107	3	ok	-	8cc850fd8818c352	
+-	n7	108	0	ok	-	c02956f919ee46c5	
+-	n7	108	1	ok	-	0b8300ab378f92a7	
+-	n7	108	2	ok	-	2fb9be11dadfaa11	
+-	n7	108	3	E_KEPT	-	ad828abf7d6d1a50	a chain vertex inside a finer face at (1040, 1945) (kept content)
+-	n7	109	0	ok	-	7e35260467cc8f09	
+-	n7	109	1	ok	-	4ee923b3a43d04aa	
+-	n7	109	2	ok	-	b9a39e2cb8cc3402	
+-	n7	110	0	ok	-	005141b947659efa	
+-	n7	110	1	E_BELOW_MIN_ANGLE	-	9b6e04938553e083	a corner below minFaceAngle at (900, 591)–(2458, 3382)
+-	n7	111	0	ok	-	ff1ef6ef46430f25	
+-	n7	111	1	ok	-	ef9fd962652023a5	
+-	n7	111	2	ok	-	555d4b23f446f903	
+-	n7	112	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	112	1	ok	-	8c313b848ae748fe	
+-	n7	112	2	ok	-	fadd240ece7fe643	
+-	n7	113	0	ok	-	4350087932c47cd9	
+-	n7	113	1	ok	-	9fd4a0b85e662a96	
+-	n7	113	2	ok	-	2a3e9113527bc69e	
+-	n7	113	3	ok	-	e36cb672be8b6c6d	
+-	n7	114	0	ok	-	a335082c229b075a	
+-	n7	114	1	ok	-	ffb30c8f1f722535	
+-	n7	114	2	E_BELOW_MIN_EDGE	-	6a5020dbc66e3066	wedge routing would move it more than attractCm (358.4 cm)
+-	n7	114	3	ok	-	ea6bf634b8d115dd	
+-	n7	115	0	ok	-	fbc0acf333fad656	
+-	n7	116	0	ok	-	92e8841a7a5ac97d	
+-	n7	116	1	ok	-	1de43fbacfa3d2c5	
+-	n7	116	2	ok	-	7fa6531bea3cc1b5	
+-	n7	116	3	ok	-	446b7fa1397083ca	
+-	n7	117	0	E_BELOW_MIN_EDGE	-	6195e9fd8557a615	wedge routing would move it more than attractCm (80.0 cm)
+-	n7	118	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	118	1	ok	-	8860a50287a877cf	
+-	n7	118	2	ok	-	4e8c576780544e47	
+-	n7	119	0	ok	-	403598a24ad77dc5	
+-	n7	119	1	ok	-	e5298b5a1cbde542	
+-	n7	119	2	ok	-	1f07801424366140	
+-	n7	120	0	ok	-	599fafacf6b3fbb2	
+-	n7	120	1	E_BELOW_MIN_EDGE	-	735f99c92a349211	wedge routing would move it more than attractCm (284.6 cm)
+-	n7	120	2	ok	-	fa37f9f46b119c16	
+-	n7	121	0	ok	-	0215867bc822a664	
+-	n7	121	1	ok	-	0df8b2fbd48a6ee2	
+-	n7	121	2	ok	-	a1241fb3eac8373f	
+-	n7	121	3	E_KEPT	-	55d6804870672655	a chain vertex inside a finer face at (2660, 2428) (kept content)
+-	n7	122	0	ok	-	05d3c2fb17c244a9	
+-	n7	122	1	ok	-	858fb8f02af6aa4a	
+-	n7	123	0	ok	-	d20f06813181547a	
+-	n7	124	0	ok	-	b79da27460e7edc5	
+-	n7	124	1	E_BELOW_MIN_EDGE	-	d40e31026f4f754a	wedge routing would move it more than attractCm (26.5 cm)
+-	n7	124	2	ok	-	6576162f2b0813fd	
+-	n7	124	3	ok	-	5dbdbb7246007931	
+-	n7	125	0	ok	-	0c86e73e7c3a0886	
+-	n7	125	1	E_DEGENERATE	-	43a9a12b4b4b21af	empty
+-	n7	126	0	ok	-	f90fe03671716745	
+-	n7	127	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	127	1	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	127	2	ok	-	de3e18b92f601215	
+-	n7	128	0	ok	-	1ab5bf7309f408bc	
+-	n7	128	1	ok	-	7f298db1dc7871c1	
+-	n7	128	2	ok	-	f3de74ee2a7a2b03	
+-	n7	129	0	ok	-	5b72397147035b43	
+-	n7	129	1	E_LEVEL	-	80968d45d089525b	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	129	2	ok	-	6cbe855f6ba27e51	
+-	n7	129	3	ok	-	4d89421757e221b0	
+-	n7	130	0	E_BELOW_MIN_ANGLE	-	651db577a0704cfd	a corner below minFaceAngle at (3743, 2506)–(2875, 1929)
+-	n7	131	0	ok	-	11a16f168055c743	
+-	n7	132	0	ok	-	6e8c86ae05dfcc48	
+-	n7	132	1	ok	-	fcae49c021fa8d42	
+-	n7	133	0	ok	-	849fadf33ccf73ad	
+-	n7	133	1	ok	-	6ec6368f199709a2	
+-	n7	133	2	ok	-	685dafbd34ae5aec	
+-	n7	133	3	E_KEPT	-	5a1e3a322c24b6e6	a chain vertex inside a finer face at (2484, 2016) (kept content)
+-	n7	134	0	ok	-	ee81d6fbe7abbe4e	
+-	n7	135	0	E_BELOW_MIN_ANGLE	-	534b74fa860ed860	a corner below minFaceAngle at (774, 1193)–(43, 410)
+-	n7	135	1	ok	-	4c9e5babee2e5861	
+-	n7	136	0	ok	-	ebe599a22eccd34c	
+-	n7	136	1	ok	-	cb319485d89f0624	
+-	n7	136	2	ok	-	4d22b8d4ef9f5f71	
+-	n7	137	0	ok	-	e933737361d77689	
+-	n7	137	1	ok	-	a4b350499a357e7c	
+-	n7	137	2	ok	-	73b910920c89af09	
+-	n7	138	0	ok	-	643658e8302f8daf	
+-	n7	138	1	ok	-	ed1200a463872ef8	
+-	n7	138	2	ok	-	51ab2eab89e74998	
+-	n7	138	3	E_LEVEL	-	cccb002d9bffc606	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	139	0	ok	-	9f91d105023443fc	
+-	n7	139	1	ok	-	95458dc6312dcd4a	
+-	n7	140	0	E_BELOW_MIN_EDGE	-	3d3fd6a4b0e94185	wedge routing would move it more than attractCm (1052.9 cm)
+-	n7	140	1	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	140	2	ok	-	ec9c083e190de1b4	
+-	n7	140	3	E_BELOW_MIN_EDGE	-	95550b8c75cb0f17	fewer than two distinct points after decimation
+-	n7	141	0	ok	-	d550e4006126d3a4	
+-	n7	142	0	ok	-	3ba27f0e6635961e	
+-	n7	142	1	E_KEPT	-	43dd1e587d43813f	a chain vertex inside a finer face at (3601, 3881) (kept content)
+-	n7	143	0	ok	-	af83ca283977bd94	
+-	n7	144	0	ok	-	d3c980a4a0979374	
+-	n7	144	1	E_OUT_OF_RANGE	-	35eaea29e94937e0	point 0 x
+-	n7	145	0	ok	-	3dce2b02ce04dce0	
+-	n7	145	1	ok	-	c245956468e98c1a	
+-	n7	145	2	ok	-	1105f73c36f3c718	
+-	n7	145	3	E_DEGENERATE	-	a0e37aaacd9b4b07	empty
+-	n7	146	0	ok	-	7dfc6f2ab536d753	
+-	n7	146	1	ok	-	2895ae40e09b90f5	
+-	n7	147	0	E_BELOW_MIN_ANGLE	-	f16152c9a9c68e65	a corner below minFaceAngle at (2157, 3591)–(2472, 2690)
+-	n7	147	1	ok	-	a517b190740b6f18	
+-	n7	148	0	ok	-	4f1f8d6cd1375c23	
+-	n7	148	1	ok	-	033846160bc38ab3	
+-	n7	148	2	ok	-	9f7b2f50865b43fe	
+-	n7	148	3	E_KEPT	-	cad21e194d6ce398	a chain vertex inside a finer face at (51, 40) (kept content)
+-	n7	149	0	ok	-	6261119981928e3a	
+-	n7	149	1	ok	-	7f46c47675c95c28	
+-	n7	149	2	E_BELOW_MIN_ANGLE	-	72c960c9ced54210	a corner below minFaceAngle at (2410, 1932)–(2746, 2004)
+-	n7	149	3	E_BELOW_MIN_ANGLE	-	c54a57f471333d6c	a corner below minFaceAngle at (1343, 3302)–(938, 2168)
+-	n7	150	0	ok	-	346ae5ddfc1fe941	
+-	n7	151	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	152	0	ok	-	7359ba0dfada9d16	
+-	n7	152	1	ok	-	05345fb25cbd548d	
+-	n7	153	0	E_BELOW_MIN_ANGLE	-	a94f6070acc0113c	a corner below minFaceAngle at (1362, 2575)–(2783, 134)
+-	n7	153	1	ok	-	083022fafeb50b1f	
+-	n7	154	0	E_BELOW_MIN_ANGLE	-	52a090d9ab7eef4c	a corner below minFaceAngle at (3807, 2469)–(2068, 828)
+-	n7	154	1	ok	-	907d675312500e40	
+-	n7	154	2	ok	-	27c3193c25ca6427	
+-	n7	155	0	ok	-	5727b4d6d42614f5	
+-	n7	155	1	ok	-	68747091929c8b11	
+-	n7	155	2	ok	-	69057dd52ec7b7c9	
+-	n7	155	3	E_KEPT	-	c31fc232acb3269f	a chain vertex inside a finer face at (40, 2764) (kept content)
+-	n7	156	0	ok	-	a35874e7132fb995	
+-	n7	157	0	ok	-	3bb8e1ac17190fee	
+-	n7	157	1	ok	-	f5d7fa2bf39e91ab	
+-	n7	157	2	ok	-	33ff4ee85f68e66f	
+-	n7	158	0	ok	-	e993da32700f253d	
+-	n7	158	1	E_KEPT	-	8efbfa297e438d3e	a chain vertex inside a finer face at (3019, 3552) (kept content)
+-	n7	159	0	ok	-	183200abe1245769	
+-	n7	159	1	ok	-	b3eaf0213a42bd27	
+-	n7	160	0	ok	-	d8289645d1cc06d6	
+-	n7	160	1	E_OUT_OF_RANGE	-	8008d472e18c9407	point 0 x
+-	n7	160	2	ok	-	ac976bbf4fb365a5	
+-	n7	160	3	E_KEPT	-	96db27e5b199c4dd	a chain vertex inside a finer face at (3947, 53) (kept content)
+-	n7	161	0	ok	-	476db673089e924e	
+-	n7	161	1	E_OUT_OF_RANGE	-	dc9d4a412365eca8	point 1 x
+-	n7	162	0	E_BELOW_MIN_ANGLE	-	86134f90229f03cd	a corner below minFaceAngle at (563, 1567)–(2255, 2909)
+-	n7	162	1	ok	-	ccaf3aa542e45e2b	
+-	n7	162	2	ok	-	d6fdb61e902ada33	
+-	n7	162	3	ok	-	99f6769e2c822f9a	
+-	n7	163	0	ok	-	a4edf4907a803163	
+-	n7	164	0	ok	-	4f0f034dae3b7449	
+-	n7	164	1	ok	-	d15dbd174e475c3a	
+-	n7	164	2	ok	-	aa9fb4a8868abc93	
+-	n7	164	3	ok	-	5e542f7df68eb326	
+-	n7	165	0	ok	-	63e739f9f389da6f	
+-	n7	166	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	166	1	ok	-	7786e55d7bbe5cd7	
+-	n7	166	2	ok	-	9e92b4caade5191e	
+-	n7	167	0	ok	-	0c26c512c6d2588c	
+-	n7	167	1	ok	-	b19449d82a6f665c	
+-	n7	168	0	ok	-	fea41910b422527a	
+-	n7	168	1	E_KEPT	-	0cfd0501e218d4ef	a chain vertex inside a finer face at (3461, 109) (kept content)
+-	n7	169	0	ok	-	b0b0b15a5557dee3	
+-	n7	170	0	ok	-	31e55c1d6f010bd2	
+-	n7	170	1	ok	-	1f24866f8eecb59b	
+-	n7	171	0	ok	-	68c3d181aa1da22d	
+-	n7	171	1	ok	-	907e33a0afd5d3b6	
+-	n7	171	2	E_BELOW_MIN_EDGE	-	4ac2a90aa8859fb1	fewer than two distinct points after decimation
+-	n7	172	0	ok	-	f544a5ad98151073	
+-	n7	173	0	ok	-	e7eafd3bde583862	
+-	n7	173	1	E_BELOW_MIN_EDGE	-	249c3a76aec108fd	fewer than two distinct points after decimation
+-	n7	173	2	ok	-	9a80b734da2b729d	
+-	n7	173	3	ok	-	20870a984b0e7004	
+-	n7	174	0	ok	-	af50ce8ef3993c13	
+-	n7	175	0	ok	-	7ed2c065300fc180	
+-	n7	175	1	ok	-	faa823b844cb1b63	
+-	n7	176	0	ok	-	09f68b1b8e4bccf7	
+-	n7	176	1	ok	-	bc92710726fa35cd	
+-	n7	176	2	ok	-	ef7b51a9a37faee2	
+-	n7	176	3	E_KEPT	-	6607d0d8720c92fb	a chain vertex inside a finer face at (3800, 2448) (kept content)
+-	n7	177	0	ok	-	72c951e6a66ad856	
+-	n7	177	1	ok	-	66ada9fb142e9b71	
+-	n7	178	0	ok	-	52dc8083829d4cb9	
+-	n7	178	1	ok	-	d232c3e78e96f7f4	
+-	n7	178	2	ok	-	3b8f0cdbb9f22fd1	
+-	n7	179	0	E_BELOW_MIN_ANGLE	-	afd9b25603c2e9fd	a corner below minFaceAngle at (622, 1220)–(1475, 1684)
+-	n7	179	1	ok	-	9be86e9f211ffbed	
+-	n7	179	2	ok	-	aac3a7ac64aad34f	
+-	n7	179	3	ok	-	02dfa3ae6f8696e3	
+-	n7	180	0	E_BELOW_MIN_ANGLE	-	355b2d89ef49ea15	a corner below minFaceAngle at (181, 3367)–(2408, 1776)
+-	n7	180	1	ok	-	d0c0da9030186965	
+-	n7	180	2	E_BELOW_MIN_ANGLE	-	95b8a92cb092d7d2	a corner below minFaceAngle at (3592, 303)–(3185, 2244)
+-	n7	180	3	E_BELOW_MIN_EDGE	-	255b030564c7f706	wedge routing would move it more than attractCm (362.7 cm)
+-	n7	181	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	182	0	ok	-	302ef62450c2e453	
+-	n7	182	1	ok	-	729cbaa859189823	
+-	n7	182	2	E_BELOW_MIN_EDGE	-	15395c5a61c4300d	wedge routing would move it more than attractCm (31.8 cm)
+-	n7	182	3	ok	-	72bb916c8d6e0acc	
+-	n7	183	0	ok	-	fdd9b3f25705494a	
+-	n7	183	1	ok	-	d494c4cdf94b1b09	
+-	n7	183	2	ok	-	a989b6505c22589c	
+-	n7	183	3	ok	-	eebeed9fc6550e57	
+-	n7	184	0	ok	-	9dbcee23cbce1057	
+-	n7	185	0	ok	-	f5f5d8c0678d37e6	
+-	n7	185	1	ok	-	437df8e2dd63d657	
+-	n7	185	2	ok	-	7461c5058a3e025c	
+-	n7	185	3	E_BELOW_MIN_EDGE	-	02d1047171445d6f	fewer than two distinct points after decimation
+-	n7	186	0	ok	-	e3c034efa19d4f0a	
+-	n7	186	1	ok	-	20c27fb8782a314e	
+-	n7	186	2	ok	-	d86f6978f7f0733a	
+-	n7	186	3	E_KEPT	-	fec553f07fda12ab	a chain vertex inside a finer face at (809, 505) (kept content)
+-	n7	187	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	187	1	ok	-	35cf71b887730717	
+-	n7	188	0	ok	-	2f99236c29036ea5	
+-	n7	188	1	ok	-	f02dd976d220fdbe	
+-	n7	188	2	E_DEGENERATE	-	91d91a83139767e1	empty
+-	n7	189	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	189	1	ok	-	eb5bea460631333c	
+-	n7	190	0	ok	-	47e64dfaf9c5bed9	
+-	n7	190	1	ok	-	0c51c3e9e4a15c83	
+-	n7	190	2	E_BELOW_MIN_ANGLE	-	488c0f35bf092f3d	a corner below minFaceAngle at (1618, 1454)–(2929, 2306)
+-	n7	191	0	ok	-	7481df876fdf9474	
+-	n7	191	1	ok	-	e0e8985a596ae45a	
+-	n7	191	2	ok	-	36f9e0122b5f508b	
+-	n7	191	3	E_OUT_OF_RANGE	-	9eb5842a802232c3	point 0 x
+-	n7	192	0	ok	-	a1af70cdc30df80f	
+-	n7	192	1	ok	-	f510ff914e729d23	
+-	n7	192	2	ok	-	b1e7f6a63d2f5ea7	
+-	n7	193	0	ok	-	4f1e984270d6c8ef	
+-	n7	193	1	E_OUT_OF_RANGE	-	07a5658d4275d75c	point 1 x
+-	n7	193	2	ok	-	e5c6df0d5fe3f8bb	
+-	n7	194	0	ok	-	06fb52aba053c6c9	
+-	n7	194	1	ok	-	24b4e18b7ff99206	
+-	n7	194	2	E_LEVEL	-	1fdcaa7619a78f44	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	195	0	ok	-	0c7729c1675a5e9e	
+-	n7	195	1	ok	-	7c464463a59910cf	
+-	n7	195	2	E_OUT_OF_RANGE	-	62b5ff44de21d302	point 2 x
+-	n7	196	0	ok	-	935bbf1e8476b8c9	
+-	n7	197	0	ok	-	06694a746b6cc41b	
+-	n7	198	0	ok	-	ae2862354539ea8a	
+-	n7	198	1	ok	-	cc66513227c0dd6b	
+-	n7	198	2	E_BELOW_MIN_EDGE	-	3ee8773baf51777d	wedge routing would move it more than attractCm (113.1 cm)
+-	n7	198	3	ok	-	55844e1e2c7cc039	
+-	n7	199	0	E_BELOW_MIN_ANGLE	-	d90d8566a15b3c83	a corner below minFaceAngle at (1632, 1720)–(797, 1088)
+-	n7	199	1	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	199	2	ok	-	255e34d6795744e3	
+-	n7	199	3	E_BELOW_MIN_EDGE	-	16cbcc191ca1425c	wedge routing would move it more than attractCm (87.0 cm)
+-	n7	200	0	ok	-	71f6f136a051ca63	
+-	n7	200	1	ok	-	9755a1cef35f3547	
+-	n7	201	0	ok	-	938af859abb1103f	
+-	n7	201	1	ok	-	2a49e923a23834d5	
+-	n7	201	2	ok	-	0749b0426d89abaf	
+-	n7	201	3	ok	-	8409cfba360fe197	
+-	n7	202	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	203	0	ok	-	5b4185fa2f3bed93	
+-	n7	204	0	ok	-	3d13d367bf0bcdda	
+-	n7	205	0	ok	-	1ef0a5eb715aa2e7	
+-	n7	206	0	ok	-	337ba8590997c57c	
+-	n7	206	1	E_BELOW_MIN_ANGLE	-	6553b4ba1efdea74	a corner below minFaceAngle at (926, 3160)–(402, 1272)
+-	n7	206	2	E_BELOW_MIN_EDGE	-	c79d78fb2bc363f9	wedge routing would move it more than attractCm (34.3 cm)
+-	n7	207	0	ok	-	017d7d9a8b5f9620	
+-	n7	208	0	ok	-	21e55c5971a6d333	
+-	n7	209	0	ok	-	7bb859af356bcd9c	
+-	n7	210	0	ok	-	64cf312c5b485ca6	
+-	n7	210	1	ok	-	529f75f7d16f0db4	
+-	n7	210	2	ok	-	dce8d4c4b659259f	
+-	n7	210	3	E_KEPT	-	929a60d1b9230d05	a chain vertex inside a finer face at (3917, 3206) (kept content)
+-	n7	211	0	E_BELOW_MIN_EDGE	-	bdbb09fe130e404d	wedge routing would move it more than attractCm (279.3 cm)
+-	n7	211	1	ok	-	10682d9b791e4137	
+-	n7	212	0	ok	-	5594a668d6c45ab0	
+-	n7	213	0	ok	-	1b65062d5c35be93	
+-	n7	213	1	ok	-	68935893eee15e30	
+-	n7	213	2	ok	-	b94d2784a196b0d8	
+-	n7	214	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	214	1	ok	-	1ea02665b721f1f7	
+-	n7	215	0	ok	-	33cb91fe1e455ac6	
+-	n7	216	0	ok	-	0c5527f7ec9fa979	
+-	n7	216	1	ok	-	70d10077e5c57aa9	
+-	n7	216	2	ok	-	482f11fb55c53443	
+-	n7	216	3	E_KEPT	-	9be6f793c58ba1cb	a chain vertex within attractCm of a finer edge at (1463, 3081) (kept content)
+-	n7	217	0	ok	-	a09c37d8c92c560e	
+-	n7	218	0	E_BELOW_MIN_ANGLE	-	ca8924a8c5027d89	a corner below minFaceAngle at (2961, 80)–(1809, 3276)
+-	n7	218	1	ok	-	c102f3d8d226ccb6	
+-	n7	218	2	ok	-	8b80096c902d2e74	
+-	n7	218	3	E_KEPT	-	5af834adf0a0467a	a chain vertex inside a finer face at (1608, 47) (kept content)
+-	n7	219	0	ok	-	69a075028ae55f2c	
+-	n7	219	1	ok	-	6b104870fa671da6	
+-	n7	219	2	ok	-	ee7eb60cb09079d2	
+-	n7	219	3	E_BELOW_MIN_EDGE	-	fa7656590f04813d	wedge routing would move it more than attractCm (154.9 cm)
+-	n7	220	0	ok	-	76f15b349269c35e	
+-	n7	220	1	E_KEPT	-	d48531ce852aefd6	a chain vertex inside a finer face at (87, 3089) (kept content)
+-	n7	221	0	ok	-	ddda858bbff858a9	
+-	n7	221	1	ok	-	634651c3044b6e5b	
+-	n7	221	2	E_KEPT	-	73ffda70c708cfc2	a chain vertex inside a finer face at (3270, 2241) (kept content)
+-	n7	222	0	ok	-	e7e9a23dba3a2893	
+-	n7	222	1	ok	-	7b7f79e571e04d35	
+-	n7	222	2	ok	-	128f534a7ee85a93	
+-	n7	222	3	E_OUT_OF_RANGE	-	01f5ed16add870e1	point 1 x
+-	n7	223	0	ok	-	802506b5cb9e9555	
+-	n7	224	0	ok	-	41955803e0b757f0	
+-	n7	225	0	ok	-	3e17e70b507a631c	
+-	n7	225	1	ok	-	4f84b35930bf6536	
+-	n7	225	2	E_BELOW_MIN_ANGLE	-	0d2a2a18dbba98a1	a corner below minFaceAngle at (1279, 1963)–(973, 1640)
+-	n7	225	3	ok	-	926a66bece3feffd	
+-	n7	226	0	E_BELOW_MIN_ANGLE	-	b9f8446916d662f7	a corner below minFaceAngle at (2941, 3721)–(2096, 1932)
+-	n7	226	1	ok	-	3f69bd0b279fad47	
+-	n7	227	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	227	1	ok	-	17a2bb932f35ccee	
+-	n7	227	2	ok	-	d93dae0ac0821033	
+-	n7	228	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	229	0	E_OUT_OF_RANGE	-	f82ef62bf71f1e6e	point 4 x
+-	n7	230	0	ok	-	5a659b3e88f0dc3e	
+-	n7	231	0	ok	-	a40c2760ddb5a5af	
+-	n7	231	1	ok	-	e2dc19dbf5ebd7d7	
+-	n7	231	2	ok	-	a68647c26b8ae1e7	
+-	n7	231	3	E_KEPT	-	65bff1661df4ca3b	a chain vertex inside a finer face at (1753, 1345) (kept content)
+-	n7	232	0	ok	-	2a1dd14d6cfa79f3	
+-	n7	233	0	ok	-	bc718196fdf073cd	
+-	n7	234	0	ok	-	40470f8ab551617d	
+-	n7	234	1	ok	-	35e741b796091bb3	
+-	n7	234	2	E_BELOW_MIN_EDGE	-	7972140f9c5459e3	wedge routing would move it more than attractCm (38.0 cm)
+-	n7	235	0	E_BELOW_MIN_ANGLE	-	9048bfe469c446b9	a corner below minFaceAngle at (1143, 3425)–(948, 1380)
+-	n7	235	1	ok	-	63e3e26613434b68	
+-	n7	236	0	ok	-	01801a907d2d8a47	
+-	n7	236	1	ok	-	eae332852aa18f33	
+-	n7	236	2	E_BELOW_MIN_EDGE	-	24b994236358873a	wedge routing would move it more than attractCm (80.0 cm)
+-	n7	236	3	E_LEVEL	-	8600ad58080af056	a new edge of an L4 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	237	0	ok	-	32252b200892798d	
+-	n7	237	1	ok	-	13dcbe60f7e20268	
+-	n7	237	2	ok	-	df1bf79e68c8b661	
+-	n7	237	3	ok	-	febc6a25d4477584	
+-	n7	238	0	ok	-	4fb64d9ed9415a05	
+-	n7	238	1	ok	-	67bece082cda3215	
+-	n7	238	2	ok	-	6a8bcd51b13e590e	
+-	n7	238	3	ok	-	726a78ac4953f7d3	
+-	n7	239	0	ok	-	1b5c8a1092b7bd22	
+-	n7	239	1	ok	-	0a880b230336cc78	
+-	n7	240	0	ok	-	9f8982e1a77d8eda	
+-	n7	240	1	ok	-	5cd9684c993a76b9	
+-	n7	240	2	ok	-	19e1718f2389e783	
+-	n7	240	3	ok	-	533f4b0c1118b925	
+-	n7	241	0	ok	-	444025aea2b9b4a7	
+-	n7	241	1	ok	-	8089603aafd84c73	
+-	n7	241	2	E_LEVEL	-	34f50e4f7a19c1eb	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	241	3	ok	-	e17096bad4180f28	
+-	n7	242	0	ok	-	837b7229ab5b8a97	
+-	n7	242	1	E_BELOW_MIN_ANGLE	-	7c8382a3b8c2f0d3	a corner below minFaceAngle at (894, 725)–(1869, 1610)
+-	n7	242	2	ok	-	65c790cfecfc8fed	
+-	n7	242	3	E_KEPT	-	0af28b649bd0c2c2	a chain vertex inside a finer face at (486, 1863) (kept content)
+-	n7	243	0	ok	-	940fd3bb0ef110b9	
+-	n7	244	0	ok	-	ec6058798498acd4	
+-	n7	244	1	E_BELOW_MIN_EDGE	-	f57e45925f22d401	fewer than two distinct points after decimation
+-	n7	244	2	ok	-	110b63ede1cca46e	
+-	n7	244	3	E_KEPT	-	f69d19013b1f6c6c	a chain vertex inside a finer face at (49, 3834) (kept content)
+-	n7	245	0	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	245	1	E_BELOW_MIN_EDGE	-	b2fb5901f5c84b78	wedge routing would move it more than attractCm (113.1 cm)
+-	n7	245	2	ok	-	eac8d5c7d06df39f	
+-	n7	246	0	ok	-	a0a1491cb83e42b4	
+-	n7	246	1	E_DEGENERATE	-	a27deebf10020691	empty
+-	n7	247	0	ok	-	d99d9d19be2a3147	
+-	n7	247	1	ok	-	b97c8bf1c97231bb	
+-	n7	247	2	ok	-	2dd73c50abd98fe6	
+-	n7	247	3	ok	-	1415241802e7cf68	
+-	n7	248	0	ok	-	ee1a1b6159f9fac0	
+-	n7	248	1	ok	-	83660bae7ffaa7c1	
+-	n7	248	2	E_BELOW_MIN_EDGE	-	f2a4d63f9798f3b5	wedge routing would move it more than attractCm (526.0 cm)
+-	n7	248	3	E_OUT_OF_RANGE	-	7be006d5b7d959a4	point 2 x
+-	n7	249	0	ok	-	81993b6fe217524e	
+-	n7	249	1	E_BELOW_MIN_EDGE	-	120a46f2065c0604	fewer than two distinct points after decimation
+-	n7	250	0	ok	-	2ab02f406603bd5a	
+-	n7	250	1	ok	-	c8335092f6ebabaf	
+-	n7	251	0	ok	-	b028634c105e881d	
+-	n7	251	1	ok	-	ac819242ba0d419d	
+-	n7	252	0	ok	-	4e02dff687079bdd	
+-	n7	252	1	ok	-	5cea08f71aef984e	
+-	n7	252	2	ok	-	e9f6f7b8e53d975b	
+-	n7	252	3	E_KEPT	-	9eba4e818ac89fa9	a chain vertex inside a finer face at (3353, 43) (kept content)
+-	n7	253	0	ok	-	f4a1ac5d97b3b8f6	
+-	n7	254	0	ok	-	467949a356d6b5bb	
+-	n7	254	1	ok	-	ffe5a3ea949df937	
+-	n7	255	0	ok	-	c90326d0a2c57c50	
+-	n7	256	0	ok	-	e8802fc57c9ee6a5	
+-	n7	256	1	E_DEGENERATE	-	aee72ab58f7e829a	empty
+-	n7	256	2	ok	-	724c53e584c1f5e1	
+-	n7	256	3	ok	-	4c34e119e76b1b18	
+-	n7	257	0	ok	-	81e057193b50aff4	
+-	n7	257	1	ok	-	1b54862e963e4888	
+-	n7	257	2	ok	-	915896fd1faedc1c	
+-	n7	257	3	ok	-	d766cf65cef67fbc	
+-	n7	258	0	ok	-	f8f4c885672095cb	
+-	n7	259	0	ok	-	defa6ad02bfa2d36	
+-	n7	259	1	ok	-	17e789fe9c2ce49e	
+-	n7	259	2	ok	-	a9bf8f354aa684da	
+-	n7	259	3	ok	-	943ebee094c51c53	
+-	n7	260	0	E_BELOW_MIN_ANGLE	-	caf31963f974edf0	a corner below minFaceAngle at (3335, 4000)–(3714, 3531)
+-	n7	260	1	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	261	0	ok	-	94acd3a76b9d1312	
+-	n7	262	0	ok	-	ebd1ccf606814b03	
+-	n7	262	1	E_BELOW_MIN_ANGLE	-	2bc0e27bbae744ae	a corner below minFaceAngle at (470, 506)–(580, 1918)
+-	n7	263	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	263	1	ok	-	944e8349e51a8df0	
+-	n7	264	0	ok	-	6c540921be1bde1b	
+-	n7	264	1	ok	-	0e2c2b4cc180634b	
+-	n7	264	2	ok	-	5ede65c3744462f5	
+-	n7	265	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	266	0	ok	-	71d5ca2ecea43543	
+-	n7	266	1	E_OUT_OF_RANGE	-	6be12941e4d35864	point 0 x
+-	n7	266	2	ok	-	4c04f23a1f48f172	
+-	n7	267	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	267	1	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	267	2	ok	-	ef60e81d7c7ad40a	
+-	n7	268	0	ok	-	8ec18c6ec09b7d53	
+-	n7	269	0	ok	-	edf762efcb4b950a	
+-	n7	270	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	270	1	ok	-	2ddfe7968ec68a0b	
+-	n7	270	2	ok	-	877aeecea3fed9f9	
+-	n7	271	0	E_BELOW_MIN_EDGE	-	1f3714104fe61053	wedge routing would move it more than attractCm (40.5 cm)
+-	n7	272	0	ok	-	63468556cc53a991	
+-	n7	273	0	ok	-	b6fc138f30acec15	
+-	n7	273	1	ok	-	50f2b135d20ed3cf	
+-	n7	273	2	E_BELOW_MIN_EDGE	-	63c2c31fb013b6dd	fewer than two distinct points after decimation
+-	n7	273	3	E_OUT_OF_RANGE	-	c2dc36735e7a9143	point 0 x
+-	n7	274	0	ok	-	bbaa223afa026911	
+-	n7	275	0	ok	-	d899e0eb52aadf65	
+-	n7	276	0	ok	-	21dcc56ff2f87ec8	
+-	n7	276	1	ok	-	10daea5c3302e44e	
+-	n7	276	2	E_BELOW_MIN_EDGE	-	018d1d60b890ac5a	wedge routing would move it more than attractCm (35.4 cm)
+-	n7	276	3	ok	-	8824720c0a17c36c	
+-	n7	277	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	277	1	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	278	0	ok	-	2049fa0080ab1f05	
+-	n7	278	1	ok	-	7ce43eeab38180b7	
+-	n7	278	2	ok	-	690a41a83a7ba9be	
+-	n7	278	3	E_KEPT	-	e39e31c46821b591	a chain vertex inside a finer face at (3340, 2089) (kept content)
+-	n7	279	0	ok	-	e0c8e2a8d3ad01ac	
+-	n7	279	1	E_BELOW_MIN_ANGLE	-	5d235116fb299448	a corner below minFaceAngle at (4000, 518)–(3539, 110)
+-	n7	279	2	ok	-	e0829c7b3f1a10cd	
+-	n7	279	3	ok	-	d3faccebd934ef57	
+-	n7	280	0	ok	-	bc151e92b745bf2a	
+-	n7	280	1	ok	-	160293ca261d3ac9	
+-	n7	281	0	ok	-	e901a44a2154cf20	
+-	n7	281	1	E_BELOW_MIN_EDGE	-	9e5e2ea67a7f7f57	fewer than two distinct points after decimation
+-	n7	281	2	E_LEVEL	-	c4514958519e85f2	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	282	0	E_BELOW_MIN_EDGE	-	b2fb5901f5c84b78	wedge routing would move it more than attractCm (113.1 cm)
+-	n7	282	1	ok	-	28a8db5193bb30f3	
+-	n7	282	2	E_OUT_OF_RANGE	-	8c66043910e8676f	point 0 x
+-	n7	283	0	ok	-	18512dd4d0bd3e45	
+-	n7	283	1	ok	-	b6bebcde0e5efe52	
+-	n7	283	2	ok	-	a7d8fb2c6d8e8b54	
+-	n7	284	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	284	1	ok	-	4ee734963bb95162	
+-	n7	284	2	E_KEPT	-	781f2bdc49f851a7	a chain vertex within attractCm of a finer edge at (3214, 2056) (kept content)
+-	n7	285	0	ok	-	cab77a459b1eea2d	
+-	n7	285	1	ok	-	d04a66288120f2ff	
+-	n7	286	0	ok	-	4b47b37377f4116c	
+-	n7	287	0	ok	-	349cbf01e2c4101e	
+-	n7	288	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	289	0	ok	-	3bd5f31aabeb2c8c	
+-	n7	290	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	290	1	ok	-	8f78950104ffcc6e	
+-	n7	290	2	ok	-	55997dd3b21667d8	
+-	n7	291	0	ok	-	c112a35773722b8c	
+-	n7	291	1	E_BELOW_MIN_EDGE	-	fb79b00325a02134	wedge routing would move it more than attractCm (26.5 cm)
+-	n7	292	0	ok	-	f9bc7246d01c92d8	
+-	n7	292	1	ok	-	7c3e49e8cdd23d82	
+-	n7	292	2	ok	-	b6f7a5d892d1c1b7	
+-	n7	292	3	ok	-	0afeac53aa46b28d	
+-	n7	293	0	E_BELOW_MIN_ANGLE	-	acc9b391d985dbec	a corner below minFaceAngle at (3440, 3328)–(3057, 1348)
+-	n7	294	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	295	0	E_LEVEL	-	72eddcb38a4b8eb9	a new edge of an L4 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	296	0	ok	-	9c0f685259a54641	
+-	n7	297	0	ok	-	ac477b94712fbc9f	
+-	n7	297	1	E_BELOW_MIN_ANGLE	-	c9293d3b9d592408	a corner below minFaceAngle at (1508, 4000)–(3531, 3884)
+-	n7	297	2	ok	-	572c298495ba88fd	
+-	n7	297	3	E_BELOW_MIN_EDGE	-	078421221bed5199	wedge routing would move it more than attractCm (27.5 cm)
+-	n7	298	0	ok	-	24229f88b0027a66	
+-	n7	298	1	E_KEPT	-	c716bf1ceb98d749	a chain vertex inside a finer face at (40, 46) (kept content)
+-	n7	299	0	ok	-	a0f676786cb3af90	
+-	n7	300	0	ok	-	e292cb4f88976449	
+-	n7	300	1	ok	-	cfeebf791ee960c5	
+-	n7	300	2	E_BELOW_MIN_ANGLE	-	15d1adb2117b9c5d	a corner below minFaceAngle at (2082, 1143)–(1714, 1298)
+-	n7	300	3	ok	-	1caeba2ab1dc2f79	
+-	n7	301	0	ok	-	a46ed0fd663d04b6	
+-	n7	301	1	ok	-	361fbf5d68f12755	
+-	n7	302	0	ok	-	b0816a6b76e17f03	
+-	n7	303	0	ok	-	535892c0e456ef0c	
+-	n7	304	0	ok	-	e084197f73de1fa5	
+-	n7	304	1	ok	-	236d8eb6a6a85776	
+-	n7	304	2	E_LEVEL	-	b437b10ac67d57da	a new edge of an L4 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	305	0	ok	-	6c07b705ec2e9499	
+-	n7	305	1	ok	-	6ce2a9466ca9a159	
+-	n7	305	2	ok	-	ba7726da8859c624	
+-	n7	306	0	ok	-	0b9a9e558112b81f	
+-	n7	306	1	ok	-	8bb48e6143869b95	
+-	n7	306	2	ok	-	d96ea859c7a7afe6	
+-	n7	306	3	ok	-	cc4dfc90cf333f15	
+-	n7	307	0	ok	-	b469f01203510b80	
+-	n7	307	1	ok	-	4f8050d3f4b30cfd	
+-	n7	308	0	ok	-	69e4ed5302c49158	
+-	n7	308	1	E_BELOW_MIN_ANGLE	-	9f5a37f850d7fdf3	a corner below minFaceAngle at (2842, 2508)–(585, 1523)
+-	n7	309	0	ok	-	7b42a9c8a5c7ab3f	
+-	n7	309	1	E_KEPT	-	34e56185969cce8d	a chain vertex inside a finer face at (3136, 2569) (kept content)
+-	n7	310	0	ok	-	e43f4dd52359e37f	
+-	n7	310	1	E_BELOW_MIN_EDGE	-	7033b060bb19e6f4	fewer than two distinct points after decimation
+-	n7	310	2	ok	-	a41d5e74a26c0e4a	
+-	n7	310	3	E_KEPT	-	52be3e09d0ff3950	a chain vertex inside a finer face at (3597, 2837) (kept content)
+-	n7	311	0	ok	-	31cd268b60d57a74	
+-	n7	311	1	E_BELOW_MIN_ANGLE	-	73079271a6b8c93e	a corner below minFaceAngle at (3588, 0)–(3036, 238)
+-	n7	311	2	ok	-	8089649bba4d670a	
+-	n7	312	0	ok	-	518abdb01942462a	
+-	n7	312	1	ok	-	52fdfbcf810af34b	
+-	n7	312	2	E_BELOW_MIN_ANGLE	-	73aa2364d3ae6c27	a corner below minFaceAngle at (1867, 45)–(1503, 703)
+-	n7	312	3	ok	-	c48efe90f0b008f1	
+-	n7	313	0	ok	-	4f2a8e776aaafa3c	
+-	n7	313	1	ok	-	073ad8d239faa19d	
+-	n7	313	2	E_BELOW_MIN_ANGLE	-	face54c5ab384e86	a corner below minFaceAngle at (1117, 3956)–(437, 448)
+-	n7	313	3	ok	-	782afd50777ed987	
+-	n7	314	0	ok	-	a601a110274f272b	
+-	n7	314	1	ok	-	d9fe4a79e68ce610	
+-	n7	314	2	ok	-	fc279c7436b12e86	
+-	n7	315	0	ok	-	b89096096d46e46f	
+-	n7	315	1	ok	-	c1dcf81cadd8403e	
+-	n7	316	0	E_BELOW_MIN_EDGE	-	624c4fe014263d47	wedge routing would move it more than attractCm (36.7 cm)
+-	n7	316	1	ok	-	7757b2a709088f80	
+-	n7	316	2	ok	-	81dba705b44278fd	
+-	n7	317	0	ok	-	70cd5e98c230791f	
+-	n7	317	1	ok	-	904b3f93650c5d57	
+-	n7	317	2	E_KEPT	-	6e86fcca48b7243c	the chain would split a finer face at (17.5, 3851) (kept content)
+-	n7	318	0	ok	-	3d2187b0b883dda6	
+-	n7	318	1	E_BELOW_MIN_EDGE	-	362211e757f6262d	fewer than two distinct points after decimation
+-	n7	318	2	ok	-	208a1077ce7626e6	
+-	n7	318	3	ok	-	06cd849cd5b626d0	
+-	n7	319	0	ok	-	49e855a666176346	
+-	n7	319	1	ok	-	1d5ee26303cfa07e	
+-	n7	320	0	ok	-	ac3db82bf27758ee	
+-	n7	321	0	ok	-	5d0cc5c1f0b2285d	
+-	n7	322	0	ok	-	9ec9ec8a3049fd3c	
+-	n7	322	1	E_BELOW_MIN_EDGE	-	be42eb8d5fd44e30	wedge routing would move it more than attractCm (27.5 cm)
+-	n7	323	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	324	0	ok	-	89c7f7c4a3d35210	
+-	n7	324	1	E_BELOW_MIN_EDGE	-	de4f00239fc4c859	wedge routing would move it more than attractCm (735.4 cm)
+-	n7	324	2	ok	-	916bcac6ffaeee38	
+-	n7	325	0	ok	-	7944edb495b78af5	
+-	n7	325	1	ok	-	87b8de3b45bb88ee	
+-	n7	326	0	ok	-	a8581311ec25b452	
+-	n7	327	0	ok	-	36720f822fb573c9	
+-	n7	328	0	ok	-	acc27dc62f8d7154	
+-	n7	328	1	ok	-	b1d232a2cb6ebc18	
+-	n7	329	0	ok	-	7156cf1ca3a60574	
+-	n7	329	1	ok	-	1f8ace2da552cb2e	
+-	n7	329	2	E_BELOW_MIN_ANGLE	-	065d88a865d8739b	a corner below minFaceAngle at (3094, 1701)–(2544, 2123)
+-	n7	329	3	ok	-	7ea9dbce7d60282b	
+-	n7	330	0	ok	-	a013716b07f0c821	
+-	n7	330	1	ok	-	deac3f05bbf37911	
+-	n7	331	0	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	331	1	ok	-	a8bfaf3865632d81	
+-	n7	332	0	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	332	1	ok	-	fca9929d7f4ee846	
+-	n7	333	0	ok	-	89f6c4ec338486a4	
+-	n7	333	1	ok	-	34807fdf5a23da64	
+-	n7	333	2	ok	-	e26ef29db7cb0220	
+-	n7	333	3	ok	-	ef6c940b6b6de5c5	
+-	n7	334	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	334	1	ok	-	2d47ab0abfa40d83	
+-	n7	335	0	ok	-	f7bf395393c74ab8	
+-	n7	335	1	ok	-	cb359475410d2c40	
+-	n7	336	0	ok	-	b8e8c5e447a5f9fb	
+-	n7	336	1	ok	-	8608c3d7f50b9573	
+-	n7	336	2	ok	-	d5a3f59443753991	
+-	n7	336	3	ok	-	64c4c38a08d57975	
+-	n7	337	0	ok	-	44a5db8056100fb5	
+-	n7	337	1	ok	-	ed8a50389f3f33ac	
+-	n7	337	2	E_KEPT	-	076bdc525241832a	a chain vertex inside a finer face at (2267, 3834) (kept content)
+-	n7	338	0	ok	-	795e51eb9618f2a2	
+-	n7	338	1	ok	-	4993e70b6d7e4f36	
+-	n7	338	2	E_LEVEL	-	ee7c71d64aa6eed7	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	338	3	E_KEPT	-	df39a3cb439290d6	a chain vertex inside a finer face at (1988, 3663) (kept content)
+-	n7	339	0	ok	-	9bd1d6b5ee498fd4	
+-	n7	339	1	ok	-	04eec22a16268656	
+-	n7	340	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	340	1	ok	-	dd39363147706b67	
+-	n7	340	2	E_BELOW_MIN_EDGE	-	8a55b547b3ab2a30	fewer than two distinct points after decimation
+-	n7	341	0	ok	-	23455896620fe637	
+-	n7	341	1	ok	-	f4cc54cfc474253d	
+-	n7	342	0	ok	-	8f8b095c8ba57d9b	
+-	n7	342	1	E_OUT_OF_RANGE	-	e9e6e3abd04c7bc5	point 0 x
+-	n7	342	2	E_BELOW_MIN_ANGLE	-	6c214bda418970b2	a corner below minFaceAngle at (224, 1682)–(954, 1212)
+-	n7	342	3	ok	-	8bd75a533f23120b	
+-	n7	343	0	ok	-	c75b8399a89b0213	
+-	n7	344	0	ok	-	a52a3e3862c3b934	
+-	n7	344	1	ok	-	e82aa774f1d0b3aa	
+-	n7	344	2	ok	-	bf5534cb3d307bf5	
+-	n7	344	3	ok	-	c2e00b559a8e1982	
+-	n7	345	0	ok	-	5cb0a962c519699a	
+-	n7	345	1	E_LEVEL	-	189f7c4070b1cf96	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	345	2	E_OUT_OF_RANGE	-	4a68ef3252baa294	point 4 x
+-	n7	346	0	E_OUT_OF_RANGE	-	fdbf84798ced1817	point 3 x
+-	n7	346	1	ok	-	0eff5de40adfe906	
+-	n7	346	2	ok	-	b1886d8f81564389	
+-	n7	346	3	E_KEPT	-	699b0dffcbefb8fd	a chain vertex inside a finer face at (3949, 2744) (kept content)
+-	n7	347	0	ok	-	7889abe3a3d5f1b0	
+-	n7	347	1	ok	-	51f82abc59eff7de	
+-	n7	347	2	E_DEGENERATE	-	8f7efe59ea3e14af	empty
+-	n7	348	0	E_BELOW_MIN_EDGE	-	d3ebcc9f0a1b20d9	wedge routing would move it more than attractCm (31.2 cm)
+-	n7	348	1	ok	-	b1d7ff235d0fda05	
+-	n7	348	2	ok	-	c9f2c29095d895da	
+-	n7	349	0	ok	-	c3ac9fde60a75f4b	
+-	n7	349	1	E_KEPT	-	27f779601adbee47	a chain vertex inside a finer face at (3663, 52) (kept content)
+-	n7	350	0	ok	-	d95371ef2aa161f1	
+-	n7	350	1	E_LEVEL	-	d549872992fc4083	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	350	2	E_OUT_OF_RANGE	-	26906db6198caec1	point 0 x
+-	n7	351	0	E_LEVEL	-	ee6d923285b422b1	a new edge of an L2 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	351	1	E_BELOW_MIN_EDGE	-	6195e9fd8557a615	wedge routing would move it more than attractCm (80.0 cm)
+-	n7	352	0	ok	-	9b316b4470b84f7c	
+-	n7	353	0	E_BELOW_MIN_ANGLE	-	7be1fa33b8fb2f51	a corner below minFaceAngle at (1134, 1803)–(2798, 953)
+-	n7	353	1	E_OUT_OF_RANGE	-	fdbf84798ced1817	point 3 x
+-	n7	354	0	ok	-	5b3637f7cb740881	
+-	n7	354	1	ok	-	fc9f4eda3df17710	
+-	n7	354	2	ok	-	6505954b79bc1892	
+-	n7	354	3	ok	-	d0e36a301406a5b1	
+-	n7	355	0	E_BELOW_MIN_EDGE	-	ca62321c5d4777d1	wedge routing would move it more than attractCm (199.8 cm)
+-	n7	356	0	ok	-	5c16e1f2409e3eb7	
+-	n7	357	0	ok	-	05a62b8dde8865f9	
+-	n7	357	1	ok	-	b55bf2a39f818630	
+-	n7	358	0	ok	-	15044f72afec73fa	
+-	n7	359	0	E_OUT_OF_RANGE	-	eeef25a3e601eff7	point 2 x
+-	n7	359	1	ok	-	a0cae78e2704a244	
+-	n7	360	0	ok	-	fad35e6768120912	
+-	n7	361	0	ok	-	4c902bf86c1c89cc	
+-	n7	361	1	E_LEVEL	-	fd1dacb3098b1d88	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	362	0	ok	-	4b06e0d4d5c43ba8	
+-	n7	362	1	E_OUT_OF_RANGE	-	2c00ec7e513af81b	point 3 x
+-	n7	363	0	ok	-	1b8d6828d07cd1e2	
+-	n7	363	1	E_LEVEL	-	63fd5a4bb8aebffb	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	363	2	E_LEVEL	-	63fd5a4bb8aebffb	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	363	3	ok	-	6fc0d791779618c2	
+-	n7	364	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	364	1	ok	-	20cc4900a546105e	
+-	n7	364	2	ok	-	f7d44d5e8ff6dae8	
+-	n7	364	3	E_BELOW_MIN_EDGE	-	970dd9cdb6b6f316	wedge routing would move it more than attractCm (37.4 cm)
+-	n7	365	0	ok	-	90086b56fddcbd8e	
+-	n7	365	1	E_BELOW_MIN_EDGE	-	bc9727968905241d	wedge routing would move it more than attractCm (43.2 cm)
+-	n7	365	2	ok	-	4d9ad57a21d8f5b4	
+-	n7	365	3	ok	-	15068e7d6890574c	
+-	n7	366	0	E_OUT_OF_RANGE	-	735f5d5804ba70e9	point 0 x
+-	n7	366	1	E_BELOW_MIN_ANGLE	-	a68625c0cb46bdb8	a corner below minFaceAngle at (630, 3931)–(1707, 3173)
+-	n7	366	2	ok	-	9c6bef9355bf4bf2	
+-	n7	367	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	367	1	ok	-	6ed3f6db680bf032	
+-	n7	367	2	ok	-	7b71690c20aa0539	
+-	n7	368	0	ok	-	f296a7fba4b3d885	
+-	n7	368	1	E_OUT_OF_RANGE	-	37caeae0b0119638	point 1 x
+-	n7	368	2	E_BELOW_MIN_EDGE	-	94a93756d0593652	fewer than two distinct points after decimation
+-	n7	368	3	ok	-	8c1cf10b939385ec	
+-	n7	369	0	ok	-	047f57d70247f55c	
+-	n7	369	1	ok	-	68aa43163b0634c7	
+-	n7	369	2	E_KEPT	-	43566535510629f9	a chain vertex inside a finer face at (2534, 40) (kept content)
+-	n7	370	0	ok	-	3d999e8baf2735ad	
+-	n7	370	1	E_OUT_OF_RANGE	-	5fad24a091b459c0	point 2 x
+-	n7	370	2	E_BELOW_MIN_EDGE	-	e7eace02db42a00a	fewer than two distinct points after decimation
+-	n7	371	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	371	1	E_BELOW_MIN_ANGLE	-	87a5b88463c2d2ef	a corner below minFaceAngle at (494, 301)–(3174, 3027)
+-	n7	371	2	ok	-	35dcdc128ac9e662	
+-	n7	372	0	ok	-	ce56f24243710111	
+-	n7	372	1	ok	-	3aab0cf4669e53ae	
+-	n7	373	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	373	1	ok	-	1aa8948c013619ad	
+-	n7	374	0	ok	-	c38b830151036ee6	
+-	n7	374	1	ok	-	0e245adcfc2924da	
+-	n7	374	2	ok	-	ee128d6ac373fbf2	
+-	n7	374	3	ok	-	697d0ff73a28359b	
+-	n7	375	0	E_BELOW_MIN_ANGLE	-	a6ca6c8860b5f735	a corner below minFaceAngle at (919, 3897)–(2805, 3491)
+-	n7	375	1	ok	-	77ea5b16925ab619	
+-	n7	376	0	E_LEVEL	-	4fc908894010fd72	a new edge of an L1 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	376	1	ok	-	2f084414163a01b8	
+-	n7	377	0	E_BELOW_MIN_ANGLE	-	cd9270d05f5e1323	a corner below minFaceAngle at (1289, 3200)–(45, 3954)
+-	n7	378	0	E_OUT_OF_RANGE	-	f82ef62bf71f1e6e	point 4 x
+-	n7	378	1	ok	-	0ee695a24f631cc3	
+-	n7	378	2	ok	-	ee2d12ee3633d5c4	
+-	n7	379	0	ok	-	f0e306322cb59d4a	
+-	n7	379	1	ok	-	8e5909493d7ceb14	
+-	n7	379	2	E_OUT_OF_RANGE	-	ed8dabfcc709e4f0	point 3 x
+-	n7	380	0	ok	-	a5875ccbaa471836	
+-	n7	380	1	ok	-	e41f574ebe79db3d	
+-	n7	380	2	ok	-	0775e09f131a926f	
+-	n7	380	3	E_OUT_OF_RANGE	-	43ffd6d23258b56d	point 0 x
+-	n7	381	0	ok	-	21134204d22f2aae	
+-	n7	381	1	ok	-	8142fb8fb9e060d7	
+-	n7	382	0	ok	-	dbab235ce66e0cea	
+-	n7	383	0	ok	-	10aa14588503198d	
+-	n7	384	0	ok	-	4b5bd2e249d4791c	
+-	n7	384	1	ok	-	18f426c34bb1eb6e	
+-	n7	384	2	E_KEPT	-	177729ac959b5384	a chain vertex inside a finer face at (332, 3150) (kept content)
+-	n7	385	0	ok	-	8502155ffa8987f5	
+-	n7	386	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	386	1	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	386	2	ok	-	093aac9f35f7c7a2	
+-	n7	387	0	E_OUT_OF_RANGE	-	07edcdccb737a2b0	point 1 x
+-	n7	388	0	ok	-	66bcf65a00fc345a	
+-	n7	388	1	ok	-	284098fca0c38f37	
+-	n7	388	2	ok	-	0c2ed837d3ab540a	
+-	n7	388	3	E_BELOW_MIN_ANGLE	-	8d4e6bd12f36185b	a corner below minFaceAngle at (3840, 431)–(3162, 463)
+-	n7	389	0	ok	-	6404cb07f448d786	
+-	n7	389	1	ok	-	cb165644379eb854	
+-	n7	389	2	ok	-	48287cf28d08a7d6	
+-	n7	389	3	ok	-	39ccbede01b43032	
+-	n7	390	0	E_DEGENERATE	-	c4e2fddc21355776	empty
+-	n7	390	1	ok	-	ca9ab0f3f7ae20e6	
+-	n7	391	0	ok	-	40f8851b97b78c5f	
+-	n7	391	1	ok	-	ac591208b778526d	
+-	n7	392	0	ok	-	7fdb7e4dd11e72a6	
+-	n7	392	1	E_KEPT	-	2b23c2cfe8de1e66	a chain vertex inside a finer face at (3866, 2428) (kept content)
+-	n7	393	0	ok	-	ddaa130a74fbe706	
+-	n7	393	1	ok	-	885df3c1651beadd	
+-	n7	393	2	ok	-	0c6f34474b817bb2	
+-	n7	394	0	ok	-	c6e017d01daead62	
+-	n7	395	0	ok	-	31572ce30712d571	
+-	n7	395	1	ok	-	ebf2d8722338826f	
+-	n7	395	2	E_LEVEL	-	fd0833aed9b5a8df	a new edge of an L3 batch lies outside every L0 face: no parent holds its faces (§2.2 rule 2)
+-	n7	396	0	ok	-	c2f7ae450cb2f922	
+-	n7	396	1	ok	-	b3664eceb24113e5	
+-	n7	396	2	ok	-	10a5dcdbd20c32c8	
+-	n7	396	3	ok	-	142d27531ab87dd9	
+-	n7	397	0	E_BELOW_MIN_ANGLE	-	40c63d775935ca46	a corner below minFaceAngle at (684, 2546)–(449, 1404)
+-	n7	397	1	ok	-	a5a80e6afd7df197	
+-	n7	397	2	ok	-	f0eaad0df9889746	
+-	n7	397	3	E_KEPT	-	9b55a14a70945fa9	a chain vertex inside a finer face at (47, 1472) (kept content)
+-	n7	398	0	ok	-	9536db743201e1b4	
+-	n7	398	1	ok	-	507b04881bb5bac2	
+-	n7	398	2	E_KEPT	-	7e05c4326dee92e2	a chain vertex inside a finer face at (41, 466) (kept content)
+-	n7	399	0	ok	-	0f094ae743b023c8	
+-	n7	400	0	ok	-	f168f419f7ca1c6e	
+-	n7	400	1	ok	-	ceec741230de5f01	
+-	n7	400	2	ok	-	e4aee0551187bcd9	
+-	n7	400	3	ok	-	aacd694b5f69bfc3	
+-	n7	400	4	ok	-	c3bff2ae4984120c	
+-	n7	400	5	E_DEGENERATE	-	a0f594171636a70c	empty
+-	n7	401	0	ok	-	1ee430c0cf9fe783	
+-	n7	401	1	ok	-	c7e2b6d7941755e1	
+-	n7	401	2	E_KEPT	-	27eb3c26e0b51ff3	a chain vertex inside a finer face at (2528, 3915) (kept content)
+-	n7	401	3	ok	-	3701455cba95d4ef	
+-	n7	401	4	E_BELOW_MIN_EDGE	-	04c58f8ec2c04954	wedge routing would move it more than attractCm (82.3 cm)
+-	n7	401	5	ok	-	b31fb67eb6bf5c5c	
+-	n7	402	0	ok	-	9be25ba7a2d512ee	
+-	n7	402	1	E_KEPT	-	30f750a153645c31	a chain vertex inside a finer face at (30, 2870) (kept content)
+-	n7	402	2	ok	-	d6e6bd35fb2d2be1	
+-	n7	402	3	E_KEPT	-	c8db9b50fc5b8751	a chain vertex inside a finer face at (30, 3970) (kept content)
+-	n7	402	4	E_KEPT	-	04f2869bcad92f60	a chain vertex inside a finer face at (2208, 2563) (kept content)
+-	n7	402	5	E_KEPT	-	88bbfa6596c2e73a	a chain vertex inside a finer face at (2748, 3074) (kept content)
+-	n7	403	0	ok	-	97cba219f32e2ee2	
+-	n7	403	1	ok	-	cf2d70f807126d9a	
+-	n7	403	2	ok	-	da61367309784f2d	
+-	n7	403	3	ok	-	5169739ef3a837da	
+-	n7	403	4	ok	-	583eced33dc0ad72	
+-	n7	403	5	ok	-	311aa5a30718ab2d	
+-	n7	403	6	ok	-	4d000224732e5c18	
+-	n7	403	7	E_BELOW_MIN_EDGE	-	5fb41b9bcb69e40f	wedge routing would move it more than attractCm (80.8 cm)
+-	n7	404	0	ok	-	b8a488a8571a2a32	
+-	n7	404	1	ok	-	fed3469e8aab44a8	
+-	n7	404	2	ok	-	e6fd974051ea9ec4	
+-	n7	404	3	ok	-	fc1da2949bf58c43	
+-	n7	404	4	ok	-	2d84702d663b5567	
+-	n7	404	5	E_BELOW_MIN_EDGE	-	5b1016cdf7405366	fewer than two distinct points after decimation
+-	n7	405	0	ok	-	2a15823fa5e4009b	
+-	n7	405	1	E_BELOW_MIN_ANGLE	-	de2a0844dc56f478	a corner below minFaceAngle at (3593, 3602)–(3970, 3584)
+-	n7	405	2	ok	-	a70872ce82ea1b36	
+-	n7	405	3	ok	-	9d9f7b12c3c0e003	
+-	n7	405	4	E_BELOW_MIN_EDGE	-	4bfa4a506347da34	wedge routing would move it more than attractCm (43.1 cm)
+-	n7	406	0	ok	-	5a415c807cda06d4	
+-	n7	407	0	ok	-	33e156f2ecdefff4	
+-	n7	407	1	ok	-	595bfbdb1d94fe4b	
+-	n7	408	0	ok	-	ff766daab8738069	
+-	n7	408	1	ok	-	f5372c23c11b2ffa	
+-	n7	409	0	ok	-	0a7acc03483f9765	
+-	n7	409	1	ok	-	6edaa43ce0d552f7	
+-	n7	409	2	ok	-	0876ef56749d2339	
+-	n7	409	3	ok	-	1f8a1e3fcb8771ab	
+-	n7	409	4	ok	-	d8dfb6d8e6644b7b	
+-	n7	410	0	ok	-	48a32cd02113f66e	
+-	n7	410	1	ok	-	53f835bf07c1ebc2	
+-	n7	410	2	ok	-	e7a35863c5cc41a3	
+-	n7	410	3	ok	-	5961681c6c2051ae	
+-	n7	410	4	ok	-	f1313f4143fd16ab	
+-	n7	411	0	ok	-	1c800dbedce101af	
+-	n7	411	1	ok	-	258cbb536ccfe86c	
+-	n7	411	2	ok	-	a3f98b797bcff445	
+-	n7	412	0	ok	-	83be31713c8facbf	
+-	n7	412	1	ok	-	a2ca8a9b6be06afe	
+-	n7	412	2	E_KEPT	-	b45c5809c67325cc	a chain vertex inside a finer face at (3970, 3970) (kept content)
+-	n7	412	3	E_KEPT	-	1a45adf4a1342bb1	a chain vertex inside a finer face at (713, 1068) (kept content)
+-	n7	412	4	ok	-	46b2e4a919262b97	
+-	n7	413	0	ok	-	37b041e78663814f	
+-	n7	413	1	ok	-	246754400ad8bc06	
+-	n7	413	2	ok	-	dd6e3c3398d9f7db	
+-	n7	413	3	ok	-	863fd6afe48fbbc6	
+-	n7	414	0	ok	-	adc40b386617e5bc	
+-	n7	414	1	ok	-	3f14a08e2eab16d1	
+-	n7	415	0	ok	-	2a4cc1e98840a8a6	
+-	n7	415	1	ok	-	26b632dd3899ca17	
+-	n7	415	2	ok	-	e2265794c1121b80	
+-	n7	415	3	ok	-	bd2b6f30ad03f94d	
+-	n7	415	4	ok	-	9f4097bf180862dd	
+-	n7	415	5	ok	-	aa97a0809ab38367	
+-	n7	416	0	ok	-	f03068d89c24b697	
+-	n7	416	1	ok	-	ef324eecb97cf0d6	
+-	n7	416	2	ok	-	8e3dc390cfa9a0ae	
+-	n7	416	3	ok	-	23d52347bd6a40b1	
+-	n7	416	4	ok	-	eb5f8f1558b030fd	
+-	n7	416	5	ok	-	36a861d12989b399	
+-	n7	417	0	ok	-	30adeebe9bc1e46c	
+-	n7	417	1	ok	-	8060484e84d000a5	
+-	n7	417	2	ok	-	d01e0fd0dc2667c0	
+-	n7	417	3	ok	-	b032ac26572040a4	
+-	n7	418	0	ok	-	a7d6ff3a48dc2c1c	
+-	n7	419	0	ok	-	d2fe6f55a86ba99c	
+-	n7	419	1	ok	-	35a22932ddb78004	
+-	n7	419	2	ok	-	d4694f2c4181a00a	
+-	n7	419	3	ok	-	8d1e46b4893ee07f	
+-	n7	419	4	ok	-	0ca0fa18961dbf22	
+-	n7	419	5	ok	-	b41238b52c32c362	
+-	n7	419	6	ok	-	9e2b3d37b97f76ee	
+-	n7	420	0	ok	-	7afbef0f249afb56	
+-	n7	420	1	ok	-	673bb7738f93840c	
+-	n7	420	2	ok	-	bc66f2b1e6938c0d	
+-	n7	420	3	ok	-	bcfae3ad59916056	
+-	n7	421	0	ok	-	99424af8afd09759	
+-	n7	421	1	ok	-	8e2c106e2ffae734	
+-	n7	421	2	ok	-	8a93b5896f41882b	
+-	n7	421	3	E_KEPT	-	c3e76a76487fcdff	a chain vertex inside a finer face at (1674, 2666) (kept content)
+-	n7	421	4	ok	-	d25bc6be32c6ffca	
+-	n7	422	0	ok	-	2c6ee1160ce8eaed	
+-	n7	423	0	ok	-	933db5ab6288a740	
+-	n7	423	1	E_BELOW_MIN_EDGE	-	74c410a8cf83ee6c	wedge routing would move it more than attractCm (472.0 cm)
+-	n7	423	2	ok	-	1ab07148652b3dde	
+-	n7	424	0	ok	-	7fa7bd81af62dee5	
+-	n7	424	1	ok	-	e3b15d9ac33a856e	
+-	n7	424	2	ok	-	770375fe513b7a1f	
+-	n7	424	3	ok	-	736f33f305fbb6aa	
+-	n7	424	4	ok	-	9f38fa41957a752a	
+-	n7	425	0	ok	-	08e058637cc7f1e1	
+-	n7	425	1	E_KEPT	-	431a474c8558f2a1	a chain vertex inside a finer face at (2741, 341) (kept content)
+-	n7	425	2	E_KEPT	-	ac07506bb2e62fff	a chain vertex inside a finer face at (2581, 3350) (kept content)
+-	n7	425	3	E_KEPT	-	b7875bb53b8dbb87	a chain vertex inside a finer face at (2895, 3048) (kept content)
+-	n7	425	4	E_KEPT	-	594c9e268a9e959b	a chain vertex inside a finer face at (656, 30) (kept content)
+-	n7	426	0	ok	-	c492cbc9e5086ad7	
+-	n7	426	1	ok	-	3b52269a5cacb688	
+-	n7	426	2	ok	-	a65941413197b336	
+-	n7	426	3	ok	-	13525ade7a15c416	
+-	n7	427	0	ok	-	4bbfc6762f09e636	
+-	n7	427	1	E_KEPT	-	d01b16630f6f8b65	a chain vertex inside a finer face at (30, 30) (kept content)
+-	n7	427	2	ok	-	24cd5c0c64fd083a	
+-	n7	427	3	ok	-	81df03c7bd4021df	
+-	n7	428	0	ok	-	9c9df676669c1f78	
+-	n7	428	1	ok	-	ed4b4d01e320c1a6	
+-	n7	429	0	ok	-	494d0a17afcfd622	
+-	n7	429	1	ok	-	ad9d4a8694f56d5d	
+-	n7	429	2	ok	-	fd15decaa81f18f3	
+-	n7	429	3	ok	-	9049c00793a8aeb1	
+-	n7	429	4	ok	-	bf2cb170ed4e26ac	
+-	n7	429	5	ok	-	2af7d5ca58c24cc8	
+-	n7	429	6	ok	-	50cb0b9db141eab7	
+-	n7	430	0	ok	-	b050a1d381ca22d2	
+-	n7	430	1	ok	-	890e15003a30a6d1	
+-	n7	430	2	E_BELOW_MIN_ANGLE	-	73eb6ce72174938e	a corner below minFaceAngle at (2634, 2021)–(2877, 2297)
+-	n7	430	3	ok	-	817cb40701f7aa2d	
+-	n7	430	4	ok	-	a69969bcfa441202	
+-	n7	430	5	ok	-	3cbc11b3726b358d	
+-	n7	431	0	ok	-	cacaabbd478cc3c7	
+-	n7	431	1	ok	-	e9b934f76e81b243	
+-	n7	431	2	ok	-	7c6246fc0432eee3	
+-	n7	431	3	ok	-	85781f1b3e5af683	
+-	n7	432	0	ok	-	e297ce3e981a796a	
+-	n7	432	1	E_BELOW_MIN_ANGLE	-	8ac171e6d84b10f4	a corner below minFaceAngle at (3814, 1304)–(3210, 984)
+-	n7	432	2	E_BELOW_MIN_ANGLE	-	f95112515e4eaad1	a corner below minFaceAngle at (30, 30)–(1520, 1315)
+-	n7	432	3	ok	-	d525b8c91a921328	
+-	n7	432	4	E_KEPT	-	9bc54afc185cc17b	a chain vertex inside a finer face at (3407, 204) (kept content)
+-	n7	433	0	ok	-	f8926b58204256d3	
+-	n7	433	1	ok	-	982a833581de69c7	
+-	n7	433	2	ok	-	e04f81f268d29773	
+-	n7	433	3	ok	-	a92b6d3e338b3d72	
+-	n7	433	4	ok	-	5b0eb54c7f2178f2	
+-	n7	434	0	ok	-	c0a37d4f6e0ca5b3	
+-	n7	435	0	ok	-	3a92635ed6eb0c27	
+-	n7	435	1	ok	-	abbf8633341407ad	
+-	n7	435	2	ok	-	e65544c0ac81b1b4	
+-	n7	435	3	ok	-	22681435b1e2d4e4	
+-	n7	435	4	ok	-	ad7affd322a41595	
+-	n7	435	5	ok	-	d3a2f01aaf488a94	
+-	n7	435	6	ok	-	967bf21825cb7c6b	
+-	n7	435	7	ok	-	4f687020cbbc4c33	
+-	n7	436	0	ok	-	2bf8bb51ae76b280	
+-	n7	436	1	ok	-	3c73af0770f2fe95	
+-	n7	436	2	ok	-	7f975440ea1ba007	
+-	n7	436	3	ok	-	48f9ba3b71fe6b3d	
+-	n7	436	4	ok	-	06352d7051b27cbc	
+-	n7	437	0	ok	-	a7f298656906532c	
+-	n7	437	1	ok	-	5b35b5cae58614ad	
+-	n7	437	2	ok	-	e0265acfeb536f82	
+-	n7	437	3	ok	-	784bc49ce038ced5	
+-	n7	437	4	ok	-	c8222e344782d33a	
+-	n7	437	5	ok	-	2fd5543d6d60323b	
+-	n7	438	0	E_BELOW_MIN_ANGLE	-	d6111c85eba5bad8	a corner below minFaceAngle at (2420, 412)–(479, 3488)
+-	n7	439	0	ok	-	206ce857b29b5901	
+-	n7	439	1	ok	-	6f3f51a61c9044fa	
+-	n7	439	2	ok	-	b7461c9440529ec9	
+-	n7	439	3	ok	-	b54f5988586c6df7	
+-	n7	439	4	E_KEPT	-	86259865420f5b54	a chain vertex inside a finer face at (2571, 389) (kept content)
+-	n7	439	5	ok	-	7a5075d529597175	
+-	n7	440	0	ok	-	e1f3ad94fba47b85	
+-	n7	440	1	ok	-	0374fb708f4628dd	
+-	n7	440	2	ok	-	38849ee182d50ea5	
+-	n7	440	3	E_BELOW_MIN_EDGE	-	b20b1d0cf7f798d0	wedge routing would move it more than attractCm (236.0 cm)
+-	n7	440	4	ok	-	56ec2a6379280949	
+-	n7	440	5	ok	-	ae0093b5e7d18ce1	
+-	n7	440	6	E_BELOW_MIN_EDGE	-	275b65a43e36e8e0	wedge routing would move it more than attractCm (102.2 cm)
+-	n7	441	0	ok	-	7f8236edbf0a741a	
+-	n7	441	1	ok	-	50dd7c377facab8a	
+-	n7	441	2	E_KEPT	-	16c3c5c5ba5166b2	a chain vertex within attractCm of a finer vertex at (240, 2362) (kept content)
+-	n7	441	3	ok	-	b467f89f7e6dd8cc	
+-	n7	441	4	ok	-	e8f43dc8d1423980	
+-	n7	442	0	ok	-	15cc97156540b10d	
+-	n7	442	1	E_BELOW_MIN_ANGLE	-	80ee9aebb1048995	a corner below minFaceAngle at (1450, 1736)–(2769, 2759)
+-	n7	442	2	E_BELOW_MIN_ANGLE	-	0ac6dbd8f020f369	a corner below minFaceAngle at (2756, 2783)–(3737, 978)
+-	n7	442	3	ok	-	a00012fa6992b455	
+-	n7	442	4	ok	-	390a6979380ad379	
+-	n7	442	5	E_BELOW_MIN_EDGE	-	47014b6c137b3429	fewer than two distinct points after decimation
+-	n7	442	6	ok	-	6fa49b6fc2f8e565	
+-	n7	442	7	E_BELOW_MIN_EDGE	-	f8c80681c8c69c37	wedge routing would move it more than attractCm (44.6 cm)
+-	n7	443	0	ok	-	2607ce95337c1b0d	
+-	n7	443	1	ok	-	5ee190527f4d2488	
+-	n7	443	2	E_KEPT	-	84ff4b1bd0b3aae2	a chain vertex inside a finer face at (1325, 1440) (kept content)
+-	n7	443	3	ok	-	944c78aed67c304c	
+-	n7	443	4	ok	-	a5bda0814926b22b	
+-	n7	443	5	ok	-	3523168b2eb67232	
+-	n7	443	6	ok	-	2ce1c7056cca039b	
+-	n7	444	0	ok	-	d8ed42917ef46015	
+-	n7	445	0	ok	-	8806f0b636e63ab7	
+-	n7	446	0	ok	-	027d88388adc950d	
+-	n7	446	1	ok	-	11bd87d35c9dcf5b	
+-	n7	446	2	ok	-	367d21ff295342c7	
+-	n7	446	3	ok	-	30938c6682a3370f	
+-	n7	446	4	ok	-	68cbb2b83fc2e3d3	
+-	n7	446	5	ok	-	682755765bc8b567	
+-	n7	447	0	E_BELOW_MIN_ANGLE	-	757c0df06e488746	a corner below minFaceAngle at (385, 3287)–(3002, 1110)
+-	n7	447	1	ok	-	d633da4639d84a76	
+-	n7	447	2	ok	-	4118a060b852a881	
+-	n7	447	3	ok	-	7998978a7f63e309	
+-	n7	447	4	ok	-	51732ce8b034fdc6	
+-	n7	447	5	ok	-	79e953f5de941881	
+-	n7	447	6	ok	-	24c06b3ef171893c	
+-	n7	448	0	E_BELOW_MIN_EDGE	-	1210c397e419a300	wedge routing would move it more than attractCm (55.0 cm)
+-	n7	448	1	ok	-	f41617a94ea445c5	
+-	n7	448	2	ok	-	ec2934c119b67ea7	
+-	n7	449	0	ok	-	39878f96491a1e1b	
+-	n7	449	1	ok	-	5e798edab0642a5a	
+-	n7	449	2	ok	-	c52d75898343410f	
+-	n7	449	3	ok	-	92c2ea2292c20f60	
+-	n7	449	4	ok	-	065e8fecdbf68ff9	
+-	n7	450	0	ok	-	56e19667ea05bcb5	
+-	n7	450	1	ok	-	51744ac3e234cd3b	
+-	n7	451	0	ok	-	7c45da8b84120e8c	
+-	n7	451	1	ok	-	f0e9a5665afc815c	
+-	n7	452	0	ok	-	60bce4dcdeaf07de	
+-	n7	453	0	ok	-	4ed8b4aa663d2e42	
+-	n7	453	1	ok	-	910ea451fb804568	
+-	n7	453	2	ok	-	e5bf04bd01f96f1b	
+-	n7	454	0	ok	-	b561b9cc7db2cd0d	
+-	n7	454	1	ok	-	ee3d5e9821f6196c	
+-	n7	454	2	ok	-	03097160a1db86af	
+-	n7	454	3	ok	-	65482ce4e8f7feb3	
+-	n7	455	0	ok	-	76e3a8dc7cd856d4	
+-	n7	455	1	ok	-	69e1fa5362e4dd98	
+-	n7	456	0	ok	-	0fb9fcf5f2b48b92	
+-	n7	456	1	ok	-	da3540e739a38ed3	
+-	n7	456	2	ok	-	629a9ae2082ecc94	
+-	n7	456	3	ok	-	94585f1f9a6ba52a	
+-	n7	456	4	E_KEPT	-	f9f01e03512b1901	a chain vertex inside a finer face at (944, 2479) (kept content)
+-	n7	456	5	E_KEPT	-	edf2eed9757a6719	a chain vertex inside a finer face at (2469, 3758) (kept content)
+-	n7	457	0	ok	-	ba0802200dcef573	
+-	n7	457	1	ok	-	29b0af3cc14bf434	
+-	n7	457	2	E_KEPT	-	cbf6aee423bca1d7	a chain vertex inside a finer face at (1445, 2076) (kept content)
+-	n7	457	3	E_KEPT	-	93ee082e76e5522a	a chain vertex inside a finer face at (3002, 2631) (kept content)
+-	n7	458	0	ok	-	bb4182f89ea1ba28	
+-	n7	458	1	ok	-	7be36099ca6cc1ca	
+-	n7	458	2	E_KEPT	-	a215aa04a0e5c050	a chain vertex inside a finer face at (3219, 3908) (kept content)
+-	n7	458	3	ok	-	de5557192b070825	
+-	n7	459	0	ok	-	882d8d6c577b41ac	
+-	n7	459	1	ok	-	95eb4f153e072b65	
+-	n7	459	2	ok	-	d16ece9f80e02e4f	
+-	n7	460	0	ok	-	e14627960a115599	
+-	n7	460	1	E_BELOW_MIN_EDGE	-	958a0f2ff38d80e4	wedge routing would move it more than attractCm (56.0 cm)
+-	n7	460	2	E_BELOW_MIN_ANGLE	-	5cfa15b6f03bbaa4	a corner below minFaceAngle at (887, 3072)–(1838, 1146)
+-	n7	460	3	ok	-	714157143c781cd3	
+-	n7	460	4	ok	-	91b3dd2eb90159a0	
+-	n7	461	0	ok	-	7c43b1e6a3d58a87	
+-	n7	461	1	ok	-	ce4d60d0ecf2de36	
+-	n7	461	2	ok	-	d16fde2ad7d4f2af	
+-	n7	461	3	ok	-	91312ef64ed2c6e6	
+-	n7	461	4	E_KEPT	-	4881e215a3c466d3	a chain vertex inside a finer face at (3970, 1797) (kept content)
+-	n7	461	5	E_KEPT	-	292389d887ac0cd4	a chain vertex inside a finer face at (948, 2496) (kept content)
+-	n7	462	0	ok	-	78ec2ec1fc92f486	
+-	n7	462	1	ok	-	bad9216fba98f5fd	
+-	n7	463	0	ok	-	d6170a8415d40585	
+-	n7	463	1	ok	-	77a26bf5afd1f561	
+-	n7	463	2	ok	-	5d5a61a1a734c4e7	
+-	n7	463	3	ok	-	4ce72a1a8ef949d1	
+-	n7	463	4	ok	-	0c640955ab489f56	
+-	n7	463	5	E_KEPT	-	30ce6d570ebf8385	a chain vertex inside a finer face at (1430, 2143) (kept content)
+-	n7	463	6	ok	-	9634e93fdebce642	
+-	n7	464	0	ok	-	06fd3544c4e79b62	
+-	n7	465	0	ok	-	2fcb8882d1203e51	
+-	n7	465	1	ok	-	8db780b8bea24a1e	
+-	n7	466	0	ok	-	5fb380599177b391	
+-	n7	466	1	ok	-	1f9657c28535bb8c	
+-	n7	466	2	ok	-	502367156b5a6d34	
+-	n7	466	3	ok	-	815e08ee2efce01e	
+-	n7	466	4	ok	-	ea9ed04726e0c797	
+-	n7	466	5	ok	-	b135cc9f40fbc39a	
+-	n7	466	6	ok	-	462c62c2c8a83c17	
+-	n7	466	7	ok	-	cb0e54b7fd200de4	
+-	n7	467	0	ok	-	351aee1143cffd23	
+-	n7	467	1	ok	-	eb321be07df8aff7	
+-	n7	467	2	ok	-	d25ce8c4687cac86	
+-	n7	468	0	ok	-	435a9cbcf336f58e	
+-	n7	468	1	ok	-	0bbb9ce65ddc3885	
+-	n7	468	2	ok	-	a753e7d3ba4ef05c	
+-	n7	468	3	ok	-	5f6e59470e98fed8	
+-	n7	468	4	ok	-	7fa81d17122bfec7	
+-	n7	468	5	ok	-	4c01b257b893f451	
+-	n7	468	6	E_BELOW_MIN_EDGE	-	f63d9c73045c9f1e	wedge routing would move it more than attractCm (132.2 cm)
+-	n7	469	0	ok	-	18cde2b242ea1c05	
+-	n7	469	1	ok	-	e55e29ee1edf1888	
+-	n7	469	2	ok	-	b57fab91af1223c0	
+-	n7	469	3	ok	-	0625cee8e4785502	
+-	n7	469	4	ok	-	81f6b284768e9f21	
+-	n7	469	5	ok	-	bfd5fe1f676374ed	
+-	n7	469	6	ok	-	0b70599e91659e29	
+-	n7	470	0	ok	-	857c1a1c523f3b96	
+-	n7	470	1	ok	-	e0279b8c074aa8c4	
+-	n7	470	2	ok	-	5fc20a1f30e88fd9	
+-	n7	470	3	ok	-	b0bc6f4dfe646c5f	
+-	n7	470	4	E_BELOW_MIN_EDGE	-	33945c4b94ffeb99	wedge routing would move it more than attractCm (74.1 cm)
+-	n7	470	5	ok	-	87e30b754b423a3f	
+-	n7	470	6	ok	-	072ea3c5a43b354a	
+-	n7	471	0	ok	-	76d36920b713c6e2	
+-	n7	471	1	ok	-	cce226bf128e838f	
+-	n7	472	0	ok	-	f0c71c517f9d719f	
+-	n7	472	1	ok	-	c48fb48f04fe293c	
+-	n7	472	2	ok	-	e641fa3bb0187de6	
+-	n7	472	3	E_BELOW_MIN_ANGLE	-	95349845e898e8f6	a corner below minFaceAngle at (656, 79)–(987, 30)
+-	n7	472	4	ok	-	779d2bbaaa27a81f	
+-	n7	472	5	ok	-	a28f3a2c8070a49a	
+-	n7	473	0	ok	-	dec98aee1be76195	
+-	n7	473	1	ok	-	c911ca134b1354f4	
+-	n7	474	0	E_BELOW_MIN_EDGE	-	aba7ba1a34ef043b	fewer than two distinct points after decimation
+-	n7	474	1	ok	-	996de17199adf97b	
+-	n7	475	0	ok	-	0a606ffcccc18983	
+-	n7	475	1	ok	-	49236064d4728de7	
+-	n7	475	2	E_BELOW_MIN_EDGE	-	b2168aa02660c2dd	wedge routing would move it more than attractCm (130.9 cm)
+-	n7	475	3	ok	-	25d10872c4d5c7c1	
+-	n7	476	0	ok	-	3558a1387bf2ac20	
+-	n7	476	1	ok	-	dd69cb0f91c0e448	
+-	n7	476	2	ok	-	a4b6cf07d18a03c7	
+-	n7	476	3	ok	-	86da0a133742beb3	
+-	n7	477	0	ok	-	92cbf7718b941f71	
+-	n7	477	1	ok	-	b2145c2c6c7ca371	
+-	n7	477	2	ok	-	c008e8d804232c18	
+-	n7	477	3	ok	-	3b5dda0cac8ecc74	
+-	n7	477	4	ok	-	c3b0a9e767c20826	
+-	n7	478	0	ok	-	5194f6c2e0a12c2c	
+-	n7	479	0	ok	-	9ba6e10da8627713	
+-	n7	479	1	ok	-	54647c8c92250320	
+-	n7	479	2	ok	-	71fa9672ac6d7297	
+-	n7	479	3	E_BELOW_MIN_EDGE	-	7f0dc1522c6d92cd	wedge routing would move it more than attractCm (51.0 cm)
+-	n7	479	4	ok	-	adf7bf9852db7b90	
+-	n7	479	5	ok	-	dd0c2395c4793ca3	
+-	n7	479	6	E_BELOW_MIN_EDGE	-	061b588738e1ccf5	wedge routing would move it more than attractCm (123.0 cm)
+-	n7	480	0	ok	-	ae1252933fd85bfb	
+-	n7	480	1	ok	-	2cb07657a80f5047	
+-	n7	480	2	ok	-	d71bdaeba2a42dd7	
+-	n7	480	3	ok	-	f404d999cf065828	
+-	n7	480	4	ok	-	d91ba629e0a61b0e	
+-	n7	480	5	E_BELOW_MIN_EDGE	-	557601086be7bdd6	wedge routing would move it more than attractCm (47.2 cm)
+-	n7	480	6	ok	-	9aad3579f5b93b54	
+-	n7	481	0	ok	-	d0d5dcba0dcb8727	
+-	n7	481	1	ok	-	9bcb33fb10e0567c	
+-	n7	481	2	ok	-	012ef3bae932dd95	
+-	n7	481	3	ok	-	e26fd8431e5cac87	
+-	n7	481	4	ok	-	f8e7f9c483567cb7	
+-	n7	481	5	ok	-	efe21e5695c08880	
+-	n7	481	6	ok	-	4ebd106cb249678a	
+-	n7	482	0	ok	-	bf515105fbdd51a8	
+-	n7	482	1	ok	-	d1855a85cb0354d9	
+-	n7	482	2	ok	-	cf2b091042d4b9a2	
+-	n7	482	3	ok	-	1ec0bf29a4615461	
+-	n7	482	4	ok	-	268a2dadb00ace12	
+-	n7	482	5	E_KEPT	-	9818933b5ce97b21	a chain vertex inside a finer face at (2593, 2693) (kept content)
+-	n7	483	0	ok	-	bb4b16b5802ab64e	
+-	n7	483	1	ok	-	f5739c242bd3d155	
+-	n7	483	2	ok	-	1e7e119d5ae08662	
+-	n7	483	3	ok	-	b4b6867d74b0d57a	
+-	n7	484	0	ok	-	cfbbedebd100284e	
+-	n7	484	1	ok	-	1536d414647d21f1	
+-	n7	484	2	ok	-	85f4f1af53ad977d	
+-	n7	484	3	ok	-	ddfbc931bc8907f4	
+-	n7	485	0	ok	-	a78e5d82ac5bf1ff	
+-	n7	486	0	ok	-	9c7bc38ee60e3f3f	
+-	n7	487	0	ok	-	17f2f53fc0c4549f	
+-	n7	487	1	ok	-	4eaaa3bb28a4266f	
+-	n7	487	2	ok	-	6e1eb28984e0c7ba	
+-	n7	487	3	E_DEGENERATE	-	91961fc848d4357c	empty
+-	n7	487	4	ok	-	4ddd5747458a8759	
+-	n7	487	5	ok	-	6e1d5e5a1eb81a44	
+-	n7	487	6	ok	-	ecac1d6b35f16c1a	
+-	n7	488	0	ok	-	60d943bf241d2ea9	
+-	n7	488	1	ok	-	77e5096d22006ab5	
+-	n7	488	2	E_KEPT	-	eb88c1b7c988d227	a chain vertex inside a finer face at (87, 457) (kept content)
+-	n7	488	3	E_KEPT	-	bfca640985ca16a0	a chain vertex inside a finer face at (30, 3637) (kept content)
+-	n7	488	4	E_KEPT	-	168aed699b60f472	a chain vertex inside a finer face at (1177, 2504) (kept content)
+-	n7	488	5	E_KEPT	-	16afe06a791b0469	a chain vertex inside a finer face at (3432, 1408) (kept content)
+-	n7	488	6	ok	-	7d36814ff8d7420b	
+-	n7	488	7	E_KEPT	-	efdf7d1f1df7d4d3	a chain vertex inside a finer face at (2554, 914) (kept content)
+-	n7	489	0	ok	-	19d7b97d64d5bdb7	
+-	n7	490	0	ok	-	9ba674717c971d00	
+-	n7	490	1	ok	-	2c437e1113c278a1	
+-	n7	490	2	ok	-	230e4627635cc2b3	
+-	n7	490	3	E_BELOW_MIN_ANGLE	-	82cdd65815dae483	a corner below minFaceAngle at (3564, 452)–(3736, 34)
+-	n7	490	4	ok	-	45b570968105278b	
+-	n7	490	5	ok	-	16f0d124d91f10d9	
+-	n7	491	0	ok	-	33cc72f7ae9cbe6f	
+-	n7	491	1	ok	-	72d3316d5b4dd243	
+-	n7	491	2	ok	-	b56d0b14f7e9b0c4	
+-	n7	491	3	ok	-	e57068256c1e13b9	
+-	n7	492	0	ok	-	9b79b9a9f2f1dea8	
+-	n7	492	1	ok	-	212f63ef521838b8	
+-	n7	492	2	ok	-	8af5cf55cdb2ab2d	
+-	n7	493	0	ok	-	046254edbba63e01	
+-	n7	493	1	ok	-	260d3ee1ce0f2f09	
+-	n7	494	0	ok	-	6630c7fc78920094	
+-	n7	494	1	ok	-	8a5468a62cd2779a	
+-	n7	494	2	ok	-	533c92af43d48c39	
+-	n7	494	3	ok	-	c60c7ead59b67f13	
+-	n7	494	4	ok	-	7558aaeaf9297e15	
+-	n7	495	0	ok	-	183f2b386755748d	
+-	n7	496	0	ok	-	bc61ea2e0adabe7d	
+-	n7	496	1	ok	-	d223f37f42b1f75c	
+-	n7	496	2	E_KEPT	-	5cb8ae2e914259af	a chain vertex within attractCm of a finer vertex at (1677, 3585) (kept content)
+-	n7	496	3	E_KEPT	-	1724838fba990938	a chain vertex inside a finer face at (2369, 30) (kept content)
+-	n7	496	4	E_KEPT	-	1993c2e3dc243831	a chain vertex inside a finer face at (3925, 831) (kept content)
+-	n7	497	0	ok	-	b903e8e7076b1381	
+-	n7	497	1	ok	-	da4fd027170a76ef	
+-	n7	497	2	ok	-	834a7d97aaec9731	
+-	n7	497	3	ok	-	fd944d6adba2b8ce	
+-	n7	497	4	ok	-	76f29508ab0953fc	
+-	n7	498	0	ok	-	73c663540fb94b35	
+-	n7	498	1	ok	-	5125a6c73313b4d3	
+-	n7	498	2	ok	-	1f48b8e03cdfbd5a	
+-	n7	499	0	ok	-	f7e1fb39d42d13ae	
+-	n7	499	1	ok	-	914ff1cdb17dc571	
+-	n7	500	0	ok	-	76e921f69285b9da	
+-	n7	500	1	ok	-	a7898bb0681f97cc	
+-	n7	501	0	ok	-	0cd29e92ed79e428	
+-	n7	501	1	ok	-	88c0be722573cd01	
+-	n7	501	2	ok	-	7867fe2585007633	
+-	n7	501	3	ok	-	d8f213b8987366d6	
+-	n7	501	4	ok	-	59b1d05fb52012b6	
+-	n7	501	5	E_BELOW_MIN_EDGE	-	ac6767b60ba9f597	wedge routing would move it more than attractCm (26.8 cm)
+-	n7	502	0	ok	-	c72ce01907933137	
+-	n7	502	1	ok	-	dd9f2d381e2be1a3	
+-	n7	502	2	ok	-	98bc413bdf21256c	
+-	n7	503	0	ok	-	f2e12d3312063e0b	
+-	n7	503	1	ok	-	17938ce602c206cf	
+-	n7	503	2	ok	-	85dd81ba091149c0	
+-	n7	503	3	ok	-	6bff4e9e5d639fc8	
+-	n7	503	4	ok	-	7f05156d9a4c77d0	
+-	n7	503	5	E_KEPT	-	6ff3aca916059d4b	a chain vertex inside a finer face at (3433, 2990) (kept content)
+-	n7	503	6	ok	-	51bec8d032c677d3	
+-	n7	503	7	ok	-	87eb4f4e0c861bd6	
+-	n7	504	0	ok	-	4ac1b095c4dc58f0	
+-	n7	504	1	ok	-	bbab94a290a89766	
+-	n7	505	0	ok	-	7c0446b8f130db4c	
+-	n7	505	1	ok	-	1d79a097d33d9780	
+-	n7	506	0	ok	-	d925783103f94745	
+-	n7	506	1	ok	-	c19f4d15e97385f2	
+-	n7	506	2	ok	-	0a6a3af7d2d84f1b	
+-	n7	506	3	E_BELOW_MIN_ANGLE	-	6bb844609f2ef33f	a corner below minFaceAngle at (505, 104)–(1518, 30)
+-	n7	506	4	ok	-	1dcc502cb8d82862	
+-	n7	506	5	ok	-	ea8cd6ea499bc65b	
+-	n7	506	6	ok	-	e8a3789726aba5c3	
+-	n7	506	7	ok	-	657d3e005a9db5da	
+-	n7	507	0	ok	-	223cb7d313d4b1c6	
+-	n7	507	1	E_BELOW_MIN_EDGE	-	46a3c7c50c9ffdb0	wedge routing would move it more than attractCm (39.0 cm)
+-	n7	507	2	ok	-	d0800e120b04fd20	
+-	n7	507	3	ok	-	45de6755615cc60e	
+-	n7	508	0	ok	-	b4ef6dc36412feee	
+-	n7	508	1	E_BELOW_MIN_EDGE	-	803ae02c73b4ceab	wedge routing would move it more than attractCm (331.5 cm)
+-	n7	508	2	ok	-	21dd5c554266554f	
+-	n7	508	3	ok	-	ae7da657f63b9c2c	
+-	n7	508	4	ok	-	1e29fdc61bd1c088	
+-	n7	508	5	ok	-	a89897b83a3a58fc	
+-	n7	508	6	ok	-	389f252aa81ba40a	
+-	n7	508	7	ok	-	21d4333cfb59b679	
+-	n7	509	0	ok	-	8c2d4df457d6e85e	
+-	n7	509	1	ok	-	2ce4cde02c900d39	
+-	n7	510	0	ok	-	00ede133089150c4	
+-	n7	510	1	ok	-	dc88b740da27e3a9	
+-	n7	510	2	ok	-	fafcacad54d3d8fb	
+-	n7	510	3	ok	-	b7f0bab49eb21763	
+-	n7	510	4	ok	-	dc9bab3e1e649827	
+-	n7	510	5	ok	-	207b539209a305b2	
+-	n7	510	6	ok	-	0775cc9f1db3c0a3	
+-	n7	510	7	ok	-	4a244db56fe35bcf	
+-	n7	511	0	ok	-	69484745e4df2dc2	
+-	n7	511	1	ok	-	cffb0e9f5ea8bda3	
+-	n7	511	2	ok	-	e3edf30c7f2fc506	
+-	n7	511	3	ok	-	7576a061b1305d18	
+-	n7	511	4	ok	-	0fd528bcb33fc051	
+-	n7	512	0	ok	-	59c982f199f46094	
+-	n7	512	1	ok	-	a931b5201a1b9f8c	
+-	n7	512	2	E_KEPT	-	13cb75420feb1bb3	a chain vertex inside a finer face at (1956, 1361) (kept content)
+-	n7	512	3	ok	-	e23754d58845af69	
+-	n7	512	4	ok	-	e523ba40e46ac586	
+-	n7	512	5	ok	-	620f0829774cfe2e	
+-	n7	513	0	ok	-	feef98f5c64c9cf0	
+-	n7	513	1	ok	-	754ce9992c338da7	
+-	n7	513	2	ok	-	d4bad97c58867332	
+-	n7	513	3	ok	-	5f3f638b33289178	
+-	n7	514	0	ok	-	30d953ff9f580192	
+-	n7	514	1	ok	-	4e826b20dcdb4a56	
+-	n7	514	2	ok	-	e10a8368b0984032	
+-	n7	515	0	ok	-	3ebf98cb242f27cc	
+-	n7	515	1	ok	-	8069934ff2eb013f	
+-	n7	515	2	E_KEPT	-	0d783dd2f976b695	a chain vertex inside a finer face at (3282, 3360) (kept content)
+-	n7	515	3	E_BELOW_MIN_ANGLE	-	acd30b4ae24526e9	a corner below minFaceAngle at (795, 2959)–(917, 2068)
+-	n7	515	4	ok	-	15fe471b6eff8d70	
+-	n7	515	5	ok	-	5ccee8d8cf65bfa4	
+-	n7	515	6	ok	-	0cabb04b1f588a88	
+-	n7	515	7	ok	-	0b0805fc82d46e3f	
+-	n7	516	0	ok	-	dd68a11cba5f921c	
+-	n7	516	1	ok	-	d2f1f8909177c289	
+-	n7	516	2	ok	-	6d9fa277a4437fbe	
+-	n7	517	0	ok	-	36379f96658e76c2	
+-	n7	518	0	ok	-	3cd496a162bdf2a8	
+-	n7	518	1	ok	-	925375c337fb81f0	
+-	n7	518	2	E_BELOW_MIN_EDGE	-	17fef2abbda2c138	wedge routing would move it more than attractCm (163.8 cm)
+-	n7	518	3	ok	-	269cc3fecc19c15a	
+-	n7	518	4	E_BELOW_MIN_EDGE	-	1aaa5a53281b4f3e	fewer than two distinct points after decimation
+-	n7	518	5	ok	-	beab690b2a47572a	
+-	n7	518	6	ok	-	504230ead28af49e	
+-	n7	519	0	ok	-	7c660368df111112	
+-	n7	519	1	ok	-	d9b358bff75808dd	
+-	n7	519	2	ok	-	8bd72f7e2a367f14	
+-	n7	519	3	ok	-	1912fbfe0053c5d5	
+-	n7	519	4	ok	-	251694af8fa6e239	
+-	n7	519	5	ok	-	382fa1b9d0db7d17	
+-	n7	519	6	E_KEPT	-	ae85f7e4eab2b378	a chain vertex inside a finer face at (3234, 948) (kept content)
+-	n7	519	7	E_KEPT	-	efc7a1b60d361558	a chain vertex inside a finer face at (92, 2702) (kept content)
+-	n7	520	0	ok	-	a55a2e35b084007e	
+-	n7	521	0	ok	-	5af6d37139799ab7	
+-	n7	521	1	ok	-	85a008fdbb8d84e0	
+-	n7	521	2	ok	-	740044743733e4f8	
+-	n7	521	3	ok	-	c6aa9396bbcf1ec9	
+-	n7	521	4	ok	-	2ffb8399a3c6881a	
+-	n7	521	5	ok	-	96c70dafa21ec52f	
+-	n7	522	0	ok	-	af8de42a0a7e1c1b	
+-	n7	522	1	ok	-	5046f2ce5e0ea9e5	
+-	n7	522	2	ok	-	bae860551b659276	
+-	n7	522	3	ok	-	caa27117d66e4760	
+-	n7	522	4	ok	-	58f3c86a5bad39cc	
+-	n7	522	5	E_BELOW_MIN_EDGE	-	e112482085ef5919	wedge routing would move it more than attractCm (37.8 cm)
+-	n7	522	6	ok	-	d8df6c016a1fed45	
+-	n7	523	0	ok	-	cb39de988844a743	
+-	n7	523	1	ok	-	42df7208175255ab	
+-	n7	523	2	ok	-	07286b84f5cc2f95	
+-	n7	523	3	ok	-	61efa3324e6bfe3f	
+-	n7	523	4	ok	-	698c1c692baa9fa9	
+-	n7	523	5	ok	-	58cdd36fa1a6c304	
+-	n7	523	6	ok	-	5d3bf2aac3d9dc1a	
+-	n7	524	0	ok	-	124ced6ef9596259	
+-	n7	524	1	ok	-	da6f3b47e39042b3	
+-	n7	524	2	ok	-	a1db12c765ad889d	
+-	n7	524	3	E_KEPT	-	80aab343e51c98ce	a chain vertex within attractCm of a finer vertex at (1291, 1657) (kept content)
+-	n7	524	4	ok	-	cb2deb01ddabd44e	
+-	n7	524	5	ok	-	b8a8302dd753e712	
+-	n7	524	6	ok	-	f1ceeeba56f53d62	
+-	n7	525	0	ok	-	46384fe684a3584d	
+-	n7	525	1	ok	-	2dff749797d02e75	
+-	n7	525	2	ok	-	aaadee017286af9b	
+-	n7	525	3	ok	-	918920d04f85d9cc	
+-	n7	525	4	ok	-	1ff7de83a60066ef	
+-	n7	526	0	ok	-	a5978ebdc49834a0	
+-	n7	526	1	ok	-	112e46a25269a244	
+-	n7	527	0	ok	-	a5a712bf58e38b77	
+-	n7	527	1	ok	-	06d72ae8f5abc4de	
+-	n7	527	2	E_KEPT	-	7fc954c097ac3074	a chain vertex inside a finer face at (2760, 2325) (kept content)
+-	n7	527	3	E_KEPT	-	b29e43271cd31ff3	a chain vertex inside a finer face at (30, 2237) (kept content)
+-	n7	528	0	ok	-	ccf5828ca0e5f64e	
+-	n7	528	1	ok	-	c4cd93c7656fbc5e	
+-	n7	529	0	ok	-	0874cf88ee010a24	
+-	n7	529	1	ok	-	6b829cb8b966f13b	
+-	n7	530	0	ok	-	76c8c73d10e5fe7a	
+-	n7	530	1	ok	-	330ee8042ea3b86c	
+-	n7	531	0	ok	-	d3e0a6bdce20f1d1	
+-	n7	531	1	ok	-	6e01cde4dc73faa8	
+-	n7	531	2	ok	-	3e49f96e41c65d43	
+-	n7	532	0	ok	-	fe9d095e77c23b65	
+-	n7	532	1	ok	-	acdb1233ad941a49	
+-	n7	532	2	ok	-	fb10d2bb0beb6dac	
+-	n7	532	3	ok	-	6780770c9e980c52	
+-	n7	532	4	ok	-	3a9ca9608696a789	
+-	n7	533	0	ok	-	1878bef84ed495bc	
+-	n7	533	1	ok	-	3d8fc5db9ff2feff	
+-	n7	533	2	ok	-	bf6e529246a5e007	
+-	n7	533	3	ok	-	23f0da7a5a047f01	
+-	n7	533	4	ok	-	7be0beb1768399ef	
+-	n7	533	5	ok	-	29bba6479c06b367	
+-	n7	534	0	ok	-	91d4cbcd96a03e01	
+-	n7	535	0	ok	-	99fa77dc6b207d68	
+-	n7	535	1	ok	-	eabfd2769da53c80	
+-	n7	535	2	ok	-	c4be6d457f329d7c	
+-	n7	536	0	ok	-	f2afb716b1795c6c	
+-	n7	536	1	ok	-	be519e11728743d8	
+-	n7	536	2	E_BELOW_MIN_ANGLE	-	7072f50bc129afdd	a corner below minFaceAngle at (3232, 1423)–(3644, 1608)
+-	n7	536	3	ok	-	aafc24edf2ba3a41	
+-	n7	536	4	ok	-	b32890de72224e91	
+-	n7	536	5	ok	-	91979c1efa0d2567	
+-	n7	537	0	ok	-	c172c45c5bb1f913	
+-	n7	537	1	ok	-	848cc666cbe13836	
+-	n7	538	0	ok	-	9b78684178866a33	
+-	n7	538	1	ok	-	8e5bd92049ab309c	
+-	n7	538	2	ok	-	f8722ca1eaeb01fb	
+-	n7	538	3	ok	-	d39a21ca56cbe9e9	
+-	n7	539	0	ok	-	ac28db50f69e1798	
+-	n7	539	1	ok	-	a131195acd50da45	
+-	n7	540	0	ok	-	acbad299cf7d07b7	
+-	n7	540	1	E_KEPT	-	22f0761674722c6b	a chain vertex inside a finer face at (2823, 2727) (kept content)
+-	n7	540	2	ok	-	62ced683ac6aad21	
+-	n7	540	3	ok	-	e611646beea6ec94	
+-	n7	540	4	ok	-	f58300480a6d5b95	
+-	n7	540	5	ok	-	db93ad4a6b8a3a3a	
+-	n7	540	6	ok	-	55a6f2b9b4d884ca	
+-	n7	541	0	ok	-	22d517dd7661a6be	
+-	n7	541	1	ok	-	bf863a4b43c169c5	
+-	n7	541	2	ok	-	42685a4dbb62e77a	
+-	n7	541	3	ok	-	8e051115f3c7df0c	
+-	n7	541	4	ok	-	841deb919b2b275e	
+-	n7	541	5	ok	-	b27ab9e49a0a1f8b	
+-	n7	542	0	ok	-	6d76b6d510796104	
+-	n7	542	1	ok	-	c2bbdf003d7fe6aa	
+-	n7	542	2	ok	-	fa93b5de6837bc1e	
+-	n7	542	3	ok	-	20a545f1714459e5	
+-	n7	542	4	ok	-	291df324f02b9f46	
+-	n7	542	5	ok	-	9e8ba9b2bc6ded37	
+-	n7	542	6	ok	-	365b18c8397b2165	
+-	n7	542	7	ok	-	2551009db70b28d6	
+-	n7	543	0	ok	-	7603fedfe9be22f3	
+-	n7	544	0	ok	-	9b694e1230ee0011	
+-	n7	544	1	ok	-	0a4af8a039d5881a	
+-	n7	544	2	ok	-	c08985dfdf1ef828	
+-	n7	544	3	ok	-	4b7630b6b92fe981	
+-	n7	544	4	E_BELOW_MIN_EDGE	-	35e4043b15fd0d36	wedge routing would move it more than attractCm (141.3 cm)
+-	n7	545	0	ok	-	d91914342f0310ac	
+-	n7	546	0	ok	-	592cf4cf25aca0b8	
+-	n7	546	1	ok	-	fa8b8580d86729d0	
+-	n7	546	2	ok	-	5e6b7e1a8efcb0a0	
+-	n7	546	3	ok	-	9108e8502bb47290	
+-	n7	547	0	ok	-	01fbf1dc6fe5e511	
+-	n7	547	1	ok	-	68989c6d799c65f2	
+-	n7	547	2	ok	-	c04ac9fe0c4ed4ac	
+-	n7	547	3	ok	-	14ca5a04c7bf7a5b	
+-	n7	547	4	E_KEPT	-	8d04d453ffa2ca47	a chain vertex within attractCm of a finer edge at (1805, 2379) (kept content)
+-	n7	548	0	ok	-	76a2561ff5ead085	
+-	n7	548	1	ok	-	3cf19d0a97a8ad0e	
+-	n7	548	2	ok	-	3730ac6f8c361724	
+-	n7	548	3	ok	-	f21b44469fc3e3ed	
+-	n7	549	0	ok	-	012c90a04020d0fb	
+-	n7	549	1	ok	-	f225bd1ec8674efd	
+-	n7	549	2	ok	-	4396e98be7c56d15	
+-	n7	549	3	ok	-	586762fbdfd0ff98	
+-	n7	549	4	ok	-	7e859a9753a33461	
+-	n7	549	5	ok	-	c963c925a4d98e81	
+-	n7	550	0	ok	-	dbcab8c1b49e7d73	
+-	n7	550	1	E_BELOW_MIN_ANGLE	-	55749845a998f76c	a corner below minFaceAngle at (3040, 1817)–(1979, 1315)
+-	n7	550	2	E_DEGENERATE	-	b33f30901fb7f6f6	empty
+-	n7	551	0	ok	-	1436065827c925db	
+-	n7	551	1	ok	-	291065f0a79cd0ed	
+-	n7	551	2	ok	-	647265bc1d9189b2	
+-	n7	551	3	ok	-	f9e31e7b76ee9686	
+-	n7	552	0	ok	-	ea66ffa540f345e7	
+-	n7	553	0	ok	-	8aa95e202c8f1ab7	
+-	n7	553	1	ok	-	d0761c43ea81cfe5	
+-	n7	553	2	ok	-	9c28612b46fced89	
+-	n7	553	3	ok	-	56a2f0868fcac547	
+-	n7	553	4	ok	-	866bbf7f4f1ddc77	
+-	n7	554	0	ok	-	7ce8ae801b0c7100	
+-	n7	554	1	ok	-	eb9b58994530eea4	
+-	n7	554	2	ok	-	1200b7e409553201	
+-	n7	555	0	ok	-	3f66516f08d33dde	
+-	n7	555	1	ok	-	6e59b4adc510887e	
+-	n7	555	2	ok	-	b8c04e7fc8b6c0f5	
+-	n7	555	3	ok	-	433e587a93316c56	
+-	n7	555	4	ok	-	30310cafb5ef7b2d	
+-	n7	556	0	ok	-	7ac8e2f8fe5293a0	
+-	n7	556	1	ok	-	20b5853cf2496735	
+-	n7	557	0	ok	-	07b3804980ccf89a	
+-	n7	558	0	ok	-	8ff3c933eb0d6023	
+-	n7	558	1	ok	-	53231f60962594a0	
+-	n7	558	2	ok	-	ccc45453e594ca56	
+-	n7	559	0	ok	-	c55622a1b621393e	
+-	n7	559	1	ok	-	8d8b516b8e49ac17	
+-	n7	559	2	ok	-	70cda7bcf9513ffa	
+-	n7	559	3	ok	-	ef697f469efd1f04	
+-	n7	559	4	ok	-	b5bb769abba0bb47	
+-	n7	559	5	E_BELOW_MIN_ANGLE	-	dffa7fac6d014e97	a corner below minFaceAngle at (3970, 3970)–(491, 811)
+-	n7	559	6	ok	-	a8f1dbc77974a85e	
+-	n7	559	7	ok	-	6ee7320b14a16fed	
+-	n7	560	0	ok	-	47bd89fec04b90b0	
+-	n7	560	1	ok	-	5b78149d3fa93f55	
+-	n7	560	2	ok	-	0ecdc30183900002	
+-	n7	561	0	ok	-	f9b14828c3a6d76f	
+-	n7	561	1	ok	-	4817267fb79f5309	
+-	n7	561	2	ok	-	86b365fb1f2c42b4	
+-	n7	561	3	ok	-	90b91dea16a968f4	
+-	n7	561	4	ok	-	4cb04a07d3594960	
+-	n7	561	5	ok	-	f080a3a16972f89c	
+-	n7	561	6	ok	-	a4703099d55a3fde	
+-	n7	562	0	ok	-	aef29bf927a88ebc	
+-	n7	562	1	ok	-	c2b01ed63fbc08c0	
+-	n7	562	2	ok	-	3c5283b2da0c44b1	
+-	n7	562	3	ok	-	3182b964cfd98225	
+-	n7	563	0	ok	-	1169e56e4b221b66	
+-	n7	563	1	ok	-	8782f0db1dadf676	
+-	n7	564	0	ok	-	22a00f471426e673	
+-	n7	564	1	ok	-	c5a41760abbc795c	
+-	n7	564	2	ok	-	7920a814835caa37	
+-	n7	564	3	E_KEPT	-	e3bfc21154802d38	a chain vertex inside a finer face at (1712, 1440) (kept content)
+-	n7	564	4	ok	-	89ae2f058c21922e	
+-	n7	565	0	ok	-	b230883ff0c86ba9	
+-	n7	565	1	E_KEPT	-	b969ed2b194216a2	a chain vertex inside a finer face at (72, 3751) (kept content)
+-	n7	565	2	E_KEPT	-	b6dbc108f4ce6d0f	a chain vertex inside a finer face at (30, 30) (kept content)
+-	n7	565	3	E_KEPT	-	5ec36c50a9b2223d	a chain vertex inside a finer face at (3936, 1827) (kept content)
+-	n7	565	4	E_KEPT	-	922cc799308ff2dc	a chain vertex inside a finer face at (659, 3950) (kept content)
+-	n7	565	5	E_KEPT	-	32b8fd16d6a56e73	a chain vertex inside a finer face at (3970, 3288) (kept content)
+-	n7	566	0	ok	-	28372f46acd32e71	
+-	n7	566	1	ok	-	f93aba30367c8cf3	
+-	n7	566	2	ok	-	177654785f9b973c	
+-	n7	566	3	ok	-	eca8558646b93130	
+-	n7	566	4	ok	-	088b75ce0bb7f131	
+-	n7	566	5	ok	-	87dde43ae9b92435	
+-	n7	566	6	ok	-	85dce4ea87aaaed3	
+-	n7	566	7	ok	-	f14a79ae5f8b9e74	
+-	n7	567	0	ok	-	9d0cb4edc03662da	
+-	n7	567	1	ok	-	9b11a7df7475b322	
+-	n7	568	0	ok	-	671328192e677416	
+-	n7	568	1	ok	-	1af3a96a619c222b	
+-	n7	568	2	ok	-	ba4570d68c0bf1e4	
+-	n7	569	0	ok	-	4c29880d6d515827	
+-	n7	569	1	ok	-	fde54676db548eba	
+-	n7	569	2	ok	-	8fc1a60fd7657b82	
+-	n7	569	3	E_KEPT	-	a5d3f496922e3cfa	a chain vertex inside a finer face at (3944, 3569) (kept content)
+-	n7	569	4	ok	-	7e0d3529e54a3bb9	
+-	n7	569	5	ok	-	5d35a4e0b7a03b1f	
+-	n7	569	6	ok	-	41c87cf86e2f8d8a	
+-	n7	569	7	ok	-	ebd3499bcdbdd83d	
+-	n7	570	0	ok	-	95167d824cb47d2d	
+-	n7	570	1	ok	-	322224c8624042a4	
+-	n7	570	2	ok	-	7d564d91e94f373a	
+-	n7	570	3	ok	-	e492b295497c30d8	
+-	n7	570	4	ok	-	b17a149791f92ed9	
+-	n7	570	5	ok	-	c32d62e61196632a	
+-	n7	571	0	ok	-	6ad9903c89b3fb19	
+-	n7	572	0	ok	-	967cd39e81200950	
+-	n7	573	0	ok	-	80cbc008b92f1fd5	
+-	n7	573	1	ok	-	aacec1d8d2baf98c	
+-	n7	573	2	ok	-	de0956fd6f991c37	
+-	n7	573	3	ok	-	f32cc7e7589db696	
+-	n7	573	4	ok	-	eecc7c74ff66dfc0	
+-	n7	573	5	ok	-	0f2f16aab730d236	
+-	n7	574	0	ok	-	a51c2f6faad68a3a	
+-	n7	574	1	ok	-	2c78dc09ff7fcb7a	
+-	n7	574	2	ok	-	cbfec163fe85a5e6	
+-	n7	574	3	ok	-	efeb08a5ffc14afd	
+-	n7	574	4	ok	-	6d57cad77ba76b8d	
+-	n7	575	0	ok	-	cd0d4d63eb227870	
+-	n7	576	0	ok	-	fbb021c6c47b6a5f	
+-	n7	576	1	ok	-	1523ee1d3fd7658a	
+-	n7	576	2	ok	-	e39d26b403f5eed7	
+-	n7	576	3	ok	-	82a6c1800eb34b4d	
+-	n7	576	4	ok	-	6af25f7e50f38842	
+-	n7	577	0	ok	-	1ac2ec7ebb9266ec	
+-	n7	577	1	ok	-	3e8df1b6cbdf4bbd	
+-	n7	577	2	ok	-	3b77fa6802f63334	
+-	n7	577	3	ok	-	7f673d3ebbac8eb0	
+-	n7	577	4	E_BELOW_MIN_ANGLE	-	e6c8592289d32ef2	a corner below minFaceAngle at (3970, 30)–(3153, 1612)
+-	n7	577	5	E_BELOW_MIN_ANGLE	-	a2cbe12367d970b2	a corner below minFaceAngle at (2733, 2545)–(2999, 3472)
+-	n7	577	6	ok	-	5426bf7832c14b71	
+-	n7	577	7	ok	-	8c5826d0a76ee04c	
+-	n7	578	0	ok	-	2a2e16f799da2de9	
+-	n7	578	1	ok	-	33633fbe24b50da4	
+-	n7	578	2	ok	-	15971462c735b08d	
+-	n7	578	3	ok	-	88ae407a5e5f62c4	
+-	n7	578	4	ok	-	e943ec9d836c9117	
+-	n7	579	0	ok	-	c61fe40815da5d9a	
+-	n7	579	1	ok	-	5173d6e153443c62	
+-	n7	579	2	ok	-	397c40238960285e	
+-	n7	579	3	ok	-	ae48991e196f521c	
+-	n7	579	4	ok	-	f44c9c4879dd5eb2	
+-	n7	579	5	ok	-	34d680534503dd0f	
+-	n7	579	6	E_DEGENERATE	-	82e03580a52b268b	empty
+-	n7	579	7	ok	-	164b92d66b009326	
+-	n7	580	0	ok	-	ec124ce75bb6c34c	
+-	n7	580	1	ok	-	6b01f9e4f64b9dae	
+-	n7	580	2	E_KEPT	-	cedbba491cc98819	a chain vertex within attractCm of a finer vertex at (2291, 3970) (kept content)
+-	n7	580	3	E_KEPT	-	745ca7f5b214b9b8	a chain vertex inside a finer face at (3970, 30) (kept content)
+-	n7	581	0	ok	-	ccca7007c1441368	
+-	n7	581	1	ok	-	b4c857f021579ecc	
+-	n7	581	2	ok	-	29134763c8ec35ba	
+-	n7	581	3	E_KEPT	-	ee4058966d6e99dd	a chain vertex inside a finer face at (1279, 1723) (kept content)
+-	n7	581	4	E_KEPT	-	847723a91923571b	a chain vertex inside a finer face at (30, 3970) (kept content)
+-	n7	581	5	ok	-	623e3e9b46fbefd8	
+-	n7	581	6	ok	-	c21aa39cf38c77ad	
+-	n7	581	7	ok	-	68250fee3559c73e	
+-	n7	582	0	ok	-	0dfc4acb0ae8c2ec	
+-	n7	583	0	ok	-	3c064686a2d10c66	
+-	n7	583	1	E_KEPT	-	049f16d576e8b392	a chain vertex within attractCm of a finer edge at (1791, 1817) (kept content)
+-	n7	584	0	ok	-	26ee6d2d65de7268	
+-	n7	584	1	ok	-	2eb55a5063fd4c21	
+-	n7	584	2	ok	-	ee5f90e10cbac761	
+-	n7	584	3	ok	-	3363fe0e3c046212	
+-	n7	584	4	ok	-	9f042a09339bd097	
+-	n7	584	5	ok	-	68b6926a2b957a46	
+-	n7	584	6	ok	-	e4cb06f72f919df2	
+-	n7	585	0	ok	-	13152d12ff0b1978	
+-	n7	585	1	E_KEPT	-	8575596748aa7e25	a chain vertex inside a finer face at (854, 30) (kept content)
+-	n7	585	2	E_KEPT	-	f8561cca7389074c	a chain vertex inside a finer face at (577, 81) (kept content)
+-	n7	585	3	ok	-	01bafa54742a217e	
+-	n7	585	4	E_BELOW_MIN_EDGE	-	df281d60f68932d8	fewer than two distinct points after decimation
+-	n7	586	0	ok	-	5a9d70880f62f6e3	
+-	n7	586	1	ok	-	c22d4341495ed150	
+-	n7	586	2	ok	-	aeb2101cf028c736	
+-	n7	586	3	ok	-	3e49e31b80e3e80f	
+-	n7	586	4	ok	-	3bfe14f8517497aa	
+-	n7	586	5	ok	-	42e8a27b5661b160	
+-	n7	586	6	ok	-	d62c5b74742d4dec	
+-	n7	587	0	ok	-	486c2c9bb574f465	
+-	n7	587	1	ok	-	f1d31ab84d21e8a1	
+-	n7	587	2	ok	-	7dc11eff4bfd6ce3	
+-	n7	587	3	ok	-	35a61920781fe51e	
+-	n7	587	4	ok	-	49ae0bd1ee80c781	
+-	n7	588	0	ok	-	6aba632e9da1b076	
+-	n7	589	0	ok	-	f15a4b3fbd079faa	
+-	n7	589	1	ok	-	bc9ae57978a99775	
+-	n7	589	2	ok	-	14633ad1d58a7822	
+-	n7	589	3	ok	-	a7489c59ee18d14f	
+-	n7	589	4	E_BELOW_MIN_ANGLE	-	78142753b7964436	a corner below minFaceAngle at (2085, 782)–(3085, 345)
+-	n7	590	0	ok	-	32039eabb1b9083b	
+-	n7	591	0	ok	-	0df3b7bfd1f14da6	
+-	n7	592	0	ok	-	f961695bb31ba183	
+-	n7	592	1	ok	-	4ee9340f72c4666a	
+-	n7	592	2	ok	-	45a25eed0f06d112	
+-	n7	592	3	ok	-	c6813194916cae12	
+-	n7	592	4	ok	-	47ecb25185f4644f	
+-	n7	592	5	ok	-	3a071195a5cbf805	
+-	n7	593	0	ok	-	976b2535fcb953cf	
+-	n7	593	1	ok	-	13ab68f31d0a0b4c	
+-	n7	593	2	ok	-	a7e3199daae54ece	
+-	n7	593	3	ok	-	44b8e56de7ead15e	
+-	n7	593	4	ok	-	2ed19d2cdf9e377c	
+-	n7	593	5	ok	-	ddad3d9e9fbc89b2	
+-	n7	593	6	ok	-	e7eb580a5fad529f	
+-	n7	594	0	ok	-	d7eab7951d8a4451	
+-	n7	594	1	ok	-	7d329f3b9113d904	
+-	n7	594	2	ok	-	1f812ef2815cf370	
+-	n7	594	3	ok	-	60b78687d7602865	
+-	n7	594	4	ok	-	ecbb1e2b93ad2b7f	
+-	n7	594	5	E_BELOW_MIN_EDGE	-	30c23de461c9132b	wedge routing would move it more than attractCm (135.1 cm)
+-	n7	594	6	ok	-	275637cb37dad23e	
+-	n7	595	0	ok	-	926318401822d2b7	
+-	n7	595	1	ok	-	cccf3dd6f57ad06c	
+-	n7	595	2	E_BELOW_MIN_EDGE	-	c9d35eac40cac632	wedge routing would move it more than attractCm (152.8 cm)
+-	n7	595	3	ok	-	0e5eb7f7b0450314	
+-	n7	595	4	ok	-	5ad4a3d792271eb3	
+-	n7	595	5	ok	-	5e8598bda623a57d	
+-	n7	596	0	ok	-	0228b616185eea0e	
+-	n7	596	1	ok	-	dae9261d4e830461	
+-	n7	597	0	ok	-	034978438e81b4a9	
+-	n7	597	1	ok	-	02cd69aeb13b5d2e	
+-	n7	597	2	ok	-	d67bbb2fba59f93e	
+-	n7	597	3	ok	-	e5393b6a719aeec9	
+-	n7	597	4	ok	-	866b52e00eaa5762	
+-	n7	597	5	ok	-	964ecf8c3f0c409d	
+-	n7	597	6	ok	-	5f6d630661909cfb	
+-	n7	597	7	ok	-	6fa93b149a931d26	
+-	n7	598	0	ok	-	29c025f67d1cd02e	
+-	n7	598	1	ok	-	3d5b1faf2157f303	
+-	n7	598	2	ok	-	e042ecff8b2deeac	
+-	n7	598	3	ok	-	78314b1efce67e3e	
+-	n7	598	4	ok	-	edcaa6e0553b603b	
+-	n7	598	5	ok	-	6b36f89f5db321aa	
+-	n7	598	6	ok	-	aa99dc09e50bf136	
+-	n7	598	7	ok	-	3bf31a63ed4a81cb	
+-	n7	599	0	ok	-	feef98f5c64c9cf0	
+-	n7	599	1	ok	-	82f76dc0dec13f6d	
+-	n7	599	2	ok	-	92b432f51ceb2457	

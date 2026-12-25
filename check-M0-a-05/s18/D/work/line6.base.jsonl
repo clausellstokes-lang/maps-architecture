@@ -1,0 +1,7 @@
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/lifecycle.test.ts","project":"kernel","judged":14,"group":2,"redOld":0,"redNew":0,"changed":0,"cases":[]}
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/q104.test.ts","project":"kernel","judged":1,"group":0,"redOld":0,"redNew":0,"changed":0,"cases":[]}
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/promote.test.ts","project":"kernel","judged":4,"group":0,"redOld":0,"redNew":0,"changed":0,"cases":[]}
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/register.test.ts","project":"kernel","judged":305,"group":0,"redOld":0,"redNew":0,"changed":0,"cases":[]}
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/router.test.ts","project":"kernel","judged":113,"group":3,"redOld":0,"redNew":0,"changed":0,"cases":[]}
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/fidelity.test.ts","project":"kernel","judged":58961,"group":6,"redOld":0,"redNew":0,"changed":0,"cases":[]}
+{"file":"/home/user/maps-scratch/waves/check-M0-a-05/s18/pbase/plat/packages/kernel/test/insert/step3-5/bfuzz.test.ts","project":"kernel","judged":70562,"group":1855,"redOld":0,"redNew":0,"changed":0,"cases":[]}

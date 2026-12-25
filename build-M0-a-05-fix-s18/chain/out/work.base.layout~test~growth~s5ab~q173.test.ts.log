@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 2052465474 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=2052465474 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/q173.test.ts (2 tests) 199844ms
+   ✓ Q173: the stage-2 trace refuses inside the enceinte on a clean handed boundary (REPORTED to M0-c-02) (2)
+     ✓ relief-60 default seed 118 (the wall chain branches at the ways' vertices beside two of its gates): the boundary handed clean, the trace's refusal verbatim 38656ms
+     ✓ relief-3000 default seed 32 (gate:7's vertex leaves the trace for the way's vertex 66 cm beside it): the boundary handed clean, the trace's refusal verbatim 161186ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  22:55:44
+   Duration  202.62s (tests 99%, transform 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~growth~s5ab~q173.test.ts.json

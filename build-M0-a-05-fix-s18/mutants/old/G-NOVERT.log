@@ -1,0 +1,285 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -806380755 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-806380755 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/gates.test.ts (23 tests | 7 failed) 6966ms
+   ❯ LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) (15)
+     × ladder: a fan of three rungs: flat-11 1034ms
+     × ladder: an end on a rung: trio-classC-capture 315ms
+     × landing: integrated-751 332ms
+     × landing: flat-16 548ms
+     × seats and vertices: flat-10 403ms
+     × the pass read again, gates first: -6203/mandatory/299/way:b0 822ms
+     × the pass read again, gates first: 7507/constructive/6368/way:0 212ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: a fan of three rungs: flat-11
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    {
+      "at": {
+-       "x": -49941,
++       "x": -49916,
+        "y": -70532,
+      },
+      "code": "W_PLACED",
+      "count": 4,
+    },
+@@ -15,12 +15,12 @@
+      "code": "W_ACUTE_CORNER",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": -49524,
+-       "y": -70864,
++       "x": -49941,
++       "y": -70532,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 1,
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > ladder: an end on a rung: trio-classC-capture
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,11 @@
+      "at": {
+        "x": 9637,
+        "y": -10510,
+      },
+      "code": "W_PLACED",
+-     "count": 5,
++     "count": 6,
+    },
+    {
+      "at": {
+        "x": 10953,
+        "y": -12836,
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: integrated-751
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": 57853,
+-       "y": 80850,
++       "x": 57835,
++       "y": 80832,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": 57875,
+-       "y": 80875,
++       "x": 57853,
++       "y": 80850,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 1,
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > landing: flat-16
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+-       "x": -73441,
++       "x": -73466,
+        "y": 29637,
+      },
+      "code": "W_PLACED",
+      "count": 2,
+    },
+    {
+      "at": {
+-       "x": -73905,
+-       "y": 29488,
++       "x": -73441,
++       "y": 29637,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 1,
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > seats and vertices: flat-10
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "at": {
+        "x": -79058,
+-       "y": 16583,
++       "y": 16608,
+      },
+      "code": "W_PLACED",
+      "count": 3,
+    },
+    {
+      "at": {
+-       "x": -78973,
+-       "y": 17005,
++       "x": -79058,
++       "y": 16583,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 1,
++     "count": 2,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: -6203/mandatory/299/way:b0
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(1) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,16 +3,16 @@
+      "at": {
+        "x": 3455,
+        "y": 87,
+      },
+      "code": "W_PLACED",
+-     "count": 20,
++     "count": 21,
+    },
+    {
+      "at": {
+        "x": 3367,
+        "y": 3641,
+      },
+      "code": "W_ACUTE_CORNER",
+-     "count": 3,
++     "count": 4,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |kernel| test/insert/step3-5/gates.test.ts > LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) > the pass read again, gates first: 7507/constructive/6368/way:0
+AssertionError: expected [ { code: 'W_PLACED', …(2) }, …(2) ] to deeply equal [ { code: 'W_PLACED', …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -19,16 +19,8 @@
+      "at": {
+        "x": 1811,
+        "y": 3336,
+      },
+      "code": "W_ATTRACTED",
+-     "count": 2,
+-   },
+-   {
+-     "at": {
+-       "x": 1953,
+-       "y": 3180,
+-     },
+-     "code": "W_STRETCH_SHARED",
+-     "count": 1,
++     "count": 3,
+    },
+  ]
+
+ ❯ test/insert/step3-5/gates.test.ts:34:26
+     32|       if (!r.ok) return;
+     33|       judge(p, last, r.value.placed);
+     34|       expect(r.warnings).toEqual(c.warnings);
+       |                          ^
+     35|       expect(r.value.placed.map((v) => [p.vertices.x[v], p.vertices.y[…
+     36|     }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 16 passed (23)
+   Start at  21:38:39
+   Duration  10.06s (tests 72%, transform 24%, import 4%, setup 1%)
+

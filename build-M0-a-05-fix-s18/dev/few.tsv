@@ -1,0 +1,3 @@
+-6203/mandatory/299/way:b0	S	mandatory	E_INVARIANT	YES	built, judged, no retrace; the fifth pass ends on a segment refused for the bound or a class rule
+7507/constructive/6368/way:0	E	mandatory	E_INVARIANT	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_INVARIANT insert: no route from (2069, 3810) to (1921, 3168) keeps c
+8101/random/942/way:b1	E	optional	E_BELOW_MIN_EDGE	YES	builds with no retrace (the judge inside the search); the fifth pass ends on a segment: E_BELOW_MIN_EDGE wedge routing would move it more than attractCm (100.

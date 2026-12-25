@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1349920140 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1349920140 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/growth/s5ab/stage1.test.ts (3 tests) 25273ms
+   ✓ S5a, k = 1 (3)
+     ✓ commits S3's trace byte for byte: every level digest equal to commitS3Slice's arena 9166ms
+     ✓ with a river band given: the same arena, the same water gates and strips, the same warnings 15002ms
+     ✓ S5 starts from stage 1 as S3 and S4 left it: S3's boundary, field and trace, S4's network, no S5b 1103ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:05:59
+   Duration  27.49s (tests 92%, transform 6%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~growth~s5ab~stage1.test.ts.json

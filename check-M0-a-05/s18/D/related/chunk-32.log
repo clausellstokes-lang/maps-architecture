@@ -1,0 +1,30 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/tree/plat
+
+ ✓ |tables| test/data/golden.test.ts (14 tests) 5ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 7ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 51ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 27ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 26ms
+ ✓ |tables| test/loader/loader.test.ts (43 tests) 25ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 9ms
+ ✓ |tables| test/workLimits/law.test.ts (13 tests) 65ms
+ ✓ |tables| test/workLimits/report.test.ts (5 tests) 216ms
+ ✓ |tables| test/workLimits/table.test.ts (40 tests) 131ms
+ ✓ |testkit| test/constructive/coverage.test.ts (9 tests) 17ms
+ ✓ |testkit| test/constructive/cases.test.ts (327 tests) 2949ms
+
+ Test Files  12 passed (12)
+      Tests  532 passed (532)
+   Start at  10:54:47
+   Duration  7.66s (transform 54%, tests 26%, import 18%, setup 2%)
+
+  Transform  |tables| transforming modules took 3.62s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+  Transform  |testkit| transforming modules took 3.85s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/related/chunk-32.json

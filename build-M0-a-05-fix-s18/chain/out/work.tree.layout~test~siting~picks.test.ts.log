@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -328192971 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-328192971 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/siting/picks.test.ts (11 tests) 655ms
+   ✓ nested picks (§4.2 S3 (4)) (7)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 357ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  23:32:28
+   Duration  3.02s (transform 63%, tests 23%, import 14%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~siting~picks.test.ts.json

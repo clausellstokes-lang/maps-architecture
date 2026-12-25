@@ -1,0 +1,19 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-05/s18/repin/plat
+
+ ✓ |kernel| test/arr/bands/vertexcontact.test.ts (17 tests) 2528ms
+   ✓ J264 (C-0381): where the one overlay finds no route, kerb(F) is read in two steps — the edge spines’ kerb less the vertex-only spines’ parts (3)
+     ✓ B-FUZZ seed 1012 network 1855 (three chords converging on the frame corner, a square profile band up to 595 cm through F’s vertex): the one overlay refuses; the staged read commits, clear of the vertex-only band, within the edge spines’ kerb 851ms
+     ✓ B-FUZZ seed 20261011 network 2182 (chords 0.29° apart from the frame corner, bands of 26 and 37 cm, thinner than the attraction): the one overlay refuses; the staged region is an attracted case (§3.7) — within an overlay’s move of the vertex-only band — and commits 381ms
+   ✓ C-0380 (2): the census’s two promises — a refused edge spines’ kerb stays refused; the reach test reads a profile band’s wider end (4)
+     ✓ B-FUZZ seed 20261011 draw 1525 face 1 — RE-PIN REHEARSED by check/M0-a-05-close-s18: read now, kerb(F) clear of the vertex-only band, corridorUnion commits 509ms
+ ✓ |kernel| test/arr/bands/hardening.test.ts (25 tests) 1884ms
+   ✓ Q58 / Q59 (the census’s MAKE-IT-SUCCEED classes; C-0349 (4), J348 (4)): replayed under round S13’s engine (4)
+     ✓ Q58’s partner: seed 20261011 draw 1524 (0-based; 1525 1-based) — RE-PIN REHEARSED by check/M0-a-05-close-s18: commits since M0-a-05 S18 (the gate route lays the run) 346ms
+
+ Test Files  2 passed (2)
+      Tests  42 passed (42)
+   Start at  09:29:53
+   Duration  5.78s (tests 79%, transform 15%, import 5%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-05/s18/D/logs/repin.bands.json

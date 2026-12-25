@@ -1,0 +1,45 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-05-fix-s18/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -910642737 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-910642737 draws the same cases (Q96, C-0057)
+ ❯ |kernel| test/insert/step3-5/certificate.test.ts (22 tests | 1 failed) 19058ms
+   ❯ LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut (17)
+     × T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off 428ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/insert/step3-5/certificate.test.ts > LINE 3 (round S18): the band certificate is sound — a chain that commits is never cut > T2 (an arm split through a neighbour another segment gives; mutant C-ALONE): connected, and the chain commits, judged; cut with that rule off
+AssertionError: expected { …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "segment": [
+    [
+      1700,
+      1500,
+    ],
+    [
+      1700,
+      2500,
+    ],
+  ],
+  "walls": [
+    "(3200, 2020)–(200, 2000) L0 unsplittable",
+    "(200, 2000)–(3220, 2000) L0",
+  ],
+}
+
+ ❯ test/insert/step3-5/certificate.test.ts:52:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  21:52:01
+   Duration  20.98s (tests 92%, transform 7%, import 1%)
+

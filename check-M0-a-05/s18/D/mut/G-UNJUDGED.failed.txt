@@ -1,0 +1,2 @@
+## kernel: rc 1, passed/total (465, 466), red 1
+gates.test.ts :: LINE 1 (round S18): the gate route — a chain the base refuses for the bound commits through the gates of its band (register/s18-gates.json) a path refused and searched past: -6803/constructive/1466/way:5 :: AssertionError: E_BELOW_MIN_EDGE every route from (1285, 2558) to (1061, 2057) keeping clearance leaves the fidelity bound (N-43); class E (notBuilt #2, M4): the design route's farthest vertex (1061, 2057), 233.2 cm off; the in-bound passes stop at the class's

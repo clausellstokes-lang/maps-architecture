@@ -1,0 +1,14 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1585432853 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1585432853 draws the same cases (Q96, C-0057)
+ ✓ |site| test/water/one-door.test.ts (2 tests) 997ms
+   ✓ the water stage under the one door (M0-e-01, range.test.ts) (2)
+     ✓ no source of src/water/ writes an Int32Array's cells (a type-checked scan; outfalls.ts among them) 936ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:36:42
+   Duration  1.47s (tests 73%, import 20%, transform 5%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.site~test~water~one-door.test.ts.json

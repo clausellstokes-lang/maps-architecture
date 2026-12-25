@@ -1,0 +1,22 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/tree/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is 1577737813 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=1577737813 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/siting/gates.test.ts (22 tests) 1620ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (10)
+     ✓ seed 1: N gates, each on the level set at its route's first point at T = t₁, none shared 350ms
+     ✓ seed 7: N gates, each on the level set at its route's first point at T = t₁, none shared 316ms
+     ✓ seed 20251005: N gates, each on the level set at its route's first point at T = t₁, none shared 317ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 329ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  23:31:40
+   Duration  4.35s (transform 50%, tests 38%, import 11%, setup 1%)
+
+  Transform  |layout| transforming modules took 2.10s · 50% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.tree.layout~test~siting~gates.test.ts.json

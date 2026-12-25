@@ -1,0 +1,15 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/probe/base/plat
+
+fast-check: PLAT_FUZZ_SEED is unset; this run's seed is -1692870586 — every property without a seed of its own draws from it, and a re-run with PLAT_FUZZ_SEED=-1692870586 draws the same cases (Q96, C-0057)
+ ✓ |layout| test/pipeline/base/view.test.ts (3 tests) 24069ms
+   ✓ the base reads the run's one tables view (Q99, J480; x-04 S2, C-0464) (3)
+     ✓ runBase with no view: the arena, S6 and its sited features read the registered view the runner gives the stages 12825ms
+     ✓ runBase handed a view: the arena, S6 and its sited features read that very view 11238ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:26:20
+   Duration  26.82s (tests 90%, transform 8%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-05-fix-s18/chain/out/work.base.layout~test~pipeline~base~view.test.ts.json
