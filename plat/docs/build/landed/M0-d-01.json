@@ -1,17 +1,17 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-d-01",
-  "lane": "session/wall-seams-2",
-  "lanes": ["session/older-rows-1", "session/wall-seams-2"],
+  "lane": "session/gate-weights-1",
+  "lanes": ["session/older-rows-1", "session/wall-seams-2", "session/gate-weights-1"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T09:51:31.501Z",
+  "date": "2026-12-25T10:39:15.449Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/rng/", "plat/packages/kernel/src/registry/", "plat/packages/kernel/src/registry/concerns.json", "plat/packages/kernel/src/registry/stages.json", "plat/packages/kernel/test/rng/", "plat/packages/kernel/test/vectors/xoshiro/", "plat/vendor/xoshiro/"],
   "counts": { "created": 0, "changed": 5, "unchanged": 27, "deleted": 0 },
   "files": [
-    { "path": "plat/packages/kernel/src/registry/concerns.json", "status": "changed", "sha256": "ceaa5e12d1c245119afccab1e098c4914854f02b56a42d555b1b30604811efaf", "size": 37106 },
-    { "path": "plat/packages/kernel/src/registry/ids.ts", "status": "changed", "sha256": "2d34f660d612680585e9682a88487040b503afedd83be2479bb490d872e43588", "size": 5107 },
+    { "path": "plat/packages/kernel/src/registry/concerns.json", "status": "changed", "sha256": "af635d58a6a11946067a7272fc2e01f7506d4e59e4c94ec57d67845c0b076377", "size": 37736 },
+    { "path": "plat/packages/kernel/src/registry/ids.ts", "status": "changed", "sha256": "a42072299872df332d0fb097ba27c59aa39a48ee0a66c96bef9ba451e8894057", "size": 5143 },
     { "path": "plat/packages/kernel/src/registry/index.ts", "status": "unchanged", "sha256": "3a6867d2376f2e1b1a50d72a63cf05a1af31a446b908dc629dfc41d3587406d7", "size": 8197 },
     { "path": "plat/packages/kernel/src/registry/stages.json", "status": "unchanged", "sha256": "ea6a832e291e247cddf7fde5a0db57c44dd5e466c9d0f3bd679c7877a32aff49", "size": 2891 },
     { "path": "plat/packages/kernel/src/rng/census.ts", "status": "unchanged", "sha256": "60dc582d2a05561442cdd3f84110a22296c5459ffb4498890af20da830e9c160", "size": 6458 },
@@ -28,8 +28,8 @@
     { "path": "plat/packages/kernel/test/rng/kat.test.ts", "status": "unchanged", "sha256": "b7e5927b55defd36e35eb12dc47a065bc471812ba071c5b1d092263885a0ff16", "size": 2409 },
     { "path": "plat/packages/kernel/test/rng/mixer.test.ts", "status": "unchanged", "sha256": "9d67c816b0c94b910922db451b07c90954cbed10082d30829917ab9905b866c0", "size": 17286 },
     { "path": "plat/packages/kernel/test/rng/no-string.test.ts", "status": "unchanged", "sha256": "4092ba23e10b0d5d513751ed7018f21a0c10ae24ea775fc54e600db7f1b2bb09", "size": 10090 },
-    { "path": "plat/packages/kernel/test/rng/registry.snapshot.json", "status": "changed", "sha256": "cab2119330f00a9bc2ee2f50c11a850f67a30ccce58a123ee4be5f9bbbe2d533", "size": 3581 },
-    { "path": "plat/packages/kernel/test/rng/registry.test.ts", "status": "changed", "sha256": "5fa74441c0bebd30e7688827b0d920718d95acdd56d9fa48fc1abd186a685f3a", "size": 16465 },
+    { "path": "plat/packages/kernel/test/rng/registry.snapshot.json", "status": "changed", "sha256": "db324352fa0d0b8313c7a0841d0a108f29edad7113b77bcb44caf6c8cc32e0a2", "size": 3610 },
+    { "path": "plat/packages/kernel/test/rng/registry.test.ts", "status": "changed", "sha256": "1ede0a70e8ca6ad7072b7cedd7bcda3c920c4a8d637ff396af5a5d2a67a108e7", "size": 16548 },
     { "path": "plat/packages/kernel/test/rng/rng.test.ts", "status": "unchanged", "sha256": "d14c2e72cabb78fa9d0486ac634494eb2673f94616064a0bc093154dac9d9319", "size": 13213 },
     { "path": "plat/packages/kernel/test/rng/stream.test.ts", "status": "unchanged", "sha256": "a5b3ee02e49df34c73a1fbe674c70c3910b07b894bb156bbdc1b6158b4756dde", "size": 16706 },
     { "path": "plat/packages/kernel/test/vectors/xoshiro/README.md", "status": "unchanged", "sha256": "90e81261d790c05f2362cb6dc3a951ac5b96a5037e8925219959af1da1df5910", "size": 1897 },
@@ -46,8 +46,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0903", "L-0994"],
-      "lines": ["cd8db05f2ef3279d", "ca2458017efacf40"],
+      "ids": ["L-0903", "L-0994", "L-0999"],
+      "lines": ["cd8db05f2ef3279d", "ca2458017efacf40", "b9b32cc97f11cadd"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
