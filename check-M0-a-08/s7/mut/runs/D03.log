@@ -1,0 +1,149 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 3 failed) 1327ms
+   ❯ the exact pass on cases worked by hand (10)
+     × an operand run out and back adds nothing: an antenna, a ring of two points, a ring and its reverse 10ms
+   ❯ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     × over random operands, every operation and both fill rules 100ms
+   ❯ one operand, two, five; one reader, several (2)
+     × several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 10ms
+ ❯ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests | 1 failed) 608ms
+   ❯ §13.1 properties (2)
+     × insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed 298ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > §13.1 properties > insetRing empties monotonically: each inset inside the one before, the area never growing, once collapsed always collapsed
+Error: Property failed after 23 tests
+{ seed: 20261225, path: "22:8:8:9:8:8:9:9:9:8:9", endOnFailure: true }
+Counterexample: [[{"x":308,"y":5},{"x":188,"y":244},{"x":-74,"y":299},{"x":-280,"y":129},{"x":-275,"y":-138},{"x":-63,"y":-301},{"x":196,"y":-237}],[1,277]]
+Shrunk 10 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:275:8
+    273| describe('§13.1 properties', () => {
+    274|   it('insetRing empties monotonically: each inset inside the one befor…
+    275|     fc.assert(
+       |        ^
+    276|       fc.property(convexFace, fc.array(fc.integer({ min: 1, max: 4000 …
+    277|         const { tx, face } = arenaFace([ring]);
+
+Caused by: Error: Property failed by returning false
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1325:66
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:275:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > an operand run out and back adds nothing: an antenna, a ring of two points, a ring and its reverse
+Error: refused: E_INVARIANT cutRegion: a face cycle that does not close
+ ❯ region test/arr/booleans-buffers/onepass.test.ts:23:20
+     21| function region(operands: readonly (readonly (readonly LatticePoint[])…
+     22|   const r = cutRegion(operands, [keep], straight);
+     23|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     24|   return r.value[0];
+     25| }
+ ❯ test/arr/booleans-buffers/onepass.test.ts:221:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the region is what the operands’ own winding numbers say, and its rings are valid > over random operands, every operation and both fill rules
+Error: Property failed after 10 tests
+{ seed: 20261225, path: "9:2:3:3:3:2:2:1:4:3:2:2:3:2:3:3:0:0:0:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":0,"y":0}]],[[{"x":0,"y":0},{"x":1,"y":0}]],[{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]]
+Shrunk 48 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+    338|     let checked = 0;
+    339|     for (const m of SIZES) {
+    340|       fc.assert(
+       |          ^
+    341|         fc.property(operandIn(m), operandIn(m), fc.array(point(m), { m…
+    342|           const points = qs.filter((q) => clear([...a, ...b], q));
+
+Caused by: AssertionError: expected { Object (ok, code, ...) } to deeply equal { ok: false, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_DEGENERATE",
+-   "detail": "empty",
++   "code": "E_INVARIANT",
++   "detail": "cutRegion: a face cycle that does not close",
+    "ok": false,
+-   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:348:36
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > one operand, two, five; one reader, several > several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1:1:0:0:1:0:0:0:0:0:0:1:1", endOnFailure: true }
+Counterexample: [[[[{"x":0,"y":0},{"x":0,"y":1}]]],"boundary"]
+Shrunk 12 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+    389|   it('several readers in one call get what one call each gives, at k =…
+    390|     for (const k of [1, 2, 5]) {
+    391|       fc.assert(
+       |          ^
+    392|         fc.property(fc.constantFrom(...SIZES).chain((m) => fc.array(op…
+    393|           const readers: WindingReader[] = [either, both, ...ops.map((…
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:395:26
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  4 failed | 113 passed (117)
+   Start at  15:38:45
+   Duration  5.64s (tests 64%, transform 25%, import 9%, setup 2%)
+

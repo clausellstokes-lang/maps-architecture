@@ -1,0 +1,53 @@
+RELATED@1000 on the tree: {'files': 498, 'passed': 6425, 'failed': 101, 'skipped': 146} ; base re-run of the red files: {'files': 40, 'passed': 458, 'failed': 90, 'skipped': 0} ; lone re-runs: {'files': 5, 'passed': 75, 'failed': 13, 'skipped': 0}
+101 reds; 88 red on the base too ( 83 with the same first line); 13 on the tree alone
+TREE-ONLY packages/layout/test/enceinte/fwall.test.ts :: F-WALL's trace rungs (C-0085) a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it :: AssertionError: expected [ { rung: 'reoffset', …(4) }, …(1) ] to deeply equal [ { rung: 'reoffset', …(3) } ] :: lone RED
+TREE-ONLY packages/layout/test/enceinte/fwall.test.ts :: F-WALL's trace rungs (C-0085) a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-047 :: AssertionError: expected true to be false // Object.is equality :: lone RED
+TREE-ONLY packages/layout/test/growth/s5ab/later-gates.test.ts :: a later wall's strips and the road that stands through its gate (C-0567) R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of  :: AssertionError: expected [ 'b18156ebde0cb1f6', …(2) ] to deeply equal [ '340eb388d0e1c5be', …(2) ] :: lone RED
+TREE-ONLY packages/site/test/water/hardening-s7.test.ts :: LINE 2: a jog of the bank (Q248) the slice of town 411, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause :: AssertionError: expected [ 'slow only' ] to deeply equal [ 'slow only', …(1) ] :: lone RED
+TREE-ONLY packages/site/test/water/hardening-s7.test.ts :: LINE 2: a jog of the bank (Q248) the slice of town 980, on the kernel's ring only: the body stands on the refused ring less the jog's one vertex, the mend reported after the fast ring's cause :: AssertionError: expected [ [ { x: -852, y: -4480 }, …(41) ] ] to deeply equal [ [ { x: -852, y: -4480 }, …(41) ] ] :: lone RED
+TREE-ONLY packages/site/test/water/hardening-s7.test.ts :: LINE 2: a neck of land under 60 cm (Q248) a ring refused for another cause never enters the rung: rings that meet, and a ring that is not simple, keep today's text :: AssertionError: expected 'hole outside; the kernel\'s ring: not…' to match /; the kernel's ring: not clear \((rin…/ :: lone RED
+TREE-ONLY packages/site/test/water/hardening-s7.test.ts :: LINE 5: the kernel's clip leaves its vertices beside the arena's edge a river entering at a slope of 0.0125, on the kernel's ring only: the kept water is the clip's within 1 %, S1 commits it, and it h :: AssertionError: expected 20854 to be 20735 // Object.is equality :: lone RED
+TREE-ONLY packages/site/test/water/mouths.test.ts :: LINE 4: a mouth the overlay left beside its shore (N-s5c-4) a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off :: AssertionError: expected '51bf817e144cbc6bdcc759431e7107706f8df…' to match /^d5ac166a47fd/ :: lone RED
+TREE-ONLY packages/site/test/water/mouths.test.ts :: LINE 4: a mouth the overlay left beside its shore (N-s5c-4) basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S :: AssertionError: expected undefined to be 'mended on the kernel\'s rings: its ba…' // Object.is equality :: lone RED
+TREE-ONLY packages/site/test/water/mouths.test.ts :: LINE 4: a mouth the overlay left beside its shore (N-s5c-4) basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S :: AssertionError: expected undefined to be 'mended on the kernel\'s rings: its ba…' // Object.is equality :: lone RED
+TREE-ONLY packages/site/test/water/mouths.test.ts :: LINE 4: a mouth the overlay left beside its shore (N-s5c-4) eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretc :: AssertionError: expected 'a part with no point 100 cm inside, d…' to be 'mended on the kernel\'s rings: its ba…' // Object.is equality :: lone RED
+TREE-ONLY packages/site/test/water/mouths.test.ts :: LINE 4: a mouth the overlay left beside its shore (N-s5c-4) valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch :: AssertionError: expected undefined to be 'mended on the kernel\'s rings: its ba…' // Object.is equality :: lone RED
+TREE-ONLY packages/testkit/test/ladders/rungs-river.test.ts :: F-WALL’s trace rungs on the registered EnceinteStrategy wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds :: AssertionError: expected { …(1) } to deeply equal { 'S3/S5a trace F-WALL reoffset': 1 } :: lone RED
+--- red on both, another first line:
+BOTH* bench/test/fusion/hausdorff.test.ts :: S8 ≡ S9 on the flat fixture (the test size) seeds 1 – 2, both runs the Hausdorff check equals 0 on every seed (seeds 1 – 2, both runs): no block beyond 2 · √2 · :: AssertionError: integrated seed 1: expected 0.9358288770053476 to be greater than or equal to 0.95 || base: AssertionError: integrated seed 1: expected 0.9333333333333333 to be greater than or equal to 0.95
+BOTH* bench/test/site/summary.test.ts :: the summary is anchored to what it was derived on (hardening round S3, Q36) the canary CITY record re-derived on this tree is the run's: a stage change that mov :: AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected 'e0772f85339be7f78759783a4a60048ec0e96…' to be 'eb2046ddce3ce2c1d605e075f6b02 || base: AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected 'd952cad8669ebd849f957ddfc6a692727e795…' to be 'eb2046ddce3ce2c1d605e075f6b02
+BOTH* packages/layout/test/growth/s5cd/capacity.test.ts :: the plain fixture takes no top-up (the stand-in demand, C-0016) stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the lan :: AssertionError: expected 4721902764.416051 to be less than or equal to 1651596706.9255064 || base: AssertionError: expected 4721902471.895579 to be less than or equal to 1651596706.9255064
+BOTH* packages/testkit/test/ladders/plain.test.ts :: the plain flat fixture (runBase(FLAT_BLUEPRINT, 1)) reaches no stage rung outside F-CUT; F-CUT’s rungs counted (the baseline); bugs empty :: AssertionError: expected [ 'S8 F-CUT W_CUT_SLID', …(4) ] to deeply equal [ 'S4/S5b F-ROUTE unserved', …(6) ] || base: AssertionError: expected [ 'S8 F-CUT W_CUT_SLID', …(5) ] to deeply equal [ 'S4/S5b F-ROUTE unserved', …(6) ]
+BOTH* packages/testkit/test/ladders/rungs-s8.test.ts :: each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna :: AssertionError: expected { 'S8 F-CUT a@attempt>=1': 1 } to deeply equal { 'S8 F-CUT antenna': 1 } || base: AssertionError: expected {} to deeply equal { 'S8 F-CUT antenna': 1 }
+--- red on both, the same first line (by file):
+BOTH bench/test/determinism/pair.test.ts 1
+BOTH bench/test/fusion/derive.test.ts 2
+BOTH bench/test/fusion/hausdorff.test.ts 2
+BOTH bench/test/ladder-coverage/entry.test.ts 1
+BOTH packages/kernel/test/arr/bands/closing.test.ts 2
+BOTH packages/kernel/test/arr/bands/dryrun.test.ts 1
+BOTH packages/kernel/test/arr/bands/hardening-s15.test.ts 1
+BOTH packages/kernel/test/arr/bands/restage.test.ts 2
+BOTH packages/layout/test/backbone/backbone.test.ts 2
+BOTH packages/layout/test/backbone/frame.test.ts 3
+BOTH packages/layout/test/backbone/spines.test.ts 12
+BOTH packages/layout/test/enceinte/bend.test.ts 1
+BOTH packages/layout/test/enceinte/commit.test.ts 2
+BOTH packages/layout/test/enceinte/corridor.test.ts 1
+BOTH packages/layout/test/enceinte/strips.test.ts 3
+BOTH packages/layout/test/enceinte/trace.test.ts 1
+BOTH packages/layout/test/enceinte/water.test.ts 3
+BOTH packages/layout/test/growth/s5ab/boundary.test.ts 1
+BOTH packages/layout/test/growth/s5ab/growth.test.ts 1
+BOTH packages/layout/test/growth/s5ab/held-unit.test.ts 1
+BOTH packages/layout/test/growth/s5ab/held.test.ts 2
+BOTH packages/layout/test/growth/s5cd/rim.test.ts 4
+BOTH packages/layout/test/growth/s5cd/trim.test.ts 3
+BOTH packages/layout/test/pipeline/base/run.test.ts 7
+BOTH packages/testkit/test/edge/repins.test.ts 1
+BOTH packages/testkit/test/edge/standing.test.ts 3
+BOTH packages/testkit/test/ladders/coverage.test.ts 1
+BOTH packages/testkit/test/ladders/rungs-growth.test.ts 8
+BOTH packages/testkit/test/ladders/rungs-route.test.ts 4
+BOTH packages/testkit/test/layout/districts/collinear-chain.test.ts 3
+BOTH packages/testkit/test/layout/growth-s5cd/intermediates.test.ts 4

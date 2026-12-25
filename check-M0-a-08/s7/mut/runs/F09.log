@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+stdout | test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > A NECK: counted and printed with its input at any seed; one above the cap fails the run
+arr/op: seed none — 100 cases — drawn 10, passed 10; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":90}; face counts settled past the plain step {}; necks clipper2 1, polygon-clipping 1 (cap 1 each); sources {"fam":10}; guard 10; setup refusals {} (not asserted: the test's own insertion); necks: op [fam] vs clipper2: 2 faces against 1 — case 0 | op [fam] vs polygon-clipping: 2 faces against 1 — case 0 (seed none (an unseeded harness))
+arr/op: seed none — 100 cases — drawn 10, passed 10; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":90}; face counts settled past the plain step {}; necks clipper2 2, polygon-clipping 2 (cap 1 each); sources {"fam":10}; guard 10; setup refusals {} (not asserted: the test's own insertion); necks: op [fam] vs clipper2: 2 faces against 1 — case 0 | op [fam] vs clipper2: 2 faces against 1 — case 1 | op [fam] vs polygon-clipping: 2 faces against 1 — case 0 | op [fam] vs polygon-clipping: 2 faces against 1 — case 1 (seed none (an unseeded harness))
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 1 failed) 2806ms
+   ❯ the region judge (regionJudge.ts; hardening round S7) (10)
+     × A NECK: counted and printed with its input at any seed; one above the cap fails the run 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > A NECK: counted and printed with its input at any seed; one above the cap fails the run
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:480:33
+    478|     for (const seed of [null, 1595]) {
+    479|       expect(run(1, 100, seed)).not.toThrow();
+    480|       expect(run(2, 100, seed)).toThrow(/necks against clipper2: op \[…
+       |                                 ^
+    481|     }
+    482|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 39 passed (40)
+   Start at  15:42:05
+   Duration  5.33s (tests 54%, transform 38%, import 7%, setup 1%)
+

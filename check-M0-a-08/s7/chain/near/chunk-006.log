@@ -1,0 +1,43 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests) 2941ms
+   ✓ the result is cutRegion’s to the byte, over the operands the definition names (3)
+     ✓ booleans, every operation under both fill rules 1341ms
+     ✓ offsetFace: the face’s rings outside every edge’s part; insetRing: its own outline 562ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 25ms
+ ✓ |kernel| test/tx/savepoint.test.ts (47 tests) 2431ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1808ms
+ ✓ |kernel-tiny| test/tx/savepoint.test.ts (47 tests) 2552ms
+   ✓ S7 (N-23, N-24 / L17, N-25): an image is put back once, last-taken first, between batches — misuse throws and changes nothing (6)
+     ✓ N-25: random nested take / restore / drop with commits, rejects, throws and empty batches — no (generation, version) names two contents, the generation counts the cross-commit restores 1877ms
+ ✓ |layout| test/districts/collinear.test.ts (4 tests) 10200ms
+   ✓ the perimeter is invariant under collinear splitting (N-56 (2); Q21) (3)
+     ✓ the 100 count-law seeds: perimeter(ring) === perimeter(collinear(ring)), the kind’s midpoints and drawn runs; the 100 perimeters unchanged by the round 10081ms
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 93393ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 379ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 480ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood 92014ms
+ ✓ |layout| test/districts/stage.test.ts (29 tests) 6879ms
+   ✓ containment 100 % by construction (§4.5; §5.3) (2)
+     ✓ every land point inside the perimeter lies on a district’s face, every point outside on the hinterland’s 2269ms
+   ✓ the edge test and the patch test (§4.5) (4)
+     ✓ every patch the grower held passed the patch test: area within the band’s top, compactness ≥ 0.5, no hole 560ms
+   ✓ F-WORK (C-0085), the edges of the input, determinism, the Stage (5)
+     ✓ a low grower.turns limit ends the grower by the leftover rule with work_cut; containment still 100 % 772ms
+   ✓ S6’s hand-over, read from its output (N-c1b-3, N-c1c-1, note 4) (4)
+     ✓ the arena key defaults to the ground arena: S6 with `key` omitted equals the keyed run, by runS6 and by the Stage 476ms
+     ✓ each district’s family reaches the quarter tree: one family for every kind gives the tree of no family penalty, not the shipped one 468ms
+     ✓ the run’s tables carry S6’s own table: an `s6` whose edge test starts at secondary stops growth at every grid street 305ms
+   ✓ an outside region cut off from the frame is the hinterland’s (C-0245 (2); note 9) (1)
+     ✓ a primary ring road between the perimeter and the frame: every face it encloses outside the perimeter takes the hinterland’s id 408ms
+
+ Test Files  7 passed (7)
+      Tests  157 passed (157)
+   Start at  16:07:42
+   Duration  129.68s (tests 92%, transform 5%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/near/chunk-006.json

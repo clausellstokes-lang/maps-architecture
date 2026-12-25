@@ -1,0 +1,24 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/booleans-buffers/one-engine.test.ts (4 tests) 3254ms
+   ✓ one region engine: the scratch overlay and the choice between two are gone (4)
+     ✓ no source of packages/*/src or bench/src holds a deleted name or names an engine 3004ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests) 3116ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 1739ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 483ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 400ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests) 473ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests) 216ms
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests) 241ms
+ ✓ |kernel| test/arr/bands/tileRings.test.ts (11 tests) 127ms
+
+ Test Files  6 passed (6)
+      Tests  110 passed (110)
+   Start at  18:17:15
+   Duration  11.49s (tests 69%, transform 17%, import 11%, setup 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-08-s8/near/chunk-000.json

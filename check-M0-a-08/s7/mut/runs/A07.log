@@ -1,0 +1,32 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 3432ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × each, through every operation 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+Error: tx: cutRegion: a face cycle that does not close
+ ❯ check test/arr/booleans-buffers/regions.test.ts:61:54
+     59|     ...real,
+     60|     check: (condition: boolean, message: string): void => {
+     61|       if (!condition || message === seam.fail) throw new Error(`tx: ${…
+       |                                                      ^
+     62|     },
+     63|   };
+ ❯ cyclesOf src/arr/onePass.ts:371:35
+ ❯ Module.cutRegion src/arr/onePass.ts:498:14
+ ❯ Proxy.cutRegion test/arr/booleans-buffers/regions.test.ts:40:19
+ ❯ test/arr/booleans-buffers/regions.test.ts:187:27
+ ❯ test/arr/booleans-buffers/regions.test.ts:200:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 116 passed (117)
+   Start at  15:36:47
+   Duration  5.88s (tests 71%, transform 19%, import 8%, setup 2%)
+

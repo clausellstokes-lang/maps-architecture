@@ -1,0 +1,74 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/tileRings.test.ts (11 tests | 1 failed) 231ms
+   ❯ tileRings (§3.4 the seed clip) (11)
+     × a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN, 2²³ 17ms
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 3122ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × each, through every operation 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+AssertionError: tileRings: cutRegion: a face cycle that does not close: expected { ok: true, value: [ [], [] ], …(1) } to deeply equal { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "cutRegion: a face cycle that does not close",
+-   "ok": false,
++   "ok": true,
++   "value": [
++     [],
++     [],
++   ],
++   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:200:43
+    198|         expect(run(), name).not.toMatchObject({ code: 'E_INVARIANT' });
+    199|         seam.fail = text;
+    200|         expect(run(), `${name}: ${text}`).toEqual({ ok: false, code: '…
+       |                                           ^
+    201|       }
+    202|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN, 2²³
+AssertionError: expected { ok: true, value: [ [], [] ], …(1) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_OUT_OF_RANGE",
+-   "detail": "x",
+-   "ok": false,
++   "ok": true,
++   "value": [
++     [],
++     [],
++   ],
++   "warnings": [],
+  }
+
+ ❯ test/arr/bands/tileRings.test.ts:150:73
+    148|   it('a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN,…
+    149|     for (const [bad, axis] of [[P(0.5, 0), 'x'], [P(0, Number.NaN), 'y…
+    150|       expect(tileRings([rect(0, 0, 10, 10), [P(0, 0), bad, P(0, 10)]])…
+       |                                                                         ^
+    151|     }
+    152|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 126 passed (128)
+   Start at  15:37:19
+   Duration  6.12s (tests 68%, transform 21%, import 9%, setup 2%)
+

@@ -1,0 +1,31 @@
+{
+ "n": 400,
+ "bothLaid": 340,
+ "bothRefused": 42,
+ "treeOnly": 18,
+ "baseOnly": 0,
+ "other": {},
+ "treeOnlyDrawnHole": 18,
+ "treeOnlySnappedHoleOnly": 0,
+ "treeOnlyNoHole": [],
+ "treeOnlyNoAnswer": 0,
+ "baseRefusedNoDrawnHole": 0,
+ "baseOnlyDrawnHole": 0,
+ "baseOnlyNoDrawnHole": 0,
+ "baseCodes": {
+  "ok": 358,
+  "E_DEGENERATE/overlap": 42
+ },
+ "treeCodes": {
+  "ok": 340,
+  "E_DEGENERATE/overlap": 60
+ },
+ "report": {
+  "runs": 400,
+  "ok": 400,
+  "skipped": 0,
+  "crashes": 0,
+  "hangs": 0,
+  "failures": []
+ }
+}

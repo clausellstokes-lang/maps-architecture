@@ -1,0 +1,213 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 4 failed | 20 skipped) 55ms
+   ❯ a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) (3)
+     × an exact half goes away from zero on either side of it, and mirrors through the origin 13ms
+     × a half that doubles misround: (0, 0)–(98, 49) at x = 1 stands at ½, and 1 ÷ 98 × 49 in doubles stands below it 1ms
+     × equals the exact quotient at every size up to the lattice’s edge, whichever segment comes first and whichever way each runs 31ms
+   ❯ the exact pass on cases worked by hand (10)
+     × a crossing on a half that doubles misround: the union ends at (−5, −4) 7ms
+ ❯ |kernel| test/arr/bands/derived.test.ts (57 tests | 3 failed | 47 skipped) 665ms
+   ❯ line 3: exactRegion — one arrangement, the half-away rounding without division, order-free (5)
+     × (d) the rounding's own pins: exact halves in x and in y away from zero in each quadrant, and next to them (x.5 ± 1⁄D) 13ms
+     × F1 (round S19): the minimal box — y = x and x + y = 9 cross at exactly (4.5, 4.5) — in all four quadrants, each X the mirror of the first 8ms
+     × F1 (round S19): (a) – (c) on rings and parts on BOTH sides of the origin — 45° strips of odd offsets (crossings at exact half-half points of every sign): X of every mirrored input the mirror of X, every permutation byte-identical, every vertex an input vertex or a rounded crossing, simple, well-nested 154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/derived.test.ts > line 3: exactRegion — one arrangement, the half-away rounding without division, order-free > (d) the rounding's own pins: exact halves in x and in y away from zero in each quadrant, and next to them (x.5 ± 1⁄D)
+AssertionError: expected [ '2,3', '2,4', '3,3' ] to deeply equal [ '3,4', '3,4', '3,4' ]
+
+- Expected
++ Received
+
+  [
+-   "3,4",
+-   "3,4",
+-   "3,4",
++   "2,3",
++   "2,4",
++   "3,3",
+  ]
+
+ ❯ test/arr/bands/derived.test.ts:1320:52
+    1318|       });
+    1319|     const all = (v: string): string[] => QUADRANTS.map(() => v);
+    1320|     expect(at(P(2, 3), P(3, 4), P(2, 4), P(3, 3))).toEqual(all('3,4'));
+       |                                                    ^
+    1321|     // far out, where the double estimate of a share cannot see the ha…
+    1322|     expect(at(P(0, -2_000_000), P(8_000_001, 6_000_001), P(4_000_000, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/arr/bands/derived.test.ts > line 3: exactRegion — one arrangement, the half-away rounding without division, order-free > F1 (round S19): the minimal box — y = x and x + y = 9 cross at exactly (4.5, 4.5) — in all four quadrants, each X the mirror of the first
+Error: tx: cutRegion: two pieces cross at no vertex
+ ❯ check src/tx/state.ts:199:25
+    197| /** A structural precondition of the transaction module: a programming…
+    198| export function check(condition: boolean, message: string): asserts co…
+    199|   if (!condition) throw new Error(`tx: ${message}`);
+       |                         ^
+    200| }
+    201|
+ ❯ Module.exactRegion src/arr/kerb.ts:2902:3
+ ❯ test/arr/bands/derived.test.ts:1411:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/arr/bands/derived.test.ts > line 3: exactRegion — one arrangement, the half-away rounding without division, order-free > F1 (round S19): (a) – (c) on rings and parts on BOTH sides of the origin — 45° strips of odd offsets (crossings at exact half-half points of every sign): X of every mirrored input the mirror of X, every permutation byte-identical, every vertex an input vertex or a rounded crossing, simple, well-nested
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1:0:0:0:0:0:4:3:2:2:2:2:3:4:4:7:4:4:4:4:7:5:3:7:11:8:9:8:8:11:10:12:12:12", endOnFailure: true }
+Counterexample: [[[{"x":-200,"y":-200},{"x":200,"y":-200},{"x":200,"y":200},{"x":-200,"y":200}]],[[{"x":327,"y":332},{"x":427,"y":232},{"x":429,"y":234},{"x":329,"y":334}],[{"x":123,"y":-71},{"x":717,"y":-665},{"x":1021,"y":-361},{"x":427,"y":233}]],[0],0]
+Shrunk 33 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/bands/derived.test.ts:1447:8
+
+
+Caused by: Error: tx: cutRegion: two pieces cross at no vertex
+ ❯ check src/tx/state.ts:199:25
+ ❯ Module.exactRegion src/arr/kerb.ts:2902:3
+ ❯ test/arr/bands/derived.test.ts:1467:22
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) > an exact half goes away from zero on either side of it, and mirrors through the origin
+AssertionError: expected [ +0, +0 ] to deeply equal [ -1, -1 ]
+
+- Expected
++ Received
+
+  [
+-   -1,
+-   -1,
++   0,
++   0,
+  ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:65:66
+     63|   it('an exact half goes away from zero on either side of it, and mirr…
+     64|     expect(crossing(pt(0, 0), pt(1, 1), pt(0, 1), pt(1, 0))).toEqual([…
+     65|     expect(crossing(pt(0, 0), pt(-1, -1), pt(0, -1), pt(-1, 0))).toEqu…
+       |                                                                  ^
+     66|     expect(crossing(pt(-1, 4), pt(0, 5), pt(-1, 5), pt(0, 4))).toEqual…
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) > a half that doubles misround: (0, 0)–(98, 49) at x = 1 stands at ½, and 1 ÷ 98 × 49 in doubles stands below it
+AssertionError: expected [ -1, +0 ] to deeply equal [ -1, -1 ]
+
+- Expected
++ Received
+
+  [
+    -1,
+-   -1,
++   0,
+  ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:72:69
+     70|     expect((8 / 784) * 49).toBeLessThan(0.5); // the quotient by a ver…
+     71|     expect(crossing(pt(0, 0), pt(98, 49), pt(1, -3), pt(1, 5))).toEqua…
+     72|     expect(crossing(pt(0, 0), pt(-98, -49), pt(-1, 3), pt(-1, -5))).to…
+       |                                                                     ^
+     73|     // −3½, which `Math.round` takes towards +∞: (0, 5)–(−8, −8) and (…
+     74|     expect(crossing(pt(-8, -8), pt(0, 5), pt(4, 4), pt(-12, -9))).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > a crossing is rounded once, to its nearest lattice point, a half away from zero (§3.2 (1)) > equals the exact quotient at every size up to the lattice’s edge, whichever segment comes first and whichever way each runs
+Error: Property failed after 51 tests
+{ seed: 20261225, path: "50:5:7:11:14", endOnFailure: true }
+Counterexample: [{"x":-2,"y":-4},{"x":1,"y":-1},{"x":1,"y":-4},{"x":-1,"y":-2}]
+Shrunk 4 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:82:10
+     80|     let met = 0;
+     81|     for (const m of [4, 12, 300, 65_536, EDGE]) {
+     82|       fc.assert(
+       |          ^
+     83|         fc.property(at(m), at(m), at(m), at(m), (a, b, c, d) => {
+     84|           const want = crossingByDefinition(a, b, c, d);
+
+Caused by: AssertionError: expected [ +0, -2 ] to deeply equal [ -1, -3 ]
+
+- Expected
++ Received
+
+  [
+-   -1,
+-   -3,
++   0,
++   -2,
+  ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:86:131
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:82:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > a crossing on a half that doubles misround: the union ends at (−5, −4)
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -34,11 +34,11 @@
+          "x": 0,
+          "y": 5,
+        },
+        {
+          "x": -5,
+-         "y": -4,
++         "y": -3,
+        },
+      ],
+    ],
+    "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:190:15
+    188|   it('a crossing on a half that doubles misround: the union ends at (−…
+    189|     const r = booleans('union', [R([0, 5], [4, 6], [-8, -8])], [R([-12…
+    190|     expect(r).toEqual({ ok: true, value: [R([-12, -9], [-8, -8], [-8, …
+       |               ^
+    191|   });
+    192|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 2 passed | 3 skipped (7)
+      Tests  7 failed | 28 passed | 139 skipped (174)
+   Start at  15:38:25
+   Duration  3.27s (transform 63%, import 20%, tests 14%, setup 4%, worker 1%)
+
+  Transform  |kernel| transforming modules took 4.36s · 63% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

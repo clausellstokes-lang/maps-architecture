@@ -1,0 +1,59 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+ ✓ |testkit| test/runner/constructive.test.ts (155 tests) 47412ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/cap-rebuild-threshold 42088ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 697ms
+ ✓ |testkit| test/runner/primitives.test.ts (34 tests) 13330ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (34)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 605ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2756ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1170ms
+     ✓ query: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 321ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 320ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 404ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1815ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 337ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 445ms
+     ✓ A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed 3042ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 14836ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 431ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1995ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 377ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 414ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2907ms
+     ✓ warp: a refusal returned after the batch committed (a refused batch that writes) is caught 347ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1920ms
+     ✓ a permutation divergence is caught on every sampled input 1693ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 339ms
+     ✓ kerb (kerb planted) 1560ms
+     ✓ query (query planted) 344ms
+     ✓ encodeArena (encodeArena planted) 345ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 4823ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 510ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 575ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 519ms
+   ✓ an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) (3)
+     ✓ a short edge planted in kerb’s result is caught; in offsetFace’s it is lawful 1616ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 2185ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 329ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 1147ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 597ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 580ms
+
+ Test Files  6 passed (6)
+      Tests  253 passed (253)
+   Start at  18:40:50
+   Duration  94.34s (tests 89%, transform 6%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s8/near/chunk-003.json

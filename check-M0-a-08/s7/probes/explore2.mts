@@ -1,0 +1,11 @@
+import { deriveSpike } from '/home/user/maps-scratch/waves/check-M0-a-08/s7/mirror/bench/src/site/compose.ts';
+import { fixtureNamed } from '/home/user/maps-scratch/waves/check-M0-a-08/s7/mirror/bench/src/site/fixtures.ts';
+const d = deriveSpike(fixtureNamed('relief-60')!, 1, 'default', 'test');
+const j = (v: any): string => JSON.stringify(v, (k, x) => (ArrayBuffer.isView(x) ? `<${x.constructor.name}>` : typeof x === 'function' ? '<fn>' : k === 'lattice' || k === 'field' || k === 'site' || k === 'terrain' ? '<skip>' : x))?.slice(0, 420);
+const g: any = d.model.data.get('s5.growth');
+console.log('keys', Object.keys(g));
+for (const k of ['picks', 'gates', 'routes']) console.log(k, j(g[k]?.[0]));
+console.log('pickSet.outline[0..2]', j(g.pickSet.outline.slice(0, 2)), 'contour', j(g.pickSet.contour.slice(0, 3)));
+console.log('levelSet.outline', j(g.levelSet.outline.slice(0, 2)), 'rounded', j(g.levelSet.rounded));
+const sl: any = d.model.data.get('s3.slice'); console.log('slice keys', Object.keys(sl));
+const c: any = d.model.data.get('s3.commit'); console.log('commit keys', Object.keys(c), 'traced.report', j(c.traced.report));

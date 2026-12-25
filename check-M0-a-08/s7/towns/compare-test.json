@@ -1,0 +1,1520 @@
+{
+ "sum": {
+  "towns": 80,
+  "missing": [],
+  "threw": [],
+  "refusedBase": [
+   "relief-60 23: S5 refused E_INVARIANT"
+  ],
+  "refusedAfter": [
+   "relief-60 23: S5 refused E_INVARIANT [{\"stage\":\"S5\",\"cls\":\"E_INVARIANT\",\"message\":\"\"}]"
+  ],
+  "NEWLY_REFUSED": [],
+  "newlyLaid": [],
+  "warningsDiffer": [
+   "relief-3000 27: after {\"S1\":{},\"S3\":{},\"S4\":{},\"S5\":{\"W_SETBACK_LOOSE\":1},\"S6\":{}} base {\"S1\":{},\"S3\":{},\"S4\":{},\"S5\":{},\"S6\":{}}",
+   "relief-3000 30: after {\"S1\":{},\"S3\":{},\"S4\":{},\"S5\":{},\"S6\":{}} base {\"S1\":{},\"S3\":{},\"S4\":{},\"S5\":{\"W_SETBACK_LOOSE\":1},\"S6\":{}}"
+  ],
+  "kernelWarningsDiffer": [
+   "relief-60 1: after {\"W_STRETCH_SHARED\":1292} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1322}",
+   "relief-60 2: after {\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1663} base {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1749}",
+   "relief-60 3: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1312} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1358}",
+   "relief-60 4: after {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1299} base {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1326}",
+   "relief-60 5: after {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1285} base {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1309}",
+   "relief-60 6: after {\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1220} base {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1248}",
+   "relief-60 7: after {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1303} base {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1337}",
+   "relief-60 8: after {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1298} base {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1325}",
+   "relief-60 9: after {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1269} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1309}",
+   "relief-60 10: after {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1429} base {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1480}",
+   "relief-60 11: after {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1225} base {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1257}",
+   "relief-60 12: after {\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1829} base {\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1916}",
+   "relief-60 13: after {\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1418} base {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1451}",
+   "relief-60 14: after {\"W_STRETCH_SHARED\":1446} base {\"W_STRETCH_SHARED\":1496}",
+   "relief-60 15: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1218} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1253}",
+   "relief-60 16: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1378} base {\"W_STRETCH_SHARED\":1415}",
+   "relief-60 17: after {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1219} base {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1234}",
+   "relief-60 18: after {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1243} base {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1270}",
+   "relief-60 19: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1363} base {\"W_STRETCH_SHARED\":1428}",
+   "relief-60 20: after {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1320} base {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1335}",
+   "relief-60 21: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1269} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1303}",
+   "relief-60 22: after {\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1666} base {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1750}",
+   "relief-60 23: after {\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":8} base {\"W_ACUTE_CORNER\":176,\"W_ATTRACTED\":935,\"W_STRETCH_SHARED\":373}",
+   "relief-60 24: after {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1220} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1251}",
+   "relief-60 25: after {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1356} base {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1366}",
+   "relief-60 26: after {\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1411} base {\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1466}",
+   "relief-60 27: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1218} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1242}",
+   "relief-60 28: after {\"W_STRETCH_SHARED\":1341} base {\"W_STRETCH_SHARED\":1363}",
+   "relief-60 29: after {\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1321} base {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1394}",
+   "relief-60 30: after {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1396} base {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1431}",
+   "relief-60 31: after {\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1350} base {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1373}",
+   "relief-60 32: after {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1364} base {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1406}",
+   "relief-60 33: after {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1216} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1256}",
+   "relief-60 34: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1380} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1432}",
+   "relief-60 35: after {\"W_STRETCH_SHARED\":1270} base {\"W_STRETCH_SHARED\":1298}",
+   "relief-60 36: after {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1153} base {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1189}",
+   "relief-60 37: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1334} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1370}",
+   "relief-60 38: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":17,\"W_STRETCH_SHARED\":1834} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":17,\"W_STRETCH_SHARED\":1856}",
+   "relief-60 39: after {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1349} base {\"W_ATTRACTED\":1,\"W_STRETCH_SHARED\":1379}",
+   "relief-60 40: after {\"W_STRETCH_SHARED\":1290} base {\"W_STRETCH_SHARED\":1333}",
+   "relief-3000 1: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":12,\"W_STRETCH_SHARED\":1432} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":9,\"W_STRETCH_SHARED\":1487}",
+   "relief-3000 2: after {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1436} base {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1501}",
+   "relief-3000 3: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1292} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1360}",
+   "relief-3000 4: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1433} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1520}",
+   "relief-3000 5: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":16,\"W_STRETCH_SHARED\":1483} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":16,\"W_STRETCH_SHARED\":1543}",
+   "relief-3000 6: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":15,\"W_STRETCH_SHARED\":1438} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":13,\"W_STRETCH_SHARED\":1521}",
+   "relief-3000 7: after {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1463} base {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1496}",
+   "relief-3000 8: after {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1574} base {\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1730}",
+   "relief-3000 9: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1462} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1478}",
+   "relief-3000 10: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1499} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1572}",
+   "relief-3000 11: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1437} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1505}",
+   "relief-3000 12: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1364} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1411}",
+   "relief-3000 13: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1482} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1536}",
+   "relief-3000 14: after {\"W_ACUTE_CORNER\":4,\"W_ATTRACTED\":9,\"W_STRETCH_SHARED\":1286} base {\"W_ACUTE_CORNER\":4,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1401}",
+   "relief-3000 15: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1451} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1543}",
+   "relief-3000 16: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1415} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1463}",
+   "relief-3000 17: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":9,\"W_STRETCH_SHARED\":1473} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":9,\"W_STRETCH_SHARED\":1559}",
+   "relief-3000 18: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1433} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1489}",
+   "relief-3000 19: after {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":16,\"W_STRETCH_SHARED\":1382} base {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":15,\"W_STRETCH_SHARED\":1432}",
+   "relief-3000 20: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":12,\"W_STRETCH_SHARED\":1483} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":16,\"W_STRETCH_SHARED\":1517}",
+   "relief-3000 21: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1373} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1451}",
+   "relief-3000 22: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1440} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1492}",
+   "relief-3000 23: after {\"W_ACUTE_CORNER\":5,\"W_ATTRACTED\":14,\"W_STRETCH_SHARED\":1592} base {\"W_ACUTE_CORNER\":45,\"W_ATTRACTED\":572,\"W_STRETCH_SHARED\":1909}",
+   "relief-3000 24: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":9,\"W_STRETCH_SHARED\":1550} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1634}",
+   "relief-3000 25: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1349} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1420}",
+   "relief-3000 26: after {\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1636} base {\"W_ATTRACTED\":2,\"W_STRETCH_SHARED\":1764}",
+   "relief-3000 27: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1301} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1359}",
+   "relief-3000 28: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1448} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1560}",
+   "relief-3000 29: after {\"W_ACUTE_CORNER\":6,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1388} base {\"W_ACUTE_CORNER\":6,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1466}",
+   "relief-3000 30: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":16,\"W_STRETCH_SHARED\":1548} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":13,\"W_STRETCH_SHARED\":1547}",
+   "relief-3000 31: after {\"W_ATTRACTED\":6,\"W_STRETCH_SHARED\":1599} base {\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1681}",
+   "relief-3000 32: after {\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1396} base {\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1424}",
+   "relief-3000 33: after {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":5,\"W_STRETCH_SHARED\":1456} base {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1531}",
+   "relief-3000 34: after {\"W_ATTRACTED\":11,\"W_STRETCH_SHARED\":1405} base {\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1493}",
+   "relief-3000 35: after {\"W_ACUTE_CORNER\":4,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1446} base {\"W_ACUTE_CORNER\":4,\"W_ATTRACTED\":3,\"W_STRETCH_SHARED\":1557}",
+   "relief-3000 36: after {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1531} base {\"W_ACUTE_CORNER\":3,\"W_ATTRACTED\":4,\"W_STRETCH_SHARED\":1593}",
+   "relief-3000 37: after {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1381} base {\"W_ACUTE_CORNER\":1,\"W_ATTRACTED\":10,\"W_STRETCH_SHARED\":1418}",
+   "relief-3000 38: after {\"W_ATTRACTED\":11,\"W_STRETCH_SHARED\":1243} base {\"W_ATTRACTED\":12,\"W_STRETCH_SHARED\":1293}",
+   "relief-3000 39: after {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1691} base {\"W_ACUTE_CORNER\":2,\"W_ATTRACTED\":7,\"W_STRETCH_SHARED\":1771}",
+   "relief-3000 40: after {\"W_ATTRACTED\":8,\"W_STRETCH_SHARED\":1604} base {\"W_ATTRACTED\":11,\"W_STRETCH_SHARED\":1663}"
+  ],
+  "cutCalls": 1504,
+  "cutInv": 0,
+  "recDigestEqual": 0,
+  "waterMaxCm": 35.6,
+  "waterMoved": [
+   "relief-60 2: 0.7",
+   "relief-60 12: 0.6",
+   "relief-60 13: 0.7",
+   "relief-60 22: 0.4",
+   "relief-60 23: 25.8",
+   "relief-60 38: 0.4",
+   "relief-3000 23: 35.6"
+  ],
+  "over5m": [
+   "relief-60 23: s3.slice.gates[].at 2175.1; s3.commit.traced.line 1459.8"
+  ],
+  "outcomesDiffer": []
+ },
+ "rows": [
+  {
+   "name": "relief-60 1",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 142.8,
+    "s3.commit.strips.lines.inner[]": 34.7,
+    "s3.commit.strips.lines.outer[]": 90.3
+   },
+   "msAfter": 6130,
+   "msBase": 15102
+  },
+  {
+   "name": "relief-60 2",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 61.6,
+    "s3.commit.strips.lines.inner[]": 21.4,
+    "s3.commit.strips.lines.outer[]": 20.3,
+    "s6.perimeter": 61.6,
+    "waterFaces.f[][]": 0.7
+   },
+   "msAfter": 7817,
+   "msBase": 20937
+  },
+  {
+   "name": "relief-60 3",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 992.5,
+    "s3.commit.strips.lines.inner[]": 24.3,
+    "s3.commit.strips.lines.outer[]": 13.3
+   },
+   "msAfter": 4718,
+   "msBase": 15136
+  },
+  {
+   "name": "relief-60 4",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 132.9,
+    "s3.commit.strips.lines.inner[]": 23,
+    "s3.commit.strips.lines.outer[]": 16.9
+   },
+   "msAfter": 4249,
+   "msBase": 11760
+  },
+  {
+   "name": "relief-60 5",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 26.4,
+    "s3.commit.strips.lines.inner[]": 26.4,
+    "s3.commit.strips.lines.outer[]": 21
+   },
+   "msAfter": 4233,
+   "msBase": 12132
+  },
+  {
+   "name": "relief-60 6",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 335.2,
+    "s3.commit.strips.lines.inner[]": 24,
+    "s3.commit.strips.lines.outer[]": 20.2
+   },
+   "msAfter": 3241,
+   "msBase": 10340
+  },
+  {
+   "name": "relief-60 7",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 26.1,
+    "s3.commit.strips.lines.inner[]": 26.1,
+    "s3.commit.strips.lines.outer[]": 20.4
+   },
+   "msAfter": 3116,
+   "msBase": 10346
+  },
+  {
+   "name": "relief-60 8",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 30.3,
+    "s3.commit.strips.lines.inner[]": 23,
+    "s3.commit.strips.lines.outer[]": 25.8
+   },
+   "msAfter": 4178,
+   "msBase": 11988
+  },
+  {
+   "name": "relief-60 9",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 26,
+    "s3.commit.strips.lines.inner[]": 22.8,
+    "s3.commit.strips.lines.outer[]": 20.9
+   },
+   "msAfter": 3398,
+   "msBase": 10481
+  },
+  {
+   "name": "relief-60 10",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1312.5,
+    "s3.commit.strips.lines.inner[]": 26.3,
+    "s3.commit.strips.lines.outer[]": 20.9
+   },
+   "msAfter": 2851,
+   "msBase": 10670
+  },
+  {
+   "name": "relief-60 11",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 26.8,
+    "s3.commit.strips.lines.inner[]": 26.8,
+    "s3.commit.strips.lines.outer[]": 26.1
+   },
+   "msAfter": 7763,
+   "msBase": 15432
+  },
+  {
+   "name": "relief-60 12",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 76.7,
+    "s3.commit.strips.lines.inner[]": 22.6,
+    "s3.commit.strips.lines.outer[]": 76.7,
+    "s6.perimeter": 65.9,
+    "waterFaces.f[][]": 0.6
+   },
+   "msAfter": 9783,
+   "msBase": 21881
+  },
+  {
+   "name": "relief-60 13",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 30.4,
+    "s3.commit.strips.lines.inner[]": 30.4,
+    "s3.commit.strips.lines.outer[]": 31.3,
+    "s3.commit.strips.loose[].edges[]": 4.5,
+    "waterFaces.f[][]": 0.7
+   },
+   "msAfter": 3902,
+   "msBase": 11502
+  },
+  {
+   "name": "relief-60 14",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 79,
+    "s3.commit.strips.lines.inner[]": 28.9,
+    "s3.commit.strips.lines.outer[]": 79
+   },
+   "msAfter": 3877,
+   "msBase": 11928
+  },
+  {
+   "name": "relief-60 15",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 26.5,
+    "s3.commit.strips.lines.inner[]": 22.8,
+    "s3.commit.strips.lines.outer[]": 21.5
+   },
+   "msAfter": 2764,
+   "msBase": 9357
+  },
+  {
+   "name": "relief-60 16",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 34.4,
+    "s3.commit.strips.lines.inner[]": 19.3,
+    "s3.commit.strips.lines.outer[]": 24.7
+   },
+   "msAfter": 3753,
+   "msBase": 11208
+  },
+  {
+   "name": "relief-60 17",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 16,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 33.9,
+    "s3.commit.strips.lines.inner[]": 22.6,
+    "s3.commit.strips.lines.outer[]": 33.9
+   },
+   "msAfter": 3928,
+   "msBase": 11044
+  },
+  {
+   "name": "relief-60 18",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 34.5,
+    "s3.commit.strips.lines.inner[]": 24.2,
+    "s3.commit.strips.lines.outer[]": 24.1
+   },
+   "msAfter": 3204,
+   "msBase": 8637
+  },
+  {
+   "name": "relief-60 19",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1414.6,
+    "s3.commit.strips.lines.inner[]": 70.1,
+    "s3.commit.strips.lines.outer[]": 15.5,
+    "s6.perimeter": 159.2
+   },
+   "msAfter": 3965,
+   "msBase": 12966
+  },
+  {
+   "name": "relief-60 20",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 52.8,
+    "s3.commit.strips.lines.inner[]": 52.8,
+    "s3.commit.strips.lines.outer[]": 25.6,
+    "s3.commit.strips.loose[].edges[]": 52.8
+   },
+   "msAfter": 5036,
+   "msBase": 12216
+  },
+  {
+   "name": "relief-60 21",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 30.2,
+    "s3.commit.strips.lines.inner[]": 23.5,
+    "s3.commit.strips.lines.outer[]": 30.2
+   },
+   "msAfter": 2324,
+   "msBase": 9968
+  },
+  {
+   "name": "relief-60 22",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 36,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 37,
+    "s3.commit.strips.lines.inner[]": 25.2,
+    "s3.commit.strips.lines.outer[]": 26.6,
+    "s6.perimeter": 37,
+    "waterFaces.f[][]": 0.4
+   },
+   "msAfter": 5802,
+   "msBase": 37133
+  },
+  {
+   "name": "relief-60 23",
+   "refusedAfter": "S5 refused E_INVARIANT",
+   "refusedBase": "S5 refused E_INVARIANT",
+   "cut": {
+    "calls": 37,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "s3.commit.gates[].bankAt": 5.1,
+    "s3.commit.strips.lines.inner[]": 1741.8,
+    "s3.commit.strips.lines.outer[]": 2003.5,
+    "s3.commit.traced.gates[].bankAt": 5.1,
+    "s3.commit.traced.line": 1459.8,
+    "s3.commit.traced.waterGates[].bankAt": 5.1,
+    "s3.commit.waterGates[].bankAt": 5.1,
+    "s3.slice.gates[].at": 2175.1,
+    "s3.slice.levelSet.outline": 365.9,
+    "s4.routes[].points[].at": 5481.2,
+    "waterFaces.f[][]": 25.8
+   },
+   "msAfter": 5638,
+   "msBase": 33035
+  },
+  {
+   "name": "relief-60 24",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 35.1,
+    "s3.commit.strips.lines.inner[]": 35.1,
+    "s3.commit.strips.lines.outer[]": 20
+   },
+   "msAfter": 2699,
+   "msBase": 8798
+  },
+  {
+   "name": "relief-60 25",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1521.3,
+    "s3.commit.strips.lines.inner[]": 23.4,
+    "s3.commit.strips.lines.outer[]": 20.2
+   },
+   "msAfter": 2473,
+   "msBase": 9840
+  },
+  {
+   "name": "relief-60 26",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 347.1,
+    "s3.commit.strips.lines.inner[]": 21,
+    "s3.commit.strips.lines.outer[]": 22.3
+   },
+   "msAfter": 3784,
+   "msBase": 10485
+  },
+  {
+   "name": "relief-60 27",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 30.6,
+    "s3.commit.strips.lines.inner[]": 24.1,
+    "s3.commit.strips.lines.outer[]": 30.6
+   },
+   "msAfter": 3309,
+   "msBase": 10409
+  },
+  {
+   "name": "relief-60 28",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 799.5,
+    "s3.commit.strips.lines.inner[]": 21.8,
+    "s3.commit.strips.lines.outer[]": 20.9
+   },
+   "msAfter": 2379,
+   "msBase": 10648
+  },
+  {
+   "name": "relief-60 29",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 40.7,
+    "s3.commit.strips.lines.inner[]": 25.9,
+    "s3.commit.strips.lines.outer[]": 18.4,
+    "s6.perimeter": 40.7
+   },
+   "msAfter": 2994,
+   "msBase": 10930
+  },
+  {
+   "name": "relief-60 30",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 45,
+    "s3.commit.strips.lines.inner[]": 9.8,
+    "s3.commit.strips.lines.outer[]": 33.5
+   },
+   "msAfter": 5236,
+   "msBase": 11986
+  },
+  {
+   "name": "relief-60 31",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 24.1,
+    "s3.commit.strips.lines.inner[]": 22.4,
+    "s3.commit.strips.lines.outer[]": 19.9
+   },
+   "msAfter": 4114,
+   "msBase": 12116
+  },
+  {
+   "name": "relief-60 32",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 25.7,
+    "s3.commit.strips.lines.inner[]": 23.6,
+    "s3.commit.strips.lines.outer[]": 11.7
+   },
+   "msAfter": 3884,
+   "msBase": 12002
+  },
+  {
+   "name": "relief-60 33",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 35.7,
+    "s3.commit.strips.lines.inner[]": 23.2,
+    "s3.commit.strips.lines.outer[]": 35.7
+   },
+   "msAfter": 3336,
+   "msBase": 9642
+  },
+  {
+   "name": "relief-60 34",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1056.9,
+    "s3.commit.strips.lines.inner[]": 22.5,
+    "s3.commit.strips.lines.outer[]": 32.6
+   },
+   "msAfter": 5042,
+   "msBase": 13016
+  },
+  {
+   "name": "relief-60 35",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 11,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 27.6,
+    "s3.commit.strips.lines.inner[]": 27.6,
+    "s3.commit.strips.lines.outer[]": 22.9
+   },
+   "msAfter": 3050,
+   "msBase": 4676
+  },
+  {
+   "name": "relief-60 36",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 11,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 94,
+    "s3.commit.strips.lines.inner[]": 24,
+    "s3.commit.strips.lines.outer[]": 15.9
+   },
+   "msAfter": 1959,
+   "msBase": 3569
+  },
+  {
+   "name": "relief-60 37",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 68.6,
+    "s3.commit.strips.lines.inner[]": 28.8,
+    "s3.commit.strips.lines.outer[]": 31.3
+   },
+   "msAfter": 3844,
+   "msBase": 11349
+  },
+  {
+   "name": "relief-60 38",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 35,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 40.4,
+    "s3.commit.strips.lines.inner[]": 39.7,
+    "s3.commit.strips.lines.outer[]": 32.1,
+    "waterFaces.f[][]": 0.4
+   },
+   "msAfter": 9286,
+   "msBase": 49588
+  },
+  {
+   "name": "relief-60 39",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 24.2,
+    "s3.commit.strips.lines.inner[]": 38.5,
+    "s3.commit.strips.lines.outer[]": 38.5
+   },
+   "msAfter": 2351,
+   "msBase": 9104
+  },
+  {
+   "name": "relief-60 40",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 17,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 49,
+    "s3.commit.strips.lines.inner[]": 25.7,
+    "s3.commit.strips.lines.outer[]": 28.4
+   },
+   "msAfter": 3035,
+   "msBase": 9986
+  },
+  {
+   "name": "relief-3000 1",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 800.4,
+    "s3.commit.strips.lines.inner[]": 35.6,
+    "s3.commit.strips.lines.outer[]": 15
+   },
+   "msAfter": 8210,
+   "msBase": 19309
+  },
+  {
+   "name": "relief-3000 2",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 51.5,
+    "s3.commit.strips.lines.inner[]": 19.9,
+    "s3.commit.strips.lines.outer[]": 23.4
+   },
+   "msAfter": 6024,
+   "msBase": 17314
+  },
+  {
+   "name": "relief-3000 3",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 100.7,
+    "s3.commit.strips.lines.inner[]": 27.8,
+    "s3.commit.strips.lines.outer[]": 22.8
+   },
+   "msAfter": 6840,
+   "msBase": 17463
+  },
+  {
+   "name": "relief-3000 4",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 38.3,
+    "s3.commit.strips.lines.inner[]": 12.4,
+    "s3.commit.strips.lines.outer[]": 38.3,
+    "s3.commit.strips.loose[].edges[]": "only after (4 points)"
+   },
+   "msAfter": 9734,
+   "msBase": 25650
+  },
+  {
+   "name": "relief-3000 5",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1336.7,
+    "s3.commit.strips.lines.inner[]": 21.2,
+    "s3.commit.strips.lines.outer[]": 28.3,
+    "s3.commit.strips.loose[].edges[]": 27190.8
+   },
+   "msAfter": 9520,
+   "msBase": 21292
+  },
+  {
+   "name": "relief-3000 6",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 14,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 86,
+    "s3.commit.strips.lines.inner[]": 22.6,
+    "s3.commit.strips.lines.outer[]": 75.6,
+    "s3.commit.strips.loose[].edges[]": 4.5
+   },
+   "msAfter": 5217,
+   "msBase": 11971
+  },
+  {
+   "name": "relief-3000 7",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1584.4,
+    "s3.commit.strips.lines.inner[]": 19.4,
+    "s3.commit.strips.lines.outer[]": 17.8
+   },
+   "msAfter": 8405,
+   "msBase": 22086
+  },
+  {
+   "name": "relief-3000 8",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 2182.6,
+    "s3.commit.strips.lines.inner[]": 17.9,
+    "s3.commit.strips.lines.outer[]": 22.6,
+    "s3.commit.strips.loose[].edges[]": "only base (2 points)",
+    "s6.perimeter": 257.4
+   },
+   "msAfter": 13112,
+   "msBase": 24082
+  },
+  {
+   "name": "relief-3000 9",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1330.5,
+    "s3.commit.strips.lines.inner[]": 17.3,
+    "s3.commit.strips.lines.outer[]": 20.4,
+    "s3.commit.strips.loose[].edges[]": 1.4
+   },
+   "msAfter": 5925,
+   "msBase": 18298
+  },
+  {
+   "name": "relief-3000 10",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 32,
+    "s3.commit.strips.lines.inner[]": 24.3,
+    "s3.commit.strips.lines.outer[]": 32
+   },
+   "msAfter": 8335,
+   "msBase": 23220
+  },
+  {
+   "name": "relief-3000 11",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 46.9,
+    "s3.commit.strips.lines.inner[]": 23.8,
+    "s3.commit.strips.lines.outer[]": 23.3
+   },
+   "msAfter": 4878,
+   "msBase": 17794
+  },
+  {
+   "name": "relief-3000 12",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 541.8,
+    "s3.commit.strips.lines.inner[]": 30.7,
+    "s3.commit.strips.lines.outer[]": 29.7
+   },
+   "msAfter": 5562,
+   "msBase": 18549
+  },
+  {
+   "name": "relief-3000 13",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 22,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 700.4,
+    "s3.commit.strips.lines.inner[]": 13.6,
+    "s3.commit.strips.lines.outer[]": 83.5
+   },
+   "msAfter": 15132,
+   "msBase": 27018
+  },
+  {
+   "name": "relief-3000 14",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1467.9,
+    "s3.commit.strips.lines.inner[]": 57.4,
+    "s3.commit.strips.lines.outer[]": 36.5,
+    "s3.commit.strips.loose[].edges[]": "only after (2 points)"
+   },
+   "msAfter": 6667,
+   "msBase": 18183
+  },
+  {
+   "name": "relief-3000 15",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1062.9,
+    "s3.commit.strips.lines.inner[]": 16.9,
+    "s3.commit.strips.lines.outer[]": 13.4
+   },
+   "msAfter": 6214,
+   "msBase": 18921
+  },
+  {
+   "name": "relief-3000 16",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 32.2,
+    "s3.commit.strips.lines.inner[]": 32.2,
+    "s3.commit.strips.lines.outer[]": 22.8,
+    "s3.commit.strips.loose[].edges[]": "only base (2 points)"
+   },
+   "msAfter": 10577,
+   "msBase": 24032
+  },
+  {
+   "name": "relief-3000 17",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1008.8,
+    "s3.commit.strips.lines.inner[]": 21.2,
+    "s3.commit.strips.lines.outer[]": 73.1,
+    "s3.commit.strips.loose[].edges[]": 10.2
+   },
+   "msAfter": 10204,
+   "msBase": 24197
+  },
+  {
+   "name": "relief-3000 18",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 797.2,
+    "s3.commit.strips.lines.inner[]": 36.7,
+    "s3.commit.strips.lines.outer[]": 14.8
+   },
+   "msAfter": 5687,
+   "msBase": 19655
+  },
+  {
+   "name": "relief-3000 19",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 23.5,
+    "s3.commit.strips.lines.inner[]": 23.5,
+    "s3.commit.strips.lines.outer[]": 22.6
+   },
+   "msAfter": 11227,
+   "msBase": 24728
+  },
+  {
+   "name": "relief-3000 20",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 25,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 865.7,
+    "s3.commit.strips.lines.inner[]": 24.7,
+    "s3.commit.strips.lines.outer[]": 17.1
+   },
+   "msAfter": 8630,
+   "msBase": 18877
+  },
+  {
+   "name": "relief-3000 21",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 987.6,
+    "s3.commit.strips.lines.inner[]": 33.6,
+    "s3.commit.strips.lines.outer[]": 19
+   },
+   "msAfter": 4643,
+   "msBase": 16423
+  },
+  {
+   "name": "relief-3000 22",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 103.8,
+    "s3.commit.strips.lines.inner[]": 55.1,
+    "s3.commit.strips.lines.outer[]": 32,
+    "s3.commit.strips.loose[].edges[]": 4776.1
+   },
+   "msAfter": 8441,
+   "msBase": 25110
+  },
+  {
+   "name": "relief-3000 23",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 23,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 547.5,
+    "s3.commit.strips.lines.inner[]": 38.6,
+    "s3.commit.strips.lines.outer[]": 38.6,
+    "s3.commit.strips.loose[].edges[]": "only after (2 points)",
+    "waterFaces.f[][]": 35.6
+   },
+   "msAfter": 9686,
+   "msBase": 21823
+  },
+  {
+   "name": "relief-3000 24",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 13,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 48.3,
+    "s3.commit.strips.lines.inner[]": 18.7,
+    "s3.commit.strips.lines.outer[]": 23.2
+   },
+   "msAfter": 7138,
+   "msBase": 12771
+  },
+  {
+   "name": "relief-3000 25",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 24.4,
+    "s3.commit.strips.lines.inner[]": 24.4,
+    "s3.commit.strips.lines.outer[]": 20.4,
+    "s3.commit.strips.loose[].edges[]": 5.8
+   },
+   "msAfter": 7296,
+   "msBase": 18823
+  },
+  {
+   "name": "relief-3000 26",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 363.1,
+    "s3.commit.strips.lines.inner[]": 16.3,
+    "s3.commit.strips.lines.outer[]": 25,
+    "s6.perimeter": 62.7
+   },
+   "msAfter": 10065,
+   "msBase": 21052
+  },
+  {
+   "name": "relief-3000 27",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 960.5,
+    "s3.commit.strips.lines.inner[]": 19.2,
+    "s3.commit.strips.lines.outer[]": 17.5,
+    "s6.perimeter": 38.1
+   },
+   "msAfter": 5889,
+   "msBase": 21100
+  },
+  {
+   "name": "relief-3000 28",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1246.2,
+    "s3.commit.strips.lines.inner[]": 33.5,
+    "s3.commit.strips.lines.outer[]": 19.5,
+    "s3.commit.strips.loose[].edges[]": 1
+   },
+   "msAfter": 7241,
+   "msBase": 18330
+  },
+  {
+   "name": "relief-3000 29",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 625.1,
+    "s3.commit.strips.lines.inner[]": 23.6,
+    "s3.commit.strips.lines.outer[]": 13.9
+   },
+   "msAfter": 6324,
+   "msBase": 19331
+  },
+  {
+   "name": "relief-3000 30",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1244.2,
+    "s3.commit.strips.lines.inner[]": 24,
+    "s3.commit.strips.lines.outer[]": 12.8
+   },
+   "msAfter": 4274,
+   "msBase": 18277
+  },
+  {
+   "name": "relief-3000 31",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 35.6,
+    "s3.commit.strips.lines.inner[]": 21.1,
+    "s3.commit.strips.lines.outer[]": 32.8,
+    "s3.commit.strips.loose[].edges[]": 7.3
+   },
+   "msAfter": 11755,
+   "msBase": 26929
+  },
+  {
+   "name": "relief-3000 32",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 21,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 944.1,
+    "s3.commit.strips.lines.inner[]": 22.7,
+    "s3.commit.strips.lines.outer[]": 22.1
+   },
+   "msAfter": 8488,
+   "msBase": 20735
+  },
+  {
+   "name": "relief-3000 33",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 36.4,
+    "s3.commit.strips.lines.inner[]": 24.6,
+    "s3.commit.strips.lines.outer[]": 31.8
+   },
+   "msAfter": 8087,
+   "msBase": 22084
+  },
+  {
+   "name": "relief-3000 34",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 47.4,
+    "s3.commit.strips.lines.inner[]": 25,
+    "s3.commit.strips.lines.outer[]": 47.4,
+    "s3.commit.strips.loose[].edges[]": 685.2
+   },
+   "msAfter": 9837,
+   "msBase": 24089
+  },
+  {
+   "name": "relief-3000 35",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 18,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 29.1,
+    "s3.commit.strips.lines.inner[]": 5,
+    "s3.commit.strips.lines.outer[]": 14.3
+   },
+   "msAfter": 6512,
+   "msBase": 19663
+  },
+  {
+   "name": "relief-3000 36",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 795.4,
+    "s3.commit.strips.lines.inner[]": 20.5,
+    "s3.commit.strips.lines.outer[]": 12.8
+   },
+   "msAfter": 5804,
+   "msBase": 17484
+  },
+  {
+   "name": "relief-3000 37",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 4621,
+    "s3.commit.strips.lines.inner[]": 63.6,
+    "s3.commit.strips.lines.outer[]": 26.5,
+    "s6.perimeter": 314.3
+   },
+   "msAfter": 11336,
+   "msBase": 27241
+  },
+  {
+   "name": "relief-3000 38",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 19,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 1065.3,
+    "s3.commit.strips.lines.inner[]": 45.6,
+    "s3.commit.strips.lines.outer[]": 46.8
+   },
+   "msAfter": 4420,
+   "msBase": 17075
+  },
+  {
+   "name": "relief-3000 39",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 34,
+    "s3.commit.strips.lines.inner[]": 19.1,
+    "s3.commit.strips.lines.outer[]": 23.7
+   },
+   "msAfter": 12032,
+   "msBase": 24813
+  },
+  {
+   "name": "relief-3000 40",
+   "refusedAfter": "",
+   "refusedBase": "",
+   "cut": {
+    "calls": 20,
+    "inv": 0,
+    "range": 0
+   },
+   "dev": {
+    "districtFaces.f[][]": 20.8,
+    "s3.commit.strips.lines.inner[]": 6.6,
+    "s3.commit.strips.lines.outer[]": 20.8,
+    "s3.commit.strips.loose[].edges[]": 1
+   },
+   "msAfter": 11552,
+   "msBase": 26203
+  }
+ ]
+}

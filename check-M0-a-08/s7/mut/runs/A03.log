@@ -1,0 +1,777 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 12 failed) 837ms
+   ❯ one call of the engine an operation, and no insertion (3)
+     × nothing is drawn together: a strip of 10 cm stays in a difference, and the setbacks are the drawn ones 18ms
+   ❯ the result is cutRegion’s to the byte, over the operands the definition names (3)
+     × booleans, every operation under both fill rules 64ms
+     × buffer, every join and end: the nonzero union of all its parts 56ms
+     × offsetFace: the face’s rings outside every edge’s part; insetRing: its own outline 35ms
+   ❯ real inputs of the callers (9)
+     × a river body (site water/polygons.ts slowRings): relief-3000-23 buffer 66ms
+     × the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), its line: relief-3000-39 union 8ms
+     × the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), the line grown: relief-3000-39 buffer 61ms
+     × a setback line (layout enceinte/strips.ts lines): relief-3000-5 buffer 12ms
+     × a corridor (layout enceinte/strips.ts corridorRings): relief-3000-33 buffer 7ms
+     × S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-253 union 81ms
+     × S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-476 union 59ms
+     × S6’s perimeter at relief-60 seed 183 (Q222): the ring 50 m from the boundary at every vertex 11ms
+ ❯ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests | 1 failed) 536ms
+   ❯ insetRing (§3.7 Insets; §13.1 further limits) (11)
+     × an inset thinner than the attraction distance is a ring, and lastCm the last distance that keeps an area (hardening round S7) 18ms
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 2 failed) 2061ms
+   ❯ the exact pass on cases worked by hand (10)
+     × a crossing on a half that doubles misround: the union ends at (−5, −4) 14ms
+   ❯ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     × over random operands, every operation and both fill rules 142ms
+ ❯ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests | 3 failed) 262ms
+   ❯ booleans: the four operations on two overlapping squares (2)
+     × carries no warning, a result or an empty one: nothing is attracted (hardening round S7) 16ms
+   ❯ booleans: holes, pinches and fill rules (11)
+     × a ring given with repeated points (a doubled vertex, the closing point repeated) is the ring without them: the same result, no warning 3ms
+   ❯ the empty result and the lattice door (§3.11) (3)
+     × a region thinner than the attraction distance is a ring: a strip of 10 cm, a triangle 1 cm high (hardening round S7) 4ms
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 4 failed) 96ms
+   ❯ buffer: strips and ends on one straight segment (4)
+     × carries no warning: nothing is attracted 9ms
+   ❯ buffer: the empty result (§3.11) (2)
+     × a buffer thinner than the attraction distance is a ring: 3 cm to each side of a chain (hardening round S7) 2ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     × every output ring simple, outer rings counter-clockwise, every vertex within 2·√2 · w of the chain 27ms
+     × Q211: a zigzag whose arms nearly coincide gives one ring that holds every clause 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: the four operations on two overlapping squares > carries no warning, a result or an empty one: nothing is attracted (hardening round S7)
+AssertionError: expected { ok: true, …(2) } to match object { ok: true, warnings: [] }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:41:117
+     39|
+     40|   it('carries no warning, a result or an empty one: nothing is attract…
+     41|     for (const op of ['union', 'intersection', 'difference', 'xor'] as…
+       |                                                                                                                     ^
+     42|     expect(booleans('difference', A, A, 'nonzero')).toEqual({ ok: fals…
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: holes, pinches and fill rules > a ring given with repeated points (a doubled vertex, the closing point repeated) is the ring without them: the same result, no warning
+AssertionError: expected { ok: true, …(2) } to match object { ok: true, warnings: [] }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:139:20
+    137|     for (const op of ['union', 'difference'] as const) {
+    138|       const want = booleans(op, [clean], B, 'nonzero');
+    139|       expect(want).toMatchObject({ ok: true, warnings: [] });
+       |                    ^
+    140|       expect(booleans(op, [repeated], B, 'nonzero')).toEqual(want);
+    141|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > the empty result and the lattice door (§3.11) > a region thinner than the attraction distance is a ring: a strip of 10 cm, a triangle 1 cm high (hardening round S7)
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -18,7 +18,12 @@
+          "x": 990,
+          "y": 1000,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:180:103
+    178|
+    179|   it('a region thinner than the attraction distance is a ring: a strip…
+    180|     expect(booleans('intersection', [rect(0, 0, 1000, 1000)], [rect(99…
+       |                                                                                                       ^
+    181|     expect(booleans('union', [R([0, 0], [10, 0], [0, 10])], [], 'nonze…
+    182|     expect(booleans('union', [R([0, 0], [100, 0], [50, 1])], [], 'nonz…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: strips and ends on one straight segment > carries no warning: nothing is attracted
+AssertionError: expected { ok: true, …(2) } to match object { ok: true, warnings: [] }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:63:15
+     61|   it('carries no warning: nothing is attracted', () => {
+     62|     const r = buffer([seg], 100, 'square', 'square');
+     63|     expect(r).toMatchObject({ ok: true, warnings: [] });
+       |               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: the empty result (§3.11) > a buffer thinner than the attraction distance is a ring: 3 cm to each side of a chain (hardening round S7)
+AssertionError: expected { ok: true, …(2) } to match object { ok: true, warnings: [] }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:235:15
+    233|     const chain = [pt(-3825, -6840), pt(-3800, -6890), pt(-7297, -4449…
+    234|     const r = buffer([chain], 3, 'square', 'round');
+    235|     expect(r).toMatchObject({ ok: true, warnings: [] });
+       |               ^
+    236|     expect(rings(r).every(simpleRing)).toBe(true);
+    237|     expect(maxDistFromChain(rings(r), chain)).toBeLessThanOrEqual(3 * …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > every output ring simple, outer rings counter-clockwise, every vertex within 2·√2 · w of the chain
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0:0:0:0:1:0:0:0:0:0:0:0:0:0:0:0:0:0:1:1", endOnFailure: true }
+Counterexample: [[{"x":0,"y":0},{"x":0,"y":1}],30,"round","round"]
+Shrunk 21 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/buffer.test.ts:271:8
+    269|   const end = fc.constantFrom('round', 'square', 'flat' as const);
+    270|   it('every output ring simple, outer rings counter-clockwise, every v…
+    271|     fc.assert(
+       |        ^
+    272|       fc.property(chain, fc.integer({ min: 30, max: 3000 }), join, end…
+    273|         expect(brokenClause(c, w, buffer([c], w, j as 'round', e as 'r…
+
+Caused by: AssertionError: expected 'a warning where nothing is attracted' to be null
+
+- Expected:
+null
+
++ Received:
+"a warning where nothing is attracted"
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:273:80
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/buffer.test.ts:271:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > Q211: a zigzag whose arms nearly coincide gives one ring that holds every clause
+AssertionError: expected 'a warning where nothing is attracted' to be null
+
+- Expected:
+null
+
++ Received:
+"a warning where nothing is attracted"
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:281:49
+    279|   it('Q211: a zigzag whose arms nearly coincide gives one ring that ho…
+    280|     const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    281|     expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+       |                                                 ^
+    282|     expect(rings(r).map((x) => x.length)).toEqual([89]);
+    283|     expect(r.ok && r.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > insetRing (§3.7 Insets; §13.1 further limits) > an inset thinner than the attraction distance is a ring, and lastCm the last distance that keeps an area (hardening round S7)
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -18,7 +18,12 @@
+          "x": 45,
+          "y": 55,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:229:47
+    227|     // a 1 m wide rectangle inset by 45 cm leaves a strip 10 cm wide, …
+    228|     const thin = arenaFace([rect(0, 0, 1000, 100)]);
+    229|     expect(insetRing(thin.tx, thin.face, 45)).toEqual({ ok: true, valu…
+       |                                               ^
+    230|     const { tx, face } = arenaFace([rect(0, 0, 2000, 1000)]);
+    231|     for (let d = 486; d <= 499; d += 1) expect(insetRing(tx, face, d),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > a crossing on a half that doubles misround: the union ends at (−5, −4)
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -38,7 +38,12 @@
+          "x": -5,
+          "y": -4,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:190:15
+    188|   it('a crossing on a half that doubles misround: the union ends at (−…
+    189|     const r = booleans('union', [R([0, 5], [4, 6], [-8, -8])], [R([-12…
+    190|     expect(r).toEqual({ ok: true, value: [R([-12, -9], [-8, -8], [-8, …
+       |               ^
+    191|   });
+    192|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the region is what the operands’ own winding numbers say, and its rings are valid > over random operands, every operation and both fill rules
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:2:2:2:2:3:4:4:2:3:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4:4", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":0,"y":1},{"x":-1,"y":0}],[{"x":0,"y":0},{"x":0,"y":0}]],[[{"x":0,"y":0},{"x":0,"y":0}]],[{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]]
+Shrunk 47 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+    338|     let checked = 0;
+    339|     for (const m of SIZES) {
+    340|       fc.assert(
+       |          ^
+    341|         fc.property(operandIn(m), operandIn(m), fc.array(point(m), { m…
+    342|           const points = qs.filter((q) => clear([...a, ...b], q));
+
+Caused by: AssertionError: expected [ { code: 'W_ATTRACTED', count: 1 } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "W_ATTRACTED",
++     "count": 1,
++   },
++ ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:349:39
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > one call of the engine an operation, and no insertion > nothing is drawn together: a strip of 10 cm stays in a difference, and the setbacks are the drawn ones
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -34,7 +34,12 @@
+          "x": 0,
+          "y": 1000,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:118:15
+    116|   it('nothing is drawn together: a strip of 10 cm stays in a differenc…
+    117|     const r = booleans('difference', A, NEAR, 'nonzero');
+    118|     expect(r).toEqual({ ok: true, value: [R([0, 0], [1000, 0], [1000, …
+       |               ^
+    119|     const { tx, face } = arenaFace([rect(0, 0, 4000, 3000)]);
+    120|     expect(offsetFace(tx, face, [300, 200, 100, 0])).toEqual({ ok: tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the result is cutRegion’s to the byte, over the operands the definition names > booleans, every operation under both fill rules
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:1:0:2:1:2:2:2:3:2:2:2:4:4:4:2:3:3:4:3:4", endOnFailure: true }
+Counterexample: [[[],[[{"x":0,"y":0},{"x":0,"y":-1},{"x":1,"y":0}]]]]
+Shrunk 21 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/regions.test.ts:132:8
+    130|   it('booleans, every operation under both fill rules', { timeout: TIM…
+    131|     const says: Record<BooleanOp, (a: boolean, b: boolean) => boolean>…
+    132|     fc.assert(
+       |        ^
+    133|       fc.property(size.chain((m) => fc.tuple(fc.array(ring(m), { maxLe…
+    134|         for (const fill of ['nonzero', 'evenodd'] as FillRule[]) {
+
+Caused by: AssertionError: union nonzero: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -14,7 +14,12 @@
+          "x": 0,
+          "y": 0,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:136:112
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/regions.test.ts:132:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the result is cutRegion’s to the byte, over the operands the definition names > buffer, every join and end: the nonzero union of all its parts
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:2:1:1:2:2:2:3:2:2:2:2:2:2:2:2:2:2:2:2:2:3:3:3:4:3:3:3:3:3:3:3:3:3:3:4", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":0,"y":-1}],[{"x":0,"y":0}]],1,"round","round"]
+Shrunk 35 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/regions.test.ts:144:8
+
+
+Caused by: AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -18,7 +18,12 @@
+          "x": -1,
+          "y": 0,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:148:48
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/regions.test.ts:144:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the result is cutRegion’s to the byte, over the operands the definition names > offsetFace: the face’s rings outside every edge’s part; insetRing: its own outline
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":4000,"y":0},{"x":4000,"y":3000},{"x":0,"y":3000}]],[0]]
+Shrunk 2 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/regions.test.ts:159:8
+
+
+Caused by: AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -18,7 +18,12 @@
+          "x": 0,
+          "y": 3000,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:167:21
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/regions.test.ts:159:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > a river body (site water/polygons.ts slowRings): relief-3000-23 buffer
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -3166,7 +3166,12 @@
+          "x": -131765,
+          "y": -242210,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:253:17
+    251|       r = buffer(chains, c.halfWidthCm, c.joins, c.ends);
+    252|       const parts = bufferParts(chains, c.halfWidthCm, c.joins, c.ends…
+    253|       expect(r).toEqual(given([parts.ok ? parts.value : []], (w) => w[…
+       |                 ^
+    254|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    255|       if (typeof c.halfWidthCm === 'number') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), its line: relief-3000-39 union
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -726,7 +726,12 @@
+          "x": 27447,
+          "y": -3413,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:267:17
+    265|       r = booleans(c.op, a, b, c.fill);
+    266|       expect([c.op, c.fill]).toEqual(['union', 'nonzero']);
+    267|       expect(r).toEqual(given([a, b], (w) => w[0] !== 0 || w[1] !== 0)…
+       |                 ^
+    268|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    269|       if (c.town.startsWith('integrated')) perimeterAt50m(r.value, a[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), the line grown: relief-3000-39 buffer
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -3752,7 +3752,12 @@
+          "x": 11444,
+          "y": -23238,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:253:17
+    251|       r = buffer(chains, c.halfWidthCm, c.joins, c.ends);
+    252|       const parts = bufferParts(chains, c.halfWidthCm, c.joins, c.ends…
+    253|       expect(r).toEqual(given([parts.ok ? parts.value : []], (w) => w[…
+       |                 ^
+    254|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    255|       if (typeof c.halfWidthCm === 'number') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > a setback line (layout enceinte/strips.ts lines): relief-3000-5 buffer
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -672,7 +672,12 @@
+          "x": 11702,
+          "y": -17577,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:253:17
+    251|       r = buffer(chains, c.halfWidthCm, c.joins, c.ends);
+    252|       const parts = bufferParts(chains, c.halfWidthCm, c.joins, c.ends…
+    253|       expect(r).toEqual(given([parts.ok ? parts.value : []], (w) => w[…
+       |                 ^
+    254|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    255|       if (typeof c.halfWidthCm === 'number') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > a corridor (layout enceinte/strips.ts corridorRings): relief-3000-33 buffer
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -118,7 +118,12 @@
+          "x": -4688,
+          "y": 22854,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:253:17
+    251|       r = buffer(chains, c.halfWidthCm, c.joins, c.ends);
+    252|       const parts = bufferParts(chains, c.halfWidthCm, c.joins, c.ends…
+    253|       expect(r).toEqual(given([parts.ok ? parts.value : []], (w) => w[…
+       |                 ^
+    254|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    255|       if (typeof c.halfWidthCm === 'number') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-253 union
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -6582,7 +6582,12 @@
+          "x": 25249,
+          "y": -101385,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:267:17
+    265|       r = booleans(c.op, a, b, c.fill);
+    266|       expect([c.op, c.fill]).toEqual(['union', 'nonzero']);
+    267|       expect(r).toEqual(given([a, b], (w) => w[0] !== 0 || w[1] !== 0)…
+       |                 ^
+    268|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    269|       if (c.town.startsWith('integrated')) perimeterAt50m(r.value, a[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-476 union
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -6162,7 +6162,12 @@
+          "x": 18125,
+          "y": -101343,
+        },
+      ],
+    ],
+-   "warnings": [],
++   "warnings": [
++     {
++       "code": "W_ATTRACTED",
++       "count": 1,
++     },
++   ],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:267:17
+    265|       r = booleans(c.op, a, b, c.fill);
+    266|       expect([c.op, c.fill]).toEqual(['union', 'nonzero']);
+    267|       expect(r).toEqual(given([a, b], (w) => w[0] !== 0 || w[1] !== 0)…
+       |                 ^
+    268|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    269|       if (c.town.startsWith('integrated')) perimeterAt50m(r.value, a[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > S6’s perimeter at relief-60 seed 183 (Q222): the ring 50 m from the boundary at every vertex
+AssertionError: expected [ { code: 'W_ATTRACTED', count: 1 } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "code": "W_ATTRACTED",
++     "count": 1,
++   },
++ ]
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:301:24
+    299|     const r = booleans('union', [boundary], [curve], 'nonzero');
+    300|     if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+    301|     expect(r.warnings).toEqual([]);
+       |                        ^
+    302|     expect(regionProblems(r.value)).toEqual([]);
+    303|     perimeterAt50m(r.value, boundary);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  22 failed | 95 passed (117)
+   Start at  15:36:15
+   Duration  4.53s (tests 60%, transform 27%, import 10%, setup 2%)
+
+  Transform  |kernel| transforming modules took 3.29s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

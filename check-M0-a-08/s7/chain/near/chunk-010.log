@@ -1,0 +1,27 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |testkit| test/runner/primitives.test.ts (32 tests) 11168ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (32)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 799ms
+     ✓ warp: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 314ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2829ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 331ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1281ms
+     ✓ query: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 329ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 389ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 405ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 2009ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 372ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 463ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  16:12:04
+   Duration  16.65s (tests 68%, transform 27%, import 5%)
+
+  Transform  |testkit| transforming modules took 4.44s · 27% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/near/chunk-010.json

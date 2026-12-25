@@ -1,0 +1,64 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 17.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 21.46 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 25.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 26.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 31.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 51.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/attracted-input.test.ts (10 tests) 212ms
+stdout | test/kernel/arr-bands/agreement-corridor.test.ts > corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) > the built blocks and the bands, by attraction
+arr-bands/corridorUnion: 10000 cases — drawn 9995 (unattracted 2858, share 0.286; attracted 7137); passed 2858 + 7137; refusals {}; unjudged 0; settled {"input-refused":5}; notes {"split-antenna":92}; sources {"polygon-wide":4530,"polygon+chord":3012,"polygon":5856,"faceSet-triangular+chord":218,"width-step":3306,"faceSet-curved+chord":222,"faceSet-C-shaped+chord":238,"faceSet-round-joined+chord":266,"faceSet-concave":212,"fix/tunnel-corridor":1014,"faceSet-round-joined":228,"faceSet-concave+chord":234,"faceSet-C-shaped":226,"faceSet-triangular":204,"faceSet-curved":224}; guard 1000
+arr-bands/corridorUnion-bands: 10000 cases — drawn 9995 (unattracted 2858, share 0.286; attracted 7137); passed 2858 + 7137; refusals {}; unjudged 0; settled {"input-refused":5}; notes {"split-antenna":92}; sources {"polygon-wide":4530,"polygon+chord":3012,"polygon":5856,"faceSet-triangular+chord":218,"width-step":3306,"faceSet-curved+chord":222,"faceSet-C-shaped+chord":238,"faceSet-round-joined+chord":266,"faceSet-concave":212,"fix/tunnel-corridor":1014,"faceSet-round-joined":228,"faceSet-concave+chord":234,"faceSet-C-shaped":226,"faceSet-triangular":204,"faceSet-curved":224}; guard 1000
+
+stdout | test/kernel/arr-bands/agreement-corridor.test.ts > corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) > a dead-end spine on a spine-less boundary: the lane’s round caps meet the ring, its kerb pieces close on it (N-57 (2))
+arr-bands/deadEnd: 866 of 1000 cases — drawn 866 (unattracted 492; attracted 374); passed 492 + 374; refusals {}; unjudged 0; settled {}; notes {}
+arr-bands/deadEnd-bands: 866 of 1000 cases — drawn 866 (unattracted 492; attracted 374); passed 492 + 374; refusals {}; unjudged 0; settled {}; notes {}
+
+stdout | test/kernel/arr-bands/agreement-corridor.test.ts > corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) > the generators widened (hardening round S14, notes row 13): dead-end lanes with square ends, ways across with a half-width profile
+arr-bands/widened: 947 of 1000 cases — drawn 947 (unattracted 278; attracted 669); passed 278 + 669; refusals {}; unjudged 0; settled {}; notes {"split-antenna":3}; sources {"dead-end-square":962,"polygon+profile":932}
+arr-bands/widened-bands: 947 of 1000 cases — drawn 947 (unattracted 278; attracted 669); passed 278 + 669; refusals {}; unjudged 0; settled {}; notes {"split-antenna":3}; sources {"dead-end-square":962,"polygon+profile":932}
+
+ ✓ |testkit| test/kernel/arr-bands/agreement-corridor.test.ts (10 tests) 507393ms
+   ✓ corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) (10)
+     ✓ the built blocks and the bands, by attraction 473494ms
+     ✓ a dead-end spine on a spine-less boundary: the lane’s round caps meet the ring, its kerb pieces close on it (N-57 (2)) 7965ms
+     ✓ the generators widened (hardening round S14, notes row 13): dead-end lanes with square ends, ways across with a half-width profile 25192ms
+stdout | test/kernel/arr-bands/agreement-tilerings.test.ts > tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) > every ring’s pieces, on the strict side; the overlap refusal only where the oracle’s piece has a hole
+arr-bands/tileRings: 10000 cases — drawn 28263 (unattracted 28263, share 1.000; attracted 0); passed 28263 + 0; refusals {}; unjudged 0; settled {"overlap":262}; notes {}; sources {"arb":26855,"fix/tilerings-cut-in-two":452,"fix/tilerings-covered":486,"fix/seed-clip-rotated-t":470}; guard 1000
+
+ ✓ |testkit| test/kernel/arr-bands/agreement-tilerings.test.ts (1 test) 24365ms
+   ✓ tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) (1)
+     ✓ every ring’s pieces, on the strict side; the overlap refusal only where the oracle’s piece has a hole 24349ms
+ ✓ |testkit| test/kernel/arr-bands/guard.test.ts (3 tests) 209ms
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > an unattracted case: an invalid ours that passes compareSplit against the oracle fails the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > the control: a valid ours of the same region passes the judge and the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/harness.test.ts (11 tests) 101ms
+ ✓ |testkit| test/kernel/arr-bands/representation.test.ts (2 tests) 87532ms
+   ✓ kerb and corridorUnion read the geometry and the ids, never the representation (§3.3, C-0207 (5), C-0230) (2)
+     ✓ the integration check’s repros: the same kerb and the same S9 commit on the loaded and start-re-drawn copies 2910ms
+     ✓ M0-k-02’s M0 constructive set at seeds 0 and 1: no arena’s band ops tell its copies apart 84620ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  16:08:28
+   Duration  625.38s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/near/chunk-007.json

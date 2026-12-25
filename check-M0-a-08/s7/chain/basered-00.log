@@ -1,0 +1,537 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/base
+
+stderr | test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing)
+summaries/M0-e-06.json: the derivation's sources moved since the run (350 → 361 files); the canary judges the summary, the session's Q36 procedure decides a re-run
+
+ ❯ |bench| test/site/summary.test.ts (13 tests | 1 failed) 19477ms
+   ✓ the committed summary is the full CITY run (note 1) (4)
+     ✓ CITY, seeds 1 … DEFAULT_SEEDS, both fixtures × both configurations: every group holds every seed 2ms
+     ✓ each stage accounts for every derivation, and each work counter's quantiles span the derivations that reached its stage 2ms
+     ✓ it is this code's fold (the Q36-class re-run on the round's receipts): the bed observed on fitting rivers, the shared wet sides counted, the corpus downgrades by cause 2ms
+     ✓ its verdicts are its groups' folded (fail if any group fails, else pass if any observed), and pass only when every bar passed 0ms
+   ✓ the refusal census names its seeds (hardening round S3, Q122) and each text with its seeds (S4, note 25) (1)
+     ✓ every refusal class of every group: stage × code → the sorted seeds, their count the stage's refused count, the message once, every distinct text with its seeds 2ms
+   ✓ the per-stage work blocks (hardening round S3, Q118) (3)
+     ✓ STAGE_WORK is M0-f-03b's STAGE_CHARGES for every stage the spike runs 0ms
+     ✓ every stage that ran in a group has a block of n > 0 for every counter it charges, in the reader's form with the table's unit 8ms
+     ✓ read in M0-f-03b's reader form, one stage per group, the blocks leave no e-06 row unbounded (the reader's one-loop change, REPORTED) 43ms
+   ❯ the summary is anchored to what it was derived on (hardening round S3, Q36) (5)
+     ✓ the anchor names the tree, the harness's and the derivation's sources, and the canary 1ms
+     ✓ the harness (bench/src/site) is byte for byte the code the summary was derived and folded with: a changed harness re-runs the summary 3ms
+     ✓ hardening round S4 (Q137): a citation renumber in a copy of the harness keeps its digest; an edit of its code moves it 17ms
+     × the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36) 19348ms
+     ✓ the derivation's sources: recorded and reported, never failed on (C-0453: a strict digest is red at every stage landing) 45ms
+ ❯ |bench| test/determinism/pair.test.ts (12 tests | 1 failed) 34341ms
+   ✓ the re-derivation pair at one seed (C-0090) (2)
+     ✓ re-draws S5, S6 and S8 and leaves S1, S3 and S4 as they were 23197ms
+     ✓ every S1 and S4 entity survives identically; the S5 / S6 / S8 entities match per kind with 0 duplicate ids and 0 silent re-binds 45ms
+   ✓ the standing check on a pair whose standing stage moved (hardening S1, check note 2) (1)
+     ✓ a fresh side with a tampered S1, S3 or S4 root, or none, has rootsEqual false; its records and entities as they were 49ms
+   ✓ the entities read from the run (1)
+     ✓ anchor each kind on the arena: a junction at its vertex, a bridge on its river, a district by its seed feature, a way by its ends 7ms
+   ❯ the mint after the matching on a real pair (C-0274; the CITY bar form found 196 pre-mint duplicates) (1)
+     × a fresh entity whose natural address the batch retires and hands on takes ~k: 0 duplicate ids (the fusion spike at seed 6) 9600ms
+   ✓ the two contracts' counters (3)
+     ✓ count nothing on a sound hand-on 1ms
+     ✓ apply the mint's one collision rule before counting (§6.3, C-0274): a taken natural address takes ~k, never a duplicate 1ms
+     ✓ count a duplicate address and every kind of silent re-bind (planted in the result) 1ms
+   ✓ the hand-on's uniqueness (hardening S2, Q124) (3)
+     ✓ a succession handing a natural holder's address: the successor keeps it, the holder takes ~k, whichever sorts first (§6.3) 1ms
+     ✓ a planted succession that hands a held id is refused, minted fresh and counted: a survivor's, another successor's, a fresh entity's own 5ms
+     ✓ the final addresses are held once for any planted hand-on, and every refusal is counted (fast-check) 42ms
+   ✓ the timing workload (1)
+     ✓ is the pair as M0-d-05b times it, stamped by M0-f-01's harness (CONTENDED here, never a result) 1389ms
+ladder-coverage: unknown argument "--nope"
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --plain takes a seed (a whole number)
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --plain takes a seed (a whole number)
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --kernel-draws takes a whole number ≥ 1
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+ladder-coverage: --kernel-draws takes a whole number ≥ 1
+usage: corepack pnpm bench -- ladder-coverage [--plain SEED | --no-plain] [--kernel-draws N] [--no-summary]
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered true
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 0, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered true; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered false
+S8 F-CUT pre: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/reflex)
+S8 F-CUT antenna: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/antenna)
+S8 F-CUT a@attempt>=1: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/turned-frame)
+S8 F-CUT b: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/mean-normal)
+S8 F-CUT W_CUT_SLID: fixture 1, controls 0, plain 2 slide_steps; bugs 0 (cut/slide)
+S8 F-CUT d: fixture 1, controls 0, plain 2 rung_uses; bugs 0 (cut/court)
+S4/S5b F-ROUTE another_site: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/another-site)
+S4/S5b F-ROUTE slope: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/slope)
+S4/S5b F-ROUTE unserved: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (route/unserved)
+S5c F-NUM re_propose: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/re-propose)
+S5c F-NUM reject: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (growth/reject)
+S1 F-RIVER carve: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/sink)
+S1 F-RIVER retrace: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/ridge)
+S1 F-RIVER inlet: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (river/eastward)
+S3 F-WALL redraw: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/redraw)
+S3 F-WALL drop: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/drop)
+S3/S5a trace F-WALL reoffset: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/reoffset)
+S3/S5a trace F-WALL union_simplify: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (wall/union-simplify)
+S5d F-BUDGET-STAGE top_up: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/top-up)
+S5d F-BUDGET-STAGE accept_shortfall: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (budget/accept)
+S1 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/hydro)
+S6 fields F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/fields)
+S3 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s3)
+S4/S5b F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/route-s4)
+S5c F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/growth)
+S6 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/grower)
+S8 F-WORK work_cut: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/cut)
+kernel F-WORK E_WORK_LIMIT: fixture 1, controls 0, plain 0 rung_uses; bugs 0 (work/kernel)
+ladders 46; kernel rows 16 covered false; stage rows 79 (51 deferred); table problems 0; control bugs 0; covered false
+ ❯ |bench| test/ladder-coverage/entry.test.ts (6 tests | 1 failed) 449ms
+   ❯ bench -- ladder-coverage (6)
+     ✓ refuses an unknown argument, a bad seed and a bad draw count (exit 64), running nothing 3ms
+     × the summary’s home is docs/build/summaries/M0-x-05.json (C-0067) 10ms
+     ✓ a whole run on the fixture registry: the plain baseline asked for at seed 1, the report written, the summary the same bytes twice, exit 0 410ms
+     ✓ `--plain 7` asks for the baseline at seed 7; `--no-plain`, `--kernel-draws` and `--no-summary` write no summary 11ms
+     ✓ exits 1 when a planted fixture reaches no rung, its row reported not reached 5ms
+     ✓ exits 1 when the kernel ladders are not covered, every stage rung covered (C-0109: one verdict over §5.2) 3ms
+ ❯ |kernel| test/arr/bands/closing.test.ts (8 tests | 2 failed) 1898ms
+   ❯ an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing (4)
+     ✓ seed 20261011 draw 1263: face 1 read faithfully, no closing (before: folded, its run vertex (1538, 3986) 260 cm inside way:1’s band); the read after the commit the same region 710ms
+     ✓ seed 1012 draw 3369: face 1 read faithfully, no closing (before: along to (2251, 3991)); the read after the commit within N-43’s bound of it 124ms
+     × fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it 230ms
+     ✓ fast-check’s shrunk counterexample of seed 1012: face 1 read faithfully, no closing (before: folded onto (3693, 3985)); every read after the commit the read before it 64ms
+   ❯ C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded (3)
+     ✓ seed 20261011 draw 1263, round S15’s face 1 outline: its end at (4000, 3931) is folded onto (2362, 3977), never closed along to (1538, 3986); B-FUZZ’s judge holds 519ms
+     ✓ seed 1012 draw 3369, round S15’s face 1 outline: its end at (2693, 3986) never closed along to (2251, 3991), which kerb(F) no longer holds after the op — pinned first, then folded; B-FUZZ’s judge holds 152ms
+     × seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds 50ms
+   ✓ a split never cuts a block of its face: one the insertion laid between two of them is left out (C-0422; B-SPLIT, N-52 (2)) (1)
+     ✓ seed 1012 draw 7964: face 1 keeps one block, no split between two blocks 45ms
+ ❯ |bench| test/fusion/derive.test.ts (12 tests | 2 failed) 44543ms
+   ✓ the fusion run’s stand-in districts (C-0034) (2)
+     ✓ each walled coarse face its own district, banded by 1 − d ÷ R from the plaza, its stage the innermost wall holding it 4ms
+     ✓ the corpus re-runs on the stand-in faces as read before S8: one face each, far fewer than the blocks 0ms
+   ✓ the integrated run’s districts (1)
+     ✓ banded by the district’s pass-1 prosperity cut by the town’s FieldBands; the corpus on S6’s faces, before S8 0ms
+   ❯ both runs (9)
+     ✓ fusion: the face counts, the bands' samples, the cut lengths in metres 2ms
+     × fusion: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin 7ms
+     ✓ fusion: roads leaving each walled stage counted against its main gates; no lane in a wall strip 9ms
+     ✓ fusion: the work rows — S5c's two counters per growth stage, S8's three per district, units the law inverted 1ms
+     ✓ integrated: the face counts, the bands' samples, the cut lengths in metres 2ms
+     × integrated: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin 4ms
+     ✓ integrated: roads leaving each walled stage counted against its main gates; no lane in a wall strip 9ms
+     ✓ integrated: the work rows — S5c's two counters per growth stage, S8's three per district, units the law inverted 1ms
+     ✓ the restart guard counts a registered stage the order never ran 5527ms
+ ❯ |bench| test/fusion/hausdorff.test.ts (12 tests | 3 failed) 145636ms
+   ✓ the ring geometry (canonical forms, Hausdorff, the bound) (5)
+     ✓ one closed point set has one canonical form: rotation, direction, a closing vertex, repeats and collinear vertices 3ms
+     ✓ a spike folds back to its base and the base corner stays (the smoke’s fusion seed 21 block: S9’s face with a 27 cm spur) 1ms
+     ✓ a 1 cm shift of one vertex is a Hausdorff distance > 0 (at most the shift), never 0 1ms
+     ✓ the distance is bracketed from above within its tolerance, the maximum met inside an edge as well as at a vertex 110ms
+     ✓ N-52 (1)’s bound is 2 · √2 · attractCm, judged exactly at the vertices: 5 408 cm² in, 5 409 out 6ms
+   ✓ the kerb S8 stopped on (C-0270 (5), N-57 (4)) (1)
+     ✓ is the record — the kerb at the cut, never re-read; for a split block the parent’s, its children’s stop kerbs rebuilt by stopRegion (drift.test.ts) 0ms
+   ✓ the exact-0 share’s ratchet (N-52 (5), C-0438 (4)) (1)
+     ✓ is N-52 (5)’s 0.95 and the bound 2 · √2 · attractCm squared 0ms
+   ❯ S8 ≡ S9 on the flat fixture (the test size) (5)
+     ✓ a planted 1 cm shift of one vertex of every working block fails the check (exact share 0 < the floor); a 1 m shift breaks the bound 58878ms
+     ✓ the census’s positive control (hardening round S1, notes row 3): a refused S9 union and a kerb read off every face are each counted where the run met them, and every block they touch reads beyond the bound 16728ms
+     ❯ seeds 1 – 2, both runs (3)
+       × the Hausdorff check equals 0 on every seed (seeds 1 – 2, both runs): no block beyond 2 · √2 · attractCm, the stop kerb’s drift within it, the exact share ≥ N-52 (5)’s 0.95 (C-0438 (4); C-0320 (4)’s 0.91 raised) 7ms
+       × the skeleton corpus on the district faces: 0 downgrades on seeds 1 – 2, both runs (N-52 (5)) 5ms
+       × the refusal census (J264) reads zero on seeds 1 – 2, both runs: no stage, union, kerb read or corpus refusal 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/closing.test.ts > an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing > fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it
+AssertionError: expected [ [ +0, [] ], [ 1, …(1) ], …(2) ] to deeply equal [ [ +0, [] ], [ 1, …(1) ], …(2) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      [],
+    ],
+    [
+      1,
+      [
+-       "35,0 4000,0 4000,3933 3948,3934 3898,3936 3796,3938 3746,3940 3644,3942 3593,3944 3543,3945 3492,3946 3441,3948 3391,3949 3340,3950 3289,3952 3239,3953 3188,3955 3137,3956 3087,3957 3036,3959 2985,3960 2935,3961 2884,3963 2782,3965 2732,3967 2630,3969 2580,3971 2543,3938 2515,3894 2487,3851 2460,3807 2404,3719 2376,3676 2292,3544 2264,3501 2237,3457 2181,3369 2153,3326 2069,3194 2042,3151 1958,3019 1930,2976 1846,2844 1819,2801 1707,2625 1679,2582 1623,2494 1596,2450 1568,2407 1484,2275 1456,2232 1428,2188 1401,2144 1373,2100 1345,2057 1261,1925 1233,1882 1205,1838 1178,1794 1150,1750 1122,1707 1038,1575 1010,1532 983,1488 927,1400 899,1357 787,1181 760,1138 676,1006 648,963 564,831 537,788 453,656 425,613 369,525 342,481 314,438 230,306 202,263 146,175 119,131 91,88",
++       "35,0 4000,0 4000,3933 3948,3934 3898,3936 3796,3938 3746,3940 3644,3942 3593,3944 3543,3945 3492,3946 3441,3948 3391,3949 3340,3950 3289,3952 3239,3953 3188,3955 3137,3956 3087,3957 3036,3959 2985,3960 2935,3961 2884,3963 2782,3965 2580,3971 2543,3938 2515,3894 2487,3851 2460,3807 2404,3719 2376,3676 2292,3544 2264,3501 2237,3457 2181,3369 2153,3326 2069,3194 2042,3151 1958,3019 1930,2976 1846,2844 1819,2801 1707,2625 1679,2582 1623,2494 1596,2450 1568,2407 1484,2275 1456,2232 1428,2188 1401,2144 1373,2100 1345,2057 1261,1925 1233,1882 1205,1838 1178,1794 1150,1750 1122,1707 1038,1575 1010,1532 983,1488 927,1400 899,1357 787,1181 760,1138 676,1006 648,963 564,831 537,788 453,656 425,613 369,525 342,481 314,438 230,306 202,263 146,175 119,131 91,88",
+      ],
+    ],
+    [
+      2,
+      [
+
+ ❯ test/arr/bands/closing.test.ts:134:26
+    132|     ]);
+    133|     faithfulNoClosing(r);
+    134|     expect([...r.after]).toEqual([...r.before]);
+       |                          ^
+    135|     expect(r.cu.blocks.length).toBe(2);
+    136|     expect(r.cu.wholeBand).toEqual([0, 3]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |kernel| test/arr/bands/closing.test.ts > C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded > seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds
+AssertionError: expected [] to match object [ { kind: 'along', face: +0, …(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "contact": {
+-       "x": 15,
+-       "y": 887,
+-     },
+-     "end": 0,
+-     "face": 0,
+-     "kind": "along",
+-     "piece": 0,
+-     "pin": {
+-       "x": 0,
+-       "y": 1631,
+-     },
+-     "tip": {
+-       "x": 41,
+-       "y": 887,
+-     },
+-   },
+- ]
++ []
+
+ ❯ test/arr/bands/closing.test.ts:225:22
+    223|     };
+    224|     const closings = bandClosings(p);
+    225|     expect(closings).toMatchObject([{ kind: 'along', face: 0, piece: 0…
+       |                      ^
+    226|     expect(closingsBeyond(closings, kerbOf)).toEqual([]);
+    227|     expect(normals(kerbOf(0) ?? []).join(' ')).toContain('0,1631');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |bench| test/determinism/pair.test.ts > the mint after the matching on a real pair (C-0274; the CITY bar form found 196 pre-mint duplicates) > a fresh entity whose natural address the batch retires and hands on takes ~k: 0 duplicate ids (the fusion spike at seed 6)
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ test/determinism/pair.test.ts:193:20
+    191|     // before the mint the routine's own addresses collide: a fresh S8…
+    192|     const before = duplicateIds(r.result, old, fresh, { addressOf: r.r…
+    193|     expect(before).toBeGreaterThanOrEqual(1);
+       |                    ^
+    194|     expect(r.duplicateIds).toBe(0);
+    195|     expect(r.silentRebinds).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |bench| test/fusion/derive.test.ts > both runs > fusion: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin
+ FAIL  |bench| test/fusion/derive.test.ts > both runs > integrated: the street network holds every S4 / S5 way and every lane; S5c's streets read from their origin
+AssertionError: expected 0 to be greater than 0
+ ❯ test/fusion/derive.test.ts:136:21
+    134|         }
+    135|       }
+    136|       expect(grown).toBeGreaterThan(0);
+       |                     ^
+    137|       expect(doc.wall).toEqual(wallLines(state(d)).at(-1)?.ring);
+    138|       // A street whose committed run ends at its origin is read rever…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |bench| test/fusion/hausdorff.test.ts > S8 ≡ S9 on the flat fixture (the test size) > seeds 1 – 2, both runs > the Hausdorff check equals 0 on every seed (seeds 1 – 2, both runs): no block beyond 2 · √2 · attractCm, the stop kerb’s drift within it, the exact share ≥ N-52 (5)’s 0.95 (C-0438 (4); C-0320 (4)’s 0.91 raised)
+AssertionError: integrated seed 1: expected 0.9333333333333333 to be greater than or equal to 0.95
+ ❯ test/fusion/hausdorff.test.ts:287:41
+    285|         expect(h.maxCm, at).toBeLessThanOrEqual(S8S9_BOUND_CM + 1e-9);
+    286|         expect(h.driftMaxCm, at).toBeLessThanOrEqual(S8S9_BOUND_CM + 1…
+    287|         expect(h.zero / h.compared, at).toBeGreaterThanOrEqual(S8S9_EX…
+       |                                         ^
+    288|         expect(h.missCm).toHaveLength(h.compared - h.zero);
+    289|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |bench| test/fusion/hausdorff.test.ts > S8 ≡ S9 on the flat fixture (the test size) > seeds 1 – 2, both runs > the skeleton corpus on the district faces: 0 downgrades on seeds 1 – 2, both runs (N-52 (5))
+AssertionError: expected { at: 'integrated seed 2', …(4) } to deeply equal { at: 'integrated seed 2', …(4) }
+
+- Expected
++ Received
+
+  {
+    "at": "integrated seed 2",
+    "failures": 0,
+    "hits": 0,
+-   "roof": 0,
++   "roof": 1,
+    "spine": 0,
+  }
+
+ ❯ test/fusion/hausdorff.test.ts:296:216
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |bench| test/fusion/hausdorff.test.ts > S8 ≡ S9 on the flat fixture (the test size) > seeds 1 – 2, both runs > the refusal census (J264) reads zero on seeds 1 – 2, both runs: no stage, union, kerb read or corpus refusal
+AssertionError: expected { at: 'integrated seed 2', …(9) } to deeply equal { at: 'integrated seed 2', …(9) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  {
+    "at": "integrated seed 2",
+-   "corpusRoof": 0,
++   "corpusRoof": 1,
+    "corpusSpine": 0,
+    "degraded": 0,
+    "kerbReads": 0,
+    "kernelDowngrades": 0,
+    "kernelWorkLimitHits": 0,
+
+ ❯ test/fusion/hausdorff.test.ts:304:39
+    302|       for (const r of recs) {
+    303|         const at = `${r.run} seed ${String(r.seed)}`;
+    304|         expect({ at, ...r.refusals }).toEqual({ at, s8: 0, s9: 0, kerb…
+       |                                       ^
+    305|         expect({ at, restarts: r.restarts, bugs: r.bugs }).toEqual({ a…
+    306|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |bench| test/ladder-coverage/entry.test.ts > bench -- ladder-coverage > the summary’s home is docs/build/summaries/M0-x-05.json (C-0067)
+AssertionError: expected '/home/user/maps-scratch/waves/check-M…' to match /\/plat\/docs\/build\/summaries\/…/plat\
+
+- Expected:
+/\/plat\/docs\/build\/summaries\/M0-x-05\.json$/
+
++ Received:
+"/home/user/maps-scratch/waves/check-M0-a-08/s7/base/docs/build/summaries/M0-x-05.json"
+
+ ❯ test/ladder-coverage/entry.test.ts:44:46
+     42|
+     43|   it('the summary’s home is docs/build/summaries/M0-x-05.json (C-0067)…
+     44|     expect(SUMMARY_PATH.replace(/\\/g, '/')).toMatch(/\/plat\/docs\/bu…
+       |                                              ^
+     45|   });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |bench| test/site/summary.test.ts > the summary is anchored to what it was derived on (hardening round S3, Q36) > the canary CITY record re-derived on this tree is the run's: a stage change that moves it makes the summary stale (re-run, Q36)
+AssertionError: relief-60 coarse seed 46 moved: re-run the summary (Q36): expected 'd952cad8669ebd849f957ddfc6a692727e795…' to be 'eb2046ddce3ce2c1d605e075f6b0228c8d28d…' // Object.is equality
+
+Expected: "eb2046ddce3ce2c1d605e075f6b0228c8d28d3a4d3d5fd743ac9bd6db6b0e2b0"
+Received: "d952cad8669ebd849f957ddfc6a692727e79541bfafe6486fd58fb4af1cb5a21"
+
+ ❯ test/site/summary.test.ts:258:119
+    256|     const r = runSpikeTask({ fixture: c.fixture, config: c.config as '…
+    257|     expect(Object.values(r.record.stages).every((o) => o === 'ok'), JS…
+    258|     expect(recordDigest(r.record), `${c.fixture} ${c.config} seed ${St…
+       |                                                                                                                       ^
+    259|   });
+    260|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  10 failed | 53 passed (63)
+   Start at  17:40:13
+   Duration  149.65s (tests 94%, transform 4%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/basered-00.json

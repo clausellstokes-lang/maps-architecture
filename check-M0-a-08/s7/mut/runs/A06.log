@@ -1,0 +1,79 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 2 failed) 3315ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × the three texts, verbatim 7ms
+     × each, through every operation 8ms
+ ❯ |kernel| test/arr/bands/exactread.test.ts (6 tests | 1 failed) 1223ms
+   ❯ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     × (v) ENGINE_REFUSALS verbatim, and every `check` of the engine’s source names one of them; a throw that is no listed check propagates 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed > (v) ENGINE_REFUSALS verbatim, and every `check` of the engine’s source names one of them; a throw that is no listed check propagates
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "cutRegion: a face cycle that does not close",
+    "cutRegion: the kept boundary does not close",
+-   "cutRegion: two pieces cross at no vertex",
+  ]
+
+ ❯ test/arr/bands/exactread.test.ts:179:29
+    177|   it('(v) ENGINE_REFUSALS verbatim, and every `check` of the engine’s …
+    178|     const texts = ['cutRegion: a face cycle that does not close', 'cut…
+    179|     expect(ENGINE_REFUSALS).toEqual(texts);
+       |                             ^
+    180|     const src = readFileSync(new URL('../../../src/arr/onePass.ts', im…
+    181|     const named = new Map([...src.matchAll(/^const (\w+) = '(cutRegion…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > the three texts, verbatim
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "cutRegion: a face cycle that does not close",
+    "cutRegion: the kept boundary does not close",
+-   "cutRegion: two pieces cross at no vertex",
+  ]
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:181:29
+    179|   const TEXTS = ['cutRegion: a face cycle that does not close', 'cutRe…
+    180|   it('the three texts, verbatim', () => {
+    181|     expect(ENGINE_REFUSALS).toEqual(TEXTS);
+       |                             ^
+    182|   });
+    183|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+Error: tx: cutRegion: two pieces cross at no vertex
+ ❯ check test/arr/booleans-buffers/regions.test.ts:61:54
+     59|     ...real,
+     60|     check: (condition: boolean, message: string): void => {
+     61|       if (!condition || message === seam.fail) throw new Error(`tx: ${…
+       |                                                      ^
+     62|     },
+     63|   };
+ ❯ Module.cutRegion src/arr/onePass.ts:493:34
+ ❯ Proxy.cutRegion test/arr/booleans-buffers/regions.test.ts:40:19
+ ❯ test/arr/booleans-buffers/regions.test.ts:187:27
+ ❯ test/arr/booleans-buffers/regions.test.ts:200:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  3 failed | 120 passed (123)
+   Start at  15:36:38
+   Duration  6.78s (tests 69%, transform 21%, import 8%, setup 1%)
+

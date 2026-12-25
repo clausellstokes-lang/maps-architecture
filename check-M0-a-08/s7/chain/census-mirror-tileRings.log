@@ -1,0 +1,1 @@
+tileRings {"ok":8528,"skipped":0,"refused":{"E_DEGENERATE":1472},"crashes":0,"hangs":0,"invalid":0,"notes":{},"oracle":{"unattracted":8528,"attracted":0,"refused":0,"guard":{"min":100000,"met":false,"projectedNightly":852800}}}

@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests) 2900ms
+   ✓ the result is cutRegion’s to the byte, over the operands the definition names (3)
+     ✓ booleans, every operation under both fill rules 1281ms
+     ✓ offsetFace: the face’s rings outside every edge’s part; insetRing: its own outline 558ms
+ ✓ |kernel| test/num/api-surface.test.ts (4 tests) 36ms
+stdout | test/kernel/arr-bands/agreement-tilerings.test.ts > tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) > every ring’s pieces, on the strict side; the overlap refusal only where the oracle’s piece has a hole
+arr-bands/tileRings: 10000 cases — drawn 28205 (unattracted 28205, share 1.000; attracted 0); passed 28205 + 0; refusals {}; unjudged 0; settled {"overlap":263}; notes {}; sources {"fix/seed-clip-rotated-t":474,"arb":26709,"fix/tilerings-cut-in-two":512,"fix/tilerings-covered":510}; guard 1000
+
+ ✓ |testkit| test/kernel/arr-bands/agreement-tilerings.test.ts (1 test) 23886ms
+   ✓ tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) (1)
+     ✓ every ring’s pieces, on the strict side; the overlap refusal only where the oracle’s piece has a hole 23865ms
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > union: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/union: seed 119833071 — 10000 cases — drawn 10000, passed 10000; refusals {} by step {} (counted 0 of cap 10, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":1231,"polygon-clipping/snapped":1144,"clipper2/shard":304,"polygon-clipping/shard":400,"polygon-clipping/touch":178,"clipper2/touch":124}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {"arb":6513,"arb-shifted":3227,"limit/no-input-booleans-empty":260}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed 119833071; replay with PLAT_FUZZ_SEED=119833071)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > intersection: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/intersection: seed 119833071 — 10000 cases — drawn 10000, passed 10000; refusals {} by step {} (counted 0 of cap 10, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":43,"polygon-clipping/snapped":10,"polygon-clipping/touch":3,"clipper2/shard":3,"polygon-clipping/shard":3}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {"arb":6513,"arb-shifted":3227,"limit/no-input-booleans-empty":260}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed 119833071; replay with PLAT_FUZZ_SEED=119833071)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > difference: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/difference: seed 119833071 — 10000 cases — drawn 10000, passed 10000; refusals {} by step {} (counted 0 of cap 10, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":801,"polygon-clipping/snapped":749,"clipper2/shard":182,"polygon-clipping/shard":230,"clipper2/touch":78,"polygon-clipping/touch":120,"clipper2/snapped-shard":1}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {"arb":6513,"arb-shifted":3227,"limit/no-input-booleans-empty":260}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed 119833071; replay with PLAT_FUZZ_SEED=119833071)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > xor: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/xor: seed 119833071 — 10000 cases — drawn 10000, passed 10000; refusals {} by step {} (counted 0 of cap 10, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":1267,"polygon-clipping/snapped":1154,"clipper2/shard":303,"polygon-clipping/shard":399,"polygon-clipping/touch":181,"clipper2/touch":126,"clipper2/snapped-shard":1,"polygon-clipping/snapped-shard":1}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {"arb":6513,"arb-shifted":3227,"limit/no-input-booleans-empty":260}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed 119833071; replay with PLAT_FUZZ_SEED=119833071)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-booleans.test.ts (4 tests) 70958ms
+   ✓ booleans agree with both oracles (§3.7, §13.1) (4)
+     ✓ union: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 23680ms
+     ✓ intersection: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 6558ms
+     ✓ difference: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 14261ms
+     ✓ xor: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 26442ms
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > an unattracted case: an invalid ours that passes compareSplit against the oracle fails the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > the control: a valid ours of the same region passes the judge and the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/harness.test.ts (13 tests) 2261ms
+   ✓ arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) (2)
+     ✓ a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves 2136ms
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 17.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 21.46 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 25.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 26.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 31.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 51.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/attracted-input.test.ts (10 tests) 146ms
+
+ Test Files  6 passed (6)
+      Tests  50 passed (50)
+   Start at  18:17:15
+   Duration  108.06s (tests 93%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-08-s8/near/chunk-001.json

@@ -1,0 +1,131 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 17.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 21.46 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 25.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 26.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 31.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+stdout | test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 51.5 cm outside the edge — laid
+arr-bands/tileRings: 1 cases — drawn 4 (unattracted 4, share 1.000; attracted 0); passed 4 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"Q206":4}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/attracted-input.test.ts (10 tests) 196ms
+ ✓ |testkit| test/kernel/arr-bands/guard.test.ts (3 tests) 332ms
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > an unattracted case: an invalid ours that passes compareSplit against the oracle fails the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+stdout | test/kernel/arr-bands/harness.test.ts > arr-bands judge: ours held to the hard ring checks on every case (Q84; M0-k-03 N1) > the control: a valid ours of the same region passes the judge and the verdict
+arr-bands/op: 1 cases — drawn 1 (unattracted 1, share 1.000; attracted 0); passed 1 + 0; refusals {}; unjudged 0; settled {}; notes {}; sources {"fam":1}; guard 1
+
+ ✓ |testkit| test/kernel/arr-bands/harness.test.ts (11 tests) 156ms
+stdout | test/kernel/arr-bands/agreement-tilerings.test.ts > tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) > every ring’s pieces, on the strict side; the overlap refusal only where the oracle’s piece has a hole
+arr-bands/tileRings: 1000 cases — drawn 2864 (unattracted 2864, share 1.000; attracted 0); passed 2864 + 0; refusals {}; unjudged 0; settled {"overlap":25}; notes {}; sources {"arb":2754,"fix/tilerings-cut-in-two":32,"fix/tilerings-covered":46,"fix/seed-clip-rotated-t":32}; guard 100
+
+ ✓ |testkit| test/kernel/arr-bands/agreement-tilerings.test.ts (1 test) 3846ms
+   ✓ tileRings agrees with the oracles’ ring less every earlier ring (§3.4, §13.1) (1)
+     ✓ every ring’s pieces, on the strict side; the overlap refusal only where the oracle’s piece has a hole 3816ms
+
+§13.1 (1) random input classes — coverage of the fuzz generators (M0-k-01)
+class             | shape   | arbitrary                                      | drawn | hits | share | floor | verdict
+------------------|---------|------------------------------------------------|-------|------|-------|-------|--------
+concave           | polygon | arb.polygon()                                  | 200   | 158  | 0.790 | 0.60  | pass   
+concave           | chain   | arb.chain()                                    | 200   | 148  | 0.740 | 0.50  | pass   
+holed             | polygon | arb.holedPolygon()                             | 200   | 200  | 1.000 | 1.00  | pass   
+holed             | chain   | — (a chain bounds no area, so it has no holes) | —     | —    | —     | —     | n/a    
+thin              | polygon | arb.thin()                                     | 200   | 200  | 1.000 | 1.00  | pass   
+thin              | chain   | arb.thin({ shape: 'chain' })                   | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | polygon | arb.nearCollinear()                            | 200   | 200  | 1.000 | 1.00  | pass   
+near-collinear    | chain   | arb.nearCollinear({ shape: 'chain' })          | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | polygon | arb.selfTouching()                             | 200   | 200  | 1.000 | 1.00  | pass   
+self-touching     | chain   | arb.selfTouching({ shape: 'chain' })           | 200   | 200  | 1.000 | 1.00  | pass   
+snapped           | polygon | arb.regularSnapped()                           | 200   | 186  | 0.930 | 0.90  | pass   
+snapped           | chain   | arb.regularSnapped({ shape: 'chain' })         | 200   | 187  | 0.935 | 0.90  | pass   
+duplicated-vertex | polygon | arb.duplicated()                               | 200   | 200  | 1.000 | 1.00  | pass   
+duplicated-vertex | chain   | arb.duplicated({ shape: 'chain' })             | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | polygon | arb.large()                                    | 200   | 200  | 1.000 | 1.00  | pass   
+≥ 300-vertex      | chain   | arb.large({ shape: 'chain' })                  | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | polygon | arb.zeroArea()                                 | 200   | 200  | 1.000 | 1.00  | pass   
+zero-area         | chain   | arb.zeroArea({ shape: 'chain' })               | 200   | 200  | 1.000 | 1.00  | pass   
+
+ ✓ |testkit| test/fuzz/coverage.test.ts (11 tests) 216ms
+ ✓ |testkit| test/fuzz/contacts.test.ts (9 tests) 1351ms
+   ✓ the holed polygons' holes are inside the outer ring (§13.1 (1)) (6)
+     ✓ arb.holedPolygon({ contact: 'mixed' }): each hole inside, with its stated contact 383ms
+ ✓ |testkit| test/fuzz/seeds.test.ts (9 tests) 329ms
+   ✓ the seed family is a function of (name, i) alone (§13.2) (5)
+     ✓ gives the same seed for the same (name, i) whatever ran before, in any order, under any global configuration 310ms
+ ✓ |testkit| test/fuzz/lattice.test.ts (79 tests) 4441ms
+   ✓ every arbitrary yields only coordinates snap accepts (§3.2 (1), (7)) (40)
+     ✓ arb.large() 435ms
+     ✓ arb.large({ shape: 'chain' }) 464ms
+   ✓ shrinking terminates on every arbitrary, at a value it could have drawn (39)
+     ✓ arb.large() 1512ms
+     ✓ arb.large({ shape: 'chain' }) 631ms
+ ✓ |testkit| test/edge/seeds.test.ts (4 tests) 94ms
+ ✓ |testkit| test/fuzz/shapes.test.ts (33 tests) 4168ms
+   ✓ rings built simple are simple and counter-clockwise (5)
+     ✓ arb.large() 315ms
+ ❯ |testkit| test/edge/standing.test.ts (10 tests | 3 failed) 2266ms
+   ✓ firstStanding (6)
+     ✓ runs the seed itself first, then H32 states, deterministically and distinct 5ms
+     ✓ returns the first state that stands, its seed and try count in the facts 1ms
+     ✓ never retries a problem: an attempt with one is returned at once, whatever its preparation 0ms
+     ✓ never catches a throw 1ms
+     ✓ carries every lawful-input refusal of every attempt, each with the state that replays it (J264, C-0342 (2)) 1ms
+     ✓ fails naming every state when none stands 1ms
+   ❯ the states the 1 000-seed run found missing their homes now reach them (B3) (4)
+     × EP-05/S5d at seed 3370761151 (no face whose reserves cover its land) 675ms
+     × EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2) 650ms
+     × EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c) 383ms
+     ✓ cell/bridge×frame at seed 430280188 (no crossing site beyond the frame) 547ms
+stdout | test/kernel/arr-bands/agreement-corridor.test.ts > corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) > the built blocks and the bands, by attraction
+arr-bands/corridorUnion: 1000 cases — drawn 1000 (unattracted 275, share 0.275; attracted 725); passed 275 + 725; refusals {}; unjudged 0; settled {}; notes {"split-antenna":16}; sources {"polygon-wide":466,"polygon+chord":342,"polygon":554,"faceSet-triangular+chord":20,"width-step":310,"faceSet-curved+chord":38,"faceSet-C-shaped+chord":22,"faceSet-round-joined+chord":14,"faceSet-concave":20,"fix/tunnel-corridor":80,"faceSet-round-joined":30,"faceSet-concave+chord":34,"faceSet-C-shaped":12,"faceSet-triangular":38,"faceSet-curved":20}; guard 100
+arr-bands/corridorUnion-bands: 1000 cases — drawn 1000 (unattracted 275, share 0.275; attracted 725); passed 275 + 725; refusals {}; unjudged 0; settled {}; notes {"split-antenna":16}; sources {"polygon-wide":466,"polygon+chord":342,"polygon":554,"faceSet-triangular+chord":20,"width-step":310,"faceSet-curved+chord":38,"faceSet-C-shaped+chord":22,"faceSet-round-joined+chord":14,"faceSet-concave":20,"fix/tunnel-corridor":80,"faceSet-round-joined":30,"faceSet-concave+chord":34,"faceSet-C-shaped":12,"faceSet-triangular":38,"faceSet-curved":20}; guard 100
+
+stdout | test/kernel/arr-bands/agreement-corridor.test.ts > corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) > a dead-end spine on a spine-less boundary: the lane’s round caps meet the ring, its kerb pieces close on it (N-57 (2))
+arr-bands/deadEnd: 87 of 100 cases — drawn 87 (unattracted 53; attracted 34); passed 53 + 34; refusals {}; unjudged 0; settled {}; notes {}
+arr-bands/deadEnd-bands: 87 of 100 cases — drawn 87 (unattracted 53; attracted 34); passed 53 + 34; refusals {}; unjudged 0; settled {}; notes {}
+
+stdout | test/kernel/arr-bands/agreement-corridor.test.ts > corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) > the generators widened (hardening round S14, notes row 13): dead-end lanes with square ends, ways across with a half-width profile
+arr-bands/widened: 94 of 100 cases — drawn 94 (unattracted 22; attracted 72); passed 22 + 72; refusals {}; unjudged 0; settled {}; notes {"split-antenna":1}; sources {"dead-end-square":84,"polygon+profile":104}
+arr-bands/widened-bands: 94 of 100 cases — drawn 94 (unattracted 22; attracted 72); passed 22 + 72; refusals {}; unjudged 0; settled {}; notes {"split-antenna":1}; sources {"dead-end-square":84,"polygon+profile":104}
+
+ ✓ |testkit| test/kernel/arr-bands/agreement-corridor.test.ts (10 tests) 59418ms
+   ✓ corridorUnion agrees with the oracles’ F − ⋃ buffer(spine, half-width) and their union of the bands (§3.7 (i)) (10)
+     ✓ the built blocks and the bands, by attraction 54620ms
+     ✓ a dead-end spine on a spine-less boundary: the lane’s round caps meet the ring, its kerb pieces close on it (N-57 (2)) 877ms
+     ✓ the generators widened (hardening round S14, notes row 13): dead-end lanes with square ends, ways across with a half-width profile 2916ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/edge/standing.test.ts > the states the 1 000-seed run found missing their homes now reach them (B3) > EP-05/S5d at seed 3370761151 (no face whose reserves cover its land)
+ FAIL  |testkit| test/edge/standing.test.ts > the states the 1 000-seed run found missing their homes now reach them (B3) > EP-01/S5b/zero-area at seed 4289703501 (no main road at stage 2)
+ FAIL  |testkit| test/edge/standing.test.ts > the states the 1 000-seed run found missing their homes now reach them (B3) > EP-04/S5b at seed 2606651115 (no stage k ≥ 2 with N_k ≤ c)
+AssertionError: expected 1 to be greater than 1
+ ❯ test/edge/standing.test.ts:87:29
+     85|       const o = f.run(seed);
+     86|       expect(judgeEdgeOutcome(f, seed, o)).toBeNull();
+     87|       expect(o.facts.tries).toBeGreaterThan(1);
+       |                             ^
+     88|       expect(o.facts.stateSeed).not.toBe(seed);
+     89|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  3 failed | 187 passed (190)
+   Start at  17:28:25
+   Duration  62.16s (tests 80%, transform 12%, import 8%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-35.json

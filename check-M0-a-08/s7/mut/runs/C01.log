@@ -1,0 +1,252 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/exactPlain.test.ts (9 tests | 6 failed) 860ms
+   ❯ LINE 1: exactRegionOfRecord is the region of exactRegionOfRead(read, true) (3)
+     × THE PIN: 300 random faces, point for point 267ms
+     × the recorded faces of derived towns: the crossing, the contact, dead-end and smoke fixtures 461ms
+     × synthetic reads round the origin: 45° strips, exact halves, near contacts 102ms
+   ❯ LINE 1: the refusals and the small cases (6)
+     × a part off the lattice refuses alike, whichever spine it is of, and also where the only part off it is a cap neither end keeps 9ms
+     × where the region meets itself a ring keeps the vertex, though it runs straight on there 2ms
+     × a straight-through vertex a narrow part holds is no vertex of the arrangement: it bends no edge of the region 2ms
+ ❯ |kernel| test/arr/bands/exactread.test.ts (6 tests | 2 failed) 1054ms
+   ❯ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     × (iii) DESIGN-10: a face with one reaching vertex-only spine and no edge spine holds that spine in its map 13ms
+     × (iv) the splits of a face re-read after a T added from the other side: a new split at the T, on X 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: exactRegionOfRecord is the region of exactRegionOfRead(read, true) > THE PIN: 300 random faces, point for point
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:2:2:2", endOnFailure: true }
+Counterexample: [[{"kind":"bent","a":0,"b":0,"bends":[[300,300]],"w":200,"h":200,"of":0,"t":5,"hw":30,"knots":null,"ends":"round","widthless":true},{"kind":"bent","a":0,"b":0,"bends":[[300,300]],"w":200,"h":200,"of":0,"t":5,"hw":0.5,"knots":null,"ends":"square","widthless":false}],1,1]
+Shrunk 28 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/bands/exactPlain.test.ts:182:8
+    180|     const seen = { empty: 0, holes: 0, several: 0, through: 0, reached…
+    181|     let nth = 0;
+    182|     fc.assert(
+       |        ^
+    183|       fc.property(fc.array(wayArb, { minLength: 2, maxLength: 7 }), fc…
+    184|         const net = build(ways);
+
+Caused by: AssertionError: face 0: {"rings":[[{"x":0,"y":0},{"x":4000,"y":0},{"x":4000,"y":4000},{"x":0,"y":4000},{"x":0,"y":0},{"x":300,"y":300}]],"spines":[{"key":"way:way:1","ends":"square","runs":[{"points":[{"x":0,"y":0},{"x":300,"y":300}],"hw":[0.5,0.5],"closed":false,"junction":[false,false]}]}],"through":[]}: expected 'ok 0 0,0 4000,0 4000,4000 0,4000 | 30…' to be 'ok 0 300,300 301,300 300,301' // Object.is equality
+
+Expected: "ok 0 300,300 301,300 300,301"
+Received: "ok 0 0,0 4000,0 4000,4000 0,4000 | 300,300 300,301 301,300"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+ ❯ test/arr/bands/exactPlain.test.ts:188:21
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/bands/exactPlain.test.ts:182:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: exactRegionOfRecord is the region of exactRegionOfRead(read, true) > the recorded faces of derived towns: the crossing, the contact, dead-end and smoke fixtures
+AssertionError: crossing face 0: {"rings":[[{"x":0,"y":2000},{"x":2000,"y":2000},{"x":2000,"y":4000},{"x":0,"y":4000}]],"spines":[{"key":"way:way:1","ends":"round","runs":[{"points":[{"x":0,"y":2000},{"x":2000,"y":2000},{"x":4000,"y":2000}],"hw":[300,300,300],"closed":false,"junction":[false,false]}]},{"key":"way:way:2","ends":"round","runs":[{"points":[{"x":2000,"y":0},{"x":2000,"y":2000},{"x":2000,"y":4000}],"hw":[212.5,212.5,212.5],"closed":false,"junction":[false,false]}]}],"through":[]}: expected 'ok 0 0,2300 1788,2300 1788,4000 0,4000' to be 'ok 0 0,2000 2000,2000 2000,4000 1788,…' // Object.is equality
+
+Expected: "ok 0 0,2000 2000,2000 2000,4000 1788,4000 1788,2300 0,2300"
+Received: "ok 0 0,2300 1788,2300 1788,4000 0,4000"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+     83|   const a = text(plain);
+     84|   const b = text(oracle.ok ? { ...oracle, value: oracle.value.region }…
+     85|   if (a !== b) expect(a, `${at}: ${JSON.stringify(record)}`).toBe(b);
+       |                                                              ^
+     86|   return plain;
+     87| }
+ ❯ test/arr/bands/exactPlain.test.ts:236:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: exactRegionOfRecord is the region of exactRegionOfRead(read, true) > synthetic reads round the origin: 45° strips, exact halves, near contacts
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0:0:0:0:0:0:1:1:2:2:2:2:3:2:2:2:2:2:2:5:3:3:3:3:4:3:3:3:3:3:3:3:3:3:3:1:1:2:1:1:2:1:6:3:2:2:2:2:2:2:2", endOnFailure: true }
+Counterexample: [[-20,-20,20,20,[],false,0,0],[],[{"ends":"round","runs":[{"points":[[0,0],[0,-8]],"hw":[12.5,0,0,0,0],"even":false,"closed":true,"junction":[false,false]}]}]]
+Shrunk 52 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/bands/exactPlain.test.ts:269:8
+    267|     });
+    268|     const met = { kept: 0, empty: 0, hole: 0 };
+    269|     fc.assert(
+       |        ^
+    270|       fc.property(boxArb, fc.array(spineArb, { maxLength: 3 }), fc.arr…
+    271|         // the box, its lower side slanted, with vertices rounded onto…
+
+Caused by: AssertionError: synthetic: {"rings":[[{"x":-20,"y":-20},{"x":20,"y":-20},{"x":20,"y":70},{"x":-20,"y":70}]],"spines":[],"through":[{"key":"way:t0","ends":"round","runs":[{"points":[{"x":0,"y":0},{"x":0,"y":-8}],"hw":[12.5,0],"closed":false,"junction":[false,false]}]}]}: expected 'ok 0 -20,-20 20,-20 20,70 -20,70 | 0,…' to be 'ok 0 0,-8 13,0 6,11 -6,11 -13,0' // Object.is equality
+
+Expected: "ok 0 0,-8 13,0 6,11 -6,11 -13,0"
+Received: "ok 0 -20,-20 20,-20 20,70 -20,70 | 0,-8 -13,0 -6,11 6,11 13,0"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+ ❯ test/arr/bands/exactPlain.test.ts:280:19
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/bands/exactPlain.test.ts:269:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: the refusals and the small cases > a part off the lattice refuses alike, whichever spine it is of, and also where the only part off it is a cap neither end keeps
+AssertionError: through: {"rings":[[{"x":8387307,"y":0},{"x":8388307,"y":0},{"x":8388307,"y":1000},{"x":8387307,"y":1000}]],"spines":[{"key":"way:1","ends":"round","runs":[{"points":[{"x":8387307,"y":0},{"x":8388307,"y":0}],"hw":[200,200],"closed":false,"junction":[false,false]}]}],"through":[{"key":"way:2","ends":"round","runs":[{"points":[{"x":8388307,"y":1000},{"x":8388557,"y":1000}],"hw":[200,200],"closed":false,"junction":[true,false]}]}]}: expected 'refused E_OUT_OF_RANGE buffer' to be 'ok 0 8387307,0 8388307,0 8388307,200 …' // Object.is equality
+
+Expected: "ok 0 8387307,0 8388307,0 8388307,200 8387307,200"
+Received: "refused E_OUT_OF_RANGE buffer"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+     83|   const a = text(plain);
+     84|   const b = text(oracle.ok ? { ...oracle, value: oracle.value.region }…
+     85|   if (a !== b) expect(a, `${at}: ${JSON.stringify(record)}`).toBe(b);
+       |                                                              ^
+     86|   return plain;
+     87| }
+ ❯ test/arr/bands/exactPlain.test.ts:318:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: the refusals and the small cases > where the region meets itself a ring keeps the vertex, though it runs straight on there
+AssertionError: a hole on the side: {"rings":[[{"x":0,"y":0},{"x":1000,"y":0},{"x":1000,"y":1000},{"x":0,"y":1000}],[{"x":500,"y":0},{"x":400,"y":200},{"x":600,"y":200}]],"spines":[{"key":"way:1","ends":"round","runs":[{"points":[{"x":1000,"y":1000},{"x":0,"y":1000}],"hw":[100,100],"closed":false,"junction":[true,true]}]}],"through":[]}: expected 'ok 0 0,0 500,0 1000,0 1000,900 0,900 …' to be 'ok 0 0,900 1000,900 1000,1000 0,1000' // Object.is equality
+
+Expected: "ok 0 0,900 1000,900 1000,1000 0,1000"
+Received: "ok 0 0,0 500,0 1000,0 1000,900 0,900 | 500,0 400,200 600,200"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+     83|   const a = text(plain);
+     84|   const b = text(oracle.ok ? { ...oracle, value: oracle.value.region }…
+     85|   if (a !== b) expect(a, `${at}: ${JSON.stringify(record)}`).toBe(b);
+       |                                                              ^
+     86|   return plain;
+     87| }
+ ❯ test/arr/bands/exactPlain.test.ts:349:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: the refusals and the small cases > a straight-through vertex a narrow part holds is no vertex of the arrangement: it bends no edge of the region
+AssertionError: no vertex: {"rings":[[{"x":0,"y":1000},{"x":4000,"y":3333},{"x":4000,"y":4000},{"x":0,"y":4000}]],"spines":[{"key":"way:1","ends":"round","runs":[{"points":[{"x":0,"y":1000},{"x":4000,"y":3333}],"hw":[0.9,0.9],"closed":false,"junction":[true,true]}]}],"through":[]}: expected 'ok 0 0,1001 4000,3334 4000,4000 0,4000' to be 'ok 0 0,1000 4000,3333 4000,3334 0,1001' // Object.is equality
+
+Expected: "ok 0 0,1000 4000,3333 4000,3334 0,1001"
+Received: "ok 0 0,1001 4000,3334 4000,4000 0,4000"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+     83|   const a = text(plain);
+     84|   const b = text(oracle.ok ? { ...oracle, value: oracle.value.region }…
+     85|   if (a !== b) expect(a, `${at}: ${JSON.stringify(record)}`).toBe(b);
+       |                                                              ^
+     86|   return plain;
+     87| }
+ ❯ test/arr/bands/exactPlain.test.ts:366:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed > (iii) DESIGN-10: a face with one reaching vertex-only spine and no edge spine holds that spine in its map
+AssertionError: expected [ [ { x: 1884, y: 2000 }, …(2) ] ] to deeply equal [ [ { x: +0, y: 2000 }, …(6) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      {
+-       "x": 0,
++       "x": 1884,
+        "y": 2000,
+      },
+      {
+-       "x": 1884,
++       "x": 2000,
+        "y": 2000,
+      },
+      {
+        "x": 1913,
+        "y": 2050,
+-     },
+-     {
+-       "x": 2000,
+-       "y": 2000,
+-     },
+-     {
+-       "x": 4000,
+-       "y": 2000,
+-     },
+-     {
+-       "x": 4000,
+-       "y": 4000,
+-     },
+-     {
+-       "x": 0,
+-       "y": 4000,
+      },
+    ],
+  ]
+
+ ❯ test/arr/bands/exactread.test.ts:137:26
+    135|     expect(r.value.census?.reaching).toEqual(['way:lane:1']);
+    136|     // the lane's end is a junction end, flat: its square end's corner…
+    137|     expect(r.value.kerb).toEqual([[P(0, 2000), P(1884, 2000), P(1913, …
+       |                          ^
+    138|   });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed > (iv) the splits of a face re-read after a T added from the other side: a new split at the T, on X
+AssertionError: expected [] to deeply equal [ [ { x: 1500, y: 2000 }, …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     {
+-       "x": 1500,
+-       "y": 2000,
+-     },
+-     {
+-       "x": 1500,
+-       "y": 2200,
+-     },
+-   ],
+- ]
++ []
+
+ ❯ test/arr/bands/exactread.test.ts:152:44
+    150|     const after = readIn(p, 1, (o) => exactRead(o, upper(), b.ws));
+    151|     // §3.7's T-junction clause: one split from J = (1500, 2000) to th…
+    152|     expect(after.ok && after.value.splits).toEqual([[P(1500, 2000), P(…
+       |                                            ^
+    153|     expect(after.ok && after.value.kerb).toEqual([[P(0, 2200), P(1500,…
+    154|     expect(after.ok && after.value.region).toEqual([[P(0, 2200), P(400…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  8 failed | 10 passed (18)
+   Start at  15:37:49
+   Duration  3.02s (transform 51%, tests 28%, import 19%, setup 2%)
+
+  Transform  |kernel| transforming modules took 3.60s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

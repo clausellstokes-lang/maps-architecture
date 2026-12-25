@@ -1,0 +1,205 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |layout| test/enceinte/frame.test.ts (6 tests) 1175ms
+   ✓ the strips at the frame: a corridor cap on the border, and the frame refusal (2)
+     ✓ a frame-arc gate whose corridor's flat cap lies on the map border: every setback vertex inside the frame 763ms
+ ✓ |layout| test/enceinte/oneroad.test.ts (14 tests) 1318ms
+ ✓ |layout| test/enceinte/pull.test.ts (15 tests) 1805ms
+   ✓ pull and pin (5)
+     ✓ through the strategy: the committed trace moves toward the ridge, within 40 m of the boundary, every gate exactly on it 909ms
+   ✓ the base's default cost surface: the terrain's, high ground preferred (C-0226 (3); §4.4's "penalty for leaving high ground") (3)
+     ✓ the trace with no cost field given takes the terrain's: on the slope the committed line stands east (uphill) of its boundary 671ms
+ ❯ |layout| test/enceinte/fwall.test.ts (14 tests | 2 failed) 8734ms
+   ❯ F-WALL's trace rungs (C-0085) (8)
+     × a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it 430ms
+     ✓ the same notch at 100 m (wider than twice the band) takes no rung: its walls stop 20 m apart 195ms
+     ✓ with a gate on the wall of a second, 70 m notch the re-offset would close over, the re-offset loses the gate and the union-simplify rung repairs the trace 388ms
+     ✓ a trace crossing the core that neither rung repairs is refused, E_SELF_INTERSECT, nothing committed 511ms
+     × a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474) 312ms
+     ✓ the detection: a self-touch (sides within the attraction distance, or crossing) and a crossing of the core 1ms
+     ✓ the detection's fold-back clause alone: a sliver triangle (every pair of its sides adjacent) folds back on itself; a right triangle does not (N-4, M34) 0ms
+     ✓ a rung holds only within the band: a repaired trace departing more than 40 m from the boundary is not taken 8ms
+   ✓ the pull's own crossings undone (Q122, Q88 / Q46; C-0474) (4)
+     ✓ a 10 m notch whose walls the pull moves 8 m into it crosses itself; untangled, no two sides touch and every offset is the pull's halved or none 19ms
+     ✓ property: on a simple ring, any pull along the normals untangles to a line no two sides of which touch (fast-check) 1573ms
+     ✓ the smoothing kept simple where the smoothing as built makes the line cross: a free apex smoothed down onto a pinned spike is put back (C-0474) 1ms
+     ✓ property: the smoothing kept simple leaves a simple line simple, its pins exact (fast-check) 4546ms
+   ✓ the retries on our own intermediates (C-0474; N-67, N-68) (2)
+     ✓ the pull untangled: both rungs lose the gate in a 9 m notch, and the trace commits on the pull with its own crossings undone 746ms
+     ✓ near points merged: of a pair 20 cm apart the later goes, else the earlier, else both stay; the wrap likewise 1ms
+ ✓ |layout| test/enceinte/gatefloor.test.ts (7 tests) 27020ms
+   ✓ (c) property over the item's own seeds: no committed trace carries an angle under its gate's floor (C-0556) (3)
+     ✓ the small flat site, seeds 1 – 12, flat: every gate at or above its floor on the committed line 8300ms
+     ✓ the small flat site, seeds 1 – 12, a pit at the centre: every gate at or above its floor on the committed line 16482ms
+     ✓ property: where the free pull and smoothing keep every gate's floor, the floored ones are the same, path for path (fast-check) 1974ms
+ ✓ |layout| test/enceinte/q173sites.test.ts (8 tests | 7 skipped) 21186ms
+   ✓ Q173 / Q187 (a): the eight runs commit S5's stage-2 trace, every gate crossed at its floor or above (C-0556) (8)
+     ✓ relief-60 default seed 118 (before the round: branches): the trace commits, every gate on it at its point, the wall one closed chain, every gate's angle ≥ 100° 21174ms
+ ✓ |layout| test/enceinte/sides.test.ts (17 tests) 8244ms
+   ✓ through the strategy: no committed wall edge over water but a water gate's (the property, per edge) (5)
+     ✓ the synthetic river (water.test's seed 1): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 2735ms
+     ✓ the synthetic river (water.test's seed 4): an edge lies over the water ⇔ it carries a wall_gate; water gates = crossings 1199ms
+     ✓ a graze along a bulged shore arc commits: the trace follows the shore, no wall edge midpoint more than 2 cm in the water, no gate 1105ms
+   ✓ the relief-60 CITY seed 9 stage-2 replay (N-54 (1) Q5): the ring and boundary beside a ~22 m river (1)
+     ✓ every committed wall edge is dry or a water gate's course edge; the four crossings are its four water gates 2705ms
+ ✓ |layout| test/enceinte/s5seeds.test.ts (17 tests | 14 skipped) 13618ms
+   ✓ F-WALL's M0 steps: the S5 sources that commit (Q46, N-33; C-0474) (17)
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 8: S1 – S5 commit, no bug 5973ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 12: S1 – S5 commit, no bug 5286ms
+     ✓ RIVER 900 ha / 30 ha walled (Q46: 8, 14 S5 F-WALL; 12 S3 gate:2) — seed 14: S1 – S5 commit, no bug 2355ms
+ ✓ |layout| test/enceinte/simplify.test.ts (8 tests) 4262ms
+   ✓ the trace's simplify and its refusals (5)
+     ✓ removes the spike's tip (interior angle 90° < 100°) when nothing refuses it 522ms
+     ✓ a removal that would make the trace touch itself is refused: with a notch reaching up under the spike, the tip stands and the trace stays simple 1126ms
+     ✓ a removal that would enter a reservation (the core) is refused 524ms
+     ✓ a removal that would cross the water is refused 484ms
+     ✓ a pinned vertex is never removed: a gate on the spike's tip 465ms
+   ✓ the simplify held within the band (C-0226 (4), C-0232 (1)) (1)
+     ✓ a side of its input that leaves the band is not the simplify's to repair: it returns null (the line then refused), never a result with that side 1136ms
+ ✓ |layout| test/enceinte/siteseeds.test.ts (3 tests) 402ms
+   ✓ PLAT_SITE_SEEDS (N-72; C-0567) (3)
+     ✓ no test file of the folder but support.ts holds the process environment 397ms
+ ❯ |layout| test/enceinte/strips.test.ts (16 tests | 3 failed) 24641ms
+   ❯ the strips (C-0033) (7)
+     ✓ seed 3: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 1014ms
+     ✓ seed 3: the strips end at each gate's corridor — none enters it, each reaches it 26ms
+     ✓ seed 5: each strip is one L1 face typed wall_strip, one per arc between gates on each side, beside the trace 714ms
+     × seed 5: the strips end at each gate's corridor — none enters it, each reaches it 25ms
+     ✓ the setback lines are L1 chains carrying the structural setback role on the enceinte; a strip cannot be merged away 7ms
+     ✓ reads the strip widths from walls.json's era row: 8 m and 15 m at the default row, and a changed cell moves the line 614ms
+     ✓ a sealed town (N = 0): each strip is one ring face, the setback lines closed 574ms
+   ❯ the strips at the map border and from the arena alone (3)
+     × a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor 260ms
+     ✓ a gate within the glacis width of the border: the outer strips stop at its way all the same (a cap out to the border) 577ms
+     ✓ layStrips reads its stops from the arena when none are given: each main gate's way along the trace's normal 567ms
+   ✓ the stops given merge with the arena's (Q27) (1)
+     ✓ a gate the given stops leave out is stopped all the same, its way read from the arena at the given stops' half-width; a given stop keeps its own path 567ms
+   ✓ the wall is a barrier (§4.6): kerb(F) beside the wall stops at the strip (2)
+     ✓ the town face's kerb meets no strip and keeps the inner setback distance from the wall outside the gates' corridors 9ms
+     ✓ a synthetic L1 lane planned through the strip is refused by the barrier; one inside the town is admitted 2ms
+   ❯ steep towns: one corridor a road (Q244, Q280; C-0567) (3)
+     ✓ seed 13: no side of a setback line longer than 100 m (a chord of 248 m before the round) 9444ms
+     ✓ seed 1: no line loose, 4 inner and 7 outer strips (742 m loose in 7 runs before the round, 1 inner and 5 outer strips) 5004ms
+     × seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report 5232ms
+ ✓ |layout| test/enceinte/s3seeds.test.ts (123 tests | 116 skipped) 123839ms
+   ✓ Q122's S3 class, the enceinte's share: every seed of e-06 S3's refusals commits S3 (J264; C-0474) (123)
+     ✓ F-WALL — relief-60 default (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 4352ms
+     ✓ F-WALL — relief-60 coarse (32 seeds) (32)
+       ✓ seed 16: S3 commits — no bug, the trace one simple closed run, both strips typed 3367ms
+     ✓ F-WALL — relief-3000 default (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 27695ms
+     ✓ F-WALL — relief-3000 coarse (4 seeds) (4)
+       ✓ seed 4: S3 commits — no bug, the trace one simple closed run, both strips typed 27405ms
+     ✓ E_DEGENERATE — relief-3000 default (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 28494ms
+     ✓ E_DEGENERATE — relief-3000 coarse (25 seeds) (25)
+       ✓ seed 6: S3 commits — no bug, the trace one simple closed run, both strips typed 27949ms
+     ✓ F-WALL — relief-60 coarse (1 seeds) (1)
+       ✓ seed 242: S3 commits — no bug, the trace one simple closed run, both strips typed 4570ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/enceinte/fwall.test.ts > F-WALL's trace rungs (C-0085) > a 60 m notch (narrower than twice the band) whose walls the pull brings together self-touches; the re-offset rung repairs it
+AssertionError: expected [ { rung: 'reoffset', …(4) }, …(1) ] to deeply equal [ { rung: 'reoffset', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "cause": "self_touch",
+-     "held": true,
++     "held": false,
+      "radiusCm": 4000,
+      "rung": "reoffset",
++     "why": "self_touch",
++   },
++   {
++     "cause": "self_touch",
++     "held": true,
++     "radiusCm": 0,
++     "rung": "union_simplify",
+    },
+  ]
+
+ ❯ test/enceinte/fwall.test.ts:45:23
+     43|     if (!r.ok) return;
+     44|     const rep = r.value.traced.report;
+     45|     expect(rep.rungs).toEqual([{ rung: 'reoffset', cause: 'self_touch'…
+       |                       ^
+     46|     const wall = closedChain(plat, { role: 'wall', entity: 'enceinte:1…
+     47|     expect(selfTouches(wall)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |layout| test/enceinte/fwall.test.ts > F-WALL's trace rungs (C-0085) > a boundary as given that touches itself (a slot 20 cm wide, a gate on its wall) is the later rungs' class: refused, the message naming notBuilt('M1') verbatim (RL2; C-0474)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/enceinte/fwall.test.ts:96:18
+     94|     const slot: Corner[] = [[10, 30000], [10, 20000], [-10, 20000], [-…
+     95|     const { r, plat } = run(square(slot), [[-30000, 0], [30000, 0], [1…
+     96|     expect(r.ok).toBe(false);
+       |                  ^
+     97|     if (!r.ok) {
+     98|       expect(r.code).toBe('E_SELF_INTERSECT');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > the strips (C-0033) > seed 5: the strips end at each gate's corridor — none enters it, each reaches it
+AssertionError: expected 685.2109438750232 to be greater than or equal to 690
+ ❯ test/enceinte/strips.test.ts:90:23
+     88|             const d = pathDist(q, way.path);
+     89|             // No strip vertex inside the corridor (2 cm for the latti…
+     90|             expect(d).toBeGreaterThanOrEqual(way.h - 10);
+       |                       ^
+     91|             nearest = Math.min(nearest, d);
+     92|           }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > the strips at the map border and from the arena alone > a capped boundary near the border (EP-20's too-small frame): the glacis stops at the border, the outer strips still one face per arc, none taking a gate's corridor
+AssertionError: expected 0 to be greater than 0
+ ❯ test/enceinte/strips.test.ts:205:29
+    203|     const half = c.site.frame.widthCm / 2;
+    204|     const onBorder = edgesWith(c.plat, 'setback').filter((e) => [e.a, …
+    205|     expect(onBorder.length).toBeGreaterThan(0);
+       |                             ^
+    206|     // No outer strip takes a way's corridor: no strip vertex inside i…
+    207|     const strips = ownedFaces(c, 'wall_strip:1-outer');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |layout| test/enceinte/strips.test.ts > steep towns: one corridor a road (Q244, Q280; C-0567) > seed 3: a tip where the line meets a road at a sharp angle is in the list, shorter than a metre, and is not counted in the report
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/enceinte/strips.test.ts:426:26
+    424|   it('seed 3: a tip where the line meets a road at a sharp angle is in…
+    425|     const { strips, warnings } = throughS3(3);
+    426|     expect(strips.loose).toHaveLength(1);
+       |                          ^
+    427|     expect(strips.loose[0].lengthCm).toBeLessThan(100);
+    428|     expect(warnings).not.toHaveProperty('W_SETBACK_LOOSE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  5 failed | 106 passed | 137 skipped (248)
+   Start at  16:48:10
+   Duration  136.48s (tests 94%, transform 3%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-16.json

@@ -1,0 +1,168 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/tileRings.test.ts (11 tests | 5 failed) 179ms
+   ❯ tileRings (§3.4 the seed clip) (11)
+     × a ring the earlier rings cut in two has two pieces, each simple and counter-clockwise; the joints share their vertices 16ms
+     × a later ring meeting an earlier one’s side at a vertex or along a stretch: the contact points are vertices of both pieces 2ms
+     × a rotated T: the bar, then the stem crossing its lower side — every crossing vertex a vertex of both pieces 4ms
+     × a T of three tiles that share one vertex: it is a vertex of all three, straight on in the one below it 6ms
+     × 2 rings and 40: the same rule at every number of rings, each side the first ring’s that holds it 4ms
+ ❯ |testkit| test/runner/constructive.test.ts (154 tests | 2 failed) 43507ms
+   ❯ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     × fix/tilerings-cut-in-two 7ms
+     × the run over the whole set counts the known findings apart, none stale, none pending 656ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a ring the earlier rings cut in two has two pieces, each simple and counter-clockwise; the joints share their vertices
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/bands/tileRings.test.ts:50:87
+     48|     // the earlier ring carries each crossing vertex the overlay place…
+     49|     const cv = new Set(c[0].map(key));
+     50|     for (const x of ['1000,0', '1600,0', '1000,2000', '1600,2000']) ex…
+       |                                                                                       ^
+     51|     expect(area2Of(c)).toBe(area2(cutter));
+     52|     for (const q of pieces) for (const v of q) if (v.x === 1000 || v.x…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a later ring meeting an earlier one’s side at a vertex or along a stretch: the contact points are vertices of both pieces
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/bands/tileRings.test.ts:64:66
+     62|     const [b, d, x] = r.value.map((ps) => new Set(ps.flat().map(key)));
+     63|     // the diamond's tip on the base's top side, and the box's corner …
+     64|     for (const q of ['1000,1000', '1700,1000']) expect(b.has(q)).toBe(…
+       |                                                                  ^
+     65|     expect(d.has('1000,1000')).toBe(true);
+     66|     expect(x.has('1700,1000') && x.has('2000,1000')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a rotated T: the bar, then the stem crossing its lower side — every crossing vertex a vertex of both pieces
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/arr/bands/tileRings.test.ts:106:29
+    104|       // the stem's piece ends on the bar's lower side: its two vertic…
+    105|       const shared = [...sv].filter((x) => bv.has(x));
+    106|       expect(shared.length).toBe(2);
+       |                             ^
+    107|       // the pieces tile: no overlap, their areas sum to the union's (…
+    108|       const lower = Number(area2(s[0])) / 2;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a T of three tiles that share one vertex: it is a vertex of all three, straight on in the one below it
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ] ] to deeply equal [ [ { x: +0, y: +0 }, …(4) ] ]
+
+- Expected
++ Received
+
+@@ -11,14 +11,10 @@
+      {
+        "x": 2000,
+        "y": 1000,
+      },
+      {
+-       "x": 900,
+-       "y": 1000,
+-     },
+-     {
+        "x": 0,
+        "y": 1000,
+      },
+    ],
+  ]
+
+ ❯ test/arr/bands/tileRings.test.ts:123:25
+    121|       if (!r.ok) return;
+    122|       const of = (tile: LatticePoint[]): LatticePoint[][] => r.value[o…
+    123|       expect(of(below)).toEqual([[P(0, 0), P(2000, 0), P(2000, 1000), …
+       |                         ^
+    124|       expect(of(left)).toEqual([left]);
+    125|       expect(of(right)).toEqual([right]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > 2 rings and 40: the same rule at every number of rings, each side the first ring’s that holds it
+AssertionError: expected [ { x: +0, y: +0 }, …(3) ] to have a length of 6 but got 4
+
+- Expected
++ Received
+
+- 6
++ 4
+
+ ❯ test/arr/bands/tileRings.test.ts:139:29
+    137|       const grid = compress(rs);
+    138|       expect(r.value.map((ps) => area2Of(ps))).toEqual(rs.map((_, i) =…
+    139|       expect(r.value[0][0]).toHaveLength(6); // the first ring whole, …
+       |                             ^
+    140|       expect(r.value[n - 1][0]).toHaveLength(6); // the last less its …
+    141|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |testkit| test/runner/constructive.test.ts > every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) > fix/tilerings-cut-in-two
+AssertionError: fix/tilerings-cut-in-two seed 0: pieces-tile: a joint vertex (948, -1913) of ring 1 is not a vertex of ring 0's piece
+ ❯ test/runner/constructive.test.ts:60:25
+     58|     for (let s = 0; s < draws(c); s++) {
+     59|       const v = constructiveKernelJudge(c, input(c, s));
+     60|       if (!v.ok) expect.fail(`${c.id} seed ${String(s)}: ${v.reason}`);
+       |                         ^
+     61|     }
+     62|   }, 300_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |testkit| test/runner/constructive.test.ts > every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) > the run over the whole set counts the known findings apart, none stale, none pending
+AssertionError: expected [ { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "fix/tilerings-cut-in-two",
++     "reason": "pieces-tile: a joint vertex (948, -1913) of ring 1 is not a vertex of ring 0's piece",
++     "seed": 0,
++   },
++ ]
+
+ ❯ test/runner/constructive.test.ts:79:24
+     77|     expect(r.staleKnown).toEqual([]);
+     78|     expect(r.known.map((k) => k.id).sort()).toEqual(CONSTRUCTIVE_KNOWN…
+     79|     expect(r.failures).toEqual([]);
+       |                        ^
+     80|     expect(r.failedCases).toBe(0);
+     81|     expect(r.green + r.known.length).toBe(r.judged);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 7 passed (9)
+      Tests  7 failed | 286 passed (293)
+   Start at  15:39:08
+   Duration  54.06s (tests 81%, transform 15%, import 4%)
+

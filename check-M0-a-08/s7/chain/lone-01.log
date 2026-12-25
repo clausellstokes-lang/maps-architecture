@@ -1,0 +1,48 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ❯ |layout| test/growth/s5ab/later-gates.test.ts (8 tests | 1 failed) 11365ms
+   ❯ a later wall's strips and the road that stands through its gate (C-0567) (8)
+     ✓ R1: a road that runs 150 m along the wall outside its gate: no metre of it in a strip 1423ms
+     ✓ R2: one road through the wall three times is one corridor: three strips a side, no setback line loose 1189ms
+     ✓ R3: a gate 10 m from the north frame, straight: the strips commit, no road in them 1196ms
+     ✓ R3: a gate 10 m from the south frame, straight: the strips commit, no road in them 1153ms
+     ✓ R3: a gate 10 m from the south frame, laid from the border in: the strips commit, no road in them 1177ms
+     ✓ R3: a gate 10 m from the south frame, along the wall: the strips commit, no road in them 1181ms
+     × R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round 3038ms
+     ✓ R4: a T at the gate whose ending road stands first in the arena: the road that passes is read 1003ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5ab/later-gates.test.ts > a later wall's strips and the road that stands through its gate (C-0567) > R4, R5: a road that ends at its gate, one that starts there, two that meet there: the stand-in along the normal, both sides of the wall, as before the round
+AssertionError: expected [ 'b18156ebde0cb1f6', …(2) ] to deeply equal [ '340eb388d0e1c5be', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "340eb388d0e1c5be",
+-   "340eb388d0e1c5be",
+-   "340eb388d0e1c5be",
++   "b18156ebde0cb1f6",
++   "b18156ebde0cb1f6",
++   "b18156ebde0cb1f6",
+  ]
+
+ ❯ test/growth/s5ab/later-gates.test.ts:143:31
+    141|     // there; the two that meet there (two gates on one vertex) take t…
+    142|     const digest = (v: unknown): string => createHash('sha256').update…
+    143|     expect(lines.map(digest)).toEqual(['340eb388d0e1c5be', '340eb388d0…
+       |                               ^
+    144|   });
+    145|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:53:32
+   Duration  14.90s (tests 77%, transform 19%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/lone-01.json

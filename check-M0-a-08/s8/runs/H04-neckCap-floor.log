@@ -1,0 +1,83 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (13 tests | 1 failed) 149ms
+   ❯ arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) (2)
+     × a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves 32ms
+ ❯ |testkit| test/runner/primitives.test.ts (34 tests | 2 failed) 11912ms
+   ❯ B-FUZZ over every kernel primitive (§13.1) (34)
+     × a run may hold max(1, ⌈0.001 × runs⌉) necks an oracle (M0-a-08’s hardening round S7) 9ms
+     × A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed 2604ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > a run may hold max(1, ⌈0.001 × runs⌉) necks an oracle (M0-a-08’s hardening round S7)
+AssertionError: expected [ 1, 1, 1, 1, 10, 1000 ] to deeply equal [ 1, 1, 1, 2, 10, 1000 ]
+
+- Expected
++ Received
+
+  [
+    1,
+    1,
+    1,
+-   2,
++   1,
+    10,
+    1000,
+  ]
+
+ ❯ test/runner/primitives.test.ts:111:71
+    109|
+    110|   it('a run may hold max(1, ⌈0.001 × runs⌉) necks an oracle (M0-a-08’s…
+    111|     expect([1, 40, 1_000, 1_001, 10_000, 1_000_000].map(fuzzNeckCap)).…
+       |                                                                       ^
+    112|   });
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed
+AssertionError: expected [Function] to not throw an error but 'AssertionError: necks against clipper…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"AssertionError: necks against clipper2: expected 2 to be less than or equal to 1"
+
+ ❯ test/runner/primitives.test.ts:146:49
+    144|       const [at, above] = [run(cap), run(cap + 1)];
+    145|       expect(at.notes).toEqual({ 'neck clipper2': cap, 'neck polygon-c…
+    146|       expect(() => { necksWithinCap(at); }).not.toThrow();
+       |                                                 ^
+    147|       expect(() => { necksWithinCap(above); }).toThrow(`necks against …
+    148|       // one oracle's alone is held too, the second as the first
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) > a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/kernel/arr-bands/harness.test.ts:204:33
+    202|       for (const e of ENGINES) {
+    203|         for (const [runs, cap] of [[10, 1], [1_001, 2]]) {
+    204|           expect(neckCap(runs)).toBe(cap);
+       |                                 ^
+    205|           const run = (necks: number): (() => void) => {
+    206|             const h = newHarness();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 101 passed (104)
+   Start at  18:35:49
+   Duration  21.82s (tests 74%, transform 18%, import 7%)
+

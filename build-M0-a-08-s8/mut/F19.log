@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-08-fix-s8/plat
+
+ ❯ |testkit| test/runner/constructive.test.ts (155 tests | 1 failed) 41869ms
+   ❯ negative controls: the judge fails what is not the stated outcome (13)
+     × oracle-agreement fails a drawn case whose face count is a neck, which a run may hold and a drawn case may not 18ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 142 passed (155)
+   Start at  18:13:54
+   Duration  47.49s (tests 89%, transform 10%, import 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/constructive.test.ts > negative controls: the judge fails what is not the stated outcome > oracle-agreement fails a drawn case whose face count is a neck, which a run may hold and a drawn case may not
+AssertionError: expected false to be 'oracle-agreement: clipper2: 2 faces a…' // Object.is equality
+
+- Expected:
+"oracle-agreement: clipper2: 2 faces against 1"
+
++ Received:
+false
+
+ ❯ test/runner/constructive.test.ts:180:31
+    178|     expect(constructiveKernelJudge(c, strip, 60_000, { step: (_op, _i,…
+    179|     const v = constructiveKernelJudge(c, strip, 60_000, { step: (_op, …
+    180|     expect(!v.ok && v.reason).toBe('oracle-agreement: clipper2: 2 face…
+       |                               ^
+    181|   });
+    182|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (13 tests | 1 failed) 225ms
+   ❯ arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) (2)
+     × a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) > a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves
+AssertionError: clipper2, 10: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/kernel/arr-bands/harness.test.ts:214:57
+    212|           };
+    213|           expect(run(cap), `${e}, ${String(runs)}`).not.toThrow();
+    214|           expect(run(cap + 1), `${e}, ${String(runs)}`).toThrow(`expec…
+       |                                                         ^
+    215|         }
+    216|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 23 passed (24)
+   Start at  18:34:37
+   Duration  3.57s (transform 69%, tests 18%, import 12%, setup 1%)
+
+  Transform  |testkit| transforming modules took 5.83s · 69% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

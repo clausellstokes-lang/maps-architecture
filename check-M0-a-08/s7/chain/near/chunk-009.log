@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/register.test.ts (85 tests) 10460ms
+   ✓ the PENDING-S3 lines (N-43 A and B; N-44): every repro commits within the bars (9)
+     ✓ S3-A-4a (buffer): README item 4 (a) (fast-check seed 770804368): insertChain THREW 'the vertex (-64984, -64953) stands within minEdge …' on S3's in-flight code (line A); it commits on the overlay (hardening round S6) 453ms
+     ✓ S3-A-fix1-1 (buffer): C-0211 (2) case 1: E_INVARIANT 'no route from (-17146, 12375) to (-17837, 10679) …'; it commits on the overlay (hardening round S6) 519ms
+   ✓ the refusal register (N-44 (4)): every row commits and agrees (76)
+     ✓ R-buffer-m5407-main1 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (51271, -50262) to (51234, -50192) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 375ms
+     ✓ R-buffer-m6007-main1 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (50800, -46050) to (51004, -45855) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 314ms
+     ✓ R-buffer-m5801-bridge1 (buffer) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (-64627, 64435) to (-64727, 64418) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 416ms
+     ✓ R-buffer-m6007-main2 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (46671, 42616) to (46340, 43107) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 337ms
+     ✓ R-buffer-m5623-main2 (buffer) commits, rings: PR measure seed -5623: E_INVARIANT 'insert: no route from (-63502, -35709) to (-63700, -34921) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 763ms
+     ✓ R-buffer-m5407-bridge1 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (-22432, 15840) to (-22462, 15829) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 479ms
+     ✓ R-buffer-m6203-main2 (buffer) commits, rings: PR measure seed -6203: E_INVARIANT 'insert: no route from (-43650, 4627) to (-43508, 4877) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 400ms
+     ✓ R-buffer-5101-main1 (buffer) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (-67081, 59036) to (-66987, 58751) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 386ms
+     ✓ R-buffer-5903-main1 (buffer) commits, rings: PR measure seed 5903: E_INVARIANT 'insert: no route from (-55472, 1189) to (-54627, 1202) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 312ms
+ ✓ |testkit| test/runner/constructive.test.ts (154 tests) 44009ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/cap-rebuild-threshold 38955ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 785ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 2278ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 394ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 1211ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 15410ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 468ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 2099ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a mandatory chain refused E_BELOW_MIN_EDGE (planted, nothing committed) is invalid; an optional one is not 316ms
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 387ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 3215ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1828ms
+     ✓ a permutation divergence is caught on every sampled input 1601ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 359ms
+     ✓ kerb (kerb planted) 1707ms
+     ✓ query (query planted) 425ms
+     ✓ encodeArena (encodeArena planted) 422ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 742ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 720ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 5071ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 552ms
+     ✓ a mandatory chain refused E_OUT_OF_RANGE in the real insertChain family is a bug abort: a `bugs` entry per such input, never an invalid output (N-4) 314ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 586ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 656ms
+   ✓ an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) (3)
+     ✓ a short edge planted in kerb’s result is caught; in offsetFace’s it is lawful 1577ms
+
+ Test Files  6 passed (6)
+      Tests  303 passed (303)
+   Start at  16:10:34
+   Duration  88.39s (tests 89%, transform 6%, import 5%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/near/chunk-009.json

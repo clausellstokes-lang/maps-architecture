@@ -1,0 +1,70 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |layout| test/siting/field.test.ts (8 tests) 678ms
+   ✓ the field T (6)
+     ✓ the water-pull term at weight 0 is byte-identical to the term absent; at a positive weight it lowers T 395ms
+ ✓ |layout| test/siting/fixture.test.ts (11 tests) 860ms
+   ✓ the land law (§4.2 S3 (4)) (4)
+     ✓ takes stage 1's land: 7 gates at the fixture's 137.5 ha, and the slice draws that many 730ms
+ ✓ |layout| test/siting/decks.test.ts (9 tests) 7855ms
+   ✓ §4.2 S3 (7)'s deck rule: no gate on a deck edge, and S3 commits on the river seeds the trace refused (R-28, R-29; C-0397) (8)
+     ✓ the small river frame at seed 1409296145 (M0-x-06 cell/bridge×frame, Q52 C) 881ms
+     ✓ the small river frame at seed 27 (M0-c-03 N-c1c-3) 424ms
+     ✓ the 900 ha river frame at seed 12 (M0-c-02 N-33, gate:2) 1380ms
+     ✓ the small river frame at seed 914597522 (Q52 D) 445ms
+     ✓ the river at CITY, seed 62: gate 5 stands in the river as (5) solves its route 3829ms
+ ✓ |layout| test/siting/fwall.test.ts (10 tests) 4150ms
+   ✓ F-WALL's gate rungs (C-0085) (10)
+     ✓ a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6)) 601ms
+     ✓ a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3) 1683ms
+     ✓ a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2) 1142ms
+ ✓ |layout| test/siting/geom.test.ts (4 tests) 381ms
+ ✓ |layout| test/siting/gates.test.ts (25 tests) 1748ms
+   ✓ gates on the boundary (§4.2 S3 (7)) (13)
+     ✓ seed 1: N gates, each on the level set where its route first leaves the stage, none shared 355ms
+   ✓ destinations and gate sites (§4.2 S3 (13), C-0032) (2)
+     ✓ is deterministic: the same seed gives the same slice, byte for byte 413ms
+ ✓ |layout| test/siting/clear.test.ts (25 tests) 14577ms
+   ✓ the stage-1 boundary keeps the plaza clear (Q122's siting share; C-0496) (5)
+     ✓ Q52 E's cell 1918289972 (bridge × frame on the small river frame): S3 commits, its boundary clear of the plaza 4262ms
+     ✓ every slice of the item's small sites keeps its plaza inside and clear, holds the triangles near it and has t₁'s land 2849ms
+   ✓ a rounded selection holds the triangles near a ring kept clear (C-0602) (1)
+     ✓ rings laid outside the rounded line, where the rounding alone takes the nodes away: held, the land asked still the threshold's 762ms
+   ✓ the clearing on the registered family's slices (C-0496; round S5's pins of the s4 check's F1 / F2) (4)
+     ✓ the bridge × frame family's index 39 (runBase(SMALL_RIVER, 1220771869)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 2214ms
+     ✓ the bridge × frame family's index 72 (runBase(SMALL_RIVER, 2973157694)): T's selection at t₁ lacks exactly one node near the plaza, the slice's none 2806ms
+     ✓ the small river frame's seed 103: T's own set holds every node near the plaza, and the rounding alone would drop one: the slice holds it 867ms
+ ✓ |layout| test/siting/lattice.test.ts (16 tests) 4882ms
+   ✓ the lattice (§4.3, §3.4 hexLattice) (4)
+     ✓ takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream 404ms
+     ✓ covers the frame: every node inside it, about one per s² · √3 ÷ 2 of its area; the rim on its edge 445ms
+     ✓ on flat ground away from the plaza each edge costs its length; the graph is symmetric 2243ms
+     ✓ the plaza is impassable inside and reached only at its attach nodes 1354ms
+ ✓ |layout| test/siting/levelset.test.ts (36 tests) 3246ms
+   ✓ the level set (C-0017) (36)
+     ✓ seed 1, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 851ms
+     ✓ seed 7, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 407ms
+     ✓ seed 20251005, T's own set: one closed, simple, counter-clockwise contour enclosing exactly the selected nodes 314ms
+ ✓ |layout| test/siting/picks.test.ts (14 tests) 1191ms
+   ✓ nested picks (§4.2 S3 (4)) (10)
+     ✓ holds on the flat fixture's own pick contour: the 7 gates' picks extend the first 3 540ms
+ ✓ |layout| test/siting/moved-gates.test.ts (7 tests) 2822ms
+   ✓ withGatesAt: a slice takes its gates' new places (C-0602) (7)
+     ✓ each gate slid along its route: one point in the gate, the site and the destination, the edge it stands on, all else as it was 751ms
+     ✓ the gates' own points give a slice equal to the one given 638ms
+     ✓ small sites, each gate slid by up to 40 m either way: as many gates, each on its route at the point given 1327ms
+ ✓ |layout| test/siting/lattice-rows.test.ts (12 tests) 37370ms
+   ✓ the lattice's edges by rows equal the reading of every side: the item's fixtures (3)
+     ✓ the flat fixture with its plaza (a reservation inside the frame) 1105ms
+   ✓ the lattice's edges by rows equal the reading of every side: hand-laid shores (7)
+     ✓ rings drawn through nodes, edge midpoints and free points, crossing themselves or not 339ms
+   ✓ what an edge reads (2)
+     ✓ the river on rolling ground, seed 1, 900 ha: under a tenth of the vertex reads that every side takes 35671ms
+
+ Test Files  12 passed (12)
+      Tests  177 passed (177)
+   Start at  17:22:10
+   Duration  52.12s (tests 79%, transform 12%, import 8%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-25.json

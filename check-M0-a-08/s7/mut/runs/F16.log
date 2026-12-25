@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (11 tests | 1 failed) 148ms
+   ❯ arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) (8)
+     × refused where the oracle’s piece has no hole: a failure — ring 1 apart from ring 0, and a neck 20 cm wide 11ms
+ ❯ |testkit| test/kernel/arr-bands/attracted-input.test.ts (10 tests | 1 failed) 162ms
+   ❯ Q206: the overlap refusal stands exactly where the piece has a hole (10)
+     × a refusal planted where the case is laid is kept as a failure, and so are pieces planted where it is refused 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > a refusal planted where the case is laid is kept as a failure, and so are pieces planted where it is refused
+AssertionError: 17.5: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/kernel/arr-bands/attracted-input.test.ts:109:38
+    107|       const planted: TileOverlap = { ok: false, code: 'E_DEGENERATE', …
+    108|       const h = judged(at(cm).rings, planted);
+    109|       expect(h.failures, String(cm)).toHaveLength(1);
+       |                                      ^
+    110|       expect(h.failures[0]).toMatch(/^tileRings Q206: overlap refused …
+    111|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) > refused where the oracle’s piece has no hole: a failure — ring 1 apart from ring 0, and a neck 20 cm wide
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/kernel/arr-bands/harness.test.ts:79:26
+     77|       const h = newHarness();
+     78|       judgeTileResult(h, c, refusal(1));
+     79|       expect(h.failures).toHaveLength(1);
+       |                          ^
+     80|       expect(h.failures[0]).toMatch(/^tileRings planted: overlap refus…
+     81|       expect(h.settled).toEqual({ overlap: 1 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 19 passed (21)
+   Start at  15:42:47
+   Duration  2.82s (transform 79%, import 14%, tests 6%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.18s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

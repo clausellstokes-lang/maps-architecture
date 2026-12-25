@@ -1,0 +1,270 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/base
+
+ ❯ |testkit| test/layout/districts/collinear-chain.test.ts (3 tests | 3 failed) 5953ms
+   ❯ S6 on a boundary with collinear vertices (N-56 (2)) (3)
+     × seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter 2710ms
+     × a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule 2057ms
+     × self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4 1185ms
+ ❯ |testkit| test/ladders/rungs-route.test.ts (4 tests | 4 failed) 6149ms
+   ❯ F-ROUTE on S4’s Stage object (the small river town, seed 2) (4)
+     × route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved 2420ms
+     × route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held 1303ms
+     × route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path) 1178ms
+     × work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085) 1247ms
+ ❯ |testkit| test/ladders/rungs-s8.test.ts (12 tests | 1 failed) 17441ms
+   ❯ each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) (7)
+     ✓ cut/reflex — the L’s top face is split at its reflex vertex first: the pre-cut takes, nothing else 1537ms
+     ✓ cut/turned-frame — the top face’s attempt-0 plan is refused and the frame turned once cuts (its turn 36°) 84ms
+     ✓ cut/mean-normal — the three frames refused, rung (b) cuts the face 267ms
+     ✓ cut/court — a face within (d)’s area bound that no rung cuts becomes a court block (the substitution, C-0036) 33ms
+     ✓ above (d)’s bound — F-CUT concave #106 (seed 1), 2.08 × e_hi²: every rung before (c) and every straight foot refused, (c) cuts it, never a court (§4.6 step 8 (d); M0-b-03 N-3) 239ms
+     ✓ cut/slide — a yard with two pads, above (d)’s bound: (a) and (b) refused, (c)’s foot slid 3 steps past refused feet, W_CUT_SLID 3 in S8’s record and in a generation report 42ms
+     × cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip 5535ms
+   ✓ S8’s warnings in the generation report (§5.4) (1)
+     ✓ the small flat town (seed 2) through the base chain, S8 on one district: the report’s S8 entry holds every code and count of the district’s record, no other stage any of them 7593ms
+   ✓ F-WORK on S8’s cut counters (C-0085) (1)
+     ✓ work/cut — two districts under cut.recursionDepth floor 2: the recursion stops at depth 2, work_cut with the count, the faces there blocks 377ms
+   ✓ the plain district and the reader (3)
+     ✓ plain/s8 — a 200 m × 150 m rectangle district takes no F-CUT rung beyond (a) at attempt 0, no work_cut 366ms
+     ✓ plain/s8-convex — a regular hexagon district (110 m radius; convex, not a rectangle) takes no F-CUT rung beyond (a) at attempt 0, no work_cut (notes row 8) 1359ms
+     ✓ readS8 counts a rung where it took: refusals, attempt-0 cuts and the deep spine are not counted; W_CUT_SLID summed; work_cut per record 1ms
+ ❯ |testkit| test/layout/growth-s5cd/intermediates.test.ts (5 tests | 4 failed) 64567ms
+   ❯ S5c absorbs its own intermediates on the registered plain seeds (census R-36) (5)
+     ✓ plain seed 9: the stage succeeds; the unmarked end is an intermediate, never a refusal 17696ms
+     × plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal 15292ms
+     × plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 15176ms
+     × plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal 16399ms
+     × over the four seeds: four unmarked ends and two F-NUM rejects, every run whole (the census, before = after) 3ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > route/another-site — the nearest site given up, the route re-solved: another_site held; the water-bound inward part unserved
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(2) } to deeply equal { 'S1 F-RIVER carve': 10, …(3) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+    "S4/S5b F-ROUTE another_site": 1,
+    "S4/S5b F-ROUTE unserved": 1,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:31:22
+     29|     const r = riverTown();
+     30|     expect(r.bugs).toBe(0);
+     31|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE another_…
+       |                      ^
+     32|     expect(fixture('route/another-site').run()).toEqual(r.leaves);
+     33|     expect(r.rungs).toContainEqual({ route: 'gate:1/out', rung: 'anoth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > route/slope — through’s grade limit 0.01 %: the re-solve relaxes through → primary, held
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(3) } to deeply equal { 'S1 F-RIVER carve': 10, …(4) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+    "S4/S5b F-ROUTE another_site": 1,
+    "S4/S5b F-ROUTE slope": 1,
+    "S4/S5b F-ROUTE unserved": 1,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:41:22
+     39|   it('route/slope — through’s grade limit 0.01 %: the re-solve relaxes…
+     40|     const r = riverTown({ gradeLimits: { through: 0.0001 } });
+     41|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE another_…
+       |                      ^
+     42|     expect(r.rungs.filter((x) => x.rung === 'slope')).toEqual([{ route…
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > route/unserved — every class limited: through → primary → track → path, then the destination unserved (no path)
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(2) } to deeply equal { 'S1 F-RIVER carve': 10, …(3) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+    "S4/S5b F-ROUTE slope": 3,
+    "S4/S5b F-ROUTE unserved": 2,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:47:22
+     45|   it('route/unserved — every class limited: through → primary → track …
+     46|     const r = riverTown({ gradeLimits: { through: 0.0001, primary: 0.0…
+     47|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE slope': …
+       |                      ^
+     48|     const out = r.rungs.filter((x) => x.route === 'gate:1/out');
+     49|     expect(out.filter((x) => x.rung === 'slope').map((x) => [x.fromCla…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  |testkit| test/ladders/rungs-route.test.ts > F-ROUTE on S4’s Stage object (the small river town, seed 2) > work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_cut with the count, then unserved (F-WORK, C-0085)
+AssertionError: expected { 'S1 F-RIVER carve': 10, …(2) } to deeply equal { 'S1 F-RIVER carve': 10, …(3) }
+
+- Expected
++ Received
+
+  {
+    "S1 F-RIVER carve": 10,
+-   "S3/S5a trace F-WALL union_simplify": 1,
+    "S4/S5b F-ROUTE unserved": 2,
+    "S4/S5b F-WORK work_cut": 1,
+  }
+
+ ❯ test/ladders/rungs-route.test.ts:59:22
+     57|   it('work/route-s4 — route.nodes’ limit 1: the re-solve is cut, work_…
+     58|     const r = riverTown({ routeNodesLimit: 1 });
+     59|     expect(r.leaves).toEqual({ ...RIVER_BASE, 'S4/S5b F-ROUTE unserved…
+       |                      ^
+     60|     const cut = r.rungs.filter((x) => x.rung === 'work_cut');
+     61|     expect(cut).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  |testkit| test/ladders/rungs-s8.test.ts > each F-CUT rung by its fixture on S8’s Stage object (§4.6 step 8) > cut/antenna — the small flat town (seed 5): a face whose ring carries a dead-end way’s antenna is split from its tip
+AssertionError: expected {} to deeply equal { 'S8 F-CUT antenna': 1 }
+
+- Expected
++ Received
+
+- {
+-   "S8 F-CUT antenna": 1,
+- }
++ {}
+
+ ❯ test/ladders/rungs-s8.test.ts:163:42
+    161|
+    162|   it('cut/antenna — the small flat town (seed 5): a face whose ring ca…
+    163|     expect(fixture('cut/antenna').run()).toEqual({ 'S8 F-CUT antenna':…
+       |                                          ^
+    164|     const run = ladderChain({ blueprint: ladderSmallFlat(), seed: 5, u…
+    165|     const rep = (run.model.data.get('infill') as S8Output['infill']).r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > seed 1165799859: the collinear kind is taken — S6 commits the clean outline’s perimeter
+AssertionError: expected [ 116, 160 ] to deeply equal [ 31, 42 ]
+
+- Expected
++ Received
+
+  [
+-   31,
+-   42,
++   116,
++   160,
+  ]
+
+ ❯ test/layout/districts/collinear-chain.test.ts:34:19
+     32|       },
+     33|     });
+     34|     expect(sizes).toEqual([31, 42]);
+       |                   ^
+     35|     expect(simple).toBe(true);
+     36|     for (const run of [clean, planted]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > a natural outline with a collinear vertex (seed 103): S6 commits the merged outline’s perimeter — the shift the round makes, by rule
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/layout/districts/collinear-chain.test.ts:77:18
+     75|       },
+     76|     });
+     77|     expect(coll).toBe(1);
+       |                  ^
+     78|     const a = natural.model.data.get('s6') as S6Output | undefined;
+     79|     const b = merged.model.data.get('s6') as S6Output | undefined;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  |testkit| test/layout/districts/collinear-chain.test.ts > S6 on a boundary with collinear vertices (N-56 (2)) > self-touching 2191303060 was the collinear defect (its outline carries two collinear vertices): now absorbed; coincident 2708765650 (the ring given twice) absorbed on the buffer rung since round S4
+AssertionError: expected [ +0, false ] to deeply equal [ 2, false ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   0,
+    false,
+  ]
+
+ ❯ test/layout/districts/collinear-chain.test.ts:112:34
+    110|     };
+    111|     const st = plant(2191303060, 'self-touching');
+    112|     expect([st.coll, st.simple]).toEqual([2, false]);
+       |                                  ^
+    113|     const ref = st.run.refusals.get('S6');
+    114|     expect(ref === undefined ? 'none' : `${ref.code} ${ref.detail}`).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 17: the stage succeeds; the unmarked end is an intermediate, never a refusal
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 20: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > plain seed 23: the stage succeeds; the unmarked end is an intermediate, F-NUM rejects on its proposal, never a refusal
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/layout/growth-s5cd/intermediates.test.ts:35:24
+     33|       // The intermediate: one dead end left unmarked, counted under `…
+     34|       const unmarked = recs.reduce((n, g) => n + (g.intermediates['W_E…
+     35|       expect(unmarked).toBe(1);
+       |                        ^
+     36|       const bearing = recs.flatMap((g) => g.streets.filter((s) => s.wa…
+     37|       expect(bearing.length).toBe(unmarked);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  |testkit| test/layout/growth-s5cd/intermediates.test.ts > S5c absorbs its own intermediates on the registered plain seeds (census R-36) > over the four seeds: four unmarked ends and two F-NUM rejects, every run whole (the census, before = after)
+AssertionError: expected { unmarked: 1, rejects: +0 } to deeply equal { unmarked: 4, rejects: 2 }
+
+- Expected
++ Received
+
+  {
+-   "rejects": 2,
+-   "unmarked": 4,
++   "rejects": 0,
++   "unmarked": 1,
+  }
+
+ ❯ test/layout/growth-s5cd/intermediates.test.ts:57:19
+     55|   }
+     56|   it('over the four seeds: four unmarked ends and two F-NUM rejects, e…
+     57|     expect(tally).toEqual({ unmarked: 4, rejects: 2 });
+       |                   ^
+     58|   });
+     59| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  12 failed | 12 passed (24)
+   Start at  17:52:03
+   Duration  75.36s (tests 88%, transform 9%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/basered-06.json

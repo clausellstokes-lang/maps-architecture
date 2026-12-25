@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+
+ Test Files  3 passed (3)
+      Tests  22 passed (22)
+   Start at  18:02:13
+   Duration  3.62s (transform 71%, tests 16%, import 12%, setup 1%)
+
+  Transform  |testkit| transforming modules took 6.16s · 71% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,150 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 4 failed) 1490ms
+   ❯ the region judge (regionJudge.ts; hardening round S7) (10)
+     × THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on either side 15ms
+     × a strip 2 cm wide lost is a shard and passes, one 4 cm wide does not; the counts then agree with the shards left out 8ms
+     × a square grown by 2 cm on every side fails, by the face rule alone where the perimeter is long; moved 2 cm along one side it is within it 2ms
+     × planted faults on the families’ draws at another seed than their own: a result’s smallest large face dropped fails, a shard dropped does not 515ms
+ ❯ |testkit| test/runner/judges.test.ts (31 tests | 1 failed) 12895ms
+   ❯ the region judge (regionJudge.ts; M0-a-08’s hardening round S7): a face count is excused, an area or a face never (2)
+     × a face lost or an area past the bound fails, whatever the counts; an oracle’s refusal judges nothing 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/judges.test.ts > the region judge (regionJudge.ts; M0-a-08’s hardening round S7): a face count is excused, an area or a face never > a face lost or an area past the bound fails, whatever the counts; an oracle’s refusal judges nothing
+AssertionError: expected { verdict: { …(11) }, …(3) } to match object { count: null, …(2) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "count": null,
+-   "part": {
+-     "side": "oracle",
+-   },
++   "count": "neck",
++   "part": null,
+    "verdict": {
+-     "failures": [
+-       "faces",
+-       "face",
+-     ],
+-     "pass": false,
++     "failures": [],
++     "pass": true,
+      "refused": false,
+    },
+  }
+
+ ❯ test/runner/judges.test.ts:333:55
+    331|   it('a face lost or an area past the bound fails, whatever the counts…
+    332|     // the area alone lets the lost triangle through under a long peri…
+    333|     expect(judge([T(0)], [T(0), T(3000)], 1_000_000)).toMatchObject({ …
+       |                                                       ^
+    334|     expect(judge([T(0)], [T(0), T(3000)], 1_000)).toMatchObject({ coun…
+    335|     expect(fuzzJudgeRegion([T(0)], { ok: false, engine: 'clipper2', er…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on either side
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:418:26
+    416|     for (const lost of [strip(4), large]) {
+    417|       const h = judged([SQUARE], [SQUARE, lost]);
+    418|       expect(h.failures).toHaveLength(1);
+       |                          ^
+    419|       expect(h.failures[0]).toMatch(/^op \[fam\] vs clipper2: faces, f…
+    420|       expect(judged([SQUARE, lost], [SQUARE]).failures[0]).toContain('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > a strip 2 cm wide lost is a shard and passes, one 4 cm wide does not; the counts then agree with the shards left out
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:428:59
+    426|   it('a strip 2 cm wide lost is a shard and passes, one 4 cm wide does…
+    427|     expect(judged([SQUARE], [SQUARE, strip(2)])).toMatchObject({ failu…
+    428|     expect(judged([SQUARE], [SQUARE, strip(4)]).failures).toHaveLength…
+       |                                                           ^
+    429|   });
+    430|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > a square grown by 2 cm on every side fails, by the face rule alone where the perimeter is long; moved 2 cm along one side it is within it
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:433:62
+    431|   it('a square grown by 2 cm on every side fails, by the face rule alo…
+    432|     // 2 cm round 40 m are 8 016 cm² against √2 × 4 016 cm²
+    433|     expect(judged([sq(-2, -2, 1004)], [SQUARE]).failures[0]).toMatch(/…
+       |                                                              ^
+    434|     expect(judged([sq(-2, -2, 1004)], [SQUARE], 8_000).failures[0]).to…
+    435|     expect(judged([[pt(0, 0), pt(1002, 0), pt(1002, 1000), pt(0, 1000)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > planted faults on the families’ draws at another seed than their own: a result’s smallest large face dropped fails, a shard dropped does not
+Error: Property failed after 9 tests
+{ seed: 20261225, path: "8:2:3:3:3:3:3:3:3:3:3:3:3:4:6:4:5:5:4:6:6:8:4:4:4:4:4:4:11:6:5:9:9", endOnFailure: true }
+Counterexample: [{"op":"union","fill":"nonzero","a":[[{"x":-65476,"y":-65414},{"x":-65536,"y":-65534},{"x":-65532,"y":-65536},{"x":-65472,"y":-65416}]],"b":[[{"x":-64234,"y":-64282},{"x":-64337,"y":-64249},{"x":-64314,"y":-64354}]],"source":"arb"}]
+Shrunk 32 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:513:10
+    511|     let [dropped, shards] = [0, 0];
+    512|     for (const op of ['union', 'xor'] as const) {
+    513|       fc.assert(
+       |          ^
+    514|         fc.property(booleanCaseArb(op), (c) => {
+    515|           const ours = booleans(op, c.a, c.b, c.fill);
+
+Caused by: AssertionError: union: a face of 600 cm² dropped from {"op":"union","fill":"nonzero","a":[[{"x":-65476,"y":-65414},{"x":-65536,"y":-65534},{"x":-65532,"y":-65536},{"x":-65472,"y":-65416}]],"b":[[{"x":-64234,"y":-64282},{"x":-64337,"y":-64249},{"x":-64314,"y":-64354}]],"source":"arb"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:526:153
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:513:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 66 passed (71)
+   Start at  15:40:41
+   Duration  18.49s (tests 64%, transform 30%, import 5%)
+
+  Transform  |testkit| transforming modules took 6.73s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

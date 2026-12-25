@@ -1,0 +1,98 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 2 failed) 3095ms
+   ❯ the region judge (regionJudge.ts; hardening round S7) (10)
+     × A NECK: counted and printed with its input at any seed; one above the cap fails the run 13ms
+   ❯ the agreement runs replay from their seed and cap refusals per size (L18’s test half; Q97) (5)
+     × a refusal line carries the seed that replays it: a planted refusal through the harness, the line and the message pinned 3ms
+ ❯ |testkit| test/runner/primitives.test.ts (32 tests | 1 failed) 8792ms
+   ❯ B-FUZZ over every kernel primitive (§13.1) (32)
+     × a run may hold max(1, ⌈0.001 × runs⌉) necks an oracle (M0-a-08’s hardening round S7) 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > a run may hold max(1, ⌈0.001 × runs⌉) necks an oracle (M0-a-08’s hardening round S7)
+AssertionError: expected [ 2, 2, 2, 3, 11, 1001 ] to deeply equal [ 1, 1, 1, 2, 10, 1000 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
+-   1,
+    2,
+-   10,
+-   1000,
++   2,
++   2,
++   3,
++   11,
++   1001,
+  ]
+
+ ❯ test/runner/primitives.test.ts:102:71
+    100|
+    101|   it('a run may hold max(1, ⌈0.001 × runs⌉) necks an oracle (M0-a-08’s…
+    102|     expect([1, 40, 1_000, 1_001, 10_000, 1_000_000].map(fuzzNeckCap)).…
+       |                                                                       ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > A NECK: counted and printed with its input at any seed; one above the cap fails the run
+AssertionError: expected [ 2, 2, 2, 3, 11 ] to deeply equal [ 1, 1, 1, 2, 10 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
+-   1,
+    2,
+-   10,
++   2,
++   2,
++   3,
++   11,
+  ]
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:470:57
+    468|     const h = judged(ours, [theirs]);
+    469|     expect(h).toMatchObject({ failures: [], counted: {}, necks: { clip…
+    470|     expect([1, 999, 1_000, 1_001, 10_000].map(neckCap)).toEqual([1, 1,…
+       |                                                         ^
+    471|     const run = (necks: number, runs: number, seed: number | null): ((…
+    472|       const g = newHarness(seed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the agreement runs replay from their seed and cap refusals per size (L18’s test half; Q97) > a refusal line carries the seed that replays it: a planted refusal through the harness, the line and the message pinned
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "arr/op: seed 1595 — 1 cases — drawn 0, passed 0; refusals {\"clipper2\":1,\"polygon-clipping\":1} by step {\"clipper2/own\":1,\"polygon-clipping/measure\":1} (counted 2 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 1; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {\"fam\":1}; guard 1; setup refusals {} (not asserted: the test's own insertion) (seed 1595; replay with PLAT_FUZZ_SEED=1595)",
++   "arr/op: seed 1595 — 1 cases — drawn 0, passed 0; refusals {\"clipper2\":1,\"polygon-clipping\":1} by step {\"clipper2/own\":1,\"polygon-clipping/measure\":1} (counted 2 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 1; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 2 each); sources {\"fam\":1}; guard 1; setup refusals {} (not asserted: the test's own insertion) (seed 1595; replay with PLAT_FUZZ_SEED=1595)",
+  ]
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:685:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 69 passed (72)
+   Start at  15:41:02
+   Duration  14.35s (tests 60%, transform 33%, import 6%)
+
+  Transform  |testkit| transforming modules took 6.56s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

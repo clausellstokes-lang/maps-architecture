@@ -1,0 +1,53 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (11 tests | 1 failed) 139ms
+   ❯ arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) (8)
+     × THE ROUNDING IS READ ON THE RINGS TOGETHER, no pixels clustered: a strip 1 cm wide that rounding pinches off leaves a hole, refused rightly 20ms
+ ❯ |testkit| test/kernel/arr-bands/attracted-input.test.ts (10 tests | 1 failed) 201ms
+   ❯ Q206: the overlap refusal stands exactly where the piece has a hole (10)
+     × a refusal planted where the case is laid is kept as a failure, and so are pieces planted where it is refused 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > a refusal planted where the case is laid is kept as a failure, and so are pieces planted where it is refused
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/kernel/arr-bands/attracted-input.test.ts:113:170
+    111|     }
+    112|     const laid = tileRings(at(26.5).rings);
+    113|     expect(judged(at(-30).rings, laid).failures.some((f) => f.startsWi…
+       |                                                                                                                                                                          ^
+    114|   });
+    115| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) > THE ROUNDING IS READ ON THE RINGS TOGETHER, no pixels clustered: a strip 1 cm wide that rounding pinches off leaves a hole, refused rightly
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ test/kernel/arr-bands/harness.test.ts:124:30
+    122|     const laid = newHarness();
+    123|     judgeTileResult(laid, pinched, { ok: true, value: [[pinched.rings[…
+    124|     expect(laid.failures[0]).toMatch(/^tileRings pin: ring 1 cut witho…
+       |                              ^
+    125|   });
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 19 passed (21)
+   Start at  15:42:42
+   Duration  2.98s (transform 79%, import 13%, tests 6%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.38s · 79% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

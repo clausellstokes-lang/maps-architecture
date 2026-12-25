@@ -1,0 +1,206 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests | 1 failed) 271ms
+   ❯ booleans: holes, pinches and fill rules (11)
+     × a hole touching its outline inside an outline edge: the touch point is a vertex of both rings (C-0206 (1)) 13ms
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 4 failed) 1989ms
+   ❯ the exact pass on cases worked by hand (10)
+     × two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart 25ms
+   ❯ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     × over random operands, every operation and both fill rules 478ms
+   ❯ one operand, two, five; one reader, several (2)
+     × several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 184ms
+   ❯ which straight-through vertices stay (C-0206 (1), C-0212) (2)
+     × boundary keeps a vertex where the kept boundary meets itself: a hole touching its outline inside an edge 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: holes, pinches and fill rules > a hole touching its outline inside an outline edge: the touch point is a vertex of both rings (C-0206 (1))
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ], …(1) ] to deeply equal [ [ { x: +0, y: +0 }, …(4) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -11,14 +11,10 @@
+      {
+        "x": 2000,
+        "y": 2000,
+      },
+      {
+-       "x": 1000,
+-       "y": 2000,
+-     },
+-     {
+        "x": 0,
+        "y": 2000,
+      },
+    ],
+    [
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:112:17
+    110|     for (const [fill, b] of [['evenodd', hole.slice().reverse()], ['no…
+    111|       const r = rings(booleans('difference', [outer], [b], fill));
+    112|       expect(r).toEqual([R([0, 0], [2000, 0], [2000, 2000], [1000, 200…
+       |                 ^
+    113|       expect(areaOf(r)).toBe(4_000_000 - 500_000);
+    114|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > two crossings in one cell: a sliver’s two sides cross an edge a quarter of a centimetre apart
+AssertionError: expected [ [ { x: 500, y: -300 }, …(2) ], …(1) ] to deeply equal [ [ { x: 500, y: -300 }, …(2) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -17,14 +17,10 @@
+      {
+        "x": 0,
+        "y": 0,
+      },
+      {
+-       "x": 500,
+-       "y": 0,
+-     },
+-     {
+        "x": 1000,
+        "y": 0,
+      },
+      {
+        "x": 1000,
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:184:40
+    182|     const below = R([500, -300], [501, -300], [500, 0]);
+    183|     // the two faces of the union touch at (500, 0), so it is a vertex…
+    184|     expect(region([[a], [b]], either)).toEqual([below, R([0, 0], [500,…
+       |                                        ^
+    185|     expect(region([[b], [a]], less)).toEqual([below]);
+    186|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the region is what the operands’ own winding numbers say, and its rings are valid > over random operands, every operation and both fill rules
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1:1:0:5:6:1:1:4:4:6:2:3:8:6:7:11:3:1:7:8:7:7:11:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14:14", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":-1,"y":0},{"x":0,"y":-1}]],[[{"x":-2,"y":-3},{"x":-1,"y":4},{"x":2,"y":1}]],[{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]]
+Shrunk 48 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+    338|     let checked = 0;
+    339|     for (const m of SIZES) {
+    340|       fc.assert(
+       |          ^
+    341|         fc.property(operandIn(m), operandIn(m), fc.array(point(m), { m…
+    342|           const points = qs.filter((q) => clear([...a, ...b], q));
+
+Caused by: AssertionError: xor nonzero: expected [ 'an edge met inside' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an edge met inside",
++ ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:350:62
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > one operand, two, five; one reader, several > several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules
+Error: Property failed after 66 tests
+{ seed: 20261225, path: "65:4:4:12:16:22:23:27:26:28:9:7:3:17:19:24:23:23:9:1:15:10:11:13:19", endOnFailure: true }
+Counterexample: [[[[{"x":0,"y":1},{"x":-4,"y":-2},{"x":0,"y":0},{"x":-1,"y":-1}],[{"x":0,"y":4},{"x":0,"y":0},{"x":-5,"y":-6}]]],"boundary"]
+Shrunk 24 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+    389|   it('several readers in one call get what one call each gives, at k =…
+    390|     for (const k of [1, 2, 5]) {
+    391|       fc.assert(
+       |          ^
+    392|         fc.property(fc.constantFrom(...SIZES).chain((m) => fc.array(op…
+    393|           const readers: WindingReader[] = [either, both, ...ops.map((…
+
+Caused by: AssertionError: expected [ 'an edge met inside' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "an edge met inside",
++ ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:398:66
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > which straight-through vertices stay (C-0206 (1), C-0212) > boundary keeps a vertex where the kept boundary meets itself: a hole touching its outline inside an edge
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ], …(1) ] to deeply equal [ [ { x: +0, y: +0 }, …(4) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -8,14 +8,10 @@
+        "x": 100,
+        "y": 0,
+      },
+      {
+        "x": 100,
+-       "y": 50,
+-     },
+-     {
+-       "x": 100,
+        "y": 100,
+      },
+      {
+        "x": 0,
+        "y": 100,
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:438:41
+    436|   it('boundary keeps a vertex where the kept boundary meets itself: a …
+    437|     const hole = R([100, 50], [60, 80], [60, 20]);
+    438|     expect(region([[a], [hole]], less)).toEqual([R([0, 0], [100, 0], […
+       |                                         ^
+    439|   });
+    440| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  5 failed | 118 passed (123)
+   Start at  15:38:36
+   Duration  6.83s (tests 55%, transform 34%, import 10%, setup 2%)
+
+  Transform  |testkit| transforming modules took 2.47s · 80% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

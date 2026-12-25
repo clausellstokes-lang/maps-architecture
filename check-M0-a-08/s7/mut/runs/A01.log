@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/one-engine.test.ts (4 tests | 1 failed) 3432ms
+   ❯ one region engine: the scratch overlay and the choice between two are gone (4)
+     × cutRegion is called by onePass.ts, tileRings.ts and kerb.ts, regionOf by the four region operations 198ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/one-engine.test.ts > one region engine: the scratch overlay and the choice between two are gone > cutRegion is called by onePass.ts, tileRings.ts and kerb.ts, regionOf by the four region operations
+AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "packages/kernel/src/arr/kerb.ts",
++   "packages/kernel/src/arr/offsetFace.ts",
+    "packages/kernel/src/arr/onePass.ts",
+    "packages/kernel/src/arr/tileRings.ts",
+  ]
+
+ ❯ test/arr/booleans-buffers/one-engine.test.ts:80:34
+     78|         .sort();
+     79|     const arr = (names: string[]): string[] => names.map((n) => `packa…
+     80|     expect(callers('cutRegion')).toEqual(arr(['kerb', 'onePass', 'tile…
+       |                                  ^
+     81|     expect(callers('regionOf')).toEqual(arr(['booleans', 'buffer', 'in…
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 116 passed (117)
+   Start at  15:35:59
+   Duration  5.98s (tests 71%, transform 20%, import 8%, setup 1%)
+

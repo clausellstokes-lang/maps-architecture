@@ -1,0 +1,88 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 3071ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × each, through every operation 16ms
+ ❯ |kernel| test/arr/bands/exactread.test.ts (6 tests | 1 failed) 1161ms
+   ❯ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     × (v) ENGINE_REFUSALS verbatim, and every `check` of the engine’s source names one of them; a throw that is no listed check propagates 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed > (v) ENGINE_REFUSALS verbatim, and every `check` of the engine’s source names one of them; a throw that is no listed check propagates
+AssertionError: expected [ …(4) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "cutRegion: a face cycle that does not close",
+    "cutRegion: a face cycle that does not close",
+    "cutRegion: the kept boundary does not close",
+    "cutRegion: the kept boundary does not close",
+-   "cutRegion: two pieces cross at no vertex",
+  ]
+
+ ❯ test/arr/bands/exactread.test.ts:184:27
+    182|     const checks = [...src.matchAll(/ check\(.*, (\w+)\);$/gm)].map((m…
+    183|     // the pieces before the walks; a cycle's bound in both walks of t…
+    184|     expect(checks.sort()).toEqual([texts[0], texts[0], texts[1], texts…
+       |                           ^
+    185|     expect([...src.matchAll(/ check\(/g)]).toHaveLength(5);
+    186|     const b = FIXTURES.reach();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+AssertionError: cutRegion: cutRegion: two pieces cross at no vertex: expected { ok: true, …(2) } to deeply equal { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "cutRegion: two pieces cross at no vertex",
+-   "ok": false,
++   "ok": true,
++   "value": [
++     [
++       [
++         {
++           "x": 0,
++           "y": 0,
++         },
++         {
++           "x": 1000,
++           "y": 0,
++         },
++         {
++           "x": 1000,
++           "y": 1000,
++         },
++         {
++           "x": 0,
++           "y": 1000,
++         },
++       ],
++     ],
++   ],
++   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:200:43
+    198|         expect(run(), name).not.toMatchObject({ code: 'E_INVARIANT' });
+    199|         seam.fail = text;
+    200|         expect(run(), `${name}: ${text}`).toEqual({ ok: false, code: '…
+       |                                           ^
+    201|       }
+    202|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 121 passed (123)
+   Start at  15:38:01
+   Duration  6.24s (tests 70%, transform 20%, import 8%, setup 1%)
+

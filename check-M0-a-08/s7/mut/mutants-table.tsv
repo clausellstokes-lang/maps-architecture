@@ -1,0 +1,46 @@
+A01	packages/kernel/src/arr/offsetFace.ts	L1(a) one door: offsetFace through regionOf (the scan of callers)	packages/kernel/test/arr/booleans-buffers
+A02	packages/kernel/src/arr/buffer.ts	L1(a) buffer hands its parts whole, in one call (MUTANT: the parts handed in groups)	packages/kernel/test/arr/booleans-buffers
+A03	packages/kernel/src/arr/onePass.ts	L1(c) no result carries a warning (MUTANT: a warning invented)	packages/kernel/test/arr/booleans-buffers
+A04	packages/kernel/src/arr/booleans.ts	L1(b) the option goes (MUTANT: the option still read)	packages/kernel/test/arr/booleans-buffers
+A05	packages/kernel/src/arr/onePass.ts	L1(d) the range check is cutRegion's (MUTANT: removed)	packages/kernel/test/arr/booleans-buffers packages/kernel/test/arr/bands/tileRings.test.ts
+A06	packages/kernel/src/arr/onePass.ts	L1(d) the three texts (MUTANT: an engine text left out of the list)	packages/kernel/test/arr/booleans-buffers packages/kernel/test/arr/bands/exactread.test.ts
+A07	packages/kernel/src/arr/onePass.ts	L1(d) cutRegion returns E_INVARIANT and never throws it	packages/kernel/test/arr/booleans-buffers
+A08	packages/kernel/src/arr/onePass.ts	L1(d) any other throw propagates	packages/kernel/test/arr/booleans-buffers
+A09	packages/kernel/src/arr/booleans.ts	L1(d) booleans passes the refusal on (swallowed as empty)	packages/kernel/test/arr/booleans-buffers
+A11	packages/kernel/src/arr/insetRing.ts	L1(e) a region thinner than attraction is a ring; lastCm 499 pinned	packages/kernel/test/arr/booleans-buffers
+A13	packages/kernel/src/arr/tileRings.ts	L1(d) tileRings passes the refusal on	packages/kernel/test/arr/booleans-buffers packages/kernel/test/arr/bands/tileRings.test.ts
+A14	packages/layout/src/enceinte/rungs.ts	L2 pins: the scan for `by: '` in packages/*/src	packages/kernel/test/arr/booleans-buffers/one-engine.test.ts
+B01	packages/kernel/src/arr/winding.ts	L2 the scan of deleted names (MUTANT: a name left)	packages/kernel/test/arr/booleans-buffers/one-engine.test.ts
+B02	packages/kernel/src/arr/index.ts	L2 MUTANT: an export left (api-surface list)	packages/kernel/test/num/api-surface.test.ts packages/kernel/test/arr/booleans-buffers/one-engine.test.ts
+B03	bench/src/profile/counts.ts	L2(d) COUNT_FNS holds none of the deleted names	packages/kernel/test/arr/booleans-buffers/one-engine.test.ts
+C01	packages/kernel/src/arr/kerb.ts	L3 MUTANT: the parts' winding read as non-zero	packages/kernel/test/arr/bands/exactPlain.test.ts packages/kernel/test/arr/bands/exactread.test.ts packages/kernel/test/arr/bands/consolidated.test.ts
+C02	packages/kernel/src/arr/kerb.ts	L3(a) MUTANT: the verbatim case dropped	packages/kernel/test/arr/bands/exactPlain.test.ts packages/kernel/test/arr/bands/exactread.test.ts packages/kernel/test/arr/bands/vertexcontact.test.ts
+C03	packages/kernel/src/arr/onePass.ts	L3(b) the crossing check runs in every build (MUTANT: the check never run)	packages/kernel/test/arr/booleans-buffers packages/kernel/test/arr/bands/exactread.test.ts
+C04	packages/kernel/src/arr/onePass.ts	L3(b) the face cycle's bound (MUTANT: one short — a lone triangle red)	packages/kernel/test/arr/booleans-buffers
+C06	packages/kernel/src/arr/kerb.ts	L3(a) where cutRegion refuses, exactRegion throws the detail through check	packages/kernel/test/arr/bands/exactread.test.ts
+C07	packages/kernel/src/arr/kerb.ts	L3(c) exactTyped turns only a listed throw into E_INVARIANT	packages/kernel/test/arr/bands/exactread.test.ts
+C08	packages/kernel/src/arr/onePass.ts	L3(a) the rounding rule on roundedCrossing: an exact half away from zero in each quadrant	packages/kernel/test/arr/booleans-buffers packages/kernel/test/arr/bands/derived.test.ts
+C09	packages/kernel/src/arr/onePass.ts	L3(a) just under / just over a half decided exactly	packages/kernel/test/arr/booleans-buffers packages/kernel/test/arr/bands/derived.test.ts
+D02	packages/kernel/src/arr/onePass.ts	C-0206 (1): a vertex where the kept boundary meets itself stays	packages/kernel/test/arr/booleans-buffers packages/testkit/test/kernel/arr-booleans-buffers/pins.test.ts
+D03	packages/kernel/src/arr/onePass.ts	a piece no operand winds along is dropped (the cycle bound rests on it)	packages/kernel/test/arr/booleans-buffers
+D04	packages/kernel/src/arr/onePass.ts	no decision reads the input order	packages/kernel/test/arr/booleans-buffers
+D05	packages/kernel/src/arr/onePass.ts	each part's winding read past the parts to its left	packages/kernel/test/arr/booleans-buffers
+E01	packages/kernel/src/arr/tileRings.ts	L4 MUTANT: boundary for thirdEdge	packages/kernel/test/arr/bands/tileRings.test.ts packages/kernel/test/arr/booleans-buffers packages/testkit/test/kernel/arr-bands/harness.test.ts packages/testkit/test/runner/constructive.test.ts
+E02	packages/kernel/src/arr/tileRings.ts	L4 MUTANT: the last ring for the first	packages/kernel/test/arr/bands/tileRings.test.ts
+E03	packages/kernel/src/arr/tileRings.ts	L4 the hole refusal E_DEGENERATE overlap as now	packages/kernel/test/arr/bands/tileRings.test.ts packages/testkit/test/kernel/arr-bands/harness.test.ts packages/testkit/test/kernel/arr-bands/attracted-input.test.ts
+F01	packages/testkit/src/invariants/regionJudge.ts	L5 MUTANT: the face rule's factor doubled (the strip of 4 cm)	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/runner/judges.test.ts
+F02	packages/testkit/src/invariants/regionJudge.ts	L5 MUTANT: the snap-rounded step left out of the shard rule (necks.json)	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts
+F03	packages/testkit/src/invariants/regionJudge.ts	L5(a) the face rule: a lost face above the limit fails	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/runner/judges.test.ts
+F04	packages/testkit/src/invariants/regionJudge.ts	L5(a) the neck cap max(1, ceil(0.001 x cases))	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/runner/primitives.test.ts
+F05	packages/testkit/src/invariants/regionJudge.ts	L5(a) the face rule on EITHER side	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/runner/judges.test.ts
+F06	packages/testkit/src/invariants/regionJudge.ts	L5(b) an edge under minEdge is lawful in a region	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/runner/planted.test.ts packages/testkit/test/kernel/arr-bands/harness.test.ts
+F07	packages/testkit/test/kernel/arr-booleans-buffers/support.ts	L5(b) strayHoles moved into judge	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts
+F08	packages/testkit/test/kernel/arr-booleans-buffers/support.ts	L5(b) the rule 'no warning' moved into judge	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/kernel/arr-booleans-buffers/guard.test.ts
+F09	packages/testkit/test/kernel/arr-booleans-buffers/support.ts	L5(a) one neck above the cap is a failure	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts
+F10	packages/testkit/test/kernel/arr-booleans-buffers/support.ts	L5(b) tallyRefusal keeps the setup's refusals: the one pin	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts
+F12	packages/testkit/src/invariants/primitives.ts	L5(b) runner: E_INVARIANT from a region operation is an invalid output (MUTANT: a refusal swallowed)	packages/testkit/test/runner/planted.test.ts
+F13	packages/testkit/src/invariants/primitives.ts	L5(b) outputProblems KEEPS the minEdge rule for kerb	packages/testkit/test/runner/planted.test.ts
+F15	packages/testkit/test/kernel/arr-bands/support.ts	L4 WHEN overlap IS RIGHT: pieces laid where the snap-rounded piece has a hole are wrong	packages/testkit/test/kernel/arr-bands/harness.test.ts packages/testkit/test/kernel/arr-bands/attracted-input.test.ts
+F16	packages/testkit/test/kernel/arr-bands/support.ts	L4 WHEN overlap IS RIGHT: a refusal with no hole in either oracle's piece is a failure	packages/testkit/test/kernel/arr-bands/harness.test.ts packages/testkit/test/kernel/arr-bands/attracted-input.test.ts
+F17	packages/testkit/src/invariants/regionJudge.ts	L5(a) touchMergedFaceCount sees a vertex inside an edge	packages/testkit/test/kernel/arr-booleans-buffers/harness.test.ts packages/testkit/test/runner/primitives.test.ts packages/testkit/test/runner/judges.test.ts
+F19	packages/testkit/src/invariants/constructive.ts	L5(a) constructive.ts: a neck is none a drawn case may hold	packages/testkit/test/runner/constructive.test.ts

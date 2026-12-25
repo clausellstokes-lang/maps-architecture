@@ -1,0 +1,32 @@
+install 0
+Already up to date
+
+Done in 579ms using pnpm v10.34.6
+lint 0
+lint licences: dev exceptions: lightningcss@1.33.0 MPL-2.0, lightningcss-linux-x64-gnu@1.33.0 MPL-2.0, minimatch@10.2.6 BlueOak-1.0.0
+lint: licences ok
+lint: kernel-boundary ok
+lint: bench-boundary ok
+lint: 9 whole-tree checks
+6:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:6 Math.pow ← plat/math-allowlist
+7:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:7 Math.random ← plat/math-allowlist, plat/no-nondeterminism
+8:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:8 Math.sin ← plat/math-allowlist
+9:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:9 Date.now ← plat/no-nondeterminism
+10:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:10 performance.now ← plat/no-nondeterminism
+11:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:11 ** ← plat/no-exponent-operator
+12:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:12 Object.keys().sort() ← plat/no-object-key-iteration, plat/sort-with-comparator
+13:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:13 [3, 1].sort() ← plat/sort-with-comparator
+14:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:14 localeCompare ← plat/no-nondeterminism
+15:lint probe-red: tools/lint/fixtures/probe/zz-probe.ts:16 for…in ← plat/no-object-key-iteration
+16:lint: probe-red ok
+build 0
+> node tools/landed/verify.mjs -- flow-7 --item M0-a-08
+
+landed:verify flow-7 --item M0-a-08: ok (1 record)
+> node tools/landed/verify.mjs -- flow-7 --item build-M0-a-08-notes
+
+landed:verify flow-7 --item build-M0-a-08-notes: ok (1 record)
+
+scan: 2890 files (whole text 25, sources 1508, JSON strings 142, bytes only 1215); normalisationVersion 1
+scan: 120 hits (token 8, 3-gram 50, colour 0, file 0, list 62); 120 allowed, 0 unreviewed
+scan: report /tmp/plat-bench/scan-report.json (19400 bytes)

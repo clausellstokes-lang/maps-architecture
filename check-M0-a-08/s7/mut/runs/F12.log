@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/runner/planted.test.ts (15 tests | 1 failed) 4036ms
+   ❯ an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) (3)
+     × E_INVARIANT from a region operation is the engine’s own defect, an invalid output; any other refusal is counted alone 63ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/planted.test.ts > an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) > E_INVARIANT from a region operation is the engine’s own defect, an invalid output; any other refusal is counted alone
+AssertionError: offsetFace: expected +0 to be 11 // Object.is equality
+
+- Expected
++ Received
+
+- 11
++ 0
+
+ ❯ test/runner/planted.test.ts:237:33
+    235|       const own = runFuzz(name, 12, { plant: { service: refusing('E_IN…
+    236|       expect(own.refused.E_INVARIANT, name).toBeGreaterThan(5);
+    237|       expect(own.invalid, name).toBe(own.refused.E_INVARIANT);
+       |                                 ^
+    238|       expect(own.failures[0].reason).toBe("the region engine's own che…
+    239|       expect(runFuzz(name, 12, { plant: { service: refusing('E_OUT_OF_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  15:42:20
+   Duration  9.56s (transform 48%, tests 43%, import 8%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.53s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

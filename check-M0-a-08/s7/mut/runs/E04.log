@@ -1,0 +1,72 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (11 tests | 2 failed) 89ms
+   ❯ arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) (8)
+     × THE ROUNDING IS READ ON THE RINGS TOGETHER, no pixels clustered: a strip 1 cm wide that rounding pinches off leaves a hole, refused rightly 12ms
+     × a pixel is the cell `snap` rounds to its centre: a strip side that runs along a cell’s far side is not in it 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) > THE ROUNDING IS READ ON THE RINGS TOGETHER, no pixels clustered: a strip 1 cm wide that rounding pinches off leaves a hole, refused rightly
+AssertionError: expected [ …(2) ] to deeply equal [ [], { overlap: 1 } ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     "tileRings pin: a warning where nothing is attracted INPUT [[{\"x\":60,\"y\":119},{\"x\":106,\"y\":131},{\"x\":127,\"y\":142},{\"x\":127,\"y\":143},{\"x\":106,\"y\":132},{\"x\":60,\"y\":120}],[{\"x\":100,\"y\":0},{\"x\":400,\"y\":0},{\"x\":400,\"y\":300},{\"x\":100,\"y\":300}]]",
++   ],
+    {
+      "overlap": 1,
+    },
+  ]
+
+ ❯ test/kernel/arr-bands/harness.test.ts:120:37
+    118|     const h = newHarness();
+    119|     judgeTile(h, pinched);
+    120|     expect([h.failures, h.settled]).toEqual([[], { overlap: 1 }]);
+       |                                     ^
+    121|     // the same strip laid all the same (our piece planted without the…
+    122|     const laid = newHarness();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) > a pixel is the cell `snap` rounds to its centre: a strip side that runs along a cell’s far side is not in it
+AssertionError: 1: expected [ …(2) ] to deeply equal [ [], { overlap: 1 } ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     "tileRings pin: a warning where nothing is attracted INPUT [[{\"x\":98,\"y\":123},{\"x\":102,\"y\":112},{\"x\":150,\"y\":107},{\"x\":150,\"y\":108},{\"x\":102,\"y\":113},{\"x\":98,\"y\":124}],[{\"x\":100,\"y\":0},{\"x\":400,\"y\":0},{\"x\":400,\"y\":300},{\"x\":104,\"y\":300}]]",
++   ],
+    {
+      "overlap": 1,
+    },
+  ]
+
+ ❯ test/kernel/arr-bands/harness.test.ts:136:53
+    134|       const h = newHarness();
+    135|       judgeTile(h, turned(refused));
+    136|       expect([h.failures, h.settled], String(turn)).toEqual([[], { ove…
+       |                                                     ^
+    137|       judgeTile(h, turned(laid));
+    138|       expect([h.failures, h.settled], String(turn)).toEqual([[], { ove…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  17:59:29
+   Duration  3.03s (transform 82%, import 11%, tests 4%, setup 2%)
+
+  Transform  |testkit| transforming modules took 2.37s · 83% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

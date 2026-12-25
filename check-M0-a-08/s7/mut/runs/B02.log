@@ -1,0 +1,99 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/num/api-surface.test.ts (4 tests | 2 failed) 27ms
+   ❯ the public API is API.md Appendix B, name for name (J263 Q1; checks/M0-a-01-notes.md N-c3-1) (4)
+     × the barrel's runtime names are the union of Appendix B's values (and the names exported after it), exactly 12ms
+     × each folder index's runtime names are its line's values, and its other exported names its line's types 10ms
+ ❯ |kernel| test/arr/booleans-buffers/one-engine.test.ts (4 tests | 1 failed) 2895ms
+   ❯ one region engine: the scratch overlay and the choice between two are gone (4)
+     × no source of packages/*/src or bench/src holds a deleted name or names an engine 2655ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/num/api-surface.test.ts > the public API is API.md Appendix B, name for name (J263 Q1; checks/M0-a-01-notes.md N-c3-1) > the barrel's runtime names are the union of Appendix B's values (and the names exported after it), exactly
+AssertionError: expected [ 'ARENA_BLOCK_FORMAT', …(419) ] to deeply equal [ 'ARENA_BLOCK_FORMAT', …(418) ]
+
+- Expected
++ Received
+
+@@ -76,10 +76,11 @@
+    "STAGE_REGISTRY",
+    "STAGE_VIEW",
+    "STUB_TABLE",
+    "Stream",
+    "TX_FACES_WALKED",
++   "UNION_FAN_IN",
+    "VERTEX_FREE",
+    "VERTEX_PINNED",
+    "VERTEX_SPLIT",
+    "VERTEX_STEINER",
+    "WARP_HALVINGS",
+
+ ❯ test/num/api-surface.test.ts:116:41
+    114|       expect(everyListed.has(n), `${n} is in Appendix B now: drop it f…
+    115|     }
+    116|     expect(sorted(Object.keys(barrel))).toEqual(sorted([...listed, ...…
+       |                                         ^
+    117|   });
+    118|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/num/api-surface.test.ts > the public API is API.md Appendix B, name for name (J263 Q1; checks/M0-a-01-notes.md N-c3-1) > each folder index's runtime names are its line's values, and its other exported names its line's types
+AssertionError: arr/index.ts's values: expected [ 'SAGITTA_CM', 'UNION_FAN_IN', …(16) ] to deeply equal [ 'SAGITTA_CM', 'arcSteps', …(15) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,8 @@
+  [
+    "SAGITTA_CM",
++   "UNION_FAN_IN",
+    "arcSteps",
+    "bandUnion",
+    "booleans",
+    "buffer",
+    "bufferParts",
+
+ ❯ test/num/api-surface.test.ts:125:63
+    123|       const values = Object.keys(FOLDERS[l.folder]);
+    124|       const runtime = new Set(values);
+    125|       expect(sorted(values), `${l.folder}/index.ts's values`).toEqual(…
+       |                                                               ^
+    126|       expect(sorted([...exportedNames(`${l.folder}/index.ts`)].filter(…
+    127|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/one-engine.test.ts > one region engine: the scratch overlay and the choice between two are gone > no source of packages/*/src or bench/src holds a deleted name or names an engine
+AssertionError: expected [ { …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "faults": [
++       "UNION_FAN_IN",
++     ],
++     "file": "packages/kernel/src/arr/index.ts",
++   },
++ ]
+
+ ❯ test/arr/booleans-buffers/one-engine.test.ts:53:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 5 passed (8)
+   Start at  15:37:38
+   Duration  3.58s (tests 44%, transform 33%, import 22%, setup 1%)
+
+  Transform  |kernel| transforming modules took 2.21s · 33% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

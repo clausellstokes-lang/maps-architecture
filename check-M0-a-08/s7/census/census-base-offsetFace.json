@@ -1,0 +1,1 @@
+{"name":"offsetFace","n":10000,"runs":10000,"ok":3072,"skipped":1467,"refused":{"E_DEGENERATE":5461},"crashes":0,"hangs":0,"invalid":0,"bugs":0,"notes":{},"oracle":null,"warnings":{"W_ACUTE_CORNER":2573,"W_ATTRACTED":206233,"W_PLACED":1892,"W_SNAP_PASSES":1,"W_STRETCH_SHARED":78602,"W_WEDGE_ROUTED":1111},"failures":[],"ms":465677}

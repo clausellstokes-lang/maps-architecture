@@ -1,0 +1,723 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/base
+
+ ❯ |layout| test/growth/s5cd/capacity.test.ts (12 tests | 1 failed) 72946ms
+   ❯ the plain fixture takes no top-up (the stand-in demand, C-0016) (6)
+     ✓ seed 1 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 5876ms
+     ✓ seed 2 {"frameAreaHa":400,"walledHa":60}: every stage within 5 %, no top-up, a whole report 4659ms
+     ✓ seed 1 {}: every stage within 5 %, no top-up, a whole report 16347ms
+     ✓ faces: built land = land − reserve, floored at 0; a reservation or a wall strip holds none; the bands from the centroid 4ms
+     × stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far) 6ms
+     ✓ the cut points split the built land grown so far by the household shares (within one face’s land) 1ms
+   ✓ the 5 % test (capacityCheck) (1)
+     ✓ a demand 4 % above the land is within 5 %; 6 % above is short; a demand moved between bands is short by the move 47ms
+   ✓ the top-up (F-BUDGET-STAGE) (5)
+     ✓ an unwalled stage short by > 5 % takes ONE top-up: its level set grows, S5c grows the rim, the remainder is reported 8335ms
+     ✓ the rim’s streets continue the stage’s acceptance index: their lineage keys are the stage’s next, none reused (§6.3) 17859ms
+     ✓ a stage within 5 % takes none 9441ms
+     ✓ a walled stage short by > 5 % accepts and reports its shortfall (its arc’s re-trace is M1’s); its boundary unchanged 2203ms
+     ✓ a capped stage (no reachable land left) takes none: its shortfall reported 8160ms
+ ❯ |layout| test/growth/s5cd/rim.test.ts (4 tests | 4 failed) 24078ms
+   ❯ S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) (2)
+     × the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row 9ms
+     × the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones 5ms
+   ❯ S5d's rim: a street of several steps keeps the part on its main road (Q247) (2)
+     × seed 28: way:23 7967ms
+     × seed 54: way:23 6811ms
+ ✓ |site| test/water/hardening-s7.test.ts (46 tests) 5656ms
+   ✓ LINE 2: a neck of land under 60 cm (Q248) (7)
+     ✓ half-width 500 cm, 46 cm of land between the limbs: S1 commits the river cut through its neck — one hole of the loop's land, three land components — and reports the mend 952ms
+     ✓ half-width 1200 cm, 40 cm of land between the limbs: S1 commits the river cut through its neck — one hole of the loop's land, three land components — and reports the mend 1023ms
+     ✓ half-width 2400 cm, 52 cm of land between the limbs: S1 commits the river cut through its neck — one hole of the loop's land, three land components — and reports the mend 1102ms
+     ✓ two bends on one river, 40 cm of land in the first neck and 70 cm in the second: the first is cut, the second is left 887ms
+     ✓ a mended river whose batch the kernel refuses is refused with the fast ring's cause alone: the mend's text never enters the stage's detail 443ms
+ ✓ |site| test/water/mouths.test.ts (11 tests) 7300ms
+   ✓ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     ✓ valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 1194ms
+     ✓ basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 2660ms
+     ✓ basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 569ms
+     ✓ eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 1361ms
+     ✓ a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered 1447ms
+ ❯ |layout| test/growth/s5cd/trim.test.ts (42 tests | 3 failed) 126826ms
+   ✓ the trim: a provisional street whose first exit, on the lattice, is its own end (N-s3c-5) (6)
+     ✓ a real trim beside it (the end 10 m beyond the boundary): cut at the exit, a new `end` row there, the old one dropped 48ms
+     ✓ a trim of 30 cm (the exit beyond attractCm of the end): cut at the exit, a new `end` row 16ms
+     ✓ the exit 0.4 cm short of the end (on the lattice, the end itself): no stretch removed, no refusal, the street final with its own `end` row 9ms
+     ✓ the exit 2 cm short of the end (way:65's case: within attractCm, the cut lands on the end vertex): no stretch removed, no refusal, the street final with its own `end` row 8ms
+     ✓ the exit 26 cm short of the end (attractCm, inclusive): no stretch removed, no refusal, the street final with its own `end` row 7ms
+     ✓ a real trim after it in the same batch takes the next junction id: the untrimmed street burns none (B-1, M8) 9ms
+   ✓ the trim's guard on the end row: a street whose `to` is not its own one-armed `end` row keeps the typed refusal (Q203 (a), N-s4c-2) (6)
+     ✓ its `to` names no row: `E_DEGENERATE` counted, the street left provisional, nothing written 23ms
+     ✓ its `to` is a bearing (an end the kernel would not mark): `E_DEGENERATE` counted, the street left provisional, nothing written 13ms
+     ✓ its end row holds a second arm: `E_DEGENERATE` counted, the street left provisional, nothing written 7ms
+     ✓ its end row is of another kind (a T): `E_DEGENERATE` counted, the street left provisional, nothing written 13ms
+     ✓ its end row is another street's: `E_DEGENERATE` counted, the street left provisional, nothing written 22ms
+     ✓ a street whose step ends within the snap reach of a dead end does not snap to it: the `end` row keeps its one arm 20ms
+   ✓ the trim asks what else stands on the part it removes, just beyond the boundary (Q243) (15)
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond 24ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, the street running south (the trim reads its run in reverse) 25ms
+     ✓ an arterial across the provisional end, 45 degrees, 35 cm beyond 21ms
+     ✓ an arterial across the provisional end, 42 degrees, 27 cm beyond 11ms
+     ✓ an arterial across the provisional end, 45 degrees, 30 cm beyond, on the end vertex itself: nothing to trim 18ms
+     ✓ an arterial across the provisional end, control: 45 degrees, 6 m beyond: the cut stays at the exit 17ms
+     ✓ an arterial across the provisional end, control: 90 degrees, 60 cm beyond, the street ending on it: the cut stays at the exit 20ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the straight one first: both end on the vertex they share 16ms
+     ✓ two provisional ends that cross, 45 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 18ms
+     ✓ two provisional ends that cross, 35 degrees, 28 cm beyond, the leaning one first: both end on the vertex they share 14ms
+     ✓ by hand: a way that ends on its end vertex, 30 cm beyond the boundary: nothing to trim 8ms
+     ✓ by hand: control: an arterial across the part that stays, 40 cm inside: the cut stays at the exit 8ms
+     ✓ by hand: control: a way that ends on the street 10 cm inside the boundary: the cut lands on its vertex 14ms
+     ✓ by hand: a way that ends on the street within reach of the street's own T, the exit 10 cm beyond that T 6ms
+     ✓ control, by hand: a lane's own junction on the street 10 cm inside the boundary: the cut lands on it, the street stays, the junction stands on both ways 5ms
+   ✓ the trim reads a street from the vertex its `from` junction stands on (Q247) (12)
+     ✓ north, the first point 19 cm from a bend of the main road, which takes it: cut at the boundary, the part on the main road kept 9ms
+     ✓ north, an oblique main road with no bend near: the T stands on the lattice point beside, 1 cm off: cut at the boundary, the part on the main road kept 6ms
+     ✓ south, the same as the first: cut at the boundary, the part on the main road kept 8ms
+     ✓ north, the first point on the bend itself: cut at the boundary, the part on the main road kept 5ms
+     ✓ south, the first point on the bend itself: cut at the boundary, the part on the main road kept 7ms
+     ✓ goes whole, with its T and its end row: 9 m inside, 50 m outside: the inner part is shorter than a block 5ms
+     ✓ goes whole, with its T and its end row: the exit 20 cm beyond its own T, on which the cut lands: nothing of it is inside 9ms
+     ✓ goes whole, with its T and its end row: the same, its first point on the bend itself 7ms
+     ✓ goes whole, with its T and its end row: the same, a lane 5ms
+     ✓ goes whole, with its T and its end row: the same, a lane whose first point the bend took 8ms
+     ✓ a street that comes back beside its own T: the end nearer to the recorded point is the wrong one 5ms
+     ✓ its `from` row on neither end: counted `E_RUNS`, nothing written, still provisional 3ms
+   ❯ the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) (2)
+     × the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand 48910ms
+     × the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand 61343ms
+   ❯ the trim on a town whose street it read from the wrong end (Q247) (1)
+     × flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more 16069ms
+ ❯ |layout| test/pipeline/base/run.test.ts (20 tests | 7 failed) 206419ms
+   ❯ the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) (2)
+     × flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 15440ms
+     × river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form 14183ms
+   ✓ two runs of the flat fixture and the river fixture at one seed give identical model digests (the item’s test) (3)
+     ✓ flat: equal roots, stage roots, level digests, records and reports 12310ms
+     ✓ river: equal roots, stage roots, level digests, records and reports 13517ms
+     ✓ the digest tells the fixtures and the seeds apart (a constant root would pass the equality above) 12501ms
+   ❯ the composition equals the items' own through S5 (M0-c-01 … M0-c-05) (1)
+     × S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture 5062ms
+   ✓ the run option `rerolls` reaches the stage it names (C-0090) and no stage before it (1)
+     ✓ rerolls { S3: 1 } moves S3 on; { S5: 1 } moves S5 on and leaves S1 – S4 as they were 24830ms
+   ✓ S3's planned water and S6's input are composed from what S1 and S5 committed (C-0264 (3), (5)) (2)
+     ✓ river: S3's site plans each body's L0 faces as water and each S1 bridge's deck at its two deck_end vertices, in order 6ms
+     ✓ flat: S6's input is S5's last boundary with land, every stage's outline, the walls, the gates, the ways and the town root's reroll 3ms
+   ✓ the data keys `enceintes` and `reservations` (x-04 note 4; C-0443 (7)) (2)
+     ✓ flat: enceintes is S3's enceinte, then every walled stage's trace enceinte in stage order; reservations is [S3's plaza] 1ms
+     ✓ river: enceintes is S3's enceinte, then every walled stage's trace enceinte in stage order; reservations is [S3's plaza] 0ms
+   ❯ S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) (2)
+     × river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed 21552ms
+     × the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name 23471ms
+   ❯ S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) (1)
+     × river at seed 11: S4 builds bridge:17 on a through way, both deck ends reach S6 as bridgeheads and one grows its ward; withholding S4’s bridges moves S6 and only S6 13571ms
+   ✓ S6's second half: pass 1 over the arena S6 left, from the run's records (C-0255 (12); C-0264 (5), (11)) (2)
+     ✓ flat: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 4222ms
+     ✓ river: the fields record equals fieldsPass1 recomputed from S5's ways and gates, the plaza, S1's water, terrain and resources; the bands in order 4683ms
+   ❯ S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) (1)
+     × river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body 27530ms
+   ✓ the river stage's F-WORK limit and report reach the run (C-0173 (8)) (2)
+     ✓ the river run keeps S1 (3)’s report on S1’s record and its requests in the report; no cut at the law’s limit 0ms
+     ✓ a hydro.cells limit below the grid coarsens it once: work_cut on S1’s record and an F-WORK ladder use on the town root’s water.river 12245ms
+   ✓ S1 (10) runs in the registered S1, after the water (C-0165 (5); C-0264 (11)) (1)
+     ✓ the resources cover the resource grid; on the river fixture the water's cells hold nothing and fish lie beside them; none on the flat 1282ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |layout| test/growth/s5cd/capacity.test.ts > the plain fixture takes no top-up (the stand-in demand, C-0016) > stage 2’s cut points split the built land of stages 1 and 2 together by the shares (over the land grown so far)
+AssertionError: expected 4721902471.895579 to be less than or equal to 1651596706.9255064
+ ❯ test/growth/s5cd/capacity.test.ts:102:45
+    100|       cum += SHARES[i];
+    101|       const below = faces.filter((f) => f.value < d2.check.cuts.cuts[i…
+    102|       expect(Math.abs(below - cum * total)).toBeLessThanOrEqual(larges…
+       |                                             ^
+    103|     }
+    104|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) > the trim runs on the rim's record, which holds provisional streets, each on its own one-armed `end` row
+AssertionError: expected [ 'way:22', 'way:23', 'way:27' ] to deeply equal [ 'way:22', 'way:23', 'way:24', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "way:22",
+    "way:23",
+-   "way:24",
+    "way:27",
+-   "way:28",
+-   "way:29",
+-   "way:30",
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:69:52
+     67|     expect(calls.map((c) => c.k)).toEqual([1, 2, 3, 3]);
+     68|     expect(calls[3].record).toBe(rim);
+     69|     expect(calls[3].provisional.map((p) => p.way)).toEqual(['way:22', …
+       |                                                    ^
+     70|     for (const p of calls[3].provisional) expect(p).toEqual(onOwnEndRo…
+     71|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim hands the trim provisional streets (the small fixture, seed 1, stage 3 asked for four times its land) > the trim cuts each at the GROWN boundary and leaves none provisional; the prune then takes the short dangling ones
+AssertionError: expected [ …(3) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+@@ -6,25 +6,9 @@
+    [
+      "way:23",
+      "cut, then pruned",
+    ],
+    [
+-     "way:24",
+-     "cut and kept",
+-   ],
+-   [
+      "way:27",
+-     "cut and kept",
+-   ],
+-   [
+-     "way:28",
+-     "cut, then pruned",
+-   ],
+-   [
+-     "way:29",
+-     "cut and kept",
+-   ],
+-   [
+-     "way:30",
+      "cut and kept",
+    ],
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:115:19
+    113|       fates.push([t.way, 'cut and kept']);
+    114|     }
+    115|     expect(fates).toEqual([
+       |                   ^
+    116|       ['way:22', 'cut, then pruned'],
+    117|       ['way:23', 'cut, then pruned'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected [ 58618, 12798 ] to deeply equal [ 59826, 9609 ]
+
+- Expected
++ Received
+
+  [
+-   59826,
+-   9609,
++   58618,
++   12798,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:139:43
+    137|     const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+       |                                           ^
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected 874.8696037470627 to be close to 910.724, received difference is 35.85439625293736, but expected 0.005
+ ❯ test/growth/s5cd/rim.test.ts:140:31
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+       |                               ^
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/growth/s5cd/rim.test.ts:141:63
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+       |                                                               ^
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+    143|     if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 28: way:23
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+Error: rim.test: way:23 is lost
+ ❯ test/growth/s5cd/rim.test.ts:143:33
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+    143|     if (st === undefined) throw new Error(`rim.test: ${id} is lost`);
+       |                                 ^
+    144|     expect.soft([st.points.length - 1, st.provisional, st.ends]).toEqu…
+    145|     expect.soft(polyLength(st.points)).toBeCloseTo(kept, 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected [ undefined, undefined ] to deeply equal [ -55601, 19040 ]
+
+- Expected
++ Received
+
+  [
+-   -55601,
+-   19040,
++   undefined,
++   undefined,
+  ]
+
+ ❯ test/growth/s5cd/rim.test.ts:139:43
+    137|     const t = d.rimPrune?.trimmed.find((q) => q.way === id);
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+       |                                           ^
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/rim.test.ts > S5d's rim: a street of several steps keeps the part on its main road (Q247) > seed 54: way:23
+AssertionError: expected undefined to be close to 1241.364, received difference is NaN, but expected 0.005
+ ❯ test/growth/s5cd/rim.test.ts:140:31
+    138|     expect.soft(d.rimPrune?.refused).toEqual({});
+    139|     expect.soft([t?.cutAt.x, t?.cutAt.y]).toEqual(cut);
+    140|     expect.soft(t?.removedCm).toBeCloseTo(removed, 2);
+       |                               ^
+    141|     expect.soft(d.rimPrune?.pruned.some((q) => q.way === id)).toBe(fal…
+    142|     const st = d.rim?.streets.find((s) => s.way.id === id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at 2 000 ha / 160 ha walled, seed 5: stage 3's way:65 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 7, 9 ] to deeply equal [ 13, 11 ]
+
+- Expected
++ Received
+
+  [
+-   13,
+-   11,
++   7,
++   9,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on the runs the closing check met (N-s3c-5; LAWFUL input, OUR OWN INTERMEDIATE, now made to succeed) > the site fixture at CITY (2 500 ha / 220 ha walled), seed 8 under { S5: 1 }: stage 3's way:82 is final, its prune record holds no refusal, the batch's other trims and prunes stand
+AssertionError: expected [ 11, 9 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
++   11,
+    9,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:504:55
+    502|       ]);
+    503|       const pr3 = s5.prune[2];
+    504|       expect([pr3.trimmed.length, pr3.pruned.length]).toEqual([c.trims…
+       |                                                       ^
+    505|       expect(pr3.trimmed.some((x) => x.way === c.way)).toBe(false);
+    506|       const g3 = s5.growth[2];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected undefined to be close to 3013.81, received difference is NaN, but expected 0.05
+ ❯ test/growth/s5cd/trim.test.ts:534:73
+    532|     const pr = t.s5?.prune[2];
+    533|     expect.soft(pr?.refused).toEqual({});
+    534|     expect.soft(pr?.trimmed.find((x) => x.way === 'way:83')?.removedCm…
+       |                                                                         ^
+    535|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+    536|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected undefined to be close to 922.61, received difference is NaN, but expected 0.05
+ ❯ test/growth/s5cd/trim.test.ts:535:71
+    533|     expect.soft(pr?.refused).toEqual({});
+    534|     expect.soft(pr?.trimmed.find((x) => x.way === 'way:83')?.removedCm…
+    535|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+       |                                                                       ^
+    536|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+    537|     expect.soft(state.ways.some((w) => w.id === 'way:83')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/growth/s5cd/trim.test.ts:537:60
+    535|     expect.soft(pr?.pruned.find((x) => x.way === 'way:83')?.lengthCm).…
+    536|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+    537|     expect.soft(state.ways.some((w) => w.id === 'way:83')).toBe(false);
+       |                                                            ^
+    538|     expect.soft(t.s5?.growth[2].streets.some((s) => s.way.id === 'way:…
+    539|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/growth/s5cd/trim.test.ts:538:77
+    536|     const state = t.model.data.get('s5.growth' as never) as GrowthStat…
+    537|     expect.soft(state.ways.some((w) => w.id === 'way:83')).toBe(false);
+    538|     expect.soft(t.s5?.growth[2].streets.some((s) => s.way.id === 'way:…
+       |                                                                             ^
+    539|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+    540|     expect.soft([state.ways.length, state.junctions.length]).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected [ { id: 'junction:162', …(4) }, …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "arms": [
++       "way:79",
++       "way:83",
++     ],
++     "id": "junction:162",
++     "kind": "T",
++     "lifecycle": {
++       "existence": "generated",
++       "flags": {
++         "assigned": false,
++         "edited": false,
++         "locked": false,
++         "pinned": false,
++       },
++       "since": {
++         "epoch": 0,
++         "seq": 0,
++       },
++     },
++     "vertex": {
++       "entity": "junction:162",
++       "ordinal": 0,
++       "role": "junction",
++     },
++   },
++   {
++     "arms": [
++       "way:83",
++     ],
++     "id": "junction:163",
++     "kind": "end",
++     "lifecycle": {
++       "existence": "generated",
++       "flags": {
++         "assigned": false,
++         "edited": false,
++         "locked": false,
++         "pinned": false,
++       },
++       "since": {
++         "epoch": 0,
++         "seq": 0,
++       },
++     },
++     "vertex": {
++       "entity": "junction:163",
++       "ordinal": 0,
++       "role": "junction",
++     },
++   },
++   {
++     "arms": [
++       "way:79",
++       "way:83",
++     ],
++     "id": "junction:162",
++     "kind": "T",
++     "lifecycle": {
++       "existence": "generated",
++       "flags": {
++         "assigned": false,
++         "edited": false,
++         "locked": false,
++         "pinned": false,
++       },
++       "since": {
++         "epoch": 0,
++         "seq": 0,
++       },
++     },
++     "vertex": {
++       "entity": "junction:162",
++       "ordinal": 0,
++       "role": "junction",
++     },
++   },
++   {
++     "arms": [
++       "way:83",
++     ],
++     "id": "junction:163",
++     "kind": "end",
++     "lifecycle": {
++       "existence": "generated",
++       "flags": {
++         "assigned": false,
++         "edited": false,
++         "locked": false,
++         "pinned": false,
++       },
++       "since": {
++         "epoch": 0,
++         "seq": 0,
++       },
++     },
++     "vertex": {
++       "entity": "junction:163",
++       "ordinal": 0,
++       "role": "junction",
++     },
++   },
++ ]
+
+ ❯ test/growth/s5cd/trim.test.ts:539:118
+    537|     expect.soft(state.ways.some((w) => w.id === 'way:83')).toBe(false);
+    538|     expect.soft(t.s5?.growth[2].streets.some((s) => s.way.id === 'way:…
+    539|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+       |                                                                                                                      ^
+    540|     expect.soft([state.ways.length, state.junctions.length]).toEqual([…
+    541|     expect.soft(chain(state.kernel, 'way:83')).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected [ 80, 156 ] to deeply equal [ 82, 157 ]
+
+- Expected
++ Received
+
+  [
+-   82,
+-   157,
++   80,
++   156,
+  ]
+
+ ❯ test/growth/s5cd/trim.test.ts:540:62
+    538|     expect.soft(t.s5?.growth[2].streets.some((s) => s.way.id === 'way:…
+    539|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+    540|     expect.soft([state.ways.length, state.junctions.length]).toEqual([…
+       |                                                              ^
+    541|     expect.soft(chain(state.kernel, 'way:83')).toEqual([]);
+    542|     // (`throughS5` has asked the arms of every junction of the town: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  |layout| test/growth/s5cd/trim.test.ts > the trim on a town whose street it read from the wrong end (Q247) > flat CITY, integrated seed 2: `way:83` is cut at the boundary, then pruned, and nothing names it any more
+AssertionError: expected [ [ [ -52320, -64494 ], …(2) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     [
++       -52320,
++       -64494,
++     ],
++     [
++       -49533,
++       -62403,
++     ],
++     [
++       -49452,
++       -62356,
++     ],
++   ],
++ ]
+
+ ❯ test/growth/s5cd/trim.test.ts:541:48
+    539|     expect.soft([...state.junctions, ...(t.s5?.growth[2].junctions ?? …
+    540|     expect.soft([state.ways.length, state.junctions.length]).toEqual([…
+    541|     expect.soft(chain(state.kernel, 'way:83')).toEqual([]);
+       |                                                ^
+    542|     // (`throughS5` has asked the arms of every junction of the town: …
+    543|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > flat: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+ FAIL  |layout| test/pipeline/base/run.test.ts > the registered M0 stages run in §4.1's order through the façade with their declared op forms (here-bar) > river: the stages in §4.1's order, each once, ranked by it; every batch through the façade in its sub-stage's op form
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/pipeline/base/run.test.ts:151:75
+    149|       expect(K).toBeGreaterThanOrEqual(3);
+    150|       expect(s5.some((b) => b.k === 2 && b.sub === 'S5b' && b.committe…
+    151|       expect(s5.some((b) => b.k === 1 && b.sub === 'S5c' && b.committe…
+       |                                                                           ^
+    152|       expect(Math.max(...s5.map((b) => b.k))).toBe(K);
+    153|       // Every batch in its sub-stage's declared form — S5a's excepted…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > the composition equals the items' own through S5 (M0-c-01 … M0-c-05) > S3's site is the flat fixture's with S1's terrain; the slice, S4's and S5's records equal runS4 and runS5 over the fixture
+AssertionError: expected 0 to be greater than 0
+ ❯ test/pipeline/base/run.test.ts:251:57
+    249|     expect(s5p.growth.length).toBe(s5.value.growth.length);
+    250|     expect(streets(s5p.growth)).toBe(streets(s5.value.growth));
+    251|     expect(s5p.growth.flatMap((g) => g.streets).length).toBeGreaterTha…
+       |                                                         ^
+    252|     expect(canonicalText(s5p.prune)).toBe(canonicalText(s5.value.prune…
+    253|     expect(canonicalText(s5p.capacity.map((d) => [d.k, d.topUp, d.shor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > river at seed 5 with a second S1 site built on S4’s through way: the bridgehead features come in the order the bridges reach S6, and follow it reversed
+AssertionError: expected 'bridge:6' to be 'bridge:8' // Object.is equality
+
+Expected: "bridge:8"
+Received: "bridge:6"
+
+ ❯ test/pipeline/base/run.test.ts:379:23
+    377|     const bridges = r.model.data.get('bridges') as Bridge[];
+    378|     const built = bridges.find((b) => b.state === 'built');
+    379|     expect(built?.id).toBe('bridge:8');
+       |                       ^
+    380|     if (built === undefined) return;
+    381|     // a second crossing site S1 laid, made built on the same through …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridgehead seeds follow S4's bridge order (x-04 note 11; C-0443 (8)) > the CITY frame with a river from the south at seed 5 (S8 left out): S4 builds two bridges on bridgehead-class ways, and every deck end reaches S6 in S4’s order: one grows its ward, three are left out by name
+AssertionError: expected [ Array(3) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    [
++     "bridge:15",
++     "way:1",
++     "through",
++   ],
++   [
+      "bridge:18",
+-     "way:6",
++     "way:0",
+      "primary",
+    ],
+    [
+      "bridge:19",
+-     "way:0",
++     "way:6",
+      "through",
+    ],
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:425:71
+    423|     const classes = new Map((r.model.data.get('ways') as Way[]).map((w…
+    424|     const built = bridges.filter((b) => b.state === 'built');
+    425|     expect(built.map((b) => [b.id, b.way, classes.get(b.way ?? '')])).…
+       |                                                                       ^
+    426|       ['bridge:18', 'way:6', 'primary'],
+    427|       ['bridge:19', 'way:0', 'through'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S6's bridges are S4's: a bridge S4 builds seeds bridgehead wards (§4.5 *Grower*; C-0267, refining C-0264 (5)) > river at seed 11: S4 builds bridge:17 on a through way, both deck ends reach S6 as bridgeheads and one grows its ward; withholding S4’s bridges moves S6 and only S6
+AssertionError: expected [ [], [ 'bridge:17/end:0', …(1) ] ] to deeply equal [ [ 'bridge:17/end:0' ], …(1) ]
+
+- Expected
++ Received
+
+  [
++   [],
+    [
+      "bridge:17/end:0",
+-   ],
+-   [
+      "bridge:17/end:1",
+    ],
+  ]
+
+ ❯ test/pipeline/base/run.test.ts:477:35
+    475|     const heads = (o: S6Output): (string | undefined)[] => o.grow.grow…
+    476|     const left = (o: S6Output): readonly string[] => o.report.seedsDro…
+    477|     expect([heads(s6), left(s6)]).toEqual([['bridge:17/end:0'], ['brid…
+       |                                   ^
+    478|     // the same run with S6 given no `bridges` key: S1's sites stand i…
+    479|     const w = runOn(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/26]⎯
+
+ FAIL  |layout| test/pipeline/base/run.test.ts > S3's commits take S1's water: a stage-1 trace across the river gates it (C-0087; C-0264 (3)) > river from the north at seed 1: the trace crosses the river and S3 commits its water gates on S1’s river body
+AssertionError: expected 0 to be greater than 0
+ ❯ test/pipeline/base/run.test.ts:549:38
+    547|     const commit = r.model.data.get('s3.commit') as S3Commit;
+    548|     const bodies = (r.model.data.get('water') as { bodies: { id: strin…
+    549|     expect(commit.waterGates.length).toBeGreaterThan(0);
+       |                                      ^
+    550|     for (const g of commit.waterGates) {
+    551|       expect(bodies).toContain(g.body);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/26]⎯
+
+
+ Test Files  4 failed | 2 passed (6)
+      Tests  15 failed | 120 passed (135)
+   Start at  17:46:30
+   Duration  209.87s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/basered-04.json

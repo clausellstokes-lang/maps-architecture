@@ -1,0 +1,1 @@
+{"name":"insetRing","n":10000,"runs":10000,"ok":3358,"skipped":1456,"refused":{"E_DEGENERATE":762,"E_NON_CONVEX":4424},"crashes":0,"hangs":0,"invalid":0,"bugs":0,"notes":{},"oracle":null,"warnings":{},"failures":[],"ms":29023}

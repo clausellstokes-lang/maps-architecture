@@ -1,0 +1,77 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (13 tests | 2 failed) 201ms
+   ❯ arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) (2)
+     × counted once a case with its oracle and printed with its input, no failure; the other oracle’s agreement counts none 23ms
+     × a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) > counted once a case with its oracle and printed with its input, no failure; the other oracle’s agreement counts none
+AssertionError: expected [ [ …(4) ], …(1) ] to deeply equal [ [], { 'neck clipper2': 2, …(1) } ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     "op fam [clipper2, unattracted]: faces INPUT \"case 1\"",
++     "op fam [polygon-clipping, unattracted]: faces INPUT \"case 1\"",
++     "op fam [clipper2, unattracted]: faces INPUT \"case 2\"",
++     "op fam [polygon-clipping, unattracted]: faces INPUT \"case 2\"",
++   ],
+    {
+      "neck clipper2": 2,
+      "neck polygon-clipping": 2,
+    },
+  ]
+
+ ❯ test/kernel/arr-bands/harness.test.ts:186:37
+    184|       const h = newHarness();
+    185|       for (const i of [1, 2]) judgePieces(h, 'op', 'fam', CUT, whole, …
+    186|       expect([h.failures, h.notes]).toEqual([[], { 'neck clipper2': 2,…
+       |                                     ^
+    187|       expect(h.report.line('op')).toMatchObject({ draws: 2, unattracte…
+    188|       expect(info.mock.calls.map(([line]) => String(line))).toContain(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands judge of a region: A NECK is counted by its oracle, and a run holds at most neckCap of them (M0-a-08’s hardening round S7, LINE 5 (a)) > a run at the cap passes the verdict, one neck above it fails, against either oracle; no other bar of the verdict moves
+AssertionError: expected [ …(2) ] to deeply equal [ [], { 'neck clipper2': 1 } ]
+
+- Expected
++ Received
+
+  [
+-   [],
++   [
++     "op fam [clipper2, unattracted]: faces",
++   ],
+    {
+      "neck clipper2": 1,
+    },
+  ]
+
+ ❯ run test/kernel/arr-bands/harness.test.ts:208:43
+    206|             const h = newHarness();
+    207|             for (let i = 0; i < runs; i += 1) judgePieces(h, 'op', 'fa…
+    208|             expect([h.failures, h.notes]).toEqual([[], { [`neck ${e}`]…
+       |                                           ^
+    209|             return () => {
+    210|               verdict(h, 'op', runs);
+ ❯ test/kernel/arr-bands/harness.test.ts:213:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 22 passed (24)
+   Start at  18:37:16
+   Duration  3.46s (transform 70%, tests 17%, import 12%, setup 1%)
+
+  Transform  |testkit| transforming modules took 5.76s · 70% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

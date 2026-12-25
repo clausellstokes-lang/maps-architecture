@@ -1,0 +1,182 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/tileRings.test.ts (11 tests | 2 failed) 163ms
+   ❯ tileRings (§3.4 the seed clip) (11)
+     × an earlier ring wholly inside a later one: E_DEGENERATE overlap, naming the later ring and a vertex of the hole 9ms
+     × random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 107ms
+ ❯ |testkit| test/kernel/arr-bands/harness.test.ts (11 tests | 2 failed) 138ms
+   ❯ arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) (8)
+     × THE ROUNDING IS READ ON THE RINGS TOGETHER, no pixels clustered: a strip 1 cm wide that rounding pinches off leaves a hole, refused rightly 30ms
+     × a pixel is the cell `snap` rounds to its centre: a strip side that runs along a cell’s far side is not in it 20ms
+ ❯ |testkit| test/kernel/arr-bands/attracted-input.test.ts (10 tests | 2 failed) 191ms
+   ❯ Q206: the overlap refusal stands exactly where the piece has a hole (10)
+     × the series: the corner -30 cm outside the edge — refused 33ms
+     × the series: the corner 0 cm outside the edge — refused 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > an earlier ring wholly inside a later one: E_DEGENERATE overlap, naming the later ring and a vertex of the hole
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/arr/bands/tileRings.test.ts:73:18
+     71|   it('an earlier ring wholly inside a later one: E_DEGENERATE overlap,…
+     72|     const r = tileRings([rect(1000, 700, 1400, 1100), rect(0, 0, 3000,…
+     73|     expect(r.ok).toBe(false);
+       |                  ^
+     74|     if (r.ok) return;
+     75|     expect(r.code).toBe('E_DEGENERATE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap
+Error: Property failed after 252 tests
+{ seed: 20261225, path: "251:4:5:2:3:3:3:3:1:2:1:4:2:4:2:2:3:2:4:2:3:2:4:3:3:2:4:3:3:5:4:4", endOnFailure: true }
+Counterexample: [[[1,1,1,1],[0,0,3,3]]]
+Shrunk 31 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/bands/tileRings.test.ts:156:8
+    154|   it('random rectangles: each ring’s pieces are it less every earlier …
+    155|     const box = fc.tuple(fc.integer({ min: 0, max: 20 }), fc.integer({…
+    156|     fc.assert(
+       |        ^
+    157|       fc.property(fc.array(box, { minLength: 1, maxLength: 5 }), (boxe…
+    158|         const rs = boxes.map(([x, y, w, h]) => [x * 100, y * 100, (x +…
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/bands/tileRings.test.ts:174:35
+ ❯ test/arr/bands/tileRings.test.ts:172:17
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner -30 cm outside the edge — refused
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tileRings Q206: ring 2 cut without the overlap refusal where the oracles' piece has a hole INPUT [[{\"x\":-7564,\"y\":-16189},{\"x\":-1992,\"y\":-16189},{\"x\":-1992,\"y\":-11129},{\"x\":-7564,\"y\":-11129}],[{\"x\":-6734,\"y\":-13090},{\"x\":-1162,\"y\":-13090},{\"x\":-1162,\"y\":-8030},{\"x\":-6734,\"y\":-8030}],[{\"x\":7904,\"y\":-21384},{\"x\":-5526,\"y\":-1523},{\"x\":-29442,\"y\":-3222},{\"x\":-39928,\"y\":-24784},{\"x\":-26498,\"y\":-44645},{\"x\":-2582,\"y\":-42946}],[{\"x\":-42017,\"y\":-9693},{\"x\":-47175,\"y\":-12919},{\"x\":-47868,\"y\":-18964},{\"x\":-43574,\"y\":-23274},{\"x\":-37527,\"y\":-22605},{\"x\":-34281,\"y\":-17460},{\"x\":-36279,\"y\":-11713}]]",
++ ]
+
+ ❯ test/kernel/arr-bands/attracted-input.test.ts:91:26
+     89|       const r = tileRings(rings);
+     90|       const h = judged(rings, r);
+     91|       expect(h.failures).toEqual([]);
+       |                          ^
+     92|       if (s.refused) {
+     93|         expect(r).toEqual({ ok: false, code: 'E_DEGENERATE', detail: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/attracted-input.test.ts > Q206: the overlap refusal stands exactly where the piece has a hole > the series: the corner 0 cm outside the edge — refused
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tileRings Q206: ring 2 cut without the overlap refusal where the oracles' piece has a hole INPUT [[{\"x\":-7564,\"y\":-16189},{\"x\":-1992,\"y\":-16189},{\"x\":-1992,\"y\":-11129},{\"x\":-7564,\"y\":-11129}],[{\"x\":-6708,\"y\":-13075},{\"x\":-1136,\"y\":-13075},{\"x\":-1136,\"y\":-8015},{\"x\":-6708,\"y\":-8015}],[{\"x\":7904,\"y\":-21384},{\"x\":-5526,\"y\":-1523},{\"x\":-29442,\"y\":-3222},{\"x\":-39928,\"y\":-24784},{\"x\":-26498,\"y\":-44645},{\"x\":-2582,\"y\":-42946}],[{\"x\":-42017,\"y\":-9693},{\"x\":-47175,\"y\":-12919},{\"x\":-47868,\"y\":-18964},{\"x\":-43574,\"y\":-23274},{\"x\":-37527,\"y\":-22605},{\"x\":-34281,\"y\":-17460},{\"x\":-36279,\"y\":-11713}]]",
++ ]
+
+ ❯ test/kernel/arr-bands/attracted-input.test.ts:91:26
+     89|       const r = tileRings(rings);
+     90|       const h = judged(rings, r);
+     91|       expect(h.failures).toEqual([]);
+       |                          ^
+     92|       if (s.refused) {
+     93|         expect(r).toEqual({ ok: false, code: 'E_DEGENERATE', detail: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) > THE ROUNDING IS READ ON THE RINGS TOGETHER, no pixels clustered: a strip 1 cm wide that rounding pinches off leaves a hole, refused rightly
+AssertionError: expected [ …(2) ] to deeply equal [ [], { overlap: 1 } ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   {
+-     "overlap": 1,
+-   },
++   [
++     "tileRings pin: ring 1 cut without the overlap refusal where the oracles' piece has a hole INPUT [[{\"x\":60,\"y\":119},{\"x\":106,\"y\":131},{\"x\":127,\"y\":142},{\"x\":127,\"y\":143},{\"x\":106,\"y\":132},{\"x\":60,\"y\":120}],[{\"x\":100,\"y\":0},{\"x\":400,\"y\":0},{\"x\":400,\"y\":300},{\"x\":100,\"y\":300}]]",
++   ],
++   {},
+  ]
+
+ ❯ test/kernel/arr-bands/harness.test.ts:120:37
+    118|     const h = newHarness();
+    119|     judgeTile(h, pinched);
+    120|     expect([h.failures, h.settled]).toEqual([[], { overlap: 1 }]);
+       |                                     ^
+    121|     // the same strip laid all the same (our piece planted without the…
+    122|     const laid = newHarness();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |testkit| test/kernel/arr-bands/harness.test.ts > arr-bands tileRings judge: the overlap refusal only where the oracle’s piece has a hole (hardening rounds S14, M0-a-08’s S7) > a pixel is the cell `snap` rounds to its centre: a strip side that runs along a cell’s far side is not in it
+AssertionError: 1: expected [ …(2) ] to deeply equal [ [], { overlap: 1 } ]
+
+- Expected
++ Received
+
+  [
+-   [],
+-   {
+-     "overlap": 1,
+-   },
++   [
++     "tileRings pin: ring 1 cut without the overlap refusal where the oracles' piece has a hole INPUT [[{\"x\":98,\"y\":123},{\"x\":102,\"y\":112},{\"x\":150,\"y\":107},{\"x\":150,\"y\":108},{\"x\":102,\"y\":113},{\"x\":98,\"y\":124}],[{\"x\":100,\"y\":0},{\"x\":400,\"y\":0},{\"x\":400,\"y\":300},{\"x\":104,\"y\":300}]]",
++   ],
++   {},
+  ]
+
+ ❯ test/kernel/arr-bands/harness.test.ts:136:53
+    134|       const h = newHarness();
+    135|       judgeTile(h, turned(refused));
+    136|       expect([h.failures, h.settled], String(turn)).toEqual([[], { ove…
+       |                                                     ^
+    137|       judgeTile(h, turned(laid));
+    138|       expect([h.failures, h.settled], String(turn)).toEqual([[], { ove…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 26 passed (32)
+   Start at  15:40:08
+   Duration  3.35s (transform 81%, import 11%, tests 6%, setup 2%)
+
+  Transform  |testkit| transforming modules took 5.11s · 81% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,86 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ❯ |site| test/water/mouths.test.ts (11 tests | 5 failed) 1178ms
+   ❯ LINE 4: a mouth the overlay left beside its shore (N-s5c-4) (11)
+     × valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 284ms
+     × basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 293ms
+     × basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 171ms
+     × eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding 195ms
+     × a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered 198ms
+     ✓ by hand: a tributary's two mouth vertices 23 cm inside the river's water are refused `meets an earlier body`, and mended on its shore 1ms
+     ✓ by hand: the weld reaches 37 cm on either side of the shore and no farther — a vertex 45 cm off it stays where it is — and leaves a vertex within 2 cm, and one on the arena's edge, alone 1ms
+     ✓ by hand: a fold the weld leaves goes, a vertex on the shore included; one on the arena's edge stays 0ms
+     ✓ by hand: a fold that lies along the shore as the overlay left it goes too, no vertex drawn 0ms
+     ✓ a tributary running 40 cm beside the river's shore: river, tributary and estuary stand on the first attempt — the fold along the shore never reaches the kernel 32ms
+     ✓ by hand: a segment with both ends on an earlier body's shore that runs through its water refuses the mend; one along the shore, or a shortcut under 37 cm deep, does not 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > valley, river from 200°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > basin, river from 0°, default cells, seed 1: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > basin, river from 0°, default cells, seed 2: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+AssertionError: expected undefined to be 'mended on the kernel\'s rings: its ba…' // Object.is equality
+
+- Expected:
+"mended on the kernel's rings: its banks drawn onto the shore they lie beside"
+
++ Received:
+undefined
+
+ ❯ test/water/mouths.test.ts:69:23
+     67|     // the fast ring's cause, the mend, and then only parts under 1 m …
+     68|     expect(mended[0]).not.toContain('mended');
+     69|     expect(mended[1]).toBe(WELD);
+       |                       ^
+     70|     expect(mended.slice(2).filter((w) => !w.startsWith(PART_DROPPED)))…
+     71|     const mouth = along(ringsOf(bodies, 'water:tributary:0')[0], rings…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > eastward, river from 320°, coarse cells, seed 3: the tributary dropped `refused` before stands, its shore meeting the river's along a stretch; S1 ok, every hard row holding
+AssertionError: expected 'a part with no point 100 cm inside, d…' to be 'mended on the kernel\'s rings: its ba…' // Object.is equality
+
+Expected: "mended on the kernel's rings: its banks drawn onto the shore they lie beside"
+Received: "a part with no point 100 cm inside, dropped: 17 m²"
+
+ ❯ test/water/mouths.test.ts:69:23
+     67|     // the fast ring's cause, the mend, and then only parts under 1 m …
+     68|     expect(mended[0]).not.toContain('mended');
+     69|     expect(mended[1]).toBe(WELD);
+       |                       ^
+     70|     expect(mended.slice(2).filter((w) => !w.startsWith(PART_DROPPED)))…
+     71|     const mouth = along(ringsOf(bodies, 'water:tributary:0')[0], rings…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |site| test/water/mouths.test.ts > LINE 4: a mouth the overlay left beside its shore (N-s5c-4) > a tributary that already stood on the kernel's ring keeps every byte: `basin`, river from 0°, coarse cells, seed 3 — a vertex of it lies off the shore within the weld's reach, but the proofs pass and the rung is never entered
+AssertionError: expected '51bf817e144cbc6bdcc759431e7107706f8df…' to match /^d5ac166a47fd/
+
+- Expected:
+/^d5ac166a47fd/
+
++ Received:
+"51bf817e144cbc6bdcc759431e7107706f8df38712668ac3af279982cb799d57"
+
+ ❯ test/water/mouths.test.ts:85:79
+     83|     // the ring as it was before the round (its count and its bytes' d…
+     84|     expect(ring).toHaveLength(48);
+     85|     expect(createHash('sha256').update(JSON.stringify([ring])).digest(…
+       |                                                                               ^
+     86|   });
+     87|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  17:53:52
+   Duration  3.88s (transform 58%, tests 31%, import 10%, setup 1%)
+
+  Transform  |site| transforming modules took 2.16s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/lone-03.json

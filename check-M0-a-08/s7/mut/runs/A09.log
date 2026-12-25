@@ -1,0 +1,68 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 3549ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × each, through every operation 11ms
+ ❯ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests | 1 failed) 295ms
+   ❯ the empty result and the lattice door (§3.11) (3)
+     × a coordinate off the lattice is E_OUT_OF_RANGE, in either operand: a fraction, NaN, 2²³ 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > the empty result and the lattice door (§3.11) > a coordinate off the lattice is E_OUT_OF_RANGE, in either operand: a fraction, NaN, 2²³
+AssertionError: expected { ok: false, …(3) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_OUT_OF_RANGE",
+-   "detail": "x",
++   "code": "E_DEGENERATE",
++   "detail": "empty",
+    "ok": false,
++   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:188:54
+    186|     for (const [bad, axis] of [[pt(1.5, 0), 'x'], [pt(Number.NaN, 0), …
+    187|       const ring = [[pt(0, 0), bad, pt(0, 10)]];
+    188|       expect(booleans('union', ring, [], 'nonzero')).toEqual({ ok: fal…
+       |                                                      ^
+    189|       expect(booleans('difference', [rect(0, 0, 10, 10)], ring, 'eveno…
+    190|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+AssertionError: booleans: cutRegion: a face cycle that does not close: expected { ok: false, …(3) } to deeply equal { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "cutRegion: a face cycle that does not close",
++   "code": "E_DEGENERATE",
++   "detail": "empty",
+    "ok": false,
++   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:200:43
+    198|         expect(run(), name).not.toMatchObject({ code: 'E_INVARIANT' });
+    199|         seam.fail = text;
+    200|         expect(run(), `${name}: ${text}`).toEqual({ ok: false, code: '…
+       |                                           ^
+    201|       }
+    202|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 115 passed (117)
+   Start at  15:37:02
+   Duration  6.01s (tests 71%, transform 19%, import 8%, setup 1%)
+

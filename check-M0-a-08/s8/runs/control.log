@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+
+ Test Files  7 passed (7)
+      Tests  259 passed (259)
+   Start at  18:33:00
+   Duration  49.66s (tests 84%, transform 12%, import 4%)
+

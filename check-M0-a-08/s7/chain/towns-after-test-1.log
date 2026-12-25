@@ -1,0 +1,27 @@
+relief-60 2 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":18,"inv":0,"range":0} 7817
+relief-60 5 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 4233
+relief-60 8 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 4178
+relief-60 11 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 7763
+relief-60 14 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 3877
+relief-60 17 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":16,"inv":0,"range":0} 3928
+relief-60 20 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 5036
+relief-60 23 test {"S1":"ok","S3":"ok","S4":"ok","S5":"refused E_INVARIANT","S6":"not reached"} {"calls":37,"inv":0,"range":0} 5638
+relief-60 26 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 3784
+relief-60 29 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":18,"inv":0,"range":0} 2994
+relief-60 32 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":17,"inv":0,"range":0} 3884
+relief-60 35 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":11,"inv":0,"range":0} 3050
+relief-60 38 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":35,"inv":0,"range":0} 9286
+relief-3000 1 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 8210
+relief-3000 4 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 9734
+relief-3000 7 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":19,"inv":0,"range":0} 8405
+relief-3000 10 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":19,"inv":0,"range":0} 8335
+relief-3000 13 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":22,"inv":0,"range":0} 15132
+relief-3000 16 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 10577
+relief-3000 19 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":18,"inv":0,"range":0} 11227
+relief-3000 22 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 8441
+relief-3000 25 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 7296
+relief-3000 28 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":19,"inv":0,"range":0} 7241
+relief-3000 31 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 11755
+relief-3000 34 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 9837
+relief-3000 37 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 11336
+relief-3000 40 test {"S1":"ok","S3":"ok","S4":"ok","S5":"ok","S6":"ok"} {"calls":20,"inv":0,"range":0} 11552

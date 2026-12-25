@@ -1,0 +1,58 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |model| test/schema/schema.test.ts (5 tests) 24ms
+ ✓ |model| test/stage/stage.test.ts (16 tests) 92ms
+ ✓ |site| test/hydro/pipeline.test.ts (16 tests) 2151ms
+   ✓ priorityFlood (§4.2 S1 (3)) (3)
+     ✓ equals the exact minimal depression-free surface on random grids (integers in, integers out) 457ms
+   ✓ resolveFlats and d8 (§2.3 Flats) (6)
+     ✓ every flat drains to its spill point through flatRank: rank falls strictly at equal height to a 0 that drains 990ms
+   ✓ accumulate (2)
+     ✓ each cell counts itself and every cell draining through it; the off-grid outlets carry every cell 581ms
+ ✓ |site| test/hydro/strategy.test.ts (9 tests) 485ms
+   ✓ baseRivers.rivers(bp, terrain, water, ctx, k) (§4.12) (8)
+     ✓ two runs of one blueprint and seed are byte-identical; the water and the terrain arrays alike 352ms
+ ✓ |site| test/hydro/surface.test.ts (7 tests) 681ms
+   ✓ the river's surface (§4.2 S1 (3); C-0175 (1)) (7)
+     ✓ outlets are the open border; walls are never admitted; levels within the cap of the height; parents lead down to an outlet 642ms
+ ✓ |site| test/scaffold/smoke.test.ts (3 tests) 12ms
+ ✓ |site| test/terrain/primitives.test.ts (11 tests) 193ms
+ ✓ |site| test/hydro/river.test.ts (39 tests) 6745ms
+   ✓ F-RIVER and F-WORK: each M0 rung reached by a fixture and reported (§5.2; C-0085) (12)
+     ✓ re-trace at its limit (rung 2): when no halving of the offsets cures the course, the descent line itself is re-traced from the inlet and delivered if it fits — a gully (hardening round S2, Q123) 491ms
+     ✓ the degraded pick breaks a tie on the distance by the earlier attempt (C-0173 (6); hardening round S2, note N-s1c-2) 374ms
+   ✓ tributaries, by the same rule from secondary inlets (11)
+     ✓ a tributary down a steep gully into the river: its meandered courses fail three re-traces, and its descent line, re-traced from its inlet, stops beside the river and joins it — flowTo, outfall join, the confluence on the river’s course (hardening round S3, note N-s2c-4) 690ms
+     ✓ a joining tributary digs no pit in the river: both beds descend on the final raster, the tributary arrives at or above the river at the joined cell, the river carries the confluence on — valleyWithSide, river 90°, tributary 180° (hardening round S3, N-s2c-1) 565ms
+     ✓ no course’s channel lowers another course’s centreline: where a channel reaches the other course’s centreline cells, both beds still descend on the final raster and a joining tributary arrives at or above the receiving bed at the joined cell (hardening round S4, N-s3c-1) 786ms
+     ✓ a tributary received by another tributary arrives at or above that tributary’s bed at the joined cell; both tributaries’ beds descend on the final raster — eastward, river 160°, tributaries 250° and 70° (hardening round S4, N-s3c-2) 583ms
+ ✓ |site| test/terrain/raster.test.ts (10 tests) 473ms
+ ✓ |site| test/terrain/range.test.ts (8 tests) 2440ms
+   ✓ the one door (the checker's source facts) (2)
+     ✓ no source of @plat/site writes an Int32Array's cells but range.ts (a type-checked scan) 2340ms
+ ✓ |site| test/terrain/relief-bar.test.ts (3 tests) 749ms
+   ✓ §13.1 / §16 M0 (e): the relief fixtures (the exit bar) (3)
+     ✓ the same bar at TOWN and METROPOLIS: the 3 000 m fixture stores unclamped, the 40 000 m one clamps and counts 332ms
+ ✓ |site| test/hydro/relief-bar.test.ts (9 tests) 66947ms
+   ✓ §13.1 / §2.3: D8 on 100 % of the hydrology grid over frame and margin, 60 m and 3 000 m relief (the exit bar) (9)
+     ✓ CITY: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 1286ms
+     ✓ TOWN: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 429ms
+     ✓ METROPOLIS: the receipt in order — flood, flats, D8, accumulation — every cell with a defined D8 on both reliefs 2621ms
+     ✓ CITY: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 8400ms
+     ✓ CITY with hydroCoarsen: a river from the highest edge on both reliefs fits and leaves by the frame — D8 100 %, bed monotone to that outfall, carve ≤ carveMaxCm 7725ms
+     ✓ CITY: a river along a valley on its bearing (S1 (1)) reaches the core and leaves by the frame on the 60 m relief — full, every bar 7470ms
+     ✓ the switch changes only the cell size: the same request and seed give the same kinds of output on the coarser grid 3808ms
+     ✓ Q123: on the 3 000 m relief with the river fixture's bearing (from the west), where no halving of the meander fits, the descent line itself is delivered (keys 2, 4, 8); where every attempt's inlet lies in a hollow its surface cannot leave (keys 12, 14, 28) the river stays degraded — the measured cause (hardening round S2) 26607ms
+     ✓ Q123: the line re-trace after a third re-trace that failed on a touch (key 19) or on a stuck descent (key 31) — the fourth re-trace, from the inlet, is delivered and its event records the third's cause; its carve uses are the line's own sink crossings (hardening round S3, notes N-s2c-3 and N-s2c-5) 8595ms
+
+ Test Files  12 passed (12)
+      Tests  136 passed (136)
+   Start at  17:24:06
+   Duration  70.85s (tests 85%, transform 10%, import 4%)
+
+  Transform  |model| transforming modules took 5.07s · 86% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-28.json

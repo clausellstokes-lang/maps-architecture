@@ -1,0 +1,61 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 3142ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × each, through every operation 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+AssertionError: insetRing’s trials: cutRegion: a face cycle that does not close: expected { ok: false, …(5) } to deeply equal { Object (ok, code, ...) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_INVARIANT",
+-   "detail": "cutRegion: a face cycle that does not close",
++   "code": "E_DEGENERATE",
++   "detail": "collapsed",
++   "lastCm": 0,
+    "ok": false,
++   "partial": [
++     [
++       {
++         "x": 0,
++         "y": 0,
++       },
++       {
++         "x": 4000,
++         "y": 0,
++       },
++       {
++         "x": 4000,
++         "y": 3000,
++       },
++       {
++         "x": 0,
++         "y": 3000,
++       },
++     ],
++   ],
++   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:200:43
+    198|         expect(run(), name).not.toMatchObject({ code: 'E_INVARIANT' });
+    199|         seam.fail = text;
+    200|         expect(run(), `${name}: ${text}`).toEqual({ ok: false, code: '…
+       |                                           ^
+    201|       }
+    202|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 116 passed (117)
+   Start at  17:58:50
+   Duration  5.54s (tests 70%, transform 21%, import 8%, setup 1%)
+

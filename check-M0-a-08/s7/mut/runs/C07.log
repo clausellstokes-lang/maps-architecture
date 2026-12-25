@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/exactread.test.ts (6 tests | 1 failed) 813ms
+   ❯ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     × (v) R-14: the engine refuses, two pieces crossing — exactRegion throws its text; the read refuses typed, never throws 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed > (v) R-14: the engine refuses, two pieces crossing — exactRegion throws its text; the read refuses typed, never throws
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/arr/bands/exactread.test.ts:172:64
+    170|     // a refusal that is no text of the engine's own is a programming …
+    171|     engine.refuse = { code: 'E_OUT_OF_RANGE', detail: 'x' };
+    172|     expect(() => readIn(b.p, 1, (o) => exactRead(o, f, b.ws))).toThrow…
+       |                                                                ^
+    173|     engine.refuse = null;
+    174|     expect(readIn(b.p, 1, (o) => exactRead(o, f, b.ws)).ok).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  15:38:21
+   Duration  2.68s (transform 56%, tests 32%, import 10%, setup 2%)
+

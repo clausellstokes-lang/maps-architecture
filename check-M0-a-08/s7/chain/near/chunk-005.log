@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |kernel| test/arr/booleans-buffers/one-engine.test.ts (4 tests) 3433ms
+   ✓ one region engine: the scratch overlay and the choice between two are gone (4)
+     ✓ no source of packages/*/src or bench/src holds a deleted name or names an engine 3196ms
+stdout | test/arr/bands/widthstep.test.ts > N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through > §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block
+width-step sweep: 93 cases, 54 left turns, wedges at ["dy 1608, hw 163 → 300","dy 1608, hw 300 → 163","dy 2183, hw 163 → 300","dy 2183, hw 300 → 163"]
+
+ ✓ |kernel| test/arr/bands/widthstep.test.ts (10 tests) 6609ms
+   ✓ N-52 (2): a junction’s corridor_split stays within its reach; a width step between near-collinear spines is straight-through (4)
+     ✓ §13.2 at a width step swept over 0.01°–20° (both turns, both width orders): every split within reach, S8’s working block ≡ S9’s block 4061ms
+   ✓ each target of a junction pinned (checks/M0-a-09-s1.md lines 1–3; C-0277 (2)–(4), C-0281) (5)
+     ✓ a near-straight width step of nearly equal half-widths (1°–4°, both turns): the two-point split at J, no wedge — meet’s near-parallel tolerance 1725ms
+ ✓ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests) 240ms
+ ✓ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests) 269ms
+ ✓ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests) 449ms
+ ✓ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests) 3197ms
+   ✓ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     ✓ over random operands, every operation and both fill rules 1702ms
+   ✓ the operands’ order: rings permuted or started elsewhere give the same bytes (1)
+     ✓ over random operands at every size 529ms
+   ✓ one operand, two, five; one reader, several (2)
+     ✓ several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 493ms
+
+ Test Files  6 passed (6)
+      Tests  109 passed (109)
+   Start at  16:07:22
+   Duration  18.21s (tests 82%, transform 10%, import 7%, setup 1%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/near/chunk-005.json

@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/one-engine.test.ts (4 tests | 1 failed) 2643ms
+   ❯ one region engine: the scratch overlay and the choice between two are gone (4)
+     × the names COUNT_FNS lists for the profile hold none of them 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/one-engine.test.ts > one region engine: the scratch overlay and the choice between two are gone > the names COUNT_FNS lists for the profile hold none of them
+AssertionError: expected [ 'buildOverlay' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "buildOverlay",
++ ]
+
+ ❯ test/arr/booleans-buffers/one-engine.test.ts:68:52
+     66|     const listed = /COUNT_FNS[^']*'([^']*)'/.exec(counts)?.[1].split('…
+     67|     expect(listed.length).toBeGreaterThan(20);
+     68|     expect(listed.filter((n) => GONE.includes(n))).toEqual([]);
+       |                                                    ^
+     69|   });
+     70|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  15:37:43
+   Duration  3.24s (tests 85%, import 10%, transform 3%, setup 1%)
+

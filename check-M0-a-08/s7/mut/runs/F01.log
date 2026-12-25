@@ -1,0 +1,146 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 5 failed) 2323ms
+   ❯ the region judge (regionJudge.ts; hardening round S7) (10)
+     × THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on either side 12ms
+     × a strip 2 cm wide lost is a shard and passes, one 4 cm wide does not; the counts then agree with the shards left out 6ms
+     × a square grown by 2 cm on every side fails, by the face rule alone where the perimeter is long; moved 2 cm along one side it is within it 2ms
+     × a part the oracle’s engine will not measure is a refused measure, counted as one 5ms
+     × planted faults on the families’ draws at another seed than their own: a result’s smallest large face dropped fails, a shard dropped does not 1295ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > THE FACE RULE: a face lost in a large result fails though its area is far inside the whole result’s bound, on either side
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:418:26
+    416|     for (const lost of [strip(4), large]) {
+    417|       const h = judged([SQUARE], [SQUARE, lost]);
+    418|       expect(h.failures).toHaveLength(1);
+       |                          ^
+    419|       expect(h.failures[0]).toMatch(/^op \[fam\] vs clipper2: faces, f…
+    420|       expect(judged([SQUARE, lost], [SQUARE]).failures[0]).toContain('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > a strip 2 cm wide lost is a shard and passes, one 4 cm wide does not; the counts then agree with the shards left out
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:428:59
+    426|   it('a strip 2 cm wide lost is a shard and passes, one 4 cm wide does…
+    427|     expect(judged([SQUARE], [SQUARE, strip(2)])).toMatchObject({ failu…
+    428|     expect(judged([SQUARE], [SQUARE, strip(4)]).failures).toHaveLength…
+       |                                                           ^
+    429|   });
+    430|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > a square grown by 2 cm on every side fails, by the face rule alone where the perimeter is long; moved 2 cm along one side it is within it
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:433:62
+    431|   it('a square grown by 2 cm on every side fails, by the face rule alo…
+    432|     // 2 cm round 40 m are 8 016 cm² against √2 × 4 016 cm²
+    433|     expect(judged([sq(-2, -2, 1004)], [SQUARE]).failures[0]).toMatch(/…
+       |                                                              ^
+    434|     expect(judged([sq(-2, -2, 1004)], [SQUARE], 8_000).failures[0]).to…
+    435|     expect(judged([[pt(0, 0), pt(1002, 0), pt(1002, 1000), pt(0, 1000)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > a part the oracle’s engine will not measure is a refused measure, counted as one
+AssertionError: expected { verdict: { …(11) }, …(3) } to match object { Object (partRefused, count, ...) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "count": null,
+-   "partRefused": true,
++   "count": "neck",
++   "partRefused": false,
+    "verdict": {
+-     "failures": [
+-       StringMatching /^refused: .*planted refusal of the difference/,
+-     ],
+-     "pass": false,
+-     "refused": true,
++     "failures": [],
++     "pass": true,
++     "refused": false,
+    },
+  }
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:461:15
+    459|     };
+    460|     const r = judgeRegion([SQUARE], against([SQUARE, strip(4)])('clipp…
+    461|     expect(r).toMatchObject({ partRefused: true, count: null, verdict:…
+       |               ^
+    462|   });
+    463|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > planted faults on the families’ draws at another seed than their own: a result’s smallest large face dropped fails, a shard dropped does not
+Error: Property failed after 12 tests
+{ seed: 20261225, path: "11:1:1:0:1:0:0:0:2:2:1:1:1:1:3:1:1:1:1:1:1:1:0:0:0:1:1:2:0:2:4:1:4:0:0:0:0:0:0:0:0:0:0:0:0:3:0:2:1:0:2:1:3:0:0:0:0:3:0:1:1:1:1:1:1:0:0:2:1:1", endOnFailure: true }
+Counterexample: [{"op":"xor","fill":"nonzero","a":[[{"x":-65221,"y":-65233},{"x":-65287,"y":-65179},{"x":-65241,"y":-65250}]],"b":[[{"x":-65221,"y":-65228},{"x":-65287,"y":-65174},{"x":-65241,"y":-65245}]],"source":"arb-shifted"}]
+Shrunk 69 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:513:10
+    511|     let [dropped, shards] = [0, 0];
+    512|     for (const op of ['union', 'xor'] as const) {
+    513|       fc.assert(
+       |          ^
+    514|         fc.property(booleanCaseArb(op), (c) => {
+    515|           const ours = booleans(op, c.a, c.b, c.fill);
+
+Caused by: AssertionError: xor: a face of 327 cm² dropped from {"op":"xor","fill":"nonzero","a":[[{"x":-65221,"y":-65233},{"x":-65287,"y":-65179},{"x":-65241,"y":-65250}]],"b":[[{"x":-65221,"y":-65228},{"x":-65287,"y":-65174},{"x":-65241,"y":-65245}]],"source":"arb-shifted"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:526:153
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:513:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 66 passed (71)
+   Start at  15:40:13
+   Duration  18.23s (tests 65%, transform 30%, import 5%)
+
+  Transform  |testkit| transforming modules took 6.80s · 30% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

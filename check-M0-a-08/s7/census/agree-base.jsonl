@@ -1,0 +1,7 @@
+{"op":"union","seed":"97611058","runs":1000,"drawn":1000,"reached":0,"secondTries":{"insertChain":0,"own":0},"setup":0,"byCode":{},"failures":0}
+{"op":"intersection","seed":"282201358","runs":1000,"drawn":1000,"reached":0,"secondTries":{"insertChain":0,"own":0},"setup":0,"byCode":{},"failures":0}
+{"op":"difference","seed":"1687073738","runs":1000,"drawn":1000,"reached":0,"secondTries":{"insertChain":0,"own":0},"setup":0,"byCode":{},"failures":0}
+{"op":"xor","seed":"1396134398","runs":1000,"drawn":1000,"reached":0,"secondTries":{"insertChain":0,"own":0},"setup":0,"byCode":{},"failures":0}
+{"op":"buffer","seed":"1944718479","runs":1000,"drawn":1000,"reached":0,"secondTries":{"insertChain":7,"own":0},"setup":0,"byCode":{"second/insertChain/E_INVARIANT":7},"failures":0}
+{"op":"offsetFace","seed":"1708969334","runs":1000,"drawn":1000,"reached":0,"secondTries":{"insertChain":4,"own":0},"setup":0,"byCode":{"second/insertChain/E_INVARIANT":4},"failures":0}
+{"op":"insetRing","seed":"1915370055","runs":1000,"drawn":939,"reached":0,"secondTries":{"insertChain":0,"own":0},"setup":0,"byCode":{},"failures":0}

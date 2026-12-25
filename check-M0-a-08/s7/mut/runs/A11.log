@@ -1,0 +1,69 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests | 1 failed) 583ms
+   ❯ insetRing (§3.7 Insets; §13.1 further limits) (11)
+     × an inset thinner than the attraction distance is a ring, and lastCm the last distance that keeps an area (hardening round S7) 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > insetRing (§3.7 Insets; §13.1 further limits) > an inset thinner than the attraction distance is a ring, and lastCm the last distance that keeps an area (hardening round S7)
+AssertionError: expected { ok: false, …(5) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": [
++   "code": "E_DEGENERATE",
++   "detail": "collapsed",
++   "lastCm": 37,
++   "ok": false,
++   "partial": [
+      [
+        {
+-         "x": 45,
+-         "y": 45,
++         "x": 37,
++         "y": 37,
+        },
+        {
+-         "x": 955,
+-         "y": 45,
++         "x": 963,
++         "y": 37,
+        },
+        {
+-         "x": 955,
+-         "y": 55,
++         "x": 963,
++         "y": 63,
+        },
+        {
+-         "x": 45,
+-         "y": 55,
++         "x": 37,
++         "y": 63,
+        },
+      ],
+    ],
+    "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:229:47
+    227|     // a 1 m wide rectangle inset by 45 cm leaves a strip 10 cm wide, …
+    228|     const thin = arenaFace([rect(0, 0, 1000, 100)]);
+    229|     expect(insetRing(thin.tx, thin.face, 45)).toEqual({ ok: true, valu…
+       |                                               ^
+    230|     const { tx, face } = arenaFace([rect(0, 0, 2000, 1000)]);
+    231|     for (let d = 486; d <= 499; d += 1) expect(insetRing(tx, face, d),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 116 passed (117)
+   Start at  15:37:10
+   Duration  6.84s (tests 70%, transform 21%, import 7%, setup 1%)
+

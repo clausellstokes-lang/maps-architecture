@@ -1,0 +1,112 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+stdout | test/kernel/arr-booleans-buffers/agreement-faces.test.ts > offsetFace and insetRing agree with the oracles’ own constructions (§3.4, §3.7 Insets) > offsetFace: face − ⋃ buffer(edgeᵢ, dᵢ) through each oracle’s buffer and difference
+arr/offsetFace: seed 20261225 — 1000 cases — drawn 1000, passed 1000; refusals {"polygon-clipping":2} by step {"polygon-clipping/own":2} (counted 0 of cap 1, not asserted: a replay seed, excluded 2, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb":925,"limit/no-input-offsetface-empty":75}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-bands/representation.test.ts (2 tests) 17644ms
+   ✓ kerb and corridorUnion read the geometry and the ids, never the representation (§3.3, C-0207 (5), C-0230) (2)
+     ✓ the integration check’s repros: the same kerb and the same S9 commit on the loaded and start-re-drawn copies 4670ms
+     ✓ M0-k-02’s M0 constructive set at seeds 0 and 1: no arena’s band ops tell its copies apart 12971ms
+stdout | test/kernel/arr-booleans-buffers/agreement-faces.test.ts > offsetFace and insetRing agree with the oracles’ own constructions (§3.4, §3.7 Insets) > insetRing: the half-plane intersection through each oracle’s difference; E_NON_CONVEX exactly on the non-convex faces
+arr/insetRing: seed 20261225 — 1000 cases — drawn 939, passed 939; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"E_NON_CONVEX on a non-convex face":42,"arena refused the face":19}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb":802,"limit/no-input-insetring-empty":39,"further/inset-negative":43,"further/inset-zero":55}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-faces.test.ts (2 tests) 17978ms
+   ✓ offsetFace and insetRing agree with the oracles’ own constructions (§3.4, §3.7 Insets) (2)
+     ✓ offsetFace: face − ⋃ buffer(edgeᵢ, dᵢ) through each oracle’s buffer and difference 15735ms
+     ✓ insetRing: the half-plane intersection through each oracle’s difference; E_NON_CONVEX exactly on the non-convex faces 2227ms
+stdout | test/kernel/io/renumbering.test.ts > slot compaction and the next operation (§3.3, §3.9; M0-d-08's harness) > M0-a-06's batch fixtures: identical outcome after compaction, before every batch
+fixtures: 10 cuts, 9 commits, 0 loaded with another created/changed split
+
+stdout | test/kernel/arr-booleans-buffers/agreement-buffer.test.ts > buffer agrees with both oracles (§3.7, §13.1) > buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths
+arr/buffer: seed 20261225 — 1000 cases — drawn 1000, passed 1000; refusals {"polygon-clipping":3} by step {"polygon-clipping/own":3} (counted 0 of cap 1, not asserted: a replay seed, excluded 3, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":8,"polygon-clipping/snapped":7,"clipper2/touch":2,"polygon-clipping/touch":2,"clipper2/shard":1,"polygon-clipping/shard":1}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb-chain-sparse":385,"arb-chain":282,"further/buffer-flat-ends":8,"arb-stroke":129,"further/buffer-miter-joins":11,"arb-thin":71,"arb-near-collinear":75,"limit/no-input-buffer-empty":25,"further/buffer-square-joins":14}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-buffer.test.ts (1 test) 20245ms
+   ✓ buffer agrees with both oracles (§3.7, §13.1) (1)
+     ✓ buffer: round, square and miter joins; round, square and flat ends; one or per-point half-widths 20225ms
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > union: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/union: seed 20261225 — 1000 cases — drawn 1000, passed 1000; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":108,"polygon-clipping/snapped":110,"clipper2/shard":32,"polygon-clipping/shard":35,"clipper2/touch":15,"polygon-clipping/touch":16}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > intersection: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/intersection: seed 20261225 — 1000 cases — drawn 1000, passed 1000; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":6}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > difference: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/difference: seed 20261225 — 1000 cases — drawn 1000, passed 1000; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":70,"polygon-clipping/snapped":71,"clipper2/shard":18,"polygon-clipping/shard":19,"clipper2/touch":7,"polygon-clipping/touch":10}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+stdout | test/kernel/arr-booleans-buffers/agreement-booleans.test.ts > booleans agree with both oracles (§3.7, §13.1) > xor: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case
+arr/xor: seed 20261225 — 1000 cases — drawn 1000, passed 1000; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {}; face counts settled past the plain step {"clipper2/snapped":112,"polygon-clipping/snapped":111,"clipper2/shard":32,"polygon-clipping/shard":35,"clipper2/touch":15,"polygon-clipping/touch":16}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"arb":655,"arb-shifted":325,"limit/no-input-booleans-empty":20}; guard 100; setup refusals {} (not asserted: the test's own insertion) (seed 20261225; replay with PLAT_FUZZ_SEED=20261225)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/agreement-booleans.test.ts (4 tests) 9487ms
+   ✓ booleans agree with both oracles (§3.7, §13.1) (4)
+     ✓ union: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 3618ms
+     ✓ intersection: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 1063ms
+     ✓ difference: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 1901ms
+     ✓ xor: nonzero and evenodd over M0-k-01's families and M0-k-02's empty case 2887ms
+ ✓ |testkit| test/kernel/arr-booleans-buffers/register.test.ts (85 tests) 12402ms
+   ✓ the PENDING-S3 lines (N-43 A and B; N-44): every repro commits within the bars (9)
+     ✓ S3-A-4a (buffer): README item 4 (a) (fast-check seed 770804368): insertChain THREW 'the vertex (-64984, -64953) stands within minEdge …' on S3's in-flight code (line A); it commits on the overlay (hardening round S6) 525ms
+     ✓ S3-A-fix1-1 (buffer): C-0211 (2) case 1: E_INVARIANT 'no route from (-17146, 12375) to (-17837, 10679) …'; it commits on the overlay (hardening round S6) 577ms
+   ✓ the refusal register (N-44 (4)): every row commits and agrees (76)
+     ✓ R-buffer-m5407-main1 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (51271, -50262) to (51234, -50192) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 479ms
+     ✓ R-buffer-m5801-main2 (buffer) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (22067, 28540) to (21960, 28674) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 368ms
+     ✓ R-buffer-m6007-main1 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (50800, -46050) to (51004, -45855) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 519ms
+     ✓ R-buffer-m5801-bridge1 (buffer) commits, rings: PR measure seed -5801: E_INVARIANT 'insert: no route from (-64627, 64435) to (-64727, 64418) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 484ms
+     ✓ R-buffer-m6007-main2 (buffer) commits, rings: PR measure seed -6007: E_INVARIANT 'insert: no route from (46671, 42616) to (46340, 43107) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 389ms
+     ✓ R-buffer-m5623-main2 (buffer) commits, rings: PR measure seed -5623: E_INVARIANT 'insert: no route from (-63502, -35709) to (-63700, -34921) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 769ms
+     ✓ R-buffer-m5407-bridge1 (buffer) commits, rings: PR measure seed -5407: E_INVARIANT 'insert: no route from (-22432, 15840) to (-22462, 15829) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 500ms
+     ✓ R-buffer-m6203-main2 (buffer) commits, rings: PR measure seed -6203: E_INVARIANT 'insert: no route from (-43650, 4627) to (-43508, 4877) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 498ms
+     ✓ R-buffer-5101-main1 (buffer) commits, rings: PR measure seed 5101: E_INVARIANT 'insert: no route from (-67081, 59036) to (-66987, 58751) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's segment loop 420ms
+     ✓ R-buffer-5309-bridge1 (buffer) commits, rings: PR measure seed 5309: E_INVARIANT 'insert: no route from (-27193, -11623) to (-27238, -11607) keeps clearance (§3.10) within the fidelity bound (N-43)' replayed in the overlay's bridge phase or a pinched face ring (first classed own by the segment-only replay) 336ms
+stdout | test/kernel/io/renumbering.test.ts > slot compaction and the next operation (§3.3, §3.9; M0-d-08's harness) > the constructive sequences: identical outcome after compaction, before every batch
+constructive: 319 cuts, 301 commits, 17 loaded with another created/changed split
+
+ ✓ |testkit| test/kernel/io/renumbering.test.ts (2 tests) 12736ms
+   ✓ slot compaction and the next operation (§3.3, §3.9; M0-d-08's harness) (2)
+     ✓ M0-a-06's batch fixtures: identical outcome after compaction, before every batch 1114ms
+     ✓ the constructive sequences: identical outcome after compaction, before every batch 11621ms
+stdout | test/kernel/arr-booleans-buffers/harness.test.ts > refusals classified by step and bounded (N-39 as amended by N-40) > ours is held to the hard ring checks on an unattracted case too: a duplicated face passes the region comparison, not the judge (M0-k-03 N1)
+arr/op: seed none — 10000 cases — drawn 1, passed 1; refusals {} by step {} (counted 0 of cap 10, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":9999}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {"fam":1}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed none (an unseeded harness))
+
+stdout | test/kernel/arr-booleans-buffers/harness.test.ts > the verdict’s refusal and tally bounds > every case every oracle refused on its own operands: at most 1 % of its family
+arr/op: seed none — 0 cases — drawn 0, passed 0; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {"fam":1}); unjudged 0; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"fam":100}; guard 0; setup refusals {} (not asserted: the test's own insertion) (seed none (an unseeded harness))
+arr/op: seed none — 0 cases — drawn 0, passed 0; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {"fam":2}); unjudged 0; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"fam":100}; guard 0; setup refusals {} (not asserted: the test's own insertion) (seed none (an unseeded harness))
+arr/op: seed none — 0 cases — drawn 0, passed 0; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {"fam":2}); unjudged 0; settled {}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {"fam":101}; guard 0; setup refusals {} (not asserted: the test's own insertion) (seed none (an unseeded harness))
+
+stdout | test/kernel/arr-booleans-buffers/harness.test.ts > the verdict’s refusal and tally bounds > counted refusals: at most 0.1 % of the cases (10 of 10⁴), excluded ones free
+arr/op: seed none — 10000 cases — drawn 1, passed 1; refusals {} by step {} (counted 10 of cap 10, excluded 500, every oracle on its own operands {}); unjudged 0; settled {"planted":9999}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed none (an unseeded harness))
+arr/op: seed none — 10000 cases — drawn 1, passed 1; refusals {} by step {} (counted 11 of cap 10, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":9999}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 10 each); sources {}; guard 1000; setup refusals {} (not asserted: the test's own insertion) (seed none (an unseeded harness))
+
+stdout | test/kernel/arr-booleans-buffers/harness.test.ts > the region judge (regionJudge.ts; hardening round S7) > A NECK: counted and printed with its input at any seed; one above the cap fails the run
+arr/op: seed none — 100 cases — drawn 10, passed 10; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":90}; face counts settled past the plain step {}; necks clipper2 1, polygon-clipping 1 (cap 1 each); sources {"fam":10}; guard 10; setup refusals {} (not asserted: the test's own insertion); necks: op [fam] vs clipper2: 2 faces against 1 — case 0 | op [fam] vs polygon-clipping: 2 faces against 1 — case 0 (seed none (an unseeded harness))
+arr/op: seed none — 100 cases — drawn 10, passed 10; refusals {} by step {} (counted 0 of cap 1, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":90}; face counts settled past the plain step {}; necks clipper2 2, polygon-clipping 2 (cap 1 each); sources {"fam":10}; guard 10; setup refusals {} (not asserted: the test's own insertion); necks: op [fam] vs clipper2: 2 faces against 1 — case 0 | op [fam] vs clipper2: 2 faces against 1 — case 1 | op [fam] vs polygon-clipping: 2 faces against 1 — case 0 | op [fam] vs polygon-clipping: 2 faces against 1 — case 1 (seed none (an unseeded harness))
+arr/op: seed 1595 — 100 cases — drawn 10, passed 10; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":90}; face counts settled past the plain step {}; necks clipper2 1, polygon-clipping 1 (cap 1 each); sources {"fam":10}; guard 10; setup refusals {} (not asserted: the test's own insertion); necks: op [fam] vs clipper2: 2 faces against 1 — case 0 | op [fam] vs polygon-clipping: 2 faces against 1 — case 0 (seed 1595; replay with PLAT_FUZZ_SEED=1595)
+arr/op: seed 1595 — 100 cases — drawn 10, passed 10; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":90}; face counts settled past the plain step {}; necks clipper2 2, polygon-clipping 2 (cap 1 each); sources {"fam":10}; guard 10; setup refusals {} (not asserted: the test's own insertion); necks: op [fam] vs clipper2: 2 faces against 1 — case 0 | op [fam] vs clipper2: 2 faces against 1 — case 1 | op [fam] vs polygon-clipping: 2 faces against 1 — case 0 | op [fam] vs polygon-clipping: 2 faces against 1 — case 1 (seed 1595; replay with PLAT_FUZZ_SEED=1595)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/guard.test.ts (2 tests) 35ms
+ ✓ |testkit| test/kernel/arr-booleans-buffers/pins.test.ts (6 tests) 272ms
+ ✓ |testkit| test/kernel/io/city.test.ts (6 tests) 1432ms
+   ✓ the CITY-shaped synthetic arena (§13.1, §3.9, §3.3) (6)
+     ✓ save → load → save byte-identical; the loaded arena equal, its digests equal, every hard invariant 657ms
+     ✓ an edit inside one district rewrites that district's chunk alone (§3.9) 715ms
+stdout | test/kernel/arr-booleans-buffers/harness.test.ts > the agreement runs replay from their seed and cap refusals per size (L18’s test half; Q97) > a run hands its seed to fast-check with its size: the same seed draws the same cases, another seed others
+arr/op: seed 1595 — 20 cases — drawn 0, passed 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":20}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {}; guard 2; setup refusals {} (not asserted: the test's own insertion) (seed 1595; replay with PLAT_FUZZ_SEED=1595)
+arr/op: seed 1595 — 20 cases — drawn 0, passed 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":20}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {}; guard 2; setup refusals {} (not asserted: the test's own insertion) (seed 1595; replay with PLAT_FUZZ_SEED=1595)
+arr/op: seed 1596 — 20 cases — drawn 0, passed 0; refusals {} by step {} (counted 0 of cap 1, not asserted: a replay seed, excluded 0, every oracle on its own operands {}); unjudged 0; settled {"planted":20}; face counts settled past the plain step {}; necks clipper2 0, polygon-clipping 0 (cap 1 each); sources {}; guard 2; setup refusals {} (not asserted: the test's own insertion) (seed 1596; replay with PLAT_FUZZ_SEED=1596)
+
+ ✓ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests) 3823ms
+   ✓ the region judge (regionJudge.ts; hardening round S7) (10)
+     ✓ buffer, seed 11, case 803: a face count that differs from both oracles’ by a shard of 17 cm² (30 rings to 29) 843ms
+     ✓ planted faults on the families’ draws at another seed than their own: a result’s smallest large face dropped fails, a shard dropped does not 2604ms
+ ✓ |testkit| test/kernel/io/constructive.test.ts (87 tests) 4649ms
+   ✓ the round trip over the constructive set (§13.1, M0-k-02 through M0-d-08) (84)
+     ✓ limit/cap-tx-work-limit: save → load → save byte-identical before and after its next op 350ms
+ ✓ |testkit| test/kernel/io/fuzz.test.ts (1 test) 31705ms
+   ✓ the round trip over the fuzz arenas (§13.1, M0-k-01) (1)
+     ✓ 1000 fuzz arenas: save → load → save byte-identical, equal, every hard invariant 31703ms
+
+ Test Files  12 passed (12)
+      Tests  238 passed (238)
+   Start at  17:29:29
+   Duration  69.74s (tests 91%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-36.json

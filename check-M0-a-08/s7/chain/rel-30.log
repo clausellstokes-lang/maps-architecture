@@ -1,0 +1,33 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |site| test/water/rings.test.ts (13 tests) 25ms
+ ✓ |site| test/water/slow-rings.test.ts (19 tests) 1326ms
+   ✓ Q20 class A's own rings: the kernel's slow rings S1 handed to the insertion uncleaned (N-56 (1)) (4)
+     ✓ seed 2651453823: raw, the batch is refused by role consistency (the shore branches); proved, it commits with every hard row green 305ms
+ ✓ |site| test/water/references-row.test.ts (9 tests) 1850ms
+   ✓ Q31: S1 evaluates and reports its declared stage-end row references-resolve (9)
+     ✓ the honest twin: one evaluation reported, passing (the line reads pass with count 1); the row finds zero problems over the committed references 503ms
+ ✓ |site| test/water/stage.test.ts (10 tests) 2082ms
+   ✓ §4.1's S1 row under a hand-built StageContext (C-0123) (10)
+     ✓ the outer ring is the first L0 chain, committed alone: every L0 face has a boundary before any water exists 528ms
+     ✓ deterministic: two runs on fresh arenas give the same arena, water, sites, land and outfalls 332ms
+ ✓ |tables| test/data/golden.test.ts (14 tests) 10ms
+ ✓ |tables| test/data/census.test.ts (5 tests) 15ms
+ ✓ |tables| test/cell/cell.test.ts (75 tests) 68ms
+ ✓ |tables| test/loader/ladder.test.ts (24 tests) 49ms
+ ✓ |tables| test/loader/bands.test.ts (15 tests) 36ms
+ ✓ |tables| test/data/tables.test.ts (34 tests) 89ms
+ ✓ |tables| test/scaffold/smoke.test.ts (3 tests) 14ms
+ ✓ |tables| test/loader/loader.test.ts (44 tests) 30ms
+
+ Test Files  12 passed (12)
+      Tests  265 passed (265)
+   Start at  17:25:55
+   Duration  8.22s (transform 54%, tests 25%, import 18%, setup 2%)
+
+     Import  |tables| 245 modules were evaluated 1850 times · 2.62s total, 29% of tracked time
+             ~539ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-30.json

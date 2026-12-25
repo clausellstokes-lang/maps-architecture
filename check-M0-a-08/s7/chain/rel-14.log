@@ -1,0 +1,67 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |layout| test/backbone/stage.test.ts (10 tests) 3069ms
+   ✓ S4 as a Stage (§4.1, §14) (3)
+     ✓ commits one declared L1 batch of insertChain ops, independent: handed in reverse they make the same arena 1886ms
+   ✓ the base NetworkStrategy, its S4 part (§4.12) (1)
+     ✓ grows stage 1 as runS4 does; refuses a later stage (S5b, M0-c-04) and a run without the slice 629ms
+   ✓ routesFromSlice's off-gate count (C-0236 (9)) (1)
+     ✓ counts each outward part that meets the wall off its gate, and each inward one 540ms
+ ✓ |layout| test/backbone/water.test.ts (7 tests) 3592ms
+   ✓ a river at the frame edge where a through-road leaves (C-0250; integration g12 B-2) (2)
+     ✓ seed 1: the through-road ends at its last dry lattice node, its frame end; no way meets the river 1378ms
+     ✓ seed 2: the through-road ends at its last dry lattice node, its frame end; no way meets the river 786ms
+   ✓ F-ROUTE's another_site re-solve never steps back into the held corridor (C-0250; integration g12 B-3) (1)
+     ✓ seed 1: the outward part keeps its corridor and the corridor end, never revisits them, and S4 commits every way as one path 804ms
+   ✓ a gate route that revisits a node reaches the commit as a simple path (C-0250; integration g12 B-3, B-4) (2)
+     ✓ seed 1: a spur on the inward part is cut and S4 commits every way as one open path 597ms
+ ✓ |layout| test/districts/grow.test.ts (23 tests) 693ms
+ ✓ |layout| test/districts/collinear.test.ts (4 tests) 10509ms
+   ✓ the perimeter is invariant under collinear splitting (N-56 (2); Q21) (3)
+     ✓ the 100 count-law seeds: perimeter(ring) === perimeter(collinear(ring)), the kind’s midpoints and drawn runs; the 100 perimeters unchanged by the round 10388ms
+ ✓ |layout| test/districts/land.test.ts (8 tests) 2700ms
+   ✓ S6 takes the L1 faces S1’s land components own (N-51; C-0265) (4)
+     ✓ the fixture is S1’s: before S6 every L1 face but the plaza’s inherits land:0 from its L0 face 807ms
+   ✓ the wall strips keep their owners under S1’s land owner (C-0245 (2), C-0265; note 16) (1)
+     ✓ the CITY run with land:0: every strip face keeps its owner through S6, beside the land S6 re-owns 1875ms
+ ✓ |layout| test/districts/law.test.ts (8 tests) 29ms
+ ✓ |layout| test/districts/bars.test.ts (1 test) 19453ms
+   ✓ the district bars at 100 seeds (§16 M0 (e)) (1)
+     ✓ containment 100 %, the count law within ± 1, the gate wards smaller than the town on ≥ 90 % of seeds 19451ms
+ ✓ |layout| test/districts/perimeter.test.ts (31 tests) 9442ms
+   ✓ the perimeter is the Minkowski sum on sharp reflex corners (C-0245 (1); the first check’s B-1) (6)
+     ✓ on generated notched stars and ribbon fingers, point by point: the land and every point within 50 m inside, none beyond it 6212ms
+   ✓ the sum check’s halving is bounded: a piece budget per ring edge, a typed refusal when it is spent (Q141 / N-s4-2; C-0471) (3)
+     ✓ the ridge ring lies in the overlay’s shell (its bottom sampled each metre); split every 50 m it passes; as one edge its halving spends the budget and the check does not pass it 616ms
+     ✓ settlementPerimeter refuses the ridge ring E_WORK_LIMIT on the overlay and on the buffer rung, the texts pinned verbatim; the split ring stands on the overlay 820ms
+     ✓ where both rungs refuse, the overlay’s code leads and the detail carries both: one unproven, the other no sum, either way round (N-s5c-5) 908ms
+ ✓ |layout| test/districts/integration.test.ts (4 tests) 33130ms
+   ✓ S6 on the real S3 slice and S4 (flat CITY fixture, S5c stand-in grid) (3)
+     ✓ every land face held; reservation and strip faces keep their owners; the market at the plaza; gate wards at their gates behind the wall 5899ms
+     ✓ S8 cuts S6’s districts as they are (District, Seam, lineage); its child faces keep their district 10613ms
+     ✓ containment through parent: every L2 face corridorUnion lays over a district descends from that district’s L1 faces 1021ms
+   ✓ S6 on the river fixture: the water clause and the water seeds (§4.5; C-0245 (3), (4); note 2) (1)
+     ✓ river at seed 2 (900 ha, 30 ha walled): no district holds both sides of a shore or bank; one riverbank seed per river; both deck ends of each built arterial bridge seed 15592ms
+ ✓ |layout| test/districts/quarters.test.ts (6 tests) 7ms
+ ✓ |layout| test/districts/q217.test.ts (33 tests) 36327ms
+   ✓ the bars on real towns (M0-c-04’s three stages, two enceintes; §16 M0 (e)) (3)
+     ✓ growthRun seed 1: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 12054ms
+     ✓ growthRun seed 2: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 10650ms
+     ✓ growthRun seed 3: |L − N_d| ≤ 1, the wards’ median below the town’s, no face unowned 11171ms
+   ✓ a scrap at the stage: its strip owns it, no seam names it, S8 cuts nothing in it (3)
+     ✓ the strip of its own side, else the one across the wall line; counted with its faces, those across the wall apart; `unowned` 0 and containment 100 % 455ms
+     ✓ S8 on every district: none refused, lanes and blocks laid, and neither in the scrap 1393ms
+ ✓ |layout| test/districts/q133.test.ts (8 tests) 85472ms
+   ✓ Q133 and Q122’s S6 class: the captured perimeter inputs stand on their rungs (C-0458) (7)
+     ✓ B1 (integrated 195, relief-60 172): the overlay’s correct ring now passes the sum check — the overlay rung 376ms
+     ✓ the remaining captured inputs of the long run stand on the rung the fixture names 460ms
+   ✓ Q133: the long run’s eight seeds derive through S6 and commit (the base pipeline, S8 dropped) (1)
+     ✓ seeds 73 195 243 253 310 476 751 999: no bug, S6's districts hold every coarse face inside a simple perimeter; the buffer rung reported where it stood 84158ms
+
+ Test Files  12 passed (12)
+      Tests  143 passed (143)
+   Start at  16:42:16
+   Duration  108.85s (tests 93%, transform 4%, import 2%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-14.json

@@ -1,0 +1,440 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests | 6 failed) 524ms
+   ❯ offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) (10)
+     × a uniform setback of a square is the inner square, exactly 43ms
+     × a face with a hole is set back from the hole too 21ms
+     × distances follow faceEdges’ order across holes: the outer ring, then each hole from its lowest-leftmost vertex, in that vertex order 14ms
+     × a setback past the middle is E_DEGENERATE empty; a wrong distance list is the caller’s error 6ms
+     × a face a few metres from the lattice’s edge: each part clipped where it crosses the edge, the result its translate’s (C-0196 (3)) 26ms
+   ❯ §13.1 properties (2)
+     × offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm — the perimeter of both sets) 35ms
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 3 failed) 3335ms
+   ❯ the result is cutRegion’s to the byte, over the operands the definition names (3)
+     × offsetFace: the face’s rings outside every edge’s part; insetRing: its own outline 379ms
+   ❯ real inputs of the callers (9)
+     × the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), the line grown: relief-3000-39 buffer 63ms
+     × the wall’s repair in its five steps on that line (rungs.ts reoffset): one ring, no point of it far from the line 197ms
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 1 failed) 3851ms
+   ❯ the exact pass on cases worked by hand (10)
+     × a hole, a face inside it and one beside: each part’s winding is read past the parts to its left 18ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) > a uniform setback of a square is the inner square, exactly
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ], …(3) ] to deeply equal [ [ { x: 100, y: 100 }, …(3) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      {
++       "x": 0,
++       "y": 0,
++     },
++     {
+        "x": 100,
++       "y": 0,
++     },
++     {
++       "x": 100,
+        "y": 100,
+      },
+      {
++       "x": 0,
++       "y": 100,
++     },
++   ],
++   [
++     {
+        "x": 900,
++       "y": 0,
++     },
++     {
++       "x": 1000,
++       "y": 0,
++     },
++     {
++       "x": 1000,
+        "y": 100,
+      },
+      {
+        "x": 900,
++       "y": 100,
++     },
++   ],
++   [
++     {
++       "x": 0,
+        "y": 900,
+      },
+      {
+        "x": 100,
+        "y": 900,
++     },
++     {
++       "x": 100,
++       "y": 1000,
++     },
++     {
++       "x": 0,
++       "y": 1000,
++     },
++   ],
++   [
++     {
++       "x": 900,
++       "y": 900,
++     },
++     {
++       "x": 1000,
++       "y": 900,
++     },
++     {
++       "x": 1000,
++       "y": 1000,
++     },
++     {
++       "x": 900,
++       "y": 1000,
+      },
+    ],
+  ]
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:35:63
+     33|   it('a uniform setback of a square is the inner square, exactly', () …
+     34|     const { tx, face } = arenaFace([rect(0, 0, 1000, 1000)]);
+     35|     expect(rings(offsetFace(tx, face, [100, 100, 100, 100]))).toEqual(…
+       |                                                               ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) > a face with a hole is set back from the hole too
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ], …(8) ] to have a length of 2 but got 9
+
+- Expected
++ Received
+
+- 2
++ 9
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:84:17
+     82|     expect(n).toBe(8);
+     83|     const out = rings(offsetFace(tx, face, new Array<number>(n).fill(1…
+     84|     expect(out).toHaveLength(2);
+       |                 ^
+     85|     expect(area2Exact(out[0]) > 0n).toBe(true);
+     86|     expect(area2Exact(out[1]) < 0n).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) > distances follow faceEdges’ order across holes: the outer ring, then each hole from its lowest-leftmost vertex, in that vertex order
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ], …(5) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:102:17
+    100|     // only hole A's edges set back by 1 m: hole A grows into a rounde…
+    101|     const out = rings(offsetFace(tx, face, [0, 0, 0, 0, 100, 100, 100,…
+    102|     expect(out).toHaveLength(3);
+       |                 ^
+    103|     expect(out[0]).toEqual(rect(0, 0, 6000, 3000));
+    104|     expect(out).toContainEqual(R([4000, 1000], [4000, 2000], [5000, 20…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) > a setback past the middle is E_DEGENERATE empty; a wrong distance list is the caller’s error
+AssertionError: expected { ok: true, …(2) } to match object { ok: false, …(2) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_DEGENERATE",
+-   "detail": "empty",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:124:56
+    122|   it('a setback past the middle is E_DEGENERATE empty; a wrong distanc…
+    123|     const { tx, face } = arenaFace([rect(0, 0, 1000, 1000)]);
+    124|     expect(offsetFace(tx, face, [600, 600, 600, 600])).toMatchObject({…
+       |                                                        ^
+    125|     expect(() => offsetFace(tx, face, [100, 100, 100])).toThrow(RangeE…
+    126|     expect(() => offsetFace(tx, face, [100, 100, -1, 100])).toThrow(Ra…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > offsetFace (§3.7: face − ⋃ buffer(edgeᵢ, dᵢ)) > a face a few metres from the lattice’s edge: each part clipped where it crosses the edge, the result its translate’s (C-0196 (3))
+AssertionError: expected [ [ { x: -479, y: -2015 }, …(2) ] ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    [
+      {
+-       "x": -150,
+-       "y": -2600,
+-     },
+-     {
+-       "x": -168,
+-       "y": -2225,
+-     },
+-     {
+        "x": -479,
+        "y": -2015,
+      },
+      {
+-       "x": -461,
+-       "y": -2390,
++       "x": -674,
++       "y": 1945,
+      },
+-   ],
+-   [
+-     {
+-       "x": -3734,
+-       "y": -180,
+-     },
+      {
+        "x": -3469,
+        "y": 4,
+-     },
+-     {
+-       "x": -3735,
+-       "y": 184,
+-     },
+-     {
+-       "x": -4000,
+-       "y": 0,
+-     },
+-   ],
+-   [
+-     {
+-       "x": -674,
+-       "y": 1945,
+-     },
+-     {
+-       "x": -383,
+-       "y": 2147,
+-     },
+-     {
+-       "x": -400,
+-       "y": 2500,
+-     },
+-     {
+-       "x": -691,
+-       "y": 2298,
+      },
+    ],
+  ]
+
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:165:71
+    163|       const re = rings(offsetFace(atEdge.tx, atEdge.face, de));
+    164|       const ri = rings(offsetFace(inside.tx, inside.face, di));
+    165|       expect(re.map((r) => r.map((q) => ({ x: q.x - LIM, y: q.y })))).…
+       |                                                                       ^
+    166|     }
+    167|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > §13.1 properties > offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm — the perimeter of both sets)
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[{"x":300,"y":0},{"x":-150,"y":260},{"x":-150,"y":-260}],30]
+Shrunk 5 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:308:8
+    306|       ),
+    307|     );
+    308|     fc.assert(
+       |        ^
+    309|       fc.property(face, fc.integer({ min: 30, max: 400 }), (ring, d) =…
+    310|         const { tx, face: f } = arenaFace([ring]);
+
+Caused by: Error: Property failed by returning false
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1325:66
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:308:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > a hole, a face inside it and one beside: each part’s winding is read past the parts to its left
+AssertionError: expected [ [ { x: +0, y: +0 }, …(3) ], …(2) ] to deeply equal [ [ { x: +0, y: +0 }, …(3) ], …(4) ]
+
+- Expected
++ Received
+
+@@ -35,28 +35,10 @@
+        "y": 1000,
+      },
+    ],
+    [
+      {
+-       "x": 100,
+-       "y": 100,
+-     },
+-     {
+-       "x": 100,
+-       "y": 900,
+-     },
+-     {
+-       "x": 900,
+-       "y": 900,
+-     },
+-     {
+-       "x": 900,
+-       "y": 100,
+-     },
+-   ],
+-   [
+-     {
+        "x": 200,
+        "y": 200,
+      },
+      {
+        "x": 800,
+@@ -67,26 +49,8 @@
+        "y": 800,
+      },
+      {
+        "x": 200,
+        "y": 800,
+-     },
+-   ],
+-   [
+-     {
+-       "x": 300,
+-       "y": 300,
+-     },
+-     {
+-       "x": 300,
+-       "y": 700,
+-     },
+-     {
+-       "x": 700,
+-       "y": 700,
+-     },
+-     {
+-       "x": 700,
+-       "y": 300,
+      },
+    ],
+  ]
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:257:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the result is cutRegion’s to the byte, over the operands the definition names > offsetFace: the face’s rings outside every edge’s part; insetRing: its own outline
+Error: Property failed after 40 tests
+{ seed: 20261225, path: "39:0:0:0:4:1:2:1:2:4:1:1:1:5:1:2:1:4:1:1:1:7:1:2:1:3:1:9:1:1:2:1:10:1", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":600,"y":0},{"x":600,"y":600},{"x":0,"y":600}]],[902,301]]
+Shrunk 33 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/regions.test.ts:159:8
+
+
+Caused by: AssertionError: expected { ok: false, …(3) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": [
+-     [
+-       {
+-         "x": 299,
+-         "y": 0,
+-       },
+-       {
+-         "x": 301,
+-         "y": 0,
+-       },
+-       {
+-         "x": 301,
+-         "y": 600,
+-       },
+-       {
+-         "x": 299,
+-         "y": 600,
+-       },
+-     ],
+-   ],
++   "code": "E_DEGENERATE",
++   "detail": "empty",
++   "ok": false,
+    "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:167:21
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/regions.test.ts:159:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), the line grown: relief-3000-39 buffer
+AssertionError: expected 0 to be greater than or equal to 3997
+ ❯ test/arr/booleans-buffers/regions.test.ts:260:45
+    258|           const d = Math.min(...chains.flatMap((ch) => ch.slice(1).map…
+    259|           expect(d).toBeLessThanOrEqual(c.halfWidthCm + 1);
+    260|           if (c.ends === 'round') expect(d).toBeGreaterThanOrEqual(c.h…
+       |                                             ^
+    261|         }
+    262|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > the wall’s repair in its five steps on that line (rungs.ts reoffset): one ring, no point of it far from the line
+Error: refused: E_DEGENERATE empty
+ ❯ ringsOf test/arr/booleans-buffers/regions.test.ts:281:24
+    279|     const line = points(c.a[0]);
+    280|     const ringsOf = (r: ReturnType<typeof booleans>): Ring[] => {
+    281|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                        ^
+    282|       return r.value;
+    283|     };
+ ❯ test/arr/booleans-buffers/regions.test.ts:287:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  10 failed | 107 passed (117)
+   Start at  15:38:59
+   Duration  7.42s (tests 69%, transform 21%, import 8%, setup 1%)
+

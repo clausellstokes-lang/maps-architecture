@@ -1,0 +1,44 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |testkit| test/oracles/adapters.test.ts (41 tests) 196ms
+ ✓ |testkit| test/oracles/budget-arm.test.ts (2 tests) 151ms
+ ✓ |testkit| test/oracles/crosscheck.test.ts (5 tests) 78ms
+ ✓ |testkit| test/oracles/load.test.ts (4 tests) 34ms
+ ✓ |testkit| test/oracles/region-check.test.ts (9 tests) 347ms
+ ✓ |testkit| test/oracles/regression.test.ts (11 tests) 88ms
+ ✓ |testkit| test/oracles/budget.test.ts (10 tests) 3165ms
+   ✓ polygon-clipping runs under a step budget (KI-6) (7)
+     ✓ the register’s oracleHang case H-offsetFace-6101: its buffer call answers under another turn and agrees with Clipper2 972ms
+     ✓ the register’s oracleHang case end to end: the harness’s oracleOffset on its face terminates and both oracles agree 1129ms
+     ✓ agreement-buffer’s case at PLAT_FUZZ_SEED=1595 (1 000 runs): answered under the 270° turn and agrees with Clipper2 954ms
+ ✓ |testkit| test/layout/infill-fabric/facecase.test.ts (5 tests) 259ms
+stdout | test/oracles/report.test.ts > the comparison harness reports both shares and the draw count > end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation
+oracles/report: {"unattractedDrawMin":100000,"ops":{"buffer":{"draws":500,"unattracted":308,"attracted":192,"unattractedPass":308,"attractedPass":47,"unattractedShare":0.616,"attractedShare":0.384,"failures":{"invalid":145},"refusals":{},"unjudged":0},"difference":{"draws":505,"unattracted":338,"attracted":167,"unattractedPass":336,"attractedPass":54,"unattractedShare":0.6693069306930693,"attractedShare":0.3306930693069307,"failures":{"invalid":113,"faces":2},"refusals":{},"unjudged":0},"intersection":{"draws":491,"unattracted":326,"attracted":165,"unattractedPass":324,"attractedPass":72,"unattractedShare":0.6639511201629328,"attractedShare":0.3360488798370672,"failures":{"invalid":93,"faces":2},"refusals":{},"unjudged":0},"union":{"draws":522,"unattracted":325,"attracted":197,"unattractedPass":324,"attractedPass":77,"unattractedShare":0.6226053639846744,"attractedShare":0.3773946360153257,"failures":{"invalid":120,"faces":1},"refusals":{},"unjudged":0},"xor":{"draws":482,"unattracted":317,"attracted":165,"unattractedPass":316,"attractedPass":38,"unattractedShare":0.6576763485477178,"attractedShare":0.34232365145228216,"failures":{"invalid":127,"faces":1},"refusals":{},"unjudged":0}}}
+
+ ✓ |testkit| test/oracles/report.test.ts (5 tests) 17888ms
+   ✓ the comparison harness reports both shares and the draw count (5)
+     ✓ end to end on random booleans and buffers: every case judged against each oracle, recorded once under its operation 17770ms
+ ✓ |testkit| test/layout/infill-fabric/squared.test.ts (7 tests) 408ms
+ ✓ |testkit| test/layout/infill-fabric/relocate.test.ts (3 tests) 15604ms
+   ✓ S8 after a refusal that re-walked the face (C-0243) (3)
+     ✓ F-CUT holed #330 (seed 1): the rung after the 'floor' refusal cuts the live face 636ms
+     ✓ F-CUT holed #464 (seed 1): the rung after the 'floor' refusal cuts the live face 1908ms
+     ✓ holed districts: S8 never throws; a district it cannot cut is a typed refusal; F-CUT’s per-face counts hold 13058ms
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > booleans: union, intersection, difference, xor under both fill rules
+oracles/booleans: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 9982; worst |Δ| ÷ perimeter 0.0810 cm
+
+stdout | test/oracles/agreement.test.ts > the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter > buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths
+oracles/buffers: seed 20261225 — 10000 of 10000 cases compared and agree; refusals {} (cap 10; replay with PLAT_FUZZ_SEED=20261225); face counts equal on 10000; worst |Δ| ÷ perimeter 0.1846 cm
+
+ ✓ |testkit| test/oracles/agreement.test.ts (2 tests) 91021ms
+   ✓ the two oracles agree with each other on 10⁴ random cases within 1 cm × perimeter (2)
+     ✓ booleans: union, intersection, difference, xor under both fill rules 52251ms
+     ✓ buffers: round, square and miter joins; round, square and flat ends; uniform and per-point half-widths 38754ms
+
+ Test Files  12 passed (12)
+      Tests  104 passed (104)
+   Start at  17:37:29
+   Duration  93.58s (tests 90%, transform 6%, import 3%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-39.json

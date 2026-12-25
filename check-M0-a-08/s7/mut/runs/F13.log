@@ -1,0 +1,31 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/runner/planted.test.ts (15 tests | 1 failed) 3727ms
+   ❯ an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) (3)
+     × a short edge planted in kerb’s result is caught; in offsetFace’s it is lawful 1154ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/planted.test.ts > an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) > a short edge planted in kerb’s result is caught; in offsetFace’s it is lawful
+AssertionError: expected 0 to be greater than 10
+ ❯ test/runner/planted.test.ts:253:23
+    251|     expect(runFuzz('kerb', 20).invalid).toBe(0);
+    252|     const r = runFuzz('kerb', 20, { plant: { result: cut('kerb') } });
+    253|     expect(r.invalid).toBeGreaterThan(10);
+       |                       ^
+    254|     for (const f of r.failures) expect(f.reason).toContain('edge below…
+    255|     expect(runFuzz('offsetFace', 20, { plant: { result: cut('offsetFac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  15:42:32
+   Duration  8.70s (transform 47%, tests 44%, import 8%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.01s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

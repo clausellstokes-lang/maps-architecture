@@ -1,0 +1,710 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/offset-inset.test.ts (23 tests | 1 failed) 425ms
+   ❯ §13.1 properties (2)
+     × offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm — the perimeter of both sets) 26ms
+ ❯ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests | 7 failed) 186ms
+   ❯ booleans: the four operations on two overlapping squares (2)
+     × union, intersection, difference and xor give the exact areas and canonical counter-clockwise rings 8ms
+     × carries no warning, a result or an empty one: nothing is attracted (hardening round S7) 6ms
+   ❯ booleans: holes, pinches and fill rules (11)
+     × two squares sharing a side unite as one face (the shared side removed) 1ms
+     × nonzero fills a doubly wound region, evenodd leaves it out (one operand of two overlapping rings) 1ms
+     × a ring given with repeated points (a doubled vertex, the closing point repeated) is the ring without them: the same result, no warning 1ms
+   ❯ a property over random rectangles (inclusion–exclusion, exact) (1)
+     × area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection 152ms
+   ❯ the seven-segment ring of C-0205 (3) (N-41 (3); RQ1, N-61 (1)) (1)
+     × the ring’s region under either fill rule: valid rings within the perimeter × 1 cm of the ring as drawn 1ms
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 7 failed) 1244ms
+   ❯ the exact pass on cases worked by hand (10)
+     × a crossing on a half that doubles misround: the union ends at (−5, −4) 16ms
+     × the crossing at (1, ½) stands at (1, 1) in every region cut there, never at (1, 0) 1ms
+     × collinear overlaps: a side shared in part is no edge of the union, and its ends are vertices only where the outline turns 1ms
+     × coordinates at the lattice’s edge: two triangles over the whole lattice, every vertex the exact one 1ms
+   ❯ the region is what the operands’ own winding numbers say, and its rings are valid (1)
+     × over random operands, every operation and both fill rules 321ms
+   ❯ one operand, two, five; one reader, several (2)
+     × several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 35ms
+     × five rings read as tiles — each side the first ring’s that holds it — add up to their union exactly, and each reader is given its operand 20ms
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 11 failed) 153ms
+   ❯ buffer: joins (§3.7; §13.1 further limits) (9)
+     × a miter join extends the two outer edges to their meeting point 6ms
+     × a square join cuts the corner square at the half-width from the vertex 1ms
+     × a round join keeps every vertex within the half-width of the chain 1ms
+     × the miter limit: a sharp turn is cut square at twice the half-width from the vertex 1ms
+     × a miter within the limit (a right angle: √2 · w < 2 w) is not cut 1ms
+     × a reversal (a 180° turn) joins ahead of the vertex under every join kind 1ms
+     × the miter limit on both sides of its bound: a 110° turn keeps its miter point (w ÷ cos 55° ≈ 1.74 w), a 125° turn is cut at 2 w 1ms
+     × with per-point half-widths a join uses its vertex’s own half-width (C-0196 (2)) 1ms
+   ❯ buffer: the empty result (§3.11) (2)
+     × a buffer thinner than the attraction distance is a ring: 3 cm to each side of a chain (hardening round S7) 6ms
+   ❯ a property over random chains: valid output covering every chain point, inside the half-width (4)
+     × every output ring simple, outer rings counter-clockwise, every vertex within 2·√2 · w of the chain 61ms
+     × Q211: a zigzag whose arms nearly coincide gives one ring that holds every clause 6ms
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 9 failed) 2513ms
+   ❯ the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown (3)
+     × each, through every operation 9ms
+   ❯ real inputs of the callers (9)
+     × a river body (site water/polygons.ts slowRings): relief-3000-23 buffer 10ms
+     × the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), the line grown: relief-3000-39 buffer 28ms
+     × a setback line (layout enceinte/strips.ts lines): relief-3000-5 buffer 3ms
+     × a corridor (layout enceinte/strips.ts corridorRings): relief-3000-33 buffer 1ms
+     × S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-253 union 26ms
+     × S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-476 union 24ms
+     × the wall’s repair in its five steps on that line (rungs.ts reoffset): one ring, no point of it far from the line 11ms
+     × S6’s perimeter at relief-60 seed 183 (Q222): the ring 50 m from the boundary at every vertex 9ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: the four operations on two overlapping squares > union, intersection, difference and xor give the exact areas and canonical counter-clockwise rings
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/booleans.test.ts:13:20
+     11|
+     12| function rings(r: ReturnType<typeof booleans>): Ring[] {
+     13|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     14|   return r.value;
+     15| }
+ ❯ test/arr/booleans-buffers/booleans.test.ts:22:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: the four operations on two overlapping squares > carries no warning, a result or an empty one: nothing is attracted (hardening round S7)
+AssertionError: expected { Object (ok, code, ...) } to match object { ok: true, warnings: [] }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "warnings": [],
++   "ok": false,
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:41:117
+     39|
+     40|   it('carries no warning, a result or an empty one: nothing is attract…
+     41|     for (const op of ['union', 'intersection', 'difference', 'xor'] as…
+       |                                                                                                                     ^
+     42|     expect(booleans('difference', A, A, 'nonzero')).toEqual({ ok: fals…
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: holes, pinches and fill rules > two squares sharing a side unite as one face (the shared side removed)
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/booleans.test.ts:13:20
+     11|
+     12| function rings(r: ReturnType<typeof booleans>): Ring[] {
+     13|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     14|   return r.value;
+     15| }
+ ❯ test/arr/booleans-buffers/booleans.test.ts:62:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: holes, pinches and fill rules > nonzero fills a doubly wound region, evenodd leaves it out (one operand of two overlapping rings)
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/booleans.test.ts:13:20
+     11|
+     12| function rings(r: ReturnType<typeof booleans>): Ring[] {
+     13|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     14|   return r.value;
+     15| }
+ ❯ test/arr/booleans-buffers/booleans.test.ts:68:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > booleans: holes, pinches and fill rules > a ring given with repeated points (a doubled vertex, the closing point repeated) is the ring without them: the same result, no warning
+AssertionError: expected { Object (ok, code, ...) } to match object { ok: true, warnings: [] }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "warnings": [],
++   "ok": false,
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:139:20
+    137|     for (const op of ['union', 'difference'] as const) {
+    138|       const want = booleans(op, [clean], B, 'nonzero');
+    139|       expect(want).toMatchObject({ ok: true, warnings: [] });
+       |                    ^
+    140|       expect(booleans(op, [repeated], B, 'nonzero')).toEqual(want);
+    141|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > a property over random rectangles (inclusion–exclusion, exact) > area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union − intersection
+Error: Property failed after 13 tests
+{ seed: 20261225, path: "12:3:0:1:0:1:0:2:2:3:2:3:4:4:3:6:0:0:0:0:3:2:0:0:3:2:0:4:1:0:0:2:0:2:0:5:0:2:0:0:2:0:0:6:0:1:1:0:2:0:7:0:0:3:0:0:0:0:8:1:0:2:0:0:9:0:2:0:0:0:10:2:0:0:2:0:13:11:2:0:15:2:1:1:1:1:2:0:0:0:3:0:0:0:0:0:0:3:0:0:0:3:1:1:4:0:0:0:0:0:4:1:0:0:0:2:0:0:0:5:0:1:0:0:2:0:6:0:0:1:2:0:7:0:0:0:2:0:8:0:0:2:0:8:3:0:2:0:2:0:12:1:0:0:0:0:0:0:2:2:0:0:0:8:8:8:8:8:8:8:8:8:8:8:0:0:1:0:0:0:0:0:0:0:0:0:0:0:1", endOnFailure: true }
+Counterexample: [[{"x":0,"y":0},{"x":100,"y":0},{"x":100,"y":100},{"x":0,"y":100}],[{"x":0,"y":0},{"x":100,"y":0},{"x":100,"y":101},{"x":0,"y":101}]]
+Shrunk 188 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/booleans.test.ts:199:8
+    197|     .map(({ x, y, w, h }) => rect(x, y, x + w, y + h));
+    198|   it('area(A ∪ B) + area(A ∩ B) = area(A) + area(B), and xor = union −…
+    199|     fc.assert(
+       |        ^
+    200|       fc.property(box, box, (a, b) => {
+    201|         const area = (r: ReturnType<typeof booleans>): number => (r.ok…
+
+Caused by: Error: Property failed by returning false
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1325:66
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/booleans.test.ts:199:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > the seven-segment ring of C-0205 (3) (N-41 (3); RQ1, N-61 (1)) > the ring’s region under either fill rule: valid rings within the perimeter × 1 cm of the ring as drawn
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/booleans.test.ts:13:20
+     11|
+     12| function rings(r: ReturnType<typeof booleans>): Ring[] {
+     13|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     14|   return r.value;
+     15| }
+ ❯ test/arr/booleans-buffers/booleans.test.ts:234:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > a miter join extends the two outer edges to their meeting point
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:105:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > a square join cuts the corner square at the half-width from the vertex
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:114:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > a round join keeps every vertex within the half-width of the chain
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:124:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > the miter limit: a sharp turn is cut square at twice the half-width from the vertex
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:131:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > a miter within the limit (a right angle: √2 · w < 2 w) is not cut
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:145:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > a reversal (a 180° turn) joins ahead of the vertex under every join kind
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:152:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > the miter limit on both sides of its bound: a 110° turn keeps its miter point (w ÷ cos 55° ≈ 1.74 w), a 125° turn is cut at 2 w
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:176:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: joins (§3.7; §13.1 further limits) > with per-point half-widths a join uses its vertex’s own half-width (C-0196 (2))
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/buffer.test.ts:15:20
+     13|
+     14| function rings(r: ReturnType<typeof buffer>): Ring[] {
+     15|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     16|   return r.value;
+     17| }
+ ❯ test/arr/booleans-buffers/buffer.test.ts:188:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: the empty result (§3.11) > a buffer thinner than the attraction distance is a ring: 3 cm to each side of a chain (hardening round S7)
+AssertionError: expected { Object (ok, code, ...) } to match object { ok: true, warnings: [] }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "warnings": [],
++   "ok": false,
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:235:15
+    233|     const chain = [pt(-3825, -6840), pt(-3800, -6890), pt(-7297, -4449…
+    234|     const r = buffer([chain], 3, 'square', 'round');
+    235|     expect(r).toMatchObject({ ok: true, warnings: [] });
+       |               ^
+    236|     expect(rings(r).every(simpleRing)).toBe(true);
+    237|     expect(maxDistFromChain(rings(r), chain)).toBeLessThanOrEqual(3 * …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > every output ring simple, outer rings counter-clockwise, every vertex within 2·√2 · w of the chain
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:1:0:1:1:2:1:1:1:1:1:1:1:1:1:1:1:1:2:2:2:2:2:2", endOnFailure: true }
+Counterexample: [[{"x":0,"y":0},{"x":1,"y":0},{"x":0,"y":0}],30,"round","round"]
+Shrunk 23 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/buffer.test.ts:271:8
+    269|   const end = fc.constantFrom('round', 'square', 'flat' as const);
+    270|   it('every output ring simple, outer rings counter-clockwise, every v…
+    271|     fc.assert(
+       |        ^
+    272|       fc.property(chain, fc.integer({ min: 30, max: 3000 }), join, end…
+    273|         expect(brokenClause(c, w, buffer([c], w, j as 'round', e as 'r…
+
+Caused by: AssertionError: expected 'refused: E_INVARIANT cutRegion: the k…' to be null
+
+- Expected:
+null
+
++ Received:
+"refused: E_INVARIANT cutRegion: the kept boundary does not close"
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:273:80
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/buffer.test.ts:271:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > a property over random chains: valid output covering every chain point, inside the half-width > Q211: a zigzag whose arms nearly coincide gives one ring that holds every clause
+AssertionError: expected 'refused: E_INVARIANT cutRegion: the k…' to be null
+
+- Expected:
+null
+
++ Received:
+"refused: E_INVARIANT cutRegion: the kept boundary does not close"
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:281:49
+    279|   it('Q211: a zigzag whose arms nearly coincide gives one ring that ho…
+    280|     const r = buffer([Q211.chain], Q211.w, 'round', 'round');
+    281|     expect(brokenClause(Q211.chain, Q211.w, r)).toBeNull();
+       |                                                 ^
+    282|     expect(rings(r).map((x) => x.length)).toEqual([89]);
+    283|     expect(r.ok && r.warnings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/offset-inset.test.ts > §13.1 properties > offset(−d) ∘ offset(+d) ⊆ original (within the snap, perimeter × 1 cm — the perimeter of both sets)
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[{"x":300,"y":0},{"x":-150,"y":260},{"x":-150,"y":-260}],30]
+Shrunk 5 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:308:8
+    306|       ),
+    307|     );
+    308|     fc.assert(
+       |        ^
+    309|       fc.property(face, fc.integer({ min: 30, max: 400 }), (ring, d) =…
+    310|         const { tx, face: f } = arenaFace([ring]);
+
+Caused by: Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ rings test/arr/booleans-buffers/offset-inset.test.ts:15:45
+ ❯ outward test/arr/booleans-buffers/offset-inset.test.ts:27:37
+ ❯ test/arr/booleans-buffers/offset-inset.test.ts:314:22
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > a crossing on a half that doubles misround: the union ends at (−5, −4)
+AssertionError: expected { Object (ok, code, ...) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": [
+-     [
+-       {
+-         "x": -12,
+-         "y": -9,
+-       },
+-       {
+-         "x": -8,
+-         "y": -8,
+-       },
+-       {
+-         "x": -8,
+-         "y": -7,
+-       },
+-       {
+-         "x": -7,
+-         "y": -7,
+-       },
+-       {
+-         "x": 4,
+-         "y": 4,
+-       },
+-       {
+-         "x": -2,
+-         "y": -1,
+-       },
+-       {
+-         "x": 4,
+-         "y": 6,
+-       },
+-       {
+-         "x": 0,
+-         "y": 5,
+-       },
+-       {
+-         "x": -5,
+-         "y": -4,
+-       },
+-     ],
+-   ],
+-   "warnings": [],
++   "code": "E_INVARIANT",
++   "detail": "cutRegion: the kept boundary does not close",
++   "ok": false,
+  }
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:190:15
+    188|   it('a crossing on a half that doubles misround: the union ends at (−…
+    189|     const r = booleans('union', [R([0, 5], [4, 6], [-8, -8])], [R([-12…
+    190|     expect(r).toEqual({ ok: true, value: [R([-12, -9], [-8, -8], [-8, …
+       |               ^
+    191|   });
+    192|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > the crossing at (1, ½) stands at (1, 1) in every region cut there, never at (1, 0)
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ region test/arr/booleans-buffers/onepass.test.ts:23:20
+     21| function region(operands: readonly (readonly (readonly LatticePoint[])…
+     22|   const r = cutRegion(operands, [keep], straight);
+     23|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     24|   return r.value[0];
+     25| }
+ ❯ test/arr/booleans-buffers/onepass.test.ts:198:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > collinear overlaps: a side shared in part is no edge of the union, and its ends are vertices only where the outline turns
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ region test/arr/booleans-buffers/onepass.test.ts:23:20
+     21| function region(operands: readonly (readonly (readonly LatticePoint[])…
+     22|   const r = cutRegion(operands, [keep], straight);
+     23|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     24|   return r.value[0];
+     25| }
+ ❯ test/arr/booleans-buffers/onepass.test.ts:212:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > coordinates at the lattice’s edge: two triangles over the whole lattice, every vertex the exact one
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ region test/arr/booleans-buffers/onepass.test.ts:23:20
+     21| function region(operands: readonly (readonly (readonly LatticePoint[])…
+     22|   const r = cutRegion(operands, [keep], straight);
+     23|   if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                    ^
+     24|   return r.value[0];
+     25| }
+ ❯ test/arr/booleans-buffers/onepass.test.ts:240:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the region is what the operands’ own winding numbers say, and its rings are valid > over random operands, every operation and both fill rules
+Error: Property failed after 2 tests
+{ seed: 20261225, path: "1:0:0:0:0:0:0:3:2:2:7:7:7:6:4:5:7:5:8:8:8:8:8:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11:11", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":0,"y":0}]],[[{"x":0,"y":0},{"x":3,"y":0},{"x":0,"y":1},{"x":4,"y":3}],[{"x":0,"y":0},{"x":2,"y":1}]],[{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0},{"x":0,"y":0}]]
+Shrunk 48 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+    338|     let checked = 0;
+    339|     for (const m of SIZES) {
+    340|       fc.assert(
+       |          ^
+    341|         fc.property(operandIn(m), operandIn(m), fc.array(point(m), { m…
+    342|           const points = qs.filter((q) => clear([...a, ...b], q));
+
+Caused by: AssertionError: expected { Object (ok, code, ...) } to deeply equal { ok: false, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_DEGENERATE",
+-   "detail": "empty",
++   "code": "E_INVARIANT",
++   "detail": "cutRegion: the kept boundary does not close",
+    "ok": false,
+-   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:348:36
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:340:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > one operand, two, five; one reader, several > several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:2:4:2:6:4:6:6:4:5:6:6:5:7:7:7:7:7", endOnFailure: true }
+Counterexample: [[[[{"x":0,"y":0},{"x":-1,"y":-1},{"x":1,"y":0},{"x":0,"y":-1}],[{"x":0,"y":0},{"x":0,"y":0}]]],"boundary"]
+Shrunk 18 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+    389|   it('several readers in one call get what one call each gives, at k =…
+    390|     for (const k of [1, 2, 5]) {
+    391|       fc.assert(
+       |          ^
+    392|         fc.property(fc.constantFrom(...SIZES).chain((m) => fc.array(op…
+    393|           const readers: WindingReader[] = [either, both, ...ops.map((…
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:395:26
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > one operand, two, five; one reader, several > five rings read as tiles — each side the first ring’s that holds it — add up to their union exactly, and each reader is given its operand
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:4:3:2:2:3:2:3:3:8:7:6:6:6:21:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":0,"y":0}],[{"x":0,"y":0},{"x":0,"y":0}],[{"x":0,"y":0},{"x":0,"y":0}],[{"x":3,"y":0},{"x":0,"y":0},{"x":21,"y":22},{"x":-8,"y":-12}],[{"x":0,"y":0},{"x":0,"y":0}]]]
+Shrunk 37 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:406:8
+    404|
+    405|   it('five rings read as tiles — each side the first ring’s that holds…
+    406|     fc.assert(
+       |        ^
+    407|       fc.property(fc.constantFrom(25, 400, 30_000).chain((m) => fc.arr…
+    408|         const ops = rings.map((r) => [r]);
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:411:22
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:406:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the engine’s own checks: a failed one is E_INVARIANT with its text, passed on and never thrown > each, through every operation
+AssertionError: booleans: expected { Object (ok, code, ...) } to not match object { code: 'E_INVARIANT' }
+
+Compared values have no visual difference.
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:198:33
+    196|       for (const [name, run] of each) {
+    197|         seam.fail = null;
+    198|         expect(run(), name).not.toMatchObject({ code: 'E_INVARIANT' });
+       |                                 ^
+    199|         seam.fail = text;
+    200|         expect(run(), `${name}: ${text}`).toEqual({ ok: false, code: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > a river body (site water/polygons.ts slowRings): relief-3000-23 buffer
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > the wall's repair on the 40 m band (layout enceinte/rungs.ts reoffset), the line grown: relief-3000-39 buffer
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > a setback line (layout enceinte/strips.ts lines): relief-3000-5 buffer
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > a corridor (layout enceinte/strips.ts corridorRings): relief-3000-33 buffer
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ test/arr/booleans-buffers/regions.test.ts:254:24
+    252|       const parts = bufferParts(chains, c.halfWidthCm, c.joins, c.ends…
+    253|       expect(r).toEqual(given([parts.ok ? parts.value : []], (w) => w[…
+    254|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                        ^
+    255|       if (typeof c.halfWidthCm === 'number') {
+    256|         // on no side farther than the half-width, the caps' and joins…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-253 union
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > S6's perimeter (layout districts/perimeter.ts overlayRing): integrated-476 union
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ test/arr/booleans-buffers/regions.test.ts:268:24
+    266|       expect([c.op, c.fill]).toEqual(['union', 'nonzero']);
+    267|       expect(r).toEqual(given([a, b], (w) => w[0] !== 0 || w[1] !== 0)…
+    268|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                        ^
+    269|       if (c.town.startsWith('integrated')) perimeterAt50m(r.value, a[0…
+    270|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > the wall’s repair in its five steps on that line (rungs.ts reoffset): one ring, no point of it far from the line
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ ringsOf test/arr/booleans-buffers/regions.test.ts:281:24
+    279|     const line = points(c.a[0]);
+    280|     const ringsOf = (r: ReturnType<typeof booleans>): Ring[] => {
+    281|       if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                        ^
+    282|       return r.value;
+    283|     };
+ ❯ rim test/arr/booleans-buffers/regions.test.ts:284:53
+ ❯ test/arr/booleans-buffers/regions.test.ts:286:55
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/35]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > real inputs of the callers > S6’s perimeter at relief-60 seed 183 (Q222): the ring 50 m from the boundary at every vertex
+Error: refused: E_INVARIANT cutRegion: the kept boundary does not close
+ ❯ test/arr/booleans-buffers/regions.test.ts:300:22
+    298|     expect([boundary.length, curve.length, FIX.offsetCm]).toEqual([355…
+    299|     const r = booleans('union', [boundary], [curve], 'nonzero');
+    300|     if (!r.ok) throw new Error(`refused: ${r.code} ${r.detail}`);
+       |                      ^
+    301|     expect(r.warnings).toEqual([]);
+    302|     expect(regionProblems(r.value)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/35]⎯
+
+
+ Test Files  5 failed | 1 passed (6)
+      Tests  35 failed | 82 passed (117)
+   Start at  17:59:12
+   Duration  6.31s (tests 60%, transform 28%, import 9%, setup 2%)
+
+  Transform  |kernel| transforming modules took 3.50s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

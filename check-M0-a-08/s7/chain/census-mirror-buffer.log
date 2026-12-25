@@ -1,0 +1,1 @@
+buffer {"ok":9884,"skipped":0,"refused":{"E_DEGENERATE":116},"crashes":0,"hangs":0,"invalid":0,"notes":{},"oracle":{"unattracted":10000,"attracted":0,"refused":0,"guard":{"min":100000,"met":false,"projectedNightly":1000000}}}

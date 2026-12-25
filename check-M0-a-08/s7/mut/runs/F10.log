@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 2 failed) 3310ms
+   ❯ our engine’s own faults, no oracle needed (hardening round S7) (3)
+     × the setup’s refusal — insertChain would not lay the case’s face — is counted as the setup’s, and is no failure 17ms
+   ❯ the agreement runs replay from their seed and cap refusals per size (L18’s test half; Q97) (5)
+     × a setup refusal logged for a register carries the harness’s seed (PLAT_REFUSALS_OUT) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > our engine’s own faults, no oracle needed (hardening round S7) > the setup’s refusal — insertChain would not lay the case’s face — is counted as the setup’s, and is no failure
+AssertionError: expected { seed: 7, …(12) } to match object { setup: { E_INVARIANT: 1 }, …(3) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "failures": [],
+    "invalid": [],
+    "settled": {},
+-   "setup": {
+-     "E_INVARIANT": 1,
+-   },
++   "setup": {},
+  }
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:392:15
+    390|     const h = newHarness(7);
+    391|     expect(judgeOffset(h, { rings: [SQUARE], dists: [100], source: 'fa…
+    392|     expect(h).toMatchObject({ setup: { E_INVARIANT: 1 }, settled: {}, …
+       |               ^
+    393|     expect(h.report.line('offsetFace').draws).toBe(0);
+    394|     // another refusal of the insertion settles the case: the draw is …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > the agreement runs replay from their seed and cap refusals per size (L18’s test half; Q97) > a setup refusal logged for a register carries the harness’s seed (PLAT_REFUSALS_OUT)
+Error: ENOENT: no such file or directory, open '/tmp/a08-s7-HIRGLa/refused.jsonl'
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:698:22
+    696|     try {
+    697|       judgeOffset(newHarness(1595), { rings: [SQUARE], dists: [100], s…
+    698|       const logged = readFileSync(file, 'utf8').trim().split('\n').map…
+       |                      ^
+    699|       expect(logged).toEqual([{ op: 'offsetFace', source: 'fam', code:…
+    700|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 38 passed (40)
+   Start at  15:42:12
+   Duration  6.24s (tests 55%, transform 38%, import 7%, setup 1%)
+
+  Transform  |testkit| transforming modules took 2.30s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

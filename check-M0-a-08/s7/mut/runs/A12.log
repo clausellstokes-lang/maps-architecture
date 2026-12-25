@@ -1,0 +1,100 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 2891ms
+   ❯ the result is cutRegion’s to the byte, over the operands the definition names (3)
+     × buffer, every join and end: the nonzero union of all its parts 47ms
+ ❯ |kernel| test/arr/booleans-buffers/buffer.test.ts (28 tests | 1 failed) 238ms
+   ❯ buffer: the empty result (§3.11) (2)
+     × a buffer thinner than the attraction distance is a ring: 3 cm to each side of a chain (hardening round S7) 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/buffer.test.ts > buffer: the empty result (§3.11) > a buffer thinner than the attraction distance is a ring: 3 cm to each side of a chain (hardening round S7)
+AssertionError: expected { ok: false, …(3) } to match object { ok: true, warnings: [] }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+    "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/buffer.test.ts:235:15
+    233|     const chain = [pt(-3825, -6840), pt(-3800, -6890), pt(-7297, -4449…
+    234|     const r = buffer([chain], 3, 'square', 'round');
+    235|     expect(r).toMatchObject({ ok: true, warnings: [] });
+       |               ^
+    236|     expect(rings(r).every(simpleRing)).toBe(true);
+    237|     expect(maxDistFromChain(rings(r), chain)).toBeLessThanOrEqual(3 * …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > the result is cutRegion’s to the byte, over the operands the definition names > buffer, every join and end: the nonzero union of all its parts
+Error: Property failed after 24 tests
+{ seed: 20261225, path: "23:0:1:0:0:1:1:1:1:2:1:1:1:1:1:1:1:1:1:1:1:1:2:3:3", endOnFailure: true }
+Counterexample: [[[{"x":0,"y":0},{"x":0,"y":-1}]],1,"round","round"]
+Shrunk 24 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/regions.test.ts:144:8
+
+
+Caused by: AssertionError: expected { ok: false, …(3) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": [
+-     [
+-       {
+-         "x": -1,
+-         "y": -1,
+-       },
+-       {
+-         "x": 1,
+-         "y": -1,
+-       },
+-       {
+-         "x": 1,
+-         "y": 0,
+-       },
+-       {
+-         "x": -1,
+-         "y": 0,
+-       },
+-     ],
+-   ],
++   "code": "E_DEGENERATE",
++   "detail": "empty",
++   "ok": false,
+    "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:148:48
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/regions.test.ts:144:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 115 passed (117)
+   Start at  17:58:57
+   Duration  5.36s (tests 70%, transform 20%, import 8%, setup 1%)
+

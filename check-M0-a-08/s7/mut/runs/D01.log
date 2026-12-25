@@ -1,0 +1,63 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 2 failed) 3775ms
+   ❯ a segment meets the cell of the points that round to its centre (2)
+     × every segment and every centre of a 7 × 7 box: the exact fractions’ answer, corners and their owners among them 11ms
+   ❯ one operand, two, five; one reader, several (2)
+     × several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules 856ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > a segment meets the cell of the points that round to its centre > every segment and every centre of a 7 × 7 box: the exact fractions’ answer, corners and their owners among them
+Error: (-3, -3)–(-2, 2) and (-3, 0): expected false
+ ❯ test/arr/booleans-buffers/onepass.test.ts:140:71
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > one operand, two, five; one reader, several > several readers in one call get what one call each gives, at k = 1, 2 and 5, under both rules
+Error: Property failed after 66 tests
+{ seed: 20261225, path: "65:3:8:12:12:12:12:12:1:5:5:5:5:5:5:5:5:5:0:0:0:0:0:0:4:3:2:2:2:3:0:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[[[{"x":1,"y":1},{"x":1,"y":0},{"x":0,"y":0}],[{"x":0,"y":0},{"x":0,"y":0}]],[[{"x":0,"y":0},{"x":0,"y":0}]],[[{"x":1,"y":0},{"x":0,"y":0},{"x":0,"y":1}]],[[{"x":0,"y":0},{"x":0,"y":0}]],[[{"x":0,"y":0},{"x":0,"y":0}]]],"boundary"]
+Shrunk 40 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+    389|   it('several readers in one call get what one call each gives, at k =…
+    390|     for (const k of [1, 2, 5]) {
+    391|       fc.assert(
+       |          ^
+    392|         fc.property(fc.constantFrom(...SIZES).chain((m) => fc.array(op…
+    393|           const readers: WindingReader[] = [either, both, ...ops.map((…
+
+Caused by: AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:395:26
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/booleans-buffers/onepass.test.ts:391:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 115 passed (117)
+   Start at  17:59:20
+   Duration  6.93s (tests 69%, transform 21%, import 8%, setup 1%)
+

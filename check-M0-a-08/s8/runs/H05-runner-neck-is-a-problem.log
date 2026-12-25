@@ -1,0 +1,73 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+ ❯ |testkit| test/runner/primitives.test.ts (34 tests | 2 failed) 10413ms
+   ❯ B-FUZZ over every kernel primitive (§13.1) (34)
+     × a neck is noted once a case and oracle, by its oracle, and fails no case: buffer, tileRings (both rings hold one), and one no plant makes 39ms
+     × A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed 125ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > a neck is noted once a case and oracle, by its oracle, and fails no case: buffer, tileRings (both rings hold one), and one no plant makes
+AssertionError: buffer: expected { primitive: 'buffer', …(19) } to match object { ok: 5, invalid: +0, …(2) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "invalid": 0,
+-   "notes": {
+-     "neck clipper2": 5,
+-     "neck polygon-clipping": 5,
+-   },
++   "invalid": 5,
++   "notes": {},
+    "ok": 5,
+    "oracle": {
+      "unattracted": 5,
+    },
+  }
+
+ ❯ test/runner/primitives.test.ts:131:56
+    129|     for (const [name, input, plant] of [['buffer', strip, cutStrip], […
+    130|       expect(runFuzz(on(name, input, {}), 5), name).toMatchObject({ ok…
+    131|       expect(runFuzz(on(name, input, plant), 5), name).toMatchObject({…
+       |                                                        ^
+    132|     }
+    133|     // the xor of necks.json: the engine's own result, a neck against …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed
+AssertionError: expected {} to deeply equal { 'neck clipper2': 1, …(1) }
+
+- Expected
++ Received
+
+- {
+-   "neck clipper2": 1,
+-   "neck polygon-clipping": 1,
+- }
++ {}
+
+ ❯ test/runner/primitives.test.ts:145:24
+    143|       const run = (necks: number): FuzzReport => runFuzz(on('buffer', …
+    144|       const [at, above] = [run(cap), run(cap + 1)];
+    145|       expect(at.notes).toEqual({ 'neck clipper2': cap, 'neck polygon-c…
+       |                        ^
+    146|       expect(() => { necksWithinCap(at); }).not.toThrow();
+    147|       expect(() => { necksWithinCap(above); }).toThrow(`necks against …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 78 passed (80)
+   Start at  18:36:13
+   Duration  18.88s (tests 66%, transform 28%, import 5%)
+
+  Transform  |testkit| transforming modules took 12.71s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

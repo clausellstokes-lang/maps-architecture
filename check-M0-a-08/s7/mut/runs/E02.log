@@ -1,0 +1,230 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/tileRings.test.ts (11 tests | 7 failed) 95ms
+   ❯ tileRings (§3.4 the seed clip) (11)
+     × a ring the earlier rings cover has no piece 14ms
+     × a ring the earlier rings cut in two has two pieces, each simple and counter-clockwise; the joints share their vertices 3ms
+     × an earlier ring wholly inside a later one: E_DEGENERATE overlap, naming the later ring and a vertex of the hole 2ms
+     × a rotated T: the bar, then the stem crossing its lower side — every crossing vertex a vertex of both pieces 3ms
+     × 2 rings and 40: the same rule at every number of rings, each side the first ring’s that holds it 4ms
+     × nothing is drawn together: a gap of 10 cm stays between two rings, and a strip of 3 cm is a piece 6ms
+     × random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a ring the earlier rings cover has no piece
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/arr/bands/tileRings.test.ts:29:18
+     27|   it('a ring the earlier rings cover has no piece', () => {
+     28|     const r = tileRings([rect(0, 0, 3000, 2000), rect(500, 0, 1500, 20…
+     29|     expect(r.ok).toBe(true);
+       |                  ^
+     30|     if (!r.ok) return;
+     31|     expect(r.value.map((ps) => ps.length)).toEqual([1, 0, 0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a ring the earlier rings cut in two has two pieces, each simple and counter-clockwise; the joints share their vertices
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/arr/bands/tileRings.test.ts:42:27
+     40|     if (!r.ok) return;
+     41|     const [c, pieces] = r.value;
+     42|     expect(pieces.length).toBe(2);
+       |                           ^
+     43|     for (const q of pieces) {
+     44|       expect(area2(q) > 0n).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > an earlier ring wholly inside a later one: E_DEGENERATE overlap, naming the later ring and a vertex of the hole
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/arr/bands/tileRings.test.ts:73:18
+     71|   it('an earlier ring wholly inside a later one: E_DEGENERATE overlap,…
+     72|     const r = tileRings([rect(1000, 700, 1400, 1100), rect(0, 0, 3000,…
+     73|     expect(r.ok).toBe(false);
+       |                  ^
+     74|     if (r.ok) return;
+     75|     expect(r.code).toBe('E_DEGENERATE');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a rotated T: the bar, then the stem crossing its lower side — every crossing vertex a vertex of both pieces
+AssertionError: expected 4 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ test/arr/bands/tileRings.test.ts:106:29
+    104|       // the stem's piece ends on the bar's lower side: its two vertic…
+    105|       const shared = [...sv].filter((x) => bv.has(x));
+    106|       expect(shared.length).toBe(2);
+       |                             ^
+    107|       // the pieces tile: no overlap, their areas sum to the union's (…
+    108|       const lower = Number(area2(s[0])) / 2;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > 2 rings and 40: the same rule at every number of rings, each side the first ring’s that holds it
+AssertionError: expected [ 198000n, 240000n ] to deeply equal [ 240000n, 198000n ]
+
+- Expected
++ Received
+
+  [
+-   240000n,
+    198000n,
++   240000n,
+  ]
+
+ ❯ test/arr/bands/tileRings.test.ts:138:48
+    136|       expect(r.value.map((ps) => ps.length)).toEqual(rs.map(() => 1));
+    137|       const grid = compress(rs);
+    138|       expect(r.value.map((ps) => area2Of(ps))).toEqual(rs.map((_, i) =…
+       |                                                ^
+    139|       expect(r.value[0][0]).toHaveLength(6); // the first ring whole, …
+    140|       expect(r.value[n - 1][0]).toHaveLength(6); // the last less its …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > nothing is drawn together: a gap of 10 cm stays between two rings, and a strip of 3 cm is a piece
+AssertionError: expected { ok: true, value: [ [], …(2) ], …(1) } to deeply equal { ok: true, …(2) }
+
+- Expected
++ Received
+
+@@ -1,28 +1,9 @@
+  {
+    "ok": true,
+    "value": [
+-     [
+-       [
+-         {
+-           "x": 0,
+-           "y": 0,
+-         },
+-         {
+-           "x": 1000,
+-           "y": 0,
+-         },
+-         {
+-           "x": 1000,
+-           "y": 1000,
+-         },
+-         {
+-           "x": 0,
+-           "y": 1000,
+-         },
+-       ],
+-     ],
++     [],
+      [
+        [
+          {
+            "x": 1010,
+            "y": 0,
+@@ -41,10 +22,14 @@
+          },
+        ],
+      ],
+      [
+        [
++         {
++           "x": 0,
++           "y": 0,
++         },
+          {
+            "x": 1000,
+            "y": 0,
+          },
+          {
+@@ -55,10 +40,14 @@
+            "x": 1003,
+            "y": 1000,
+          },
+          {
+            "x": 1000,
++           "y": 1000,
++         },
++         {
++           "x": 0,
+            "y": 1000,
+          },
+        ],
+      ],
+    ],
+
+ ❯ test/arr/bands/tileRings.test.ts:145:100
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > random rectangles: each ring’s pieces are it less every earlier ring, exactly; the pieces never overlap
+Error: Property failed after 1 tests
+{ seed: 20261225, path: "0:1:3:1:1:3:2:6:2:2:6:1:2:2:5:1:1:4:2:3:1:3:1:2:2:2:2:0:1:1", endOnFailure: true }
+Counterexample: [[[0,0,1,1],[0,0,1,1]]]
+Shrunk 29 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/bands/tileRings.test.ts:156:8
+    154|   it('random rectangles: each ring’s pieces are it less every earlier …
+    155|     const box = fc.tuple(fc.integer({ min: 0, max: 20 }), fc.integer({…
+    156|     fc.assert(
+       |        ^
+    157|       fc.property(fc.array(box, { minLength: 1, maxLength: 5 }), (boxe…
+    158|         const rs = boxes.map(([x, y, w, h]) => [x * 100, y * 100, (x +…
+
+Caused by: AssertionError: expected 0n to be 20000n // Object.is equality
+
+- Expected
++ Received
+
+- 20000n
++ 0n
+
+ ❯ test/arr/bands/tileRings.test.ts:178:23
+ ❯ test/arr/bands/tileRings.test.ts:172:17
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 4 passed (11)
+   Start at  15:40:04
+   Duration  1.87s (transform 78%, import 13%, tests 6%, setup 2%, worker 1%)
+

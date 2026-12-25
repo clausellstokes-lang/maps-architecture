@@ -1,0 +1,36 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/one-engine.test.ts (4 tests | 1 failed) 2864ms
+   ❯ one region engine: the scratch overlay and the choice between two are gone (4)
+     × no source of packages/*/src or bench/src holds a deleted name or names an engine 2633ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/one-engine.test.ts > one region engine: the scratch overlay and the choice between two are gone > no source of packages/*/src or bench/src holds a deleted name or names an engine
+AssertionError: expected [ { …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "faults": [
++       "by: 'exact'",
++     ],
++     "file": "packages/layout/src/enceinte/rungs.ts",
++   },
++ ]
+
+ ❯ test/arr/booleans-buffers/one-engine.test.ts:53:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  15:37:27
+   Duration  3.50s (tests 86%, import 10%, transform 3%, setup 1%)
+

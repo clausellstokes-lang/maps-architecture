@@ -1,0 +1,132 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |kernel| test/arr/bands/band.test.ts (4 tests) 310ms
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > kerb, corridorUnion and bandUnion on random street networks: 0 crashes, 0 invalid outputs
+REFUSAL bandUnion insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE displaced part 1: displaced (4, 2226) -> (29, 2226) 25 cm onto a vertex it made INPUT [{"a":13534,"b":5271,"hw":459,"knots":null,"ends":"square"},{"a":12623,"b":38,"hw":25,"knots":[400,452],"ends":"square"},{"a":15325,"b":22,"hw":29,"knots":[205,195],"ends":"square"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 6: no-route from (1679, 4000) INPUT [{"a":10321,"b":14081,"hw":241,"knots":[563,112],"ends":"round"},{"a":11844,"b":7971,"hw":552,"knots":[40,64],"ends":"round"},{"a":10296,"b":30,"hw":313,"knots":[317,105],"ends":"round"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 6: no-route from (1679, 4000) INPUT [{"a":10321,"b":14081,"hw":241,"knots":[563,112],"ends":"round"},{"a":11844,"b":7971,"hw":552,"knots":[40,64],"ends":"round"},{"a":10296,"b":30,"hw":313,"knots":[317,105],"ends":"round"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 1: no-route from (3, 1693) INPUT [{"a":14112,"b":31,"hw":20,"knots":null,"ends":"square"},{"a":9255,"b":9289,"hw":15,"knots":[171,366],"ends":"round"},{"a":1755,"b":14113,"hw":306,"knots":[69,134],"ends":"round"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 1: no-route from (3, 1693) INPUT [{"a":14112,"b":31,"hw":20,"knots":null,"ends":"square"},{"a":9255,"b":9289,"hw":15,"knots":[171,366],"ends":"round"},{"a":1755,"b":14113,"hw":306,"knots":[69,134],"ends":"round"}]
+REFUSAL corridorUnion insertChain E_INVARIANT insert: no route from (3288, 3957) to (4000, 4000) keeps clearance (§3.10) within the fidelity bound (N-43); class E (no CAUSE replays E_INVARIANT insert: no route from (3288, 3957) to (4000, 4000) keeps cle INPUT [{"a":12241,"b":8013,"hw":18,"knots":null,"ends":"square"},{"a":7598,"b":8026,"hw":10,"knots":[207,275],"ends":"round"},{"a":1642,"b":8694,"hw":112,"knots":[292,58],"ends":"round"}]
+REFUSAL bandUnion insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE displaced part 0: displaced (3978, 3432) -> (3953, 3432) 25 cm onto a vertex it made INPUT [{"a":1074,"b":7967,"hw":598,"knots":null,"ends":"round"},{"a":2659,"b":4812,"hw":15,"knots":[495,10],"ends":"round"},{"a":4546,"b":8027,"hw":17,"knots":[506,429],"ends":"round"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE merged part 5: merged (3980, 1647) into (3995, 1450) 197.57 cm INPUT [{"a":5387,"b":8180,"hw":27,"knots":[309,36],"ends":"round"},{"a":8489,"b":2077,"hw":442,"knots":[508,178],"ends":"square"},{"a":5475,"b":14857,"hw":447,"knots":[198,182],"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a kept face of the dry-run holds a point of a part deeper than an insertion moves a boundary point (N-45) CAUSE merged part 5: merged (3980, 1647) into (3995, 1450) 197.57 cm INPUT [{"a":5387,"b":8180,"hw":27,"knots":[309,36],"ends":"round"},{"a":8489,"b":2077,"hw":442,"knots":[508,178],"ends":"square"},{"a":5475,"b":14857,"hw":447,"knots":[198,182],"ends":"square"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 5: no-route from (3781, 3989) INPUT [{"a":12196,"b":7982,"hw":234,"knots":[187,33],"ends":"round"},{"a":2472,"b":8004,"hw":4,"knots":[409,196],"ends":"round"},{"a":2337,"b":7978,"hw":268,"knots":[255,61],"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 5: no-route from (3781, 3989) INPUT [{"a":12196,"b":7982,"hw":234,"knots":[187,33],"ends":"round"},{"a":2472,"b":8004,"hw":4,"knots":[409,196],"ends":"round"},{"a":2337,"b":7978,"hw":268,"knots":[255,61],"ends":"square"}]
+B-FUZZ bands: 10000 networks, 9995 committed; refusals per operation {"kerb":{"insertChain":4,"own":0},"corridorUnion":{"insertChain":5,"own":0},"bandUnion":{"insertChain":2,"own":0}} (insertChain's counted against its measured cap; own capped at 1); by cause {"bandUnion":{"displaced":2},"kerb":{"no-route":3,"merged":1},"corridorUnion":{"no-route":3,"replays":1,"merged":1}}; closings {"chord":0,"along":6,"pinned":0,"folded":0,"longestChordCm":0}
+
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > the widened family (notes row 13): bent chords, dead-end antennae and ring ways (islands: faces with holes) — 0 crashes, 0 invalid outputs
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 0: no-route from (20, 75) INPUT [{"kind":"bent","a":10906,"b":4,"x":406,"y":3598,"w":310,"h":839,"hw":5,"knots":[230,8],"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 0: no-route from (20, 75) INPUT [{"kind":"bent","a":10906,"b":4,"x":406,"y":3598,"w":310,"h":839,"hw":5,"knots":[230,8],"ends":"square"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 3: no-route from (994, 400) INPUT [{"kind":"bent","a":10558,"b":574,"x":1699,"y":3021,"w":1312,"h":675,"hw":24,"knots":null,"ends":"square"},{"kind":"bent","a":15999,"b":8719,"x":994,"y":400,"w":609,"h":300,"hw":18,"knots":[229,81],"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 3: no-route from (994, 400) INPUT [{"kind":"bent","a":10558,"b":574,"x":1699,"y":3021,"w":1312,"h":675,"hw":24,"knots":null,"ends":"square"},{"kind":"bent","a":15999,"b":8719,"x":994,"y":400,"w":609,"h":300,"hw":18,"knots":[229,81],"ends":"square"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 17: no-route from (2002, 1721) INPUT [{"kind":"ring","a":14106,"b":6381,"x":1797,"y":2924,"w":916,"h":776,"hw":19,"knots":null,"ends":"square"},{"kind":"bent","a":13070,"b":3563,"x":1178,"y":2400,"w":924,"h":1163,"hw":29,"knots":null,"ends":"square"},{"kind":"ring","a":13688,"b":6893,"x":1043,"y":1571,"w":1569,"h":362,"hw":150,"knots":[42,216],"ends":"round"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 17: no-route from (2002, 1721) INPUT [{"kind":"ring","a":14106,"b":6381,"x":1797,"y":2924,"w":916,"h":776,"hw":19,"knots":null,"ends":"square"},{"kind":"bent","a":13070,"b":3563,"x":1178,"y":2400,"w":924,"h":1163,"hw":29,"knots":null,"ends":"square"},{"kind":"ring","a":13688,"b":6893,"x":1043,"y":1571,"w":1569,"h":362,"hw":150,"knots":[42,216],"ends":"round"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 18: no-route from (1754, 305) INPUT [{"kind":"ring","a":13271,"b":166,"x":3255,"y":615,"w":445,"h":301,"hw":16,"knots":[296,87],"ends":"round"},{"kind":"bent","a":159,"b":12,"x":408,"y":2899,"w":1503,"h":1095,"hw":7,"knots":[106,17],"ends":"round"},{"kind":"bent","a":14689,"b":13,"x":1819,"y":442,"w":1211,"h":619,"hw":19,"knots":[300,14],"ends":"round"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 18: no-route from (1754, 305) INPUT [{"kind":"ring","a":13271,"b":166,"x":3255,"y":615,"w":445,"h":301,"hw":16,"knots":[296,87],"ends":"round"},{"kind":"bent","a":159,"b":12,"x":408,"y":2899,"w":1503,"h":1095,"hw":7,"knots":[106,17],"ends":"round"},{"kind":"bent","a":14689,"b":13,"x":1819,"y":442,"w":1211,"h":619,"hw":19,"knots":[300,14],"ends":"round"}]
+REFUSAL kerb insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 20: no-route from (2157, 2035) INPUT [{"kind":"bent","a":15838,"b":15930,"x":2548,"y":2243,"w":1251,"h":1447,"hw":26,"knots":null,"ends":"square"},{"kind":"ring","a":11743,"b":10097,"x":931,"y":1265,"w":1357,"h":1076,"hw":145,"knots":[25,54],"ends":"square"},{"kind":"dead","a":13211,"b":1800,"x":2436,"y":1018,"w":590,"h":604,"hw":211,"knots":null,"ends":"square"}]
+REFUSAL corridorUnion insertChain E_INVARIANT arr: a part edge no route laid crosses a face of F deeper than an insertion moves a boundary point (N-45) CAUSE no-route part 20: no-route from (2157, 2035) INPUT [{"kind":"bent","a":15838,"b":15930,"x":2548,"y":2243,"w":1251,"h":1447,"hw":26,"knots":null,"ends":"square"},{"kind":"ring","a":11743,"b":10097,"x":931,"y":1265,"w":1357,"h":1076,"hw":145,"knots":[25,54],"ends":"square"},{"kind":"dead","a":13211,"b":1800,"x":2436,"y":1018,"w":590,"h":604,"hw":211,"knots":null,"ends":"square"}]
+B-FUZZ bands (widened): 2000 networks, 1995 committed, 832 faces with a hole; refusals per operation {"kerb":{"insertChain":5,"own":0},"corridorUnion":{"insertChain":5,"own":0},"bandUnion":{"insertChain":0,"own":0}} (counted and logged, uncapped: the session's ruling, notes row 13 of round S14); by cause {"kerb":{"no-route":5},"corridorUnion":{"no-route":5}}; closings {"chord":0,"along":0,"pinned":0,"folded":1,"longestChordCm":0}
+
+stdout | test/arr/bands/bfuzz.test.ts > B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each > tileRings on random ring lists: every piece simple and counter-clockwise, or the overlap answer; no other refusal
+B-FUZZ tileRings: 10000 cases, 201 overlap results
+
+ ✓ |kernel| test/arr/bands/bfuzz.test.ts (3 tests) 507184ms
+   ✓ B-FUZZ (§13.1): the band operations on PLAT_FUZZ_RUNS random cases each (3)
+     ✓ kerb, corridorUnion and bandUnion on random street networks: 0 crashes, 0 invalid outputs 248540ms
+     ✓ the widened family (notes row 13): bent chords, dead-end antennae and ring ways (islands: faces with holes) — 0 crashes, 0 invalid outputs 257557ms
+     ✓ tileRings on random ring lists: every piece simple and counter-clockwise, or the overlap answer; no other refusal 1083ms
+ ✓ |kernel| test/arr/bands/cause.test.ts (5 tests) 66ms
+ ✓ |kernel| test/arr/bands/closedlist.test.ts (4 tests) 115ms
+ ❯ |kernel| test/arr/bands/closing.test.ts (8 tests | 2 failed) 2123ms
+   ❯ an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing (4)
+     ✓ seed 20261011 draw 1263: face 1 read faithfully, no closing (before: folded, its run vertex (1538, 3986) 260 cm inside way:1’s band); the read after the commit the same region 924ms
+     ✓ seed 1012 draw 3369: face 1 read faithfully, no closing (before: along to (2251, 3991)); the read after the commit within N-43’s bound of it 136ms
+     × fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it 251ms
+     ✓ fast-check’s shrunk counterexample of seed 1012: face 1 read faithfully, no closing (before: folded onto (3693, 3985)); every read after the commit the read before it 64ms
+   ❯ C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded (3)
+     ✓ seed 20261011 draw 1263, round S15’s face 1 outline: its end at (4000, 3931) is folded onto (2362, 3977), never closed along to (1538, 3986); B-FUZZ’s judge holds 556ms
+     ✓ seed 1012 draw 3369, round S15’s face 1 outline: its end at (2693, 3986) never closed along to (2251, 3991), which kerb(F) no longer holds after the op — pinned first, then folded; B-FUZZ’s judge holds 101ms
+     × seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds 46ms
+   ✓ a split never cuts a block of its face: one the insertion laid between two of them is left out (C-0422; B-SPLIT, N-52 (2)) (1)
+     ✓ seed 1012 draw 7964: face 1 keeps one block, no split between two blocks 40ms
+ ✓ |kernel| test/arr/bands/consolidated.test.ts (3 tests) 57ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/closing.test.ts > an along-run closing’s run vertex is a vertex kerb(F) holds after the commit (C-0421; B-CLOSE, N-57 (2)) — round S16: the faithful read leaves these four with no closing > fast-check’s shrunk counterexample of seed 20261011: face 1 read faithfully, no closing (before: along to (2546, 3998)); every read after the commit the read before it
+AssertionError: expected [ [ +0, [] ], [ 1, …(1) ], …(2) ] to deeply equal [ [ +0, [] ], [ 1, …(1) ], …(2) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      [],
+    ],
+    [
+      1,
+      [
+-       "35,0 4000,0 4000,3933 3948,3934 3898,3936 3796,3938 3746,3940 3644,3942 3593,3944 3543,3945 3492,3946 3441,3948 3391,3949 3340,3950 3289,3952 3239,3953 3188,3955 3137,3956 3087,3957 3036,3959 2985,3960 2935,3961 2884,3963 2782,3965 2732,3967 2630,3969 2580,3971 2543,3938 2515,3894 2487,3851 2460,3807 2404,3719 2376,3676 2292,3544 2264,3501 2237,3457 2181,3369 2153,3326 2069,3194 2042,3151 1958,3019 1930,2976 1846,2844 1819,2801 1707,2625 1679,2582 1623,2494 1596,2450 1568,2407 1484,2275 1456,2232 1428,2188 1401,2144 1373,2100 1345,2057 1261,1925 1233,1882 1205,1838 1178,1794 1150,1750 1122,1707 1038,1575 1010,1532 983,1488 927,1400 899,1357 787,1181 760,1138 676,1006 648,963 564,831 537,788 453,656 425,613 369,525 342,481 314,438 230,306 202,263 146,175 119,131 91,88",
++       "35,0 4000,0 4000,3933 3948,3934 3898,3936 3796,3938 3746,3940 3644,3942 3593,3944 3543,3945 3492,3946 3441,3948 3391,3949 3340,3950 3289,3952 3239,3953 3188,3955 3137,3956 3087,3957 3036,3959 2985,3960 2935,3961 2884,3963 2782,3965 2580,3971 2543,3938 2515,3894 2487,3851 2460,3807 2404,3719 2376,3676 2292,3544 2264,3501 2237,3457 2181,3369 2153,3326 2069,3194 2042,3151 1958,3019 1930,2976 1846,2844 1819,2801 1707,2625 1679,2582 1623,2494 1596,2450 1568,2407 1484,2275 1456,2232 1428,2188 1401,2144 1373,2100 1345,2057 1261,1925 1233,1882 1205,1838 1178,1794 1150,1750 1122,1707 1038,1575 1010,1532 983,1488 927,1400 899,1357 787,1181 760,1138 676,1006 648,963 564,831 537,788 453,656 425,613 369,525 342,481 314,438 230,306 202,263 146,175 119,131 91,88",
+      ],
+    ],
+    [
+      2,
+      [
+
+ ❯ test/arr/bands/closing.test.ts:134:26
+    132|     ]);
+    133|     faithfulNoClosing(r);
+    134|     expect([...r.after]).toEqual([...r.before]);
+       |                          ^
+    135|     expect(r.cu.blocks.length).toBe(2);
+    136|     expect(r.cu.wholeBand).toEqual([0, 3]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/closing.test.ts > C-0421’s mechanism on round S15’s outline planted (bandCore’s `pieces` seam): an along closing only to a run vertex kerb(F) holds after the op, else pinned first or folded > seed 20261011 draw 1109 (B-FUZZ’s family under round S16): face 0’s end at (15, 887) closed along to (0, 1631), a vertex kerb(F) holds after the op; B-FUZZ’s judge holds
+AssertionError: expected [] to match object [ { kind: 'along', face: +0, …(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "contact": {
+-       "x": 15,
+-       "y": 887,
+-     },
+-     "end": 0,
+-     "face": 0,
+-     "kind": "along",
+-     "piece": 0,
+-     "pin": {
+-       "x": 0,
+-       "y": 1631,
+-     },
+-     "tip": {
+-       "x": 41,
+-       "y": 887,
+-     },
+-   },
+- ]
++ []
+
+ ❯ test/arr/bands/closing.test.ts:225:22
+    223|     };
+    224|     const closings = bandClosings(p);
+    225|     expect(closings).toMatchObject([{ kind: 'along', face: 0, piece: 0…
+       |                      ^
+    226|     expect(closingsBeyond(closings, kerbOf)).toEqual([]);
+    227|     expect(normals(kerbOf(0) ?? []).join(' ')).toContain('0,1631');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 25 passed (27)
+   Start at  15:59:52
+   Duration  515.24s (tests 99%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/near/chunk-000.json

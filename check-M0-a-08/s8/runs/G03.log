@@ -1,0 +1,49 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s8/mutmirror
+
+ ❯ |testkit| test/runner/primitives.test.ts (34 tests | 1 failed) 12294ms
+   ❯ B-FUZZ over every kernel primitive (§13.1) (34)
+     × a neck is noted once a case and oracle, by its oracle, and fails no case: buffer, tileRings (both rings hold one), and one no plant makes 75ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > a neck is noted once a case and oracle, by its oracle, and fails no case: buffer, tileRings (both rings hold one), and one no plant makes
+AssertionError: tileRings: expected { primitive: 'tileRings', …(19) } to match object { ok: 5, invalid: +0, …(2) }
+(18 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "invalid": 0,
+-   "notes": {
+-     "neck clipper2": 5,
+-     "neck polygon-clipping": 5,
+-   },
++   "notes": {},
+    "ok": 5,
+    "oracle": {
+      "unattracted": 5,
+    },
+  }
+
+ ❯ test/runner/primitives.test.ts:131:56
+    129|     for (const [name, input, plant] of [['buffer', strip, cutStrip], […
+    130|       expect(runFuzz(on(name, input, {}), 5), name).toMatchObject({ ok…
+    131|       expect(runFuzz(on(name, input, plant), 5), name).toMatchObject({…
+       |                                                        ^
+    132|     }
+    133|     // the xor of necks.json: the engine's own result, a neck against …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 79 passed (80)
+   Start at  18:34:11
+   Duration  18.15s (tests 70%, transform 26%, import 5%)
+
+  Transform  |testkit| transforming modules took 11.43s · 26% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

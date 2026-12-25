@@ -1,0 +1,68 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |layout| test/infill/fabric/cells.test.ts (3 tests) 2274ms
+   ✓ S8 refuses an unreadable cut cell instead of standing in a constant (notes N-12) (3)
+     ✓ the shipped cells read as numbers: the same fixture runs 2195ms
+ ✓ |layout| test/infill/fabric/deep.test.ts (6 tests) 583ms
+   ✓ the deep test: 0.6 × the band’s plot depth (N-27, E12) (3)
+     ✓ chooses the treatment by the shares and the reach by the weights, cumulatively; a spine treatment is open 550ms
+ ✓ |layout| test/infill/fabric/continuation.test.ts (4 tests) 5952ms
+   ✓ step 10 through S8: a crossroads at an interior junction (notes N-6) (2)
+     ✓ collinear (B due north): the antenna’s cut continues across L at J — admitted, a lane ends at J 2257ms
+     ✓ 9° off the arrival (beyond 6°, inside 12° and 60°): refused continuation-angle, and the face is cut by a later rung 1800ms
+   ✓ step 10 never crosses a district-boundary edge (notes N-6, N-23 (a)) (2)
+     ✓ L bounds the district (its east half the second district’s): refused continuation-boundary 1034ms
+     ✓ L in no seam, but B — through J — the district’s seam: the end read on the interior spine L is refused continuation-boundary all the same 857ms
+ ✓ |layout| test/infill/fabric/fwork.test.ts (6 tests) 1864ms
+   ✓ F-WORK on cut.recursionDepth (C-0085) (4)
+     ✓ cuts fewer faces than the unlimited run, with every block still recorded 1554ms
+ ✓ |layout| test/infill/fabric/holedStars.test.ts (3 tests) 3589ms
+   ✓ a holed face whose plan is refused E_NOT_TWO_CROSSINGS ends its ladder (queue row Q92 (a)) (2)
+     ✓ the shipped cells: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 2481ms
+     ✓ the MFCG preset: ‘flatten’ and ‘far run’ are both met on faces with a hole; each such face ends cut, slit or, within rung (d)’s bound, a court; none stands unresolved, no district is refused 783ms
+   ✓ a face no foot of the slide can cut is cut by a planned cut ending square (round S9’s finding on this draw) (1)
+     ✓ star 281: every rung (c) foot is refused, none for its arrival; a cut of rung (a) or (b), squared, cuts the face 322ms
+ ✓ |layout| test/infill/fabric/ladder.test.ts (19 tests) 19ms
+ ✓ |layout| test/infill/fabric/holes.test.ts (8 tests) 1207ms
+   ✓ a deep block holding a hole: its spine never slits (N-52 (4), C-0288) (2)
+     ✓ over holed lands that stop as one deep block (two lengths, two depths, two holes, four seeds): ways agree with the blocks 1087ms
+ ✓ |layout| test/infill/fabric/batchDoor.test.ts (6 tests) 22490ms
+   ✓ S8’s district batches go through the runner’s batch door (queue row Q39, RL3) (5)
+     ✓ with a floor for `block` injected the row reads pass, counted once per committed district batch; the batches’ kernel work is charged under cut.kernelCalls 3581ms
+     ✓ with a floor no block meets every district is refused with the kernel’s code, nothing of it committed, and the row reads failed (M0-x-02’s note 32) 1231ms
+     ✓ the map is the one the façade gives: equal roots, lanes, blocks, portals and records; the door’s faces alone carry S8’s rank 1958ms
+     ✓ the base run: S8’s blocks carry S8’s rank and every committed district batch counts one evaluation of the row 14470ms
+   ✓ a district the door refuses leaves the shared width map as it was (notes N-19, on the door’s way) (1)
+     ✓ a door that runs the batch’s callback and then refuses: every width of the refused run gone, the entries and their order kept 1128ms
+ ✓ |layout| test/infill/fabric/mint.test.ts (7 tests) 12794ms
+   ✓ the run’s mint against a live list that already holds the run’s own identities (queue row Q70) (4)
+     ✓ the same run again beside its own entities (same lineages, same addresses): every entity takes a free dup, none reuses a lineage or an address 1199ms
+     ✓ a third time beside both earlier runs (the lineages of dup 0 and dup 1 both taken): every entity walks the dup chain on to a free one 2359ms
+     ✓ beside entities holding the run’s addresses under other lineages: every entity keeps its lineage and takes the free ~k address 1106ms
+   ✓ a run that takes a lane out again mints exactly what the whole-list mint gives (queue row Q70, NO-SHIFT) (1)
+     ✓ the needle wedge: a take-out then a re-mint at the same index; every identity, lane and block equal to the run whose every mint reads the whole live list 5938ms
+   ✓ the lifecycle stamp S8 writes is the model’s one builder’s (queue row Q87) (2)
+     ✓ at epoch 0: every lane, block and junction carries generatedLifecycle(0) 1216ms
+     ✓ at epoch 3: every lane, block and junction carries generatedLifecycle(3) 967ms
+ ✓ |layout| test/infill/fabric/partSeeds.test.ts (5 tests) 520ms
+   ✓ S8 on a face whose back lane cuts one child’s kerb in two (Q102) (1)
+     ✓ three seeds: one in each of the two parts, one in the other child; each strictly inside its own part and the block, outside the spine’s band, and every part of a child’s kerb inside the block holds exactly one 410ms
+ ✓ |layout| test/infill/fabric/needle.test.ts (15 tests) 6103ms
+   ✓ S8 refuses a cut whose child’s kerb is a needle, and goes on (queue row L20) (2)
+     ✓ no block S8 recorded has a kerb tip below 12° on the band of a lane S8 cut 316ms
+   ✓ a child whose kerb cannot be read refuses the cut, under its own cause (queue row Q199) (2)
+     ✓ the cut is refused ‘kerb-unread’, its lane, junctions and portals out of the arena; a later rung cuts the face, and the run commits what the fault-free one does 5710ms
+ ✓ |layout| test/infill/fabric/live-subset.test.ts (5 tests) 18668ms
+   ✓ S8 beside retired live entries: the subset mint lists each entry once (F1 of check M0-d-05a S2; J741) (5)
+     ✓ (P-a) beside its own entities marked retired: S8 commits, every lineage kept, every address the old one with ~1, equal to the whole-list mint 2428ms
+     ✓ (P-b) the same with each old address’s ~1 held under a foreign lineage: every address ~2, every lineage kept, equal to the whole-list mint 2295ms
+     ✓ (P-c) every one-record mint of those runs is handed no entry and no id twice, in the order of the first reach — the dup chain, then the ~k chain — and some are handed a retired entry 10313ms
+     ✓ (P-d) the further shapes: a retired entry holding the natural’s ~1, a dup-chain survivor holding the reached address’s ~1 — every address ~2, equal to the whole-list mint 3625ms
+
+ Test Files  12 passed (12)
+      Tests  87 passed (87)
+   Start at  17:17:46
+   Duration  37.27s (tests 73%, import 18%, transform 9%)
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-21.json

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/selfcheck-build-M0-a-08-fix-s8/plat
+
+ ❯ |testkit| test/runner/primitives.test.ts (34 tests | 1 failed) 8373ms
+   ❯ B-FUZZ over every kernel primitive (§13.1) (34)
+     × A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed 92ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (34)
+   Start at  18:15:21
+   Duration  12.98s (tests 65%, transform 29%, import 5%)
+
+  Transform  |testkit| transforming modules took 3.76s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/runner/primitives.test.ts:147:48
+    145|       expect(at.notes).toEqual({ 'neck clipper2': cap, 'neck polygon-c…
+    146|       expect(() => { necksWithinCap(at); }).not.toThrow();
+    147|       expect(() => { necksWithinCap(above); }).toThrow(`necks against …
+       |                                                ^
+    148|       // one oracle's alone is held too, the second as the first
+    149|       expect(() => { necksWithinCap({ ...above, notes: { 'neck polygon…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

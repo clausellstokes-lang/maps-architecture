@@ -1,0 +1,132 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/onepass.test.ts (24 tests | 1 failed) 3479ms
+   ❯ the exact pass on cases worked by hand (10)
+     × coordinates at the lattice’s edge: two triangles over the whole lattice, every vertex the exact one 24ms
+ ❯ |kernel| test/arr/booleans-buffers/booleans.test.ts (20 tests | 1 failed) 257ms
+   ❯ the empty result and the lattice door (§3.11) (3)
+     × a coordinate off the lattice is E_OUT_OF_RANGE, in either operand: a fraction, NaN, 2²³ 16ms
+ ❯ |kernel| test/arr/bands/tileRings.test.ts (11 tests | 1 failed) 120ms
+   ❯ tileRings (§3.4 the seed clip) (11)
+     × a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN, 2²³ 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/tileRings.test.ts > tileRings (§3.4 the seed clip) > a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN, 2²³
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_OUT_OF_RANGE",
+-   "detail": "x",
+-   "ok": false,
++   "ok": true,
++   "value": [
++     [
++       [
++         {
++           "x": 0,
++           "y": 0,
++         },
++         {
++           "x": 10,
++           "y": 0,
++         },
++         {
++           "x": 10,
++           "y": 10,
++         },
++         {
++           "x": 0,
++           "y": 10,
++         },
++       ],
++     ],
++     [],
++   ],
++   "warnings": [],
+  }
+
+ ❯ test/arr/bands/tileRings.test.ts:150:73
+    148|   it('a coordinate off the lattice is E_OUT_OF_RANGE: a fraction, NaN,…
+    149|     for (const [bad, axis] of [[P(0.5, 0), 'x'], [P(0, Number.NaN), 'y…
+    150|       expect(tileRings([rect(0, 0, 10, 10), [P(0, 0), bad, P(0, 10)]])…
+       |                                                                         ^
+    151|     }
+    152|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/booleans.test.ts > the empty result and the lattice door (§3.11) > a coordinate off the lattice is E_OUT_OF_RANGE, in either operand: a fraction, NaN, 2²³
+AssertionError: expected { ok: true, …(2) } to deeply equal { ok: false, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "code": "E_OUT_OF_RANGE",
+-   "detail": "x",
+-   "ok": false,
++   "ok": true,
++   "value": [
++     [
++       {
++         "x": 0,
++         "y": 0,
++       },
++       {
++         "x": 1.5,
++         "y": 0,
++       },
++       {
++         "x": 0,
++         "y": 10,
++       },
++     ],
++   ],
++   "warnings": [],
+  }
+
+ ❯ test/arr/booleans-buffers/booleans.test.ts:188:54
+    186|     for (const [bad, axis] of [[pt(1.5, 0), 'x'], [pt(Number.NaN, 0), …
+    187|       const ring = [[pt(0, 0), bad, pt(0, 10)]];
+    188|       expect(booleans('union', ring, [], 'nonzero')).toEqual({ ok: fal…
+       |                                                      ^
+    189|       expect(booleans('difference', [rect(0, 0, 10, 10)], ring, 'eveno…
+    190|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/onepass.test.ts > the exact pass on cases worked by hand > coordinates at the lattice’s edge: two triangles over the whole lattice, every vertex the exact one
+AssertionError: expected { ok: true, …(2) } to match object { ok: false, …(2) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "E_OUT_OF_RANGE",
+-   "detail": "x",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ test/arr/booleans-buffers/onepass.test.ts:244:70
+    242|     expect(meet).toHaveLength(1);
+    243|     expect(regionProblems(meet)).toEqual([]);
+    244|     expect(cutRegion([[R([0, 0], [EDGE + 1, 0], [0, 5])]], [first])).t…
+       |                                                                      ^
+    245|     expect(cutRegion([[a], [R([0, 0], [5, Number.NaN], [0, 5])]], [fir…
+    246|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  3 failed | 125 passed (128)
+   Start at  15:36:30
+   Duration  6.07s (tests 69%, transform 21%, import 9%, setup 2%)
+

@@ -1,0 +1,34 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/exactread.test.ts (6 tests | 1 failed) 822ms
+   ❯ LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed (6)
+     × (v) R-14: the engine refuses, two pieces crossing — exactRegion throws its text; the read refuses typed, never throws 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactread.test.ts > LINE 2: the exact read — X with its spine map and splits, writing nothing, refusing typed > (v) R-14: the engine refuses, two pieces crossing — exactRegion throws its text; the read refuses typed, never throws
+AssertionError: cutRegion: a face cycle that does not close: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ test/arr/bands/exactread.test.ts:167:63
+    165|     for (const detail of ENGINE_REFUSALS) {
+    166|       engine.refuse = { code: 'E_INVARIANT', detail };
+    167|       expect(() => exactRegion(c.value.rings, parts), detail).toThrow(…
+       |                                                               ^
+    168|       expect(readIn(b.p, 1, (o) => exactRead(o, f, b.ws)), detail).toE…
+    169|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  15:38:16
+   Duration  2.63s (transform 56%, tests 33%, import 9%, setup 1%)
+

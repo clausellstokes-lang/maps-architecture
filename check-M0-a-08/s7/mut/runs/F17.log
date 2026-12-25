@@ -1,0 +1,60 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 1 failed) 2937ms
+   ❯ faces touching at a point counted as one (C-0206 (8)) (2)
+     × joins faces that share a vertex or meet at a vertex inside an edge, and nothing else 14ms
+ ❯ |testkit| test/runner/primitives.test.ts (32 tests | 1 failed) 9579ms
+   ❯ B-FUZZ over every kernel primitive (§13.1) (32)
+     × the touch-merged face count (C-0206 (8)): faces sharing a vertex count once, holes never 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/runner/primitives.test.ts > B-FUZZ over every kernel primitive (§13.1) > the touch-merged face count (C-0206 (8)): faces sharing a vertex count once, holes never
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/runner/primitives.test.ts:98:76
+     96|     expect(fuzzTouchMergedFaces([])).toBe(0);
+     97|     // a vertex inside the other's edge is a touch too
+     98|     expect(fuzzTouchMergedFaces([t1, [P(50, 0), P(20, -60), P(80, -60)…
+       |                                                                            ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > faces touching at a point counted as one (C-0206 (8)) > joins faces that share a vertex or meet at a vertex inside an edge, and nothing else
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:214:113
+    212|   it('joins faces that share a vertex or meet at a vertex inside an ed…
+    213|     expect(touchMergedFaceCount([sq(0, 0, 1000), sq(1000, 1000, 1000)]…
+    214|     expect(touchMergedFaceCount([sq(0, 0, 1000), [pt(1000, 500), pt(15…
+       |                                                                                                                 ^
+    215|     expect(touchMergedFaceCount([sq(0, 0, 1000), sq(1001, 1001, 1000)]…
+    216|     expect(touchMergedFaceCount([sq(0, 0, 1000), sq(1000, 1000, 1000),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 101 passed (103)
+   Start at  15:42:52
+   Duration  18.52s (tests 67%, transform 28%, import 5%)
+
+  Transform  |testkit| transforming modules took 10.81s · 28% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

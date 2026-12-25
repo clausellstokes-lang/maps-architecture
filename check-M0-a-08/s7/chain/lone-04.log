@@ -1,0 +1,51 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ❯ |testkit| test/ladders/rungs-river.test.ts (9 tests | 1 failed) 1998ms
+   ✓ F-RIVER on S1’s RiverStrategy (5)
+     ✓ river/sink — a 3 m sink on the valley’s axis: carved deeper (rung 1, tier 2), within carveMaxCm, delivered full 399ms
+     ✓ river/ridge — a one-row ridge the hydrology cannot see: the carve plan fails past the second knot, re-traced from the last good knot (rung 2) 189ms
+     ✓ river/eastward — ground falling east: the course leaves the frame before the core; the inlet moved along its edge (rung 3, attempts 1 and 2) 99ms
+     ✓ work/hydro — hydro.cells floor 1: the hydrology one step coarser (R12-5’s cell), work_cut with the count 398ms
+     ✓ plain/river — the plain valley: no rung, no work_cut, the river whole at tier 0 119ms
+   ❯ F-WALL’s trace rungs on the registered EnceinteStrategy (3)
+     × wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds 272ms
+     ✓ wall/union-simplify — a bent slot whose walls the smoothing carries over each other, a gate on its wall: the re-offset loses the gate, the union-simplify holds 431ms
+     ✓ plain/trace — the square without a notch takes no rung 86ms
+   ✓ F-WORK on the kernel’s own counters (1)
+     ✓ work/kernel — a closed ring under a batch limit of 1: the typed E_WORK_LIMIT to the caller; under an ample limit none 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/ladders/rungs-river.test.ts > F-WALL’s trace rungs on the registered EnceinteStrategy > wall/reoffset — a 60 m notch whose walls the pull brings together: the re-offset rung holds
+AssertionError: expected { …(1) } to deeply equal { 'S3/S5a trace F-WALL reoffset': 1 }
+
+- Expected
++ Received
+
+  {
+-   "S3/S5a trace F-WALL reoffset": 1,
++   "S3/S5a trace F-WALL union_simplify": 1,
+  }
+
+ ❯ test/ladders/rungs-river.test.ts:92:44
+     90| describe('F-WALL’s trace rungs on the registered EnceinteStrategy', ()…
+     91|   it('wall/reoffset — a 60 m notch whose walls the pull brings togethe…
+     92|     expect(fixture('wall/reoffset').run()).toEqual({ 'S3/S5a trace F-W…
+       |                                            ^
+     93|   });
+     94|   it('wall/union-simplify — a bent slot whose walls the smoothing carr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  17:53:57
+   Duration  7.11s (transform 60%, tests 29%, import 10%)
+
+  Transform  |testkit| transforming modules took 4.20s · 60% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/lone-04.json

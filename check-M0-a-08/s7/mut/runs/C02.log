@@ -1,0 +1,75 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/bands/exactPlain.test.ts (9 tests | 2 failed) 4352ms
+   ❯ LINE 1: exactRegionOfRecord is the region of exactRegionOfRead(read, true) (3)
+     × THE PIN: 300 random faces, point for point 3309ms
+   ❯ LINE 1: the refusals and the small cases (6)
+     × no spine: the rings verbatim, straight-through vertices kept, holes after the outer ring; no ring: nothing 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: exactRegionOfRecord is the region of exactRegionOfRead(read, true) > THE PIN: 300 random faces, point for point
+Error: Property failed after 22 tests
+{ seed: 20261225, path: "21:1:0:2:2:1:1:1:1:1:1:1:1:1:1:1:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:4:0:2:0:2:0:0:23:13:16:0:6:2:2:0:13:13:0:29:1:0:0:0:0:0:0:0:1:1:8:2:2:2:2:3:2:2:6:4:2:5:2:2:2:2:7:4:2:3:3:2:8:3:2:4:2:2:2:9:5:2:2:4:2:2:2:12:3:2:2:13:12:3:2:3:2:13:2:2:2:2:2:2:2:2:2:2:2:2:2:3:2:2:2:2:2:3:3:2:3:3:3:3:3:3:0:0:0:0:0:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[{"kind":"bent","a":0,"b":0,"bends":[[300,300]],"w":200,"h":200,"of":0,"t":5,"hw":0.5,"knots":null,"ends":"round","widthless":true},{"kind":"bent","a":0,"b":0,"bends":[[300,300]],"w":200,"h":200,"of":0,"t":5,"hw":30,"knots":null,"ends":"round","widthless":true}],1,1]
+Shrunk 146 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2469:16
+ ❯ throwIfFailed ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2476:8
+ ❯ reportRunDetails ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2492:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2662:7
+ ❯ test/arr/bands/exactPlain.test.ts:182:8
+    180|     const seen = { empty: 0, holes: 0, several: 0, through: 0, reached…
+    181|     let nth = 0;
+    182|     fc.assert(
+       |        ^
+    183|       fc.property(fc.array(wayArb, { minLength: 2, maxLength: 7 }), fc…
+    184|         const net = build(ways);
+
+Caused by: AssertionError: face 0: {"rings":[[{"x":0,"y":0},{"x":4000,"y":0},{"x":4000,"y":4000},{"x":0,"y":4000},{"x":0,"y":0},{"x":300,"y":300}]],"spines":[],"through":[]}: expected 'ok 0 0,0 4000,0 4000,4000 0,4000 0,0 …' to be 'ok 0 0,0 4000,0 4000,4000 0,4000' // Object.is equality
+
+Expected: "ok 0 0,0 4000,0 4000,4000 0,4000"
+Received: "ok 0 0,0 4000,0 4000,4000 0,4000 0,0 300,300"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+ ❯ test/arr/bands/exactPlain.test.ts:188:21
+ ❯ Property.predicate ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1355:99
+ ❯ Property.run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:1324:24
+ ❯ propertyExecution ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2549:23
+ ❯ run ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2639:91
+ ❯ runIt ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2542:15
+ ❯ check ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2655:14
+ ❯ Module.assert ../../node_modules/.pnpm/fast-check@4.10.2/node_modules/fast-check/lib/fast-check.js:2660:14
+ ❯ test/arr/bands/exactPlain.test.ts:182:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |kernel| test/arr/bands/exactPlain.test.ts > LINE 1: the refusals and the small cases > no spine: the rings verbatim, straight-through vertices kept, holes after the outer ring; no ring: nothing
+AssertionError: no spine: {"rings":[[{"x":100,"y":0},{"x":100,"y":100},{"x":0,"y":100},{"x":0,"y":0},{"x":50,"y":0}],[{"x":60,"y":60},{"x":60,"y":40},{"x":40,"y":40},{"x":40,"y":60}]],"spines":[],"through":[]}: expected 'ok 0 0,0 50,0 100,0 100,100 0,100 | 4…' to be 'ok 0 0,0 100,0 100,100 0,100 | 40,40 …' // Object.is equality
+
+Expected: "ok 0 0,0 100,0 100,100 0,100 | 40,40 40,60 60,60 60,40"
+Received: "ok 0 0,0 50,0 100,0 100,100 0,100 | 40,40 40,60 60,60 60,40"
+
+ ❯ same test/arr/bands/exactPlain.test.ts:85:62
+     83|   const a = text(plain);
+     84|   const b = text(oracle.ok ? { ...oracle, value: oracle.value.region }…
+     85|   if (a !== b) expect(a, `${at}: ${JSON.stringify(record)}`).toBe(b);
+       |                                                              ^
+     86|   return plain;
+     87| }
+ ❯ test/arr/bands/exactPlain.test.ts:326:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 30 passed (32)
+   Start at  15:37:53
+   Duration  5.94s (tests 65%, transform 29%, import 5%, setup 1%)
+
+  Transform  |kernel| transforming modules took 3.56s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

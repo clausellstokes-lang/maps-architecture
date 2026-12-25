@@ -1,0 +1,37 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |kernel| test/arr/booleans-buffers/regions.test.ts (18 tests | 1 failed) 3155ms
+   ❯ one call of the engine an operation, and no insertion (3)
+     × no engine is chosen: four parameters each, and one more given is not read 17ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |kernel| test/arr/booleans-buffers/regions.test.ts > one call of the engine an operation, and no insertion > no engine is chosen: four parameters each, and one more given is not read
+AssertionError: expected [ 5, 4 ] to deeply equal [ 4, 4 ]
+
+- Expected
++ Received
+
+  [
+-   4,
++   5,
+    4,
+  ]
+
+ ❯ test/arr/booleans-buffers/regions.test.ts:108:46
+    106|
+    107|   it('no engine is chosen: four parameters each, and one more given is…
+    108|     expect([booleans.length, buffer.length]).toEqual([4, 4]);
+       |                                              ^
+    109|     const more = [{ by: 'overlay' }, { by: 'nonsense' }] as const;
+    110|     for (const opts of more) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 116 passed (117)
+   Start at  15:36:22
+   Duration  6.91s (tests 69%, transform 22%, import 8%, setup 1%)
+

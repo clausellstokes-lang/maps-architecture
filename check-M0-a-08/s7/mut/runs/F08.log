@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mutmirror
+
+ ❯ |testkit| test/kernel/arr-booleans-buffers/harness.test.ts (40 tests | 1 failed) 2790ms
+   ❯ our engine’s own faults, no oracle needed (hardening round S7) (3)
+     × a warning, a hole in no outer ring and a crossing are invalid; an edge under minEdge is not 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |testkit| test/kernel/arr-booleans-buffers/harness.test.ts > our engine’s own faults, no oracle needed (hardening round S7) > a warning, a hole in no outer ring and a crossing are invalid; an edge under minEdge is not
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "a warning where nothing is attracted",
+- ]
++ []
+
+ ❯ test/kernel/arr-booleans-buffers/harness.test.ts:374:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 41 passed (42)
+   Start at  15:41:57
+   Duration  5.58s (transform 55%, tests 35%, import 9%, setup 1%)
+
+  Transform  |testkit| transforming modules took 4.41s · 55% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

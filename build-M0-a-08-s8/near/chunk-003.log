@@ -1,0 +1,57 @@
+
+ RUN  v5.0.3 /home/user/maps-architecture/plat
+
+ ✓ |testkit| test/runner/constructive.test.ts (155 tests) 44666ms
+   ✓ every M0 case of the constructive set runs against the kernel and returns its stated outcome (C-0110) (136)
+     ✓ limit/cap-rebuild-threshold 39633ms
+     ✓ the run over the whole set counts the known findings apart, none stale, none pending 732ms
+ ✓ |testkit| test/runner/judges.test.ts (31 tests) 13382ms
+   ✓ splitFace: the children tile the PARENT (C-0240 (1); §13.1 integer area2 equality) (6)
+     ✓ the fuzz primitive: a child shrunk behind the split is invalid on every split, for the tiling 423ms
+   ✓ the whole-arena sweep after every writer (§13.1 "checked after every operation") (3)
+     ✓ corridorUnion: a write behind the commit (an edge pulled across the frame) is caught by the sweep 1540ms
+   ✓ a writer's typed result: a refusal must keep the arena, a mandatory chain is never refused for precision (6)
+     ✓ insertChain: a refusal returned after the batch committed (a refused batch that writes) is caught 319ms
+     ✓ corridorUnion: a refusal returned after the batch committed (a refused batch that writes) is caught 2652ms
+   ✓ the sampled determinism harnesses (M0-d-08, one input in 97) (2)
+     ✓ a renumbering divergence is caught on every sampled input 1658ms
+     ✓ a permutation divergence is caught on every sampled input 1581ms
+   ✓ the services' judges catch a planted wrong value (6)
+     ✓ offsetFace (offsetFace planted) 311ms
+     ✓ kerb (kerb planted) 1550ms
+     ✓ query (query planted) 354ms
+     ✓ encodeArena (encodeArena planted) 397ms
+ ✓ |testkit| test/runner/primitives.test.ts (34 tests) 12343ms
+   ✓ B-FUZZ over every kernel primitive (§13.1) (34)
+     ✓ insertChain: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 633ms
+     ✓ corridorUnion: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 2545ms
+     ✓ offsetFace: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 302ms
+     ✓ kerb: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 1176ms
+     ✓ encodeArena: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 360ms
+     ✓ buffer: 0 crashes, 0 hangs, 0 invalid outputs, bugs empty 333ms
+     ✓ insertChain: the sampled renumbering and permutation harnesses ran (M0-d-08), and remove ∘ insert is judged 1732ms
+     ✓ the work quantiles per counter (C-0091): n, p50 ≤ p99 ≤ p999 ≤ max, the unit count, the unit of M0.md §2.2 321ms
+     ✓ a run is a function of (family, index): twice the same report, and [first, first + n) a slice of a longer run 404ms
+     ✓ A RUN ONE NECK ABOVE THE CAP IS RED, one at the cap is not; the two oracles are not summed 2438ms
+ ✓ |testkit| test/runner/planted.test.ts (15 tests) 4730ms
+   ✓ a planted throw, a planted hang and a planted self-intersecting output are caught and counted (11)
+     ✓ a planted write behind the transaction (an edge pulled across the frame after the commit): caught by the sweep 473ms
+     ✓ remove ∘ insert is counted judged per level, every level shown, 0 included (N-1) 533ms
+     ✓ each service's judge catches its planted wrong output (a value the service never returns) 602ms
+   ✓ an edge under minEdge: lawful in a region the arrangement cuts, a fault in kerb’s inserted rings (§3.7; M0-a-08’s hardening round S7) (3)
+     ✓ a short edge planted in kerb’s result is caught; in offsetFace’s it is lawful 1461ms
+ ✓ |testkit| test/runner/deferred.test.ts (9 tests) 2026ms
+   ✓ the report's deferred counts equal M0-k-02's tags (C-0038) (5)
+     ✓ the counts report and its summary carry the same deferred counts 342ms
+   ✓ the summary names each ladder fixture whole and reports the oracle draw guard (the hardening round S1: N-12, N-13) (2)
+     ✓ §13.1's ≥ 10⁵ unattracted draws are reported per oracle primitive (met at this size, projected to 10⁶), never asserted 1070ms
+ ✓ |testkit| test/runner/ladders.test.ts (9 tests) 623ms
+   ✓ the kernel ladders’ coverage table (§13.1; C-0085, C-0109) (7)
+     ✓ names the two kernel ladders and nothing of the stage ladders 609ms
+
+ Test Files  6 passed (6)
+      Tests  253 passed (253)
+   Start at  18:17:27
+   Duration  87.34s (tests 90%, transform 5%, import 4%)
+
+JSON report written to /home/user/maps-scratch/waves/build-M0-a-08-s8/near/chunk-003.json

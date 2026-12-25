@@ -1,0 +1,35 @@
+
+ RUN  v5.0.3 /home/user/maps-scratch/waves/check-M0-a-08/s7/mirror
+
+ ✓ |layout| test/infill/planner/determinism.test.ts (12 tests) 231ms
+ ✓ |layout| test/infill/planner/ends.test.ts (22 tests) 243ms
+ ✓ |layout| test/infill/planner/faceset.test.ts (8 tests) 458ms
+ ✓ |layout| test/infill/planner/frame.test.ts (7 tests) 24ms
+ ✓ |layout| test/infill/planner/holed.test.ts (8 tests) 210ms
+ ✓ |layout| test/infill/planner/fillet.test.ts (9 tests) 433ms
+ ✓ |layout| test/infill/planner/sides.test.ts (15 tests) 89ms
+ ✓ |layout| test/infill/planner/tau.test.ts (15 tests) 295ms
+ ✓ |layout| test/infill/planner/start.test.ts (30 tests) 405ms
+ ✓ |layout| test/pipeline/base/handed.test.ts (1 test) 2468ms
+   ✓ S4 and every later stage read the slice S3's commit hands back (1)
+     ✓ the model holds the commit's slice, not the one the commit was given 2466ms
+ ✓ |layout| test/pipeline/base/guard.test.ts (2 tests) 4915ms
+   ✓ the base S6 refuses a run whose land S6 cannot claim (C-0264 (9)) (1)
+     ✓ flat fixture under the pre-fix claimable rule: one bug S6 E_INVARIANT naming land:0, W_LAND_UNCLAIMED once, no districts, S8 idle 2880ms
+   ✓ the base S6's soft check: land under S5's last boundary that S6 left unclaimed is counted (x-04 note 8; C-0443 (4)) (1)
+     ✓ flat fixture, the western half of the town left to land:0: S6 commits its districts, W_LAND_UNCLAIMED counts the L1 faces left under the boundary 2033ms
+ ✓ |layout| test/pipeline/base/door.test.ts (2 tests) 6584ms
+   ✓ the base's `onBatch` sees the runner's batch door as it sees the façade (Q39; M0-x-02 notes 31, 33) (2)
+     ✓ a batch through the door and one through the façade are listed once each, in order, with equal fields; a refused batch and one that wrote nothing read committed false by either way 4917ms
+     ✓ a declared batch (an ops list) reads the form declared through the door as through the façade 1660ms
+
+ Test Files  12 passed (12)
+      Tests  131 passed (131)
+   Start at  17:18:56
+   Duration  12.69s (tests 54%, transform 31%, import 13%, setup 1%)
+
+  Transform  |layout| transforming modules took 9.59s · 31% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+JSON report written to /home/user/maps-scratch/waves/check-M0-a-08/s7/chain/rel-23.json
