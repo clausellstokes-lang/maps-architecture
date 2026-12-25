@@ -582,7 +582,8 @@
     "check/M0-c-01-close-s7",
     "build/M0-c-02-fix-s8",
     "check/M0-c-02-close-s8"
-   ]
+   ],
+   "state": "done: M0-c-01 S7 and M0-c-02 S8 both PASS; wip/child-c02s8 @ 555181c60, joined on J3"
   },
   {
    "letter": "GE",
