@@ -26,7 +26,8 @@ import type { ArenaSpec } from '../step1-2/support.js';
 import { capPer1e4, countedRefusal, FUZZ_PARAMS, MEASURED_COUNT, MEASURED_PER_1E4, poissonCap, refusalCap } from './caps.js';
 import { FIDELITY_CM, fidelityProblems } from './fidelity.js';
 import { noSeat, seatsOf } from './noseat.js';
-import { allProblems, contentPrint, dissolvableProblems, edgeRows, framed, indexed, ins, liveEdges, pt, segDist, TIMEOUT, tx, wideArena } from './support.js';
+import { dissolvableProblems, ins } from './shapeOracle.js';
+import { allProblems, contentPrint, edgeRows, framed, indexed, liveEdges, pt, segDist, TIMEOUT, tx, wideArena } from './support.js';
 import { walkProblems } from './walk.js';
 
 // ---- the fixtures and helpers the readings share --------------------------------------------------------------------

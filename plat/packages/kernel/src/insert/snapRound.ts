@@ -176,14 +176,29 @@ function edgeCarries(p: Plat, h: HalfEdgeId, row: RoleRow): boolean {
   return false;
 }
 
-/** The chain's rows onto an edge pair at the batch's level — each once: never a duplicate, never an overwrite (§3.6). */
+/**
+ * The chain's rows onto an edge pair at the batch's level — each once: never a duplicate, never an overwrite (§3.6) —, and
+ * the pair into the chain's route with the entities that gained a row on it (`ChainCtx.route`).
+ */
 function addRows(ctx: ChainCtx, h: HalfEdgeId): void {
   const p = ctx.p;
+  const gained: string[] = [];
   for (const row of ctx.rows) {
     if (edgeCarries(p, h, row)) continue;
     const r = addRole(p, h, row, ctx.n);
     ctx.undo.push(() => removeRoleRow(p, r));
+    gained.push(row.entity);
   }
+  const route = ctx.route;
+  if (route === undefined) return;
+  const e = h >> 1;
+  const before = route.get(e);
+  if (before !== undefined && gained.length === 0) return;
+  route.set(e, new Set([...(before ?? []), ...gained]));
+  ctx.undo.push(() => {
+    if (before === undefined) route.delete(e);
+    else route.set(e, before);
+  });
 }
 
 /** Unlinks the outgoing half-edge x from the rotation at its origin (the inverse of `attach`). */

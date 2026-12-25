@@ -132,6 +132,13 @@ export interface ChainCtx {
   readonly cls: ChainClass;
   /** The edge rows every new and shared edge gains, at the batch's level. */
   readonly rows: readonly RoleRow[];
+  /**
+   * The chain's route as it stands (§2.2 rule 3's `shape` row, insertChain.ts `writeShapeRows`): the edge pairs this
+   * insertion laid or shared so far, each with the entities whose row it gained here — in at least one of the chain's
+   * roles, whatever it carried before. `addRows` enters a pair, `recordSplit` gives the other half of a split pair what
+   * the first half has; every entry has its inverse on `undo`. Unset in the hand-made contexts of the tests.
+   */
+  readonly route?: Map<number, ReadonlySet<string>>;
   /** The chain's own warnings (each also reported to the transaction as it happens). */
   readonly warnings: Warning[];
   readonly journal: ChainJournal;
@@ -791,7 +798,13 @@ export function recordSplit(ctx: ChainCtx, g: HalfEdgeId, v: VertexId): void {
   const pairs = ctx.tx.journal.pairs;
   const h = 2 * pairs[pairs.length - 1];
   check(p.halfEdges.origin[h] === v && p.halfEdges.origin[g ^ 1] === v, 'the journal names the split just made');
-  ctx.undo.push(() => unsplit(p, g, h, v));
+  // The route goes on over both halves, and what the edge had gained both have (`ChainCtx.route`).
+  const gained = ctx.route?.get(g >> 1);
+  if (gained !== undefined) ctx.route?.set(h >> 1, gained);
+  ctx.undo.push(() => {
+    ctx.route?.delete(h >> 1);
+    unsplit(p, g, h, v);
+  });
 }
 
 /** The inverse of splitThrough's writer (M0-a-04's `applySplitPlan`): g: s → v and h: v → t merge back into g: s → t. */
