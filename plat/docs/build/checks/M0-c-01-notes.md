@@ -1392,3 +1392,17 @@ and the base's:
 `tools/session/near.sh`, three workers, seed 804886497): 38 files, 653 cases (`siting/` 381), 648 green and five at vitest's 5 000 ms on a machine that ran the census beside it; they have limits of their own now, and their files and `rounded.test.ts` ran again
 alone, 72 / 72. The scan tests (J812; `one-selection.test.ts` and `selection.test.ts`) at 1000: 15 / 15. `corepack pnpm scan`: 120 hits, 120 allowed, 0 unreviewed (comments of `join.ts` and `land.ts` reworded for it after NEAR). RELATED@1000 is not run by this round's
 seats (its entry).
+
+## Closing check of hardening round S15 (lane `check/M0-c-01-close-s15`, 2026-12-25) — one failing line in the verdict, the notes here
+
+Verdict in `checks/M0-c-01-s15.md` (F1, TEST ALONE: LINE 1's `<=` in `coincidence`, "a cell of 0 is today's rule", has no pin; mutant M12
+survives the whole siting folder; no source at fault). Stores and logs: `/home/user/maps-scratch/waves/check-M0-c-01/` (`mut/`, `after/`,
+`cs/`, `own/`, `s95-base/`, `s95-tree/`; the probes in `probe/`).
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s15c-1 | The pin 'flat CITY 1 to 10: at most 12 of 70 outer courses within 5 degrees of an axis' counts where the picks stand, not what the roads do: on seeds 11 – 20 of the same fixture 20 of 70 lie so, each within 0.8 degrees of its own radius (the first four picks of a town stand 90 degrees apart: a town gives none or three to four). Seeds 1 – 10: 8; 21 – 50: 24 of 210; 1 – 50: 52 of 350 against 39 for an even spread. | Pin the gap between a course's bearing and its pick's radius (where 500 m of open ground lie ahead) beside the count, or widen the count to 50 towns. | M4 |
+| N-s15c-2 | **For the session (a lawful town one gate short, no refusal).** Relief-3000 CITY seed 22: pick 6 is re-drawn three times against gate 0 and dropped (`redraw` ×3, `drop`); 6 gates of 7, S1 to S5 build, S5 leaves 4 main roads `unserved` in its last stage. By LINE 1's words. The builder's census of 1 748 towns held no drop. | The seed to M0-c-04 S9's list (the later stage lays the road the first lacks). | the chain |
+| N-s15c-3 | Small river frame seed 386 (N-s9c-2) is as it was: `reroute` to −1, the route as (5) solved it comes back into the stage after its gate; it has no bend, so it is not laid again. LINE 2's "crosses the edge once, at its gate" does not hold on that one slice, nor did it before the round. | With N-s9c-2. | the chain, or M4 |
+| N-s15c-4 | **For M0-c-04 S9.** LINE 2's clause on `test/growth/s5ab/checks.ts` (its two 'T differs from a full recompute' read `solvedRoutes` until LINE 7) is not built — not this item's file — and the builder's notes do not name it. Lines 55 and 194 read `slice.routes`. No test is red by it at the strengths run (the growth tests stand on flat towns); on a town with a street laid again (58 of 628 census towns) `violations` would report it. | M0-c-04 S9 LINE 7 lays the two lists. | the chain |
+| N-s15c-5 | **For the session (Q316).** Relief-60 `default` 95 at CITY builds on this round's tree (S1 to S5, 7 gates, no rung) and is refused at S3 (`E_SELF_INTERSECT`, F-WALL) on the base's layout sources: the gates moved, the knot of the edge is not met there any more and is not mended. | M0-c-01 S11 needs another town for its pin, or this one on the base's gates. | the chain |
