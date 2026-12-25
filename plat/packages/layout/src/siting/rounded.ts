@@ -175,8 +175,9 @@ function widest(adjacency: Int32Array, sources: readonly number[], value: Float6
 /**
  * `chosen` rounded: the nodes whose value passes one level, connected to the seeds, with the pockets they enclose
  * (`selectNodes`'s rule). A node's value is its land share; for water that is not spanned, the lesser of that and its
- * share of all the ground, so that over open water the line follows the shore; for a held node 1. A held node that is not
- * joined to the seeds goes with its part: one ring is one town.
+ * share of all the ground, so that over open water the line follows the shore; for a held node 1. Water is spanned between
+ * two banks of `chosen`, and between two banks of the result. A held node that is not joined to the seeds goes with its
+ * part: one ring is one town.
  *
  * THE LAND is the nearest to `wantNodes` that any level gives, the larger of two equally near; a level lies from 0 up
  * to the greatest value joined, so a town is never rounded to nothing. It is exact to a cell but in three cases: nodes
@@ -185,21 +186,39 @@ function widest(adjacency: Int32Array, sources: readonly number[], value: Float6
  */
 export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOptions): Rounded {
   const { lattice } = field;
-  const { interior, water, rim, adjacency } = lattice;
+  const { interior, water } = lattice;
   const { reachCm, keep } = opts;
   const n = interior.length;
-  const share = landShare(field, chosen, reachCm);
-  if (water.includes(1)) {
-    const open = landShare(field, chosen, reachCm, true);
-    const spanned = spannedWater(field, chosen, reachCm);
-    for (let i = 0; i < n; i += 1) if (water[i] === 1 && spanned[i] === 0) share[i] = Math.min(share[i], open[i]);
+  const land = landShare(field, chosen, reachCm);
+  const wet = water.includes(1);
+  const open = wet ? landShare(field, chosen, reachCm, true) : land;
+  const spanned = wet ? spannedWater(field, chosen, reachCm) : new Uint8Array(n);
+  for (;;) {
+    const share = land.map((v, i) => {
+      if (interior[i] !== 1) return NaN;
+      if (keep?.[i] === 1) return 1;
+      // No land within the reach: none of it is chosen, so a crossing towards the node reads 0, not `landShare`'s mark.
+      return Math.max(0, water[i] === 1 && spanned[i] === 0 ? Math.min(v, open[i]) : v);
+    });
+    const rounded = cutAt(lattice, share, opts);
+    if (!wet) return rounded;
+    // The rounding itself may take land on the far bank. Water between two banks that both stand in the result is spanned
+    // too, or the line would go round the far bank and come back through the river. `spanned` only grows, so this ends.
+    let again = false;
+    const now = spannedWater(field, rounded.selected, reachCm);
+    for (let i = 0; i < n; i += 1) {
+      if (now[i] === 0 || spanned[i] === 1) continue;
+      spanned[i] = 1;
+      if (rounded.selected[i] === 0) again = true;
+    }
+    if (!again) return rounded;
   }
-  for (let i = 0; i < n; i += 1) {
-    if (interior[i] !== 1) share[i] = NaN;
-    else if (keep?.[i] === 1) share[i] = 1;
-    // No land within the reach: none of it is chosen, so a crossing towards the node reads 0, not `landShare`'s mark.
-    else if (share[i] < 0) share[i] = 0;
-  }
+}
+
+/** The nodes whose `share` passes the one level that gives the land asked (`roundSelection`), joined to the seeds, pockets filled. */
+function cutAt(lattice: Lattice, share: Float64Array, opts: RoundOptions): Rounded {
+  const { interior, rim, adjacency } = lattice;
+  const n = interior.length;
   // The level each node joins the seeds at, and then the level it is inside at: a node stays outside as long as some way
   // in from the rim meets only nodes that have not joined. Below that level it is selected, above it it is not.
   const rims: number[] = [];

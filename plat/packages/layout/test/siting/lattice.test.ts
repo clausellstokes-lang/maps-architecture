@@ -4,11 +4,11 @@
 import { CONCERNS, dijkstraTree, type LatticePoint } from '@plat/kernel';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { buildLattice, edgeCost, insideRing, routeGraph, siteCosts, type Costs, type Lattice, type WaterPlan } from '../../src/index.js';
+import { buildLattice, edgeCost, flatFixture, insideRing, routeGraph, s3Slice, siteCosts, type Costs, type Lattice, type WaterPlan } from '../../src/index.js';
 import { CDEG_PER_RAD, distToSegment, distToSegment2, HA_CM2, PI, segmentMeetsRing, type XY } from '../../src/siting/geom.js';
 import { boxOf, COS30 } from '../../src/siting/lattice.js';
 import { terrainSampler } from '@plat/site';
-import { P, sliceOf, smallSite } from './support.js';
+import { EVEN, P, sliceOf, smallSite } from './support.js';
 
 /** Every graph edge as [from, to, weight, length]. */
 function edges(l: Lattice): [number, number, number, number][] {
@@ -18,14 +18,14 @@ function edges(l: Lattice): [number, number, number, number][] {
 }
 
 describe('the lattice (§4.3, §3.4 hexLattice)', () => {
-  const s = sliceOf(1);
-  const L = s.lattice;
+  // Level ground with no land on it, before any road is laid.
+  const site = flatFixture(1, { tables: EVEN });
+  const L = buildLattice(site, s3Slice(site).lattice.costs);
 
   it("takes the lattice table's spacing (25 m) and jitter (5 m), and its draws from the route stream", () => {
     expect(L.spacingCm).toBe(2500);
     expect(L.jitterCm).toBe(500);
     // The same site and the route stream give the same lattice; another stream another one.
-    const site = s.site;
     const again = buildLattice(site, L.costs, site.stream(CONCERNS.route));
     expect(again.points).toEqual(L.points);
     const other = buildLattice(site, L.costs, site.stream(CONCERNS['gate.pick']));
@@ -93,7 +93,7 @@ describe('the slope term (§4.3): length × (1 + k_slope · slope²), k_slope fr
   });
 
   it("reads the site's k_slope cell and its terrain: on a tilted plane every edge costs len · (1 + 100 · (Δh ÷ len)²)", () => {
-    const site = smallSite(2, { frameAreaHa: 25 });
+    const site = smallSite(2, { frameAreaHa: 25, tables: EVEN });
     expect(siteCosts(site).kSlope).toBe(100);
     // Tilt the raster: 5 cm per metre eastward (a 5 % grade).
     const t = site.terrain;
@@ -122,7 +122,7 @@ function riverSite(deckPenalty: number): { L: Lattice; water: WaterPlan } {
   const band: LatticePoint[] = [P(-2000, -60_000), P(2000, -60_000), P(2000, 60_000), P(-2000, 60_000)];
   const deck = { id: 'bridge:0', a: P(-2000, 1000), b: P(2000, 1000) };
   const water: WaterPlan = { faces: [band], decks: [deck] };
-  const site = smallSite(9, { frameAreaHa: 100, water });
+  const site = smallSite(9, { frameAreaHa: 100, water, tables: EVEN });
   const L = buildLattice(site, { ...siteCosts(site), deckPenalty });
   return { L, water };
 }
@@ -229,7 +229,7 @@ describe("the lattice's water rule (C-0076)", () => {
   it('a band wholly north of the nucleus (every y > 0): the edges across it impassable but along its deck, its nodes water', () => {
     const band: LatticePoint[] = [P(-60_000, 20_000), P(60_000, 20_000), P(60_000, 24_000), P(-60_000, 24_000)];
     const deck = { id: 'bridge:0', a: P(1000, 20_000), b: P(1000, 24_000) };
-    const site = smallSite(9, { frameAreaHa: 100, water: { faces: [band], decks: [deck] } });
+    const site = smallSite(9, { frameAreaHa: 100, water: { faces: [band], decks: [deck] }, tables: EVEN });
     const L = buildLattice(site, siteCosts(site));
     let wetPassable = 0;
     let wetBlocked = 0;

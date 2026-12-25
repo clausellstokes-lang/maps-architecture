@@ -5,7 +5,7 @@ import { astar } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
 import { angularGap, bearingCdeg, flatFixture, gatesOnBoundary, gateRoutes, levelSet, plazaTree, s3Slice, type S3Slice } from '../../src/index.js';
 import { crossingAt } from '../../src/siting/rounded.js';
-import { SEEDS, sliceOf, smallSite, vertexIndex } from './support.js';
+import { off, priced, searched, SEEDS, sliceOf, smallSite, solvedField, twelve, unlaid, vertexIndex } from './support.js';
 
 function check(s: S3Slice): void {
   const set = s.levelSet;
@@ -51,12 +51,15 @@ describe('gates on the boundary (§4.2 S3 (7))', () => {
 
     it(`seed ${String(seed)}: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁}`, () => {
       const s = sliceOf(seed);
-      const pts = s.lattice.points;
-      const set = levelSet(s.field, s.threshold.t);
+      const field = solvedField(s);
+      const pts = field.lattice.points;
+      const set = levelSet(field, s.threshold.t);
       // A half away from zero (§3.2 (7)).
       const half = (a: number): number => Math.sign(a) * Math.round(Math.abs(a));
       let apart = 0;
-      gatesOnBoundary(s.routes, s.threshold.t, set).forEach((g, k) => {
+      let beyond = 0;
+      const mine = gatesOnBoundary(s.solvedRoutes, s.threshold.t, s.levelSet);
+      gatesOnBoundary(s.solvedRoutes, s.threshold.t, set).forEach((g, k) => {
         expect(g).not.toBeNull();
         if (g === null) return;
         const [u, v] = g.edge;
@@ -64,11 +67,13 @@ describe('gates on the boundary (§4.2 S3 (7))', () => {
         expect(s.field.T[v]).toBeGreaterThan(s.threshold.t);
         expect(g.at).toEqual({ x: half((pts[u].x + pts[v].x) / 2), y: half((pts[u].y + pts[v].y) / 2) });
         expect(vertexIndex(set.contour, g.at)).toBeGreaterThanOrEqual(0);
-        // The rounding takes the points at the roads away: the slice's gate stands farther in along the same route.
-        expect(s.gates[k].routeIndex).toBeLessThanOrEqual(g.routeIndex);
-        if (s.gates[k].routeIndex < g.routeIndex) apart += 1;
+        // The rounding takes the points at the roads away: the slice's gates stand farther in along the same routes, but for one
+        // or another where the ground beside the road is as good.
+        const own = mine[k]?.routeIndex ?? NaN;
+        if (own < g.routeIndex) apart += 1;
+        if (own > g.routeIndex) beyond += 1;
       });
-      expect(apart).toBeGreaterThan(0);
+      expect(apart).toBeGreaterThan(3 * beyond);
     });
 
     it(`seed ${String(seed)}: roads leaving the walled stage = N — each route leaves the selection once and never re-enters`, () => {
@@ -170,31 +175,36 @@ describe('gate routes (§4.2 S3 (5))', () => {
       }
     });
 
-    it(`seed ${String(seed)}: the inward part is the plaza-rooted tree's path to the pick, the outward the least-cost path to the rim on its own radius`, () => {
+    it(`seed ${String(seed)}: the inward part is the least-cost way from the plaza to the pick, the outward the one to the rim on its own radius, both over twelve steps`, { timeout: 60_000 }, () => {
       const s = sliceOf(seed);
-      const tree = plazaTree(s.lattice);
-      const rim: number[] = [];
-      for (let i = 0; i < s.lattice.points.length; i += 1) if (s.lattice.rim[i] === 1) rim.push(i);
-      for (const r of s.routes) {
+      const L = unlaid(s);
+      const rim = L.points.map((_, i) => i).filter((i) => L.rim[i] === 1);
+      for (const r of s.solvedRoutes) {
         const pick = s.picks.find((p) => p.ordinal === r.ordinal);
         expect(pick).toBeDefined();
         expect(r.nodes[r.pickAt]).toBe(pick?.node);
-        // Inward: the tree path.
-        for (let k = 1; k <= r.pickAt; k += 1) expect(tree.prev[r.nodes[k]]).toBe(r.nodes[k - 1]);
+        // Inward: no way from any attach node costs less.
+        const [inward, outward] = [r.nodes.slice(0, r.pickAt + 1), r.nodes.slice(r.pickAt)];
+        const middles = (part: readonly number[]): number[] => part.slice(1, -1).filter((v) => r.middles.includes(v));
+        const way = astar(twelve(L), L.attachNodes[0], [r.nodes[r.pickAt]]);
+        expect(way.ok).toBe(true);
+        if (way.ok) expect(searched(L, inward, middles(inward))).toBeCloseTo(way.value.cost, 3);
         // Outward: ends on the frame's rim, at the bearing of the pick seen from the nucleus (C-0603), at the least cost any
         // path from the pick to that rim node has; the cheapest way to the whole rim is no dearer.
         const end = r.nodes[r.nodes.length - 1];
         expect(s.lattice.rim[end]).toBe(1);
-        const best = astar(s.lattice.graph, r.nodes[r.pickAt], [end]);
-        const any = astar(s.lattice.graph, r.nodes[r.pickAt], rim);
+        const best = astar(twelve(L, off(new Set(inward.slice(0, -1)))), r.nodes[r.pickAt], [end]);
+        const any = astar(twelve(L), r.nodes[r.pickAt], rim);
         expect(best.ok && any.ok).toBe(true);
         if (best.ok && any.ok) {
-          expect(r.cost - tree.dist[r.nodes[r.pickAt]]).toBeCloseTo(best.value.cost, 3);
+          expect(searched(L, outward, middles(outward))).toBeCloseTo(best.value.cost, 3);
           expect(any.value.cost).toBeLessThanOrEqual(best.value.cost);
         }
+        // Its cost is the lattice's own along its short steps.
+        expect(r.cost).toBeCloseTo(searched(L, r.nodes, []), 6);
         // The bearing is the direction from the pick to the rim node reached.
-        const a = s.lattice.points[r.nodes[r.pickAt]];
-        const b = s.lattice.points[end];
+        const a = L.points[r.nodes[r.pickAt]];
+        const b = L.points[end];
         expect(r.bearingCdeg).toBe(bearingCdeg(b.x - a.x, b.y - a.y));
         expect(angularGap(r.bearingCdeg, bearingCdeg(a.x - s.site.centre.x, a.y - s.site.centre.y))).toBeLessThanOrEqual(300);
         // Consecutive nodes are lattice neighbours over passable edges.
@@ -210,16 +220,7 @@ describe('gate routes (§4.2 S3 (5))', () => {
   describe('a spur at the pick (C-0249)', () => {
     const site = smallSite(1);
     const s = s3Slice(site);
-    const L = s.lattice;
-    const rim: number[] = [];
-    for (let i = 0; i < L.points.length; i += 1) if (L.rim[i] === 1) rim.push(i);
-    /** The graph with every edge at a node of `blocked` impassable. */
-    const without = (blocked: ReadonlySet<number>): typeof L.graph => {
-      const g = L.graph;
-      const weights = new Float64Array(g.weights.length);
-      for (let u = 0; u < g.n; u += 1) for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) weights[e] = blocked.has(u) || blocked.has(g.targets[e]) ? Infinity : g.weights[e];
-      return { ...g, weights };
-    };
+    const L = unlaid(s);
     const pathTo = (prev: Int32Array, v: number): number[] => {
       const out: number[] = [];
       for (let u = v; u !== -1; u = prev[u]) out.push(u);
@@ -229,13 +230,14 @@ describe('gate routes (§4.2 S3 (5))', () => {
     it('a pick whose least-cost way to its rim node doubles back is routed through the pick as a simple path', () => {
       const tree = plazaTree(L);
       // Picks a few spacings out from the plaza, each asking for the bearing back across the plaza: the least-cost
-      // way there starts back along the pick's own tree path.
+      // way there starts back along the pick's own way in.
       const found: number[] = [];
       for (let v = 0; v < L.points.length && found.length < 4; v += 1) {
         if (!(tree.dist[v] < Infinity) || L.rim[v] === 1) continue;
         const inward = pathTo(tree.prev, v);
         if (inward.length < 4 || inward.length > 6) continue;
         const p = L.points[v];
+        const way = astar(twelve(L), L.attachNodes[0], [v]);
         const bearing = bearingCdeg(site.centre.x - p.x, site.centre.y - p.y);
         const pick = { ordinal: 0, node: v, at: p, ranked: [v], forced: false, requestedBearingCdeg: bearing };
         const solved = gateRoutes(tree, [pick]);
@@ -243,33 +245,37 @@ describe('gate routes (§4.2 S3 (5))', () => {
         const r = solved.routes[0];
         const end = r.nodes[r.nodes.length - 1];
         // The fixture: the plain least-cost path from the pick to that rim node revisits the inward part.
-        const plain = astar(L.graph, v, [end]);
-        if (!plain.ok || !plain.value.nodes.slice(1).some((u) => inward.includes(u))) continue;
+        const own = r.nodes.slice(0, r.pickAt + 1);
+        const plain = astar(twelve(L), v, [end]);
+        if (!plain.ok || !way.ok || !plain.value.nodes.slice(1).some((u) => own.includes(u))) continue;
         found.push(v);
-        // The route: the tree path to the pick, then a path that never returns to it — every node once.
+        // The route: the way in to the pick, then a path that never returns to it — every node once.
         expect(new Set(r.nodes).size).toBe(r.nodes.length);
         expect(r.nodes[r.pickAt]).toBe(v);
-        expect(r.nodes.slice(0, r.pickAt + 1)).toEqual(inward);
+        expect(searched(L, own, own.slice(1, -1).filter((u) => r.middles.includes(u)))).toBeCloseTo(way.value.cost, 3);
         expect(L.rim[end]).toBe(1);
         expect(r.bearingCdeg).toBe(bearing);
         for (let k = 1; k < r.nodes.length; k += 1) expect(L.adjacency.subarray(6 * r.nodes[k - 1], 6 * r.nodes[k - 1] + 6)).toContain(r.nodes[k]);
         // Its outward part is the least-cost path to the rim node with the inward nodes before the pick impassable.
-        const held = astar(without(new Set(inward.slice(0, -1))), v, [end]);
+        const shut = twelve(L, off(new Set(own.slice(0, -1))));
+        const held = astar(shut, v, [end]);
+        const outward = r.nodes.slice(r.pickAt);
         expect(held.ok).toBe(true);
-        if (held.ok) expect(r.cost - tree.dist[v]).toBeCloseTo(held.value.cost, 3);
-        // Both searches are charged.
+        if (held.ok) expect(searched(L, outward, outward.slice(1, -1).filter((u) => r.middles.includes(u)))).toBeCloseTo(held.value.cost, 3);
+        // All three searches are charged.
         expect(solved.charged).toBe(r.charged);
-        // route.nodes counts every node each search labels (C-0085), the first search's and the re-solve's, under the
-        // heuristic minCostPerCm × the straight distance to the rim node.
-        const t = L.points[end];
+        // route.nodes counts every node each search labels (C-0085), the way in's, the first one's beyond the pick and the re-solve's,
+        // under the heuristic of the least cost per cm of any step × the straight distance to the node searched for.
         let labelled = 0;
-        const h = (u: number): number => {
+        const perCm = Math.min(L.minCostPerCm, L.long?.minCostPerCm ?? Infinity);
+        const h = (to: number) => (u: number): number => {
           labelled += 1;
-          const q = L.points[u];
-          return L.minCostPerCm * Math.sqrt((q.x - t.x) * (q.x - t.x) + (q.y - t.y) * (q.y - t.y));
+          const [q, t] = [L.points[u], L.points[to]];
+          return perCm * Math.sqrt((q.x - t.x) * (q.x - t.x) + (q.y - t.y) * (q.y - t.y));
         };
-        astar(L.graph, v, [end], h);
-        astar(without(new Set(inward.slice(0, -1))), v, [end], h);
+        astar(twelve(L), L.attachNodes[0], [v], h(v));
+        astar(twelve(L), v, [end], h(end));
+        astar(shut, v, [end], h(end));
         expect(r.charged).toBe(labelled);
       }
       expect(found.length).toBeGreaterThan(0);
@@ -281,21 +287,17 @@ describe('gate routes (§4.2 S3 (5))', () => {
       const v = s.routes[0].nodes[s.routes[0].pickAt];
       const parent = tree0.prev[v];
       expect(parent).toBeGreaterThanOrEqual(0);
-      const g = L.graph;
-      const weights = Float64Array.from(g.weights);
-      for (let u = 0; u < g.n; u += 1) {
-        for (let e = g.offsets[u]; e < g.offsets[u + 1]; e += 1) {
-          const w = g.targets[e];
-          if ((u === v && w !== parent) || (w === v && u !== parent)) weights[e] = Infinity;
-        }
-      }
-      const dead = { ...L, graph: { ...g, weights } };
+      const dead = priced(L, (u, w) => ((u === v && w !== parent) || (w === v && u !== parent) ? Infinity : 1));
       const tree = plazaTree(dead);
       expect(tree.prev[v]).toBe(parent);
       const pick = { ...s.picks[0], node: v, at: L.points[v] };
       const solved = gateRoutes(tree, [pick]);
       expect(solved.routes).toEqual([]);
-      expect(solved.unserved).toEqual([{ ordinal: pick.ordinal, code: 'unserved', count: solved.charged, limit: Infinity }]);
+      // Its count is that of the search beyond the pick, both its tries; the search for the way in is charged beside it.
+      const [{ count }] = solved.unserved;
+      expect(solved.unserved).toEqual([{ ordinal: pick.ordinal, code: 'unserved', count, limit: Infinity }]);
+      expect(count).toBeGreaterThan(1);
+      expect(solved.charged).toBeGreaterThan(count);
       // The same pick on the open lattice is served.
       expect(gateRoutes(plazaTree(L), [pick]).routes.length).toBe(1);
     });
@@ -303,8 +305,10 @@ describe('gate routes (§4.2 S3 (5))', () => {
 
   it("charges route.nodes: the tree's settled nodes plus each A*'s labelled nodes, under the law's limit", () => {
     const s = sliceOf(1);
-    const tree = plazaTree(s.lattice);
+    const tree = plazaTree(unlaid(s));
     const solved = gateRoutes(tree, s.picks, { nodeLimit: s.report.routeNodesLimit });
+    // Nothing of this town's is laid again: those searches would count too.
+    expect(s.routes.map((r) => r.charged)).toEqual(s.solvedRoutes.map((r) => r.charged));
     expect(s.report.work['route.nodes']).toBe(tree.settled + solved.charged);
     expect(solved.charged).toBe(solved.routes.reduce((a, r) => a + r.charged, 0));
     expect(tree.settled).toBe(s.lattice.points.length - s.lattice.reservedNodes.length);
@@ -314,7 +318,8 @@ describe('gate routes (§4.2 S3 (5))', () => {
 
   it("F-WORK (C-0085): a route whose search reaches route.nodes' limit takes F-ROUTE's unserved rung, reported work_cut with the count", () => {
     const s = sliceOf(1);
-    const tree = plazaTree(s.lattice);
+    const L = unlaid(s);
+    const tree = plazaTree(L);
     const solved = gateRoutes(tree, s.picks, { nodeLimit: 50 });
     expect(solved.routes).toEqual([]);
     expect(solved.unserved.length).toBe(s.picks.length);
@@ -323,9 +328,11 @@ describe('gate routes (§4.2 S3 (5))', () => {
       expect(u.count).toBe(50);
       expect(u.limit).toBe(50);
     }
-    // A limit one above the most nodes a FIRST search labels (to the whole rim, this test's own count) serves every route; the
-    // second search, along the radius, refuses none (C-0603).
-    const { frame, points, minCostPerCm, rimInsetCm, graph, rim } = s.lattice;
+    // A limit one above the most nodes a FIRST search beyond the pick labels (to the whole rim, this test's own count) serves every
+    // route; the search for the way in and the one along the radius refuse none (C-0603, C-0604).
+    const { frame, points, rimInsetCm, rim } = L;
+    const perCm = Math.min(L.minCostPerCm, L.long?.minCostPerCm ?? Infinity);
+    const graph = twelve(L);
     const targets = points.map((_, i) => i).filter((i) => rim[i] === 1);
     const most = Math.max(
       ...s.picks.map((p) => {
@@ -333,7 +340,7 @@ describe('gate routes (§4.2 S3 (5))', () => {
         astar(graph, p.node, targets, (v) => {
           labelled += 1;
           const q = points[v];
-          return minCostPerCm * Math.max(0, Math.min(q.x - frame.minX, frame.maxX - q.x, q.y - frame.minY, frame.maxY - q.y) - rimInsetCm);
+          return perCm * Math.max(0, Math.min(q.x - frame.minX, frame.maxX - q.x, q.y - frame.minY, frame.maxY - q.y) - rimInsetCm);
         });
         return labelled;
       }),

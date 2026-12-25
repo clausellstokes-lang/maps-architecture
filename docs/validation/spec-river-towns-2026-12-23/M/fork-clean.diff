@@ -1,0 +1,28 @@
+diff --git a/plat/packages/layout/src/backbone/graph.ts b/plat/packages/layout/src/backbone/graph.ts
+index fcb86a8e..2965fb55 100644
+--- a/plat/packages/layout/src/backbone/graph.ts
++++ b/plat/packages/layout/src/backbone/graph.ts
+@@ -91,6 +91,9 @@ function isJunction(n: GraphNode): boolean {
+   return n.pin !== null || n.edges.length !== 2;
+ }
+ 
++/** A junction of roads nearer a gate than this is merged into it (cm). */
++const GATE_FORK_CM = 100;
++
+ /**
+  * The junction merge (see the header): which node each node is merged into (itself when kept), the merges made and the
+  * pairs kept apart. The nodes of `alone` take part in none.
+@@ -128,6 +131,13 @@ function mergePlan(nodes: readonly GraphNode[], mergeCm: number, alone: Readonly
+     const a = nodes[ri];
+     const b = nodes[rj];
+     const dist = Math.sqrt(d2);
++    if (dist < GATE_FORK_CM && ((a.pin === 'gate' && b.pin === null) || (b.pin === 'gate' && a.pin === null))) {
++      // A fork so near a gate is the gate: the way between the two would land on one vertex and be refused (E_DEGENERATE).
++      const [keep, gone] = a.pin === 'gate' ? [ri, rj] : [rj, ri];
++      rep[gone] = keep;
++      merges.push({ kept: nodes[keep].at, merged: nodes[gone].at, distanceCm: dist });
++      continue;
++    }
+     if (a.pin === 'gate' || b.pin === 'gate') {
+       keptApart.push({ a: nodes[i].at, b: nodes[j].at, distanceCm: dist, why: 'gate' });
+       continue;
