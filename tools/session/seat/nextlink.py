@@ -6,7 +6,7 @@ def git(*a,cwd=W): return subprocess.run(['git',*a],cwd=cwd,capture_output=True,
 def rd(p): return open(f'{W}/{p}',encoding='utf-8').read()
 def wr(p,t): open(f'{W}/{p}','w',encoding='utf-8').write(t)
 unm=[x for x in git('diff','--name-only','--diff-filter=U').stdout.split('\n') if x]
-known={'plat/CLEAN-ROOM.md','plat/docs/build/landed/M0-c-01.json','plat/packages/layout/test/siting/kept-arrays.ts','docs/lane-events.log'}
+known={'plat/docs/build/choices.md','plat/CLEAN-ROOM.md','plat/docs/build/landed/M0-c-01.json','plat/packages/layout/test/siting/kept-arrays.ts','docs/lane-events.log'}
 print('unmerged',unm); assert set(unm)<=known,set(unm)-known
 def sides(t):
     """the text with each conflict as (ours, theirs)"""
@@ -36,6 +36,17 @@ if p in unm:
             add+=len(rows)-len(a); o+='\n'.join(rows)+'\n'
         else: o+=x
     wr(p,o); print('CLEAN-ROOM joined, rows added',add)
+p='plat/docs/build/choices.md'
+if p in unm:
+    o=''; add=0
+    for x in sides(rd(p)):
+        if isinstance(x,tuple):
+            a=x[0].split('\n')[:-1]; b=x[1].split('\n')[:-1]; assert all(l.startswith('| C-') for l in a+b),'choices: a line that is no row'
+            rows=sorted(a+[l for l in b if l not in a],key=lambda l:int(re.match(r'\| C-(\d+)',l).group(1)))
+            n=[re.match(r'\| C-(\d+)',l).group(1) for l in rows]; assert len(n)==len(set(n)),'choices: one id twice'
+            add+=len(rows)-len(a); o+='\n'.join(rows)+'\n'
+        else: o+=x
+    wr(p,o); print('choices joined, rows added',add)
 p='docs/lane-events.log'
 if p in unm: raise SystemExit('lane log unmerged: join by hand')
 p='plat/docs/build/landed/M0-c-01.json'
