@@ -1,0 +1,65 @@
+2026-12-25 11:58Z  1683 towns  THE CHAIN IS THROUGH
+
+CITY flat S6: 400 towns {'ok': 400}; seconds median 10, most 25
+  towns with: {'crossing': 5, 'street-off-gate': 5, 'gate-outward': 2, 'wall-corner': 2}
+  sums: {'refused': 0, 'roads out': 3188, 'bare gates': 857, 'ha outside': 19614.2, 'walls': 666, 'gates': 4467, 'quarters off the law': 0, 'wards too large': 1, 'quarters under 1000 m2': 7}
+
+CITY river S6: 400 towns {'ok': 397, 'refused': 3}; seconds median 12, most 30
+  towns with: {'wall-corner': 12, 'crossing': 9, 'gate-outward': 18, 'plain-trace': 5, 'refusal': 3, 'street-off-gate': 2}
+  sums: {'refused': 3, 'roads out': 3157, 'bare gates': 838, 'ha outside': 19512.0, 'walls': 661, 'gates': 4431, 'quarters off the law': 0, 'wards too large': 8, 'quarters under 1000 m2': 25}
+
+CITY relief-60 S6: 200 towns {'ok': 199, 'refused': 1}; seconds median 14, most 83
+  towns with: {'gate-outward': 7, 'wall-corner': 12, 'crossing': 7, 'plain-trace': 2, 'street-off-gate': 1, 'refusal': 1}
+  sums: {'refused': 1, 'roads out': 1579, 'bare gates': 415, 'ha outside': 10093.9, 'walls': 342, 'gates': 2268, 'quarters off the law': 0, 'wards too large': 8, 'quarters under 1000 m2': 26}
+
+CITY relief-60c S6: 200 towns {'ok': 200}; seconds median 14, most 60
+  towns with: {'gate-outward': 10, 'plain-trace': 3, 'wall-corner': 9, 'street-off-gate': 5, 'crossing': 7, 'twin-gates': 1}
+  sums: {'refused': 0, 'roads out': 1593, 'bare gates': 435, 'ha outside': 10153.8, 'walls': 345, 'gates': 2286, 'quarters off the law': 0, 'wards too large': 4, 'quarters under 1000 m2': 18}
+
+CITY relief-3000 S6: 85 towns {'ok': 83, 'refused': 2}; seconds median 31, most 74
+  towns with: {'crossing': 8, 'gate-outward': 19, 'street-off-gate': 15, 'plain-trace': 5, 'refusal': 2, 'wall-corner': 1, 'twin-gates': 3}
+  sums: {'refused': 2, 'roads out': 497, 'bare gates': 110, 'ha outside': 4241.1, 'walls': 142, 'gates': 769, 'quarters off the law': 0, 'wards too large': 6, 'quarters under 1000 m2': 8}
+
+CITY relief-3000c S6: 100 towns {'ok': 98, 'refused': 2}; seconds median 26, most 45
+  towns with: {'gate-outward': 23, 'plain-trace': 7, 'street-off-gate': 16, 'crossing': 7, 'refusal': 2, 'wall-corner': 1, 'twin-gates': 3}
+  sums: {'refused': 2, 'roads out': 578, 'bare gates': 115, 'ha outside': 5085.6, 'walls': 166, 'gates': 888, 'quarters off the law': 0, 'wards too large': 14, 'quarters under 1000 m2': 9}
+
+TOWN flat S6: 40 towns {'ok': 40}; seconds median 4, most 9
+  towns with: {'crossing': 1}
+  sums: {'refused': 0, 'roads out': 200, 'bare gates': 98, 'ha outside': 256.1, 'walls': 40, 'gates': 200, 'quarters off the law': 0, 'wards too large': 2, 'quarters under 1000 m2': 0}
+
+TOWN river S6: 40 towns {'ok': 40}; seconds median 5, most 7
+  towns with: {'gate-outward': 2, 'street-off-gate': 1}
+  sums: {'refused': 0, 'roads out': 199, 'bare gates': 97, 'ha outside': 256.6, 'walls': 40, 'gates': 200, 'quarters off the law': 0, 'wards too large': 4, 'quarters under 1000 m2': 0}
+
+METROPOLIS flat S6: 40 towns {'refused': 40}; seconds median 21, most 28
+  towns with: {'refusal': 40, 'crossing': 1, 'street-off-gate': 1, 'wall-corner': 1, 'twin-gates': 1}
+  sums: {'refused': 40, 'roads out': 480, 'bare gates': 207, 'ha outside': 2988.9, 'walls': 120, 'gates': 1160, 'quarters off the law': 0, 'wards too large': 0, 'quarters under 1000 m2': 0}
+
+METROPOLIS river S6: 40 towns {'refused': 40}; seconds median 28, most 50
+  towns with: {'refusal': 40, 'twin-gates': 1, 'wall-corner': 2, 'crossing': 5, 'gate-outward': 2, 'plain-trace': 1, 'street-off-gate': 1}
+  sums: {'refused': 40, 'roads out': 477, 'bare gates': 204, 'ha outside': 2990.2, 'walls': 120, 'gates': 1158, 'quarters off the law': 0, 'wards too large': 0, 'quarters under 1000 m2': 0}
+
+CITY flat S8: 40 towns {'ok': 40}; seconds median 101, most 163
+  towns with: {'block-uncut': 3, 'street-off-gate': 1, 'gate-outward': 1}
+  sums: {'refused': 0, 'roads out': 319, 'bare gates': 83, 'ha outside': 2222.9, 'walls': 69, 'gates': 456, 'quarters off the law': 0, 'wards too large': 0, 'quarters under 1000 m2': 0, 'blocks': 51960, 'blocks over 7000 m2': 24}
+
+CITY relief-3000 S8: 9 towns {'ok': 9}; seconds median 244, most 293
+  towns with: {'block-uncut': 3, 'crossing': 1, 'street-off-gate': 1}
+  sums: {'refused': 0, 'roads out': 53, 'bare gates': 13, 'ha outside': 381.9, 'walls': 14, 'gates': 76, 'quarters off the law': 0, 'wards too large': 0, 'quarters under 1000 m2': 0, 'blocks': 10122, 'blocks over 7000 m2': 15}
+
+CITY relief-3000c S8: 10 towns {'ok': 10}; seconds median 193, most 303
+  towns with: {'block-no-road': 1, 'block-uncut': 5, 'gate-outward': 3, 'crossing': 1, 'street-off-gate': 2, 'twin-gates': 2}
+  sums: {'refused': 0, 'roads out': 53, 'bare gates': 8, 'ha outside': 406.3, 'walls': 16, 'gates': 83, 'quarters off the law': 0, 'wards too large': 1, 'quarters under 1000 m2': 7, 'blocks': 11105, 'blocks over 7000 m2': 20}
+
+CITY relief-60 S8: 19 towns {'ok': 19}; seconds median 96, most 162
+  towns with: {'crossing': 1, 'block-no-road': 1, 'block-uncut': 1}
+  sums: {'refused': 0, 'roads out': 152, 'bare gates': 48, 'ha outside': 958.4, 'walls': 33, 'gates': 216, 'quarters off the law': 0, 'wards too large': 1, 'quarters under 1000 m2': 0, 'blocks': 23612, 'blocks over 7000 m2': 9}
+
+CITY relief-60c S8: 20 towns {'ok': 20}; seconds median 105, most 143
+  towns with: {'gate-outward': 1, 'block-no-road': 1, 'crossing': 1}
+  sums: {'refused': 0, 'roads out': 161, 'bare gates': 50, 'ha outside': 1136.2, 'walls': 36, 'gates': 236, 'quarters off the law': 0, 'wards too large': 1, 'quarters under 1000 m2': 2, 'blocks': 25568, 'blocks over 7000 m2': 10}
+
+CITY river S8: 40 towns {'ok': 40}; seconds median 100, most 146
+  towns with: {'gate-outward': 1, 'wall-corner': 1, 'block-uncut': 2, 'block-no-road': 2}
+  sums: {'refused': 0, 'roads out': 319, 'bare gates': 96, 'ha outside': 1956.2, 'walls': 64, 'gates': 436, 'quarters off the law': 0, 'wards too large': 0, 'quarters under 1000 m2': 3, 'blocks': 50721, 'blocks over 7000 m2': 20}

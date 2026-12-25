@@ -1,0 +1,110 @@
+diff --git a/plat/packages/layout/src/enceinte/course.ts b/plat/packages/layout/src/enceinte/course.ts
+index 9b4a2069..3610f21d 100644
+--- a/plat/packages/layout/src/enceinte/course.ts
++++ b/plat/packages/layout/src/enceinte/course.ts
+@@ -154,6 +154,10 @@ const PUSH_STEPS = 60;
+ /** The laws' repair: its rounds, the shortest stretch of the edge halved (cm). */
+ const HALVING_ROUNDS = 10;
+ const HALVING_MIN_CM = 150;
++/** A broken side over a stretch no longer than this takes the edge's own corners: no chord of a curved shore keeps off the water. */
++const CORNER_STRETCH_CM = 2_000;
++/** A corner nearer an end of the stretch than this is that end; one so near its middle is halved at in the middle's place. */
++const CORNER_CLEAR_CM = 100;
+ /** A side longer than this many spacings is cut into equal parts. */
+ const LONG_SIDE = 1.1;
+ 
+@@ -272,7 +276,10 @@ function groundOf(input: CourseInput): Ground | null {
+   const framed = (p: XY): boolean => frame === undefined || (inside(frame.ring, p) && distToRing(p, frame.ring) >= frame.clearanceCm);
+   const barred = (p: XY): boolean => !framed(p) || input.waters.some((w) => inside(w.ring, p)) || input.core.some((c) => inside(c, p) || distToRing(p, c) < CORE_CLEAR_CM);
+   const limit = bandLimit(input.bandCm);
+-  const inBand = (a: XY, b: XY): boolean => sideDeparture(a, b, edge, limit) <= limit;
++  // Where the edge runs in a water and comes back to the same bank, that stretch of shore stands for it: the wall can
++  // stand nowhere else, and a river as wide as the band would leave it out of the band.
++  const shores = made.shores.map((p) => [...p, ...p.slice(1, -1).reverse()]);
++  const inBand = (a: XY, b: XY): boolean => sideDeparture(a, b, edge, limit) <= limit || shores.some((p) => sideDeparture(a, b, p, limit) <= limit);
+   return { input, crossed: made.ring, loop: loopOf(made.ring), limit, found: made.crossings, segments, within, inBand, framed, barred };
+ }
+ 
+@@ -895,11 +902,16 @@ function layOnce(g: Ground, crossings: readonly WaterCrossing[], unslid: readonl
+ 
+   // A side that breaks a law is halved at the middle of its stretch of the edge. By length, not at the edge's farthest
+   // vertex: of two corners equally far a centimetre would choose.
++  const ownCorners = g.crossed.map((p, j) => ({ at: p, s: loop.along[j] }));
+   for (let round = 0; round < HALVING_ROUNDS; round += 1) {
+     const next = line.flatMap((a, i) => {
+       const b = line[i + 1 === line.length ? 0 : i + 1];
+       const gap = roundOf(b.s - a.s, length);
+       if (isChord(a.at, b.at) || gap < HALVING_MIN_CM || (g.inBand(a.at, b.at) && !water.over(a.at, b.at) && !cutsCore(a.at, b.at))) return [a];
++      const own = ownCorners.map((q) => ({ ...q, go: roundOf(q.s - a.s, length) })).filter((q) => q.go > CORNER_CLEAR_CM && q.go < gap - CORNER_CLEAR_CM).sort((p, q) => p.go - q.go);
++      if (gap <= CORNER_STRETCH_CM && own.length > 0) return [a, ...own.map(({ at: p, s }) => ({ at: p, s, gate: false }))];
++      const near = own.find((q) => Math.abs(q.go - gap * 0.5) <= CORNER_CLEAR_CM);
++      if (near !== undefined) return [a, { at: near.at, s: near.s, gate: false }];
+       const s = a.s + gap * 0.5;
+       return [a, { at: lat(loop.at(s)), s, gate: false }];
+     });
+diff --git a/plat/packages/layout/src/enceinte/water.ts b/plat/packages/layout/src/enceinte/water.ts
+index 1a4e6d87..be9e5be6 100644
+--- a/plat/packages/layout/src/enceinte/water.ts
++++ b/plat/packages/layout/src/enceinte/water.ts
+@@ -469,18 +469,18 @@ function runStraight(out: LatticePoint[], walk: BankWalk, other: XY, pins: Reado
+  * beside a settled bank are not looked at and nothing is routed or cut back: `waterGates` alone calls so, and it reads a
+  * trace that is committed already.
+  */
+-export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string> } {
++export function crossWater(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], near?: VerticesIn, band?: BankRouteBand): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][] } {
+   // The crossings to be routed whatever their chord (C-0567), named by their first cut; each round adds one or more.
+   const along = new Set<number>();
+   for (;;) {
+     const r = crossOnce(ring, pins, waters, near ?? ringVertices(waters), band, along);
+-    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep };
++    if (r.again.length === 0) return { ring: r.ring, crossings: r.crossings, keep: r.keep, shores: r.shores };
+     for (const i of r.again) along.add(i);
+   }
+ }
+ 
+ /** One round of `crossWater`: `along` the crossings (by their cut) routed whatever their chord; `again` those it asks to add. */
+-function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; again: readonly number[] } {
++function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, waters: readonly WaterRing[], src: VerticesIn, band: BankRouteBand | undefined, along: ReadonlySet<number>): { ring: LatticePoint[]; crossings: WaterCrossing[]; keep: Set<string>; shores: LatticePoint[][]; again: readonly number[] } {
+   const n = ring.length;
+   const keep = new Set<string>();
+   const cuts: { s: number; t: number; w: number; j: number; u: number }[] = [];
+@@ -494,7 +494,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+       }
+     });
+   }
+-  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, again: [] };
++  if (cuts.length === 0) return { ring: [...ring], crossings: [], keep, shores: [], again: [] };
+   cuts.sort((p, q) => p.s - q.s || p.t - q.t || p.w - q.w || p.j - q.j);
+   const pointAt = (c: { s: number; t: number }): XY => {
+     const a = ring[c.s];
+@@ -507,6 +507,8 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+   };
+   const out: LatticePoint[] = [];
+   const crossings: WaterCrossing[] = [];
++  // Each graze's stretch of shore, from the point where the boundary meets the bank to the point where it leaves it.
++  const shores: LatticePoint[][] = [];
+   const ringOf: WaterRing[] = [];
+   // Per crossing: the cut it starts at, and the two walks of a routed one (null otherwise).
+   const cutOf: number[] = [];
+@@ -569,6 +571,7 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+         }
+         push(end);
+         keep.add(`${String(end.x)},${String(end.y)}`);
++        shores.push([entry, ...arc.vertices, end]);
+         continue;
+       }
+     }
+@@ -648,10 +651,10 @@ function crossOnce(ring: readonly LatticePoint[], pins: ReadonlySet<string>, wat
+       again.push(cutOf[i]);
+       settled[i] = { ...crossings[i], clear: false };
+     });
+-    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, again };
+-    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), again: [] };
++    if (again.some((i) => !along.has(i))) return { ring: placed, crossings: settled, keep, shores, again };
++    if (again.length > 0) return { ring: swapped(out, crossings, settled), crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+   }
+-  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), again: [] };
++  return { ring: placed, crossings: settled, keep: keptOf(keep, crossings, settled), shores, again: [] };
+ }
+ 
+ /** Where each bank the settling moved stands now, by the key of its place before. */

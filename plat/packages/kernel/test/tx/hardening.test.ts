@@ -265,10 +265,10 @@ describe('N-12: the work a removal charges for the own-child ancestors it reads 
     expect(work).toEqual([39, 25, 15]);
   });
 
-  it('K05 — a coarser record a demoted edge\'s own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 212', () => {
+  it('K05 — a coarser record a demoted edge\'s own children hang from is never walked as an ancestor: along × 104 729 seed 111, batch 13 (clear) charges 208', () => {
     const { kinds, outcomes } = replayTo(111, 104_729, ALONG_MIX, 13);
     expect(kinds[13]).toBe('clear');
-    expect(outcomes[13]).toBe('ok work 212');
+    expect(outcomes[13]).toBe('ok work 208');
   });
 });
 

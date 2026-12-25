@@ -41,14 +41,6 @@ const REFUSED: readonly [string, number, string, string][] = [
   ['EP-01/S1/zero-area', 492415066, 'E_INVARIANT', 'references-resolve'],
   ['EP-01/S1/self-touching', 2893352673, 'E_INVARIANT', "the river's ring was refused on the kernel's polygons"],
   ['EP-01/S1/collinear', 3531121151, 'E_INVARIANT', 'references-resolve'],
-  ['EP-01/S3/zero-length', 2376620364, 'E_DEGENERATE', 'empty'],
-  ['EP-01/S3/zero-area', 642402145, 'E_INVARIANT', 'is not on the committed trace at its point'],
-  ['EP-01/S3/self-touching', 2065051154, 'E_INVARIANT', 'branches: a linear role forms simple chains or rings'],
-  ['EP-01/S3/collinear', 2401321442, 'E_INVARIANT', 'is not on the committed trace at its point'],
-  ['EP-01/S5a/zero-length', 1924675773, 'E_DEGENERATE', 'empty'],
-  ['EP-01/S5a/zero-area', 2829448911, 'E_INVARIANT', 'is not on the committed trace at its point'],
-  ['EP-01/S5a/self-touching', 3380957245, 'E_INVARIANT', 'branches: a linear role forms simple chains or rings'],
-  ['EP-01/S5a/collinear', 716606205, 'E_INVARIANT', 'is not on the committed trace at its point'],
   ['EP-01/S5b/zero-length', 3504584308, 'E_DEGENERATE', "stage 2's main roads were refused"],
   ['EP-01/S5b/self-touching', 1745954339, 'E_INVARIANT', "stage 2's main roads were refused"],
   ['EP-01/S6/zero-area', 3899199413, 'E_INVARIANT', "settlementPerimeter: the overlay's outer ring is not the boundary's offset"],
@@ -107,7 +99,7 @@ describe('every refused-safe cell, re-pinned on a named seed of the committed tr
       expect(o.facts.stateSeed).toBe(seed);
       expect(String(o.facts.refusal)).toContain(words);
       expect(o.lawful).toEqual([]);
-      // C-0278 (1)'s six: the planted batch committed before the stage refused, and the runner took it back
+      // C-0278 (1)'s cells: the planted batch committed before the stage refused, and the runner took it back
       if (pin?.rolledBack === true) expect(o.facts.batchCommitted).toBe(true);
       if (pin?.seeds !== undefined) expect(pin.seeds).toContain(seed);
     });
@@ -116,6 +108,28 @@ describe('every refused-safe cell, re-pinned on a named seed of the committed tr
 
 
 describe('the outcomes the round names, re-pinned to the committed stages (N-56 (6), J267, Q22)', () => {
+  // A planted wall at S3 and S5a, refused whole until M0-c-02 S10: the wall's own line is given up with its batch, the stage
+  // is traced on its edge and says why.
+  for (const [id, seed] of [
+    ['EP-01/S3/zero-length', 2376620364],
+    ['EP-01/S3/zero-area', 642402145],
+    ['EP-01/S3/self-touching', 2065051154],
+    ['EP-01/S3/collinear', 2401321442],
+    ['EP-01/S5a/zero-length', 1924675773],
+    ['EP-01/S5a/zero-area', 2829448911],
+    ['EP-01/S5a/self-touching', 3380957245],
+    ['EP-01/S5a/collinear', 716606205],
+  ] as const) {
+    it(`${id} at seed ${String(seed)}: laddered, the trace on its edge committed, the reason in report.course`, { timeout: 300_000 }, () => {
+      const o = replay(id, seed);
+      expect(o.handling).toBe('laddered');
+      expect(String(o.facts.courseWhy)).not.toBe('');
+      expect([o.facts.batchCommitted, o.facts.tries]).toEqual([false, 1]);
+      expect(o.lawful).toEqual([]);
+      const [, stage, kind] = id.split('/') as [string, Ep01Stage, DegenerateKind];
+      expect(ep01Pin(stage, kind)).toBeUndefined();
+    });
+  }
   it("EP-01/S1/self-touching at 2651453823 is laddered on S1's retry (M0-e-03 S3's declared Q45 shift, C-0434; Q113 — refused-safe before it)", { timeout: 300_000 }, () => {
     const o = replay('EP-01/S1/self-touching', 2651453823);
     expect(o.handling).toBe('laddered');

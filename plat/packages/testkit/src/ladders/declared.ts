@@ -33,7 +33,6 @@ export const DECLARED_RUNGS: Readonly<Record<string, DeclaredTarget>> = Object.f
   'S3 F-WALL redraw': { rows: [row('F-WALL', 'S3', 'redraw')] },
   'S3 F-WALL drop': { rows: [row('F-WALL', 'S3', 'drop')] },
   'S3 F-WALL reroute': { extra: 'M0-c-01’s re-route of a gate route the plaza tree cannot reach (C-0201 (6); siting/slice.ts gateRungs): S3 (7)’s own step, no rung of §5.2’s F-WALL ladder' },
-  'S3 F-WALL reoffset': { rows: [row('F-WALL', 'S3/S5a trace', 'reoffset')] },
   'S3 F-WALL union_simplify': { rows: [row('F-WALL', 'S3/S5a trace', 'union_simplify')] },
   'S3 F-ROUTE unserved': { rows: [row('F-ROUTE', 'S4/S5b', 'unserved')] },
   // S4: F-ROUTE's ladder (M0-c-03); the extra bridge is M1's.
@@ -46,7 +45,6 @@ export const DECLARED_RUNGS: Readonly<Record<string, DeclaredTarget>> = Object.f
   'S5 F-ROUTE extra_bridge': { rows: [row('F-ROUTE', 'S4/S5b', 'extra_bridge')] },
   'S5 F-ROUTE slope': { rows: [row('F-ROUTE', 'S4/S5b', 'slope')] },
   'S5 F-ROUTE unserved': { rows: [row('F-ROUTE', 'S4/S5b', 'unserved')] },
-  'S5 F-WALL reoffset': { rows: [row('F-WALL', 'S3/S5a trace', 'reoffset')] },
   'S5 F-WALL union_simplify': { rows: [row('F-WALL', 'S3/S5a trace', 'union_simplify')] },
   'S5 F-NUM re_propose': { rows: [row('F-NUM', 'S5c', 're_propose')] },
   'S5 F-NUM reject': { rows: [row('F-NUM', 'S5c', 'reject')] },

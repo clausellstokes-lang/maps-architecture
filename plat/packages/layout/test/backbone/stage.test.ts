@@ -136,8 +136,8 @@ describe("routesFromSlice's off-gate count (C-0236 (9))", () => {
     const scaled = (f: number): typeof c.value => ({ ...c.value, traced: { ...c.value.traced, line: line.map((p) => ({ x: Math.round(cx + (p.x - cx) * f), y: Math.round(cy + (p.y - cy) * f) }) as typeof p) } });
     const ids = (part: 'in' | 'out'): string[] => c.value.gates.filter((g) => g.kind === 'main').map((g) => `${g.id}/${part}`).sort();
     expect(routesFromSlice(c.value.slice, c.value, rg).wallCrossings).toEqual([]);
-    expect(routesFromSlice(slice, scaled(1.02), rg).wallCrossings.slice().sort()).toEqual(ids('out'));
-    expect(routesFromSlice(slice, scaled(0.98), rg).wallCrossings.slice().sort()).toEqual(ids('in'));
+    expect(routesFromSlice(c.value.slice, scaled(1.02), rg).wallCrossings.slice().sort()).toEqual(ids('out'));
+    expect(routesFromSlice(c.value.slice, scaled(0.98), rg).wallCrossings.slice().sort()).toEqual(ids('in'));
   });
 });
 

@@ -9,7 +9,7 @@
 // row 8), and F-CUT's face above (d)'s area bound (`aboveBound`, M0-b-03 N-3).
 import fc from 'fast-check';
 import { createKernel, createPlat, err, STAGES, attachIndex, type Cm, type Frame, type Kernel, type KernelTx, type PolygonCm } from '@plat/kernel';
-import { baseEnceinte, capacityCheck, commitOuterRing, flatFixture, s3Slice, s8Stage, siteContext, type CostField, type GatePick, type GateSite, type S8Input, type S8Output, type SliceOptions } from '@plat/layout';
+import { baseEnceinte, capacityCheck, commitOuterRing, flatFixture, s3Slice, s8Stage, siteContext, type GatePick, type GateSite, type S8Input, type S8Output, type SliceOptions } from '@plat/layout';
 import { arb, seedFamily } from '../fuzz/index.js';
 import { runChain, type ChainSpec } from './chain.js';
 import { readRun, readS8, readTrace, sumLeaves, bump, type Tally } from './readers.js';
@@ -114,10 +114,6 @@ export function twoDistricts(seed: number): S8Case {
 
 type Corner = readonly [number, number];
 const SQUARE: Corner[] = [[-30_000, -30_000], [30_000, -30_000], [30_000, 30_000], [-30_000, 30_000]];
-/** The square with a 60 m notch down from its north side. */
-const NOTCHED: Corner[] = [...SQUARE.slice(0, 3), [3000, 30_000], [3000, 20_000], [-3000, 20_000], [-3000, 30_000], SQUARE[3]];
-/** High ground down the notch's centre line (a ridge): the pull brings the notch's two walls together. */
-const RIDGE: CostField = (q) => (Math.abs(q.x) < 6000 && q.y > 15_000 ? Math.abs(q.x) / 100 : 0);
 
 function densify(corners: readonly Corner[], step = 1000) {
   const out = [];
@@ -147,10 +143,10 @@ const BENT_SLOT = [
 ];
 
 /**
- * The registered EnceinteStrategy (`baseEnceinte`, M0-c-02) tracing a 600 m square boundary — with a notch or a bent slot when given —
+ * The registered EnceinteStrategy (`baseEnceinte`, M0-c-02) tracing a 600 m square boundary — with a bent slot when given —
  * on the small flat site (M0-c-02's F-WALL fixtures): the trace's rungs read from its report.
  */
-function traceRun(boundary: ReturnType<typeof densify>, gates: Corner[], cost?: CostField): Leaves {
+function traceRun(boundary: ReturnType<typeof densify>, gates: Corner[]): Leaves {
   const site = flatFixture(2, { frameAreaHa: 400, walledHa: 30 });
   const plat = createPlat(GROUND, site.frame);
   attachIndex(plat, { gridCellCm: 5000 });
@@ -158,7 +154,7 @@ function traceRun(boundary: ReturnType<typeof densify>, gates: Corner[], cost?: 
   const outer = commitOuterRing(site, k);
   if (!outer.ok) throw new Error(`ladders: the outer ring was refused: ${outer.code}`);
   const sites: GateSite[] = gates.map(([x, y], i) => ({ ordinal: i, at: P(x, y), bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }));
-  const r = baseEnceinte.trace(boundary, sites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, cost === undefined ? {} : { costField: cost });
+  const r = baseEnceinte.trace(boundary, sites, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
   if (!r.ok) throw new Error(`ladders: the trace was refused: ${r.code} ${r.detail}`);
   const t: Tally = {};
   readTrace(t, r.value.traced.report.rungs);
@@ -247,7 +243,6 @@ export const LADDER_FIXTURES: readonly LadderFixture[] = Object.freeze([
   // F-WALL's gate rungs on S3's slice, its trace rungs on the registered EnceinteStrategy.
   { id: 'wall/redraw', forces: 'the small flat town (60 ha walled), S3’s two picks at one node, the later ranking a far candidate next', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S3', override: { S3: { slice: plantedPicks((a, c) => [a, c]) } } }) },
   { id: 'wall/drop', forces: 'the small flat town (60 ha walled), S3’s two picks at one node, the later ranking only that node', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S3', override: { S3: { slice: plantedPicks((a) => [a, a, a, a]) } } }) },
-  { id: 'wall/reoffset', forces: 'a 600 m square with a 60 m notch whose walls a ridge pulls together (the trace self-touches)', run: () => traceRun(densify(NOTCHED), SIDES, RIDGE) },
   { id: 'wall/union-simplify', forces: 'a 600 m square with a 6 m slot that turns at its foot, a gate on the slot’s wall: the smoothing carries one wall’s corner over the other’s (the trace self-touches)', run: () => traceRun(BENT_SLOT, [...SIDES, [300, 25_000]]) },
   // F-NUM's re-propose and reject, F-WORK's queue, F-BUDGET-STAGE on S5's Stage objects.
   { id: 'growth/re-propose', forces: 'the small flat town (60 ha walled), S5c’s insertion of proposal 2 at attempt 0 refused E_BELOW_MIN_EDGE (planted)', run: () => chain({ blueprint: TOWN, seed: 1, until: 'S5', override: { S5: { growth: (k, kernel) => (k === 1 ? plantedInsert(kernel, 'E_BELOW_MIN_EDGE', (p, a) => p === 2 && a === 0) : {}) } } }) },

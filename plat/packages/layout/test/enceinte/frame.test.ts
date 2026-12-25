@@ -109,7 +109,7 @@ describe('the strips at the frame: a corridor cap on the border, and the frame r
     ];
     expect(boundary.some((q) => q.x === at.x && q.y === at.y)).toBe(true);
     const gates: GateSite[] = [{ ordinal: 0, at, bearingCdeg: 0 as GateSite['bearingCdeg'], kind: 'main', forced: false }];
-    const t = traceBase(boundary, gates, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k, { costField: () => 0 });
+    const t = traceBase(boundary, gates, [], site.terrain, { bodies: [], bridges: [] }, { waterfront: 'open', placement: 'aroundAll' }, siteContext(site), k);
     expect(t.ok).toBe(true);
     if (!t.ok) return;
     const stops = [{ kind: 'way' as const, gate: 'gate:0', at, path: [{ x: gx + 5000, y: gy }, at, { x: XB, y: gy }], halfWidthCm: 700 }];

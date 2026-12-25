@@ -7,19 +7,22 @@
 //      the structural `border` role on the Terrain entity, laid across land and water alike (no L0 edge is added) —
 //      and the main plaza as a barrier face: its closed ring carrying the structural `reserved` role, its vertices the
 //      reservation's `attach` rows, the face owned by the reservation (C-0032 (12));
-//   L1 (S5a, k = 1): the trace by the registered EnceinteStrategy `base`, then the strip stand-in (C-0033).
-// The slice is M0-c-01's data (`s3Slice`); nothing here re-solves it.
-import { createRng, err, kernelOp, STAGES, type ConcernId, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type PlatKey, type StageId } from '@plat/kernel';
+//   L1 (S5a, k = 1): the trace by the registered EnceinteStrategy `base` and the strip stand-in (C-0033), in one batch.
+// The slice is M0-c-01's data (`s3Slice`); nothing here re-solves it. The wall's course may slide its gates along their
+// routes: the commit hands back the slice with the gates where they stand, and every later stage reads that one (C-0650).
+import { createRng, err, kernelOp, STAGES, type Committed, type ConcernId, type Kernel, type KernelResult, type KernelTx, type LatticePoint, type Overlay, type PlatKey, type StageId } from '@plat/kernel';
 import type { ChainRef, Enceinte, Gate, Handle, Reservation, StreamOpts, WaterSet } from '@plat/model';
 import { arenaReach } from '@plat/site';
 import { quot } from '../siting/geom.js';
 import { PLAZA_AREA_BAND_HA } from '../siting/plaza.js';
+import { withGatesAt } from '../siting/slice.js';
 import type { S3Slice, Site } from '../siting/types.js';
-import { lat, unitOf } from './plane.js';
-import { layStrips, toFrame } from './strips.js';
-import { baseEnceinte } from './trace.js';
-import type { CostField, EnceinteContext, StripsLaid, StripStop, Traced, WaterGate, XY } from './types.js';
-import { GROUND, generated, waterRings } from './water.js';
+import { heightAt, layCourse, type CourseInput } from './course.js';
+import { crossParams, d2, dist, inside, lat, unitOf } from './plane.js';
+import { layStrips, stripWidths, toFrame } from './strips.js';
+import { BAND_SLACK_CM, bandMoved, baseEnceinte, courseCells, l1Spec } from './trace.js';
+import type { CourseReport, EnceinteContext, LaidLine, StripsLaid, StripStop, Traced, TraceOptions, WaterGate, XY } from './types.js';
+import { arenaVertices, GROUND, generated, waterRings } from './water.js';
 
 /** The route nodes on each side of a gate's edge its way's corridor is taken along (4 × 25 m: past both strips). */
 export const WAY_SPAN_NODES = 4;
@@ -131,8 +134,6 @@ export interface CommitOptions {
   readonly outerRing?: 'commit' | 'present';
   /** The water S1 laid on L0 (the trace's crossings, C-0087); default none. */
   readonly water?: WaterSet;
-  /** The pull's cost surface (default the terrain's). */
-  readonly costField?: CostField;
   readonly key?: PlatKey;
 }
 
@@ -152,23 +153,175 @@ export interface S3Commit {
 }
 
 /**
- * S5a's trace for the slice and its strips (§4.4 S5a for k = 1; C-0033, C-0226 (2), (10)): the registered strategy
- * `base` on S3's outline and gate sites around the plaza, then the strip stand-in — the strips stopping at each main
- * gate's way, taken along the gate route's own lattice edge at the gate with half the `through` class's widest corridor
- * at the rung (C-0226 (10)), at each water gate's water, and the glacis at the map border. The arena must already hold
- * S3's L1 batch. A refusal is returned with its code and detail; a refused batch writes nothing (the trace's batch
- * stands when the strips' is refused). The warnings are the trace's, then the strips'.
+ * A kernel whose batches are parts of one batch already open, `o` its overlay (C-0650): `tx` runs the callback it is given
+ * there and passes a refusal on, every other call is the kernel's own. The callback that opened `o` returns a part's
+ * refusal as its own, so the batch undoes every part. A declared batch inside is refused.
  */
-export function traceWithStrips(
-  slice: S3Slice,
-  k: Kernel,
-  arena: PlatKey,
-  water: WaterSet,
-  costField: CostField | undefined,
-  plaza: Reservation,
-): KernelResult<{ enceinte: Enceinte; gates: readonly Gate[]; waterGates: readonly WaterGate[]; traced: Traced; strips: StripsLaid; slice: S3Slice }> {
+export function partsOfBatch(k: Kernel, o: Overlay): Kernel {
+  const tx = <T>(_spec: KernelTx, fn?: (overlay: Overlay) => KernelResult<T>): KernelResult<Committed<T | KernelResult<unknown>[]>> => {
+    if (fn === undefined) return err('E_INVARIANT', 'partsOfBatch: a declared batch inside an open one');
+    const r = fn(o);
+    return r.ok ? { ok: true, value: { record: null, value: r.value }, warnings: r.warnings } : err(r.code, r.detail);
+  };
+  return Object.freeze({ ...k, tx }) as Kernel;
+}
+
+/** How far each way of its gate a street's line reaches at the least (cm): a gate may move 120 m. */
+export const STREET_REACH_CM = 15_000;
+/** A street's crossing of the wall counts as its gate's this near the gate's point (cm). */
+export const OWN_CROSSING_CM = 60;
+
+/** The part of a street from the last point `STREET_REACH_CM` or more before its side `side` to the first so far after it. */
+export function streetAbout(path: readonly LatticePoint[], side: number, at: XY): LatticePoint[] {
+  const run = (from: number, step: 1 | -1): number => {
+    let i = from;
+    let far = dist(at, path[i]);
+    while (far < STREET_REACH_CM && i + step >= 0 && i + step < path.length) {
+      far += dist(path[i], path[i + step]);
+      i += step;
+    }
+    return i;
+  };
+  return path.slice(run(side, -1), run(side + 1, 1) + 1);
+}
+
+/** Where a street passes from one side of a closed line to the other, in its order. */
+export function streetCrossings(street: readonly XY[], line: readonly XY[]): XY[] {
+  // The places where the street meets the line, and between each two of them a point that says on which side it runs.
+  const cuts: XY[] = [street[0]];
+  for (let i = 0; i + 1 < street.length; i += 1) {
+    const a = street[i];
+    const b = street[i + 1];
+    const met: number[] = [];
+    line.forEach((c, j) => {
+      const x = crossParams(a, b, c, line[j + 1 === line.length ? 0 : j + 1]);
+      if (x !== null) met.push(x.t);
+    });
+    met.sort((p, q) => p - q);
+    for (const t of [...met, 1]) cuts.push({ x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) });
+  }
+  const out: XY[] = [];
+  let side: boolean | null = null;
+  for (let i = 0; i + 1 < cuts.length; i += 1) {
+    // A stretch of a centimetre says nothing: the line's vertex met on two of its sides.
+    if (d2(cuts[i], cuts[i + 1]) < 1) continue;
+    const now = inside(line, { x: (cuts[i].x + cuts[i + 1].x) * 0.5, y: (cuts[i].y + cuts[i + 1].y) * 0.5 });
+    if (side !== null && now !== side) out.push(cuts[i]);
+    side = now;
+  }
+  return out;
+}
+
+/** The course of a stage 1's wall where it holds: the slice with its gates moved and the laid line; and what the report says. */
+interface Stage1Course {
+  readonly laid: { readonly slice: S3Slice; readonly line: LaidLine } | null;
+  readonly report: CourseReport;
+}
+
+/** A route ending at the rim runs on to the frame's edge (S4's through-road to the margin): the point it ends at, added to `path`. */
+function runToFrame(path: XY[], frame: readonly XY[]): void {
+  if (path.length < 2) return;
+  const a = path[path.length - 2];
+  const b = path[path.length - 1];
+  const d = unitOf({ x: b.x - a.x, y: b.y - a.y });
+  const f = d === null ? null : toFrame(b, d, frame);
+  if (f !== null && (f.x !== b.x || f.y !== b.y)) path.push(lat(f));
+}
+
+/** A route as the road S4 lays on it: its nodes' points, then the run to the frame's edge. */
+function roadOf(slice: S3Slice, route: S3Slice['routes'][number]): LatticePoint[] {
+  const path = route.nodes.map((n) => slice.lattice.points[n]);
+  runToFrame(path, slice.site.frameRing);
+  return path;
+}
+
+/**
+ * What stage 1's course is laid from (C-0650): the slice's rounded outline, its gates and their routes (a gate may move along its
+ * route's own nodes only, `withGatesAt`), the water and the arena's vertices, the plaza, the ground; the map's border with the outer strip's width as its clearance; walls.json's
+ * numbers.
+ */
+export function courseInputOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet): CourseInput {
   const site = slice.site;
-  const ctx = siteContext(site);
+  const { points } = slice.lattice;
+  return {
+    edge: slice.levelSet.outline,
+    streets: slice.gates.map((g) => {
+      const r = slice.routes.find((q) => q.ordinal === g.ordinal);
+      return { at: g.at, line: r === undefined ? g.edge.map((n) => points[n]) : streetAbout(r.nodes.map((n) => points[n]), g.routeIndex, g.at) };
+    }),
+    ways: slice.routes.map((r) => r.nodes.map((n) => points[n])),
+    waters: waterRings(water, k, arena),
+    core: [slice.plaza.ring],
+    height: heightAt(site.terrain),
+    near: arenaVertices(k, arena),
+    frame: { ring: site.frameRing, clearanceCm: stripWidths(site.tables.table('walls').row('era.default')).outer },
+    ...courseCells(site),
+  };
+}
+
+/**
+ * The course of stage 1's wall, or why it is not taken (§4.4 S5a *Trace*; C-0650): `layCourse`'s own reason, a street that
+ * does not cross the line at its own gate, a gate more than 60 cm off its route (`withGatesAt`). A street that crosses the
+ * line once more elsewhere is counted.
+ */
+function courseOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet): Stage1Course {
+  const input = courseInputOf(slice, k, arena, water);
+  const c = layCourse(input);
+  if ('why' in c) return { laid: null, report: { laid: false, why: c.why, held: [], furtherCrossings: 0 } };
+  const near = OWN_CROSSING_CM * OWN_CROSSING_CM;
+  // Read on the roads S4 lays: a gate may stand at its route's last node, on the lattice's rim, where the road runs on.
+  const passed = new Map(slice.routes.map((r) => [r.ordinal, streetCrossings(roadOf(slice, r), c.line)]));
+  const lost = slice.gates.findIndex((g, i) => !(passed.get(g.ordinal) ?? streetCrossings(input.streets[i].line, c.line)).some((q) => d2(q, c.gates[i]) <= near));
+  // Streets share their first stretch: a place is counted once.
+  const further = new Set([...passed.values()].flat().filter((q) => c.gates.every((g) => d2(q, g) > near)).map((q) => `${String(Math.round(q.x))},${String(Math.round(q.y))}`)).size;
+  const not = (why: string): Stage1Course => ({ laid: null, report: { laid: false, why, held: c.held, furtherCrossings: further } });
+  if (lost >= 0) return not(`the street of gate ${String(slice.gates[lost].ordinal)} does not cross the line at its own gate`);
+  const moved = withGatesAt(slice, c.gates);
+  if (!moved.ok) return not(`${moved.code} ${moved.detail}`);
+  return { laid: { slice: moved.value, line: { line: c.line, edge: input.edge, crossings: c.crossings } }, report: { laid: true, why: null, held: c.held, furtherCrossings: further } };
+}
+
+/** What `traceWithStrips` gives: `slice` the one its wall was laid with, the gates where they stand. */
+type Stage1Wall = Pick<S3Commit, 'enceinte' | 'gates' | 'waterGates' | 'traced' | 'strips' | 'slice'>;
+
+/**
+ * S5a's trace for the slice and its strips (§4.4 S5a for k = 1; C-0033, C-0226 (2), (10), C-0650). The arena must already
+ * hold S3's L1 batch. Trace and strips are ONE batch, so a refusal of the strips leaves nothing of the line behind, and
+ * each form of the line is a batch of its own: (1) the course (`courseOf`), its gates moved along their routes; (2) where
+ * no course lies or its batch is refused, the trace on the slice's outline with the gates where they were; (3) that trace
+ * once more with a slack, where the insertion alone moved it past its band (C-0567); the course has no such second try,
+ * for the slack reaches only steps a laid line skips. The report says which form stands and why the course does not. The
+ * refusal given back is the second form's. The fifth argument was the pull's cost surface: it is read no more, and stands
+ * until growth/boundary.ts stops handing `undefined` for it. The warnings are the batch's, one entry a code, the trace's
+ * first.
+ */
+export function traceWithStrips(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaza: Reservation): KernelResult<Stage1Wall> {
+  const form = (s: S3Slice, extra: TraceOptions): KernelResult<Stage1Wall> => {
+    const r = k.tx(l1Spec(arena, STAGES.S5), (o) => wallOf(s, partsOfBatch(k, o), arena, water, plaza, extra));
+    return r.ok ? { ok: true, value: r.value.value as Stage1Wall, warnings: r.warnings } : err(r.code, r.detail);
+  };
+  const told = (r: KernelResult<Stage1Wall>, course: CourseReport): KernelResult<Stage1Wall> =>
+    r.ok ? { ...r, value: { ...r.value, traced: { ...r.value.traced, report: { ...r.value.traced.report, course } } } } : r;
+  const { laid, report } = courseOf(slice, k, arena, water);
+  let course = report;
+  if (laid !== null) {
+    const r = form(laid.slice, { laid: laid.line });
+    if (r.ok) return told(r, course);
+    course = { ...course, laid: false, why: `${r.code} ${r.detail}` };
+  }
+  const first = form(slice, {});
+  const second = bandMoved(first) ? form(slice, { bandSlackCm: BAND_SLACK_CM }) : first;
+  return told(second.ok ? second : first, course);
+}
+
+/**
+ * One form of the wall, written through `k`: the registered strategy `base` on S3's outline and gate sites around the
+ * plaza, then the strip stand-in — the strips stopping at each main gate's way, taken along the gate route's own lattice
+ * edge at the gate with half the `through` class's widest corridor at the rung (C-0226 (10)), at each water gate's water,
+ * and the glacis at the map border.
+ */
+function wallOf(slice: S3Slice, k: Kernel, arena: PlatKey, water: WaterSet, plaza: Reservation, extra: TraceOptions): KernelResult<Stage1Wall> {
+  const site = slice.site;
   const traced = baseEnceinte.trace(
     slice.levelSet.outline,
     slice.gateSites,
@@ -176,9 +329,9 @@ export function traceWithStrips(
     site.terrain,
     water,
     { waterfront: 'open', placement: 'aroundAll' },
-    ctx,
+    siteContext(site),
     k,
-    { key: arena, ...(costField === undefined ? {} : { costField }) },
+    { key: arena, ...extra },
   );
   if (!traced.ok) return err(traced.code, traced.detail);
   const t = traced.value.traced;
@@ -186,15 +339,7 @@ export function traceWithStrips(
   const half = Math.round(site.tables.table('ways').pair('through', `widthM.${site.rung}`)[1] * 50);
   const stops: StripStop[] = [];
   const corridors: Extract<StripStop, { kind: 'way' }>[] = [];
-  // A route ending at the rim runs on to the frame's edge (S4's through-road to the margin): the corridor follows it there.
-  const toRim = (path: XY[]): void => {
-    if (path.length < 2) return;
-    const a = path[path.length - 2];
-    const b = path[path.length - 1];
-    const d = unitOf({ x: b.x - a.x, y: b.y - a.y });
-    const f = d === null ? null : toFrame(b, d, site.frameRing);
-    if (f !== null && (f.x !== b.x || f.y !== b.y)) path.push(lat(f));
-  };
+  const toRim = (path: XY[]): void => runToFrame(path, site.frameRing);
   slice.gates.forEach((g, i) => {
     // The way's centreline near the gate: its route's lattice nodes within WAY_SPAN_NODES of the gate's edge on each
     // side (the route S4 commits, C-0226 (10)).
@@ -239,7 +384,7 @@ export function commitS3Slice(slice: S3Slice, k: Kernel, opts: CommitOptions = {
   }
   const s3 = commitS3Batch(slice, k, arena);
   if (!s3.ok) return err(s3.code, s3.detail);
-  const tail = traceWithStrips(slice, k, arena, water, opts.costField, s3.value.plaza);
+  const tail = traceWithStrips(slice, k, arena, water, s3.value.plaza);
   if (!tail.ok) return err(tail.code, tail.detail);
   return { ok: true, value: { margin, border: s3.value.border, plaza: s3.value.plaza, ...tail.value }, warnings: tail.warnings };
 }

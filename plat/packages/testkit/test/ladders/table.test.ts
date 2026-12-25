@@ -63,7 +63,6 @@ const C0085_BUILT: readonly [string, string, string][] = [
   ['F-RIVER', 'S1', 'inlet'],
   ['F-WALL', 'S3', 'redraw'],
   ['F-WALL', 'S3', 'drop'],
-  ['F-WALL', 'S3/S5a trace', 'reoffset'],
   ['F-WALL', 'S3/S5a trace', 'union_simplify'],
   ['F-BUDGET-STAGE', 'S5d', 'top_up'],
   ['F-BUDGET-STAGE', 'S5d', 'accept_shortfall'],

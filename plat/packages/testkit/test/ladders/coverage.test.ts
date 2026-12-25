@@ -28,7 +28,7 @@ describe('the combined report (C-0109)', () => {
     expect(a.tableProblems).toEqual([]);
     expect(a.plain).toBeNull();
     const built = a.stage.filter((r) => r.status === 'built');
-    expect(built.length).toBe(28);
+    expect(built.length).toBe(27);
     for (const r of built) {
       expect([r.leaf, r.exercised !== null && r.exercised.fixture >= 1]).toEqual([r.leaf, true]);
       expect([r.leaf, r.exercised?.control]).toEqual([r.leaf, 0]);
@@ -188,11 +188,11 @@ describe('the check fails where it must (planted fixtures)', () => {
   it('the summary is numbers and ids only: the counts per leaf, the deferred rows by milestone, the verdicts', () => {
     const r = stageLadderCoverage({ kernel: kernel1(), fixtures: built.map(ok), controls: [] });
     const s = stageCoverageSummary(r) as { rungs: Record<string, { fixture: number; control: number; bugs: number }>; units: Record<string, string>; deferredRows: Record<string, number>; builtRows: number; builtReached: number; builtClean: number; fixtureBugs: number; controlBugs: number; stageCovered: boolean; ladders: number };
-    expect(s.builtRows).toBe(28);
-    expect(s.builtReached).toBe(28);
-    expect(s.builtClean).toBe(28);
+    expect(s.builtRows).toBe(27);
+    expect(s.builtReached).toBe(27);
+    expect(s.builtClean).toBe(27);
     expect(s.ladders).toBe(SECTION_5_2.length);
-    expect(Object.keys(s.rungs).length).toBe(28);
+    expect(Object.keys(s.rungs).length).toBe(27);
     for (const v of Object.values(s.rungs)) expect(v).toEqual({ fixture: 1, control: 0, bugs: 0 });
     expect([s.fixtureBugs, s.controlBugs]).toEqual([0, 0]);
     // Each count's unit (notes row 6): rung uses, but W_CUT_SLID's count is (c)'s slide steps (§4.6 step 8 (c)).
@@ -205,7 +205,7 @@ describe('the check fails where it must (planted fixtures)', () => {
     const leak: LadderFixture = { id: 'plain/leak', forces: 'planted', run: () => ({ [ladderLeafOf(built[4])]: 1 }) };
     const fx = built.map((x) => (x === built[7] ? { id: x.fixture, forces: 'planted: nothing', run: () => ({}) } : ok(x)));
     const s2 = stageCoverageSummary(stageLadderCoverage({ kernel: kernel1(), fixtures: fx, controls: [leak] })) as typeof s & { stageCovered: boolean };
-    expect([s2.builtRows, s2.builtReached, s2.builtClean, s2.stageCovered]).toEqual([28, 27, 27, false]);
+    expect([s2.builtRows, s2.builtReached, s2.builtClean, s2.stageCovered]).toEqual([27, 26, 26, false]);
     expect(s2.rungs[ladderLeafOf(built[4])]).toEqual({ fixture: 1, control: 1, bugs: 0 });
     expect(s2.rungs[ladderLeafOf(built[7])]).toEqual({ fixture: 0, control: 0, bugs: 0 });
   });

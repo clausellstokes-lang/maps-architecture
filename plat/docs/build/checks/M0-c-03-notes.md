@@ -686,6 +686,9 @@ mirror `/home/user/maps-scratch/waves/check-M0-c-03/s5`, PLAT_FUZZ_RUNS=1000, PL
 
 The session's hardening round S6 (J237 (2), J238, J567, J858, J859) on rows Q275 and Q274 (a) to (e). Choices row C-0670,
 ledger row L-1200. One Claude Code cloud container, linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0. The change
+
+The session's hardening round S6 (J237 (2), J238, J567, J858, J859) on rows Q275 and Q274 (a) to (e). Choices row C-0578,
+ledger row L-1004. One Claude Code cloud container, linux:Intel(R) Xeon(R) Processor @ 2.10GHz:4cpu:16gib, Node 24.12.0. The change
 is the round's prototype (`docs/validation/spec-c03-s6-2026-12-23/prototype.patch`), read whole against the entry before it was
 taken; nothing of it was altered. Every figure below was measured by this seat on its own base, the head that holds the wall group's
 two seams, unless it says otherwise.
@@ -787,3 +790,15 @@ The content scan: 0 unreviewed.
   after this round, left alone.
 * **N-s6-6** (the session) The loan `packages/layout/test/enceinte/bend.test.ts` (one expectation, its comment, one added check) lies outside this item's
   owns: `landed` refuses it here, so the managing session writes M0-c-02's record at the landing.
+
+
+## Closing check of S6 (lane `check/M0-c-03-close-s6`, 2026-12-25), for M4 and the session
+
+The verdict is `checks/M0-c-03-s6.md` (PASS). The rows below are this lane's non-blocking findings (its mutants, census and
+made towns in its own scratch `/home/user/maps-scratch/waves/check-M0-c-03/s6`, PLAT_FUZZ_RUNS=1000, PLAT_FUZZ_SEED=20261225;
+ledger row in `CLEAN-ROOM.md`). 56 mutants of its own, no survivor.
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s6c-1 | **N-s6-1 measured on another generator, and read town by town.** 6 000 made towns to `commitRoutes`: one simple street on a 25 m lattice, one later inner point moved to stand 20 to 45 cm beside an earlier point of the street (held in half of the towns), in half a road ending on that earlier point. Refused: base 789, tree 351; a second batch after a refused first: base 94, tree 0; 515 of the base's refusals commit on the tree. **77 towns that the base commits are refused on the tree** ('(way, way:0) branches …; on the lattice courses too'), every one with the moved point HELD and more than 26 cm from the earlier point. Read in seeds 89 and 379: the reading within 26 cm cuts the loop back to the earlier point; the street then runs earlier point, held point, and on past the earlier point within `attractCm` (11 cm and 0.7 cm); that loop of two points holds the held point, `withoutCrossings` answers null in both readings of the spur cut, and `withoutSpurs` returns the part as given, the first loop with it. The base's exact reading made the one cut, and its smoothing then happened to round the earlier point away. Of the 77 the base's town was right in 44; in 27 its way did not pass the held point; in 4 its cut had taken the junction out of the street, so that the road ended 26 to 45 cm beside it (seed 35); in 2 its way began at the hook's tip (seed 1864). MADE input; fails safe, typed; S4 refuses 0 of the 459 towns of the census before and after. CONFIRMED (the counts, the six towns read). | With N-s6-1. Where the spur cut's last loop is the unpinned point and the held point beside it, let the held point take the unpinned point's place when no other part ends there (as `laidPoints` reads it within 26 cm), or keep the cuts already made instead of the part as given; PLAUSIBLE, not tried. Verdict by N-58: MAKE-IT-SUCCEED. | M4 |
+| N-s6c-2 | **A pin of one street within `attractCm` of ANOTHER street's segment is laid onto that street, and nothing reports it.** In 4 of the 6 000 towns above (seeds 444, 1698, 5997, 4423) the road passes the street's gate, or the attach point, at 13 to 25 cm. Both chains fall back to their lattice courses (they meet on every course they have), the kernel takes the batch, and the way ends on the road beside its pin: seed 444, `way:0` ends at (-15000, 2513) for the gate at (-15000, 2500); seed 5997, `way:0` begins at (7, 4) on the road for the attach point (0, 0). No junction is written there. The same on the base in the three towns it commits (it refuses 4423 for LINE 3's reason). MADE input: the road passes the pin by chance. The near relative of N-s6-5 / Q301 (two streets that meet off the lattice with no junction). CONFIRMED (three of the towns read on the tree, the rows of all four on both sides). | With Q301's round: two chains of two ways that still meet on their lattice courses are given their junction or are reported, never taken silently. | M4 (with Q301) |

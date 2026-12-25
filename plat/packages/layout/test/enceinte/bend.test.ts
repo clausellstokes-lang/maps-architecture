@@ -184,7 +184,7 @@ describe('a crossing whose chord would leave the water is routed along its banks
     }
   }, 120_000);
 
-  it('a routed chord settles as every chord does (Y12): a way\'s vertex in the water 10 cm off it, no shore\'s, leaves it not clear — refused before the pull, named, nothing written', () => {
+  it('a routed chord settles as every chord does (Y12): a way\'s vertex in the water 10 cm off it, no shore\'s, leaves it not clear — refused before the batch, named, nothing written', () => {
     const site = smallSite(2);
     const { plat, k } = kernelFor(site);
     expect(commitOuterRing(site, k).ok).toBe(true);
@@ -330,7 +330,7 @@ describe('the base RIVER fixture from the north at seed 5, 900 ha, 30 ha walled 
 describe('the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the replay of M0-x-02 s2 finding (b))', () => {
   const RIVER: BaseBlueprint = { ...RIVER_BLUEPRINT, size: { ...RIVER_BLUEPRINT.size, areaHa: 900 }, walledHa: 30 };
 
-  it('runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 (routed along the south bank) and gate:w3, and S6 and S8 run', () => {
+  it('runBase commits every stage with no bug: stage 2 crosses the river at gate:w2 and gate:w3, each one chord from shore to shore, and S6 and S8 run', () => {
     const r = runBase(RIVER, 2, { kind: 'all' });
     // No bug: a refused S5 would read [{ cls: 'E_INVARIANT', stage: 'S5', … }], with S6 and S8 idle on missing inputs.
     expect(r.report.bugs).toEqual([]);
@@ -350,10 +350,6 @@ describe('the base RIVER fixture at seed 2, 900 ha, 30 ha walled (Q40; the repla
     // Every gate a wall names has its record, naming that wall.
     for (const e of enceintes) expect(gates.filter((g) => g.enceinte === e.id).map((g) => g.id), e.id).toEqual(e.gates);
     expect(enceintes.find((e) => e.id === 'enceinte:2')?.gates.filter((g) => g.startsWith('gate:w'))).toEqual(['gate:w2', 'gate:w3']);
-    // gate:w2 is the crossing that was refused: bank 0 walked one shore vertex along the south bank from the boundary's
-    // crossing (41082, -4616) to (41323, -4451), bank 1 the boundary's crossing of the north bank.
-    expect(verticesWith(plat, 'gate_end', 'gate:w2', 0)).toEqual([P(41323, -4451)]);
-    expect(verticesWith(plat, 'gate_end', 'gate:w2', 1)).toEqual([P(49156, -1003)]);
     const rings = waterRings(r.model.data.get('water') as never, k, GROUND).map((w) => w.ring);
     expect(rings.length).toBeGreaterThan(0);
     const onShore = (q: { x: number; y: number }): boolean => rings.some((w) => ringDist(q, w) <= 1);

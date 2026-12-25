@@ -50,8 +50,8 @@ import {
 import type { ChainRef, Enceinte, Gate, GateSite, Id, Reservation, WaterSet, Way } from '@plat/model';
 import { commitS3Batch, PLAZA_ID, siteContext, traceWithStrips, type S3Batch, type S3Commit } from '../enceinte/commit.js';
 import { crossParams, distToRing, lat, selfTouches, TOUCH_CM, unitOf } from '../enceinte/plane.js';
-import { layStrips, stripWidths, traceLine } from '../enceinte/strips.js';
-import { baseEnceinte, l1Spec } from '../enceinte/trace.js';
+import { layStrips, stripWidths, traceLine, wayThrough } from '../enceinte/strips.js';
+import { BAND_SLACK_CM, bandMoved, baseEnceinte, l1Spec } from '../enceinte/trace.js';
 import type { StripsLaid, StripStop, Traced, WaterGate, XY } from '../enceinte/types.js';
 import { GROUND, waterRings, type WaterRing } from '../enceinte/water.js';
 import { stageThreshold, type WaterPull } from '../siting/field.js';
@@ -279,7 +279,7 @@ export interface Stage1Options {
 export function traceStage1(slice: S3Slice, s3: S3Batch, k: Kernel, opts: Stage1Options = {}): KernelResult<Stage1Trace> {
   const arena = opts.key ?? GROUND;
   const water: WaterSet = opts.water ?? { bodies: [], bridges: [] };
-  const tail = traceWithStrips(slice, k, arena, water, undefined, s3.plaza);
+  const tail = traceWithStrips(slice, k, arena, water, s3.plaza);
   if (!tail.ok) return err(tail.code, tail.detail);
   return ok(tail.value, tail.warnings);
 }
@@ -552,7 +552,7 @@ export function traceStage(
     forced: false,
   }));
   const spans = standingSpans(kernel, arena, water);
-  const host = withinTraceBatch(kernel, (o) => {
+  const arm = (): Seam => withinTraceBatch(kernel, (o) => {
     const again = placeGateVertices(kernel, arena, o, crossings, outline, wet);
     if (!again.ok) return err(again.code, `S5a: the gate vertices could not be put on their ways: ${again.detail}`);
     const moved = again.value.placed.findIndex((q, i) => q.x !== placed[i].x || q.y !== placed[i].y);
@@ -560,7 +560,7 @@ export function traceStage(
     return ok(null);
   }, () => brokenSpan(kernel, arena, spans), 'S5a: the trace');
   const ctx = siteContext(site);
-  const traced = baseEnceinte.trace(
+  const trace = (seam: Seam, slack: { readonly bandSlackCm?: number }): ReturnType<typeof baseEnceinte.trace> => baseEnceinte.trace(
     boundary,
     sites,
     [plaza],
@@ -568,22 +568,36 @@ export function traceStage(
     water,
     { waterfront: 'open', placement: 'aroundAll' },
     ctx,
-    host.kernel,
+    seam.kernel,
     {
       key: arena,
       stage: k,
       enceinteId: opts.enceinteId ?? `enceinte:${String(k)}`,
       core: [previousLine],
       batchStage: STAGES.S5,
+      ...slack,
     },
   );
+  // A trace the insertion moved past its band is made once more, that much inside it, through a seam of its own; where the
+  // second is refused too, the first refusal stands (C-0567).
+  let host = arm();
+  let traced = trace(host, {});
+  if (bandMoved(traced)) {
+    const seam = arm();
+    const second = trace(seam, { bandSlackCm: BAND_SLACK_CM });
+    if (second.ok) {
+      host = seam;
+      traced = second;
+    }
+  }
   if (!traced.ok) return err(traced.code, traced.detail);
   // The trace committed through the armed batch and no other (C-0452 (14)): the splits and the span proof ran there.
   if (host.batches() !== 1) return err('E_INVARIANT', `S5a: the trace committed through ${String(host.batches())} batches of S5a's seam, not its one (C-0452 (14))`);
   const t = traced.value.traced;
   const half = Math.round(site.tables.table('ways').pair('through', `widthM.${site.rung}`)[1] * 50);
-  // The strips keep off the water as stage 1's do (C-0292): the arena's stops (each main gate's way, each water
-  // gate's water) and a water stop for every other water ring; their batch refuses, nothing of the strips written, when
+  // The strips keep off the water as stage 1's do (C-0292): the arena's stops (each main gate's way — the road that stands
+  // through the gate, which `layStrips` reads itself at `half`, C-0567 —, each water gate's water) and a water stop for
+  // every other water ring; their batch refuses, nothing of the strips written, when
   // it would break a span that stood before S5a or leave a setback vertex or edge in the water.
   const era = site.tables.table('walls').row('era.default');
   const widths = stripWidths(era);
@@ -594,7 +608,7 @@ export function traceStage(
     if (!s.ok) return err(s.code, `S5a's strips: ${s.detail}`);
     return wetSetback(kernel, arena, t.enceinte.id, rings);
   }, "S5a's strips");
-  const strips = layStrips(t.enceinte, era, proved.kernel, { key: arena, stops, frame: site.frameRing, ...(opts.ways === undefined ? {} : { ways: opts.ways }) });
+  const strips = layStrips(t.enceinte, era, proved.kernel, { key: arena, stops, wayHalfWidthCm: half, frame: site.frameRing, ...(opts.ways === undefined ? {} : { ways: opts.ways }) });
   if (!strips.ok) return err(strips.code, strips.detail);
   const gateWays = crossings.map((c) => c.way);
   const gates: Gate[] = t.gates.map((g) => {
@@ -748,9 +762,12 @@ function brokenSpan(kernel: Kernel, arena: PlatKey, spans: readonly StandingSpan
 }
 
 /**
- * The strips' stops for a stage k ≥ 2 (C-0292; C-0452 (Q27)): each main gate's way taken along the trace's normal at
- * the gate over `reachCm` on each side with `halfWidthCm` (this stage's rule: the strips also stop wherever an arena
- * way's corridor runs inside their band, which `layStrips` reads itself, RQ5), then a water stop for every water ring,
+ * The strips' stops for a stage k ≥ 2 (C-0292; C-0452 (Q27); C-0567). The gate of a later wall is a vertex of a road
+ * that stands already and may bend or run along the wall, so a gate with a road THROUGH it (`wayThrough`: a run with the
+ * gate's vertex inside it) gets no stop here: `layStrips` reads that road from the arena, whole, and stops the strips at
+ * its corridor along its whole length there (§4.8). The one reader answers for both, so the two never disagree. A gate
+ * with no such run — its road ends or starts there, or two meet there — keeps the stand-in: its way taken along the
+ * trace's normal at the gate over `reachCm` on each side with `halfWidthCm`. Then a water stop for every water ring,
  * as `traceStage1` gives one for every ring (§4.8: the strips end at the banks). `layStrips` merges them with the stops
  * it reads from the arena (Q27): a read stop is dropped where a given one names its gate or its ring, so a water gate's
  * water — the ring of its face, one of `rings` — is stopped by the ring given here, never read twice.
@@ -764,6 +781,7 @@ function stageStops(enceinte: Enceinte, kernel: Kernel, key: PlatKey, halfWidthC
     if (r.view !== 'vertices' || r.vertices.length !== 1) continue;
     const v = r.vertices[0];
     const q = { x: p.vertices.x[v], y: p.vertices.y[v] };
+    if (wayThrough(kernel, key, q) !== null) continue;
     const i = trace.findIndex((u) => u.x === q.x && u.y === q.y);
     const a = trace[i <= 0 ? trace.length - 1 : i - 1];
     const b = trace[i + 1 >= trace.length ? 0 : i + 1];
