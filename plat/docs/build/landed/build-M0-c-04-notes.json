@@ -1,16 +1,16 @@
 {
   "schema": "plat-landed-record/1",
   "item": "build-M0-c-04-notes",
-  "lane": "build/M0-c-04-fix-s9",
-  "lanes": ["build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "build/M0-c-04-fix-s7", "build/M0-c-04-fix-s9"],
+  "lane": "build/M0-c-04-fix-s10",
+  "lanes": ["build/M0-c-04-consolidate-1", "build/M0-c-04-fix-s4", "build/M0-c-04-fix-s5", "build/M0-c-04-fix-s6", "build/M0-c-04-fix-s7", "build/M0-c-04-fix-s9", "build/M0-c-04-fix-s10"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T20:20:40.281Z",
+  "date": "2026-12-25T21:39:21.956Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-04-notes.md", "plat/docs/build/checks/M0-c-04-s6-evidence/census-after.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/census-before.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/line3-tables.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/q132-shift.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/q173-diagnosis.txt", "plat/docs/build/checks/M0-c-04-s6-evidence/related-reds.txt"],
   "counts": { "created": 7, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "2fe8291ad2501e29b57d6e38b320b34e86d7ba8f5dc9d918fdba586a99b70c66", "size": 174181 },
+    { "path": "plat/docs/build/checks/M0-c-04-notes.md", "status": "created", "sha256": "105479dfa5375f79e3611a9a458a59672bafa0aa6e209aadb9e42ff015a1702c", "size": 190237 },
     { "path": "plat/docs/build/checks/M0-c-04-s6-evidence/census-after.txt", "status": "created", "sha256": "a4a0abc943e3fe6d62ff218d580803aaf9567bf3a0b5510f5dce8ae427d122e8", "size": 2082 },
     { "path": "plat/docs/build/checks/M0-c-04-s6-evidence/census-before.txt", "status": "created", "sha256": "8dab127de2dc121e6e1d87d716c9be1575393ca59658b5f5a8b423f6a7e784a7", "size": 1971 },
     { "path": "plat/docs/build/checks/M0-c-04-s6-evidence/line3-tables.txt", "status": "created", "sha256": "b69463519115e5513ad00f15143e0048c0c08240cd82bfd98eae6a54e79e19c3", "size": 25109 },
@@ -21,14 +21,14 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0511", "L-0708", "L-0765", "L-0828", "L-0991", "L-1280", "L-1281"],
-      "lines": ["e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d6e5a37cc0ae0da9", "13fe1eb11485db26", "7241f5ee3e21c9fd", "971ee3cd211e17dc"],
+      "ids": ["L-0511", "L-0708", "L-0765", "L-0828", "L-0991", "L-1280", "L-1281", "L-1330"],
+      "lines": ["e524726d2c84398c", "88ed84958201406d", "ac4acf44f1c43bb5", "d6e5a37cc0ae0da9", "13fe1eb11485db26", "7241f5ee3e21c9fd", "971ee3cd211e17dc", "9065379fa03cac87"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {
       "file": "plat/docs/build/choices.md",
-      "ids": ["C-0354", "C-0452", "C-0475", "C-0501", "C-0575", "C-0750"],
-      "lines": ["b83fd873a9fc5128", "296e69a6000fa43e", "8bfd7c191d9c0aeb", "b0d0e944b85db7a6", "07ddcd26249597f0", "a12ad73bf961e1aa"],
+      "ids": ["C-0354", "C-0452", "C-0475", "C-0501", "C-0575", "C-0750", "C-0790"],
+      "lines": ["b83fd873a9fc5128", "296e69a6000fa43e", "8bfd7c191d9c0aeb", "b0d0e944b85db7a6", "07ddcd26249597f0", "a12ad73bf961e1aa", "482702ab02d00aa0"],
       "removed": []
     }
   ]

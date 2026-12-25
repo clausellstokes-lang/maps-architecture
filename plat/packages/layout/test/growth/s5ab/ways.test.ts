@@ -71,6 +71,7 @@ function handState(): { state: GrowthState; k: Kernel } {
     key: GROUND,
     water: { bodies: [], bridges: [] },
     plaza: c.value.plaza,
+    outward: [],
     field: slice.field,
     enclosure: slice.levelSet.selected,
     lastWithLand: 1,
