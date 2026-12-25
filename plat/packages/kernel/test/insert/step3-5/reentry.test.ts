@@ -290,7 +290,7 @@ describe('notBuilt #3, form (1″) built (round S13): an obtuse corner beyond �
 // Cut back onto X, the chain does not route; onto W, it does: the corner's point lands on W (W_ATTRACTED at V's input
 // point) and the chain commits A – W – B, a simple path, under `invisible` and under a `way` key through M0-a-06's
 // transaction (kernel and kernel-tiny alike). Red under FAR1 (the far tier cut to its nearest candidate). FAR2 (cut to
-// two) holds these two and survives: no case of the regenerated family routes through a third far candidate (stated).
+// two) holds these two; the pin after them is its own (round S18).
 interface FarCase {
   readonly seed: number;
   readonly ways: readonly (readonly (readonly [number, number])[])[];
@@ -351,6 +351,43 @@ describe('Q142 / FAR1 (round S15): the cut back\'s corner-bound tier tries its c
       expect(allProblems(p)).toEqual([]);
     });
   }
+});
+
+// FAR2 (round S18, LINE 5): a cut back that routes through the THIRD candidate of the far tier — the nearest two route
+// nothing — so the tier cut to two (`.slice(0, 2)`) moves the outcome: round S15 stated FAR2 a survivor, no case of
+// family T routing through a third. Found by a search over fans of small angles and strips (the notes' 'Hardening round
+// S18', case 20 379 of its family). Seven ways and lines near (1 900, 2 250), then A (2 014, 2 256) → V (1 845, 2 242) →
+// B (1 944, 2 309): the second arm re-enters the first; the corner's point lands on (1 904, 2 253), 60.0 cm off, a simple
+// path. Under FAR2 the pass refuses and the chain is routed as before, with a branch.
+describe('FAR2 (round S18): the cut back\'s far tier tries a third candidate where the nearest two route nothing', () => {
+  const standing: readonly (readonly (readonly [number, number])[])[] = [
+    [[2018, 1910], [1857, 2396]], [[1953, 2119], [1646, 2801]], [[2036, 1946], [1522, 2885]], [[1808, 2068], [1876, 2468]], [[1839, 2179], [1870, 2653]], [[1817, 2180], [1825, 2590]],
+    [[1936, 2087], [1969, 2044], [2250, 2018], [1978, 2323]],
+  ];
+  const chain: readonly (readonly [number, number])[] = [[2014, 2256], [1845, 2242], [1944, 2309]];
+  const arena = (): Plat => {
+    const p = framed(4000);
+    standing.forEach((e, i) => expect(ins(tx(p, 0), e, [{ role: 'invisible', entity: `s:${i}` }]).ok).toBe(true));
+    return p;
+  };
+  it('under `invisible`: commits with the corner on (1 904, 2 253), a simple path', () => {
+    const p = arena();
+    const r = ins(tx(p, 0), chain, [{ role: 'invisible', entity: 'c1' }]);
+    expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.placed.map((u) => at(p, u))).toEqual(['2027,2268', '1904,2253', '1944,2309']);
+    expect(Math.hypot(1904 - 1845, 2253 - 2242)).toBeCloseTo(60.0, 1);
+    expect(simpleOpen(rowDegrees(p, 'invisible/c1'))).toBe(true);
+    expect(allProblems(p)).toEqual([]);
+    expect(dissolvableProblems(p)).toEqual([]);
+  });
+  it('under a `way` key through M0-a-06\'s transaction: the batch commits, the key a simple run', () => {
+    const p = arena();
+    const r = throughTx(p, 0, chain, 'mandatory', false);
+    expect(r.ok, r.ok ? '' : `${r.code} ${r.detail}`).toBe(true);
+    expect(simpleOpen(rowDegrees(p, 'way/way:c1'))).toBe(true);
+    expect(allProblems(p)).toEqual([]);
+  });
 });
 
 // Form (1′), kept (C-0456): a corner beyond the corner bound of every vertex of the path it re-enters — W 80 cm from the

@@ -23,6 +23,7 @@
 // C-0302. Every distance test here uses + − × ÷ √ only (§3.2 (3)); every tie breaks on lattice positions (y, then x) or
 // canonical keys, never on a slot (§3.3).
 import {
+  allocVertex,
   edgeLevel,
   freeEdgePair,
   freeVertex,
@@ -199,9 +200,11 @@ export interface ChainCtx {
    * are. Pass 5 runs at most once per chain, after the watch / back / null sequence has ended refused for the bound, and
    * only its clean commit counts. Set, every site the third and fourth passes gate on `strip` reads `strip ?? fifth`
    * (step 2's in-bound landings, the segment's two ends judged, the wedge corner's bound, a crossing's in-bound landing),
-   * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2).
+   * and pass 5's own readings run (`fifthReadings` in insertChain, classes E, S, D, W, P, V of notBuilt #2). `ports` (round
+   * S18): the pass read a second time, every segment by the port route first; `viaPorts` that a segment of this pass stands by
+   * the port route, `twisted` that a run of it is no simple path or ring — together they end the pass (insertChain).
    */
-  fifth?: { a: LatticePoint | null; b: LatticePoint | null } | null;
+  fifth?: { a: LatticePoint | null; b: LatticePoint | null; readonly ports?: boolean; viaPorts?: boolean; twisted?: boolean } | null;
   /**
    * Pass 5's reading r8 (round S14, LINE 3; J697: a re-reading of C-0177 (2) under §3.6 step 3's own sentence, which
    * excludes no piece at an end): set by insertChain's `readings` for that reading alone, inside the fifth pass. Set, a
@@ -742,6 +745,19 @@ export function applyLanding(ctx: ChainCtx, l: Landing): VertexId {
   }
   promote(ctx.tx, l.vertex, ctx.n, ctx.warnings, ctx.undo);
   return l.vertex;
+}
+
+/** A free vertex of the chain's own at the lattice point `at`, at the batch's level: allocated, indexed, journalled, its undo kept. */
+export function placeFree(ctx: ChainCtx, at: LatticePoint): VertexId {
+  const p = ctx.p;
+  const v = allocVertex(p, at, ctx.n, 0);
+  ctx.undo.push(() => {
+    setVerticesOut(p, v, -1);
+    freeVertex(p, v);
+  });
+  indexAdd(p, { kind: ITEM_VERTEX, level: ctx.n, slot: v });
+  ctx.tx.journal.vertices.push(v);
+  return v;
 }
 
 /**
