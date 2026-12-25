@@ -205,6 +205,32 @@ describe('LINE 3: a gate whose straight side the laws cut is put again on the si
     expect(gap(c.gates[0], { x: 36077, y: 41500 })).toBeLessThanOrEqual(5);
   });
 
+  /** Four streets that cross one another in a corner, a pond south of them; `more` is what the first one's line runs on to. */
+  const sentBack = (...more: readonly Pt[]): CourseInput => {
+    const through = (y: number, ...line: readonly (readonly [number, number])[]): Street => ({ at: P(38100, y), line: line.map(([x, z]) => P(x, z)) });
+    const first = through(35094, [25639, 43445], [50561, 26743]);
+    return made(381, 40, [
+      { ...first, line: [...first.line, ...more.map((p) => P(p.x, p.y))] },
+      through(31257, [27367, 41735], [48833, 20779]),
+      through(26517, [25875, 17825], [50325, 35208]),
+      through(23875, [27195, 34174], [39554, 22501]),
+      west(381),
+    ], { crossingSlideCm: 0, waters: [{ body: 'w', ring: ringOf(5000, 60).map((p) => P(p.x + 40300, p.y + 4876)) }] });
+  };
+  // The first putting sets gate 0 72 m from its old place, on the straight side that the laws then cut; no side of the cut
+  // line meets its street there any more. In the second case the street comes back 141 m south and meets one: over three bands
+  // off. Asked for by the gate's coordinates: `bent` reads a placed gate beside one left at its old place as bent (N-122).
+  it.each([
+    ['no lawful cut on the sides that are there', 'missed', sentBack()],
+    ['its nearest cut there over three bands off', 'far', sentBack({ x: 50561, y: 21000 }, { x: 30000, y: 21000 })],
+  ] as const)('SENT BACK: a gate the first putting places, %s: it goes back to its old place, told as %s', (_name, why, i) => {
+    const c = laid(i);
+    expect(c.gates[0]).toEqual(i.streets[0].at);
+    expect(c.line.filter((p) => same(p, i.streets[0].at))).toHaveLength(1);
+    expect(c.held.map((h) => [h.at, h.index, h.why])).toEqual([['gate', 0, why]]);
+    expect(nearest(c.line)).toBeGreaterThan(26);
+  });
+
   it('the reasons stand in the ring\'s order, not the streets\'; a street that doubles back has its gate at the nearer cut', () => {
     // Two streets that begin 60 m outside the edge: the west one is met before the east one, whose place is the ring's end.
     const beyond = (x: number): Street => ({ at: P(x * 40000, 0), line: [P(x * 46000, 0), P(x * 60000, 0)] });

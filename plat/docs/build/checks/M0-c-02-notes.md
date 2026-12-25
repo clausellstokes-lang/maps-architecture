@@ -1978,3 +1978,77 @@ row L-1230. Scratch: `/home/user/maps-scratch/waves/build-M0-c-02-s16/` (`census
     passed, 67 red in 19 files, and not one of them is this round's:** the 19 files run on the base mirror at the same seed
     give the same 67 cases, each with the same message. 20 stand in `siting/` (`decks` 8, `shore` 6, `stage-edge` 6), which no
     list of the launch message holds. RELATED@1000 was not run (the round's rule).
+
+## Closing check of hardening round S16 (`check/M0-c-02-close-s16`, 2026-12-25)
+
+`M0-c-02-s16.md`: **FAIL on one line, a missing test alone** — LINE 5: no test holds LINE 3's clause (4), last sentence (a
+gate that the putting again does not place goes back to its old place); the source is right. LINES 1, 2, 3 and 4 are
+confirmed, the gate that is put again among them (J893 (1)). These rows come from this lane's own 45 mutants (40 red, 5
+green), its census of 188 first walls before and after (0 refused on both sides, the entry's six moved) and of 327
+further towns on the tree, and its 600 made squares, all under `/home/user/maps-scratch/waves/check-M0-c-02/s16/`. None
+of the rows below is a blocker (M0.md §3; the brief's (3)); the hardening milestone is M4 unless a row says otherwise.
+
+122. **N-122 a placed gate beside a gate left at its old place is a corner of the line** (`course.ts` `layOnce`, as on the
+    base). A gate told 'missed' or 'far' stands in the line at its old place, on the edge; the gate before or after it on
+    the same straight side then turns toward it. On 600 made squares: 330 such gates on the tree, 331 on the base; the
+    tree has no other gate off its side (the base 135). `repair.test.ts`'s `bent` reads the nearest points that are no
+    gates, and a long side cut in equal parts gives it a point of the spike: it would call such a gate bent. Told in
+    `held` by the left gate's own entry and its turn; a laid line with a gate's sides under 100 degrees is refused by
+    `trace.ts` and the stage is traced on its edge. *Handling:* a made case with a left gate beside a placed one, the
+    measure read from the stops; M4.
+123. **N-123 one made square loses its course.** Half width 460 m, arcs of 40 m, four slanting streets through the east
+    side and the west street, no water, no slide (`fuzz.mts` seed 53): the base lays a course with
+    two gates 'far' (134.91 and 33.23 degrees), the tree answers 'touches itself'. Typed and fail-safe (the edge's own
+    trace follows); six other squares gain a course. *Handling:* the case as a made test of what the putting again does
+    with crossing streets; M4.
+124. **N-124 relief-60 `coarse` 114, gate 3** (a town no list names): told 'missed' (33.56 degrees), at its old place, 2.3 m
+    from a point of the wall where the line turns by 18.9 degrees over arms of 5 m; the course is laid and committed. The
+    same bytes on the base: N-110's rule (a cut in the last 2 % of a side), not this round's. *Handling:* with N-110's
+    hand case; M4.
+125. **N-125 two clauses of LINE 3 whose mutants change nothing I could build.** (a) 'It counts where it is at most 3
+    bands from the old place' in the putting again (`putGate`, the reach asked only where `banded`): green in NEAR; no
+    difference on 600 made squares. The reach is one expression for both puttings, and the first is held by P10's 'more
+    than 120 m away'. (b) 'else its first stop stays' (`putAgain` returns the turned line always): green in NEAR; no
+    difference on 600 made squares nor on the census's 188 towns (lines, gates and digests of L0 and L1 equal). It would
+    show on a wall whose first stop is a gate and whose loop cuts a side without one: the same wall from another first
+    point, other bytes. *Handling:* (a) may ride with LINE 5's test ('far'); (b) a made square whose ring begins just
+    before a gate, a pond elsewhere, by its bytes; M4.
+126. **N-126 the proof on the committed run has a second branch** (`trace.ts`, where the wall does not come back as one run
+    of edges: `placed` and `sideHolds`). It reads the banks as the first branch does; with the banks taken out of it
+    alone `banks`, `trace`, `repair` and `course` stay green (31 tests): no test reaches that branch with a bank. The
+    first branch's mutant is red (eight tests). *Handling:* a case that reaches the branch, or a line saying why none
+    can; M4.
+127. **N-127 the two slips told in L-1230, for the session.** (1) `N/pins.lib.mts.txt` of the entry's folder was opened
+    though the entry does not name it (J871); by the row's account the session's scratch helpers for the same pins. A
+    question about the row under rule (8) (J825 (3)), no failing line; this lane opened nothing under `docs/validation/`
+    and checked the tests against the entry's words and numbers. (2) one `git status` and one `git --version` inside
+    other command lines: read-only, but against 'no git command of any kind'. Not repeated here. *Handling:* the
+    session's.
+
+## Further round S17 of hardening round S16 (`build/M0-c-02-fix-s17`, 2026-12-25)
+
+The one failing line of `M0-c-02-s16.md`: LINE 5, a missing test. Tests alone: no line under `src/` changes, so no output
+moves and the refusal census stands as N-119 and the closing check have it (0 before, 0 after, on 188 towns).
+
+128. **N-128 LINE 5: pinned. N-125 (a) closed with it.** `repair.test.ts`, LINE 3, 'SENT BACK', two made cases of one test, on
+    the square of half width 381 m with arcs of 40 m, four crossing streets, the west street and the round pond of the
+    check's witness. (1) The witness itself: gate 0, which the first putting sets at (32098, 39116), stands at its street's
+    `at`, (38100, 35094), told once as 'missed'. (2) The same with the first street's line run on to (50561, 21000) and
+    (30000, 21000), so that it meets the cut line again 141 m from the old place: gate 0 stands at its `at`, told once as
+    'far'. In both the gate stands once on the line, `held` holds nothing else, and no point of the line comes within
+    26 cm of a side that is not its neighbour. The gate is asked for by its coordinates and not through `bent` (N-122).
+    A smaller witness was looked for: without the pond, or without any one of the four streets, the mutant changes nothing.
+
+    | mutant of `putGate`, LINE 3's block run on it in a mirror | red in |
+    |---|---|
+    | none (the control) | nothing: 21 of 21 |
+    | `gates[index] = old;` taken out (the check's 3w) | both cases of 'SENT BACK' and no other test: (32098, 39116) and (32334, 38958) for (38100, 35094) |
+    | the 3 bands not asked in the putting again (3s, N-125 (a), green until now) | 'SENT BACK' (2) alone: (37693, 21000) |
+    | the reason always 'missed' | 'SENT BACK' (2) alone |
+    | the reason always 'far' | 'SENT BACK' (1), ORDER |
+
+    N-125 (b) and N-126 stay open as notes (M4); N-122, N-123 and N-124 are untouched.
+129. **N-129 the gates of the further round.** Install, lint (`probe-red ok`), build exit 0; the content scan 0 unreviewed.
+    NEAR, `test/enceinte` whole at full strength with PLAT_SITE_SEEDS=full (seed 882143358): 27 files, 535 passed, 7 red, N-97's
+    seven by their names. The files that read sources from disk at 1 000 runs: 8 files, 89 passed. The neighbours
+    were not run again: the source is the one N-121 ran them on, to the byte.
