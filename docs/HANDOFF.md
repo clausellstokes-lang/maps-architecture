@@ -18,6 +18,7 @@
 | GX | session_01FE9mEwfh3cGEy9BCizq1kV | `wip/child-c04s10` | M0-c-04 S10 BUILT (9197eefe5 on wip/child-c04s10-leg1, 21:24Z; checked by HA); builds M0-e-04 S8 (entry 249, NEXT 10) with its closing check in the same session; then M0-c-04 S15 (entry 250, NEXT 19) on a base the managing seat names |
 | GZ | session_01FE9mEsqWXgHX2Ua1K6FAz4 | `wip/child-c05s10` | M0-c-05 S10 (one line: a street does not hook back over a crossing), from 10, next 11 |
 | HA | session_01FE9mEvBweaq5yHdxZe91dP | `wip/child-c04s10-check` | closing check of M0-c-04 S10 (built by GX; CHECKONLY on wip/child-c04s10-leg1 @ 9197eefe5; fable, NEXT 17; ids L-1400, C-0840 on) |
+| HC | session_01FE9mEtNP9v9qav9DBMY5Wb | `wip/child-c01s18-check` | M0-c-01 S18, closing check (walls that stop at a river), check only, next 20 |
 
 **The compute children** (`tools/session/gates/run-child.md`; the tree is `wip/seed-router` @ 00a132cf; each reports by one message, a long run also pushes `wip/run-<name>`):
 

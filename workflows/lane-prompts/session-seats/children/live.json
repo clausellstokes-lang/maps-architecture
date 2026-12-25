@@ -881,6 +881,16 @@
    "lanes": [
     "M0-c-04"
    ]
+  },
+  {
+   "letter": "HC",
+   "session": "session_01FE9mEtNP9v9qav9DBMY5Wb",
+   "branch": "wip/child-c01s18-check",
+   "created": "2026-12-25T22:21:35Z",
+   "round": "M0-c-01 S18, closing check (walls that stop at a river), check only, next 20",
+   "lanes": [
+    "check/M0-c-01-close-s18"
+   ]
   }
  ],
  "runs": [
