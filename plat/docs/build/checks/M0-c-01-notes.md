@@ -1587,3 +1587,136 @@ pass (L2m a fault that changed nothing, put right; L3h, L3j, L4j, L4k, L4l, L4n,
 | N-s18-3 | On frames of 30 ha the bridge's gate and a land gate stand 100 m apart on a wall of 60 m radius, and in seven towns the course is refused beside the bridge's gate ('the street of gate 0 does not cross the line at its own gate' five times, a gate's angle and a strip once each); the trace stands in its place and holds. | With the course's next round. | M0's hardening |
 | N-s18-4 | A pond with no deck bounds a town however small it is, as LINE 2 words it: 30 m of quay about a pool of a few square metres. M0 draws none; the hand-laid ponds of `shore.test.ts` are such, and with their towns' old walls (two, a growth of 1.6) three more of its cases would turn red. | A least size for a water that stops a wall, when M1 draws ponds; or the shore tests' ponds with a rule of their own. | M1 |
 | N-s18-5 | Where the edge turns from the land to the quay it can turn by more than 60 degrees over arms of 25 m: 71 on river CITY 23, 94 on relief-60 12 (`stage-edge.test.ts`'s bound for a rounded edge). The wall's course rounds it. | The bound read off the river front, with those towns. | the chain |
+
+## Closing check of hardening round S18 (lane `check/M0-c-01-close-s18`, 2026-12-25) — two failing lines in the verdict (one in the source, one a missing test), the notes here
+
+Verdict in `checks/M0-c-01-s18.md`: FAIL on LINE 4 (d). F1, a fault in the SOURCE: `siting/bank.ts` `bridgeOf` ranks the front nodes to the point 30 m out ON the
+deck, where the line says the point `quayCm` BEFORE its near end (one token). F2, a MISSING TEST: no test holds "no edge over a bounding river but those whose two
+ends lie within one spacing of this deck's segment"; the builder's alive mutant L4p is not equivalent. Everything else of the seven lines stands on this check's own
+evidence. Stores and logs: `/home/user/maps-scratch/waves/check-M0-c-01/` (`plan.md`, `gates/`, `near/`, `mut/`, `mutant-table.md`, `census/`, `probe/`, `pin/`).
+
+**The test owed, whole (F1 and F2 together; for `packages/layout/test/siting/bank.test.ts`, inside 'the gates by the river and the bridge\'s (LINE 4)'; `made`,
+`deck`, `P`, `s3Slice`, `DeckSegment` and `S3Slice` are that file's own).** Tried in this check's mirrors as `pin/bank-s20.test.ts`: on the tree's source both cases
+are red (23.2 m at seed 1; 26.1 m at seed 5); with `beyond(near, far, quay)` in `bridgeOf` both are green (0.1 to 4.7 m); with that change and L4p (`overDeck` left as
+`quayside` alone) the second is red (20.3 m at seed 5).
+
+```ts
+  /** How far (cm) the bridge's pick stands beside the line of the deck its road takes. */
+  const besideItsDeck = (s: S3Slice): number => {
+    const d = s.lattice.costs.water.decks.find((k) => k.id === s.report.river?.gates?.bridge) as DeckSegment;
+    const p = (s.picks.find((q) => q.ordinal === 0) as S3Slice['picks'][number]).at;
+    return Math.abs((d.b.x - d.a.x) * (p.y - d.a.y) - (d.b.y - d.a.y) * (p.x - d.a.x)) / Math.hypot(d.b.x - d.a.x, d.b.y - d.a.y);
+  };
+
+  it('of the front nodes the one nearest the point 30 m before the deck is tried first: the pick stands within 10 m of the deck\'s line, not a row to the side', () => {
+    // Ranked to the point 30 m out on the deck instead, the first is a node of the front's nearest row, 18 to 26 m beside the line.
+    for (const seed of [1, 2, 4, 5, 6, 7]) for (const w of [4_000, 6_000]) {
+      const s = s3Slice(made({ seed, w }));
+      expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+      expect(besideItsDeck(s)).toBeLessThan(1_000);
+    }
+  });
+
+  it('the way over the river takes the deck it is looked for at, though a second one lies 25 m beside it: the pick stays at the first deck\'s line', () => {
+    // With every deck's edges open to the way, the road found from the node at deck 0 runs over deck 1; it is refused and the pick moves 20 m off.
+    for (const seed of [5, 6, 7]) {
+      const s = s3Slice(made({ seed, decks: [deck(0, P(15_000, 0), P(21_000, 0)), deck(1, P(15_000, 2_500), P(21_000, 2_500))] }));
+      expect(s.report.river?.gates?.bridge).toBe('bridge:0');
+      expect(besideItsDeck(s)).toBeLessThan(1_000);
+    }
+  });
+```
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s18c-1 | **F1, for round S20 and for the rounds built on `bridgeOf` (M0-c-04 S14, S16).** `bank.ts` line 563: `nearestFirst(s.front.filter(…), beyond(near, far, -quay))`. `beyond(end, other, cm)` goes `cm` beyond `end` AWAY from `other`, so `-quay` lies 30 m towards the far end, in the river; the line and the trial form (`on = near − axis × quayCm`, the axis from near to far) put it on the land. The front's nearest row then wins over the node on the deck's line. Measured (`probe/sign.*`, `census/p1-inland.jsonl`): made towns, seeds 1 to 12, decks of 40 and 60 m: 15 of 24 change, the pick 17.7 to 26.1 m beside the deck's line today, 0.1 to 4.7 m with the sign as worded (seed 3: 24.0 → 19.3 m; seeds 9 and 12 keep their node 17.3 and 19.9 m off, five towns have no bridge gate either way). 71 bounded towns (62 of the builder's census, 9 of this check's own): 29 S3 digests move; river 400 ha 141, small river 27 and relief-60 29 at 110 m take the deck before the one they take today (`bridge:7` → `bridge:6`, `bridge:1` → `bridge:2`, `bridge:18` → `bridge:13`), river 400 ha 114 gains its bridge gate (62 → 63 with one); no town refused, no S4 part lost, no course turned to the trace, no point of a line, wall or land road at the river. | `beyond(near, far, quay)`; the pin above; a DECLARED SHIFT for the bounded towns that have a bridge gate, said in the round's choices row. No test of `bank.test.ts` or `backbone/bridge.test.ts` moves with it (43 of 43 green on the changed source). | S20 |
+| N-s18c-2 | **F2.** The builder's L4p ("the river crossed beside any deck") is alive here too (`bank.test.ts`, `backbone/bridge.test.ts`: 43 of 43) and is not equivalent: on 100 made towns with two decks 25 to 100 m apart (`probe/twodecks.*`) the slice differs in 12, the bridge's pick at another node in 10 and the report's deck another in one (today's sign; 11 and 9 with the sign mended). "No law is broken" holds, and the promise of LINE 4 (d) still has no test. | The second case of the pin above. | S20 |
+| N-s18c-3 | Mutant 2k (`PIECE_HA` 9 for 7) lives: the pins hold 'crossed' with far more than 9 ha beyond (x = 150 m) and 'piece' between 5 and 7 ha (x = 400 m); nothing stands between 7 and 9. The source has 7, as the line says. | A third made river at the x where 7 to 8 ha lie beyond: `crossed`. | M4 |
+| N-s18c-4 | Mutant 3b (`spannedWater`'s `wet` without `!isClosed`) lives and changes no slice of stage 1: a closed node's value never reads `spanned` (its plain land share comes first), and a run of water that passes closed nodes can mark open water only where a crossed brook lies in one lattice row with the quay between two chosen banks 300 m apart or less. No town censused has it. | A made brook that meets the bounding river inside a bend, when the later walls are pinned. | M4 |
+| N-s18c-5 | **For M0-c-04 S14.** Mutant 3f (`keep` read before `isClosed` in the rounding's share) lives. On stage 1 nothing moves by it (54 made towns with the plaza 50 to 100 m from the bank, `probe/keep.*`): every node the plaza's triangles hold lies within 30 m of its ring and is opened by `walledView`, so `keep` meets no closed node there. The test 'in the rounding a closed node keeps its plain land share, held or not' has its held nodes on the quay with a share of 1, where the two orders agree. A later wall's `held` enclosure can hold closed nodes with a lesser share. | A held closed node whose plain share is under 1 in that test (a ring kept clear at the quay's far end, where the town does not reach), with S14's pins. | the chain |
+| N-s18c-6 | The stage-1 line comes nearer a bounding river than the wall's 15 m in 2 of 71 bounded towns: 12.0 m on relief-60 23 with its centre moved to a river of 45 m, 12.5 m on small river 9 (the smoothing cuts a sharp bend of the quay; the builder's LINE 3 says the first). The committed wall stands at 15.00 m or more in all 71, and no point of a line or wall lies in a river. | The smoothing kept only where it keeps half the quay, with N-s18-5. | M4 |
+| N-s18c-7 | The BEFORE side is the builder's store, read and not derived (no tree of the round's base on this container; no git in a seat): `b0/base-0.jsonl`, a third of its census. Against it the tree gives 225 of 225 towns without a bounding river the same S3 digest and 1 → 0 refusals (relief-60 23 at 110 m, `E_INVARIANT` on the base). The other two thirds and 'the three older numbers of seeds 1 to 60 are the base's' (a digest in `rings.test.ts`) are the builder's, PLAUSIBLE. | None asked. | — |
+| N-s18c-8 | **For the managing seat (J825 (3), J871): a reading beyond the rule, by this check.** Looking for the words 'before its near end', this seat printed about 1 100 characters of `docs/validation/walls-at-rivers-2026-12-25/round-c01-s18.json`, a file the entry does not name: they were LINE 4's own words, as the brief has them. Nothing else of the file was read; it is the round's order and holds no research, capture or reference data. The folder's names were listed. | The managing seat's to weigh; said in ledger row L-1460. | — |
+| N-s18c-9 | **For the session (lawful towns a gate or two short, no refusal).** In three of the 62 bounded towns of the third censused F-WALL drops a land gate that stood on the base: relief-60 CITY 44 (7 asked, 5 stand: picks 3 and 6 re-drawn three times against gates 1 and 4, 22 to 72 m on, and dropped), relief-60 CITY 62 (5 asked, 4: pick 3 against gate 2), small river 93 (2 asked, 1: pick 1 against gate 0). The base's store has every gate in all three (8, 6 and 2 of N before the count by the water). The land picks stand on less of the edge now (none on the front, none within 100 m of it) and their roads keep to the land's lattice, so two can leave by one place; the rungs are reported, S1 to S4 build with no bug. With F1 mended the three are the same. The builder's notes name no drop. | The re-draw's places for a bounded town (the first well apart on the land side), or N's count read after the picks that are left; with the chain's towns. | the chain |
+
+## Fix round S20 (lane `build/M0-c-01-fix-s20`, 2026-12-25) — the two failing lines of `checks/M0-c-01-s18.md`
+
+Two files of code: `siting/bank.ts` (one token in `bridgeOf` and a comment line) and `test/siting/bank.test.ts` (three cases). Choices row C-0880, ledger row L-1461. Stores and logs: `/home/user/maps-scratch/waves/build-M0-c-01-fix-s20/`.
+
+* **F1 — FIXED (DECLARED SHIFT), PINNED.** The front nodes of a deck are ranked to `beyond(near, far, quay)`, the point on the deck's line the quay's width before its near end. Held by 'of the front nodes the one nearest the point 30 m before the
+  deck is tried first …', the check's own case as it stands in its notes (seeds 1, 2, 4, 5, 6, 7, decks of 40 and 60 m), and, as the managing seat asks, by 'so too at a deck that runs along no axis …': a deck of 69 m aslant over the
+  straight river, up it and down it, and decks of 54 m over a river that leans by one in two to either side, each with its ends named in both orders in the plan. S18's source has the pick 24.3 to 32.8 m beside those decks' lines, this one 0.6 to 6.3 m.
+* **F2 — PINNED, no change of source.** 'The way over the river takes the deck it is looked for at …', the check's second case as it stands.
+
+| mutant | red in (LINE 4's 13 cases of `bank.test.ts`, one worker) |
+|---|---|
+| S18's sign, `beyond(near, far, -quay)` | all three cases (23.2 m, 24.9 m, 26.1 m) |
+| the ends turned, `beyond(far, near, quay)` and `beyond(far, near, -quay)` | all three, the same figures |
+| the near end read as the one the plan names first | the case of the slanted decks, and 'river CITY 25 at 60 m …' (no bridge gate) |
+| L4p, the river crossed beside any deck | the second deck's case alone (20.3 m) |
+
+### The towns (S18's source → this one, S1 to S4)
+
+Every town a river bounds in S18's census and in the closing check's forty (181, and relief-60 25 at 110 m), on both sources; the 256 towns with no bounding river of the check's two stores on this one.
+
+| | S18 → S20 |
+|---|---|
+| refused (J264) | 1 → 1, the same: relief-60 25 with its centre moved, 110 m (LAWFUL, MAKE-IT-SUCCEED, M1's siting, as S18 has it) |
+| bounded towns with a bridge gate | 153 → 155 of 181: relief-60 CITY 9 and river 400 ha 114 gain theirs, none loses one |
+| S3 digest moved | 72 of 181; 0 of 256 with no bounding river (every figure of the census as the check has it) |
+| S4 parts unserved, bounded | 0 → 0 |
+| a line, wall, land road or gate in or over a bounding river, or a bridge's road without its span at S4 | 0 → 0 |
+| the trace for the course | 7 → 8: small river 32 (N-s20-1) |
+
+In 29 of the 72 the bridge's gate stands where it stood and the road to it, or a land gate drawn after it, has moved.
+
+**For M0-c-04 S14 and S16: every town whose first bridge gate moves by more than 5 m** (38; the gate as it stands on the wall's course, metres in the frame; 'centre moved' as in S18's census). Four take another deck, two gain a gate.
+
+| town | S18 | S20 | m |
+|---|---|---|---|
+| relief-60 9 | none | bridge:18 (-79.3, -438.0) | – |
+| relief-60 20 | bridge:19 (166.6, -359.7) | bridge:19 (147.9, -352.5) | 20.0 |
+| relief-60 11 centre moved, 45 m | bridge:13 (-1145.8, 411.1) | bridge:13 (-1135.1, 429.2) | 21.1 |
+| relief-60 17 centre moved, 45 m | bridge:16 (-989.2, 497.8) | bridge:16 (-984.1, 499.4) | 5.3 |
+| relief-60 20 centre moved, 45 m | bridge:23 (1210.5, -234.5) | bridge:23 (1191.9, -238.0) | 19.0 |
+| relief-60 23 centre moved, 45 m | bridge:28 (-90.2, 499.2) | bridge:28 (-109.0, 497.4) | 18.9 |
+| relief-60 26 centre moved, 45 m | bridge:11 (-1221.0, 1162.6) | bridge:11 (-1230.7, 1160.4) | 10.0 |
+| relief-60 29 centre moved, 45 m | bridge:15 (-350.6, -777.6) | bridge:15 (-361.6, -758.4) | 22.1 |
+| relief-60 29 centre moved, 110 m | bridge:18 (-177.2, -1388.2) | bridge:13 (-683.4, -700.5) | 853.9 |
+| river 13 | bridge:22 (-112.9, -232.5) | bridge:22 (-79.0, -266.2) | 47.7 |
+| river 20 | bridge:19 (229.2, -427.0) | bridge:19 (251.0, -437.1) | 24.0 |
+| river 95 | bridge:14 (-945.6, -81.7) | bridge:14 (-960.8, -67.3) | 20.9 |
+| river 96 | bridge:20 (380.2, -654.4) | bridge:20 (359.3, -664.8) | 23.4 |
+| river 153 | bridge:17 (-93.9, -116.3) | bridge:17 (-55.7, -143.4) | 46.9 |
+| river 207 | bridge:15 (-437.0, 582.0) | bridge:15 (-451.2, 558.9) | 27.2 |
+| river 20 centre moved, 25 m | bridge:22 (1242.4, -238.7) | bridge:22 (1264.3, -233.4) | 22.5 |
+| river 31 centre moved, 25 m | bridge:18 (401.0, 475.6) | bridge:18 (378.7, 464.9) | 24.7 |
+| river 34 centre moved, 25 m | bridge:14 (-718.0, 13.4) | bridge:14 (-737.8, 26.4) | 23.7 |
+| river 11 centre moved, 45 m | bridge:11 (-990.9, 502.1) | bridge:11 (-1004.7, 487.2) | 20.3 |
+| river 13 centre moved, 45 m | bridge:27 (-1050.3, -1172.2) | bridge:27 (-1067.9, -1184.4) | 21.3 |
+| river 31 centre moved, 45 m | bridge:18 (487.7, 541.5) | bridge:18 (502.9, 552.5) | 18.8 |
+| river 34 centre moved, 45 m | bridge:15 (-382.4, 89.0) | bridge:15 (-388.4, 69.2) | 20.6 |
+| river 38 centre moved, 45 m | bridge:15 (-984.4, 529.6) | bridge:15 (-969.7, 533.1) | 15.1 |
+| river 13 centre moved, 60 m | bridge:27 (-1103.0, -1202.0) | bridge:27 (-1087.3, -1190.7) | 19.3 |
+| river 20 centre moved, 60 m | bridge:23 (1359.2, -150.5) | bridge:20 (563.3, -495.6) | 867.5 |
+| river 23 centre moved, 60 m | bridge:24 (-295.0, 424.4) | bridge:24 (-277.3, 432.8) | 19.6 |
+| river 29 centre moved, 60 m | bridge:14 (-487.5, -975.1) | bridge:14 (-506.7, -957.5) | 26.0 |
+| river 38 centre moved, 60 m | bridge:17 (-362.9, 257.4) | bridge:17 (-373.8, 257.0) | 10.9 |
+| river 11 centre moved, 110 m | bridge:10 (-1352.4, 225.6) | bridge:10 (-1374.2, 213.2) | 25.1 |
+| river 16 centre moved, 110 m | bridge:21 (732.6, 942.7) | bridge:21 (766.5, 963.9) | 40.0 |
+| river 29 centre moved, 110 m | bridge:14 (-534.4, -967.3) | bridge:14 (-521.9, -981.2) | 18.7 |
+| small river (30 ha) 27 | bridge:1 (-32.3, -56.3) | bridge:2 (59.3, 20.9) | 119.8 |
+| small river (30 ha) 32 | bridge:1 (-59.5, 3.2) | bridge:1 (-104.6, 22.7) | 49.1 |
+| river, 400 ha, 58 | bridge:7 (73.2, 216.3) | bridge:7 (106.9, 208.3) | 34.6 |
+| river, 400 ha, 64 | bridge:12 (77.5, -83.9) | bridge:12 (72.9, -110.3) | 26.7 |
+| river, 400 ha, 109 | bridge:6 (-115.5, 191.7) | bridge:6 (-69.7, 209.9) | 49.3 |
+| river, 400 ha, 114 | none | bridge:6 (2.9, 131.2) | – |
+| river, 400 ha, 141 | bridge:7 (-94.6, -128.5) | bridge:6 (-156.7, -1.3) | 141.5 |
+
+* **Six bounded CITY towns in M0's own place have no bridge gate now** (51 read): river 127, 151 and 208, relief-60 13, 16 and 83. S18's list had relief-60 9 in 208's place, which its census did not hold. N-s18-2's example (relief-60 9 with six front nodes) is served with the one.
+
+@@TESTS@@
+
+| id | observation | suggested handling | milestone |
+|---|---|---|---|
+| N-s20-1 | On small river 32 the bridge's gate comes to stand 49 m on, and the course is refused beside the next gate (`layStrips`: "a side's lines closed no strip face — the inner side: vertex (5353, -57) is gate:1's gate vertex (the face crosses its corridor)"); the trace stands in its place, off the bank, S4 whole. N-s18-3's kind: gates near one another on a wall of 60 m radius. | With N-s18-3. | M0's hardening |
