@@ -34,7 +34,7 @@ const WIDTHS = stripWidths(tableView().table('walls').row('era.default'));
 
 /** The exact lines of a trace at a width, sorted by the side of the trace they lie on. */
 function linesOf(trace: readonly LatticePoint[], w: number, joins: 'round' | 'miter' = 'round'): { inner: LatticePoint[][]; outer: LatticePoint[][] } {
-  const b = buffer([[...trace, trace[0]]], w, joins, 'round', { by: 'exact' });
+  const b = buffer([[...trace, trace[0]]], w, joins, 'round');
   if (!b.ok) throw new Error(`exact-lines.test: ${b.code} ${b.detail}`);
   const rings = b.value.map((r) => [...r]);
   return { inner: rings.filter((r) => insideRing(trace, r[0])), outer: rings.filter((r) => !insideRing(trace, r[0])) };

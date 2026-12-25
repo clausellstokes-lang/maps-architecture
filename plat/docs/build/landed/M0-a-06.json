@@ -1,11 +1,11 @@
 {
   "schema": "plat-landed-record/1",
   "item": "M0-a-06",
-  "lane": "build/M0-a-06-fix-s14",
-  "lanes": ["build/M0-a-06", "build/M0-a-06-fix1", "build/M0-a-06-fix-s1", "build/M0-a-06-fix-s2", "build/M0-a-06-fix-s3", "build/M0-a-06-fix-s4", "build/M0-a-06-fix-s5", "build/M0-a-06-consolidate-1", "build/M0-a-06-fix-s6", "build/M0-a-06-fix-s7", "build/M0-a-06-fix-s8", "build/M0-a-06-fix-s9", "build/M0-a-06-fix-s10", "build/M0-a-06-fix-s11", "build/M0-a-06-fix-s14"],
+  "lane": "session/wall-group-8",
+  "lanes": ["build/M0-a-06", "build/M0-a-06-fix1", "build/M0-a-06-fix-s1", "build/M0-a-06-fix-s2", "build/M0-a-06-fix-s3", "build/M0-a-06-fix-s4", "build/M0-a-06-fix-s5", "build/M0-a-06-consolidate-1", "build/M0-a-06-fix-s6", "build/M0-a-06-fix-s7", "build/M0-a-06-fix-s8", "build/M0-a-06-fix-s9", "build/M0-a-06-fix-s10", "build/M0-a-06-fix-s11", "build/M0-a-06-fix-s14", "session/wall-group-8"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T12:23:43.747Z",
+  "date": "2026-12-25T19:05:54.567Z",
   "ownsSource": "docs/build/M0-work.json",
   "owns": ["plat/packages/kernel/src/tx/", "plat/packages/kernel/test/tx/"],
   "counts": { "created": 44, "changed": 1, "unchanged": 0, "deleted": 0 },
@@ -50,7 +50,7 @@
     { "path": "plat/packages/kernel/test/tx/restore.test.ts", "status": "created", "sha256": "614c32c9b3d0234ae581f9c35f43482e49ce2b98b1c1fc2d923fcbe9c54be525", "size": 46791 },
     { "path": "plat/packages/kernel/test/tx/s9-image-path.json", "status": "created", "sha256": "20d6c3148fd4ff3a4a6d82c752957fc21e4ae50638436bf35c8e8059002c2f44", "size": 3420 },
     { "path": "plat/packages/kernel/test/tx/s9scenarios.ts", "status": "created", "sha256": "858f18800d19da1540318ea374010c238dd9a12c494d202b67a1bba9c21e1877", "size": 5574 },
-    { "path": "plat/packages/kernel/test/tx/savepoint.test.ts", "status": "created", "sha256": "16991c7e127c7d2d1da429bca43ab52a7845b4eeb6fc9901523fb4338c7cf68a", "size": 55102 },
+    { "path": "plat/packages/kernel/test/tx/savepoint.test.ts", "status": "created", "sha256": "7a9b5ba9c079915fb66c5d98c2fa8f772dac016ad1728257a114ed8d76a794e9", "size": 55456 },
     { "path": "plat/packages/kernel/test/tx/shape.test.ts", "status": "created", "sha256": "c169d9299629399ba40508e5b66c63dec188e8f8fa0b2290f096d32818c810c0", "size": 22954 },
     { "path": "plat/packages/kernel/test/tx/source.test.ts", "status": "created", "sha256": "dd34f824aff457905880c830f2e1813324589ff7a09efd2ec1cd4783ef5eea40", "size": 1832 },
     { "path": "plat/packages/kernel/test/tx/support.ts", "status": "created", "sha256": "962c18f9bcea26856fbd56900bb61a0499dd2635510485cdffba600bad16e048", "size": 22181 },
@@ -59,8 +59,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0129", "L-0138", "L-0203", "L-0217", "L-0223", "L-0362", "L-0386", "L-0503", "L-0514", "L-0554", "L-0742", "L-0794", "L-0911", "L-0912", "L-0967", "L-0968", "L-1000", "L-1001", "L-1002"],
-      "lines": ["1241ddf06b8a2937", "5b4bb47d99c006fa", "5aef32ec06e9a2af", "7acfea57dde17932", "d228d3f4c9044ffa", "81e5244ae61b5e9e", "da2d4caea3d22dfe", "ba6dfb3f8adc8585", "6333690c2ec778e8", "da609cb69ee68786", "ffcb305fd633b104", "04b4ff1f0841bf79", "692a4ea1bd29616d", "7328936f6c4970f6", "d19f5aed2a7d0842", "cba1f964870586ac", "e7b5838291ee5a38", "6560c03fe5ac06bd", "850c9ed80c0e0c6a"],
+      "ids": ["L-0129", "L-0138", "L-0203", "L-0217", "L-0223", "L-0362", "L-0386", "L-0503", "L-0514", "L-0554", "L-0742", "L-0794", "L-0911", "L-0912", "L-0967", "L-0968", "L-1000", "L-1001", "L-1002", "L-1203"],
+      "lines": ["1241ddf06b8a2937", "5b4bb47d99c006fa", "5aef32ec06e9a2af", "7acfea57dde17932", "d228d3f4c9044ffa", "81e5244ae61b5e9e", "da2d4caea3d22dfe", "ba6dfb3f8adc8585", "6333690c2ec778e8", "da609cb69ee68786", "ffcb305fd633b104", "04b4ff1f0841bf79", "692a4ea1bd29616d", "7328936f6c4970f6", "d19f5aed2a7d0842", "cba1f964870586ac", "e7b5838291ee5a38", "6560c03fe5ac06bd", "850c9ed80c0e0c6a", "fca01b25f5b6724c"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     },
     {

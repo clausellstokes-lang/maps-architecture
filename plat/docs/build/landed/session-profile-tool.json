@@ -1,18 +1,18 @@
 {
   "schema": "plat-landed-record/1",
   "item": "session-profile-tool",
-  "lane": "session/b03s9-seam-1",
-  "lanes": ["session/profile-tool-1", "session/b03s9-seam-1"],
+  "lane": "session/wall-group-8",
+  "lanes": ["session/profile-tool-1", "session/b03s9-seam-1", "session/wall-group-8"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-23T07:41:33.281Z",
+  "date": "2026-12-25T19:05:57.671Z",
   "ownsSource": "declared",
   "owns": ["plat/bench/src/profile/analyse.ts", "plat/bench/src/profile/bundle.ts", "plat/bench/src/profile/counts.ts", "plat/bench/src/profile/driver.ts", "plat/bench/src/profile/growth.ts", "plat/bench/src/profile/load.ts", "plat/bench/src/profile/sourcemap.ts", "plat/bench/src/profile/types.ts", "plat/bench/test/profile/analysers.test.ts", "plat/bench/test/profile/entry.test.ts", "plat/bench/test/profile/fixtures.ts", "plat/docs/build/checks/profile-tool.md"],
   "counts": { "created": 12, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
     { "path": "plat/bench/src/profile/analyse.ts", "status": "created", "sha256": "5143b1fd79690221978c9121dbe3fe16f36de0238b7237d599b6eabbac0008b7", "size": 11651 },
     { "path": "plat/bench/src/profile/bundle.ts", "status": "created", "sha256": "d2f7dd7de42bf460b2b82723a034600f9c5c3f45c88c6d76301f5f48698b086d", "size": 2991 },
-    { "path": "plat/bench/src/profile/counts.ts", "status": "created", "sha256": "efc213e9d50df204d6241f34ae4a422a96716584b6b9db6994fd21e4df497190", "size": 4255 },
+    { "path": "plat/bench/src/profile/counts.ts", "status": "created", "sha256": "b7949a725094aacd8f18c0ba84a62b9b05148a1c58fb5cd2bb29aed438e59b61", "size": 4228 },
     { "path": "plat/bench/src/profile/driver.ts", "status": "created", "sha256": "1ef37b7483a3ee3a22c9e1b9d43d98b751aea77a796c1e3e1a54211a765eb6e7", "size": 12668 },
     { "path": "plat/bench/src/profile/growth.ts", "status": "created", "sha256": "0b459022f314a91b200ebc9811ae4653bcec8406ad53f5b317a95f00af3e1097", "size": 3414 },
     { "path": "plat/bench/src/profile/load.ts", "status": "created", "sha256": "87b78518807dbcb5ad3a4ddf501b570486b2cdea1b5459edcfd501aaa0b1387f", "size": 1588 },
@@ -26,8 +26,8 @@
   "appends": [
     {
       "file": "plat/CLEAN-ROOM.md",
-      "ids": ["L-0977"],
-      "lines": ["034a8b47585d2a25"],
+      "ids": ["L-0977", "L-1203"],
+      "lines": ["034a8b47585d2a25", "fca01b25f5b6724c"],
       "removed": ["2a1bc950408de821", "b5ae8fb78f132b8a"]
     }
   ]
