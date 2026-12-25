@@ -9,12 +9,29 @@
 // vertex of a lattice triangle that comes within the attraction distance of such a ring is selected, so no mixed
 // triangle — where the contour runs — comes that near it, and the contour keeps the ring inside, clear by at least the
 // attraction distance (§3.6 step 2); the simplify and the smoothing are kept only when they keep it so.
+// A walled stage's selection is rounded (`round`; rounded.ts, C-0566, C-0602): the nodes chosen as above are what the
+// rounding reads, and the rounded nodes are the selection from there on. The land asked of it is the threshold's, the dry
+// nodes with T ≤ t, so that a pocket filled above stands inside that land and not on top of it. The contour then crosses
+// each lattice edge where the share passes the level (`crossingPoint`). An unwalled stage may ask that water be taken only
+// between two of its own banks (`spanReachCm`; no stage asks yet).
 import { BinaryHeap, chaikin, LATTICE, simplify, type Cm, type LatticePoint, type Polygon } from '@plat/kernel';
+import { fieldSources } from './field.js';
 import { area2Of, distToSegment2, insideRing, latticeAt, ringIsSimple, segmentsMeet, type XY } from './geom.js';
+import { crossingAt, landShare, roundSelection, spannedWater } from './rounded.js';
 import type { Field, LevelSet } from './types.js';
 
 /** The Chaikin passes the outline is smoothed with (C-0201 (5): §4.3's two passes of a way's chain, read for the line). */
 export const OUTLINE_CHAIKIN_PASSES = 2;
+
+/** A walled stage's rounding, as `levelSet` is asked for it. */
+interface RoundAsked {
+  /** The reach of a node's share (walls.json `trace.edgeReachM`), in whole centimetres. */
+  readonly reachCm: number;
+  /** 1 on the nodes held whatever their share (the enclosure of stage k − 1); read, never written, and kept by identity. */
+  readonly keep?: Uint8Array | null;
+  /** Is this the first walled stage? */
+  readonly first: boolean;
+}
 
 /** The level set's options: the points the outline keeps as vertices (the gates, which lie on the contour). */
 export interface LevelSetOptions {
@@ -24,6 +41,14 @@ export interface LevelSetOptions {
    * reservations; Q122, C-0496): absent, the selection is T's alone.
    */
   keepClear?: readonly (readonly XY[])[];
+  /** A walled stage's selection rounded, the triangles of `keepClear` held; absent, the selection is as chosen. */
+  round?: RoundAsked | undefined;
+  /**
+   * Water stays chosen only between two chosen banks at most twice this reach (cm) apart, and where at least half of the
+   * land near it is chosen; a water node at T = 0 (the enclosure's) and the triangles of `keepClear` stay. Not read with
+   * `round`, which has its own rule for water. Absent, water is chosen as `selectNodes` chooses it.
+   */
+  spanReachCm?: number | undefined;
 }
 
 /** The clearance (cm) the outline keeps from a `keepClear` ring: §3.6's attraction distance (LATTICE.attractCm). */
@@ -108,6 +133,12 @@ function clearNodes(field: Field, selected: Uint8Array, clear: readonly (readonl
  * filled count.
  */
 export function selectNodes(field: Field, t: number, keepClear: readonly (readonly XY[])[] = []): { selected: Uint8Array; filled: number } {
+  const { selected, pockets } = choose(field, t, keepClear);
+  return { selected, filled: pockets.length };
+}
+
+/** `selectNodes`'s selection, with the pocket nodes filled into it. */
+function choose(field: Field, t: number, keepClear: readonly (readonly XY[])[]): { selected: Uint8Array; pockets: number[] } {
   const { lattice, T } = field;
   const n = T.length;
   const selected = new Uint8Array(n);
@@ -115,6 +146,13 @@ export function selectNodes(field: Field, t: number, keepClear: readonly (readon
   spreadOverWater(field, t, selected);
   // The rings kept clear (Q122, C-0496): the lattice triangles near them selected whole.
   if (keepClear.length > 0) clearNodes(field, selected, keepClear);
+  return { selected, pockets: fillPockets(field, selected) };
+}
+
+/** Every unselected node not connected (through unselected nodes) to the lattice's rim, selected; returns them. */
+function fillPockets(field: Field, selected: Uint8Array): number[] {
+  const { lattice } = field;
+  const n = selected.length;
   // The outside: unselected nodes reached from the rim through unselected nodes.
   const outside = new Uint8Array(n);
   const stack: number[] = [];
@@ -133,14 +171,31 @@ export function selectNodes(field: Field, t: number, keepClear: readonly (readon
       stack.push(v);
     }
   }
-  let filled = 0;
+  const pockets: number[] = [];
   for (let i = 0; i < n; i += 1) {
     if (selected[i] === 0 && outside[i] === 0) {
       selected[i] = 1;
-      filled += 1;
+      pockets.push(i);
     }
   }
-  return { selected, filled };
+  return pockets;
+}
+
+/**
+ * The water of an unwalled stage (`spanReachCm`): of the water nodes chosen, those between two chosen banks with at least
+ * half of the land near them chosen, and those at T = 0; the others go, the triangles near `clear` come back, and the
+ * pockets are filled again, so that a lake inside the town makes no hole. Returns the pocket nodes of both fills.
+ */
+function spanWater(field: Field, selected: Uint8Array, pockets: readonly number[], reachCm: number, clear: readonly (readonly XY[])[]): number[] {
+  const { water } = field.lattice;
+  const share = landShare(field, selected, reachCm);
+  const spanned = spannedWater(field, selected, reachCm);
+  for (let i = 0; i < selected.length; i += 1) {
+    if (water[i] === 1 && field.T[i] !== 0 && !(spanned[i] === 1 && share[i] >= 0.5)) selected[i] = 0;
+  }
+  if (clear.length > 0) clearNodes(field, selected, clear);
+  const first = pockets.filter((i) => selected[i] === 1);
+  return [...first, ...fillPockets(field, selected)];
 }
 
 /** The water the selection reaches from its banks (C-0201 (8)): a Dijkstra over the water nodes alone. */
@@ -181,11 +236,24 @@ function spreadOverWater(field: Field, t: number, selected: Uint8Array): void {
 }
 
 /**
- * The marching-triangle rings of a selection (C-0017): each mixed triangle gives one segment between the midpoints of
- * its two mixed edges, oriented with the selection on its left; segments link at shared midpoints into
- * counter-clockwise rings. Each ring's vertices carry their lattice edge as [inside node, outside node].
+ * Where the contour crosses the lattice edge from the chosen node u to the unchosen node v, snapped (§3.2 (7)): where the
+ * share passes the level on a rounded selection (`crossingAt`), else the edge's midpoint. The one reading of it: the
+ * contour's vertices and the gates are the same points.
  */
-export function marchingRings(field: Field, selected: Uint8Array): { ring: LatticePoint[]; edges: [number, number][] }[] {
+export function crossingPoint(points: readonly LatticePoint[], u: number, v: number, rounded?: LevelSet['rounded']): LatticePoint {
+  const f = rounded === undefined ? 0.5 : crossingAt(rounded, u, v);
+  const a = points[u];
+  const b = points[v];
+  return latticeAt(a.x + f * (b.x - a.x), a.y + f * (b.y - a.y));
+}
+
+/**
+ * The marching-triangle rings of a selection (C-0017): each mixed triangle gives one segment between the crossings of
+ * its two mixed edges (their midpoints; on a `rounded` selection, `crossingPoint`), oriented with the selection on its
+ * left; segments link at shared crossings into counter-clockwise rings. Each ring's vertices carry their lattice edge as
+ * [inside node, outside node].
+ */
+export function marchingRings(field: Field, selected: Uint8Array, rounded?: LevelSet['rounded']): { ring: LatticePoint[]; edges: [number, number][] }[] {
   const { lattice } = field;
   const { points, adjacency } = lattice;
   const n = points.length;
@@ -217,8 +285,8 @@ export function marchingRings(field: Field, selected: Uint8Array): { ring: Latti
       Y = p;
       Z = q;
     }
-    if (selected[X] === 1) seg(X, Y, Z, X); // lone selected: mid(X, Y) → mid(Z, X)
-    else seg(Z, X, X, Y); // lone unselected: mid(Z, X) → mid(X, Y)
+    if (selected[X] === 1) seg(X, Y, Z, X); // lone selected: from XY's crossing to ZX's
+    else seg(Z, X, X, Y); // lone unselected: from ZX's to XY's
   };
   for (let i = 0; i < n; i += 1) {
     const e = adjacency[6 * i];
@@ -240,7 +308,7 @@ export function marchingRings(field: Field, selected: Uint8Array): { ring: Latti
       used.add(k);
       const [u, v] = ends.get(k) as [number, number];
       edges.push([u, v]);
-      ring.push(latticeAt((points[u].x + points[v].x) * 0.5, (points[u].y + points[v].y) * 0.5));
+      ring.push(crossingPoint(points, u, v, rounded));
       const nk = next.get(k);
       if (nk === undefined) throw new RangeError('marchingRings: an open contour (a selected node on the rim)');
       k = nk;
@@ -335,9 +403,14 @@ interface Selection {
   readonly t: number;
   /** The rings kept clear it was taken with. */
   readonly clear: readonly (readonly XY[])[];
+  /** The rounding, or the water's reach, it was taken with. */
+  readonly round: RoundAsked | undefined;
+  readonly span: number | undefined;
   readonly selected: Uint8Array;
   readonly filled: number;
   readonly landCm2: number;
+  /** What `crossingPoint` reads of the rounding. */
+  readonly rounded: LevelSet['rounded'];
   /** How many rings the marching found, and the largest by area (null: none). */
   readonly rings: number;
   readonly best: { ring: LatticePoint[]; edges: [number, number][] } | null;
@@ -349,20 +422,51 @@ interface Selection {
 /**
  * The last selection taken of each field: a stage takes one boundary's outline again for every pin it adds (§4.4 S5b). By
  * the field, never by its lattice, which every stage's field shares. It holds while nobody writes what it was read from
- * (the field's T; the lattice's points, adjacency, water and interior; a clear ring's points) or what a level set hands
- * out (`selected`, `contour`, `contourEdges`).
+ * (the field's T; the lattice's points, adjacency, water, interior and rim, and the nodes the town grows from; a clear
+ * ring's points; the held nodes) or what a level set hands out (`selected`, `contour`, `contourEdges`, `rounded`'s shares).
  */
 const LAST = new WeakMap<Field, Selection>();
 
-/** The selection of `field` at `t` with `clear` kept clear: the last one again where the threshold and the rings (by identity) are its own. */
-function selectionOf(field: Field, t: number, clear: readonly (readonly XY[])[]): Selection {
+/** Were two selections asked with the same rounding: the reach, the held nodes (by identity), first or later? */
+function sameRound(a: RoundAsked | undefined, b: RoundAsked | undefined): boolean {
+  if (a === undefined || b === undefined) return a === b;
+  return a.reachCm === b.reachCm && a.first === b.first && (a.keep ?? null) === (b.keep ?? null);
+}
+
+/** `chosen` rounded (`roundSelection`): the triangles of `clear` held beside `round.keep`, the land asked the threshold's. */
+function roundChosen(field: Field, t: number, chosen: Uint8Array, clear: readonly (readonly XY[])[], round: RoundAsked): ReturnType<typeof roundSelection> {
+  const { lattice, T } = field;
+  const keep = round.keep?.slice() ?? new Uint8Array(chosen.length);
+  if (clear.length > 0) clearNodes(field, keep, clear);
+  let wantNodes = 0;
+  for (let i = 0; i < T.length; i += 1) if (lattice.interior[i] === 1 && lattice.water[i] === 0 && T[i] <= t) wantNodes += 1;
+  return roundSelection(field, chosen, { reachCm: round.reachCm, seeds: fieldSources(lattice), keep, wantNodes, first: round.first });
+}
+
+/**
+ * The selection of `field` at `t` under the options: the last one again where the threshold, the rings kept clear and the
+ * held nodes (by identity), the rounding's reach and stage and the water's reach are its own.
+ */
+function selectionOf(field: Field, t: number, opts: LevelSetOptions): Selection {
+  const clear = opts.keepClear ?? [];
+  const round = opts.round;
+  const span = round === undefined ? opts.spanReachCm : undefined;
   const had = LAST.get(field);
-  if (had !== undefined && had.t === t && had.clear.length === clear.length && had.clear.every((r, i) => r === clear[i])) return had;
+  if (had !== undefined && had.t === t && had.span === span && sameRound(had.round, round) && had.clear.length === clear.length && had.clear.every((r, i) => r === clear[i])) return had;
   const { lattice } = field;
-  const { selected, filled } = selectNodes(field, t, clear);
+  const chosen = choose(field, t, clear);
+  let selected = chosen.selected;
+  let filled = chosen.pockets.length;
+  let rounded: LevelSet['rounded'];
+  if (round !== undefined) {
+    const r = roundChosen(field, t, selected, clear, round);
+    selected = r.selected;
+    filled = r.filled;
+    rounded = { share: r.share, level: r.level, rimAt: r.rimAt };
+  } else if (span !== undefined) filled = spanWater(field, selected, chosen.pockets, span, clear).length;
   let count = 0;
   for (let i = 0; i < selected.length; i += 1) if (lattice.water[i] === 0) count += selected[i];
-  const rings = marchingRings(field, selected);
+  const rings = marchingRings(field, selected, rounded);
   let best: Selection['best'] = null;
   let bestA = -Infinity;
   for (const r of rings) {
@@ -378,21 +482,22 @@ function selectionOf(field: Field, t: number, clear: readonly (readonly XY[])[])
     const p = lattice.points[i];
     obstacles.push([p, latticeAt(p.x + 1, p.y), latticeAt(p.x, p.y + 1)]);
   }
-  const s: Selection = { t, clear: [...clear], selected, filled, landCm2: count * lattice.cellAreaCm2, rings: rings.length, best, g, obstacles };
+  const s: Selection = { t, clear: [...clear], round: round === undefined ? undefined : { ...round }, span, selected, filled, landCm2: count * lattice.cellAreaCm2, rounded, rings: rings.length, best, g, obstacles };
   LAST.set(field, s);
   return s;
 }
 
 /**
- * The level set of `field` at `t` (C-0017): the selection, the exact contour (the largest ring by area when the
+ * The level set of `field` at `t` (C-0017): the selection (rounded with `round`), the exact contour (the largest ring by area when the
  * marching finds several; `rings` counts them) and its outline, simplified and Chaikin-smoothed with `pins` kept.
  */
 export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): LevelSet {
   const { lattice } = field;
   const clear = opts.keepClear ?? [];
-  const { selected, filled, landCm2, rings, best, g, obstacles } = selectionOf(field, t, clear);
+  const { selected, filled, landCm2, rounded, rings, best, g, obstacles } = selectionOf(field, t, opts);
+  const line = rounded === undefined ? {} : { rounded };
   if (best === null) {
-    return { field, t, selected, filled, landCm2, contour: [], contourEdges: [], rings: 0, outline: [], smoothPasses: 0 };
+    return { field, t, selected, filled, landCm2, contour: [], contourEdges: [], rings: 0, outline: [], smoothPasses: 0, ...line };
   }
   const contour = best.ring;
   const pins = pinIndices(contour, opts.pins ?? []);
@@ -410,7 +515,7 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
   const smooth = smoothOutline(simplified, pinIndices(simplified, opts.pins ?? []), lattice.points, g, clear);
   const outline = smooth.outline;
   const passes = smooth.passes;
-  return { field, t, selected, filled, landCm2, contour, contourEdges: best.edges, rings, outline, smoothPasses: passes };
+  return { field, t, selected, filled, landCm2, contour, contourEdges: best.edges, rings, outline, smoothPasses: passes, ...line };
 }
 
 /**
@@ -420,5 +525,5 @@ export function levelSet(field: Field, t: number, opts: LevelSetOptions = {}): L
  */
 export function movedOutline(set: LevelSet, from: LatticePoint, to: LatticePoint, keepClear: readonly (readonly XY[])[] = []): LatticePoint[] | null {
   const outline = set.outline.map((q) => (q.x === from.x && q.y === from.y ? to : q));
-  return keepsSides(outline, set.field.lattice.points, selectionOf(set.field, set.t, keepClear).g, keepClear) ? outline : null;
+  return keepsSides(outline, set.field.lattice.points, guards(set.contourEdges), keepClear) ? outline : null;
 }

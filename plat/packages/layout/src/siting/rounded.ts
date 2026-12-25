@@ -4,7 +4,7 @@
 // level, the level that keeps the region's land. What is narrower than about 0.62 of the reach goes, on either side of the
 // line (93 m at 150 m, calculated for a long straight strip); broad curves stay. The line crosses each lattice edge where
 // the share passes the level, so the lattice's staircase goes too. "Land" is an interior node out of the water
-// (`lattice.interior`, `lattice.water`); a rim node is no ground at all. No stage calls this file yet.
+// (`lattice.interior`, `lattice.water`); a rim node is no ground at all.
 import { BinaryHeap } from '@plat/kernel';
 import { quot } from './geom.js';
 import type { Field, Lattice } from './types.js';
@@ -27,7 +27,7 @@ export interface RoundOptions {
 export interface Rounded {
   /** 1 on the nodes of the result. */
   readonly selected: Uint8Array;
-  /** Per node, the value the level cuts: 1 on a held node, NaN on a rim node. */
+  /** Per node, the value the level cuts: 1 on a held node, 0 where no land lies within the reach, NaN on a rim node. */
   readonly share: Float64Array;
   readonly level: number;
   /** Where the line crosses an edge that ends on a rim node, from the chosen node. */
@@ -197,6 +197,8 @@ export function roundSelection(field: Field, chosen: Uint8Array, opts: RoundOpti
   for (let i = 0; i < n; i += 1) {
     if (interior[i] !== 1) share[i] = NaN;
     else if (keep?.[i] === 1) share[i] = 1;
+    // No land within the reach: none of it is chosen, so a crossing towards the node reads 0, not `landShare`'s mark.
+    else if (share[i] < 0) share[i] = 0;
   }
   // The level each node joins the seeds at, and then the level it is inside at: a node stays outside as long as some way
   // in from the rim meets only nodes that have not joined. Below that level it is selected, above it it is not.

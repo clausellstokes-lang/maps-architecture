@@ -3,6 +3,7 @@
 import type { ConcernId, Frame, Hash128, LatticePoint, SearchGraph, Stream } from '@plat/kernel';
 import type { Destination, GateSite, Terrain } from '@plat/model';
 import type { BaseRung, RungProfile, TableView } from '@plat/tables';
+import type { Rounded } from './rounded.js';
 
 /**
  * A crossing site's deck segment (§4.2 S1 (5): a `Bridge` in state `site`, its two `deck_end` vertices on the banks),
@@ -179,12 +180,15 @@ export interface Threshold {
 export interface LevelSet {
   field: Field;
   t: number;
-  /** 1 on the selected nodes: interior nodes with T ≤ t, and any unselected pocket they enclose (filled, C-0201). */
+  /**
+   * 1 on the selected nodes: interior nodes with T ≤ t, and any unselected pocket they enclose (filled, C-0201); a walled
+   * stage's are those rounded (C-0602).
+   */
   selected: Uint8Array;
   /** The pocket nodes filled into the selection. */
   filled: number;
   landCm2: number;
-  /** The marching-triangle ring at ½ (crossings at edge midpoints, snapped), counter-clockwise. */
+  /** The marching-triangle ring, counter-clockwise: its crossings at edge midpoints, or where `rounded` lays them, snapped. */
   contour: LatticePoint[];
   /** Per contour vertex, the lattice edge it lies on as [inside node, outside node]. */
   contourEdges: [number, number][];
@@ -194,16 +198,20 @@ export interface LevelSet {
   outline: LatticePoint[];
   /** The Chaikin passes the outline kept (a pass that would move a node across it is not applied, C-0201). */
   smoothPasses: number;
+  /** A walled stage's rounding, as its line is laid by it: the values and the level (rounded.ts). Absent: not rounded. */
+  rounded?: Pick<Rounded, 'share' | 'level' | 'rimAt'>;
 }
 
 /**
- * A gate (§4.2 S3 (7)): the first point of its route at T = t₁, on the boundary by construction. In a slice, a gate whose
- * point stood too near a shore for a wall vertex is moved along its own edge, and the outline's vertex with it (C-0601).
+ * A gate (§4.2 S3 (7)): the first point at which its route leaves the stage-1 selection, on the boundary by construction.
+ * In a slice, a gate whose point stood too near a shore for a wall vertex is moved along its own edge, and the outline's
+ * vertex with it (C-0601). The wall's course may move it on along its route (slice.ts `withGatesAt`): it then stands on the
+ * wall, and its edge is the route's there.
  */
 export interface Gate {
   ordinal: number;
   at: LatticePoint;
-  /** The route's lattice edge the gate lies on, as [inside node, outside node], which the contour crosses. */
+  /** The route's lattice edge the gate lies on, as [inside node, outside node], which the contour (a moved gate: the wall) crosses. */
   edge: [number, number];
   /** The index of the edge's inside node within the route's nodes. */
   routeIndex: number;

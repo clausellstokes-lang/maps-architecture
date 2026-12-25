@@ -1,8 +1,9 @@
-// F-WALL's gate rungs by fixture (§4.2 S3 (7), §5.2; C-0085; M0-c-01): two routes reaching T = t₁ at one point
-// re-draw the later pick from its next candidate (≤ 3 attempts), then drop it and report.
+// F-WALL's gate rungs by fixture (§4.2 S3 (7), §5.2; C-0085; M0-c-01): two routes leaving the stage at one point
+// re-draw the later pick from its next candidate (≤ 3 attempts), then drop it and report. The reroute's sites are tilted
+// ones, found again when the edge was rounded (C-0602): of seeds 1 – 40 on four tilts, 160 sites, 36 reroute a route.
 import { dijkstraTree } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import { angularGap, bearingCdeg, edgeBetween, fieldT, flatFixture, GATE_REDRAWS, gateRoutes, pickCandidates, plazaTree, s3Slice, type GatePick, type S3Slice } from '../../src/index.js';
+import { angularGap, bearingCdeg, edgeBetween, fieldT, flatFixture, GATE_REDRAWS, gateRoutes, pickCandidates, plazaTree, s3Slice, type GatePick, type S3Slice, type Site } from '../../src/index.js';
 import { smallSite } from './support.js';
 
 const SITE = smallSite(11);
@@ -22,6 +23,16 @@ function farFrom(s: S3Slice, ...from: number[]): number {
     }
   }
   return best;
+}
+
+/** The flat fixture at `seed` on a plane rising `east` and `north` (rise over run). */
+function tilted(seed: number, east: number, north: number): Site {
+  const site = flatFixture(seed);
+  const t = site.terrain;
+  for (let j = 0; j < t.rows; j += 1) {
+    for (let i = 0; i < t.cols; i += 1) t.heightCm[j * t.cols + i] = Math.round(east * (t.originX + (i + 0.5) * t.cellCm) + north * (t.originY + (j + 0.5) * t.cellCm));
+  }
+  return site;
 }
 
 function pick(ordinal: number, node: number, ranked: number[], s: S3Slice): GatePick {
@@ -116,15 +127,10 @@ describe("F-WALL's gate rungs (C-0085)", () => {
   });
 
   it('a route that re-enters the stage after its gate has its outward stretch re-solved outside: roads leaving = N (C-0201 (6))', () => {
-    // A tilted site (8 % east, 3 % north) bends one route of seed 5 back into the stage beyond its gate.
-    const site = flatFixture(5);
-    const t = site.terrain;
-    for (let j = 0; j < t.rows; j += 1) {
-      for (let i = 0; i < t.cols; i += 1) t.heightCm[j * t.cols + i] = Math.round(0.08 * (t.originX + (i + 0.5) * t.cellCm) + 0.03 * (t.originY + (j + 0.5) * t.cellCm));
-    }
-    const s = s3Slice(site);
+    // A tilted site (8 % east, 3 % north) bends two routes of seed 9 back into the stage beyond their gates.
+    const s = s3Slice(tilted(9, 0.08, 0.03));
     const re = s.report.gateRungs.filter((r) => r.rung === 'reroute');
-    expect(re.length).toBeGreaterThan(0);
+    expect(re.map((r) => r.ordinal)).toEqual([5, 6]);
     for (const r of re) {
       expect(r.to).not.toBe(-1);
       expect(r.attempt).toBeGreaterThanOrEqual(1);
@@ -154,15 +160,15 @@ describe("F-WALL's gate rungs (C-0085)", () => {
   it('a rerouted outward stretch is least-cost outside the stage: its cost is the selection-blocked Dijkstra to the rim (N-c1c-3)', () => {
     // C-0201 (6): the reroute is heap A* from the node just outside the gate to the frame's rim with every selected node
     // impassable; with an admissible heuristic its cost is the least over the rim of a Dijkstra on that blocked graph.
-    // Seeds 5 and 6 on the tilted site each reroute one route (seed 6's is where a heuristic aimed at the old route's
-    // end, mutant H14, ends 27 cm of cost dearer: 243 599 against 243 572).
-    for (const seed of [5, 6]) {
-      const site = flatFixture(seed);
-      const t = site.terrain;
-      for (let j = 0; j < t.rows; j += 1) {
-        for (let i = 0; i < t.cols; i += 1) t.heightCm[j * t.cols + i] = Math.round(0.08 * (t.originX + (i + 0.5) * t.cellCm) + 0.03 * (t.originY + (j + 0.5) * t.cellCm));
-      }
-      const s = s3Slice(site);
+    // On the last two the route ends at another rim node than before: a heuristic aimed at the old end (mutant H14) is no
+    // longer admissible there.
+    for (const [seed, east, north, ends] of [
+      [9, 0.08, 0.03, 'as before'],
+      [17, 0.12, 0.05, 'elsewhere'],
+      [11, 0.2, 0.05, 'elsewhere'],
+    ] as const) {
+      const s = s3Slice(tilted(seed, east, north));
+      expect(s.report.gateRungs.some((r) => r.from !== r.to)).toBe(ends === 'elsewhere');
       const L = s.lattice;
       const g = L.graph;
       const sel = s.levelSet.selected;
@@ -188,31 +194,24 @@ describe("F-WALL's gate rungs (C-0085)", () => {
   });
 
   it("a reroute whose search reaches route.nodes' limit is reported `reroute` to −1 and the route kept: no throw (N-c1c-2)", () => {
-    // The same tilted site; each pick carries its route's own bearing, so the first routes' A* aim at one rim node and
-    // label at most 3 230 nodes, while ordinal 2's reroute (outside the stage, to the whole rim) labels 6 781: a limit of
-    // 5 000 lets every first route through and stops the reroute (F-WORK inside the reroute, C-0201 (6)).
-    const tilted = (): ReturnType<typeof flatFixture> => {
-      const site = flatFixture(5);
-      const t = site.terrain;
-      for (let j = 0; j < t.rows; j += 1) {
-        for (let i = 0; i < t.cols; i += 1) t.heightCm[j * t.cols + i] = Math.round(0.08 * (t.originX + (i + 0.5) * t.cellCm) + 0.03 * (t.originY + (j + 0.5) * t.cellCm));
-      }
-      return site;
-    };
-    const free = s3Slice(tilted());
+    // A tilted site; each pick carries its route's own bearing, so the first routes' A* aim at one rim node and label at
+    // most 4 351 nodes, while ordinal 5's reroute (outside the stage, to the whole rim) labels 8 104: a limit of 5 000 lets
+    // every first route through and stops the reroute (F-WORK inside the reroute, C-0201 (6)).
+    const site = (): Site => tilted(8, 0.08, 0.03);
+    const free = s3Slice(site());
     const picks = free.picks.map((p) => ({ ...p, requestedBearingCdeg: free.routes.find((r) => r.ordinal === p.ordinal)?.bearingCdeg ?? 0 }));
-    const unlimited = s3Slice(tilted(), { picks });
-    expect(unlimited.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 2, with: -1, attempt: 1, from: 126, to: 125 }]);
+    const unlimited = s3Slice(site(), { picks });
+    expect(unlimited.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 5, with: -1, attempt: 1, from: 46080, to: 46082 }]);
     const limit = 5_000;
     const first = gateRoutes(plazaTree(unlimited.lattice), picks, { nodeLimit: limit });
     expect(first.unserved).toEqual([]);
-    const s = s3Slice(tilted(), { picks, routeNodesLimit: limit });
-    expect(s.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 2, with: -1, attempt: 1, from: 126, to: -1 }]);
+    const s = s3Slice(site(), { picks, routeNodesLimit: limit });
+    expect(s.report.gateRungs).toEqual([{ rung: 'reroute', ordinal: 5, with: -1, attempt: 1, from: 46080, to: -1 }]);
     expect(s.report.unserved).toEqual([]);
     // The route kept as solved (it still re-enters the stage after its gate), every gate placed.
     expect(s.routes.map((r) => r.nodes)).toEqual(first.routes.map((r) => r.nodes));
     expect(s.gates.length).toBe(s.n);
-    const k = s.routes.findIndex((r) => r.ordinal === 2);
+    const k = s.routes.findIndex((r) => r.ordinal === 5);
     expect(s.routes[k].nodes.slice(s.gates[k].routeIndex + 1).some((v) => s.levelSet.selected[v] === 1)).toBe(true);
   });
 });

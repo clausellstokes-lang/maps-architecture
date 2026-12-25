@@ -1,9 +1,10 @@
 // Gates, routes and destinations (§4.2 S3 (5), (7), (13); §13.2 roads leaving = N; C-0032; M0-c-01): every gate lies
-// on the level set and is the first point of its route at T = t₁; two routes never share a gate; the routes end at
-// the plaza's attach points; the gate count is the law's.
+// on the level set and is the first point at which its route leaves the stage-1 selection, on a walled stage the rounded
+// one (C-0602); two routes never share a gate; the routes end at the plaza's attach points; the gate count is the law's.
 import { astar } from '@plat/kernel';
 import { describe, expect, it } from 'vitest';
-import { angularGap, bearingCdeg, flatFixture, gatesOnBoundary, gateRoutes, plazaTree, s3Slice, type S3Slice } from '../../src/index.js';
+import { angularGap, bearingCdeg, flatFixture, gatesOnBoundary, gateRoutes, levelSet, plazaTree, s3Slice, type S3Slice } from '../../src/index.js';
+import { crossingAt } from '../../src/siting/rounded.js';
 import { SEEDS, sliceOf, smallSite, vertexIndex } from './support.js';
 
 function check(s: S3Slice): void {
@@ -21,18 +22,20 @@ function check(s: S3Slice): void {
     // On the level set: a vertex of the contour (and of the outline, which pins it) — lattice equality.
     expect(vertexIndex(set.contour, g.at)).toBeGreaterThanOrEqual(0);
     expect(vertexIndex(set.outline, g.at)).toBeGreaterThanOrEqual(0);
-    // The first point at T = t₁: every node before the gate edge is selected (T ≤ t₁), the next node is not.
+    // The first point out of the stage: every node before the gate edge is selected, the next node is not.
     const [u, v] = g.edge;
     expect(r.nodes[g.routeIndex]).toBe(u);
     expect(r.nodes[g.routeIndex + 1]).toBe(v);
     for (let i = 0; i <= g.routeIndex; i += 1) expect(set.selected[r.nodes[i]]).toBe(1);
     expect(set.selected[v]).toBe(0);
-    expect(s.field.T[u]).toBeLessThanOrEqual(s.threshold.t);
-    expect(s.field.T[v]).toBeGreaterThan(s.threshold.t);
-    // The edge's midpoint snapped (§3.2 (7): a half away from zero).
-    const half = (v2: number): number => Math.sign(v2) * Math.round(Math.abs(v2));
-    expect(g.at.x).toBe(half((pts[u].x + pts[v].x) / 2));
-    expect(g.at.y).toBe(half((pts[u].y + pts[v].y) / 2));
+    // The line's crossing on that edge, snapped, and the contour's own vertex there.
+    const line = set.rounded;
+    expect(line).toBeDefined();
+    if (line === undefined) return;
+    const f = crossingAt(line, u, v);
+    expect(Math.abs(g.at.x - (pts[u].x + f * (pts[v].x - pts[u].x)))).toBeLessThan(0.51);
+    expect(Math.abs(g.at.y - (pts[u].y + f * (pts[v].y - pts[u].y)))).toBeLessThan(0.51);
+    expect(set.contourEdges[vertexIndex(set.contour, g.at)]).toEqual([u, v]);
     // Two routes never share a gate.
     const key = `${String(g.at.x)},${String(g.at.y)}`;
     expect(seen.has(key)).toBe(false);
@@ -42,8 +45,30 @@ function check(s: S3Slice): void {
 
 describe('gates on the boundary (§4.2 S3 (7))', () => {
   for (const seed of SEEDS) {
-    it(`seed ${String(seed)}: N gates, each on the level set at its route's first point at T = t₁, none shared`, () => {
+    it(`seed ${String(seed)}: N gates, each on the level set where its route first leaves the stage, none shared`, () => {
       check(sliceOf(seed));
+    });
+
+    it(`seed ${String(seed)}: on T's own set, not rounded, a gate is the midpoint of its route's first edge out of {T ≤ t₁}`, () => {
+      const s = sliceOf(seed);
+      const pts = s.lattice.points;
+      const set = levelSet(s.field, s.threshold.t);
+      // A half away from zero (§3.2 (7)).
+      const half = (a: number): number => Math.sign(a) * Math.round(Math.abs(a));
+      let apart = 0;
+      gatesOnBoundary(s.routes, s.threshold.t, set).forEach((g, k) => {
+        expect(g).not.toBeNull();
+        if (g === null) return;
+        const [u, v] = g.edge;
+        expect(s.field.T[u]).toBeLessThanOrEqual(s.threshold.t);
+        expect(s.field.T[v]).toBeGreaterThan(s.threshold.t);
+        expect(g.at).toEqual({ x: half((pts[u].x + pts[v].x) / 2), y: half((pts[u].y + pts[v].y) / 2) });
+        expect(vertexIndex(set.contour, g.at)).toBeGreaterThanOrEqual(0);
+        // The rounding takes the points at the roads away: the slice's gate stands farther in along the same route.
+        expect(s.gates[k].routeIndex).toBeLessThanOrEqual(g.routeIndex);
+        if (s.gates[k].routeIndex < g.routeIndex) apart += 1;
+      });
+      expect(apart).toBeGreaterThan(0);
     });
 
     it(`seed ${String(seed)}: roads leaving the walled stage = N — each route leaves the selection once and never re-enters`, () => {

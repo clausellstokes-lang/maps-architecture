@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { fieldSources } from '../../src/siting/field.js';
 import type { XY } from '../../src/siting/geom.js';
 import { crossingAt, landShare, roundSelection, spannedWater, type Rounded, type RoundOptions } from '../../src/siting/rounded.js';
-import { buildLattice, marchingRings, selectNodes, siteCosts, type Field, type Lattice } from '../../src/index.js';
-import { P, SEEDS, sliceOf, smallSite } from './support.js';
+import { buildLattice, levelSet, marchingRings, selectNodes, siteCosts, type Field, type Lattice } from '../../src/index.js';
+import { P, SEEDS, sharpest, sliceOf, smallSite } from './support.js';
 
 const M = 100;
 const REACH = 150 * M;
@@ -74,29 +74,6 @@ function linesOf(L: Lattice, r: Rounded): XY[][] {
       return { x: L.points[u].x + f * (L.points[v].x - L.points[u].x), y: L.points[u].y + f * (L.points[v].y - L.points[u].y) };
     }),
   );
-}
-
-/** The sharpest outward turn (degrees) of a counter-clockwise ring where `where` says, read every 5 m with arms of 25 m along the ring. */
-function sharpest(ring: readonly XY[], where: (p: XY) => boolean = () => true): number {
-  const s = [0];
-  ring.forEach((p, i) => s.push(s[i] + Math.hypot(ring[(i + 1) % ring.length].x - p.x, ring[(i + 1) % ring.length].y - p.y)));
-  const length = s[ring.length];
-  const at = (t: number): XY => {
-    const u = ((t % length) + length) % length;
-    let k = s.findIndex((v) => v > u) - 1;
-    if (k < 0) k = ring.length - 1;
-    const f = (u - s[k]) / (s[k + 1] - s[k]);
-    const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
-    return { x: a.x + f * (b.x - a.x), y: a.y + f * (b.y - a.y) };
-  };
-  let worst = 0;
-  for (let t = 0; t < length; t += 5 * M) {
-    const [a, b, c] = [at(t - 25 * M), at(t), at(t + 25 * M)];
-    if (!where(b)) continue;
-    const turn = ((Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x)) * 180) / Math.PI;
-    worst = Math.max(worst, ((turn + 540) % 360) - 180);
-  }
-  return worst;
 }
 
 /** The nodes of `sel` where `where` says. */
@@ -185,6 +162,19 @@ describe('landShare: the weight of the chosen land over the weight of the ground
     expect(landShare(fieldOn(lake), chosen, 4000)[id(4, 4)]).toBe(-1);
     expect(landShare(fieldOn(lake), chosen, 4000, true)[id(4, 4)]).toBe(0);
     expect(landShare(fieldOn(lake), chosen, 4000)[id(4, 3)]).toBe(1);
+  });
+
+  it('towards water beyond the reach of all land the value is 0, no mark: the line falls where the share passes the level', () => {
+    const lake = { ...L, water: chosenOf(81, ...[0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap((i) => [3, 4, 5].map((j) => id(i, j)))) };
+    const chosen = landIn(lake, () => true);
+    // The lake's first row held, so that the line runs between it and the middle row, which no land is near.
+    const keep = chosenOf(81, ...[1, 2, 3, 4, 5, 6, 7].map((i) => id(i, 3)));
+    const r = roundSelection(fieldOn(lake), chosen, { reachCm: 4000, seeds: [id(4, 1)], keep, wantNodes: 14, first: true });
+    expect(landShare(fieldOn(lake), chosen, 4000)[id(4, 4)]).toBe(-1);
+    expect([r.selected[id(4, 3)], r.selected[id(4, 4)], r.share[id(4, 3)], r.share[id(4, 4)]]).toEqual([1, 0, 1, 0]);
+    expect(r.share.every((v, i) => v >= 0 || lake.rim[i] === 1)).toBe(true);
+    expect(crossingAt(r, id(4, 3), id(4, 4))).toBeCloseTo(Math.min(0.9, 1 - r.level), 12);
+    expect(r.level).toBeGreaterThan(0.1);
   });
 
   it('the same nodes in another order of indices give the same shares, bit for bit', () => {
@@ -524,11 +514,15 @@ describe('the shapes, flat ground, a reach of 150 m', () => {
 
   it("the flat fixture's stage 1: the same land, and the points on the roads gone", () => {
     for (const seed of SEEDS) {
-      const { field, lattice, levelSet: set, plaza } = sliceOf(seed);
+      const { field, lattice, levelSet: own, plaza, threshold } = sliceOf(seed);
+      const set = levelSet(field, threshold.t);
       const want = landOf(lattice, set.selected);
       const keep = selectNodes(field, -1, [plaza.ring]).selected;
       const r = roundSelection(field, set.selected, { reachCm: REACH, seeds: fieldSources(lattice), keep, wantNodes: want, first: true });
       expect(sharpest(set.contour)).toBeGreaterThan(60);
+      // The slice stands on it.
+      expect(own.selected).toEqual(r.selected);
+      expect(own.rounded).toEqual({ share: r.share, level: r.level, rimAt: r.rimAt });
       sound(lattice, r, want);
       for (let i = 0; i < keep.length; i += 1) if (keep[i] === 1) expect(r.selected[i]).toBe(1);
     }

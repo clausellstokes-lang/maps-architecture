@@ -25,14 +25,19 @@
 // the attraction distance of the reservation are selected whole, so the boundary S3's trace pins never crosses the core
 // it must enclose (§4.2 S3 (9), F-WALL) — where T alone already holds them (every flat CITY seed), nothing moves. The
 // gates and the committed outline read that set from one derivation (`stageOneSet`; round S6, N-s4c-1).
-import { CONCERNS, STAGES, type LatticePoint } from '@plat/kernel';
+// A walled stage 1 stands on its rounded selection (C-0602; levelset.ts, rounded.ts), its reach walls.json's
+// `trace.edgeReachM`: the gates, F-WALL's rungs, the deck rule, the reroute and the outline all read that one. t₁, its land
+// and T are read before the rounding. An unwalled stage 1 has no reach and stays as T gives it.
+// The wall's course may slide a gate along its route (§4.4 S5a *Trace*): `withGatesAt` gives the slice that names the new
+// points, for every later stage to read.
+import { CONCERNS, err, ok, STAGES, type KernelResult, type LatticePoint } from '@plat/kernel';
 import type { Destination, GateSite } from '@plat/model';
 import { workLimitOf, loadWorkLimits } from '@plat/tables';
 import { fieldT, stageThreshold, type FieldOptions } from './field.js';
 import { clearPoint, GATE_CLEAR_CM, gateCount, gatePicks, gatesOnBoundary } from './gates.js';
-import { bearingCdeg, HA_CM2, quot } from './geom.js';
+import { bearingCdeg, distToSegment2, HA_CM2, quot } from './geom.js';
 import { buildLattice, inWater, nearShore, siteCosts } from './lattice.js';
-import { levelSet, movedOutline } from './levelset.js';
+import { levelSet, movedOutline, type LevelSetOptions } from './levelset.js';
 import { plaza as drawPlaza } from './plaza.js';
 import { gateRoutes, plazaTree, rerouteOutside, resolveOffDecks } from './routes.js';
 import type { Field, Gate, GatePick, GateRoute, GateRung, Lattice, LevelSet, S3Slice, Site, Threshold, UnservedRoute } from './types.js';
@@ -51,11 +56,17 @@ export interface SliceOptions {
 /** F-WALL's re-draw cap (§4.2 S3 (7): "≤ 3 attempts"). */
 export const GATE_REDRAWS = 3;
 
+/** How far from its route's lattice edge a gate's new point may stand (cm; `withGatesAt`). */
+export const GATE_OFF_ROUTE_CM = 60;
+
+/** A walled stage 1's rounding; undefined where stage 1 is unwalled. */
+type Round = LevelSetOptions['round'];
+
 /** The stage-1 field over `fieldRoutes` (the routes T reads), its threshold, level set and the gates of `routes`. */
-function boundaryOf(lattice: Lattice, fieldRoutes: GateRoute[], routes: GateRoute[], a1: number, areaCm2: number, pull: FieldOptions['pull']): { field: ReturnType<typeof fieldT>; threshold: Threshold; set: LevelSet; gates: (Gate | null)[] } {
+function boundaryOf(lattice: Lattice, fieldRoutes: GateRoute[], routes: GateRoute[], a1: number, areaCm2: number, round: Round, pull: FieldOptions['pull']): { field: ReturnType<typeof fieldT>; threshold: Threshold; set: LevelSet; gates: (Gate | null)[] } {
   const field = fieldT(lattice, fieldRoutes, a1, pull === undefined ? {} : { pull });
   const threshold = stageThreshold(field, areaCm2);
-  const set = stageOneSet(lattice, field, threshold.t);
+  const set = stageOneSet(lattice, field, threshold.t, round);
   const gates = gatesOnBoundary(routes, threshold.t, set);
   return { field, threshold, set, gates };
 }
@@ -71,10 +82,11 @@ function reservedRings(lattice: Lattice): LatticePoint[][] {
 /**
  * The stage-1 level set of `field` at `t` — the one derivation of it (round S6, N-s4c-1): `boundaryOf` (the gates, the
  * deck rule's and the reroute's selection) and `pinGates` (the committed outline, the gates its pins) both read it, so the
- * two always carry the rings kept clear (`reservedRings`) and never read two selections. No pins is the pins absent.
+ * two always carry the rings kept clear (`reservedRings`) and the stage's rounding, and never read two selections. No pins
+ * is the pins absent.
  */
-function stageOneSet(lattice: Lattice, field: Field, t: number, pins: readonly LatticePoint[] = []): LevelSet {
-  return levelSet(field, t, { pins, keepClear: reservedRings(lattice) });
+function stageOneSet(lattice: Lattice, field: Field, t: number, round: Round, pins: readonly LatticePoint[] = []): LevelSet {
+  return levelSet(field, t, { pins, keepClear: reservedRings(lattice), round });
 }
 
 /**
@@ -83,8 +95,8 @@ function stageOneSet(lattice: Lattice, field: Field, t: number, pins: readonly L
  * checked with every earlier gate moved. `stuck` is the first gate whose edge has no such point (null: none), and the
  * boundary and the gates are then not to be used.
  */
-function pinGates(lattice: Lattice, field: Field, t: number, gates: readonly Gate[]): { set: LevelSet; gates: Gate[]; stuck: Gate | null } {
-  let set = stageOneSet(lattice, field, t, gates.map((g) => g.at));
+function pinGates(lattice: Lattice, field: Field, t: number, round: Round, gates: readonly Gate[]): { set: LevelSet; gates: Gate[]; stuck: Gate | null } {
+  let set = stageOneSet(lattice, field, t, round, gates.map((g) => g.at));
   const placed: Gate[] = [];
   for (const g of gates) {
     if (!nearShore(lattice, g.at, GATE_CLEAR_CM)) {
@@ -118,6 +130,12 @@ export function stageA(site: Site, k = 0): number {
   return site.tables.table('regimes').num(site.land.regimes[k], 'a');
 }
 
+/** Stage 1's rounding: walls.json's reach where its regime is walled, else none (an unwalled stage grows along its roads). */
+function stageOneRound(site: Site): Round {
+  if (site.tables.table('regimes').value(site.land.regimes[0], 'walled') !== true) return undefined;
+  return { reachCm: site.tables.table('walls').num('trace', 'edgeReachM') * 100, first: true };
+}
+
 /** The contour direction at the nucleus (cdeg), or undefined on flat ground: the plaza's sides align to it. */
 function contourBearing(site: Site): number | undefined {
   const t = site.terrain;
@@ -138,6 +156,7 @@ function contourBearing(site: Site): number | undefined {
  */
 export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
   const a1 = stageA(site, 0);
+  const round = stageOneRound(site);
   const areaCm2 = site.land.stagesHa[0] * HA_CM2;
   const bearingHint = contourBearing(site);
   const thePlaza = drawPlaza(site.centre, site.stream(CONCERNS['reserve.plaza']), bearingHint === undefined ? { rung: site.rung } : { rung: site.rung, contourBearingCdeg: bearingHint });
@@ -171,7 +190,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
   let routes = first.routes;
   picks = picks.filter((p) => routes.some((r) => r.ordinal === p.ordinal));
   for (;;) {
-    const b = boundaryOf(lattice, routes.map((r) => solvedAs.get(r.ordinal) ?? r), routes, a1, areaCm2, opts.pull);
+    const b = boundaryOf(lattice, routes.map((r) => solvedAs.get(r.ordinal) ?? r), routes, a1, areaCm2, round, opts.pull);
     const hit = coincidence(b.gates);
     if (hit !== null) {
       const earlier = routes[hit[0]].ordinal;
@@ -208,7 +227,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
     // in the water, a gate beside a shore whose edge has no point that holds re-solves its route the same way, the edge shut.
     let k = b.gates.findIndex((g) => g !== null && inWater(lattice, g.at));
     if (k === -1 && b.gates.some((g) => g !== null && nearShore(lattice, g.at, GATE_CLEAR_CM))) {
-      const { stuck } = pinGates(lattice, b.field, b.threshold.t, b.gates.filter((g) => g !== null));
+      const { stuck } = pinGates(lattice, b.field, b.threshold.t, round, b.gates.filter((g) => g !== null));
       if (stuck !== null) {
         k = b.gates.indexOf(stuck);
         shut.set(stuck.ordinal, [...(shut.get(stuck.ordinal) ?? []), stuck.edge]);
@@ -250,7 +269,7 @@ export function s3Slice(site: Site, opts: SliceOptions = {}): S3Slice {
       }
     }
     if (rerouted) continue;
-    return finish(site, thePlaza, lattice, pickSet, n, picks, routes, b, rungs, unserved, work, limit);
+    return finish(site, thePlaza, lattice, pickSet, n, picks, routes, b, round, rungs, unserved, work, limit);
   }
 }
 
@@ -263,6 +282,7 @@ function finish(
   picks: GatePick[],
   routes: GateRoute[],
   b: ReturnType<typeof boundaryOf>,
+  round: Round,
   rungs: GateRung[],
   unserved: UnservedRoute[],
   work: number,
@@ -270,7 +290,7 @@ function finish(
 ): S3Slice {
   // The gates (a route that never leaves the selection gives none: reported with the unserved).
   // The boundary's outline keeps the gates as its vertices (the trace pins them, M0-c-02), a gate beside a shore moved.
-  const { set, gates } = pinGates(lattice, b.field, b.threshold.t, b.gates.filter((g) => g !== null));
+  const { set, gates } = pinGates(lattice, b.field, b.threshold.t, round, b.gates.filter((g) => g !== null));
   const gateSites: GateSite[] = gates.map((g) => ({ ordinal: g.ordinal, at: g.at, bearingCdeg: g.bearingCdeg as GateSite['bearingCdeg'], kind: 'main', forced: false }));
   const destinations: Destination[] = [];
   thePlaza.ring.forEach((p: LatticePoint, i: number) => destinations.push({ id: `plaza:0/attach:${String(i)}`, kind: 'plaza_attach', at: p }));
@@ -298,4 +318,45 @@ function finish(
       gatesDropped: Math.max(0, n - gates.length),
     },
   };
+}
+
+/** The edge of the route's lattice path nearest `p`, by the index of its first node; of two as near, the lower. */
+function nearestEdge(lattice: Lattice, r: GateRoute, p: LatticePoint): { at: number; d2: number } {
+  let at = -1;
+  let d2 = Infinity;
+  for (let k = 0; k + 1 < r.nodes.length; k += 1) {
+    const d = distToSegment2(p, lattice.points[r.nodes[k]], lattice.points[r.nodes[k + 1]]);
+    if (d < d2) {
+      at = k;
+      d2 = d;
+    }
+  }
+  return { at, d2 };
+}
+
+/**
+ * The slice with its gates at `points`, one a gate in the gates' order (§4.2 S3 (7), §4.4 S5a *Trace*: the wall's course
+ * moves a gate along its route; C-0602). Per gate, the gate, its site and its destination take the new point, and `edge`
+ * and `routeIndex` the edge of its own route the point stands on, or stands nearest to within `GATE_OFF_ROUTE_CM`. The
+ * bearing is the route's and stays. T, the threshold, the level set and its outline stay too: a gate so moved stands on
+ * the wall and no longer on the outline. The slice given is not written. Refused: a point farther from its route than
+ * that, and a list of another length than the gates.
+ */
+export function withGatesAt(slice: S3Slice, points: readonly LatticePoint[]): KernelResult<S3Slice> {
+  if (points.length !== slice.gates.length) return err('E_INVARIANT', `withGatesAt: ${String(points.length)} points for ${String(slice.gates.length)} gates`);
+  const gates: Gate[] = [];
+  for (const [i, g] of slice.gates.entries()) {
+    const at = points[i];
+    const r = slice.routes.find((q) => q.ordinal === g.ordinal);
+    const near = r === undefined ? { at: -1, d2: Infinity } : nearestEdge(slice.lattice, r, at);
+    if (r === undefined || near.d2 > GATE_OFF_ROUTE_CM * GATE_OFF_ROUTE_CM) return err('E_INVARIANT', `withGatesAt: the new point of gate ${String(g.ordinal)} stands more than ${String(GATE_OFF_ROUTE_CM)} cm from its route`);
+    gates.push({ ...g, at, edge: [r.nodes[near.at], r.nodes[near.at + 1]], routeIndex: near.at });
+  }
+  const placeOf = new Map(gates.map((g) => [`gate:${String(g.ordinal)}`, g.at]));
+  return ok({
+    ...slice,
+    gates,
+    gateSites: slice.gateSites.map((q, i) => ({ ...q, at: points[i] })),
+    destinations: slice.destinations.map((d) => ({ ...d, at: placeOf.get(d.id) ?? d.at })),
+  });
 }

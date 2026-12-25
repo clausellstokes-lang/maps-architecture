@@ -907,3 +907,167 @@ RELATED@1000 over the six changed sources of `siting/`, 295 files in 25 chunks o
   [8, 6] for [9, 9]); `packages/testkit/test/ladders/coverage.test.ts` 'every built stage rung …' (`S8 F-CUT antenna` not
   covered) and `rungs-s8.test.ts` 'cut/antenna …' (rung (a) at attempt ≥ 1 three times for one). The cause was not sought.
   Logs and JSON reports of both sides: `/home/user/maps-scratch/waves/build-M0-c-01-s7/reds/`.
+
+## Hardening round S9 (lane `build/M0-c-01-fix-s9`, 2026-12-23 to 25, two seats) — the builder's outcome
+
+The session's round on queue row Q268 (J855) and on the finding about the gate picks' draws, the first of a chain that lands
+as one piece (J848, J878). Choices row C-0602; ledger row L-1103. Sources read beyond the design: the README,
+`design-sentences.json` and `probe/prototype.diff` of `docs/validation/spec-river-towns-2026-12-23/`, named by the brief.
+Mutants ran only in the lane's mirror; probes, logs and stores: `/home/user/maps-scratch/waves/build-M0-c-01-s9/`.
+
+### LINE 1 — stage 1's edge is the rounded one, its gates on it: FIXED (DECLARED SHIFT), PINNED
+
+* **What stands.** `LevelSetOptions.round` (`reachCm`, `keep`, `first`) and `LevelSet.rounded` (the shares, the level, the
+  rim's end value). `levelSet` rounds `selectNodes`' selection with the triangles of `keepClear` held beside `round.keep`
+  (copied, never written), and asks for the dry nodes with T ≤ t. Contour and gates read one function, `crossingPoint`
+  (levelset.ts), so a gate is the contour's vertex by construction. `movedOutline` reads its guard nodes from the set it is
+  given and no longer asks for the selection again: asked without the rounding it would have checked another line.
+* **The regime** is read once a slice (`stageOneRound`): `walls.json` `trace.edgeReachM` where `regimes.json` says stage 1 is
+  walled, else nothing. `stageOneSet` holds no branch; one-selection.test.ts keeps its force, `round` in its list.
+* **The one remembered selection** has the reach, the held nodes (by identity), first or later, and `spanReachCm` in its key;
+  the options object is copied. The reading of the sources for writes (kept-arrays.ts) covers the held nodes, the shares, the
+  rim and the nodes the town grows from.
+* **N-s8c-1 decided:** the value of a node with no land within the reach is 0, a share like any other, not `landShare`'s
+  mark −1 (`roundSelection`; pinned by hand in rounded.test.ts). It moves no town of the lists: no crossing meets such a node.
+* **Promises stated anew:** clear.test.ts (the slice holds every node near the plaza and has t₁'s land exactly, no longer T's
+  selection plus one node; seed 136 of the small frame lost its case when the picks moved, 164, 1445, 1785 and 2689 have it),
+  levelset.test.ts (each promise for T's own set and for the slice's), gates.test.ts, picks.test.ts (the dry gate on a deck
+  edge), selection.test.ts, rounded.test.ts (the slice stands on the rounding computed beside it).
+* **New made towns:** the reroute, tilted sites (seeds 9 and 8 at 8 % east and 3 % north, 17 at 12 % and 5 %, 11 at 20 % and
+  5 %; 36 of 160 tilted sites reroute); the deck rule, the river at CITY seed 62 (the one town of 1 – 120 it acts on; none of
+  the seven old seeds puts a gate on a deck any more, nor do seeds 1 – 400 of the small river frame) and small site 2; the
+  shore sites 100, 16, 3 and 4.
+* **Digests recorded again** (all of this item): the 23 of shore.test.ts and the seven of decks.test.ts, one added.
+
+### LINE 2 — a pick's number hangs on its place: FIXED (DECLARED SHIFT), PINNED
+
+`bearingDraws` (gates.ts, a file export): 360 uniforms a pick, one per whole degree of bearing from the nucleus. Pins in
+picks.test.ts: the count, whatever the number of candidates; the first pick stands in the degree with the greatest number;
+a candidate added beside a pick already taken changes no pick, over 200 keys.
+
+### LINE 3 — a slice takes its gates' new places: FIXED (a new function, NO SHIFT by itself), PINNED
+
+`withGatesAt(slice, points)` (slice.ts, a file export), a `KernelResult`: `E_INVARIANT` for a point more than 60 cm from its
+gate's route and for a list of another length. Nothing calls it yet; M0-c-02 S10 imports it from the file. moved-gates.test.ts.
+
+### LINE 4 — the water of an unwalled stage: FIXED (an option, NO SHIFT), PINNED
+
+`spanReachCm`, by the line's words: water already chosen STAYS only where both hold. The trial also ADDED water that the
+selection had not reached; on nine made rivers (60, 100 and 200 m wide, three places each) the two give the same nodes. The
+triangles of `keepClear` are laid again after it, else the outline could cross a ring it was asked to keep clear.
+span-water.test.ts.
+
+### The round's mutant table (the lane's mirror; each source restored from the tree and compared)
+
+Each ran against the test files that hold its line, and against the whole folder where those stayed green.
+
+| id | the fault | red in |
+|---|---|---|
+| A1, A1k, A1f, A1r, A1c | the memory's key: without the rounding; without the held nodes; without first or later; without the reach; the options object kept instead of copied | selection (four), stage-edge (A1r) |
+| A2 | the gate at its edge's midpoint | stage-edge |
+| A3 | `clearNodes` left out of the held nodes | clear |
+| A4 | the chosen land asked for in place of the threshold's | clear |
+| A5, A10 | the contour at the midpoints; the committed outline without the rounding | clear; shore |
+| A6, A7, A8 | an unwalled stage 1 rounded too; the reach a constant; the first wall taken for a later one | stage-edge (two); shore |
+| A9 | `movedOutline` checks against an unrounded line | shore |
+| A11 | the pick contour rounded | shore |
+| A12 | the value −1 kept towards water beyond all land (N-s8c-1) | rounded |
+| A13, A14 | the caller's held nodes written; the slice without `round` | selection |
+| B1, B2, B3, B4 | the draw per candidate; keyed on the candidate's index; the next degree's number; one set of draws for all picks | picks |
+| C1 to C9 | the destination left; `routeIndex` left; `edge` left; the site left; the higher of two edges; no bound; the given slice written; a short list taken; 63 cm for 60 | moved-gates |
+| D1, D2, D3, D4 | one bank enough; the pockets not filled again; the land share not asked; the enclosure's water dropped | span-water |
+| D5, D8 | the triangles of `keepClear` not laid again; a pocket of both fills counted twice | span-water |
+| D6, D7 | read with `round` too; the memory's key without it | selection |
+| E1, E2 | no deck rule; a re-drawn route's old course kept for T | decks |
+| E3, E4 | no reroute; the reroute's bound taken to the route's end | fwall |
+
+43 of 43 red. D8 survived the first run; the lake whose middle the town had not reached was added for it, and it is red.
+
+### Census, behaviour, notes
+
+**Refusals (J264 (4), N-58), S1 to S5 but where S3 is named, before → after, both sides derived here:**
+
+| family | towns | before | after |
+|---|---|---|---|
+| CITY: flat and river 1 – 20, 101, 202, 303; relief-60 and relief-3000 `default` 1 – 15 | 76 | 0 | 0 |
+| relief-60 `coarse` 197, 239 (CITY) | 2 | 1 (239, S5 `E_SELF_INTERSECT`) | 0 |
+| flat, 220 ha walled in a frame of 240 ha, 1 – 30 | 30 | 5 (3, 4, 5, 7, 23; S5 `E_SELF_INTERSECT`) | 0 |
+| the same in 300 and in 400 ha, 1 – 20 each | 40 | 0 | 0 |
+| the small river frame (30 ha, 6 ha walled), 1 – 1 000, S3 | 1 000 | 0 (2 gates dropped `unserved`) | 0 (none dropped) |
+| relief-60 at the test size (900 ha, 30 ha walled), 1 – 40 | 40 | 0 | **2** (12 at S3, 23 at S5) |
+| the same, 41 – 300, S3 | 260 | 0 | 0 |
+| river at the test size, 1 – 300, S3 | 300 | 0 | **2** (149, 280) |
+
+Over CITY and the frames the count falls from 6 to 0. **AT THE TEST SIZE IT RISES FROM 0 TO 4.** The round's entry allows relief-60 12
+by name (it expected the refusal at S5; it falls at S3); 23, 149 and 280 it does not name, so by its words they are for the closing check
+and the session to judge. The input is LAWFUL in all four; what is refused is OUR OWN INTERMEDIATE; the verdict is MAKE-IT-SUCCEED.
+None is mended here, because the fault stands in another item's file each time:
+
+* **12, 149, 280** (S3 `E_INVARIANT`, the guard in `enceinte/trace.ts`: "the trace's side … lies over water … and is no water gate's
+  course"). The rounded edge follows a river's bend from one shore to the other, a long slanting crossing. `bankRoute`
+  (`enceinte/water.ts`, C-0324) walks it along the shore to a pair of shore points whose chord holds, and `settleChord` then moves one end
+  of that chord onto a shore vertex of the OTHER bank which the chord grazes; the side from there to the next shore point spans the river.
+  This is what the README (section 6) calls M0-c-02 S8's line 1, the chord settled onto the wrong bank. Proved in the mirror: with `bankRoute` taking only a pair whose
+  settled chord keeps both its ends, `siting/` untouched, all three build S1 to S5 with no bug.
+* **23** (S5 `E_SELF_INTERSECT`, the second wall). The second wall's edge is still unrounded on this tree; beside its river crossing the
+  spliced ring comes back to 24 cm from itself. Proved in the mirror: with that edge rounded too (150 m, the enclosure held), as M0-c-04 S9
+  will, it builds S1 to S5 with no bug.
+
+**The edge.** Outward corners over 60 degrees (25 m arms, at the outline's vertices) on the first edge: none on the 78 CITY towns (every one but two
+relief-3000 before), worst 57.5 (relief-60 1); 0 of the 40 in 300 and 400 ha. The land is the threshold's to the node on every town, no gate is
+dropped. What stays: 4 of 1 600 smaller towns with one tooth (relief-60 38: 60.4, the only one of its 300; river 2: 72.4, the only one of its
+300; small river 103: 69.9 and 952: 62.4), each 3 to 31 m
+from a shore, N-s8-1's kind; and 15 of the 30 towns that fill a 240 ha frame (worst 96.8), each at the east or west rim, where the edge runs along the
+lattice's last nodes (N-s8c-4).
+
+**DECLARED SHIFT:** every town's gates and first wall move, walled or not (LINE 2); a walled stage 1's edge is another line (LINE 1). LINES 3 and
+4 move nothing. API: no index export added, removed or renamed; `LevelSetOptions` and `LevelSet` gain optional fields.
+
+**The four neighbour folders** (`packages/layout/test/{enceinte,backbone,growth,pipeline}`, once at 10 runs, seed 326566654): 74 files, 717
+passed, 49 red. On the base, by the managing seat's line, `enceinte`, `backbone` and `pipeline` were green and `growth` had two (Q296's
+trims, below). All 49 are DECLARED, none mended here (not this item's files):
+
+| file (reds) | why it is one of the declared kind |
+|---|---|
+| `backbone/backbone` (2) | seed 1's three junctions by kind; seed 5's longest stretch of two close spines, see (ii) |
+| `backbone/frame` (3) | three towns named for a bridge the frame spoils or for its points; the new gates ask no such bridge |
+| `backbone/spines` (12) | towns named for a spur at an attach point (4), a node beyond the wall (3), a way along the wall (5); the new towns have none, or have it elsewhere |
+| `enceinte/bend`, `commit`, `corridor` (1, 2, 1) | a crossing point to the centimetre; a 3 ha town the pull took to its plaza, and a count of one attraction; a named cell whose cap met a vertex |
+| `enceinte/strips` (4) | seeds 3 and 5 held to 690 and 1 485 cm, see (iii); the too-small frame, whose rounded wall no longer comes so near the border |
+| `enceinte/trace` (1) | see (vi) |
+| `enceinte/water` (3) | see (iv) |
+| `growth/s5ab/boundary` (1) | asks that stage 1's edge be `stageBoundary`'s, which is not rounded before M0-c-04 S9 |
+| `growth/s5ab/growth`, `held` CITY 1 (1, 1) | the junctions of seed 2 by number; a town named because its wall stood outside the next edge, and it no longer does |
+| `growth/s5ab/held` 12 (1) | the refusal above |
+| `growth/s5ab/held-unit` (1) | the node cut off from T (union value ∞, so not held) has all six neighbours in the stage now and is filled as a pocket |
+| `growth/s5cd/capacity` (1) | see (v) |
+| `growth/s5cd/rim`, `trim` (4, 3) | streets by number and point; two of the trims are Q296's, red on the base |
+| `pipeline/base/run` (7) | flat and river 1 and the composition at 900 ha, which no longer grow a street (below); three bridge cases by number; a river from the north that the wall no longer crosses |
+
+Six were read on the town itself, base against tree:
+* (i) `held` 12: above. (ii) **Close spines:** the bar of 25 m never held over random towns: flat CITY 1 – 96, over it on 13 before (worst 59.3 m)
+  and 18 now (worst 52.3 m); on the two looked at (5, 7) it is beside the plaza, where two roads part. (iii) **Strips:** 40 small flat towns; a strip vertex nearer than 690 cm to a
+  gate's way on 5 before (lowest 678.7) and 7 now (685.2); an outer point nearer than 1 485 cm to the wall on 27 before and 36 now.
+* (iv) **River 4 has no water gate** because it holds no land beyond the river, on either side of the round (nor does 12): the old edge ran 50 m past
+  the far bank and crossed twice for nothing. The other red lines are wall edges that lie ON the west shore, which the test's half-open inside counts as wet.
+* (v) **The capacity split:** the stand-in ramp of `growth/capacity.ts` (C-0034) falls to 0 at the farthest vertex of stage 1's edge. Without the points along
+  the roads that is nearer, 24 to 32 % of the built land stands beyond it with the one value 0, and the first cuts fall together: 6 of 6 flat towns.
+* (vi) **Nothing to simplify:** the rounded outline has 94 to 102 vertices (11 of 12 flat towns; 459 to 507 before) and the trace's simplify takes none.
+
+**Notes for the session**
+
+* N-s9-1: the four refusals at the test size; owners M0-c-02 (S8 LINE 1, or the crossing step that replaces that walk) and M0-c-04 S9. The four seeds
+  belong in those rounds' lists: the last tree of the chain owes them S1 to S5.
+* N-s9-2, for M0-c-05: the stand-in ramp's reach, (v). Not a refusal; the household bands of the poorest quarter of the land are not told apart.
+* N-s9-3, for M0-c-05 or the session's mending: **small towns grow almost no S5c street any more.** Flat, 900 ha with 30 ha walled, seeds 1 – 24: 16 grew one or two in
+  stage 1 before, 1 does now. At CITY nothing of the kind: 53 to 60 before, 49 to 59 now (six towns). `run.test.ts` needs a town of another size to see S5c commit. Not looked into further.
+* N-s9-4: the teeth at a bank (N-s8-1, N-s8c-3): five known towns with the two above, each one ring with its land; the trace moves the crossing.
+* N-s8c-2 (seeds in two parts) stays as it is: M0 has one nucleus.
+
+### The round's gates (this machine; after the last source edit)
+
+`install --frozen-lockfile` 0; `lint` 0 (eslint 1429 files, 0 errors, 0 warnings; probe-red ok, every planted line reported; 9 whole-tree
+checks); `build` 0. NEAR (`packages/layout/test/siting` with `packages/tables/test`, full strength, `tools/session/near.sh`, three workers): 32
+files, 563 / 563 (`siting/` 292), exit 0, seed 69879539. The scan tests (J812; `one-selection.test.ts` and `selection.test.ts`, which reads
+through `kept-arrays.ts`) at 1000: 14 / 14. `corepack pnpm scan`: 120 hits, 120 allowed, 0 unreviewed. RELATED@1000 is not run by this round's
+seats (its entry); the four neighbour folders at 10 runs stand above. They ran on these sources: only `span-water.test.ts` changed after them.
