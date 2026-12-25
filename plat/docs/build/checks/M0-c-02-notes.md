@@ -1617,6 +1617,79 @@ folder, `line5/course.ts`, `fx.ts.txt`, `cmp.ts.txt`, `made.ts.txt` and `fixture
     The ten edges' figures of N-82 and N-83 and the 51 mutants were read once more on the final bytes, the mutants having
     first run before the last edit of the two files: the figures are the same, and all 51 are red.
 
+## Closing check of hardening round S9 (`check/M0-c-02-close-s9`, 2026-12-25)
+
+(Numbered N-106 to N-114 here: on this branch S10's builder had taken N-88 to N-97 before the check ended.)
+
+Both lines of the round are confirmed (`M0-c-02-s9.md`: PASS). These notes come from this lane's own mutants and probes
+in its mirrors under `/home/user/maps-scratch/waves/check-M0-c-02/s9/` (`mut/`, `probe/`, `diff/`; every mirror restored,
+`cmp`-equal; no mutant was in the tree). Under the blocker rule the KI rows are test-gap notes on code the reading and the
+probes confirm, not blockers; N-107, N-108, N-112, N-113 and N-114 are for the session, N-106 and N-107 with M0-c-02 S10.
+
+106. **N-106 KI (M4, or S10's census): the steadiness beyond the pin.** The bar's eight draws are the test's. Under twelve
+    draws of another generator (`mulberry32(977·q + 13)`, every edge point moved by −1, 0 or 1 cm) the farthest place of
+    the wall is, in cm: flat 1 5.6, relief-3000 7 2.2, relief-3000 8 2.2, relief-60 1 24.7, relief-60 5 20.2, relief-60 42
+    6.0, relief-60 156 19.9, `coarse` 242 47.6, river 9 9.2 — all inside the bar — and **`coarse` 197's first wall 227.1 cm
+    in draw 12** (its other eleven under 30). Every such wall keeps the laws. The entry's study names one `coarse` wall at
+    1.0 m (239's); this is a second. Suggested: the census of S10 reads the steadiness over more draws on the `coarse`
+    towns. **CONFIRMED** (`probe/A.log`).
+107. **N-107 session, with S10 (J290): 400 made towns.** Lobed rounded rings of 150 – 900 m radius, 0 – 8 slanting streets,
+    a river in 184, hills and slopes, a plaza, either way round (`probe/probe.mts` B, the laws read by the probe's own
+    geometry): 399 laid and lawful, 0 throws, two calls the same bytes; **one `touches itself`** (k72: a ring of 322 m
+    radius, a river 37 m wide 71 m west of its middle, seven streets, a plaza) — a made input, LAWFUL in kind,
+    MAKE-IT-SUCCEED by the caller's traced way back (S10). 9 of the 399 have a laying that ended at the 60 Newton steps
+    (the entry: "60 is only where the solver gives up"; P9 pins at most 45 on the stored edges); 62 outward turns are told
+    in 47 towns and 7 gates are `far`. The made streets slant by up to 29 degrees and may meet near the wall; a stage's
+    own streets are tamer. **CONFIRMED** (`probe/B.log`).
+108. **N-108 session: the census in numbers.** The builder's rows state the refusals before = after "by construction" and
+    give no count. This check's measure: `corepack pnpm build` in the tree and in a mirror without the round's files
+    (`mb`) gives six bundles of equal sha256 (layout `fe0d74db953e4dfb…`, 675 152 bytes), so no derivation of a registered
+    family can refuse, commit or digest otherwise; NEAR's census pins are green as they stand (`edge/repins` 29 of 29,
+    `s3seeds` 122, `s5seeds` 16, `q173sites` 8). The function's own `why`s enter a family with S10. **CONFIRMED**
+    (`gates/dist-tree.sha`, `gates/dist-base.sha`, `near/`).
+109. **N-109 KI (test gap; M4, or S10 if it meets a junction at a wall): the metre within which a side's crossings count
+    once is unpinned.** Mutant O05 (`course.ts:495`, `dist(z, p) < 100` made `< 0`) passes all 55 cases. Not equivalent:
+    against the tree's function, call by call, 0 of 140 calls on the stored edges differ, but 5 of 400 made towns do
+    (k47, k81, k140, k310, k380, where slanting streets meet near the wall): lines 0.9 cm, 10 cm, 3.57 m and 5.92 m apart,
+    and k380 is `touches itself` under the mutant where the tree's function lays it. The tree's five lines keep every
+    law. Suggested: one hand case — two ways that meet within a metre of a gate's straight side (a junction at the
+    wall), the line pinned at a place. **CONFIRMED** (`mut/O05.log`, `diff/O05-A.log`, `diff/O05-B.log`).
+110. **N-110 KI (test gap; M4): a gate's place between 2 and 98 % of its side is unpinned.** Mutant O24 (`course.ts:864`,
+    `x.u < 0.02 || x.u > 0.98` made `< 0 || > 1`) passes all 55 cases. Not equivalent, by a centimetre: 12 of 140 calls on
+    the stored edges differ, all on relief-3000 8 (as stored and under ten of twelve draws; the same number of points,
+    the same empty list of reasons, the lines at most 1.4 cm apart); 0 of 799 calls on the made towns. The second laying
+    centres the points on the gate either way, which is why P12 and P15 on that edge do not see it. Suggested: a hand
+    case where one laying alone decides (a street that cuts its side within a metre of the side's end: `missed` in the
+    first laying's list), or the first laying's list read on relief-3000 8. **CONFIRMED** (`mut/O24.log`, `diff/O24-A.log`).
+111. **N-111 KI (test gap; M4, before a later wall is laid near the wall before it): the 2 m a moved point keeps from the
+    core are unpinned.** Mutant O30 (`course.ts:117`, `CORE_CLEAR_CM` 200 made 0) passes all 55 cases; no stored edge and
+    no made town draws a point towards a core (0 of 140 and 0 of 799 calls differ). A made case reaches it: a ring of
+    600 m radius, the ground rising inward at 30 %, a core 9, 6 or 4 m inside the edge, the points 70 or 30 m apart — the
+    tree's function keeps every moved point 199.5 – 200.0 cm from the core (the rule is read before the lattice's
+    rounding: 2 m less at most 0.71 cm), the mutant comes to 48.8 – 113.4 cm. The code is right on the branch. Suggested:
+    that case as the pin (`diff/made.mts` has it). **CONFIRMED** (`mut/O30.log`, `diff/O30-made.log`).
+112. **N-112 session: RELATED@1000's seven undeclared reds are the base's.** Seed 20261225, 295 files, 3 764 passed, 11 red.
+    Four are on the head's declared list (`bench/test/site/summary.test.ts`'s canary; `growth/s5ab/held.test.ts` seed 13;
+    `growth/s5ab/q173.test.ts`, two). Seven are not: `growth/s5cd/trim.test.ts` (`way:65`: `[ 14, 11 ]` for `[ 13, 11 ]`;
+    `way:82`: `[ 8, 6 ]` for `[ 9, 9 ]`), `pipeline/base/run.test.ts` (the two bridgehead cases at seed 5),
+    `siting/lattice-rows.test.ts` (156 153 where over 1 000 000 is asked), testkit's `ladders/coverage.test.ts`
+    (`S8 F-CUT antenna` false) and `ladders/rungs-s8.test.ts` (`cut/antenna`, seed 6). Each file alone at one worker and
+    the same seed has the same red cases with the same message in the tree and on the mirror without the round's files:
+    none is this round's; the builder's N-87 names the same seven at another seed. **CONFIRMED** (`related/sum.txt`,
+    `alone/`).
+113. **N-113 session (a word on the entry's sentence): the test reads a turn with `Math.atan2`.** The entry says of the
+    prototype's `Math.atan2` that it may not reach `plat/`. `course.ts` uses `dmath.atan2` and no `Math` member outside
+    the allowlist (`abs`, `ceil`, `floor`, `max`, `min`, `round`; lint 0 errors). `course.test.ts:118` (`outwardTurn`, the
+    test's own second reading of a turn) uses `Math.atan2`, as test code may under the lint. Two cases hold the function's
+    `turnCdeg` equal to that reading rounded to a hundredth of a degree (P12's made case; `coarse` 197's gate 0): a
+    reading within a rounding of a half would differ by 1; green here. Read as model code only, nothing is owed; read
+    literally, one line of the test changes to the kernel's `dmath`. Not a failing line: the lint's allowlist does not
+    bind a test's own arithmetic (0 errors with it; other test files of the folder read angles the same way).
+    **CONFIRMED** (by reading; `gates/lint.log`).
+114. **N-114 session: the content scan.** `corepack pnpm scan`, with this check's files in place: 120 hits, 119 allowed, 1
+    unreviewed — the `list` hit at `packages/layout/src/districts/s6.json:7`, another item's file, as the builder's N-86
+    says. This check's own text gives none. **CONFIRMED** (`gates/scan.log`, and the run before landing).
+
 ## Hardening round S10 (lane `build/M0-c-02-fix-s10`, 2026-12-25) — the builder's rows
 
 The session's hardening round S10 of the item (Q246, Q268, Q265, Q129; J848, J854, J855, J857, J858, J865, J878, J889;

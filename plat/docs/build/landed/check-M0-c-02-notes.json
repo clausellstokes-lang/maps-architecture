@@ -5,12 +5,12 @@
   "lanes": ["check/M0-c-02-close-r1", "check/M0-c-02-close-s1", "check/M0-c-02-close-s2", "check/M0-c-02-close-s3", "check/M0-c-02-close-s4", "check/M0-c-02-consolidate-close-1", "check/M0-c-02-close-s5", "check/M0-c-02-close-s6", "check/M0-c-02-close-s7", "check/M0-c-02-close-s10"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T13:07:27.821Z",
+  "date": "2026-12-25T13:10:38.379Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-02-notes.md"],
   "counts": { "created": 1, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-02-notes.md", "status": "created", "sha256": "42bed67c37eccc2eee5f83ea67e9f6654e5660c96fab8623805dced009d8c3c7", "size": 194721 }
+    { "path": "plat/docs/build/checks/M0-c-02-notes.md", "status": "created", "sha256": "7d96921ceb62db1f82488cb8bb956739f896bca0fb8d66fb9f208cd1a0a66477", "size": 202550 }
   ],
   "appends": [
     {

@@ -5,12 +5,12 @@
   "lanes": ["build/M0-c-02-consolidate-1", "build/M0-c-02-fix-s5", "build/M0-c-02-fix-s6", "build/M0-c-02-fix-s7", "build/M0-c-02-fix-s9", "build/M0-c-02-fix-s10"],
   "wave": "flow-7",
   "snapshotTaken": "2026-10-04T20:46:52.985Z",
-  "date": "2026-12-25T11:44:24.822Z",
+  "date": "2026-12-25T13:11:02.136Z",
   "ownsSource": "declared",
   "owns": ["plat/docs/build/checks/M0-c-02-notes.md", "plat/docs/build/checks/M0-c-02-s7-evidence/census-fold.txt", "plat/docs/build/checks/M0-c-02-s7-evidence/related-reds.txt"],
   "counts": { "created": 3, "changed": 0, "unchanged": 0, "deleted": 0 },
   "files": [
-    { "path": "plat/docs/build/checks/M0-c-02-notes.md", "status": "created", "sha256": "14cc7d1a9a429fd0857b576c43ec12a0a2cb7a4f02cc31edf5950cd251c4b52b", "size": 189826 },
+    { "path": "plat/docs/build/checks/M0-c-02-notes.md", "status": "created", "sha256": "7d96921ceb62db1f82488cb8bb956739f896bca0fb8d66fb9f208cd1a0a66477", "size": 202550 },
     { "path": "plat/docs/build/checks/M0-c-02-s7-evidence/census-fold.txt", "status": "created", "sha256": "97eb4ca65a0c8348527730275ab71209c8fef2d898e5470f159f4ff2f67f21a1", "size": 102938 },
     { "path": "plat/docs/build/checks/M0-c-02-s7-evidence/related-reds.txt", "status": "created", "sha256": "4bae3c4bffabadd023d2c195aed15680f66c64e4785b8d48ddd09bf2de83e36f", "size": 7111 }
   ],
