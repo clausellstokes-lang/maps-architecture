@@ -27,6 +27,7 @@ They lie here so that a new container has them. They run from `/home/user/maps-s
 | `join_j3.py <worktree> <head>`, `j3-check.sh`, `j3-land.sh`, `j3row.py`, `near-j3.sh`, `reds.py <near folder> <out> <tree>` | the integration tree J3: the joins with their hand settlements, install/build/lint/verify/scan, the records, its neighbour folders at 10 runs, and the list of red tests one line each |
 | `profbuild.mjs <plat dir> <drv.ts> <out.mjs>` | the bundle builder of the S5 profile for the present enceinte/commit.ts (the profile tool's own build.mjs looks for a field that is gone) |
 | `sides/{patch.py,hook.mts,run.sh,whole.mts}` | counts, on real towns, the standing vertices a line leaves on its other side (Q357) |
+| `joinchk.py`, `j3-rec.sh` | a closing check joined on a tree of the chain (notes by three-way, verdict and record taken, rows and log lines added); records landed again there, then landed:verify, scan, build and lint |
 | `cells3/{lay.py,go.sh,go2.sh,allow.mts}` | table cells laid on a tree of the chain (`lay.py <worktree>`, then `go2.sh <worktree>`); `allow.mts` adds the words a changed registry column needs to the scan's standing entry, without printing them |
 | `loosedraw.py`, `draw84.py` | the picture of 25 December 19:37Z (loose groups); the wall that runs in the river (river 84) |
 | `filehist.py` | the history check's result as two pages of the studies |

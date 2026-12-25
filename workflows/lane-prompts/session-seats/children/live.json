@@ -763,7 +763,8 @@
    "round": "M0-c-04 S9 (entry 245) BUILT: 7d41009d89159bb085f3b5f179d510c97f027f1b, taken; its CLOSING CHECK runs in this session since 16:54Z (fable, NEXT 12, L-1282): missing tests alone go to child GX's round, a source fault is mended here",
    "lanes": [
     "check/M0-c-04-close-s9"
-   ]
+   ],
+   "state": "done: M0-c-04 S9 built and checked (one missing test, laid by the managing session on J3); wip/child-c04s9 @ 35222aee0"
   },
   {
    "letter": "GO",
