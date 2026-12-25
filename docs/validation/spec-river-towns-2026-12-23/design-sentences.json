@@ -107,8 +107,8 @@
   {
    "place": "§4.4 S5a Trace (2)",
    "old": "2. **Pull and pin.** The boundary is pulled",
-   "new": "2. **Pull and pin.** The wall is laid on the stage's rounded boundary by one course: points at most 70 m apart along the boundary (no side but a crossing over 77 m), straight between them, each up to 38 m off the boundary where the ground's gain outweighs the turn it causes. A gate is no point of the shape: it stands where its street cuts the straight side between its neighbours, and slides along its street to do so; that place is its pin in what follows. Water is crossed by one straight chord between two bank points, each slid at most 40 m along its bank to the shortest chord. Over 70 m arms neither a gate nor a crossing turns outward by more than 10°, except where the river bends without a straight chord, the band ends or the street runs along the wall: reported. So the boundary is pulled",
-   "lands_with": "M0-c-02 S9 and S10 (stages k ≥ 2: M0-c-04 S9 LINE 5)"
+   "new": "2. **Pull and pin.** The wall is laid on the stage's rounded boundary by one course: points at most 70 m apart along the boundary (no side but a crossing over 77 m), straight between them, each up to 38 m off the boundary where the ground's gain outweighs the turn it causes. A gate is no point of the shape: it stands where its street cuts the straight side between its neighbours, and slides along its street to do so; that place is its pin in what follows. Water is crossed by one straight chord between two bank points, each slid at most 40 m along its bank to the shortest chord. Where the boundary runs into a water and comes back to the bank it left, the wall follows that bank, by the bank's own corners where it curves, and the stretch of bank between the two places stands for the boundary in the 40 m. Over 70 m arms neither a gate nor a crossing turns outward by more than 10°, except where the river bends without a straight chord, the band ends or the street runs along the wall: reported. So the boundary is pulled",
+   "lands_with": "M0-c-02 S9, S10 and S16 (stages k ≥ 2: M0-c-04 S9 LINE 5)"
   },
   {
    "place": "§4.4 S5a Trace (3)",
