@@ -140,7 +140,8 @@ describe("a later wall's strips and the road that stands through its gate (C-056
     // Point for point the lines the tree before the round laid for the road that ends at its gate and for the one that starts
     // there; the two that meet there (two gates on one vertex) take the same ones, once.
     const digest = (v: unknown): string => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
-    expect(lines.map(digest)).toEqual(['340eb388d0e1c5be', '340eb388d0e1c5be', '340eb388d0e1c5be']);
+    // (recorded anew by M0-c-04 S9 for the exact engine's setback lines of M0-c-02 S10, after the promises above were read).
+    expect(lines.map(digest)).toEqual(['b18156ebde0cb1f6', 'b18156ebde0cb1f6', 'b18156ebde0cb1f6']);
   });
 
   it('R4: a T at the gate whose ending road stands first in the arena: the road that passes is read', { timeout: 120_000 }, () => {

@@ -1,0 +1,72 @@
+// Whole towns whose later stages went wrong in one of the ways M0-c-04's hardening round S9 mends, each derived through S1,
+// S3 and S4 of the base registration and then S5a and S5b of its later stages (2 – 20 s each): the second wall that ran in
+// mid-river, the last edge that ran up the river, the gates that stood in a bunch, the town that fills its frame.
+import { describe, expect, it } from 'vitest';
+import { FLAT_BLUEPRINT, mainRoadsStep, mainRoadStream, RIVER_BLUEPRINT, traceStep, type BaseBlueprint, type GrowthState } from '../../../src/index.js';
+import { gapOf } from './checks.js';
+import { deriveToS5, insideOf, RELIEF_3000, RELIEF_60, roundBreaks } from './sitefix.js';
+import { ringDist, verticesWith } from './support.js';
+
+/** S5a and S5b of the stages 2 … `last`; a refusal throws. */
+function grown(bp: BaseBlueprint, seed: number, config: 'default' | 'coarse' = 'default', last = 3): GrowthState {
+  const state = deriveToS5(bp, seed, config);
+  const stream = mainRoadStream(state.slice);
+  for (let k = 2; k <= last; k += 1) {
+    for (const r of [mainRoadsStep(state, k, stream), traceStep(state, k)]) if (!r.ok) throw new Error(`later-towns.test: stage ${String(k)}: ${r.code} ${r.detail}`);
+  }
+  return state;
+}
+
+/** The second wall's gates and the smallest distance between two of them (cm). */
+function gatesOf(state: GrowthState): { count: number; near: number } {
+  const at = state.stages[1].gates.filter((g) => g.kind === 'main').map((g) => verticesWith(state.kernel.plat(state.key), 'gate', g.id)[0]);
+  return { count: at.length, near: Math.min(...at.flatMap((a, i) => at.slice(0, i).map((b) => Math.hypot(a.x - b.x, a.y - b.y)))) };
+}
+
+const HILL_200: BaseBlueprint = { ...RELIEF_3000, site: { ...RELIEF_3000.site, primitives: [{ kind: 'hill', at: { x: 0 as never, y: 0 as never }, radiusM: 1200, heightM: 200 }] } };
+const TWO_WALLS = { walls: 2, growth: 1.6 } as unknown as BaseBlueprint['rings'];
+
+describe('later stages of whole towns (M0-c-04 S9)', () => {
+  it('relief-60 coarse 242 at CITY: the second wall, whose first runs along the river, builds on its course, its edge round the first', { timeout: 300_000 }, () => {
+    const g = grown(RELIEF_60, 242, 'coarse', 2);
+    expect(roundBreaks(g)).toEqual([]);
+    expect(g.stages[1].trace?.traced.report.course).toMatchObject({ laid: true, why: null });
+  });
+
+  it('river CITY 9: no point of the last edge more than 200 m beyond the last wall (603 m where the edge ran up the river)', { timeout: 300_000 }, () => {
+    const g = grown(RIVER_BLUEPRINT, 9);
+    const wall = g.stages[1].wall ?? [];
+    const edge = g.stages[2].boundary?.set.outline ?? [];
+    expect(edge.length).toBeGreaterThan(100);
+    expect(Math.max(...edge.map((p) => (insideOf(wall, p) ? 0 : ringDist(p, wall))))).toBeLessThanOrEqual(20_000);
+  });
+
+  it('river CITY 16 with two walls, the second 1.6 times the first: eight gates (one was lost to a place only a bridge led on from)', { timeout: 300_000 }, () => {
+    const g = grown({ ...RIVER_BLUEPRINT, rings: TWO_WALLS }, 16, 'default', 2);
+    expect(g.stages[1].unserved).toEqual([]);
+    expect(gatesOf(g).count).toBe(8);
+  });
+
+  it('relief-3000 CITY 1: every gate of the second wall this stage spawned keeps the floor, 22.5 degrees, from every other (three stood within 3 degrees of a road)', { timeout: 300_000 }, () => {
+    const s = grown(RELIEF_3000, 1, 'default', 2).stages[1];
+    expect([s.count.n, s.crossings.length, s.roads.length]).toEqual([8, 5, 3]);
+    const all = [...s.crossings.map((x) => x.bearingCdeg), ...s.roads.map((r) => r.pick.bearingCdeg)];
+    s.roads.forEach((_r, i) => {
+      const at = s.crossings.length + i;
+      for (let j = 0; j < all.length; j += 1) if (j !== at) expect(gapOf(all[j], all[at])).toBeGreaterThanOrEqual(2_250);
+    });
+  });
+
+  for (const [name, bp, seed] of [['the hill of 200 m, seed 3', HILL_200, 3], ['relief-60 CITY 9', RELIEF_60, 9]] as const) {
+    it(`${name}, its rings drawn: no two gates of the second wall nearer than 60 m`, { timeout: 300_000 }, () => {
+      const g = grown({ ...bp, rings: 'drawn' }, seed, 'default', 2);
+      expect(gatesOf(g).count).toBeGreaterThanOrEqual(g.stages[1].count.n);
+      expect(gatesOf(g).near).toBeGreaterThanOrEqual(6_000);
+    });
+  }
+
+  it('the flat town that fills its frame (240 ha, 220 ha walled), seeds 1 to 30: none is refused, every wall inside the next edge', { timeout: 600_000 }, () => {
+    const bp: BaseBlueprint = { ...FLAT_BLUEPRINT, size: { ...FLAT_BLUEPRINT.size, areaHa: 240 } };
+    for (let seed = 1; seed <= 30; seed += 1) expect(roundBreaks(grown(bp, seed)), `seed ${String(seed)}`).toEqual([]);
+  });
+});
