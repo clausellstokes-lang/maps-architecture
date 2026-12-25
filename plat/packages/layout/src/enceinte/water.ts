@@ -153,7 +153,7 @@ function contactOn(a: XY, b: XY, near: VerticesIn): { v: XY; nearA: boolean } | 
  * found to a quarter centimetre by halving. So a chord across a spit, over an island or along a shore is no chord in the
  * water, while one cutting a shore's corner by a rounding's depth, or touching it at a vertex, is.
  */
-function chordInWater(w: Pick<WaterRing, 'ring' | 'holes'>, a: XY, b: XY): boolean {
+export function chordInWater(w: Pick<WaterRing, 'ring' | 'holes'>, a: XY, b: XY): boolean {
   const l = dist(a, b);
   if (l < 1) return false;
   const x0 = Math.min(a.x, b.x);
@@ -278,7 +278,7 @@ function bankRoute(water: WaterRing, entry: LatticePoint, ja: number, exit: Latt
  * landings is tested for a contact; a contact on a shore (`shore`, the water rings' vertex keys) takes the nearer bank,
  * any other contact, a chord leaving the water or SETTLE_ROUNDS rounds leave it not clear.
  */
-function settleChord(entry: LatticePoint, exit: LatticePoint, water: WaterRing, shore: ReadonlySet<string>, near: VerticesIn): { entry: LatticePoint; exit: LatticePoint; clear: boolean } {
+export function settleChord(entry: LatticePoint, exit: LatticePoint, water: WaterRing, shore: ReadonlySet<string>, near: VerticesIn): { entry: LatticePoint; exit: LatticePoint; clear: boolean } {
   let e = entry;
   let x = exit;
   for (let round = 0; round <= SETTLE_ROUNDS; round += 1) {
