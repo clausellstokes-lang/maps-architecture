@@ -880,7 +880,8 @@
    "round": "closing check of M0-c-04 S10 (built by GX; CHECKONLY on wip/child-c04s10-leg1 @ 9197eefe5; fable, NEXT 17; ids L-1400, C-0840 on)",
    "lanes": [
     "M0-c-04"
-   ]
+   ],
+   "state": "done: check of M0-c-04 S10, FAIL by a missing test alone (N-107), laid on J3 at a08522c28 (L-1208); may be archived"
   },
   {
    "letter": "HC",
